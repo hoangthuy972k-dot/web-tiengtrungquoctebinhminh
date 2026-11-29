@@ -549,7 +549,8 @@
     var box = document.getElementById('ohnCard');
     if (!box || !A()) return;
     var head = box.parentNode && box.parentNode.querySelector('.home-head');
-    if (head && head.nextElementSibling !== box) head.insertAdjacentElement('afterend', box);
+    // (the nam trong khu "hom nay" #homeToday cua index.html thi giu nguyen cho)
+    if (head && head.nextElementSibling !== box && !box.closest('#homeToday')) head.insertAdjacentElement('afterend', box);
     if (auth() && !tapMay) hoiMay();
     var p = docKeHoach();
     var ngay = 'Kế hoạch hôm nay'; // ngay thang da co o dau trang chu
@@ -615,8 +616,8 @@
     var cap = capDangHoc();
     if (!cap) return '';
     var ds = Object.keys(A().readyLevels);
-    return '<div class="ohn-cap"><span>📚 Ôn theo cấp em đang học: <b>' + esc(A().levelLabel(cap)) + '</b></span>' +
-      '<label class="ohn-cap-doi">Đổi <select data-ohn-cap aria-label="Chọn cấp em đang học">' +
+    return '<div class="ohn-cap"><span>Ôn theo cấp em đang học: <b>' + esc(A().levelLabel(cap)) + '</b></span>' +
+      '<label class="ohn-cap-doi"><span>Đổi cấp</span> <select data-ohn-cap aria-label="Chọn cấp em đang học">' +
       ds.map(function (l) { return '<option value="' + esc(l) + '"' + (l === cap ? ' selected' : '') + '>' + esc(A().levelLabel(l)) + '</option>'; }).join('') +
       '</select></label></div>';
   }

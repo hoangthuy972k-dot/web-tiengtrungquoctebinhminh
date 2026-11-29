@@ -1116,8 +1116,10 @@
     }
     // Da co bai dang hoc: dua the len DAU trang chu (truoc nhiem vu, cap do) — viec quan trong nhat
     // (the "📅 Hom nay em on gi" — on-hom-nay.js — dung tren cung, the hoc tiep nam ngay duoi no)
-    var home = $('#home'), dauTrang = home && (home.querySelector('#ohnCard:not([hidden])') || home.querySelector('.home-head'));
-    if (dauTrang && dauTrang.nextElementSibling !== box) { dauTrang.insertAdjacentElement('afterend', box); box.classList.add('resume-top'); }
+    // (2026-11-29: vao khu "hom nay" #homeToday — luoi 2 cot o may tinh, home-today.css)
+    var home = $('#home'), khuHomNay = $('#homeToday'), dauTrang = home && (home.querySelector('#ohnCard:not([hidden])') || home.querySelector('.home-head'));
+    if (khuHomNay) { if (box.parentNode !== khuHomNay) khuHomNay.insertBefore(box, khuHomNay.firstChild); box.classList.add('resume-top'); }
+    else if (dauTrang && dauTrang.nextElementSibling !== box) { dauTrang.insertAdjacentElement('afterend', box); box.classList.add('resume-top'); }
     var l = target.lesson;
     var levelName = PRACTICE_LEVEL_LABEL[target.levelId] || target.levelId.toUpperCase();
     var lps = pathStepsOf(l);
@@ -16823,8 +16825,9 @@
       box.id = 'comebackCard';
       box.className = 'comeback-card';
       box.setAttribute('aria-labelledby', 'comebackTitle');
-      var hang = home.querySelector('#assignCard');
-      home.insertBefore(box, hang || home.firstChild);
+      // ngay sau khu "hom nay" (#homeToday chua the lop #assignCard)
+      var khu = home.querySelector('#homeToday');
+      home.insertBefore(box, khu ? khu.nextSibling : home.firstChild);
     }
     var auth = readJSON(STORAGE_KEYS.auth, null);
     var ten = auth && auth.user && auth.user.name ? auth.user.name.trim().split(/\s+/).pop() : '';
@@ -18456,6 +18459,8 @@
   function renderAssignCard() {
     var box = $('#assignCard');
     if (!box) return;
+    // is-lop = the "Lop cua em" (khoa-hoc-home.js khi do khong ve the rieng); co-viec = con bai can lam (dien thoai: dua the len tren)
+    box.classList.remove('is-lop', 'co-viec');
     if (!assignAuth() || !assignState) { box.hidden = true; return; }
     box.hidden = false;
     // Lop co danh sach ma em chua chon ten minh
@@ -18463,6 +18468,7 @@
       assignPick = { mode: 'claim', cls: assignState.class, roster: assignState.roster || [] };
     }
     if (assignPick) {
+      box.classList.add('co-viec');
       box.innerHTML = pickHtml();
       bindPick(box);
       return;
@@ -18495,19 +18501,32 @@
         (info ? '<button type="button" class="btn ' + (isDone ? 'btn-ghost' : 'btn-primary') + ' assign-go" data-url="' + assignEsc(a.lessonUrl) + '">' + (isDone ? 'Xem lại' : 'Làm bài →') + '</button>' : '') +
       '</li>';
     }
-    var mine = (open.length ? '<ol class="assign-list">' + open.map(item).join('') + '</ol>' : '') +
-      (finished.length ? '<button type="button" class="assign-more" id="assignMore" aria-expanded="' + assignShowDone + '">' +
-        (assignShowDone ? '▾' : '▸') + ' Đã làm (' + finished.length + ')</button>' +
-        (assignShowDone ? '<ol class="assign-list is-done">' + finished.map(item).join('') + '</ol>' : '') : '');
+    // Gop bai tap buoi hoc gan nhat cua "📚 Khoa hoc cua toi" (khoa-hoc-home.js -> window.HyvKhh) vao cung danh sach:
+    // qua han truoc, roi theo han nop; bai da xong vao muc "Da lam"
+    var khh = window.HyvKhh && window.HyvKhh.items ? window.HyvKhh.items() : null;
+    var rows = open.map(function (a) { return { qua: a.status === 'overdue', han: a.dueMs, html: item(a) }; })
+      .concat(khh ? khh.open : [])
+      .sort(function (x, y) { return (y.qua - x.qua) || (x.han - y.han); });
+    var doneRows = finished.map(item).concat(khh ? khh.done : []);
+    if (rows.length) box.classList.add('co-viec');
+    box.classList.add('is-lop');
+    var mine = (rows.length ? '<ol class="assign-list">' + rows.map(function (r) { return r.html; }).join('') + '</ol>' : '') +
+      (khh && khh.cuChua ? '<p class="khh-cu">⚠ Còn ' + khh.cuChua + ' bài của các buổi học trước chưa xong — xem trong Khóa học của tôi.</p>' : '') +
+      '<div class="lop-foot">' +
+        (rows.length ? '' : '<span class="lop-xong">' + (doneRows.length ? 'Em đã làm hết bài tập 🎉' : 'Thầy cô chưa giao bài nào.') + '</span>') +
+        (doneRows.length ? '<button type="button" class="assign-more" id="assignMore" aria-expanded="' + assignShowDone + '">' +
+          (assignShowDone ? '▾' : '▸') + ' Đã làm (' + doneRows.length + ')</button>' : '') +
+        (khh ? '<a class="lop-khh" href="/khoa-hoc">Mở Khóa học của tôi →</a>' : '') +
+      '</div>' +
+      (assignShowDone && doneRows.length ? '<ol class="assign-list is-done">' + doneRows.join('') + '</ol>' : '');
     box.innerHTML =
-      '<div class="assign-head"><div><h2>📌 Lớp ' + assignEsc(assignState.class.name) + '</h2>' +
-        '<p>' + (open.length ? 'Còn <b>' + open.length + '</b> bài chưa làm. Mỗi bài ghi rõ em cần làm những phần nào.'
-          : (list.length ? 'Em đã làm hết bài được giao. Giỏi lắm! 🎉' : 'Thầy cô chưa giao bài nào.')) + '</p></div>' +
+      '<div class="assign-head"><div><p class="lop-eyebrow">Lớp của em</p><h2>Lớp ' + assignEsc(assignState.class.name) + '</h2></div>' +
         '<button type="button" class="assign-switch" id="assignSwitch">Đổi lớp</button></div>' +
       (assignJoinOpen ? joinFormHtml(true) : '') +
       '<div class="assign-tabs" role="tablist">' +
-        '<button type="button" role="tab" class="assign-tab' + (assignView === 'mine' ? ' active' : '') + '" data-view="mine" aria-selected="' + (assignView === 'mine') + '">📌 Bài tập của em</button>' +
-        '<button type="button" role="tab" class="assign-tab' + (assignView === 'board' ? ' active' : '') + '" data-view="board" aria-selected="' + (assignView === 'board') + '">📋 Bảng lớp</button>' +
+        '<button type="button" role="tab" class="assign-tab' + (assignView === 'mine' ? ' active' : '') + '" data-view="mine" aria-selected="' + (assignView === 'mine') + '">Bài tập' +
+          (rows.length ? ' <span class="lop-dem">' + rows.length + '</span>' : '') + '</button>' +
+        '<button type="button" role="tab" class="assign-tab' + (assignView === 'board' ? ' active' : '') + '" data-view="board" aria-selected="' + (assignView === 'board') + '">Bảng lớp</button>' +
       '</div>' +
       (assignView === 'board' ? boardHtml() : mine);
     $all('.assign-tab', box).forEach(function (b) {
@@ -18537,6 +18556,10 @@
     $('#assignSwitch', box).addEventListener('click', function () { assignJoinOpen = !assignJoinOpen; renderAssignCard(); });
     if (assignJoinOpen) bindJoin(box);
   }
+  // khoa-hoc-home.js vua tai xong / doi bai tap Khoa hoc -> ve lai the lop (tru khi em dang go ma lop / chon ten)
+  document.addEventListener('khh:data', function () {
+    if (assignState && assignState.class && !assignPick && !assignJoinOpen) renderAssignCard();
+  });
 
   function bindJoin(box) {
     var form = $('#assignJoinForm', box);

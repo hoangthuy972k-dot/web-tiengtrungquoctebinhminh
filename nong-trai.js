@@ -282,15 +282,16 @@ const TT = {
   jinlichi: { zh: '锦鲤池', py: 'jǐnlǐ chí', vn: 'Hồ cá koi', lv: 46, xu: 2500, dep: 120, w: 2 },
   fengzheng: { zh: '风筝', py: 'fēngzheng', vn: 'Diều rồng', lv: 56, sao: 180, dep: 85 },
   fenghuang: { zh: '凤凰', py: 'fènghuáng', vn: 'Tượng phượng hoàng', lv: 76, sao: 300, dep: 140 },
+  // Diem dep cong trinh moc: tang dan theo cap va khong thap hon do cung gia (2026-11-29: hoc sinh thay 天坛 600 sao = 宫殿 400 sao +220)
   // Cong trinh moc cap (moc: 1): chi mua o cua hang khi DU CAP, moi em 1 cai; doc: 1 de KHONG roi ra o
   // vong quay / hop qua / dau gia he thong (cac kho ngau nhien deu bo qua do doc quyen)
   'lm-yuedongmen': { zh: '月洞门', py: 'yuèdòngmén', vn: 'Cổng trăng', lv: 35, xu: 3000, dep: 130, w: 2, moc: 1, doc: 1 },
   'lm-jiuquqiao': { zh: '九曲桥', py: 'jiǔqū qiáo', vn: 'Cầu chín khúc', lv: 40, xu: 5000, dep: 160, w: 2, moc: 1, doc: 1 },
-  'lm-tiantan': { zh: '天坛', py: 'Tiāntán', vn: 'Thiên Đàn', lv: 50, sao: 600, dep: 220, w: 2, moc: 1, doc: 1 },
-  'lm-changcheng': { zh: '长城', py: 'Chángchéng', vn: 'Đoạn Vạn Lý Trường Thành', lv: 60, xu: 10000, dep: 280, w: 2, moc: 1, doc: 1 },
-  'lm-jiulongbi': { zh: '九龙壁', py: 'jiǔlóngbì', vn: 'Bức tường chín rồng', lv: 70, sao: 900, dep: 340, w: 2, moc: 1, doc: 1 },
-  'lm-huanghelou': { zh: '黄鹤楼', py: 'Huánghè Lóu', vn: 'Lầu Hoàng Hạc', lv: 80, xu: 18000, dep: 420, w: 2, moc: 1, doc: 1 },
-  'lm-xiongmao': { zh: '熊猫乐园', py: 'xióngmāo lèyuán', vn: 'Khu bảo tồn gấu trúc', lv: 90, sao: 1200, dep: 520, w: 2, moc: 1, doc: 1 },
+  'lm-tiantan': { zh: '天坛', py: 'Tiāntán', vn: 'Thiên Đàn', lv: 50, sao: 600, dep: 330, w: 2, moc: 1, doc: 1 },
+  'lm-changcheng': { zh: '长城', py: 'Chángchéng', vn: 'Đoạn Vạn Lý Trường Thành', lv: 60, xu: 10000, dep: 380, w: 2, moc: 1, doc: 1 },
+  'lm-jiulongbi': { zh: '九龙壁', py: 'jiǔlóngbì', vn: 'Bức tường chín rồng', lv: 70, sao: 900, dep: 500, w: 2, moc: 1, doc: 1 },
+  'lm-huanghelou': { zh: '黄鹤楼', py: 'Huánghè Lóu', vn: 'Lầu Hoàng Hạc', lv: 80, xu: 18000, dep: 560, w: 2, moc: 1, doc: 1 },
+  'lm-xiongmao': { zh: '熊猫乐园', py: 'xióngmāo lèyuán', vn: 'Khu bảo tồn gấu trúc', lv: 90, sao: 1200, dep: 660, w: 2, moc: 1, doc: 1 },
   'lm-chuanqi': { zh: '传奇丰碑', py: 'chuánqí fēngbēi', vn: 'Tượng đài Huyền thoại', lv: 100, xu: 30000, dep: 800, w: 2, moc: 1, doc: 1 },
   // Doc quyen: bien danh hieu khi len bac moi (bac 2–7)
   'bac-1': { zh: '种田能手', py: 'zhòngtián néngshǒu', vn: 'Biển danh hiệu Nhà nông giỏi', lv: 1, doc: 1, dep: 15 },

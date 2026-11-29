@@ -30,12 +30,15 @@
   });
 
   var NOEL = ['noel', 'noel-thiep', 'noel-sangnhat', 'noel-tv', 'noel-namoi', 'noel-lich', 'noel-qua', 'noel-tuyet'];
+  // mua Noel truoc 31/12: dem nguoc / phao hoa nam moi (noel-namoi) chua ve gi (chi chay khi may chu gui st.kt.nnm,
+  // tu 31/12 den 6/1) -> khong nap; trang mo qua dem 30/12 thi lan lam moi /api/farm ke tiep co kt.nnm se nap them.
+  var NOEL_MUA = NOEL.filter(function (t) { return t !== 'noel-namoi'; });
   var TET = ['noel-namoi', 'tet']; // phao hoa giao thua (NTX.phaoHoa) + lop .nnm-* nam o nong-trai-noel-namoi
   // bang -> module can nap
   var BANG = {
     lai: ['lai'], hoicho: ['hoicho'], tuthien: ['tuthien'], tet: TET,
     'noel-cay': ['noel'], 'noel-thiep': ['noel', 'noel-thiep'], 'noel-tat': ['noel', 'noel-thiep'], 'noel-tuyet': ['noel', 'noel-tuyet'],
-    'noel-lich': NOEL, 'noel-tv': NOEL, 'noel-qua': NOEL
+    'noel-lich': NOEL_MUA, 'noel-tv': NOEL_MUA, 'noel-qua': NOEL_MUA
   };
   // ten tam cho bang luc dang nap (giong ten module tu dat)
   var TIT = { lai: 'Phòng lai giống 育种室', hoicho: 'Hội chợ nông sản 农产品博览会', tuthien: '🎁 Từ thiện · Tặng quà', tet: 'Lễ hội Tết 春节' };
@@ -208,7 +211,8 @@
   N.sau.push(function (st) {
     if (!st) return;
     var kt = st.kt || {}, ds = [];
-    if ((kt.noel && kt.noel.mua) || kt.nnm) ds.push.apply(ds, NOEL);
+    if (kt.nnm) ds.push.apply(ds, NOEL);
+    else if (kt.noel && kt.noel.mua) ds.push.apply(ds, NOEL_MUA);
     if (kt.noelTuyet && kt.noelTuyet.nguoi > 0) ds.push('noel', 'noel-tuyet');
     if (kt.noelTh && (kt.noelTh.thMoi > 0 || kt.noelTh.tat > 0)) ds.push('noel', 'noel-thiep');
     if (kt.tet && kt.tet.mua) ds.push.apply(ds, TET);

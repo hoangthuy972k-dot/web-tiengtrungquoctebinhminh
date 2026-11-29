@@ -145,7 +145,20 @@ const ASSET_REF_RE = /(<(?:script|link)\b[^>]*?\b(?:src|href)=")(\/(?:js|css|exa
 
 // ?v= gan vao 1 URL trong HTML. File bi sua SAU khi server khoi dong (luc dang
 // phat trien) thi them dau thoi gian de URL doi ngay, va khong duoc immutable.
+// Rieng file cua nong trai (/js/nong-trai*.js, /css/nong-trai*.css — chi trang /nong-trai dung, ke ca file nap sau trong
+// <template data-nt-tai>): ma = dau NOI DUNG tung file ('rd…', giong tools/stamp-assets.js; phienBanHopLe cong nhan ->
+// immutable). Deploy sua 1 file thi dien thoai chi tai lai (va bien dich lai) dung file do — truoc day moi lan deploy
+// doi ?v= cua ca ~50 file (~470 KB gzip). File dung chung (data.js, widgets.js, doc-zh.js...) giu ma chung de dung
+// chung cache voi trang chu.
+const RIENG_NONG_TRAI_RE = /^\/(?:js|css)\/nong-trai[\w-]*\.(?:js|css)$/;
 function dauChoUrl(url) {
+  if (RIENG_NONG_TRAI_RE.test(url)) {
+    try {
+      const fp = path.join(PUBLIC_DIR, url);
+      const v = dauFileHienTai(fp, fs.statSync(fp));
+      if (v) return v;
+    } catch (e) { /* file khong co: dung ma chung ben duoi */ }
+  }
   try {
     const st = fs.statSync(path.join(PUBLIC_DIR, url));
     if (st.mtimeMs > ASSET_TIME) return ASSET_VERSION + '-' + Math.floor(st.mtimeMs).toString(36);
@@ -1864,7 +1877,7 @@ app.post('/api/stars/tick', requireAuth, asyncRoute(async (req, res) => {
 // Tab "🎯 Học vs Chơi" o /admin (GET /api/admin/hoc-choi, chi giao vien): moi tuan hoc sinh hoc nhieu hay choi nong trai nhieu.
 // Dang ky TRUOC nong trai vi co them 1 bo dem nhe cho moi yeu cau /api/farm (bang farm_activity) — xem hoc-choi.js.
 const hocChoi = require('./hoc-choi')(app, {
-  DATA_DIR, USE_DB, db: () => dbPool, readJsonFile, writeJsonFile, requireAdmin, asyncRoute, vnDayKey, vnWeekKey, VN_OFFSET_MS,
+  DATA_DIR, USE_DB, db: () => dbPool, readJsonFile, writeJsonFile, requireAuth, requireAdmin, asyncRoute, vnDayKey, vnWeekKey, VN_OFFSET_MS,
   loadUserNames, loadClassState, loadPartDone, loadAllStars, DAILY_POINTS_FILE, SCORES_FILE,
 });
 

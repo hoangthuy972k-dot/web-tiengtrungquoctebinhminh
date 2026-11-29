@@ -39,9 +39,15 @@
     var a = auth();
     var h = { 'Content-Type': 'application/json' };
     if (a) h.Authorization = 'Bearer ' + a.token;
-    return fetch(url, body ? { method: 'POST', headers: h, body: JSON.stringify(body) } : { headers: h }).then(function (r) {
+    // lan dau /api/farm?cat=1: dung ket qua da goi som trong <head> (public/js/nong-trai-som.js), loi thi goi lai nhu cu
+    var som = !body && window.NT_SOM && NT_SOM.url === url && !NT_SOM.dung ? NT_SOM : null;
+    if (som) som.dung = true; else if (!body && url === '/api/farm?cat=1') window.NT_SOM_MUON = true;
+    var yc = function () { return fetch(url, body ? { method: 'POST', headers: h, body: JSON.stringify(body) } : { headers: h }); };
+    return (som ? som.p.catch(function () { som.t = 0; return yc(); }) : yc()).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
         if (!r.ok) { var e = new Error(j.error || 'Lỗi mạng, thử lại nhé.'); e.status = r.status; e.chuaHoc = !!j.chuaHoc; throw e; }
+        // nhan som hon luc xu ly: bu khoang cho de S.lech (gio may chu - gio may) van dung
+        if (som && som.t && j && typeof j.now === 'number') j.now += Date.now() - som.t;
         return j;
       });
     });
@@ -5697,10 +5703,14 @@
       if (m === 'chung') { CN.chon = null; if (!CN.tran || CN.tran.ket) CN.tran = null; taiCN(); }
       moBang(m, b.getAttribute('data-mo-tab') || undefined);
     };
+    // dem luot mo tung bang cho trang quan tri ("Tính năng nông trại được dùng", hoc-choi-tinhnang.js); loi thi bo qua
+    var demMo = function (b) {
+      try { var k = b.getAttribute('data-mo') || b.id; if (k && auth()) goi('/api/farm/mo', { k: k, t: b.getAttribute('data-mo-tab') || '' }).catch(function () {}); } catch (e) { /* bo qua */ }
+    };
     $('#ntDuoi').addEventListener('click', function (e) {
       var b = e.target.closest('[data-mo]'), cu = e.target.closest('.nt-cu');
       if (FX && cu) FX.nhay(cu.querySelector('img, .nt-them-ic, .nt-cta-hinh') || cu, 1.22);
-      if (b) moTuNut(b);
+      if (b) { demMo(b); moTuNut(b); }
     });
     $('#ntThemNut').addEventListener('click', function () { if (S.tham) veNha(); dongThiTran(); moThem(); });
     $('#ntThemDong').addEventListener('click', dongThem);
@@ -5708,6 +5718,7 @@
       if (e.target === $('#ntThem')) { dongThem(); return; }
       var b = e.target.closest('#ntThemLuoi button');
       if (!b) return;
+      demMo(b);
       // nut co su kien rieng (thu thach chu Han, vong quay, ho cau) da chay truoc; o day chi dong bang Them
       dongThem();
       if (b.hasAttribute('data-mo')) moTuNut(b);
@@ -5844,7 +5855,21 @@
     if (!auth()) { $('#ntCong').hidden = false; return; }
     ganSuKien();
     gomToastWidget();
-    goi('/api/farm?cat=1').then(function (r) {
+    // ve lan dau CHI sau khi moi <script> module phia sau (kt, thu cung, que, tai...) da chay va gan moc NTX.sau/sauVe:
+    // mang cham / may yeu, trang thai co the ve truoc khi cac file sau tai xong -> module (vd. trang tri Noel) bo lo lan dau
+    var choTrang = function (r) {
+      if (document.readyState !== 'loading') return r;
+      var t = Date.now();
+      return new Promise(function (ok) {
+        document.addEventListener('readystatechange', function xong() {
+          if (document.readyState === 'loading') return;
+          document.removeEventListener('readystatechange', xong);
+          if (r && typeof r.now === 'number') r.now += Date.now() - t; // giu S.lech dung du phai doi
+          ok(r);
+        });
+      });
+    };
+    goi('/api/farm?cat=1').then(choTrang).then(function (r) {
       S.cat = r.cat;
       delete r.cat;
       nhanTrangThai(r);
@@ -5856,7 +5881,9 @@
       if (S.ng && window.NTQue) NTQue.canh(); else k.scrollLeft = (k.scrollWidth - k.clientWidth) / 2;
       ganNhac();
       meoKeoTha();
-      setInterval(nhip, 1000);
+      // an tab / tat man hinh: khong chay nhip moi giay (dien thoai yeu, pin); quay lai thi cap nhat ngay
+      setInterval(function () { if (!document.hidden) nhip(); }, 1000);
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) nhip(); });
       lamMoiDinhKy();
       nhip();
       setTimeout(baoHang, 2500);

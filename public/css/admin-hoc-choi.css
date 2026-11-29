@@ -45,3 +45,20 @@
   .hc-row { grid-template-columns: 86px minmax(0, 1fr) 56px; gap: 6px; }
   .hc-ratio { font-size: .8rem; }
 }
+
+/* Muc "Tinh nang nong trai duoc dung" (hoc-choi-tinhnang.js): bang gon, vua man hinh dien thoai */
+.hc-tn-table { min-width: 0; width: 100%; }
+.hc-tn-table th, .hc-tn-table td { padding-left: 8px; padding-right: 8px; }
+.hc-tn-table td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hc-tn-table td.hc-tn-ten { white-space: normal; min-width: 150px; }
+.hc-tn-ten small { display: block; color: var(--color-gray-500); font-size: .75rem; }
+.hc-tn-table tr.hc-tn-0 td { background: var(--color-red-50); }
+.hc-tn-table tr.hc-tn-it td { background: var(--color-gold-50); }
+.hc-tn-ic { display: inline-block; width: 1.4em; text-align: center; }
+@media (max-width: 560px) {
+  .hc-tn-table { font-size: .82rem; }
+  .hc-tn-table th, .hc-tn-table td { padding-left: 5px; padding-right: 5px; }
+  .hc-tn-table td.hc-tn-ten { min-width: 0; }
+  .hc-tn-pt { display: block; font-size: .72rem; }
+  .hc-tn-an-dt { display: none; }
+}

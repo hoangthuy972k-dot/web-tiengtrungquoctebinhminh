@@ -30,7 +30,7 @@ module.exports = function (app, o) {
   const LAY_CAU = /(^|\/)(cau|giupcau)(\/|$)|^\/(chuhan|chuyengia|dukhach)\/moi$|^\/(pl|noel\/tv)\/bat$|^\/xuong\/nhanh$/;
   function phanLoai(method, p, body) {
     if (method === 'GET') return p === '/' || p === '' ? { v: 1 } : null;
-    if (method !== 'POST' || /(^|\/)_/.test(p)) return null;
+    if (method !== 'POST' || /(^|\/)_/.test(p) || p === '/mo') return null; // /mo = luot mo bang (chi dem theo tinh nang)
     if (/(^|\/)(tl|nhanhtl)(\/|$)/.test(p)) return { q: 1 };
     if (p === '/act') {
       const a = String((body && body.a) || '');
@@ -43,7 +43,10 @@ module.exports = function (app, o) {
     return { a: 1 };
   }
   const dem = new Map(); // 'userId|ngay' -> { q, a, v } chua ghi
+  // Bo dem theo TUNG TINH NANG (muc "Tính năng nông trại được dùng" — xem hoc-choi-tinhnang.js)
+  const tinhNang = require('./hoc-choi-tinhnang')(app, o);
   app.use('/api/farm', (req, res, next) => {
+    try { tinhNang.ghiNhan(req, res); } catch (e) { /* khong bao gio lam hong nong trai */ }
     let loai = null;
     try { loai = phanLoai(req.method, req.path, req.body); } catch (e) { loai = null; }
     if (loai) {
@@ -59,6 +62,7 @@ module.exports = function (app, o) {
     }
     next();
   });
+  tinhNang.ganRoute(); // POST /api/farm/mo (luot mo bang) — sau middleware tren
 
   let dangGhi = null;
   async function ghiDem() {
@@ -108,6 +112,8 @@ module.exports = function (app, o) {
     );
     // don dong cu (1 lan moi khi khoi dong)
     await o.db().query('DELETE FROM farm_activity WHERE day < ?', [new Date(Date.now() - GIU_NGAY * NGAY).toISOString().slice(0, 10)]);
+    // bang dem theo tinh nang: loi thi chi bao, khong chan khoi dong
+    try { await tinhNang.initTable(); } catch (e) { console.error('Tinh nang nong trai — khong tao duoc bang farm_feature_use:', e.message); }
   }
 
   // ---------------- Doc du lieu ----------------

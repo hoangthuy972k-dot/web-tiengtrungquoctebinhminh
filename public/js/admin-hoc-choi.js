@@ -33,6 +33,80 @@
       .then(function () { S.dang = false; ve(); });
   }
 
+  /* ---------------- Tinh nang nong trai duoc dung (GET /api/admin/farm-tinh-nang, hoc-choi-tinhnang.js) ---------------- */
+  var TN_KEY = 'hyv_hvc_tn';
+  var T = { d: null, dang: false, loi: '', n: 7, nhom: '', chi0: false };
+  try { var tnLuu = JSON.parse(localStorage.getItem(TN_KEY) || 'null'); if (tnLuu && [7, 14, 30].indexOf(tnLuu.n) >= 0) T.n = tnLuu.n; } catch (e) { /* bo qua */ }
+  function taiTN(moi) {
+    if (!pw()) return Promise.resolve();
+    T.dang = true; T.loi = '';
+    return fetch('/api/admin/farm-tinh-nang' + (moi ? '?moi=1' : ''), { headers: { 'X-Admin-Password': pw() } })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          if (r.status === 401) throw new Error('Sai mật khẩu quản trị — đăng nhập lại nhé.');
+          if (!r.ok) throw new Error(j.error || 'Lỗi máy chủ.');
+          return j;
+        });
+      })
+      .then(function (d) { T.d = d; })
+      .catch(function (e) { T.loi = e.message || 'Không kết nối được máy chủ.'; })
+      .then(function () { T.dang = false; ve(); });
+  }
+  function bangTinhNang() {
+    var d = T.d;
+    var dau = '<section class="admin-section" id="hcTinhNang"><div class="admin-section-title">🧩 Tính năng nông trại được dùng</div>' +
+      '<p class="tr-hint">Mỗi tính năng có bao nhiêu em dùng — tính năng <b>ít người dùng nhất ở trên cùng</b>, để thầy/cô cân nhắc ẩn bớt những phần không ai dùng.</p>';
+    if (!d) return dau + '<p class="admin-empty">' + (T.loi ? '⚠️ ' + esc(T.loi) : T.dang ? 'Đang tải…' : 'Đăng nhập trang quản trị để xem.') + '</p></section>';
+    var cs = d.cuaSo.filter(function (c) { return c.n === T.n; })[0] || d.cuaSo[0];
+    var key = 'd' + cs.n;
+    var nhomCo = {};
+    d.ds.forEach(function (x) { nhomCo[x.nhom] = (nhomCo[x.nhom] || 0) + 1; });
+    var ds = d.ds.filter(function (x) { return (!T.nhom || x.nhom === T.nhom) && (!T.chi0 || !x[key][0]); });
+    ds = ds.map(function (x, i) { return { x: x, i: i, v: x[key] }; });
+    ds.sort(function (a, b) { return (a.v[0] - b.v[0]) || ((a.v[2] + a.v[3]) - (b.v[2] + b.v[3])) || (a.i - b.i); });
+    var so0 = d.ds.filter(function (x) { return !x[key][0]; }).length;
+    var tuNgay = cs.tu < (d.demTu || cs.tu) ? d.demTu : cs.tu;
+    var cong = '<div class="hc-tools">' +
+      '<div class="cs-tuan" role="group" aria-label="Khoảng thời gian">' + d.cuaSo.map(function (c) {
+        return '<button type="button" class="gy-loc-nut' + (c.n === cs.n ? ' is-on' : '') + '" data-tn-n="' + c.n + '" aria-pressed="' + (c.n === cs.n) + '">' + c.n + ' ngày</button>';
+      }).join('') + '</div>' +
+      '<label class="tr-field"><span class="sr-only">Nhóm tính năng</span><select data-tn-nhom><option value="">Mọi nhóm</option>' +
+        Object.keys(d.nhom).filter(function (k) { return nhomCo[k]; }).map(function (k) {
+          return '<option value="' + esc(k) + '"' + (T.nhom === k ? ' selected' : '') + '>' + esc(d.nhom[k]) + '</option>';
+        }).join('') + '</select></label>' +
+      '<label class="nh-check"><input type="checkbox" data-tn-0' + (T.chi0 ? ' checked' : '') + '> Chỉ tính năng chưa ai dùng (' + so0 + ')</label>' +
+      '<button type="button" class="btn btn-outline" data-tn-moi>🔄 Làm mới</button>' +
+      (T.dang ? '<span class="tr-muted">Đang tải…</span>' : '') + (T.loi ? '<span class="tr-chip is-stale">⚠ ' + esc(T.loi) + '</span>' : '') +
+      '</div>';
+    var tom = '<p class="hc-nhanxet">' + (d.demTu
+      ? 'Từ <b>' + dmy(tuNgay) + '</b> đến hôm nay: <b>' + so(cs.hsNT) + '</b> em có dùng nông trại; <b>' + so0 + '</b> / ' + d.ds.length + ' tính năng chưa em nào dùng.' +
+        (d.demTu > cs.tu ? ' <i>Bộ đếm mới bắt đầu ghi từ ' + dmy(d.demTu) + '/' + d.demTu.slice(0, 4) + ' — nên đợi đủ 1–2 tuần rồi hãy quyết định.</i>' : '')
+      : 'Chưa có số liệu — bộ đếm bắt đầu ghi từ khi web được cập nhật. Hãy quay lại sau 1–2 tuần.') + '</p>';
+    var dash = '<span class="tr-muted">—</span>';
+    var bang = ds.length ? '<div class="admin-table-wrap"><table class="admin-table hc-tn-table"><thead><tr>' +
+      '<th>Tính năng</th><th title="Số em khác nhau đã dùng hoặc mở tính năng này">Số em</th><th title="Số lần bấm thành công (trả lời, mua, gửi…)">Lượt dùng</th>' +
+      '<th class="hc-tn-an-dt" title="Số lần bấm mở bảng của tính năng (ở thanh dưới hoặc bảng ⋯ Thêm)">Lượt mở</th><th>Lần cuối</th></tr></thead><tbody>' +
+      ds.map(function (r) {
+        var x = r.x, v = r.v;
+        var pt = cs.hsNT ? Math.round(100 * v[0] / cs.hsNT) : 0;
+        return '<tr class="' + (!v[0] ? 'hc-tn-0' : v[0] <= 2 ? 'hc-tn-it' : '') + '">' +
+          '<td class="hc-tn-ten"><span class="hc-tn-ic" aria-hidden="true">' + esc(x.ic) + '</span>' + esc(x.ten) + '<small>' + esc(d.nhom[x.nhom] || '') + '</small></td>' +
+          '<td>' + (v[0] ? '<b>' + so(v[0]) + '</b>' + (cs.hsNT ? ' <span class="tr-muted hc-tn-pt">(' + pt + '%)</span>' : '') : '<span class="tr-chip is-stale">0</span>') + '</td>' +
+          '<td>' + (v[2] ? so(v[2]) : dash) + '</td>' +
+          '<td class="hc-tn-an-dt">' + (v[3] ? so(v[3]) : dash) + '</td>' +
+          '<td>' + (x.cuoi ? (x.cuoi === d.homNay ? 'hôm nay' : dmy(x.cuoi)) : '<span class="tr-muted">chưa</span>') + '</td></tr>';
+      }).join('') + '</tbody></table></div>'
+      : '<p class="admin-empty">' + (T.chi0 ? '🎉 Tính năng nào cũng có em dùng.' : 'Không có tính năng nào trong nhóm này.') + '</p>';
+    var help = '<details class="hc-help"><summary>ⓘ Cách đếm</summary><ul>' +
+      '<li><b>Số em</b>: số học sinh khác nhau đã dùng <i>hoặc</i> mở tính năng trong ' + cs.n + ' ngày gần nhất (một em dùng nhiều ngày vẫn tính 1). Phần trăm = so với số em có dùng nông trại.</li>' +
+      '<li><b>Lượt dùng</b>: mỗi lần bấm thành công trong tính năng (trả lời câu hỏi, mua, bán, gửi, nhận thưởng…). <b>Lượt mở</b>: mỗi lần bấm nút mở bảng ở thanh dưới hoặc trong bảng “⋯ Thêm”.</li>' +
+      '<li>Không tính các việc web tự làm khi mở nông trại (nhận quà chờ, ông già Noel bay qua…) và thao tác “đánh dấu đã xem”.</li>' +
+      '<li>Tính năng theo mùa (Noel 17/11 – 6/1, Tết) chỉ có người dùng trong mùa lễ — ngoài mùa hiện 0 là bình thường. Một số tính năng chỉ mở ở cấp nông trại cao, nên ít em dùng hơn.</li>' +
+      '<li>Hàng đỏ = chưa em nào dùng; hàng vàng = chỉ 1–2 em. Web giữ số liệu 120 ngày.</li>' +
+      '</ul></details>';
+    return dau + cong + tom + bang + help + '</section>';
+  }
+
   /* ---------------- so lieu ---------------- */
   // Nhom dang xem: tat ca hoac 1 lop ('' = tat ca, '-' = chua vao lop)
   function nhom() {
@@ -240,7 +314,7 @@
     var dau = '<section class="admin-section"><div class="admin-section-title">🎯 Học vs Chơi</div>' +
       '<p class="tr-hint">Mỗi tuần (tính từ thứ Hai, giờ Việt Nam) học sinh <b>học bài</b> nhiều hơn hay <b>chơi nông trại</b> nhiều hơn — để thầy/cô cân nhắc nên đầu tư thêm cho phần học hay phần trò chơi. Chỉ tính học sinh có tài khoản và đã đăng nhập.</p>';
     if (!d) {
-      h.innerHTML = dau + '<p class="admin-empty">' + (S.loi ? '⚠️ ' + esc(S.loi) : S.dang ? 'Đang tải…' : 'Đăng nhập trang quản trị để xem.') + '</p></section>';
+      h.innerHTML = dau + '<p class="admin-empty">' + (S.loi ? '⚠️ ' + esc(S.loi) : S.dang ? 'Đang tải…' : 'Đăng nhập trang quản trị để xem.') + '</p></section>' + bangTinhNang();
       return;
     }
     var g = nhom();
@@ -273,7 +347,7 @@
       '<p class="hc-nhanxet">' + (S.lop ? '<b>' + esc(g.ten) + '</b> · ' : '') + nhanXet(cur, ntCo) + '</p>' +
       theTom(cur, prev, ntCo) + chuThich + '</section>' +
       '<section class="admin-section"><div class="admin-section-title">📈 8 tuần gần nhất' + (S.lop ? ' — ' + esc(g.ten) : '') + '</div>' + bieuDo(tuans) + bangTuan(tuans) + '</section>' +
-      bangLop() + bangHocSinh() +
+      bangLop() + bangTinhNang() + bangHocSinh() +
       '<p class="cs-chu-thich">Kết quả được giữ 5 phút — bấm Làm mới để đọc lại ngay. Chỉ trang quản trị xem được; học sinh không thấy tên hay số liệu của bạn khác.</p>';
   }
 
@@ -286,6 +360,8 @@
       try { localStorage.setItem(LOP_KEY, S.lop); } catch (er) { /* bo qua */ }
       ve();
     } else if (t.hasAttribute('data-hc-cy')) { S.canChuY = t.checked; ve(); }
+    else if (t.hasAttribute('data-tn-nhom')) { T.nhom = t.value; ve(); }
+    else if (t.hasAttribute('data-tn-0')) { T.chi0 = t.checked; ve(); }
   });
   function chonLop(v) {
     S.lop = v;
@@ -298,7 +374,13 @@
     if (!e.target.closest || !e.target.closest('#trHocChoi')) return;
     var t = e.target.closest('button, tr[data-hc-lop]');
     if (!t) return;
-    if (t.hasAttribute('data-hc-moi')) tai(true);
+    if (t.hasAttribute('data-hc-moi')) { tai(true); taiTN(true); }
+    else if (t.hasAttribute('data-tn-moi')) taiTN(true);
+    else if (t.hasAttribute('data-tn-n')) {
+      T.n = Number(t.getAttribute('data-tn-n')) || 7;
+      try { localStorage.setItem(TN_KEY, JSON.stringify({ n: T.n })); } catch (er) { /* bo qua */ }
+      ve();
+    }
     else if (t.hasAttribute('data-hc-tuan')) { S.tuan = t.getAttribute('data-hc-tuan'); ve(); }
     else if (t.hasAttribute('data-hc-sx')) {
       var k = t.getAttribute('data-hc-sx');
@@ -314,8 +396,12 @@
   // vua dang nhap xong ma tab nay dang mo -> tai
   var dash = $('#adminDash');
   if (dash && window.MutationObserver) {
-    new MutationObserver(function () { if (!dash.hidden && dangMo() && !S.d && !S.dang) tai(); }).observe(dash, { attributes: true, attributeFilter: ['hidden'] });
+    new MutationObserver(function () { if (!dash.hidden && dangMo()) { if (!S.d && !S.dang) tai(); if (!T.d && !T.dang) taiTN(); } }).observe(dash, { attributes: true, attributeFilter: ['hidden'] });
   }
 
-  window.__trHocChoi = { render: function () { ve(); if (!S.d || Date.now() - (S.d.taoLuc || 0) > 5 * 60 * 1000) tai(); } };
+  window.__trHocChoi = { render: function () {
+    ve();
+    if (!S.d || Date.now() - (S.d.taoLuc || 0) > 5 * 60 * 1000) tai();
+    if (!T.dang && (!T.d || Date.now() - (T.d.taoLuc || 0) > 5 * 60 * 1000)) taiTN();
+  } };
 })();

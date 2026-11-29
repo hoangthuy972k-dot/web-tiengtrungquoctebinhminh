@@ -1,0 +1,78 @@
+/* Tuoi het 💧 / Cho an het 🌽 (public/js/nong-trai-tuoihet.js) */
+.th-thanh {
+  position: fixed; left: 50%; bottom: 120px; z-index: 49; transform: translateX(-50%);
+  display: flex; gap: 8px; max-width: calc(100vw - 32px);
+}
+.th-thanh[hidden],
+body.co-bang .th-thanh, body.co-hoi .th-thanh, body.dang-tham .th-thanh, body.o-thi-tran .th-thanh, body.o-ho-cau .th-thanh,
+#ntNoi:not([hidden]) ~ .th-thanh, #ntThanhDat:not([hidden]) ~ .th-thanh { display: none; }
+.th-nut {
+  display: flex; align-items: center; gap: 6px; min-height: 44px; min-width: 0; padding: 4px 12px 4px 5px;
+  border-radius: 999px; border: 2.5px solid var(--vien, #2b1d3a); box-shadow: 0 3px 0 var(--vien, #2b1d3a);
+  font: inherit; color: var(--chu, #2b1d3a); text-align: left; cursor: pointer;
+  animation: th-vao 0.35s ease-out;
+}
+.th-nut[hidden] { display: none; }
+.th-nut:hover { transform: translateY(-2px); }
+.th-nut:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--vien, #2b1d3a); }
+.th-nut:disabled { opacity: 0.6; }
+.th-tuoi { background: #e1f5fe; }
+.th-an { background: #fff3c4; }
+.th-ic {
+  width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 50%;
+  background: #fff; border: 2px solid var(--vien, #2b1d3a); font-size: 1.05rem;
+}
+.th-chu { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.th-chu b { font-size: 0.86rem; font-weight: 900; white-space: nowrap; }
+.th-chu small { font-size: 0.7rem; font-weight: 700; color: var(--mo, #6b5a77); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@keyframes th-vao { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+body.nt-nhe .th-nut { animation: none; }
+
+/* trong bong noi o ruong */
+.nt-noi .th-noi { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 8px; background: #e1f5fe; text-align: left; }
+.nt-noi .th-noi .th-ic { width: 28px; height: 28px; }
+
+/* chip trong khung cau hoi tung o / tung con */
+.th-hoi {
+  display: block; width: 100%; margin: 6px 0 2px; padding: 8px 12px; min-height: 44px;
+  border-radius: 14px; border: 2px dashed var(--vien, #2b1d3a); background: #fff8d6;
+  font: inherit; font-size: 0.86rem; color: var(--chu, #2b1d3a); cursor: pointer;
+}
+.th-hoi small { color: var(--mo, #6b5a77); font-weight: 600; }
+.th-hoi:hover { background: #fff0b0; }
+
+/* luot cau hoi */
+.th-dau { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+.th-dau p { margin: 0; font-size: 0.88rem; color: var(--mo, #6b5a77); }
+.th-dau p b { color: var(--chu, #2b1d3a); }
+.th-ten {
+  display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 2px 12px 2px 2px;
+  border-radius: 999px; border: 2px solid var(--vien, #2b1d3a); background: #fff; font: inherit; font-size: 0.88rem; cursor: pointer;
+}
+.th-ten img { width: 30px; height: 30px; }
+.th-ten b { font-family: 'Noto Serif SC', serif; font-size: 1.05rem; }
+.th-tien { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.th-tien i {
+  min-width: 40px; height: 30px; padding: 0 6px; display: grid; place-items: center; border-radius: 10px;
+  border: 2px solid var(--vien, #2b1d3a); background: #f3ecdf; font-style: normal; font-weight: 900; font-size: 0.8rem; color: var(--mo, #6b5a77);
+}
+.th-tien i.dang { background: #fff; box-shadow: 0 0 0 3px #ffd54f; color: var(--chu, #2b1d3a); }
+.th-tien i.dung { background: #c8f2b8; color: var(--chu, #2b1d3a); }
+.th-tien i.sai { background: #ffd6d6; color: #c62828; }
+.th-lam { margin: 0; font-weight: 800; color: #0277bd; }
+.th-lam.sai { color: #c62828; }
+
+/* ket qua */
+.th-ket-ic { font-size: 2.6rem; line-height: 1; }
+.th-ket h2 { margin: 6px 0; }
+.th-ket-xp { display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 900; margin: 4px 0; }
+.th-ket-xp img { width: 24px; height: 24px; }
+.th-ket-con { color: var(--mo, #6b5a77); margin: 4px 0; }
+
+@media (max-width: 640px) {
+  .th-thanh { gap: 6px; max-width: calc(100vw - 16px); }
+  .th-nut { padding: 3px 10px 3px 4px; }
+  .th-ic { width: 28px; height: 28px; font-size: 0.95rem; }
+  .th-chu b { font-size: 0.8rem; }
+  .th-chu small { font-size: 0.64rem; }
+}

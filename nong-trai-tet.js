@@ -73,6 +73,7 @@ function giaiDoan(m, ngay) {
 /* ---------------- noi dung co dinh ---------------- */
 const tu = (zh, py, vn) => ({ zh, py, vn });
 // Do trang tri Tet ban trong mua (xu) + 2 mon doc quyen. Hinh /images/farm/<k>.svg
+// Gia ↔ dep: mon dat hon phai dep hon (tools/kiem-gia-nong-trai.js); 2026-11-29 phao 鞭炮 50 xu +7 = den long 45 xu -> +8.
 const TT_TET = {
   'tet-chunlian': { zh: '春联', py: 'chūnlián', vn: 'Câu đối Tết', lv: 1, xu: 60, dep: 9, doc: 1, tet: 1,
     mo: 'Dán hai bên cửa: 一帆风顺 yì fān fēng shùn (thuận buồm xuôi gió), 万事如意 wànshì rúyì (vạn sự như ý).' },
@@ -80,7 +81,7 @@ const TT_TET = {
     mo: '福倒了 fú dào le (chữ Phúc bị ngược) đọc giống 福到了 fú dào le (Phúc đến rồi!) — nên người ta cố ý dán ngược.' },
   'tet-denlong': { zh: '红灯笼', py: 'hóng dēnglong', vn: 'Đèn lồng đỏ', lv: 1, xu: 45, dep: 7, doc: 1, tet: 1,
     mo: 'Đèn lồng đỏ treo cửa — màu đỏ là màu may mắn, xua điều xui.' },
-  'tet-bianpao': { zh: '鞭炮', py: 'biānpào', vn: 'Dây pháo đỏ', lv: 1, xu: 50, dep: 7, doc: 1, tet: 1,
+  'tet-bianpao': { zh: '鞭炮', py: 'biānpào', vn: 'Dây pháo đỏ', lv: 1, xu: 50, dep: 8, doc: 1, tet: 1,
     mo: '放鞭炮 fàng biānpào — đốt pháo đón năm mới (ở đây chỉ là pháo trang trí, an toàn!).' },
   'tet-nianhua': { zh: '年画', py: 'niánhuà', vn: 'Tranh Tết', lv: 1, xu: 80, dep: 12, doc: 1, tet: 1,
     mo: 'Tranh Tết dán trong nhà — giống tranh Đông Hồ của Việt Nam: em bé ôm cá chép 年年有余.' },

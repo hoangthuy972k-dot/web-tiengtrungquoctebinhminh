@@ -129,9 +129,13 @@ const SP = {
   jinianpin: { zh: '纪念品', py: 'jìniànpǐn', vn: 'Quà lưu niệm hổ', ban: 200 },
   kongdan: { zh: '恐龙蛋', py: 'kǒnglóng dàn', vn: 'Trứng khủng long', ban: 300 },
   gaubong: { zh: '熊猫玩偶', py: 'xióngmāo wán\'ǒu', vn: 'Gấu bông gấu trúc', ban: 420 },
-  canjian: { zh: '蚕茧', py: 'cánjiǎn', vn: 'Kén tằm', ban: 150 },
-  maoniunai: { zh: '牦牛奶', py: 'máoniú nǎi', vn: 'Sữa bò Tây Tạng', ban: 200 },
-  kongqueyu: { zh: '孔雀羽毛', py: 'kǒngquè yǔmáo', vn: 'Lông chim công', ban: 480 },
+  // 2026-11-29: vat nuoi dat hon / cap cao hon phai cho san pham dang gia hon con re hon cung chu ky
+  // (truoc: tam 650 sao = 150 xu / 10 gio < su tu 250 sao = 160; bo Tay Tang 850 sao = 200 / 12 gio = ho 320 sao).
+  // Nay xu/gio tang theo gia: gau truc 21 < tam 22 < bo Tay Tang 22,5 < chim cong 23,3 (150→220, 200→270, 480→560)
+  // — xu that van bi chan boi han muc ban moi ngay (30 + 10 × sao hoc).
+  canjian: { zh: '蚕茧', py: 'cánjiǎn', vn: 'Kén tằm', ban: 220 },
+  maoniunai: { zh: '牦牛奶', py: 'máoniú nǎi', vn: 'Sữa bò Tây Tạng', ban: 270 },
+  kongqueyu: { zh: '孔雀羽毛', py: 'kǒngquè yǔmáo', vn: 'Lông chim công', ban: 560 },
 };
 Object.keys(CAY).forEach((k) => { SP[k] = { zh: CAY[k].zh, py: CAY[k].py, vn: CAY[k].vn, ban: CAY[k].ban }; if (CAY[k].hiem) SP[k].hiem = 1; });
 // Dot bien 突变 (2026-11-23, y tuong cua hoc sinh: "qua dot bien mau / gene, gia cao hon nhung khong nau an duoc"):
@@ -243,12 +247,16 @@ const SO_PY = ['', 'yì', 'liǎng', 'sān', 'sì', 'wǔ'];
 const LUONG_PY = { '袋': 'dài', '盒': 'hé', '块': 'kuài', '斤': 'jīn', '根': 'gēn', '棵': 'kē', '个': 'ge', '朵': 'duǒ', '瓶': 'píng', '碗': 'wǎn', '杯': 'bēi', '份': 'fèn', '盘': 'pán', '串': 'chuàn', '张': 'zhāng', '条': 'tiáo', '桌': 'zhuō', '节': 'jié', '包': 'bāo', '匹': 'pǐ' };
 
 // Do trang tri: tra bang sao hoac xu; dep = diem "dep" cua nong trai; w = 2 la vat 2x2
+// Quy tac gia (2026-11-29, kiem bang tools/kiem-gia-nong-trai.js): cung loai tien + cung kich thuoc, mon DAT HON (hoac bang gia
+// ma cap cao hon) phai DEP HON; sua lech thi tang dep mon dat (khong ha gia). Do xu loai nho deu 0,1 dep/xu
+// (rao 15→10 xu vi dep toi thieu la 1; da 1→2, bien 2→3); bu-nhin/tung 6→7, truc 7→8, xich-du 9→10, gieng 10→12, fengzheng 85→90, lm-jiuquqiao 160→200.
+// Vat 2×2 chiem 4 o nen dep/gia khong duoc kem xa vat 1×1 cung cap (cau 32→36).
 const TT = {
-  rao: { zh: '篱笆', py: 'líba', vn: 'Hàng rào ngang', lv: 1, xu: 15, dep: 1 },
-  'rao-doc': { zh: '篱笆', py: 'líba', vn: 'Hàng rào dọc', lv: 1, xu: 15, dep: 1 },
+  rao: { zh: '篱笆', py: 'líba', vn: 'Hàng rào ngang', lv: 1, xu: 10, dep: 1 },
+  'rao-doc': { zh: '篱笆', py: 'líba', vn: 'Hàng rào dọc', lv: 1, xu: 10, dep: 1 },
   duong: { zh: '石板路', py: 'shíbǎnlù', vn: 'Đường lát đá', lv: 1, xu: 10, dep: 1, phang: 1 },
-  da: { zh: '石头', py: 'shítou', vn: 'Hòn đá', lv: 1, xu: 20, dep: 1 },
-  bien: { zh: '木牌', py: 'mùpái', vn: 'Biển gỗ', lv: 1, xu: 30, dep: 2 },
+  da: { zh: '石头', py: 'shítou', vn: 'Hòn đá', lv: 1, xu: 20, dep: 2 },
+  bien: { zh: '木牌', py: 'mùpái', vn: 'Biển gỗ', lv: 1, xu: 30, dep: 3 },
   'hoa-do': { zh: '红花', py: 'hónghuā', vn: 'Luống hoa đỏ', lv: 1, sao: 4, dep: 3 },
   'hoa-vang': { zh: '菊花', py: 'júhuā', vn: 'Hoa cúc', lv: 1, sao: 4, dep: 3 },
   'hoa-tim': { zh: '紫花', py: 'zǐhuā', vn: 'Hoa tím', lv: 2, sao: 4, dep: 3 },
@@ -256,17 +264,17 @@ const TT = {
   ghe: { zh: '长椅', py: 'chángyǐ', vn: 'Ghế gỗ', lv: 2, sao: 8, dep: 5 },
   'den-long': { zh: '灯笼', py: 'dēnglong', vn: 'Đèn lồng', lv: 2, sao: 10, dep: 7 },
   'chau-hoa': { zh: '花盆', py: 'huāpén', vn: 'Chậu hoa sứ', lv: 3, sao: 8, dep: 5 },
-  'bu-nhin': { zh: '稻草人', py: 'dàocǎorén', vn: 'Bù nhìn', lv: 3, sao: 10, dep: 6 },
-  tung: { zh: '松树', py: 'sōngshù', vn: 'Cây thông', lv: 3, sao: 10, dep: 6 },
-  truc: { zh: '竹子', py: 'zhúzi', vn: 'Khóm trúc', lv: 3, sao: 12, dep: 7 },
+  'bu-nhin': { zh: '稻草人', py: 'dàocǎorén', vn: 'Bù nhìn', lv: 3, sao: 10, dep: 7 },
+  tung: { zh: '松树', py: 'sōngshù', vn: 'Cây thông', lv: 3, sao: 10, dep: 7 },
+  truc: { zh: '竹子', py: 'zhúzi', vn: 'Khóm trúc', lv: 3, sao: 12, dep: 8 },
   'cay-cam': { zh: '金橘', py: 'jīnjú', vn: 'Cây quất', lv: 4, sao: 12, dep: 8 },
   'cay-dao': { zh: '桃树', py: 'táoshù', vn: 'Cây hoa đào', lv: 4, sao: 15, dep: 10 },
-  'xich-du': { zh: '秋千', py: 'qiūqiān', vn: 'Xích đu', lv: 4, sao: 15, dep: 9 },
-  gieng: { zh: '水井', py: 'shuǐjǐng', vn: 'Giếng nước', lv: 5, sao: 18, dep: 10 },
+  'xich-du': { zh: '秋千', py: 'qiūqiān', vn: 'Xích đu', lv: 4, sao: 15, dep: 10 },
+  gieng: { zh: '水井', py: 'shuǐjǐng', vn: 'Giếng nước', lv: 5, sao: 18, dep: 12 },
   'ao-ca': { zh: '鱼塘', py: 'yútáng', vn: 'Ao cá', lv: 3, sao: 40, dep: 25, w: 2 },
   'coi-xay': { zh: '风车', py: 'fēngchē', vn: 'Cối xay gió', lv: 4, sao: 50, dep: 30, w: 2 },
   'cay-lon': { zh: '大树', py: 'dàshù', vn: 'Cây cổ thụ', lv: 5, sao: 45, dep: 28, w: 2 },
-  cau: { zh: '小桥', py: 'xiǎoqiáo', vn: 'Cầu nhỏ', lv: 5, sao: 55, dep: 32, w: 2 },
+  cau: { zh: '小桥', py: 'xiǎoqiáo', vn: 'Cầu nhỏ', lv: 5, sao: 55, dep: 36, w: 2 },
   dinh: { zh: '亭子', py: 'tíngzi', vn: 'Đình nghỉ mát', lv: 6, sao: 70, dep: 45, w: 2 },
   cong: { zh: '牌坊', py: 'páifāng', vn: 'Cổng làng', lv: 7, sao: 90, dep: 60, w: 2 },
   // Do trang tri quy: mo khoa o cap cao
@@ -280,13 +288,13 @@ const TT = {
   // Trang tri cap cao (2026-11-15)
   meihua: { zh: '梅花', py: 'méihuā', vn: 'Cây hoa mai đỏ', lv: 38, sao: 140, dep: 70 },
   jinlichi: { zh: '锦鲤池', py: 'jǐnlǐ chí', vn: 'Hồ cá koi', lv: 46, xu: 2500, dep: 120, w: 2 },
-  fengzheng: { zh: '风筝', py: 'fēngzheng', vn: 'Diều rồng', lv: 56, sao: 180, dep: 85 },
+  fengzheng: { zh: '风筝', py: 'fēngzheng', vn: 'Diều rồng', lv: 56, sao: 180, dep: 90 },
   fenghuang: { zh: '凤凰', py: 'fènghuáng', vn: 'Tượng phượng hoàng', lv: 76, sao: 300, dep: 140 },
   // Diem dep cong trinh moc: tang dan theo cap va khong thap hon do cung gia (2026-11-29: hoc sinh thay 天坛 600 sao = 宫殿 400 sao +220)
   // Cong trinh moc cap (moc: 1): chi mua o cua hang khi DU CAP, moi em 1 cai; doc: 1 de KHONG roi ra o
   // vong quay / hop qua / dau gia he thong (cac kho ngau nhien deu bo qua do doc quyen)
   'lm-yuedongmen': { zh: '月洞门', py: 'yuèdòngmén', vn: 'Cổng trăng', lv: 35, xu: 3000, dep: 130, w: 2, moc: 1, doc: 1 },
-  'lm-jiuquqiao': { zh: '九曲桥', py: 'jiǔqū qiáo', vn: 'Cầu chín khúc', lv: 40, xu: 5000, dep: 160, w: 2, moc: 1, doc: 1 },
+  'lm-jiuquqiao': { zh: '九曲桥', py: 'jiǔqū qiáo', vn: 'Cầu chín khúc', lv: 40, xu: 5000, dep: 200, w: 2, moc: 1, doc: 1 },
   'lm-tiantan': { zh: '天坛', py: 'Tiāntán', vn: 'Thiên Đàn', lv: 50, sao: 600, dep: 330, w: 2, moc: 1, doc: 1 },
   'lm-changcheng': { zh: '长城', py: 'Chángchéng', vn: 'Đoạn Vạn Lý Trường Thành', lv: 60, xu: 10000, dep: 380, w: 2, moc: 1, doc: 1 },
   'lm-jiulongbi': { zh: '九龙壁', py: 'jiǔlóngbì', vn: 'Bức tường chín rồng', lv: 70, sao: 900, dep: 500, w: 2, moc: 1, doc: 1 },
@@ -352,11 +360,13 @@ const BAN_CO_BAN = 30, BAN_MOI_SAO = 10;
 const toiDaBan = (homNay, lv) => Math.round((BAN_CO_BAN + BAN_MOI_SAO * homNay) * heSoBanCap(lv || 1));
 
 // Nha: nang cap 1 -> 2 -> 3
+// 2026-11-29: dep THEM moi sao khi nang nha >= ~0,4 (do trang tri cung cap ~0,6/sao; nha khong ton them o dat nen thap hon chut).
+// Truoc do 120 sao chi +30, 300 sao chi +60 (0,2–0,25/sao — kem xa Cong lang 90 sao +60) -> dep 40→60, 100→180.
 const NHA = [
   null,
   { zh: '小房子', py: 'xiǎo fángzi', vn: 'Nhà nhỏ', dep: 10 },
-  { zh: '新房子', py: 'xīn fángzi', vn: 'Nhà có hiên', lv: 5, sao: 120, dep: 40 },
-  { zh: '大房子', py: 'dà fángzi', vn: 'Nhà hai tầng', lv: 8, sao: 300, dep: 100 },
+  { zh: '新房子', py: 'xīn fángzi', vn: 'Nhà có hiên', lv: 5, sao: 120, dep: 60 },
+  { zh: '大房子', py: 'dà fángzi', vn: 'Nhà hai tầng', lv: 8, sao: 300, dep: 180 },
 ];
 const KHO = { zh: '仓库', py: 'cāngkù', vn: 'Nhà kho', dep: 5 };
 const O_DAT = { zh: '田', py: 'tián', vn: 'Ô ruộng' };
@@ -3076,7 +3086,7 @@ module.exports = function ganNongTrai(app, d) {
   // bon mua 春夏秋冬, hoi cho nong san tuan. hKt.HE_SO_CAY / HE_SO_BAN: diem moc he so (xem tren).
   hKt.HE_SO_CAY = HE_SO_CAY; hKt.HE_SO_BAN = HE_SO_BAN; hKt.CHAN_CHUOT = CHAN_CHUOT;
   // 2026-11-24: + le hoi Tet 春节, hom thu lang 信箱, ban tin thoi tiet 天气预报, bao tang nong trai 博物馆
-  ['nong-trai-thucung', 'nong-trai-chodem', 'nong-trai-bonmua', 'nong-trai-hoicho', 'nong-trai-tet', 'nong-trai-homthu', 'nong-trai-thoitiet', 'nong-trai-baotang', 'nong-trai-thuthachlop'].forEach((ten) => {
+  ['nong-trai-thucung', 'nong-trai-chodem', 'nong-trai-bonmua', 'nong-trai-hoicho', 'nong-trai-tet', 'nong-trai-homthu', 'nong-trai-thoitiet', 'nong-trai-baotang', 'nong-trai-thuthachlop', 'nong-trai-tuoihet'].forEach((ten) => {
     let m = null;
     try { m = require('./' + ten); } catch (e) {
       if (e.code === 'MODULE_NOT_FOUND' && String(e.message).indexOf("'./" + ten + "'") >= 0) return;

@@ -235,5 +235,31 @@ console.log('×2 thu hoach: 10 o -> ' + VQ_X2_O + ' o gap doi, lan sau binh thuo
   console.log('Nguoi tuyet dap to: ' + tieu + ' bong tuyet / ' + (Nt.CO_TOI_DA - 1) + ' co, +' + xp + ' XP, diem dep toi da +' + (Nt.CO_TOI_DA - 1) + ' / nguoi tuyet, khong xu ✓');
 }
 
+// ---- Tuoi het / Cho an het (nong-trai-tuoihet.js): XP moi o / con khong hon cach tung cai, moi luot co tran, het luot / ngay ----
+{
+  const Th = require(path.join(__dirname, '..', 'nong-trai-tuoihet.js'));
+  const { tuoiO, choAn, soCau } = Th._thu;
+  if (Th.XP_O > Th.LE.tuoi.xp || Th.XP_CON > Th.LE.an.xp) sai('tuoi het: XP moi o / con cao hon cach tung cai');
+  if (Th.CON_MOI_CAU / Th.LE.an.cau > 1 || Th.O_MOI_CAU > 3) sai('tuoi het: 1 cau lam qua nhieu o / con');
+  const now = Date.now(), o = [];
+  for (let i = 0; i < 20; i++) o.push({ id: i + 1, k: 'o', c: 'carot', h: now + (i + 1) * 60000 });
+  o.push({ id: 30, k: 'o', c: 'carot', h: now + 99 * 60000, t: 1 }, { id: 31, k: 'o', c: 'carot', h: now - 1000 }, { id: 32, k: 'o' });
+  for (let i = 0; i < 8; i++) o.push({ id: 40 + i, k: 'ga', h: null });
+  const f = { o, kho: { siliao: 3 } };
+  let xpLuot = 0, oLuot = 0, conLuot = 0;
+  // ca luot dung het: toi da SO_CAU cau x O_MOI_CAU o
+  for (let c = 0; c < soCau('tuoi', 20); c++) { const n = tuoiO(f, now, Th.O_MOI_CAU).length; oLuot += n; xpLuot += n * Th.XP_O; }
+  if (soCau('tuoi', 20) !== Th.SO_CAU || oLuot !== Th.SO_CAU * Th.O_MOI_CAU) sai('tuoi het: 1 luot tuoi ' + oLuot + ' o');
+  if (o.find((x) => x.id === 30).h !== now + 99 * 60000 || o.find((x) => x.id === 31).t || o.find((x) => x.id === 32).t) sai('tuoi het: tuoi o da tuoi / da chin / dat trong');
+  if (o.find((x) => x.id === 20).h !== now + Math.round(20 * 60000 * 0.6) || o.find((x) => x.id === 1).t) sai('tuoi het: phai tuoi o con lau chin nhat truoc, con 60% thoi gian');
+  for (let c = 0; c < soCau('an', 8); c++) { const r = choAn(f, now, Th.CON_MOI_CAU, CON, 60000, 1, 1); conLuot += r.ids.length; xpLuot += r.ids.length * Th.XP_CON; }
+  if (conLuot !== Th.SO_CAU * Th.CON_MOI_CAU || f.kho.siliao || o.filter((x) => x.sl).length !== 3) sai('tuoi het: cho an ' + conLuot + ' con, 饲料 con ' + f.kho.siliao);
+  if (o.filter((x) => x.k === 'ga' && x.h).some((x) => x.h !== now + CON.ga.phut * 60000)) sai('tuoi het: thoi gian vat nuoi sai');
+  const ngay = Th.LUOT_NGAY * Th.SO_CAU * Math.max(Th.O_MOI_CAU * Th.XP_O, Th.CON_MOI_CAU * Th.XP_CON);
+  if (ngay > 500) sai('tuoi het: XP toi da / ngay ' + ngay);
+  console.log('Tuoi het: 1 luot ' + Th.SO_CAU + ' cau -> toi da ' + oLuot + ' o (+' + oLuot * Th.XP_O + ' XP) / ' + conLuot + ' con (+' + conLuot * Th.XP_CON + ' XP), khong xu; ' +
+    Th.LUOT_NGAY + ' luot / ngay (tran ' + ngay + ' XP, thuc te bi gioi han boi so o / con) ✓');
+}
+
 console.log(loi ? loi + ' LOI ✗' : 'Tat ca dung ✓');
 process.exit(loi ? 1 : 0);

@@ -65,13 +65,17 @@ const NC_VT = {
   thu: { zh: '收割工', py: 'shōugē gōng', vn: 'Người thu hoạch', luong: 15, viec: 'Thu hoạch ruộng đã chín' },
   chan: { zh: '饲养员', py: 'sìyǎngyuán', vn: 'Người chăn nuôi', luong: 12, viec: 'Nhặt sản phẩm của vật nuôi' },
   van: { zh: '运输工', py: 'yùnshū gōng', vn: 'Người vận chuyển', luong: 10, viec: 'Chở hàng nhà máy làm xong về kho, giao đơn hằng ngày đủ hàng' },
+  // 2026-11-29 (hoc sinh xin): tuoi nuoc / cho an giup — co gioi han moi ngay, khong duoc xp (xp chi khi em tu tra loi cau hoi)
+  tuoi: { zh: '浇水工', py: 'jiāoshuǐ gōng', vn: 'Người tưới nước', luong: 10, viec: 'Tưới ruộng đang lớn (tối đa 20 ô mỗi ngày)' },
+  an: { zh: '喂食员', py: 'wèishíyuán', vn: 'Người cho ăn', luong: 12, viec: 'Cho vật nuôi đang đói ăn (tối đa 15 con mỗi ngày)' },
 };
+const NC_TUOI_NGAY = 20, NC_AN_NGAY = 15;
 const NC_TEN = [
   { zh: '阿福', py: 'Ā Fú' }, { zh: '小莲', py: 'Xiǎo Lián' }, { zh: '大壮', py: 'Dà Zhuàng' },
   { zh: '阿兰', py: 'Ā Lán' }, { zh: '小虎', py: 'Xiǎo Hǔ' }, { zh: '老陈', py: 'Lǎo Chén' },
 ];
 const NC_SAO = 10, NC_THUE = 40, NC_VUI_DAU = 70, NC_LOG = 40;
-const soNc = (lv) => (lv >= 11 ? 3 : lv >= 9 ? 2 : lv >= 7 ? 1 : 0);
+const soNc = (lv) => (lv >= 20 ? 5 : lv >= 15 ? 4 : lv >= 11 ? 3 : lv >= 9 ? 2 : lv >= 7 ? 1 : 0);
 
 // ---- Xuat khau sang cac vung dat ----
 const XK_HANG = {
@@ -310,7 +314,7 @@ function gan(app, d, h, c) {
     const tom = [];
     let dacSanEm = null;
     for (const w of n.ds.slice()) {
-      const st = n.ngay.w[w.id] = n.ngay.w[w.id] || { tt: '', thu: 0, nhat: 0, giao: 0, xg: 0 };
+      const st = n.ngay.w[w.id] = n.ngay.w[w.id] || { tt: '', thu: 0, nhat: 0, giao: 0, xg: 0, tuoi: 0, an: 0 };
       if (homNay < NC_SAO) {
         if (!st.tt) { st.tt = 'nghi'; ghiLog(f, w, 'nghỉ phép hôm nay (em chưa học đủ ' + NC_SAO + ' sao) — không lấy lương'); doi = true; }
         continue;
@@ -348,6 +352,20 @@ function gan(app, d, h, c) {
           if (h.suKien) h.suKien(f, 'nhat', ds.length);
           ghiLog(f, w, 'nhặt sản phẩm của ' + ds.length + ' con vật'); tom.push({ s: w.ten.zh + ' nhặt ' + ds.length + ' sản phẩm', sp: cong.sp });
         }
+      } else if (w.vt === 'tuoi') {
+        const con = NC_TUOI_NGAY - (st.tuoi || 0);
+        if (con > 0 && !h.taiHieu(f, 'khongTuoi')) {
+          const ds = f.o.filter((o) => o.k === 'o' && o.c && o.h > now && !o.t).slice(0, con);
+          ds.forEach((o) => { o.t = 1; o.h = now + Math.round((o.h - now) * 0.6); });
+          if (ds.length) { st.tuoi = (st.tuoi || 0) + ds.length; doi = true; ghiLog(f, w, 'tưới ' + ds.length + ' ô ruộng'); tom.push({ s: w.ten.zh + ' tưới ' + ds.length + ' ô ruộng 💧' }); }
+        }
+      } else if (w.vt === 'an') {
+        const con = NC_AN_NGAY - (st.an || 0);
+        if (con > 0) {
+          const ds = f.o.filter((o) => h.CON[o.k] && !o.h).slice(0, con);
+          ds.forEach((o) => { o.h = now + Math.round(h.CON[o.k].phut * h.PHUT * h.heSoTai(f, 'con')); });
+          if (ds.length) { st.an = (st.an || 0) + ds.length; doi = true; ghiLog(f, w, 'cho ' + ds.length + ' con vật ăn'); tom.push({ s: w.ten.zh + ' cho ' + ds.length + ' con vật ăn 🌽' }); }
+        }
       } else if (w.vt === 'van') {
         const ra = thuXong(f), so = Object.values(ra).reduce((s, m) => s + m, 0);
         if (so) { st.xg += so; doi = true; ghiLog(f, w, 'chở ' + so + ' mẻ hàng nhà máy về kho'); tom.push({ s: w.ten.zh + ' chở ' + so + ' mẻ hàng về kho', sp: ra }); }
@@ -364,10 +382,10 @@ function gan(app, d, h, c) {
     const n = f.nc;
     if (!n || !n.ds || !n.ds.length) return [];
     const hom = ngay(), dau = Date.parse(hom + 'T00:00:00Z') - 7 * 3600000;
-    return n.ds.slice(0, 3).map((w) => {
+    return n.ds.slice(0, 5).map((w) => {
       const st = n.ngay && n.ngay.d === hom ? n.ngay.w[w.id] : null;
       const x = { id: w.id, vt: w.vt, ten: w.ten, vui: w.vui == null ? NC_VUI_DAU : w.vui, tt: st ? st.tt : '',
-        hom: { thu: st ? st.thu || 0 : 0, nhat: st ? st.nhat || 0 : 0, giao: st ? st.giao || 0 : 0, xg: st ? st.xg || 0 : 0 } };
+        hom: { thu: st ? st.thu || 0 : 0, nhat: st ? st.nhat || 0 : 0, giao: st ? st.giao || 0 : 0, xg: st ? st.xg || 0 : 0, tuoi: st ? st.tuoi || 0 : 0, an: st ? st.an || 0 : 0 } };
       if (rieng) x.log = (n.log || []).filter((e) => e.id === w.id && e.t >= dau).slice(0, 4).map((e) => e.s);
       return x;
     });
@@ -375,10 +393,10 @@ function gan(app, d, h, c) {
   function ncChoHs(f, lv, homNay) {
     const n = nc(f), hom = ngay();
     return {
-      sao: NC_SAO, homNay, toiDa: soNc(lv), thue: NC_THUE, vt: NC_VT, capMo: [7, 9, 11],
+      sao: NC_SAO, homNay, toiDa: soNc(lv), thue: NC_THUE, vt: NC_VT, capMo: [7, 9, 11, 15, 20], tuoiNgay: NC_TUOI_NGAY, anNgay: NC_AN_NGAY,
       ds: n.ds.map((w) => {
         const st = n.ngay && n.ngay.d === hom ? n.ngay.w[w.id] || null : null;
-        return { id: w.id, vt: w.vt, ten: w.ten, av: w.av, vui: w.vui, bd: w.bd, hom: st || { tt: homNay >= NC_SAO ? '' : 'nghi', thu: 0, nhat: 0, giao: 0, xg: 0 } };
+        return { id: w.id, vt: w.vt, ten: w.ten, av: w.av, vui: w.vui, bd: w.bd, hom: st || { tt: homNay >= NC_SAO ? '' : 'nghi', thu: 0, nhat: 0, giao: 0, xg: 0, tuoi: 0, an: 0 } };
       }),
       log: n.log.slice(0, 25),
     };
@@ -401,7 +419,7 @@ function gan(app, d, h, c) {
       if (a === 'thue') {
         const vt = String(b.vt || '');
         if (!NC_VT[vt]) throw loi('Không có việc này.');
-        if (n.ds.length >= soNc(lv)) throw loi('Cấp ' + lv + ' thuê tối đa ' + soNc(lv) + ' người (cấp 9: 2 người, cấp 11: 3 người).');
+        if (n.ds.length >= soNc(lv)) throw loi('Cấp ' + lv + ' thuê tối đa ' + soNc(lv) + ' người (cấp 9: 2 người, cấp 11: 3, cấp 15: 4, cấp 20: 5).');
         if (f.xu < NC_THUE) throw loi('Cần ' + NC_THUE + ' xu tiền thuê.');
         f.xu -= NC_THUE;
         const daCo = n.ds.map((w) => w.ten.zh);

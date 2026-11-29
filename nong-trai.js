@@ -725,7 +725,7 @@ const MO_TN = {
   cho: { lv: 3, zh: '农贸市场', vn: 'Chợ nông sản', gt: 'Giá ở chợ lên xuống theo cung cầu cả lớp: nhiều bạn bán thì giá giảm, nhiều bạn mua thì giá tăng. Bán đúng lúc giá cao (vẫn tính hạn mức bán ngày), mua hạt giống, đường, muối, thức ăn chăn nuôi.' },
   xuong: { lv: 5, zh: '加工厂', vn: 'Nhà máy chế biến', gt: 'Xây cối xay bột, lò bánh, xưởng sữa, xưởng nước ép: biến nông sản thành hàng chế biến đắt hơn — cần cho nhà hàng, đơn hàng và xuất khẩu. Muốn làm nhanh? Trả lời 1–3 câu từ bài đã học.' },
   tiem: { lv: 6, zh: '我的小店', vn: 'Cửa hàng riêng', gt: 'Mở tiệm riêng: bày hàng với giá trong khoảng ±30% giá chợ, các bạn cùng lớp vào mua. Chợ thu phí 5%; hàng bày quá 48 giờ tự về kho.' },
-  nc: { lv: 7, zh: '雇工', vn: 'Nhân công', gt: 'Thuê người thu hoạch, người chăn nuôi, người vận chuyển. Họ chỉ đi làm vào ngày em học đủ 10 sao (ngày em không học, họ nghỉ phép và không lấy lương). Tưới nước, cho ăn vẫn là việc của em!' },
+  nc: { lv: 7, zh: '雇工', vn: 'Nhân công', gt: 'Thuê người thu hoạch, chăn nuôi, vận chuyển, tưới nước, cho ăn. Họ chỉ đi làm vào ngày em học đủ 10 sao (ngày em không học, họ nghỉ phép và không lấy lương). Người tưới nước / cho ăn làm giúp có giới hạn mỗi ngày và không được kinh nghiệm như khi em tự trả lời câu hỏi.' },
   xk: { lv: 8, zh: '出口', vn: 'Xuất khẩu', gt: 'Chở hàng sang các vùng đất trên Bản đồ phiêu lưu: mỗi tuần mỗi vùng cần hàng khác nhau, trả thêm 20–60%. Giấy tờ là câu hỏi tiếng Trung theo kiểu của vùng đất — trả lời đúng mới xuất hàng được.' },
   // them 2026-11-14 (tu thien / tang qua cho ban) — xem nong-trai-tuthien.js
   qt: { lv: 2, zh: '爱心礼物', vn: 'Từ thiện · Tặng quà cho bạn', gt: 'Tặng xu, nông sản trong kho hoặc hạt giống cho bạn cùng lớp, kèm một lời chúc tiếng Trung. Bạn nhận quà bấm “Cảm ơn 谢谢！” thì em được +1 ❤. Hàng quý và hàng mua ở chợ không tặng được.' },
@@ -3066,6 +3066,7 @@ module.exports = function ganNongTrai(app, d) {
     MO_TN, SP, CAY, CON, TT, CA, MON, HANG, LUONG, LUONG_PY, CON_TOI_DA, CAY_HIEM, BAN_MOI_SAO, Ktbc, CauHoi, CATALOG, NHOM_TT: null, datDuoc, rong, suKien, suKienHook, TIN_BAN_NGAY, TIN_NGAY,
     // cap cao 31–100 (nong-trai-capcao.js)
     deChuHanKt, cungLop, DO_KHO, doKho, BAC, bacCua, XP_LV, LV_TOI_DA, thuongCap, MOC_CAP, DAT, NHA,
+    taiHieu, heSoTai, PHUT, // nhan cong tuoi nuoc / cho an (nong-trai-xuong.js)
   };
   const phieuLuu = require('./nong-trai-phieuluu')(app, d, hKt, chung);
   hKt.phieuLuu = phieuLuu;

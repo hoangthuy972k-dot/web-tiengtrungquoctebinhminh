@@ -614,26 +614,26 @@
     html += '<div class="kt-nc-ds">' + d.ds.map(function (w) {
       var vt = d.vt[w.vt], st = TT_NC[w.hom.tt] || TT_NC[''], vui = Math.max(0, Math.min(100, w.vui || 0));
       var av = '';
-      if (window.NhanVat) { var cf = NhanVat.macDinh(w.av); cf = NhanVat.doiGioiTinh(cf, /^(大壮|小虎|老陈|阿福)$/.test(w.ten.zh) ? 'nam' : ''); cf.mu = w.vt === 'thu' ? 'nonla' : w.vt === 'van' ? 'luoi' : cf.mu; av = NhanVat.svg(cf); }
+      if (window.NhanVat) { var cf = NhanVat.macDinh(w.av); cf = NhanVat.doiGioiTinh(cf, /^(大壮|小虎|老陈|阿福)$/.test(w.ten.zh) ? 'nam' : ''); cf.mu = w.vt === 'thu' || w.vt === 'tuoi' ? 'nonla' : w.vt === 'van' ? 'luoi' : cf.mu; av = NhanVat.svg(cf); }
       return '<section class="kt-nc"><span class="kt-av to">' + av + '</span><div><b lang="zh">' + esc(w.ten.zh) + '</b> <small>' + esc(w.ten.py) + '</small>' +
         '<p>' + esc(vt.vn) + ' <span lang="zh">' + esc(vt.zh) + '</span> · ' + vt.luong + ' xu/ngày học</p>' +
         '<p class="kt-nc-tt ' + st[1] + '">' + st[0] + '</p>' +
         '<div class="kt-vui" title="Tâm trạng ' + vui + '/100"><span>' + (vui >= 60 ? '😊' : vui >= 30 ? '😐' : '😟') + '</span><i style="width:' + vui + '%"></i></div>' +
-        '<p class="kt-nho">Hôm nay: ' + (w.vt === 'thu' ? w.hom.thu + ' ô thu hoạch' : w.vt === 'chan' ? w.hom.nhat + ' sản phẩm' : w.hom.xg + ' mẻ hàng · ' + w.hom.giao + ' đơn') + '</p></div>' +
+        '<p class="kt-nho">Hôm nay: ' + (w.vt === 'thu' ? w.hom.thu + ' ô thu hoạch' : w.vt === 'chan' ? w.hom.nhat + ' sản phẩm' : w.vt === 'tuoi' ? (w.hom.tuoi || 0) + '/' + (d.tuoiNgay || 20) + ' ô đã tưới' : w.vt === 'an' ? (w.hom.an || 0) + '/' + (d.anNgay || 15) + ' con đã cho ăn' : w.hom.xg + ' mẻ hàng · ' + w.hom.giao + ' đơn') + '</p></div>' +
         '<button type="button" class="nt-nut nt-nut-nho" data-nc-cho="' + w.id + '">Cho nghỉ</button></section>';
     }).join('') + '</div>';
     if (d.ds.length < d.toiDa) {
       html += '<h3 class="kt-h3">Thuê thêm (' + d.ds.length + '/' + d.toiDa + ' người · tiền thuê ' + d.thue + ' xu)</h3><div class="kt-luoi">' + Object.keys(d.vt).map(function (k) {
         var v = d.vt[k];
-        return '<div class="kt-o kt-thue"><span class="kt-nc-ic">' + (k === 'thu' ? '🌾' : k === 'chan' ? '🐄' : '🚚') + '</span><b>' + esc(v.vn) + '</b><small lang="zh">' + esc(v.zh) + ' ' + esc(v.py) + '</small>' +
+        return '<div class="kt-o kt-thue"><span class="kt-nc-ic">' + ({ thu: '🌾', chan: '🐄', van: '🚚', tuoi: '💧', an: '🌽' }[k] || '👷') + '</span><b>' + esc(v.vn) + '</b><small lang="zh">' + esc(v.zh) + ' ' + esc(v.py) + '</small>' +
           '<small>' + esc(v.viec) + '</small><small>Lương ' + v.luong + ' xu / ngày em học</small><button type="button" class="nt-nut nt-nut-nho nt-nut-xanh" data-nc-thue="' + k + '">Thuê</button></div>';
       }).join('') + '</div>';
-    } else html += '<p class="kt-nho">Cấp ' + N.capEm() + ' thuê tối đa ' + d.toiDa + ' người (cấp 7: 1 · cấp 9: 2 · cấp 11: 3).</p>';
+    } else html += '<p class="kt-nho">Cấp ' + N.capEm() + ' thuê tối đa ' + d.toiDa + ' người (cấp 7: 1 · cấp 9: 2 · cấp 11: 3 · cấp 15: 4 · cấp 20: 5).</p>';
     html += '<h3 class="kt-h3">Sổ công việc</h3><ul class="kt-log">' + (d.log.length ? d.log.map(function (e) {
       var t = new Date(e.t + 7 * 3600000);
       return '<li><time>' + ('0' + t.getUTCHours()).slice(-2) + ':' + ('0' + t.getUTCMinutes()).slice(-2) + ' ' + t.getUTCDate() + '/' + (t.getUTCMonth() + 1) + '</time> <b lang="zh">' + esc(e.ai) + '</b> ' + esc(e.s) + '</li>';
     }).join('') : '<li>Chưa có việc gì.</li>') + '</ul>' +
-      '<p class="nt-meo">Nhân công không tưới nước, không cho vật nuôi ăn — đó là việc của em (trả lời câu hỏi). Không trả được lương thì họ buồn; buồn quá sẽ xin nghỉ.</p>';
+      '<p class="nt-meo">💧 Người tưới nước tưới tối đa ' + (d.tuoiNgay || 20) + ' ô, 🌽 người cho ăn cho tối đa ' + (d.anNgay || 15) + ' con mỗi ngày (khi em mở nông trại). Việc họ làm không được kinh nghiệm — em tự trả lời câu hỏi để tưới / cho ăn vẫn được kinh nghiệm và ôn bài. Không trả được lương thì họ buồn; buồn quá sẽ xin nghỉ.</p>';
     than.innerHTML = html;
     $all('[data-nc-thue]', than).forEach(function (b) {
       b.addEventListener('click', function () {
@@ -657,11 +657,11 @@
   });
 
   /* ================= 5b) NHAN CONG TREN NONG TRAI =================
-     Moi nguoi lam la 1 hinh nho di lai tren ban do (toi da 3). Chi de nhin: may chu quyet dinh viec da lam
+     Moi nguoi lam la 1 hinh nho di lai tren ban do (toi da 5). Chi de nhin: may chu quyet dinh viec da lam
      (st.kt.nc: trang thai + so viec hom nay); o day chi cho ho di giua ruong / chuong / nha may - kho va hien bong bong.
      Ngay nghi phep: ngoi canh nha, bong bong 💤. Chi dung transform (translate) + keyframes; tab an thi dung. */
   var V = '#2b1d3a';
-  var NC_MAU = { thu: ['#7cc456', '#ffd54f'], chan: ['#64b5f6', '#1e88e5'], van: ['#ffb74d', '#e65100'] };
+  var NC_MAU = { thu: ['#7cc456', '#ffd54f'], chan: ['#64b5f6', '#1e88e5'], van: ['#ffb74d', '#e65100'], tuoi: ['#4dd0e1', '#00838f'], an: ['#ffb300', '#8d6e63'] };
   function ncSvg(vt) {
     var m = NC_MAU[vt] || NC_MAU.thu, s = '<svg viewBox="0 0 64 84" aria-hidden="true">' +
       '<ellipse cx="32" cy="80" rx="15" ry="3.5" fill="#000" opacity=".16"/>';
@@ -685,6 +685,9 @@
     // do nghe: gio lua (thu hoach) / xo sua (chan nuoi) / tay day xe (van chuyen)
     if (vt === 'thu') s += '<g class="nc-do"><path d="M40 52H56L53 64H43Z" fill="#c98a5a" stroke="' + V + '" stroke-width="2.4" stroke-linejoin="round"/><path d="M41 52Q48 40 55 52" fill="none" stroke="' + V + '" stroke-width="2.2"/>' +
       '<path d="M44 52V46M48 52V44M52 52V46" stroke="#ffd54f" stroke-width="2.6" stroke-linecap="round"/><path d="M42 48L44 52" stroke="' + V + '" stroke-width="0"/></g>';
+    if (vt === 'tuoi') s += '<g class="nc-do"><path d="M42 54H54V68H42Z" fill="#4fc3f7" stroke="' + V + '" stroke-width="2.4" stroke-linejoin="round"/><path d="M54 58L62 52" stroke="' + V + '" stroke-width="5" stroke-linecap="round"/><path d="M54 58L62 52" stroke="#4fc3f7" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<path d="M44 54Q48 46 52 54" fill="none" stroke="' + V + '" stroke-width="2.2"/><circle cx="63" cy="56" r="1.4" fill="#29b6f6"/><circle cx="61" cy="60" r="1.2" fill="#29b6f6"/></g>';
+    if (vt === 'an') s += '<g class="nc-do"><path d="M41 54H57L54 68H44Z" fill="#a1887f" stroke="' + V + '" stroke-width="2.4" stroke-linejoin="round"/><path d="M43 54Q49 47 55 54" fill="#ffd54f" stroke="' + V + '" stroke-width="2"/><circle cx="47" cy="52" r="1.4" fill="#ff8f00"/><circle cx="51" cy="51" r="1.4" fill="#ff8f00"/></g>';
     if (vt === 'chan') s += '<g class="nc-do"><path d="M42 54H56L54 68H44Z" fill="#cfd8dc" stroke="' + V + '" stroke-width="2.4" stroke-linejoin="round"/><path d="M42 54Q49 44 56 54" fill="none" stroke="' + V + '" stroke-width="2.2"/><path d="M44 57H54" stroke="#fff" stroke-width="2.6"/></g>';
     s += '<path d="M42 46Q46 50 ' + (vt === 'van' ? '36 55' : '46 54') + '" fill="none" stroke="' + V + '" stroke-width="6" stroke-linecap="round"/><path d="M42 46Q46 50 ' + (vt === 'van' ? '36 55' : '46 54') + '" fill="none" stroke="' + m[0] + '" stroke-width="2.8" stroke-linecap="round"/>';
     return s + '</g></svg>';
@@ -703,8 +706,8 @@
   // cac diem lam viec theo vai tro (toa do o, co the le)
   function ncDich(d, w) {
     var c = S.cat, ds = [];
-    if (w.vt === 'thu') d.o.forEach(function (o) { if (o.k === 'o') ds.push([o.x, o.y + 0.1]); });
-    else if (w.vt === 'chan') d.o.forEach(function (o) { if (c.CON[o.k]) ds.push([o.x + 0.55, o.y + 0.15]); });
+    if (w.vt === 'thu' || w.vt === 'tuoi') d.o.forEach(function (o) { if (o.k === 'o') ds.push([o.x, o.y + 0.1]); });
+    else if (w.vt === 'chan' || w.vt === 'an') d.o.forEach(function (o) { if (c.CON[o.k]) ds.push([o.x + 0.55, o.y + 0.15]); });
     else d.o.forEach(function (o) { if (o.k === 'kho' || N.xgCua(o.k)) ds.push([o.x + 0.5, o.y + 1.25]); });
     if (!ds.length) { var nha = d.o.filter(function (o) { return o.k === 'nha'; })[0] || { x: 1, y: 1 }; ds.push([nha.x + 1, nha.y + 2.2], [nha.x + 2.5, nha.y + 2.4]); }
     return ds.filter(function (p) { return p[0] >= 0 && p[1] >= 0 && p[0] <= d.kich.w - 0.5 && p[1] <= d.kich.h - 0.6; });
@@ -713,6 +716,8 @@
     var h = w.hom || {};
     if (w.vt === 'thu') return h.thu ? '🌾 +' + h.thu : '';
     if (w.vt === 'chan') return h.nhat ? '🥚 +' + h.nhat : '';
+    if (w.vt === 'tuoi') return h.tuoi ? '💧 +' + h.tuoi : '';
+    if (w.vt === 'an') return h.an ? '🌽 +' + h.an : '';
     return h.xg && (!h.giao || Math.random() < 0.6) ? '📦 → kho' : h.giao ? '🧾 +' + h.giao + ' đơn' : '';
   }
   function ncDat(n, ms) {
@@ -735,7 +740,7 @@
   function veNcf() {
     var d = N.duLieuBanDo(), dat = $('#ntDat');
     if (!d || !dat || !S.cat) return;
-    var boi = S.tham ? 'tham:' + S.tham.id : 'nha', ws = ncDuLieu().slice(0, 3);
+    var boi = S.tham ? 'tham:' + S.tham.id : 'nha', ws = ncDuLieu().slice(0, 5);
     var cu = boi === NCF.boi ? NCF.ds : [];
     NCF.boi = boi;
     NCF.ds = ws.map(function (w, i) {

@@ -54,7 +54,7 @@
   }
   function bangTinhNang() {
     var d = T.d;
-    var dau = '<section class="admin-section" id="hcTinhNang"><div class="admin-section-title">🧩 Tính năng nông trại được dùng</div>' +
+    var dau = '<section class="admin-section" id="hcTinhNang"><div class="admin-section-title">🧩 Tính năng nông trại &amp; trang chủ được dùng</div>' +
       '<p class="tr-hint">Mỗi tính năng có bao nhiêu em dùng — tính năng <b>ít người dùng nhất ở trên cùng</b>, để thầy/cô cân nhắc ẩn bớt những phần không ai dùng.</p>';
     if (!d) return dau + '<p class="admin-empty">' + (T.loi ? '⚠️ ' + esc(T.loi) : T.dang ? 'Đang tải…' : 'Đăng nhập trang quản trị để xem.') + '</p></section>';
     var cs = d.cuaSo.filter(function (c) { return c.n === T.n; })[0] || d.cuaSo[0];

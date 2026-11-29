@@ -1113,6 +1113,7 @@
     if (!p.xong) {
       p.xong = true;
       p.xongLuc = Date.now();
+      if (window.HyvDem) HyvDem('tc-on-xong'); // thong ke trang chu (public/js/dem-trang-chu.js)
       luuKeHoach(p);
       try { A().markStudyDay(); } catch (e) { /* bo qua */ }   // xong 1 luot on = 1 ngay hoc (chuoi + nong trai)
       try { A().taskMark('review'); } catch (e) { /* bo qua */ } // viec "on tu cu" cua Nhiem vu hom nay

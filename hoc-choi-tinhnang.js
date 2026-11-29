@@ -116,11 +116,22 @@ const TINH_NANG = [
   ['noel-namoi', '🎆', 'Đếm ngược năm mới', 'noel'],
   // 🧧 Tết
   ['tet', '🧧', 'Lễ hội Tết', 'tet'],
+  // 🏠 Trang chủ (2026-11-29: co giao muon biet hoc sinh co bam 'Tiep tuc hoc' / 'Hom nay em on gi' khong) — client public/js/dem-trang-chu.js
+  ['tc-xem', '🏠', 'Mở trang chủ (đã đăng nhập, 1 lần/ngày)', 'trangchu'],
+  ['tc-hoctiep', '▶️', 'Tiếp tục học · nút Học tiếp', 'trangchu'],
+  ['tc-chonbai', '📖', 'Tiếp tục học · nút Chọn bài khác', 'trangchu'],
+  ['tc-on-batdau', '📅', 'Hôm nay em ôn gì · nút Bắt đầu / Làm tiếp', 'trangchu'],
+  ['tc-on-xong', '🏁', 'Hôm nay em ôn gì · làm xong cả kế hoạch', 'trangchu'],
+  ['tc-on-moi', '🆕', 'Hôm nay em ôn gì · Học bài mới (khi hết việc ôn)', 'trangchu'],
+  ['tc-baitap', '📌', 'Lớp của em · bấm Làm bài / Nộp bài', 'trangchu'],
+  ['tc-nav-capdo', '🎓', 'Thanh bên · chọn bài theo Cấp độ', 'trangchu'],
+  ['tc-nav-on', '🗓', 'Thanh bên · Hôm nay ôn gì', 'trangchu'],
+  ['tc-nav-kh', '📚', 'Thanh bên · Khóa học của tôi', 'trangchu'],
   // khac
   ['khac', '❔', 'Khác (chưa phân loại)', 'khac'],
 ];
 const NHOM = { trong: '🌱 Trồng trọt & chăn nuôi', hoc: '📚 Học & thử thách', lam: '💰 Làm ăn', ban: '👫 Cùng bạn bè',
-  giai: '🎲 Giải trí', cap: '⚙ Cấp độ & cài đặt', noel: '🎄 Mùa Noel', tet: '🧧 Mùa Tết', khac: '❔ Khác' };
+  giai: '🎲 Giải trí', cap: '⚙ Cấp độ & cài đặt', noel: '🎄 Mùa Noel', tet: '🧧 Mùa Tết', trangchu: '🏠 Trang chủ (học bài)', khac: '❔ Khác' };
 const CO = new Set(TINH_NANG.map((x) => x[0]));
 
 // /api/farm/act { a } -> tinh nang
@@ -163,6 +174,8 @@ const NUT = {
   'noel-lich': 'noel-lich', 'noel-thiep': 'noel-thiep', 'noel-tuyet': 'noel-tuyet', 'noel-tv': 'noel-tv',
   tet: 'tet', thoitiet: 'thoitiet', thucung: 'thucung',
 };
+// nut trang chu: khoa 'tc-...' trung ten tinh nang
+TINH_NANG.forEach((x) => { if (x[3] === 'trangchu') NUT[x[0]] = x[0]; });
 function nutRaTinhNang(k, t) {
   k = String(k || '').slice(0, 40); t = String(t || '').slice(0, 20);
   if (!/^[\w-]+$/.test(k)) return null;
@@ -173,7 +186,11 @@ function nutRaTinhNang(k, t) {
 function phanLoaiTN(method, p, body) {
   if (method === 'GET') return /^\/xem\/[^/]+$/.test(p) ? { f: 'thamban' } : null;
   if (method !== 'POST' || /(^|\/)_/.test(p)) return null;
-  if (p === '/mo') { const f = nutRaTinhNang(body && body.k, body && body.t); return f ? { f, mo: 1 } : null; }
+  if (p === '/mo') {
+    const f = nutRaTinhNang(body && body.k, body && body.t);
+    if (f && /^tc-/.test(f)) return { f }; // nut trang chu: tinh la 1 lan dung (cot 'Số em' dem ca em nay)
+    return f ? { f, mo: 1 } : null;
+  }
   if (p === '/act') {
     const a = String((body && body.a) || '');
     if (a === 'xemnk' || a === 'capxem') return null;

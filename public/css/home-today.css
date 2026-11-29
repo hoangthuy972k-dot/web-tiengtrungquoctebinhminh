@@ -128,3 +128,20 @@
   .khh-go { width: 100%; }
   .lop-khh { margin-left: 0; }
 }
+
+/* 2026-11-29 (co giao): nut "Khóa học của tôi" len dau the lop; "Đổi lớp" thanh link nho canh nhan "Lớp của em" */
+.home-today .assign-head { gap: 12px; flex-wrap: wrap; }
+.home-today .lop-eyebrow .lop-doi { min-height: 0; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--fg-gray-600);
+  text-decoration: underline; text-transform: none; letter-spacing: 0; cursor: pointer; }
+.home-today .lop-eyebrow .lop-doi:hover { color: var(--fg-red-600); }
+.home-today .lop-khh-nut { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; white-space: nowrap; text-decoration: none; }
+@media (max-width: 640px) { .home-today .lop-khh-nut { width: 100%; justify-content: center; } }
+/* con bai can lam -> the lop len hang dau (tren ca "Tiếp tục học") */
+@media (min-width: 1024px) {
+  .home-today:has(> .assign-card.co-viec) > .assign-card.co-viec { grid-row: 1; }
+  .home-today:has(> .assign-card.co-viec) > #homeResume,
+  .home-today:has(> .assign-card.co-viec) > #ohnCard { grid-row: 2; }
+}
+@media (max-width: 1023px) {
+  .home-today > .assign-card.co-viec { order: 0; }
+}

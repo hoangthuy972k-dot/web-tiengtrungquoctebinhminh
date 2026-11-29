@@ -18516,12 +18516,11 @@
         (rows.length ? '' : '<span class="lop-xong">' + (doneRows.length ? 'Em đã làm hết bài tập 🎉' : 'Thầy cô chưa giao bài nào.') + '</span>') +
         (doneRows.length ? '<button type="button" class="assign-more" id="assignMore" aria-expanded="' + assignShowDone + '">' +
           (assignShowDone ? '▾' : '▸') + ' Đã làm (' + doneRows.length + ')</button>' : '') +
-        (khh ? '<a class="lop-khh" href="/khoa-hoc">Mở Khóa học của tôi →</a>' : '') +
       '</div>' +
       (assignShowDone && doneRows.length ? '<ol class="assign-list is-done">' + doneRows.join('') + '</ol>' : '');
     box.innerHTML =
-      '<div class="assign-head"><div><p class="lop-eyebrow">Lớp của em</p><h2>Lớp ' + assignEsc(assignState.class.name) + '</h2></div>' +
-        '<button type="button" class="assign-switch" id="assignSwitch">Đổi lớp</button></div>' +
+      '<div class="assign-head"><div><p class="lop-eyebrow">Lớp của em · <button type="button" class="assign-switch lop-doi" id="assignSwitch">Đổi lớp</button></p><h2>Lớp ' + assignEsc(assignState.class.name) + '</h2></div>' +
+        (khh ? '<a class="btn btn-primary lop-khh-nut" href="/khoa-hoc">📚 Khóa học của tôi →</a>' : '') + '</div>' +
       (assignJoinOpen ? joinFormHtml(true) : '') +
       '<div class="assign-tabs" role="tablist">' +
         '<button type="button" role="tab" class="assign-tab' + (assignView === 'mine' ? ' active' : '') + '" data-view="mine" aria-selected="' + (assignView === 'mine') + '">Bài tập' +

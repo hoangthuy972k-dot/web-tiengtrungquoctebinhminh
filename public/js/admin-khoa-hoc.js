@@ -129,17 +129,20 @@
         '<button type="button" role="tab" class="kh-a-tab' + (S.view === 'nk' ? ' active' : '') + '" data-view="nk" aria-selected="' + (S.view === 'nk') + '">📒 Nhật ký buổi học</button>' +
         '<button type="button" role="tab" class="kh-a-tab' + (S.view === 'cham' ? ' active' : '') + '" data-view="cham" aria-selected="' + (S.view === 'cham') + '">✅ Chấm bài' +
           ((d.choCham || 0) + (d.canXem || 0) ? ' <span class="gy-dem">' + ((d.choCham || 0) + (d.canXem || 0)) + '</span>' : '') + '</button>' +
+        (window.HyvAdminThongBao ? '<button type="button" role="tab" class="kh-a-tab' + (S.view === 'tb' ? ' active' : '') + '" data-view="tb" aria-selected="' + (S.view === 'tb') + '">🔔 Thông báo</button>' : '') +
       '</div>' +
       (S.view === 'nk' && !S.sua ? '<button type="button" class="btn btn-primary" id="khaMoi">＋ Buổi học mới</button>' : '') +
       '<button type="button" class="btn btn-outline" id="khaTaiLai">🔄</button>' +
       '</div>';
-    html += '<p class="kh-a-nho">📷 Ảnh bài làm được giữ <b>' + (d.giuAnh || 60) + ' ngày sau khi chấm</b> rồi tự xóa để nhẹ máy chủ — điểm và nhận xét vẫn giữ mãi.</p>';
+    if (S.view !== 'tb') html += '<p class="kh-a-nho">📷 Ảnh bài làm được giữ <b>' + (d.giuAnh || 60) + ' ngày sau khi chấm</b> rồi tự xóa để nhẹ máy chủ — điểm và nhận xét vẫn giữ mãi.</p>';
     if (S.view === 'cham') html += veCham();
+    else if (S.view === 'tb' && window.HyvAdminThongBao) html += '<div id="khaTb"></div>';
     else html += (S.sua ? veSua() : '') + veNhatKy();
     html += '</div>';
     h.innerHTML = html;
     gan(h);
     napAnh(h);
+    if (S.view === 'tb' && window.HyvAdminThongBao) window.HyvAdminThongBao.ve($('#khaTb', h), pw);
   }
 
   /* ----- nhật ký ----- */

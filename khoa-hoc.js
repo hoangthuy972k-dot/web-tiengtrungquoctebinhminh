@@ -745,6 +745,8 @@ module.exports = function (app, o) {
     Object.assign(moi, { tt: lamLai ? 'lam-lai' : 'cham', diem, nx, chamLuc: now, tuDong: false }); // co da xem -> het "can xem"
     await ghiNop(moi);
     res.json({ ok: true, tt: moi.tt, diem, nx });
+    // 🔔 bao em: bai da cham / co yeu cau lam lai (chi khi CO cham tay; may tu cham phieu thi khong bao)
+    if (o.thongBao) o.thongBao.daCham(uid, { bt: btId, ten: tenBt(f.it), tt: moi.tt, diem, nx });
   }));
 
   // Tu vung cua 1 bai (chon chu cho bai chep chu Han)
@@ -839,7 +841,12 @@ module.exports = function (app, o) {
     const b = { id: maMoi(6), lop, ngay: c.ngay, bai: c.bai, ghiChu: c.ghiChu, bt: c.bt, tao: now, sua: now };
     await ghiBuoi(b);
     res.json({ ok: true, id: b.id });
+    baoBaiMoi(lop, b.bt);
   }));
+  // 🔔 thong-bao.js: bao "Bài tập mới" cho ca lop (chi bai moi, chay nen; moi bai tap chi bao 1 lan)
+  function baoBaiMoi(lop, ds) {
+    if (o.thongBao && ds.length) o.thongBao.baiMoi(lop, ds.map((it) => ({ id: it.id, ten: tenBt(it), han: it.han })), '/khoa-hoc');
+  }
 
   app.post('/api/admin/khoa-hoc/buoi/:id', o.requireAdmin, o.asyncRoute(async (req, res) => {
     const cu = ID_RE.test(String(req.params.id)) ? await layBuoi(String(req.params.id)) : null;
@@ -848,10 +855,12 @@ module.exports = function (app, o) {
     if (c.loi) return res.status(400).json({ error: c.loi });
     const conLai = new Set(c.bt.map((it) => it.id));
     const bo = cu.bt.filter((it) => !conLai.has(it.id)).map((it) => it.id);
+    const idCu = new Set(cu.bt.map((it) => it.id));
     Object.assign(cu, { ngay: c.ngay, bai: c.bai, ghiChu: c.ghiChu, bt: c.bt, sua: Date.now() });
     await ghiBuoi(cu);
     await xoaBtHet(bo); // bai tap bi bo: xoa bai nop + anh
     res.json({ ok: true, id: cu.id, boBt: bo.length });
+    baoBaiMoi(cu.lop, c.bt.filter((it) => !idCu.has(it.id)));
   }));
 
   app.delete('/api/admin/khoa-hoc/buoi/:id', o.requireAdmin, o.asyncRoute(async (req, res) => {

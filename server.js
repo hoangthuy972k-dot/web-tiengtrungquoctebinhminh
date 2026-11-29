@@ -1890,7 +1890,8 @@ const HOC_THEM_DEPS = {
   baiOnCua, tuVungBai, loadUserNames, loadClassState, loadStar, saveStar, rollStarDay, addStars,
   loadScoreOf, loadResume, loadPartDone, loadExamDef, // bao-cao-tuan.js
 };
-const hocThem = ['truyen-doc', 'the-chu', 'moi-ngay', 'dau-mot', 'bao-cao-tuan', 'thu-thach-lop', 'khoa-hoc'].map((ten) => {
+// thong-bao.js (Web Push tu dong: bai tap moi / bai da cham / nhac hoc buoi toi) tu gan HOC_THEM_DEPS.thongBao de khoa-hoc.js goi.
+const hocThem = ['truyen-doc', 'the-chu', 'moi-ngay', 'dau-mot', 'bao-cao-tuan', 'thu-thach-lop', 'thong-bao', 'khoa-hoc'].map((ten) => {
   try { return require('./' + ten)(app, HOC_THEM_DEPS); } catch (e) {
     if (e.code === 'MODULE_NOT_FOUND' && String(e.message).indexOf("'./" + ten + "'") >= 0) return null;
     throw e;
@@ -4729,6 +4730,12 @@ app.post('/api/admin/assignments', requireAdmin, asyncRoute(async (req, res) => 
     }
   }
   res.json({ ok: true, assignments: created });
+  // 🔔 bao "Bài tập mới" toi dien thoai hoc sinh da bat thong bao (thong-bao.js; chay nen, loi khong anh huong)
+  if (HOC_THEM_DEPS.thongBao) {
+    const m = MUC_LUC_BAI.theoUrl[lessonUrl];
+    const ten = 'Học trên web: ' + (m ? (MUC_LUC_BAI.tenCap[m.lv] || m.lv.toUpperCase()) + ' · Bài ' + m.so : 'bài mới');
+    created.forEach((a) => { HOC_THEM_DEPS.thongBao.baiMoi(a.classId, [{ id: 'a' + a.id, ten, han: vnDayKey(a.dueMs) }], '/'); });
+  }
 }));
 
 // Sua han nop / ghi chu

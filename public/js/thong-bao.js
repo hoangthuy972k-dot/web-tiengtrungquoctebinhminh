@@ -12,7 +12,8 @@
   var LOAI = [
     ['bai', '📚 Bài tập mới', 'Khi cô giao bài tập về nhà.'],
     ['cham', '✅ Bài đã chấm', 'Khi cô chấm bài hoặc nhắn làm lại.'],
-    ['nhac', '🌙 Nhắc học buổi tối', 'Chỉ khi hôm đó em chưa học gì.']
+    ['nhac', '🌙 Nhắc học buổi tối', 'Chỉ khi hôm đó em chưa học gì.'],
+    ['tu', '📖 3 từ vựng mỗi ngày', 'Từ trong các bài em đang học.']
   ];
   var dsO = []; // cac o dang hien the (trang khoa-hoc + hop o trang chu)
 
@@ -161,7 +162,7 @@
   }
   function noiDung() {
     var t = S.tt, h = '';
-    var gioiThieu = '<p class="tb-gt">Báo khi cô giao bài mới, khi bài được chấm và nhắc học buổi tối. Tối đa <b>3 tin mỗi ngày</b>, không báo từ 21:30 đến 6:30.</p>';
+    var gioiThieu = '<p class="tb-gt">Báo khi cô giao bài mới, khi bài được chấm, nhắc học buổi tối và gửi <b>3 từ vựng mỗi ngày</b>. Tối đa <b>3 tin mỗi ngày</b> (không tính tin từ vựng), không báo từ 21:30 đến 6:30.</p>';
     if (t === 'dang-xem') h = '<p class="tb-gt">Đang kiểm tra…</p>';
     else if (t === 'khach') h = gioiThieu + '<p>Em đăng nhập trước rồi bật thông báo nhé.</p><a class="tb-nut is-chinh" href="/#dang-nhap">Đăng nhập</a>';
     else if (t === 'may-chu-tat') h = '<p>Thông báo đang tạm tắt trên máy chủ. Em quay lại sau nhé.</p>';
@@ -185,9 +186,9 @@
         '<div class="tb-ds">' + LOAI.map(function (l) {
           var coTat = loai[l[0]] === false;
           return '<label class="tb-loai' + (coTat ? ' is-tat' : '') + '"><input type="checkbox" data-loai="' + l[0] + '"' + (pref[l[0]] ? ' checked' : '') + (coTat ? ' disabled' : '') + '>' +
-            '<span><b>' + l[1] + '</b><small>' + (coTat ? 'Cô đang tạm tắt loại này.' : esc(l[2]) + (l[0] === 'nhac' && cfg.gioNhac ? ' Lúc ' + esc(cfg.gioNhac) + '.' : '')) + '</small></span></label>';
+            '<span><b>' + l[1] + '</b><small>' + (coTat ? 'Cô đang tạm tắt loại này.' : esc(l[2]) + (l[0] === 'nhac' && cfg.gioNhac ? ' Lúc ' + esc(cfg.gioNhac) + '.' : '') + (l[0] === 'tu' && cfg.gioTu ? ' Lúc ' + esc(cfg.gioTu) + '.' : '')) + '</small></span></label>';
         }).join('') + '</div>' +
-        '<p class="tb-gt">Tối đa 3 tin mỗi ngày · không báo từ 21:30 đến 6:30.</p>' +
+        '<p class="tb-gt">Tối đa 3 tin mỗi ngày (không tính tin từ vựng) · không báo từ 21:30 đến 6:30.</p>' +
         (S.thu ? '<p class="tb-gt" role="status">' + esc(S.thu) + '</p>' : '') +
         '<div class="tb-hang"><button type="button" class="tb-nut" data-tb="thu">👀 Xem thử</button>' +
         '<button type="button" class="tb-nut is-tat-het" data-tb="tat-het"' + (S.ban ? ' disabled' : '') + '>🔕 Tắt hết</button></div>';

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fbf3e4">
+<link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hi Hán">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>3 từ hôm nay 今日三词 · Hi Hán 喜汉</title>
+<meta name="description" content="Mỗi ngày 3 từ vựng lấy từ chính bài em đang học: lật thẻ, nghe phát âm, đố vui 1 phút.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tu-hom-nay.css">
+</head>
+<body class="th-body">
+
+<header class="th-top">
+  <a class="th-ve" href="/"><span aria-hidden="true">←</span> Trang chủ</a>
+  <span class="th-cap" id="thCap" hidden></span>
+</header>
+
+<main class="th-khung">
+  <section class="th-dau">
+    <svg class="th-cuon" viewBox="0 0 120 120" aria-hidden="true">
+      <rect x="22" y="14" width="76" height="12" rx="6" fill="#c8372d" stroke="#2b1d3a" stroke-width="4.5"/>
+      <path d="M28 26h64v66c0 4-3 6-6 6H34c-3 0-6-2-6-6z" fill="#fffaf0" stroke="#2b1d3a" stroke-width="4.5" stroke-linejoin="round"/>
+      <rect x="22" y="94" width="76" height="12" rx="6" fill="#c8372d" stroke="#2b1d3a" stroke-width="4.5"/>
+      <text x="60" y="56" text-anchor="middle" class="th-cuon-chu">今日</text>
+      <text x="60" y="84" text-anchor="middle" class="th-cuon-chu">三词</text>
+      <circle cx="100" cy="30" r="9" fill="#f6c24a" stroke="#2b1d3a" stroke-width="3.5"/>
+      <path d="M100 24v12M94 30h12" stroke="#2b1d3a" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1>3 từ hôm nay</h1>
+      <p class="th-phu" id="thPhu">Lật thẻ · nghe · đố vui — 1 phút thôi!</p>
+    </div>
+  </section>
+
+  <ol class="th-tien" id="thTien" aria-label="Tiến độ" hidden></ol>
+
+  <section id="thO" class="th-o" aria-live="polite">
+    <p class="th-dang">Đang lấy 3 từ của em…</p>
+  </section>
+</main>
+
+<script src="/js/doc-zh.js"></script>
+<script src="/js/tu-hom-nay.js"></script>
+</body>
+</html>

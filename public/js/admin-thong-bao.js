@@ -8,7 +8,8 @@
   var LOAI = [
     ['bai', '📚 Bài tập mới', 'Khi cô tạo / sửa buổi học có bài tập mới (cả lớp) và khi giao bài kiểu cũ.'],
     ['cham', '✅ Bài đã chấm', 'Khi cô chấm tay hoặc yêu cầu làm lại (máy tự chấm phiếu thì không báo).'],
-    ['nhac', '🌙 Nhắc học buổi tối', 'Em đã bật thông báo mà hôm đó chưa học gì.']
+    ['nhac', '🌙 Nhắc học buổi tối', 'Em đã bật thông báo mà hôm đó chưa học gì.'],
+    ['tu', '📖 3 từ vựng mỗi ngày', 'Mỗi em 3 từ trong chính các bài em đang học (theo cấp độ, bài đã học + bài được giao), ưu tiên từ em hay sai, không lặp lại. Không tính vào giới hạn 3 tin/ngày.']
   ];
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -35,11 +36,14 @@
   }
 
   // 📨 Gui thu: 1 tin co dinh toi cac em da bat cua 1 lop (khong phai o soan tin)
-  function guiThu(lopId, ten) {
-    if (!window.confirm('Gửi 1 thông báo thử tới các em ĐÃ BẬT thông báo của lớp "' + ten + '"?\n\nNội dung: "Cô đang thử thông báo. Em thấy tin này là đã bật thành công — không cần làm gì nhé!"')) return;
-    S.dangThu = lopId; S.thu = ''; S.loi = ''; veLai();
-    api('POST', { lopId: lopId }, '/api/admin/thong-bao/thu').then(function (r) {
-      S.thu = '📨 Lớp ' + r.lop + ': đã gửi tới ' + r.hsNhan + '/' + r.hs + ' em (' + r.mayOk + '/' + r.may + ' máy nhận được).' +
+  function guiThu(lopId, ten, kieu) {
+    var hoi = kieu === 'tu'
+      ? 'Gửi NGAY 3 từ vựng hôm nay tới các em ĐÃ BẬT thông báo của lớp "' + ten + '"?\n\nMỗi em nhận 3 từ trong chính các bài em đang học.'
+      : 'Gửi 1 thông báo thử tới các em ĐÃ BẬT thông báo của lớp "' + ten + '"?\n\nNội dung: "Cô đang thử thông báo. Em thấy tin này là đã bật thành công — không cần làm gì nhé!"';
+    if (!window.confirm(hoi)) return;
+    S.dangThu = lopId + (kieu || ''); S.thu = ''; S.loi = ''; veLai();
+    api('POST', { lopId: lopId, kieu: kieu || '' }, '/api/admin/thong-bao/thu').then(function (r) {
+      S.thu = (r.kieu === 'tu' ? '📖' : '📨') + ' Lớp ' + r.lop + ': đã gửi tới ' + r.hsNhan + '/' + r.hs + ' em (' + r.mayOk + '/' + r.may + ' máy nhận được).' +
         (r.mayOk < r.may ? ' Máy không nhận được thường là em đã gỡ app / tắt thông báo — em đó cần bật lại.' : '');
     }).catch(function (e) { S.loi = e.message; }).then(function () { S.dangThu = ''; tai(); });
   }
@@ -62,26 +66,31 @@
     }).join('') +
       '<label class="tb-a-gio">Giờ nhắc học buổi tối: <input type="time" id="tbaGio" min="06:30" max="21:15" step="300" value="' + esc(d.cfg.gioNhac) + '"' + (S.luu ? ' disabled' : '') + '> ' +
       '<button type="button" class="btn btn-outline" id="tbaLuuGio"' + (S.luu ? ' disabled' : '') + '>Lưu giờ</button></label>' +
-      '<p class="tr-muted">Giờ Việt Nam, từ 06:30 đến 21:15.' + (d.nhacGanNhat ? ' Lần nhắc gần nhất: ' + esc(d.nhacGanNhat.split('-').reverse().join('/')) + '.' : '') + '</p></div>';
+      '<label class="tb-a-gio">Giờ gửi 3 từ vựng mỗi ngày: <input type="time" id="tbaGioTu" min="06:30" max="21:15" step="300" value="' + esc(d.cfg.gioTu || '07:00') + '"' + (S.luu ? ' disabled' : '') + '> ' +
+      '<button type="button" class="btn btn-outline" id="tbaLuuGioTu"' + (S.luu ? ' disabled' : '') + '>Lưu giờ</button></label>' +
+      '<p class="tr-muted">Giờ Việt Nam, từ 06:30 đến 21:15.' + (d.nhacGanNhat ? ' Lần nhắc gần nhất: ' + esc(d.nhacGanNhat.split('-').reverse().join('/')) + '.' : '') +
+      (d.tuGanNhat ? ' Lần gửi từ vựng gần nhất: ' + esc(d.tuGanNhat.split('-').reverse().join('/')) + '.' : '') + '</p></div>';
 
     var g = d.gui;
     h += '<div class="tb-a-so">' +
       '<div><b>' + d.hsBat + '</b><span>em đã bật<br>(' + d.soMay + ' máy)</span></div>' +
       '<div><b>' + g.homNay + '</b><span>tin đã gửi<br>hôm nay</span></div>' +
-      '<div><b>' + g.bayNgay + '</b><span>tin 7 ngày<br>📚 ' + g.theoLoai.bai + ' · ✅ ' + g.theoLoai.cham + ' · 🌙 ' + g.theoLoai.nhac + '</span></div>' +
+      '<div><b>' + g.bayNgay + '</b><span>tin 7 ngày<br>📚 ' + g.theoLoai.bai + ' · ✅ ' + g.theoLoai.cham + ' · 🌙 ' + g.theoLoai.nhac + ' · 📖 ' + (g.theoLoai.tu || 0) + '</span></div>' +
       '<div><b>' + (g.loi7 + d.mayLoi) + '</b><span>lỗi 7 ngày<br>(' + g.loi7 + ' tin · ' + d.mayLoi + ' máy)</span></div>' +
       '</div>';
+    if (d.tuHomNay && d.cfg.tu) h += '<p class="tb-a-thu">📖 3 từ hôm nay: <b>' + d.tuHomNay.co + '</b> em đã có bộ từ · <b>' + d.tuHomNay.mo + '</b> em đã mở trang học · <b>' + d.tuHomNay.xong + '</b> em làm xong đố nhanh. <a href="/tu-hom-nay" target="_blank" rel="noopener">Xem trang học</a></p>';
     if (g.bo7 || g.cho) h += '<p class="tr-muted">7 ngày: ' + g.bo7 + ' tin bỏ qua (quá 3 tin/ngày hoặc em đã tắt)' + (g.cho ? ' · ' + g.cho + ' tin đang chờ tới 6:30' : '') + '.</p>';
 
     if (S.thu) h += '<p class="tb-a-thu" role="status">' + esc(S.thu) + '</p>';
     h += '<table class="tb-a-bang"><thead><tr><th>Lớp</th><th>Học sinh</th><th>Đã bật thông báo</th><th>Thử</th></tr></thead><tbody>' +
       (d.lops.length ? d.lops.map(function (c) {
         var nut = c.soBat && d.bat
-          ? '<button type="button" class="btn btn-outline tb-a-nutthu" data-thu="' + esc(c.id) + '" data-ten="' + esc(c.ten) + '"' + (S.dangThu ? ' disabled' : '') + '>' + (S.dangThu === String(c.id) ? 'Đang gửi…' : '📨 Gửi thử') + '</button>'
+          ? '<button type="button" class="btn btn-outline tb-a-nutthu" data-thu="' + esc(c.id) + '" data-ten="' + esc(c.ten) + '"' + (S.dangThu ? ' disabled' : '') + '>' + (S.dangThu === String(c.id) ? 'Đang gửi…' : '📨 Gửi thử') + '</button> ' +
+            '<button type="button" class="btn btn-outline tb-a-nutthu" data-thu="' + esc(c.id) + '" data-kieu="tu" data-ten="' + esc(c.ten) + '"' + (S.dangThu ? ' disabled' : '') + '>' + (S.dangThu === String(c.id) + 'tu' ? 'Đang gửi…' : '📖 Gửi 3 từ ngay') + '</button>'
           : '<span class="tr-muted">—</span>';
         return '<tr><td>' + esc(c.ten) + '</td><td>' + c.soHs + '</td><td>' + c.soBat + (c.soHs ? ' <span class="tr-muted">(' + Math.round(100 * c.soBat / c.soHs) + '%)</span>' : '') + '</td><td>' + nut + '</td></tr>';
       }).join('') : '<tr><td colspan="4" class="tr-muted">Chưa có lớp.</td></tr>') + '</tbody></table>' +
-      '<p class="tr-muted">📨 Gửi thử: 1 tin có sẵn tới các em đã bật của lớp (không tính vào 3 tin/ngày, mỗi lớp tối đa 3 lần/ngày, không gửi 21:30–6:30).</p>';
+      '<p class="tr-muted">📨 Gửi thử: 1 tin có sẵn tới các em đã bật của lớp. 📖 Gửi 3 từ ngay: mỗi em nhận luôn 3 từ của riêng em. Không tính vào 3 tin/ngày, mỗi loại tối đa 3 lần/lớp/ngày, không gửi 21:30–6:30.</p>';
     h += '<button type="button" class="btn btn-outline" id="tbaTai"' + (S.dang ? ' disabled' : '') + '>🔄 Cập nhật số liệu</button>';
     h += '</div>';
     el.innerHTML = h;
@@ -92,8 +101,10 @@
     var nut = el.querySelector('#tbaLuuGio');
     if (nut) nut.addEventListener('click', function () { var v = el.querySelector('#tbaGio').value; if (v) luu({ gioNhac: v }); });
     Array.prototype.forEach.call(el.querySelectorAll('[data-thu]'), function (b) {
-      b.addEventListener('click', function () { guiThu(b.getAttribute('data-thu'), b.getAttribute('data-ten')); });
+      b.addEventListener('click', function () { guiThu(b.getAttribute('data-thu'), b.getAttribute('data-ten'), b.getAttribute('data-kieu')); });
     });
+    var nutTu = el.querySelector('#tbaLuuGioTu');
+    if (nutTu) nutTu.addEventListener('click', function () { var v = el.querySelector('#tbaGioTu').value; if (v) luu({ gioTu: v }); });
     var t = el.querySelector('#tbaTai');
     if (t) t.addEventListener('click', tai);
   }

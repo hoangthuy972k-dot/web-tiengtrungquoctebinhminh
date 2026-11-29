@@ -7,6 +7,9 @@
 //            Bai giao kieu cu (/api/admin/assignments trong server.js) cung bao.
 //   'cham' — Bai da cham / co yeu cau lam lai (co cham tay o /api/admin/khoa-hoc/cham). May tu cham phieu thi KHONG bao.
 //   'nhac' — Nhac hoc buoi toi (mac dinh 19:30 gio VN): em da bat thong bao ma hom nay chua hoc gi (sao hoc = 0).
+//   'tu'   — 📖 3 tu vung moi ngay (mac dinh 07:00, co doi gio duoc; co giao yeu cau 2026-11-29): moi em 3 tu lay tu
+//            chinh cac bai em dang hoc theo cap (baiOnCua: cap em chon > bai giao > bai da hoc; chua hoc bai nao = Bai 1 cua cap),
+//            uu tien tu em hay sai, khong lap lai tu da gui (khoa 'tu:<chu>' — 60 ngay). Tin tu vung KHONG tinh vao gioi han 3 tin/ngay.
 // Gioi han: toi da 3 tin / em / ngay (gio VN, moi loai cong chung). Gio yen lang 21:30–06:30:
 //   nhac hoc bo qua; bai moi / da cham thi HOAN toi 06:30 (hang cho, qua 20 tieng chua gui duoc thi bo).
 // Hoc sinh: bat o /khoa-hoc hoac muc "🔔 Bật thông báo" o thanh ben trang chu (public/js/thong-bao.js),
@@ -19,6 +22,8 @@
 // Local (khong DB): DATA_DIR/thong_bao.json.
 const path = require('path');
 const crypto = require('crypto');
+const fs = require('fs');
+const vm = require('vm');
 
 let webpush = null;
 try { webpush = require('web-push'); } catch (e) { console.warn('Thong bao: chua cai thu vien web-push (npm install) — tam tat thong bao day.'); }
@@ -30,8 +35,10 @@ const YEN_TU = 21 * 60 + 30;     // 21:30
 const YEN_DEN = 6 * 60 + 30;     // 06:30
 const HOAN_MAX_MS = 20 * 3600e3; // tin hoan qua 20 tieng chua gui duoc thi bo
 const GIU_LOG_NGAY = 60;
-const LOAI = ['bai', 'cham', 'nhac'];
-const MAC_DINH_CFG = { bai: true, cham: true, nhac: true, gioNhac: '19:30' };
+const LOAI = ['bai', 'cham', 'nhac', 'tu'];
+const MAC_DINH_CFG = { bai: true, cham: true, nhac: true, tu: true, gioNhac: '19:30', gioTu: '07:00' };
+const HAN1 = /[㐀-鿿]/;
+const tron = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const GIO_RE = /^([01]\d|2[0-3]):([0-5]\d)$/;
 // Chi gui toi may chu push that cua trinh duyet (khong de ai dang ky 1 dia chi bat ky roi bat may chu goi toi)
 const ENDPOINT_RE = /^https:\/\/(fcm\.googleapis\.com|android\.googleapis\.com|updates\.push\.services\.mozilla\.com|[a-z0-9-]+(\.[a-z0-9-]+)*\.push\.services\.mozilla\.com|[a-z0-9-]+(\.[a-z0-9-]+)*\.notify\.windows\.com|web\.push\.apple\.com|[a-z0-9-]+(\.[a-z0-9-]+)*\.push\.apple\.com)\/[^\s]+$/i;
@@ -92,6 +99,7 @@ module.exports = function (app, o) {
     const x = {};
     LOAI.forEach((l) => { x[l] = c[l] == null ? MAC_DINH_CFG[l] : !!c[l]; });
     x.gioNhac = GIO_RE.test(String(c.gioNhac || '')) && gioNhacHopLe(c.gioNhac) ? c.gioNhac : MAC_DINH_CFG.gioNhac;
+    x.gioTu = GIO_RE.test(String(c.gioTu || '')) && gioNhacHopLe(c.gioTu) ? c.gioTu : MAC_DINH_CFG.gioTu;
     return x;
   }
   // Gio nhac phai ngoai gio yen lang: 06:30 – 21:15
@@ -114,9 +122,11 @@ module.exports = function (app, o) {
     );
     await db.query(
       'CREATE TABLE IF NOT EXISTS push_pref (' +
-        'user_id VARCHAR(36) PRIMARY KEY, bai TINYINT NOT NULL DEFAULT 1, cham TINYINT NOT NULL DEFAULT 1, nhac TINYINT NOT NULL DEFAULT 1, updated_ms BIGINT NOT NULL' +
+        'user_id VARCHAR(36) PRIMARY KEY, bai TINYINT NOT NULL DEFAULT 1, cham TINYINT NOT NULL DEFAULT 1, nhac TINYINT NOT NULL DEFAULT 1, tu TINYINT NOT NULL DEFAULT 1, updated_ms BIGINT NOT NULL' +
       ')'
     );
+    // bang tao truoc 2026-11-29 chua co cot tu (3 tu vung moi ngay) — em da bat thong bao thi mac dinh nhan
+    try { await db.query('ALTER TABLE push_pref ADD COLUMN tu TINYINT NOT NULL DEFAULT 1'); } catch (e) { /* da co cot */ }
     await db.query(
       'CREATE TABLE IF NOT EXISTS push_khoa (' +
         'user_id VARCHAR(36) NOT NULL, khoa VARCHAR(80) NOT NULL, created_ms BIGINT NOT NULL, PRIMARY KEY (user_id, khoa), INDEX idx_tg (created_ms)' +
@@ -206,16 +216,33 @@ module.exports = function (app, o) {
     return r.length ? Number(r[0].fail_count) : 0;
   }
 
-  const prefMacDinh = () => ({ bai: true, cham: true, nhac: true });
+  const prefMacDinh = () => ({ bai: true, cham: true, nhac: true, tu: true });
   async function prefCua(uid) {
     if (!o.USE_DB) return Object.assign(prefMacDinh(), docFile().pref[uid] || {});
-    const [rows] = await o.db().query('SELECT bai, cham, nhac FROM push_pref WHERE user_id = ?', [uid]);
-    return rows.length ? { bai: !!rows[0].bai, cham: !!rows[0].cham, nhac: !!rows[0].nhac } : prefMacDinh();
+    const [rows] = await o.db().query('SELECT bai, cham, nhac, tu FROM push_pref WHERE user_id = ?', [uid]);
+    return rows.length ? { bai: !!rows[0].bai, cham: !!rows[0].cham, nhac: !!rows[0].nhac, tu: rows[0].tu == null ? true : !!rows[0].tu } : prefMacDinh();
   }
   async function luuPref(uid, p) {
-    if (!o.USE_DB) { const d = docFile(); d.pref[uid] = { bai: !!p.bai, cham: !!p.cham, nhac: !!p.nhac }; ghiFile(d); return; }
-    await o.db().query('INSERT INTO push_pref (user_id, bai, cham, nhac, updated_ms) VALUES (?,?,?,?,?) ON DUPLICATE KEY UPDATE bai=VALUES(bai), cham=VALUES(cham), nhac=VALUES(nhac), updated_ms=VALUES(updated_ms)',
-      [uid, p.bai ? 1 : 0, p.cham ? 1 : 0, p.nhac ? 1 : 0, Date.now()]);
+    if (!o.USE_DB) { const d = docFile(); d.pref[uid] = { bai: !!p.bai, cham: !!p.cham, nhac: !!p.nhac, tu: !!p.tu }; ghiFile(d); return; }
+    await o.db().query('INSERT INTO push_pref (user_id, bai, cham, nhac, tu, updated_ms) VALUES (?,?,?,?,?,?) ON DUPLICATE KEY UPDATE bai=VALUES(bai), cham=VALUES(cham), nhac=VALUES(nhac), tu=VALUES(tu), updated_ms=VALUES(updated_ms)',
+      [uid, p.bai ? 1 : 0, p.cham ? 1 : 0, p.nhac ? 1 : 0, p.tu ? 1 : 0, Date.now()]);
+  }
+  // Tu vung da gui cho em: { chu: luc gui } (khoa 'tu:<chu>' trong push_khoa, tu xoa sau 60 ngay)
+  async function tuDaGui(uid) {
+    const out = {};
+    if (!o.USE_DB) {
+      const d = docFile(), p = uid + '|tu:';
+      Object.keys(d.khoa).forEach((k) => { if (k.indexOf(p) === 0) out[k.slice(p.length)] = d.khoa[k]; });
+      return out;
+    }
+    const [rows] = await o.db().query("SELECT khoa, created_ms FROM push_khoa WHERE user_id = ? AND khoa LIKE 'tu:%'", [uid]);
+    rows.forEach((r) => { out[String(r.khoa).slice(3)] = Number(r.created_ms); });
+    return out;
+  }
+  async function ghiTuDaGui(uid, chu) {
+    const khoa = ('tu:' + chu).slice(0, 80);
+    if (!o.USE_DB) { const d = docFile(); d.khoa[uid + '|' + khoa] = bayGio(); ghiFile(d); return; }
+    await o.db().query('INSERT INTO push_khoa (user_id, khoa, created_ms) VALUES (?,?,?) ON DUPLICATE KEY UPDATE created_ms = VALUES(created_ms)', [uid, khoa, bayGio()]);
   }
 
   // Khoa chong gui lap: true neu khoa nay MOI (chua tung gui cho em nay)
@@ -245,8 +272,8 @@ module.exports = function (app, o) {
     await o.db().query('UPDATE push_log SET tt = ?, day = ?, sent_ms = ?, ok_may = ?, loi_may = ?, payload = NULL WHERE id = ?', [f.tt, f.day, f.gui || 0, f.ok || 0, f.loi || 0, id]);
   }
   async function demGuiNgay(uid, day) {
-    if (!o.USE_DB) return docFile().log.filter((r) => r.uid === uid && r.day === day && r.tt === 'gui').length;
-    const [r] = await o.db().query("SELECT COUNT(*) AS n FROM push_log WHERE user_id = ? AND day = ? AND tt = 'gui'", [uid, day]);
+    if (!o.USE_DB) return docFile().log.filter((r) => r.uid === uid && r.day === day && r.tt === 'gui' && r.loai !== 'tu').length;
+    const [r] = await o.db().query("SELECT COUNT(*) AS n FROM push_log WHERE user_id = ? AND day = ? AND tt = 'gui' AND loai <> 'tu'", [uid, day]);
     return Number(r[0].n) || 0;
   }
   async function dsCho() {
@@ -311,7 +338,7 @@ module.exports = function (app, o) {
       await themLog({ uid, loai: msg.loai, gom: msg.gom || null, day, tt: 'cho', tao: now, payload });
       return 'hoan';
     }
-    if ((await demGuiNgay(uid, day)) >= MAX_NGAY) {
+    if (msg.loai !== 'tu' && (await demGuiNgay(uid, day)) >= MAX_NGAY) {
       if (choId) await suaLog(choId, { tt: 'bo', day }); else await themLog({ uid, loai: msg.loai, gom: msg.gom || null, day, tt: 'bo', tao: now });
       return 'gioi-han';
     }
@@ -406,6 +433,160 @@ module.exports = function (app, o) {
     return kq;
   }
 
+  /* ═════════════════ 📖 3 tu vung moi ngay ═════════════════ */
+  // Moi em moi ngay 1 bo 3 tu (luu o cai_dat_web 'tu-ngay:<uid>' = { ngay, cap, tu:[{zh,py,vn,u}], mo, xong }):
+  // tin thong bao va trang /tu-hom-nay (bam vao thong bao -> mo ra hoc luon) dung CUNG bo tu do.
+  const BO_MAC = { theoUrl: {}, theoCap: {}, tenCap: {} };
+  const tenCapNgan = (ml, lv) => String(ml.tenCap[lv] || '').replace(/\s*\(3\.0[^)]*\)/, ' 3.0');
+  const nghiaNgan = (vn) => cat(String(vn).split(/[;；]/)[0], 34);
+  // Tu dung duoc cua 1 bai (bo cum dai / co dau cach / chua chu Han)
+  function tuDungDuoc(u) {
+    const out = [];
+    (o.tuVungBai ? o.tuVungBai(u) : []).forEach((v) => {
+      const zh = String(v.zh || '').trim();
+      if (!HAN1.test(zh) || zh.length > 6 || /[\s_＿（(…/]/.test(zh) || !v.vn) return;
+      out.push({ zh, py: String(v.py || '').trim(), vn: String(v.vn).trim(), u });
+    });
+    return out;
+  }
+  // Bai em dang hoc (cung cap): baiOnCua; chua hoc bai nao -> Bai 1 cua cap em chon / dang ky
+  async function baiCuaEm(user) {
+    const ml = o.mucLucBai ? o.mucLucBai() : BO_MAC;
+    let on = { urls: [], sai: [], cap: '' };
+    try { on = await o.baiOnCua(user); } catch (e) { /* chua hoc: Bai 1 */ }
+    let urls = (on.urls || []).filter((u) => tuDungDuoc(u).length);
+    if (!urls.length) {
+      const lv = ml.theoCap[user.capHoc] ? user.capHoc : ml.theoCap[user.level] ? user.level : 'hsk1';
+      const b1 = (ml.theoCap[lv] || [])[0];
+      if (b1) urls = [b1.url];
+    }
+    return { ml, urls, sai: new Set((on.sai || []).filter((z) => typeof z === 'string')), cap: on.cap || '' };
+  }
+  // Chon 3 tu: uu tien tu em hay sai, tu chua gui; het tu moi thi lay tu gui lau nhat
+  async function chonTu(uid) {
+    const user = o.findUserById ? await o.findUserById(uid) : null;
+    if (!user || !o.tuVungBai) return null;
+    const b = await baiCuaEm(user);
+    const pool = [], thay = {};
+    b.urls.forEach((u) => tuDungDuoc(u).forEach((x) => { if (!thay[x.zh]) { thay[x.zh] = 1; pool.push(x); } }));
+    if (!pool.length) return null;
+    const da = await tuDaGui(uid);
+    const moi = tron(pool.filter((x) => !da[x.zh])).sort((a, c) => (b.sai.has(c.zh) ? 1 : 0) - (b.sai.has(a.zh) ? 1 : 0));
+    let chon = moi.slice(0, 3);
+    if (chon.length < 3) chon = chon.concat(pool.filter((x) => da[x.zh]).sort((a, c) => da[a.zh] - da[c.zh]).slice(0, 3 - chon.length));
+    const lv = (b.ml.theoUrl[chon[0].u] || {}).lv || b.cap || '';
+    return { tu: chon, cap: tenCapNgan(b.ml, lv) };
+  }
+  // Bo tu hom nay cua em (chua co thi chon + luu + danh dau da gui). null = khong co tu nao
+  async function tuHomNay(uid) {
+    const day = homNay();
+    const cu = await docKv('tu-ngay:' + uid);
+    if (cu && cu.ngay === day && Array.isArray(cu.tu) && cu.tu.length) return cu;
+    const x = await chonTu(uid);
+    if (!x) return null;
+    const rec = { ngay: day, cap: x.cap, tu: x.tu, mo: 0, xong: 0 };
+    await ghiKv('tu-ngay:' + uid, rec);
+    for (const t of x.tu) await ghiTuDaGui(uid, t.zh);
+    return rec;
+  }
+  function tinTu(rec) {
+    return {
+      loai: 'tu', tag: 'tu-vung', url: '/tu-hom-nay', ttl: 8 * 3600,
+      title: '📖 3 từ hôm nay' + (rec.cap ? ' · ' + rec.cap : '') + ' ✨',
+      body: rec.tu.map((x) => x.zh + (x.py ? ' ' + x.py : '') + ' · ' + nghiaNgan(x.vn)).join('\n') + '\n👉 Chạm để nghe & đố vui 1 phút!',
+    };
+  }
+  // Gui 3 tu cho 1 em. thu = true: tin thu cua co (bo qua tuy chon / gio, tra { may, ok })
+  async function guiTuCho(uid, thu) {
+    const rec = await tuHomNay(uid);
+    if (!rec) return thu ? { may: 0, ok: 0, khongTu: true } : 'khong-tu';
+    return thu ? guiThuCho(uid, tinTu(rec)) : guiChoEm(uid, tinTu(rec));
+  }
+
+  // Chi tiet tu cho trang hoc: Han Viet + 1 cau vi du (doc thang vocabData cua bai, giu trong bo nho)
+  const chiTietCache = new Map();
+  function chiTietBai(url) {
+    if (chiTietCache.has(url)) return chiTietCache.get(url);
+    const out = {};
+    const m = /^\/lessons\/([a-z0-9-]+)\.html$/.exec(String(url || ''));
+    const file = m && path.join(__dirname, 'public', 'js', m[1] + '-data.js');
+    if (file && fs.existsSync(file)) {
+      try {
+        const sb = { window: {}, document: { addEventListener() {}, querySelector() { return null; }, getElementById() { return null; } } };
+        vm.runInNewContext(fs.readFileSync(file, 'utf8') + '\n;this.__tu = typeof vocabData !== "undefined" ? vocabData : null;', sb, { timeout: 3000 });
+        (Array.isArray(sb.__tu) ? sb.__tu : []).forEach((v) => {
+          if (!v || !v.zh) return;
+          const vd = (Array.isArray(v.exList) && v.exList.length ? v.exList : [{ zh: v.ex_zh, py: v.ex_py, vn: v.ex_vn }])
+            .find((x) => x && x.zh && String(x.zh).length <= 30);
+          out[String(v.zh).trim()] = {
+            hv: String(v.hv || '').trim().slice(0, 40),
+            vd: vd ? { zh: String(vd.zh).trim(), py: String(vd.py || '').trim(), vn: String(vd.vn || '').trim() } : null,
+          };
+        });
+      } catch (e) { /* bo qua bai loi */ }
+    }
+    chiTietCache.set(url, out);
+    return out;
+  }
+
+  // Trang /tu-hom-nay: the tu (nghe, nghia, Han Viet, cau vi du) + do nhanh (chu Han -> chon nghia, 3 lua chon)
+  app.get('/api/tu-hom-nay', o.requireAuth, o.asyncRoute(async (req, res) => {
+    await chuanBi();
+    const uid = req.user.id;
+    const rec = await tuHomNay(uid);
+    if (!rec) return res.json({ tu: [] });
+    if (!rec.mo) { rec.mo = bayGio(); await ghiKv('tu-ngay:' + uid, rec); }
+    const ml = o.mucLucBai ? o.mucLucBai() : BO_MAC;
+    const tu = rec.tu.map((x) => {
+      const ct = chiTietBai(x.u)[x.zh] || {};
+      // 2 nghia nhieu tu cac tu khac trong bai (khac nghia that)
+      const nhieu = tron(tuDungDuoc(x.u).filter((y) => y.zh !== x.zh && nghiaNgan(y.vn) !== nghiaNgan(x.vn))).slice(0, 2).map((y) => nghiaNgan(y.vn));
+      const chon = tron([nghiaNgan(x.vn)].concat(nhieu));
+      return { zh: x.zh, py: x.py, vn: x.vn, hv: ct.hv || '', vd: ct.vd || null, chon, dung: chon.indexOf(nghiaNgan(x.vn)) };
+    });
+    const u0 = rec.tu[0].u, b0 = ml.theoUrl[u0];
+    res.json({ ngay: rec.ngay, cap: rec.cap, tu, xong: !!rec.xong, bai: { url: u0, so: b0 ? b0.so : null } });
+  }));
+  app.post('/api/tu-hom-nay/xong', o.requireAuth, o.asyncRoute(async (req, res) => {
+    await chuanBi();
+    const uid = req.user.id;
+    const rec = await docKv('tu-ngay:' + uid);
+    if (rec && rec.ngay === homNay() && !rec.xong) {
+      const dung = Math.max(0, Math.min(3, Number(req.body && req.body.dung) || 0));
+      rec.xong = bayGio(); rec.dung = dung;
+      await ghiKv('tu-ngay:' + uid, rec);
+    }
+    res.json({ ok: true });
+  }));
+  // So lieu cho co: hom nay bao nhieu em co bo tu / da mo trang hoc / da do xong
+  async function soLieuTu() {
+    const day = homNay(), kq = { co: 0, mo: 0, xong: 0 };
+    let ds = [];
+    if (!o.USE_DB) { const all = o.readJsonFile(KV_FILE) || {}; ds = Object.keys(all).filter((k) => k.indexOf('tu-ngay:') === 0).map((k) => all[k]); }
+    else { const [rows] = await o.db().query("SELECT data FROM cai_dat_web WHERE k LIKE 'tu-ngay:%'"); ds = rows.map((r) => { try { return JSON.parse(r.data); } catch (e) { return null; } }); }
+    ds.forEach((r) => { if (r && r.ngay === day) { kq.co++; if (r.mo) kq.mo++; if (r.xong) kq.xong++; } });
+    return kq;
+  }
+  // Moi ngay 1 lan, tu gio gui tu (mac dinh 07:00) toi truoc 21:30
+  async function tuMoiNgay(epChay) {
+    if (!bat() || !cfg.tu) return null;
+    const day = homNay();
+    const g = GIO_RE.exec(cfg.gioTu);
+    if (!epChay && (phutVN() < Number(g[1]) * 60 + Number(g[2]) || gioYen())) return null;
+    const da = await docKv('push-tu');
+    if (!epChay && da && da.ngay === day) return null;
+    await ghiKv('push-tu', { ngay: day, luc: bayGio() });
+    const kq = { gui: 0, khac: 0 };
+    for (const uid of Object.keys(await nguoiCoMay())) {
+      try {
+        if (!(await duocGui(uid, 'tu'))) { kq.khac++; continue; }
+        if (!(await giuKhoa(uid, 'tn:' + day))) { kq.khac++; continue; }
+        if ((await guiTuCho(uid)) === 'gui') kq.gui++; else kq.khac++;
+      } catch (e) { kq.khac++; console.error('Thong bao: gui tu vung loi —', e.message); }
+    }
+    return kq;
+  }
+
   /* ═════════════════ lich chay moi phut ═════════════════ */
   let dangChay = false, ngayDon = '';
   async function moiPhut() {
@@ -416,6 +597,7 @@ module.exports = function (app, o) {
       if (!bat()) return;
       await guiHangCho();
       await nhacToi();
+      await tuMoiNgay();
       if (ngayDon !== homNay()) { ngayDon = homNay(); await donCu(); }
     } catch (e) { console.error('Thong bao: lich chay loi —', e.message); } finally { dangChay = false; }
   }
@@ -425,7 +607,7 @@ module.exports = function (app, o) {
   }
 
   /* ═════════════════ API hoc sinh ═════════════════ */
-  const cauHinhChoEm = () => ({ bat: bat(), khoa: bat() ? vapid.publicKey : null, loai: { bai: cfg.bai, cham: cfg.cham, nhac: cfg.nhac }, gioNhac: cfg.gioNhac, maxNgay: MAX_NGAY });
+  const cauHinhChoEm = () => ({ bat: bat(), khoa: bat() ? vapid.publicKey : null, loai: { bai: cfg.bai, cham: cfg.cham, nhac: cfg.nhac, tu: cfg.tu }, gioNhac: cfg.gioNhac, gioTu: cfg.gioTu, maxNgay: MAX_NGAY });
 
   app.get('/api/push/khoa', o.asyncRoute(async (req, res) => {
     try { await chuanBi(); } catch (e) { /* bat() = false */ }
@@ -459,7 +641,7 @@ module.exports = function (app, o) {
     for (let i = 0; i < khac.length - (MAX_MAY - 1); i++) await xoaSub({ hash: khac[i].hash });
     // lan dau bat (hoac da "Tắt hết" truoc do) -> bat ca 3 loai
     let pref = await prefCua(uid);
-    if (!cu.length && !pref.bai && !pref.cham && !pref.nhac) { pref = prefMacDinh(); await luuPref(uid, pref); }
+    if (!cu.length && !pref.bai && !pref.cham && !pref.nhac && !pref.tu) { pref = prefMacDinh(); await luuPref(uid, pref); }
     res.json({ ok: true, pref, dau: hash.slice(0, 16) });
   }));
 
@@ -469,7 +651,7 @@ module.exports = function (app, o) {
     const uid = req.user.id;
     if (req.body && req.body.tatHet) {
       await xoaSub({ uid });
-      await luuPref(uid, { bai: false, cham: false, nhac: false });
+      await luuPref(uid, { bai: false, cham: false, nhac: false, tu: false });
       return res.json({ ok: true });
     }
     const endpoint = String((req.body && req.body.endpoint) || '');
@@ -501,7 +683,7 @@ module.exports = function (app, o) {
       const [r] = await o.db().query('SELECT day, loai, tt, COUNT(*) AS n FROM push_log WHERE day >= ? GROUP BY day, loai, tt', [tu7]);
       rows = r.map((x) => ({ day: String(x.day), loai: x.loai, tt: x.tt, n: Number(x.n) }));
     }
-    const gui = { homNay: 0, bayNgay: 0, loi7: 0, bo7: 0, cho: 0, theoLoai: { bai: 0, cham: 0, nhac: 0 } };
+    const gui = { homNay: 0, bayNgay: 0, loi7: 0, bo7: 0, cho: 0, theoLoai: { bai: 0, cham: 0, nhac: 0, tu: 0 } };
     rows.forEach((r) => {
       if (r.tt === 'gui') { gui.bayNgay += r.n; if (r.day === hn) gui.homNay += r.n; if (gui.theoLoai[r.loai] != null) gui.theoLoai[r.loai] += r.n; }
       else if (r.tt === 'loi') gui.loi7 += r.n;
@@ -512,10 +694,11 @@ module.exports = function (app, o) {
     if (!o.USE_DB) mayLoi = Object.values(docFile().sub).filter((s) => s.loi > 0).length;
     else { const [r] = await o.db().query('SELECT COUNT(*) AS n FROM push_sub WHERE fail_count > 0'); mayLoi = Number(r[0].n) || 0; }
     const nhac = await docKv('push-nhac');
+    const tuKv = await docKv('push-tu');
     return {
       bat: bat(), coThuVien: !!webpush, cfg, lops, gui, mayLoi,
       hsBat: Object.keys(coMay).length, soMay: Object.values(coMay).reduce((a, b) => a + b, 0),
-      nhacGanNhat: nhac && nhac.ngay ? nhac.ngay : '', maxNgay: MAX_NGAY, gioYen: '21:30–06:30',
+      tuHomNay: await soLieuTu(), nhacGanNhat: nhac && nhac.ngay ? nhac.ngay : '', tuGanNhat: tuKv && tuKv.ngay ? tuKv.ngay : '', maxNgay: MAX_NGAY, gioYen: '21:30–06:30',
     };
   }
 
@@ -532,6 +715,10 @@ module.exports = function (app, o) {
     if (b.gioNhac != null) {
       if (!gioNhacHopLe(b.gioNhac)) return res.status(400).json({ error: 'Giờ nhắc phải từ 06:30 đến 21:15 (sau 21:30 là giờ yên lặng).' });
       moi.gioNhac = String(b.gioNhac);
+    }
+    if (b.gioTu != null) {
+      if (!gioNhacHopLe(b.gioTu)) return res.status(400).json({ error: 'Giờ gửi từ vựng phải từ 06:30 đến 21:15.' });
+      moi.gioTu = String(b.gioTu);
     }
     cfg = chuanCfg(moi);
     await ghiKv('push-cfg', cfg);
@@ -576,7 +763,13 @@ module.exports = function (app, o) {
     const coMay = await nguoiCoMay();
     const ids = Object.keys(st.members).filter((u) => st.members[u].classId === lop.id && coMay[u]);
     if (!ids.length) return res.status(400).json({ error: 'Lớp này chưa em nào bật thông báo.' });
-    if (!conLuotThu('l:' + lop.id, 3)) return res.status(429).json({ error: 'Hôm nay lớp này đã gửi thử 3 lần rồi.' });
+    const laTu = req.body && req.body.kieu === 'tu';
+    if (!conLuotThu('l:' + lop.id + (laTu ? ':tu' : ''), 3)) return res.status(429).json({ error: 'Hôm nay lớp này đã gửi thử 3 lần rồi.' });
+    if (laTu) { // 📖 moi em nhan 3 tu cua rieng em ngay bay gio
+      let may = 0, ok = 0, hsNhan = 0;
+      for (const u of ids) { const r = await guiTuCho(u, true); may += r.may; ok += r.ok; if (r.ok) hsNhan++; }
+      return res.json({ ok: true, kieu: 'tu', lop: lop.name, hs: ids.length, hsNhan, may, mayOk: ok });
+    }
     const payload = { title: '🔔 Hi Hán 喜汉 · Thử thông báo', body: 'Cô đang thử thông báo. Em thấy tin này là đã bật thành công — không cần làm gì nhé!', tag: 'thu-lop', url: '/khoa-hoc' };
     let may = 0, ok = 0, hsNhan = 0;
     for (const u of ids) {
@@ -586,7 +779,7 @@ module.exports = function (app, o) {
     res.json({ ok: true, lop: lop.name, hs: ids.length, hsNhan, may, mayOk: ok });
   }));
 
-  const api = { initTable: chuanBi, baiMoi, daCham, moiPhut, nhacToi, guiHangCho, gioYen, daHoc, _cfg: () => cfg };
+  const api = { initTable: chuanBi, baiMoi, daCham, moiPhut, nhacToi, tuMoiNgay, chonTu, guiHangCho, gioYen, daHoc, _cfg: () => cfg };
   o.thongBao = api; // khoa-hoc.js / server.js goi qua HOC_THEM_DEPS.thongBao
   return api;
 };

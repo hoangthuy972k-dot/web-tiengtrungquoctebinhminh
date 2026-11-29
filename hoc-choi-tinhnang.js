@@ -127,6 +127,8 @@ const TINH_NANG = [
   ['tc-nav-capdo', '🎓', 'Thanh bên · chọn bài theo Cấp độ', 'trangchu'],
   ['tc-nav-on', '🗓', 'Thanh bên · Hôm nay ôn gì', 'trangchu'],
   ['tc-nav-kh', '📚', 'Thanh bên · Khóa học của tôi', 'trangchu'],
+  ['tc-tu-mo', '📖', '3 từ hôm nay · mở trang học (từ thông báo)', 'trangchu'],
+  ['tc-tu-xong', '🎯', '3 từ hôm nay · làm xong đố nhanh', 'trangchu'],
   // khac
   ['khac', '❔', 'Khác (chưa phân loại)', 'khac'],
 ];

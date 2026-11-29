@@ -212,6 +212,7 @@ function sendVersionedHtml(res, filePath) {
     const at = html.lastIndexOf('</body>');
     html = html.slice(0, at) + WIDGET_TAGS + html.slice(at);
   }
+  html = html.replace(/<meta[^>]*\bdata-chi-tep\b[^>]*>\n?/g, ''); // the chi danh cho khi CDN phuc vu thang file .html (vd admin.html -> /bao-cao)
   html = html.replace(ASSET_REF_RE, (m, before, url, after) => before + url + '?v=' + dauChoUrl(url) + after);
   res.setHeader('Cache-Control', 'no-cache');
   res.setHeader('X-Asset-Version', ASSET_VERSION);

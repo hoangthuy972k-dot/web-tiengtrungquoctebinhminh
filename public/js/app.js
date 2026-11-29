@@ -18756,6 +18756,7 @@
     if (!m) return;
     var buoc = (/[?&]buoc=([\w-]{1,20})(?:&|$)/.exec(location.search || '') || [])[1] || '';
     var goi = (/[?&]goi=([\w-]{1,60})(?:&|$)/.exec(location.search || '') || [])[1] || ''; // doc truoc khi xoa ?… khoi dia chi
+    var mo = (/[?&]mo=([\w-]{1,20})(?:&|$)/.exec(location.search || '') || [])[1] || ''; // &mo=workbook… (trang /khoa-hoc)
     try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* ignore */ }
     // /?hoc=tiep (nut "Học kiếm sao" o nong trai): may tu chon bai — bai dang hoc chua xong thi hoc tiep bai do,
     // bai da luyen du thi len bai sau. &goi=<bai> = bai gan nhat may chu biet (may moi chua co lich su hoc).
@@ -18769,6 +18770,16 @@
     }
     var info = lessonByUrl('/lessons/' + m[1] + '.html');
     if (!info || !READY_LEVELS[info.levelId]) return;
+    // /?hoc=<bai>&mo=<phan> (bai tap ve nha o /khoa-hoc): mo thang phan do, vd mo=workbook -> Luyen tap sach bai tap
+    if (mo && typeof ASSIGN_PART_OPEN !== 'undefined' && ASSIGN_PART_OPEN[mo]) {
+      pathState = null;
+      currentHubLevelId = info.levelId;
+      currentHubLesson = info.lesson;
+      writeJSON(LAST_LESSON_KEY, { levelId: info.levelId, url: info.lesson.fullPageUrl, uid: currentUserId() });
+      ASSIGN_PART_OPEN[mo](info.levelId, info.lesson);
+      if (!currentUserId()) setTimeout(function () { showToast('Nhớ đăng nhập để bài làm được lưu và cô thấy điểm nhé!'); }, 900);
+      return;
+    }
     // showLessonHub tu ghi "bai dang hoc" (tru khi la bai xem thu o cap khac cap em dang hoc)
     showLessonHub(info.levelId, info.lesson);
     if (buoc && pathEnabled(info.lesson)) {

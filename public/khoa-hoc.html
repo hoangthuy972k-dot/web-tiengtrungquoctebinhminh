@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Khóa học của tôi 我的课程 · Hi Hán 喜汉</title>
+<meta name="description" content="Nhật ký từng buổi học của lớp: bài đã học, lời dặn của cô và bài tập về nhà. Nộp ảnh bài chép chữ, xem điểm cô chấm.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbf3e4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/khoa-hoc.css">
+</head>
+<body class="kh-body">
+
+<header class="kh-top">
+  <a class="kh-ve" href="/"><span aria-hidden="true">←</span> Trang chủ</a>
+</header>
+
+<main class="kh-khung">
+  <section class="kh-dau">
+    <div class="kh-dau-ic" aria-hidden="true">📚</div>
+    <div>
+      <h1>Khóa học của tôi</h1>
+      <p class="kh-zh"><span lang="zh-CN" class="zh">我的课程</span> <i>wǒ de kèchéng</i> — khóa học của tôi</p>
+      <p class="kh-phu" id="khPhu">Mỗi buổi học: bài đã học, lời dặn của cô và bài tập về nhà.</p>
+    </div>
+  </section>
+
+  <div id="khNoi" aria-live="polite">
+    <section class="kh-the"><p class="kh-cho">Đang mở nhật ký lớp em…</p></section>
+  </div>
+</main>
+
+<div class="kh-xem" id="khXem" hidden role="dialog" aria-modal="true" aria-label="Xem ảnh bài làm">
+  <img id="khXemAnh" alt="Ảnh bài làm của em">
+  <button type="button" class="kh-xem-dong" id="khXemDong">Đóng ✕</button>
+</div>
+
+<script src="/js/khoa-hoc.js"></script>
+</body>
+</html>

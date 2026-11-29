@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="/css/admin-cau-sai.css">
 <link rel="stylesheet" href="/css/admin-hoc-choi.css">
 <link rel="stylesheet" href="/css/admin-bao-cao-tuan.css">
+<link rel="stylesheet" href="/css/admin-khoa-hoc.css">
 </head>
 <body class="admin-body">
 
@@ -44,6 +45,7 @@
     <button type="button" class="tr-tab active" data-tab="students" role="tab" aria-selected="true">👩‍🎓 Học sinh</button>
     <button type="button" class="tr-tab" data-tab="nhac" role="tab" aria-selected="false">📣 Cần nhắc học <span class="gy-dem" id="nhTabDem" hidden>0</span></button>
     <button type="button" class="tr-tab" data-tab="classes" role="tab" aria-selected="false">🏫 Lớp &amp; bài giao</button>
+    <button type="button" class="tr-tab" data-tab="kh" role="tab" aria-selected="false">📚 Khóa học</button>
     <button type="button" class="tr-tab" data-tab="csai" role="tab" aria-selected="false">📊 Câu lớp hay sai</button>
     <button type="button" class="tr-tab" data-tab="hvc" role="tab" aria-selected="false">🎯 Học vs Chơi</button>
     <button type="button" class="tr-tab" data-tab="bct" role="tab" aria-selected="false">📋 Báo cáo tuần</button>
@@ -119,6 +121,9 @@
   <!-- Lop hoc & bai giao -->
   <div id="trClasses" hidden></div>
 
+  <!-- Khoa hoc: nhat ky buoi hoc + bai tap ve nha + cham bai nop anh (admin-khoa-hoc.js, may chu khoa-hoc.js) -->
+  <div id="trKhoaHoc" hidden></div>
+
   <!-- Cau / tu ca lop hay sai trong tuan (kho "Câu em từng sai" cua hoc sinh) — de giang lai tren lop -->
   <div id="trCauSai" hidden></div>
 
@@ -153,5 +158,6 @@
 <script src="/js/admin-cau-sai.js"></script>
 <script src="/js/admin-hoc-choi.js"></script>
 <script src="/js/admin-bao-cao-tuan.js"></script>
+<script src="/js/admin-khoa-hoc.js"></script>
 </body>
 </html>

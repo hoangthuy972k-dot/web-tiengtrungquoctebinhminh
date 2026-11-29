@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="/css/luyen-viet.css" />
 <link rel="stylesheet" href="/css/cau-dt.css" />
 <link rel="stylesheet" href="/css/on-hom-nay.css" />
+<link rel="stylesheet" href="/css/khoa-hoc-home.css" />
 </head>
 <body>
 <div class="scene" aria-hidden="true">
@@ -69,6 +70,10 @@
           <svg class="icon app-nav-chevron" viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="app-nav-submenu is-open" id="levelsSubmenu"></div>
+        <a href="/khoa-hoc" class="app-nav-item" id="navKhoaHoc">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H18v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H18v-3"/><path d="M8 7h6M8 10.5h4"/></svg>
+          Khóa học của tôi
+        </a>
       </div>
 
       <div class="app-nav-section">
@@ -186,6 +191,8 @@
       </section>
 
       <section class="assign-card" id="assignCard" hidden aria-live="polite"></section>
+
+      <section class="assign-card khh-card" id="khhCard" hidden aria-live="polite"></section>
 
       <section class="task-card" id="continueCard" aria-labelledby="taskTitle">
         <div class="task-card-head">
@@ -864,6 +871,7 @@
 <script src="/js/app.js"></script>
 <script src="/js/cau-dt.js"></script>
 <script src="/js/on-hom-nay.js"></script>
+<script src="/js/khoa-hoc-home.js"></script>
 <script src="/js/scene.js"></script>
 </body>
 </html>

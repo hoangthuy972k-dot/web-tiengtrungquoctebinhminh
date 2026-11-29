@@ -1,0 +1,10 @@
+/* Trang chủ — thẻ "📚 Bài tập hôm nay" (public/js/khoa-hoc-home.js). Dựa trên .assign-card của style.css. */
+.khh-ds { list-style: none; margin: var(--space-3, 12px) 0 0; padding: 0; display: grid; gap: 6px; }
+.khh-muc {
+  display: flex; align-items: center; gap: 10px; padding: 8px 12px; min-height: 44px;
+  border: 1px solid var(--color-gray-100); border-radius: var(--radius-md, 10px); background: var(--color-gray-50);
+}
+.khh-dau { flex: none; width: 22px; text-align: center; font-weight: 800; color: var(--fg-green-600); }
+.khh-ten { flex: 1; min-width: 0; font-size: .92rem; color: var(--fg-gray-900); }
+.khh-cu { margin: 10px 0 0; font-size: .88rem; color: var(--fg-red-600); font-weight: 600; }
+.khh-mo { margin-top: var(--space-3, 12px); min-height: 44px; display: inline-flex; align-items: center; }

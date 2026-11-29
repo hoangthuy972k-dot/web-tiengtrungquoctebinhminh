@@ -134,3 +134,5 @@ button.kh-a-chip:hover { border-color: var(--color-red-500); }
 .tb-a-so span { font-size: .85rem; opacity: .8; }
 .tb-a-bang { border-collapse: collapse; margin: 8px 0 12px; min-width: 320px; }
 .tb-a-bang th, .tb-a-bang td { padding: 6px 12px; border-bottom: 1px solid rgba(0, 0, 0, .1); text-align: left; }
+.tb-a-thu { padding: 8px 12px; border-radius: 10px; background: rgba(46, 125, 50, .1); max-width: 720px; }
+.tb-a-nutthu { padding: 4px 10px; font-size: .85rem; }

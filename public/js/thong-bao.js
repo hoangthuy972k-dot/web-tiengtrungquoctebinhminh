@@ -133,10 +133,22 @@
     }).catch(function (e) { S.loi = e.message; }).then(function () { S.ban = false; veHet(); });
   }
 
-  function xemThu() {
-    dangKySw().then(function (reg) {
+  // Xem thu: nho MAY CHU gui 1 tin that (kiem tra ca duong di qua may chu push); loi thi hien tin mau ngay tren may
+  function xemThuTaiCho() {
+    return dangKySw().then(function (reg) {
       return reg.showNotification('🔔 Hi Hán 喜汉', { body: 'Thông báo hiện như thế này đó. 加油！', icon: '/images/app/icon-192.png', badge: '/images/app/badge-96.png', tag: 'xem-thu', data: { url: '/khoa-hoc' } });
-    }).catch(function () { S.loi = 'Máy này chưa hiện được thông báo thử.'; veHet(); });
+    });
+  }
+  function xemThu() {
+    S.loi = ''; S.thu = 'Đang gửi thử…'; veHet();
+    goi('POST', '/api/push/thu').then(function (r) {
+      S.thu = r.ok ? '📨 Máy chủ đã gửi tới ' + r.ok + '/' + r.may + ' máy của em — vài giây nữa thông báo sẽ hiện.' : '';
+      if (!r.ok) { S.loi = 'Máy chủ chưa gửi tới được máy này — em bấm "Tắt hết" rồi bật lại thông báo nhé.'; }
+    }).catch(function (e) {
+      S.thu = '';
+      S.loi = e.message;
+      return xemThuTaiCho().catch(function () { /* bo qua */ });
+    }).then(veHet);
   }
 
   /* ───────── vẽ ───────── */
@@ -176,6 +188,7 @@
             '<span><b>' + l[1] + '</b><small>' + (coTat ? 'Cô đang tạm tắt loại này.' : esc(l[2]) + (l[0] === 'nhac' && cfg.gioNhac ? ' Lúc ' + esc(cfg.gioNhac) + '.' : '')) + '</small></span></label>';
         }).join('') + '</div>' +
         '<p class="tb-gt">Tối đa 3 tin mỗi ngày · không báo từ 21:30 đến 6:30.</p>' +
+        (S.thu ? '<p class="tb-gt" role="status">' + esc(S.thu) + '</p>' : '') +
         '<div class="tb-hang"><button type="button" class="tb-nut" data-tb="thu">👀 Xem thử</button>' +
         '<button type="button" class="tb-nut is-tat-het" data-tb="tat-het"' + (S.ban ? ' disabled' : '') + '>🔕 Tắt hết</button></div>';
     } else if (t === 'loi') h = '<p>😕 ' + esc(S.loi) + '</p><button type="button" class="tb-nut" data-tb="tai-lai">Thử lại</button>';

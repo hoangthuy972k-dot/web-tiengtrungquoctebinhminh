@@ -538,6 +538,54 @@ module.exports = function (app, o) {
     res.json(Object.assign({ ok: true }, await thongKe()));
   }));
 
+  /* ═════════════════ GUI THU (noi dung CO DINH, khong phai o soan tin) ═════════════════
+     - Hoc sinh bam "👀 Xem thử": may chu gui 1 tin that toi cac may cua chinh em (kiem tra ca duong di qua may chu push).
+     - Co bam "📨 Gửi thử" o 1 lop: gui 1 tin thu toi moi em DA BAT cua lop do, bao lai bao nhieu may nhan duoc.
+     Tin thu KHONG tinh vao gioi han 3 tin/ngay, khong gui trong gio yen lang. Gioi han: em 5 lan/ngay, moi lop 3 lan/ngay. */
+  const demThu = new Map(); // 'e:<uid>:<ngay>' | 'l:<lop>:<ngay>' -> so lan (chi trong bo nho)
+  function conLuotThu(k, max) {
+    const key = k + ':' + homNay();
+    const n = demThu.get(key) || 0;
+    if (n >= max) return false;
+    if (demThu.size > 5000) demThu.clear();
+    demThu.set(key, n + 1);
+    return true;
+  }
+  async function guiThuCho(uid, payload) {
+    const may = await subCua(uid);
+    const kq = await Promise.all(may.map((s) => guiMay(s, payload, 3600)));
+    return { may: may.length, ok: kq.filter(Boolean).length };
+  }
+
+  app.post('/api/push/thu', o.requireAuth, o.asyncRoute(async (req, res) => {
+    await chuanBi();
+    if (!bat()) return res.status(503).json({ error: 'Thông báo đang tạm tắt trên máy chủ.' });
+    if (!conLuotThu('e:' + req.user.id, 5)) return res.status(429).json({ error: 'Hôm nay em đã xem thử 5 lần rồi, mai thử tiếp nhé.' });
+    const r = await guiThuCho(req.user.id, { title: '🔔 Hi Hán 喜汉', body: 'Thông báo hiện như thế này đó. 加油！', tag: 'xem-thu', url: '/khoa-hoc' });
+    res.json(r);
+  }));
+
+  app.post('/api/admin/thong-bao/thu', o.requireAdmin, o.asyncRoute(async (req, res) => {
+    await chuanBi();
+    if (!bat()) return res.status(503).json({ error: 'Thông báo chưa sẵn sàng trên máy chủ.' });
+    if (gioYen()) return res.status(400).json({ error: 'Đang giờ yên lặng (21:30–6:30) — cô gửi thử sau 6:30 sáng nhé.' });
+    const lopId = String((req.body && req.body.lopId) || '');
+    const st = await o.loadClassState();
+    const lop = st.classes.find((c) => String(c.id) === lopId);
+    if (!lop) return res.status(404).json({ error: 'Không tìm thấy lớp.' });
+    const coMay = await nguoiCoMay();
+    const ids = Object.keys(st.members).filter((u) => st.members[u].classId === lop.id && coMay[u]);
+    if (!ids.length) return res.status(400).json({ error: 'Lớp này chưa em nào bật thông báo.' });
+    if (!conLuotThu('l:' + lop.id, 3)) return res.status(429).json({ error: 'Hôm nay lớp này đã gửi thử 3 lần rồi.' });
+    const payload = { title: '🔔 Hi Hán 喜汉 · Thử thông báo', body: 'Cô đang thử thông báo. Em thấy tin này là đã bật thành công — không cần làm gì nhé!', tag: 'thu-lop', url: '/khoa-hoc' };
+    let may = 0, ok = 0, hsNhan = 0;
+    for (const u of ids) {
+      const r = await guiThuCho(u, payload);
+      may += r.may; ok += r.ok; if (r.ok) hsNhan++;
+    }
+    res.json({ ok: true, lop: lop.name, hs: ids.length, hsNhan, may, mayOk: ok });
+  }));
+
   const api = { initTable: chuanBi, baiMoi, daCham, moiPhut, nhacToi, guiHangCho, gioYen, daHoc, _cfg: () => cfg };
   o.thongBao = api; // khoa-hoc.js / server.js goi qua HOC_THEM_DEPS.thongBao
   return api;

@@ -1,10 +1,10 @@
 /* Trang quản trị — tab "📚 Khóa học" › "🔔 Thông báo" (máy chủ: thong-bao.js).
    Cô chỉ bật / tắt 3 loại thông báo TỰ ĐỘNG (bài tập mới · bài đã chấm · nhắc học buổi tối), đổi giờ nhắc,
    và xem số liệu: bao nhiêu em đã bật (theo lớp), số tin đã gửi hôm nay / 7 ngày, tin lỗi.
-   Không có ô soạn tin gửi tự do (cô giáo chọn vậy). admin-khoa-hoc.js gọi HyvAdminThongBao.ve(ô, hàm lấy mật khẩu). */
+   Không có ô soạn tin gửi tự do (cô giáo chọn vậy) — chỉ có nút "📨 Gửi thử" (1 tin có sẵn) để cô kiểm tra học sinh nhận được chưa. admin-khoa-hoc.js gọi HyvAdminThongBao.ve(ô, hàm lấy mật khẩu). */
 (function () {
   'use strict';
-  var S = { d: null, luc: 0, dang: false, loi: '', luu: false, el: null, pw: null };
+  var S = { d: null, luc: 0, dang: false, loi: '', luu: false, el: null, pw: null, thu: '', dangThu: '' };
   var LOAI = [
     ['bai', '📚 Bài tập mới', 'Khi cô tạo / sửa buổi học có bài tập mới (cả lớp) và khi giao bài kiểu cũ.'],
     ['cham', '✅ Bài đã chấm', 'Khi cô chấm tay hoặc yêu cầu làm lại (máy tự chấm phiếu thì không báo).'],
@@ -12,10 +12,10 @@
   ];
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function api(method, body) {
+  function api(method, body, duong) {
     var h = { 'X-Admin-Password': S.pw ? S.pw() : '' };
     if (body) h['Content-Type'] = 'application/json';
-    return fetch('/api/admin/thong-bao', { method: method, headers: h, body: body ? JSON.stringify(body) : undefined }).then(function (r) {
+    return fetch(duong || '/api/admin/thong-bao', { method: method, headers: h, body: body ? JSON.stringify(body) : undefined }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
         if (r.status === 401) throw new Error('Sai mật khẩu quản trị — đăng nhập lại nhé.');
         if (!r.ok) throw new Error(j.error || 'Lỗi máy chủ (' + r.status + ').');
@@ -32,6 +32,16 @@
     S.luu = true; S.loi = ''; veLai();
     return api('POST', body).then(function (d) { S.d = d; S.luc = Date.now(); }).catch(function (e) { S.loi = e.message; })
       .then(function () { S.luu = false; veLai(); });
+  }
+
+  // 📨 Gui thu: 1 tin co dinh toi cac em da bat cua 1 lop (khong phai o soan tin)
+  function guiThu(lopId, ten) {
+    if (!window.confirm('Gửi 1 thông báo thử tới các em ĐÃ BẬT thông báo của lớp "' + ten + '"?\n\nNội dung: "Cô đang thử thông báo. Em thấy tin này là đã bật thành công — không cần làm gì nhé!"')) return;
+    S.dangThu = lopId; S.thu = ''; S.loi = ''; veLai();
+    api('POST', { lopId: lopId }, '/api/admin/thong-bao/thu').then(function (r) {
+      S.thu = '📨 Lớp ' + r.lop + ': đã gửi tới ' + r.hsNhan + '/' + r.hs + ' em (' + r.mayOk + '/' + r.may + ' máy nhận được).' +
+        (r.mayOk < r.may ? ' Máy không nhận được thường là em đã gỡ app / tắt thông báo — em đó cần bật lại.' : '');
+    }).catch(function (e) { S.loi = e.message; }).then(function () { S.dangThu = ''; tai(); });
   }
 
   function veLai() {
@@ -63,10 +73,15 @@
       '</div>';
     if (g.bo7 || g.cho) h += '<p class="tr-muted">7 ngày: ' + g.bo7 + ' tin bỏ qua (quá 3 tin/ngày hoặc em đã tắt)' + (g.cho ? ' · ' + g.cho + ' tin đang chờ tới 6:30' : '') + '.</p>';
 
-    h += '<table class="tb-a-bang"><thead><tr><th>Lớp</th><th>Học sinh</th><th>Đã bật thông báo</th></tr></thead><tbody>' +
+    if (S.thu) h += '<p class="tb-a-thu" role="status">' + esc(S.thu) + '</p>';
+    h += '<table class="tb-a-bang"><thead><tr><th>Lớp</th><th>Học sinh</th><th>Đã bật thông báo</th><th>Thử</th></tr></thead><tbody>' +
       (d.lops.length ? d.lops.map(function (c) {
-        return '<tr><td>' + esc(c.ten) + '</td><td>' + c.soHs + '</td><td>' + c.soBat + (c.soHs ? ' <span class="tr-muted">(' + Math.round(100 * c.soBat / c.soHs) + '%)</span>' : '') + '</td></tr>';
-      }).join('') : '<tr><td colspan="3" class="tr-muted">Chưa có lớp.</td></tr>') + '</tbody></table>';
+        var nut = c.soBat && d.bat
+          ? '<button type="button" class="btn btn-outline tb-a-nutthu" data-thu="' + esc(c.id) + '" data-ten="' + esc(c.ten) + '"' + (S.dangThu ? ' disabled' : '') + '>' + (S.dangThu === String(c.id) ? 'Đang gửi…' : '📨 Gửi thử') + '</button>'
+          : '<span class="tr-muted">—</span>';
+        return '<tr><td>' + esc(c.ten) + '</td><td>' + c.soHs + '</td><td>' + c.soBat + (c.soHs ? ' <span class="tr-muted">(' + Math.round(100 * c.soBat / c.soHs) + '%)</span>' : '') + '</td><td>' + nut + '</td></tr>';
+      }).join('') : '<tr><td colspan="4" class="tr-muted">Chưa có lớp.</td></tr>') + '</tbody></table>' +
+      '<p class="tr-muted">📨 Gửi thử: 1 tin có sẵn tới các em đã bật của lớp (không tính vào 3 tin/ngày, mỗi lớp tối đa 3 lần/ngày, không gửi 21:30–6:30).</p>';
     h += '<button type="button" class="btn btn-outline" id="tbaTai"' + (S.dang ? ' disabled' : '') + '>🔄 Cập nhật số liệu</button>';
     h += '</div>';
     el.innerHTML = h;
@@ -76,6 +91,9 @@
     });
     var nut = el.querySelector('#tbaLuuGio');
     if (nut) nut.addEventListener('click', function () { var v = el.querySelector('#tbaGio').value; if (v) luu({ gioNhac: v }); });
+    Array.prototype.forEach.call(el.querySelectorAll('[data-thu]'), function (b) {
+      b.addEventListener('click', function () { guiThu(b.getAttribute('data-thu'), b.getAttribute('data-ten')); });
+    });
     var t = el.querySelector('#tbaTai');
     if (t) t.addEventListener('click', tai);
   }

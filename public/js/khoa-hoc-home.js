@@ -28,7 +28,12 @@
   }
 
   function ve(d) {
-    if (!d || !d.lop || !d.buoi) { box.hidden = true; box.innerHTML = ''; return; }
+    if (!d || !d.lop) { box.hidden = true; box.innerHTML = ''; return; }
+    if (!d.buoi) { // em da vao lop nhung co chua tao buoi hoc nao
+      box.innerHTML = '<div class="assign-head"><div><h2>📚 Khóa học của tôi</h2><p>Lớp <b>' + esc(d.lop.ten || '') + '</b> chưa có buổi học nào. Khi cô ghi buổi học và giao bài tập, em sẽ thấy ở đây.</p></div></div>' +
+        '<a class="btn btn-ghost khh-mo" href="/khoa-hoc">Mở Khóa học của tôi →</a>';
+      box.hidden = false; return;
+    }
     var b = d.buoi;
     var con = b.bt.filter(function (x) { return !xong(x); }).length;
     var bai = b.bai.map(function (x) { return x.cap + ' · Bài ' + x.so; }).join(', ');

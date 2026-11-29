@@ -91,3 +91,35 @@ body.nt-ng .nsn-bong-dung { transform-origin: 50% 100%; transform: rotate(var(--
   .nt-vat.nt-k-noel-tuyetnhan .nt-hinh, .nt-vat.nt-k-noel-tuyetnhan .nsn-phan, .nsn-p-mu, .nsn-p-khan { animation: none; }
   .nsn-lap { animation-duration: 4.8s; }
 }
+
+/* ---------- co nguoi tuyet (dap to them, o.sn.lv 1..5): phong hinh + bo phan trong o, chan dung yen ---------- */
+/* dung thuoc tinh scale rieng (khong dung transform) de khong de len hoat anh lac (rotate) va .nt-dung cua goc nhin 3D */
+.nt-vat.nt-k-noel-tuyetnhan .nt-hinh, .nt-vat.nt-k-noel-tuyetnhan .nsn-phan { scale: var(--nsn-to, 1); }
+.nsn-xem-hinh .nsn-xem-than, .nsn-xem-hinh .nsn-phan { transform-origin: 50% 92%; scale: var(--nsn-to, 1); transition: scale 0.45s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.nsn-p-sao { transform-origin: 50% 50%; animation: nsn-sao-lap 2.6s ease-in-out infinite; }
+.nsn-p-sao .nsn-sao { filter: drop-shadow(0 0 2px #fff3a0); }
+@keyframes nsn-sao-lap { 0%, 100% { scale: 1; } 50% { scale: 1.12; } }
+body.nt-nhe .nsn-p-sao { animation: none; }
+
+.nsn-co { display: flex; flex-direction: column; gap: 6px; background: #f4f9ff; border: 2.5px solid #2b1d3a; border-radius: 14px; padding: 8px 10px; box-shadow: 0 3px 0 #2b1d3a; }
+.nsn-co-dau { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; font-size: 0.95rem; }
+.nsn-co-ten { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; background: #fff; border: 2px solid #2b1d3a; border-radius: 12px; padding: 4px 10px; min-height: 44px;
+  cursor: pointer; font: inherit; color: #2b1d3a; text-align: left; align-self: flex-start; max-width: 100%; }
+.nsn-co-ten b { font-family: 'Noto Serif SC', serif; color: #1f5fa8; font-size: 1.15rem; }
+.nsn-co-ten span { font-weight: 700; color: #2f7a4a; font-size: 0.85rem; }
+.nsn-co-ten i { font-style: normal; font-size: 0.8rem; color: #5b4a6a; }
+.nsn-co-ten.nho { min-height: 0; padding: 2px 8px; border-width: 1.5px; }
+.nsn-co-ten.nho b { font-size: 1rem; }
+.nsn-co-len { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; }
+.nsn-co-len > span { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-weight: 700; font-size: 0.9rem; min-width: 0; }
+.nsn-co-len .nt-nut { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; }
+.nsn-co-xong { margin: 0; font-weight: 700; color: #a06a00; font-size: 0.9rem; }
+.nsn-co-meo { color: #5b6a80; font-size: 0.78rem; }
+.nsn-goi-y { margin: 0; background: #eef7ff; border: 2px dashed #8fc3ec; border-radius: 12px; padding: 8px 10px; font-size: 0.86rem; line-height: 1.45; }
+.nsn-goi-y [lang="zh"] { font-family: 'Noto Serif SC', serif; color: #1f5fa8; }
+/* 5 cham to dan = 5 co */
+.nsn-cham { display: inline-flex; align-items: flex-end; gap: 3px; }
+.nsn-cham i { width: calc(7px + var(--i) * 2px); height: calc(7px + var(--i) * 2px); border-radius: 50%; background: transparent; border: 2px dashed #9fb3c8; box-sizing: border-box; }
+.nsn-cham i.co { background: radial-gradient(circle at 35% 30%, #fff 0 22%, #6dbcff 75%); border: 2px solid #2b1d3a; }
+.nsn-noi-co { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px; }
+@media (prefers-reduced-motion: reduce) { .nsn-p-sao { animation: none; } .nsn-xem-hinh .nsn-xem-than, .nsn-xem-hinh .nsn-phan { transition: none; } }

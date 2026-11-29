@@ -17,6 +17,19 @@
   function giam() { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
   function K() { var c = cat(); return c ? c.K : 'noel-tuyetnhan'; }
   function soSn(sn) { var c = cat(); return !sn || !c ? 0 : c.SN_THU_TU.filter(function (k) { return sn[k]; }).length; }
+  // co nguoi tuyet (o.sn.lv, 1..CO_TOI_DA; nguoi tuyet cu = 1) — may chu tinh gia + tru bong tuyet
+  function toiDa() { var c = cat(); return (c && c.CO_TOI_DA) || 1; }
+  function coSn(sn) { var v = Math.floor(Number(sn && sn.lv) || 1); return Math.min(toiDa(), Math.max(1, v)); }
+  function coMuc(lv) { var c = cat(); return (c && c.CO && c.CO[lv]) || { zh: '雪人', py: 'xuěrén', vn: 'Người tuyết', to: 1, gia: 0 }; }
+  function htmlCoTen(lv, nho) {
+    var m = coMuc(lv);
+    return '<button type="button" class="nsn-co-ten' + (nho ? ' nho' : '') + '" data-doc="' + esc(m.zh) + '"><b lang="zh">' + esc(m.zh) + '</b> <span>' + esc(m.py) + '</span> <i>' + esc(m.vn) + '</i></button>';
+  }
+  function htmlChamCo(lv) {
+    var h = '<span class="nsn-cham" aria-label="Cỡ ' + lv + '/' + toiDa() + '">';
+    for (var i = 1; i <= toiDa(); i++) h += '<i class="' + (i <= lv ? 'co' : '') + '" style="--i:' + i + '"></i>';
+    return h + '</span>';
+  }
   function bongIc() { return '<img class="nsn-ic" src="' + N.anh('noel-tuyet') + '" alt="" draggable="false">'; }
 
   /* ---------------- SVG bo phan nguoi tuyet (viewBox 100x100 = noel-tuyetnhan.svg) ---------------- */
@@ -38,11 +51,32 @@
   };
   var THU_TU_VE = ['tay', 'dau', 'khan', 'mat', 'mui', 'mu', 'cuc'];
   var LAP = [[18, 18], [84, 22], [12, 62], [88, 60], [30, 6], [72, 4]];
+  // them chi tiet khi dap to: co 3 = 1 qua cau tuyet 雪球 canh chan, co 4 = 2 qua, co 5 = ngoi sao vang tren dinh
+  function quaCau(x, y, r) {
+    return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#fbfdff" stroke="' + V + '" stroke-width="2.2"/>' +
+      '<path d="M' + (x - r * 0.55) + ' ' + (y - r * 0.2) + 'Q' + (x - r * 0.4) + ' ' + (y - r * 0.65) + ' ' + x + ' ' + (y - r * 0.7) + '" fill="none" stroke="#cfe3f5" stroke-width="1.6" stroke-linecap="round"/>';
+  }
+  function saoVang(cx, cy, r) {
+    var d = '';
+    for (var i = 0; i < 10; i++) {
+      var g = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r;
+      d += (i ? 'L' : 'M') + (cx + rr * Math.cos(g)).toFixed(1) + ' ' + (cy + rr * Math.sin(g)).toFixed(1);
+    }
+    return '<path class="nsn-sao" d="' + d + 'Z" fill="#ffd23f" stroke="' + V + '" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M' + (cx - r * 0.25) + ' ' + (cy - r * 0.2) + 'L' + cx + ' ' + (cy - r * 0.55) + '" stroke="#fff6c2" stroke-width="1.4" stroke-linecap="round"/>';
+  }
+  function svgCo(sn, lv) {
+    var h = '';
+    if (lv >= 3) h += '<g class="nsn-p nsn-cau">' + quaCau(24, 85, 5.5) + (lv >= 4 ? quaCau(77, 86.5, 4.6) : '') + '</g>';
+    if (lv >= 5) h += '<g class="nsn-p nsn-p-sao">' + saoVang(50, sn.mu ? -9 : sn.dau ? 5.5 : 23, 6.5) + '</g>';
+    return h;
+  }
   function svgSn(sn) {
     sn = sn || {};
-    var c = cat(), du = c && soSn(sn) >= c.SN_THU_TU.length;
+    var c = cat(), du = c && soSn(sn) >= c.SN_THU_TU.length, lv = coSn(sn);
     var h = '<svg class="nsn-phan' + (du ? ' du' : '') + '" viewBox="0 0 100 100" aria-hidden="true" focusable="false">';
     THU_TU_VE.forEach(function (k) { if (sn[k]) h += '<g class="nsn-p nsn-p-' + k + '">' + PHAN[k] + '</g>'; });
+    h += svgCo(sn, lv);
     if (du) LAP.forEach(function (p, i) {
       var x = p[0], y = p[1], r = 3.4;
       h += '<path class="nsn-lap" style="animation-delay:-' + (i * 0.41).toFixed(2) + 's" d="M' + x + ' ' + (y - r) + 'Q' + x + ' ' + y + ' ' + (x + r) + ' ' + y + 'Q' + x + ' ' + y + ' ' + x + ' ' + (y + r) + 'Q' + x + ' ' + y + ' ' + (x - r) + ' ' + y + 'Q' + x + ' ' + y + ' ' + x + ' ' + (y - r) + 'Z"/>';
@@ -61,7 +95,11 @@
       var o = ds.filter(function (x) { return x.id === id; })[0];
       var cu = el.querySelector('.nsn-phan');
       if (cu) cu.remove();
-      if (!o || !soSn(o.sn)) return;
+      // co nguoi tuyet: phong hinh + bo phan trong o (chan dung yen, xem CSS --nsn-to)
+      var lv = o ? coSn(o.sn) : 1;
+      for (var i = 2; i <= 9; i++) el.classList.remove('nsn-co-' + i);
+      if (lv > 1) { el.classList.add('nsn-co-' + lv); el.style.setProperty('--nsn-to', coMuc(lv).to || 1); } else el.style.removeProperty('--nsn-to');
+      if (!o || (!soSn(o.sn) && lv < 3)) return;
       (el.querySelector('.nt-dung') || el).insertAdjacentHTML('beforeend', svgSn(o.sn));
     });
   }
@@ -70,16 +108,19 @@
   /* ---------------- bong noi khi cham nguoi tuyet ---------------- */
   N.sauNoi.push(function (o) {
     if (!o || o.k !== K() || !cat()) return;
-    var noi = $('#ntNoi'), c = cat(), sn = o.sn || {}, n = soSn(sn), h;
+    var noi = $('#ntNoi'), c = cat(), sn = o.sn || {}, n = soSn(sn), lv = coSn(sn), h;
+    var co = '<div class="nsn-noi-co">' + htmlChamCo(lv) + htmlCoTen(lv, true) + '</div>';
     if (S.tham) {
-      h = '<div class="nsn-noi"><p>⛄ ' + (n ? 'Người tuyết của bạn có ' + n + '/' + c.SN_THU_TU.length + ' bộ phận' : 'Người tuyết chưa có đầu') + '</p></div>';
+      h = '<div class="nsn-noi">' + co + '<p>⛄ ' + (n ? 'Người tuyết của bạn có ' + n + '/' + c.SN_THU_TU.length + ' bộ phận' : 'Người tuyết chưa có đầu') + '</p></div>';
     } else {
-      h = '<div class="nsn-noi"><p>' + (n >= c.SN_THU_TU.length ? '✨ Người tuyết hoàn chỉnh! Điểm đẹp +' + (n + 5) : '⛄ Đã gắn <b>' + n + '/' + c.SN_THU_TU.length + '</b> bộ phận — gắn đầu, mắt, mũi, mũ… bằng bông tuyết ❄') + '</p>' +
+      h = '<div class="nsn-noi">' + co + '<p>' + (n >= c.SN_THU_TU.length ? '✨ Người tuyết hoàn chỉnh!' : '⛄ Đã gắn <b>' + n + '/' + c.SN_THU_TU.length + '</b> bộ phận — gắn đầu, mắt, mũi, mũ… bằng bông tuyết ❄') +
+        (lv < toiDa() ? ' Thêm bông tuyết để người tuyết to hơn!' : '') + '</p>' +
         '<button type="button" class="nt-nut nsn-nut" data-nsn-mo>⛄ Đắp người tuyết</button></div>';
     }
     var cat1 = noi.querySelector('[data-cat-tui]');
-    if (cat1 && n) cat1.parentNode.innerHTML = 'Nhấn giữ rồi kéo để dời chỗ';
+    if (cat1 && (n || lv > 1)) cat1.parentNode.innerHTML = 'Nhấn giữ rồi kéo để dời chỗ';
     noi.insertAdjacentHTML('beforeend', h);
+    $all('.nsn-noi [data-doc]', noi).forEach(function (b) { b.addEventListener('click', function () { N.doc(b.getAttribute('data-doc')); }); });
     var b = noi.querySelector('[data-nsn-mo]');
     if (b) b.addEventListener('click', function () { N.moBang('noel-tuyet', String(o.id)); });
     N.datViTriNoi();
@@ -104,7 +145,9 @@
     veNguoiBang(than, c, t, dau, o);
   });
   function htmlXem(sn, c) {
-    return '<div class="nsn-xem"><div class="nsn-xem-hinh">' + N.img(K(), 'nsn-xem-than') + svgSn(sn) + '</div>' +
+    // khung xem truoc: co 1 = 0.72 … co toi da = 1 (de thay ro nguoi tuyet lon dan ma khong tran khung)
+    var lv = coSn(sn), to = 0.72 + 0.28 * (lv - 1) / Math.max(1, toiDa() - 1);
+    return '<div class="nsn-xem"><div class="nsn-xem-hinh" style="--nsn-to:' + to.toFixed(3) + '">' + N.img(K(), 'nsn-xem-than') + svgSn(sn) + '</div>' +
       '<button type="button" class="nsn-ten" data-doc="' + esc(c.TEN.zh) + '"><b lang="zh">' + esc(c.TEN.zh) + '</b> ' + esc(c.TEN.py) + ' · ' + esc(c.TEN.vn) + ' 🔊</button></div>';
   }
   function veDap(than, c, t, dau, ds) {
@@ -115,6 +158,8 @@
       '<div class="nsn-dap"><span>' + N.img(K(), 'nsn-dap-h') + '<b>Đắp 1 người tuyết</b><small>' + c.GIA_DAP + ' bông tuyết · tối đa ' + c.TOI_DA + ' người tuyết</small></span>' +
       '<button type="button" class="nt-nut nt-nut-vang" data-nsn-dap' + (du || thieu || !mua() ? ' disabled' : '') + '>' + bongIc() + ' ' + c.GIA_DAP + '</button>' +
       (du ? '<small class="nsn-ly">Đã đủ ' + c.TOI_DA + ' người tuyết</small>' : thieu ? '<small class="nsn-ly">Thiếu ' + thieu + ' bông</small>' : '') + '</div>' +
+      (du && ds.length ? '<p class="nsn-goi-y">⛄ Đã đủ ' + c.TOI_DA + ' người tuyết? Dùng bông tuyết để <b>đắp người tuyết to thêm</b>: chọn tab <b>Người tuyết</b> ở trên rồi bấm <b>Đắp to thêm</b>. ' +
+        'Từ <span lang="zh">小雪人</span> xiǎo xuěrén lên tới <span lang="zh">巨型雪人</span> jùxíng xuěrén (người tuyết khổng lồ)!</p>' : '') +
       (ds.length ? '' : '<p class="nt-meo">Đắp xong, người tuyết vào Túi đồ — đặt lên nông trại rồi gắn đầu 头, mắt 眼睛, mũi 鼻子, mũ 帽子, khăn 围巾, tay 手, cúc áo 扣子.</p>') +
       '</div></div>';
     than.innerHTML = h;
@@ -134,9 +179,18 @@
     if (tui) tui.addEventListener('click', function () { N.moBang('kho', 'tui'); });
   }
   function veNguoiBang(than, c, t, dau, o) {
-    var sn = o.sn || {}, n = soSn(sn), du = n >= c.SN_THU_TU.length;
+    var sn = o.sn || {}, n = soSn(sn), du = n >= c.SN_THU_TU.length, lv = coSn(sn), max = lv >= toiDa();
+    var sau = max ? null : coMuc(lv + 1), thieuCo = sau ? Math.max(0, sau.gia - t.n) : 0;
+    var lyCo = max ? '' : !mua() ? 'Hết mùa' : thieuCo ? 'Thiếu ' + thieuCo + ' bông' : '';
     var h = '<div class="nsn-bang">' + htmlXem(sn, c) + '<div class="nsn-ben">' + dau +
-      '<div class="nsn-tien"><b>' + (du ? '✨ Hoàn chỉnh!' : '⛄ ' + n + '/' + c.SN_THU_TU.length + ' bộ phận') + '</b><span>Điểm đẹp +' + (n + (du ? 5 : 0)) + '</span><i><u style="width:' + Math.round(n * 100 / c.SN_THU_TU.length) + '%"></u></i></div>' +
+      // co nguoi tuyet: hien co dang co + co tiep theo, gia tang dan
+      '<div class="nsn-co"><div class="nsn-co-dau"><b>📏 Cỡ người tuyết ' + lv + '/' + toiDa() + '</b>' + htmlChamCo(lv) + '</div>' + htmlCoTen(lv) +
+      (max ? '<p class="nsn-co-xong">🌟 To nhất rồi! Người tuyết khổng lồ đội ngôi sao vàng.</p>' :
+        '<div class="nsn-co-len"><span>Đắp to thêm → ' + htmlCoTen(lv + 1, true) + '</span>' +
+        '<button type="button" class="nt-nut nt-nut-vang" data-nsn-to' + (lyCo ? ' disabled' : '') + '>' + bongIc() + ' ' + sau.gia + '</button>' +
+        (lyCo ? '<small class="nsn-ly">' + esc(lyCo) + '</small>' : '') + '</div>') +
+      '<small class="nsn-co-meo">Mỗi cỡ: người tuyết to hơn, +1 điểm đẹp' + (lv < 3 ? ' · cỡ 3, 4 có thêm quả cầu tuyết' : '') + (max ? '' : ' · cỡ ' + toiDa() + ' có ngôi sao vàng') + '.</small></div>' +
+      '<div class="nsn-tien"><b>' + (du ? '✨ Hoàn chỉnh!' : '⛄ ' + n + '/' + c.SN_THU_TU.length + ' bộ phận') + '</b><span>Điểm đẹp +' + (n + (du ? 5 : 0) + lv - 1) + '</span><i><u style="width:' + Math.round(n * 100 / c.SN_THU_TU.length) + '%"></u></i></div>' +
       '<div class="nsn-ds">';
     c.SN_THU_TU.forEach(function (k) {
       var m = c.SN[k], co = !!sn[k], khoa = m.can && !sn[m.can], thieu = Math.max(0, m.gia - t.n);
@@ -149,6 +203,20 @@
     h += '</div><p class="nt-meo">Mỗi bộ phận +1 điểm đẹp, đủ 7 bộ phận +5 nữa và người tuyết lấp lánh ✨. Chạm chữ Hán để nghe đọc.</p></div></div>';
     than.innerHTML = h;
     ganChung(than);
+    var nutTo = $('[data-nsn-to]', than);
+    if (nutTo) nutTo.addEventListener('click', function () {
+      nutTo.disabled = true;
+      N.goi('/api/farm/noel/tuyet/to', { id: o.id }).then(function (r) {
+        if (r.st) N.nhanTrangThai(r.st);
+        var m = coMuc(r.lv);
+        N.tieng('len');
+        N.doc(m.zh);
+        N.bao('⛄ Người tuyết to hơn rồi! ' + m.zh + ' ' + m.py + ' — ' + m.vn.toLowerCase() + (r.lv >= toiDa() ? ' 🌟' : '') + '. Điểm đẹp +1');
+        if (N.bangDang() && N.bangDang().loai === 'noel-tuyet') N.veBang();
+        var xem = $('.nsn-xem-hinh');
+        if (xem) { xem.classList.add('moi'); if (N.fx && N.fx.mung && !giam()) N.fx.mung(xem, r.lv >= toiDa()); }
+      }, function (e) { nutTo.disabled = false; N.bao(e.message, 'loi'); });
+    });
     $all('[data-nsn-p]', than).forEach(function (b) {
       b.addEventListener('click', function () {
         var k = b.getAttribute('data-nsn-p'), m = c.SN[k];
@@ -270,7 +338,8 @@
     var t = tt(), on = mua() || t.nguoi > 0;
     b.hidden = !on;
     var phu = $('#ntNsnPhu');
-    if (phu) phu.textContent = '❄ ' + t.n + ' bông tuyết · nhặt trên nông trại';
+    var c = cat();
+    if (phu) phu.textContent = '❄ ' + t.n + ' bông tuyết · ' + (c && t.nguoi >= c.TOI_DA ? 'đắp người tuyết to thêm' : 'nhặt trên nông trại');
   }
   N.sau.push(nutThem);
   if (S.st) nutThem();

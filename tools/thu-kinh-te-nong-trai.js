@@ -216,5 +216,24 @@ console.log('×2 thu hoach: 10 o -> ' + VQ_X2_O + ' o gap doi, lan sau binh thuo
   console.log('Thu thach ca lop: toi da ' + tuanToiDa + ' xu / tuan (moi moc 1 lan), cup ca lop 1 lan, chua gop thi khong nhan ✓');
 }
 
+// ---- Nguoi tuyet dap to them (nong-trai-noel-tuyet.js lenCo): chi ton bong tuyet, khong xu / vat pham, gia tang dan, co toi da ----
+{
+  const Nt = require(path.join(__dirname, '..', 'nong-trai-noel-tuyet.js'));
+  const { lenCo, coSn } = Nt._thu;
+  for (let i = 3; i <= Nt.CO_TOI_DA; i++) if (!(Nt.CO[i].gia > Nt.CO[i - 1].gia)) sai('nguoi tuyet: gia co ' + i + ' khong tang');
+  if (Nt.CO[Nt.CO_TOI_DA].to > 1.45) sai('nguoi tuyet: co to nhat phong qua ' + Nt.CO[Nt.CO_TOI_DA].to + ' (tran o)');
+  const f = { xu: 0, tui: {}, kho: {} }, t = { n: 1000 }, o = { id: 1, k: Nt.K, sn: { dau: 1 } };
+  let xp = 0, tieu = 0;
+  for (let i = 0; i < 20; i++) { try { const r = lenCo(t, o); xp += r.xp; tieu += r.gia; } catch (e) { /* da to nhat */ } }
+  if (coSn(o.sn) !== Nt.CO_TOI_DA || 1000 - t.n !== tieu) sai('nguoi tuyet: len co sai ' + JSON.stringify(o.sn) + ' con ' + t.n);
+  if (f.xu || Object.keys(f.tui).length || Object.keys(f.kho).length) sai('nguoi tuyet: dap to lai cho xu / vat pham');
+  if (xp > 15) sai('nguoi tuyet: dap to cho qua nhieu XP ' + xp);
+  if (Nt.depSn({ lv: 99 }) > Nt.CO_TOI_DA - 1 || Nt.depSn({ lv: -3 }) !== 0 || Nt.depSn(null) !== 0) sai('nguoi tuyet: diem dep co khong gioi han');
+  const ngheo = { n: 5 }, o2 = { id: 2, k: Nt.K };
+  try { lenCo(ngheo, o2); sai('nguoi tuyet: thieu bong tuyet van len co'); } catch (e) { if (ngheo.n !== 5 || o2.sn) sai('nguoi tuyet: thieu bong ma van tru'); }
+  if (!Nt.soSn({ lv: 2 })) sai('nguoi tuyet: da dap to ma van cat vao tui duoc');
+  console.log('Nguoi tuyet dap to: ' + tieu + ' bong tuyet / ' + (Nt.CO_TOI_DA - 1) + ' co, +' + xp + ' XP, diem dep toi da +' + (Nt.CO_TOI_DA - 1) + ' / nguoi tuyet, khong xu ✓');
+}
+
 console.log(loi ? loi + ' LOI ✗' : 'Tat ca dung ✓');
 process.exit(loi ? 1 : 0);

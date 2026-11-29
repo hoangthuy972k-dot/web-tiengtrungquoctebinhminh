@@ -7,6 +7,10 @@
 //    头 dau, 眼睛 mat, 鼻子 mui ca rot, 帽子 mu, 围巾 khan, 手 tay (canh cay), 扣子 cuc ao. Mat, mui, mu, khan can co dau truoc.
 //    Luu o o.sn = { dau: 1, mat: 1, ... } (giong o.tr cua cay thong). Diem dep: moi bo phan +1, du 7 bo phan +5.
 //    Nguoi tuyet da gan bo phan thi khong cat vao tui (bo phan se roi mat) — van keo doi cho duoc.
+//  - Dap to them (2026-11-29, hoc sinh xin: "cho nguoi tuyet so bong tuyet cang nhieu thi nguoi tuyet cang to"):
+//    moi nguoi tuyet da dat co co o.sn.lv (1..5; nguoi tuyet cu chua co lv = co 1). Len 1 co ton CO[co moi].gia bong tuyet
+//    (tang dan 10/15/20/25), +2 XP (len co 5: +5 XP), diem dep +1 moi co tren co 1 (toi da +4 / nguoi tuyet).
+//    KHONG cho xu / vat pham. Nguoi tuyet da dap to cung khong cat vao tui duoc (soSn xuat ra tinh ca co) — van keo doi cho duoc.
 // Du lieu: f.ntuyet = { n (bong tuyet dang co), d, nhat (da nhat hom nay), sau (luc som nhat nhat bong tiep), tong }
 const Noel = require('./nong-trai-noel');
 
@@ -25,11 +29,34 @@ const SN = {
   cuc: { zh: '扣子', py: 'kòuzi', vn: 'Hàng cúc áo', gia: 2, ic: '⚫' },
 };
 const SN_THU_TU = ['dau', 'mat', 'mui', 'mu', 'khan', 'tay', 'cuc'];
+// Co nguoi tuyet (chi so = co). to = he so phong hinh tren nong trai (trong o, chan dung yen); gia = bong tuyet de len co nay.
+const CO = [null,
+  { zh: '小雪人', py: 'xiǎo xuěrén', vn: 'Người tuyết nhỏ', to: 1, gia: 0 },
+  { zh: '中雪人', py: 'zhōng xuěrén', vn: 'Người tuyết vừa', to: 1.1, gia: 10 },
+  { zh: '大雪人', py: 'dà xuěrén', vn: 'Người tuyết to', to: 1.2, gia: 15 },
+  { zh: '很大的雪人', py: 'hěn dà de xuěrén', vn: 'Người tuyết rất to', to: 1.3, gia: 20 },
+  { zh: '巨型雪人', py: 'jùxíng xuěrén', vn: 'Người tuyết khổng lồ', to: 1.4, gia: 25 },
+];
+const CO_TOI_DA = CO.length - 1;
 const TT_MUC = { zh: '雪人', py: 'xuěrén', vn: 'Người tuyết', lv: 1, doc: 1, noel: 1, dep: 10 };
 const TT = { [K]: TT_MUC };
 
-const soSn = (sn) => (sn && typeof sn === 'object' ? SN_THU_TU.filter((k) => sn[k]).length : 0);
-function depSn(sn) { const n = soSn(sn); return n + (n >= SN_THU_TU.length ? 5 : 0); }
+const soPhan = (sn) => (sn && typeof sn === 'object' ? SN_THU_TU.filter((k) => sn[k]).length : 0);
+const coSn = (sn) => { const v = sn && typeof sn === 'object' ? Math.floor(Number(sn.lv) || 1) : 1; return Math.min(CO_TOI_DA, Math.max(1, v)); };
+// so bo phan (+1 neu da dap to) — nong-trai.js dung de chan cat nguoi tuyet vao tui
+const soSn = (sn) => soPhan(sn) + (coSn(sn) > 1 ? 1 : 0);
+function depSn(sn) { const n = soPhan(sn); return n + (n >= SN_THU_TU.length ? 5 : 0) + (coSn(sn) - 1); }
+// Len 1 co cho nguoi tuyet o (t = f.ntuyet): tru bong tuyet, tra { lv, gia, xp } hoac nem Error. Ham thuan (tools/thu-kinh-te kiem tra).
+function lenCo(t, o) {
+  const cu = coSn(o.sn);
+  if (cu >= CO_TOI_DA) throw new Error('Người tuyết đã to nhất rồi — ' + CO[CO_TOI_DA].zh + ' ' + CO[CO_TOI_DA].py + '!');
+  const gia = CO[cu + 1].gia, co = t.n || 0;
+  if (co < gia) throw new Error('Cần ' + gia + ' bông tuyết để đắp to thêm — em đang có ' + co + '. Nhặt thêm bông tuyết lấp lánh trên nông trại nhé!');
+  t.n = co - gia;
+  o.sn = o.sn && typeof o.sn === 'object' ? o.sn : {};
+  o.sn.lv = cu + 1;
+  return { lv: cu + 1, gia, xp: cu + 1 >= CO_TOI_DA ? 5 : 2 };
+}
 
 function gan(app, d, h) {
   const loi = h.loi;
@@ -48,7 +75,7 @@ function gan(app, d, h) {
     return { n: t.n || 0, con: Math.max(0, NHAT_NGAY - (t.d === ngay ? t.nhat || 0 : 0)), sau: t.sau || 0, nguoi: coDat + trongTui, tui: trongTui };
   };
   h.ttThem.push((userId, f) => ({ noelTuyet: tom(f) }));
-  if (h.CATALOG) h.CATALOG.NTUYET = { K, NHAT_NGAY, GIA_DAP, TOI_DA, SN, SN_THU_TU,
+  if (h.CATALOG) h.CATALOG.NTUYET = { K, NHAT_NGAY, GIA_DAP, TOI_DA, SN, SN_THU_TU, CO, CO_TOI_DA,
     TEN: { zh: '堆雪人', py: 'duī xuěrén', vn: 'Đắp người tuyết' }, BONG: { zh: '雪花', py: 'xuěhuā', vn: 'Bông tuyết' } };
 
   // Nhat 1 bong tuyet lap lanh
@@ -98,10 +125,25 @@ function gan(app, d, h) {
       if (t.n < m.gia) throw loi('Cần ' + m.gia + ' bông tuyết — em đang có ' + t.n + '. Nhặt thêm bông tuyết lấp lánh trên nông trại nhé!');
       t.n -= m.gia;
       o.sn[p] = 1;
-      const xong = soSn(o.sn) >= SN_THU_TU.length;
+      const xong = soPhan(o.sn) >= SN_THU_TU.length;
       f.xp += xong ? 10 : 2;
       await h.ghi(me, f);
       return { ok: true, p, xong, st: await h.trangThai(me, f) };
+    }));
+  }));
+
+  // Dap to them 1 co cho nguoi tuyet dang dat tren nong trai (ton bong tuyet; chi them XP nho + diem dep, khong xu)
+  app.post('/api/farm/noel/tuyet/to', d.requireAuth, d.asyncRoute(async (req, res) => {
+    const me = req.user.id, id = Number((req.body || {}).id);
+    await h.traLoi(res, h.lanLuot(me, async () => {
+      const f = await h.doc(me), t = tuyetCua(f);
+      const o = (f.o || []).find((x) => x.id === id && x.k === K);
+      if (!o) throw loi('Không tìm thấy người tuyết này — đặt người tuyết lên nông trại trước nhé.');
+      let r;
+      try { r = lenCo(t, o); } catch (e) { throw loi(e.message); }
+      f.xp += r.xp;
+      await h.ghi(me, f);
+      return { ok: true, lv: r.lv, st: await h.trangThai(me, f) };
     }));
   }));
 
@@ -120,4 +162,4 @@ function gan(app, d, h) {
   }
 }
 
-module.exports = { gan, TT, K, SN, soSn, depSn };
+module.exports = { gan, TT, K, SN, soSn, depSn, CO, CO_TOI_DA, _thu: { lenCo, coSn, soPhan } };

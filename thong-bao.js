@@ -770,8 +770,12 @@ module.exports = function (app, o) {
     if (!conLuotThu('l:' + lop.id + (laTu ? ':tu' : ''), 3)) return res.status(429).json({ error: 'Hôm nay lớp này đã gửi thử 3 lần rồi.' });
     if (laTu) { // 📖 moi em nhan 3 tu cua rieng em ngay bay gio
       let may = 0, ok = 0, hsNhan = 0;
-      for (const u of ids) { const r = await guiTuCho(u, true); may += r.may; ok += r.ok; if (r.ok) hsNhan++; }
-      return res.json({ ok: true, kieu: 'tu', lop: lop.name, hs: ids.length, hsNhan, may, mayOk: ok });
+      let khongTu = 0, loi = '';
+      for (const u of ids) {
+        try { const r = await guiTuCho(u, true); may += r.may; ok += r.ok; if (r.ok) hsNhan++; if (r.khongTu) khongTu++; }
+        catch (e) { loi = e.message; console.error('Thong bao: gui thu 3 tu loi —', e.message); }
+      }
+      return res.json({ ok: true, kieu: 'tu', lop: lop.name, hs: ids.length, hsNhan, may, mayOk: ok, khongTu, loi: loi ? cat(loi, 160) : '' });
     }
     const payload = { title: '🔔 Hi Hán 喜汉 · Thử thông báo', body: 'Cô đang thử thông báo. Em thấy tin này là đã bật thành công — không cần làm gì nhé!', tag: 'thu-lop', url: '/khoa-hoc' };
     let may = 0, ok = 0, hsNhan = 0;

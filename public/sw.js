@@ -36,8 +36,6 @@ self.addEventListener('push', function (e) {
     lang: 'vi',
     data: { url: duongDan(d.url) }
   };
-  // 📖 3 tu vung moi ngay: nut 'Hoc ngay' (Android) + rung nhe; bam nut hay bam tin deu mo trang hoc
-  if (opt.tag === 'tu-vung') { opt.actions = [{ action: 'hoc', title: '📖 Học ngay' }]; opt.vibrate = [80, 40, 80]; }
   e.waitUntil(self.registration.showNotification(title, opt));
 });
 self.addEventListener('notificationclick', function (e) {

@@ -44,7 +44,8 @@
     S.dangThu = lopId + (kieu || ''); S.thu = ''; S.loi = ''; veLai();
     api('POST', { lopId: lopId, kieu: kieu || '' }, '/api/admin/thong-bao/thu').then(function (r) {
       S.thu = (r.kieu === 'tu' ? '📖' : '📨') + ' Lớp ' + r.lop + ': đã gửi tới ' + r.hsNhan + '/' + r.hs + ' em (' + r.mayOk + '/' + r.may + ' máy nhận được).' +
-        (r.mayOk < r.may ? ' Máy không nhận được thường là em đã gỡ app / tắt thông báo — em đó cần bật lại.' : '');
+        (r.mayOk < r.may ? ' Máy không nhận được thường là em đã gỡ app / tắt thông báo — em đó cần bật lại.' : '') +
+        (r.khongTu ? ' ' + r.khongTu + ' em chưa có từ để gửi.' : '') + (r.loi ? ' ⚠ Lỗi máy chủ: ' + r.loi : '');
     }).catch(function (e) { S.loi = e.message; }).then(function () { S.dangThu = ''; tai(); });
   }
 

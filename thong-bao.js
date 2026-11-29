@@ -748,7 +748,10 @@ module.exports = function (app, o) {
     await chuanBi();
     if (!bat()) return res.status(503).json({ error: 'Thông báo đang tạm tắt trên máy chủ.' });
     if (!conLuotThu('e:' + req.user.id, 5)) return res.status(429).json({ error: 'Hôm nay em đã xem thử 5 lần rồi, mai thử tiếp nhé.' });
-    const r = await guiThuCho(req.user.id, { title: '🔔 Hi Hán 喜汉', body: 'Thông báo hiện như thế này đó. 加油！', tag: 'xem-thu', url: '/khoa-hoc' });
+    // Xem thu = tin 3 tu vung hom nay cua chinh em (giong tin that luc 7:00); chua co tu thi tin mau
+    let rec = null;
+    try { rec = await tuHomNay(req.user.id); } catch (e) { rec = null; }
+    const r = await guiThuCho(req.user.id, rec ? tinTu(rec) : { title: '🔔 Hi Hán 喜汉', body: 'Thông báo hiện như thế này đó. 加油！', tag: 'xem-thu', url: '/khoa-hoc' });
     res.json(r);
   }));
 

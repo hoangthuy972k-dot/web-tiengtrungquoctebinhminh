@@ -325,7 +325,8 @@
     itChuyenDong: itChuyenDong,
     cauHoi: cauHoi, boCau: boCau, nhieu: nhieu, oDapAn: oDapAn, khung: khung, demNguoc: demNguoc, ketQua: ketQua, manMoi: manMoi,
     docKyLuc: docKyLuc, kyLuc: kyLuc, ghiNgayHoc: ghiNgayHoc, SO_CAU_NGAY_HOC: SO_CAU_NGAY_HOC,
-    dangKy: function (g) { if (!KHO[g.key]) THU_TU.push(g.key); KHO[g.key] = g; }
+    // g.dau: dua len dau danh sach (vd tro theo mua — Giao qua Noel)
+    dangKy: function (g) { if (!KHO[g.key]) { if (g.dau) THU_TU.unshift(g.key); else THU_TU.push(g.key); } KHO[g.key] = g; }
   };
 
   // Giao dien cu ma game-hub.js dang goi

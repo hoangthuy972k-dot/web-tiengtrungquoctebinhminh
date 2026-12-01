@@ -28,3 +28,29 @@
   }
   window.__trNtNoel = { tai: tai, html: html };
 })();
+
+/* Ong gia Noel bi mat 神秘圣诞老人 (nong-trai-noel-bimat.js): cap ghep theo lop — chi xem. Boc them vao __trNtNoel. */
+(function () {
+  'use strict';
+  var T = window.__trNtNoel;
+  if (!T) return;
+  var bm = { d: null }, taiCu = T.tai, htmlCu = T.html;
+  T.tai = function (goi, lop) {
+    var p2 = goi('/api/admin/farm-noel-bimat?lop=' + encodeURIComponent(lop || '')).then(function (d) { bm.d = d; }, function () { bm.d = null; });
+    return Promise.all([taiCu(goi, lop), p2]);
+  };
+  T.html = function (lop, esc, thoiGian) {
+    var cu = htmlCu(lop, esc, thoiGian), d = bm.d;
+    if (!d || (lop && d.lop !== lop)) return cu;
+    var than = !d.boc ? '<p class="admin-empty">Đã đăng ký (' + d.dk.length + '): ' + (d.dk.length ? esc(d.dk.join(', ')) : 'chưa có em nào') + '. Bốc thăm tự động ngày 15/12.</p>'
+      : d.boc.it ? '<p class="admin-empty">Chỉ ' + (d.boc.n || 0) + ' em đăng ký — chưa đủ 3 em nên không bốc thăm.</p>'
+        : '<div class="gy-ds">' + d.cap.map(function (x) {
+          return '<article class="gy-muc"><header class="gy-dau"><b class="gy-ten">🎅 ' + esc(x.santa) + '</b> → ' + esc(x.den) +
+            '<span class="gy-tg">' + x.goi + ' gợi ý' + (x.doanDung ? ' · đã bị đoán ra' : '') + (x.daNhan ? ' · ' + esc(x.den) + ' đã mở quà' : '') + '</span></header>' +
+            (x.goiDs.length ? '<p class="gy-nd"><span lang="zh">' + x.goiDs.map(esc).join(' · ') + '</span></p>' : '') +
+            (x.qua.length ? '<p class="gy-nd">🎁 ' + esc(x.qua.join(', ')) + '</p>' : '') + '</article>';
+        }).join('') + '</div>';
+    return cu + '<section class="admin-section"><div class="admin-section-title">🎁 Ông già Noel bí mật ' + esc(d.nam) + ' (chỉ cô xem — học sinh không thấy cặp trước 25/12)</div>' +
+      '<p class="tc-hint">Đăng ký 1–14/12, bốc thăm vòng tròn 15/12, gợi ý theo mẫu (không gõ tự do) 15–24/12, bật mí 25/12. Quà ≤ 30 xu hoặc ≤ 5 món/ngày.</p>' + than + '</section>';
+  };
+})();

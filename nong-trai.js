@@ -332,6 +332,7 @@ const TT = {
   [Noel.CAY_K]: Noel.TT_MUC,
   ...NoelLich.TT, ...NoelTuyet.TT, // tuan loc + huy hieu (lich Noel), nguoi tuyet — doc quyen, khong ban
   ...NoelBanh.TT, // banh Noel bay tren nong trai + Ban tiec Noel (qua tiec lop) — doc quyen, khong ban
+  ...require('./nong-trai-noel-bimat').TT, // Hop qua bi mat (Ong gia Noel bi mat) — doc quyen, khong ban
   // Doc quyen: cup cho lop dung top 3 thi tran tuan
   'cup-vang': { zh: '金杯', py: 'jīnbēi', vn: 'Cúp vàng thị trấn', lv: 1, doc: 1, dep: 30 },
   'cup-bac': { zh: '银杯', py: 'yínbēi', vn: 'Cúp bạc thị trấn', lv: 1, doc: 1, dep: 24 },
@@ -3117,6 +3118,7 @@ module.exports = function ganNongTrai(app, d) {
   require('./nong-trai-noel-namoi').gan(app, d, hKt); // dem nguoc + phao hoa + qua nam moi 新年快乐
   require('./nong-trai-noel-hat').gan(app, d, hKt, chung); // hat mung Giang sinh 报佳音 (luyen noi) + dan hop xuong lop
   NoelBanh.gan(app, d, hKt, chung); // bep banh Noel 圣诞厨房 + tiec Noel ca lop 圣诞晚会
+  require('./nong-trai-noel-bimat').gan(app, d, hKt, chung); // Ong gia Noel bi mat 神秘圣诞老人 (Secret Santa theo lop)
   async function initTatCa() { await initTable(); await chung.initTable(); }
 
   // _thuCau: chi de chay tools/thu-cau-nong-trai.js (kiem tra cau hoi chi thuoc bai em da hoc / duoc giao)

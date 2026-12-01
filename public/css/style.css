@@ -10163,3 +10163,13 @@ html:has(.modal-overlay.is-open) .hw-fab-stack { display: none; }
 /* nut toc do giong doc (doc-zh.js gan vao .top-toggles) — ten muc luon hien ca tren dien thoai */
 .toc-doc-toggle { gap: 4px; }
 .toc-doc-toggle .toc-ten { font-weight: 700; }
+
+/* Dien thoai nho (<= 400px): thanh tren cung tran ngang khi chua dang nhap (chu "Tich sao" dai) — ra soat 2026-12-01.
+   Chua dang nhap: chi con hinh ngoi sao (van bam duoc, co title). <= 370px: nut toc do doc chi con 🐢. */
+@media (max-width: 400px) {
+  .hw-star.is-top:not(.is-on) .hw-star-num { display: none; }
+}
+@media (max-width: 370px) {
+  .toc-doc-toggle .toc-ten { display: none; }
+  .top-toggles { gap: 4px; }
+}

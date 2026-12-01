@@ -141,7 +141,7 @@
       return '<i class="' + (t ? (t.dung ? 'dung' : 'sai') : j === i ? 'nay' : '') + '"></i>';
     }).join('');
     var giua = '';
-    if (c.k === 'chu') giua = '<button type="button" class="nt-hoi-zh" data-doc="' + esc(hoi.zh) + '" lang="zh">' + esc(hoi.zh) + '</button><p class="nt-hoi-py">' + esc(hoi.py) + '</p>';
+    if (c.k === 'chu') giua = '<button type="button" class="nt-hoi-zh" data-doc="' + esc(hoi.zh) + '" lang="zh">' + esc(hoi.zh) + '</button>'; // khong pinyin (co giao 2026-12-01)
     else if (c.k === 'py') giua = '<button type="button" class="nt-hoi-zh" lang="zh">' + esc(hoi.zh) + '</button>';
     else if (c.k === 'nghia') giua = '<span class="ntv-hoi-hinh">' + N.img(hoi.h) + '</span><p class="nt-hoi-vn">' + esc(hoi.vn) + '</p>';
     else {

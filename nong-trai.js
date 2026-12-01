@@ -437,10 +437,10 @@ const bacCua = (lv) => { let i = 0; while (i < BAC.length - 1 && lv >= BAC[i + 1
 //  giay = he so dong ho cau ca co gio (0.75 = con 75% thoi gian)
 //  chDat = so cau dung (tren 10) de mo hop qua Thu thach chu Han
 const DO_KHO = [
-  { lua: 0, py: 1, np: 0, dich: 0, giay: 1, chDat: 8 },     // 1–9   (nhu cu)
-  { lua: 0, py: 1, np: 0, dich: 0, giay: 1, chDat: 8 },     // 10–19 (nhu cu)
-  { lua: 0, py: 1, np: 0, dich: 0, giay: 1, chDat: 8 },     // 20–29 (nhu cu)
-  { lua: 4, py: 1, np: 1, dich: 0, giay: 0.9, chDat: 8 },   // 30–44
+  { lua: 0, py: 0, np: 0, dich: 0, giay: 1, chDat: 8 },     // 1–9   (nhu cu)
+  { lua: 0, py: 0, np: 0, dich: 0, giay: 1, chDat: 8 },     // 10–19 (nhu cu)
+  { lua: 0, py: 0, np: 0, dich: 0, giay: 1, chDat: 8 },     // 20–29 (nhu cu)
+  { lua: 4, py: 0, np: 1, dich: 0, giay: 0.9, chDat: 8 },   // 30–44
   { lua: 5, py: 0, np: 2, dich: 1, giay: 0.85, chDat: 9 },  // 45–59
   { lua: 5, py: 0, np: 3, dich: 1, giay: 0.8, chDat: 9 },   // 60–79
   { lua: 5, py: 0, np: 4, dich: 1, giay: 0.75, chDat: 9 },  // 80–100

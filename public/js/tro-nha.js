@@ -110,7 +110,7 @@
       tu: tu,
       kieu: kieu,
       hoi: kieu === 'zh'
-        ? '<span class="tn-hoi-zh">' + esc(tu.zh) + '</span>' + (tu.py ? '<span class="tn-hoi-py">' + esc(tu.py) + '</span>' : '')
+        ? '<span class="tn-hoi-zh">' + esc(tu.zh) + '</span>' /* tro choi khong hien pinyin (co giao 2026-12-01) */
         : '<span class="tn-hoi-vn">' + esc(tu.vn) + '</span>',
       lua: lua.map(function (v) { return kieu === 'zh' ? v.vn : v.zh; }),
       laZh: kieu !== 'zh',            // lua chon la chu Han?

@@ -105,7 +105,7 @@
         var tt = i ? 'bac-' + i : '', trang = i < bEm ? 'da' : i === bEm ? 'dang' : 'chua', dk = (S.cat.DO_KHO || [])[i] || {};
         return '<li class="cap-bac b' + i + ' ' + trang + '"><span class="cap-bac-ic" aria-hidden="true">' + m.ic + '</span><div><b lang="zh">' + esc(m.zh) + '</b> <small>' + esc(m.py) + '</small>' +
           '<span>' + esc(m.vn) + ' · cấp ' + m.tu + '–' + m.den + (trang === 'dang' ? ' · <em>em đang ở đây</em>' : trang === 'da' ? ' · ✓' : '') + '</span>' +
-          '<small class="cap-bac-kho">' + (i ? 'Lên bậc: +' + ((S.cat.XU_BAC || 10) * m.tu) + ' xu + biển danh hiệu. ' : '') + 'Câu hỏi: ' + (dk.lua || 4) + ' lựa chọn' + (dk.py ? '' : ', không pinyin') + (dk.np ? ', +' + dk.np + ' câu ngữ pháp/xếp câu' : '') + ', hộp quà ' + (dk.chDat || 8) + '/10.</small></div>' +
+          '<small class="cap-bac-kho">' + (i ? 'Lên bậc: +' + ((S.cat.XU_BAC || 10) * m.tu) + ' xu + biển danh hiệu. ' : '') + 'Câu hỏi: ' + (dk.lua || 4) + ' lựa chọn' + (dk.np ? ', +' + dk.np + ' câu ngữ pháp/xếp câu' : '') + ', hộp quà ' + (dk.chDat || 8) + '/10.</small></div>' +
           (tt ? img(tt, 'cap-bac-bien') : '') + '</li>';
       }).join('') + '</ul>';
     } else if (tab === 'moc') {

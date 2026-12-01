@@ -186,7 +186,7 @@
       $('#ntHoiChon').innerHTML = lua.map(function (y, i) { return '<button type="button" class="zh ntc-lua" data-d="' + i + '" lang="zh">' + esc(y.zh) + '</button>'; }).join('');
     } else {
       $('#ntHoiCau').innerHTML = '<p class="nt-hoi-hd">🇨🇳→🇻🇳 Câu này nghĩa là gì?</p><button type="button" class="nt-hoi-zh ntc-cau-zh" data-doc="' + esc(x.zh) + '" lang="zh">' + esc(x.zh) + ' 🔊</button>' +
-        (ctx.dk.py === 0 || !x.py ? '' : '<p class="nt-hoi-py">' + esc(x.py) + '</p>');
+        '' /* khong pinyin o moi cap (co giao 2026-12-01) */;
       $('#ntHoiChon').innerHTML = lua.map(function (y, i) { return '<button type="button" class="ntc-lua" data-d="' + i + '">' + esc(y.vn) + '</button>'; }).join('');
     }
     $('#ntHoiChon').classList.add('ntc-doc');

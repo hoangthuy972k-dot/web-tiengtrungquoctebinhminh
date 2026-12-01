@@ -74,7 +74,10 @@ function miniSpeakBtn(text){return '<button type="button" class="speak-mini" dat
 const LESSON_NUM=(function(){var m=location.pathname.match(/bai-(\d+)/);return m?parseInt(m[1],10):null;})();
 // Thư mục audio theo cấp: /audio/<tiền tố>-bai-N (hsk1, hsk1v3, hsk2v3, hsk3, hsk4);
 // riêng HSK2 (bai-N.html không có tiền tố) dùng /audio/bai-N. YCT chưa có bản ghi âm gốc.
-const AUDIO_BASE=(function(){var m=location.pathname.match(/\/(?:([a-z0-9]+)-)?bai-(\d+)\.html/);if(!m||m[1]==='yct')return null;return m[1]?'/audio/'+m[1]+'-bai-'+m[2]:'/audio/bai-'+m[2];})();
+// Trỏ thẳng tới tên miền âm thanh (đúng URL mà /audio/* của máy chủ chuyển hướng tới:
+// AUDIO_BASE + '/audio' + đường dẫn — có ACAO:* nên fetch HEAD vẫn đọc được), bớt một vòng qua Node.
+const AUDIO_HOST='https://amthanh.hihanchinese.online/audio/audio';
+const AUDIO_BASE=(function(){var m=location.pathname.match(/\/(?:([a-z0-9]+)-)?bai-(\d+)\.html/);if(!m||m[1]==='yct')return null;return AUDIO_HOST+(m[1]?'/'+m[1]+'-bai-'+m[2]:'/bai-'+m[2]);})();
 function audioLoadError(el){el.outerHTML='<span class="audio-missing">⚠️ Chưa có file audio gốc cho phần này.</span>';}
 // Dò tìm tuần tự base/prefix-1.mp3, prefix-2.mp3... (dừng khi không còn file/không phải audio),
 // dùng chung cho các phần có SỐ LƯỢNG track thay đổi theo từng bài (từ mới, nghe bổ sung...).

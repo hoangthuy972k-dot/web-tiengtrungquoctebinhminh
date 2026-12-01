@@ -182,7 +182,8 @@
     if (m) v = '?v=' + m[1];
     var l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = '/css/doc-to.css' + v;
+    // ?v= cua doc-to.js nay la dau rieng cua file js — css lay dau rieng cua chinh no (app.js: /asset-map)
+    l.href = window.__assetUrl ? window.__assetUrl('/css/doc-to.css') : '/css/doc-to.css' + v;
     document.head.appendChild(l);
   }
 

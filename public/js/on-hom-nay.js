@@ -563,11 +563,11 @@
       html = '<div class="ohn-hoa" aria-hidden="true">' + hoaGiay(14) + '</div>' +
         '<div class="ohn-card-hd">' + vong(100) +
           '<div class="ohn-card-t"><p class="ohn-eyebrow">' + ngay + ' · đã xong</p>' +
-          '<h2 id="ohnCardTitle">Xong rồi! Giờ chơi Sân chơi / Nông trại nhé 🎉</h2>' +
+          '<h2 id="ohnCardTitle">Xong rồi! Giờ ra Sân chơi chữ Hán / Nông trại nhé 🎉</h2>' +
           '<p class="ohn-sub">' + [tk.srsOk ? tk.srsOk + ' từ nhớ được' : '', tk.sua ? tk.sua + ' câu đã sửa' : '', tk.dung + '/' + p.base + ' câu đúng ngay',
             Math.max(1, Math.round((p.ms || 0) / 60000)) + ' phút', p.sao ? '+' + p.sao + ' ⭐' : ''].filter(Boolean).join(' · ') + '</p></div></div>' +
         '<div class="ohn-card-act">' +
-          '<a class="ohn-go" href="/game">🎮 Sân chơi</a>' +
+          '<a class="ohn-go" href="/game">🎮 Sân chơi chữ Hán</a>' +
           '<a class="ohn-go is-phu" href="/nong-trai">🌾 Nông trại</a>' +
           '<button type="button" class="ohn-link" data-ohn="kq">Xem kết quả</button>' +
         '</div>';
@@ -607,7 +607,7 @@
             '<span class="ohn-b-st">' + (xong ? 'Xong' : b.xong ? b.xong + '/' + b.n : '') + '</span></li>';
         }).join('') + '</ol>' +
         '<div class="ohn-card-act"><button type="button" class="ohn-go" data-ohn="go">' + (dangLam ? 'Làm tiếp' : 'Bắt đầu') + ' →</button>' +
-          '<span class="ohn-hint">Xong cả kế hoạch: ' + (auth() ? '<b>+5 ⭐</b>' : 'đăng nhập để nhận <b>+5 ⭐</b>') + ' rồi chơi Sân chơi / Nông trại</span></div>';
+          '<span class="ohn-hint">Xong cả kế hoạch: ' + (auth() ? '<b>+5 ⭐</b>' : 'đăng nhập để nhận <b>+5 ⭐</b>') + ' rồi ra Sân chơi chữ Hán / Nông trại</span></div>';
     }
     box.innerHTML = '<div class="ohn-card-in">' + html + htmlCap() + '</div>';
   }
@@ -709,7 +709,7 @@
       '</div>';
       document.body.appendChild(el);
       el.addEventListener('click', function (e) {
-        if (e.target.closest('[data-ohn-dong]')) { dongSheet(); return; }
+        if (e.target.closest('[data-ohn-dong]')) { dongSheet(false); return; }
         var py = e.target.closest('[data-py]');
         if (py) {
           var n = py.nextElementSibling;
@@ -717,15 +717,19 @@
         }
       });
     }
+    var dangMo = !el.hidden && document.documentElement.classList.contains('ohn-mo');
     el.hidden = false;
     document.documentElement.classList.add('ohn-mo');
     R = R || {};
     R.el = el;
     R.moLuc = Date.now();
     document.addEventListener('keydown', phim);
+    // nut Back cua dien thoai = dong man lam bai (app.js HyvNav), khong roi trang
+    if (!dangMo && window.HyvNav) window.HyvNav.moLop(function () { dongSheet(true); });
     return el;
   }
-  function dongSheet() {
+  function dongSheet(tuNutBack) {
+    if (!tuNutBack && window.HyvNav) window.HyvNav.dongLop();
     if (R && R.p && !R.p.xong) { demGio(); luuKeHoach(R.p); }
     if (R && R.hen) clearTimeout(R.hen);
     im();
@@ -749,7 +753,7 @@
   });
   function phim(e) {
     if (!R || !R.el || R.el.hidden) return;
-    if (e.key === 'Escape') { e.preventDefault(); dongSheet(); return; }
+    if (e.key === 'Escape') { e.preventDefault(); dongSheet(false); return; }
     var tag = (e.target && e.target.tagName) || '';
     if (tag === 'INPUT' || tag === 'TEXTAREA') return;
     if (e.key === 'Enter') {
@@ -1147,7 +1151,7 @@
       '<div class="ohn-kq">' +
         '<div class="ohn-hoa" aria-hidden="true">' + hoaGiay(22) + '</div>' +
         '<p class="ohn-kq-ic" aria-hidden="true">🎉</p>' +
-        '<h2 class="ohn-kq-tit">Xong rồi! Giờ chơi Sân chơi / Nông trại nhé</h2>' +
+        '<h2 class="ohn-kq-tit">Xong rồi! Giờ ra Sân chơi chữ Hán / Nông trại nhé</h2>' +
         '<p class="ohn-kq-sub">Em đúng ngay ' + (tk.dung || 0) + '/' + p.base + ' câu' + (tk.laiDung ? ', làm lại đúng thêm ' + tk.laiDung + ' câu' : '') + '.</p>' +
         '<div class="ohn-kq-o">' +
           '<div><b>' + (tk.srsOk || 0) + '</b><span>từ nhớ được</span></div>' +
@@ -1157,7 +1161,7 @@
           '<div class="is-sao"><b id="ohnSao">' + (dn ? '+' + (p.sao || 0) : '—') + '</b><span>' + (dn ? 'sao kiếm được ⭐' : 'đăng nhập để nhận sao') + '</span></div>' +
         '</div>' +
         '<div class="ohn-kq-nut">' +
-          '<a class="ohn-go" href="/game">🎮 Chơi Sân chơi</a>' +
+          '<a class="ohn-go" href="/game">🎮 Sân chơi chữ Hán</a>' +
           '<a class="ohn-go is-phu" href="/nong-trai">🌾 Ra Nông trại</a>' +
           '<button type="button" class="ohn-phu" data-ohn-dong>Về trang chủ</button>' +
         '</div>' +

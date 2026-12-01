@@ -25,10 +25,15 @@
   function auth() {
     try { var a = JSON.parse(localStorage.getItem('hyv_auth') || 'null'); return a && a.token ? a : null; } catch (e) { return null; }
   }
+  // fetch hong (mat wifi/4G, may chu khong toi duoc): bao loi de hieu thay vi "Failed to fetch" / "Load failed"
+  function loiMang(e) {
+    if (e && e.name === 'AbortError') throw e;
+    var x = new Error('Mất kết nối mạng — em kiểm tra wifi/4G rồi thử lại nhé.'); x.mang = true; throw x;
+  }
   function goi(url, body) {
     var a = auth(), h = { 'Content-Type': 'application/json' };
     if (a) h.Authorization = 'Bearer ' + a.token;
-    return fetch(url, body ? { method: 'POST', headers: h, body: JSON.stringify(body) } : { headers: h }).then(function (r) {
+    return fetch(url, body ? { method: 'POST', headers: h, body: JSON.stringify(body) } : { headers: h }).catch(loiMang).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
         if (!r.ok) { var e = new Error(j.error || 'Lỗi mạng, thử lại nhé.'); e.status = r.status; e.j = j; throw e; }
         return j;

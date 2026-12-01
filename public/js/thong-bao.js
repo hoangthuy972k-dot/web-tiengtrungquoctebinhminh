@@ -19,11 +19,16 @@
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function auth() { try { var a = JSON.parse(localStorage.getItem('hyv_auth') || 'null'); return a && a.token ? a : null; } catch (e) { return null; } }
+  // fetch hong (mat wifi/4G, may chu khong toi duoc): bao loi de hieu thay vi "Failed to fetch" / "Load failed"
+  function loiMang(e) {
+    if (e && e.name === 'AbortError') throw e;
+    var x = new Error('Mất kết nối mạng — em kiểm tra wifi/4G rồi thử lại nhé.'); x.mang = true; throw x;
+  }
   function goi(method, url, body) {
     var a = auth(), h = {};
     if (a) h.Authorization = 'Bearer ' + a.token;
     if (body) h['Content-Type'] = 'application/json';
-    return fetch(url, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined }).then(function (r) {
+    return fetch(url, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined }).catch(loiMang).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) {
         if (!r.ok) { var e = new Error(d.error || 'Có lỗi, em thử lại sau nhé.'); e.status = r.status; throw e; }
         return d;
@@ -164,7 +169,7 @@
     var t = S.tt, h = '';
     var gioiThieu = '<p class="tb-gt">Báo khi cô giao bài mới, khi bài được chấm, nhắc học buổi tối và gửi <b>3 từ vựng mỗi ngày</b>. Tối đa <b>3 tin mỗi ngày</b> (không tính tin từ vựng), không báo từ 21:30 đến 6:30.</p>';
     if (t === 'dang-xem') h = '<p class="tb-gt">Đang kiểm tra…</p>';
-    else if (t === 'khach') h = gioiThieu + '<p>Em đăng nhập trước rồi bật thông báo nhé.</p><a class="tb-nut is-chinh" href="/#dang-nhap">Đăng nhập</a>';
+    else if (t === 'khach') h = gioiThieu + '<p>Em đăng nhập trước rồi bật thông báo nhé.</p><a class="tb-nut is-chinh" href="' + linkDangNhap() + '">Đăng nhập</a>';
     else if (t === 'may-chu-tat') h = '<p>Thông báo đang tạm tắt trên máy chủ. Em quay lại sau nhé.</p>';
     else if (t === 'trong-app') h = gioiThieu + '<p>Em đang mở web trong <b>Zalo / Facebook</b> nên chưa bật được.</p><ol>' +
       '<li>Bấm dấu <b>⋯</b> (góc trên bên phải).</li><li>Chọn <b>' + (iOS ? 'Mở bằng Safari' : 'Mở bằng trình duyệt / Chrome') + '</b>.</li><li>Vào lại mục <b>🔔 Thông báo</b>.</li></ol>';
@@ -211,6 +216,25 @@
   function veHet() {
     dsO = dsO.filter(function (o) { return o.el.isConnected; });
     dsO.forEach(ve1);
+    if (S.tt === 'bat') nhanNut(true);
+    else if (S.tt !== 'dang-xem' && S.tt !== 'loi') nhanNut(false);
+  }
+  // Muc tren thanh ben trang chu: "🔔 Thông báo (đang bật)" khi may nay da bat, chua bat thi "Bật thông báo"
+  var NUT_SVG = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9"/><path d="M10 20a2 2 0 0 0 4 0"/></svg> ';
+  function nhanNut(dangBat) {
+    var a = document.getElementById('navThongBao');
+    if (!a) return;
+    a.innerHTML = NUT_SVG + (dangBat ? 'Thông báo (đang bật)' : 'Bật thông báo');
+  }
+  // Xem nhanh tai may (khong goi may chu): da cho phep + da co dang ky push -> coi nhu dang bat
+  function kiemNhanh() {
+    if (moiTruong() !== 'ok' || Notification.permission !== 'granted') return;
+    navigator.serviceWorker.getRegistration().then(function (reg) {
+      return reg && reg.pushManager ? reg.pushManager.getSubscription() : null;
+    }).then(function (sub) { if (sub && S.tt === 'dang-xem') nhanNut(true); }).catch(function () { /* bo qua */ });
+  }
+  function linkDangNhap() {
+    return location.pathname === '/' ? '/#dang-nhap' : '/?ve=' + encodeURIComponent(location.pathname + location.search) + '#dang-nhap';
   }
   function gan(el) {
     Array.prototype.forEach.call(el.querySelectorAll('[data-tb]'), function (b) {
@@ -262,9 +286,10 @@
     a.href = '#thong-bao';
     a.id = 'navThongBao';
     a.className = 'app-nav-item';
-    a.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9"/><path d="M10 20a2 2 0 0 0 4 0"/></svg> Bật thông báo';
+    a.innerHTML = NUT_SVG + 'Bật thông báo';
     a.addEventListener('click', function (e) { e.preventDefault(); moHop(); });
     tren.parentNode.insertBefore(a, tren.nextSibling);
+    kiemNhanh();
   }
   function khoiDong() {
     ganNut();

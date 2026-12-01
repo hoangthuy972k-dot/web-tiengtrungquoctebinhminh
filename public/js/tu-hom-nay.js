@@ -6,16 +6,26 @@
    3 từ lấy từ chính các bài em đang học (cùng bộ với thông báo hôm đó). Đọc bằng giọng chung của web (doc-zh.js). */
 (function () {
   'use strict';
+  // Dang nhap o trang chu xong thi quay lai dung trang nay (/?ve=<duong dan>#dang-nhap — app.js doc ?ve)
+  function linkDangNhap() {
+    if (location.pathname === '/') return '/#dang-nhap';
+    return '/?ve=' + encodeURIComponent(location.pathname + location.search + location.hash) + '#dang-nhap';
+  }
   var o = document.getElementById('thO'), tien = document.getElementById('thTien');
   var S = { d: null, buoc: 'the', i: 0, lat: false, q: 0, dung: 0, daChon: -1 };
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function auth() { try { var a = JSON.parse(localStorage.getItem('hyv_auth') || 'null'); return a && a.token ? a : null; } catch (e) { return null; } }
+  // fetch hong (mat wifi/4G, may chu khong toi duoc): bao loi de hieu thay vi "Failed to fetch" / "Load failed"
+  function loiMang(e) {
+    if (e && e.name === 'AbortError') throw e;
+    var x = new Error('Mất kết nối mạng — em kiểm tra wifi/4G rồi thử lại nhé.'); x.mang = true; throw x;
+  }
   function goi(method, url, body) {
     var a = auth(), h = {};
     if (a) h.Authorization = 'Bearer ' + a.token;
     if (body) h['Content-Type'] = 'application/json';
-    return fetch(url, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined }).then(function (r) {
+    return fetch(url, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined }).catch(loiMang).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) {
         if (!r.ok) { var e = new Error(d.error || 'Có lỗi, em thử lại sau nhé.'); e.status = r.status; throw e; }
         return d;
@@ -38,7 +48,7 @@
     var h = '';
     for (var k = 0; k < 4; k++) {
       var cls = S.buoc === 'xong' ? 'is-xong' : S.buoc === 'do' ? (k < 3 ? 'is-xong' : 'is-dang') : (k < S.i ? 'is-xong' : k === S.i ? 'is-dang' : '');
-      h += '<li class="' + cls + '"><span hidden>' + (k < 3 ? 'Thẻ ' + (k + 1) : 'Đố nhanh') + '</span></li>';
+      h += '<li class="' + cls + '"><span class="visually-hidden">' + (k < 3 ? 'Thẻ ' + (k + 1) : 'Đố nhanh') + (cls === 'is-xong' ? ': xong' : cls === 'is-dang' ? ': đang làm' : '') + '</span></li>';
     }
     tien.innerHTML = h;
   }
@@ -173,7 +183,7 @@
 
   function batDau() {
     if (!auth()) {
-      veO('<p>Em đăng nhập để nhận <b>3 từ của riêng em</b> mỗi ngày nhé.</p><a class="th-nut is-chinh" href="/#dang-nhap">Đăng nhập</a>');
+      veO('<p>Em đăng nhập để nhận <b>3 từ của riêng em</b> mỗi ngày nhé.</p><a class="th-nut is-chinh" href="' + linkDangNhap() + '">Đăng nhập</a>');
       return;
     }
     goi('GET', '/api/tu-hom-nay').then(function (d) {
@@ -185,7 +195,7 @@
       dem('tc-tu-mo');
       ve();
     }).catch(function (e) {
-      if (e.status === 401) veO('<p>Em đăng nhập lại để xem 3 từ hôm nay nhé.</p><a class="th-nut is-chinh" href="/#dang-nhap">Đăng nhập</a>');
+      if (e.status === 401) veO('<p>Em đăng nhập lại để xem 3 từ hôm nay nhé.</p><a class="th-nut is-chinh" href="' + linkDangNhap() + '">Đăng nhập</a>');
       else veO('<p>😕 ' + esc(e.message) + '</p><button type="button" class="th-nut" id="thLai">Thử lại</button>');
       var l = document.getElementById('thLai'); if (l) l.addEventListener('click', function () { location.reload(); });
     });

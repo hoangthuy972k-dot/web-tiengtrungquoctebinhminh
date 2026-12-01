@@ -27,7 +27,7 @@
 }
 .home-today .ohn-eyebrow,
 .home-today .lop-eyebrow {
-  margin: 0 0 2px; font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--fg-gray-600);
+  margin: 0 0 2px; font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--fg-gray-600);
 }
 .home-today .ohn-card h2,
 .home-today .assign-head h2 { margin: 0; font-size: 1.15rem; font-weight: 800; line-height: 1.3; color: var(--fg-gray-900); }
@@ -50,8 +50,8 @@
 .home-today .ohn-block.is-done .ohn-b-ic { background: var(--color-green-600, #2e8b6a); color: #fff; }
 .home-today .ohn-b-t { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
 .home-today .ohn-b-t b { flex: 1 1 auto; min-width: 0; font-size: .92rem; font-weight: 600; color: var(--fg-gray-900); }
-.home-today .ohn-b-t small { flex: none; font-size: .8rem; color: var(--fg-gray-600); white-space: nowrap; }
-.home-today .ohn-b-st { font-size: .78rem; color: var(--fg-gray-600); }
+.home-today .ohn-b-t small { flex: none; font-size: .85rem; color: var(--fg-gray-600); white-space: nowrap; }
+.home-today .ohn-b-st { font-size: .85rem; color: var(--fg-gray-600); }
 .home-today .ohn-block.is-done .ohn-b-st { color: var(--fg-green-600, #2e8b6a); }
 
 .home-today .ohn-card-act { gap: 6px 12px; margin-top: 12px; }
@@ -64,11 +64,11 @@
 .home-today .ohn-go:hover:not([disabled]) { filter: none; background: var(--color-red-50); }
 .home-today .ohn-go:active:not([disabled]) { transform: translateY(2px); box-shadow: 0 1px 0 var(--color-red-100); }
 .home-today .ohn-go.is-phu { border-color: var(--color-border); color: var(--fg-gray-900); box-shadow: 0 3px 0 var(--color-border); }
-.home-today .ohn-hint { flex: 1 1 160px; font-size: .78rem; color: var(--fg-gray-600); }
+.home-today .ohn-hint { flex: 1 1 160px; font-size: .875rem; color: var(--fg-gray-600); }
 .home-today .ohn-link { color: var(--fg-red-600); }
 
 /* chân thẻ: "Ôn theo cấp em đang học: HSK 1 · Đổi cấp" — select phủ trong suốt lên chữ "Đổi cấp" */
-.home-today .ohn-cap { order: 4; margin-top: 10px; padding-top: 4px; border-top: 1px solid var(--color-border); font-size: .78rem; color: var(--fg-gray-600); gap: 0 12px; }
+.home-today .ohn-cap { order: 4; margin-top: 10px; padding-top: 4px; border-top: 1px solid var(--color-border); font-size: .875rem; color: var(--fg-gray-600); gap: 0 12px; }
 .home-today .ohn-cap b { color: var(--fg-gray-900); }
 .home-today .ohn-cap-doi { position: relative; min-height: 44px; padding: 0 2px; color: var(--fg-red-600); cursor: pointer; }
 .home-today .ohn-cap-doi > span { text-decoration: underline; text-underline-offset: 3px; }
@@ -131,7 +131,7 @@
 
 /* 2026-11-29 (co giao): nut "Khóa học của tôi" len dau the lop; "Đổi lớp" thanh link nho canh nhan "Lớp của em" */
 .home-today .assign-head { gap: 12px; flex-wrap: wrap; }
-.home-today .lop-eyebrow .lop-doi { min-height: 0; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--fg-gray-600);
+.home-today .lop-eyebrow .lop-doi { display: inline-flex; align-items: center; min-height: 36px; padding: 0 8px; margin: -8px 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--fg-gray-600);
   text-decoration: underline; text-transform: none; letter-spacing: 0; cursor: pointer; }
 .home-today .lop-eyebrow .lop-doi:hover { color: var(--fg-red-600); }
 .home-today .lop-khh-nut { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; white-space: nowrap; text-decoration: none; }

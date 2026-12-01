@@ -35,6 +35,11 @@
   function auth() {
     try { var a = JSON.parse(localStorage.getItem('hyv_auth') || 'null'); return a && a.token ? a : null; } catch (e) { return null; }
   }
+  // fetch hong (mat wifi/4G, may chu khong toi duoc): bao loi de hieu thay vi "Failed to fetch" / "Load failed"
+  function loiMang(e) {
+    if (e && e.name === 'AbortError') throw e;
+    var x = new Error('Mất kết nối mạng — em kiểm tra wifi/4G rồi thử lại nhé.'); x.mang = true; throw x;
+  }
   function goi(url, body) {
     var a = auth();
     var h = { 'Content-Type': 'application/json' };
@@ -43,7 +48,7 @@
     var som = !body && window.NT_SOM && NT_SOM.url === url && !NT_SOM.dung ? NT_SOM : null;
     if (som) som.dung = true; else if (!body && url === '/api/farm?cat=1') window.NT_SOM_MUON = true;
     var yc = function () { return fetch(url, body ? { method: 'POST', headers: h, body: JSON.stringify(body) } : { headers: h }); };
-    return (som ? som.p.catch(function () { som.t = 0; return yc(); }) : yc()).then(function (r) {
+    return (som ? som.p.catch(function () { som.t = 0; return yc(); }) : yc()).catch(loiMang).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
         if (!r.ok) { var e = new Error(j.error || 'Lỗi mạng, thử lại nhé.'); e.status = r.status; e.chuaHoc = !!j.chuaHoc; throw e; }
         // nhan som hon luc xu ly: bu khoang cho de S.lech (gio may chu - gio may) van dung
@@ -1597,7 +1602,7 @@
       '<li>' + img('tb-cuahang') + '<span><b>Chơi trò chơi tự học</b>Mỗi câu đúng +1 sao</span></li>' +
       '<li>' + img('ic-xp') + '<span><b>Mở web mỗi ngày</b>+5 sao</span></li>' +
       '</ul>' +
-      '<div class="nt-hang-nut"><a class="nt-nut nt-nut-xanh nt-nut-to" href="/">Ôn bài ngay</a><a class="nt-nut nt-nut-to" href="/game">Trò chơi tự học</a></div>';
+      '<div class="nt-hang-nut"><a class="nt-nut nt-nut-xanh nt-nut-to" href="/">Ôn bài ngay</a><a class="nt-nut nt-nut-to" href="/game">Sân chơi chữ Hán</a></div>';
   }
 
   // --- Hoc hom nay: 3 ruong theo sao hoc duoc trong ngay + loi moi hoc tiep ---
@@ -1655,7 +1660,7 @@
         '<button type="button" class="nt-viec nt-viec-ch" data-tab="chuhan"><span class="nt-ch-ic" aria-hidden="true">字</span><span><b>Thử thách chữ Hán</b><small>10 câu · đúng từ 8 câu mở hộp quà bí ẩn 🎁</small></span></button>' +
         '<a class="nt-viec" id="ntHocTiep" href="' + esc(linkHoc()) + '">' + img('tb-hoc') + '<span><b>Học tiếp bài đang học</b><small id="ntHocTiepPhu">Mỗi câu đúng lần đầu +1 sao</small></span></a>' +
         '<button type="button" class="nt-viec" id="ntOnNhanh">' + img('ga') + '<span><b>Ôn từ — cho vật nuôi ăn</b><small>Trả lời đúng để vật nuôi lớn nhanh</small></span></button>' +
-        '<a class="nt-viec" href="/game">' + img('tb-cuahang') + '<span><b>Trò chơi tự học</b><small>Mỗi câu đúng +1 sao</small></span></a>' +
+        '<a class="nt-viec" href="/game">' + img('tb-cuahang') + '<span><b>Sân chơi chữ Hán</b><small>Mỗi câu đúng +1 sao</small></span></a>' +
         '<a class="nt-viec" href="/exam/">' + img('tb-don') + '<span><b>Thi thử HSK</b><small>Lên bảng xếp hạng đề thi</small></span></a>' +
       '</div></div>';
     than.innerHTML = html;

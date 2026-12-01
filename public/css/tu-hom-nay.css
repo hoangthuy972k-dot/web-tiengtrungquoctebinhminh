@@ -168,3 +168,5 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--th-nghe); outli
   .th-cuon { width: 68px; height: 68px; }
 }
 .th-xong .th-hang { flex-direction: column; }
+/* nhan cho trinh doc man hinh (cac o tien do 1-2-3-Đố nhanh): an voi mat, van doc duoc */
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }

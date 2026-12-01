@@ -16,6 +16,11 @@
    ============================================================ */
 (function () {
   'use strict';
+  // Dang nhap o trang chu xong thi quay lai dung trang nay (/?ve=<duong dan>#dang-nhap — app.js doc ?ve)
+  function linkDangNhap() {
+    if (location.pathname === '/') return '/#dang-nhap';
+    return '/?ve=' + encodeURIComponent(location.pathname + location.search + location.hash) + '#dang-nhap';
+  }
 
   var app = document.getElementById('app');
   var PARAMS = new URLSearchParams(location.search);
@@ -81,7 +86,7 @@
       '<main class="t3-wrap"><section class="t3-hop t3-khoa">' + ICON.khoa +
       '<h1>Đề HSK 3.0 dành cho học sinh có tài khoản</h1>' +
       '<p>' + esc(loi || 'Bạn cần đăng nhập tài khoản học trên Hi Hán để vào phòng thi.') + '</p>' +
-      '<a class="t3-nut t3-nut-chinh" href="/#dang-nhap">Đăng nhập ở trang chủ</a>' +
+      '<a class="t3-nut t3-nut-chinh" href="' + linkDangNhap() + '">Đăng nhập ở trang chủ</a>' +
       '<p class="t3-ghi">Đăng nhập xong, quay lại trang này là vào thi được.</p></section></main>';
   }
 

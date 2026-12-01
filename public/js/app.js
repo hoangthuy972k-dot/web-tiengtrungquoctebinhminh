@@ -659,12 +659,23 @@
       sidebar.classList.contains('is-open') ? closeSidebar() : openSidebar();
     });
     scrim.addEventListener('click', closeSidebar);
-    $all('.app-nav-item, .app-nav-subitem', sidebar).forEach(function (item) {
-      item.addEventListener('click', closeSidebar);
+    // Mot listener chung: bam muc menu / cap do (ke ca cac nut cap do ve lai sau, muc them luc chay
+    // nhu "Bật thông báo") thi dong ngan keo — tru nut mo/dong danh sach "Cấp độ"
+    sidebar.addEventListener('click', function (e) {
+      var item = e.target.closest && e.target.closest('.app-nav-item, .app-nav-subitem, .app-logo, .app-sidebar-user');
+      // (khong kiem tra sidebar.contains: bam cap do thi danh sach cap do ve lai, nut vua bam da roi khoi trang)
+      if (!item || item.classList.contains('app-nav-expand')) return;
+      if (sidebar.classList.contains('is-open')) closeSidebar();
     });
 
     var levelsToggle = $('#levelsToggle');
     var levelsSubmenu = $('#levelsSubmenu');
+    // Dien thoai / may tinh bang: danh sach cap do gon lai mac dinh (may tinh rong >= 1080px van mo san)
+    if (!(window.matchMedia && matchMedia('(min-width: 1080px)').matches)) {
+      levelsToggle.classList.remove('is-open');
+      levelsSubmenu.classList.remove('is-open');
+      levelsToggle.setAttribute('aria-expanded', 'false');
+    }
     levelsToggle.addEventListener('click', function () {
       var isOpen = levelsToggle.classList.toggle('is-open');
       levelsSubmenu.classList.toggle('is-open', isOpen);
@@ -741,7 +752,7 @@
   var LEVEL_PICK_KEY = 'hyv_level_pick';
   // Trang chu chia cap do thanh nhom de khong chon nham giao trinh moi / cu
   var NHOM_CAP = [
-    { key: 'v3', ten: 'HSK 3.0 — giáo trình mới', phu: 'Thi theo chuẩn mới từ 07/2026 · nên chọn nếu bạn mới bắt đầu', ids: ['hsk1v3', 'hsk2v3', 'hsk3v3', 'hsk4v3'] },
+    { key: 'v3', ten: 'HSK 3.0 — giáo trình mới', phu: 'Thi theo chuẩn mới từ 07/2026 · nên chọn nếu em mới bắt đầu', ids: ['hsk1v3', 'hsk2v3', 'hsk3v3', 'hsk4v3'] },
     { key: 'cao', ten: 'HSK 4 – 6 · nâng cao', phu: 'Học tiếp sau HSK 3', ids: ['hsk4', 'hsk5', 'hsk6'] },
     { key: 'cu', ten: 'HSK 1 – 3 · giáo trình cũ (2.0)', phu: 'Dành cho lớp đang học giáo trình HSK cũ', ids: ['hsk1', 'hsk2', 'hsk3'], gon: true },
     { key: 'yct', ten: 'Thiếu nhi', phu: 'Trẻ em 6–12 tuổi', ids: ['yct'] }
@@ -788,7 +799,7 @@
       card.setAttribute('aria-label', (LEVEL_CARD_NAME[id] || level.name) + ', ' + sub);
       if (id === pickId) card.className += ' is-picked';
       card.innerHTML =
-        (id === pickId ? '<span class="level-tag level-tag-pick">✓ Gợi ý cho bạn</span>'
+        (id === pickId ? '<span class="level-tag level-tag-pick">✓ Gợi ý cho em</span>'
           : (id === 'hsk1v3' || id === 'hsk2v3' || id === 'hsk3v3' || id === 'hsk4v3' ? '<span class="level-tag">Mới</span>' : '')) +
         '<span class="level-zh" aria-hidden="true">' + (LEVEL_ZH[id] || '') + '</span>' +
         '<span class="level-mark" aria-hidden="true"><span class="level-mark-top">' + mark[0] + '</span><span class="level-mark-num">' + mark[1] + '</span></span>' +
@@ -816,12 +827,12 @@
     { key: 'age', q: 'Người học bao nhiêu tuổi?', opts: [
       { v: 'kid', label: '👧 Dưới 12 tuổi' },
       { v: 'adult', label: '🧑 Từ 12 tuổi trở lên' }] },
-    { key: 'know', q: 'Bạn đã biết tiếng Trung đến đâu?', opts: [
+    { key: 'know', q: 'Em đã biết tiếng Trung đến đâu?', opts: [
       { v: 0, label: 'Chưa học bao giờ' },
       { v: 1, label: 'Chào hỏi, giới thiệu bản thân (đã xong HSK 1, ~150 từ)' },
       { v: 2, label: 'Giao tiếp đơn giản hằng ngày (đã xong HSK 2, ~300 từ)' },
       { v: 3, label: 'Giao tiếp khá, đọc được đoạn ngắn (đã xong HSK 3, ~600 từ)' }] },
-    { key: 'goal', q: 'Bạn học để làm gì?', opts: [
+    { key: 'goal', q: 'Em học để làm gì?', opts: [
       { v: 'new', label: '📝 Thi HSK theo đề mới (HSK 3.0, từ 07/2026)' },
       { v: 'old', label: '📄 Thi HSK theo đề cũ' },
       { v: 'talk', label: '💬 Giao tiếp, du lịch, công việc' }] }
@@ -829,15 +840,15 @@
 
   function levelQuizResult(a) {
     if (a.age === 'kid' && a.know === 0) return { id: 'yct', why: 'YCT dành riêng cho thiếu nhi: từ vựng gần gũi, nhiều trò chơi, bài ngắn vừa sức.' };
-    if (a.know >= 3) return { id: 'hsk4', why: 'Bạn đã vững nền tảng — HSK 4 giúp giao tiếp tự nhiên và đọc hiểu văn bản dài hơn.' };
-    if (a.know === 2) return { id: 'hsk3', why: 'Bạn đã giao tiếp được đơn giản — HSK 3 mở rộng lên khoảng 600 từ cho các chủ đề hằng ngày.' };
+    if (a.know >= 3) return { id: 'hsk4', why: 'Em đã vững nền tảng — HSK 4 giúp giao tiếp tự nhiên và đọc hiểu văn bản dài hơn.' };
+    if (a.know === 2) return { id: 'hsk3', why: 'Em đã giao tiếp được đơn giản — HSK 3 mở rộng lên khoảng 600 từ cho các chủ đề hằng ngày.' };
     var oldBook = a.goal === 'old';
     if (a.know === 1) return oldBook
-      ? { id: 'hsk2', why: 'Bạn đã xong HSK 1 và ôn theo đề cũ — HSK 2 (giáo trình cũ) là bước tiếp theo.' }
-      : { id: 'hsk2v3', why: 'Bạn đã xong HSK 1 — HSK 2 theo giáo trình 3.0 mới, đúng với kỳ thi từ 07/2026.' };
+      ? { id: 'hsk2', why: 'Em đã xong HSK 1 và ôn theo đề cũ — HSK 2 (giáo trình cũ) là bước tiếp theo.' }
+      : { id: 'hsk2v3', why: 'Em đã xong HSK 1 — HSK 2 theo giáo trình 3.0 mới, đúng với kỳ thi từ 07/2026.' };
     return oldBook
-      ? { id: 'hsk1', why: 'Bạn mới bắt đầu và ôn theo đề cũ — HSK 1 (giáo trình cũ) đi từ chào hỏi, đếm số.' }
-      : { id: 'hsk1v3', why: 'Bạn mới bắt đầu — HSK 1 theo giáo trình 3.0 mới là lựa chọn tốt nhất, học từ phát âm và chào hỏi.' };
+      ? { id: 'hsk1', why: 'Em mới bắt đầu và ôn theo đề cũ — HSK 1 (giáo trình cũ) đi từ chào hỏi, đếm số.' }
+      : { id: 'hsk1v3', why: 'Em mới bắt đầu — HSK 1 theo giáo trình 3.0 mới là lựa chọn tốt nhất, học từ phát âm và chào hỏi.' };
   }
 
   function openLevelQuiz() {
@@ -863,7 +874,7 @@
         writeJSON(LEVEL_PICK_KEY, { id: r.id, at: Date.now() });
         var lessons = (APP_DATA.lessons && APP_DATA.lessons[r.id]) || [];
         var words = lessons.reduce(function (s, l) { return s + (l.vocabCount || 0); }, 0);
-        html += '<p class="lq-step">Gợi ý cho bạn</p>' +
+        html += '<p class="lq-step">Gợi ý cho em</p>' +
           '<h2 class="lq-result">' + (PRACTICE_LEVEL_LABEL[r.id] || r.id) + '</h2>' +
           '<p class="lq-why">' + r.why + '</p>' +
           '<p class="lq-meta">' + lessons.length + ' bài · ' + words + ' từ vựng · mỗi bài khoảng 30 phút theo lộ trình 6–7 bước</p>' +
@@ -1103,7 +1114,7 @@
       box.innerHTML =
         '<div class="dash-cta-text">' +
           '<p class="dash-cta-eyebrow">Bắt đầu học</p>' +
-          '<h2 id="resumeTitle">Học bài đầu tiên của bạn</h2>' +
+          '<h2 id="resumeTitle">Học bài đầu tiên của em</h2>' +
           '<p class="dash-cta-sub">Mỗi bài là một lộ trình 6–7 bước, khoảng 30 phút. Chưa biết học cấp nào? Làm bài kiểm tra nhanh 2 phút.</p>' +
           '<div class="resume-actions">' +
             '<button type="button" class="btn btn-white" data-resume="start">Học thử ' + (PRACTICE_LEVEL_LABEL[tryId] || tryId) + ' · bài 1</button>' +
@@ -1126,7 +1137,7 @@
     var done = target.isNext ? 0 : lps.filter(function (st) { return pathStepDone(l, st); }).length;
     var pct = Math.round(done / lps.length * 100);
     var eyebrow = target.finished ? 'Đã học xong ' + levelName : (target.isNext ? 'Bài tiếp theo' : 'Tiếp tục học');
-    var next = target.finished ? 'Bạn đã học hết các bài của cấp này — ôn lại hoặc chọn cấp tiếp theo.'
+    var next = target.finished ? 'Em đã học hết các bài của cấp này — ôn lại hoặc chọn cấp tiếp theo.'
       : 'Tiếp theo: <b>Bước ' + target.stepNo + ' · ' + target.step.title + '</b> · khoảng ' + target.step.min + ' phút';
     box.innerHTML =
       '<div class="dash-cta-text">' +
@@ -1226,9 +1237,22 @@
     });
   }
 
+  // The "Nhiem vu hom nay" (#continueCard) dang bi CSS an han (style.css "Toi gian trang chu"):
+  // khong ve danh sach viec / thanh phut / thanh ngu cho no nua (nhung van ve the Hoc tiep + the On hom nay)
+  function taskCardAn() {
+    var c = document.getElementById('continueCard');
+    if (!c) return true;
+    try { return getComputedStyle(c).display === 'none'; } catch (e) { return false; }
+  }
+
   function renderTaskCard() {
     var list = $('#taskList');
     if (!list) return;
+    if (taskCardAn()) {
+      if (window.OnHomNay) { try { window.OnHomNay.veThe(); } catch (e) { /* bo qua */ } }
+      renderResumeCard();
+      return;
+    }
     var t = taskLog();
     var last = getLastLesson();
     var target = nextLearnTarget();
@@ -1239,13 +1263,13 @@
       ? { key: 'review', ico: 'review', title: srs.due ? 'Ôn ' + Math.min(srs.due, 15) + ' từ đến hạn hôm nay' : 'Ôn nhanh 10 từ', time: '3 phút',
           sub: srs.due ? 'Ôn đúng lúc sắp quên để nhớ lâu · ' + srs.known + '/' + srs.total + ' từ đã thuộc' : 'Hôm nay không có từ đến hạn · ' + srs.known + '/' + srs.total + ' từ đã thuộc' }
       : { key: 'review', ico: 'review', title: 'Ôn 10 từ cũ', time: '2 phút',
-          sub: last ? 'Từ vựng ' + levelName + ' bạn đã học' : 'Học bài đầu tiên trước, rồi ôn từ ở đây' };
+          sub: last ? 'Từ vựng ' + levelName + ' em đã học' : 'Học bài đầu tiên trước, rồi ôn từ ở đây' };
     var items = [
       reviewItem,
       { key: 'learn', ico: 'vocab', title: target
           ? (target.finished ? 'Ôn lại bài ' + target.lesson.number : (target.isNext ? 'Học bài ' + target.lesson.number + ': ' + target.lesson.title : 'Học tiếp: Bước ' + target.stepNo + ' · ' + target.step.title))
           : 'Học bài đầu tiên', time: target && target.step ? target.step.min + ' phút' : '8 phút',
-        sub: target ? 'Bài ' + target.lesson.number + ' · ' + levelName : 'Chọn cấp độ phù hợp với bạn' },
+        sub: target ? 'Bài ' + target.lesson.number + ' · ' + levelName : 'Chọn cấp độ phù hợp với em' },
       { key: 'idiom', ico: 'idiom', title: 'Thành ngữ hôm nay' + (idiomOfToday() ? ': <span class="hanzi">' + rsEsc(idiomOfToday().zh) + '</span>' : ''), time: '1 phút', sub: 'Bấm để đọc nghĩa và câu chuyện' }
     ];
     list.innerHTML = items.map(function (it) {
@@ -1286,7 +1310,7 @@
   // "Hom nay: 12/15 phut" — so phut do widgets.js dem (hw:stars / hwDayMinutes)
   function renderTaskGoal() {
     var text = $('#taskGoalText');
-    if (!text) return;
+    if (!text || taskCardAn()) return;
     var d = lastStarDetail;
     var min = d && typeof d.todayMin === 'number' ? d.todayMin : (window.hwDayMinutes ? window.hwDayMinutes().min : 0);
     var goal = d && d.goalMin ? d.goalMin : 15;
@@ -1294,7 +1318,7 @@
     text.textContent = 'Hôm nay: ' + min + '/' + goal + ' phút';
     $('#taskGoalFill').style.width = pct + '%';
     var hint = $('#taskGoalHint');
-    if (hint) hint.textContent = min >= goal ? 'Đã đạt mục tiêu hôm nay!' : 'Mục tiêu ' + goal + ' phút mỗi ngày · tính khi bạn đang học';
+    if (hint) hint.textContent = min >= goal ? 'Đã đạt mục tiêu hôm nay!' : 'Mục tiêu ' + goal + ' phút mỗi ngày · tính khi em đang học';
     $('#taskGoal').classList.toggle('is-reached', min >= goal);
   }
 
@@ -1607,7 +1631,7 @@
       if (items.length < 1 || pool.length < 4) {
         wrap.innerHTML = chon.map && pool.length >= 4
           ? '<p>Các bài em chọn chưa có từ để ôn. Bấm <b>Chọn bài ôn</b> ở trên để chọn bài khác nhé.</p>'
-          : '<p>Bạn cần học ít nhất 4 từ (mở phần Học từ của một bài) để bắt đầu ôn tập ngắt quãng.</p>';
+          : '<p>Em cần học ít nhất 4 từ (mở phần Học từ của một bài) để bắt đầu ôn tập ngắt quãng.</p>';
         return;
       }
       // Xen the ngu phap (toi da SRG_PER_SESSION) rai deu giua cac tu, khong dat o cau dau
@@ -1975,7 +1999,7 @@
     var nums = [];
     for (var n = Math.max(1, lesson.number - 2); n <= lesson.number; n++) nums.push(n);
     rvDaily = true;
-    showReviewPractice(levelId, nums, '⚡ Ôn 10 từ cũ hôm nay', 'Bài ' + nums.join(', ') + ' · ' + (PRACTICE_LEVEL_LABEL[levelId] || levelId) + ' — ưu tiên những từ bạn từng làm sai.');
+    showReviewPractice(levelId, nums, '⚡ Ôn 10 từ cũ hôm nay', 'Bài ' + nums.join(', ') + ' · ' + (PRACTICE_LEVEL_LABEL[levelId] || levelId) + ' — ưu tiên những từ em từng làm sai.');
   }
 
   function renderContinueCard() { renderTaskCard(); }
@@ -2048,7 +2072,7 @@
 
   function renderIdiomOfDay() {
     var box = $('#idiomToday');
-    if (!box) return;
+    if (!box || taskCardAn()) return;
     if (typeof IDIOMS === 'undefined') { henNapIdioms(box); return; }
     var d = idiomOfToday();
     if (!d) { box.hidden = true; return; }
@@ -2197,6 +2221,7 @@
   var PRACTICE_LEVEL_LABEL = { hsk1: 'HSK 1', hsk1v3: 'HSK 1 (3.0 Mới)', hsk2v3: 'HSK 2 (3.0 Mới)', hsk3v3: 'HSK 3 (3.0 Mới)', hsk4v3: 'HSK 4 (3.0 Mới)', hsk2: 'HSK 2', hsk3: 'HSK 3', hsk4: 'HSK 4', hsk5: 'HSK 5', hsk6: 'HSK 6', yct: 'YCT 1' };
 
   function selectLevel(id) {
+    if (!fqChoRoi()) return;
     if (!READY_LEVELS[id]) {
       var level = APP_DATA.levels.find(function (l) { return l.id === id; });
       showToast((level ? level.name : id) + ' đang được xây dựng, quay lại sau nhé!');
@@ -2212,6 +2237,7 @@
   var currentLevelId = null;
 
   function showDashboard() {
+    if (!fqChoRoi()) return;
     $('#home').hidden = false;
     $('#levelDetail').hidden = true;
     $('#lessonHub').hidden = true;
@@ -2714,7 +2740,7 @@
   var HUB_TAB_DEFS = {
     warmup: { label: 'Khởi động', emoji: '🎯', color: 'pink' },
     vocab: { label: 'Từ vựng', emoji: '📚', color: 'red' },
-    flash: { label: 'Flashcard', emoji: '🃏', color: 'gold' },
+    flash: { label: 'Thẻ nhớ', emoji: '🃏', color: 'gold' },
     grammar: { label: 'Ngữ pháp', emoji: '📐', color: 'blue' },
     dialog: { label: 'Hội thoại · Shadowing', emoji: '💬', color: 'green' },
     match: { label: 'Ghép từ / Nối câu', emoji: '🔗', color: 'purple' },
@@ -3196,6 +3222,7 @@
 
   var pathState = null; // { levelId, lesson, idx }
   function openPathStep(levelId, lesson, idx) {
+    if (!fqChoRoi()) return;
     pathState = { levelId: levelId, lesson: lesson, idx: idx };
     // Dong moi man khac truoc (vai man luyen tap khong tu dong man Khoi dong)
     $all('#main > .dash-section').forEach(function (s) { s.hidden = true; });
@@ -3322,16 +3349,87 @@
     return !!(f && f.total > 0 && (Number(f.correct) || 0) >= Math.ceil(f.total * 0.7 - 1e-9));
   }
 
+  /* Lam do bai kiem tra: luu sau moi cau (kho "bai dang lam do" rsSet/rsGet, phan 'final'),
+     vao lai dung bai trong CUNG NGAY thi lam tiep; roi man khi dang lam thi hoi truoc. */
+  var fqLan = 0;
+  function fqDangLam() {
+    var st = fqState, sec = document.getElementById('finalPractice');
+    return !!(st && !st.daChoRoi && sec && !sec.hidden && st.items && st.log.length > 0 && st.log.length < st.items.length);
+  }
+  // true = duoc roi man kiem tra (khong dang lam, hoac em dong y thoat)
+  function fqChoRoi() {
+    if (!fqDangLam()) return true;
+    var st = fqState;
+    var ok = window.confirm('Em đang làm dở bài kiểm tra (xong ' + st.log.length + '/' + st.items.length + ' câu). ' +
+      'Thoát bây giờ thì trong hôm nay vào lại em vẫn làm tiếp được từ câu đang dừng. Thoát?');
+    if (ok) { fqLuu(); st.daChoRoi = true; }
+    return ok;
+  }
+  function fqLuu() {
+    var st = fqState;
+    if (!st || !st.lesson || !st.items) return;
+    if (st.log.length >= st.items.length) return; // xong de -> fqFinish xoa
+    var items = st.items.map(function (it) {
+      var o = {};
+      Object.keys(it).forEach(function (k) { if (k !== 'lessonCu' && k !== '_xong' && k !== 'vocab' && k !== 't') o[k] = it[k]; });
+      if (it.lessonCu && it.lessonCu.fullPageUrl) o.lessonCuUrl = it.lessonCu.fullPageUrl;
+      if (it.vocab) o.vocab = { zh: it.vocab.zh, py: it.vocab.py, vn: it.vocab.vn, hv: it.vocab.hv || '' };
+      if (it.t) o.t = { vi: it.t.vi, zh: it.t.zh, py: it.t.py || '', goiY: it.t.goiY || [], giai: it.t.giai || '' };
+      return o;
+    });
+    rsSet('final', {
+      d: dateKey(new Date()), score: st.score, items: items, pgb: pgbSnap('fq'), tuSai: st.tuSai || {},
+      log: st.log.map(function (x) { return { n: x.n, i: st.items.indexOf(x.it), ok: x.ok, given: x.given }; })
+    }, st.lesson);
+  }
+  // Bai luu hom nay con dung duoc -> dung lai fqState; khong thi null
+  function fqKhoiPhuc(levelId, lesson) {
+    var luu = rsGet('final', lesson);
+    if (!luu) return null;
+    if (luu.d !== dateKey(new Date()) || !Array.isArray(luu.items) || !luu.items.length || !Array.isArray(luu.log) ||
+        !luu.log.length || luu.log.length >= luu.items.length) {
+      rsClear('final', lesson);
+      return null;
+    }
+    var items = luu.items.map(function (it) {
+      var o = {};
+      Object.keys(it).forEach(function (k) { o[k] = it[k]; });
+      if (o.lessonCuUrl) { var inf = lessonByUrl(o.lessonCuUrl); if (inf) o.lessonCu = inf.lesson; delete o.lessonCuUrl; }
+      return o;
+    });
+    var log = luu.log.map(function (x) { return { n: x.n, it: items[x.i], ok: !!x.ok, given: x.given || '' }; })
+      .filter(function (x) { return x.it; });
+    log.forEach(function (x) { x.it._xong = true; });
+    return { lesson: lesson, levelId: levelId, items: items, pos: log.length, score: Number(luu.score) || 0, log: log,
+      waiting: false, tuSai: luu.tuSai && typeof luu.tuSai === 'object' ? luu.tuSai : {}, pgb: luu.pgb };
+  }
+
   function showFinalPractice(levelId, lesson) {
     currentHubLevelId = levelId;
     currentHubLesson = lesson;
     $all('#main > .dash-section').forEach(function (sec) { sec.hidden = sec.id !== 'finalPractice'; });
     var wrap = $('#fqContent');
+    rsHideNotice('#fqContent');
     wrap.innerHTML = '<p style="color:var(--color-gray-500);">Đang chuẩn bị đề…</p>';
     fqState = null;
+    var lan = ++fqLan;
+    var cu0 = null;
+    try { cu0 = fqKhoiPhuc(levelId, lesson); } catch (e) { cu0 = null; }
+    if (cu0) {
+      fqState = cu0;
+      pgbLoad('fq', cu0.pgb, cu0.items.length);
+      delete cu0.pgb;
+      fqRender();
+      rsNotice('#fqContent', 'Em đang làm dở bài kiểm tra này — làm tiếp từ câu <b>' + (cu0.pos + 1) + '/' + cu0.items.length + '</b>.', function () {
+        rsClear('final', lesson);
+        showFinalPractice(levelId, lesson);
+      });
+      return;
+    }
     // On xoay oc: tu bai 3 tro di tron 3 cau cua cac bai truoc (tai loi -> bo qua, khong chan de)
     var cauCu = (Number(lesson.number) || 0) >= 3 ? oxTaiNhom(levelId, lesson) : Promise.resolve([]);
     Promise.all([loadLessonRawData(lesson), ensureGrammarFile(levelId), ensureNptFiles(levelId), cauCu]).then(function (res) {
+      if (lan !== fqLan) return; // em da mo lai / roi man trong luc dang tai de
       var data = res[0];
       var cu = [];
       try { cu = oxChoKiemTra(res[3], 3); } catch (e) { cu = []; }
@@ -3669,6 +3767,7 @@
     pgbRecord('fq', st.pos, ok);
     if (opts.tuCham) window.hwStarAnswer = giuSao;
     st.log.push({ n: st.pos + 1, it: it, ok: ok, given: given == null ? '' : String(given) });
+    try { fqLuu(); } catch (e) { /* bo qua */ }
     $all('#fqContent .fq-py-an').forEach(function (e) { e.hidden = false; });
     if (!ok && it.vocab) fqTuSai(st, it.vocab, it.lessonCu);
     // Cau sai (khong phai cau tu vung — tu da vao lich on o tren; khong lay cau dich AI cham) -> "Cau em tung sai"
@@ -3739,6 +3838,8 @@
   function fqFinish() {
     var st = fqState, wrap = $('#fqContent');
     var total = st.items.length;
+    rsClear('final', st.lesson);
+    rsHideNotice('#fqContent');
     var pct = total ? Math.round(st.score / total * 100) : 0;
     // Giu ket qua tot nhat (lam lai te hon khong lam mat bai da qua) — so theo ti le vi so cau co the doi
     var prevFinal = getLessonScores(st.lesson).final;
@@ -3787,7 +3888,7 @@
     wrap.innerHTML =
       '<div class="fq-result">' +
         '<div class="fq-score">' + st.score + '<span>/' + total + '</span></div>' +
-        '<p class="fq-msg">' + (st.score === total ? 'Xuất sắc! Đúng tất cả 🎉' : pass ? 'Rất tốt! Bạn đã nắm được bài này.' : 'Cần ôn thêm một chút — làm lại để nhận chứng nhận nhé!') + '</p>' +
+        '<p class="fq-msg">' + (st.score === total ? 'Xuất sắc! Đúng tất cả 🎉' : pass ? 'Rất tốt! Em đã nắm được bài này.' : 'Cần ôn thêm một chút — làm lại để nhận chứng nhận nhé!') + '</p>' +
         '<p class="fq-record">' + kyLuc + '</p>' +
         trangThai +
         '<p class="fq-stars">Mỗi câu đúng lần đầu được +1 ⭐</p>' +
@@ -15996,6 +16097,7 @@
   /* ---------------- Leaderboard (real ranking across registered students) ---------------- */
 
   function showLeaderboard() {
+    if (!fqChoRoi()) return;
     $('#home').hidden = true;
     $('#levelDetail').hidden = true;
     $('#lessonHub').hidden = true;
@@ -16047,7 +16149,7 @@
       return;
     }
     if (lbTab === 'stars') {
-      $('#lbTrail').textContent = 'Người chăm chỉ nhất: +1 sao mỗi câu trả lời đúng, +5 sao cho mỗi 5 phút học, +5 sao mỗi ngày mở web. Sao được cộng khi bạn đã đăng nhập.';
+      $('#lbTrail').textContent = 'Người chăm chỉ nhất: +1 sao mỗi câu trả lời đúng, +5 sao cho mỗi 5 phút học, +5 sao mỗi ngày mở web. Sao được cộng khi em đã đăng nhập.';
       loadStarLeaderboard();
       return;
     }
@@ -16111,7 +16213,7 @@
       : '<span class="lb-level">' + row.exams + ' đề</span><span class="lb-streak lb-time">⏱ ' + lbFmtTime(row.usedSec) + '</span>';
     return '<div class="lb-row' + (row.isMe ? ' is-me' : '') + '">' +
       '<span class="lb-rank">' + medalFor(row.rank) + '</span>' +
-      '<span class="lb-name">' + lbEsc(row.name) + (row.isMe ? ' <em>(bạn)</em>' : '') + '</span>' +
+      '<span class="lb-name">' + lbEsc(row.name) + (row.isMe ? ' <em>(em)</em>' : '') + '</span>' +
       info +
       '<span class="lb-score">' + row.rankPoints + ' điểm</span>' +
     '</div>';
@@ -16129,9 +16231,9 @@
     }
     var html = '<div class="lb-list">' + data.rows.map(function (r) { return examLbRowHtml(r, data.mode); }).join('') + '</div>';
     if (data.me && !data.rows.some(function (r) { return r.isMe; })) {
-      html += '<p class="lb-me-label">Vị trí của bạn</p><div class="lb-list">' + examLbRowHtml(data.me, data.mode) + '</div>';
+      html += '<p class="lb-me-label">Vị trí của em</p><div class="lb-list">' + examLbRowHtml(data.me, data.mode) + '</div>';
     } else if (!data.me) {
-      html += '<p class="lb-me-label">' + (loggedIn ? 'Bạn chưa có lượt thi nào được xếp hạng.' : 'Đăng nhập trước khi thi để có tên trên bảng xếp hạng.') + '</p>';
+      html += '<p class="lb-me-label">' + (loggedIn ? 'Em chưa có lượt thi nào được xếp hạng.' : 'Đăng nhập trước khi thi để có tên trên bảng xếp hạng.') + '</p>';
     }
     content.innerHTML = html;
   }
@@ -16157,7 +16259,7 @@
         var pct = row.totalQuestions ? Math.round(row.totalCorrect / row.totalQuestions * 100) : 0;
         return '<div class="lb-row' + (isMe ? ' is-me' : '') + '">' +
           '<span class="lb-rank">' + medalFor(row.rank) + '</span>' +
-          '<span class="lb-name">' + lbEsc(row.name) + (isMe ? ' <em>(bạn)</em>' : '') + '</span>' +
+          '<span class="lb-name">' + lbEsc(row.name) + (isMe ? ' <em>(em)</em>' : '') + '</span>' +
           '<span class="lb-level">' + (row.level || '').toUpperCase() + '</span>' +
           '<span class="lb-streak">🔥 ' + row.streak + '</span>' +
           '<span class="lb-score">' + row.totalCorrect + '/' + row.totalQuestions + ' (' + pct + '%)</span>' +
@@ -16177,7 +16279,7 @@
     var gain = row.gain != null;
     return '<div class="lb-row' + (row.isMe ? ' is-me' : '') + '">' +
       '<span class="lb-rank">' + medalFor(row.rank) + '</span>' +
-      '<span class="lb-name">' + lbEsc(row.name) + (row.isMe ? ' <em>(bạn)</em>' : '') + '</span>' +
+      '<span class="lb-name">' + lbEsc(row.name) + (row.isMe ? ' <em>(em)</em>' : '') + '</span>' +
       (row.rank === 1 ? '<span class="lb-level lb-crown">' + (gain ? '📈 Tiến bộ nhất' : '👑 Chăm chỉ nhất') + '</span>' : '<span class="lb-level">' + (row.level || '').toUpperCase() + '</span>') +
       '<span class="lb-today">' + (gain ? starGainText(row) : (row.today > 0 ? 'hôm nay +' + row.today : '')) + '</span>' +
       '<span class="lb-score lb-stars">⭐ ' + (gain ? '+' : '') + Number(row.total).toLocaleString('vi-VN') + '</span>' +
@@ -16249,8 +16351,8 @@
   }
   function starNoMeText(data, loggedIn) {
     if (!loggedIn) return '';
-    if (starPeriod === 'improve') return 'Bạn chưa có tên trên bảng tiến bộ — tích đủ ' + ((data && data.minStars) || 30) + ' sao tuần này và vượt cùng kỳ tuần trước nhé!';
-    return 'Bạn chưa có ngôi sao nào' + (starPeriod === 'week' ? ' tuần này' : '') + ' — học 5 phút là có ngay!';
+    if (starPeriod === 'improve') return 'Em chưa có tên trên bảng tiến bộ — tích đủ ' + ((data && data.minStars) || 30) + ' sao tuần này và vượt cùng kỳ tuần trước nhé!';
+    return 'Em chưa có ngôi sao nào' + (starPeriod === 'week' ? ' tuần này' : '') + ' — học 5 phút là có ngay!';
   }
 
   function loadStarLeaderboard() {
@@ -16273,7 +16375,7 @@
         }
         var html = starPeriodHtml(data) + '<div class="lb-list">' + data.rows.map(starLbRowHtml).join('') + '</div>';
         if (data.me && !data.rows.some(function (r) { return r.isMe; })) {
-          html += '<p class="lb-me-label">Vị trí của bạn</p><div class="lb-list">' + starLbRowHtml(data.me) + '</div>';
+          html += '<p class="lb-me-label">Vị trí của em</p><div class="lb-list">' + starLbRowHtml(data.me) + '</div>';
         } else if (!data.me) {
           html += '<p class="lb-me-label">' + (auth && auth.token ? starNoMeText(data, true) : 'Đăng nhập để bắt đầu tích sao và có tên trên bảng.') + '</p>';
         }
@@ -16401,7 +16503,7 @@
         (rank === 1 ? HB_ICONS.crown : '') +
         '<div class="hb-avatar"><span>' + lbEsc(hbInitial(row.name)) + '</span></div>' +
         '<div class="hb-name" title="' + lbEsc(row.name) + '">' + lbEsc(row.name) + '</div>' +
-        (row.isMe ? '<span class="hb-me">Bạn</span>' : '') +
+        (row.isMe ? '<span class="hb-me">Em</span>' : '') +
         '<div class="hb-points"><b>' + (row.gain != null ? '+' : '') + row.points + '</b><span>điểm</span></div>' +
         '<div class="hb-meta">' + hbMetaHtml(row) + '</div>' +
       '</div>' +
@@ -16420,20 +16522,20 @@
         : 'Điểm = số câu đúng khi học bài + khi thi thử (lượt đầu) trong ngày. Bảng làm mới lúc 0:00.') + '</p>';
     var msg, btn;
     if (data.me && data.me.rank <= 5) {
-      msg = HB_ICONS.star + '<span>Tuyệt vời! Bạn đang đứng <b>hạng ' + data.me.rank + '</b> trên ' +
+      msg = HB_ICONS.star + '<span>Tuyệt vời! Em đang đứng <b>hạng ' + data.me.rank + '</b> trên ' +
         (improve ? 'bảng tiến bộ tuần này' : 'bảng vàng ' + khi) + '.</span>';
       btn = '<button type="button" class="hb-cta" data-hb-study>Giữ vững phong độ</button>';
     } else if (data.me) {
-      msg = '<span>Bạn đang <b>hạng ' + data.me.rank + '</b> với ' + (improve ? '+' : '') + data.me.points + ' điểm' +
+      msg = '<span>Em đang <b>hạng ' + data.me.rank + '</b> với ' + (improve ? '+' : '') + data.me.points + ' điểm' +
         (data.toTop5 ? ' · còn <b>' + data.toTop5 + ' câu đúng</b> nữa để vào Top 5' : '') + '.</span>';
       btn = '<button type="button" class="hb-cta" data-hb-study>Học tiếp</button>';
     } else if (loggedIn) {
       msg = improve
-        ? '<span>Bạn chưa có tên trên bảng tiến bộ. Đạt ít nhất ' + (data.minPoints || 20) + ' điểm tuần này và vượt cùng kỳ tuần trước nhé!</span>'
-        : '<span>' + (per === 'day' ? 'Hôm nay' : 'Tuần này') + ' bạn chưa có điểm. Làm bài tập hoặc thi thử để ghi danh lên bảng vàng.</span>';
+        ? '<span>Em chưa có tên trên bảng tiến bộ. Đạt ít nhất ' + (data.minPoints || 20) + ' điểm tuần này và vượt cùng kỳ tuần trước nhé!</span>'
+        : '<span>' + (per === 'day' ? 'Hôm nay' : 'Tuần này') + ' em chưa có điểm. Làm bài tập hoặc thi thử để ghi danh lên bảng vàng.</span>';
       btn = '<button type="button" class="hb-cta" data-hb-study>Học ngay</button>';
     } else {
-      msg = '<span>Đăng nhập để tên bạn được ghi lên bảng vàng mỗi ngày.</span>';
+      msg = '<span>Đăng nhập để tên em được ghi lên bảng vàng mỗi ngày.</span>';
       btn = '<button type="button" class="hb-cta" data-hb-login>Đăng nhập</button>';
     }
     return '<div class="hb-foot"><div class="hb-foot-msg">' + msg + '</div>' + btn + '</div>' + rule;
@@ -16496,7 +16598,7 @@
           if (per === 'day') {
             var dateTxt = dmy(data.date);
             sub.textContent = (dateTxt ? 'Ngày ' + dateTxt + ' · ' : '') +
-              (top.length ? data.count + ' học sinh' + lop + ' đã ghi điểm hôm nay' : 'Chưa ai' + lop + ' ghi điểm hôm nay, vị trí số 1 đang chờ bạn');
+              (top.length ? data.count + ' học sinh' + lop + ' đã ghi điểm hôm nay' : 'Chưa ai' + lop + ' ghi điểm hôm nay, vị trí số 1 đang chờ em');
           } else if (per === 'week') {
             sub.textContent = 'Tuần từ thứ Hai ' + dmy(data.week) + ' · ' +
               (top.length ? data.count + ' học sinh' + lop + ' đã ghi điểm tuần này' : 'Chưa ai' + lop + ' ghi điểm tuần này, vị trí số 1 đang chờ bạn');
@@ -17800,6 +17902,35 @@
 
     if (authBannerRegisterBtn) authBannerRegisterBtn.addEventListener('click', function () { openModal('register'); });
     if (authBannerLoginBtn) authBannerLoginBtn.addEventListener('click', function () { openModal('login'); });
+
+    // Trang khac gui toi dang nhap kem ?ve=<duong dan> (vd /?ve=%2Fkhoa-hoc#dang-nhap): dang nhap / dang ky
+    // xong thi dua em ve lai dung trang do. Chi nhan duong dan cung trang web (bat dau "/", khong "//").
+    var veTrang = (function () {
+      var v = '';
+      try { v = new URLSearchParams(location.search).get('ve') || ''; } catch (e) { return ''; }
+      if (!v) return '';
+      try {
+        var conLai = new URLSearchParams(location.search);
+        conLai.delete('ve');
+        var qs = conLai.toString();
+        history.replaceState(history.state, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+      } catch (e) { /* ignore */ }
+      if (v.charAt(0) !== '/' || v.charAt(1) === '/' || /[\\\s]/.test(v)) return '';
+      try {
+        var u = new URL(v, location.origin);
+        if (u.origin !== location.origin) return '';
+        var dich = u.pathname + u.search + u.hash;
+        return dich === '/' ? '' : dich;
+      } catch (e) { return ''; }
+    })();
+    function veLaiTrangTruoc() {
+      if (!veTrang) return;
+      var dich = veTrang;
+      veTrang = '';
+      // de dong bo tien do vua gop xong roi moi roi trang
+      setTimeout(function () { rsFlush(true); location.href = dich; }, 1500);
+    }
+
     // Nut 'Dang nhap' trong khung Tin nhan / Tro ly AI o cac trang khac dan ve /#dang-nhap
     function openLoginFromHash() {
       // Link trong email dat lai mat khau: mo thang khung "Quen mat khau"
@@ -17854,10 +17985,10 @@
         $('#authModalSub').textContent = 'Không cần nhớ email: nhập mã lớp, bấm tên em, rồi nhập mật khẩu.';
       } else if (tab === 'register') {
         $('#authModalTitle').textContent = 'Tạo tài khoản học sinh';
-        $('#authModalSub').textContent = 'Đăng ký để lưu tiến độ học và chuỗi ngày học của bạn.';
+        $('#authModalSub').textContent = 'Đăng ký để lưu tiến độ học và chuỗi ngày học của em.';
       } else {
         $('#authModalTitle').textContent = 'Chào mừng trở lại';
-        $('#authModalSub').textContent = 'Đăng nhập để tiếp tục hành trình học tiếng Trung của bạn.';
+        $('#authModalSub').textContent = 'Đăng nhập để tiếp tục hành trình học tiếng Trung của em.';
       }
     }
 
@@ -17917,6 +18048,7 @@
           setSession(res.data.token, res.data.user, res.data.progress);
           closeModal();
           showToast('Đăng nhập thành công! Chào mừng trở lại, ' + res.data.user.name + '.');
+          veLaiTrangTruoc();
         })
         .catch(function () { setFormError(form, 'Không kết nối được máy chủ, thử lại sau.'); });
     });
@@ -17946,6 +18078,7 @@
           setSession(res.data.token, res.data.user, res.data.progress);
           closeModal();
           showToast('Tạo tài khoản thành công! Chào mừng ' + res.data.user.name + '.');
+          veLaiTrangTruoc();
         })
         .catch(function () { setFormError(form, 'Không kết nối được máy chủ, thử lại sau.'); });
     });
@@ -18015,6 +18148,7 @@
           setSession(res.d.token, res.d.user, res.d.progress);
           closeModal();
           showToast('Đăng nhập thành công! Chào mừng trở lại, ' + res.d.user.name + '.');
+          veLaiTrangTruoc();
         })
         .catch(function () { lopLoi('#lopMkErr', 'Không kết nối được máy chủ, thử lại sau.'); });
     });
@@ -18053,6 +18187,7 @@
           form.reset();
           closeModal();
           showToast('Đã đặt mật khẩu mới! Chào mừng trở lại, ' + x.d.user.name + '. Em nhớ ghi lại mật khẩu nhé.');
+          veLaiTrangTruoc();
         })
         .catch(function () { setFormError(form, 'Không kết nối được máy chủ, thử lại sau.'); });
     });
@@ -18653,6 +18788,7 @@
     });
     $('#srsBack').addEventListener('click', function () { showDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
     $('#fqBack').addEventListener('click', function () {
+      if (!fqChoRoi()) return;
       pathState = null;
       updatePathBar();
       if (currentHubLevelId && currentHubLesson) showLessonHub(currentHubLevelId, currentHubLesson);
@@ -18743,8 +18879,15 @@
         renderTranslateContent();
       });
     });
+    // Logo / "Trang chủ": tu ve trang chu, khong de trinh duyet them muc "#home" vao lich su
+    // (nut Back cua dien thoai do initHistoryNav lo)
     $all('a[href="#home"]').forEach(function (link) {
-      link.addEventListener('click', showDashboard);
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        var dangO = !$('#home').hidden;
+        showDashboard();
+        if (!$('#home').hidden) window.scrollTo({ top: 0, behavior: dangO ? 'smooth' : 'auto' });
+      });
     });
     $('#navLeaderboard').addEventListener('click', function (e) {
       e.preventDefault();
@@ -18767,8 +18910,153 @@
       var sig = [d.loggedIn, d.ready, d.total].join('|');
       if (sig !== statSig) { statSig = sig; renderStatTiles(); }
     });
+    initHistoryNav();
     openLessonFromQuery();
+    moVaoLopTuHash();
+    window.addEventListener('hashchange', moVaoLopTuHash);
   }
+
+  // /#vao-lop (trang Khóa học / Thử thách cả lớp khi em chưa vào lớp): ve trang chu, cuon toi o
+  // "Mã lớp" (#assignCode) va dat con tro vao do. The lop chi hien sau khi tai /api/class/me nen doi them.
+  function moVaoLopTuHash() {
+    if (location.hash !== '#vao-lop') return;
+    try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { /* ignore */ }
+    if (!currentUserId()) { openAuthModal('login'); return; }
+    if ($('#home').hidden) showDashboard();
+    var lan = 0;
+    (function cho() {
+      var inp = document.getElementById('assignCode');
+      var the = document.getElementById('assignCard');
+      if (inp && inp.offsetParent !== null) {
+        try { inp.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { inp.scrollIntoView(); }
+        setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); } }, 400);
+        return;
+      }
+      // da co lop (khong co o nhap ma): cuon toi the lop cua em
+      if (assignState && the && !the.hidden && lan >= 3) {
+        try { the.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) { the.scrollIntoView(); }
+        return;
+      }
+      if (++lan < 50) setTimeout(cho, 200);
+    })();
+  }
+
+  /* ---------------- Nut Back cua dien thoai (lich su trinh duyet) ----------------
+     Man hinh nao cung chi la an/hien <section> trong index.html. Khi em roi trang chu vao 1 man
+     (cap do, bai, luyen tap, kiem tra, xep hang) them DUNG 1 muc lich su "man" ({hyv:'man'},
+     dia chi #cap-hsk1 / #bai / #luyen / #kiem-tra / #on-tap / #ket-qua / #xep-hang) len tren muc
+     trang chu. Bam Back -> trinh duyet lui ve muc trang chu -> popstate -> bam nut "Quay lại" cua
+     man dang hien (dung handler co san, ke ca hoi truoc khi bo bai kiem tra). Van con o man con thi
+     dat lai muc "man" de lan Back sau van dung; ve toi trang chu thi thoi -> Back tiep la roi web.
+     Ve trang chu bang nut trong trang thi tu lui bo muc "man" (khong de lai muc thua).
+     Lop phu "Hôm nay em ôn gì" (on-hom-nay.js) dung HyvNav.moLop/dongLop: muc rieng {hyv:'lop'},
+     Back = dong lop phu. */
+  var NAV_BACK = {
+    levelDetail: 'levelDetailBack', lessonHub: 'lessonHubBack', srsPractice: 'srsBack', finalPractice: 'fqBack',
+    warmupPractice: 'wpBack', workbookPractice: 'wbBack', vocabPractice: 'vocabBack', flashcardPractice: 'fcBack',
+    grammarPractice: 'grBack', dialoguePractice: 'dpBack', listenPractice: 'lpBack', speakPractice: 'spBack',
+    writingPractice: 'wrBack', synonymPractice: 'pbBack', retellPractice: 'rtBack', gamePractice: 'gpBack',
+    translatePractice: 'tpBack', reviewPractice: 'rvBack', quickReviewPractice: 'qrBack', resultsPractice: 'rpBack'
+  };
+  var NAV_HASH_RE = /^#(cap-[\w-]+|bai|luyen|kiem-tra|on-tap|ket-qua|xep-hang)$/;
+  var navBoQuaPop = 0;     // so lan popstate do chinh trang goi history.back() (bo qua)
+  var navBoQuaHen = null;
+  var navChoSync = false;  // co thay doi man trong luc dang cho lui -> dong bo sau
+  var navHenTimer = null;
+  var navLop = null;       // ham dong lop phu dang mo (co muc lich su rieng)
+
+  function navManHinh() {
+    var hien = $all('#main > .dash-section').filter(function (s) { return !s.hidden; });
+    if (!hien.length) return 'home';
+    var khac = hien.filter(function (s) { return s.id !== 'home'; });
+    return (khac[0] || hien[0]).id;
+  }
+  function navHash(id) {
+    if (id === 'levelDetail') return '#cap-' + String(currentLevelId || 'hoc').replace(/[^\w-]/g, '');
+    if (id === 'lessonHub') return '#bai';
+    if (id === 'finalPractice') return '#kiem-tra';
+    if (id === 'srsPractice' || id === 'reviewPractice' || id === 'quickReviewPractice') return '#on-tap';
+    if (id === 'resultsPractice') return '#ket-qua';
+    if (id === 'leaderboard') return '#xep-hang';
+    return '#luyen';
+  }
+  function navUrl(hash) { return location.pathname + location.search + (hash || ''); }
+  function navLaMan(st) { return !!(st && st.hyv === 'man'); }
+  function navLui() {
+    navBoQuaPop++;
+    clearTimeout(navBoQuaHen);
+    // trinh duyet khong ban popstate (hiem) -> dung ket mai
+    navBoQuaHen = setTimeout(function () { navBoQuaPop = 0; if (navChoSync) { navChoSync = false; navHen(); } }, 1500);
+    history.back();
+  }
+  function navHen() {
+    if (navHenTimer) return;
+    navHenTimer = setTimeout(function () { navHenTimer = null; navSync(); }, 0);
+  }
+  function navSync() {
+    if (navBoQuaPop > 0) { navChoSync = true; return; }
+    if (navLop) return; // lop phu dang mo: muc cua no dang nam tren cung
+    var man = navManHinh(), st = history.state;
+    try {
+      if (man !== 'home') {
+        var h = navHash(man);
+        if (navLaMan(st)) { if (location.hash !== h) history.replaceState(st, '', navUrl(h)); }
+        else history.pushState({ hyv: 'man' }, '', navUrl(h));
+      } else if (navLaMan(st)) {
+        navLui();
+      }
+    } catch (e) { /* bo qua */ }
+  }
+
+  function initHistoryNav() {
+    if (!window.history || !history.pushState) return;
+    // Tai lai trang khi dang o 1 man (dia chi con #bai…): trang mo lai o trang chu -> bo dau cu
+    try {
+      if (navLaMan(history.state) || NAV_HASH_RE.test(location.hash)) {
+        history.replaceState(null, '', location.pathname + location.search + (NAV_HASH_RE.test(location.hash) ? '' : location.hash));
+      }
+    } catch (e) { /* bo qua */ }
+    new MutationObserver(navHen).observe($('#main'), { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+    window.addEventListener('popstate', function (e) {
+      if (navBoQuaPop > 0) {
+        navBoQuaPop--;
+        if (!navBoQuaPop) { clearTimeout(navBoQuaHen); if (navChoSync) { navChoSync = false; navHen(); } }
+        return;
+      }
+      if (navLop) {
+        var dong = navLop;
+        navLop = null;
+        try { dong(); } catch (x) { /* bo qua */ }
+        navHen();
+        return;
+      }
+      // toi muc "man" (bam Tien, hoac vua dong lop phu): chi can dong bo lai
+      if (navLaMan(e.state)) { navHen(); return; }
+      var man = navManHinh();
+      if (man === 'home') return;
+      var nut = NAV_BACK[man] && document.getElementById(NAV_BACK[man]);
+      try { if (nut) nut.click(); else showDashboard(); } catch (x) { /* bo qua */ }
+      navHen();
+    });
+    navHen();
+  }
+
+  // Cho lop phu toan man hinh (on-hom-nay.js): Back cua dien thoai dong lop phu thay vi roi trang
+  window.HyvNav = {
+    moLop: function (dong) {
+      if (!window.history || !history.pushState || typeof dong !== 'function') return;
+      if (navLop) { navLop = dong; return; }
+      navLop = dong;
+      try { history.pushState({ hyv: 'lop' }, '', location.href); } catch (e) { navLop = null; }
+    },
+    // dong bang nut trong trang: bo muc lich su cua lop phu
+    dongLop: function () {
+      if (!navLop) return;
+      navLop = null;
+      if (history.state && history.state.hyv === 'lop') navLui();
+      else navHen();
+    }
+  };
 
   // Link thay/co gui qua Zalo (trang quan tri "Can nhac hoc"): /?hoc=bai-3 -> mo thang lo trinh bai do.
   // Them &buoc=final (khoa buoc: warmup, vocab, dialog, grammar, game, speak, writing, retell, final)

@@ -185,13 +185,18 @@ module.exports = function ganThiLop(app, d) {
     const [rows] = await d.db().query('SELECT du_lieu FROM thi_lop WHERE ma = ? LIMIT 1', [ma]);
     return rows[0] ? moGoi(rows[0].du_lieu) : null;
   }
+  const maKhongCo = new Map();
   async function layPhong(ma) {
     ma = String(ma || '');
     if (!/^\d{6}$/.test(ma)) return null;
     let p = phong.get(ma);
     if (!p) {
+      // ma khong ton tai: nho 1 phut (ra soat 2026-12-01: do ma lien tuc khong con moi lan deu hoi DB)
+      const t = maKhongCo.get(ma);
+      if (t && Date.now() - t < 60000) return null;
       p = await docTuKho(ma);
       if (p) phong.set(ma, p);
+      else { if (maKhongCo.size > 5000) maKhongCo.clear(); maKhongCo.set(ma, Date.now()); }
     }
     if (p) p.cham = Date.now();
     return p;
@@ -444,7 +449,7 @@ module.exports = function ganThiLop(app, d) {
         ngheXong: phan[0] !== 'listen', nghe: null, hienKq: b.hienKq === 'ngay' ? 'ngay' : 'sau', congBo: false,
         classId: ds ? String(b.classId) : null, tenLop, ds, hs: new Map(),
       };
-      phong.set(ma, p);
+      phong.set(ma, p); maKhongCo.delete(ma);
       await ghi(p);
       return res.json({ ma });
     }
@@ -464,7 +469,7 @@ module.exports = function ganThiLop(app, d) {
       ngheXong: phan[0] !== 'listen', nghe: null, hienKq: b.hienKq === 'ngay' ? 'ngay' : 'sau', congBo: false,
       classId: ds ? String(b.classId) : null, tenLop, ds, hs: new Map(),
     };
-    phong.set(ma, p);
+    phong.set(ma, p); maKhongCo.delete(ma);
     await ghi(p);
     res.json({ ma });
   }));

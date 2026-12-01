@@ -359,7 +359,8 @@ module.exports = function ganTts(app, d) {
   const kiemM = (m) => (m === 'tu' || m === 'cau' || m === 'doan' ? m : '');
   const kiemCap = (c) => (typeof c === 'string' && /^(hsk[1-9]|yct[1-6]?)$/.test(c) ? c : '');
   const nhe = (req) => d.quaNhieu('ttsc', d.clientIp(req), 3000, 3600 * 1000); // lay tu bo nho dem: tinh nhe
-  const nang = (req) => () => d.quaNhieu('tts', d.clientIp(req), 300, 3600 * 1000); // phai tao moi: 300 / gio / IP
+  // phai tao moi (ton tien): 300 / gio / IP + tran CA WEB 6000 lan / ngay (ra soat 2026-12-01: chong bi goi lien tuc lam ton phi)
+  const nang = (req) => () => d.quaNhieu('tts', d.clientIp(req), 300, 3600 * 1000) || d.quaNhieu('tts-ca-web', '*', 6000, 24 * 3600 * 1000);
 
   /* ---------------- API cong khai ---------------- */
   // Cau hinh cho trinh duyet (doc-zh.js): co dung giong may chu khong. Cache 10 phut.

@@ -324,9 +324,11 @@
     var HEARTBEAT_MS = 60000;
     setInterval(function () {
       if (document.hidden) return;
+      var hbAuth = readJSON(STORAGE_KEYS.auth, null), hbH = { 'Content-Type': 'application/json' };
+      if (hbAuth && hbAuth.token) hbH.Authorization = 'Bearer ' + hbAuth.token; // may chu lay em la ai tu phien dang nhap
       fetch('/api/track/heartbeat', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: hbH,
         body: JSON.stringify({ visitorId: visitorId, userId: currentUserId(), seconds: HEARTBEAT_MS / 1000 })
       }).catch(function () {});
     }, HEARTBEAT_MS);

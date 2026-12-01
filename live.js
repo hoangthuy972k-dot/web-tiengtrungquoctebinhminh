@@ -32,6 +32,7 @@ const MAX_HS_CHUONG = 100; // Rung Chuong Vang: ca khoi lop len san
 const MAX_THE = 100;  // so the in san (public/js/the-ma.js)
 const HET_HAN_MS = 4 * 60 * 60 * 1000;   // phong bo khong qua 4 tieng thi xoa
 const TAO_MOI_GIO = 12;                   // moi IP tao toi da 12 phong / gio
+const PHONG_RONG_MS = 20 * 60 * 1000;     // phong tao xong ma 20 phut khong ai vao thi xoa
 
 const phong = new Map();     // ma -> phong
 const taoTheoIp = new Map(); // ip -> [thoi diem tao]
@@ -94,14 +95,18 @@ function maMoi() {
 }
 function donPhong() {
   const now = Date.now();
-  for (const [ma, p] of phong) { if (now - p.cham > HET_HAN_MS) xoaPhong(ma, p); else xetHs(p, now); }
+  for (const [ma, p] of phong) {
+    // phong chua ai vao qua 20 phut cung xoa (ra soat 2026-12-01: tranh bi tao phong rong chiem het cho cua giao vien)
+    const rong = p.hs && p.hs.size === 0 && now - p.cham > PHONG_RONG_MS;
+    if (now - p.cham > HET_HAN_MS || rong) xoaPhong(ma, p); else xetHs(p, now);
+  }
   for (const k of [...taoTheoHs.keys()]) lanGanDay(k, now);
   for (const [ip, ds] of taoTheoIp) {
     const con = ds.filter((t) => now - t < 3600000);
     if (con.length) taoTheoIp.set(ip, con); else taoTheoIp.delete(ip);
   }
 }
-setInterval(donPhong, 10 * 60 * 1000).unref();
+setInterval(donPhong, 5 * 60 * 1000).unref();
 
 function sachTen(s) {
   return String(s || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20);

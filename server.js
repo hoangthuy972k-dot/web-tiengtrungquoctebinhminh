@@ -83,7 +83,15 @@ app.use((req, res, next) => {
   next();
 });
 app.use(compression());
-app.use(express.json({ limit: '10mb' }));
+// Gioi han kich thuoc JSON gui len (ra soat 2026-12-01: truoc day 10 MB cho MOI duong dan, ke ca khong can dang nhap).
+// Lon chi cho: cham phat am (ghi am base64), dong bo diem / bai dang lam, trang quan tri. Con lai 1 MB.
+const jsonLon = express.json({ limit: '10mb' }), jsonVua = express.json({ limit: '5mb' }), jsonNho = express.json({ limit: '1mb' });
+app.use((req, res, next) => {
+  const p = req.path;
+  if (p === '/api/speech-assess' || p.startsWith('/api/admin/')) return jsonLon(req, res, next);
+  if (p === '/api/scores/sync' || p === '/api/resume/sync') return jsonVua(req, res, next);
+  return jsonNho(req, res, next);
+});
 // Phien choi truc tiep tren dien thoai (Che do lop hoc -> /choi)
 // (auth: hoc sinh da dang nhap moi duoc tu mo phong on bai voi ban — requireAuth khai bao phia duoi nen goi qua ham boc)
 require('./live')(app, { auth: (req, res, next) => requireAuth(req, res, next) });
@@ -229,7 +237,8 @@ app.get(['/phat-am', '/phat-am.html'], (req, res) => res.redirect(301, '/'));
 
 app.use((req, res, next) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') return next();
-  let p = decodeURIComponent(req.path);
+  let p;
+  try { p = decodeURIComponent(req.path); } catch (e) { return res.status(400).send('Bad request'); }
   if (CLEAN_PAGES[p]) {
     const f = path.join(PUBLIC_DIR, CLEAN_PAGES[p]);
     if (fs.existsSync(f)) return sendVersionedHtml(res, f);
@@ -283,7 +292,7 @@ app.get('/api/health', asyncRoute(async (req, res) => {
   } catch (err) {
     storage = storage + '-error:' + err.code;
   }
-  res.json({ status: 'ok', time: new Date().toISOString(), storage, users, sessions });
+  res.json({ status: 'ok', time: new Date().toISOString(), storage, coTaiKhoan: users > 0, coPhien: sessions > 0 });
 }));
 
 // ══════════════════════════════════════════════════════════════════
@@ -301,15 +310,22 @@ function ensureDataDir() {
   if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
 }
 function readJsonFile(file) {
+  let txt;
+  try { txt = fs.readFileSync(file, 'utf8'); } catch (e) { return null; } // chua co file
   try {
-    return JSON.parse(fs.readFileSync(file, 'utf8'));
+    return JSON.parse(txt);
   } catch (e) {
+    // File hong (vd may tat giua luc ghi): sao luu lai truoc khi lan ghi sau thay bang du lieu moi
+    try { fs.copyFileSync(file, file + '.hong-' + Date.now()); console.error('File JSON hong, da sao luu:', path.basename(file)); } catch (x) { /* bo qua */ }
     return null;
   }
 }
 function writeJsonFile(file, data) {
   ensureDataDir();
-  fs.writeFileSync(file, JSON.stringify(data, null, 2), 'utf8');
+  // Ghi ra file tam roi doi ten: may tat giua chung khong de lai file cut nua chung
+  const tam = file + '.tmp-' + process.pid;
+  fs.writeFileSync(tam, JSON.stringify(data), 'utf8');
+  fs.renameSync(tam, file);
 }
 
 // ── Tai khoan hoc sinh + diem so: MySQL khi co cau hinh (production tren
@@ -511,6 +527,13 @@ async function createSession(userId) {
 }
 // Phien dang nhap het han sau 180 ngay (truoc day khong bao gio het han)
 const SESSION_MAX_MS = 180 * 24 * 3600 * 1000;
+// Don phien het han moi ngay (truoc day chi xoa khi co ai dung lai dung token cu -> bang sessions phinh mai)
+setInterval(() => {
+  if (!USE_DB || !dbPool) return;
+  dbPool.query('DELETE FROM sessions WHERE created_at < ?', [new Date(Date.now() - SESSION_MAX_MS)]).catch((e) => console.error('Don phien cu loi:', e.message));
+}, 24 * 3600 * 1000).unref();
+// Luoi an toan: 1 loi bat dong bo bi quen .catch khong duoc lam sap ca web (Node mac dinh thoat tien trinh)
+process.on('unhandledRejection', (e) => { console.error('Loi chua bat (unhandledRejection):', e && e.stack ? e.stack : e); });
 async function findUserIdBySession(token) {
   if (!USE_DB) {
     const sessions = readJsonFile(SESSIONS_FILE) || {};
@@ -987,7 +1010,10 @@ async function guiEmail(to, tenNhan, tieuDe, html, text) {
 function diaChiWeb(req) {
   const env = String(process.env.SITE_URL || '').trim().replace(/\/+$/, '');
   if (env) return env;
-  return (req.headers['x-forwarded-proto'] || req.protocol || 'https') + '://' + req.get('host');
+  // Ra soat 2026-12-01: khong dung Host header (ke xau gia duoc -> link trong email tro sang trang khac)
+  const host = String(req.get('host') || '');
+  if (/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host)) return 'http://' + host; // chay thu tren may
+  return 'https://hihanchinese.online';
 }
 function escHtml(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 // Tao ma moi cho em (thay ma cu neu co), tra ve ma that de gui di
@@ -1160,9 +1186,22 @@ app.post('/api/scores/sync', requireAuth, asyncRoute(async (req, res) => {
   const incomingDays = Array.isArray(req.body?.studyDays)
     ? req.body.studyDays.filter((d) => typeof d === 'string' && d.length === 10).slice(0, 3660)
     : [];
-  const incomingLessonScores = req.body?.lessonScores && typeof req.body.lessonScores === 'object' && !Array.isArray(req.body.lessonScores)
-    ? req.body.lessonScores
-    : {};
+  // Ra soat 2026-12-01: truoc day nhan BAT KY khoa / kich thuoc nao (gia "da lam bai", phinh DB, moi lan dong bo
+  // ghi lai het). Nay: duong dan bai phai la bai THAT trong muc luc, toi da 400 khoa, moi khoa <= 8 KB.
+  const incomingLessonScores = {};
+  const lsIn = req.body?.lessonScores;
+  if (lsIn && typeof lsIn === 'object' && !Array.isArray(lsIn)) {
+    Object.keys(lsIn).slice(0, 400).forEach((k) => {
+      if (typeof k !== 'string' || k.length > 120) return;
+      if (LESSON_URL_RE.test(k) && !MUC_LUC_BAI.theoUrl[k]) return; // bai khong co that
+      const v = lsIn[k];
+      if (!v || typeof v !== 'object') return;
+      let n = 0;
+      try { n = JSON.stringify(v).length; } catch (e) { return; }
+      if (n > 8000) return;
+      incomingLessonScores[k] = v;
+    });
+  }
   // reviewWrongWords: { "hsk3:1,2,3": ["词典", "腿", ...], ... } — moi nhom
   // bai la 1 khoa. Khac voi studyDays (chi cong don), tu sai co the duoc
   // XOA khoi mang khi hoc sinh tra loi dung lai, nen GHI DE theo tung khoa
@@ -1226,7 +1265,8 @@ app.post('/api/scores/sync', requireAuth, asyncRoute(async (req, res) => {
   };
   await saveScoreOf(req.user.id, banMoi);
   // Bai nao da lam Kiem tra cuoi -> ghi thoi diem (de biet bai giao dung han hay nop muon)
-  try { await recordPartsDone(req.user.id, mergedLessonScores); } catch (err) { console.error('recordLessonDone', err.message); }
+  // chi ghi cac bai VUA gui len (truoc day ghi lai toan bo lich su moi lan dong bo)
+  try { await recordPartsDone(req.user.id, incomingLessonScores); } catch (err) { console.error('recordLessonDone', err.message); }
   });
   res.json({ ok: true, progress: await userProgress(req.user.id) });
 }));
@@ -2497,7 +2537,7 @@ app.get('/api/exam/leaderboard', asyncRoute(async (req, res) => {
 // 30 cau/ngay (theo IP) de nguoi la khong dot het han muc; hoc sinh da dang nhap mac
 // dinh khong gioi han. Doi bang AI_DAILY_LIMIT_GUEST / AI_DAILY_LIMIT_USER trong hPanel.
 const AI_DAILY_LIMIT_GUEST = (Number.isFinite(parseInt(process.env.AI_DAILY_LIMIT_GUEST, 10)) ? Math.max(0, parseInt(process.env.AI_DAILY_LIMIT_GUEST, 10)) : 30);
-const AI_DAILY_LIMIT_USER = (Number.isFinite(parseInt(process.env.AI_DAILY_LIMIT_USER, 10)) ? Math.max(0, parseInt(process.env.AI_DAILY_LIMIT_USER, 10)) : 0);
+const AI_DAILY_LIMIT_USER = (Number.isFinite(parseInt(process.env.AI_DAILY_LIMIT_USER, 10)) ? Math.max(0, parseInt(process.env.AI_DAILY_LIMIT_USER, 10)) : 60); // 2026-12-01: mac dinh 60 cau / ngay (truoc la khong gioi han; dat 0 trong hPanel = khong gioi han)
 // Chong spam: toi da bao nhieu cau trong 1 phut cho moi nguoi (0 = tat), de mot nguoi
 // hoac may tu dong khong dot het han muc mien phi chung cua ca website.
 const AI_PER_MINUTE = (Number.isFinite(parseInt(process.env.AI_PER_MINUTE, 10)) ? Math.max(0, parseInt(process.env.AI_PER_MINUTE, 10)) : 10);
@@ -3289,9 +3329,10 @@ async function chatStateFor(userId) {
     };
   }
   const [msgs] = await dbPool.query(
-    'SELECT id, from_id, to_id, body, created_ms, read_ms FROM chat_messages WHERE from_id = ? OR to_id = ? ORDER BY id',
+    'SELECT id, from_id, to_id, body, created_ms, read_ms FROM chat_messages WHERE from_id = ? OR to_id = ? ORDER BY id DESC LIMIT 3000',
     [userId, userId]
   );
+  msgs.reverse();
   const [cts] = await dbPool.query('SELECT user_id, peer_id, status FROM chat_contacts WHERE user_id = ? OR peer_id = ?', [userId, userId]);
   return {
     messages: msgs.map((m) => ({ id: Number(m.id), fromId: m.from_id, toId: m.to_id, body: m.body, createdMs: Number(m.created_ms), readMs: m.read_ms == null ? null : Number(m.read_ms) })),
@@ -3346,19 +3387,40 @@ function publicPeer(u) {
   return { id: u.id, name: u.name, level: u.level, online: isOnline(u.id) };
 }
 
+let usersByIdNho = null; // { luc, v } — cache 60 giay: badge chat poll 30 giay / em, truoc day moi lan doc ca bang users
 async function usersById() {
+  if (usersByIdNho && Date.now() - usersByIdNho.luc < 60000) return usersByIdNho.v;
   const users = await loadUsers();
   const map = {};
-  users.forEach((u) => { map[u.id] = u; });
-  return { users, map };
+  users.forEach((u) => { map[u.id] = { id: u.id, name: u.name, level: u.level }; });
+  const v = { users: users.map((u) => map[u.id]), map };
+  usersByIdNho = { luc: Date.now(), v };
+  return v;
+}
+// An toan cho hoc sinh (ra soat 2026-12-01): ai cung tu dang ky duoc tai khoan, nen CHI cho tim ten, xem ai dang
+// truc tuyen va nhan tin voi BAN CUNG LOP (members.classId). Chua vao lop = khong nhan tin moi duoc.
+let cungLopNho = null; // { luc, lopCua: { uid: classId } } — cache 60 giay
+async function lopCuaEm() {
+  if (cungLopNho && Date.now() - cungLopNho.luc < 60000) return cungLopNho.lopCua;
+  const st = await loadClassState();
+  const lopCua = {};
+  Object.keys(st.members || {}).forEach((uid) => { const m = st.members[uid]; if (m && m.classId) lopCua[uid] = m.classId; });
+  cungLopNho = { luc: Date.now(), lopCua };
+  return lopCua;
+}
+async function cungLop(a, b) {
+  const l = await lopCuaEm();
+  return !!(l[a] && l[a] === l[b]);
 }
 
 app.get('/api/chat/online', requireAuth, asyncRoute(async (req, res) => {
   presence.set(req.user.id, Date.now());
-  const [{ map }, state] = await Promise.all([usersById(), chatStateFor(req.user.id)]);
+  const [{ map }, state, lop] = await Promise.all([usersById(), chatStateFor(req.user.id), lopCuaEm()]);
   const online = [];
+  const lopToi = lop[req.user.id];
   presence.forEach((seen, uid) => {
     if (uid === req.user.id || !map[uid] || Date.now() - seen >= ONLINE_WINDOW_MS) return;
+    if (!lopToi || lop[uid] !== lopToi) return; // chi ban cung lop
     if (isBlockedBy(state, req.user.id, uid) || isBlockedBy(state, uid, req.user.id)) return;
     online.push({ user: publicPeer(map[uid]), seen });
   });
@@ -3369,9 +3431,11 @@ app.get('/api/chat/online', requireAuth, asyncRoute(async (req, res) => {
 app.get('/api/chat/users', requireAuth, asyncRoute(async (req, res) => {
   const q = foldVi(req.query.q);
   if (q.length < 2) return res.json({ users: [] });
-  const [{ users }, state] = await Promise.all([usersById(), chatStateFor(req.user.id)]);
+  const [{ users }, state, lop] = await Promise.all([usersById(), chatStateFor(req.user.id), lopCuaEm()]);
+  const lopToi = lop[req.user.id];
+  if (!lopToi) return res.json({ users: [], canLop: true });
   const found = users
-    .filter((u) => u.id !== req.user.id && !isBlockedBy(state, u.id, req.user.id))
+    .filter((u) => u.id !== req.user.id && lop[u.id] === lopToi && !isBlockedBy(state, u.id, req.user.id))
     .filter((u) => foldVi(u.name).includes(q))
     .slice(0, 20)
     .map(publicPeer);
@@ -3448,6 +3512,7 @@ app.post('/api/chat/send', requireAuth, asyncRoute(async (req, res) => {
   if (!map[peerId] || peerId === me) return res.status(404).json({ error: 'Không tìm thấy người dùng.' });
   if (isBlockedBy(state, me, peerId)) return res.status(403).json({ error: 'Bạn đã chặn người này. Bỏ chặn để nhắn tin.' });
   if (isBlockedBy(state, peerId, me)) return res.status(403).json({ error: 'Không thể gửi tin nhắn cho người này.' });
+  if (!(await cungLop(me, peerId))) return res.status(403).json({ error: 'Em chỉ nhắn tin được với bạn cùng lớp.' });
   const rel = relation(state, me, peerId);
   // Chua ket noi: chi duoc gui 1 tin loi moi, doi nguoi kia chap nhan moi nhan tiep
   if (rel === 'pending') {
@@ -3505,18 +3570,46 @@ const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 const VISITS_FILE = path.join(DATA_DIR, 'visits.json');
 const STUDYTIME_FILE = path.join(DATA_DIR, 'studytime.json');
 
+// Ra soat 2026-12-01: truoc day MOI lan goi /api/track/* doc + ghi lai ca file (chan may chu), khong gioi han,
+// va tin userId gui len (ai cung cong phut hoc cho em khac duoc). Nay: giu trong bo nho, ghi file 1 phut / lan,
+// gioi han theo IP, userId lay tu phien dang nhap, bo du lieu cu (khach > 180 ngay, tung ngay > 120 ngay).
+let visitsMem = null, studyMem = null, visitsBan = false, studyBan = false;
 function loadVisits() {
-  return readJsonFile(VISITS_FILE) || { visitors: {}, dailyPageviews: {} };
+  if (!visitsMem) visitsMem = readJsonFile(VISITS_FILE) || { visitors: {}, dailyPageviews: {} };
+  return visitsMem;
 }
-function saveVisits(v) {
-  writeJsonFile(VISITS_FILE, v);
-}
+function saveVisits(v) { visitsMem = v; visitsBan = true; }
 function loadStudyTime() {
-  return readJsonFile(STUDYTIME_FILE) || {};
+  if (!studyMem) studyMem = readJsonFile(STUDYTIME_FILE) || {};
+  return studyMem;
 }
-function saveStudyTime(s) {
-  writeJsonFile(STUDYTIME_FILE, s);
+function saveStudyTime(s) { studyMem = s; studyBan = true; }
+function donThongKeCu() {
+  const nay = Date.now();
+  const mocKhach = new Date(nay - 180 * 864e5).toISOString(), mocNgay = new Date(nay - 120 * 864e5).toISOString().slice(0, 10);
+  if (visitsMem) {
+    Object.keys(visitsMem.visitors).forEach((k) => { if (String(visitsMem.visitors[k].lastSeen || '') < mocKhach) delete visitsMem.visitors[k]; });
+    visitsBan = true;
+  }
+  if (studyMem) {
+    Object.keys(studyMem).forEach((k) => {
+      const e = studyMem[k];
+      if (!e.userId && String(e.lastActive || '') < mocKhach) { delete studyMem[k]; return; }
+      Object.keys(e.daily || {}).forEach((d) => { if (d < mocNgay) delete e.daily[d]; });
+    });
+    studyBan = true;
+  }
 }
+function ghiThongKe() {
+  try {
+    if (visitsBan && visitsMem) { visitsBan = false; writeJsonFile(VISITS_FILE, visitsMem); }
+    if (studyBan && studyMem) { studyBan = false; writeJsonFile(STUDYTIME_FILE, studyMem); }
+  } catch (e) { console.error('Khong ghi duoc thong ke truy cap:', e.message); }
+}
+setInterval(ghiThongKe, 60 * 1000).unref();
+setInterval(donThongKeCu, 12 * 3600 * 1000).unref();
+process.on('SIGTERM', () => { ghiThongKe(); process.exit(0); });
+process.on('SIGINT', () => { ghiThongKe(); process.exit(0); });
 function todayKey() {
   return new Date().toISOString().slice(0, 10);
 }
@@ -3524,6 +3617,7 @@ function todayKey() {
 app.post('/api/track/visit', (req, res) => {
   const visitorId = typeof req.body?.visitorId === 'string' ? req.body.visitorId.slice(0, 64) : '';
   if (!visitorId) return res.status(400).json({ error: 'Thiếu visitorId.' });
+  if (quaNhieu('tv', clientIp(req), 120, 60 * 1000)) return res.status(429).json({ error: 'Quá nhiều yêu cầu.' });
   const visits = loadVisits();
   const now = new Date().toISOString();
   const day = todayKey();
@@ -3538,11 +3632,13 @@ app.post('/api/track/visit', (req, res) => {
   res.json({ ok: true });
 });
 
-app.post('/api/track/heartbeat', (req, res) => {
+app.post('/api/track/heartbeat', asyncRoute(async (req, res) => {
   const visitorId = typeof req.body?.visitorId === 'string' ? req.body.visitorId.slice(0, 64) : '';
-  const userId = typeof req.body?.userId === 'string' ? req.body.userId.slice(0, 64) : null;
   const seconds = Math.min(120, Math.max(0, Number(req.body?.seconds) || 0));
   if (!visitorId || !seconds) return res.status(400).json({ error: 'Thiếu visitorId hoặc seconds.' });
+  // ca lop dung chung 1 wifi -> 1 IP: 30 em x 1 nhip / phut van con du cho
+  if (quaNhieu('th', clientIp(req), 240, 60 * 1000)) return res.status(429).json({ error: 'Quá nhiều yêu cầu.' });
+  const userId = await optionalUserId(req); // KHONG tin userId gui len trong body
   const key = userId ? 'u:' + userId : 'v:' + visitorId;
   const studyTime = loadStudyTime();
   const now = new Date().toISOString();
@@ -3559,7 +3655,7 @@ app.post('/api/track/heartbeat', (req, res) => {
   entry.daily[day] = (entry.daily[day] || 0) + minutes;
   saveStudyTime(studyTime);
   res.json({ ok: true });
-});
+}));
 
 function requireAdmin(req, res, next) {
   if (!ADMIN_PASSWORD) return res.status(503).json({ error: 'Trang quản trị chưa được cấu hình (thiếu ADMIN_PASSWORD trên server).' });
@@ -3870,7 +3966,7 @@ async function recordPartsDone(userId, lessonScores) {
   const now = Date.now();
   const items = [];
   Object.keys(lessonScores || {}).forEach((url) => {
-    if (!LESSON_URL_RE.test(url)) return;
+    if (!LESSON_URL_RE.test(url) || !MUC_LUC_BAI.theoUrl[url]) return;
     const parts = partsOfLesson(lessonScores[url]);
     Object.keys(parts).forEach((part) => {
       items.push({
@@ -3894,12 +3990,14 @@ async function recordPartsDone(userId, lessonScores) {
     if (changed) writeClassFile(d);
     return;
   }
-  for (const it of items) {
+  // Ghi theo lo 200 dong / cau lenh (truoc day 1 cau lenh / phan bai)
+  for (let i = 0; i < items.length && i < 2000; i += 200) {
+    const lo = items.slice(i, i + 200);
     await dbPool.query(
-      'INSERT INTO part_done (user_id, lesson_url, part, first_ms, correct, total, last_ms) VALUES (?,?,?,?,?,?,?) ' +
+      'INSERT INTO part_done (user_id, lesson_url, part, first_ms, correct, total, last_ms) VALUES ' + lo.map(() => '(?,?,?,?,?,?,?)').join(',') + ' ' +
         'ON DUPLICATE KEY UPDATE last_ms = IF(correct <> VALUES(correct) OR total <> VALUES(total), VALUES(last_ms), last_ms), ' +
         'correct = VALUES(correct), total = VALUES(total)',
-      [userId, it.url, it.part, now, it.correct, it.total, now]
+      [].concat(...lo.map((it) => [userId, it.url, it.part, now, it.correct, it.total, now]))
     );
   }
 }
@@ -4883,6 +4981,7 @@ require('./tts-azure')(app, {
 // Liet ke giong doc tieng Trung dang dung duoc voi khoa hien tai, kem giong
 // nao dang chay. Dung de chon giong moi ma khong phai doan ten.
 app.get('/api/tts/voices', async (req, res) => {
+  if (quaNhieu('ttsv', clientIp(req), 20, 3600 * 1000)) return res.status(429).json({ error: 'Thử lại sau nhé.' });
   if (!GOOGLE_TTS_API_KEY) {
     return res.status(503).json({ error: 'TTS chưa được cấu hình (thiếu GOOGLE_TTS_API_KEY).' });
   }

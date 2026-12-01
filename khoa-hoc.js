@@ -419,6 +419,10 @@ module.exports = function (app, o) {
       [moc]
     );
     const [r] = await db.query("UPDATE kh_nop SET photos_gone = 1 WHERE status = 'cham' AND graded_ms > 0 AND graded_ms < ? AND photos_gone = 0", [moc]);
+    // Ra soat 2026-12-01: anh mo coi (bai da bi xoa / khong con ban nop) qua 7 ngay, va anh nhap (chua nop) qua 60 ngay.
+    // Anh da nop cho co cham ('cho') thi KHONG bao gio tu xoa.
+    await db.query('DELETE a FROM kh_anh a LEFT JOIN kh_nop n ON a.item_id = n.item_id AND a.user_id = n.user_id WHERE n.item_id IS NULL AND a.created_ms < ?', [Date.now() - 7 * NGAY_MS]);
+    await db.query("DELETE a FROM kh_anh a JOIN kh_nop n ON a.item_id = n.item_id AND a.user_id = n.user_id WHERE n.status = 'nhap' AND a.created_ms < ?", [moc]);
     return r.affectedRows || 0;
   }
   const chayDon = () => donAnhCu().catch((e) => console.error('khoa-hoc: don anh cu loi —', e.message));
@@ -554,12 +558,17 @@ module.exports = function (app, o) {
     if (!f) return;
     const uid = req.user.id;
     const khoaDem = uid + '|' + o.vnDayKey();
+    if (o.USE_DB && !demGui.has(khoaDem)) { // dem tu DB (bo dem trong bo nho mat khi khoi dong lai)
+      const dau = Date.parse(o.vnDayKey() + 'T00:00:00Z') - o.VN_OFFSET_MS;
+      const [c] = await o.db().query('SELECT COUNT(*) AS n FROM kh_anh WHERE user_id = ? AND created_ms >= ?', [uid, dau]);
+      demGui.set(khoaDem, Number(c[0].n) || 0);
+    }
     if ((demGui.get(khoaDem) || 0) >= MAX_ANH_NGAY) return res.status(429).json({ error: 'Hôm nay em gửi nhiều ảnh quá rồi, mai gửi tiếp nhé.' });
     const n = await layNop(f.it.id, uid);
     if (n && n.tt === 'cham') return res.status(409).json({ error: 'Cô đã chấm bài này rồi nên không gửi thêm ảnh được.' });
     if (n && n.anh.length >= MAX_ANH) return res.status(409).json({ error: 'Mỗi bài nộp tối đa ' + MAX_ANH + ' ảnh. Em xóa bớt ảnh cũ rồi gửi lại nhé.' });
     const id = await themAnh(f.it.id, uid, mime, buf);
-    if (demGui.size > 5000) demGui.clear();
+    if (demGui.size > 5000) { const hn = '|' + o.vnDayKey(); for (const k of [...demGui.keys()]) if (!k.endsWith(hn)) demGui.delete(k); }
     demGui.set(khoaDem, (demGui.get(khoaDem) || 0) + 1);
     const now = Date.now();
     // Nop / nop lai: ve 'cho' (cho co cham); giu nhan xet cu khi co yeu cau lam lai de em con doc.

@@ -650,14 +650,14 @@
     var unreadCount = data.conversations.filter(function (c) { return c.status !== 'request' && c.unread > 0; }).length;
     var html = chatHead('Tin nhắn') + '<div class="hw-body">' +
       '<label class="hw-search">' + I.search +
-        '<input id="hwChatSearch" type="search" placeholder="Tìm người dùng" aria-label="Tìm người dùng theo tên" value="' + esc(chat.q) + '" autocomplete="off" /></label>';
+        '<input id="hwChatSearch" type="search" placeholder="Tìm bạn cùng lớp" aria-label="Tìm bạn cùng lớp theo tên" value="' + esc(chat.q) + '" autocomplete="off" /></label>';
 
     if (errorMsg) html += '<p class="hw-note" style="margin-top:12px">' + esc(errorMsg) + '</p>';
 
     if (chat.q.trim().length >= 2) {
       html += '<p class="hw-section-label">Kết quả tìm kiếm</p>';
       if (!chat.search) html += '<p class="hw-note">Đang tìm…</p>';
-      else if (!chat.search.length) html += '<p class="hw-note">Không tìm thấy ai tên như vậy.</p>';
+      else if (!chat.search.length) html += '<p class="hw-note">' + (chat.chuaLop ? 'Em vào lớp của thầy cô trước, rồi tìm và nhắn tin với bạn cùng lớp nhé.' : 'Không có bạn cùng lớp nào tên như vậy.') + '</p>';
       else html += '<ul class="hw-list">' + chat.search.map(function (u) {
         return '<li><button type="button" class="hw-row" data-hw-open="' + esc(u.id) + '" data-hw-name="' + esc(u.name) + '">' + avatarHtml(u) +
           '<span class="hw-row-main"><span class="hw-row-name">' + esc(u.name) + '</span><span class="hw-row-last">' +
@@ -728,6 +728,7 @@
       getJSON('/api/chat/users?q=' + encodeURIComponent(q)).then(function (r) {
         if (chat.q.trim() !== q) return;
         chat.search = r.users || [];
+        chat.chuaLop = !!r.canLop;
         renderChat();
       }).catch(function () { chat.search = []; renderChat(); });
     }, 300);

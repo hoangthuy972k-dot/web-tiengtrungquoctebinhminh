@@ -32,7 +32,8 @@ function maMoi() {
 }
 function donPhong() {
   const now = Date.now();
-  for (const [ma, p] of phong) if (now - p.cham > HET_HAN_MS) phong.delete(ma);
+  // phong chua ai vao qua 20 phut cung xoa (ra soat 2026-12-01)
+  for (const [ma, p] of phong) if (now - p.cham > HET_HAN_MS || (p.hs && p.hs.size === 0 && now - p.cham > 20 * 60 * 1000)) phong.delete(ma);
   for (const [ip, ds] of taoTheoIp) {
     const con = ds.filter((t) => now - t < 3600000);
     if (con.length) taoTheoIp.set(ip, con); else taoTheoIp.delete(ip);

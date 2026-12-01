@@ -74,7 +74,7 @@
       </a>
       <a href="#hom-nay" class="app-nav-item" id="navHomNay">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg>
-        Hôm nay ôn gì
+        Hôm nay em ôn gì
       </a>
 
       <div class="app-nav-section">
@@ -109,21 +109,25 @@
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8 21h8M9 17h6v4"/></svg>
           Thử thách cả lớp
         </a>
-      </div>
-
-      <div class="app-nav-section">
-        <span class="app-nav-label">Luyện thi</span>
+        <a href="/tu-hom-nay" class="app-nav-item" id="navTuHomNay">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg>
+          3 từ hôm nay
+        </a>
         <a href="/game" class="app-nav-item" id="navGame">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><rect x="2" y="7" width="20" height="12" rx="4"/><path d="M7 11v4M5 13h4M15.5 12.5h.01M18 15h.01"/></svg>
-          Trò chơi tự học
-        </a>
-        <a href="/game?tro=onbaicu" class="app-nav-item" id="navOnBai">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M9 3h6l1 2h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h3z"/><path d="M8 11h8M8 15h5"/></svg>
-          Ôn bài cũ
+          Sân chơi chữ Hán
         </a>
         <a href="/nong-trai" class="app-nav-item" id="navFarm">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M3 21V10l9-6 9 6v11"/><path d="M9 21v-6h6v6"/><path d="M3 21h18"/></svg>
           Nông trại của em
+        </a>
+      </div>
+
+      <div class="app-nav-section">
+        <span class="app-nav-label">Luyện thi</span>
+        <a href="/game?tro=onbaicu" class="app-nav-item" id="navOnBai">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M9 3h6l1 2h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h3z"/><path d="M8 11h8M8 15h5"/></svg>
+          Ôn bài cũ
         </a>
         <a href="/exam/" class="app-nav-item" id="navExam" data-nav="exam">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M9 3h6l1 2h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h3z"/><path d="M9 12l2 2 4-4"/></svg>
@@ -176,7 +180,7 @@
     <section class="dash-section" id="home">
       <div class="home-head">
         <p class="home-date" id="homeDate"></p>
-        <h1 id="homeGreeting">Chào bạn 👋</h1>
+        <h1 id="homeGreeting">Chào em 👋</h1>
       </div>
 
       <!-- Khu "hôm nay" (home-today.css): Tiếp tục học (#homeResume, app.js chuyển vào đây khi đã có bài) + Hôm nay em ôn gì + Lớp của em -->
@@ -226,7 +230,7 @@
 
       <div class="dash-auth-banner" id="authBanner" hidden>
         <div class="dash-auth-banner-text">
-          <strong id="authBannerTitle">Lưu tiến độ học của bạn</strong>
+          <strong id="authBannerTitle">Lưu tiến độ học của em</strong>
           <p id="authBannerSub">Tạo tài khoản miễn phí để giữ chuỗi ngày học, điểm số và học tiếp trên mọi thiết bị.</p>
         </div>
         <div class="dash-auth-banner-actions">
@@ -238,7 +242,7 @@
       <div class="home-section-head levels-head" id="levelsHead">
         <div>
           <h2>Chọn cấp độ</h2>
-          <p>Chọn giáo trình bạn đang học. Thanh tiến độ cho biết bạn đã học bao nhiêu bài.</p>
+          <p>Chọn giáo trình em đang học. Thanh tiến độ cho biết em đã học bao nhiêu bài.</p>
         </div>
         <button type="button" class="levels-quiz-btn" id="levelQuizBtn">Mình nên học cấp nào?</button>
       </div>
@@ -269,7 +273,7 @@
       </div>
 
       <details class="home-fold" id="statsFold">
-        <summary><span class="home-fold-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="home-fold-t"><b>Thống kê và huy hiệu</b><small>Số từ, số bài, điểm và huy hiệu bạn đã có</small></span><svg class="home-fold-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <summary><span class="home-fold-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="home-fold-t"><b>Thống kê và huy hiệu</b><small>Số từ, số bài, điểm và huy hiệu em đã có</small></span><svg class="home-fold-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div class="home-fold-body">
           <div class="dash-stat-tiles" id="statTiles"></div>
           <div class="badge-row" id="badgeRow"></div>
@@ -351,7 +355,7 @@
         <div class="vp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></div>
         <div>
           <h1>Ôn tập ngắt quãng</h1>
-          <p>Ôn đúng lúc bạn sắp quên: đúng thì lần sau cách xa hơn (1 → 2 → 4 → 7 → 15 → 30 ngày), sai thì ôn lại ngày mai.</p>
+          <p>Ôn đúng lúc em sắp quên: đúng thì lần sau cách xa hơn (1 → 2 → 4 → 7 → 15 → 30 ngày), sai thì ôn lại ngày mai.</p>
         </div>
       </div>
       <div id="srsContent"></div>
@@ -430,7 +434,7 @@
       <div class="vp-header">
         <div class="vp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5zM2 13l10 5 10-5"/></svg></div>
         <div>
-          <h1 id="fcTitle">Flashcard</h1>
+          <h1 id="fcTitle">Thẻ nhớ</h1>
           <p id="fcSubtitle">Thẻ 1/8</p>
         </div>
       </div>
@@ -666,9 +670,9 @@
     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M17 5h3a2 2 0 0 1-2 4h-1M7 5H4a2 2 0 0 0 2 4h1"/></svg>
     <span>Xếp hạng</span>
   </a>
-  <button type="button" class="bn-item" id="bnMenu" aria-controls="appSidebar">
-    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-    <span>Tài khoản</span>
+  <button type="button" class="bn-item" id="bnMenu" aria-controls="appSidebar" aria-label="Mở menu">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+    <span>Menu</span>
   </button>
 </nav>
 
@@ -679,7 +683,7 @@
     <div class="modal-body">
       <p class="sao-eyebrow">星星 · xīngxing</p>
       <h2 id="saoModalTitle">Sao để làm gì?</h2>
-      <p class="modal-sub">Sao là điểm chăm chỉ: chỉ có khi bạn thật sự học. Cần đăng nhập để tích sao.</p>
+      <p class="modal-sub">Sao là điểm chăm chỉ: chỉ có khi em thật sự học. Cần đăng nhập để tích sao.</p>
       <h3 class="sao-h">Nhận sao khi</h3>
       <ul class="sao-ds">
         <li><b>+1</b><span>mỗi câu trả lời đúng lần đầu trong bài học, bài tập<small>tối đa 300 sao/ngày · làm lại câu cũ không được thêm</small></span></li>
@@ -689,7 +693,7 @@
       </ul>
       <h3 class="sao-h">Sao dùng để</h3>
       <ul class="sao-ds sao-dung">
-        <li><span class="sao-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M9 17h6"/></svg></span><span><b>Lên Bảng vàng</b> — bảng "Sao chăm chỉ" theo tuần, tháng và toàn thời gian.</span></li>
+        <li><span class="sao-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M9 17h6"/></svg></span><span><b>Lên bảng Sao chăm chỉ</b> — xếp hạng theo sao tuần này, tiến bộ nhất tuần và từ trước tới nay.</span></li>
         <li><span class="sao-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10 12 4l10 6M5 9v10h14V9M10 19v-5h4v5"/></svg></span><span><b>Đổi xu ở Nông trại</b> — 1 sao = 1 xu để mua con vật, đồ trang trí. Đổi xu không làm giảm thứ hạng.</span></li>
         <li><span class="sao-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></span><span><b>Thăng học vị</b> — <span class="sao-zh">童生</span> Đồng sinh → <span class="sao-zh">秀才</span> Tú tài (100 sao) → … → <span class="sao-zh">状元</span> Trạng nguyên (3.000 sao).</span></li>
         <li><span class="sao-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v4H3zM5 7v13h14V7M9 11h6"/></svg></span><span><b>Bán được nhiều hơn</b> — hôm nay học càng nhiều sao, nông trại bán được càng nhiều hàng.</span></li>
@@ -720,7 +724,7 @@
     </div>
     <div class="modal-body">
       <h2 id="authModalTitle">Chào mừng trở lại</h2>
-      <p class="modal-sub" id="authModalSub">Đăng nhập để tiếp tục hành trình học tiếng Trung của bạn.</p>
+      <p class="modal-sub" id="authModalSub">Đăng nhập để tiếp tục hành trình học tiếng Trung của em.</p>
 
       <div class="auth-tabs">
         <button class="auth-tab is-active" data-auth="login" type="button">Đăng nhập</button>
@@ -840,8 +844,8 @@
           <input type="email" id="registerEmail" required autocomplete="email" />
         </div>
         <div class="form-field">
-          <label for="registerPassword">Mật khẩu</label>
-          <input type="password" id="registerPassword" required autocomplete="new-password" minlength="4" />
+          <label for="registerPassword">Mật khẩu (ít nhất 6 ký tự)</label>
+          <input type="password" id="registerPassword" required autocomplete="new-password" minlength="6" />
         </div>
         <div class="form-field">
           <label for="registerLevel">Cấp độ đang học</label>
@@ -864,7 +868,7 @@
         <p class="form-note auth-lop-goi">Đã có tài khoản trên máy khác mà quên email? <b>Đừng tạo mới</b> — <a href="#" data-auth-switch="lop">đăng nhập bằng mã lớp</a></p>
       </form>
 
-      <p class="modal-demo-note">Tài khoản thật — mật khẩu được mã hoá, tiến độ học đồng bộ trên mọi thiết bị bạn đăng nhập.</p>
+      <p class="modal-demo-note">Tài khoản thật — mật khẩu được mã hoá, tiến độ học đồng bộ trên mọi thiết bị em đăng nhập.</p>
     </div>
   </div>
 </div>

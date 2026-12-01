@@ -6,6 +6,11 @@
    ============================================================ */
 (function () {
   'use strict';
+  // Dang nhap o trang chu xong thi quay lai dung trang nay (/?ve=<duong dan>#dang-nhap — app.js doc ?ve)
+  function linkDangNhap() {
+    if (location.pathname === '/') return '/#dang-nhap';
+    return '/?ve=' + encodeURIComponent(location.pathname + location.search + location.hash) + '#dang-nhap';
+  }
   if (window.__hwLoaded) return;
   window.__hwLoaded = true;
 
@@ -85,7 +90,7 @@
   function openLogin() {
     var btn = document.getElementById('authBannerLogin') || document.getElementById('sidebarUserBtn');
     if (btn) { closePanels(); btn.click(); return; }
-    location.href = '/#dang-nhap';
+    location.href = linkDangNhap();
   }
 
   // ---------- Icon (tu ve, khong dung anh ngoai) ----------
@@ -363,7 +368,7 @@
     var s = document.createElement('a');
     s.className = 'hw-star';
     s.id = 'hwStar';
-    s.href = '/#dang-nhap';
+    s.href = linkDangNhap();
     s.title = 'Đăng nhập để tích ngôi sao chăm chỉ';
     s.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>' +
       '<span class="hw-star-num" id="hwStarNum">Tích sao</span>' +
@@ -905,7 +910,7 @@
   }
   function renderStar() {
     if (!auth()) {
-      starEl.href = '/#dang-nhap';
+      starEl.href = linkDangNhap();
       starEl.title = 'Đăng nhập để tích ngôi sao chăm chỉ';
       starNum.textContent = 'Tích sao';
       starBar.hidden = true;

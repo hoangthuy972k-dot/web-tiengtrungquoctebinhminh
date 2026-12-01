@@ -5,6 +5,11 @@
    Trang không phát âm thanh. */
 (function () {
   'use strict';
+  // Dang nhap o trang chu xong thi quay lai dung trang nay (/?ve=<duong dan>#dang-nhap — app.js doc ?ve)
+  function linkDangNhap() {
+    if (location.pathname === '/') return '/#dang-nhap';
+    return '/?ve=' + encodeURIComponent(location.pathname + location.search + location.hash) + '#dang-nhap';
+  }
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var NOI = $('#ttNoi'), GIO = $('#ttGio'), GIO_SO = $('#ttGioSo'), PHU = $('#ttPhu');
@@ -22,10 +27,15 @@
   function auth() {
     try { var a = JSON.parse(localStorage.getItem('hyv_auth') || 'null'); return a && a.token ? a : null; } catch (e) { return null; }
   }
+  // fetch hong (mat wifi/4G, may chu khong toi duoc): bao loi de hieu thay vi "Failed to fetch" / "Load failed"
+  function loiMang(e) {
+    if (e && e.name === 'AbortError') throw e;
+    var x = new Error('Mất kết nối mạng — em kiểm tra wifi/4G rồi thử lại nhé.'); x.mang = true; throw x;
+  }
   function goi(method, url, body) {
     var a = auth(), h = { 'Content-Type': 'application/json' };
     if (a) h.Authorization = 'Bearer ' + a.token;
-    return fetch(url, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined }).then(function (r) {
+    return fetch(url, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined }).catch(loiMang).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) {
         if (!r.ok) { var e = new Error(d.error || 'Có lỗi, em thử lại sau nhé.'); e.status = r.status; throw e; }
         return d;
@@ -59,7 +69,7 @@
     NOI.innerHTML = '<section class="tt-the tt-giua">' +
       '<p class="tt-to">👋 Em đăng nhập để cùng cả lớp làm thử thách nhé!</p>' +
       '<p>Mỗi tuần cả lớp cùng học bài để đạt một chỉ tiêu chung. Lớp đạt mốc thì mọi bạn đã góp sức đều nhận thưởng ở nông trại.</p>' +
-      '<a class="tt-nut is-chinh" href="/#dang-nhap">Đăng nhập</a></section>' + htmlLuat(null);
+      '<a class="tt-nut is-chinh" href="' + linkDangNhap() + '">Đăng nhập</a></section>' + htmlLuat(null);
   }
   function veLoi(msg) {
     NOI.innerHTML = '<section class="tt-the tt-giua"><p class="tt-to">😕 ' + msg + '</p>' +
@@ -74,7 +84,7 @@
       '<p>Thử thách này dành cho <b>cả lớp</b>: các bạn cùng lớp học bài để đạt chung một chỉ tiêu mỗi tuần. ' +
       'Em hãy vào lớp trước nhé — ở <b>trang chủ</b>, tìm ô <b>“Em học lớp của thầy cô?”</b> rồi nhập <b>mã lớp</b> thầy cô đưa.</p>' +
       '<p class="tt-nho">Chưa có mã lớp? Em hỏi thầy cô nhé. Trong lúc chờ, em vẫn học bài bình thường — điểm học của em tuần này sẽ được tính khi em vào lớp.</p>' +
-      '<a class="tt-nut is-chinh" href="/">Về trang chủ nhập mã lớp</a></section>' + htmlLuat(d.luat);
+      '<a class="tt-nut is-chinh" href="/#vao-lop">Nhập mã lớp ngay</a></section>' + htmlLuat(d.luat);
   }
 
   function htmlThanh(d) {

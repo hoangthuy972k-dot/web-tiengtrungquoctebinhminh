@@ -10,11 +10,16 @@
    Trang không phát âm thanh. */
 (function () {
   'use strict';
+  // Dang nhap o trang chu xong thi quay lai dung trang nay (/?ve=<duong dan>#dang-nhap — app.js doc ?ve)
+  function linkDangNhap() {
+    if (location.pathname === '/') return '/#dang-nhap';
+    return '/?ve=' + encodeURIComponent(location.pathname + location.search + location.hash) + '#dang-nhap';
+  }
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $all = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var NOI = $('#khNoi'), PHU = $('#khPhu');
-  var S = { d: null, gui: {}, loi: {}, phieu: {}, anhUrl: {} };
+  var S = { d: null, gui: {}, loi: {}, phieu: {}, anhUrl: {}, cho: {} }; // cho: btId -> anh gui loi, giu lai de "Gửi lại"
   var THU = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
   var IC = { 'bai-web': '💻', 'sbt-web': '📓', 'sbt-giay': '📒', 'chep-chu': '✍️', anh: '📷' };
 
@@ -24,12 +29,17 @@
   function auth() {
     try { var a = JSON.parse(localStorage.getItem('hyv_auth') || 'null'); return a && a.token ? a : null; } catch (e) { return null; }
   }
+  // fetch hong (mat wifi/4G, may chu khong toi duoc): bao loi de hieu thay vi "Failed to fetch" / "Load failed"
+  function loiMang(e) {
+    if (e && e.name === 'AbortError') throw e;
+    var x = new Error('Mất kết nối mạng — em kiểm tra wifi/4G rồi thử lại nhé.'); x.mang = true; throw x;
+  }
   function goi(method, url, body, raw) {
     var a = auth(), h = {};
     if (a) h.Authorization = 'Bearer ' + a.token;
     if (raw) h['Content-Type'] = 'image/jpeg';
     else if (body) h['Content-Type'] = 'application/json';
-    return fetch(url, { method: method, headers: h, body: raw || (body ? JSON.stringify(body) : undefined) }).then(function (r) {
+    return fetch(url, { method: method, headers: h, body: raw || (body ? JSON.stringify(body) : undefined) }).catch(loiMang).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) {
         if (!r.ok) { var e = new Error(d.error || 'Có lỗi, em thử lại sau nhé.'); e.status = r.status; throw e; }
         return d;
@@ -46,22 +56,27 @@
   function ghiLS(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* bo qua */ } }
 
   /* ───────── tải ───────── */
-  function tai() {
+  // btId: tai lai sau khi gui / xoa anh, nop phieu o bai do. Trang da hien roi ma tai lai loi
+  // (vd mat mang) thi GIU NGUYEN trang, chi bao loi o dung bai tap do — khong thay ca trang bang man loi.
+  function tai(btId) {
     if (!auth()) { veKhach(); return; }
     goi('GET', '/api/khoa-hoc').then(function (d) { S.d = d; ve(); }).catch(function (e) {
-      if (e.status === 401) veKhach(); else veLoi(e.message);
+      if (e.status === 401) { veKhach(); return; }
+      if (S.d && typeof btId === 'string') { if (!S.loi[btId]) S.loi[btId] = e.message; ve(); return; }
+      if (S.d) return; // tu tai lai khi quay lai trang: loi thi thoi, giu trang cu
+      veLoi(e.message);
     });
   }
 
   function veKhach() {
     NOI.innerHTML = '<section class="kh-the kh-giua"><p class="kh-to">👋 Em đăng nhập để xem khóa học của lớp mình nhé!</p>' +
       '<p>Ở đây có nhật ký từng buổi học, lời dặn của cô và bài tập về nhà.</p>' +
-      '<a class="kh-nut is-chinh" href="/#dang-nhap">Đăng nhập</a></section>';
+      '<a class="kh-nut is-chinh" href="' + linkDangNhap() + '">Đăng nhập</a></section>';
   }
   function veLoi(msg) {
     NOI.innerHTML = '<section class="kh-the kh-giua"><p class="kh-to">😕 ' + esc(msg) + '</p>' +
       '<button type="button" class="kh-nut" id="khThuLai">Thử lại</button></section>';
-    $('#khThuLai').addEventListener('click', tai);
+    $('#khThuLai').addEventListener('click', function () { tai(); });
   }
 
   /* ───────── trạng thái ───────── */
@@ -94,7 +109,7 @@
         '<p>Khóa học là nhật ký của <b>lớp em</b>: cô ghi bài đã học và bài tập về nhà sau mỗi buổi. ' +
         'Em vào lớp trước nhé — ở <b>trang chủ</b>, tìm ô <b>“Em học lớp của thầy cô?”</b> rồi nhập <b>mã lớp</b> cô đưa.</p>' +
         '<p class="kh-nho">Chưa có mã lớp? Em hỏi cô nhé.</p>' +
-        '<a class="kh-nut is-chinh" href="/">Về trang chủ nhập mã lớp</a></section>';
+        '<a class="kh-nut is-chinh" href="/#vao-lop">Nhập mã lớp ngay</a></section>';
       return;
     }
     PHU.innerHTML = 'Lớp <b>' + esc(d.lop.ten) + '</b> · bài đã học, lời dặn của cô và bài tập về nhà.';
@@ -116,9 +131,11 @@
   function veBuoi(b) {
     var nay = b.ngay === S.d.homNay;
     var bai = b.bai.length ? '<p class="kh-muc">Bài đã học</p><ul class="kh-bai">' + b.bai.map(function (x) {
-      return '<li><a href="' + esc(x.link || '#') + '"><span class="kh-bai-so">Bài ' + esc(x.so) + '</span>' +
-        '<span class="kh-bai-ten">' + (x.zh ? '<span class="zh" lang="zh-CN">' + esc(x.zh) + '</span>' : '') + esc(x.cap + ' · ' + x.ten) + '</span>' +
-        '<span class="kh-mui" aria-hidden="true">→</span></a></li>';
+      var trong = '<span class="kh-bai-so">Bài ' + esc(x.so) + '</span>' +
+        '<span class="kh-bai-ten">' + (x.zh ? '<span class="zh" lang="zh-CN">' + esc(x.zh) + '</span>' : '') + esc(x.cap + ' · ' + x.ten) + '</span>';
+      // bai chua co tren web (khong co link): chi hien chu, khong lam nut bam vao "#"
+      if (!x.link) return '<li><span class="kh-bai-khong">' + trong + '</span></li>';
+      return '<li><a href="' + esc(x.link) + '">' + trong + '<span class="kh-mui" aria-hidden="true">→</span></a></li>';
     }).join('') + '</ul>' : '';
     var ghi = b.ghiChu ? '<p class="kh-muc">Cô dặn</p><p class="kh-loi-dan">' + esc(b.ghiChu) + '</p>' : '';
     var bt = b.bt.length ? '<p class="kh-muc">Bài tập về nhà</p><ul class="kh-bt">' + b.bt.map(veBt).join('') + '</ul>'
@@ -199,7 +216,12 @@
       }).join('') + '</div>';
     }
     if (S.gui[bt.id]) h += '<p class="kh-gui">' + esc(S.gui[bt.id]) + '</p>';
-    if (S.loi[bt.id]) h += '<p class="kh-loi">' + esc(S.loi[bt.id]) + '</p>';
+    if (S.loi[bt.id]) h += '<p class="kh-loi" role="alert">' + esc(S.loi[bt.id]) + '</p>';
+    var cho = S.cho[bt.id];
+    if (!dong && cho && cho.length && !S.gui[bt.id]) {
+      h += '<div class="kh-cho-gui"><p class="kh-loi">Còn ' + cho.length + ' ảnh chưa gửi được</p>' +
+        '<button type="button" class="kh-nut" data-gui-lai="' + esc(bt.id) + '">🔁 Gửi lại</button></div>';
+    }
     if (!dong) {
       var het = ds.length >= max;
       h += '<div class="kh-bt-hanh">' +
@@ -265,7 +287,7 @@
     ve();
     goi('POST', '/api/khoa-hoc/bt/' + btId + '/phieu', { tl: tl }).then(function () {
       ghiLS('hyv_kh_phieu_' + btId, null); delete S.phieu[btId];
-    }).catch(function (e) { S.loi[btId] = e.message; }).then(function () { delete S.gui[btId]; tai(); });
+    }).catch(function (e) { S.loi[btId] = e.message; }).then(function () { delete S.gui[btId]; tai(btId); });
   }
 
   /* ───────── ảnh: thu nhỏ + gửi ───────── */
@@ -302,21 +324,45 @@
     var ds = Array.prototype.slice.call(files || []).filter(function (f) { return /^image\//.test(f.type) || !f.type; }).slice(0, Math.max(0, con));
     if (!ds.length) return;
     S.loi[btId] = '';
-    var i = 0;
+    delete S.cho[btId];
+    // 1 anh loi khong lam bo cac anh sau: gui tiep; anh loi do mang / may chu ban thi giu lai de "Gửi lại"
+    var i = 0, conLai = [], loiCuoi = '';
     function tiep() {
-      if (i >= ds.length) { delete S.gui[btId]; tai(); return; }
+      if (i >= ds.length) {
+        delete S.gui[btId];
+        if (conLai.length) S.cho[btId] = conLai;
+        if (loiCuoi) S.loi[btId] = loiCuoi;
+        tai(btId);
+        return;
+      }
       S.gui[btId] = 'Đang gửi ảnh ' + (i + 1) + '/' + ds.length + '…';
       ve();
-      thuNho(ds[i]).then(function (b) { return b.arrayBuffer(); })
+      var f = ds[i];
+      thuNho(f).catch(function (e) { e.anhHong = true; throw e; })
+        .then(function (b) { return b.arrayBuffer(); })
         .then(function (buf) { return goi('POST', '/api/khoa-hoc/bt/' + btId + '/anh', null, buf); })
         .then(function () { i++; tiep(); })
-        .catch(function (e) { S.loi[btId] = e.message; delete S.gui[btId]; tai(); });
+        .catch(function (e) {
+          loiCuoi = (e && e.message) || 'Có lỗi, em thử lại sau nhé.';
+          if (!e.anhHong && (e.mang || !e.status || e.status >= 500)) conLai.push(f);
+          i++;
+          // mat mang: anh sau chac chan cung loi -> giu lai het, khong thu tung anh nua
+          if (e.mang) { conLai = conLai.concat(ds.slice(i)); i = ds.length; }
+          tiep();
+        });
     }
     tiep();
   }
+  function guiLai(btId) {
+    var ds = S.cho[btId];
+    if (!ds || !ds.length) return;
+    delete S.cho[btId];
+    guiAnh(btId, ds);
+  }
   function xoaAnh(btId, anhId) {
     if (!window.confirm('Xóa ảnh này?')) return;
-    goi('DELETE', '/api/khoa-hoc/bt/' + btId + '/anh/' + anhId).catch(function (e) { S.loi[btId] = e.message; }).then(tai);
+    S.loi[btId] = '';
+    goi('DELETE', '/api/khoa-hoc/bt/' + btId + '/anh/' + anhId).catch(function (e) { S.loi[btId] = e.message; }).then(function () { tai(btId); });
   }
   // Ảnh cần đăng nhập mới xem được → tải bằng fetch rồi gắn blob
   function layAnh(id) {
@@ -369,6 +415,7 @@
       });
     });
     $all('[data-nop]', NOI).forEach(function (b) { b.addEventListener('click', function () { nopPhieu(b.getAttribute('data-nop')); }); });
+    $all('[data-gui-lai]', NOI).forEach(function (b) { b.addEventListener('click', function () { guiLai(b.getAttribute('data-gui-lai')); }); });
   }
 
   tai();

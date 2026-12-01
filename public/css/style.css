@@ -1204,7 +1204,7 @@ button {
   border-radius: var(--radius-md);
   color: var(--fg-text-muted);
   font-family: inherit;
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
@@ -9118,7 +9118,7 @@ html.ho-tro-toi .dash-cta-card .btn-white.btn-white {
 .level-card.is-orange { --lv: #b4470b; }
 .level-card.is-teal { --lv: #0b746b; }
 .level-card.is-green { --lv: #23744f; }
-.bn-item { font-size: .76rem; }
+.bn-item { font-size: .8rem; }
 /* ===== Kiem tra cuoi bai: phan hoi sau moi cau, cau tu go, danh sach cau sai (2026-10) ===== */
 .fq-fb { margin-top: var(--space-4); padding: 12px 14px; border-radius: var(--radius-md); border: 1.5px solid var(--color-gray-200); background: var(--color-surface); line-height: 1.55; }
 .fq-fb p { margin: 0 0 6px; }

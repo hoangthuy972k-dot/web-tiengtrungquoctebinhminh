@@ -5,6 +5,11 @@
    Giọng đọc: DocZh (doc-zh.js, theo tốc độ đọc chung của web). Chấm phát âm: Web Speech API zh-CN, so chữ giống rpCompare (app.js). */
 (function () {
   'use strict';
+  // Dang nhap o trang chu xong thi quay lai dung trang nay (/?ve=<duong dan>#dang-nhap — app.js doc ?ve)
+  function linkDangNhap() {
+    if (location.pathname === '/') return '/#dang-nhap';
+    return '/?ve=' + encodeURIComponent(location.pathname + location.search + location.hash) + '#dang-nhap';
+  }
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -79,11 +84,16 @@
   }
 
   /* ───────────── máy chủ / máy thử ───────────── */
+  // fetch hong (mat wifi/4G, may chu khong toi duoc): bao loi de hieu thay vi "Failed to fetch" / "Load failed"
+  function loiMang(e) {
+    if (e && e.name === 'AbortError') throw e;
+    var x = new Error('Mất kết nối mạng — em kiểm tra wifi/4G rồi thử lại nhé.'); x.mang = true; throw x;
+  }
   function api(method, url, body) {
     var a = auth();
     var h = { 'Content-Type': 'application/json' };
     if (a) h.Authorization = 'Bearer ' + a.token;
-    return fetch(url, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined }).then(function (r) {
+    return fetch(url, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined }).catch(loiMang).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) {
         if (!r.ok) { var e = new Error(d.error || 'Máy chủ đang bận, em thử lại sau nhé.'); e.status = r.status; throw e; }
         return d;
@@ -198,7 +208,7 @@
     var v = dangVe();
     veDau();
     veThanhBuoc(v);
-    var bao = d.thu && v !== 'xong' ? '<p class="mn-bao">👋 Em đang thử với câu mẫu <b>HSK1 Bài 1</b>. <a href="/#dang-nhap">Đăng nhập</a> để có câu từ đúng bài em học và giữ chuỗi 🔥 mỗi ngày.</p>' : '';
+    var bao = d.thu && v !== 'xong' ? '<p class="mn-bao">👋 Em đang thử với câu mẫu <b>HSK1 Bài 1</b>. <a href="' + linkDangNhap() + '">Đăng nhập</a> để có câu từ đúng bài em học và giữ chuỗi 🔥 mỗi ngày.</p>' : '';
     if (!d.thu && d.batDau && v === 'nghe') bao = '<p class="mn-bao">📚 Em chưa học bài nào nên câu hôm nay lấy từ Bài 1. Học thêm bài để câu mỗi ngày theo đúng bài em đang học nhé.</p>';
     var html = v === 'nghe' ? veNghe(d) : v === 'noi' ? veNoi(d) : v === 'xep' ? veXep(d) : v === 'chu' ? veChu(d) : veXong(d);
     THE.innerHTML = bao + html;
@@ -238,10 +248,21 @@
       return d;
     }, function (e) {
       S.ban = false;
-      if (e && e.status === 401) { veLoi('Phiên đăng nhập đã hết hạn — <a href="/#dang-nhap">đăng nhập lại</a> để giữ chuỗi nhé.'); throw e; }
-      alert((e && e.message) || 'Có lỗi, em thử lại nhé.');
+      if (e && e.status === 401) { veLoi('Phiên đăng nhập đã hết hạn — <a href="' + linkDangNhap() + '">đăng nhập lại</a> để giữ chuỗi nhé.'); throw e; }
+      baoLoiTam((e && e.message) || 'Có lỗi, em thử lại nhé.');
       throw e;
     });
+  }
+  // Loi khi gui 1 buoc (mat mang...): hien ngay tren the, khong bat hop alert
+  function baoLoiTam(msg) {
+    var cu = $('.mn-loi-tam', THE);
+    if (cu) cu.remove();
+    var p = document.createElement('p');
+    p.className = 'mn-bao mn-loi-tam';
+    p.setAttribute('role', 'alert');
+    p.textContent = '⚠️ ' + msg;
+    THE.insertBefore(p, THE.firstChild);
+    try { p.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { /* bo qua */ }
   }
 
   /* ───────────── bước 1: nghe ───────────── */
@@ -537,7 +558,7 @@
     }
     if (d.thu) {
       html += '<div class="mn-khach"><p>Đăng nhập để mỗi ngày có 1 câu từ đúng bài em đang học, giữ chuỗi 🔥 và nhận ⭐.</p>' +
-        '<div class="mn-hang is-giua"><a class="mn-nut is-chinh" href="/#dang-nhap">Đăng nhập</a><button type="button" class="mn-nut" id="mnThuNua">Thử câu khác</button></div></div>';
+        '<div class="mn-hang is-giua"><a class="mn-nut is-chinh" href="' + linkDangNhap() + '">Đăng nhập</a><button type="button" class="mn-nut" id="mnThuNua">Thử câu khác</button></div></div>';
       return html;
     }
     var cu = d.chuoi || { hienTai: 0, best: 0, lich: [] };
@@ -634,7 +655,7 @@
       if (d.cau) S.cau = d.cau;
       ve();
     }).catch(function (e) {
-      if (e && e.status === 401) { batDauThu('⏰ Phiên đăng nhập đã hết hạn — <a href="/#dang-nhap">đăng nhập lại</a> để giữ chuỗi 🔥. Tạm thời em thử với câu mẫu HSK1 Bài 1.'); return; }
+      if (e && e.status === 401) { batDauThu('⏰ Phiên đăng nhập đã hết hạn — <a href="' + linkDangNhap() + '">đăng nhập lại</a> để giữ chuỗi 🔥. Tạm thời em thử với câu mẫu HSK1 Bài 1.'); return; }
       veLoi(esc((e && e.message) || 'Không tải được câu hôm nay.'));
     });
   }

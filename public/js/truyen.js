@@ -36,13 +36,18 @@
   function auth() {
     try { var a = JSON.parse(localStorage.getItem('hyv_auth') || 'null'); return a && a.token ? a : null; } catch (e) { return null; }
   }
+  // fetch hong (mat wifi/4G, may chu khong toi duoc): bao loi de hieu thay vi "Failed to fetch" / "Load failed"
+  function loiMang(e) {
+    if (e && e.name === 'AbortError') throw e;
+    var x = new Error('Mất kết nối mạng — em kiểm tra wifi/4G rồi thử lại nhé.'); x.mang = true; throw x;
+  }
   function goi(url, o) {
     o = o || {};
     var h = { 'Content-Type': 'application/json' };
     var a = o.khach ? null : auth();
     if (a) h.Authorization = 'Bearer ' + a.token;
     return fetch(url, { method: o.method || 'GET', headers: h, body: o.body ? JSON.stringify(o.body) : undefined })
-      .then(function (r) {
+      .catch(loiMang).then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (d) {
           if (!r.ok) { var e = new Error(d.error || 'Lỗi máy chủ'); e.status = r.status; throw e; }
           return d;

@@ -71,7 +71,8 @@
     if (!daNap[src]) {
       daNap[src] = new Promise(function (ok, loi) {
         var sc = document.createElement('script');
-        sc.src = src + (window.__assetVersion ? (src.indexOf('?') < 0 ? '?' : '&') + 'v=' + window.__assetVersion : '');
+        sc.src = window.__assetUrl ? window.__assetUrl(src) : // app.js: dau rieng tung file (/asset-map)
+          src + (window.__assetVersion ? (src.indexOf('?') < 0 ? '?' : '&') + 'v=' + window.__assetVersion : '');
         sc.onload = function () { ok(); };
         sc.onerror = function () { delete daNap[src]; loi(new Error('Không tải được ' + src)); };
         document.head.appendChild(sc);

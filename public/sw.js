@@ -10,12 +10,18 @@ self.addEventListener('install', function (e) {
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
     return Promise.all(ks.filter(function (k) { return k !== BAN; }).map(function (k) { return caches.delete(k); }));
+  }).then(function () {
+    // Navigation preload: trinh duyet gui yeu cau trang NGAY khi mo, song song voi luc khoi dong
+    // service worker (dien thoai Android tam trung mat ~50–300 ms de danh thuc SW)
+    if (self.registration.navigationPreload) return self.registration.navigationPreload.enable().catch(function () {});
   }).then(function () { return self.clients.claim(); }));
 });
 self.addEventListener('fetch', function (e) {
   var r = e.request;
   if (r.method !== 'GET' || r.mode !== 'navigate') return; // moi yeu cau khac di thang ra mang nhu binh thuong
-  e.respondWith(fetch(r).catch(function () { return caches.match('/offline.html'); }));
+  e.respondWith(Promise.resolve(e.preloadResponse).then(function (truoc) {
+    return truoc || fetch(r); // khong ho tro / chua bat preload -> tai nhu cu
+  }).catch(function () { return caches.match('/offline.html'); }));
 });
 
 /* ---------- thong bao day ---------- */

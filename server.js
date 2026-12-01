@@ -116,63 +116,22 @@ const REVALIDATE_EXT = new Set(['.html', '.css', '.js', '.json', '.webmanifest',
 const IMMUTABLE_EXT = new Set(['.js', '.css']);
 const CACHE_IMMUTABLE = 'public, max-age=31536000, immutable';
 
-// CDN cua Hostinger (hcdn) cache file .js/.css o edge va bo header Cache-Control,
-// nen sau moi lan deploy hoc sinh van co the nhan ban cu (trinh duyet cache
-// theo heuristic). Cach chac chan nhat: gan ?v=... vao MOI the <script>/<link>
-// tro toi /js/, /css/, /exam/ trong HTML tra ve — URL moi thi CDN lan trinh duyet
-// deu phai tai lai. HTML thi luon no-cache nen ban than trang khong bi cu.
-// Ma phien ban = dau NOI DUNG cua tat ca file .js/.css trong public/js, public/css,
-// public/exam, tinh 1 lan khi server khoi dong (= moi lan deploy). Noi dung khong
-// doi thi ma giu nguyen (Hostinger khoi dong lai server cung khong bat hoc sinh tai
-// lai ~300KB app.js); sua bat ky file nao thi ma doi -> moi URL ?v= deu moi.
-// Phai la dau CA THU MUC (khong phai dau rieng tung file) vi app.js lay ?v= cua
-// chinh no gan cho cac file no tai sau (ngu phap tung cap, du lieu bai...).
+// CDN cua Hostinger (hcdn) phuc vu thang /js/*, /css/*, anh va moi duong dan *.html
+// tu lop tinh voi 'Cache-Control: public, max-age=604800' (7 ngay), khoa cache GOM ca
+// query string — nen phan Cache-Control cua express.static ben duoi chi co tac dung
+// khi chay local. Dieu duy nhat bao dam hoc sinh nhan ban moi la ?v= DOI khi noi dung
+// doi: Node gan ?v= vao MOI the <script>/<link> tro toi /js/, /css/, /exam/ trong HTML
+// no tra ve ("/", CLEAN_PAGES, ...).
+// ?v= = dau NOI DUNG RIENG tung file ('rd' + sha1, giong het tools/stamp-assets.js):
+// deploy sua 1 file thi dien thoai chi tai lai dung file do (truoc day ca thu muc chung
+// mot ma -> moi lan deploy tai lai ~50 file). File app.js/lop.js/on-hom-nay.js tu nap
+// sau (ngu phap tung cap, du lieu bai, idioms.js...) lay ?v= tu window.__assetMap do
+// /asset-map phat (Node, no-cache); thieu map thi dung ASSET_VERSION chung (data-av tren
+// <html>) — ma chung doi khi BAT KY file js/css/exam/lessons nao doi, nen luon dung.
 // Trang bai hoc (public/lessons/*.html) di thang qua CDN, khong qua day: ?v= cua
-// chung do tools/stamp-assets.js ghi san vao file (dau noi dung, phai chay lai
-// sau moi lan sua lesson-engine/CSS/du lieu bai) — xem phienBanHopLe.
+// chung do tools/stamp-assets.js ghi san vao file (kiem: tools/kiem-stamp.js; server
+// canh bao luc khoi dong neu lech).
 const stampAssets = require('./tools/stamp-assets');
-const ASSET_TIME = Date.now();
-function dauThuMucTaiNguyen() {
-  const h = crypto.createHash('sha1');
-  const duyet = (dir) => {
-    let ds;
-    try { ds = fs.readdirSync(dir, { withFileTypes: true }); } catch (e) { return; }
-    ds.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0)).forEach((d) => {
-      const p = path.join(dir, d.name);
-      if (d.isDirectory()) return duyet(p);
-      if (!/\.(?:js|css)$/i.test(d.name)) return;
-      h.update(path.relative(PUBLIC_DIR, p).split(path.sep).join('/') + '\0');
-      h.update(fs.readFileSync(p));
-    });
-  };
-  ['js', 'css', 'exam'].forEach((d) => duyet(path.join(PUBLIC_DIR, d)));
-  return 'a' + h.digest('hex').slice(0, 10);
-}
-const ASSET_VERSION = dauThuMucTaiNguyen();
-const ASSET_REF_RE = /(<(?:script|link)\b[^>]*?\b(?:src|href)=")(\/(?:js|css|exam)\/[^"?#]+\.(?:js|css))(")/g;
-
-// ?v= gan vao 1 URL trong HTML. File bi sua SAU khi server khoi dong (luc dang
-// phat trien) thi them dau thoi gian de URL doi ngay, va khong duoc immutable.
-// Rieng file cua nong trai (/js/nong-trai*.js, /css/nong-trai*.css — chi trang /nong-trai dung, ke ca file nap sau trong
-// <template data-nt-tai>): ma = dau NOI DUNG tung file ('rd…', giong tools/stamp-assets.js; phienBanHopLe cong nhan ->
-// immutable). Deploy sua 1 file thi dien thoai chi tai lai (va bien dich lai) dung file do — truoc day moi lan deploy
-// doi ?v= cua ca ~50 file (~470 KB gzip). File dung chung (data.js, widgets.js, doc-zh.js...) giu ma chung de dung
-// chung cache voi trang chu.
-const RIENG_NONG_TRAI_RE = /^\/(?:js|css)\/nong-trai[\w-]*\.(?:js|css)$/;
-function dauChoUrl(url) {
-  if (RIENG_NONG_TRAI_RE.test(url)) {
-    try {
-      const fp = path.join(PUBLIC_DIR, url);
-      const v = dauFileHienTai(fp, fs.statSync(fp));
-      if (v) return v;
-    } catch (e) { /* file khong co: dung ma chung ben duoi */ }
-  }
-  try {
-    const st = fs.statSync(path.join(PUBLIC_DIR, url));
-    if (st.mtimeMs > ASSET_TIME) return ASSET_VERSION + '-' + Math.floor(st.mtimeMs).toString(36);
-  } catch (e) { /* file khong co: giu ma chung */ }
-  return ASSET_VERSION;
-}
 
 // Dau noi dung tung file (giong het tools/stamp-assets.js), nho theo mtime+size
 const LESSON_SHARED = new Set(stampAssets.SHARED.map((r) => path.join(PUBLIC_DIR, r)));
@@ -186,6 +145,63 @@ function dauFileHienTai(filePath, stat) {
   dauFileNho.set(filePath, { k, v });
   return v;
 }
+
+// Bang dau cua moi file trong public/js, css, exam, lessons. Quet lai (chi stat, chi bam
+// lai file co mtime/size doi) toi da moi TN_KIEM_LAI_MS — production khong bao gio doi
+// giua hai lan deploy (deploy = khoi dong lai), local thi sua file la thay sau vai giay.
+const TN_THU_MUC = ['js', 'css', 'exam', 'lessons'];
+const TN_KIEM_LAI_MS = 3000;
+let tnNho = null; // { t, khoa, map, ver, js, etag }
+function quetTaiNguyen() {
+  const tep = [];
+  const duyet = (dir) => {
+    let ds;
+    try { ds = fs.readdirSync(dir, { withFileTypes: true }); } catch (e) { return; }
+    ds.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0)).forEach((d) => {
+      const p = path.join(dir, d.name);
+      if (d.isDirectory()) return duyet(p);
+      if (!/\.(?:js|css|html)$/i.test(d.name)) return;
+      let st;
+      try { st = fs.statSync(p); } catch (e) { return; }
+      tep.push({ url: '/' + path.relative(PUBLIC_DIR, p).split(path.sep).join('/'), fp: p, st });
+    });
+  };
+  TN_THU_MUC.forEach((d) => duyet(path.join(PUBLIC_DIR, d)));
+  return tep;
+}
+function taiNguyen() {
+  const now = Date.now();
+  if (tnNho && now - tnNho.t < TN_KIEM_LAI_MS) return tnNho;
+  const tep = quetTaiNguyen();
+  const khoa = tep.map((x) => x.url + ':' + x.st.mtimeMs + ':' + x.st.size).join('|');
+  if (tnNho && tnNho.khoa === khoa) { tnNho.t = now; return tnNho; }
+  const map = {};
+  const conMap = {}; // phan gui cho trinh duyet: chi /js/ va /css/ (file app.js... tu nap)
+  const h = crypto.createHash('sha1');
+  tep.forEach((x) => {
+    const v = dauFileHienTai(x.fp, x.st);
+    map[x.url] = v;
+    h.update(x.url + '\0' + v + '\0');
+    if (/^\/(?:js|css)\//.test(x.url)) conMap[x.url] = v;
+  });
+  const ver = 'a' + h.digest('hex').slice(0, 10);
+  const js = 'window.__assetVersion=' + JSON.stringify(ver) + ';window.__assetMap=' + JSON.stringify(conMap) + ';\n';
+  tnNho = { t: now, khoa, map, ver, js, etag: 'W/"' + ver + '"' };
+  return tnNho;
+}
+taiNguyen(); // bam san luc khoi dong (giong truoc day), yeu cau dau tien khong phai cho
+
+// ?v= gan vao 1 URL trong HTML: dau noi dung rieng cua file (nhu tools/stamp-assets.js)
+function dauChoUrl(url) {
+  const tn = taiNguyen();
+  if (tn.map[url]) return tn.map[url];
+  try {
+    const fp = path.join(PUBLIC_DIR, url);
+    const v = dauFileHienTai(fp, fs.statSync(fp));
+    if (v) return v;
+  } catch (e) { /* file khong co: dung ma chung */ }
+  return tn.ver;
+}
 let dauChungNho = { k: null, v: '' };
 function dauChungHienTai() {
   const k = stampAssets.SHARED.map((r) => {
@@ -194,12 +210,13 @@ function dauChungHienTai() {
   if (k !== dauChungNho.k) dauChungNho = { k, v: stampAssets.dauChung(PUBLIC_DIR) };
   return dauChungNho.v;
 }
-// ?v= nay co dung la phien ban cua noi dung file dang phuc vu khong?
+// ?v= nay co dung la phien ban cua noi dung file dang phuc vu khong? (chi co tac dung khi
+// request toi duoc Node — local; production CDN tu dat Cache-Control cho /js, /css)
 function phienBanHopLe(v, filePath, stat) {
   if (typeof v !== 'string' || !v) return false;
-  // Ma do server gan vao HTML: dung neu file chua bi sua tu luc tinh ma
-  if (v === ASSET_VERSION) return stat.mtimeMs <= ASSET_TIME;
-  // Ma do tools/stamp-assets.js ghi vao trang bai hoc
+  // Ma chung (ban cu cua trang da mo / tu nap khi chua co __assetMap)
+  if (v === taiNguyen().ver) return true;
+  // Ma rieng tung file (Node gan vao HTML, /asset-map, tools/stamp-assets.js)
   if (/^rd[0-9a-f]{10}$/.test(v)) {
     if (LESSON_SHARED.has(filePath) && v === dauChungHienTai()) return true;
     return v === dauFileHienTai(filePath, stat);
@@ -207,25 +224,58 @@ function phienBanHopLe(v, filePath, stat) {
   return false;
 }
 
+// Trang bai hoc quen dong dau lai (?v= cu -> CDN giu ban cu 7 ngay): bao 1 lan luc khoi dong
+setImmediate(() => {
+  try {
+    const tn = taiNguyen();
+    const lech = stampAssets.trangLech(PUBLIC_DIR, (u) => tn.map[u] || null, dauChungHienTai());
+    if (lech.length) console.warn('CANH BAO: ' + lech.length + ' trang bai co ?v= cu (chay node tools/stamp-assets.js --that): ' + lech.join(', '));
+  } catch (e) { /* bo qua */ }
+});
+
 // Hai nut noi (Tro ly AI + Tin nhan) duoc gan vao MOI trang HTML ngay tai may chu,
 // nen khong phai sua tung file bai hoc. Bo qua phong thi HSK (/exam/test/) de hoc
 // sinh khong hoi AI trong luc thi, va bo qua trang quan tri.
 const WIDGET_TAGS = '<link rel="stylesheet" href="/css/widgets.css" />\n<script src="/js/widgets.js" defer></script>\n';
 // Trang lop.html la man hinh chieu len lop — khong gan nut noi cho do roi mat.
 const WIDGET_EXCLUDE_RE = /[\\/](exam[\\/]test[\\/]index\.html|admin\.html|lop\.html|choi\.html|quet\.html|nghieng\.html|van-dong\.html|dk\.html|dua\.html|hsk30\.html|thi-lop\.html)$/;
+const ASSET_REF_RE = /(<(?:script|link)\b[^>]*?\b(?:src|href)=")(\/(?:js|css|exam)\/[^"?#]+\.(?:js|css))(")/g;
 
+// HTML da xu ly, nho theo file: chi lam lai khi file HTML doi (mtime/size) hoac bat ky
+// js/css/exam/lessons nao doi (ma chung ver) — truoc day moi yeu cau doc + regex lai.
+const htmlNho = new Map();
 function sendVersionedHtml(res, filePath) {
-  let html = fs.readFileSync(filePath, 'utf8');
-  if (!WIDGET_EXCLUDE_RE.test(filePath) && html.indexOf('/js/widgets.js') === -1 && html.lastIndexOf('</body>') !== -1) {
-    const at = html.lastIndexOf('</body>');
-    html = html.slice(0, at) + WIDGET_TAGS + html.slice(at);
+  const tn = taiNguyen();
+  const st = fs.statSync(filePath);
+  const k = st.mtimeMs + ':' + st.size + ':' + tn.ver;
+  let c = htmlNho.get(filePath);
+  if (!c || c.k !== k) {
+    let html = fs.readFileSync(filePath, 'utf8');
+    if (!WIDGET_EXCLUDE_RE.test(filePath) && html.indexOf('/js/widgets.js') === -1 && html.lastIndexOf('</body>') !== -1) {
+      const at = html.lastIndexOf('</body>');
+      html = html.slice(0, at) + WIDGET_TAGS + html.slice(at);
+    }
+    html = html.replace(/<meta[^>]*\bdata-chi-tep\b[^>]*>\n?/g, ''); // the chi danh cho khi CDN phuc vu thang file .html (vd admin.html -> /bao-cao)
+    html = html.replace(ASSET_REF_RE, (m, before, url, after) => before + url + '?v=' + dauChoUrl(url) + after);
+    html = html.replace(/<html\b/i, '<html data-av="' + tn.ver + '"'); // ma chung cho file tu nap khi khong co /asset-map
+    c = { k, html, etag: 'W/"' + crypto.createHash('sha1').update(html).digest('base64').slice(0, 27) + '"' };
+    htmlNho.set(filePath, c);
   }
-  html = html.replace(/<meta[^>]*\bdata-chi-tep\b[^>]*>\n?/g, ''); // the chi danh cho khi CDN phuc vu thang file .html (vd admin.html -> /bao-cao)
-  html = html.replace(ASSET_REF_RE, (m, before, url, after) => before + url + '?v=' + dauChoUrl(url) + after);
   res.setHeader('Cache-Control', 'no-cache');
-  res.setHeader('X-Asset-Version', ASSET_VERSION);
-  res.type('html').send(html);
+  res.setHeader('X-Asset-Version', tn.ver);
+  res.setHeader('ETag', c.etag);
+  res.type('html').send(c.html);
 }
+
+// Bang ?v= cho file JS tu nap (ngu phap tung cap, du lieu bai, idioms...): duong dan KHONG
+// duoi file nen hcdn chuyen ve Node (khong cache 7 ngay o edge nhu /js/*), no-cache + ETag
+// -> moi lan mo trang chi la 1 lan hoi lai 304 rat nhe.
+app.get('/asset-map', (req, res) => {
+  const tn = taiNguyen();
+  res.setHeader('Cache-Control', 'no-cache');
+  res.setHeader('ETag', tn.etag);
+  res.type('application/javascript; charset=utf-8').send(tn.js);
+});
 
 // CDN cua Hostinger phuc vu thang cac duong dan co duoi .html nen chung khong di
 // qua day, khong duoc dong dau ?v= va trinh duyet giu mai ban CSS/JS cu. Cac trang
@@ -270,7 +320,10 @@ app.use(
 
 // Am thanh khong co tren may chu (da tach khoi git) -> lay tu ten mien phu AUDIO_BASE
 app.use('/audio', (req, res) => {
-  res.redirect(302, AUDIO_BASE + '/audio' + req.url);
+  // 301 + cache 1 ngay: lan sau trinh duyet (va CDN) di thang toi ten mien am thanh, khong
+  // ton them mot vong qua Node. lesson-engine.js / app.js da tro thang toi do (AUDIO_HOST).
+  res.setHeader('Cache-Control', 'public, max-age=86400');
+  res.redirect(301, AUDIO_BASE + '/audio' + req.url);
 });
 
 // Simple content API so lesson/vocab data can later move server-side
@@ -1282,6 +1335,51 @@ app.post('/api/resume/sync', requireAuth, asyncRoute(async (req, res) => {
   res.json({ ok: true });
 }));
 
+// ── Doc GON cho cac bang xep hang (mo trang chu la goi): chi lay vai cot, KHONG SELECT * (cot
+// LONGTEXT study_days/lesson_scores/srs cua moi hoc sinh, roi JSON.parse tung dong). Ket qua
+// giong het loadUsers()/loadScores() o nhung truong bang xep hang dung.
+async function loadUsersGon() { // [{ id, name, level }]
+  if (!USE_DB) return (readJsonFile(USERS_FILE) || []).map((u) => ({ id: u.id, name: u.name, level: u.level }));
+  const [rows] = await dbPool.query('SELECT id, name, level FROM users');
+  return rows.map((r) => ({ id: r.id, name: r.name, level: r.level }));
+}
+async function loadStreaksGon() { // { userId: streak }
+  const out = {};
+  if (!USE_DB) {
+    const all = readJsonFile(SCORES_FILE) || {};
+    Object.keys(all).forEach((id) => { out[id] = (all[id] || {}).streak; });
+    return out;
+  }
+  const [rows] = await dbPool.query('SELECT user_id, streak FROM scores');
+  rows.forEach((r) => { out[r.user_id] = r.streak; });
+  return out;
+}
+async function loadScoresGon() { // [{ name, level, totalCorrect, totalQuestions, streak }] theo thu tu cua loadScores()
+  if (!USE_DB) {
+    const all = readJsonFile(SCORES_FILE) || {};
+    return Object.keys(all).map((id) => {
+      const s = all[id];
+      return { name: s.name, level: s.level, totalCorrect: s.totalCorrect, totalQuestions: s.totalQuestions, streak: s.streak };
+    });
+  }
+  const [rows] = await dbPool.query('SELECT user_id, name, level, total_correct, total_questions, streak FROM scores');
+  return rows.map((r) => ({ name: r.name, level: r.level, totalCorrect: r.total_correct, totalQuestions: r.total_questions, streak: r.streak }));
+}
+// Nho du lieu nguon cua bang xep hang 30 giay (giong bxhNho): trang chu goi /today + /stars moi lan
+// mo. Nho PROMISE (yeu cau den cung luc dung chung 1 lan doc); doc loi thi bo khoi bo nho ngay.
+const LB_NHO_MS = 30000;
+const lbNho = new Map();
+function lbNhoLay(khoa, tai) {
+  const now = Date.now();
+  const c = lbNho.get(khoa);
+  if (c && now - c.t < LB_NHO_MS) return c.p;
+  lbNho.forEach((v, k) => { if (now - v.t >= LB_NHO_MS) lbNho.delete(k); });
+  const p = Promise.resolve().then(tai);
+  lbNho.set(khoa, { t: now, p });
+  p.catch(() => { const x = lbNho.get(khoa); if (x && x.p === p) lbNho.delete(khoa); });
+  return p;
+}
+
 // Bang xep hang cong khai: nho 60 giay (truoc day moi lan mo deu doc diem cua moi hoc sinh)
 let bxhNho = { t: 0, data: null };
 // Khach chua dang nhap chi thay ten goi + chu cai dau cua ho ("Nguyen Thanh Huyen" -> "Huyen N."):
@@ -1295,8 +1393,7 @@ app.get('/api/leaderboard', asyncRoute(async (req, res) => {
   const xem = !!(await optionalUserId(req));
   const anTen = (d) => (xem ? d : { leaderboard: d.leaderboard.map((r) => Object.assign({}, r, { name: tenCongKhai(r.name, false) })) });
   if (bxhNho.data && Date.now() - bxhNho.t < 60000) return res.json(anTen(bxhNho.data));
-  const scores = await loadScores();
-  const rows = Object.keys(scores).map((userId) => scores[userId]);
+  const rows = await loadScoresGon(); // chi cac cot can (khong parse study_days/lesson_scores/srs cua moi hoc sinh)
   rows.sort((a, b) => b.totalCorrect - a.totalCorrect || b.streak - a.streak);
   const top = rows.slice(0, 50).map((row, i) => ({
     rank: i + 1,
@@ -1531,22 +1628,24 @@ app.get('/api/leaderboard/today', asyncRoute(async (req, res) => {
   const week = vnWeekKey();
   // So ngay da qua trong tuan (0 = thu Hai). Tien bo: so voi CUNG SO NGAY dau tuan truoc.
   const soNgay = Math.round((Date.parse(day) - Date.parse(week)) / 86400000);
-  let pts;
-  if (period === 'day') {
-    pts = {};
-    (await loadDailyPoints(day)).forEach((d) => { pts[d.userId] = d; });
-  } else {
-    pts = await loadPointsRange(week, day);
-  }
-  const prev = period === 'improve' ? await loadPointsRange(dayKeyAdd(week, -7), dayKeyAdd(week, -7 + soNgay)) : null;
-  const [users, scores] = await Promise.all([loadUsers(), loadScores()]);
+  // (du lieu nguon nho 30 giay — lbNhoLay; chi doc, khong sua cac doi tuong nho)
+  const [pts, prev, users, streaks] = await Promise.all([
+    period === 'day'
+      ? lbNhoLay('ngay|' + day, async () => { const o = {}; (await loadDailyPoints(day)).forEach((d) => { o[d.userId] = d; }); return o; })
+      : lbNhoLay('khoang|' + week + '|' + day, () => loadPointsRange(week, day)),
+    period === 'improve'
+      ? lbNhoLay('khoang|' + dayKeyAdd(week, -7) + '|' + dayKeyAdd(week, -7 + soNgay), () => loadPointsRange(dayKeyAdd(week, -7), dayKeyAdd(week, -7 + soNgay)))
+      : null,
+    lbNhoLay('users', loadUsersGon),
+    lbNhoLay('streaks', loadStreaksGon),
+  ]);
   const userById = {};
   users.forEach((u) => { userById[u.id] = u; });
   const board = Object.keys(pts)
     .filter((id) => userById[id] && (!pham.allow || pham.allow.has(id)))
     .map((id) => {
       const d = pts[id];
-      const sc = scores[id] || {};
+      const sc = { streak: streaks[id] };
       const points = (d.lessonCorrect || 0) + (d.examCorrect || 0);
       const r = {
         userId: id,
@@ -2093,7 +2192,8 @@ function tuVungBai(url) {
 app.get('/api/leaderboard/stars', asyncRoute(async (req, res) => {
   const meId = await optionalUserId(req);
   const pham = await lbScopeOf(req, meId);
-  const [all, users] = await Promise.all([loadAllStars(), loadUsers()]);
+  // nho 30 giay (lbNhoLay) + chi doc id/ten/cap cua nguoi dung; `all` chi duoc loc (mang moi), khong sua
+  const [all, users] = await Promise.all([lbNhoLay('stars', loadAllStars), lbNhoLay('users', loadUsersGon)]);
   const byId = {};
   users.forEach((u) => { byId[u.id] = u; });
   const today = vnDayKey();

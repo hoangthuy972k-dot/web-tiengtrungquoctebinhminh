@@ -69,35 +69,60 @@ function dauFile(buf) {
   return 'rd' + crypto.createHash('sha1').update(boCRLF(buf)).digest('hex').slice(0, 10);
 }
 
-module.exports = { SHARED, dauChung, dauFile };
+const SHARED_RE = SHARED.map(function (rel) {
+  // Bat ca ba kieu: khong co ?v=, co ?v= cu, va co tham so khac
+  return [rel, new RegExp('(["\'])/' + rel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(\\?[^"\']*)?\\1', 'g')];
+});
+const DATA_RE = /(["'])(\/js\/[a-z0-9-]+-(?:data|strokes)\.js)(\?[^"']*)?\1/g;
+
+// Noi dung trang bai SAU khi dong dau dung. stamp = dauChung(...); dauCua(duong) -> dau rieng
+// cua file /js/...-data.js hoac null neu khong co file (mac dinh doc tu dia; server.js truyen
+// ham dung bo nho dau san co).
+function dongDauTrang(s, stamp, dauCua) {
+  SHARED_RE.forEach(function (x) {
+    s = s.replace(x[1], function (_m, q) { return q + '/' + x[0] + '?v=' + stamp + q; });
+  });
+  // File du lieu rieng cua tung bai (-data.js) va net chu (-strokes.js, nap
+  // luc can): dong dau bang chinh noi dung file do, de sua noi dung mot bai
+  // khong lam het han cache cac bai con lai.
+  return s.replace(DATA_RE, function (m, q, duong) {
+    const v = dauCua(duong);
+    return v ? q + duong + '?v=' + v + q : m;
+  });
+}
+function dauCuaDia(publicDir) {
+  return function (duong) {
+    const fp = path.join(publicDir, duong.replace(/^\//, ''));
+    return fs.existsSync(fp) ? dauFile(fs.readFileSync(fp)) : null;
+  };
+}
+// Danh sach trang bai co ?v= KHONG khop noi dung hien tai (quen chay --that) — dung cho
+// tools/kiem-stamp.js va canh bao luc server khoi dong.
+function trangLech(publicDir, dauCua, stamp) {
+  publicDir = publicDir || path.join(ROOT, 'public');
+  dauCua = dauCua || dauCuaDia(publicDir);
+  stamp = stamp || dauChung(publicDir);
+  const dir = path.join(publicDir, 'lessons');
+  return fs.readdirSync(dir).filter((f) => /\.html$/.test(f)).sort().filter(function (f) {
+    const s = fs.readFileSync(path.join(dir, f), 'utf8');
+    return dongDauTrang(s, stamp, dauCua) !== s;
+  });
+}
+
+module.exports = { SHARED, dauChung, dauFile, dongDauTrang, trangLech };
 
 if (require.main === module) {
   const THAT = process.argv.includes('--that');
-  const STAMP = dauChung(path.join(ROOT, 'public'));
+  const PUB = path.join(ROOT, 'public');
+  const STAMP = dauChung(PUB);
+  const dauCua = dauCuaDia(PUB);
   console.log('Dau phien ban: ' + STAMP);
 
   let doi = 0, nguyen = 0;
   fs.readdirSync(DIR).filter((f) => /\.html$/.test(f)).sort().forEach(function (f) {
     const p = path.join(DIR, f);
     const truoc = fs.readFileSync(p, 'utf8');
-    let s = truoc;
-
-    SHARED.forEach(function (rel) {
-      // Bat ca ba kieu: khong co ?v=, co ?v= cu, va co tham so khac
-      const re = new RegExp('(["\'])/' + rel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(\\?[^"\']*)?\\1', 'g');
-      s = s.replace(re, function (_m, q) { return q + '/' + rel + '?v=' + STAMP + q; });
-    });
-
-    // File du lieu rieng cua tung bai (-data.js) va net chu (-strokes.js, nap
-    // luc can): dong dau bang chinh noi dung file do, de sua noi dung mot bai
-    // khong lam het han cache cac bai con lai.
-    const reData = new RegExp('(["\'])(/js/[a-z0-9-]+-(?:data|strokes)\\.js)(\\?[^"\']*)?\\1', 'g');
-    s = s.replace(reData, function (m, q, duong) {
-      const fp = path.join(ROOT, 'public', duong.replace(/^\//, ''));
-      if (!fs.existsSync(fp)) return m;
-      return q + duong + '?v=' + dauFile(fs.readFileSync(fp)) + q;
-    });
-
+    const s = dongDauTrang(truoc, STAMP, dauCua);
     if (s !== truoc) { if (THAT) fs.writeFileSync(p, s); doi++; } else nguyen++;
   });
 

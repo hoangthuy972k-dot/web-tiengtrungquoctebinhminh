@@ -139,24 +139,30 @@ const TU_CHUNG = ('我们 你们 他们 她们 咱们 什么 怎么 怎么样 �
   '爸爸 妈妈 哥哥 姐姐 弟弟 妹妹 爷爷 奶奶 儿子 女儿 海边 一些 那些 这些 怎么办 不错 好像 一样 一直 以后 以前 后来 然后').split(' ');
 const TU_RE = /^[㐀-鿿]{2,5}$/;
 let tuDienChung = null;
-function xayTuDien() {
+// Chay nen tung file mot, nhuong vong lap su kien (setImmediate) giua cac file: truoc day chay
+// lien ~1 giay cho ca ~230 file -> moi yeu cau toi trong luc do deu phai cho.
+async function xayTuDien() {
   if (tuDienChung) return tuDienChung;
   const s = new Set(TU_CHUNG);
+  const nhuong = () => new Promise((ok) => setImmediate(ok));
   try {
-    fs.readdirSync(JS_DIR).filter((f) => /-data\.js$/.test(f)).forEach((f) => {
+    const ds = (await fs.promises.readdir(JS_DIR)).filter((f) => /-data\.js$/.test(f));
+    for (const f of ds) {
       try {
+        const src = await fs.promises.readFile(path.join(JS_DIR, f), 'utf8');
         const sb = { window: {}, document: { addEventListener() {}, querySelector() { return null; }, getElementById() { return null; } } };
-        vm.runInNewContext(fs.readFileSync(path.join(JS_DIR, f), 'utf8') +
+        vm.runInNewContext(src +
           '\n;this.__tu = typeof vocabData !== "undefined" ? vocabData : null; this.__xep = typeof sortData !== "undefined" ? sortData : null;', sb, { timeout: 3000 });
         (Array.isArray(sb.__tu) ? sb.__tu : []).forEach((v) => { if (v && TU_RE.test(String(v.zh || '').trim())) s.add(String(v.zh).trim()); });
         (Array.isArray(sb.__xep) ? sb.__xep : []).forEach((x) => (x && Array.isArray(x.words) ? x.words : []).forEach((w) => { w = sach(w); if (TU_RE.test(w)) s.add(w); }));
       } catch (e) { /* bo qua file loi */ }
-    });
+      await nhuong();
+    }
   } catch (e) { /* khong doc duoc thu muc: dung tu dien cap */ }
-  tuDienChung = s;
+  tuDienChung = s; // chi dung khi da du (truoc do tuDienCua dung tu vung cac bai cung cap)
   return s;
 }
-setTimeout(xayTuDien, 4000).unref();
+setTimeout(() => { xayTuDien().catch(() => {}); }, 4000).unref();
 const tuDienCache = new Map();
 function tuDienCua(u) {
   if (tuDienChung) return tuDienChung;

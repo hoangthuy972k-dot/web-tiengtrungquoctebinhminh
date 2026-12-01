@@ -12,7 +12,10 @@
   // (tools/build-lop.js): bai tap rieng cua tung bai + bai tap ngu phap chung da loc cau co chu chua hoc.
   var LEVELS = { hsk1: 1, hsk1v3: 1, hsk2: 1, hsk2v3: 1, hsk3v3: 1, hsk4v3: 1, hsk3: 1, hsk4: 1, hsk5: 1, hsk6: 1, yct: 1 };
   // Ma phien ban cua chinh lop.js (may chu dong dau ?v=) — dung lai cho file du lieu tai sau
+  // (?v= cua lop.js nay chi la dau rieng cua lop.js — ma chung cua lan deploy o data-av tren <html>, server.js gan)
   var VER = (function () {
+    var av = document.documentElement.getAttribute('data-av');
+    if (av) return av;
     var s = document.currentScript && document.currentScript.src || '';
     var m = s.match(/[?&]v=([^&]+)/);
     return m ? m[1] : String(Date.now()).slice(0, 7);
@@ -68,7 +71,8 @@
     if (loaded[level]) return Promise.resolve();
     return new Promise(function (resolve) {
       var el = document.createElement('script');
-      el.src = '/js/lop-' + level + '.js?v=' + VER;
+      var p = '/js/lop-' + level + '.js';
+      el.src = p + '?v=' + ((window.__assetMap && window.__assetMap[p]) || VER);
       el.onload = function () { loaded[level] = true; resolve(); };
       el.onerror = function () { resolve(); };   // thieu file thi bo qua
       document.head.appendChild(el);

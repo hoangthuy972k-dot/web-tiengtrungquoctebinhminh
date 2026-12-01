@@ -3113,6 +3113,7 @@ module.exports = function ganNongTrai(app, d) {
   NoelTv.gan(app, d, hKt); // bai tu vung Noel 圣诞词汇
   NoelLich.gan(app, d, hKt); require('./nong-trai-noel-qua').gan(app, d, hKt); NoelTuyet.gan(app, d, hKt); // lich Noel, qua ong gia Noel, nguoi tuyet
   require('./nong-trai-noel-namoi').gan(app, d, hKt); // dem nguoc + phao hoa + qua nam moi 新年快乐
+  require('./nong-trai-noel-hat').gan(app, d, hKt, chung); // hat mung Giang sinh 报佳音 (luyen noi) + dan hop xuong lop
   async function initTatCa() { await initTable(); await chung.initTable(); }
 
   // _thuCau: chi de chay tools/thu-cau-nong-trai.js (kiem tra cau hoi chi thuoc bai em da hoc / duoc giao)

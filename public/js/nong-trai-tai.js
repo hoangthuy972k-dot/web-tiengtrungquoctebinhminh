@@ -29,7 +29,7 @@
     else if (el.tagName === 'LINK' && el.getAttribute('href')) t.css.push({ href: el.getAttribute('href'), tpl: tpl });
   });
 
-  var NOEL = ['noel', 'noel-thiep', 'noel-sangnhat', 'noel-tv', 'noel-namoi', 'noel-lich', 'noel-qua', 'noel-tuyet', 'noel-hat'];
+  var NOEL = ['noel', 'noel-thiep', 'noel-sangnhat', 'noel-tv', 'noel-namoi', 'noel-lich', 'noel-qua', 'noel-tuyet', 'noel-hat', 'noel-banh'];
   // mua Noel truoc 31/12: dem nguoc / phao hoa nam moi (noel-namoi) chua ve gi (chi chay khi may chu gui st.kt.nnm,
   // tu 31/12 den 6/1) -> khong nap; trang mo qua dem 30/12 thi lan lam moi /api/farm ke tiep co kt.nnm se nap them.
   var NOEL_MUA = NOEL.filter(function (t) { return t !== 'noel-namoi'; });
@@ -38,7 +38,7 @@
   var BANG = {
     lai: ['lai'], hoicho: ['hoicho'], tuthien: ['tuthien'], tet: TET,
     'noel-cay': ['noel'], 'noel-thiep': ['noel', 'noel-thiep'], 'noel-tat': ['noel', 'noel-thiep'], 'noel-tuyet': ['noel', 'noel-tuyet'],
-    'noel-lich': NOEL_MUA, 'noel-tv': NOEL_MUA, 'noel-qua': NOEL_MUA, 'noel-hat': ['noel-hat']
+    'noel-lich': NOEL_MUA, 'noel-tv': NOEL_MUA, 'noel-qua': NOEL_MUA, 'noel-hat': ['noel-hat'], 'noel-banh': ['noel', 'noel-banh']
   };
   // ten tam cho bang luc dang nap (giong ten module tu dat)
   var TIT = { lai: 'Phòng lai giống 育种室', hoicho: 'Hội chợ nông sản 农产品博览会', tuthien: '🎁 Từ thiện · Tặng quà', tet: 'Lễ hội Tết 春节' };
@@ -46,7 +46,7 @@
   var NK = {
     hoicho: ['hoicho'], qtdi: ['tuthien'], qtden: ['tuthien'], qtcam: ['tuthien'], tetlx: TET, tetlxdi: TET,
     thiep: ['noel', 'noel-thiep'], tatden: ['noel', 'noel-thiep'], tatdi: ['noel', 'noel-thiep'], tatmo: ['noel', 'noel-thiep'],
-    hat: ['noel-hat'], hatmoc: ['noel-hat']
+    hat: ['noel-hat'], hatmoc: ['noel-hat'], nbtang: ['noel-banh'], nbtangdi: ['noel-banh'], nbtiec: ['noel-banh']
   };
 
   /* ---------------- nap ---------------- */

@@ -261,5 +261,46 @@ console.log('×2 thu hoach: 10 o -> ' + VQ_X2_O + ' o gap doi, lan sau binh thuo
     Th.LUOT_NGAY + ' luot / ngay (tran ' + ngay + ' XP, thuc te bi gioi han boi so o / con) ✓');
 }
 
+// ---- Bep banh Noel (nong-trai-noel-banh.js): banh khong ban duoc, xu chi tu tang ban (it hon nguyen lieu) + qua tiec 1 lan ----
+{
+  const Nb = require(path.join(__dirname, '..', 'nong-trai-noel-banh.js'));
+  const T = Nb._thu;
+  const ks = Object.keys(Nb.BANH);
+  if (ks.length < 4) sai('bep banh: it hon 4 mon');
+  ks.forEach((k) => {
+    Object.keys(Nb.BANH[k].can).forEach((x) => { if (!SP[x] || SP[x].hiem || SP[x].db || SP[x].mon) sai('bep banh: ' + k + ' dung nguyen lieu khong hop le ' + x); });
+    if (SP[k]) sai('bep banh: ' + k + ' khong duoc la hang trong kho (ban duoc)');
+    if (!TT[k] || !TT[k].doc || !TT[k].noel || TT[k].xu || TT[k].sao) sai('bep banh: ' + k + ' phai la do trang tri doc quyen mua Noel, khong ban');
+    if (TT[k] && TT[k].dep > 6) sai('bep banh: ' + k + ' dep qua cao');
+    if (Nb.BANH[k].lua.indexOf(Nb.BANH[k].zh) >= 0) sai('bep banh: phuong an sai trung ten mon ' + k);
+  });
+  Object.keys(Nb.NL_LUA).forEach((x) => { if (!SP[x] || Nb.NL_LUA[x].indexOf(SP[x].zh) >= 0) sai('bep banh: chu na na sai cho ' + x); });
+  const re = Math.min.apply(null, ks.map((k) => Nb.giaNl(SP, k)));
+  // moi lan tang: 2 ben cong lai it hon gia nguyen lieu mon re nhat -> tang qua lai khong in xu
+  if (T.TANG_XU * 2 >= re) sai('bep banh: tang 1 mon cho ' + T.TANG_XU * 2 + ' xu >= nguyen lieu ' + re);
+  const xuNgay = T.TANG_NGAY * T.TANG_XU + T.NHAN_XU_NGAY * T.TANG_XU;
+  if (xuNgay > 30) sai('bep banh: xu toi da / ngay ' + xuNgay);
+  if (T.TIEC_XU > 100 || !TT[Nb.K_BAN] || !TT[Nb.K_BAN].doc) sai('bep banh: qua tiec');
+  // nuong: sai chu -> khong tru gi; dung -> tru kho; han muc / ngay
+  const k = 'nb-binggan', can = Nb.BANH[k].can, dung = {};
+  Object.keys(can).forEach((x) => { dung[x] = SP[x].zh; });
+  const f = { xp: 0, xu: 0, kho: { lua: 100, trung: 100, duong: 100 } };
+  try { T.nuong(f, k, Object.assign({}, dung, { trung: '鸭蛋' }), Nb.BANH[k].zh, '2026-12-05', 2026, SP); sai('bep banh: chon sai chu van nuong'); } catch (e) { /* dung */ }
+  try { T.nuong(f, k, dung, Nb.BANH[k].lua[0], '2026-12-05', 2026, SP); sai('bep banh: sai ten mon van nuong'); } catch (e) { /* dung */ }
+  if (f.kho.lua !== 100 || f.kho.trung !== 100) sai('bep banh: chon sai ma van tru nguyen lieu');
+  let n = 0;
+  for (let i = 0; i < 10; i++) { try { T.nuong(f, k, dung, Nb.BANH[k].zh, '2026-12-05', 2026, SP); n++; } catch (e) { /* het luot */ } }
+  if (n !== T.NUONG_NGAY || f.nbanh.kho[k] !== n || f.kho.lua !== 100 - n * can.lua) sai('bep banh: nuong ' + n + ' me / ngay, kho ' + JSON.stringify(f.kho));
+  if (f.xu) sai('bep banh: nuong ra xu');
+  T.nuong(f, k, dung, Nb.BANH[k].zh, '2026-12-06', 2026, SP);
+  if (f.nbanh.ng.n !== 1) sai('bep banh: sang ngay moi khong dat lai luot');
+  // banh ban tang: khong lay ra de tang lai (chiNuong)
+  const b = T.cuaEm({}, 2026);
+  b.qua[k] = 1;
+  if (T.layRa(b, k, true) || b.qua[k] !== 1 || T.layRa(b, k) !== 'qua') sai('bep banh: banh ban tang tang lai duoc');
+  if (Nb.muc(1) !== 15 || Nb.muc(10) !== 30 || Nb.muc(500) !== 90) sai('bep banh: muc tieu tiec lop');
+  console.log('Bep banh Noel: ' + ks.length + ' mon, nuong toi da ' + T.NUONG_NGAY + ' me / ngay (chi XP), khong ban; tang ban toi da ' + xuNgay + ' xu / ngay < nguyen lieu (' + re + '+ xu / mon); qua tiec ' + T.TIEC_XU + ' xu 1 lan ✓');
+}
+
 console.log(loi ? loi + ' LOI ✗' : 'Tat ca dung ✓');
 process.exit(loi ? 1 : 0);

@@ -16,6 +16,7 @@ const CauHoi = Ktbc.CauHoi;
 const Noel = require('./nong-trai-noel');
 const NoelLich = require('./nong-trai-noel-lich'), NoelTuyet = require('./nong-trai-noel-tuyet'); // lich dem nguoc Noel + nguoi tuyet (o.sn)
 const NoelTv = require('./nong-trai-noel-tv'); // goi tu vung Noel 圣诞词汇 (tu Noel chi vao cau hoi sau khi em hoc xong)
+const NoelBanh = require('./nong-trai-noel-banh'); // bep banh Noel 圣诞厨房 + tiec Noel ca lop 圣诞晚会 (banh bay lam trang tri 'nb-*')
 
 const PHUT = 60000;
 
@@ -330,6 +331,7 @@ const TT = {
   // Mua Noel (noel: 1): chi ban trong mua le 17/11–6/1, khong roi ra o vong quay / hop qua; mua roi giu mai
   [Noel.CAY_K]: Noel.TT_MUC,
   ...NoelLich.TT, ...NoelTuyet.TT, // tuan loc + huy hieu (lich Noel), nguoi tuyet — doc quyen, khong ban
+  ...NoelBanh.TT, // banh Noel bay tren nong trai + Ban tiec Noel (qua tiec lop) — doc quyen, khong ban
   // Doc quyen: cup cho lop dung top 3 thi tran tuan
   'cup-vang': { zh: '金杯', py: 'jīnbēi', vn: 'Cúp vàng thị trấn', lv: 1, doc: 1, dep: 30 },
   'cup-bac': { zh: '银杯', py: 'yínbēi', vn: 'Cúp bạc thị trấn', lv: 1, doc: 1, dep: 24 },
@@ -3113,6 +3115,7 @@ module.exports = function ganNongTrai(app, d) {
   NoelTv.gan(app, d, hKt); // bai tu vung Noel 圣诞词汇
   NoelLich.gan(app, d, hKt); require('./nong-trai-noel-qua').gan(app, d, hKt); NoelTuyet.gan(app, d, hKt); // lich Noel, qua ong gia Noel, nguoi tuyet
   require('./nong-trai-noel-namoi').gan(app, d, hKt); // dem nguoc + phao hoa + qua nam moi 新年快乐
+  NoelBanh.gan(app, d, hKt, chung); // bep banh Noel 圣诞厨房 + tiec Noel ca lop 圣诞晚会
   async function initTatCa() { await initTable(); await chung.initTable(); }
 
   // _thuCau: chi de chay tools/thu-cau-nong-trai.js (kiem tra cau hoi chi thuoc bai em da hoc / duoc giao)

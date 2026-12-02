@@ -815,3 +815,8 @@ body.ex-xem .ex-explain .ans.ex-xem-bad { color: var(--ex-red); }
   .ex-xem-sai, .ex-xem-dung, .ex-xem-trong { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body.ex-xem .ex-row[data-xl], body.ex-xem .ex-opt, body.ex-xem .ex-tf, body.ex-xem .ex-letter, body.ex-xem .ex-input { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* Nut Nop bai cuoi phan thi cuoi (2026-12-02) */
+.ex-nop-cuoi { background: #fff3d6; }
+.ex-nop-cuoi button { background: var(--ex-navy); color: #fff; font-size: 1.02rem; padding: 12px 22px; }
+@media (max-width: 560px) { .ex-nop-cuoi { flex-wrap: wrap; } .ex-nop-cuoi button { margin-left: 0; width: 100%; } }

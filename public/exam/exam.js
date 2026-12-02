@@ -276,6 +276,10 @@
         html += '<div class="ex-next"' + (state.submitted ? ' hidden' : '') + '><span class="ex-sec-icon">' + (ICONS[next.icon] || '') + '</span>' +
           '<span class="ex-next-t">' + esc(next.name) + ': (' + countSection(next) + ' câu)<small>Sang phần ' + esc(next.name) + ' thì không quay lại phần ' + esc(sec.name) + ' được nữa.</small></span>' +
           '<button type="button" data-next-sec="' + (si + 1) + '">Chuyển tới phần ' + esc(next.name) + ' ›</button></div>';
+      } else if (!next && !IN && !state.submitted) {
+        // Phan cuoi: nut Nop bai ngay cuoi trang (2026-12-02, co giao: lam xong khong phai cuon len tren tim nut Nop bai)
+        html += '<div class="ex-next ex-nop-cuoi"><span class="ex-next-t">Em đã làm xong?<small>Kiểm tra lại các câu chưa làm ở bảng câu hỏi rồi nộp bài nhé.</small></span>' +
+          '<button type="button" data-nop-cuoi>✅ Nộp bài</button></div>';
       }
       html += '</div>';
     });
@@ -669,6 +673,7 @@
     $('#exMain').addEventListener('click', function (e) {
       var goto = e.target.closest('[data-goto]');
       if (goto) { scrollToId(goto.getAttribute('data-goto')); return; }
+      if (e.target.closest('[data-nop-cuoi]')) { confirmSubmit(); return; }
       var nx = e.target.closest('[data-next-sec]');
       if (nx) { goNextSection(parseInt(nx.getAttribute('data-next-sec'), 10)); return; }
       var ss = e.target.closest('[data-sum-start]');

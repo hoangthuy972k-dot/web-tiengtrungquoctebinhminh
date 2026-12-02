@@ -518,9 +518,13 @@
       '<span class="t3-chan-giua">Câu ' + S.ds[S.cur].q.n + ' · đã làm ' + S.ds.filter(function (it) { return daLam(it.q); }).length + '/' + S.ds.length + '</span>' +
       (cuoi && S.mode === 'that'
         ? '<button type="button" class="t3-nut t3-nut-chinh" id="xongPhan">' + (sau >= 0 ? 'Sang phần ' + esc(S.de.sections[sau].ten) : 'Nộp bài') + ICON.phai + '</button>'
-        : '<button type="button" class="t3-nut t3-nut-chinh" id="sau"' + (cuoi ? ' disabled' : '') + '>Câu sau' + ICON.phai + '</button>');
+        : cuoi
+        // luyen tap, cau cuoi: nut Xem ket qua ngay duoi (khong phai len dau trang)
+        ? '<button type="button" class="t3-nut t3-nut-chinh" id="nopCuoi">Xem kết quả' + ICON.phai + '</button>'
+        : '<button type="button" class="t3-nut t3-nut-chinh" id="sau">Câu sau' + ICON.phai + '</button>');
     $('#truoc').addEventListener('click', function () { diToi(dsHien[vt - 1]); });
     var s = $('#sau'); if (s) s.addEventListener('click', function () { diToi(dsHien[vt + 1]); });
+    var nc = $('#nopCuoi'); if (nc) nc.addEventListener('click', function () { var n = $('#nopNut'); if (n) n.click(); });
     var x = $('#xongPhan');
     if (x) x.addEventListener('click', function () {
       if (sau < 0) { hoiNop(); return; }

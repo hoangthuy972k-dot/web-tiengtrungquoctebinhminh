@@ -4670,6 +4670,36 @@
       '<div class="wb-prog-bar"><i style="width:' + pct + '%"></i></div>';
     var next = $('#wbNext', bar);
     if (next) next.addEventListener('click', wbGoNextUnanswered);
+    wbRenderCuoi(st);
+  }
+  // Cuoi trang sach bai tap: tong ket + nut "Nop bai" ngay duoi (2026-12-02, co giao: lam xong khong phai cuon len tren)
+  function wbRenderCuoi(st) {
+    var o = $('#wbCuoi');
+    if (!o) return;
+    if (!st.total) { o.hidden = true; return; }
+    o.hidden = false;
+    var left = st.total - st.done;
+    var daNop = !!(currentHubLesson && (getLessonScores(currentHubLesson) || {}).workbook);
+    o.innerHTML =
+      '<div class="wb-cuoi-tk"><b>Đã làm ' + st.done + '/' + st.total + ' câu</b>' + (st.done ? ' · <span class="wb-prog-correct">✓ đúng ' + st.correct + '</span>' : '') +
+        (left ? '<small>Còn ' + left + ' câu chưa làm' + ' — <button type="button" class="wb-cuoi-link" id="wbCuoiCon">làm tiếp câu chưa làm ↑</button></small>' : '<small>🎉 Em đã làm hết các câu</small>') + '</div>' +
+      '<button type="button" class="btn btn-primary wb-cuoi-nop" id="wbCuoiNop">✅ ' + (daNop ? 'Nộp lại bài' : 'Nộp bài') + '</button>';
+    $('#wbCuoiCon', o) && $('#wbCuoiCon', o).addEventListener('click', wbGoNextUnanswered);
+    $('#wbCuoiNop', o).addEventListener('click', wbNopBai);
+  }
+  function wbNopBai() {
+    var st = wbStats();
+    if (!st.total || !currentHubLesson) return;
+    var left = st.total - st.done;
+    // nop giay trang thi bai tap ve nha (Khoa hoc) se hien 'da lam' -> phai lam it nhat mot nua
+    if (st.done < Math.ceil(st.total / 2)) { alert('Em mới làm ' + st.done + '/' + st.total + ' câu — làm ít nhất một nửa số câu rồi nộp nhé!'); wbGoNextUnanswered(); return; }
+    if (left && !confirm('Em còn ' + left + ' câu chưa làm — câu chưa làm tính là sai. Vẫn nộp bài?')) return;
+    var prev = (getLessonScores(currentHubLesson) || {}).workbook;
+    // giu ket qua tot nhat (nop lai ma it dung hon thi khong ghi de)
+    if (!prev || prev.total !== st.total || st.correct > prev.correct) recordLessonScore(currentHubLesson, 'workbook', { correct: st.correct, total: st.total });
+    var pt = Math.round(100 * st.correct / st.total);
+    showToast('📨 Đã nộp sách bài tập: đúng ' + st.correct + '/' + st.total + ' câu (' + pt + '%)' + (pt >= 80 ? ' — giỏi lắm! 🎉' : ''));
+    wbRenderProgress();
   }
 
   // Nhay toi cau chua lam dau tien (doi tab neu cau do o phan khac)

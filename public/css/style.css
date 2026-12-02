@@ -10173,3 +10173,11 @@ html:has(.modal-overlay.is-open) .hw-fab-stack { display: none; }
   .toc-doc-toggle .toc-ten { display: none; }
   .top-toggles { gap: 4px; }
 }
+
+/* Sach bai tap: tong ket + nut Nop bai cuoi trang (2026-12-02) */
+.wb-cuoi { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin: var(--space-4) 0 var(--space-2); padding: 14px 16px; border-radius: var(--radius-md); background: var(--color-white); border: 1.5px solid var(--color-green-50); box-shadow: var(--shadow-sm); }
+.wb-cuoi-tk { display: flex; flex-direction: column; gap: 2px; font-size: 0.95rem; }
+.wb-cuoi-tk small { color: var(--color-text-muted, #6b6b6b); font-size: 0.88rem; }
+.wb-cuoi-link { background: none; border: 0; padding: 0; font: inherit; color: var(--color-primary, #c8372d); text-decoration: underline; cursor: pointer; }
+.wb-cuoi-nop { min-height: 48px; padding: 0 24px; font-size: 1rem; }
+@media (max-width: 560px) { .wb-cuoi-nop { width: 100%; } }

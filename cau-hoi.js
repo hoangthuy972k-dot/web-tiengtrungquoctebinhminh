@@ -65,9 +65,21 @@ function cham(c, b) {
   if (!Number.isInteger(chon) || chon < 0 || chon >= c.opts.length) return { hopLe: false };
   return { hopLe: true, dung: chon === c.dung, o: chon };
 }
+// Cau tra loi cua em dang chu (co giao xem trong Chua bai): mc = dap an em chon; xep = cau em xep;
+// noi = cac cap em noi sai "trai → phai"
+function moTaTl(c, b) {
+  b = b || {};
+  if (c.k === 'xep') return (Array.isArray(b.xep) ? b.xep : []).map((i) => c.tu[Number(i)] || '').join(' ').slice(0, 200);
+  if (c.k === 'noi') {
+    const x = Array.isArray(b.noi) ? b.noi.map(Number) : [];
+    return c.trai.map((t, i) => (x[i] === c.dap[i] ? '' : t + ' → ' + (c.phai[x[i]] || '?'))).filter(Boolean).join(' · ').slice(0, 200);
+  }
+  const chon = Number(b.chon);
+  return String(c.opts[chon] == null ? '' : c.opts[chon]).slice(0, 120);
+}
 // Dap an gui lai sau khi em tra loi
 function dapAn(c) { return c.k === 'xep' ? c.dap : c.k === 'noi' ? c.dap : c.dung; }
 // O thong ke cho tung cau: mc dem tung dap an; xep / noi dem [dung, sai]
 function tkMoi(c) { return c.k ? [0, 0] : c.opts.map(() => 0); }
 
-module.exports = { chuan, chuanBo, choHs, cham, dapAn, tkMoi, khoaZh };
+module.exports = { chuan, chuanBo, choHs, cham, dapAn, tkMoi, khoaZh, moTaTl };

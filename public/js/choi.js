@@ -30,6 +30,47 @@
   function hien(id) {
     MAN.forEach(function (m) { $(m).hidden = m !== id; });
     $('chan').hidden = id === 'manVao';
+    if (id === 'manXong' || id === 'manHet') veSai();
+  }
+
+  /* ---- Xem lai cau sai (2026-12-02, co giao: lam xong thi dien thoai hien cac cau em lam sai) ----
+     Moi cau da co ket qua (man manKq) ghi 1 lan: dung -> chi dem; sai / het gio -> luu de bai, cau em chon, dap an, giai thich.
+     Giu trong sessionStorage theo phong (tai lai trang van con); vao phong khac / van moi thi xoa. */
+  var SAI_KEY = 'hyv_choi_sai';
+  var SAI = (function () { try { var x = JSON.parse(sessionStorage.getItem(SAI_KEY) || 'null'); if (x && Array.isArray(x.ds)) return x; } catch (e) { /* bo qua */ } return { ma: '', ds: [], da: {}, n: 0 }; })();
+  function luuSai() { try { sessionStorage.setItem(SAI_KEY, JSON.stringify(SAI)); } catch (e) { /* bo qua */ } }
+  function datLaiSai() { SAI = { ma: s.ma, ds: [], da: {}, n: 0 }; luuSai(); }
+  function deBaiCau(c) {
+    c = c || {};
+    if (c.k && window.CauDT) return window.CauDT.deBai(c);
+    return (c.ctx ? c.ctx + ' — ' : '') + (c.zh || '');
+  }
+  // key: ma cau trong van; dung: true/false; c: cau; chonTxt: cau em chon (chu) — dap an lay tu #kqDung vua ve
+  function ghiKq(key, dung, c, chonTxt) {
+    if (!s.ma) return;
+    if (SAI.ma !== s.ma) datLaiSai();
+    if (SAI.da[key]) return;
+    SAI.da[key] = 1; SAI.n++;
+    if (!dung) {
+      var dap = String($('kqDung').innerHTML || '').replace(/^Đáp án:\s*/, '');
+      SAI.ds.push({ de: deBaiCau(c), chon: chonTxt || '', dap: dap, why: (c && c.why) || $('kqWhy').textContent.replace(/^💡\s*/, '') });
+      if (SAI.ds.length > 120) SAI.ds.shift();
+    }
+    luuSai();
+  }
+  function veSai() {
+    var h = '';
+    if (SAI.ma === s.ma || !s.ma) {
+      if (SAI.ds.length) {
+        h = '<details class="ch-sai" open><summary>📝 Các câu em làm sai (' + SAI.ds.length + ')</summary><ol>' + SAI.ds.map(function (x) {
+          return '<li><p class="ch-sai-de" lang="zh">' + esc(x.de) + '</p>' +
+            (x.chon ? '<p class="ch-sai-em">✗ Em chọn: <span>' + esc(x.chon) + '</span></p>' : '') +
+            (x.dap ? '<p class="ch-sai-dung">✓ Đáp án: ' + x.dap + '</p>' : '') +
+            (x.why ? '<p class="ch-sai-why">💡 ' + esc(x.why) + '</p>' : '') + '</li>';
+        }).join('') + '</ol></details>';
+      } else if (SAI.n > 0) h = '<div class="ch-sai ch-sai-het">🎉 Em không sai câu nào — giỏi quá! 太棒了！</div>';
+    }
+    ['xongSai', 'hetSai'].forEach(function (id) { var el = $(id); if (el) el.innerHTML = h; });
   }
   function esc(t) {
     return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
@@ -69,6 +110,7 @@
     $('nutVao').disabled = true;
     boChuong();
     api('POST', '/api/live/' + ma + '/vao', { ten: ten }).then(function (d) {
+      SAI = { ma: ma, ds: [], da: {}, n: 0 }; luuSai();
       s.ma = ma; s.pid = d.pid; s.tok = d.tok;
       try { localStorage.setItem('hyv_choi_ten', ten); } catch (e) { /* bo qua */ }
       luu();
@@ -232,6 +274,12 @@
     $('nutTiep').hidden = true;
     hien('manKq');
     rung(dung ? [30, 40, 30] : 120);
+    // keo co: to em khong dau cau nay (khong tra loi) thi khong tinh
+    if (!(d.kieu === 'keo' && d.chon < 0) && d.dung >= 0) {
+      if (SAI.ma === s.ma && SAI.qMax != null && (d.qid || s.qid) < SAI.qMax) datLaiSai(); // co bat dau van moi
+      SAI.qMax = Math.max(SAI.qMax || 0, d.qid || s.qid || 0);
+      ghiKq('q' + (d.qid || s.qid), dung, c, d.chon >= 0 ? c.opts[d.chon] : 'Chưa kịp chọn');
+    }
   }
   function veHet(d) {
     clearInterval(s.dem);
@@ -335,7 +383,7 @@
     if (d.pha === 'cho') { if (doi) hien('manCho'); return; }
     // het van: phong con giu (d.giu) thi hoi tiep de cho van choi lai; chu phong dong han (d.dong) moi thoi
     if (d.pha === 'het') { if (doi || (s.giu && !d.giu)) { s.dangPh = false; veHet(d); } s.giu = !!d.giu; return; }
-    if (doi) { s.nhipI = -1; s.dangPh = false; } // van moi trong cung phong
+    if (doi) { s.nhipI = -1; s.dangPh = false; if (d.pha === 'choi' && SAI.n) datLaiSai(); } // van moi trong cung phong
     if (d.xong) {
       if (s.dangPh) return; // dang xem dap an cau cuoi
       $('xongTk').textContent = 'Đúng ' + d.dungSo + '/' + d.tong + ' câu · ' + d.diem + ' điểm';
@@ -371,6 +419,7 @@
       $('kqHang').innerHTML = '';
       $('kqViTri').innerHTML = r.vt ? viTriHtml(r.vt, r) : '';
       $('kqWhy').textContent = r.why ? '💡 ' + r.why : '';
+      ghiKq('n' + s.nhipI, r.dung, c, c.k ? (tl.xep && c.tu ? tl.xep.map(function (k) { return c.tu[k]; }).join(' ') : '') : c.opts[tl.chon]);
       if (r.dauBang) rung([40, 30, 40, 30, 80]);
       $('nutTiep').hidden = false;
       $('nutTiep').textContent = r.xong ? 'Xem kết quả →' : 'Câu tiếp →';
@@ -505,6 +554,7 @@
     $('nutTiep').hidden = true;
     hien('manKq');
     rung(tot ? [30, 40, 30] : 120);
+    if (!c.cuu && d.dung >= 0) ghiKq('c' + (d.qid || s.qid), dung, c, d.chon >= 0 ? (CHU[d.chon] + '. ' + (c.opts[d.chon] || '')) : 'Chưa kịp chọn');
   }
   function veHetChuong(d) {
     clearInterval(s.dem);
@@ -860,6 +910,7 @@
     $('kqCong').textContent = '';
     $('kqDung').innerHTML = dung ? '' : c.k && window.CauDT ? 'Đáp án: ' + window.CauDT.dapHtml(c, k.dap)
       : c.opts && c.opts[k.dap] != null ? 'Đáp án: <b>' + HINH[k.dap] + ' ' + esc(c.opts[k.dap]) + '</b>' : '';
+    if (moi && k.dap != null) { $('kqWhy').textContent = ''; ghiKq('ot' + d.van + '-' + d.qid, dung, c, d.daGui ? '' : 'Chưa kịp trả lời'); }
     var dt = thu >= 0 && k.doiTruong ? k.doiTruong[d.to] : null;
     $('kqHang').innerHTML = '👥 <b>' + esc(toEm.ten) + '</b> đúng ' + x.dung + '/' + x.soTv + ' bạn' +
       (thu >= 0 ? '<br>🎯 Tổ em được ' + DONG_OT[d.game] + ((k.duoc || []).length > 1 ? ' (lượt ' + (thu + 1) + ')' : '') + '!' : '<br><small>Tổ em chưa được lượt này — cố lên câu sau!</small>') +

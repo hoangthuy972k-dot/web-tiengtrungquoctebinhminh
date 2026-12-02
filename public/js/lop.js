@@ -1070,7 +1070,7 @@
     state.live = null;
     // Thi dua tren dien thoai: so lieu chot cuoi cung cho man chua bai
     p.then(function (d) {
-      if (d && d.tk && state.nhipChua) { state.nhipChua.tk = d.tk; if ($('#lopChua')) veChua(); }
+      if (d && d.tk && state.nhipChua) { state.nhipChua.tk = d.tk; if (d.sai) state.nhipChua.sai = d.sai; if ($('#lopChua')) veChua(); }
     }).catch(function () { /* */ });
     if (!hienBxh) { p.catch(function () { /* */ }); return; }
     p.then(function (d) { veBxhCuoi(d.bxh || []); }).catch(function () { /* */ });
@@ -1422,7 +1422,7 @@
       if (state.live !== l || state.game !== 'nhip') return;
       l.info = d;
       // Dang xem thong ke giua cuoc thi: cap nhat so lieu, giu nguyen cau dang xem
-      if ($('#lopChua') && state.nhipChua && state.nhipChua.dangChoi) { state.nhipChua.tk = d.tk || []; veChua(); return; }
+      if ($('#lopChua') && state.nhipChua && state.nhipChua.dangChoi) { state.nhipChua.tk = d.tk || []; state.nhipChua.sai = d.sai || state.nhipChua.sai || []; veChua(); return; }
       renderNhip();
     }).catch(function () { /* mang chap chon: lan sau thu lai */ });
   }
@@ -1520,14 +1520,14 @@
         });
         $('#lopNhipChua').addEventListener('click', function () {
           var moi = (state.live && state.live.info) || d;
-          state.nhipChua = { cau: l.cau || [], tk: moi.tk || [], i: 0, lo: false, xem: 'tong', dangChoi: true };
+          state.nhipChua = { cau: l.cau || [], tk: moi.tk || [], sai: moi.sai || [], i: 0, lo: false, xem: 'tong', dangChoi: true };
           veChua();
         });
         $('#lopNhipEnd').addEventListener('click', function () {
           var moi = (state.live && state.live.info) || d; // so lieu moi nhat, khong phai luc dung khung
           if (moi.soXong < moi.soHs && !confirm('Còn bạn chưa làm xong. Kết thúc luôn?')) return;
           // Giu bo cau + thong ke de chua bai sau khi ket thuc (so lieu chot khi may chu tra ve)
-          state.nhipChua = { cau: l.cau || [], tk: moi.tk || [], i: 0, lo: false, xem: 'tong' };
+          state.nhipChua = { cau: l.cau || [], tk: moi.tk || [], sai: moi.sai || [], i: 0, lo: false, xem: 'tong' };
           liveKetThuc(true);
           renderNhip();
         });
@@ -1673,6 +1673,7 @@
               '<span class="lop-chua-n"><b>' + n + '</b> bạn<small>' + pt + '%</small></span></div>';
           }).join('') + '</div>' +
           (cc.lo && c.why ? '<p class="lop-chua-why">💡 ' + esc(c.why) + '</p>' : '') +
+          htmlChuaSai(cc, i, c) +
         '</div>' +
         '<div class="lop-stage-actions">' +
           '<button type="button" class="lop-act ghost" data-chua="truoc"' + (i ? '' : ' disabled') + '>← Câu trước</button>' +
@@ -1691,9 +1692,29 @@
       b.addEventListener('click', function () { chuaLam(b.getAttribute('data-chua')); });
     });
   }
+  // Cac ban lam sai cau nay va sai the nao (may chu live.js p.sai): gop theo cau tra loi giong nhau.
+  // Ten cac ban an mac dinh (man chieu ca lop cung xem) — co bam "👤 Hiện tên" moi hien.
+  function htmlChuaSai(cc, i, c) {
+    var ds = (cc.sai && cc.sai[i]) || [];
+    if (!ds.length || !cc.lo) return ''; // hien sau khi co bam Hien dap an
+    var nhom = {}, thuTu = [];
+    ds.forEach(function (x) {
+      var k = String(x.tl || '').trim() || (c.k === 'noi' ? '(nối sai)' : '(chưa trả lời)');
+      if (!nhom[k]) { nhom[k] = []; thuTu.push(k); }
+      nhom[k].push(x.ten);
+    });
+    thuTu.sort(function (a, b) { return nhom[b].length - nhom[a].length; });
+    return '<div class="lop-chua-sai"><div class="lop-chua-sai-dau"><b>❌ Các bạn làm sai (' + ds.length + ')</b>' +
+      '<button type="button" class="lop-act ghost lop-chua-ten-nut" data-chua="ten">' + (cc.hienTen ? '🙈 Ẩn tên' : '👤 Hiện tên') + '</button></div>' +
+      '<ul>' + thuTu.map(function (k) {
+        return '<li><span class="lop-chua-sai-tl" lang="zh">' + esc(k) + '</span><b>' + nhom[k].length + ' bạn</b>' +
+          (cc.hienTen ? '<small>' + nhom[k].map(esc).join(', ') + '</small>' : '') + '</li>';
+      }).join('') + '</ul></div>';
+  }
   function chuaLam(k) {
     var cc = state.nhipChua;
     if (!cc) return;
+    if (k === 'ten') { cc.hienTen = !cc.hienTen; veChua(); return; }
     if (k === 'dong') {
       // Dang thi: ve lai khung leo nui; da ket thuc: ve man ket thuc
       if (cc.dangChoi && state.live) state.live.ve = '';

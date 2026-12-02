@@ -674,6 +674,7 @@ module.exports = function gan(app, tuy) {
     p.ds = ds;
     // Thong ke chua bai: moi cau dem so ban chon tung dap an (xep / noi: [dung, sai])
     p.tk = ds.map(CauHoi.tkMoi);
+    p.sai = ds.map(() => []); // Chua bai: [{ ten, tl }] — bao nhieu ban sai, sai the nao (co giao xem tren man chieu)
     p.pha = 'choi';
     p.batDau = Date.now();
     for (const h of p.hs.values()) { h.diem = 0; h.chuoi = 0; giaoBo(p, h); }
@@ -733,7 +734,7 @@ module.exports = function gan(app, tuy) {
     p.pha = 'het';
     if (p.hsChu) p.hdLuc = Date.now();
     if (p.kieu === 'tro') return res.json({ ok: true, bxh: bxhTro(p), to: dsTo(p) });
-    res.json({ ok: true, bxh: bangXepHang(p).slice(0, 10), tk: tuLam(p) ? (p.tk || null) : undefined });
+    res.json({ ok: true, bxh: bangXepHang(p).slice(0, 10), tk: tuLam(p) ? (p.tk || null) : undefined, sai: tuLam(p) ? (p.sai || null) : undefined });
   });
 
   app.post('/api/live/:ma/duoi', (req, res) => {
@@ -793,7 +794,7 @@ module.exports = function gan(app, tuy) {
         conLai: p.han && p.pha === 'choi' ? Math.max(0, p.hetLuc - Date.now()) : 0 } : null;
       return res.json(Object.assign({ kieu: p.kieu, pha: p.pha, soHs: p.hs.size, tong: p.ds ? p.ds.length : 0, batDau: p.batDau, moc: p.moc || 0,
         ds: [...p.hs.values()].sort((a, b) => a.vao - b.vao).map((h) => ({ pid: h.pid, ten: h.ten, lv: h.lv || '' })),
-        soXong: bxh.filter((r) => r.xong).length, bxh, su: p.su || [], tk: p.tk || null }, hsPhu));
+        soXong: bxh.filter((r) => r.xong).length, bxh, su: p.su || [], tk: p.tk || null, sai: p.sai || null }, hsPhu));
     }
     res.json({
       pha: p.pha, qid: p.qid, soHs: p.hs.size, daTL,
@@ -902,6 +903,7 @@ module.exports = function gan(app, tuy) {
       if (p.hsChu) p.hdLuc = Date.now();
       const dung = kq.dung;
       if (p.tk && p.tk[h.thuTu[h.i]]) p.tk[h.thuTu[h.i]][kq.o]++;
+      if (!kq.dung && p.sai && p.sai[h.thuTu[h.i]] && p.sai[h.thuTu[h.i]].length < 80) p.sai[h.thuTu[h.i]].push({ ten: h.ten, tl: CauHoi.moTaTl(c, b) });
       const truoc = thuTuPid(p);
       let cong = 0;
       if (dung) {

@@ -2520,3 +2520,14 @@ a.lop-test-card { text-decoration: none; }
   .lop-thi-bang-mui { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .lop-thi-bang { transition: none; } }
+
+/* Chua bai: cac ban lam sai + sai the nao (2026-12-02, co giao: "hien dap an cac ban lam sai") */
+.lop-chua-sai { margin: clamp(10px, 1.6vh, 16px) 0 0; padding: 12px 16px; border-radius: 14px; background: #fdebe7; border: 2px solid rgba(200, 55, 45, 0.25); }
+.lop-chua-sai-dau { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.lop-chua-sai-dau b { color: #a52a22; font-size: clamp(1rem, 1.6vw, 1.25rem); }
+.lop-chua-ten-nut { padding: 6px 12px; font-size: 0.9rem; }
+.lop-chua-sai ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 32vh; overflow-y: auto; }
+.lop-chua-sai li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 8px 12px; border-radius: 10px; background: #fff; }
+.lop-chua-sai-tl { font-family: 'Noto Serif SC', 'Be Vietnam Pro', serif; font-size: clamp(1.05rem, 1.8vw, 1.4rem); font-weight: 600; flex: 1 1 auto; }
+.lop-chua-sai li b { color: #a52a22; white-space: nowrap; }
+.lop-chua-sai li small { flex-basis: 100%; color: #6b5d6e; font-size: 0.95rem; }

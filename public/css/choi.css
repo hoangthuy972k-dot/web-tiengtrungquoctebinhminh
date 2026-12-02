@@ -379,3 +379,15 @@ body.ch-rc .ch-cau { border-top-color: #2a3fae; }
 }
 .ch-chan-bao { flex: 1; min-width: 0; color: var(--do); font-weight: 800; font-size: .92rem; line-height: 1.25; animation: chPop .3s ease; }
 .ch-chan-bao[hidden] { display: none; }
+
+/* Xem lai cau sai sau khi lam xong (choi.js veSai) */
+.ch-sai { margin: 14px 0 0; padding: 12px 14px; border-radius: 16px; background: #fff; border: 2px solid rgba(43, 29, 58, 0.15); text-align: left; color: #2b1d3a; }
+.ch-sai summary { font-weight: 800; cursor: pointer; font-size: 1.02rem; }
+.ch-sai ol { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 10px; max-height: 55vh; overflow-y: auto; }
+.ch-sai li { padding: 8px 10px; border-radius: 12px; background: #fdf6ec; }
+.ch-sai-de { margin: 0 0 4px; font-family: 'Noto Serif SC', 'Be Vietnam Pro', serif; font-size: 1.1rem; font-weight: 600; }
+.ch-sai-em { margin: 0; color: #c8372d; font-size: 0.92rem; }
+.ch-sai-em span { font-weight: 700; }
+.ch-sai-dung { margin: 2px 0 0; color: #2f8f6a; font-size: 0.92rem; }
+.ch-sai-why { margin: 4px 0 0; color: #6b5d6e; font-size: 0.88rem; }
+.ch-sai-het { text-align: center; font-weight: 800; background: #e4f5ec; border-color: #2f8f6a; }

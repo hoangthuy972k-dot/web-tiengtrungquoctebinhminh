@@ -10181,3 +10181,30 @@ html:has(.modal-overlay.is-open) .hw-fab-stack { display: none; }
 .wb-cuoi-link { background: none; border: 0; padding: 0; font: inherit; color: var(--color-primary, #c8372d); text-decoration: underline; cursor: pointer; }
 .wb-cuoi-nop { min-height: 48px; padding: 0 24px; font-size: 1rem; }
 @media (max-width: 560px) { .wb-cuoi-nop { width: 100%; } }
+
+/* ===== Sach bai tap — bo cuc de nhin hon (2026-12-03, co giao: chu bi cat, hinh nho, thanh tien do bi che) ===== */
+/* Chon thanh dieu: o dap an toi thieu 104px -> pinyin dai (shàngwǔ, dàxuésheng) xuong 2 hang thay vi bi cat */
+.wb-tonemc-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.wb-tonemc-opts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 104px), 1fr)); }
+.wb-tonemc-opt { font-size: clamp(1.05rem, 1.6vw, 1.2rem); line-height: 1.25; overflow-wrap: anywhere; white-space: normal; padding: 10px 8px; }
+/* Thanh "Da lam x/y" va o audio deu dinh tren dau: audio nam ngay duoi thanh tien do, khong de len nhau */
+#workbookPractice:has(#wbProgress:not([hidden])) .wb-audio-box { top: calc(var(--header-h) + 74px); }
+/* De kiem tra (mo phong de thi): 2 cot tren man hinh rong, hinh to hon, chu dap an to hon */
+@media (min-width: 1000px) {
+  .mt-q-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  /* tieu de Phan 1/2… va bang hinh dung chung cho ca nhom cau: trai ca hang */
+  .mt-q-list > :not(.mt-q) { grid-column: 1 / -1; }
+}
+.mt-opt.mt-opt-pic { width: clamp(96px, 30%, 170px); }
+.mt-q-opts { gap: 10px; }
+.mt-opt-key { width: 24px; height: 24px; font-size: 0.8rem; }
+.mt-opt.mt-opt-text { min-height: 48px; padding: 8px 14px; }
+.mt-opt-body .hanzi { font-size: clamp(1.05rem, 1.8vw, 1.25rem); }
+.mt-q-prompt .hanzi { font-size: clamp(1.1rem, 1.8vw, 1.3rem); }
+@media (max-width: 640px) {
+  .mt-q { padding: 10px; gap: 8px; }
+  .mt-q-opts .mt-opt.mt-opt-pic { width: calc((100% - 20px) / 3); }
+}
+@media (max-width: 640px) {
+  #workbookPractice:has(#wbProgress:not([hidden])) .wb-audio-box { top: calc(var(--header-h) + 112px); }
+}

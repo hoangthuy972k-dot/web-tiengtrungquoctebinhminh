@@ -340,3 +340,6 @@ svg { flex-shrink: 0; }
   .t3-kq-phan-3 { grid-template-columns: 1fr; }
   .t3-doan { max-height: 38vh; }
 }
+
+/* Dap an em dang chon: vien dam (2026-12-03) */
+.t3-op.is-chon { box-shadow: 0 0 0 3px var(--t3-red); }

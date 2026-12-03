@@ -10208,3 +10208,11 @@ html:has(.modal-overlay.is-open) .hw-fab-stack { display: none; }
 @media (max-width: 640px) {
   #workbookPractice:has(#wbProgress:not([hidden])) .wb-audio-box { top: calc(var(--header-h) + 112px); }
 }
+
+/* Dap an em dang chon: vien dam (them vong cung mau ben ngoai, khong lam xo nut) — 2026-12-03 co giao yeu cau */
+.mt-opt.is-selected { border-color: var(--lop-chon, #c8372d); box-shadow: 0 0 0 3px var(--lop-chon, #c8372d); }
+.mt-opt.is-selected .mt-opt-key { background: var(--lop-chon, #c8372d); color: #fff; }
+.mt-opt.is-correct { box-shadow: 0 0 0 3px var(--color-green-600); }
+.mt-opt.is-wrong { box-shadow: 0 0 0 3px var(--color-red-600); }
+.wb-tonemc-opt.is-correct { box-shadow: 0 0 0 2px var(--color-green-600); }
+.wb-tonemc-opt.is-wrong { box-shadow: 0 0 0 2px var(--color-red-600); }

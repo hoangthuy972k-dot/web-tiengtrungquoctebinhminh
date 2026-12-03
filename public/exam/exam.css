@@ -820,3 +820,8 @@ body.ex-xem .ex-explain .ans.ex-xem-bad { color: var(--ex-red); }
 .ex-nop-cuoi { background: #fff3d6; }
 .ex-nop-cuoi button { background: var(--ex-navy); color: #fff; font-size: 1.02rem; padding: 12px 22px; }
 @media (max-width: 560px) { .ex-nop-cuoi { flex-wrap: wrap; } .ex-nop-cuoi button { margin-left: 0; width: 100%; } }
+
+/* Dap an em dang chon: vien dam (2026-12-03) */
+.ex-opt.sel, .ex-tf.sel, .ex-letter.sel { box-shadow: 0 0 0 3px var(--ex-navy); }
+.ex-opt.ok { box-shadow: 0 0 0 3px var(--ex-green); }
+.ex-opt.bad { box-shadow: 0 0 0 3px var(--ex-red); }

@@ -10216,3 +10216,10 @@ html:has(.modal-overlay.is-open) .hw-fab-stack { display: none; }
 .mt-opt.is-wrong { box-shadow: 0 0 0 3px var(--color-red-600); }
 .wb-tonemc-opt.is-correct { box-shadow: 0 0 0 2px var(--color-green-600); }
 .wb-tonemc-opt.is-wrong { box-shadow: 0 0 0 2px var(--color-red-600); }
+
+/* Ngan tu dung chung (A 条, B 因为…) trong de kiem tra: chu to, xep thanh o hang ngang de nhin (2026-12-03) */
+.mt-bank:not(.mt-bank-pic) { display: flex; flex-direction: row; flex-wrap: wrap; gap: 10px 12px; margin: 8px 0 14px; padding: 12px; }
+.mt-bank-item { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 14px; background: var(--lop-giay, #fffdf8); border: 2px solid var(--lop-o, #eadbc6); }
+.mt-bank-item > b { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--lop-nhan, #3a2a24); color: var(--lop-nhan-chu, #ffd98a); font-size: 0.95rem; flex: none; }
+.mt-bank-item .hanzi { font-size: clamp(1.35rem, 2.4vw, 1.7rem); font-weight: 600; line-height: 1.2; }
+.mt-bank-item .mt-opt-py { display: block; font-size: 0.85rem; }

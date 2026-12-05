@@ -100,7 +100,7 @@ window.NT_HUONGDAN = {
     cho: { ten: 'Chợ nông sản 农贸市场 (nóngmào shìchǎng)', ic: '📈', nhom: 'mua', tn: 'cho', tom: 'Giá lên xuống theo cả lớp mua bán.',
       de: 'Bán nông sản lúc giá cao và mua hạt giống, đường, muối, thức ăn chăn nuôi.',
       buoc: [['📊', 'Thẻ Bảng giá: ▲ là giá đang tăng, ▼ là đang giảm so với hôm qua.'], ['💰', 'Thẻ Bán: chọn món, chọn số lượng, rồi chọn đúng tên chữ Hán (sai chỉ được 70%).'], ['🛒', 'Thẻ Mua: hạt giống (gieo không tốn xu), đường, muối, thức ăn chăn nuôi.'], ['🔄', 'Cả lớp bán nhiều thì giá giảm, mua nhiều thì giá tăng — mỗi giờ cập nhật một lần.']],
-      meo: 'Bán ở chợ vẫn tính hạn mức ngày: 30 xu + 10 xu cho mỗi sao học hôm nay.', mo: { bang: 'kt-mk' } },
+      meo: 'Bán ở chợ vẫn tính hạn mức ngày: 30 xu + 10 xu cho mỗi sao học hôm nay + 3 xu cho mỗi câu đúng trong nông trại (tối đa +120 xu).', mo: { bang: 'kt-mk' } },
     tiem: { ten: 'Cửa hàng riêng 我的小店 (wǒ de xiǎodiàn)', ic: '🏬', nhom: 'mua', tn: 'tiem', tom: 'Mở tiệm bán hàng cho bạn cùng lớp.',
       de: 'Tự bày hàng bán cho các bạn và mua hàng ở tiệm của bạn.',
       buoc: [['🏪', 'Thẻ “Tiệm của em”: chọn món trong kho, số lượng và giá.'], ['⚖️', 'Giá chỉ được cao hoặc thấp hơn giá chợ tối đa 30%.'], ['🧑‍🤝‍🧑', 'Bạn mua thì em nhận xu (chợ thu phí 5%). Sau 48 giờ chưa ai mua, hàng tự về kho.'], ['🛍️', 'Thẻ “Tiệm các bạn”: mỗi ngày em mua được tối đa 5 lần.']],

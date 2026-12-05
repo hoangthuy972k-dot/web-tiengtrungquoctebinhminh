@@ -5005,7 +5005,7 @@
           if (k.sai && k.thuLai) { tieng('sai'); bao('不对！Chưa đúng món — đọc lại câu thương lái nói rồi chọn lại nhé (còn ' + k.thuLai + ' lần).', 'loi'); }
           else if (k.sai) { tieng('sai'); bao('不对！Thương lái cần ' + m.vn + ' ' + m.zh + ' — em chọn nhầm rồi.', 'loi'); }
           else if (k.n > 0) { tieng('xu'); bao('Bán cho thương lái ' + k.n + ' ' + m.vn + ' ' + m.zh + ' · +' + k.xu + ' xu!'); doc(m.zh); }
-          else { tieng('dung'); bao(k.ly === 'kho' ? 'Đúng rồi: ' + m.zh + ' ' + m.py + ' — ' + m.vn + '! Nhưng kho em chưa có món này.' : k.ly === 'hanmuc' ? 'Đúng rồi! Nhưng hạn mức bán hôm nay (' + k.toiDa + ' xu) đã hết — học thêm sao để bán tiếp: mỗi sao +10 xu hạn mức.' : 'Đúng rồi, nhưng thương lái đã mua đủ món này.'); }
+          else { tieng('dung'); bao(k.ly === 'kho' ? 'Đúng rồi: ' + m.zh + ' ' + m.py + ' — ' + m.vn + '! Nhưng kho em chưa có món này.' : k.ly === 'hanmuc' ? 'Đúng rồi! Nhưng hạn mức bán hôm nay (' + k.toiDa + ' xu) đã hết — học thêm để bán tiếp: mỗi sao +10 xu, mỗi câu đúng trong nông trại +3 xu hạn mức.' : 'Đúng rồi, nhưng thương lái đã mua đủ món này.'); }
           if (k.st) nhanTrangThai(k.st);
           TL.d.tl = k.tl;
           veTlNoi(than);

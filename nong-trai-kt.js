@@ -93,7 +93,7 @@ module.exports = function ganKinhTe(app, d, h, c) {
     const pv = await c.phamVi(me);
     const [m, f] = await Promise.all([docMk(pv.k), h.doc(me)]);
     const hm = await h.hanMuc(me, f);
-    res.json(Object.assign(bangGia(m), { pham: pv.ten, hm: { con: hm.con, toiDa: hm.toiDa }, sau: Math.max(0, m.t + MK_GIO - now()), kho: f.kho, hat: f.hat || {}, xu: f.xu }));
+    res.json(Object.assign(bangGia(m), { pham: pv.ten, hm: { con: hm.con, toiDa: hm.toiDa, cauNT: hm.cauNT || 0, thuongNT: hm.thuongNT || 0 }, sau: Math.max(0, m.t + MK_GIO - now()), kho: f.kho, hat: f.hat || {}, xu: f.xu }));
   }));
   app.post('/api/farm/mk/ban', d.requireAuth, d.asyncRoute(async (req, res) => {
     const me = req.user.id, b = req.body || {}, k = String(b.k || ''), muon = Math.floor(Number(b.n) || 0);

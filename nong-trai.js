@@ -360,6 +360,13 @@ const HOC_VI = [
 ];
 // Ban cho cua hang: goi dung ten tieng Trung +10%, sai chi 70%; han muc xu/ngay = 30 + 10 x sao hoc hom nay
 const BAN_CO_BAN = 30, BAN_MOI_SAO = 10;
+// Hoc trong nong trai cung mo han muc (2026-12-05, hoc sinh xin: "hoc trong nong trai cung tang han muc"):
+// moi cau tra loi DUNG trong nong trai (thu thach chu Han, ho cau, thien tai, giup ban, ... — moi cau di qua ghiOn)
+// = +BAN_MOI_CAU xu han muc ban hom nay, toi da BAN_CAU_TOI_DA xu / ngay (bang 12 sao hoc). 1 sao hoc van = +10 xu.
+const BAN_MOI_CAU = 3, BAN_CAU_TOI_DA = 120;
+const ngayVN = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+function cauDungHomNay(f) { return f && f.hocNT && f.hocNT.d === ngayVN() ? f.hocNT.n || 0 : 0; }
+function thuongHocNT(f) { return Math.min(BAN_CAU_TOI_DA, BAN_MOI_CAU * cauDungHomNay(f)); }
 // tren cap 30 han muc nhan them heSoBanCap (1%/cap, toi da ×1,7) — hang cap cao dat hon nhung van phai hoc moi ban duoc
 const toiDaBan = (homNay, lv) => Math.round((BAN_CO_BAN + BAN_MOI_SAO * homNay) * heSoBanCap(lv || 1));
 
@@ -764,6 +771,7 @@ const giaiCua = (lv) => GIAI.findIndex((g) => lv >= g.tu && lv <= g.den);
 const ON_NGAY = [0, 1, 3, 7, 14, 30];
 function ghiOn(f, zh, dung) {
   if (!zh) return;
+  if (dung) { const ng = ngayVN(); f.hocNT = { d: ng, n: (f.hocNT && f.hocNT.d === ng ? f.hocNT.n || 0 : 0) + 1 }; }
   f.on = f.on || {};
   const x = f.on[zh] || [0, 0];
   const hop = dung ? Math.min(ON_NGAY.length - 1, x[0] + 1) : 0;
@@ -1205,8 +1213,8 @@ module.exports = function ganNongTrai(app, d) {
   // Han muc xu kiem tu BAN HANG moi ngay (cua hang + thuong lai + nha hang + don lon): 30 + 10 x sao hoc hom nay
   async function hanMuc(userId, f) {
     const homNay = saoHoc(await d.loadStar(userId)).homNay;
-    const toiDa = toiDaBan(homNay, lvTuXp(f.xp));
-    return { toiDa, con: Math.max(0, toiDa - daBanHomNay(f)), homNay };
+    const toiDa = toiDaBan(homNay, lvTuXp(f.xp)) + thuongHocNT(f);
+    return { toiDa, con: Math.max(0, toiDa - daBanHomNay(f)), homNay, cauNT: cauDungHomNay(f), thuongNT: thuongHocNT(f) };
   }
   function ghiBanNgay(f, xu) { f.banNgay = { d: d.vnDayKey(), xu: daBanHomNay(f) + xu }; ghiThuNhap(f, xu); }
   // Thu nhap tu BAN HANG trong tuan VN (tinh thue thu nhap — nong-trai-thue.js): giu tuan nay + tuan truoc
@@ -1295,7 +1303,7 @@ module.exports = function ganNongTrai(app, d) {
       vq: vongQuay(f, sh.homNay),
       nv: nhiemVu(f, sh.homNay, lv),
       cau: moiCa({ n: f.hc && f.hc.d === ngay ? f.hc.n || 0 : 0 }, sh.homNay),
-      ban: { da: daBanHomNay(f), toiDa: toiDaBan(sh.homNay, lv) }, x2thu: !!f.x2thu,
+      ban: { da: daBanHomNay(f), toiDa: toiDaBan(sh.homNay, lv) + thuongHocNT(f), cauNT: cauDungHomNay(f), thuongNT: thuongHocNT(f), moiCau: BAN_MOI_CAU, cauToiDa: BAN_CAU_TOI_DA }, x2thu: !!f.x2thu,
       the: soThe(f), theMoc: f.theMoc || 0,
       xu: f.xu, xp: f.xp, lv, xpLv: xpCuaLv(lv), xpSau: lv >= LV_TOI_DA ? xpCuaLv(lv) : xpCuaLv(lv + 1),
       bac: bacCua(lv), lvMax: LV_TOI_DA, capMoi: Array.isArray(f.capLs) ? f.capLs : [], doKho: doKho(lv),
@@ -1511,8 +1519,8 @@ module.exports = function ganNongTrai(app, d) {
       const goiDung = String(b.goi || '') === SP[k].zh;
       const tien = Math.max(1, Math.round(SP[k].ban * n * (goiDung ? 1.1 : 0.7) * heSoCua(tt, k) * heSoTai(f, 'ban') * heSoMoc(HE_SO_BAN, f, k)));
       const homNay = saoHoc(await d.loadStar(userId)).homNay;
-      const toiDa = toiDaBan(homNay, lv), da = daBanHomNay(f);
-      if (da + tien > toiDa) throw loi('Hạn mức bán cho cửa hàng hôm nay còn ' + Math.max(0, toiDa - da) + ' xu. Học thêm để mở rộng: mỗi sao học = +' + BAN_MOI_SAO + ' xu hạn mức!');
+      const toiDa = toiDaBan(homNay, lv) + thuongHocNT(f), da = daBanHomNay(f);
+      if (da + tien > toiDa) throw loi('Hạn mức bán cho cửa hàng hôm nay còn ' + Math.max(0, toiDa - da) + ' xu. Học thêm để mở rộng: mỗi sao học = +' + BAN_MOI_SAO + ' xu, mỗi câu đúng trong nông trại = +' + BAN_MOI_CAU + ' xu hạn mức!');
       f.banNgay = { d: ngay, xu: da + tien };
       ghiThuNhap(f, tien);
       f.kho[k] -= n;
@@ -1762,7 +1770,7 @@ module.exports = function ganNongTrai(app, d) {
       f.kho[o.m] -= 1;
       if (!f.kho[o.m]) delete f.kho[o.m];
       const hm = await hanMuc(userId, f);
-      if (hm.con < 1) throw loi('Hạn mức bán hôm nay đã hết (' + hm.toiDa + ' xu) — học thêm sao để phục vụ tiếp: mỗi sao = +' + BAN_MOI_SAO + ' xu hạn mức!');
+      if (hm.con < 1) throw loi('Hạn mức bán hôm nay đã hết (' + hm.toiDa + ' xu) — học thêm để phục vụ tiếp: mỗi sao = +' + BAN_MOI_SAO + ' xu, mỗi câu đúng trong nông trại = +' + BAN_MOI_CAU + ' xu hạn mức!');
       o.xong = 1;
       const tra = Math.min(o.xu, hm.con);
       ghiBanNgay(f, tra);
@@ -1817,7 +1825,7 @@ module.exports = function ganNongTrai(app, d) {
   }
 
   const CATALOG = { VQ_X2_O, CAY_HIEM, MO_TN, GIAI, KHIEN_SAO, CA, CA_BAC, VQ_O, VQ_MOC, CAN_TOI_DA, CAN_SL_TOI_DA, MON, LUONG, LUONG_PY, CAY, CON, SP, TT, NHA, KHO, O_DAT, DAT, THU_MOI_O, CON_TOI_DA, O_MIEN_PHI, LOI_CHAO, GIUP_NGAY, SAP_SL_TOI_DA, NV_SAO, XU_MOI_SAO, RUONG,
-    MOC_THE, HOC_VI, THE_DUNG, BAN_CO_BAN, BAN_MOI_SAO, TAI, TAI_GIUP_XU,
+    MOC_THE, HOC_VI, THE_DUNG, BAN_CO_BAN, BAN_MOI_SAO, BAN_MOI_CAU, BAN_CAU_TOI_DA, TAI, TAI_GIUP_XU,
     TIN_TU, TIN_MAU, TIN_HOI, TIN_BAN_NGAY, QUA_NGAY,
     BAC, XP_LV, LV_TOI_DA, LV_CU, MOC_CAP, DO_KHO, XU_BAC, NOEL: Noel.CAT };
 

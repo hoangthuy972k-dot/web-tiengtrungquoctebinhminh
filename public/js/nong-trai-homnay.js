@@ -66,7 +66,7 @@
         muc = Math.min.apply(null, cho.map(function (m) { return m.sao; }));
         cho.forEach(function (m) { if (m.sao === muc) ly.push(m.ly); });
       }
-      if (banHet) { if (!muc) muc = homNay + 5; ly.push('mở thêm hạn mức bán (mỗi sao +10 xu)'); }
+      if (banHet) { if (!muc) muc = homNay + 5; ly.push('mở thêm hạn mức bán (mỗi sao +10 xu, mỗi câu đúng trong nông trại +3 xu)'); }
     }
     if (muc > homNay) {
       hocItem = { k: 'hoc', hoc: true, hinh: img('tb-hoc'), b: 'Học thêm ' + (muc - homNay) + ' sao',

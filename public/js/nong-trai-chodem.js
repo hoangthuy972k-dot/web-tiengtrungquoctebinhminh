@@ -276,7 +276,7 @@
     } else if (r.dung) {
       h += '<h3>🎉 Bán được hàng!</h3><p class="cd-tien">' + img('ic-xu') + ' <b>+' + r.xu + ' xu</b> <small>(' + r.goc + ' xu giá chợ đêm' +
         (r.boaLg ? ' + ' + r.boaLg + ' boa vì đúng lượng từ' : '') + (r.boaGia ? ' + ' + r.boaGia + ' boa vì trả lời đúng giá' : '') + ') · +' + r.xp + ' XP</small></p>';
-      if (r.catHanMuc > 0) h += '<p class="cd-nho">Hạn mức bán hôm nay chỉ còn đủ cho ' + r.xu + ' xu (thiếu ' + r.catHanMuc + ') — học thêm sao để mở rộng hạn mức nhé!</p>';
+      if (r.catHanMuc > 0) h += '<p class="cd-nho">Hạn mức bán hôm nay chỉ còn đủ cho ' + r.xu + ' xu (thiếu ' + r.catHanMuc + ') — học thêm sao (+10 xu) hoặc trả lời đúng câu hỏi trong nông trại (+3 xu) để mở rộng hạn mức nhé!</p>';
       if (r.dungLg === false) h += '<p class="cd-nho">💡 Lượng từ đúng là <b lang="zh">' + esc(r.dap.l) + '</b> ' + esc(r.dap.lPy) + ' (' + esc(r.dap.lVn) + ') — đúng lượng từ thì khách boa thêm.</p>';
       if (r.giaDap && !r.giaDung) h += '<p class="cd-nho">💡 ' + (r.boQua ? 'Câu trả lời giá' : 'Giá đúng là') + ': <b lang="zh" data-cd-doc="' + esc(r.giaDap.zh) + '">' + esc(r.giaDap.zh) + '</b> ' + esc(r.giaDap.py) + ' (' + r.giaDap.v + ' xu)</p>';
       h += htmlDap(r.dap, true);

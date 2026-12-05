@@ -330,7 +330,7 @@
     var tab = N.bangDang().tab || 'bang', d = MK.d;
     N.datTab([['bang', '📈 Bảng giá'], ['ban', '💰 Bán'], ['mua', '🛒 Mua']], tab);
     if (!d) { than.innerHTML = '<p class="nt-trong">Đang xem giá…</p>'; return; }
-    var dau = N.htmlGt('cho') + '<p class="kt-mk-dau">Chợ ' + esc(d.pham) + ' · giá cập nhật sau ' + dongHo(bayGio() + d.sau) + ' · hạn mức bán hôm nay còn <b>' + d.hm.con + '</b>/' + d.hm.toiDa + ' xu</p>';
+    var dau = N.htmlGt('cho') + '<p class="kt-mk-dau">Chợ ' + esc(d.pham) + ' · giá cập nhật sau ' + dongHo(bayGio() + d.sau) + ' · hạn mức bán hôm nay còn <b>' + d.hm.con + '</b>/' + d.hm.toiDa + ' xu' + (d.hm.thuongNT ? ' <small>(có +' + d.hm.thuongNT + ' xu nhờ ' + d.hm.cauNT + ' câu đúng trong nông trại)</small>' : '') + '</p>';
     if (tab === 'bang') {
       var dong = function (x) {
         var m = tenSp(x.k);

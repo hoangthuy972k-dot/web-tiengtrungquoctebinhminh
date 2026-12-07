@@ -402,3 +402,25 @@ body.nt .nt-vat:active, body.nt .kt-ncf-nut:active, body.nt .kt-bd-vung:active {
 .kt-tn-zh { display: inline-block; padding: 0 7px; border-radius: 999px; background: #e8f7df; border: 2px solid var(--vien); font-size: 0.74rem; font-weight: 800; }
 .kt-tn-nut { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2px; font-size: 0.84rem; }
 .kt-tn-an { color: var(--mo); }
+
+/* Hieu ung theo thao tac (nong-trai-fx.js 2026-12-07): dat tung, mam, giot nuoc, gon, tim, bui */
+.fx-dat { width: 13px; height: 11px; border-radius: 45% 55% 50% 50%; background: #a8743a; border: 2px solid var(--vien, #2b1d3a); }
+.fx-than { width: 5px; height: 20px; border-radius: 3px; background: #4fb04a; border: 1.5px solid var(--vien, #2b1d3a); transform-origin: 50% 100%; }
+.fx-la { width: 22px; height: 14px; border-radius: 100% 0 100% 0; background: #7be06a; border: 2px solid var(--vien, #2b1d3a); }
+.fx-la.phai { border-radius: 0 100% 0 100%; }
+.fx-giot { width: 9px; height: 13px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: #6ec6ff; border: 1.5px solid #2b6ea8; box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.6); }
+.fx-giot.nho { width: 6px; height: 6px; border-radius: 50%; }
+.fx-gon { width: 46px; height: 22px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.9); box-sizing: border-box; }
+.fx-gon.nuoc { border-color: #6ec6ff; width: 54px; height: 24px; }
+.fx-gon.bui { border-color: rgba(190, 160, 120, 0.8); width: 60px; height: 22px; }
+.fx-tim { color: #ff5d8a; font-size: 20px; line-height: 1; text-shadow: 0 0 0 #fff, 0 1.5px 0 var(--vien, #2b1d3a), 1.5px 0 0 var(--vien, #2b1d3a), -1.5px 0 0 var(--vien, #2b1d3a), 0 -1.5px 0 var(--vien, #2b1d3a); }
+.fx-bui { width: 18px; height: 18px; border-radius: 50%; background: #f3e6cd; box-shadow: inset -2px -2px 0 rgba(180, 150, 110, 0.5); }
+/* bam vao do vat: lun nhe nhu nut that */
+#ntDat .nt-vat:active .nt-hinh { scale: 0.94; transition: scale 0.08s; }
+/* cay chin / vat nuoi co san pham: sao lap lanh nho de de thay */
+body:not(.nt-ng) #ntDat .nt-vat.tt-chin::after, body:not(.nt-ng) #ntDat .nt-vat.tt-xong::after {
+  content: '✦'; position: absolute; right: 8%; top: 2%; z-index: 3; pointer-events: none;
+  color: #ffc83d; font-size: clamp(11px, 28%, 18px); line-height: 1; text-shadow: 0 0 2px #fff, 0 1px 0 var(--vien, #2b1d3a);
+  animation: fx-nhap-nhay 1.5s ease-in-out infinite;
+}
+@keyframes fx-nhap-nhay { 0%, 100% { transform: scale(0.4) rotate(0deg); opacity: 0.2; } 50% { transform: scale(1.15) rotate(40deg); opacity: 1; } }

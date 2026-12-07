@@ -147,7 +147,100 @@ window.NTFX = (function () {
   }
   // An mung ngan (qua vong quay, thu hang nha may, thang dau gia, qua tram, qua cot truyen)
   function mung(noi, lon) { var p = tam(noi); phao(p, lon ? 18 : 10); lapLanh(p, lon ? 7 : 4); }
-  return { phao: phao, lapLanh: lapLanh, xuBay: xuBay, demLen: demLen, nhay: nhay, rung: rung, xanh: xanh, chuBay: chuBay, chuoi: chuoi,
+
+  /* ---- Hieu ung cho tung thao tac tren nong trai (2026-12-07, co giao: "hieu ung nong trai hay cai thien") ---- */
+  var T50 = 'translate(-50%,-50%) ';
+  // Vong lan ra tu 1 diem (cham dat, nuoc gon, bui)
+  function vong(p, cls, to, ms, tre) {
+    hat('fx-gon ' + (cls || ''), p.x, p.y, [
+      { transform: T50 + 'scale(0.2)', opacity: 0.85 },
+      { transform: T50 + 'scale(' + (to || 1) + ')', opacity: 0 },
+    ], ms || 480, tre || 0);
+  }
+  // Gieo hat: dat tung len + mam xanh nay ra
+  function gieo(noi) {
+    var p = tam(noi);
+    for (var i = 0; i < 7; i++) {
+      var g = Math.PI + (i / 6) * Math.PI, d = 30 + Math.random() * 24, dx = Math.cos(g) * d, dy = Math.sin(g) * d * 1.1;
+      hat('fx-dat', p.x, p.y + 8, [
+        { transform: T50 + 'translate(0,0) scale(0.6)', opacity: 1 },
+        { transform: T50 + 'translate(' + dx.toFixed(0) + 'px,' + dy.toFixed(0) + 'px) scale(1)', opacity: 1, offset: 0.45 },
+        { transform: T50 + 'translate(' + (dx * 1.25).toFixed(0) + 'px,' + (dy + 26).toFixed(0) + 'px) scale(0.7)', opacity: 0 },
+      ], 620, i * 12);
+    }
+    // than mam + 2 la
+    hat('fx-than', p.x, p.y, [
+      { transform: T50 + 'translate(0,8px) scale(1,0)', opacity: 1 },
+      { transform: T50 + 'translate(0,-2px) scale(1,1.15)', opacity: 1, offset: 0.4 },
+      { transform: T50 + 'translate(0,0) scale(1,1)', opacity: 1, offset: 0.85 },
+      { transform: T50 + 'translate(0,0) scale(1,1)', opacity: 0 },
+    ], 1150, 160);
+    [-1, 1].forEach(function (c, i) {
+      hat('fx-la' + (c > 0 ? ' phai' : ''), p.x, p.y, [
+        { transform: T50 + 'translate(0,10px) scale(0) rotate(' + (c * 10) + 'deg)', opacity: 0 },
+        { transform: T50 + 'translate(' + (c * 11) + 'px,-16px) scale(1.3) rotate(' + (c * -24) + 'deg)', opacity: 1, offset: 0.45 },
+        { transform: T50 + 'translate(' + (c * 11) + 'px,-13px) scale(1) rotate(' + (c * -16) + 'deg)', opacity: 1, offset: 0.85 },
+        { transform: T50 + 'translate(' + (c * 11) + 'px,-13px) scale(1) rotate(' + (c * -16) + 'deg)', opacity: 0 },
+      ], 1050, 260 + i * 70);
+    });
+  }
+  // Tuoi nuoc: giot roi xuong + nuoc gon + giot ban
+  function nuoc(noi) {
+    var p = tam(noi);
+    for (var i = 0; i < 7; i++) {
+      var lx = (Math.random() - 0.5) * 44;
+      hat('fx-giot', p.x + lx, p.y, [
+        { transform: T50 + 'translate(0,-78px) scale(0.7)', opacity: 0 },
+        { transform: T50 + 'translate(0,-52px) scale(1)', opacity: 1, offset: 0.25 },
+        { transform: T50 + 'translate(0,2px) scale(1)', opacity: 1, offset: 0.9 },
+        { transform: T50 + 'translate(0,6px) scale(1.4,0.4)', opacity: 0 },
+      ], 430, i * 70);
+    }
+    vong({ x: p.x, y: p.y + 8 }, 'nuoc', 1.5, 560, 380);
+    vong({ x: p.x, y: p.y + 8 }, 'nuoc', 1, 520, 620);
+    for (var j = 0; j < 5; j++) {
+      var g = Math.PI + (j / 4) * Math.PI, d = 16 + Math.random() * 12;
+      hat('fx-giot nho', p.x, p.y + 6, [
+        { transform: T50 + 'scale(0.5)', opacity: 0 },
+        { transform: T50 + 'translate(' + (Math.cos(g) * d).toFixed(0) + 'px,' + (Math.sin(g) * d).toFixed(0) + 'px) scale(1)', opacity: 1, offset: 0.5 },
+        { transform: T50 + 'translate(' + (Math.cos(g) * d * 1.2).toFixed(0) + 'px,' + (Math.sin(g) * d + 14).toFixed(0) + 'px) scale(0.5)', opacity: 0 },
+      ], 420, 480 + j * 20);
+    }
+  }
+  // Cho an / cham soc: tim bay len
+  function tim(noi, n) {
+    var p = tam(noi);
+    n = Math.min(6, n || 4);
+    for (var i = 0; i < n; i++) {
+      var lx = (Math.random() - 0.5) * 46, lac = (Math.random() - 0.5) * 30;
+      hat('fx-tim', p.x + lx, p.y - 6, [
+        { transform: T50 + 'translate(0,0) scale(0.3)', opacity: 0 },
+        { transform: T50 + 'translate(' + (lac * 0.5).toFixed(0) + 'px,-22px) scale(1.15)', opacity: 1, offset: 0.3 },
+        { transform: T50 + 'translate(' + lac.toFixed(0) + 'px,-62px) scale(0.8)', opacity: 0 },
+      ], 900, i * 110, '♥');
+    }
+  }
+  // Dat / doi do: bui tan ra 2 ben + vong bui
+  function bui(noi) {
+    var p = tam(noi);
+    for (var i = 0; i < 8; i++) {
+      var c = i % 2 ? 1 : -1, d = 16 + Math.random() * 26;
+      hat('fx-bui', p.x, p.y, [
+        { transform: T50 + 'translate(0,0) scale(0.4)', opacity: 0.85 },
+        { transform: T50 + 'translate(' + (c * d).toFixed(0) + 'px,' + (-4 - Math.random() * 10).toFixed(0) + 'px) scale(1.2)', opacity: 0.6, offset: 0.5 },
+        { transform: T50 + 'translate(' + (c * d * 1.5).toFixed(0) + 'px,' + (-12 - Math.random() * 8).toFixed(0) + 'px) scale(1.7)', opacity: 0 },
+      ], 520, i * 14);
+    }
+    vong(p, 'bui', 1.4, 420);
+  }
+  // Cham vao nen dat: vong gon nhe
+  function gon(noi) { var p = tam(noi); vong(p, '', 1, 420); }
+  // 1 vat roi xuong roi nay (do vua dat / vua doi), hoac nhun nhay vui (con vat vua duoc cho an)
+  function roi(el) { chay(el, [{ translate: '0 -22px', scale: '1 1.06' }, { translate: '0 0', scale: '1.08 0.9', offset: 0.55 }, { translate: '0 -6px', scale: '0.98 1.03', offset: 0.78 }, { translate: '0 0', scale: '1 1' }], 420); }
+  function nhun(el) { chay(el, [{ translate: '0 0', scale: '1 1' }, { translate: '0 -14px', scale: '0.96 1.06', offset: 0.3 }, { translate: '0 0', scale: '1.08 0.92', offset: 0.55 }, { translate: '0 -7px', scale: '0.98 1.03', offset: 0.78 }, { translate: '0 0', scale: '1 1' }], 620); }
+  function lac(el) { chay(el, [{ rotate: '0deg' }, { rotate: '-7deg', offset: 0.2 }, { rotate: '6deg', offset: 0.45 }, { rotate: '-4deg', offset: 0.7 }, { rotate: '0deg' }], 620); }
+
+  return { gieo: gieo, nuoc: nuoc, tim: tim, bui: bui, gon: gon, roi: roi, nhun: nhun, lac: lac, phao: phao, lapLanh: lapLanh, xuBay: xuBay, demLen: demLen, nhay: nhay, rung: rung, xanh: xanh, chuBay: chuBay, chuoi: chuoi,
     dongDau: dongDau, bangRon: bangRon, mung: mung, diem: function () { return cham; }, soHat: function () { return dem; } };
 })();
 

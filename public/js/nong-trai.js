@@ -714,6 +714,7 @@
       nhanTrangThai(r.st);
       hienThem(r.them, vt);
       if (nguonThu && nguonThu.length) hieuUngThu(nguonThu, r.them);
+      hieuUngLam(body, vt);
       if (r.them && r.them.db && r.them.db.length) setTimeout(function () { dotBien(r.them.db); }, 700);
       if (r.them && r.them.dacSan) setTimeout(function () { var m = S.cat.SP[r.them.dacSan]; bao('⭐ Đặc sản ' + (m ? m.zh + ' ' + m.vn.toLowerCase() : '') + ': thu thêm được 1! Bán cho các bạn đang cần nhé.'); }, 900);
       if (r.lenCap) setTimeout(function () { lenCap(r.lenCap); }, 700);
@@ -723,6 +724,28 @@
       if (err.message !== 'ban') { bao(err.message, 'loi'); tieng('sai'); }
       throw err;
     });
+  }
+  // Hieu ung theo thao tac (2026-12-07): gieo hat = dat tung + mam nay · tuoi = giot nuoc + gon · cho an = tim + con vat nhun ·
+  // dat / doi do = roi xuong + bui · nang nha / phong to = phao giay. Ban do vua ve lai nen tim phan tu MOI theo data-id.
+  function hieuUngLam(body, vt) {
+    if (!FX || !body) return;
+    var a = body.a;
+    var el = body.id != null ? $('#ntDat .nt-vat[data-id="' + body.id + '"]') : null;
+    if (!el && (a === 'mua' || a === 'dat') && body.x != null && S.st && S.st.o) {
+      var o = S.st.o.filter(function (x) { return x.x === body.x && x.y === body.y; })[0];
+      if (o) el = $('#ntDat .nt-vat[data-id="' + o.id + '"]');
+    }
+    var r = el ? el.getBoundingClientRect() : vt;
+    if (!r) return;
+    var p = { x: r.left + r.width / 2, y: r.top + r.height * 0.62 };
+    var hinh = el ? (el.querySelector('.nt-hinh') || el) : null;
+    if (a === 'trong') FX.gieo(p);
+    else if (a === 'tuoi') { FX.nuoc(p); if (hinh) setTimeout(function () { FX.lac(hinh); }, 380); }
+    else if (a === 'choan') { FX.tim({ x: p.x, y: r.top + r.height * 0.3 }, 5); if (hinh) FX.nhun(hinh); }
+    else if (a === 'mua' || a === 'dat' || a === 'doi') { if (hinh) FX.roi(hinh); setTimeout(function () { FX.bui({ x: p.x, y: r.top + r.height * 0.9 }); }, 200); }
+    else if (a === 'nangnha' || a === 'phongto') { FX.mung({ x: p.x, y: r.top + r.height * 0.3 }, true); if (hinh) FX.nhun(hinh); }
+    else if (a === 'trangtri') FX.lapLanh({ x: p.x, y: r.top + r.height * 0.4 }, 6);
+    else if (a === 'cat') FX.bui(p);
   }
   // Qua dot bien 突变 khi thu hoach (may chu quay): bang chuc mung + doc to ten
   function dotBien(ds) {
@@ -800,7 +823,7 @@
       }, function () {});
       return;
     }
-    if (!vatEl) { dongNoi(); return; }
+    if (!vatEl) { dongNoi(); if (FX) FX.gon({ x: e.clientX, y: e.clientY }); return; }
     bamVat(timVat(vatEl), vatEl);
   }
   function timVat(el) {

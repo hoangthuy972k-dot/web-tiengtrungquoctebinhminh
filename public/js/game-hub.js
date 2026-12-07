@@ -212,6 +212,7 @@
     vd_chem: 1, vd_theduc: 1, vd_ngoisao: 1, vd_dam: 1, noel: 1 };
   var TRANH_V = '2';
   TRANH['noel-cay'] = 1; // 🎄 Trang tri cay thong theo loi (tro-nha-noel-cay.js)
+  TRANH['noel-truot'] = 1; // Trượt tuyết qua cổng chữ (tro-nha-noel-truot.js)
   function veTro() {
     var wrap = $('#ghGames');
     var soBai = state.lessons.filter(function (l) { return state.picked[l.url]; }).length;

@@ -18,7 +18,7 @@
     errfix: ['on', 'doi'], abc: ['on'], sort: ['on', 'vd', 'doi'], bingo: ['on'], guess: ['on', 'doi'], tiles: ['on', 'doi'],
     taboo: ['on', 'doi'], trans: ['on', 'doi'], listen: ['on', 'goi'], hanzi: ['on', 'doi'], role: ['on', 'goi'], hv: ['on', 'doi'],
     match: ['on', 'doi'], chain: ['on', 'doi'], write: ['on', 'doi'],
-    gapthu: ['doi', 'on'], laudai: ['doi', 'on'], duongbang: ['doi', 'on'], docnhip: ['on', 'goi'], tuanloc: ['doi', 'on', 'dt']
+    gapthu: ['doi', 'on'], laudai: ['doi', 'on'], duongbang: ['doi', 'on'], docnhip: ['on', 'goi'], tuanloc: ['doi', 'on', 'dt'], nemtuyet: ['doi', 'on', 'dt']
   };
   // Xem nhanh: b = 3 buoc cua thay co, hs = hoc sinh lam gi
   var XN = {
@@ -70,7 +70,8 @@
     laudai: { b: ['Chọn bài và 2–6 tổ, mở trò.', 'Tổ trả lời đúng được chọn mảnh ghép (tường, tháp, cổng…); câu khó được mảnh lớn.', 'Coi chừng gió lớn — lâu đài hoàn chỉnh được thưởng.'], hs: 'Bàn trong tổ để trả lời và chọn mảnh ghép xây lâu đài.' },
     docnhip: { b: ['Chọn bài rồi mở trò — chỉnh tốc độ nhịp (mặc định 100), bật nhạc nền.', 'Bấm Bắt đầu: 4 nhịp đếm vào, mỗi từ 4 nhịp, vòng nhịp sáng lần lượt; bật Đọc mẫu để máy đọc trước.', 'Bấm Chọn học sinh dưới linh vật để bốc bạn dẫn đọc.'], hs: 'Cả lớp nhìn chữ Hán, đọc to theo nhịp nhạc, nhìn trước từ tiếp theo.' },
     duongbang: { b: ['Chọn bài và 2–6 tổ, mở trò.', 'Tổ trả lời đúng được chọn một ô băng phía trước.', 'Ô an toàn, băng nứt (lùi 1) hoặc cá thưởng (+1) — tổ tới lâu đài trước thắng.'], hs: 'Trả lời đúng rồi đoán ô băng an toàn để chim cánh cụt của tổ đi tiếp.' },
-    tuanloc: { b: ['Chọn bài, 2–4 tổ và số câu (10–50, tất cả hoặc số khác), mở trò — chơi trên bảng hoặc qua mã QR.', 'Tổ trả lời đúng: xe tuần lộc bay tới nhà tiếp theo, thả quà vào ống khói; sai thì trượt băng lùi nửa chặng.', 'Tổ giao hết quà, tới làng Noel đầu tiên thắng — ông già Noel ra chúc mừng.'], hs: 'Cả tổ cùng trả lời để xe tuần lộc của tổ bay nhanh nhất, thả quà vào từng ống khói.' }
+    tuanloc: { b: ['Chọn bài, 2–4 tổ và số câu (10–50, tất cả hoặc số khác), mở trò — chơi trên bảng hoặc qua mã QR.', 'Tổ trả lời đúng: xe tuần lộc bay tới nhà tiếp theo, thả quà vào ống khói; sai thì trượt băng lùi nửa chặng.', 'Tổ giao hết quà, tới làng Noel đầu tiên thắng — ông già Noel ra chúc mừng.'], hs: 'Cả tổ cùng trả lời để xe tuần lộc của tổ bay nhanh nhất, thả quà vào từng ống khói.' },
+    nemtuyet: { b: ['Chọn bài, 2–6 tổ, số câu và số người tuyết mỗi tổ (3 / 5 / 7), mở trò — chơi trên bảng hoặc qua mã QR.', 'Tổ trả lời đúng được ném một quả cầu tuyết 雪球 vào tổ khác, hạ 1 người tuyết; tổ hết người tuyết thì đúng tiếp để đắp lại 1.', 'Chỉ còn một tổ trụ lại là 雪仗冠军; hết số câu (hoặc cô bấm Kết thúc) thì xếp theo số người tuyết còn lại, rồi tỉ lệ đúng.'], hs: 'Cả tổ cùng trả lời; qua mã QR thì bạn đúng nhanh nhất làm đội trưởng, chọn tổ để ném tuyết trên điện thoại.' }
   };
   var ID_KHOA = { lopKiemTraOpen: 'kiemtra', lopNoiOpen: 'noi', lopUfoOpen: 'ufo', lopGoiTenOpen: 'goiten', lopRongOpen: 'rong', lopTheOpen: 'the' };
 

@@ -412,7 +412,8 @@
   }
 
   /* ---------------- doi truong chon tren dien thoai ---------------- */
-  // o = { loai: tha|manh|o|cuop, ds: [{ v, nhan, phu, loai, tat }], tuDong(): v, dongHo(t0) }; cb(v) khi co lua chon
+  // o = { loai: tha|manh|o|cuop, ds: [{ v, nhan, phu, loai, tat }], tuDong(): v, dongHo(t0), loi }; cb(v) khi co lua chon
+  // (loi: loi tren dai "doi truong dang chon" cua rieng tro, thay cho LOI_DAI — vd. Nem tuyet dung luot 'cuop' de chon to bi nem)
   function chon(o, cb) {
     var cur = { o: o, cb: cb, id: 0, xong: false, het: 0, ten: '' };
     S.cho = cur;
@@ -466,7 +467,7 @@
     el.style.setProperty('--tc', t.mau);
     el.innerHTML = '<img src="' + esc(t.hinh) + '" alt="" draggable="false"><span>👑 ' +
       (cur.ten ? 'Đội trưởng <b>' + esc(cur.ten) + '</b> · ' + esc(t.ten) : esc(t.ten) + ' — đang gọi đội trưởng…') +
-      (cur.ten ? ' — ' + (LOI_DAI[cur.o.loai] || 'đang chọn') : '') + '</span>' +
+      (cur.ten ? ' — ' + (cur.o.loi || LOI_DAI[cur.o.loai] || 'đang chọn') : '') + '</span>' +
       (cur.ten ? '<b class="oq-dai-gio" id="oqDaiGio">' + HAN + '</b>' : '');
     G.$('#otLop').appendChild(el);
   }
@@ -494,6 +495,7 @@
   // Dong tin rieng cho dien thoai (vd. gio lon thoi bay manh)
   function tin(to, txt) { if (S.room && txt) api('POST', 'tin', { to: to, txt: String(txt) }).catch(noop); }
 
-  var API = { chon: chon, het: het, ketThuc: ketThuc, phim: phim, tin: tin };
+  // kq(): ket qua lat cua cau hien tai ({ qid, duoc, to: [{ to, soTv, dung, tiLe }] }) — tro can ti le dung cua tung to (Nem tuyet)
+  var API = { chon: chon, het: het, ketThuc: ketThuc, phim: phim, tin: tin, kq: function () { return S.kq; } };
   window.LopOnToQr = { mo: mo, nghi: nghi, dong: dong };
 })();

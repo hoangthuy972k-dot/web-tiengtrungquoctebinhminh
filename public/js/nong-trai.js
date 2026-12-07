@@ -133,6 +133,57 @@
   // 'sai' la 2 not tram, nhe (khong re tai); 'chuoi3/5/10' + 'mung' la tieng an mung, tat theo nut 🎵.
   var NOT = { thu: [660, 880], xu: [988, 1319], sai: [330, 262], dung: [784, 1047], mua: [523, 784], len: [523, 659, 784, 1047],
     chuoi3: [784, 988, 1175], chuoi5: [784, 988, 1175, 1568], chuoi10: [659, 784, 988, 1175, 1568, 1976], mung: [523, 784, 1047, 1319], dau: [392, 587] };
+  /* Tieng theo thao tac (2026-12-07, co giao: "them hieu ung am thanh"): tong hop bang Web Audio, khong can file.
+     gieo = dat "bup" + mam "pop" · nuoc = giot nuoc tong tong + xao nhe · an = nhai rom rop + tieng keu vui ·
+     dat = do vat dat xuong "thup" · thu = "pop" hai qua · xu = dong xu "keng". Luon phat (nut 🎵 chi tat nhac nen + tieng an mung). */
+  var onNhieu = null;
+  function nhieu(dai) { // tieng on trang (cho tieng xao / rom rop)
+    if (!onNhieu) {
+      onNhieu = ac.createBuffer(1, Math.floor(ac.sampleRate * 0.5), ac.sampleRate);
+      var d = onNhieu.getChannelData(0);
+      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    var n = ac.createBufferSource();
+    n.buffer = onNhieu; n.loop = dai > 0.45;
+    return n;
+  }
+  // 1 not truot tan so f0 -> f1 trong dai giay
+  function notTruot(t, f0, f1, dai, to, kieu) {
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.type = kieu || 'sine';
+    o.frequency.setValueAtTime(f0, t);
+    o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dai);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(to, t + Math.min(0.015, dai / 3));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dai);
+    o.connect(g); g.connect(ac.destination);
+    o.start(t); o.stop(t + dai + 0.03);
+  }
+  // 1 tieng on ngan qua bo loc (tan so tam fc)
+  function onNgan(t, fc, dai, to, q) {
+    var n = nhieu(dai), l = ac.createBiquadFilter(), g = ac.createGain();
+    l.type = 'bandpass'; l.frequency.value = fc; l.Q.value = q || 1.2;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(to, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dai);
+    n.connect(l); l.connect(g); g.connect(ac.destination);
+    n.start(t); n.stop(t + dai + 0.03);
+  }
+  var TIENG_RIENG = {
+    gieo: function (t) { notTruot(t, 150, 60, 0.14, 0.16); onNgan(t, 500, 0.09, 0.05); notTruot(t + 0.2, 520, 980, 0.08, 0.09); },
+    nuoc: function (t) {
+      onNgan(t, 2400, 0.42, 0.035, 0.7);
+      [0, 0.09, 0.17, 0.27, 0.36].forEach(function (d, i) { notTruot(t + d, 760 + i * 90 + Math.random() * 120, 1500 + Math.random() * 300, 0.06, 0.07); });
+    },
+    an: function (t) {
+      [0, 0.1, 0.2].forEach(function (d) { onNgan(t + d, 1100, 0.05, 0.09, 2); });
+      notTruot(t + 0.34, 1250, 1900, 0.07, 0.08); notTruot(t + 0.44, 1500, 2200, 0.07, 0.07);
+    },
+    dat: function (t) { notTruot(t, 130, 55, 0.16, 0.18); onNgan(t, 320, 0.07, 0.07); },
+    thu: function (t) { notTruot(t, 380, 920, 0.07, 0.12); notTruot(t + 0.09, 660, 660, 0.14, 0.08, 'triangle'); notTruot(t + 0.18, 880, 880, 0.2, 0.08, 'triangle'); },
+    xu: function (t) { notTruot(t, 1319, 1319, 0.32, 0.09, 'triangle'); notTruot(t, 1976, 1976, 0.26, 0.05); notTruot(t + 0.07, 1568, 1568, 0.34, 0.08, 'triangle'); notTruot(t + 0.07, 2637, 2637, 0.22, 0.03); },
+    tim: function (t) { notTruot(t, 880, 880, 0.16, 0.07, 'triangle'); notTruot(t + 0.1, 1175, 1175, 0.22, 0.07, 'triangle'); },
+  };
   function tieng(kieu) {
     try {
       if (kieu === 'dung') fxDung(); else if (kieu === 'sai') fxSai();
@@ -141,6 +192,7 @@
       if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
       if (ac.state === 'suspended') ac.resume();
       var t = ac.currentTime;
+      if (TIENG_RIENG[kieu]) { TIENG_RIENG[kieu](t); return; }
       var not = NOT[kieu] || [660];
       not.forEach(function (f, i) {
         var o = ac.createOscillator(), g = ac.createGain();
@@ -739,12 +791,12 @@
     if (!r) return;
     var p = { x: r.left + r.width / 2, y: r.top + r.height * 0.62 };
     var hinh = el ? (el.querySelector('.nt-hinh') || el) : null;
-    if (a === 'trong') FX.gieo(p);
-    else if (a === 'tuoi') { FX.nuoc(p); if (hinh) setTimeout(function () { FX.lac(hinh); }, 380); }
-    else if (a === 'choan') { FX.tim({ x: p.x, y: r.top + r.height * 0.3 }, 5); if (hinh) FX.nhun(hinh); }
-    else if (a === 'mua' || a === 'dat' || a === 'doi') { if (hinh) FX.roi(hinh); setTimeout(function () { FX.bui({ x: p.x, y: r.top + r.height * 0.9 }); }, 200); }
+    if (a === 'trong') { FX.gieo(p); tieng('gieo'); }
+    else if (a === 'tuoi') { FX.nuoc(p); tieng('nuoc'); if (hinh) setTimeout(function () { FX.lac(hinh); }, 380); }
+    else if (a === 'choan') { FX.tim({ x: p.x, y: r.top + r.height * 0.3 }, 5); tieng('an'); if (hinh) FX.nhun(hinh); }
+    else if (a === 'mua' || a === 'dat' || a === 'doi') { if (hinh) FX.roi(hinh); setTimeout(function () { FX.bui({ x: p.x, y: r.top + r.height * 0.9 }); tieng('dat'); }, 200); }
     else if (a === 'nangnha' || a === 'phongto') { FX.mung({ x: p.x, y: r.top + r.height * 0.3 }, true); if (hinh) FX.nhun(hinh); }
-    else if (a === 'trangtri') FX.lapLanh({ x: p.x, y: r.top + r.height * 0.4 }, 6);
+    else if (a === 'trangtri') { FX.lapLanh({ x: p.x, y: r.top + r.height * 0.4 }, 6); tieng('tim'); }
     else if (a === 'cat') FX.bui(p);
   }
   // Qua dot bien 突变 khi thu hoach (may chu quay): bang chuc mung + doc to ten
@@ -811,7 +863,6 @@
       if (!datDuoc(x, y, w)) { bao('Chỗ này không đặt được — chọn ô cỏ trống.', 'loi'); tieng('sai'); return; }
       var k = S.dat.k, nguon = S.dat.nguon;
       lam({ a: nguon, k: k, x: x, y: y }).then(function () {
-        tieng('mua');
         var mon = tenMon(k);
         bao('Đã đặt ' + mon.vn + ' · ' + mon.zh + ' ' + mon.py);
         doc(mon.zh);
@@ -1015,7 +1066,7 @@
     $all('[data-hat]', $('#ntNoi')).forEach(function (b) {
       b.addEventListener('click', function () {
         var k = b.getAttribute('data-hat');
-        lam({ a: 'trong', id: o.id, c: k }, el).then(function () { dongNoi(); tieng('mua'); doc(c.CAY[k].zh); bao('Đã gieo ' + c.CAY[k].vn + ' · ' + c.CAY[k].zh + ' ' + c.CAY[k].py); }, function () {});
+        lam({ a: 'trong', id: o.id, c: k }, el).then(function () { dongNoi(); doc(c.CAY[k].zh); bao('Đã gieo ' + c.CAY[k].vn + ' · ' + c.CAY[k].zh + ' ' + c.CAY[k].py); }, function () {});
       });
     });
     $all('[data-het]', $('#ntNoi')).forEach(function (b) {
@@ -1126,7 +1177,7 @@
     if (k.nx === k.o.x && k.ny === k.o.y) { k.el.style.translate = ''; return; }
     if (!k.ok) { k.el.style.translate = ''; bao('Chỗ này đã có đồ rồi — thả vào ô cỏ trống nhé.', 'loi'); tieng('sai'); return; }
     var m = tenMon(k.o.k, k.o.n);
-    lam({ a: 'doi', id: k.o.id, x: k.nx, y: k.ny }).then(function () { tieng('mua'); bao('Đã dời ' + m.vn + ' ' + m.zh); }, function () { veBanDo(); });
+    lam({ a: 'doi', id: k.o.id, x: k.nx, y: k.ny }).then(function () { bao('Đã dời ' + m.vn + ' ' + m.zh); }, function () { veBanDo(); });
   }
   // meo mot lan cho hoc sinh biet cach sap xep moi
   function meoKeoTha() {
@@ -1214,12 +1265,26 @@
   var VQ = { goc: 0, dangQuay: false, qua: null };
   var VQ_MAU = ['#ffd54f', '#81c784', '#ffab91', '#64b5f6', '#fff176', '#ce93d8', '#ff8a65', '#4db6ac', '#ffcc80', '#aed581', '#f48fb1', '#90caf9'];
   function vqHinh(o) {
+    if (o.loai === 'tt' && o.zh === '圣诞装饰') return 'noel-vq-quado'; // mua Noel: o trang tri = hop qua
     return o.loai === 'xu' ? 'ic-xu' : o.loai === 'sp' ? 'sp-trung' : o.loai === 'tt' ? 'hoa-do' : o.loai === 'con' ? 'gautruc' : o.loai === 'hat' ? 'ic-hat'
       : o.loai === 'hatquy' ? 'sp-nhansam' : o.loai === 'mat' ? 'ic-mat' : o.loai === 'chuot' ? 'ic-chuot' : o.loai === 'x2' ? 'ic-x2' : 'ic-xp';
   }
+  // Mua Noel: o "Đồ trang trí" ra do trang tri Giang sinh (may chu: Noel.TT_VQ) -> doi nhan cho de hieu
+  function vqDs() {
+    var ds = S.cat.VQ_O || [];
+    if (!noelMua()) return ds;
+    var soMon = Object.keys(S.cat.TT || {}).filter(function (k) { return S.cat.TT[k].vq; }).length;
+    return ds.map(function (o) {
+      if (o.loai !== 'tt') return o;
+      var c = {}; for (var k in o) c[k] = o[k];
+      c.ten = 'Đồ trang trí Noel 🎄'; c.nhan = 'Đồ Noel'; c.zh = '圣诞装饰';
+      c.mo = '1 món trang trí Giáng sinh vào túi đồ (' + soMon + ' món: hộp quà, chuông, kẹo gậy, vòng hoa, tất, quả châu, tượng ông già Noel… — ưu tiên món em chưa có)';
+      return c;
+    });
+  }
   // Bang ti le cac o (may chu gui trong so w; tong 100)
   function htmlTiLe() {
-    var ds = S.cat.VQ_O || [], tong = ds.reduce(function (a, o) { return a + o.w; }, 0) || 1;
+    var ds = vqDs(), tong = ds.reduce(function (a, o) { return a + o.w; }, 0) || 1;
     return '<details class="nt-vq-tl"><summary>ℹ️ Tỉ lệ các ô</summary><ul>' + ds.map(function (o) {
       return '<li class="' + (o.xau ? 'xau' : o.hiem ? 'hiem' : '') + '">' + img(vqHinh(o)) + '<span><b>' + esc(o.ten) + '</b> <span lang="zh">' + esc(o.zh) + '</span><small>' + esc(o.mo || '') + '</small></span><em>' + (Math.round(o.w / tong * 1000) / 10) + '%</em></li>';
     }).join('') + '</ul><p class="nt-meo">Máy chủ quay — mỗi ô có tỉ lệ cố định như trên.</p></details>';
@@ -1232,7 +1297,7 @@
     nut.classList.toggle('het', v.con <= 0);
   }
   function banhXeSvg() {
-    var ds = S.cat.VQ_O || [], n = ds.length, C = 150, R = 142, h = '';
+    var ds = vqDs(), n = ds.length, C = 150, R = 142, h = '';
     ds.forEach(function (o, i) {
       var a0 = (i * 360 / n - 90 - 180 / n) * Math.PI / 180, a1 = ((i + 1) * 360 / n - 90 - 180 / n) * Math.PI / 180;
       var x0 = C + R * Math.cos(a0), y0 = C + R * Math.sin(a0), x1 = C + R * Math.cos(a1), y1 = C + R * Math.sin(a1);

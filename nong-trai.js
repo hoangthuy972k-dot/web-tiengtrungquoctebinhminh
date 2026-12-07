@@ -331,6 +331,7 @@ const TT = {
   // Mua Noel (noel: 1): chi ban trong mua le 17/11–6/1, khong roi ra o vong quay / hop qua; mua roi giu mai
   [Noel.CAY_K]: Noel.TT_MUC,
   ...NoelLich.TT, ...NoelTuyet.TT, // tuan loc + huy hieu (lich Noel), nguoi tuyet — doc quyen, khong ban
+  ...Noel.TT_VQ, // 16 mon trang tri Giang sinh chi ra o vong quay trong mua Noel
   ...NoelBanh.TT, // banh Noel bay tren nong trai + Ban tiec Noel (qua tiec lop) — doc quyen, khong ban
   ...require('./nong-trai-noel-bimat').TT, // Hop qua bi mat (Ong gia Noel bi mat) — doc quyen, khong ban
   ...require('./nong-trai-noel-tuanloc').TT, // xe tuan loc (Tim tuan loc lac 找驯鹿) — doc quyen, khong ban
@@ -931,7 +932,8 @@ function chanChuot(f) {
   for (const fn of CHAN_CHUOT) { try { const r = fn(f); if (r) return r; } catch (e) { /* bo qua */ } }
   return null;
 }
-function quayO(f, lv, rnd) {
+// noel = true (mua Noel): o "Đồ trang trí" ra do trang tri Giang sinh (Noel.TT_VQ) thay cho do thuong
+function quayO(f, lv, rnd, noel) {
   const tong = VQ_O.reduce((a, o) => a + o.w, 0);
   let r = rnd() * tong, i = 0;
   while (i < VQ_O.length - 1 && r >= VQ_O[i].w) { r -= VQ_O[i].w; i++; }
@@ -950,7 +952,7 @@ function quayO(f, lv, rnd) {
     const ds = cayMo.concat(Object.keys(coCon).filter((k) => SP[k].ban < 95));
     const k = chon(ds);
     f.kho[k] = (f.kho[k] || 0) + o.n; out.qua.k = k; out.sp = { [k]: o.n };
-  } else if (o.loai === 'tt') { const k = ttNgau(); themTui(k); out.qua.k = k; }
+  } else if (o.loai === 'tt') { const k = noel ? Noel.chonVq(f, rnd) : ttNgau(); themTui(k); out.qua.k = k; if (noel) out.qua.noel = 1; }
   else if (o.loai === 'con') {
     const ds = Object.keys(CON).filter((k) => CON[k].lv <= lv + 3 && f.o.filter((x) => x.k === k).length + (f.tui[k] || 0) < CON_TOI_DA);
     if (ds.length) { const k = chon(ds); themTui(k); out.qua.k = k; } else { const k = ttNgau(); themTui(k); out.qua = { loai: 'tt', k, n: 1 }; }
@@ -1803,7 +1805,7 @@ module.exports = function ganNongTrai(app, d) {
       if (vq.con <= 0) throw loi('Hết lượt quay hôm nay — học thêm để có lượt mới (10 sao +1, 30 sao +1, 80 sao +2)!');
       const v = f.vq && f.vq.d === ngay ? f.vq : { d: ngay, n: 0, them: 0 };
       v.n += 1;
-      const r = quayO(f, lv, Math.random);
+      const r = quayO(f, lv, Math.random, Noel.trongMua(ngay));
       if (r.qua.loai === 'luot') v.them = (v.them || 0) + 1;
       if (r.qua.loai === 'xu') them.xu += r.qua.n;
       if (r.qua.xu) them.xu += r.qua.xu;

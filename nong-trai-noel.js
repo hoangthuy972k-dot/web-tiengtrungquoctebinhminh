@@ -136,4 +136,36 @@ function gan(app, d, h, c) {
   }));
 }
 
-module.exports = { gan, trongMua, namMua, depTr, soTr, TR, TT_TR, TT_MUC, CAT, CAY_K };
+// Do trang tri Giang sinh CHI co o vong quay may man trong mua Noel (2026-12-07, co giao: "vong quay da dang vat pham
+// trang tri giang sinh"): o "Đồ trang trí" cua vong quay ra 1 trong cac mon nay (uu tien mon em chua co). Khong ban, giu mai.
+// Hinh: public/images/farm/<khoa>.svg (dung lai net ve Noel san co).
+const m = (zh, py, vn, dep) => ({ zh, py, vn, lv: 1, doc: 1, noel: 1, vq: 1, dep });
+const TT_VQ = {
+  'noel-vq-quado': m('红礼物盒', 'hóng lǐwùhé', 'Hộp quà đỏ', 4),
+  'noel-vq-quaxanh': m('绿礼物盒', 'lǜ lǐwùhé', 'Hộp quà xanh lá', 4),
+  'noel-vq-qualam': m('蓝礼物盒', 'lán lǐwùhé', 'Hộp quà xanh dương', 4),
+  'noel-vq-chuong': m('铃铛', 'língdang', 'Chuông Noel', 5),
+  'noel-vq-keogay': m('拐杖糖', 'guǎizhàngtáng', 'Kẹo gậy', 4),
+  'noel-vq-sao': m('星星', 'xīngxing', 'Ngôi sao Noel', 5),
+  'noel-vq-no': m('蝴蝶结', 'húdiéjié', 'Nơ đỏ', 3),
+  'noel-vq-mu': m('圣诞帽', 'Shèngdàn mào', 'Mũ ông già Noel', 4),
+  'noel-vq-daden': m('彩灯', 'cǎidēng', 'Dây đèn màu', 5),
+  'noel-vq-chaudo': m('红色圣诞球', 'hóngsè Shèngdàn qiú', 'Quả châu đỏ', 3),
+  'noel-vq-chaulam': m('蓝色圣诞球', 'lánsè Shèngdàn qiú', 'Quả châu xanh', 3),
+  'noel-vq-chauvang': m('黄色圣诞球', 'huángsè Shèngdàn qiú', 'Quả châu vàng', 3),
+  'noel-vq-chautim': m('紫色圣诞球', 'zǐsè Shèngdàn qiú', 'Quả châu tím', 3),
+  'noel-vq-vonghoa': m('圣诞花环', 'Shèngdàn huāhuán', 'Vòng hoa Noel', 6),
+  'noel-vq-tat': m('圣诞袜', 'Shèngdàn wà', 'Tất Noel', 4),
+  'noel-vq-ongia': m('圣诞老人', 'Shèngdàn lǎorén', 'Tượng ông già Noel', 8),
+};
+// Chon 1 mon cho vong quay: uu tien mon em co it nhat (tren nong trai + trong tui) -> do bo suu tap da dang
+function chonVq(f, rnd) {
+  const co = {};
+  (f.o || []).forEach((o) => { if (TT_VQ[o.k]) co[o.k] = (co[o.k] || 0) + 1; });
+  Object.keys(f.tui || {}).forEach((k) => { if (TT_VQ[k]) co[k] = (co[k] || 0) + (f.tui[k] || 0); });
+  const ks = Object.keys(TT_VQ), it = Math.min.apply(null, ks.map((k) => co[k] || 0));
+  const ds = ks.filter((k) => (co[k] || 0) === it);
+  return ds[Math.floor((rnd || Math.random)() * ds.length)];
+}
+
+module.exports = { gan, trongMua, namMua, depTr, soTr, TR, TT_TR, TT_MUC, CAT, CAY_K, TT_VQ, chonVq };

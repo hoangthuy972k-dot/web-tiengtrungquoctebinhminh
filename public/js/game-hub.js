@@ -210,6 +210,7 @@
   // Tranh minh hoa ve rieng cho tung tro (public/images/tro-choi/<key>.svg); tro moi chua co tranh thi dung emoji
   var TRANH = { tocdo: 1, thelat: 1, keoco: 1, doantau: 1, manhghep: 1, zombie: 1, chemqua: 1, nghieng: 1, domin: 1, keotha: 1,
     vd_chem: 1, vd_theduc: 1, vd_ngoisao: 1, vd_dam: 1, noel: 1 };
+  TRANH['noel-goi'] = 1; // 🎁 Xưởng gói quà (tro-nha-noel-goi.js)
   var TRANH_V = '2';
   TRANH['noel-cay'] = 1; // 🎄 Trang tri cay thong theo loi (tro-nha-noel-cay.js)
   TRANH['noel-truot'] = 1; // Trượt tuyết qua cổng chữ (tro-nha-noel-truot.js)

@@ -3801,11 +3801,11 @@
     { ten: '🧩 Câu & ngữ pháp', g: ['errfix', 'sort', 'bay', 'doantau', 'trans'] },
     { ten: '🎤 Nói – viết', g: ['taboo', 'role', 'write'] }
   ];
-  // Tro Noel (Xe tuan loc giao qua — lop-tuanloc.js): luon co trong nhom On bai theo to; mua Noel (17/11–6/1) them nhom rieng len dau
+  // Tro Noel / mua dong (Xe tuan loc giao qua — lop-tuanloc.js; Nem tuyet 打雪仗 — lop-nemtuyet.js): luon co trong nhom On bai theo to; mua Noel (17/11–6/1) them nhom rieng len dau
   (function () {
     var d = new Date(), m = d.getMonth() + 1, n = d.getDate();
-    if ((m === 11 && n >= 17) || m === 12 || (m === 1 && n <= 6)) GAME_GROUPS.unshift({ ten: '🎄 Mùa Noel — trò chơi Giáng sinh', g: ['tuanloc'] });
-    else GAME_GROUPS.forEach(function (gr) { if (gr.g.indexOf('duongbang') >= 0) gr.g.push('tuanloc'); });
+    if ((m === 11 && n >= 17) || m === 12 || (m === 1 && n <= 6)) GAME_GROUPS.unshift({ ten: '🎄 Mùa Noel — trò chơi Giáng sinh', g: ['tuanloc', 'nemtuyet'] });
+    else GAME_GROUPS.forEach(function (gr) { if (gr.g.indexOf('duongbang') >= 0) gr.g.push('tuanloc', 'nemtuyet'); });
   })();
   var GAME_TAGS = {
     abc: ['3–5′', 'cả lớp'], thegiay: ['5–15′', 'thẻ giấy in', 'không cần điện thoại'], nghieng: ['5′', 'webcam lớp', 'hoặc mã QR'], chem: ['5′', 'webcam lớp', 'hoặc mã QR'], theduc: ['5′', 'webcam lớp', 'hoặc mã QR', 'vận động'], ngoisao: ['5′', 'webcam', '2 bạn đấu'], dam: ['5′', 'webcam lớp', 'hoặc mã QR', 'vận động'],
@@ -3816,7 +3816,8 @@
     taboo: ['5′', 'nói'], role: ['5–7′', 'đóng vai'], write: ['5′', 'lên bảng'],
     nhip: ['5–10′', 'quét mã QR', 'tự làm'], tug: ['5′', '2 tổ đấu', 'bảng hoặc mã QR'], train: ['5–7′', 'các tổ đua'], mine: ['5–7′', 'theo lượt'],
     gapthu: ['10–15′', '2–6 tổ', 'trên bảng'], laudai: ['10–15′', '2–6 tổ', 'câu khó mảnh lớn'], duongbang: ['10′', '2–6 tổ', 'ô băng bí mật'],
-    tuanloc: ['🎄 Noel', '10–15′', '2–4 tổ', 'bảng hoặc mã QR']
+    tuanloc: ['🎄 Noel', '10–15′', '2–4 tổ', 'bảng hoặc mã QR'],
+    nemtuyet: ['❄️ mùa đông', '10–15′', '2–6 tổ', 'bảng hoặc mã QR']
   };
   function decorateSetup() {
     var grid = $('.lop-games');

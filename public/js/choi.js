@@ -824,10 +824,16 @@
   /* ---- On bai theo to qua ma QR (phong kieu 'onto'): Gap thu bong / Xay lau dai / Duong bang bi mat ----
      Chon to -> moi vong tra loi cau chung (trac nghiem / xep / noi) -> lat: dung / sai + to em dung x/n ban;
      neu em la doi truong luot nay (dung nhanh nhat cua to duoc thuong) thi hien man chon (THA / manh / o bang / to). */
-  var TEN_OT = { gapthu: '🧸 Gắp thú bông', laudai: '🏰 Xây lâu đài', duongbang: '🐧 Đường băng bí mật', tuanloc: '🛷 Xe tuần lộc giao quà 驯鹿送礼物 xùnlù sòng lǐwù' };
-  var DONG_OT = { gapthu: 'gắp thú', laudai: 'xây thêm mảnh', duongbang: 'bước lên ô băng', tuanloc: 'bay tới nhà tiếp theo thả quà 🎁' };
+  var TEN_OT = { gapthu: '🧸 Gắp thú bông', laudai: '🏰 Xây lâu đài', duongbang: '🐧 Đường băng bí mật', tuanloc: '🛷 Xe tuần lộc giao quà 驯鹿送礼物 xùnlù sòng lǐwù',
+    nemtuyet: '❄️ Ném tuyết 打雪仗 dǎ xuězhàng' };
+  var DONG_OT = { gapthu: 'gắp thú', laudai: 'xây thêm mảnh', duongbang: 'bước lên ô băng', tuanloc: 'bay tới nhà tiếp theo thả quà 🎁',
+    nemtuyet: 'ném 1 quả cầu tuyết 雪球 ❄️' };
   // Tro khong co luot doi truong chon (Xe tuan loc): thay cau "dung nhanh nhat lam doi truong" bang loi rieng
   var LOI_OT = { tuanloc: 'Tổ chưa đủ bạn đúng thì xe trượt băng lùi một chút 🛷💨 — cả tổ cùng cố gắng nhé!' };
+  // Loi rieng cua tro cho man doi truong chon ([tieu de, mo ta]) va cho man ket thuc khi to em vo dich
+  var LUOT_OT = { nemtuyet: { cuop: ['Ném tuyết vào tổ nào? 打雪仗！',
+    'Em là đội trưởng: chọn một tổ — quả cầu tuyết 雪球 xuěqiú của tổ em sẽ hạ 1 người tuyết ⛄ của tổ đó. 加油！'] } };
+  var VO_DICH_OT = { nemtuyet: ' 雪仗冠军！' };
   var NHAN_O = { '': '❓ Chưa lật', an: '✓ An toàn', daan: '✓ An toàn', ca: '🐟 Cá thưởng', nut: '💦 Lỗ nước' };
   function phanTram() { return Math.round((s.otNguong || 0.5) * 100); }
   function veOnTo(d) {
@@ -934,8 +940,9 @@
     if (s.otLuot !== L.id || $('manOt').hidden) {
       s.otLuot = L.id; s.otKy = ''; s.otDang = false;
       var toEm = d.dsTo[d.to] || { ten: '' };
-      $('otTit').textContent = { tha: 'Bấm THẢ đúng lúc!', manh: 'Chọn mảnh ghép', o: 'Chọn một ô băng', cuop: 'Chọn tổ để “mượn” thú' }[L.loai] || 'Chọn nhé!';
-      $('otMo').textContent = {
+      var rieng = (LUOT_OT[d.game] || {})[L.loai];
+      $('otTit').textContent = rieng ? rieng[0] : { tha: 'Bấm THẢ đúng lúc!', manh: 'Chọn mảnh ghép', o: 'Chọn một ô băng', cuop: 'Chọn tổ để “mượn” thú' }[L.loai] || 'Chọn nhé!';
+      $('otMo').textContent = rieng ? rieng[1] : {
         tha: 'Nhìn cần gắp trên bảng — khi cần ở ngay trên thú bông em muốn thì bấm THẢ!',
         manh: 'Xây mảnh nào cho lâu đài của ' + toEm.ten + '?',
         o: 'Ô nào an toàn? Ô đã lật giống trên bảng; lỗ nước không bước vào được.',
@@ -998,7 +1005,7 @@
     s.otKy = ky;
     var r = ket && toEm ? ket.hang.filter(function (x) { return x.to === d.to; })[0] : null;
     datIc($('hetIc'), r && r.hang === 1 ? '🎉' : '🏁');
-    $('hetTit').textContent = r && r.hang === 1 ? toEm.ten + ' vô địch!' : d.dong ? 'Kết thúc!' : 'Hết ván!';
+    $('hetTit').textContent = r && r.hang === 1 ? toEm.ten + ' vô địch!' + (VO_DICH_OT[d.game] || '') : d.dong ? 'Kết thúc!' : 'Hết ván!';
     $('manHet').className = 'ch-man';
     $('hetHang').innerHTML = (r ? '👥 ' + esc(toEm.ten) + ' xếp hạng <b>' + r.hang + '</b> · ' + r.diem + ' ' + esc(ket.don) + '<br>' : '') +
       'Em trả lời đúng <b>' + d.diem + '</b>/' + (d.soCau || 0) + ' câu' + (d.dong ? '' : '<br><small>Chờ cô bấm “Chơi lại” để chơi ván mới…</small>');

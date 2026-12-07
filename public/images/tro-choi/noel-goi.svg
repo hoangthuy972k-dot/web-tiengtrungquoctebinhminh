@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <defs>
+    <linearGradient id="tuong" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f9e6c4"/><stop offset="1" stop-color="#f1cf9c"/>
+    </linearGradient>
+  </defs>
+  <!-- tuong go + san -->
+  <rect width="320" height="200" fill="url(#tuong)"/>
+  <g stroke="#7a4a2b" stroke-width="2" opacity=".16"><path d="M54 0v150M108 0v150M162 0v150M216 0v150M270 0v150"/></g>
+  <rect y="150" width="320" height="50" fill="#b07a4c"/>
+  <path d="M0 150h320" stroke="#2b1d3a" stroke-width="3.5"/>
+  <g stroke="#2b1d3a" stroke-width="2" opacity=".22"><path d="M80 150v50M160 150v50M240 150v50"/></g>
+  <!-- day den -->
+  <path d="M0 8C60 20 100 4 160 12s110 2 160-4" fill="none" stroke="#2b1d3a" stroke-width="2.5"/>
+  <g stroke="#2b1d3a" stroke-width="2.2">
+    <circle cx="80" cy="17" r="5" fill="#f6c24a"/><circle cx="106" cy="14" r="5" fill="#3aa57c"/>
+    <circle cx="146" cy="15" r="5" fill="#e2553f"/><circle cx="188" cy="18" r="5" fill="#f6c24a"/><circle cx="230" cy="17" r="5" fill="#3aa57c"/>
+    <circle cx="270" cy="12" r="5" fill="#e2553f"/><circle cx="304" cy="9" r="5" fill="#f6c24a"/>
+  </g>
+  <!-- cua so dem tuyet -->
+  <g transform="translate(232 30)">
+    <path d="M7 52V28a25 22 0 0 1 50 0v24z" fill="#27306f" stroke="#2b1d3a" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M7 52V28a25 22 0 0 1 50 0v24z" fill="#27306f" stroke="#a0683f" stroke-width="4.5" stroke-linejoin="round"/>
+    <g fill="#fff"><circle cx="17" cy="24" r="1.8"/><circle cx="25" cy="38" r="1.5"/><circle cx="42" cy="18" r="1.6"/><circle cx="47" cy="34" r="1.9"/><circle cx="38" cy="44" r="1.4"/></g>
+    <path d="M32 8v44M9 31h46" stroke="#a0683f" stroke-width="3.5"/>
+    <rect x="2" y="50" width="60" height="7" rx="3.5" fill="#fff" stroke="#2b1d3a" stroke-width="3"/>
+  </g>
+  <!-- yeu tinh giup viec (sau may) -->
+  <g transform="translate(-6 6) scale(.74)">
+    <path d="M28 98C28 77 38 69 50 69s22 8 22 29z" fill="#2f8f6a" stroke="#2b1d3a" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M33 74l5.5 8 5.5-7 6 7 6-7 5.5 7 5.5-8c-8-7-26-7-34 0z" fill="#c8372d" stroke="#2b1d3a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M32 50L15 41l12 19z" fill="#f6cfa8" stroke="#2b1d3a" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M68 50l17-9-12 19z" fill="#f6cfa8" stroke="#2b1d3a" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle cx="50" cy="52" r="19" fill="#f6cfa8" stroke="#2b1d3a" stroke-width="4"/>
+    <path d="M30 44C32 22 46 8 66 8c10 0 16 6 20 14-8-4-14-2-16 6 2 6 2 10 1 16z" fill="#2f8f6a" stroke="#2b1d3a" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M29 44h43" stroke="#2b1d3a" stroke-width="12" stroke-linecap="round"/>
+    <path d="M29 44h43" stroke="#c8372d" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="87" cy="24" r="5.5" fill="#f6c24a" stroke="#2b1d3a" stroke-width="3"/>
+    <circle cx="43" cy="56" r="2.7" fill="#2b1d3a"/><circle cx="57" cy="56" r="2.7" fill="#2b1d3a"/>
+    <circle cx="37.5" cy="62" r="3.6" fill="#f08a7a" opacity=".65"/><circle cx="62.5" cy="62" r="3.6" fill="#f08a7a" opacity=".65"/>
+    <path d="M43 61.5q7 10 14 0z" fill="#8f2b2b" stroke="#2b1d3a" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+  <!-- bang chuyen -->
+  <rect x="-6" y="118" width="304" height="20" rx="10" fill="#8a8398" stroke="#2b1d3a" stroke-width="3.5"/>
+  <path d="M-4 126h300" stroke="#2b1d3a" stroke-width="2.5"/>
+  <g fill="#47415a"><rect x="60" y="120" width="8" height="5"/><rect x="84" y="120" width="8" height="5"/><rect x="108" y="120" width="8" height="5"/><rect x="132" y="120" width="8" height="5"/><rect x="156" y="120" width="8" height="5"/><rect x="180" y="120" width="8" height="5"/><rect x="204" y="120" width="8" height="5"/><rect x="228" y="120" width="8" height="5"/><rect x="252" y="120" width="8" height="5"/><rect x="276" y="120" width="8" height="5"/></g>
+  <g fill="#f6c24a" stroke="#2b1d3a" stroke-width="1.6"><circle cx="72" cy="132" r="3"/><circle cx="112" cy="132" r="3"/><circle cx="152" cy="132" r="3"/><circle cx="192" cy="132" r="3"/><circle cx="232" cy="132" r="3"/><circle cx="272" cy="132" r="3"/></g>
+  <!-- hop qua 1 (do) + the -->
+  <g transform="translate(92 62)">
+    <rect x="8" y="-22" width="48" height="26" rx="7" fill="#fffdf6" stroke="#2b1d3a" stroke-width="3"/>
+    <path d="M18 -12h28M22 -4h20" stroke="#2b1d3a" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M32 4v10" stroke="#c98a2b" stroke-width="3"/>
+    <path d="M32 15C24 0 8 3 15 13c3 4 11 4 17 2z" fill="#f6c24a" stroke="#2b1d3a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M32 15C40 0 56 3 49 13c-3 4-11 4-17 2z" fill="#f6c24a" stroke="#2b1d3a" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="7" y="26" width="50" height="31" rx="3" fill="#e2553f" stroke="#2b1d3a" stroke-width="3.5"/>
+    <rect x="26.5" y="26" width="11" height="31" fill="#f6c24a" stroke="#2b1d3a" stroke-width="2.5"/>
+    <rect x="3" y="14" width="58" height="13" rx="3.5" fill="#c8372d" stroke="#2b1d3a" stroke-width="3.5"/>
+    <rect x="26.5" y="14" width="11" height="13" fill="#f6c24a" stroke="#2b1d3a" stroke-width="2.5"/>
+    <circle cx="32" cy="14" r="4.5" fill="#f6c24a" stroke="#2b1d3a" stroke-width="2.5"/>
+  </g>
+  <!-- hop qua 2 (xanh) + the -->
+  <g transform="translate(186 62)">
+    <rect x="8" y="-22" width="48" height="26" rx="7" fill="#fff3c9" stroke="#2b1d3a" stroke-width="3"/>
+    <path d="M19 -12h26M24 -4h16" stroke="#2b1d3a" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M32 4v10" stroke="#c98a2b" stroke-width="3"/>
+    <path d="M32 15C24 0 8 3 15 13c3 4 11 4 17 2z" fill="#fff2cf" stroke="#2b1d3a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M32 15C40 0 56 3 49 13c-3 4-11 4-17 2z" fill="#fff2cf" stroke="#2b1d3a" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="7" y="26" width="50" height="31" rx="3" fill="#3aa57c" stroke="#2b1d3a" stroke-width="3.5"/>
+    <rect x="26.5" y="26" width="11" height="31" fill="#fff2cf" stroke="#2b1d3a" stroke-width="2.5"/>
+    <rect x="3" y="14" width="58" height="13" rx="3.5" fill="#2f8f6a" stroke="#2b1d3a" stroke-width="3.5"/>
+    <rect x="26.5" y="14" width="11" height="13" fill="#fff2cf" stroke="#2b1d3a" stroke-width="2.5"/>
+    <circle cx="32" cy="14" r="4.5" fill="#fff2cf" stroke="#2b1d3a" stroke-width="2.5"/>
+  </g>
+  <!-- may day hop -->
+  <g transform="translate(0 8)">
+    <rect x="-10" y="64" width="64" height="70" rx="9" fill="#c8372d" stroke="#2b1d3a" stroke-width="4"/>
+    <path d="M-10 80V73a9 9 0 0 1 9-9h46a9 9 0 0 1 9 9v7z" fill="#f6c24a" stroke="#2b1d3a" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="24" cy="102" r="12" fill="#fffdf6" stroke="#2b1d3a" stroke-width="3.5"/>
+    <path d="M24 102l6-7" stroke="#c8372d" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="102" r="2.4" fill="#2b1d3a"/>
+    <rect x="50" y="84" width="8" height="46" rx="3" fill="#3a2530" stroke="#2b1d3a" stroke-width="3"/>
+  </g>
+  <!-- 3 tui qua -->
+  <g transform="translate(34 134) scale(.62)">
+    <path d="M24 34C4 52 6 96 32 96h56c26 0 28-44 8-62z" fill="#d24a3c" stroke="#2b1d3a" stroke-width="5" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="33" rx="38" ry="11" fill="#3a2530" stroke="#2b1d3a" stroke-width="5"/>
+    <rect x="38" y="16" width="19" height="18" rx="2" fill="#f6c24a" stroke="#2b1d3a" stroke-width="4"/>
+    <path d="M22 33c6 13 70 13 76 0" fill="#d24a3c" stroke="#2b1d3a" stroke-width="5" stroke-linecap="round"/>
+    <rect x="30" y="58" width="60" height="26" rx="7" fill="#fff2cf" stroke="#2b1d3a" stroke-width="4.5"/>
+    <path d="M42 71h36" stroke="#2b1d3a" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(123 134) scale(.62)">
+    <path d="M24 34C4 52 6 96 32 96h56c26 0 28-44 8-62z" fill="#2f8f6a" stroke="#2b1d3a" stroke-width="5" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="33" rx="38" ry="11" fill="#3a2530" stroke="#2b1d3a" stroke-width="5"/>
+    <path d="M22 33c6 13 70 13 76 0" fill="#2f8f6a" stroke="#2b1d3a" stroke-width="5" stroke-linecap="round"/>
+    <rect x="30" y="58" width="60" height="26" rx="7" fill="#c9f0d8" stroke="#2b1d3a" stroke-width="4.5"/>
+    <path d="M42 71h36" stroke="#2b1d3a" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(212 134) scale(.62)">
+    <path d="M24 34C4 52 6 96 32 96h56c26 0 28-44 8-62z" fill="#d09a3a" stroke="#2b1d3a" stroke-width="5" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="33" rx="38" ry="11" fill="#3a2530" stroke="#2b1d3a" stroke-width="5"/>
+    <rect x="62" y="11" width="19" height="23" rx="2" fill="#5b8ad8" stroke="#2b1d3a" stroke-width="4"/>
+    <path d="M22 33c6 13 70 13 76 0" fill="#d09a3a" stroke="#2b1d3a" stroke-width="5" stroke-linecap="round"/>
+    <rect x="30" y="58" width="60" height="26" rx="7" fill="#fff2cf" stroke="#2b1d3a" stroke-width="4.5"/>
+    <path d="M42 71h36" stroke="#2b1d3a" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <!-- mui ten: hop -> tui dung -->
+  <path d="M218 124C214 132 190 128 172 140" fill="none" stroke="#f6c24a" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 10"/>
+</svg>

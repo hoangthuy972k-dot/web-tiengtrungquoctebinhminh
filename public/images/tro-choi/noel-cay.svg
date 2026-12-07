@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <defs>
+    <linearGradient id="troi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14204d"/><stop offset=".6" stop-color="#2f3480"/><stop offset="1" stop-color="#5a4596"/>
+    </linearGradient>
+    <radialGradient id="quang" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffe48c" stop-opacity=".5"/><stop offset="1" stop-color="#ffe48c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="200" fill="url(#troi)"/>
+  <circle cx="284" cy="30" r="15" fill="#fff6cf"/>
+  <circle cx="279" cy="26" r="3" fill="#d6c896" opacity=".6"/><circle cx="289" cy="35" r="2.2" fill="#d6c896" opacity=".5"/>
+  <g fill="#fff">
+    <circle cx="24" cy="26" r="2"/><circle cx="62" cy="58" r="2.4"/><circle cx="18" cy="96" r="2"/><circle cx="238" cy="20" r="1.8"/>
+    <circle cx="300" cy="84" r="2.2"/><circle cx="252" cy="70" r="1.6"/><circle cx="44" cy="132" r="1.8"/><circle cx="216" cy="52" r="1.5"/>
+    <circle cx="86" cy="18" r="1.6"/><circle cx="296" cy="128" r="1.8"/>
+  </g>
+  <!-- dat tuyet -->
+  <path d="M-10 200 L-10 172 Q80 156 160 166 T330 162 L330 200 Z" fill="#f4f6ff" stroke="#2b1d3a" stroke-width="3"/>
+  <!-- cay thong -->
+  <ellipse cx="134" cy="100" rx="92" ry="92" fill="url(#quang)"/>
+  <rect x="124" y="156" width="20" height="22" rx="2" fill="#7a4a2b" stroke="#2b1d3a" stroke-width="3.5"/>
+  <g stroke="#2b1d3a" stroke-linejoin="round">
+    <path d="M134 78 C122 106 90 138 58 158 Q73 170 88 158 Q103 170 118 158 Q134 170 150 158 Q165 170 180 158 Q195 170 210 158 C178 138 146 106 134 78 Z" fill="#237a58" stroke-width="3.5"/>
+    <path d="M58 158 Q73 170 88 158 Q103 170 118 158 Q134 170 150 158 Q165 170 180 158 Q195 170 210 158 Q195 161 180 158 Q165 161 150 158 Q134 161 118 158 Q103 161 88 158 Q73 161 58 158 Z" fill="#fff" stroke-width="2"/>
+    <path d="M134 46 C124 70 100 96 76 112 Q90 124 105 112 Q120 124 134 112 Q148 124 163 112 Q178 124 192 112 C168 96 144 70 134 46 Z" fill="#2a8562" stroke-width="3.5"/>
+    <path d="M76 112 Q90 124 105 112 Q120 124 134 112 Q148 124 163 112 Q178 124 192 112 Q178 115 163 112 Q148 115 134 112 Q120 115 105 112 Q90 115 76 112 Z" fill="#fff" stroke-width="2"/>
+    <path d="M134 18 C127 36 110 56 94 68 Q107 80 121 68 Q134 80 147 68 Q161 80 174 68 C158 56 141 36 134 18 Z" fill="#2f8f6a" stroke-width="3.5"/>
+    <path d="M94 68 Q107 80 121 68 Q134 80 147 68 Q161 80 174 68 Q161 71 147 68 Q134 71 121 68 Q107 71 94 68 Z" fill="#fff" stroke-width="2"/>
+  </g>
+  <!-- ngoi sao tren dinh -->
+  <path d="M134 2 L138.2 13 L150 13.6 L140.8 21 L143.9 32.4 L134 25.9 L124.1 32.4 L127.2 21 L118 13.6 L129.8 13 Z" fill="#f6c24a" stroke="#2b1d3a" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- do da treo -->
+  <g stroke="#2b1d3a" stroke-width="2.5">
+    <circle cx="134" cy="56" r="8" fill="#e2553f"/>
+    <circle cx="108" cy="98" r="8" fill="#4f7fd0"/>
+    <circle cx="160" cy="98" r="8" fill="#f6c24a"/>
+    <circle cx="96" cy="142" r="8" fill="#9a5fd0"/>
+    <circle cx="172" cy="142" r="8" fill="#fbfbff"/>
+  </g>
+  <g transform="translate(123 126)">
+    <rect x="0" y="6" width="22" height="16" rx="2" fill="#4f7fd0" stroke="#2b1d3a" stroke-width="2.5"/>
+    <rect x="-2" y="1" width="26" height="7" rx="2" fill="#4f7fd0" stroke="#2b1d3a" stroke-width="2.5"/>
+    <path d="M11 2v19" stroke="#f6c24a" stroke-width="4"/>
+  </g>
+  <!-- o treo dang cho (net dut) -->
+  <rect x="118" y="82" width="32" height="32" rx="9" fill="rgba(255,236,170,.2)" stroke="#ffe9a8" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <!-- loa dang doc cau -->
+  <g transform="translate(232 70)">
+    <rect x="-14" y="-22" width="92" height="62" rx="16" fill="#fffdf6" stroke="#2b1d3a" stroke-width="3.5"/>
+    <path d="M2 34 L-12 50 L16 39 Z" fill="#fffdf6" stroke="#2b1d3a" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M0 36 L14 37" stroke="#fffdf6" stroke-width="5"/>
+    <path d="M0 4h9l12-10v30l-12-10h-9z" fill="#c8372d" stroke="#2b1d3a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M30 0c4 5 4 13 0 18M38 -7c8 9 8 23 0 32" fill="none" stroke="#2b1d3a" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="58" cy="9" r="9" fill="#e2553f" stroke="#2b1d3a" stroke-width="2.5"/>
+    <rect x="55" y="-5" width="6" height="6" rx="1.5" fill="#f6c24a" stroke="#2b1d3a" stroke-width="2"/>
+  </g>
+  <!-- qua cau do dang bay len cay -->
+  <path d="M236 140 Q196 150 152 104" fill="none" stroke="#ffe9a8" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>
+  <g transform="translate(244 142) rotate(14)">
+    <rect x="-4" y="-18" width="8" height="7" rx="2" fill="#f6c24a" stroke="#2b1d3a" stroke-width="2.5"/>
+    <circle r="13" fill="#e2553f" stroke="#2b1d3a" stroke-width="3"/>
+    <path d="M-8 -3c1-4 4-7 8-8" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".75"/>
+  </g>
+</svg>

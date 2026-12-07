@@ -211,6 +211,7 @@
   var TRANH = { tocdo: 1, thelat: 1, keoco: 1, doantau: 1, manhghep: 1, zombie: 1, chemqua: 1, nghieng: 1, domin: 1, keotha: 1,
     vd_chem: 1, vd_theduc: 1, vd_ngoisao: 1, vd_dam: 1, noel: 1 };
   var TRANH_V = '2';
+  TRANH['noel-cay'] = 1; // 🎄 Trang tri cay thong theo loi (tro-nha-noel-cay.js)
   function veTro() {
     var wrap = $('#ghGames');
     var soBai = state.lessons.filter(function (l) { return state.picked[l.url]; }).length;

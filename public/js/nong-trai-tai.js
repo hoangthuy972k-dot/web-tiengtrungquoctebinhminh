@@ -221,7 +221,7 @@
     if (kt.noelTuyet && kt.noelTuyet.nguoi > 0) ds.push('noel', 'noel-tuyet');
     if (kt.noelTh && (kt.noelTh.thMoi > 0 || kt.noelTh.tat > 0)) ds.push('noel', 'noel-thiep');
     if (kt.noelHat && kt.noelHat.moi > 0) ds.push('noel-hat');
-    if (kt.tet && kt.tet.mua) ds.push.apply(ds, TET);
+    if (kt.tet && (kt.tet.mua || kt.tet.banSom)) ds.push.apply(ds, TET);
     if (kt.hc && kt.hc.nhan > 0) ds.push('hoicho');
     if (kt.qtMoi > 0) ds.push('tuthien');
     (st.nk || []).forEach(function (e) { if (e && NK[e.l]) ds.push.apply(ds, NK[e.l]); });

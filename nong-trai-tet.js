@@ -4,6 +4,8 @@
 //  - Do trang tri Tet (TT 'tet-*', co tet: 1 + doc: 1): chi ban trong bang Tet cua module nay (cua hang chung khong ban —
 //    doc: 1 cung giu chung khong roi ra vong quay / hop qua / dau gia). Mua xong vao tui -> client mo che do dat.
 //    Toi da TT_MAX moi loai (dang dat + trong tui). Ngoai mua do da mua van giu nhu do trang tri.
+//    CHO TET SOM (2026-12-08, co giao: "mo ban do Tet di"): rieng do trang tri ban tu BAN_SOM ngay truoc Tet (Tet 2027: tu 8/12/2026),
+//    khi do st.kt.tet = { mua: false, banSom: true, ... } — client chi mo tab Trang tri, KHONG bat giao dien / bep / li xi cua mua le.
 //  - Bep Tet 年夜饭: nau 年糕 / 饺子 / 春卷 / 粽子 tu nong san trong kho (chon dung ten tieng Trung cua mon moi nau duoc);
 //    mon nau xong de trong f.tet.mon (khong phai SP -> khong ban, khong vao don hang). Du 4 mon -> bay mam co Tet:
 //    lan dau = ban 年夜饭 (do trang tri doc quyen); sau do moi ngay 1 lan it xu (nho hon gia nong san da dung -> khong in xu).
@@ -30,6 +32,7 @@ const TET_BANG = [
 const TRUOC = 21;          // mo mua 3 tuan truoc Tet
 const SOM_NHAT = '01-07';  // khong som hon 7/1 (mua Noel het 6/1)
 const PHAO_HOA = 3600000;  // phao hoa trong 1 gio dau nam moi
+const BAN_SOM = 60;        // cho Tet som: do trang tri ban truoc Tet 60 ngay (truoc ca mua le)
 
 const ms = (ngay) => Date.parse(ngay + 'T00:00:00Z');
 const cong = (ngay, n) => new Date(ms(ngay) + n * NGAY).toISOString().slice(0, 10);
@@ -40,6 +43,7 @@ TET_BANG.forEach((x) => {
   x.bd = bd < som ? som : bd;
   x.moc = ms(x.tet) - VN; // 00:00 mung 1 gio Viet Nam
   x.me = cong(x.yx, -2);  // do den tu 13 thang Gieng
+  x.banTu = cong(x.tet, -BAN_SOM);
 });
 
 let lech = 0;
@@ -61,6 +65,13 @@ function muaCua(ngay) {
   return null;
 }
 const trongMua = (ngay) => !!muaCua(ngay || ngayVn());
+// Tet ma hom nay mua duoc do trang tri: dang mua le, hoac cho Tet som (tu banTu) — null neu chua mo
+function tetBan(ngay) {
+  const x = muaCua(ngay);
+  if (x) return x.m;
+  if (process.env.NT_TET === 'tat') return null;
+  return TET_BANG.find((m) => ngay >= m.banTu && ngay <= m.yx) || null;
+}
 // giai doan: cho (don Tet) | tru (除夕) | tet (mung 1–3) | xuan (sau mung 3) | yx (13–15 thang Gieng)
 function giaiDoan(m, ngay) {
   if (ngay < m.tru) return 'cho';
@@ -251,7 +262,10 @@ function gan(app, d, h) {
   const coLy = (x) => x.thu || x.n >= x.m.tet;
   function tom(f) {
     const x = nay();
-    if (!x) return { mua: false };
+    if (!x) {
+      const s = tetBan(ngay());
+      return s ? { mua: false, banSom: true, nam: s.nam, gc: s.gc, con: s.con, tet: s.tet, bd: s.bd, yx: s.yx } : { mua: false };
+    }
     const m = x.m, t = f && f.tet && f.tet.nam === m.nam ? f.tet : {};
     const hop = Array.isArray(t.hop) ? t.hop : [];
     return {
@@ -276,7 +290,11 @@ function gan(app, d, h) {
   }
   async function chiTiet(req, f) {
     const x = nay();
-    if (!x) return { tet: { mua: false } };
+    if (!x) {
+      const s = tetBan(ngay());
+      if (!s) return { tet: { mua: false } };
+      return { tet: tom(f), mua: banNam(s.nam).map((k) => ({ k, co: coTt(f, k) })), quaTt: Object.keys(TT_TET).filter((k) => TT_TET[k].qua).map((k) => ({ k, co: coTt(f, k) })) };
+    }
     const t = tetCua(f, x.m.nam), n = x.n;
     const ban = await banCua(req.user.id);
     const ten = await d.loadUserNames();
@@ -308,10 +326,11 @@ function gan(app, d, h) {
   app.post('/api/farm/tet/mua', d.requireAuth, d.asyncRoute(async (req, res) => {
     const me = req.user.id, k = String((req.body && req.body.k) || '');
     await h.traLoi(res, h.lanLuot(me, async () => {
-      const x = mua();
+      const mb = tetBan(ngay());
+      if (!mb) throw loi('Chợ Tết chưa mở — hẹn em gần Tết nhé!');
       const m = TT_TET[k];
       if (!m || m.qua) throw loi('Không có món này ở hội chợ Tết.');
-      if (m.nam && m.nam !== x.m.nam) throw loi('Món này chỉ bán vào Tết ' + m.nam + '.');
+      if (m.nam && m.nam !== mb.nam) throw loi('Món này chỉ bán vào Tết ' + m.nam + '.');
       const f = await h.doc(me);
       if (coTt(f, k) >= TT_MAX) throw loi('Em đã có ' + TT_MAX + ' ' + m.vn.toLowerCase() + ' rồi — chọn món Tết khác nhé!');
       if (f.xu < m.xu) throw loi('Cần ' + m.xu + ' xu — em đang có ' + f.xu + ' xu.');
@@ -576,4 +595,4 @@ function gan(app, d, h) {
   }
 }
 
-module.exports = { gan, trongMua, muaCua, giaiDoan, TET_BANG, TT_TET, MON, CHUC, TINH_HUONG, TU, DO, CAT, _thu: { datGio, gio, ngayVn, cong, hieu } };
+module.exports = { gan, trongMua, muaCua, tetBan, giaiDoan, TET_BANG, TT_TET, MON, CHUC, TINH_HUONG, TU, DO, CAT, _thu: { datGio, gio, ngayVn, cong, hieu } };

@@ -19,6 +19,8 @@
 
   function cat() { return (S.cat && S.cat.TET) || null; }
   function tt() { var x = S.st && S.st.kt && S.st.kt.tet; return x && x.mua && cat() ? x : null; }
+  // cho Tet som: chua vao mua le nhung do trang tri da ban (st.kt.tet.banSom)
+  function som() { var x = S.st && S.st.kt && S.st.kt.tet; return x && !x.mua && x.banSom && cat() ? x : null; }
   function bay() { return Date.now() + T.lech; }
   function giam() { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
   function nhe() { return document.body.classList.contains('nt-nhe'); }
@@ -48,7 +50,7 @@
     if (N.dongThiTran) N.dongThiTran();
     if (S.tham && N.veNha) N.veNha();
     T.d = null;
-    N.moBang('tet', tab || 'le');
+    N.moBang('tet', som() ? 'mua' : tab || 'le');
   }
 
   /* ---------------- chip dem nguoc tren thanh tren ---------------- */
@@ -266,7 +268,36 @@
       luoi.insertBefore(b, sau ? sau.nextSibling : null);
       b.addEventListener('click', function (e) { e.stopPropagation(); moBang('le'); });
     }
-    b.hidden = !x;
+    var s = som(), kieu = x ? 'le' : s ? 'som' : '';
+    if (kieu && b.getAttribute('data-kieu') !== kieu) {
+      b.setAttribute('data-kieu', kieu);
+      b.innerHTML = kieu === 'som' ? '<span class="nt-them-emo" aria-hidden="true">🏮</span><span class="nt-muc-chu"><b>Chợ Tết</b><small>春节 · đồ trang trí Tết bán sớm</small></span>'
+        : '<span class="nt-them-emo" aria-hidden="true">🧧</span><span class="nt-muc-chu"><b>Lễ hội Tết</b><small>春节 · trang trí, bếp Tết, lì xì, đố đèn</small></span>';
+    }
+    b.hidden = !x && !s;
+  }
+  // cho Tet som: bang bao 1 lan (dong duoc) — khong doi giao dien nong trai
+  function bangChaoSom(x) {
+    // bang chao Noel nam cung cho -> doi em dong bang Noel roi moi hien (apDung chay lai sau moi lan cap nhat)
+    if (ls('hyv_tet_som') === String(x.nam) || $('#ntTetBan') || $('#ntNoelBan')) return;
+    var b = document.createElement('div');
+    b.id = 'ntTetBan';
+    b.className = 'tet-ban som';
+    b.setAttribute('role', 'status');
+    b.innerHTML = '<span class="tet-ban-hinh" aria-hidden="true">' + img('tet-wushi') + '</span>' +
+      '<div class="tet-ban-chu"><b>Chợ Tết mở sớm rồi!</b> ' + nutZh('春节', 'Chūnjié', '', 'nho') +
+      '<small>Đồ trang trí Tết đã bán: câu đối, đèn cá chép, múa lân, Thần Tài, đào, mai… Sắm dần để nông trại rực rỡ đón năm con ' + esc(x.con.vn) + '!</small>' +
+      '<span class="tet-ban-nut"><button type="button" class="nt-nut nt-nut-nho" data-tet-ban="mua">🏮 Xem đồ Tết</button></span></div>' +
+      '<button type="button" class="tet-ban-dong" data-tet-ban="dong" aria-label="Đóng thông báo chợ Tết">✕</button>';
+    document.body.appendChild(b);
+    ganDoc(b);
+    b.addEventListener('click', function (e) {
+      var k = e.target.closest('[data-tet-ban]');
+      if (!k) return;
+      ls('hyv_tet_som', String(x.nam));
+      b.remove();
+      if (k.getAttribute('data-tet-ban') !== 'dong') moBang('mua');
+    });
   }
   function nhac() {
     if (T.nhac || !window.NhacNen) return;
@@ -279,11 +310,15 @@
     document.body.classList.toggle('nt-tet', !!x);
     nutThem();
     if (!x) {
-      var bn = $('#ntTetBan'); if (bn) bn.remove();
+      var s = som(), bn = $('#ntTetBan');
+      if (bn && !(s && bn.classList.contains('som'))) bn.remove();
+      // cho 1 nhip de bang chao Noel (neu co) kip hien truoc — tranh 2 bang chong len nhau
+      if (s && !S.tham) setTimeout(function () { var s2 = som(); if (s2 && !S.tham) bangChaoSom(s2); }, 1200);
       if (T.chip) { T.chip.remove(); T.chip = null; }
       boDem();
       return;
     }
+    var cu = $('#ntTetBan'); if (cu && cu.classList.contains('som')) cu.remove();
     T.lech = x.gio - Date.now();
     dung();
     nhac();
@@ -338,6 +373,14 @@
   N.dangKy('tet', function (than, bang) {
     $('#ntBangTit').textContent = 'Lễ hội Tết 春节';
     var tab = bang.tab || 'le';
+    if (som()) {
+      $('#ntBangTit').textContent = 'Chợ Tết 春节';
+      N.datTab([['mua', '🏮 Trang trí Tết']], 'mua');
+      if (!T.d || !T.d.mua) { than.innerHTML = '<p class="nt-trong">Đang mở chợ Tết…</p>'; if (!T.d) tai(); return; }
+      veMua(than);
+      ganDoc(than);
+      return;
+    }
     if (!T.d || !S.st) { N.datTab(tabs(null), tab); than.innerHTML = '<p class="nt-trong">Đang mở lễ hội Tết…</p>'; tai(); return; }
     if (!T.d.tet || !T.d.tet.mua) { N.datTab([], ''); than.innerHTML = '<p class="nt-trong">🧧 Lễ hội Tết chưa đến (hoặc đã qua) — hẹn em Tết năm sau nhé!</p>'; return; }
     N.datTab(tabs(T.d), tab);
@@ -460,7 +503,11 @@
   /* ---- tab Trang trí ---- */
   function veMua(than) {
     var d = T.d, c = cat(), TT = S.cat.TT, xu = S.st.xu;
-    var h = '<div class="tet"><p class="tet-gt">🏮 Đồ trang trí Tết chỉ bán trong mùa lễ hội (đến ' + ngayVn(d.tet.yx) + '). Mua xong chạm ô cỏ trống để đặt; hết Tết đồ vẫn giữ trên nông trại. Mỗi món tối đa ' + c.TT_MAX + ' cái.</p><div class="tet-luoi">';
+    var somD = !d.tet.mua && d.tet.banSom;
+    var h = '<div class="tet"><p class="tet-gt">' + (somD
+      ? '🏮 <b>Chợ Tết mở sớm!</b> Đồ trang trí Tết bán từ nay đến hết Tết (' + ngayVn(d.tet.yx) + '). Lễ hội Tết — bếp Tết, lì xì, đố đèn — bắt đầu từ ' + ngayVn(d.tet.bd) + '.'
+      : '🏮 Đồ trang trí Tết chỉ bán trong mùa lễ hội (đến ' + ngayVn(d.tet.yx) + ').') +
+      ' Mua xong chạm ô cỏ trống để đặt; hết Tết đồ vẫn giữ trên nông trại. Mỗi món tối đa ' + c.TT_MAX + ' cái.</p><div class="tet-luoi">';
     d.mua.forEach(function (x) {
       var m = TT[x.k] || {}, du = x.co >= c.TT_MAX, thieu = xu < m.xu;
       h += '<div class="tet-mon' + (du ? ' du' : '') + '">' + (m.nam ? '<span class="tet-mon-nam">Chỉ Tết ' + m.nam + '</span>' : '') + img(x.k, 'tet-mon-hinh') + nutZh(m.zh, m.py, m.vn) +
@@ -468,7 +515,7 @@
         '<p class="tet-mon-phu">Điểm đẹp +' + m.dep + ' · có ' + x.co + '/' + c.TT_MAX + '</p>' +
         '<button type="button" class="nt-nut nt-nut-xanh" data-tet-mua="' + x.k + '"' + (du || thieu ? ' disabled' : '') + '>' + (du ? 'Đủ rồi' : xuHtml(m.xu)) + '</button></div>';
     });
-    h += '</div><h3 class="tet-h">🎁 Quà đặc biệt (không bán)</h3><div class="tet-luoi nho">';
+    h += '</div><h3 class="tet-h">🎁 Quà đặc biệt (không bán' + (somD ? ' — nhận trong Lễ hội Tết' : '') + ')</h3><div class="tet-luoi nho">';
     d.quaTt.forEach(function (x) {
       var m = TT[x.k] || {};
       h += '<div class="tet-mon qua">' + img(x.k, 'tet-mon-hinh') + nutZh(m.zh, m.py, m.vn) + '<p class="tet-mon-mo">' + esc(m.mo || '') + '</p>' +
@@ -738,6 +785,19 @@
     var noi = $('#ntNoi');
     noi.insertAdjacentHTML('beforeend', '<p class="nt-noi-phu tet-noi">🧧 ' + esc(m.mo) + '</p>');
     N.datViTriNoi();
+  });
+
+  // Cua hang: dong nhac "do Tet dang ban" (ca cho Tet som lan mua le)
+  if (N.sauBang) N.sauBang.push(function (bd) {
+    if (!bd || bd.loai !== 'cuahang' || S.tham || !(tt() || som())) return;
+    var than = $('#ntBangThan');
+    if (!than || than.querySelector('.tet-cua')) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tet-cua';
+    b.innerHTML = '<span class="tet-cua-hinh" aria-hidden="true">' + img('tet-denlong') + '</span><span class="tet-cua-chu"><b>Chợ Tết <span lang="zh">春节</span> đang mở</b><small>Câu đối, đèn cá chép, múa lân, Thần Tài, đào, mai… mua bằng xu</small></span><span class="tet-cua-di" aria-hidden="true">›</span>';
+    b.addEventListener('click', function () { moBang('mua'); });
+    than.insertBefore(b, than.firstChild);
   });
 
   if (S.st) apDung();

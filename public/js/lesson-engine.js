@@ -240,7 +240,7 @@ function selectWuOpt(letter){
       sb.style.display='flex';
       document.getElementById('wu-score-n').textContent=wuData.length+'/'+wuData.length;
       savePageScore('warmup',{correct:wuData.length,total:wuData.length});
-      document.getElementById('wu-score-m').textContent='🎉 Hoàn hảo! Bạn đã ghép đúng tất cả!';
+      document.getElementById('wu-score-m').textContent='🎉 Hoàn hảo! Em đã ghép đúng tất cả!';
     }
   } else {
     optEl.classList.add('sel-err');
@@ -1088,7 +1088,7 @@ function buildSpeaking(tier){
           '<button type="button" class="speak-box-btn" data-action="speak" data-text="'+t.q_zh.replace(/"/g,'&quot;')+'">'+LOA_SVG+'Nghe câu hỏi</button>'+
           '<div class="qa-zh">'+t.q_zh+'</div><div class="qa-py">'+t.q_py+'</div><div class="qa-vn">'+t.q_vn+'</div>'+
         '</div>'+
-        '<div class="task-guide">Câu trả lời của bạn cần có đủ những ý sau:</div>'+
+        '<div class="task-guide">Câu trả lời của em cần có đủ những ý sau:</div>'+
         '<div class="task-struct">'+chips+'</div>'+
         '<button class="show-ans-btn" data-action="toggle-show" data-target="ts'+i+'">Xem câu trả lời mẫu ▾</button>'+
         '<div class="task-sample" id="ts'+i+'"><div class="ts-zh">'+t.sample+' '+miniSpeakBtn(t.sample)+'</div><div class="ts-py">'+t.sample_py+'</div><div class="ts-vn">'+t.sample_vn+'</div></div>'+
@@ -1827,7 +1827,7 @@ if(typeof errorFixData!=='undefined')buildErrorFix();
     var xongDs=BUOC.map(function(x){return buocXong(x,s);});
     var soXong=xongDs.filter(Boolean).length;
     var goiY=xongDs.indexOf(false);
-    bar.querySelector('.lt-lo-dang').innerHTML='Bạn đang ở bước <b>'+(d.b+1)+'/'+BUOC.length+'</b> · '+esc(b.ten);
+    bar.querySelector('.lt-lo-dang').innerHTML='Em đang ở bước <b>'+(d.b+1)+'/'+BUOC.length+'</b> · '+esc(b.ten);
     bar.querySelector('.lt-lo-xong').textContent=soXong===BUOC.length?'Đã xong cả bài 🎉':'Đã xong '+soXong+'/'+BUOC.length+' bước';
     // Vạch xanh chạy tới bước cuối của chuỗi bước đã xong liên tiếp từ đầu
     var ol=bar.querySelector('.lt-lo-ds'),lien=0;

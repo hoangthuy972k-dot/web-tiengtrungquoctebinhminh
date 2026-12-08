@@ -172,7 +172,7 @@
       '<form class="hw-foot hw-ai-foot" id="hwAiForm">' +
         '<button type="button" class="hw-round" id="hwAiMic" aria-label="Nói để nhập câu hỏi" title="Nói để nhập">' + I.mic + '</button>' +
         '<div class="hw-compose">' +
-          '<textarea class="hw-textarea" id="hwAiInput" rows="1" maxlength="2000" autocomplete="off" spellcheck="false" placeholder="Gõ câu hỏi của bạn…" aria-label="Câu hỏi cho trợ lý AI" aria-describedby="hwAiHint"></textarea>' +
+          '<textarea class="hw-textarea" id="hwAiInput" rows="1" maxlength="2000" autocomplete="off" spellcheck="false" placeholder="Gõ câu hỏi của em…" aria-label="Câu hỏi cho trợ lý AI" aria-describedby="hwAiHint"></textarea>' +
           '<span class="hw-count" id="hwAiCount" hidden></span>' +
         '</div>' +
         '<button type="submit" class="hw-round is-send" id="hwAiSend" aria-label="Gửi câu hỏi" title="Gửi" disabled>' + I.send + '</button>' +
@@ -348,6 +348,26 @@
     });
     capNhat();
   })();
+
+  /* Dien thoai: nut noi de len noi dung (ra soat bo cuc 2026-12-08) -> dang CUON XUONG thi nut truot ra mep man hinh,
+     cuon len / dung cuon 1,2 giay / ve dau trang thi hien lai. Dang mo menu hay khung chat thi khong an. */
+  (function () {
+    var chong = root.querySelector('.hw-fab-stack');
+    if (!chong || !window.matchMedia) return;
+    var mq = matchMedia('(max-width: 640px)');
+    var truoc = window.scrollY || 0, hen = null;
+    function hien() { chong.classList.remove('is-lui'); }
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY || document.documentElement.scrollTop || 0, d = y - truoc;
+      truoc = y;
+      if (!mq.matches) return;
+      var dangMo = !helpMenu.hidden || !!root.querySelector('.hw-panel.is-open, .hw-panel:not([hidden])');
+      if (dangMo || y < 80 || d < -6) hien();
+      else if (d > 6) chong.classList.add('is-lui');
+      clearTimeout(hen);
+      hen = setTimeout(hien, 1200);
+    }, { passive: true });
+  })();
   function dongMenu() { helpMenu.hidden = true; helpFab.setAttribute('aria-expanded', 'false'); }
   helpFab.addEventListener('click', function () {
     var mo = helpMenu.hidden;
@@ -421,7 +441,7 @@
   function renderAi() {
     var html = '';
     if (aiQuota && !aiQuota.enabled) {
-      html += '<p class="hw-note">Trợ lý AI đang được cài đặt và sẽ sớm hoạt động. Bạn quay lại sau nhé!</p>';
+      html += '<p class="hw-note">Trợ lý AI đang được cài đặt và sẽ sớm hoạt động. Em quay lại sau nhé!</p>';
     } else if (aiQuota && !aiQuota.unlimited && !aiQuota.loggedIn) {
       html += '<p class="hw-note">Khách được hỏi ' + aiQuota.limit + ' câu mỗi ngày. <a href="#" data-hw-login>Đăng nhập</a> để được hỏi nhiều hơn.</p>';
     }
@@ -446,8 +466,8 @@
     aiBody.innerHTML = html;
     aiBody.scrollTop = aiBody.scrollHeight;
     aiInput.placeholder = outOfQuota()
-      ? 'Hôm nay bạn đã hết lượt hỏi, mai quay lại nhé'
-      : 'Gõ câu hỏi của bạn…';
+      ? 'Hôm nay em đã hết lượt hỏi, mai quay lại nhé'
+      : 'Gõ câu hỏi của em…';
     syncAiInput();
   }
 
@@ -496,8 +516,8 @@
       aiMsgs.push({
         role: 'assistant', error: true,
         content: !aiQuota.enabled
-          ? 'Trợ lý AI đang được cài đặt nên chưa trả lời được. Câu hỏi của bạn vẫn còn trong khung chat, bạn quay lại hỏi sau nhé!'
-          : (aiQuota.loggedIn ? 'Hôm nay bạn đã dùng hết lượt hỏi. Mai quay lại nhé!' : 'Bạn đã dùng hết lượt hỏi miễn phí hôm nay. Đăng nhập để được hỏi thêm.')
+          ? 'Trợ lý AI đang được cài đặt nên chưa trả lời được. Câu hỏi của em vẫn còn trong khung chat, em quay lại hỏi sau nhé!'
+          : (aiQuota.loggedIn ? 'Hôm nay em đã dùng hết lượt hỏi. Mai quay lại nhé!' : 'Em đã dùng hết lượt hỏi miễn phí hôm nay. Đăng nhập để được hỏi thêm.')
       });
       aiInput.value = '';
       ssSet('hw_ai_msgs', aiMsgs.slice(-30));
@@ -523,7 +543,7 @@
         if (!r.ok) {
           return r.json().catch(function () { return {}; }).then(function (j) {
             if (typeof j.remaining === 'number' && aiQuota) aiQuota.remaining = j.remaining;
-            throw new Error(j.error || 'Trợ lý AI đang bận, bạn thử lại sau nhé.');
+            throw new Error(j.error || 'Trợ lý AI đang bận, em thử lại sau nhé.');
           });
         }
         var rem = r.headers.get('X-AI-Remaining');
@@ -695,7 +715,7 @@
   function listForTab(data, reqs) {
     var rows;
     if (chat.tab === 'blocked') {
-      if (!data.blocked.length) return emptyState('Bạn chưa chặn ai.');
+      if (!data.blocked.length) return emptyState('Em chưa chặn ai.');
       return '<ul class="hw-list">' + data.blocked.map(function (u) {
         return '<li class="hw-row" style="cursor:default">' + avatarHtml(u) + '<span class="hw-row-main"><span class="hw-row-name">' + esc(u.name) + '</span></span>' +
           '<button type="button" class="hw-mini-btn" data-hw-action="unblock" data-hw-peer="' + esc(u.id) + '">Bỏ chặn</button></li>';
@@ -705,7 +725,7 @@
     else if (chat.tab === 'unread') rows = data.conversations.filter(function (c) { return c.status !== 'request' && c.unread > 0; });
     else rows = data.conversations.filter(function (c) { return c.status !== 'request'; });
     if (!rows.length) {
-      return emptyState(chat.tab === 'requests' ? 'Không có lời mời nào.' : chat.tab === 'unread' ? 'Bạn đã đọc hết tin nhắn.' : 'Chưa có cuộc trò chuyện nào');
+      return emptyState(chat.tab === 'requests' ? 'Không có lời mời nào.' : chat.tab === 'unread' ? 'Em đã đọc hết tin nhắn.' : 'Chưa có cuộc trò chuyện nào');
     }
     return '<ul class="hw-list">' + rows.map(function (c) {
       var side = '<span class="hw-row-side">' + timeLabel(c.last.at) +
@@ -829,7 +849,7 @@
       } else if (status === 'pending') {
         html += '<p class="hw-note">Đã gửi lời mời. Khi ' + esc(p.name) + ' chấp nhận, hai bạn sẽ nhắn tin tiếp được.</p>';
       } else if (status === 'blocked') {
-        html += '<p class="hw-note">Bạn đã chặn người này. Mở menu ⋮ để bỏ chặn.</p>';
+        html += '<p class="hw-note">Em đã chặn người này. Mở menu ⋮ để bỏ chặn.</p>';
       } else if (status === 'none') {
         html += '<p class="hw-note">Gửi lời chào đầu tiên. ' + esc(p.name) + ' cần chấp nhận thì hai bạn mới nhắn tin tiếp được. Hãy lịch sự và không chia sẻ thông tin cá nhân nhé.</p>';
       }
@@ -923,7 +943,7 @@
       var pct = star.capped ? 100 : Math.max(0, Math.min(100, Math.round((1 - star.secToNext / star.blockSec) * 100)));
       starFill.style.width = pct + '%';
       starEl.title = !star.ready ? 'Đang tải số sao…'
-        : star.capped ? 'Hôm nay bạn đã đạt mức sao tối đa từ giờ học, mai học tiếp nhé!'
+        : star.capped ? 'Hôm nay em đã đạt mức sao tối đa từ giờ học, mai học tiếp nhé!'
         : 'Còn ' + fmtSec(star.secToNext) + ' học nữa là được +' + star.perBlock + ' sao';
     }
     try {
@@ -951,9 +971,9 @@
       starEl.classList.remove('is-pop');
       void starEl.offsetWidth;
       starEl.classList.add('is-pop');
-      showToast(kind === 'visit' ? '<b>+' + d.awarded + ' ⭐</b> Chào mừng bạn quay lại học hôm nay!'
+      showToast(kind === 'visit' ? '<b>+' + d.awarded + ' ⭐</b> Chào mừng em quay lại học hôm nay!'
         : kind === 'tasks' ? '<b>+' + d.awarded + ' ⭐</b> Hoàn thành nhiệm vụ hôm nay! 🎉'
-        : '<b>+' + d.awarded + ' ⭐</b> Tuyệt vời! Bạn vừa học chăm chỉ thêm 5 phút.', 'is-gold');
+        : '<b>+' + d.awarded + ' ⭐</b> Tuyệt vời! Em vừa học chăm chỉ thêm 5 phút.', 'is-gold');
     }
     renderStar();
   }

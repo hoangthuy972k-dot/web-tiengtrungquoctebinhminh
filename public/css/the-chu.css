@@ -411,3 +411,27 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
   .tc-mo-the { transform: none; }
   .tc-the:hover { transform: none; }
 }
+
+/* ---------- album gap theo nhom (ra soat bo cuc 2026-12-08) ---------- */
+.tc-nhom { margin-bottom: 10px; }
+.tc-nhom.is-mo { margin-bottom: 20px; }
+.tc-nhom-dau { display: block; margin: 0 0 10px; }
+.tc-nhom:not(.is-mo) .tc-nhom-dau { margin-bottom: 0; }
+.tc-nhom-nut {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 6px 12px;
+  font: inherit; font-size: 15px; font-weight: 800; color: var(--chu); text-align: left;
+  background: #fff; border: 2px solid var(--vien); border-radius: 14px;
+}
+button.tc-nhom-nut { cursor: pointer; }
+button.tc-nhom-nut:hover { background: #fff8ea; }
+button.tc-nhom-nut:focus-visible { outline: 3px solid #f2bf6b; outline-offset: 2px; }
+span.tc-nhom-nut { background: none; border: 0; padding: 0; min-height: 0; }
+.tc-nhom-ten { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.tc-nhom-xem {
+  margin-left: auto; flex: 0 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font-family: "Noto Serif SC", serif; font-size: 17px; font-weight: 700; color: var(--mo); letter-spacing: 1px;
+}
+.tc-nhom-mui { flex: none; width: 20px; height: 20px; margin-left: auto; color: var(--mo); transition: transform .18s ease; }
+.tc-nhom-xem + .tc-nhom-mui { margin-left: 0; }
+.tc-nhom-nut[aria-expanded="true"] .tc-nhom-mui { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .tc-nhom-mui { transition: none; } }

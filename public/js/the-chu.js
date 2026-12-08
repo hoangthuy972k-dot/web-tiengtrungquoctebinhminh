@@ -19,7 +19,7 @@
   var HANG_IC = { thuong: '', bac: '🥈', vang: '🥇', kc: '💎' };
   var HANG_TEN = { thuong: 'Thường', bac: 'Bạc', vang: 'Vàng', kc: 'Kim cương' };
   var HANG_ZH = { thuong: '普通', bac: '银卡', vang: '金卡', kc: '钻石' };
-  var S = { du: null, xep: luuDoc('hyv_tc_xep', 'bo') === 'bai' ? 'bai' : 'bo', loc: 'all', tim: '', moi: {}, lt: null };
+  var S = { du: null, xep: luuDoc('hyv_tc_xep', 'bo') === 'bai' ? 'bai' : 'bo', loc: 'all', tim: '', moi: {}, lt: null, moNhom: {} };
 
   /* ---------------- dang nhap & API ---------------- */
   function auth() {
@@ -152,6 +152,19 @@
     return t.c === q || t.r === q || bo(t.p).indexOf(bo(q)) === 0 || bo(t.h).indexOf(bo(q)) === 0 || t.p.toLowerCase() === q;
   }
 
+  /* Ra soat bo cuc 2026-12-08: album dai ~12 man hinh dien thoai vi moi bo thu la 1 luoi the. Gio moi nhom la 1 hang
+     bam duoc: 2 nhom dau mo san, nhom dong chi hien ten + vai chu xem truoc. Dang loc / tim thi mo het de thay ket qua. */
+  var MUI_TEN = '<svg class="tc-nhom-mui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  function nhomHtml(khoa, tieu, ds, stt) {
+    var dangLoc = S.loc !== 'all' || !!S.tim.trim();
+    var k = S.xep + ':' + khoa;
+    var mo = dangLoc || (S.moNhom[k] != null ? S.moNhom[k] : stt < 2);
+    var xem = mo ? '' : '<span class="tc-nhom-xem" lang="zh" aria-hidden="true">' + ds.slice(0, 6).map(function (t) { return esc(t.c); }).join(' ') + (ds.length > 6 ? ' …' : '') + '</span>';
+    return '<section class="tc-nhom' + (mo ? ' is-mo' : '') + '"><h2 class="tc-nhom-dau">' +
+      (dangLoc ? '<span class="tc-nhom-nut">' + tieu + '</span>'
+        : '<button type="button" class="tc-nhom-nut" data-nhom="' + esc(k) + '" aria-expanded="' + (mo ? 'true' : 'false') + '">' + tieu + xem + MUI_TEN + '</button>') +
+      '</h2>' + (mo ? '<div class="tc-luoi">' + ds.map(function (t) { return theHtml(t); }).join('') + '</div>' : '') + '</section>';
+  }
   function veAlbum() {
     var d = S.du, ds = d.the.filter(khop), nhom = [], html = '';
     if (S.xep === 'bo') {
@@ -164,23 +177,22 @@
         if (a.k === '?') return 1; if (b.k === '?') return -1;
         return b.ds.length - a.ds.length || (a.k < b.k ? -1 : 1);
       });
-      nhom.forEach(function (g) {
+      nhom.forEach(function (g, i) {
         g.ds.sort(function (a, b) { return (a.s || 99) - (b.s || 99) || a.i - b.i; });
         var tieu = g.k === '?' ? 'Chưa có thông tin bộ thủ' : '<span class="tc-nhom-zh" lang="zh">' + esc(g.k) + '</span> Bộ ' + esc(g.ten.replace(/^\S+\s*/, ''));
-        html += '<section class="tc-nhom"><h2 class="tc-nhom-dau">' + tieu + ' <small>' + g.ds.length + ' thẻ</small></h2>' +
-          '<div class="tc-luoi">' + g.ds.map(function (t) { return theHtml(t); }).join('') + '</div></section>';
+        html += nhomHtml(g.k, '<span class="tc-nhom-ten">' + tieu + ' <small>' + g.ds.length + ' thẻ</small></span>', g.ds, i);
       });
     } else {
       var capBai = {};
       (d.cap.bai || []).forEach(function (b) { capBai[b.u] = b; });
+      var sttBai = 0;
       d.bai.forEach(function (b) {
         var cua = ds.filter(function (t) { return t.u === b.u; });
         if (!cua.length) return;
         var cb = capBai[b.u];
-        html += '<section class="tc-nhom"><h2 class="tc-nhom-dau">' + esc(b.cap) + (b.so != null ? ' · Bài ' + esc(b.so) : '') +
+        html += nhomHtml(b.u, '<span class="tc-nhom-ten">' + esc(b.cap) + (b.so != null ? ' · Bài ' + esc(b.so) : '') +
           (b.zh ? ' <span lang="zh">' + esc(b.zh) + '</span>' : '') +
-          ' <small>' + esc(b.ten) + (cb ? ' · ' + cb.co + '/' + cb.tong + ' chữ' : '') + '</small></h2>' +
-          '<div class="tc-luoi">' + cua.map(function (t) { return theHtml(t); }).join('') + '</div></section>';
+          ' <small>' + esc(b.ten) + (cb ? ' · ' + cb.co + '/' + cb.tong + ' chữ' : '') + '</small></span>', cua, sttBai++);
       });
       // bai chua mo cua cap em dang hoc: chi hien so luong (khong lo chu)
       if (S.loc === 'all' && !S.tim.trim()) {
@@ -429,6 +441,14 @@
     if ((x = el.closest('#tcAlbum .tc-the, .tc-ket-len .tc-the'))) {
       if (x.closest('#tcLuyen')) return;
       moChiTiet(x.getAttribute('data-c')); return;
+    }
+    if ((x = el.closest('#tcAlbum [data-nhom]'))) {
+      var kn = x.getAttribute('data-nhom');
+      S.moNhom[kn] = x.getAttribute('aria-expanded') !== 'true';
+      veAlbum();
+      var lai = $all('#tcAlbum [data-nhom]').filter(function (b) { return b.getAttribute('data-nhom') === kn; })[0];
+      if (lai) lai.focus();
+      return;
     }
     if ((x = el.closest('[data-xep]'))) {
       S.xep = x.getAttribute('data-xep'); luuGhi('hyv_tc_xep', S.xep); veLoc(); veAlbum(); return;

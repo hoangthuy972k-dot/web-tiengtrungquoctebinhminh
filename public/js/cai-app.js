@@ -60,7 +60,7 @@
   window.HyvCaiApp = { mo: moHuongDan };
 
   function ganNut() {
-    var tren = document.getElementById('navHomNay');
+    var tren = document.getElementById('navCaiDatMoc') || document.getElementById('navHomNay');
     if (!tren || document.getElementById('navCaiApp')) return;
     var a = document.createElement('a');
     a.href = '#cai-app';

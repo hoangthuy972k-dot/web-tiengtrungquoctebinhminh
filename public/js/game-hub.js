@@ -31,12 +31,49 @@
       }));
     } catch (e) { /* bo qua */ }
   }
+  var chuaTungChon = false; // lan dau vao San choi (chua luu lua chon nao) -> tu chon theo cap em dang hoc
   function doc() {
     try {
       var d = JSON.parse(localStorage.getItem('hyv_game') || '{}');
       if (d.level) state.level = d.level;
       if (Array.isArray(d.picked)) d.picked.forEach(function (u) { state.picked[u] = 1; });
-    } catch (e) { /* bo qua */ }
+      chuaTungChon = !d.level || !Array.isArray(d.picked) || !d.picked.length;
+    } catch (e) { chuaTungChon = true; }
+  }
+  /* Ra soat bo cuc 2026-12-08: truoc day o cap do luon mac dinh "HSK 1" (giao trinh cu) va moi tro bi khoa cho toi
+     khi em tu chon bai. Gio: chua tung chon thi lay CAP EM DANG HOC (giong trang chu: tai khoan -> may -> bai mo
+     gan nhat) va chon san cac bai em da hoc (chua hoc bai nao thi Bai 1) -> vao la choi duoc. */
+  function docJSON(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function capDangHoc() {
+    var a = docJSON('hyv_auth'), c = '';
+    if (a && a.user) c = a.user.capHoc || '';
+    else c = (docJSON('hyv_cap_hoc') || {}).lv || '';
+    if (!c) c = (docJSON('hyv_last_lesson') || {}).levelId || '';
+    if (capDo().some(function (l) { return l.id === c; })) return c;
+    // chua ghim cap, chua co bai mo gan nhat: lay cap em da hoc nhieu bai nhat
+    var nhat = '', soNhat = 0;
+    capDo().forEach(function (l) { var n = baiDaHoc(l.id).length; if (n > soNhat) { soNhat = n; nhat = l.id; } });
+    return nhat;
+  }
+  function baiDaHoc(level) {
+    var diem = docJSON('hyv_lesson_scores') || {}, mo = docJSON('hyv_visited_lessons') || {};
+    return baiCua(level).filter(function (l) {
+      return mo[l.url] || (diem[l.url] && Object.keys(diem[l.url]).length);
+    });
+  }
+  function chonSanTheoCap(level) {
+    state.picked = {};
+    var ds = baiDaHoc(level);
+    if (!ds.length) ds = baiCua(level).slice(0, 1);
+    ds.forEach(function (l) { state.picked[l.url] = 1; });
+  }
+  function macDinhTheoCapHoc() {
+    if (!chuaTungChon) return;
+    // khach moi / chua hoc bai nao: HSK 1 giao trinh moi (cap trang chu goi y cho nguoi moi bat dau), Bai 1
+    var c = capDangHoc() || (capDo().some(function (l) { return l.id === 'hsk1v3'; }) ? 'hsk1v3' : '');
+    if (!c) return;
+    state.level = c;
+    chonSanTheoCap(c);
   }
 
   /* ---------------- danh sach cap do & bai ---------------- */
@@ -164,6 +201,8 @@
     sel.addEventListener('change', function () {
       state.level = sel.value;
       state.picked = {};
+      // doi cap: chon san cac bai em da hoc o cap do (chua hoc bai nao thi de em tu chon)
+      baiDaHoc(state.level).forEach(function (l) { state.picked[l.url] = 1; });
       veBai();
       luu();
     });
@@ -197,7 +236,7 @@
     var ds = state.lessons.filter(function (l) { return state.picked[l.url]; });
     var p = $('#ghCount');
     if (!ds.length) {
-      p.innerHTML = 'Chưa chọn bài nào — bấm vào số bài bên dưới.';
+      p.innerHTML = 'Chưa chọn bài nào — bấm vào số bài ở trên.';
       p.classList.remove('on');
     } else {
       p.innerHTML = '✓ Đang chọn: <b>' + ds.map(function (l) { return 'Bài ' + l.so; }).join(' · ') + '</b>';
@@ -327,6 +366,7 @@
   /* ---------------- khoi dong ---------------- */
   function chay() {
     doc();
+    macDinhTheoCapHoc();
 
     $all('#ghMode button').forEach(function (b) {
       b.classList.toggle('active', b.getAttribute('data-mode') === state.cheDo);

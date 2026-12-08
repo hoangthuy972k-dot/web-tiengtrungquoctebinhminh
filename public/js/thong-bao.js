@@ -280,7 +280,7 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') dongHop(); });
 
   function ganNut() {
-    var tren = document.getElementById('navCaiApp') || document.getElementById('navHomNay');
+    var tren = document.getElementById('navCaiApp') || document.getElementById('navCaiDatMoc') || document.getElementById('navHomNay');
     if (!tren || document.getElementById('navThongBao')) return;
     var a = document.createElement('a');
     a.href = '#thong-bao';

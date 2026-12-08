@@ -500,7 +500,7 @@ body.gh-dang-lop .gh-san { background: #fff; }
   .gh-games { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
   .gh-game-tranh { height: auto; }
   .gh-game-ten { font-size: 1.02rem; }
-  .gh-game-mo { font-size: 0.82rem; -webkit-line-clamp: 2; }
+  .gh-game-mo { font-size: 0.82rem; -webkit-line-clamp: 3; }
   .gh-game-choi { padding: 4px 10px; font-size: 0.78rem; }
   .gh-game-kl { font-size: 0.75rem; padding: 3px 8px; }
 }

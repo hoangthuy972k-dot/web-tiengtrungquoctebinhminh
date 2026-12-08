@@ -109,6 +109,13 @@
   // Quay lại từ phòng thi (cùng phiên): mở lại thư mục vừa xem
   try { var daMo = sessionStorage.getItem(FOLDER_KEY); if (daMo && document.getElementById('lv-' + daMo)) moThuMuc(daMo, false); } catch (e) { /* ignore */ }
 
+  // Da dang nhap thi bo nhan "Cần đăng nhập" canh nhom de HSK 3.0 (truoc day hien ca khi da dang nhap)
+  try {
+    var aDn = JSON.parse(localStorage.getItem('hyv_auth') || 'null');
+    var nDn = document.querySelector('.ex-can-dn');
+    if (aDn && aDn.token && nDn) nDn.parentNode.removeChild(nDn);
+  } catch (e) { /* bo qua */ }
+
   // ---------- Bảng xếp hạng ----------
   var rankEl = $('#rank');
   if (!rankEl) return;
@@ -137,7 +144,7 @@
       : '<span class="rk-cell"><small>Số đề</small><b>' + row.exams + '<i class="rk-unit"> đề</i></b></span>' +
         '<span class="rk-cell rk-time"><small>Tổng thời gian</small><b>' + fmtTime(row.usedSec) + '</b></span>';
     return '<li class="rk-row' + (row.isMe ? ' is-me' : '') + '">' + badge(row.rank) +
-      '<span class="rk-name">' + esc(row.name) + (row.isMe ? ' <em>Bạn</em>' : '') + '</span>' + detail +
+      '<span class="rk-name">' + esc(row.name) + (row.isMe ? ' <em>Em</em>' : '') + '</span>' + detail +
       '<span class="rk-points"><b>' + row.rankPoints + '</b><small>điểm</small></span></li>';
   }
 
@@ -164,17 +171,17 @@
     renderMe(data);
   }
 
-  // Hàng "Bạn" khi mình không nằm trong phần đang hiển thị
+  // Hàng "Em" khi mình không nằm trong phần đang hiển thị
   function renderMe(data) {
     var meBox = $('#rankMe');
     var shown = showAll ? data.rows : data.rows.slice(0, LIMIT);
     var visible = data.me && shown.some(function (r) { return r.isMe; });
     if (data.me && !visible) {
-      meBox.innerHTML = '<div class="rk-me-label">Vị trí của bạn</div><ul class="rk-list">' + rowHtml(data.me, data.mode) + '</ul>';
+      meBox.innerHTML = '<div class="rk-me-label">Vị trí của em</div><ul class="rk-list">' + rowHtml(data.me, data.mode) + '</ul>';
       meBox.hidden = false;
     } else if (!data.me) {
       meBox.innerHTML = '<p class="rk-hint">' + (token()
-        ? 'Bạn chưa có lượt thi nào được xếp hạng' + (data.mode === 'exam' ? ' ở đề này' : '') + '.'
+        ? 'Em chưa có lượt thi nào được xếp hạng' + (data.mode === 'exam' ? ' ở đề này' : '') + '.'
         : 'Đăng nhập tài khoản ở <a href="/">trang chủ</a> trước khi thi để có tên trên bảng xếp hạng.') + '</p>';
       meBox.hidden = false;
     } else {

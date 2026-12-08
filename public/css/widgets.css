@@ -817,3 +817,13 @@ body:has(#ghPlay:not([hidden])) .hw-fab-stack { display: none; }
 .hw-top-fab:focus-visible { outline: 3px solid var(--color-gold-500, #e9a23b); outline-offset: 2px; }
 .hw-help-menu:not([hidden]) ~ .hw-top-fab { display: none; }
 @media (prefers-reduced-motion: reduce) { .hw-top-fab { animation: none; } }
+
+/* Ra soat bo cuc 2026-12-08 — dien thoai: nut Tro giup nho lai (56 -> 48px) va truot ra mep khi dang cuon xuong
+   (widgets.js gan .is-lui), khoi de len noi dung va o nhap. */
+@media (max-width: 640px) {
+  .hw-help-fab { width: 48px; height: 48px; }
+  .hw-help-fab svg { width: 36px; height: 36px; }
+  .hw-fab-stack { right: 10px; transition: transform 0.22s ease, opacity 0.22s ease; }
+  .hw-fab-stack.is-lui { transform: translateX(calc(100% + 16px)); opacity: 0; pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) { .hw-fab-stack { transition: none; } }

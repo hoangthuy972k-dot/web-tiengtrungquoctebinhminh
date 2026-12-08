@@ -85,7 +85,7 @@
     app.innerHTML = khung('HSK 3.0 · 模拟考试') +
       '<main class="t3-wrap"><section class="t3-hop t3-khoa">' + ICON.khoa +
       '<h1>Đề HSK 3.0 dành cho học sinh có tài khoản</h1>' +
-      '<p>' + esc(loi || 'Bạn cần đăng nhập tài khoản học trên Hi Hán để vào phòng thi.') + '</p>' +
+      '<p>' + esc(loi || 'Em cần đăng nhập tài khoản học trên Hi Hán để vào phòng thi.') + '</p>' +
       '<a class="t3-nut t3-nut-chinh" href="' + linkDangNhap() + '">Đăng nhập ở trang chủ</a>' +
       '<p class="t3-ghi">Đăng nhập xong, quay lại trang này là vào thi được.</p></section></main>';
   }
@@ -169,7 +169,7 @@
             (kq.phan ? kq.phan.map(function (p) { return ' · ' + esc(p.ten) + ' ' + p.diem; }).join('') : '') + '</p>' : '') +
         '</section>' +
         (dangDo && dangDo.phase !== 'xong'
-          ? '<section class="t3-hop t3-dangdo"><p><b>Bạn đang làm dở bài ' + (dangDo.mode === 'that' ? 'Thi thật' : 'Luyện tập') + '</b> (' + Object.keys(dangDo.answers || {}).length + ' câu đã làm).</p>' +
+          ? '<section class="t3-hop t3-dangdo"><p><b>Em đang làm dở bài ' + (dangDo.mode === 'that' ? 'Thi thật' : 'Luyện tập') + '</b> (' + Object.keys(dangDo.answers || {}).length + ' câu đã làm).</p>' +
             '<div class="t3-hang"><button type="button" class="t3-nut t3-nut-chinh" data-tiep>Làm tiếp</button><button type="button" class="t3-nut" data-bo>Bỏ, làm từ đầu</button></div></section>'
           : '') +
         '<section class="t3-chedo">' +
@@ -658,7 +658,7 @@
     luuTam();
     var sec = S.de.sections[si];
     $('#manCau').innerHTML = '<section class="t3-gioithieu">' + iconPhan(sec) + '<h2>' + esc(tieuDe || ('Phần ' + sec.ten)) + '</h2>' +
-      '<p>Tiếp theo là phần ' + esc(sec.ten) + ' <span class="t3-zh">' + esc(sec.tenZh) + '</span>: ' + soCau(sec) + ' câu trong ' + sec.phut + ' phút. Đồng hồ chạy khi bạn bấm bắt đầu.</p>' +
+      '<p>Tiếp theo là phần ' + esc(sec.ten) + ' <span class="t3-zh">' + esc(sec.tenZh) + '</span>: ' + soCau(sec) + ' câu trong ' + sec.phut + ' phút. Đồng hồ chạy khi em bấm bắt đầu.</p>' +
       '<button type="button" class="t3-nut t3-nut-chinh t3-nut-lon" id="batPhan">Bắt đầu phần ' + esc(sec.ten) + '</button></section>';
     $('#chan').innerHTML = '';
     $('#dongHoSo').textContent = dongHo(sec.phut * 60);
@@ -752,8 +752,8 @@
         if (loc === 'sai' && dung) return '';
         var tuDo = k === 'datcau' || k === 'vanngan';
         var nhan = laViet(it)
-          ? (a ? 'Bạn viết: <span class="t3-zh">' + esc(a) + '</span>' : 'Bỏ trống') + (tuDo ? ' · chấm sơ bộ ' + Math.round(d * 100) + '/100' : ' · Đáp án <b class="t3-zh">' + esc(q.dap) + '</b>')
-          : (a == null ? 'Bỏ trống' : 'Bạn chọn ' + esc(a)) + ' · Đáp án <b>' + esc(q.dap) + '</b>';
+          ? (a ? 'Em viết: <span class="t3-zh">' + esc(a) + '</span>' : 'Bỏ trống') + (tuDo ? ' · chấm sơ bộ ' + Math.round(d * 100) + '/100' : ' · Đáp án <b class="t3-zh">' + esc(q.dap) + '</b>')
+          : (a == null ? 'Bỏ trống' : 'Em chọn ' + esc(a)) + ' · Đáp án <b>' + esc(q.dap) + '</b>';
         return '<article class="t3-xem ' + (dung ? 'is-dung' : 'is-sai') + '">' +
           '<header><span class="t3-cau-so">' + q.n + '</span><span class="t3-xem-phan">' + esc(it.sec.ten) + ' · ' + esc(it.part.ten) + '</span>' +
           '<span class="t3-xem-kq">' + nhan + '</span>' +

@@ -268,8 +268,8 @@
     $('kqCong').textContent = dung ? '+' + d.cong + (d.chuoi >= 2 ? '  🔥 chuỗi ' + d.chuoi : '') : '';
     $('kqDung').innerHTML = !dung && d.dung >= 0 ? 'Đáp án: <b>' + HINH[d.dung] + ' ' + esc(c.opts[d.dung] || '') + '</b>' : '';
     $('kqHang').innerHTML = d.hang ? 'Hạng <b>' + d.hang + '</b> / ' + d.soHs + doiHang(d.hangCu, d.hang) : '';
-    $('kqViTri').innerHTML = d.hang === 1 && d.hangCu > 1 ? '<div class="ch-vt-dau">' + hinh('crown', '', 'ch-ic-mien') + ' Bạn đang dẫn đầu!</div>'
-      : d.vuot && d.vuot.length ? '<div class="ch-vt-vuot">🔥 Bạn vừa vượt <b>' + d.vuot.map(esc).join(', ') + '</b></div>' : '';
+    $('kqViTri').innerHTML = d.hang === 1 && d.hangCu > 1 ? '<div class="ch-vt-dau">' + hinh('crown', '', 'ch-ic-mien') + ' Em đang dẫn đầu!</div>'
+      : d.vuot && d.vuot.length ? '<div class="ch-vt-vuot">🔥 Em vừa vượt <b>' + d.vuot.map(esc).join(', ') + '</b></div>' : '';
     $('kqWhy').textContent = '';
     $('nutTiep').hidden = true;
     hien('manKq');
@@ -310,7 +310,7 @@
       return '<i style="left:' + x + '%;bottom:' + (x * 0.9 + Math.min(4, dem[n] - 1) * 9) + '%"></i>';
     }).join('');
     var x0 = Math.min(100, vt.dungSo / tong * 100);
-    return '<div class="ch-nui" aria-label="Bạn đang ở bậc ' + vt.dungSo + ' trên ' + tong + '">' +
+    return '<div class="ch-nui" aria-label="Em đang ở bậc ' + vt.dungSo + ' trên ' + tong + '">' +
       '<span class="ch-nui-co">' + hinh('finish') + '</span>' + cham +
       '<b class="ch-nui-em" style="left:' + x0 + '%;bottom:' + (x0 * 0.9) + '%">Em</b></div>';
   }
@@ -323,9 +323,9 @@
   }
   function viTriHtml(vt, r) {
     var h = '';
-    if (r.dauBang) h += '<div class="ch-vt-dau">' + hinh('crown', '', 'ch-ic-mien') + ' Bạn đang dẫn đầu!</div>';
+    if (r.dauBang) h += '<div class="ch-vt-dau">' + hinh('crown', '', 'ch-ic-mien') + ' Em đang dẫn đầu!</div>';
     h += '<div class="ch-vt-hang">Hạng <b>' + vt.hang + '</b><small>/' + vt.soHs + '</small>' + doiHang(r.hangCu, vt.hang) + '</div>';
-    if (r.vuot && r.vuot.length) h += '<div class="ch-vt-vuot">🔥 Bạn vừa vượt <b>' + r.vuot.map(esc).join(', ') + '</b></div>';
+    if (r.vuot && r.vuot.length) h += '<div class="ch-vt-vuot">🔥 Em vừa vượt <b>' + r.vuot.map(esc).join(', ') + '</b></div>';
     if (vt.truoc) {
       var cach = vt.truoc.dungSo - vt.dungSo;
       h += '<div class="ch-vt-duoi">' + (cach > 0
@@ -337,7 +337,7 @@
     }
     h += nuiHtml(vt);
     // cu 3 cau dung: dung lai xem bang chang
-    if (r.moc) h += nhomHtml(vt, '⛰️ Chặng ' + Math.round(vt.dungSo / 3) + ' — bạn đang ở đây');
+    if (r.moc) h += nhomHtml(vt, '⛰️ Chặng ' + Math.round(vt.dungSo / 3) + ' — em đang ở đây');
     return h;
   }
   var henBao = 0;

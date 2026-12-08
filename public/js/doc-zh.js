@@ -232,7 +232,7 @@
     var b = document.getElementById('tocDocToggle');
     if (!b) return;
     var v = tocDo(), m = TOC[v];
-    b.innerHTML = '<span aria-hidden="true">' + m.ic + '</span><span class="tt-label">Đọc:</span><span class="toc-ten">' + m.ten + '</span>';
+    b.innerHTML = '<span aria-hidden="true">' + m.ic + '</span><span class="tt-label">Giọng đọc:</span><span class="toc-ten">' + m.ten + '</span>';
     b.setAttribute('aria-label', 'Tốc độ giọng đọc tiếng Trung: ' + m.ten + '. Bấm để đổi');
     b.title = 'Tốc độ giọng đọc tiếng Trung: ' + m.ten + ' (bấm để đổi Chậm / Vừa / Nhanh)';
   }

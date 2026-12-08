@@ -115,10 +115,10 @@
     if (state.attemptId) {
       return state.attemptCounts
         ? '<b>🏆 Lượt này được tính xếp hạng.</b> Điểm càng cao, nộp càng sớm thì hạng càng cao.'
-        : 'Bạn đã có lượt tính xếp hạng cho đề này. Lượt này chỉ để luyện tập.';
+        : 'Em đã có lượt tính xếp hạng cho đề này. Lượt này chỉ để luyện tập.';
     }
     if (attemptReady) return 'Đang kết nối bảng xếp hạng…';
-    if (!authToken()) return 'Bạn chưa đăng nhập nên kết quả sẽ không lên <a href="/exam/#rank">bảng xếp hạng</a>.';
+    if (!authToken()) return 'Em chưa đăng nhập nên kết quả sẽ không lên <a href="/exam/#rank">bảng xếp hạng</a>.';
     return 'Lượt này bắt đầu khi chưa đăng nhập nên không được tính xếp hạng.';
   }
   function updateRankNote() {
@@ -155,7 +155,7 @@
           '<div><span>Thưởng thời gian (làm ' + fmtShort(a.usedSec) + ' / ' + fmtShort(data.durationSec) + ')</span><b>+' + a.timeBonus + '</b></div></div>';
       } else {
         h = '<div class="ex-rank-title">🏆 Bảng xếp hạng</div><p>Đây là lượt làm lại để luyện tập nên không thay đổi bảng xếp hạng.</p>' +
-          (r ? '<div class="ex-rank-pos">Lượt tính điểm của bạn: <b>' + r.rankPoints + ' điểm</b> · Hạng <b>#' + r.rank + '</b> / ' + r.of + '</div>' : '');
+          (r ? '<div class="ex-rank-pos">Lượt tính điểm của em: <b>' + r.rankPoints + ' điểm</b> · Hạng <b>#' + r.rank + '</b> / ' + r.of + '</div>' : '');
       }
       h += link;
     } else if (state.rankStatus === 'sending') {
@@ -341,7 +341,7 @@
     var sec = data.sections[curSec()], next = data.sections[si];
     var left = sectionQs(sec).filter(function (q) { return !hasAnswer(q.n); }).length;
     openModal('Chuyển sang phần ' + next.name,
-      (left ? 'Phần ' + sec.name + ' còn ' + left + ' câu chưa làm. ' : '') + 'Sau khi chuyển sang phần ' + next.name + ', bạn sẽ không thể quay lại xem hay sửa phần ' + sec.name + ' nữa.',
+      (left ? 'Phần ' + sec.name + ' còn ' + left + ' câu chưa làm. ' : '') + 'Sau khi chuyển sang phần ' + next.name + ', em sẽ không thể quay lại xem hay sửa phần ' + sec.name + ' nữa.',
       'Chuyển sang phần ' + next.name, function () { chuyenPhan(si); });
   }
   function chuyenPhan(si) {
@@ -554,7 +554,7 @@
       part.questions.forEach(function (q) {
         h += '<div class="ex-card" id="q-' + q.n + '" data-n="' + q.n + '">' + cardHead('Câu ' + q.n) +
           '<div class="ex-picwrite"><img src="' + anhDe(q.img) + '" alt="Hình câu ' + q.n + '" loading="lazy" /><div class="ex-picwrite-tu zh">' + esc(q.word) + '</div></div>' +
-          '<textarea class="ex-input ex-textarea" data-input="' + q.n + '" rows="3" autocomplete="off" spellcheck="false" lang="zh" placeholder="Nhập vào câu trả lời của bạn..." aria-label="Câu trả lời câu ' + q.n + '"></textarea>' +
+          '<textarea class="ex-input ex-textarea" data-input="' + q.n + '" rows="3" autocomplete="off" spellcheck="false" lang="zh" placeholder="Nhập vào câu trả lời của em..." aria-label="Câu trả lời câu ' + q.n + '"></textarea>' +
           explainBox(q.n) + '</div>';
       });
     } else if (part.type === 'essay') {
@@ -564,7 +564,7 @@
           (q.words ? '<div class="ex-essay-words zh">' + q.words.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join('') + '</div>' : '') +
           (q.img ? '<div class="ex-picwrite ex-essay-pic"><img src="' + anhDe(q.img) + '" alt="Hình câu ' + q.n + '" loading="lazy" /></div>' : '') +
           (q.prompt ? '<p class="ex-essay-de">' + esc(q.prompt) + '</p>' : '') +
-          '<textarea class="ex-input ex-textarea ex-essay-ta" data-input="' + q.n + '" rows="6" autocomplete="off" spellcheck="false" lang="zh" placeholder="Nhập vào câu trả lời của bạn..." aria-label="Bài viết câu ' + q.n + '"></textarea>' +
+          '<textarea class="ex-input ex-textarea ex-essay-ta" data-input="' + q.n + '" rows="6" autocomplete="off" spellcheck="false" lang="zh" placeholder="Nhập vào câu trả lời của em..." aria-label="Bài viết câu ' + q.n + '"></textarea>' +
           '<div class="ex-essay-count" data-count="' + q.n + '">0 chữ</div>' +
           explainBox(q.n) + '</div>';
       });
@@ -679,7 +679,7 @@
       var ss = e.target.closest('[data-sum-start]');
       if (ss) {
         var sn = parseInt(ss.getAttribute('data-sum-start'), 10);
-        openModal('Bắt đầu tóm tắt', 'Bài đọc sẽ bị ẩn và bạn không thể xem lại nữa. Bắt đầu viết bài tóm tắt?', 'Bắt đầu viết', function () { sumToWrite(sn); });
+        openModal('Bắt đầu tóm tắt', 'Bài đọc sẽ bị ẩn và em không thể xem lại nữa. Bắt đầu viết bài tóm tắt?', 'Bắt đầu viết', function () { sumToWrite(sn); });
         return;
       }
       var ai = e.target.closest('[data-ai-cham]');
@@ -820,7 +820,7 @@
         return;
       }
       if (state.submitted) { location.href = '/exam/'; return; }
-      openModal('Thoát bài thi', 'Bạn có chắc chắn muốn thoát không? Bài làm hiện tại sẽ được lưu lại để bạn làm tiếp sau.', 'Thoát', function () { location.href = '/exam/'; });
+      openModal('Thoát bài thi', 'Em có chắc chắn muốn thoát không? Bài làm hiện tại sẽ được lưu lại để em làm tiếp sau.', 'Thoát', function () { location.href = '/exam/'; });
     });
     var menu = $('#exMenu'), optBtn = $('#exOptBtn');
     optBtn.addEventListener('click', function (e) { e.stopPropagation(); menu.hidden = !menu.hidden; optBtn.setAttribute('aria-expanded', String(!menu.hidden)); });
@@ -870,7 +870,7 @@
 
   function confirmSubmit() {
     var left = allQuestions.filter(function (it) { return !hasAnswer(it.q.n); }).length;
-    var msg = left > 0 ? 'Bạn còn ' + left + ' câu chưa làm. Bạn có chắc chắn muốn nộp bài không?' : 'Bạn có chắc chắn muốn nộp bài không?';
+    var msg = left > 0 ? 'Em còn ' + left + ' câu chưa làm. Em có chắc chắn muốn nộp bài không?' : 'Em có chắc chắn muốn nộp bài không?';
     openModal('Nộp bài', msg, 'Đồng ý', function () { submit(false); });
   }
 
@@ -923,12 +923,12 @@
   // xem de trong (khong co bai cua em) thi bo qua
   function hsLam(chosen, ok, viet, gt) {
     if (xem.deThi) return '';
-    if (!XEM) return chosen === undefined ? (viet ? ' · Bạn chưa làm' : ' · Bạn chưa chọn') : ok ? (viet ? ' · Bạn làm đúng' : ' · Bạn chọn đúng') : (viet ? ' · Bạn viết: ' : ' · Bạn chọn: ') + gt;
+    if (!XEM) return chosen === undefined ? (viet ? ' · Em chưa làm' : ' · Em chưa chọn') : ok ? (viet ? ' · Em làm đúng' : ' · Em chọn đúng') : (viet ? ' · Em viết: ' : ' · Em chọn: ') + gt;
     return chosen === undefined ? ' · <b class="ex-xem-trong">Bỏ trống</b>'
       : ok ? ' · <b class="ex-xem-dung">✓ Học sinh ' + (viet ? 'làm' : 'chọn') + ' đúng</b>'
       : ' · <b class="ex-xem-sai">✗ Học sinh ' + (viet ? 'viết' : 'chọn') + ': ' + gt + '</b>';
   }
-  function chuaLam() { return XEM ? '<b class="ex-xem-trong">Bỏ trống</b>' : 'Bạn chưa làm'; }
+  function chuaLam() { return XEM ? '<b class="ex-xem-trong">Bỏ trống</b>' : 'Em chưa làm'; }
   // Dong "Cham so bo" cua cau viet (bai lam cua em) — xem de trong thi khong co
   function dongCham(ok, noiDung) {
     if (xem.deThi) return '';

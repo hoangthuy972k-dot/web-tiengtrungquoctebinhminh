@@ -54,41 +54,8 @@
     baoHen = setTimeout(function () { el.hidden = true; }, 3200);
   }
 
-  /* ---------------- am thanh (tong hop, khong can file) ---------------- */
-  var actx = null;
-  function ctx() {
-    if (!S.tieng) return null;
-    try {
-      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
-      if (actx.state === 'suspended') actx.resume();
-      return actx;
-    } catch (e) { return null; }
-  }
-  function notNhac(f, t0, dai, kieu, to) {
-    var c = ctx(); if (!c) return;
-    var o = c.createOscillator(), g = c.createGain(), t = c.currentTime + (t0 || 0);
-    o.type = kieu || 'sine'; o.frequency.setValueAtTime(f, t);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(to || 0.12, t + 0.02);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dai);
-    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dai + 0.05);
-  }
-  function sam() { // tieng set: on trang giam dan
-    var c = ctx(); if (!c) return;
-    var n = Math.floor(c.sampleRate * 0.7), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
-    for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.2);
-    var s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
-    f.type = 'lowpass'; f.frequency.value = 520; g.gain.value = 0.5;
-    s.buffer = b; s.connect(f); f.connect(g); g.connect(c.destination); s.start();
-  }
-  function tieng(k) {
-    if (k === 'dung') { notNhac(660, 0, 0.12); notNhac(990, 0.09, 0.18); }
-    else if (k === 'sai') { notNhac(220, 0, 0.22, 'triangle', 0.14); notNhac(165, 0.12, 0.28, 'triangle', 0.14); }
-    else if (k === 'tang') { [523, 659, 784].forEach(function (f, i) { notNhac(f, i * 0.09, 0.22); }); }
-    else if (k === 'vm' || k === 'dotpha') { [523, 659, 784, 1047, 1319].forEach(function (f, i) { notNhac(f, i * 0.11, 0.5, 'sine', 0.13); }); }
-    else if (k === 'set') sam();
-    else if (k === 'chan') { notNhac(880, 0, 0.1, 'square', 0.05); notNhac(1320, 0.05, 0.25, 'sine', 0.1); }
-  }
+  /* ---------------- am thanh: bo tong hop o /js/tu-tien-am.js (TTAm) ---------------- */
+  function tieng(k, o) { if (S.tieng && window.TTAm) window.TTAm.tieng(k, o); }
   function noi(t) {
     if (!t || !S.tieng) return;
     if (window.DocZh) { window.DocZh.doc(t, { m: HAN.test(t) && t.length > 4 ? 'cau' : 'tu' }); return; }
@@ -349,7 +316,15 @@
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-noi]');
-    if (b) noi(b.getAttribute('data-noi'));
+    if (b) { noi(b.getAttribute('data-noi')); return; }
+    if (e.target.closest('#ttTieng')) return;
+    if (e.target.closest('.cdt-the')) return; // the tu da keu o pointerdown
+    if (e.target.closest('[data-goi]')) tieng('goi');
+    else if (e.target.closest('button, a.tt-nut, .tt-ve')) tieng('cham');
+  });
+  // the tu trong cau xep: CauDT ve lai ngay khi cham nen khong co su kien click
+  document.addEventListener('pointerdown', function (e) {
+    if (e.target.closest && e.target.closest('.cdt-the[data-i]')) tieng('the');
   });
 
   /* ---------------- tu luyen ---------------- */
@@ -363,12 +338,13 @@
     S.dang = true;
     goi('/api/tu-tien/luyen', { u: u }).then(function (l) {
       S.dang = false;
-      S.lt = { id: l.id, u: u, cau: l.cau, i: 0, dung: 0, on: l.on, cp: l.cp, tangDau: l.cp.tang, vmDau: l.cp.vm, vienMan: false };
+      S.lt = { id: l.id, u: u, cau: l.cau, i: 0, dung: 0, on: l.on, cp: l.cp, tangDau: l.cp.tang, vmDau: l.cp.vm, vienMan: false, chuoi: 0 };
       if (window.SaoGame) window.SaoGame.batDauVan();
       $('#ttLuyenTen').innerHTML = 'Quyển ' + esc(l.cp.so) + ' · <span lang="zh">' + esc(l.cp.zh || l.cp.ten) + '</span>';
       capNhatCp(l.cp);
       $('#ttLuyen').hidden = false;
       document.body.classList.add('tt-mo');
+      tieng('mo');
       cauLuyen();
     }).catch(function (e) { S.dang = false; bao(e.message, 'loi'); });
   }
@@ -377,16 +353,16 @@
     $('#ttLuyenDem').textContent = (lt.i + 1) + '/' + lt.cau.length;
     var dk = veCau(noiEl, q, lt.i + 1, lt.cau.length, function (b) {
       goi('/api/tu-tien/tra-loi', Object.assign({ id: lt.id, i: lt.i }, b)).then(function (kq) {
-        if (kq.dung) { lt.dung++; tieng('dung'); if (window.SaoGame) window.SaoGame.dung(); }
-        else { tieng('sai'); if (window.SaoGame) window.SaoGame.sai(); }
+        if (kq.dung) { lt.dung++; lt.chuoi++; tieng('dung', { chuoi: lt.chuoi }); if (window.SaoGame) window.SaoGame.dung(); }
+        else { lt.chuoi = 0; tieng('sai'); if (window.SaoGame) window.SaoGame.sai(); }
         lt.cp = kq.cp || lt.cp;
         Object.assign(S.du, { cg: kq.cg, vm: kq.vm, tiemNang: kq.tiemNang, tuVi: kq.tuVi, sau: kq.sau, duocKiep: kq.duocKiep, duDiem: kq.duDiem, nghi: kq.nghi });
         capNhatCp(lt.cp);
         var ghi = '';
         if (kq.dung && kq.tinh) ghi = '<p class="tt-kq-diem">+1 tu vi' + (kq.lenTang && !kq.vienMan ? ' · công pháp lên <b>tầng ' + lt.cp.tang + '</b>!' : '') + '</p>';
         else if (kq.dung && kq.nhanh) ghi = '<p class="tt-kq-diem is-mo">Em trả lời nhanh quá nên câu này chưa được tính — đọc kĩ rồi hãy chọn nhé.</p>';
-        if (kq.vienMan) { lt.vienMan = true; ghi = '<p class="tt-kq-diem is-vm">圆满 Công pháp viên mãn! +' + S.du.luat.tiemNang + ' tiềm năng</p>'; setTimeout(function () { tieng('vm'); }, 250); }
-        else if (kq.lenTang) setTimeout(function () { tieng('tang'); }, 250);
+        if (kq.vienMan) { lt.vienMan = true; ghi = '<p class="tt-kq-diem is-vm">圆满 Công pháp viên mãn! +' + S.du.luat.tiemNang + ' tiềm năng</p>'; setTimeout(function () { tieng('vm'); }, 450); }
+        else if (kq.lenTang) setTimeout(function () { tieng('tang'); }, 450);
         var cuoi = lt.i >= lt.cau.length - 1;
         var box = hienKq(noiEl, q, kq, ghi + '<button type="button" class="tt-nut tt-nut-chinh tt-nut-tiep" data-tiep>' + (cuoi ? 'Xem kết quả' : 'Câu tiếp →') + '</button>');
         var nut = box.querySelector('[data-tiep]');
@@ -416,6 +392,7 @@
       '</div></div>';
     var noiEl = $('#ttLuyenNoi');
     noiEl.innerHTML = h;
+    setTimeout(function () { tieng('ket'); }, 120);
     $('#ttLuyenDem').textContent = '';
     var u = lt.u;
     var n = noiEl.querySelector('[data-nua]'), k = noiEl.querySelector('[data-kiep]');
@@ -451,6 +428,7 @@
       '<button type="button" class="tt-nut tt-nut-phu" data-sau>Để sau</button></div></div>';
     $('#ttKiep').hidden = false;
     document.body.classList.add('tt-mo', 'tt-kp-mo');
+    setTimeout(function () { tieng('kiepchao'); }, 150);
     $('#ttKiepNoi [data-sau]').addEventListener('click', function () { dongKiep(false); });
     $('#ttKiepNoi [data-bd]').addEventListener('click', function () {
       if (S.dang) return;
@@ -459,6 +437,8 @@
         S.dang = false;
         S.kp = { id: k.id, cau: k.cau, i: 0, sai: 0, mang: k.mang, den: k.den, hen: null, xong: false };
         S.du.nghi = true; S.du.duocKiep = false;
+        tieng('kiepbd');
+        if (S.tieng && window.TTAm) window.TTAm.gioBat();
         veMang();
         cauKiep();
       }).catch(function (e) { S.dang = false; bao(e.message, 'loi'); dongKiep(true); });
@@ -470,7 +450,7 @@
     $('#ttKiepMang').innerHTML = h;
     $('#ttKiepLoi').textContent = 'Lôi kiếp ' + Math.min(kp.i + 1, kp.cau.length) + '/' + kp.cau.length;
   }
-  function dungGio() { var kp = S.kp; if (kp && kp.hen) { clearTimeout(kp.hen); kp.hen = null; } var t = $('#ttKiepGio i'); if (t) { var w = getComputedStyle(t).width; t.style.transition = 'none'; t.style.width = w; } }
+  function dungGio() { var kp = S.kp; if (kp && kp.hen) { clearTimeout(kp.hen); kp.hen = null; } if (kp && kp.tich) { clearTimeout(kp.tich); clearInterval(kp.tich); kp.tich = null; } var t = $('#ttKiepGio i'); if (t) { var w = getComputedStyle(t).width; t.style.transition = 'none'; t.style.width = w; } }
   function cauKiep() {
     var kp = S.kp, q = kp.cau[kp.i], noiEl = $('#ttKiepNoi'), canh = $('#ttKiepCanh');
     canh.classList.remove('is-chan', 'is-trung');
@@ -485,7 +465,7 @@
         void canh.offsetWidth;
         canh.classList.add(kq.dung ? 'is-chan' : 'is-trung');
         tieng('set');
-        setTimeout(function () { tieng(kq.dung ? 'chan' : 'sai'); }, 260);
+        setTimeout(function () { tieng(kq.dung ? 'chan' : 'vo'); }, 260);
         veMang();
         if (kq.ket) {
           kp.xong = true;
@@ -508,11 +488,18 @@
     thanh.style.transition = 'none'; thanh.style.width = '100%';
     void thanh.offsetWidth;
     thanh.style.transition = 'width ' + q.giay + 's linear'; thanh.style.width = '0%';
-    kp.hen = setTimeout(function () { gui({ het: true }); }, q.giay * 1000);
+    kp.hen = setTimeout(function () { tieng('hetgio'); gui({ het: true }); }, q.giay * 1000);
+    // 5 giay cuoi: go mo dem nguoc
+    kp.tich = setTimeout(function () {
+      var con = 5;
+      tieng('tich');
+      kp.tich = setInterval(function () { con--; if (con <= 0) { clearInterval(kp.tich); kp.tich = null; return; } tieng('tich', { gap: con <= 2 }); }, 1000);
+    }, Math.max(0, q.giay - 5) * 1000);
   }
   function ketKiep(kq) {
     var du = S.du, qua = kq.ket === 'qua', cg = du.canhGioi[du.cg], m = mau(du.cg), noiEl = $('#ttKiepNoi');
     $('#ttKiepGio').hidden = true;
+    if (window.TTAm) window.TTAm.gioTat();
     var canh = $('#ttKiepCanh');
     canh.classList.remove('is-chan', 'is-trung');
     if (qua) {
@@ -530,11 +517,13 @@
         '<p class="tt-ket-ic" aria-hidden="true">🌩️</p><h2>Độ kiếp chưa qua</h2>' +
         '<p class="tt-ket-tang">Hộ thể đã vỡ hết. Không sao — tu luyện thêm 1 lượt cho vững rồi độ kiếp lại nhé.</p>' +
         '<div class="tt-ket-nut"><button type="button" class="tt-nut tt-nut-chinh" data-ve>Về động phủ tu luyện</button></div></div>';
+      tieng('thua');
     }
     noiEl.querySelector('[data-ve]').addEventListener('click', function () { dongKiep(true); });
   }
   function dongKiep(taiLai) {
     dungGio();
+    if (window.TTAm) window.TTAm.gioTat();
     $('#ttKiep').hidden = true;
     $('#ttKiepCanh').classList.remove('is-qua', 'is-chan', 'is-trung');
     document.body.classList.remove('tt-mo', 'tt-kp-mo');
@@ -569,8 +558,14 @@
   });
   var nutTieng = $('#ttTieng');
   function veTieng() { nutTieng.textContent = S.tieng ? '🔊' : '🔇'; nutTieng.setAttribute('aria-pressed', S.tieng ? 'true' : 'false'); }
-  nutTieng.addEventListener('click', function () { S.tieng = !S.tieng; luuGhi('hyv_tt_tieng', S.tieng ? '1' : '0'); veTieng(); if (!S.tieng) { try { speechSynthesis.cancel(); } catch (e) { /* bo qua */ } } });
+  nutTieng.addEventListener('click', function () {
+    S.tieng = !S.tieng; luuGhi('hyv_tt_tieng', S.tieng ? '1' : '0'); veTieng();
+    if (window.TTAm) window.TTAm.datBat(S.tieng);
+    if (!S.tieng) { try { speechSynthesis.cancel(); } catch (e) { /* bo qua */ } }
+    else { tieng('goi'); if (S.kp && !S.kp.xong && window.TTAm) window.TTAm.gioBat(); }
+  });
   veTieng();
+  if (window.TTAm) window.TTAm.datBat(S.tieng);
 
   /* ---------------- khoi dong ---------------- */
   if (!auth()) {

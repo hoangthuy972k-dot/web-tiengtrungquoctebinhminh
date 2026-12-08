@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<!-- Mo thang tu-tien.html (CDN phuc vu, JS/CSS khong co ?v= -> ban cu ca tuan) -> chuyen sang /tu-tien qua Node; Node xoa the nay. -->
+<meta http-equiv="refresh" content="0;url=/tu-tien" data-chi-tep>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hi Hán">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Tu tiên Hán ngữ 修仙 · Hi Hán 喜汉</title>
+<meta name="description" content="Mỗi bài học là một công pháp — luyện thuộc từ vựng và ngữ pháp để công pháp viên mãn, đủ tiềm năng thì độ kiếp lên cảnh giới mới.">
+<meta name="theme-color" content="#e8f3ee">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Noto+Serif+SC:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/sao-game.css">
+<link rel="stylesheet" href="/css/cau-dt.css">
+<link rel="stylesheet" href="/css/tu-tien.css">
+</head>
+<body class="tt">
+
+<header class="tt-top">
+  <a class="tt-ve" href="/"><span aria-hidden="true">←</span> Trang chủ</a>
+  <h1 class="tt-tieude">Tu tiên Hán ngữ <b lang="zh">修仙</b></h1>
+  <button type="button" class="tt-tieng" id="ttTieng" aria-pressed="true" aria-label="Bật / tắt âm thanh">🔊</button>
+</header>
+
+<main class="tt-main" id="ttMain">
+  <p class="tt-dang" id="ttDang">Đang mở động phủ…</p>
+
+  <!-- Chua dang nhap -->
+  <section class="tt-hop tt-chao" id="ttKhach" hidden>
+    <div class="tt-canh tt-canh-nho" id="ttCanhKhach" aria-hidden="true"></div>
+    <h2>Mỗi bài học là một công pháp</h2>
+    <ol class="tt-buoc">
+      <li><b>Học xong 1 bài</b> trên web → lĩnh ngộ 1 công pháp.</li>
+      <li><b>Tu luyện</b> cho thuộc hết từ vựng và ngữ pháp của bài → công pháp lên tầng 9, <b>viên mãn</b>.</li>
+      <li>Mỗi công pháp viên mãn cho <b>10 điểm tiềm năng</b>. Đủ điểm thì <b>độ kiếp</b> (làm bài kiểm tra) để lên cảnh giới mới.</li>
+    </ol>
+    <a class="tt-nut tt-nut-chinh" href="/?ve=%2Ftu-tien#dang-nhap">Đăng nhập để bắt đầu tu luyện</a>
+  </section>
+
+  <!-- Dong phu: canh gioi + tiem nang -->
+  <section class="tt-hop tt-dongphu" id="ttDongPhu" hidden>
+    <div class="tt-canh" id="ttCanh" aria-hidden="true"></div>
+    <div class="tt-tt">
+      <p class="tt-nhan">Cảnh giới của em</p>
+      <h2 class="tt-cg" id="ttCg"></h2>
+      <div class="tt-so">
+        <span class="tt-chip"><b id="ttVm">0</b> công pháp viên mãn</span>
+        <span class="tt-chip"><b id="ttTuVi">0</b> tu vi</span>
+      </div>
+      <div class="tt-tn">
+        <div class="tt-tn-dau"><span>Tiềm năng</span><b id="ttTnSo"></b></div>
+        <div class="tt-thanh" role="progressbar" aria-label="Tiềm năng để độ kiếp" id="ttTnThanh"><i id="ttTnI"></i></div>
+        <p class="tt-tn-loi" id="ttTnLoi"></p>
+      </div>
+      <button type="button" class="tt-nut tt-nut-kiep" id="ttKiepNut" disabled>⚡ Độ kiếp</button>
+    </div>
+  </section>
+
+  <!-- Chua co cong phap nao -->
+  <section class="tt-hop tt-trong" id="ttTrong" hidden>
+    <h2>Em chưa lĩnh ngộ công pháp nào</h2>
+    <p>Học xong một bài trên web (làm <b>Kiểm tra cuối bài</b>, hoặc làm <b>3 phần</b> của bài) thì bài đó thành công pháp đầu tiên của em. Bài thầy cô giao cho lớp cũng được mở sẵn.</p>
+    <a class="tt-nut tt-nut-chinh" href="/">Đi học bài đầu tiên</a>
+  </section>
+
+  <!-- Tang kinh cac: cong phap theo cap -->
+  <section class="tt-hop" id="ttKinhCac" hidden>
+    <div class="tt-hop-dau">
+      <h2>Tàng kinh các <b lang="zh">藏经阁</b></h2>
+      <label class="tt-cap"><span class="sr">Cấp độ</span>
+        <select id="ttCap"></select>
+      </label>
+    </div>
+    <p class="tt-ghichu" id="ttKinhGhi"></p>
+    <div class="tt-sach-luoi" id="ttSach"></div>
+    <div class="tt-khoa" id="ttKhoa" hidden></div>
+  </section>
+
+  <!-- Cac canh gioi -->
+  <section class="tt-hop" id="ttBac" hidden>
+    <div class="tt-hop-dau"><h2>Con đường tu tiên <b lang="zh">境界</b></h2></div>
+    <ol class="tt-bac" id="ttBacDs"></ol>
+    <details class="tt-luat">
+      <summary>Luật chơi</summary>
+      <ul id="ttLuat"></ul>
+    </details>
+  </section>
+
+  <!-- Thien bang -->
+  <section class="tt-hop" id="ttBang" hidden>
+    <div class="tt-hop-dau"><h2>Thiên bảng <b lang="zh">天榜</b></h2><span class="tt-bang-lop" id="ttBangLop"></span></div>
+    <ol class="tt-bang" id="ttBangDs"></ol>
+  </section>
+</main>
+
+<!-- Tu luyen -->
+<div class="tt-phu" id="ttLuyen" hidden role="dialog" aria-modal="true" aria-labelledby="ttLuyenTen">
+  <div class="tt-lt">
+    <div class="tt-lt-tren">
+      <button type="button" class="tt-dong" id="ttLuyenDong" aria-label="Thoát tu luyện">✕</button>
+      <div class="tt-lt-ten">
+        <b id="ttLuyenTen"></b>
+        <span class="tt-pip" id="ttLuyenPip"></span>
+      </div>
+      <span class="tt-lt-dem" id="ttLuyenDem"></span>
+    </div>
+    <div class="tt-thanh tt-thanh-cp" role="progressbar" aria-label="Tiến độ công pháp" id="ttLuyenThanh"><i id="ttLuyenI"></i></div>
+    <div class="tt-lt-noi" id="ttLuyenNoi"></div>
+  </div>
+</div>
+
+<!-- Do kiep -->
+<div class="tt-phu tt-phu-kiep" id="ttKiep" hidden role="dialog" aria-modal="true" aria-labelledby="ttKiepTen">
+  <div class="tt-lt tt-kp">
+    <div class="tt-lt-tren">
+      <button type="button" class="tt-dong" id="ttKiepDong" aria-label="Bỏ độ kiếp">✕</button>
+      <div class="tt-lt-ten"><b id="ttKiepTen"></b><span class="tt-kp-loi" id="ttKiepLoi"></span></div>
+      <span class="tt-kp-mang" id="ttKiepMang" aria-label="Hộ thể còn lại"></span>
+    </div>
+    <div class="tt-canh tt-canh-kiep" id="ttKiepCanh" aria-hidden="true"></div>
+    <div class="tt-gio" id="ttKiepGio"><i></i></div>
+    <div class="tt-lt-noi" id="ttKiepNoi"></div>
+  </div>
+</div>
+
+<div class="tt-bao" id="ttBao" role="status" aria-live="polite" hidden></div>
+
+<script src="/js/doc-zh.js"></script>
+<script src="/js/sao-game.js"></script>
+<script src="/js/cau-dt.js"></script>
+<script src="/js/tu-tien.js"></script>
+</body>
+</html>

@@ -358,3 +358,15 @@ body.dau-choi .hw-root { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* ---------- 2026-12-08: may tu ghep ban cung cap dang o sanh ---------- */
+.dau-san { display: flex; align-items: center; gap: 10px; margin: 0; padding: 10px 14px; border-radius: 16px; border: 2px dashed var(--xanh); background: #eef8f1; color: var(--chu); font-size: .92rem; line-height: 1.45; }
+.dau-san[hidden] { display: none; }
+.dau-san b { color: var(--xanh-dam); }
+.dau-san-cham { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--xanh); box-shadow: 0 0 0 0 rgba(35, 128, 74, .5); animation: dauSanNhay 1.8s ease-out infinite; }
+@keyframes dauSanNhay { 0% { box-shadow: 0 0 0 0 rgba(35, 128, 74, .5); } 100% { box-shadow: 0 0 0 10px rgba(35, 128, 74, 0); } }
+.dau-vs-ban { grid-column: 1 / -1; justify-self: center; min-height: 44px; padding: 8px 18px; border-radius: 99px; border: 2.5px solid var(--dam); background: #fff; color: var(--dam); font: 800 .92rem/1.2 'Be Vietnam Pro', sans-serif; box-shadow: 0 3px 0 var(--dam); cursor: pointer; }
+.dau-vs-ban[hidden] { display: none; }
+.dau-vs-keo { display: block; margin-bottom: 4px; color: var(--do); font-size: 1rem; font-weight: 900; }
+.dau-vs-ban:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--dam); }
+.dau-vs-ban:focus-visible { outline: 3px solid var(--toi); outline-offset: 2px; }

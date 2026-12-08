@@ -129,10 +129,14 @@
   }
   function taiSanh() {
     if (S.man !== 'manSanh' && S.man !== 'manPhong') return;
-    api('GET', '/api/dau/sanh').then(function (d) {
+    // ?san=1: em dang o man sanh, tab dang hien -> may co the boc em vao tran voi ban cung cap dang tim doi thu
+    api('GET', '/api/dau/sanh' + (S.man === 'manSanh' && !document.hidden ? '?san=1' : '')).then(function (d) {
       S.sanh = d;
       // dang co tran (vua ghep / ban vua nhan loi / tai lai trang giua tran) -> vao ngay
-      if (d.tran && d.tran.dang) { vaoTran(d.tran.id); return; }
+      if (d.tran && d.tran.dang) {
+        if (d.tran.keo) { am('moi'); rung(120); }   // loi bao nam ngay tren man VS (vsNguon) — khong dung o thong bao vi no che nut "Em chưa sẵn sàng"
+        vaoTran(d.tran.id); return;
+      }
       if (S.man === 'manPhong') vePhong(d);
       else veSanh(d);
       henSanh(S.man === 'manPhong' ? 1500 : 2500);
@@ -148,6 +152,13 @@
       (t.coBai ? '<small>📚 Câu hỏi lấy từ: ' + esc(t.nguon || (t.soBai + ' bài em đã học')) + '</small>'
         : '<small class="is-canh">Em chưa học bài nào có từ vựng — học 1 bài rồi quay lại đấu nhé!</small>') + '</div>';
     ['nutTim', 'nutTaoPhong'].forEach(function (id) { $(id).disabled = !t.coBai; });
+    var ss = $('sanSang');
+    if (ss) {
+      ss.hidden = !t.coBai;
+      ss.innerHTML = '<span class="dau-san-cham" aria-hidden="true"></span>' + (d.cungCap > 0
+        ? '<span><b>' + d.cungCap + ' bạn cùng cấp</b> đang ở sảnh — bấm <b>Tìm đối thủ</b> là máy ghép hai em vào trận ngay.</span>'
+        : '<span>Em đang ở sảnh: bạn cùng cấp nào bấm <b>Tìm đối thủ</b> thì máy ghép em vào trận ngay.</span>');
+    }
     // loi thach dau
     var lm = d.loiMoi || [];
     var khoa = lm.map(function (x) { return x.ma; }).join(',');
@@ -229,7 +240,9 @@
       if (d.tran) { vaoTran(d.tran); return; }
       $('timDem').textContent = d.giay + ' giây';
       if (d.botOk && $('timBot').hidden) { $('timBot').hidden = false; am('moi'); }
-      $('timMo').textContent = d.soCho > 1 ? 'Có ' + (d.soCho - 1) + ' bạn khác đang tìm trận…' : 'Ưu tiên bạn cùng lớp, cùng cấp độ.';
+      $('timMo').textContent = d.soCho > 1 ? 'Có ' + (d.soCho - 1) + ' bạn khác đang tìm trận…'
+        : d.sanhCap > 0 ? 'Đang ghép với một bạn cùng cấp ở sảnh…'
+        : 'Chưa có bạn cùng cấp nào đang mở trang Đấu — máy vẫn đang chờ giúp em.';
       S.henTim = setTimeout(tim, 1000);
     }).catch(function (e) {
       if (S.man !== 'manTim') return;
@@ -330,7 +343,23 @@
     });
   }
 
+  // Tran may tu ghep bi huy (ban duoc boc khong co mat / roi o man VS): khong thang thua — nguoi tim thi tim tiep, ban kia ve sanh
+  function tranBiHuy(st) {
+    var k = st.ketQua, toiTim = !k.toiBiKeo;
+    S.tranId = ''; S.st = null;
+    S.henDem.forEach(clearTimeout); S.henDem = []; clearTimeout(S.henCau); cancelAnimationFrame(S.raf);
+    if (toiTim && k.lyDo !== 'huy') {
+      thongBao(k.lyDo === 'tuchoi' ? 'Bạn ấy đang bận — máy tìm bạn khác cho em nhé.' : 'Bạn ấy vừa rời máy — máy tìm bạn khác cho em nhé.');
+      $('timBot').hidden = true; $('timDem').textContent = '0 giây';
+      hien('manTim');
+      tim();
+      return;
+    }
+    thongBao(toiTim ? 'Em đã huỷ trận.' : k.lyDo === 'huy' ? 'Bạn ấy đã huỷ trận.' : k.lyDo === 'vang' ? 'Trận vừa rồi đã huỷ vì em chưa kịp vào — không tính thua.' : 'Em đã rời trận — không tính thua.');
+    hien('manSanh');
+  }
   function veTran(st) {
+    if (st.pha === 'het' && st.ketQua && st.ketQua.kq === 'huy') { tranBiHuy(st); return; }
     S.st = st;
     if (S.datTen !== st.id) {
       S.datTen = st.id;
@@ -341,8 +370,9 @@
       $('vsA').innerHTML = '<span class="dau-vs-nv">' + hinhNv(st.toi.id, st.toi.av) + '</span><b>' + esc(tenNgan(st.toi.ten)) + '</b><small>Em</small>';
       $('vsB').innerHTML = '<span class="dau-vs-nv">' + hinhNv(st.doi.id, st.doi.av, st.doi.bot) + '</span><b>' + esc(st.doi.bot ? st.doi.ten : tenNgan(st.doi.ten)) + '</b><small>' +
         (st.doi.bot ? 'Máy' : st.doi.cungLop ? 'Bạn cùng lớp' : 'Đối thủ') + '</small>';
-      $('vsNguon').textContent = '📚 ' + st.nguon + (st.lan > 1 ? ' · Trận ' + st.lan : '');
+      $('vsNguon').innerHTML = (st.biKeo ? '<b class="dau-vs-keo">⚔️ Máy vừa ghép em với một bạn cùng cấp!</b>' : '') + esc('📚 ' + st.nguon + (st.lan > 1 ? ' · Trận ' + st.lan : ''));
     }
+    $('nutBan').hidden = !(st.pha === 'vs' && st.biKeo);
     if (st.pha === 'vs') {
       if (S.man !== 'manVs') { hien('manVs'); $('vsDem').textContent = ''; }
       if (st.sauMs < 0) $('vsDem').innerHTML = '<span class="dau-vs-cho">Đang chờ bạn vào trận…</span>';
@@ -578,6 +608,16 @@
       if (d.tran) vaoTran(d.tran);
       else $('kqLai').textContent = 'Đang chờ bạn ấy đồng ý đấu lại…';
     }).catch(function (e) { b.disabled = false; thongBao(e.message); });
+  });
+  // Ban bi may ghep vao tran ma chua san sang: roi o man VS -> tran huy, khong ai thua
+  $('nutBan').addEventListener('click', function () {
+    var id = S.tranId;
+    clearTimeout(S.henTran);
+    S.tranId = ''; S.st = null;
+    S.henDem.forEach(clearTimeout); S.henDem = []; clearTimeout(S.henCau);
+    if (id) api('POST', '/api/dau/tran/' + id + '/bo').catch(function () {});
+    thongBao('Em đã rời trận — không tính thua. 2 phút nữa máy mới ghép em lại.');
+    hien('manSanh');
   });
   $('nutVeSanh').addEventListener('click', function () {
     var id = S.tranId;

@@ -4,6 +4,10 @@
 // Cach vao tran:
 //   (a) Tim doi thu: hang cho ngau nhien — uu tien cung lop + cung cap, roi cung cap, roi cung lop; cho lau moi ghep bat ky.
 //       Cho 15 giay khong co ai -> moi dau voi "Rô-bốt" (giong doikhang.js).
+//       (2026-12-08, co giao) Khong co ai CUNG CAP dang tim -> may TU BOC NGAU NHIEN 1 ban cung cap dang o SANH Dau (trang /dau
+//       dang mo, tab dang hien, vua hoi sanh trong 6 giay) va vao tran luon, ban kia khong phai bam gi ("tran keo", m.keo = 1).
+//       An toan cho ban bi keo: 7 giay khong vao tran / roi ngay o man VS / bo trong 2 cau dau -> HUY tran, khong ghi ket qua,
+//       nguoi tim quay lai tim tiep va 2 phut sau moi boc lai ban do.
 //   (b) Moi ban: tao phong -> ma 4 chu so / link /dau?ma=1234.
 //   (c) Thach dau ban cung lop dang online (danh sach ban cung lop co mat trong 25 giay qua).
 //
@@ -36,6 +40,9 @@ module.exports = function (app, d) {
   const GHEP_BAT_KY_MS = 6000;     // cho >= 6 giay: ghep voi bat ky ai
   const GHEP_LOP_MS = 3000;        // cho >= 3 giay: ghep cung lop khac cap
   const ONLINE_MS = 25000;
+  const SANH_TUOI_MS = 6000;       // ban o sanh vua hoi trong 6 giay moi duoc boc (sanh hoi moi 2,5 giay)
+  const KEO_CHO_MS = 7000;         // ban bi keo khong mo tran trong 7 giay -> huy tran
+  const VANG_BO_QUA_MS = 120000;   // ban vua vang / tu choi: 2 phut sau moi boc lai
   const PHONG_HET_MS = 10 * 60000;
   const TRAN_XONG_GIU_MS = 10 * 60000;
   const TRAN_BO_MS = 20 * 60000;
@@ -56,6 +63,8 @@ module.exports = function (app, d) {
   const phong = new Map();      // ma 4 so -> { ma, chu, den, tao, tuChoi, tranId }
   const phongCua = new Map();   // uid -> ma phong em dang mo
   const online = new Map();     // uid -> lan cuoi hoi (ms)
+  const sanh = new Map();       // uid -> { uid, t, cap, lop, ten }: ban dang RANH o sanh Dau (tab dang hien) — co the duoc may boc vao tran
+  const vangMat = new Map();    // uid -> luc vua vang mat / tu choi tran keo
   const nhip = new Map();       // 'loai|uid' -> [moc thoi gian] (gioi han tao phong / bot / sai ma)
   const boNho = new Map();      // uid -> { t, bo } (bai em hoc, 60 giay)
   const avNho = new Map();      // uid -> { t, av }
@@ -90,6 +99,8 @@ module.exports = function (app, d) {
     for (const [ma, ph] of phong) if (t - ph.tao > PHONG_HET_MS || (ph.tranId && t - ph.tao > 60000)) xoaPhong(ma);
     for (const [uid, x] of hangCho) if (t - x.hoi > HANG_CHO_HET_MS) hangCho.delete(uid);
     for (const [uid, x] of online) if (t - x > 5 * 60000) online.delete(uid);
+    for (const [uid, x] of sanh) if (t - x.t > 60000) sanh.delete(uid);
+    for (const [uid, x] of vangMat) if (t - x > VANG_BO_QUA_MS) vangMat.delete(uid);
     for (const [k, ds] of nhip) { const con = ds.filter((x) => t - x < 3600000); if (con.length) nhip.set(k, con); else nhip.delete(k); }
     for (const [k, x] of boNho) if (t - x.t > 120000) boNho.delete(k);
     for (const [k, x] of avNho) if (t - x.t > 15 * 60000) avNho.delete(k);
@@ -277,9 +288,15 @@ module.exports = function (app, d) {
       // bo cuoc vi roi trang (khong hoi qua lau)
       for (let s = 0; s < 2; s++) {
         const p = m.p[s];
-        if (p.uid && t - p.hoi > ROI_MS && (m.pha === 'choi' || (m.pha === 'vs' && m.batDau))) { ketThuc(m, s === 0 ? 'b' : 'a', 'roi'); return; }
+        if (p.uid && t - p.hoi > ROI_MS && (m.pha === 'choi' || (m.pha === 'vs' && m.batDau))) {
+          // ban bi may keo vao ma chua tra loi cau nao (tat may, dong trang): huy tran chu khong xu thua
+          if (keoChuaChoi(m, s)) huyTran(m, 'vang'); else ketThuc(m, s === 0 ? 'b' : 'a', 'roi');
+          return;
+        }
       }
       if (m.pha === 'vs') {
+        // tran keo: ban duoc boc khong mo tran kip -> huy (khong tinh thua cho ban dang vang)
+        if (m.keo != null && !m.batDau && !m.p[m.keo].thay && t - m.tao > KEO_CHO_MS) { huyTran(m, 'vang'); return; }
         if (!m.batDau && (m.p.every((p) => p.thay) || t - m.tao > CHO_VAO_MS)) m.batDau = t + VS_MS;
         if (!m.batDau || t < m.batDau) return;
         m.pha = 'choi';
@@ -303,6 +320,8 @@ module.exports = function (app, d) {
       }
       const tiep = m.loLuc + LO_MS;
       if (t < tiep) return;
+      // tran keo: ban duoc boc bo trong ca 2 cau dau (may mo do nhung em khong ngoi do) -> huy, khong ghi ket qua
+      if (m.keo != null && m.i === 1 && [0, 1].every((i) => m.p[m.keo].tl[i] && m.p[m.keo].tl[i].chon === -1)) { huyTran(m, 'vang'); return; }
       if (m.i + 1 < m.cau.length) { batCau(m, m.i + 1, tiep); continue; }
       const a = m.p[0], b = m.p[1];
       const kq = a.diem !== b.diem ? (a.diem > b.diem ? 'a' : 'b') : a.dung !== b.dung ? (a.dung > b.dung ? 'a' : 'b') : 'h';
@@ -315,6 +334,30 @@ module.exports = function (app, d) {
     m.pha = 'het'; m.kq = kq; m.lyDo = lyDo; m.xongLuc = now();
     if (!m.bot) ghiKetQua(m).catch((e) => console.error('dau-mot: khong ghi duoc ket qua', e.message));
   }
+  // Ben s la ban bi may keo vao tran va chua tu tra loi cau nao
+  const keoChuaChoi = (m, s) => m.keo === s && !m.p[s].tl.some((x) => x && x.chon >= 0);
+  // Huy tran keo (lyDo: 'vang' ban duoc boc khong co mat · 'tuchoi' ban ay roi o man VS · 'huy' nguoi tim roi o man VS):
+  // khong thang thua, KHONG ghi ket qua, khong sao; ca hai ve sanh / tim tiep
+  function huyTran(m, lyDo) {
+    if (m.pha === 'het') return;
+    m.pha = 'het'; m.kq = ''; m.lyDo = lyDo; m.huy = true; m.xongLuc = now();
+    m.p.forEach((p) => { if (p.uid && cuaEm.get(p.uid) === m.id) cuaEm.delete(p.uid); });
+    const u = m.keo != null ? m.p[m.keo].uid : '';
+    if (u && lyDo !== 'huy') { vangMat.set(u, now()); sanh.delete(u); }
+  }
+  // Ban cung cap dang ranh o sanh ma may boc duoc cho em x (hang cho); uu tien ban cung lop
+  function ungVienSanh(x, t) {
+    const ds = [];
+    for (const y of sanh.values()) {
+      if (y.uid === x.uid || !x.cap || y.cap !== x.cap || t - y.t > SANH_TUOI_MS) continue;
+      if (dangGhep.has(y.uid) || hangCho.has(y.uid) || phongCua.has(y.uid) || dangDau(tran.get(cuaEm.get(y.uid) || ''))) continue;
+      if (t - (vangMat.get(y.uid) || 0) < VANG_BO_QUA_MS || (x.boQua && x.boQua.indexOf(y.uid) >= 0) || !userNho.has(y.uid)) continue;
+      ds.push(y);
+    }
+    const cungLop = ds.filter((y) => x.lop && y.lop === x.lop);
+    return cungLop.length ? cungLop : ds;
+  }
+  const soSanhCungCap = (uid, cap, t) => { let n = 0; for (const y of sanh.values()) if (y.uid !== uid && cap && y.cap === cap && t - y.t < SANH_TUOI_MS && t - (vangMat.get(y.uid) || 0) >= VANG_BO_QUA_MS) n++; return n; };
 
   /* ---------------- trang thai gui cho em ---------------- */
   function cauChoEm(q, i) { return { i, loai: q.loai, lenh: q.lenh, zh: q.zh, ctx: q.ctx, nghe: q.nghe, opts: q.opts }; }
@@ -340,6 +383,7 @@ module.exports = function (app, d) {
       nguon: m.bai.cach === 'chung' ? 'Bài cả hai em đã học' : m.bai.cach === 'mot' ? 'Bài em đã học' : 'Bài bạn học ít hơn đã học',
     };
     if (m.pha === 'vs') {
+      if (m.keo === s) out.biKeo = true;
       out.sauMs = m.batDau ? Math.max(0, m.batDau - t) : -1;
       if (m.batDau) out.cauSau = cauChoEm(m.cau[0], 0);
     } else if (m.pha === 'choi') {
@@ -354,9 +398,9 @@ module.exports = function (app, d) {
         if (m.i + 1 < m.cau.length) out.cauSau = cauChoEm(m.cau[m.i + 1], m.i + 1);
       }
     } else {
-      const kq = m.kq === 'h' ? 'hoa' : m.kq === 'ab'[s] ? 'thang' : 'thua';
+      const kq = m.huy ? 'huy' : m.kq === 'h' ? 'hoa' : m.kq === 'ab'[s] ? 'thang' : 'thua';
       out.ketQua = {
-        kq, lyDo: m.lyDo, sao: saoCua(m, s),
+        kq, lyDo: m.lyDo, sao: m.huy ? 0 : saoCua(m, s), toiBiKeo: m.keo === s,
         ds: m.cau.map((q, i) => {
           const a = toi.tl[i], b = m.p[d2].tl[i];
           return { loai: q.loai, lenh: q.lenh, zh: q.zh, ctx: q.ctx, nghe: q.nghe, opts: q.opts, dap: q.dung, why: q.why,
@@ -485,6 +529,9 @@ module.exports = function (app, d) {
     const bo = await baiCua(req.user);
     const m = tranDangCo(em.uid);
     const t = now();
+    // em dang RANH o sanh (client gui ?san=1 khi dang o man sanh va tab dang hien) -> may co the boc em vao tran cung cap
+    if (req.query.san === '1' && bo.soTu >= 4 && !dangDau(m) && !hangCho.has(em.uid) && !phongCua.has(em.uid)) sanh.set(em.uid, { uid: em.uid, t, cap: bo.cap, lop: em.lop, ten: em.ten });
+    else sanh.delete(em.uid);
     // ban cung lop dang online
     let ban = [];
     if (em.lop) {
@@ -510,7 +557,8 @@ module.exports = function (app, d) {
     const ph = maEm && phong.get(maEm);
     res.json({
       toi: { id: em.uid, ten: em.ten, lop: em.tenLop, coBai: bo.soTu >= 4, soBai: bo.urls.length, nguon: bo.nguon, av: (await avCua([em.uid]))[em.uid] || null },
-      tran: m ? { id: m.id, dang: dangDau(m) } : null,
+      tran: m ? { id: m.id, dang: dangDau(m), keo: m.keo != null && m.p[m.keo].uid === em.uid } : null,
+      cungCap: soSanhCungCap(em.uid, bo.cap, t),
       cho: hangCho.has(em.uid),
       phong: ph ? { ma: ph.ma, den: ph.den ? (ten[ph.den] || '') : '', tuChoi: !!ph.tuChoi } : null,
       ban, loiMoi,
@@ -545,7 +593,20 @@ module.exports = function (app, d) {
       const dd = cungLop && cungCap ? 3 : cungCap ? 2 : cungLop ? (lau >= GHEP_LOP_MS ? 1 : -1) : (lau >= GHEP_BAT_KY_MS ? 0 : -1);
       if (dd > diemTot || (dd === diemTot && tot && y.tu < tot.tu)) { tot = y; diemTot = dd; }
     }
-    if (tot && diemTot >= 0) {
+    // Khong co ai CUNG CAP dang tim -> may boc ngau nhien 1 ban cung cap dang ranh o sanh, vao tran luon (tran keo)
+    if (diemTot < 2) {
+      const uv = ungVienSanh(x, t);
+      if (uv.length) {
+        const y = uv[crypto.randomInt(0, uv.length)];
+        const ub = userNho.get(y.uid);
+        hangCho.delete(em.uid); sanh.delete(y.uid);
+        const r = await vaoTranVoi({ uid: em.uid, ten: em.ten, lop: em.lop, user: req.user }, { uid: y.uid, ten: y.ten, lop: y.lop, user: ub });
+        if (r.m) { r.m.keo = 1; return res.json({ tran: r.m.id, keo: true }); }
+        if (!dangDau(tran.get(cuaEm.get(em.uid) || ''))) hangCho.set(em.uid, x);
+        if (!r.ban) x.boQua = (x.boQua || []).concat(y.uid).slice(-20);
+      }
+    }
+    if (tot && diemTot >= 0 && hangCho.has(em.uid)) {
       const ub = await findUser(tot.uid);
       if (ub && !dangGhep.has(tot.uid) && hangCho.has(tot.uid) && hangCho.has(em.uid)) {
         hangCho.delete(tot.uid); hangCho.delete(em.uid);
@@ -557,7 +618,7 @@ module.exports = function (app, d) {
         if (!r.ban) { x.boQua = (x.boQua || []).concat(tot.uid).slice(-20); tot.boQua = (tot.boQua || []).concat(em.uid).slice(-20); }
       }
     }
-    res.json({ cho: true, giay: Math.floor(cho / 1000), botOk: cho >= BOT_SAU_MS, soCho: hangCho.size });
+    res.json({ cho: true, giay: Math.floor(cho / 1000), botOk: cho >= BOT_SAU_MS, soCho: hangCho.size, sanhCap: soSanhCungCap(em.uid, x.cap, t) });
   }));
 
   app.post('/api/dau/tim/huy', ...R(async (req, res) => {
@@ -683,7 +744,9 @@ module.exports = function (app, d) {
     const m = tran.get(String(req.params.id));
     const s = m ? benCua(m, req.user.id) : -1;
     if (!m || s < 0) return res.json({ ok: true });
-    if (m.pha !== 'het') ketThuc(m, s === 0 ? 'b' : 'a', 'roi');
+    // tran keo chua bat dau cau 1: roi = huy tran (khong ai bi xu thua)
+    if (m.pha !== 'het' && (keoChuaChoi(m, s) || (m.pha === 'vs' && m.keo != null))) huyTran(m, s === m.keo ? 'tuchoi' : 'huy');
+    else if (m.pha !== 'het') ketThuc(m, s === 0 ? 'b' : 'a', 'roi');
     m.p[s].hoi = 0;
     if (cuaEm.get(req.user.id) === m.id) cuaEm.delete(req.user.id);
     res.json({ ok: true });
@@ -696,6 +759,7 @@ module.exports = function (app, d) {
     if (!m || s < 0) return res.status(404).json({ error: 'Không tìm thấy trận đấu.' });
     m.p[s].hoi = now();
     if (m.pha !== 'het') return res.status(409).json({ error: 'Trận chưa xong.' });
+    if (m.huy) return res.status(409).json({ error: 'Trận này đã huỷ.' });
     if (m.tranMoi) return res.json({ tran: m.tranMoi });
     const d2 = 1 - s;
     if (m.p[d2].uid && now() - m.p[d2].hoi > 12000) return res.status(409).json({ error: 'Bạn ấy đã rời trận rồi.' });

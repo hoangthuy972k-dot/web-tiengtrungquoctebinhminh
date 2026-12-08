@@ -52,13 +52,15 @@
     <div class="dau-cach">
       <button type="button" class="dau-cach-nut c-tim" id="nutTim">
         <span class="dau-cach-ic" aria-hidden="true"><img src="/images/game/duel-fist.svg" alt="" draggable="false"></span>
-        <b>Tìm đối thủ</b><small>Ghép ngẫu nhiên — ưu tiên bạn cùng lớp, cùng cấp</small>
+        <b>Tìm đối thủ</b><small>Máy tự ghép ngay với một bạn cùng cấp đang ở sảnh</small>
       </button>
       <button type="button" class="dau-cach-nut c-moi" id="nutTaoPhong">
         <span class="dau-cach-ic" aria-hidden="true"><img src="/images/game/duel-bell.svg" alt="" draggable="false"></span>
         <b>Mời bạn</b><small>Tạo phòng, gửi mã 4 số cho bạn</small>
       </button>
     </div>
+
+    <p class="dau-san" id="sanSang" hidden></p>
 
     <form class="dau-the dau-nhapma" id="formMa" autocomplete="off">
       <label for="oMa">Có mã phòng của bạn? <span lang="zh">房间号</span></label>
@@ -94,6 +96,7 @@
         <li>Đúng được <b>100 điểm</b> + thưởng nhanh tới <b>50 điểm</b> (trả lời càng sớm càng nhiều). Sai / hết giờ: 0 điểm.</li>
         <li>Câu hỏi chỉ lấy từ bài <b>cả hai em đã học</b> (hoặc bài của bạn học ít hơn).</li>
         <li>Mỗi câu đúng <b>+1 ⭐</b>, thắng thêm <b>+2 ⭐</b> (tối đa 10 ⭐ một trận, chung hạn sao trò chơi mỗi ngày).</li>
+        <li><b>Tìm đối thủ</b>: máy bốc ngẫu nhiên một bạn <b>cùng cấp</b> đang mở trang Đấu và cho hai em vào trận luôn. Em đang ở sảnh cũng có thể được ghép — nếu em không có mặt thì trận tự huỷ, không tính thua.</li>
         <li>Rời trận giữa chừng là xử thua.</li>
       </ul>
     </details>
@@ -135,6 +138,7 @@
     <div class="dau-vs-ben vs-b" id="vsB"></div>
     <p class="dau-vs-nguon" id="vsNguon"></p>
     <div class="dau-vs-dem" id="vsDem" aria-live="assertive"></div>
+    <button type="button" class="dau-vs-ban" id="nutBan" hidden>Em chưa sẵn sàng</button>
   </section>
 
   <!-- Dang dau -->

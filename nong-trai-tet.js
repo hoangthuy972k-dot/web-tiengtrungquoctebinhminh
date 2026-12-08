@@ -91,6 +91,36 @@ const TT_TET = {
     mo: 'Mai vàng Tết miền Nam (tiếng Trung gọi 黄梅 huángméi; còn 梅花 méihuā là hoa mơ/hoa mai trắng của Trung Quốc).' },
   'tet-jinju': { zh: '金桔', py: 'jīnjú', vn: 'Cây quất', lv: 1, xu: 120, dep: 18, doc: 1, tet: 1,
     mo: '桔 jú đọc gần 吉 jí (may mắn) — quả vàng tròn như tiền vàng.' },
+  // dot 2 (2026-12, co giao: "them vat pham trang tri Tet") — hinh sinh tu tools/ve-hinh-tet.js; gia ↔ dep giu ~0,15 diem dep / xu
+  'tet-zhongguojie': { zh: '中国结', py: 'Zhōngguójié', vn: 'Nút thắt Trung Quốc', lv: 1, xu: 40, dep: 6, doc: 1, tet: 1,
+    mo: 'Thắt từ một sợi dây đỏ liền mạch, không đầu không cuối — tượng trưng cho đoàn kết 团结 tuánjié và bình an.' },
+  'tet-chuanghua': { zh: '窗花', py: 'chuānghuā', vn: 'Hoa giấy dán cửa sổ', lv: 1, xu: 70, dep: 10, doc: 1, tet: 1,
+    mo: 'Tranh cắt giấy đỏ dán cửa sổ đón Tết — nghệ thuật cắt giấy gọi là 剪纸 jiǎnzhǐ.' },
+  'tet-tanghulu': { zh: '糖葫芦', py: 'tánghúlu', vn: 'Kẹo hồ lô', lv: 1, xu: 90, dep: 14, doc: 1, tet: 1,
+    mo: 'Quả sơn tra xiên que bọc đường đỏ bóng — quà vặt mùa đông ở miền Bắc Trung Quốc, hội chợ Tết nào cũng có.' },
+  'tet-shuixian': { zh: '水仙花', py: 'shuǐxiānhuā', vn: 'Chậu hoa thủy tiên', lv: 1, xu: 100, dep: 15, doc: 1, tet: 1,
+    mo: 'Thủy tiên trồng trong bát nước, nở đúng dịp Tết — hoa nở ngày đầu năm là điềm lành.' },
+  'tet-wuguopan': { zh: '五果盘', py: 'wǔguǒpán', vn: 'Mâm ngũ quả', lv: 1, xu: 110, dep: 17, doc: 1, tet: 1,
+    mo: 'Mâm ngũ quả ngày Tết của người Việt: 五 wǔ = năm, 果 guǒ = quả — năm loại quả, cầu mong đủ đầy.' },
+  'tet-yanhua': { zh: '烟花', py: 'yānhuā', vn: 'Giàn pháo hoa', lv: 1, xu: 130, dep: 20, doc: 1, tet: 1,
+    mo: '放烟花 fàng yānhuā — bắn pháo hoa đêm giao thừa 除夕 (ở đây chỉ là pháo hoa trang trí, an toàn!).' },
+  'tet-dagu': { zh: '大鼓', py: 'dàgǔ', vn: 'Trống hội', lv: 1, xu: 140, dep: 21, doc: 1, tet: 1,
+    mo: '打鼓 dǎ gǔ — đánh trống. Tiếng trống mở hội xuân, đi cùng múa lân múa rồng.' },
+  'tet-liyudeng': { zh: '鲤鱼灯', py: 'lǐyú dēng', vn: 'Đèn cá chép', lv: 1, xu: 150, dep: 23, doc: 1, tet: 1,
+    mo: '鱼 yú (cá) đọc giống 余 yú (dư dả) — treo đèn cá chép để 年年有余 niánnián yǒu yú, năm nào cũng dư.' },
+  'tet-jubaopen': { zh: '聚宝盆', py: 'jùbǎopén', vn: 'Chậu tụ bảo', lv: 1, xu: 160, dep: 24, doc: 1, tet: 1,
+    mo: 'Chậu đầy thỏi vàng 元宝 yuánbǎo — lời chúc 招财进宝 zhāo cái jìn bǎo (rước của cải vào nhà).' },
+  'tet-yaoqianshu': { zh: '摇钱树', py: 'yáoqiánshù', vn: 'Cây rung ra tiền', lv: 1, xu: 180, dep: 27, doc: 1, tet: 1,
+    mo: 'Cây thần trong truyện cổ: 摇 yáo = rung, 钱 qián = tiền. Chỉ là cây trang trí thôi — tiền thật phải chăm học chăm làm nhé!' },
+  'tet-caishen': { zh: '财神', py: 'Cáishén', vn: 'Ông Thần Tài', lv: 1, xu: 200, dep: 30, doc: 1, tet: 1,
+    mo: 'Mùng 5 Tết người Trung Quốc 迎财神 yíng Cáishén (đón Thần Tài) và chúc nhau 恭喜发财.' },
+  // linh vat con giap: chi ban dung Tet nam do (nam) — moi nam ve them 1 con moi theo TET_BANG.con
+  'tet-yang': { zh: '吉祥羊', py: 'jíxiáng yáng', vn: 'Dê may mắn (linh vật năm Mùi)', lv: 1, xu: 220, dep: 33, doc: 1, tet: 1, nam: 2027,
+    mo: 'Linh vật năm Đinh Mùi 丁未 2027. Người xưa viết 吉祥 (tốt lành) là 吉羊 — con dê là con vật may mắn.' },
+  'tet-wushi': { zh: '舞狮', py: 'wǔshī', vn: 'Múa lân', lv: 1, xu: 260, dep: 39, doc: 1, tet: 1,
+    mo: '舞狮 wǔshī — múa lân (múa sư tử) đầu năm để xua điều xui, đem may mắn đến.' },
+  'tet-yingchunmen': { zh: '迎春门', py: 'yíngchūn mén', vn: 'Cổng chào xuân', lv: 1, xu: 300, dep: 45, doc: 1, tet: 1,
+    mo: '迎 yíng = đón, 春 chūn = mùa xuân: 迎春 là đón xuân về. Dựng cổng ở lối vào nông trại cho rộn ràng.' },
   // doc quyen (khong ban): giai do den 元宵 / mam co Tet
   'tet-dengmi': { zh: '元宵灯', py: 'yuánxiāo dēng', vn: 'Đèn Nguyên tiêu', lv: 1, dep: 20, doc: 1, tet: 1, qua: 1,
     mo: 'Quà đoán đúng câu đố đèn 猜灯谜 đêm rằm tháng Giêng.' },
@@ -99,6 +129,8 @@ const TT_TET = {
 };
 const BAN = Object.keys(TT_TET).filter((k) => !TT_TET[k].qua);
 const TT_MAX = 2;
+// mon co `nam` (linh vat con giap) chi ban dung Tet nam do
+const banNam = (nam) => BAN.filter((k) => !TT_TET[k].nam || TT_TET[k].nam === nam);
 
 // Bep Tet: nguyen lieu la nong san / hang cho trong kho
 const MON = {
@@ -251,7 +283,7 @@ function gan(app, d, h) {
     const gui = t.lx && t.lx.d === n ? t.lx : { n: 0, ai: [] };
     return {
       tet: tom(f),
-      mua: BAN.map((k) => ({ k, co: coTt(f, k) })),
+      mua: banNam(x.m.nam).map((k) => ({ k, co: coTt(f, k) })),
       quaTt: Object.keys(TT_TET).filter((k) => TT_TET[k].qua).map((k) => ({ k, co: coTt(f, k) })),
       bep: { mon: t.mon, nau: demNgay(t.nau, n), yen: { da: !!t.mam, homNay: !!(t.yen && t.yen.d === n) } },
       lx: {
@@ -276,9 +308,10 @@ function gan(app, d, h) {
   app.post('/api/farm/tet/mua', d.requireAuth, d.asyncRoute(async (req, res) => {
     const me = req.user.id, k = String((req.body && req.body.k) || '');
     await h.traLoi(res, h.lanLuot(me, async () => {
-      mua();
+      const x = mua();
       const m = TT_TET[k];
       if (!m || m.qua) throw loi('Không có món này ở hội chợ Tết.');
+      if (m.nam && m.nam !== x.m.nam) throw loi('Món này chỉ bán vào Tết ' + m.nam + '.');
       const f = await h.doc(me);
       if (coTt(f, k) >= TT_MAX) throw loi('Em đã có ' + TT_MAX + ' ' + m.vn.toLowerCase() + ' rồi — chọn món Tết khác nhé!');
       if (f.xu < m.xu) throw loi('Cần ' + m.xu + ' xu — em đang có ' + f.xu + ' xu.');

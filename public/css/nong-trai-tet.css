@@ -135,6 +135,8 @@ body:not(.nt-tet) .tet-ban, body.co-bang .tet-ban, body.o-thi-tran .tet-ban, bod
   display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px; text-align: center;
   border: 2.5px solid var(--vien); border-radius: 14px; background: #fffdf7; box-shadow: 0 3px 0 var(--vien);
 }
+.tet-mon { position: relative; }
+.tet-mon-nam { position: absolute; left: -4px; top: -6px; padding: 2px 8px; border: 2px solid var(--vien); border-radius: 999px; background: var(--tet-vang); color: #7a1010; font-size: 0.68rem; font-weight: 900; transform: rotate(-4deg); }
 .tet-mon-hinh { width: 78px; height: 78px; }
 .tet-mon-mo { margin: 0; font-size: 0.74rem; line-height: 1.35; color: var(--mo); }
 .tet-mon-phu { margin: 0; font-size: 0.76rem; font-weight: 700; }

@@ -384,7 +384,7 @@
     else h += '<p>Mở từ ' + ngayVn(x.me0) + ' đến rằm tháng Giêng (' + ngayVn(x.yx) + '): đoán chữ Hán trên đèn lồng, nhận đèn Nguyên tiêu!</p>';
     h += '</div></div>';
     // lien ket nhanh
-    h += '<div class="tet-nhanh"><button type="button" class="tet-nhanh-o" data-tet-tab="mua">' + img('tet-chunlian') + '<b>Trang trí Tết</b><small>câu đối, chữ Phúc, đào, mai…</small></button>' +
+    h += '<div class="tet-nhanh"><button type="button" class="tet-nhanh-o" data-tet-tab="mua">' + img('tet-chunlian') + '<b>Trang trí Tết</b><small>câu đối, đèn cá chép, múa lân, đào, mai…</small></button>' +
       '<button type="button" class="tet-nhanh-o" data-tet-tab="bep">' + img('tet-zongzi') + '<b>Bếp Tết</b><small>bánh chưng, sủi cảo, nem</small></button>' +
       '<button type="button" class="tet-nhanh-o" data-tet-tab="lixi">' + img('tet-hongbao') + '<b>Lì xì bạn</b><small>chọn đúng lời chúc 新年祝福</small></button>' +
       '<button type="button" class="tet-nhanh-o" data-tet-tab="tu">' + img('tet-fu') + '<b>Từ vựng Tết</b><small>' + c.TU.length + ' từ + lời chúc</small></button></div>';
@@ -463,7 +463,7 @@
     var h = '<div class="tet"><p class="tet-gt">🏮 Đồ trang trí Tết chỉ bán trong mùa lễ hội (đến ' + ngayVn(d.tet.yx) + '). Mua xong chạm ô cỏ trống để đặt; hết Tết đồ vẫn giữ trên nông trại. Mỗi món tối đa ' + c.TT_MAX + ' cái.</p><div class="tet-luoi">';
     d.mua.forEach(function (x) {
       var m = TT[x.k] || {}, du = x.co >= c.TT_MAX, thieu = xu < m.xu;
-      h += '<div class="tet-mon' + (du ? ' du' : '') + '">' + img(x.k, 'tet-mon-hinh') + nutZh(m.zh, m.py, m.vn) +
+      h += '<div class="tet-mon' + (du ? ' du' : '') + '">' + (m.nam ? '<span class="tet-mon-nam">Chỉ Tết ' + m.nam + '</span>' : '') + img(x.k, 'tet-mon-hinh') + nutZh(m.zh, m.py, m.vn) +
         '<p class="tet-mon-mo">' + esc(m.mo || '') + '</p>' +
         '<p class="tet-mon-phu">Điểm đẹp +' + m.dep + ' · có ' + x.co + '/' + c.TT_MAX + '</p>' +
         '<button type="button" class="nt-nut nt-nut-xanh" data-tet-mua="' + x.k + '"' + (du || thieu ? ' disabled' : '') + '>' + (du ? 'Đủ rồi' : xuHtml(m.xu)) + '</button></div>';

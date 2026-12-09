@@ -518,7 +518,7 @@
   function htmlVat(o) {
     var T = S.o, w = rong(o), t = trangThai(o);
     var phang = o.k === 'o' || (S.cat.TT[o.k] && S.cat.TT[o.k].phang);
-    var cls = 'nt-vat nt-k-' + o.k + (phang ? ' phang' : '') + (o.z > 1 ? ' pt' : '') + (t.loai ? ' tt-' + t.loai : '') + (S.chon === o.id ? ' chon' : '');
+    var cls = 'nt-vat nt-k-' + o.k + (phang ? ' phang' : '') + (!phang && S.cat.TT[o.k] ? ' nt-trangtri' : '') + (o.z > 1 ? ' pt' : '') + (t.loai ? ' tt-' + t.loai : '') + (S.chon === o.id ? ' chon' : '');
     // nghieng: do phang (o ruong, duong) cung xep theo hang de ngon cay / ao khong de len do dung phia sau
     var h = '<button type="button" class="' + cls + '" data-id="' + o.id + '" style="left:' + o.x * T + 'px;top:' + o.y * T +
       'px;width:' + w * T + 'px;height:' + w * T + 'px;z-index:' + (phang && !S.ng ? 1 : zVat(o)) + (o.z > 1 ? ';--z:' + o.z : '') + ';--lech:-' + ((o.id * 0.73) % 3).toFixed(2) + 's" aria-label="' + esc(tenMon(o.k, o.n).vn) + '">';
@@ -5779,12 +5779,78 @@
     });
   }
 
+  /* ---------------- Nong trai gon dep 整洁 (2026-12-09) ---------------- */
+  // Diem dep = do tren dat + do trong tui (van tinh) + thuong gon (toi da 20% do tren dat, theo chi so hai hoa).
+  function thanhGon(ten, pt, meo) {
+    return '<div class="nt-gon-thanh"><div class="nt-gon-thanh-dau"><span>' + ten + '</span><b>' + pt + '%</b></div>' +
+      '<div class="nt-gon-ong"><i style="width:' + Math.max(0, Math.min(100, pt)) + '%"></i></div>' + (meo ? '<small>' + meo + '</small>' : '') + '</div>';
+  }
+  function moGonDep() {
+    var st = S.st, c = st && st.depCt;
+    if (!c) return;
+    var g = c.gon, so = function (n) { return Number(n || 0).toLocaleString('vi-VN'); };
+    var html = '<div class="nt-gon">' +
+      '<h2>🧹 Nông trại gọn đẹp <b lang="zh">整洁</b></h2>' +
+      '<div class="nt-gon-tong"><span>🌸 Điểm đẹp</span><b>' + so(c.tong) + '</b></div>' +
+      '<ul class="nt-gon-ct">' +
+        '<li><span>Đồ đặt trên đất</span><b>' + so(c.dat) + '</b></li>' +
+        '<li><span>Đồ cất trong túi <small>(vẫn được tính!)</small></span><b>' + so(c.tui) + '</b></li>' +
+        '<li class="nt-gon-thuong"><span>Thưởng gọn đẹp <small>(tối đa ' + so(c.toiDaThuong) + ')</small></span><b>+' + so(c.thuong) + '</b></li>' +
+      '</ul>' +
+      '<div class="nt-gon-hh"><span class="nt-gon-hh-so" style="--pt:' + g.hh + '">' + g.hh + '%</span><div><b>Độ hài hoà</b><small>Càng hài hoà, thưởng gọn đẹp càng cao.</small></div></div>' +
+      thanhGon('🛤 Lối đi', g.loiDi, g.loiDi < 100 ? 'Đất đang trống ' + g.trong + '% — chừa từ 25% ô trống (đường lát đá cũng tính là lối đi).' : 'Đủ lối đi rồi 👍') +
+      thanhGon('🧩 Xếp theo nhóm', g.nhom, g.nhom < 100 ? 'Đặt đồ giống nhau đứng cạnh nhau (thành hàng, thành cụm).' : 'Đồ giống nhau đã đứng cạnh nhau 👍') +
+      '<p class="nt-gon-meo">Mẹo: nhiều đồ quá thì <b>cất bớt vào túi</b> — điểm đẹp không mất mà nông trại thoáng hơn.</p>' +
+      '<div class="nt-gon-nut">' +
+        '<button type="button" class="nt-nut nt-nut-vang" data-gon="xep">🧹 Dọn gọn tự động</button>' +
+        (st.gonCu ? '<button type="button" class="nt-nut" data-gon="hoan">↩ Hoàn tác lần dọn trước</button>' : '') +
+        '<button type="button" class="nt-nut" data-dong>Đóng</button>' +
+      '</div></div>';
+    moBangNho(html);
+    var than = $('#ntBangThan');
+    var nx = $('[data-gon="xep"]', than), nh = $('[data-gon="hoan"]', than);
+    nx.addEventListener('click', function () {
+      // buoc xac nhan ngay trong bang
+      $('.nt-gon-nut', than).innerHTML = '<p class="nt-gon-hoi">Máy sẽ xếp lại: <b>ô ruộng</b> gom thành khối, <b>con vật</b> đứng cùng nhau, <b>đồ trang trí giống nhau</b> xếp thành hàng quanh viền và các hàng phía trên, chừa <b>lối đi</b>. ' +
+        'Nhà, nhà kho, nhà máy, đồ to và đường lát đá giữ nguyên chỗ. Nếu đồ quá nhiều, máy cất bớt đồ trùng vào túi (vẫn tính điểm đẹp). Không mất gì, có thể <b>Hoàn tác</b> trong 24 giờ.</p>' +
+        '<button type="button" class="nt-nut nt-nut-vang" data-gon="lam">Xếp ngay</button><button type="button" class="nt-nut" data-gon="thoi">Thôi</button>';
+      $('[data-gon="thoi"]', than).addEventListener('click', dongBang);
+      $('[data-gon="lam"]', than).addEventListener('click', function (e) {
+        e.currentTarget.disabled = true;
+        lam({ a: 'dongon' }).then(function (r) {
+          var g2 = r.them && r.them.gon;
+          tieng('dung');
+          moGonDep();
+          bao('✨ Đã dọn gọn: xếp lại ' + (g2 ? g2.doi : 0) + ' món' + (g2 && g2.cat ? ', cất ' + g2.cat + ' món trùng vào túi' : '') + '. Không ưng thì bấm Hoàn tác.');
+        }, function () { e.currentTarget.disabled = false; });
+      });
+    });
+    if (nh) nh.addEventListener('click', function () {
+      nh.disabled = true;
+      lam({ a: 'hoantac' }).then(function () { tieng('dung'); moGonDep(); bao('↩ Đã đưa nông trại về như trước khi dọn.'); }, function () { nh.disabled = false; });
+    });
+  }
+
   /* ---------------- khoi dong ---------------- */
   function ganSuKien() {
     $('#ntDat').addEventListener('click', bamBanDo);
     $('#ntDat').addEventListener('pointermove', diChuot);
     ganKeo();
     $('#ntZoomCong').addEventListener('click', function () { zoom(8); });
+    // Gon dep (2026-12-09): an do trang tri (chi tren may em) + bang "Nong trai gon dep" co nut Don gon tu dong
+    var anTT = function (bat) {
+      document.body.classList.toggle('nt-an-tt', bat);
+      $('#ntAnTT').setAttribute('aria-pressed', bat ? 'true' : 'false');
+      $('#ntAnTT').setAttribute('aria-label', bat ? 'Hiện đồ trang trí' : 'Ẩn đồ trang trí');
+      try { localStorage.setItem('hyv_nt_an_tt', bat ? '1' : '0'); } catch (e) { /* bo qua */ }
+    };
+    anTT((function () { try { return localStorage.getItem('hyv_nt_an_tt') === '1'; } catch (e) { return false; } })());
+    $('#ntAnTT').addEventListener('click', function () {
+      var bat = !document.body.classList.contains('nt-an-tt');
+      anTT(bat);
+      bao(bat ? '👁 Đã ẩn đồ trang trí cho dễ làm ruộng — bấm lại để hiện. Bạn sang thăm vẫn thấy đầy đủ.' : '✨ Đã hiện lại đồ trang trí.');
+    });
+    $('#ntGonNut').addEventListener('click', moGonDep);
     $('#ntZoomTru').addEventListener('click', function () { zoom(-8); });
     $('#ntDatXong').addEventListener('click', thoatDat);
     var moTuNut = function (b) {

@@ -571,15 +571,152 @@ function nongTraiMoi() {
   };
 }
 
-function diemDep(f) {
-  let d = 0;
+// Diem dep (2026-12-09, co giao chon ca 4 phuong an chong "nong trai roi mat"):
+//  · dat  = do dang dat tren dat (nha, kho, trang tri x co phong to, cay thong treo do, nguoi tuyet, nha may) — nhu cu
+//  · tui  = do trang tri / nha may dang CAT trong tui: van tinh du diem (khong con ly do nhet het ra dat)
+//  · thuong = thuong gon dep: toi da THUONG_GON (20%) diem 'dat', theo chi so hai hoa hh (0..100):
+//      50% "loi di": ti le o trong (khong co vat; duong lat da tinh la loi di) so voi muc GON_TRONG (25%)
+//      50% "xep theo nhom": trong cac loai trang tri co tu 2 cai tro len tren dat, ti le cai dung canh (ke ca cheo) mot cai cung loai
+// (public/js/nong-trai.js hien chi tiet tu trangThai.depCt — khong tinh lai o may khach)
+const THUONG_GON = 0.2, GON_TRONG = 0.25, GON_HOAN_MS = 24 * 3600 * 1000; // hoan tac "don gon" trong 24 gio
+function depVat(o) {
+  if (o.k === 'nha') return NHA[o.n || 1].dep;
+  if (o.k === 'kho') return KHO.dep;
+  if (TT[o.k]) return TT[o.k].dep * (o.z > 1 ? o.z : 1) + (o.tr ? Noel.depTr(o.tr) : 0) + (o.sn ? NoelTuyet.depSn(o.sn) : 0);
+  if (xgCua(o.k)) return XuongCat.DEP * (o.z > 1 ? o.z : 1);
+  return 0;
+}
+function chiSoGon(f) {
+  const K = DAT[f.dat] || DAT[0], W = K.w, H = K.h;
+  const luoi = new Array(W * H).fill(null);
   f.o.forEach((o) => {
-    if (o.k === 'nha') d += NHA[o.n || 1].dep;
-    else if (o.k === 'kho') d += KHO.dep;
-    else if (TT[o.k]) d += TT[o.k].dep * (o.z > 1 ? o.z : 1) + (o.tr ? Noel.depTr(o.tr) : 0) + (o.sn ? NoelTuyet.depSn(o.sn) : 0);
-    else if (xgCua(o.k)) d += XuongCat.DEP * (o.z > 1 ? o.z : 1);
+    if (TT[o.k] && TT[o.k].phang) return; // duong lat da = loi di
+    const r = rong(o);
+    for (let i = 0; i < r; i++) for (let j = 0; j < r; j++) { const x = o.x + i, y = o.y + j; if (x < W && y < H) luoi[y * W + x] = o; }
   });
-  return d;
+  const trong = luoi.filter((x) => !x).length / (W * H);
+  const dem = {};
+  f.o.forEach((o) => { if (TT[o.k] && !TT[o.k].phang) dem[o.k] = (dem[o.k] || 0) + 1; });
+  let can = 0, canh = 0;
+  f.o.forEach((o) => {
+    if (!(dem[o.k] >= 2)) return;
+    can++;
+    const r = rong(o);
+    let co = false;
+    for (let x = o.x - 1; x <= o.x + r && !co; x++) {
+      for (let y = o.y - 1; y <= o.y + r && !co; y++) {
+        if (x < 0 || y < 0 || x >= W || y >= H) continue;
+        const v = luoi[y * W + x];
+        if (v && v !== o && v.k === o.k) co = true;
+      }
+    }
+    if (co) canh++;
+  });
+  const loiDi = Math.min(1, trong / GON_TRONG), nhom = can ? canh / can : 1;
+  return { trong: Math.round(trong * 100), loiDi: Math.round(loiDi * 100), nhom: Math.round(nhom * 100), hh: Math.round(50 * loiDi + 50 * nhom) };
+}
+function chiTietDep(f) {
+  let dat = 0, tui = 0;
+  f.o.forEach((o) => { dat += depVat(o); });
+  Object.keys(f.tui || {}).forEach((k) => {
+    const n = f.tui[k] > 0 ? f.tui[k] : 0;
+    if (!n) return;
+    if (TT[k]) tui += TT[k].dep * n;
+    else if (xgCua(k)) tui += XuongCat.DEP * n;
+  });
+  const g = chiSoGon(f);
+  const thuong = Math.round(dat * THUONG_GON * g.hh / 100);
+  return { dat, tui, thuong, tong: dat + tui + thuong, gon: g, toiDaThuong: Math.round(dat * THUONG_GON) };
+}
+function diemDep(f) { return chiTietDep(f).tong; }
+
+// "Don gon" tu dong: vat 1x1 (o ruong, con vat, trang tri) xep lai — ruong 1 khoi, vat nuoi 1 khoi o phia duoi,
+// trang tri cung loai lien nhau: vong ngoai cung (rao truoc) roi cac hang phia tren, cach nhau 1 hang loi di; vong thu 2 de lam loi di.
+// Vat to (nha, kho, nha may, do 2x2, do phong to) va duong lat da giu nguyen cho. Qua nhieu do: cat bot ban trung vao tui
+// (loai nhieu nhat truoc, diem thap truoc) — van tinh diem dep. Tra ve ke hoach, khong sua f.
+const GON_DAY = 0.72; // toi da 72% o (khong tinh vat to) co vat
+function keHoachGon(f) {
+  const K = DAT[f.dat] || DAT[0], W = K.w, H = K.h;
+  const coDinh = (o) => rong(o) > 1 || o.k === 'nha' || o.k === 'kho' || !!xgCua(o.k) || (TT[o.k] && TT[o.k].phang);
+  const chiem = new Uint8Array(W * H);
+  f.o.forEach((o) => {
+    if (!coDinh(o)) return;
+    const r = rong(o);
+    for (let i = 0; i < r; i++) for (let j = 0; j < r; j++) { const x = o.x + i, y = o.y + j; if (x < W && y < H) chiem[y * W + x] = 1; }
+  });
+  const dong = f.o.filter((o) => !coDinh(o));
+  const ruong = dong.filter((o) => o.k === 'o'), con = dong.filter((o) => CON[o.k]);
+  let trangTri = dong.filter((o) => o.k !== 'o' && !CON[o.k]);
+  const catDuoc = (o) => TT[o.k] && !o.tr && !o.sn && !(o.z > 1);
+  // so o con trong (khong tinh vat to) -> so vat 1x1 toi da muon giu tren dat
+  let tu = 0; for (let i = 0; i < W * H; i++) if (!chiem[i]) tu++;
+  const toiDa = Math.max(ruong.length + con.length, Math.floor(tu * GON_DAY));
+  const cat = [];
+  if (dong.length > toiDa) {
+    const dem = {};
+    trangTri.forEach((o) => { dem[o.k] = (dem[o.k] || 0) + 1; });
+    let thua = dong.length - toiDa;
+    while (thua > 0) {
+      // loai co nhieu cai nhat (con >= 2 cai) — cat 1 cai co the cat duoc
+      const ks = Object.keys(dem).filter((k) => dem[k] >= 2 && trangTri.some((o) => o.k === k && catDuoc(o)))
+        .sort((a, b) => dem[b] - dem[a] || TT[a].dep - TT[b].dep);
+      let k = ks[0];
+      if (!k) { // het ban trung: cat mon re nhat con cat duoc
+        const c = trangTri.filter(catDuoc).sort((a, b) => TT[a.k].dep - TT[b.k].dep)[0];
+        if (!c) break;
+        k = c.k;
+      }
+      const o = trangTri.find((x) => x.k === k && catDuoc(x));
+      trangTri = trangTri.filter((x) => x !== o);
+      cat.push(o);
+      dem[k]--; if (!dem[k]) delete dem[k];
+      thua--;
+    }
+  }
+  // thu tu trang tri: rao truoc, roi loai nhieu cai truoc, cung loai lien nhau
+  const dem2 = {};
+  trangTri.forEach((o) => { dem2[o.k] = (dem2[o.k] || 0) + 1; });
+  trangTri.sort((a, b) => (/^rao/.test(b.k) - /^rao/.test(a.k)) || dem2[b.k] - dem2[a.k] || (a.k < b.k ? -1 : a.k > b.k ? 1 : 0) || a.id - b.id);
+  const vong = (x, y) => Math.min(x, y, W - 1 - x, H - 1 - y);
+  const dung = new Uint8Array(W * H);
+  const trongO = (x, y) => x >= 0 && y >= 0 && x < W && y < H && !chiem[y * W + x] && !dung[y * W + x];
+  const vt = new Map();
+  const dat1 = (o, x, y) => { dung[y * W + x] = 1; vt.set(o.id, [x, y]); };
+  // vong ngoai cung theo chieu kim dong ho tu goc tren trai
+  const vienNgoai = [];
+  for (let x = 0; x < W; x++) vienNgoai.push([x, 0]);
+  for (let y = 1; y < H; y++) vienNgoai.push([W - 1, y]);
+  for (let x = W - 2; x >= 0; x--) vienNgoai.push([x, H - 1]);
+  for (let y = H - 2; y >= 1; y--) vienNgoai.push([0, y]);
+  // vung trong (vong >= 2): cac hang tu duoi len cho ruong + con vat, tu tren xuong cho trang tri (cach 1 hang)
+  const x0 = 2, x1 = W - 3, y0 = 2, y1 = H - 3;
+  const hangTrong = (y) => { const a = []; for (let x = x0; x <= x1; x++) if (trongO(x, y)) a.push([x, y]); return a; };
+  let yDuoi = y1;
+  const xepKhoi = (ds) => { // xep tung hang tu duoi len, xong khoi thi bo trong 1 hang
+    let i = 0;
+    while (i < ds.length && yDuoi >= y0) {
+      const h = hangTrong(yDuoi);
+      h.forEach(([x, y]) => { if (i < ds.length) dat1(ds[i++], x, y); });
+      yDuoi--;
+    }
+    if (i > 0 && i === ds.length) yDuoi--; // hang loi di giua cac khoi
+    return ds.slice(i);
+  };
+  let du = xepKhoi(ruong).concat(xepKhoi(con));
+  // trang tri: vien ngoai truoc
+  let j = 0;
+  vienNgoai.forEach(([x, y]) => { if (j < trangTri.length && trongO(x, y)) dat1(trangTri[j++], x, y); });
+  // roi cac hang phia tren vung trong, cach 1 hang loi di, khong lan vao khoi ruong / vat nuoi
+  for (let y = y0; y <= yDuoi && j < trangTri.length; y += 2) hangTrong(y).forEach(([x, yy]) => { if (j < trangTri.length) dat1(trangTri[j++], x, yy); });
+  du = du.concat(trangTri.slice(j));
+  // con du (dat nho / qua nhieu vat khong cat duoc): o trong bat ky, uu tien phia trong
+  if (du.length) {
+    const con2 = [];
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (trongO(x, y)) con2.push([x, y]);
+    con2.sort((a, b) => vong(b[0], b[1]) - vong(a[0], a[1]));
+    du.forEach((o) => { const c = con2.shift(); if (c) dat1(o, c[0], c[1]); else cat.push(o); });
+  }
+  return { vt, cat: cat.filter(catDuoc), khongCho: cat.filter((o) => !catDuoc(o)) };
 }
 
 // Don hang hom nay: sinh co dinh theo (nguoi, ngay) de may chu tinh lai duoc
@@ -1311,7 +1448,7 @@ module.exports = function ganNongTrai(app, d) {
       bac: bacCua(lv), lvMax: LV_TOI_DA, capMoi: Array.isArray(f.capLs) ? f.capLs : [], doKho: doKho(lv),
       dat: f.dat, kich: DAT[f.dat], o: f.o, kho: f.kho, tui: f.tui,
       quaHomNay: f.ngay !== ngay, chuoi: f.chuoi,
-      don, dep: diemDep(f), tim: f.tim || 0,
+      don, dep: diemDep(f), depCt: chiTietDep(f), gonCu: f.gonCu && Date.now() - f.gonCu.t < GON_HOAN_MS ? { t: f.gonCu.t, n: Object.keys(f.gonCu.vt).length, cat: f.gonCu.cat.length } : null, tim: f.tim || 0,
       oToiDa: oToiDa(lv), soO: f.o.filter((o) => o.k === 'o').length + (f.tui.o || 0),
       sap: sapHien(f.sap), soOSap: soOSap(lv),
       donDb: f.donDb && f.donDb.d === ngay ? f.donDb : null, daNau: f.daNau || {},
@@ -1347,6 +1484,12 @@ module.exports = function ganNongTrai(app, d) {
   }
 
   function loi(msg) { const e = new Error(msg); e.farm = true; return e; }
+  // o trong w x w dau tien (phia trong truoc) — dung khi hoan tac ma cho cu da bi chiem
+  function choTrong(f, w) {
+    const K = DAT[f.dat];
+    for (let y = 0; y + w <= K.h; y++) for (let x = 0; x + w <= K.w; x++) if (datDuoc(f, x, y, w)) return { x, y };
+    return null;
+  }
 
   /* ---- Cung - cau trong lop: dac san 特产, don can hang cua ban, bang "Lop dang can", gia theo cung - cau ---- */
   const HANG = Object.keys(CAY).filter((k) => !CAY[k].hiem).concat(Object.keys(CON).map((k) => CON[k].sp));
@@ -1592,6 +1735,35 @@ module.exports = function ganNongTrai(app, d) {
       if (xgCua(o.k) && f.xuong && f.xuong.b && f.xuong.b[xgCua(o.k)] && (f.xuong.b[xgCua(o.k)].q || []).length) throw loi('Nhà máy đang có mẻ hàng — đợi xong và thu hàng rồi mới cất được.');
       f.o = f.o.filter((x) => x !== o);
       f.tui[o.k] = (f.tui[o.k] || 0) + 1;
+    } else if (a === 'dongon') {
+      // Don gon tu dong (xem keHoachGon) — luu vi tri cu de Hoan tac trong GON_HOAN_MS
+      const kh = keHoachGon(f);
+      const cu = {}, catCu = [];
+      let doi = 0;
+      f.o.forEach((o) => { if (kh.vt.has(o.id)) { cu[o.id] = [o.x, o.y]; const [x, y] = kh.vt.get(o.id); if (x !== o.x || y !== o.y) doi++; } });
+      kh.cat.forEach((o) => { catCu.push({ k: o.k, x: o.x, y: o.y }); f.tui[o.k] = (f.tui[o.k] || 0) + 1; });
+      const boDi = new Set(kh.cat);
+      f.o = f.o.filter((o) => !boDi.has(o));
+      f.o.forEach((o) => { if (kh.vt.has(o.id)) { const [x, y] = kh.vt.get(o.id); o.x = x; o.y = y; } });
+      if (!doi && !catCu.length) throw loi('Nông trại của em đã gọn gàng rồi! ✨');
+      f.gonCu = { t: now, vt: cu, cat: catCu };
+      them.gon = { doi, cat: catCu.length };
+    } else if (a === 'hoantac') {
+      const g = f.gonCu;
+      if (!g || now - g.t > GON_HOAN_MS) throw loi('Không còn gì để hoàn tác.');
+      // dua ve cho cu: cat het vat 1x1 da dong vao "khong gian tam" roi dat lai tung cai (tranh de nhau khi doi cho cheo)
+      const dongIds = new Set(Object.keys(g.vt).map(Number));
+      const tam = f.o.filter((o) => dongIds.has(o.id));
+      f.o = f.o.filter((o) => !dongIds.has(o.id));
+      tam.forEach((o) => { const [x, y] = g.vt[o.id]; o.x = x; o.y = y; if (datDuoc(f, x, y, rong(o))) f.o.push(o); else { const c = choTrong(f, rong(o)); if (c) { o.x = c.x; o.y = c.y; f.o.push(o); } else if (TT[o.k]) f.tui[o.k] = (f.tui[o.k] || 0) + 1; else f.o.push(o); } });
+      let lay = 0;
+      g.cat.forEach((c) => {
+        if (!(f.tui[c.k] > 0) || !datDuoc(f, c.x, c.y, rongGoc({ k: c.k }))) return;
+        f.tui[c.k]--; if (!f.tui[c.k]) delete f.tui[c.k];
+        f.o.push({ id: f.nid++, k: c.k, x: c.x, y: c.y }); lay++;
+      });
+      delete f.gonCu;
+      them.hoanTac = { n: tam.length, lay };
     } else if (a === 'phongto') {
       const o = timO();
       if (!phongToDuoc(o)) throw loi('Món này không phóng to được.');
@@ -1815,6 +1987,8 @@ module.exports = function ganNongTrai(app, d) {
     } else {
       throw loi('Hành động không hợp lệ.');
     }
+    // doi bo cuc bang tay thi khong hoan tac "don gon" duoc nua
+    if (['mua', 'dat', 'doi', 'cat', 'phongto', 'morong', 'nangnha'].indexOf(a) >= 0) delete f.gonCu;
     const lvCu = lv;
     f.xp += them.xp;
     // su kien cho cot truyen (dem viec cua chuong dang lam)

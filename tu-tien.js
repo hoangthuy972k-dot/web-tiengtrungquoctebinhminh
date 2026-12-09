@@ -79,12 +79,6 @@ function gonLoi(s, max) {
   return vt > max * 0.5 ? dau.slice(0, vt + 1) : dau.slice(0, max - 1) + '…';
 }
 function soLoi(cg) { return Math.min(15, 9 + 3 * Math.floor((cg - 1) / 4)); } // so cau cua lan do kiep len canh gioi cg
-// "Nguyễn Văn An" -> "An N." (bang chung ca web: khong lo ho ten day du)
-function tenAn(name) {
-  const t = String(name || '').trim().split(/\s+/).filter(Boolean);
-  if (t.length < 2) return String(name || '');
-  return t[t.length - 1] + ' ' + t[0].charAt(0).toUpperCase() + '.';
-}
 
 module.exports = function (app, d) {
   const PUBLIC = path.join(__dirname, 'public');
@@ -631,7 +625,8 @@ module.exports = function (app, d) {
     const me = { k: uid, cg: r.cg || 0, vm: soVienMan(r), tv: r.tv || 0, tvt: tuanCua(r) };
     const ds = await bangXep(pham, pham === 'lop' ? ids : null, pham + '|' + (pham === 'lop' ? mem.classId : ''));
     const hang = await hangEm(pham, ds, me);
-    const dong = (x, h) => ({ hang: h, ten: x.k === uid || pham === 'lop' ? x.tenDu : tenAn(x.tenDu), cg: x.cg, vm: x.vm, tv: x.tv, tvt: x.tvt, laEm: x.k === uid });
+    // 2026-12-09 co giao: hien DU ho ten o ca 3 bang (truoc day Thien ha / Tuan nay rut gon)
+    const dong = (x, h) => ({ hang: h, ten: x.tenDu, cg: x.cg, vm: x.vm, tv: x.tv, tvt: x.tvt, laEm: x.k === uid });
     const top = ds.slice(0, TOP_BANG).map((x) => dong(x.k === uid ? Object.assign({}, x, me) : x, x.hang)); // dong cua em: so moi nhat
     if (hang && !top.some((x) => x.laEm)) top.push(dong(Object.assign({}, me, { tenDu: String(req.user.name || 'Em') }), hang));
     const tuanHet = Date.parse(d.vnWeekKey() + 'T00:00:00Z') - d.VN_OFFSET_MS + 7 * 86400000;

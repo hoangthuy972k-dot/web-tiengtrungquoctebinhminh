@@ -277,7 +277,7 @@
       chip.hidden = !b.hang;
       $('#ttHangChu').textContent = 'Hạng ' + b.hang + ' · ' + TEN_THE[b.pham];
       ghi.innerHTML = (b.pham === 'lop' ? 'Các bạn lớp <b>' + esc(b.tenLop || 'của em') + '</b> · xếp theo cảnh giới'
-        : b.pham === 'web' ? 'Tu sĩ cả web · xếp theo cảnh giới (tên rút gọn)'
+        : b.pham === 'web' ? 'Tu sĩ cả web · xếp theo cảnh giới'
         : 'Tu vi kiếm được từ thứ Hai · còn <b>' + conLai(b.conMs) + '</b> là sang tuần mới') +
         (b.hang ? ' — em đang <b>hạng ' + b.hang + '</b>.' : tuan ? ' — tuần này em chưa tu luyện, vào luyện 1 lượt là có tên!' : ' — em tu luyện 1 lượt là có tên trên bảng!');
       if (!ds.length) {

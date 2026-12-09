@@ -1,5 +1,5 @@
-/* Goi ten vui — man chieu chon ngau nhien hoc sinh theo 5 kieu:
-   vong quay, dua vit, dua bi, ong kinh may man, chia cap / nhom.
+/* Goi ten vui — man chieu chon ngau nhien hoc sinh theo 8 kieu:
+   vong quay, dua vit, dua bi, ong kinh may man, gau truc bit mat, tha den troi, cau ca chep, chia cap / nhom.
    Dung chung hai nguon danh sach voi UFO goi tra bai:
    · lop tren he thong (GET /api/admin/oral, can mat khau quan tri);
    · danh sach nhanh luu tren may (localStorage hyv_ufo_lists).
@@ -17,6 +17,9 @@
     { id: 'vit', ic: '🦆', ten: 'Đua vịt', mota: 'Vịt cao su bơi thi trên sông — về nhất được gọi.', nut: 'Xuất phát', phim: 'V' },
     { id: 'bi', ic: '🔮', ten: 'Đua bi', mota: 'Bi lăn qua dốc và cọc — viên nào xuống đáy trước thắng.', nut: 'Thả bi', phim: 'B' },
     { id: 'kinh', ic: '🔍', ten: 'Ống kính may mắn', mota: 'Kính lúp lượn trên thẻ tên rồi dừng ở một bạn.', nut: 'Soi', phim: 'K' },
+    { id: 'gau', ic: '🐼', ten: 'Gấu trúc', mota: 'Gấu trúc bịt mắt mò bắt bánh bao — bánh bao nào bị chụp được gọi.', nut: 'Bắt nào', phim: 'G' },
+    { id: 'long', ic: '🏮', ten: 'Đèn trời', mota: 'Đèn trời bay dần lên — chiếc còn lại cuối cùng được gọi.', nut: 'Thả đèn', phim: 'L' },
+    { id: 'ca', ic: '🎣', ten: 'Câu cá', mota: 'Cá chép bơi quanh phao câu — con nào cắn câu được gọi.', nut: 'Thả câu', phim: 'C' },
     { id: 'nhom', ic: '👥', ten: 'Chia cặp / nhóm', mota: 'Xáo cả lớp rồi chia bài vào từng nhóm.', nut: 'Chia nhóm', phim: 'N' }
   ];
   var FONT = "'Be Vietnam Pro', 'Noto Serif SC', sans-serif";
@@ -184,6 +187,9 @@
           '<div class="gt-toi" id="gtToi" aria-hidden="true"></div>' +
           '<div class="gt-lens" id="gtLens" aria-hidden="true"><span class="gt-lens-can"></span><span class="gt-lens-kinh"></span></div>' +
         '</div>' +
+        '<div class="gt-view gt-canh gt-v-gau" data-v="gau" id="gtCanh-gau" hidden></div>' +
+        '<div class="gt-view gt-canh gt-v-long" data-v="long" id="gtCanh-long" hidden></div>' +
+        '<div class="gt-view gt-canh gt-v-ca" data-v="ca" id="gtCanh-ca" hidden></div>' +
         '<div class="gt-view gt-v-nhom" data-v="nhom" hidden>' +
           '<div class="gt-groups" id="gtGroups"></div>' +
           '<div class="gt-deck" id="gtDeck" hidden aria-hidden="true"><span></span><span></span><span></span></div>' +
@@ -224,7 +230,7 @@
         '</div>' +
       '</div></div>' +
       '<canvas class="gt-confetti" id="gtConfetti" aria-hidden="true"></canvas>' +
-      '<div class="gt-panel" id="gtPanel" hidden><div class="gt-panel-card" id="gtPanelCard"></div></div>';
+      '<div class="gt-panel" id="gtPanel" hidden><div class="gt-panel-card" id="gtPanelCard"></div></div>' + HINH_DEFS;
     document.body.appendChild(root);
 
     $('#gtSrc').addEventListener('change', doiNguon);
@@ -491,8 +497,10 @@
     else if (S.kieu === 'vit') vitTao(c);
     else if (S.kieu === 'bi') biTao(c);
     else if (S.kieu === 'kinh') kinhVe();
+    else if (laCanh(S.kieu)) canhTao(S.kieu, c);
   }
   function xoaCanvas() {
+    canhXoa();
     ['#gtWheel', '#gtVit', '#gtBi'].forEach(function (id) {
       var cv = $(id); var c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height);
     });
@@ -512,6 +520,7 @@
     if (S.kieu === 'vit' && V) { vuaCanvas($('#gtVit')); vitVe(); return; }
     if (S.kieu === 'bi' && B) { vuaCanvas($('#gtBi')); biVe(); return; }
     if (S.kieu === 'kinh') { kinhBoTri(); return; }
+    if (laCanh(S.kieu) && S.busy) return;
     veView();
   }
 
@@ -1457,6 +1466,486 @@
     return p.then(function () { return chon; });
   }
 
+  /* ================= 6. CANH VE TAY (2026-12-09) =================
+     Ba canh rieng cua Hi Han (khong chep tro nao): moi ban la mot nhan vat co the ten.
+     · gau  — Gau truc bit mat bat banh bao: banh bao chay tron, gau mo mam roi chup duoc mot ban.
+     · long — Tha den troi: ca lop la den troi, tung chiec bay mat — chiec con lai cuoi cung duoc goi.
+     · ca   — Cau ca chep: ca chep boi trong ao, phao cau rung vai lan roi mot con can cau.
+     Nguoi duoc goi duoc boc TRUOC (tron) roi canh dien cho toi do — cong bang nhu cac kieu khac.
+     Moi canh: tao(cands) dung san khau; buoc(dt) chay lien tuc (vong lap chung); chay(token, cands, need) -> Promise(chon). */
+  var VIEN = '#2b1d3a';
+  var HINH_DEFS =
+    '<svg class="gt-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>' +
+    // banh bao: than kem, nep gap tren dinh, giay lot mau cua ban (currentColor)
+    '<symbol id="gtH-bao" viewBox="0 0 100 96">' +
+      '<ellipse cx="50" cy="86" rx="40" ry="7" fill="currentColor" stroke="' + VIEN + '" stroke-width="4"/>' +
+      '<path d="M10 72 Q6 30 50 18 Q94 30 90 72 Q90 86 50 86 Q10 86 10 72Z" fill="#fffaf0" stroke="' + VIEN + '" stroke-width="5" stroke-linejoin="round"/>' +
+      '<path d="M50 18 Q44 30 38 34 M50 18 Q56 30 62 34 M50 18 Q40 24 30 30 M50 18 Q60 24 70 30" fill="none" stroke="' + VIEN + '" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M43 20 Q50 6 57 20" fill="#fffaf0" stroke="' + VIEN + '" stroke-width="4" stroke-linejoin="round"/>' +
+      '<ellipse cx="28" cy="66" rx="7" ry="4" fill="#ffb4b4"/><ellipse cx="72" cy="66" rx="7" ry="4" fill="#ffb4b4"/>' +
+      '<g style="display:var(--mt,inline)"><circle cx="38" cy="58" r="4.5" fill="' + VIEN + '"/><circle cx="62" cy="58" r="4.5" fill="' + VIEN + '"/>' +
+      '<path d="M45 66 Q50 71 55 66" fill="none" stroke="' + VIEN + '" stroke-width="3" stroke-linecap="round"/></g>' +
+      '<g style="display:var(--ms,none)"><path d="M33 54 L41 58 L33 62 M67 54 L59 58 L67 62" fill="none" stroke="' + VIEN + '" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<ellipse cx="50" cy="69" rx="4" ry="5" fill="' + VIEN + '"/></g>' +
+    '</symbol>' +
+    // gau truc bit khan do, hai tay dua ra phia truoc
+    '<symbol id="gtH-gau" viewBox="0 0 130 150">' +
+      '<ellipse cx="44" cy="138" rx="15" ry="10" fill="' + VIEN + '"/><ellipse cx="86" cy="138" rx="15" ry="10" fill="' + VIEN + '"/>' +
+      '<ellipse cx="65" cy="104" rx="40" ry="36" fill="#fff" stroke="' + VIEN + '" stroke-width="5"/>' +
+      '<ellipse cx="65" cy="110" rx="22" ry="20" fill="#f3efe6"/>' +
+      '<ellipse cx="20" cy="84" rx="12" ry="22" transform="rotate(-50 20 84)" fill="' + VIEN + '"/>' +
+      '<ellipse cx="110" cy="84" rx="12" ry="22" transform="rotate(50 110 84)" fill="' + VIEN + '"/>' +
+      '<circle cx="34" cy="20" r="13" fill="' + VIEN + '"/><circle cx="96" cy="20" r="13" fill="' + VIEN + '"/>' +
+      '<circle cx="65" cy="50" r="36" fill="#fff" stroke="' + VIEN + '" stroke-width="5"/>' +
+      '<ellipse cx="48" cy="50" rx="10" ry="12" fill="' + VIEN + '"/><ellipse cx="82" cy="50" rx="10" ry="12" fill="' + VIEN + '"/>' +
+      '<rect x="24" y="40" width="82" height="17" rx="7" fill="#e63946" stroke="' + VIEN + '" stroke-width="4"/>' +
+      '<path d="M104 44 L124 34 L119 52Z M104 52 L121 64 L110 68Z" fill="#e63946" stroke="' + VIEN + '" stroke-width="3.5" stroke-linejoin="round"/>' +
+      '<ellipse cx="65" cy="66" rx="7" ry="5" fill="' + VIEN + '"/>' +
+      '<path d="M58 74 Q65 81 72 74" fill="none" stroke="' + VIEN + '" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<ellipse cx="40" cy="70" rx="6" ry="3.5" fill="#ffb4b4"/><ellipse cx="90" cy="70" rx="6" ry="3.5" fill="#ffb4b4"/>' +
+    '</symbol>' +
+    // den troi (den Khong Minh): giay mau cua ban, nan tre, ngon lua o mieng den
+    '<symbol id="gtH-long" viewBox="0 0 80 104">' +
+      '<path d="M14 12 Q40 0 66 12 L60 80 Q40 88 20 80Z" fill="currentColor" stroke="' + VIEN + '" stroke-width="4.5" stroke-linejoin="round"/>' +
+      '<path d="M22 16 Q30 10 38 9 L34 78 Q28 78 24 76Z" fill="#fff" opacity=".28"/>' +
+      '<path d="M27 11 L30 82 M53 11 L50 82" stroke="' + VIEN + '" stroke-width="2.2" opacity=".55"/>' +
+      '<ellipse cx="40" cy="81" rx="18" ry="5" fill="' + VIEN + '"/>' +
+      '<path style="opacity:var(--lua,.45)" d="M40 98 Q32 90 37 83 Q40 88 42 82 Q49 90 40 98Z" fill="#ffd54f" stroke="#e9a23b" stroke-width="2"/>' +
+    '</symbol>' +
+    // ca chep nhin tu tren xuong, dau quay sang phai; mang mau cua ban (currentColor)
+    '<symbol id="gtH-ca" viewBox="0 0 130 64">' +
+      '<path d="M22 32 L4 12 Q14 32 4 52Z" fill="currentColor" stroke="' + VIEN + '" stroke-width="4" stroke-linejoin="round"/>' +
+      '<path d="M60 14 Q70 2 82 10 M60 50 Q70 62 82 54" fill="#fff" stroke="' + VIEN + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M18 32 Q36 10 76 12 Q108 14 122 32 Q108 50 76 52 Q36 54 18 32Z" fill="#fffaf2" stroke="' + VIEN + '" stroke-width="4.5" stroke-linejoin="round"/>' +
+      '<path d="M44 20 Q58 14 66 22 Q60 32 46 30Z M70 36 Q86 30 96 40 Q84 48 72 44Z M98 18 Q110 20 112 28 Q102 28 98 18Z" fill="currentColor"/>' +
+      '<circle cx="108" cy="25" r="3.2" fill="' + VIEN + '"/><circle cx="108" cy="39" r="3.2" fill="' + VIEN + '"/>' +
+    '</symbol>' +
+    // khom tre (trang tri san)
+    '<symbol id="gtH-tre" viewBox="0 0 90 160">' +
+      '<path d="M22 160 L24 20 M46 160 L46 6 M68 160 L66 30" stroke="#4f9a4a" stroke-width="9" stroke-linecap="round"/>' +
+      '<path d="M22 160 L24 20 M46 160 L46 6 M68 160 L66 30" stroke="' + VIEN + '" stroke-width="2" stroke-dasharray="2 26" stroke-linecap="round"/>' +
+      '<path d="M24 50 Q6 40 2 46 Q12 54 24 50Z M46 34 Q66 22 74 28 Q62 38 46 34Z M66 70 Q86 62 90 68 Q78 78 66 70Z M24 92 Q4 84 0 90 Q12 98 24 92Z M46 80 Q30 70 26 76 Q34 84 46 80Z" fill="#7cc36b" stroke="' + VIEN + '" stroke-width="2.5" stroke-linejoin="round"/>' +
+    '</symbol>' +
+    // la sen
+    '<symbol id="gtH-sen" viewBox="0 0 100 100">' +
+      '<path d="M50 50 L92 36 A44 44 0 1 1 86 28Z" fill="#6cc26a" stroke="' + VIEN + '" stroke-width="4" stroke-linejoin="round"/>' +
+      '<path d="M50 50 L20 30 M50 50 L22 72 M50 50 L60 88" stroke="#3f8f45" stroke-width="2.5"/>' +
+    '</symbol>' +
+    '<symbol id="gtH-hoa" viewBox="0 0 60 50">' +
+      '<path d="M30 46 Q14 40 10 22 Q22 26 30 40 Q38 26 50 22 Q46 40 30 46Z" fill="#ff9fc0" stroke="' + VIEN + '" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M30 42 Q22 24 30 4 Q38 24 30 42Z" fill="#ffc2d6" stroke="' + VIEN + '" stroke-width="3" stroke-linejoin="round"/>' +
+    '</symbol>' +
+    '</defs></svg>';
+
+  var CA = {};
+  var canhLap = false;
+  function laCanh(id) { return id === 'gau' || id === 'long' || id === 'ca'; }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function canhCo(n, W, H, k) { return kep(Math.sqrt(W * H / Math.max(n, 4)) * k, 46, 124); }
+  function spHtml(k, hinh, lop) {
+    return '<div class="gt-sp ' + (lop || '') + '" data-id="' + esc(k.id) + '" style="--c:' + mau(k.name) + ';color:' + mau(k.name) + '">' +
+      '<svg class="gt-sp-h" aria-hidden="true"><use href="#gtH-' + hinh + '"/></svg>' +
+      '<span class="gt-sp-ten">' + esc(ngan(k)) + '</span></div>';
+  }
+  function datSp(o, quay) {
+    o.el.style.transform = 'translate(' + o.x.toFixed(1) + 'px,' + o.y.toFixed(1) + 'px)' + (o.sc && o.sc !== 1 ? ' scale(' + o.sc.toFixed(3) + ')' : '');
+    if (quay != null && o.h) o.h.style.transform = quay;
+  }
+  function batVongLap() {
+    if (canhLap) return;
+    canhLap = true;
+    var truoc = now();
+    function f() {
+      var c = CA[S.kieu];
+      if (!root || root.hidden || !c || !c.sp) { canhLap = false; return; }
+      var t = now(), dt = Math.min(0.05, (t - truoc) / 1000);
+      truoc = t;
+      c.buoc(dt);
+      raf(f);
+    }
+    raf(f);
+  }
+  function cho(token, dk) {
+    return new Promise(function (res) {
+      (function f() {
+        if (token !== S.lan) return res(false);
+        if (dk()) return res(true);
+        raf(f);
+      })();
+    });
+  }
+  function canhTao(id, cands) {
+    var v = $('#gtCanh-' + id);
+    CA[id].tao(v, cands);
+    batVongLap();
+  }
+  function canhXoa() {
+    ['gau', 'long', 'ca'].forEach(function (id) { var e = $('#gtCanh-' + id); if (e) e.innerHTML = ''; if (CA[id]) CA[id].sp = null; });
+  }
+  function sndBao() { tone(900, 0.05, 'triangle', 0.04, 0, 1500); }
+  function sndBuoc() { tone(150, 0.06, 'sine', 0.09, 0, 90); }
+  function sndVut() { tone(380, 0.35, 'sine', 0.035, 0, 980); }
+  function sndToe() { tone(260, 0.18, 'sine', 0.06, 0, 520); tone(1200, 0.06, 'triangle', 0.03, 0.05, 1800); }
+
+  /* ---------- 6a. gau truc bit mat bat banh bao ---------- */
+  CA.gau = {
+    sp: null,
+    tao: function (v, cands) {
+      var W = v.clientWidth, H = v.clientHeight, s = canhCo(cands.length, W, H, 0.4);
+      this.W = W; this.H = H; this.s = s; this.v = v;
+      v.style.setProperty('--s', Math.round(s) + 'px');
+      v.style.setProperty('--sf', Math.round(kep(s * 0.21, 12, 24)) + 'px');
+      v.innerHTML =
+        '<svg class="gt-trang" style="left:-10px;top:4%;height:46%" aria-hidden="true"><use href="#gtH-tre"/></svg>' +
+        '<svg class="gt-trang" style="right:-14px;top:30%;height:52%" aria-hidden="true"><use href="#gtH-tre"/></svg>' +
+        '<svg class="gt-trang" style="left:38%;top:-6%;height:24%;opacity:.8" aria-hidden="true"><use href="#gtH-tre"/></svg>' +
+        cands.map(function (k) { return spHtml(k, 'bao', 'gt-bao'); }).join('') +
+        '<div class="gt-sp gt-gau"><svg class="gt-sp-h" aria-hidden="true"><use href="#gtH-gau"/></svg></div>';
+      var m = s * 0.7, self = this;
+      this.sp = $all('#gtCanh-gau .gt-bao').map(function (el, i) {
+        var k = cands[i];
+        return { k: k, el: el, h: el.querySelector('.gt-sp-h'), x: rnd(m, W - m), y: rnd(m + s * 0.3, H - m - s * 0.3), vx: rnd(-20, 20), vy: rnd(-20, 20), dung: false, chon: false, so: false };
+      });
+      // gau dung giua, cac banh bao khong dung sat gau luc dau
+      var g = { el: $('#gtCanh-gau .gt-gau'), x: W / 2, y: H / 2, vx: 0, vy: 0, dich: null, toc: 0, t: 0, huong: 1, sc: 1 };
+      g.h = g.el.querySelector('.gt-sp-h');
+      this.g = g;
+      this.sp.forEach(function (o) {
+        var dx = o.x - g.x, dy = o.y - g.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
+        if (d < s * 2) { o.x = kep(g.x + dx / d * s * 2.2, m, W - m); o.y = kep(g.y + dy / d * s * 2.2, m, H - m); }
+        datSp(o);
+      });
+      datSp(g);
+      self.buocNghe = 0;
+    },
+    buoc: function (dt) {
+      var W = this.v.clientWidth, H = this.v.clientHeight, s = this.s, g = this.g, m = s * 0.6;
+      this.W = W; this.H = H;
+      g.t += dt;
+      // gau di toi dich (neu co), mo mam lac lu
+      if (g.dich) {
+        var dx = g.dich.x - g.x, dy = g.dich.y - g.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
+        var v = Math.min(g.toc, d / Math.max(dt, 0.001));
+        g.vx += (dx / d * v - g.vx) * Math.min(1, dt * 5);
+        g.vy += (dy / d * v - g.vy) * Math.min(1, dt * 5);
+      } else { g.vx *= 0.9; g.vy *= 0.9; }
+      g.x = kep(g.x + g.vx * dt, s * 0.7, W - s * 0.7);
+      g.y = kep(g.y + g.vy * dt, s * 0.8, H - s * 0.7);
+      var dang = Math.abs(g.vx) + Math.abs(g.vy) > 10;
+      if (Math.abs(g.vx) > 8) g.huong = g.vx > 0 ? 1 : -1;
+      var lac = dang ? Math.sin(g.t * 11) * 9 : Math.sin(g.t * 2) * 3;
+      if (dang) { this.buocNghe += dt; if (this.buocNghe > 0.32) { this.buocNghe = 0; sndBuoc(); } }
+      datSp(g, 'scaleX(' + (-g.huong) + ') rotate(' + lac.toFixed(1) + 'deg)');
+      var R = s * 2.1;
+      this.sp.forEach(function (o) {
+        if (o.chon) { datSp(o); return; }
+        var dx = o.x - g.x, dy = o.y - g.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
+        var so = !o.dung && d < R && dang;
+        if (o.dung) { o.vx *= 0.8; o.vy *= 0.8; }
+        else if (so) {
+          var luc = (1 - d / R) * s * 26;
+          o.vx += dx / d * luc * dt; o.vy += dy / d * luc * dt;
+        } else {
+          o.vx += rnd(-1, 1) * s * 2.2 * dt; o.vy += rnd(-1, 1) * s * 2.2 * dt;
+        }
+        var vmax = so ? s * 4.4 : s * 0.55, sp = Math.sqrt(o.vx * o.vx + o.vy * o.vy);
+        if (sp > vmax) { o.vx *= vmax / sp; o.vy *= vmax / sp; }
+        if (!so && !o.dung) { o.vx *= 0.985; o.vy *= 0.985; }
+        o.x += o.vx * dt; o.y += o.vy * dt;
+        if (o.x < m) { o.x = m; o.vx = Math.abs(o.vx); } else if (o.x > W - m) { o.x = W - m; o.vx = -Math.abs(o.vx); }
+        if (o.y < m + s * 0.2) { o.y = m + s * 0.2; o.vy = Math.abs(o.vy); } else if (o.y > H - m - s * 0.4) { o.y = H - m - s * 0.4; o.vy = -Math.abs(o.vy); }
+        if (so !== o.so) { o.so = so; o.el.classList.toggle('is-so', so); if (so && Math.random() < 0.5) sndBao(); }
+        o.el.classList.toggle('is-chay', sp > s * 0.9);
+        datSp(o, o.vx < -5 ? 'scaleX(-1)' : o.vx > 5 ? 'scaleX(1)' : null);
+      });
+    },
+    chay: function (token, cands, need) {
+      var self = this, chon = tron(cands).slice(0, need), da = [];
+      var p = Promise.resolve();
+      chon.forEach(function (k, i) {
+        p = p.then(function () {
+          if (token !== S.lan) return null;
+          var g = self.g, dich = null;
+          self.sp.forEach(function (o) { if (o.k === k) dich = o; });
+          var tim = (i === 0 ? rnd(4.2, 5.4) : rnd(2.2, 2.8)) * tocK(), t0 = now(), doi = 0;
+          g.toc = Math.max(self.W, self.H) / 5.5;
+          // tim: mo mam — lao toi cho banh bao khac (ho chay kip), doi huong lien tuc
+          return cho(token, function () {
+            var t = (now() - t0) / 1000;
+            if (t > doi) {
+              doi = t + rnd(0.7, 1.3);
+              var khac = self.sp.filter(function (o) { return !o.chon && o !== dich; });
+              if (khac.length && Math.random() < 0.65) { var o = khac[Math.floor(Math.random() * khac.length)]; g.dich = { x: o.x, y: o.y }; }
+              else g.dich = { x: rnd(self.s, self.W - self.s), y: rnd(self.s, self.H - self.s) };
+            }
+            return t >= tim;
+          }).then(function (ok) {
+            if (!ok) return null;
+            // duoi: banh bao duoc boc "dung hinh", gau toi chup
+            dich.dung = true;
+            dich.el.classList.add('is-dung');
+            sndBao();
+            g.toc = Math.max(self.W, self.H) / 3.2;
+            return cho(token, function () {
+              g.dich = { x: dich.x, y: dich.y - self.s * 0.2 };
+              var dx = dich.x - g.x, dy = dich.y - g.y;
+              return dx * dx + dy * dy < self.s * self.s * 0.5;
+            });
+          }).then(function (ok) {
+            if (!ok) return null;
+            g.dich = null;
+            dich.chon = true;
+            dich.el.classList.remove('is-dung', 'is-so', 'is-chay');
+            dich.el.classList.add('is-chon');
+            dich.sc = 1.35;
+            sndChon();
+            da.push(k);
+            veDaChon(da);
+            return wait(1000);
+          });
+        });
+      });
+      return p.then(function () { return token === S.lan ? chon : null; });
+    }
+  };
+
+  /* ---------- 6b. tha den troi ---------- */
+  CA.long = {
+    sp: null,
+    tao: function (v, cands) {
+      var W = v.clientWidth, H = v.clientHeight, n = cands.length;
+      // bo tri luoi o nua duoi bau troi
+      var vungH = H * 0.62, best = { s: 0, cols: 1 };
+      for (var cols = 1; cols <= n; cols++) {
+        var rows = Math.ceil(n / cols), cw = (W - 40) / cols, ch = vungH / rows;
+        var s = Math.min(cw * 0.86, ch / 1.3 * 0.86);
+        if (s > best.s) best = { s: s, cols: cols, cw: cw, ch: ch, rows: rows };
+      }
+      var s2 = kep(best.s, 40, 130);
+      this.s = s2; this.v = v; this.t = 0;
+      v.style.setProperty('--s', Math.round(s2) + 'px');
+      v.style.setProperty('--sf', Math.round(kep(s2 * 0.2, 11, 24)) + 'px');
+      var sao = '';
+      for (var i = 0; i < 46; i++) sao += '<i class="gt-sao" style="left:' + rnd(1, 99).toFixed(1) + '%;top:' + rnd(1, 55).toFixed(1) + '%;animation-delay:' + rnd(0, 3).toFixed(2) + 's"></i>';
+      v.innerHTML = '<div class="gt-dem" aria-hidden="true">' + sao + '<span class="gt-trang-ram"></span><span class="gt-nui"></span><span class="gt-song"></span></div>' +
+        cands.map(function (k) { return spHtml(k, 'long', 'gt-den'); }).join('');
+      var y0 = H - vungH - 10;
+      this.sp = $all('#gtCanh-long .gt-den').map(function (el, i) {
+        var r = Math.floor(i / best.cols), c = i % best.cols;
+        var hangN = Math.min(best.cols, n - r * best.cols);
+        var lech = (best.cols - hangN) * best.cw / 2;
+        var x = 20 + lech + best.cw * (c + 0.5) + rnd(-best.cw * 0.08, best.cw * 0.08);
+        var y = y0 + best.ch * (r + 0.55) + rnd(-best.ch * 0.06, best.ch * 0.06);
+        return { k: cands[i], el: el, h: el.querySelector('.gt-sp-h'), x: x, y: y, bx: x, by: y, pha: rnd(0, TAU), bay: false, vy: 0, len: 0, sc: 1, chon: false, a: 1 };
+      });
+      this.sp.forEach(function (o) { datSp(o); });
+    },
+    buoc: function (dt) {
+      var self = this;
+      this.t += dt;
+      var H = this.v.clientHeight;
+      this.sp.forEach(function (o) {
+        if (o.bay) {
+          o.vy -= H * 0.25 * dt;
+          o.y += o.vy * dt;
+          o.x += Math.sin(self.t * 2 + o.pha) * 30 * dt;
+          o.sc = Math.max(0.35, o.sc - dt * 0.28);
+          if (o.y < -self.s * 1.5 && !o.an) { o.an = true; o.el.style.visibility = 'hidden'; }
+        } else {
+          o.by -= o.len * dt;
+          o.x = o.bx + Math.sin(self.t * 1.3 + o.pha) * self.s * 0.06;
+          o.y = o.by + Math.sin(self.t * 1.7 + o.pha) * self.s * 0.05;
+        }
+        datSp(o, 'rotate(' + (Math.sin(self.t * 1.5 + o.pha) * 4).toFixed(1) + 'deg)');
+      });
+    },
+    chay: function (token, cands, need) {
+      var self = this, chon = tron(cands).slice(0, need);
+      var thang = {}; chon.forEach(function (k) { thang[k.id] = 1; });
+      var bo = tron(self.sp.filter(function (o) { return !thang[o.k.id]; }));
+      var M = bo.length;
+      self.sp.forEach(function (o) { o.len = self.s * 0.12; o.el.classList.add('is-sang'); });
+      sndVut();
+      var T = Math.min(13, 4.5 + M * 0.12) * tocK(), t0 = now(), i = 0;
+      return wait(900 * tocK()).then(function () {
+        t0 = now();
+        return cho(token, function () {
+          var t = (now() - t0) / 1000;
+          while (i < M && t >= T * Math.pow((i + 1) / M, 1.7)) {
+            var o = bo[i++];
+            o.bay = true; o.vy = -self.s * 0.6;
+            o.el.classList.add('is-bay');
+            if (M - i < 6 || i % 3 === 0) sndVut();
+          }
+          return i >= M;
+        });
+      }).then(function (ok) {
+        if (!ok) return null;
+        var con = self.sp.filter(function (o) { return !o.bay; });
+        var W = self.v.clientWidth, H = self.v.clientHeight;
+        con.forEach(function (o, j) {
+          o.len = 0;
+          o.chon = true;
+          o.el.classList.add('is-chon');
+          // bay ve giua bau troi, to hon
+          var x1 = W * (j + 1) / (con.length + 1), y1 = H * 0.42, x0 = o.bx, y0 = o.by, t1 = now();
+          (function f() {
+            if (token !== S.lan) return;
+            var p = Math.min(1, (now() - t1) / 900), e = 1 - Math.pow(1 - p, 3);
+            o.bx = x0 + (x1 - x0) * e; o.by = y0 + (y1 - y0) * e; o.sc = 1 + 0.5 * e;
+            if (p < 1) raf(f);
+          })();
+        });
+        sndChon();
+        veDaChon(chon);
+        return wait(1300).then(function () { return token === S.lan ? chon : null; });
+      });
+    }
+  };
+
+  /* ---------- 6c. cau ca chep ---------- */
+  CA.ca = {
+    sp: null,
+    tao: function (v, cands) {
+      var W = v.clientWidth, H = v.clientHeight, s = canhCo(cands.length, W, H, 0.42);
+      this.s = s; this.v = v; this.t = 0;
+      v.style.setProperty('--s', Math.round(s) + 'px');
+      v.style.setProperty('--sf', Math.round(kep(s * 0.2, 11, 24)) + 'px');
+      var trang = '';
+      [[6, 10, 0.13], [80, 6, 0.1], [88, 70, 0.14], [4, 74, 0.11], [44, 84, 0.09]].forEach(function (a) {
+        trang += '<svg class="gt-trang gt-la" style="left:' + a[0] + '%;top:' + a[1] + '%;width:' + (a[2] * 100) + 'vmin;height:' + (a[2] * 100) + 'vmin" aria-hidden="true"><use href="#gtH-sen"/></svg>';
+      });
+      trang += '<svg class="gt-trang" style="left:11%;top:12%;width:7vmin;height:6vmin" aria-hidden="true"><use href="#gtH-hoa"/></svg>';
+      trang += '<svg class="gt-trang" style="left:90%;top:73%;width:7vmin;height:6vmin" aria-hidden="true"><use href="#gtH-hoa"/></svg>';
+      v.innerHTML = '<div class="gt-ao" aria-hidden="true"></div>' + trang +
+        '<svg class="gt-day" aria-hidden="true"><line id="gtDayCau" x1="0" y1="0" x2="0" y2="0"/></svg>' +
+        '<div class="gt-phao" id="gtPhao" hidden><span></span></div>' +
+        cands.map(function (k) { return spHtml(k, 'ca', 'gt-ca'); }).join('');
+      var self = this;
+      this.sp = $all('#gtCanh-ca .gt-ca').map(function (el, i) {
+        var a = rnd(0, TAU), r = Math.sqrt(Math.random()) * 0.8;
+        return { k: cands[i], el: el, h: el.querySelector('.gt-sp-h'), x: W / 2 + Math.cos(a) * r * W * 0.42, y: H / 2 + Math.sin(a) * r * H * 0.38,
+          ang: rnd(0, TAU), v: rnd(0.5, 0.8), muc: null, tron: 0, chon: false, sc: 1, lac: rnd(0, TAU) };
+      });
+      this.phao = null;
+      this.sp.forEach(function (o) { datSp(o); });
+      self.veDay();
+    },
+    trong: function (x, y) { // 0 o tam ao, 1 o mep
+      var W = this.v.clientWidth, H = this.v.clientHeight;
+      var dx = (x - W / 2) / (W * 0.44), dy = (y - H / 2) / (H * 0.4);
+      return Math.sqrt(dx * dx + dy * dy);
+    },
+    veDay: function () {
+      var l = $('#gtDayCau'), ph = this.phao;
+      if (!l) return;
+      if (!ph) { l.setAttribute('x2', '0'); l.setAttribute('y2', '0'); l.setAttribute('x1', '0'); l.setAttribute('y1', '0'); return; }
+      var W = this.v.clientWidth;
+      l.setAttribute('x1', String(W + 20)); l.setAttribute('y1', '-20');
+      l.setAttribute('x2', ph.x.toFixed(1)); l.setAttribute('y2', (ph.y - 6).toFixed(1));
+    },
+    buoc: function (dt) {
+      var self = this, s = this.s, W = this.v.clientWidth, H = this.v.clientHeight;
+      this.t += dt;
+      this.sp.forEach(function (o) {
+        if (o.keo) { o.keo(dt); }
+        else {
+          var goc;
+          if (o.muc) {
+            goc = Math.atan2(o.muc.y - o.y, o.muc.x - o.x);
+          } else if (self.trong(o.x, o.y) > 0.85) {
+            goc = Math.atan2(H / 2 - o.y, W / 2 - o.x);
+          } else goc = o.ang + rnd(-1, 1) * 0.9;
+          var lech = Math.atan2(Math.sin(goc - o.ang), Math.cos(goc - o.ang));
+          o.ang += kep(lech, -3 * dt, 3 * dt) * (o.muc ? 2.2 : 1);
+          var v = s * (o.tron > 0 ? 3.2 : o.muc ? 1.7 : o.v);
+          if (o.tron > 0) o.tron -= dt;
+          if (o.muc) {
+            var dx = o.muc.x - o.x, dy = o.muc.y - o.y, d = Math.sqrt(dx * dx + dy * dy);
+            if (d < s * 0.45) v = 0;
+          }
+          o.x += Math.cos(o.ang) * v * dt; o.y += Math.sin(o.ang) * v * dt;
+        }
+        o.lac += dt * (o.tron > 0 ? 18 : 7);
+        var deg = o.ang * 180 / Math.PI + Math.sin(o.lac) * 6;
+        datSp(o, 'rotate(' + deg.toFixed(1) + 'deg)');
+      });
+      if (this.phao) {
+        var ph = this.phao, e = $('#gtPhao');
+        ph.t += dt;
+        var nhun = ph.chim > 0 ? Math.sin(ph.t * 26) * s * 0.07 + s * 0.05 : Math.sin(ph.t * 3) * 2;
+        if (ph.chim > 0) ph.chim -= dt;
+        if (e) e.style.transform = 'translate(' + ph.x.toFixed(1) + 'px,' + (ph.y + nhun).toFixed(1) + 'px)';
+        this.veDay();
+      }
+    },
+    chay: function (token, cands, need) {
+      var self = this, chon = tron(cands).slice(0, need), da = [];
+      var p = Promise.resolve();
+      chon.forEach(function (k, i) {
+        p = p.then(function () {
+          if (token !== S.lan) return null;
+          var W = self.v.clientWidth, H = self.v.clientHeight, s = self.s;
+          var a = rnd(0, TAU), r = rnd(0.15, 0.55);
+          var ph = { x: W / 2 + Math.cos(a) * r * W * 0.44, y: H / 2 + Math.sin(a) * r * H * 0.4, t: 0, chim: 0 };
+          self.phao = ph;
+          var e = $('#gtPhao'); e.hidden = false; e.classList.remove('is-tha'); void e.offsetWidth; e.classList.add('is-tha');
+          sndToe();
+          var dich = null;
+          self.sp.forEach(function (o) { if (o.k === k) dich = o; });
+          var khac = self.sp.filter(function (o) { return !o.chon && o !== dich; })
+            .sort(function (x, y) { return (Math.hypot(x.x - ph.x, x.y - ph.y)) - (Math.hypot(y.x - ph.x, y.y - ph.y)); }).slice(0, 4);
+          var soGia = khac.length ? (i === 0 ? 2 + (Math.random() < 0.5 ? 1 : 0) : 1) : 0;
+          var q = wait(700 * tocK());
+          for (var j = 0; j < soGia; j++) {
+            (function (o, j) {
+              q = q.then(function () {
+                if (token !== S.lan) return false;
+                o.muc = ph;
+                var t0 = now();
+                return cho(token, function () { return Math.hypot(o.x - ph.x, o.y - ph.y) < s * 0.55 || now() - t0 > 4000; }).then(function (ok) {
+                  if (!ok) return false;
+                  ph.chim = 0.45; sndTick(); sndSoi(j);
+                  return wait(rnd(500, 900) * tocK());
+                }).then(function () {
+                  o.muc = null; o.tron = 0.9; o.ang += Math.PI + rnd(-0.6, 0.6);
+                  return wait(rnd(350, 650) * tocK());
+                });
+              });
+            })(khac[j % khac.length], j);
+          }
+          return q.then(function () {
+            if (token !== S.lan) return null;
+            dich.muc = ph;
+            var t0 = now();
+            return cho(token, function () { return Math.hypot(dich.x - ph.x, dich.y - ph.y) < s * 0.55 || now() - t0 > 6000; });
+          }).then(function (ok) {
+            if (!ok) return null;
+            ph.chim = 1.2; sndTick();
+            return wait(700 * tocK());
+          }).then(function () {
+            if (token !== S.lan) return null;
+            // giat can: ca bay len giua man, to ra, phao bien mat
+            dich.muc = null; dich.chon = true;
+            dich.el.classList.add('is-chon');
+            var x0 = dich.x, y0 = dich.y, W2 = self.v.clientWidth, H2 = self.v.clientHeight;
+            var x1 = W2 * (i + 1) / (need + 1), y1 = H2 * 0.32, t1 = now();
+            dich.keo = function () {
+              var p2 = Math.min(1, (now() - t1) / 800), e2 = 1 - Math.pow(1 - p2, 3);
+              dich.x = x0 + (x1 - x0) * e2; dich.y = y0 + (y1 - y0) * e2 - Math.sin(p2 * Math.PI) * s * 0.8;
+              dich.sc = 1 + 0.45 * e2; dich.ang = -Math.PI / 2 * (1 - e2);
+              ph.x = dich.x; ph.y = dich.y;
+            };
+            sndToe(); sndChon();
+            da.push(k); veDaChon(da);
+            return wait(950).then(function () { self.phao = null; $('#gtPhao').hidden = true; self.veDay(); });
+          });
+        });
+      });
+      return p.then(function () { return token === S.lan ? chon : null; });
+    }
+  };
+
   /* ================= 5. CHIA CAP / NHOM ================= */
   function nhomSoNhom(m) {
     if (S.nhomKieu === 'cap') return Math.max(1, Math.floor(m / 2));
@@ -1606,6 +2095,7 @@
     else if (S.kieu === 'vit') vitTao(c);
     else if (S.kieu === 'bi') biTao(c);
     else if (S.kieu === 'kinh') kinhVe();
+    else if (laCanh(S.kieu)) canhTao(S.kieu, c);
     veDaChon([]);
     trangThai();
     var p;
@@ -1613,6 +2103,7 @@
     else if (S.kieu === 'quay') p = quayChay(token, c, need);
     else if (S.kieu === 'vit') p = vitChay(token, c, need);
     else if (S.kieu === 'bi') p = biChay(token, c, need);
+    else if (laCanh(S.kieu)) p = CA[S.kieu].chay(token, c, need);
     else p = kinhChay(token, c, need);
     p.then(function (thu) {
       if (token !== S.lan || !thu) return;
@@ -1924,6 +2415,8 @@
     if (!S.built) dung();
     napPref();
     var coKieu = !!timKieu(opt.kieu);
+    // mo tu Kiem tra bai cu: dung luon lop dang chon ben do
+    if (typeof opt.src === 'string' && /^(sv|ls):/.test(opt.src)) S.src = opt.src;
     if (coKieu) S.kieu = opt.kieu;
     root.hidden = false;
     document.documentElement.classList.add('gt-open');

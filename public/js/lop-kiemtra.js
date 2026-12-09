@@ -769,6 +769,7 @@
         '<select class="kt-src" id="ktSrc" aria-label="Chọn lớp"></select>' +
         '<button type="button" class="kt-btn" id="ktEdit" data-k="suaDs" hidden>✏️ Sửa danh sách</button>' +
         '<span class="kt-bar-gap"></span>' +
+        '<button type="button" class="kt-btn" data-k="goiTen" title="Mở Gọi tên vui (vòng quay, đua vịt, gấu trúc, đèn trời, câu cá…) ngay trên màn này — đóng lại là quay về đây">🎲 Gọi tên vui</button>' +
         '<button type="button" class="kt-btn kt-ic" id="ktSound" data-k="am"></button>' +
         '<button type="button" class="kt-btn kt-ic" data-k="full" title="Toàn màn hình (F)">⛶</button>' +
         '<button type="button" class="kt-btn" data-k="dong">✕ Đóng</button>' +
@@ -2472,6 +2473,8 @@
   var HANH = {
     am: function () { S.sound = !S.sound; luuPref(); veNut(); if (S.sound) sndChon(); else imLang(); },
     full: toanManHinh,
+    // 2026-12-09 co giao: mo Goi ten vui ngay trong Kiem tra bai cu (khong phai thoat ra); dung chung lop dang chon
+    goiTen: function () { if (window.LopGoiTen) window.LopGoiTen.mo({ src: S.src }); },
     dong: function () { dong(); },
     suaDs: function () { var l = timDs(S.src.slice(3)); if (l) moSua(l); },
     khoa: function () { moKhoa(); },
@@ -2621,6 +2624,7 @@
 
   function phim(e) {
     if (!root || root.hidden) return;
+    if (document.documentElement.classList.contains('gt-open')) return; // Goi ten vui dang mo de len tren
     var trongO = e.target && /input|select|textarea/i.test(e.target.tagName);
     if (e.key === 'Escape') {
       e.stopImmediatePropagation();

@@ -13,7 +13,7 @@ html.gt-open, html.gt-open body { overflow: hidden; }
   --gt-panel: #fffaf2;
   --gt-panel-ink: #2e2440;
   position: fixed; inset: 0;
-  z-index: 80;
+  z-index: 82; /* tren "Kiem tra bai cu" (80) khi mo tu trong do */
   overflow: hidden;
   display: flex; flex-direction: column;
   background:
@@ -431,3 +431,97 @@ html.gt-open, html.gt-open body { overflow: hidden; }
 }
 
 @media print { .gt { display: none !important; } }
+
+/* ---------- canh ve tay: gau truc bit mat · tha den troi · cau ca chep (2026-12-09) ---------- */
+.gt-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.gt-canh {
+  --s: 80px; --sf: 16px;
+  inset: 10px 12px; overflow: hidden;
+  border-radius: 22px; border: 4px solid var(--gt-vien);
+  box-shadow: 0 7px 0 var(--gt-vien);
+}
+.gt-trang { position: absolute; pointer-events: none; }
+.gt-sp {
+  position: absolute; left: 0; top: 0; z-index: 2;
+  width: var(--s); height: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  will-change: transform; pointer-events: none;
+}
+.gt-sp-h { display: block; width: 100%; height: 100%; overflow: visible; transition: filter .3s ease; }
+.gt-sp-ten {
+  position: absolute; left: 50%; top: 92%; transform: translateX(-50%);
+  max-width: calc(var(--s) * 2.2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  padding: 1px 8px; border-radius: 999px;
+  background: var(--c); color: #fff; border: 2.5px solid var(--gt-vien);
+  font-size: var(--sf); font-weight: 800; line-height: 1.3;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .25);
+}
+.gt-sp.is-chon { z-index: 6; }
+.gt-sp.is-chon .gt-sp-h { filter: drop-shadow(0 0 12px #ffd166) drop-shadow(0 0 22px rgba(255, 209, 102, .9)); }
+.gt-sp.is-chon .gt-sp-ten { background: #ffd166; color: var(--gt-ink); text-shadow: none; animation: gt-pop2 .4s cubic-bezier(.2, 1.4, .4, 1); }
+
+/* san tre: gau truc bit mat bat banh bao */
+.gt-v-gau {
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, .35) 2px, transparent 2.5px) 0 0 / 34px 34px,
+    radial-gradient(ellipse 70% 55% at 50% 55%, #b9e08a, #8fcb6a 70%, #7bbd5c);
+}
+.gt-v-gau .gt-gau { z-index: 5; width: calc(var(--s) * 1.5); height: calc(var(--s) * 1.7); margin: calc(var(--s) * -.85) 0 0 calc(var(--s) * -.75); }
+/* mat banh bao nam trong <symbol> (CSS thuong khong cham toi) -> doi bang bien CSS --mt / --ms */
+.gt-bao.is-so, .gt-bao.is-dung { --mt: none; --ms: inline; }
+.gt-bao.is-chay .gt-sp-h { animation: gt-nhay .22s ease-in-out infinite alternate; }
+.gt-bao.is-dung::before {
+  content: '!'; position: absolute; left: 50%; top: -38%; transform: translateX(-50%);
+  font-size: calc(var(--s) * .42); font-weight: 900; color: #e63946; -webkit-text-stroke: 2px var(--gt-vien);
+  animation: gt-pop2 .3s cubic-bezier(.2, 1.4, .4, 1);
+}
+.gt-bao.is-dung .gt-sp-h { animation: gt-run .09s linear infinite alternate; }
+@keyframes gt-nhay { from { translate: 0 0; } to { translate: 0 calc(var(--s) * -.12); } }
+@keyframes gt-run { from { translate: -2px 0; } to { translate: 2px 0; } }
+
+/* dem trang: tha den troi */
+.gt-v-long { background: linear-gradient(180deg, #141b3f 0%, #27306a 48%, #5b4a86 74%, #c98466 100%); }
+.gt-dem { position: absolute; inset: 0; pointer-events: none; }
+.gt-sao { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff7d6; animation: gt-lap 2.6s ease-in-out infinite alternate; }
+@keyframes gt-lap { from { opacity: .25; } to { opacity: 1; } }
+.gt-trang-ram { position: absolute; right: 8%; top: 8%; width: 9vmin; height: 9vmin; border-radius: 50%; background: #fff3c4; box-shadow: 0 0 40px 12px rgba(255, 236, 170, .45); border: 3px solid var(--gt-vien); }
+.gt-nui { position: absolute; left: -5%; right: -5%; bottom: 12%; height: 22%;
+  background: #2a2350; clip-path: polygon(0 100%, 0 55%, 10% 30%, 20% 50%, 32% 10%, 44% 45%, 56% 22%, 68% 52%, 80% 18%, 92% 44%, 100% 30%, 100% 100%); }
+.gt-song { position: absolute; left: 0; right: 0; bottom: 0; height: 13%; background: linear-gradient(180deg, #3a4a8a, #24305f); border-top: 3px solid var(--gt-vien); }
+.gt-den .gt-sp-h { height: 130%; margin-top: -15%; }
+.gt-den .gt-sp-ten { top: 30%; background: rgba(43, 29, 58, .55); border-color: transparent; max-width: calc(var(--s) * 1.6); }
+.gt-den.is-sang { --lua: 1; }
+.gt-den.is-sang .gt-sp-h { filter: drop-shadow(0 0 10px rgba(255, 196, 92, .75)); }
+.gt-den.is-bay { opacity: .85; }
+.gt-den.is-chon .gt-sp-h { filter: drop-shadow(0 0 14px #ffd166) drop-shadow(0 0 30px rgba(255, 190, 80, .95)); }
+.gt-den.is-chon .gt-sp-ten { background: #ffd166; }
+
+/* ao ca chep: cau ca */
+.gt-v-ca { background: #8fcb6a; }
+.gt-ao {
+  position: absolute; left: 4%; right: 4%; top: 6%; bottom: 6%;
+  border-radius: 48% / 46%; border: 5px solid var(--gt-vien);
+  background:
+    radial-gradient(ellipse 30% 18% at 30% 30%, rgba(255, 255, 255, .28), transparent 70%),
+    radial-gradient(ellipse at 50% 50%, #7fd6e0, #3fa9c0 75%, #2f8fa8);
+  box-shadow: inset 0 0 0 10px rgba(255, 255, 255, .18), 0 0 0 10px #c9b98f;
+}
+.gt-la { opacity: .95; }
+.gt-ca .gt-sp-h { width: 150%; margin-left: -25%; }
+.gt-ca .gt-sp-ten { top: 78%; }
+.gt-day { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; overflow: visible; }
+.gt-day line { stroke: rgba(43, 29, 58, .75); stroke-width: 2; }
+.gt-phao {
+  position: absolute; left: 0; top: 0; z-index: 5; width: 0; height: 0; pointer-events: none;
+}
+.gt-phao span {
+  position: absolute; left: -11px; top: -11px; width: 22px; height: 22px; border-radius: 50%;
+  border: 3px solid var(--gt-vien); background: linear-gradient(180deg, #e63946 0 50%, #fff 50%);
+}
+.gt-phao span::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 70px; height: 70px; margin: -35px 0 0 -35px;
+  border-radius: 50%; border: 3px solid rgba(255, 255, 255, .7); opacity: 0;
+}
+.gt-phao.is-tha span::after { animation: gt-gon 1s ease-out; }
+@keyframes gt-gon { from { transform: scale(.2); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+@keyframes gt-pop2 { from { scale: .6; opacity: 0; } to { scale: 1; opacity: 1; } }

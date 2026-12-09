@@ -2859,3 +2859,8 @@ body.nt-an-tt .nt-vat.nt-trangtri { opacity: 0.14; filter: grayscale(1); pointer
 .nt-gon-nut { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .nt-gon-nut .nt-nut { min-height: 44px; }
 .nt-gon-hoi { margin: 0 0 4px; font-size: 0.92rem; line-height: 1.5; }
+.nt-zoom { align-items: flex-end; }
+.nt-zoom .nt-gon-lui { width: auto; height: 44px; padding: 0 14px; border-radius: 999px; background: var(--vang); font-size: 0.92rem; font-weight: 800; white-space: nowrap; }
+.nt-zoom .nt-gon-lui[hidden], body.dang-tham .nt-zoom .nt-gon-lui { display: none; }
+.nt-zoom .nt-gon-lui:disabled { opacity: 0.6; }
+@media (max-width: 640px) { .nt-zoom { align-items: flex-start; } }

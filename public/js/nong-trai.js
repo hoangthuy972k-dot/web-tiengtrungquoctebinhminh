@@ -825,6 +825,8 @@
     S.lech = st.now - Date.now();
     var nvCu = S.st && S.st.nv ? S.st.nv.xong : null;
     S.st = st;
+    var gonLui = $('#ntGonLui');
+    if (gonLui) gonLui.hidden = !(st.gonCu && !S.tham);
     if (FX && nvCu != null && st.nv && st.nv.xong > nvCu && !S.tham) {
       setTimeout(function () { FX.dongDau($('#ntMuc') || null, '✔ Xong 1 nhiệm vụ'); tieng('dau'); }, 350);
     }
@@ -5813,16 +5815,17 @@
       // buoc xac nhan ngay trong bang
       $('.nt-gon-nut', than).innerHTML = '<p class="nt-gon-hoi">Máy sẽ xếp lại: <b>ô ruộng</b> gom thành khối, <b>con vật</b> đứng cùng nhau, <b>đồ trang trí giống nhau</b> xếp thành hàng quanh viền và các hàng phía trên, chừa <b>lối đi</b>. ' +
         'Nhà, nhà kho, nhà máy, đồ to và đường lát đá giữ nguyên chỗ. Nếu đồ quá nhiều, máy cất bớt đồ trùng vào túi (vẫn tính điểm đẹp). Không mất gì, có thể <b>Hoàn tác</b> trong 24 giờ.</p>' +
-        '<button type="button" class="nt-nut nt-nut-vang" data-gon="lam">Xếp ngay</button><button type="button" class="nt-nut" data-gon="thoi">Thôi</button>';
-      $('[data-gon="thoi"]', than).addEventListener('click', dongBang);
+        '<button type="button" class="nt-nut nt-nut-vang" data-gon="lam">Xếp ngay</button><button type="button" class="nt-nut" data-gon="thoi">← Quay lại</button>';
+      $('[data-gon="thoi"]', than).addEventListener('click', moGonDep);
       $('[data-gon="lam"]', than).addEventListener('click', function (e) {
-        e.currentTarget.disabled = true;
+        var nut = e.currentTarget;
+        nut.disabled = true;
         lam({ a: 'dongon' }).then(function (r) {
           var g2 = r.them && r.them.gon;
           tieng('dung');
-          moGonDep();
-          bao('✨ Đã dọn gọn: xếp lại ' + (g2 ? g2.doi : 0) + ' món' + (g2 && g2.cat ? ', cất ' + g2.cat + ' món trùng vào túi' : '') + '. Không ưng thì bấm Hoàn tác.');
-        }, function () { e.currentTarget.disabled = false; });
+          dongBang(); // dong bang de em nhin thay ngay nong trai moi; nut "Quay lai nhu cu" hien tren man hinh
+          bao('✨ Đã dọn gọn: xếp lại ' + (g2 ? g2.doi : 0) + ' món' + (g2 && g2.cat ? ', cất ' + g2.cat + ' món trùng vào túi' : '') + '. Không ưng thì bấm “↩ Quay lại như cũ”.');
+        }, function () { nut.disabled = false; });
       });
     });
     if (nh) nh.addEventListener('click', function () {
@@ -5851,6 +5854,11 @@
       bao(bat ? '👁 Đã ẩn đồ trang trí cho dễ làm ruộng — bấm lại để hiện. Bạn sang thăm vẫn thấy đầy đủ.' : '✨ Đã hiện lại đồ trang trí.');
     });
     $('#ntGonNut').addEventListener('click', moGonDep);
+    $('#ntGonLui').addEventListener('click', function () {
+      var nut = $('#ntGonLui');
+      nut.disabled = true;
+      lam({ a: 'hoantac' }).then(function () { nut.disabled = false; tieng('dung'); bao('↩ Đã đưa nông trại về như trước khi dọn.'); }, function () { nut.disabled = false; });
+    });
     $('#ntZoomTru').addEventListener('click', function () { zoom(-8); });
     $('#ntDatXong').addEventListener('click', thoatDat);
     var moTuNut = function (b) {

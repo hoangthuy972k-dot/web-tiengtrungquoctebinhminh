@@ -587,7 +587,7 @@
   var MODE = {
     hop: { ic: '🎁', sp: 'm-hop', ten: 'Hộp quà bí mật', mo: '12 hộp quà — mở 10 hộp, mỗi hộp một câu; có hộp ⭐ nhân đôi điểm.' },
     thang: { ic: '🏆', sp: 'm-thang', ten: 'Leo thang triệu phú', mo: '10 bậc khó dần, 10 câu, 2 quyền trợ giúp: đúng leo 1 bậc, sai đứng yên.' },
-    ghe: { ic: '🔥', sp: 'm-ghe', ten: 'Ghế nóng', mo: '10 thẻ từ vựng dồn dập — làm hết 10 thẻ trước khi hết giờ!' },
+    ghe: { ic: '🔥', sp: 'm-ghe', ten: 'Ghế nóng', mo: '90 giây, thẻ từ vựng dồn dập — trả lời đúng ít nhất 15 từ là đạt điểm 10!' },
     boc: { ic: '🎴', sp: 'm-boc', ten: 'Bốc thăm nhiệm vụ', mo: 'Bốc 10 lá thăm từ 4 chồng nhiệm vụ, mỗi lá chấm 0–3 điểm.' },
     dang: { ic: '📋', sp: 'm-dang', ten: 'Kiểm tra theo dạng', mo: 'Cô chọn dạng bài (xếp câu, dịch câu, điền từ…) — hỏi lần lượt 10 câu.' },
     quay: { ic: '🎡', sp: 'm-quay', ten: 'Vòng quay dạng câu', mo: '10 lượt quay bánh xe: dừng ở dạng nào làm dạng đó, có ô ⭐ nhân đôi.' },
@@ -1446,9 +1446,11 @@
   /* =================== TRO 3: GHE NONG =================== */
   var GHE_LOAI = ['doc', 'nghia', 'viet'];
   var GHE_LENH = { doc: 'Đọc to', nghia: 'Nghĩa là gì?', viet: 'Nói chữ Hán' };
+  var GHE_GIAY = 90, GHE_MUC = 15;
   var GHE = {
     bat: function () {
-      S.cur.g = { giay: S.gheGiay, muc: SO_CAU, du: false, chay: false, xong: false, conMs: S.gheGiay * 1000, tLast: 0,
+      // Ghe nong giu luat rieng: 90 giay, the ra lien tuc den het gio, dung 15 tu = 10 diem
+      S.cur.g = { giay: GHE_GIAY, muc: GHE_MUC, dat: false, du: false, chay: false, xong: false, conMs: GHE_GIAY * 1000, tLast: 0,
         dung: 0, sai: 0, bo: 0, sot: [], the: null, i: 0, xem: false, truoc: null, nhay: '' };
       GHE.moi();
       GHE.ve();
@@ -1483,9 +1485,9 @@
       if (!el) return;
       var q = g.the, h;
       if (!q) h = '<p class="kt-ghe-lenh">Không có từ vựng.</p>';
-      else if (g.xong) h = '<p class="kt-ghe-het">' + (g.du ? '🎉 Xong 10 thẻ!' : '⏰ Hết giờ!') + '</p>';
+      else if (g.xong) h = '<p class="kt-ghe-het">' + '⏰ Hết giờ!' + '</p>';
       else if (!g.chay && g.conMs === g.giay * 1000) {
-        h = '<p class="kt-ghe-lenh">' + g.giay + ' giây · ' + g.muc + ' thẻ</p>' +
+        h = '<p class="kt-ghe-lenh">' + g.giay + ' giây · đúng ít nhất ' + g.muc + ' từ</p>' +
           '<button type="button" class="kt-go" data-k="gheBat">🔥 Bắt đầu <kbd>Space</kbd></button>' +
           '<p class="kt-ghe-meo">Thầy/cô bấm → đúng · ← sai · ↓ bỏ qua — thẻ qua ngay lập tức.</p>';
       } else {
@@ -1505,7 +1507,7 @@
       $('#ktTruoc').innerHTML = t ? 'Vừa rồi: <b class="zh">' + esc(t.tu.zh) + '</b> ' + esc(t.tu.py) + ' · ' + esc(t.tu.vn) : '&nbsp;';
       $('#ktGheDem').innerHTML =
         '<span class="is-dung">✓ <b>' + g.dung + '</b></span><span class="is-sai">✗ <b>' + g.sai + '</b></span><span class="is-bo">⤼ <b>' + g.bo + '</b></span>' +
-        '<span class="kt-ghe-muc">Thẻ <b>' + Math.min(g.muc, g.dung + g.sai + g.bo + (g.xong ? 0 : 1)) + '</b>/' + g.muc + '<br>Đúng 1 thẻ = 1 điểm</span>';
+        '<span class="kt-ghe-muc' + (g.dung >= g.muc ? ' is-dat' : '') + '">Đúng <b>' + g.dung + '</b>/' + g.muc + ' từ<br>' + (g.dung >= g.muc ? '🎉 Đạt rồi — làm tiếp đến hết giờ!' : 'Đúng ' + g.muc + ' từ = 10 điểm') + '</span>';
     },
     veGio: function () {
       var g = S.cur.g, v = $('#ktVong'), s = $('#ktGiay');
@@ -1553,23 +1555,16 @@
       if (kieu === 'dung') sndDung(); else if (kieu === 'sai') sndSai(); else sndBo();
       g.truoc = g.the;
       g.nhay = kieu;
-      if (g.dung + g.sai + g.bo >= g.muc) {
-        g.chay = false; g.xong = true; g.du = true;
-        S.dk.forEach(clearInterval); S.dk = [];
-        sndKen();
-        GHE.veThe();
-        sau(1200, ketThuc);
-        return;
-      }
+      if (kieu === 'dung' && g.dung === g.muc && !g.dat) { g.dat = true; sndKen(); }
       GHE.moi();
       GHE.veThe();
     },
     ket: function () {
       var g = S.cur.g;
-      var d = Math.min(10, Math.round(10 * g.dung / g.muc)), conLai = g.muc - g.dung - g.sai - g.bo;
+      var d = Math.min(10, Math.round(10 * g.dung / g.muc)), tong = g.dung + g.sai + g.bo;
       var sot = {}, ds = [];
       g.sot.forEach(function (x) { if (!sot[x.zh]) { sot[x.zh] = 1; ds.push(x); } });
-      var ct = '<p class="kt-kq-cong">✓ Đúng <b>' + g.dung + '</b> · ✗ Sai <b>' + g.sai + '</b> · ⤼ Bỏ qua <b>' + g.bo + '</b>' + (conLai > 0 ? ' · ⏰ hết giờ, còn ' + conLai + ' thẻ chưa làm' : '') + '</p>' +
+      var ct = '<p class="kt-kq-cong">✓ Đúng <b>' + g.dung + '</b> · ✗ Sai <b>' + g.sai + '</b> · ⤼ Bỏ qua <b>' + g.bo + '</b> — ' + tong + ' thẻ trong ' + g.giay + ' giây · ' + (g.dung >= g.muc ? '🎉 đạt mục tiêu ' + g.muc + ' từ' : 'mục tiêu ' + g.muc + ' từ đúng') + '</p>' +
         (ds.length ? '<p class="kt-kq-sot-nhan">Từ cần ôn lại:</p><div class="kt-kq-sot">' + ds.map(function (x) {
           return '<span class="kt-sot is-' + x.kieu + '"><b class="zh">' + esc(x.zh) + '</b> ' + esc(x.py) + ' · ' + esc(x.vn) + '</span>';
         }).join('') + '</div>' : '<p class="kt-kq-cong">Không sót từ nào! 🎉</p>');
@@ -2571,8 +2566,7 @@
     var m = S.mode, moi = '<b>Mỗi lượt 10 câu.</b> ';
     if (m === 'hop') return '<p class="kt-cai-mo">' + moi + '12 hộp: 4 🍬 dễ (1 điểm) · 4 🍀 vừa (2 điểm) · 3 🌶️ khó (3 điểm) · 1 ⭐ ngôi sao may mắn (câu bất kỳ, điểm ×2) — em mở 10 hộp. Mỗi bạn được đổi câu 1 lần.</p>';
     if (m === 'thang') return '<p class="kt-cai-mo">' + moi + '10 bậc khó dần (đọc/nghe từ → nghĩa, chữ Hán → ngữ pháp, điền từ → dịch, xếp câu, sửa câu → đặt câu, hỏi – đáp). Đúng leo 1 bậc, sai đứng yên và hỏi câu khác cùng độ khó. Điểm = số bậc leo được. Trợ giúp 50:50 và Hỏi bạn cùng bàn (15 giây), mỗi loại 1 lần.</p>';
-    if (m === 'ghe') return nhomNut('Thời gian', 'gheGiay', [30, 60, 90], S.gheGiay, ' giây') +
-      '<p class="kt-cai-mo">' + moi + '10 thẻ xen kẽ: đọc to chữ Hán → nói nghĩa → nói chữ Hán từ nghĩa tiếng Việt. Mỗi thẻ đúng 1 điểm; hết giờ thì các thẻ chưa làm tính 0.</p>';
+    if (m === 'ghe') return '<p class="kt-cai-mo"><b>90 giây, đúng ít nhất 15 từ.</b> Thẻ ra liên tục đến hết giờ, xen kẽ: đọc to chữ Hán → nói nghĩa → nói chữ Hán từ nghĩa tiếng Việt. Đúng 15 từ = 10 điểm (ít hơn thì tính theo tỉ lệ).</p>';
     if (m === 'dang') {
       var co = loaiCo(S.P);
       return '<div class="kt-cai-hang"><span class="kt-cai-nhan">Dạng bài</span><span class="kt-dang-chon">' + co.map(function (l) {
@@ -2659,7 +2653,7 @@
         '<section class="kt-sanh-trai">' +
           '<h1 class="kt-h1">Ôn bài cũ — gọi lên bảng<small>' + esc(S.nhan || '') + '</small></h1>' +
           '<p class="kt-kho">Ngân hàng câu hỏi: ' + esc(kho.join(' · ')) + '</p>' +
-          '<h2 class="kt-h2">1. Chọn trò <small class="kt-h2-phu">· trò nào cũng 10 câu mỗi lượt</small></h2>' + modes +
+          '<h2 class="kt-h2">1. Chọn trò <small class="kt-h2-phu">· mỗi lượt 10 câu (Ghế nóng: 90 giây, ít nhất 15 từ)</small></h2>' + modes +
           '<div class="kt-cai">' + htmlCai() + '</div>' +
           '<h2 class="kt-h2">2. Gọi học sinh</h2>' +
           '<div class="kt-goi-hang">' +

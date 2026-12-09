@@ -227,6 +227,7 @@
         '<div class="gt-kq-foot">' +
           '<button type="button" class="gt-btn gt-btn-sang" id="gtKqDong">Xong</button>' +
           '<button type="button" class="gt-go gt-go-sm" id="gtKqTiep">🎲 Gọi tiếp <kbd>Space</kbd></button>' +
+          '<button type="button" class="gt-go gt-go-sm gt-kq-kt" id="gtKqKt" hidden>📝 Kiểm tra bạn này <kbd>Enter</kbd></button>' +
         '</div>' +
       '</div></div>' +
       '<canvas class="gt-confetti" id="gtConfetti" aria-hidden="true"></canvas>' +
@@ -257,6 +258,12 @@
     $('#gtClose').addEventListener('click', dong);
     $('#gtGo').addEventListener('click', function () { chay(); });
     $('#gtKqDong').addEventListener('click', dongKq);
+    $('#gtKqKt').addEventListener('click', function () {
+      var k = S.kqKid, t = S.tuKt, src = S.src;
+      if (!k || !t) return;
+      dong();
+      t.chon(src, k.id, k.name);
+    });
     $('#gtKqTiep').addEventListener('click', function () { dongKq(); chay(); });
     $('#gtKq').addEventListener('click', function (e) { if (e.target.id === 'gtKq') dongKq(); });
     $('#gtPanel').addEventListener('click', function (e) { if (e.target.id === 'gtPanel') dongPanel(); });
@@ -315,8 +322,15 @@
 
   /* ---------------- danh sach & trang thai ---------------- */
   function coMat() { return S.kids.filter(function (k) { return !S.absent[k.id]; }); }
+  // Mo tu Kiem tra bai cu: bo qua ban da co diem mieng (sau moc "vong moi" ben do)
+  function daCoDiem(k) {
+    if (!S.tuKt || !k.lastMs) return false;
+    var moc = 0;
+    try { moc = +(JSON.parse(localStorage.getItem('hyv_kt_moc') || '{}') || {})[S.src] || 0; } catch (e) { /* bo qua */ }
+    return k.lastMs > moc;
+  }
   function ungVien() {
-    var c = coMat();
+    var c = coMat().filter(function (k) { return !daCoDiem(k); });
     return S.bo ? c.filter(function (k) { return !S.round[k.id]; }) : c;
   }
   function trangThai(extra) {
@@ -326,6 +340,7 @@
     if (tong) {
       t = 'Có mặt ' + (tong - vang) + '/' + tong;
       if (S.kieu !== 'nhom' && S.bo) t += ' · đã gọi ' + xong + ' · còn ' + (tong - vang - xong);
+      if (S.tuKt) { var cd = S.kids.filter(function (k) { return !S.absent[k.id] && daCoDiem(k); }).length; if (cd) t += ' · bỏ qua ' + cd + ' bạn đã có điểm miệng'; }
     }
     $('#gtStatus').innerHTML = (extra ? '<b>' + esc(extra) + '</b>' : esc(t));
     $('#gtGo').disabled = S.busy || !(S.kieu === 'nhom' ? coMat().length >= 2 : ungVien().length >= 1);
@@ -411,7 +426,7 @@
     };
     if (v.indexOf('ls:') === 0) {
       var l = timDs(v.slice(3));
-      xong(l ? l.kids.map(function (k) { return { id: String(k.id), name: String(k.name) }; }) : []);
+      xong(l ? l.kids.map(function (k) { return { id: String(k.id), name: String(k.name), lastMs: k.lastMs || 0 }; }) : []);
       return Promise.resolve();
     }
     S.kids = [];
@@ -420,7 +435,7 @@
     return api('/api/admin/oral?classId=' + encodeURIComponent(v.slice(3)))
       .then(function (d) { return window.DiemDanh ? window.DiemDanh.nap(v).then(function () { return d; }) : d; })
       .then(function (d) {
-        xong((d.roster || []).map(function (r) { return { id: String(r.id), name: String(r.name), no: r.no }; }));
+        xong((d.roster || []).map(function (r) { return { id: String(r.id), name: String(r.name), no: r.no, lastMs: r.lastMs || 0 }; }));
         if (!S.kids.length) hienRong('Lớp này chưa có danh sách. Vào Báo cáo → Lớp & bài giao để dán danh sách, hoặc tạo danh sách nhanh.');
       })
       .catch(loiMay);
@@ -2086,7 +2101,7 @@
     if (!$('#gtKq').hidden) dongKq(true);
     if (S.kieu === 'nhom') return chiaNhom();
     var c = ungVien();
-    if (!c.length) { veView(); return; }
+    if (!c.length) { veView(); if (S.tuKt) trangThai('Các bạn có mặt đều đã có điểm miệng — bấm “Vòng mới” bên Kiểm tra bài cũ để gọi lại cả lớp.'); return; }
     var need = Math.min(S.per, c.length);
     var token = ++S.lan;
     S.busy = true; root.classList.add('is-busy');
@@ -2132,12 +2147,15 @@
     ph.innerHTML = phu.map(function (k, i) {
       return '<span>' + med[win.length + i] + ' ' + esc(k.name) + '</span>';
     }).join('');
+    S.kqKid = win.length === 1 ? win[0] : null;
+    var nutKt = $('#gtKqKt');
+    nutKt.hidden = !(S.tuKt && S.kqKid);
     $('#gtKq').hidden = false;
     trangThai();
     sndKenGiay();
     phaoGiay(180);
     docTen('Mời ' + win.map(function (k) { return k.name; }).join(', '));
-    setTimeout(function () { var b = $('#gtKqTiep'); if (b && !$('#gtKq').hidden) b.focus(); }, 60);
+    setTimeout(function () { var b = nutKt.hidden ? $('#gtKqTiep') : nutKt; if (b && !$('#gtKq').hidden) b.focus(); }, 60);
   }
   function dongKq(giuNguyen) {
     $('#gtKq').hidden = true;
@@ -2208,9 +2226,9 @@
     if (S.busy) return;
     if (!S.kids.length) { moSua(null); return; }
     var chips = S.kids.map(function (k) {
-      var vang = !!S.absent[k.id], da = !!S.round[k.id];
+      var vang = !!S.absent[k.id], coD = daCoDiem(k), da = !!S.round[k.id] || coD;
       return '<button type="button" class="gt-chip' + (vang ? ' is-vang' : '') + (da ? ' is-da' : '') + '" data-id="' + esc(k.id) + '" style="--c:' + mau(k.name) + '" aria-pressed="' + (vang ? 'true' : 'false') + '">' +
-        '<span class="gt-chip-ten">' + esc(k.name) + '</span><span class="gt-chip-tag">' + (vang ? 'vắng' : da ? '✓ đã gọi' : '') + '</span></button>';
+        '<span class="gt-chip-ten">' + esc(k.name) + '</span><span class="gt-chip-tag">' + (vang ? 'vắng' : coD ? '✓ có điểm' : da ? '✓ đã gọi' : '') + '</span></button>';
     }).join('');
     var the = KIEU.map(function (k) {
       return '<button type="button" class="gt-mode' + (k.id === S.kieu ? ' is-on' : '') + '" data-k="' + k.id + '"' + (k.id === S.kieu ? ' data-dau' : '') + '>' +
@@ -2417,6 +2435,7 @@
     var coKieu = !!timKieu(opt.kieu);
     // mo tu Kiem tra bai cu: dung luon lop dang chon ben do
     if (typeof opt.src === 'string' && /^(sv|ls):/.test(opt.src)) S.src = opt.src;
+    S.tuKt = opt.tuKt && typeof opt.tuKt.chon === 'function' ? opt.tuKt : null;
     if (coKieu) S.kieu = opt.kieu;
     root.hidden = false;
     document.documentElement.classList.add('gt-open');

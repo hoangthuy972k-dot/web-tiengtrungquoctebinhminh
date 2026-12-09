@@ -887,7 +887,7 @@
       var l = timDs(v.slice(3));
       S.kids = l ? l.kids.map(function (k) {
         var sc = k.scores || [];
-        return { id: k.id, name: k.name, times: k.times || 0, lastMs: k.lastMs || 0,
+        return { id: k.id, name: k.name, times: k.times || 0, lastMs: k.lastMs || 0, lastScore: sc.length ? sc[sc.length - 1] : null,
           avg: sc.length ? Math.round(sc.reduce(function (a, b) { return a + b; }, 0) / sc.length * 10) / 10 : null };
       }) : [];
       veLai();
@@ -899,7 +899,7 @@
       .then(function (d) {
         S.dangTai = false;
         S.kids = (d.roster || []).map(function (r) {
-          return { id: r.id, name: r.name, no: r.no, times: r.times || 0, lastMs: r.lastMs || 0, avg: r.avg };
+          return { id: r.id, name: r.name, no: r.no, times: r.times || 0, lastMs: r.lastMs || 0, lastScore: r.lastScore, avg: r.avg };
         });
         if (!S.kids.length) S.loiDs = 'Lớp này chưa có danh sách. Vào Báo cáo → Lớp & bài giao để dán danh sách, hoặc tạo danh sách nhanh.';
         veLai();
@@ -980,14 +980,20 @@
   function timHs(id) { return S.kids.filter(function (x) { return x.id === id; })[0] || null; }
   function demLop() {
     var vang = 0, xong = 0;
-    S.kids.forEach(function (k) { if (S.absent[k.id]) vang++; else if (S.round[k.id]) xong++; });
+    S.kids.forEach(function (k) { if (S.absent[k.id]) vang++; else if (S.round[k.id] || daCoDiem(k)) xong++; });
     return { tong: S.kids.length, vang: vang, xong: xong, con: S.kids.length - vang - xong };
   }
 
   // Uu tien: chua goi lan nao > lau chua goi > it lan bi goi, them chut ngau nhien
+  // Ban da co diem mieng (sau moc "vong moi" cua lop nay) thi may khong goi nua
+  var MOC_KEY = 'hyv_kt_moc';
+  function docMoc() { try { return JSON.parse(localStorage.getItem(MOC_KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function mocSrc() { return +docMoc()[S.src] || 0; }
+  function datMoc() { var o = docMoc(); o[S.src] = Date.now(); try { localStorage.setItem(MOC_KEY, JSON.stringify(o)); } catch (e) { /* bo qua */ } }
+  function daCoDiem(k) { return !!(k && k.lastMs && k.lastMs > mocSrc()); }
   function chonEm(tranh) {
     var now = Date.now();
-    var pool = S.kids.filter(function (k) { return !S.round[k.id] && !S.absent[k.id] && tranh.indexOf(k) < 0; });
+    var pool = S.kids.filter(function (k) { return !S.round[k.id] && !S.absent[k.id] && !daCoDiem(k) && tranh.indexOf(k) < 0; });
     if (!pool.length) return null;
     var best = null, bw = -Infinity;
     pool.forEach(function (k) {
@@ -2601,10 +2607,10 @@
     }
     var dem = demTen();
     return '<div class="kt-ds">' + S.kids.map(function (k) {
-      var r = S.round[k.id], vang = S.absent[k.id];
-      var tag = vang ? 'vắng' : r && typeof r.diem === 'number' ? String(r.diem) : r ? '✓' : '';
-      return '<button type="button" class="kt-hs' + (vang ? ' is-vang' : r ? ' is-xong' : '') + '" data-k="hs" data-v="' + esc(k.id) + '"' +
-        ' title="' + esc(k.name) + ' — bấm để ' + (vang ? 'đánh dấu có mặt' : 'đánh dấu vắng') + '" style="--c:' + mau(k.name) + '">' +
+      var r = S.round[k.id], vang = S.absent[k.id], coD = !r && daCoDiem(k);
+      var tag = vang ? 'vắng' : r && typeof r.diem === 'number' ? String(r.diem) : r ? '✓' : coD ? (typeof k.lastScore === 'number' ? String(k.lastScore) : '✓') : '';
+      return '<button type="button" class="kt-hs' + (vang ? ' is-vang' : (r || coD) ? ' is-xong' : '') + '" data-k="hs" data-v="' + esc(k.id) + '"' +
+        ' title="' + esc(k.name) + (coD ? ' — đã có điểm miệng, máy không gọi' : '') + ' — bấm để ' + (vang ? 'đánh dấu có mặt' : 'đánh dấu vắng') + '" style="--c:' + mau(k.name) + '">' +
         '<span class="kt-hs-ten">' + esc(tenNgan(k, dem)) + '</span>' + (tag ? '<span class="kt-hs-tag">' + esc(tag) + '</span>' : '') + '</button>';
     }).join('') + '</div>';
   }
@@ -2692,7 +2698,7 @@
     var k = chiDinh || chonEm(tranh || []);
     if (!k) {
       if (S.pha !== 'sanh') veSanh();
-      moPanel('<h2>Cả lớp đã được kiểm tra 🎉</h2><p>Tất cả các bạn có mặt đều đã lên bảng trong vòng này. Bấm “Vòng mới” để gọi lại từ đầu.</p>' +
+      moPanel('<h2>Cả lớp đã có điểm miệng 🎉</h2><p>Các bạn có mặt đều đã lên bảng hoặc đã có điểm miệng, nên máy không gọi nữa. Bấm “Vòng mới” để bắt đầu vòng điểm mới — cả lớp lại được gọi.</p>' +
         '<div class="kt-form-act"><button type="button" class="kt-btn2" data-k="dongPanel">Đóng</button>' +
         '<button type="button" class="kt-btn2" data-k="tongKet">📊 Tổng kết</button>' +
         '<button type="button" class="kt-go kt-go-sm" data-k="vongMoi">↺ Vòng mới</button></div>');
@@ -2700,6 +2706,25 @@
     }
     S.cur = { kid: k, ten: k.name, mode: S.mode };
     xaoTen(k);
+  }
+  function moGoiTen() {
+    if (!window.LopGoiTen) return;
+    window.LopGoiTen.mo({ src: S.src, tuKt: { chon: nhanTuGoiTen } });
+  }
+  // Goi ten vui chon xong mot ban -> doi sang lop do (neu khac), hien ten tren man Kiem tra bai cu
+  function nhanTuGoiTen(src, id, ten) {
+    var xong = function () {
+      var k = S.kids.filter(function (x) { return String(x.id) === String(id); })[0];
+      if (!k) { bao('Không thấy ' + ten + ' trong danh sách lớp.'); return; }
+      if (!S.loai.length) return;
+      if (S.pha !== 'sanh') veSanh();
+      if (!coMode(S.mode)) S.mode = modeDau();
+      delete S.absent[k.id];
+      S.cur = { kid: k, ten: k.name, mode: S.mode };
+      veBanner(false);
+      sndXong();
+    };
+    if (src && src !== S.src) chonNguon(src).then(xong); else xong();
   }
   function xaoTen(k) {
     huyHen();
@@ -2740,7 +2765,7 @@
       '<div class="kt-banner-modes">' + chips + '</div>' +
       '<div class="kt-act">' +
         (c.kid ? '<button type="button" class="kt-btn2" data-k="vang">🚫 Vắng</button><button type="button" class="kt-btn2" data-k="banKhac">🔄 Gọi bạn khác</button>'
-          : '<button type="button" class="kt-btn2" data-k="veSanh">← Về sảnh</button>') +
+          : '<button type="button" class="kt-btn2" data-k="veSanh">← Về sảnh</button><button type="button" class="kt-btn2" data-k="goiTen">🎲 Gọi tên vui</button>') +
         '<button type="button" class="kt-go" data-k="batDau">▶ Bắt đầu <kbd>Space</kbd></button>' +
       '</div></div>', 'is-banner');
     if (docLai !== false) {
@@ -2791,8 +2816,10 @@
       ? '<button type="button" class="kt-btn2" data-k="vangKq">🚫 Vắng</button>' +
         '<button type="button" class="kt-btn2" data-k="boQua">Bỏ qua (không lưu)</button>' +
         '<button type="button" class="kt-btn2" data-k="luu">💾 Lưu <kbd>Enter</kbd></button>' +
-        '<button type="button" class="kt-go kt-go-sm" data-k="luuTiep">💾 Lưu điểm & gọi bạn tiếp <kbd>Space</kbd></button>'
+        '<button type="button" class="kt-btn2 kt-btn-gt" data-k="luuGoiTen">💾 Lưu & 🎲 Gọi tên vui <kbd>G</kbd></button>' +
+        '<button type="button" class="kt-go kt-go-sm" data-k="luuTiep">💾 Lưu & gọi bạn khác <kbd>Space</kbd></button>'
       : '<button type="button" class="kt-btn2" data-k="luu">← Về sảnh <kbd>Enter</kbd></button>' +
+        '<button type="button" class="kt-btn2 kt-btn-gt" data-k="luuGoiTen">🎲 Gọi bạn khác (Gọi tên vui) <kbd>G</kbd></button>' +
         '<button type="button" class="kt-go kt-go-sm" data-k="luuTiep">▶ Lượt tiếp theo <kbd>Space</kbd></button>';
     moLop('<div class="kt-kq">' +
       '<p class="kt-kq-mode">' + icMode(c.mode) + ' ' + esc(MODE[c.mode].ten) + ' · kết quả</p>' +
@@ -2811,7 +2838,7 @@
     var d = c.chon;
     if (!c.kid) {
       S.log.unshift({ ten: c.ten, diem: d, mode: c.mode, luu: false });
-      if (tiep) goiHs(); else veSanh();
+      if (tiep === 'gt') { veSanh(); moGoiTen(); } else if (tiep) goiHs(); else veSanh();
       return;
     }
     S.busy = true;
@@ -2820,9 +2847,10 @@
     luuDiem(c.kid, d).then(function () {
       S.busy = false;
       S.round[c.kid.id] = { diem: d };
+      c.kid.lastMs = Date.now(); c.kid.times = (c.kid.times || 0) + 1; c.kid.lastScore = d;
       S.log.unshift({ ten: c.kid.name, diem: d, mode: c.mode, luu: true, id: c.kid.id });
       bao('✓ Đã lưu ' + d + ' điểm cho ' + c.kid.name + (S.src.indexOf('sv:') === 0 ? ' (cột Miệng)' : ''));
-      if (tiep) goiHs(); else veSanh();
+      if (tiep === 'gt') { veSanh(); moGoiTen(); } else if (tiep) goiHs(); else veSanh();
     }).catch(function (e) {
       S.busy = false;
       c.tt = (e && e.message ? e.message : 'Không lưu được') + ' — thử lại nhé.';
@@ -2961,7 +2989,8 @@
     am: function () { S.sound = !S.sound; luuPref(); veNut(); if (S.sound) sndChon(); else imLang(); },
     full: toanManHinh,
     // 2026-12-09 co giao: mo Goi ten vui ngay trong Kiem tra bai cu (khong phai thoat ra); dung chung lop dang chon
-    goiTen: function () { if (window.LopGoiTen) window.LopGoiTen.mo({ src: S.src }); },
+    goiTen: function () { moGoiTen(); },
+    luuGoiTen: function () { luuKq('gt'); },
     dong: function () { dong(); },
     suaDs: function () { var l = timDs(S.src.slice(3)); if (l) moSua(l); },
     khoa: function () { moKhoa(); },
@@ -2997,7 +3026,7 @@
       if (S.absent[v]) delete S.absent[v]; else { S.absent[v] = 1; delete S.round[v]; }
       veSanh();
     },
-    vongMoi: function () { dongPanel(); S.round = {}; if (S.pha !== 'sanh') veSanh(); else veSanh(); bao('↺ Vòng mới — cả lớp lại có thể được gọi.'); },
+    vongMoi: function () { dongPanel(); S.round = {}; datMoc(); if (S.pha !== 'sanh') veSanh(); else veSanh(); bao('↺ Vòng mới — cả lớp lại có thể được gọi.'); },
     goi: function () { goiHs(); },
     chonTen: moChonTen,
     goiNay: function (v) { var k = timHs(v); dongPanel(); if (k) goiHs(k); },
@@ -3076,7 +3105,7 @@
     var t = '', g = gHien();
     if (S.pha === 'sanh') t = S.loai.length ? 'Space gọi học sinh · 1–9 chọn trò · F toàn màn hình · M tắt/bật tiếng · Esc đóng' : 'Esc đóng';
     else if (S.pha === 'banner') t = 'Space bắt đầu · 1–9 đổi trò · Esc về sảnh';
-    else if (S.pha === 'kq') t = 'Space ' + (S.cur && S.cur.kid ? 'lưu & gọi bạn tiếp' : 'lượt tiếp') + ' · Enter ' + (S.cur && S.cur.kid ? 'lưu' : 'về sảnh') + ' · gõ 0–9 (1 rồi 0 = 10) để đổi điểm · Esc về sảnh';
+    else if (S.pha === 'kq') t = 'Space ' + (S.cur && S.cur.kid ? 'lưu & gọi bạn khác' : 'lượt tiếp') + ' · G ' + (S.cur && S.cur.kid ? 'lưu & ' : '') + 'Gọi tên vui · Enter ' + (S.cur && S.cur.kid ? 'lưu' : 'về sảnh') + ' · gõ 0–9 (1 rồi 0 = 10) để đổi điểm · Esc về sảnh';
     else if (S.pha === 'tong') t = 'Space về sảnh · Esc về sảnh';
     else if (S.pha === 'choi' && g) {
       var m = S.cur.mode;
@@ -3158,6 +3187,7 @@
       case 'kq':
         if (space) luuKq(true);
         else if (enter) luuKq(false);
+        else if (k === 'g') luuKq('gt');
         else if (so && !S.busy) nhapDiem(e.key);
         break;
       case 'tong':

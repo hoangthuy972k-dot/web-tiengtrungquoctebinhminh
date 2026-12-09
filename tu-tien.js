@@ -199,8 +199,12 @@ module.exports = function (app, d) {
         'FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE' +
       ')'
     );
+    // Phong Van Bang "Tuan nay": tu vi kiem duoc trong tuan (tuan = thu Hai 'YYYY-MM-DD' gio VN)
+    for (const cot of ['tuan VARCHAR(10) NULL', 'tu_vi_tuan INT NOT NULL DEFAULT 0']) {
+      try { await d.db().query('ALTER TABLE tu_tien ADD COLUMN ' + cot); } catch (e) { if (e.code !== 'ER_DUP_FIELDNAME') throw e; }
+    }
   }
-  // ban ghi: { b: { url: { w: { zh: 1|2 }, g: [ma cau np da dung], vm: ms vien man } }, cg, cgT, nghi, tv, kq: { thu, qua } }
+  // ban ghi: { b: { url: { w: { zh: 1|2 }, g: [ma cau np da dung], vm: ms vien man } }, cg, cgT, nghi, tv, tt: { w: tuan, n: tu vi tuan }, kq: { thu, qua } }
   async function doc(uid) {
     let raw = null;
     if (!d.USE_DB) raw = (d.readJsonFile(FILE) || {})[uid] || null;
@@ -222,9 +226,9 @@ module.exports = function (app, d) {
       return;
     }
     await d.db().query(
-      'INSERT INTO tu_tien (user_id, data, canh_gioi, vien_man, tu_vi, updated_ms) VALUES (?,?,?,?,?,?) ' +
-        'ON DUPLICATE KEY UPDATE data=VALUES(data), canh_gioi=VALUES(canh_gioi), vien_man=VALUES(vien_man), tu_vi=VALUES(tu_vi), updated_ms=VALUES(updated_ms)',
-      [uid, jsonAscii(r), r.cg || 0, soVienMan(r), r.tv || 0, Date.now()]
+      'INSERT INTO tu_tien (user_id, data, canh_gioi, vien_man, tu_vi, tuan, tu_vi_tuan, updated_ms) VALUES (?,?,?,?,?,?,?,?) ' +
+        'ON DUPLICATE KEY UPDATE data=VALUES(data), canh_gioi=VALUES(canh_gioi), vien_man=VALUES(vien_man), tu_vi=VALUES(tu_vi), tuan=VALUES(tuan), tu_vi_tuan=VALUES(tu_vi_tuan), updated_ms=VALUES(updated_ms)',
+      [uid, jsonAscii(r), r.cg || 0, soVienMan(r), r.tv || 0, (r.tt && r.tt.w) || null, (r.tt && r.tt.n) || 0, Date.now()]
     );
   }
   const khoa = new Map();
@@ -454,6 +458,8 @@ module.exports = function (app, d) {
             }
             if (doi) {
               r.tv = (r.tv || 0) + 1;
+              const w = d.vnWeekKey();
+              r.tt = r.tt && r.tt.w === w ? { w, n: (r.tt.n || 0) + 1 } : { w, n: 1 };
               const td = tienDo(r, p.u);
               if (td && td.co >= td.tong) { r.b[p.u] = { vm: bay }; }
             }
@@ -557,51 +563,79 @@ module.exports = function (app, d) {
     res.json(out);
   }));
 
-  // Thien bang: lop cua em (hoac ca web, ten rut gon)
+  // PHONG VAN BANG 风云榜 (2026-12-09, co giao): ?pham=lop (dong mon — cung lop, ten day du) | web (thien ha — ca web, ten rut gon)
+  //   | tuan (tuan nay — tu vi kiem duoc tu thu Hai, ca web). Xep theo canh gioi > so cong phap vien man > tu vi (tuan: tu vi tuan).
+  // Tra ve top 20 + dong cua em (hang that, ke ca khi ngoai top) + 'hang' cua em o ca 3 bang de hien o dong phu.
+  const TOP_BANG = 20;
+  function tuanCua(r) { return r && r.tt && r.tt.w === d.vnWeekKey() ? r.tt.n || 0 : 0; }
+  async function dsBang(pham, ids) {
+    const tuan = d.vnWeekKey();
+    if (!d.USE_DB) {
+      const all = d.readJsonFile(FILE) || {};
+      return Object.keys(all).filter((k) => !ids || ids.indexOf(k) >= 0).map((k) => {
+        const r = all[k] || {};
+        return { k, cg: r.cg || 0, vm: Object.keys(r.b || {}).filter((u) => r.b[u] && r.b[u].vm).length, tv: r.tv || 0, tvt: tuanCua(r) };
+      });
+    }
+    const cot = 'SELECT user_id, canh_gioi, vien_man, tu_vi, tuan, tu_vi_tuan FROM tu_tien ';
+    let rows = [];
+    if (ids) { if (ids.length) [rows] = await d.db().query(cot + 'WHERE user_id IN (?)', [ids]); }
+    else if (pham === 'tuan') [rows] = await d.db().query(cot + 'WHERE tuan = ? AND tu_vi_tuan > 0 ORDER BY tu_vi_tuan DESC LIMIT 60', [tuan]);
+    else [rows] = await d.db().query(cot + 'WHERE tu_vi > 0 ORDER BY canh_gioi DESC, vien_man DESC, tu_vi DESC LIMIT 60');
+    return rows.map((x) => ({ k: x.user_id, cg: x.canh_gioi, vm: x.vien_man, tv: x.tu_vi, tvt: x.tuan === tuan ? x.tu_vi_tuan : 0 }));
+  }
+  const xepCg = (a, b) => b.cg - a.cg || b.vm - a.vm || b.tv - a.tv;
+  const xepTuan = (a, b) => b.tvt - a.tvt || b.cg - a.cg || b.tv - a.tv;
+  const bangNho = new Map(); // khoa 'pham|lop' -> { t, ds } — ca web: giu 20 giay cho do nang may chu
+  async function bangXep(pham, ids, khoaNho) {
+    const nho = bangNho.get(khoaNho);
+    if (nho && Date.now() - nho.t < 20000 && pham !== 'lop') return nho.ds;
+    const ten = await d.loadUserNames();
+    const tuan = pham === 'tuan';
+    const ds = (await dsBang(pham, ids)).filter((x) => ten[x.k] && (tuan ? x.tvt > 0 : x.tv > 0)).sort(tuan ? xepTuan : xepCg);
+    let hang = 0, truoc = null;
+    ds.forEach((x, i) => {
+      if (!truoc || (tuan ? truoc.tvt !== x.tvt : xepCg(truoc, x) !== 0)) hang = i + 1;
+      x.hang = hang; x.tenDu = String(ten[x.k]); truoc = x;
+    });
+    bangNho.set(khoaNho, { t: Date.now(), ds });
+    if (bangNho.size > 300) bangNho.delete(bangNho.keys().next().value);
+    return ds;
+  }
+  // hang cua em trong 1 bang (ca khi ngoai top 60 cua ca web: dem so ban dung tren)
+  async function hangEm(pham, ds, me) {
+    const tuan = pham === 'tuan';
+    if (tuan ? !me.tvt : !me.tv) return 0;
+    const co = ds.find((x) => x.k === me.k);
+    if (co) return co.hang;
+    const tren = ds.filter((x) => (tuan ? xepTuan(x, me) : xepCg(x, me)) < 0).length;
+    if (ds.length < 60 || !d.USE_DB) return tren + 1;
+    const [[c]] = tuan
+      ? await d.db().query('SELECT COUNT(*) n FROM tu_tien WHERE tuan = ? AND tu_vi_tuan > ?', [d.vnWeekKey(), me.tvt])
+      : await d.db().query('SELECT COUNT(*) n FROM tu_tien WHERE canh_gioi > ? OR (canh_gioi = ? AND (vien_man > ? OR (vien_man = ? AND tu_vi > ?)))', [me.cg, me.cg, me.vm, me.vm, me.tv]);
+    return (c ? Number(c.n) : 0) + 1;
+  }
   app.get(R + '/bang', d.requireAuth, d.asyncRoute(async (req, res) => {
     const uid = req.user.id;
-    const [st, ten] = await Promise.all([d.loadClassState(), d.loadUserNames()]);
+    const st = await d.loadClassState();
     const mem = st && st.members ? st.members[uid] : null;
-    let loai = 'chung', tenLop = '', ids = null;
+    let tenLop = '', ids = null;
     if (mem) {
-      loai = 'lop';
       const lop = (st.classes || []).find((c) => c.id === mem.classId);
       tenLop = lop ? lop.name : '';
       ids = Object.keys(st.members).filter((k) => st.members[k].classId === mem.classId);
     }
-    let ds = [];
-    if (!d.USE_DB) {
-      const all = d.readJsonFile(FILE) || {};
-      ds = Object.keys(all).filter((k) => !ids || ids.indexOf(k) >= 0).map((k) => {
-        const r = all[k] || {};
-        return { k, cg: r.cg || 0, vm: Object.keys(r.b || {}).filter((u) => r.b[u] && r.b[u].vm).length, tv: r.tv || 0 };
-      });
-    } else if (ids) {
-      if (ids.length) {
-        const [rows] = await d.db().query('SELECT user_id, canh_gioi, vien_man, tu_vi FROM tu_tien WHERE user_id IN (?)', [ids]);
-        ds = rows.map((x) => ({ k: x.user_id, cg: x.canh_gioi, vm: x.vien_man, tv: x.tu_vi }));
-      }
-    } else {
-      const [rows] = await d.db().query('SELECT user_id, canh_gioi, vien_man, tu_vi FROM tu_tien WHERE tu_vi > 0 ORDER BY canh_gioi DESC, vien_man DESC, tu_vi DESC LIMIT 30');
-      ds = rows.map((x) => ({ k: x.user_id, cg: x.canh_gioi, vm: x.vien_man, tv: x.tu_vi }));
-    }
-    if (!ds.some((x) => x.k === uid)) {
-      const r = await doc(uid);
-      ds.push({ k: uid, cg: r.cg, vm: soVienMan(r), tv: r.tv || 0 });
-    }
-    ds = ds.filter((x) => ten[x.k] && (x.tv > 0 || x.k === uid)).sort((a, b) => b.cg - a.cg || b.vm - a.vm || b.tv - a.tv);
-    let hang = 0, truoc = null;
-    const rows = ds.map((x, i) => {
-      if (!truoc || truoc.cg !== x.cg || truoc.vm !== x.vm || truoc.tv !== x.tv) hang = i + 1;
-      truoc = x;
-      const laEm = x.k === uid;
-      return { hang, ten: laEm || loai === 'lop' ? String(ten[x.k]) : tenAn(ten[x.k]), cg: x.cg, vm: x.vm, tv: x.tv, laEm };
-    });
-    const top = rows.slice(0, 15);
-    const em = rows.find((x) => x.laEm);
-    if (em && top.indexOf(em) < 0) top.push(em);
-    res.json({ loai, tenLop, ds: top });
+    let pham = ['lop', 'web', 'tuan'].indexOf(req.query.pham) >= 0 ? req.query.pham : (ids ? 'lop' : 'web');
+    if (pham === 'lop' && !ids) pham = 'web';
+    const r = await doc(uid);
+    const me = { k: uid, cg: r.cg || 0, vm: soVienMan(r), tv: r.tv || 0, tvt: tuanCua(r) };
+    const ds = await bangXep(pham, pham === 'lop' ? ids : null, pham + '|' + (pham === 'lop' ? mem.classId : ''));
+    const hang = await hangEm(pham, ds, me);
+    const dong = (x, h) => ({ hang: h, ten: x.k === uid || pham === 'lop' ? x.tenDu : tenAn(x.tenDu), cg: x.cg, vm: x.vm, tv: x.tv, tvt: x.tvt, laEm: x.k === uid });
+    const top = ds.slice(0, TOP_BANG).map((x) => dong(x.k === uid ? Object.assign({}, x, me) : x, x.hang)); // dong cua em: so moi nhat
+    if (hang && !top.some((x) => x.laEm)) top.push(dong(Object.assign({}, me, { tenDu: String(req.user.name || 'Em') }), hang));
+    const tuanHet = Date.parse(d.vnWeekKey() + 'T00:00:00Z') - d.VN_OFFSET_MS + 7 * 86400000;
+    res.json({ pham, coLop: !!ids, tenLop, ds: top, hang, tvTuan: me.tvt, conMs: Math.max(0, tuanHet - Date.now()) });
   }));
-
   return { initTable, _thu: { tienDo, taoLuyen, khoNP, tuBai, CANH_GIOI, soLoi } };
 };

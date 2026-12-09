@@ -237,21 +237,71 @@
       'Độ kiếp thành công: lên cảnh giới mới và được thưởng ' + l.sao + ' ⭐.',
     ].map(function (t) { return '<li>' + t + '</li>'; }).join('');
   }
-  function taiBang() {
-    goi('/api/tu-tien/bang').then(function (b) {
-      var du = S.du;
-      if (!b.ds || b.ds.length < 2) { $('#ttBang').hidden = true; return; }
-      $('#ttBang').hidden = false;
-      $('#ttBangLop').textContent = b.loai === 'lop' ? (b.tenLop || 'Lớp của em') : 'Toàn web';
-      $('#ttBangDs').innerHTML = b.ds.map(function (x) {
-        var c = du.canhGioi[x.cg] || du.canhGioi[0], m = mau(x.cg);
-        return '<li class="' + (x.laEm ? 'is-em' : '') + '"><span class="tt-bang-hang">' + x.hang + '</span>' +
-          '<span class="tt-bang-ten">' + esc(x.ten) + (x.laEm ? ' <em>(em)</em>' : '') + '</span>' +
-          '<span class="tt-bang-cg" style="--khi:' + m[0] + ';--khi-dam:' + m[1] + '">' + esc(c.ten) + '</span>' +
-          '<span class="tt-bang-so">' + x.vm + ' viên mãn · ' + (x.tv || 0).toLocaleString('vi-VN') + ' tu vi</span></li>';
-      }).join('');
-    }).catch(function () { $('#ttBang').hidden = true; });
+  /* ---------------- Phong Van Bang 风云榜 ---------------- */
+  var DANH = { 1: ['Trạng Nguyên', '状元'], 2: ['Bảng Nhãn', '榜眼'], 3: ['Thám Hoa', '探花'] };
+  var TEN_THE = { lop: 'Đồng môn', web: 'Thiên hạ', tuan: 'Tuần này' };
+  S.pham = luuDoc('hyv_tt_bang', '');
+  function conLai(ms) {
+    var h = Math.floor(ms / 3600000), ngay = Math.floor(h / 24);
+    return ngay ? ngay + ' ngày ' + (h % 24) + ' giờ' : Math.max(1, h) + ' giờ';
   }
+  function soBang(x, tuan) {
+    return tuan ? '+' + (x.tvt || 0).toLocaleString('vi-VN') + ' tu vi tuần này'
+      : x.vm + ' viên mãn · ' + (x.tv || 0).toLocaleString('vi-VN') + ' tu vi';
+  }
+  function chipCg(cg) {
+    var c = S.du.canhGioi[cg] || S.du.canhGioi[0], m = mau(cg);
+    return '<span class="tt-bang-cg" style="--khi:' + m[0] + ';--khi-dam:' + m[1] + '">' + esc(c.ten) + '</span>';
+  }
+  function veBuc(x, tuan) {
+    var d = DANH[x.hang] || DANH[3], m = mau(x.cg);
+    return '<div class="tt-buc tt-buc-' + x.hang + (x.laEm ? ' is-em' : '') + '" style="--khi:' + m[0] + ';--khi-dam:' + m[1] + '">' +
+      '<span class="tt-buc-danh"><b lang="zh">' + d[1] + '</b>' + d[0] + '</span>' +
+      '<svg class="tt-buc-nv" viewBox="-70 -104 140 124" aria-hidden="true">' + veTuSi(x.cg, 0, 8) + '</svg>' +
+      '<b class="tt-buc-ten">' + esc(x.ten) + (x.laEm ? ' <em>(em)</em>' : '') + '</b>' +
+      chipCg(x.cg) +
+      '<span class="tt-buc-so">' + soBang(x, tuan) + '</span>' +
+      '<span class="tt-buc-be"><i>' + x.hang + '</i></span></div>';
+  }
+  function taiBang(pham) {
+    if (typeof pham === 'string') { S.pham = pham; luuGhi('hyv_tt_bang', pham); } // .then(taiBang) truyen vao du lieu tong quan -> bo qua
+    var ghi = $('#ttBangGhi');
+    goi('/api/tu-tien/bang' + (S.pham ? '?pham=' + S.pham : '')).then(function (b) {
+      if (!S.du) return;
+      S.pham = b.pham;
+      var tuan = b.pham === 'tuan', ds = b.ds || [];
+      $('#ttBang').hidden = false;
+      $('#ttTabLop').hidden = !b.coLop;
+      $all('.tt-pvb-the [data-pham]').forEach(function (n) { n.setAttribute('aria-selected', n.dataset.pham === b.pham ? 'true' : 'false'); });
+      var chip = $('#ttHangChip');
+      chip.hidden = !b.hang;
+      $('#ttHangChu').textContent = 'Hạng ' + b.hang + ' · ' + TEN_THE[b.pham];
+      ghi.innerHTML = (b.pham === 'lop' ? 'Các bạn lớp <b>' + esc(b.tenLop || 'của em') + '</b> · xếp theo cảnh giới'
+        : b.pham === 'web' ? 'Tu sĩ cả web · xếp theo cảnh giới (tên rút gọn)'
+        : 'Tu vi kiếm được từ thứ Hai · còn <b>' + conLai(b.conMs) + '</b> là sang tuần mới') +
+        (b.hang ? ' — em đang <b>hạng ' + b.hang + '</b>.' : tuan ? ' — tuần này em chưa tu luyện, vào luyện 1 lượt là có tên!' : ' — em tu luyện 1 lượt là có tên trên bảng!');
+      if (!ds.length) {
+        $('#ttBangDai').innerHTML = '';
+        $('#ttBangDs').innerHTML = '<li class="tt-bang-trong">Bảng còn trống — em hãy là người đầu tiên khắc tên! ✨</li>';
+        return;
+      }
+      var buc = ds.length >= 3 ? ds.slice(0, 3) : [];
+      // buc vinh danh: hang 2 - hang 1 - hang 3
+      $('#ttBangDai').innerHTML = buc.length ? [buc[1], buc[0], buc[2]].map(function (x) { return veBuc(x, tuan); }).join('') : '';
+      var con = ds.slice(buc.length), truoc = buc.length ? buc[buc.length - 1].hang : 0;
+      $('#ttBangDs').innerHTML = con.map(function (x) {
+        var cach = x.hang > truoc + 1 && x.laEm && con.indexOf(x) === con.length - 1 && con.length > 1 ? '<li class="tt-bang-cach" aria-hidden="true">⋯</li>' : '';
+        truoc = x.hang;
+        return cach + '<li class="' + (x.laEm ? 'is-em' : '') + (x.hang === 1 ? ' is-1' : '') + '"><span class="tt-bang-hang">' + x.hang + '</span>' +
+          '<span class="tt-bang-ten">' + esc(x.ten) + (x.laEm ? ' <em>(em)</em>' : '') + '</span>' +
+          chipCg(x.cg) +
+          '<span class="tt-bang-so">' + soBang(x, tuan) + '</span></li>';
+      }).join('');
+    }).catch(function () { if (!$('#ttBangDs').children.length) $('#ttBang').hidden = true; else ghi.textContent = 'Chưa tải được bảng — em thử lại nhé.'; });
+  }
+  $all('.tt-pvb-the [data-pham]').forEach(function (n) {
+    n.addEventListener('click', function () { if (n.getAttribute('aria-selected') !== 'true') { tieng('cham'); taiBang(n.dataset.pham); } });
+  });
 
   /* ---------------- ve 1 cau hoi (dung chung tu luyen + do kiep) ---------------- */
   var CHU = ['A', 'B', 'C', 'D'];

@@ -52,6 +52,7 @@
       <div class="tt-so">
         <span class="tt-chip"><b id="ttVm">0</b> công pháp viên mãn</span>
         <span class="tt-chip"><b id="ttTuVi">0</b> tu vi</span>
+        <a class="tt-chip tt-chip-bang" id="ttHangChip" href="#ttBang" hidden>🏆 <span id="ttHangChu"></span></a>
       </div>
       <div class="tt-tn">
         <div class="tt-tn-dau"><span>Tiềm năng</span><b id="ttTnSo"></b></div>
@@ -82,6 +83,25 @@
     <div class="tt-khoa" id="ttKhoa" hidden></div>
   </section>
 
+  <!-- Phong Van Bang 风云榜: bang xep hang tu tien -->
+  <section class="tt-hop tt-pvb" id="ttBang" hidden>
+    <div class="tt-pvb-dau">
+      <div class="tt-pvb-bien" aria-hidden="true"><span lang="zh">风云榜</span></div>
+      <div class="tt-pvb-tit">
+        <h2>Phong Vân Bảng <b lang="zh">风云榜</b></h2>
+        <p class="tt-pvb-mo">Bảng vàng của các tu sĩ — ai tu luyện chăm nhất sẽ được khắc tên.</p>
+      </div>
+    </div>
+    <div class="tt-pvb-the" role="tablist" aria-label="Chọn bảng">
+      <button type="button" role="tab" data-pham="lop" id="ttTabLop" aria-selected="false">Đồng môn <span lang="zh">同门</span></button>
+      <button type="button" role="tab" data-pham="web" aria-selected="false">Thiên hạ <span lang="zh">天下</span></button>
+      <button type="button" role="tab" data-pham="tuan" aria-selected="false">Tuần này <span lang="zh">本周</span></button>
+    </div>
+    <p class="tt-pvb-ghi" id="ttBangGhi"></p>
+    <div class="tt-pvb-dai" id="ttBangDai"></div>
+    <ol class="tt-bang" id="ttBangDs"></ol>
+  </section>
+
   <!-- Cac canh gioi -->
   <section class="tt-hop" id="ttBac" hidden>
     <div class="tt-hop-dau"><h2>Con đường tu tiên <b lang="zh">境界</b></h2></div>
@@ -92,11 +112,6 @@
     </details>
   </section>
 
-  <!-- Thien bang -->
-  <section class="tt-hop" id="ttBang" hidden>
-    <div class="tt-hop-dau"><h2>Thiên bảng <b lang="zh">天榜</b></h2><span class="tt-bang-lop" id="ttBangLop"></span></div>
-    <ol class="tt-bang" id="ttBangDs"></ol>
-  </section>
 </main>
 
 <!-- Tu luyen -->

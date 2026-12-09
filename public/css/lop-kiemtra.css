@@ -1092,3 +1092,99 @@ button.kt-min-o[disabled] { cursor: default; opacity: .7; }
 .kt-co-xx i.is-co { background: #e63946; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .25); }
 .kt-co-xx.is-quay { animation: kt-co-lac .16s linear infinite; }
 @keyframes kt-co-lac { 0% { transform: rotate(-12deg); } 50% { transform: rotate(12deg) translateY(-4px); } 100% { transform: rotate(-12deg); } }
+
+/* ---------- 12–14. chuoi it nhat 10 cau: doan tau · keo co · nhanh tay (2026-12-09) ---------- */
+.kt-chuoi { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 14px 18px 18px; overflow-y: auto; }
+.kt-chuoi-canh { width: min(1100px, 100%); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.kt-chuoi-tt { margin: 0; color: var(--kt-nhat); font-weight: 700; }
+.kt-chuoi-tt b { color: var(--kt-do); font-size: 1.25em; }
+.kt-choi-tau { background: radial-gradient(circle at 50% 50%, rgba(63, 127, 181, .1) 0 2px, transparent 2.5px) 0 0 / 26px 26px, linear-gradient(180deg, #e4f1fb 0%, #f7f1e4 60%); }
+.kt-tau {
+  --w: min(58px, calc((100vw - 190px) / (var(--n) + 1.8)));
+  display: flex; align-items: flex-end; gap: 4px; padding: 0 6px 10px;
+  background: linear-gradient(#2b1d3a, #2b1d3a) 0 calc(100% - 4px) / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, #a7744a 0 6px, transparent 6px 16px) 0 100% / 100% 6px no-repeat;
+}
+.kt-tau-dau { width: calc(var(--w) * 1.6); flex: none; }
+.kt-tau-dau svg { display: block; width: 100%; height: auto; }
+.kt-tau-toa {
+  flex: none; display: grid; place-items: center; width: var(--w); height: calc(var(--w) * .82);
+  border: 3px solid #2b1d3a; border-radius: 8px 8px 4px 4px; background: #d9cfc2; position: relative; margin-bottom: 6px;
+  box-shadow: inset 0 -5px 0 rgba(43, 29, 58, .18);
+}
+.kt-tau-toa::before, .kt-tau-toa::after { content: ''; position: absolute; bottom: -9px; width: 11px; height: 11px; border-radius: 50%; background: #3a3150; border: 2px solid #2b1d3a; }
+.kt-tau-toa::before { left: 12%; } .kt-tau-toa::after { right: 12%; }
+.kt-tau-toa b { color: #6d6390; font-size: calc(var(--w) * .32); }
+.kt-tau-toa .kt-sp { width: 74%; height: 74%; vertical-align: 0; }
+.kt-tau-toa i { font-style: normal; font-weight: 900; color: #fff; font-size: calc(var(--w) * .36); }
+.kt-tau-toa.is-dang { background: #ffd23f; animation: kt-nhip 1.4s ease-in-out infinite; }
+.kt-tau-toa.is-dung { background: #9fd27a; animation: kt-pop .35s ease; }
+.kt-tau-toa.is-nua { background: #ffc98a; }
+.kt-tau-toa.is-nua .kt-sp { opacity: .55; }
+.kt-tau-toa.is-sai { background: #ff7a6e; }
+
+.kt-choi-keo { background: radial-gradient(circle at 50% 50%, rgba(63, 154, 94, .14) 0 3px, transparent 3.5px) 0 0 / 34px 34px, linear-gradient(180deg, #e8f5dc 0%, #d4ebbd 100%); }
+.kt-keo { width: min(900px, 100%); display: flex; align-items: center; gap: 10px; }
+.kt-keo-ben { flex: none; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 92px; transition: transform .4s ease; }
+.kt-keo-ben .kt-sp, .kt-keo-ben svg { width: 74px; height: 74px; display: block; }
+.kt-keo-ben b { font-size: .95rem; }
+.kt-keo.is-em .kt-keo-ben:first-child { transform: translateX(-6px) rotate(-6deg); }
+.kt-keo.is-may .kt-keo-ben.is-may { transform: translateX(6px) rotate(6deg); }
+.kt-keo-san { position: relative; flex: 1; height: 60px; overflow: hidden; }
+.kt-keo-vach { position: absolute; left: 50%; top: 4px; bottom: 4px; border-left: 4px dashed #b8432f; transform: translateX(-2px); }
+.kt-keo-day {
+  position: absolute; left: -45%; right: -45%; top: 50%; height: 12px; margin-top: -6px; border-radius: 6px;
+  background: repeating-linear-gradient(60deg, #c89a5b 0 8px, #a7744a 8px 14px); border: 2px solid #2b1d3a;
+  transform: translateX(var(--x)); transition: transform .6s cubic-bezier(.3, 1.4, .5, 1);
+}
+.kt-keo-co { position: absolute; left: 50%; bottom: 6px; transform: translateX(-30%); font-style: normal; font-size: 2rem; line-height: 1; }
+
+.kt-choi-toc { background: radial-gradient(circle at 50% 50%, rgba(233, 162, 59, .14) 0 2px, transparent 2.5px) 0 0 / 26px 26px, linear-gradient(180deg, #fff4dc 0%, #fbe6c4 100%); }
+.kt-toc { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
+.kt-toc .kt-dang-o { width: 34px; height: 34px; font-size: .9rem; }
+.kt-toc-dem { display: flex; align-items: center; gap: 10px; width: min(620px, 100%); font-weight: 800; }
+.kt-toc-cat { font-size: 1.8rem; animation: kt-toc-xoay 2s ease-in-out infinite; }
+.kt-toc-dem.is-dung-lai .kt-toc-cat { animation: none; opacity: .5; }
+.kt-toc-ray { flex: 1; height: 18px; border-radius: 999px; background: #fff8ec; border: 3px solid #2b1d3a; overflow: hidden; }
+.kt-toc-ray i { display: block; height: 100%; width: calc(var(--p) * 100%); background: linear-gradient(90deg, #3fbf7f, #9fd27a); transition: width .15s linear; }
+.kt-toc-dem.is-gap .kt-toc-ray i { background: linear-gradient(90deg, #e63946, #ff9a3c); }
+.kt-toc-dem.is-gap b { color: var(--kt-do); }
+.kt-toc-dem b { min-width: 5.5em; text-align: right; }
+.kt-toc-lien { padding: 2px 14px; border-radius: 999px; background: #ffe1c2; border: 2px solid #2b1d3a; font-weight: 800; }
+@keyframes kt-toc-xoay { 0%, 70% { transform: none; } 85%, 100% { transform: rotate(180deg); } }
+@media (prefers-reduced-motion: reduce) { .kt-toc-cat, .kt-tau-toa.is-dang { animation: none; } }
+
+/* ---------- dong bo 10 cau moi luot (2026-12-09) ---------- */
+.kt-h2-phu { font-size: .78em; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--kt-nhat); }
+/* hop qua: 12 hop, 4 cot */
+.kt-hop-wrap { --o: min(calc((100vh - 270px) / 3), 15vw, 176px); }
+.kt-hop-luoi { grid-template-columns: repeat(4, var(--o)); }
+/* leo thang 10 bac: bac gon */
+.kt-bacs.is-10 { gap: 5px; padding: 6px 18px; }
+.kt-bacs.is-10 .kt-bac { padding: 3px 12px; }
+.kt-bacs.is-10 .kt-bac-so { width: 25px; height: 25px; font-size: .85rem; }
+.kt-bacs.is-10 .kt-bac-ten { font-size: .8rem; }
+.kt-bacs.is-10 .kt-bac-diem { font-size: 1.15rem; }
+.kt-bacs.is-10 .kt-bac.is-dang { transform: scale(1.03); }
+.kt-bac.is-qua { opacity: .9; }
+.kt-choi-thang .kt-thang-cup { width: clamp(64px, 6vw, 84px); }
+/* boc tham: 10 la, 5 moi hang */
+.kt-la-hang { max-width: 840px; }
+.kt-la-hang .kt-la-o { width: clamp(100px, 9.5vw, 150px); min-height: 70px; }
+/* vong quay: 10 luot, 2 cot */
+.kt-quay-ben { width: min(380px, 100%); }
+.kt-quay-hang { grid-template-columns: 1fr 1fr; gap: 6px; }
+.kt-quay-o { min-height: 38px; padding: 4px 10px; font-size: .84rem; border-left-width: 7px; }
+/* do min nam ngang 10 cot */
+.kt-min.is-ngang { --o: min(calc((100vw - 330px) / 12.5), calc((100vh - 440px) / 3), 80px); flex-direction: column; gap: 14px; }
+.kt-min-bai.is-ngang { flex-direction: row; align-items: center; gap: 4px; padding: 12px 14px; }
+.kt-min-bai.is-ngang .kt-min-hang { flex-direction: column; gap: 6px; padding: 6px 4px; }
+.kt-min-bai.is-ngang .kt-min-so { width: auto; }
+.kt-min-bai.is-ngang .kt-min-dau, .kt-min-bai.is-ngang .kt-min-dich { flex-direction: column; padding: 8px 6px; border-radius: 16px; font-size: .85rem; }
+.kt-min-ben.is-ngang { width: min(900px, 100%); flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 6px 18px; }
+.kt-min-ben.is-ngang .kt-hop-moi { margin: 0; font-size: 1.1rem; }
+.kt-min-ben.is-ngang .kt-quay-luat { flex-basis: 100%; }
+/* phi tieu: 10 mui */
+.kt-tieu-con { flex-wrap: wrap; justify-content: center; font-size: 1.35rem; gap: 3px; max-width: 300px; }
+.kt-la-hang { max-width: none; gap: 8px; }
+.kt-la-hang .kt-la-o { width: clamp(78px, 7.6vw, 112px); min-height: 56px; padding: 5px; font-size: .78rem; border-top-width: 6px; }

@@ -582,22 +582,27 @@
   var LIST_KEY = 'hyv_ufo_lists';
   var PREF_KEY = 'hyv_kt_pref';
   var MAU = ['#e0644f', '#e8a33d', '#4f9d69', '#3f88c5', '#9b6bc7', '#d4588f', '#2fa3a0', '#c77d3a', '#6c7fd8', '#b8574a'];
-  var MAU_HOP = ['#b8432f', '#e9a23b', '#2f8a57', '#c75b3a', '#d4882a', '#3d7f68', '#9e3a2a', '#e0a040', '#4a8c5c'];
+  var MAU_HOP = ['#b8432f', '#e9a23b', '#2f8a57', '#c75b3a', '#d4882a', '#3d7f68', '#9e3a2a', '#e0a040', '#4a8c5c', '#b85a7a', '#5a7fb8', '#8a6a2f'];
 
   var MODE = {
-    hop: { ic: '🎁', sp: 'm-hop', ten: 'Hộp quà bí mật', mo: '9 hộp quà đánh số — mỗi hộp một câu, có hộp ⭐ nhân đôi điểm.' },
-    thang: { ic: '🏆', sp: 'm-thang', ten: 'Leo thang triệu phú', mo: '5 bậc khó dần, 2 quyền trợ giúp; sai thì rơi về bậc an toàn.' },
-    ghe: { ic: '🔥', sp: 'm-ghe', ten: 'Ghế nóng', mo: 'Thẻ từ vựng dồn dập — trả lời được bao nhiêu từ trước khi hết giờ?' },
-    boc: { ic: '🎴', sp: 'm-boc', ten: 'Bốc thăm nhiệm vụ', mo: 'Bốc lá thăm từ 4 chồng nhiệm vụ, mỗi lá chấm 0–3 điểm.' },
-    dang: { ic: '📋', sp: 'm-dang', ten: 'Kiểm tra theo dạng', mo: 'Cô chọn dạng bài (xếp câu, dịch câu, điền từ…) và số câu — hỏi lần lượt.' },
-    quay: { ic: '🎡', sp: 'm-quay', ten: 'Vòng quay dạng câu', mo: 'Quay bánh xe: dừng ở dạng nào làm dạng đó, có ô ⭐ nhân đôi.' },
-    min: { ic: '💣', sp: 'm-min', ten: 'Dò mìn', mo: 'Vượt bãi mìn từng hàng: đúng cắm cờ tiến lên, sai thì 💥 mất 1 trong 3 mạng.' },
-    kb: { ic: '💎', sp: 'm-kb', ten: 'Săn kho báu', mo: 'Mỗi câu đúng lật 1 chữ Hán của từ khoá bí mật — giải được từ khoá là mở rương.' },
-    lat: { ic: '🃏', sp: 'm-lat', ten: 'Lật thẻ ghép đôi', mo: 'Lật 2 thẻ một lần, ghép chữ Hán với nghĩa — nhớ vị trí để ghép hết các cặp.' },
-    tieu: { ic: '🎯', sp: 'm-tieu', ten: 'Phi tiêu', mo: 'Em tự chọn vòng: ngoài dễ 1 điểm, giữa 2, hồng tâm khó 3 — trả lời đúng là trúng.' },
-    co: { ic: '🎲', sp: 'm-co', ten: 'Đường về đích', mo: 'Gieo xúc xắc, trả lời câu ở ô định tới — đúng mới được đi. Về đích trước khi hết lượt!' }
+    hop: { ic: '🎁', sp: 'm-hop', ten: 'Hộp quà bí mật', mo: '12 hộp quà — mở 10 hộp, mỗi hộp một câu; có hộp ⭐ nhân đôi điểm.' },
+    thang: { ic: '🏆', sp: 'm-thang', ten: 'Leo thang triệu phú', mo: '10 bậc khó dần, 10 câu, 2 quyền trợ giúp: đúng leo 1 bậc, sai đứng yên.' },
+    ghe: { ic: '🔥', sp: 'm-ghe', ten: 'Ghế nóng', mo: '10 thẻ từ vựng dồn dập — làm hết 10 thẻ trước khi hết giờ!' },
+    boc: { ic: '🎴', sp: 'm-boc', ten: 'Bốc thăm nhiệm vụ', mo: 'Bốc 10 lá thăm từ 4 chồng nhiệm vụ, mỗi lá chấm 0–3 điểm.' },
+    dang: { ic: '📋', sp: 'm-dang', ten: 'Kiểm tra theo dạng', mo: 'Cô chọn dạng bài (xếp câu, dịch câu, điền từ…) — hỏi lần lượt 10 câu.' },
+    quay: { ic: '🎡', sp: 'm-quay', ten: 'Vòng quay dạng câu', mo: '10 lượt quay bánh xe: dừng ở dạng nào làm dạng đó, có ô ⭐ nhân đôi.' },
+    min: { ic: '💣', sp: 'm-min', ten: 'Dò mìn', mo: '10 câu vượt 10 cột mìn: đúng cắm cờ tiến lên, sai thì 💥 nổ, chọn ô khác.' },
+    kb: { ic: '💎', sp: 'm-kb', ten: 'Săn kho báu', mo: '10 câu, mỗi câu đúng lật 1 chữ Hán của từ khoá bí mật — cuối lượt giải từ khoá.' },
+    lat: { ic: '🃏', sp: 'm-lat', ten: 'Lật thẻ ghép đôi', mo: 'Lật 2 thẻ một lần, ghép 10 cặp chữ Hán – nghĩa — nhớ vị trí để ghép hết.' },
+    tieu: { ic: '🎯', sp: 'm-tieu', ten: 'Phi tiêu', mo: '10 phi tiêu, em tự chọn vòng: ngoài dễ 1 điểm, giữa 2, hồng tâm khó 3.' },
+    co: { ic: '🎲', sp: 'm-co', ten: 'Đường về đích', mo: '10 lượt gieo xúc xắc, trả lời câu ở ô định tới — đúng mới được đi.' },
+    tau: { ic: '🚂', sp: 'm-tau', ten: 'Đoàn tàu 10 toa', mo: '10 câu trộn đủ dạng, dễ trước khó sau — mỗi câu đúng chất hàng lên một toa.' },
+    keo: { ic: '🪢', sp: 'm-keo', ten: 'Kéo co với Rồng con', mo: '10 câu: đúng thì em kéo dây về mình, sai thì Rồng con kéo lại. Hết câu bên nào dẫn thì thắng.' },
+    toc: { ic: '⏳', sp: 'm-toc', ten: 'Nhanh tay 10 câu', mo: '10 câu, mỗi câu có đồng hồ cát đếm ngược — hết giờ tính sai. Giữ chuỗi đúng 🔥 thật dài!' }
   };
-  var MODE_DS = ['hop', 'thang', 'ghe', 'boc', 'dang', 'quay', 'min', 'kb', 'lat', 'tieu', 'co'];
+  // 2026-12-09 co giao: moi tro deu dung 10 cau moi luot goi hoc sinh
+  var SO_CAU = 10;
+  var MODE_DS = ['hop', 'thang', 'ghe', 'boc', 'dang', 'quay', 'min', 'kb', 'lat', 'tieu', 'co', 'tau', 'keo', 'toc'];
   // Mau tung dang tren vong quay
   var MAU_LOAI = { nghechu: '#7a5cc2', hoinguoc: '#a8582b', doc: '#3f7fb5', nghia: '#2fa3a0', viet: '#6c7fd8', noi: '#4f9d69', nghe: '#9b6bc7', nguphap: '#d48a1f',
     dien: '#e0644f', xepcau: '#c77d3a', sualoi: '#b8432f', dichtv: '#2f8a57', dich: '#3d7f68', datcau: '#d4588f', hoidap: '#8e5a3c' };
@@ -629,7 +634,7 @@
     built: false, sound: true,
     goc: null, P: null, loai: [], nhan: '', ky: '',
     src: '', roundSrc: '', classes: [], kids: [], round: {}, absent: {}, dangTai: false, loiDs: '',
-    mode: 'hop', hopSo: 3, gheGiay: 60, gheMuc: 8, bocSo: 3, dangSo: 5, dangLoai: ['xepcau', 'dich'], quaySo: 4, minHang: 4, latCap: 6, tieuSo: 4, coLuot: 5,
+    mode: 'hop', gheGiay: 60, dangLoai: ['xepcau', 'dich'], tocGiay: 15,
     nho: { da: {}, luot: {}, loai: {} }, log: [], luotSo: 0,
     pha: 'sanh', cur: null, van: 0, dk: [], busy: false, soCu: '', soMs: 0
   };
@@ -765,25 +770,16 @@
 
   /* ---------------- luu lua chon ---------------- */
   function luuPref() {
-    ghiLS(PREF_KEY, { src: S.src, mode: S.mode, hopSo: S.hopSo, gheGiay: S.gheGiay, gheMuc: S.gheMuc, bocSo: S.bocSo,
-      dangSo: S.dangSo, dangLoai: S.dangLoai, quaySo: S.quaySo, minHang: S.minHang, latCap: S.latCap, tieuSo: S.tieuSo, coLuot: S.coLuot, sound: S.sound });
+    ghiLS(PREF_KEY, { src: S.src, mode: S.mode, gheGiay: S.gheGiay, dangLoai: S.dangLoai, tocGiay: S.tocGiay, sound: S.sound });
   }
   function napPref() {
     var p = docLS(PREF_KEY, {});
     S.src = typeof p.src === 'string' ? p.src : '';
     S.mode = MODE[p.mode] ? p.mode : 'hop';
-    S.hopSo = p.hopSo >= 2 && p.hopSo <= 4 ? p.hopSo : 3;
     S.gheGiay = [30, 60, 90].indexOf(p.gheGiay) >= 0 ? p.gheGiay : 60;
-    S.gheMuc = [5, 8, 10, 12].indexOf(p.gheMuc) >= 0 ? p.gheMuc : 8;
-    S.bocSo = p.bocSo >= 2 && p.bocSo <= 4 ? p.bocSo : 3;
-    S.dangSo = [3, 5, 7, 10].indexOf(p.dangSo) >= 0 ? p.dangSo : 5;
     S.dangLoai = Array.isArray(p.dangLoai) && p.dangLoai.length ? p.dangLoai.filter(function (l) { return TEN_LOAI[l]; }) : ['xepcau', 'dich'];
     if (!S.dangLoai.length) S.dangLoai = ['xepcau', 'dich'];
-    S.quaySo = p.quaySo >= 3 && p.quaySo <= 5 ? p.quaySo : 4;
-    S.minHang = p.minHang >= 3 && p.minHang <= 5 ? p.minHang : 4;
-    S.latCap = [4, 6, 8].indexOf(p.latCap) >= 0 ? p.latCap : 6;
-    S.tieuSo = p.tieuSo >= 3 && p.tieuSo <= 5 ? p.tieuSo : 4;
-    S.coLuot = p.coLuot >= 4 && p.coLuot <= 6 ? p.coLuot : 5;
+    S.tocGiay = [10, 15, 20, 30].indexOf(p.tocGiay) >= 0 ? p.tocGiay : 15;
     S.sound = p.sound !== false;
   }
 
@@ -1191,9 +1187,9 @@
   /* =================== TRO 1: HOP QUA BI MAT =================== */
   var HOP = {
     bat: function () {
-      var t = tron(['de', 'de', 'de', 'vua', 'vua', 'vua', 'kho', 'kho', 'sao']);
+      var t = tron(['de', 'de', 'de', 'de', 'vua', 'vua', 'vua', 'vua', 'kho', 'kho', 'kho', 'sao']);
       S.cur.g = { hop: t.map(function (x) { return { tier: x, q: null, kq: null, mo: false, diem: 0, saoKho: 0 }; }),
-        can: S.hopSo, dang: -1, q: null, lo: false, chon: -1, doi: 1, khoa: false, cho: false };
+        can: SO_CAU, dang: -1, q: null, lo: false, chon: -1, doi: 1, khoa: false, cho: false };
       HOP.ve();
     },
     soMo: function (g) { return g.hop.filter(function (h) { return h.mo; }).length; },
@@ -1224,7 +1220,7 @@
       }).join('') + '</div>';
       var ben = '<div class="kt-hop-ben"><p class="kt-hop-dem"><b>' + so + '</b>/' + g.can + ' hộp đã mở</p>' +
         '<p class="kt-hop-luat">' + hinh('candy') + ' Dễ 1 điểm · ' + hinh('clover') + ' Vừa 2 điểm<br>' + hinh('chili') + ' Khó 3 điểm · ' + hinh('star') + ' May mắn ×2</p>' +
-        (g.dang < 0 && !het ? '<p class="kt-hop-moi">Chọn một hộp quà!<br><small>Bấm vào hộp hoặc gõ số 1–9</small></p>' : '') + '</div>';
+        (g.dang < 0 && !het ? '<p class="kt-hop-moi">Chọn một hộp quà!<br><small>Bấm vào hộp (gõ 1–9, 0 = hộp 10)</small></p>' : '') + '</div>';
       var cau = '';
       if (g.dang >= 0) {
         var h = g.hop[g.dang], tr = HOP_TIER[h.tier];
@@ -1300,7 +1296,7 @@
     },
     phim: function (e, k, g) {
       if (g.dang < 0) {
-        if (e.key >= '1' && e.key <= '9' && e.key.length === 1) { HOP.mo(+e.key - 1); return true; }
+        if (e.key >= '0' && e.key <= '9' && e.key.length === 1) { HOP.mo(e.key === '0' ? 9 : +e.key - 1); return true; }
         return false;
       }
       return phimCau(e, k, g, function (v) { HOP.cham(v); }, true) || (k === 'x' && (HOP.doiCau(), true));
@@ -1322,43 +1318,46 @@
   }
 
   /* =================== TRO 2: LEO THANG TRIEU PHU =================== */
+  // 2026-12-09: 10 bac (moi bac 1 diem), dung 10 cau: dung leo 1 bac, sai dung yen va hoi cau khac cung do kho.
+  var BAC10 = [];
+  for (var bi = 0; bi < SO_CAU; bi++) {
+    var bg = BAC[Math.min(BAC.length - 1, Math.floor(bi * BAC.length / SO_CAU))];
+    BAC10.push({ diem: bi + 1, kho: bg.kho, loai: bg.loai, ten: bg.ten });
+  }
   var THANG = {
     bat: function () {
-      S.cur.g = { bac: 0, giu: 0, q: null, lo: false, chon: -1, an50: null, goiY: false, da50: false, daBan: false,
-        banHet: 0, khoa: false, cho: false, tb: '', roi: false, dungO: -1 };
+      S.cur.g = { bac: 0, so: 0, ds: [], q: null, lo: false, chon: -1, an50: null, goiY: false, da50: false, daBan: false,
+        banHet: 0, khoa: false, cho: false, tb: '', sai: false };
       THANG.cau();
     },
     cau: function () {
-      var g = S.cur.g, b = BAC[g.bac];
+      var g = S.cur.g, b = BAC10[Math.min(g.bac, SO_CAU - 1)];
       g.q = cauTheo(b.kho, b.loai);
       g.lo = false; g.chon = -1; g.an50 = null; g.goiY = false; g.tb = '';
       THANG.ve(true);
       if (g.q && g.q.tuDoc === 'de') docTrung(g.q.doc);
     },
     ve: function (moi) {
-      var g = S.cur.g, b = BAC[g.bac];
-      var thang = '<ol class="kt-bacs">' + BAC.map(function (x, i) { return i; }).reverse().map(function (i) {
-        var x = BAC[i];
-        var cls = i < g.bac || (i === g.bac && g.giu >= x.diem && !g.roi) ? ' is-qua' : i === g.bac ? ' is-dang' : '';
-        return '<li class="kt-bac' + cls + (x.an ? ' is-an' : '') + '"><span class="kt-bac-so">' + (i + 1) + '</span>' +
-          '<span class="kt-bac-ten">' + esc(x.ten) + (x.an ? ' <em title="Bậc an toàn">' + hinh('shield') + '</em>' : '') + '</span>' +
-          '<b class="kt-bac-diem">' + x.diem + '</b></li>';
+      var g = S.cur.g;
+      var thang = '<ol class="kt-bacs is-10">' + BAC10.map(function (x, i) { return i; }).reverse().map(function (i) {
+        var x = BAC10[i];
+        var cls = i < g.bac ? ' is-qua' : i === g.bac ? ' is-dang' : '';
+        return '<li class="kt-bac' + cls + '"><span class="kt-bac-so">' + (i + 1) + '</span>' +
+          '<span class="kt-bac-ten">' + esc(x.ten) + '</span><b class="kt-bac-diem">' + x.diem + '</b></li>';
       }).join('') + '</ol>';
       var tg = '<div class="kt-tg">' +
         '<button type="button" class="kt-tg-nut" data-k="tg50"' + (g.da50 || g.cho || g.khoa ? ' disabled' : '') + ' title="' +
           (g.q && g.q.luaChon ? 'Bỏ bớt 2 đáp án sai' : 'Hiện một gợi ý') + '">50:50 <kbd>5</kbd></button>' +
         '<button type="button" class="kt-tg-nut" data-k="tgBan"' + (g.daBan || g.cho || g.khoa ? ' disabled' : '') + '>👥 Hỏi bạn cùng bàn <kbd>H</kbd></button>' +
         '<span class="kt-tg-dem" id="ktBan"' + (g.banHet ? '' : ' hidden') + '></span>' +
-        '<span class="kt-bar-gap"></span>' +
-        '<button type="button" class="kt-tg-dung" data-k="dungLai"' + (g.cho || g.khoa ? ' disabled' : '') + '>✋ Dừng lại, giữ ' + g.giu + ' điểm <kbd>G</kbd></button>' +
       '</div>';
       var cau = g.q ? htmlCau(g.q, { lo: g.lo, chon: g.chon, moi: moi, an50: g.an50, goiY: g.goiY, khoa: g.khoa || g.cho,
-        nhan: 'Bậc ' + (g.bac + 1) + ' · ' + b.diem + ' điểm' }) : '<p class="kt-trong-cau">Không có câu cho bậc này.</p>';
-      var tb = g.tb ? '<p class="kt-thang-tb' + (g.roi ? ' is-roi' : '') + '">' + esc(g.tb) + '</p>' : '';
+        nhan: 'Câu ' + Math.min(g.so + 1, SO_CAU) + '/' + SO_CAU + ' · bậc ' + Math.min(g.bac + 1, SO_CAU) }) : '<p class="kt-trong-cau">Không có câu cho bậc này.</p>';
+      var tb = g.tb ? '<p class="kt-thang-tb' + (g.sai ? ' is-roi' : '') + '">' + esc(g.tb) + '</p>' : '';
       man.innerHTML = khung('thang', '<div class="kt-thang"><div class="kt-thang-giua">' + tg + cau + tb + thanhCham(g, 'thang') + '</div>' +
-        '<aside class="kt-thang-ben">' + hinh('trophy', 'kt-thang-cup') + thang + '<p class="kt-thang-giu">Đang giữ <b>' + g.giu + '</b> điểm</p>' +
-        '<p class="kt-thang-meo">' + hinh('shield') + ' Qua bậc 2 thì có trả lời sai vẫn giữ 4 điểm.</p></aside></div>',
-        'Bậc <b>' + (g.bac + 1) + '</b>/5 · đang giữ <b>' + g.giu + '</b> điểm');
+        '<aside class="kt-thang-ben">' + hinh('trophy', 'kt-thang-cup') + thang + '<p class="kt-thang-giu">Đã leo <b>' + g.bac + '</b>/' + SO_CAU + ' bậc</p>' +
+        '<p class="kt-thang-meo">Đúng leo 1 bậc · sai đứng yên, hỏi câu khác cùng độ khó.</p></aside></div>',
+        'Câu <b>' + Math.min(g.so + 1, SO_CAU) + '</b>/' + SO_CAU + ' · bậc <b>' + g.bac + '</b>/' + SO_CAU);
       THANG.demBan();
       if (g.lo) man.scrollTop = man.scrollHeight;
       phimTat();
@@ -1405,53 +1404,35 @@
     cham: function (v) {
       var g = S.cur.g;
       if (!g.q || g.khoa || g.cho) return;
-      var daLo = g.lo;
+      var daLo = g.lo, dung = v === 1;
       g.lo = true;
       if (!daLo && g.q.tuDoc === 'dap') docTrung(g.q.doc);
       g.banHet = 0;
-      if (v === 1) {
-        g.giu = BAC[g.bac].diem;
-        if (g.bac === BAC.length - 1) {
-          g.tb = '🏆 Chinh phục đỉnh thang — 10 điểm!';
-          sndKen();
-          g.cho = true; g.choNhan = 'Xem kết quả'; g.tiep = ketThuc;
-        } else {
-          g.tb = '✓ Chính xác! Giữ ' + g.giu + ' điểm — lên bậc ' + (g.bac + 2);
-          sndDung();
-          g.cho = true; g.choNhan = 'Lên bậc ' + (g.bac + 2); g.tiep = function () { g.bac++; THANG.cau(); };
-        }
-      } else {
-        g.roi = true;
-        g.dungO = g.bac;
-        g.giu = g.giu >= 4 ? 4 : 0;
-        g.tb = g.giu ? '🛡️ Chưa đúng — rơi về bậc an toàn, giữ 4 điểm' : '✗ Chưa đúng — chưa qua bậc an toàn nên chưa có điểm';
-        sndSai();
-        g.cho = true; g.choNhan = 'Xem kết quả'; g.tiep = ketThuc;
-      }
+      g.so++;
+      g.ds.push({ q: g.q, dung: dung });
+      g.sai = !dung;
+      if (dung) { g.bac++; sndDung(); } else sndSai();
+      var xong = g.so >= SO_CAU;
+      g.tb = dung ? (g.bac >= SO_CAU ? '🏆 Chinh phục đỉnh thang — 10/10 bậc!' : '✓ Chính xác! Đã leo ' + g.bac + '/' + SO_CAU + ' bậc')
+        : '✗ Chưa đúng — đứng yên ở bậc ' + g.bac + (xong ? '' : ', thử câu khác');
+      if (xong && g.bac >= SO_CAU) sndKen();
+      g.cho = true;
+      g.choNhan = xong ? 'Xem kết quả' : 'Câu ' + (g.so + 1) + '/' + SO_CAU;
+      g.tiep = xong ? ketThuc : function () { g.sai = false; THANG.cau(); };
       THANG.ve();
     },
-    dungLai: function () {
-      var g = S.cur.g;
-      if (g.cho || g.khoa) return;
-      g.dungO = g.bac;
-      g.dungTay = true;
-      ketThuc();
-    },
     ket: function () {
-      var g = S.cur.g, qua = 0;
-      BAC.forEach(function (x) { if (g.giu >= x.diem && !g.roi) qua++; });
-      if (g.roi) qua = g.dungO;
-      var ly = g.roi ? 'Trả lời chưa đúng ở bậc ' + (g.dungO + 1) + (g.giu ? ' → rơi về bậc an toàn 🛡️' : '')
-        : g.dungTay ? '✋ Dừng lại ở bậc ' + (g.bac + 1) + ', giữ điểm'
-        : g.giu === 10 ? '🏆 Leo hết 5 bậc!' : 'Dừng lượt ở bậc ' + (g.bac + 1);
-      var ct = '<p class="kt-kq-cong">' + ly + '</p><p class="kt-kq-cong">Qua <b>' + qua + '</b>/5 bậc · giữ <b>' + g.giu + '</b> điểm' +
-        (g.da50 || g.daBan ? ' · đã dùng trợ giúp: ' + [g.da50 ? '50:50' : '', g.daBan ? 'hỏi bạn' : ''].filter(Boolean).join(', ') : '') + '</p>';
-      return { diem: g.giu, ct: ct };
+      var g = S.cur.g;
+      var ct = '<p class="kt-kq-cong">' + (g.bac >= SO_CAU ? '🏆 Leo hết 10 bậc!' : '🏆 Leo được <b>' + g.bac + '</b>/' + SO_CAU + ' bậc') +
+        (g.da50 || g.daBan ? ' · đã dùng trợ giúp: ' + [g.da50 ? '50:50' : '', g.daBan ? 'hỏi bạn' : ''].filter(Boolean).join(', ') : '') + '</p>' +
+        '<ul class="kt-kq-ds">' + g.ds.map(function (x, i) {
+          return '<li><span>' + (i + 1) + '. ' + esc(x.q.tieuDe) + '</span><b>' + (x.dung ? '✓ Lên bậc' : '✗ Đứng yên') + '</b></li>';
+        }).join('') + '</ul>';
+      return { diem: Math.min(10, g.bac), ct: ct };
     },
     phim: function (e, k, g) {
       if (k === '5') { THANG.tg50(); return true; }
       if (k === 'h') { THANG.tgBan(); return true; }
-      if (k === 'g') { THANG.dungLai(); return true; }
       return phimCau(e, k, g, function (v) { THANG.cham(v); }, false);
     }
   };
@@ -1461,7 +1442,7 @@
   var GHE_LENH = { doc: 'Đọc to', nghia: 'Nghĩa là gì?', viet: 'Nói chữ Hán' };
   var GHE = {
     bat: function () {
-      S.cur.g = { giay: S.gheGiay, muc: S.gheMuc, chay: false, xong: false, conMs: S.gheGiay * 1000, tLast: 0,
+      S.cur.g = { giay: S.gheGiay, muc: SO_CAU, du: false, chay: false, xong: false, conMs: S.gheGiay * 1000, tLast: 0,
         dung: 0, sai: 0, bo: 0, sot: [], the: null, i: 0, xem: false, truoc: null, nhay: '' };
       GHE.moi();
       GHE.ve();
@@ -1496,9 +1477,9 @@
       if (!el) return;
       var q = g.the, h;
       if (!q) h = '<p class="kt-ghe-lenh">Không có từ vựng.</p>';
-      else if (g.xong) h = '<p class="kt-ghe-het">⏰ Hết giờ!</p>';
+      else if (g.xong) h = '<p class="kt-ghe-het">' + (g.du ? '🎉 Xong 10 thẻ!' : '⏰ Hết giờ!') + '</p>';
       else if (!g.chay && g.conMs === g.giay * 1000) {
-        h = '<p class="kt-ghe-lenh">' + g.giay + ' giây · mục tiêu ' + g.muc + ' từ</p>' +
+        h = '<p class="kt-ghe-lenh">' + g.giay + ' giây · ' + g.muc + ' thẻ</p>' +
           '<button type="button" class="kt-go" data-k="gheBat">🔥 Bắt đầu <kbd>Space</kbd></button>' +
           '<p class="kt-ghe-meo">Thầy/cô bấm → đúng · ← sai · ↓ bỏ qua — thẻ qua ngay lập tức.</p>';
       } else {
@@ -1518,7 +1499,7 @@
       $('#ktTruoc').innerHTML = t ? 'Vừa rồi: <b class="zh">' + esc(t.tu.zh) + '</b> ' + esc(t.tu.py) + ' · ' + esc(t.tu.vn) : '&nbsp;';
       $('#ktGheDem').innerHTML =
         '<span class="is-dung">✓ <b>' + g.dung + '</b></span><span class="is-sai">✗ <b>' + g.sai + '</b></span><span class="is-bo">⤼ <b>' + g.bo + '</b></span>' +
-        '<span class="kt-ghe-muc">Mục tiêu ' + g.muc + ' từ = 10 điểm<br>Hiện tại: <b>' + Math.min(10, Math.round(10 * g.dung / g.muc)) + '</b> điểm</span>';
+        '<span class="kt-ghe-muc">Thẻ <b>' + Math.min(g.muc, g.dung + g.sai + g.bo + (g.xong ? 0 : 1)) + '</b>/' + g.muc + '<br>Đúng 1 thẻ = 1 điểm</span>';
     },
     veGio: function () {
       var g = S.cur.g, v = $('#ktVong'), s = $('#ktGiay');
@@ -1566,15 +1547,23 @@
       if (kieu === 'dung') sndDung(); else if (kieu === 'sai') sndSai(); else sndBo();
       g.truoc = g.the;
       g.nhay = kieu;
+      if (g.dung + g.sai + g.bo >= g.muc) {
+        g.chay = false; g.xong = true; g.du = true;
+        S.dk.forEach(clearInterval); S.dk = [];
+        sndKen();
+        GHE.veThe();
+        sau(1200, ketThuc);
+        return;
+      }
       GHE.moi();
       GHE.veThe();
     },
     ket: function () {
       var g = S.cur.g;
-      var d = Math.min(10, Math.round(10 * g.dung / g.muc));
+      var d = Math.min(10, Math.round(10 * g.dung / g.muc)), conLai = g.muc - g.dung - g.sai - g.bo;
       var sot = {}, ds = [];
       g.sot.forEach(function (x) { if (!sot[x.zh]) { sot[x.zh] = 1; ds.push(x); } });
-      var ct = '<p class="kt-kq-cong">✓ Đúng <b>' + g.dung + '</b> · ✗ Sai <b>' + g.sai + '</b> · ⤼ Bỏ qua <b>' + g.bo + '</b> · mục tiêu ' + g.muc + ' từ</p>' +
+      var ct = '<p class="kt-kq-cong">✓ Đúng <b>' + g.dung + '</b> · ✗ Sai <b>' + g.sai + '</b> · ⤼ Bỏ qua <b>' + g.bo + '</b>' + (conLai > 0 ? ' · ⏰ hết giờ, còn ' + conLai + ' thẻ chưa làm' : '') + '</p>' +
         (ds.length ? '<p class="kt-kq-sot-nhan">Từ cần ôn lại:</p><div class="kt-kq-sot">' + ds.map(function (x) {
           return '<span class="kt-sot is-' + x.kieu + '"><b class="zh">' + esc(x.zh) + '</b> ' + esc(x.py) + ' · ' + esc(x.vn) + '</span>';
         }).join('') + '</div>' : '<p class="kt-kq-cong">Không sót từ nào! 🎉</p>');
@@ -1594,7 +1583,7 @@
   function CHONG_LOAI(c) { return chonLoai(S.P, c.loai, S.nho) || chonLoai(S.P, c.du || [], S.nho); }
   var BOC = {
     bat: function () {
-      S.cur.g = { chong: CHONG.filter(chongCo), can: S.bocSo, la: [], dang: -1, q: null, lo: false, chon: -1, xao: true, khoa: false, cho: false };
+      S.cur.g = { chong: CHONG.filter(chongCo), can: SO_CAU, la: [], dang: -1, q: null, lo: false, chon: -1, xao: true, khoa: false, cho: false };
       BOC.ve();
       sndXao();
       sau(giamChuyenDong() ? 100 : 1500, function () { S.cur.g.xao = false; BOC.ve(); });
@@ -1689,7 +1678,7 @@
   }
   var DANG = {
     bat: function () {
-      S.cur.g = { n: S.dangSo, i: 0, kq: [], ds: [], q: null, lo: false, chon: -1, doi: 1, khoa: false, cho: false };
+      S.cur.g = { n: SO_CAU, i: 0, kq: [], ds: [], q: null, lo: false, chon: -1, doi: 1, khoa: false, cho: false };
       DANG.cau();
     },
     cau: function () {
@@ -1768,7 +1757,7 @@
   }
   var QUAY = {
     bat: function () {
-      S.cur.g = { seg: quaySeg(), can: S.quaySo, luot: [], goc: 0, dangQuay: false, dang: -1, q: null, lo: false, chon: -1, khoa: false, cho: false };
+      S.cur.g = { seg: quaySeg(), can: SO_CAU, luot: [], goc: 0, dangQuay: false, dang: -1, q: null, lo: false, chon: -1, khoa: false, cho: false };
       QUAY.ve();
     },
     tinh: function (g) {
@@ -1882,22 +1871,20 @@
   };
 
   /* =================== TRO 7: DO MIN =================== */
-  // Bai min nhieu hang, moi hang 3 o. Em chon 1 o -> tra loi: dung thi cam co, len hang tren;
-  // sai thi min no, mat 1 mang va chon o khac cung hang. Het 3 mang la dung cuoc.
-  var MANG = 3;
+  // 2026-12-09: bai min nam ngang 10 cot, moi cot 3 o A · B · C; dung 10 cau. Dung: cam co, sang cot ke.
+  // Sai: min no, van o cot do va chon o khac (no ca 3 o thi cot duoc rai min moi). Diem = so cot vuot qua.
   var MIN = {
     bat: function () {
       var h = [];
-      for (var i = 0; i < S.minHang; i++) h.push([0, 0, 0]); // 0 chua mo, 1 co (dung), 2 min no
-      S.cur.g = { hang: h, n: S.minHang, tren: 0, mang: MANG, dang: -1, q: null, lo: false, chon: -1, khoa: false, cho: false, het: false, ds: [] };
+      for (var i = 0; i < SO_CAU; i++) h.push([0, 0, 0]); // 0 chua mo, 1 co (dung), 2 min no
+      S.cur.g = { hang: h, n: SO_CAU, tren: 0, so: 0, dang: -1, q: null, lo: false, chon: -1, khoa: false, cho: false, het: false, ds: [] };
       MIN.ve();
     },
-    kho: function (g) { return Math.min(3, 1 + Math.floor(g.tren * 3 / g.n)); },
+    kho: function (g) { return Math.min(3, 1 + Math.floor(g.so * 3 / SO_CAU)); },
     ve: function (moi) {
-      var g = S.cur.g, tim = '';
-      for (var t = 0; t < MANG; t++) tim += hinh(t < g.mang ? 'heart' : 'heart-empty');
-      var bai = '<div class="kt-min-bai"><div class="kt-min-dich">' + hinh('goal') + ' Đích</div>';
-      for (var r = g.n - 1; r >= 0; r--) {
+      var g = S.cur.g;
+      var bai = '<div class="kt-min-bai is-ngang"><div class="kt-min-dau">' + hinh('kid') + ' Xuất phát</div>';
+      for (var r = 0; r < g.n; r++) {
         var dangO = r === g.tren && !g.het;
         bai += '<div class="kt-min-hang' + (dangO ? ' is-dang' : r < g.tren ? ' is-qua' : '') + '"><span class="kt-min-so">' + (r + 1) + '</span>';
         g.hang[r].forEach(function (v, c) {
@@ -1908,18 +1895,18 @@
         });
         bai += '</div>';
       }
-      bai += '<div class="kt-min-dau">' + hinh('kid') + ' Xuất phát</div></div>';
-      var ben = '<div class="kt-min-ben"><p class="kt-min-tim" aria-label="Còn ' + g.mang + ' mạng">' + tim + '</p>' +
-        '<p class="kt-min-tt">Đã vượt <b>' + g.tren + '</b>/' + g.n + ' hàng</p>' +
-        (g.dang < 0 && !g.het ? '<p class="kt-hop-moi">Chọn một ô ở hàng ' + (g.tren + 1) + '!<br><small>Bấm ô hoặc gõ A / B / C</small></p>' : '') +
-        '<p class="kt-quay-luat">Trả lời đúng: cắm cờ ' + hinh('flag') + ' và tiến lên. Trả lời sai: ' + hinh('boom') + ' mìn nổ, mất 1 mạng, chọn ô khác cùng hàng. Câu khó dần theo hàng.</p></div>';
+      bai += '<div class="kt-min-dich">' + hinh('goal') + ' Đích</div></div>';
+      var ben = '<div class="kt-min-ben is-ngang">' +
+        '<p class="kt-min-tt">Câu <b>' + Math.min(g.so + 1, SO_CAU) + '</b>/' + SO_CAU + ' · đã vượt <b>' + g.tren + '</b>/' + g.n + ' cột</p>' +
+        (g.dang < 0 && !g.het ? '<p class="kt-hop-moi">Chọn một ô ở cột ' + (g.tren + 1) + '!<br><small>Bấm ô hoặc gõ A / B / C</small></p>' : '') +
+        '<p class="kt-quay-luat">Đúng: cắm cờ ' + hinh('flag') + ' sang cột kế. Sai: ' + hinh('boom') + ' mìn nổ, chọn ô khác cùng cột. Câu khó dần; 10 câu, mỗi cột vượt qua 1 điểm.</p></div>';
       var cau = '';
       if (g.dang >= 0) {
-        cau = '<div class="kt-boc-cau"><div class="kt-boc-the"><p class="kt-boc-nhan">Hàng ' + (g.tren + 1) + ' · ô ' + 'ABC'.charAt(g.dang) + '</p>' +
+        cau = '<div class="kt-boc-cau"><div class="kt-boc-the"><p class="kt-boc-nhan">Câu ' + (g.so + 1) + '/' + SO_CAU + ' · cột ' + (g.tren + 1) + ' · ô ' + 'ABC'.charAt(g.dang) + '</p>' +
           htmlCau(g.q, { lo: g.lo, chon: g.chon, moi: moi, khoa: g.khoa }) + thanhCham(g, 'thang') + '</div></div>';
       }
-      man.innerHTML = khung('min', '<div class="kt-min">' + bai + ben + '</div>' + cau,
-        'Mạng: <b>' + g.mang + '</b> · Hàng <b>' + g.tren + '</b>/' + g.n);
+      man.innerHTML = khung('min', '<div class="kt-min is-ngang">' + bai + ben + '</div>' + cau,
+        'Câu <b>' + Math.min(g.so + 1, SO_CAU) + '</b>/' + SO_CAU + ' · cột <b>' + g.tren + '</b>/' + g.n);
       cuonCham('.kt-boc-cau', g);
       phimTat();
     },
@@ -1938,25 +1925,27 @@
       if (g.dang < 0 || g.khoa || g.cho) return;
       var daLo = g.lo, dung = v >= 1, c = g.dang;
       g.ds.push({ q: g.q, dung: dung, hang: g.tren });
+      g.so++;
       if (!g.lo) { g.lo = true; if (g.q.tuDoc === 'dap') docTrung(g.q.doc); }
       if (dung) sndDung(); else { noise(0.6, 0.35, 0, 300); sndSai(); }
-      var xong;
-      if (dung) { g.hang[g.tren][c] = 1; g.tren++; xong = g.tren >= g.n; }
-      else { g.hang[g.tren][c] = 2; g.mang--; xong = g.mang <= 0 || g.hang[g.tren].every(function (x) { return x === 2; }); }
+      var cot = g.tren;
+      if (dung) { g.hang[cot][c] = 1; g.tren++; }
+      else g.hang[cot][c] = 2;
+      var xong = g.so >= SO_CAU || g.tren >= g.n;
       sauCham(g, daLo, function () {
         g.dang = -1; g.q = null; g.lo = false; g.chon = -1;
+        // no ca 3 o: rai min moi cho cot nay
+        if (!xong && g.hang[cot].every(function (x) { return x === 2; })) g.hang[cot] = [0, 0, 0];
         if (xong) { g.het = true; MIN.ve(); if (g.tren >= g.n) sndKen(); sau(700, ketThuc); } else MIN.ve();
-      }, xong ? 'Xem kết quả' : dung ? 'Lên hàng tiếp' : 'Chọn ô khác');
+      }, xong ? 'Xem kết quả' : dung ? 'Sang cột tiếp' : 'Chọn ô khác');
     },
     ket: function () {
       var g = S.cur.g;
-      var d = Math.round(10 * g.tren / g.n);
-      if (g.tren >= g.n && g.mang === MANG) d = 10;
-      var ct = '<p class="kt-kq-cong">' + (g.tren >= g.n ? '🏁 Về đích' : '💥 Dừng ở hàng ' + (g.tren + 1)) + ' · vượt <b>' + g.tren + '</b>/' + g.n + ' hàng · còn ' + g.mang + ' mạng</p>' +
-        '<ul class="kt-kq-ds">' + g.ds.map(function (x) {
-          return '<li><span>Hàng ' + (x.hang + 1) + ' · ' + esc(x.q.tieuDe) + '</span><b>' + (x.dung ? '🚩 Đúng' : '💥 Sai') + '</b></li>';
+      var ct = '<p class="kt-kq-cong">' + (g.tren >= g.n ? '🏁 Về đích' : '💣 Dừng ở cột ' + (g.tren + 1)) + ' · vượt <b>' + g.tren + '</b>/' + g.n + ' cột sau ' + g.so + ' câu</p>' +
+        '<ul class="kt-kq-ds">' + g.ds.map(function (x, i) {
+          return '<li><span>' + (i + 1) + '. Cột ' + (x.hang + 1) + ' · ' + esc(x.q.tieuDe) + '</span><b>' + (x.dung ? '🚩 Đúng' : '💥 Sai') + '</b></li>';
         }).join('') + '</ul>';
-      return { diem: d, ct: ct };
+      return { diem: Math.min(10, g.tren), ct: ct };
     },
     phim: function (e, k, g) {
       if (g.dang < 0) {
@@ -1987,15 +1976,14 @@
   var KHOBAU = {
     bat: function () {
       var bi = chonKhoa();
-      var n = bi ? Math.min(bi.zh.length, 6) : 0;
-      S.cur.g = { bi: bi, n: Math.max(n, 2), i: 0, dung: 0, mo: {}, conAn: bi ? tron(bi.zh.split('').map(function (_, i) { return i; })) : [],
+      S.cur.g = { bi: bi, n: SO_CAU, i: 0, dung: 0, mo: {}, conAn: bi ? tron(bi.zh.split('').map(function (_, i) { return i; })) : [],
         q: null, lo: false, chon: -1, khoa: false, cho: false, doan: false, doanKq: null, moi: -1, ds: [] };
       if (!bi) { ketThuc(); return; }
       KHOBAU.cau();
     },
     cau: function () {
       var g = S.cur.g;
-      g.q = cauTheo(1 + (g.i % 3), null);
+      g.q = cauTheo(Math.min(3, 1 + Math.floor(g.i * 3 / g.n)), null);
       g.lo = false; g.chon = -1;
       if (!g.q) { KHOBAU.doan(); return; }
       KHOBAU.ve(true);
@@ -2020,8 +2008,7 @@
             (g.bi.vn ? '<p class="kt-dap-vn">' + esc(g.bi.vn) + '</p>' : '') + '</div>' : '') + '</div>' +
           (g.doanKq === null ? thanhCham(g, 'thang') : '');
       } else {
-        than = htmlCau(g.q, { lo: g.lo, chon: g.chon, moi: moi, khoa: g.khoa, nhan: 'Câu ' + (g.i + 1) + '/' + g.n }) + thanhCham(g, 'thang') +
-          (!g.cho ? '<button type="button" class="kt-doi kt-doi-toi" data-k="doanKho">🗝️ Em đoán được rồi — giải từ khoá ngay <kbd>G</kbd></button>' : '');
+        than = htmlCau(g.q, { lo: g.lo, chon: g.chon, moi: moi, khoa: g.khoa, nhan: 'Câu ' + (g.i + 1) + '/' + g.n }) + thanhCham(g, 'thang');
       }
       man.innerHTML = khung('kb', '<div class="kt-kb">' + dau + '<div class="kt-dang-the">' + than + '</div></div>',
         'Đúng: <b>' + g.dung + '</b>/' + g.i);
@@ -2059,7 +2046,7 @@
         sndXong();
       } else sndSai();
       g.i++;
-      var xong = g.i >= g.n || !g.conAn.length;
+      var xong = g.i >= g.n;
       sauCham(g, daLo, function () { if (xong) KHOBAU.doan(); else KHOBAU.cau(); }, xong ? 'Giải từ khoá' : 'Câu tiếp');
     },
     ket: function () {
@@ -2074,7 +2061,6 @@
       return { diem: d, ct: ct };
     },
     phim: function (e, k, g) {
-      if (k === 'g' && !g.doan && !g.cho) { KHOBAU.doan(); return true; }
       if (g.doan) {
         if (g.doanKq !== null) return true;
         if (e.key === 'Enter') { g.lo = true; KHOBAU.ve(); return true; }
@@ -2092,7 +2078,7 @@
   var LAT = {
     bat: function () {
       var P = S.P, ds = [], thayZh = {}, thayVn = {};
-      while (ds.length < S.latCap) {
+      while (ds.length < SO_CAU) {
         var con = P.vocab.filter(function (v) { return !thayZh[v.zh] && !thayVn[v.vn]; });
         var y = con.length ? chonMuc([con], 'noi', S.nho) : null;
         if (!y) break;
@@ -2100,12 +2086,12 @@
       }
       var the = [];
       ds.forEach(function (v, i) { the.push({ cap: i, zh: true, t: v.zh }); the.push({ cap: i, zh: false, t: v.vn }); });
-      S.cur.g = { tu: ds, the: tron(the), mo: [], xong: {}, soXong: 0, sai: 0, toiDa: ds.length + 2, het: false, khoa: false, cho: false, q: null };
+      S.cur.g = { tu: ds, the: tron(the), mo: [], xong: {}, soXong: 0, sai: 0, toiDa: ds.length + 8, het: false, khoa: false, cho: false, q: null };
       LAT.ve();
     },
     ve: function () {
       var g = S.cur.g, n = g.the.length;
-      var cot = n <= 8 ? 4 : n <= 12 ? 4 : 4, hang = Math.ceil(n / cot);
+      var cot = n > 12 ? 5 : 4, hang = Math.ceil(n / cot);
       var luoi = '<div class="kt-lat-luoi" style="--cot:' + cot + ';--hang:' + hang + '">' + g.the.map(function (t, i) {
         var lo = g.mo.indexOf(i) >= 0 || g.xong[t.cap];
         var cls = 'kt-lat-the' + (lo ? ' is-lo' : '') + (g.xong[t.cap] ? ' is-xong' : '') + (g.khoa && g.mo.indexOf(i) >= 0 && !g.xong[t.cap] ? ' is-sai' : '');
@@ -2171,7 +2157,7 @@
   ];
   var TIEU = {
     bat: function () {
-      S.cur.g = { so: S.tieuSo, con: S.tieuSo, diem: 0, dang: -1, q: null, lo: false, chon: -1, khoa: false, cho: false, het: false, ds: [], phi: [] };
+      S.cur.g = { so: SO_CAU, con: SO_CAU, diem: 0, dang: -1, q: null, lo: false, chon: -1, khoa: false, cho: false, het: false, ds: [], phi: [] };
       TIEU.ve();
     },
     ve: function (moi) {
@@ -2269,11 +2255,13 @@
   // O ⭐: dung thi di them 1 o. Het luot hoac ve dich thi xong; diem theo quang duong.
   var CO = {
     bat: function () {
-      var n = S.coLuot * 2 + 2, o = [], i;
+      var n = SO_CAU * 2 + 2, o = [], i;
       for (i = 0; i < n; i++) o.push({ kho: i === 0 ? 0 : Math.min(3, 1 + Math.floor((i - 1) * 3 / (n - 2))), sao: false });
-      var ung = []; for (i = 2; i < n - 1; i++) ung.push(i);
-      tron(ung).slice(0, 2).forEach(function (j) { o[j].sao = true; });
-      S.cur.g = { o: o, n: n, vt: 0, con: S.coLuot, luot: S.coLuot, xx: 0, mat: 1, toi: -1, quay: false,
+      // 2 o sao: mot o nua dau, mot o nua sau duong (khong nam sat nhau)
+      var giua = Math.floor(n / 2);
+      o[2 + Math.floor(Math.random() * (giua - 2))].sao = true;
+      o[giua + Math.floor(Math.random() * (n - 1 - giua))].sao = true;
+      S.cur.g = { o: o, n: n, vt: 0, con: SO_CAU, luot: SO_CAU, xx: 0, mat: 1, toi: -1, quay: false,
         dang: false, q: null, lo: false, chon: -1, khoa: false, cho: false, het: false, ds: [] };
       CO.ve();
     },
@@ -2296,11 +2284,13 @@
       var ben = '<div class="kt-min-ben">' +
         '<div class="kt-co-xx' + (g.quay ? ' is-quay' : '') + '" aria-label="Xúc xắc: ' + g.mat + '">' + cham + '</div>' +
         '<p class="kt-min-tt">Còn <b>' + g.con + '</b>/' + g.luot + ' lượt · đã đi ' + g.vt + '/' + (g.n - 1) + ' ô</p>' +
-        (!g.dang && !g.het ? '<button type="button" class="kt-go kt-go-sm" data-k="coGieo"' + (g.quay || g.khoa ? ' disabled' : '') + '>🎲 Gieo xúc xắc <kbd>Space</kbd></button>' : '') +
-        '<p class="kt-quay-luat">Xúc xắc 1–3: trả lời câu ở ô định tới — đúng thì đi, sai thì đứng yên. ' + hinh('candy') + ' dễ · ' + hinh('clover') + ' vừa · ' + hinh('chili') + ' khó. Ô ⭐: đúng được đi thêm 1 ô.</p></div>';
+        (!g.dang && !g.het ? '<button type="button" class="kt-go kt-go-sm" data-k="coGieo"' + (g.quay || g.khoa ? ' disabled' : '') + '>' +
+          (g.vt >= g.n - 1 ? '⭐ Câu thưởng' : '🎲 Gieo xúc xắc') + ' <kbd>Space</kbd></button>' : '') +
+        '<p class="kt-quay-luat">10 lượt, mỗi câu đúng 1 điểm. Xúc xắc 1–3: trả lời câu ở ô định tới — đúng thì đi, sai thì đứng yên. ' + hinh('candy') + ' dễ · ' + hinh('clover') + ' vừa · ' + hinh('chili') + ' khó. Ô ⭐: đúng được đi thêm 1 ô.</p></div>';
       var cau = '';
       if (g.dang) {
-        cau = '<div class="kt-boc-cau"><div class="kt-boc-the"><p class="kt-boc-nhan">🎲 ' + g.xx + ' bước → ô ' + (g.toi === g.n - 1 ? 'Đích' : g.toi) + (g.o[g.toi].sao ? ' ⭐' : '') + '</p>' +
+        cau = '<div class="kt-boc-cau"><div class="kt-boc-the"><p class="kt-boc-nhan">' + (g.xx ? '🎲 ' + g.xx + ' bước → ô ' + (g.toi === g.n - 1 ? 'Đích' : g.toi) + (g.o[g.toi].sao ? ' ⭐' : '') : '🏁 Đã về đích · ⭐ câu thưởng') +
+          ' · lượt ' + (g.luot - g.con + 1) + '/' + g.luot + '</p>' +
           htmlCau(g.q, { lo: g.lo, chon: g.chon, moi: moi, khoa: g.khoa }) + thanhCham(g, 'thang') + '</div></div>';
       }
       man.innerHTML = khung('co', '<div class="kt-co">' + bai + ben + '</div>' + cau,
@@ -2319,9 +2309,9 @@
         CO.ve();
         if (++lan < 9) { sau(70 + lan * 12, lac); return; }
         g.quay = false;
-        g.xx = g.mat;
+        g.xx = g.vt >= g.n - 1 ? 0 : g.mat;
         g.toi = Math.min(g.n - 1, g.vt + g.xx);
-        var kho = g.o[g.toi].kho || 3;
+        var kho = g.xx ? g.o[g.toi].kho || 3 : 3;
         var q = cauTheo(kho, null);
         if (!q) { CO.ve(); return; }
         g.dang = true; g.q = q; g.lo = false; g.chon = -1;
@@ -2343,14 +2333,16 @@
       sauCham(g, daLo, function () {
         g.dang = false; g.q = null; g.lo = false; g.chon = -1;
         if (dung) { g.vt = toi; if (g.o[toi].sao && g.vt < g.n - 1) { g.vt++; sndXong(); } }
-        var xong = g.vt >= g.n - 1 || g.con <= 0;
-        if (xong) { g.het = true; CO.ve(); if (g.vt >= g.n - 1) sndKen(); sau(900, ketThuc); } else CO.ve();
-      }, dung ? 'Đi tới ô ' + (toi === g.n - 1 ? 'Đích' : toi) : 'Đứng yên — lượt sau');
+        var xong = g.con <= 0;
+        if (dung && toi === g.n - 1 && !g.daDich) { g.daDich = true; sndKen(); }
+        if (xong) { g.het = true; CO.ve(); sau(900, ketThuc); } else CO.ve();
+      }, g.con <= 0 ? 'Xem kết quả' : !g.xx ? 'Lượt sau' : dung ? 'Đi tới ô ' + (toi === g.n - 1 ? 'Đích' : toi) : 'Đứng yên — lượt sau');
     },
     ket: function () {
       var g = S.cur.g;
-      var d = g.vt >= g.n - 1 ? 10 : Math.round(10 * g.vt / (g.n - 1));
-      var ct = '<p class="kt-kq-cong">' + (g.vt >= g.n - 1 ? '🏁 Về đích' : '🎲 Đi được ' + g.vt + '/' + (g.n - 1) + ' ô') + ' · ' + g.ds.length + ' lượt gieo</p>' +
+      var dung = g.ds.filter(function (x) { return x.dung; }).length;
+      var d = Math.round(10 * dung / g.luot);
+      var ct = '<p class="kt-kq-cong">' + (g.vt >= g.n - 1 ? '🏁 Về đích' : '🎲 Đi được ' + g.vt + '/' + (g.n - 1) + ' ô') + ' · đúng ' + dung + '/' + g.luot + ' câu</p>' +
         '<ul class="kt-kq-ds">' + g.ds.map(function (x) {
           return '<li><span>🎲 ' + x.xx + ' · ' + esc(x.q.tieuDe) + '</span><b>' + (x.dung ? '✓ Đi tới ô ' + x.toi : '✗ Đứng yên') + '</b></li>';
         }).join('') + '</ul>';
@@ -2365,7 +2357,175 @@
     }
   };
 
-  var GAME = { hop: HOP, thang: THANG, ghe: GHE, boc: BOC, dang: DANG, quay: QUAY, min: MIN, kb: KHOBAU, lat: LAT, tieu: TIEU, co: CO };
+  /* =================== TRO 12–14: CHUOI IT NHAT 10 CAU (2026-12-09) ===================
+     Co giao: moi luot goi hoc sinh phai tra loi it nhat 10 cau. Ba tro dung chung mot "may chuoi":
+     tron du dang cau cua bai (chonLoai can bang so lan moi dang), de truoc kho sau (30% de · 40% vua · 30% kho),
+     trong mot luot khong hoi lai cung mot tu / cau (ke ca o dang khac). Diem = so cau dung quy ra thang 10. */
+  function idCau(q) { return q.key.slice(q.key.indexOf('|') + 1); }
+  function cauLuot(g) {
+    var kho = g.i < g.n * 0.3 ? 1 : g.i < g.n * 0.7 ? 2 : 3;
+    var thu = [kho, kho, kho, 2, 1, 3], q = null;
+    for (var t = 0; t < thu.length; t++) {
+      var c = cauTheo(thu[t], null);
+      if (!c) continue;
+      q = c;
+      if (!g.daId[idCau(c)]) break;
+    }
+    if (q) g.daId[idCau(q)] = 1;
+    return q;
+  }
+  function taoChuoi(cfg) {
+    var G = {
+      chuoi: true,
+      bat: function () {
+        S.cur.g = { n: SO_CAU, i: 0, kq: [], ds: [], daId: {}, q: null, lo: false, chon: -1, khoa: false, cho: false, het: false,
+          lien: 0, lienMax: 0, pos: 0, hetGio: false, dem: 0 };
+        G.cau();
+      },
+      cau: function () {
+        var g = S.cur.g;
+        g.q = cauLuot(g);
+        g.lo = false; g.chon = -1; g.hetGio = false;
+        if (!g.q) { g.n = g.i; ketThuc(); return; }
+        G.ve(true);
+        if (g.q.tuDoc === 'de') sau(400, function () { docTrung(g.q.doc); });
+        if (cfg.batDem) cfg.batDem(g, G);
+      },
+      ve: function (moi) {
+        var g = S.cur.g;
+        var cau = htmlCau(g.q, { lo: g.lo, chon: g.chon, moi: moi, khoa: g.khoa, nhan: 'Câu ' + (g.i + 1) + '/' + g.n }) +
+          thanhCham(g, cfg.coNua ? 'hop' : 'thang');
+        man.innerHTML = khung(cfg.id, '<div class="kt-chuoi"><div class="kt-chuoi-canh">' + cfg.canh(g) + '</div>' +
+          '<div class="kt-dang-the">' + cau + '</div></div>', cfg.tt(g));
+        cuonCham('.kt-chuoi', g);
+        phimTat();
+      },
+      cham: function (v) {
+        var g = S.cur.g;
+        if (!g.q || g.khoa || g.cho || g.het) return;
+        if (g.dem) { clearInterval(g.dem); g.dem = 0; }
+        var daLo = g.lo;
+        g.kq[g.i] = v;
+        g.ds.push({ q: g.q, v: v, hetGio: g.hetGio });
+        if (v >= 1) { g.lien++; g.lienMax = Math.max(g.lienMax, g.lien); sndDung(); } else { g.lien = 0; sndSai(); }
+        if (!g.lo) { g.lo = true; if (g.q.tuDoc === 'dap') docTrung(g.q.doc); }
+        if (cfg.sauCham) cfg.sauCham(g, v);
+        var xong = g.i + 1 >= g.n;
+        sauCham(g, daLo, function () {
+          if (xong) { g.het = true; ketThuc(); } else { g.i++; G.cau(); }
+        }, xong ? 'Xem kết quả' : 'Câu tiếp theo');
+      },
+      tong: function (g) { var t = 0; g.kq.forEach(function (x) { t += x || 0; }); return t; },
+      ket: function () {
+        var g = S.cur.g, t = G.tong(g);
+        var ct = '<p class="kt-kq-cong">' + cfg.ketDong(g, t) + '</p>' +
+          '<ul class="kt-kq-ds">' + g.ds.map(function (x, i) {
+            return '<li><span>' + (i + 1) + '. ' + esc(x.q.tieuDe) + '</span><b>' +
+              (x.v >= 1 ? '✓ Đúng' : x.v > 0 ? '½ Gần đúng' : x.hetGio ? '⏰ Hết giờ' : '✗ Sai') + '</b></li>';
+          }).join('') + '</ul>';
+        return { diem: Math.round(10 * t / Math.max(1, g.n)), ct: ct };
+      },
+      phim: function (e, k, g) { return phimCau(e, k, g, function (v) { G.cham(v); }, cfg.coNua); }
+    };
+    return G;
+  }
+  function soDung(g) { var t = 0; g.kq.forEach(function (x) { t += x || 0; }); return soDiem(t); }
+
+  // 12. Doan tau: moi toa mot cau — dung thi toa duoc chat hang (keo / co ba la / ot theo do kho)
+  var TAU = taoChuoi({
+    id: 'tau', coNua: true,
+    canh: function (g) {
+      var h = '<div class="kt-tau" style="--n:' + g.n + '">' +
+        '<span class="kt-tau-dau" aria-hidden="true"><svg viewBox="0 0 90 64"><rect x="30" y="8" width="16" height="14" rx="3" fill="#3a3150" stroke="#2b1d3a" stroke-width="3"/>' +
+        '<path d="M26 8 h24" stroke="#2b1d3a" stroke-width="4" stroke-linecap="round"/>' +
+        '<rect x="8" y="20" width="56" height="30" rx="8" fill="#e63946" stroke="#2b1d3a" stroke-width="3"/>' +
+        '<rect x="44" y="6" width="34" height="44" rx="6" fill="#e63946" stroke="#2b1d3a" stroke-width="3"/>' +
+        '<rect x="50" y="12" width="22" height="16" rx="3" fill="#bfe3ff" stroke="#2b1d3a" stroke-width="2.5"/>' +
+        '<path d="M8 44 L0 52 H16Z" fill="#ffd23f" stroke="#2b1d3a" stroke-width="2.5" stroke-linejoin="round"/>' +
+        '<circle cx="22" cy="52" r="8" fill="#3a3150" stroke="#2b1d3a" stroke-width="3"/><circle cx="60" cy="52" r="8" fill="#3a3150" stroke="#2b1d3a" stroke-width="3"/>' +
+        '<circle cx="22" cy="52" r="2.5" fill="#ffd23f"/><circle cx="60" cy="52" r="2.5" fill="#ffd23f"/></svg></span>';
+      for (var i = 0; i < g.n; i++) {
+        var k = g.kq[i], x = g.ds[i];
+        var cls = k == null ? (i === g.i ? ' is-dang' : '') : k >= 1 ? ' is-dung' : k > 0 ? ' is-nua' : ' is-sai';
+        var hang = k != null && k > 0 ? hinh(['candy', 'clover', 'chili'][(x.q.kho || 1) - 1]) : k != null ? '<i>✗</i>' : '<b>' + (i + 1) + '</b>';
+        h += '<span class="kt-tau-toa' + cls + '">' + hang + '</span>';
+      }
+      return h + '</div><p class="kt-chuoi-tt">Đã chất hàng <b>' + soDung(g) + '</b>/' + g.n + ' toa' +
+        (g.lien >= 3 ? ' · 🔥 ' + g.lien + ' câu đúng liền' : '') + '</p>';
+    },
+    tt: function (g) { return 'Toa <b>' + Math.min(g.i + 1, g.n) + '</b>/' + g.n + ' · đúng <b>' + soDung(g) + '</b>'; },
+    ketDong: function (g, t) { return '🚂 Chất hàng ' + soDiem(t) + '/' + g.n + ' toa · đúng liền dài nhất ' + g.lienMax + ' câu'; }
+  });
+
+  // 13. Keo co voi Rong con: dung keo day ve phia em, sai thi Rong con keo lai; ½ dung yen
+  var RONG_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true">' +
+    '<path d="M18 16 L22 4 L28 14 L33 2 L38 14 L44 4 L47 17Z" fill="#ffd23f" stroke="#2b1d3a" stroke-width="2.5" stroke-linejoin="round"/>' +
+    '<ellipse cx="32" cy="38" rx="24" ry="22" fill="#5ec27a" stroke="#2b1d3a" stroke-width="3"/>' +
+    '<ellipse cx="32" cy="46" rx="14" ry="10" fill="#c9f0b8"/>' +
+    '<circle cx="23" cy="32" r="6" fill="#fff8ec" stroke="#2b1d3a" stroke-width="2"/><circle cx="41" cy="32" r="6" fill="#fff8ec" stroke="#2b1d3a" stroke-width="2"/>' +
+    '<circle cx="21.5" cy="33" r="2.8" fill="#2b1d3a"/><circle cx="39.5" cy="33" r="2.8" fill="#2b1d3a"/>' +
+    '<path d="M25 44 Q32 50 39 44" fill="#e63946" stroke="#2b1d3a" stroke-width="2.4" stroke-linejoin="round"/>' +
+    '<path d="M28 45.5 l1.5 2.5 l1.5 -2.3 M33 45.8 l1.5 2.4 l1.5 -2.6" fill="#fff" stroke="#2b1d3a" stroke-width="1"/>' +
+    '<ellipse cx="15" cy="42" rx="3" ry="1.8" fill="#ff8fa3" opacity=".9"/><ellipse cx="49" cy="42" rx="3" ry="1.8" fill="#ff8fa3" opacity=".9"/></svg>';
+  var KEO = taoChuoi({
+    id: 'keo', coNua: true,
+    sauCham: function (g, v) { g.pos += v >= 1 ? 1 : v > 0 ? 0 : -1; },
+    canh: function (g) {
+      var p = Math.max(-5, Math.min(5, g.pos));
+      var nhan = g.pos > 0 ? 'Em đang dẫn <b>+' + g.pos + '</b>' : g.pos < 0 ? 'Rồng con đang dẫn <b>+' + (-g.pos) + '</b>' : 'Đang <b>hoà</b>';
+      return '<div class="kt-keo' + (g.pos > 0 ? ' is-em' : g.pos < 0 ? ' is-may' : '') + '">' +
+        '<span class="kt-keo-ben">' + hinh('kid') + '<b>Em</b></span>' +
+        '<div class="kt-keo-san"><span class="kt-keo-vach" aria-hidden="true"></span>' +
+          '<span class="kt-keo-day" style="--x:' + (-p * 8) + '%" aria-hidden="true"><i class="kt-keo-co">🚩</i></span></div>' +
+        '<span class="kt-keo-ben is-may">' + RONG_SVG + '<b>Rồng con</b></span></div>' +
+        '<p class="kt-chuoi-tt">' + nhan + ' · đúng ' + soDung(g) + '/' + g.n + '</p>';
+    },
+    tt: function (g) { return 'Câu <b>' + Math.min(g.i + 1, g.n) + '</b>/' + g.n + ' · ' + (g.pos > 0 ? 'em +' + g.pos : g.pos < 0 ? 'Rồng con +' + (-g.pos) : 'hoà'); },
+    ketDong: function (g, t) {
+      return (g.pos > 0 ? '🏆 Em kéo thắng Rồng con' : g.pos < 0 ? '🐲 Rồng con thắng lần này' : '🤝 Hai bên hoà') + ' · đúng ' + soDiem(t) + '/' + g.n + ' câu';
+    }
+  });
+
+  // 14. Nhanh tay: moi cau co dong ho cat dem nguoc — het gio tinh sai (thay/co bam ✓ truoc khi het gio)
+  var TOC = taoChuoi({
+    id: 'toc', coNua: false,
+    batDem: function (g, G) {
+      var tong = S.tocGiay * 1000 + (g.q.tuDoc === 'de' ? 1500 : 0), han = Date.now() + tong, bip = 4;
+      g.tongMs = tong;
+      g.dem = setInterval(function () {
+        if (S.cur.g !== g || g.lo || g.cho || g.khoa || g.het) { clearInterval(g.dem); g.dem = 0; return; }
+        var con = han - Date.now(), el = man.querySelector('.kt-toc-dem');
+        if (el) {
+          el.style.setProperty('--p', Math.max(0, con / tong).toFixed(3));
+          el.classList.toggle('is-gap', con < 4000);
+          el.querySelector('b').textContent = Math.max(0, Math.ceil(con / 1000)) + ' giây';
+        }
+        if (con < bip * 1000 && con > 0) { bip--; tone(880, 0.07, 'square', 0.05); }
+        if (con <= 0) { clearInterval(g.dem); g.dem = 0; g.hetGio = true; G.cham(0); }
+      }, 150);
+      S.dk.push(g.dem);
+    },
+    canh: function (g) {
+      var o = '';
+      for (var i = 0; i < g.n; i++) {
+        var k = g.kq[i];
+        o += '<span class="kt-dang-o' + (k == null ? (i === g.i ? ' is-dang' : '') : k >= 1 ? ' is-dung' : ' is-sai') + '">' +
+          (k == null ? i + 1 : k >= 1 ? '✓' : '✗') + '</span>';
+      }
+      var cho = g.lo || g.cho || g.khoa;
+      return '<div class="kt-toc"><div class="kt-dang-dong">' + o + '</div>' +
+        '<div class="kt-toc-dem' + (cho ? ' is-dung-lai' : '') + '" style="--p:' + (cho ? 0 : 1) + '"><span class="kt-toc-cat" aria-hidden="true">⏳</span>' +
+        '<span class="kt-toc-ray"><i></i></span><b>' + (cho ? (g.hetGio ? 'Hết giờ!' : 'Đã dừng') : S.tocGiay + ' giây') + '</b></div>' +
+        (g.lien >= 2 ? '<span class="kt-toc-lien">🔥 ' + g.lien + ' câu đúng liền</span>' : '') + '</div>';
+    },
+    tt: function (g) { return 'Câu <b>' + Math.min(g.i + 1, g.n) + '</b>/' + g.n + ' · đúng <b>' + soDung(g) + '</b>'; },
+    ketDong: function (g, t) {
+      var het = g.ds.filter(function (x) { return x.hetGio; }).length;
+      return '⏳ Đúng ' + soDiem(t) + '/' + g.n + ' câu · đúng liền dài nhất ' + g.lienMax + (het ? ' · hết giờ ' + het + ' câu' : '');
+    }
+  });
+
+  var GAME = { hop: HOP, thang: THANG, ghe: GHE, boc: BOC, dang: DANG, quay: QUAY, min: MIN, kb: KHOBAU, lat: LAT, tieu: TIEU, co: CO, tau: TAU, keo: KEO, toc: TOC };
 
   function coMode(m) {
     if (!S.P || !S.loai.length) return false;
@@ -2374,7 +2534,7 @@
     if (m === 'quay' || m === 'min') return loaiCo(S.P).length > 0;
     if (m === 'kb') return S.P.vocab.length > 0 || S.P.sorts.length > 0;
     if (m === 'lat') return S.P.vocab.length >= 4;
-    if (m === 'tieu' || m === 'co') return loaiCo(S.P).length > 0;
+    if (m === 'tieu' || m === 'co' || m === 'tau' || m === 'keo' || m === 'toc') return loaiCo(S.P).length > 0;
     return true;
   }
   function modeDau() { for (var i = 0; i < MODE_DS.length; i++) if (coMode(MODE_DS[i])) return MODE_DS[i]; return 'hop'; }
@@ -2402,35 +2562,31 @@
     }).join('') + '</span></div>';
   }
   function htmlCai() {
-    var m = S.mode;
-    if (m === 'hop') return nhomNut('Số hộp được mở', 'hopSo', [2, 3, 4], S.hopSo, ' hộp') +
-      '<p class="kt-cai-mo">9 hộp: 3 🍬 dễ (1 điểm) · 3 🍀 vừa (2 điểm) · 2 🌶️ khó (3 điểm) · 1 ⭐ ngôi sao may mắn (câu bất kỳ, điểm ×2). Mỗi bạn được đổi câu 1 lần.</p>';
-    if (m === 'thang') return '<p class="kt-cai-mo">5 bậc: 2 → 4 → 6 → 8 → 10 điểm (đọc/nghe từ → nghĩa, chữ Hán, nối từ → ngữ pháp, điền từ → dịch, xếp câu, sửa câu sai → đặt câu/hỏi–đáp). 🛡️ Bậc an toàn: 4 điểm. Trợ giúp 50:50 và Hỏi bạn cùng bàn (15 giây), mỗi loại 1 lần. Có thể dừng lại để giữ điểm.</p>';
+    var m = S.mode, moi = '<b>Mỗi lượt 10 câu.</b> ';
+    if (m === 'hop') return '<p class="kt-cai-mo">' + moi + '12 hộp: 4 🍬 dễ (1 điểm) · 4 🍀 vừa (2 điểm) · 3 🌶️ khó (3 điểm) · 1 ⭐ ngôi sao may mắn (câu bất kỳ, điểm ×2) — em mở 10 hộp. Mỗi bạn được đổi câu 1 lần.</p>';
+    if (m === 'thang') return '<p class="kt-cai-mo">' + moi + '10 bậc khó dần (đọc/nghe từ → nghĩa, chữ Hán → ngữ pháp, điền từ → dịch, xếp câu, sửa câu → đặt câu, hỏi – đáp). Đúng leo 1 bậc, sai đứng yên và hỏi câu khác cùng độ khó. Điểm = số bậc leo được. Trợ giúp 50:50 và Hỏi bạn cùng bàn (15 giây), mỗi loại 1 lần.</p>';
     if (m === 'ghe') return nhomNut('Thời gian', 'gheGiay', [30, 60, 90], S.gheGiay, ' giây') +
-      nhomNut('Đúng bao nhiêu từ thì 10 điểm', 'gheMuc', [5, 8, 10, 12], S.gheMuc, ' từ') +
-      '<p class="kt-cai-mo">Thẻ xen kẽ: đọc to chữ Hán → nói nghĩa → nói chữ Hán từ nghĩa tiếng Việt.</p>';
+      '<p class="kt-cai-mo">' + moi + '10 thẻ xen kẽ: đọc to chữ Hán → nói nghĩa → nói chữ Hán từ nghĩa tiếng Việt. Mỗi thẻ đúng 1 điểm; hết giờ thì các thẻ chưa làm tính 0.</p>';
     if (m === 'dang') {
       var co = loaiCo(S.P);
       return '<div class="kt-cai-hang"><span class="kt-cai-nhan">Dạng bài</span><span class="kt-dang-chon">' + co.map(function (l) {
           var on = S.dangLoai.indexOf(l) >= 0;
           return '<button type="button" class="kt-chip' + (on ? ' is-on' : '') + '" data-k="dangLoai" data-v="' + l + '" aria-pressed="' + on + '">' + esc(TEN_LOAI[l]) + '</button>';
         }).join('') + '</span></div>' +
-        nhomNut('Số câu mỗi bạn', 'dangSo', [3, 5, 7, 10], S.dangSo, ' câu') +
-        '<p class="kt-cai-mo">Chọn một hay nhiều dạng — máy hỏi xoay vòng các dạng đã chọn. Chấm ✓ đúng · ½ gần đúng · ✗ sai; điểm = số câu đúng quy ra thang 10. Mỗi bạn được đổi câu 1 lần.</p>';
+        '<p class="kt-cai-mo">' + moi + 'Chọn một hay nhiều dạng — máy hỏi xoay vòng các dạng đã chọn. Chấm ✓ đúng · ½ gần đúng · ✗ sai; mỗi câu đúng 1 điểm. Mỗi bạn được đổi câu 1 lần.</p>';
     }
-    if (m === 'min') return nhomNut('Số hàng mìn', 'minHang', [3, 4, 5], S.minHang, ' hàng') +
-      '<p class="kt-cai-mo">Mỗi hàng 3 ô A · B · C. Em chọn ô rồi trả lời: đúng cắm cờ 🚩 lên hàng trên, sai thì 💥 mất 1 mạng và chọn ô khác. Câu khó dần theo hàng; có 3 mạng. Điểm theo số hàng vượt qua.</p>';
-    if (m === 'kb') return '<p class="kt-cai-mo">Máy giấu một từ / câu ngắn trong bài làm từ khoá. Mỗi câu trả lời đúng lật 1 chữ Hán. Hết câu (hoặc khi em bấm “Đoán được rồi”) em đọc to từ khoá và nói nghĩa. Điểm: câu đúng 7 điểm + giải từ khoá 3 điểm.</p>';
-    if (m === 'lat') return nhomNut('Số cặp thẻ', 'latCap', [4, 6, 8], S.latCap, ' cặp') +
-      '<p class="kt-cai-mo">Máy lấy từ vựng của các bài đã chọn (ưu tiên từ chưa hỏi trên lớp): mỗi từ thành 2 thẻ — chữ Hán và nghĩa tiếng Việt, úp và xáo đều. Em nói số 2 thẻ muốn lật; khớp thì giữ lại và đọc to từ đó. Được lật sai tối đa (số cặp + 2) lần. Máy tự chấm theo số cặp ghép được.</p>';
-    if (m === 'tieu') return nhomNut('Số phi tiêu', 'tieuSo', [3, 4, 5], S.tieuSo, ' phi tiêu') +
-      '<p class="kt-cai-mo">Trước mỗi lần ném, em tự chọn vòng: 🍬 vòng ngoài (câu dễ, 1 điểm) · 🍀 vòng giữa (vừa, 2 điểm) · 🌶️ hồng tâm (khó, 3 điểm). Đúng thì phi tiêu cắm vào vòng, sai thì trượt. 10 điểm khi tổng = 2 × số phi tiêu — dám chọn câu khó thì điểm cao.</p>';
-    if (m === 'co') return nhomNut('Số lượt gieo', 'coLuot', [4, 5, 6], S.coLuot, ' lượt') +
-      '<p class="kt-cai-mo">Đường ziczac (số lượt × 2 + 1 ô), câu khó dần về đích. Mỗi lượt gieo xúc xắc 1–3, trả lời câu của ô định tới: đúng thì đi, sai đứng yên. Có 2 ô ⭐ — đúng được đi thêm 1 ô. Về đích = 10 điểm, chưa tới thì điểm theo quãng đường.</p>';
-    if (m === 'quay') return nhomNut('Số lượt quay', 'quaySo', [3, 4, 5], S.quaySo, ' lượt') +
-      '<p class="kt-cai-mo">Bánh xe chia theo các dạng câu của bài (đọc, nghe, nối từ, điền từ, xếp câu, sửa câu sai, dịch, đặt câu…). Dạng dễ 1 điểm, vừa 2, khó 3; ô ⭐ nhân đôi.</p>';
-    return nhomNut('Số lá được bốc', 'bocSo', [2, 3, 4], S.bocSo, ' lá') +
-      '<p class="kt-cai-mo">3–4 chồng thăm: 📖 Từ vựng (đọc, nghe, nối từ) · 🔁 Dịch câu · ✍️ Câu (đặt câu, xếp câu, sửa câu sai, điền từ) · 💬 Hỏi – đáp. Mỗi lá chấm 0–3 điểm.</p>';
+    if (m === 'min') return '<p class="kt-cai-mo">' + moi + 'Bãi mìn 10 cột, mỗi cột 3 ô A · B · C. Em chọn ô rồi trả lời: đúng cắm cờ 🚩 sang cột kế, sai thì 💥 nổ và chọn ô khác cùng cột. Câu khó dần; mỗi cột vượt qua 1 điểm.</p>';
+    if (m === 'kb') return '<p class="kt-cai-mo">' + moi + 'Máy giấu một từ / câu ngắn trong bài làm từ khoá. Mỗi câu đúng lật 1 chữ Hán. Hết 10 câu em đọc to từ khoá và nói nghĩa. Điểm: câu đúng 7 điểm + giải từ khoá 3 điểm.</p>';
+    if (m === 'lat') return '<p class="kt-cai-mo">' + moi + '10 cặp thẻ (ít hơn nếu các bài đã chọn chưa đủ 10 từ): mỗi từ thành 2 thẻ — chữ Hán và nghĩa tiếng Việt, úp và xáo đều. Em nói số 2 thẻ muốn lật; khớp thì giữ lại và đọc to từ đó. Được lật sai tối đa (số cặp + 8) lần. Máy tự chấm: mỗi cặp 1 điểm.</p>';
+    if (m === 'tieu') return '<p class="kt-cai-mo">' + moi + '10 phi tiêu. Trước mỗi lần ném, em tự chọn vòng: 🍬 vòng ngoài (câu dễ, 1 điểm) · 🍀 vòng giữa (vừa, 2 điểm) · 🌶️ hồng tâm (khó, 3 điểm). Đúng thì cắm vào vòng, sai thì trượt. 20 điểm phi tiêu = 10 điểm — dám chọn câu khó thì điểm cao.</p>';
+    if (m === 'co') return '<p class="kt-cai-mo">' + moi + 'Đường ziczac 21 ô, câu khó dần về đích. Mỗi lượt gieo xúc xắc 1–3, trả lời câu của ô định tới: đúng thì đi, sai đứng yên. 2 ô ⭐ — đúng được đi thêm 1 ô. Về đích sớm thì các lượt còn lại là ⭐ câu thưởng. Mỗi câu đúng 1 điểm.</p>';
+    var chuoiMo = '<p class="kt-cai-mo">' + moi + 'Câu trộn đủ các dạng của bài, dễ trước khó sau; trong một lượt không hỏi lại cùng một từ / câu. Mỗi câu đúng 1 điểm.';
+    if (m === 'tau') return chuoiMo + ' Mỗi câu đúng chất hàng lên 1 toa (🍬 câu dễ · 🍀 vừa · 🌶️ khó), ½ gần đúng được nửa điểm.</p>';
+    if (m === 'keo') return chuoiMo + ' Đúng: em kéo dây 1 nấc về phía mình · sai: Rồng con kéo lại 1 nấc · ½: đứng yên. Hết câu bên nào dẫn thì thắng.</p>';
+    if (m === 'toc') return nhomNut('Thời gian mỗi câu', 'tocGiay', [10, 15, 20, 30], S.tocGiay, ' giây') +
+      chuoiMo + ' Đồng hồ cát chạy ngay khi hiện câu (câu nghe được cộng thêm 1,5 giây); thầy/cô bấm ✓ trước khi hết giờ, hết giờ tự tính sai. Bấm “Xem đáp án” thì đồng hồ dừng.</p>';
+    if (m === 'quay') return '<p class="kt-cai-mo">' + moi + '10 lượt quay. Bánh xe chia theo các dạng câu của bài (đọc, nghe, nối từ, điền từ, xếp câu, sửa câu sai, dịch, đặt câu…). Dạng dễ 1 điểm, vừa 2, khó 3; ô ⭐ nhân đôi.</p>';
+    return '<p class="kt-cai-mo">' + moi + 'Bốc 10 lá từ 3–4 chồng thăm: 📖 Từ vựng (đọc, nghe, nối từ) · 🔁 Dịch câu · ✍️ Câu (đặt câu, xếp câu, sửa câu sai, điền từ) · 💬 Hỏi – đáp. Mỗi lá chấm 0–3 điểm.</p>';
   }
   function htmlDs() {
     if (S.src === 'none') return '<p class="kt-meo">🙈 Đang chơi không dùng danh sách: mỗi lượt chỉ hiện điểm trên màn hình, không lưu vào đâu cả.</p>' +
@@ -2497,7 +2653,7 @@
         '<section class="kt-sanh-trai">' +
           '<h1 class="kt-h1">Ôn bài cũ — gọi lên bảng<small>' + esc(S.nhan || '') + '</small></h1>' +
           '<p class="kt-kho">Ngân hàng câu hỏi: ' + esc(kho.join(' · ')) + '</p>' +
-          '<h2 class="kt-h2">1. Chọn trò</h2>' + modes +
+          '<h2 class="kt-h2">1. Chọn trò <small class="kt-h2-phu">· trò nào cũng 10 câu mỗi lượt</small></h2>' + modes +
           '<div class="kt-cai">' + htmlCai() + '</div>' +
           '<h2 class="kt-h2">2. Gọi học sinh</h2>' +
           '<div class="kt-goi-hang">' +
@@ -2821,7 +2977,7 @@
     },
     cai: function (v) {
       var p = String(v).split(':'), n = +p[1];
-      if (['hopSo', 'gheGiay', 'gheMuc', 'bocSo', 'dangSo', 'quaySo', 'minHang', 'latCap', 'tieuSo', 'coLuot'].indexOf(p[0]) < 0 || !n) return;
+      if (['gheGiay', 'tocGiay'].indexOf(p[0]) < 0 || !n) return;
       S[p[0]] = n;
       luuPref();
       veSanh();
@@ -2876,6 +3032,7 @@
       else if (m === 'dang') DANG.cham(+v); else if (m === 'quay') QUAY.cham(+v);
       else if (m === 'min') MIN.cham(+v); else if (m === 'kb') KHOBAU.cham(+v);
       else if (m === 'tieu') TIEU.cham(+v); else if (m === 'co') CO.cham(+v);
+      else if (GAME[m] && GAME[m].chuoi) GAME[m].cham(+v);
     },
     hop: function (v) { HOP.mo(+v); },
     doiCau: function () { if (S.cur && S.cur.mode === 'dang') DANG.doiCau(); else HOP.doiCau(); },
@@ -2884,10 +3041,8 @@
     latThe: function (v) { LAT.lat(+v); },
     tieuVong: function (v) { TIEU.nem(+v); },
     coGieo: function () { CO.gieo(); },
-    doanKho: function () { KHOBAU.doan(); },
     tg50: function () { THANG.tg50(); },
     tgBan: function () { THANG.tgBan(); },
-    dungLai: function () { THANG.dungLai(); },
     gheBat: function () { GHE.batDung(); },
     ghe: function (v) { GHE.cham(v); },
     boc: function (v) { BOC.boc(+v); },
@@ -2926,8 +3081,8 @@
     else if (S.pha === 'choi' && g) {
       var m = S.cur.mode;
       if (g.cho) t = 'Space tiếp tục';
-      else if (m === 'hop') t = g.dang < 0 ? '1–9 mở hộp' : 'Enter xem đáp án · → đúng · ↓ gần đúng · ← sai · A–D chọn đáp án · X đổi câu · S đọc to';
-      else if (m === 'thang') t = 'Enter xem đáp án · → đúng · ← sai · A–D chọn đáp án · 5 = 50:50 · H hỏi bạn · G dừng giữ điểm · S đọc to';
+      else if (m === 'hop') t = g.dang < 0 ? '1–9, 0 mở hộp' : 'Enter xem đáp án · → đúng · ↓ gần đúng · ← sai · A–D chọn đáp án · X đổi câu · S đọc to';
+      else if (m === 'thang') t = 'Enter xem đáp án · → đúng · ← sai · A–D chọn đáp án · 5 = 50:50 · H hỏi bạn · S đọc to';
       else if (m === 'ghe') t = 'Space ' + (g.chay ? 'tạm dừng' : 'bắt đầu') + ' · → đúng · ← sai · ↓ bỏ qua · Enter xem đáp án';
       else if (m === 'boc') t = g.dang < 0 ? '1–4 bốc lá ở chồng tương ứng' : 'Enter xem đáp án · 0–3 chấm điểm · A–D chọn đáp án · S đọc to';
       else if (m === 'dang') t = 'Enter xem đáp án · → đúng · ↓ gần đúng · ← sai · A–D chọn đáp án · X đổi câu · S đọc to';
@@ -2936,7 +3091,9 @@
       else if (m === 'lat') t = 'Bấm 2 thẻ theo số em nói · máy tự chấm';
       else if (m === 'tieu') t = g.dang < 0 ? '1 vòng ngoài · 2 vòng giữa · 3 hồng tâm' : 'Enter xem đáp án · → trúng · ← trượt · A–D chọn đáp án · S đọc to';
       else if (m === 'co') t = !g.dang ? 'Space gieo xúc xắc' : 'Enter xem đáp án · → đúng (đi) · ← sai (đứng yên) · A–D chọn đáp án · S đọc to';
-      else if (m === 'kb') t = g.doan ? 'Enter xem từ khoá · → giải đúng · ← chưa đúng' : 'Enter xem đáp án · → đúng · ← sai · A–D chọn đáp án · G đoán từ khoá · S đọc to';
+      else if (m === 'tau' || m === 'keo') t = 'Enter xem đáp án · → đúng · ↓ gần đúng · ← sai · A–D chọn đáp án · S đọc to';
+      else if (m === 'toc') t = '→ đúng · ← sai · Enter xem đáp án (dừng đồng hồ) · A–D chọn đáp án · S đọc to';
+      else if (m === 'kb') t = g.doan ? 'Enter xem từ khoá · → giải đúng · ← chưa đúng' : 'Enter xem đáp án · → đúng · ← sai · A–D chọn đáp án · S đọc to';
       t += ' · Esc dừng lượt';
     }
     $('#ktPhim').textContent = t;

@@ -44,8 +44,57 @@
   function laCauHoi(zh) { return /[？?]\s*$/.test(zh) || /(吗|呢|什么|谁|哪|几|多少|怎么|为什么|是不是|好不好|对不对)/.test(zh); }
 
   // Gom du lieu tho thanh cac "kho" cau hoi da loc sach
+  /* ---------- Bo moi cau hoi lien quan den ten nguoi (theo yeu cau co giao) ----------
+     Ten nhan vat trong sach (do tu pinyin viet hoa cua toan bo du lieu bai, loc tay) + dang
+     lao/tieu + ho, ho + chuc danh, cau hoi/gioi thieu ten. Tu vung la ten nguoi cung bo. */
+  var TEN_NGUOI = "诸葛亮 蔺相如 李文 小罗 周瑜 翟峰 俞伯牙 伯牙 钟子期 子期 鲁迅 老舍 杨同乐 同乐 白家月 家月 孙瀛洲 钱小奇 小奇 廉颇 赵括 赵奢 陈天中 天中 徐健 王静 王建男 建男 鲁肃 李广 李真 王一雪 一雪 王一飞 一飞 曹操 小丽 孙月 郁达夫 李进 刘明 王方 鲍全 张远 林静静 周力 郝琳硕 赵福根 徐前 张小龙 扬雄 钱学森 朱江 李月 王红 刘炽平 刘辰 周明 李静 梅兰芳 李小美 建伟 李芳芳 芳芳 张光宁 张欢 谢朋 杨笑笑 王芳 刘长春 高春来 赵高 王朵朵 朵朵 朱自清 张心悦 心悦 心心 安藤百福 戚石川 小雪 小明 小语 辉杰 志强 文文 子路 七郎 安妮 大卫 马可 马克 小刚 小美 小文 小红 小云 丽丽 果果 乐乐 林林 刘小雪 刘小明 李雪 王老师 孔子 爱迪生 詹森 麦布里奇 德里克 帕菲特 理查德 希尔斯 盖茨 梅西 卢米埃尔 丹尼尔 卡内曼 乔布斯 甜甜 大山 阿毛 休谟 赫拉克利特 博尔特 鲍威尔 詹姆士 奈史密斯 科恩 玛丽 李白 杜甫".split(' ');
+  var HO1 = '王李张刘陈杨赵周吴徐孙朱胡林郭何高罗郑梁谢宋唐许韩冯邓曹彭曾田董袁潘蒋蔡杜苏魏吕丁沈姚卢姜崔谭陆汪廖贾夏邹孟秦邱尹薛雷侯史陶黎贺郝龚邵严戴';
+  var HO2 = HO1.replace('高', '') + '黄叶钟顾范孔熊程汤白段';
+  var HO3 = HO1.replace('孙', '');
+  var RE_TEN = new RegExp('老[' + HO1 + ']|小[' + HO3 + ']|[' + HO2 + '](老师|先生|女士|小姐|经理|医生|大夫|阿姨|叔叔|大爷|师傅|教授|校长|太太|主任|记者|律师)' +
+    '|[叫是]明明|叫什么|什么名字|名字叫|名字是|贵姓|姓什么|[我你他她]姓|[我你他她]叫[' + HO1 + HO2 + ']');
+  function coTen(t) {
+    // bo truoc cac cum de nham: 谢谢老师, 历史老师, 下小雪, 一座大山...
+    t = str(t).replace(/谢谢|历史|下小[雪雨]|小雪花|[座片的高这那]大山/g, '');
+    if (!t) return false;
+    if (RE_TEN.test(t)) return true;
+    for (var i = 0; i < TEN_NGUOI.length; i++) if (t.indexOf(TEN_NGUOI[i]) >= 0) return true;
+    return false;
+  }
+  function laTenVocab(v) {
+    var zh = str(v.zh), vn = str(v.vn), rieng = /riêng/i.test(str(v.pos));
+    if (TEN_NGUOI.indexOf(zh) >= 0 || RE_TEN.test(zh)) return true;
+    return rieng && (/·/.test(zh) || /tên người|\(họ\)|^họ |nhân vật|nhà văn|nhà thơ|nhà phát minh|cầu thủ|chủ tịch|danh tướng|lão tướng|học trò|^vua |cô giáo|anh hùng|cô\/thầy|bút danh/i.test(vn));
+  }
+  function boTen(opt) {
+    var o = {}, k;
+    for (k in opt) o[k] = opt[k];
+    o.vocab = mang(opt.vocab).filter(function (v) { return v && !laTenVocab(v); }).map(function (v) {
+      if (!coTen(v.ex_zh)) return v;
+      var c = {}; for (var x in v) c[x] = v[x];
+      c.ex_zh = ''; c.ex_py = ''; c.ex_vn = '';
+      return c;
+    });
+    var sach = function (t) { return t && !coTen(t.zh); };
+    o.trans = mang(opt.trans).filter(sach);
+    o.transRev = mang(opt.transRev).filter(sach);
+    o.cauDich = mang(opt.cauDich).filter(sach);
+    o.mcs = mang(opt.mcs).filter(function (m) { return m && !coTen(str(m.pre) + '|' + str(m.post) + '|' + mang(m.options).join('|') + '|' + str(m.context)); });
+    o.sorts = mang(opt.sorts).filter(function (x) { return x && !coTen(str(x.answer) + '|' + mang(x.words).join('|') + '|' + str(x.context)); });
+    // Hoi thoai: cat thanh tung doan cac cau khong co ten, cap hoi–dap chi ghep trong mot doan
+    var hts = [];
+    mang(opt.dialogs).forEach(function (d) {
+      if (!d) return;
+      var doan = [];
+      var dong = function () { if (doan.length >= 2) { var c = {}; for (var x in d) c[x] = d[x]; c.lines = doan; hts.push(c); } doan = []; };
+      mang(d.lines).forEach(function (l) { if (l && !coTen(l.zh)) doan.push(l); else dong(); });
+      dong();
+    });
+    o.dialogs = hts;
+    return o;
+  }
   function chuanHoa(opt) {
-    opt = opt || {};
+    opt = boTen(opt || {});
     var P = { vocab: [], mcs: [], sorts: [], dtv: [[], [], []], dich: [[], [], []], dat: [[], []], hd: [[], []], nghia: {}, soTrans: 0, soHt: 0,
       dien: [], sl: [], nghe: [[], []] };
     var map = P.nghia;

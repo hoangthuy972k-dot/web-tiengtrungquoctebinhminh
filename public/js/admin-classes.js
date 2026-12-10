@@ -154,8 +154,10 @@
         '<td class="dm-auto' + (s.mieng != null ? ' is-oral' : '') + '" title="' +
           (s.mieng == null ? 'Chưa gọi lên bảng lần nào'
             : s.miengSo + ' lần gọi · lần gần nhất ' + s.miengLan) + '">' +
-          (s.mieng == null ? '—' : s.mieng) + '</td>' +
+          (s.mieng == null ? '—' : diemVn(s.mieng)) + '</td>' +
         '<td><input type="text" inputmode="decimal" class="dm-in" maxlength="5" data-diem="final" data-id="' + esc(s.id) + '" value="' + diemVn(s.final) + '" placeholder="—" aria-label="Điểm cuối kì của ' + esc(s.name) + '"></td>' +
+        '<td class="dm-tk' + (s.tk != null && s.tkTam ? ' is-tam' : '') + '" data-tk="' + esc(s.id) + '"' + (s.tk != null && s.tkTam ? ' title="Tạm tính — chưa có điểm cuối kì"' : '') + '>' +
+          (s.tk == null ? '—' : diemVn(s.tk) + (s.tkTam ? '<small>tạm tính</small>' : '')) + '</td>' +
       '</tr>';
     }).join('');
 
@@ -165,8 +167,11 @@
         'xây dựng bài cộng ở <a href="/lop" target="_blank" rel="noopener">Chế độ lớp học</a> khi em giơ tay. ' +
         '<b>Miệng</b> là trung bình các lần thầy/cô gọi em lên bảng đầu giờ ở Chế độ lớp học. ' +
         'Cột <b>Cuối kì</b> thầy/cô gõ vào đây (được gõ số lẻ như 9,75), gõ xong bấm ra ngoài là tự lưu.</p>' +
+      '<p class="tc-hint"><b>Tổng kết</b> = Cuối kì 60% + Miệng 25% + Chuyên cần 15% (bài tập web đã làm, đổi ra thang 10), ' +
+        'cộng thưởng <b>+0,1</b> mỗi điểm xây dựng (tối đa +1), không quá 10. Máy tự tính ngay khi có điểm; ' +
+        'thiếu phần nào thì chia lại cho phần đang có — chưa có điểm cuối kì là điểm <i>tạm tính</i>. Học sinh thấy điểm và cách tính của mình ở Bảng lớp.</p>' +
       '<div class="admin-table-wrap"><table class="admin-table dm-table">' +
-        '<thead><tr><th>#</th><th>Học sinh</th><th>Chuyên cần</th><th title="Sao tích luỹ · số nhỏ là sao tuần này">⭐ Sao</th><th>Xây dựng</th><th>Miệng</th><th>Cuối kì</th></tr></thead>' +
+        '<thead><tr><th>#</th><th>Học sinh</th><th>Chuyên cần</th><th title="Sao tích luỹ · số nhỏ là sao tuần này">⭐ Sao</th><th>Xây dựng</th><th>Miệng</th><th>Cuối kì</th><th title="Cuối kì 60% + Miệng 25% + Chuyên cần 15%, cộng thưởng xây dựng">Tổng kết</th></tr></thead>' +
         '<tbody>' + rows + '</tbody>' +
       '</table></div>' +
       '<p class="tc-hint dm-dan-ok" id="dmSaved">' + esc(danBaoCuoi) + '</p>' + htmlDan() +
@@ -303,6 +308,11 @@
       .then(function () {
         var s = diemData && diemData.roster.filter(function (x) { return x.id === id; })[0];
         if (s) s[kind] = n;
+        if (s) { api('GET', '/api/admin/points?classId=' + encodeURIComponent(selClass)).then(function (d) {
+          var m = d.roster.filter(function (x) { return x.id === id; })[0], o = document.querySelector('[data-tk="' + id + '"]');
+          if (m) s.tk = m.tk;
+          if (o && m) { o.innerHTML = m.tk == null ? '—' : diemVn(m.tk) + (m.tkTam ? '<small>tạm tính</small>' : ''); o.classList.toggle('is-tam', m.tk != null && !!m.tkTam); }
+        }).catch(function () {}); }
         var note = document.getElementById('dmSaved');
         if (note) {
           note.textContent = '✓ Đã lưu lúc ' + new Date().toLocaleTimeString('vi-VN');

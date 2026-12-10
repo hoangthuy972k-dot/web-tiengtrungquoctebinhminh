@@ -13140,8 +13140,20 @@
       (hang >= 0 && hang < 3 && s.total > 0 ? '<span class="ab-huy" aria-label="Hạng ' + (hang + 1) + ' về sao trong lớp">' + BOARD_HUY[hang] + '</span>' : '') +
       '⭐ ' + s.total + (s.week > 0 ? '<i>+' + s.week + ' tuần này</i>' : '') + '</td>';
   }
+  // 6.88 -> "6,88"
+  function so(x) { return String(Math.round(Number(x) * 100) / 100).replace('.', ','); }
+  var TK_TEN = { ck: 'Cuối kì', mieng: 'Miệng', cc: 'Chuyên cần' };
+  // Phep tinh tong ket cua em (dong cua em tren Bang lop), vd "(Cuối kì 6 × 60% + Miệng 9 × 25%) ÷ 85% = 6,88 → 6,9"
+  function tkCachTinh(t) {
+    var w = t.ct.reduce(function (s, p) { return s + p.tl; }, 0), pt = function (x) { return Math.round(x * 100) + '%'; };
+    var cong = t.ct.map(function (p) { return TK_TEN[p.k] + ' <b>' + so(p.d) + '</b> × ' + pt(p.tl); }).join(' + ');
+    var s = (Math.abs(w - 1) > 0.001 ? '(' + cong + ') ÷ ' + pt(w) : cong) + ' = ' + so(t.tb);
+    if (t.cong > 0) s += ' + thưởng xây dựng <b>' + so(t.cong) + '</b>';
+    return s + ' → <b class="ab-tk-so">' + so(t.v) + '</b>' + (t.tam ? ' <i>(tạm tính — chưa có điểm cuối kì)</i>' : '');
+  }
   function boardScoreCells(r, soBuoi, oSao) {
     var d = r.diem || {};
+    var t = d.tkCt || null;
     var cc = d.chuyenCan || 0;
     var xd = d.build || 0;
     function o(noiDung, cls, title) {
@@ -13150,14 +13162,16 @@
     var chuyenCan = o(soBuoi ? cc + '<i>/' + soBuoi + '</i>' : '—', cc > 0 ? 'is-ok' : '', 'Đã hoàn thành ' + cc + '/' + soBuoi + ' bài được giao');
     // Ban khac: may chu khong gui diem, chi co tien do lam bai
     chuyenCan += oSao || '';
-    if (d.rieng) return chuyenCan + '<td class="ab-s is-private" colspan="3" title="Điểm của mỗi bạn chỉ bạn ấy xem được">🔒 riêng</td>';
+    if (d.rieng) return chuyenCan + '<td class="ab-s is-private" colspan="4" title="Điểm của mỗi bạn chỉ bạn ấy xem được">🔒 riêng</td>';
     return chuyenCan +
       o(xd > 0 ? '+' + xd : '—', xd > 0 ? 'is-plus' : '', xd > 0 ? 'Được cộng ' + xd + ' điểm xây dựng bài' : 'Chưa có điểm xây dựng bài') +
-      o(d.mieng == null ? '—' : d.mieng, d.mieng != null ? 'is-oral' : '',
+      o(d.mieng == null ? '—' : so(d.mieng), d.mieng != null ? 'is-oral' : '',
         d.mieng == null ? 'Chưa được gọi lên bảng lần nào'
           : 'Trung bình ' + d.mieng + ' điểm sau ' + d.miengSo + ' lần gọi lên bảng' +
             (d.miengLan != null ? ' · lần gần nhất ' + d.miengLan : '')) +
-      o(d.final == null ? '—' : String(d.final).replace('.', ','), d.final != null ? 'is-exam' : '', 'Điểm kiểm tra cuối kì');
+      o(d.final == null ? '—' : String(d.final).replace('.', ','), d.final != null ? 'is-exam' : '', 'Điểm kiểm tra cuối kì') +
+      o(!t ? '—' : so(t.v) + (t.tam ? '<i>tạm tính</i>' : ''), t ? 'is-exam is-tk' : '',
+        !t ? 'Chưa có điểm nào để tính' : (t.tam ? 'Tạm tính (chưa có điểm cuối kì) · ' : '') + 'Tổng kết = Cuối kì 60% + Miệng 25% + Chuyên cần 15%, cộng thưởng xây dựng (+0,1 mỗi điểm, tối đa +1)');
   }
 
   function boardHtml() {
@@ -13186,6 +13200,7 @@
       '<th title="Thầy/cô cộng khi em giơ tay xây dựng bài">Xây dựng<small>điểm</small></th>' +
       '<th title="Điểm những lần được gọi lên bảng kiểm tra đầu giờ — lấy trung bình">Miệng<small>/10</small></th>' +
       '<th>Cuối kì<small>/10</small></th>' +
+      '<th title="Cuối kì 60% + Miệng 25% + Chuyên cần 15%, cộng thưởng xây dựng">Tổng kết<small>cách tính ↓</small></th>' +
       '</tr>';
     var body = b.rows.map(function (r, ri) {
       return '<tr class="' + (r.me ? 'is-me' : '') + (r.joined ? '' : ' is-out') + '">' +
@@ -13208,6 +13223,13 @@
       '<p class="ab-hint">↔ Kéo ngang bảng để xem các buổi khác.</p>' +
       '<p class="ab-legend"><span class="ab-c is-done">✓</span> Đã làm <span class="ab-c is-late">✓</span> Nộp muộn · Ô trống: chưa làm · ' +
         'Số trong ô là <b>số câu đúng / tổng số câu</b></p>' +
+      (function () {
+        var me = b.rows.filter(function (r) { return r.me; })[0], t = me && me.diem && me.diem.tkCt;
+        return '<div class="ab-tk"><p><b>📊 Cách tính điểm tổng kết:</b> Cuối kì <b>60%</b> + Miệng <b>25%</b> + Chuyên cần <b>15%</b> ' +
+          '(chuyên cần = số bài tập đã làm ÷ số bài được giao, đổi ra thang 10), cộng thưởng <b>+0,1</b> mỗi điểm xây dựng (tối đa +1), không quá 10. ' +
+          'Phần nào chưa có điểm thì chia lại cho phần đang có — chưa có điểm cuối kì là điểm <i>tạm tính</i>.</p>' +
+          (t ? '<p class="ab-tk-em">Điểm của em: ' + tkCachTinh(t) + '</p>' : me ? '<p class="ab-tk-em">Em chưa có điểm nào để tính — làm bài tập và lên bảng là có điểm nhé!</p>' : '') + '</div>';
+      })() +
       '<p class="ab-legend">🔒 Điểm số chỉ hiện ở dòng của em. Các bạn khác chỉ thấy em đã làm bài hay chưa và số ⭐ sao.</p>';
   }
 

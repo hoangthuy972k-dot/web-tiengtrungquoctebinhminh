@@ -10324,3 +10324,9 @@ html:has(.modal-overlay.is-open) .hw-fab-stack { display: none; }
   .lesson-card-xong { display: inline; font-weight: 800; color: var(--fg-green-600); }
 }
 a.assign-part { text-decoration: none; }
+.ab-table td.ab-s.is-tk { font-weight: 800; }
+.ab-table td.ab-s.is-tk i { display: block; font-style: normal; font-size: 0.68rem; font-weight: 600; opacity: 0.75; }
+.ab-tk { margin-top: var(--space-3); padding: 10px 14px; border-radius: var(--radius-md, 12px); background: var(--color-red-50); color: var(--fg-gray-700, inherit); font-size: 0.88rem; line-height: 1.55; }
+.ab-tk p { margin: 0; }
+.ab-tk .ab-tk-em { margin-top: 6px; }
+.ab-tk-so { color: var(--fg-red-700); font-size: 1.05rem; }

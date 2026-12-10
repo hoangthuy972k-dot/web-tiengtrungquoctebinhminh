@@ -466,3 +466,6 @@
 .dm-dan-tt { font-size: 0.85rem; color: var(--color-gray-500); }
 .dm-dan-moi { color: var(--color-gold-600, #b07a14); font-weight: 700; }
 .dm-dan-ok { color: var(--color-green-600); font-weight: 600; }
+.dm-tk { font-weight: 800; color: var(--color-red-600, #b8432f); background: var(--color-red-50, #fdf0ed); }
+.dm-tk small { display: block; font-size: 0.68rem; font-weight: 600; opacity: 0.75; }
+.dm-tk.is-tam { font-style: italic; }

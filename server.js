@@ -4189,6 +4189,7 @@ async function classBoard(st, classId, meId) {
   const tongDiem = sumPoints(await readClassPoints(), classId);
   // Diem goi len bang dau gio — cham o che do lop thi len thang bang nay
   const tongMieng = sumOral(await readOralChecks(), classId);
+  const phatBieu = await phatBieuCua(classId);
   function diem(r) {
     const m = marks(r.userId);
     // Chuyen can = so bai tap da lam xong; tinh thang tu marks nen luon khop bang tren
@@ -4197,8 +4198,10 @@ async function classBoard(st, classId, meId) {
     if (!meId || r.userId !== meId) return { chuyenCan, rieng: true };
     const p = tongDiem[r.id] || { build: 0, mid: null, final: null };
     const o = tongMieng[r.id] || { mieng: null, so: 0, lan: null };
-    return { chuyenCan, build: p.build, mid: p.mid, final: p.final,
-      mieng: o.mieng, miengSo: o.so, miengLan: o.lan };
+    const xd = p.build + (phatBieu[r.id] || 0);
+    return { chuyenCan, build: xd, mid: p.mid, final: p.final,
+      mieng: o.mieng, miengSo: o.so, miengLan: o.lan,
+      tkCt: tongKetCt({ final: p.final, mieng: o.mieng, chuyenCan, tongBai: list.length, build: xd }) };
   }
   // So sao cong khai voi ca lop (bang xep hang sao von da cong khai)
   const saoCua = (u) => (u && st.members[u] && st.members[u].classId === classId && sao[u]) || { total: 0, week: 0 };
@@ -4572,6 +4575,34 @@ function sumPoints(points, classId) {
 // Diem kiem tra dau gio (goi ten len bang). Hoc sinh nhin thay diem TRUNG BINH
 // va so lan da goi, khong hien tung lan mot de khong bien bang lop thanh so
 // theo doi tung em.
+// Diem TONG KET (2026-12-10, co giao chot): Cuoi ki 60% + Mieng 25% + Chuyen can 15%
+// (chuyen can = bai tap web da lam / da giao, doi ra thang 10). Xay dung = diem CONG THUONG +0,1 moi diem, toi da +1.
+// Thieu phan nao (chua co cuoi ki / mieng / chua giao bai) -> chia lai ti le cho phan dang co: hoc sinh luon thay
+// DIEM HIEN TAI ("tam tinh" khi chua co cuoi ki). Chua co phan nao -> null. Lam tron 1 chu so le, toi da 10.
+const TONG_KET = { ck: 0.6, mieng: 0.25, cc: 0.15, xdMoi: 0.1, xdToiDa: 1 };
+// -> { v, tam, ct: [{ k, d, tl }], tb, cong } (ct/tb/cong de hien cach tinh cho hoc sinh)
+function tongKetCt(x) {
+  const so = (v) => v != null && v !== '' && Number.isFinite(Number(v));
+  const ct = [];
+  if (so(x.final)) ct.push({ k: 'ck', d: Number(x.final), tl: TONG_KET.ck });
+  if (so(x.mieng)) ct.push({ k: 'mieng', d: Number(x.mieng), tl: TONG_KET.mieng });
+  if (x.tongBai > 0) ct.push({ k: 'cc', d: Math.round(Math.min(10, (10 * (x.chuyenCan || 0)) / x.tongBai) * 100) / 100, tl: TONG_KET.cc });
+  if (!ct.length) return null;
+  const w = ct.reduce((s, p) => s + p.tl, 0);
+  const tb = ct.reduce((s, p) => s + p.d * p.tl, 0) / w;
+  const cong = Math.round(Math.min(TONG_KET.xdToiDa, Math.max(0, (x.build || 0) * TONG_KET.xdMoi)) * 10) / 10;
+  return { v: Math.round(Math.min(10, tb + cong) * 10) / 10, tam: !so(x.final), ct, tb: Math.round(tb * 100) / 100, cong };
+}
+function tongKet(x) { const t = tongKetCt(x); return t ? t.v : null; }
+
+// Diem thuong lop ly do "Phat bieu" (🏅 o Che do lop hoc) cung la xay dung bai (em gio tay) -> cong vao cot Xay dung
+async function phatBieuCua(classId) {
+  const out = {};
+  try { (await readBonus(classId)).forEach((b) => { if (b.ly === 'Phát biểu') out[b.rosterId] = (out[b.rosterId] || 0) + (Number(b.diem) || 0); }); }
+  catch (e) { console.error('phatBieuCua:', e.message); }
+  return out;
+}
+
 function sumOral(checks, classId) {
   const out = {};
   checks.filter((c) => c.classId === classId && typeof c.score === 'number').forEach((c) => {
@@ -4855,6 +4886,7 @@ app.get('/api/admin/points', requireAdmin, asyncRoute(async (req, res) => {
   const points = await readClassPoints();
   const tong = sumPoints(points, classId);
   const mieng = sumOral(await readOralChecks(), classId);
+  const phatBieu = await phatBieuCua(classId);
   const sao = await loadStarsFor(memberIds);
   const now = Date.now();
 
@@ -4871,12 +4903,15 @@ app.get('/api/admin/points', requireAdmin, asyncRoute(async (req, res) => {
     }
     const p = tong[r.id] || { build: 0, mid: null, final: null };
     const o = mieng[r.id] || { mieng: null, so: 0, lan: null };
+    const xd = p.build + (phatBieu[r.id] || 0);
     return {
       id: r.id, no: i + 1, name: r.name,
       joined: !!d,
       chuyenCan, tongBai: list.length,
-      build: p.build, mid: p.mid, final: p.final,
+      build: xd, mid: p.mid, final: p.final,
       mieng: o.mieng, miengSo: o.so, miengLan: o.lan,
+      tk: tongKet({ final: p.final, mieng: o.mieng, chuyenCan, tongBai: list.length, build: xd }),
+      tkTam: p.final == null,
       sao: (d && sao[r.userId]) || { total: 0, week: 0 }
     };
   });

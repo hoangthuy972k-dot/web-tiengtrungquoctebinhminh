@@ -347,3 +347,25 @@ html.ho-tro-toi[data-theme="dark"] .ohn-sheet .cdt-goi { color: #b8ab9f; }
 .xem-thu-b.is-chinh { background: var(--ohn-do); color: #fff; border-color: var(--ohn-do-dam); }
 .xem-thu-b:hover { filter: brightness(1.04); }
 .xem-thu-b:focus-visible { outline: 2px solid var(--ohn-do); outline-offset: 2px; }
+
+/* ---------- Bai co giao (Khoa hoc cua toi, 2026-12-10): dong dau the, bam la mo thang phan em chua lam ---------- */
+.ohn-giao {
+  display: flex; align-items: center; gap: 10px; margin-top: 14px;
+  padding: 10px 12px; border: 2px solid var(--ohn-do); border-radius: 16px; background: var(--ohn-kem);
+  color: inherit; text-decoration: none;
+}
+.ohn-giao:hover, .ohn-giao:focus-visible { background: var(--ohn-vang-nhat); }
+.ohn-giao:focus-visible { outline: 3px solid var(--ohn-vang); outline-offset: 2px; }
+.ohn-giao .ohn-b-ic { border-color: var(--ohn-do); }
+.ohn-giao-nhan { font-weight: 700; color: var(--ohn-do) !important; }
+.ohn-giao.is-qua .ohn-giao-nhan::before { content: '⚠️ '; }
+.ohn-giao-di {
+  flex: none; padding: 8px 14px; border-radius: 999px; background: var(--ohn-do); color: #fff;
+  font-weight: 800; font-size: .9rem; white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .ohn-giao { flex-wrap: wrap; }
+  .ohn-giao-di { width: 100%; text-align: center; }
+}
+.ohn-giao .ohn-b-t, .home-today .ohn-giao .ohn-b-t { flex: 1 1 0; min-width: 0; flex-direction: column; align-items: flex-start; }
+.ohn-giao .ohn-b-t small, .home-today .ohn-giao .ohn-b-t small { white-space: normal; overflow-wrap: anywhere; flex: none; }

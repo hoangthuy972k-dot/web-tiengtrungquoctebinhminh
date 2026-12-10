@@ -76,7 +76,19 @@
     });
     return { open: mo, done: da, cuChua: d.cuChua || 0 };
   }
-  window.HyvKhh = { items: items };
+  // Cho on-hom-nay.js: bai co giao chua xong — qua han truoc, roi han gan nhat. Bai web: link mo thang phan chua lam
+  function baiCo() {
+    var d = duLieu;
+    if (!d || !d.lop || !d.buoi) return null;
+    var ds = (d.buoi.bt || []).filter(function (x) { return !xong(x); }).map(function (x) {
+      var web = x.loai === 'bai-web' || x.loai === 'sbt-web';
+      var tiep = (x.phanDs || []).filter(function (p) { return !p.ok; })[0];
+      return { ten: x.ten, han: hanChu(x), qua: quaHan(x), hanMs: hanMs(x.han), phan: tiep ? tiep.ten : '',
+        link: web && x.link ? x.link : '/khoa-hoc', nut: web ? 'Làm bài cô giao' : x.tt === 'lam-lai' ? 'Làm lại' : 'Nộp bài' };
+    }).sort(function (a, b) { return (b.qua - a.qua) || (a.hanMs - b.hanMs); });
+    return { ds: ds, cuChua: d.cuChua || 0 };
+  }
+  window.HyvKhh = { items: items, baiCo: baiCo };
 
   function theLop() {
     var t = document.getElementById('assignCard');

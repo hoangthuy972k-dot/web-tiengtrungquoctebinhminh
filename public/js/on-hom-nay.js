@@ -546,6 +546,21 @@
     return { ten: 'Bài 1', cap: A().levelLabel(lv), buoc: '' };
   }
 
+  // Bai co giao chua xong (Khoa hoc cua toi, khoa-hoc-home.js) — viec dau tien trong ngay
+  function giaoCo() {
+    var k = window.HyvKhh && window.HyvKhh.baiCo ? window.HyvKhh.baiCo() : null;
+    return k && k.ds.length ? k : null;
+  }
+  function htmlGiao(g) {
+    var x = g.ds[0], them = g.ds.length - 1 + g.cuChua;
+    return '<a class="ohn-giao' + (x.qua ? ' is-qua' : '') + '" href="' + esc(x.link) + '">' +
+      '<span class="ohn-b-ic" aria-hidden="true">📚</span>' +
+      '<span class="ohn-b-t"><small class="ohn-giao-nhan">Làm trước: bài cô giao' + (x.han ? ' · ' + esc(x.han) : '') + '</small>' +
+        '<b>' + esc(x.ten) + '</b>' +
+        (x.phan || them > 0 ? '<small>' + [x.phan ? 'Tiếp theo: ' + esc(x.phan) : '', them > 0 ? 'còn ' + them + ' bài cô giao khác' : ''].filter(Boolean).join(' · ') + '</small>' : '') +
+      '</span><span class="ohn-giao-di">' + esc(x.nut) + ' →</span></a>';
+  }
+
   function veThe() {
     var box = document.getElementById('ohnCard');
     if (!box || !A()) return;
@@ -555,7 +570,7 @@
     if (auth() && !tapMay) hoiMay();
     var p = docKeHoach();
     var ngay = 'Kế hoạch hôm nay'; // ngay thang da co o dau trang chu
-    var html;
+    var html, giao = auth() ? giaoCo() : null;
     box.hidden = false;
     box.classList.remove('is-xong', 'is-moi');
     if (p && p.xong) {
@@ -571,7 +586,15 @@
           '<a class="ohn-go" href="/game">🎮 Sân chơi chữ Hán</a>' +
           '<a class="ohn-go is-phu" href="/nong-trai">🌾 Nông trại</a>' +
           '<button type="button" class="ohn-link" data-ohn="kq">Xem kết quả</button>' +
-        '</div>';
+        '</div>' + (giao ? htmlGiao(giao) : '');
+    } else if (((p && p.moi) || (!p && !uocLuong(tapBai()).length)) && giao) {
+      // chua co gi de on: viec hom nay la bai co giao (thay cho "Hoc bai moi" theo lo trinh tu hoc)
+      box.classList.add('is-moi');
+      html = '<div class="ohn-card-hd"><span class="ohn-ring is-moi" aria-hidden="true">📚</span>' +
+          '<div class="ohn-card-t"><p class="ohn-eyebrow">' + ngay + '</p>' +
+          '<h2 id="ohnCardTitle">📅 Hôm nay em ôn gì</h2>' +
+          '<p class="ohn-sub">Chưa có từ hay câu nào cần ôn. Hôm nay em làm <b>bài cô giao</b> nhé — làm xong, ngày mai sẽ có kế hoạch ôn bài này cho em.</p></div></div>' +
+        htmlGiao(giao);
     } else if ((p && p.moi) || (!p && !uocLuong(tapBai()).length)) {
       box.classList.add('is-moi');
       var bm = tenBaiMoi();
@@ -597,7 +620,7 @@
           '<div class="ohn-card-t"><p class="ohn-eyebrow">' + ngay + ' · ' + (dangLam ? 'còn khoảng ' : 'khoảng ') + Math.max(1, phut) + ' phút</p>' +
           '<h2 id="ohnCardTitle">📅 Hôm nay em ôn gì</h2>' +
           '<p class="ohn-sub">' + (dangLam ? 'Em đang làm dở — làm tiếp cho xong nhé!' : 'Một kế hoạch ngắn soạn riêng cho em từ những bài em đã học. Xong thì đi chơi!') + '</p></div></div>' +
-        '<ol class="ohn-blocks">' + ds.map(function (b) {
+        (giao ? htmlGiao(giao) : '') + '<ol class="ohn-blocks">' + ds.map(function (b) {
           var k = KHOI[b.key], xong = b.n > 0 && b.xong >= b.n;
           var now = !xong && dauTien;
           if (now) dauTien = false;
@@ -648,6 +671,8 @@
     veThe();
   }
   window.HyvOnHomNay = { lamMoi: lamMoi };
+  // bai co giao (khoa-hoc-home.js) tai xong / doi -> ve lai the
+  document.addEventListener('khh:data', function () { veThe(); });
 
   function hoaGiay(n) {
     var mau = ['#c8372d', '#e9a23b', '#2f8a57', '#3f7fb5', '#d4588f', '#f2bf6b'], s = '';

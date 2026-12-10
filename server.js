@@ -2140,6 +2140,15 @@ async function baiOnCua(user) {
   const mem = st.members[uid];
   const giao = [];
   if (mem) {
+    // Khoa hoc cua toi (nhat ky buoi hoc, 2026-12-10): bai co day/giao o cac buoi gan day dung truoc
+    if (HOC_THEM_DEPS.baiKhoaHoc) {
+      try {
+        (await HOC_THEM_DEPS.baiKhoaHoc(mem.classId)).forEach((u) => {
+          const x = MUC_LUC_BAI.theoUrl[u];
+          if (x && giao.length < 6 && giao.indexOf(x) < 0) giao.push(x);
+        });
+      } catch (e) { console.error('baiOnCua: khong doc duoc buoi hoc —', e.message); }
+    }
     numberedAssignments(st, mem.classId).reverse().forEach((a) => {
       const x = MUC_LUC_BAI.theoUrl[a.lessonUrl];
       if (x && giao.length < 6 && giao.indexOf(x) < 0) giao.push(x);

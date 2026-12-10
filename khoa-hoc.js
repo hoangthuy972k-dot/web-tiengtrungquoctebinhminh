@@ -254,6 +254,15 @@ module.exports = function (app, o) {
     const [rows] = await o.db().query('SELECT * FROM kh_buoi WHERE class_id = ? ORDER BY ngay DESC, created_ms DESC', [lop]);
     return rows.map(buoiTuDong);
   }
+  // Cho baiOnCua (server.js): bai cua cac buoi hoc da dien ra (ngay <= hom nay), buoi moi nhat truoc —
+  // bai da hoc tren lop + bai giao lam tren web. "Hom nay em on gi" va nong trai on dung nhung bai nay.
+  o.baiKhoaHoc = async (lop) => {
+    const homNay = o.vnDayKey(), out = [];
+    (await dsBuoi(lop)).filter((b) => b.ngay <= homNay).forEach((b) => {
+      b.bt.map((it) => it.bai).concat(b.bai).forEach((u) => { if (u && MUC[u] && out.indexOf(u) < 0) out.push(u); });
+    });
+    return out;
+  };
   async function layBuoi(id) {
     if (!o.USE_DB) return docFile().buoi.find((b) => b.id === id) || null;
     const [rows] = await o.db().query('SELECT * FROM kh_buoi WHERE id = ?', [id]);

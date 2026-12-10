@@ -13130,7 +13130,7 @@
   /* Nam cot tong ket cuoi bang lop.
      Chuyen can tu dong theo so bai da lam; Xay dung do thay/co cong tay o
      che do lop hoc; Mieng la diem goi len bang dau gio (trung binh cac lan);
-     Giua ki / Cuoi ki do thay/co nhap o trang bao cao. */
+     Cuoi ki do thay/co nhap o trang bao cao (so le duoc, vd 9,75); bo cot Giua ki tu 2026-12-10. */
   // O sao: tong sao + sao tuan nay; 3 ban nhieu sao nhat lop co huy chuong
   var BOARD_HUY = ['🥇', '🥈', '🥉'];
   function boardStarCell(r, hang) {
@@ -13150,15 +13150,14 @@
     var chuyenCan = o(soBuoi ? cc + '<i>/' + soBuoi + '</i>' : '—', cc > 0 ? 'is-ok' : '', 'Đã hoàn thành ' + cc + '/' + soBuoi + ' bài được giao');
     // Ban khac: may chu khong gui diem, chi co tien do lam bai
     chuyenCan += oSao || '';
-    if (d.rieng) return chuyenCan + '<td class="ab-s is-private" colspan="4" title="Điểm của mỗi bạn chỉ bạn ấy xem được">🔒 riêng</td>';
+    if (d.rieng) return chuyenCan + '<td class="ab-s is-private" colspan="3" title="Điểm của mỗi bạn chỉ bạn ấy xem được">🔒 riêng</td>';
     return chuyenCan +
       o(xd > 0 ? '+' + xd : '—', xd > 0 ? 'is-plus' : '', xd > 0 ? 'Được cộng ' + xd + ' điểm xây dựng bài' : 'Chưa có điểm xây dựng bài') +
       o(d.mieng == null ? '—' : d.mieng, d.mieng != null ? 'is-oral' : '',
         d.mieng == null ? 'Chưa được gọi lên bảng lần nào'
           : 'Trung bình ' + d.mieng + ' điểm sau ' + d.miengSo + ' lần gọi lên bảng' +
             (d.miengLan != null ? ' · lần gần nhất ' + d.miengLan : '')) +
-      o(d.mid == null ? '—' : d.mid, d.mid != null ? 'is-exam' : '', 'Điểm kiểm tra giữa kì') +
-      o(d.final == null ? '—' : d.final, d.final != null ? 'is-exam' : '', 'Điểm kiểm tra cuối kì');
+      o(d.final == null ? '—' : String(d.final).replace('.', ','), d.final != null ? 'is-exam' : '', 'Điểm kiểm tra cuối kì');
   }
 
   function boardHtml() {
@@ -13186,7 +13185,6 @@
       '<th title="Sao tích luỹ khi học và chơi trên web — cả lớp đều xem được">⭐ Sao<small>tích luỹ</small></th>' +
       '<th title="Thầy/cô cộng khi em giơ tay xây dựng bài">Xây dựng<small>điểm</small></th>' +
       '<th title="Điểm những lần được gọi lên bảng kiểm tra đầu giờ — lấy trung bình">Miệng<small>/10</small></th>' +
-      '<th>Giữa kì<small>/10</small></th>' +
       '<th>Cuối kì<small>/10</small></th>' +
       '</tr>';
     var body = b.rows.map(function (r, ri) {

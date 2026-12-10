@@ -155,8 +155,7 @@
           (s.mieng == null ? 'Chưa gọi lên bảng lần nào'
             : s.miengSo + ' lần gọi · lần gần nhất ' + s.miengLan) + '">' +
           (s.mieng == null ? '—' : s.mieng) + '</td>' +
-        '<td><input type="number" class="dm-in" min="0" max="10" data-diem="mid" data-id="' + esc(s.id) + '" value="' + (s.mid == null ? '' : s.mid) + '" placeholder="—"></td>' +
-        '<td><input type="number" class="dm-in" min="0" max="10" data-diem="final" data-id="' + esc(s.id) + '" value="' + (s.final == null ? '' : s.final) + '" placeholder="—"></td>' +
+        '<td><input type="text" inputmode="decimal" class="dm-in" maxlength="5" data-diem="final" data-id="' + esc(s.id) + '" value="' + diemVn(s.final) + '" placeholder="—" aria-label="Điểm cuối kì của ' + esc(s.name) + '"></td>' +
       '</tr>';
     }).join('');
 
@@ -165,23 +164,26 @@
       '<p class="tc-hint"><b>Chuyên cần</b> và <b>Xây dựng bài</b> máy tự tính — chuyên cần +1 mỗi bài tập em làm xong, ' +
         'xây dựng bài cộng ở <a href="/lop" target="_blank" rel="noopener">Chế độ lớp học</a> khi em giơ tay. ' +
         '<b>Miệng</b> là trung bình các lần thầy/cô gọi em lên bảng đầu giờ ở Chế độ lớp học. ' +
-        'Hai cột kiểm tra thì thầy/cô gõ vào đây, gõ xong bấm ra ngoài là tự lưu.</p>' +
+        'Cột <b>Cuối kì</b> thầy/cô gõ vào đây (được gõ số lẻ như 9,75), gõ xong bấm ra ngoài là tự lưu.</p>' +
       '<div class="admin-table-wrap"><table class="admin-table dm-table">' +
-        '<thead><tr><th>#</th><th>Học sinh</th><th>Chuyên cần</th><th title="Sao tích luỹ · số nhỏ là sao tuần này">⭐ Sao</th><th>Xây dựng</th><th>Miệng</th><th>Giữa kì</th><th>Cuối kì</th></tr></thead>' +
+        '<thead><tr><th>#</th><th>Học sinh</th><th>Chuyên cần</th><th title="Sao tích luỹ · số nhỏ là sao tuần này">⭐ Sao</th><th>Xây dựng</th><th>Miệng</th><th>Cuối kì</th></tr></thead>' +
         '<tbody>' + rows + '</tbody>' +
       '</table></div>' +
       '<p class="tc-hint" id="dmSaved"></p>' +
     '</section>';
   }
 
+  // 9.75 -> "9,75" (kieu Viet), trong -> ""
+  function diemVn(x) { return x == null || x === '' ? '' : String(Math.round(Number(x) * 100) / 100).replace('.', ','); }
   function luuDiem(el) {
     var kind = el.getAttribute('data-diem');
     var id = el.getAttribute('data-id');
     var v = el.value.trim();
     if (v === '') return;                       // de trong = chua cham, khong ghi gi
-    var n = Math.max(0, Math.min(10, Math.round(Number(v))));
+    var n = Number(v.replace(',', '.'));
     if (!Number.isFinite(n)) { el.value = ''; return; }
-    el.value = n;
+    n = Math.max(0, Math.min(10, Math.round(n * 100) / 100));
+    el.value = diemVn(n);
     api('POST', '/api/admin/points', { classId: selClass, rosterId: id, kind: kind, value: n })
       .then(function () {
         var s = diemData && diemData.roster.filter(function (x) { return x.id === id; })[0];

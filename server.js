@@ -3921,10 +3921,17 @@ async function initClassTables() {
   await dbPool.query(
     'CREATE TABLE IF NOT EXISTS class_points (' +
       'id VARCHAR(16) PRIMARY KEY, class_id VARCHAR(16) NOT NULL, roster_id VARCHAR(16) NOT NULL, ' +
-      'kind VARCHAR(12) NOT NULL, value INT NOT NULL, ms BIGINT NOT NULL, note VARCHAR(200) NULL, ' +
+      'kind VARCHAR(12) NOT NULL, value DECIMAL(6,2) NOT NULL, ms BIGINT NOT NULL, note VARCHAR(200) NULL, ' +
       'INDEX idx_class (class_id), INDEX idx_roster (roster_id), INDEX idx_kind (kind)' +
     ')'
   );
+  // Diem kiem tra co le (9,75) tu 2026-12-10: bang cu de cot value la INT -> doi sang DECIMAL(6,2)
+  try {
+    const [kieu] = await dbPool.query("SELECT DATA_TYPE AS t FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'class_points' AND COLUMN_NAME = 'value'");
+    if (kieu[0] && String(kieu[0].t).toLowerCase() !== 'decimal') await dbPool.query('ALTER TABLE class_points MODIFY COLUMN value DECIMAL(6,2) NOT NULL');
+  } catch (err) {
+    console.error('Khong doi duoc cot class_points.value sang so le:', err.message);
+  }
   // Diem danh theo ngay (Che do lop hoc): chi luu em KHONG co mat binh thuong (vcp / vkp / muon)
   await dbPool.query(
     'CREATE TABLE IF NOT EXISTS class_attendance (' +
@@ -4884,7 +4891,8 @@ app.post('/api/admin/points', requireAdmin, asyncRoute(async (req, res) => {
     if (!Number.isFinite(value) || value === 0) value = 1;
     value = Math.max(-5, Math.min(5, value));
   } else {
-    value = Math.round(Number(req.body?.value));
+    // Diem kiem tra: cho phep so le toi 2 chu so (9,75 hoac 9.75)
+    value = Math.round(Number(String(req.body?.value ?? '').trim().replace(',', '.')) * 100) / 100;
     if (!Number.isFinite(value)) return res.status(400).json({ error: 'Điểm không hợp lệ.' });
     value = Math.max(0, Math.min(10, value));
   }

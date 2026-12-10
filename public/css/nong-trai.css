@@ -2864,3 +2864,6 @@ body.nt-an-tt .nt-vat.nt-trangtri { opacity: 0.14; filter: grayscale(1); pointer
 .nt-zoom .nt-gon-lui[hidden], body.dang-tham .nt-zoom .nt-gon-lui { display: none; }
 .nt-zoom .nt-gon-lui:disabled { opacity: 0.6; }
 @media (max-width: 640px) { .nt-zoom { align-items: flex-start; } }
+/* "Em khong nghe duoc" (2026-12-10): may phat im lang -> em tu bao, tu gio khong ra cau nghe */
+.nt-nghe-khong { display: block; margin: 2px auto 6px; padding: 6px 12px; min-height: 36px; border: 0; background: none; color: var(--do); font: inherit; font-size: 0.88rem; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.nt-nghe-khong:focus-visible { outline: 3px solid var(--do); outline-offset: 2px; border-radius: 8px; }

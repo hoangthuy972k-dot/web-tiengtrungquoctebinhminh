@@ -337,7 +337,13 @@
   function mayKhongNghe() { try { return localStorage.getItem((window.DocZh ? DocZh.khoa('hyv_nt_khong_nghe') : 'hyv_nt_khong_nghe')) === '1'; } catch (e) { return false; } }
   function xinCauNghe() { return coGiongZh() === true && !mayKhongNghe(); }
   // May chac chan khong doc duoc (khong co giong Trung, may chu cung khong co giong) -> bo kieu cau nghe
-  function nghiDuoc() { return coGiongZh() !== false || !ttsHong; }
+  function nghiDuoc() { return !mayKhongNghe() && (coGiongZh() !== false || !ttsHong); }
+  // Em bam "Em khong nghe duoc": nhieu may co giong Trung trong danh sach nhung phat ra im lang (may khong tu biet duoc)
+  // -> ghi nho tren may nay, tu gio khong ra cau nghe nua (cau dang lam hien pinyin de van tra loi duoc)
+  function datKhongNghe() {
+    try { localStorage.setItem((window.DocZh ? DocZh.khoa('hyv_nt_khong_nghe') : 'hyv_nt_khong_nghe'), '1'); } catch (e) { /* bo qua */ }
+  }
+  function nutKhongNghe() { return '<button type="button" class="nt-nghe-khong" data-nghe-khong>🔇 Em không nghe được</button>'; }
 
   /* ---------------- thong bao ---------------- */
   var baoHen = 0;
@@ -4608,7 +4614,7 @@
     var cau;
     if (kieu === 0) cau = '<p class="nt-hoi-hd">Nghĩa của từ này là gì?</p><button type="button" class="nt-hoi-zh" data-doc="' + esc(dap.zh) + '" lang="zh">' + esc(dap.zh) + '</button>'; // khong hien pinyin o moi cap (co giao 2026-12-01: tro choi khong pinyin)
     else if (kieu === 1) cau = '<p class="nt-hoi-hd">Chọn chữ Hán đúng</p><p class="nt-hoi-vn">' + esc(dap.vn) + '</p>';
-    else cau = '<p class="nt-hoi-hd">Nghe và chọn chữ Hán đúng</p><button type="button" class="nt-hoi-loa" data-doc="' + esc(dap.zh) + '">🔊 Nghe lại</button>';
+    else cau = '<p class="nt-hoi-hd">Nghe và chọn chữ Hán đúng</p><button type="button" class="nt-hoi-loa" data-doc="' + esc(dap.zh) + '">🔊 Nghe lại</button>' + nutKhongNghe();
     $('#ntHoiCau').innerHTML = cau;
     $('#ntHoiChon').innerHTML = chon.map(function (v, i) {
       return '<button type="button" data-i="' + i + '"' + (kieu === 0 ? '' : ' lang="zh" class="zh"') + '>' + esc(kieu === 0 ? v.vn : v.zh) + '</button>';
@@ -4624,6 +4630,13 @@
         if (hoi && hoi.dap === dap && c && !c.querySelector('.nt-hoi-py')) c.insertAdjacentHTML('beforeend', '<p class="nt-hoi-py">' + esc(dap.py) + '</p>');
       };
       hoi.hienPy = hienPy;
+      var khongH = $('#ntHoiCau [data-nghe-khong]');
+      if (khongH) khongH.addEventListener('click', function () {
+        datKhongNghe();
+        khongH.remove();
+        hienPy();
+        bao('Đã nhớ: máy này sẽ không ra câu nghe nữa. Câu này em đọc pinyin để chọn nhé.');
+      });
       setTimeout(function () { doc(dap.zh, hienPy); }, 250);
     } else {
       hoi.hienPy = null;
@@ -5311,7 +5324,7 @@
   // cau nghe / viet dung chung cho thu thach chu Han va ho cau: tra ve html de bai
   function deBaiDacBiet(q) {
     var h = q.hoi;
-    if (q.k === 'nghe') return '<button type="button" class="nt-nghe" data-nghe-lai>🔊 Nghe lại</button><p class="nt-nghe-tb" data-nghe-tb aria-live="polite"></p>';
+    if (q.k === 'nghe') return '<button type="button" class="nt-nghe" data-nghe-lai>🔊 Nghe lại</button><p class="nt-nghe-tb" data-nghe-tb aria-live="polite"></p>' + (mayKhongNghe() ? '' : nutKhongNghe());
     if (q.k === 'viet') return '<div class="nt-ch-zh" lang="zh">' + esc(h.tu).replace('＿', '<span class="nt-ch-o">？</span>') + '</div><div class="nt-ch-goi">' + esc(h.py) + ' — ' + esc(h.vn) + '</div>' +
       '<div class="nt-viet-o" id="ntVietO"></div><p class="nt-viet-tb" id="ntVietTb">✏️ Viết chữ còn thiếu vào ô — sai 3 nét sẽ hiện gợi ý</p>';
     return '';
@@ -5328,16 +5341,23 @@
       if (mayKhongNghe()) hienPy();
       // tu doc khi hien cau; dien thoai chan doc tu dong thi moi em bam nut (bam = duoc phep phat tieng)
       docKiem(zh, function (ok) {
-        if (ok || !tb) return;
+        if (ok || !tb || mayKhongNghe()) return; // em da bao khong nghe duoc -> giu dong pinyin
         if (lai) lai.textContent = '🔊 Bấm để nghe';
         tb.textContent = 'Bấm nút loa để nghe từ cần chọn.';
       });
       if (lai) lai.addEventListener('click', function () {
         docKiem(zh, function (ok) {
           if (ok) { if (tb && !mayKhongNghe()) tb.textContent = ''; return; }
-          try { localStorage.setItem((window.DocZh ? DocZh.khoa('hyv_nt_khong_nghe') : 'hyv_nt_khong_nghe'), '1'); } catch (e) { /* bo qua */ }
+          datKhongNghe();
           hienPy();
         });
+      });
+      var khong = $('[data-nghe-khong]', than);
+      if (khong) khong.addEventListener('click', function () {
+        datKhongNghe();
+        khong.remove();
+        hienPy();
+        bao('Đã nhớ: máy này sẽ không ra câu nghe nữa. Câu này em đọc pinyin để chọn nhé.');
       });
     }
     if (q.k === 'viet') {

@@ -812,9 +812,16 @@
     try {
       if (amTen) amTen.pause();
       amTen = new Audio('/api/tts-ten?t=' + encodeURIComponent(String(text).slice(0, 120)));
+      amTen.addEventListener('error', khongGiongViet);
       var p = amTen.play();
       if (p && p.catch) p.catch(function () { /* bo qua */ });
     } catch (e) { /* bo qua */ }
+  }
+  var daNhacGiong = false;
+  function khongGiongViet() {
+    if (daNhacGiong) return;
+    daNhacGiong = true;
+    bao('🔇 Máy này chưa có giọng đọc tiếng Việt nên không đọc tên được. Mở web bằng Microsoft Edge (có sẵn giọng Việt) hoặc cài giọng Tiếng Việt trong Cài đặt Windows → Giọng nói.');
   }
   function imTen() { if (amTen) { try { amTen.pause(); } catch (e) { /* bo qua */ } amTen = null; } }
   function docTen(t) {

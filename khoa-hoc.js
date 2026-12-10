@@ -450,11 +450,11 @@ module.exports = function (app, o) {
       }
       const can = it.phan && it.phan.length ? it.phan : null;
       const co = can ? can.filter((p) => d[p]) : Object.keys(d);
-      if (can ? co.length < can.length : !co.length) return { tt: quaHan ? 'qua-han' : 'chua', xong: co.length, can: can ? can.length : 1 };
+      if (can ? co.length < can.length : !co.length) return { tt: quaHan ? 'qua-han' : 'chua', xong: co.length, can: can ? can.length : 1, phanXong: co };
       const luc = can ? Math.max.apply(null, co.map((p) => d[p].firstMs)) : Math.min.apply(null, co.map((p) => d[p].firstMs));
       let c = 0, t = 0;
       co.forEach((p) => { c += d[p].correct || 0; t += d[p].total || 0; });
-      return { tt: luc <= han ? 'xong' : 'muon', c, t, luc, xong: co.length, can: can ? can.length : 1 };
+      return { tt: luc <= han ? 'xong' : 'muon', c, t, luc, xong: co.length, can: can ? can.length : 1, phanXong: co };
     }
     const n = nop[it.id + '|' + uid];
     if (!n) return { tt: quaHan ? 'qua-han' : 'chua' };
@@ -489,6 +489,18 @@ module.exports = function (app, o) {
     return v;
   }
 
+  // Bai web giao nhieu phan: nut "Hoc tren web" mo thang phan DAU TIEN em chua lam (lam xong het thi ve muc luc bai);
+  // phanDs = tung phan + da xong chua + link rieng (trang chu va /khoa-hoc ve thanh o bam duoc)
+  function tiepPhan(v) {
+    if (v.loai !== 'bai-web' || !v.phan || !v.phan.length) return v;
+    const xong = v.phanXong || [];
+    v.phanDs = v.phan.map((p) => ({ k: p, ten: TEN_PHAN[p] || p, ok: xong.indexOf(p) >= 0, link: linkBai(v.bai, p) }));
+    const tiep = v.phanDs.find((p) => !p.ok);
+    v.link = tiep ? tiep.link : linkBai(v.bai);
+    delete v.phanXong;
+    return v;
+  }
+
   async function duLieuEm(uid, gioiHan) {
     const lop = await lopCuaEm(uid);
     if (!lop) return { lop: null, buoi: [] };
@@ -501,7 +513,7 @@ module.exports = function (app, o) {
       lop,
       buoi: ds.map((b) => ({
         id: b.id, ngay: b.ngay, ghiChu: b.ghiChu, bai: b.bai.map(baiView),
-        bt: b.bt.map((it) => Object.assign(btView(it), ttBt(it, uid, done, nop, now))),
+        bt: b.bt.map((it) => tiepPhan(Object.assign(btView(it), ttBt(it, uid, done, nop, now)))),
       })),
     };
   }
@@ -524,7 +536,7 @@ module.exports = function (app, o) {
     res.json({
       lop: d.lop, homNay, cuChua,
       buoi: b && { id: b.id, ngay: b.ngay, bai: b.bai.map((x) => ({ cap: x.cap, so: x.so, ten: x.ten })),
-        bt: b.bt.map((it) => ({ id: it.id, loai: it.loai, ten: it.ten, han: it.han, tt: it.tt, diem: it.diem == null ? null : it.diem, link: it.link || '' })) },
+        bt: b.bt.map((it) => ({ id: it.id, loai: it.loai, ten: it.ten, han: it.han, tt: it.tt, diem: it.diem == null ? null : it.diem, link: it.link || '', phanDs: it.phanDs || null })) },
     });
   }));
 

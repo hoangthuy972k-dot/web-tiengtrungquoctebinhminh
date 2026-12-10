@@ -10323,3 +10323,4 @@ html:has(.modal-overlay.is-open) .hw-fab-stack { display: none; }
   .lesson-card-progress { display: none; }
   .lesson-card-xong { display: inline; font-weight: 800; color: var(--fg-green-600); }
 }
+a.assign-part { text-decoration: none; }

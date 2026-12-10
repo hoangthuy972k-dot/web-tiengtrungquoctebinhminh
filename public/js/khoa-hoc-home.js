@@ -42,6 +42,16 @@
     if (con === 1) return 'Hạn ngày mai (' + ngay(bt.han) + ')';
     return h + ' · còn ' + con + ' ngày';
   }
+  // Bai web giao nhieu phan: tung phan la 1 o bam (✓ = da xong) — bam la mo thang phan do
+  function phanHtml(x) {
+    var ds = x.phanDs;
+    if (!ds || ds.length < 2) return '';
+    var xongN = ds.filter(function (p) { return p.ok; }).length;
+    return '<div class="assign-parts"><span class="assign-parts-label">Cần làm <b>' + xongN + '/' + ds.length + ' phần</b>:</span>' +
+      ds.map(function (p) {
+        return '<a class="assign-part' + (p.ok ? ' is-ok' : '') + '" href="' + esc(p.link) + '">' + (p.ok ? '✓ ' : '') + esc(p.ten) + '</a>';
+      }).join('') + '</div>';
+  }
   // Mot dong bai tap — cung kieu dong "bai giao" cua app.js (.assign-item), mot nut hanh dong
   function dong(x, b) {
     var c = chu(x), da = xong(x);
@@ -51,7 +61,7 @@
     return '<li class="assign-item khh-item ' + c[0] + '"><div class="assign-item-main">' +
       '<div class="assign-item-top"><span class="assign-session">📚 Buổi ' + esc(ngay(b.ngay)) + '</span>' +
         '<span class="assign-chip ' + c[0] + '">' + esc(c[1]) + '</span><span class="assign-due">' + esc(hanChu(x)) + '</span></div>' +
-      '<div class="assign-title">' + esc(x.ten) + '</div></div>' +
+      '<div class="assign-title">' + esc(x.ten) + '</div>' + phanHtml(x) + '</div>' +
       '<a class="btn ' + (da ? 'btn-ghost' : 'btn-primary') + ' khh-go" href="' + esc(href) + '">' + nut + '</a></li>';
   }
 

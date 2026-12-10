@@ -141,7 +141,7 @@
     var r = diemData.roster;
     if (!r.length) {
       return '<section class="admin-section"><div class="admin-section-title">🎒 Sổ điểm lớp</div>' +
-        '<p class="assign-empty">Lớp này chưa có danh sách học sinh.</p></section>';
+        '<p class="assign-empty">Lớp này chưa có danh sách học sinh.</p>' + htmlDan() + '</section>';
     }
     var rows = r.map(function (s) {
       return '<tr>' +
@@ -169,8 +169,123 @@
         '<thead><tr><th>#</th><th>Học sinh</th><th>Chuyên cần</th><th title="Sao tích luỹ · số nhỏ là sao tuần này">⭐ Sao</th><th>Xây dựng</th><th>Miệng</th><th>Cuối kì</th></tr></thead>' +
         '<tbody>' + rows + '</tbody>' +
       '</table></div>' +
-      '<p class="tc-hint" id="dmSaved"></p>' +
+      '<p class="tc-hint dm-dan-ok" id="dmSaved">' + esc(danBaoCuoi) + '</p>' + htmlDan() +
     '</section>';
+  }
+
+
+  /* ---- Dan bang diem hoc ki tu Google Sheets / Excel (2026-12-10) ----
+     Thay/co chep ca bang (STT, ho ten, lop, diem) roi dan vao: moi dong 1 em, o cach nhau bang Tab.
+     Ten = o chu dai nhat (khong phai ma lop kieu 11A07); diem = o so CUOI CUNG sau ten (0–10, 9,75 hay 9.75).
+     Em chua co trong danh sach lop thi them vao lop; dong khong co diem thi chi them ten. */
+  var danXem = null; // [{ ten, diem|null, id|null }]
+  var danBaoCuoi = ''; // ket qua lan luu gan nhat (giu qua lan tai lai so diem)
+  function chuanTen(s) { return String(s || '').normalize('NFC').replace(/\s+/g, ' ').trim().toLocaleLowerCase('vi'); }
+  function docBangDan(txt) {
+    var out = [], gap = {};
+    String(txt || '').split(/\r?\n/).forEach(function (dong) {
+      var o = dong.split('\t').map(function (c) { return c.trim(); });
+      if (o.length < 2) o = dong.trim().split(/\s{2,}/);
+      var iTen = -1;
+      o.forEach(function (c, i) {
+        if (!/\p{L}/u.test(c) || /^\d{1,2}\s*[A-Za-z]{1,3}\s*\d{0,3}$/.test(c) || /@/.test(c)) return;
+        if (c.split(/\s+/).length < 2) return;
+        if (iTen < 0 || c.length > o[iTen].length) iTen = i;
+      });
+      if (iTen < 0) return;
+      var ten = o[iTen].replace(/^\d+\s*[.)\-:]\s*/, '').replace(/\s+/g, ' ').trim();
+      if (!ten || /^(họ|ho)\s*(và|va)?\s*tên/i.test(ten)) return;
+      var diem = null;
+      for (var j = o.length - 1; j > iTen; j--) {
+        if (/^\d{1,2}([.,]\d{1,3})?$/.test(o[j])) {
+          var n = Number(o[j].replace(',', '.'));
+          if (n >= 0 && n <= 10) { diem = Math.round(n * 100) / 100; break; }
+        }
+      }
+      var k = chuanTen(ten);
+      if (gap[k] != null) { if (diem != null) out[gap[k]].diem = diem; return; }
+      gap[k] = out.length;
+      out.push({ ten: ten, diem: diem });
+    });
+    return out;
+  }
+  function khopRoster(ds) {
+    var theo = {};
+    ((diemData && diemData.roster) || []).forEach(function (s) { theo[chuanTen(s.name)] = s; });
+    ds.forEach(function (x) { var s = theo[chuanTen(x.ten)]; x.id = s ? s.id : null; x.cu = s ? s.final : null; });
+    return ds;
+  }
+  function htmlDan() {
+    return '<details class="dm-dan"' + (danXem ? ' open' : '') + '><summary>📋 Dán bảng điểm học kì từ Google Sheets / Excel</summary>' +
+      '<p class="tc-hint">Bôi đen cả bảng (STT, họ tên, lớp, điểm) → <b>Ctrl+C</b> → bấm vào ô dưới → <b>Ctrl+V</b> → <b>Xem trước</b>. ' +
+        'Điểm vào cột <b>Cuối kì</b>; em nào chưa có trong lớp sẽ được thêm vào danh sách. Điểm lẻ 9,75 hay 9.75 đều được.</p>' +
+      '<textarea id="dmDanTxt" class="dm-dan-txt" rows="6" placeholder="Dán bảng vào đây…"></textarea>' +
+      '<div class="dm-dan-nut"><button type="button" class="btn btn-ghost" id="dmDanXem">Xem trước</button></div>' +
+      '<div id="dmDanKq">' + (danXem ? htmlDanXem() : '') + '</div></details>';
+  }
+  function htmlDanXem() {
+    var ds = danXem, moi = ds.filter(function (x) { return !x.id; }).length, coDiem = ds.filter(function (x) { return x.diem != null; }).length;
+    if (!ds.length) return '<p class="assign-empty">Không đọc được dòng nào có họ tên. Thầy/cô chép cả cột họ tên nhé.</p>';
+    return '<p class="tc-hint"><b>' + ds.length + '</b> em · <b>' + coDiem + '</b> em có điểm' + (moi ? ' · <b>' + moi + '</b> em sẽ được thêm vào lớp' : '') + '</p>' +
+      '<div class="admin-table-wrap"><table class="admin-table dm-table dm-dan-bang"><thead><tr><th>#</th><th>Học sinh</th><th>Cuối kì</th><th></th></tr></thead><tbody>' +
+      ds.map(function (x, i) {
+        var doi = x.id && x.cu != null && x.diem != null && Number(x.cu) !== x.diem;
+        return '<tr><td class="dm-no">' + (i + 1) + '</td><td class="dm-name">' + esc(x.ten) + '</td>' +
+          '<td>' + (x.diem == null ? '<span class="dm-out">—</span>' : diemVn(x.diem)) + '</td>' +
+          '<td class="dm-dan-tt">' + (!x.id ? '<span class="dm-dan-moi">＋ thêm vào lớp</span>' : doi ? 'đổi ' + diemVn(x.cu) + ' → ' + diemVn(x.diem) : '✓ có trong lớp') + '</td></tr>';
+      }).join('') + '</tbody></table></div>' +
+      '<div class="dm-dan-nut"><button type="button" class="btn btn-primary" id="dmDanLuu">💾 Lưu ' + coDiem + ' điểm' + (moi ? ' + thêm ' + moi + ' em' : '') + '</button>' +
+        '<button type="button" class="btn btn-ghost" id="dmDanHuy">Huỷ</button></div>';
+  }
+  function luuDan(nut) {
+    var ds = danXem, lop = selClass;
+    if (!ds || !ds.length || !lop) return;
+    nut.disabled = true;
+    var bao = function (t) { var k = document.getElementById('dmDanKq'); if (k) k.insertAdjacentHTML('beforeend', '<p class="tc-hint dm-dan-bao">' + esc(t) + '</p>'); };
+    var moi = ds.filter(function (x) { return !x.id; });
+    var buoc1 = moi.length
+      ? api('POST', '/api/admin/roster', { classId: lop, text: moi.map(function (x) { return x.ten; }).join('\n') })
+          .then(function () { return api('GET', '/api/admin/points?classId=' + encodeURIComponent(lop)); })
+          .then(function (d) { diemData = d; khopRoster(ds); })
+      : Promise.resolve();
+    nut.textContent = 'Đang lưu…';
+    buoc1.then(function () {
+      var can = ds.filter(function (x) { return x.id && x.diem != null && !(x.cu != null && Number(x.cu) === x.diem); });
+      var xong = 0, loi = 0, i = 0;
+      function tiep() {
+        if (i >= can.length) return Promise.resolve();
+        var x = can[i++];
+        return api('POST', '/api/admin/points', { classId: lop, rosterId: x.id, kind: 'final', value: x.diem })
+          .then(function () { xong++; }, function () { loi++; })
+          .then(function () { nut.textContent = 'Đang lưu… ' + (xong + loi) + '/' + can.length; return tiep(); });
+      }
+      return tiep().then(function () {
+        var khongKhop = ds.filter(function (x) { return !x.id; }).length;
+        danXem = null;
+        diemData = null; // tai lai so diem
+        render();
+        T.reload();
+        var note = document.getElementById('dmSaved');
+        var chu = '✓ Đã lưu ' + xong + ' điểm' + (moi.length ? ', thêm ' + (moi.length - khongKhop) + ' em vào lớp' : '') +
+          (loi ? ' · ' + loi + ' điểm lỗi, thử lại nhé' : '') + (khongKhop ? ' · ' + khongKhop + ' tên chưa thêm được' : '') + '.';
+        danBaoCuoi = chu;
+        if (note) note.textContent = chu;
+      });
+    }).catch(function (e) { nut.disabled = false; nut.textContent = 'Lưu lại'; bao(e.message); });
+  }
+  function bindDan(box) {
+    var xem = $('#dmDanXem', box);
+    if (xem) xem.addEventListener('click', function () {
+      danXem = khopRoster(docBangDan($('#dmDanTxt', box).value));
+      $('#dmDanKq', box).innerHTML = htmlDanXem();
+      bindDan2(box);
+    });
+    bindDan2(box);
+  }
+  function bindDan2(box) {
+    var luu = $('#dmDanLuu', box), huy = $('#dmDanHuy', box);
+    if (luu) luu.addEventListener('click', function () { luuDan(luu); });
+    if (huy) huy.addEventListener('click', function () { danXem = null; $('#dmDanKq', box).innerHTML = ''; });
   }
 
   // 9.75 -> "9,75" (kieu Viet), trong -> ""
@@ -391,6 +506,7 @@
       el.addEventListener('change', function () { luuDiem(el); });
       el.addEventListener('keydown', function (e) { if (e.key === 'Enter') el.blur(); });
     });
+    bindDan(box);
     var lvSel = $('#tcLevel', box);
     if (lvSel) {
       // mac dinh: cap + bai ke tiep cua bai giao gan nhat cho lop dang chon

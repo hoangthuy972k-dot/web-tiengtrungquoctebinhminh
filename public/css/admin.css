@@ -457,3 +457,12 @@
 .gd-kq:empty { display: none; }
 .gd-pa { width: 100%; max-width: 520px; font: inherit; font-size: 0.9rem; padding: 10px 12px; border: 1.5px solid var(--color-gray-200); border-radius: 10px; }
 .gd-ghichu p { margin: 0 0 8px; line-height: 1.55; color: var(--color-gray-700); font-size: 0.92rem; }
+/* Dan bang diem hoc ki (2026-12-10) */
+.dm-dan { margin-top: 14px; border: 1px solid var(--color-gray-200); border-radius: 12px; padding: 10px 14px; background: var(--color-gray-50); }
+.dm-dan summary { cursor: pointer; font-weight: 700; min-height: 32px; display: flex; align-items: center; }
+.dm-dan-txt { width: 100%; box-sizing: border-box; font: inherit; font-size: 0.9rem; padding: 8px 10px; border: 1px solid var(--color-gray-300); border-radius: 10px; resize: vertical; }
+.dm-dan-nut { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.dm-dan-bang { margin-top: 6px; }
+.dm-dan-tt { font-size: 0.85rem; color: var(--color-gray-500); }
+.dm-dan-moi { color: var(--color-gold-600, #b07a14); font-weight: 700; }
+.dm-dan-ok { color: var(--color-green-600); font-weight: 600; }

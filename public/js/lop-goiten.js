@@ -119,10 +119,22 @@
     for (var i = 0; i < v.length; i++) if (/^vi/i.test(v[i].lang)) return v[i];
     return null;
   }
+  // May khong co giong tieng Viet (Chrome tren Windows thuong khong co) -> doc bang giong Viet cua may chu
+  var amTen = null;
+  function docTenMayChu(text) {
+    try {
+      if (amTen) amTen.pause();
+      amTen = new Audio('/api/tts-ten?t=' + encodeURIComponent(String(text).slice(0, 120)));
+      var p = amTen.play();
+      if (p && p.catch) p.catch(function () { /* bo qua */ });
+    } catch (e) { /* bo qua */ }
+  }
+  function imTen() { if (amTen) { try { amTen.pause(); } catch (e) { /* bo qua */ } amTen = null; } }
   function docTen(text) {
     if (!S.voice) return;
+    imTen();
     var g = giongViet();
-    if (!g) return;
+    if (!g) { docTenMayChu(text); return; }
     window.speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(text);
     u.voice = g; u.lang = g.lang; u.rate = 0.95;
@@ -2160,6 +2172,7 @@
   function dongKq(giuNguyen) {
     $('#gtKq').hidden = true;
     if (window.speechSynthesis) window.speechSynthesis.cancel();
+    imTen();
     if (giuNguyen !== true) veView();
   }
 
@@ -2455,6 +2468,7 @@
     huy();
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
     if (window.speechSynthesis) window.speechSynthesis.cancel();
+    imTen();
     $('#gtPanel').hidden = true;
     $('#gtPanelCard').innerHTML = '';
     $('#gtKq').hidden = true;

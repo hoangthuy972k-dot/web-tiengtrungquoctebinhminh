@@ -407,6 +407,42 @@ module.exports = function ganTts(app, d) {
     }
   });
 
+  /* ---------------- doc ten hoc sinh bang giong Viet (Goi ten vui / Kiem tra bai cu) ----------------
+     Chi dung khi may khong co giong tieng Viet (Chrome tren Windows thuong khong co).
+     Chu ngan (toi da 120 ky tu, chi chu cai / dau cach / dau cau), nho dem trong RAM. */
+  const tenRam = new Map();
+  const TEN_HOP_LE = /^[\p{L}\p{M}\s,.!?'’-]{1,120}$/u;
+  app.get('/api/tts-ten', async (req, res) => {
+    const t = typeof req.query.t === 'string' ? req.query.t.replace(/\s+/g, ' ').trim() : '';
+    if (!t || !TEN_HOP_LE.test(t)) return res.status(400).set('Cache-Control', 'no-store').json({ error: 'Chữ không hợp lệ.' });
+    if (!GG_KEY) return res.status(503).set('Cache-Control', 'no-store').json({ error: 'Chưa cấu hình giọng đọc.' });
+    const gui = (buf) => res.set('Cache-Control', 'public, max-age=86400').type('audio/mpeg').send(buf);
+    if (tenRam.has(t)) return gui(tenRam.get(t));
+    if (d.quaNhieu('ttsten', d.clientIp(req), 200, 3600 * 1000) || d.quaNhieu('ttsten-ca-web', '*', 3000, 24 * 3600 * 1000)) {
+      return res.status(429).set('Cache-Control', 'no-store').json({ error: 'Đọc nhiều quá, đợi một lúc nhé.' });
+    }
+    try {
+      const buf = await motLan('ten|' + t, async () => {
+        const goi = (name) => fetch(`https://texttospeech.googleapis.com/v1/text:synthesize?key=${encodeURIComponent(GG_KEY)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ input: { text: t }, voice: { languageCode: 'vi-VN', name }, audioConfig: { audioEncoding: 'MP3', speakingRate: 0.95 } }),
+          signal: AbortSignal.timeout(15000),
+        });
+        let r = await goi('vi-VN-Wavenet-A');
+        let data = await r.json();
+        if (!r.ok || !data.audioContent) { r = await goi('vi-VN-Standard-A'); data = await r.json(); }
+        if (!r.ok || !data.audioContent) throw new Error(data?.error?.message || 'Lỗi từ Google TTS.');
+        return Buffer.from(data.audioContent, 'base64');
+      });
+      if (tenRam.size >= 500) tenRam.delete(tenRam.keys().next().value);
+      tenRam.set(t, buf);
+      gui(buf);
+    } catch (e) {
+      res.status(502).set('Cache-Control', 'no-store').json({ error: e.message });
+    }
+  });
+
   /* ---------------- trang quan tri: tab 🔊 Giong doc ---------------- */
   function tinhTrang() {
     lamMoiThang();

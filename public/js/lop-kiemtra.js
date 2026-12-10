@@ -806,16 +806,28 @@
     u.rate = 0.8;
     window.speechSynthesis.speak(u);
   }
+  // May khong co giong tieng Viet (Chrome tren Windows thuong khong co) -> doc bang giong Viet cua may chu
+  var amTen = null;
+  function docTenMayChu(text) {
+    try {
+      if (amTen) amTen.pause();
+      amTen = new Audio('/api/tts-ten?t=' + encodeURIComponent(String(text).slice(0, 120)));
+      var p = amTen.play();
+      if (p && p.catch) p.catch(function () { /* bo qua */ });
+    } catch (e) { /* bo qua */ }
+  }
+  function imTen() { if (amTen) { try { amTen.pause(); } catch (e) { /* bo qua */ } amTen = null; } }
   function docTen(t) {
-    if (!S.sound || !window.speechSynthesis) return;
-    var g = giong(/^vi/i);
-    if (!g) return;
+    if (!S.sound) return;
+    imTen();
+    var g = window.speechSynthesis ? giong(/^vi/i) : null;
+    if (!g) { docTenMayChu(t); return; }
     window.speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(t);
     u.voice = g; u.lang = g.lang; u.rate = 0.95;
     window.speechSynthesis.speak(u);
   }
-  function imLang() { if (window.speechSynthesis) window.speechSynthesis.cancel(); }
+  function imLang() { if (window.speechSynthesis) window.speechSynthesis.cancel(); imTen(); }
 
   /* ---------------- luu lua chon ---------------- */
   function luuPref() {
@@ -2764,8 +2776,7 @@
       if (!coMode(S.mode)) S.mode = modeDau();
       delete S.absent[k.id];
       S.cur = { kid: k, ten: k.name, mode: S.mode };
-      veBanner(false);
-      sndXong();
+      veBanner();
     };
     if (src && src !== S.src) chonNguon(src).then(xong); else xong();
   }

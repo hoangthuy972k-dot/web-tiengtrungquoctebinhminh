@@ -473,3 +473,7 @@
 .dm-mieng { background: var(--color-green-50); }
 .dm-mieng small { display: block; margin-top: 2px; font-size: 0.68rem; color: var(--color-gray-500); white-space: nowrap; }
 .dm-in::placeholder { color: var(--color-green-600); opacity: 0.6; }
+/* O Xay dung sua duoc (2026-12-11) */
+.dm-xd { background: var(--color-green-50); }
+.dm-xd.is-plus { background: var(--color-gold-500); }
+.dm-xd.is-plus .dm-in { font-weight: 800; }

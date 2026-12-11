@@ -4934,7 +4934,16 @@ app.post('/api/admin/points', requireAdmin, asyncRoute(async (req, res) => {
   if (!r) return res.status(404).json({ error: 'Không tìm thấy học sinh trong lớp này.' });
 
   let value;
-  if (kind === 'build') {
+  if (kind === 'build' && req.body?.tong != null) {
+    // Sua TONG diem xay dung o trang Bao cao (2026-12-11): ghi 1 dong chenh lech so voi tong hien tai
+    // (diem cong o Che do lop hoc + 🏅 Phat bieu) — lan bam +1 tren lop sau do van cong tiep tu tong moi
+    const tong = Math.round(Number(String(req.body.tong).trim().replace(',', '.') || 0));
+    if (!Number.isFinite(tong) || tong < 0 || tong > 99) return res.status(400).json({ error: 'Điểm xây dựng phải từ 0 đến 99.' });
+    const hienTai = ((sumPoints(await readClassPoints(), classId)[rosterId] || {}).build || 0) + ((await phatBieuCua(classId))[rosterId] || 0);
+    value = tong - hienTai;
+    if (!value) return res.json({ ok: true, build: tong });
+    if (!req.body?.note) req.body.note = 'Sửa tổng ở Báo cáo: ' + hienTai + ' → ' + tong;
+  } else if (kind === 'build') {
     // Cong (hoac tru) diem xay dung bai — moi lan ghi mot dong de con xem lai duoc
     value = Math.round(Number(req.body?.value));
     if (!Number.isFinite(value) || value === 0) value = 1;

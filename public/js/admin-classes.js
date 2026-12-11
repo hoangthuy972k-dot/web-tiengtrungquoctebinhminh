@@ -150,7 +150,8 @@
         '<td class="dm-auto">' + s.chuyenCan + '<i>/' + s.tongBai + '</i></td>' +
         '<td class="dm-auto dm-sao" title="Tuần này +' + ((s.sao && s.sao.week) || 0) + ' sao">' +
           (s.joined ? '⭐ ' + ((s.sao && s.sao.total) || 0) + (s.sao && s.sao.week ? ' <i>+' + s.sao.week + '</i>' : '') : '—') + '</td>' +
-        '<td class="dm-auto' + (s.build > 0 ? ' is-plus' : '') + '">' + (s.build > 0 ? '+' + s.build : '—') + '</td>' +
+        '<td class="dm-xd' + (s.build > 0 ? ' is-plus' : '') + '"><input type="text" inputmode="numeric" class="dm-in" maxlength="3" data-diem="build" data-id="' + esc(s.id) + '" value="' + (s.build ? s.build : '') + '" placeholder="—" ' +
+          'aria-label="Điểm xây dựng của ' + esc(s.name) + '" title="Tổng điểm xây dựng (cộng ở Chế độ lớp học + 🏅 Phát biểu). Gõ số mới để sửa tổng; bấm +1 trên lớp vẫn cộng tiếp."></td>' +
         '<td class="dm-mieng"><input type="text" inputmode="decimal" class="dm-in" maxlength="5" data-diem="mieng" data-id="' + esc(s.id) + '" value="' + (s.miengTay ? diemVn(s.mieng) : '') + '" ' +
           'placeholder="' + (s.miengTb != null ? diemVn(s.miengTb) : '—') + '" aria-label="Điểm miệng của ' + esc(s.name) + '" title="' + esc(miengGhiChu(s)) + '">' +
           '<small data-mg="' + esc(s.id) + '">' + miengNho(s) + '</small></td>' +
@@ -162,7 +163,7 @@
 
     return '<section class="admin-section">' +
       '<div class="admin-section-title">🎒 Sổ điểm lớp</div>' +
-      '<p class="tc-hint"><b>Chuyên cần</b> và <b>Xây dựng bài</b> máy tự tính — chuyên cần +1 mỗi bài tập em làm xong, ' +
+      '<p class="tc-hint"><b>Chuyên cần</b> máy tự tính — +1 mỗi bài tập em làm xong. <b>Xây dựng bài</b> cộng dồn mỗi lần bấm +1 (hoặc 🏅 Phát biểu) — thầy/cô gõ số vào ô để sửa tổng, ' +
         'xây dựng bài cộng ở <a href="/lop" target="_blank" rel="noopener">Chế độ lớp học</a> khi em giơ tay. ' +
         '<b>Miệng</b> máy tự lấy trung bình các lần gọi lên bảng ở Chế độ lớp học (số mờ trong ô); thầy/cô gõ điểm vào ô thì dùng điểm đã gõ, xoá trống là quay về điểm trung bình. ' +
         'Cột <b>Miệng</b> và <b>Cuối kì</b> thầy/cô gõ vào đây (được gõ số lẻ như 9,75), gõ xong bấm ra ngoài là tự lưu.</p>' +
@@ -320,7 +321,7 @@
     var id = el.getAttribute('data-id');
     var v = el.value.trim();
     var s0 = diemData && diemData.roster.filter(function (x) { return x.id === id; })[0];
-    var coCu = s0 && (kind === 'mieng' ? s0.miengTay : s0[kind] != null);
+    var coCu = s0 && (kind === 'mieng' ? s0.miengTay : kind === 'build' ? !!s0.build : s0[kind] != null);
     var n;
     if (v === '') {
       if (!coCu) return;                        // trong tu dau = chua cham, khong ghi gi
@@ -328,13 +329,17 @@
     } else {
       n = Number(v.replace(',', '.'));
       if (!Number.isFinite(n)) { el.value = ''; return; }
-      n = Math.max(0, Math.min(10, Math.round(n * 100) / 100));
-      el.value = diemVn(n);
+      n = kind === 'build' ? Math.max(0, Math.min(99, Math.round(n))) : Math.max(0, Math.min(10, Math.round(n * 100) / 100));
+      el.value = kind === 'build' ? String(n) : diemVn(n);
     }
-    api('POST', '/api/admin/points', { classId: selClass, rosterId: id, kind: kind, value: n })
+    if (kind === 'build' && n === '') { n = 0; el.value = ''; }
+    if (kind === 'build' && s0 && n === (s0.build || 0)) return;
+    var body = kind === 'build' ? { classId: selClass, rosterId: id, kind: 'build', tong: n } : { classId: selClass, rosterId: id, kind: kind, value: n };
+    api('POST', '/api/admin/points', body)
       .then(function () {
         var s = diemData && diemData.roster.filter(function (x) { return x.id === id; })[0];
-        if (s && kind !== 'mieng') s[kind] = n === '' ? null : n;
+        if (s && kind === 'build') { s.build = n; var o2 = el.closest('td'); if (o2) o2.classList.toggle('is-plus', n > 0); }
+        else if (s && kind !== 'mieng') s[kind] = n === '' ? null : n;
         if (s) { api('GET', '/api/admin/points?classId=' + encodeURIComponent(selClass)).then(function (d) {
           var m = d.roster.filter(function (x) { return x.id === id; })[0], o = document.querySelector('[data-tk="' + id + '"]');
           if (m) { s.tk = m.tk; s.tkTam = m.tkTam; s.mieng = m.mieng; s.miengTay = m.miengTay; s.miengTb = m.miengTb; s.final = m.final; }

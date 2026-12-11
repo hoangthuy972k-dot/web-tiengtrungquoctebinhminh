@@ -13251,7 +13251,7 @@
           'Phần nào chưa có điểm thì chia lại cho phần đang có — chưa có điểm cuối kì là điểm <i>tạm tính</i>.</p>' +
           (t ? '<p class="ab-tk-em">Điểm của em: ' + tkCachTinh(t) + '</p>' : me ? '<p class="ab-tk-em">Em chưa có điểm nào để tính — làm bài tập và lên bảng là có điểm nhé!</p>' : '') + '</div>';
       })() +
-      '<p class="ab-legend">🔒 Điểm số chỉ hiện ở dòng của em. Các bạn khác chỉ thấy em đã làm bài hay chưa và số ⭐ sao.</p>';
+      '<p class="ab-legend">📋 Điểm của cả lớp do thầy/cô nhập, cập nhật mỗi khi thầy/cô chấm. Dòng tô màu là của em.</p>';
   }
 
   function renderAssignCard() {

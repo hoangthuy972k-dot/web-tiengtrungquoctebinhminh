@@ -4194,8 +4194,7 @@ async function classBoard(st, classId, meId) {
     const m = marks(r.userId);
     // Chuyen can = so bai tap da lam xong; tinh thang tu marks nen luon khop bang tren
     const chuyenCan = m ? m.filter((x) => x.s === 'done' || x.s === 'late').length : 0;
-    // Ban khac: chi tien do (so bai da xong), khong gui diem
-    if (!meId || r.userId !== meId) return { chuyenCan, rieng: true };
+    // 2026-12-11 (co giao: 'toi muon hien thi het ca lop'): ca lop thay diem cua nhau — truoc day ban khac hien '🔒 rieng'
     const p = tongDiem[r.id] || { build: 0, mid: null, final: null };
     const o = tongMieng[r.id] || { mieng: null, so: 0, lan: null };
     const xd = p.build + (phatBieu[r.id] || 0);
@@ -4216,7 +4215,7 @@ async function classBoard(st, classId, meId) {
       const cc = m ? m.filter((x) => x.s === 'done' || x.s === 'late').length : 0;
       rows.push({
         name: nameById[u], me: u === meId, joined: true, extra: roster.length > 0, marks: m, sao: saoCua(u),
-        diem: u === meId ? { chuyenCan: cc, build: 0, mid: null, final: null, mieng: null, miengSo: 0, miengLan: null } : { chuyenCan: cc, rieng: true }
+        diem: { chuyenCan: cc, build: 0, mid: null, final: null, mieng: null, miengSo: 0, miengLan: null }
       });
     });
   return {

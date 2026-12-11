@@ -169,7 +169,7 @@
         'Cột <b>Miệng</b> và <b>Cuối kì</b> thầy/cô gõ vào đây (được gõ số lẻ như 9,75), gõ xong bấm ra ngoài là tự lưu.</p>' +
       '<p class="tc-hint"><b>Tổng kết</b> = Cuối kì 60% + Miệng 25% + Chuyên cần 15% (bài tập web đã làm, đổi ra thang 10), ' +
         'cộng thưởng <b>+0,1</b> mỗi điểm xây dựng (tối đa +1), không quá 10. Máy tự tính ngay khi có điểm; ' +
-        'thiếu phần nào thì chia lại cho phần đang có — chưa có điểm cuối kì là điểm <i>tạm tính</i>. Học sinh thấy điểm và cách tính của mình ở Bảng lớp.</p>' +
+        'thiếu phần nào thì chia lại cho phần đang có — chưa có điểm cuối kì là điểm <i>tạm tính</i>. Cả lớp thấy điểm của nhau ở Bảng lớp (trang chủ học sinh); em nào cũng thấy cách tính điểm của mình.</p>' +
       htmlDan(r.every(function (x) { return x.final == null; })) +
       '<p class="tc-hint dm-dan-ok" id="dmSaved">' + esc(danBaoCuoi) + '</p>' +
       '<div class="admin-table-wrap"><table class="admin-table dm-table">' +

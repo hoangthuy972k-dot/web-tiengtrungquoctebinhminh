@@ -3689,7 +3689,7 @@
     var lv = currentHubLevelId, ls = currentHubLesson;
     var anPy = !(/^(hsk1|hsk1v3|yct)$/.test(lv || '') && ls && Number(ls.number) <= 5);
     var tv = shuffle(vocab).slice(0, soTu).map(function (v, i) {
-      var opts = shuffle([v].concat(shuffle(vocab.filter(function (x) { return x !== v; })).slice(0, 3)));
+      var opts = shuffle([v].concat(nhieuKhac(vocab, v, 3, ['zh', 'vn'])));
       return i % 2 === 0
         ? { kind: 'Từ vựng', prompt: '<div class="fq-zh hanzi">' + v.zh + '</div><div class="fq-py' + (anPy ? ' fq-py-an" hidden' : '"') + '>' + v.py + '</div>', speak: v.zh,
             opts: opts.map(function (o) { return o.vn; }), ans: opts.indexOf(v), zhOpts: false,
@@ -6204,8 +6204,7 @@
     var total = vpQuiz.order.length;
     var idx = vpQuiz.order[vpQuiz.pos];
     var word = vpVocab[idx];
-    var distractorPool = vpVocab.filter(function (_, i) { return i !== idx; });
-    var distractors = shuffle(distractorPool).slice(0, 3);
+    var distractors = nhieuKhac(vpVocab, word, 3, mode === 'zh-vn' ? ['vn', 'zh'] : mode === 'py-zh' ? ['zh', 'py'] : ['zh', 'vn']);
     var options = shuffle([word].concat(distractors));
 
     var promptHtml;
@@ -6323,6 +6322,19 @@
     });
   }
 
+  // 2026-12-11: chon tu gay nhieu KHONG trung voi dap an dung theo cac 'khoa' (nhan hien tren nut / de bai):
+  // vd hoi pinyin 'tā' thi khong lay 他 lan 她 cung luc; 2 dap an khong bao gio hien giong nhau.
+  function nhieuKhac(pool, dung, n, khoa) {
+    function k(w, f) { return String(w[f] || '').normalize('NFC').replace(/\s+/g, '').toLowerCase(); }
+    var da = {};
+    khoa.forEach(function (f) { da[f + '|' + k(dung, f)] = 1; });
+    return shuffle(pool.filter(function (w) { return w !== dung; })).filter(function (w) {
+      for (var i = 0; i < khoa.length; i++) { var v = k(w, khoa[i]); if (!v || da[khoa[i] + '|' + v]) return false; }
+      khoa.forEach(function (f) { da[f + '|' + k(w, f)] = 1; });
+      return true;
+    }).slice(0, n);
+  }
+
   function rvPickDistractors(pool, exclude, count) {
     return shuffle(pool.filter(function (w) { return w !== exclude; })).slice(0, count);
   }
@@ -6358,7 +6370,12 @@
     }
     var item = state.items[state.pos];
     var word = wordOf(item);
-    var distractors = rvPickDistractors(rvVocab, word, 3);
+    // Khong de 2 dap an hien GIONG NHAU (vd 他/她/它 deu 'tā', 的/得 'de'): bo tu nhieu co nhan trung nhan dap an dung / nhan khac
+    var nhanCo = {}, nhan = function (w) { return String(optionLabelOf(item, w) || '').normalize('NFC').replace(/\s+/g, ' ').trim().toLowerCase(); };
+    nhanCo[nhan(word)] = 1;
+    var distractors = shuffle(rvVocab.filter(function (w) { return w !== word; })).filter(function (w) {
+      var k = nhan(w); if (!k || nhanCo[k]) return false; nhanCo[k] = 1; return true;
+    }).slice(0, 3);
     var options = shuffle([word].concat(distractors));
     var isZh = isZhOptionOf(item);
     var optionsHtml = options.map(function (opt, i) {
@@ -8741,7 +8758,7 @@
 
     var idx = lpQuiz.order[lpQuiz.pos];
     var word = lpVocab[idx];
-    var distractors = shuffle(lpVocab.filter(function (_, i) { return i !== idx; })).slice(0, 3);
+    var distractors = nhieuKhac(lpVocab, word, 3, ['zh', 'vn']);
     var options = shuffle([word].concat(distractors));
 
     var segs = '';

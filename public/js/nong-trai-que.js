@@ -17,7 +17,7 @@
   var N = window.NTX;
   if (!N) return;
   var S = N.S, $ = N.$;
-  var V = '#2b1d3a';
+  var V = 'rgba(92, 64, 40, 0.55)';
   var NG_C = 0.62; // he so nen hang (cos goc nghieng ~52°)
 
   /* ---------------- so ngau nhien tat dinh ---------------- */
@@ -287,7 +287,7 @@
     ['明天见！', 'Míngtiān jiàn!', 'Mai gặp nhé!'],
     ['天天向上！', 'Tiāntiān xiàngshàng!', 'Mỗi ngày tiến bộ một chút!'],
   ];
-  var GIO_SVG = '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><g stroke="#2b1d3a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">' +
+  var GIO_SVG = '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><g stroke="#5c4028" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">' +
     '<path d="M9 18Q20 4 31 18" fill="none" stroke-width="3"/><path d="M9 18Q20 4 31 18" fill="none" stroke="#c98a4b" stroke-width="1.4"/>' +
     '<path d="M6 18H34L31 34Q20 37 9 34Z" fill="#d9a05b"/><path d="M8 24H32M9 29H31" fill="none" stroke="#a8692f"/>' +
     '<circle cx="15" cy="16" r="4" fill="#ff8fb1"/><circle cx="24" cy="15" r="4.5" fill="#ffd54f"/><circle cx="20" cy="18" r="3" fill="#fff"/></g></svg>';

@@ -598,7 +598,7 @@
     var bac = bacCua(s.lv), bm = (S.cat.BAC || [])[bac], con = Math.max(0, s.xpSau - s.xp), max = s.lv >= (s.lvMax || 100);
     $('#ntLv').setAttribute('data-bac', bac);
     if ($('#ntBacIc') && bm) $('#ntBacIc').textContent = bm.ic;
-    if ($('#ntXpCon')) $('#ntXpCon').textContent = max ? 'MAX' : '−' + soGon(con);
+    if ($('#ntXpCon')) $('#ntXpCon').textContent = max ? 'MAX' : soGon(con) + ' XP';
     $('#ntLv').title = (bm ? bm.vn + ' ' + bm.zh + ' · ' : '') + 'Cấp ' + s.lv + (max ? ' (cao nhất)' : ' · còn thiếu ' + con + ' kinh nghiệm lên cấp ' + (s.lv + 1));
     var conDon = s.don.some(function (dn) { return !dn.xong && duHang(dn.can); });
     $('#ntDonCham').hidden = !conDon;

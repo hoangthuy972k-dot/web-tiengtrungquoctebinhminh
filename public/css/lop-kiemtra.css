@@ -1188,3 +1188,29 @@ button.kt-min-o[disabled] { cursor: default; opacity: .7; }
 .kt-tieu-con { flex-wrap: wrap; justify-content: center; font-size: 1.35rem; gap: 3px; max-width: 300px; }
 .kt-la-hang { max-width: none; gap: 8px; }
 .kt-la-hang .kt-la-o { width: clamp(78px, 7.6vw, 112px); min-height: 56px; padding: 5px; font-size: .78rem; border-top-width: 6px; }
+
+/* Xep cau keo tha (2026-12-11) */
+.kt-xep { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 10px 0; }
+.kt-xep-dong {
+  position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px;
+  width: 100%; min-height: 84px; padding: 12px 14px 26px; border-radius: 18px;
+  border: 3px dashed #e0c595; background: #fffdf6; transition: background .15s ease, border-color .15s ease;
+}
+.kt-xep-dong.is-tha { border-color: var(--kt-vang); background: #fff4d6; }
+.kt-xep-dong.is-dung { border-style: solid; border-color: var(--kt-xanh); background: #e9f5ed; }
+.kt-xep-dong.is-sai { border-style: solid; border-color: #d2452f; background: #fdecea; }
+.kt-xep-goi { color: #9a8670; font-size: clamp(1rem, 1.8vw, 1.3rem); }
+.kt-xep-kq { position: absolute; left: 0; right: 0; bottom: 3px; text-align: center; font-weight: 800; font-size: .95rem; }
+.kt-xep-dong.is-dung .kt-xep-kq { color: var(--kt-xanh); }
+.kt-xep-dong.is-sai .kt-xep-kq { color: #c0392b; }
+.kt-xep .kt-tu { margin: 6px 0; }
+.kt-xep button.kt-tu-o { font-family: inherit; color: inherit; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.kt-xep button.kt-tu-o:disabled { cursor: default; }
+.kt-xep .kt-tu-o.is-dat { background: #fff; border-color: var(--kt-vang); }
+.kt-xep .kt-tu-o.is-trong { visibility: hidden; }
+.kt-xep .kt-tu-o.is-dang-keo { opacity: .35; }
+.kt-xep.is-keo button.kt-tu-o:hover { transform: translateY(-2px); }
+.kt-xep-ma { position: fixed; z-index: 9999; margin: 0; pointer-events: none; cursor: grabbing; transform: rotate(-3deg) scale(1.06);
+  box-shadow: 0 10px 24px rgba(58, 42, 36, .28); }
+.kt-xep-lai { align-self: center; }
+@media (prefers-reduced-motion: reduce) { .kt-xep-ma { transform: none; } }

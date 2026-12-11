@@ -1119,7 +1119,7 @@
     if (d.canh) h += '<p class="kt-cau-canh">🎬 ' + esc(d.canh) + '</p>';
     h += '<p class="kt-cau-lenh">' + esc(q.lenh) + '</p>';
     if (d.tu) {
-      h += '<div class="kt-tu">' + d.tu.map(function (w) { return '<span class="kt-tu-o zh">' + esc(w) + '</span>'; }).join('') + '</div>';
+      h += htmlXep(q, o);
     } else if (d.mc) {
       var dien = o.lo && q.luaChon ? q.luaChon.opts[q.luaChon.dung] : '';
       h += d.mc.noBlank
@@ -1187,6 +1187,7 @@
     var goi = g.q && g.q.luaChon && g.chon >= 0 ? (g.chon === g.q.luaChon.dung ? 'dung' : 'sai') : '';
     var nt = g.q && g.q.de && g.q.de.noi && g.q.noiTT;
     if (nt && Object.keys(nt.cap || {}).length === g.q.de.noi.trai.length) goi = !nt.sai ? 'dung' : nt.sai >= 2 ? 'sai' : '';
+    if (g.q && g.q.de && g.q.de.tu && g.q.xepTT) goi = xepKq(g.q) || goi;
     if (kieu === 'boc') {
       h += '<span class="kt-cham-nhan">Chấm lá này:</span>';
       for (var n = 0; n <= 3; n++) {
@@ -1225,6 +1226,116 @@
     if (el && g.lo) el.scrollTop = el.scrollHeight;
   }
   function boCho(g) { g.cho = false; g.choNhan = ''; g.khoa = false; var t = g.tiep; g.tiep = null; if (t) t(); }
+
+  /* ---- Xep cau keo tha (2026-12-11, co giao: 'thiet ke tren giao dien co the keo tha dap an') ----
+     q.xepTT.dat = [chi so o tu theo thu tu da dat]. Bam o duoi -> dat vao cuoi dong; bam o tren dong -> tra ve.
+     Keo (chuot / ngon tay / bang tuong tac): tha vao dong tra loi o vi tri bat ky, keo trong dong de doi cho, tha ra ngoai -> tra ve.
+     Du o -> tu cham, nhan ca cach xep khac cung dung (XepCau: trang ngu thoi gian truoc / sau chu ngu). */
+  function xepTT(q) { return q.xepTT || (q.xepTT = { dat: [] }); }
+  function xepCau(q) { var tt = xepTT(q); return tt.dat.map(function (i) { return q.de.tu[i]; }).join(''); }
+  function xepKq(q) {
+    var tt = xepTT(q);
+    if (tt.dat.length !== q.de.tu.length) return '';
+    var dap = (q.dap && q.dap.zh) || '', cau = xepCau(q);
+    var ok = window.XepCau ? XepCau.dung(cau, dap, q.de.tu) : khoaZh(cau) === khoaZh(dap);
+    if (!ok && window.XepCau) ok = XepCau.khac(q.de.tu, dap).concat([dap]).some(function (x) { return khoaZh(x) === khoaZh(cau); });
+    return ok ? 'dung' : 'sai';
+  }
+  function htmlXep(q, o) {
+    var d = q.de, tt = xepTT(q), khoa = !!(o.khoa || o.lo), kq = xepKq(q), co = {};
+    tt.dat.forEach(function (i) { co[i] = 1; });
+    var dong = tt.dat.map(function (i, vt) {
+      return '<button type="button" class="kt-tu-o zh is-dat" data-k="xepBo" data-v="' + vt + '" data-xep-vt="' + vt + '"' + (khoa ? ' disabled' : '') + '>' + esc(d.tu[i]) + '</button>';
+    }).join('');
+    var kho = d.tu.map(function (w, i) {
+      return co[i] ? '<span class="kt-tu-o zh is-trong" aria-hidden="true">' + esc(w) + '</span>'
+        : '<button type="button" class="kt-tu-o zh" data-k="xepTu" data-v="' + i + '" data-xep-tu="' + i + '"' + (khoa ? ' disabled' : '') + '>' + esc(w) + '</button>';
+    }).join('');
+    return '<div class="kt-xep' + (khoa ? '' : ' is-keo') + '">' +
+      '<div class="kt-xep-dong' + (kq ? ' is-' + kq : '') + '" data-xep-dong>' +
+        (dong || '<span class="kt-xep-goi">Kéo các ô chữ xuống đây (hoặc bấm vào ô) để xếp thành câu</span>') +
+        (kq ? '<span class="kt-xep-kq">' + (kq === 'dung' ? '✓ Đúng rồi!' : '✗ Chưa đúng — kéo đổi chỗ thử lại') + '</span>' : '') + '</div>' +
+      '<div class="kt-tu kt-xep-kho" data-xep-kho>' + kho + '</div>' +
+      (tt.dat.length && !khoa ? '<button type="button" class="kt-btn3 kt-xep-lai" data-k="xepLai">↺ Xếp lại</button>' : '') +
+    '</div>';
+  }
+  function xepDoi(fn) {
+    var g = gHien(), q = g && g.q;
+    if (!q || !q.de || !q.de.tu || g.khoa || g.cho || g.lo) return;
+    var tt = xepTT(q), truoc = xepKq(q);
+    fn(tt, q);
+    var sau = xepKq(q);
+    if (sau && sau !== truoc) { if (sau === 'dung') sndXong(); else sndSai(); } else sndChon();
+    GAME[S.cur.mode].ve();
+  }
+  function xepThem(i, vt) {
+    xepDoi(function (tt) {
+      var cu = tt.dat.indexOf(i);
+      if (cu >= 0) { tt.dat.splice(cu, 1); if (vt != null && vt > cu) vt--; }
+      if (vt == null || vt > tt.dat.length) vt = tt.dat.length;
+      tt.dat.splice(vt, 0, i);
+    });
+  }
+  function xepBo(vt) { xepDoi(function (tt) { tt.dat.splice(vt, 1); }); }
+  // Keo tha bang Pointer Events (chuot + cam ung + bang tuong tac); di chuyen < 8px coi nhu bam
+  var keo = null;
+  function xepViTri(dong, x, y) {
+    var os = Array.prototype.slice.call(dong.querySelectorAll('[data-xep-vt]')), vt = os.length;
+    for (var k = 0; k < os.length; k++) {
+      var r = os[k].getBoundingClientRect();
+      if (y < r.top - 6) { vt = k; break; }
+      if (y <= r.bottom + 6 && x < r.left + r.width / 2) { vt = k; break; }
+    }
+    return vt;
+  }
+  function keoXuong(e) {
+    var o = e.target.closest && e.target.closest('.kt-xep.is-keo [data-xep-tu], .kt-xep.is-keo [data-xep-vt]');
+    if (!o || o.disabled || (e.button != null && e.button > 0)) return;
+    var g = gHien(), q = g && g.q;
+    if (!q || !q.de || !q.de.tu) return;
+    var tu = o.hasAttribute('data-xep-tu') ? +o.getAttribute('data-xep-tu') : xepTT(q).dat[+o.getAttribute('data-xep-vt')];
+    keo = { o: o, tu: tu, tuDong: o.hasAttribute('data-xep-vt'), x0: e.clientX, y0: e.clientY, ma: null, id: e.pointerId };
+  }
+  function keoDi(e) {
+    if (!keo || e.pointerId !== keo.id) return;
+    if (!keo.ma) {
+      if (Math.abs(e.clientX - keo.x0) + Math.abs(e.clientY - keo.y0) < 8) return;
+      var r = keo.o.getBoundingClientRect();
+      keo.ma = keo.o.cloneNode(true);
+      keo.ma.className += ' kt-xep-ma';
+      keo.ma.style.width = r.width + 'px'; keo.ma.style.height = r.height + 'px';
+      keo.dx = keo.x0 - r.left; keo.dy = keo.y0 - r.top;
+      document.body.appendChild(keo.ma);
+      keo.o.classList.add('is-dang-keo');
+    }
+    e.preventDefault();
+    keo.ma.style.left = (e.clientX - keo.dx) + 'px'; keo.ma.style.top = (e.clientY - keo.dy) + 'px';
+    var dong = man && man.querySelector('[data-xep-dong]');
+    if (dong) {
+      var rd = dong.getBoundingClientRect(), tren = e.clientX >= rd.left && e.clientX <= rd.right && e.clientY >= rd.top - 20 && e.clientY <= rd.bottom + 20;
+      dong.classList.toggle('is-tha', tren);
+    }
+  }
+  function keoTha(e) {
+    if (!keo || (e.pointerId != null && e.pointerId !== keo.id)) return;
+    var k = keo; keo = null;
+    if (!k.ma) return; // chi la bam -> de su kien click lo
+    k.ma.remove();
+    k.o.classList.remove('is-dang-keo');
+    chanClick = Date.now();
+    var dong = man && man.querySelector('[data-xep-dong]');
+    if (!dong) return;
+    dong.classList.remove('is-tha');
+    var rd = dong.getBoundingClientRect();
+    var tren = e.clientX >= rd.left && e.clientX <= rd.right && e.clientY >= rd.top - 20 && e.clientY <= rd.bottom + 20;
+    if (tren) xepThem(k.tu, xepViTri(dong, e.clientX, e.clientY));
+    else if (k.tuDong) xepDoi(function (tt) { var i = tt.dat.indexOf(k.tu); if (i >= 0) tt.dat.splice(i, 1); });
+  }
+  var chanClick = 0;
+  document.addEventListener('pointerdown', keoXuong, true);
+  document.addEventListener('pointermove', keoDi, { passive: false });
+  document.addEventListener('pointerup', keoTha, true);
+  document.addEventListener('pointercancel', function () { if (keo && keo.ma) { keo.ma.remove(); keo.o.classList.remove('is-dang-keo'); } keo = null; }, true);
 
   // Noi tu – nghia: bam mot o moi ben; du hai ben thi kiem tra cap
   function noiBam(ben, v) {
@@ -3113,6 +3224,9 @@
       if (g) loCau(g);
     },
     opt: function (v) { var g = gHien(); if (g) chonDa(g, +v); },
+    xepTu: function (v) { if (Date.now() - chanClick > 300) xepThem(+v); },
+    xepBo: function (v) { if (Date.now() - chanClick > 300) xepBo(+v); },
+    xepLai: function () { xepDoi(function (tt) { tt.dat = []; }); },
     noiTrai: function (v) { noiBam('T', +v); },
     noiPhai: function (v) { noiBam('P', +v); },
     tiep: function () { var g = gHien(); if (g && g.cho) boCho(g); },

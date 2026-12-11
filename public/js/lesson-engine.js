@@ -10,6 +10,8 @@
   }
   if(!window.DocZh&&!document.querySelector('script[src*="/js/doc-zh.js"]')) nap('doc-zh.js');
   if(!window.PinyinCheDo&&!document.querySelector('script[src*="/js/pinyin-che-do.js"]')) nap('pinyin-che-do.js','pcd-script');
+  // Xep cau: cach xep khac cung dung (trang ngu thoi gian truoc / sau chu ngu) — public/js/xep-cau.js
+  if(!window.XepCau&&!document.querySelector('script[src*="/js/xep-cau.js"]')) nap('xep-cau.js');
   // Di tu nong trai sang (Học kiếm sao) -> nut "Về nông trại"
   if(!document.querySelector('script[src*="/js/ve-nong-trai.js"]')) nap('ve-nong-trai.js');
 })();
@@ -942,7 +944,7 @@ function checkSort(){
   let ok=0;
   sortData.forEach(function(s,i){
     const placed=sortState[i].placed.map(function(p){return p.word;}).join('');
-    const c=placed===s.ans||(s.alt||[]).indexOf(placed)>=0;
+    const c=window.XepCau?XepCau.dung(placed,s.ans,s.words,s.alt):(placed===s.ans||(s.alt||[]).indexOf(placed)>=0);
     const az=document.getElementById('az'+i),fb=document.getElementById('sf'+i);
     az.classList.remove('ok-z','err-z');az.classList.add(c?'ok-z':'err-z');
     fb.className='q-fb '+(c?'ok':'err');

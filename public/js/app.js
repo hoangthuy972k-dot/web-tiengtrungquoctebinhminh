@@ -13,6 +13,15 @@
         (tuApp.match(/[?&]v=([^&#]+)/) || [])[1] || String(Date.now());
     } catch (e) { window.__assetVersion = String(Date.now()); }
   }
+  // Xep cau: cach xep khac cung dung (我今年十岁 = 今年我十岁) — nap /js/xep-cau.js; chua nap xong thi so khop nguyen van
+  function xepDung(placed, ans, words, alt) {
+    return window.XepCau ? XepCau.dung(placed, ans, words, alt) : (placed === ans || (alt || []).indexOf(placed) >= 0);
+  }
+  setTimeout(function () {
+    if (window.XepCau || document.querySelector('script[src*="/js/xep-cau.js"]')) return;
+    var s = document.createElement('script'); s.src = window.__assetUrl ? window.__assetUrl('/js/xep-cau.js') : '/js/xep-cau.js';
+    document.head.appendChild(s);
+  }, 0);
   // URL kem ?v= cho file tu nap: dau rieng cua file (window.__assetMap tu /asset-map), thieu
   // thi ma chung — ma chung doi moi khi bat ky file nao doi nen khong bao gio dua ban cu.
   if (!window.__assetUrl) {
@@ -7185,7 +7194,7 @@
 
     $('#grCheckSort').addEventListener('click', function () {
       var joined = placed.map(function (p) { return p.word; }).join('');
-      var isCorrect = joined === q.answer;
+      var isCorrect = xepDung(joined, q.answer, q.words, q.alt);
       $('#grCard').classList.add(isCorrect ? 'is-correct' : 'is-wrong');
       this.disabled = true;
       grFinishQuestion(isCorrect, isCorrect ? q.explanation : 'Đáp án đúng: "' + q.answer + '". ' + q.explanation);
@@ -10245,7 +10254,7 @@
       var ok = 0;
       data.forEach(function (s, i) {
         var placed = gsState[i].placed.map(function (p) { return p.word; }).join('');
-        var correct = placed === s.ans || (s.alt || []).indexOf(placed) >= 0; // alt: cach xep khac cung dung
+        var correct = xepDung(placed, s.ans, s.words, s.alt); // alt + cach xep khac cung dung
         var card = $('#sgCard' + i);
         var fb = $('#sgFb' + i);
         card.classList.remove('is-correct', 'is-wrong');
@@ -12158,7 +12167,7 @@
     if (!s || s.locked || s.finished) return;
     s.locked = true;
     var q = s.qs[s.i];
-    var ok = q.type === 'mc' ? value === q.ans : value === q.answer;
+    var ok = q.type === 'mc' ? value === q.ans : q.type === 'sort' ? xepDung(value, q.answer, q.words, q.alt) : value === q.answer;
     s.answered++;
     var gained = 0;
     if (ok) {

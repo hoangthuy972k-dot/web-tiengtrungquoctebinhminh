@@ -6,6 +6,8 @@
 //   noi : { k: 'noi', lenh, why, trai[3..4], phai[3..4], dap[] }      — noi tu ben trai voi nghia ben phai
 // May chu giu dap an; dien thoai chi nhan choHs(c).
 
+const XepCau = require('./public/js/xep-cau.js');
+
 function chuoi(s, n) { return String(s == null ? '' : s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').slice(0, n); }
 // Bo dau cau, khoang trang -> so khop cau Trung (giong lop-kiemtra.js)
 function khoaZh(s) { return String(s == null ? '' : s).replace(/[\s，。？！、；：,.?!;:"'“”‘’「」『』《》（）()…—\-·~～]/g, ''); }
@@ -52,7 +54,9 @@ function cham(c, b) {
   if (c.k === 'xep') {
     const x = Array.isArray(b.xep) ? b.xep.map(Number) : [];
     if (x.length !== c.tu.length || x.some((i) => !Number.isInteger(i) || i < 0 || i >= c.tu.length) || new Set(x).size !== x.length) return { hopLe: false };
-    const dung = khoaZh(x.map((i) => c.tu[i]).join('')) === khoaZh(c.dap);
+    const xep = khoaZh(x.map((i) => c.tu[i]).join(''));
+    // cach xep khac cung dung (trang ngu thoi gian truoc / sau chu ngu: 我今年十岁 = 今年我十岁) — public/js/xep-cau.js
+    const dung = xep === khoaZh(c.dap) || XepCau.khac(c.tu, c.dap).some((a) => khoaZh(a) === xep);
     return { hopLe: true, dung, o: dung ? 0 : 1 };
   }
   if (c.k === 'noi') {

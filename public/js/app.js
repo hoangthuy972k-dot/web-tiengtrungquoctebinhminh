@@ -12906,12 +12906,19 @@
     var l = (APP_DATA.levels || []).filter(function (x) { return x.id === id; })[0];
     return l ? l.name : id;
   }
+  // /#bang-lop (nut Cach tinh o trang Khoa hoc): mo the lop o tab Bang lop khi tai xong lop
+  var muonBangLop = location.hash === '#bang-lop';
+  function cuonBangLop() {
+    if (!muonBangLopCuon) return; muonBangLopCuon = false;
+    setTimeout(function () { var c = document.getElementById('assignCard'), k = c && (c.querySelector('.ab-tk') || c); if (k) try { k.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { k.scrollIntoView(); } }, 300);
+  }
+  var muonBangLopCuon = muonBangLop;
   function loadAssignments() {
     var auth = readJSON(STORAGE_KEYS.auth, null);
     if (!auth || !auth.token) { assignState = null; renderAssignCard(); return; }
     fetch('/api/class/me', { headers: { 'Authorization': 'Bearer ' + auth.token } })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { if (d) { assignState = d; renderAssignCard(); } })
+      .then(function (d) { if (d) { assignState = d; if (muonBangLop && d.class) { muonBangLop = false; assignView = 'board'; } renderAssignCard(); if (assignView === 'board') cuonBangLop(); } })
       .catch(function () {});
   }
   // Trang thai hien thi: neu may nay da co diem Kiem tra cuoi ma may chu chua kip ghi thi coi nhu da lam
@@ -13151,6 +13158,20 @@
     if (t.cong > 0) s += ' + thưởng xây dựng <b>' + so(t.cong) + '</b>';
     return s + ' → <b class="ab-tk-so">' + so(t.v) + '</b>' + (t.tam ? ' <i>(tạm tính — chưa có điểm cuối kì)</i>' : '');
   }
+  // Dai "📊 Điểm của em" ngay tren the lop (khong can mo tab Bang lop) — 2026-12-11
+  function diemEmHtml() {
+    var b = assignState && assignState.board, me = b && (b.rows || []).filter(function (r) { return r.me; })[0];
+    var d = me && me.diem;
+    if (!d || d.rieng) return '';
+    var t = d.tkCt || null, xd = d.build || 0;
+    if (!t && !xd && d.mieng == null && d.final == null) return '';
+    function m(ten, gt, cls) { return '<span class="de-o' + (cls ? ' ' + cls : '') + '">' + ten + ' <b>' + gt + '</b></span>'; }
+    return '<div class="diem-em"><span class="de-ten">📊 Điểm của em</span>' +
+      m('Xây dựng', xd > 0 ? '+' + xd : '—') + m('Miệng', d.mieng == null ? '—' : so(d.mieng)) +
+      m('Cuối kì', d.final == null ? '—' : so(d.final)) +
+      m('Tổng kết', t ? so(t.v) + (t.tam ? ' <i>tạm tính</i>' : '') : '—', 'is-tk') +
+      '<button type="button" class="de-xem" id="diemEmXem">Cách tính →</button></div>';
+  }
   function boardScoreCells(r, soBuoi, oSao) {
     var d = r.diem || {};
     var t = d.tkCt || null;
@@ -13299,6 +13320,7 @@
       '<div class="assign-head"><div><p class="lop-eyebrow">Lớp của em · <button type="button" class="assign-switch lop-doi" id="assignSwitch">Đổi lớp</button></p><h2>Lớp ' + assignEsc(assignState.class.name) + '</h2></div>' +
         (khh ? '<a class="btn btn-primary lop-khh-nut" href="/khoa-hoc">📚 Khóa học của tôi →</a>' : '') + '</div>' +
       (assignJoinOpen ? joinFormHtml(true) : '') +
+      (assignView === 'board' ? '' : diemEmHtml()) +
       '<div class="assign-tabs" role="tablist">' +
         '<button type="button" role="tab" class="assign-tab' + (assignView === 'mine' ? ' active' : '') + '" data-view="mine" aria-selected="' + (assignView === 'mine') + '">Bài tập' +
           (rows.length ? ' <span class="lop-dem">' + rows.length + '</span>' : '') + '</button>' +
@@ -13307,6 +13329,11 @@
       (assignView === 'board' ? boardHtml() : mine);
     $all('.assign-tab', box).forEach(function (b) {
       b.addEventListener('click', function () { assignView = b.getAttribute('data-view'); renderAssignCard(); });
+    });
+    var deXem = document.getElementById('diemEmXem');
+    if (deXem) deXem.addEventListener('click', function () {
+      assignView = 'board'; renderAssignCard();
+      var k = box.querySelector('.ab-tk'); if (k && k.scrollIntoView) k.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
     // bam vao ten 1 phan -> mo thang phan do
     $all('.assign-part', box).forEach(function (b) {
@@ -13561,6 +13588,11 @@
   // /#vao-lop (trang Khóa học / Thử thách cả lớp khi em chưa vào lớp): ve trang chu, cuon toi o
   // "Mã lớp" (#assignCode) va dat con tro vao do. The lop chi hien sau khi tai /api/class/me nen doi them.
   function moVaoLopTuHash() {
+    if (location.hash === '#bang-lop') {
+      try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { /* ignore */ }
+      if (assignState && assignState.class) { assignView = 'board'; muonBangLopCuon = true; renderAssignCard(); cuonBangLop(); } else muonBangLop = muonBangLopCuon = true;
+      return;
+    }
     if (location.hash !== '#vao-lop') return;
     try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { /* ignore */ }
     if (!currentUserId()) { openAuthModal('login'); return; }

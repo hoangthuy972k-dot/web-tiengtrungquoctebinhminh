@@ -122,10 +122,35 @@
     d.buoi.forEach(function (b) { b.bt.forEach(function (bt) { if (!xongChua(bt)) con++; }); });
     var html = '<section class="kh-the kh-tom"><b>📌 Bài tập về nhà</b>' +
       (con ? '<span class="kh-dem is-con">Còn ' + con + ' bài chưa xong</span>' : '<span class="kh-dem is-het">Em đã làm hết 🎉</span>') + '</section>';
+    html += '<div id="khDiem">' + (diemEm || '') + '</div>';
     html += d.buoi.map(veBuoi).join('');
     NOI.innerHTML = html;
     gan();
     napAnh();
+    napDiem();
+  }
+
+  /* ───────── 📊 Điểm của em (sổ điểm lớp: xây dựng, miệng, cuối kì, tổng kết) — 2026-12-11 ───────── */
+  var diemEm = '', diemTai = false;
+  function soVn(x) { return String(Math.round(Number(x) * 100) / 100).replace('.', ','); }
+  function napDiem() {
+    if (diemTai) return;
+    diemTai = true;
+    var a = null; try { a = JSON.parse(localStorage.getItem('hyv_auth') || 'null'); } catch (e) {}
+    if (!a || !a.token) return;
+    fetch('/api/class/me', { headers: { Authorization: 'Bearer ' + a.token } }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      var me = j && j.board && (j.board.rows || []).filter(function (r) { return r.me; })[0], d = me && me.diem;
+      if (!d || d.rieng) return;
+      var t = d.tkCt || null, xd = d.build || 0;
+      if (!t && !xd && d.mieng == null && d.final == null) return;
+      function o(ten, gt, cls) { return '<span class="de-o' + (cls ? ' ' + cls : '') + '">' + ten + ' <b>' + gt + '</b></span>'; }
+      diemEm = '<section class="kh-the diem-em"><span class="de-ten">📊 Điểm của em</span>' +
+        o('Xây dựng', xd > 0 ? '+' + xd : '—') + o('Miệng', d.mieng == null ? '—' : soVn(d.mieng)) +
+        o('Cuối kì', d.final == null ? '—' : soVn(d.final)) +
+        o('Tổng kết', t ? soVn(t.v) + (t.tam ? ' <i>tạm tính</i>' : '') : '—', 'is-tk') +
+        '<a class="de-xem" href="/#bang-lop">Cách tính →</a></section>';
+      var o2 = document.getElementById('khDiem'); if (o2) o2.innerHTML = diemEm;
+    }).catch(function () {});
   }
 
   function veBuoi(b) {

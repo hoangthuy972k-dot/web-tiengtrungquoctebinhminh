@@ -26,7 +26,7 @@
   var TAU = Math.PI * 2;
 
   var S = {
-    src: '', classes: [], kids: [], ngan: {}, absent: {}, round: {},
+    src: '', classes: [], kids: [], ngan: {}, absent: {}, round: {}, daGoiMieng: {}, uuTien: true,
     per: 1, bo: true, kieu: 'quay', sound: true, voice: true, toc: 'cham',
     nhomKieu: 'cap', nhomN: 4, nhomK: 4, nhomKq: null,
     busy: false, built: false, lan: 0, srcDaNap: ''
@@ -153,7 +153,7 @@
 
   /* ---------------- luu lua chon ---------------- */
   function luuPref() {
-    ghiLS(PREF_KEY, { src: S.src, kieu: S.kieu, per: S.per, bo: S.bo, sound: S.sound, voice: S.voice, toc: S.toc,
+    ghiLS(PREF_KEY, { src: S.src, kieu: S.kieu, per: S.per, bo: S.bo, uuTien: S.uuTien, sound: S.sound, voice: S.voice, toc: S.toc,
       nhomKieu: S.nhomKieu, nhomN: S.nhomN, nhomK: S.nhomK });
   }
   function napPref() {
@@ -162,6 +162,7 @@
     S.kieu = timKieu(p.kieu) ? p.kieu : 'quay';
     S.per = p.per >= 1 && p.per <= 3 ? p.per : 1;
     S.bo = p.bo !== false;
+    S.uuTien = p.uuTien !== false;
     S.sound = p.sound !== false;
     S.voice = p.voice !== false;
     S.toc = TOC[p.toc] ? p.toc : 'cham';
@@ -229,6 +230,7 @@
           '<button type="button" data-t="vua">Vừa</button><button type="button" data-t="nhanh">⚡ Nhanh</button>' +
         '</span>' +
         '<label class="gt-bo" id="gtBoWrap"><input type="checkbox" id="gtBo"> <span>Bỏ bạn đã được gọi khỏi lượt sau</span></label>' +
+        '<label class="gt-bo" id="gtUuWrap" title="Bạn chưa được chấm điểm miệng lần nào được gọi trước; hết rồi mới gọi cả lớp"><input type="checkbox" id="gtUu"> <span>Ưu tiên bạn chưa có điểm miệng</span></label>' +
         '<button type="button" class="gt-btn" id="gtRound" title="Cho cả lớp vào lại vòng gọi">↺ Vòng mới</button>' +
         '<span class="gt-nhom-opt" id="gtNhomOpt">' +
           '<select id="gtNhomKieu" aria-label="Cách chia">' +
@@ -269,6 +271,7 @@
       b.addEventListener('click', function () { S.toc = b.getAttribute('data-t'); luuPref(); veNut(); });
     });
     $('#gtBo').addEventListener('change', function () { S.bo = this.checked; luuPref(); if (!S.busy) veView(); });
+    $('#gtUu').addEventListener('change', function () { S.uuTien = this.checked; luuPref(); if (!S.busy) veView(); });
     $('#gtRound').addEventListener('click', vongMoi);
     $('#gtNhomKieu').addEventListener('change', function () { S.nhomKieu = this.value; S.nhomKq = null; luuPref(); veNut(); if (!S.busy) veView(); });
     $all('#gtStep button').forEach(function (b) {
@@ -311,9 +314,11 @@
     $all('#gtPer button').forEach(function (b) { b.classList.toggle('is-on', +b.getAttribute('data-n') === S.per); });
     $all('#gtToc button').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-t') === S.toc); });
     $('#gtBo').checked = S.bo;
+    $('#gtUu').checked = S.uuTien;
     $('#gtPer').hidden = nhom;
     $('#gtToc').hidden = nhom;
     $('#gtBoWrap').hidden = nhom;
+    $('#gtUuWrap').hidden = nhom || !S.kids.some(function (k) { return 'chuaMieng' in k; });
     $('#gtRound').hidden = nhom || !S.bo;
     $('#gtNhomOpt').hidden = !nhom;
     $('#gtNhomKieu').value = S.nhomKieu;
@@ -351,9 +356,14 @@
     try { moc = +(JSON.parse(localStorage.getItem('hyv_kt_moc') || '{}') || {})[S.src] || 0; } catch (e) { /* bo qua */ }
     return k.lastMs > moc;
   }
+  // 2026-12-11 (co giao): uu tien goi ban CHUA CO DIEM MIENG (chua lan nao duoc cham + co chua go tay o Bao cao)
+  // — con ban chua co diem thi chi quay trong nhom do; het roi moi goi ca lop nhu cu
+  function chuaMieng(k) { return !!k.chuaMieng && !S.daGoiMieng[k.id]; }
   function ungVien() {
     var c = coMat().filter(function (k) { return !daCoDiem(k); });
-    return S.bo ? c.filter(function (k) { return !S.round[k.id]; }) : c;
+    c = S.bo ? c.filter(function (k) { return !S.round[k.id]; }) : c;
+    if (S.uuTien) { var u = c.filter(chuaMieng); if (u.length) return u; }
+    return c;
   }
   function trangThai(extra) {
     var tong = S.kids.length, vang = 0, xong = 0;
@@ -363,6 +373,7 @@
       t = 'Có mặt ' + (tong - vang) + '/' + tong;
       if (S.kieu !== 'nhom' && S.bo) t += ' · đã gọi ' + xong + ' · còn ' + (tong - vang - xong);
       if (S.tuKt) { var cd = S.kids.filter(function (k) { return !S.absent[k.id] && daCoDiem(k); }).length; if (cd) t += ' · bỏ qua ' + cd + ' bạn đã có điểm miệng'; }
+      if (S.uuTien && S.kieu !== 'nhom') { var cm = S.kids.filter(function (k) { return !S.absent[k.id] && chuaMieng(k); }).length; if (cm) t += ' · ưu tiên ' + cm + ' bạn chưa có điểm miệng'; }
     }
     $('#gtStatus').innerHTML = (extra ? '<b>' + esc(extra) + '</b>' : esc(t));
     $('#gtGo').disabled = S.busy || !(S.kieu === 'nhom' ? coMat().length >= 2 : ungVien().length >= 1);
@@ -429,7 +440,7 @@
   function chonNguon(v, moLobby) {
     var cung = v === S.srcDaNap;
     S.src = v;
-    if (!cung) { S.round = {}; S.absent = {}; S.nhomKq = null; }
+    if (!cung) { S.round = {}; S.absent = {}; S.nhomKq = null; S.daGoiMieng = {}; }
     luuPref();
     napNguon();
     var xong = function (kids) {
@@ -457,7 +468,7 @@
     return api('/api/admin/oral?classId=' + encodeURIComponent(v.slice(3)))
       .then(function (d) { return window.DiemDanh ? window.DiemDanh.nap(v).then(function () { return d; }) : d; })
       .then(function (d) {
-        xong((d.roster || []).map(function (r) { return { id: String(r.id), name: String(r.name), no: r.no, lastMs: r.lastMs || 0 }; }));
+        xong((d.roster || []).map(function (r) { return { id: String(r.id), name: String(r.name), no: r.no, lastMs: r.lastMs || 0, chuaMieng: r.coMieng === false }; }));
         if (!S.kids.length) hienRong('Lớp này chưa có danh sách. Vào Báo cáo → Lớp & bài giao để dán danh sách, hoặc tạo danh sách nhanh.');
       })
       .catch(loiMay);
@@ -2149,6 +2160,7 @@
       var dua = S.kieu === 'vit' || S.kieu === 'bi';
       var phu = dua && c.length >= 6 && need < 3 ? thu.slice(need, 3) : [];
       if (S.bo) win.forEach(function (k) { S.round[k.id] = 1; });
+      win.forEach(function (k) { if (k.chuaMieng) S.daGoiMieng[k.id] = 1; });
       moKq(win, phu, dua);
     });
   }
@@ -2251,7 +2263,7 @@
     var chips = S.kids.map(function (k) {
       var vang = !!S.absent[k.id], coD = daCoDiem(k), da = !!S.round[k.id] || coD;
       return '<button type="button" class="gt-chip' + (vang ? ' is-vang' : '') + (da ? ' is-da' : '') + '" data-id="' + esc(k.id) + '" style="--c:' + mau(k.name) + '" aria-pressed="' + (vang ? 'true' : 'false') + '">' +
-        '<span class="gt-chip-ten">' + esc(k.name) + '</span><span class="gt-chip-tag">' + (vang ? 'vắng' : coD ? '✓ có điểm' : da ? '✓ đã gọi' : '') + '</span></button>';
+        '<span class="gt-chip-ten">' + esc(k.name) + '</span><span class="gt-chip-tag">' + (vang ? 'vắng' : coD ? '✓ có điểm' : da ? '✓ đã gọi' : chuaMieng(k) ? 'chưa có miệng' : '') + '</span></button>';
     }).join('');
     var the = KIEU.map(function (k) {
       return '<button type="button" class="gt-mode' + (k.id === S.kieu ? ' is-on' : '') + '" data-k="' + k.id + '"' + (k.id === S.kieu ? ' data-dau' : '') + '>' +

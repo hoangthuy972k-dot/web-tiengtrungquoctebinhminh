@@ -4672,6 +4672,8 @@ app.get('/api/admin/oral', requireAdmin, asyncRoute(async (req, res) => {
     if (typeof c.score === 'number') k.scores.push(c.score);
   });
   const classes = st.classes.map((c) => ({ id: c.id, name: c.name, size: st.roster.filter((r) => r.classId === c.id).length }));
+  // diem mieng co go tay o trang Bao cao (class_points kind 'mieng') -> coMieng (Goi ten vui uu tien ban chua co diem mieng)
+  const tayMieng = classId ? sumPoints(await readClassPoints(), classId) : {};
   const roster = !classId ? [] : st.roster
     .filter((r) => r.classId === classId)
     .sort((a, b) => a.sort - b.sort)
@@ -4679,7 +4681,8 @@ app.get('/api/admin/oral', requireAdmin, asyncRoute(async (req, res) => {
       const k = byRoster[r.id] || { times: 0, lastMs: 0, lastScore: null, scores: [], lan: [] };
       const avg = k.scores.length ? Math.round((k.scores.reduce((s, x) => s + x, 0) / k.scores.length) * 10) / 10 : null;
       // lan: tung lan cham (cho Bang diem lop o man Cham diem mieng)
-      return { id: r.id, name: r.name, no: r.sort, times: k.times, lastMs: k.lastMs, lastScore: k.lastScore, avg: avg, lan: k.lan.sort((a, b) => a.ms - b.ms) };
+      const coMieng = k.scores.length > 0 || (tayMieng[r.id] && tayMieng[r.id].mieng != null) || false;
+      return { id: r.id, name: r.name, no: r.sort, times: k.times, lastMs: k.lastMs, lastScore: k.lastScore, avg: avg, coMieng, lan: k.lan.sort((a, b) => a.ms - b.ms) };
     });
   res.json({ classes, roster });
 }));

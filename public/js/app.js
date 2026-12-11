@@ -13166,7 +13166,7 @@
     return chuyenCan +
       o(xd > 0 ? '+' + xd : '—', xd > 0 ? 'is-plus' : '', xd > 0 ? 'Được cộng ' + xd + ' điểm xây dựng bài' : 'Chưa có điểm xây dựng bài') +
       o(d.mieng == null ? '—' : so(d.mieng), d.mieng != null ? 'is-oral' : '',
-        d.mieng == null ? 'Chưa được gọi lên bảng lần nào'
+        d.mieng == null ? 'Chưa được gọi lên bảng lần nào' : d.miengTay ? 'Điểm miệng thầy/cô chấm'
           : 'Trung bình ' + d.mieng + ' điểm sau ' + d.miengSo + ' lần gọi lên bảng' +
             (d.miengLan != null ? ' · lần gần nhất ' + d.miengLan : '')) +
       o(d.final == null ? '—' : String(d.final).replace('.', ','), d.final != null ? 'is-exam' : '', 'Điểm kiểm tra cuối kì') +

@@ -469,3 +469,7 @@
 .dm-tk { font-weight: 800; color: var(--color-red-600, #b8432f); background: var(--color-red-50, #fdf0ed); }
 .dm-tk small { display: block; font-size: 0.68rem; font-weight: 600; opacity: 0.75; }
 .dm-tk.is-tam { font-style: italic; }
+/* O Mieng nhap tay (2026-12-11): so mo = trung binh may tinh, chu nho = nguon diem */
+.dm-mieng { background: var(--color-green-50); }
+.dm-mieng small { display: block; margin-top: 2px; font-size: 0.68rem; color: var(--color-gray-500); white-space: nowrap; }
+.dm-in::placeholder { color: var(--color-green-600); opacity: 0.6; }

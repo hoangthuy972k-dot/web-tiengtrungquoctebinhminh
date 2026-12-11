@@ -151,10 +151,9 @@
         '<td class="dm-auto dm-sao" title="Tuần này +' + ((s.sao && s.sao.week) || 0) + ' sao">' +
           (s.joined ? '⭐ ' + ((s.sao && s.sao.total) || 0) + (s.sao && s.sao.week ? ' <i>+' + s.sao.week + '</i>' : '') : '—') + '</td>' +
         '<td class="dm-auto' + (s.build > 0 ? ' is-plus' : '') + '">' + (s.build > 0 ? '+' + s.build : '—') + '</td>' +
-        '<td class="dm-auto' + (s.mieng != null ? ' is-oral' : '') + '" title="' +
-          (s.mieng == null ? 'Chưa gọi lên bảng lần nào'
-            : s.miengSo + ' lần gọi · lần gần nhất ' + s.miengLan) + '">' +
-          (s.mieng == null ? '—' : diemVn(s.mieng)) + '</td>' +
+        '<td class="dm-mieng"><input type="text" inputmode="decimal" class="dm-in" maxlength="5" data-diem="mieng" data-id="' + esc(s.id) + '" value="' + (s.miengTay ? diemVn(s.mieng) : '') + '" ' +
+          'placeholder="' + (s.miengTb != null ? diemVn(s.miengTb) : '—') + '" aria-label="Điểm miệng của ' + esc(s.name) + '" title="' + esc(miengGhiChu(s)) + '">' +
+          '<small data-mg="' + esc(s.id) + '">' + miengNho(s) + '</small></td>' +
         '<td><input type="text" inputmode="decimal" class="dm-in" maxlength="5" data-diem="final" data-id="' + esc(s.id) + '" value="' + diemVn(s.final) + '" placeholder="—" aria-label="Điểm cuối kì của ' + esc(s.name) + '"></td>' +
         '<td class="dm-tk' + (s.tk != null && s.tkTam ? ' is-tam' : '') + '" data-tk="' + esc(s.id) + '"' + (s.tk != null && s.tkTam ? ' title="Tạm tính — chưa có điểm cuối kì"' : '') + '>' +
           (s.tk == null ? '—' : diemVn(s.tk) + (s.tkTam ? '<small>tạm tính</small>' : '')) + '</td>' +
@@ -165,8 +164,8 @@
       '<div class="admin-section-title">🎒 Sổ điểm lớp</div>' +
       '<p class="tc-hint"><b>Chuyên cần</b> và <b>Xây dựng bài</b> máy tự tính — chuyên cần +1 mỗi bài tập em làm xong, ' +
         'xây dựng bài cộng ở <a href="/lop" target="_blank" rel="noopener">Chế độ lớp học</a> khi em giơ tay. ' +
-        '<b>Miệng</b> là trung bình các lần thầy/cô gọi em lên bảng đầu giờ ở Chế độ lớp học. ' +
-        'Cột <b>Cuối kì</b> thầy/cô gõ vào đây (được gõ số lẻ như 9,75), gõ xong bấm ra ngoài là tự lưu.</p>' +
+        '<b>Miệng</b> máy tự lấy trung bình các lần gọi lên bảng ở Chế độ lớp học (số mờ trong ô); thầy/cô gõ điểm vào ô thì dùng điểm đã gõ, xoá trống là quay về điểm trung bình. ' +
+        'Cột <b>Miệng</b> và <b>Cuối kì</b> thầy/cô gõ vào đây (được gõ số lẻ như 9,75), gõ xong bấm ra ngoài là tự lưu.</p>' +
       '<p class="tc-hint"><b>Tổng kết</b> = Cuối kì 60% + Miệng 25% + Chuyên cần 15% (bài tập web đã làm, đổi ra thang 10), ' +
         'cộng thưởng <b>+0,1</b> mỗi điểm xây dựng (tối đa +1), không quá 10. Máy tự tính ngay khi có điểm; ' +
         'thiếu phần nào thì chia lại cho phần đang có — chưa có điểm cuối kì là điểm <i>tạm tính</i>. Học sinh thấy điểm và cách tính của mình ở Bảng lớp.</p>' +
@@ -310,22 +309,37 @@
 
   // 9.75 -> "9,75" (kieu Viet), trong -> ""
   function diemVn(x) { return x == null || x === '' ? '' : String(Math.round(Number(x) * 100) / 100).replace('.', ','); }
+  // O Mieng: co go tay -> dung diem go; de trong -> trung binh cac lan goi len bang (hien mo trong o)
+  function miengNho(s) { return s.miengTay ? 'cô nhập' : s.miengTb != null ? 'TB ' + s.miengSo + ' lần' : ''; }
+  function miengGhiChu(s) {
+    var tb = s.miengTb != null ? 'Trung bình ' + s.miengSo + ' lần gọi lên bảng: ' + diemVn(s.miengTb) + (s.miengLan != null ? ' (lần gần nhất ' + diemVn(s.miengLan) + ')' : '') : 'Chưa gọi lên bảng lần nào';
+    return tb + ' · Gõ điểm vào ô để dùng điểm của thầy/cô; xoá trống để quay về điểm trung bình.';
+  }
   function luuDiem(el) {
     var kind = el.getAttribute('data-diem');
     var id = el.getAttribute('data-id');
     var v = el.value.trim();
-    if (v === '') return;                       // de trong = chua cham, khong ghi gi
-    var n = Number(v.replace(',', '.'));
-    if (!Number.isFinite(n)) { el.value = ''; return; }
-    n = Math.max(0, Math.min(10, Math.round(n * 100) / 100));
-    el.value = diemVn(n);
+    var s0 = diemData && diemData.roster.filter(function (x) { return x.id === id; })[0];
+    var coCu = s0 && (kind === 'mieng' ? s0.miengTay : s0[kind] != null);
+    var n;
+    if (v === '') {
+      if (!coCu) return;                        // trong tu dau = chua cham, khong ghi gi
+      n = '';                                   // xoa diem da nhap (Mieng: quay ve trung binh)
+    } else {
+      n = Number(v.replace(',', '.'));
+      if (!Number.isFinite(n)) { el.value = ''; return; }
+      n = Math.max(0, Math.min(10, Math.round(n * 100) / 100));
+      el.value = diemVn(n);
+    }
     api('POST', '/api/admin/points', { classId: selClass, rosterId: id, kind: kind, value: n })
       .then(function () {
         var s = diemData && diemData.roster.filter(function (x) { return x.id === id; })[0];
-        if (s) s[kind] = n;
+        if (s && kind !== 'mieng') s[kind] = n === '' ? null : n;
         if (s) { api('GET', '/api/admin/points?classId=' + encodeURIComponent(selClass)).then(function (d) {
           var m = d.roster.filter(function (x) { return x.id === id; })[0], o = document.querySelector('[data-tk="' + id + '"]');
-          if (m) s.tk = m.tk;
+          if (m) { s.tk = m.tk; s.tkTam = m.tkTam; s.mieng = m.mieng; s.miengTay = m.miengTay; s.miengTb = m.miengTb; s.final = m.final; }
+          var mg = document.querySelector('[data-mg="' + id + '"]');
+          if (mg && m) mg.textContent = miengNho(m);
           if (o && m) { o.innerHTML = m.tk == null ? '—' : diemVn(m.tk) + (m.tkTam ? '<small>tạm tính</small>' : ''); o.classList.toggle('is-tam', m.tk != null && !!m.tkTam); }
         }).catch(function () {}); }
         var note = document.getElementById('dmSaved');

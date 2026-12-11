@@ -4199,9 +4199,10 @@ async function classBoard(st, classId, meId) {
     const p = tongDiem[r.id] || { build: 0, mid: null, final: null };
     const o = tongMieng[r.id] || { mieng: null, so: 0, lan: null };
     const xd = p.build + (phatBieu[r.id] || 0);
+    const mg = p.mieng != null ? p.mieng : o.mieng; // co nhap tay thi dung diem co nhap
     return { chuyenCan, build: xd, mid: p.mid, final: p.final,
-      mieng: o.mieng, miengSo: o.so, miengLan: o.lan,
-      tkCt: tongKetCt({ final: p.final, mieng: o.mieng, chuyenCan, tongBai: list.length, build: xd }) };
+      mieng: mg, miengTay: p.mieng != null, miengSo: o.so, miengLan: o.lan,
+      tkCt: tongKetCt({ final: p.final, mieng: mg, chuyenCan, tongBai: list.length, build: xd }) };
   }
   // So sao cong khai voi ca lop (bang xep hang sao von da cong khai)
   const saoCua = (u) => (u && st.members[u] && st.members[u].classId === classId && sao[u]) || { total: 0, week: 0 };
@@ -4548,7 +4549,8 @@ async function readOralChecks() {
 
 // ---------------- So diem cua lop ----------------
 // build = xay dung bai (cong 1 diem moi lan gio tay), mid = giua ki, final = cuoi ki
-const POINT_KINDS = ['build', 'mid', 'final'];
+// mieng (2026-12-11): diem mieng thay/co go tay o trang Bao cao — co thi DUNG diem nay thay trung binh cac lan goi len bang
+const POINT_KINDS = ['build', 'mid', 'final', 'mieng'];
 
 async function readClassPoints() {
   if (!USE_DB) return readClassFile().points || [];
@@ -4560,14 +4562,16 @@ async function readClassPoints() {
 }
 
 // Gop so diem cua ca lop lai: { rosterId: {build, mid, final} }
-// build cong don; mid/final lay ban ghi MOI NHAT vi thay/co co the sua lai diem.
+// build cong don; mid/final/mieng lay ban ghi MOI NHAT vi thay/co co the sua lai diem (-1 = da xoa diem).
 function sumPoints(points, classId) {
   const out = {};
   points.filter((p) => p.classId === classId).forEach((p) => {
-    const e = out[p.rosterId] = out[p.rosterId] || { build: 0, mid: null, final: null, midMs: 0, finalMs: 0 };
+    const e = out[p.rosterId] = out[p.rosterId] || { build: 0, mid: null, final: null, mieng: null, midMs: 0, finalMs: 0, miengMs: 0 };
+    const v = p.value < 0 ? null : p.value;
     if (p.kind === 'build') e.build += p.value;
-    else if (p.kind === 'mid' && p.ms >= e.midMs) { e.mid = p.value; e.midMs = p.ms; }
-    else if (p.kind === 'final' && p.ms >= e.finalMs) { e.final = p.value; e.finalMs = p.ms; }
+    else if (p.kind === 'mid' && p.ms >= e.midMs) { e.mid = v; e.midMs = p.ms; }
+    else if (p.kind === 'final' && p.ms >= e.finalMs) { e.final = v; e.finalMs = p.ms; }
+    else if (p.kind === 'mieng' && p.ms >= e.miengMs) { e.mieng = v; e.miengMs = p.ms; }
   });
   return out;
 }
@@ -4904,13 +4908,14 @@ app.get('/api/admin/points', requireAdmin, asyncRoute(async (req, res) => {
     const p = tong[r.id] || { build: 0, mid: null, final: null };
     const o = mieng[r.id] || { mieng: null, so: 0, lan: null };
     const xd = p.build + (phatBieu[r.id] || 0);
+    const mg = p.mieng != null ? p.mieng : o.mieng;
     return {
       id: r.id, no: i + 1, name: r.name,
       joined: !!d,
       chuyenCan, tongBai: list.length,
       build: xd, mid: p.mid, final: p.final,
-      mieng: o.mieng, miengSo: o.so, miengLan: o.lan,
-      tk: tongKet({ final: p.final, mieng: o.mieng, chuyenCan, tongBai: list.length, build: xd }),
+      mieng: mg, miengTay: p.mieng != null, miengTb: o.mieng, miengSo: o.so, miengLan: o.lan,
+      tk: tongKet({ final: p.final, mieng: mg, chuyenCan, tongBai: list.length, build: xd }),
       tkTam: p.final == null,
       sao: (d && sao[r.userId]) || { total: 0, week: 0 }
     };
@@ -4935,10 +4940,14 @@ app.post('/api/admin/points', requireAdmin, asyncRoute(async (req, res) => {
     if (!Number.isFinite(value) || value === 0) value = 1;
     value = Math.max(-5, Math.min(5, value));
   } else {
-    // Diem kiem tra: cho phep so le toi 2 chu so (9,75 hoac 9.75)
-    value = Math.round(Number(String(req.body?.value ?? '').trim().replace(',', '.')) * 100) / 100;
-    if (!Number.isFinite(value)) return res.status(400).json({ error: 'Điểm không hợp lệ.' });
-    value = Math.max(0, Math.min(10, value));
+    // Diem kiem tra: cho phep so le toi 2 chu so (9,75 hoac 9.75). Xoa o (gui chuoi rong) -> ghi -1 = "xoa diem"
+    const raw = String(req.body?.value ?? '').trim();
+    if (raw === '') value = -1;
+    else {
+      value = Math.round(Number(raw.replace(',', '.')) * 100) / 100;
+      if (!Number.isFinite(value)) return res.status(400).json({ error: 'Điểm không hợp lệ.' });
+      value = Math.max(0, Math.min(10, value));
+    }
   }
 
   const row = {

@@ -323,7 +323,9 @@
         // noi dung chua hoi trong buoi (khong lap tu / cau du khac dang) duoc uu tien nhat
         var lap = ndCua(x).some(function (k) { return nho.nd[k]; });
         // nho.moi (lop.js): diem them cho noi dung chua chieu trong buoi / chua chieu bao gio — choi lai ra cau khac
-        var w = (lap ? 0 : 5) + (nho.moi ? nho.moi(ndCua(x)) : 0) + (nho.luot[x.id] ? 0 : 4) + (nho.da[loai + '|' + x.id] ? 0 : 2) + (tu && !phu.co(tu) ? 3 : 0) +
+        // cau nhieu noi dung (cau dai, nhieu tu) duoc uu tien hon chut — trong cac cau cung muc 'chua hoi'
+        var dai = khoaZh(x.zh || x.answer || x.full || (x.v && x.v.ex_zh) || '').length;
+        var w = Math.min(1.5, dai / 10) + (lap ? 0 : 5) + (nho.moi ? nho.moi(ndCua(x)) : 0) + (nho.luot[x.id] ? 0 : 4) + (nho.da[loai + '|' + x.id] ? 0 : 2) + (tu && !phu.co(tu) ? 3 : 0) +
           (ti === 0 ? 1 : ti === 1 ? 0.5 : 0) + Math.random() * 0.9;
         if (w > bw) { bw = w; best = x; }
       });
@@ -645,12 +647,15 @@
     lat: { ic: '🃏', sp: 'm-lat', ten: 'Lật thẻ ghép đôi', mo: 'Lật 2 thẻ một lần, ghép 10 cặp chữ Hán – nghĩa — nhớ vị trí để ghép hết.' },
     tieu: { ic: '🎯', sp: 'm-tieu', ten: 'Phi tiêu', mo: '10 phi tiêu, em tự chọn vòng: ngoài dễ 1 điểm, giữa 2, hồng tâm khó 3.' },
     co: { ic: '🎲', sp: 'm-co', ten: 'Đường về đích', mo: '10 lượt gieo xúc xắc, trả lời câu ở ô định tới — đúng mới được đi.' },
-    tau: { ic: '🚂', sp: 'm-tau', ten: 'Đoàn tàu 10 toa', mo: '10 câu trộn đủ dạng, dễ trước khó sau — mỗi câu đúng chất hàng lên một toa.' },
+    tau: { ic: '🚂', sp: 'm-tau', ten: 'Đoàn tàu 10 toa', mo: '10 câu trộn đủ dạng: 2 câu khởi động, rồi khó dần — nửa sau là câu khó. Mỗi câu đúng chất hàng lên một toa.' },
     keo: { ic: '🪢', sp: 'm-keo', ten: 'Kéo co với Rồng con', mo: '10 câu: đúng thì em kéo dây về mình, sai thì Rồng con kéo lại. Hết câu bên nào dẫn thì thắng.' },
     toc: { ic: '⏳', sp: 'm-toc', ten: 'Nhanh tay 10 câu', mo: '10 câu, mỗi câu có đồng hồ cát đếm ngược — hết giờ tính sai. Giữ chuỗi đúng 🔥 thật dài!' }
   };
   // 2026-12-09 co giao: moi tro deu dung 10 cau moi luot goi hoc sinh
   var SO_CAU = 10;
+  // 2026-12-11 (co giao: 'cac dang 10 cau can day cau kho, noi dung nhieu de bao quat'): 2 cau khoi dong de,
+  // 3 cau vua, 5 cau kho (truoc day ~30/40/30). Dung cho Do min, San kho bau, Doan tau, Keo co, Nhanh tay.
+  function khoMuoi(i, n) { return i < n * 0.2 ? 1 : i < n * 0.5 ? 2 : 3; }
   var MODE_DS = ['hop', 'thang', 'ghe', 'boc', 'dang', 'quay', 'min', 'kb', 'lat', 'tieu', 'co', 'tau', 'keo', 'toc'];
   // Mau tung dang tren vong quay
   var MAU_LOAI = { nghechu: '#7a5cc2', hoinguoc: '#a8582b', doc: '#3f7fb5', nghia: '#2fa3a0', viet: '#6c7fd8', noi: '#4f9d69', nghe: '#9b6bc7', nguphap: '#d48a1f',
@@ -2060,7 +2065,7 @@
       S.cur.g = { hang: h, n: SO_CAU, tren: 0, so: 0, dang: -1, q: null, lo: false, chon: -1, khoa: false, cho: false, het: false, ds: [] };
       MIN.ve();
     },
-    kho: function (g) { return Math.min(3, 1 + Math.floor(g.so * 3 / SO_CAU)); },
+    kho: function (g) { return khoMuoi(g.so, SO_CAU); },
     ve: function (moi) {
       var g = S.cur.g;
       var bai = '<div class="kt-min-bai is-ngang"><div class="kt-min-dau">' + hinh('kid') + ' Xuất phát</div>';
@@ -2163,7 +2168,7 @@
     },
     cau: function () {
       var g = S.cur.g;
-      g.q = cauTheo(Math.min(3, 1 + Math.floor(g.i * 3 / g.n)), null);
+      g.q = cauTheo(khoMuoi(g.i, g.n), null);
       g.lo = false; g.chon = -1;
       if (!g.q) { KHOBAU.doan(); return; }
       KHOBAU.ve(true);
@@ -2539,11 +2544,11 @@
 
   /* =================== TRO 12–14: CHUOI IT NHAT 10 CAU (2026-12-09) ===================
      Co giao: moi luot goi hoc sinh phai tra loi it nhat 10 cau. Ba tro dung chung mot "may chuoi":
-     tron du dang cau cua bai (chonLoai can bang so lan moi dang), de truoc kho sau (30% de · 40% vua · 30% kho),
+     tron du dang cau cua bai (chonLoai can bang so lan moi dang), de truoc kho sau (khoMuoi: 20% de · 30% vua · 50% kho — 2026-12-11),
      trong mot luot khong hoi lai cung mot tu / cau (ke ca o dang khac). Diem = so cau dung quy ra thang 10. */
   function idCau(q) { return q.key.slice(q.key.indexOf('|') + 1); }
   function cauLuot(g) {
-    var kho = g.i < g.n * 0.3 ? 1 : g.i < g.n * 0.7 ? 2 : 3;
+    var kho = khoMuoi(g.i, g.n);
     var thu = [kho, kho, kho, 2, 1, 3], q = null;
     for (var t = 0; t < thu.length; t++) {
       var c = cauTheo(thu[t], null);

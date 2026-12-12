@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<!-- Mo thang tiem.html (CDN phuc vu, JS/CSS khong co ?v= -> ban cu ca tuan) -> chuyen sang /tiem qua Node; Node xoa the nay. -->
+<meta http-equiv="refresh" content="0;url=/tiem" data-chi-tep>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hi Hán">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Tiệm nhỏ bến sông 河边小店 · Hi Hán 喜汉</title>
+<meta name="description" content="Mở một tiệm nhỏ bên sông: sáng ra chợ nổi nhập hàng, ngày bán cho khách bằng tiếng Trung, tối thả đèn hoa đăng và xem sổ. Học tên hàng, lượng từ và đọc giá tiền.">
+<meta name="theme-color" content="#f6d9c4">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/sao-game.css">
+<link rel="stylesheet" href="/css/tiem.css">
+</head>
+<body class="tb" data-gio="sang">
+
+<div class="tb-canh" id="tbCanh" aria-hidden="true"></div>
+
+<header class="tb-hud">
+  <a class="tb-nutnho" href="/" aria-label="Về trang chủ"><span aria-hidden="true">←</span></a>
+  <div class="tb-so" id="tbSo" hidden></div>
+  <div class="tb-hud-phai">
+    <button type="button" class="tb-nutnho" data-k="sotay" aria-label="Sổ từ vựng" title="Sổ từ 生词本"><span aria-hidden="true">📖</span></button>
+    <button type="button" class="tb-nutnho" data-k="pho" aria-label="Phố của lớp" title="Phố của lớp"><span aria-hidden="true">🏘</span></button>
+    <button type="button" class="tb-nutnho" data-k="tieng" id="tbTieng" aria-label="Âm thanh" aria-pressed="true"><span aria-hidden="true">🔊</span></button>
+  </div>
+</header>
+
+<main class="tb-man" id="tbMan"><p class="tb-cho">Đang mở cửa tiệm…</p></main>
+
+<div class="tb-hop" id="tbHop" role="dialog" aria-modal="true" aria-labelledby="tbHopTen" hidden></div>
+<div class="tb-bao" id="tbBao" role="status" aria-live="polite" hidden></div>
+
+<script src="/js/doc-zh.js"></script>
+<script src="/js/sao-game.js"></script>
+<script src="/js/tiem-hang.js"></script>
+<script src="/js/tiem-ve.js"></script>
+<script src="/js/tiem-canh.js"></script>
+<script src="/js/tiem.js"></script>
+</body>
+</html>

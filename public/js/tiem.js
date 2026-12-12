@@ -41,11 +41,35 @@
       o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d + 0.03);
     } catch (e) { /* may khong co am thanh */ }
   }
+  // Tieng lach cach (ngan keo may tinh tien): mot nhum on trang loc dai
+  function lach(t0, d, f, to) {
+    if (!tieng || !AC) return;
+    try {
+      var n = Math.floor(AC.sampleRate * d), b = AC.createBuffer(1, n, AC.sampleRate), x = b.getChannelData(0), i;
+      for (i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+      var s = AC.createBufferSource(), l = AC.createBiquadFilter(), g = AC.createGain();
+      s.buffer = b; l.type = 'bandpass'; l.frequency.value = f; l.Q.value = 1.1; g.gain.value = to;
+      s.connect(l); l.connect(g); g.connect(AC.destination); s.start(AC.currentTime + t0);
+    } catch (e) { /* bo qua */ }
+  }
+  // THU TIEN: ngan keo bat ra -> chuong "ting" -> xu roi loang xoang (ban cang nhieu tien, xu cang nhieu: 3–9 dong)
+  function thuTien(so) {
+    not(170, 0, 0.09, 'triangle', 0.16); lach(0, 0.07, 1700, 0.5); lach(0.07, 0.05, 2600, 0.35);
+    [[2093, 0.13, 0.75], [4186, 0.05, 0.5], [5630, 0.035, 0.35]].forEach(function (p) { not(p[0], 0.12, p[2], 'sine', p[1]); });
+    var n = Math.min(9, 3 + Math.floor(Math.sqrt(so || 1))), t = 0.3, i;
+    for (i = 0; i < n; i++) {
+      var f = 2900 + Math.random() * 1500, to = 0.075 * (1 - i / (n * 1.6));
+      not(f, t, 0.16, 'sine', to); not(f * 1.51, t, 0.11, 'sine', to * 0.7); not(f * 2.13, t, 0.06, 'sine', to * 0.4);
+      t += 0.045 + Math.random() * 0.05;
+    }
+  }
   var kinh = {
+    tien: thuTien,
     cham: function () { not(660, 0, 0.09, 'triangle', 0.07); },
     dung: function () { not(784, 0, 0.16); not(1175, 0.09, 0.28); },
     sai: function () { not(247, 0, 0.2, 'triangle', 0.11); not(196, 0.12, 0.28, 'triangle', 0.1); },
-    xu: function () { not(1568, 0, 0.1, 'square', 0.035); not(2093, 0.07, 0.3, 'square', 0.035); },
+    // mot dong xu "ting": tra loi dung duoc diem, mua do trang tri
+    xu: function () { not(1976, 0, 0.1, 'triangle', 0.13); not(2637, 0.08, 0.5, 'triangle', 0.14); not(3980, 0.08, 0.28, 'sine', 0.05); },
     chuong: function () { not(1319, 0, 0.5, 'sine', 0.08); not(1760, 0.1, 0.7, 'sine', 0.06); },
     vui: function () { [523, 659, 784, 1047].forEach(function (f, i) { not(f, i * 0.11, 0.34, 'triangle', 0.1); }); }
   };
@@ -243,7 +267,7 @@
     var dung = q.ds[i] === q.dung; q.xong = true;
     nho(q.h.ma, dung, 'c');
     if (dung) {
-      kinh.dung(); H.mat = 2; H.mua.push(q.h.ma); if (window.SaoGame) SaoGame.dung();
+      kinh.xu(); H.mat = 2; H.mua.push(q.h.ma); if (window.SaoGame) SaoGame.dung();
       if (q.l !== 'nghe') noi(q.l === 'lt' ? '一' + q.h.lt + q.h.zh : q.h.zh, 'tu');
       veHoi({ i: i, dung: true }); setTimeout(function () { if (S.hoc === H && H.hoi === q) tiepHoi(true); }, 900);
     } else {
@@ -458,12 +482,14 @@
       Object.keys(K.gio).forEach(function (m) { G.kho[m] -= K.gio[m]; if (G.kho[m] <= 0) delete G.kho[m]; nho(m, true, 'b'); });
       K.thuong = K.diem === 3 ? (2 + Math.round(K.tong * 0.1)) * (coDo('zhaocaimao') ? 2 : 1) : K.diem === 2 ? 1 : 0;
       K.thu = K.tong; G.tien += K.tong + K.thuong; G.ca.thu += K.tong; G.ca.thuong += K.thuong;
-      K.noi = K.diem === 3 ? '谢谢！你真好！' : '谢谢，再见！'; kinh.xu();
-    } else { K.gio = {}; kinh.dung(); }
+      K.noi = K.diem === 3 ? '谢谢！你真好！' : '谢谢，再见！'; kinh.tien(K.tong + K.thuong);
+    } else { K.gio = {}; kinh.xu(); }
     G.ca.xong++; G.ca.sao += K.diem; G.tong.khach++; if (K.diem === 3) G.tong.tot++;
     if (window.SaoGame && !K.loi) SaoGame.dung();
-    luu(); veBan(); noi(K.noi);
-    setTimeout(function () { if (S.khach === K && S.man === 'ban') tiepKhach(); }, 1900);
+    luu(); veBan();
+    // loi cam on doc SAU tieng tien, khong de len nhau
+    if (khongMua) noi(K.noi); else setTimeout(function () { if (S.khach === K && S.man === 'ban') noi(K.noi); }, 750);
+    setTimeout(function () { if (S.khach === K && S.man === 'ban') tiepKhach(); }, khongMua ? 1900 : 2600);
   }
 
   /* ───────── 🌙 đóng cửa ───────── */

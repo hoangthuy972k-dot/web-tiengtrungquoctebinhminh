@@ -221,3 +221,4 @@ button:disabled { cursor: default; }
   .tb-khachvung { min-height: 0; } .tb-bong { margin-bottom: 48px; }
 }
 @media (max-width: 430px) { .tb-chip:nth-child(3) { display: none; } }
+.tb-doigiong { min-height: 40px; padding: 0 6px; border: 0; background: none; color: #a53d22; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

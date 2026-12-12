@@ -545,7 +545,7 @@
   function dongHop() { if (HOP.hidden) return; HOP.hidden = true; HOP.innerHTML = ''; if (truocHop && document.contains(truocHop)) truocHop.focus(); truocHop = null; }
   function soTay() {
     if (!G) return;
-    moHop(zh('生词本') + ' Sổ từ của em', '<p class="tb-hop-loi">Đã gặp ' + Object.keys(G.tu).length + '/' + T.H.length + ' món, thuộc ' + soThuoc() + ' từ. Chạm để nghe.</p><div class="tb-sotay">' + T.H.map(function (h) {
+    moHop(zh('生词本') + ' Sổ từ của em', '<p class="tb-hop-loi">Đã gặp ' + Object.keys(G.tu).length + '/' + T.H.length + ' món, thuộc ' + soThuoc() + ' từ. Chạm để nghe. <button type="button" class="tb-doigiong" data-k="doiGiong">Đổi giọng đọc</button></p><div class="tb-sotay">' + T.H.map(function (h) {
       if (!G.tu[h.ma]) return '<span class="tb-tho is-an"><b aria-hidden="true">?</b><small>' + T.BAC[h.d].vn + '</small></span>';
       var n = k(h.ma);
       return '<button type="button" class="tb-tho' + (n >= T.THUOC ? ' is-thuoc' : '') + '" data-k="noi" data-v="一' + h.lt + h.zh + '">' + VE.hang(h.ma) + zh(h.zh) + '<em>' + h.py + '</em><small>' + h.vn + ' · ' + zh('一' + h.lt) + '</small><span class="tb-nac" aria-label="Mức nhớ ' + Math.min(n, T.THUOC) + ' trên ' + T.THUOC + '">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= n ? 'is-co' : '') + '"></i>'; }).join('') + '</span></button>';
@@ -584,6 +584,7 @@
     dongSom: function () { moHop('Đóng cửa sớm?', '<div class="tb-mung"><p>Vẫn còn khách đang chờ. Em đóng cửa bây giờ thì sang thẳng buổi tối, hàng trên kệ vẫn giữ lại cho ngày mai.</p><button type="button" class="tb-nut" data-k="dongHop">Bán tiếp</button><button type="button" class="tb-nut is-chinh" data-k="dongThat">Đóng cửa</button></div>'); },
     dongThat: function () { dongHop(); if (S.man === 'ban') dongCua(); },
     lenDoi: lenDoi, muaDo: muaDo, muaDoThat: muaDoThat, ngu: ngu, dongHop: dongHop, sotay: soTay, pho: pho,
+    doiGiong: function () { if (window.DocZh && DocZh.moChon) DocZh.moChon(); },
     tieng: function () { tieng = !tieng; ghi1('hyv_tiem_tieng', tieng ? '1' : '0'); if (!tieng && window.DocZh) DocZh.dung(); veTieng(); if (tieng) kinh.chuong(); }
   };
   function vePhieuGiu() { var y = window.scrollY, u = $('.tb-phieu'), t = u ? u.scrollTop : 0; vePhieu(); window.scrollTo(0, y); u = $('.tb-phieu'); if (u) u.scrollTop = t; }

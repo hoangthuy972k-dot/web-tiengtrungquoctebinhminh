@@ -13,6 +13,9 @@
       - speechSynthesis.speaking -> true ca khi dang phat am thanh may chu (nhac nen tu nho tieng,
         kiem tra "may co phat tieng khong" cua nong trai / on bai van dung).
       May chu loi / mat mang / tra khac 200 -> doc lai bang giong trinh duyet.
+   4) CHON GIONG (2026-12-12): moi cau tieng Trung doc bang giong trinh duyet deu dung chung 1 giong —
+      giong nguoi dung da chon (DocZh.moChon(), localStorage hyv_giong_doc) hoac giong tu nhien nhat
+      tren may (Natural cua Edge > Google > giong san cua may). Giong can mang ma hong -> doc lai bang giong trong may.
    Trang tu tat tieng thi khong goi speak -> khong co gi phat. Luon goi play() qua
    HTMLMediaElement.prototype luc phat (khong giu ban cu) de cac bai test tat tieng van tat duoc. */
 (function () {
@@ -127,13 +130,12 @@
     if (!u) {
       u = new SpeechSynthesisUtterance(it.text);
       u.lang = 'zh-CN'; u.rate = 0.85;
-      var g = giongZh(); if (g) u.voice = g;
       u.onstart = function () { if (it.cb.onstart) it.cb.onstart(); };
       u.onend = function () { if (it.cb.onend) it.cb.onend(); };
       u.onerror = function (e) { if (it.cb.onerror) it.cb.onerror(e); };
     }
     chinhToc(u);
-    try { speak0.call(SS, u); } catch (e) { biNgat(it, 'synthesis-failed'); }
+    try { docMay(u); } catch (e) { biNgat(it, 'synthesis-failed'); }
   }
   function thatBai(it) {
     luot++; clearTimeout(henCho);
@@ -168,21 +170,101 @@
     if (cu) biNgat(cu, 'interrupted');
     cho.forEach(function (it) { biNgat(it, 'canceled'); });
   }
-  function giongZh() {
-    try {
-      return (SS.getVoices() || []).filter(function (v) { var l = (v.lang || '').toLowerCase().replace('_', '-'); return /^zh/.test(l) && !/^(yue|zh-hk)/.test(l); })[0] || null;
-    } catch (e) { return null; }
+  /* ---------- chon giong doc ---------- */
+  var GIONG_KEY = 'hyv_giong_doc', xaHong = 0;
+  function ngonNgu(v) { return String(v.lang || '').toLowerCase().replace('_', '-'); }
+  // Giong Quan thoai tren may (bo tieng Quang Dong va giong dia phuong zh-CN-liaoning / shaanxi… vi day sai phat am)
+  function dsGiong() {
+    var ds = [];
+    try { ds = Array.prototype.slice.call(SS.getVoices() || []); } catch (e) { return []; }
+    ds = ds.filter(function (v) { return /^(zh|cmn)(-(hans|cn|hans-cn|tw|hant|hant-tw|sg))?$/.test(ngonNgu(v)) && !/hong ?kong|cantonese|粤|廣東|香港/i.test(v.name || ''); });
+    var chuan = ds.filter(function (v) { return !/tw|hant/.test(ngonNgu(v)); });
+    if (chuan.length) ds = chuan; // giong Dai Loan chi dung khi may khong con giong nao khac
+    return ds.sort(function (a, b) { return diemGiong(b) - diemGiong(a); });
   }
+  // 3 = rat tu nhien, 2 = kha tu nhien, 1 = giong san cua may, 0 = giong may doc / giong dua
+  function hangGiong(v) {
+    var t = String(v.name || '').toLowerCase();
+    if (/natural|neural|premium|enhanced|siri/.test(t)) return 3;
+    if (/google/.test(t)) return 2;
+    if (/huihui|yaoyao|kangkang|compact|espeak|eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley/.test(t)) return 0;
+    return 1;
+  }
+  function diemGiong(v) {
+    var t = String(v.name || '').toLowerCase();
+    return hangGiong(v) * 100 + (/xiaoxiao/.test(t) ? 20 : /yunxi\b/.test(t) ? 10 : 0) + (/yaoyao/.test(t) ? 3 : 0);
+  }
+  function ma(v) { return String(v.voiceURI || v.name || ''); }
+  function xa(v) { return !!v && v.localService === false; }
+  function giongChon() { try { return localStorage.getItem(GIONG_KEY) || ''; } catch (e) { return ''; } }
+  function giongZh(chiTrongMay) {
+    if (!SS) return null;
+    var ds = dsGiong(), khoe = !chiTrongMay && navigator.onLine !== false && Date.now() > xaHong, c = giongChon(), i;
+    function duoc(v) { return khoe || !xa(v); }
+    for (i = 0; i < ds.length; i++) if (c && ma(ds[i]) === c && duoc(ds[i])) return ds[i];
+    for (i = 0; i < ds.length; i++) if (duoc(ds[i])) return ds[i];
+    return null;
+  }
+
+  // Doc 1 utterance tieng Trung bang giong da chon. Giong trong may: doc thang. Giong can mang (Google, Natural):
+  // doc qua ban sao de neu hong mang thi doc lai bang giong trong may ma trang khong hay biet.
+  var xep = [];
+  function boXa(m) { clearTimeout(m.hen); var i = xep.indexOf(m); if (i >= 0) xep.splice(i, 1); }
+  function chiaDoan(t, v) {
+    // Giong Google cua Chrome tu ngat sau khoang 15 giay: cau dai thi cat o dau cau
+    if (!/google/i.test(v.name || '') || t.length <= 40) return [t];
+    var ra = [], c = '';
+    (t.match(/[^，。！？；：、,.!?;\n]+[，。！？；：、,.!?;”’」』\n]*|[，。！？；：、,.!?;\n]+/g) || [t]).forEach(function (x) {
+      if (c && c.length + x.length > 40) { ra.push(c); c = ''; }
+      c += x;
+    });
+    if (c) ra.push(c);
+    return ra;
+  }
+  function docMay(u) {
+    var v = u._hyvGiong || giongZh();
+    if (v) { try { u.voice = v; u.lang = v.lang || 'zh-CN'; } catch (e) { /* bo qua */ } }
+    if (!xa(v)) return speak0.call(SS, u);
+    var doan = chiaDoan(String(u.text), v), m = { hen: 0, bd: false, xong: false, i: 0, giu: [] }, ranh = false;
+    try { ranh = !SS.speaking && !SS.pending && !xep.length; } catch (e) { /* bo qua */ }
+    function hong(loi) {
+      if (m.xong) return;
+      if (!m.bd && !u._hyvGiong) {
+        // chua doc duoc tieng nao: 5 phut toi dung giong trong may, doc lai cau nay
+        m.xong = true; boXa(m); xaHong = Date.now() + 5 * 60000;
+        var g = giongZh(true);
+        if (g) { try { cancel0.call(SS); u.voice = g; u.lang = g.lang || 'zh-CN'; speak0.call(SS, u); return; } catch (e) { /* bao loi ben duoi */ } }
+      }
+      m.xong = true; boXa(m); phatSuKien(u, 'error', loi);
+    }
+    doan.forEach(function (t, i) {
+      var b = new SpeechSynthesisUtterance(t);
+      b.lang = u.lang; b.voice = v; b.rate = u.rate; b.pitch = u.pitch; b.volume = u.volume;
+      b.onstart = function () { clearTimeout(m.hen); if (m.xong || m.bd) return; m.bd = true; phatSuKien(u, 'start'); };
+      b.onend = function () { if (m.xong || i < doan.length - 1) return; m.xong = true; boXa(m); phatSuKien(u, 'end'); };
+      b.onerror = function (e) {
+        var l = (e && e.error) || 'synthesis-failed';
+        if (m.xong) return;
+        if (/interrupted|canceled|not-allowed/.test(l)) { m.xong = true; boXa(m); phatSuKien(u, 'error', l); } else hong(l);
+      };
+      m.giu.push(b); // giu tham chieu: Chrome don rac giua chung thi mat su kien
+    });
+    xep.push(m);
+    if (ranh) m.hen = setTimeout(function () { if (!m.bd) hong('network'); }, 4000);
+    m.giu.forEach(function (b) { speak0.call(SS, b); });
+  }
+  if (SS) { try { SS.getVoices(); } catch (e) { /* nap truoc */ } }
 
   /* ---------- mieng va speechSynthesis ---------- */
   if (SS && speak0 && cancel0) {
     SS.speak = function (u) {
       var t = u && typeof u.text === 'string' ? u.text.trim() : '';
       if (u && t && laTiengTrung(u)) chinhToc(u);
-      if (!u || !bat() || !t || u.volume === 0 || !hopLe(t) || !laTiengTrung(u)) return speak0.apply(SS, arguments);
+      if (!u || !t || u.volume === 0 || !laTiengTrung(u)) return speak0.apply(SS, arguments);
+      if (!bat() || !hopLe(t) || u._hyvGiong) return docMay(u);
       xepHang({ text: t, m: '', cap: CAP, u: u, cb: {} });
     };
-    SS.cancel = function () { dungMayChu(); return cancel0.apply(SS, arguments); };
+    SS.cancel = function () { dungMayChu(); xep.forEach(function (m) { clearTimeout(m.hen); }); return cancel0.apply(SS, arguments); };
     try {
       var moTa = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(SS), 'speaking');
       if (moTa && moTa.get) {
@@ -223,6 +305,8 @@
     taiTruoc: taiTruoc,
     cauHinh: function () { return cfg; },
     lamMoi: taiCfg,
+    moChon: moChon,                                        // mo hop "Chọn giọng đọc"
+    dsGiong: dsGiong, giong: giongZh,
     tocDo: tocDo,
     datTocDo: function (v) { if (TOC[v]) { try { localStorage.setItem(TOC_KEY, v); } catch (e) { /* bo qua */ } veNutToc(); } }
   };
@@ -252,6 +336,76 @@
       window.DocZh.doc('你好，我们一起学习中文吧。', { m: 'cau' });
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ganNutToc);
-  else ganNutToc();
+
+  /* ---------- hop "Chọn giọng đọc" (trang chu > Cai dat, Tiem > So tu) ---------- */
+  var GIOI = { xiaoxiao: 'nữ', xiaoyi: 'nữ', yunxi: 'nam', yunxia: 'nam trẻ', yunyang: 'nam', yunjian: 'nam', huihui: 'nữ', yaoyao: 'nữ', kangkang: 'nam', tingting: 'nữ', 'ting-ting': 'nữ', google: 'nữ' };
+  var HANG = ['nghe như máy', 'có sẵn trong máy', 'khá tự nhiên', 'rất tự nhiên'];
+  function tenGiong(v) {
+    var t = String(v.name || 'Giọng tiếng Trung'), k = Object.keys(GIOI).filter(function (x) { return new RegExp(x + '(?![a-z])', 'i').test(t); })[0];
+    var gon = /google/i.test(t) ? 'Google 普通话' : t.replace(/^Microsoft\s+/i, '').replace(/\s+(Online|Desktop)\b.*$/i, '').replace(/\s+-\s+.*$/, '').replace(/\s*\((?:Enhanced|Premium|Natural)\)/i, '');
+    return { ten: gon, gioi: k ? GIOI[k] : '' };
+  }
+  function thoat(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function moChon() {
+    var d = document.getElementById('cgHop');
+    if (!d) {
+      var st = document.createElement('style');
+      st.textContent = '.cg-hop{width:min(460px,calc(100vw - 24px));max-height:86vh;padding:0;border:0;border-radius:20px;background:#fffdf8;color:#3a2e2a;font:500 16px/1.45 "Be Vietnam Pro","Noto Serif SC",sans-serif;box-shadow:0 24px 60px rgba(40,20,10,.35);overflow:auto}.cg-hop::backdrop{background:rgba(40,24,16,.5)}.cg-hop *{box-sizing:border-box}' +
+        '.cg-dau{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 10px 20px;background:#fffdf8}.cg-dau h2{margin:0;font-size:20px;font-weight:700;color:inherit}.cg-hop button{font:inherit;color:inherit;cursor:pointer}.cg-dong{width:44px;height:44px;border:0;border-radius:12px;background:#f3eadc;font-size:20px}' +
+        '.cg-than{padding:0 16px 20px}.cg-ds{display:grid;gap:8px;margin:0;padding:0;list-style:none}.cg-ds li{display:flex;border:2px solid #e8dcc8;border-radius:14px;background:#fff;overflow:hidden}.cg-ds li.is-chon{border-color:#b8432a;background:#fff4ee}.cg-chon{flex:1;min-width:0;min-height:58px;padding:8px 12px;border:0;background:none;text-align:left}.cg-chon b{display:block;font-weight:600}.cg-chon small{font-size:13.5px;color:#75655c}.cg-ds .cg-nghe{flex:none;padding:0 12px;white-space:nowrap;border:0;border-left:2px solid #efe5d5;background:none;font-size:14.5px;font-weight:600}.cg-hop button:hover{background-color:#f8efe2}.cg-hop button:focus-visible{outline:3px solid #2f7f74;outline-offset:-3px}' +
+        '.cg-than h3{margin:18px 4px 8px;font-size:16px;font-weight:700;color:inherit}.cg-toc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cg-toc button{min-height:46px;border:2px solid #e8dcc8;border-radius:12px;background:#fff;font-weight:600}.cg-toc button[aria-pressed=true]{border-color:#b8432a;background:#fff4ee}.cg-ghi{margin:12px 4px 0;font-size:14.5px;color:#65564e}';
+      document.head.appendChild(st);
+      d = document.createElement('dialog'); d.id = 'cgHop'; d.className = 'cg-hop'; d.setAttribute('aria-labelledby', 'cgTen');
+      document.body.appendChild(d);
+      d.addEventListener('click', function (e) {
+        if (e.target === d) { d.close(); return; }
+        var b = e.target.closest && e.target.closest('button'); if (!b) return;
+        e.stopPropagation();
+        if (b.hasAttribute('data-dong')) { d.close(); return; }
+        if (b.hasAttribute('data-toc')) { window.DocZh.datTocDo(b.getAttribute('data-toc')); veChon(d); thuGiong(null); return; }
+        var m = b.getAttribute('data-ma'), v = dsGiong().filter(function (x) { return ma(x) === m; })[0] || null;
+        if (b.className === 'cg-chon') { try { if (m) localStorage.setItem(GIONG_KEY, m); else localStorage.removeItem(GIONG_KEY); } catch (er) { /* bo qua */ } xaHong = 0; veChon(d); }
+        thuGiong(v);
+      });
+      d.addEventListener('close', function () { if (SS) SS.cancel(); });
+      if (SS && SS.addEventListener) SS.addEventListener('voiceschanged', function () { if (d.open) veChon(d); });
+    }
+    veChon(d);
+    if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute('open', '');
+  }
+  function thuGiong(v) {
+    if (!SS) return;
+    SS.cancel();
+    var u = new SpeechSynthesisUtterance('你好，我们一起学习中文吧。');
+    u.lang = 'zh-CN'; u.rate = 0.9; if (v) u._hyvGiong = v;
+    SS.speak(u);
+  }
+  function veChon(d) {
+    var ds = SS ? dsGiong() : [], c = giongChon(), co = ds.some(function (v) { return ma(v) === c; }), hay = ds[0], cuon = d.scrollTop;
+    var f = document.activeElement && d.contains(document.activeElement) ? document.activeElement.getAttribute('data-f') : '';
+    function dong(m, ten, phu, chon, i) {
+      return '<li' + (chon ? ' class="is-chon"' : '') + '><button type="button" class="cg-chon" data-f="c' + i + '" data-ma="' + thoat(m) + '" aria-pressed="' + chon + '"><b>' + thoat(ten) + (chon ? ' ✓' : '') + '</b><small>' + thoat(phu) + '</small></button>' +
+        '<button type="button" class="cg-nghe" data-f="n' + i + '" data-ma="' + thoat(m) + '" aria-label="Nghe thử ' + thoat(ten) + '">▶ Nghe thử</button></li>';
+    }
+    var h = '<div class="cg-dau"><h2 id="cgTen">Chọn giọng đọc</h2><button type="button" class="cg-dong" data-dong aria-label="Đóng">✕</button></div><div class="cg-than">';
+    if (!ds.length) h += '<p class="cg-ghi">Máy này chưa có giọng đọc tiếng Trung. Em thử mở trang bằng Chrome hoặc Microsoft Edge nhé.</p>';
+    else {
+      h += '<ul class="cg-ds">' + dong('', 'Tự động', 'Dùng giọng hay nhất trên máy này: ' + tenGiong(hay).ten, !co, 0) + ds.map(function (v, i) {
+        var t = tenGiong(v);
+        return dong(ma(v), t.ten, [t.gioi && 'Giọng ' + t.gioi, HANG[hangGiong(v)], xa(v) ? 'cần có mạng' : ''].filter(Boolean).join(' · '), ma(v) === c, i + 1);
+      }).join('') + '</ul>';
+      if (hangGiong(hay) < 3 && /windows/i.test(navigator.userAgent) && !/edg\//i.test(navigator.userAgent)) h += '<p class="cg-ghi">Muốn giọng giống người thật hơn: mở trang này bằng <b>Microsoft Edge</b>, rồi vào lại đây để chọn.</p>';
+      if (bat()) h += '<p class="cg-ghi">Web đang dùng giọng chung của trang, nên giọng chọn ở đây chỉ dùng khi mất kết nối.</p>';
+    }
+    h += '<h3>Tốc độ đọc</h3><div class="cg-toc">' + TOC_THU_TU.map(function (k) { return '<button type="button" data-f="t' + k + '" data-toc="' + k + '" aria-pressed="' + (tocDo() === k) + '">' + TOC[k].ten + '</button>'; }).join('') + '</div><p class="cg-ghi">Lựa chọn được nhớ trên máy này và dùng cho cả trang web.</p></div>';
+    d.innerHTML = h; d.scrollTop = cuon;
+    if (f) { var b = d.querySelector('[data-f="' + f + '"]'); if (b) b.focus(); }
+  }
+  function ganNutChon() {
+    var b = document.getElementById('navGiongDoc');
+    if (b) b.addEventListener('click', function (e) { e.preventDefault(); moChon(); });
+  }
+  function ganNut() { ganNutToc(); ganNutChon(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ganNut);
+  else ganNut();
 })();

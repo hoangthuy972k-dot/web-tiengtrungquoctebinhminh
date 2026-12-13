@@ -20,6 +20,11 @@
   .nt-chip.nt-bm-chip { padding: 0 8px 0 4px; }
   .bm-chip-ten small { display: none; }
 }
+/* dien thoai hep: chi con o tron chu mua, de khong de len nut ve Trang chu */
+@media (max-width: 420px) {
+  .nt-chip.nt-bm-chip { width: 34px; padding: 0; justify-content: center; }
+  .bm-chip-ten { display: none; }
+}
 
 /* ---------- nhan 当季 / 反季 ---------- */
 .bm-nhan { display: inline-block; max-width: 100%; margin-left: 4px; padding: 0 6px; border-radius: 999px; font-size: 0.68rem; font-weight: 800; line-height: 1.5; white-space: nowrap; border: 1.5px solid var(--vien); color: var(--chu); }

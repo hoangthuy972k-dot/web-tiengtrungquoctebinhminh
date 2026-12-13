@@ -2418,7 +2418,7 @@
       document.body.classList.add('dang-tham');
       veBanDo();
       // nghieng: vung que rong hon ruong -> cuon toi nha / ruong cua ban
-      if (S.ng && window.NTQue) NTQue.canh(); else $('#ntKhung').scrollTo(0, 0);
+      if (S.ng && window.NTQue) NTQue.canh(); else { $('#ntKhung').scrollTo(0, 0); canhPhang($('#ntKhung')); }
       setTimeout(function () { if (S.tham && S.tham.id === id) noi('chu', '欢迎！', 'Huānyíng!', 4000); }, 700);
     }, function (err) { bao(err.message, 'loi'); });
   }
@@ -5860,6 +5860,16 @@
     $('#ntDat').addEventListener('pointermove', diChuot);
     ganKeo();
     $('#ntZoomCong').addEventListener('click', function () { zoom(8); });
+    // dien thoai: 5 nut cong cu gom vao 1 nut (truoc day che mat cac o ruong ben trai)
+    $('#ntCongCu').addEventListener('click', function () {
+      var mo = $('.nt-zoom').classList.toggle('mo');
+      this.setAttribute('aria-expanded', String(mo));
+      this.setAttribute('aria-label', mo ? 'Đóng công cụ' : 'Mở công cụ: dọn gọn, ẩn đồ trang trí, 3D, phóng to thu nhỏ');
+    });
+    // chon xong (don gon, 3D, an do) hoac cham vao nong trai thi nhom cong cu tu gap lai; phong to / xoay thi giu mo
+    var gapCongCu = function () { if ($('.nt-zoom').classList.contains('mo')) $('#ntCongCu').click(); };
+    ['#ntGonNut', '#ntAnTT', '#ntNut3d'].forEach(function (q) { $(q).addEventListener('click', gapCongCu); });
+    $('#ntDat').addEventListener('click', gapCongCu);
     // Gon dep (2026-12-09): an do trang tri (chi tren may em) + bang "Nong trai gon dep" co nut Don gon tu dong
     var anTT = function (bat) {
       document.body.classList.toggle('nt-an-tt', bat);
@@ -6015,7 +6025,7 @@
   /* ---------------- API cho cac bang kinh te (public/js/nong-trai-kt.js) ---------------- */
   var NGOAI = {};
   window.NTX = {
-    S: S, $: $, $all: $all, esc: esc, img: img, anh: anh, goi: goi, lam: lam, bao: bao, tieng: tieng, doc: doc, docKiem: docKiem,
+    canhPhang: canhPhang, S: S, $: $, $all: $all, esc: esc, img: img, anh: anh, goi: goi, lam: lam, bao: bao, tieng: tieng, doc: doc, docKiem: docKiem,
     mayKhongNghe: mayKhongNghe, giaiNghe: giaiNghe, xinCauNghe: xinCauNghe, moBang: moBang, veBang: veBang, dongBang: dongBang,
     datTab: datTab, bangDang: function () { return bangDang; }, conLai: conLai, nhanTrangThai: nhanTrangThai,
     htmlKt: htmlKt, ganKt: ganKt, danhDauKt: danhDauKt, giaiKt: giaiKt, docKt: docKt, moLaiKt: moLaiKt, moTn: moTn, htmlGt: htmlGt, htmlKhoaTn: htmlKhoaTn,
@@ -6038,6 +6048,24 @@
     htmlNk: {}, // loai nhat ky -> function (e, ai) { return { hinh, chu } } (module them)
     veThamGoi: veThamGoi
   };
+  // Man hinh hep hon nong trai: dung giua NHA + RUONG + CON VAT cua em (truoc day dung giua ban do, ruong bi khuat ben trai)
+  function canhPhang(k) {
+    var kr = k.getBoundingClientRect(), x0 = Infinity, x1 = -Infinity, nha = null;
+    $all('#ntDat .nt-vat').forEach(function (el) {
+      var laNha = el.classList.contains('nt-k-nha');
+      if (!laNha && !el.classList.contains('nt-k-o') && !/ tt-/.test(el.className)) return;
+      var r = el.getBoundingClientRect(), a = r.left - kr.left + k.scrollLeft, b = a + r.width;
+      if (laNha) nha = [a, b];
+      if (a < x0) x0 = a;
+      if (b > x1) x1 = b;
+    });
+    var W = k.clientWidth, sl = (k.scrollWidth - W) / 2;
+    if (x1 > x0) {
+      sl = (x0 + x1 - W) / 2;
+      if (x1 - x0 > W - 16 && nha) sl = Math.min(sl, nha[0] - 16); // rong hon man hinh: uu tien thay tron ngoi nha
+    }
+    k.scrollLeft = Math.max(0, sl);
+  }
   function batDau() {
     if (!auth()) { $('#ntCong').hidden = false; return; }
     ganSuKien();
@@ -6065,7 +6093,7 @@
       setInterval(function () { if (!document.hidden) taiThiDua(false); }, 5 * 60000);
       // dien thoai: cuon ban do vao giua
       var k = $('#ntKhung');
-      if (S.ng && window.NTQue) NTQue.canh(); else k.scrollLeft = (k.scrollWidth - k.clientWidth) / 2;
+      if (S.ng && window.NTQue) NTQue.canh(); else canhPhang(k);
       ganNhac();
       meoKeoTha();
       // an tab / tat man hinh: khong chay nhip moi giay (dien thoai yeu, pin); quay lai thi cap nhat ngay

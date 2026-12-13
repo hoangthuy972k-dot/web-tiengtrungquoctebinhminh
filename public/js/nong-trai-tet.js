@@ -282,7 +282,7 @@
     if (ls('hyv_tet_som') === String(x.nam) || $('#ntTetBan') || $('#ntNoelBan')) return;
     var b = document.createElement('div');
     b.id = 'ntTetBan';
-    b.className = 'tet-ban som';
+    b.className = 'tet-ban som gon'; // 1 vien nho, khong che ruong
     b.setAttribute('role', 'status');
     b.innerHTML = '<span class="tet-ban-hinh" aria-hidden="true">' + img('tet-wushi') + '</span>' +
       '<div class="tet-ban-chu"><b>Chợ Tết mở sớm rồi!</b> ' + nutZh('春节', 'Chūnjié', '', 'nho') +

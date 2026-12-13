@@ -389,6 +389,7 @@
     var ng = !S.ng;
     ghiGoc(ng ? 'nghieng' : 'phang');
     datGoc(ng, true);
+    if (!ng && innerWidth <= 900) { $('#ntKhung').scrollTop = 0; N.canhPhang($('#ntKhung')); } // ve 2D tren man hep: dua nha + ruong vao giua
     N.bao(ng ? '🏡 Chế độ 3D — nông trại nổi khối, có đồi, rừng thông và bóng đổ!' : '▦ Chế độ 2D — nhìn thẳng từ trên xuống.');
   }
   function taoNutGoc() {

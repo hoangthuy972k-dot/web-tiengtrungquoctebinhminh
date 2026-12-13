@@ -89,7 +89,11 @@
       if (!r.roi || S.tham) return;
       G.id = r.id; G.x = -1;
       taoHop(true);
-      N.bao('🎅 Ông già Noel vừa thả một hộp quà xuống nông trại! Chạm vào hộp quà để mở 🎁');
+      (function baoKhiRanh(lan) {
+        var ban = ['co-bang', 'co-hoi', 'co-them', 'kt-cd'].some(function (c) { return document.body.classList.contains(c); });
+        if (ban && lan < 60) { setTimeout(function () { baoKhiRanh(lan + 1); }, 2000); return; } // khong che cau hoi dang lam
+        if (G.el && !S.tham) N.bao('🎅 Ông già Noel vừa thả một hộp quà! Chạm vào hộp để mở 🎁');
+      })(0);
     }, function () { G.dangXin = false; });
   };
 

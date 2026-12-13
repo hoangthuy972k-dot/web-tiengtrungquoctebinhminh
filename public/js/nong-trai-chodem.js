@@ -373,7 +373,7 @@
       try { localStorage.setItem('hyv_cd_an', ngayVn()); } catch (e) { /* bo qua */ }
       boChip();
     });
-    document.body.appendChild(w);
+    ($('#ntPhai') || document.body).appendChild(w); // cot phai: tu xep duoi ban tin thoi tiet / viec hom nay
     C.chip = w;
     return w;
   }
@@ -391,11 +391,10 @@
     if (cham) cham.hidden = !co;
     if (!co || anChipHomNay() || S.tham) { boChip(); return; }
     var c = chip(), nut = c.querySelector('[data-cd-chip]');
-    c.classList.toggle('thap', !!document.getElementById('nnmChip'));
     var thu6 = thuVn() === 5;
     nut.setAttribute('aria-label', 'Chợ đêm cuối tuần đang mở — còn ' + x.con + ' khách đêm nay. Bấm để vào quầy hàng.');
     nut.innerHTML = '<img src="' + N.anh('chodem-den') + '" alt="" draggable="false"><span><b lang="zh">夜市</b> ' + (thu6 ? 'Tối T6 · ' : '') + 'Chợ đêm' +
-      (x.dang ? ' · khách chờ' : ' · ' + x.con + ' khách') + '</span>';
+      '<i class="cd-chip-phu">' + (x.dang ? ' · khách chờ' : ' · ' + x.con + ' khách') + '</i></span>';
     c.hidden = !!document.body.classList.contains('co-bang');
   }
   N.sau.push(capNhat);

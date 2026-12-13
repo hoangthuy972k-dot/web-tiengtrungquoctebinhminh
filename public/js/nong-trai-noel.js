@@ -666,18 +666,24 @@
     if (an === String(namMua()) || $('#ntNoelBan')) return;
     var b = document.createElement('div');
     b.id = 'ntNoelBan';
-    b.className = 'nt-noel-ban';
+    b.className = 'nt-noel-ban gon'; // gon = 1 vien nho (khong che ruong), bam moi bung ra cac hoat dong
     b.setAttribute('role', 'status');
     b.innerHTML = '<span class="nt-noel-ban-cay" aria-hidden="true">' + N.img(K) + '</span>' +
-      '<div class="nt-noel-ban-chu"><b>Mùa Noel đến rồi!</b> <button type="button" class="nt-noel-ban-zh" data-doc="圣诞快乐！"><span lang="zh">圣诞快乐！</span> Shèngdàn kuàilè!</button>' +
+      '<div class="nt-noel-ban-chu"><b>Mùa Noel đến rồi!</b> <button type="button" class="nt-noel-ban-mo" data-noel-ban="mo" aria-expanded="false">Xem ›</button> <button type="button" class="nt-noel-ban-zh" data-doc="圣诞快乐！"><span lang="zh">圣诞快乐！</span> Shèngdàn kuàilè!</button>' +
       '<small>Mua cây thông, treo ngôi sao, nơ, quả châu — và cùng lớp trang trí cây thông của thị trấn.</small>' +
       '<span class="nt-noel-ban-nut"><button type="button" class="nt-nut nt-nut-nho" data-noel-ban="mua">🎄 Mua cây thông</button><button type="button" class="nt-nut nt-nut-nho" data-noel-ban="tt">🏘 Cây thông thị trấn</button></span></div>' +
       '<button type="button" class="nt-noel-ban-dong" data-noel-ban="dong" aria-label="Đóng lời chào mùa Noel">✕</button>';
     document.body.appendChild(b);
     b.addEventListener('click', function (e) {
       var x = e.target.closest('[data-noel-ban]');
+      var k = x ? x.getAttribute('data-noel-ban') : '';
+      if (k === 'mo' || (!x && b.classList.contains('gon') && !e.target.closest('button'))) {
+        var gon = b.classList.toggle('gon'), m = b.querySelector('[data-noel-ban="mo"]');
+        m.setAttribute('aria-expanded', String(!gon));
+        m.textContent = gon ? 'Xem ›' : 'Thu nhỏ';
+        return;
+      }
       if (!x) return;
-      var k = x.getAttribute('data-noel-ban');
       try { localStorage.setItem('hyv_noel_an', String(namMua())); } catch (er) { /* bo qua */ }
       b.remove();
       if (k === 'mua') { N.dongThiTran(); if (S.tham) N.veNha(); N.moBang('cuahang', 'tt'); }
@@ -707,7 +713,14 @@
       N.bao(tuyetBat() ? '❄ Đã bật tuyết rơi' : 'Đã tắt tuyết rơi');
     });
     var nhac = hud.querySelector('.nt-chip-nhac');
-    if (nhac && nhac.parentNode === hud) hud.insertBefore(b, nhac); else hud.appendChild(b);
+    var mq = window.matchMedia ? matchMedia('(max-width: 640px)') : null;
+    function xep() {
+      var cc = $('.nt-zoom');
+      if (mq && mq.matches && cc) cc.appendChild(b);
+      else if (nhac && nhac.parentNode === hud) hud.insertBefore(b, nhac); else hud.appendChild(b);
+    }
+    xep();
+    if (mq && mq.addEventListener) mq.addEventListener('change', xep);
     ve();
   }
   function apDung() {

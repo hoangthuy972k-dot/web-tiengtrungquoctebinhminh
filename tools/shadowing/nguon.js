@@ -354,25 +354,11 @@ module.exports = [
 248.3|249.6|好好过今天|sống thật tốt ngày hôm nay`,
   },
   // Bai hat co ban quyen: chi phat video, KHONG chep loi vao web. Co muon co phu de tung cau thi tu dan loi o /shadowing-soan.
-  { id: 'tiao-lou-ji', loai: 'hat', cap: 'HSK 4+', zh: '跳楼机', vi: 'Tháp rơi tự do', vid: 'HegSBovl24I', kenh: 'Sony Music China · LBI利比', dai: 202, cc: 'vi', cau: '' },
-  { id: 'ke-bu-ke-yi', loai: 'hat', cap: 'HSK 4+', zh: '可不可以', vi: 'Có thể hay không', vid: 'UrUtaMQVEOc', kenh: 'Huazi Produces · 张紫豪', dai: 239, cau: '' },
-  { id: 'gaobai-qiqiu', loai: 'hat', cap: 'HSK 4+', zh: '告白气球', vi: 'Bong bóng tỏ tình', vid: 'bu7nU9Mhpyo', kenh: '周杰倫 Jay Chou', dai: 216, ghi: 'Chữ trong video là chữ phồn thể.', cau: '' },
-  { id: 'xiao-xingyun', loai: 'hat', cap: 'HSK 4+', zh: '小幸运', vi: 'May mắn nhỏ bé', vid: 'Kg-mW8SyNVg', kenh: '20th Century Studios · 田馥甄', dai: 289, ghi: 'Chữ trong video là chữ phồn thể.', cau: '' },
-  { id: 'tonghua', loai: 'hat', cap: 'HSK 3–4', zh: '童话', vi: 'Đồng thoại (Truyện cổ tích)', vid: 'bBcp_ljCBGU', kenh: '滾石唱片 Rock Records · 光良', dai: 457, cc: 'vi', ghi: 'Chữ trong video là chữ phồn thể.', cau: '' },
-  { id: 'pengyou', loai: 'hat', cap: 'HSK 3–4', zh: '朋友', vi: 'Bạn bè', vid: '9M6vpNH-g_k', kenh: '滾石愛情故事 · 周华健', dai: 309, ghi: 'Chữ trong video là chữ phồn thể.', cau: '' },
-  { id: 'ningxia', loai: 'hat', cap: 'HSK 3–4', zh: '宁夏', vi: 'Mùa hè yên bình', vid: 'OxtZF0WGXtE', kenh: '滾石愛情故事 · 梁静茹', dai: 207, ghi: 'Chữ trong video là chữ phồn thể.', cau: '' },
-  { id: 'duibuqi-zhongwen', loai: 'hat', cap: 'HSK 1–2', zh: '对不起我的中文不好', vi: 'Xin lỗi, tiếng Trung của tôi không tốt', vid: '2XTBwvi0h2E', kenh: 'Transition 前進樂團', dai: 227, ghi: 'Chữ trong video là chữ phồn thể.', cau: '' },
+  { id: 'tiao-lou-ji', loai: 'hat', cap: 'HSK 4+', zh: '跳楼机', vi: 'Tháp rơi tự do', vid: 'HegSBovl24I', kenh: 'Sony Music China · LBI利比', dai: 202, cc: 'vi', cau: '',
+    moc: [[12,18.9,23.3], [11,23.6,26.8], [7,27.1,28.7], [12,28.9,33.3], [7,34,36.8], [9,36.9,40.5], [7,40.8,42.8], [9,43.1,47], [3,47.9,49.4], [13,49.7,52.2], [15,52.4,55.9], [12,56.2,58.8], [8,59.1,61], [8,61.2,63.3], [12,63.6,66.3], [11,66.6,68.9], [6,69.2,70.3], [7,70.7,72.2], [9,72.5,74.7], [7,74.9,76.4], [10,76.5,79.4], [6,79.6,81.2], [10,81.8,85.2], [12,85.8,89.3], [8,89.5,91.1], [8,91.4,93], [9,93.2,95.2], [11,95.4,98.3], [9,98.5,100], [9,100.1,101.7], [7,101.9,104.1], [6,104.3,105.9], [5,106,107.3], [8,107.6,110.3], [7,110.6,113.5], [3,130.4,131.8], [12,131.9,134.6], [8,134.9,136.5], [6,136.8,138.1], [7,138.2,139.5], [9,140,142], [7,142.2,143.7], [10,143.8,147], [6,147.1,149.1], [10,149.4,152.8], [12,153.1,156.5], [8,156.8,158.6], [8,158.9,160.6], [9,160.7,162.6], [11,162.7,165.7], [9,165.9,167.6], [9,167.8,169.6], [7,169.6,171.5], [6,171.7,173.4], [5,173.5,174.9], [8,175.3,178], [8,178.4,181.3]] },
+  { id: 'ke-bu-ke-yi', loai: 'hat', cap: 'HSK 4+', zh: '可不可以', vi: 'Có thể hay không', vid: 'Wb1C1Xv6_A4', kenh: 'Chanh Dây · 张紫豪', dai: 237, cau: '',
+    moc: [[6,16,19.6], [7,19.7,23.2], [7,23.3,27.2], [6,30.4,33.8], [7,33.9,37.5], [6,37.6,43.5], [9,43.6,45.7], [5,45.8,47], [9,47.1,49.2], [5,49.3,50.5], [9,50.6,53], [5,53.1,54], [7,54.1,55.7], [12,55.8,58.3], [8,58.4,61.3], [11,61.4,65.8], [7,65.9,71.2], [9,71.3,74.8], [9,74.9,78.3], [9,78.4,81.8], [11,81.9,85.3], [10,85.4,88.9], [10,89,92.5], [9,92.6,96.1], [5,96.2,99.5], [5,129.8,133.4], [5,133.5,136.9], [6,137,144], [5,144.1,147.6], [5,147.7,151.3], [7,151.4,156.7], [9,156.8,160.3], [9,160.4,163.8], [9,163.9,167.3], [11,167.4,170.8], [10,170.9,174.4], [10,174.5,178], [9,178.1,181.6], [5,181.7,185], [9,185.1,188.5], [9,188.6,192.1], [9,192.2,195.6], [11,195.7,199], [10,199.1,202.8], [10,202.9,206.2], [9,206.3,210], [5,210.1,213.4], [9,213.5,218.2], [5,220.7,227.4]] },
   { id: 'zhe-shi-wo-de-xin', loai: 'hat', cap: 'HSK 1–2', zh: '这是我的心', vi: 'Đây là trái tim tôi', vid: 'HB-QFRJrty4', kenh: 'Conversational Chinese', cau: '' },
   { id: 'wo-de-mei-yi-tian', loai: 'hat', cap: 'HSK 1–3', zh: '我的每一天', vi: 'Mỗi ngày của tôi', vid: 'k3JKXv9cXXw', kenh: 'Conversational Chinese', cau: '' },
   { id: 'xia-yu-yihou', loai: 'hat', cap: 'HSK 3', zh: '下雨以后', vi: 'Sau cơn mưa', vid: 'n6IP8gHoRE0', kenh: 'Learn Chinese with Songs', cau: '' },
-  {
-    id: 'shuidiao-getou', loai: 'hat', cap: 'Nâng cao', zh: '水调歌头·明月几时有', vi: 'Trăng sáng có từ bao giờ',
-    vid: 'RcR00xrE_OM', kenh: '诗歌新韵', phep: 'CC BY', ghi: 'Lời là bài từ của Tô Thức 苏轼 (năm 1076). Chữ cổ khó hơn HSK 2–3, em hát theo cho quen âm là được.',
-    tu: 85, cau: `
-85.0|92.8|明月几时有？把酒问青天。不知天上宫阙，今夕是何年。|Trăng sáng có từ bao giờ? Nâng chén hỏi trời xanh. Chẳng hay cung khuyết trên trời, đêm nay là năm nào.
-93.0|101.8|我欲乘风归去，又恐琼楼玉宇，高处不胜寒。起舞弄清影，|Ta muốn cưỡi gió bay về, lại sợ lầu quỳnh điện ngọc, trên cao lạnh khôn cùng. Đứng dậy múa đùa với bóng mình,
-102.0|109.8|何似在人间。转朱阁，低绮户，照无眠。|đâu sánh được chốn nhân gian. Trăng vòng qua gác đỏ, xuống thấp bên cửa hoa, soi người không ngủ.
-110.0|117.8|不应有恨，何事长向别时圆？人有悲欢离合，月有阴晴圆缺，|Trăng hẳn chẳng oán hờn, cớ sao cứ tròn lúc người chia xa? Người có buồn vui tan hợp, trăng có mờ tỏ tròn khuyết,
-118.0|126.5|此事古难全。但愿人长久，千里共婵娟。|chuyện ấy xưa nay khó vẹn toàn. Chỉ mong người còn mãi, ngàn dặm cùng ngắm trăng thanh.`,
-  },
 ];

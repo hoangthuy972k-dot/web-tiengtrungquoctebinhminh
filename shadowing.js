@@ -41,7 +41,7 @@ module.exports = function (app, d) {
 
   /* ---------- co giao soan bai ---------- */
   app.get('/api/admin/shadowing', d.requireAdmin, d.asyncRoute(async (req, res) => {
-    res.json({ bai: (await tatCa()).map((b) => Object.assign(b, { goc: SAN_MA.has(b.id) ? 1 : 0 })) });
+    res.json({ bai: (await tatCa()).map((b) => { const g = SAN.find((x) => x.id === b.id); return Object.assign({}, b, { goc: g ? 1 : 0 }, g && g.moc && g.vid === b.vid ? { moc: g.moc } : {}); }) });
   }));
   app.post('/api/admin/shadowing/phien', d.requireAdmin, d.asyncRoute(async (req, res) => {
     const ds = (Array.isArray(req.body && req.body.cau) ? req.body.cau : []).slice(0, MAX_CAU).map((z) => chuoi(z, MAX_CHU));

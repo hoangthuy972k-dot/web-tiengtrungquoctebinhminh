@@ -119,16 +119,23 @@
       .catch(function () { tapMay = { urls: [], loi: 1 }; dangHoiMay = null; return tapMay; });
     return dangHoiMay;
   }
-  // Bai co tien do tren may nay (da lam / da mo)
+  // Bai em da LAM tren may nay. Bai chi mo ra xem thi khong on (co giao: khong hoi phan em chua hoc)
   function baiTrenMay() {
-    var visited = A().readJSON(A().visitedKey, {}) || {}, out = [];
+    var out = [];
     var all = (window.APP_DATA && APP_DATA.lessons) || (typeof APP_DATA !== 'undefined' ? APP_DATA.lessons : {}) || {};
     Object.keys(A().readyLevels).forEach(function (lv) {
       (all[lv] || []).forEach(function (l) {
-        if (A().lessonHasAnyProgress(l) || visited[l.fullPageUrl]) out.push({ url: l.fullPageUrl, lv: lv, n: l.number });
+        if (A().baiDaHoc(l)) out.push({ url: l.fullPageUrl, lv: lv, n: l.number });
       });
     });
     return out;
+  }
+  // Em da hoc toi ngu phap cua bai nay chua: co diem o phan ngu phap tro di (luyen tap, nghe, noi, kiem tra...).
+  // Bai thay co giao ma may nay chua co diem nao thi van cho on (da day tren lop).
+  var TRUOC_NGU_PHAP = { warmup: 1, vocab: 1, flash: 1, synonym: 1, dialog: 1, roleplay: 1, listenfill: 1, quick: 1 };
+  function daToiNguPhap(url) {
+    var ks = Object.keys(A().getLessonScores({ fullPageUrl: url }) || {});
+    return !ks.length || ks.some(function (k) { return !TRUOC_NGU_PHAP[k.replace(/^page-/, '')]; });
   }
   // { urls: bo bai on (theo thu tu gan day nhat truoc), all: { url: 1 } (moi bai da hoc + duoc giao), gan }
   // Cap em dang hoc: em tu chon (HyvHomNay.capHoc) > may chu doan (/api/farm/on .cap) > cap bai gan nhat
@@ -217,7 +224,7 @@
     var n = {
       srs: Math.min(TOI_DA.srs, tuDenHan(tap).length),
       sai: Math.min(TOI_DA.sai, cauSaiCua(tap).length + (co ? tuSaiOn().length : 0)),
-      gram: co ? 4 : 0,
+      gram: tap.urls.some(daToiNguPhap) ? 4 : 0,
       nghe: co ? 3 : 0,
       xoay: tap.urls.length >= 2 ? 1 : 0
     };
@@ -331,7 +338,7 @@
       return A().srgPickCards().catch(function () { return []; }).then(function (cards) {
         var store = A().readJSON(A().SRG_KEY, {}) || {};
         var theDen = cards.filter(function (c) { return store[c.id] && store[c.id].due <= today && tap.all[c.url]; })[0] || null;
-        var gramUrl = theDen ? theDen.url : ganUrl;
+        var gramUrl = theDen ? theDen.url : (urls.filter(daToiNguPhap)[0] || ''); // bai gan nhat em da hoc toi ngu phap
         var can = [gramUrl, ganUrl, urls[1], xoayUrl].filter(function (u, i, a) { return u && a.indexOf(u) === i; });
         return Promise.all(can.map(function (u) { return napBai(u).catch(function () { return null; }); })).then(function (ds) {
           var bai = {};
@@ -394,7 +401,7 @@
           var ngheBai = [bai[ganUrl], bai[urls[1]]].filter(Boolean);
           if (ngheBai.length) {
             var opN = { vocab: [], mcs: [], sorts: [] };
-            ngheBai.forEach(function (b) { opN.vocab = opN.vocab.concat(b.vocab); opN.sorts = opN.sorts.concat(optCua(b).sorts); });
+            ngheBai.forEach(function (b) { opN.vocab = opN.vocab.concat(b.vocab); if (daToiNguPhap(b.url)) opN.sorts = opN.sorts.concat(optCua(b).sorts); });
             var Pn = K._chuanHoa(opN);
             sinhCau(K, Pn, ['nghe'], TOI_DA.nghe, { da: {}, luot: {}, loai: {} }, daCo).forEach(function (c) {
               themMuc(items, 'nghe', { t: 'cau', c: c, url: ngheBai[0].url }, ngheBai[0].lv);
@@ -405,7 +412,7 @@
           var bx = bai[xoayUrl];
           if (bx) {
             var Px = K._chuanHoa(optCua(bx));
-            sinhCau(K, Px, ['nghia', 'viet', 'dien', 'nguphap', 'xepcau'], TOI_DA.xoay, { da: {}, luot: {}, loai: {} }, daCo).forEach(function (c) {
+            sinhCau(K, Px, daToiNguPhap(bx.url) ? ['nghia', 'viet', 'dien', 'nguphap', 'xepcau'] : ['nghia', 'viet'], TOI_DA.xoay, { da: {}, luot: {}, loai: {} }, daCo).forEach(function (c) {
               c.bai = bx.lesson.number;
               themMuc(items, 'xoay', { t: 'cau', c: c, url: bx.url }, bx.lv);
             });
@@ -541,9 +548,7 @@
       return { ten: (t.finished ? 'Ôn lại bài ' : 'Bài ') + t.lesson.number + (t.lesson.title ? ': ' + t.lesson.title : ''), cap: A().levelLabel(t.levelId),
         buoc: t.step && !t.isNext && !t.finished ? 'Bước ' + t.stepNo + ' · ' + t.step.title : '' };
     }
-    var pick = A().readJSON('hyv_level_pick', null);
-    var lv = pick && A().readyLevels[pick.id] ? pick.id : 'hsk1v3';
-    return { ten: 'Bài 1', cap: A().levelLabel(lv), buoc: '' };
+    return { ten: 'Bài 1', cap: A().levelLabel(A().capBatDau()), buoc: '' };
   }
 
   // Bai co giao chua xong (Khoa hoc cua toi, khoa-hoc-home.js) — viec dau tien trong ngay

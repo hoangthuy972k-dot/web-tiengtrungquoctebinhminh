@@ -32,7 +32,7 @@
     ['.assign-go, .khh-go', 'tc-baitap'],
     ['#navHomNay', 'tc-nav-on'],
     ['#navKhoaHoc', 'tc-nav-kh'],
-    ['#levelsSubmenu a, #levelsSubmenu button', 'tc-nav-capdo'],
+    ['#levelsSubmenu [data-cap]', 'tc-nav-capdo'],
   ];
   // pha capture: dem truoc khi trang chuyen di
   document.addEventListener('click', function (e) {

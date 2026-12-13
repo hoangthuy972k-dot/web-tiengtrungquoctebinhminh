@@ -1011,6 +1011,40 @@ button {
   color: var(--fg-gray-900);
 }
 
+.app-nav-nhom-ten {
+  padding: 8px 10px 2px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--fg-text-muted);
+}
+
+.app-nav-nhom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--fg-gray-600);
+  font-weight: 600;
+  font-size: 0.88rem;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.app-nav-nhom:hover {
+  background: var(--color-gray-100);
+  color: var(--fg-gray-900);
+}
+
+.app-nav-nhom .app-nav-chevron { flex-shrink: 0; transition: transform 0.2s var(--ease-standard); }
+.app-nav-nhom.is-open .app-nav-chevron { transform: rotate(180deg); }
+.app-nav-subitem.is-con { padding-left: 22px; }
+
 .app-nav-subitem.is-active {
   color: var(--fg-red-700);
   background: var(--color-red-50);
@@ -2792,6 +2826,11 @@ body.idiom-open { overflow: hidden; }
   background: var(--color-gray-100);
   color: var(--fg-text-muted);
   white-space: nowrap;
+}
+
+.lesson-card-progress.is-dang {
+  background: var(--color-gold-50, #fdf3dc);
+  color: var(--fg-gold-700, #8a5a00);
 }
 
 .lesson-card-progress.is-done {
@@ -9109,7 +9148,8 @@ html.ho-tro-toi .dash-cta-card .btn-white.btn-white {
 
 /* ===== De nhin (2026-10): nhan nho to len, o cap do du tuong phan cho chu trang ===== */
 .app-nav-label { font-size: .76rem; }
-.level-mark-top { font-size: .66rem; }
+.level-mark-top { font-size: .6rem; letter-spacing: 0; white-space: nowrap; }
+#levelGrid + .dash-row { margin-top: var(--space-4); }
 .level-tag { font-size: .76rem; }
 .badge-hint { font-size: .76rem; }
 .dash-streak-day span:first-child { font-size: .76rem; }
@@ -10322,6 +10362,7 @@ html:has(.modal-overlay.is-open) .hw-fab-stack { display: none; }
   /* nhan trang thai ben phai lam tieu de bi xuong dong -> an; "✓ Đã học" nam ngay trong hang so lieu */
   .lesson-card-progress { display: none; }
   .lesson-card-xong { display: inline; font-weight: 800; color: var(--fg-green-600); }
+  .lesson-card-xong.is-dang { color: var(--fg-gold-700, #8a5a00); }
 }
 a.assign-part { text-decoration: none; }
 .ab-table td.ab-s.is-tk { font-weight: 800; }

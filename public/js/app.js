@@ -167,6 +167,17 @@
     return Object.keys(getLessonScores(lesson)).length > 0;
   }
 
+  // "Da hoc" (2026-12-13): da LAM xong it nhat 1 phan cua bai. Chi mo trang ra xem, hoac moi ghep tranh
+  // khoi dong, thi la "Dang hoc" — truoc day mo bai la tinh "Da hoc" nen co nhin vao tuong em hoc roi.
+  function baiDaHoc(lesson) {
+    return Object.keys(getLessonScores(lesson)).some(function (k) { return k !== 'warmup' && k !== 'page-warmup'; });
+  }
+  function baiDangMo(lesson) {
+    if (readJSON(STORAGE_KEYS.visitedLessons, {})[lesson.fullPageUrl] || lessonHasAnyProgress(lesson)) return true;
+    var last = getLastLesson();
+    return !!last && last.lesson.fullPageUrl === lesson.fullPageUrl;
+  }
+
   // Gui tong diem THAT (tinh tu du lieu that da luu) len server de xep
   // hang — chi khi hoc sinh da dang nhap that (co token). Khong lam gi
   // neu chua dang nhap (diem van luu local binh thuong).
@@ -757,18 +768,47 @@
     window.addEventListener('load', xep);
   }
 
+  /* Menu trai chia nhom giong trang chu (NHOM_CAP): giao trinh moi dung truoc, nang cao va giao trinh cu gap lai
+     — truoc day 11 cap mot cot, "HSK 1" cu nam tren "HSK 1 (3.0 Mới)" nen rat de bam nham. */
+  var menuNhomMo = {}; // nhom em vua bam mo / dong (trong phien)
   function renderLevelSubmenu() {
     var wrap = $('#levelsSubmenu');
     wrap.innerHTML = '';
-    DASHBOARD_LEVEL_IDS.forEach(function (id) {
-      var level = APP_DATA.levels.find(function (l) { return l.id === id; });
-      if (!level) return;
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'app-nav-subitem' + (id === practiceLevel ? ' is-active' : '');
-      btn.innerHTML = '<span class="app-nav-dot is-' + LEVEL_COLOR[id] + '"></span>' + level.name;
-      btn.addEventListener('click', function () { selectLevel(id); });
-      wrap.appendChild(btn);
+    var cap = capHoc();
+    NHOM_CAP.forEach(function (nh) {
+      var ids = nh.ids.filter(function (id) { return DASHBOARD_LEVEL_IDS.indexOf(id) >= 0; });
+      if (!ids.length) return;
+      var mo = true;
+      if (nh.gon) {
+        mo = nh.key in menuNhomMo ? menuNhomMo[nh.key] : ids.some(function (id) { return id === practiceLevel || id === cap; });
+        var dau = document.createElement('button');
+        dau.type = 'button';
+        dau.className = 'app-nav-nhom' + (mo ? ' is-open' : '');
+        dau.setAttribute('aria-expanded', String(mo));
+        dau.setAttribute('data-nhom', nh.key);
+        dau.innerHTML = '<span>' + nh.menu + '</span><svg class="icon app-nav-chevron" viewBox="0 0 24 24" aria-hidden="true" width="14" height="14"><polyline points="6 9 12 15 18 9"/></svg>';
+        dau.addEventListener('click', function () {
+          menuNhomMo[nh.key] = !mo;
+          renderLevelSubmenu();
+          var n = wrap.querySelector('[data-nhom="' + nh.key + '"]');
+          if (n) n.focus();
+        });
+        wrap.appendChild(dau);
+      } else if (nh.menu) {
+        var ten = document.createElement('span');
+        ten.className = 'app-nav-nhom-ten';
+        ten.textContent = nh.menu;
+        wrap.appendChild(ten);
+      }
+      if (mo) ids.forEach(function (id) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('data-cap', id);
+        btn.className = 'app-nav-subitem' + (id === practiceLevel ? ' is-active' : '') + (nh.gon ? ' is-con' : '');
+        btn.innerHTML = '<span class="app-nav-dot is-' + LEVEL_COLOR[id] + '"></span>' + (LEVEL_CARD_NAME[id] || id) + (nh.key === 'cu' ? ' · cũ' : '');
+        btn.addEventListener('click', function () { selectLevel(id); });
+        wrap.appendChild(btn);
+      });
     });
   }
 
@@ -786,11 +826,10 @@
   // Cap dang hoc: chua hoc bai nao thi de trong (khong mac dinh to dam cap nao, hoc sinh tu chon)
   var practiceLevel = null;
 
-  // Dem so bai da hoc (da mo hoac co diem) trong 1 cap do
+  // Dem so bai da hoc (da lam it nhat 1 phan — xem baiDaHoc) trong 1 cap do
   function levelProgress(id) {
     var lessons = (APP_DATA.lessons && APP_DATA.lessons[id]) || [];
-    var visited = readJSON(STORAGE_KEYS.visitedLessons, {});
-    var done = lessons.filter(function (l) { return !!visited[l.fullPageUrl] || lessonHasAnyProgress(l); }).length;
+    var done = lessons.filter(baiDaHoc).length;
     return { total: lessons.length, done: done };
   }
 
@@ -829,9 +868,9 @@
   var LEVEL_PICK_KEY = 'hyv_level_pick';
   // Trang chu chia cap do thanh nhom de khong chon nham giao trinh moi / cu
   var NHOM_CAP = [
-    { key: 'v3', ten: 'HSK 3.0 — giáo trình mới', phu: 'Thi theo chuẩn mới từ 07/2026 · nên chọn nếu em mới bắt đầu', ids: ['hsk1v3', 'hsk2v3', 'hsk3v3', 'hsk4v3'] },
-    { key: 'cao', ten: 'HSK 4 – 6 · nâng cao', phu: 'Học tiếp sau HSK 3', ids: ['hsk4', 'hsk5', 'hsk6'], gon: true },
-    { key: 'cu', ten: 'HSK 1 – 3 · giáo trình cũ (2.0)', phu: 'Dành cho lớp đang học giáo trình HSK cũ', ids: ['hsk1', 'hsk2', 'hsk3'], gon: true },
+    { key: 'v3', ten: 'HSK 3.0 — giáo trình mới', phu: 'Thi theo chuẩn mới từ 07/2026 · nên chọn nếu em mới bắt đầu', ids: ['hsk1v3', 'hsk2v3', 'hsk3v3', 'hsk4v3'], menu: 'Giáo trình mới' },
+    { key: 'cao', ten: 'HSK 4 – 6 · nâng cao', phu: 'Học tiếp sau HSK 3', ids: ['hsk4', 'hsk5', 'hsk6'], gon: true, menu: 'HSK 4 – 6 nâng cao' },
+    { key: 'cu', ten: 'HSK 1 – 3 · giáo trình cũ (2.0)', phu: 'Dành cho lớp đang học giáo trình HSK cũ', ids: ['hsk1', 'hsk2', 'hsk3'], gon: true, menu: 'Giáo trình cũ' },
     { key: 'yct', ten: 'Thiếu nhi', phu: 'Trẻ em 6–12 tuổi', ids: ['yct'] }
   ];
   var NHOM_CU_KEY = 'hyv_cap_cu_mo';
@@ -1050,6 +1089,11 @@
   }
 
   // Mo thang lo trinh bai 1 cua cap do (hoc thu, khong can dang ky)
+  // Em chua hoc bai nao thi bat dau o cap nao: cap em da ghim > cap bai kiem tra goi y > HSK 1 giao trinh moi
+  function capBatDau() {
+    var cap = capHoc(), pick = readJSON(LEVEL_PICK_KEY, null);
+    return cap || (pick && READY_LEVELS[pick.id] ? pick.id : 'hsk1v3');
+  }
   function startFirstLesson(levelId) {
     var lessons = (APP_DATA.lessons && APP_DATA.lessons[levelId]) || [];
     var first = lessons.slice().sort(function (a, b) { return a.number - b.number; })[0];
@@ -1232,8 +1276,7 @@
     if (!box) return;
     var target = nextLearnTarget();
     if (!target) {
-      var pick = readJSON(LEVEL_PICK_KEY, null);
-      var tryId = pick && READY_LEVELS[pick.id] ? pick.id : 'hsk1v3';
+      var tryId = capBatDau();
       box.innerHTML =
         '<div class="dash-cta-text">' +
           '<p class="dash-cta-eyebrow">Bắt đầu học</p>' +
@@ -1455,7 +1498,8 @@
     }
     if (key === 'learn') {
       var target = nextLearnTarget();
-      if (!target) { continueLearning(); return; }
+      // Chua hoc bai nao: mo thang Bai 1 (dung bai ghi tren the "Học bài mới: Bài 1"), khong chi cuon xuong cho chon cap
+      if (!target) { startFirstLesson(capBatDau()); return; }
       practiceLevel = target.levelId;
       currentLevelId = target.levelId;
       renderLevelSubmenu();
@@ -2801,12 +2845,11 @@
     var wrap = $('#levelDetailList');
     if (!wrap) return;
     var lessons = (APP_DATA.lessons && APP_DATA.lessons[id]) || [];
-    var visited = readJSON(STORAGE_KEYS.visitedLessons, {});
     var reviewGroups = REVIEW_GROUPS[id] || [];
     wrap.innerHTML = '';
 
     lessons.forEach(function (lesson) {
-      var isDone = !!visited[lesson.fullPageUrl] || lessonHasAnyProgress(lesson);
+      var isDone = baiDaHoc(lesson), dangMo = !isDone && baiDangMo(lesson);
       var card = document.createElement('a');
       card.className = 'lesson-card-link';
       card.href = lessonHref(lesson.fullPageUrl);
@@ -2818,13 +2861,13 @@
           (lesson.titleHanzi ? '<span class="lesson-card-hanzi hanzi">' + lesson.titleHanzi + ' · ' + lesson.titlePinyin + '</span>' : '') +
           (lesson.topic ? '<p class="lesson-card-topic">' + lesson.topic + '</p>' : '') +
           '<div class="lesson-card-stats">' +
-            (isDone ? '<span class="lesson-card-xong">✓ Đã học</span>' : '') + // dien thoai: nhan nam trong hang nay (o nhan ben phai an di cho gon)
+            (isDone ? '<span class="lesson-card-xong">✓ Đã học</span>' : dangMo ? '<span class="lesson-card-xong is-dang">Đang học</span>' : '') + // dien thoai: nhan nam trong hang nay (o nhan ben phai an di cho gon)
             (lesson.vocabCount ? '<span>📚 ' + lesson.vocabCount + ' từ mới</span>' : '') +
             (lesson.dialogueCount ? '<span>💬 ' + lesson.dialogueCount + ' hội thoại</span>' : '') +
             (lesson.grammarCount ? '<span>📐 ' + lesson.grammarCount + ' điểm ngữ pháp</span>' : '') +
           '</div>' +
         '</div>' +
-        '<span class="lesson-card-progress' + (isDone ? ' is-done' : '') + '">' + (isDone ? '✓ Đã học' : 'Chưa học') + '</span>' +
+        '<span class="lesson-card-progress' + (isDone ? ' is-done' : dangMo ? ' is-dang' : '') + '">' + (isDone ? '✓ Đã học' : dangMo ? 'Đang học' : 'Chưa học') + '</span>' +
         '<svg class="icon lesson-card-arrow" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
 
       card.addEventListener('click', function (e) {
@@ -13822,7 +13865,7 @@
     srsPyParse: srsPyParse, srsStats: srsStats,
     srgPickCards: srgPickCards, srgAnswer: srgAnswer, srgBox: srgBox, SRG_KEY: SRG_KEY,
     loadLessonRawData: loadLessonRawData, lessonByUrl: lessonByUrl, lessonHasAnyProgress: lessonHasAnyProgress,
-    getLastLesson: getLastLesson, nextLearnTarget: nextLearnTarget,
+    getLastLesson: getLastLesson, nextLearnTarget: nextLearnTarget, capBatDau: capBatDau, baiDaHoc: baiDaHoc, getLessonScores: getLessonScores,
     markStudyDay: markStudyDay, demCau: demCauNgayHoc, taskMark: taskMark, syncProgressToServer: syncProgressToServer,
     dateKey: dateKey, readJSON: readJSON, writeJSON: writeJSON, rsGet: rsGet, rsSet: rsSet, esc: rsEsc,
     runTask: runTask, showDashboard: showDashboard, showToast: showToast, renderStreak: renderStreak,

@@ -1637,6 +1637,17 @@ if(typeof errorFixData!=='undefined')buildErrorFix();
     var exampleCount=vocabData.reduce(function(sum,v){return sum+((v.exList&&v.exList.length)||(v.ex_zh?1:0));},0);
     visited[location.pathname]={vocab:vocabCount,examples:exampleCount};
     localStorage.setItem('hyv_visited_lessons',JSON.stringify(visited));
+    // Mo bai bang link thang (co gui link, bai giao...): nho la "bai dang hoc" de trang chu hien nut "Học tiếp".
+    // Cung quy tac showLessonHub (app.js): bai o cap khac cap em dang hoc chi la xem thu, khong ghi de.
+    var m=location.pathname.match(/\/lessons\/(?:([a-z0-9]+)-)?bai-\d+\.html$/);
+    if(m){
+      var lv=m[1]||'hsk2', au=JSON.parse(localStorage.getItem('hyv_auth')||'null'), us=au&&au.user;
+      var uid=(us&&us.id)||null;
+      var ghim=us?us.capHoc||'':(JSON.parse(localStorage.getItem('hyv_cap_hoc')||'null')||{}).lv||'';
+      var cu=JSON.parse(localStorage.getItem('hyv_last_lesson')||'null');
+      if(cu&&cu.uid!==undefined&&(cu.uid||null)!==uid) cu=null;
+      if(ghim?ghim===lv:(!cu||!cu.levelId||cu.levelId===lv)) localStorage.setItem('hyv_last_lesson',JSON.stringify({levelId:lv,url:location.pathname,uid:uid}));
+    }
   }catch(e){/* localStorage unavailable - fail silently */}
 })();
 

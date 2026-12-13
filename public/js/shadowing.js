@@ -14,7 +14,7 @@
 
   var ds = [], loc = 'tat', bai = null, may = null, chon = -1, chuO = [], chuSang = -1;
   var caiDat = Object.assign({ py: 1, hv: 1, vi: 1, dungCau: 0, lap: 0, toc: 1 }, ls('hyv_shadowing', {}));
-  var motDoan = false, daDung = -1;
+  var motDoan = false, daDung = -1, LA_CO = !!ls('hyv_shadowing_co', 0) || /[?&]co\b/.test(location.search);
 
   /* ---------------- danh sách bài ---------------- */
   function diem(id) { return (ls('hyv_docto', {}) || {})['shadowing:' + id] || {}; }
@@ -49,7 +49,7 @@
       $('shHai').classList.toggle('khong-loi', !b.cau.length); $('shHoc').classList.toggle('sh-hoc-trong', !b.cau.length);
       $('shNguon').innerHTML = (b.ghi ? esc(b.ghi) + '<br>' : '') + (b.vid ? 'Video: <a href="https://www.youtube.com/watch?v=' + esc(b.vid) + '" target="_blank" rel="noopener">' + esc(b.kenh || 'YouTube') + '</a>' + (b.phep ? ' (giấy phép ' + esc(b.phep) + ')' : '') : '');
       veDsCau();
-      if (b.cau.length) chonCau(0); else { $('shCau').innerHTML = '<p class="sh-cho">' + (b.cc === 'vi' ? 'Chữ Hán có sẵn trong hình, dòng phụ đề bên dưới là lời dịch tiếng Việt. Em nhìn chữ rồi hát theo nhé.' : 'Bài này chưa có lời từng câu. Em nhìn chữ trong video rồi hát theo nhé.') + '</p>' + (ls('hyv_shadowing_co', 0) ? '<a class="sh-nut sh-nut-chinh" href="/shadowing-soan#sua=' + esc(b.id) + '">Thêm lời cho bài này</a>' : ''); $('shTruoc').disabled = $('shSau').disabled = false; }
+      if (b.cau.length) chonCau(0); else { $('shCau').innerHTML = '<p class="sh-cho">' + (b.cc === 'vi' ? 'Chữ Hán có sẵn trong hình, dòng phụ đề bên dưới là lời dịch tiếng Việt. Em nhìn chữ rồi hát theo nhé.' : 'Bài này chưa có lời từng câu. Em nhìn chữ trong video rồi hát theo nhé.') + '</p>'; if (LA_CO) oDan(b); $('shTruoc').disabled = $('shSau').disabled = false; }
       nutTua(!b.cau.length);
       $('shTruoc').setAttribute('aria-label', b.cau.length ? 'Câu trước' : 'Lùi 5 giây'); $('shSau').setAttribute('aria-label', b.cau.length ? 'Câu sau' : 'Tới 5 giây');
       may = ShMay.tao($('shVideo'), b, { nhip: nhip, doi: doiPhat, loi: function (chu) { var l = $('shLoi'); l.hidden = false; l.textContent = chu; } });
@@ -118,6 +118,50 @@
   }
   function doiPhat(p) { $('shPhat').innerHTML = p ? HINH_DUNG : HINH_PHAT; $('shPhat').setAttribute('aria-label', p ? 'Tạm dừng' : 'Phát'); if (p && window.DocTo) DocTo.stop(); }
   function phatCau(i, mot) { if (!may) return; chonCau(i); daDung = -1; motDoan = !!mot; may.den(bai.cau[i].s); may.phat(); }
+
+  /* ---------------- cô dán lời ngay trên trang bài hát ----------------
+     Chỉ hiện trên máy của cô (đã vào trang soạn, hoặc mở bằng link có ?co). Lưu vẫn cần mật khẩu quản trị. */
+  var KHOA = 'hyv_admin_pw';
+  function oDan(b) {
+    var coKhoa = !!sessionStorage.getItem(KHOA);
+    $('shCau').innerHTML = '<form class="sh-dan"><h2>Thêm lời cho bài này</h2>' +
+      '<label>Lời chữ Hán<textarea name="zh" lang="zh" rows="7" required placeholder="Dán cả bài vào đây"></textarea></label>' +
+      '<label>Lời tiếng Việt (không bắt buộc)<textarea name="vi" rows="4" placeholder="Mỗi câu một dòng theo đúng thứ tự, hoặc bản chép lời tiếng Việt của YouTube"></textarea></label>' +
+      '<label' + (coKhoa ? ' hidden' : '') + '>Mật khẩu quản trị<input type="password" name="mk" autocomplete="current-password"></label>' +
+      '<button class="sh-nut sh-nut-chinh">Tạo phụ đề</button><p class="sh-dan-bao" role="status"></p>' +
+      '<a href="/shadowing-soan#sua=' + esc(b.id) + '">Soạn kỹ từng câu</a></form>';
+    var f = $('shCau').firstChild, bao = f.querySelector('.sh-dan-bao'), nut = f.querySelector('button');
+    if (/[?&]co\b/.test(location.search)) f.elements.zh.focus();
+    function noi(chu, loi) { bao.textContent = chu; bao.classList.toggle('loi', !!loi); }
+    function goi(url, than) {
+      return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Admin-Password': sessionStorage.getItem(KHOA) || '' }, body: JSON.stringify(than) })
+        .catch(function () { throw new Error('Mất kết nối mạng. Cô kiểm tra mạng rồi bấm lại nhé.'); })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (d) {
+            if (r.ok) return d;
+            if (r.status === 401) { sessionStorage.removeItem(KHOA); f.elements.mk.parentNode.hidden = false; f.elements.mk.focus(); }
+            throw new Error(d.error || 'Lỗi máy chủ (' + r.status + ').');
+          });
+        });
+    }
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var moi = ShLoi.tach(f.elements.zh.value), loi = ShLoi.kiem(moi);
+      if (loi) { noi(loi, true); return; }
+      if (f.elements.mk.value) sessionStorage.setItem(KHOA, f.elements.mk.value);
+      if (!sessionStorage.getItem(KHOA)) { noi('Cô nhập mật khẩu quản trị để lưu nhé.', true); f.elements.mk.focus(); return; }
+      ShLoi.ganMoc(moi, b.moc);
+      nut.disabled = true; noi('Đang tạo phụ đề…');
+      goi('/api/admin/shadowing/phien', { cau: moi.map(function (c) { return c.zh; }) }).then(function (d) {
+        var kq = ShLoi.dung(moi, d.cau, [], f.elements.vi.value);
+        if (kq.thieu) throw new Error('Có ' + kq.thieu + ' câu chưa có mốc giờ. Cô bấm “Soạn kỹ từng câu” ở dưới để lấy mốc, hoặc dán lời kèm giờ.');
+        return goi('/api/admin/shadowing', { bai: Object.assign({}, b, { cau: kq.cau }) });
+      }).then(function () {
+        ghi('hyv_shadowing_co', 1); taiDs();
+        if (bai && bai.id === b.id) mo(b.id); // mo lai: gio la man co the cau + danh sach cau
+      }).catch(function (er) { noi(er.message, true); nut.disabled = false; });
+    });
+  }
 
   /* ---------------- đọc theo, máy chấm ---------------- */
   function veDoc(i) {

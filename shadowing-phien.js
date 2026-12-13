@@ -8,7 +8,8 @@ const HAN = /[㐀-鿿豈-﫿]/;
 const JS_DIR = path.join(__dirname, 'public', 'js');
 
 // Chu web chua co hoac am hay gap nhat khong hop khi dung le
-const THEM = { 了: 'liễu', 的: 'đích', 吗: 'ma', 呀: 'nha', 啊: 'a', 哦: 'nga', 嘛: 'ma', 吧: 'ba', 呢: 'ni', 得: 'đắc', 着: 'trứ', 地: 'địa' };
+const THEM = { 了: 'liễu', 的: 'đích', 吗: 'ma', 呀: 'nha', 啊: 'a', 哦: 'nga', 嘛: 'ma', 吧: 'ba', 呢: 'ni', 得: 'đắc', 着: 'trứ', 地: 'địa',
+  眸: 'mâu', 删: 'san', 贱: 'tiện', 摩: 'ma', 蜜: 'mật', 窦: 'đậu', 柜: 'quỹ', 欠: 'khiếm', 豆: 'đậu', 浆: 'tương', 躲: 'đoá' };
 
 let bo = null;
 function tuDien() {
@@ -46,7 +47,8 @@ function hanViet(zh) {
   return kq;
 }
 // Tu giao trinh ghi thanh nhe ma thu vien ghi du dieu (xet theo dung cum chu)
-const NHE = [['个', 'ge'], ['东西', '- xi'], ['朋友', '- you'], ['谢谢', '- xie'], ['告诉', '- su'], ['先生', '- sheng'], ['学生', '- sheng'], ['客气', '- qi'], ['哦', 'o'], ['名字', '- zi'], ['衣服', '- fu'], ['时候', '- hou'],
+const NHE = [['只留下', 'zhǐ - -'], ['只愿', 'zhǐ -'], ['还愿意', 'hái - -'], ['突然地', '- - de'], ['普通地', '- - de'], ['脾气', '- qi'], ['厉害', '- hai'], ['说中', '- zhòng'],
+  ['个', 'ge'], ['东西', '- xi'], ['朋友', '- you'], ['谢谢', '- xie'], ['告诉', '- su'], ['先生', '- sheng'], ['学生', '- sheng'], ['客气', '- qi'], ['哦', 'o'], ['名字', '- zi'], ['衣服', '- fu'], ['时候', '- hou'],
   ['地方', '- fang'], ['太阳', '- yang'], ['高兴地', '- - de'], ['开心地', '- - de'], ['慢慢地', '- - de'], ['漂亮', '- liang'], ['明白', '- bai'], ['休息', '- xi'], ['爸爸', '- ba'], ['妈妈', '- ma'], ['哥哥', '- ge'], ['弟弟', '- di'], ['妹妹', '- mei'], ['姐姐', '- jie']];
 function thanhNhe(zh) {
   const a = [...zh], kq = a.map(() => '');

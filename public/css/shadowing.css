@@ -182,3 +182,15 @@
 .so-hop .so-chu input { min-height: 34px; padding: 3px 4px; margin-top: 3px; border-width: 1.5px; border-radius: 8px; font-size: 0.86rem; text-align: center; }
 .so-hop .so-chu input.trong { border-color: var(--color-red-600); background: var(--color-red-50); }
 @media (max-width: 760px) { .so-moc { grid-template-columns: minmax(0, 1fr); } .so-hop { padding: 14px; } }
+
+/* o dan loi ngay tren trang bai hat (chi may cua co thay) */
+.sh-dan { display: grid; gap: 12px; text-align: left; }
+.sh-dan h2 { margin: 0; font-size: 1.15rem; color: var(--lop-vien); }
+.sh-dan label { display: grid; gap: 5px; font-weight: 700; font-size: 0.92rem; color: var(--color-gray-800); }
+.sh-dan label[hidden] { display: none; }
+.sh-dan :is(input, textarea) { box-sizing: border-box; width: 100%; min-height: 44px; padding: 9px 12px; border: 2px solid var(--color-gray-300); border-radius: 11px; background: #fff; color: var(--color-gray-900); font: 500 1rem/1.5 var(--font-latin); resize: vertical; }
+.sh-dan .sh-nut { justify-self: start; }
+.sh-dan-bao { margin: 0; font-weight: 600; line-height: 1.5; color: var(--color-gray-800); }
+.sh-dan-bao:empty { display: none; }
+.sh-dan-bao.loi { color: var(--color-red-700); }
+.sh-dan > a { justify-self: start; padding: 6px 0; font-size: 0.92rem; color: var(--color-gray-700); }

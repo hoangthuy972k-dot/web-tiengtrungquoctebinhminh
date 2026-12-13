@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<!-- Mo thang file .html (CDN phuc vu) -> chuyen sang duong dan sach qua Node; Node xoa the nay. -->
+<meta http-equiv="refresh" content="0;url=/shadowing" data-chi-tep>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#c8372d">
+<link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png">
+<title>Shadowing video · Hi Hán 喜汉</title>
+<meta name="description" content="Xem video tiếng Trung có phụ đề từng câu, pinyin, Hán Việt và bản dịch; nghe rồi đọc theo, máy chấm từng chữ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400..900&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/shadowing.css">
+</head>
+<body class="sh-body">
+<main class="sh-khung">
+
+  <section id="shDs" aria-labelledby="shTen">
+    <nav class="sh-thanh"><a class="sh-nut" href="/"><span aria-hidden="true">←</span> Trang chủ</a></nav>
+    <header class="sh-dau">
+      <h1 id="shTen">Shadowing video <span lang="zh">影子跟读</span></h1>
+      <p>Xem video, nghe một câu rồi đọc theo ngay. Máy chấm từng chữ em đọc.</p>
+    </header>
+    <div class="sh-loc" id="shLoc" role="group" aria-label="Lọc bài"></div>
+    <div class="sh-luoi" id="shLuoi" aria-live="polite"><p class="sh-cho">Đang tải bài…</p></div>
+  </section>
+
+  <section id="shHoc" hidden aria-labelledby="shBaiTen">
+    <div class="sh-thanh sh-thanh-hoc">
+      <button type="button" class="sh-nut" id="shVe"><span aria-hidden="true">←</span><span>Danh sách</span></button>
+      <h1 id="shBaiTen"></h1>
+      <div class="sh-bat" role="group" aria-label="Hiện hoặc ẩn">
+        <button type="button" data-hien="py" aria-pressed="true">Pinyin</button>
+        <button type="button" data-hien="hv" aria-pressed="true">Hán Việt</button>
+        <button type="button" data-hien="vi" aria-pressed="true">Dịch</button>
+      </div>
+    </div>
+    <div class="sh-hai" id="shHai">
+      <div class="sh-trai">
+        <div class="sh-video"><div class="sh-video-trong" id="shVideo"></div></div>
+        <p class="sh-loi" id="shLoi" role="alert" hidden></p>
+        <div class="sh-cau" id="shCau" aria-live="off"></div>
+        <div class="sh-dk" id="shDk">
+          <div class="sh-dk-chinh">
+            <button type="button" class="sh-tron" id="shTruoc" aria-label="Câu trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14L8 12zM5 5h2v14H5z"/></svg></button>
+            <button type="button" class="sh-tron sh-tron-to" id="shPhat" aria-label="Phát"></button>
+            <button type="button" class="sh-tron" id="shSau" aria-label="Câu sau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14l10-7zM17 5h2v14h-2z"/></svg></button>
+          </div>
+          <div class="sh-dk-phu">
+            <button type="button" class="sh-cong" id="shDungCau" aria-pressed="false">Dừng sau mỗi câu</button>
+            <button type="button" class="sh-cong" id="shLap" aria-pressed="false">Lặp câu này</button>
+            <span class="sh-toc" role="group" aria-label="Tốc độ"><button type="button" data-toc="0.5">0.5×</button><button type="button" data-toc="0.75">0.75×</button><button type="button" data-toc="1" aria-pressed="true">1×</button></span>
+          </div>
+        </div>
+        <div class="sh-doc" id="shDoc"></div>
+      </div>
+      <aside class="sh-phai" aria-labelledby="shDsCauTen">
+        <div class="sh-phai-dau"><h2 id="shDsCauTen">Danh sách câu</h2><span id="shGio"></span></div>
+        <ol class="sh-ds" id="shDsCau"></ol>
+        <p class="sh-nguon" id="shNguon"></p>
+      </aside>
+    </div>
+  </section>
+</main>
+<script src="/js/shadowing-may.js"></script>
+<script src="/js/doc-to.js"></script>
+<script src="/js/shadowing.js"></script>
+</body>
+</html>

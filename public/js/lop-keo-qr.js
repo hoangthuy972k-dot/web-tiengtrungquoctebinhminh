@@ -239,7 +239,7 @@
     if (!S.room || S.thang >= 0) return;
     var c = rutCau();
     S.so++;
-    api('POST', 'cau', { zh: c.zh, opts: c.opts, dung: c.dung, secs: S.secs, so: S.so }).then(function () {
+    api('POST', 'cau', { zh: c.zh, opts: c.opts, dung: c.dung, secs: S.secs, so: S.so, why: c.q.why || '' }).then(function () {
       S.q = c; S.lat = false; S.pha = 'hoi';
       veCau();
       sndCau();
@@ -291,6 +291,7 @@
     '</div>' +
     '<div class="lkq-nut">' +
       '<button type="button" class="ltr-nut-nho" data-act="doicap">⚙ Đổi cặp đấu</button>' +
+      '<span id="lkqSai"></span>' +
       '<button type="button" class="ltr-go" data-act="lat" id="lkqLat">👀 Lật đáp án</button>' +
       '<button type="button" class="ltr-go" data-act="tiep" id="lkqTiep" hidden>Câu tiếp →</button>' +
     '</div>';
@@ -332,7 +333,10 @@
       }
       $('#lkqLat').hidden = true;
       if (S.thang >= 0) setTimeout(veThang, 1400);
-      else $('#lkqTiep').hidden = false;
+      else {
+        $('#lkqTiep').hidden = false;
+        if (window.LopXemSai) $('#lkqSai').innerHTML = window.LopXemSai.nut(S.room);
+      }
     }).catch(function (e) { S.lat = false; alert(e.message); });
   }
   var henToast = 0;
@@ -356,7 +360,7 @@
     var bxh = (S.info && S.info.bxh) || [];
     $('#lkqDuoi').innerHTML = '<div class="lkq-thang" style="--c:' + mau(i) + '">🏆 <b>' + esc(ten(i)) + '</b> thắng kéo co!' +
       (bxh.length && bxh[0].diem > 0 ? '<small>Trả lời đúng nhiều nhất: ' + bxh.slice(0, 3).filter(function (r) { return r.diem > 0; }).map(function (r) { return esc(r.ten) + ' (' + r.diem + ')'; }).join(' · ') + '</small>' : '') + '</div>' +
-      '<div class="lkq-nut">' +
+      '<div class="lkq-nut">' + (window.LopXemSai ? window.LopXemSai.nut(S.room) : '') +
         '<button type="button" class="ltr-nut-nho" data-act="doicap">⚙ Đổi cặp đấu</button>' +
         '<button type="button" class="ltr-go" data-act="vanmoi">🔁 Ván mới (cùng cặp)</button>' +
       '</div>';

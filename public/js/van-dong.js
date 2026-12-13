@@ -1058,6 +1058,7 @@
     if (dung) { noVat(v, goc, true, chot(v.i)); return; }
     noVat(v, goc, false);
     S.saiCau++; S.chuoi = 0;
+    S.saiTl.push(c.opts[v.i]);
     $('vdChuoi').textContent = '';
     danhDau(v.i, 'is-sai');
     veTim();
@@ -1606,7 +1607,7 @@
     var c = S.cau[S.i], now = performance.now();
     if (S.tro === 'dam') c = S.cau[S.i] = damCau(c);
     S.pha = 'hoi';
-    S.ben = -1; S.canThang = true; S.thangTu = 0; S.goiY = null; S.saiCau = 0;
+    S.ben = -1; S.canThang = true; S.thangTu = 0; S.goiY = null; S.saiCau = 0; S.saiTl = [];
     $('vdSo').textContent = S.tro === 'ngoisao'
       ? 'Vòng ' + S.vong.so + ' · Câu ' + (S.i - S.vong.tu + 1) + '/' + S.vong.n
       : S.luot ? '🙋 ' + S.tenLuot + ' · Câu ' + (S.i - S.vong.tu + 1) + '/' + S.vong.n
@@ -1680,7 +1681,8 @@
     }
     S.diem += cong;
     $('vdDiem').textContent = S.diem;
-    if (PH) PH.bao(c._k, dung, cong); // phong QR: bao cau nay len may chu (dung / sai + diem)
+    if (!dung && chon >= 0 && !daKeu) S.saiTl.push(c.opts[chon]);
+    if (PH) PH.bao(c._k, dung, cong, S.saiTl); // phong QR: bao cau nay len may chu (dung / sai + diem)
     var the = (S.tro === 'dam' ? $('vdDamThe') : $('vdDap')).children;
     Array.prototype.forEach.call(the, function (el, i) {
       el.style.setProperty('--p', 0);

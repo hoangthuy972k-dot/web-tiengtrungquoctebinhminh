@@ -914,7 +914,7 @@
     var q = S.q;
     live('POST', 'cau', {
       zh: q.tuDo ? 'Câu ' + (S.i + 1) + ': nghe cô đọc câu hỏi' : zhCau(q), opts: q.opts, dung: q.dung,
-      secs: giayCau(), so: S.i + 1, tong: S.cau.length, cuoi: !!q.cuoi && !S.cuu, cuu: S.cuu, toiDa: S.toiDa
+      secs: giayCau(), so: S.i + 1, tong: S.cau.length, cuoi: !!q.cuoi && !S.cuu, cuu: S.cuu, toiDa: S.toiDa, why: q.why || ''
     }).then(function () { S.ban = false; chay(); tai(); })
       .catch(function (e) { S.ban = false; baoNhanh('Chưa gửi được câu hỏi: ' + e.message); });
   }
@@ -1270,7 +1270,7 @@
               '<td><b>' + x.so + '</b> ' + esc(x.ten || 'Số ' + x.so) + '</td><td>' + thanhTich(x) + '</td><td>' + x.diem + 'đ</td></tr>';
           }).join('') +
         '</tbody></table></div>' +
-        '<div class="rc-het-nut">' +
+        '<div class="rc-het-nut">' + (S.room && window.LopXemSai ? window.LopXemSai.nut(S.room) : '') +
           '<button type="button" class="rc-btn rc-btn-sang" data-act="chep">📋 Sao chép kết quả</button>' +
           '<button type="button" class="rc-btn rc-btn-sang" data-act="lai">↺ Chơi lại</button>' +
           '<button type="button" class="rc-go" data-act="dong">Xong</button>' +

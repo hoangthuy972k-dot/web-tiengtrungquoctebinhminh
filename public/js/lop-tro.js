@@ -390,7 +390,7 @@
     $('#ltrMan').innerHTML = '<div class="ltr-het"><h2>🏆 ' + (coTo() ? 'Tổ vô địch' : 'Bục trao giải') + ' <span lang="zh">颁奖台</span></h2>' +
       '<div class="ltr-buc">' + buc + '</div>' + duoi +
       (bxh.length ? '' : '<p class="ltr-cho">Chưa có bạn nào tham gia.</p>') +
-      '<div class="ltr-het-nut">' +
+      '<div class="ltr-het-nut">' + (window.LopXemSai ? window.LopXemSai.nut(S.room) : '') +
         (S.caiDat ? '<button type="button" class="ltr-nut-nho" data-act="caidat">⚙ Đổi cài đặt</button>' : '') +
         '<button type="button" class="ltr-go" data-act="lai">🔁 Chơi lại (giữ phòng ' + maDep(S.room.ma) + ')</button>' +
       '</div></div>';

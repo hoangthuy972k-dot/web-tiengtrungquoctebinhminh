@@ -11,7 +11,7 @@
    Trang tro choi goi qua window.CamPhong (bat = dang o che do phong):
      san(cb, dsTro)  cb({ tro, cau[{..., _k}] }) khi co bo cau          sanh({ ten, nhan, meo, onChon(kieu) })
      thu(kieu, moMay) -> Promise<coCamera>                              vaoChoi(coCamera)
-     bao(k, dung, diem)   do(ms)   xong({ diem, dung, sao, saoHtml })   tb(msg)   trangThai(msg)
+     bao(k, dung, diem, sai)   do(ms)   xong({ diem, dung, sao, saoHtml })   tb(msg)   trangThai(msg)
    Trang tro choi gan CamPhong.tatCam = function () {...} de file nay tat camera khi chuyen sang cham.   */
 (function () {
   'use strict';
@@ -25,7 +25,7 @@
 
   var P = { bat: true, ma: ma, van: -1, tong: 0, secs: 20, da: 'qua', daLam: 0, diem0: 0, dung0: 0, nhip: 45, cham: false, tatCam: null };
   window.CamPhong = P;
-  var T = { pid: cu && cu.ma === ma ? cu.pid : '', tok: cu && cu.ma === ma ? cu.tok : '', ten: '', toTen: '', hang: 0, soHs: 0,
+  var T = { goc: {}, pid: cu && cu.ma === ma ? cu.pid : '', tok: cu && cu.ma === ma ? cu.tok : '', ten: '', toTen: '', hang: 0, soHs: 0,
     cho: [], dangGui: false, het: false, kq: null, poll: 0, roi: false, doN: 0, doTb: 0, dungSo: 0, onChon: null };
 
   function $(id) { return document.getElementById(id); }
@@ -113,6 +113,7 @@
         var c = {}, g = du.cau[goc], x;
         for (x in g) if (Object.prototype.hasOwnProperty.call(g, x)) c[x] = g[x];
         c._k = k;
+        T.goc[k] = goc; // so thu tu goc cua cau (nhat ky cau sai tren man chieu)
         cau.push(c);
       });
       if (du.xong || !cau.length) { veChoi(); return; }
@@ -223,16 +224,17 @@
   };
 
   /* ---- bao tung cau: gui lan luot, loi mang thi thu lai ---- */
-  P.bao = function (k, dung, diem) {
+  // sai: cac dap an em da chon sai o cau nay (chu) — co giao xem lai sau khi choi
+  P.bao = function (k, dung, diem, sai) {
     if (dung) T.dungSo++;
-    T.cho.push({ i: k, d: dung ? 1 : 0, diem: Math.max(0, Math.round(diem || 0)), lan: 0 });
+    T.cho.push({ i: k, d: dung ? 1 : 0, diem: Math.max(0, Math.round(diem || 0)), g: T.goc[k], tl: sai || [], lan: 0 });
     gui();
   };
   function gui() {
     if (T.dangGui || !T.cho.length || T.roi) return;
     T.dangGui = true;
     var x = T.cho[0];
-    api('POST', 'tien', { van: P.van, i: x.i, d: x.d, diem: x.diem }).then(function (r) {
+    api('POST', 'tien', { van: P.van, i: x.i, d: x.d, diem: x.diem, g: x.g, tl: x.tl }).then(function (r) {
       T.cho.shift();
       T.dangGui = false;
       T.hang = r.hang || 0; T.soHs = r.soHs || 0;

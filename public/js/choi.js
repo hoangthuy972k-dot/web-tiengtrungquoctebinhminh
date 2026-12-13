@@ -659,6 +659,7 @@
       s.troVan = du.van;
       s.troPhu = null;
       s.troSao = '';
+      du.cau.forEach(function (c, i) { c._g = i; }); // so thu tu goc: bao cho co giao cau nao em lam sai
       var mot = { batNgay: true, choiLai: false, nutVe: null, dong: false, onTienDo: guiTien, onXong: xongTro };
       var opt = du.opt || {};
       if (du.tro === 'doantau') { mot.soToa = du.cau.length + 1; mot.muc = opt.muc || 'vua'; }

@@ -361,7 +361,7 @@
       sSai();
     }
     $('nhDiem').textContent = S.diem;
-    if (PH) PH.bao(c._k, dung, cong); // phong QR: bao cau nay len may chu (dung / sai + diem)
+    if (PH) PH.bao(c._k, dung, cong, !dung && ben >= 0 ? [ben === 0 ? c.trai : c.phai] : []); // phong QR: bao cau nay len may chu (dung / sai + diem)
     var dEl = c.dung === 0 ? $('nhTrai') : $('nhPhai');
     dEl.classList.add('is-dung');
     if (ben !== -1 && !dung) (ben === 0 ? $('nhTrai') : $('nhPhai')).classList.add('is-sai');

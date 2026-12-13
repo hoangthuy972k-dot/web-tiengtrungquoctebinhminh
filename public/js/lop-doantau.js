@@ -353,6 +353,7 @@
     S.bai = tron(ds.map(function (t) { return t.id; }));
     S.kiem = 0;
     S.sai = 0;
+    S.nham = []; // cac cho noi sai moi lan bam Kiem tra (man "Cau lam sai" cua co giao)
     S.danhDau = null;
     S.tin = '';
   }
@@ -637,7 +638,7 @@
   }
   function soLieu(xong) {
     var K = S.slot.length;
-    return { lam: xong ? K : soNoiDung(), tong: K, dung: xong ? K : soNoiDung(), loi: S.sai, giay: xong ? S.giay : soGiay(), diem: xong ? diemTau() : 0, xong: !!xong };
+    return { lam: xong ? K : soNoiDung(), tong: K, dung: xong ? K : soNoiDung(), loi: S.sai, giay: xong ? S.giay : soGiay(), diem: xong ? diemTau() : 0, xong: !!xong, saiDs: S.nham };
   }
   function baoTienDo() {
     if (!S.mot || !S.mot.onTienDo || S.pha !== 'choi') return;
@@ -677,6 +678,11 @@
     S.danhDau = dd;
     if (!sai.length) { thang(); return; }
     S.sai++;
+    sai.forEach(function (j) {
+      var q = (j === 0 ? S.dau : S.toa[S.slot[j - 1]]).cau, t = S.toa[S.slot[j]].trai, goc = q && S.goc[q.gi];
+      if (!goc || goc._g == null || S.nham.some(function (x) { return x.g === goc._g && x.t === t; })) return;
+      S.nham.push({ g: goc._g, t: t });
+    });
     S.tin = '';
     veTau();
     veSai(sai);

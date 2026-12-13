@@ -555,7 +555,7 @@
         '<div class="ot-buc">' + thuTu.map(cot).join('') + '</div>' +
         (con ? '<ol class="ot-con">' + con + '</ol>' : '') +
         '<div class="ot-nut-hang">' + (G.qr
-          ? '<button type="button" class="ot-nut" id="otCaiDat">⚙ Về cài đặt</button>' +
+          ? G.qr.nutSai() + '<button type="button" class="ot-nut" id="otCaiDat">⚙ Về cài đặt</button>' +
             '<button type="button" class="ot-nut ot-nut--vang" id="otLai">🔁 Chơi lại (giữ phòng)</button>'
           : '<button type="button" class="ot-nut" id="otLai">↺ Chơi lại</button>') +
           '<button type="button" class="ot-nut ot-nut--do" id="otRa">✕ Thoát về danh sách</button></div>' +

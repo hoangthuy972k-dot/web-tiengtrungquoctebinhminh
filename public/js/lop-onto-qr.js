@@ -496,6 +496,7 @@
   function tin(to, txt) { if (S.room && txt) api('POST', 'tin', { to: to, txt: String(txt) }).catch(noop); }
 
   // kq(): ket qua lat cua cau hien tai ({ qid, duoc, to: [{ to, soTv, dung, tiLe }] }) — tro can ti le dung cua tung to (Nem tuyet)
-  var API = { chon: chon, het: het, ketThuc: ketThuc, phim: phim, tin: tin, kq: function () { return S.kq; } };
+  function nutSai() { return S.room && window.LopXemSai ? window.LopXemSai.nut(S.room) : ''; }
+  var API = { nutSai: nutSai, chon: chon, het: het, ketThuc: ketThuc, phim: phim, tin: tin, kq: function () { return S.kq; } };
   window.LopOnToQr = { mo: mo, nghi: nghi, dong: dong };
 })();

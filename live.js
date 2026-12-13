@@ -25,6 +25,7 @@
 // Canh tro choi (diem, thu bong, lau dai, o bang) tinh tren man chieu; may chu chi giu ten, to, dap an va ket qua cuoi.
 const crypto = require('crypto');
 const CauHoi = require('./cau-hoi');
+const NK = require('./nhat-ky-sai'); // cau nao em nao sai, sai the nao (GET /api/live/:ma/sai)
 
 const MAX_PHONG = 300;
 const MAX_HS = 80;
@@ -185,6 +186,20 @@ function viTri(p, h) {
   };
 }
 
+// Nhat ky cau sai cho cau ca lop cung tra loi (gv / chuong / keo): em tra loi sai -> giu dap an em chon;
+// em dang thi (thi(h)) ma khong tra loi -> "chua kip tra loi"
+function ghiCaLop(p, cau, dung, thi) {
+  if (!cau || p.dung < 0) return;
+  const c = { zh: cau.zh, why: cau.why || '', opts: cau.opts, dung: p.dung };
+  const m = NK.muc(p, p.qid, c, cau.so);
+  for (const h of p.hs.values()) {
+    if (!thi(h)) continue;
+    const tl = h.tl && h.tl.qid === p.qid ? h.tl : null;
+    const d = !!tl && dung(h);
+    NK.ghi(p, m, h, d, tl && !d ? NK.cachSai(c, tl) : null);
+  }
+}
+
 /* ---- Rung Chuong Vang ---- */
 // Dua mot em tro lai san; ly do hien tren dien thoai: 'cuu' cau cuu tro,
 // 'phao' phao may bay giay, 'tatcasai' ca san cung sai, 'gv' co bam tay
@@ -246,6 +261,7 @@ function latChuong(p, b) {
     if (kq.vang.length) tinPhong(p, '🔔 ' + kq.vang.length + ' bạn rung chuông vàng!');
   }
   p.ketQua = kq;
+  ghiCaLop(p, p.cau, dungCau, (h) => (c.cuu ? !h.con || kq.ve.indexOf(h.pid) >= 0 : h.kq.tinh));
 }
 
 function bangXepHang(p) {
@@ -341,6 +357,12 @@ function latOnTo(p) {
   if (!duoc.length) duoc = ds.filter((x) => x.dung > 0).sort(xep).slice(0, 1);
   duoc.sort(xep);
   for (const h of p.hs.values()) if (dungOnTo(p, h)) { h.diem++; h.dungSo = (h.dungSo || 0) + 1; }
+  const mucNk = NK.muc(p, p.qid, o.c, p.cau.so);
+  for (const h of p.hs.values()) {
+    if (h.to == null || h.to < 0) continue;
+    const da = daTlOnTo(p, h);
+    NK.ghi(p, mucNk, h, da && h.tl.dung, da ? h.tl.sai : null);
+  }
   o.dt = {};
   ds.forEach((x) => { o.dt[x.to] = x.dt; });
   const doiTruong = {};
@@ -382,6 +404,7 @@ function latKeo(p, b) {
     const d = !!(p.dung >= 0 && h.tl && h.tl.qid === p.qid && h.tl.chon === p.dung);
     if (d && (h.to === k.L || h.to === k.R)) h.diem++;
   }
+  ghiCaLop(p, p.cau, (h) => h.tl.chon === p.dung, (h) => h.to === k.L || h.to === k.R);
   k.kq = { qid: p.qid, L, R, keo, nac: k.nac, thang: k.thang };
   if (keo >= 0) tinPhong(p, (k.thang >= 0 ? '🏆 ' + k.to[keo] + ' thắng kéo co!' : '💪 ' + k.to[keo] + ' kéo được 1 nấc'));
 }
@@ -562,7 +585,7 @@ module.exports = function gan(app, tuy) {
     const dung = Number(b.dung);
     p.qid++;
     p.pha = 'hoi';
-    p.cau = { zh: chuoi(b.zh, 300), opts, secs: Math.max(5, Math.min(300, Number(b.secs) || 30)), so: Number(b.so) || p.qid, tong: Number(b.tong) || 0 };
+    p.cau = { zh: chuoi(b.zh, 300), opts, secs: Math.max(5, Math.min(300, Number(b.secs) || 30)), so: Number(b.so) || p.qid, tong: Number(b.tong) || 0, why: chuoi(b.why, 300) };
     p.dung = Number.isInteger(dung) && dung >= 0 && dung < opts.length ? dung : -1;
     p.batDau = Date.now();
     for (const h of p.hs.values()) { h.tl = null; h.cong = 0; }
@@ -610,6 +633,7 @@ module.exports = function gan(app, tuy) {
         h.chuoi = 0;
       }
     }
+    if (p.kieu === 'gv') ghiCaLop(p, p.cau, (h) => h.tl.chon === p.dung, () => true);
     const bxh = bangXepHang(p);
     const sauLat = bxh.map((r) => r.pid);
     bxh.forEach((r) => {
@@ -631,6 +655,7 @@ module.exports = function gan(app, tuy) {
       for (const h of p.hs.values()) {
         h.con = true; h.diem = 0; h.roiCau = 0; h.roiLuc = 0; h.vang = false; h.muon = false; h.tl = null; h.kq = null; h.cuuSo = 0;
       }
+      NK.moi(p);
       p.daBatDau = !sanh; p.pha = 'cho'; p.cau = null; p.dung = -1; p.ketQua = null; p.tatCaSai = null;
       p.khoaTl = false; p.dungLuc = 0; p.dong = false;
       return res.json({ ok: true, ds: dsChuong(p) });
@@ -648,6 +673,7 @@ module.exports = function gan(app, tuy) {
         : { muc: MUC_TAU.indexOf(b.muc) >= 0 ? b.muc : 'vua' };
       // bam lai (Choi lai) = van moi trong cung phong, giu ten va to cua cac em
       t.van++;
+      NK.moi(p);
       t.thuong = {};
       p.pha = 'choi';
       p.batDau = Date.now();
@@ -676,6 +702,7 @@ module.exports = function gan(app, tuy) {
     // Thong ke chua bai: moi cau dem so ban chon tung dap an (xep / noi: [dung, sai])
     p.tk = ds.map(CauHoi.tkMoi);
     p.sai = ds.map(() => []); // Chua bai: [{ ten, tl }] — bao nhieu ban sai, sai the nao (co giao xem tren man chieu)
+    NK.moi(p);
     p.pha = 'choi';
     p.batDau = Date.now();
     for (const h of p.hs.values()) { h.diem = 0; h.chuoi = 0; giaoBo(p, h); }
@@ -736,6 +763,13 @@ module.exports = function gan(app, tuy) {
     if (p.hsChu) p.hdLuc = Date.now();
     if (p.kieu === 'tro') return res.json({ ok: true, bxh: bxhTro(p), to: dsTo(p) });
     res.json({ ok: true, bxh: bangXepHang(p).slice(0, 10), tk: tuLam(p) ? (p.tk || null) : undefined, sai: tuLam(p) ? (p.sai || null) : undefined });
+  });
+
+  // Nhat ky cau sai cua van dang / vua choi (chi man chieu co khoa phong; phong hoc sinh tu mo thi khong co)
+  app.get('/api/live/:ma/sai', (req, res) => {
+    const p = layPhong(req, res); if (!p || !laGv(p, req, res)) return;
+    if (p.hsChu) return res.status(400).json({ error: 'Phòng này không có phần xem câu sai.' });
+    res.json(NK.xuat(p));
   });
 
   app.post('/api/live/:ma/duoi', (req, res) => {
@@ -905,6 +939,7 @@ module.exports = function gan(app, tuy) {
       const dung = kq.dung;
       if (p.tk && p.tk[h.thuTu[h.i]]) p.tk[h.thuTu[h.i]][kq.o]++;
       if (!kq.dung && p.sai && p.sai[h.thuTu[h.i]] && p.sai[h.thuTu[h.i]].length < 80) p.sai[h.thuTu[h.i]].push({ ten: h.ten, tl: CauHoi.moTaTl(c, b) });
+      if (!p.hsChu) { const vt = h.thuTu[h.i]; NK.ghi(p, NK.muc(p, vt, c, vt + 1), h, dung, dung ? null : NK.cachSai(c, b)); }
       const truoc = thuTuPid(p);
       let cong = 0;
       if (dung) {
@@ -938,7 +973,7 @@ module.exports = function gan(app, tuy) {
       if (Date.now() > p.batDau + o.secs * 1000 + 1500) return res.status(409).json({ error: 'Hết giờ rồi!' });
       const kq = CauHoi.cham(o.c, b);
       if (!kq.hopLe) return res.status(400).json({ error: 'Đáp án không hợp lệ.' });
-      h.tl = { qid: p.qid, dung: kq.dung, ms: Date.now() - p.batDau, chon: o.c.k ? -1 : kq.o };
+      h.tl = { qid: p.qid, dung: kq.dung, ms: Date.now() - p.batDau, chon: o.c.k ? -1 : kq.o, sai: kq.dung ? null : NK.cachSai(o.c, b) };
       return res.json({ ok: true, daGui: true });
     }
     if (p.kieu === 'keo' && h.to !== p.keo.L && h.to !== p.keo.R) return res.status(409).json({ error: 'Tổ em đang cổ vũ — chờ lượt tổ em nhé!' });
@@ -993,7 +1028,7 @@ module.exports = function gan(app, tuy) {
     const L = Number(b.L), R = Number(b.R);
     if (Number.isInteger(L) && Number.isInteger(R) && L !== R && L >= 0 && R >= 0 && L < n && R < n) { k.L = L; k.R = R; }
     if (b.max != null) k.max = so(b.max, 3, 9);
-    if (b.moi) { k.nac = 0; k.thang = -1; k.kq = null; p.pha = 'cho'; p.cau = null; p.dung = -1; for (const h of p.hs.values()) { h.tl = null; h.diem = 0; } }
+    if (b.moi) { NK.moi(p); k.nac = 0; k.thang = -1; k.kq = null; p.pha = 'cho'; p.cau = null; p.dung = -1; for (const h of p.hs.values()) { h.tl = null; h.diem = 0; } }
     res.json({ ok: true, keo: k });
   });
 
@@ -1016,6 +1051,7 @@ module.exports = function gan(app, tuy) {
     if ([15, 20, 30].indexOf(Number(b.secs)) >= 0) o.secs = Number(b.secs);
     if (b.nguong != null) o.nguong = Number(b.nguong) === 0.7 ? 0.7 : 0.5;
     if (b.moi) {
+      NK.moi(p);
       o.van++; o.soCau = 0; o.c = null; o.kq = null; o.dt = {}; o.luot = null; o.tin = []; o.ket = null;
       p.pha = 'cho'; p.cau = null; p.dong = false;
       for (const h of p.hs.values()) { h.tl = null; h.diem = 0; h.dungSo = 0; }
@@ -1101,6 +1137,7 @@ module.exports = function gan(app, tuy) {
         const d = b.d === true || b.d === 1 || b.d === '1';
         h.kq[i] = { d, diem: d ? so(b.diem, 0, CAM_DIEM_CAU) : 0 };
         h.lam = (h.lam || 0) + 1;
+        NK.ghiCam(p, h, p.tro.cau, b, d);
         if (d) h.dungSo = (h.dungSo || 0) + 1;
         h.loi = h.lam - (h.dungSo || 0);
         h.diem = (h.diem || 0) + h.kq[i].diem;
@@ -1123,6 +1160,7 @@ module.exports = function gan(app, tuy) {
       h.loi = so(b.loi, 0, 999);
       h.giay = so(b.giay, 0, 3 * 3600);
       h.diem = so(b.diem, 0, 100 * tong);
+      NK.ghiTro(p, h, p.tro.cau, b.saiDs);
       if (b.xong) {
         h.xong = true; h.xongLuc = Date.now();
         tinPhong(p, '🏁 ' + h.ten + ' hoàn thành — ' + h.diem + ' điểm');

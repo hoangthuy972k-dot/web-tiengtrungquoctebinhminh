@@ -436,6 +436,7 @@
             '<div class="ldk-buc-so">' + r.thang + ' trận thắng · ' + r.keo + ' lần kéo</div>' +
             '<div class="ldk-buc-cot">' + hinh('medal-' + (i + 1), 'ldk-buc-huy', String(i + 1)) + '</div></div>';
         }).join('') + '</div>' : '<p class="ldk-luat">Chưa có ai thi đấu.</p>') +
+        (S.room && bxh.length && window.LopXemSai ? '<div class="ldk-het-nut">' + window.LopXemSai.nut(S.room, 'dk') + '</div>' : '') +
         (bxh.length ? '<div class="ldk-bang"><div class="ldk-bang-r ldk-bang-dau"><span>#</span><span>Tên</span><span>Thắng</span><span>Hòa</span><span>Trận</span><span>Kéo</span><span>Đúng</span></div>' +
           bxh.map(function (r) {
             var tl = r.dung + r.sai;

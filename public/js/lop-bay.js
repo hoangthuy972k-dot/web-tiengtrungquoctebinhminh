@@ -309,7 +309,7 @@
       var t = norm(w);
       if (t) tok.push({ t: t, dau: laDau(t) });
     });
-    var c = { q: q, tok: tok, a: norm(q.answer), memo: {}, mask: 0, pos: 0, dat: [], loi: 0, goiY: 0, nhieu: [], bo: false };
+    var c = { q: q, tok: tok, a: norm(q.answer), memo: {}, mask: 0, pos: 0, dat: [], loi: 0, goiY: 0, nhieu: [], nham: [], bo: false };
     c.full = tok.length >= 31 ? -1 : (1 << tok.length) - 1;
     if (!c.a || !conXep(c, 0)) {
       // du lieu lech: lay thu tu cua words lam chuan
@@ -666,6 +666,8 @@
       }
     } else {
       c.loi++;
+      // giu lai cach cham nham (phan da xep + tu cham sai) cho man "Cau lam sai" cua co giao
+      if (c.nham.length < 4) c.nham.push([c.dat.map(function (x) { return c.tok[x].t; }).join(' '), d.t]);
       sndSai();
       rung(d);
       veHud();
@@ -773,7 +775,7 @@
     c.giay = Math.max(0, Math.round(((c.bo ? Date.now() : c.tXong || Date.now()) - c.t0) / 1000));
     c.diem = c.bo ? 0 : tinhDiem(c);
     S.diem[to] += c.diem;
-    S.kq.push({ to: to, hien: c.hien, a: c.a, diem: c.diem, loi: c.loi, giay: c.giay, bo: c.bo });
+    S.kq.push({ g: c.q._g, nham: c.nham, to: to, hien: c.hien, a: c.a, diem: c.diem, loi: c.loi, giay: c.giay, bo: c.bo });
     if (S.mot) {
       // sao tro choi: xep xong (khong xem dap an) = 1 cau dung
       if (window.SaoGame) { if (c.bo) window.SaoGame.sai(); else window.SaoGame.dung(); }
@@ -878,7 +880,8 @@
   function soLieu(xong) {
     var dung = 0, loi = 0, giay = 0;
     S.kq.forEach(function (r) { if (!r.bo) dung++; loi += r.loi; giay += r.giay; });
-    return { lam: S.kq.length, tong: S.ds.length, dung: dung, loi: loi, giay: giay, diem: S.diem[0], xong: !!xong };
+    var saiDs = S.kq.filter(function (r) { return r.nham.length && r.g != null; }).map(function (r) { return { g: r.g, b: r.nham }; });
+    return { lam: S.kq.length, tong: S.ds.length, dung: dung, loi: loi, giay: giay, diem: S.diem[0], xong: !!xong, saiDs: saiDs };
   }
   function baoTienDo() {
     if (!S.mot || !S.mot.onTienDo || S.kq.length >= S.ds.length) return; // cau cuoi: onXong bao thay

@@ -193,7 +193,7 @@
           '<div class="ldu-buc-khoi"><b>' + ['🥇', '🥈', '🥉'][i] + '</b><small>' + x.dungSo + ' bước</small></div></div>';
       }).join('') + '</div>' +
         '<ol class="ldu-bxh">' + bxh.slice(3, 30).map(function (x) { return '<li><span>' + x.hang + '.</span><img src="' + window.DuaCanh.anh(x.lv) + '" alt=""><b>' + esc(x.ten) + '</b><small>' + x.dungSo + ' bước</small></li>'; }).join('') + '</ol>' +
-        '<button type="button" class="ldu-go" data-act="moi">🔁 Mở cuộc đua mới</button></div>';
+        '<div class="ldu-het-nut">' + (window.LopXemSai ? window.LopXemSai.nut(S.room) : '') + '<button type="button" class="ldu-go" data-act="moi">🔁 Mở cuộc đua mới</button></div></div>';
     }).catch(function (e) { alert(e.message); });
   }
 

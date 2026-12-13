@@ -1,0 +1,77 @@
+/* "❌ Câu các em làm sai" — public/js/lop-xem-sai.js. Man chieu: chu to, nen kem am nhu cac tro tren lop. */
+.lxs-nut {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 22px; border: 3px solid #a3321f; border-radius: 16px;
+  background: #fff; color: #a3321f; font: 800 clamp(1.05rem, 1.6vw, 1.3rem)/1.25 'Be Vietnam Pro', 'Noto Serif SC', sans-serif; cursor: pointer;
+}
+.lxs-nut b { padding: 2px 12px; border-radius: 999px; background: #a3321f; color: #fff; font-size: .9em; white-space: nowrap; }
+.lxs-nut b:empty { display: none; }
+.lxs-nut:hover { background: #fdeeea; }
+.lxs-nut:focus-visible, .lxs button:focus-visible { outline: 3px solid #e9a23b; outline-offset: 2px; }
+
+.lxs {
+  position: fixed; inset: 0; z-index: 2147483100; display: flex; flex-direction: column; background: #fdf8ee; color: #2e211a; text-align: left;
+  font-family: 'Be Vietnam Pro', 'Noto Serif SC', sans-serif;
+}
+.lxs[hidden] { display: none; }
+.lxs [lang="zh"] { font-family: 'Noto Serif SC', 'Be Vietnam Pro', serif; }
+.lxs-dau { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; padding: 12px clamp(14px, 2.4vw, 32px); background: #fff; border-bottom: 2px solid #eadbc4; }
+.lxs-tit { margin-right: auto; }
+.lxs-tit h2 { margin: 0; font-size: clamp(1.25rem, 2.2vw, 1.8rem); line-height: 1.25; color: #a3321f; }
+.lxs-tit p { margin: 2px 0 0; color: #6b574b; font-weight: 600; }
+.lxs-tab { display: inline-flex; padding: 4px; gap: 4px; border-radius: 14px; background: #f3e7d3; }
+.lxs-tab button, .lxs-phu {
+  min-height: 46px; padding: 8px 18px; border: 0; border-radius: 11px; background: none; color: #4a372c; font: 700 1.05rem/1.2 "Be Vietnam Pro", sans-serif; cursor: pointer;
+}
+.lxs-tab button[aria-selected="true"] { background: #fff; color: #a3321f; box-shadow: 0 1px 5px rgba(90, 55, 25, .2); }
+.lxs-phu { border: 2px solid #dcc8a9; background: #fff; }
+.lxs-phu:hover:not(:disabled) { background: #fbf1df; }
+.lxs-phu:disabled { opacity: .45; cursor: default; }
+.lxs-phu.is-dong { border-color: #a3321f; background: #a3321f; color: #fff; }
+.lxs-phu.is-dong:hover { background: #8a2817; }
+.lxs-than { flex: 1; min-height: 0; overflow: auto; padding: clamp(14px, 2vw, 28px) clamp(14px, 2.4vw, 32px) 40px; outline: none; }
+.lxs-trong { margin: 14vh auto 0; max-width: 32em; text-align: center; font-size: clamp(1.2rem, 2.2vw, 1.8rem); font-weight: 700; }
+.lxs-luoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr)); gap: 18px; align-items: start; max-width: 1560px; margin: 0 auto; }
+
+.lxs-the { padding: 16px 20px 18px; border-radius: 20px; background: #fff; border: 2px solid #eadbc4; box-shadow: 0 3px 12px rgba(90, 55, 25, .07); }
+.lxs-the-dau { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 8px; }
+.lxs-the-dau > b { font-size: 1.15rem; color: #a3321f; overflow-wrap: anywhere; }
+.lxs-the-dau > span { color: #6b574b; font-weight: 600; }
+.lxs-phong { margin-left: auto; min-height: 40px; padding: 4px 12px; border: 0; border-radius: 10px; background: #f8eeda; color: #5c4433; font: 700 .95rem/1.2 'Be Vietnam Pro', sans-serif; cursor: pointer; }
+.lxs-phong:hover { background: #f1e1c3; }
+.lxs-ctx, .lxs-lenh { margin: 0 0 4px; color: #6b574b; font-size: 1.05rem; line-height: 1.5; }
+.lxs-de { margin: 0 0 6px; font-size: 1.45rem; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
+.lxs-sai { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.lxs-sai li, .lxs-dung, .lxs-ban-tl { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 10px; align-items: baseline; padding: 9px 14px; border-radius: 13px; background: #fdeeea; }
+.lxs-dung { margin-top: 8px; }
+.lxs-dung, .lxs-ban-tl.is-dung { background: #e8f5ec; }
+.lxs-x { font-weight: 800; color: #b3301b; font-size: 1.15rem; }
+.lxs-dung .lxs-x, .lxs-ban-tl.is-dung .lxs-x { color: #1f7443; }
+.lxs-cach { font-size: 1.25rem; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+.lxs-cach em { font-style: normal; font-size: .75em; color: #6b574b; }
+.lxs-so { color: #a3321f; white-space: nowrap; }
+.lxs-ten { grid-column: 2 / -1; margin: 0; color: #4a372c; font-weight: 600; line-height: 1.5; }
+.lxs-xep { display: flex; flex-wrap: wrap; gap: 5px; padding: 2px 0; }
+.lxs-xep i { font-style: normal; padding: 1px 9px; border-radius: 8px; background: #fff; border: 1.5px solid #e6cfc4; }
+.lxs-xep i.is-nham { background: #b3301b; border-color: #b3301b; color: #fff; }
+.lxs-noi { display: block; }
+.lxs-noi s { color: #b3301b; text-decoration-thickness: 2px; }
+.lxs-why { margin: 10px 0 0; color: #5d4210; background: #fff5dc; padding: 9px 14px; border-radius: 13px; line-height: 1.5; }
+.lxs-bo { margin: 10px 0 0; color: #6b574b; line-height: 1.5; }
+.lxs-gioi { max-width: 1560px; margin: 20px auto 0; padding: 14px 20px; border-radius: 16px; background: #e8f5ec; color: #1c5c37; font-size: 1.1rem; line-height: 1.6; }
+
+.lxs-ban { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.lxs-ban li { display: grid; gap: 6px; }
+.lxs-ban li + li { padding-top: 14px; border-top: 2px dashed #eadbc4; }
+.lxs-ban-de > b { color: #6b574b; font-size: .95rem; }
+.lxs-ban .lxs-de { font-size: 1.2rem; margin: 0; }
+.lxs-ban .lxs-cach { font-size: 1.12rem; }
+
+/* Mot cau phong to de chua tren bang */
+.lxs-the.is-lon { max-width: 1180px; margin: 0 auto; padding: clamp(18px, 3vw, 38px); }
+.is-lon .lxs-de { font-size: clamp(1.7rem, 3.6vw, 3rem); text-align: center; margin: 10px 0 16px; }
+.is-lon .lxs-ctx, .is-lon .lxs-lenh { font-size: clamp(1.1rem, 1.8vw, 1.5rem); text-align: center; }
+.is-lon .lxs-cach { font-size: clamp(1.4rem, 2.6vw, 2.1rem); }
+.is-lon .lxs-ten, .is-lon .lxs-why, .is-lon .lxs-bo, .is-lon .lxs-the-dau, .is-lon .lxs-so { font-size: clamp(1.05rem, 1.6vw, 1.35rem); }
+.lxs-di { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.ldu-het-nut { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; }
+#lkqSai:empty { display: none; }

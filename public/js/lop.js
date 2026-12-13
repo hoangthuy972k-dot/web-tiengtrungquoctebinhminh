@@ -386,7 +386,12 @@
     // cau hoi ve phat am (dap an / de bai la pinyin) khong dung cho tro choi
     return locTrung(out.filter(function (q) {
       return !PY_RIENG.test((q.options || []).join(' ') + ' ' + (q.pre || '') + ' ' + (q.post || ''));
-    })).map(boPyMc);
+    })).map(boPyMc).map(deVaoCtx);
+  }
+  // Cau 'Tinh huong: ... em noi gi?' de bai nam ca trong goi y (pre / post trong): dua len lam de, khong thi man hinh chi hien '＿＿'
+  function deVaoCtx(q) {
+    if (!q.hint || q.context || /[\u3400-\u9fff\wÀ-ỹ]/.test((q.pre || '') + (q.post || ''))) return q;
+    return Object.assign({}, q, { context: q.hint, hint: '' });
   }
   // Cau dich cho Kiem tra bai cu: cua cac bai dang chon + cac bai TRUOC do trong cap (on lai).
   // Moi cau co cu = [[tu, so bai], ...] la tu cua bai truoc dung lai trong cau.
@@ -1053,6 +1058,7 @@
       secs: state.timer.secs,
       so: state.pos + 1,
       tong: state.deck.length,
+      why: q.why || '',
     }).catch(function () { /* bo qua */ });
   }
   function liveLat() {
@@ -1067,6 +1073,7 @@
     if (!l) return;
     clearInterval(l.poll);
     var p = liveApi('POST', 'xong'); // liveApi doc state.live nen goi truoc khi xoa
+    state.phongSai = { ma: l.ma, khoa: l.khoa }; // phong vua choi: de xem cac cau lam sai (lop-xem-sai.js)
     state.live = null;
     // Thi dua tren dien thoai: so lieu chot cuoi cung cho man chua bai
     p.then(function (d) {
@@ -1075,6 +1082,7 @@
     if (!hienBxh) { p.catch(function () { /* */ }); return; }
     p.then(function (d) { veBxhCuoi(d.bxh || []); }).catch(function () { /* */ });
   }
+  function nutSai() { return window.LopXemSai && state.phongSai ? window.LopXemSai.nut(state.phongSai) : ''; }
   function veBxhCuoi(bxh) {
     var mau = ['#e8b63a', '#9aa7b8', '#c47b45'];
     var top = bxh.slice(0, 3);
@@ -1091,7 +1099,7 @@
       (bxh.length > 3 ? '<div class="lop-award-rest">' + bxh.slice(3, 10).map(function (r) {
         return '<span>' + r.hang + '. ' + esc(r.ten) + ' · ' + r.diem + '</span>';
       }).join('') + '</div>' : '') +
-      '<div class="lop-fx-actions"><button type="button" class="lop-act" id="lopFxClose">Đóng</button></div></div>';
+      '<div class="lop-fx-actions">' + nutSai() + '<button type="button" class="lop-act ghost" id="lopFxClose">Đóng</button></div></div>';
     box.hidden = false;
     try { sndFanfare(); } catch (e) { /* */ }
     if (top.length) startConfetti();
@@ -1431,8 +1439,8 @@
     if (!l) {
       var cc = state.nhipChua && state.nhipChua.cau.length ? state.nhipChua : null;
       $('#lopStage').innerHTML = '<div class="lop-tug-win">Phiên thi đã kết thúc</div>' +
-        '<div class="lop-stage-actions">' +
-          (cc ? '<button type="button" class="lop-act" id="lopNhipChuaXem">📊 Chữa bài — xem lại ' + cc.cau.length + ' câu và số bạn chọn từng đáp án</button>' : '') +
+        '<div class="lop-stage-actions">' + (cc ? nutSai() : '') +
+          (cc ? '<button type="button" class="lop-act ghost" id="lopNhipChuaXem">📊 Chữa bài — xem lại ' + cc.cau.length + ' câu và số bạn chọn từng đáp án</button>' : '') +
           '<button type="button" class="lop-act' + (cc ? ' ghost' : '') + '" id="lopNhipMoi">Mở phòng mới ▶</button></div>';
       $('#lopNhipMoi').addEventListener('click', startNhip);
       if (cc) $('#lopNhipChuaXem').addEventListener('click', function () { cc.xem = 'tong'; veChua(); });

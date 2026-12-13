@@ -7,6 +7,7 @@
 // Phong chi luu trong bo nho — tat may chu la mat, du cho mot tiet hoc.
 const crypto = require('crypto');
 const CauHoi = require('./cau-hoi');
+const NK = require('./nhat-ky-sai'); // cau nao em nao sai, sai the nao (GET /api/dk/:ma/sai)
 
 const MAX_PHONG = 200;
 const MAX_HS = 80;
@@ -286,6 +287,12 @@ module.exports = function gan(app) {
     res.json({ ok: true });
   });
 
+  // Nhat ky cau sai cua ca phong (moi vong) — man chieu xem sau khi ket thuc
+  app.get('/api/dk/:ma/sai', (req, res) => {
+    const p = layPhong(req, res); if (!p || !laGv(p, req, res)) return;
+    res.json(NK.xuat(p));
+  });
+
   app.post('/api/dk/:ma/xong', (req, res) => {
     const p = layPhong(req, res); if (!p || !laGv(p, req, res)) return;
     if (p.pha === 'choi') dungVong(p, 'dung');
@@ -335,6 +342,8 @@ module.exports = function gan(app) {
     if (!kq.hopLe) return res.status(400).json({ error: 'Đáp án không hợp lệ.' });
     const dung = kq.dung;
     if (dung) { h.keo++; h.dung++; } else h.sai++;
+    const vtCau = c.thuTu[c.i[s]];
+    NK.ghi(p, NK.muc(p, vtCau, q, vtCau + 1), h, dung, dung ? null : NK.cachSai(q, b));
     traLoi(p, c, s, dung, now);
     xemHetVong(p);
     res.json({ dung, dap: CauHoi.dapAn(q), why: q.why, tt: trangThaiHs(p, h) });

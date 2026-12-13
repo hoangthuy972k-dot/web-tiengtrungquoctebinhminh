@@ -221,6 +221,138 @@ module.exports = [
 332.1|337.8|这个晚上，面条的热气、植物的清新，|Tối nay, hơi nóng của mì, sự tươi mát của cây,
 337.9|345.5|还有墨迹的暖意，成了他最难忘的生日记忆。|cùng hơi ấm của nét mực, đã thành ký ức sinh nhật khó quên nhất của cậu.`,
   },
+  {
+    id: 'pei-wo', loai: 'hat', cap: 'HSK 3', zh: '陪我', vi: 'Ở bên anh (bài hát về chú mèo)',
+    vid: 'qlJYiFR26zY', kenh: '阿泰与小依 寫給你的歌', phep: 'CC BY', ghi: 'Chàng trai hát cho chú mèo của mình. Chữ trong video là phồn thể, phần chữ bên cạnh là giản thể.',
+    cau: `
+14.5|17.1|我回家的时候|Lúc anh về đến nhà
+17.1|20.1|你还躺在鞋柜旁边|em vẫn nằm bên tủ giày
+20.2|23.2|看我一眼|liếc nhìn anh một cái
+23.3|26.8|又假装没有看见|rồi lại giả vờ không thấy
+27.4|30.7|我说你今天有没有乖|Anh hỏi hôm nay em có ngoan không
+30.7|34.0|你打了一个呵欠|em ngáp một cái
+34.1|36.6|好像这个问题|như thể câu hỏi này
+36.6|39.5|很浪费你的时间|thật phí thời gian của em
+40.1|43.4|窗台那边有一点太阳|Bên bệ cửa sổ có chút nắng
+43.5|47.3|你把身体摊成一摊|em nằm duỗi dài cả người ra
+47.4|49.0|我本来想摸你|Anh vốn định vuốt ve em
+49.1|53.2|你把尾巴收起来|em liền thu đuôi lại
+53.4|56.5|我笑你很难相处|Anh cười bảo em khó gần
+56.6|59.8|你也没有要反驳|em cũng chẳng cãi lại
+59.9|62.4|只是换个方向|chỉ đổi hướng nằm
+62.5|66.1|继续睡你的午后|rồi ngủ tiếp buổi trưa của mình
+66.6|69.6|你不用很爱我|Em không cần yêu anh nhiều
+69.6|72.7|只要偶尔理我一下就好|chỉ cần thỉnh thoảng để ý anh một chút là được
+72.8|76.0|我也不是很寂寞|Anh cũng không cô đơn lắm đâu
+76.0|79.1|只是房间有你比较刚好|chỉ là căn phòng có em thì vừa vặn hơn
+79.4|82.2|你不用听懂我|Em không cần hiểu anh nói gì
+82.3|85.5|反正我有时候也听不懂自己|dù sao có lúc anh cũng chẳng hiểu chính mình
+85.5|88.6|你在旁边睡着|Em ngủ ở bên cạnh
+88.7|92.2|我就觉得今天|là anh thấy hôm nay
+92.2|94.9|还可以|cũng ổn rồi
+95.5|98.3|你的毛沾在我的黑衣服|Lông em dính trên áo đen của anh
+98.4|101.5|我出门前又拍了很久|trước khi ra ngoài anh lại phủi rất lâu
+101.5|103.7|可是拍不干净|nhưng phủi không sạch
+103.8|106.7|也就算了吧|thôi thì cũng kệ vậy
+107.2|111.1|同事问我是不是养猫|Đồng nghiệp hỏi có phải anh nuôi mèo không
+111.2|114.6|我说对啊，一只很跩的|Anh bảo đúng rồi, một con rất chảnh
+114.6|116.7|可是讲到你|Nhưng cứ nhắc đến em
+116.8|119.7|我又忍不住笑了|anh lại không nhịn được cười
+120.3|123.9|有些日子真的普通|Có những ngày thật sự bình thường
+123.9|127.4|普通到差点忘记呼吸|bình thường đến suýt quên cả thở
+127.5|130.5|还好开门的时候|May mà lúc mở cửa
+130.5|133.6|你会坐在那里|em sẽ ngồi ở đó
+134.4|137.2|你不用很爱我|Em không cần yêu anh nhiều
+137.3|140.2|只要偶尔理我一下就好|chỉ cần thỉnh thoảng để ý anh một chút là được
+140.3|143.5|我也不是很寂寞|Anh cũng không cô đơn lắm đâu
+143.5|146.7|只是房间有你比较刚好|chỉ là căn phòng có em thì vừa vặn hơn
+147.1|150.0|你不用听懂我|Em không cần hiểu anh nói gì
+150.0|153.2|反正我有时候也听不懂自己|dù sao có lúc anh cũng chẳng hiểu chính mình
+153.2|156.5|你在旁边睡着|Em ngủ ở bên cạnh
+156.6|159.4|我就觉得今天|là anh thấy hôm nay
+159.4|161.8|还可以|cũng ổn rồi
+162.6|165.9|我知道你不会安慰人|Anh biết em không biết an ủi người khác
+166.0|169.3|也不会说漂亮的话|cũng không biết nói lời hay ý đẹp
+169.4|172.0|但你靠过来的时候|nhưng lúc em dựa lại gần
+172.1|175.7|我就没那么想逃了|anh không còn muốn trốn chạy đến thế nữa
+176.1|178.9|如果有天我变老|Nếu một ngày anh già đi
+178.9|182.0|你可能也变很慢|có lẽ em cũng sẽ chậm chạp hơn
+182.1|186.0|那我们就一起|vậy thì chúng ta cùng nhau
+186.0|188.5|慢慢地吃饭|ăn cơm thật chậm rãi
+189.1|191.8|你不用很爱我|Em không cần yêu anh nhiều
+191.8|194.8|你本来就有你的脾气|em vốn đã có tính khí của em
+194.8|198.1|我也不用多厉害|Anh cũng không cần giỏi giang gì lắm
+198.1|201.5|能把你照顾好就很可以|chăm được em thật tốt là quá ổn rồi
+201.8|204.5|你不用听懂我|Em không cần hiểu anh nói gì
+204.5|207.8|你只要继续做你自己|em chỉ cần cứ là chính mình
+207.8|211.0|在这个小小房间|trong căn phòng nho nhỏ này
+211.0|213.8|陪我把日子|cùng anh sống những ngày tháng
+213.8|216.4|过下去|cứ thế trôi qua
+217.2|219.8|我关灯以前|Trước khi anh tắt đèn
+219.8|223.5|你又跳上床边|em lại nhảy lên mép giường
+223.5|226.1|我说晚安啦|Anh nói ngủ ngon nhé
+226.1|229.2|你看着我一眼|em nhìn anh một cái
+230.8|233.8|好吧|Thôi được
+233.8|235.6|就当你有听见|coi như em đã nghe thấy rồi`,
+  },
+  {
+    id: 'ni-yi-chuxian', loai: 'hat', cap: 'HSK 4', zh: '你一出现', vi: 'Anh vừa xuất hiện',
+    vid: 'EoEV4W9YWaY', kenh: '阿泰与小依 寫給你的歌', phep: 'CC BY', ghi: 'Chữ trong video là phồn thể, phần chữ bên cạnh là giản thể.',
+    cau: `
+12.4|16.1|闹钟晚了十分钟|Chuông báo thức trễ mười phút
+16.1|21.0|吐司烤得有点焦|bánh mì nướng hơi cháy
+21.4|26.2|公车刚好从我面前开走|xe buýt vừa vặn chạy đi ngay trước mặt em
+26.3|31.5|我站在站牌边苦笑|em đứng bên biển báo trạm mà cười khổ
+31.7|36.9|你捧着两杯热豆浆|Anh bưng hai cốc sữa đậu nành nóng
+37.0|41.8|说今天的天气很好|bảo thời tiết hôm nay đẹp lắm
+41.8|46.5|像把整个早晨都递给我|như thể trao cho em cả buổi sáng
+46.5|51.5|连坏情绪都没地方躲|đến tâm trạng xấu cũng chẳng còn chỗ trốn
+52.7|57.1|我本来只是普通地生活|Em vốn chỉ sống bình thường thôi
+57.2|61.9|直到你把平凡照亮了|cho đến khi anh thắp sáng sự bình dị ấy
+62.7|67.4|你一出现，我就想好好过今天|Anh vừa xuất hiện, em đã muốn sống thật tốt ngày hôm nay
+67.4|73.2|把口袋里的乌云拿出来晒一遍|lấy đám mây đen trong túi ra phơi nắng một lượt
+73.2|78.4|那些卡在心里的小抱怨|những lời than phiền nho nhỏ kẹt trong lòng
+78.5|83.0|都被你的笑慢慢化解|đều được nụ cười của anh từ từ xóa tan
+83.1|88.1|你一出现，我就想好好过今天|Anh vừa xuất hiện, em đã muốn sống thật tốt ngày hôm nay
+88.1|93.2|哪怕世界还有一点远|dù thế giới vẫn còn hơi xa
+93.3|99.0|你像光，把我这颗心轻轻托在天边|Anh như ánh sáng, nhẹ nhàng nâng trái tim em lên tận chân trời
+99.1|103.3|让我愿意再往前一点|khiến em muốn bước tới thêm một chút
+104.4|106.7|下班天突然下了雨|Tan làm trời bỗng đổ mưa
+106.7|109.3|骑楼挤满晚回家的人|dưới mái hiên chật kín người về muộn
+109.3|112.0|你把伞往我这边斜|anh nghiêng ô về phía em
+112.0|115.0|自己肩膀湿了一半也不吭声|vai mình ướt một nửa cũng chẳng nói gì
+115.0|117.4|我们在路口等绿灯|Mình đợi đèn xanh ở ngã tư
+117.4|120.0|听雨打在招牌上面|nghe mưa gõ trên những tấm biển hiệu
+120.0|122.5|你问晚餐要不要吃面|Anh hỏi bữa tối có muốn ăn mì không
+122.5|125.1|我笑说，只要有你都可以随便|em cười nói, chỉ cần có anh thì gì cũng được
+125.9|129.0|有时候我也会怕|Đôi khi em cũng sợ
+129.1|133.8|怕明天不照想象回答|sợ ngày mai không trả lời như mình tưởng
+135.1|136.7|你说没关系啊|Anh bảo không sao đâu
+136.7|138.7|地球也不是每天都晴朗|trái đất cũng đâu phải ngày nào cũng nắng
+138.7|140.4|只要它还在转|chỉ cần nó vẫn còn quay
+140.4|144.5|我们就还在路上|thì chúng ta vẫn còn trên đường
+144.9|150.5|我看着你说这句话的模样|Em nhìn dáng vẻ anh lúc nói câu này
+150.6|154.9|忽然觉得夜也没那么长|bỗng thấy đêm cũng không dài đến thế
+155.6|160.3|你一出现，我就想好好过今天|Anh vừa xuất hiện, em đã muốn sống thật tốt ngày hôm nay
+160.3|165.7|把口袋里的乌云拿出来晒一遍|lấy đám mây đen trong túi ra phơi nắng một lượt
+165.8|171.0|那些卡在心里的小抱怨|những lời than phiền nho nhỏ kẹt trong lòng
+171.0|175.6|都被你的笑慢慢化解|đều được nụ cười của anh từ từ xóa tan
+175.7|180.8|你一出现，我就想好好过今天|Anh vừa xuất hiện, em đã muốn sống thật tốt ngày hôm nay
+180.8|186.2|哪怕世界还有一点远|dù thế giới vẫn còn hơi xa
+186.2|191.9|你像光，把我这颗心轻轻托在天边|Anh như ánh sáng, nhẹ nhàng nâng trái tim em lên tận chân trời
+192.0|197.0|让我愿意再往前一点|khiến em muốn bước tới thêm một chút
+197.3|201.5|你一出现，我就想好好过今天|Anh vừa xuất hiện, em đã muốn sống thật tốt ngày hôm nay
+201.5|207.1|把明天的心事先放远一点|tạm gác nỗi lo ngày mai ra xa một chút
+207.1|212.2|就算世界偶尔不肯体贴|dù đôi khi thế giới không chịu dịu dàng
+212.2|217.2|我也愿意和你慢慢兑现|em cũng sẵn lòng cùng anh từ từ thực hiện
+217.2|222.3|你一出现，我就想好好过今天|Anh vừa xuất hiện, em đã muốn sống thật tốt ngày hôm nay
+222.3|227.0|像白天抱住地平线|như ban ngày ôm lấy đường chân trời
+227.5|230.7|原来爱不是多壮烈|Hóa ra tình yêu không phải điều gì oanh liệt
+230.7|238.0|是有人陪你把普通的日子过成冒险|mà là có người cùng mình biến ngày thường thành cuộc phiêu lưu
+238.5|240.3|天黑以前|Trước khi trời tối
+240.3|244.5|我想先和你|em muốn cùng anh
+248.3|249.6|好好过今天|sống thật tốt ngày hôm nay`,
+  },
   // Bai hat co ban quyen: chi phat video, KHONG chep loi vao web. Co muon co phu de tung cau thi tu dan loi o /shadowing-soan.
   { id: 'tiao-lou-ji', loai: 'hat', cap: 'HSK 4+', zh: '跳楼机', vi: 'Tháp rơi tự do', vid: 'HegSBovl24I', kenh: 'Sony Music China · LBI利比', dai: 202, cc: 'vi', cau: '' },
   { id: 'ke-bu-ke-yi', loai: 'hat', cap: 'HSK 4+', zh: '可不可以', vi: 'Có thể hay không', vid: 'UrUtaMQVEOc', kenh: 'Huazi Produces · 张紫豪', dai: 239, cau: '' },

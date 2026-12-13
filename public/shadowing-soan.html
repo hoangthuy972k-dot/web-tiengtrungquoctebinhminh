@@ -57,8 +57,11 @@
     <div class="so-hop">
       <h2>2. Lời thoại</h2>
       <p class="so-ghi">Mỗi câu một dòng. Có bản dịch thì ghi sau dấu <b>|</b>, ví dụ: <span lang="zh">今天天气很好。</span>| Hôm nay trời đẹp.<br>
-        Dán cả phụ đề chép từ YouTube (nút <b>Hiện bản chép lời</b> dưới video) file .srt, hoặc lời nhạc .lrc (dòng bắt đầu bằng [00:12.30]) cũng được: web tự lấy mốc giờ.</p>
-      <textarea id="soLoiThoai" rows="7" lang="zh" aria-label="Lời thoại"></textarea>
+        Dán cả phụ đề chép từ YouTube (nút <b>Hiện bản chép lời</b> dưới video), file .srt, hoặc lời nhạc .lrc (dòng bắt đầu bằng [00:12.30]) cũng được: web tự lấy mốc giờ. Dán xong là web tự tách câu.</p>
+      <div class="so-hai">
+        <label>Lời chữ Hán <textarea id="soLoiThoai" rows="9" lang="zh"></textarea></label>
+        <label>Lời tiếng Việt (không bắt buộc) <textarea id="soLoiViet" rows="9" placeholder="Dán bản chép lời tiếng Việt của YouTube, hoặc mỗi câu một dòng theo đúng thứ tự."></textarea></label>
+      </div>
       <div class="so-nut"><button type="button" class="sh-nut" id="soTach">Tách câu, điền pinyin và Hán Việt</button></div>
     </div>
 

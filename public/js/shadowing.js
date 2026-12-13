@@ -49,7 +49,7 @@
       $('shHai').classList.toggle('khong-loi', !b.cau.length); $('shHoc').classList.toggle('sh-hoc-trong', !b.cau.length);
       $('shNguon').innerHTML = (b.ghi ? esc(b.ghi) + '<br>' : '') + (b.vid ? 'Video: <a href="https://www.youtube.com/watch?v=' + esc(b.vid) + '" target="_blank" rel="noopener">' + esc(b.kenh || 'YouTube') + '</a>' + (b.phep ? ' (giấy phép ' + esc(b.phep) + ')' : '') : '');
       veDsCau();
-      if (b.cau.length) chonCau(0); else { $('shCau').innerHTML = '<p class="sh-cho">' + (b.cc === 'vi' ? 'Chữ Hán có sẵn trong hình, dòng phụ đề bên dưới là lời dịch tiếng Việt. Em nhìn chữ rồi hát theo nhé.' : 'Bài này chưa có lời từng câu. Em nhìn chữ trong video rồi hát theo nhé.') + '</p>'; $('shTruoc').disabled = $('shSau').disabled = false; }
+      if (b.cau.length) chonCau(0); else { $('shCau').innerHTML = '<p class="sh-cho">' + (b.cc === 'vi' ? 'Chữ Hán có sẵn trong hình, dòng phụ đề bên dưới là lời dịch tiếng Việt. Em nhìn chữ rồi hát theo nhé.' : 'Bài này chưa có lời từng câu. Em nhìn chữ trong video rồi hát theo nhé.') + '</p>' + (ls('hyv_shadowing_co', 0) ? '<a class="sh-nut sh-nut-chinh" href="/shadowing-soan#sua=' + esc(b.id) + '">Thêm lời cho bài này</a>' : ''); $('shTruoc').disabled = $('shSau').disabled = false; }
       nutTua(!b.cau.length);
       $('shTruoc').setAttribute('aria-label', b.cau.length ? 'Câu trước' : 'Lùi 5 giây'); $('shSau').setAttribute('aria-label', b.cau.length ? 'Câu sau' : 'Tới 5 giây');
       may = ShMay.tao($('shVideo'), b, { nhip: nhip, doi: doiPhat, loi: function (chu) { var l = $('shLoi'); l.hidden = false; l.textContent = chu; } });

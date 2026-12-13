@@ -33,6 +33,7 @@
   /* ---------- danh sách ---------- */
   function taiDs() {
     return goi('/api/admin/shadowing').then(function (d) {
+      try { localStorage.setItem('hyv_shadowing_co', '1'); } catch (e) { /* rieng tu */ } // may cua co: trang hoc hien nut "Them loi"
       dsBai = d.bai; hien('soDs');
       $('soDsBai').innerHTML = dsBai.map(function (b, i) {
         var phu = [b.cap, b.cau.length ? b.cau.length + ' câu' : 'chưa có lời từng câu'];
@@ -69,7 +70,16 @@
     $('soZh').value = b.zh || ''; $('soVi').value = b.vi || ''; $('soLoai').value = b.loai;
     $('soCap').value = b.cap || ''; $('soGhi').value = b.ghi || ''; $('soAn').checked = !!b.an;
     $('soLoiThoai').value = b.cau.map(function (c) { return c.zh + (c.vi ? ' | ' + c.vi : ''); }).join('\n');
+    $('soLoiViet').value = '';
     hien('soSua'); moMay(); veCau();
+  }
+  // /shadowing-soan#sua=<ma>: mo thang bai do (nut "Them loi" o trang hoc)
+  function moTheoDiaChi() {
+    var m = location.hash.match(/^#sua=([\w-]+)$/), b = m && dsBai.find(function (x) { return x.id === m[1]; });
+    if (!b) return;
+    history.replaceState(null, '', location.pathname);
+    mo(JSON.parse(JSON.stringify(b)));
+    if (!b.cau.length) { bao('Cô dán lời vào mục 2, web tự tách câu và điền pinyin, Hán Việt.'); $('soLoiThoai').scrollIntoView({ block: 'center' }); $('soLoiThoai').focus({ preventScroll: true }); }
   }
   function maVideo(s) {
     s = String(s).trim();
@@ -144,6 +154,34 @@
     });
     return ra;
   }
+  function tachViet(txt) {
+    var ra = [], cho = null;
+    txt.replace(/\r/g, '').split('\n').forEach(function (d) {
+      d = d.replace(/<[^>]+>/g, '').trim(); if (!d) return;
+      var m = d.match(/^((?:\d+:)?\d{1,2}:\d{2}[,.]\d{1,3})\s*-->/) || d.match(/^[[(]?((?:\d+:)?\d{1,3}:\d{2}(?:[.,]\d{1,3})?)[\])]?(?!\d)\s*(.*)$/);
+      if (m) { cho = docGio(m[1]); d = (m[2] || '').trim(); }
+      d = d.replace(/^(\d+\s*(phút|giây|minutes?|seconds?)[\s,]*)+/i, '').trim();
+      if (!d || /^\d+$/.test(d)) return;
+      if (cho == null && ra.length && ra[ra.length - 1].s != null) { ra[ra.length - 1].t += ' ' + d; return; } // cau xuong dong
+      ra.push({ s: cho, t: d }); cho = null;
+    });
+    return ra;
+  }
+  function ghepViet(cau, viet) { // -> so cau ghep duoc
+    var n = 0;
+    if (!viet.length) return 0;
+    if (viet.every(function (v) { return v.s != null; }) && cau.some(function (c) { return c.s > 0; })) {
+      var gom = {};
+      viet.forEach(function (v) { // cau co dau gan nhat, lech toi da 2 giay; khong thi cau dang chua moc do
+        var tot = -1, xa = 99;
+        cau.forEach(function (c, i) { var x = Math.abs(c.s - v.s); if (x < xa) { xa = x; tot = i; } });
+        if (xa > 2) { tot = -1; cau.forEach(function (c, i) { if (c.s <= v.s && v.s < c.e) tot = i; }); }
+        if (tot >= 0) (gom[tot] || (gom[tot] = [])).push(v.t);
+      });
+      Object.keys(gom).forEach(function (i) { cau[i].vi = gom[i].join(' '); n++; });
+    } else cau.forEach(function (c, i) { if (viet[i]) { c.vi = viet[i].t; n++; } });
+    return n;
+  }
   $('soTach').addEventListener('click', function () {
     var moi = tach($('soLoiThoai').value), nut = this;
     if (!moi.length) { bao('Chưa thấy câu tiếng Trung nào trong ô lời thoại.', true); return; }
@@ -163,12 +201,17 @@
       bai.cau.forEach(function (c, i) { // ban chep loi YouTube chi co gio bat dau: het cau = dau cau sau
         var n = bai.cau[i + 1];
         if (c.e > c.s) return;
-        if (n && n.s > c.s) c.e = n.s; else if (!n && c.s) c.e = c.s + 4;
+        if (n && n.s > c.s) c.e = lam1(Math.min(n.s, c.s + Math.max(5, Array.from(c.zh).length * 0.9))); else if (!n && c.s) c.e = c.s + 4; // nhac dao dai: khong keo cau toi tan cau sau
       });
+      var viet = tachViet($('soLoiViet').value), khop = ghepViet(bai.cau, viet), gio = bai.cau.every(function (c) { return c.e > c.s; });
       dang = 0; sua = true; moMay(); veCau();
-      bao('Đã tách ' + bai.cau.length + ' câu. ' + (bai.vid || bai.mp4 ? 'Cô xem lại pinyin những chữ nhiều âm; ô đỏ là chỗ còn trống.' : 'Cô dán link YouTube ở mục 1 để lấy mốc giờ.'));
+      bao('Đã tách ' + bai.cau.length + ' câu' + (khop ? ', ghép ' + khop + ' câu tiếng Việt' : '') + '. ' + (!(bai.vid || bai.mp4) ? 'Cô dán link YouTube ở mục 1 để lấy mốc giờ.' : gio ? 'Mốc giờ đã đủ. Cô nghe thử vài câu ở mục 3 rồi bấm Lưu bài.' : 'Cô lấy mốc giờ ở mục 3 rồi bấm Lưu bài.'));
     }).catch(function (e) { bao(e.message, true); }).then(function () { nut.disabled = false; });
   });
+
+  // dan xong la tu tach (bai chua co cau nao, hoac dan loi Viet cho bai da tach)
+  $('soLoiThoai').addEventListener('paste', function () { if (!bai.cau.length) setTimeout(function () { $('soTach').click(); }, 60); });
+  $('soLoiViet').addEventListener('paste', function () { if (bai.cau.length) setTimeout(function () { $('soTach').click(); }, 60); });
 
   function oChu(c, x, k) {
     function o(loai, ten) { return '<input data-k="' + loai + '" data-n="' + k + '" value="' + esc(c[loai][k]) + '" aria-label="' + ten + ' của ' + x + '"' + (c[loai][k] ? '' : ' class="trong"') + '>'; }
@@ -257,8 +300,8 @@
 
   $('soCua').addEventListener('submit', function (e) {
     e.preventDefault(); sessionStorage.setItem(KHOA, $('soMk').value); $('soMk').value = '';
-    taiDs().catch(function (er) { var l = $('soCuaLoi'); l.hidden = false; l.textContent = er.message; });
+    taiDs().then(moTheoDiaChi).catch(function (er) { var l = $('soCuaLoi'); l.hidden = false; l.textContent = er.message; });
   });
-  if (sessionStorage.getItem(KHOA)) taiDs().catch(function () { /* da hien cua */ }); else hien('soCua');
-  window.__so = { tach: tach, datMay: function (m) { may = m; }, bai: function () { return bai; }, dang: function () { return dang; } }; // cho kiem thu
+  if (sessionStorage.getItem(KHOA)) taiDs().then(moTheoDiaChi).catch(function () { /* da hien cua */ }); else hien('soCua');
+  window.__so = { tach: tach, tachViet: tachViet, datMay: function (m) { may = m; }, bai: function () { return bai; }, dang: function () { return dang; } }; // cho kiem thu
 })();

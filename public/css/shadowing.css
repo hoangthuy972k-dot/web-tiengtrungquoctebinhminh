@@ -147,6 +147,7 @@
 .so-hop label { display: grid; gap: 5px; font-weight: 700; font-size: 0.92rem; color: var(--color-gray-800); }
 .so-hop :is(input:not([type="checkbox"]), select, textarea) { box-sizing: border-box; width: 100%; min-height: 44px; padding: 9px 12px; border: 2px solid var(--color-gray-300); border-radius: 11px; background: #fff; color: var(--color-gray-900); font: 500 1rem/1.5 var(--font-latin); }
 .so-hop textarea { resize: vertical; }
+.so-hai { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
 .so-o { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 14px; }
 .so-rong { grid-column: 1 / -1; }
 .so-hop label.so-tich { display: flex; align-items: center; gap: 9px; min-height: 44px; grid-column: 1 / -1; }

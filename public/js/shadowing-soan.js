@@ -96,9 +96,31 @@
     }).catch(function (e) { bao(e.message, true); });
   });
 
-  // Nhận 3 kiểu dán: mỗi câu một dòng · bản chép lời YouTube (dòng giờ "1:05" rồi dòng chữ) · file .srt
+  // Nhận 4 kiểu dán: mỗi câu một dòng · bản chép lời YouTube (dòng giờ "1:05" rồi dòng chữ) · file .srt · lời nhạc .lrc
   function docGio(s) { return s.replace(',', '.').split(':').map(Number).reduce(function (a, x) { return a * 60 + x; }, 0); }
+  function tachLrc(txt) {
+    var moc = [];
+    txt.split('\n').forEach(function (d) {
+      var g = [], m, re = /^\s*\[(\d{1,3}:\d{2}(?:[.:]\d{1,3})?)\]/;
+      while ((m = d.match(re))) { g.push(docGio(m[1].replace(/^(\d+:\d+):/, '$1.'))); d = d.slice(m[0].length); }
+      d = d.replace(/<\d+:\d+(\.\d+)?>/g, '').trim();
+      g.forEach(function (s) { moc.push({ s: s, d: d }); });
+    });
+    moc.sort(function (a, b) { return a.s - b.s; });
+    var ra = [];
+    moc.forEach(function (x, i) {
+      var truoc = ra[ra.length - 1], n = moc[i + 1];
+      if (!HAN.test(x.d)) { if (truoc && Math.abs(truoc.s - x.s) < 0.05 && x.d) truoc.vi = x.d; else if (truoc && truoc._i === i - 1) truoc.e = x.s; return; }
+      if (/^(作?词|作?曲|编曲|演唱|歌手|制作|词曲|原唱)[^，。]{0,8}[:：]/.test(x.d)) return; // dong ghi ten nguoi sang tac
+      while (n && n.s - x.s < 0.05) n = moc[moc.indexOf(n) + 1];
+      var k = x.d.indexOf('|');
+      ra.push({ zh: (k < 0 ? x.d : x.d.slice(0, k)).trim(), vi: k < 0 ? '' : x.d.slice(k + 1).trim(), s: x.s, e: Math.min(n ? n.s : x.s + 5, x.s + 12), _i: i });
+    });
+    ra.forEach(function (c) { delete c._i; });
+    return ra;
+  }
   function tach(txt) {
+    if (/^\s*\[\d{1,3}:\d{2}([.:]\d{1,3})?\]/m.test(txt)) return tachLrc(txt.replace(/\r/g, ''));
     var ra = [], cho = null;
     txt.replace(/\r/g, '').split('\n').forEach(function (d) {
       d = d.replace(/<[^>]+>/g, '').trim(); if (!d) return;

@@ -102,6 +102,138 @@ module.exports = [
 140.6|148.6|他心想：下次去超市，我一定要先检查有没有带钱。|Cậu thầm nghĩ: lần sau đi siêu thị, nhất định mình phải kiểm tra trước xem có mang tiền không.`,
   },
   {
+    id: 'daju-pisa', loai: 'truyen', cap: 'HSK 1–2', zh: '大橘想吃披萨', vi: 'Mèo Đại Quất muốn ăn pizza',
+    vid: 'psrU_TaCy5o', kenh: 'Encounter China Stories', phep: 'CC BY',
+    cau: `
+0.4|3.4|大橘想吃披萨。|Đại Quất muốn ăn pizza.
+3.6|4.8|叮咚！|Kính coong!
+5.5|7.6|门铃响了。|Chuông cửa reo.
+8.3|11.8|大橘在沙发上睡觉。|Đại Quất đang ngủ trên ghế sô-pha.
+12.5|15.0|它听见了声音。|Nó nghe thấy tiếng động.
+15.7|18.7|大橘睁开眼睛。|Đại Quất mở mắt ra.
+18.8|20.8|它很高兴。|Nó rất vui.
+21.3|24.9|它知道有好吃的了。|Nó biết là có đồ ngon rồi.
+25.0|27.5|阿明回来了。|A Minh về rồi.
+28.0|31.2|阿明手里有披萨。|Trên tay A Minh có pizza.
+31.8|33.9|披萨很香。|Pizza rất thơm.
+34.1|37.3|大橘闻到了香味。|Đại Quất ngửi thấy mùi thơm.
+38.0|41.0|大橘想吃披萨。|Đại Quất muốn ăn pizza.
+41.1|44.5|它从沙发上跳下来，|Nó nhảy từ trên ghế sô-pha xuống,
+45.1|47.9|跑到阿明旁边。|chạy đến bên cạnh A Minh.
+48.0|51.4|大橘看着披萨盒子。|Đại Quất nhìn hộp pizza.
+51.5|54.1|“喵呜，喵呜！”|“Meo, meo!”
+54.3|58.8|阿明说：“大橘，别急，|A Minh nói: “Đại Quất, đừng vội,
+59.4|62.0|这是我的晚饭。”|đây là bữa tối của tao.”
+62.1|64.9|阿明去厨房了。|A Minh vào bếp rồi.
+65.1|67.8|大橘跳上桌子。|Đại Quất nhảy lên bàn.
+67.9|71.3|它想打开披萨盒子。|Nó muốn mở hộp pizza.
+71.4|74.2|盒子开了一点。|Hộp hé ra một chút.
+75.0|77.8|大橘看见了披萨。|Đại Quất nhìn thấy pizza rồi.
+77.9|80.4|披萨很好吃。|Pizza rất ngon.
+81.1|83.7|大橘很想吃。|Đại Quất rất muốn ăn.
+83.8|86.2|阿明回来了。|A Minh quay lại.
+86.3|91.1|阿明说：“大橘，不可以！”|A Minh nói: “Đại Quất, không được!”
+91.4|94.0|大橘停止动作。|Đại Quất dừng lại.
+94.1|96.3|它看着阿明。|Nó nhìn A Minh.
+96.7|100.7|“喵呜！”它有一点难过。|“Meo!” Nó hơi buồn.
+100.8|103.0|阿明笑着说：|A Minh cười nói:
+103.1|106.9|“好吧，给你一小块。”|“Thôi được, cho mày một miếng nhỏ.”
+107.0|111.2|阿明给了大橘一小块披萨。|A Minh cho Đại Quất một miếng pizza nhỏ.
+111.3|113.7|大橘很高兴。|Đại Quất rất vui.
+114.3|116.6|它咬住披萨，|Nó ngoạm lấy miếng pizza,
+117.1|119.7|跑到自己的窝里，|chạy về ổ của mình,
+119.8|123.8|然后开心地吃了起来。|rồi vui vẻ ăn.
+123.9|126.5|大橘很高兴。|Đại Quất rất vui.
+127.1|131.2|它吃到了一小块好吃的披萨。|Nó đã được ăn một miếng pizza nhỏ thật ngon.`,
+  },
+  {
+    id: 'nanwang-shengri', loai: 'truyen', cap: 'HSK 3–4', zh: '难忘的生日', vi: 'Sinh nhật khó quên',
+    vid: 'D5Xo_bOoHSM', kenh: 'Encounter China Stories', phep: 'CC BY',
+    cau: `
+0.2|2.0|难忘的生日。|Sinh nhật khó quên.
+2.1|5.9|今天是麦克的生日。|Hôm nay là sinh nhật của Mike.
+6.2|9.1|早上，他睁开眼睛。|Buổi sáng, cậu mở mắt.
+9.5|12.0|窗外阳光灿烂，|Ngoài cửa sổ nắng rực rỡ,
+12.3|15.6|鸟儿在树上啾啾叫。|chim hót líu lo trên cây.
+16.2|22.3|“今天是我的生日！”麦克心里高兴地想。|“Hôm nay là sinh nhật mình!” Mike vui vẻ nghĩ thầm.
+22.5|25.7|“朋友们会送我礼物吗？|“Các bạn có tặng quà mình không nhỉ?
+26.0|28.5|会吃大蛋糕吗？”|Có được ăn bánh kem to không?”
+28.7|33.5|他一边刷牙，一边开心地哼着歌。|Cậu vừa đánh răng vừa vui vẻ ngân nga hát.
+34.0|37.3|可是，一整天过去了，|Nhưng cả một ngày trôi qua,
+37.6|41.6|朋友们好像都忘了他的生日。|bạn bè hình như đều quên sinh nhật cậu.
+41.9|45.5|下午的汉语课结束了。|Giờ tiếng Trung buổi chiều đã tan.
+45.6|50.9|王林、小美他们笑着说了“再见”，|Vương Lâm, Tiểu Mỹ và mọi người cười nói “tạm biệt”,
+51.1|53.4|就各自回家了，|rồi ai về nhà nấy,
+53.6|56.9|一个字也没提生日的事。|không nhắc một chữ nào đến chuyện sinh nhật.
+57.0|61.9|麦克慢慢走回自己小小的公寓。|Mike chầm chậm đi về căn hộ nho nhỏ của mình.
+62.2|68.5|心里空落落的，像被风吹走的落叶。|Lòng trống trải, như chiếc lá rụng bị gió thổi bay.
+68.9|72.8|他打开门，房间里很安静，|Cậu mở cửa, trong phòng rất yên tĩnh,
+73.0|77.1|只有窗外的路灯亮了起来。|chỉ có ngọn đèn đường ngoài cửa sổ sáng lên.
+77.3|84.8|“可能今年没人记得了。”麦克小声对自己说，|“Chắc năm nay không ai nhớ rồi.” Mike khẽ nói với mình,
+84.9|87.8|心里有点酸酸的。|trong lòng hơi chua xót.
+88.2|91.8|他打开冰箱，想找点吃的。|Cậu mở tủ lạnh, định tìm chút gì ăn.
+91.9|97.3|突然，“咚咚咚”，门被用力敲响了。|Bỗng “cốc cốc cốc”, cửa bị gõ thật mạnh.
+97.4|100.2|声音又急又快。|Tiếng gõ vừa gấp vừa nhanh.
+100.4|103.7|麦克疑惑地打开门。|Mike ngạc nhiên mở cửa.
+104.1|106.1|“生日快乐！”|“Chúc mừng sinh nhật!”
+106.3|114.3|门口站着王林、小美，还有好几个汉语班的同学。|Đứng ở cửa là Vương Lâm, Tiểu Mỹ và mấy bạn cùng lớp tiếng Trung nữa.
+114.4|121.6|大家脸上都是大大的笑容，像突然点亮的灯。|Trên mặt ai cũng là nụ cười thật tươi, như ngọn đèn bỗng bừng sáng.
+122.1|127.0|王林手里捧着一个热乎乎的大碗，|Vương Lâm bưng trên tay một bát to nóng hổi,
+127.2|129.8|白气直往上冒。|hơi trắng bốc lên nghi ngút.
+129.9|136.9|“快看，长寿面！又长又顺，祝你健康长寿！”|“Nhìn này, mì trường thọ! Vừa dài vừa suôn, chúc cậu khỏe mạnh sống lâu!”
+137.3|143.3|那面条的香味，暖暖地扑到麦克脸上。|Mùi thơm của mì ấm áp phả lên mặt Mike.
+143.7|148.5|“还有我们！”小美和另一个同学|“Còn bọn tớ nữa!” Tiểu Mỹ và một bạn khác
+148.8|155.7|笑着从身后捧出一盆绿油油的小植物，|cười, bưng từ sau lưng ra một chậu cây nhỏ xanh mướt,
+156.1|158.8|叶子又嫩又亮。|lá vừa non vừa bóng.
+159.1|162.5|“送你一盆小幸福树，|“Tặng cậu một chậu cây hạnh phúc nhỏ,
+162.7|168.1|以后你的房间就有绿色朋友了！”|từ nay phòng cậu có người bạn màu xanh rồi!”
+168.3|171.2|麦克小心地接过来，|Mike cẩn thận đón lấy,
+171.5|175.9|指尖触到清凉湿润的泥土，|đầu ngón tay chạm vào lớp đất mát ẩm,
+176.3|181.5|心里的冷清一下子被驱散了。|nỗi cô quạnh trong lòng phút chốc tan biến.
+181.6|183.8|“我们还有礼物！”|“Bọn tớ còn quà nữa!”
+184.0|190.9|班长笑着拿出一个长长的、卷起来的纸筒。|Lớp trưởng cười, lấy ra một ống giấy dài cuộn lại.
+191.0|197.5|大家轻轻拉开，原来是一幅漂亮的卷轴！|Mọi người nhẹ nhàng mở ra, thì ra là một bức thư pháp cuộn rất đẹp!
+197.7|202.2|上面用毛笔写着大大的汉字：|Trên đó viết những chữ Hán thật to bằng bút lông:
+202.6|207.1|“麦克，生日快乐，天天开心！”|“Mike, sinh nhật vui vẻ, ngày nào cũng vui!”
+207.5|212.0|麦克一个字一个字认真地读着。|Mike chăm chú đọc từng chữ một.
+212.3|217.1|那些黑色的墨迹仿佛带着温度，|Những nét mực đen ấy dường như mang theo hơi ấm,
+217.2|220.2|暖暖地流进心里。|ấm áp chảy vào lòng.
+220.7|226.0|他抬起头，看着朋友们真诚的笑脸，|Cậu ngẩng đầu, nhìn những gương mặt tươi cười chân thành của bạn bè,
+226.2|232.4|鼻子突然有点发酸，声音也轻轻抖了。|sống mũi bỗng cay cay, giọng cũng khẽ run.
+232.9|235.8|“谢谢，谢谢你们！|“Cảm ơn, cảm ơn các cậu!
+235.9|239.9|这面条好香！这棵树真好看！|Mì thơm quá! Cái cây này đẹp thật!
+241.0|243.5|这字写得真漂亮！”|Chữ này viết đẹp thật!”
+244.4|250.8|那天晚上，小小的房间挤满了朋友的笑声。|Tối hôm đó, căn phòng nhỏ đầy ắp tiếng cười của bạn bè.
+251.1|256.9|大家热热闹闹的，吃着香喷喷的长寿面，|Mọi người rôm rả ăn mì trường thọ thơm phức,
+257.8|260.6|聊着有趣的事。|kể những chuyện thú vị.
+261.0|265.0|虽然没有大大的奶油蛋糕，|Tuy không có bánh kem to,
+265.3|272.0|但麦克觉得，这碗热汤面暖到了他的胃，|nhưng Mike thấy bát mì nước nóng này làm ấm bụng cậu,
+272.4|275.2|更暖透了他的心。|và càng làm ấm cả trái tim cậu.
+275.5|283.6|窗台上，那盆“新朋友”在灯光下舒展着嫩绿的叶子。|Trên bệ cửa sổ, “người bạn mới” xòe những chiếc lá xanh non dưới ánh đèn.
+284.1|288.9|卷轴上的字静静地散发着暖意。|Những con chữ trên bức thư pháp lặng lẽ tỏa hơi ấm.
+289.2|294.5|朋友们离开时，月亮已经升得老高，|Khi bạn bè ra về, trăng đã lên rất cao,
+294.7|298.1|像一个温柔的大灯笼。|như một chiếc đèn lồng lớn dịu dàng.
+298.2|305.1|麦克抱着那盆小小的“绿色朋友”，站在窗边。|Mike ôm chậu “bạn xanh” nho nhỏ, đứng bên cửa sổ.
+305.4|311.8|原来，最珍贵的礼物，不是盒子里的惊喜，|Thì ra món quà quý nhất không phải điều bất ngờ trong chiếc hộp,
+311.9|317.5|而是用心意亲手捧到你面前的热汤，|mà là bát nước nóng được bưng đến trước mặt bằng cả tấm lòng,
+317.7|324.3|生长的绿意，和那些墨香里藏不住的惦记。|là sắc xanh đang lớn, và nỗi nhớ mong không giấu được trong hương mực.
+324.7|331.7|他们微小，却足以点亮一个异乡人最深的夜空。|Chúng nhỏ bé, nhưng đủ thắp sáng bầu đêm sâu nhất của một người xa quê.
+332.1|337.8|这个晚上，面条的热气、植物的清新，|Tối nay, hơi nóng của mì, sự tươi mát của cây,
+337.9|345.5|还有墨迹的暖意，成了他最难忘的生日记忆。|cùng hơi ấm của nét mực, đã thành ký ức sinh nhật khó quên nhất của cậu.`,
+  },
+  // Bai hat co ban quyen: chi phat video, KHONG chep loi vao web. Co muon co phu de tung cau thi tu dan loi o /shadowing-soan.
+  { id: 'tiao-lou-ji', loai: 'hat', cap: 'HSK 4+', zh: '跳楼机', vi: 'Tháp rơi tự do', vid: 'HegSBovl24I', kenh: 'Sony Music China · LBI利比', dai: 202, cc: 'vi', cau: '' },
+  { id: 'ke-bu-ke-yi', loai: 'hat', cap: 'HSK 4+', zh: '可不可以', vi: 'Có thể hay không', vid: 'UrUtaMQVEOc', kenh: 'Huazi Produces · 张紫豪', dai: 239, cau: '' },
+  { id: 'gaobai-qiqiu', loai: 'hat', cap: 'HSK 4+', zh: '告白气球', vi: 'Bong bóng tỏ tình', vid: 'bu7nU9Mhpyo', kenh: '周杰倫 Jay Chou', dai: 216, ghi: 'Chữ trong video là chữ phồn thể.', cau: '' },
+  { id: 'xiao-xingyun', loai: 'hat', cap: 'HSK 4+', zh: '小幸运', vi: 'May mắn nhỏ bé', vid: 'Kg-mW8SyNVg', kenh: '20th Century Studios · 田馥甄', dai: 289, ghi: 'Chữ trong video là chữ phồn thể.', cau: '' },
+  { id: 'tonghua', loai: 'hat', cap: 'HSK 3–4', zh: '童话', vi: 'Đồng thoại (Truyện cổ tích)', vid: 'bBcp_ljCBGU', kenh: '滾石唱片 Rock Records · 光良', dai: 457, cc: 'vi', ghi: 'Chữ trong video là chữ phồn thể.', cau: '' },
+  { id: 'pengyou', loai: 'hat', cap: 'HSK 3–4', zh: '朋友', vi: 'Bạn bè', vid: '9M6vpNH-g_k', kenh: '滾石愛情故事 · 周华健', dai: 309, ghi: 'Chữ trong video là chữ phồn thể.', cau: '' },
+  { id: 'ningxia', loai: 'hat', cap: 'HSK 3–4', zh: '宁夏', vi: 'Mùa hè yên bình', vid: 'OxtZF0WGXtE', kenh: '滾石愛情故事 · 梁静茹', dai: 207, ghi: 'Chữ trong video là chữ phồn thể.', cau: '' },
+  { id: 'duibuqi-zhongwen', loai: 'hat', cap: 'HSK 1–2', zh: '对不起我的中文不好', vi: 'Xin lỗi, tiếng Trung của tôi không tốt', vid: '2XTBwvi0h2E', kenh: 'Transition 前進樂團', dai: 227, ghi: 'Chữ trong video là chữ phồn thể.', cau: '' },
+  { id: 'zhe-shi-wo-de-xin', loai: 'hat', cap: 'HSK 1–2', zh: '这是我的心', vi: 'Đây là trái tim tôi', vid: 'HB-QFRJrty4', kenh: 'Conversational Chinese', cau: '' },
+  { id: 'wo-de-mei-yi-tian', loai: 'hat', cap: 'HSK 1–3', zh: '我的每一天', vi: 'Mỗi ngày của tôi', vid: 'k3JKXv9cXXw', kenh: 'Conversational Chinese', cau: '' },
+  { id: 'xia-yu-yihou', loai: 'hat', cap: 'HSK 3', zh: '下雨以后', vi: 'Sau cơn mưa', vid: 'n6IP8gHoRE0', kenh: 'Learn Chinese with Songs', cau: '' },
+  {
     id: 'shuidiao-getou', loai: 'hat', cap: 'Nâng cao', zh: '水调歌头·明月几时有', vi: 'Trăng sáng có từ bao giờ',
     vid: 'RcR00xrE_OM', kenh: '诗歌新韵', phep: 'CC BY', ghi: 'Lời là bài từ của Tô Thức 苏轼 (năm 1076). Chữ cổ khó hơn HSK 2–3, em hát theo cho quen âm là được.',
     tu: 85, cau: `
@@ -111,8 +243,4 @@ module.exports = [
 110.0|117.8|不应有恨，何事长向别时圆？人有悲欢离合，月有阴晴圆缺，|Trăng hẳn chẳng oán hờn, cớ sao cứ tròn lúc người chia xa? Người có buồn vui tan hợp, trăng có mờ tỏ tròn khuyết,
 118.0|126.5|此事古难全。但愿人长久，千里共婵娟。|chuyện ấy xưa nay khó vẹn toàn. Chỉ mong người còn mãi, ngàn dặm cùng ngắm trăng thanh.`,
   },
-  // Bai hat co ban quyen: chi phat video, KHONG chep loi vao web. Co muon co phu de tung cau thi tu dan loi o /shadowing-soan.
-  { id: 'zhe-shi-wo-de-xin', loai: 'hat', cap: 'HSK 1–2', zh: '这是我的心', vi: 'Đây là trái tim tôi', vid: 'HB-QFRJrty4', kenh: 'Conversational Chinese', cau: '' },
-  { id: 'wo-de-mei-yi-tian', loai: 'hat', cap: 'HSK 1–3', zh: '我的每一天', vi: 'Mỗi ngày của tôi', vid: 'k3JKXv9cXXw', kenh: 'Conversational Chinese', cau: '' },
-  { id: 'xia-yu-yihou', loai: 'hat', cap: 'HSK 3', zh: '下雨以后', vi: 'Sau cơn mưa', vid: 'n6IP8gHoRE0', kenh: 'Learn Chinese with Songs', cau: '' },
 ];

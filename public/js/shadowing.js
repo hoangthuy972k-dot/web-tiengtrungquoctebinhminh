@@ -49,7 +49,9 @@
       $('shHai').classList.toggle('khong-loi', !b.cau.length); $('shHoc').classList.toggle('sh-hoc-trong', !b.cau.length);
       $('shNguon').innerHTML = (b.ghi ? esc(b.ghi) + '<br>' : '') + (b.vid ? 'Video: <a href="https://www.youtube.com/watch?v=' + esc(b.vid) + '" target="_blank" rel="noopener">' + esc(b.kenh || 'YouTube') + '</a>' + (b.phep ? ' (giấy phép ' + esc(b.phep) + ')' : '') : '');
       veDsCau();
-      if (b.cau.length) chonCau(0); else { $('shCau').innerHTML = '<p class="sh-cho">Bài này chưa có lời từng câu. Em bấm phát rồi đọc chữ trong video và hát theo nhé.</p>'; $('shGio').textContent = ''; }
+      if (b.cau.length) chonCau(0); else { $('shCau').innerHTML = '<p class="sh-cho">' + (b.cc === 'vi' ? 'Chữ Hán có sẵn trong hình, dòng phụ đề bên dưới là lời dịch tiếng Việt. Em nhìn chữ rồi hát theo nhé.' : 'Bài này chưa có lời từng câu. Em nhìn chữ trong video rồi hát theo nhé.') + '</p>'; $('shTruoc').disabled = $('shSau').disabled = false; }
+      nutTua(!b.cau.length);
+      $('shTruoc').setAttribute('aria-label', b.cau.length ? 'Câu trước' : 'Lùi 5 giây'); $('shSau').setAttribute('aria-label', b.cau.length ? 'Câu sau' : 'Tới 5 giây');
       may = ShMay.tao($('shVideo'), b, { nhip: nhip, doi: doiPhat, loi: function (chu) { var l = $('shLoi'); l.hidden = false; l.textContent = chu; } });
       if (caiDat.toc !== 1) may.tocDo(caiDat.toc);
       doiPhat(false);
@@ -149,6 +151,9 @@
     [].forEach.call(document.querySelectorAll('[data-toc]'), function (n) { n.setAttribute('aria-pressed', +n.getAttribute('data-toc') === caiDat.toc); });
     ghi('hyv_shadowing', caiDat);
   }
+  var HINH_TUA = [$('shTruoc').innerHTML, $('shSau').innerHTML];
+  function nutTua(co) { $('shTruoc').innerHTML = co ? '<b>−5s</b>' : HINH_TUA[0]; $('shSau').innerHTML = co ? '<b>+5s</b>' : HINH_TUA[1]; }
+  function tua(n) { if (may) may.den(Math.max(0, may.luc() + n)); } // bai chua co loi: tua 5 giay
   function phatDung() {
     if (!may) return;
     if (may.dangPhat()) { motDoan = false; may.dung(); return; }
@@ -157,8 +162,8 @@
     may.phat();
   }
   $('shPhat').addEventListener('click', phatDung);
-  $('shTruoc').addEventListener('click', function () { if (chon > 0) phatCau(chon - 1); });
-  $('shSau').addEventListener('click', function () { if (bai && chon < bai.cau.length - 1) phatCau(chon + 1); });
+  $('shTruoc').addEventListener('click', function () { if (bai && !bai.cau.length) tua(-5); else if (chon > 0) phatCau(chon - 1); });
+  $('shSau').addEventListener('click', function () { if (bai && !bai.cau.length) tua(5); else if (bai && chon < bai.cau.length - 1) phatCau(chon + 1); });
   $('shDungCau').addEventListener('click', function () { caiDat.dungCau = caiDat.dungCau ? 0 : 1; if (caiDat.dungCau) caiDat.lap = 0; veCaiDat(); });
   $('shLap').addEventListener('click', function () { caiDat.lap = caiDat.lap ? 0 : 1; if (caiDat.lap) caiDat.dungCau = 0; veCaiDat(); });
   $('shVe').addEventListener('click', function () { location.hash = ''; });

@@ -28,7 +28,7 @@ module.exports = function (app, d) {
     return them.concat(SAN.filter((b) => !ma.has(b.id)).map((b) => Object.assign({ san: 1 }, b)));
   }
   const SAN_MA = new Set(SAN.map((b) => b.id));
-  const gon = (b) => ({ id: b.id, loai: b.loai, cap: b.cap, zh: b.zh, vi: b.vi, vid: b.vid, mp4: b.mp4, kenh: b.kenh, so: (b.cau || []).length, dai: (b.cau || []).length ? b.cau[b.cau.length - 1].e - (b.tu || 0) : 0 });
+  const gon = (b) => ({ id: b.id, loai: b.loai, cap: b.cap, zh: b.zh, vi: b.vi, vid: b.vid, mp4: b.mp4, kenh: b.kenh, so: (b.cau || []).length, dai: b.dai || ((b.cau || []).length ? b.cau[b.cau.length - 1].e - (b.tu || 0) : 0) });
 
   app.get('/api/shadowing', d.asyncRoute(async (req, res) => {
     res.json({ bai: (await tatCa()).filter((b) => !b.an).map(gon) });
@@ -73,6 +73,7 @@ module.exports = function (app, d) {
     else loi('Thiếu link video YouTube.');
     if (!r.zh) loi('Thiếu tên bài bằng chữ Hán.');
     const tu = giay(x.tu); if (tu) r.tu = tu;
+    if (/^[a-zA-Z-]{2,10}$/.test(String(x.cc || ''))) r.cc = x.cc; // ngon ngu phu de YouTube bat san khi bai chua co loi
     r.cau = (Array.isArray(x.cau) ? x.cau : []).slice(0, MAX_CAU).map((c) => {
       const zh = chuoi(c && c.zh, MAX_CHU), n = [...zh].length;
       const cot = (a, m) => Array.from({ length: n }, (_, i) => chuoi(Array.isArray(a) ? a[i] : '', m));

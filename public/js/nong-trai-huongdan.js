@@ -117,7 +117,7 @@ window.NT_HUONGDAN = {
       meo: 'Làm nhanh không tốn xu — chỉ cần em thuộc bài. Trả lời sai thì đợi 3 phút rồi thử lại.', mo: { bang: 'kt-xuong' } },
     nhancong: { ten: 'Nhân công 雇工 (gùgōng)', ic: '👷', nhom: 'sx', tn: 'nc', tom: 'Thuê người thu hoạch, chăn nuôi, vận chuyển, tưới nước, cho ăn.',
       de: 'Thuê người làm giúp những việc lặp lại trên nông trại.',
-      buoc: [['🧑‍🌾', 'Chọn việc rồi bấm “Thuê” (tiền thuê 40 xu): thu hoạch, chăn nuôi, vận chuyển, tưới nước hoặc cho ăn.'], ['💰', 'Lương mỗi ngày làm việc: 10–15 xu. Cấp 7 thuê 1 người, cấp 9: 2, cấp 11: 3, cấp 15: 4, cấp 20: 5.'], ['📚', 'Họ chỉ đi làm vào ngày em học đủ 10 sao. Ngày em chưa học, họ nghỉ phép và không lấy lương.'], ['😊', 'Xem tâm trạng và sổ công việc ở bảng Quản lý. Không trả được lương thì họ buồn, buồn quá sẽ nghỉ việc.']],
+      buoc: [['🧑‍🌾', 'Chọn việc rồi bấm “Thuê” (tiền thuê 40 xu): thu hoạch, chăn nuôi, vận chuyển, tưới nước hoặc cho ăn.'], ['💰', 'Lương mỗi ngày làm việc: 10–15 xu. Cấp 7 thuê 1 người, cấp 20: 5, cấp 40: 7, cấp 60: 10, cấp 80: 12.'], ['📚', 'Họ chỉ đi làm vào ngày em học đủ 10 sao. Ngày em chưa học, họ nghỉ phép và không lấy lương.'], ['😊', 'Xem tâm trạng và sổ công việc ở bảng Quản lý. Không trả được lương thì họ buồn, buồn quá sẽ nghỉ việc.']],
       meo: 'Người tưới nước tưới tối đa 20 ô, người cho ăn cho tối đa 15 con mỗi ngày, nhưng không được kinh nghiệm. Em tự tưới / cho ăn bằng cách trả lời câu hỏi thì vừa được kinh nghiệm vừa ôn bài.', mo: { bang: 'kt-nc' } },
     xuatkhau: { ten: 'Xuất khẩu 出口 (chūkǒu)', ic: '🚚', nhom: 'sx', tn: 'xk', tom: 'Chở hàng tới các vùng đất, lời thêm 20–60%.',
       de: 'Bán hàng sang 6 vùng đất trên Bản đồ phiêu lưu với giá cao hơn.',

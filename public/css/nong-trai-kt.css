@@ -156,8 +156,16 @@ button.kt-o:hover { transform: translateY(-2px); background: #fffbef; }
 .kt-nc-hoc { padding: 10px 12px; border-radius: 14px; border: 3px solid var(--vien); background: #ffe9e4; font-weight: 700; margin-bottom: 10px; }
 .kt-nc-hoc.du { background: #e3f6d9; }
 .kt-nc-ds { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
-.kt-nc { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border-radius: 18px; background: #fff; border: 3px solid var(--vien); box-shadow: 0 4px 0 var(--vien); }
+.kt-nc-dau { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0 2px 10px; }
+.kt-nc-dau > b { font-size: 1.05rem; font-weight: 900; }
+.kt-nc-dau small { color: var(--mo); font-weight: 700; }
+.kt-nc-dau .nt-nut { margin-left: auto; }
+.kt-nc { position: relative; display: flex; gap: 10px; align-items: flex-start; padding: 10px; border-radius: 18px; background: #fff; border: 3px solid var(--vien); box-shadow: 0 4px 0 var(--vien); }
 .kt-nc > div { flex: 1; min-width: 0; }
+/* nut Cho nghi nam o goc: chu khong bi ep thanh cot hep */
+.kt-nc > .nt-nut { position: absolute; top: 8px; right: 8px; }
+.kt-nc > div > small { display: block; line-height: 1.2; }
+.kt-nc > div > b { display: block; padding-right: 88px; }
 .kt-nc b { font-family: 'Noto Serif SC', serif; font-size: 1.1rem; }
 .kt-nc p { margin: 2px 0; font-size: 0.86rem; font-weight: 600; }
 .kt-nc-tt { display: inline-block; padding: 1px 8px; border-radius: 999px; border: 2px solid var(--vien); font-size: 0.78rem !important; }

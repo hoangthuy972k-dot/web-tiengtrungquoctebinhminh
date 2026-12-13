@@ -611,10 +611,13 @@
     var hocDu = d.homNay >= d.sao;
     var html = N.htmlGt('nc') + '<div class="kt-nc-hoc ' + (hocDu ? 'du' : '') + '">' + (hocDu ? '✔ Hôm nay em đã học ' + d.homNay + ' sao — nhân công đi làm.' :
       '📚 Hôm nay em mới học ' + d.homNay + '/' + d.sao + ' sao — nhân công đang nghỉ phép (không lấy lương). Học đủ ' + d.sao + ' sao để họ đi làm!') + '</div>';
+    var conCho = d.toiDa - d.ds.length, moc = (d.capMo || []).filter(function (x) { return x[0] > N.capEm(); })[0];
+    html += '<div class="kt-nc-dau"><b>Đang thuê ' + d.ds.length + '/' + d.toiDa + ' người</b>' + (moc ? '<small>Lên cấp ' + moc[0] + ' thuê được ' + moc[1] + ' người</small>' : '') +
+      (conCho > 0 && d.ds.length ? '<button type="button" class="nt-nut nt-nut-nho nt-nut-xanh" data-nc-them>+ Thuê thêm</button>' : '') + '</div>';
     html += '<div class="kt-nc-ds">' + d.ds.map(function (w) {
       var vt = d.vt[w.vt], st = TT_NC[w.hom.tt] || TT_NC[''], vui = Math.max(0, Math.min(100, w.vui || 0));
       var av = '';
-      if (window.NhanVat) { var cf = NhanVat.macDinh(w.av); cf = NhanVat.doiGioiTinh(cf, /^(大壮|小虎|老陈|阿福)$/.test(w.ten.zh) ? 'nam' : ''); cf.mu = w.vt === 'thu' || w.vt === 'tuoi' ? 'nonla' : w.vt === 'van' ? 'luoi' : cf.mu; av = NhanVat.svg(cf); }
+      if (window.NhanVat) { var cf = NhanVat.macDinh(w.av); cf = NhanVat.doiGioiTinh(cf, /^(大壮|小虎|老陈|阿福|阿强|老王|大山|小龙|老李)$/.test(w.ten.zh) ? 'nam' : ''); cf.mu = w.vt === 'thu' || w.vt === 'tuoi' ? 'nonla' : w.vt === 'van' ? 'luoi' : cf.mu; av = NhanVat.svg(cf); }
       return '<section class="kt-nc"><span class="kt-av to">' + av + '</span><div><b lang="zh">' + esc(w.ten.zh) + '</b> <small>' + esc(w.ten.py) + '</small>' +
         '<p>' + esc(vt.vn) + ' <span lang="zh">' + esc(vt.zh) + '</span> · ' + vt.luong + ' xu/ngày học</p>' +
         '<p class="kt-nc-tt ' + st[1] + '">' + st[0] + '</p>' +
@@ -623,18 +626,20 @@
         '<button type="button" class="nt-nut nt-nut-nho" data-nc-cho="' + w.id + '">Cho nghỉ</button></section>';
     }).join('') + '</div>';
     if (d.ds.length < d.toiDa) {
-      html += '<h3 class="kt-h3">Thuê thêm (' + d.ds.length + '/' + d.toiDa + ' người · tiền thuê ' + d.thue + ' xu)</h3><div class="kt-luoi">' + Object.keys(d.vt).map(function (k) {
+      html += '<h3 class="kt-h3" id="ktNcThem">Thuê thêm (còn ' + conCho + ' chỗ · tiền thuê ' + d.thue + ' xu/người)</h3><div class="kt-luoi">' + Object.keys(d.vt).map(function (k) {
         var v = d.vt[k];
         return '<div class="kt-o kt-thue"><span class="kt-nc-ic">' + ({ thu: '🌾', chan: '🐄', van: '🚚', tuoi: '💧', an: '🌽' }[k] || '👷') + '</span><b>' + esc(v.vn) + '</b><small lang="zh">' + esc(v.zh) + ' ' + esc(v.py) + '</small>' +
           '<small>' + esc(v.viec) + '</small><small>Lương ' + v.luong + ' xu / ngày em học</small><button type="button" class="nt-nut nt-nut-nho nt-nut-xanh" data-nc-thue="' + k + '">Thuê</button></div>';
       }).join('') + '</div>';
-    } else html += '<p class="kt-nho">Cấp ' + N.capEm() + ' thuê tối đa ' + d.toiDa + ' người (cấp 7: 1 · cấp 9: 2 · cấp 11: 3 · cấp 15: 4 · cấp 20: 5).</p>';
+    } else html += '<p class="kt-nho">Số người thuê được theo cấp: ' + (d.capMo || []).map(function (x) { return 'cấp ' + x[0] + ': ' + x[1]; }).join(' · ') + '.</p>';
     html += '<h3 class="kt-h3">Sổ công việc</h3><ul class="kt-log">' + (d.log.length ? d.log.map(function (e) {
       var t = new Date(e.t + 7 * 3600000);
       return '<li><time>' + ('0' + t.getUTCHours()).slice(-2) + ':' + ('0' + t.getUTCMinutes()).slice(-2) + ' ' + t.getUTCDate() + '/' + (t.getUTCMonth() + 1) + '</time> <b lang="zh">' + esc(e.ai) + '</b> ' + esc(e.s) + '</li>';
     }).join('') : '<li>Chưa có việc gì.</li>') + '</ul>' +
       '<p class="nt-meo">💧 Người tưới nước tưới tối đa ' + (d.tuoiNgay || 20) + ' ô, 🌽 người cho ăn cho tối đa ' + (d.anNgay || 15) + ' con mỗi ngày (khi em mở nông trại). Việc họ làm không được kinh nghiệm — em tự trả lời câu hỏi để tưới / cho ăn vẫn được kinh nghiệm và ôn bài. Không trả được lương thì họ buồn; buồn quá sẽ xin nghỉ.</p>';
     than.innerHTML = html;
+    var them = $('[data-nc-them]', than);
+    if (them) them.addEventListener('click', function () { $('#ktNcThem').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
     $all('[data-nc-thue]', than).forEach(function (b) {
       b.addEventListener('click', function () {
         b.disabled = true;
@@ -657,7 +662,7 @@
   });
 
   /* ================= 5b) NHAN CONG TREN NONG TRAI =================
-     Moi nguoi lam la 1 hinh nho di lai tren ban do (toi da 5). Chi de nhin: may chu quyet dinh viec da lam
+     Moi nguoi lam la 1 hinh nho di lai tren ban do (toi da 12, may yeu 6). Chi de nhin: may chu quyet dinh viec da lam
      (st.kt.nc: trang thai + so viec hom nay); o day chi cho ho di giua ruong / chuong / nha may - kho va hien bong bong.
      Ngay nghi phep: ngoi canh nha, bong bong 💤. Chi dung transform (translate) + keyframes; tab an thi dung. */
   var V = '#2b1d3a';
@@ -701,7 +706,8 @@
   function ncChoNghi(d, i) {
     var nha = d.o.filter(function (o) { return o.k === 'nha'; })[0] || { x: 1, y: 1 };
     // ngoi thanh hang ngay truoc hien nha (hang o ngay duoi nha)
-    return [Math.max(0.1, Math.min(d.kich.w - 0.8, nha.x - 0.1 + i * 0.8)), Math.min(d.kich.h - 1, nha.y + 2.05)];
+    // dong nguoi: xep nhieu hang, moi hang 6 nguoi
+    return [Math.max(0.1, Math.min(d.kich.w - 0.8, nha.x - 0.1 + (i % 6) * 0.8)), Math.min(d.kich.h - 1, nha.y + 2.05 + Math.floor(i / 6) * 0.9)];
   }
   // cac diem lam viec theo vai tro (toa do o, co the le)
   function ncDich(d, w) {
@@ -740,7 +746,7 @@
   function veNcf() {
     var d = N.duLieuBanDo(), dat = $('#ntDat');
     if (!d || !dat || !S.cat) return;
-    var boi = S.tham ? 'tham:' + S.tham.id : 'nha', ws = ncDuLieu().slice(0, 5);
+    var boi = S.tham ? 'tham:' + S.tham.id : 'nha', ws = ncDuLieu().slice(0, document.body.classList.contains('nt-nhe') ? 6 : 12); // may yeu: ve it nguoi hon
     var cu = boi === NCF.boi ? NCF.ds : [];
     NCF.boi = boi;
     NCF.ds = ws.map(function (w, i) {
@@ -1269,7 +1275,11 @@
         bao(x.ve ? '🏪 ' + x.n + ' ' + m.vn.toLowerCase() + ' bày quá 48 giờ — đã về kho.' : '🏪 ' + (x.ten || 'Một bạn') + ' mua ' + x.n + ' ' + m.vn.toLowerCase() + ' ở tiệm em · +' + x.xu + ' xu');
       });
     }, function () {});
-    if (kt.ncTb) goi('/api/farm/nc', { a: 'xem' }).then(function (r) { (r.tb || []).forEach(function (x) { bao('👷 ' + x.s); }); }, function () {});
+    if (kt.ncTb) goi('/api/farm/nc', { a: 'xem' }).then(function (r) {
+      // nhieu nguoi lam: gop vao 1 thong bao, khong hien lan luot ca chuc cai
+      var tb = r.tb || [];
+      if (tb.length) bao('👷 ' + tb.slice(0, 3).map(function (x) { return x.s; }).join(' · ') + (tb.length > 3 ? ' · và ' + (tb.length - 3) + ' việc nữa' : ''));
+    }, function () {});
     if (kt.dgTb) taiDg();
   }
   N.sau.push(capNhatPhu);

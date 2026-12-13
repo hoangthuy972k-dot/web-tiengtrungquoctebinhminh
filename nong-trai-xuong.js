@@ -73,9 +73,16 @@ const NC_TUOI_NGAY = 20, NC_AN_NGAY = 15;
 const NC_TEN = [
   { zh: '阿福', py: 'Ā Fú' }, { zh: '小莲', py: 'Xiǎo Lián' }, { zh: '大壮', py: 'Dà Zhuàng' },
   { zh: '阿兰', py: 'Ā Lán' }, { zh: '小虎', py: 'Xiǎo Hǔ' }, { zh: '老陈', py: 'Lǎo Chén' },
+  { zh: '小美', py: 'Xiǎo Měi' }, { zh: '阿强', py: 'Ā Qiáng' }, { zh: '老王', py: 'Lǎo Wáng' },
+  { zh: '小雪', py: 'Xiǎo Xuě' }, { zh: '大山', py: 'Dà Shān' }, { zh: '阿梅', py: 'Ā Méi' },
+  { zh: '小龙', py: 'Xiǎo Lóng' }, { zh: '老李', py: 'Lǎo Lǐ' },
 ];
-const NC_SAO = 10, NC_THUE = 40, NC_VUI_DAU = 70, NC_LOG = 40;
-const soNc = (lv) => (lv >= 20 ? 5 : lv >= 15 ? 4 : lv >= 11 ? 3 : lv >= 9 ? 2 : lv >= 7 ? 1 : 0);
+const NC_SAO = 10, NC_THUE = 40, NC_VUI_DAU = 70, NC_LOG = 80;
+// [cap, so nguoi thue toi da] — 2026-12-13 hoc sinh cap 61 xin them: tu cap 30 tro len moi them 6..12 nguoi
+const NC_CAP = [[7, 1], [9, 2], [11, 3], [15, 4], [20, 5], [30, 6], [40, 7], [50, 8], [60, 10], [80, 12]];
+const NC_MAX = NC_CAP[NC_CAP.length - 1][1];
+const soNc = (lv) => NC_CAP.reduce((n, x) => (lv >= x[0] ? x[1] : n), 0);
+const ncTiep = (lv) => { const x = NC_CAP.find((y) => lv < y[0]); return x ? ' Lên cấp ' + x[0] + ' thuê được ' + x[1] + ' người.' : ''; };
 
 // ---- Xuat khau sang cac vung dat ----
 const XK_HANG = {
@@ -373,7 +380,7 @@ function gan(app, d, h, c) {
         if (g.n) { st.giao += g.n; doi = true; ghiLog(f, w, 'giao ' + g.n + ' đơn hàng (+' + g.xu + ' xu) · lấy trong kho: ' + g.ghi); tom.push({ s: w.ten.zh + ' giao ' + g.n + ' đơn (dùng ' + g.ghi + ') · +' + g.xu + ' xu' }); }
       }
     }
-    if (tom.length) { n.tb = (n.tb || []).concat(tom).slice(-6); doi = true; }
+    if (tom.length) { n.tb = (n.tb || []).concat(tom).slice(-NC_MAX); doi = true; }
     return doi;
   }
   h.vaoHook.push(chayNc);
@@ -382,7 +389,7 @@ function gan(app, d, h, c) {
     const n = f.nc;
     if (!n || !n.ds || !n.ds.length) return [];
     const hom = ngay(), dau = Date.parse(hom + 'T00:00:00Z') - 7 * 3600000;
-    return n.ds.slice(0, 5).map((w) => {
+    return n.ds.slice(0, NC_MAX).map((w) => {
       const st = n.ngay && n.ngay.d === hom ? n.ngay.w[w.id] : null;
       const x = { id: w.id, vt: w.vt, ten: w.ten, vui: w.vui == null ? NC_VUI_DAU : w.vui, tt: st ? st.tt : '',
         hom: { thu: st ? st.thu || 0 : 0, nhat: st ? st.nhat || 0 : 0, giao: st ? st.giao || 0 : 0, xg: st ? st.xg || 0 : 0, tuoi: st ? st.tuoi || 0 : 0, an: st ? st.an || 0 : 0 } };
@@ -393,12 +400,12 @@ function gan(app, d, h, c) {
   function ncChoHs(f, lv, homNay) {
     const n = nc(f), hom = ngay();
     return {
-      sao: NC_SAO, homNay, toiDa: soNc(lv), thue: NC_THUE, vt: NC_VT, capMo: [7, 9, 11, 15, 20], tuoiNgay: NC_TUOI_NGAY, anNgay: NC_AN_NGAY,
+      sao: NC_SAO, homNay, toiDa: soNc(lv), thue: NC_THUE, vt: NC_VT, capMo: NC_CAP, tuoiNgay: NC_TUOI_NGAY, anNgay: NC_AN_NGAY,
       ds: n.ds.map((w) => {
         const st = n.ngay && n.ngay.d === hom ? n.ngay.w[w.id] || null : null;
         return { id: w.id, vt: w.vt, ten: w.ten, av: w.av, vui: w.vui, bd: w.bd, hom: st || { tt: homNay >= NC_SAO ? '' : 'nghi', thu: 0, nhat: 0, giao: 0, xg: 0, tuoi: 0, an: 0 } };
       }),
-      log: n.log.slice(0, 25),
+      log: n.log.slice(0, 40),
     };
   }
   app.get('/api/farm/nc', d.requireAuth, d.asyncRoute(async (req, res) => {
@@ -419,11 +426,12 @@ function gan(app, d, h, c) {
       if (a === 'thue') {
         const vt = String(b.vt || '');
         if (!NC_VT[vt]) throw loi('Không có việc này.');
-        if (n.ds.length >= soNc(lv)) throw loi('Cấp ' + lv + ' thuê tối đa ' + soNc(lv) + ' người (cấp 9: 2 người, cấp 11: 3, cấp 15: 4, cấp 20: 5).');
+        if (n.ds.length >= soNc(lv)) throw loi('Cấp ' + lv + ' thuê tối đa ' + soNc(lv) + ' người.' + ncTiep(lv));
         if (f.xu < NC_THUE) throw loi('Cần ' + NC_THUE + ' xu tiền thuê.');
         f.xu -= NC_THUE;
         const daCo = n.ds.map((w) => w.ten.zh);
-        const ten = NC_TEN.filter((t) => daCo.indexOf(t.zh) < 0)[Math.floor(Math.random() * (NC_TEN.length - daCo.length))] || NC_TEN[0];
+        const tenCon = NC_TEN.filter((t) => daCo.indexOf(t.zh) < 0);
+        const ten = tenCon[Math.floor(Math.random() * tenCon.length)] || NC_TEN[0];
         const w = { id: n.nid++, vt, ten, av: Math.random().toString(36).slice(2, 10), vui: NC_VUI_DAU, bd: Date.now() };
         n.ds.push(w);
         ghiLog(f, w, 'bắt đầu làm ' + NC_VT[vt].vn.toLowerCase());

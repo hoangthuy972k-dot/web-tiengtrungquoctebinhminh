@@ -192,6 +192,10 @@
     st.a = st.a || {};
     if (typeof st.tab !== 'number' || st.tab < 0 || st.tab >= diem.length) st.tab = 0;
     var daGhiDiem = false;
+    // Tung man nho (mac dinh) hay ca trang dai — em tu chon, nho tren may
+    var tung = true;
+    try { tung = localStorage.getItem('hyv_npt_kieu') !== 'trang'; } catch (e) { /* bo qua */ }
+    var man = 0, chuoi = 0;
 
     function luu() { ghiLuu(key, st); }
     function khoi(pi, so) {
@@ -261,6 +265,17 @@
     }
 
     /* ---------------- phan ly thuyet ---------------- */
+    // Giai thich dai: hien 1-2 cau dau, phan con lai gap vao "Doc them" (ngat dung cuoi cau)
+    function veGiai(s) {
+      s = String(s);
+      if (s.length <= 240) return '<p class="npt-giai">' + esc(s) + '</p>';
+      var cau = s.match(/[^.。!！?？]+(?:[.。!！?？]+["”」)）]*(?:\s+|$)|$|[.。!！?？]+)/g) || [s], dau = '';
+      if (cau.join('') !== s) cau = [s];
+      while (cau.length > 1 && dau.length < 120) dau += cau.shift();
+      var con = cau.join('');
+      if (!dau || con.length < 60) return '<p class="npt-giai">' + esc(s) + '</p>';
+      return '<p class="npt-giai">' + esc(dau) + '</p><details class="npt-them"><summary>Đọc thêm</summary><p class="npt-giai">' + esc(con) + '</p></details>';
+    }
     function veLyThuyet(p) {
       return '<header class="npt-head">' +
           '<span class="npt-so">' + esc(p.so) + '</span>' +
@@ -274,7 +289,7 @@
         '</section>' : '') +
 
         (p.giaiThich ? '<section class="npt-khoi"><h3 class="npt-h">Giải thích</h3>' +
-          '<p class="npt-giai">' + esc(p.giaiThich) + '</p>' +
+          veGiai(p.giaiThich) +
         '</section>' : '') +
 
         (p.viDu && p.viDu.length ? '<section class="npt-khoi"><h3 class="npt-h">Ví dụ</h3><ol class="npt-vidu">' +
@@ -415,6 +430,12 @@
     // da sai mot lan thi lan sua dung khong tinh). May chu chi thuong 1 lan moi cau.
     var daSai = {};
     function thuongSao(id) {
+      var c0 = cauCua(id), v0 = st.a[id];
+      if (c0 && TU_CHAM[c0.kieu] && daLam(c0, v0)) {
+        var dung0 = laDung(c0, v0);
+        chuoi = dung0 ? chuoi + 1 : 0;
+        if (opts.tieng) opts.tieng(dung0);
+      }
       if (!window.hwStarAnswer) return;
       var c = cauCua(id), v = st.a[id];
       if (!c || !v || c.kieu === 'vandung' || !daLam(c, v)) return;
@@ -613,12 +634,12 @@
         });
       }).then(function (j) {
         v.dang = false; v.kq = j; v.loiAi = '';
-        st.a[id] = v; luu(); veKetQuaAi(id); veDemCard(t.pi, t.so);
+        st.a[id] = v; luu(); veKetQuaAi(id); veDemCard(t.pi, t.so); veDi();
       }).catch(function (e) {
         v.dang = false; v.kq = null;
         v.loiAi = (e && e.message) || 'AI chấm bài đang bận.';
         if (!/đáp án mẫu|câu mẫu/i.test(v.loiAi)) v.loiAi += ' Em so với câu mẫu bên dưới nhé.';
-        st.a[id] = v; luu(); veKetQuaAi(id);
+        st.a[id] = v; luu(); veKetQuaAi(id); veDi();
       });
     }
 
@@ -642,7 +663,7 @@
       });
       var ra = [];
       if (lam) ra.push('Đúng ' + dung + '/' + tong);
-      if (mem) ra.push('Khớp đáp án mẫu ' + memDung + '/' + (b.cau.length - tong - (b.cau.filter(function (c) { return c.kieu === 'vandung'; }).length)));
+      if (mem) ra.push('Khớp đáp án mẫu ' + memDung + '/' + (b.cau.filter(Boolean).length - tong - (b.cau.filter(function (c) { return c.kieu === 'vandung'; }).length)));
       if (aiLam) ra.push('AI chấm ' + aiLam + ' câu · TB ' + (Math.round(aiTong / aiLam * 10) / 10) + '/10');
       el.textContent = ra.join(' · ');
     }
@@ -665,6 +686,10 @@
       veTab();
       veTongKet();
       luu();
+      veDi();
+      // Dien thoai: tra loi xong thi dua nut "Tiep" vao tam nhin
+      var nut = tung && oNoi.querySelector('.npt-di .ht-nut:not(.la-bo)');
+      if (nut && nut.scrollIntoView) nut.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
 
     /* ---------------- ve ca tab ---------------- */
@@ -685,6 +710,92 @@
       '</div>';
       veLaiHet();
       veTongKet();
+      man = manDau();
+      veMan();
+    }
+
+    /* ---------------- tung man nho: 1 phan ly thuyet hoac 1 cau moi lan ---------------- */
+    function dsMan() {
+      var o = oNoi.querySelector('.npt'), ds = [];
+      function khoiCua(sel) { var x = o.querySelector(sel); return x ? (x.closest('.npt-khoi') || x) : null; }
+      [['.npt-cautruc', '.npt-vidu'], ['.npt-giai', '.npt-loi']].forEach(function (nhom) {
+        var m = nhom.map(khoiCua).filter(Boolean);
+        if (m.length) ds.push({ ly: m });
+      });
+      Array.prototype.forEach.call(o.querySelectorAll('.npt-q'), function (q) { ds.push({ id: q.getAttribute('data-npt-q'), q: q }); });
+      return ds;
+    }
+    function daTra(id) {
+      var c = cauCua(id), v = st.a[id];
+      return c.kieu === 'vandung' ? !!(v && (v.kq || v.loiAi)) : daLam(c, v);
+    }
+    // Vao lai giua chung -> dung cau dang lam; chua lam cau nao hoac da xong het -> tu dau
+    function manDau() {
+      var ds = dsMan(), coLam = ds.some(function (m) { return m.id && daTra(m.id); });
+      if (!coLam) return 0;
+      for (var i = 0; i < ds.length; i++) if (ds[i].id && TU_CHAM[cauCua(ds[i].id).kieu] && !daTra(ds[i].id)) return i;
+      return 0;
+    }
+    function veMan() {
+      var o = oNoi.querySelector('.npt');
+      if (!o) return;
+      o.classList.toggle('tung', tung);
+      var ds = dsMan();
+      if (tung) {
+        man = Math.max(0, Math.min(man, ds.length - 1));
+        Array.prototype.forEach.call(o.querySelectorAll('.npt-khoi'), function (x) { x.hidden = !(ds[man].ly && ds[man].ly.indexOf(x) >= 0); });
+        Array.prototype.forEach.call(o.querySelectorAll('.npt-q'), function (x) { x.hidden = x !== ds[man].q; });
+        Array.prototype.forEach.call(o.querySelectorAll('.npt-card'), function (x) { x.hidden = !(ds[man].q && x.contains(ds[man].q)); });
+      }
+      var tren = document.createElement('div');
+      tren.className = 'npt-di-tren';
+      o.insertBefore(tren, o.firstChild);
+      if (tung) {
+        var di = document.createElement('div');
+        di.className = 'npt-di';
+        o.appendChild(di);
+      }
+      veDi();
+    }
+    function veDi() {
+      var tren = oNoi.querySelector('.npt-di-tren'), di = oNoi.querySelector('.npt-di');
+      if (!tren) return;
+      var kieu = '<button type="button" class="npt-kieu" data-npt-kieu>' + (tung ? 'Xem cả trang' : 'Xem từng phần nhỏ') + '</button>';
+      if (!tung) { tren.innerHTML = kieu; return; }
+      var ds = dsMan(), m = ds[man], cuoi = man === ds.length - 1;
+      tren.innerHTML = '<span class="ht-chang">' + (man + 1) + '/' + ds.length + '</span>' +
+        '<span class="ht-thanh"><i style="width:' + ((man + (m.id && daTra(m.id) ? 1 : 0)) / ds.length * 100).toFixed(1) + '%"></i></span>' +
+        (chuoi >= 3 ? '<span class="ht-chuoi">🔥 ' + chuoi + ' câu liền</span>' : '') + kieu;
+      var lui = man > 0 ? '<button type="button" class="ht-lui" data-npt-man="' + (man - 1) + '" aria-label="Quay lại phần trước">←</button>' : '';
+      var tra = !m.id || daTra(m.id), tk = thongKe(), nut;
+      if (!cuoi) {
+        nut = '<button type="button" class="ht-nut' + (tra ? '' : ' la-bo') + '" data-npt-man="' + (man + 1) + '">' +
+          (m.ly ? (ds[man + 1].id ? 'Thử luôn' : 'Hiểu rồi') : tra ? 'Tiếp' : 'Bỏ qua câu này') + (tra ? ' <span aria-hidden="true">▶</span>' : '') + '</button>';
+      } else if (st.tab < diem.length - 1) {
+        nut = '<button type="button" class="ht-nut' + (tra ? '' : ' la-bo') + '" data-npt-tab="' + (st.tab + 1) + '">Sang điểm ' + (st.tab + 2) + ': ' + esc(nhanNgan(diem[st.tab + 1].ten).t) + ' <span aria-hidden="true">▶</span></button>';
+      } else if (tk.lam < tk.tong) {
+        nut = '<button type="button" class="ht-nut" data-npt-not>Còn ' + (tk.tong - tk.lam) + ' câu đã bỏ qua, làm nốt <span aria-hidden="true">▶</span></button>';
+      } else {
+        nut = '<p class="npt-di-xong">🎉 Xong hết ' + diem.length + ' điểm ngữ pháp' + (tk.tong ? ', đúng ' + tk.dung + '/' + tk.tong + ' câu' : '') + '.</p>';
+      }
+      di.innerHTML = lui + nut;
+    }
+    function sangMan(i) {
+      man = i;
+      Array.prototype.forEach.call(oNoi.querySelectorAll('.npt-di-tren, .npt-di'), function (x) { x.remove(); });
+      veMan();
+      if (oTab.getBoundingClientRect().top < 0) oTab.scrollIntoView({ block: 'start' });
+    }
+    // Diem cuoi da xong ma con cau bo qua -> dua ve dung cau do (ca o diem khac)
+    function veCauBoQua() {
+      for (var pi = 0; pi < diem.length; pi++) {
+        var tk = thongKe(pi);
+        if (tk.lam < tk.tong) {
+          if (pi !== st.tab) chonTab(pi, true);
+          var ds = dsMan();
+          for (var i = 0; i < ds.length; i++) if (ds[i].id && TU_CHAM[cauCua(ds[i].id).kieu] && !daTra(ds[i].id)) { sangMan(i); return; }
+        }
+      }
     }
 
     function chonTab(i, cuon) {
@@ -720,7 +831,15 @@
       var t = e.target.closest ? e.target.closest('button') : null;
       if (!t) return;
       var a, id;
-      if ((a = t.getAttribute('data-npt-tab')) != null) { chonTab(+a, t.closest('.npt-cuoi') != null); return; }
+      if ((a = t.getAttribute('data-npt-tab')) != null) { chonTab(+a, t.closest('.npt-cuoi, .npt-di') != null); return; }
+      if ((a = t.getAttribute('data-npt-man')) != null) { sangMan(+a); return; }
+      if (t.hasAttribute('data-npt-not')) { veCauBoQua(); return; }
+      if (t.hasAttribute('data-npt-kieu')) {
+        tung = !tung;
+        try { localStorage.setItem('hyv_npt_kieu', tung ? 'nho' : 'trang'); } catch (err) { /* bo qua */ }
+        veNoiDung();
+        return;
+      }
       if ((a = t.getAttribute('data-npt-noi')) != null) { if (opts.speak) opts.speak(a); return; }
 
       // dien — bam chip: dien vao o trong dau tien con trong

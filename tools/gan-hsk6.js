@@ -62,3 +62,4 @@ if (!re.test(d)) throw new Error('Khong thay khoi hsk6 trong data.js');
 d = d.replace(re, (a, b, c) => b + entries + c);
 fs.writeFileSync(DATA, eol === '\n' ? d : d.replace(/\n/g, eol));
 console.log('Da ghep ' + ds.join(', ') + ' · app co ' + bai.length + ' bai HSK 6 · ngu phap ' + so.length + ' bai');
+console.log("Nho chay tiep: node tools/gon-ngu-phap.js (bo cau trung, cau thua o phan Ngu phap)");

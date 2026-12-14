@@ -273,5 +273,6 @@ if (process.argv.indexOf('--khong-chay') < 0) {
   chay('tools/build-grammar.js', CAP);
   chay('tools/seo-lessons.js', '--that');
   chay('tools/build-lop.js', CAP);
+  chay('tools/gon-ngu-phap.js'); // sau build-lop: bo cau trung / thua o phan Ngu phap
   chay('tools/stamp-assets.js', '--that');
 }

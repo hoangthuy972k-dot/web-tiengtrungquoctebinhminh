@@ -3510,9 +3510,10 @@
     var hien = ps.filter(function (s) { return !pathStepSkipped(pathState.lesson, s); });
     var next = ps.filter(function (s, i) { return i > pathState.idx && hien.indexOf(s) >= 0; })[0] || null;
     bar.classList.toggle('den-moi', !!denMoi[khoaBuoc]);
+    bar.classList.toggle('chua-xong', !done); // dang lam do: thanh thu nho, khong tranh cho voi nut cua bai
     bar.innerHTML =
       '<div class="pb-info">' +
-        '<span class="pb-step">Đèn ' + (hien.indexOf(step) + 1 || 1) + '/' + hien.length + ' · ' + step.title + (done ? ' <em>✓ đã sáng</em>' : '') + '</span>' +
+        '<span class="pb-step"><span class="pb-dem">Đèn ' + (hien.indexOf(step) + 1 || 1) + '/' + hien.length + ' · </span>' + step.title + (done ? ' <em>✓ đã sáng</em>' : '') + '</span>' +
         '<span class="pb-track">' + hien.map(function (s) {
           return '<i class="' + (pathStepDone(pathState.lesson, s) ? 'is-done' : '') + (s === step ? ' is-here' : '') + '"></i>';
         }).join('') + '</span>' +
@@ -3522,7 +3523,7 @@
       '<div class="pb-actions">' +
         '<button type="button" class="pb-map" id="pbMap">Lộ trình</button>' +
         '<button type="button" class="pb-next" id="pbNext">' + (next
-          ? '<span class="pb-long">Tiếp tục: ' + next.title + ' →</span><span class="pb-short">Tiếp tục →</span>'
+          ? '<span class="pb-long">Tiếp tục: ' + next.title + ' →</span><span class="pb-short">' + (done ? 'Tiếp tục →' : 'Bỏ qua') + '</span>'
           : 'Xem kết quả →') + '</button>' +
       '</div>';
     bar.hidden = false;
@@ -5651,9 +5652,19 @@
   }
 
   function loadLessonDialog(lesson) {
-    return loadLessonRawData(lesson).then(function (data) { return data.dialogData; });
+    // Bai khoa HSK 5–6 co 12–13 cau nghe truoc khi xem bai: hoi 6 cau trai deu tu dau den cuoi bai la du
+    return loadLessonRawData(lesson).then(function (data) {
+      return (data.dialogData || []).map(function (sc) {
+        return sc.preQuiz && sc.preQuiz.length > 8 ? Object.assign({}, sc, { preQuiz: raiDeu(sc.preQuiz, 6) }) : sc;
+      });
+    });
   }
 
+  // Lay n muc trai deu tu dau den cuoi (giu thu tu) — cho phan nao qua dai
+  function raiDeu(ds, n) {
+    if (!ds || ds.length <= n) return ds;
+    return Array.from({ length: n }, function (_, i) { return ds[Math.round(i * (ds.length - 1) / (n - 1))]; });
+  }
   function loadLessonListenData(lesson) {
     return loadLessonRawData(lesson).then(function (data) { return data.listenData; });
   }
@@ -5666,10 +5677,11 @@
     return loadLessonRawData(lesson).then(function (data) {
       return {
         match: data.matchData,
-        fill: data.fillData,
+        // Moi dang toi da 10 cau cho do ngan; cau du ra van co trong bai kiem tra cuoi bai
+        fill: raiDeu(data.fillData, 10),
         sort: data.sortData,
-        errfix: data.errorFixData,
-        mc: data.mcData,
+        errfix: raiDeu(data.errorFixData, 10),
+        mc: raiDeu(data.mcData, 10),
         sgk: data.sgkData || [],
         errorFixMode: data.errorFixMode
       };
@@ -5691,13 +5703,15 @@
   }
 
   var VP_TABS = [
+    { id: 'hoc', label: 'Học từng chặng' },
     { id: 'list', label: 'Danh sách từ' },
     { id: 'zh-vn', label: 'Trung → Việt' },
     { id: 'vn-zh', label: 'Việt → Trung' },
     { id: 'py-zh', label: 'Pinyin → Hán tự' },
     { id: 'listen-zh', label: 'Nghe → chọn từ' }
   ];
-  var vpMode = 'list';
+  var vpMode = 'hoc';
+  var vpMoThem = false; // da bam mo cac kieu do khac chua
   var vpVocab = [];
   var vpQuiz = null; // {order:[idx...], pos:0, score:0}
 
@@ -5875,7 +5889,8 @@
     loadLessonVocab(lesson).then(function (vocabData) {
       vpVocab = vocabData;
       var savedMode = rsGet('vocab:mode');
-      vpMode = VP_TABS.some(function (t) { return t.id === savedMode; }) ? savedMode : 'list';
+      vpMode = VP_TABS.some(function (t) { return t.id === savedMode; }) ? savedMode : 'hoc';
+      vpMoThem = false;
       vpQuiz = null;
       $('#vpSubtitle').textContent = vocabData.length + ' từ trong bài học này';
       renderVpTabs();
@@ -5890,7 +5905,10 @@
   function renderVpTabs() {
     var wrap = $('#vpTabs');
     wrap.innerHTML = '';
-    VP_TABS.forEach(function (t) {
+    // Hai tab chinh; 4 kieu do cu gap lai cho do roi mat
+    var mo = vpMoThem || VP_TABS.slice(2).some(function (t) { return t.id === vpMode; });
+    $('#vpTabsHint').hidden = !mo;
+    VP_TABS.slice(0, mo ? VP_TABS.length : 2).forEach(function (t) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'vp-tab' + (t.id === vpMode ? ' active' : '');
@@ -5899,16 +5917,48 @@
         vpMode = t.id;
         vpQuiz = null;
         rsHideNotice('#vpContent');
-        rsSet('vocab:mode', t.id === 'list' ? null : t.id);
+        rsSet('vocab:mode', t.id === 'hoc' ? null : t.id);
         renderVpTabs();
         renderVpContent();
       });
       wrap.appendChild(btn);
     });
+    if (mo) return;
+    var them = document.createElement('button');
+    them.type = 'button';
+    them.className = 'vp-tab la-them';
+    them.textContent = 'Kiểu đố khác ▾';
+    them.addEventListener('click', function () { vpMoThem = true; renderVpTabs(); });
+    wrap.appendChild(them);
+  }
+
+  // Hoc tung chang 5 tu (hoc-tu.js): doan nghia -> lat the -> do nhanh. Diem = so tu nho ngay lan dau.
+  function renderVpHoc() {
+    var wrap = $('#vpContent'), khoa = 'vocab:q:hoc', bai = currentHubLesson, n = vpVocab.length;
+    var cu = rsGet(khoa), duoc = !!(cu && cu.n === n);
+    pgbLoad('vph', duoc ? cu.results : null, n);
+    window.HocTu.ve(wrap, vpVocab, {
+      vt: duoc ? { g: cu.g, k: cu.k } : null,
+      kq: pgbState.vph.results,
+      coLoa: !!window.speechSynthesis,
+      loa: vpSpeak,
+      nutLoa: function (zh) { return '<button type="button" class="vp-speak-btn" data-speak="' + zh.replace(/"/g, '&quot;') + '" aria-label="Nghe đọc">' + uiIcon('loa') + '</button>'; },
+      nutLoaTo: uiIcon('loa'),
+      gan: wuGanLoiTranh,
+      tranh: function (v) { return v.img || v.em ? wuTranh(v.img || v.em) : ''; },
+      nhieu: function (v) { return nhieuKhac(vpVocab, v, 3, ['vn', 'zh', 'py']); },
+      tieng: function (dung) { sfxQueue(dung ? 'correct' : 'wrong'); },
+      ghi: function (i, dung) { srsSignal(vpVocab[i].zh, dung); pgbRecord('vph', i, dung); },
+      luu: function (vt) { if (vt) rsSet(khoa, { n: n, g: vt.g, k: vt.k, results: pgbSnap('vph') }, bai); else rsClear(khoa, bai); },
+      lamLai: function () { rsClear(khoa, bai); renderVpHoc(); },
+      xong: function (dung) { recordLessonScore(bai, 'vocab', { correct: dung, total: n }); }
+    });
   }
 
   function renderVpContent() {
-    if (vpMode === 'list') {
+    if (vpMode === 'hoc') {
+      renderVpHoc();
+    } else if (vpMode === 'list') {
       renderVpList();
     } else {
       renderVpQuiz(vpMode);
@@ -6948,6 +6998,7 @@
         window.NguPhapTab.render($('#grTabs'), $('#grContent'), diem, {
           key: lesson.fullPageUrl,
           speak: vpSpeak,
+          tieng: function (dung) { sfxQueue(dung ? 'correct' : 'wrong'); demCauNgayHoc(); },
           onScore: function (d) { recordLessonScore(currentHubLesson, 'grammar', d); }
         });
         return;
@@ -7489,7 +7540,7 @@
     if (hasQuiz) {
       quizHtml =
         '<div class="dp-quiz-box">' +
-          '<div class="dp-quiz-title">🎧 Nghe audio rồi trả lời trước khi xem nội dung bài khóa</div>' +
+          (dungBuoc ? '' : '<div class="dp-quiz-title">🎧 Nghe audio rồi trả lời, sau đó mới xem bài khoá</div>') +
           scene.preQuiz.map(function (q, qi) {
             var answered = state.answers[qi] !== undefined;
             var optsHtml = q.opts.map(function (opt, oi) {
@@ -7637,7 +7688,7 @@
      AI cham theo y + ngu phap (/api/ai/cham-noi) — van dung bai khoa vao ban than. */
   var dpBuoc = {};   // doan -> buoc dang lam
   var DP_BUOC = [
-    { ic: '🎧', ten: 'Nghe hiểu', mo: 'Nghe audio của đoạn hội thoại (ở trên) rồi trả lời câu hỏi.' },
+    { ic: '🎧', ten: 'Nghe hiểu', mo: 'Nghe audio ở trên rồi trả lời.' },
     { ic: '📖', ten: 'Đọc theo', mo: 'Bấm 🔊 nghe từng câu, rồi bấm 🎙️ Đọc và đọc to theo — máy nghe và chấm từng chữ.' },
     { ic: '🎭', ten: 'Đóng vai', mo: 'Chọn một vai, máy đóng vai còn lại — đến lượt em thì nói câu của mình.' },
     { ic: '🗣️', ten: 'Áp dụng', mo: 'Trả lời các câu hỏi trong bài bằng thông tin thật của em — AI chấm đúng ý, đúng ngữ pháp.' }
@@ -8092,6 +8143,7 @@
      Muc goi y: De (thay chu Han) · Vua (chi thay nghia tieng Viet) · Kho (khong goi y, chi nghe). */
   var HTP_LEVELS = { hsk1: 1, hsk1v3: 1 };
   var htp = null;       // trang thai luot dang choi
+  var htpMoDoi = false;
   var htpCfg = { scene: -2, role: 1, hint: 'vn' };   // -2 = ca bai + on bai truoc, -1 = noi lien cac doan
   var spOn = [];        // [{ n, cap: [[cau hoi, cau dap], ...] }] cua toi da 3 bai truoc (on xoan oc)
 
@@ -8172,9 +8224,12 @@
     var letter = function (sp) { return 'ABCD'.charAt(sp) || 'A'; };
     wrap.innerHTML =
       '<div class="htp">' +
-        '<div class="htp-intro"><b>🔁 Hội thoại phản xạ</b> — Máy đóng một vai và đọc trước. Đọc xong, micro tự bật: em nói ngay câu tiếp theo của vai mình. ' +
-          'Nói xong máy chấm điểm câu đó luôn rồi đi tiếp, như đang nói chuyện thật.</div>' +
+        '<div class="htp-ngay"><img src="/images/game/luot-gautruc.svg" alt="" width="96" height="96"><div class="htp-ngay-chu">' +
+          '<h2>Nói chuyện với gấu trúc</h2>' +
+          '<p>Gấu nói một câu, em đáp một câu. Em đóng <b>' + spEsc(vaiTen(sc, htpCfg.role)) + '</b>, ' + sc.lines.filter(function (l) { return (l.sp || 0) === htpCfg.role; }).length + ' câu. Máy chấm từng câu cho em.</p>' +
+          '<button type="button" class="ht-nut" id="htpStart">Bắt đầu nói <span aria-hidden="true">▶</span></button></div></div>' +
         (SR ? '' : '<div class="htp-canh">⚠️ Trình duyệt này chưa nhận được giọng nói. Hãy mở bằng <b>Chrome</b> hoặc <b>Edge</b> (máy tính hoặc Android) để máy chấm điểm.</div>') +
+        '<details class="htp-doi"' + (htpMoDoi ? ' open' : '') + '><summary>Đổi đoạn, đổi vai hoặc độ khó</summary>' +
         '<div class="rp-label">1. Chọn đoạn hội thoại</div><div class="htp-chon">' +
           (spOn.length ? '<button type="button" class="htp-o' + (chonSc === -2 ? ' active' : '') + '" data-htp-scene="-2">⭐ Cả bài + ôn bài trước<small>' +
             (chonSc === -2 ? sc.lines.length + ' câu · ' + soOn + ' cặp hỏi–đáp của bài ' + spOn.map(function (b) { return b.n; }).sort(function (a, b) { return a - b; }).join(', ') : 'chen câu của bài ' + spOn.map(function (b) { return b.n; }).sort(function (a, b) { return a - b; }).join(', ')) + '</small></button>' : '') +
@@ -8194,8 +8249,9 @@
           '<button type="button" class="rp-hint' + (htpCfg.hint === 'vn' ? ' active' : '') + '" data-htp-hint="vn"><b>Vừa</b> · chỉ thấy nghĩa tiếng Việt</button>' +
           '<button type="button" class="rp-hint' + (htpCfg.hint === 'none' ? ' active' : '') + '" data-htp-hint="none"><b>Khó</b> · không gợi ý, tự phản xạ</button>' +
         '</div>' +
-        '<button type="button" class="rp-start" id="htpStart">▶ Bắt đầu hội thoại</button>' +
+        '</details>' +
       '</div>';
+    $('.htp-doi', wrap).addEventListener('toggle', function (e) { htpMoDoi = e.target.open; });
     $all('[data-htp-scene]', wrap).forEach(function (b) { b.addEventListener('click', function () { htpCfg.scene = +b.getAttribute('data-htp-scene'); htpVeChon(wrap, scenes); }); });
     $all('[data-htp-role]', wrap).forEach(function (b) { b.addEventListener('click', function () { htpCfg.role = +b.getAttribute('data-htp-role'); htpVeChon(wrap, scenes); }); });
     $all('[data-htp-hint]', wrap).forEach(function (b) { b.addEventListener('click', function () { htpCfg.hint = b.getAttribute('data-htp-hint'); htpVeChon(wrap, scenes); }); });
@@ -9792,7 +9848,7 @@
     errfixWord: { label: 'Chọn từ phù hợp với nghĩa', emoji: '📝', color: 'pink', desc: 'Đọc câu, chọn từ phù hợp với nghĩa để điền vào chỗ trống (bài gốc trong SGK)' },
     mc: { label: 'Trắc nghiệm', emoji: '🎯', color: 'teal', desc: 'Chọn đáp án đúng cho mỗi câu hỏi' },
     sgk: { label: 'Bài tập SGK · 练习', emoji: '📘', color: 'red', desc: 'Đúng các bài tập trong sách: chọn từ điền trống, chọn đáp án, chọn vị trí của từ' },
-    onxoay: { label: '🔁 Ôn bài cũ', emoji: '🔁', color: 'gold', desc: 'Ôn lại từ các bài trước: vài câu chọn ngẫu nhiên từ các bài gần nhất' }
+    onxoay: { label: '🔁 Ôn bài cũ', emoji: '🔁', color: 'gold', desc: 'Vài câu của các bài gần đây' }
   };
 
   /* ---------------- On xoay oc: cau cua cac bai truoc (N-1 ... N-4) ----------------
@@ -9998,12 +10054,13 @@
     var gRaw = currentHubLesson ? (getLessonScores(currentHubLesson).game || {}) : {};
     var rule = !gs ? '' : gs.done
       ? '<p class="gp-rule is-done">✓ Đã qua bước Luyện tập (' + gs.loai + ' dạng bài · đúng ' + gs.pct + '%).</p>'
-      : '<p class="gp-rule">Để qua bước Luyện tập: làm ít nhất <b>' + gs.can + ' dạng bài</b>' +
-          (gs.canSgk ? ', trong đó <b>bắt buộc có Bài tập SGK</b>' + (gs.daSgk ? ' (✓ đã làm)' : '') : '') + ', tổng số câu đúng từ <b>70%</b> trở lên.' +
+      : '<p class="gp-rule">Chỉ cần làm <b>' + gs.can + ' dạng bài</b>' +
+          (gs.canSgk ? ', trong đó <b>bắt buộc có Bài tập SGK</b>' + (gs.daSgk ? ' (✓ đã làm)' : '') : '') + ', đúng từ <b>70%</b> là đèn này sáng.' +
           (gs.tried ? ' Hiện tại: ' + gs.loai + ' dạng · đúng ' + gs.pct + '%.' : '') + '</p>';
     wrap.innerHTML = rule + '<div class="game-picker-grid">' + types.map(function (type) {
       var def = type === 'errfix' ? errfixDef() : GAME_TYPE_DEFS[type];
       var count = (gpGameData && gpGameData[type] || []).length;
+      if (type === 'onxoay') count = Math.min(OX_SO_CAU, oxTongCau(gpGameData.onxoay));
       var r = gRaw[type];
       var best = null;
       if (r && r.total > 0) {

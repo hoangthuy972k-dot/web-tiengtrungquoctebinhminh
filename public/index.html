@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="/css/cai-app.css" />
 <link rel="stylesheet" href="/css/home-today.css" />
 <link rel="stylesheet" href="/css/den-long.css" />
+<link rel="stylesheet" href="/css/hoc-tu.css" />
 </head>
 <body>
 <div class="scene" aria-hidden="true">
@@ -465,7 +466,7 @@
         </div>
       </div>
       <div class="vp-tabs" id="vpTabs"></div>
-      <p class="vp-tabs-hint">✅ Chỉ cần làm xong <b>một</b> trong bốn tab luyện tập ở trên là bước này được tính hoàn thành — không phải làm hết cả bốn.</p>
+      <p class="vp-tabs-hint" id="vpTabsHint" hidden>✅ Chỉ cần làm xong <b>một</b> kiểu (học từng chặng hoặc một kiểu đố) là đèn này sáng.</p>
       <div id="vpContent"></div>
     </section>
 
@@ -605,8 +606,7 @@
       <div class="vp-header">
         <div class="vp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/></svg></div>
         <div>
-          <h1>Game ôn tập</h1>
-          <p>Hãy hoàn thành tất cả các trò chơi bên dưới để ôn tập toàn diện!</p>
+          <h1>Luyện tập</h1>
         </div>
       </div>
       <div id="gpContent"></div>
@@ -931,6 +931,7 @@
 <script src="/js/phat-am-de.js"></script>
 <script src="/js/cau-sai.js"></script>
 <script src="/js/den-long.js"></script>
+<script src="/js/hoc-tu.js"></script>
 <script src="/js/app.js"></script>
 <script src="/js/cau-dt.js"></script>
 <script src="/js/on-hom-nay.js"></script>

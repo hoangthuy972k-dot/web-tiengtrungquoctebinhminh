@@ -4248,9 +4248,12 @@
   function nvCua(scene, sp) { var n = scene && scene.nguoi; return n && n[sp] ? n[sp] : null; }
   function nvAvatar(scene, sp) {
     var n = nvCua(scene, sp);
-    return n && n.anh ? '<img class="nv-anh" src="' + n.anh + '" alt="' + spEsc(n.ten || '') + '" draggable="false">' : ('ABCD'.charAt(sp) || 'A');
+    return n && n.anh ? '<img class="nv-anh" src="' + n.anh + '" alt="' + spEsc(n.ten || '') + '" draggable="false">'
+      : n && n.ten ? ('ABCD'.charAt(sp) || 'A')
+      : '<img class="nv-anh nv-thu" src="/images/game/lop-team-' + NV_THU[sp % 4][0] + '.svg" alt="' + NV_THU[sp % 4][1] + '" draggable="false">';
   }
-  function vaiTen(scene, sp) { var n = nvCua(scene, sp); return n && n.ten ? n.ten : 'Vai ' + ('ABCD'.charAt(sp) || 'A'); }
+  var NV_THU = [['gau-truc', 'Gấu Trúc'], ['cao', 'Cáo'], ['ho', 'Hổ'], ['ca-heo', 'Cá Heo']];
+  function vaiTen(scene, sp) { var n = nvCua(scene, sp); return n && n.ten ? n.ten : NV_THU[sp % 4][1]; }
   function wuGanLoiTranh(box) {
     $all('img.wu-tranh', box).forEach(function (im) {
       im.addEventListener('error', function () {
@@ -7483,7 +7486,9 @@
       btn.type = 'button';
       btn.className = 'vp-tab' + (i === dpIndex ? ' active' : '');
       var parts = (scene.scene || '').split('·');
-      btn.textContent = (i + 1) + ' · ' + (parts[1] || parts[0] || '').trim();
+      var xongDoan = dpQuizState[i] && dpQuizState[i].xong;
+      btn.textContent = 'Đoạn ' + (i + 1) + (xongDoan ? ' ✓' : '');
+      btn.title = (parts[1] || parts[0] || '').trim();
       btn.addEventListener('click', function () {
         rpStopRec();
         if (window.speechSynthesis) window.speechSynthesis.cancel();
@@ -7504,7 +7509,7 @@
     });
     if (dpViewed && dpViewed.size === dpScenes.length && allQuizDone) { rsClear('dialog'); return; }
     var hasWork = dpIndex > 0 || (dpViewed && dpViewed.size > 1) || Object.keys(dpQuizState).some(function (k) {
-      return Object.keys((dpQuizState[k] && dpQuizState[k].answers) || {}).length;
+      return (dpQuizState[k] && dpQuizState[k].hien > 1) || Object.keys((dpQuizState[k] && dpQuizState[k].answers) || {}).length;
     });
     if (!hasWork) return;
     rsSet('dialog', {
@@ -7538,26 +7543,9 @@
 
     var quizHtml = '';
     if (hasQuiz) {
-      quizHtml =
-        '<div class="dp-quiz-box">' +
-          (dungBuoc ? '' : '<div class="dp-quiz-title">🎧 Nghe audio rồi trả lời, sau đó mới xem bài khoá</div>') +
-          scene.preQuiz.map(function (q, qi) {
-            var answered = state.answers[qi] !== undefined;
-            var optsHtml = q.opts.map(function (opt, oi) {
-              var cls = 'dp-quiz-opt';
-              if (answered) {
-                if (oi === q.ans) cls += ' is-correct';
-                else if (oi === state.answers[qi]) cls += ' is-wrong';
-              }
-              return '<button type="button" class="' + cls + '" data-qi="' + qi + '" data-oi="' + oi + '"' + (answered ? ' disabled' : '') + '>' + opt + '</button>';
-            }).join('');
-            return '<div class="dp-quiz-q">' +
-              '<div class="dp-quiz-qtext">Câu ' + (qi + 1) + '. ' + q.q + '</div>' +
-              '<div class="dp-quiz-opts">' + optsHtml + '</div>' +
-            '</div>';
-          }).join('') +
-          (!state.revealed ? '<button type="button" class="dp-quiz-skip" id="dpQuizSkip">Bỏ qua, xem luôn nội dung bài khóa →</button>' : '') +
-        '</div>';
+      quizHtml = state.revealed
+        ? '<p class="ht-phu">Nghe hiểu: đúng <b>' + scene.preQuiz.filter(function (q, i) { return state.answers[i] === q.ans; }).length + '/' + scene.preQuiz.length + '</b> câu.</p>'
+        : '<div id="dpHoi"></div>';
     }
 
     var linesHtml = '';
@@ -7570,7 +7558,7 @@
         var lineShown = dpHideVn && shownSet[li];
         return '<div class="dp-line' + (isB ? ' is-b' : '') + ' dp-sp' + spIdx + (lineShown ? ' show-vn' : '') + '" data-li="' + li + '">' +
           (nvCua(scene, spIdx) ? '<div class="dp-avatar co-anh">' + nvAvatar(scene, spIdx) + '<span class="nv-ten">' + spEsc(nvCua(scene, spIdx).ten || '') + '</span></div>'
-            : '<div class="dp-avatar">' + ('ABCD'.charAt(spIdx) || 'A') + '</div>') +
+            : '<div class="dp-avatar">' + nvAvatar(scene, spIdx) + '</div>') +
           '<div class="dp-bubble">' + (dungBuoc ? '<button type="button" class="vp-speak-btn dp-say" data-speak="' + spEsc(line.zh) + '" aria-label="Nghe câu này">🔊</button>' : '') +
             '<div class="dp-zh hanzi">' + line.zh + '</div><div class="dp-py">' + line.py + '</div><div class="dp-vn">' + line.vn + '</div></div>' +
           '</div>';
@@ -7586,10 +7574,7 @@
         linesHtml = '<div id="dpNgheDien"></div>' +
           '<details class="dp-fulltext"><summary>📖 Xem toàn văn bài khoá <small>(nên làm xong phần nghe điền từ trước)</small></summary>' + linesHtml + '</details>';
       }
-      if (dpViewed) {
-        dpViewed.add(dpIndex);
-        if (dpViewed.size === dpScenes.length) recordLessonScore(currentHubLesson, 'dialog', { done: true });
-      }
+      if (!dungBuoc || buoc > 2) dpDaXem();
     }
 
     // Chia làm 3 khối: đầu (thanh tiến độ + tên cảnh), audio, thân (quiz + bài khóa).
@@ -7601,8 +7586,17 @@
       wrap.innerHTML = '<div id="dpTop"></div><div id="dpAudioHost"></div><div id="dpBody"></div>';
       top = $('#dpTop', wrap); host = $('#dpAudioHost', wrap); body = $('#dpBody', wrap);
     }
+    wrap.classList.toggle('hth', dungBuoc);
+    if (dungBuoc) {
+      var coNgheDien = host.querySelector('.dp-audio-box');
+      if (coNgheDien) host.innerHTML = '';
+      dpVeCuon(top, host, body, scene, state, audioSrc, linesHtml);
+      dpGanNghia(wrap);
+      return;
+    }
+    if (host.querySelector('.hth-may')) { host.innerHTML = ''; host.removeAttribute('data-src'); }
+    host.hidden = false;
     top.innerHTML =
-      (dpTotalQuiz > 0 ? pgbHtml('dpq', dpTotalQuiz) : '') +
       '<div class="dp-scene-label">🎭 ' + scene.scene + '</div>' +
       (scene.anh ? '<img class="dp-scene-anh" src="' + scene.anh + '" alt="" loading="lazy" draggable="false">' : '');
     // Khung tu cua phan nghe-dien (.nd-kho) cung ghim o tren: dat ngay DUOI thanh audio
@@ -7626,11 +7620,8 @@
         });
       }
     }
-    if (dungBuoc) dpVeBuoc(body, scene, buoc, quizHtml, linesHtml, hasQuiz);
-    else {
-      body.innerHTML = quizHtml + linesHtml;
-      if (state.revealed) rpMount(body, scene, dpIndex);
-    }
+    body.innerHTML = quizHtml + linesHtml;
+    if (state.revealed) rpMount(body, scene, dpIndex);
     var ndHop = $('#dpNgheDien', body);
     if (ndHop && window.NgheDien) {
       var ndData = lessonDataCache[currentHubLesson.fullPageUrl] || {};
@@ -7643,8 +7634,25 @@
         onDone: function (r) { recordLessonScore(ndBai, 'listenfill', { done: true, correct: r.correct, total: r.total }); }
       });
     }
-    if (dpTotalQuiz > 0) pgbPaint('dpq');
+    dpGanNghia(wrap);
+    var hopHoi = $('#dpHoi', body);
+    if (hopHoi) dpHoi(hopHoi, scene, state, function () { state.revealed = true; renderDialogueScene(); dpSave(); }, 'Xem bài khoá', 'Bỏ qua, xem luôn bài khoá');
+  }
 
+  function dpDaXem() {
+    if (!dpViewed) return;
+    dpViewed.add(dpIndex);
+    if (dpViewed.size === dpScenes.length) recordLessonScore(currentHubLesson, 'dialog', { done: true });
+  }
+  function dpHoi(hop, scene, state, tiep, nutTiep, nutBo) {
+    var idx = dpIndex;
+    window.HoiThoai.hoi(hop, {
+      quiz: scene.preQuiz, tra: state.answers, tiep: tiep, bo: tiep, nutTiep: nutTiep, nutBo: nutBo,
+      ghi: function (qi, oi, dung) { state.answers[qi] = oi; pgbRecord('dpq', dpFlatOffsets[idx] + qi, dung); dpSave(); }
+    });
+  }
+  // Nut hien / an pinyin + nghia, va cham tung cau de xem rieng cau do
+  function dpGanNghia(wrap) {
     var vnToggle = $('#dpVnToggle', wrap);
     if (vnToggle) {
       vnToggle.addEventListener('click', function () {
@@ -7654,7 +7662,8 @@
     }
     if (dpHideVn) {
       $all('.dp-lines.vn-hidden .dp-bubble', wrap).forEach(function (bubble) {
-        bubble.addEventListener('click', function () {
+        bubble.addEventListener('click', function (e) {
+          if (e.target.closest('button')) return;
           var lineEl = bubble.closest('.dp-line');
           var li = lineEl.getAttribute('data-li');
           if (!dpLineShown[dpIndex]) dpLineShown[dpIndex] = {};
@@ -7663,23 +7672,6 @@
         });
       });
     }
-
-    if (hasQuiz && !state.revealed) {
-      $all('.dp-quiz-opt', wrap).forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var qi = parseInt(btn.getAttribute('data-qi'), 10);
-          var oi = parseInt(btn.getAttribute('data-oi'), 10);
-          if (state.answers[qi] !== undefined) return;
-          state.answers[qi] = oi;
-          pgbRecord('dpq', dpFlatOffsets[dpIndex] + qi, oi === scene.preQuiz[qi].ans);
-          if (Object.keys(state.answers).length === scene.preQuiz.length) state.revealed = true;
-          renderDialogueScene();
-          dpSave();
-        });
-      });
-      var skipBtn = $('#dpQuizSkip', wrap);
-      if (skipBtn) skipBtn.addEventListener('click', function () { state.revealed = true; if (dungBuoc) dpBuoc[dpIndex] = 2; renderDialogueScene(); dpSave(); });
-    }
   }
 
   /* ---------------- Hoi thoai: 4 nhiem vu (Nghe hieu · Doc theo · Dong vai · Ap dung) ----------------
@@ -7687,44 +7679,89 @@
      Buoc Ap dung: tra loi cac cau hoi trong bai khoa bang thong tin THAT cua em (noi hoac go),
      AI cham theo y + ngu phap (/api/ai/cham-noi) — van dung bai khoa vao ban than. */
   var dpBuoc = {};   // doan -> buoc dang lam
-  var DP_BUOC = [
-    { ic: '🎧', ten: 'Nghe hiểu', mo: 'Nghe audio ở trên rồi trả lời.' },
-    { ic: '📖', ten: 'Đọc theo', mo: 'Bấm 🔊 nghe từng câu, rồi bấm 🎙️ Đọc và đọc to theo — máy nghe và chấm từng chữ.' },
-    { ic: '🎭', ten: 'Đóng vai', mo: 'Chọn một vai, máy đóng vai còn lại — đến lượt em thì nói câu của mình.' },
-    { ic: '🗣️', ten: 'Áp dụng', mo: 'Trả lời các câu hỏi trong bài bằng thông tin thật của em — AI chấm đúng ý, đúng ngữ pháp.' }
-  ];
-  function dpVeBuoc(body, scene, buoc, quizHtml, linesHtml, hasQuiz) {
-    var steps = '<ol class="dpb-steps">' + DP_BUOC.map(function (b, i) {
-      var n = i + 1;
-      return '<li><button type="button" class="dpb-step' + (n === buoc ? ' is-now' : n < buoc ? ' is-xong' : '') + '" data-dpb="' + n + '"' + (n === buoc ? ' aria-current="step"' : '') + '>' +
-        '<span class="dpb-so">' + (n < buoc ? '✓' : n) + '</span><span class="dpb-ten">' + b.ic + ' ' + b.ten + '</span></button></li>';
-    }).join('') + '</ol>';
-    var B = DP_BUOC[buoc - 1];
-    var noiDung = buoc === 1 ? (hasQuiz ? quizHtml : '<div class="dpb-meo">🎧 Nghe audio ở trên 1–2 lần. Đoán xem các nhân vật đang nói chuyện gì, rồi bấm Tiếp.</div>')
-      : buoc === 2 ? linesHtml
-      : buoc === 4 ? dpApDungHtml(scene) : '';
-    var conDoan = dpIndex + 1 < dpScenes.length;
-    var tiep = buoc < 4 ? 'Tiếp: ' + DP_BUOC[buoc].ic + ' ' + DP_BUOC[buoc].ten + ' →' : conDoan ? 'Sang đoạn hội thoại ' + (dpIndex + 2) + ' →' : '';
-    body.innerHTML = steps +
-      '<div class="dpb-nv"><b>Nhiệm vụ ' + buoc + '/4 · ' + B.ic + ' ' + B.ten + '</b><span>' + B.mo + '</span></div>' +
-      '<div class="dpb-than" id="dpbThan">' + noiDung + '</div>' +
-      '<div class="dpb-nav">' + (buoc > 1 ? '<button type="button" class="btn btn-outline" data-dpb="' + (buoc - 1) + '">← Bước trước</button>' : '<span></span>') +
-        (tiep ? '<button type="button" class="btn btn-primary" data-dpb-tiep="1">' + tiep + '</button>' : '<span class="dpb-het">🎉 Em đã làm xong phần Hội thoại của bài!</span>') + '</div>';
-    if (buoc === 2) dtGan($('#dpbThan', body), scene);
-    if (buoc === 3) rpMount($('#dpbThan', body), scene, dpIndex);
-    if (buoc === 4) dpApDungGan(body, scene);
-    $all('[data-speak]', body).forEach(function (b) { b.addEventListener('click', function () { vpSpeak(b.getAttribute('data-speak')); }); });
-    $all('[data-dpb]', body).forEach(function (b) { b.addEventListener('click', function () { dpDoiBuoc(+b.getAttribute('data-dpb')); }); });
-    var t = $('[data-dpb-tiep]', body);
-    if (t) t.addEventListener('click', function () {
-      if (buoc < 4) { dpDoiBuoc(buoc + 1); return; }
-      rpStopRec();
-      dpIndex++;
-      renderDialogueTabs();
-      renderDialogueScene();
-      dpSave();
-      $('#dialoguePractice').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+  var DP_BUOC = ['Nghe', 'Đọc theo', 'Đóng vai', 'Áp dụng'];
+  function dpCap(scene) { return htpCapHoiDap([scene]).filter(function (p) { return /[？?]/.test(p[0].zh); }).slice(0, 3); } // chi cau hoi that (htpCapHoiDap lay ca cau co chu 几 nhu 十几家)
+  // Bai doc 1 nguoi ke thi khong co Dong vai; doan khong co cau hoi nao thi khong co Ap dung
+  function dpCacBuoc(scene) {
+    return [1, 2].concat(rpEnabled() && rpSpeakers(scene).length > 1 ? [3] : [], dpCap(scene).length ? [4] : [])
+      .map(function (n) { return { n: n, ten: DP_BUOC[n - 1] }; });
+  }
+  function dpVeCuon(top, host, body, scene, state, src, linesHtml) {
+    var cac = dpCacBuoc(scene), idx = dpIndex, buoc = dpBuoc[idx] || 1;
+    if (!cac.some(function (b) { return b.n === buoc; })) buoc = dpBuoc[idx] = cac[cac.length - 1].n;
+    top.innerHTML = window.HoiThoai.dau({ scene: scene, buocs: cac, buoc: buoc });
+    window.HoiThoai.may(host, { src: src, scene: scene, vai: rpSpeakers(scene), doc: window.speechSynthesis ? rpSay : null, avatar: function (sp) { return nvAvatar(scene, sp); } });
+    host.hidden = buoc > 2 || (buoc === 2 && host.hasAttribute('data-may-doc')); // buoc 2 moi cau da co loa
+    host.toggleAttribute('data-gon', buoc === 2);
+    if (buoc > 2) window.HoiThoai.dungMay(host);
+    var sang2 = function () { window.HoiThoai.dungMay(host); dpDoiBuoc(2); };
+    body.innerHTML = '<div class="dpb-than" id="dpbThan">' + (buoc === 2 ? linesHtml : buoc === 4 ? dpApDungHtml(scene) : '') + '</div><div class="hth-nav" id="dpbNav"></div>';
+    var than = $('#dpbThan', body);
+    if (buoc === 1) {
+      if (scene.preQuiz && scene.preQuiz.length) dpHoi(than, scene, state, sang2, 'Xem các bạn ấy nói gì');
+      else window.HoiThoai.batTu(than, {
+        scene: scene, tu: (lessonDataCache[currentHubLesson.fullPageUrl] || {}).vocabData || [], tiep: sang2, nutTiep: 'Xem các bạn ấy nói gì',
+        tieng: function (dung) { sfxQueue(dung ? 'correct' : 'wrong'); }
+      });
+    } else if (buoc === 2) {
+      dtGan(than, scene);
+      var khac = [];
+      dpScenes.forEach(function (s, i) { if (i !== idx) s.lines.forEach(function (l) { khac.push(l.zh); }); });
+      window.HoiThoai.moDan(than, {
+        scene: scene, tt: state, khac: khac, ten: function (sp) { return vaiTen(scene, sp); }, luu: dpSave,
+        loa: function (zh) { window.HoiThoai.dungMay(host); vpSpeak(zh); },
+        tieng: function (dung) { sfxQueue(dung ? 'correct' : 'wrong'); },
+        ghi: function (li) {
+          sfxQueue('correct');
+          if (window.hwStarAnswer) window.hwStarAnswer(currentHubLesson.fullPageUrl + '|dpn|' + idx + '|' + li);
+        },
+        het: function () { dpDaXem(); dpVeNav(body, scene, state, buoc, cac); dpSave(); }
+      });
+    } else {
+      if (buoc === 3) rpMount(than, scene, idx);
+      else dpApDungGan(body, scene);
+      dpVeNav(body, scene, state, buoc, cac);
+    }
+    $all('[data-speak]', body).forEach(function (b) { b.addEventListener('click', function () { window.HoiThoai.dungMay(host); vpSpeak(b.getAttribute('data-speak')); }); });
+    $all('[data-dpb]', top).forEach(function (b) { b.addEventListener('click', function () { dpDoiBuoc(+b.getAttribute('data-dpb')); }); });
+  }
+  // Cuoi moi buoc: 1 nut di tiep. Cuoi doan: hen truoc doan sau noi gi; cuoi bai: thap den
+  function dpVeNav(body, scene, state, buoc, cac) {
+    var nav = $('#dpbNav', body);
+    if (!nav) return;
+    var sau = cac.filter(function (b) { return b.n > buoc; })[0];
+    var mui = ' <span aria-hidden="true">▶</span>';
+    // Dong vai chua xong: chi 1 nut nhe de bo qua, chua khen
+    var dongDo = buoc === 3 && !(rpStates[dpIndex] && rpStates[dpIndex].phase === 'done');
+    if (dongDo && !sau) {
+      nav.innerHTML = '<button type="button" class="ht-nut la-bo">Để sau, đi tiếp' + mui + '</button>';
+      $('button', nav).addEventListener('click', function () { rpStates[dpIndex] = null; rpStopRec(); $('#dpbThan', body).innerHTML = ''; dpVeNav(body, scene, state, 4, cac); });
+      return;
+    }
+    if (sau) {
+      nav.innerHTML = '<button type="button" class="ht-nut' + (dongDo ? ' la-bo' : '') + '">' +
+        (sau.n === 3 ? 'Giờ em đóng vai' : buoc === 3 ? 'Sang phần trả lời về em' : 'Trả lời về chính em') + mui + '</button>';
+      $('button', nav).addEventListener('click', function () { dpDoiBuoc(sau.n); });
+      return;
+    }
+    if (!state.xong) { state.xong = true; renderDialogueTabs(); }
+    var ke = dpScenes[dpIndex + 1];
+    if (ke) {
+      nav.innerHTML = '<div class="hth-sau"><b>Xong đoạn ' + (dpIndex + 1) + '/' + dpScenes.length + '!</b><p>Đoạn sau: ' + spEsc(String(ke.scene || '').split('·').pop().replace(/\s*[（(].*$/, '').trim()) + '</p><button type="button" class="ht-nut">Nghe đoạn ' + (dpIndex + 2) + mui + '</button></div>';
+      $('button', nav).addEventListener('click', function () {
+        rpStopRec();
+        dpIndex++;
+        renderDialogueTabs();
+        renderDialogueScene();
+        dpSave();
+        $('#dialoguePractice').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      return;
+    }
+    var pb = $('#pbNext'), du = dpViewed && dpViewed.size === dpScenes.length;
+    nav.innerHTML = '<div class="hth-sau"><b>' + (du ? 'Em đã đi hết ' + dpScenes.length + ' đoạn hội thoại!' : 'Xong đoạn ' + (dpIndex + 1) + '!') + '</b>' +
+      (du ? '' : '<p>Còn đoạn em chưa xem, bấm ở hàng trên cùng nhé.</p>') + (du && pb ? '<button type="button" class="ht-nut">Thắp đèn' + mui + '</button>' : '') + '</div>';
+    if (du && pb) $('button', nav).addEventListener('click', function () { rpStopRec(); var p = $('#pbNext'); if (p) p.click(); });
   }
   // Buoc Doc theo: luyen doc to co cham tung cau (public/js/doc-to.js, chi nap khi mo buoc nay)
   var dtNap = null;
@@ -7751,16 +7788,16 @@
     if (window.speechSynthesis) window.speechSynthesis.cancel();
     dpBuoc[dpIndex] = n;
     if (n >= 2 && dpQuizState[dpIndex]) dpQuizState[dpIndex].revealed = true;
+    window.HoiThoai.dungMay($('#dpAudioHost'));
     renderDialogueScene();
     dpSave();
     var c = $('#dpContent');
     if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function dpApDungHtml(scene) {
-    var cap = htpCapHoiDap([scene]);
-    if (!cap.length) return '<div class="dpb-meo">Đoạn này không có câu hỏi để áp dụng. Em sang đoạn tiếp theo, hoặc luyện thêm ở bước 🗣️ Nói của bài.</div>';
+    var cap = dpCap(scene);
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    return '<p class="dpb-meo">Trả lời <b>bằng thông tin thật của em</b> — không cần giống bài khoá. ' + (SR ? 'Bấm 🎙️ để nói, hoặc gõ chữ Hán' : 'Gõ câu trả lời bằng chữ Hán') + ', rồi bấm <b>Chấm</b>.</p>' +
+    return '<p class="dpb-meo">Giờ hỏi em đây! Trả lời <b>thật về em</b>, không cần giống bài.' + (SR ? ' Nói hoặc gõ chữ Hán đều được.' : ' Gõ bằng chữ Hán nhé.') + '</p>' +
       cap.map(function (p, i) {
         return '<div class="dpa-the" data-dpa="' + i + '">' +
           '<div class="dpa-hoi"><button type="button" class="vp-speak-btn" data-speak="' + spEsc(p[0].zh) + '" aria-label="Nghe câu hỏi">🔊</button>' +
@@ -7774,7 +7811,7 @@
       }).join('');
   }
   function dpApDungGan(body, scene) {
-    var cap = htpCapHoiDap([scene]);
+    var cap = dpCap(scene);
     $all('.dpa-the', body).forEach(function (the) {
       var i = +the.getAttribute('data-dpa'), p = cap[i];
       var inp = $('.dpa-in', the), kq = $('.dpa-kq', the), mic = $('.dpa-mic', the), cham = $('.dpa-cham', the);
@@ -7836,7 +7873,7 @@
      tieng Trung cua trinh duyet); den luot minh thi hoc sinh noi vao micro, trinh
      duyet nhan dien giong noi (zh-CN) roi so tung chu voi cau goc -> diem %.
      Cau dat >= 70% duoc +1 sao (moi cau 1 lan). */
-  var RP_LESSONS = /\/lessons\/(hsk1-|hsk1v3-|hsk2v3-|hsk3v3-|hsk3-|hsk4-|yct-)?bai-\d+\.html$/;
+  var RP_LESSONS = /\/lessons\/(hsk1-|hsk1v3-|hsk2v3-|hsk3v3-|hsk4v3-|hsk3-|hsk4-|yct-)?bai-\d+\.html$/;
   var RP_PASS = 70;
   var rpStates = {};   // dpIndex -> { phase, role, hint, step, results, heard, showHint }
   var rpRec = null;
@@ -7932,34 +7969,28 @@
 
   function rpRender(host, scene, idx) {
     var st = rpStates[idx];
-    var letter = function (sp) { return 'ABCD'.charAt(sp) || 'A'; };
-    var html = '<div class="rp-head"><span class="rp-badge">Mới</span><div class="rp-title">🎭 Nhập vai hội thoại</div>' +
-      '<div class="rp-sub">Em đóng một vai, máy đóng vai còn lại. Đến lượt em thì bấm micro và nói câu của mình bằng tiếng Trung.</div></div>';
+    var letter = function (sp) { return spEsc(vaiTen(scene, sp)); };
+    var html = '';
 
     if (st.phase === 'pick') {
-      html += '<div class="rp-label">1. Chọn vai của em</div><div class="rp-roles">' +
+      host.innerHTML = '<p class="rp-chon-h">Em muốn làm ai?</p><div class="rp-vai-ds">' +
         rpSpeakers(scene).map(function (sp) {
           var mine = scene.lines.filter(function (l) { return (l.sp || 0) === sp; });
-          return '<button type="button" class="rp-role' + (st.role === sp ? ' active' : '') + '" data-role="' + sp + '">' +
-            '<span class="rp-av dp-sp' + sp + '">' + nvAvatar(scene, sp) + '</span>' +
-            '<span class="rp-role-txt"><b>' + spEsc(vaiTen(scene, sp)) + '</b> · ' + mine.length + ' câu<br><span class="rp-role-first hanzi">「' + mine[0].zh + '」</span></span></button>';
+          return '<button type="button" class="rp-vai" data-role="' + sp + '"><span class="rp-av dp-sp' + sp + '">' + nvAvatar(scene, sp) + '</span>' +
+            '<b>' + spEsc(vaiTen(scene, sp)) + '</b><span>nói ' + mine.length + ' câu</span></button>';
         }).join('') + '</div>' +
-        '<div class="rp-label">2. Mức gợi ý</div><div class="rp-hints">' +
-          '<button type="button" class="rp-hint' + (st.hint === 'full' ? ' active' : '') + '" data-hint="full"><b>Dễ</b> · thấy chữ Hán + pinyin</button>' +
-          '<button type="button" class="rp-hint' + (st.hint === 'vn' ? ' active' : '') + '" data-hint="vn"><b>Khó</b> · chỉ thấy nghĩa tiếng Việt</button>' +
-        '</div>' +
-        '<button type="button" class="rp-start" id="rpStart">▶ Bắt đầu nhập vai</button>';
-      host.innerHTML = html;
-      $all('.rp-role', host).forEach(function (b) {
-        b.addEventListener('click', function () { st.role = parseInt(b.getAttribute('data-role'), 10); rpRender(host, scene, idx); });
-      });
-      $all('.rp-hint', host).forEach(function (b) {
+        '<div class="rp-muc" role="group" aria-label="Mức gợi ý"><button type="button" data-hint="full" aria-pressed="' + (st.hint === 'full') + '">Dễ: có chữ Hán</button>' +
+          '<button type="button" data-hint="vn" aria-pressed="' + (st.hint === 'vn') + '">Khó: chỉ nghĩa</button></div>';
+      $all('[data-hint]', host).forEach(function (b) {
         b.addEventListener('click', function () { st.hint = b.getAttribute('data-hint'); rpRender(host, scene, idx); });
       });
-      $('#rpStart', host).addEventListener('click', function () {
-        st.phase = 'play'; st.step = 0; st.results = {}; st.heard = null; st.showHint = false;
-        rpRender(host, scene, idx);
-        host.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      $all('.rp-vai', host).forEach(function (b) {
+        b.addEventListener('click', function () {
+          st.role = parseInt(b.getAttribute('data-role'), 10);
+          st.phase = 'play'; st.step = 0; st.results = {}; st.heard = null; st.showHint = false;
+          rpRender(host, scene, idx);
+          host.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
       });
       return;
     }
@@ -7974,7 +8005,7 @@
       html += '<div class="rp-done">' +
         '<div class="rp-done-big">' + (avg == null ? '👏' : avg + '%') + '</div>' +
         '<div class="rp-done-txt">' + (avg == null
-          ? 'Em đã hoàn thành vai ' + letter(st.role) + '.'
+          ? 'Em đã xong vai ' + letter(st.role) + '.'
           : 'Em đã đóng vai ' + letter(st.role) + ': nói đạt ' + passed + '/' + mineIdx.length + ' câu.' + (avg >= 85 ? ' Tuyệt vời!' : avg >= RP_PASS ? ' Tốt lắm!' : ' Luyện thêm một lượt nữa nhé!')) + '</div>' +
         '<div class="rp-done-list">' + mineIdx.map(function (li) {
           var sc = st.results[li];
@@ -8007,13 +8038,13 @@
         (mine && typeof sc === 'number' ? '<span class="rp-score ' + (sc >= RP_PASS ? 'is-ok' : 'is-low') + '">' + sc + '%</span>' : '') +
         '</div></div>';
     }).join('');
-    html += '<div class="rp-progress">Câu ' + (st.step + 1) + '/' + lines.length + ' · Em là <b>vai ' + letter(st.role) + '</b></div>' +
+    html += '<div class="rp-progress">Câu ' + (st.step + 1) + '/' + lines.length + ' · Em là <b>' + letter(st.role) + '</b></div>' +
       '<div class="rp-conv">' + conv + '</div>';
 
     if (!isMine) {
       html += '<div class="rp-line' + ((cur.sp || 0) % 2 ? ' is-b' : '') + ' is-now">' +
         '<span class="rp-av dp-sp' + (cur.sp || 0) + '">' + nvAvatar(scene, cur.sp || 0) + '</span>' +
-        '<div class="rp-bub"><div class="rp-speaking">' + uiIcon('loa') + 'Vai ' + letter(cur.sp || 0) + ' đang nói…</div>' +
+        '<div class="rp-bub"><div class="rp-speaking">' + uiIcon('loa') + letter(cur.sp || 0) + ' đang nói…</div>' +
         '<div class="hanzi rp-zh">' + cur.zh + '</div><div class="rp-py">' + cur.py + '</div><div class="rp-vn">' + cur.vn + '</div></div></div>' +
         '<div class="rp-actions"><button type="button" class="rp-btn" id="rpReplay">' + uiIcon('loa') + 'Nghe lại</button>' +
         '<button type="button" class="rp-btn is-main" id="rpNext">Tiếp →</button></div>';
@@ -8032,7 +8063,7 @@
         }).join('');
       }
       html += '<div class="rp-turn">' +
-        '<div class="rp-turn-h">🎤 Đến lượt em (vai ' + letter(st.role) + ')</div>' +
+        '<div class="rp-turn-h">🎤 Đến lượt em (' + letter(st.role) + ')</div>' +
         '<div class="rp-vn-big">' + cur.vn + '</div>' +
         (showZh
           ? '<div class="hanzi rp-zh-big">' + targetHtml + '</div><div class="rp-py">' + cur.py + '</div>'
@@ -8061,6 +8092,8 @@
       st.step++; st.heard = null; st.showHint = false;
       if (st.step >= lines.length) { st.phase = 'done'; rpRecord(scene, idx, st); }
       rpRender(host, scene, idx);
+      // Xong vai -> ve lai nut di tiep (khen + hen doan sau)
+      if (st.phase === 'done' && $('#dpbNav') && idx === dpIndex) dpVeNav($('#dpBody'), scene, dpQuizState[idx], 3, dpCacBuoc(scene));
     }
     var nextBtn = $('#rpNext', host);
     if (nextBtn) nextBtn.addEventListener('click', next);
@@ -8286,7 +8319,7 @@
           (st.hint !== 'none' ? '<div class="rp-vn">' + l.vn + '</div>' : '<div class="rp-vn">Nghe câu vừa rồi và đáp lại…</div>') +
           '<div class="htp-tg"><i id="htpTg"></i></div><div class="htp-nghe" id="htpNghe"></div>';
       } else if (!mine && now && st.dang === 'doc') {
-        noiDung = '<div class="rp-speaking">' + uiIcon('loa') + 'Vai ' + letter(sp) + ' đang nói…</div>' +
+        noiDung = '<div class="rp-speaking">' + uiIcon('loa') + spEsc(vaiTen(st.scene, sp)) + ' đang nói…</div>' +
           (st.hint === 'none' ? '' : '<div class="hanzi rp-zh">' + l.zh + '</div><div class="rp-vn">' + l.vn + '</div>');
       } else if (coAi) {
         // AI cham theo y: hien cau em noi la chinh, cau bai khoa chi de tham khao
@@ -8330,7 +8363,7 @@
       (mineNow && h ? '<button type="button" class="rp-btn is-main" id="htpTiep">Tiếp →</button>' : '') +
       '</div>';
     wrap.innerHTML = '<div class="htp">' +
-      '<div class="rp-progress">' + (st.sceneIdx === -2 ? 'Cả bài + ôn bài trước' : st.sceneIdx < 0 ? 'Cả các đoạn' : 'Bài khoá ' + (st.sceneIdx + 1)) + ' · Câu ' + (st.step + 1) + '/' + lines.length + ' · Em là <b>vai ' + letter(st.role) + '</b>' +
+      '<div class="rp-progress">' + (st.sceneIdx === -2 ? 'Cả bài + ôn bài trước' : st.sceneIdx < 0 ? 'Cả các đoạn' : 'Bài khoá ' + (st.sceneIdx + 1)) + ' · Câu ' + (st.step + 1) + '/' + lines.length + ' · Em là <b>' + spEsc(vaiTen(st.scene, st.role)) + '</b>' +
         ' · <button type="button" class="rp-link" id="htpVeChon">Đổi đoạn / vai</button></div>' +
       '<div class="rp-conv htp-conv">' + conv + '</div>' + ketQua + nut + '</div>';
     var c = $('.htp-conv', wrap);

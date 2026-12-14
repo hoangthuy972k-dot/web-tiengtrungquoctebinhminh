@@ -29,8 +29,8 @@
   // Loi moi ngan cho tung buoc — noi viec em SE LAM, khong liet ke dai
   var LOI = {
     warmup: ['Nhìn tranh, đoán từ', 'Đoán sai cũng không sao!'],
-    vocab: ['Làm quen từ mới', 'Bấm thẻ để nghe đọc, xem tranh rồi thử vài câu.'],
-    dialog: ['Nghe hội thoại', 'Nghe trước, xem chữ sau. Bắt được vài từ là giỏi rồi.'],
+    vocab: ['Làm quen từ mới', 'Mỗi chặng vài từ: đoán nghĩa, lật thẻ, đố nhanh.'],
+    dialog: ['Xem các bạn nói gì', 'Nghe trước, rồi mở từng tin nhắn. Đóng vai luôn nếu em thích.'],
     khoa: ['Nghe bài khoá', 'Nghe một lượt, đọc theo, rồi trả lời vài câu.'],
     grammar: ['Học cách đặt câu', 'Xem ví dụ rồi tự làm ngay vài câu.'],
     game: ['Chọn trò em thích', 'Nối câu, điền từ, xếp câu… Làm 2 dạng, đúng từ 70% là đèn sáng.'],

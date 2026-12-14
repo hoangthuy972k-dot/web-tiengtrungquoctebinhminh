@@ -69,6 +69,388 @@ module.exports = [
 321.9|325.4|这一天还是很开心的。|Ngày hôm nay vẫn rất vui.`,
   },
   {
+    id: 'pingfan-yitian', loai: 'truyen', cap: 'HSK 1', zh: '平凡的一天', vi: 'Một ngày bình thường',
+    vid: 'LlftvF9zQhM', kenh: 'Encounter China Stories', phep: 'CC BY',
+    cau: `
+0.3|2.0|今天星期天。|Hôm nay là chủ nhật.
+2.1|4.4|我早上7点起床。|Bảy giờ sáng tôi dậy.
+4.62|7.0|我刷牙，洗脸。|Tôi đánh răng, rửa mặt.
+7.18|9.12|然后我吃早餐。|Sau đó tôi ăn sáng.
+9.14|11.5|我吃面包，喝牛奶。|Tôi ăn bánh mì, uống sữa.
+11.74|14.04|上午，我看书。|Buổi sáng tôi đọc sách.
+14.06|15.55|书很好看。|Sách rất hay.
+15.76|18.2|中午，我吃午饭。|Buổi trưa tôi ăn trưa.
+18.28|20.28|我吃米饭和菜。|Tôi ăn cơm với thức ăn.
+20.44|22.78|下午，我去公园。|Buổi chiều tôi đi công viên.
+22.84|24.27|公园很美。|Công viên rất đẹp.
+24.52|26.7|我走路，看花。|Tôi đi bộ, ngắm hoa.
+26.78|28.53|我遇见一个朋友。|Tôi gặp một người bạn.
+28.6|30.18|我们说“你好”。|Chúng tôi nói “Xin chào”.
+30.28|32.4|晚上，我回家。|Buổi tối tôi về nhà.
+32.62|35.37|我和家人一起吃晚饭。|Tôi ăn tối cùng gia đình.
+35.48|37.15|我们吃面条。|Chúng tôi ăn mì.
+37.36|39.84|饭后，我看电视。|Ăn xong tôi xem tivi.
+40.3|41.75|我看一部电影。|Tôi xem một bộ phim.
+41.76|44.12|10点我睡觉了。|Mười giờ tôi đi ngủ.
+44.14|45.87|今天很平凡，|Hôm nay rất bình thường,
+45.88|47.1|但是很好。|nhưng rất vui.`,
+  },
+  {
+    id: 'shengri-xiaoyun', loai: 'truyen', cap: 'HSK 2', zh: '我的生日', vi: 'Sinh nhật của tôi',
+    vid: 'r15bD3_2Z7I', kenh: 'Listening Chinese With Me', phep: 'CC BY',
+    cau: `
+0.04|2.57|你好，我是小芸。|Xin chào, mình là Tiểu Vân.
+3.24|5.97|欢迎你来到这个小角落。|Chào mừng bạn đến với góc nhỏ này.
+6.52|8.59|今天是我的生日。|Hôm nay là sinh nhật mình.
+9.3|15.41|早上起床的时候，我有一点儿开心，|Sáng thức dậy, mình hơi vui,
+15.96|17.89|也有一点儿期待。|cũng hơi mong chờ.
+18.14|20.91|因为每年生日，妈妈都会给我做好吃的，|Vì sinh nhật năm nào mẹ cũng nấu món ngon cho mình,
+21.72|25.43|朋友们也会跟我说“生日快乐”。|bạn bè cũng sẽ chúc mình “Sinh nhật vui vẻ”.
+26.02|30.19|下午，我的好朋友小月来找我。|Buổi chiều, bạn thân của mình là Tiểu Nguyệt đến tìm mình.
+30.86|37.39|她送给我一个小盒子，说：“小芸，生日快乐！|Cậu ấy tặng mình một chiếc hộp nhỏ, nói: “Tiểu Vân, sinh nhật vui vẻ!
+37.94|39.87|这是给你的礼物。”|Đây là quà cho cậu.”
+40.04|44.95|我打开一看，里面是一本很漂亮的书。|Mình mở ra xem, bên trong là một quyển sách rất đẹp.
+45.57|49.27|这本书我很早以前就想买了，|Quyển này mình muốn mua từ lâu lắm rồi,
+49.48|51.57|但是一直没找到。|nhưng mãi không tìm được.
+52.12|54.73|小月真的很了解我。|Tiểu Nguyệt đúng là rất hiểu mình.
+55.28|60.99|晚上，妈妈做了很多菜，还买了一个小蛋糕。|Buổi tối, mẹ nấu rất nhiều món, còn mua một chiếc bánh kem nhỏ.
+61.54|65.99|我们一起吃饭，一起聊天，一起拍照。|Cả nhà cùng ăn cơm, cùng trò chuyện, cùng chụp ảnh.
+66.63|68.51|我觉得很幸福。|Mình thấy rất hạnh phúc.
+69.06|73.33|虽然这个生日没有去很远的地方玩，|Tuy sinh nhật này không đi chơi đâu xa,
+73.76|79.01|但是有家人和朋友在身边，我就很开心了。|nhưng có gia đình và bạn bè ở bên là mình đã rất vui rồi.
+79.6|84.79|小月的礼物不贵，可是对我来说很特别。|Món quà của Tiểu Nguyệt không đắt, nhưng với mình nó rất đặc biệt.
+85.34|89.61|因为那不只是书，还有她对我的心意。|Vì đó không chỉ là quyển sách, mà còn là tấm lòng của cậu ấy.
+90.17|93.03|我一定会好好看这本书，|Mình nhất định sẽ đọc kỹ quyển sách này,
+93.29|96.71|也会好好珍惜我们的友谊。|cũng sẽ trân trọng tình bạn của chúng mình.
+97.26|99.35|今天真的很高兴。|Hôm nay thật sự rất vui.
+100.08|104.11|谢谢所有跟我说“生日快乐”的人，|Cảm ơn tất cả những người đã chúc mình “Sinh nhật vui vẻ”,
+104.57|108.67|也谢谢一直陪着我的家人和朋友。|cũng cảm ơn gia đình và bạn bè luôn ở bên mình.
+109.27|112.08|今天的故事就到这里。|Câu chuyện hôm nay đến đây thôi.
+112.57|116.46|谢谢你的陪伴，我们下次再见。|Cảm ơn bạn đã ở bên, hẹn gặp lại lần sau.`,
+  },
+  {
+    id: 'wo-ganmao-le', loai: 'truyen', cap: 'HSK 2', zh: '我感冒了', vi: 'Tôi bị cảm rồi',
+    vid: 'Dzdxd7ccIfc', kenh: 'Listening Chinese With Me', phep: 'CC BY',
+    cau: `
+1.12|2.58|你好，我是小芸。|Xin chào, mình là Tiểu Vân.
+3.3|6.01|欢迎你来到这个小角落。|Chào mừng bạn đến với góc nhỏ này.
+6.6|10.37|今天早上，我起床的时候，|Sáng nay lúc thức dậy,
+10.62|13.07|觉得身体很不舒服。|mình thấy người rất khó chịu.
+13.7|18.45|天气特别冷，所以我穿了很多衣服，|Trời đặc biệt lạnh nên mình mặc rất nhiều áo,
+18.6|20.67|可是还是觉得冷。|nhưng vẫn thấy lạnh.
+21.16|25.09|我的头有点儿疼，嗓子也不舒服。|Đầu mình hơi đau, họng cũng khó chịu.
+25.64|29.87|我喝了一杯热水，但是过了一会儿，|Mình uống một cốc nước nóng, nhưng một lúc sau
+30.12|32.39|身体还是很难受。|người vẫn rất mệt.
+32.98|39.43|中午，妈妈打电话问我：“小芸，你今天怎么样？”|Buổi trưa, mẹ gọi điện hỏi: “Tiểu Vân, hôm nay con thế nào?”
+39.94|44.65|我告诉她，我身体不舒服，有点儿冷，|Mình nói với mẹ là mình khó chịu trong người, hơi lạnh,
+44.84|46.65|头也有点儿疼。|đầu cũng hơi đau.
+47.24|50.87|妈妈听了以后，很担心我。|Mẹ nghe xong rất lo cho mình.
+51.41|56.67|她说：“你最好去看医生，不要自己在家。”|Mẹ nói: “Con nên đi khám bác sĩ, đừng ở nhà một mình.”
+57.26|59.32|我觉得妈妈说得对，|Mình thấy mẹ nói đúng,
+59.74|62.71|所以下午我就去医院了。|nên buổi chiều mình đã đến bệnh viện.
+63.35|67.51|到了医院，医生问了我几个问题，|Đến bệnh viện, bác sĩ hỏi mình mấy câu,
+67.56|69.77|又给我检查了一下。|rồi khám cho mình.
+70.36|76.33|他说：“你感冒了，还有点儿发烧，不过不严重。|Bác sĩ nói: “Cháu bị cảm rồi, còn hơi sốt, nhưng không nặng.
+76.88|81.05|回家以后要多休息，多喝热水，|Về nhà nhớ nghỉ ngơi nhiều, uống nhiều nước nóng,
+81.31|83.31|不要吃冷的东西。”|đừng ăn đồ lạnh.”
+83.86|87.86|我谢了医生，拿着药就回家了。|Mình cảm ơn bác sĩ, cầm thuốc rồi về nhà.
+88.34|92.67|回到家以后，我先做了一点儿饭吃。|Về đến nhà, mình nấu chút cơm ăn trước.
+93.17|98.81|吃完饭，我吃了药，然后又喝了一杯热水。|Ăn xong, mình uống thuốc, rồi uống thêm một cốc nước nóng.
+99.36|104.13|因为身体很累，所以我躺在床上休息。|Vì người rất mệt nên mình nằm trên giường nghỉ.
+104.68|107.97|我的小猫很安静地陪着我，|Con mèo nhỏ của mình lặng lẽ ở bên mình,
+108.57|111.09|它好像知道我生病了。|hình như nó biết mình bị ốm.
+111.6|115.41|晚上，我的头已经不太疼了，|Buổi tối, đầu mình đã không đau lắm nữa,
+115.6|117.91|身体也不那么冷了。|người cũng không lạnh như trước.
+118.47|123.17|虽然还是有点儿累，但是比白天好多了。|Tuy vẫn hơi mệt nhưng đỡ hơn ban ngày nhiều rồi.
+123.76|129.19|今天真的很难受，不过现在舒服一点儿了，|Hôm nay thật sự rất khó chịu, nhưng giờ đỡ hơn chút rồi,
+129.34|131.88|我的心情也好了很多。|tâm trạng mình cũng tốt lên nhiều.
+132.42|135.89|我想，明天应该就会好了。|Mình nghĩ chắc mai sẽ khỏi thôi.
+136.38|140.92|最近天气很冷，大家一定要注意身体，|Dạo này trời rất lạnh, mọi người nhớ giữ gìn sức khỏe,
+141.34|144.39|多穿衣服，多喝热水。|mặc nhiều áo, uống nhiều nước nóng.
+144.98|149.77|如果觉得不舒服，就要早点儿去看医生，|Nếu thấy khó chịu thì phải đi khám sớm,
+149.98|151.77|不要一直忍着。|đừng cố chịu đựng mãi.
+152.36|155.11|今天的故事就到这里。|Câu chuyện hôm nay đến đây thôi.
+155.6|159.55|谢谢你的陪伴，我们下次再见。|Cảm ơn bạn đã ở bên, hẹn gặp lại lần sau.`,
+  },
+  {
+    id: 'huifu-man', loai: 'truyen', cap: 'HSK 2', zh: '我回消息很慢', vi: 'Tôi trả lời tin nhắn chậm',
+    vid: 'rkm68dGC97M', kenh: 'Listening Chinese With Me', phep: 'CC BY',
+    cau: `
+1.12|2.57|你好，我是小芸。|Xin chào, mình là Tiểu Vân.
+3.28|5.99|欢迎你来到这个小角落。|Chào mừng bạn đến với góc nhỏ này.
+6.54|9.83|有一件事，我想跟你说。|Có một chuyện mình muốn kể với bạn.
+10.38|11.78|我这个人，|Mình là người
+12.04|16.11|不太喜欢一看到消息就马上回复。|không thích hễ thấy tin nhắn là trả lời ngay.
+16.56|22.31|有时候，我看到消息了，但是我没有立刻回。|Có lúc mình thấy tin nhắn rồi nhưng chưa trả lời liền.
+22.84|26.23|我知道，对方可能会想：|Mình biết bên kia có thể sẽ nghĩ:
+26.6|29.39|她是不是不想跟我说话？|Có phải cậu ấy không muốn nói chuyện với mình?
+29.8|33.39|或者，她是不是不喜欢我？|Hay là cậu ấy không thích mình?
+33.9|35.87|其实不是这样的。|Thật ra không phải vậy.
+36.5|39.21|我只是需要一点时间。|Mình chỉ cần một chút thời gian.
+39.8|43.82|有一次，一个朋友给我发消息，|Có lần, một người bạn nhắn tin cho mình,
+44.2|47.91|问我周末想不想一起去看电影。|hỏi mình cuối tuần có muốn cùng đi xem phim không.
+48.5|52.87|我看到那条消息的时候，是早上。|Lúc mình thấy tin nhắn đó là buổi sáng.
+53.54|58.17|我刚起床，正在给自己泡一杯茶。|Mình vừa ngủ dậy, đang pha cho mình một tách trà.
+58.7|63.13|我看着手机屏幕，读完她的消息，|Mình nhìn màn hình điện thoại, đọc hết tin nhắn của cậu ấy,
+63.76|66.25|但是我没有马上打字。|nhưng mình không gõ trả lời ngay.
+66.8|69.45|我想先把这杯茶泡好。|Mình muốn pha xong tách trà này trước.
+70.18|72.15|我慢慢地倒水，|Mình từ từ rót nước,
+72.6|76.63|看着茶叶在水里一点点展开。|nhìn lá trà nở dần trong nước.
+77.26|82.19|过了一会儿，我坐下来，拿起手机，|Một lúc sau, mình ngồi xuống, cầm điện thoại lên,
+82.52|84.83|认真地回她的消息。|nghiêm túc trả lời tin nhắn của cậu ấy.
+85.38|89.29|我说：“好啊，周末一起去吧。”|Mình nói: “Được đó, cuối tuần cùng đi nhé.”
+89.88|93.17|朋友问我：“你刚才在忙吗？”|Bạn hỏi mình: “Lúc nãy cậu bận à?”
+93.72|98.73|我说：“没有，我只是在泡一杯茶。”|Mình nói: “Không, mình chỉ đang pha tách trà thôi.”
+99.36|105.23|朋友说：“那你怎么没有马上回我？”|Bạn nói: “Thế sao cậu không trả lời mình ngay?”
+105.56|110.57|我想了想，跟她说：“我想先泡好茶，|Mình nghĩ một lát rồi nói: “Mình muốn pha trà xong,
+111.32|112.69|再好好回你。”|rồi mới trả lời cậu đàng hoàng.”
+112.94|117.07|朋友笑了，她说：“你真是个慢悠悠的人。”|Bạn cười, nói: “Cậu đúng là người thong thả thật.”
+117.24|118.53|我也笑了。|Mình cũng cười.
+119.08|122.97|可能有人会说，你这样不太好。|Có thể sẽ có người nói: bạn làm thế không hay lắm.
+123.54|128.81|但是我觉得，这是我保护自己的一种方式。|Nhưng mình thấy đây là một cách mình bảo vệ bản thân.
+129.48|132.25|不是因为我不关心别人，|Không phải vì mình không quan tâm người khác,
+132.8|138.15|我只是需要一点时间，让自己慢慢准备好。|mình chỉ cần một chút thời gian để từ từ chuẩn bị.
+139|143.69|当我准备好了，我就会认真地回消息。|Khi đã sẵn sàng, mình sẽ trả lời thật nghiêm túc.
+144.24|149.11|可能会慢一点，但是我不会忘记。|Có thể chậm một chút, nhưng mình sẽ không quên.
+149.86|152.47|真正懂我的人都知道，|Những người thật sự hiểu mình đều biết,
+153.02|157.27|他们不会生我的气。|họ sẽ không giận mình.
+157.72|163.07|有时候我也会想，我是不是应该改变一下？|Có lúc mình cũng nghĩ, có phải mình nên thay đổi không?
+163.66|168.59|是不是应该像别人一样，总是回得很快？|Có phải nên giống người khác, lúc nào cũng trả lời thật nhanh?
+169.22|174.97|但是想了想，我还是觉得，做自己就好了。|Nhưng nghĩ lại, mình vẫn thấy cứ là chính mình là được.
+175.56|178.05|我喜欢慢一点的节奏。|Mình thích nhịp sống chậm một chút.
+178.76|184.27|我喜欢有一点时间想一想，然后再说话。|Mình thích có chút thời gian suy nghĩ rồi mới nói.
+184.86|188.81|如果你也跟我一样，不用太担心。|Nếu bạn cũng giống mình thì đừng lo quá.
+189.44|193.11|我们只是需要多一点时间而已。|Chúng ta chỉ cần thêm một chút thời gian thôi.
+193.66|197.37|重要的是，我们回复的时候，|Điều quan trọng là khi trả lời,
+197.7|199.92|说的都是真心话。|mình nói toàn lời thật lòng.
+200.4|201.93|我是小芸。|Mình là Tiểu Vân.
+202.52|205.19|谢谢你来听我的故事。|Cảm ơn bạn đã đến nghe câu chuyện của mình.`,
+  },
+  {
+    id: 'lac-bei-jing', loai: 'truyen', cap: 'HSK 2–3', zh: '我在北京迷路了', vi: 'Tôi bị lạc ở Bắc Kinh',
+    vid: 'yGuQGvhzBmY', kenh: 'Listening Chinese With Me', phep: 'CC BY',
+    cau: `
+0.01|2.15|你好，我是小芸。|Xin chào, mình là Tiểu Vân.
+2.7|5.3|欢迎你来到我的小角落。|Chào mừng bạn đến với góc nhỏ của mình.
+5.82|8.81|今天想跟你说一件小事。|Hôm nay mình muốn kể với bạn một chuyện nhỏ.
+9.24|13.51|不是什么大事，就是我迷路了。|Không phải chuyện gì to tát, chỉ là mình bị lạc đường.
+13.88|15.65|你有没有迷过路？|Bạn đã bao giờ bị lạc chưa?
+16.06|18.81|那天我一个人在北京。|Hôm đó mình ở Bắc Kinh một mình.
+19.22|22.8|我想去一个离这里不远的地方。|Mình muốn đến một nơi cách đó không xa.
+23.24|26.27|我以为有手机地图就够了。|Mình tưởng có bản đồ trên điện thoại là đủ rồi.
+26.74|29.81|那天天气不错，不冷不热。|Hôm đó trời khá đẹp, không lạnh không nóng.
+30.22|32.44|我本来心情挺好的，|Lúc đầu tâm trạng mình rất tốt,
+32.78|36.85|一边走一边看路边的树和房子。|vừa đi vừa ngắm cây cối và nhà cửa bên đường.
+37.36|41.33|结果只顾着看路边，没注意方向。|Kết quả là mải ngắm bên đường, không để ý hướng đi.
+41.88|45.09|走着走着，我发现不对了。|Đi mãi đi mãi, mình thấy không đúng rồi.
+45.54|47.65|我又看了一眼手机。|Mình lại liếc điện thoại một cái.
+47.98|50.33|哎呀，我走反了。|Ôi trời, mình đi ngược đường rồi.
+50.8|52.59|我站在一个路口，|Mình đứng ở một ngã tư,
+53.1|55.4|前后左右都是路。|trước sau trái phải đều là đường.
+55.82|58.52|人很多，车也很多。|Người rất đông, xe cũng rất nhiều.
+59.02|62.31|路边有很多路牌和商店，|Bên đường có rất nhiều biển chỉ đường và cửa hàng,
+62.69|64.39|可我看了半天，|nhưng mình nhìn mãi
+64.61|67.21|还是不知道自己到底在哪儿。|vẫn không biết rốt cuộc mình đang ở đâu.
+67.72|68.93|害怕吗？|Có sợ không?
+68.96|70.39|也不是害怕，|Cũng không hẳn là sợ,
+70.86|75.65|就是心里有点不太踏实。|chỉ là trong lòng hơi không yên.
+76.19|82.17|站在那儿，我忽然觉得自己小小的。|Đứng ở đó, mình bỗng thấy mình thật nhỏ bé.
+82.63|86.53|我看见好多人从我旁边走过去，|Mình thấy bao nhiêu người đi qua bên cạnh,
+87.02|89.64|可是我没有马上开口。|nhưng mình không mở lời ngay.
+90.14|95.13|其实，我平时不太会主动跟陌生人说话。|Thật ra bình thường mình ít khi chủ động nói chuyện với người lạ.
+95.6|99.57|不是不想说，只是每次要开口，|Không phải không muốn nói, chỉ là mỗi lần định mở lời
+99.74|102.28|心里都会先紧张一下。|trong lòng lại căng thẳng trước đã.
+102.76|106.06|可那天，我真的找不到路了。|Nhưng hôm đó mình thật sự không tìm được đường.
+106.54|109.33|我担心自己说不清楚，|Mình lo mình nói không rõ,
+109.8|113.75|也担心人家说得太快，我听不懂。|cũng lo người ta nói nhanh quá, mình nghe không hiểu.
+114.16|116.35|我就那么站了一会儿。|Mình cứ đứng như thế một lúc.
+116.83|121.77|后来我看见一个大叔，站在一家小店门口。|Sau đó mình thấy một chú đứng trước cửa một tiệm nhỏ.
+122.22|125.96|他看起来挺友好的，也不着急走。|Chú trông khá thân thiện, cũng không vội đi.
+126.42|127.71|我走过去。|Mình bước tới.
+128.3|130.89|心跳比平时快了一点。|Tim đập nhanh hơn bình thường một chút.
+131.3|134.18|我对自己说：试试看吧。|Mình tự nhủ: thử xem sao.
+134.68|138.27|我说：“请问，地铁站怎么走？”|Mình nói: “Cho cháu hỏi, ga tàu điện ngầm đi đường nào ạ?”
+138.74|142.75|大叔看了看我，笑了一下，说：|Chú nhìn mình, cười một cái rồi nói:
+143.08|145.62|“往前走，然后右拐。”|“Đi thẳng, sau đó rẽ phải.”
+146.09|149.22|我听见了“往前走”和“右拐”，|Mình nghe được “đi thẳng” và “rẽ phải”,
+149.7|152.45|可是我怕自己听错了。|nhưng mình sợ mình nghe nhầm.
+152.86|156.97|我又说：“不好意思，能再说一遍吗？”|Mình lại nói: “Cháu xin lỗi, chú nói lại một lần nữa được không ạ?”
+157.44|159.45|大叔放慢了说：|Chú nói chậm lại:
+159.9|162.45|“往前走，然后右拐。|“Đi thẳng, sau đó rẽ phải.
+163.12|166.21|地铁站就在前面，不远。”|Ga tàu điện ngầm ở ngay phía trước, không xa.”
+166.7|168.89|这一回我听懂了。|Lần này mình nghe hiểu rồi.
+169.34|171.43|我说：“谢谢您。”|Mình nói: “Cháu cảm ơn chú.”
+171.9|174.09|然后我就往前走，|Rồi mình đi thẳng,
+174.47|177.01|走了一小段，右拐。|đi một đoạn ngắn rồi rẽ phải.
+177.42|180.89|我真的看见地铁站的牌子了！|Mình thấy biển ga tàu điện ngầm thật!
+181.3|184.43|那一刻，我松了一口气。|Khoảnh khắc đó mình thở phào.
+184.94|188.39|不是因为我终于找到了地铁站，|Không phải vì cuối cùng mình đã tìm được ga tàu,
+188.86|191.89|而是因为我用中文问路了。|mà vì mình đã hỏi đường bằng tiếng Trung.
+192.36|195.53|人家听懂了，我也听懂了。|Người ta nghe hiểu, mình cũng nghe hiểu.
+195.98|198.73|那天我还是走错了路，|Hôm đó mình vẫn là đi nhầm đường,
+198.96|201.15|也还是有点不好意思。|cũng vẫn thấy hơi ngại.
+201.7|205.03|可是那一刻，我忽然觉得，|Nhưng khoảnh khắc đó mình bỗng thấy
+205.5|208.11|原来一句很简单的中文，|hóa ra một câu tiếng Trung rất đơn giản
+208.31|210.51|真的可以带我往前走。|thật sự có thể đưa mình đi tiếp.
+211.06|214.73|好了，今天的故事就讲到这里。|Được rồi, câu chuyện hôm nay kể đến đây thôi.
+215.2|217.85|你有没有用中文问过路？|Bạn đã bao giờ hỏi đường bằng tiếng Trung chưa?
+218.26|220.57|可以在下面告诉我。|Bạn có thể kể cho mình ở bên dưới.
+221|222.62|我们下次见。|Hẹn gặp lại lần sau.`,
+  },
+  {
+    id: 'mua-ve', loai: 'truyen', cap: 'HSK 2–3', zh: '我第一次自己买票', vi: 'Lần đầu tự mua vé',
+    vid: 'LGNGlGM_OQw', kenh: 'Listening Chinese With Me', phep: 'CC BY',
+    cau: `
+0.05|2.15|你好，我是小芸。|Xin chào, mình là Tiểu Vân.
+2.65|5.47|欢迎你来到这个小角落。|Chào mừng bạn đến với góc nhỏ này.
+5.95|9.95|今天，我想跟你说一件很小的事。|Hôm nay mình muốn kể với bạn một chuyện rất nhỏ.
+10.42|14.79|这件事小到说出来，好像没有什么。|Chuyện nhỏ đến mức nói ra thì hình như chẳng có gì.
+15.46|18.79|可是那天，我真的站了很久。|Nhưng hôm đó mình đã đứng rất lâu thật.
+19.34|22.39|很多人从我身边走过去，|Rất nhiều người đi qua bên cạnh mình,
+22.84|25.19|可是我一直站在那里。|còn mình cứ đứng mãi ở đó.
+25.62|29.25|那天，我站在一台机器前面。|Hôm đó, mình đứng trước một cái máy.
+29.72|32.79|我看着屏幕，看了很久。|Mình nhìn màn hình, nhìn rất lâu.
+33.34|35.95|我的手一直没有按下去。|Tay mình mãi không bấm xuống.
+36.4|40.17|那天下午，我要去一个新的地方。|Chiều hôm đó, mình phải đến một chỗ mới.
+40.56|42.83|我想自己坐地铁去。|Mình muốn tự đi tàu điện ngầm.
+43.42|46.5|我觉得买一张票应该不难。|Mình nghĩ mua một tấm vé chắc không khó.
+46.96|49.88|所以我一个人走进地铁站，|Thế là mình một mình đi vào ga tàu điện ngầm,
+49.9|52.8|走到一台买票的机器前面。|đi đến trước một cái máy bán vé.
+53.32|57.47|可是，当我站在机器前面的时候，|Nhưng khi đứng trước cái máy,
+57.68|59.43|我发现不是那样。|mình mới thấy không phải vậy.
+59.9|62.15|屏幕上有很多字。|Trên màn hình có rất nhiều chữ.
+62.61|66.11|我看见“今天”，也看见“明天”。|Mình thấy “hôm nay”, cũng thấy “ngày mai”.
+66.63|69.95|我看见“一张”，也看见“两张”。|Mình thấy “một vé”, cũng thấy “hai vé”.
+70.47|75.28|这些字，我一个一个看，好像都认识。|Những chữ này, nhìn từng chữ một thì hình như mình biết hết.
+76.01|78.78|可是它们一起出现的时候，|Nhưng khi chúng xuất hiện cùng lúc,
+79.03|81.3|我不知道该先看哪里。|mình không biết nên nhìn chỗ nào trước.
+81.77|86.75|我的手放在屏幕旁边，不知道该按哪一个。|Tay mình để cạnh màn hình, không biết nên bấm nút nào.
+87.13|89.23|旁边来了一个人。|Bên cạnh có một người đi tới.
+89.73|92.85|她看了一眼屏幕，按了几下。|Cô ấy liếc màn hình, bấm mấy cái.
+93.52|96.66|很快，她就拿着票走了。|Rất nhanh, cô ấy đã cầm vé đi rồi.
+97.04|98.62|我还站在那里。|Mình vẫn đứng ở đó.
+99.13|101.51|我觉得自己有点儿慢。|Mình thấy mình hơi chậm.
+102.11|104.37|不是我不认识那些字，|Không phải mình không biết những chữ đó,
+105.06|108.44|而是那些字一起出现的时候，|mà là khi những chữ đó xuất hiện cùng lúc,
+108.46|110.16|我的心有点儿乱。|lòng mình hơi rối.
+110.69|113.9|后来我对自己说：慢慢来。|Sau đó mình tự nhủ: cứ từ từ.
+114.49|116.38|不要看所有的字，|Đừng nhìn tất cả các chữ,
+117.01|118.9|先看第一个问题：|xem câu hỏi thứ nhất trước:
+119.37|121.29|今天还是明天？|Hôm nay hay ngày mai?
+121.41|125.23|我要今天去，所以我按了“今天”。|Mình muốn đi hôm nay, nên mình bấm “hôm nay”.
+125.65|128.82|然后，我再看第二个问题：|Sau đó mình xem tiếp câu hỏi thứ hai:
+129.31|131.27|一张还是两张？|Một vé hay hai vé?
+131.37|134.87|我只有一个人，所以我按了“一张”。|Mình chỉ có một mình, nên mình bấm “một vé”.
+135.31|137.87|然后屏幕问：去哪里？|Rồi màn hình hỏi: Đi đâu?
+138.51|141|我找了一会儿，没找到。|Mình tìm một lúc mà không thấy.
+141.55|143.33|我心里有点急。|Trong lòng mình hơi sốt ruột.
+143.85|147.62|这时候，一个工作人员走过来。|Lúc này, một nhân viên đi tới.
+148.24|153.89|她轻轻地问我：“需要帮忙吗？”|Cô ấy khẽ hỏi mình: “Bạn có cần giúp không?”
+154.57|160|可是我还是说：“谢谢，我想先自己试一下。”|Nhưng mình vẫn nói: “Cảm ơn, tôi muốn tự thử trước.”
+160.45|163.62|她说：“好，慢慢来。”|Cô ấy nói: “Được, cứ từ từ nhé.”
+164.2|167.5|她站在旁边，没有帮我按。|Cô ấy đứng bên cạnh, không bấm hộ mình.
+167.97|170.01|我又看了一遍屏幕。|Mình xem lại màn hình một lượt nữa.
+170.49|174.14|原来那个地方的名字在最下面。|Hóa ra tên chỗ đó nằm ở dưới cùng.
+174.72|176.14|我按了一下。|Mình bấm một cái.
+176.61|179.93|我又看了一会儿，又按了几下。|Mình xem thêm một lúc, lại bấm mấy cái nữa.
+180.45|183.21|过了一会儿，票出来了。|Một lát sau, vé ra rồi.
+183.9|186.32|我拿着那张小小的票，|Mình cầm tấm vé nho nhỏ đó,
+186.91|188.19|它很轻。|nó rất nhẹ.
+188.7|193.36|刚才那种乱乱的感觉，好像也轻了一点儿。|Cảm giác rối bời lúc nãy hình như cũng nhẹ đi một chút.
+193.87|197.46|我看着手里的票，忽然想笑。|Mình nhìn tấm vé trong tay, bỗng muốn cười.
+197.92|200.65|原来，我真的买到了。|Hóa ra mình mua được thật.
+201.08|204.64|那天，我没有做什么很大的事，|Hôm đó mình không làm chuyện gì to tát,
+205.08|207.58|我只是自己买了一张票。|mình chỉ tự mua một tấm vé.
+208.2|212.52|可是对我来说，那不是一张普通的票。|Nhưng với mình, đó không phải một tấm vé bình thường.
+212.77|216.24|现在有时候我还是会慢一点，|Bây giờ có lúc mình vẫn hơi chậm,
+216.4|218.04|但是我不怕了。|nhưng mình không sợ nữa.
+218.52|223.16|我把票放进包里，慢慢走向站台。|Mình cất vé vào túi, từ từ đi về phía sân ga.
+223.52|225.53|那天的风很轻，|Gió hôm đó rất nhẹ,
+226.01|227.8|我的心也很轻。|lòng mình cũng rất nhẹ.
+228.23|230.98|谢谢你听我说这件事。|Cảm ơn bạn đã nghe mình kể chuyện này.
+231.45|233.24|我们下次再见。|Hẹn gặp lại lần sau.`,
+  },
+  {
+    id: 'yi-bei-naicha', loai: 'truyen', cap: 'HSK 1–2', zh: '你好，我要一杯奶茶', vi: 'Cho em một cốc trà sữa',
+    vid: 'k5X9bV_bgsc', kenh: 'Listening Chinese With Me', phep: 'CC BY',
+    cau: `
+0.05|2.04|你好，我是小芸。|Xin chào, mình là Tiểu Vân.
+2.56|5.17|欢迎你来到我的小角落。|Chào mừng bạn đến với góc nhỏ của mình.
+7.12|10.25|也有一些想慢慢说给你听的话。|Cũng có vài điều mình muốn từ từ kể bạn nghe.
+11.18|13.71|你有没有过这样的感觉？|Bạn đã bao giờ có cảm giác thế này chưa?
+14.04|17.24|一个词，明明已经学过了，|Một từ rõ ràng đã học rồi,
+17.66|21.31|一句话，也在家里说过很多次，|một câu cũng đã nói ở nhà rất nhiều lần,
+21.72|23.9|可是到了别人面前，|nhưng đến trước mặt người khác
+24.12|26.2|却怎么也说不出来。|thì làm sao cũng không nói ra được.
+26.62|28|我就是这样。|Mình chính là như vậy.
+28.26|32.49|前几天，我开始每天听一点中文。|Mấy hôm trước, mình bắt đầu mỗi ngày nghe một chút tiếng Trung.
+32.83|35.89|听得不多，说得也不多，|Nghe không nhiều, nói cũng không nhiều,
+36.21|39.83|可是有几个词，我已经很熟了。|nhưng có mấy từ mình đã rất quen rồi.
+39.95|41.1|你好。|Xin chào.
+41.3|42.6|谢谢。|Cảm ơn.
+42.78|43.82|我。|Tôi.
+44.02|45|要。|Muốn.
+45.26|46.38|一杯。|Một cốc.
+46.45|47.7|奶茶。|Trà sữa.
+47.95|51.89|在家里的时候，我可以很慢地说：|Lúc ở nhà, mình có thể nói thật chậm:
+52.28|54.83|“你好，我要一杯奶茶。”|“Chào chị, cho em một cốc trà sữa.”
+55.26|58.13|这句话不长，也不难，|Câu này không dài, cũng không khó,
+58.62|60.41|可是我没有想到，|nhưng mình không ngờ
+60.67|65.25|真正要说出来的时候，心会跳得那么快。|lúc thật sự phải nói ra, tim lại đập nhanh đến thế.
+65.7|69.5|那天下班以后，我路过一家奶茶店。|Hôm đó tan làm, mình đi ngang một quán trà sữa.
+70.02|73.4|店不大，门口有几个人在等。|Quán không lớn, trước cửa có mấy người đang đợi.
+73.81|75.81|外面的天还亮着，|Trời bên ngoài vẫn còn sáng,
+76.32|79.45|路上的车一辆一辆开过去。|xe trên đường từng chiếc từng chiếc chạy qua.
+80|84.49|我本来只是想买一杯奶茶，|Mình vốn chỉ muốn mua một cốc trà sữa,
+85|89.79|走到门口的时候，我听见里面有人说中文。|đi đến cửa thì nghe bên trong có người nói tiếng Trung.
+90.42|91.67|声音不大，|Tiếng không to,
+91.96|96.11|可是我听见了一个很熟的词。|nhưng mình nghe được một từ rất quen.
+96.66|99.27|那一刻，我停了一下。|Khoảnh khắc đó, mình dừng lại một chút.
+99.74|104.09|我看着店里的菜单，又看了看前面的人，|Mình nhìn thực đơn trong quán, lại nhìn người phía trước,
+104.52|106.8|心里忽然有一个想法。|trong lòng bỗng nảy ra một ý.
+113.66|116.65|可是等我真的站到前面的时候，|Nhưng đến khi mình thật sự đứng ở phía trước,
+117.04|122.37|刚才那一点想试试的勇气，好像一下子不见了。|chút dũng khí muốn thử lúc nãy hình như biến đâu mất.
+122.88|125.75|店员看着我，等我点东西。|Nhân viên nhìn mình, đợi mình gọi món.
+126.42|131.21|我手里拿着手机，手指不自觉地握得很紧。|Tay mình cầm điện thoại, ngón tay bất giác nắm rất chặt.
+131.54|134.45|那句话明明在我脑子里：|Câu nói đó rõ ràng ở trong đầu mình:
+134.8|137.45|“你好，我要一杯奶茶。”|“Chào chị, cho em một cốc trà sữa.”
+137.82|141.15|可是我的嘴巴没有马上打开。|Nhưng miệng mình không mở ra ngay được.
+141.58|143.29|我怕自己说错，|Mình sợ mình nói sai,
+145.6|149.27|也怕对方听不懂，然后再问我一遍。|cũng sợ người ta nghe không hiểu rồi hỏi lại mình.
+149.71|152.61|其实这些都不是什么大事，|Thật ra mấy chuyện này chẳng có gì to tát,
+152.99|154.73|可是在那个时候，|nhưng vào lúc đó,
+154.94|159.6|这些想法一下子都出来了，我就更紧张了。|những ý nghĩ ấy bỗng ùa ra hết, mình càng căng thẳng hơn.
+160.06|164.13|店员又看了我一眼，声音很轻地问：|Nhân viên lại nhìn mình một cái, hỏi rất nhẹ:
+164.54|166.35|“你好，要什么？”|“Chào bạn, bạn dùng gì?”
+166.72|171.17|我听见“你好”的时候，反而没有那么紧张了。|Nghe thấy “xin chào”, mình lại không còn căng thẳng như thế nữa.
+171.58|175.52|我慢慢吸了一口气，终于小声说：|Mình từ từ hít một hơi, cuối cùng nói nhỏ:
+175.88|178.55|“你好，我要一杯奶茶。”|“Chào chị, cho em một cốc trà sữa.”
+178.92|180.99|我的声音真的不大，|Tiếng mình thật sự không to,
+181.62|183.51|说得也有一点慢，|nói cũng hơi chậm,
+183.84|185.85|可是店员听懂了。|nhưng nhân viên nghe hiểu rồi.
+190.46|193.33|就这样，没有人笑，|Chỉ vậy thôi, không ai cười,
+193.7|196.33|也没有发生什么很大的事。|cũng chẳng có chuyện gì to tát xảy ra.
+196.78|199.05|只是我说了一句中文，|Chỉ là mình nói một câu tiếng Trung,
+199.14|203.65|然后一杯奶茶慢慢被放到我面前。|rồi một cốc trà sữa từ từ được đặt trước mặt mình.
+204.06|207.71|我拿着那杯奶茶，说了一声：|Mình cầm cốc trà sữa đó, nói một tiếng:
+208.12|209.07|“谢谢。”|“Cảm ơn.”
+209.51|213.34|我说得比刚才轻松一点。|Mình nói thoải mái hơn lúc nãy một chút.
+213.8|218.4|走出店的时候，吸管还没有插进杯子里。|Lúc ra khỏi quán, ống hút vẫn chưa cắm vào cốc.
+219.02|223.85|我一只手拿着奶茶，一只手还拿着手机。|Một tay mình cầm trà sữa, một tay vẫn cầm điện thoại.
+224.3|226.75|路上的声音还是很多，|Trên đường vẫn rất nhiều tiếng động,
+227.12|229.97|车还是一辆一辆开过去，|xe vẫn từng chiếc từng chiếc chạy qua,
+230.48|235.09|可是我的心里，好像多了一点不一样的感觉。|nhưng trong lòng mình hình như có thêm một cảm giác khác.
+235.5|238.01|我还不会说很多中文，|Mình chưa biết nói nhiều tiếng Trung,
+238.52|240.41|我也没有说得很好，|mình cũng nói chưa hay,
+240.88|244.05|可是今天，我真的开口了。|nhưng hôm nay mình đã thật sự mở miệng nói.
+244.42|247.33|我低头看着手里的奶茶，|Mình cúi đầu nhìn cốc trà sữa trong tay,
+247.74|250.91|又想起自己刚才说的那句话：|lại nhớ đến câu mình vừa nói:
+251.28|253.75|“你好，我要一杯奶茶。”|“Chào chị, cho em một cốc trà sữa.”
+254.04|255.53|那句话很短，|Câu đó rất ngắn,
+255.96|257.59|可是过了很久，|nhưng rất lâu sau
+258.14|261.61|我还记得自己说出口的那一刻。|mình vẫn nhớ khoảnh khắc mình nói ra thành lời.`,
+  },
+  {
     id: 'qu-chaoshi', loai: 'truyen', cap: 'HSK 2', zh: '去超市', vi: 'Đi siêu thị',
     vid: 'kX2O_O55qV8', kenh: 'Encounter China Stories', phep: 'CC BY',
     cau: `
@@ -361,4 +743,59 @@ module.exports = [
   { id: 'zhe-shi-wo-de-xin', loai: 'hat', cap: 'HSK 1–2', zh: '这是我的心', vi: 'Đây là trái tim tôi', vid: 'HB-QFRJrty4', kenh: 'Conversational Chinese', cau: '' },
   { id: 'wo-de-mei-yi-tian', loai: 'hat', cap: 'HSK 1–3', zh: '我的每一天', vi: 'Mỗi ngày của tôi', vid: 'k3JKXv9cXXw', kenh: 'Conversational Chinese', cau: '' },
   { id: 'xia-yu-yihou', loai: 'hat', cap: 'HSK 3', zh: '下雨以后', vi: 'Sau cơn mưa', vid: 'n6IP8gHoRE0', kenh: 'Learn Chinese with Songs', cau: '' },
+  {
+    id: 'tho-jing-ye-si', loai: 'tho', cap: 'Lý Bạch', zh: '静夜思', vi: 'Nghĩ trong đêm vắng',
+    vid: 'QybKiwo3nzQ', kenh: 'LY 雅思学堂', phep: 'CC BY',
+    cau: `
+0.95|2.37|静夜思|Nghĩ trong đêm vắng (Tĩnh dạ tứ)
+2.90|4.99|唐，李白|Đời Đường, Lý Bạch
+5.63|7.84|床前明月光，|Đầu giường ánh trăng sáng,
+7.98|10.15|疑是地上霜。|ngỡ là sương trên mặt đất.
+10.49|12.52|举头望明月，|Ngẩng đầu ngắm trăng sáng,
+12.69|14.92|低头思故乡。|cúi đầu nhớ quê nhà.`,
+  },
+  {
+    id: 'tho-chun-xiao', loai: 'tho', cap: 'Mạnh Hạo Nhiên', zh: '春晓', vi: 'Buổi sớm mùa xuân',
+    vid: 'Y0Zn5BYtV5o', kenh: 'LY 雅思学堂', phep: 'CC BY',
+    cau: `
+0.66|2.11|春晓|Buổi sớm mùa xuân (Xuân hiểu)
+2.33|4.54|唐，孟浩然|Đời Đường, Mạnh Hạo Nhiên
+5.30|7.35|春眠不觉晓，|Giấc xuân ngủ say, trời sáng chẳng hay,
+7.52|10.06|处处闻啼鸟。|khắp nơi nghe tiếng chim hót.
+10.40|12.71|夜来风雨声，|Đêm qua có tiếng mưa gió,
+12.86|15.21|花落知多少？|hoa rụng biết bao nhiêu?`,
+  },
+  {
+    id: 'tho-guan-que-lou', loai: 'tho', cap: 'Vương Chi Hoán', zh: '登鹳雀楼', vi: 'Lên lầu Quán Tước',
+    vid: 'NaS6oJn2HII', kenh: 'LY 雅思学堂', phep: 'CC BY',
+    cau: `
+2.63|3.93|登鹳雀楼|Lên lầu Quán Tước
+4.16|6.48|唐，王之涣|Đời Đường, Vương Chi Hoán
+7.14|9.43|白日依山尽，|Mặt trời tựa núi lặn dần,
+9.60|11.92|黄河入海流。|sông Hoàng Hà chảy ra biển.
+12.20|14.35|欲穷千里目，|Muốn nhìn xa hết nghìn dặm,
+14.40|16.75|更上一层楼。|hãy lên thêm một tầng lầu nữa.`,
+  },
+  {
+    id: 'tho-min-nong', loai: 'tho', cap: 'Lý Thân', zh: '悯农', vi: 'Thương người làm ruộng',
+    vid: '33tMUuZMI9k', kenh: 'LY 雅思学堂', phep: 'CC BY',
+    cau: `
+0.72|2.05|悯农|Thương người làm ruộng (Mẫn nông)
+2.13|3.84|唐，李绅|Đời Đường, Lý Thân
+4.47|6.69|锄禾日当午，|Cuốc lúa giữa trưa nắng,
+6.74|8.83|汗滴禾下土。|mồ hôi rơi xuống đất dưới gốc lúa.
+9.24|11.56|谁知盘中餐，|Ai biết bát cơm trong mâm,
+11.54|13.83|粒粒皆辛苦。|hạt nào cũng là vất vả.`,
+  },
+  {
+    id: 'tho-shan-xing', loai: 'tho', cap: 'Đỗ Mục', zh: '山行', vi: 'Đi trên núi',
+    vid: 'l_1k3Cz75_U', kenh: 'LY 雅思学堂', phep: 'CC BY',
+    cau: `
+0.71|1.98|山行|Đi trên núi (Sơn hành)
+1.89|3.76|唐，杜牧|Đời Đường, Đỗ Mục
+4.64|7.74|远上寒山石径斜，|Xa lên núi lạnh, đường đá quanh co,
+8.04|10.96|白云深处有人家。|sâu trong mây trắng có mấy nếp nhà.
+11.27|14.07|停车坐爱枫林晚，|Dừng xe vì mê rừng phong buổi chiều,
+14.31|17.52|霜叶红于二月花。|lá sương đỏ hơn cả hoa tháng hai.`,
+  },
 ];

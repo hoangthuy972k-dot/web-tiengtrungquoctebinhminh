@@ -71,7 +71,7 @@ module.exports = function (app, d) {
     const loi = (m) => { const e = new Error(m); e.status = 400; throw e; };
     const r = {
       id: /^[a-z0-9-]{3,40}$/.test(String(x.id || '')) ? x.id : 'v' + Date.now().toString(36),
-      loai: x.loai === 'hat' || x.loai === 'phat-am' ? x.loai : 'truyen', cap: chuoi(x.cap, 20) || 'HSK 2', zh: chuoi(x.zh, 60), vi: chuoi(x.vi, 100),
+      loai: /^(hat|phat-am|tho)$/.test(x.loai) ? x.loai : 'truyen', cap: chuoi(x.cap, 20) || 'HSK 2', zh: chuoi(x.zh, 60), vi: chuoi(x.vi, 100),
       kenh: chuoi(x.kenh, 80), phep: chuoi(x.phep, 40), ghi: chuoi(x.ghi, 300), an: x.an ? 1 : 0,
     };
     if (/^[\w-]{11}$/.test(String(x.vid || ''))) r.vid = x.vid;

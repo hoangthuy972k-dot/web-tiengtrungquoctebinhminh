@@ -12,7 +12,7 @@
   var DAT = window.DocTo ? DocTo.PASS : 70;
   var HINH_PHAT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>', HINH_DUNG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
 
-  var ds = [], loc = /[?&]loc=phat-am\b/.test(location.search) ? 'phat-am' : 'tat', bai = null, may = null, chon = -1, chuO = [], chuSang = -1;
+  var ds = [], loc = (/[?&]loc=(phat-am|truyen|tho|hat)\b/.exec(location.search) || [])[1] || 'tat', bai = null, may = null, chon = -1, chuO = [], chuSang = -1;
   var caiDat = Object.assign({ py: 1, hv: 1, vi: 1, dungCau: 0, lap: 0, toc: 1, dungAm: 1 }, ls('hyv_shadowing', {}));
   // bai phat am mac dinh dung sau moi muc de em doc theo; nho rieng voi bai truyen / bai hat
   function laAm() { return !!bai && bai.loai === 'phat-am'; }
@@ -24,7 +24,7 @@
   function soDat(id, n) { var b = diem(id), k = 0; for (var i = 0; i < n; i++) if (b[i] && (b[i].s >= DAT || b[i].k)) k++; return k; }
   var NHOM_AM = [['am', 'Bảng âm', 'Nghe từng âm, nhìn khẩu hình rồi đọc theo.'], ['thanh', 'Thanh điệu', 'Bốn thanh và cách ghép hai thanh liền nhau.'], ['cap', 'Cặp âm dễ nhầm', 'Đặt hai âm cạnh nhau để nghe ra chỗ khác.'], ['ve', 'Câu líu lưỡi 绕口令', 'Đọc chậm cho đúng trước, rồi nhanh dần.']];
   function veDs() {
-    var nhom = [['tat', 'Tất cả'], ['phat-am', 'Phát âm'], ['truyen', 'Truyện, hội thoại'], ['hat', 'Bài hát']];
+    var nhom = [['tat', 'Tất cả'], ['phat-am', 'Phát âm'], ['truyen', 'Truyện, hội thoại'], ['tho', 'Thơ Đường'], ['hat', 'Bài hát']];
     $('shLoc').innerHTML = nhom.map(function (x) { return '<button type="button" data-loc="' + x[0] + '" aria-pressed="' + (loc === x[0]) + '">' + x[1] + '</button>'; }).join('');
     function luoi(a) { return '<div class="sh-luoi">' + a.map(veThe).join('') + '</div>'; }
     function khoi(ten, phu, a) { return a.length ? '<section class="sh-nhom"><h2>' + ten + '</h2>' + (phu ? '<p>' + phu + '</p>' : '') + luoi(a) + '</section>' : ''; }

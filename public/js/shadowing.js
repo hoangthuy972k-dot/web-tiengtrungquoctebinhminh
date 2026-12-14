@@ -12,24 +12,33 @@
   var DAT = window.DocTo ? DocTo.PASS : 70;
   var HINH_PHAT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>', HINH_DUNG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
 
-  var ds = [], loc = 'tat', bai = null, may = null, chon = -1, chuO = [], chuSang = -1;
-  var caiDat = Object.assign({ py: 1, hv: 1, vi: 1, dungCau: 0, lap: 0, toc: 1 }, ls('hyv_shadowing', {}));
+  var ds = [], loc = /[?&]loc=phat-am\b/.test(location.search) ? 'phat-am' : 'tat', bai = null, may = null, chon = -1, chuO = [], chuSang = -1;
+  var caiDat = Object.assign({ py: 1, hv: 1, vi: 1, dungCau: 0, lap: 0, toc: 1, dungAm: 1 }, ls('hyv_shadowing', {}));
+  // bai phat am mac dinh dung sau moi muc de em doc theo; nho rieng voi bai truyen / bai hat
+  function laAm() { return !!bai && bai.loai === 'phat-am'; }
+  function dungCau() { return laAm() ? caiDat.dungAm : caiDat.dungCau; }
   var motDoan = false, daDung = -1, LA_CO = !!ls('hyv_shadowing_co', 0) || /[?&]co\b/.test(location.search);
 
   /* ---------------- danh sách bài ---------------- */
   function diem(id) { return (ls('hyv_docto', {}) || {})['shadowing:' + id] || {}; }
   function soDat(id, n) { var b = diem(id), k = 0; for (var i = 0; i < n; i++) if (b[i] && (b[i].s >= DAT || b[i].k)) k++; return k; }
+  var NHOM_AM = [['am', 'Bảng âm', 'Nghe từng âm, nhìn khẩu hình rồi đọc theo.'], ['thanh', 'Thanh điệu', 'Bốn thanh và cách ghép hai thanh liền nhau.'], ['cap', 'Cặp âm dễ nhầm', 'Đặt hai âm cạnh nhau để nghe ra chỗ khác.'], ['ve', 'Câu líu lưỡi 绕口令', 'Đọc chậm cho đúng trước, rồi nhanh dần.']];
   function veDs() {
-    var nhom = [['tat', 'Tất cả'], ['truyen', 'Truyện, hội thoại'], ['hat', 'Bài hát']];
+    var nhom = [['tat', 'Tất cả'], ['phat-am', 'Phát âm'], ['truyen', 'Truyện, hội thoại'], ['hat', 'Bài hát']];
     $('shLoc').innerHTML = nhom.map(function (x) { return '<button type="button" data-loc="' + x[0] + '" aria-pressed="' + (loc === x[0]) + '">' + x[1] + '</button>'; }).join('');
-    var a = ds.filter(function (b) { return loc === 'tat' || b.loai === loc; });
-    $('shLuoi').innerHTML = a.length ? a.map(function (b) {
-      var k = soDat(b.id, b.so);
+    function luoi(a) { return '<div class="sh-luoi">' + a.map(veThe).join('') + '</div>'; }
+    function khoi(ten, phu, a) { return a.length ? '<section class="sh-nhom"><h2>' + ten + '</h2>' + (phu ? '<p>' + phu + '</p>' : '') + luoi(a) + '</section>' : ''; }
+    function loai(k) { return ds.filter(function (b) { return b.loai === k; }); }
+    var h = loc === 'phat-am' ? NHOM_AM.map(function (n) { return khoi(n[1], n[2], loai(loc).filter(function (b) { return (b.nhom || 'am') === n[0]; })); }).join('')
+      : loc === 'tat' ? nhom.slice(1).map(function (n) { return khoi(n[1], '', loai(n[0])); }).join('') : (loai(loc).length ? luoi(loai(loc)) : '');
+    $('shLuoi').innerHTML = h || '<p class="sh-cho">Chưa có bài nào ở mục này.</p>';
+  }
+  function veThe(b) {
+      var k = soDat(b.id, b.so), don = b.loai === 'phat-am' ? ' mục' : ' câu';
       return '<a class="sh-the" href="#' + esc(b.id) + '">' +
-        '<span class="sh-the-anh">' + (b.vid ? '<img src="https://i.ytimg.com/vi/' + esc(b.vid) + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">' : '') + (b.dai ? '<i>' + gio(b.dai) + '</i>' : '') + '</span>' +
+        '<span class="sh-the-anh">' + (b.vid ? '<img src="https://i.ytimg.com/vi/' + esc(b.vid) + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">' : '') + (b.dai && b.loai !== 'phat-am' ? '<i>' + gio(b.dai) + '</i>' : '') + '</span>' +
         '<span class="sh-the-chu"><b lang="zh">' + esc(b.zh) + '</b><span>' + esc(b.vi) + '</span>' +
-        '<small><em>' + esc(b.cap) + '</em>' + (b.so ? (k ? 'Đã đọc tốt ' + k + '/' + b.so + ' câu' : b.so + ' câu') : 'Nghe và hát theo') + '</small></span></a>';
-    }).join('') : '<p class="sh-cho">Chưa có bài nào ở mục này.</p>';
+        '<small><em>' + esc(b.cap) + '</em>' + (b.so ? (k ? 'Đã đọc ' + k + '/' + b.so + don : b.so + don) : 'Nghe và hát theo') + '</small></span></a>';
   }
   function taiDs() {
     return fetch('/api/shadowing').then(function (r) { return r.json(); }).then(function (d) { ds = d.bai || []; veDs(); })
@@ -46,6 +55,7 @@
       bai = b; chon = -1; daDung = -1; motDoan = false;
       document.title = b.zh + ' · Shadowing · Hi Hán';
       $('shBaiTen').innerHTML = '<span lang="zh">' + esc(b.zh) + '</span> <small>' + esc(b.vi) + '</small>';
+      $('shHoc').classList.toggle('la-am', laAm()); $('shMeo').hidden = !(laAm() && b.meo); $('shMeo').textContent = b.meo || ''; veCaiDat();
       $('shHai').classList.toggle('khong-loi', !b.cau.length); $('shHoc').classList.toggle('sh-hoc-trong', !b.cau.length);
       $('shNguon').innerHTML = (b.ghi ? esc(b.ghi) + '<br>' : '') + (b.vid ? 'Video: <a href="https://www.youtube.com/watch?v=' + esc(b.vid) + '" target="_blank" rel="noopener">' + esc(b.kenh || 'YouTube') + '</a>' + (b.phep ? ' (giấy phép ' + esc(b.phep) + ')' : '') : '');
       veDsCau();
@@ -60,13 +70,13 @@
   function dong() {
     if (window.DocTo) DocTo.stop();
     if (may) may.huy();
-    may = null; bai = null; $('shLoi').hidden = true; $('shCau').innerHTML = ''; $('shDoc').innerHTML = ''; $('shDsCau').innerHTML = ''; $('shNguon').innerHTML = '';
+    may = null; bai = null; $('shLoi').hidden = true; $('shCau').innerHTML = ''; $('shDoc').innerHTML = ''; $('shDsCau').innerHTML = ''; $('shNguon').innerHTML = ''; $('shMeo').hidden = true; $('shHoc').classList.remove('la-am');
   }
   function veDsCau() {
     var b = diem(bai.id);
-    $('shDsCauTen').textContent = 'Danh sách câu (' + bai.cau.length + ')';
+    $('shDsCauTen').textContent = (laAm() ? 'Các mục luyện (' : 'Danh sách câu (') + bai.cau.length + ')';
     $('shDsCau').innerHTML = bai.cau.map(function (c, i) {
-      return '<li><button type="button" data-cau="' + i + '"><span class="sh-gio">' + gio(c.s) + '</span><span class="sh-ds-chu"><b lang="zh">' + esc(c.zh) + '</b><span class="sh-vi">' + esc(c.vi) + '</span></span><span class="sh-dat" data-dat="' + i + '">' + chamDat(b[i]) + '</span></button></li>';
+      return '<li><button type="button" data-cau="' + i + '"><span class="sh-gio">' + gio(c.s) + '</span><span class="sh-ds-chu"><b lang="zh">' + esc(c.zh) + '</b>' + (laAm() && c.py.some(Boolean) ? '<span class="sh-py">' + esc(c.py.filter(Boolean).join(' ')) + '</span>' : '') + '<span class="sh-vi">' + esc(c.vi) + '</span></span><span class="sh-dat" data-dat="' + i + '">' + chamDat(b[i]) + '</span></button></li>';
     }).join('');
   }
   function chamDat(r) { return !r ? '' : r.s >= 0 ? '<i class="' + (r.s >= DAT ? 'tot' : 'chua') + '" aria-label="Đọc đúng ' + r.s + '%">' + r.s + '%</i>' : r.k ? '<i class="tot" aria-label="Đã đọc">✓</i>' : ''; }
@@ -81,8 +91,9 @@
       if (HAN.test(x)) { o.push({ t: mo + x, py: c.py[k], hv: c.hv[k], vt: k }); mo = ''; }
       else if (/[“‘（《]/.test(x) || !o.length) mo += x; else o[o.length - 1].t += x;
     });
-    o.forEach(function (x) { h += '<span class="sh-chu"><i class="sh-py">' + esc(x.py) + '</i><i class="sh-hv">' + esc(x.hv) + '</i><b lang="zh">' + esc(x.t) + '</b></span>'; });
-    $('shCau').innerHTML = '<div class="sh-chu-ds' + (a.length > 26 ? ' dai' : '') + '">' + h + '</div><p class="sh-vi">' + esc(c.vi) + '</p>';
+    if (HAN.test(c.zh)) o.forEach(function (x) { h += '<span class="sh-chu"><i class="sh-py">' + esc(x.py) + '</i><i class="sh-hv">' + esc(x.hv) + '</i><b lang="zh">' + esc(x.t) + '</b></span>'; });
+    if (!HAN.test(c.zh)) c.zh.split(/\s+/).forEach(function (x) { h += '<span class="sh-chu sh-am"><b>' + esc(x) + '</b></span>'; }); // muc chi co am: b, zh, mā má mǎ mà
+    $('shCau').innerHTML = '<div class="sh-chu-ds' + (a.length > 26 ? ' dai' : '') + '">' + h + '</div>' + (c.vi ? '<p class="sh-vi">' + esc(c.vi) + '</p>' : '');
     chuO = [].slice.call($('shCau').querySelectorAll('.sh-chu'));
     [].forEach.call($('shDsCau').querySelectorAll('button'), function (n, k) { n.classList.toggle('is-chon', k === i); if (k === i) n.setAttribute('aria-current', 'true'); else n.removeAttribute('aria-current'); });
     if (cuon !== false) { // chi cuon trong khung danh sach, khong keo ca trang
@@ -103,7 +114,7 @@
         if (t >= hetCau(d) - 0.3 && !caiDat.lap && bai.cau[d + 1]) { chonCau(d + 1); if (t < bai.cau[d + 1].s - 0.4) may.den(bai.cau[d + 1].s); return; }
         if (t >= hetCau(d) - 0.3) { may.den(bai.cau[d].s); return; }
       }
-      var giu = motDoan || caiDat.lap || caiDat.dungCau;
+      var giu = motDoan || caiDat.lap || dungCau();
       if (giu && chon >= 0 && t >= hetCau(chon) && t < hetCau(chon) + 1.5) {
         if (caiDat.lap && !motDoan) { may.den(bai.cau[chon].s); return; }
         motDoan = false; daDung = chon; may.dung(); return;
@@ -171,12 +182,18 @@
     $('shDoc').textContent = ''; $('shDoc').appendChild(than);
     DocTo.mount(than, {
       key: 'shadowing:' + ma,
+      ghi: function (li) { var x = bai && bai.cau[li]; return !!x && (!!x.ghi || !HAN.test(x.zh)); },
+      doiAm: dongAm,
       scene: { lines: bai.cau.map(function (c) { return { zh: c.zh, py: '' }; }) },
       say: function () { phatCau(i, true); },
       onPass: function (li) { capNhat(ma, li); sao(ma, li); },
     });
     var mic = than.querySelector('.dt-mic'); if (mic) mic.setAttribute('aria-label', 'Đọc to câu này để máy chấm');
     new MutationObserver(function () { if (bai && bai.id === ma) capNhat(ma, i); }).observe(than.querySelector('.dt-chip') || than, { childList: true, characterData: true, subtree: true });
+  }
+  function dongAm(nghe, goc) { // may nghe dung am nhung viet chu khac (石四 cho 十四): may chu doi ve chu trong bai; mang cham thi cham thang
+    var het = new Promise(function (r, tu) { setTimeout(tu, 2500); });
+    return Promise.race([het, fetch('/api/shadowing/dong-am', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nghe: nghe, goc: goc }) }).then(function (r) { return r.json(); }).then(function (d) { return d.nghe; })]);
   }
   function capNhat(ma, li) { var o = document.querySelector('[data-dat="' + li + '"]'); if (o) o.innerHTML = chamDat(diem(ma)[li]); }
   function sao(ma, li) { // moi cau chi cong 1 lan / may; may chu con tran sao moi ngay
@@ -191,7 +208,7 @@
   /* ---------------- nút ---------------- */
   function veCaiDat() {
     [].forEach.call(document.querySelectorAll('[data-hien]'), function (n) { var k = n.getAttribute('data-hien'); n.setAttribute('aria-pressed', !!caiDat[k]); $('shHoc').classList.toggle('an-' + k, !caiDat[k]); });
-    $('shDungCau').setAttribute('aria-pressed', !!caiDat.dungCau); $('shLap').setAttribute('aria-pressed', !!caiDat.lap);
+    $('shDungCau').setAttribute('aria-pressed', !!dungCau()); $('shDungCau').textContent = laAm() ? 'Dừng để em đọc theo' : 'Dừng sau mỗi câu'; $('shLap').textContent = laAm() ? 'Lặp mục này' : 'Lặp câu này'; $('shLap').setAttribute('aria-pressed', !!caiDat.lap);
     [].forEach.call(document.querySelectorAll('[data-toc]'), function (n) { n.setAttribute('aria-pressed', +n.getAttribute('data-toc') === caiDat.toc); });
     ghi('hyv_shadowing', caiDat);
   }
@@ -208,8 +225,8 @@
   $('shPhat').addEventListener('click', phatDung);
   $('shTruoc').addEventListener('click', function () { if (bai && !bai.cau.length) tua(-5); else if (chon > 0) phatCau(chon - 1); });
   $('shSau').addEventListener('click', function () { if (bai && !bai.cau.length) tua(5); else if (bai && chon < bai.cau.length - 1) phatCau(chon + 1); });
-  $('shDungCau').addEventListener('click', function () { caiDat.dungCau = caiDat.dungCau ? 0 : 1; if (caiDat.dungCau) caiDat.lap = 0; veCaiDat(); });
-  $('shLap').addEventListener('click', function () { caiDat.lap = caiDat.lap ? 0 : 1; if (caiDat.lap) caiDat.dungCau = 0; veCaiDat(); });
+  $('shDungCau').addEventListener('click', function () { var k = laAm() ? 'dungAm' : 'dungCau'; caiDat[k] = caiDat[k] ? 0 : 1; if (caiDat[k]) caiDat.lap = 0; veCaiDat(); });
+  $('shLap').addEventListener('click', function () { caiDat.lap = caiDat.lap ? 0 : 1; if (caiDat.lap && !laAm()) caiDat.dungCau = 0; veCaiDat(); });
   $('shVe').addEventListener('click', function () { location.hash = ''; });
   document.addEventListener('click', function (e) {
     var n = e.target.closest('[data-cau],[data-hien],[data-toc],[data-loc]'); if (!n) return;

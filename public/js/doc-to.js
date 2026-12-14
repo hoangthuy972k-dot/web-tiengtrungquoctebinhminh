@@ -216,7 +216,8 @@
     function luu() { kho = docKho(); bang._t = Date.now(); kho[opts.key] = bang; ghiKho(kho); }
     var urlGhi = {};   // li -> blob URL bản ghi (chỉ trong lần mở trang này)
 
-    var cheDo = function () { return SR && !srHong ? 'nghe' : coGhiAm() ? 'ghi' : 'tu'; };
+    // opts.ghi(li) = true: cau chi co am le (b, zh, mā má…) may nhan dien khong cham duoc -> ghi am de em tu so voi mau
+    var cheDo = function (li) { return SR && !srHong && !(li != null && opts.ghi && opts.ghi(li)) ? 'nghe' : coGhiAm() ? 'ghi' : 'tu'; };
 
     // Ô tổng kết ở đầu
     var tong = document.createElement('div');
@@ -375,6 +376,18 @@
       if (b) { b.disabled = true; b.textContent = '✓ Đã đánh dấu'; }
     }
 
+    // opts.doiAm(nghe, goc) -> Promise<chuoi>: doi chu dong am ve chu trong bai (may nghe dung am nhung viet chu khac) truoc khi cham
+    function chamXong(li, noi) {
+      var goc = o[li].ln.zh.replace(/<[^>]*>/g, '');
+      function xong(chu) {
+        if (!document.body.contains(than)) return;
+        var kq = cham(goc, chu || noi);
+        ghiDiem(li, kq); veKetQua(li, kq, noi); veNut(li); veTong();
+      }
+      if (!opts.doiAm || cham(goc, noi).diem === 100) { xong(noi); return; }
+      opts.doiAm(noi, goc).then(xong, function () { xong(noi); });
+    }
+
     /* --- Nhận diện giọng nói --- */
     function batNghe(li) {
       var rec;
@@ -404,11 +417,7 @@
         if (!document.body.contains(than)) return;
         var noi = (g.text || g.tam || '').trim();
         if (noi && /[㐀-鿿A-Za-z0-9０-９]/.test(noi)) {
-          var kq = cham(o[li].ln.zh.replace(/<[^>]*>/g, ''), noi);
-          ghiDiem(li, kq);
-          veKetQua(li, kq, noi);
-          veNut(li);
-          veTong();
+          chamXong(li, noi);
           return;
         }
         thongBaoLoi(li, g.loi);
@@ -500,12 +509,12 @@
         stop();
       }
       imLang();
-      var cd = cheDo();
+      var cd = cheDo(li);
       if (cd === 'nghe') batNghe(li);
       else if (cd === 'ghi') batGhi(li);
       else {
         moKq(li, dongGoc(li) +
-          '<div class="dt-loi">Trình duyệt này chưa chấm được giọng đọc. Em nghe mẫu 🔊, đọc to theo 2–3 lần rồi bấm <b>✓ Em đã đọc câu này</b>.</div>' +
+          '<div class="dt-loi">' + (opts.ghi && opts.ghi(li) ? 'Máy này chưa ghi âm được.' : 'Trình duyệt này chưa chấm được giọng đọc.') + ' Em nghe mẫu 🔊, đọc to theo 2–3 lần rồi bấm <b>✓ Em đã đọc câu này</b>.</div>' +
           '<div class="dt-nut">' + nutMau(li) + nutTuDanh(li) + '</div>', 'is-warn');
       }
     }
@@ -534,6 +543,7 @@
         ghiDiem(li, kq); veKetQua(li, kq, nghe); veNut(li); veTong();
         return kq;
       },
+      giaAm: chamXong,
       loi: function (li, ma) { thongBaoLoi(li, ma); }
     };
   }

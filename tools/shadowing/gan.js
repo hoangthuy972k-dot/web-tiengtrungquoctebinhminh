@@ -3,14 +3,15 @@ const fs = require('fs'), path = require('path');
 const { phien, HAN } = require('../../shadowing-phien');
 const SUA = require('./sua.js');
 let thieu = new Set(), loi = 0;
-const ra = require('./nguon.js').map((b) => {
+const ra = require('./nguon.js').concat(require('./phat-am.js')).map((b) => {
   let truoc = -1;
+  const la = b.loai === 'phat-am';
   const cau = b.cau.trim().split('\n').filter(Boolean).map((d, i) => {
-    const [s, e, zh, vi] = d.split('|'), p = phien(zh), a = [...zh];
-    if (!(+s >= truoc && +e > +s) || !vi) { console.log('LOI', b.id, i, d); loi++; } truoc = +s;
+    const [s, e, zh0, vi] = d.split('|'), ghi = zh0[0] === '!', zh = zh0.replace(/^!/, ''), p = phien(zh), a = [...zh];
+    if (!(+s >= truoc && +e > +s) || (!vi && !la)) { console.log('LOI', b.id, i, d); loi++; } truoc = +s;
     SUA.forEach(([cum, py, hv]) => { const n = [...cum].length; for (let k = 0; k + n <= a.length; k++) if (a.slice(k, k + n).join('') === cum) { if (py) py.split(' ').forEach((x, j) => { if (x !== '-') p.py[k + j] = x; }); if (hv) hv.split(' ').forEach((x, j) => { if (x !== '-') p.hv[k + j] = x; }); } });
-    a.forEach((c, k) => { if (HAN.test(c) && (!p.py[k] || !p.hv[k])) thieu.add(c); });
-    return { s: +s, e: +e, zh, py: p.py, hv: p.hv, vi };
+    a.forEach((c, k) => { if (HAN.test(c) && (!p.py[k] || (!la && !p.hv[k]))) thieu.add(c); });
+    return { s: +s, e: +e, zh, py: p.py, hv: p.hv, vi: vi || '', ...(ghi ? { ghi: 1 } : {}) };
   });
   return { ...b, cau };
 });

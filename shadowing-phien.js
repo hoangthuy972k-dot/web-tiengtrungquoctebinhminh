@@ -63,5 +63,15 @@ function pinyin(zh) {
   if (ds.length === a.length) return a.map((c, i) => (HAN.test(c) ? nhe[i] || ds[i].pinyin : ''));
   return a.map((c, i) => (HAN.test(c) ? nhe[i] || py(c) : ''));
 }
+// Chu trong 'nghe' cung am + cung thanh voi mot chu cua 'goc' (tinh ca am doc da bien dieu) thi doi thanh chu do; chu khac giu nguyen.
+function doiDongAm(nghe, goc) {
+  const { pinyin: py } = require('pinyin-pro');
+  const g = [...goc], co = new Set(g), bang = new Map();
+  const le = (c) => py(c, { type: 'array', multiple: true });
+  g.forEach((c) => { if (HAN.test(c)) le(c).forEach((am) => { if (!bang.has(am)) bang.set(am, c); }); });
+  pinyin(goc).forEach((am, i) => { if (am && !bang.has(am)) bang.set(am, g[i]); });
+  const n = [...nghe], am = pinyin(nghe);
+  return n.map((c, i) => (!HAN.test(c) || co.has(c) ? c : bang.get(am[i]) || le(c).map((x) => bang.get(x)).find(Boolean) || c)).join('');
+}
 // -> { py: [...], hv: [...] } cung do dai voi [...zh]
-module.exports = { HAN, phien: (zh) => ({ py: pinyin(zh), hv: hanViet(zh) }), tuDien };
+module.exports = { HAN, doiDongAm, phien: (zh) => ({ py: pinyin(zh), hv: hanViet(zh) }), tuDien };

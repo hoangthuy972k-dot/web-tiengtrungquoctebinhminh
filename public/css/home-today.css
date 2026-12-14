@@ -131,9 +131,17 @@
 
 /* 2026-11-29 (co giao): nut "Khóa học của tôi" len dau the lop; "Đổi lớp" thanh link nho canh nhan "Lớp của em" */
 .home-today .assign-head { gap: 12px; flex-wrap: wrap; }
-.home-today .lop-eyebrow .lop-doi { display: inline-flex; align-items: center; min-height: 36px; padding: 0 8px; margin: -8px 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--fg-gray-600);
-  text-decoration: underline; text-transform: none; letter-spacing: 0; cursor: pointer; }
-.home-today .lop-eyebrow .lop-doi:hover { color: var(--fg-red-600); }
+.lop-ten { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+/* 2026-12-14 (co giao): doi lop thay ro hon, nhap ma lop khac hoac roi lop */
+.lop-doi-nut { min-height: 44px; padding: 0 16px; border: 1.5px solid var(--color-border); border-radius: 999px; background: none; color: var(--fg-gray-700, var(--fg-gray-600)); font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
+.lop-doi-nut:hover, .lop-doi-nut[aria-expanded="true"] { border-color: var(--color-red-500); color: var(--fg-red-600); }
+.lop-doi-nut:focus-visible, .lop-roi-nut:focus-visible { outline: 2px solid var(--color-gold-500); outline-offset: 2px; }
+.lop-doi-o { margin-top: 12px; padding: 14px; border-radius: var(--radius-md); background: var(--color-gray-50); }
+.lop-roi { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--color-border); font-size: .92rem; color: var(--fg-gray-600); }
+.lop-roi p { margin: 4px 0 10px; max-width: 62ch; line-height: 1.55; color: var(--fg-gray-900); }
+.lop-roi-act { display: flex; gap: 8px; width: 100%; }
+.lop-roi-act .btn { min-height: 44px; }
+.lop-roi-nut { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--fg-red-600); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .home-today .lop-khh-nut { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; white-space: nowrap; text-decoration: none; }
 @media (max-width: 640px) { .home-today .lop-khh-nut { width: 100%; justify-content: center; } }
 /* con bai can lam -> the lop len hang dau (tren ca "Tiếp tục học") */

@@ -8,7 +8,7 @@
   'use strict';
   var box = document.getElementById('khhCard');
   if (!box) return;
-  var daTai = '', dang = false, duLieu = null, chuoiCu = '';
+  var daTai = '', dang = false, luot = 0, duLieu = null, chuoiCu = '';
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
@@ -88,11 +88,14 @@
     }).sort(function (a, b) { return (b.qua - a.qua) || (a.hanMs - b.hanMs); });
     return { ds: ds, cuChua: d.cuChua || 0 };
   }
-  window.HyvKhh = { items: items, baiCo: baiCo };
+  // app.js goi khi em vua doi / roi lop
+  function taiLai() { luot++; dang = false; nhan(null); tai(); }
+  window.HyvKhh = { items: items, baiCo: baiCo, taiLai: taiLai };
 
   function theLop() {
     var t = document.getElementById('assignCard');
-    return t && !t.hidden && t.classList.contains('is-lop');
+    // ca luc the do dang hien "Em la ai trong lop?" / nhap ma lop: truoc day the nay de len tren, che mat (2026-12-14)
+    return t && !t.hidden;
   }
 
   // The rieng: chi khi the "Lop cua em" cua app.js chua hien
@@ -125,11 +128,12 @@
     if (!t) { daTai = ''; nhan(null); return; }
     if (dang) return;
     dang = true;
+    var l = luot; // doi lop giua chung -> bo cau tra loi cu
     fetch('/api/khoa-hoc/hom-nay', { headers: { Authorization: 'Bearer ' + t } })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { daTai = t; nhan(d); })
+      .then(function (d) { if (l !== luot) return; daTai = t; nhan(d); })
       .catch(function () { /* mang loi: giu nguyen */ })
-      .then(function () { dang = false; });
+      .then(function () { if (l === luot) dang = false; });
   }
 
   function khoiDong() {

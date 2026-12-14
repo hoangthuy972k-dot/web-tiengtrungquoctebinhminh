@@ -4308,6 +4308,25 @@ async function setMember(userId, classId) {
   }
 }
 
+// Ra khoi lop: go ten trong danh sach (diem thay co cham nam o dong danh sach nen khong mat), bai da hoc giu nguyen
+async function removeMember(userId) {
+  if (!USE_DB) {
+    const d = readClassFile();
+    delete d.members[userId];
+    d.roster.forEach((x) => { if (x.userId === userId) x.userId = null; });
+    writeClassFile(d);
+  } else {
+    await classDbWrite('DELETE FROM class_members WHERE user_id = ?', [userId]);
+    await classDbWrite('UPDATE class_roster SET user_id = NULL WHERE user_id = ?', [userId]);
+  }
+}
+
+// Hoc sinh tu roi lop
+app.post('/api/class/leave', requireAuth, asyncRoute(async (req, res) => {
+  await removeMember(req.user.id);
+  res.json({ ok: true });
+}));
+
 // B1: gui { code } -> lop co danh sach thi tra ve danh sach de chon ten (chua vao lop).
 // B2: gui { code, rosterId } -> chon ten + vao lop. Lop khong co danh sach thi vao luon o B1.
 app.post('/api/class/join', requireAuth, asyncRoute(async (req, res) => {
@@ -4323,6 +4342,10 @@ app.post('/api/class/join', requireAuth, asyncRoute(async (req, res) => {
     return res.status(404).json({ error: 'Không tìm thấy lớp có mã này. Kiểm tra lại mã thầy cô đưa nhé.' });
   }
   const roster = st.roster.filter((r) => r.classId === cls.id).sort((a, b) => a.sort - b.sort);
+  const mem = st.members[req.user.id];
+  if (mem && mem.classId === cls.id && (!roster.length || roster.some((r) => r.userId === req.user.id))) {
+    return res.status(400).json({ error: 'Em đang ở lớp ' + cls.name + ' rồi. Nhập mã của lớp khác nhé.' });
+  }
   const rosterId = req.body?.rosterId ? String(req.body.rosterId) : '';
   if (roster.length && !rosterId) {
     return res.json({ needPick: true, class: { id: cls.id, name: cls.name },
@@ -4525,14 +4548,8 @@ app.post('/api/admin/members', requireAdmin, asyncRoute(async (req, res) => {
   if (classId && !st.classes.some((c) => c.id === classId)) return res.status(404).json({ error: 'Không tìm thấy lớp.' });
   if (classId) {
     await setMember(userId, classId);
-  } else if (!USE_DB) {
-    const d = readClassFile();
-    delete d.members[userId];
-    d.roster.forEach((x) => { if (x.userId === userId) x.userId = null; });
-    writeClassFile(d);
   } else {
-    await classDbWrite('DELETE FROM class_members WHERE user_id = ?', [userId]);
-    await classDbWrite('UPDATE class_roster SET user_id = NULL WHERE user_id = ?', [userId]);
+    await removeMember(userId);
   }
   res.json({ ok: true });
 }));

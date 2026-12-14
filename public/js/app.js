@@ -13130,10 +13130,10 @@
   var muonBangLopCuon = muonBangLop;
   function loadAssignments() {
     var auth = readJSON(STORAGE_KEYS.auth, null);
-    if (!auth || !auth.token) { assignState = null; renderAssignCard(); return; }
+    if (!auth || !auth.token) { assignState = null; assignPick = null; assignJoinOpen = false; renderAssignCard(); return; }
     fetch('/api/class/me', { headers: { 'Authorization': 'Bearer ' + auth.token } })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { if (d) { assignState = d; if (muonBangLop && d.class) { muonBangLop = false; assignView = 'board'; } renderAssignCard(); if (assignView === 'board') cuonBangLop(); } })
+      .then(function (d) { if (d) { assignState = d; if (assignPick && assignPick.mode === 'claim') assignPick = null; if (muonBangLop && d.class) { muonBangLop = false; assignView = 'board'; } renderAssignCard(); if (assignView === 'board') cuonBangLop(); } })
       .catch(function () {});
   }
   // Trang thai hien thi: neu may nay da co diem Kiem tra cuoi ma may chu chua kip ghi thi coi nhu da lam
@@ -13233,12 +13233,39 @@
   };
 
   function joinFormHtml(hasClass) {
-    return '<form class="assign-join" id="assignJoinForm">' +
-      '<label for="assignCode">' + (hasClass ? 'Nhập mã lớp mới để đổi lớp' : 'Mã lớp') + '</label>' +
+    return '<form class="assign-join' + (hasClass ? ' lop-doi-o' : '') + '" id="assignJoinForm">' +
+      '<label for="assignCode">' + (hasClass ? 'Nhập mã lớp khác để vào lớp đó' : 'Mã lớp') + '</label>' +
       '<div class="assign-join-row"><input id="assignCode" autocomplete="off" autocapitalize="characters" maxlength="12" placeholder="VD: K7M2QX" required>' +
       '<button type="submit" class="btn btn-primary">Vào lớp</button>' +
       (hasClass ? '<button type="button" class="btn btn-ghost" id="assignJoinCancel">Huỷ</button>' : '') + '</div>' +
-      '<p class="assign-join-err" id="assignJoinErr" hidden></p></form>';
+      '<p class="assign-join-err" id="assignJoinErr" hidden></p>' +
+      (!hasClass ? '' : '<div class="lop-roi" id="lopRoi">' + (!lopRoiHoi
+        ? '<span>Chưa có mã lớp mới?</span><button type="button" class="lop-roi-nut" id="lopRoiMo">Rời lớp này</button>'
+        : '<p><b>Rời lớp ' + assignEsc(assignState.class.name) + '?</b> Em sẽ không thấy bài tập và bảng điểm của lớp nữa. Bài em đã học và số sao vẫn còn. Muốn quay lại thì nhập mã lớp này.</p>' +
+          '<div class="lop-roi-act"><button type="button" class="btn btn-primary" id="lopRoiOk">Rời lớp</button><button type="button" class="btn btn-ghost" id="lopRoiThoi">Ở lại</button></div>') + '</div>') +
+      '</form>';
+  }
+  var lopRoiHoi = false; // dang hoi lai "Roi lop ...?"
+  // Vua doi / roi lop: bo het du lieu lop cu tren trang roi tai lai
+  function lopDaDoi() {
+    assignPick = null; assignPickFilter = ''; assignJoinOpen = false; lopRoiHoi = false; assignView = 'mine'; assignShowDone = false;
+    loadAssignments();
+    if (window.HyvKhh && window.HyvKhh.taiLai) window.HyvKhh.taiLai();
+  }
+  function bindRoi(box) {
+    var mo = $('#lopRoiMo', box), thoi = $('#lopRoiThoi', box), ok = $('#lopRoiOk', box);
+    function ve(hoi) { var ma = $('#assignCode', box).value; lopRoiHoi = hoi; renderAssignCard(); $('#assignCode', box).value = ma; var n = $(hoi ? '#lopRoiThoi' : '#lopRoiMo', box); if (n) n.focus(); }
+    if (mo) mo.addEventListener('click', function () { ve(true); });
+    if (thoi) thoi.addEventListener('click', function () { ve(false); });
+    if (ok) ok.addEventListener('click', function () {
+      var err = $('#assignJoinErr', box);
+      ok.disabled = true;
+      assignPost('/api/class/leave', {}).then(function (res) {
+        if (!res.ok) { ok.disabled = false; err.textContent = res.d.error || 'Chưa rời được lớp, thử lại nhé.'; err.hidden = false; return; }
+        showToast('Em đã rời lớp. Có mã lớp mới thì nhập ở đây nhé.');
+        lopDaDoi();
+      }).catch(function () { ok.disabled = false; err.textContent = 'Không kết nối được máy chủ, thử lại sau.'; err.hidden = false; });
+    });
   }
 
   var assignView = 'mine';  // 'mine' = bai cua em, 'board' = bang lop
@@ -13266,7 +13293,9 @@
     var list = p.roster.filter(function (r) { return !q || foldVn(r.name).indexOf(q) !== -1; });
     return '<div class="assign-head"><div><h2>👋 Em là ai trong lớp ' + assignEsc(p.cls.name) + '?</h2>' +
         '<p>Chọn đúng <b>tên của em</b> trong danh sách lớp. Thầy cô sẽ biết em đã vào lớp.</p>' + pickAccHtml() + '</div>' +
-        (p.mode === 'join' ? '<button type="button" class="assign-switch" id="assignPickCancel">Huỷ</button>' : '') + '</div>' +
+        (p.mode === 'join' ? '<button type="button" class="assign-switch" id="assignPickCancel">Huỷ</button>'
+          : '<button type="button" class="lop-doi-nut" id="assignSwitch" aria-expanded="' + assignJoinOpen + '">Không phải lớp này? Đổi lớp</button>') + '</div>' +
+      (p.mode !== 'join' && assignJoinOpen ? joinFormHtml(true) : '') +
       '<input type="search" class="assign-pick-search" id="assignPickSearch" placeholder="Gõ tên để tìm nhanh…" value="' + assignEsc(assignPickFilter) + '" aria-label="Tìm tên">' +
       '<ul class="assign-pick">' + list.map(function (r) {
         // Ten da co tai khoan khac chon: van bam duoc de xem email cua tai khoan do
@@ -13301,9 +13330,18 @@
     o.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
+  function bindDoiLop(box) {
+    var nut = $('#assignSwitch', box);
+    if (nut) nut.addEventListener('click', function () {
+      assignJoinOpen = !assignJoinOpen; lopRoiHoi = false; renderAssignCard();
+      var o = $(assignJoinOpen ? '#assignCode' : '#assignSwitch', box); if (o) o.focus();
+    });
+    if (assignJoinOpen) bindJoin(box);
+  }
   function bindPick(box) {
     var cancel = $('#assignPickCancel', box);
     if (cancel) cancel.addEventListener('click', function () { assignPick = null; renderAssignCard(); });
+    bindDoiLop(box);
     var search = $('#assignPickSearch', box);
     search.addEventListener('input', function () {
       assignPickFilter = search.value;
@@ -13333,10 +13371,8 @@
             b.disabled = false;
             return;
           }
-          assignPick = null;
-          assignPickFilter = '';
           showToast('🎉 Chào ' + name + '! Em đã vào lớp ' + p.cls.name + '.');
-          loadAssignments();
+          lopDaDoi();
         }).catch(function () { b.disabled = false; });
       });
     });
@@ -13532,7 +13568,8 @@
       '</div>' +
       (assignShowDone && doneRows.length ? '<ol class="assign-list is-done">' + doneRows.join('') + '</ol>' : '');
     box.innerHTML =
-      '<div class="assign-head"><div><p class="lop-eyebrow">Lớp của em · <button type="button" class="assign-switch lop-doi" id="assignSwitch">Đổi lớp</button></p><h2>Lớp ' + assignEsc(assignState.class.name) + '</h2></div>' +
+      '<div class="assign-head"><div><p class="lop-eyebrow">Lớp của em</p><div class="lop-ten"><h2>Lớp ' + assignEsc(assignState.class.name) + '</h2>' +
+        '<button type="button" class="lop-doi-nut" id="assignSwitch" aria-expanded="' + assignJoinOpen + '">Đổi lớp</button></div></div>' +
         (khh ? '<a class="btn btn-primary lop-khh-nut" href="/khoa-hoc">📚 Khóa học của tôi →</a>' : '') + '</div>' +
       (assignJoinOpen ? joinFormHtml(true) : '') +
       (assignView === 'board' ? '' : diemEmHtml()) +
@@ -13571,8 +13608,7 @@
     });
     var more = $('#assignMore', box);
     if (more) more.addEventListener('click', function () { assignShowDone = !assignShowDone; renderAssignCard(); });
-    $('#assignSwitch', box).addEventListener('click', function () { assignJoinOpen = !assignJoinOpen; renderAssignCard(); });
-    if (assignJoinOpen) bindJoin(box);
+    bindDoiLop(box);
   }
   // khoa-hoc-home.js vua tai xong / doi bai tap Khoa hoc -> ve lai the lop (tru khi em dang go ma lop / chon ten)
   document.addEventListener('khh:data', function () {
@@ -13583,7 +13619,8 @@
     var form = $('#assignJoinForm', box);
     if (!form) return;
     var cancel = $('#assignJoinCancel', box);
-    if (cancel) cancel.addEventListener('click', function () { assignJoinOpen = false; renderAssignCard(); });
+    if (cancel) cancel.addEventListener('click', function () { assignJoinOpen = false; lopRoiHoi = false; renderAssignCard(); });
+    bindRoi(box);
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!assignAuth()) return;
@@ -13602,7 +13639,7 @@
           return;
         }
         showToast('🎉 Đã vào lớp ' + res.d.class.name + '!');
-        loadAssignments();
+        lopDaDoi();
       }).catch(function () { btn.disabled = false; err.textContent = 'Không kết nối được máy chủ, thử lại sau.'; err.hidden = false; });
     });
   }

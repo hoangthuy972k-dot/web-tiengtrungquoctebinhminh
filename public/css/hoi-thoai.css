@@ -52,6 +52,7 @@
 .hth-cauhoi { font-size: 1.35rem; line-height: 1.5; font-weight: 700; }
 .ht-chon.is-dai { font-size: 1.2rem; min-height: 54px; }
 .hth-bat { grid-template-columns: repeat(3, 1fr); }
+.hth-bat .ht-chon { padding-left: 4px; padding-right: 4px; font-size: clamp(1.3rem, 6vw, 1.7rem); white-space: nowrap; }
 
 /* doan chat */
 .hth-mo .dt-tong, .hth-mo .dt-hang, .hth-an, .hth-an + .dt-kq { display: none !important; }

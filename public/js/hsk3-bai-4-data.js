@@ -982,7 +982,7 @@ var vocabData = [
     "vn": "đứng",
     "hv": "trạm",
     "em": "🧍",
-    "lesson": 3,
+    "lesson": 2,
     "explain": [
       "Ở tư thế thẳng người, hai chân chạm đất, không ngồi hoặc nằm."
     ],

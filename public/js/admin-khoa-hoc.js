@@ -1,7 +1,7 @@
 /* Trang quản trị — tab "📚 Khóa học": nhật ký buổi học + bài tập về nhà của từng lớp (máy chủ: khoa-hoc.js).
    - Chọn lớp → danh sách buổi học (mới nhất trước); tạo / sửa / xóa buổi: ngày, bài đã học (tìm trong mục lục data.js),
      lời dặn, bài tập: học trên web · SBT online (máy chấm) · SBT giấy + phiếu đáp án (máy chấm theo wbData, cô xem ảnh)
-     · chép chữ Hán (cô chấm ảnh) · nộp ảnh khác (cô chấm).
+     · chép chữ Hán (cô chấm ảnh) · nộp ảnh khác (cô chấm) · đề ôn theo bài khóa (admin-de-on.js, máy soạn và chấm).
    - "Chấm bài": hàng chờ chấm của lớp — xem ảnh (bấm phóng to, xoay), điểm 0–10, nhận xét nhanh, yêu cầu làm lại.
    - Bảng theo dõi từng buổi: học sinh × bài tập.
    admin.js không biết tab này: theo dõi class "active" của nút tab data-tab="kh" (giống admin-bao-cao-tuan.js). */
@@ -12,6 +12,7 @@
   try { S.lop = localStorage.getItem(LOP_KEY) || ''; } catch (e) { /* bo qua */ }
 
   var LOAI = {
+    'de-on': { ic: '📝', ten: 'Đề ôn theo bài khóa', ngan: 'Đề ôn' },
     'bai-web': { ic: '💻', ten: 'Học trên web', ngan: 'Web' },
     'sbt-web': { ic: '📓', ten: 'Sách bài tập online', ngan: 'SBT online' },
     'sbt-giay': { ic: '📒', ten: 'SBT giấy + phiếu đáp án', ngan: 'SBT giấy' },
@@ -160,8 +161,8 @@
         if (dm.lamLai) tom.push('<span class="kh-a-so is-lai">↺ ' + dm.lamLai + ' làm lại</span>');
         if (dm.chua) tom.push('<span class="kh-a-so">○ ' + dm.chua + ' chưa làm</span>');
         return '<li><span class="kh-a-ic">' + (L.ic || '') + '</span><div><b>' + esc(x.loai === 'anh' ? x.tieuDe : x.ten) + '</b>' +
-          '<span class="tr-muted"> · hạn ' + ngayNgan(x.han) + '</span>' + (x.ghiChu ? '<div class="tr-muted">📝 ' + esc(x.ghiChu) + '</div>' : '') +
-          '<div class="kh-a-tom">' + tom.join('') + '</div></div></li>';
+          '<span class="tr-muted"> · ' + (x.soCau ? x.soCau + ' câu · ' : '') + 'hạn ' + ngayNgan(x.han) + '</span>' + (x.ghiChu ? '<div class="tr-muted">📝 ' + esc(x.ghiChu) + '</div>' : '') +
+          '<div class="kh-a-tom">' + tom.join('') + (x.loai === 'de-on' && dm.cham ? '<button type="button" class="kh-a-chip" data-thongke="' + esc(x.id) + '">Câu cả lớp hay sai</button>' : '') + '</div></div></li>';
       }).join('');
       var mo = !!S.mo[b.id];
       return '<section class="kh-a-buoi">' +
@@ -196,9 +197,9 @@
           var o = O[m.tt] || O.chua;
           var chu = m.tt === 'cham' ? diemDep(m.diem) : o[0];
           if ((m.tt === 'xong' || m.tt === 'muon') && x.loai === 'sbt-web' && m.diem != null) chu = '✓ ' + diemDep(m.diem);
-          var anh = { 'chep-chu': 1, anh: 1, 'sbt-giay': 1 }[x.loai];
+          var anh = x.loai === 'de-on' ? m.diem != null : { 'chep-chu': 1, anh: 1, 'sbt-giay': 1 }[x.loai];
           var noi = '<span class="kh-a-oo ' + o[1] + '">' + esc(chu) + (m.muon ? '<small>muộn</small>' : '') + '</span>';
-          return '<td class="kh-a-o">' + (anh ? '<button type="button" class="kh-a-onut" data-mocham="' + esc(x.id) + '|' + esc(h.id) + '" title="' + esc(o[2] + ' — bấm để chấm / xem') + '">' + noi + '</button>' : '<span title="' + esc(o[2]) + '">' + noi + '</span>') + '</td>';
+          return '<td class="kh-a-o">' + (anh ? '<button type="button" class="kh-a-onut" data-mocham="' + esc(x.id) + '|' + esc(h.id) + '"' + (x.loai === 'de-on' ? ' data-de' : '') + ' title="' + esc(o[2] + ' — bấm để chấm / xem') + '">' + noi + '</button>' : '<span title="' + esc(o[2]) + '">' + noi + '</span>') + '</td>';
         }).join('') + '</tr>';
     }).join('');
     return '<div class="admin-table-wrap kh-a-bang"><table class="admin-table"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table></div>' +
@@ -234,6 +235,7 @@
     if (loai === 'sbt-giay') it.kemDien = true;
     if (loai === 'chep-chu') { it.bai = s.bai[0] || ''; it.tu = []; it.dong = 3; }
     if (loai === 'anh') it.tieuDe = '';
+    if (loai === 'de-on') window.HyvAdminDeOn.moi(it);
     s.bt.push(it);
   }
   function veSua() {
@@ -268,6 +270,7 @@
       h += '<label class="kh-a-dong"><b>Bài' + (it.loai === 'chep-chu' ? ' (để lấy từ vựng, không bắt buộc)' : '') + '</b>' + chonBaiHtml(it.bai || '', chiSbt, 'data-f="bai"') + '</label>';
       if (chiSbt) h += '<p class="kh-a-nho">Chỉ hiện bài có sách bài tập trên web (HSK 1 bài 3–15, HSK 1/2/3 (3.0)).</p>';
     }
+    if (it.loai === 'de-on') h += window.HyvAdminDeOn.ve(it, i);
     if (it.loai === 'bai-web') {
       h += '<div class="kh-a-dong"><b>Phần cần làm</b> <span class="tr-muted">(không chọn = làm phần nào cũng được)</span><div class="kh-a-phan">' + PHAN.map(function (p) {
         return '<label><input type="checkbox" data-phan="' + p[0] + '"' + ((it.phan || []).indexOf(p[0]) >= 0 ? ' checked' : '') + '> ' + p[1] + '</label>';
@@ -355,7 +358,7 @@
       // 'tu': chep-chu = danh sach chu; sbt-giay = so "tu cau" (may chu doc theo loai)
       bt: s.bt.map(function (x) {
         return { id: x.id, loai: x.loai, bai: x.bai, phan: x.phan, tu: x.tu === '' ? null : x.tu, den: x.den === '' ? null : x.den, kemDien: x.kemDien,
-          dong: x.dong, tieuDe: x.tieuDe, ghiChu: x.ghiChu, han: x.han };
+          dong: x.dong, tieuDe: x.tieuDe, cap: x.cap, cau: x.cau, ghiChu: x.ghiChu, han: x.han };
       })
     };
     var nut = $('#khaLuu');
@@ -377,7 +380,25 @@
     if (!ds.length) return html + '<p class="kh-a-trong">🎉 Không còn bài nào cần chấm. Bài nộp ảnh mới của học sinh sẽ hiện ở đây.</p>';
     return html + ds.map(function (x) { return veTheCham(x); }).join('');
   }
+  // de on: may da cham; the chi de mo bai lam (co doc doan van, sua diem tung cau)
+  function veTheDe(x) {
+    return '<article class="kh-a-cham"><div class="kh-a-cham-dau"><div><b class="kh-a-ten">' + esc(x.ten) + '</b> <span class="tr-muted">· buổi ' + ngayNgan(x.ngay) + '</span>' + (x.muon ? ' <span class="kh-a-so is-lai">nộp muộn</span>' : '') + '</div>' +
+      (x.tt === 'lam-lai' ? '<span class="kh-a-so is-lai">↺ Đã yêu cầu làm lại</span>' : '<span class="kh-a-so ' + (x.tuDong ? 'is-cho' : 'is-xong') + '">' + diemDep(x.diem) + '/10' + (x.tuDong ? ' · cô đọc đoạn văn' : '') + '</span>') + '</div>' +
+      '<p class="kh-a-btten">📝 ' + esc(x.btTen) + '</p><div class="kh-a-luu"><button type="button" class="btn btn-primary" data-mode="' + esc(x.bt + '|' + x.hs) + '">Mở bài làm</button></div></article>';
+  }
+  function moDe(bt, hs) {
+    var ten = '', h = (S.d.hs || []).filter(function (y) { return y.id === hs; })[0];
+    (S.d.buoi || []).forEach(function (b) { b.bt.forEach(function (x) { if (x.id === bt) ten = x.ten; }); });
+    window.HyvAdminDeOn.moBai(api, bt, hs, h ? h.ten : 'Học sinh', ten, tai);
+  }
+  // cau lop da duoc giao trong cac de truoc (trinh soan uu tien cau chua dung)
+  function cauDaGiao(it) {
+    var co = {};
+    (S.d.buoi || []).forEach(function (b) { b.bt.forEach(function (x) { if (x.loai === 'de-on' && x.id !== it.id) (x.raw.cau || []).forEach(function (m) { co[m] = 1; }); }); });
+    return co;
+  }
   function veTheCham(x, trongModal) {
+    if (x.loai === 'de-on') return veTheDe(x);
     var k = x.bt + '|' + x.hs;
     var L = LOAI[x.loai] || {};
     var trang = x.tt === 'cho' ? '<span class="kh-a-so is-cho">⏳ Chờ chấm</span>' : x.tt === 'lam-lai' ? '<span class="kh-a-so is-lai">↺ Đã yêu cầu làm lại</span>'
@@ -567,7 +588,11 @@
       });
     });
     $all('[data-mocham]', h).forEach(function (b) {
-      b.addEventListener('click', function () { var p = b.getAttribute('data-mocham').split('|'); moChamTu(p[0], p[1]); });
+      b.addEventListener('click', function () { var p = b.getAttribute('data-mocham').split('|'); if (b.hasAttribute('data-de')) moDe(p[0], p[1]); else moChamTu(p[0], p[1]); });
+    });
+    $all('[data-mode]', h).forEach(function (b) { b.addEventListener('click', function () { var p = b.getAttribute('data-mode').split('|'); moDe(p[0], p[1]); }); });
+    $all('[data-thongke]', h).forEach(function (b) {
+      b.addEventListener('click', function () { var id = b.getAttribute('data-thongke'), ten = ''; S.d.buoi.forEach(function (x) { x.bt.forEach(function (y) { if (y.id === id) ten = y.ten; }); }); window.HyvAdminDeOn.moThongKe(api, id, ten); });
     });
     var ct = $('#khaChamTat', h);
     if (ct) ct.addEventListener('change', function () { S.chamTat = ct.checked; S.cham = null; ve(); taiCham().then(ve); });
@@ -577,6 +602,10 @@
     var f = $('#khaSua', h);
     if (!f) return;
     var veLai = function () { docSua(); ve(); };
+    $all('.kh-a-btsua', f).forEach(function (fs) {
+      var it = S.sua.bt[Number(fs.getAttribute('data-i'))];
+      if (it && it.loai === 'de-on') window.HyvAdminDeOn.gan(fs, it, { api: api, veLai: function () { if (S.sua) veLai(); }, daDung: cauDaGiao, baiBuoi: S.sua.bai });
+    });
     var tim = $('#khaTim', f);
     var hen = null;
     tim.addEventListener('input', function () {

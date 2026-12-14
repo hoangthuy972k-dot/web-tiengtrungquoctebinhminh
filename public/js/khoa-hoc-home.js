@@ -56,8 +56,9 @@
   function dong(x, b) {
     var c = chu(x), da = xong(x);
     var web = x.loai === 'bai-web' || x.loai === 'sbt-web';
-    var href = web && x.link && !da ? x.link : '/khoa-hoc';
-    var nut = da ? 'Xem lại' : web ? 'Làm bài →' : x.tt === 'lam-lai' ? 'Làm lại →' : 'Nộp bài →';
+    var de = x.loai === 'de-on';
+    var href = web && x.link && !da ? x.link : '/khoa-hoc' + (de ? '#de-' + x.id : '');
+    var nut = da ? 'Xem lại' : web || (de && x.tt !== 'lam-lai') ? 'Làm bài →' : x.tt === 'lam-lai' ? 'Làm lại →' : 'Nộp bài →';
     return '<li class="assign-item khh-item ' + c[0] + '"><div class="assign-item-main">' +
       '<div class="assign-item-top"><span class="assign-session">📚 Buổi ' + esc(ngay(b.ngay)) + '</span>' +
         '<span class="assign-chip ' + c[0] + '">' + esc(c[1]) + '</span><span class="assign-due">' + esc(hanChu(x)) + '</span></div>' +
@@ -84,7 +85,7 @@
       var web = x.loai === 'bai-web' || x.loai === 'sbt-web';
       var tiep = (x.phanDs || []).filter(function (p) { return !p.ok; })[0];
       return { ten: x.ten, han: hanChu(x), qua: quaHan(x), hanMs: hanMs(x.han), phan: tiep ? tiep.ten : '',
-        link: web && x.link ? x.link : '/khoa-hoc', nut: web ? 'Làm bài cô giao' : x.tt === 'lam-lai' ? 'Làm lại' : 'Nộp bài' };
+        link: web && x.link ? x.link : '/khoa-hoc' + (x.loai === 'de-on' ? '#de-' + x.id : ''), nut: web || (x.loai === 'de-on' && x.tt !== 'lam-lai') ? 'Làm bài cô giao' : x.tt === 'lam-lai' ? 'Làm lại' : 'Nộp bài' };
     }).sort(function (a, b) { return (b.qua - a.qua) || (a.hanMs - b.hanMs); });
     return { ds: ds, cuChua: d.cuChua || 0 };
   }

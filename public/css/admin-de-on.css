@@ -1,0 +1,49 @@
+/* Trang quản trị — đề ôn theo bài khóa (public/js/admin-de-on.js) */
+.deoa { display: grid; gap: 10px; justify-items: start; }
+.deoa > * { max-width: 100%; }
+.deoa-b { margin: 6px 0 0; font-weight: 700; }
+.deoa-bai { justify-self: stretch; max-height: 330px; overflow: auto; padding: 2px 10px; border: 1px solid var(--color-gray-200); border-radius: 12px; background: var(--color-white); }
+.deoa-hang { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 5px 0; border-top: 1px solid var(--color-gray-100); }
+.deoa-hang:first-child { border-top: 0; }
+.deoa-ten { flex: 1; min-width: 0; min-height: 40px; padding: 0 6px; border: 0; border-radius: 8px; background: none; font: inherit; text-align: left; cursor: pointer; color: inherit; }
+.deoa-ten:hover { background: var(--color-gray-50); }
+.deoa-khoa { display: flex; gap: 6px; }
+.deoa-khoa button { width: 44px; height: 40px; border: 2px solid var(--color-gray-200); border-radius: 10px; background: var(--color-white); font: inherit; font-weight: 700; color: inherit; cursor: pointer; }
+.deoa-khoa button[aria-pressed="true"] { background: var(--color-red-600); border-color: var(--color-red-600); color: #fff; }
+.deoa-tu { margin: 0; font-size: .92rem; line-height: 1.7; }
+.deoa-tu summary { min-height: 40px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
+.deoa-muc { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.deoa-muc .kh-a-chip { min-height: 40px; padding: 0 18px; cursor: pointer; }
+.deoa-on { display: inline-flex; align-items: center; gap: 8px; margin-left: 10px; font-size: .92rem; }
+.deoa-on select { min-height: 40px; width: auto; }
+.deoa-so { justify-self: stretch; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 4px 24px; }
+.deoa-so > div { display: grid; grid-template-columns: 1fr 40px 28px 40px; align-items: center; gap: 6px; padding: 4px 0; border-bottom: 1px solid var(--color-gray-100); }
+.deoa-so small { display: block; color: var(--fg-gray-600); font-size: .8rem; }
+.deoa-so b { text-align: center; font-variant-numeric: tabular-nums; }
+.deoa-so button { width: 40px; height: 40px; border: 1px solid var(--color-gray-200); border-radius: 10px; background: var(--color-white); font-size: 1.2rem; color: inherit; cursor: pointer; }
+.deoa-so button:disabled { opacity: .35; cursor: default; }
+.deoa-xem { justify-self: stretch; margin-top: 6px; }
+.deoa-xem > summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
+.deoa-xem details summary { cursor: pointer; min-height: 36px; }
+.deoa-loai { margin: 14px 0 2px; font-weight: 700; color: var(--color-red-600); }
+.deoa-cau { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--color-gray-100); }
+.deoa-cau p { margin: 0 0 2px; line-height: 1.65; }
+.deoa-cau u { text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--color-red-500); font-weight: 600; }
+.deoa-dap { color: var(--fg-gray-600); }
+.deoa-nguon { color: var(--fg-gray-600); font-size: .78rem; }
+.deoa-nut { flex: none; display: flex; gap: 6px; }
+.deoa-nut button { min-height: 36px; padding: 0 12px; border: 1px solid var(--color-gray-200); border-radius: 9px; background: var(--color-white); font: inherit; font-size: .86rem; color: inherit; cursor: pointer; }
+.deoa-hop { width: min(1000px, 100%); padding: 8px 20px 20px; border-radius: 14px; background: var(--color-white); color: inherit; }
+.deoa-hop h3, .deoa-hop h4 { margin: 12px 0 4px; }
+.deoa-hop .kh-a-nx { width: 100%; margin-top: 12px; padding: 10px 12px; border: 1px solid var(--color-gray-200); border-radius: 10px; font: inherit; }
+.deoa-hop details summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
+.deoa-bang { overflow-x: auto; }
+.deoa-bang table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: .93rem; }
+.deoa-bang th { text-align: left; font-size: .82rem; color: var(--fg-gray-600); }
+.deoa-bang th, .deoa-bang td { padding: 8px 10px; vertical-align: top; border-bottom: 1px solid var(--color-gray-100); line-height: 1.6; }
+.deoa-bang td small { display: block; color: var(--fg-gray-600); }
+.deoa-cho { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.deoa-cho button { min-width: 38px; height: 36px; margin-right: 4px; border: 1px solid var(--color-gray-200); border-radius: 8px; background: var(--color-white); font: inherit; color: inherit; cursor: pointer; }
+.deoa-cho button[aria-pressed="true"] { background: var(--color-gold-500); border-color: var(--color-gold-500); color: #2b1d3a; font-weight: 700; }
+.deoa-bang .deoa-cho small { display: inline; }
+@media (max-width: 640px) { .deoa-ten .kh-zh { display: block; font-size: .88rem; } .deoa-khoa button { width: 40px; } .deoa-cau { flex-direction: column; gap: 4px; } .deoa-on { margin-left: 0; } }

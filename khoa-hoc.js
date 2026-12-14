@@ -8,6 +8,8 @@
 //                sinh tu wbData cua bai (cung so cau voi sach). May cham ngay theo dap an trong wbData (dap an chi o may chu,
 //                chi tra ve sau khi nop) -> diem = dung / so cau cham duoc, quy ra thang 10; co xem anh + phieu, sua diem neu can.
 //                Cau tu viet (free) khong cham tu dong — co xem qua anh.
+//   'de-on'    — de on tap theo bai khoa (2026-12-15): co tich bai khoa + bai cu, trinh soan rut cau tu kho de-on/ (de-on.js);
+//                em lam ngay tai /khoa-hoc, may cham lien. Diem tinh LAN NOP DAU; lam lai chi de luyen (kq.lan, kq.cao).
 // Bai nop anh: { tt: 'cho' (cho cham) | 'cham' (da cham) | 'lam-lai' (co yeu cau lam lai), diem 0–10, nhan xet }.
 //
 // Luu tru:
@@ -23,8 +25,9 @@ const fs = require('fs');
 const vm = require('vm');
 const crypto = require('crypto');
 const express = require('express');
+const deOn = require('./de-on');
 
-const LOAI = ['bai-web', 'sbt-web', 'sbt-giay', 'chep-chu', 'anh'];
+const LOAI = ['bai-web', 'sbt-web', 'sbt-giay', 'chep-chu', 'anh', 'de-on'];
 const LOAI_ANH = { 'chep-chu': 1, anh: 1, 'sbt-giay': 1 };
 const PHAN = ['warmup', 'vocab', 'flash', 'grammar', 'dialog', 'roleplay', 'listen', 'game', 'speak', 'translate', 'workbook', 'final'];
 const TEN_PHAN = {
@@ -180,6 +183,34 @@ const phieuChoEm = (rows) => rows.map((r) => {
 });
 const khoangCau = (it) => (it.tu != null || it.den != null ? 'câu ' + (it.tu != null ? it.tu : '…') + '–' + (it.den != null ? it.den : '…') : 'cả bài');
 
+// De on: 'Bài 3 (khóa 1, 2) + ôn Bài 2' — nguon = ['3.1', '3.2', '2.1', …], bai lon nhat la bai dang hoc
+function tenNguon(nguon) {
+  const theo = {};
+  (nguon || []).forEach((x) => { const p = x.split('.'); (theo[p[0]] = theo[p[0]] || []).push(Number(p[1])); });
+  const ds = Object.keys(theo).map(Number).sort((a, b) => b - a).map((b) => 'Bài ' + b + (theo[b].length < 4 ? ' (khóa ' + theo[b].sort().join(', ') + ')' : ''));
+  if (ds.length > 3) return ds[0] + ' + ôn ' + (ds.length - 1) + ' bài trước';
+  return ds[0] + (ds.length > 1 ? ' + ôn ' + ds.slice(1).join(', ') : '');
+}
+const TEN_CAP = { hsk3: 'HSK 3' };
+const cauDe = (it) => deOn.layCau(it.cap, it.cau || []);
+const PHUT = { G: 0.5, X: 1, D: 9, S: 1.2, V: 1.3, T: 1.5, W: 7 };
+const phutDe = (ds) => Math.max(5, Math.round(ds.reduce((t, c) => t + (c.loai === 'C' ? 3 : PHUT[c.loai]), 0) / 5) * 5);
+// Tu vung tung bai khoa (trinh soan): doc vocabData + dialogData cua bai
+const TU_KHOA = new Map();
+function khoaBai(cap, so) {
+  const k = cap + '-' + so;
+  if (TU_KHOA.has(k)) return TU_KHOA.get(k);
+  const ra = [1, 2, 3, 4].map((i) => ({ k: i, ten: '', tu: [] }));
+  try {
+    const sb = { window: {}, document: { addEventListener() {}, querySelector() { return null; } } };
+    vm.runInNewContext(fs.readFileSync(path.join(PUB, 'js', cap + '-bai-' + so + '-data.js'), 'utf8') + '\n;this.__v = vocabData; this.__d = dialogData;', sb, { timeout: 3000 });
+    sb.__v.forEach((v) => { if (ra[v.lesson - 1]) ra[v.lesson - 1].tu.push(String(v.zh)); });
+    sb.__d.forEach((d, i) => { if (ra[i]) ra[i].ten = String(d.scene || ''); });
+  } catch (e) { console.error('de-on: khong doc duoc tu vung', k, e.message); }
+  TU_KHOA.set(k, ra);
+  return ra;
+}
+
 // Nhan ngan gon cua 1 bai tap (trang hoc sinh, the trang chu, trang co giao deu dung)
 function tenBt(it) {
   if (it.loai === 'bai-web') return 'Học trên web: ' + nhanBai(it.bai) + (it.phan && it.phan.length ? ' — ' + it.phan.map((p) => TEN_PHAN[p] || p).join(', ') : '');
@@ -191,6 +222,7 @@ function tenBt(it) {
     const tu = (it.tu || []).map((t) => t.zh);
     return 'Chép chữ Hán: ' + (tu.slice(0, 6).join(', ') + (tu.length > 6 ? '…' : '')) + ' (mỗi chữ ' + (it.dong || 3) + ' dòng)';
   }
+  if (it.loai === 'de-on') return 'Đề ôn ' + (TEN_CAP[it.cap] || it.cap) + ': ' + tenNguon(it.nguon);
   return it.tieuDe || 'Bài tập nộp ảnh';
 }
 
@@ -472,6 +504,7 @@ module.exports = function (app, o) {
       muon: !!n.nopLuc && n.nopLuc > han, anhXoa: !!n.anhXoa,
     };
     if (n.tt === 'nhap' && quaHan) s.quaHan = true;
+    if (it.loai === 'de-on' && n.kq) { s.dung = n.kq.dung; s.tong = n.kq.tong; s.lan = n.kq.lan || 1; s.cao = n.kq.cao == null ? n.diem : n.kq.cao; s.coDoc = !!n.tuDong; }
     if (it.loai === 'sbt-giay' && n.tl && n.kq) {
       // Sau khi nop: em thay cau nao sai; dap an dung chi hien khi da cham xong (lam lai thi chua lo dap an)
       s.ketQua = {
@@ -494,6 +527,7 @@ module.exports = function (app, o) {
     if (it.loai === 'sbt-web') v.link = linkBai(it.bai, 'workbook');
     if (it.loai === 'chep-chu') { v.tu = it.tu || []; v.dong = it.dong || 3; }
     if (it.loai === 'anh') v.tieuDe = it.tieuDe || '';
+    if (it.loai === 'de-on') { const ds = cauDe(it); v.soCau = deOn.soCau(ds); v.phut = phutDe(ds); }
     if (it.loai === 'sbt-giay') { v.phieu = phieuChoEm(phieuCua(it)); v.khoang = khoangCau(it); }
     return v;
   }
@@ -641,6 +675,48 @@ module.exports = function (app, o) {
     res.json({ ok: true, dung: kq.dung, tong: kq.tong, diem: kq.diem });
   }));
 
+  /* ── Đề ôn theo bài khóa: em lam ngay tren web, may cham lien ── */
+  async function deCuaEm(req, res) {
+    const btId = String(req.params.bt || '');
+    const f = ID_RE.test(btId) ? await timBt(btId) : null;
+    const lop = await lopCuaEm(req.user.id);
+    if (!f || !lop || f.buoi.lop !== lop.id || f.it.loai !== 'de-on') { res.status(404).json({ error: 'Không tìm thấy đề ôn này trong lớp của em.' }); return null; }
+    return f;
+  }
+  const ketQuaDe = (ds, tl, kq, them) => Object.assign({ tl, ct: kq.ct, phan: kq.phan, dung: kq.dung, tong: kq.tong, dapAn: deOn.dapAn(ds) }, them);
+  app.get('/api/khoa-hoc/de-on/:bt', o.requireAuth, o.asyncRoute(async (req, res) => {
+    const f = await deCuaEm(req, res);
+    if (!f) return;
+    const ds = cauDe(f.it);
+    const n = await layNop(f.it.id, req.user.id);
+    const out = { id: f.it.id, ten: tenBt(f.it), han: f.it.han, ghiChu: f.it.ghiChu || '', phut: phutDe(ds), soCau: deOn.soCau(ds), cau: ds.map(deOn.choEm), tenLoai: deOn.TEN_LOAI, nguongChu: deOn.NGUONG_CHU, nop: null };
+    if (n && n.tt === 'lam-lai') out.nhan = n.nx || 'Cô muốn em làm lại đề này.';
+    else if (n && n.kq) out.nop = ketQuaDe(ds, n.tl || {}, deOn.cham(ds, n.tl || {}, n.kq.sua), { diem: n.diem, nx: n.nx || '', luc: n.nopLuc, lan: n.kq.lan || 1, cao: n.kq.cao == null ? n.diem : n.kq.cao });
+    res.json(out);
+  }));
+  app.post('/api/khoa-hoc/de-on/:bt', o.requireAuth, o.asyncRoute(async (req, res) => {
+    const f = await deCuaEm(req, res);
+    if (!f) return;
+    const uid = req.user.id, ds = cauDe(f.it);
+    const tl = deOn.sachTl(ds, req.body && req.body.tl);
+    if (!Object.keys(tl).length) return res.status(400).json({ error: 'Em chưa làm câu nào nên chưa nộp được.' });
+    const kq = deOn.cham(ds, tl);
+    const n = await layNop(f.it.id, uid);
+    const now = Date.now();
+    if (n && n.tt === 'cham' && n.kq) { // da nop roi: lan nay chi de luyen, diem cua co giu nguyen
+      n.kq.lan = (n.kq.lan || 1) + 1;
+      n.kq.cao = Math.max(n.kq.cao == null ? n.diem || 0 : n.kq.cao, kq.diem);
+      await ghiNop(n);
+      return res.json(ketQuaDe(ds, tl, kq, { diem: kq.diem, luyen: true, diemCo: n.diem, lan: n.kq.lan, cao: n.kq.cao, nx: '' }));
+    }
+    const coDoan = ds.some((c) => c.loai === 'W' && tl[c.ma]); // co doan tu viet -> co xem lai
+    await ghiNop({
+      bt: f.it.id, uid, buoi: f.buoi.id, lop: f.buoi.lop, tt: 'cham', diem: kq.diem, nx: '', nopLuc: now, chamLuc: now, anhXoa: false, anh: [],
+      tl, kq: { dung: kq.dung, tong: kq.tong, diem: kq.diem, lan: 1, cao: kq.diem }, tuDong: coDoan,
+    });
+    res.json(ketQuaDe(ds, tl, kq, { diem: kq.diem, lan: 1, cao: kq.diem, nx: '' }));
+  }));
+
   // Xem anh: hoc sinh chu anh (Bearer) hoac co giao (X-Admin-Password)
   app.get('/api/khoa-hoc/anh/:id', (req, res, next) => {
     if (req.headers['x-admin-password']) return o.requireAdmin(req, res, () => { req.laGv = true; next(); });
@@ -754,7 +830,7 @@ module.exports = function (app, o) {
     const btId = String(req.body?.bt || ''), uid = String(req.body?.hs || '');
     const f = ID_RE.test(btId) ? await timBt(btId) : null;
     if (!f) return res.status(404).json({ error: 'Không tìm thấy bài tập.' });
-    if (!LOAI_ANH[f.it.loai]) return res.status(400).json({ error: 'Bài làm trên web được máy tự chấm.' });
+    if (!LOAI_ANH[f.it.loai] && !(f.it.loai === 'de-on' && req.body?.lamLai)) return res.status(400).json({ error: 'Bài làm trên web được máy tự chấm.' });
     const n = await layNop(btId, uid);
     if (!n) {
       const st = await o.loadClassState();
@@ -777,6 +853,59 @@ module.exports = function (app, o) {
     res.json({ ok: true, tt: moi.tt, diem, nx });
     // 🔔 bao em: bai da cham / co yeu cau lam lai (chi khi CO cham tay; may tu cham phieu thi khong bao)
     if (o.thongBao) o.thongBao.daCham(uid, { bt: btId, ten: tenBt(f.it), tt: moi.tt, diem, nx });
+  }));
+
+  /* ── Đề ôn theo bài khóa: trinh soan + xem bai lam + thong ke ── */
+  app.get('/api/admin/khoa-hoc/de-on/kho', o.requireAdmin, o.asyncRoute(async (req, res) => {
+    const kho = deOn.kho();
+    res.json({
+      loai: deOn.LOAI, tenLoai: deOn.TEN_LOAI,
+      cap: Object.keys(kho).map((cap) => ({
+        cap, ten: TEN_CAP[cap] || cap,
+        bai: kho[cap].bai.map((so) => { const m = MUC['/lessons/' + cap + '-bai-' + so + '.html']; return { so, url: m ? m.url : '', ten: m ? m.ten : '', zh: m ? m.zh : '', khoa: khoaBai(cap, so) }; }),
+      })),
+    });
+  }));
+  // Ca cau hoi + dap an cua cac bai khoa da tich (trinh soan tu rut cau, doi cau ngay tren may co)
+  app.get('/api/admin/khoa-hoc/de-on/cau', o.requireAdmin, o.asyncRoute(async (req, res) => {
+    const k = deOn.kho()[String(req.query.cap || '')];
+    if (!k) return res.status(404).json({ error: 'Cấp này chưa có kho câu hỏi.' });
+    const ng = new Set(String(req.query.nguon || '').split(',').slice(0, 100));
+    const ds = [...k.cau.values()].filter((c) => ng.has(c.khoa));
+    res.json({ cau: ds.map((c) => Object.assign(deOn.choEm(c), { khoa: c.khoa, so: deOn.soCau([c]), dap: deOn.dapAn([c]), cach: (c.da || []).length })) });
+  }));
+  // Bai lam cua 1 em: tung cau, cau tra loi, dap an, diem may cham
+  app.get('/api/admin/khoa-hoc/de-on/bai', o.requireAdmin, o.asyncRoute(async (req, res) => {
+    const btId = String(req.query.bt || '');
+    const f = ID_RE.test(btId) ? await timBt(btId) : null;
+    const n = f && f.it.loai === 'de-on' ? await layNop(btId, String(req.query.hs || '')) : null;
+    if (!n || !n.kq) return res.status(404).json({ error: 'Em này chưa nộp đề ôn.' });
+    const ds = cauDe(f.it), kq = deOn.cham(ds, n.tl || {}, n.kq.sua);
+    res.json({ diem: n.diem, nx: n.nx || '', tt: n.tt, lan: n.kq.lan || 1, cao: n.kq.cao, dung: kq.dung, tong: kq.tong, o: deOn.bangO(ds, n.tl || {}, kq) });
+  }));
+  // Co sua diem tung cau (0 / nua / dung) + nhan xet -> tinh lai diem
+  app.post('/api/admin/khoa-hoc/de-on/cham', o.requireAdmin, o.asyncRoute(async (req, res) => {
+    const btId = String(req.body?.bt || ''), uid = String(req.body?.hs || '');
+    const f = ID_RE.test(btId) ? await timBt(btId) : null;
+    const n = f && f.it.loai === 'de-on' ? await layNop(btId, uid) : null;
+    if (!n || !n.kq) return res.status(404).json({ error: 'Em này chưa nộp đề ôn.' });
+    const ds = cauDe(f.it), vao = req.body?.sua && typeof req.body.sua === 'object' ? req.body.sua : {}, sua = {};
+    deOn.oCua(ds).forEach((x) => { const v = Number(vao[x.ma]); if (vao[x.ma] != null && v >= 0 && v <= 1) sua[x.ma] = Math.round(v * 100) / 100; });
+    const kq = deOn.cham(ds, n.tl || {}, sua);
+    Object.assign(n.kq, { dung: kq.dung, tong: kq.tong, diem: kq.diem, sua, cao: Math.max(n.kq.cao || 0, kq.diem) });
+    Object.assign(n, { tt: 'cham', diem: kq.diem, nx: chuoi(req.body?.nx, 500), chamLuc: Date.now(), tuDong: false });
+    await ghiNop(n);
+    res.json({ ok: true, diem: kq.diem, dung: kq.dung, tong: kq.tong });
+    if (o.thongBao) o.thongBao.daCham(uid, { bt: btId, ten: tenBt(f.it), tt: 'cham', diem: kq.diem, nx: n.nx });
+  }));
+  // Cau ca lop hay sai (tinh tu bai nop tinh diem)
+  app.get('/api/admin/khoa-hoc/de-on/thong-ke', o.requireAdmin, o.asyncRoute(async (req, res) => {
+    const btId = String(req.query.bt || '');
+    const f = ID_RE.test(btId) ? await timBt(btId) : null;
+    if (!f || f.it.loai !== 'de-on') return res.status(404).json({ error: 'Không tìm thấy đề ôn.' });
+    const ds = cauDe(f.it);
+    const nop = Object.values(await dsNop({ bt: btId })).filter((n) => n.kq);
+    res.json(deOn.thongKe(ds, nop.map((n) => ({ tl: n.tl || {}, kq: deOn.cham(ds, n.tl || {}, n.kq.sua), diem: n.diem }))));
   }));
 
   // Tu vung cua 1 bai (chon chu cho bai chep chu Han)
@@ -838,6 +967,14 @@ module.exports = function (app, o) {
         if (den != null) it.den = den;
         it.kemDien = tu == null && den == null ? x.kemDien !== false : !!x.kemDien;
         if (!phieuCua(it).some((r) => r.dap)) return { loi: so + 'không có câu nào chấm được trong khoảng đã chọn (' + khoangCau(it) + ').' };
+      } else if (loai === 'de-on') {
+        const k = deOn.kho()[String(x.cap || '')];
+        if (!k) return { loi: so + 'chọn cấp có kho câu hỏi.' };
+        it.cap = String(x.cap);
+        it.cau = (Array.isArray(x.cau) ? x.cau : []).map(String).filter((m, j, a) => k.cau.has(m) && a.indexOf(m) === j).slice(0, 150);
+        if (!it.cau.length) return { loi: so + 'đề chưa có câu nào — tích bài khóa rồi bấm "Soạn đề" nhé.' };
+        const co = new Set(it.cau.map((m) => k.cau.get(m).khoa));
+        it.nguon = [...co].sort((a, b) => { const p = a.split('.'), q = b.split('.'); return q[0] - p[0] || p[1] - q[1]; });
       } else {
         if (coBai) it.bai = url;
         if (loai === 'chep-chu') {
@@ -883,6 +1020,11 @@ module.exports = function (app, o) {
     if (!cu) return res.status(404).json({ error: 'Không tìm thấy buổi học.' });
     const c = chuanBuoi(req.body, cu);
     if (c.loi) return res.status(400).json({ error: c.loi });
+    // De on da co em nop: giu nguyen cau hoi (doi cau la sai bai lam cu)
+    for (const it of c.bt) {
+      const x = it.loai === 'de-on' && cu.bt.find((y) => y.id === it.id);
+      if (x && x.cau.join() !== it.cau.join() && Object.values(await dsNop({ bt: it.id })).some((n) => n.kq)) return res.status(409).json({ error: 'Đề ôn này đã có em làm nên không đổi câu hỏi được. Cô giao thêm một đề mới nhé.' });
+    }
     const conLai = new Set(c.bt.map((it) => it.id));
     const bo = cu.bt.filter((it) => !conLai.has(it.id)).map((it) => it.id);
     const idCu = new Set(cu.bt.map((it) => it.id));

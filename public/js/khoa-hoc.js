@@ -6,6 +6,7 @@
      sbt-giay — sách bài tập giấy: chụp ảnh trang sách + điền "Phiếu đáp án" → máy chấm ngay, cô xem lại ảnh
      chep-chu — chép chữ Hán vào vở, chụp ảnh gửi cô chấm
      anh      — bài tập khác nộp bằng ảnh, cô chấm
+     de-on    — đề ôn theo bài khóa: làm ngay tại trang này (#de-<mã>, public/js/de-on.js), máy chấm liền
    Ảnh được thu nhỏ trên máy trước khi gửi (cạnh dài ~1400px, JPEG, ~250 KB). Máy chủ: khoa-hoc.js.
    Trang không phát âm thanh. */
 (function () {
@@ -21,7 +22,7 @@
   var NOI = $('#khNoi'), PHU = $('#khPhu');
   var S = { d: null, gui: {}, loi: {}, phieu: {}, anhUrl: {}, cho: {} }; // cho: btId -> anh gui loi, giu lai de "Gửi lại"
   var THU = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
-  var IC = { 'bai-web': '💻', 'sbt-web': '📓', 'sbt-giay': '📒', 'chep-chu': '✍️', anh: '📷' };
+  var IC = { 'bai-web': '💻', 'sbt-web': '📓', 'sbt-giay': '📒', 'chep-chu': '✍️', anh: '📷', 'de-on': '📝' };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
@@ -87,7 +88,7 @@
       return '<span class="kh-chip is-xong">✓ Đã làm' + (t === 'muon' ? ' (nộp muộn)' : '') + phu + '</span>';
     }
     if (t === 'cho') return '<span class="kh-chip is-cho">⏳ Đã nộp — chờ cô chấm</span>';
-    if (t === 'cham') return '<span class="kh-chip is-xong">⭐ Đã chấm: ' + diemDep(bt.diem) + '/10</span>';
+    if (t === 'cham') return '<span class="kh-chip is-xong">⭐ ' + (bt.loai === 'de-on' ? 'Điểm' : 'Đã chấm') + ': ' + diemDep(bt.diem) + '/10</span>';
     if (t === 'lam-lai') return '<span class="kh-chip is-lai">↺ Cô yêu cầu làm lại</span>';
     if (t === 'nhap') return '<span class="kh-chip ' + (bt.quaHan ? 'is-qua' : 'is-chua') + '">📝 Đã gửi ảnh — còn nộp phiếu đáp án</span>';
     if (t === 'qua-han') return '<span class="kh-chip is-qua">⚠ Quá hạn — em làm bù nhé</span>';
@@ -179,6 +180,13 @@
       if (bt.loai === 'sbt-web' && bt.t) h += '<p class="kh-bt-ghi">Kết quả: <b>' + bt.c + '/' + bt.t + '</b> câu đúng → <b>' + diemDep(bt.diem) + '/10</b></p>';
       h += '<div class="kh-bt-hanh"><a class="kh-nut ' + (xongChua(bt) ? '' : 'is-chinh') + '" href="' + esc(bt.link) + '">' +
         (xongChua(bt) ? 'Xem lại bài' : (bt.loai === 'sbt-web' ? 'Làm sách bài tập online →' : 'Học trên web →')) + '</a></div>';
+      return h + '</li>';
+    }
+    if (bt.loai === 'de-on') {
+      var daCham = bt.tt === 'cham';
+      h += '<p class="kh-bt-ghi">' + (daCham ? 'Đúng ' + bt.dung + '/' + bt.tong + ' câu' + (bt.lan > 1 ? ' · đã làm ' + bt.lan + ' lần, cao nhất ' + diemDep(bt.cao) : '') + (bt.nx ? '<br><b>Cô nhận xét:</b> ' + esc(bt.nx) : '')
+        : (bt.tt === 'lam-lai' && bt.nx ? '<b>Cô nhắn:</b> ' + esc(bt.nx) + '<br>' : '') + bt.soCau + ' câu · khoảng ' + bt.phut + ' phút · nộp xong có điểm ngay') + '</p>' +
+        '<div class="kh-bt-hanh"><a class="kh-nut ' + (daCham ? '' : 'is-chinh') + '" href="#de-' + esc(bt.id) + '">' + (daCham ? 'Xem bài, làm lại để luyện' : 'Làm bài →') + '</a></div>';
       return h + '</li>';
     }
     if (bt.loai === 'chep-chu') {
@@ -442,6 +450,20 @@
     $all('[data-nop]', NOI).forEach(function (b) { b.addEventListener('click', function () { nopPhieu(b.getAttribute('data-nop')); }); });
     $all('[data-gui-lai]', NOI).forEach(function (b) { b.addEventListener('click', function () { guiLai(b.getAttribute('data-gui-lai')); }); });
   }
+
+  /* ───────── đề ôn: #de-<mã bài tập> ───────── */
+  var DE = $('#khDe');
+  function theoHash() {
+    var m = /^#de-([a-f0-9]{8,24})$/.exec(location.hash);
+    if (m && auth() && window.HyvDeOn) {
+      document.body.classList.add('is-de'); DE.hidden = false; window.scrollTo(0, 0);
+      window.HyvDeOn.mo({ bt: m[1], goi: goi, esc: esc, khung: DE, uid: (auth().user || {}).id, dong: function () { location.hash = ''; } });
+    } else if (!DE.hidden) {
+      document.body.classList.remove('is-de'); DE.hidden = true; DE.innerHTML = ''; window.HyvDeOn.dong(); window.scrollTo(0, 0); tai();
+    }
+  }
+  window.addEventListener('hashchange', theoHash);
+  theoHash();
 
   tai();
   // quay lại trang (vd làm xong bài trên web) → cập nhật trạng thái

@@ -526,4 +526,37 @@ module.exports = [
 95.95|98.15|七加一，七减一，|Bảy cộng một, bảy trừ một,
 98.2|100.7|加完减完还是七。|cộng xong trừ xong vẫn là bảy.`,
   },
+  {
+    id: 'pa-qijiang-xijiang', loai: 'phat-am', nhom: 've', cap: 'q / x', zh: '漆匠和锡匠', vi: 'Thợ sơn và thợ thiếc',
+    vid: '_GFL9c8vaXA', kenh: '博学教育', phep: 'CC BY', tu: 96,
+    meo: 'q bật một luồng hơi mạnh rồi mới ra i (qī). x chỉ cho hơi xì nhẹ qua kẽ lưỡi, không bật (xī), miệng kéo ngang như đang cười.',
+    cau: `
+96.43|99.1|东边来了个漆匠卖漆，|Phía đông có bác thợ sơn đến bán sơn,
+99.32|102.15|西边来了个锡匠卖锡。|phía tây có bác thợ thiếc đến bán thiếc.
+102.46|105.2|漆匠说锡匠偷了他的漆，|Thợ sơn bảo thợ thiếc trộm sơn của mình,
+105.42|108.4|锡匠说漆匠偷了他的锡。|thợ thiếc bảo thợ sơn trộm thiếc của mình.
+108.65|111.8|倒不知是锡匠偷了漆匠的漆，|Chẳng biết là thợ thiếc trộm sơn của thợ sơn,
+111.88|114.5|还是漆匠偷了锡匠的锡。|hay thợ sơn trộm thiếc của thợ thiếc.`,
+  },
+  {
+    id: 'pa-nv-xiao-lv', loai: 'phat-am', nhom: 've', cap: 'i / ü', zh: '女小吕和女老李', vi: 'Cô Lữ trẻ và cô Lý già',
+    vid: 'hZG4Eev-qBw', kenh: '博学教育', phep: 'CC BY', tu: 85,
+    meo: 'Đọc i, giữ nguyên lưỡi rồi chu tròn môi lại là ra ü. lǐ (李) môi dẹt, lǚ (吕) môi tròn.',
+    cau: `
+85.8|89.1|体育局穿绿雨衣的女小吕，|Cô Lữ ở sở thể dục, người mặc áo mưa xanh,
+89.3|92.45|去找穿绿运动衣的女老李。|đi tìm cô Lý mặc áo thể thao xanh.
+92.92|95.4|女小吕没找到女老李，|Cô Lữ không tìm thấy cô Lý,
+95.58|99.1|女老李也没见着女小吕。|cô Lý cũng chẳng gặp được cô Lữ.`,
+  },
+  {
+    id: 'pa-chuan-chuang', loai: 'phat-am', nhom: 've', cap: 'uan / uang', zh: '船和床', vi: 'Con thuyền và cái giường',
+    vid: '2oXq_x_3WGQ', kenh: '博学教育', phep: 'CC BY', tu: 155,
+    meo: 'uan (船 chuán) khép lại bằng đầu lưỡi, giống “oan”. uang (床 chuáng, 撞 zhuàng) mở rộng miệng, âm vang trong mũi, giống “oang”.',
+    cau: `
+155.65|157.6|那边划来一艘船，|Bên kia chèo tới một con thuyền,
+157.74|160.05|这边漂去一张床。|bên này trôi đi một cái giường.
+160.42|162.65|船床河中互相撞，|Thuyền với giường va nhau giữa sông,
+162.77|164.6|不知船撞床，|chẳng biết thuyền đâm giường,
+164.65|166.35|还是床撞船。|hay giường đâm thuyền.`,
+  },
 ];

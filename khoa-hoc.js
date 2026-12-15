@@ -208,7 +208,7 @@ function khoaBai(cap, so) {
   try {
     const sb = { window: {}, document: { addEventListener() {}, querySelector() { return null; } } };
     vm.runInNewContext(fs.readFileSync(path.join(PUB, 'js', deOn.tienToBai(cap) + so + '-data.js'), 'utf8') + '\n;this.__v = vocabData; this.__d = dialogData;', sb, { timeout: 3000 });
-    sb.__v.forEach((v) => { const x = theoK(Number(v.lesson) || 1); if (x) x.tu.push(String(v.zh)); });
+    sb.__v.forEach((v) => { const x = ra.length === 1 ? ra[0] : theoK(Number(v.lesson) || 1); if (x) x.tu.push(String(v.zh)); });
     sb.__d.forEach((d, i) => { const x = theoK(i + 1); if (x) x.ten = String(d.scene || d.title || ''); });
   } catch (e) { console.error('de-on: khong doc duoc tu vung', k, e.message); }
   TU_KHOA.set(k, ra);

@@ -27,7 +27,8 @@ const v3 = [], cauWeb = new Set();
 for (let i = 1; i <= 40; i++) {
   const f = tienTo(CAP) + i + '-data.js';
   if (!fs.existsSync(path.join(JS, f))) continue;
-  ctx(f).__v.forEach((v) => v.zh.replace(/[（(]/g, ' ').replace(/[）)]/g, ' ').split(/[\s…]+/).filter(Boolean).forEach((z) => { v3.push([z, i, v.lesson]); if (/\((天|儿|了)\)/.test(v.zh)) v3.push([v.zh.replace(/[()]/g, ''), i, v.lesson]); }));
+  const cf = ctx(f), motKhoa = (cf.dialogData || []).length <= 1; // HSK 5–6: 1 bai khoa/bai, du lieu co bai ghi lesson = so bai
+  cf.__v.map((v) => (motKhoa ? Object.assign({}, v, { lesson: 1 }) : v)).forEach((v) => v.zh.replace(/[（(]/g, ' ').replace(/[）)]/g, ' ').split(/[\s…]+/).filter(Boolean).forEach((z) => { v3.push([z, i, v.lesson]); if (/\((天|儿|了)\)/.test(v.zh)) v3.push([v.zh.replace(/[()]/g, ''), i, v.lesson]); }));
   (fs.readFileSync(path.join(JS, f), 'utf8').match(/"(?:zh|ans|ex_zh|wrong)":\s*"([^"]{8,})"/g) || []).forEach((s) => cauWeb.add(D.chuan(s.split(/:\s*/).slice(1).join(':').replace(/"/g, ''))));
 }
 const HOC = {}; v3.forEach(([z, b, k]) => { if (!HOC[z] || b * 10 + k < HOC[z][0] * 10 + HOC[z][1]) HOC[z] = [b, k]; });

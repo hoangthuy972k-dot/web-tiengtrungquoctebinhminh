@@ -1,0 +1,132 @@
+% ten: 王一雪 一雪 刘明 刘小雪 小雪 小明 王一飞 一飞 白家月 家月 李文
+#10.1
+G 我们九月一号[开学|kāixué]。
+G 教室的[门|mén]坏了，我们走后面那个门吧。
+G 商场[后面|hòumiàn]有一家饭馆，那里的面条儿很好吃。
+G 这些[笔|bǐ]都是哥哥的。
+G 妈妈，你[帮|bāng]我看看这件衣服怎么样。
+G 下次你[自己|zìjǐ]去买吧。
+C 王一雪：小雪，你们明天就[开学]了，书包准备[好]了吗？　小雪：还没有。妈妈，我的笔在哪儿？　王一雪：在桌子上。你的书包在床[后面]。　小雪：您能[帮]我拿一下吗？　王一雪：你都十二岁了，[自己]去拿吧！ || 咖啡,近
+X 你的/书包/在/椅子/后面 # Vị trí: vật + 在 + danh từ + 后面; phương vị từ 后面 đứng sau danh từ 椅子 (ngược tiếng Việt “sau ghế”).
+X 姐姐/明天/就/回/家/了 = 明天/姐姐/就/回/家/了 # 就……了: việc sắp xảy ra sớm (ngày mai chị đã về nhà rồi); 就 đứng ngay trước động từ.
+X 你/能/帮/我/买/一杯/咖啡/吗 # 帮 + người + động từ: giúp ai làm gì; 能……吗 hỏi có thể không.
+X 你的/东西/都/准备/好/了/吗 # Bổ ngữ kết quả 好: 准备好 (chuẩn bị xong, sẵn sàng); 都 đứng trước động từ.
+D Đêm trước ngày khai giảng
+¶ 小明的学校九月一号开学。八月三十一号晚上九点，小明还在房间里玩手机。爸爸进来问他：“明天就开学了，你的书包准备好了吗？”小明说：“还没有，我现在就准备！”
+¶ 小明找到了书包和书，但是没找到笔。他问爸爸：“爸爸，你看见我的笔了吗？”爸爸说：“没看见，我帮你找找吧。”他们找了很长时间，在门后面找到了笔。这时候已经十点了。
+¶ 爸爸说：“你已经十岁了，下次开学前，你要自己准备好，好不好？”小明说：“好！”第二天早上，小明六点半就起床了，七点半就到了学校，他是第一个到教室的同学。
+? Tối 31 tháng 8, lúc chín giờ Tiểu Minh đang làm gì? :: *Đang chơi điện thoại ;; Đang chuẩn bị cặp sách ;; Đang ngủ # Đoạn 1: 晚上九点，小明还在房间里玩手机; bố hỏi xong cậu mới bắt đầu chuẩn bị.
+? Bố muốn lần sau Tiểu Minh làm gì? :: *Tự chuẩn bị đồ trước khi khai giảng ;; Đi ngủ trước mười giờ ;; Không chơi điện thoại nữa # Đoạn 3: 下次开学前，你要自己准备好.
+?? 小明自己找到了笔。 :: S # Đoạn 2: bố giúp tìm (我帮你找找吧), hai bố con tìm thấy ở sau cửa.
+?= 第二天早上，小明起床后，过了多长时间到学校？ => 一个小时 / 一小时 / 六十分钟 / 60分钟 # Dậy lúc 6 giờ 30, đến trường lúc 7 giờ 30: một tiếng.
+?~ 小明的学校几月几号开学？ => 九月一号。 :: [九月一号|9月1号|九月一日|9月1日] # Đoạn 1: 小明的学校九月一号开学.
+?~ 小明的笔在哪儿找到的？ => 在门后面。 :: [门] # Đoạn 2: 在门后面找到了笔.
+S 你的书包在后面门。 => 你的书包在门后面。 # Phương vị từ 后面 đứng sau danh từ: 门后面 (sau cửa), không theo trật tự tiếng Việt.
+S 下个月我们开学就了。 => 下个月我们就开学了。 / 我们下个月就开学了。 # 就 là phó từ, đứng trước động từ 开学; 了 ở cuối câu.
+S 你帮我看看一下这本书。 => 你帮我看看这本书。 / 你帮我看一下这本书。 # Lặp động từ (看看) và 一下 cùng nghĩa “một chút”, chỉ dùng một cách.
+V Dùng 帮 viết lại câu :: 你给我买一杯奶茶吧。 => 你帮我买一杯奶茶吧。 / 你帮我买杯奶茶吧。 # 帮 + người + động từ: nhờ ai làm giúp việc gì.
+V Thêm 好 sau động từ để nói “đã xong, sẵn sàng” :: 晚饭我做了。 => 晚饭我做好了。 / 我做好晚饭了。 / 我做好了晚饭。 # Bổ ngữ kết quả 好 đứng ngay sau động từ: 做好 (nấu xong).
+T Ngày mai chúng tôi khai giảng rồi. => {我们|}明天就开学了。 / 明天我们就开学了。 # 就……了: việc sắp đến (ngày mai đã khai giảng); 就 đứng trước 开学.
+T Sau cửa có một cái ghế. => 门后面有一个椅子。 / 门后面有个椅子。 # Câu tồn tại: 门后面 + 有 + 一个椅子.
+T Bạn có thể giúp tôi mua ít hoa quả không? => 你能帮我买{一点儿|一些|}水果吗？ / 你可以帮我买{一点儿|一些|}水果吗？ # 帮 + 我 + 买水果; “có thể… không” là 能/可以……吗.
+T Con tự đi siêu thị mua nhé. => 你自己去超市买吧。 # 自己 đứng sau chủ ngữ, trước động từ: tự mình làm.
+W Viết về việc em chuẩn bị trước ngày khai giảng: em chuẩn bị những gì, để ở đâu, ai giúp em, lần sau em sẽ làm thế nào. :: 开学,准备,帮,笔,自己,后面
+
+#10.2
+G 下个星期一我们有[考试|kǎoshì]。
+G 这个[词|cí]是什么意思？
+G 我的[本子|běnzi]在书包里。
+G 这次考试我做错了三个[题|tí]。
+G 你想喝咖啡[还是|háishi]喝茶？
+G 对不起，是我说[错|cuò]了。
+C 刘明：小雪，明天[考试]，你准备得怎么样了？　小雪：书上的[词]我都看过了。　刘明：你[本子]上做[错]的题看了吗？　小雪：还没看呢，我现在就看。　刘明：好，你要[好好]看一看。 || 帮,近
+X 你/想/喝/茶/还是/喝/咖啡 = 你/想/喝/咖啡/还是/喝/茶 # Câu hỏi lựa chọn: A 还是 B; hai lựa chọn đổi chỗ được, cuối câu không có 吗.
+X 弟弟/在/房间里/看/书/呢 # 在 + động từ + 呢: đang làm gì; 在房间里 vừa chỉ nơi chốn, 在 vừa mang nghĩa “đang”.
+X 这个/词/的/意思/我/已经/懂/了 # Đưa 这个词的意思 lên đầu câu làm chủ đề; 已经……了: đã hiểu rồi.
+X 这些/题/我/都/做/过/了 # 都 đứng trước động từ, tổng kết “những câu này”; V + 过 + 了: đã làm qua rồi.
+D Tối trước ngày thi
+¶ 星期四晚上，刘小雪在房间里看书呢，因为星期五上午有中文考试。妈妈进来问她：“你在看什么呢？”小雪说：“我在看这次考试的词。这次考试有八十个词，我都看过了，意思也都懂了。”
+¶ 妈妈说：“那你的本子呢？上次考试有二十个题，你做错了十二个。那些做错的题也要看一看。”小雪找了一会儿，说：“本子不在书包里，在学校的桌子上！”妈妈说：“那你在网上找找那些题吧。”
+¶ 九点，弟弟小明也进来了。他问：“姐姐，你是在学习还是在玩手机？”小雪说：“我在网上找题呢！”小明说：“我也要考试，你能帮我看看我的题吗？”小雪说：“好，你等一下，我看完这些题就帮你。”
+? Tiểu Tuyết sắp thi môn gì, vào lúc nào? :: *Thi tiếng Trung, sáng thứ Sáu ;; Thi tiếng Trung, tối thứ Năm ;; Thi tiếng Anh, sáng thứ Sáu # Đoạn 1: 星期五上午有中文考试; tối thứ Năm là lúc cô đang ôn bài.
+? Vì sao Tiểu Tuyết phải tìm bài trên mạng? :: *Vì cô ấy để quên vở ở trường ;; Vì mẹ không cho cô ấy xem sách ;; Vì cô giáo gửi đề trên mạng # Đoạn 2: 本子不在书包里，在学校的桌子上, nên mẹ bảo tìm các câu đó trên mạng.
+?? 考试的词小雪还没看过。 :: S # Đoạn 1: 八十个词我都看过了，意思也都懂了.
+?= 上次考试，小雪做对了几个题？ => 八个 / 八 / 8个 / 8 # Lần trước có 20 câu, làm sai 12 câu: 20 − 12 = 8 câu đúng.
+?~ 小明想让姐姐做什么？ => 帮他看看他的题。 :: [帮|看看] # Đoạn 3: 你能帮我看看我的题吗.
+?~ 小雪的本子在哪儿？ => 在学校的桌子上。 :: [学校] # Đoạn 2: 本子不在书包里，在学校的桌子上.
+S 这个题我做错。 => 这个题我做错了。 / 我做错了这个题。 # Việc đã xảy ra với bổ ngữ kết quả (做错) phải có 了.
+S 这个词我没懂了。 => 这个词我{还|}没懂。 / 这个词我不懂。 # 没 + động từ không đi với 了 ở cuối câu.
+S 我看了过这本书。 => 我看过这本书。 # 过 đứng ngay sau động từ, không chen 了 vào giữa 看 và 过.
+V Dùng 是……还是…… để hỏi lựa chọn :: 星期五考试吗？星期六考试吗？ => 是星期五考试还是星期六考试？ / 星期五考试还是星期六考试？ / 考试是星期五还是星期六？ # Gộp hai câu hỏi bằng 还是; câu hỏi lựa chọn không có 吗.
+V Dùng 在……呢 để nói việc đang làm :: 妈妈做饭。 => 妈妈在做饭呢。 / 妈妈正在做饭{呢|}。 # 在 + động từ + 呢: hành động đang diễn ra.
+T Hôm nay tôi làm sai hai câu. => 今天我做错了两个题。 / 我今天做错了两个题。 # Bổ ngữ kết quả 错: 做错 (làm sai); 了 đứng sau 做错 vì việc đã xảy ra, số lượng 两个题 đứng sau.
+T Những từ này tôi đều hiểu rồi. => 这些词我都懂了。 / 这些词的意思我都懂了。 # Đưa 这些词 lên đầu câu làm chủ đề; 都 đứng trước động từ 懂, 了 chỉ đã hiểu.
+T Bạn đang chuẩn bị thi à? => 你在准备考试吗？ / 你正在准备考试吗？ # 在 + động từ: đang làm; 吗 cuối câu để hỏi.
+T Vở của bạn ở trên bàn hay ở trên giường? => 你的本子在桌子上还是{在|}床上？ # Câu hỏi lựa chọn với 还是; không thêm 吗.
+W Viết về lần ôn thi gần đây của em: thi môn gì, em ôn những gì, câu làm sai thì em làm thế nào, ai giúp em. :: 考试,词,本子,错,题,还是
+
+#10.3
+G 哥哥篮球打[得|de]很好。
+G 今天的考试我[考|kǎo]得不错。
+G 电影[快要|kuàiyào]开始了，我们进去吧。
+G 我觉得这次[比|bǐ]上次考得好。
+G 这本书我还没看[完|wán]呢。
+G 这次考试她是第一[名|míng]。
+C 王一雪：小明，今天考试考[得]怎么样？　小明：我觉得[比]上次好。　王一雪：真不错！我买了蛋糕，在桌子上，你[自己]去拿吧。　小明：谢谢妈妈！姐姐呢？　王一雪：她还没[考]完呢，[快要]回来了。 || 门,词
+X 你/这次/考/得/怎么样 = 这次/你/考/得/怎么样 # Bổ ngữ trạng thái: 考 + 得 + 怎么样 (thi thế nào); 这次 đứng trước hoặc sau chủ ngữ.
+X 火车/快要/开/了 # 快要……了: sắp xảy ra; 快要 đứng trước động từ, 了 cuối câu.
+X 这次/我/考/得/比/上次/好 = 我/这次/考/得/比/上次/好 # So sánh với bổ ngữ: 考得 + 比上次 + 好; không thêm 很 trước 好.
+X 妹妹/还/没/吃完/饭/呢 = 妹妹/饭/还/没/吃完/呢 # 还没……呢: vẫn chưa làm xong; 吃完 là bổ ngữ kết quả. Đưa 饭 lên trước 还没 làm chủ đề cũng được.
+D Sau buổi thi
+¶ 星期五下午五点，小雪考完试回家了。妈妈正在做菜，她问：“今天考得怎么样？”小雪说：“我觉得考得比上次好。上次我考了七十八分，这次我觉得能考八十五分。”
+¶ 妈妈说：“真不错！我买了你喜欢的蛋糕，就在桌子上，你自己去拿吧。”小雪说：“太好了！我等弟弟回来一起吃。”这时候，弟弟也回来了。他说：“姐姐，今天我们也考试了，我考了一百分，是第一名！”
+¶ 妈妈说：“你们都考得很好！晚饭快要好了，吃了饭再吃蛋糕吧。”小明说：“我现在就想吃！”妈妈说：“那就吃一点儿吧，但是别吃完，晚饭也要吃。”
+? Vì sao mẹ khen “真不错”? :: *Vì Tiểu Tuyết thấy lần này làm bài tốt hơn lần trước ;; Vì Tiểu Tuyết được một trăm điểm ;; Vì Tiểu Tuyết đã tự nấu bữa tối # Đoạn 1–2: Tiểu Tuyết nói 我觉得比上次好, mẹ liền khen. Người được 100 điểm là Tiểu Minh.
+? Lúc đầu mẹ muốn các con ăn bánh kem khi nào? :: *Sau bữa tối ;; Ngay khi vừa về nhà ;; Trước khi đi thi # Đoạn 3: 晚饭快要好了，吃了饭再吃蛋糕吧.
+?? 小雪觉得这次考得没有上次好。 :: S # Đoạn 1: 我觉得比上次好.
+?= 小雪觉得这次能比上次多考几分？ => 七分 / 七 / 7分 / 7 # Lần trước 78 điểm, lần này nghĩ được 85 điểm: 85 − 78 = 7 điểm.
+?~ 蛋糕在哪儿？ => 在桌子上。 :: [桌子] # Đoạn 2: 我买了你喜欢的蛋糕，就在桌子上.
+?~ 小明今天考了多少分？ => 一百分。 :: [一百|100] # Đoạn 2: 我考了一百分，是第一名.
+S 我考得比上次很好。 => 我考得比上次好。 # Câu so sánh với 比 không dùng 很 trước tính từ.
+S 我们快要考试。 => 我们快要考试了。 # 快要 phải đi với 了 ở cuối câu.
+S 他考很好。 => 他考得很好。 # Nói kết quả, mức độ của hành động cần bổ ngữ: động từ + 得 + tính từ.
+V Dùng 快要……了 nói việc sắp xảy ra :: 火车十分钟后开。 => 火车快要开了。 # 快要 + động từ + 了: sắp…; bỏ thời gian cụ thể vì 快要 không đi với mốc giờ.
+V Dùng động từ + 得 + 比 để so sánh :: 这次考试我考了九十分，上次考了八十分。 => 这次考试我考得比上次好。 / 我这次考得比上次好。 / 这次我考得比上次好。 # 考得 + 比上次 + 好: kết quả lần này tốt hơn lần trước.
+T Bạn thi thế nào? => 你考得怎么样？ / 你考试考得怎么样？ # Hỏi kết quả hành động: động từ + 得 + 怎么样.
+T Sắp đến sinh nhật mẹ rồi. => 妈妈的生日快要到了。 # 快要……了: sắp đến; chủ ngữ là 妈妈的生日.
+T Em gái tôi vẫn chưa ăn xong. => {我|}妹妹还没吃完{呢|}。 # 还没 + động từ + 完 (+ 呢): vẫn chưa làm xong.
+T Lần này anh ấy được hạng nhất. => 这次他是第一名。 / 他这次是第一名。 / 这次他考了第一名。 / 他这次考了第一名。 # “Hạng nhất” là 第一名.
+W Viết về kết quả một bài kiểm tra gần đây: em thi thế nào, so với lần trước ra sao, bố mẹ nói gì, em làm gì sau khi thi xong. :: 考,得,比,快要,完,第一名
+
+#10.4
+G 我说完，爸爸妈妈都[笑|xiào]了。
+G 下个月我们就[要|yào]去旅游了。
+G 老师[让|ràng]我们明天早一点儿来。
+G 爸爸比我[还|hái]忙。
+G 老师[帮|bāng]我们准备了很多题。
+G 快要开学了，你的书包[准备|zhǔnbèi]好了吗？
+C 下周我[就要]考试了，这几天我每天都在看书。妈妈[让]我看本子上做错的题，爸爸[帮]我找考试的词。他们比我[还]忙！我问他们：“你们为什么这么忙？”他们都[笑]了。 || 门,近
+X 下个星期/哥哥/就要/回/中国/了 = 哥哥/下个星期/就要/回/中国/了 # 就要……了: sắp xảy ra; khác 快要, 就要 dùng được với mốc thời gian (下个星期).
+X 妈妈/让/我/早一点儿/起床 # 让 + người + động từ: bảo ai làm gì; 早一点儿 đứng trước động từ 起床.
+X 爸爸/比/我/还/忙 # 比……还……: còn hơn cả; 还 đứng trước tính từ, không dùng 很.
+X 大家/听了/都/笑了 # 听了 (nghe xong) đứng trước; 都 đứng trước động từ 笑; 了 chỉ việc đã xảy ra.
+D Nhật ký của mẹ
+¶ 这个星期，我们家的人都很忙。小明下个星期一就要开学了，小雪星期三就要考试了，刘明的公司也有很多事。我每天下班后，还要帮孩子们准备东西。
+¶ 星期六晚上十点，我让小雪早一点儿睡觉，但是她说：“我还有三十个题没做完呢！”她一个小时能做十个题。小明也在找他的笔，他找了半个小时，在床下面找到了。
+¶ 星期天，刘明说：“孩子们上学，我们比他们还累！是孩子们考试还是我们考试？”刘明说完，小雪和小明都笑了。晚上，我们一家人去饭馆吃饭，大家都很快乐。
+? Tiểu Tuyết thi vào thứ mấy? :: *星期三 ;; 星期一 ;; 星期六 # Đoạn 1: 小雪星期三就要考试了; thứ Hai là ngày Tiểu Minh khai giảng.
+? Vì sao tối thứ Bảy Tiểu Tuyết chưa muốn đi ngủ? :: *Vì còn ba mươi câu chưa làm xong ;; Vì cô ấy đang tìm bút ;; Vì cô ấy muốn xem ti vi # Đoạn 2: 我还有三十个题没做完呢. Người tìm bút là Tiểu Minh.
+?? 小明找笔找了半个小时。 :: Đ # Đoạn 2: 他找了半个小时，在床下面找到了.
+?= 小雪做完那三十个题，要多长时间？ => 三个小时 / 三小时 / 3个小时 / 3小时 / 一百八十分钟 # Một tiếng làm 10 câu, 30 câu cần 30 : 10 = 3 tiếng.
+?~ 星期天晚上他们在哪儿吃饭？ => 在饭馆吃饭。 :: [饭馆] # Đoạn 3: 我们一家人去饭馆吃饭.
+?~ Theo Lưu Minh, bố mẹ hay các con mệt hơn? Trả lời bằng tiếng Trung. => 爸爸妈妈比孩子们还累。 :: [爸爸妈妈|爸爸、妈妈|我们] # Đoạn 3: 孩子们上学，我们比他们还累 (bố mẹ còn mệt hơn các con).
+S 我们明天就要考试。 => 我们明天就要考试了。 # 就要 phải đi với 了 ở cuối câu.
+S 哥哥比我还很高。 => 哥哥比我还高。 # 比……还 + tính từ, không thêm 很.
+S 妈妈让我不玩手机。 => 妈妈不让我玩手机。 # Phủ định đặt trước 让: 不让 + người + động từ (không cho ai làm gì).
+V Dùng 就要……了 với thời gian cụ thể :: 我们下个星期考试。 => 我们下个星期就要考试了。 / 下个星期我们就要考试了。 # 就要……了 đi được với mốc thời gian; 就要 đứng trước động từ 考试.
+V Dùng 比……还…… :: 我很忙，妹妹也很忙，但是妹妹更忙。 => 妹妹比我还忙。 # A 比 B 还 + tính từ: A còn… hơn cả B.
+T Mẹ bảo tôi đi ngủ sớm một chút. => 妈妈让我早一点儿睡觉。 / 妈妈让我早点儿睡觉。 # 让 + người + động từ; “sớm một chút” là 早一点儿, đứng trước 睡觉.
+T Tôi hỏi xong, thầy giáo cười. => 我问完，老师{就|}笑了。 / 我问完了，老师{就|}笑了。 # 问完: hỏi xong; 笑了: việc đã xảy ra.
+T Anh trai còn bận hơn bố. => 哥哥比爸爸还忙。 # A 比 B 还 + tính từ: còn… hơn.
+T Tháng sau bố tôi sắp đi Tây An rồi. => 下个月{我|}爸爸就要去西安了。 / {我|}爸爸下个月就要去西安了。 # Có mốc thời gian (下个月) nên dùng 就要……了, không dùng 快要.
+W Viết về gia đình em trong tuần thi hoặc tuần khai giảng: ai bận, bố mẹ bảo em làm gì, giúp em việc gì, có chuyện gì buồn cười. :: 就要,让,帮,比,还,笑

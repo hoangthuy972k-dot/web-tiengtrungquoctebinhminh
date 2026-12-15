@@ -1,0 +1,99 @@
+% ten: 王一雪 一雪 王一飞 一飞 杨同乐 同乐 白家月 家月 陈天中 天中 李文 安妮 刘明 小胡 小雪 小明
+#13.1
+G 老师，我[可以|kěyǐ]看看您的书吗？
+G 那个问题我不会，明天[再|zài]问老师吧。
+G 你有什么[问题|wèntí]？现在可以问我。
+G 这家商店[卖|mài]不卖杯子？
+G 晚上八点我[打电话|dǎ diànhuà]问问姐姐。
+G 我看[一下|yíxià]你的新手机，好吗？
+C 白家月：天中，学校前边的书店[卖]不卖中文书？　陈天中：我不知道。你可以[打电话]问[一下]。　白家月：好的。我还有一个[问题]：明天我们几点上课？　陈天中：上午十点。你今天的问题真多！明天你[再]问我吧。 || 热,公司
+X 你/可以/打电话/问/一下/老师 = 你/可以/打电话/问/老师/一下 # 可以 đứng trước cụm động từ; 一下 (thử, một chút) đứng sau động từ 问, trước hoặc sau tân ngữ 老师 đều được.
+X 那/家/商店/卖/不/卖/水果 # Câu hỏi chính phản: động từ khẳng định + 不 + động từ (卖不卖), không thêm 吗; lượng từ của 商店 là 家.
+X 明天/我/再/来/学校 = 我/明天/再/来/学校 # 再 (lại, lần sau nữa) đứng ngay trước động từ 来; thời gian 明天 đứng trước hoặc sau 我.
+X 我/可以/看/一下/你/的/电脑/吗 # Xin phép: 我可以 + động từ + 吗; 一下 đứng ngay sau động từ 看, trước tân ngữ 你的电脑.
+D 家月想买手机
+¶ 星期五下午，下课后，白家月问王老师：“老师，我想买一个新手机。学校前边的小店卖不卖手机？”王老师说：“我不知道。那家店有电话，你可以打电话问一下。”
+¶ 家月打电话问店里的人。店里的人说：“我们卖手机。今天下午我们五点半下班，你明天上午再来吧。”
+¶ 星期六上午十点，家月和李文去那家小店。家月看看那些手机，有一个很漂亮，也不太贵。她很高兴，说：“我想买它！”
+? Gia Nguyệt hỏi cô Vương điều gì? :: Mấy giờ cửa hàng đóng cửa ;; *Cửa hàng nhỏ trước trường có bán điện thoại không ;; Điện thoại mới giá bao nhiêu tiền # Đoạn 1: cô hỏi 小店卖不卖手机 (cửa hàng có bán điện thoại không). Giờ tan làm là do người bán nói ở đoạn 2.
+? Vì sao người bán bảo Gia Nguyệt sáng mai hãy đến? :: Vì cửa hàng hết điện thoại ;; *Vì chiều hôm đó 5 giờ rưỡi họ đã tan làm ;; Vì thứ Bảy cửa hàng không mở cửa # Đoạn 2: 今天下午我们五点半下班, nên bảo cô 明天上午再来. Đoạn 3 cho thấy thứ Bảy cửa hàng vẫn mở.
+?? 王老师知道那家小店卖不卖手机。 :: S # Đoạn 1: cô Vương nói 我不知道 và khuyên Gia Nguyệt gọi điện hỏi.
+?= Gia Nguyệt đến cửa hàng lúc mấy giờ? Gõ bằng chữ Hán. => 星期六上午十点 / 上午十点 / 十点 # Đoạn 3: 星期六上午十点，家月和李文去那家小店.
+?~ 家月和谁去小店？ => 她和李文去。 :: [李文] # Đoạn 3: Gia Nguyệt đi cùng Lý Văn.
+?~ 王老师说家月可以怎么做？ => 她可以打电话问一下。 :: [打电话|电话] [问] # Đoạn 1: cô Vương nói cửa hàng có số điện thoại, Gia Nguyệt có thể gọi điện hỏi thử.
+S 我想问一个问题老师。 => 我想问老师一个问题。 # Tiếng Việt nói “hỏi một câu thầy cô” hay “hỏi thầy cô một câu”; tiếng Trung luôn là 问 + người + việc: 问老师一个问题.
+S 那家店卖不卖手机吗？ => 那家店卖不卖手机？ / 那家店卖手机吗？ # Câu chính phản 卖不卖 đã là câu hỏi, không thêm 吗; muốn dùng 吗 thì bỏ 不卖.
+S 你看我的新电脑一下。 => 你看一下我的新电脑。 / 你看看我的新电脑。 # 一下 đứng ngay sau động từ 看, trước tân ngữ dài 我的新电脑; không đặt cuối câu như “xem máy tính của tôi một chút”.
+V Thêm 一下 cho lời đề nghị nhẹ nhàng hơn :: 你问老师吧。 => 你问一下老师吧。 / 你问老师一下吧。 # 一下 đứng sau động từ 问, trước hoặc sau tân ngữ 老师; câu nghe mềm hơn (hỏi thử xem).
+V Đổi thành câu xin phép, dùng 可以……吗 :: 我明天在家休息。 => 我明天可以在家休息吗？ / 明天我可以在家休息吗？ # 可以 đứng trước cụm 在家休息; thêm 吗 cuối câu để hỏi có được phép không.
+T Ngày mai tôi lại hỏi bạn nhé. => {明天我|我明天}再问你吧。 # “Lại” (lần sau) là 再, đứng trước động từ 问; “nhé” là 吧 cuối câu.
+T Bạn có thể gọi điện hỏi mẹ một chút. => 你可以打电话问一下妈妈。 / 你可以打电话问妈妈一下。 / 你可以打电话问问妈妈。 # 可以 + 打电话 + 问一下 (hoặc 问问): gọi điện trước rồi mới hỏi; 一下 đứng sau động từ.
+T Siêu thị đó có bán sữa không? => 那{个|家}超市卖不卖牛奶？ / 那{个|家}超市卖牛奶吗？ # Hỏi có/không: 卖不卖 hoặc 卖……吗, không dùng cả hai.
+T Tôi có thể xem điện thoại của bạn một chút không? => 我可以看一下你的手机吗？ / 我可以看看你的手机吗？ # Xin phép: 我可以……吗; “xem một chút” là 看一下 hoặc 看看, đứng trước tân ngữ 你的手机.
+W Em muốn mua một món đồ nhưng không biết cửa hàng nào bán. Kể lại: em hỏi ai, người đó khuyên gì, em gọi điện hỏi cửa hàng ra sao, hôm nào em đến mua. :: 可以,问题,卖,打电话,一下,再
+
+#13.2
+G [服务员|fúwùyuán]，我们还要一个菜。
+G [女士|nǚshì]，您想买什么？
+G 大家[请|qǐng]坐，我们现在上课。
+G 爸爸[给|gěi]我一本中文书。
+G 你早上吃[早饭|zǎofàn]了吗？
+G 我想吃[面包|miànbāo]，不想吃米饭。
+C 服务员：[女士]，您好！[请]坐。您要什么？　王一雪：我还没吃[早饭]，我要一个[面包]和一个鸡蛋。　服务员：好的。您喝什么？　王一雪：我要一[杯]热牛奶。 || 公司,问题
+X 服务员/，/请/给/我们/三/杯/热水 = 请/给/我们/三/杯/热水/，/服务员 # 给 + người nhận (我们) + số lượng + lượng từ 杯 + thứ được đưa (热水); lời gọi 服务员 đặt đầu hoặc cuối câu.
+X 早饭/你/想/吃/什么 = 你/早饭/想/吃/什么 = 你/想/吃/什么/早饭 # Hỏi món ăn sáng: 早饭 có thể đưa lên đầu câu làm chủ đề, hoặc để sau 吃什么.
+X 我/还/没/吃/早饭/呢 # Chưa làm: 还没 + động từ, cuối câu dùng 呢, không dùng 了.
+X 妈妈/给/我/一个/面包 # 给 làm động từ “cho, đưa”: 给 + người nhận + thứ được cho; người nhận đứng trước.
+D 早上的饭店
+¶ 星期天早上八点，王一雪去饭店吃早饭。服务员说：“女士，请坐！您要什么？”一雪说：“请给我一个面包和一个鸡蛋，再要一杯热牛奶。”
+¶ 八点十分，杨同乐也来了。他看见一雪，说：“一雪，你也在这里！我可以坐这儿吗？”一雪说：“请坐！”同乐对服务员说：“请给我一杯热水。”服务员问：“您不要早饭吗？”同乐说：“不要，我在家里吃早饭了。”
+¶ 一雪觉得这里的面包很好吃。她说：“明天早上我再来这里吃早饭！”
+? 一雪的早饭有什么？ :: 面包和米饭 ;; *面包、鸡蛋和牛奶 ;; 鸡蛋和热水 # Đoạn 1: cô gọi 一个面包和一个鸡蛋 và thêm 一杯热牛奶. Nước nóng là của Đồng Lạc.
+? Vì sao Đồng Lạc chỉ gọi một cốc nước nóng? :: Vì anh không mang tiền ;; *Vì anh đã ăn sáng ở nhà rồi ;; Vì anh bị ốm, không muốn ăn # Đoạn 2: anh nói 我在家里吃早饭了, nên không cần gọi đồ ăn sáng.
+?? 同乐和一雪八点到饭店。 :: S # Đoạn 1–2: Nhất Tuyết đến lúc 8 giờ, Đồng Lạc đến lúc 8 giờ 10 phút.
+?= Đồng Lạc đến muộn hơn Nhất Tuyết bao nhiêu phút? Gõ bằng chữ Hán. => 十分钟 / 十分 / 十 # 八点十分 trừ 八点 là 10 phút.
+?~ 一雪觉得那里的面包怎么样？ => 她觉得很好吃。 :: [好吃] # Đoạn 3: 一雪觉得这里的面包很好吃.
+?~ 一雪明天早上想做什么？ => 她想再来这里吃早饭。 :: [来] [早饭] # Đoạn 3: cô nói sáng mai lại đến đây ăn sáng; 再 = lại, lần nữa.
+S 请给一杯水我。 => 请给我一杯水。 # Tiếng Việt nói “cho một cốc nước tôi” cũng được; tiếng Trung người nhận phải đứng ngay sau 给: 给我 + 一杯水.
+S 我要一个杯牛奶。 => 我要一杯牛奶。 # 杯 đã là lượng từ (cốc), không thêm 个: 一杯牛奶.
+S 女士，你要什么吗？ => 女士，您要什么？ / 女士，你要什么？ # Câu đã có từ để hỏi 什么 thì không thêm 吗.
+V Thêm 请 đầu câu để yêu cầu lịch sự hơn :: 你们看这本书。 => 请你们看这本书。 / 请看这本书。 # 请 đứng đầu câu (trước người được nhờ hoặc trước động từ) để nói lịch sự.
+V Viết lại thành lời đề nghị lịch sự, dùng 请给我 :: 我要一个鸡蛋。 => 请给我一个鸡蛋{吧|}。 # 请 + 给我 + thứ mình cần: lời gọi món lịch sự trong quán.
+T Phục vụ ơi, cho tôi một cốc sữa nóng. => 服务员，{请|}给我一杯热牛奶{吧|}。 # Gọi người phục vụ: 服务员 đầu câu; “cho tôi” là 给我, rồi 一杯 + 热牛奶 (tính từ 热 đứng trước).
+T Tôi vẫn chưa ăn sáng. => 我还没吃早饭{呢|}。 / 我早饭还没吃{呢|}。 # “Vẫn chưa” là 还没 + động từ, có thể thêm 呢 cuối câu, không dùng 了.
+T Bánh mì này rất ngon, bạn ăn thử một chút đi. => 这个面包{很|真|非常}好吃，你吃一下吧。 # “Ăn thử một chút” là 吃一下; “đi” rủ rê là 吧 cuối câu.
+T Mời các bạn ngồi, chúng ta ăn sáng thôi. => {大家|你们|}请坐，我们吃早饭吧。 # “Mời ngồi” là 请坐; “thôi” (rủ) là 吧 cuối câu; “ăn sáng” là 吃早饭.
+W Em đi ăn sáng ở một quán: chào nhân viên phục vụ, gọi đồ ăn và đồ uống, rồi nói em thấy đồ ăn thế nào. :: 服务员,请,给,杯,早饭,面包
+
+#13.3
+G [先生|xiānsheng]，您的手机号是多少？
+G 王一雪的[先生|xiānsheng]叫刘明。
+G 星期天妈妈做[饺子|jiǎozi]，非常好吃。
+G 这个面包太大了，我吃[一半|yíbàn]吧。
+G 我不喝牛奶，请给我一杯[茶|chá]。
+G 下午我们去饭店喝[茶|chá]吧。
+C 服务员：[先生]，您好！您几个人？　刘明：我和我女儿。我们要一斤[饺子]，一斤多少钱？　服务员：三十块。　刘明：我女儿还小，我们要[一半]吧。　服务员：好的。您喝什么？　刘明：请给我一杯[茶]，[给]我女儿一杯热水。 || 问题,打电话
+X 我/要/半/斤/饺子/和/一/杯/茶 # 半 đứng ngay trước lượng từ 斤 (半斤); 和 nối hai thứ gọi: 半斤饺子 và 一杯茶.
+X 这些/菜/太/多/了/，/我们/要/一半/吧 # 太……了 (quá); 一半 (một nửa) đứng sau động từ 要, làm tân ngữ.
+X 您/先生/在/哪儿/工作 # 您先生: chồng của bà/cô; 在哪儿 đứng trước động từ 工作.
+X 这/杯/茶/有点儿/热 # 这 + lượng từ 杯 + 茶; 有点儿 đứng trước tính từ 热.
+D 一家人吃饺子
+¶ 星期六晚上六点，刘明、王一雪和小雪去饭店吃晚饭。服务员说：“先生、女士，请坐！你们要什么？”刘明问：“饺子多少钱一斤？”服务员说：“三十块一斤，一斤有四十个。”刘明说：“我们三个人，要一斤半吧。”
+¶ 一雪说：“请给我们三杯茶。”小雪说：“妈妈，我不喝茶，我要热牛奶。”一雪对服务员说：“好的，我们要一杯热牛奶，还要茶。”
+¶ 饺子非常好吃。小雪说：“妈妈，我还想吃饺子！”晚上八点，他们回家了。
+? 他们去饭店吃什么？ :: 面条儿 ;; *饺子 ;; 包子 # Đoạn 1: 刘明 hỏi giá sủi cảo và gọi 一斤半 (một cân rưỡi).
+? Tiểu Tuyết uống gì? :: Trà ;; *Sữa nóng ;; Nước nóng # Đoạn 2: 小雪 nói 我不喝茶，我要热牛奶. Trà là bố mẹ uống.
+?? 小雪也喝茶。 :: S # Đoạn 2: Tiểu Tuyết nói không uống trà, cô bé gọi sữa nóng.
+?= Cả nhà gọi tất cả bao nhiêu cái sủi cảo? Gõ bằng chữ Hán. => 六十个 / 六十 # Một cân có 40 cái, họ gọi một cân rưỡi: 40 + 20 = 60 cái.
+?~ Một cân sủi cảo ở quán này giá bao nhiêu? Trả lời bằng tiếng Trung. => 三十块。 :: [三十] # Đoạn 1: người phục vụ nói 三十块一斤.
+?~ 他们几点回家？ => 晚上八点。 :: [八点] # Đoạn 3: 晚上八点，他们回家了; họ đến quán lúc sáu giờ, ăn khoảng hai tiếng.
+S 我要一半斤饺子。 => 我要半斤饺子。 # “Nửa cân” là 半斤: 半 đứng ngay trước lượng từ; 一半 (một nửa) không đi với lượng từ 斤.
+S 先生王，您好！ => 王先生，您好！ # Tiếng Việt nói “ông Vương” (danh xưng trước, họ sau); tiếng Trung họ đứng TRƯỚC: 王先生.
+S 这些饺子，我吃半。 => 这些饺子，我吃一半。 / 这些饺子我吃一半。 # “Một nửa (số đó)” làm tân ngữ phải là 一半; 半 đứng một mình chỉ đi trước lượng từ (半斤, 半个).
+V Dùng 一半 thay cho con số :: 这里有二十个饺子，我吃十个。 => 这里有二十个饺子，我吃一半。 # Mười cái là một nửa của hai mươi cái: thay 十个 bằng 一半.
+V Đổi thành câu hỏi chính phản :: 先生，您喝茶吗？ => 先生，您喝不喝茶？ # Bỏ 吗, đổi 喝 thành 喝不喝; hai cách hỏi không dùng chung.
+T Tôi không muốn ăn nhiều, cho tôi một nửa thôi. => 我不想吃{太|很}多，{请|}给我一半吧。 # “Cho tôi” là 给我; “một nửa” là 一半; “thôi” mềm mỏng dùng 吧.
+T Chồng của cô Vương là bác sĩ. => 王老师的先生是医生。 # 先生 ở đây là “chồng”: 王老师的先生; 是 nối với nghề 医生.
+T Mời ông uống trà. => 先生，请喝茶{吧|}。 / 请喝茶{吧|}，先生。 # Gọi khách nam là 先生; “mời uống trà” là 请喝茶.
+T Sủi cảo ở quán này ngon, cũng không đắt. => 这{个|家}饭店的饺子{很|}好吃，也不贵。 # “Quán này” là 这家饭店; “cũng không đắt” là 也不贵, 也 đứng trước 不贵.
+W Em và gia đình đi ăn ở một quán: kể lại người phục vụ chào thế nào, nhà em gọi món gì, bao nhiêu, mọi người uống gì. :: 先生,饺子,一半,茶,请,给

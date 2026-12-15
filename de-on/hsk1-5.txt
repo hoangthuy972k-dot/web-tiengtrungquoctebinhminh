@@ -1,0 +1,99 @@
+% ten: 李月 大卫 玛丽 王方 谢朋 谢老师
+#5.1
+G 王方[家|jiā]有五口人。
+G 李老师[有|yǒu]女儿吗？
+G 她家有三[口|kǒu]人，她是中国人。
+G 谢朋的[女儿|nǚ'ér]是我的学生。
+G 你[有|yǒu]中国朋友吗？
+G 你[家|jiā]有什么人？
+C 大卫：王方，你[家]有四口人吗？　王方：不是，我家有五[口]人。　大卫：你是李老师的[女儿]吗？　王方：不是，我不是她的女儿。　大卫：谢朋老师[有]女儿吗？　王方：有，他女儿是我的同学。　大卫：她是[哪]国人？　王方：她是中国人。 || 谁,呢
+X 我/朋友/家/有/四/口/人 # Câu có 有: 我朋友家 + 有 + số + 口 + 人; người trong nhà đếm bằng lượng từ 口.
+X 王方/是/谁/的/女儿 # 谁的 + 女儿 hỏi “con gái của ai”; không thêm 吗.
+X 谢朋/家/有/什么/人 # Hỏi nhà có những ai: 家 + 有 + 什么人.
+X 李老师/有/女儿/，/她/女儿/是/学生 # Vế đầu 有 + 女儿 (có con gái), vế sau nói con gái là ai.
+D Ba gia đình
+¶ 李月是中国人，她是大卫的汉语老师。李老师家有三口人，她有女儿，她女儿是学生，是大卫的同学。
+¶ 谢朋是大卫的朋友，他是中国人。谢朋不是学生，他是汉语老师。谢朋家有四口人，他有女儿，他女儿是李老师的学生。
+¶ 大卫是美国人，他是学生，不是老师。大卫家有六口人。
+? 谢朋是谁？ :: 大卫的同学 ;; *大卫的朋友 ;; 李老师的学生 # Đoạn 2: 谢朋是大卫的朋友. Học sinh của cô Lý là con gái của Tạ Bằng, không phải Tạ Bằng.
+? Trong ba nhà, nhà ai đông người nhất? :: *Nhà Đại Vệ ;; Nhà Tạ Bằng ;; Nhà cô Lý # Nhà cô Lý 3 người, nhà Tạ Bằng 4 người, nhà Đại Vệ 6 người.
+?? 谢朋是学生。 :: S # Đoạn 2: 谢朋不是学生，他是汉语老师.
+?= Nhà Đại Vệ nhiều hơn nhà cô Lý mấy người? Gõ số bằng chữ Hán. => 三 # Nhà Đại Vệ 6 người, nhà cô Lý 3 người: 6 − 3 = 3.
+?~ 谢朋的女儿是谁的学生？ => 她是李老师的学生。 :: [李老师|李月] # Đoạn 2: con gái Tạ Bằng là học sinh của cô Lý (李月).
+?~ 大卫是哪国人？ => 他是美国人。 :: [美国] # Đoạn 3: Đại Vệ là người Mỹ.
+S 王方家有四人。 => 王方家有四口人。 # Nói số người trong nhà phải có lượng từ 口: 四口人; tiếng Việt “bốn người” không có lượng từ nên hay quên.
+S 王方是李老师女儿的。 => 王方是李老师的女儿。 # 的 nối người sở hữu với danh từ: 李老师的 + 女儿; không để 的 ở cuối câu.
+S 王老师家有口五人。 => 王老师家有五口人。 # Số đứng trước lượng từ: 六 + 口 + 人.
+V Viết lại câu, dùng 有 để nói Tạ Bằng có con gái :: 王方是谢朋的女儿。 => 谢朋有女儿，他女儿叫王方。 / 谢朋有女儿，他的女儿叫王方。 / 谢朋有女儿，她叫王方。 / 谢朋有女儿，女儿叫王方。 # Chủ ngữ đổi thành 谢朋 + 有 + 女儿, vế sau nói tên con gái bằng 叫.
+V Đổi thành câu hỏi có/không, dùng 吗 :: 大卫有中国朋友。 => 大卫有中国朋友吗？ # Thêm 吗 vào cuối câu kể để hỏi.
+T Nhà cô giáo tiếng Trung của tôi có năm người. => 我{的|}汉语老师家有五口人。 # 我的汉语老师家 làm chủ ngữ; nhà + 有 + 五口人.
+T Bạn có con gái không? => 你有女儿吗？ # “Có … không” với 有: 你有女儿 + 吗.
+T Con gái cô ấy là học sinh của tôi. => 她{的|}女儿是我的学生。 # “Con gái cô ấy” là 她女儿 hoặc 她的女儿; “học sinh của tôi” là 我的学生.
+T Nhà cô ấy có những ai? => 她家有什么人？ # Hỏi trong nhà có những ai: 家 + 有 + 什么人.
+W Giới thiệu gia đình một thầy/cô giáo hoặc một người bạn của em: nhà có mấy người, có con gái không, con gái là ai. :: 家,有,口,女儿,是,的
+
+#5.2
+G 谢朋的女儿[几|jǐ]岁了？
+G 王方今年十九[岁|suì]了。
+G 李老师的女儿今年五岁[了|le]。
+G [今年|jīnnián]我二十岁了。
+G 你朋友[多|duō]大了？
+G 大卫多[大|dà]了？他是学生吗？
+C 玛丽：谢朋，你有女儿吗？　谢朋：有。　玛丽：她[几]岁了？　谢朋：她[今年]五岁[了]。　玛丽：你家有几口人？　谢朋：我家有四[口]人。　玛丽：你今年[多]大了？　谢朋：我今年四十岁。 || 名字,哪
+X 王方/今年/多/大/了 = 今年/王方/多/大/了 # Hỏi tuổi người lớn: 多大了; 今年 đứng trước hoặc sau chủ ngữ.
+X 李老师/的/女儿/今年/六/岁/了 = 今年/李老师/的/女儿/六/岁/了 # Nói tuổi: số + 岁, 了 cuối câu chỉ “đã đến tuổi đó”; không cần 是.
+X 你/朋友/的/女儿/几/岁/了 # Hỏi tuổi trẻ nhỏ (dưới 10): 几岁了.
+X 我/今年/二十/岁/了 = 今年/我/二十/岁/了 # 今年 đứng trước hoặc sau 我; số tuổi + 岁 + 了.
+D Mấy tuổi rồi?
+¶ 大卫是美国学生，王方是他的中国同学。大卫：“王方，你今年多大了？”王方：“我今年十九岁了。你呢？”大卫：“我二十一岁了。”
+¶ 王方：“你的汉语老师是谁？”大卫：“是李老师。李老师今年四十五岁，她家有三口人，她有女儿。”王方：“她女儿多大了？”大卫：“她女儿今年二十岁，是我的同学。”
+¶ 王方：“谢朋老师呢？他是你的老师吗？”大卫：“谢朋老师不是我的老师，他是我朋友。”
+? Ai nhiều tuổi hơn? :: *Đại Vệ ;; Vương Phương ;; Hai bạn bằng tuổi # Đoạn 1: Vương Phương 19 tuổi, Đại Vệ 21 tuổi.
+? 李老师的女儿是谁的同学？ :: *大卫 ;; 王方 ;; 谢朋 # Đoạn 2: Đại Vệ nói con gái cô Lý 是我的同学.
+?? 谢朋是大卫的汉语老师。 :: S # Đoạn 3: Tạ Bằng không phải thầy của Đại Vệ mà là bạn của anh ấy.
+?= Cô Lý hơn con gái mấy tuổi? Gõ bằng chữ Hán. => 二十五{岁|} # Cô Lý 45 tuổi, con gái 20 tuổi: 45 − 20 = 25.
+?~ 王方今年多大了？ => 她今年十九岁了。 :: [十九] # Đoạn 1: Vương Phương nói năm nay mình 19 tuổi.
+?~ Nhà cô Lý có mấy người? Trả lời bằng tiếng Trung. => 李老师家有三口人。 :: [三口] # Đoạn 2: 她家有三口人.
+S 我是二十岁。 => 我{今年|}二十岁{了|}。 # Nói tuổi không cần 是: chủ ngữ + số + 岁.
+S 你几岁了吗？ => 你几岁了？ # Câu đã có từ để hỏi 几 thì không thêm 吗.
+S 她女儿今年了四岁。 => 她女儿今年四岁了。 # 了 chỉ sự thay đổi đứng ở CUỐI câu, sau 四岁.
+V Đặt câu hỏi cho tuổi của em bé (dưới 10 tuổi), dùng 几 :: 谢朋的女儿今年三岁了。 => 谢朋的女儿今年几岁了？ / 谢朋的女儿几岁了？ # Trẻ nhỏ hỏi bằng 几岁; thay 三 bằng 几, giữ 了.
+V Đặt câu hỏi cho tuổi của người lớn, dùng 多大 :: 大卫今年二十岁了。 => 大卫今年多大{了|}？ / 大卫多大{了|}？ # Người lớn hỏi bằng 多大, thay cả cụm 二十岁.
+T Năm nay bạn bao nhiêu tuổi rồi? => 你今年多大{了|}？ / 今年你多大{了|}？ # Hỏi tuổi người ngang hàng hoặc lớn: 多大了; 今年 đứng trước hoặc sau 你.
+T Con gái của thầy Vương mấy tuổi rồi? => 王老师的女儿几岁了？ # Trẻ nhỏ hỏi bằng 几岁了; “của thầy Vương” là 王老师的.
+T Năm nay Mary mười tám tuổi rồi. => 玛丽今年十八岁了。 / 今年玛丽十八岁了。 # Nói tuổi: số + 岁, không dùng 是; 了 cuối câu.
+T Nhà Lý Nguyệt có mấy người? => 李月家有几口人？ # Hỏi số người trong nhà: 有几口人.
+W Giới thiệu tuổi của ba người em biết (một bạn, một thầy/cô, một em bé); hỏi tuổi một người bằng 几 hoặc 多大. :: 今年,岁,了,几,多,大
+
+#5.3
+G 谢朋今年多[大|dà]了？
+G 她女儿今年二十[岁|suì]，是学生。
+G 李老师五十岁了，她女儿[呢|ne]？
+G 谢朋的朋友[今年|jīnnián]四十岁。
+G 玛丽今年十二岁[了|le]。
+G 大卫的中国朋友今年[多|duō]大？
+C 王方：玛丽，你的汉语老师是谁？　玛丽：是王老师。　王方：王老师今年[多]大了？　玛丽：她今年四十八[岁]了。　王方：她有[女儿]吗？　玛丽：有。　王方：她女儿[呢]？她多大了？　玛丽：她女儿[今年]十八岁，是我的同学。 || 几,口
+X 谢朋/的/朋友/今年/多/大/了 # 谢朋的朋友 làm chủ ngữ; hỏi tuổi người lớn dùng 多大了.
+X 他/女儿/今年/十六/岁 = 今年/他/女儿/十六/岁 # 他女儿 (con gái anh ấy) làm chủ ngữ; số tuổi + 岁 làm vị ngữ, không cần 是.
+X 我/的/中国/朋友/今年/三十/岁/了 # 我的中国朋友 làm chủ ngữ; 今年 trước số tuổi, 了 cuối câu.
+X 李老师/五十/岁/了/，/她/的/女儿/呢 # Nói tuổi cô Lý trước, rồi hỏi tiếp bằng 她的女儿呢.
+D Thầy Tạ và các bạn
+¶ 谢朋是中国人，他是玛丽的汉语老师。谢老师今年四十岁了。他家有四口人，他有女儿。
+¶ 玛丽：“谢老师，您女儿多大了？”谢老师：“她今年十二岁了，是学生。你呢？你多大了？”玛丽：“我今年十八岁了。”谢老师：“你家有几口人？”玛丽：“我家有五口人。”
+¶ 大卫是玛丽的同学，他是美国人。大卫家有六口人。
+? Nhà ai đông người nhất? :: *Nhà Đại Vệ ;; Nhà thầy Tạ ;; Nhà Mary # Nhà thầy Tạ 4 người, nhà Mary 5 người, nhà Đại Vệ 6 người.
+? 谢老师的女儿今年多大了？ :: 十八岁 ;; *十二岁 ;; 四十岁 # Đoạn 2: thầy Tạ nói con gái 十二岁; 18 là tuổi Mary, 40 là tuổi thầy Tạ.
+?? 谢老师的女儿是学生。 :: Đ # Đoạn 2: 她今年十二岁了，是学生.
+?= Thầy Tạ hơn con gái mấy tuổi? Gõ bằng chữ Hán. => 二十八{岁|} # 40 − 12 = 28.
+?~ Năm nay Mary bao nhiêu tuổi? Trả lời bằng tiếng Trung. => 她今年十八岁了。 :: [十八] # Đoạn 2: Mary nói 我今年十八岁了.
+?~ Nhà Đại Vệ có mấy người? Trả lời bằng tiếng Trung. => 大卫家有六口人。 :: [六口] # Đoạn 3: 大卫家有六口人.
+S 谢老师今年多大岁？ => 谢老师今年多大{了|}？ # 多大 đã là câu hỏi tuổi, không thêm 岁 sau 多大.
+S 我今年不二十岁。 => 我今年不是二十岁。 # Phủ định tuổi phải dùng 不是 + số tuổi, không đặt 不 trực tiếp trước số.
+S 李老师的女儿呢多大？ => 李老师的女儿多大{了|}？ / 李老师的女儿呢？她多大{了|}？ # 呢 kết thúc câu hỏi rút gọn, không đặt giữa câu trước 多大.
+V Rút gọn câu hỏi thứ hai bằng 呢 :: 王老师今年多大了？王老师的女儿今年多大了？ => 王老师今年多大了？她女儿呢？ / 王老师今年多大了？她的女儿呢？ / 王老师今年多大了？王老师的女儿呢？ # Câu hỏi giống câu trước chỉ khác người, nên chỉ giữ người + 呢.
+V Thêm 了 để nói “đã đến tuổi đó” (sự thay đổi) :: 我女儿今年五岁。 => 我女儿今年五岁了。 / 今年我女儿五岁了。 # 了 chỉ sự thay đổi đặt ở cuối câu.
+T Năm nay thầy giáo tiếng Trung của bạn bao nhiêu tuổi? => 你{的|}汉语老师今年多大{了|}？ / 今年你{的|}汉语老师多大{了|}？ # Người lớn hỏi bằng 多大; 今年 trước hoặc sau chủ ngữ.
+T Con gái cô ấy năm nay mười chín tuổi, là bạn cùng lớp của tôi. => 她{的|}女儿今年十九岁，是我{的|}同学。 / 今年她{的|}女儿十九岁，是我{的|}同学。 # Tuổi: số + 岁 (không dùng 是); vế sau mới dùng 是 + 我的同学.
+T Năm nay tôi không phải 18 tuổi, tôi 17 tuổi. => 我今年不是十八岁，{我|}{今年|}十七岁{了|}。 # Phủ định tuổi dùng 不是; khẳng định thì không cần 是.
+T Còn David? Năm nay anh ấy bao nhiêu tuổi? => 大卫呢？他今年多大{了|}？ / 大卫呢？今年他多大{了|}？ # “Còn David?” là 大卫呢; hỏi tuổi người lớn dùng 多大.
+W Viết đoạn hỏi đáp về tuổi của một người lớn và một em bé trong nhà bạn em, dùng 呢 để hỏi tiếp. :: 多,大,几,岁,呢,今年

@@ -1,0 +1,99 @@
+% ten: 李月 大卫 玛丽 王方 谢朋 谢老师
+#8.1
+G 谢朋[想|xiǎng]喝中国茶吗？
+G 大卫不[喝|hē]茶。
+G 你想喝什么[茶|chá]？
+G 明天我想[吃|chī]美国菜。
+G 我不想吃[米饭|mǐfàn]，我想吃中国菜。
+G 谢老师[想|xiǎng]去学校看书。
+C 李老师：大卫，你想[喝]茶吗？　大卫：[不]想，谢谢！　李老师：你想[吃]什么？　大卫：我想吃[米饭]。您的米饭[很]好吃！ || 读,口
+X 谢老师/想/喝/什么/茶 # 想 + động từ 喝; 什么 đứng trước danh từ 茶.
+X 我/不/想/吃/米饭 # 不 đứng trước 想: 不想吃 (không muốn ăn).
+X 李老师/想/喝/中国茶 # 想 + 喝 + 中国茶; tên nước đứng trước 茶.
+X 大卫/明天/想/去/学校/看/书 = 明天/大卫/想/去/学校/看/书 # Thời gian trước 想; 去 + nơi đến + việc làm.
+D Thứ Bảy ở nhà cô Lý
+¶ 今天星期六，大卫去李老师家。李老师会做很多中国菜。李老师：“大卫，你想喝中国茶吗？”大卫：“想喝，谢谢您！中国茶很好。”
+¶ 李老师：“你想吃米饭吗？”大卫：“想！我很想吃中国菜。”李老师：“你会做中国菜吗？”大卫：“我不会做，我会吃！”
+¶ 李老师的女儿不想吃米饭，她想吃美国菜。李老师：“我不会做美国菜！”
+? Đại Vệ muốn uống gì? :: *茶 ;; 米饭 ;; 美国菜 # Đoạn 1: cô Lý mời trà, Đại Vệ nói 想喝.
+? Ai không muốn ăn cơm? :: *Con gái cô Lý ;; Đại Vệ ;; Cô Lý # Đoạn 3: 李老师的女儿不想吃米饭; Đại Vệ thì nói 想.
+?? 今天大卫去学校。 :: S # Đoạn 1: hôm nay thứ Bảy, Đại Vệ đến nhà cô Lý.
+?= Hôm nay là thứ Bảy, hôm qua là thứ mấy? Gõ bằng chữ Hán. => 星期五 # Trước thứ Bảy (星期六) là thứ Sáu (星期五).
+?~ 李老师会做什么菜？ => 她会做中国菜。 :: [中国菜] # Đoạn 1: 李老师会做很多中国菜; đoạn 3 cô nói không biết nấu món Mỹ.
+?~ Con gái cô Lý muốn ăn gì? Trả lời bằng tiếng Trung. => 她想吃美国菜。 :: [美国菜] # Đoạn 3: 她想吃美国菜.
+S 我想喝茶中国。 => 我想喝中国茶。 # Tiếng Việt nói “trà Trung Quốc”; tiếng Trung đặt 中国 trước 茶.
+S 我不喝想茶。 => 我不想喝茶。 # 想 (muốn) đứng trước động từ 喝; 不 đứng trước 想.
+S 王方是想吃米饭。 => 王方想吃米饭。 # Trước 想 + động từ không thêm 是.
+V Đặt câu hỏi cho phần đồ uống, dùng 什么 :: 大卫想喝茶。 => 大卫想喝什么？ # Thay 茶 bằng 什么, giữ nguyên vị trí.
+V Đổi sang câu phủ định :: 玛丽想吃中国菜。 => 玛丽不想吃中国菜。 # Phủ định 想 bằng 不: 不想吃.
+T Tôi không muốn uống trà, tôi muốn ăn cơm. => 我不想喝茶，{我|}想吃米饭。 # “Muốn” là 想, đứng trước động từ; “cơm” là 米饭.
+T Mẹ bạn muốn ăn gì? => 你{的|}妈妈想吃什么？ # 想 + 吃 + 什么; 什么 ở chỗ của câu trả lời.
+T Bạn muốn uống trà Trung Quốc không? => 你想喝中国茶吗？ # “Trà Trung Quốc” là 中国茶; hỏi có/không thêm 吗.
+T Cô Lý không ăn cơm. => 李老师不吃米饭。 # Phủ định thói quen: 不 + 吃.
+W Viết về bữa ăn em muốn hôm nay: muốn ăn gì, uống gì, món đó thế nào. :: 想,喝,茶,吃,米饭,很
+
+#8.2
+G 明天[下午|xiàwǔ]我去李老师家。
+G 王方去[商店|shāngdiàn]买茶。
+G 你想[买|mǎi]什么书？
+G 李老师家有三[个|gè]杯子。
+G 我的[杯子|bēizi]很大。
+G [商店|shāngdiàn]的茶很好。
+C 大卫：王方，明天[下午]你去学校吗？　王方：不去，我去[商店]。　大卫：你去商店[买]什么？　王方：我想买一[个]大[杯子]。我妈妈想喝茶。 || 号,星期
+X 下午/你/想/去/商店/吗 = 你/下午/想/去/商店/吗 # Thời gian 下午 trước hoặc sau chủ ngữ, nhưng trước 想.
+X 我/想/买/一/个/大/杯子 # Số + lượng từ 个 + 大 + danh từ: 一个大杯子.
+X 大卫/下午/去/商店/买/书 = 下午/大卫/去/商店/买/书 # Thời gian trước động từ; 去 + nơi đến + việc làm.
+X 你/家/有/几/个/杯子 # Hỏi số lượng nhỏ: 几 + lượng từ 个 + danh từ.
+D Đi cửa hàng
+¶ 今天星期六，王方不去学校。下午，她想去商店买杯子。王方家有四口人，她想买四个杯子。
+¶ 王方问大卫：“大卫，你下午想去商店吗？”大卫：“想！我想买中国茶。我妈妈是美国人，她很想喝中国茶。”
+¶ 王方：“你想买杯子吗？”大卫：“不想，我家有很多杯子。”王方：“你家有几口人？”大卫：“我家有六口人。”
+? Vì sao Vương Phương muốn mua bốn cái cốc? :: *Vì nhà cô ấy có bốn người ;; Vì cô ấy có bốn người bạn ;; Vì cốc ở cửa hàng rất rẻ # Đoạn 1: 王方家有四口人，她想买四个杯子 — mỗi người một cái.
+? 大卫想买什么？ :: 杯子 ;; *中国茶 ;; 汉语书 # Đoạn 2: 我想买中国茶; đoạn 3 Đại Vệ nói không muốn mua cốc.
+?? 王方今天下午去学校。 :: S # Đoạn 1: hôm nay Vương Phương không đến trường, buổi chiều đi cửa hàng.
+?= Nếu mỗi người trong nhà Vương Phương có 2 cái cốc thì cả nhà có mấy cái cốc? Gõ bằng chữ Hán. => 八{个|}{杯子|} # Nhà có 4 người, mỗi người 2 cái: 4 × 2 = 8.
+?~ Đại Vệ mua trà Trung Quốc cho ai? Trả lời bằng tiếng Trung. => 他妈妈。 :: [妈妈] # Đoạn 2: mẹ Đại Vệ 很想喝中国茶.
+?~ Vì sao Đại Vệ không muốn mua cốc? Trả lời bằng tiếng Trung. => 他家有很多杯子。 :: [很多] # Đoạn 3: 我家有很多杯子.
+S 我想买三杯子。 => 我想买三个杯子。 # Giữa số và danh từ phải có lượng từ: 三个杯子.
+S 我去商店下午。 => 我下午去商店。 / 下午我去商店。 # Thời gian (下午) phải đứng trước động từ, không đặt cuối câu.
+S 你买什么想？ => 你想买什么？ # 想 đứng trước động từ 买; 什么 đứng sau 买.
+V Nối hai câu thành một câu (去 + nơi đến + việc làm) :: 下午我去商店。我买杯子。 => 下午我去商店买杯子。 / 我下午去商店买杯子。 # 去商店 trước, việc làm 买杯子 sau; chủ ngữ chung nói một lần.
+V Đặt câu hỏi cho phần đồ muốn mua, dùng 什么 :: 玛丽想买一个杯子。 => 玛丽想买什么？ # Thay cả cụm 一个杯子 bằng 什么.
+T Chiều nay bạn có muốn đi cửa hàng không? => 今天下午你想去商店吗？ / 你今天下午想去商店吗？ # Thời gian 今天下午 trước động từ; hỏi có/không thêm 吗.
+T Mẹ tôi muốn mua một cái cốc Trung Quốc. => 我{的|}妈妈想买一个中国杯子。 # 一 + 个 + 中国杯子; 想 trước 买.
+T Chiều nay Vương Phương không đi cửa hàng. => 今天下午王方不去商店。 / 王方今天下午不去商店。 # Thời gian trước động từ; 不 + 去.
+T Bạn muốn mua mấy cái cốc? => 你想买几个杯子？ # Hỏi số lượng nhỏ: 几 + 个 + 杯子.
+W Viết về một buổi chiều em đi cửa hàng: ngày nào, mua gì, mua mấy cái. :: 下午,商店,买,个,杯子,想
+
+#8.3
+G [这|zhè]个杯子是谁的？
+G 那个大杯子[多少|duōshao]钱？
+G 我有八十[块|kuài]钱。
+G 这个大杯子三十块[钱|qián]。
+G [那|nà]个人是你的汉语老师吗？
+G [这|zhè]是我妈妈的书。
+C 玛丽：王方，这个杯子[多少]钱？　王方：二十五[块]。　玛丽：[那]个大杯子呢？　王方：那个三十块[钱]。　玛丽：我[想]买大杯子。 || 几,口
+X 这/个/中国/杯子/多少/钱 # Hỏi giá: 这个 + danh từ + 多少钱.
+X 这/是/我/的/汉语/书 # 这 làm chủ ngữ; 是 + 我的汉语书.
+X 我/想/买/那/个/杯子 # 那个 đứng trước danh từ 杯子.
+X 你/有/多少/钱 # Hỏi số lượng lớn: 多少 + 钱.
+D Mua cốc
+¶ 今天星期六，玛丽是美国学生，她下午去商店。她想买一个杯子，她有五十块钱。
+¶ 玛丽问：“请问，这个大杯子多少钱？”“这个杯子六十块。”玛丽：“那个呢？”“那个三十五块。”
+¶ 玛丽想：“六十块的杯子很好，我有五十块，我买那个。”玛丽想喝中国茶，她想买中国茶，中国茶十块钱。玛丽：“谢谢！再见！”
+? Vì sao Mary không mua cái cốc lớn? :: *Vì cô ấy chỉ có 50 đồng ;; Vì cốc lớn không đẹp ;; Vì cô ấy không thích cốc lớn # Cốc lớn 60 đồng, Mary chỉ có 50 đồng nên mua cái 35 đồng. Mary còn khen cốc 60 đồng rất tốt.
+? 大杯子多少钱？ :: 三十五块 ;; *六十块 ;; 五十块 # Đoạn 2: 这个大杯子 giá 六十块; 35 là giá cái kia, 50 là số tiền Mary có.
+?? 玛丽有六十块钱。 :: S # Đoạn 1: 她有五十块钱.
+?= Mua cái cốc 35 đồng và trà 10 đồng, Mary còn bao nhiêu tiền? Gõ bằng chữ Hán. => 五{块钱|块|} # 50 − 35 − 10 = 5.
+?~ Chiều nay Mary đi đâu? Trả lời bằng tiếng Trung. => 她去商店。 :: [商店] # Đoạn 1: 玛丽下午去商店.
+?~ 那个杯子多少钱？ => 那个杯子三十五块。 :: [三十五] # Đoạn 2: 那个三十五块.
+S 杯子那个三十块。 => 那个杯子三十块{钱|}。 # Tiếng Việt nói “cái cốc kia”; tiếng Trung đặt 那个 TRƯỚC danh từ.
+S 我有五十钱。 => 我有五十块{钱|}。 # Nói số tiền phải có đơn vị 块: 五十块(钱).
+S 这个杯子钱多少？ => 这个杯子多少钱？ # Hỏi giá: 多少 đứng trước 钱 (多少钱).
+V Đặt câu hỏi cho giá tiền, dùng 多少钱 :: 这个大杯子四十块钱。 => 这个大杯子多少钱？ # Thay 四十块钱 bằng 多少钱.
+V Rút gọn câu hỏi thứ hai, dùng 呢 :: 这个人是谁？那个人是谁？ => 这个人是谁？那个人呢？ # Câu hỏi giống câu trước chỉ khác người, nên chỉ giữ 那个人 + 呢.
+T Trà Trung Quốc bao nhiêu tiền? => 中国茶多少钱？ # “Bao nhiêu tiền” là 多少钱, đặt sau danh từ.
+T Cái kia là của ai? => 那{个|}是谁的？ # “Cái kia” là 那个; “của ai” là 谁的.
+T Cái cốc này 25 đồng. => 这个杯子二十五块{钱|}。 # 这个 + 杯子; giá tiền: số + 块(钱), không dùng 是.
+T Người kia là mẹ của Vương Phương. => 那个人是王方的妈妈。 # “Người kia” là 那个人; “mẹ của Vương Phương” là 王方的妈妈.
+W Viết đoạn hỏi đáp khi đi mua đồ: hỏi giá hai món, nói em mua món nào. :: 这,那,多少,钱,块,个

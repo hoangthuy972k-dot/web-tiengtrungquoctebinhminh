@@ -1,0 +1,71 @@
+% it
+% ten: 李月 大卫 玛丽 王方 谢朋
+% Bài khóa 1 chỉ thêm 叫 什么 名字 我 (chưa có 是、吗) nên soạn G, X, S, V, T; bài khóa 2–3 có thêm 是 老师 吗 学生 人 中国 美国 nên soạn thêm C, W, và bài đọc ở bài khóa 3.
+#3.1
+G 您好！我[叫|jiào]王方。
+G 对不起，你叫[什么|shénme]名字？
+G [我|wǒ]叫李月。你好，大卫！
+G 对不起，我不叫大卫。——[没关系|méi guānxi]！
+X 您/叫/什么/名字 # Câu hỏi tên: chủ ngữ 您 + 叫 + 什么名字; từ để hỏi 什么 đứng ở chỗ của câu trả lời.
+X 我/不/叫/玛丽 # 不 đứng trước động từ 叫 để phủ định: 不叫 (không tên là).
+X 你好/，/我/叫/王方 # Chào trước (你好), rồi giới thiệu tên: 我 + 叫 + tên.
+S 你叫名字什么？ => 你叫什么{名字|}？ # Tiếng Việt nói “tên gì” nên hay đặt 名字 trước 什么; tiếng Trung 什么 đứng trước danh từ: 什么名字.
+V Thêm vế “tôi không tên là Mary” vào trước câu, dùng 不叫 :: 我叫李月。 => 我不叫玛丽，{我|}叫李月。 # Phủ định: 我 + 不 + 叫 + 玛丽; vế sau giữ 我叫李月 (có thể bỏ 我).
+T Chào bạn! Tôi tên là David. => 你好！我叫大卫。 # Tự giới thiệu tên: 我叫 + tên.
+T Chào ông! Ông tên là gì ạ? => 您好！您叫什么{名字|}？ # Hỏi tên người lớn tuổi dùng 您 cho lễ phép; “tên là gì” là 叫什么名字.
+T Cảm ơn ông! Tôi tên là Mary. => 谢谢您！我叫玛丽。 # Cảm ơn người lớn tuổi: 谢谢您; giới thiệu tên: 我叫 + tên.
+
+#3.2
+G 谢朋[是|shì]老师，玛丽是学生。
+G 王方是[学生|xuésheng]，不是老师。
+G 您是李老师[吗|ma]？
+G 你好！我是大卫，我是[老师|lǎoshī]。
+G 大卫是美国[人|rén]。
+G 我是[中国|Zhōngguó]人，我叫谢朋。
+C 李月：你[好]！我叫李月。你[叫]什么名字？　大卫：我叫大卫。你是[学生]吗？　李月：我不是学生，我是[老师]。你[是]老师吗？　大卫：不是，我是学生。 || 美国,谢谢
+X 李月/是/老师/吗 # Câu hỏi có/không: câu kể + 吗 ở cuối câu.
+X 谢朋/不/是/学生 # 不 đứng trước 是: 不是 (không phải là).
+X 您/是/学生/吗 # 您 làm chủ ngữ, 是 + 学生, 吗 ở cuối để hỏi.
+X 大卫/是/学生/，/不/是/老师 # Khẳng định trước (是学生), phủ định sau (不是老师).
+S 我是不老师。 => 我不是老师。 # 不 phải đứng TRƯỚC 是: 不是, không nói 是不.
+S 我老师，不是学生。 => 我是老师，{我|}不是学生。 # Tiếng Việt có thể nói “tôi giáo viên”, nhưng tiếng Trung phải có 是 nối chủ ngữ với danh từ 老师.
+V Đổi thành câu hỏi có/không, dùng 吗 :: 玛丽是学生。 => 玛丽是学生吗？ # Giữ nguyên câu kể, thêm 吗 ở cuối và đổi dấu chấm thành dấu hỏi.
+V Lý Nguyệt thật ra là giáo viên. Sửa câu dưới đây, dùng 不是……，是…… :: 李月是学生。 => 李月不是学生，{李月|}是老师。 # Phủ định cái sai bằng 不是学生, rồi nói cái đúng bằng 是老师.
+T Ông là giáo viên ạ? => 您是老师吗？ # Hỏi người lớn tuổi dùng 您; câu hỏi có/không thêm 吗 ở cuối.
+T Lý Nguyệt không phải là học sinh. => 李月不是学生。 # “Không phải là” là 不是.
+T Xin lỗi, Tạ Bằng là giáo viên à? => 对不起，谢朋是老师吗？ # “Xin lỗi” là 对不起; câu hỏi có/không: 谢朋是老师 + 吗.
+T Mary là học sinh, Vương Phương là giáo viên. => 玛丽是学生，王方是老师。 # Mỗi vế đều dùng 是 nối tên người với nghề.
+W Tự giới thiệu: em tên là gì, em là học sinh hay giáo viên; rồi hỏi tên và nghề của bạn em. :: 叫,什么,名字,是,不,吗
+
+#3.3
+G 玛丽是[美国|Měiguó]人吗？
+G 李老师不是美国人，是[中国|Zhōngguó]人。
+G 你好！我叫大卫，我是美国[人|rén]。
+G 王方，你是中国人[吗|ma]？
+G 我是中国人，我不是[美国|Měiguó]人。
+G 谢朋[不|bú]是老师，是学生。
+C 谢朋：你好！我叫谢朋，我是中国[人]。你是美国人[吗]？　玛丽：[是]，我是美国人。我是[学生]，我[不]是老师。 || 什么,再见
+X 你/是/中国人/吗 # Câu hỏi có/không: 你是中国人 + 吗.
+X 我/不/是/美国人 # 不 đứng trước 是 để phủ định.
+X 大卫/不/是/中国人/，/是/美国人 # Phủ định trước (不是中国人), nói cái đúng sau (是美国人).
+X 李老师/不/是/美国人 # Họ 李 + 老师 làm chủ ngữ; 不是 + 美国人 phủ định quốc tịch.
+D Thầy giáo người Mỹ
+¶ 王方：“你好！我叫王方。你叫什么名字？”大卫：“你好！我叫大卫。”王方：“大卫，你是学生吗？”
+¶ 大卫：“我不是学生，我是老师。”王方：“对不起！您是中国人吗？”大卫：“没关系！我不是中国人，我是美国人。你是老师吗？”王方：“我不是老师，我是学生。我是中国人。”
+¶ 大卫：“谢谢你，王方。再见！”王方：“不客气！老师再见！”
+? Đại Vệ là ai? :: *Thầy giáo người Mỹ ;; Học sinh người Mỹ ;; Thầy giáo người Trung Quốc # Đoạn 2: Đại Vệ nói mình không phải học sinh mà là giáo viên, không phải người Trung Quốc mà là người Mỹ.
+? Vì sao Vương Phương nói 对不起 rồi đổi sang gọi 您? :: Vì cô ấy không phải là học sinh ;; *Vì cô ấy tưởng Đại Vệ là học sinh ;; Vì Đại Vệ là người Trung Quốc # Đoạn 1–2: Vương Phương hỏi Đại Vệ có phải học sinh không; biết anh là thầy giáo, cô xin lỗi và đổi 你 thành 您 cho lễ phép.
+?? 大卫是中国人。 :: S # Đoạn 2: 我不是中国人，我是美国人 — Đại Vệ là người Mỹ.
+?= Vương Phương là học sinh hay giáo viên? Gõ bằng chữ Hán. => 学生 / 是学生 / 王方是学生 # Đoạn 2: Vương Phương nói 我不是老师，我是学生.
+?~ Vương Phương là người nước nào? Trả lời bằng tiếng Trung. => 王方是中国人。 :: [中国] # Đoạn 2: cuối đoạn Vương Phương nói mình là người Trung Quốc.
+?~ Khi chia tay, Vương Phương gọi Đại Vệ là gì? Trả lời bằng tiếng Trung. => 老师。 :: [老师] # Đoạn 3: 老师再见 — biết Đại Vệ là thầy giáo nên cô gọi 老师.
+S 我是人中国。 => 我是中国人。 # Tiếng Việt nói “người Trung Quốc”; tiếng Trung đặt tên nước TRƯỚC 人: 中国人.
+S 我不是美国，我是中国人。 => 我不是美国人，{我|}是中国人。 # Nói quốc tịch phải có 人: 美国人, 中国人; 美国 một mình là nước Mỹ.
+S 我叫中国人。 => 我是中国人。 # 叫 chỉ dùng để nói tên; nói quốc tịch dùng 是.
+V Đổi thành câu hỏi có/không, dùng 吗 :: 李月是中国人。 => 李月是中国人吗？ # Thêm 吗 vào cuối câu kể để hỏi.
+V Tạ Bằng thật ra là người Trung Quốc. Sửa câu dưới đây, dùng 不是……，是…… :: 谢朋是美国人。 => 谢朋不是美国人，{谢朋|}是中国人。 # Phủ định cái sai (不是美国人), rồi nói cái đúng (是中国人).
+T Tôi là người Mỹ, không phải người Trung Quốc. => 我是美国人，不是中国人。 / 我不是中国人，{我|}是美国人。 # Quốc tịch: tên nước + 人; phủ định dùng 不是.
+T Vương Phương là người Trung Quốc à? => 王方是中国人吗？ # Câu hỏi có/không: thêm 吗 cuối câu.
+T Thầy Lý là người Trung Quốc. => 李老师是中国人。 # “Thầy Lý” là 李老师 (họ trước, 老师 sau); quốc tịch dùng 是 + 中国人.
+T Bạn là học sinh người Mỹ à? => 你是美国学生吗？ # “Học sinh người Mỹ” là 美国学生: tên nước đứng trước 学生; hỏi có/không thêm 吗.
+W Giới thiệu hai người bạn của em: tên là gì, là người nước nào, là học sinh hay giáo viên. :: 叫,是,不是,中国人,美国人,学生

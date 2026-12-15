@@ -1,0 +1,40 @@
+% it
+% ten: 李月 大卫 玛丽 王方 谢朋
+% Bài 2 chỉ thêm 谢谢 不 不客气 再见 (chưa có 我、是、很、吗) nên mỗi bài khóa chỉ soạn G, X, S, V, T.
+#2.1
+G [谢谢|xièxie]，李月！
+G 谢谢你，大卫！——[不谢|bú xiè]！
+G 王方：“谢谢！”谢朋：“[不|bú]谢！”
+G 王方，谢朋，[你们|nǐmen]好！
+X 谢谢/你/，/王方 = 王方/，/谢谢/你 # Người được cảm ơn đứng ngay sau 谢谢: 谢谢你; tên gọi đặt đầu hoặc cuối câu.
+X 大卫/，/玛丽/，/谢谢/你们 = 谢谢/你们/，/大卫/，/玛丽 = 玛丽/，/大卫/，/谢谢/你们 = 谢谢/你们/，/玛丽/，/大卫 # Cảm ơn hai người: 谢谢你们; tên hai người đặt đầu hoặc cuối câu.
+S 不谢谢！ => 不谢！ / 不客气！ # Đáp lời cảm ơn là 不谢 hoặc 不客气, không lặp lại thành 不谢谢.
+V Đổi thành lời cảm ơn lễ phép hơn, dùng 您 :: 谢谢你！ => 谢谢您！ # Cảm ơn người lớn tuổi hoặc người mình kính trọng thì đổi 你 thành 您.
+T Cảm ơn bạn, Mary! — Không có gì! => {谢谢你，玛丽|玛丽，谢谢你|谢谢，玛丽|玛丽，谢谢}！——{不谢|不客气}！ # “Cảm ơn bạn” là 谢谢你; đáp lại “không có gì” là 不谢 hoặc 不客气.
+T Cảm ơn các bạn! => 谢谢你们！ # “Các bạn” là 你们, đứng ngay sau 谢谢.
+
+#2.2
+G 谢谢您！——[不客气|bú kèqi]！
+G 大卫：“谢谢你们！”玛丽：“不[客气|kèqi]！”
+G 王方，[谢谢|xièxie]您！
+G 李月，谢谢[你|nǐ]！——不客气！
+X 谢谢/您/，/李月 = 李月/，/谢谢/您 # Lời cảm ơn lễ phép: 谢谢 + 您; tên gọi đặt đầu hoặc cuối câu.
+X 不客气/，/谢朋 = 谢朋/，/不客气 # Đáp lời cảm ơn: 不客气; tên người đặt trước hoặc sau.
+S 谢谢您们，李月，谢朋！ => 谢谢你们，李月，谢朋！ / 李月，谢朋，谢谢你们！ # Không có 您们: cảm ơn nhiều người thì nói 谢谢你们.
+S 谢谢你！——没关系！ => 谢谢你！——不客气！ / 谢谢你！——不谢！ # 没关系 dùng để đáp lời xin lỗi (对不起); đáp lời cảm ơn phải là 不客气 hoặc 不谢.
+V Đáp lại lời cảm ơn bằng cách nói khác, dùng 不客气 :: 谢谢！——不谢！ => 谢谢！——不客气！ # 不谢 và 不客气 đều dùng để đáp lời cảm ơn; ở đây thay 不谢 bằng 不客气.
+T Cháu cảm ơn ông ạ! — Không có gì! => 谢谢您！——{不客气|不谢}！ # Cảm ơn người lớn tuổi dùng 谢谢您; đáp lại là 不客气 hoặc 不谢.
+T Tạ Bằng, cảm ơn bạn! => 谢朋，谢谢{你|}！ / 谢谢{你|}，谢朋！ # “Cảm ơn bạn” là 谢谢你; tên gọi 谢朋 đặt đầu hoặc cuối câu.
+
+#2.3
+G [再见|zàijiàn]，玛丽！
+G 王方，再[见|jiàn]！——再见，大卫！
+G 谢谢你们！[再见|zàijiàn]！
+G 不客气！[再|zài]见！
+X 再见/，/李月 = 李月/，/再见 # Lời tạm biệt 再见 và tên người đặt trước hay sau đều được.
+X 谢谢/你/，/再见 # Cảm ơn trước (谢谢你) rồi mới chào tạm biệt (再见).
+S 再见你，李月！ => 李月，再见！ / 再见，李月！ # Tiếng Việt nói “tạm biệt bạn” nên hay viết 再见你; tiếng Trung 再见 không mang 你 phía sau, tên người gọi đặt riêng.
+V Đổi lời chào gặp mặt thành lời chào tạm biệt, dùng 再见 :: 谢朋，玛丽，你们好！ => 谢朋，玛丽，再见！ / 再见，谢朋，玛丽！ / 玛丽，谢朋，再见！ / 再见，玛丽，谢朋！ # Gặp nhau nói 你们好, chia tay nói 再见; tên hai bạn giữ nguyên.
+T Tạm biệt Tạ Bằng! => 谢朋，再见！ / 再见，谢朋！ # “Tạm biệt” là 再见; tên đặt trước hoặc sau.
+T Cảm ơn bạn! Tạm biệt! => 谢谢{你|}！再见！ # “Cảm ơn bạn” là 谢谢你, “tạm biệt” là 再见.
+T Xin lỗi! Tạm biệt! => 对不起！再见！ # “Xin lỗi” là 对不起, “tạm biệt” là 再见; hai câu ngắn tách riêng.

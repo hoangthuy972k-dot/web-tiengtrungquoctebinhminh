@@ -1,0 +1,99 @@
+% ten: 李月 大卫 玛丽 王方 谢朋 谢老师
+#6.1
+G 王方的朋友[会|huì]说汉语吗？
+G 王老师的女儿三岁了，会[说|shuō]汉语。
+G 王方的[妈妈|māma]今年四十六岁。
+G [妈妈|māma]，您会说汉语吗？
+G 他是美国人，他[会|huì]说汉语吗？
+G 你妈妈叫什么[名字|míngzi]？
+C 谢老师：玛丽，你今年[多]大了？　玛丽：我十八岁了。　谢老师：你[妈妈]是哪国人？　玛丽：她是中国人，她[会]说汉语。　谢老师：你[呢]？你会[说]汉语吗？　玛丽：我会说。我妈妈是中国人！ || 几,口
+X 我/朋友/的/妈妈/不/会/说/汉语 # 不 đứng trước 会: 不会说 (không biết nói); 我朋友的妈妈 làm chủ ngữ.
+X 谢朋/的/女儿/会/说/汉语/吗 # Câu hỏi có/không: 会 + 说汉语 + 吗.
+X 她/妈妈/是/汉语/老师 # 她妈妈 (mẹ cô ấy) làm chủ ngữ; 是 + 汉语老师.
+X 我/妈妈/会/说/汉语/，/我/不/会 # Vế sau rút gọn: 我不会 (không lặp lại 说汉语).
+D Mẹ của Mary
+¶ 玛丽今年十八岁了，她是美国学生。玛丽会说汉语，她的汉语老师是谢老师。
+¶ 玛丽的妈妈今年五十岁了。她是中国人，会说汉语。王方：“玛丽，你妈妈是中国人，你呢？”玛丽：“我是美国人。”
+¶ 大卫是玛丽的同学。大卫会说汉语，他妈妈不会说。大卫：“我妈妈是美国人，她不会说汉语。”王方：“你妈妈多大了？”大卫：“她今年四十九岁。”
+? 谁不会说汉语？ :: *大卫的妈妈 ;; 玛丽的妈妈 ;; 大卫 # Đoạn 3: 他妈妈不会说 — mẹ Đại Vệ là người Mỹ, không biết nói tiếng Trung.
+? Vì sao mẹ Mary biết nói tiếng Trung? :: *Vì bà ấy là người Trung Quốc ;; Vì bà ấy là giáo viên tiếng Trung ;; Vì Mary là giáo viên của bà # Đoạn 2: 她是中国人，会说汉语. Giáo viên tiếng Trung của Mary là thầy Tạ.
+?? 玛丽是中国人。 :: S # Đoạn 2: Mary nói 我是美国人; chỉ mẹ Mary là người Trung Quốc.
+?= Mẹ Mary hơn Mary bao nhiêu tuổi? Gõ bằng chữ Hán. => 三十二{岁|} # Mẹ 50 tuổi, Mary 18 tuổi: 50 − 18 = 32.
+?~ 玛丽的汉语老师是谁？ => 她的汉语老师是谢老师。 :: [谢老师|谢朋] # Đoạn 1: 她的汉语老师是谢老师.
+?~ 大卫的妈妈是哪国人？ => 她是美国人。 :: [美国] # Đoạn 3: Đại Vệ nói 我妈妈是美国人.
+S 我会说中国。 => 我会说汉语。 # “Nói tiếng Trung” là 说汉语; 中国 là tên nước, không phải tên ngôn ngữ.
+S 她会不说汉语。 => 她不会说汉语。 # 不 phải đứng TRƯỚC 会: 不会说.
+S 玛丽妈妈是会说汉语。 => 玛丽{的|}妈妈会说汉语。 # Trước 会 + động từ không thêm 是.
+V Đổi sang câu phủ định :: 大卫会说汉语。 => 大卫不会说汉语。 # Phủ định 会 bằng 不: 不会说.
+V Rút gọn câu hỏi thứ hai, dùng 呢 :: 王方会说汉语吗？王方的妈妈会说汉语吗？ => 王方会说汉语吗？她妈妈呢？ / 王方会说汉语吗？她的妈妈呢？ / 王方会说汉语吗？王方的妈妈呢？ # Câu hỏi giống câu trước chỉ khác người, nên chỉ giữ người + 呢.
+T Mẹ tôi không biết nói tiếng Trung. => 我{的|}妈妈不会说汉语。 # “Không biết (nói)” là 不会 + 说; “tiếng Trung” là 汉语.
+T David biết nói tiếng Trung, còn mẹ anh ấy? => 大卫会说汉语，他{的|}妈妈呢？ # “Còn mẹ anh ấy?” là 他妈妈呢.
+T Mẹ bạn là người nước nào? => 你{的|}妈妈是哪国人？ # Hỏi quốc tịch: 是 + 哪国人.
+T Năm nay mẹ tôi năm mươi tuổi, bà ấy là người Trung Quốc. => 我{的|}妈妈今年五十岁{了|}，她是中国人。 / 今年我{的|}妈妈五十岁{了|}，她是中国人。 # Tuổi: số + 岁 (không dùng 是); quốc tịch mới dùng 是.
+W Giới thiệu mẹ em: tên, năm nay bao nhiêu tuổi, là người nước nào, biết nói tiếng Trung không. :: 妈妈,会,说,汉语,今年,岁
+
+#6.2
+G 李老师会[做|zuò]中国菜。
+G [菜|cài]很好吃，谢谢您！
+G 我妈妈的菜[很|hěn]好吃。
+G 谢老师的女儿会[做|zuò]美国菜。
+G 她的汉语[很|hěn]好。
+G 美国菜[好吃|hǎochī]吗？
+C 大卫：王方，你会[做]菜吗？　王方：我[不]会，我妈妈会。　大卫：你妈妈[会]做什么[菜]？　王方：她会做很多中国菜。她的菜很[好吃]！ || 说,岁
+X 谢老师/不/会/做/中国菜 # 不会 + 做 + 中国菜: không biết nấu món Trung Quốc.
+X 你/会/做/什么/菜 # 什么 đứng trước danh từ 菜: 什么菜 (món gì).
+X 王方/妈妈/的/菜/很/好吃 # 王方妈妈的菜 làm chủ ngữ; 很 + tính từ 好吃 làm vị ngữ, không cần 是.
+X 玛丽/的/汉语/很/好 # Vị ngữ tính từ: 很 + 好, không thêm 是.
+D Món ăn Trung Quốc
+¶ 王方是中国学生，她今年十九岁了。王方的妈妈今年四十六岁，她会做很多中国菜。王方不会做菜。
+¶ 大卫是王方的同学，他是美国人。大卫：“王方，你会做中国菜吗？”王方：“对不起，我不会做。我妈妈会做，她的菜很好吃！”
+¶ 大卫：“我妈妈会做美国菜，美国菜很好吃。”王方：“你会做吗？”大卫：“我不会。”
+? 谁会做中国菜？ :: 王方 ;; *王方的妈妈 ;; 大卫的妈妈 # Đoạn 1: mẹ Vương Phương 会做很多中国菜; mẹ Đại Vệ biết nấu món Mỹ.
+? Vì sao Vương Phương nói 对不起? :: *Vì cô ấy không biết nấu món Trung Quốc ;; Vì cô ấy không phải người Trung Quốc ;; Vì món ăn của mẹ cô không ngon # Đoạn 2: Đại Vệ hỏi cô có biết nấu món Trung Quốc không; cô không biết nên xin lỗi.
+?? 大卫会做美国菜。 :: S # Đoạn 3: mẹ Đại Vệ biết nấu món Mỹ, còn Đại Vệ nói 我不会.
+?= Mẹ Vương Phương hơn Vương Phương bao nhiêu tuổi? Gõ bằng chữ Hán. => 二十七{岁|} # Mẹ 46 tuổi, Vương Phương 19 tuổi: 46 − 19 = 27.
+?~ 大卫的妈妈会做什么菜？ => 她会做美国菜。 :: [美国] # Đoạn 3: 我妈妈会做美国菜.
+?~ Đại Vệ thấy món Mỹ thế nào? Trả lời bằng tiếng Trung. => 美国菜很好吃。 :: [好吃] # Đoạn 3: Đại Vệ nói 美国菜很好吃.
+S 中国菜是很好吃。 => 中国菜很好吃。 # Vị ngữ là tính từ thì không dùng 是: 中国菜 + 很 + 好吃.
+S 李老师的菜好吃很。 => 李老师的菜很好吃。 # 很 đứng TRƯỚC tính từ; tiếng Việt nói “ngon lắm” nên hay đặt sau.
+S 我会做菜中国。 => 我会做中国菜。 # Tiếng Việt nói “món ăn Trung Quốc”; tiếng Trung đặt 中国 trước 菜.
+V Trả lời câu hỏi bằng câu khẳng định, dùng 很 :: 谢老师的菜好吃吗？ => 谢老师的菜很好吃。 # Bỏ 吗, thêm 很 trước tính từ 好吃.
+V Đổi sang câu phủ định :: 玛丽会做美国菜。 => 玛丽不会做美国菜。 # Phủ định 会 bằng 不: 不会做.
+T Cô Lý biết nấu món Mỹ không? => 李老师会做美国菜吗？ # “Nấu món ăn” là 做菜; “món Mỹ” là 美国菜; hỏi có/không thêm 吗.
+T Mẹ tôi biết nấu rất nhiều món Trung Quốc. => 我{的|}妈妈会做很多中国菜。 # “Rất nhiều” là 很多, đứng trước 中国菜.
+T Mẹ David không biết nấu món Trung Quốc. => 大卫{的|}妈妈不会做中国菜。 # “Không biết nấu” là 不会做.
+T Tạ Bằng không biết nấu ăn. => 谢朋不会做菜。 # “Nấu ăn” là 做菜; “không biết” là 不会.
+W Viết về món ăn em thích: ai trong nhà biết nấu, món đó thế nào, em có biết nấu không. :: 菜,很,好吃,做,会,妈妈
+
+#6.3
+G 谢老师的女儿会[写|xiě]汉字。
+G “好”字[怎么|zěnme]写？
+G 王方的妈妈会写很多[汉字|Hànzì]。
+G “谁”[字|zì]怎么读？
+G 玛丽会说汉语，会[读|dú]汉字。
+G 中国菜的名字[怎么|zěnme]读？
+C 玛丽：谢老师，“家”[字]怎么[写]？　谢老师：你会读吗？　玛丽：我会读，不会写。　谢老师：你[妈妈]会写吗？她是中国人。　玛丽：她会写，她会写很[多]汉字。　谢老师：你的名字[怎么]写？ || 菜,口
+X 谢朋/的/名字/怎么/写 # 怎么 đứng TRƯỚC động từ 写 để hỏi cách làm.
+X 大卫/会/读/很多/汉字 # 会 + 读 + 很多汉字; 很多 đứng trước danh từ.
+X 王方/会/写/她/的/名字 # 会 + động từ 写 + tân ngữ 她的名字.
+X 大卫/的/妈妈/不/会/读/汉字 # 不会 + 读 + 汉字: không biết đọc chữ Hán.
+D Chữ “家”
+¶ 大卫是美国学生，他今年二十一岁了。大卫会说汉语，会读很多汉字，不会写。他的汉语老师是李老师。
+¶ 大卫：“李老师，‘家’字我会读，不会写。‘家’字怎么写？”李老师写“家”字，大卫写“家”字。李老师：“很好！”
+¶ 李老师：“大卫，你妈妈会写汉字吗？”大卫：“我妈妈不会写，她是美国人，不会说汉语。”
+? Lúc đầu Đại Vệ gặp khó khăn gì với chữ 家? :: *Biết đọc nhưng không biết viết ;; Biết viết nhưng không biết đọc ;; Không biết đọc, không biết viết # Đoạn 2: ‘家’字我会读，不会写.
+? Vì sao mẹ Đại Vệ không biết viết chữ Hán? :: *Vì bà ấy là người Mỹ, không biết tiếng Trung ;; Vì bà ấy là giáo viên ;; Vì bà ấy không có con # Đoạn 3: 她是美国人，不会说汉语.
+?? 李老师会写“家”字。 :: Đ # Đoạn 2: cô Lý viết chữ 家 cho Đại Vệ xem, rồi Đại Vệ viết theo.
+?= Đại Vệ hỏi cô Lý cách viết chữ nào? Gõ chữ đó. => 家 / 家字 # Đoạn 2: Đại Vệ hỏi ‘家’字怎么写.
+?~ 大卫的妈妈会写汉字吗？ => 她不会写汉字。 :: [不会] # Đoạn 3: 我妈妈不会写 — mẹ Đại Vệ là người Mỹ, không biết viết chữ Hán.
+?~ Năm nay Đại Vệ bao nhiêu tuổi? Trả lời bằng tiếng Trung. => 他今年二十一岁了。 :: [二十一] # Đoạn 1: 他今年二十一岁了.
+S 你的名字写怎么？ => 你的名字怎么写？ # 怎么 phải đứng TRƯỚC động từ; tiếng Việt nói “viết thế nào” nên hay đặt sau.
+S 我写会汉字。 => 我会写汉字。 # Động từ năng nguyện 会 đứng trước động từ chính 写.
+S 王方的名字我读会，写不会。 => 王方的名字我会读，不会写。 # Tiếng Việt nói “đọc được, viết không được”; tiếng Trung đặt 会 / 不会 trước động từ: 会读, 不会写.
+V Đổi thành câu hỏi cách viết, dùng 怎么 :: 我会写“岁”字。 => “岁”字怎么写？ # Hỏi cách viết: “岁”字 + 怎么 + 写.
+V Nối hai câu thành một câu, dùng 会……，不会…… :: 大卫会读汉字。大卫不会写汉字。 => 大卫会读汉字，不会写{汉字|}。 # Chủ ngữ chung 大卫 chỉ nói một lần; vế sau 不会写 có thể bỏ 汉字.
+T Mẹ bạn biết viết chữ Hán không? => 你{的|}妈妈会写汉字吗？ # “Biết viết” là 会写; hỏi có/không thêm 吗.
+T Chữ “口” đọc thế nào? => “口”字怎么读？ # Hỏi cách đọc: …字 + 怎么 + 读.
+T Tên của cô Lý viết thế nào? => 李老师的名字怎么写？ # “Tên của cô Lý” là 李老师的名字; hỏi cách viết: 怎么写.
+T Mẹ tôi không biết đọc chữ Hán. => 我{的|}妈妈不会读汉字。 # “Không biết đọc” là 不会读.
+W Viết về việc học chữ Hán của em: em biết đọc, biết viết những chữ nào; chữ nào em chưa biết viết thì hỏi thế nào. :: 写,读,汉字,字,怎么,会

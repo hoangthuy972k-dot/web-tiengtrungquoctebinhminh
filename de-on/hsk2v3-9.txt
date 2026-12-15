@@ -41,7 +41,7 @@ G 机场[离|lí]这儿很远，坐出租车要一个小时。
 G 那家咖啡店就在超市[旁边|pángbiān]。
 C 小雪：爸爸，商场[门口]有一家奶茶店，我们去喝杯奶茶吧。　刘明：我想喝[咖啡]。　小雪：咖啡店[离]这儿有点儿远，我们[还是]去奶茶店吧。　刘明：好吧。喝了奶茶，我们[就]回家。 || 坏,高
 X 我家/离/学校/有点儿/远 = 学校/离/我家/有点儿/远 # A 离 B + 远/近: nói khoảng cách giữa hai nơi; đổi chỗ A và B nghĩa không đổi. 有点儿 đứng trước tính từ 远.
-X 我们/还是/坐/公交车/去/吧 # 还是……吧: đề nghị chọn cách này; 还是 đứng sau chủ ngữ, 吧 ở cuối câu.
+X 下雨了/，/你/还是/坐/出租车/回家/吧 # 还是……吧: khuyên chọn cách này (trời mưa nên đi taxi); 还是 đứng sau chủ ngữ 你, 吧 ở cuối câu.
 X 吃了/饭/我们/就/去/商场 = 我们/吃了/饭/就/去/商场 # V + 了 + …, 就 + V: làm xong việc trước thì làm ngay việc sau; 就 đứng trước động từ thứ hai.
 X 医院/门口/有/很多/出租车 # Câu tồn tại: nơi chốn (医院门口) + 有 + 很多 + danh từ.
 D Trà sữa hay cà phê

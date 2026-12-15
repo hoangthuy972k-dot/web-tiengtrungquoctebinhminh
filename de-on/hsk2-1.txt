@@ -1,0 +1,132 @@
+% ten: 王方 李月 谢朋 点点 东东
+#1.1
+G 我[觉得|juéde]北京的菜很好吃。
+G 李月[最|zuì]喜欢喝中国茶。
+G 你[为什么|wèi shénme]不吃米饭？
+G 王方的妈妈今年想去中国[旅游|lǚyóu]。
+G 大卫会说汉语，他的女儿[也|yě]会说。
+G 这些水果里，我觉得苹果[最|zuì]好吃。
+C 王方：李月，今年十月我想去北京[旅游]，你[觉得]怎么样？　李月：十月去北京[最]好，那儿的天气不冷[也]不热。　王方：你[为什么]不和我一起去？　李月：十月我的工作太多了，不能去。 || 杯子,睡觉
+X 你/觉得/哪个/菜/最/好吃 # Hỏi ý kiến: 你觉得 + câu hỏi; 最 đứng ngay trước tính từ 好吃.
+X 你/为什么/不/喜欢/喝/茶 = 为什么/你/不/喜欢/喝/茶 # 为什么 đứng sau hoặc trước chủ ngữ, nhưng phải trước phần phủ định 不喜欢; câu có 为什么 không thêm 吗.
+X 大卫/也/想/和/我们/一起/去/中国 # 也 đứng sau chủ ngữ, trước động từ năng nguyện 想; 和我们一起 đặt trước cụm động từ 去中国.
+X 我/觉得/坐/飞机/去/最/好 # 我觉得 nêu ý kiến ở đầu câu; cách đi 坐飞机 đứng trước 去; 最好 ở cuối: đi bằng máy bay là tốt nhất.
+D Đi Bắc Kinh tháng mấy?
+¶ 王方是美国人，她在上海的大学学习汉语。她最喜欢旅游，今年想去北京看看。她问同学李月：“你是北京人，你觉得几月去北京最好？”李月说：“九月和十月最好，那时候北京不冷也不热。七月太热了，一月太冷了。”
+¶ 王方说：“十月一号我能去。你也回北京吗？”李月说：“我也回去，我们一起坐飞机去吧！你能在我家住。”王方很高兴，她说：“谢谢你！我给你爸爸妈妈买些东西吧。”
+¶ 十月一号，她们去了北京。王方给李月的爸爸买了两本书，一本八十块；给李月的妈妈买了一个杯子。李月的妈妈是医生，爸爸在饭店工作，他做的菜最好吃。王方在李月家住了五天，她说：“北京的天气很好，菜也很好吃，我最喜欢北京的十月！”
+? Vì sao Vương Phương hỏi Lý Nguyệt nên đi Bắc Kinh tháng nào? :: *Vì Lý Nguyệt là người Bắc Kinh ;; Vì Lý Nguyệt đã đi Mỹ ;; Vì Lý Nguyệt làm việc ở khách sạn # Đoạn 1: Vương Phương nói 你是北京人 rồi mới hỏi, tức là hỏi người Bắc Kinh thì biết rõ nhất. Người làm ở 饭店 là bố Lý Nguyệt.
+? Theo Lý Nguyệt, vì sao không nên đi Bắc Kinh tháng Bảy? :: *Vì tháng Bảy quá nóng ;; Vì tháng Bảy quá lạnh ;; Vì tháng Bảy cô ấy không ở nhà # Đoạn 1: 七月太热了 (tháng Bảy nóng quá); 一月 mới là tháng quá lạnh.
+?? 李月的妈妈在饭店工作。 :: S # Đoạn 3: mẹ Lý Nguyệt là bác sĩ (医生); người làm ở 饭店 là bố.
+?= 王方给李月爸爸买的两本书是多少钱？ => 一百六十块 / 一百六十 / 160块 / 160 # Mỗi quyển 八十块 (80 tệ), hai quyển là 160 tệ.
+?~ 王方在李月家住了几天？ => 五天。 :: [五|5] # Đoạn 3: 王方在李月家住了五天.
+?~ 王方觉得北京怎么样？ => 天气很好，菜也很好吃。 :: [天气] [好吃|菜] # Đoạn 3: Vương Phương khen thời tiết Bắc Kinh đẹp và món ăn cũng ngon; cần nêu cả hai ý.
+S 我喜欢最北京。 => 我最喜欢北京。 # 最 đứng TRƯỚC động từ 喜欢, không đặt sau như tiếng Việt “thích nhất”.
+S 你为什么不坐飞机去吗？ => 你为什么不坐飞机去？ / 为什么你不坐飞机去？ # Câu có 为什么 đã là câu hỏi, không thêm 吗.
+S 李月去北京旅游，也我去。 => 李月去北京旅游，我也去。 # 也 đứng SAU chủ ngữ, trước động từ: 我也去.
+V Dùng 也 viết lại câu thứ hai :: 王方会说汉语。李月会说汉语。 => 王方会说汉语，李月也会{说汉语|说|}。 # Hai người cùng làm được một việc: câu sau thêm 也 sau chủ ngữ 李月, trước 会.
+V Dùng 为什么 hỏi lý do Lý Nguyệt không đến :: 李月今天不来学校。 => 李月今天为什么不来学校？ / 李月为什么今天不来学校？ / 为什么李月今天不来学校？ / 今天李月为什么不来学校？ # 为什么 đứng trước phần phủ định 不来; không thêm 吗 ở cuối.
+T Tôi thấy món ăn mẹ tôi nấu ngon nhất. => 我觉得{我|}妈妈做的菜最好吃。 # “Tôi thấy” là 我觉得; “món mẹ nấu” là 妈妈做的菜; 最 đứng trước 好吃.
+T Tại sao bạn không thích đi du lịch? => 你为什么不喜欢{去|}旅游？ / 为什么你不喜欢{去|}旅游？ # 为什么 đứng trước 不喜欢; câu đã có từ để hỏi thì không thêm 吗.
+T Thời tiết hôm nay không lạnh cũng không nóng. => 今天{的|}天气不冷也不热。 # “Không… cũng không…” là 不……也不……; thời gian 今天 đứng đầu câu.
+T Năm nay bố mẹ tôi cũng muốn đi Mỹ du lịch. => 今年我爸爸妈妈也想去美国旅游。 / 我爸爸妈妈今年也想去美国旅游。 # 也 đứng sau chủ ngữ, trước 想; đi đâu du lịch là 去 + nơi chốn + 旅游, không nói 旅游美国.
+W Kể về một nơi em muốn đi du lịch: muốn đi đâu, đi tháng mấy là tốt nhất, đi với ai, vì sao. :: 旅游,觉得,最,为什么,也,一起
+
+#1.2
+G 大卫很喜欢[运动|yùndòng]，他身体很好。
+G 下午我们[一起|yìqǐ]去商店吧。
+G 我儿子今年八岁，他很爱[踢|tī]足球。
+G 中国人喜欢什么[运动|yùndòng]？
+G 他们在学校前面踢[足球|zúqiú]。
+G 你也想和我们一起[踢|tī]足球吗？
+C 谢朋：王方，你最喜欢什么[运动]？　王方：我喜欢[踢]足球，我爸爸[也]喜欢。他觉得踢[足球]的人身体都很好。　谢朋：明天下午你能和我[一起]去学校踢吗？ || 米饭,电视
+X 明天上午/我/和/王方/一起/去/运动 = 我/明天上午/和/王方/一起/去/运动 # Thời gian 明天上午 đứng đầu câu hoặc sau chủ ngữ; 和王方一起 đứng trước động từ 去运动.
+X 李月/的/儿子/也/喜欢/踢/足球 # 李月的儿子 là chủ ngữ; 也 đứng sau chủ ngữ, trước động từ 喜欢.
+X 谢朋/是/坐/出租车/来/学校/的 # Nhấn mạnh cách đến: 是 + 坐出租车 + 来学校 + 的.
+X 我/最/喜欢/的/运动/是/踢足球 = 踢足球/是/我/最/喜欢/的/运动 # 我最喜欢的 làm định ngữ cho 运动; hai vế hai bên chữ 是 có thể đổi chỗ.
+D Trận bóng chiều thứ Bảy
+¶ 谢朋是大学生，他最喜欢的运动是踢足球。星期六上午，他给同学大卫打电话：“大卫，下午三点我们一起去学校踢足球吧！”大卫说：“好啊！王方也喜欢踢足球，我们叫她一起来吧。”
+¶ 下午三点，谢朋和大卫都在学校前面了，王方没来。大卫给王方打电话，王方说：“对不起，我妈妈身体不太好，我现在在医院。三点四十我能去。”谢朋说：“没关系！”他和大卫坐在学校前面看书。
+¶ 三点四十，王方来了。她说：“我妈妈现在好了，医生说她能回家了。”三个人一起踢足球。五点，他们不踢了，一起去饭店吃饭。大卫说：“今天我最高兴！”王方说：“我也很高兴！星期天下午我们也来踢吧！”
+? Ý của Đại Vệ khi nói “王方也喜欢踢足球” là gì? :: *Muốn rủ Vương Phương cùng đi đá bóng ;; Không muốn đá bóng với Vương Phương ;; Vương Phương không biết đá bóng # Đoạn 1: câu sau là 我们叫她一起来吧 (mình gọi cô ấy cùng đến nhé).
+? Vì sao lúc ba giờ Vương Phương chưa đến? :: *Vì cô ấy đang ở bệnh viện với mẹ ;; Vì cô ấy không thích đá bóng ;; Vì cô ấy đang ăn cơm ở khách sạn # Đoạn 2: 我妈妈身体不太好，我现在在医院.
+?? 王方的妈妈在医院工作。 :: S # Mẹ Vương Phương sức khỏe không tốt nên đi viện, bài không nói bà làm việc ở bệnh viện.
+?= 三个人踢了多少分钟足球？ => 八十分钟 / 八十 / 80分钟 / 80 # Bắt đầu đá lúc 3 giờ 40 (khi Vương Phương đến), 5 giờ thì nghỉ: 80 phút.
+?~ 谢朋是星期几给大卫打电话的？ => 星期六。 :: [星期六|周六] # Đoạn 1: 星期六上午，他给同学大卫打电话.
+?~ 五点他们去哪儿了？ => 他们去饭店吃饭了。 :: [饭店] # Đoạn 3: 五点，他们不踢了，一起去饭店吃饭.
+S 我踢足球在学校前面。 => 我在学校前面踢足球。 # Nơi chốn 在学校前面 đứng TRƯỚC động từ, không để cuối câu như tiếng Việt.
+S 你喜欢什么运动吗？ => 你喜欢什么运动？ # Câu đã có từ để hỏi 什么 thì không thêm 吗.
+S 我们去一起踢足球吧。 => 我们一起去踢足球吧。 # 一起 đứng trước động từ 去, không chen giữa 去 và 踢足球.
+V Dùng 一起 nối hai câu thành một :: 大卫去踢足球。谢朋也去踢足球。 => 大卫和谢朋一起去踢足球。 / 谢朋和大卫一起去踢足球。 # A 和 B 一起 + động từ; khi đã có 一起 thì bỏ 也.
+V Thêm 吧 để biến câu thành lời rủ :: 星期天上午我们去学校运动。 => 星期天上午我们去学校运动吧。 / 我们星期天上午去学校运动吧。 # 吧 ở cuối câu dùng để rủ rê, đề nghị.
+T Bạn thích môn thể thao nào nhất? => 你最喜欢什么运动？ / 你最喜欢的运动是什么？ # “Môn thể thao nào” là 什么运动; 最 đứng trước 喜欢.
+T Chiều thứ Bảy con trai tôi cùng bạn học đi đá bóng. => 星期六下午我儿子和{他的|}同学一起去踢足球。 / 我儿子星期六下午和{他的|}同学一起去踢足球。 # Thời gian đứng trước động từ; 和同学一起 đứng trước 去踢足球; “đá bóng” là 踢足球.
+T Bố tôi cũng thích vận động, bố thích đá bóng nhất. => 我爸爸也喜欢运动，他最喜欢踢足球。 / 我爸爸也喜欢运动，他最喜欢的运动是踢足球。 # 也 sau chủ ngữ 我爸爸; 最 đứng trước 喜欢.
+T Trời nóng quá, chúng tôi không đá bóng nữa. => 天气太热了，我们不踢足球了。 / 太热了，我们不踢{足球|}了。 # “Quá” là 太……了; “không… nữa” là 不 + động từ + 了.
+W Viết về môn thể thao em thích nhất: môn gì, chơi với ai, chơi ở đâu, lúc nào. :: 运动,踢,足球,一起,最,也
+
+#1.3
+G 星期天我[要|yào]和爸爸去商店。
+G 这个电脑是[新|xīn]的，我昨天买的。
+G 我们家的[椅子|yǐzi]太小了。
+G 你们[要不要|yào bu yào]喝茶？
+G 大卫下午四点[多|duō]回来了。
+G 我想买几本[新|xīn]书。
+C 大卫：王方，你的电脑太小了，你[要]不要买个[新]的？　王方：我也想买。你[觉得]哪个商店的电脑最好？　大卫：学校前面那个商店的。下午四点[多]我们[一起]去看看吧。 || 足球,米饭
+X 我/明天/要/去/商店/买/椅子 = 明天/我/要/去/商店/买/椅子 # 要 + động từ: sẽ làm (kế hoạch); thời gian 明天 đứng trước hoặc sau chủ ngữ.
+X 这/几/个/新/椅子/是/谁/买/的 # 几个新椅子: 几 + lượng từ 个 + 新 + danh từ; hỏi người làm: 是谁买的.
+X 我/儿子/今年/十/多/岁/了 # Số tròn chục + 多 + 岁: 十多岁 (hơn mười tuổi); 了 ở cuối câu.
+X 你/要不要/买/一个/新/电脑 # Câu hỏi chính phản 要不要 đứng trước động từ 买; tính từ 新 đứng trước danh từ 电脑.
+D Mua ghế mới
+¶ 王方和妈妈住在北京。她家有一个大桌子和四个椅子。星期六中午，王方的六个大学同学要来她家吃饭。星期四下午，王方问妈妈：“妈妈，我们家的椅子太少了，要不要买几个新的？”妈妈说：“好啊，明天上午我们一起去商店看看吧。”
+¶ 星期五上午，她们去了学校前面的商店。那儿的椅子很多，有大的，也有小的。妈妈觉得一个小椅子最漂亮，一个一百二十块。王方说：“我们买四个吧。家里的椅子和新椅子，一个人坐一个。”
+¶ 星期六中午，同学们来了。大家坐在桌子前面吃饭，桌子上有很多菜，都是王方妈妈做的。同学们说：“这些菜太好吃了！椅子也很漂亮！”王方的妈妈很高兴，她说：“你们多吃些！”
+? Vì sao Vương Phương muốn mua ghế mới? :: *Vì sắp có nhiều bạn đến nhà ăn cơm ;; Vì ghế cũ đã hỏng ;; Vì mẹ cô không thích ghế cũ # Đoạn 1: sáu bạn học sắp đến ăn trưa mà nhà chỉ có bốn cái ghế, nên Vương Phương nói 椅子太少了.
+? Vì sao Vương Phương nói mua bốn cái là được? :: *Vì nhà có bốn cái, thêm bốn cái là đủ cho tám người ;; Vì cửa hàng chỉ có bốn cái ;; Vì mẹ chỉ thích bốn cái # Sáu bạn + Vương Phương + mẹ là tám người; nhà có sẵn bốn ghế, mua thêm bốn là mỗi người một ghế (一个人坐一个).
+?? 她们是星期六上午去买椅子的。 :: S # Đoạn 2: hai mẹ con đi mua ghế sáng thứ Sáu (星期五上午); thứ Bảy là ngày các bạn đến.
+?= 四个新椅子是多少钱？ => 四百八十块 / 四百八十 / 480块 / 480 # Mỗi cái 一百二十块 (120 tệ), bốn cái là 480 tệ.
+?~ 王方的同学们觉得什么很好吃？ => 王方妈妈做的菜。 :: [菜] # Đoạn 3: các bạn khen 这些菜太好吃了, món ăn đều do mẹ Vương Phương nấu.
+?~ 来王方家吃饭的同学有几个？ => 六个。 :: [六|6] # Đoạn 1: 王方的六个大学同学要来她家吃饭.
+S 今天太冷了，我不要去商店。 => 今天太冷了，我不想去商店。 # “Không muốn” là 不想; 不要 nghĩa là “đừng”, dùng để khuyên người khác.
+S 我买了一个电脑新。 => 我买了一个新电脑。 / 我买了一个新的电脑。 # Tính từ 新 đứng TRƯỚC danh từ, không đặt sau như tiếng Việt “máy tính mới”.
+S 你要买几个椅子吗？ => 你要买几个椅子？ # Câu có 几 đã là câu hỏi, không thêm 吗.
+V Đổi thành câu hỏi chính phản dùng 要不要 :: 你要买新衣服吗？ => 你要不要买新衣服？ # Câu hỏi chính phản: 要不要 + động từ, bỏ 吗 ở cuối.
+V Thêm 多 để nói “hơn” (số ước lượng) :: 我们学校有三十个老师。 => 我们学校有三十多个老师。 # Số tròn chục + 多 + lượng từ: 三十多个 (hơn ba mươi).
+T Tôi muốn mua một chiếc ghế mới. => 我想买一个新{的|}椅子。 / 我要买一个新{的|}椅子。 # Tính từ 新 đứng trước 椅子; “muốn mua” là 想买 hoặc 要买.
+T Mấy giờ con có thể về nhà? => 你几点能回家？ / 你几点能回来？ # 几点 đứng trước 能; câu có 几 thì không thêm 吗.
+T Trong cửa hàng có hơn hai mươi chiếc ghế. => 商店里有二十多个椅子。 # “Trong cửa hàng” là 商店里, đứng đầu câu; “hơn hai mươi chiếc” là 二十多个.
+T Chiều thứ Bảy bạn có muốn đi xem phim với tôi không? => 星期六下午你要不要和我{一起|}去看电影？ / 你星期六下午要不要和我{一起|}去看电影？ / 星期六下午你想不想和我{一起|}去看电影？ / 星期六下午你想和我{一起|}去看电影吗？ # Hỏi “có muốn không” dùng 要不要 / 想不想 hoặc 想……吗; 和我一起 đứng trước 去看电影.
+W Nhà em sắp có khách: em muốn mua thêm đồ gì, mua mấy cái, đi mua lúc nào, đi với ai. :: 要,新,椅子,几,多,一起
+
+#1.4
+G 我家的小狗叫点点，[它|tā]今年两岁了。
+G 李月的女儿[眼睛|yǎnjing]很大。
+G 小猫在椅子下面睡觉，[它|tā]太爱睡觉了。
+G 小猫看见我了，它的[眼睛|yǎnjing]好大啊！
+G 王方的小狗三岁[多|duō]了。
+G 这个小猫很[漂亮|piàoliang]，是谁的？
+C 大卫：王方，椅子下面有个小猫，是你的吗？　王方：是我的，[它]叫东东，四个[多]月了。　大卫：它的[眼睛]很漂亮！　王方：是啊，我[觉得]它是我家[最]漂亮的。 || 旅游,喝
+X 那个/小狗/的/眼睛/最/漂亮 # 那个小狗的眼睛 là chủ ngữ; 最 đứng ngay trước tính từ 漂亮.
+X 你家/的/小猫/多/大/了 # Hỏi tuổi con vật: 多大了; 多 đứng trước 大.
+X 李月/家/有/两/个/小狗/和/一/个/小猫 # 有 + số lượng; 两个 (không nói 二个) + 小狗, 和 nối hai danh từ.
+X 它/是/我/昨天/在/商店/买/的 = 它/是/昨天/我/在/商店/买/的 # Nhấn mạnh thời gian, nơi mua: 是 + 我昨天在商店买 + 的; 昨天 đứng trước hoặc sau 我.
+D Con mèo ở nhờ
+¶ 大卫是美国人，他在北京工作。他家有一个小狗，叫点点。点点三岁多了，它的眼睛很大，也很漂亮。大卫工作的时候，点点在家睡觉；大卫回来了，点点最高兴。
+¶ 星期天上午，大卫的朋友谢朋来他家。谢朋看见椅子下面有一个小猫，问：“大卫，这个小猫也是你的吗？它多大了？”大卫说：“不是我的，是王方的。王方去上海旅游了，她的小猫在我家住几天。它叫东东，四个多月了。”
+¶ 谢朋说：“我觉得东东的眼睛最漂亮！”大卫说：“是啊，它很漂亮，也很爱吃东西。它和点点都喜欢在桌子下面睡觉。”中午，谢朋和大卫在家吃饭，点点和东东坐在椅子下面看他们。
+? 东东是谁的小猫？ :: *王方的 ;; 大卫的 ;; 谢朋的 # Đoạn 2: Đại Vệ nói 不是我的，是王方的.
+? Vì sao Đông Đông đang ở nhà Đại Vệ? :: *Vì Vương Phương đi du lịch Thượng Hải ;; Vì Vương Phương không thích mèo ;; Vì Đại Vệ vừa mua nó # Đoạn 2: 王方去上海旅游了，她的小猫在我家住几天 — Vương Phương đi vắng nên gửi mèo ở nhà Đại Vệ.
+?? 点点和东东都爱在桌子下面睡觉。 :: Đ # Đoạn 3: 它和点点都喜欢在桌子下面睡觉 — cả hai đều thích ngủ dưới gầm bàn.
+?= 点点和东东，哪个大？ => 点点 / 点点大 / 小狗 / 小狗大 / 小狗点点 # Điểm Điểm hơn ba tuổi, Đông Đông mới hơn bốn tháng, nên Điểm Điểm lớn hơn.
+?~ 大卫在哪儿工作？ => 在北京。 :: [北京] # Đoạn 1: 他在北京工作.
+?~ 谢朋觉得东东哪儿最漂亮？ => 它的眼睛。 :: [眼睛] # Đoạn 3: 我觉得东东的眼睛最漂亮.
+S 我家有二个小狗。 => 我家有两个小狗。 # Trước lượng từ 个 nói 两, không nói 二: 两个小狗.
+S 那个小猫多大吗？ => 那个小猫多大{了|}？ # 多大 đã là câu hỏi, không thêm 吗.
+S 他的小猫有四月多了。 => 他的小猫四个多月了。 / 他的小猫有四个多月了。 # Khoảng thời gian “bốn tháng” là 四个月 (phải có 个); 多 đứng sau 个: 四个多月.
+V Dùng 它 thay cho danh từ lặp lại :: 我有一个小猫，小猫叫东东。 => 我有一个小猫，它叫东东。 # Nhắc lại con vật ở vế sau thì dùng đại từ 它.
+V Dùng 多大 hỏi tuổi của con chó :: 这个小狗两岁了。 => 这个小狗多大了？ / 这个小狗多大？ # Hỏi tuổi: 多大(了); thay 两岁 bằng 多大.
+T Con mèo của tôi tên là Đông Đông, nó rất thích ngủ. => 我的小猫叫东东，它很{喜欢|爱}睡觉。 / 我家的小猫叫东东，它很{喜欢|爱}睡觉。 # “Nó” chỉ con vật là 它; “thích ngủ” là 喜欢睡觉 hoặc 爱睡觉.
+T Mắt của con chó này đẹp quá! => 这个小狗的眼睛太漂亮了！ # “Quá” cảm thán là 太……了; 这个小狗的眼睛 làm chủ ngữ.
+T Con chó nhỏ dưới gầm bàn là của ai? => 桌子下面的小狗是谁的？ / 桌子下面那个小狗是谁的？ # “Dưới gầm bàn” là 桌子下面, đứng trước danh từ làm định ngữ; “của ai” là 是谁的.
+T Con mèo của Lý Nguyệt được hơn ba tháng rồi. => 李月的小猫三个多月了。 / 李月的小猫有三个多月了。 # “Hơn ba tháng” là 三个多月: 多 đứng sau 个.
+W Giới thiệu một con vật em thích (hoặc nhà em nuôi): tên gì, bao nhiêu tuổi, đẹp ở chỗ nào, thích làm gì. :: 它,眼睛,最,漂亮,多大,喜欢

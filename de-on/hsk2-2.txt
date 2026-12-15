@@ -1,0 +1,132 @@
+% ten: 王方 李月 谢朋
+#2.1
+G 大卫[每|měi]个星期都去医院看妈妈。
+G 王方的女儿[生病|shēngbìng]了，现在在医院。
+G 你[早上|zǎoshang]想吃什么？
+G 李月每天下午都去学校[跑步|pǎobù]。
+G 明天七点[起床|qǐchuáng]，我们一起去跑步吧。
+G 大卫[是不是|shì bu shì]美国人？
+C 王方：大卫，你[每]天[早上]几点[起床]？　大卫：六点。我要去学校前面[跑步]，七点回来。　王方：你每天都运动，我觉得你很少[生病]吧？　大卫：是啊。 || 眼睛,椅子
+X 我/每天/早上/都/去/跑步 = 每天/早上/我/都/去/跑步 # 每天早上 đứng trước hoặc sau chủ ngữ; 每……都: 都 đứng ngay trước động từ.
+X 他/是不是/每天/都/去/跑步 # 是不是 đứng trước phần cần hỏi lại (每天都去跑步), câu đã có 是不是 thì không thêm 吗.
+X 王方/星期六早上/八点/起床 = 星期六早上/王方/八点/起床 # Thời gian đứng trước động từ 起床: ngày trước, giờ sau.
+X 我/爸爸/很少/生病/，/他/每天/都/运动 # 很少 đứng trước động từ 生病 (ít khi ốm); vế sau 每天都 + động từ.
+D Rủ bạn chạy bộ
+¶ 谢朋是大学生，他很少生病。每天早上六点，他起床去学校前面跑步，跑四十分钟。跑步回来，他吃些水果，喝一杯水，八点去学校学习。
+¶ 大卫和谢朋住在一起。大卫不喜欢运动，每天早上九点起床。这个星期一，大卫生病了，不能去学校。谢朋问他：“医生说什么了？”大卫说：“医生说我要多运动。”
+¶ 星期二早上六点，谢朋叫大卫起床：“我们一起去跑步吧！”大卫说：“六点？我想睡觉……”谢朋说：“你不想生病，是不是？那起床吧！”大卫起床了。现在，大卫每天早上都和谢朋一起跑步，他觉得身体好多了。
+? Vì sao thứ Hai Đại Vệ không đến trường? :: *Vì Đại Vệ bị ốm ;; Vì Đại Vệ dậy muộn ;; Vì Đại Vệ đi chạy bộ # Đoạn 2: 这个星期一，大卫生病了，不能去学校.
+? Tạ Bằng nói “你不想生病，是不是？”, ý anh ấy là gì? :: *Muốn Đại Vệ dậy đi chạy để không bị ốm ;; Hỏi xem Đại Vệ có đang ốm không ;; Muốn Đại Vệ đi gặp bác sĩ # Câu hỏi 是不是 ở đây để thuyết phục: không muốn ốm thì phải dậy chạy bộ; câu sau là 那起床吧.
+?? 谢朋和大卫不住在一起。 :: S # Đoạn 2: 大卫和谢朋住在一起.
+?= Mỗi sáng Tạ Bằng chạy xong lúc mấy giờ? Gõ giờ bằng chữ Hán. => 六点四十{分|} / {早上|}六点四十{分|} # Bắt đầu chạy lúc 6 giờ, chạy 40 phút: 6 giờ 40.
+?~ 医生说大卫要做什么？ => 要多运动。 :: [运动] # Đoạn 2: 医生说我要多运动.
+?~ 现在大卫觉得身体怎么样？ => 好多了。 :: [好多了|很好|好] # Đoạn 3: 他觉得身体好多了.
+S 王方每天跑步早上。 => 王方每天早上{都|}跑步。 / 每天早上王方{都|}跑步。 # Thời gian 早上 đứng TRƯỚC động từ, không để cuối câu như tiếng Việt “chạy bộ buổi sáng”.
+S 你是不是不想起床吗？ => 你是不是不想起床？ / 你不想起床吗？ # Đã dùng 是不是 để hỏi thì không thêm 吗.
+S 我们每个天都学习汉语。 => 我们每天都学习汉语。 # 天 không cần lượng từ: nói 每天, không nói 每个天.
+V Dùng 是不是 hỏi lại điều mình đoán :: 你不喜欢跑步。 => 你是不是不喜欢跑步？ / 你不喜欢跑步，是不是？ # 是不是 đặt trước vị ngữ hoặc ở cuối câu sau dấu phẩy; không thêm 吗.
+V Dùng 每……都 để nói thứ Bảy nào cũng làm :: 李月星期六去医院看妈妈。 => 李月每个星期六都去医院看妈妈。 / 每个星期六李月都去医院看妈妈。 # 每个星期六 (mỗi thứ Bảy) đứng trước động từ, 都 đứng ngay trước 去.
+T Mỗi sáng bạn mấy giờ thức dậy? => 你每天早上几点起床？ / 每天早上你几点起床？ # Thời gian 每天早上 và 几点 đều đứng trước động từ 起床.
+T Có phải mẹ bạn bị ốm rồi không? => 你妈妈是不是生病了？ / 是不是你妈妈生病了？ # 是不是 hỏi lại điều mình đoán; không thêm 吗.
+T Chiều Chủ nhật nào tôi cũng đi chạy bộ với bố. => 每个星期天下午我都和爸爸{一起|}去跑步。 / 我每个星期天下午都和爸爸{一起|}去跑步。 # 每……都: 都 đứng trước cụm 和爸爸一起去跑步.
+T Năm nay ông ấy hơn bảy mươi tuổi, rất ít khi bị ốm. => 他今年七十多岁{了|}，很少生病。 # “Hơn bảy mươi” là 七十多; “ít khi ốm” là 很少生病.
+W Kể một buổi sáng của em: mấy giờ dậy, sáng làm gì, có vận động không, có hay bị ốm không. :: 每,早上,起床,跑步,生病,是不是
+
+#2.2
+G 这个[药|yào]每天早上吃一个。
+G 王方的爸爸[身体|shēntǐ]很好，很少生病。
+G 李月的女儿明天能[出院|chūyuàn]了。
+G 谢朋生病了，他不想吃[药|yào]。
+G 大卫的妈妈昨天[出院|chūyuàn]了。
+G 你[身体|shēntǐ]不太好，要多喝水。
+C 王方：李月，你现在[身体]怎么样？　李月：好[多]了。医生说这个[药]我[每]天吃三个，我星期五能[出院]。　王方：太好了！星期五我和谢朋来看你。 || 足球,椅子
+X 你/今天/吃/药/了/吗 = 今天/你/吃/药/了/吗 # Thời gian 今天 đứng trước hoặc sau chủ ngữ; hỏi việc đã làm chưa: 吃药了吗.
+X 医生/说/他/下个星期/能/出院 = 医生/说/下个星期/他/能/出院 # 医生说 + lời bác sĩ; thời gian 下个星期 đứng trước 能出院.
+X 我/妈妈/的/身体/好/多/了 # “Đỡ nhiều rồi”: 好多了, 多 đứng sau 好.
+X 爸爸/是/昨天/下午/出院/的 # Nhấn mạnh thời gian việc đã xảy ra: 是 + 昨天下午 + 出院 + 的.
+D Bố ra viện
+¶ 王方的爸爸今年六十多岁了。上个星期他生病了，在医院住了几天。医生给了他一些药，他每天早上和下午都要吃。
+¶ 星期四下午，王方和李月去医院看王方的爸爸。王方问：“爸爸，今天吃药了吗？身体怎么样？”爸爸说：“吃了，好多了。我想出院，我想回家吃你妈妈做的菜！”李月问：“医院的菜不好吃吧？”爸爸说：“是啊！”
+¶ 医生说：“他现在身体好多了，星期六上午能出院。”王方很高兴。星期六上午十点，王方和妈妈坐出租车去医院，十点四十分，她们在医院看见了爸爸。中午，爸爸回家了。妈妈做了很多菜，爸爸说：“我觉得家里的菜最好吃！”
+? Vì sao bố Vương Phương muốn ra viện? :: *Vì ông muốn về nhà ăn món vợ nấu ;; Vì ông không muốn uống thuốc ;; Vì ông muốn đi du lịch # Đoạn 2: 我想回家吃你妈妈做的菜, và ông cũng chê đồ ăn bệnh viện không ngon.
+? 王方的爸爸是星期几出院的？ :: *星期六 ;; 星期四 ;; 星期五 # Đoạn 3: bác sĩ nói 星期六上午能出院, trưa thứ Bảy ông về nhà. Thứ Năm là ngày Vương Phương và Lý Nguyệt vào thăm.
+?? 星期六王方是一个人去医院的。 :: S # Đoạn 3: thứ Bảy Vương Phương đi cùng mẹ (王方和妈妈坐出租车去医院).
+?= 王方和妈妈坐出租车坐了多少分钟？ => 四十分钟 / 四十 / 40分钟 / 40 # Lên taxi lúc 10 giờ, 10 giờ 40 đã gặp bố ở bệnh viện: 40 phút.
+?~ 星期四下午，王方和谁一起去医院？ => 和李月一起去的。 :: [李月] # Đoạn 2: 星期四下午，王方和李月去医院看王方的爸爸.
+?~ 爸爸觉得哪儿的菜最好吃？ => 家里的菜。 :: [家] # Đoạn 3: 我觉得家里的菜最好吃.
+S 我吃药了，身体好了多。 => 我吃药了，身体好多了。 / 我吃了药，身体好多了。 # “Đỡ nhiều rồi” là 好多了: 多 đứng ngay sau 好, 了 ở cuối.
+S 昨天他不吃药。 => 昨天他没吃药。 / 他昨天没吃药。 / 昨天他没有吃药。 / 他昨天没有吃药。 # Việc đã qua (昨天) phủ định bằng 没(有), không dùng 不.
+S 他的身体是很好。 => 他的身体很好。 / 他身体很好。 # Trước tính từ không dùng 是; nói 身体很好.
+V Dùng 好多了 nói sức khỏe đã khá hơn nhiều :: 我吃药了，现在身体很好。 => 我吃药了，现在身体好多了。 / 我吃了药，现在身体好多了。 # Thay 很好 bằng 好多了 (đỡ hơn nhiều so với trước).
+V Dùng 什么时候 hỏi về ngày ra viện :: 王方的爸爸星期六出院。 => 王方的爸爸什么时候出院？ / 王方的爸爸什么时候能出院？ # Thay 星期六 bằng 什么时候; câu có từ để hỏi không thêm 吗.
+T Hôm nay bố bạn uống thuốc chưa? => 你爸爸今天吃药了吗？ / 今天你爸爸吃药了吗？ / 你爸爸今天吃药了没有？ # “Uống thuốc” tiếng Trung nói 吃药; hỏi “chưa” dùng 了吗 hoặc 了没有.
+T Bác sĩ nói tuần sau mẹ tôi có thể ra viện. => 医生说我妈妈下个星期能出院。 / 医生说下个星期我妈妈能出院。 # “Tuần sau” là 下个星期, đứng trước 能出院.
+T Bố bạn khỏe không? => 你爸爸身体好吗？ / 你爸爸身体怎么样？ # Hỏi thăm sức khỏe: 身体好吗 hoặc 身体怎么样.
+T Con gái tôi bị ốm rồi, không thể đến trường. => 我女儿生病了，不能去学校{了|}。 # “Bị ốm” là 生病了; “không thể” là 不能.
+W Viết tin nhắn hỏi thăm một người bạn đang nằm viện: sức khỏe thế nào, uống thuốc chưa, khi nào ra viện, em sẽ đến thăm lúc nào. :: 身体,药,出院,什么时候,好多了,医生
+
+#2.3
+G 谢朋很[高|gāo]，他一米八几。
+G 我女儿一[米|mǐ]三，她今年八岁。
+G 你[知道|zhīdào]王方住在哪儿吗？
+G 今天是星期天，你在家[休息|xiūxi]吧。
+G 我妈妈是医生，她每天都很[忙|máng]。
+G 星期天你有[时间|shíjiān]和我一起去商店吗？
+C 谢朋：王方，你[知道]新同学叫什么名字吗？　王方：他叫大卫，是美国人，二十[多]岁。　谢朋：他很[高]，有多高？　王方：一[米]九。　谢朋：明天下午他有[时间]吗？我想叫他一起去踢足球。 || 累,休息
+X 你/知道/大卫/多/高/吗 # 你知道 + câu hỏi nhỏ 大卫多高; cả câu là câu hỏi có/không nên có 吗 ở cuối.
+X 我/这个星期/太/忙/了/，/没有/时间/运动 = 这个星期/我/太/忙/了/，/没有/时间/运动 # 太……了 cảm thán; “không có thời gian làm gì” là 没有时间 + động từ.
+X 你/是/怎么/知道/他/的/名字/的 # Hỏi cách biết một việc đã xảy ra: 是 + 怎么 + động từ + 的.
+X 王方/太/累/了/，/她/想/在/家/休息 # 太累了; vế sau 在家 (nơi chốn) đứng trước động từ 休息.
+D Bạn học mới cao lớn
+¶ 星期五下午，王方在学校看见一个很高的人在踢足球。她问李月：“你知道他是谁吗？”李月说：“知道，他叫谢朋，是我们的新同学，今年二十多岁。”王方问：“他多高？”李月说：“一米八几吧。”
+¶ 王方问：“这些你是怎么知道的？”李月说：“他每天早上都在我家前面跑步，我们是在那儿认识的。他很忙，上午在学校学习汉语，中午十二点二十回家吃饭，一点要去饭店工作，没有时间休息。”
+¶ 王方说：“他这么忙，不累吗？”李月说：“他说工作的时候很累，踢足球的时候最高兴。”星期六下午，王方和李月一起去学校看谢朋踢足球。王方说：“我也想认识他！”
+? Lý Nguyệt quen Tạ Bằng ở đâu? :: *Ở trước nhà Lý Nguyệt ;; Ở nhà hàng ;; Ở sân bóng của trường # Đoạn 2: Tạ Bằng sáng nào cũng chạy bộ trước nhà Lý Nguyệt, 我们是在那儿认识的.
+? Vương Phương hỏi “这些你是怎么知道的？” vì sao? :: *Cô ấy ngạc nhiên vì Lý Nguyệt biết nhiều về Tạ Bằng ;; Cô ấy muốn biết Tạ Bằng làm ở đâu ;; Cô ấy không tin Tạ Bằng là bạn học mới # Lý Nguyệt biết tên, tuổi, chiều cao của Tạ Bằng nên Vương Phương thấy lạ và hỏi sao bạn biết.
+?? 谢朋上午在饭店工作。 :: S # Đoạn 2: buổi sáng Tạ Bằng học tiếng Trung ở trường; 1 giờ chiều mới đi làm ở nhà hàng.
+?= 谢朋中午吃饭的时间有多少分钟？ => 四十分钟 / 四十 / 40分钟 / 40 # Về nhà ăn lúc 12 giờ 20, 1 giờ phải đi làm: 40 phút.
+?~ 谢朋多大？ => 二十多岁。 :: [二十|20] # Đoạn 1: 今年二十多岁.
+?~ 谢朋什么时候最高兴？ => 踢足球的时候。 :: [足球] # Đoạn 3: 踢足球的时候最高兴.
+S 你爸爸多少高？ => 你爸爸多高？ / 你爸爸有多高？ # Hỏi chiều cao dùng 多高, không dùng 多少 (多少 hỏi số lượng).
+S 我没知道他是谁。 => 我不知道他是谁。 # 知道 phủ định bằng 不: 不知道, không nói 没知道.
+S 这个星期我太累，不想去跑步。 => 这个星期我太累了，不想去跑步。 / 我这个星期太累了，不想去跑步。 # Cảm thán “quá” phải là 太……了, không thiếu 了.
+V Dùng 多 + tính từ để hỏi chiều cao :: 大卫一米八几。 => 大卫多高？ / 大卫有多高？ # Hỏi chiều cao: 多高; thay 一米八几 bằng 多高.
+V Dùng 怎么 hỏi “sao bạn biết” :: 你知道我的名字。 => 你怎么知道我的名字？ / 你是怎么知道我的名字的？ # 怎么 đứng trước động từ 知道 để hỏi cách thức / lý do.
+T Bạn có biết thầy Trương bao nhiêu tuổi không? => 你知道张老师多大吗？ / 你知道张老师今年多大吗？ / 你知道张老师多大了吗？ # Hỏi tuổi người lớn dùng 多大; 你知道 + câu hỏi nhỏ + 吗.
+T Chiều mai bạn có thời gian không? Chúng ta cùng đi xem phim nhé. => 明天下午你有时间吗？我们一起去看电影吧。 / 你明天下午有时间吗？我们一起去看电影吧。 # “Có thời gian” là 有时间; rủ rê dùng 吧.
+T Con trai tôi mười tuổi, cao một mét tư. => 我儿子十岁，一米四。 / 我儿子十岁了，一米四。 # Chiều cao nói thẳng 一米四, không cần động từ.
+T Bạn mệt rồi, ở nhà nghỉ ngơi đi. => 你累了，在家休息吧。 / 你累了，在家里休息吧。 # 在家 đứng trước 休息; khuyên nhẹ nhàng dùng 吧.
+W Giới thiệu một người bạn mới quen: tên, bao nhiêu tuổi, cao bao nhiêu, làm gì, có bận không. :: 知道,多大,高,米,忙,时间
+
+#2.4
+G 星期天你也不[休息|xiūxi]吗？
+G 这个星期王方的工作很[忙|máng]。
+G 医生每天工作很多，很[累|lèi]。
+G 我这几天没有[时间|shíjiān]看电视。
+G 星期六王老师也去学校，你[知道|zhīdào]吗？
+G 张老师[每|měi]个星期六都去医院看他爸爸。
+C 李月：妈妈，今天是星期六，你也不在家[休息]吗？　妈妈：医院里生病的人很多，这几天我很忙，没有[时间]。　李月：那你[会]很[累]吧？你几点能回来？　妈妈：五点[多]吧。 || 米,足球
+X 王老师/星期六/也/不/休息 = 星期六/王老师/也/不/休息 # Thời gian 星期六 trước hoặc sau chủ ngữ; 也 đứng trước 不休息.
+X 你/工作/这么/多/，/会/不会/很/累 # 会不会 hỏi khả năng (có… không), đứng trước 很累.
+X 明天/上午/你/有/没有/时间 = 你/明天/上午/有/没有/时间 # Câu hỏi chính phản 有没有 + 时间; thời gian 明天上午 đứng trước 有.
+X 他/忙/的/时候/没有/时间/吃饭 # 他忙的时候 (lúc anh ấy bận) làm trạng ngữ thời gian đứng đầu câu.
+D Bữa tối cho mẹ
+¶ 李月的妈妈是医生。这几天医院里生病的人很多，她很忙，每天早上七点去医院，下午六点多回来。星期六和星期天她也不休息。
+¶ 星期六上午，李月一个人在家。她想：“妈妈这几天太累了，我要给她做些好吃的。”她去商店买了苹果和一些菜，苹果三十块，菜四十五块。下午，她在家做菜。
+¶ 下午六点多，妈妈回来了。她说：“我太累了，不想做饭。”李月说：“妈妈，你坐吧，菜都做好了。”妈妈看见桌子上的菜，很高兴：“这些都是你做的？”李月说：“是啊！你多吃些，也要多休息。”妈妈吃了很多，她说：“我觉得你做的菜最好吃！”
+? Vì sao Lý Nguyệt muốn nấu ăn cho mẹ? :: *Vì mấy hôm nay mẹ rất mệt ;; Vì mẹ không biết nấu ăn ;; Vì hôm đó là sinh nhật mẹ # Đoạn 2: 妈妈这几天太累了，我要给她做些好吃的.
+? Mẹ hỏi “这些都是你做的？” là vì sao? :: *Mẹ ngạc nhiên và vui vì con gái tự nấu ;; Mẹ không thích các món này ;; Mẹ muốn biết con mua ở cửa hàng nào # Mẹ vừa nói mệt, không muốn nấu, về thấy cơm đã nấu xong nên rất vui (很高兴) và hỏi lại cho chắc.
+?? 星期六李月的妈妈也去医院工作。 :: Đ # Đoạn 1: 星期六和星期天她也不休息; đoạn 3: chiều thứ Bảy mẹ mới đi làm về.
+?= 李月买的苹果和菜是多少钱？ => 七十五块 / 七十五 / 75块 / 75 # Táo 30 tệ + rau 45 tệ = 75 tệ.
+?~ 妈妈每天几点去医院？ => 早上七点。 :: [七|7] # Đoạn 1: 每天早上七点去医院.
+?~ 李月说妈妈要多做什么？ => 多休息。 :: [休息|吃] # Đoạn 3: 你多吃些，也要多休息.
+S 你有时间没有吗？ => 你有没有时间？ / 你有时间吗？ / 你有时间没有？ # Câu hỏi chính phản (有没有) không thêm 吗.
+S 我每天工作很累都。 => 我每天工作都很累。 / 我每天都很累。 # 都 đứng trước vị ngữ 很累, không để cuối câu.
+S 她很忙，不时间休息。 => 她很忙，没有时间休息。 / 她很忙，没时间休息。 # “Không có thời gian” là 没有时间, 不 không đứng trước danh từ.
+V Dùng 也 viết lại câu thứ hai :: 我星期天不休息。王老师星期天不休息。 => 我星期天不休息，王老师{星期天|}也不休息。 # Hai người giống nhau: vế sau thêm 也, đặt sau chủ ngữ, trước 不休息.
+V Dùng 会……吧 viết câu thứ hai thành lời đoán (chắc là…) :: 他每天工作很多。他很累。 => 他每天工作很多，{他|}会很累吧。 # 会 + tính từ + 吧: đoán điều có thể xảy ra.
+T Thứ Bảy bác sĩ Vương cũng không nghỉ à? => 星期六王医生也不休息吗？ / 王医生星期六也不休息吗？ # 也 đứng trước 不休息; hỏi lại ngạc nhiên dùng 吗.
+T Mấy hôm nay tôi rất mệt, không muốn đi xem phim. => 这几天我很累，不想去看电影。 / 我这几天很累，不想去看电影。 # “Mấy hôm nay” là 这几天, đứng trước vị ngữ.
+T Bố tôi rất bận, buổi trưa không có thời gian ăn cơm. => 我爸爸很忙，中午没有时间吃饭。 / 我爸爸很忙，中午没时间吃饭。 # “Không có thời gian + làm gì” là 没有时间 + động từ.
+T Bạn có biết vì sao hôm nay thầy Trương không đến trường không? => 你知道张老师今天为什么{不|没|没有}来学校吗？ / 你知道今天张老师为什么{不|没|没有}来学校吗？ # 你知道 + câu hỏi nhỏ (为什么……) + 吗.
+W Kể về một người trong nhà em rất bận: làm việc gì, bận thế nào, có thời gian nghỉ không, em muốn nói gì với họ. :: 忙,累,时间,休息,每,也

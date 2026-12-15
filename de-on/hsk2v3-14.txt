@@ -1,0 +1,132 @@
+% ten: 王一飞 一飞 白家月 家月 安妮 李文 陈天中 天中 杨同乐 同乐 小胡 王小天 小天
+#14.1
+G 门口[站|zhàn]着一个男孩儿。
+G 她手里拿着一个红色的[包|bāo]。
+G 车里[坐|zuò]着三个孩子。
+G 他今天穿着一条[黑色|hēisè]的裤子。
+G 床上[睡|shuì]着一只小猫。
+G 我们在公交车站[等|děng]了二十分钟。
+C 白家月：李文，你哥哥今天来，你去车站接他吗？　李文：对，我现在就去。　白家月：车站人很多，你能找到他吗？　李文：能。他说他[穿]着一件黑色的衣服，手里拿[着]一个大[包]。　白家月：你看，车站门口[站]着一个人，是他吗？　李文：不是，那个人比我哥哥[高]多了。 || 已经,颜色
+X 教室/门口/站/着/两个/学生 # Câu tồn hiện: nơi chốn (教室门口) + động từ + 着 + người (两个学生).
+X 他/手里/拿/着/一杯/咖啡 # 手里拿着 = trên tay đang cầm; 着 ngay sau động từ 拿, vật (一杯咖啡) ở sau.
+X 椅子/上/坐/着/一个/小朋友 # Nơi chốn 椅子上 đứng đầu câu; 坐着 + người không xác định (一个小朋友).
+X 你/在/车站/门口/站/着/等/我 # 在车站门口 (nơi chốn) đứng trước động từ; 站着等我 = đứng đợi tôi.
+D Người ở cổng nhà ga
+¶ 星期六上午，李文去车站接他的朋友小胡。他们两年没见了。小胡坐的车十点到，李文九点四十就到了车站。小胡在电话里说：“我穿着黑色的裤子，到了就在车站门口站着。”
+¶ 十点，车站门口站着很多人。李文看见有两个人穿着黑色的裤子：一个手里拿着一个大包，一个正在打电话。李文走过去，问拿着包的那个人：“你是小胡吗？”那个人说：“不是，我在等我女儿。”
+¶ 这时，小胡给李文打电话：“喂，李文，我看见你了！你往左边看！”李文往左边一看，打电话的那个人正笑着走过来。他就是小胡。小胡说：“两年没见，你比两年前高了一点儿！”
+? 李文第一个问的人手里拿着什么？ :: 一杯咖啡 ;; *一个大包 ;; 手机 # Đoạn 2: Lý Văn hỏi 拿着包的那个人, người đó cầm 一个大包.
+? Vì sao lúc đầu Lý Văn hỏi nhầm người? :: Người đó gọi tên Lý Văn ;; *Có hai người cùng mặc quần đen ;; Tiểu Hồ nói mình cầm túi to # Đoạn 2: Tiểu Hồ chỉ nói mình mặc quần đen, mà ở cổng có hai người mặc quần đen, nên Lý Văn đoán nhầm.
+?? 小胡手里拿着一个大包。 :: S # Đoạn 2–3: người cầm túi to đang đợi con gái; Tiểu Hồ là người đang gọi điện thoại.
+?= Lý Văn đến ga sớm hơn xe của Tiểu Hồ bao nhiêu phút? Gõ bằng chữ Hán. => 二十分钟 / 二十分 / 二十 / 20分钟 / 20 # Xe đến lúc 10 giờ, Lý Văn đến lúc 9 giờ 40: sớm 20 phút.
+?~ 拿着包的那个人在车站做什么？ => 他在等他女儿。 :: [等] [女儿] # Đoạn 2: người đó nói 我在等我女儿.
+?~ Tiểu Hồ thấy Lý Văn khác trước thế nào? Trả lời bằng tiếng Trung. => 他比两年前高了一点儿。 :: [高] # Đoạn 3: Tiểu Hồ nói 你比两年前高了一点儿.
+S 门口站一个人着。 => 门口站着一个人。 # 着 đứng ngay sau động từ 站, trước người/vật: 站着一个人.
+S 一只狗坐着在门口。 => 门口坐着一只狗。 / 一只狗在门口坐着。 # Câu tồn hiện: nơi chốn (门口) đứng đầu câu + 坐着 + 一只狗; hoặc đưa 在门口 lên trước động từ.
+S 他穿着一件衣服黑色。 => 他穿着一件黑色的衣服。 # Màu sắc bổ nghĩa đứng trước danh từ: 黑色的衣服, không nói “衣服黑色” như tiếng Việt “áo màu đen”.
+V Viết lại thành câu tồn hiện (nơi chốn + động từ + 着 + người) :: 一个老师站在教室门口。 => 教室门口站着一个老师。 # Đưa nơi chốn 教室门口 lên đầu, 站着 ở giữa, người (一个老师) ở cuối.
+V Dùng 着 để tả trạng thái đang cầm :: 她手里有一杯奶茶。 => 她手里拿着一杯奶茶。 # Thay 有 bằng 拿着: động từ + 着 chỉ trạng thái đang tiếp diễn.
+T Dưới lầu có rất nhiều người đang đứng. => 楼下站着很多人。 / 楼下有很多人站着。 # Câu tồn hiện: nơi chốn 楼下 + 站着 + 很多人.
+T Cô ấy mặc áo màu đỏ. => 她穿着{一件|}红色的衣服。 # Tả trang phục dùng 穿着; màu 红色的 đứng trước 衣服.
+T Trong tay anh ấy đang cầm một cái túi màu đen. => 他手里拿着一个黑色的包。 # “Trong tay đang cầm” là 手里拿着; lượng từ của 包 là 个.
+T Túi của tôi ở trên ghế. => 我的包在椅子上{面|}。 # Vật xác định (我的包) dùng 在 + nơi chốn, không dùng câu tồn hiện.
+W Tả cổng trường em lúc tan học: ở đó có ai đứng, họ mặc gì, trên tay cầm gì, có ai đợi em không. :: 站,着,包,穿,拿,门口
+
+#14.2
+G 今年我们在北京[过年|guònián]。
+G 这个电影太[没意思|méi yìsi]了，我们走吧。
+G 这[位|wèi]是我们的新老师。
+G 我家就在[前面|qiánmiàn]，你们来坐坐吧。
+G 这儿的花[多|duō]好看啊！
+G 过年的时候，我们家人都[回来|huílai]了。
+C 安妮：天中，你回国[过年]吗？　陈天中：不回，二月我还有考试。　安妮：一个人在这儿过年多[没意思]啊！来我家吧。　陈天中：好啊！你家在哪儿？　安妮：就在学校[前面]那个楼。我妈妈做的菜[多]好吃啊！　陈天中：太好了！我给你妈妈买一些[花]吧。 || 告诉,洗手间
+X 你/穿/这件/衣服/多/好看/啊 # Câu cảm thán: 多 + tính từ (好看) + 啊, không thêm 很.
+X 这位/是/我们/学校/的/王老师 # 这位 = vị này (lịch sự khi giới thiệu người); 我们学校的 bổ nghĩa cho 王老师.
+X 前面/那个/穿/白色/衣服/的/人/是/我/哥哥 = 前面/穿/白色/衣服/的/那个/人/是/我/哥哥 # 前面那个穿白色衣服的人 là chủ ngữ dài; 是我哥哥 ở cuối.
+X 今年/我/想/回/家/过年 = 我/今年/想/回/家/过年 # 回家过年 = về nhà ăn Tết; 今年 đứng trước hoặc sau chủ ngữ.
+D Ăn Tết một mình?
+¶ 就要过年了，班里很多同学都回国了。陈天中没有回国，因为他二月还要考试。他觉得：“一个人过年多没意思啊！”
+¶ 星期五下课后，王老师对天中说：“明天来我家过年吧！我家就在学校前面，走路十分钟就到。”第二天下午五点五十，天中拿着一些水果，从学校走去王老师家。王老师家里还有两个人：一位是她的朋友，一位是她的中学老师。
+¶ 他们一起做饺子、唱歌。王老师的中学老师说：“天中，你的中文说得多好啊！”天中笑着说：“因为王老师教得好！”那天晚上，天中觉得这个年过得非常有意思。
+? 天中为什么没回国过年？ :: 他不想家 ;; *他二月还要考试 ;; 王老师让他去她家 # Đoạn 1: 因为他二月还要考试.
+? Ai khen Thiên Trung nói tiếng Trung hay? :: Cô Vương ;; *Cô giáo cấp hai của cô Vương ;; Bạn của cô Vương # Đoạn 3: 王老师的中学老师说：“你的中文说得多好啊！”
+?? 天中去王老师家的时候，什么也没拿。 :: S # Đoạn 2: 天中拿着一些水果 (cầm theo ít hoa quả).
+?= Thiên Trung đến nhà cô Vương lúc mấy giờ? Gõ bằng chữ Hán. => 六点 / 下午六点 / 六点钟 / 6点 / 6:00 # Cậu đi bộ từ trường lúc 5 giờ 50, đi mười phút là đến: 6 giờ.
+?~ 他们在王老师家做了什么？ => 做饺子、唱歌。 :: [饺子] [唱] # Đoạn 3: 他们一起做饺子、唱歌; cần nêu đủ hai việc.
+?~ 天中觉得这个年过得怎么样？ => 非常有意思。 :: [有意思] # Đoạn 3: lúc đầu cậu sợ ăn Tết một mình chán, cuối cùng thấy 非常有意思.
+S 这个电影多很有意思啊！ => 这个电影多有意思啊！ # 多……啊 đã nói mức độ cao, không thêm 很.
+S 这里的菜好吃多啊！ => 这里的菜多好吃啊！ # 多 đứng TRƯỚC tính từ: 多好吃啊.
+S 这位人是我的老师。 => 这位是我的老师。 / 这个人是我的老师。 # 位 đã dùng cho người một cách lịch sự, không nói 这位人; hoặc dùng 这个人.
+V Dùng 多……啊 để cảm thán :: 今天天气非常好。 => 今天{的|}天气多好啊！ # 多 + tính từ + 啊, bỏ 非常.
+V Thay 个 bằng 位 cho lịch sự :: 门口有两个先生找您。 => 门口有两位先生找您。 # Nói về người lớn một cách lịch sự dùng lượng từ 位.
+T Sắp Tết rồi, bạn có về nhà ăn Tết không? => {就|快}要过年了，你回家过年吗？ / {就|快}要过年了，你回不回家过年？ # “Sắp…rồi” là 就要……了; “về nhà ăn Tết” là 回家过年.
+T Một mình xem phim thật chán. => 一个人看电影真没意思。 / 一个人看电影太没意思了。 / 一个人看电影多没意思啊！ # “Chán” là 没意思; “thật” là 真, hoặc nói 多……啊 / 太……了.
+T Phía trước là trường tôi. => 前面{就|}是{我的|我们}学校。 # “Phía trước” là 前面, đứng đầu câu + 是.
+T Mời hai vị ngồi bên này. => 两位请{坐这儿|这边坐|坐这边}。 / 请两位{坐这儿|这边坐|坐这边}。 # “Hai vị” là 两位 (lịch sự); “mời ngồi” là 请坐.
+W Kể về dịp Tết của em: em ăn Tết ở đâu, với ai, nhà em ở gần ai, có thấy vui hay chán không. :: 过年,没意思,多,位,前面,一起
+
+#14.3
+G 他们家的[房子|fángzi]很大，有四个房间。
+G 这个[小孩儿|xiǎoháir]今年几岁了？
+G 那个[女孩儿|nǚháir]是我的妹妹。
+G 小狗从楼上[跑|pǎo]下来了。
+G 哥哥从商店买[回|huí]来一个蛋糕。
+G 同学们都走[进|jìn]教室来了。
+C 白家月：安妮，你新住的[房子]怎么样？　安妮：很好，离学校很近。楼下住[着]一家中国人，他们有两个[小孩儿]，一个男孩儿，一个[女孩儿]。　白家月：他们经常来找你玩吗？　安妮：对，那个女孩儿每天都跑[上来]找我，我教她写汉字。 || 告诉,远
+X 爷爷/从/楼上/走/下来/了 # Bổ ngữ xu hướng kép: 走 + 下来 (đi xuống phía người nói); 从楼上 đứng trước động từ.
+X 那个/女孩儿/跑/进/房间/来/了 # Tân ngữ nơi chốn (房间) đứng giữa 进 và 来: 跑进房间来.
+X 爷爷奶奶/的/房子/离/车站/很/远 # A 离 B + 很远: 爷爷奶奶的房子 离 车站.
+X 这个/小孩儿/跑/得/比/我/快 = 这个/小孩儿/比/我/跑/得/快 # Câu 比 với bổ ngữ trạng thái: 跑得比我快 hoặc 比我跑得快.
+D Cô bé tầng dưới
+¶ 白家月的新房子在五楼，离学校不远。她每天早上八点二十从家里走，走路十分钟就到学校。她楼下住着一家中国人，家里有两个小孩儿：女孩儿七岁，男孩儿四岁。
+¶ 星期天上午，家月在房间里看书，楼下的女孩儿跑上来说：“姐姐，我的小猫不见了，你看见它了吗？”家月说：“没看见，我们下去找找吧。”她们走下楼去，在楼下找了半天，也没找到。
+¶ 这时，女孩儿的弟弟跑过来说：“小猫在我的床上睡觉呢！”大家都笑了。女孩儿说：“姐姐，谢谢你！明天我给你送上来一个蛋糕！”
+? Vì sao cô bé chạy lên tìm Gia Nguyệt? :: Muốn học chữ Hán ;; *Con mèo của cô bé không thấy đâu ;; Muốn tặng bánh # Đoạn 2: 我的小猫不见了，你看见它了吗？
+? 小猫最后在哪儿？ :: 家月的房间里 ;; 楼下外面 ;; *男孩儿的床上 # Đoạn 3: em trai cô bé nói 小猫在我的床上睡觉呢.
+?? 她们是在楼下找到小猫的。 :: S # Đoạn 2–3: ở dưới lầu tìm mãi không thấy; mèo đang ngủ trên giường của em trai.
+?= Mỗi sáng Gia Nguyệt đến trường lúc mấy giờ? Gõ bằng chữ Hán. => 八点半 / 八点三十 / 八点三十分 / 8点半 / 8:30 # Cô đi lúc 8 giờ 20, đi bộ 10 phút: 8 giờ 30.
+?~ 女孩儿明天想给家月什么？ => 一个蛋糕。 :: [蛋糕] # Đoạn 3: 明天我给你送上来一个蛋糕.
+?~ Gia Nguyệt và cô bé đi tìm mèo ở đâu? Trả lời bằng tiếng Trung. => 在楼下。 :: [楼下] # Đoạn 2: 她们走下楼去，在楼下找了半天.
+S 老师走进来了教室。 => 老师走进教室来了。 / 老师走进教室了。 # Tân ngữ nơi chốn (教室) phải đứng trước 来: 走进教室来.
+S 门口站着一位小孩儿。 => 门口站着一个小孩儿。 # 位 dùng lịch sự cho người lớn; trẻ con dùng 个.
+S 小狗跑去出了。 => 小狗跑出去了。 # 出去 là một khối, đứng ngay sau động từ 跑, không tách ra và đảo.
+V Thêm 回来 sau động từ 买 để nói mua mang về :: 爸爸买了很多水果。 => 爸爸买回来很多水果。 / 爸爸买回很多水果来。 / 爸爸买回来了很多水果。 # 买 + 回来; tân ngữ sự vật (很多水果) đứng sau 回来 hoặc giữa 回 và 来.
+V Dùng 走进……来, đặt nơi chốn trước 来 :: 王老师进了教室。 => 王老师走进教室来了。 / 王老师走进教室来。 # Nơi chốn 教室 đứng giữa 进 và 来.
+T Căn nhà của bạn rộng quá! => 你的房子{真|多}大啊！ / 你的房子真大！ / 你的房子太大了！ # “Căn nhà” là 房子; cảm thán dùng 真 / 多……啊 / 太……了.
+T Cô bé đó chạy lên lầu rồi. => 那个女孩儿跑上楼{去|}了。 / 那个女孩儿跑上去了。 # 跑 + 上 + 楼 + 去: nơi chốn 楼 đứng trước 去.
+T Đứa trẻ này học tiếng Trung rất giỏi. => 这个小孩儿{学|}中文学得很好。 / 这个小孩儿学得很好。 # Bổ ngữ trạng thái: (学)中文 + 学得很好.
+T Anh trai mang về một con cá lớn. => {我|}哥哥拿回来一条大鱼。 / {我|}哥哥拿回一条大鱼来。 # 拿 + 回来; lượng từ của cá là 条.
+W Tả căn nhà em ở và hàng xóm: nhà thế nào, có gần trường không, nhà bên có trẻ con không, các bạn nhỏ hay chạy sang hay chạy lên tìm em làm gì. :: 房子,小孩儿,女孩儿,跑,上来,着
+
+#14.4
+G 请问，您[姓|xìng]什么？
+G 她的[眼睛|yǎnjing]很大，很漂亮。
+G 我妹妹很喜欢[跳舞|tiàowǔ]。
+G 我哥哥[个子|gèzi]不高，但是打篮球打得很好。
+G 他[唱歌|chànggē]唱得比我好多了。
+G 这个饭馆是李文[介绍|jièshào]给我的。
+C 我有一个新朋友，她[姓]张。她[个子]不高，[眼睛]很大。她很喜欢[跳舞]，跳得非常好。下课后，她还[教]我们唱中文歌。 || 已经,一起
+X 那个/大/眼睛/的/女孩儿/是/我/妹妹 = 大/眼睛/的/那个/女孩儿/是/我/妹妹 # 大眼睛的 bổ nghĩa cho 女孩儿; 那个 đứng trước hoặc sau cụm bổ nghĩa.
+X 他/跳舞/跳/得/非常/好 # Động từ có tân ngữ (跳舞) phải lặp lại động từ trước 得: 跳舞跳得非常好.
+X 是/谁/介绍/你们/认识/的 # 是……的 nhấn mạnh người làm (谁介绍); 的 cuối câu.
+X 从/第一天/开始/，/我/就/喜欢/上/了/中文 = 我/从/第一天/开始/，/就/喜欢/上/了/中文 # 从……开始 = bắt đầu từ…; 就 nhấn mạnh sớm; 喜欢上了 = đã thích.
+D Nhật ký của An Ni
+¶ 星期一，我们班来了一个新同学。他姓王，叫王小天。他个子很高，眼睛很大，跳舞跳得非常好。他今年二十岁，比我小两岁。
+¶ 下课后，陈天中问我：“他也姓王，眼睛也很大，他是不是王老师的弟弟？”我说：“可能是吧。”很多同学都觉得他是王老师的弟弟。
+¶ 星期三上课的时候，天中问王老师：“老师，小天是您的弟弟吗？”王老师说：“不是！我没有弟弟，我家有两个孩子，我和我姐姐。小天是我的一位朋友介绍来我们班的。”小天听了，笑着说：“我也希望有一个这样的姐姐！”同学们都笑了。
+? Vì sao nhiều bạn nghĩ Tiểu Thiên là em trai cô Vương? :: Vì cậu ấy tự nói vậy ;; *Vì cậu ấy cũng họ Vương và mắt cũng to ;; Vì cô Vương giới thiệu cậu ấy là em trai # Đoạn 2: Thiên Trung nói 他也姓王，眼睛也很大.
+? 是谁介绍小天来这个班的？ :: 王老师的姐姐 ;; *王老师的一位朋友 ;; 陈天中 # Đoạn 3: 小天是我的一位朋友介绍来我们班的.
+?? 王老师家有三个孩子。 :: S # Đoạn 3: nhà cô có hai người con: cô và chị gái cô.
+?= An Ni năm nay bao nhiêu tuổi? Gõ bằng chữ Hán. => 二十二岁 / 二十二 / 22岁 / 22 # Tiểu Thiên 20 tuổi, nhỏ hơn An Ni 2 tuổi: 20 + 2 = 22.
+?~ Tiểu Thiên giỏi làm gì? Trả lời bằng tiếng Trung. => 他跳舞跳得非常好。 / 跳舞。 :: [跳] # Đoạn 1: 跳舞跳得非常好.
+?~ Tiểu Thiên trông thế nào? Trả lời bằng tiếng Trung. => 他个子很高，眼睛很大。 :: [高] [眼睛] # Đoạn 1: cậu cao, mắt to; cần nêu đủ hai ý.
+S 我姓是王。 => 我姓王。 # 姓 là động từ, nói thẳng 姓 + họ, không thêm 是.
+S 她跳舞得很好。 => 她跳舞跳得很好。 / 她跳得很好。 # Động từ có tân ngữ phải lặp lại động từ trước 得: 跳舞跳得很好.
+S 她的眼睛是很漂亮。 => 她的眼睛很漂亮。 # Tính từ làm vị ngữ không cần 是: 眼睛很大.
+V Dùng bổ ngữ trạng thái (lặp động từ + 得) :: 他唱歌很好。 => 他唱歌唱得很好。 / 他唱得很好。 # Tân ngữ 唱歌 rồi lặp động từ 唱 + 得 + 很好.
+V Dùng 是……的 nhấn mạnh ai là người giới thiệu :: 李文介绍我认识了安妮。 => 是李文介绍我认识安妮的。 / 我和安妮是李文介绍认识的。 # 是 đứng trước người làm (李文), 的 cuối câu; bỏ 了.
+T Cô giáo tiếng Trung của tôi họ Trần. => {我的|我们的|我们}{中文|汉语}老师姓陈。 # “Họ là” dùng 姓 + họ, không dùng 是.
+T Cô bé đó mắt to, nhảy rất đẹp. => 那个女孩儿{的|}眼睛很大，{跳舞|}跳得{很|非常}{好|漂亮}。 # Tả người: 眼睛很大; khen giỏi dùng bổ ngữ trạng thái 跳得很好.
+T Em gái tôi cao hơn tôi một chút. => {我|}妹妹{个子|}比我高{一点儿|一些}。 # Câu 比 chênh lệch nhỏ: 高 + 一点儿; có thể nói 个子比我高.
+T Sau khi tan học, chúng tôi thường đi nhảy. => 下课后，我们经常去跳舞。 / 我们下课后经常去跳舞。 # “Thường” là 经常, đứng trước 去跳舞; 下课后 đứng đầu câu hoặc sau chủ ngữ.
+W Tả một người bạn hoặc người thân: người đó họ gì, trông thế nào (cao, mắt…), giỏi gì (hát, nhảy…), em quen người đó thế nào. :: 姓,眼睛,跳舞,个子,介绍,得

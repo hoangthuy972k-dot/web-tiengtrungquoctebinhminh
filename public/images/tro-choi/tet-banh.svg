@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <defs><linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3d6"/><stop offset="1" stop-color="#e7c98a"/></linearGradient></defs>
+  <rect width="320" height="200" fill="url(#n)"/>
+  <rect x="96" y="14" width="128" height="34" rx="6" fill="#c8372d" stroke="#2b1d3a" stroke-width="3.5"/>
+  <text x="160" y="40" text-anchor="middle" font-family="Noto Serif SC, serif" font-size="24" font-weight="700" fill="#ffd45e">过年好</text>
+  <g transform="translate(108 62)">
+    <rect width="104" height="104" rx="10" fill="#3f8f4f" stroke="#2b1d3a" stroke-width="4"/>
+    <rect x="8" y="8" width="88" height="88" rx="6" fill="#4fa05e"/>
+    <path d="M8 40h88M8 64h88M40 8v88M64 8v88" stroke="#f3e2b3" stroke-width="6"/>
+    <path d="M8 40h88M8 64h88M40 8v88M64 8v88" stroke="#2b1d3a" stroke-width="1.2" opacity=".35"/>
+  </g>
+  <g stroke="#2b1d3a" stroke-width="3">
+    <ellipse cx="54" cy="160" rx="44" ry="20" fill="#d9b06a"/>
+    <circle cx="40" cy="152" r="11" fill="#fffaf0"/><circle cx="66" cy="156" r="11" fill="#fffaf0"/>
+    <ellipse cx="268" cy="160" rx="44" ry="20" fill="#d9b06a"/>
+    <circle cx="256" cy="154" r="11" fill="#fffaf0"/><circle cx="282" cy="156" r="11" fill="#fffaf0"/>
+  </g>
+  <g font-family="Noto Serif SC, serif" font-size="13" font-weight="700" fill="#2b1d3a" text-anchor="middle"><text x="40" y="157">春</text><text x="66" y="161">节</text><text x="256" y="159">新</text><text x="282" y="161">年</text></g>
+  <g fill="#5f9f4f" stroke="#2b1d3a" stroke-width="2"><path d="M20 40c16-18 40-14 44 0-16 10-32 10-44 0z"/><path d="M256 60c16-18 40-14 44 0-16 10-32 10-44 0z"/></g>
+</svg>

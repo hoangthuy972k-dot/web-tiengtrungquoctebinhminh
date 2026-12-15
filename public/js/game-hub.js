@@ -253,6 +253,8 @@
   var TRANH_V = '2';
   TRANH['noel-cay'] = 1; // 🎄 Trang tri cay thong theo loi (tro-nha-noel-cay.js)
   TRANH['noel-truot'] = 1; // Trượt tuyết qua cổng chữ (tro-nha-noel-truot.js)
+  // 🧧 Bo tro mua Tet (tro-nha-tet*.js)
+  TRANH['tet-phao'] = 1; TRANH['tet-banh'] = 1; TRANH['tet-den'] = 1; TRANH['tet-loc'] = 1;
   function veTro() {
     var wrap = $('#ghGames');
     var soBai = state.lessons.filter(function (l) { return state.picked[l.url]; }).length;

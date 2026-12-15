@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <defs><linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf1e4"/><stop offset="1" stop-color="#f6cfd6"/></linearGradient></defs>
+  <rect width="320" height="200" fill="url(#n)"/>
+  <path d="M-10 150 C60 120 120 150 190 118 S290 70 330 84" fill="none" stroke="#6b3f2a" stroke-width="12" stroke-linecap="round"/>
+  <path d="M110 136c8-22 2-40 16-56M250 92c8 18 0 34 8 48" fill="none" stroke="#6b3f2a" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#7cc27a" stroke="#2b1d3a" stroke-width="2"><path d="M60 136c6-10 18-10 22-4-8 6-16 8-22 4z"/><path d="M290 82c4-10 16-12 22-6-8 6-16 8-22 6z"/></g>
+  <g stroke="#2b1d3a" stroke-width="2.6" fill="#f7a1b5">
+    <g transform="translate(126 70)"><circle cx="0" cy="-14" r="13"/><circle cx="14" cy="-2" r="13"/><circle cx="8" cy="14" r="13"/><circle cx="-8" cy="14" r="13"/><circle cx="-14" cy="-2" r="13"/><circle cx="0" cy="2" r="10" fill="#fde3ea"/></g>
+    <g transform="translate(206 108) scale(.8)"><circle cx="0" cy="-14" r="13"/><circle cx="14" cy="-2" r="13"/><circle cx="8" cy="14" r="13"/><circle cx="-8" cy="14" r="13"/><circle cx="-14" cy="-2" r="13"/><circle cx="0" cy="2" r="10" fill="#fde3ea"/></g>
+    <g transform="translate(46 128) scale(.7)"><circle cx="0" cy="-14" r="13"/><circle cx="14" cy="-2" r="13"/><circle cx="8" cy="14" r="13"/><circle cx="-8" cy="14" r="13"/><circle cx="-14" cy="-2" r="13"/><circle cx="0" cy="2" r="10" fill="#fde3ea"/></g>
+    <g transform="translate(262 140) scale(.75)"><circle cx="0" cy="-14" r="13"/><circle cx="14" cy="-2" r="13"/><circle cx="8" cy="14" r="13"/><circle cx="-8" cy="14" r="13"/><circle cx="-14" cy="-2" r="13"/><circle cx="0" cy="2" r="10" fill="#fde3ea"/></g>
+  </g>
+  <text x="126" y="80" text-anchor="middle" font-family="Noto Serif SC, serif" font-size="20" font-weight="700" fill="#2b1d3a">春</text>
+  <g transform="translate(154 150)"><rect x="0" y="0" width="34" height="42" rx="4" fill="#c8372d" stroke="#2b1d3a" stroke-width="3"/><path d="M0 12 L17 22 L34 12" fill="none" stroke="#2b1d3a" stroke-width="2.5"/><circle cx="17" cy="22" r="5" fill="#f6c24a" stroke="#2b1d3a" stroke-width="2"/></g>
+  <g stroke="#2b1d3a" stroke-width="1.5" fill="#f7a1b5"><circle cx="180" cy="40" r="5"/><circle cx="230" cy="30" r="4"/><circle cx="70" cy="40" r="4"/></g>
+</svg>

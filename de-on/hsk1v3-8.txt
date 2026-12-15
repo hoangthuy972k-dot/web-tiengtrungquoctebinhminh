@@ -1,0 +1,99 @@
+% ten: 王一飞 一飞 李文 白家月 家月 陈天中 天中 刘明 胡医生 小胡
+#8.1
+G 一飞的[房间|fángjiān]不大，也不小。
+G 姐姐家有三[只|zhī]猫。
+G 我的手机在[桌子|zhuōzi]下，你没看见吗？
+G 妈妈没[看见|kànjiàn]我的新电脑。
+G 天中，你的猫真[漂亮|piàoliang]！
+G 房间[外|wài]有一个人，他是谁？
+C 家月：一飞，你家有几[只]猫？　一飞：一只，它很小，非常[漂亮]。　家月：它在哪儿？我[没]看见。　一飞：它在我的[房间]里，在桌子[下]呢。 || 牛奶,吃
+X 我/的/房间/外/有/一/只/猫 # Câu tồn tại: nơi chốn 我的房间外 đứng đầu, rồi 有 + số + lượng từ 只 + danh từ 小猫.
+X 一飞/没/看见/家月/的/猫 # 没 đứng trước động từ 看见 (không thấy, việc đã xảy ra); 家月的猫 là tân ngữ ở cuối.
+X 白家月/的/房间/真/漂亮 # 白家月的房间 là chủ ngữ (người sở hữu + 的 + danh từ); 真 đứng trước tính từ 漂亮, không cần 是.
+X 妈妈/在/房间/里/吗 # 在 + nơi chốn: 房间里 (danh từ + phương vị từ 里); 吗 ở cuối câu hỏi.
+D Con mèo ở đâu?
+¶ 星期六下午，白家月和陈天中去王一飞家。一飞家有一只大猫，也有一只小猫。大猫在一飞的房间里，小猫没在房间里。
+¶ 家月：“一飞，小猫在哪儿？我没看见它。”一飞：“它在房间外吗？”天中：“房间外没有猫。”
+¶ 一飞：“你们看看桌子下。”家月：“桌子下有一只小猫！它真漂亮！”天中：“它多大？”一飞：“它三个月，大猫三岁。”
+? Lúc đầu, vì sao Gia Nguyệt không thấy mèo nhỏ? :: Vì mèo nhỏ ở ngoài phòng ;; *Vì mèo nhỏ nằm dưới gầm bàn ;; Vì nhà Nhất Phi không có mèo nhỏ # Đoạn 2 và 3: ngoài phòng không có mèo (房间外没有猫), mèo nhỏ ở dưới bàn (桌子下) nên lúc đầu không ai thấy.
+? Con mèo nào ở trong phòng của Nhất Phi? :: 小猫 ;; *大猫 ;; 没有猫 # Đoạn 1: 大猫在一飞的房间里, còn mèo nhỏ thì 没在房间里.
+?? 天中看见房间外有一只猫。 :: S # Đoạn 2: Thiên Trung nói 房间外没有猫 (ngoài phòng không có mèo).
+?= Mèo lớn mấy tuổi? Gõ bằng chữ Hán. => 三岁 / 三 / 大猫三岁 # Đoạn 3: Nhất Phi nói 大猫三岁; mèo nhỏ mới 三个月 (ba tháng), đừng nhầm.
+?~ 小猫多大？ => 它三个月。 :: [三个月] # Đoạn 3: Nhất Phi nói mèo nhỏ 三个月 (ba tháng), còn mèo lớn 三岁.
+?~ Chiều thứ Bảy, Bạch Gia Nguyệt và Trần Thiên Trung đi đâu? Trả lời bằng tiếng Trung. => 他们去王一飞家。 :: [一飞家|王一飞家|一飞的家] # Đoạn 1: 白家月和陈天中去王一飞家; động từ 去 + nơi đến.
+S 小猫在下桌子。 => 小猫在桌子下{呢|}。 # Tiếng Việt nói “dưới bàn” (phương vị trước); tiếng Trung ngược lại: danh từ + phương vị từ, 桌子下.
+S 我不看见你的手机。 => 我没看见{你的手机|}。 # “Không thấy” (việc đã xảy ra) phủ định bằng 没: 没看见, không dùng 不看见.
+S 天中家有一猫。 => 天中家有一只猫。 / 天中家有一只小猫。 # Giữa số và danh từ phải có lượng từ; con mèo dùng 只: 一只猫.
+V Dùng 没 để phủ định :: 我看见妈妈的手机。 => 我没看见妈妈的手机。 # Việc đã xảy ra phủ định bằng 没, đặt ngay trước động từ 看见.
+V Đổi thành câu hỏi vị trí, dùng 哪儿 :: 小猫在桌子下。 => 小猫在哪儿{呢|}？ / 它在哪儿{呢|}？ # Thay nơi chốn 桌子下 bằng 哪儿, giữ nguyên trật tự; câu đã có từ để hỏi thì không thêm 吗.
+T Ngoài phòng có một con mèo nhỏ, nó rất đẹp. => 房间外有一只小猫，它{很|非常|真}漂亮。 # “Ngoài phòng” là 房间外 (danh từ + 外) đứng đầu câu, rồi 有一只小猫; “rất đẹp” là 很漂亮, không thêm 是.
+T Em không nhìn thấy con mèo của chị gái. => 我没看见{我|}姐姐的猫。 # “Không thấy” là 没看见; “mèo của chị gái” là 姐姐的猫, người sở hữu đứng trước.
+T Điện thoại của bạn ở dưới bàn. => 你的手机在桌子下{呢|}。 # 在 + nơi chốn; “dưới bàn” là 桌子下, phương vị từ 下 đứng sau danh từ.
+T Phòng của Gia Nguyệt rất nhỏ, và cũng rất đẹp. => {白|}家月的房间{很|非常}小，也{很|非常}漂亮。 # “Phòng của Gia Nguyệt” là 家月的房间; “cũng” là 也, đứng trước 很漂亮.
+W Viết về căn phòng của em: phòng to hay nhỏ, có đẹp không, đồ vật (điện thoại, máy tính…) ở đâu, nhà em có nuôi mèo không. :: 房间,桌子,下,只,漂亮,没
+
+#8.2
+G 我们下午在[学校|xuéxiào]见吧。
+G [书店|shūdiàn]前有很多人。
+G 你明天上午九点[能|néng]到吗？
+G 我十二点半[到|dào]医院。
+G 李文在学校吃[午饭|wǔfàn]，不在家吃。
+G 我[在|zài]超市买东西，你在哪儿？
+C 家月：喂，李文，你现在[在]哪儿？　李文：我在[学校]，在学校吃[午饭]呢。　家月：下午我们去[书店]吧！一点半你[能]到吗？　李文：我能到。 || 猫,漂亮
+X 你/在/书店/买/什么 # 在 + nơi chốn (书店) đứng trước động từ 买; từ để hỏi 什么 ở vị trí tân ngữ, không thêm 吗.
+X 你/下午/三点/能/到/学校/吗 = 下午/三点/你/能/到/学校/吗 # Thời gian 下午三点 đứng trước hoặc sau chủ ngữ, nhưng luôn trước 能 + động từ; 吗 ở cuối.
+X 爸爸/在/医院/吃/午饭 # Trật tự: chủ ngữ + 在 + nơi chốn + động từ + tân ngữ; không đặt 在医院 ở cuối câu.
+X 今天/我/不/能/去/学校 = 我/今天/不/能/去/学校 # 不 đứng trước 能 thành 不能; thời gian 今天 đứng đầu câu hoặc sau chủ ngữ.
+D Gặp nhau ở hiệu sách
+¶ 星期五上午十点，家月：“喂，李文，你在哪儿？”李文：“我在学校上课呢。”家月：“下午我们去学校的书店，好吗？”李文：“好！我们在哪儿见？”家月：“在书店前见吧。一点半你能到吗？”
+¶ 李文：“一点半我不能到。我十二点下课，在学校吃午饭，一点去医院看妈妈。三点我能到。”家月：“好，三点见！”
+¶ 下午三点，李文到书店前，没看见家月。家月在书店里买东西呢。
+? Lúc mười giờ sáng thứ Sáu, Lý Văn đang làm gì? :: 吃午饭 ;; *上课 ;; 去医院 # Đoạn 1: 李文 nói 我在学校，在上课呢. Ăn trưa là sau 12 giờ, đi bệnh viện là 1 giờ rưỡi.
+? Vì sao Lý Văn không đến được lúc một giờ rưỡi? :: Vì một giờ rưỡi bạn ấy vẫn còn đang học ;; *Vì một giờ bạn ấy đi bệnh viện thăm mẹ ;; Vì bạn ấy không thích hiệu sách # Đoạn 2: 一点去医院看妈妈 nên một giờ rưỡi chưa đến được; bạn ấy tan học lúc 12 giờ.
+?? 李文在家吃午饭。 :: S # Đoạn 2: 李文 ăn trưa ở trường (在学校吃午饭), không phải ở nhà.
+?= Cuối cùng hai bạn hẹn gặp lúc mấy giờ? Gõ bằng chữ Hán. => {下午|}三点 # Đoạn 2: Lý Văn nói 三点我能到, Gia Nguyệt đồng ý 三点见.
+?~ 下午三点家月在哪儿？ => 她在书店里。 :: [书店] # Đoạn 3: Lý Văn không thấy Gia Nguyệt ở trước hiệu sách vì cô ấy 在书店里买东西.
+?~ Lý Văn ăn trưa ở đâu? Trả lời bằng tiếng Trung. => 他在学校吃午饭。 :: [学校] # Đoạn 2: 我十二点下课，在学校吃午饭.
+S 我吃午饭在学校。 => 我在学校吃午饭。 # Tiếng Việt để nơi chốn cuối câu (“ăn trưa ở trường”); tiếng Trung đặt 在 + nơi chốn TRƯỚC động từ.
+S 我不能到学校九点。 => 我九点不能到学校。 / 九点我不能到学校。 # Thời gian (九点) đứng trước động từ (đầu câu hoặc sau chủ ngữ), không để cuối câu.
+S 一飞在前医院。 => 一飞在医院前{呢|}。 # Phương vị từ 前 đứng SAU danh từ: 医院前 (trước bệnh viện), không nói 前医院.
+V Dùng 能 hỏi xem người kia có đến được không :: 你明天上午九点到学校。 => 你明天上午九点能到学校吗？ / 明天上午九点你能到学校吗？ / 明天上午你九点能到学校吗？ # 能 đứng ngay trước động từ 到; thêm 吗 cuối câu để hỏi.
+V Dùng 在 + nơi chốn nối thành một câu :: 姐姐吃午饭。她在家。 => 姐姐在家吃午饭。 # Đặt 在家 vào giữa chủ ngữ và động từ: chủ ngữ + 在 + nơi chốn + động từ.
+T Chúng ta gặp nhau trước hiệu sách nhé. => {我们|}在书店前见吧。 # “Trước hiệu sách” là 书店前, đi với 在 và đứng trước 见; “nhé” là 吧.
+T Ngày mai mấy giờ bạn đến được trường? => 你明天几点能到学校？ / 明天你几点能到学校？ / 明天几点你能到学校？ # Hỏi giờ dùng 几点, đứng trước 能到; “đến được” là 能到.
+T Em ăn trưa ở trường, không ăn ở nhà. => 我在学校吃午饭，不在家吃{午饭|}。 # 在 + nơi chốn đứng trước động từ; phủ định đặt 不 trước 在家.
+T Ba giờ chiều nay tôi không đến được. => 今天下午三点我不能到。 / 我今天下午三点不能到。 # Thời gian đứng đầu câu hoặc sau chủ ngữ; “không đến được” là 不能到.
+W Em gọi điện hẹn một bạn đi hiệu sách: hẹn gặp ở đâu, mấy giờ, hỏi bạn có đến được không; bạn trả lời. :: 在,学校,书店,前,能,到
+
+#8.3
+G 妈妈，我们几点吃[饭|fàn]？
+G 我姐姐在一个[大|dà]医院工作。
+G 今天[病人|bìngrén]很多，医生很忙。
+G 你哥哥是[医生|yīshēng]吗？
+G 你爸爸在哪儿[工作|gōngzuò]？
+G 超市里人很[多|duō]，我们去小店吧。
+C 刘明：小胡，你还没吃[饭]呢？　胡医生：没吃呢，今天[病人]非常多。　刘明：大医院的[医生]很忙。　胡医生：是的。我妈妈也是医生，她在一个小医院[工作]，病人不[多]。 || 桌子,看见
+X 大/医院/的/病人/很/多 # Chủ ngữ 大医院的病人, vị ngữ là tính từ 很多; không thêm 是.
+X 我/哥哥/在/医院/工作 # 在 + nơi chốn (医院) đứng trước động từ 工作.
+X 我/妹妹/还/没/吃/午饭/呢 # 还没 + động từ + 呢: vẫn chưa làm; 还 đứng trước 没.
+X 学校/前/有/一个/大/医院 # Câu tồn tại: nơi chốn 学校前 + 有 + số lượng + danh từ.
+D Mẹ của Lưu Minh
+¶ 刘明的妈妈是医生。她的医院很大，病人非常多，医生们很忙。
+¶ 星期三下午一点半，刘明去医院。妈妈很忙，还没吃午饭。刘明：“妈妈，你还没吃饭吗？我们去吃包子吧。”妈妈：“我现在不能去，病人太多。”
+¶ 胡医生：“刘明，你好！你妈妈今天很忙，你们三点去吃饭吧。”刘明：“好，谢谢您！”三点，刘明和妈妈去医院前的包子店吃饭。
+? Mẹ của Lưu Minh làm nghề gì? :: 老师 ;; *医生 ;; 病人 # Đoạn 1: 刘明的妈妈是医生.
+? Vì sao lúc một giờ rưỡi mẹ Lưu Minh chưa đi ăn được? :: Vì mẹ đã ăn trưa rồi ;; *Vì bệnh nhân quá đông, mẹ còn đang làm việc ;; Vì mẹ không thích bánh bao # Đoạn 2: mẹ nói 我现在不能去，病人太多; bài nói mẹ 没吃午饭, không phải đã ăn.
+?? 刘明和妈妈三点去吃饭。 :: Đ # Đoạn 3: bác sĩ Hồ bảo ba giờ đi ăn, và đúng 三点 hai mẹ con đi ăn bánh bao.
+?= Từ lúc Lưu Minh đến bệnh viện đến lúc hai mẹ con đi ăn là bao nhiêu phút? Gõ bằng chữ Hán. => 九十分钟 / 九十 # Lưu Minh đến lúc 一点半 (1:30), đi ăn lúc 三点 (3:00): 90 phút.
+?~ 他们去哪儿吃饭？ => 他们去医院前的包子店。 :: [包子] [医院前|医院] # Đoạn 3: hai mẹ con đi quán bánh bao trước bệnh viện (医院前的包子店).
+?~ Bệnh viện mẹ Lưu Minh làm việc thế nào? Trả lời bằng tiếng Trung. => 医院很大，病人非常多。 :: [大] [多] # Đoạn 1: 她的医院很大，病人非常多; cần nêu hai ý: lớn và đông bệnh nhân.
+S 这个医院很多病人。 => 这个医院病人很多。 / 这个医院有很多病人。 # Tiếng Việt nói “bệnh viện này rất nhiều bệnh nhân”; tiếng Trung phải có 有 (有很多病人) hoặc để 很多 làm vị ngữ (病人很多).
+S 刘明的爸爸是很忙。 => 刘明的爸爸很忙。 / 刘明的爸爸非常忙。 # Tính từ 忙 làm vị ngữ không cần 是.
+S 我姐姐是医生胡的病人。 => 我姐姐是胡医生的病人。 # Họ đứng trước chức danh: 胡医生, không nói 医生胡 như tiếng Việt “bác sĩ Hồ”.
+V Dùng 还没……呢 (vẫn chưa) :: 我吃饭。 => 我还没吃饭呢。 # 还没 đặt trước động từ, 呢 ở cuối câu: việc vẫn chưa xảy ra.
+V Thêm 在医院 vào đúng chỗ trong câu :: 我爸爸工作。 => 我爸爸在医院工作。 # 在 + nơi chốn đứng giữa chủ ngữ và động từ.
+T Bác sĩ Hồ vẫn chưa ăn cơm. => 胡医生还没吃饭{呢|}。 / 小胡还没吃饭{呢|}。 # “Vẫn chưa” là 还没, đứng trước động từ; 呢 cuối câu có thể có hoặc không.
+T Bố của Lưu Minh làm việc ở đâu? => 刘明的爸爸在哪儿工作？ # Hỏi nơi chốn: 在哪儿 đứng trước động từ 工作; có từ để hỏi thì không thêm 吗.
+T Hôm nay bệnh nhân không đông, bác sĩ không bận lắm. => 今天病人不多，医生不{太|很}忙。 # “Không đông” là 不多; “không bận lắm” là 不太忙; tính từ làm vị ngữ không cần 是.
+T Anh trai tôi cũng làm việc ở bệnh viện. => 我哥哥也在医院工作。 # 也 đứng sau chủ ngữ, trước 在医院; 在 + nơi chốn trước động từ 工作.
+W Viết về một người thân: người đó làm việc ở đâu, nơi đó lớn không, có đông người không, người đó có bận không, đã ăn cơm chưa. :: 医生,工作,大,多,病人,饭

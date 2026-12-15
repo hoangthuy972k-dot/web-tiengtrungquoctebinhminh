@@ -184,14 +184,14 @@ const phieuChoEm = (rows) => rows.map((r) => {
 const khoangCau = (it) => (it.tu != null || it.den != null ? 'câu ' + (it.tu != null ? it.tu : '…') + '–' + (it.den != null ? it.den : '…') : 'cả bài');
 
 // De on: 'Bài 3 (khóa 1, 2) + ôn Bài 2' — nguon = ['3.1', '3.2', '2.1', …], bai lon nhat la bai dang hoc
-function tenNguon(nguon) {
+function tenNguon(nguon, cap) {
   const theo = {};
   (nguon || []).forEach((x) => { const p = x.split('.'); (theo[p[0]] = theo[p[0]] || []).push(Number(p[1])); });
-  const ds = Object.keys(theo).map(Number).sort((a, b) => b - a).map((b) => 'Bài ' + b + (theo[b].length < 4 ? ' (khóa ' + theo[b].sort().join(', ') + ')' : ''));
+  const ds = Object.keys(theo).map(Number).sort((a, b) => b - a).map((b) => 'Bài ' + b + (theo[b].length < (cap ? khoaBai(cap, b).length : 4) ? ' (khóa ' + theo[b].sort().join(', ') + ')' : ''));
   if (ds.length > 3) return ds[0] + ' + ôn ' + (ds.length - 1) + ' bài trước';
   return ds[0] + (ds.length > 1 ? ' + ôn ' + ds.slice(1).join(', ') : '');
 }
-const TEN_CAP = { hsk3: 'HSK 3' };
+const TEN_CAP = deOn.TEN_CAP;
 const cauDe = (it) => deOn.layCau(it.cap, it.cau || []);
 const PHUT = { G: 0.5, X: 1, D: 9, S: 1.2, V: 1.3, T: 1.5, W: 7 };
 const phutDe = (ds) => Math.max(5, Math.round(ds.reduce((t, c) => t + (c.loai === 'C' ? 3 : PHUT[c.loai]), 0) / 5) * 5);
@@ -200,12 +200,16 @@ const TU_KHOA = new Map();
 function khoaBai(cap, so) {
   const k = cap + '-' + so;
   if (TU_KHOA.has(k)) return TU_KHOA.get(k);
-  const ra = [1, 2, 3, 4].map((i) => ({ k: i, ten: '', tu: [] }));
+  // cac bai khoa co trong kho (HSK 4 cu co 5 bai khoa, HSK 5–6 moi bai 1 bai khoa)
+  const kk = deOn.kho()[cap];
+  const so_k = kk ? [...new Set([...kk.cau.values()].filter((c) => c.khoa.split('.')[0] === String(so)).map((c) => Number(c.khoa.split('.')[1])))].sort((a, b) => a - b) : [];
+  const ra = (so_k.length ? so_k : [1, 2, 3, 4]).map((i) => ({ k: i, ten: '', tu: [] }));
+  const theoK = (i) => ra.filter((x) => x.k === i)[0];
   try {
     const sb = { window: {}, document: { addEventListener() {}, querySelector() { return null; } } };
-    vm.runInNewContext(fs.readFileSync(path.join(PUB, 'js', cap + '-bai-' + so + '-data.js'), 'utf8') + '\n;this.__v = vocabData; this.__d = dialogData;', sb, { timeout: 3000 });
-    sb.__v.forEach((v) => { if (ra[v.lesson - 1]) ra[v.lesson - 1].tu.push(String(v.zh)); });
-    sb.__d.forEach((d, i) => { if (ra[i]) ra[i].ten = String(d.scene || ''); });
+    vm.runInNewContext(fs.readFileSync(path.join(PUB, 'js', deOn.tienToBai(cap) + so + '-data.js'), 'utf8') + '\n;this.__v = vocabData; this.__d = dialogData;', sb, { timeout: 3000 });
+    sb.__v.forEach((v) => { const x = theoK(Number(v.lesson) || 1); if (x) x.tu.push(String(v.zh)); });
+    sb.__d.forEach((d, i) => { const x = theoK(i + 1); if (x) x.ten = String(d.scene || d.title || ''); });
   } catch (e) { console.error('de-on: khong doc duoc tu vung', k, e.message); }
   TU_KHOA.set(k, ra);
   return ra;
@@ -213,13 +217,13 @@ function khoaBai(cap, so) {
 
 // Tu dien cua ca cap (pinyin, nghia, Han Viet) — giai thich cau go chu / dien tu sau khi nop de on
 const TU_DIEN = new Map();
-const CAP_DUOI = { hsk3: ['hsk3', 'hsk2', 'hsk1'], hsk2: ['hsk2', 'hsk1'] };
-const TEN_CAP_TU = { hsk1: 'HSK 1', hsk2: 'HSK 2', hsk3: 'HSK 3' };
+const CAP_DUOI = deOn.CAP_DUOI;
+const TEN_CAP_TU = deOn.TEN_CAP;
 function tuDien(cap) {
   if (TU_DIEN.has(cap)) return TU_DIEN.get(cap);
   const m = new Map();
   for (const cd of CAP_DUOI[cap] || [cap]) for (let so = 1; so <= 40; so++) {
-    const f = path.join(PUB, 'js', (cd === 'hsk2' ? '' : cd + '-') + 'bai-' + so + '-data.js'); // HSK 2 cu: bai-N-data.js
+    const f = path.join(PUB, 'js', deOn.tienToBai(cd) + so + '-data.js'); // HSK 2 cu: bai-N-data.js
     if (!fs.existsSync(f)) continue;
     try {
       const sb = { window: {}, document: { addEventListener() {}, querySelector() { return null; } } };
@@ -252,7 +256,7 @@ function tenBt(it) {
     const tu = (it.tu || []).map((t) => t.zh);
     return 'Chép chữ Hán: ' + (tu.slice(0, 6).join(', ') + (tu.length > 6 ? '…' : '')) + ' (mỗi chữ ' + (it.dong || 3) + ' dòng)';
   }
-  if (it.loai === 'de-on') return 'Đề ôn ' + (TEN_CAP[it.cap] || it.cap) + ': ' + tenNguon(it.nguon);
+  if (it.loai === 'de-on') return 'Đề ôn ' + (TEN_CAP[it.cap] || it.cap) + ': ' + tenNguon(it.nguon, it.cap);
   return it.tieuDe || 'Bài tập nộp ảnh';
 }
 
@@ -725,7 +729,7 @@ const ketQuaDe = (ds, tl, kq, them, cap) => Object.assign({ tl, ct: kq.ct, phan:
     if (!f) return;
     const ds = cauDe(f.it);
     const n = await layNop(f.it.id, req.user.id);
-    const out = { id: f.it.id, ten: tenBt(f.it), han: f.it.han, ghiChu: f.it.ghiChu || '', phut: phutDe(ds), soCau: deOn.soCau(ds), cau: ds.map(deOn.choEm), tenLoai: deOn.TEN_LOAI, nguongChu: deOn.NGUONG_CHU, nop: null };
+    const out = { id: f.it.id, ten: tenBt(f.it), han: f.it.han, ghiChu: f.it.ghiChu || '', phut: phutDe(ds), soCau: deOn.soCau(ds), cau: ds.map(deOn.choEm), tenLoai: deOn.TEN_LOAI, nguongChu: deOn.nguongCua(f.it.cap), nop: null };
     if (n && n.tt === 'lam-lai') out.nhan = n.nx || 'Cô muốn em làm lại đề này.';
     else if (n && n.kq) out.nop = ketQuaDe(ds, n.tl || {}, deOn.cham(ds, n.tl || {}, n.kq.sua), { diem: n.diem, nx: n.nx || '', luc: n.nopLuc, lan: n.kq.lan || 1, cao: n.kq.cao == null ? n.diem : n.kq.cao }, f.it.cap);
     res.json(out);
@@ -897,9 +901,9 @@ const ketQuaDe = (ds, tl, kq, them, cap) => Object.assign({ tl, ct: kq.ct, phan:
     const kho = deOn.kho();
     res.json({
       loai: deOn.LOAI, tenLoai: deOn.TEN_LOAI,
-      cap: Object.keys(kho).map((cap) => ({
+      cap: deOn.CAP.filter((cap) => kho[cap]).map((cap) => ({
         cap, ten: TEN_CAP[cap] || cap,
-        bai: kho[cap].bai.map((so) => { const m = MUC['/lessons/' + cap + '-bai-' + so + '.html']; return { so, url: m ? m.url : '', ten: m ? m.ten : '', zh: m ? m.zh : '', khoa: khoaBai(cap, so) }; }),
+        bai: kho[cap].bai.map((so) => { const m = MUC['/lessons/' + deOn.tienToBai(cap) + so + '.html']; return { so, url: m ? m.url : '', ten: m ? m.ten : '', zh: m ? m.zh : '', khoa: khoaBai(cap, so) }; }),
       })),
     });
   }));

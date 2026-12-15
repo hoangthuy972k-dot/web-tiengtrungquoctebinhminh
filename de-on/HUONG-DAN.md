@@ -37,3 +37,23 @@ Mỗi bài khóa có đủ: `G` 6, `C` 1 (5 chỗ trống + 2 từ thừa), `X` 
 8. Nhân vật theo sách: 小丽, 小刚, 周明, 周太太, 小明… Không để lại nháp, dấu ba chấm bỏ dở hay câu tự sửa trong file.
 
 Soạn xong chạy `node tools/kiem-de-on.js <số bài> --mem`: dòng `TU LA` là từ chưa học (phải sửa), dòng `(mem)` là chữ lẻ cần tự xem lại có đúng là từ đã học không.
+
+## Các cấp khác (mở rộng 2026-12-16)
+
+Tên file theo cấp: `yct-N`, `hsk1-N` (HSK 1 cũ), `hsk2-N` (HSK 2 cũ, dữ liệu web là `bai-N-data.js`), `hsk3-N`, `hsk4-N`, `hsk5-N`, `hsk6-N`, `hsk1v3-N`, `hsk2v3-N`, `hsk3v3-N`, `hsk4v3-N`.
+Số bài khóa của một bài = số mục trong `dialogData` của file dữ liệu bài đó (trường `lesson` của từ vựng cho biết từ thuộc bài khóa nào). Kiểm tra: `node tools/kiem-de-on.js <cấp> <số bài> --mem`.
+"Từ đã học" = toàn bộ từ của các cấp dưới cùng bộ sách (3.0 tính theo 3.0, sách cũ tính theo sách cũ) + từ các bài trước của cấp này + từ các bài khóa trước và bài khóa đang soạn.
+
+| Cấp | Bài đọc `D` | Đoạn `W` tối thiểu | Số câu mỗi bài khóa |
+|---|---|---|---|
+| YCT | 80–150 chữ, 2–3 đoạn, câu rất ngắn | 15 chữ | chuẩn (G6 C1 X4 D1 S3 V2 T4 W1) |
+| HSK 1, HSK 1 (3.0) | 100–200 chữ, 2–3 đoạn | 20 chữ | chuẩn |
+| HSK 2, HSK 2 (3.0) | 180–320 chữ, 3 đoạn | 30 chữ | chuẩn |
+| HSK 3, HSK 3 (3.0) | như phần trên (300–520 chữ) | 50 chữ | chuẩn |
+| HSK 4, HSK 4 (3.0) | 400–600 chữ, 4 đoạn | 80 chữ | chuẩn |
+| HSK 5 (mỗi bài 1 bài khóa) | 2 bài đọc, mỗi bài 500–700 chữ | 100 chữ | G10 C2 X6 D2 S5 V3 T6 W2 |
+| HSK 6 (mỗi bài 1 bài khóa) | 2 bài đọc, mỗi bài 600–800 chữ | 120 chữ | G10 C2 X6 D2 S5 V3 T6 W2 |
+
+Cấp thấp (YCT, HSK 1, HSK 2): câu ngắn, chỉ dùng ngữ pháp đã học; câu hỏi `?~` có thể là câu trả lời ngắn một vế; `S` chọn lỗi người Việt hay mắc ở cấp đó (trật tự thời gian / nơi chốn, 是 thừa, lượng từ, 不/没, 吗 với từ để hỏi…). Cấp cao (HSK 4–6): bài đọc có lập luận, quan điểm, chi tiết suy luận; `V` dùng cấu trúc của bài (连…也, 既…又, 不管…都…).
+Nhân vật: dùng tên nhân vật của chính bộ sách cấp đó (xem `dialogData`).
+Tên riêng mới (tên người, địa danh) khai báo ở đầu file bằng một dòng `% ten: 王方 李明 长城`. Dòng bắt đầu bằng `%` là ghi chú, máy bỏ qua.

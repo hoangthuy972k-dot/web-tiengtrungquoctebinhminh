@@ -16,7 +16,8 @@
   function xao(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function soCau(c) { return c.so || 1; }
 
-  function moi(it) { it.cap = 'hsk3'; it.nguon = []; it.cau = []; it.so = Object.assign({}, MUC.vua[1]); it.on = 40; }
+  function capNho() { try { return localStorage.getItem('hyv_deo_cap') || 'hsk3'; } catch (e) { return 'hsk3'; } }
+  function moi(it) { it.cap = capNho(); it.nguon = []; it.cau = []; it.so = Object.assign({}, MUC.vua[1]); it.on = 40; }
   function cap(it) { return KHO && (KHO.cap.filter(function (c) { return c.cap === it.cap; })[0] || KHO.cap[0]); }
   function kho(it) { var o = []; (it.nguon || []).forEach(function (k) { o = o.concat(CAU[it.cap + '|' + k] || []); }); return o; }
   function cauCua(it, ma) { return kho(it).filter(function (c) { return c.ma === ma; })[0]; }
@@ -76,7 +77,10 @@
     if (it.coNop) return '<p class="kh-a-nho">Đề này đã có em làm nên không đổi câu hỏi nữa. Cô vẫn sửa được hạn nộp và lời dặn. Muốn giao câu khác, cô thêm một đề mới.</p>' + veCauDe(it, i, true);
     it.so = it.so || Object.assign({}, MUC.vua[1]); if (it.on == null) it.on = 40;
     var tich = {}; it.nguon.forEach(function (k) { tich[k] = 1; });
-    var h = '<div class="deoa" data-deoa="' + i + '"><p class="deoa-b">1. Tích bài khóa đã học</p><div class="deoa-bai">' + c.bai.map(function (b) {
+    if (c.cap !== it.cap) it.cap = c.cap;
+    var h = '<div class="deoa" data-deoa="' + i + '">' + (KHO.cap.length > 1 ? '<p class="deoa-b">Cấp</p><div class="deoa-muc deoa-cap">' + KHO.cap.map(function (x) {
+      return '<button type="button" class="kh-a-chip' + (x.cap === c.cap ? ' is-chon' : '') + '" data-cap="' + x.cap + '" aria-pressed="' + (x.cap === c.cap) + '">' + esc(x.ten) + '</button>';
+    }).join('') + '</div>' : '') + '<p class="deoa-b">1. Tích bài khóa đã học</p><div class="deoa-bai">' + c.bai.map(function (b) {
       var ca = b.khoa.every(function (k) { return tich[b.so + '.' + k.k]; });
       return '<div class="deoa-hang"><button type="button" class="deoa-ten" data-cabai="' + b.so + '" aria-pressed="' + ca + '" title="Tích / bỏ cả bài"><b>Bài ' + b.so + '</b> ' + zh(b.zh) + '</button><div class="deoa-khoa">' +
         b.khoa.map(function (k) { var m = b.so + '.' + k.k; return '<button type="button" data-khoa="' + m + '" aria-pressed="' + !!tich[m] + '" title="' + esc('Bài khóa ' + k.k + ': ' + k.ten + '\n' + k.tu.join('、')) + '" aria-label="Bài ' + b.so + ' bài khóa ' + k.k + '">' + k.k + '</button>'; }).join('') + '</div></div>';
@@ -143,11 +147,18 @@
     }
     var doiNguon = function () { it.canSoan = true; taiCau(it, o.api).then(o.veLai, loi); };
     var khi = function (s, f) { $all(s, fs).forEach(function (b) { b.addEventListener('click', function () { f(b); }); }); };
+    khi('[data-cap]', function (b) {
+      var v = b.getAttribute('data-cap'); if (v === it.cap) return;
+      it.cap = v; it.nguon = []; it.cau = []; it.cuon = null; it.canSoan = false;
+      try { localStorage.setItem('hyv_deo_cap', v); } catch (e) { /* bo qua */ }
+      o.veLai();
+    });
     khi('[data-khoa]', function (b) { var k = b.getAttribute('data-khoa'), j = it.nguon.indexOf(k); if (j >= 0) it.nguon.splice(j, 1); else it.nguon.push(k); doiNguon(); });
     khi('[data-cabai]', function (b) {
       var n = b.getAttribute('data-cabai'), ca = b.getAttribute('aria-pressed') === 'true';
       it.nguon = it.nguon.filter(function (k) { return k.split('.')[0] !== n; });
-      if (!ca) [1, 2, 3, 4].forEach(function (k) { it.nguon.push(n + '.' + k); });
+      var bb = cap(it).bai.filter(function (x) { return String(x.so) === n; })[0];
+      if (!ca) (bb ? bb.khoa.map(function (k) { return k.k; }) : [1, 2, 3, 4]).forEach(function (k) { it.nguon.push(n + '.' + k); });
       doiNguon();
     });
     khi('[data-muc]', function (b) { it.so = Object.assign({}, MUC[b.getAttribute('data-muc')][1]); it.canSoan = true; o.veLai(); });

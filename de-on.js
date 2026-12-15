@@ -7,7 +7,20 @@ const DIR = path.join(__dirname, 'de-on');
 
 const LOAI = ['G', 'C', 'X', 'D', 'S', 'V', 'T', 'W'];
 const TEN_LOAI = { G: 'Gõ chữ Hán theo pinyin', C: 'Điền từ vào đoạn văn', X: 'Xếp thành câu', D: 'Đọc hiểu', S: 'Sửa câu sai', V: 'Viết lại câu', T: 'Dịch sang tiếng Trung', W: 'Viết đoạn ngắn' };
-const NGUONG_CHU = 50; // doan ngan: so chu toi thieu
+const NGUONG_CHU = 50; // doan ngan: so chu toi thieu (HSK 3)
+// Cac cap co kho de on (2026-12-16: mo rong ra moi cap). Thu tu = thu tu hien trong trinh soan.
+const CAP = ['yct', 'hsk1', 'hsk2', 'hsk3', 'hsk4', 'hsk5', 'hsk6', 'hsk1v3', 'hsk2v3', 'hsk3v3', 'hsk4v3'];
+const TEN_CAP = { yct: 'YCT', hsk1: 'HSK 1', hsk2: 'HSK 2', hsk3: 'HSK 3', hsk4: 'HSK 4', hsk5: 'HSK 5', hsk6: 'HSK 6', hsk1v3: 'HSK 1 (3.0)', hsk2v3: 'HSK 2 (3.0)', hsk3v3: 'HSK 3 (3.0)', hsk4v3: 'HSK 4 (3.0)' };
+const NGUONG_CAP = { yct: 15, hsk1: 20, hsk1v3: 20, hsk2: 30, hsk2v3: 30, hsk3: 50, hsk3v3: 50, hsk4: 80, hsk4v3: 80, hsk5: 100, hsk6: 120 };
+const nguongCua = (cap) => NGUONG_CAP[cap] || NGUONG_CHU;
+// file du lieu bai hoc cua cap (HSK 2 cu: bai-N-data.js)
+// cap duoi: tu vung da hoc truoc cap nay (tu dien giai thich + kiem tra tu la)
+const CAP_DUOI = {
+  yct: ['yct'], hsk1: ['hsk1'], hsk2: ['hsk2', 'hsk1'], hsk3: ['hsk3', 'hsk2', 'hsk1'], hsk4: ['hsk4', 'hsk3', 'hsk2', 'hsk1'],
+  hsk5: ['hsk5', 'hsk4', 'hsk3', 'hsk2', 'hsk1'], hsk6: ['hsk6', 'hsk5', 'hsk4', 'hsk3', 'hsk2', 'hsk1'],
+  hsk1v3: ['hsk1v3'], hsk2v3: ['hsk2v3', 'hsk1v3'], hsk3v3: ['hsk3v3', 'hsk2v3', 'hsk1v3'], hsk4v3: ['hsk4v3', 'hsk3v3', 'hsk2v3', 'hsk1v3'],
+};
+const tienToBai = (cap) => (cap === 'hsk2' ? 'bai-' : cap + '-bai-');
 
 /* ---------- doc kho ---------- */
 // {a|b|} -> mo rong thanh moi cach viet
@@ -54,10 +67,11 @@ const tachGiai = (s) => { const i = s.lastIndexOf(' # '); return i < 0 ? [s.trim
 function docFile(noiDung, tenFile) {
   const cau = [];
   let khoa = '', dem = {}, doc = null;
+  const capFile = (/^([a-z0-9]+)-\d+\.txt$/.exec(tenFile || '') || [])[1] || '';
   const loi = (n, t) => { throw new Error(tenFile + ':' + (n + 1) + ' ' + t); };
   noiDung.split(/\r?\n/).forEach((dong, n) => {
     const d = dong.trim();
-    if (!d) return;
+    if (!d || d[0] === '%') return; // % = ghi chu (vd '% ten: 王方 李明' khai bao ten rieng cho tools/kiem-de-on.js)
     if (d[0] === '#') { khoa = d.slice(1).trim(); if (!/^\d+\.\d+$/.test(khoa)) loi(n, 'ma bai khoa sai'); dem = {}; doc = null; return; }
     if (!khoa) loi(n, 'thieu #bai.khoa');
     if (d[0] === '¶') { if (!doc) loi(n, 'doan van khong co tieu de D'); doc.doan.push(d.slice(1).trim()); return; }
@@ -94,7 +108,7 @@ function docFile(noiDung, tenFile) {
       return;
     }
     dem[k] = (dem[k] || 0) + 1;
-    const c = { ma: khoa + '.' + k + dem[k], khoa, loai: k, giai };
+    const c = { ma: khoa + '.' + k + dem[k], khoa, loai: k, giai, cap: capFile };
     if (k === 'G') {
       const g = /^(.*)\[([^|\]]+)\|([^\]]+)\](.*)$/.exec(than);
       if (!g) loi(n, 'thieu [chu|pinyin]');
@@ -196,8 +210,9 @@ function chamDoan(c, v, baiDoc) {
   const dung = c.tu.filter((w) => s.indexOf(w) >= 0);
   const can = Math.min(4, c.tu.length);
   const khac = new Set(s.match(/[㐀-鿿]/g) || []).size;
-  let r = n ? (Math.min(1, n / NGUONG_CHU) + Math.min(1, dung.length / can)) / 2 : 0;
-  const ghi = [n + '/' + NGUONG_CHU + ' chữ', 'dùng ' + dung.length + '/' + can + ' từ cần có' + (dung.length ? ' (' + dung.join('、') + ')' : '')];
+  const nguong = nguongCua(c.cap);
+  let r = n ? (Math.min(1, n / nguong) + Math.min(1, dung.length / can)) / 2 : 0;
+  const ghi = [n + '/' + nguong + ' chữ', 'dùng ' + dung.length + '/' + can + ' từ cần có' + (dung.length ? ' (' + dung.join('、') + ')' : '')];
   if (n >= 20 && khac / n < 0.3) { r *= 0.3; ghi.push('chữ lặp lại quá nhiều'); }
   const nn = chuan(s), bd = chuan(baiDoc);
   let chep = false;
@@ -515,4 +530,4 @@ function thongKe(ds, bai) {
 }
 const soCau = (ds) => ds.reduce((s, c) => s + (c.loai === 'C' ? c.da.length : c.loai === 'D' ? c.cau.length : 1), 0);
 
-module.exports = { soatDoan, chiLoi, LOAI, TEN_LOAI, NGUONG_CHU, kho, docFile, layCau, choEm, dapAn, sachTl, cham, bangO, thongKe, oCua, mauCua, soCau, soChu, chuan, DIR };
+module.exports = { CAP, CAP_DUOI, TEN_CAP, nguongCua, tienToBai, soatDoan, chiLoi, LOAI, TEN_LOAI, NGUONG_CHU, kho, docFile, layCau, choEm, dapAn, sachTl, cham, bangO, thongKe, oCua, mauCua, soCau, soChu, chuan, DIR };

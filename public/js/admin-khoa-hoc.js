@@ -383,7 +383,7 @@
   // de on: may da cham; the chi de mo bai lam (co doc doan van, sua diem tung cau)
   function veTheDe(x) {
     return '<article class="kh-a-cham"><div class="kh-a-cham-dau"><div><b class="kh-a-ten">' + esc(x.ten) + '</b> <span class="tr-muted">· buổi ' + ngayNgan(x.ngay) + '</span>' + (x.muon ? ' <span class="kh-a-so is-lai">nộp muộn</span>' : '') + '</div>' +
-      (x.tt === 'lam-lai' ? '<span class="kh-a-so is-lai">↺ Đã yêu cầu làm lại</span>' : '<span class="kh-a-so ' + (x.tuDong ? 'is-cho' : 'is-xong') + '">' + diemDep(x.diem) + '/10' + (x.tuDong ? ' · cô đọc đoạn văn' : '') + '</span>') + '</div>' +
+      (x.tt === 'lam-lai' ? '<span class="kh-a-so is-lai">↺ Đã yêu cầu làm lại</span>' : '<span class="kh-a-so ' + (x.tuDong ? 'is-cho' : 'is-xong') + '">' + diemDep(x.diem) + '/10' + (x.tuDong ? ' · cần xem' : '') + '</span>') + '</div>' +
       '<p class="kh-a-btten">📝 ' + esc(x.btTen) + '</p><div class="kh-a-luu"><button type="button" class="btn btn-primary" data-mode="' + esc(x.bt + '|' + x.hs) + '">Mở bài làm</button></div></article>';
   }
   function moDe(bt, hs) {

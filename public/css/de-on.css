@@ -133,3 +133,8 @@ p.deo-hoi:not([lang]) { font-size: 1.08rem; line-height: 1.6; }
 .deo-cau.is-nhay { box-shadow: 0 0 0 4px var(--kh-vang); transition: box-shadow .3s; }
 @media (max-width: 420px) { .deo-s dl { grid-template-columns: 1fr; gap: 2px; } .deo-s dt { margin-top: 6px; } }
 @media (prefers-reduced-motion: reduce) { .deo-cau.is-nhay { transition: none; } }
+.deo-s-loi ul { margin: 0; padding-left: 1.1em; }
+.deo-s-loi li { margin: 2px 0; }
+.deo-s-loi p { margin: 6px 0 0; color: var(--kh-xanh); font-weight: 600; }
+.deo-s-loi, .deo-s-qt { font-size: .95rem; }
+.deo-s-qt { color: var(--kh-tim); }

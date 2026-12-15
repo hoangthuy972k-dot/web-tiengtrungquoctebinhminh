@@ -129,7 +129,7 @@
     } else if (c.loai === 'W') {
       h = dau(c.ma) + '<p class="deo-hoi">' + soO(n) + e(c.hoi) + '</p><p class="deo-phu">Viết ít nhất ' + X.d.nguongChu + ' chữ, dùng ít nhất ' + Math.min(4, c.tu.length) + ' từ dưới đây.</p>' +
         '<div class="deo-goi" lang="zh-CN">' + c.tu.map(function (w) { return '<span data-vt="' + e(w) + '">' + e(w) + '</span>'; }).join('') + '</div>' + oGo(c.ma, n, 6) + (X.kq ? '' : '<p class="deo-phu" data-dem-chu="' + c.ma + '"></p>') + cham(c.ma) +
-        (X.kq && daLam(c.ma) ? '<p class="deo-phu">Máy mới đếm chữ và từ. Cô sẽ đọc lại đoạn văn và có thể chỉnh điểm phần này.</p>' : '') + '</div>';
+        (X.kq && daLam(c.ma) ? '<p class="deo-phu">Máy chấm đoạn văn theo số chữ và các từ gợi ý em đã dùng.</p>' : '') + '</div>';
       stt = n;
     } else { // S, V, T
       h = dau(c.ma) + (c.yc ? '<p class="deo-yc">' + e(c.yc) + '</p>' : '') + '<p class="deo-hoi"' + (c.loai === 'T' ? '' : ' lang="zh-CN"') + '>' + soO(n) + e(c.hoi) + '</p>' + oGo(c.ma, n) + cham(c.ma) + '</div>';
@@ -159,6 +159,8 @@
     });
     return h + (mo ? '</mark>' : '');
   }
+  // chữ Hán trong câu tiếng Việt -> bọc lang=zh
+  function zhTrong(s) { return X.esc(s).replace(/[㐀-鿿「」]+/g, function (m) { return '<span lang="zh-CN">' + m + '</span>'; }); }
   function zhHay(s) { return /[㐀-鿿]/.test(s) ? zh(s) : X.esc(s); }
   // Danh sách ô sai theo thứ tự câu trong đề: { ma, n, c, q, i }
   function oSai() {
@@ -166,7 +168,7 @@
     X.d.cau.forEach(function (c) {
       if (c.loai === 'C') c.manh.slice(1).forEach(function (_, i) { stt++; var ma = c.ma + '_' + i; if (k.ct[ma] && k.ct[ma].r < 1) ra.push({ ma: ma, n: stt, c: c, i: i }); });
       else if (c.loai === 'D') c.cau.forEach(function (q) { stt++; if (k.ct[q.ma] && k.ct[q.ma].r < 1) ra.push({ ma: q.ma, n: stt, c: c, q: q }); });
-      else { stt++; if (k.ct[c.ma] && k.ct[c.ma].r < 1) ra.push({ ma: c.ma, n: stt, c: c }); }
+      else { stt++; if (k.ct[c.ma] && (k.ct[c.ma].r < 1 || (c.loai === 'W' && (k.chiLoi || {})[c.ma]))) ra.push({ ma: c.ma, n: stt, c: c }); }
     });
     return ra;
   }
@@ -190,18 +192,23 @@
         var ct = k.ct[o.ma] || {}, a = k.dapAn[o.ma] || {}, v = X.tl[o.ma], chon = o.q && o.q.k === 'chon';
         var em = v == null || String(v).trim() === '' ? '' : chon ? (o.q.pa[v] || '') : String(v);
         var viet = !chon && o.i == null && o.c.loai !== 'G';
-        var giai = [];
+        var cl = (k.chiLoi || {})[o.ma], giai = [];
         if (a.giai) giai.push(e(a.giai));
         if (a.tu) giai.push(zh(a.mau) + ' <i>' + e(a.tu.py) + '</i>: ' + e(a.tu.vn) + (a.tu.hv ? ' · Hán Việt: ' + e(a.tu.hv) : '') + (a.tu.bai ? ' · từ mới ' + e(a.tu.bai) : '') + '.');
         if (ct.ghi) giai.push(e(ct.ghi));
-        if (o.c.loai === 'W') giai.push('Cô sẽ đọc lại đoạn văn của em và có thể chỉnh điểm phần này.');
+        if (o.c.loai === 'W' && ct.r < 1) giai.push('Muốn được trọn điểm: viết ít nhất ' + X.d.nguongChu + ' chữ, dùng ít nhất ' + Math.min(4, o.c.tu.length) + ' từ gợi ý (' + zh(o.c.tu.join('、')) + '), tự viết, không chép bài đọc.');
         if (!giai.length && viet && em) giai.push('So câu của em với đáp án đúng ở trên rồi viết lại cả câu một lần cho nhớ.');
         return '<li class="deo-s ' + (ct.r > 0 ? 'is-nua' : 'is-sai') + '">' +
-          '<div class="deo-s-dau"><b>Câu ' + o.n + '</b><span>' + e(TEN_NGAN[o.c.loai] || '') + '</span><em>' + (ct.r > 0 ? 'Được ' + Math.round(ct.r * 100) + '% điểm' : 'Sai') + '</em></div>' +
+          '<div class="deo-s-dau"><b>Câu ' + o.n + '</b><span>' + e(TEN_NGAN[o.c.loai] || '') + '</span><em>' + (ct.r >= 1 ? 'Đủ điểm · còn lỗi cần sửa' : ct.r > 0 ? 'Được ' + Math.round(ct.r * 100) + '% điểm' : 'Sai') + '</em></div>' +
           '<p class="deo-s-de">' + deCua(o) + '</p>' +
           '<dl>' +
             '<dt>Em trả lời</dt><dd class="deo-s-em">' + (em ? zhHay(em) : '<i>(bỏ trống)</i>') + '</dd>' +
             (o.c.loai === 'W' ? '' : '<dt>Đáp án đúng</dt><dd class="deo-s-dung" lang="zh-CN">' + (viet && em ? toKhac(a.mau, em) : zhHay(a.mau || '')) + '</dd>') +
+            (cl && cl.doan ? '<dt>Máy chỉ lỗi</dt><dd class="deo-s-loi"><ul>' + cl.loi.map(function (l) { return '<li>' + zhTrong(l) + '</li>'; }).join('') + '</ul><small class="deo-phu">Máy bắt các lỗi hay gặp; lỗi khác có thể máy chưa nhận ra.</small></dd>' +
+              '<dt>Đoạn văn sửa lại</dt><dd class="deo-s-dung" lang="zh-CN">' + toKhac(cl.sua, em) + '</dd>' : '') +
+            (cl && !cl.doan && cl.loi.length ? '<dt>Máy chỉ lỗi</dt><dd class="deo-s-loi"><ul>' + cl.loi.map(function (l) { return '<li>' + zhTrong(l) + '</li>'; }).join('') + '</ul>' +
+              (cl.sua && boDau(cl.sua) !== boDau(a.mau) ? '<p>Sửa câu của em thành: ' + zh(cl.sua) + '</p>' : '') + '</dd>' : '') +
+            (cl && cl.qt.length ? '<dt>Quy tắc</dt><dd class="deo-s-qt">' + cl.qt.map(zhTrong).join('<br>') + '</dd>' : '') +
             (a.khac && a.khac.length ? '<dt>Cũng đúng</dt><dd class="deo-s-khac">' + a.khac.map(zhHay).join('<br>') + '</dd>' : '') +
             (giai.length ? '<dt>Giải thích</dt><dd class="deo-s-giai">' + giai.join('<br>') + '</dd>' : '') +
           '</dl>' +

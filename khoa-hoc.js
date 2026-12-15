@@ -534,7 +534,7 @@ module.exports = function (app, o) {
       muon: !!n.nopLuc && n.nopLuc > han, anhXoa: !!n.anhXoa,
     };
     if (n.tt === 'nhap' && quaHan) s.quaHan = true;
-    if (it.loai === 'de-on' && n.kq) { s.dung = n.kq.dung; s.tong = n.kq.tong; s.lan = n.kq.lan || 1; s.cao = n.kq.cao == null ? n.diem : n.kq.cao; s.coDoc = !!n.tuDong; }
+    if (it.loai === 'de-on' && n.kq) { s.dung = n.kq.dung; s.tong = n.kq.tong; s.lan = n.kq.lan || 1; s.cao = n.kq.cao == null ? n.diem : n.kq.cao; s.coDoc = false; }
     if (it.loai === 'sbt-giay' && n.tl && n.kq) {
       // Sau khi nop: em thay cau nao sai; dap an dung chi hien khi da cham xong (lam lai thi chua lo dap an)
       s.ketQua = {
@@ -713,7 +713,13 @@ module.exports = function (app, o) {
     if (!f || !lop || f.buoi.lop !== lop.id || f.it.loai !== 'de-on') { res.status(404).json({ error: 'Không tìm thấy đề ôn này trong lớp của em.' }); return null; }
     return f;
   }
-  const ketQuaDe = (ds, tl, kq, them, cap) => Object.assign({ tl, ct: kq.ct, phan: kq.phan, dung: kq.dung, tong: kq.tong, dapAn: themTu(cap || 'hsk3', ds, deOn.dapAn(ds)) }, them);
+  // May chi loi tung cau sai cua em (de-on.js chiLoi)
+function chiLoiDe(cap, ds, tl, kq) {
+  const td = tuDien(cap || 'hsk3'), out = {};
+  deOn.oCua(ds).forEach((x) => { if (kq.ct[x.ma] && (kq.ct[x.ma].r < 1 || x.c.loai === 'W')) { try { const r = deOn.chiLoi(x, tl[x.ma], td); if (r && (r.loi.length || r.qt.length)) out[x.ma] = r; } catch (e) { /* bo qua */ } } });
+  return out;
+}
+const ketQuaDe = (ds, tl, kq, them, cap) => Object.assign({ tl, ct: kq.ct, phan: kq.phan, dung: kq.dung, tong: kq.tong, dapAn: themTu(cap || 'hsk3', ds, deOn.dapAn(ds)), chiLoi: chiLoiDe(cap, ds, tl, kq) }, them);
   app.get('/api/khoa-hoc/de-on/:bt', o.requireAuth, o.asyncRoute(async (req, res) => {
     const f = await deCuaEm(req, res);
     if (!f) return;
@@ -739,10 +745,9 @@ module.exports = function (app, o) {
       await ghiNop(n);
       return res.json(ketQuaDe(ds, tl, kq, { diem: kq.diem, luyen: true, diemCo: n.diem, lan: n.kq.lan, cao: n.kq.cao, nx: '' }, f.it.cap));
     }
-    const coDoan = ds.some((c) => c.loai === 'W' && tl[c.ma]); // co doan tu viet -> co xem lai
     await ghiNop({
       bt: f.it.id, uid, buoi: f.buoi.id, lop: f.buoi.lop, tt: 'cham', diem: kq.diem, nx: '', nopLuc: now, chamLuc: now, anhXoa: false, anh: [],
-      tl, kq: { dung: kq.dung, tong: kq.tong, diem: kq.diem, lan: 1, cao: kq.diem }, tuDong: coDoan,
+      tl, kq: { dung: kq.dung, tong: kq.tong, diem: kq.diem, lan: 1, cao: kq.diem }, tuDong: false, // 2026-12-15 co giao: may cham het, tra ket qua ngay, khong cho co cham
     });
     res.json(ketQuaDe(ds, tl, kq, { diem: kq.diem, lan: 1, cao: kq.diem, nx: '' }, f.it.cap));
   }));
@@ -793,7 +798,9 @@ module.exports = function (app, o) {
     const nop = await dsNop({ lop: lop.id });
     const now = Date.now();
     let choCham = 0, canXem = 0;
-    Object.values(nop).forEach((n) => { if (n.tt === 'cho') choCham++; else if (n.tt === 'cham' && n.tuDong) canXem++; });
+    const laDe = {}; ds.forEach((b) => b.bt.forEach((it) => { if (it.loai === 'de-on') laDe[it.id] = 1; }));
+    // de on: may cham het, khong cho co xem (ke ca bai nop truoc 15/12 con co tuDong)
+    Object.values(nop).forEach((n) => { if (n.tt === 'cho') choCham++; else if (n.tt === 'cham' && n.tuDong && !laDe[n.bt]) canXem++; });
     out.canXem = canXem;
     out.hs = hs;
     out.choCham = choCham;
@@ -834,7 +841,7 @@ module.exports = function (app, o) {
     const nop = await dsNop({ lop: lopId });
     const tat = req.query.tat === '1';
     // can co xem: bai anh dang cho cham + phieu SBT giay may da cham (co xem anh doi chieu)
-    const canXem = (n) => n.tt === 'cho' || (n.tt === 'cham' && n.tuDong);
+    const canXem = (n) => n.tt === 'cho' || (n.tt === 'cham' && n.tuDong && !(btCua[n.bt] && btCua[n.bt].it.loai === 'de-on'));
     const list = Object.values(nop).filter((n) => btCua[n.bt] && n.tt !== 'nhap' && (tat || canXem(n))).map((n) => {
       const { b, it } = btCua[n.bt];
       const x = {
@@ -911,7 +918,7 @@ module.exports = function (app, o) {
     const n = f && f.it.loai === 'de-on' ? await layNop(btId, String(req.query.hs || '')) : null;
     if (!n || !n.kq) return res.status(404).json({ error: 'Em này chưa nộp đề ôn.' });
     const ds = cauDe(f.it), kq = deOn.cham(ds, n.tl || {}, n.kq.sua);
-    res.json({ diem: n.diem, nx: n.nx || '', tt: n.tt, lan: n.kq.lan || 1, cao: n.kq.cao, dung: kq.dung, tong: kq.tong, o: deOn.bangO(ds, n.tl || {}, kq) });
+    res.json({ diem: n.diem, nx: n.nx || '', tt: n.tt, lan: n.kq.lan || 1, cao: n.kq.cao, dung: kq.dung, tong: kq.tong, o: deOn.bangO(ds, n.tl || {}, kq, tuDien(f.it.cap || 'hsk3')) });
   }));
   // Co sua diem tung cau (0 / nua / dung) + nhan xet -> tinh lai diem
   app.post('/api/admin/khoa-hoc/de-on/cham', o.requireAdmin, o.asyncRoute(async (req, res) => {

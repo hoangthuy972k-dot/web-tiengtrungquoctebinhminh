@@ -180,7 +180,7 @@
       d.o.forEach(function (x) { if (x.co) dat[x.ma] = x.r; });
       var dongO = function (x) {
         var muc = x.loai === 'W' ? [0, 0.25, 0.5, 0.75, 1] : [0, 0.5, 1];
-        return '<tr class="' + (x.r >= 1 ? 'is-dung' : x.r > 0 ? 'is-nua' : 'is-sai') + '" data-o="' + x.ma + '"><td>' + chuHan(x.hoi) + '</td><td>' + (x.tl ? chuHan(x.tl) : '<i class="tr-muted">bỏ trống</i>') + (x.ghi ? '<small>' + esc(x.ghi) + '</small>' : '') + '</td>' + (x.loai === 'W' ? '' : '<td>' + (x.mau ? chuHan(x.mau) : '') + '</td>') +
+        return '<tr class="' + (x.r >= 1 ? 'is-dung' : x.r > 0 ? 'is-nua' : 'is-sai') + '" data-o="' + x.ma + '"><td>' + chuHan(x.hoi) + '</td><td>' + (x.tl ? chuHan(x.tl) : '<i class="tr-muted">bỏ trống</i>') + (x.ghi ? '<small>' + esc(x.ghi) + '</small>' : '') + (x.cl && x.cl.loi && x.cl.loi.length ? '<small class="deoa-loi">Máy chỉ lỗi: ' + x.cl.loi.map(esc).join(' ') + '</small>' : '') + '</td>' + (x.loai === 'W' ? '' : '<td>' + (x.mau ? chuHan(x.mau) : '') + '</td>') +
           '<td class="deoa-cho">' + (x.viet && x.tl ? muc.map(function (v) { return '<button type="button" data-v="' + v + '" aria-pressed="' + (Math.abs(v - x.r) < 0.01) + '">' + so(Math.round(v * x.diem * 10) / 10) + '</button>'; }).join('') + '<small>/' + x.diem + '</small>' : so(Math.round(x.r * x.diem * 10) / 10) + '/' + x.diem) + '</td></tr>';
       };
       var dau = function (w) { return '<thead><tr><th>Câu</th><th>Em trả lời</th>' + (w ? '' : '<th>Đáp án mẫu</th>') + '<th>Điểm</th></tr></thead>'; };
@@ -188,7 +188,7 @@
       var viet = d.o.filter(function (x) { return x.loai === 'W'; }), sai = d.o.filter(function (x) { return x.loai !== 'W' && x.r < 1; }), dung = d.o.filter(function (x) { return x.loai !== 'W' && x.r >= 1; });
       var m = cuaSo('<h3>' + esc(ten) + ' · ' + so(d.diem) + '/10</h3><p class="tr-muted">' + esc(tenDe) + ' · đúng ' + d.dung + '/' + d.tong + ' câu' + (d.lan > 1 ? ' · đã làm ' + d.lan + ' lần, cao nhất ' + so(d.cao) : '') + '</p>' +
         '<p class="kh-a-nho">Câu tự viết: em viết đúng mà khác mẫu thì cô bấm điểm bên phải, máy tính lại tổng.</p>' +
-        (viet.length ? '<h4>Đoạn văn, cô đọc giúp em</h4>' + bang(viet) : '') + (sai.length ? '<h4>Câu chưa đúng (' + sai.length + ')</h4>' + bang(sai) : '') +
+        (viet.length ? '<h4>Đoạn văn (máy đã chấm, cô chỉnh nếu muốn)</h4>' + bang(viet) : '') + (sai.length ? '<h4>Câu chưa đúng (' + sai.length + ')</h4>' + bang(sai) : '') +
         (dung.length ? '<details><summary>Câu đúng (' + dung.length + ')</summary>' + bang(dung) + '</details>' : '') +
         '<textarea class="kh-a-nx" rows="2" maxlength="500" placeholder="Nhận xét cho em (em sẽ đọc được)">' + esc(d.nx) + '</textarea>' +
         '<div class="kh-a-luu"><button type="button" class="btn btn-primary" data-luu>Lưu điểm và nhận xét</button><button type="button" class="btn btn-outline" data-lai>↺ Cho em làm lại từ đầu</button>' + DONG + '<span class="kh-a-loi"></span></div>');

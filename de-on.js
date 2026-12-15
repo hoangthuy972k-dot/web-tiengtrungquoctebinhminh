@@ -109,7 +109,7 @@ function docFile(noiDung, tenFile) {
       c.diem = c.da.length;
     } else if (k === 'X') {
       const ds = than.split(' = ').map((x) => x.split('/').map((y) => y.trim()));
-      c.tu = ds[0]; c.da = ds.map((x) => x.join(''));
+      c.tu = ds[0]; c.da = ds.map((x) => x.join('')); c.thuTu = ds;
       ds.slice(1).forEach((x) => { if (x.slice().sort().join('/') !== ds[0].slice().sort().join('/')) loi(n, 'cach xep khac khong cung cac tu'); });
       c.diem = 2;
     } else if (k === 'D') {
@@ -257,6 +257,201 @@ function cham(ds, tl, sua) {
   return { ct, phan, diem: tong ? Math.round((100 * duoc) / tong) / 10 : 0, dung: Object.values(ct).filter((k) => k.r === 1).length, tong: Object.keys(ct).length };
 }
 
+/* ---------- may chi loi trong cau em viet (khong dung AI) ----------
+   So cau em voi cach viet dung GAN NHAT (theo tu), roi noi ro: tu nao dat sai cho, thieu tu nao, thua tu nao,
+   viet nham chu nao; kem quy tac ngu phap cua cac tu lien quan. Tra { sua: cau dung gan nhat, loi: [cau], qt: [quy tac] } */
+const DAU = /[\s，。！？、；：,.!?;:"'“”‘’（）()…·]/g;
+const QUY_TAC = [
+  [/^把$/, 'Câu chữ 把: chủ ngữ + 把 + tân ngữ + động từ + thành phần khác (了, bổ ngữ…). Phủ định 没 / 不 đứng trước 把.'],
+  [/^被$/, 'Câu chữ 被: người/vật chịu tác động + 被 + người làm + động từ + thành phần khác. Phủ định 没 đứng trước 被.'],
+  [/^(了)$/, '了 ngay sau động từ báo việc đã xong; 了 cuối câu báo việc đã xảy ra hoặc có thay đổi.'],
+  [/^过$/, '过 đứng ngay sau động từ, chỉ đã từng làm.'],
+  [/^着$/, '着 đứng ngay sau động từ, chỉ trạng thái đang kéo dài.'],
+  [/^都$/, '都 đứng sau những người / vật mà nó bao quát, ngay trước động từ.'],
+  [/^也$/, '也 đứng sau chủ ngữ, ngay trước động từ hoặc tính từ.'],
+  [/^(就|才)$/, '就 / 才 đứng sau chủ ngữ (nếu có), ngay trước động từ; vế chỉ thời gian / điều kiện đứng trước.'],
+  [/^(还|又|再|先|一直|经常|常常|马上|已经|一起|正在|总是|只|更|最)$/, 'Phó từ (已经, 一直, 马上, 一起, 还…) đứng sau chủ ngữ, trước động từ.'],
+  [/^(没|没有|不|别)$/, 'Phủ định 不 / 没 / 别 đứng trước động từ, và trước cả 把, 被, cụm giới từ.'],
+  [/^在$/, '在 + nơi chốn đứng trước động từ (khác tiếng Việt: "làm ở đâu").'],
+  [/^(给|跟|和|对|从|向|离|往|为)$/, 'Cụm giới từ (给 / 跟 / 从 / 对… + danh từ) đứng trước động từ.'],
+  [/^比$/, 'So sánh: A + 比 + B + tính từ (+ 多了 / 一点儿…). Không đặt 很 / 非常 trước tính từ.'],
+  [/^得$/, 'Bổ ngữ trình độ: động từ + 得 + tính từ; có tân ngữ thì lặp động từ (说汉语说得…).'],
+  [/^的$/, '的 nối định ngữ với danh từ: định ngữ + 的 + danh từ.'],
+  [/^地$/, '地 nối trạng ngữ với động từ: tính từ + 地 + động từ.'],
+  [/(的时候|以后|以前|时候)$/, '"…的时候 / 以后 / 以前" là vế chỉ thời gian, đặt đầu câu, trước vế chính.'],
+  [/^(今天|明天|昨天|后天|前天|上午|下午|晚上|中午|早上|现在|刚才|周末|去年|明年|今年)$|^(星期|上个|下个|这个)|点$/, 'Từ chỉ thời gian đứng đầu câu hoặc ngay sau chủ ngữ, luôn trước động từ (không để cuối câu như tiếng Việt).'],
+  [/^左右$/, '左右 đứng sau con số: 三点左右, 一个小时左右.'],
+  [/^(吗|呢|吧|啊)$/, 'Trợ từ ngữ khí 吗 / 呢 / 吧 đứng cuối câu; câu đã có từ để hỏi (谁, 哪儿, 什么…) thì không thêm 吗.'],
+  [/^(要|会|能|想|可以|应该|得)$/, 'Động từ năng nguyện (要, 会, 能, 想, 可以, 应该) đứng trước động từ chính.'],
+  [/^一下$/, '一下 đứng ngay sau động từ: 看一下, 等一下.'],
+  [/^(离开|到|去|来|回|进|出)$/, 'Động từ đi trước, nơi chốn (tân ngữ) theo sau: 离开办公室, 去图书馆.'],
+];
+function quyTac(tu) { for (const [re, t] of QUY_TAC) if (re.test(tu)) return t; return ''; }
+// Cat cau thanh tu: lay tu dai nhat co trong tu dien / trong cac tu cua cau dung
+function catTu(s, biet) {
+  const out = [];
+  let i = 0;
+  while (i < s.length) {
+    let w = s[i];
+    for (let n = Math.min(6, s.length - i); n > 1; n--) { const t = s.slice(i, i + n); if (biet.has(t)) { w = t; break; } }
+    out.push(w); i += w.length;
+  }
+  return out;
+}
+// Day con chung dai nhat giua 2 day tu: tra ve danh dau vi tri khop o ca hai ben
+function khop(a, b) {
+  const n = a.length, m = b.length, d = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) d[i][j] = a[i] === b[j] ? d[i + 1][j + 1] + 1 : Math.max(d[i + 1][j], d[i][j + 1]);
+  const ka = new Array(n).fill(-1), kb = new Array(m).fill(-1);
+  let i = 0, j = 0;
+  while (i < n && j < m) { if (a[i] === b[j]) { ka[i] = j; kb[j] = i; i++; j++; } else if (d[i + 1][j] >= d[i][j + 1]) i++; else j++; }
+  return { n: d[0][0], ka, kb };
+}
+const q = (t) => '「' + t + '」';
+// Nhom cac tu lien tiep thoa dieu kien thanh cum
+function cum(ds, dk) { const r = []; let cur = null; ds.forEach((t, i) => { if (dk(i)) { if (cur && cur.den === i - 1) { cur.tu += t; cur.den = i; } else { cur = { tu: t, tu0: i, den: i }; r.push(cur); } } else cur = null; }); return r; }
+function chiLoiCau(dsDung, em, biet, tuX) {
+  const e0 = String(em || '').replace(DAU, '');
+  if (!e0) return null;
+  const tuBiet = new Set(biet);
+  // cac cach viet dung -> day tu; chon cach gan voi bai em nhat
+  const ung = dsDung.map((d) => { const day = tuX ? d : catTu(String(d).replace(DAU, ''), tuBiet); day.forEach((t) => tuBiet.add(t)); return { goc: Array.isArray(d) ? d.join('') : d, day: day.map((t) => t.replace(DAU, '')).filter(Boolean) }; });
+  let tot = null;
+  ung.forEach((u) => {
+    const emDay = catTu(e0, tuBiet);
+    const k = khop(emDay, u.day);
+    const diem = k.n * 2 - (emDay.length - k.n) - (u.day.length - k.n);
+    if (!tot || diem > tot.diem) tot = { diem, u, emDay, k };
+  });
+  const { u, emDay, k } = tot;
+  // bai em gan nhu khong lien quan toi cau dung -> khong chi loi tung tu (dap an mau da hien)
+  const chuKhop = u.day.filter((t, j) => k.kb[j] >= 0).join('').length, chuDung = u.day.join('').length;
+  if (chuKhop < chuDung * 0.5) return null;
+  const loi = [], lienQuan = [];
+  // tu chua khop: co o ca hai ben -> dat sai cho; chi cau dung co -> thieu; chi bai em co -> thua
+  const conDung = {};
+  u.day.forEach((t, j) => { if (k.kb[j] < 0) conDung[t] = (conDung[t] || 0) + 1; });
+  const emLech = emDay.map((t, i) => { if (k.ka[i] >= 0 || !conDung[t]) return false; conDung[t]--; return true; });
+  const dungDoi = new Array(u.day.length).fill(false);
+  emDay.forEach((t, i) => { if (!emLech[i]) return; const j = u.day.findIndex((x, jj) => x === t && k.kb[jj] < 0 && !dungDoi[jj]); if (j >= 0) dungDoi[j] = true; });
+  cum(emDay, (i) => emLech[i]).forEach((c) => {
+    let j = -1;
+    for (let x = 0; x < u.day.length && j < 0; x++) if (dungDoi[x] && u.day.slice(x).join('').startsWith(c.tu)) j = x;
+    if (j < 0) j = u.day.findIndex((x, jj) => dungDoi[jj] && x === emDay[c.tu0]);
+    if (j < 0) return;
+    let het = j, dai = 0; while (het < u.day.length && dai < c.tu.length) { dai += u.day[het].length; het++; }
+    const truoc = u.day[j - 1], sau = u.day[het];
+    loi.push('Em đặt ' + q(c.tu) + ' sai chỗ: phải đứng ' + (truoc ? 'sau ' + q(truoc) : 'đầu câu') + (sau ? ', trước ' + q(sau) : ', cuối câu') + '.');
+    lienQuan.push(...emDay.slice(c.tu0, c.den + 1), truoc || '', sau || '');
+  });
+  const thieu = cum(u.day, (j) => k.kb[j] < 0 && !dungDoi[j]);
+  const thua = cum(emDay, (i) => k.ka[i] < 0 && !emLech[i]);
+  // thieu va thua o cung mot cho -> viet nham
+  const daNoi = new Set();
+  thua.forEach((t) => {
+    const truocEm = emDay[t.tu0 - 1];
+    const tt = thieu.find((h) => !daNoi.has(h) && (u.day[h.tu0 - 1] === truocEm || (t.tu0 === 0 && h.tu0 === 0)));
+    if (tt && (tt.tu.startsWith(t.tu) || tt.tu.endsWith(t.tu))) { daNoi.add(tt); loi.push('Em viết thiếu chữ: ' + q(t.tu) + ' phải là ' + q(tt.tu) + '.'); }
+    else if (tt) { daNoi.add(tt); loi.push('Em viết ' + q(t.tu) + ', đúng là ' + q(tt.tu) + '.'); lienQuan.push(tt.tu, t.tu); }
+    else { loi.push('Thừa ' + q(t.tu) + ', bỏ đi.'); lienQuan.push(t.tu); }
+  });
+  thieu.forEach((h) => {
+    if (daNoi.has(h)) return;
+    const truoc = u.day[h.tu0 - 1], sau = u.day[h.den + 1];
+    loi.push('Thiếu ' + q(h.tu) + (truoc ? ' sau ' + q(truoc) : sau ? ' trước ' + q(sau) : '') + '.');
+    lienQuan.push(...u.day.slice(h.tu0, h.den + 1));
+  });
+  const qt = [];
+  lienQuan.forEach((t) => { const r = quyTac(t); if (r && qt.indexOf(r) < 0) qt.push(r); });
+  return { sua: u.goc, loi: loi.slice(0, 4), qt: qt.slice(0, 2) };
+}
+/* ---------- soat doan van em tu viet (W): bat loi hay gap cua hoc sinh Viet bang luat, tu sua ----------
+   Moi luat: re (co co g), ham sua(m, ...nhom) -> doan thay the, ly do. Chi dung luat chac chan, it bat nham. */
+const H = '[\u4e00-\u9fff]';
+const LUONG = '个|本|件|张|位|口|只|条|天|年|岁|次|杯|瓶|块|辆|台|双|斤|公斤|种|节|家|位|门|份|把|首|封|间|层|座|句|课|点|分钟|小时|个月|星期';
+const DOAN_LUAT = [
+  [new RegExp('(^|[^第十百千万零一二三四五六七八九])二(' + LUONG + ')', 'g'), (m, a, b) => a + '两' + b, 'Trước lượng từ dùng 两, không dùng 二 (两个, 两本, 两点).'],
+  [new RegExp('是(很|非常|特别|十分|太)(' + H + '{1,2})(?=[，。！？,.!?；]|$)', 'g'), (m, a, b) => a + b, 'Tính từ làm vị ngữ không cần 是: 我很高兴, không nói 我是很高兴.'],
+  [new RegExp('比([^，。！？,.!?]{1,8}?)(很|非常|十分|特别|太)(' + H + ')', 'g'), (m, a, b, c) => '比' + a + c, 'Câu so sánh 比 không dùng 很 / 非常 / 太 trước tính từ; muốn nhấn mạnh dùng 更 hoặc thêm 多了 / 一点儿 phía sau.'],
+  [new RegExp('(很|非常|太|特别)(' + H + '{1,2})极了', 'g'), (m, a, b) => b + '极了', '…极了 đã có nghĩa "cực kỳ", không thêm 很 / 非常 phía trước.'],
+  [/(非常|很|太|特别)(很|非常|特别)/g, (m, a) => a, 'Chỉ dùng một phó từ mức độ (很 hoặc 非常), không dùng chồng hai từ.'],
+  [new RegExp('([一二两三四五六七八九十几多]+个' + H + '{1,3})们', 'g'), (m, a) => a, 'Đã có số lượng (三个…) thì không thêm 们: 三个学生, không nói 三个学生们.'],
+  [new RegExp('(^|[^有])一点儿(贵|累|难|冷|热|远|忙|饿|渴|疼|胖|晚|不舒服|不高兴|难过|担心|紧张)', 'g'), (m, a, b) => a + '有点儿' + b, '"Hơi…" (không hài lòng) là 有点儿 + tính từ; 一点儿 đứng SAU tính từ: 便宜一点儿.'],
+  [new RegExp('(跑|说|写|做|唱|跳|走|学|睡|起|考|画|打|游|讲|读|洗|玩|长|过|开|来|吃|穿|准备|回答|休息|工作|学习|完成|介绍|打扫|解决)的(很(?![多少])|非常|太|特别|真|不太|不好|不错|好|快|慢)', 'g'), (m, a, b) => a + '得' + b, 'Bổ ngữ trình độ dùng 得 sau động từ: 跑得很快, 说得很好 (không phải 的).'],
+  [new RegExp('(学习|工作|吃饭|看书|上课|见面|休息|买东西|玩儿|玩|等你|等他|等我)在([^，。！？,.!?；]{1,6})(?=[，。！？,.!?；]|$)', 'g'), (m, a, b) => '在' + b + a, '在 + nơi chốn đứng TRƯỚC động từ: 我在学校学习, không nói 我学习在学校.'],
+  [/(昨天|前天|上个星期|上个月|去年|刚才|上周)([^。！？.!?]*?)不(去|来|吃|看|买|做|写|上|回|学|喝|睡|说|告诉|知道)/g, (m, a, b, c) => a + b + '没' + c, 'Việc đã qua (昨天, 去年…) phủ định bằng 没, không dùng 不.'],
+  [/(明天|下次|以后|下个星期|下个月|明年)([^。！？.!?]*?)又/g, (m, a, b) => a + b + '再', 'Lặp lại trong tương lai dùng 再 (明天再来); 又 dùng cho việc đã lặp lại rồi.'],
+  [/(哪儿|哪里|为什么|怎么样|多少|谁)([^。！？.!?]*?)吗(?=[？?。]|$)/g, (m, a, b) => a + b + '呢', 'Câu đã có từ để hỏi (哪儿, 为什么, 谁…) thì không thêm 吗; có thể thêm 呢 hoặc bỏ hẳn.'],
+  [new RegExp('(^|[^不太])太(?![太阳])(' + H + '{1,2})(?=[，。！,.!；]|$)', 'g'), (m, a, b) => a + '太' + b + '了', '太 + tính từ thường đi với 了 ở cuối: 太好了, 太贵了.'],
+  [new RegExp('(很|非常|特别)(好|大|小|漂亮|高兴|有意思|重要|新|贵|便宜|远|热闹|干净|聪明|认真|可爱|舒服)(朋友|人|地方|东西|书|电影|衣服|房子|老师|学生|菜|工作|机会|问题|办法|天气|饭馆|公司|城市|孩子)', 'g'), (m, a, b, c) => a + b + '的' + c, 'Cụm "很 + tính từ" đứng trước danh từ phải có 的: 很好的朋友.'],
+  [/(的|是|在|和|也|都|就|我|你|他|她)\1/g, (m, a) => a, 'Gõ lặp chữ, bỏ bớt một chữ.'],
+];
+const VIEC_QUA = /(好久|很久|多久|几天|几年|个月|年|天)$/;
+function soatDoan(text) {
+  let s = String(text || '').trim();
+  if (!s) return null;
+  const loi = [];
+  for (const [re, f, ly] of DOAN_LUAT) {
+    s = s.replace(re, (...g) => {
+      const m = g[0];
+      const moi = f(...g.slice(0, -2));
+      if (moi === m) return m;
+      if (loi.length < 10) loi.push({ goc: m, sua: moi, ly });
+      return moi;
+    });
+  }
+  // 没 + dong tu + 了 (tru 好久没…了, 没有了)
+  s = s.replace(new RegExp('([^。！？.!?，,]*?)没(' + H + '{1,2})了', 'g'), (m, truoc, v) => {
+    if (v === '有' || VIEC_QUA.test(truoc.replace(/\s/g, ''))) return m;
+    const moi = truoc + '没' + v;
+    if (loi.length < 10) loi.push({ goc: '没' + v + '了', sua: '没' + v, ly: 'Phủ định bằng 没 thì bỏ 了: 我没去, không nói 我没去了.' });
+    return moi;
+  });
+  // dau cau kieu tieng Viet -> dau Trung, cau cuoi thieu dau
+  const truocDau = s;
+  s = s.replace(/,\s*/g, '，').replace(/\.\s*/g, '。').replace(/\?\s*/g, '？').replace(/!\s*/g, '！');
+  if (s !== truocDau) { const co = [...new Set((truocDau.match(/[,.?!]/g) || []))]; const doi = { ',': '，', '.': '。', '?': '？', '!': '！' }; loi.push({ goc: co.join(' '), sua: co.map((c) => doi[c]).join(' '), ly: 'Viết tiếng Trung dùng dấu câu toàn khổ (，。？！), không dùng dấu kiểu tiếng Việt.' }); }
+  if (/[\u4e00-\u9fff]$/.test(s)) { s += '。'; loi.push({ goc: '', sua: '。', ly: 'Câu cuối thiếu dấu kết thúc (。).' }); }
+  return { loi, sua: s };
+}
+
+// tuDien: Map(zh -> { py, vn, hv }) cua khoa-hoc.js (co the bo trong)
+function chiLoi(x, v, tuDien) {
+  if (v == null || v === '') return null;
+  const td = tuDien || new Map();
+  const nghia = (w) => { const t = td.get(w); return t ? q(w) + ' (' + t.py + ': ' + t.vn + ')' : q(w); };
+  const c = x.c;
+  if (c.loai === 'W') {
+    const r = soatDoan(v);
+    if (!r || !r.loi.length) return null;
+    return { doan: true, sua: r.sua, loi: r.loi.map((l) => (l.goc ? q(l.goc) + ' → ' + q(l.sua) : 'Thêm ' + q(l.sua)) + ': ' + l.ly), qt: [] };
+  }
+  if (x.q) {
+    if (x.q.k === 'chon') return null;
+    if (x.q.y) { // tu tra loi: con thieu y nao
+      const n = chuan(v);
+      const thieu = x.q.y.filter((g) => !g.some((w) => n.indexOf(chuan(w)) >= 0));
+      return thieu.length ? { loi: ['Câu trả lời còn thiếu ý có ' + thieu.map((g) => q(g[0])).join(', ') + '.'], qt: [] } : null;
+    }
+    return null;
+  }
+  if (x.i != null) { // dien tu
+    const dung = c.da[x.i];
+    return v === dung ? null : { loi: ['Em chọn ' + nghia(v) + ', chỗ này cần ' + nghia(dung) + '.'], qt: [] };
+  }
+  if (c.loai === 'G') {
+    const dung = c.da[0], em = String(v).replace(DAU, '');
+    if (em === dung) return null;
+    const t = td.get(em), d = td.get(dung);
+    const boDau = (p) => String(p || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const ganAm = t && d && boDau(t.py) === boDau(d.py) ? (t.py.toLowerCase() === d.py.toLowerCase() ? ' — cùng âm nhưng khác chữ, khác nghĩa' : ' — gần âm (khác thanh), khác chữ, khác nghĩa') : '';
+    return { loi: ['Em gõ ' + nghia(em) + ganAm + '. Pinyin ' + c.py + ' ở đây là ' + nghia(dung) + '.'], qt: [] };
+  }
+  if (c.loai === 'X') return chiLoiCau(c.thuTu || [c.tu], v, c.tu, true);
+  if (c.loai === 'S' || c.loai === 'V' || c.loai === 'T') return chiLoiCau(c.da, v, td.keys(), false);
+  return null;
+}
+
 /* ---------- giao dien cho khoa-hoc.js ---------- */
 const bam = (s) => { let h = 7; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
 const xao = (a, hat) => a.map((x, i) => [bam(hat + '|' + i + '|' + x), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
@@ -298,8 +493,8 @@ function hoiCua(x) {
   return c.hoi;
 }
 const chuTl = (x, v) => (v == null ? '' : x.q && x.q.k === 'chon' ? x.q.pa[v] || '' : String(v));
-function bangO(ds, tl, kq) {
-  return oCua(ds).map((x) => { const k = kq.ct[x.ma]; return { ma: x.ma, loai: x.c.loai, hoi: hoiCua(x), tl: chuTl(x, tl[x.ma]), mau: mauCua(x), r: k.r, may: k.may, co: k.co, ghi: k.ghi, diem: x.diem, viet: !x.q || x.q.k !== 'chon' ? (x.i == null ? 1 : 0) : 0 }; });
+function bangO(ds, tl, kq, tuDien) {
+  return oCua(ds).map((x) => { const k = kq.ct[x.ma]; const cl = k.r < 1 || x.c.loai === 'W' ? chiLoi(x, tl[x.ma], tuDien) : null; return { cl, ma: x.ma, loai: x.c.loai, hoi: hoiCua(x), tl: chuTl(x, tl[x.ma]), mau: mauCua(x), r: k.r, may: k.may, co: k.co, ghi: k.ghi, diem: x.diem, viet: !x.q || x.q.k !== 'chon' ? (x.i == null ? 1 : 0) : 0 }; });
 }
 function thongKe(ds, bai) {
   const n = bai.length;
@@ -312,4 +507,4 @@ function thongKe(ds, bai) {
 }
 const soCau = (ds) => ds.reduce((s, c) => s + (c.loai === 'C' ? c.da.length : c.loai === 'D' ? c.cau.length : 1), 0);
 
-module.exports = { LOAI, TEN_LOAI, NGUONG_CHU, kho, docFile, layCau, choEm, dapAn, sachTl, cham, bangO, thongKe, oCua, mauCua, soCau, soChu, chuan, DIR };
+module.exports = { soatDoan, chiLoi, LOAI, TEN_LOAI, NGUONG_CHU, kho, docFile, layCau, choEm, dapAn, sachTl, cham, bangO, thongKe, oCua, mauCua, soCau, soChu, chuan, DIR };

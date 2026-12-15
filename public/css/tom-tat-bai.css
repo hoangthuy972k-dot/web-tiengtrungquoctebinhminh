@@ -1,0 +1,61 @@
+/* Tom tat bai (tom-tat-bai.js) — hop thoai trong man bai hoc, theo token sang/toi cua style.css */
+.ttb-nen {
+  position: fixed; inset: 0; z-index: 1500; display: flex; align-items: flex-start; justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) 12px 16px; background: rgba(20, 14, 12, 0.55); overflow-y: auto;
+}
+.ttb-hop {
+  width: min(760px, 100%); margin: auto 0; padding: 20px;
+  background: var(--color-surface, #fff); color: var(--color-gray-900, #2b2320);
+  border: 1px solid var(--color-border, #e6dccf); border-radius: var(--radius-lg, 18px); box-shadow: var(--shadow-lg, 0 20px 40px rgba(0,0,0,.25));
+}
+.ttb-hop [lang="zh"] { font-family: 'Noto Serif SC', serif; }
+.ttb-dau { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.ttb-cap { margin: 0; font-size: 0.85rem; color: var(--color-text-muted, #6d5f59); }
+.ttb-dau h2 { margin: 4px 0 0; font-size: 1.25rem; line-height: 1.35; text-wrap: balance; }
+.ttb-x { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--color-border, #e6dccf); background: transparent; color: inherit; font-size: 1.1rem; cursor: pointer; }
+.ttb-than section { margin-top: 18px; }
+.ttb-than h3 { margin: 0 0 8px; font-size: 1rem; color: var(--color-red-700, #b83a2b); }
+.ttb-than h3 small { font-weight: 500; color: var(--color-text-muted, #6d5f59); }
+.ttb-tu { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 6px 14px; }
+.ttb-tu li { display: grid; grid-template-columns: 6.4em 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px dashed var(--color-border, #e6dccf); }
+.ttb-tu .ttb-noi { grid-row: span 2; }
+.ttb-tu .ttb-noi b { font-size: 1.35rem; font-weight: 700; }
+.ttb-py { font-size: 0.85rem; color: var(--color-pinyin, #b83a2b); }
+.ttb-vn { font-size: 0.88rem; color: var(--color-text-muted, #6d5f59); line-height: 1.35; }
+.ttb-noi { min-height: 44px; min-width: 44px; padding: 2px 6px; background: transparent; border: 0; border-radius: 8px; color: inherit; cursor: pointer; text-align: left; font: inherit; }
+.ttb-noi:hover { background: var(--color-red-50, #fdefec); }
+.ttb-np { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 10px; }
+.ttb-np b { display: block; }
+.ttb-np code { display: block; margin-top: 4px; padding: 4px 10px; border-radius: 8px; background: var(--color-blue-50, #eef5fb); color: var(--color-blue-600, #1f5f8b); font: 600 0.92rem/1.5 'Be Vietnam Pro', 'Noto Serif SC', sans-serif; white-space: normal; }
+.ttb-np p { margin: 4px 0 0; }
+.ttb-np small, .ttb-cau small { color: var(--color-text-muted, #6d5f59); }
+.ttb-cau { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ttb-cau li { display: flex; flex-direction: column; padding: 4px 0; border-bottom: 1px dashed var(--color-border, #e6dccf); }
+.ttb-cau .ttb-noi { font-size: 1.1rem; }
+.ttb-cau li > span { font-size: 0.9rem; }
+.ttb-nut-hang { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.ttb-nut-hang .btn { min-height: 44px; }
+.ttb-tb { margin: 8px 0 0; min-height: 1.4em; font-size: 0.9rem; color: var(--color-green-600, #2e7d32); }
+.hub-ttb { margin-top: var(--space-2, 8px); }
+
+@media print {
+  body.ttb-dang-in > *:not(#ttbMan) { display: none !important; }
+  body.ttb-dang-in .ttb-nen { position: static; background: none; padding: 0; overflow: visible; }
+  body.ttb-dang-in .ttb-hop { box-shadow: none; border: 0; width: 100%; color: #000; background: #fff; }
+  body.ttb-dang-in .ttb-x, body.ttb-dang-in .ttb-nut-hang, body.ttb-dang-in .ttb-tb { display: none !important; }
+}
+
+/* Ket qua kiem tra cuoi bai theo ky nang (app.js fqKyNangHtml) — de chung file voi tom tat bai */
+.fq-kn { margin: var(--space-4, 16px) 0; padding: 14px 16px; border: 1.5px solid var(--color-gray-200); border-radius: var(--radius-md, 12px); background: var(--color-surface); text-align: left; }
+.fq-kn h3 { margin: 0 0 10px; font-size: 1.05rem; }
+.fq-kn-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.fq-kn-row { display: grid; grid-template-columns: minmax(92px, auto) 1fr auto; align-items: center; gap: 10px; font-size: 0.93rem; }
+.fq-kn-ten { font-weight: 600; }
+.fq-kn-bar { height: 10px; border-radius: 999px; background: var(--color-gray-100); overflow: hidden; }
+.fq-kn-bar span { display: block; height: 100%; border-radius: inherit; background: var(--color-green-500); }
+.fq-kn-row.is-on .fq-kn-bar span { background: var(--color-gold-500); }
+.fq-kn-row.is-yeu .fq-kn-bar span { background: var(--color-red-500); }
+.fq-kn-so { font-variant-numeric: tabular-nums; color: var(--fg-text-muted); min-width: 3.2em; text-align: right; }
+.fq-kn-row.is-yeu .fq-kn-ten::after { content: ' · cần ôn'; font-weight: 500; color: var(--fg-red-600); font-size: 0.85em; }
+.fq-kn-goi { margin: 12px 0 0; font-size: 0.92rem; }
+.fq-kn-nut { margin-top: 10px; min-height: 44px; white-space: normal; }

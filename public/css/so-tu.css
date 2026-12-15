@@ -1,0 +1,101 @@
+/* ══════════ So tu cua em — nut ☆ trong bai (dung token cua style.css) + trang /so-tu ══════════ */
+
+/* ---------- nut ☆ tren the tu (trong app, theo che do sang / toi cua web) ---------- */
+.st-sao-hang { display: flex; justify-content: center; margin-top: 10px; }
+.st-sao {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 6px 14px;
+  font: 600 0.92rem/1.2 'Be Vietnam Pro', sans-serif;
+  color: var(--fg-gold-700, #9a6a00); background: transparent;
+  border: 1.5px solid currentColor; border-radius: 999px; cursor: pointer;
+}
+.st-sao svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.st-sao.is-on { color: var(--fg-on-gold, #fff); background: var(--fg-gold-600, #b7791f); border-color: var(--fg-gold-600, #b7791f); }
+.st-sao.is-on svg { fill: currentColor; }
+.st-sao:focus-visible { outline: 3px solid #1e88e5; outline-offset: 2px; }
+.st-tb {
+  position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); z-index: 2000;
+  transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+  max-width: min(480px, calc(100vw - 28px)); padding: 12px 18px;
+  background: #2b2320; color: #fff; border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+  font: 500 0.95rem/1.5 'Be Vietnam Pro', 'Noto Serif SC', sans-serif; text-align: center;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.st-tb.is-hien { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.st-tb a { color: inherit; font-weight: 700; }
+.st-tb [lang="zh"] { font-family: 'Noto Serif SC', serif; }
+
+/* ---------- trang /so-tu ---------- */
+body.st {
+  --st-giay: #fbf6ee; --st-the: #fff; --st-chu: #2d2422; --st-mo: #6d5f59; --st-vien: #e6dccf;
+  --st-do: #b83a2b; --st-do-nhat: #fbe9e3; --st-vang: #f3c454; --st-xanh: #2e7d32;
+  margin: 0; min-height: 100vh;
+  font-family: 'Be Vietnam Pro', 'Noto Serif SC', system-ui, sans-serif;
+  color: var(--st-chu); background: var(--st-giay);
+}
+body.st * { box-sizing: border-box; }
+body.st [hidden] { display: none !important; }
+body.st [lang="zh"] { font-family: 'Noto Serif SC', 'Be Vietnam Pro', serif; }
+body.st button { font: inherit; color: inherit; cursor: pointer; }
+body.st button:focus-visible, body.st a:focus-visible, body.st input:focus-visible { outline: 3px solid #1e88e5; outline-offset: 2px; }
+body.st .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.st-top {
+  position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 10px;
+  padding: 10px 16px; padding-top: max(10px, env(safe-area-inset-top));
+  background: rgba(251, 246, 238, 0.95); border-bottom: 1px solid var(--st-vien); backdrop-filter: blur(4px);
+}
+.st-ve {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 14px;
+  font-weight: 600; font-size: 14px; color: var(--st-chu); text-decoration: none;
+  background: var(--st-the); border: 1px solid var(--st-vien); border-radius: 999px;
+}
+.st-tieude { margin: 0; font-size: 19px; font-weight: 800; }
+.st-tieude b { color: var(--st-do); font-weight: 700; white-space: nowrap; margin-left: 4px; }
+.st-main { max-width: 720px; margin: 0 auto; padding: 18px 14px 48px; display: flex; flex-direction: column; gap: 16px; }
+.st-hop { background: var(--st-the); border: 1px solid var(--st-vien); border-radius: 18px; padding: 18px; box-shadow: 0 2px 10px rgba(60, 40, 20, 0.05); }
+.st-hop h2, .st-muc { margin: 0; font-size: 18px; font-weight: 800; }
+.st-phu { margin: 6px 0 0; color: var(--st-mo); font-size: 14px; line-height: 1.55; }
+#stTrong { text-align: center; }
+#stTrong p { color: var(--st-mo); line-height: 1.6; max-width: 460px; margin: 8px auto 16px; }
+.st-trong-ve svg { width: 56px; height: 56px; fill: var(--st-vang); stroke: #b98a12; stroke-width: 1.4; stroke-linejoin: round; }
+.st-nut {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 18px;
+  font-weight: 700; font-size: 15px; text-decoration: none; color: var(--st-chu);
+  background: var(--st-the); border: 1.5px solid var(--st-vien); border-radius: 12px;
+}
+.st-nut:disabled { opacity: 0.5; cursor: default; }
+.st-nut-chinh { background: var(--st-do); border-color: var(--st-do); color: #fff !important; }
+.st-che-do { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.st-ds-dau { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 2px 10px; }
+.st-tim input { min-height: 44px; width: min(320px, 100%); padding: 8px 14px; font: inherit; font-size: 15px; border: 1px solid var(--st-vien); border-radius: 12px; background: var(--st-the); color: var(--st-chu); }
+.st-tim { flex: 1 1 220px; display: flex; justify-content: flex-end; }
+.st-ds { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.st-tu { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--st-the); border: 1px solid var(--st-vien); border-radius: 14px; }
+.st-tu-than { flex: 1; min-width: 0; }
+.st-tu-than b { font-size: 22px; font-weight: 700; }
+.st-py { color: var(--st-do); font-size: 14.5px; }
+.st-tu-than small { display: block; color: var(--st-mo); font-size: 13.5px; line-height: 1.45; margin-top: 2px; }
+.st-loa { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--st-vien); background: var(--st-do-nhat); color: var(--st-do); }
+.st-loa svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.st-bo { flex: none; min-height: 44px; min-width: 52px; padding: 6px 10px; border: 1px solid var(--st-vien); border-radius: 10px; background: transparent; color: var(--st-mo); font-size: 14px; }
+.st-khong { color: var(--st-mo); padding: 12px; }
+
+/* on */
+.st-on { text-align: center; }
+.st-dem-on { margin: 0 0 10px; color: var(--st-mo); font-size: 14px; font-variant-numeric: tabular-nums; }
+.st-the { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px; border-radius: 16px; background: var(--st-do-nhat); }
+.st-the-zh { font-size: clamp(44px, 14vw, 72px); font-weight: 700; line-height: 1.15; }
+.st-loa-to { width: 52px; height: 52px; }
+.st-the-sau .st-py { font-size: 18px; }
+.st-the-vn { font-size: 17px; margin-top: 4px; }
+.st-on .st-che-do { justify-content: center; }
+.st-hoi { margin: 0 0 10px; font-weight: 600; }
+.st-on .st-loa-to { margin: 0 auto 14px; }
+.st-lua { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.st-lua-o { font-size: 24px; min-height: 60px; }
+.st-lua-o.is-dung { background: #e6f4e7; border-color: var(--st-xanh); color: var(--st-xanh); }
+.st-lua-o.is-sai { background: #fde8e6; border-color: var(--st-do); color: var(--st-do); }
+.st-kq { margin: 12px 0 0; line-height: 1.6; min-height: 1.6em; }
+.st-kq .st-nut { margin-top: 10px; }
+@media (prefers-reduced-motion: reduce) { .st-tb { transition: none; } }

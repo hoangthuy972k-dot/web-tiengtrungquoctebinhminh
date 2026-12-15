@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<!-- Mo thang so-tu.html (CDN phuc vu, JS/CSS khong co ?v= -> ban cu ca tuan) -> chuyen sang /so-tu qua Node; Node xoa the nay. -->
+<meta http-equiv="refresh" content="0;url=/so-tu" data-chi-tep>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#c8372d">
+<link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hi Hán">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="robots" content="noindex">
+<title>Sổ từ của em 生词本 · Hi Hán 喜汉</title>
+<meta name="description" content="Những từ em đánh dấu ☆ khi học — ôn lại bằng thẻ lật và nghe chọn từ.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/so-tu.css">
+</head>
+<body class="st">
+
+<header class="st-top">
+  <a class="st-ve" href="/"><span aria-hidden="true">←</span> Trang chủ</a>
+  <h1 class="st-tieude">Sổ từ của em <b lang="zh">生词本</b></h1>
+</header>
+
+<main class="st-main">
+  <section class="st-hop" id="stTrong" hidden>
+    <div class="st-trong-ve" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.5l6-.8z"/></svg></div>
+    <h2>Sổ còn trống</h2>
+    <p>Khi học phần <b>Từ mới</b>, gặp từ nào khó em bấm <b>☆ Lưu từ</b> trên thẻ từ. Từ đó sẽ vào sổ này và được ưu tiên trong lịch ôn tập.</p>
+    <a class="st-nut st-nut-chinh" href="/">Đi học bài</a>
+  </section>
+
+  <section class="st-hop" id="stCo" hidden>
+    <div class="st-dau">
+      <div>
+        <h2 id="stDem">0 từ trong sổ</h2>
+        <p class="st-phu" id="stPhu"></p>
+      </div>
+    </div>
+    <div class="st-che-do" role="group" aria-label="Cách ôn">
+      <button type="button" class="st-nut st-nut-chinh" id="stLat">Lật thẻ</button>
+      <button type="button" class="st-nut" id="stNghe">Nghe chọn từ</button>
+    </div>
+  </section>
+
+  <section class="st-hop st-on" id="stOn" hidden aria-live="polite"></section>
+
+  <section id="stDsHop" hidden>
+    <div class="st-ds-dau">
+      <h2 class="st-muc">Các từ đã lưu</h2>
+      <label class="st-tim"><span class="sr">Tìm từ</span><input type="search" id="stTim" placeholder="Tìm từ trong sổ"></label>
+    </div>
+    <ul class="st-ds" id="stDs"></ul>
+  </section>
+</main>
+
+<script src="/js/so-tu.js"></script>
+<script src="/js/so-tu-trang.js"></script>
+</body>
+</html>

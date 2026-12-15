@@ -327,7 +327,7 @@
   // Cac khoa luu tien do RIENG cua nguoi dang hoc — xoa khi dang xuat
   var KHOA_TIEN_DO = ['hyv_visited_lessons', 'hyv_study_days', 'hyv_lesson_scores', 'hyv_review_wrong_words', 'hyv_srs',
     'hyv_daily_tasks', 'hyv_day_sec', 'hyv_last_lesson', 'hyv_resume', 'hyv_quick_review', 'hyv_wb_answers', 'hyv_khoi_dong', 'hyv_level_pick',
-    'hyv_srs_gram', 'hyv_badges', 'hyv_comeback', 'hyv_ohn', 'hyv_cau_sai'];
+    'hyv_srs_gram', 'hyv_badges', 'hyv_comeback', 'hyv_ohn', 'hyv_cau_sai', 'hyv_so_tu'];
   function xoaTienDoTrenMay() {
     KHOA_TIEN_DO.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) { /* bo qua */ } });
     // Ky luc tung tro o San choi chu Han (/game): hyv_tn_kl_<tro>
@@ -1759,8 +1759,10 @@
     // chi lay tu cua cac bai da chon (tu cu khong ghi bai chi on khi chon tat ca)
     var keys = chon.map ? tatCaKeys.filter(function (k) { return all[k] && chon.map[all[k].url]; }) : tatCaKeys;
     // Tu den han truoc (cu nhat, hop thap nhat), thieu thi bu tu hop thap nhat cho du 10
+    // Tu em tu danh dau trong So tu duoc on truoc
+    var soTu = window.SoTu ? window.SoTu.co : function () { return false; };
     var due = keys.filter(function (k) { return all[k].due <= today; })
-      .sort(function (a, b) { return all[a].due < all[b].due ? -1 : all[a].due > all[b].due ? 1 : all[a].box - all[b].box; });
+      .sort(function (a, b) { return (soTu(b) ? 1 : 0) - (soTu(a) ? 1 : 0) || (all[a].due < all[b].due ? -1 : all[a].due > all[b].due ? 1 : all[a].box - all[b].box); });
     var pick = due.slice(0, 15);
     if (pick.length < SRS_SESSION) {
       keys.filter(function (k) { return pick.indexOf(k) === -1; })
@@ -3037,6 +3039,7 @@
     $('#reviewPractice').hidden = true;
     $('#lessonHub').dataset.levelId = levelId;
     $('#lessonHubTitle').textContent = 'Bài ' + lesson.number + (lesson.titleHanzi ? ': ' + lesson.titleHanzi : '') + ' – ' + lesson.title;
+    if ($('#hubTomTat')) $('#hubTomTat').hidden = !window.TomTatBai;
 
     var tabIds = hubTabsOf(levelId, lesson);
     var doneCount = tabIds.filter(function (t) { return isHubTileDone(lesson, t); }).length;
@@ -4045,6 +4048,38 @@
     return lessons.filter(function (l) { return l.number > lesson.number; }).sort(function (a, b) { return a.number - b.number; })[0] || null;
   }
 
+  // Ket qua bai kiem tra cuoi bai theo ky nang + nut luyen them phan yeu nhat
+  var FQ_KY_NANG = [
+    { id: 'tu', ten: 'Từ vựng', kinds: ['Từ vựng'], mo: showFlashcardPractice, nut: 'Ôn thẻ từ vựng' },
+    { id: 'np', ten: 'Ngữ pháp', kinds: ['Ngữ pháp', 'Trắc nghiệm', 'Điền từ'], mo: showGrammarPractice, nut: 'Luyện lại ngữ pháp' },
+    { id: 'doc', ten: 'Đọc hiểu', kinds: ['Đọc hiểu'], mo: showDialoguePractice, nut: 'Đọc lại hội thoại' },
+    { id: 'chu', ten: 'Viết chữ Hán', kinds: ['Tự gõ chữ Hán'], mo: showVocabPractice, nut: 'Luyện lại từ mới' },
+    { id: 'dich', ten: 'Dịch câu', kinds: ['Dịch câu'], mo: showTranslatePractice, nut: 'Luyện dịch câu' },
+    { id: 'cu', ten: 'Bài cũ', kinds: ['Ôn bài cũ'], mo: null, nut: 'Ôn từ đến hạn' }
+  ];
+  function fqKyNang(st) {
+    var kq = FQ_KY_NANG.map(function (k) {
+      var cau = st.log.filter(function (x) { return k.kinds.indexOf(x.it.kind) >= 0; });
+      return { k: k, dung: cau.filter(function (x) { return x.ok; }).length, tong: cau.length };
+    }).filter(function (r) { return r.tong > 0; });
+    var yeu = kq.filter(function (r) { return r.tong >= 2 && r.dung / r.tong < 0.7; })
+      .sort(function (a, b) { return a.dung / a.tong - b.dung / b.tong; })[0] || null;
+    return { kq: kq, yeu: yeu };
+  }
+  function fqKyNangHtml(kn) {
+    if (kn.kq.length < 2) return '';
+    return '<div class="fq-kn"><h3>Kết quả theo kỹ năng</h3><ul class="fq-kn-list">' + kn.kq.map(function (r) {
+      var p = Math.round(r.dung / r.tong * 100), muc = p >= 85 ? 'is-tot' : p >= 70 ? 'is-on' : 'is-yeu';
+      return '<li class="fq-kn-row ' + muc + '"><span class="fq-kn-ten">' + r.k.ten + '</span>' +
+        '<span class="fq-kn-bar" role="img" aria-label="' + r.k.ten + ' đúng ' + r.dung + ' trên ' + r.tong + ' câu"><span style="width:' + p + '%"></span></span>' +
+        '<span class="fq-kn-so">' + r.dung + '/' + r.tong + '</span></li>';
+    }).join('') + '</ul>' +
+    (kn.yeu
+      ? '<p class="fq-kn-goi">Phần cần ôn nhất: <b>' + kn.yeu.k.ten + '</b>.</p><button type="button" class="btn btn-primary fq-kn-nut" id="fqLuyenYeu">Luyện thêm phần yếu 5 phút: ' + kn.yeu.k.nut + '</button>'
+      : '<p class="fq-kn-goi">Kỹ năng nào cũng đạt từ 70% trở lên. Giỏi lắm!</p>') +
+    '</div>';
+  }
+
   function fqFinish() {
     var st = fqState, wrap = $('#fqContent');
     var total = st.items.length;
@@ -4076,6 +4111,7 @@
       : '<p class="fq-pass is-bad">Chưa đạt 70% — làm lại để qua bài</p>';
 
     var sai = st.log.filter(function (x) { return !x.ok; });
+    var kyNang = fqKyNang(st);
     var soTuOn = Object.keys(st.tuSai).length;
     var saiHtml = sai.length
       ? '<div class="fq-wrong"><h3>Các câu làm sai (' + sai.length + ')</h3><ol class="fq-wrong-list">' + sai.map(function (x) {
@@ -4103,6 +4139,7 @@
         trangThai +
         '<p class="fq-stars">Mỗi câu đúng lần đầu được +1 ⭐</p>' +
       '</div>' +
+      fqKyNangHtml(kyNang) +
       '<div class="fq-actions">' +
         (pass || datTruoc ? nutBaiSau : '') +
         '<button type="button" class="btn ' + (pass || datTruoc ? 'btn-ghost' : 'btn-primary') + '" id="fqRetry">↻ Làm lại</button>' +
@@ -4125,6 +4162,11 @@
         '<button type="button" class="btn btn-ghost" id="fqDone">Xem kết quả cả bài</button>' +
       '</div>';
     $('#fqRetry').addEventListener('click', function () { showFinalPractice(st.levelId, st.lesson); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    if (kyNang.yeu && $('#fqLuyenYeu')) $('#fqLuyenYeu').addEventListener('click', function () {
+      var k = kyNang.yeu.k;
+      if (k.mo) k.mo(st.levelId, st.lesson); else showSrsPractice();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
     if (next) $('#fqNextLesson').addEventListener('click', function () {
       pathState = null;
       updatePathBar();
@@ -5711,6 +5753,23 @@
   var vpMode = 'hoc';
   var vpMoThem = false; // da bam mo cac kieu do khac chua
   var vpVocab = [];
+  // Cau noi cho So tu (so-tu.js): tu cua the dang xem, bai dang hoc, va dua tu vua danh dau len dau lich on
+  window.HyvBai = {
+    tu: function (i) { return vpVocab[i] || null; },
+    tuZh: function (zh) { for (var i = 0; i < vpVocab.length; i++) if (vpVocab[i] && String(vpVocab[i].zh).replace(/<[^>]*>/g, '').trim() === zh) return vpVocab[i]; return null; },
+    bai: function () { return currentHubLesson; },
+    uuTien: function (zh) {
+      var all = srsAll(), e = all[zh], mai = srsDayAfter(1);
+      if (!e) {
+        var v = window.HyvBai.tuZh(zh) || {};
+        if (!v.vn) return;
+        all[zh] = { url: currentHubLesson ? currentHubLesson.fullPageUrl : '', box: 0, due: mai, at: Date.now(), py: v.py, vn: v.vn, hv: v.hv || '' };
+      } else if (e.due > mai) e.due = mai;
+      else return;
+      writeJSON(SRS_KEY, all);
+      syncProgressToServer();
+    }
+  };
   var vpQuiz = null; // {order:[idx...], pos:0, score:0}
 
   // ---- Hán tự: nét chữ thật (HanziWriter) + luyện viết, gắn ngay trong thẻ từ vựng ----
@@ -13686,6 +13745,27 @@
     $('#lessonHubBack').addEventListener('click', function () {
       if (currentLevelId) showLevelDetail(currentLevelId);
       else showDashboard();
+    });
+    // Tom tat bai (tom-tat-bai.js): tu moi + ngu phap + mau cau tren 1 man, tai anh / in
+    if ($('#hubTomTat')) $('#hubTomTat').addEventListener('click', function () {
+      var nut = this, ls = currentHubLesson, lv = currentHubLevelId;
+      if (!ls || !window.TomTatBai) return;
+      nut.disabled = true;
+      Promise.all([loadLessonRawData(ls), ensureNptFiles(lv).then(function () {
+        var diem = window.NGU_PHAP_TAB && window.NGU_PHAP_TAB[ls.fullPageUrl];
+        if (diem && diem.length) return diem;
+        // bai chua chia diem ngu phap: lay the ngu phap trong trang bai
+        return loadLessonGrammar(ls).then(function (cards) {
+          return (cards || []).map(function (c) {
+            var r = String(c.ruleHtml || '').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]*>/g, '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+            return { ten: c.title, cauTruc: r.slice(0, 2), viDu: (c.rows || []).slice(0, 1) };
+          });
+        }).catch(function () { return []; });
+      })]).then(function (res) {
+        window.TomTatBai.mo({ lesson: ls, cap: PRACTICE_LEVEL_LABEL[lv] || lv, data: res[0], diem: res[1], noi: vpSpeak });
+      }).catch(function () {
+        showToast('Không tải được nội dung bài, em thử lại nhé.');
+      }).then(function () { nut.disabled = false; });
     });
     $('#wbBack').addEventListener('click', function () {
       if (currentHubLevelId && currentHubLesson) showLessonHub(currentHubLevelId, currentHubLesson);

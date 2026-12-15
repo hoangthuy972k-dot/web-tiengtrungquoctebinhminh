@@ -2007,7 +2007,7 @@
     // Hop 0-2: nhan dien 4 lua chon nhu cu. Hop 3+ (luot dau): cau NHO LAI, xen ke
     // go chu Han/pinyin va nghe (khong thay chu) roi chon nghia.
     if (!it.kind) {
-      if (!isRetry && box >= 3) it.kind = (st.recallN++ % 2 === 0 || !window.speechSynthesis) ? 'type' : 'audio';
+      if (!isRetry && box >= 3) it.kind = (st.recallN++ % 2 === 0 || !window.speechSynthesis || (window.DocZh && DocZh.coTheNghe && !DocZh.coTheNghe())) ? 'type' : 'audio';
       else it.kind = 'pick';
     }
     if (it.kind === 'type') { srsRenderType(zh, w, isRetry); return; }
@@ -5646,7 +5646,7 @@
   }
 
   function vpSpeak(text) {
-    if (!window.speechSynthesis) return;
+    if (!window.speechSynthesis) { if (window.DocZh && DocZh.baoKhongNghe) DocZh.baoKhongNghe(); return; } // trinh duyet trong Zalo / Facebook… khong co giong doc
     window.speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(text);
     u.lang = 'zh-CN';
@@ -12053,7 +12053,7 @@
     if (words[5]) {
       var lw = words[5];
       var lo = qrOptions(lw.zh, vocabZh, rnd);
-      zones[0].push({ type: 'mc', kind: 'Nghe → Chọn từ', prompt: 'Nghe và chọn từ em nghe được:', speak: lw.zh, opts: lo.opts, ans: lo.ans, optZh: true, explain: lw.zh + ' (' + lw.py + '): ' + lw.vn });
+      zones[0].push({ type: 'mc', kind: 'Nghe → Chọn từ', prompt: 'Nghe và chọn từ em nghe được:', speak: lw.zh, speakPy: lw.py, opts: lo.opts, ans: lo.ans, optZh: true, explain: lw.zh + ' (' + lw.py + '): ' + lw.vn });
     }
 
     // Ai 2 — Ngu phap: 2 dien tu, 2 sua cau sai, 1 sap xep cau
@@ -12140,7 +12140,7 @@
         var zc = core(z);
         return zc === dc || (zc.indexOf(dc) === -1 && dc.indexOf(zc) === -1);
       }), rnd);
-      zones[2].push({ type: 'mc', kind: 'Nghe câu', prompt: 'Nghe và chọn câu em nghe được:', speak: d.zh, opts: o.opts, ans: o.ans, optZh: true, explain: d.zh + ' — ' + (d.vn || '') });
+      zones[2].push({ type: 'mc', kind: 'Nghe câu', prompt: 'Nghe và chọn câu em nghe được:', speak: d.zh, speakPy: d.py, opts: o.opts, ans: o.ans, optZh: true, explain: d.zh + ' — ' + (d.vn || '') });
     });
 
     // Ai 4 — Dich cau: 2 Viet -> Trung, 1 Trung -> Viet, 1 sap xep cau (cua ai)
@@ -12426,7 +12426,8 @@
         return '<div><b>' + (l.sp === 0 ? 'A' : 'B') + ':</b> <span class="hanzi">' + qrEsc(l.zh) + '</span></div>';
       }).join('') + '</div><p class="qr-question hanzi">' + qrEsc(q.question) + '</p>';
     }
-    if (q.speak) body += '<button type="button" class="qr-listen" id="qrListen">' + uiIcon('loa') + 'Nghe lại</button>';
+    if (q.speak) body += '<button type="button" class="qr-listen" id="qrListen">' + uiIcon('loa') + 'Nghe lại</button>' +
+      (q.speakPy ? '<div class="qr-khong-nghe" id="qrKhongNghe"><button type="button">Không nghe được? Xem pinyin</button></div>' : '');
 
     if (q.type === 'mc') {
       body += '<div class="qr-opts' + (q.optZh ? ' is-zh' : '') + '">' + q.opts.map(function (o, oi) {
@@ -12444,6 +12445,18 @@
 
     if (q.speak) {
       $('#qrListen').addEventListener('click', function () { vpSpeak(q.speak); });
+      // May khong co giong Trung (2026-12-15): hien pinyin de van lam duoc, kem nut huong dan cai giong
+      var kn = $('#qrKhongNghe');
+      var hienPy = function () {
+        if (!kn || kn.classList.contains('is-mo')) return;
+        kn.classList.add('is-mo');
+        kn.innerHTML = '<span class="py-inline">' + qrEsc(q.speakPy) + '</span>' + (window.DocZh && DocZh.huongDan ? '<button type="button" class="qr-kn-hd">Cách bật giọng đọc</button>' : '');
+        var hd = kn.querySelector('.qr-kn-hd'); if (hd) hd.addEventListener('click', function () { DocZh.huongDan(); });
+      };
+      if (kn) {
+        kn.querySelector('button').addEventListener('click', hienPy);
+        if (window.DocZh && DocZh.coTheNghe && !DocZh.coTheNghe()) hienPy();
+      }
       setTimeout(function () { if (qrState && qrState.qs[qrState.i] === q) vpSpeak(q.speak); }, 350);
     }
     if (q.type === 'mc') {

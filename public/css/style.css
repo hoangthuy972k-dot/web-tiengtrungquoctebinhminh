@@ -10388,3 +10388,8 @@ a.assign-part { text-decoration: none; }
 .diem-em .de-xem { margin-left: auto; border: 0; background: none; padding: 4px 2px; font: inherit; font-weight: 700;
   color: var(--color-red-600, #b83b2e); cursor: pointer; text-decoration: none; min-height: 32px; }
 .diem-em .de-xem:hover { text-decoration: underline; }
+
+/* Khong nghe duoc (may khong co giong Trung) -> xem pinyin */
+.qr-khong-nghe { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: calc(-1 * var(--space-2)) 0 var(--space-4); text-align: center; }
+.qr-khong-nghe button { min-height: 44px; padding: 0 14px; border: 0; background: none; color: var(--fg-gray-600, #65564e); font: inherit; font-size: .95rem; text-decoration: underline; cursor: pointer; }
+.qr-khong-nghe .py-inline { font-size: 1.3rem; font-weight: 700; color: var(--fg-blue-600); }

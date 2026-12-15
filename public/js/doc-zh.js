@@ -35,13 +35,87 @@
     if (!window.fetch) return;
     fetch('/api/tts/cauhinh').then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
       if (!c) return;
-      cfg = { p: c.p, on: !!c.on, v: String(c.v || '') };
+      cfg = { p: c.p, on: !!c.on, gg: !!c.gg, v: String(c.v || '') };
       try { localStorage.setItem(CFG_KEY, JSON.stringify({ t: Date.now(), c: cfg })); } catch (e) { /* bo qua */ }
     }).catch(function () { /* giu cau hinh cu / giong trinh duyet */ });
   }
   taiCfg();
 
-  function bat() { return !!(cfg && cfg.p === 'azure' && cfg.on && Date.now() > hongDen); }
+  /* ---------- dien thoai KHONG co giong tieng Trung (2026-12-15: hoc sinh Android bam loa khong ra tieng) ----------
+     Nhieu may Android (nhat la Samsung) dung bo doc cua hang, khong co tieng Trung -> speechSynthesis im lang.
+     Nhan biet: danh sach giong da nap ma khong co giong Quan thoai, hoac cau tieng Trung 3,5 giay khong bat dau doc.
+     Khi do: may chu co giong Google (cfg.gg) thi doc bang am thanh may chu; khong thi hien huong dan cai giong. */
+  var KG_KEY = 'hyv_khong_giong', kgTam = false;
+  function daGhiKhong() { try { return Date.now() - (+localStorage.getItem(KG_KEY) || 0) < 3 * 864e5; } catch (e) { return false; } }
+  function khongGiong() {
+    if (!SS) return true;
+    if (kgTam || daGhiKhong()) return true;
+    var all = [];
+    try { all = SS.getVoices() || []; } catch (e) { /* bo qua */ }
+    return all.length > 0 && !dsGiong().length;
+  }
+  function danhDauKhong() { kgTam = true; try { localStorage.setItem(KG_KEY, String(Date.now())); } catch (e) { /* bo qua */ } baoKhongNghe(); }
+  function boDanhDau() { if (!kgTam && !daGhiKhong()) return; kgTam = false; try { localStorage.removeItem(KG_KEY); } catch (e) { /* bo qua */ } }
+  function bat() { return !!(cfg && ((cfg.p === 'azure' && cfg.on) || (cfg.gg && khongGiong())) && Date.now() > hongDen); }
+  function coTheNghe() { return bat() || !khongGiong(); }
+
+  // Thanh bao + hop huong dan cai giong doc (moi lan mo trang hien toi da 1 lan)
+  var daBao = false;
+  function laIos() { return /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (/mac/i.test(navigator.platform || '') && navigator.maxTouchPoints > 1); }
+  function huongDanHtml() {
+    if (laIos()) {
+      return '<ol><li>Mở <b>Cài đặt</b> → <b>Trợ năng</b> → <b>Nội dung được đọc</b> → <b>Giọng nói</b>.</li>' +
+        '<li>Chọn <b>Tiếng Trung (Trung Quốc đại lục)</b>, tải một giọng (ví dụ Tingting).</li>' +
+        '<li>Đóng hẳn Safari rồi mở lại trang.</li></ol>';
+    }
+    return '<p><b>Cách 1 (nhanh nhất):</b> mở trang bằng <b>Google Chrome</b>, không mở trong Zalo / Messenger / Facebook.</p>' +
+      '<p><b>Cách 2:</b> cài giọng tiếng Trung cho điện thoại:</p><ol>' +
+      '<li>Vào CH Play, tìm và cài (hoặc cập nhật) <b>Dịch vụ lời nói của Google</b> (Speech Services by Google).</li>' +
+      '<li>Mở <b>Cài đặt</b> → gõ tìm <b>"Chuyển văn bản thành giọng nói"</b> (Text-to-speech).</li>' +
+      '<li>Ở <b>Công cụ ưu tiên</b>, chọn <b>Dịch vụ lời nói của Google</b> (máy Samsung đang để "Samsung TTS" thì đổi sang Google).</li>' +
+      '<li>Bấm ⚙ bên cạnh → <b>Cài đặt dữ liệu giọng nói</b> → <b>Tiếng Trung (Trung Quốc đại lục)</b> → tải về.</li>' +
+      '<li>Đóng hẳn Chrome rồi mở lại trang, bấm loa thử.</li></ol>';
+  }
+  var daCss = false;
+  function kgCss() {
+    if (daCss) return; daCss = true;
+    var st = document.createElement('style');
+    st.textContent = '.kg-bao{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:9000;display:flex;align-items:center;gap:8px;max-width:560px;margin:0 auto;padding:10px 10px 10px 14px;border-radius:16px;background:#3a2e2a;color:#fff;font:500 15px/1.4 "Be Vietnam Pro",sans-serif;box-shadow:0 10px 30px rgba(40,20,10,.35)}.kg-bao span{flex:1}.kg-bao button{min-height:44px;padding:0 12px;border:0;border-radius:12px;background:#f2c46d;color:#3a2e2a;font:inherit;font-weight:700;cursor:pointer}.kg-bao [data-kg-tat]{width:44px;padding:0;background:rgba(255,255,255,.14);color:#fff}' +
+      '.kg-nen{position:fixed;inset:0;z-index:9001;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(40,24,16,.5)}.kg-hop{width:min(480px,100%);max-height:88vh;overflow:auto;padding:18px 20px;border-radius:20px;background:#fffdf8;color:#3a2e2a;font:500 16px/1.5 "Be Vietnam Pro",sans-serif;box-shadow:0 24px 60px rgba(40,20,10,.35)}.kg-hop h2{margin:0 0 8px;font-size:20px}.kg-hop p{margin:8px 0}.kg-hop ol{margin:6px 0 8px;padding-left:22px}.kg-hop li{margin:6px 0}.kg-phu{font-size:14.5px;color:#65564e}.kg-nut{display:flex;gap:10px;margin-top:14px}.kg-nut .btn{flex:1;min-height:46px}';
+    document.head.appendChild(st);
+  }
+  function moHuongDan() {
+    kgCss();
+    var cu = document.getElementById('kgHop');
+    if (cu) cu.remove();
+    var h = document.createElement('div');
+    h.id = 'kgHop'; h.className = 'kg-nen'; h.setAttribute('role', 'dialog'); h.setAttribute('aria-modal', 'true'); h.setAttribute('aria-labelledby', 'kgTieuDe');
+    h.innerHTML = '<div class="kg-hop"><h2 id="kgTieuDe">Bật giọng đọc tiếng Trung</h2>' +
+      '<p>Điện thoại của em chưa có giọng đọc tiếng Trung nên bấm loa không ra tiếng. Làm theo các bước dưới đây một lần là nghe được:</p>' +
+      huongDanHtml() + '<p class="kg-phu">Trong lúc chưa cài được, các câu "Nghe → chọn" có nút <b>Không nghe được? Xem pinyin</b> để em vẫn làm được bài.</p>' +
+      '<div class="kg-nut"><button type="button" class="btn btn-primary" data-kg-thu>🔊 Thử lại</button><button type="button" class="btn btn-outline" data-kg-dong>Đóng</button></div></div>';
+    document.body.appendChild(h);
+    h.addEventListener('click', function (e) {
+      if (e.target === h || e.target.closest('[data-kg-dong]')) h.remove();
+      else if (e.target.closest('[data-kg-thu]')) { kgTam = false; try { localStorage.removeItem(KG_KEY); } catch (er) { /* bo qua */ } h.remove(); window.DocZh.doc('你好', { m: 'tu' }); }
+    });
+    var n = h.querySelector('[data-kg-dong]'); if (n) n.focus();
+  }
+  function baoKhongNghe() {
+    if (daBao || bat() || !document.body) return;
+    daBao = true;
+    kgCss();
+    var b = document.createElement('div');
+    b.className = 'kg-bao'; b.setAttribute('role', 'status');
+    b.innerHTML = '<span>🔇 Điện thoại chưa có giọng đọc tiếng Trung nên chưa nghe được.</span><button type="button" data-kg-mo>Cách bật</button><button type="button" data-kg-tat aria-label="Đóng">✕</button>';
+    document.body.appendChild(b);
+    b.addEventListener('click', function (e) {
+      if (e.target.closest('[data-kg-mo]')) { b.remove(); moHuongDan(); }
+      else if (e.target.closest('[data-kg-tat]')) b.remove();
+    });
+    setTimeout(function () { if (b.parentNode) b.remove(); }, 20000);
+    try { document.dispatchEvent(new CustomEvent('hyv:khong-nghe')); } catch (e) { /* bo qua */ }
+  }
 
   /* ---------- toc do giong doc tieng Trung (2026-11-16, co giao: "giong doc mau nhanh qua, hoi kho nghe") ----------
      3 muc, luu localStorage hyv_toc_doc (dung chung moi trang): cham / vua (mac dinh) / nhanh (= toc do cu).
@@ -125,7 +199,7 @@
   function biNgat(it, loi) { phatSuKien(it.u, 'error', loi); if (it.cb.onerror) try { it.cb.onerror({ error: loi }); } catch (e) { /* bo qua */ } }
   // Doc bang giong trinh duyet (du phong): utterance cua trang thi dua lai nguyen ven, khong thi tao moi
   function trinhDuyet(it) {
-    if (!SS || !speak0) { biNgat(it, 'synthesis-unavailable'); return; }
+    if (!SS || !speak0) { baoKhongNghe(); biNgat(it, 'synthesis-unavailable'); return; }
     var u = it.u;
     if (!u) {
       u = new SpeechSynthesisUtterance(it.text);
@@ -224,7 +298,24 @@
   function docMay(u) {
     var v = u._hyvGiong || giongZh();
     if (v) { try { u.voice = v; u.lang = v.lang || 'zh-CN'; } catch (e) { /* bo qua */ } }
-    if (!xa(v)) return speak0.call(SS, u);
+    if (!xa(v)) {
+      var ranh0 = false;
+      try { ranh0 = !SS.speaking && !SS.pending; } catch (e) { /* bo qua */ }
+      // chi canh khi nguoi dung vua bam (iPhone chan doc tu dong khong qua cham -> tranh bao nham)
+      var vuaBam = !!(navigator.userActivation && navigator.userActivation.isActive);
+      if (ranh0 && vuaBam && u.volume !== 0) {
+        var daBd = false, hen0 = 0;
+        var xong0 = function () { daBd = true; clearTimeout(hen0); };
+        try {
+          u.addEventListener('start', function () { xong0(); boDanhDau(); });
+          u.addEventListener('end', xong0);
+          u.addEventListener('error', function (e) { xong0(); if (/language-unavailable|voice-unavailable|synthesis-unavailable/.test((e && e.error) || '')) danhDauKhong(); });
+        } catch (e) { /* bo qua */ }
+        hen0 = setTimeout(function () { if (!daBd) danhDauKhong(); }, 3500);
+      }
+      if (!v && khongGiong()) baoKhongNghe();
+      return speak0.call(SS, u);
+    }
     var doan = chiaDoan(String(u.text), v), m = { hen: 0, bd: false, xong: false, i: 0, giu: [] }, ranh = false;
     try { ranh = !SS.speaking && !SS.pending && !xep.length; } catch (e) { /* bo qua */ }
     function hong(loi) {
@@ -301,6 +392,9 @@
     },
     dung: function () { if (SS) SS.cancel(); else dungMayChu(); },
     bat: bat,                                              // true = dang doc bang giong may chu
+    coTheNghe: coTheNghe,                                  // false = may khong co giong Trung va may chu khong doc thay
+    huongDan: moHuongDan,                                  // mo hop huong dan cai giong doc
+    baoKhongNghe: baoKhongNghe,                            // hien thanh bao "chua nghe duoc" (1 lan / trang)
     khoa: function (k) { return bat() ? k + '_mc' : k; },   // khoa localStorage rieng cho "may khong nghe duoc" khi dung giong may chu
     taiTruoc: taiTruoc,
     cauHinh: function () { return cfg; },

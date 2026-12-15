@@ -369,7 +369,7 @@ module.exports = function ganTts(app, d) {
     // sap het han muc (con duoi ~400 ky tu) ma khong co Google du phong -> trinh duyet tu doc, khoi goi may chu
     const on = cfg.provider === 'azure' && AZ_CO && (!hetHanMuc(400) || !!GG_KEY);
     res.setHeader('Cache-Control', 'public, max-age=600');
-    res.json({ p: cfg.provider, on, v: phienBan() });
+    res.json({ p: cfg.provider, on, gg: !!GG_KEY, v: phienBan() }); // gg: co giong Google cua may chu de doc thay cho dien thoai khong co giong Trung
   });
 
   // GET /api/tts?t=...&m=tu|cau|doan&cap=hsk1&v=<phien ban cau hinh> -> audio/mpeg

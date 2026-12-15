@@ -22,7 +22,7 @@ const tachTu = (z) => String(z).replace(/[（(]/g, ' ').replace(/[）)]/g, ' ').
 const capDuoi = CAP === 'hsk3' ? ['hsk1', 'hsk2'] : (D.CAP_DUOI[CAP] || [CAP]).filter((c) => c !== CAP);
 for (const cd of capDuoi) for (let i = 1; i <= 40; i++) { const f = tienTo(cd) + i + '-data.js'; if (fs.existsSync(path.join(JS, f))) ctx(f).__v.forEach((v) => tachTu(v.zh).forEach((z) => tu12.push(z))); }
 // ten nguoi trong hoi thoai cua sach (cap nay + cap duoi)
-for (const cd of [CAP].concat(capDuoi)) for (let i = 1; i <= 40; i++) { const f = tienTo(cd) + i + '-data.js'; if (!fs.existsSync(path.join(JS, f))) continue; const c = ctx(f + ''); (c.dialogData || []).forEach((d) => (d.lines || []).forEach((l) => { const t = String(l.speaker || l.sp || l.name || ''); if (/^[㐀-鿿]{1,4}$/.test(t)) TEN_RIENG.push(t); })); }
+for (const cd of [CAP].concat(capDuoi)) for (let i = 1; i <= 40; i++) { const f = tienTo(cd) + i + '-data.js'; if (!fs.existsSync(path.join(JS, f))) continue; const c = ctx(f + ''); (c.dialogData || []).forEach((d) => (d.nguoi || []).forEach((n) => String(n.ten || '').split(/[、，, ]+/).forEach((t) => { if (/^[㐀-鿿]{2,4}$/.test(t) && !/老师|同学|妈妈|爸爸/.test(t)) TEN_RIENG.push(t); }))); (c.dialogData || []).forEach((d) => (d.lines || []).forEach((l) => { const t = String(l.speaker || l.sp || l.name || ''); if (/^[㐀-鿿]{1,4}$/.test(t)) TEN_RIENG.push(t); })); }
 const v3 = [], cauWeb = new Set();
 for (let i = 1; i <= 40; i++) {
   const f = tienTo(CAP) + i + '-data.js';

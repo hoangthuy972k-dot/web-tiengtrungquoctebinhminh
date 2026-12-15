@@ -1,0 +1,132 @@
+% ten: 白家月 家月 安妮 王一雪 一雪 王一飞 一飞 李文 陈天中 天中 刘明 刘小雪 小雪
+#5.1
+G 你[快|kuài]来吧，我们都在等你。
+G 李文还在房间里，他说[一会儿|yíhuìr]就下来。
+G 爸爸在上边叫我：“小雪，你[上来|shànglái]一下！”
+G 天中在下面等我们，我们[下去|xiàqù]吧。
+G 你的书包在桌子[下面|xiàmiàn]。
+G 一雪在上边，我们[上去|shàngqù]找她吧。
+C 李文：天中，我已经到了，在下面[等]你。　天中：你[上来]吧，我还没吃完饭。　李文：我不上去了。你[快]一点儿吧，我们看七点半的电影，别晚了。　天中：好，我[一会儿]就[下去]。 || 裤子,西安
+X 你/在/下面/等/我/一会儿 # Nơi chốn 在下面 đứng trước động từ 等; thời lượng 一会儿 đứng sau tân ngữ 我: 等我一会儿.
+X 李文/一会儿/就/上来/找/我们 = 一会儿/李文/就/上来/找/我们 # 一会儿 (lát nữa) đứng trước hoặc sau chủ ngữ, 就 đứng ngay trước động từ 上来; 上来 rồi mới 找我们 (đi lên để tìm).
+X 妈妈/让/我/快/下去/买/牛奶 # Câu kiêm ngữ: 妈妈让我 + việc phải làm; 快 đứng trước 下去 để giục; 下去 rồi mới 买牛奶.
+X 安妮/已经/在/下面/等/了/十分钟 = 安妮/在/下面/已经/等/了/十分钟 # 已经 đứng trước 在下面 hoặc ngay trước 等; 了 sau động từ, thời lượng 十分钟 đứng cuối.
+D Đợi bạn dưới nhà
+¶ 星期六上午，白家月和安妮想一起去商场买裤子。九点半，家月到了安妮家下面，给她打电话：“安妮，出租车十分钟后就到，你下来吧。”安妮说：“我还没吃完早饭，你上来等我一会儿吧。”家月说：“好吧，那我在下面等你，你吃完就下来。”
+¶ 九点四十，出租车到了，但安妮还没下来。家月再给她打电话，安妮说：“对不起，我吃完了，现在就下去！”家月让出租车等了五分钟。
+¶ 九点四十五，安妮下来了。她拿了两杯热牛奶，说：“你也没喝牛奶吧？这杯是给你的。”家月很高兴。两个人坐出租车去了商场。
+? Gia Nguyệt đến dưới nhà Annie lúc mấy giờ? :: *九点半 ;; 九点四十 ;; 九点四十五 # Đoạn 1: 九点半，家月到了安妮家下面. 九点四十 là lúc taxi đến, 九点四十五 là lúc Annie xuống.
+? Vì sao lúc đầu Annie bảo Gia Nguyệt lên nhà đợi? :: *Vì Annie chưa ăn xong bữa sáng ;; Vì taxi chưa đến ;; Vì Annie muốn cho Gia Nguyệt xem cái quần mới # Đoạn 1: 安妮说“我还没吃完早饭”, nên muốn Gia Nguyệt lên đợi.
+?? 安妮下来的时候，出租车已经到了。 :: Đ # Taxi đến lúc 九点四十, Annie xuống lúc 九点四十五, nên khi Annie xuống thì taxi đã đến.
+?= 家月在下面等了安妮多少分钟？ => 十五分钟 / 十五分 / 十五 / 15分钟 / 15 # Gia Nguyệt đến 九点半 (9:30), Annie xuống 九点四十五 (9:45): đợi 15 phút.
+?~ 安妮下来的时候，给家月拿了什么？ => 一杯热牛奶。 :: [牛奶] # Đoạn 3: Annie cầm hai cốc sữa nóng, một cốc là cho Gia Nguyệt.
+?~ 两个人去商场想买什么？ => 她们想买裤子。 :: [裤子] # Đoạn 1: 想一起去商场买裤子.
+S 你快下去吧，我在下面等你。 => 你快下来吧，我在下面等你。 / 你快一点儿下来吧，我在下面等你。 # Người nói đang ở dưới, người kia đi về phía người nói nên dùng 下来; 下去 là đi xuống, xa người nói.
+S 你们下去快吧！ => 你们快下去吧！ / 你们快一点儿下去吧！ / 快下去吧！ # Tiếng Việt nói “xuống nhanh đi”, tiếng Trung đặt 快 TRƯỚC động từ để giục: 快下去.
+S 我等你一会儿在车站。 => 我在车站等你一会儿。 # Nơi chốn 在车站 đứng trước động từ 等, không để cuối câu như tiếng Việt.
+V Thêm 快 để giục bạn :: 你上来吧，饭做好了。 => 你快上来吧，饭做好了。 / 快上来吧，饭做好了。 / 你快一点儿上来吧，饭做好了。 # 快 đứng ngay trước động từ 上来; 吧 cuối câu làm lời giục nhẹ hơn.
+V Thêm 一会儿 và 就 để nói “lát nữa sẽ” :: 我下去找你。 => 我一会儿就下去找你。 / 一会儿我就下去找你。 # 一会儿 đứng trước hoặc sau chủ ngữ, 就 đứng ngay trước động từ 下去.
+T Bạn đợi tôi một lát ở dưới nhé. => 你在下面等我一会儿{吧|}。 # 在下面 đứng trước 等; “một lát” là 一会儿, đứng sau 我.
+T Bạn lên đây đi, trong phòng tôi có rất nhiều sách. => {你|}上来吧，我{的|}房间里有{很|非常}多书。 # Người nghe đi lên về phía người nói nên dùng 上来; “trong phòng” là 房间里.
+T Chúng tôi đợi Lý Văn ở dưới, anh ấy nói lát nữa sẽ xuống. => 我们在下面等李文，他说{他|}一会儿就下来。 # Lý Văn đi xuống về phía người nói (đang ở dưới) nên dùng 下来; 一会儿就 + động từ: lát nữa sẽ.
+T Cặp sách của Annie ở dưới gầm bàn. => 安妮的书包在桌子下面。 # “Dưới bàn” là 桌子下面: danh từ đứng trước, 下面 đứng sau.
+W Kể một lần em đợi bạn (hoặc bạn đợi em) để cùng đi chơi: ai ở trên, ai ở dưới, đợi bao lâu, vì sao chậm. :: 快,下来,上去,下面,等,一会儿
+
+#5.2
+G 外边很冷，你们[进来|jìnlái]坐吧。
+G 我[爷爷|yéye]今年七十多岁了。
+G [奶奶|nǎinai]做的饺子非常好吃。
+G 你给王老师准备[礼物|lǐwù]了吗？
+G 明天去朋友家，我们要[准备|zhǔnbèi]一些水果。
+G 下课了，同学们都[出去|chūqù]了。
+C 小雪：奶奶，我们来了！　奶奶：外边冷，快[进来]吧！　小雪：这是我和弟弟给您和[爷爷]准备的[礼物]。　奶奶：你们还[拿]这么多东西来！　爷爷：我也给你们[准备]了很多好吃的，快坐吧。 || 书包,洗
+X 小雪/拿/了/一些/水果/来 = 小雪/拿/来/了/一些/水果 # Tân ngữ chỉ đồ vật (一些水果) đứng giữa 拿 và 来, hoặc đứng sau 拿来了 đều được.
+X 老师/已经/进/教室/来/了 # Tân ngữ chỉ nơi chốn (教室) phải đứng GIỮA 进 và 来: 进教室来; không nói 进来教室.
+X 这/是/我们/给/奶奶/准备/的/礼物 = 这/是/我们/准备/给/奶奶/的/礼物 # Cụm 我们给奶奶准备 làm định ngữ, có 的 rồi mới đến 礼物.
+X 吃完饭/李文/就/回/学校/去/了 = 李文/吃完饭/就/回/学校/去/了 # Nơi chốn 学校 đứng giữa 回 và 去: 回学校去; 就 đứng trước động từ.
+D Đi thăm ông bà
+¶ 星期天，刘小雪和弟弟要去爷爷奶奶家。星期六下午，妈妈让他们自己准备礼物。小雪去商场给奶奶买了一件红色的衣服，一百二十块。弟弟的钱不多，他给爷爷买了一斤苹果，十块钱。
+¶ 星期天上午十点，他们到了爷爷奶奶家。奶奶说：“外边冷，快进来坐吧！”小雪说：“奶奶，这是我们给您和爷爷准备的礼物。”奶奶说：“你们还小，买什么礼物啊！”但她看了看那件衣服，非常高兴，就穿上了。
+¶ 爷爷吃了一个苹果，说：“这是弟弟买的吧？真好吃！”弟弟听了很高兴。中午，奶奶做了很多菜，大家一起吃饭。下午四点，他们回家去了。
+? Món quà em trai chuẩn bị là gì? :: *苹果 ;; 红色的衣服 ;; 杯子 # Đoạn 1: 弟弟给爷爷买了一斤苹果. Áo đỏ là quà của Tiểu Tuyết tặng bà.
+? Bà nói “你们还小，买什么礼物啊”, ý bà là gì? :: *Các cháu còn nhỏ, không cần mua quà ;; Bà không thích quà của các cháu ;; Bà muốn các cháu mua quà khác # Câu hỏi tu từ 买什么礼物啊 = “mua quà làm gì”; nhưng sau đó bà vẫn rất vui và mặc thử áo ngay.
+?? 奶奶不喜欢小雪买的衣服。 :: S # Đoạn 2: bà xem áo, 非常高兴, và mặc luôn.
+?= 两个孩子的礼物是多少钱？ => 一百三十块 / 一百三十元 / 一百三十 / 130块 / 130 # Áo 120 tệ + táo 10 tệ = 130 tệ.
+?~ 他们几点到爷爷奶奶家？ => 上午十点。 :: [十点|10点] # Đoạn 2: 星期天上午十点，他们到了.
+?~ 是谁让孩子们自己准备礼物的？ => 妈妈。 :: [妈妈] # Đoạn 1: 妈妈让他们自己准备礼物.
+S 天中进来房间了。 => 天中进房间来了。 / 天中进房间了。 # Tân ngữ chỉ nơi chốn phải đứng giữa 进 và 来: 进房间来, không nói 进来房间.
+S 我们回去家吧。 => 我们回家去吧。 / 我们回家吧。 # Tân ngữ chỉ nơi chốn 家 đứng giữa 回 và 去: 回家去.
+S 这是安妮送我礼物。 => 这是安妮送我的礼物。 / 这是安妮送给我的礼物。 # Cụm 安妮送我 làm định ngữ cho 礼物 thì phải có 的.
+V Thêm 教室 vào đúng chỗ :: 同学们都进来了。 => 同学们都进教室来了。 # Tân ngữ chỉ nơi chốn đứng giữa 进 và 来.
+V Gộp thành một câu, dùng 的 làm định ngữ :: 这是礼物。礼物是天中准备的。 => 这是天中准备的礼物。 # 天中准备 + 的 + 礼物: cụm chủ vị đứng trước danh từ làm định ngữ.
+T Bà nội tôi rất thích xem ti vi. => {我|我的}奶奶很喜欢看电视。 # 很 đứng trước động từ tâm lý 喜欢; 看电视 làm tân ngữ.
+T Ngoài trời lạnh, các cháu mau vào đây. => 外边{很|太|有点儿}冷，你们快进来{吧|}。 # Người nghe đi vào về phía người nói nên dùng 进来; 快 đứng trước 进来.
+T Đây là quà tôi chuẩn bị cho bà nội. => 这是我给奶奶准备的礼物。 # 给奶奶 đứng trước 准备; cụm 我给奶奶准备 + 的 làm định ngữ cho 礼物.
+T Cô giáo vào lớp rồi, chúng ta mau vào thôi. => 老师{已经|}进教室{去|}了，我们快进去吧。 # Người nói ở ngoài nên dùng 进去; tân ngữ 教室 đứng giữa 进 và 去.
+W Viết về một lần em đến nhà ông bà (hoặc nhà bạn): em chuẩn bị quà gì, ai mời em vào, mọi người nói gì, làm gì. :: 进来,爷爷,奶奶,礼物,准备,拿
+
+#5.3
+G 我很喜欢喝[奶茶|nǎichá]。
+G 我明天[跟|gēn]妈妈去商场。
+G [都|dōu]九点了，你怎么还不起床？
+G 妹妹六岁了，能[自己|zìjǐ]洗衣服了。
+G 我[已经|yǐjīng]洗好手了。
+G 下课后你[跟|gēn]我们一起回去吗？
+C 家月：[都]十二点了，我们去吃饭吧。　安妮：好！吃完饭你[跟]我去商场吧，我想买杯[奶茶]。　家月：商场的奶茶很贵，我[自己]做的更好喝。　安妮：真的？那我们[回去]做吧！ || 下面,礼物
+X 都/八点/了/快/起床/吧 = 快/起床/吧/都/八点/了 # 都……了 nhấn mạnh “đã muộn rồi”; vế giục 快起床吧 đứng sau hoặc đứng trước đều được.
+X 我/想/跟/你/一起/去/商场 # 跟 + người + 一起 đứng trước động từ 去.
+X 这/杯/奶茶/是/爷爷/买/的 # 是……的 nhấn mạnh ai làm: 是 + 爷爷买 + 的; lượng từ của 奶茶 là 杯.
+X 这些/菜/都/是/奶奶/自己/做/的 = 这些/菜/奶奶/都/是/自己/做/的 # 是 + 奶奶自己做 + 的 nhấn mạnh người làm; 都 đứng trước 是.
+D Trà sữa ba cốc
+¶ 星期六上午九点，陈天中到了李文家，他们一起学习汉字。十二点，李文看了看手机，说：“都中午了，我们吃午饭吧！”天中说：“好，我们出去吃吧，我还想喝奶茶。”李文说：“别出去了，我奶奶做了饺子。”
+¶ 李文的奶奶做的饺子非常好吃，天中吃了二十个。吃完饭，李文跟天中去前边的商场买奶茶。一杯奶茶十二块，天中买了三杯：一杯给自己，一杯给李文，还有一杯给奶奶。
+¶ 奶奶喝了奶茶，说：“我是第一次喝奶茶，真好喝！”下午，两个人还在学习。都五点了，天中说：“我要回家了，明天我再来！”
+? Ai làm sủi cảo cho bữa trưa? :: *李文的奶奶 ;; 李文的妈妈 ;; 李文 # Đoạn 1: 我奶奶做了饺子 — đó là bà của Lý Văn.
+? Vì sao Thiên Trung mua ba cốc trà sữa? :: *Để mời cả Lý Văn và bà của Lý Văn ;; Vì bạn ấy muốn uống ba cốc ;; Vì ba cốc thì rẻ hơn # Đoạn 2: 一杯给自己，一杯给李文，还有一杯给奶奶 — Thiên Trung muốn cảm ơn bà đã nấu sủi cảo.
+?? 天中和李文中午去外边吃饭了。 :: S # Đoạn 1: Lý Văn nói 别出去了, hai bạn ăn sủi cảo bà nấu ở nhà.
+?= 天中买的奶茶多少钱？ => 三十六块 / 三十六元 / 三十六 / 36块 / 36 # Một cốc 12 tệ, mua 3 cốc: 12 × 3 = 36 tệ.
+?~ 天中是几点到李文家的？ => 上午九点。 :: [九点|9点] # Đoạn 1: 星期六上午九点，陈天中到了李文家.
+?~ 天中中午吃了几个饺子？ => 二十个。 :: [二十|20] # Đoạn 2: 天中吃了二十个.
+S 我去商场跟妈妈。 => 我跟妈妈去商场。 / 我和妈妈去商场。 # 跟 + người phải đứng TRƯỚC động từ, không để cuối câu như “với mẹ” trong tiếng Việt.
+S 都十点，你快起床吧。 => 都十点了，你快起床吧。 / 都十点了，快起床吧。 # Cấu trúc 都……了 phải có 了 ở cuối vế.
+S 我想喝一个奶茶。 => 我想喝一杯奶茶。 / 我想喝杯奶茶。 # Đồ uống đựng trong cốc dùng lượng từ 杯, không dùng 个.
+V Dùng 都……了 để nhấn mạnh đã muộn :: 现在十一点了，他还没回来。 => 都十一点了，他还没回来{呢|}。 # Bỏ 现在, đặt 都 trước thời gian: 都十一点了 = đã mười một giờ rồi (muộn quá).
+V Dùng 跟……一起 gộp thành một câu :: 我去看电影。安妮也去看电影。 => 我跟安妮一起去看电影。 / 安妮跟我一起去看电影。 # A 跟 B 一起 + động từ: bỏ 也 và chỉ nói động từ một lần.
+T Đã chín giờ rồi, sao bạn còn chưa đi? => 都九点了，你怎么还不去{啊|呢|}？ / 都九点了，你怎么还没去{啊|呢|}？ / 都九点了，你为什么还不去？ # 都……了 nhấn mạnh đã muộn; 怎么 (sao) đứng trước 还不去.
+T Trà sữa này là tôi tự làm. => 这{杯|}奶茶是我自己做的。 # 是 + 我自己做 + 的 nhấn mạnh người làm; 自己 đứng trước động từ 做.
+T Ngày mai em đi siêu thị với bố. => 明天我{跟|和}爸爸去超市。 / 我明天{跟|和}爸爸去超市。 # 跟爸爸 đứng trước động từ 去; thời gian 明天 đứng đầu câu hoặc sau chủ ngữ.
+T Bạn đã từng uống trà sữa ở cửa hàng này chưa? => 你在这{家|个}店喝过奶茶吗？ / 你在这{家|个}店喝过奶茶没有？ # “Đã từng” là 过 sau động từ 喝; nơi chốn 在这家店 đứng trước động từ.
+W Viết về bữa trưa cuối tuần ở nhà em hoặc nhà bạn: ai nấu, mấy giờ ăn, em ăn uống gì, ăn xong làm gì với ai. :: 奶茶,跟,都,自己,做,吃完
+
+#5.4
+G 酒店不远，我们[走|zǒu]回去吧。
+G 这家[酒店|jiǔdiàn]的房间很大，也不贵。
+G 昨天晚上我们是[走|zǒu]回家的。
+G [因为|yīnwèi]太累了，所以他没去上班。
+G 吃完饭，他们[打车|dǎchē]回了酒店。
+G 我们[一起|yìqǐ]走过去吧。
+C 李文：你们是怎么回[酒店]的？　家月：我们是[走]回去的。　李文：[为什么]不打车呢？　家月：[因为]酒店不远，[所以]我们想走走。 || 奶茶,裤子
+X 他们/是/坐/公交车/回/酒店/的 # 是……的 nhấn mạnh cách đi: 是 + 坐公交车 + 回酒店 + 的.
+X 因为/下雨/了/所以/我们/打车/回去 # 因为 đứng đầu vế nguyên nhân, 所以 đứng đầu vế kết quả, trước chủ ngữ 我们.
+X 酒店/前边/有/一/家/商场 # Câu tồn tại: nơi chốn 酒店前边 + 有 + 一家商场; cửa hàng, trung tâm thương mại dùng lượng từ 家.
+X 你/是/什么/时候/到/酒店/的 = 你/是/什么/时候/到/的/酒店 # 是……的 hỏi thời gian của việc đã xảy ra; 是 đứng trước 什么时候, 的 cuối câu hoặc trước tân ngữ 酒店.
+D Bữa tối cuối cùng ở Bắc Kinh
+¶ 星期五晚上，白家月和安妮请王一雪吃饭。她们住的酒店前边有一家饭店，北京烤鸭很好吃。六点半，一雪到了酒店，三个人一起走过去，走了十分钟。
+¶ 一只北京烤鸭一百五十八块，她们还要了两个菜，饭钱是二百二十块。吃完饭，一雪想给钱，家月说：“您来机场接我们，还请我们吃了饭，这次我们请您！”一雪说：“好吧，谢谢你们！”
+¶ 九点，她们吃完饭，外边下雨了。因为一雪家很远，所以家月让她打车回家。家月和安妮没打车，她们的酒店不太远，两个人还是走回去了。到了酒店，安妮说：“下雨的时候走回来，也很好玩儿！”
+? 三个人是怎么去饭店的？ :: *走去的 ;; 打车去的 ;; 坐公交车去的 # Đoạn 1: 三个人一起走过去，走了十分钟 — họ đi bộ.
+? Vì sao Gia Nguyệt không để chị Nhất Tuyết trả tiền? :: *Vì trước đó chị Nhất Tuyết đã ra sân bay đón và mời họ ăn ;; Vì chị Nhất Tuyết không mang tiền ;; Vì nhà hàng ở ngay trước khách sạn # Đoạn 2: 您来机场接我们，还请我们吃了饭 — lần này đến lượt họ mời lại.
+?? 一雪是走回家的。 :: S # Đoạn 3: nhà Nhất Tuyết xa, trời mưa, nên Gia Nguyệt bảo chị ấy 打车回家. Người đi bộ về là Gia Nguyệt và Annie.
+?= 她们要的两个菜多少钱？ => 六十二块 / 六十二元 / 六十二 / 62块 / 62 # Cả bữa 220 tệ, vịt quay 158 tệ: 220 − 158 = 62 tệ.
+?~ Từ khách sạn đi bộ đến nhà hàng mất bao lâu? Trả lời bằng tiếng Trung. => 十分钟。 :: [十分钟|10分钟|十分] # Đoạn 1: 走了十分钟.
+?~ 那家饭店的什么菜很好吃？ => 北京烤鸭。 :: [烤鸭] # Đoạn 1: 有一家饭店，北京烤鸭很好吃.
+S 我们走回去酒店了。 => 我们走回酒店了。 / 我们走回酒店去了。 # Tân ngữ chỉ nơi chốn 酒店 đứng giữa 回 và 去 (回酒店去), không nói 回去酒店.
+S 我是昨天到了北京的。 => 我是昨天到北京的。 / 我是昨天到的北京。 # Câu 是……的 nói việc đã xảy ra nhưng không dùng 了 sau động từ.
+S 因为太远，我们所以打车去。 => 因为太远，所以我们打车去{了|}。 / 因为太远了，所以我们打车去{了|}。 # 所以 đứng đầu vế kết quả, trước chủ ngữ 我们.
+V Dùng 是……的 nhấn mạnh cách đi :: 他们坐公交车去商场了。 => 他们是坐公交车去商场的。 / 他们是坐公交车去的商场。 # Bỏ 了; 是 đứng trước cách đi 坐公交车, 的 đứng cuối câu hoặc trước 商场.
+V Dùng 因为……所以…… gộp thành một câu :: 天太晚了。我们打车回酒店。 => 因为天太晚了，所以我们打车回酒店{了|}。 / 因为太晚了，所以我们打车回酒店{了|}。 # 因为 + nguyên nhân, 所以 + kết quả; 所以 đứng trước chủ ngữ 我们.
+T Khách sạn này rất đẹp, phòng cũng to. => 这{家|个}酒店很漂亮，房间也很大。 # Hai vị ngữ tính từ đều cần 很; “cũng” là 也, đứng trước 很大.
+T Hôm qua chúng tôi đi bộ đến trường (nhấn mạnh cách đi). => 昨天我们是走去学校的。 / 我们昨天是走去学校的。 / 昨天我们是走到学校的。 / 我们昨天是走到学校的。 # Nhấn mạnh cách đi của việc đã xảy ra: 是 + 走去学校 + 的.
+T Vì hôm nay hơi lạnh nên tôi không ra ngoài. => 因为今天有点儿冷，所以我没{有|}出去。 # 因为 + nguyên nhân, 所以 + kết quả; việc đã không làm dùng 没, không dùng 不.
+T Lý Văn đi taxi về khách sạn (nhấn mạnh cách về). => 李文是打车回酒店的。 / 李文是坐出租车回酒店的。 # 是……的 nhấn mạnh cách đi: 是 + 打车 + 回酒店 + 的.
+W Viết tin nhắn kể với bạn về một buổi tối đi ăn: ở khách sạn hay nhà ở đâu, đi ăn ở đâu, đi bộ hay đi taxi, vì sao. :: 走,酒店,因为,所以,打车,回去

@@ -5646,7 +5646,7 @@
   }
 
   function vpSpeak(text) {
-    if (!window.speechSynthesis) { if (window.DocZh && DocZh.baoKhongNghe) DocZh.baoKhongNghe(); return; } // trinh duyet trong Zalo / Facebook… khong co giong doc
+    if (!window.speechSynthesis) { if (window.DocZh) DocZh.doc(text, { m: 'tu' }); return; } // trinh duyet trong Zalo / Facebook… khong co giong doc: DocZh phat file tao san
     window.speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(text);
     u.lang = 'zh-CN';

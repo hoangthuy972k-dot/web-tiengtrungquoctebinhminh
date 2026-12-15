@@ -54,10 +54,18 @@
     try { all = SS.getVoices() || []; } catch (e) { /* bo qua */ }
     return all.length > 0 && !dsGiong().length;
   }
-  function danhDauKhong() { kgTam = true; try { localStorage.setItem(KG_KEY, String(Date.now())); } catch (e) { /* bo qua */ } baoKhongNghe(); }
+  function danhDauKhong() { kgTam = true; try { localStorage.setItem(KG_KEY, String(Date.now())); } catch (e) { /* bo qua */ } }
+  /* ---------- file am thanh tao san (giong Edge, 2026-12-15) cho tu / cau trong bai ----------
+     /audio/tts/<2 ky tu dau>/<ma>.mp3 — ma = cyrb53(chu bo dau cau & khoang trang), giong het tools/tts-tao (scratch tao.js).
+     Dung khi may khong co giong Trung va may chu khong doc thay. File khong co (chu ngoai bai) -> bao "chua nghe duoc". */
+  var BO_DAU = /[\s，。！？、；：,.!?;:"'“”‘’（）()…·—~]/g, FILE_OK = 'hyv_tts_file_ok';
+  function cyrb53(str) { var h1 = 0xdeadbeef, h2 = 0x41c6ce57, i, ch; for (i = 0; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507); h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507); h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909); return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36); }
+  function fileUrl(t) { var ma = cyrb53(String(t).replace(BO_DAU, '')); return '/audio/tts/' + ma.slice(0, 2) + '/' + ma + '.mp3'; }
+  function fileDaChay() { try { return !!localStorage.getItem(FILE_OK); } catch (e) { return false; } }
+  function dungFile() { return !bat() && khongGiong(); }
   function boDanhDau() { if (!kgTam && !daGhiKhong()) return; kgTam = false; try { localStorage.removeItem(KG_KEY); } catch (e) { /* bo qua */ } }
   function bat() { return !!(cfg && ((cfg.p === 'azure' && cfg.on) || (cfg.gg && khongGiong())) && Date.now() > hongDen); }
-  function coTheNghe() { return bat() || !khongGiong(); }
+  function coTheNghe() { return bat() || !khongGiong() || fileDaChay(); }
 
   // Thanh bao + hop huong dan cai giong doc (moi lan mo trang hien toi da 1 lan)
   var daBao = false;
@@ -222,17 +230,24 @@
     var a = loa(), so = ++luot;
     dang = it;
     function cu() { return so !== luot; }
-    a.onplaying = function () { if (cu()) return; clearTimeout(henCho); batDau(it); };
+    a.onplaying = function () { if (cu()) return; clearTimeout(henCho); if (it.file) try { localStorage.setItem(FILE_OK, '1'); } catch (e) { /* bo qua */ } batDau(it); };
     a.onended = function () { if (cu()) return; clearTimeout(henCho); if (!it.daBd) batDau(it); ketThuc(it); sau(); };
-    a.onerror = function () { if (cu()) return; thatBai(it); };
+    a.onerror = function () { if (cu()) return; if (it.file) fileHong(it); else thatBai(it); };
     clearTimeout(henCho);
-    henCho = setTimeout(function () { if (!cu() && !it.daBd) thatBai(it); }, 8000);
+    henCho = setTimeout(function () { if (!cu() && !it.daBd) { if (it.file) fileHong(it); else thatBai(it); } }, 8000);
     try {
-      a.src = blobCua(url(it)) || url(it);
+      a.src = it.file ? fileUrl(it.text) : blobCua(url(it)) || url(it);
       try { a.playbackRate = Math.max(0.6, Math.min(1, heSo())); } catch (e) { /* bo qua */ }
       var p = HTMLMediaElement.prototype.play.call(a); // luc goi, khong giu ban cu
-      if (p && p.catch) p.catch(function (err) { if (cu() || (err && err.name === 'AbortError')) return; thatBai(it); });
-    } catch (e) { thatBai(it); }
+      if (p && p.catch) p.catch(function (err) { if (cu() || (err && err.name === 'AbortError')) return; if (it.file) fileHong(it); else thatBai(it); });
+    } catch (e) { if (it.file) fileHong(it); else thatBai(it); }
+  }
+  // file tao san khong co / khong phat duoc: bao cho hoc sinh, cau sau van thu file
+  function fileHong(it) {
+    luot++; clearTimeout(henCho);
+    try { loa().pause(); } catch (e) { /* bo qua */ }
+    try { localStorage.removeItem(FILE_OK); } catch (e) { /* bo qua */ }
+    baoKhongNghe(); biNgat(it, 'synthesis-failed'); sau();
   }
   function xepHang(it) { if (dang) hang.push(it); else phat(it); }
   // Dung am thanh may chu (cau dang doc bao 'interrupted', cau dang cho bao 'canceled')
@@ -352,6 +367,7 @@
       var t = u && typeof u.text === 'string' ? u.text.trim() : '';
       if (u && t && laTiengTrung(u)) chinhToc(u);
       if (!u || !t || u.volume === 0 || !laTiengTrung(u)) return speak0.apply(SS, arguments);
+      if (dungFile() && hopLe(t) && !u._hyvGiong) return xepHang({ text: t, m: '', cap: CAP, u: u, cb: {}, file: true });
       if (!bat() || !hopLe(t) || u._hyvGiong) return docMay(u);
       xepHang({ text: t, m: '', cap: CAP, u: u, cb: {} });
     };
@@ -366,7 +382,7 @@
   // iPhone chi cho the <audio> tu phat sau khi da phat 1 lan trong luot cham: "mo khoa" o lan cham dau
   var daMo = false;
   function moKhoa() {
-    if (daMo || !bat()) return;
+    if (daMo || !(bat() || dungFile())) return;
     daMo = true;
     try {
       var a = loa();
@@ -388,7 +404,9 @@
         cb: { onstart: o.onstart, onend: o.onend, onerror: o.onerror } };
       if (!it.text) return;
       if (SS) { try { SS.cancel(); } catch (e) { /* bo qua */ } } else dungMayChu();
-      if (bat() && hopLe(it.text)) xepHang(it); else trinhDuyet(it);
+      if (bat() && hopLe(it.text)) xepHang(it);
+      else if (dungFile() && hopLe(it.text)) { it.file = true; xepHang(it); }
+      else trinhDuyet(it);
     },
     dung: function () { if (SS) SS.cancel(); else dungMayChu(); },
     bat: bat,                                              // true = dang doc bang giong may chu

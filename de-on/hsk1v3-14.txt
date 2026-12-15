@@ -1,0 +1,99 @@
+% ten: 王一雪 一雪 王一飞 一飞 杨同乐 同乐 白家月 家月 陈天中 天中 李文 安妮 刘明 小胡 小雪 小明
+#14.1
+G 中午我们[上|shàng]火车，下午五点到。
+G [火车|huǒchē]开了，我们在火车上吃饭吧。
+G 火车上午九点[开|kāi]，你八点半能到吗？
+G 超市里[有些|yǒuxiē]水果很便宜。
+G [有的|yǒude]同学喜欢唱歌，有的喜欢看电影。
+G 妈妈做[了|le]很多菜。
+C 白家月：天中，我们几点[上]火车？　陈天中：[中午]十二点。火车十二点半[开]。　白家月：[火车]上能吃饭吗？　陈天中：能。[有些]人在车上吃饭，有些人睡觉。我买了三个面包，给你一个。 || 茶,一半
+X 妹妹/中午/喝/了/一杯/牛奶 = 中午/妹妹/喝/了/一杯/牛奶 # Việc đã làm xong: động từ + 了 + số lượng + danh từ (喝了一杯牛奶); thời gian 中午 đứng trước hoặc sau chủ ngữ.
+X 我们/八点/上/火车 = 八点/我们/上/火车 # 上火车 = lên tàu; giờ giấc 八点 đứng trước động từ, trước hoặc sau 我们.
+X 有的/学生/喝/茶/，/有的/学生/喝/牛奶 = 有的/学生/喝/牛奶/，/有的/学生/喝/茶 # 有的……有的…… chia một nhóm người thành từng phần làm việc khác nhau; hai vế đổi chỗ được.
+X 上/火车/后/，/我/没/看见/他 = 我/上/火车/后/，/没/看见/他 # 上火车后 = sau khi lên tàu; 后 đứng sau sự việc; việc không xảy ra dùng 没看见.
+D 火车上
+¶ 星期六，王老师和学生们坐火车去外边玩。火车中午十二点开，白家月和陈天中十一点半上了火车。
+¶ 火车上人很多。有的人在吃午饭，有的人在打电话，有些孩子在玩。家月买了一杯茶和一个面包。天中在看他的中文书。
+¶ 下午三点，火车到了。在火车外边，他们看见了王老师。王老师说：“我上车后睡觉了，没看见你们！”
+? 家月和天中几点上火车？ :: 十二点 ;; *十一点半 ;; 下午三点 # Đoạn 1: 十一点半上了火车; 十二点 là giờ tàu chạy, 下午三点 là giờ tàu đến.
+? Ở trên tàu, Thiên Trung làm gì? :: Ngủ ;; *Đọc sách tiếng Trung ;; Gọi điện thoại # Đoạn 2: 天中在看他的中文书. Người ngủ là cô Vương, người gọi điện là một số hành khách.
+?? 他们在火车上看见了王老师。 :: S # Đoạn 3: tàu đến rồi, ở 火车外边 họ mới thấy cô Vương; trên tàu cô ngủ nên không gặp.
+?= Tàu chạy mất mấy tiếng? Gõ một chữ số Hán. => 三 / 三个小时 / 三个钟头 # Tàu chạy lúc 12 giờ trưa, đến lúc 3 giờ chiều: 3 tiếng.
+?~ 家月在火车上买了什么？ => 一杯茶和一个面包。 :: [茶] [面包] # Đoạn 2: 家月买了一杯茶和一个面包; cần nêu đủ hai thứ.
+?~ Vì sao cô Vương không thấy hai bạn trên tàu? Trả lời bằng tiếng Trung. => 她上车后睡觉了。 :: [睡] # Đoạn 3: cô nói 我上车后睡觉了 (lên tàu là ngủ), nên không thấy ai.
+S 我昨天买三斤了苹果。 => 我昨天买了三斤苹果。 / 昨天我买了三斤苹果。 # 了 chỉ hoàn thành đứng ngay sau động từ 买, trước số lượng: 买了三斤苹果.
+S 他昨天没看了电影。 => 他昨天没看电影。 / 昨天他没看电影。 # Câu phủ định với 没 thì bỏ 了: 没 + động từ, không nói 没看了.
+S 我们上后火车吃饭吧。 => 我们上火车后吃饭吧。 / 上火车后我们吃饭吧。 # 后 (sau khi) đứng sau cả sự việc 上火车: 上火车后, không chen vào giữa động từ và tân ngữ.
+V Thêm 了 sau động từ để nói việc đã làm xong :: 昨天我喝一杯茶。 => 昨天我喝了一杯茶。 / 我昨天喝了一杯茶。 # 了 đứng ngay sau động từ 喝, trước số lượng 一杯.
+V Dùng 有的……有的…… :: 一些人喜欢吃米饭，一些人喜欢吃面条儿。 => 有的人喜欢吃米饭，有的人喜欢吃面条儿。 / 有些人喜欢吃米饭，有些人喜欢吃面条儿。 # Thay 一些人 ở cả hai vế bằng 有的人 (hoặc 有些人): có người thích…, có người thích….
+T Tàu chạy lúc 12 giờ trưa. => 火车中午十二点开。 / 火车是中午十二点开的。 # “Tàu chạy” là 火车开; giờ 中午十二点 đứng trước động từ 开, không để cuối câu.
+T Sau khi lên tàu, tôi ăn một cái bánh mì. => 上火车后，我吃了一个面包。 / 我上火车后吃了一个面包。 / 上火车后我吃了一个面包。 # “Sau khi lên tàu” là 上火车后; việc đã làm xong dùng 吃了 + 一个面包.
+T Trong phòng có người đang ngủ, có người đang xem tivi. => 房间里有{的|些}人{正|}在睡觉，有{的|些}人{正|}在看电视。 # “Có người…, có người…” là 有的人……有的人…… (hoặc 有些人); “đang” là 在 hoặc 正在 trước động từ.
+T Chiều qua tôi đã đọc một quyển sách tiếng Trung. => {昨天下午我|我昨天下午}{看|读}了一本中文书。 # Việc đã xong: 看了 + 一本中文书, 了 đứng sau động từ; thời gian 昨天下午 đứng trước động từ.
+W Kể lại một chuyến đi tàu hoặc xe khách của em: mấy giờ lên xe, xe chạy lúc nào, trên xe mọi người làm gì, em đã làm gì. :: 上,火车,中午,开,有的,了
+
+#14.2
+G 我会[写|xiě]我的中文名字。
+G 我们[都|dōu]是王老师的学生。
+G 老师的问题我没[听见|tīngjiàn]，您可以再说一下吗？
+G 你病了，[不要|búyào]去公司了。
+G 他们在外边[说话|shuōhuà]呢。
+G 你想买[哪些|nǎxiē]水果？
+C 王老师：同学们，[不要]说话了，请[听]我说。你们会说[汉语]了，今天我们学写[汉字]。　白家月：老师，我会写我的中文名字！　王老师：很好！大家[都]会写你们的中文名字吗？ || 听见,哪些
+X 我/和/妹妹/都/会/说/汉语 = 妹妹/和/我/都/会/说/汉语 # 都 (đều) đứng sau chủ ngữ 我和妹妹, trước động từ năng nguyện 会.
+X 上课/的/时候/不要/说话 # 上课的时候 (lúc học) đứng đầu câu; 不要 (đừng) đứng ngay trước động từ 说话.
+X 请/大家/听/我/说 # 请 đứng đầu câu; 听我说 = nghe tôi nói: 听 + người nói + 说.
+X 这些/汉字/你/都/会/写/吗 # Tân ngữ 这些汉字 đưa lên đầu câu; 都 đứng trước 会写, chỉ “tất cả những chữ này”.
+D 汉语课
+¶ 星期一上午十点，王老师来上汉语课。她说：“今天我们写汉字。”有些学生在说话，有的学生在看手机。王老师说：“请大家不要说话，听我说！”
+¶ 王老师问：“你们都会写哪些汉字了？”安妮说：“我会写‘人’‘大’‘小’，还会写我的中文名字。”陈天中说：“我会写二十个字！”白家月说：“老师，我没听见您的问题。”王老师说：“家月，你也不要看手机了！”
+¶ 下课后，家月写了三十个汉字。她对王老师说：“老师，明天上课的时候我不看手机了！”
+? Vì sao Gia Nguyệt không nghe thấy câu hỏi của cô? :: Vì cô ngồi xa cô giáo ;; *Vì cô đang xem điện thoại ;; Vì cô đang nói chuyện với An Ni # Đoạn 2: cô Vương nói “家月，你也不要看手机了”, tức là lúc đó Gia Nguyệt đang xem điện thoại; đoạn 3 cô cũng hứa mai không xem nữa.
+? 谁会写二十个字？ :: 安妮 ;; *陈天中 ;; 白家月 # Đoạn 2: 陈天中 nói 我会写二十个字. An Ni viết được 人, 大, 小 và tên tiếng Trung.
+?? 安妮会写她的中文名字。 :: Đ # Đoạn 2: An Ni nói 还会写我的中文名字.
+?= Sau giờ học, Gia Nguyệt viết nhiều hơn số chữ Thiên Trung biết viết bao nhiêu chữ? Gõ bằng chữ Hán. => 十个 / 十 / 十个字 # Gia Nguyệt viết 30 chữ, Thiên Trung biết viết 20 chữ: 30 − 20 = 10.
+?~ 上课的时候，有些学生在做什么？ => 有的在说话，有的在看手机。 :: [说话] [手机] # Đoạn 1: 有些学生在说话，有的学生在看手机; cần nêu đủ hai việc.
+?~ 下课后家月对老师说了什么？ => 明天我不看手机了。 :: [手机] [不看] # Đoạn 3: cô hứa ngày mai lúc học sẽ không xem điện thoại nữa (不看手机了).
+S 我们会都写汉字。 => 我们都会写汉字。 # 都 là phó từ, đứng ngay sau chủ ngữ và TRƯỚC động từ năng nguyện 会: 都会写.
+S 我没听见了。 => 我没听见。 # Phủ định bằng 没 thì không thêm 了.
+S 不要说话在电影院里。 => 不要在电影院里说话。 / 在电影院里不要说话。 # Nơi chốn 在电影院里 đứng TRƯỚC động từ 说话, không đặt cuối câu như tiếng Việt.
+V Dùng 都 gộp hai câu thành một :: 安妮会写汉字。家月也会写汉字。 => 安妮和家月都会写汉字。 / 家月和安妮都会写汉字。 # Nối hai người bằng 和, bỏ 也, rồi đặt 都 trước 会写.
+V Đổi thành câu hỏi, dùng 哪些 (những … nào) :: 你会写这些汉字。 => 你会写哪些汉字？ # Thay 这些 bằng 哪些 là thành câu hỏi, không thêm 吗.
+T Chúng tôi đều biết nói tiếng Trung. => 我们都会说{汉语|中文}。 # “Đều” là 都, đứng trước 会; “tiếng Trung” là 汉语 hoặc 中文.
+T Bạn nói gì vậy? Tôi không nghe thấy. => 你说什么{呢|}？我没{有|}听见。 / 你说什么{呢|}？我听不见。 # “Không nghe thấy” là 没听见 (vừa rồi không nghe thấy) hoặc 听不见 (không nghe được).
+T Bạn muốn học những chữ Hán nào? => 你想学{写|}哪些汉字？ # “Những … nào” là 哪些, đứng trước danh từ 汉字; câu đã có 哪些 thì không thêm 吗.
+T Em gái tôi biết viết mười chữ Hán rồi. => 我妹妹会写十个{汉|}字了。 # “Biết viết” là 会写; “rồi” (bây giờ đã biết) là 了 cuối câu.
+W Kể về giờ học tiếng Trung của em: em biết nói, biết viết những gì, trong lớp có bạn nào nói chuyện không, thầy cô nhắc gì. :: 汉语,汉字,写,都,不要,说话
+
+#14.3
+G [明年|míngnián]我想去中国学习。
+G 我哥哥是[中学生|zhōngxuéshēng]，他很忙。
+G 我家前边有一个[小学|xiǎoxué]。
+G 你们几点[上学|shàngxué]？
+G 你今天回家有点儿[晚|wǎn]。
+G 桌子上有些书，[它们|tāmen]是谁的？
+C 李文：一雪，你女儿今年几岁了？　王一雪：十二岁，她[明年]上[中学]。　李文：你儿子呢？　王一雪：他今年[上学]了，是[小学生]。　李文：[他们]都很忙吧？　王一雪：对，很忙。 || 她们,晚
+X 我/姐姐/明年/上/大学 = 明年/我/姐姐/上/大学 # 上 + trường = vào học (上大学); thời gian 明年 đứng trước hoặc sau chủ ngữ 我姐姐.
+X 她们/都/是/我/的/中学/同学 # 她们 (họ, toàn nữ); 都 trước 是; 我的中学同学 = bạn học cấp hai của tôi.
+X 现在/太/晚/了/，/你/不要/去/了 # 太晚了 (muộn quá rồi); 不要 trước động từ 去, 了 cuối câu báo kế hoạch thay đổi.
+X 它们/都/在/桌子/下/呢 # 它们 dùng cho con vật, đồ vật; 都 trước 在; 呢 cuối câu chỉ trạng thái đang tiếp diễn.
+D 家里的小学生
+¶ 刘明和王一雪有一个女儿和一个儿子。女儿小雪十二岁，明年上中学。儿子小明六岁，今年九月上学了，现在是小学生。
+¶ 小明上学后很忙。他早上六点半起床，七点半上课，下午四点下课。晚上他在家里写汉字、读书。
+¶ 晚上十点，小明还没睡觉。一雪说：“太晚了，你明天还要上学，睡觉吧！”刘明说：“孩子们上学了，我们也忙了！”
+? 小雪明年上什么学校？ :: 小学 ;; *中学 ;; 大学 # Đoạn 1: 小雪……明年上中学.
+? 小明几点起床？ :: *六点半 ;; 七点半 ;; 四点 # Đoạn 2: 早上六点半起床; 七点半 là giờ vào học, 四点 là giờ tan học.
+?? 小明今年九月上小学了。 :: Đ # Đoạn 1: 今年九月上学了，现在是小学生, tức là cậu đã vào tiểu học.
+?= Tiểu Tuyết hơn Tiểu Minh mấy tuổi? Gõ bằng chữ Hán. => 六岁 / 六 # Tiểu Tuyết 12 tuổi, Tiểu Minh 6 tuổi: 12 − 6 = 6.
+?~ 晚上小明在家做什么？ => 他写汉字、读书。 :: [汉字|写字] [读书|看书] # Đoạn 2: buổi tối cậu ở nhà viết chữ Hán và đọc sách.
+?~ Lúc mười giờ tối, mẹ bảo Tiểu Minh làm gì? Trả lời bằng tiếng Trung. => 睡觉。 :: [睡] # Đoạn 3: mẹ nói 太晚了……睡觉吧, vì mai cậu còn phải đi học.
+S 我明年上学中学。 => 我明年上中学。 / 明年我上中学。 # “Vào cấp hai” là 上中学; 上学 đã có nghĩa “đi học” nên không ghép thêm 中学.
+S 我弟弟上小学了今年。 => 我弟弟今年上小学了。 / 今年我弟弟上小学了。 # Thời gian 今年 phải đứng trước động từ 上小学 (đầu câu hoặc sau chủ ngữ), không để cuối câu như tiếng Việt.
+S 我妹妹是学生小学。 => 我妹妹是小学生。 # Tiếng Việt nói “học sinh tiểu học”; tiếng Trung phần bổ nghĩa đứng trước: 小学生.
+V Thay tên người bằng đại từ phù hợp :: 小雪和安妮都是中学生。 => 她们都是中学生。 # Hai bạn nữ: dùng 她们; nếu có cả nam thì mới dùng 他们.
+V Thêm 了 cuối câu để nói con đã bắt đầu đi học (tình hình mới) :: 我儿子上小学。 => 我儿子上小学了。 # 了 cuối câu báo sự thay đổi: trước chưa đi học, bây giờ đã vào tiểu học.
+T Sang năm con trai tôi vào tiểu học. => {我儿子明年|明年我儿子}上小学。 # “Vào tiểu học” là 上小学; 明年 đứng trước động từ, không đặt cuối câu.
+T Muộn quá rồi, chúng ta về nhà thôi. => 太晚了，我们回家吧。 # “Muộn quá rồi” là 太晚了; “thôi” (rủ) là 吧 cuối câu.
+T Họ đều là học sinh tiểu học. => 他们都是小学生。 # “Họ” (có nam) là 他们; “đều” là 都 trước 是; “học sinh tiểu học” là 小学生.
+T Con gái tôi đi học rồi, bây giờ không có ở nhà. => 我女儿上学了，{她|}现在不在家{里|}。 / 我女儿上学去了，{她|}现在不在家{里|}。 # “Đi học rồi” là 上学了; “không có ở nhà” là 不在家.
+W Kể về các anh chị em hoặc bạn bè của em: ai đang học tiểu học, ai học cấp hai, sang năm ai lên cấp mới, buổi tối mọi người có ngủ muộn không. :: 明年,上,中学,小学,上学,晚

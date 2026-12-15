@@ -1,0 +1,99 @@
+% ten: 王一雪 一雪 王一飞 一飞 杨同乐 同乐 白家月 家月 陈天中 天中 李文 安妮 刘明 小胡 小雪 小明
+#15.1
+G 我[爱|ài]吃妈妈做的饺子。
+G 你爱看[哪个|nǎge]电影？
+G 你们是[哪个|nǎge]学校的学生？
+G 那个饭店的[菜|cài]有点儿贵。
+G 我姐姐非常[喜欢|xǐhuan]唱歌。
+G 这个菜真[好看|hǎokàn]！
+C 李文：今天我做了五个[菜]。天中，你[爱]吃[哪个]？　陈天中：我爱吃饺子，也喜欢吃包子。　安妮：这些菜[都]很[好吃]！ || 汉字,火车
+X 你/觉得/哪个/手机/好看 # Hỏi chọn: 哪个 + danh từ (哪个手机); 你觉得 đứng đầu, tính từ 好看 cuối câu.
+X 我/爸爸/很/爱/看/电视 # 很 đứng trước 爱 để nói “rất thích”; 爱 + động từ 看电视.
+X 我/和/朋友/都/爱/唱歌 = 朋友/和/我/都/爱/唱歌 # Hai người nối bằng 和; 都 đứng sau chủ ngữ, trước 爱.
+X 哪个/杯子/是/你/的 # 哪个杯子 làm chủ ngữ đứng đầu câu; 你的 = của bạn, đứng sau 是.
+D 李文家的晚饭
+¶ 星期六晚上，李文请陈天中、白家月和安妮去他家吃饭。李文做了五个菜，还做了饺子。
+¶ 天中说：“我爱吃饺子！”他吃了二十个饺子。家月说：“我不太爱吃饺子，我爱吃这个菜，它很好看，也很好吃。”安妮说：“这些菜我都爱吃！”
+¶ 九点，菜都没有了。家月说：“李文，你做的菜真好吃！我想学做中国菜。”李文说：“好的！明天你来我家，我们做饺子。”
+? 李文做了什么？ :: 五个菜 ;; *五个菜和饺子 ;; 饺子和面包 # Đoạn 1: 李文做了五个菜，还做了饺子; 还 cho biết ngoài năm món còn có sủi cảo.
+? 谁不太爱吃饺子？ :: 陈天中 ;; *白家月 ;; 安妮 # Đoạn 2: 家月 nói 我不太爱吃饺子. Thiên Trung thì ăn tới 20 cái.
+?? 安妮不爱吃李文做的菜。 :: S # Đoạn 2: An Ni nói 这些菜我都爱吃, món nào cô cũng thích.
+?= Tính cả Lý Văn, tối đó có mấy người ăn cơm? Gõ bằng chữ Hán. => 四个人 / 四个 / 四 # Lý Văn mời ba bạn (陈天中、白家月、安妮), cộng thêm Lý Văn là bốn người.
+?~ Vì sao Gia Nguyệt thích món đó? Trả lời bằng tiếng Trung. => 它很好看，也很好吃。 :: [好看] [好吃] # Đoạn 2: Gia Nguyệt nói món đó 很好看，也很好吃; cần nêu cả hai ý.
+?~ 明天家月和李文做什么？ => 他们做饺子。 :: [饺子] # Đoạn 3: Lý Văn hẹn mai Gia Nguyệt đến nhà để cùng làm sủi cảo.
+S 你爱吃哪个面包吗？ => 你爱吃哪个面包？ # Câu đã có từ để hỏi 哪个 thì không thêm 吗.
+S 我爱很吃饺子。 => 我很爱吃饺子。 # 很 đứng trước động từ 爱 (rất thích), không chen vào giữa 爱 và 吃.
+S 我爸爸爱做饭也。 => 我爸爸也爱做饭。 # Tiếng Việt có thể nói “… nữa” ở cuối câu; tiếng Trung 也 luôn đứng sau chủ ngữ, trước động từ.
+V Đổi thành câu hỏi, dùng 哪个 (cái nào) :: 你喜欢这个杯子吗？ => 你喜欢哪个杯子？ # Thay 这个 bằng 哪个 và bỏ 吗: câu có từ để hỏi không dùng 吗.
+V Dùng 也 nối hai câu :: 我爱吃饺子。我爱吃包子。 => 我爱吃饺子，也爱吃包子。 # Vế sau bỏ chủ ngữ 我, dùng 也 trước 爱 để nói “cũng thích”.
+T Trong những chiếc điện thoại này, bạn thích chiếc nào? => 这些手机{里|}，你{喜欢|爱}哪个？ / 你喜欢哪个手机？ # “Chiếc nào” là 哪个; câu hỏi có 哪个 thì không thêm 吗.
+T Mẹ tôi rất thích nấu ăn. => 我妈妈{很|非常}{爱|喜欢}做{饭|菜}。 # “Rất thích” là 很爱 hoặc 很喜欢; “nấu ăn” là 做饭 hoặc 做菜.
+T Tôi không thích uống trà, tôi thích uống sữa. => 我不{爱|喜欢}喝茶，我{爱|喜欢}喝牛奶。 # “Không thích” là 不爱 hoặc 不喜欢, 不 đứng trước động từ.
+T Bố tôi biết nấu món Trung Quốc. => 我爸爸会做中国菜。 # “Biết (làm được)” là 会; “món Trung Quốc” là 中国菜.
+W Giới thiệu các món ăn em thích và không thích: món đó ai nấu, trông thế nào, ăn thế nào. :: 爱,哪个,菜,好吃,喜欢,做
+
+#15.2
+G [去年|qùnián]我去中国了。
+G 她的[男朋友|nánpéngyou]是法国人。
+G 前[几|jǐ]年我在法国工作。
+G 一[年|nián]有十二个月。
+G 那里[好玩儿|hǎowánr]吗？
+G 明年我想去[西安|Xī'ān]和北京。
+C 陈天中：安妮，你[男朋友]是哪国人？　安妮：他是中国人，是[北京]人。　陈天中：你去北京了吗？　安妮：[去年]我和他去了北京，北京非常[好玩儿]！我在那里玩了十[几]天。 || 晚,哪个
+X 我/姐姐/去年/去/了/西安 = 去年/我/姐姐/去/了/西安 # Việc đã làm: 去了西安; 去年 đứng trước động từ, trước hoặc sau chủ ngữ 我姐姐.
+X 北京/非常/好玩儿/，/我/还/想/去 # 非常 trước tính từ 好玩儿; 还想去 = vẫn còn muốn đi nữa, 还 đứng trước 想.
+X 前/几/天/我/去/了/医院 = 我/前/几/天/去/了/医院 # 前几天 = mấy hôm trước; đứng trước động từ, trước hoặc sau 我.
+X 她/男朋友/在/北京/工作 # Nơi chốn 在北京 đứng trước động từ 工作.
+D 今年去哪儿？
+¶ 星期五晚上，王老师问学生们：“今年你们想去哪儿？”
+¶ 安妮说：“我和男朋友去年去了西安，那里非常好玩儿，包子也很好吃。今年我们想去北京看看。”白家月说：“我还没去西安，今年我想去那里。”陈天中说：“我不想去，我想在家里休息，看看书。”
+¶ 王老师说：“我是北京人，我爸爸妈妈都在北京。北京非常漂亮，你们去北京吧！”
+? 安妮去年去了哪儿？ :: 北京 ;; *西安 ;; 法国 # Đoạn 2: 我和男朋友去年去了西安; Bắc Kinh là nơi năm nay cô muốn đi.
+? Vì sao cô Vương khuyên các bạn đi Bắc Kinh? :: Vì đi Bắc Kinh rẻ hơn ;; *Vì cô là người Bắc Kinh, cô thấy Bắc Kinh rất đẹp ;; Vì Tây An không vui # Đoạn 3: 我是北京人 và 北京非常漂亮. Bài không nói giá cả, còn An Ni lại khen Tây An rất vui.
+?? 天中今年也想去北京。 :: S # Đoạn 2: Thiên Trung nói 我不想去, chỉ muốn ở nhà nghỉ ngơi, đọc sách.
+?= Nếu năm nay là năm 2026 thì An Ni đi Tây An năm nào? Gõ số và chữ 年. => 2025年 / 2025 / 二〇二五年 / 二零二五年 # An Ni đi Tây An 去年 (năm ngoái): 2026 − 1 = 2025.
+?~ 王老师的爸爸妈妈在哪儿？ => 他们在北京。 :: [北京] # Đoạn 3: cô Vương là người Bắc Kinh, 我爸爸妈妈都在北京.
+?~ 天中今年想做什么？ => 他想在家里休息、看书。 :: [休息] [书] # Đoạn 2: Thiên Trung không muốn đi đâu, muốn ở nhà nghỉ ngơi và đọc sách.
+S 男朋友我是中国人。 => 我{的|}男朋友是中国人。 # Tiếng Việt nói “bạn trai tôi” (người sở hữu đứng sau); tiếng Trung người sở hữu đứng TRƯỚC: 我的男朋友.
+S 我明年去了北京。 => 我明年{想|}去北京。 / 明年我{想|}去北京。 # Việc chưa xảy ra (明年) thì không dùng 了 sau động từ.
+S 我们都也是北京人。 => 我们也都是北京人。 # Khi có cả 也 và 都, thứ tự luôn là 也都 (cũng đều), không nói 都也.
+V Đổi “năm nay muốn đi” thành “năm ngoái đã đi”, dùng 去年 và 了 :: 今年我想去西安。 => 去年我去了西安。 / 我去年去了西安。 / 去年我去西安了。 / 我去年去西安了。 # Thay 今年 bằng 去年, bỏ 想, thêm 了 sau 去 (hoặc cuối câu) vì việc đã xảy ra.
+V Dùng 几 (vài) thay cho con số cụ thể :: 我买了三本书。 => 我买了几本书。 # 几 + lượng từ (几本) ở câu kể nghĩa là “vài”, không phải câu hỏi.
+T Năm ngoái tôi và bạn trai đi Bắc Kinh. => {去年我|我去年}和{我|}男朋友去了北京。 / {去年我|我去年}和{我|}男朋友去北京了。 # “Năm ngoái” là 去年, đứng trước động từ; việc đã xảy ra dùng 去了北京 hoặc 去北京了.
+T Tây An rất vui, sang năm tôi còn muốn đi. => 西安{很|非常}好玩儿，{明年我|我明年}还想去。 # “Vui (nơi chơi)” là 好玩儿; “còn muốn đi” là 还想去, 还 đứng trước 想.
+T Năm ngoái em gái tôi học ở Bắc Kinh vài tháng. => {去年我妹妹|我妹妹去年}在北京学{习|}了几个月。 # “Vài tháng” là 几个月, đứng sau động từ + 了; 在北京 đứng trước động từ 学习.
+T Bố mẹ cô Vương đều là người Bắc Kinh. => 王老师的爸爸{和|}妈妈都是北京人。 # “Đều là” là 都是, 都 đứng sau chủ ngữ; “người Bắc Kinh” là 北京人.
+W Kể về một nơi em đã đi năm ngoái (đi với ai, nơi đó vui thế nào) và nơi em muốn đi năm nay. :: 去年,几,年,好玩儿,北京,西安
+
+#15.3
+G 我们坐[飞机|fēijī]去北京吧。
+G 坐出租车去医院[要|yào]二十分钟。
+G 我昨天睡了八个[小时|xiǎoshí]。
+G 星期天我和[家人|jiārén]去外边吃饭。
+G 你明天有[时间|shíjiān]吗？
+G 你在北京[住|zhù]哪儿？
+C 安妮：老师，我们的[飞机]星期六晚上十点到北京。　王老师：有点儿晚。我哥哥有[时间]，他可以去机场[接]你们。　安妮：谢谢老师！我们[住]哪儿？　王老师：住我家吧，我家很大。　安妮：[那]我们星期六见您哥哥！ || 机场,小时
+X 坐/火车/去/西安/要/五/个/小时 # 要 + khoảng thời gian = mất bao lâu; phương tiện 坐火车 và nơi đến 去西安 đứng trước 要.
+X 星期天/谁/去/机场/接/你们 = 谁/星期天/去/机场/接/你们 # Đến nơi rồi mới làm việc: 去机场 trước 接你们; 星期天 đứng trước hoặc sau 谁.
+X 那/我们/明天/在/机场/见/吧 = 那/明天/我们/在/机场/见/吧 # 那 (vậy thì) đứng đầu câu; 在机场 trước động từ 见; 吧 cuối câu rủ rê.
+X 我/的/家人/都/在/法国 # 我的家人 (người nhà tôi) làm chủ ngữ; 都 trước 在法国.
+D 去北京
+¶ 安妮和白家月想去北京玩。她们星期六晚上十一点上飞机，到北京要九个小时。
+¶ 王老师说：“我家人都住在北京。星期天我哥哥有时间，他可以开车去机场接你们。你们住在我家吧，不要住饭店。”
+¶ 安妮说：“谢谢老师！我们在北京玩三天，星期三回来。”家月说：“那我们在机场见您哥哥！”
+? 谁去机场接她们？ :: 王老师 ;; *王老师的哥哥 ;; 王老师的姐姐 # Đoạn 2: 我哥哥……可以开车去机场接你们.
+? Vì sao anh trai cô Vương đi đón được? :: Vì anh làm việc ở sân bay ;; *Vì Chủ nhật anh có thời gian ;; Vì anh ở gần sân bay # Đoạn 2: 星期天我哥哥有时间. Bài không nói anh làm ở đâu hay sống gần sân bay.
+?? 她们在北京住一个星期。 :: S # Đoạn 3: họ chơi ở Bắc Kinh ba ngày (玩三天), thứ Tư về.
+?= Không tính chênh lệch múi giờ, máy bay đến Bắc Kinh lúc mấy giờ, thứ mấy? Gõ bằng chữ Hán. => 星期天早上八点 / 星期日早上八点 / 星期天上午八点 / 星期日上午八点 / 早上八点 / 上午八点 / 八点 # 11 giờ tối thứ Bảy lên máy bay, bay 9 tiếng: 23 + 9 = 8 giờ sáng Chủ nhật.
+?~ 她们星期几回来？ => 星期三。 :: [星期三] # Đoạn 3: 我们在北京玩三天，星期三回来.
+?~ 王老师的哥哥怎么去机场？ => 他开车去机场。 :: [开车] # Đoạn 2: anh trai cô Vương lái xe ra sân bay đón.
+S 坐飞机要九小时。 => 坐飞机要九个小时。 # Số đếm + 小时 cần lượng từ 个: 九个小时 (khác với 九分钟 không cần 个).
+S 明天我去接你机场。 => 明天我去机场接你。 / 我明天去机场接你。 # Phải đến nơi trước rồi mới đón: 去机场 + 接你, không đặt 机场 sau người được đón.
+S 我住北京在。 => 我住在北京。 / 我在北京住。 # 在 + nơi chốn đứng ngay sau 住 (住在北京) hoặc trước 住 (在北京住), không để 在 cuối câu.
+V Dùng 要 để nói mất bao lâu :: 开车去机场，四十分钟。 => 开车去机场要四十分钟。 # 要 + khoảng thời gian đứng sau cụm 开车去机场, thay cho dấu phẩy.
+V Dùng 那 (vậy thì) để nối lời đáp :: 你明天没有时间。我们星期天见吧。 => 你明天没{有|}时间，那我们星期天见吧。 # 那 đứng đầu vế sau, nghĩa là “vậy thì”: đưa ra đề nghị dựa vào ý vừa nói.
+T Chủ nhật bạn có thời gian không? => 星期天你有时间吗？ / 你星期天有时间吗？ / 星期天你有没有时间？ / 你星期天有没有时间？ # “Có thời gian” là 有时间; hỏi bằng 吗 hoặc 有没有, không dùng cả hai.
+T Đi máy bay đến Tây An mất mấy tiếng? => 坐飞机去西安要几个小时？ / 坐飞机到西安要几个小时？ # “Mất mấy tiếng” là 要几个小时, đứng sau cụm 坐飞机去西安.
+T Mẹ tôi đi sân bay đón tôi. => {我|}妈妈去机场接我。 # 去机场 trước, 接我 sau: đến nơi rồi mới đón.
+T Bảy giờ sáng thì hơi sớm. => {早上|上午}七点有点儿早。 # “Hơi sớm” là 有点儿早, 有点儿 đứng trước tính từ 早.
+W Một người bạn sắp đến thành phố của em. Viết tin nhắn hỏi bạn đi máy bay mất mấy tiếng, mấy giờ đến, nói ai ra sân bay đón và bạn sẽ ở đâu. :: 飞机,要,小时,机场,接,住

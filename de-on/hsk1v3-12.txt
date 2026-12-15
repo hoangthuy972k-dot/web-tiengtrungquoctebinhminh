@@ -1,0 +1,99 @@
+% ten: 王一雪 一雪 王一飞 一飞 杨同乐 同乐 白家月 家月 陈天中 天中 李文 安妮 刘明 小胡 小雪 小明
+#12.1
+G 法国的[天气|tiānqì]怎么样？冷不冷？
+G 下午[下雨|xià yǔ]了，你在哪儿呢？
+G 我觉得这件衣服[有点儿|yǒudiǎnr]贵。
+G 你[觉得|juéde]那个电影怎么样？
+G 今天有点儿[冷|lěng]，你多穿一件衣服吧。
+G [这里|zhèlǐ]的苹果很便宜，三块钱一斤。
+C 陈天中：家月，你在哪儿呢？　白家月：我在学校书店，[这里]的书真多！外边下[雨]了，我没开车。　陈天中：雨大吗？　白家月：[有点儿]大，我[觉得]很[冷]。　陈天中：我开车去书店找你吧。　白家月：太好了，谢谢你！ || 天气,想
+X 我/觉得/今天/有点儿/冷 = 今天/我/觉得/有点儿/冷 # 觉得 (cảm thấy) đứng sau người cảm nhận 我; 有点儿 (hơi) đứng ngay trước tính từ 冷; thời gian 今天 đứng trước hoặc sau 我 nhưng phải trước 觉得.
+X 外边/下雨/了/，/我/不/去/超市/了 # 了 cuối câu báo tình hình đã đổi: trời đã mưa (下雨了) nên không đi siêu thị nữa (不去超市了).
+X 你/觉得/这里/的/菜/怎么样 # Hỏi ý kiến: 你觉得 + sự vật (这里的菜) + 怎么样; 怎么样 luôn đứng cuối câu.
+X 这里/的/天气/不/太/好 # 这里的天气: nơi chốn + 的 + 天气; 不太好 = không tốt lắm, 不 đứng trước 太.
+D 下雨了
+¶ 星期六早上，白家月在家里。她想上午去超市买些牛奶和水果，下午和李文去电影院看电影。
+¶ 九点，外边下雨了，雨有点儿大。家月没有车，她觉得很冷，不想去超市了。上午她在家里做饭、看电视。
+¶ 十点半，李文问她：“下午你还去看电影吗？”家月说：“去！我很想看那个电影。”李文说：“好的，我开车去你家，我们三点见吧。”
+? Vì sao Gia Nguyệt không đi siêu thị nữa? :: Vì hôm nay siêu thị không mở cửa ;; *Vì trời mưa khá to, cô không có xe và thấy lạnh ;; Vì buổi sáng cô phải đi xem phim # Đoạn 2: 下雨了，雨有点儿大, cô 没有车 và 觉得很冷, nên 不想去超市了 (了 báo kế hoạch đã thay đổi).
+? 下午家月去哪儿？ :: 超市 ;; *电影院 ;; 学校 # Đoạn 3: Lý Văn hỏi chiều còn đi xem phim không, Gia Nguyệt đáp 去, nên chiều cô đi rạp chiếu phim. Siêu thị thì cô đã bỏ.
+?? 上午家月在家里看电视。 :: Đ # Đoạn 2: không đi siêu thị nữa, buổi sáng cô ở nhà nấu cơm và xem tivi.
+?= Lý Văn hẹn gặp Gia Nguyệt lúc mấy giờ? Gõ bằng chữ Hán. => 下午三点 / 三点 # Đoạn 3: 我们三点见吧, lúc đó là buổi chiều (下午), nên là 下午三点.
+?~ Lúc chín giờ, thời tiết bên ngoài thế nào? Trả lời bằng tiếng Trung. => 下雨了，雨有点儿大。 :: [下雨|雨] [大] # Đoạn 2: 九点，外边下雨了，雨有点儿大; cần nói trời mưa và mưa khá to.
+?~ 李文怎么去家月家？ => 他开车去。 :: [开车|车] # Đoạn 3: Lý Văn nói 我开车去你家, tức là anh lái xe đến.
+S 今天很有点儿冷。 => 今天有点儿冷。 / 今天很冷。 # 有点儿 đã là phó từ chỉ mức độ (hơi), không dùng chung với 很; chọn một trong hai: 有点儿冷 hoặc 很冷.
+S 这里的天气是很冷。 => 这里的天气很冷。 / 这里天气很冷。 # Tính từ 冷 làm vị ngữ không cần 是; người Việt hay dịch “trời là lạnh” nên thêm 是 thừa.
+S 我觉得冷有点儿。 => 我觉得有点儿冷。 / 我有点儿冷。 # Tiếng Việt nói “lạnh một chút” (từ chỉ mức độ đứng sau); tiếng Trung 有点儿 phải đứng TRƯỚC tính từ: 有点儿冷.
+V Dùng 有点儿 để nói “hơi …” (ý chê, không vừa ý) :: 这件衣服很贵。 => 这件衣服有点儿贵。 # Thay 很 bằng 有点儿 trước tính từ 贵; 有点儿 thường đi với điều không vừa ý (hơi đắt).
+V Thêm 了 vào cuối câu để nói trời đã bắt đầu mưa (tình hình thay đổi) :: 外边下雨。 => 外边下雨了。 # 了 cuối câu báo sự thay đổi: lúc trước chưa mưa, bây giờ đã mưa.
+T Hôm nay thời tiết chỗ bạn thế nào? => 今天你那里{的|}天气怎么样？ / 你那里今天{的|}天气怎么样？ / 今天你那儿{的|}天气怎么样？ / 你那儿今天{的|}天气怎么样？ # “Chỗ bạn” là 你那里 (你那儿); “thời tiết thế nào” là 天气怎么样, 怎么样 đứng cuối câu; 今天 đứng trước động từ, không đặt cuối câu.
+T Trời mưa rồi, tôi thấy hơi lạnh. => {天|}下雨了，我{觉得|}有点儿冷。 # “Trời mưa rồi” là 下雨了 (了 báo thay đổi); “thấy hơi lạnh” là 觉得有点儿冷, 有点儿 đứng trước 冷.
+T Ở đây táo hơi đắt. => 这里{的|}苹果有点儿贵。 # “Ở đây” là 这里, đứng đầu câu; “hơi đắt” là 有点儿贵, không nói 贵有点儿.
+T Bạn thấy bộ phim này thế nào? => 你觉得这{个|}电影怎么样？ # Hỏi ý kiến người khác: 你觉得 + sự vật + 怎么样; “bộ phim này” là 这个电影.
+W Em gọi điện cho một người bạn ở thành phố khác: hỏi thời tiết chỗ bạn thế nào, kể thời tiết chỗ em hôm nay (mưa, lạnh) và việc em định làm nhưng không làm nữa. :: 天气,这里,下雨,有点儿,觉得,冷
+
+#12.2
+G 外边[下雪|xià xuě]了，真漂亮！
+G 昨天的[雪|xuě]很大，我没去学校。
+G 明天晚上你[来|lái]我家吃饭吧。
+G 我姐姐在[公司|gōngsī]工作，她非常忙。
+G 小明[生病|shēngbìng]了，在家里睡觉呢。
+G 下午我去医院[看病|kànbìng]，不能上课了。
+C 杨同乐：喂，一雪，你今天没[来]公司，怎么了？　王一雪：我[生病]了，觉得有点儿冷。　杨同乐：你去医院[看病]了吗？　王一雪：还没去。外边下[雪]了，我想下午去。　杨同乐：好的。[公司]里的事不多，你在家里休息吧。 || 天气,觉得
+X 昨天/这里/下雪/了 = 这里/昨天/下雪/了 # Thời gian 昨天 đứng trước hoặc sau nơi chốn 这里, nhưng phải trước 下雪; 了 cuối câu.
+X 你/明天/来/我们/公司/吗 = 明天/你/来/我们/公司/吗 # 明天 đứng trước hoặc sau chủ ngữ 你; 来 + nơi đến 我们公司; 吗 cuối câu hỏi.
+X 我/今天/去/医院/看病/了 = 今天/我/去/医院/看病/了 # Đến nơi rồi mới làm việc: 去医院 đứng trước 看病; 今天 đứng trước hoặc sau 我.
+X 他/生病/了/，/没/来/上班 # 生病了 nói lý do trước, vế sau 没来上班: việc đã không xảy ra nên dùng 没, không dùng 不.
+D 同乐没来公司
+¶ 星期一早上，外边下雪了，非常冷。王一雪八点半到公司，她没看见杨同乐。
+¶ 九点，一雪问同乐：“喂，同乐，你在哪儿呢？今天你来公司吗？”同乐说：“我生病了，觉得很冷。我上午去医院看病，下午三点来公司。”
+¶ 下午四点，同乐来了。一雪问他：“医生怎么说？”同乐说：“没事。医院里病人太多了，医生非常忙。”
+? 一雪几点到公司？ :: 八点 ;; *八点半 ;; 九点 # Đoạn 1: 王一雪八点半到公司. 九点 là lúc cô hỏi Đồng Lạc.
+? Vì sao buổi sáng Đồng Lạc không đến công ty? :: *Vì anh bị ốm, buổi sáng đi bệnh viện khám ;; Vì tuyết rơi nên anh không có xe ;; Vì sáng hôm đó công ty không làm việc # Đoạn 2: 我生病了, 上午去医院看病. Bài không nói chuyện xe hay công ty nghỉ.
+?? 同乐下午三点来公司了。 :: S # Đoạn 2 anh nói ba giờ chiều đến, nhưng đoạn 3: 下午四点，同乐来了, tức là đến muộn hơn lời hẹn một tiếng.
+?= Thật ra Đồng Lạc đến công ty lúc mấy giờ? Gõ bằng chữ Hán. => 下午四点 / 四点 # Đoạn 3: 下午四点，同乐来了; ba giờ chỉ là giờ anh nói lúc sáng.
+?~ 同乐怎么了？ => 他生病了。 :: [生病|病] # Đoạn 2: Đồng Lạc nói 我生病了，觉得很冷.
+?~ Sáng thứ Hai, thời tiết thế nào? Trả lời bằng tiếng Trung. => 下雪了，非常冷。 :: [下雪|雪] [冷] # Đoạn 1: 外边下雪了，非常冷; cần có ý tuyết rơi và lạnh.
+S 我看病在医院。 => 我在医院看病。 / 我去医院看病。 # Tiếng Việt nói “khám bệnh ở bệnh viện” (nơi chốn đứng sau); tiếng Trung nơi chốn đứng TRƯỚC động từ: 在医院看病 hoặc 去医院看病.
+S 他昨天不来公司。 => 他昨天没{有|}来公司。 / 昨天他没{有|}来公司。 # Việc đã qua (昨天) không xảy ra thì phủ định bằng 没, không dùng 不.
+S 这里下雪了昨天。 => 这里昨天下雪了。 / 昨天这里下雪了。 # Thời gian 昨天 phải đứng trước động từ (đầu câu hoặc sau 这里), không để cuối câu như tiếng Việt.
+V Đổi thành câu hỏi chính phản, dùng 来不来 :: 你明天来公司吗？ => 你明天来不来公司？ / 明天你来不来公司？ # Bỏ 吗, ghép khẳng định + phủ định 来不来 vào chỗ động từ; hai cách hỏi không dùng chung.
+V Thêm 了 để nói Tiểu Minh đã bị ốm (tình hình thay đổi) :: 小明生病，不能去学校。 => 小明生病了，不能去学校了。 / 小明生病了，不能去学校。 # 生病了: trước khỏe, bây giờ ốm; có thể thêm 了 ở cuối vế sau để nói kế hoạch đi học đã thay đổi.
+T Hôm qua ở đây có tuyết rơi, lạnh quá! => {昨天这里|这里昨天}下雪了，{太冷了|非常冷|真冷}！ # “Tuyết rơi” là 下雪, thêm 了 vì đã xảy ra; “lạnh quá” là 太冷了.
+T Hôm nay bạn không đến công ty, bạn bị ốm à? => 你今天没来公司，{你|}生病了{吗|}？ / 今天你没来公司，{你|}生病了{吗|}？ # Việc đã không xảy ra dùng 没来; “bị ốm à” là 生病了吗 (hoặc lên giọng 生病了？).
+T Chiều nay tôi đi bệnh viện khám bệnh. => {今天下午|下午}我去医院看病。 / 我{今天下午|下午}去医院看病。 # Thời gian đứng trước động từ; 去医院 trước, 看病 sau.
+T Ngày mai bạn đến nhà tôi chơi nhé. => {明天你|你明天}来我家玩{儿|}吧。 # Đến chỗ người nói dùng 来, không dùng 去; “nhé” là 吧 ở cuối câu.
+W Hôm qua tuyết rơi, bố hoặc mẹ em bị ốm nên không đến công ty. Kể lại: trời thế nào, bố/mẹ thấy ra sao, đã đi đâu khám bệnh. :: 下雪,冷,来,公司,生病,看病
+
+#12.3
+G 我[病|bìng]了，今天不能去上班了。
+G 你吃[一点儿|yìdiǎnr]米饭吧。
+G 医生说我要吃[药|yào]，多休息。
+G 下班后我们[回|huí]家吃饭吧。
+G 下午看病，晚上[再|zài]去超市。
+G 天冷了，你多喝[热|rè]水。
+C 妈妈：医生，我儿子[病]了，他觉得很冷。　医生：我看看。小明，你今天吃饭了吗？　小明：没吃，我不想吃。　医生：没事，吃[一点儿]药吧。[回]家后多喝[热]水，吃饭后[再]睡觉。　妈妈：他明天能去学校吗？　医生：能。 || 公司,雪
+X 你/回家/后/再/吃/药 = 回家/后/你/再/吃/药 # 再 (rồi mới) đứng trước động từ thứ hai 吃药; chủ ngữ 你 đứng đầu câu hoặc ngay trước 再.
+X 我/有点儿/冷/，/想/喝/一点儿/热/水 # 有点儿 đứng TRƯỚC tính từ (有点儿冷); 一点儿 đứng SAU động từ, trước danh từ (喝一点儿热水).
+X 妈妈/病/了/，/我/今天/不/去/学校/了 = 妈妈/病/了/，/今天/我/不/去/学校/了 # 病了 nói tình hình mới; 了 cuối vế sau báo kế hoạch thay đổi; 今天 đứng trước hoặc sau 我.
+X 他/下午/五点/回/家 = 下午/五点/他/回/家 # Thời gian 下午五点 đứng trước động từ 回家, trước hoặc sau chủ ngữ 他.
+D 小明病了
+¶ 星期三早上，小明没起床。妈妈问他：“你怎么了？”小明说：“我觉得有点儿冷，不想吃饭。”妈妈说：“你病了，我们去医院看病吧。”
+¶ 医院里病人很多。医生看看小明，说：“没事，吃一点儿药，今天在家休息，明天能去学校。”
+¶ 十一点，他们回家了。妈妈说：“你喝一点儿热水，再吃药，吃药后睡觉吧。”下午四点，小明起床了，他说：“妈妈，我想吃面条儿！”
+? Vì sao sáng thứ Tư Tiểu Minh chưa dậy? :: Vì hôm đó là ngày nghỉ ;; *Vì cậu bị ốm, thấy lạnh ;; Vì tối hôm trước cậu xem tivi muộn # Đoạn 1: 我觉得有点儿冷，不想吃饭, mẹ nói 你病了.
+? 医生说小明明天能不能去学校？ :: 不能 ;; *能 ;; 他不知道 # Đoạn 2: bác sĩ nói hôm nay nghỉ ở nhà, 明天能去学校.
+?? 妈妈说小明吃药后再喝热水。 :: S # Đoạn 3: mẹ dặn 喝一点儿热水，再吃药: uống nước nóng trước, rồi mới uống thuốc.
+?= Mấy giờ Tiểu Minh ngủ dậy? Gõ bằng chữ Hán. => 下午四点 / 四点 # Đoạn 3: 下午四点，小明起床了. 十一点 là lúc hai mẹ con về nhà.
+?~ Về đến nhà, mẹ bảo Tiểu Minh làm những gì? Trả lời bằng tiếng Trung. => 喝热水，吃药，睡觉。 :: [热水|水] [药] [睡] # Đoạn 3: mẹ dặn uống chút nước nóng, rồi uống thuốc, uống thuốc xong thì ngủ; cần nêu đủ ba việc.
+?~ 下午小明想吃什么？ => 他想吃面条儿。 :: [面条] # Đoạn 3: ngủ dậy cậu nói 我想吃面条儿, sáng thì không muốn ăn, chiều đã muốn ăn: cậu đã khỏe hơn.
+S 我今天一点儿冷。 => 我今天有点儿冷。 / 今天我有点儿冷。 # “Hơi lạnh” là 有点儿冷 (有点儿 + tính từ); 一点儿 đứng sau động từ (吃一点儿药), không đứng trước tính từ.
+S 我想喝水热。 => 我想喝热水。 # Tiếng Việt nói “nước nóng” (tính từ đứng sau); tiếng Trung tính từ đứng TRƯỚC danh từ: 热水.
+S 吃药后，再你睡觉。 => 吃药后，你再睡觉。 / 你吃药后再睡觉。 # 再 là phó từ, đứng sau chủ ngữ 你, ngay trước động từ: 你再睡觉.
+V Dùng 后再 nối hai việc theo thứ tự (làm xong việc 1 rồi mới làm việc 2) :: 我吃药。我睡觉。 => 我吃药后再睡觉。 / 吃药后我再睡觉。 # Việc thứ nhất + 后, rồi 再 + việc thứ hai; 再 đứng ngay trước 睡觉.
+V Thêm 一点儿 sau động từ để nói “ăn một ít” :: 你吃饭吧。 => 你吃一点儿饭吧。 / 你吃点儿饭吧。 # 一点儿 đứng giữa động từ 吃 và danh từ 饭; có thể nói gọn 点儿.
+T Tôi bị ốm rồi, hôm nay không đi làm. => 我{生|}病了，今天不{去|}上班{了|}。 # “Bị ốm rồi” là 病了 hoặc 生病了; “không đi làm” là 不上班 hoặc 不去上班, thêm 了 cuối câu để nói kế hoạch đã đổi.
+T Bạn uống chút nước nóng đi. => {你|}喝{一|}点儿热水吧。 # “Uống chút” là 喝一点儿, 一点儿 đứng sau động từ; “nước nóng” là 热水; “đi” là 吧 cuối câu.
+T Về nhà rồi hãy uống thuốc. => 回家后再吃药{吧|}。 / 你回家后再吃药{吧|}。 / 回家后你再吃药{吧|}。 # “Rồi hãy” là 后再: 回家后 + 再 + 吃药; “uống thuốc” là 吃药, không dùng 喝药.
+T Nước này nóng quá! => 这{个|}水太热了！ / 水太热了！ # “Nóng quá” là 太热了: 太 trước tính từ, 了 cuối câu.
+W Kể lại một lần em bị ốm: em thấy thế nào, ai đưa em đi khám, bác sĩ dặn gì, về nhà em làm gì. :: 病,药,一点儿,回,再,热

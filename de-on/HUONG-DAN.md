@@ -56,4 +56,5 @@ Số bài khóa của một bài = số mục trong `dialogData` của file dữ
 
 Cấp thấp (YCT, HSK 1, HSK 2): câu ngắn, chỉ dùng ngữ pháp đã học; câu hỏi `?~` có thể là câu trả lời ngắn một vế; `S` chọn lỗi người Việt hay mắc ở cấp đó (trật tự thời gian / nơi chốn, 是 thừa, lượng từ, 不/没, 吗 với từ để hỏi…). Cấp cao (HSK 4–6): bài đọc có lập luận, quan điểm, chi tiết suy luận; `V` dùng cấu trúc của bài (连…也, 既…又, 不管…都…).
 Nhân vật: dùng tên nhân vật của chính bộ sách cấp đó (xem `dialogData`).
+Bài đầu của cấp thấp nhất (YCT, HSK 1, HSK 1 3.0) có rất ít từ: chỉ dùng từ đã học thật (máy chỉ cho sẵn chữ số; 我、是、不、很、吗… chỉ dùng được từ bài khóa dạy chúng). Khi không đủ từ để soạn đủ các dạng mà không lặp câu, thêm dòng `% it` ở đầu file: mỗi bài khóa chỉ cần ít nhất 8 câu, bỏ dạng nào không soạn được (thường là D, C, W). Ít câu mà không lặp vẫn hơn đủ câu mà lặp hoặc dùng từ chưa học.
 Tên riêng mới (tên người, địa danh) khai báo ở đầu file bằng một dòng `% ten: 王方 李明 长城`. Dòng bắt đầu bằng `%` là ghi chú, máy bỏ qua.

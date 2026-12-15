@@ -34,7 +34,8 @@ const HOC = {}; v3.forEach(([z, b, k]) => { if (!HOC[z] || b * 10 + k < HOC[z][0
 if (CAP === 'hsk3') Object.assign(HOC, CHUA_HOC);
 // ten rieng khai bao trong file kho: dong '% ten: 王方 李明'
 for (const f of fs.readdirSync(D.DIR).filter((f) => f.startsWith(CAP + '-'))) (fs.readFileSync(path.join(D.DIR, f), 'utf8').match(/^% *ten:.*$/gm) || []).forEach((l) => l.replace(/^% *ten:/, '').split(/[\s,，、]+/).filter(Boolean).forEach((t) => TEN_RIENG.push(t)));
-const GOC_CAP = CAP === 'hsk3' ? GOC : GOC_NHO;
+// cap thap nhat (YCT, HSK 1, HSK 1 3.0): chi cho san so dem + dai tu + 是/不/很/也/吗/呢/的  — moi tu khac phai hoc trong bai
+const GOC_CAP = CAP === 'hsk3' ? GOC : capDuoi.length ? GOC_NHO : '一 二 三 四 五 六 七 八 九 十 零'.split(' ');
 function tuDen(b, k) { const s = new Set(tu12.concat(GOC_CAP, TEN_RIENG)); Object.keys(HOC).forEach((z) => { const h = HOC[z]; if (h[0] < b || (h[0] === b && h[1] <= k)) s.add(z); else if ((CAP === 'hsk3' && CHUA_HOC[z]) || (GOC_CAP.indexOf(z) < 0 && tu12.indexOf(z) < 0)) s.delete(z); }); return s; }
 // Tach tu: it chu le nhat
 function tach(s, tu) {
@@ -47,6 +48,8 @@ const kho = D.kho()[CAP];
 if (!kho) { console.log('Chua co kho de on cho cap', CAP); process.exit(1); }
 // do dai bai doc toi thieu va so cau moi bai khoa theo cap
 const DOC_MIN = { yct: 60, hsk1: 80, hsk1v3: 80, hsk2: 140, hsk2v3: 140, hsk3: 220, hsk3v3: 220, hsk4: 330, hsk4v3: 330, hsk5: 450, hsk6: 550 }[CAP] || 220;
+// bai dau cap thap qua it tu: dong '% it' trong file -> chi can >= 8 cau moi bai khoa, khong bat du tung dang
+const IT = new Set(fs.readdirSync(D.DIR).filter((f) => f.startsWith(CAP + '-') && /^% *it\b/m.test(fs.readFileSync(path.join(D.DIR, f), 'utf8'))).map((f) => f.slice(CAP.length + 1, -4)));
 const SO_CAN = /^hsk[56]$/.test(CAP) ? { G: 10, C: 2, X: 6, D: 2, S: 5, V: 3, T: 6, W: 2 } : { G: 6, C: 1, X: 4, D: 1, S: 3, V: 2, T: 4, W: 1 };
 for (const c of kho.cau.values()) {
   const [b, k] = c.khoa.split('.').map(Number);
@@ -70,6 +73,6 @@ for (const c of kho.cau.values()) {
   if (c.loai === 'S' || c.loai === 'V') { const x = {}; x[c.ma] = c.hoi; if (D.cham([c], x).diem !== 0) { loi++; console.log('CHEP LAI DE VAN CO DIEM ' + c.ma); } }
   D.oCua([c]).forEach((x) => { if (x.q && x.q.y && x.q.y.some((g) => g.some((w) => D.chuan(x.q.hoi).indexOf(D.chuan(w)) >= 0))) { loi++; console.log('Y CHAM NAM SAN TRONG CAU HOI ' + x.ma); } });
 }
-Object.keys(dem).forEach((k) => { const t = D.LOAI.map((l) => l + (dem[k][l] || 0)).join(' '); const thieu = D.LOAI.filter((l) => (dem[k][l] || 0) < SO_CAN[l]); if (thieu.length) loi++; console.log(k, t, thieu.length ? '<- thieu ' + thieu.join('') : ''); });
+Object.keys(dem).forEach((k) => { const t = D.LOAI.map((l) => l + (dem[k][l] || 0)).join(' '); const it = IT.has(k.split('.')[0]), tong = D.LOAI.reduce((t, l) => t + (dem[k][l] || 0), 0); const thieu = it ? (tong < 8 ? ['(it hon 8 cau)'] : []) : D.LOAI.filter((l) => (dem[k][l] || 0) < SO_CAN[l]); if (thieu.length) loi++; console.log(k, t, thieu.length ? '<- thieu ' + thieu.join('') : ''); });
 console.log(loi ? loi + ' cho can xem' : 'OK', '·', kho.cau.size, 'cau');
 process.exit(loi ? 1 : 0);

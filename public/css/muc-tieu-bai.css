@@ -1,0 +1,199 @@
+/* "Sau bài này em nói được…" + "Em tự đánh giá" (muc-tieu-bai-ui.js)
+   Kiểu thẻ giấy lớp học (--lop-*), chữ Be Vietnam Pro / Noto Serif SC (--font-hanzi), nút >= 44px. */
+
+/* ---------- Danh sách mục tiêu trên lộ trình bài (#lpCando) ---------- */
+.mt-hub {
+  margin: 0 0 var(--space-4, 16px);
+  padding: 14px 14px 12px;
+  border: 3px solid var(--lop-vien);
+  border-top: 10px solid #e9a23b;
+  border-radius: 20px;
+  background: var(--lop-giay);
+  box-shadow: 0 5px 0 var(--lop-bong);
+}
+.mt-hub.is-xong { border-top-color: var(--lop-vach); }
+.mt-hub-t {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--fg-gray-900, inherit);
+}
+.mt-list, .mt-tdg-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.mt-item {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px 8px 8px;
+  border: 2px solid var(--lop-o);
+  border-radius: 16px;
+  background: var(--lop-giay);
+}
+.mt-item.is-ok { border-color: var(--lop-dung); }
+.mt-item.is-on { border-color: var(--lop-chon); }
+.mt-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mt-m { font-weight: 700; font-size: 0.95rem; line-height: 1.4; overflow-wrap: anywhere; }
+.mt-zh {
+  font-family: var(--font-hanzi);
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: var(--fg-gray-700, inherit);
+  overflow-wrap: anywhere;
+}
+.mt-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 3px solid var(--lop-vien);
+  border-radius: 999px;
+  background: #ffd23f;
+  color: #2b1d3a;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--lop-bong);
+}
+.mt-play:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--lop-bong); }
+.mt-play:focus-visible, .mt-chip:focus-visible, .mt-hub-tdg:focus-visible, .mt-chon:focus-visible, .mt-mic:focus-visible, .mt-resume:focus-visible {
+  outline: 3px solid var(--lop-chon);
+  outline-offset: 3px;
+}
+.mt-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 2px solid var(--lop-o);
+  border-radius: 999px;
+  background: var(--lop-giay);
+  color: var(--fg-text-muted, #6b5a4e);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.mt-chip.is-ok { border-color: var(--lop-dung); background: var(--dl-ok-bg, #eaf6ee); color: var(--dl-ok-fg, #2f8a57); }
+.mt-chip.is-cho { border-style: dashed; }
+button.mt-chip.is-on {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 3px solid var(--lop-vien);
+  background: #e9a23b;
+  color: #2b1d3a;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--lop-bong);
+}
+.mt-hub-tdg {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 8px 18px;
+  border: 3px solid var(--lop-vien);
+  border-radius: 999px;
+  background: var(--lop-nhan);
+  color: var(--lop-nhan-chu);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--lop-bong);
+}
+.mt-hub-tdg-box { margin-top: 12px; }
+.mt-hub-tdg-box .mt-tdg { margin: 0; box-shadow: none; border-width: 2px; }
+
+/* ---------- Khung "Em tự đánh giá" (#mtTuDanhGia sau Kiểm tra cuối bài) ---------- */
+.mt-tdg {
+  margin: var(--space-5, 20px) 0;
+  padding: 16px;
+  border: 3px solid var(--lop-vien);
+  border-top: 10px solid var(--lop-vach);
+  border-radius: 20px;
+  background: var(--lop-giay);
+  box-shadow: 0 5px 0 var(--lop-bong);
+  text-align: left;
+}
+.mt-tdg-t { margin: 0 0 4px; font-size: 1.15rem; font-weight: 800; }
+.mt-tdg-sub { margin: 0 0 12px; font-size: 0.9rem; line-height: 1.5; color: var(--fg-text-muted, inherit); }
+.mt-tdg-item {
+  padding: 10px 12px;
+  border: 2px solid var(--lop-o);
+  border-radius: 16px;
+}
+.mt-tdg-item .mt-m { margin: 0 0 6px; }
+.mt-tdg-zh { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.mt-tdg-zh .hanzi { font-family: var(--font-hanzi); font-size: 1.1rem; line-height: 1.5; overflow-wrap: anywhere; min-width: 0; }
+.mt-tdg-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.mt-chon, .mt-mic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 3px solid var(--lop-vien);
+  border-radius: 999px;
+  background: var(--lop-giay);
+  color: var(--fg-gray-900, #2b1d3a);
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.92rem;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--lop-bong);
+}
+.mt-chon:active, .mt-mic:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--lop-bong); }
+.mt-chon.is-ok[aria-pressed="true"] { background: var(--lop-dung); color: #fff; }
+.mt-chon.is-on[aria-pressed="true"] { background: #e9a23b; color: #2b1d3a; }
+.mt-tdg-item.is-nghe .mt-mic { background: var(--lop-sai); color: #fff; }
+.mt-mic-kq { margin: 8px 0 0; font-size: 0.86rem; line-height: 1.5; overflow-wrap: anywhere; }
+.mt-mic-kq .hanzi { font-family: var(--font-hanzi); }
+.mt-tdg-note { margin: 10px 0 0; min-height: 1.2em; font-size: 0.88rem; font-weight: 700; color: var(--dl-ok-fg, #2f8a57); }
+
+/* ---------- Dòng "Ôn lại: …" trên thẻ Học tiếp (nền đậm) ---------- */
+.mt-resume {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 560px;
+  min-height: 44px;
+  margin: 0 0 var(--space-3, 12px);
+  padding: 8px 14px;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+.mt-resume span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.mt-resume:hover { background: rgba(255, 255, 255, 0.22); }
+.mt-resume-ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: #ffd23f;
+  color: #2b1d3a;
+  font-weight: 900;
+}
+
+/* Điện thoại hẹp: chip xuống dòng dưới câu, không tràn ngang */
+@media (max-width: 480px) {
+  .mt-item { grid-template-columns: 44px minmax(0, 1fr); }
+  .mt-item > .mt-chip { grid-column: 2; justify-self: start; }
+  .mt-tdg { padding: 14px 12px; }
+  .mt-chon, .mt-mic { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt-play:active, .mt-chon:active, .mt-mic:active { transform: none; }
+}

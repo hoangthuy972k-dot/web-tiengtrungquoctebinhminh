@@ -36,7 +36,22 @@ const YEN_DEN = 6 * 60 + 30;     // 06:30
 const HOAN_MAX_MS = 20 * 3600e3; // tin hoan qua 20 tieng chua gui duoc thi bo
 const GIU_LOG_NGAY = 60;
 const LOAI = ['bai', 'cham', 'nhac', 'tu'];
-const MAC_DINH_CFG = { bai: true, cham: true, nhac: true, tu: true, gioNhac: '19:30', gioTu: '07:00' };
+// Giu chan (2026-12-15): 'quay' = nhac em nghi lau (thay nhac buoi toi), 'tuan' = tong ket tuan sang thu Hai,
+// 'mail' = email nhac quay lai (Brevo). Hoc sinh tat 'quay'/'tuan' bang chinh o "Nhắc học buổi tối" (PREF_CUA).
+const LOAI_CFG = LOAI.concat(['quay', 'tuan', 'mail']);
+const PREF_CUA = { quay: 'nhac', tuan: 'nhac' };
+const MAC_DINH_CFG = { bai: true, cham: true, nhac: true, tu: true, quay: true, tuan: true, mail: true, gioNhac: '19:30', gioTu: '07:00' };
+const MOC_NGHI = [3, 7, 14, 30]; // nghi tu 3 ngay: chi nhac o cac moc nay (khong nhac moi toi nua)
+const NGHI_MAX = 45;             // nghi qua 45 ngay: thoi nhac
+const GIO_TUAN = 8 * 60;         // tong ket tuan: thu Hai 08:00
+const GIO_MAIL = 10 * 60;        // email nhac quay lai: 10:00 moi ngay
+const MAIL_TU = 7, MAIL_DEN = 30, MAIL_MAX_NGAY = 50; // em nghi 7–30 ngay, 1 email / 1 lan nghi, toi da 50 email / ngay
+const QUAY = {
+  3: { title: '👋 Hi Hán nhớ em!', body: (n, b) => n + ' ngày rồi em chưa học' + (b ? ' — ' + b.ten + ' đang chờ em' : '') + '. 5 phút thôi nhé!' },
+  7: { title: '🌱 Một tuần rồi đó', body: (n, b) => 'Ôn lại một chút để không quên từ nhé' + (b ? ' — mở lại ' + b.ten : '') + '.' },
+  14: { title: '🏮 Quay lại học cùng Hi Hán nhé', body: (n, b) => 'Bắt đầu lại nhẹ nhàng với 1 phần nhỏ' + (b ? ' của ' + b.ten : '') + ' thôi.' },
+  30: { title: '💌 Lâu quá không gặp em', body: (n, b) => 'Hi Hán vẫn ở đây. Học lại 5 phút' + (b ? ' — ' + b.ten : '') + ' nhé!' },
+};
 const HAN1 = /[㐀-鿿]/;
 const tron = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const GIO_RE = /^([01]\d|2[0-3]):([0-5]\d)$/;
@@ -97,7 +112,7 @@ module.exports = function (app, o) {
   function chuanCfg(c) {
     c = c || {};
     const x = {};
-    LOAI.forEach((l) => { x[l] = c[l] == null ? MAC_DINH_CFG[l] : !!c[l]; });
+    LOAI_CFG.forEach((l) => { x[l] = c[l] == null ? MAC_DINH_CFG[l] : !!c[l]; });
     x.gioNhac = GIO_RE.test(String(c.gioNhac || '')) && gioNhacHopLe(c.gioNhac) ? c.gioNhac : MAC_DINH_CFG.gioNhac;
     x.gioTu = GIO_RE.test(String(c.gioTu || '')) && gioNhacHopLe(c.gioTu) ? c.gioTu : MAC_DINH_CFG.gioTu;
     return x;
@@ -322,7 +337,7 @@ module.exports = function (app, o) {
   // Loai tin con duoc gui cho em nay khong (co tat ca web / em tat loai nay)
   async function duocGui(uid, loai) {
     if (!bat() || !cfg[loai]) return false;
-    return !!(await prefCua(uid))[loai];
+    return !!(await prefCua(uid))[PREF_CUA[loai] || loai];
   }
 
   // msg: { loai, gom, title, body, tag, url, ttl }. Tra ve: 'gui' | 'loi' | 'hoan' | 'gioi-han' | 'yen' | 'tat' | 'khong-may'
@@ -333,7 +348,7 @@ module.exports = function (app, o) {
     const now = bayGio(), day = homNay();
     const payload = { title: msg.title, body: msg.body, tag: msg.tag, url: msg.url, ttl: msg.ttl };
     if (gioYen(now)) {
-      if (msg.loai === 'nhac' || choId) return 'yen';
+      if (msg.loai === 'nhac' || msg.loai === 'quay' || choId) return 'yen';
       if (msg.gom) await boChoGom(uid, msg.gom);
       await themLog({ uid, loai: msg.loai, gom: msg.gom || null, day, tt: 'cho', tao: now, payload });
       return 'hoan';
@@ -422,10 +437,26 @@ module.exports = function (app, o) {
     await ghiKv('push-nhac', { ngay: day, luc: bayGio() }); // ghi truoc khi gui: khoi dong lai giua chung khong gui lai (khoa 'nhac:<ngay>' chan them 1 lop)
     const t = NHAC[Math.floor(Date.parse(day + 'T00:00:00Z') / 864e5) % NHAC.length];
     const coMay = await nguoiCoMay();
-    const kq = { gui: 0, daHoc: 0, khac: 0 };
+    const kq = { gui: 0, quay: 0, daHoc: 0, khac: 0 };
     for (const uid of Object.keys(coMay)) {
       if (!(await duocGui(uid, 'nhac'))) { kq.khac++; continue; }
       if (daHoc(await o.loadStar(uid), day)) { kq.daHoc++; continue; }
+      if (cfg.quay) {
+        // Em nghi tu 3 ngay: 1 tin rieng (bai em dang hoc) o moc 3 / 7 / 14 / 30 ngay thay cho nhac moi toi
+        const cuoi = await ngayHocCuoi(uid);
+        if (cuoi === day) { kq.daHoc++; continue; }
+        const nghi = cuoi ? soNgay(cuoi, day) : -1;
+        if (nghi >= MOC_NGHI[0]) {
+          if (nghi > NGHI_MAX) { kq.khac++; continue; }
+          const moc = MOC_NGHI.filter((m) => m <= nghi).pop();
+          if (!(await giuKhoa(uid, 'quay:' + cuoi + ':' + moc))) { kq.khac++; continue; }
+          const b = await baiGanNhat(uid);
+          const t = QUAY[moc];
+          const r = await guiChoEm(uid, { loai: 'quay', title: t.title, body: t.body(nghi, b), tag: 'quay-lai', url: b ? b.link : '/#hom-nay', ttl: 6 * 3600 });
+          if (r === 'gui') kq.quay++; else kq.khac++;
+          continue;
+        }
+      }
       if (!(await giuKhoa(uid, 'nhac:' + day))) { kq.khac++; continue; }
       const r = await guiChoEm(uid, { loai: 'nhac', title: t.title, body: t.body, tag: 'nhac-hoc', url: '/#hom-nay', ttl: 2 * 3600 });
       if (r === 'gui') kq.gui++; else kq.khac++;
@@ -587,6 +618,176 @@ module.exports = function (app, o) {
     return kq;
   }
 
+  /* ═════════════════ 👋 giu chan: em nghi lau · 📊 tong ket tuan · ✉️ email quay lai ═════════════════ */
+  const soNgay = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5);
+  const congNgay = (k, n) => new Date(Date.parse(k + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+  // Ngay hoc gan nhat cua em ('' = chua hoc bao gio): scores.studyDays + sao hoc cua ngay cuoi vao web
+  async function ngayHocCuoi(uid) {
+    const hn = homNay();
+    let cuoi = '';
+    try {
+      const sc = await o.loadScoreOf(uid);
+      ((sc && sc.studyDays) || []).forEach((d) => { if (typeof d === 'string' && d > cuoi && d <= hn) cuoi = d; });
+    } catch (e) { /* bo qua */ }
+    try { const st = await o.loadStar(uid); if (st && st.day && st.day > cuoi && st.day <= hn && daHoc(st, st.day)) cuoi = st.day; } catch (e) { /* bo qua */ }
+    return cuoi;
+  }
+  // Bai em lam gan nhat (part_done) -> { ten: 'HSK 1 3.0 · Bài 4', link: '/?hoc=hsk1v3-bai-4' }
+  async function baiGanNhat(uid) {
+    if (!o.loadPartDone) return null;
+    const ml = o.mucLucBai ? o.mucLucBai() : BO_MAC;
+    let pd = {};
+    try { pd = (await o.loadPartDone([uid]))[uid] || {}; } catch (e) { return null; }
+    let url = '', t = -1;
+    Object.keys(pd).forEach((u) => {
+      if (!ml.theoUrl[u]) return;
+      Object.values(pd[u] || {}).forEach((x) => { const m = Math.max(Number(x && x.lastMs) || 0, Number(x && x.firstMs) || 0); if (m > t) { t = m; url = u; } });
+    });
+    if (!url) return null;
+    const b = ml.theoUrl[url];
+    const id = (/\/lessons\/([a-z0-9-]+)\.html$/.exec(url) || [])[1];
+    return { ten: (tenCapNgan(ml, b.lv) || 'Bài') + ' · Bài ' + (b.so != null ? b.so : b.i + 1), link: id ? '/?hoc=' + id : '/#hom-nay' };
+  }
+
+  function loiTuan(n) {
+    if (n >= 6) return 'Quá đỉnh — giữ nhịp tuần này nhé! 加油！';
+    if (n >= 4) return 'Rất đều đặn, tuần này thêm 1 ngày nữa nhé!';
+    if (n >= 2) return 'Tuần này thử học thêm vài ngày nhé!';
+    return 'Mỗi ngày 5 phút là đủ — tuần này mình cùng cố gắng nhé!';
+  }
+  // So lieu tuan truoc cua 1 em: { ngay, bai, sao }
+  async function soTuanTruoc(uid, tuanNay) {
+    const lw = congNgay(tuanNay, -7), cn = congNgay(tuanNay, -1);
+    const tu = Date.parse(lw + 'T00:00:00Z') - o.VN_OFFSET_MS, den = tu + 7 * 864e5;
+    const sc = await o.loadScoreOf(uid);
+    const ngay = new Set(((sc && sc.studyDays) || []).filter((d) => typeof d === 'string' && d >= lw && d <= cn)).size;
+    let bai = 0;
+    if (o.loadPartDone) {
+      const ml = o.mucLucBai ? o.mucLucBai() : BO_MAC;
+      const pd = (await o.loadPartDone([uid]))[uid] || {};
+      Object.keys(pd).forEach((u) => {
+        if (ml.theoUrl[u] && Object.values(pd[u] || {}).some((x) => [x && x.firstMs, x && x.lastMs].some((m) => Number(m) >= tu && Number(m) < den))) bai++;
+      });
+    }
+    const st = await o.loadStar(uid);
+    const sao = !st ? 0 : st.week === lw ? (st.weekStars || 0) : st.prevWeek === lw ? (st.prevWeekStars || 0) : 0;
+    return { ngay, bai, sao, lw };
+  }
+  // 📊 Sang thu Hai 08:00: moi em (da bat, tuan truoc co hoc it nhat 1 ngay) 1 tin tong ket tuan
+  async function tongKetTuan(epChay) {
+    if (!bat() || !cfg.tuan) return null;
+    const now = bayGio(), day = homNay();
+    const tuanNay = o.vnWeekKey(now);
+    if (!epChay && (day !== tuanNay || phutVN() < GIO_TUAN || gioYen())) return null;
+    const da = await docKv('push-tuan');
+    if (!epChay && da && da.tuan === tuanNay) return null;
+    await ghiKv('push-tuan', { tuan: tuanNay, luc: now });
+    const kq = { gui: 0, khongHoc: 0, khac: 0 };
+    for (const uid of Object.keys(await nguoiCoMay())) {
+      try {
+        if (!(await duocGui(uid, 'tuan'))) { kq.khac++; continue; }
+        const x = await soTuanTruoc(uid, tuanNay);
+        if (!x.ngay) { kq.khongHoc++; continue; } // tuan truoc khong hoc: de tin "nhớ em" lo
+        if (!(await giuKhoa(uid, 'tuan:' + x.lw))) { kq.khac++; continue; }
+        const body = 'Học ' + x.ngay + '/7 ngày' + (x.bai ? ' · ' + x.bai + ' bài' : '') + (x.sao ? ' · ' + x.sao + ' ⭐' : '') + '. ' + loiTuan(x.ngay);
+        const r = await guiChoEm(uid, { loai: 'tuan', title: '📊 Tuần qua của em', body, tag: 'tong-ket-tuan', url: '/#hom-nay', ttl: 12 * 3600 });
+        if (r === 'gui') kq.gui++; else kq.khac++;
+      } catch (e) { kq.khac++; console.error('Thong bao: tong ket tuan loi —', e.message); }
+    }
+    return kq;
+  }
+
+  // ✉️ Email "Hi Hán nhớ em": em co email, nghi 7–30 ngay, moi lan nghi chi 1 email; co link tat (bam nut xac nhan)
+  const escH = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const webGoc = () => String(process.env.SITE_URL || '').trim().replace(/\/+$/, '') || 'https://hihanchinese.online';
+  async function biMatMail() {
+    let k = await docKv('mail-bi-mat');
+    if (!k || !k.k) { k = { k: crypto.randomBytes(32).toString('hex') }; await ghiKv('mail-bi-mat', k); }
+    return k.k;
+  }
+  const kyTat = (bm, uid) => crypto.createHmac('sha256', bm).update('tat:' + uid).digest('hex').slice(0, 32);
+  const coDichVuMail = () => !!(o.guiEmail && o.coEmail && o.coEmail() && o.dsTaiKhoanEmail);
+  function noiDungMail(ten, nghi, b, linkTat) {
+    const goc = webGoc();
+    const hoc = goc + (b ? b.link : '/');
+    const chao = ten ? 'Chào ' + ten + ',' : 'Chào em,';
+    const dong1 = 'Đã ' + nghi + ' ngày em chưa ghé Hi Hán. ' + (b ? b.ten + ' vẫn đang chờ em.' : 'Bài học của em vẫn đang chờ.');
+    const dong2 = 'Chỉ cần 5 phút mỗi ngày là từ vựng không bị quên — em mở lại một phần nhỏ thôi nhé!';
+    const nut = b ? 'Học tiếp ' + b.ten : 'Vào học 5 phút';
+    const html = '<div style="background:#f7f1e8;padding:24px 12px;font-family:Arial,Helvetica,sans-serif;color:#3a2e2a">' +
+      '<div style="max-width:480px;margin:0 auto;background:#fffdf9;border:1px solid #ead9c2;border-radius:16px;padding:28px 24px">' +
+      '<p style="margin:0 0 4px;font-size:22px;font-weight:bold;color:#b3392b">Hi Hán 喜汉</p>' +
+      '<p style="margin:16px 0 8px;font-size:16px">' + escH(chao) + '</p>' +
+      '<p style="margin:0 0 8px;font-size:16px;line-height:1.55">' + escH(dong1) + '</p>' +
+      '<p style="margin:0 0 20px;font-size:16px;line-height:1.55">' + escH(dong2) + '</p>' +
+      '<p style="margin:0 0 24px"><a href="' + escH(hoc) + '" style="display:inline-block;background:#b3392b;color:#ffffff;text-decoration:none;font-weight:bold;font-size:16px;padding:12px 22px;border-radius:10px">' + escH(nut) + '</a></p>' +
+      '<p style="margin:0;font-size:15px">加油！Jiāyóu!</p></div>' +
+      '<p style="max-width:480px;margin:14px auto 0;font-size:12px;line-height:1.5;color:#7a6a60;text-align:center">Em nhận email này vì đã có tài khoản ở Hi Hán. ' +
+      '<a href="' + escH(linkTat) + '" style="color:#7a6a60">Không muốn nhận thư nhắc học nữa?</a></p></div>';
+    const text = chao + '\n\n' + dong1 + '\n' + dong2 + '\n\n' + nut + ': ' + hoc + '\n\nKhông muốn nhận thư nhắc học nữa: ' + linkTat;
+    return { tieuDe: 'Hi Hán nhớ em — học tiếp 5 phút nhé', html, text };
+  }
+  async function emailQuay(epChay) {
+    if (!cfg.mail || !coDichVuMail()) return null;
+    const day = homNay();
+    if (!epChay && (phutVN() < GIO_MAIL || gioYen())) return null;
+    const da = await docKv('mail-quay');
+    if (!epChay && da && da.ngay === day) return null;
+    const kq = { ngay: day, gui: 0, loi: 0, nghi: 0 };
+    await ghiKv('mail-quay', kq); // ghi truoc: khoi dong lai giua chung khong chay lai
+    const tat = (await docKv('mail-tat')) || {};
+    const bm = await biMatMail();
+    for (const u of await o.dsTaiKhoanEmail()) {
+      if (kq.gui >= MAIL_MAX_NGAY || kq.loi >= 3) break; // loi lien tiep (khoa sai / het luot) thi dung, mai thu lai
+      if (!u || !u.id || !u.email || tat[u.id]) continue;
+      try {
+        const cuoi = await ngayHocCuoi(u.id);
+        if (!cuoi) continue;
+        const nghi = soNgay(cuoi, day);
+        if (nghi < MAIL_TU || nghi > MAIL_DEN) continue;
+        kq.nghi++;
+        if (!(await giuKhoa(u.id, 'mail:' + cuoi))) continue;
+        const nd = noiDungMail(cat(u.name, 40), nghi, await baiGanNhat(u.id), webGoc() + '/email/tat?u=' + encodeURIComponent(u.id) + '&k=' + kyTat(bm, u.id));
+        await o.guiEmail(u.email, u.name, nd.tieuDe, nd.html, nd.text);
+        kq.gui++;
+      } catch (e) { kq.loi++; console.error('Email nhac quay lai loi —', cat(e.message, 160)); }
+    }
+    await ghiKv('mail-quay', kq);
+    return kq;
+  }
+  // Trang tat email: GET chi hien nut xac nhan (trinh quet link trong hop thu khong tu tat ho), POST moi tat
+  function trangTat(noiDung) {
+    return '<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">' +
+      '<title>Thư nhắc học · Hi Hán</title></head><body style="margin:0;background:#f7f1e8;font-family:Arial,Helvetica,sans-serif;color:#3a2e2a">' +
+      '<div style="max-width:440px;margin:48px auto;background:#fffdf9;border:1px solid #ead9c2;border-radius:16px;padding:28px 24px">' +
+      '<p style="margin:0 0 12px;font-size:22px;font-weight:bold;color:#b3392b">Hi Hán 喜汉</p>' + noiDung + '</div></body></html>';
+  }
+  async function kiemTat(req) {
+    const uid = String((req.query && req.query.u) || (req.body && req.body.u) || '').slice(0, 64);
+    const k = String((req.query && req.query.k) || (req.body && req.body.k) || '');
+    if (!uid || !/^[a-f0-9]{32}$/.test(k)) return null;
+    const dung = kyTat(await biMatMail(), uid);
+    return crypto.timingSafeEqual(Buffer.from(dung), Buffer.from(k)) ? uid : null;
+  }
+  app.get('/email/tat', o.asyncRoute(async (req, res) => {
+    const uid = await kiemTat(req);
+    res.set('Cache-Control', 'no-store');
+    if (!uid) return res.status(400).send(trangTat('<p style="font-size:16px;line-height:1.55">Đường link này không đúng hoặc đã cũ.</p>'));
+    res.send(trangTat('<p style="font-size:16px;line-height:1.55">Em muốn thôi nhận thư nhắc học (khi em nghỉ học lâu) từ Hi Hán?</p>' +
+      '<form method="post" action="/email/tat"><input type="hidden" name="u" value="' + escH(uid) + '"><input type="hidden" name="k" value="' + escH(req.query.k) + '">' +
+      '<button type="submit" style="min-height:44px;padding:10px 20px;border:0;border-radius:10px;background:#b3392b;color:#fff;font-size:16px;font-weight:bold;cursor:pointer">Thôi nhận thư nhắc học</button></form>' +
+      '<p style="margin:16px 0 0"><a href="/" style="color:#b3392b">Về trang Hi Hán</a></p>'));
+  }));
+  app.post('/email/tat', require('express').urlencoded({ extended: false, limit: '2kb' }), o.asyncRoute(async (req, res) => {
+    const uid = await kiemTat(req);
+    res.set('Cache-Control', 'no-store');
+    if (!uid) return res.status(400).send(trangTat('<p style="font-size:16px;line-height:1.55">Đường link này không đúng hoặc đã cũ.</p>'));
+    const tat = (await docKv('mail-tat')) || {};
+    tat[uid] = Date.now();
+    await ghiKv('mail-tat', tat);
+    res.send(trangTat('<p style="font-size:16px;line-height:1.55">✅ Đã tắt. Hi Hán sẽ không gửi thư nhắc học cho em nữa (thư đặt lại mật khẩu vẫn gửi khi em cần).</p><p style="margin:16px 0 0"><a href="/" style="color:#b3392b">Về trang Hi Hán</a></p>'));
+  }));
+
   /* ═════════════════ lich chay moi phut ═════════════════ */
   let dangChay = false, ngayDon = '';
   async function moiPhut() {
@@ -594,10 +795,12 @@ module.exports = function (app, o) {
     dangChay = true;
     try {
       await chuanBi();
+      try { await emailQuay(); } catch (e) { console.error('Email nhac quay lai: lich chay loi —', e.message); }
       if (!bat()) return;
       await guiHangCho();
       await nhacToi();
       await tuMoiNgay();
+      await tongKetTuan();
       if (ngayDon !== homNay()) { ngayDon = homNay(); await donCu(); }
     } catch (e) { console.error('Thong bao: lich chay loi —', e.message); } finally { dangChay = false; }
   }
@@ -683,7 +886,7 @@ module.exports = function (app, o) {
       const [r] = await o.db().query('SELECT day, loai, tt, COUNT(*) AS n FROM push_log WHERE day >= ? GROUP BY day, loai, tt', [tu7]);
       rows = r.map((x) => ({ day: String(x.day), loai: x.loai, tt: x.tt, n: Number(x.n) }));
     }
-    const gui = { homNay: 0, bayNgay: 0, loi7: 0, bo7: 0, cho: 0, theoLoai: { bai: 0, cham: 0, nhac: 0, tu: 0 } };
+    const gui = { homNay: 0, bayNgay: 0, loi7: 0, bo7: 0, cho: 0, theoLoai: { bai: 0, cham: 0, nhac: 0, tu: 0, quay: 0, tuan: 0 } };
     rows.forEach((r) => {
       if (r.tt === 'gui') { gui.bayNgay += r.n; if (r.day === hn) gui.homNay += r.n; if (gui.theoLoai[r.loai] != null) gui.theoLoai[r.loai] += r.n; }
       else if (r.tt === 'loi') gui.loi7 += r.n;
@@ -695,10 +898,16 @@ module.exports = function (app, o) {
     else { const [r] = await o.db().query('SELECT COUNT(*) AS n FROM push_sub WHERE fail_count > 0'); mayLoi = Number(r[0].n) || 0; }
     const nhac = await docKv('push-nhac');
     const tuKv = await docKv('push-tu');
+    const tuanKv = await docKv('push-tuan');
+    const mailKv = await docKv('mail-quay');
+    const mailTat = (await docKv('mail-tat')) || {};
     return {
       bat: bat(), coThuVien: !!webpush, cfg, lops, gui, mayLoi,
       hsBat: Object.keys(coMay).length, soMay: Object.values(coMay).reduce((a, b) => a + b, 0),
-      tuHomNay: await soLieuTu(), nhacGanNhat: nhac && nhac.ngay ? nhac.ngay : '', tuGanNhat: tuKv && tuKv.ngay ? tuKv.ngay : '', maxNgay: MAX_NGAY, gioYen: '21:30–06:30',
+      tuHomNay: await soLieuTu(), nhacGanNhat: nhac && nhac.ngay ? nhac.ngay : '', tuGanNhat: tuKv && tuKv.ngay ? tuKv.ngay : '',
+      tuanGanNhat: tuanKv && tuanKv.tuan ? tuanKv.tuan : '',
+      mail: { coDichVu: coDichVuMail(), ganNhat: mailKv || null, soTat: Object.keys(mailTat).length, maxNgay: MAIL_MAX_NGAY },
+      maxNgay: MAX_NGAY, gioYen: '21:30–06:30',
     };
   }
 
@@ -711,7 +920,7 @@ module.exports = function (app, o) {
     await chuanBi();
     const b = req.body || {};
     const moi = Object.assign({}, cfg);
-    LOAI.forEach((l) => { if (typeof b[l] === 'boolean') moi[l] = b[l]; });
+    LOAI_CFG.forEach((l) => { if (typeof b[l] === 'boolean') moi[l] = b[l]; });
     if (b.gioNhac != null) {
       if (!gioNhacHopLe(b.gioNhac)) return res.status(400).json({ error: 'Giờ nhắc phải từ 06:30 đến 21:15 (sau 21:30 là giờ yên lặng).' });
       moi.gioNhac = String(b.gioNhac);
@@ -786,7 +995,7 @@ module.exports = function (app, o) {
     res.json({ ok: true, lop: lop.name, hs: ids.length, hsNhan, may, mayOk: ok });
   }));
 
-  const api = { initTable: chuanBi, baiMoi, daCham, moiPhut, nhacToi, tuMoiNgay, chonTu, guiHangCho, gioYen, daHoc, _cfg: () => cfg };
+  const api = { initTable: chuanBi, baiMoi, daCham, moiPhut, nhacToi, tuMoiNgay, tongKetTuan, emailQuay, ngayHocCuoi, chonTu, guiHangCho, gioYen, daHoc, _cfg: () => cfg };
   o.thongBao = api; // khoa-hoc.js / server.js goi qua HOC_THEM_DEPS.thongBao
   return api;
 };

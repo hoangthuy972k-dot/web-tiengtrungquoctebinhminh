@@ -1238,8 +1238,30 @@
   }
 
   // The do lon dau trang chu: MOT viec quan trong nhat — hoc tiep dung cho dang do
+  // The "Muc tieu thi HSK" (muc-tieu.js) trong khu hom nay
+  function veMucTieu() {
+    if (!window.MucTieu) return;
+    var a = readJSON(STORAGE_KEYS.auth, null);
+    var caps = [];
+    NHOM_CAP.forEach(function (nh) {
+      nh.ids.forEach(function (id) { if (READY_LEVELS[id]) caps.push({ id: id, ten: PRACTICE_LEVEL_LABEL[id] || id }); });
+    });
+    try {
+      window.MucTieu.ve({
+        uid: a && a.user && a.user.id ? String(a.user.id) : '', capHoc: capHoc(), caps: caps,
+        bai: function (cap) {
+          return ((APP_DATA.lessons && APP_DATA.lessons[cap]) || []).map(function (l) {
+            return { url: l.fullPageUrl, so: l.number, xong: baiDaLuyenDu(l) };
+          });
+        },
+        moCap: function (cap) { selectLevel(cap); }
+      });
+    } catch (e) { /* the muc tieu loi thi bo qua, khong lam hong trang chu */ }
+  }
+
   function renderResumeCard() {
     var box = $('#homeResume');
+    veMucTieu();
     if (!box) return;
     var target = nextLearnTarget();
     if (!target) {
@@ -2509,14 +2531,22 @@
             st.total + ' bài học · ' + words + ' từ vựng · qua tất cả bài kiểm tra cuối bài</p>' +
           '<div class="cert-foot"><span>Ngày ' + dateTxt + '</span><span>Cô Hoàng Thùy · Hi Hán 喜汉</span></div>' +
         '</div>' +
-        '<div class="fq-actions"><button type="button" class="btn btn-ghost" data-lc-print>🖨️ In / lưu chứng nhận</button>' +
-        '<button type="button" class="btn btn-primary" data-lc-close>Đóng</button></div>' +
+        '<div class="fq-actions">' + (window.ChiaSe ? '<button type="button" class="btn btn-primary" data-lc-share>Chia sẻ thành tích</button>' : '') +
+        '<button type="button" class="btn btn-ghost" data-lc-print>🖨️ In / lưu chứng nhận</button>' +
+        '<button type="button" class="btn btn-ghost" data-lc-close>Đóng</button></div>' +
       '</div>';
     document.body.appendChild(ov);
     document.body.classList.add('idiom-open');
     function close() { ov.remove(); document.body.classList.remove('idiom-open'); }
     ov.addEventListener('click', function (e) {
       if (e.target === ov || e.target.closest('[data-lc-close]')) close();
+      var chia = e.target.closest('[data-lc-share]');
+      if (chia) window.ChiaSe.thanhTich({
+        nut: chia, ten: who, nhan: 'CHỨNG NHẬN HOÀN THÀNH CẤP ĐỘ',
+        dong1: 'đã hoàn thành toàn bộ chương trình', dong2: PRACTICE_LEVEL_LABEL[levelId] || levelId,
+        dong3: st.total + ' bài học · ' + words + ' từ vựng', ngay: dateTxt,
+        loi: 'Mình vừa học xong toàn bộ ' + (PRACTICE_LEVEL_LABEL[levelId] || levelId) + ' trên Hi Hán 喜汉!'
+      });
       if (e.target.closest('[data-lc-print]')) {
         document.body.classList.add('print-cert');
         window.print();
@@ -4095,6 +4125,7 @@
           '</div>'
         : '') +
       '<div class="fq-actions">' +
+        (pass && window.ChiaSe ? '<button type="button" class="btn btn-primary" id="fqShare">Chia sẻ thành tích</button>' : '') +
         (pass ? '<button type="button" class="btn btn-ghost" id="fqPrint">🖨️ In / lưu chứng nhận</button>' : '') +
         '<button type="button" class="btn btn-ghost" id="fqDone">Xem kết quả cả bài</button>' +
       '</div>';
@@ -4109,6 +4140,14 @@
       pathState = null;
       updatePathBar();
       selectLevel(st.levelId);
+    });
+    if (pass && window.ChiaSe) $('#fqShare').addEventListener('click', function () {
+      window.ChiaSe.thanhTich({
+        nut: this, ten: name, nhan: 'CHỨNG NHẬN HOÀN THÀNH BÀI HỌC',
+        dong1: 'đã hoàn thành ' + lvl + ' · Bài ' + st.lesson.number, dong2: st.lesson.titleHanzi || '',
+        dong3: 'Đạt ' + st.score + '/' + total + ' điểm', ngay: dateTxt,
+        loi: 'Mình vừa qua Bài ' + st.lesson.number + ' ' + lvl + ' (' + st.score + '/' + total + ' điểm) trên Hi Hán 喜汉!'
+      });
     });
     if (pass) $('#fqPrint').addEventListener('click', function () {
       document.body.classList.add('print-cert');

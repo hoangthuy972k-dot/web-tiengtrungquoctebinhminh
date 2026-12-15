@@ -9,7 +9,10 @@
     ['bai', '📚 Bài tập mới', 'Khi cô tạo / sửa buổi học có bài tập mới (cả lớp) và khi giao bài kiểu cũ.'],
     ['cham', '✅ Bài đã chấm', 'Khi cô chấm tay hoặc yêu cầu làm lại (máy tự chấm phiếu thì không báo).'],
     ['nhac', '🌙 Nhắc học buổi tối', 'Em đã bật thông báo mà hôm đó chưa học gì.'],
-    ['tu', '📖 3 từ vựng mỗi ngày', 'Mỗi em 3 từ trong chính các bài em đang học (theo cấp độ, bài đã học + bài được giao), ưu tiên từ em hay sai, không lặp lại. Không tính vào giới hạn 3 tin/ngày.']
+    ['tu', '📖 3 từ vựng mỗi ngày', 'Mỗi em 3 từ trong chính các bài em đang học (theo cấp độ, bài đã học + bài được giao), ưu tiên từ em hay sai, không lặp lại. Không tính vào giới hạn 3 tin/ngày.'],
+    ['quay', '👋 Nhắc em nghỉ lâu', 'Em nghỉ từ 3 ngày: thay cho nhắc mỗi tối, chỉ 1 tin riêng (kèm bài em đang học) ở mốc 3 · 7 · 14 · 30 ngày; nghỉ quá 45 ngày thì thôi nhắc.'],
+    ['tuan', '📊 Tổng kết tuần', 'Sáng thứ Hai 8:00: số ngày học, số bài, số sao tuần trước (chỉ gửi em tuần trước có học).'],
+    ['mail', '✉️ Email “Hi Hán nhớ em”', 'Em có email, nghỉ 7–30 ngày: 1 email mỗi lần nghỉ, lúc 10:00, tối đa 50 email/ngày, có link để em tự tắt. Không cần em bật thông báo.']
   ];
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -76,9 +79,15 @@
     h += '<div class="tb-a-so">' +
       '<div><b>' + d.hsBat + '</b><span>em đã bật<br>(' + d.soMay + ' máy)</span></div>' +
       '<div><b>' + g.homNay + '</b><span>tin đã gửi<br>hôm nay</span></div>' +
-      '<div><b>' + g.bayNgay + '</b><span>tin 7 ngày<br>📚 ' + g.theoLoai.bai + ' · ✅ ' + g.theoLoai.cham + ' · 🌙 ' + g.theoLoai.nhac + ' · 📖 ' + (g.theoLoai.tu || 0) + '</span></div>' +
+      '<div><b>' + g.bayNgay + '</b><span>tin 7 ngày<br>📚 ' + g.theoLoai.bai + ' · ✅ ' + g.theoLoai.cham + ' · 🌙 ' + g.theoLoai.nhac + ' · 📖 ' + (g.theoLoai.tu || 0) + '<br>👋 ' + (g.theoLoai.quay || 0) + ' · 📊 ' + (g.theoLoai.tuan || 0) + '</span></div>' +
       '<div><b>' + (g.loi7 + d.mayLoi) + '</b><span>lỗi 7 ngày<br>(' + g.loi7 + ' tin · ' + d.mayLoi + ' máy)</span></div>' +
       '</div>';
+    if (d.mail) {
+      var m = d.mail, mg = m.ganNhat;
+      h += '<p class="' + (m.coDichVu ? 'tb-a-thu' : 'kh-a-loi') + '">✉️ Email nhắc quay lại: ' + (!m.coDichVu ? 'máy chủ chưa cấu hình dịch vụ email nên chưa gửi được.'
+        : !d.cfg.mail ? 'đang tắt.' : mg && mg.ngay ? 'lần chạy gần nhất ' + esc(mg.ngay.split('-').reverse().join('/')) + ' — ' + mg.nghi + ' em đang nghỉ 7–30 ngày, đã gửi <b>' + mg.gui + '</b> email' + (mg.loi ? ', <b>' + mg.loi + '</b> lỗi (xem log máy chủ)' : '') + '.' : 'chưa chạy lần nào (chạy lúc 10:00 mỗi ngày).') +
+        (m.soTat ? ' ' + m.soTat + ' em đã tự tắt thư.' : '') + '</p>';
+    }
     if (d.tuHomNay && d.cfg.tu) h += '<p class="tb-a-thu">📖 3 từ hôm nay: <b>' + d.tuHomNay.co + '</b> em đã có bộ từ · <b>' + d.tuHomNay.mo + '</b> em đã mở trang học · <b>' + d.tuHomNay.xong + '</b> em làm xong đố nhanh. <a href="/tu-hom-nay" target="_blank" rel="noopener">Xem trang học</a></p>';
     if (g.bo7 || g.cho) h += '<p class="tr-muted">7 ngày: ' + g.bo7 + ' tin bỏ qua (quá 3 tin/ngày hoặc em đã tắt)' + (g.cho ? ' · ' + g.cho + ' tin đang chờ tới 6:30' : '') + '.</p>';
 

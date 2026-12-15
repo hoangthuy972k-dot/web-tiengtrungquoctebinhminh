@@ -6,8 +6,9 @@
    (og:title, og:description, og:type, og:url, og:site_name, og:locale).
    Noi dung lay tu chinh trang: <title>, .header-badge, .header-zh,
    .header-vn, chip "Chu de" va chip "N tu moi".
-   Chua co anh chia se rieng (logo/anh bia) trong public/ nen CHUA gan og:image;
-   khi co anh (>= 1200x630, .jpg/.png) thi dien duong dan vao OG_IMAGE ben duoi.
+   Anh chia se chung: OG_IMAGE (public/images/og/hi-han.png, 1200x630).
+   Cac trang cong khai o goc (TRANG_GOC: /shadowing, /moi-ngay...) cung duoc gan
+   canonical + Open Graph (lay <title> va description san co cua trang).
 
    Chay lai bat ky luc nao (them bai moi, doi ten bai): khoi seo cu bi thay
    the, khong nhan doi. Dong thoi ghi lai public/sitemap.xml gom trang chu,
@@ -20,7 +21,7 @@ const fs = require('fs');
 const path = require('path');
 
 const SITE = 'https://hihanchinese.online';
-const OG_IMAGE = '';   // vd '/images/og/hi-han.jpg' — de trong thi khong gan og:image
+const OG_IMAGE = '/images/og/hi-han.png';   // anh chia se 1200x630 (ve bang HTML, chup bang Chrome)
 const ROOT = path.join(__dirname, '..');
 const DIR = path.join(ROOT, 'public', 'lessons');
 const THAT = process.argv.includes('--that');
@@ -98,8 +99,41 @@ files.forEach(function (f) {
   if (s !== truoc) { if (THAT) fs.writeFileSync(p, s); doi++; } else nguyen++;
 });
 
+// Trang cong khai o goc: gan canonical + Open Graph (giu nguyen description cua trang)
+const TRANG_GOC = {
+  '/game': 'game.html', '/shadowing': 'shadowing.html', '/moi-ngay': 'moi-ngay.html', '/truyen': 'truyen.html',
+  '/the-chu': 'the-chu.html', '/tu-tien': 'tu-tien.html', '/tiem': 'tiem.html', '/nong-trai': 'nong-trai.html',
+  '/xep-trinh-do': 'xep-trinh-do.html'
+};
+const goc = Object.keys(TRANG_GOC).filter((u) => fs.existsSync(path.join(ROOT, 'public', TRANG_GOC[u])));
+goc.forEach(function (u) {
+  const p = path.join(ROOT, 'public', TRANG_GOC[u]);
+  const truoc = fs.readFileSync(p, 'utf8');
+  const eol = truoc.indexOf('\r\n') !== -1 ? '\r\n' : '\n';
+  let s = truoc.replace(/<!-- seo:start[\s\S]*?<!-- seo:end -->\r?\n?/, '');
+  const title = lay(s, /<title>([\s\S]*?)<\/title>/i);
+  const desc = giaiMa((s.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '');
+  const at = s.search(/<\/title>[^\n]*\n/);
+  if (at === -1 || !desc) { console.log('!! thieu <title> hoac description: ' + TRANG_GOC[u]); loi++; return; }
+  const dong = [
+    '<!-- seo:start (tools/seo-lessons.js) -->',
+    '<link rel="canonical" href="' + SITE + u + '">',
+    '<meta property="og:type" content="website">',
+    '<meta property="og:site_name" content="Hi Hán 喜汉">',
+    '<meta property="og:locale" content="vi_VN">',
+    '<meta property="og:title" content="' + maHoa(title) + '">',
+    '<meta property="og:description" content="' + maHoa(desc) + '">',
+    '<meta property="og:url" content="' + SITE + u + '">'
+  ];
+  if (OG_IMAGE) dong.push('<meta property="og:image" content="' + SITE + OG_IMAGE + '">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">');
+  dong.push('<!-- seo:end -->');
+  const het = s.indexOf('\n', at) + 1;
+  s = s.slice(0, het) + dong.join(eol) + eol + s.slice(het);
+  if (s !== truoc) { if (THAT) fs.writeFileSync(p, s); doi++; } else nguyen++;
+});
+
 // sitemap.xml — chi cac trang cong khai, co noi dung that
-const urls = ['/', '/game', '/exam/'].concat(files.map((f) => '/lessons/' + f));
+const urls = ['/', '/exam/'].concat(goc, files.map((f) => '/lessons/' + f));
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map((u) => '  <url><loc>' + SITE + u + '</loc></url>').join('\n') + '\n</urlset>\n';

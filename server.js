@@ -2044,6 +2044,9 @@ const HOC_THEM_DEPS = {
   loadScoreOf, loadResume, loadPartDone, loadExamDef, // bao-cao-tuan.js
   findUserById, mucLucBai: () => MUC_LUC_BAI, // thong-bao.js: 3 tu vung moi ngay theo cap em dang hoc
   baiGiaoLop: (st, classId) => numberedAssignments(st, classId).map((a) => a.lessonUrl), // tu-tien.js: bai thay co da giao = cong phap mo
+  // thong-bao.js: email "Hi Hán nhớ em" (em nghi 7–30 ngay) qua dich vu email da cau hinh cho quen mat khau
+  guiEmail, coEmail: () => !!cauHinhEmail(),
+  dsTaiKhoanEmail: async () => (await loadUsers()).filter((u) => u && u.email).map((u) => ({ id: u.id, name: u.name, email: u.email })),
 };
 // thong-bao.js (Web Push tu dong: bai tap moi / bai da cham / nhac hoc buoi toi) tu gan HOC_THEM_DEPS.thongBao de khoa-hoc.js goi.
 const hocThem = ['truyen-doc', 'the-chu', 'moi-ngay', 'dau-mot', 'bao-cao-tuan', 'thu-thach-lop', 'thong-bao', 'khoa-hoc', 'tu-tien', 'tiem-ben-song', 'shadowing'].map((ten) => {

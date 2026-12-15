@@ -1,0 +1,56 @@
+% it
+% ten: 乐乐 甜甜 明明
+% Bài 4 thêm 有、几、口、和、家 (bài khóa 1) và 没有、个、爸爸、妈妈、哥哥、姐姐、妹妹 (bài khóa 2). Bài khóa 3 ôn cả bài, có bài đọc ngắn.
+#4.1
+G 甜甜家[有|yǒu]几口人？
+G 我[和|hé]甜甜认识王老师。
+G 明明[家|jiā]有五口人吗？
+G 李老师家有六[口|kǒu]人。
+X 我/认识/乐乐/和/明明 = 我/认识/明明/和/乐乐 # 和 nối hai người: 乐乐和明明, hai tên đổi chỗ được; cả cụm đứng sau 认识.
+X 甜甜/和/明明/不/认识/她 = 明明/和/甜甜/不/认识/她 # “A 和 B” làm chủ ngữ đứng đầu câu; 不 đứng ngay trước 认识.
+X 明明/家/有/几/口/人 # Hỏi nhà có mấy người: 家 + 有 + 几口人; 几 đứng trước lượng từ 口.
+S 我家有四人。 => 我家有四口人。 # Đếm người trong nhà phải có lượng từ 口: 四口人.
+S 乐乐和明明和甜甜是中国人。 => 乐乐、明明和甜甜是中国人。 / 乐乐，明明和甜甜是中国人。 # Tiếng Việt nói “và… và…”, còn tiếng Trung chỉ dùng một 和 trước người cuối cùng; giữa các tên khác dùng dấu 、.
+V Đặt câu hỏi về số người trong nhà, dùng 几 :: 李老师家有八口人。 => 李老师家有几口人？ # Thay số 八 bằng 几, giữ nguyên 口人; có 几 rồi thì không thêm 吗.
+V Dùng 和 nối hai câu thành một câu :: 王老师是中国人。张老师是中国人。 => 王老师和张老师是中国人。 / 张老师和王老师是中国人。 # Hai người cùng là người Trung Quốc: A 和 B 是中国人.
+T Nhà Lạc Lạc có bảy người. => 乐乐家有七口人。 # “Nhà Lạc Lạc” là 乐乐家; “bảy người” trong nhà là 七口人.
+T Tôi và Điềm Điềm rất vui. => 我和甜甜很高兴。 / 甜甜和我很高兴。 # “Và” là 和; “rất vui” là 很高兴.
+
+#4.2
+G 我[没有|méiyǒu]哥哥，我有一个姐姐。
+G [爸爸|bàba]和哥哥认识李老师。
+G 甜甜有[妹妹|mèimei]吗？
+G 明明有三[个|gè]姐姐。
+G 我[哥哥|gēge]是中国人。
+G [姐姐|jiějie]不认识乐乐。
+G [妈妈|māma]是中国人吗？
+X 明明/有/一/个/哥哥/和/一/个/妹妹 = 明明/有/一/个/妹妹/和/一/个/哥哥 # 有 + 一个哥哥和一个妹妹; mỗi người đều cần 一个, hai cụm nối bằng 和 đổi chỗ được.
+X 你/爸爸/是/中国人/吗 # “Bố bạn” là 你爸爸 (người sở hữu đứng trước); câu hỏi có/không thêm 吗 ở cuối.
+S 明明不有姐姐。 => 明明没有姐姐。 # Phủ định của 有 là 没有, không nói 不有.
+S 甜甜有一妹妹。 => 甜甜有一个妹妹。 # Giữa số 一 và danh từ 妹妹 phải có lượng từ 个.
+V Đổi thành câu phủ định :: 乐乐有妹妹。 => 乐乐没有妹妹。 # Phủ định của 有 là 没有.
+V Đặt câu hỏi có/không, dùng 吗 :: 甜甜有姐姐。 => 甜甜有姐姐吗？ # Thêm 吗 vào cuối câu kể để hỏi.
+T Con không có em gái, con có một anh trai. => 我没有妹妹，{我|}有一个哥哥。 # “Không có” là 没有, không dùng 不有; “một anh trai” là 一个哥哥.
+T Anh trai và chị gái tôi không quen Lạc Lạc. => 我哥哥和{我|}姐姐不认识乐乐。 # “Và” là 和; “không quen” là 不认识, 不 đứng trước 认识.
+T Anh trai bạn có quen cô Vương không? => 你哥哥认识王老师吗？ # “Anh trai bạn” là 你哥哥; câu hỏi có/không thêm 吗 ở cuối.
+
+#4.3
+G 哥哥[和|hé]姐姐认识王老师。
+G 李老师[没有|méiyǒu]哥哥。
+G [妈妈|māma]有一个妹妹。
+X 王老师/有/几/个/哥哥 # Hỏi số lượng: 有 + 几个 + 姐姐; 几 đứng trước lượng từ 个.
+D 甜甜家
+¶ 你好！我叫甜甜，我是中国人。我家有五口人：爸爸、妈妈、哥哥、姐姐和我。我没有妹妹。
+¶ 明明认识我哥哥。明明家有三口人：爸爸、妈妈和明明。他没有哥哥，没有姐姐，没有妹妹。
+¶ 乐乐家有六口人。他有一个哥哥、一个姐姐和一个妹妹。乐乐很高兴！
+? Điềm Điềm không có ai? :: *妹妹 ;; 姐姐 ;; 哥哥 # Đoạn 1: Điềm Điềm có anh trai và chị gái, nhưng 我没有妹妹.
+? Nhà ai đông người nhất? :: *乐乐家 ;; 甜甜家 ;; 明明家 # Nhà Lạc Lạc 6 người, nhà Điềm Điềm 5 người, nhà Minh Minh 3 người.
+?? 明明有一个哥哥。 :: S # Đoạn 2: Minh Minh không có anh trai, chị gái hay em gái.
+?= Nhà Minh Minh có mấy người? (Gõ bằng chữ Hán) => 三{口人|口|} # Đoạn 2: bố, mẹ và Minh Minh, tức là 三口人.
+?~ Lạc Lạc có những anh chị em nào? Trả lời bằng tiếng Trung. => 他有一个哥哥、一个姐姐和一个妹妹。 :: [哥哥] [姐姐] [妹妹] # Đoạn 3: Lạc Lạc có một anh trai, một chị gái và một em gái.
+?~ Điềm Điềm là người nước nào? Trả lời bằng tiếng Trung. => 她是中国人。 :: [中国人|中国] # Đoạn 1: Điềm Điềm nói 我是中国人.
+S 明明有几哥哥？ => 明明有几个哥哥？ # Sau 几 cũng phải có lượng từ 个 rồi mới đến 哥哥.
+V Đặt câu hỏi về số lượng, dùng 几个 :: 乐乐有一个妹妹。 => 乐乐有几个妹妹？ # Thay 一 bằng 几, giữ nguyên lượng từ 个; có 几 thì không thêm 吗.
+T Em gái tôi không quen cô Trương. => {我|}妹妹不认识张老师。 # “Không quen” là 不认识; “cô Trương” là 张老师.
+T Bố tôi không có anh trai, bố có một chị gái. => 我爸爸没有哥哥，{他|}有一个姐姐。 # “Không có” là 没有; “một chị gái” cần lượng từ: 一个姐姐.
+W Viết 2–3 câu giới thiệu gia đình em: nhà có mấy người, có những ai, em có hay không có anh chị em. :: 家,口,有,和,没有,个

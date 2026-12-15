@@ -1,0 +1,63 @@
+% it
+% ten: 乐乐 甜甜 明明
+% Bài 8 thêm 学校、在、去、哪儿 (bài khóa 1) và 你们、我们、商店、谢谢 (bài khóa 2). Bài khóa 2 và 3 có bài đọc ngắn; bài khóa 3 có điền từ.
+#8.1
+G 王老师[在|zài]学校。
+G 你[去|qù]学校吗？
+G 甜甜在[哪儿|nǎr]？
+G 我妈妈不去[学校|xuéxiào]。
+G 明明的猫[去|qù]哪儿？
+X 明明/在/学校/吗 # Nói ai ở đâu: người + 在 + nơi chốn; câu hỏi có/không thêm 吗 ở cuối.
+X 你/妹妹/去/哪儿 # Hỏi đi đâu: 去 + 哪儿; 哪儿 đứng sau 去, đúng chỗ của nơi chốn.
+X 我/去/学校/，/妈妈/在/家 = 妈妈/在/家/，/我/去/学校 # Mỗi vế: người + 去/在 + nơi chốn; hai vế đổi chỗ được.
+S 姐姐看猫在家。 => 姐姐在家看猫。 # Tiếng Việt nói “xem mèo ở nhà” (nơi chốn ở cuối); tiếng Trung 在 + nơi chốn phải đứng TRƯỚC động từ: 在家看猫.
+V Đặt câu hỏi về nơi chốn, dùng 哪儿 :: 哥哥在学校。 => 哥哥在哪儿？ # Thay 学校 bằng 哪儿, giữ nguyên 在; không thêm 吗.
+T Mẹ tôi ở nhà. => {我|}妈妈在家。 # “Ở nhà” là 在家, không cần 是.
+T Trường của bạn ở đâu? => 你的学校在哪儿？ / 你学校在哪儿？ # “Ở đâu” là 在哪儿, đứng sau 你的学校.
+T Cô Trương không ở trường, cô ấy ở nhà. => 张老师不在学校，{她|}在家。 # Phủ định của 在 là 不在; vế sau: 她在家.
+
+#8.2
+G [你们|nǐmen]在商店吗？
+G [我们|wǒmen]去商店，你去吗？
+G 那儿有一个[商店|shāngdiàn]。
+G [谢谢|xièxie]你，明明！
+X 你们/的/学校/在/哪儿 # 你们的学校 là chủ ngữ; hỏi nơi chốn: 在 + 哪儿.
+X 我们/去/商店/，/你们/去/学校 = 你们/去/学校/，/我们/去/商店 # Mỗi vế: người + 去 + nơi chốn; hai vế đổi chỗ được.
+D 去商店
+¶ 乐乐和甜甜在学校。乐乐：“甜甜，你去哪儿？”甜甜：“我去商店，那儿有很多鱼。你去吗？”乐乐：“我也去！”
+¶ 明明：“你们去哪儿？”乐乐：“我们去商店看鱼。”明明：“我不去，我去王老师家。”
+¶ 商店很大，鱼也很多。乐乐和甜甜看鱼，很高兴。
+? Lạc Lạc và Điềm Điềm đi đâu? :: *商店 ;; 学校 ;; 王老师家 # Đoạn 2: 我们去商店看鱼.
+? Vì sao Điềm Điềm muốn đi cửa hàng? :: *那儿有很多鱼 ;; 那儿有很多猫 ;; 她妈妈在那儿 # Đoạn 1: Điềm Điềm nói 那儿有很多鱼.
+?? 明明也去商店。 :: S # Đoạn 2: Minh Minh nói 我不去 và đi nhà cô Vương.
+?= Minh Minh đi đến nhà ai? (Gõ bằng chữ Hán) => 王老师{家|} # Đoạn 2: 我去王老师家.
+?~ Cửa hàng thế nào? Trả lời bằng tiếng Trung. => 商店很大，鱼也很多。 :: [大] # Đoạn 3: 商店很大，鱼也很多.
+?~ Ở cửa hàng, hai bạn làm gì? Trả lời bằng tiếng Trung. => 乐乐和甜甜看鱼。 :: [看] [鱼] # Đoạn 3: hai bạn xem cá và rất vui.
+S 我们看鱼在商店。 => 我们在商店看鱼。 # 在 + nơi chốn đứng trước động từ: 在商店看鱼, không để ở cuối câu như tiếng Việt.
+S 我很谢谢你！ => 谢谢你！ / 谢谢！ # Tiếng Việt nói “rất cảm ơn” nhưng tiếng Trung không đặt 很 trước 谢谢; chỉ cần nói 谢谢你.
+V Trả lời câu hỏi “你们去哪儿？”, dùng 我们 :: 你们去哪儿？（学校） => 我们去学校。 # Người hỏi nói 你们 (các bạn) thì người trả lời dùng 我们 (chúng mình); 哪儿 thay bằng 学校.
+V Đặt câu hỏi cho nơi chốn, dùng 哪儿 :: 我们在商店。 => 你们在哪儿？ # Đổi 我们 thành 你们, thay 商店 bằng 哪儿.
+T Cảm ơn cô Vương! Chúng con đi cửa hàng ạ. => 谢谢王老师！我们去商店。 / 王老师，谢谢{你|}！我们去商店。 # “Cảm ơn cô Vương” là 谢谢王老师; “chúng con” là 我们.
+T Chúng mình là người Trung Quốc, các bạn là người nước nào? => 我们是中国人，你们是哪国人？ # “Chúng mình” là 我们, “các bạn” là 你们; “người nước nào” là 哪国人.
+
+#8.3
+G 我去[商店|shāngdiàn]，你们去吗？
+G 谢谢你们！[我们|wǒmen]很高兴。
+G 王老师在学校吗？——不在，她[去|qù]商店。
+C 甜甜：“乐乐，你们去[哪儿]？”乐乐：“[我们]去学校。”甜甜：“张老师[在]学校吗？”乐乐：“在。你[看]，那是张老师！” || 岁,谢谢
+X 你们/的/商店/真/大 # 你们的商店 là chủ ngữ; 真 + 大 để cảm thán.
+D 谢谢你
+¶ 甜甜的猫很小，耳朵也很小。猫不在家！甜甜很不高兴。
+¶ 甜甜去学校，猫不在学校。她去商店，乐乐在商店。乐乐：“甜甜，你看！你的猫在这儿！”
+¶ 甜甜真高兴：“谢谢你，乐乐！”乐乐：“我们去你家看猫！”
+? Mèo của Điềm Điềm ở đâu? :: *商店 ;; 学校 ;; 乐乐家 # Đoạn 2: Lạc Lạc ở cửa hàng và nói 你的猫在这儿.
+? Vì sao lúc đầu Điềm Điềm không vui? :: *她的猫不在家 ;; 她不认识乐乐 ;; 她不去学校 # Đoạn 1: 猫不在家！甜甜很不高兴.
+?? 甜甜的猫在学校。 :: S # Đoạn 2: 猫不在学校, mèo ở cửa hàng.
+?= Ai tìm thấy con mèo? (Gõ tên bằng chữ Hán) => 乐乐 # Đoạn 2: Lạc Lạc ở cửa hàng và nói 你的猫在这儿.
+?~ Mèo của Điềm Điềm thế nào? Trả lời bằng tiếng Trung. => 甜甜的猫很小，耳朵也很小。 :: [小] # Đoạn 1: 猫很小，耳朵也很小.
+?~ Tìm được mèo, Điềm Điềm nói gì với Lạc Lạc? Trả lời bằng tiếng Trung. => 谢谢你，乐乐！ :: [谢谢] # Đoạn 3: 甜甜真高兴：“谢谢你，乐乐！”
+S 谢谢王老师很多！ => 谢谢王老师！ # Tiếng Việt nói “cảm ơn nhiều” nhưng tiếng Trung không thêm 很多 sau 谢谢 + người.
+V Đổi thành câu phủ định :: 明明在商店。 => 明明不在商店。 # Phủ định của 在 là 不在: 不 đứng ngay trước 在.
+T Chúng mình không ở trường, chúng mình ở cửa hàng. => 我们不在学校，{我们|}在商店。 # Phủ định của 在 là 不在; “ở cửa hàng” là 在商店.
+T Các bạn đi cửa hàng à? => 你们去商店吗？ # “Các bạn” là 你们; hỏi lại “à” thêm 吗 ở cuối.
+W Viết 2–3 câu: em đi đâu, ở đó có gì, em cảm ơn ai. :: 去,哪儿,在,学校,商店,谢谢

@@ -1,0 +1,53 @@
+% it
+% ten: 乐乐 甜甜 明明
+% Bài 10 thêm 现在、点、分 (bài khóa 1) và 早上、太、了、明天见 (bài khóa 2); 了 chỉ dùng trong 太……了. Bài khóa 2 có bài đọc ngắn, bài khóa 3 có điền từ.
+#10.1
+G [现在|xiànzài]九点。
+G 现在几[点|diǎn]？我去学校。
+G 现在三点二十[分|fēn]。
+G 我七点去学校，[现在|xiànzài]六点五十分。
+X 王老师/八点/去/学校 = 八点/王老师/去/学校 # Giờ 八点 đứng đầu câu hoặc sau chủ ngữ, nhưng luôn trước động từ 去.
+X 爸爸/现在/在/家 = 现在/爸爸/在/家 # 现在 đứng đầu câu hoặc ngay sau chủ ngữ, trước 在家.
+S 我去学校七点。 => 我七点去学校。 / 七点我去学校。 # Tiếng Việt hay nói “đi học lúc bảy giờ” (giờ ở cuối); tiếng Trung giờ phải đứng TRƯỚC động từ.
+V Đặt câu hỏi về giờ, dùng 几点 :: 现在十一点。 => 现在几点？ # Thay 十一 bằng 几: 几点; không thêm 吗.
+V Thêm giờ trong ngoặc vào câu :: 妈妈去商店。（九点） => 妈妈九点去商店。 / 九点妈妈去商店。 # Giờ 九点 đặt sau chủ ngữ hoặc đầu câu, luôn trước động từ 去.
+T Bây giờ là 10 giờ 15 phút. => 现在{是|}十点十五分。 # Giờ trước, phút sau: 十点十五分.
+T Bây giờ bố tôi không ở nhà. => 现在{我|}爸爸不在家。 / {我|}爸爸现在不在家。 # 现在 đứng đầu câu hoặc sau chủ ngữ; “không ở nhà” là 不在家.
+T Mấy giờ bạn đi cửa hàng? => 你几点去商店？ / 几点你去商店？ # “Mấy giờ” là 几点, đặt trước động từ 去, không để cuối câu.
+
+#10.2
+G [早上|zǎoshang]好，王老师！
+G 明明的个子太高[了|le]！
+G 你的猫[太|tài]小了！
+G 再见，甜甜！[明天见|míngtiān jiàn]！
+G 那儿的狗太多[了|le]！
+X 甜甜/早上/八点/去/商店 = 早上/八点/甜甜/去/商店 = 早上/甜甜/八点/去/商店 # Thời gian (早上七点) đứng trước động từ 去; có thể đặt đầu câu.
+X 那儿/的/人/太/多/了 # Cảm thán “quá”: 太 + tính từ + 了.
+D 现在几点？
+¶ 早上六点，乐乐去甜甜家。甜甜：“乐乐，现在几点？”乐乐：“现在六点十分。”甜甜：“六点十分？我们八点去学校！”
+¶ 乐乐看甜甜家的猫和狗。甜甜家的猫太小了！
+¶ 七点五十分，乐乐和甜甜去学校。王老师：“早上好！”乐乐和甜甜：“王老师，早上好！”
+? Lúc Điềm Điềm hỏi giờ, đồng hồ chỉ mấy giờ? :: *六点十分 ;; 六点 ;; 八点 # Đoạn 1: 乐乐：“现在六点十分。”
+? Nghe giờ xong, Điềm Điềm muốn nói gì? :: *Còn sớm lắm, tám giờ mới đi học ;; Muộn rồi, phải đi học ngay ;; Cô Vương không ở trường # Đoạn 1: 甜甜 nói 我们八点去学校, mà lúc đó mới sáu giờ mười, nên bạn thấy còn rất sớm.
+?? 甜甜家的猫很大。 :: S # Đoạn 2: 甜甜家的猫太小了.
+?= Hai bạn đi học lúc mấy giờ? (Gõ bằng chữ Hán) => 七点五十{分|} # Đoạn 3: 七点五十分，乐乐和甜甜去学校.
+?~ Cô Vương chào hai bạn thế nào? Trả lời bằng tiếng Trung. => 早上好！ :: [早上] # Đoạn 3: 王老师：“早上好！”
+?~ Ở nhà Điềm Điềm, Lạc Lạc xem gì? Trả lời bằng tiếng Trung. => 他看甜甜家的猫和狗。 :: [猫] [狗] # Đoạn 2: 乐乐看甜甜家的猫和狗.
+S 王老师的猫太小。 => 王老师的猫太小了！ # Nói “quá” phải dùng đủ 太 + tính từ + 了.
+S 现在是八点早上。 => 现在{是|}早上八点。 # Tiếng Việt nói “tám giờ sáng” (giờ trước, buổi sau); tiếng Trung ngược lại: 早上 đứng trước 八点.
+V Dùng 太……了 để cảm thán :: 学校很大。 => 学校太大了！ # Bỏ 很, đặt 太 trước 大 và 了 ở cuối câu.
+V Đổi lời tạm biệt thành hẹn gặp ngày mai, dùng 明天见 :: 甜甜，再见！ => 甜甜，明天见！ / 明天见，甜甜！ # Biết mai sẽ gặp lại thì nói 明天见 thay cho 再见.
+T Buổi sáng sáu giờ, tôi ở nhà. => 早上六点，我在家。 / 早上六点我在家。 / 我早上六点在家。 # 早上 đứng trước 六点; thời gian đứng trước 在家.
+T Tóc của Điềm Điềm dài quá! => 甜甜的头发太长了！ # “Dài quá” là 太长了: 太 + tính từ + 了.
+
+#10.3
+G 明明，[早上|zǎoshang]好！你去哪儿？
+G [现在|xiànzài]我们去王老师家。
+G 你的生日是明天吗？太好[了|le]！
+C 妈妈：“乐乐，[早上]好！”乐乐：“妈妈，[现在]几点？”妈妈：“七点十[分]。”乐乐：“[太]好了！我八点去学校。” || 明天见,星期
+X 我们/明天/早上/去/商店 = 明天/早上/我们/去/商店 = 明天/我们/早上/去/商店 # Thời gian 明天早上 (ngày trước, buổi sau) đứng trước động từ 去; có thể đặt đầu câu.
+S 王老师，再见明天！ => 王老师，明天见！ / 明天见，王老师！ # Tiếng Việt nói “tạm biệt, hẹn gặp ngày mai” nên con hay ghép 再见明天; tiếng Trung chỉ nói 明天见.
+V Dùng 太……了 nói “quá” :: 你的耳朵很大。 => 你的耳朵太大了！ # Bỏ 很, dùng 太 + 大 + 了.
+T Hẹn gặp ngày mai, cô Trương! => 张老师，明天见！ / 明天见，张老师！ # “Hẹn gặp ngày mai” là 明天见; tên cô đặt trước hoặc sau.
+T Bây giờ là bảy giờ sáng. => 现在{是|}早上七点。 # 早上 (buổi sáng) đứng trước 七点.
+W Viết 2–3 câu về buổi sáng của em: mấy giờ em đi học, gặp cô giáo em chào thế nào, lúc về em nói gì. :: 早上,现在,点,分,太,明天见

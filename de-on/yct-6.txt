@@ -1,0 +1,55 @@
+% it
+% ten: 乐乐 甜甜 明明
+% Bài 6 thêm 头发、长、鼻子、耳朵、眼睛、小 (bài khóa 1) và 大、手、的、个子、真、高 (bài khóa 2). Bài khóa 1 chưa có 的 nên nói kiểu 姐姐头发很长. Bài khóa 3 ôn cả bài, có bài đọc ngắn.
+#6.1
+G 姐姐[头发|tóufa]很长。
+G 王老师头发很[长|cháng]吗？
+G 我[鼻子|bízi]很小。
+G 你[耳朵|ěrduo]很小吗？
+G 妹妹[眼睛|yǎnjing]很大。
+G 哥哥耳朵不[小|xiǎo]。
+X 甜甜/头发/不/长 # “Tóc Điềm Điềm” là 甜甜头发 (người đứng trước, bộ phận đứng sau); 不 đứng ngay trước 长.
+X 我/哥哥/眼睛/很/大 # Người (我哥哥) đứng trước bộ phận (眼睛); 很 đứng trước tính từ 大.
+X 乐乐/鼻子/很/小/，/耳朵/也/很/小 = 乐乐/耳朵/很/小/，/鼻子/也/很/小 # Hai vế nói hai bộ phận; vế sau thêm 也 trước 很.
+S 我头发长很。 => 我头发很长。 # Tiếng Việt nói “tóc dài lắm” nên con hay để 很 ở cuối; tiếng Trung 很 đứng TRƯỚC 长.
+S 明明耳朵是大。 => 明明耳朵很大。 # Trước tính từ 大 dùng 很, không dùng 是.
+V Đổi thành câu phủ định :: 李老师头发很长。 => 李老师头发不长。 # Phủ định tính từ: bỏ 很, thêm 不 trước 长.
+V Dùng 也 nối hai câu :: 爸爸鼻子很大。哥哥鼻子很大。 => 爸爸鼻子很大，哥哥鼻子也很大。 / 哥哥鼻子很大，爸爸鼻子也很大。 # Vế sau giống vế trước nên thêm 也 trước 很.
+T Tóc mẹ tôi rất dài. => {我|}妈妈头发很长。 # “Tóc mẹ tôi” là 我妈妈头发 (người trước, tóc sau); “rất dài” là 很长.
+T Mắt Điềm Điềm có to không? => 甜甜眼睛大吗？ / 甜甜眼睛很大吗？ # Câu hỏi có/không thêm 吗 ở cuối; tính từ 大 đứng sau 眼睛.
+
+#6.2
+G 哥哥[的|de]耳朵很大。
+G 爸爸[个子|gèzi]很高。
+G 你的手真[大|dà]！
+G 张老师个子不[高|gāo]。
+G 明明[真|zhēn]高兴！
+G 王老师的[手|shǒu]很大吗？
+X 王老师/的/个子/很/高 # “Dáng người của cô Vương” là 王老师的个子; 很 đứng trước 高.
+X 明明/的/眼睛/真/大 # 的 nối người với bộ phận: 明明的眼睛; 真 + tính từ để khen: 真大.
+S 眼睛的妹妹很大。 => 妹妹的眼睛很大。 # Tiếng Việt nói “mắt của em gái” (vật trước, người sau); tiếng Trung ngược lại: người + 的 + vật: 妹妹的眼睛.
+S 我手的很大。 => 我的手很大。 # 的 đứng ngay sau người sở hữu (我的), rồi mới đến 手.
+V Dùng 真 để khen :: 甜甜的头发很长。 => 甜甜的头发真长！ # Đổi 很 thành 真 để cảm thán “thật là”; cuối câu dùng dấu chấm than.
+V Viết lại, dùng 个子 + 高 :: 妈妈很高。 => 妈妈{的|}个子很高。 # Nói người cao thì thường nói 个子很高 (dáng người cao).
+T Bố tôi cao thật! => {我|}爸爸{的|}个子真高！ / {我|}爸爸真高！ # “Cao thật” là 真高; nói dáng người thì thêm 个子.
+T Tay của cô Vương rất nhỏ. => 王老师的手很小。 # “Tay của cô Vương” là 王老师的手: người + 的 + vật.
+
+#6.3
+G 王老师的[头发|tóufa]真长！
+G 我的[耳朵|ěrduo]不大，鼻子也不大。
+X 哥哥/的/头发/也/很/长 # 哥哥的头发 làm chủ ngữ; 也 đứng trước 很长.
+D 我家
+¶ 我家有爸爸、妈妈、妹妹和我。爸爸的个子很高，他的手真大！妈妈的头发很长，眼睛很大。
+¶ 我有一个妹妹，她三岁。妹妹的个子不高，她的手很小，耳朵也很小。
+¶ 我七岁。我的个子不高，头发也不长。我的耳朵很大！
+? Trong nhà, ai cao? :: *爸爸 ;; 妹妹 ;; 我 # Đoạn 1: 爸爸的个子很高; em gái và bạn nhỏ đều 个子不高.
+? Câu nào đúng về em gái? :: *她的手很小 ;; 她的个子很高 ;; 她七岁 # Đoạn 2: em gái ba tuổi, dáng không cao, tay rất nhỏ.
+?? 妈妈的头发不长。 :: S # Đoạn 1: 妈妈的头发很长.
+?= Nhà bạn nhỏ có mấy người? (Gõ bằng chữ Hán) => 四{口人|口|} # Đoạn 1: nhà có 爸爸、妈妈、妹妹和我, tức là bốn người.
+?~ Em gái mấy tuổi? Trả lời bằng tiếng Trung. => 她三岁。 :: [三] # Đoạn 2: 她三岁.
+?~ Tay của bố thế nào? Trả lời bằng tiếng Trung. => 他的手真大。 :: [大] # Đoạn 1: 他的手真大.
+S 他的个子很真高。 => 他的个子真高。 / 他的个子很高。 # 很 và 真 không đứng cạnh nhau; chọn một: 真高 (cảm thán) hoặc 很高.
+V Đổi thành câu hỏi có/không :: 你的头发很长。 => 你的头发{很|}长吗？ # Thêm 吗 vào cuối câu để hỏi; có thể bỏ 很.
+T Mũi của Lạc Lạc không dài. => 乐乐的鼻子不长。 # “Mũi của Lạc Lạc” là 乐乐的鼻子; “không dài” là 不长.
+T Tóc của chị gái tôi rất dài, tóc của tôi không dài. => 我姐姐的头发很长，我的头发不长。 / 我的姐姐的头发很长，我的头发不长。 # Người + 的 + 头发; vế sau phủ định bằng 不长.
+W Viết 2–3 câu tả một người trong nhà em: tóc, mắt, tay, dáng người. :: 头发,眼睛,手,个子,高,真

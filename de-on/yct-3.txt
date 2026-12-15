@@ -1,0 +1,43 @@
+% it
+% ten: 乐乐 甜甜 明明
+% Bài 3 thêm 他、是、谁 (bài khóa 1) và 哪、国、人、中国人 (bài khóa 2). Từ còn quá ít để viết bài đọc, nên mỗi bài khóa soạn G, X, S, V, T.
+#3.1
+G [他|tā]是乐乐吗？
+G 她[是|shì]张老师。
+G 你是[谁|shéi]？我不认识你。
+G 甜甜不认识[他|tā]。
+X 她/不/是/王老师 # Phủ định của 是 là 不是: 不 đứng ngay trước 是.
+X 谁/是/乐乐 = 乐乐/是/谁 # 谁 thay cho người cần hỏi: 谁是乐乐 (ai là Lạc Lạc) hoặc 乐乐是谁 (Lạc Lạc là ai) đều đúng.
+S 他是很高兴。 => 他很高兴。 # Trước tính từ 高兴 chỉ dùng 很, không thêm 是 (tiếng Việt không nói “bạn ấy là vui”).
+S 我叫是明明。 => 我叫明明。 / 我是明明。 # Tiếng Việt nói “tên là” nên con hay viết 叫是; tiếng Trung chỉ cần 叫 hoặc 是, không dùng cả hai.
+V Đặt câu hỏi để hỏi người, dùng 谁 :: 她是李老师。 => 她是谁？ / 谁是李老师？ # Hỏi người thì thay 李老师 bằng 谁; trật tự câu giữ nguyên, không thêm 吗.
+V Đổi thành câu phủ định :: 我是甜甜。 => 我不是甜甜。 # Phủ định của 是 là 不是.
+T Cậu ấy không phải Lạc Lạc, cậu ấy là Minh Minh. => 他不是乐乐，{他|}是明明。 # Bạn trai dùng 他; “không phải” là 不是, “là” là 是.
+T Ai quen cô Vương? => 谁认识王老师？ # “Ai” là 谁, đứng đầu câu làm chủ ngữ; không thêm 吗.
+
+#3.2
+G 甜甜是[中国人|Zhōngguó rén]吗？
+G 李老师是[哪|nǎ]国人？
+G 我不认识他，他是哪[国|guó]人？
+G 他是谁？是中国[人|rén]吗？
+X 张老师/是/哪/国/人 # Hỏi quốc tịch: 是 + 哪国人; 哪 đứng ngay trước 国人.
+X 我/不/是/中国人 # Phủ định: 不 đứng trước 是, rồi đến 中国人.
+S 明明是人中国。 => 明明是中国人。 # Tiếng Việt nói “người Trung Quốc” (người trước); tiếng Trung ngược lại: 中国 trước, 人 sau.
+S 甜甜是哪国人吗？ => 甜甜是哪国人？ # Đã có từ để hỏi 哪 thì không thêm 吗 ở cuối.
+S 王老师是哪人？ => 王老师是哪国人？ # Hỏi “người nước nào” phải có 国: 哪国人.
+V Đặt câu hỏi để hỏi người nước nào, dùng 哪国人 :: 乐乐是中国人。 => 乐乐是哪国人？ # Thay 中国 bằng 哪国, giữ nguyên 是 và 人.
+T Cô Lý là người Trung Quốc. => 李老师是中国人。 # “Là” là 是; “người Trung Quốc” là 中国人.
+T Bạn ấy (bạn trai) tên gì? Là người nước nào? => 他叫什么？{他|}是哪国人？ # Bạn trai dùng 他; “tên gì” là 叫什么, “người nước nào” là 哪国人.
+
+#3.3
+G 王老师，她[是|shì]甜甜。
+G 她是谁？她是[哪|nǎ]国人？
+G [他|tā]叫什么？他是中国人吗？
+G 认识你很高兴！你是[中国人|Zhōngguó rén]吗？
+X 她/是/甜甜/，/她/是/中国人 = 她/是/中国人/，/她/是/甜甜 # Hai vế đều là “她 + 是 + …”, ngăn bằng dấu phẩy, đổi chỗ được.
+X 老师/，/他/是/谁 = 他/是/谁/，/老师 # Lời gọi 老师 đặt đầu hoặc cuối câu; hỏi người dùng 他是谁.
+S 甜甜是中国。 => 甜甜是中国人。 # 中国 là nước Trung Quốc; nói về người thì phải là 中国人.
+S 王老师是不中国人。 => 王老师不是中国人。 # 不 đứng TRƯỚC 是: 不是.
+V Trả lời “không phải”, dùng 不是 :: 她是王老师吗？ => {她|}不是{王老师|}。 # Trả lời phủ định câu hỏi có 是…吗 thì dùng 不是.
+T Chào cô ạ! Con là Minh Minh, con là người Trung Quốc. => {老师好|老师，你好|你好，老师}！我是明明，我是中国人。 # Chào cô là 老师好; “con là…” là 我是…; “người Trung Quốc” là 中国人.
+T Cô Trương không phải người Trung Quốc à? => 张老师不是中国人吗？ # “Không phải” là 不是; hỏi lại “à” thì thêm 吗 ở cuối câu.

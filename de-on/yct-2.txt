@@ -1,0 +1,42 @@
+% it
+% ten: 乐乐 甜甜 明明
+% Bài 2 thêm 我、叫、什么、认识、很、高兴 (bài khóa 1) và 她、吗、不 (bài khóa 2); chưa có 是 nên chưa soạn bài đọc.
+#2.1
+G 你好！我[叫|jiào]明明。
+G 你叫[什么|shénme]？——我叫甜甜。
+G [认识|rènshi]你，乐乐很高兴！
+G 我叫明明，我[很|hěn]高兴！
+G 我很[高兴|gāoxìng]，再见！
+X 甜甜/，/认识/你/很/高兴 = 认识/你/很/高兴/，/甜甜 # Lời gọi 甜甜 đặt đầu hoặc cuối câu; “quen bạn rất vui” là 认识你很高兴, 很 đứng trước 高兴.
+X 老师/，/你/叫/什么 = 你/叫/什么/，/老师 # Hỏi tên: 你叫什么, từ để hỏi 什么 đứng sau 叫 (đúng chỗ của tên trong câu trả lời).
+S 我高兴很。 => 我很高兴。 # Tiếng Việt nói “vui lắm” nên con hay để 很 ở cuối; tiếng Trung 很 đứng TRƯỚC 高兴.
+V Đặt câu hỏi để hỏi tên bạn, dùng 什么 :: 我叫乐乐。 => 你叫什么？ # Hỏi tên thì thay tên 乐乐 bằng 什么 và đổi 我 thành 你: 你叫什么？
+T Chào cô ạ! Con tên là Lạc Lạc. => {老师好|老师，你好|你好，老师}！我叫乐乐。 # Chào cô là 老师好; “con tên là…” là 我叫…, không cần thêm 是.
+T Được quen thầy Lý, con rất vui! => 认识李老师，我很高兴！ / 认识李老师我很高兴！ / 我很高兴认识李老师！ # “Được quen thầy Lý” là 认识李老师; “rất vui” là 很高兴, 很 đứng trước 高兴.
+
+#2.2
+G [她|tā]叫甜甜，她很高兴。
+G 甜甜很高兴[吗|ma]？
+G 我[不|bú]认识明明。
+G 乐乐[不|bù]高兴。
+X 你/认识/张老师/吗 # Câu hỏi có/không: giữ nguyên câu kể 你认识张老师, thêm 吗 ở cuối.
+X 明明/不/认识/她 # 不 đứng ngay trước động từ 认识; người được quen (她) đứng sau.
+X 我/叫/明明/，/她/叫/甜甜 = 她/叫/甜甜/，/我/叫/明明 # Mỗi vế là “người + 叫 + tên”; hai vế ngăn bằng dấu phẩy, đổi chỗ được.
+S 乐乐，她叫什么吗？ => 乐乐，她叫什么？ # Câu đã có từ để hỏi 什么 thì không thêm 吗 ở cuối nữa.
+S 甜甜认识不乐乐。 => 甜甜不认识乐乐。 # 不 phải đứng TRƯỚC động từ 认识, không chen giữa 认识 và 乐乐.
+V Đổi thành câu hỏi, dùng 吗 :: 甜甜认识明明。 => 甜甜认识明明吗？ # Thêm 吗 vào cuối câu kể là thành câu hỏi có/không; các từ khác giữ nguyên.
+V Đổi thành câu phủ định, dùng 不 :: 王老师认识乐乐。 => 王老师不认识乐乐。 # Phủ định thì thêm 不 trước động từ 认识.
+T Bạn ấy (bạn gái) tên là Điềm Điềm à? => 她叫甜甜吗？ # Bạn gái dùng 她; câu hỏi có/không thêm 吗 ở cuối.
+T Con không quen bạn ấy (bạn gái), bạn ấy tên gì? => 我不认识她，她叫什么？ # “Không quen” là 不认识, 不 đứng trước 认识; “tên gì” là 叫什么, không thêm 吗.
+
+#2.3
+G 她叫甜甜，我[叫|jiào]乐乐。
+G 甜甜，你[认识|rènshi]张老师吗？
+G 老师，我不认识她，她叫[什么|shénme]？
+G 认识明明，甜甜很[高兴|gāoxìng]。
+G 我[很|hěn]高兴，她不高兴。
+X 她/认识/我/，/不/认识/你 = 她/认识/你/，/不/认识/我 = 她/不/认识/我/，/认识/你 = 她/不/认识/你/，/认识/我 # 不 luôn đứng ngay trước 认识; hai vế ngăn bằng dấu phẩy, vế sau bỏ chủ ngữ 她.
+S 张老师认识吗甜甜？ => 张老师认识甜甜吗？ # 吗 luôn đứng ở CUỐI câu hỏi, sau người được nhắc tới (甜甜).
+V Trả lời “không”, dùng 不 :: 你认识王老师吗？ => {我|}不认识{王老师|}。 # Trả lời phủ định: 不认识, có thể thêm 我 ở đầu và 王老师 ở cuối.
+T Chào Điềm Điềm! Mình tên là Minh Minh. => {甜甜，你好|你好，甜甜}！我叫明明。 # Chào bạn là 甜甜，你好; “mình tên là” là 我叫.
+T Cô Vương không vui à? => 王老师不高兴吗？ # “Không vui” là 不高兴; hỏi lại “à” thì thêm 吗 ở cuối câu.

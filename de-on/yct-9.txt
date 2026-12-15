@@ -1,0 +1,53 @@
+% it
+% ten: 乐乐 甜甜 明明
+% Bài 9 thêm 生日、月、号、今天 (bài khóa 1) và 明天、星期、喜欢 (bài khóa 2). Chưa học 天/日 nên không dùng 星期天. Bài khóa 2 có bài đọc ngắn, bài khóa 3 có điền từ.
+#9.1
+G 甜甜的[生日|shēngrì]是三月九号。
+G 今天是十[月|yuè]二号。
+G 我的生日是八月六[号|hào]。
+G [今天|jīntiān]是乐乐的生日吗？
+X 今天/是/十月/几/号 # Hỏi ngày: tháng 十月 đứng trước, 几号 đứng sau.
+X 明明/的/生日/是/七月/十号 # Nói ngày sinh nhật: 生日是 + tháng + ngày.
+S 我的生日是二十号五月。 => 我的生日是五月二十号。 # Tiếng Việt nói “ngày 20 tháng 5” (ngày trước); tiếng Trung ngược lại: tháng trước, ngày sau: 五月二十号.
+S 他的生日是九月十二。 => 他的生日是九月十二号。 # Ngày phải có 号 sau số: 十二号.
+V Đặt câu hỏi cho ngày sinh nhật, dùng 几月几号 :: 姐姐的生日是十一月五号。 => 姐姐的生日是几月几号？ # Thay 十一 bằng 几, 五 bằng 几: 几月几号; không thêm 吗.
+V Đặt câu hỏi cho ngày, dùng 几号 :: 明明的生日是十八号。 => 明明的生日是几号？ # Thay 十八 bằng 几, giữ 号.
+T Sinh nhật của bạn có phải là hôm nay không? => 你的生日是今天吗？ / 今天是你的生日吗？ # “Sinh nhật của bạn” là 你的生日; câu hỏi có/không thêm 吗 ở cuối.
+T Sinh nhật cô Vương là ngày 1 tháng 6. => 王老师的生日是六月一号。 # Tháng trước, ngày sau: 六月一号.
+T Hôm nay là ngày 25 tháng 12. => 今天是十二月二十五号。 # 十二月 là tháng 12, 二十五号 là ngày 25; tháng đứng trước ngày.
+
+#9.2
+G [明天|míngtiān]是星期六。
+G 今天是[星期|xīngqī]五吗？
+G 甜甜很[喜欢|xǐhuan]鸟。
+G 你[喜欢|xǐhuan]你的学校吗？
+X 明天/哥哥/去/商店 = 哥哥/明天/去/商店 # Thời gian 明天 đứng đầu câu hoặc ngay sau chủ ngữ, nhưng phải trước động từ 去.
+X 我/不/喜欢/狗/，/我/喜欢/猫 = 我/喜欢/猫/，/我/不/喜欢/狗 = 我/不/喜欢/猫/，/我/喜欢/狗 = 我/喜欢/狗/，/我/不/喜欢/猫 # Mỗi vế: 我 + (不) + 喜欢 + con vật; 不 đứng ngay trước 喜欢.
+D 明天是星期六
+¶ 今天是五月十号，星期五。明天是五月十一号，是明明的生日。
+¶ 明明家有猫，有狗，也有鱼。明明家没有鸟，明明很喜欢鸟。
+¶ 乐乐：“明天我们去明明家！”甜甜：“好！明天我们去商店看鸟，也去明明家。”
+? Sinh nhật Minh Minh là ngày nào? :: *五月十一号 ;; 五月十号 ;; 五月十二号 # Đoạn 1: 明天是五月十一号，是明明的生日.
+? Minh Minh rất thích con gì? :: *鸟 ;; 猫 ;; 鱼 # Đoạn 2: nhà không có chim, nhưng 明明很喜欢鸟.
+?? 明明家有鸟。 :: S # Đoạn 2: 明明家没有鸟.
+?= Sinh nhật Minh Minh là thứ mấy? (Gõ bằng chữ Hán) => 星期六 # Hôm nay là thứ Sáu (星期五), sinh nhật là ngày mai nên là 星期六.
+?~ Nhà Minh Minh có những con vật nào? Trả lời bằng tiếng Trung. => 明明家有猫，有狗，也有鱼。 :: [猫] [狗] [鱼] # Đoạn 2: nhà Minh Minh có mèo, chó và cá.
+?~ Ngày mai Lạc Lạc và Điềm Điềm đi đâu? Trả lời bằng tiếng Trung. => 乐乐和甜甜去商店，也去明明家。 :: [商店] [明明] # Đoạn 3: hai bạn đi cửa hàng xem chim rồi đến nhà Minh Minh.
+S 我喜欢鱼很。 => 我很喜欢鱼。 # Tiếng Việt nói “thích cá lắm” nên con hay để 很 ở cuối; tiếng Trung 很 đứng TRƯỚC 喜欢.
+S 我去商店明天。 => 我明天去商店。 / 明天我去商店。 # Tiếng Việt hay để “ngày mai” ở cuối câu; tiếng Trung 明天 phải đứng TRƯỚC động từ (đầu câu hoặc sau chủ ngữ).
+V Đặt câu hỏi cho thứ trong tuần, dùng 星期几 :: 明天是星期四。 => 明天是星期几？ # Thay 四 bằng 几: 星期几; không thêm 吗.
+V Đổi thành câu phủ định :: 甜甜喜欢狗。 => 甜甜不喜欢狗。 # 不 đứng ngay trước 喜欢.
+T Ngày mai là sinh nhật mẹ tôi. => 明天是{我|}妈妈的生日。 # “Ngày mai” 明天 đứng đầu câu; “sinh nhật mẹ tôi” là 我妈妈的生日.
+T Hôm nay thứ mấy? — Hôm nay thứ Ba. => 今天{是|}星期几？——今天{是|}星期二。 # Thứ Ba là 星期二 (thứ hai trong tuần), hỏi “thứ mấy” là 星期几.
+
+#9.3
+G [今天|jīntiān]是五月几号？
+G 王老师喜欢猫，[也|yě]喜欢鱼。
+G 明天是三[月|yuè]一号。
+C 甜甜：“乐乐，你的[生日]是几月几号？”乐乐：“八月九[号]。”甜甜：“[今天]是八月八号，[明天]是你的生日！”乐乐：“我真高兴！” || 星期,喜欢
+X 我/爸爸/也/喜欢/鱼 # 也 đứng sau chủ ngữ 我爸爸, trước động từ 喜欢.
+S 我喜欢鱼，喜欢也鸟。 => 我喜欢鱼，也喜欢鸟。 # 也 đứng TRƯỚC động từ: 也喜欢.
+V Dùng 也 nối hai câu :: 明明喜欢狗。明明喜欢鸟。 => 明明喜欢狗，也喜欢鸟。 / 明明喜欢鸟，也喜欢狗。 # Cùng một người thích hai thứ: vế sau bỏ chủ ngữ, thêm 也 trước 喜欢.
+T Hôm nay là ngày 9 tháng 9, ngày mai là sinh nhật tôi. => 今天是九月九号，明天是我的生日。 # Tháng trước, ngày sau: 九月九号; “sinh nhật tôi” là 我的生日.
+T Ngày mai bạn có đi trường không? — Không đi, ngày mai là thứ Bảy. => {你明天|明天你}去学校吗？——不去，明天是星期六。 # 明天 đứng trước động từ 去; thứ Bảy là 星期六.
+W Viết 2–3 câu: sinh nhật em là ngày nào, hôm nay là thứ mấy, em thích con vật gì. :: 生日,月,号,今天,星期,喜欢

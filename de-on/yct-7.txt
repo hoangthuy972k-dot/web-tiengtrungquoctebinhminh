@@ -1,0 +1,50 @@
+% it
+% ten: 乐乐 甜甜 明明
+% Bài 7 thêm 这、那、看、这儿、那儿 (bài khóa 1) và 猫、狗、鱼、鸟 (bài khóa 2); chưa học lượng từ 只/条 nên con vật dùng danh từ trơn. Bài khóa 3 ôn cả bài, có bài đọc ngắn.
+#7.1
+G [这|zhè]是我爸爸。
+G 你[看|kàn]，那是甜甜！
+G [那|nà]是你妈妈吗？
+G [这儿|zhèr]有很多人。
+G 你看[那儿|nàr]，那是谁？
+X 你/看/，/那/是/乐乐/的/哥哥 # 你看 đứng đầu để gọi người khác nhìn; sau dấu phẩy là câu 那是…: người + 的 + 哥哥.
+X 那儿/有/一/个/中国人 # Nơi chốn 那儿 đứng đầu, rồi 有 + số + lượng từ + người.
+S 这是妈妈我。 => 这是我妈妈。 / 这是我的妈妈。 # Tiếng Việt nói “mẹ tôi” (mẹ trước); tiếng Trung người sở hữu đứng trước: 我妈妈.
+S 那儿是有一个人。 => 那儿有一个人。 # Nói nơi nào có gì chỉ dùng 有, không thêm 是.
+V Đặt câu hỏi để hỏi người, dùng 谁 :: 那是张老师。 => 那是谁？ # Thay 张老师 bằng 谁; không thêm 吗.
+T Đây là anh trai tôi, kia là chị gái tôi. => 这是我{的|}哥哥，那是我{的|}姐姐。 # Người/vật ở gần dùng 这, ở xa dùng 那; “anh trai tôi” là 我哥哥 hoặc 我的哥哥.
+T Ở kia có mấy người? => 那儿有几个人？ # “Ở kia” là 那儿, đứng đầu câu; hỏi số lượng dùng 几个.
+
+#7.2
+G 你看，那是[狗|gǒu]！
+G 这儿有[鱼|yú]吗？
+G [猫|māo]的耳朵真小！
+G 那儿有[鸟|niǎo]，这儿没有。
+X 这/是/甜甜/的/狗 # 这是 + người sở hữu + 的 + con vật.
+X 狗/的/鼻子/很/大 # 狗的鼻子 là chủ ngữ; 很 đứng trước tính từ 大.
+S 这儿不有鸟。 => 这儿没有鸟。 # Phủ định của 有 luôn là 没有, không nói 不有.
+S 那儿有鸟很多。 => 那儿有很多鸟。 / 那儿鸟很多。 # 很多 đứng trước danh từ: 很多鸟; hoặc nói 鸟很多.
+V Đổi thành câu hỏi, dùng 吗 :: 那是甜甜的猫。 => 那是甜甜的猫吗？ # Thêm 吗 vào cuối câu kể để hỏi; các từ khác giữ nguyên.
+V Dùng 真 để cảm thán :: 那儿的鸟很小。 => 那儿的鸟真小！ # Đổi 很 thành 真 để nói “thật là”; cuối câu dùng dấu chấm than.
+T Nhìn kìa, đây là con mèo của Lạc Lạc! => 你看，这是乐乐的猫！ # “Nhìn kìa” là 你看; “mèo của Lạc Lạc” là 乐乐的猫.
+T Chó của Minh Minh to quá! => 明明的狗真大！ / 明明的狗很大！ # “Chó của Minh Minh” là 明明的狗; “to quá” dùng 真大.
+
+#7.3
+G 你看[这儿|zhèr]，这儿有猫！
+G [那|nà]是明明的鱼吗？
+X 这儿/没有/鱼/，/那儿/有/鱼 = 那儿/有/鱼/，/这儿/没有/鱼 = 这儿/有/鱼/，/那儿/没有/鱼 = 那儿/没有/鱼/，/这儿/有/鱼 # Mỗi vế: nơi chốn + 有/没有 + 鱼; hai vế ngăn bằng dấu phẩy.
+D 明明的猫和狗
+¶ 你看，这是明明家。这儿有猫，那儿有狗。猫很小，耳朵也很小。狗很大，个子真高！
+¶ 明明家有鱼吗？有！你看那儿，那是明明的鱼。鱼的眼睛真大！
+¶ 明明家没有鸟。明明很高兴，他看猫，看狗，也看鱼。
+? Nhà Minh Minh không có con gì? :: *鸟 ;; 鱼 ;; 狗 # Đoạn 3: 明明家没有鸟.
+? Bài đọc nói con nào có mắt to? :: *鱼 ;; 猫 ;; 狗 # Đoạn 2: 鱼的眼睛真大.
+?? 明明家的狗很小。 :: S # Đoạn 1: 狗很大, con nhỏ là con mèo.
+?= Nhà Minh Minh có mấy loại con vật? (Gõ bằng chữ Hán) => 三{个|} # Có 猫, 狗, 鱼 — ba loại; nhà không có chim.
+?~ Mèo nhà Minh Minh thế nào? Trả lời bằng tiếng Trung. => 猫很小，耳朵也很小。 :: [小] # Đoạn 1: 猫很小，耳朵也很小.
+?~ Minh Minh có vui không? Trả lời bằng tiếng Trung. => 他很高兴。 :: [高兴] # Đoạn 3: 明明很高兴.
+S 那是谁猫？ => 那是谁的猫？ # “Mèo của ai” phải có 的: 谁的猫.
+V Đặt câu hỏi “của ai”, dùng 谁的 :: 那是乐乐的鸟。 => 那是谁的鸟？ # Thay 乐乐 bằng 谁, giữ nguyên 的鸟; không thêm 吗.
+T Đây là cá của tôi, kia là cá của Điềm Điềm. => 这是我的鱼，那是甜甜的鱼。 # Ở gần dùng 这, ở xa dùng 那; “cá của tôi” là 我的鱼.
+T Mèo của cô Vương rất to. => 王老师的猫很大。 # “Mèo của cô Vương” là 王老师的猫; “rất to” là 很大.
+W Viết 2–3 câu về con vật nhà em hoặc con vật em nhìn thấy: đó là con gì, nó to hay nhỏ, tai, mắt thế nào. :: 这,那,猫,狗,鱼,鸟

@@ -1,0 +1,48 @@
+% it
+% ten: 乐乐 甜甜 明明
+% Bài 5 thêm 几岁、岁、也 (bài khóa 1) và 多大、多、大 (bài khóa 2). Bài khóa 3 ôn cả bài, có bài đọc ngắn.
+#5.1
+G 乐乐，你妹妹[几岁|jǐ suì]？
+G 我[也|yě]认识王老师。
+G 爸爸是中国人，妈妈[也|yě]是中国人。
+G 哥哥十[岁|suì]，他很高兴。
+X 我/也/有/一/个/哥哥 # 也 đứng sau chủ ngữ 我, ngay trước động từ 有.
+X 你/姐姐/几/岁 # Hỏi tuổi trẻ em: 几岁; 几 đứng ngay trước 岁, không cần 是.
+S 我很也高兴。 => 我也很高兴。 # 也 phải đứng trước 很: 也很高兴.
+S 我姐姐八个岁。 => 我姐姐八岁。 # 岁 đi thẳng sau số, không thêm lượng từ 个.
+V Dùng 也 nối hai câu :: 乐乐认识甜甜。明明认识甜甜。 => 乐乐认识甜甜，明明也认识{甜甜|她}。 / 明明认识甜甜，乐乐也认识{甜甜|她}。 # Vế sau cùng làm một việc như vế trước nên thêm 也 trước động từ 认识.
+V Đặt câu hỏi về tuổi, dùng 几岁 :: 明明八岁。 => 明明几岁？ # Thay 八岁 bằng 几岁; có 几 rồi thì không thêm 吗.
+T Em gái tôi bốn tuổi. => {我|}妹妹四岁。 # Nói tuổi: số + 岁, không cần 是 hay 个.
+T Tôi cũng không quen cô ấy. => 我也不认识她。 # 也 đứng trước 不: 也不认识.
+
+#5.2
+G 甜甜，你爸爸[多大|duō dà]？
+G 姐姐多[大|dà]？——她十二岁。
+G 明明认识张老师，张老师[多|duō]大？
+X 乐乐/，/你/妈妈/多/大 = 你/妈妈/多/大/，/乐乐 # Hỏi tuổi người lớn: 多大 đứng ngay sau người được hỏi.
+X 我/哥哥/也/十五/岁 # 也 đứng sau chủ ngữ 我哥哥, trước số tuổi 十五岁.
+S 他多大岁？ => 他多大？ / 他几岁？ # Tiếng Việt nói “bao nhiêu tuổi” nên con hay ghép 多大岁; tiếng Trung chỉ nói 多大 (người lớn) hoặc 几岁 (trẻ em).
+S 李老师大多？ => 李老师多大？ # Hỏi tuổi là 多大: 多 đứng trước 大.
+V Viết lại câu hỏi tuổi cho người lớn, dùng 多大 :: 王老师几岁？ => 王老师多大？ # 几岁 dùng hỏi trẻ em; hỏi thầy cô, bố mẹ thì dùng 多大.
+T Mẹ tôi ba mươi sáu tuổi. => {我|}妈妈三十六岁。 # Nói tuổi: số + 岁; 三十六 là ba mươi sáu.
+T Chị gái bạn cũng mười tám tuổi à? => 你姐姐也十八岁吗？ # 也 đứng trước số tuổi; hỏi lại “à” thì thêm 吗 ở cuối.
+
+#5.3
+G 你姐姐[几岁|jǐ suì]？她也认识明明吗？
+G 王老师有一个哥哥，他[多|duō]大？
+X 我/和/甜甜/也/六/岁 = 甜甜/和/我/也/六/岁 # “A 和 B” làm chủ ngữ, rồi 也 + số tuổi.
+D 我六岁
+¶ 我叫甜甜，我六岁。我有一个哥哥和一个姐姐。哥哥十岁，姐姐八岁。
+¶ 乐乐也六岁，他认识我。乐乐家有四口人。他有一个妹妹，妹妹三岁。
+¶ 我爸爸多大？他三十八岁。我妈妈也三十八岁。
+? Ai sáu tuổi? :: *甜甜和乐乐 ;; 甜甜和姐姐 ;; 乐乐和妹妹 # Đoạn 1 và 2: Điềm Điềm sáu tuổi, Lạc Lạc 也六岁.
+? Ai nhỏ tuổi nhất trong bài? :: *Em gái Lạc Lạc ;; Chị gái Điềm Điềm ;; Lạc Lạc # Đoạn 2: em gái Lạc Lạc mới 3 tuổi, nhỏ hơn mọi người.
+?? 甜甜有一个妹妹。 :: S # Đoạn 1: Điềm Điềm có một anh trai và một chị gái; em gái là của Lạc Lạc.
+?= Anh trai Điềm Điềm hơn Điềm Điềm mấy tuổi? (Gõ bằng chữ Hán) => 四{岁|} # Anh trai 10 tuổi, Điềm Điềm 6 tuổi: 10 − 6 = 4.
+?~ Bố Điềm Điềm bao nhiêu tuổi? Trả lời bằng tiếng Trung. => 他三十八岁。 :: [三十八] # Đoạn 3: 他三十八岁.
+?~ Nhà Lạc Lạc có mấy người? Trả lời bằng tiếng Trung. => 乐乐家有四口人。 :: [四] # Đoạn 2: 乐乐家有四口人.
+S 明明七岁，我七岁也。 => 明明七岁，我也七岁。 # 也 không đứng cuối câu; 也 đứng sau chủ ngữ 我, trước 七岁.
+V Đặt câu hỏi tuổi của người lớn, dùng 多大 :: 我姐姐二十岁。 => 你姐姐多大？ # Hỏi lại người nói thì đổi 我 thành 你; người 20 tuổi là người lớn nên hỏi bằng 多大.
+T Tôi cũng bảy tuổi, tôi cũng là người Trung Quốc. => 我也七岁，{我|}也是中国人。 # Hai vế đều có 也, đặt sau chủ ngữ: 也七岁, 也是中国人.
+T Bố tôi bốn mươi hai tuổi, mẹ tôi cũng bốn mươi hai tuổi. => 我爸爸四十二岁，{我|}妈妈也四十二岁。 # 四十二 là bốn mươi hai; vế sau có 也 đứng trước số tuổi.
+W Viết 2–3 câu: em mấy tuổi, anh chị em (hoặc bạn thân) của em mấy tuổi, có ai bằng tuổi em không. :: 几岁,岁,也,多大,哥哥,姐姐

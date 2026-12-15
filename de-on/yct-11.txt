@@ -1,0 +1,63 @@
+% it
+% ten: 乐乐 甜甜 明明
+% Bài 11 thêm 米饭、面条、苹果、牛奶、水 (bài khóa 1, chưa có 吃/喝 nên dùng 喜欢、有、是) và 吃、喝、爱、蛋糕 (bài khóa 2). Bài khóa 2 và 3 có bài đọc ngắn; bài khóa 3 có điền từ.
+#11.1
+G 王老师喜欢[米饭|mǐfàn]吗？
+G 这儿有[面条|miàntiáo]吗？
+G 甜甜喜欢[苹果|píngguǒ]。
+G 妈妈，[牛奶|niúnǎi]在哪儿？
+G 这是[水|shuǐ]，不是牛奶。
+X 那儿/有/苹果/和/牛奶 = 那儿/有/牛奶/和/苹果 # Nơi chốn 那儿 + 有 + hai thứ nối bằng 和; hai thứ đổi chỗ được.
+X 你/喜欢/面条/吗 # Câu hỏi có/không: 你喜欢面条 + 吗.
+S 牛奶我的在哪儿？ => 我的牛奶在哪儿？ # Tiếng Việt nói “sữa của tôi” (vật trước); tiếng Trung người sở hữu đứng trước: 我的牛奶.
+V Đổi thành câu phủ định :: 明明喜欢面条。 => 明明不喜欢面条。 # 不 đứng ngay trước 喜欢.
+V Đặt câu hỏi về nơi chốn, dùng 哪儿 :: 水在那儿。 => 水在哪儿？ # Thay 那儿 bằng 哪儿; không thêm 吗.
+T Tôi thích cơm, cũng thích mì. => 我喜欢米饭，也喜欢面条。 # Vế sau bỏ chủ ngữ, thêm 也 trước 喜欢.
+T Ở đây không có sữa, ở đây có nước. => 这儿没有牛奶，{这儿|}有水。 # “Không có” là 没有; nơi chốn 这儿 đứng đầu câu.
+
+#11.2
+G 乐乐不[吃|chī]面条。
+G 你[喝|hē]水吗？
+G 明明[爱|ài]喝水。
+G 这儿的[蛋糕|dàngāo]太大了！
+G 早上我[吃|chī]米饭，也喝牛奶。
+X 我/爱/吃/蛋糕/和/苹果 = 我/爱/吃/苹果/和/蛋糕 # 爱 + 吃 + món ăn; hai món nối bằng 和, đổi chỗ được.
+X 你/早上/喝/牛奶/吗 = 早上/你/喝/牛奶/吗 # Thời gian 早上 đứng đầu câu hoặc sau chủ ngữ, trước 喝; 吗 ở cuối.
+D 早上吃什么？
+¶ 早上七点，明明在家。妈妈：“明明，你吃米饭吗？”明明：“我不吃米饭，我吃面条。”
+¶ 妈妈：“你喝什么？”明明：“我喝水。”爸爸爱喝牛奶，他喝牛奶。
+¶ 七点四十分，明明去学校。妈妈：“明明，这是苹果！你爱吃苹果。”明明：“谢谢妈妈！”
+? Buổi sáng Minh Minh ăn gì? :: *面条 ;; 米饭 ;; 蛋糕 # Đoạn 1: 我不吃米饭，我吃面条.
+? Theo bài, ai rất thích uống sữa? :: *爸爸 ;; 明明 ;; 王老师 # Đoạn 2: 爸爸爱喝牛奶; Minh Minh uống nước.
+?? 明明早上喝牛奶。 :: S # Đoạn 2: Minh Minh nói 我喝水.
+?= Minh Minh đi học lúc mấy giờ? (Gõ bằng chữ Hán) => 七点四十{分|} # Đoạn 3: 七点四十分，明明去学校.
+?~ Mẹ đưa cho Minh Minh cái gì? Trả lời bằng tiếng Trung. => 苹果。 :: [苹果] # Đoạn 3: 妈妈：“明明，这是苹果！”
+?~ Minh Minh uống gì? Trả lời bằng tiếng Trung. => 他喝水。 :: [水] # Đoạn 2: 明明：“我喝水。”
+S 明明爱面条吃。 => 明明爱吃面条。 # 爱 + động từ + món ăn: 爱吃面条, món ăn đứng cuối.
+S 我吃米饭在家。 => 我在家吃米饭。 # 在 + nơi chốn đứng TRƯỚC động từ: 在家吃米饭.
+V Dùng 爱 để nói “rất thích” :: 我很喜欢吃面条。 => 我爱吃面条。 # 爱吃 = rất thích ăn, thay cho 很喜欢吃.
+V Đặt câu hỏi cho món ăn, dùng 什么 :: 甜甜吃蛋糕。 => 甜甜吃什么？ # Thay 蛋糕 bằng 什么, giữ nguyên vị trí; không thêm 吗.
+T Em gái tôi rất thích ăn táo. => {我|}妹妹爱吃苹果。 / {我|}妹妹很喜欢吃苹果。 # “Rất thích ăn” là 爱吃 hoặc 很喜欢吃.
+T Buổi sáng tôi không ăn cơm, tôi ăn mì. => 早上我不吃米饭，{我|}吃面条。 / 我早上不吃米饭，{我|}吃面条。 # 早上 đứng trước động từ; phủ định 不吃.
+
+#11.3
+G 生日[蛋糕|dàngāo]太大了！
+G 你爱[喝|hē]什么？
+G 甜甜不吃米饭，她[爱|ài]吃面条。
+C 今天是甜甜的[生日]。妈妈：“甜甜，你[吃]蛋糕吗？”甜甜：“吃！我[爱]吃蛋糕。”妈妈：“你[喝]牛奶吗？”甜甜：“不喝，我喝水。” || 岁,星期
+X 今天/我们/吃/面条 = 我们/今天/吃/面条 # Thời gian 今天 đứng đầu câu hoặc sau chủ ngữ, trước động từ 吃.
+D 乐乐的生日
+¶ 今天是六月一号，星期四，是乐乐的生日。乐乐七岁。
+¶ 甜甜和明明去乐乐家。乐乐的妈妈：“你们好！你们喝什么？”明明：“我喝水，谢谢！”甜甜：“我爱喝牛奶！”
+¶ 蛋糕很大！乐乐爱吃蛋糕，甜甜爱吃苹果，明明不吃蛋糕，他吃面条。乐乐很高兴：“谢谢你们！”
+? Hôm nay là sinh nhật ai? :: *乐乐 ;; 甜甜 ;; 明明 # Đoạn 1: 是乐乐的生日.
+? Minh Minh ăn gì? :: *面条 ;; 蛋糕 ;; 苹果 # Đoạn 3: 明明不吃蛋糕，他吃面条.
+?? 甜甜喝水。 :: S # Đoạn 2: người uống nước là Minh Minh; Điềm Điềm 爱喝牛奶.
+?= Lạc Lạc bao nhiêu tuổi? (Gõ bằng chữ Hán) => 七{岁|} # Đoạn 1: 乐乐七岁.
+?~ Điềm Điềm thích ăn gì? Trả lời bằng tiếng Trung. => 甜甜爱吃苹果。 :: [苹果] # Đoạn 3: 甜甜爱吃苹果.
+?~ Bánh kem thế nào? Trả lời bằng tiếng Trung. => 蛋糕很大。 :: [大] # Đoạn 3: 蛋糕很大！
+S 妹妹爱喝什么吗？ => 妹妹爱喝什么？ # Đã có từ để hỏi 什么 thì không thêm 吗.
+V Dùng 也 nối hai câu :: 我吃蛋糕。我吃苹果。 => 我吃蛋糕，也吃苹果。 / 我吃苹果，也吃蛋糕。 # Cùng một người: vế sau bỏ 我, thêm 也 trước 吃.
+T Hôm nay là sinh nhật bố tôi, chúng tôi ăn bánh kem. => 今天是{我|}爸爸的生日，我们吃蛋糕。 # “Sinh nhật bố tôi” là 我爸爸的生日; “chúng tôi” là 我们.
+T Mèo của tôi rất thích uống sữa. => 我的猫爱喝牛奶。 / 我的猫很喜欢喝牛奶。 # “Rất thích uống” là 爱喝 hoặc 很喜欢喝.
+W Viết 2–3 câu: em thích ăn gì, uống gì; sinh nhật em, nhà em ăn gì. :: 吃,喝,爱,蛋糕,牛奶,米饭

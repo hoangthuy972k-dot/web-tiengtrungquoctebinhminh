@@ -8857,6 +8857,8 @@ body.pinyin-hidden .py-inline {
 .task-card .task-item.is-done .task-check { background: var(--color-green-600); color: #fff; }
 .task-card .task-item.is-done .task-arrow { color: var(--fg-green-600); }
 .task-card .task-reward { margin-top: var(--space-3); color: var(--fg-text-muted); }
+.task-card .task-vui { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: var(--space-1); font-size: 0.9rem; font-weight: 600; color: var(--fg-red-700); text-decoration: none; }
+.task-card .task-vui:hover { text-decoration: underline; }
 .task-card .task-reward b { color: var(--fg-gold-700); }
 
 /* Banner dang ky: mong hon */

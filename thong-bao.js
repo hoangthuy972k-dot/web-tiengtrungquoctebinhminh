@@ -689,7 +689,10 @@ module.exports = function (app, o) {
         const x = await soTuanTruoc(uid, tuanNay);
         if (!x.ngay) { kq.khongHoc++; continue; } // tuan truoc khong hoc: de tin "nhớ em" lo
         if (!(await giuKhoa(uid, 'tuan:' + x.lw))) { kq.khac++; continue; }
-        const body = 'Học ' + x.ngay + '/7 ngày' + (x.bai ? ' · ' + x.bai + ' bài' : '') + (x.sao ? ' · ' + x.sao + ' ⭐' : '') + '. ' + loiTuan(x.ngay);
+        let body = 'Học ' + x.ngay + '/7 ngày' + (x.bai ? ' · ' + x.bai + ' bài' : '') + (x.sao ? ' · ' + x.sao + ' ⭐' : '') + '. ' + loiTuan(x.ngay);
+        // giai-dau.js (neu co): 1 dong ngan ket qua giai dau tuan — goi luc gui nen thu tu nap module khong quan trong
+        const gd = o.giaiDau && o.giaiDau.dongTomTat ? await o.giaiDau.dongTomTat(uid) : '';
+        if (gd) body += ' ' + gd;
         const r = await guiChoEm(uid, { loai: 'tuan', title: '📊 Tuần qua của em', body, tag: 'tong-ket-tuan', url: '/#hom-nay', ttl: 12 * 3600 });
         if (r === 'gui') kq.gui++; else kq.khac++;
       } catch (e) { kq.khac++; console.error('Thong bao: tong ket tuan loi —', e.message); }

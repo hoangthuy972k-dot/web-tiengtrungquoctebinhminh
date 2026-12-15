@@ -3374,7 +3374,7 @@
       var skipped = pathStepSkipped(lesson, s);
       var retry = done ? '' : pathStepRetry(lesson, s);
       var state = done ? 'is-done' + (skipped ? ' is-skipped' : '') : (i === cur ? 'is-current' : (i > cur ? 'is-later' : 'is-open')) + (retry ? ' is-retry' : '');
-      var badge = skipped ? 'Bài này không có phần này — bỏ qua' : done ? '✓ Đã xong' : retry ? retry : (i === cur ? 'Bắt đầu ở đây' : (i > cur ? 'Gợi ý: làm bước ' + (cur + 1) + ' trước' : ''));
+      var badge = skipped ? 'Bài này không có phần này — bỏ qua' : done ? (buocQuaNhanh(lesson, s) ? '⚡ Qua nhanh' : '✓ Đã xong') : retry ? retry : (i === cur ? 'Bắt đầu ở đây' : (i > cur ? 'Gợi ý: làm bước ' + (cur + 1) + ' trước' : ''));
       return '<li class="lp-step ' + state + '">' +
         '<button type="button" class="lp-btn" data-path-step="' + i + '">' +
           '<span class="lp-node" aria-hidden="true">' + (done ? '✓' : (i + 1)) + '</span>' +
@@ -3419,9 +3419,50 @@
         else if (HUB_TAB_DEFS[k]) window.location.href = lessonHref(lesson.fullPageUrl) + '#' + k;
       });
     });
+    if (window.QuaNhanh) window.QuaNhanh.hub(levelId, lesson, list); // 🧠 Nho lai bai cu (qua-nhanh.js)
   }
 
   var pathState = null; // { levelId, lesson, idx }
+  // Buoc Tu moi / Ngu phap xong nho "Qua nhanh" (6 cau, qua-nhanh.js) — chua hoc ky phan do
+  function buocQuaNhanh(lesson, step) {
+    var d = getLessonScores(lesson)[step.key];
+    return !!(d && d.qua);
+  }
+  // Cau noi cho qua-nhanh.js: dung lai ham san co cua app (khong chep logic)
+  window.QN_APP = {
+    coLoTrinh: function (lesson) { return pathEnabled(lesson); },
+    buocXong: function (lesson, key) {
+      var s = pathStepsOf(lesson).filter(function (x) { return x.key === key; })[0];
+      return s ? pathStepDone(lesson, s) : true;
+    },
+    raw: function (lesson) { return loadLessonRawData(lesson); },
+    npt: function (levelId) { return ensureNptFiles(levelId).then(function () { return window.NGU_PHAP_TAB || {}; }); },
+    diem: function (lesson) { return getLessonScores(lesson); },
+    ghiDiem: function (lesson, key, d) { recordLessonScore(lesson, key, d); },
+    ghiCauSai: function (c, src, lesson) { ghiCauSai(c, src, lesson); },
+    tuSai: function (lesson, v) { try { srsEnroll(lesson, [v]); srsAnswer(v.zh, false); } catch (e) { /* bo qua */ } },
+    noi: function (t) { vpSpeak(t); },
+    sfx: function (k) { sfxQueue(k); },
+    demCau: function () { demCauNgayHoc(); },
+    nhieuKhac: function (pool, dung, n, khoa) { return nhieuKhac(pool, dung, n, khoa); },
+    // Pinyin hien san: chi 5 bai dau HSK 1 / YCT (giong Kiem tra cuoi bai)
+    coPy: function (levelId, lesson) { return /^(hsk1|hsk1v3|yct)$/.test(levelId || '') && Number(lesson.number) <= 5; },
+    baiDang: function () { return currentHubLesson; },
+    daXong: function (lesson) { return baiDaXong(lesson); },
+    daHoc: function (lesson) { return baiDaHoc(lesson); },
+    baiTruoc: function (levelId, lesson, n) {
+      var so = Number(lesson.number);
+      return ((APP_DATA.lessons && APP_DATA.lessons[levelId]) || []).filter(function (l) {
+        var k = Number(l.number); return l !== lesson && k < so && k >= so - n && pathEnabled(l);
+      }).sort(function (a, b) { return b.number - a.number; });
+    },
+    coTaiKhoan: function () { var a = readJSON(STORAGE_KEYS.auth, null); return !!(a && a.token); },
+    tiep: function (levelId, lesson, key) {
+      var st = pathState;
+      if (st && st.lesson === lesson && pathStepsOf(lesson)[st.idx] && pathStepsOf(lesson)[st.idx].key === key && window.DenLong) hienThapDen(false);
+      else { pathState = null; updatePathBar(); showLessonHub(levelId, lesson); }
+    }
+  };
   function openPathStep(levelId, lesson, idx) {
     if (!fqChoRoi()) return;
     pathState = { levelId: levelId, lesson: lesson, idx: idx };
@@ -5898,6 +5939,7 @@
     });
 
     $('#vocabPractice').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (window.QuaNhanh) window.QuaNhanh.buoc('vocab', levelId, lesson); // ⚡ Qua nhanh (qua-nhanh.js)
   }
 
   function renderVpTabs() {
@@ -7005,6 +7047,7 @@
       return ensureGrammarFile(levelId).then(function () { showGrammarPracticeCu(lesson); });
     });
     $('#grammarPractice').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (window.QuaNhanh) window.QuaNhanh.buoc('grammar', levelId, lesson); // ⚡ Qua nhanh (qua-nhanh.js)
   }
 
   // Ngu phap chia theo diem — trinh ve dung chung + du lieu tung cap

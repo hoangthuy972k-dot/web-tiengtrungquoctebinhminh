@@ -62,7 +62,7 @@ V Đặt câu hỏi về món ăn, dùng 什么 :: 安妮会做饺子。 => 安�
 T Bố tôi biết làm sủi cảo, mẹ tôi biết làm mì. => {我|}爸爸会做饺子，{我|}妈妈会做面条儿。 # “Biết làm” là 会做; 会 đứng trước động từ 做.
 T Chủ nhật tôi không nấu ăn. => 星期天我不做饭。 / 我星期天不做饭。 # 星期天 đứng trước động từ; “không nấu ăn” là 不做饭.
 T Chị gái tôi biết làm một vài món Thái Lan. => 我{的|}姐姐会做一些泰国菜。 # “Một vài” là 一些, đứng trước danh từ 泰国菜.
-T Nhất Phi biết nấu ăn, em gái cậu ấy thì không. => 一飞会做饭，他{的|}妹妹不会{做饭|}。 / 一飞会做饭，一飞的妹妹不会{做饭|}。 # “Biết nấu ăn” là 会做饭; “thì không” là 不会, có thể bỏ 做饭 cho gọn.
+T Nhất Phi biết nấu ăn, em gái cô ấy thì không. => 一飞会做饭，她{的|}妹妹不会{做饭|}。 / 一飞会做饭，一飞的妹妹不会{做饭|}。 # “Biết nấu ăn” là 会做饭; “thì không” là 不会, có thể bỏ 做饭 cho gọn.
 W Viết về việc nấu ăn ở nhà em: ai biết nấu ăn, biết làm những món gì, Chủ nhật ai nấu. :: 会,做饭,做,饺子,一些,星期天
 
 #5.3

@@ -159,7 +159,7 @@
       var ds = D.tr.ds || [], mo = ds.filter(function (t) { return !t.khoa; }), doc = ds.filter(function (t) { return t.daDoc; });
       x.dong = 'Đã đọc ' + doc.length + '/' + ds.length + ' truyện' + (mo.length > doc.length ? ' · ' + (mo.length - doc.length) + ' truyện mở chưa đọc' : '');
       if (!doc.length) x.nhan = 'moi';
-      (D.kyMoi || []).forEach(function (m) { x.cho.push('Truyện dài kỳ “' + m.ten + '”: kỳ ' + m.ky + ' đã ra!'); });
+      (D.kyMoi || []).forEach(function (m) { x.cho.push('Truyện dài kỳ “' + (m.tenBo || m.ten) + '”: kỳ ' + m.ky + ' đã ra!'); });
     } else if (k === 'tiem' && D.tm) {
       var r = D.tm.d;
       x.dong = r ? BAC_TIEM[r.bac || 0] + ' · ngày bán thứ ' + (r.ngay || 1) : 'Tiệm chưa mở cửa';

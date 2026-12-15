@@ -55,6 +55,15 @@ module.exports = function (app, d) {
   const SAO_THANG = 2, SAO_TOI_DA = 10;
   const GIU_TUAN = 12;
   const FILE = path.join(d.DATA_DIR, 'dau_mot.json');
+  // Thach dau qua link (choi lech gio) — xem phan THACH DAU QUA LINK
+  const TH_HAN_MS = 7 * 864e5;     // link nhan choi duoc 7 ngay
+  const TH_GIU_MS = 30 * 864e5;    // giu ket qua 30 ngay roi xoa
+  const TH_MOI_NGAY = 5;           // moi em tao toi da 5 thach dau / ngay (gio VN)
+  const TH_XH = 20;                // bang xep hang toi da 20 ban nhan loi
+  const TH_TOI_DA_NGUOI = 200;     // 1 link toi da 200 ban choi
+  const TH_LO_MS = 2200;           // xem dap an roi moi mo cau sau
+  const TH_SAN_MS = 1200;          // mo cau dau / cau sau khi quay lai
+  const FILE_TH = path.join(d.DATA_DIR, 'dau_thach.json');
 
   /* ---------------- bo nho ---------------- */
   const tran = new Map();       // id -> tran
@@ -427,6 +436,22 @@ module.exports = function (app, d) {
       ')'
     );
     await d.db().query('DELETE FROM dau_mot WHERE week < ?', [d.vnWeekKey(now() - GIU_TUAN * 7 * 864e5)]);
+    // Thach dau qua link (xem phan THACH DAU QUA LINK ben duoi)
+    await d.db().query(
+      'CREATE TABLE IF NOT EXISTS dau_thach (' +
+        'id VARCHAR(16) PRIMARY KEY, chu_id VARCHAR(36) NOT NULL, tao BIGINT NOT NULL, data MEDIUMTEXT NOT NULL, ' +
+        'INDEX idx_chu (chu_id, tao), ' +
+        'FOREIGN KEY (chu_id) REFERENCES users(id) ON DELETE CASCADE' +
+      ')'
+    );
+    await d.db().query(
+      'CREATE TABLE IF NOT EXISTS dau_thach_luot (' +
+        'thach_id VARCHAR(16) NOT NULL, user_id VARCHAR(36) NOT NULL, bat BIGINT NOT NULL, xong TINYINT NOT NULL DEFAULT 0, data TEXT NOT NULL, ' +
+        'PRIMARY KEY (thach_id, user_id), INDEX idx_user (user_id, bat), ' +
+        'FOREIGN KEY (thach_id) REFERENCES dau_thach(id) ON DELETE CASCADE, FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE' +
+      ')'
+    );
+    await d.db().query('DELETE FROM dau_thach WHERE tao < ?', [now() - TH_GIU_MS]);
   }
   let bxhNho = new Map(); // tuan -> { t, rows }
   async function ghiKetQua(m) {
@@ -805,6 +830,334 @@ module.exports = function (app, d) {
     // thu Hai tuan sau 00:00 gio VN
     const reset = Date.parse(week + 'T00:00:00Z') - d.VN_OFFSET_MS + 7 * 864e5;
     res.json({ week, pham, coLop: !!em.lop, tenLop: em.tenLop, ds: top, toi, toiNgoai: toi && toi.hang > 30, conMs: Math.max(0, reset - now()) });
+  }));
+
+  /* ================= THACH DAU QUA LINK (choi lech gio) ================= */
+  // (2026-12-15) Em A bam "Tạo thách đấu": may ra CO DINH 10 cau tu bai A da hoc (cung kho cau taoBo nhu tran truc tuyen,
+  // khong pinyin), A choi truoc (10 giay / cau, cham tren may chu), xong thi co link /dau?thach=<id> gui ban qua Zalo /
+  // Messenger. Ban mo link (phai dang nhap) choi DUNG bo cau do luc nao cung duoc trong 7 ngay, moi em 1 lan; vua choi vua
+  // thay A cau do dung hay sai (nhu dua voi "bong" cua A). Nhieu ban cung nhan 1 link -> bang xep hang (toi da 20 ban).
+  // Diem nhu tran truc tuyen (dung 100 + nhanh toi 50). Hon kem: diem, roi so cau dung, roi tong thoi gian (it hon thang).
+  // Dap an CHI gui sau khi em da tra loi cau do; xem lai ca bo chi sau khi em choi xong.
+  // Sao: client goi /api/stars/game { n } 1 lan (n = so cau dung, them +2 neu thang nguoi ra de; toi da 10).
+  // Luu: DATA_DIR/dau_thach.json { t: { id: thach }, n: { 'id|uid': luot } }, hoac MySQL dau_thach + dau_thach_luot (JSON).
+  //   thach = { id, chu, tao, het, cap, nguon, cau: [{ loai, lenh, zh, ctx, nghe, opts, dung, why }], chuXong: { diem, dung, ms } | null,
+  //             chuTl: [[chon, diem], ...] (luot cua nguoi ra de, de ban nhan loi dua voi "bong"), xem (so ket qua chu da xem) }
+  //   luot = { tid, uid, bat, luc, i, cauLuc, tl: [{ chon, dung, ms, diem }], diem, dung, ms, xong } — luot cua nguoi ra de cung luu o day.
+  const thNho = new Map();    // id -> thach (bo dem, chi MySQL; ca trang chay 1 tien trinh nen khop)
+  const luotNho = new Map();  // 'id|uid' -> luot (bo dem, chi MySQL)
+  const khoaTh = new Map();   // khoa -> Promise: cac yeu cau cung khoa chay lan luot (khong ghi de lan nhau)
+  function tuanTu(k, fn) {
+    const truoc = khoaTh.get(k) || Promise.resolve();
+    const p = truoc.then(() => fn());
+    const xong = p.catch(() => {});
+    khoaTh.set(k, xong);
+    xong.then(() => { if (khoaTh.get(k) === xong) khoaTh.delete(k); });
+    return p;
+  }
+  function nhoVao(map, k, v, toiDa) { map.delete(k); map.set(k, v); if (map.size > toiDa) map.delete(map.keys().next().value); }
+  // JSON chi ASCII (chu Han -> \uXXXX): luu an toan vao MySQL du bang khong phai utf8mb4
+  const jsonAscii = (x) => JSON.stringify(x).replace(/[\u007f-￿]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
+  const docJson = (s) => { try { return JSON.parse(s); } catch (e) { return null; } };
+  const ID_TH = /^[0-9a-f]{12}$/;
+  const tenGoi = (name) => { const t = String(name || '').trim().split(/\s+/).filter(Boolean); return t.length ? t[t.length - 1] : 'Bạn'; };
+  const dauNgayVn = () => Date.parse(d.vnDayKey() + 'T00:00:00Z') - d.VN_OFFSET_MS;
+
+  function docFileTh() { const x = d.readJsonFile(FILE_TH) || {}; x.t = x.t || {}; x.n = x.n || {}; return x; }
+  function ghiFileTh(all) {
+    const han = now() - TH_GIU_MS;
+    Object.keys(all.t).forEach((id) => { if (all.t[id].tao < han) delete all.t[id]; });
+    Object.keys(all.n).forEach((k) => { if (!all.t[all.n[k].tid]) delete all.n[k]; });
+    d.writeJsonFile(FILE_TH, all);
+  }
+  async function layThach(id) {
+    id = String(id || '');
+    if (!ID_TH.test(id)) return null;
+    if (!d.USE_DB) { const th = docFileTh().t[id]; return th && th.tao >= now() - TH_GIU_MS ? th : null; }
+    if (thNho.has(id)) return thNho.get(id);
+    const [r] = await d.db().query('SELECT data FROM dau_thach WHERE id = ?', [id]);
+    const th = r[0] ? docJson(r[0].data) : null;
+    if (th) nhoVao(thNho, id, th, 300);
+    return th;
+  }
+  async function luuThach(th) {
+    if (!d.USE_DB) { const all = docFileTh(); all.t[th.id] = th; ghiFileTh(all); return; }
+    await d.db().query('INSERT INTO dau_thach (id, chu_id, tao, data) VALUES (?,?,?,?) ON DUPLICATE KEY UPDATE data = VALUES(data)', [th.id, th.chu, th.tao, jsonAscii(th)]);
+    nhoVao(thNho, th.id, th, 300);
+  }
+  async function layLuot(tid, uid) {
+    const k = tid + '|' + uid;
+    if (!d.USE_DB) return docFileTh().n[k] || null;
+    if (luotNho.has(k)) return luotNho.get(k);
+    const [r] = await d.db().query('SELECT data FROM dau_thach_luot WHERE thach_id = ? AND user_id = ?', [tid, uid]);
+    const l = r[0] ? docJson(r[0].data) : null;
+    if (l) nhoVao(luotNho, k, l, 500);
+    return l;
+  }
+  async function luuLuot(l) {
+    const k = l.tid + '|' + l.uid;
+    if (!d.USE_DB) { const all = docFileTh(); all.n[k] = l; ghiFileTh(all); return; }
+    await d.db().query('INSERT INTO dau_thach_luot (thach_id, user_id, bat, xong, data) VALUES (?,?,?,?,?) ON DUPLICATE KEY UPDATE xong = VALUES(xong), data = VALUES(data)',
+      [l.tid, l.uid, l.bat, l.xong ? 1 : 0, jsonAscii(l)]);
+    nhoVao(luotNho, k, l, 500);
+  }
+  // Luot DA XONG cua cac thach dau (bo luot cua nguoi ra de): { tid: [luot] }
+  async function luotXongCua(tids) {
+    const out = {};
+    tids.forEach((id) => { out[id] = []; });
+    if (!tids.length) return { ds: [], out };
+    let ds;
+    if (!d.USE_DB) { const n = docFileTh().n; ds = Object.keys(n).map((k) => n[k]).filter((l) => out[l.tid] && l.xong); }
+    else {
+      const [r] = await d.db().query('SELECT data FROM dau_thach_luot WHERE thach_id IN (?) AND xong = 1', [tids]);
+      ds = r.map((x) => docJson(x.data)).filter(Boolean);
+    }
+    return { ds, out };
+  }
+  async function luotXongTheoThach(ths) {
+    const { ds, out } = await luotXongCua(ths.map((t) => t.id));
+    const chu = {}; ths.forEach((t) => { chu[t.id] = t.chu; });
+    (ds || []).forEach((l) => { if (out[l.tid] && l.uid !== chu[l.tid]) out[l.tid].push(l); });
+    Object.keys(out).forEach((id) => out[id].sort(soLuot));
+    return out;
+  }
+  async function thachCuaEm(uid) {
+    const han = now() - TH_GIU_MS;
+    if (!d.USE_DB) { const t = docFileTh().t; return Object.keys(t).map((k) => t[k]).filter((x) => x.chu === uid && x.tao >= han).sort((a, b) => b.tao - a.tao).slice(0, 30); }
+    const [r] = await d.db().query('SELECT data FROM dau_thach WHERE chu_id = ? AND tao >= ? ORDER BY tao DESC LIMIT 30', [uid, han]);
+    return r.map((x) => docJson(x.data)).filter(Boolean);
+  }
+  async function luotCuaEm(uid) {
+    const han = now() - TH_GIU_MS;
+    if (!d.USE_DB) { const n = docFileTh().n; return Object.keys(n).map((k) => n[k]).filter((l) => l.uid === uid && l.bat >= han).sort((a, b) => b.bat - a.bat).slice(0, 40); }
+    const [r] = await d.db().query('SELECT data FROM dau_thach_luot WHERE user_id = ? AND bat >= ? ORDER BY bat DESC LIMIT 40', [uid, han]);
+    return r.map((x) => docJson(x.data)).filter(Boolean);
+  }
+  async function soTaoHomNay(uid) {
+    const tu = dauNgayVn();
+    if (!d.USE_DB) { const t = docFileTh().t; return Object.keys(t).filter((k) => t[k].chu === uid && t[k].tao >= tu).length; }
+    const [r] = await d.db().query('SELECT COUNT(*) AS n FROM dau_thach WHERE chu_id = ? AND tao >= ?', [uid, tu]);
+    return Number(r[0].n) || 0;
+  }
+  async function soNguoiDaChoi(th) {
+    if (!d.USE_DB) { const n = docFileTh().n; return Object.keys(n).filter((k) => n[k].tid === th.id && n[k].uid !== th.chu).length; }
+    const [r] = await d.db().query('SELECT COUNT(*) AS n FROM dau_thach_luot WHERE thach_id = ? AND user_id <> ?', [th.id, th.chu]);
+    return Number(r[0].n) || 0;
+  }
+
+  // a hon b -> so am (de sort tang = xep hang): diem cao, roi dung nhieu, roi tong thoi gian it, roi xong som
+  function soLuot(a, b) { return (b.diem - a.diem) || (b.dung - a.dung) || (a.ms - b.ms) || ((a.luc || 0) - (b.luc || 0)); }
+  function kqVoiChu(l, th) {
+    if (!th.chuXong || l.uid === th.chu) return '';
+    const s = (l.diem - th.chuXong.diem) || (l.dung - th.chuXong.dung) || (th.chuXong.ms - l.ms);
+    return s > 0 ? 'thang' : s < 0 ? 'thua' : 'hoa';
+  }
+  const saoLuot = (l, th) => Math.min(SAO_TOI_DA, l.dung + (kqVoiChu(l, th) === 'thang' ? SAO_THANG : 0));
+
+  // Cau dang mo da qua gio lau (dong trang / mat mang roi quay lai): tinh het gio, mo cau sau sau TH_SAN_MS
+  function ghiTlLuot(l, th, chon, t) {
+    const q = th.cau[l.i];
+    const tre = !l.cauLuc || t > l.cauLuc + Q_MS + NOP_TRE_MS;
+    const ms = tre || chon < 0 ? Q_MS : Math.max(0, Math.min(Q_MS, t - l.cauLuc));
+    const dung = !tre && chon >= 0 && chon === q.dung;
+    const x = { chon: tre ? -1 : chon, dung, ms, diem: dung ? diemCau(ms) : 0 };
+    l.tl[l.i] = x;
+    l.diem += x.diem; if (dung) l.dung++; l.ms += ms;
+    l.i++;
+    if (l.i >= th.cau.length) { l.xong = 1; l.luc = t; l.cauLuc = 0; } else l.cauLuc = t + TH_LO_MS;
+    return x;
+  }
+  async function xongLuot(l, th) {
+    if (!l.xong || l.uid !== th.chu || th.chuXong) return;
+    await tuanTu('t|' + th.id, async () => {
+      const moi = (await layThach(th.id)) || th;
+      moi.chuXong = { diem: l.diem, dung: l.dung, ms: l.ms };
+      moi.chuTl = l.tl.map((x) => [x.chon, x.diem]);
+      await luuThach(moi);
+      Object.assign(th, moi);
+    });
+  }
+  function cauLuot(l, th, t) {
+    return { i: l.i, n: th.cau.length, qMs: Q_MS, sauMs: Math.max(0, l.cauLuc - t), conMs: Math.max(0, Math.min(Q_MS, l.cauLuc + Q_MS - t)), cau: cauChoEm(th.cau[l.i], l.i), diem: l.diem, dung: l.dung };
+  }
+  // "Bong" nguoi ra de o cau i (ban nhan loi vua tra loi xong cau do moi thay)
+  function bongChu(th, i) {
+    if (!th.chuTl || !th.chuTl[i]) return null;
+    let tong = 0, dung = 0;
+    for (let k = 0; k <= i; k++) { const x = th.chuTl[k]; if (x) { tong += x[1]; if (x[1] > 0) dung++; } }
+    return { chon: th.chuTl[i][0], dung: th.chuTl[i][1] > 0, diem: th.chuTl[i][1], tong, soDung: dung };
+  }
+  // Nguoi ngoai lop / khach chi thay ten goi; ban cung lop thay ten that (giong bang tuan)
+  async function lopMap() { const st = await d.loadClassState(); return (id) => (st.members[id] ? st.members[id].classId : ''); }
+
+  // Khach (chua dang nhap) mo link: chi ten goi nguoi thach + diem can vuot
+  app.get('/api/dau/thach/:id/xem', d.asyncRoute(async (req, res) => {
+    const th = await layThach(req.params.id);
+    if (!th) return res.status(404).json({ error: 'Không tìm thấy thách đấu này — có thể link bị cắt thiếu hoặc đã quá 30 ngày.' });
+    const ten = await d.loadUserNames();
+    res.json({ id: th.id, ten: tenGoi(ten[th.chu]), n: th.cau.length, conHan: now() < th.het, sanSang: !!th.chuXong,
+      chuKq: th.chuXong ? { diem: th.chuXong.diem, dung: th.chuXong.dung } : null });
+  }));
+
+  // Tao thach dau: -> { id, link } (client goi /bat de choi luot cua minh ngay)
+  app.post('/api/dau/thach', ...R(async (req, res) => {
+    const em = await emCua(req);
+    return tuanTu('tao|' + em.uid, async () => {
+      const bo = await baiCua(req.user);
+      if (bo.soTu < 4) return res.status(400).json({ error: 'Em cần học ít nhất 1 bài có từ vựng thì mới tạo thách đấu được nhé.' });
+      if ((await soTaoHomNay(em.uid)) >= TH_MOI_NGAY) return res.status(429).json({ error: 'Hôm nay em đã tạo ' + TH_MOI_NGAY + ' thách đấu rồi — mai tạo tiếp nhé!' });
+      const cau = taoBo(bo.urls, bo.cap);
+      if (cau.length < IT_NHAT) return res.status(400).json({ error: 'Chưa đủ từ trong các bài em đã học để ra đề — học thêm 1 bài nhé.' });
+      let id = '';
+      for (let k = 0; k < 5 && !id; k++) { const x = crypto.randomBytes(6).toString('hex'); if (!(await layThach(x))) id = x; }
+      if (!id) return res.status(503).json({ error: 'Chưa tạo được thách đấu, thử lại nhé.' });
+      const t = now();
+      const th = { id, chu: em.uid, tao: t, het: t + TH_HAN_MS, cap: bo.cap, nguon: bo.nguon || '', cau, chuXong: null, chuTl: null, xem: 0 };
+      await luuThach(th);
+      res.json({ id, link: '/dau?thach=' + id });
+    });
+  }));
+
+  // Bat dau / choi tiep luot cua em: -> { xong: true } | { i, n, qMs, sauMs, cau, diem, dung, bong? }
+  app.post('/api/dau/thach/:id/bat', ...R(async (req, res) => {
+    const th = await layThach(req.params.id);
+    if (!th) return res.status(404).json({ error: 'Không tìm thấy thách đấu này.' });
+    const uid = req.user.id, laChu = uid === th.chu;
+    return tuanTu('l|' + th.id + '|' + uid, async () => {
+      const t = now();
+      let l = await layLuot(th.id, uid);
+      if (!l) {
+        if (!laChu) {
+          if (!th.chuXong) return res.status(409).json({ error: 'Bạn ấy chưa chơi xong lượt của mình — lát nữa em mở lại link nhé.' });
+          if (t > th.het) return res.status(410).json({ error: 'Thách đấu này đã hết hạn (link dùng được 7 ngày).' });
+          if ((await soNguoiDaChoi(th)) >= TH_TOI_DA_NGUOI) return res.status(409).json({ error: 'Thách đấu này đã đủ người chơi rồi.' });
+        }
+        l = { tid: th.id, uid, bat: t, luc: 0, i: 0, cauLuc: t + TH_SAN_MS, tl: [], diem: 0, dung: 0, ms: 0, xong: 0 };
+        await luuLuot(l);
+      } else if (!l.xong && l.cauLuc && t > l.cauLuc + Q_MS + NOP_TRE_MS) {
+        // em roi trang qua lau o cau dang mo: cau do tinh het gio, cau sau mo lai sau TH_SAN_MS
+        ghiTlLuot(l, th, -1, t);
+        if (!l.xong) l.cauLuc = t + TH_SAN_MS;
+        await luuLuot(l);
+        await xongLuot(l, th);
+      }
+      if (l.xong) return res.json({ xong: true });
+      const out = cauLuot(l, th, t);
+      // ve lai bang diem khi vao / quay lai giua chung
+      const av = await avCua([uid, th.chu]);
+      out.laChu = laChu;
+      out.toi = { id: uid, av: av[uid] || null };
+      out.vet = l.tl.map((x) => (x && x.dung ? 1 : 0));
+      if (!laChu) {
+        const ten = await d.loadUserNames();
+        const b = l.i > 0 ? bongChu(th, l.i - 1) : null;
+        out.doi = { id: th.chu, ten: tenGoi(ten[th.chu]), av: av[th.chu] || null };
+        out.vetDoi = (th.chuTl || []).slice(0, l.i).map((x) => (x && x[1] > 0 ? 1 : 0));
+        out.diemDoi = b ? b.tong : 0;
+      }
+      res.json(out);
+    });
+  }));
+
+  // Tra loi { i, chon } (chon = -1: het gio) -> { dung, diem, dap, why, chon, tong: { diem, dung }, bong?, tiep?, xong, sao, kq }
+  app.post('/api/dau/thach/:id/tl', ...R(async (req, res) => {
+    const th = await layThach(req.params.id);
+    if (!th) return res.status(404).json({ error: 'Không tìm thấy thách đấu này.' });
+    const uid = req.user.id;
+    return tuanTu('l|' + th.id + '|' + uid, async () => {
+      const t = now();
+      const l = await layLuot(th.id, uid);
+      if (!l || l.xong) return res.status(409).json({ error: 'Lượt chơi này đã xong.', xong: !!(l && l.xong) });
+      const i = Number(req.body?.i);
+      let chon = Number(req.body?.chon);
+      if (i !== l.i) return res.status(409).json({ error: 'Câu này đã đóng.', tiep: cauLuot(l, th, t) });
+      if (t < l.cauLuc - 300) return res.status(409).json({ error: 'Câu này chưa mở.', tiep: cauLuot(l, th, t) });
+      const q = th.cau[i];
+      if (!Number.isInteger(chon) || chon < -1 || chon >= q.opts.length) return res.status(400).json({ error: 'Đáp án không hợp lệ.' });
+      const x = ghiTlLuot(l, th, chon, t);
+      await luuLuot(l);
+      await xongLuot(l, th);
+      const out = { dung: x.dung, diem: x.diem, chon: x.chon, het: x.chon < 0, dap: q.dung, why: q.why, tong: { diem: l.diem, dung: l.dung }, xong: !!l.xong };
+      if (uid !== th.chu) out.bong = bongChu(th, i);
+      if (!l.xong) out.tiep = cauLuot(l, th, t);
+      else { out.kq = kqVoiChu(l, th); out.sao = saoLuot(l, th); }
+      res.json(out);
+    });
+  }));
+
+  // Cho trang Vui hoc: so ket qua ban be MOI tren cac thach dau em tao (chua xem)
+  app.get('/api/dau/thach/cho', ...R(async (req, res) => {
+    const ths = await thachCuaEm(req.user.id);
+    const theo = await luotXongTheoThach(ths);
+    let moi = 0;
+    ths.forEach((th) => { moi += Math.max(0, (theo[th.id] || []).length - (th.xem || 0)); });
+    res.json({ moi });
+  }));
+
+  // Xem thach dau (truoc / sau khi choi): nguoi ra de, diem can vuot, bang xep hang, luot cua em, xem lai dap an (sau khi em xong)
+  app.get('/api/dau/thach/:id', ...R(async (req, res) => {
+    const th = await layThach(req.params.id);
+    if (!th) return res.status(404).json({ error: 'Không tìm thấy thách đấu này — có thể link bị cắt thiếu hoặc đã quá 30 ngày.' });
+    const uid = req.user.id, laChu = uid === th.chu;
+    const [ten, lopCuaId, l, ls] = await Promise.all([d.loadUserNames(), lopMap(), layLuot(th.id, uid), luotXongTheoThach([th]).then((x) => x[th.id])]);
+    const lopEm = lopCuaId(uid);
+    const top = ls.slice(0, TH_XH);
+    const av = await avCua([th.chu, uid].concat(top.map((x) => x.uid)));
+    const out = {
+      id: th.id, laChu, link: '/dau?thach=' + th.id, n: th.cau.length, tao: th.tao, het: th.het, conHan: now() < th.het,
+      chu: { id: th.chu, ten: tenGoi(ten[th.chu]), av: av[th.chu] || null },
+      chuKq: th.chuXong ? { diem: th.chuXong.diem, dung: th.chuXong.dung, ms: th.chuXong.ms } : null,
+      soNguoi: ls.length,
+      xh: top.map((x, k) => ({ hang: k + 1, id: x.uid, la: x.uid === uid, ten: x.uid === uid ? (ten[uid] || 'Em') : tenCho(lopEm, lopCuaId(x.uid), ten[x.uid] || 'Bạn'), av: av[x.uid] || null,
+        diem: x.diem, dung: x.dung, ms: x.ms, kq: kqVoiChu(x, th) })),
+      toi: l ? { id: uid, av: av[uid] || null, xong: !!l.xong, diem: l.diem, dung: l.dung, ms: l.ms, i: l.i } : null,
+    };
+    if (l && l.xong) {
+      const hang = laChu ? 0 : ls.findIndex((x) => x.uid === uid) + 1;
+      out.ketQua = {
+        kq: kqVoiChu(l, th), sao: saoLuot(l, th), hang,
+        ds: th.cau.map((q, i) => {
+          const a = l.tl[i] || { chon: -1, diem: 0, ms: Q_MS };
+          const b = !laChu && th.chuTl && th.chuTl[i];
+          return { loai: q.loai, lenh: q.lenh, zh: q.zh, ctx: q.ctx, nghe: q.nghe, opts: q.opts, dap: q.dung, why: q.why,
+            toiChon: a.chon, toiDiem: a.diem, toiMs: a.ms, doiChon: b ? b[0] : -1, doiDiem: b ? b[1] : 0 };
+        }),
+      };
+    }
+    res.json(out);
+  }));
+
+  // "Thách đấu của em": thach em tao (so ban da choi, ban cao nhat, so ket qua moi) + thach em nhan. Mo danh sach = da xem.
+  app.get('/api/dau/thach-cua-em', ...R(async (req, res) => {
+    const uid = req.user.id, t = now();
+    const ths = await thachCuaEm(uid);
+    const [ten, lopCuaId, theo] = await Promise.all([d.loadUserNames(), lopMap(), luotXongTheoThach(ths)]);
+    const lopEm = lopCuaId(uid);
+    const tao = ths.map((th) => {
+      const ls = theo[th.id] || [];
+      const tot = ls[0];
+      return { id: th.id, tao: th.tao, conHan: t < th.het, n: th.cau.length, link: '/dau?thach=' + th.id,
+        chuKq: th.chuXong ? { diem: th.chuXong.diem, dung: th.chuXong.dung } : null,
+        soNguoi: ls.length, moi: Math.max(0, ls.length - (th.xem || 0)),
+        tot: tot ? { ten: tenCho(lopEm, lopCuaId(tot.uid), ten[tot.uid] || 'Bạn'), diem: tot.diem, kq: kqVoiChu(tot, th) } : null };
+    });
+    // danh dau da xem
+    for (const th of ths) {
+      const so = (theo[th.id] || []).length;
+      if (so > (th.xem || 0)) {
+        await tuanTu('t|' + th.id, async () => { const moi = (await layThach(th.id)) || th; moi.xem = Math.max(moi.xem || 0, so); await luuThach(moi); });
+      }
+    }
+    const lsEm = (await luotCuaEm(uid)).slice(0, 40);
+    const nhan = [];
+    for (const l of lsEm) {
+      const th = await layThach(l.tid);
+      if (!th || th.chu === uid) continue;
+      nhan.push({ id: th.id, link: '/dau?thach=' + th.id, chuTen: tenGoi(ten[th.chu]), xong: !!l.xong, diem: l.diem, dung: l.dung, luc: l.luc || l.bat,
+        chuDiem: th.chuXong ? th.chuXong.diem : 0, kq: l.xong ? kqVoiChu(l, th) : '' });
+      if (nhan.length >= 20) break;
+    }
+    res.json({ tao, nhan, conTao: Math.max(0, TH_MOI_NGAY - tao.filter((x) => x.tao >= dauNgayVn()).length), toiDa: TH_MOI_NGAY });
   }));
 
   return { initTable };

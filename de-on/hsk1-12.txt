@@ -1,0 +1,99 @@
+% ten: 王方 谢朋 李月 大卫
+#12.1
+G 今天美国的[天气|tiānqì]很好。
+G 你妈妈做的菜[怎么样|zěnmeyàng]？
+G 这个椅子[太|tài]小了。
+G 中午很[热|rè]，我不想去商店。
+G 北京十二月很[冷|lěng]。
+G 我们下午三点[回|huí]学校，现在太热了。
+C 李月：大卫，北京的天气[怎么样]？　大卫：今天[太]冷了！　李月：明天呢？　大卫：明天不冷不[热]。　李月：我们明天去看[电影]，好吗？　大卫：好，我们[几]点去？ || 本,坐
+X 今天/的/天气/太/热/了 # 太 + tính từ + 了: nóng quá; 了 đứng cuối câu.
+X 王方/的/电脑/怎么样 # Hỏi ý kiến: chủ ngữ + 怎么样, đặt ở cuối câu.
+X 北京/十一月/很/冷 = 十一月/北京/很/冷 # Thời gian 十一月 đứng trước hoặc sau chủ ngữ; tính từ làm vị ngữ cần 很.
+X 这个/商店/的/菜/太/好吃/了 # 这个商店的菜 là chủ ngữ; 太好吃了 = ngon quá.
+D Thời tiết Bắc Kinh
+¶ 大卫是美国人，他现在住在北京。北京十二月太冷了，大卫不想去学校。
+¶ 星期六中午，大卫的妈妈问他：“北京的天气怎么样？”大卫说：“太冷了！我想回美国。美国的天气怎么样？”妈妈说：“我们这儿很热。”
+¶ 大卫的中国朋友谢朋说：“北京四月不冷不热，天气很好。你四月前不能回美国！”大卫说：“好，我四月在北京。”
+? Vì sao Đại Vệ không muốn đến trường? :: *Vì Bắc Kinh lạnh quá ;; Vì Bắc Kinh nóng quá ;; Vì cậu ấy muốn đi xem phim # Đoạn 1: 北京十二月太冷了，大卫不想去学校.
+? Theo mẹ Đại Vệ, thời tiết ở chỗ bà thế nào? :: *Nóng ;; Lạnh ;; Không nóng không lạnh # Đoạn 2: 我们这儿很热. “Không nóng không lạnh” là Bắc Kinh tháng Tư.
+?? 北京四月的天气很好。 :: Đ # Đoạn 3: 北京四月不冷不热，天气很好.
+?= Bây giờ là tháng mấy? Gõ bằng chữ Hán. => 十二月 # Đoạn 1: 北京十二月太冷了 — câu chuyện xảy ra vào tháng Mười Hai.
+?~ 大卫想去哪儿？ => 他想回美国。 :: [美国] # Đoạn 2: 我想回美国.
+?~ Tạ Bằng nói tháng Tư thời tiết Bắc Kinh thế nào? Trả lời bằng tiếng Trung. => 不冷不热。 :: [不冷] [不热] # Đoạn 3: 北京四月不冷不热.
+S 今天的天气是很热。 => 今天的天气很热。 # Tính từ làm vị ngữ không cần 是; chỉ cần 很 + tính từ.
+S 北京十二月太冷。 => 北京十二月太冷了。 / 十二月北京太冷了。 # Cấu trúc “quá” là 太 + tính từ + 了, không bỏ 了.
+S 今天的天气不冷和不热。 => 今天的天气不冷不热。 # “Không nóng không lạnh” là 不冷不热; 和 không nối hai tính từ phủ định.
+V Dùng 太……了 :: 今天北京很冷。 => 今天北京太冷了。 / 北京今天太冷了。 # Thay 很 bằng 太 và thêm 了 cuối câu để nói “quá”.
+V Đặt câu hỏi với 怎么样 :: 这个电影很好。 => 这个电影怎么样？ # Thay 很好 bằng 怎么样 để hỏi ý kiến; không thêm 吗.
+T Trưa nay nóng quá, tôi không muốn ăn cơm. => 今天中午太热了，我不想吃饭。 / 中午太热了，我不想吃饭。 # “Nóng quá” là 太热了; 不想 + 吃饭.
+T Bắc Kinh tháng Mười không nóng cũng không lạnh. => 北京十月不冷不热。 / 北京十月不热不冷。 # Cấu trúc 不 + tính từ + 不 + tính từ; 十月 đứng trước vị ngữ.
+T Sách tiếng Trung của Lý Nguyệt thế nào? => 李月的汉语书怎么样？ # Hỏi ý kiến: chủ ngữ + 怎么样.
+T Cái máy tính này nhỏ quá. => 这个电脑太小了。 # “Nhỏ quá” là 太小了.
+W Viết về thời tiết nơi em sống hôm nay và hôm qua: nóng hay lạnh, em có thích không. :: 天气,怎么样,太,热,冷,不
+
+#12.2
+G 昨天下午北京[下雨|xiàyǔ]了。
+G 王[小姐|xiǎojiě]是谢朋的同学。
+G 大卫的妈妈星期五[来|lái]北京。
+G 今天太冷了，李月不[会|huì]来。
+G 王小姐的女儿今年[几|jǐ]岁？
+G [我们|wǒmen]明天下午来你家。
+C 李月：王方，谢朋的妈妈今天[来]北京吗？　王方：不[会]来，北京今天[下雨]，太冷了。　李月：王[小姐]呢？她来吗？　王方：她来，她[住]在学校前面。 || 杯子,读
+X 王小姐/明天/会/来/医院/吗 = 明天/王小姐/会/来/医院/吗 # 会 (sẽ, có thể) đứng trước động từ 来; thời gian 明天 trước hoặc sau chủ ngữ.
+X 大卫/的/妈妈/什么时候/来/北京 # 什么时候 đứng trước động từ 来.
+X 那个/小姐/是/谁/的/朋友 # 那个小姐 là chủ ngữ; 谁的朋友 = bạn của ai.
+X 今天/下午/不/会/下雨 # 不会 + 下雨: sẽ không mưa; thời gian 今天下午 ở đầu câu.
+D Trời mưa
+¶ 王小姐是大卫的汉语老师。星期三下午四点，她来大卫家。
+¶ 星期三中午，北京下雨了，天气很冷。大卫的妈妈问：“下雨了，王小姐会来吗？”大卫说：“会来，她住在我们家后面。”
+¶ 三点五十分，王小姐来了。她说：“今天太冷了，我想喝茶。”大卫的妈妈说：“请坐，这是你的茶。”大卫说：“王老师，我的汉语书在这儿。”
+? 王小姐是谁？ :: *Cô giáo tiếng Trung của Đại Vệ ;; Mẹ của Đại Vệ ;; Bạn học của Đại Vệ # Đoạn 1: 王小姐是大卫的汉语老师.
+? Vì sao Đại Vệ chắc chắn cô Vương sẽ đến? :: *Vì cô ấy sống ngay phía sau nhà cậu ;; Vì hôm đó trời không mưa ;; Vì cô ấy muốn uống trà # Đoạn 2: 她住在我们家后面 — nhà rất gần nên mưa cũng đến được.
+?? 星期三北京的天气很好。 :: S # Đoạn 2: 北京下雨了，天气很冷.
+?= Cô Vương đến sớm hơn giờ hẹn mấy phút? Gõ bằng chữ Hán. => 十分 / 十 / 十分钟 # Hẹn 四点, cô đến lúc 三点五十分: sớm 10 phút.
+?~ 王小姐住在哪儿？ => 她住在大卫家后面。 :: [后面] # Đoạn 2: 她住在我们家后面 (nhà Đại Vệ).
+?~ Cô Vương muốn uống gì? Trả lời bằng tiếng Trung. => 她想喝茶。 :: [茶] # Đoạn 3: 我想喝茶.
+S 明天下雨会吗？ => 明天会下雨吗？ # 会 đứng TRƯỚC động từ 下雨; 吗 ở cuối câu.
+S 小姐王是我的朋友。 => 王小姐是我的朋友。 # Tiếng Việt nói “cô Vương”, tiếng Trung đặt họ trước: 王小姐.
+S 明天会来王小姐。 => 王小姐明天会来。 / 明天王小姐会来。 # Người đến (王小姐) là chủ ngữ, đứng trước 会来.
+V Dùng 不会 nói rằng sẽ không đến :: 下午谢朋来医院。 => 下午谢朋不会来医院。 / 谢朋下午不会来医院。 # 不会 đứng trước động từ 来.
+V Đặt câu hỏi với 会……吗 :: 明天北京下雨。 => 明天北京会下雨吗？ / 北京明天会下雨吗？ # Thêm 会 trước 下雨, 吗 ở cuối câu.
+T Chiều mai cô Vương có đến không? => 明天下午王小姐会来吗？ / 王小姐明天下午会来吗？ # Hỏi khả năng trong tương lai: 会 + 来 + 吗.
+T Trời mưa rồi, mẹ sẽ không đến trường đâu. => 下雨了，妈妈不会来学校{了|}。 # 下雨了 = trời mưa rồi; 不会来 = sẽ không đến.
+T Thứ Hai bố của Đại Vệ đến Bắc Kinh. => 星期一大卫的爸爸来北京。 / 大卫的爸爸星期一来北京。 / 星期一大卫爸爸来北京。 / 大卫爸爸星期一来北京。 # Thời gian 星期一 trước động từ 来.
+T Bạn của cô Vương là bác sĩ. => 王小姐的朋友是医生。 # 王小姐的朋友 = bạn của cô Vương; 是 + nghề.
+W Viết tin nhắn hỏi bạn: ngày mai thời tiết thế nào, có mưa không, bạn có đến nhà em không. :: 下雨,会,来,天气,明天,怎么样
+
+#12.3
+G 王方的妈妈[身体|shēntǐ]很好。
+G 李月[爱|ài]吃水果，不爱吃米饭。
+G 我想买一[些|xiē]水果。
+G 王方的杯子里有[水|shuǐ]。
+G 这个商店的[水果|shuǐguǒ]很好吃。
+G 你明天[会|huì]来医院吗？
+C 李月：谢朋，商店里有[水果]吗？　谢朋：有，你想买什么？　李月：我想买一[些]水果，我妈妈[爱]吃水果。　谢朋：你妈妈[身体]怎么样？　李月：不太好，天气太[热]了。 || 本,读
+X 谢朋/的/爸爸/身体/不/太/好 # 身体 + 不太好: sức khỏe không tốt lắm; 不太 đứng trước tính từ.
+X 大卫/想/买/一些/水果 # 一些 đứng trước danh từ 水果; 想 + 买.
+X 谢朋/不/爱/在/家/吃饭 # 不爱 + cụm động từ; 在家 đứng trước 吃饭.
+X 我/妈妈/很/爱/吃/中国菜 # 很 đứng trước 爱; 爱 + 吃 + 中国菜.
+D Đi thăm mẹ
+¶ 李月的妈妈身体不太好，她现在住在医院。王方是她的医生。
+¶ 星期六中午，李月来医院看妈妈。妈妈说：“天气太热了，我不想吃米饭，我想吃水果。”李月说：“好，我去商店买些水果。”
+¶ 医院前面有一个商店。李月在那儿买水果和水，八十块钱。王方说：“你妈妈爱吃水果，那很好。她明天会好一些。”
+? Vì sao mẹ Lý Nguyệt không muốn ăn cơm? :: *天气太热了 ;; 米饭不好吃 ;; 她爱喝茶 # Đoạn 2: 天气太热了，我不想吃米饭.
+? Lý Nguyệt mua hoa quả ở đâu? :: *Ở cửa hàng trước bệnh viện ;; Ở cửa hàng sau trường ;; Ở trong bệnh viện # Đoạn 3: 医院前面有一个商店。李月在那儿买水果.
+?? 王方是李月妈妈的医生。 :: Đ # Đoạn 1: 王方是她的医生 (她 = mẹ Lý Nguyệt).
+?= Lý Nguyệt mua hoa quả và nước hết bao nhiêu tiền? Gõ bằng chữ Hán. => 八十块 / 八十 / 八十块钱 # Đoạn 3: 八十块钱.
+?~ 李月的妈妈现在住在哪儿？ => 她住在医院。 :: [医院] # Đoạn 1: 她现在住在医院.
+?~ Vương Phương nói ngày mai mẹ Lý Nguyệt sẽ thế nào? Trả lời bằng tiếng Trung. => 她会好一些。 :: [好] # Đoạn 3: 她明天会好一些.
+S 她身体不好太。 => 她身体不太好。 # “Không tốt lắm” là 不太好: 不太 đứng trước tính từ.
+S 你喝多水。 => 你多喝水。 # Khuyên “uống nhiều nước”: 多 đứng TRƯỚC động từ (多喝), khác trật tự tiếng Việt.
+S 我妈妈爱吃水果很。 => 我妈妈很爱吃水果。 # 很 đứng trước động từ 爱, không đặt cuối câu như “lắm” trong tiếng Việt.
+V Dùng 不太 nói nhẹ đi :: 王方的女儿身体不好。 => 王方的女儿身体不太好。 # 不太好 nhẹ hơn 不好: “không khỏe lắm”.
+V Dùng 一些 :: 我想喝水。 => 我想喝一些水。 / 我想喝些水。 # 一些 (hoặc 些) đứng trước danh từ 水: uống một ít nước.
+T Bố tôi sức khỏe rất tốt. => 我爸爸身体很好。 / 我爸爸的身体很好。 # Chủ đề 我爸爸 + 身体很好.
+T Đại Vệ thích ăn hoa quả Trung Quốc. => 大卫爱吃中国水果。 / 大卫爱吃中国的水果。 # 爱 + 吃 + 中国水果.
+T Trời nóng quá, tôi muốn uống một ít nước. => 天气太热了，我想喝{一|}些水。 / 太热了，我想喝{一|}些水。 # 太热了 = nóng quá; 一些水 = một ít nước.
+T Bố của Đại Vệ có khỏe không? => 大卫的爸爸身体好吗？ / 大卫的爸爸身体怎么样？ / 大卫爸爸身体好吗？ / 大卫爸爸身体怎么样？ # Hỏi sức khỏe: 身体好吗 hoặc 身体怎么样.
+W Viết lời khuyên cho một người bạn bị mệt: nên ăn gì, uống gì, có thích hoa quả không. :: 身体,爱,些,水果,水,多

@@ -1,0 +1,99 @@
+% ten: 王方 谢朋 李月 大卫
+#10.1
+G 王方的猫在[桌子|zhuōzi]上。
+G 椅子[上|shang]有一本汉语书。
+G 我的[电脑|diànnǎo]在王方那儿。
+G 我爸爸[和|hé]妈妈在医院工作。
+G 你有几[本|běn]汉语书？
+G 王方的电脑[里|li]有很多汉字。
+C 大卫：王方，你的桌子上有[什么]？　王方：有一个[电脑]和三[本]书。　大卫：你的[杯子]呢？　王方：在椅子上，杯子[里]有茶。 || 哪儿,做
+X 桌子/上/有/三/本/书 # Câu tồn tại: nơi chốn 桌子上 + 有 + số + lượng từ 本 + 书.
+X 我/的/电脑/在/桌子/上 # Vật + 在 + nơi chốn; phương vị từ 上 đứng sau 桌子.
+X 王方/和/谢朋/在/商店/里 = 谢朋/和/王方/在/商店/里 # 和 nối hai người (đổi chỗ được); 在 + 商店里 nói họ ở trong cửa hàng.
+X 杯子/里/有/茶/吗 # Câu tồn tại 杯子里 + 有 + 茶, thêm 吗 cuối câu để hỏi có/không.
+D Sách tiếng Trung ở đâu?
+¶ 大卫的桌子上有一个电脑、一个杯子和四本书。电脑是大卫的，杯子是王方的。
+¶ 下午，李月问大卫：“我的汉语书在哪儿？”大卫说：“桌子上有四本书，你看看。”李月看看桌子上的书，说：“三本是我的，一本是谢朋的。我的汉语书呢？”
+¶ 大卫说：“你看，杯子下面有一本书！”杯子里有王方的茶。李月说：“是我的汉语书！谢谢你，大卫。”
+? 杯子是谁的？ :: *王方的 ;; 大卫的 ;; 李月的 # Đoạn 1: 杯子是王方的. Máy tính mới là của Đại Vệ.
+? Vì sao lúc đầu Lý Nguyệt không thấy sách tiếng Trung của mình? :: *Vì nó nằm dưới cái cốc ;; Vì Tạ Bằng cầm đi rồi ;; Vì nó ở trong máy tính # Đoạn 3: 杯子下面有一本书 — đó chính là sách tiếng Trung của Lý Nguyệt.
+?? 桌子上的四本书是李月的。 :: S # Đoạn 2: chỉ ba cuốn là của Lý Nguyệt, một cuốn là của Tạ Bằng (一本是谢朋的).
+?= Trên bàn của Đại Vệ, Lý Nguyệt có tất cả mấy cuốn sách (tính cả cuốn dưới cái cốc)? Gõ bằng chữ Hán. => 四本 / 四 # Ba cuốn trong bốn cuốn trên bàn (三本是我的) cộng cuốn sách tiếng Trung dưới cốc: 3 + 1 = 4.
+?~ 杯子里有什么？ => 有王方的茶。 :: [茶] # Đoạn 3: 杯子里有王方的茶.
+?~ Máy tính trên bàn là của ai? Trả lời bằng tiếng Trung. => 是大卫的。 :: [大卫] # Đoạn 1: 电脑是大卫的.
+S 医院里是有很多人。 => 医院里有很多人。 # Câu tồn tại chỉ cần 有, không thêm 是 trước 有.
+S 我有五书。 => 我有五本书。 # Giữa số và danh từ phải có lượng từ; sách dùng 本.
+S 我有一个电脑，和我有一本书。 => 我有一个电脑和一本书。 # 和 chỉ nối hai danh từ (电脑和书), không nối hai vế câu như chữ “và” tiếng Việt.
+V Dùng 和 gộp thành một câu :: 桌子上有一个电脑。桌子上有一个杯子。 => 桌子上有一个电脑和一个杯子。 / 桌子上有一个杯子和一个电脑。 # Hai vật cùng ở một chỗ: 有 + A + 和 + B, chỉ nói 桌子上有 một lần.
+V Viết lại thành câu tồn tại (nơi chốn đứng đầu, dùng 有) :: 三本书在椅子上。 => 椅子上有三本书。 # Câu tồn tại: nơi chốn + 有 + số + lượng từ + vật.
+T Trên bàn của bố có một cái máy tính và một cái cốc. => 爸爸的桌子上有一个电脑和一个杯子。 / 爸爸桌子上有一个电脑和一个杯子。 # Nơi chốn 爸爸的桌子上 + 有; 和 nối 一个电脑 và 一个杯子.
+T Mẹ và tôi ở trong cửa hàng. => 我和妈妈在商店里。 / 妈妈和我在商店里。 # 和 nối hai người; 在 + 商店里 (trong cửa hàng), 里 đứng sau danh từ.
+T Tôi có năm cuốn sách tiếng Trung. => 我有五本汉语书。 # Số 五 + lượng từ 本 + 汉语书.
+T Trong máy tính của Lý Nguyệt có rất nhiều chữ Hán. => 李月的电脑里有很多汉字。 # Câu tồn tại: 李月的电脑里 + 有 + 很多汉字.
+W Viết về bàn học của em: trên bàn có những gì, mỗi thứ có mấy cái, máy tính và sách là của ai. :: 桌子,上,里,电脑,和,本
+
+#10.2
+G 大卫家[前面|qiánmiàn]有一个大医院。
+G 李月家[后面|hòumiàn]是医院。
+G 谢朋[和|hé]王方在商店前面。
+G 前面那本书是[谁|shéi]的？
+G 大卫的电脑在[桌子|zhuōzi]上。
+G 我[想|xiǎng]去前面那个商店买杯子。
+C 大卫：王方，商店[前面]那个人[叫]什么名字？　王方：他叫谢朋。　大卫：他在哪儿[工作]？　王方：他在这个商店工作，他是我的[朋友]。　大卫：商店里有[电脑]吗？　王方：有，有很多。 || 本,岁
+X 王方/在/谢朋/后面 # A + 在 + B + 后面: Vương Phương ở phía sau Tạ Bằng; 后面 đứng sau 谢朋.
+X 前面/那个/人/是/谁/的/朋友 # 前面那个人 là chủ ngữ (người phía trước); 是 + 谁的朋友 hỏi là bạn của ai.
+X 我/的/猫/在/电脑/后面 # Vật + 在 + danh từ + 后面; 电脑后面 = phía sau máy tính.
+X 医院/前面/有/一个/商店 # Câu tồn tại: 医院前面 + 有 + 一个商店.
+D Ai ở phía trước?
+¶ 星期六下午，王方和李月去商店买电脑。商店里有很多人。
+¶ 李月问：“王方，前面那个人是谁？”王方说：“那是谢朋，他在这个商店工作。”李月问：“后面那个人呢？她叫什么名字？”王方说：“她是谢朋的妈妈，她是医生，在商店后面的医院工作。”
+¶ 谢朋说：“王方，你好！你想买什么？”王方说：“我想买一个电脑和一个杯子，我的电脑很小。”电脑3000块，杯子20块。
+? 谢朋在哪儿工作？ :: *商店 ;; 医院 ;; 学校 # Đoạn 2: 他在这个商店工作.
+? Mẹ Tạ Bằng làm việc ở đâu? :: *Ở bệnh viện phía sau cửa hàng ;; Ở trong cửa hàng ;; Ở trường phía trước cửa hàng # Đoạn 2: 在商店后面的医院工作. Bà chỉ đứng ở cửa hàng, không làm việc ở đó.
+?? 王方不想买电脑。 :: S # Đoạn 3: 王方 muốn mua 一个电脑和一个杯子, cả máy tính lẫn cốc.
+?= Vương Phương mua máy tính và cốc, tất cả hết bao nhiêu tiền? Gõ số. => 3020块 / 3020 # Máy tính 3000 tệ + cốc 20 tệ = 3020 tệ.
+?~ 前面那个人叫什么名字？ => 他叫谢朋。 :: [谢朋] # Đoạn 2: 那是谢朋.
+?~ Vì sao Vương Phương muốn mua máy tính? Trả lời bằng tiếng Trung. => 她的电脑很小。 :: [小] # Đoạn 3: 我的电脑很小 — máy tính cũ của cô nhỏ.
+S 后面学校有一个商店。 => 学校后面有一个商店。 # Phương vị từ 后面 đứng SAU danh từ: 学校后面 (phía sau trường), ngược với tiếng Việt.
+S 商店前面有人很多。 => 商店前面有很多人。 / 商店前面人很多。 # 很多 đứng trước danh từ: 有很多人; hoặc để 很多 làm vị ngữ: 人很多.
+S 前面那个人是谁吗？ => 前面那个人是谁？ # Câu đã có 谁 thì không thêm 吗.
+V Nói ngược lại, dùng 后面 :: 王方在谢朋前面。 => 谢朋在王方后面。 # A ở trước B thì B ở sau A: đổi chỗ hai người và dùng 后面.
+V Viết lại, bắt đầu bằng 学校前面 :: 商店在学校前面。 => 学校前面是商店。 / 学校前面有{一个|}商店。 # Nơi chốn đứng đầu câu, sau đó dùng 是 hoặc 有 + vật ở đó.
+T Phía sau nhà tôi có một trường học. => 我家后面有一个学校。 # Câu tồn tại: 我家后面 + 有 + 一个学校.
+T Người phía trước là thầy giáo của tôi. => 前面那个人是我{的|}老师。 / 前面的人是我{的|}老师。 # “Người phía trước” là 前面那个人 hoặc 前面的人; 前面 đứng trước 人.
+T Con chó nhỏ ở phía sau ghế. => 小狗在椅子后面。 # Vật + 在 + 椅子后面; 后面 đứng sau 椅子.
+T Phía trước bệnh viện có một cửa hàng nhỏ. => 医院前面有一个小商店。 # Câu tồn tại: 医院前面 + 有 + 一个小商店; 小 đứng trước 商店.
+W Viết về nơi em ở: phía trước, phía sau nhà em có gì, ai làm việc ở đó. :: 前面,后面,有,和,商店,学校
+
+#10.3
+G 我能在[这儿|zhèr]看书吗？
+G 商店里[没有|méiyǒu]小杯子。
+G 王方明天[能|néng]去医院吗？
+G 请[坐|zuò]，你想喝茶吗？
+G 大卫想坐在王方[后面|hòumiàn]。
+G 这儿有三[本|běn]汉语书，是谁的？
+C 大卫：请问，这儿有小椅子吗？　谢朋：对不起，[没有]。你看，那儿有大椅子。　大卫：我[能]坐吗？　谢朋：能，请[坐]。　大卫：这个椅子很好，多少[钱]？　谢朋：80[块]。 || 本,哪儿
+X 王方/明天/不/能/去/学校 = 明天/王方/不/能/去/学校 # 不能 đứng trước động từ 去; thời gian 明天 đứng trước hoặc sau chủ ngữ.
+X 桌子/上/没有/电脑 # Phủ định của câu tồn tại: nơi chốn + 没有 + vật (không dùng 不有).
+X 我/的/汉语书/不/在/这儿 # 不 đứng trước 在; 这儿 = ở đây.
+X 你/能/在/这儿/写/汉字/吗 # 能 (có thể) đứng trước 在这儿; 在这儿 đứng trước động từ 写; 吗 cuối câu.
+D Chỗ ngồi ở bệnh viện
+¶ 星期五下午，李月去医院看她爸爸。医院里人很多，前面没有椅子，后面有三个椅子，一个椅子上有人。
+¶ 李月想坐后面的椅子。她问一个人：“请问，我能坐这个椅子吗？”那个人说：“对不起，这个椅子是我女儿的，她在商店买茶。那个椅子没有人，你能坐。”
+¶ 李月坐那个椅子，看她的汉语书。李月的爸爸是医生，他说：“李月，你能在我这儿看书，我这儿有桌子和椅子。”
+? Cuối cùng Lý Nguyệt ngồi chiếc ghế nào? :: *Chiếc ghế phía sau không có ai ngồi ;; Chiếc ghế của con gái người kia ;; Một chiếc ghế ở phía trước # Đoạn 2–3: ghế đầu tiên là của con gái người kia; chiếc còn lại 没有人, Lý Nguyệt ngồi chiếc đó. Phía trước không có ghế.
+? Vì sao Lý Nguyệt không ngồi được chiếc ghế đầu tiên cô hỏi? :: *Vì đó là ghế của con gái người kia ;; Vì chiếc ghế quá nhỏ ;; Vì bố cô không cho ngồi # Đoạn 2: 这个椅子是我女儿的 — con gái người đó đang đi mua trà.
+?? 那个人的女儿在商店。 :: Đ # Đoạn 2: 她在商店买茶.
+?= Phía sau có mấy cái ghế? Gõ bằng chữ Hán. => 三个 / 三 # Đoạn 1: 后面有三个椅子 (một ghế đã có người ngồi).
+?~ 李月的爸爸在医院做什么？ => 他是医生，在医院工作。 :: [医生|工作] # Đoạn 3: 李月的爸爸是医生.
+?~ Bố Lý Nguyệt bảo cô đọc sách ở đâu? Trả lời bằng tiếng Trung. => 在爸爸那儿看书。 :: [爸爸|他] [那儿|这儿] # Đoạn 3: 你能在我这儿看书 — ở chỗ bố, có bàn và ghế.
+S 我不有电脑。 => 我没有电脑。 # Phủ định của 有 luôn là 没有, không nói 不有.
+S 你能坐吗这儿？ => 你能坐这儿吗？ # 吗 luôn đứng ở cuối câu.
+S 我会坐这儿吗？ => 我能坐这儿吗？ # Xin phép (có được làm không) dùng 能; 会 nói kỹ năng học được (会说汉语).
+V Viết câu phủ định :: 商店后面有医院。 => 商店后面没有医院。 # Câu tồn tại phủ định bằng 没有, không dùng 不.
+V Viết câu xin phép, dùng 能……吗 :: 我坐王方的椅子。 => 我能坐王方的椅子吗？ # 能 đứng trước động từ 坐; thêm 吗 cuối câu để hỏi.
+T Ở đây không có trà. => 这儿没有茶。 # Câu tồn tại phủ định: 这儿 + 没有 + 茶.
+T Tôi có thể ngồi phía sau bạn không? => 我能坐{在|}你后面吗？ # Xin phép dùng 能……吗; 你后面 = phía sau bạn.
+T Ngày mai mẹ tôi không thể đi cửa hàng. => 明天我妈妈不能去商店。 / 我妈妈明天不能去商店。 # 不能 đứng trước 去; thời gian đứng đầu câu hoặc sau chủ ngữ.
+T Nhà Tạ Bằng không có máy tính. => 谢朋家没有电脑。 # Phủ định của 有 là 没有.
+W Viết đoạn hội thoại ngắn: em vào một chỗ đông người, hỏi xin ngồi, người kia trả lời. :: 这儿,没有,能,坐,请,后面

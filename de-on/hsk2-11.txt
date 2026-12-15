@@ -1,0 +1,132 @@
+% ten: 王方 大卫 张欢 兰兰 李老师 张老师 小张
+#11.1
+G 我女儿非常喜欢[唱歌|chànggē]，每天晚上都要唱。
+G 昨天和你一起打篮球的那个[男|nán]同学是谁？
+G 这是我朋友[介绍|jièshào]的饭店，菜很好吃。
+G 他[是不是|shìbushì]你的男朋友？
+G 我们是在大卫家[认识|rènshi]的。
+G 唱歌的时候，你[最|zuì]喜欢唱什么？
+C 妈妈：王方，昨天晚上和你一起[唱歌]的人是谁？　王方：一个朋友，是大卫[介绍]的。　妈妈：是不是你的[男]朋友？　王方：不是，我们是昨天[认识]的。他也[非常]喜欢唱歌。 || 药,手表
+X 和/我/一起/唱歌/的/人/是/大卫 = 大卫/是/和/我/一起/唱歌/的/人 # Cụm 和我一起唱歌 + 的 làm định ngữ, đứng trước danh từ 人; có thể đặt 大卫 làm chủ ngữ ở đầu câu.
+X 那个/男/同学/是/谁/介绍/的 # Câu 是……的 hỏi ai làm việc đã xảy ra: 是 + 谁介绍 + 的.
+X 我/是/在/朋友/家/认识/他/的 = 我/是/在/朋友/家/认识/的/他 # 是……的 nhấn mạnh nơi chốn: 是 + 在朋友家 + 认识; 的 đứng cuối câu hoặc trước tân ngữ 他.
+X 我们/晚上/想/去/大卫/家/唱歌 = 晚上/我们/想/去/大卫/家/唱歌 # Thời gian 晚上 đứng trước hoặc sau chủ ngữ; 想 đứng trước cụm 去大卫家唱歌.
+D Người hát cùng Vương Phương
+¶ 星期六晚上，王方和同学们去大卫家唱歌。大卫给大家介绍了一个男同学，他叫张欢，是大卫的大学同学。张欢非常喜欢唱歌，他们八点开始唱，唱到了十一点。
+¶ 王方十一点四十回到家。妈妈在门口看见了张欢，问王方：“和你一起回来的那个男人是谁？是不是你的男朋友？”王方说：“不是，他是大卫介绍的朋友。他家离我们家不远，所以他送我回来。”
+¶ 星期天上午，张欢给王方打电话，问她下午想不想去唱歌。王方说：“下午我要准备考试，不能去。下个星期六我们和大卫一起去吧。”张欢说：“好，那我等你的电话。”
+? Trương Hoan là ai? :: *Bạn học đại học của Đại Vệ ;; Bạn trai của Vương Phương ;; Anh trai của Đại Vệ # Đoạn 1: 是大卫的大学同学. Vương Phương nói rõ anh ấy không phải bạn trai.
+? Vì sao Trương Hoan đưa Vương Phương về nhà? :: *Vì nhà hai người không xa nhau ;; Vì mẹ Vương Phương nhờ anh ấy ;; Vì trời mưa to # Đoạn 2: 他家离我们家不远，所以他送我回来.
+?? 星期天下午王方和张欢一起去唱歌了。 :: S # Đoạn 3: chiều Chủ nhật Vương Phương phải chuẩn bị thi nên không đi; hai bạn hẹn thứ Bảy tuần sau.
+?= 星期六晚上他们唱了几个小时？ => 三个小时 / 三小时 / 三个 / 三 # Bắt đầu 八点, hát đến 十一点: 11 − 8 = 3 tiếng.
+?~ Mẹ Vương Phương nghĩ Trương Hoan là ai của cô? Trả lời bằng tiếng Trung. => 她的男朋友。 :: [男朋友] # Đoạn 2: mẹ hỏi 是不是你的男朋友, tức là mẹ nghĩ đó là bạn trai cô.
+?~ 星期天下午王方要做什么？ => 准备考试。 :: [考试] # Đoạn 3: 下午我要准备考试.
+S 我认识一个朋友大卫介绍的。 => 我认识一个大卫介绍的朋友。 / 我认识了一个大卫介绍的朋友。 # Tiếng Việt nói “người bạn Đại Vệ giới thiệu”, nhưng tiếng Trung đặt cụm 大卫介绍的 TRƯỚC danh từ 朋友.
+S 人和你一起唱歌是谁？ => 和你一起唱歌的人是谁？ # Định ngữ 和你一起唱歌 phải đứng trước 人 và có 的 nối vào.
+S 那个男同学是不是你的朋友吗？ => 那个男同学是不是你的朋友？ / 那个男同学是你的朋友吗？ # Câu hỏi chính phản 是不是 đã là câu hỏi, không thêm 吗 nữa.
+V Gộp thành một câu, dùng cụm có 的 làm định ngữ :: 那个人和我一起唱歌。他是大卫。 => 和我一起唱歌的那个人是大卫。 / 和我一起唱歌的人是大卫。 / 那个和我一起唱歌的人是大卫。 / 大卫是和我一起唱歌的人。 # Cụm 和我一起唱歌 + 的 đứng trước 人 làm định ngữ.
+V Đổi thành câu hỏi chính phản với 是不是 :: 他是你们的男老师吗？ => 他是不是你们的男老师？ # Bỏ 吗, đặt 是不是 vào chỗ của 是.
+T Người hát cùng bạn tối qua là ai? => 昨天晚上和你一起唱歌的人是谁？ / 昨天晚上和你唱歌的人是谁？ / 昨天晚上和你一起唱歌的那个人是谁？ # Cụm 昨天晚上和你一起唱歌 + 的 đứng trước 人; câu tiếng Việt “là ai” đặt cuối câu: 是谁.
+T Anh ấy là bạn học nam của tôi, không phải bạn trai tôi. => 他是我{的|}男同学，不是我{的|}男朋友。 # “Bạn học nam” là 男同学, “bạn trai” là 男朋友; 男 đứng trước danh từ.
+T Tôi rất thích hát, tuần nào cũng đi hát. => 我{很|非常}喜欢唱歌，每个星期都去唱歌。 / 我{很|非常}喜欢唱歌，每个星期都去唱。 # “Tuần nào cũng” là 每个星期都; 都 đứng trước động từ 去.
+T Người bạn này là mẹ tôi giới thiệu. => 这个朋友是{我|}妈妈介绍的。 # Câu 是……的 nhấn mạnh ai làm: 是 + 妈妈介绍 + 的.
+W Kể về một người bạn mới em quen gần đây: ai giới thiệu, quen ở đâu, hai người cùng làm gì (ít nhất 30 chữ). :: 唱歌,男,介绍,认识,一起,朋友
+
+#11.2
+G 看电视的那个[男孩子|nánháizi]是我同学的儿子。
+G 那个写汉字的[女孩子|nǚháizi]今年六岁。
+G 我姐姐[比|bǐ]我大七岁。
+G 他们家有三个[孩子|háizi]。
+G 坐在大卫[右边|yòubian]的人是谁？
+G 这个孩子比那个孩子[小|xiǎo]两岁。
+C 大卫：王方，坐在你[右边]的那个[女]孩子是谁？　王方：是我姐姐，她[比]我大四岁。　大卫：那个看[报纸]的男人呢？　王方：那是我姐姐的丈夫，他们有两个[孩子]。 || 鸡蛋,快乐
+X 哥哥/比/我/大/五岁 # Câu so sánh: A + 比 + B + tính từ + số chênh lệch; 五岁 đứng sau 大.
+X 右边/看报纸/的/那个/人/是/我爸爸 = 我爸爸/是/右边/看报纸/的/那个/人 # Cụm 右边看报纸的 làm định ngữ cho 那个人; có thể đảo 我爸爸 lên đầu.
+X 姐姐/比/我/高/一点儿 # 比 + 我 đứng trước tính từ 高; 一点儿 (một chút) đứng sau tính từ.
+X 坐/在/我/右边/的/是/我/女儿 # 坐在我右边的 (người ngồi bên phải tôi) làm chủ ngữ, sau đó là 是我女儿.
+D Nhà Vương Phương
+¶ 星期天上午，大卫去王方家学习汉语。王方的爸爸坐在电视前面看报纸，她哥哥在电脑旁边工作。右边写汉字的那个女孩子是哥哥的女儿兰兰。王方说：“我哥哥二十九岁，他比我大六岁。”
+¶ 大卫问兰兰：“你今年几岁？”兰兰说：“我五岁了！你呢？”大卫说：“我比你王方姐姐大一岁。”兰兰想了想，说：“那你比我大十九岁！”
+¶ 中午，王方的妈妈做了很多菜。吃饭的时候，兰兰坐在大卫右边，给他说了很多学校的事情。大卫说：“兰兰比我还喜欢写汉字！”兰兰很高兴，她说：“下个星期天你再来吧，我们一起写汉字。”下午三点，大卫回学校了。
+? Cô bé viết chữ Hán ở bên phải là ai? :: *Con gái của anh trai Vương Phương ;; Em gái của Vương Phương ;; Con gái của Đại Vệ # Đoạn 1: 那个女孩子是哥哥的女儿兰兰 — Lan Lan là con gái anh trai Vương Phương.
+? Khi Đại Vệ đến, bố Vương Phương đang làm gì? :: *Xem báo ;; Làm việc ở máy tính ;; Nấu cơm # Đoạn 1: 爸爸坐在电视前面看报纸; người làm việc bên máy tính là anh trai.
+?? 兰兰比王方小十八岁。 :: Đ # Anh trai 29 tuổi, hơn Vương Phương 6 tuổi → Vương Phương 23 tuổi; Lan Lan 5 tuổi: 23 − 5 = 18.
+?= 大卫今年多大？ => 二十四岁 / 二十四 # Vương Phương 29 − 6 = 23 tuổi; Đại Vệ hơn Vương Phương 1 tuổi → 24 tuổi (Lan Lan 5 + 19 cũng ra 24).
+?~ 大卫星期天去王方家做什么？ => 学习汉语。 :: [汉语] # Đoạn 1: 大卫去王方家学习汉语.
+?~ 吃饭的时候兰兰坐在哪儿？ => 大卫右边。 :: [右边] # Đoạn 3: 兰兰坐在大卫右边.
+S 我哥哥比我很大。 => 我哥哥比我大。 / 我哥哥比我大一点儿。 / 我哥哥比我大一些。 # Câu so sánh 比 không dùng 很 trước tính từ.
+S 我比我姐姐三岁小。 => 我比我姐姐小三岁。 / 我比姐姐小三岁。 # Số chênh lệch 三岁 đứng SAU tính từ 小.
+S 那个孩子看电视是我哥哥的儿子。 => 那个看电视的孩子是我哥哥的儿子。 / 看电视的那个孩子是我哥哥的儿子。 # 看电视 làm định ngữ thì phải có 的 và đứng trước 孩子.
+V Dùng 比 và số tuổi chênh lệch :: 这个孩子六岁，那个孩子四岁。 => 这个孩子比那个孩子大两岁。 / 那个孩子比这个孩子小两岁。 / 这个孩子比那个大两岁。 / 那个孩子比这个小两岁。 # A + 比 + B + 大/小 + 两岁; số chênh lệch đứng sau tính từ.
+V Viết lại, dùng 右边 và cụm có 的 làm định ngữ :: 有一个女孩子在右边写汉字，她是我姐姐。 => 右边写汉字的女孩子是我姐姐。 / 右边写汉字的那个女孩子是我姐姐。 / 在右边写汉字的女孩子是我姐姐。 / 在右边写汉字的那个女孩子是我姐姐。 # Gom 右边写汉字 + 的 thành định ngữ đặt trước 女孩子.
+T Anh trai tôi lớn hơn tôi năm tuổi. => {我|}哥哥比我大五岁。 # 比我 đứng trước 大, 五岁 đứng sau 大.
+T Cô bé đang xem tivi bên phải là con gái tôi. => 右边看电视的{那个|}女孩子是我{的|}女儿。 / 右边那个看电视的女孩子是我{的|}女儿。 # Cụm 右边看电视的 làm định ngữ cho 女孩子.
+T Nhà bạn có mấy đứa con? => 你家有几个孩子？ # Hỏi số lượng nhỏ dùng 几 + 个 + 孩子.
+T Con trai tôi đã cao hơn tôi rồi. => {我|}儿子{已经|}比我高了。 # 比我 đứng trước 高; 了 cuối câu cho biết đã có thay đổi.
+W Giới thiệu các thành viên trong một bức ảnh gia đình em: ai đứng bên phải, ai lớn hơn ai mấy tuổi (ít nhất 30 chữ). :: 比,孩子,女,右边,大,岁
+
+#11.3
+G 这个手机比那个[便宜|piányi]五百块。
+G 这件白色的衣服比那件黑色的[贵|guì]一点儿。
+G 商店里的[西瓜|xīguā]很大，我们去买一个吧。
+G 这块手表[多少|duōshao]钱？
+G 今天的[鸡蛋|jīdàn]比昨天便宜两块。
+G 我想买几个[苹果|píngguǒ]，你也来点儿吗？
+C 王方：这件白色的衣服[多少]钱？　服务员：三百块。　王方：那件黑色的[呢]？　服务员：黑色的[比]白色的[便宜]一百块，两百块。　王方：好，我[就]买黑色的吧。 || 贵,报纸
+X 今天/的/鸡蛋/比/昨天/便宜/一点儿 # 比昨天 đứng trước tính từ 便宜; 一点儿 đứng sau tính từ.
+X 这个/西瓜/比/那个/便宜/三块 # Số tiền chênh lệch 三块 đứng sau tính từ 便宜.
+X 我/觉得/这件/衣服/比/那件/好看 # 我觉得 + nhận xét; trong nhận xét: 这件衣服 + 比那件 + 好看.
+X 这块/手表/是/在/哪儿/买/的 # 是……的 hỏi nơi chốn của việc đã xảy ra: 是 + 在哪儿 + 买 + 的.
+D Đi mua hoa quả
+¶ 星期六下午，王方和妈妈去商店买水果。商店门口的西瓜很大，二十块一个。服务员说：“今天的西瓜比昨天便宜五块。”妈妈买了一个西瓜。
+¶ 王方想吃苹果。商店里有大苹果和小苹果，大的四块一个，小的比大的便宜一块。妈妈说：“小的也很好吃，我们买小的吧。”王方买了六个小苹果。
+¶ 回家的路上，王方看见旁边的商店也有西瓜，十八块一个。妈妈说：“这儿的比那儿的便宜两块！”王方看了看，说：“没关系，我们买的西瓜大。”回到家，爸爸看见西瓜，说：“这么大的西瓜，我们三个人能吃完吗？”
+? 昨天的西瓜多少钱一个？ :: *二十五块 ;; 十五块 ;; 二十块 # Hôm nay 20 tệ, rẻ hơn hôm qua 5 tệ → hôm qua 25 tệ.
+? Vương Phương nói “没关系，我们买的西瓜大” là có ý gì? :: *Dưa nhà mình mua tuy đắt hơn nhưng to hơn, không thiệt ;; Mẹ nên quay lại trả quả dưa ;; Dưa ở cửa hàng bên cạnh to hơn # Dưa bên cạnh rẻ hơn 2 tệ, nhưng Vương Phương thấy dưa của mình to nên không sao.
+?? 王方买的是大苹果。 :: S # Đoạn 2: mẹ bảo mua loại nhỏ, Vương Phương mua 六个小苹果.
+?= 王方买的苹果多少钱？ => 十八块 / 十八块钱 / 十八 # Táo nhỏ rẻ hơn táo to (4 tệ) 1 tệ → 3 tệ một quả; 6 quả × 3 = 18 tệ.
+?~ 妈妈为什么想买小苹果？ => 因为小的也很好吃。 :: [好吃] # Đoạn 2: mẹ nói 小的也很好吃.
+?~ 她们是星期几去商店的？ => 星期六。 :: [星期六] # Đoạn 1: 星期六下午.
+S 这个手机便宜比那个。 => 这个手机比那个便宜。 / 这个手机比那个手机便宜。 # 比 + đối tượng so sánh phải đứng TRƯỚC tính từ, không theo trật tự “rẻ hơn cái kia” của tiếng Việt.
+S 苹果比西瓜不贵。 => 苹果比西瓜便宜。 / 西瓜比苹果贵。 # Câu 比 không đặt 不 trước tính từ; muốn nói “rẻ hơn” thì dùng 便宜.
+S 我买了一个衣服，比昨天那个便宜。 => 我买了一件衣服，比昨天那件便宜。 # Quần áo dùng lượng từ 件, không dùng 个.
+V Dùng 比 + 便宜 + số tiền chênh lệch :: 西瓜十二块。苹果五块。 => 苹果比西瓜便宜七块。 / 苹果比西瓜便宜七块钱。 # A + 比 + B + 便宜 + 七块: số tiền đứng sau tính từ.
+V Thêm 一点儿 để nói “rẻ hơn một chút” :: 这家商店的东西比那家便宜。 => 这家商店的东西比那家便宜一点儿。 / 这家商店的东西比那家便宜一些。 # 一点儿 / 一些 đứng ngay sau tính từ trong câu 比.
+T Hôm nay dưa hấu rẻ hơn hôm qua ba tệ. => 今天的西瓜比昨天{的|}便宜三块{钱|}。 # 比昨天 trước 便宜, 三块 sau 便宜.
+T Cái điện thoại này đắt hơn cái kia một chút. => 这个手机比那个{手机|}贵一点儿。 / 这个手机比那个{手机|}贵一些。 # 一点儿 đứng sau tính từ 贵.
+T Táo ở đây rất rẻ, chúng ta mua mấy quả đi. => 这儿的苹果很便宜，我们买几个吧。 # “Ở đây” làm định ngữ: 这儿的苹果; rủ rê dùng 吧.
+T Cái áo này rẻ, màu sắc cũng đẹp. => 这件衣服很便宜，颜色也很{漂亮|好看}。 / 这件衣服很便宜，颜色也不错。 # Tính từ làm vị ngữ cần 很; “cũng” là 也.
+W Kể về một lần em đi mua đồ: mua gì, giá bao nhiêu, so với chỗ khác rẻ hay đắt hơn bao nhiêu (ít nhất 30 chữ). :: 便宜,比,贵,块,买,水果
+
+#11.4
+G 别和他[说话|shuōhuà]，他在学习呢。
+G 外面下雨了，他[可能|kěnéng]不来了。
+G 我是[去年|qùnián]九月来北京的。
+G 那个和张老师说话的男同学[姓|xìng]李。
+G 我们的汉语老师是去年[新|xīn]来的。
+G 我[已经|yǐjīng]在这个学校学习两年了。
+C 王方：前面和张老师[说话]的那个人是谁？　大卫：是我们的新老师，他[姓]李。　王方：他是什么时候来的？　大卫：[去年]九月来的，今年[可能]二十六七岁。　王方：那他比张老师[小]吧？ || 便宜,孩子
+X 他/可能/明天/不/来/上课 = 他/明天/可能/不/来/上课 = 明天/他/可能/不/来/上课 # 可能 đứng trước phần được đoán (明天不来上课); thời gian 明天 đứng trước động từ.
+X 前面/说话/的/那个/人/姓/王 # Cụm 前面说话的 làm định ngữ cho 那个人; 姓 là động từ, theo sau là họ.
+X 我/姐姐/是/去年/开始/工作/的 # 是……的 nhấn mạnh thời gian: 是 + 去年 + 开始工作 + 的.
+X 李老师/可能/比/张老师/大/一点儿 # 可能 đứng trước cụm so sánh 比张老师大; 一点儿 sau tính từ.
+D Thầy giáo mới
+¶ 星期一上午，王方去上汉语课。教室前面有一个男人正在和学生们说话，王方不认识他。旁边的大卫说：“他可能是新来的老师。”
+¶ 上课的时候，那个男人说：“我姓李，是去年来这个学校的。张老师生病了，这个星期我给你们上课。”李老师说话很慢，大家都听懂了。下课的时候，他说：“我希望张老师的身体快一点儿好。”
+¶ 下课以后，大卫问王方：“你觉得李老师多大？”王方说：“他可能比张老师小。张老师今年三十二岁，李老师可能二十多岁。”大卫说：“我听说李老师比张老师小五岁。”
+? Vì sao tuần này thầy Lý dạy lớp? :: *Vì thầy Trương bị ốm ;; Vì thầy Trương về nước ;; Vì thầy Lý mới đến hôm qua # Đoạn 2: 张老师生病了，这个星期我给你们上课.
+? Khi Đại Vệ nói “他可能是新来的老师”, ý anh ấy là gì? :: *Anh ấy đoán, chưa chắc chắn ;; Anh ấy đã quen thầy Lý từ trước ;; Thầy Lý đã tự giới thiệu với anh ấy # 可能 = có lẽ, dùng để đoán; lúc đó cả hai đều chưa biết người đó.
+?? 李老师是今年来这个学校的。 :: S # Đoạn 2: 是去年来这个学校的.
+?= 李老师今年多大？ => 二十七岁 / 二十七 # Thầy Trương 32 tuổi, thầy Lý nhỏ hơn 5 tuổi: 32 − 5 = 27.
+?~ 新老师姓什么？ => 他姓李。 :: [李] # Đoạn 2: 我姓李.
+?~ 李老师说话怎么样？ => 很慢。 :: [慢] # Đoạn 2: 李老师说话很慢, nên cả lớp đều nghe hiểu.
+S 我姓是王。 => 我姓王。 # 姓 đã là động từ, không thêm 是.
+S 他是去年来了这儿的。 => 他是去年来这儿的。 / 他是去年来的这儿。 # Câu 是……的 nói việc đã xảy ra, không dùng 了 sau động từ.
+S 上课的时候说话不要。 => 上课的时候不要说话。 / 上课的时候别说话。 # 不要 / 别 đứng TRƯỚC động từ 说话.
+V Thêm 可能 để nói không chắc chắn :: 大卫今天不来上课。 => 大卫今天可能不来上课。 / 今天大卫可能不来上课。 / 大卫可能今天不来上课。 # 可能 đứng sau chủ ngữ (hoặc sau thời gian), trước phần được đoán.
+V Dùng 是……的 nhấn mạnh thời gian :: 李老师去年来这个学校了。 => 李老师是去年来这个学校的。 / 李老师是去年来的这个学校。 # Bỏ 了; 是 đứng trước 去年, 的 đứng cuối câu hoặc trước tân ngữ.
+T Thầy giáo mới của chúng tôi họ Vương. => 我们{的|}新老师姓王。 # “Họ Vương” là 姓王, không dùng 是.
+T Người đang nói chuyện ở phía trước có thể là anh trai cô ấy. => 前面说话的{那个|}人可能是她哥哥。 / 在前面说话的{那个|}人可能是她哥哥。 # Định ngữ 前面说话的 đứng trước 人; 可能 đứng trước 是.
+T Năm ngoái tôi còn chưa biết nói tiếng Trung. => 去年我还不会说汉语。 / 我去年还不会说汉语。 # “Chưa biết (kỹ năng)” là 还不会; thời gian 去年 trước động từ.
+T Anh ấy có thể nhỏ hơn tôi hai tuổi. => 他可能比我小两岁。 # 可能 đứng trước cụm so sánh; 两岁 sau tính từ 小.
+W Giới thiệu một thầy cô hoặc bạn mới em biết: họ gì, đến từ khi nào, em đoán bao nhiêu tuổi, nói chuyện thế nào (ít nhất 30 chữ). :: 姓,去年,可能,说话,比,新

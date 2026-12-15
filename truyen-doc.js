@@ -12,6 +12,11 @@
 //  khi em hoc sang bai khac. Da hoc cap tren (vd HSK3 3.0) -> mo het truyen cac cap duoi. Hoc giao trinh cu:
 //  hsk3 -> mo het HSK2 (3.0), hsk4 -> het HSK3 (3.0), hsk5/hsk6 -> het HSK4 (3.0).
 //
+// Truyen dai ky (2026-12-15): truyen-ky-data.js o GOC (sinh boi tools/truyen-ky/gan.js, KHONG nam trong public/) — moi bo 8 ky,
+//  ky k mo luc 00:00 thu Hai (gio VN) cua tuan k tinh tu batDau. Ky chua toi ngay: may chu khong gui noi dung, chi gui ngay mo
+//  + 1 dong gioi thieu ("nhu"). Moc mo khoa theo cap/bai cua BO (giong truyen thuong). Doc ky n khi chua doc ky n-1: chi nhac
+//  (khong chan). Da doc / sao ghi chung bang truyen_doc (id ky: kqua-1, kanh-3 …). Dap an nam trong file (truong "dap").
+//  API: GET /api/truyen/ky (ke sach) · GET /api/truyen/ky/:id (noi dung 1 ky) · GET /api/truyen/ky-moi (ky da mo ma em chua doc).
 // Doc xong: dung >= 2/3 -> ghi "da doc" (truyen_doc). Sao: lan dau dat 2/3 = 3 sao, 3/3 = 5 sao (lam lai tu 2/3 len 3/3
 //  duoc them 2). May chu chi TRA VE so sao "sao" — trinh duyet tu nhan qua POST /api/stars/game { n } (nguon sao tro choi
 //  co san, chung tran 80 sao/ngay), khong tao nguon sao moi.
@@ -117,6 +122,14 @@ const DAP_AN = {
 };
 // </dap-an>
 
+// Ky "so" (1, 2, …) cua truyen dai ky mo luc 00:00 gio VN thu Hai cua tuan thu "so" tinh tu batDau (YYYY-MM-DD, thu Hai).
+const VN_MS = 7 * 3600000, NGAY_MS = 86400000;
+function kyMoLuc(batDau, so) {
+  const goc = Date.parse(String(batDau || '') + 'T00:00:00+07:00');
+  if (!Number.isFinite(goc)) return Infinity;
+  return goc + (Math.max(1, Number(so) || 1) - 1) * 7 * NGAY_MS;
+}
+
 module.exports = function (app, d) {
   const CAP = ['hsk1v3', 'hsk2v3', 'hsk3v3', 'hsk4v3'];
   const TEN_CAP = { hsk1v3: 'HSK 1 (3.0)', hsk2v3: 'HSK 2 (3.0)', hsk3v3: 'HSK 3 (3.0)', hsk4v3: 'HSK 4 (3.0)' };
@@ -125,6 +138,7 @@ module.exports = function (app, d) {
   const SAO_DAT = 3, SAO_TRON = 5;
   const FILE = path.join(d.DATA_DIR, 'truyen_doc.json'); // { userId: { doc: { id: { dung, lan, sao, t0, t } }, moc: { cap: bai } } }
   const DATA_FILE = path.join(__dirname, 'public', 'js', 'truyen-data.js');
+  const KY_FILE = path.join(__dirname, 'truyen-ky-data.js');
 
   // ---------- danh muc truyen (doc lai khi file doi) ----------
   let danhMuc = { mtime: 0, theoId: {}, ds: [] };
@@ -144,6 +158,27 @@ module.exports = function (app, d) {
     } catch (e) { console.error('truyen-doc: khong doc duoc truyen-data.js:', e.message); }
     return danhMuc;
   }
+
+  // ---------- truyen dai ky (doc lai khi file doi) ----------
+  let kyDm = { mtime: 0, batDau: '', bo: [], theoId: {} };
+  function truyenKy() {
+    let mt = 0;
+    try { mt = fs.statSync(KY_FILE).mtimeMs; } catch (e) { return kyDm; }
+    if (mt === kyDm.mtime) return kyDm;
+    try {
+      delete require.cache[require.resolve(KY_FILE)];
+      const x = require(KY_FILE);
+      const theoId = {};
+      const bo = (x.bo || []).filter((b) => b && b.id && CAP.indexOf(b.cap) >= 0).map((b) => {
+        const ky = (b.ky || []).map((k) => Object.assign({}, k, { bo: b.id, cap: b.cap, bai: Number(b.bai) || 1, soHoi: (k.hoi || []).map((h) => (h.chon || []).length) }));
+        ky.forEach((k) => { theoId[k.id] = k; });
+        return Object.assign({}, b, { ky });
+      });
+      kyDm = { mtime: mt, batDau: x.batDau || '', bo, theoId };
+    } catch (e) { console.error('truyen-doc: khong doc duoc truyen-ky-data.js:', e.message); }
+    return kyDm;
+  }
+  function bayGio() { return Date.now(); }
 
   // ---------- luu tru: MySQL hoac file JSON ----------
   async function initTable() {
@@ -270,6 +305,16 @@ module.exports = function (app, d) {
     return d.requireAuth(req, res, next);
   }
 
+  // Luu cua em + moc moi nhat (ghi them moc neu tang). Khach: rong.
+  async function taiLuu(user) {
+    if (!user) return { doc: {}, moc: {} };
+    const luu = await docCua(user.id);
+    const moi = await mocHienTai(user);
+    await ghiMoc(user.id, luu.moc, moi);
+    Object.keys(moi).forEach((c) => { luu.moc[c] = Math.max(luu.moc[c] || 0, moi[c]); });
+    return luu;
+  }
+
   // ---------- API ----------
   // Danh sach trang thai: { dangNhap, ds: [{ id, khoa, lyDo, daDoc, dung, lan }], daDocSo, tong, saoDat, saoTron }
   app.get('/api/truyen', tuyChonDangNhap, d.asyncRoute(async (req, res) => {
@@ -292,12 +337,86 @@ module.exports = function (app, d) {
     res.json({ dangNhap: !!user, ds, daDocSo: ds.filter((x) => x.daDoc).length, tong: ds.length, saoDat: SAO_DAT, saoTron: SAO_TRON });
   }));
 
+  // ----- Truyen dai ky -----
+  function ngayVn(ms) { return new Date(ms + VN_MS).toISOString().slice(0, 10); }
+  // { id, so, moLuc (YYYY-MM-DD), mo, ... } cua 1 ky voi trang thai cua em
+  function veKy(k, dm, luu, now) {
+    const ms = kyMoLuc(dm.batDau, k.so);
+    const r = luu.doc[k.id];
+    const x = { id: k.id, so: k.so, moLuc: ngayVn(ms), mo: now >= ms, daDoc: !!r, dung: r ? r.dung : 0 };
+    if (x.mo) x.tieuDe = k.tieuDe; else x.nhu = k.nhu;
+    return x;
+  }
+  function veBo(b, dm, luu, user, now) {
+    const tt = trangThai(b, luu.moc, b.ky.some((k) => luu.doc[k.id]));
+    const ky = b.ky.map((k) => veKy(k, dm, luu, now));
+    const x = {
+      id: b.id, cap: b.cap, bai: b.bai, hinh: b.hinh, ten: b.ten, gioiThieu: b.gioiThieu, khoa: tt.khoa,
+      tong: ky.length, daDocSo: ky.filter((k) => k.daDoc).length, ky,
+    };
+    if (tt.khoa) x.lyDo = user ? tt.lyDo : 'Đăng nhập rồi ' + tt.lyDo.charAt(0).toLowerCase() + tt.lyDo.slice(1);
+    const sau = ky.find((k) => !k.mo);
+    x.kySau = sau ? { so: sau.so, moLuc: sau.moLuc, conNgay: Math.max(1, Math.ceil((kyMoLuc(dm.batDau, sau.so) - now) / NGAY_MS)), nhu: sau.nhu } : null;
+    x.moi = !tt.khoa && ky.some((k) => k.mo && !k.daDoc);
+    return x;
+  }
+  // Ke sach: { dangNhap, bo: [...] }
+  app.get('/api/truyen/ky', tuyChonDangNhap, d.asyncRoute(async (req, res) => {
+    const dm = truyenKy();
+    const user = req.user || null;
+    const luu = await taiLuu(user);
+    const now = bayGio();
+    res.json({ dangNhap: !!user, bo: dm.bo.map((b) => veBo(b, dm, luu, user, now)) });
+  }));
+  // Ky da mo (toi ngay + du moc) ma em chua doc — cho trang Vui hoc: { moi: [{ series, tenBo, ky, id, ten }] }
+  app.get('/api/truyen/ky-moi', tuyChonDangNhap, d.asyncRoute(async (req, res) => {
+    const user = req.user || null;
+    if (!user) return res.json({ moi: [] });
+    const dm = truyenKy();
+    const luu = await taiLuu(user);
+    const now = bayGio();
+    const moi = [];
+    dm.bo.forEach((b) => {
+      if (trangThai(b, luu.moc, b.ky.some((k) => luu.doc[k.id])).khoa) return;
+      b.ky.forEach((k) => {
+        if (now >= kyMoLuc(dm.batDau, k.so) && !luu.doc[k.id]) moi.push({ series: b.id, tenBo: b.ten.vn, ky: k.so, id: k.id, ten: k.tieuDe.vn });
+      });
+    });
+    res.json({ moi });
+  }));
+  // Noi dung 1 ky (khong co dap an). Chua toi ngay / chua du moc -> 403.
+  app.get('/api/truyen/ky/:id', tuyChonDangNhap, d.asyncRoute(async (req, res) => {
+    const dm = truyenKy();
+    const k = dm.theoId[String(req.params.id || '')];
+    if (!k) return res.status(404).json({ error: 'Không tìm thấy kỳ truyện này.' });
+    const b = dm.bo.find((x) => x.id === k.bo);
+    const user = req.user || null;
+    const luu = await taiLuu(user);
+    const now = bayGio();
+    const ms = kyMoLuc(dm.batDau, k.so);
+    if (now < ms) return res.status(403).json({ error: 'Kỳ ' + k.so + ' mở vào thứ Hai ' + ngayVn(ms).split('-').reverse().slice(0, 2).join('/') + ' — em quay lại nhé!', moLuc: ngayVn(ms) });
+    const tt = trangThai(b, luu.moc, b.ky.some((x) => luu.doc[x.id]));
+    if (tt.khoa) return res.status(403).json({ error: user ? tt.lyDo : 'Đăng nhập để đọc truyện dài kỳ cấp này.' });
+    const truoc = b.ky[k.so - 2];
+    const sau = b.ky[k.so];
+    res.json({
+      id: k.id, so: k.so, tong: b.ky.length, bo: b.id, tenBo: b.ten, cap: b.cap, bai: b.bai, chuDe: b.chuDe, hinh: b.hinh,
+      tieuDe: k.tieuDe, ten: b.tenRieng || {}, cau: k.cau, hoi: k.hoi,
+      kyTruoc: truoc ? { id: truoc.id, so: truoc.so, daDoc: !!luu.doc[truoc.id] } : null,
+      kySau: sau ? { id: sau.id, so: sau.so, moLuc: ngayVn(kyMoLuc(dm.batDau, sau.so)), mo: now >= kyMoLuc(dm.batDau, sau.so), nhu: sau.nhu } : null,
+      daDoc: !!luu.doc[k.id], dung: luu.doc[k.id] ? luu.doc[k.id].dung : 0,
+    });
+  }));
+
   // Nop 3 cau hoi: body { tl: [chi so lua chon, ...] }
   const demNop = new Map(); // khoa -> [ms] — chan gui don dap
   app.post('/api/truyen/:id/nop', tuyChonDangNhap, d.asyncRoute(async (req, res) => {
     const dm = truyen();
-    const tr = dm.theoId[String(req.params.id || '')];
-    const key = tr && DAP_AN[tr.id];
+    const kdm = truyenKy();
+    const idNop = String(req.params.id || '');
+    const laKy = !dm.theoId[idNop] && !!kdm.theoId[idNop];
+    const tr = dm.theoId[idNop] || kdm.theoId[idNop];
+    const key = tr && (laKy ? tr.dap : DAP_AN[tr.id]);
     if (!tr || !key) return res.status(404).json({ error: 'Không tìm thấy truyện.' });
     const tl = Array.isArray(req.body && req.body.tl) ? req.body.tl : [];
     if (tl.length !== key.length || tl.some((x, i) => !Number.isInteger(x) || x < 0 || x >= (tr.soHoi[i] || 0))) {
@@ -313,6 +432,7 @@ module.exports = function (app, d) {
 
     let luu = { doc: {}, moc: {} };
     if (user) luu = await docCua(user.id);
+    if (laKy && bayGio() < kyMoLuc(kdm.batDau, tr.so)) return res.status(403).json({ error: 'Kỳ này chưa mở.' });
     if (trangThai(tr, luu.moc, !!luu.doc[tr.id]).khoa) {
       return res.status(403).json({ error: user ? 'Truyện này chưa mở: em học tới Bài ' + tr.bai + ' · ' + TEN_CAP[tr.cap] + ' đã nhé.' : 'Đăng nhập để đọc truyện cấp này.' });
     }
@@ -330,3 +450,4 @@ module.exports = function (app, d) {
   return { initTable };
 };
 module.exports.DAP_AN = DAP_AN;
+module.exports.kyMoLuc = kyMoLuc;

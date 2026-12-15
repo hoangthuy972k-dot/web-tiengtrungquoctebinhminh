@@ -122,5 +122,25 @@
       '<path d="M14 84 Q40 54 64 70 T106 60" fill="none" stroke="#c98b4f" stroke-width="10"/>' +
       '<path d="M14 84 Q40 54 64 70 T106 60" fill="none" stroke-width="2.5"/>' +
       '<rect x="56" y="54" width="16" height="16" fill="#e8b07a" stroke-width="3.5"/><path d="M56 54 v-4 h4 v4 M64 54 v-4 h4 v4" fill="none" stroke-width="3"/>'),
+    // Truyen dai ky "谁送的礼物？": hop qua do no xanh + meo con ve tren the + dau hoi
+    kyqua: S('#fde3d6',
+      '<rect x="24" y="56" width="58" height="42" rx="4" fill="#d8402f"/>' +
+      '<rect x="20" y="46" width="66" height="14" rx="3" fill="#e0654f"/>' +
+      '<path d="M53 46 v52" stroke="#ffd34d" stroke-width="7"/><path d="M53 46 v52" fill="none" stroke-width="2.5"/>' +
+      '<path d="M53 46 q-16-18-22-6 q-2 8 22 6 z" fill="#6aa36f" stroke-width="3.5"/><path d="M53 46 q16-18 22-6 q2 8-22 6 z" fill="#6aa36f" stroke-width="3.5"/>' +
+      '<rect x="64" y="66" width="34" height="26" rx="3" fill="#fff8ec" stroke-width="3.5" transform="rotate(8 81 79)"/>' +
+      '<g transform="rotate(8 81 79)" stroke-width="2.5"><path d="M74 84 v-9 l4 4 h6 l4-4 v9 q-7 5-14 0 z" fill="#f2bf6b"/>' +
+      '<circle cx="79" cy="81" r="1" fill="' + V + '"/><circle cx="85" cy="81" r="1" fill="' + V + '"/></g>' +
+      '<path d="M88 22 q0-8 8-8 q8 0 8 8 q0 6-8 8 v5" fill="none" stroke="#c8372d" stroke-width="5"/><circle cx="96" cy="42" r="2.6" fill="#c8372d" stroke="none"/>'),
+    // Truyen dai ky "照片里的人": may anh cu + tam anh hai ong chau
+    kyanh: S('#e6eef3',
+      '<rect x="18" y="40" width="64" height="44" rx="7" fill="#5b4a43"/>' +
+      '<rect x="28" y="32" width="18" height="10" rx="3" fill="#8a7466" stroke-width="3.5"/>' +
+      '<circle cx="52" cy="62" r="15" fill="#3a3a4a"/><circle cx="52" cy="62" r="8" fill="#9fc9e0" stroke-width="3"/>' +
+      '<circle cx="49" cy="59" r="2.4" fill="#fff" stroke="none"/><circle cx="72" cy="48" r="3" fill="#ffd34d" stroke-width="2.5"/>' +
+      '<rect x="66" y="58" width="40" height="40" rx="3" fill="#fffdf8" stroke-width="3.5" transform="rotate(-9 86 78)"/>' +
+      '<g transform="rotate(-9 86 78)"><rect x="71" y="63" width="30" height="24" fill="#bfe3f2" stroke-width="2.5"/>' +
+      '<circle cx="80" cy="72" r="4" fill="#f2c9a0" stroke-width="2.5"/><path d="M74 87 q6-10 12 0" fill="#8a7466" stroke-width="2.5"/>' +
+      '<circle cx="93" cy="75" r="3" fill="#f2c9a0" stroke-width="2.5"/><path d="M88 87 q5-8 10 0" fill="#e0654f" stroke-width="2.5"/></g>'),
   };
 })();

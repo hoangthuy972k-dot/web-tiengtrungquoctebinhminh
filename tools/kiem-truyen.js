@@ -2,6 +2,7 @@
 /* Kiem tra "📚 Truyen song ngu" (/truyen) — chay: node tools/kiem-truyen.js
    ---------------------------------------------------------------------
    Moi truyen trong public/js/truyen-data.js gan voi 1 cap + 1 bai ("đọc được sau bài N").
+   Kiem ca "Truyen dai ky" (truyen-ky-data.js o goc, sinh boi tools/truyen-ky/gan.js) — dap an nam trong tung ky.
    Script nay bao loi (exit 1) neu:
      1. Co TU nao khong nam trong tu vung da hoc toi bai do (vocabData cua public/js/<cap>-bai-K-data.js,
         cong don: HSK2 (3.0) duoc dung het tu HSK1 (3.0), HSK3 dung het HSK1+2, …). Ngoai le: so dem
@@ -198,6 +199,19 @@ function docTruyen() {
   vm.runInNewContext(fs.readFileSync(f, 'utf8'), sb, { timeout: 5000 });
   return (sb.window.TRUYEN_DATA && sb.window.TRUYEN_DATA.truyen) || [];
 }
+// "Truyen dai ky" (truyen-ky-data.js o goc, sinh boi tools/truyen-ky/gan.js): moi ky kiem nhu 1 truyen,
+// cap / bai / ten rieng lay cua bo; dap an nam ngay trong ky (truong "dap").
+function docTruyenKy() {
+  const f = path.join(ROOT, 'truyen-ky-data.js');
+  if (!fs.existsSync(f)) return [];
+  delete require.cache[require.resolve(f)];
+  const d = require(f);
+  const ds = [];
+  (d.bo || []).forEach((bo) => (bo.ky || []).forEach((k) => {
+    ds.push({ id: k.id, cap: bo.cap, bai: bo.bai, tieuDe: k.tieuDe, ten: bo.tenRieng || {}, cau: k.cau, hoi: k.hoi, dap: k.dap, ky: true });
+  }));
+  return ds;
+}
 
 /* ======================= Kiem tra ======================= */
 function kiemTraBienDieu(cau, baoLoi) {
@@ -237,6 +251,9 @@ function kiemTra() {
   const ds = docTruyen();
   let dapAn = {};
   try { dapAn = require(path.join(ROOT, 'truyen-doc.js')).DAP_AN || {}; } catch (e) { loi.push('Không đọc được DAP_AN trong truyen-doc.js: ' + e.message); }
+  const idTruyen = new Set(ds.map((t) => t.id));
+  const dapAnKy = {};
+  docTruyenKy().forEach((k) => { ds.push(k); dapAnKy[k.id] = k.dap; });
   const daCoId = new Set();
   const theoCap = {};
   let soTu = 0, soCau = 0;
@@ -315,7 +332,7 @@ function kiemTra() {
     // cau hoi + dap an
     const hoi = tr.hoi || [];
     if (hoi.length !== 3) L('phải có đúng 3 câu hỏi (hiện ' + hoi.length + ')');
-    const key = dapAn[tr.id];
+    const key = tr.ky ? dapAnKy[tr.id] : dapAn[tr.id];
     if (!Array.isArray(key) || key.length !== hoi.length) L('DAP_AN trong truyen-doc.js thiếu hoặc không đủ ' + hoi.length + ' câu');
     hoi.forEach((h, hi) => {
       if (!h.q || !Array.isArray(h.chon) || h.chon.length < 2 || h.chon.length > 4) L('câu hỏi ' + (hi + 1) + ': cần câu hỏi + 2–4 lựa chọn');
@@ -331,7 +348,7 @@ function kiemTra() {
       });
     }
   });
-  Object.keys(dapAn).forEach((id) => { if (!daCoId.has(id)) loi.push('DAP_AN có truyện "' + id + '" không tồn tại trong truyen-data.js'); });
+  Object.keys(dapAn).forEach((id) => { if (!idTruyen.has(id)) loi.push('DAP_AN có truyện "' + id + '" không tồn tại trong truyen-data.js'); });
   return { loi, ds, theoCap, soTu, soCau };
 }
 
@@ -357,7 +374,7 @@ if (require.main === module) {
   const { loi, theoCap, soTu, soCau } = kiemTra();
   CAP_THU_TU.forEach((c) => {
     const ds = theoCap[c] || [];
-    console.log(c + ': ' + ds.length + ' truyện — ' + ds.map((t) => t.id + ' (sau bài ' + t.bai + ', ' + t.cau.length + ' câu)').join(', '));
+    console.log(c + ': ' + ds.length + ' truyện — ' + ds.map((t) => t.id + (t.ky ? ' [dài kỳ]' : '') + ' (sau bài ' + t.bai + ', ' + t.cau.length + ' câu)').join(', '));
   });
   console.log('Tổng: ' + Object.values(theoCap).reduce((s, d) => s + d.length, 0) + ' truyện, ' + soCau + ' câu, ' + soTu + ' lượt từ.');
   if (loi.length) {

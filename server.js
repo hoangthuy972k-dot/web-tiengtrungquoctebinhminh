@@ -2056,7 +2056,7 @@ const HOC_THEM_DEPS = {
   dsTaiKhoanEmail: async () => (await loadUsers()).filter((u) => u && u.email).map((u) => ({ id: u.id, name: u.name, email: u.email })),
 };
 // thong-bao.js (Web Push tu dong: bai tap moi / bai da cham / nhac hoc buoi toi) tu gan HOC_THEM_DEPS.thongBao de khoa-hoc.js goi.
-const hocThem = ['truyen-doc', 'the-chu', 'moi-ngay', 'dau-mot', 'bao-cao-tuan', 'giu-chan', 'thu-thach-lop', 'thong-bao', 'khoa-hoc', 'tu-tien', 'tiem-ben-song', 'shadowing', 'giai-dau', 'vui-hoc', 'so-tu'].map((ten) => {
+const hocThem = ['truyen-doc', 'the-chu', 'moi-ngay', 'dau-mot', 'bao-cao-tuan', 'giu-chan', 'thu-thach-lop', 'thong-bao', 'khoa-hoc', 'tu-tien', 'tiem-ben-song', 'shadowing', 'giai-dau', 'vui-hoc', 'so-tu', 'hoi-co'].map((ten) => {
   try {
     const m = require('./' + ten)(app, HOC_THEM_DEPS);
     if (ten === 'vui-hoc') HOC_THEM_DEPS.vuiHoc = m; // POST /api/stars/game ghi nhiem vu vui hoc

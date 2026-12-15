@@ -7,7 +7,7 @@
   var S = { d: null, luc: 0, dang: false, loi: '', luu: false, el: null, pw: null, thu: '', dangThu: '' };
   var LOAI = [
     ['bai', '📚 Bài tập mới', 'Khi cô tạo / sửa buổi học có bài tập mới (cả lớp) và khi giao bài kiểu cũ.'],
-    ['cham', '✅ Bài đã chấm', 'Khi cô chấm tay hoặc yêu cầu làm lại (máy tự chấm phiếu thì không báo).'],
+    ['cham', '✅ Bài đã chấm', 'Khi cô chấm tay, yêu cầu làm lại hoặc trả lời câu hỏi (tab Hỏi đáp). Máy tự chấm phiếu thì không báo.'],
     ['nhac', '🌙 Nhắc học buổi tối', 'Em đã bật thông báo mà hôm đó chưa học gì.'],
     ['tu', '📖 3 từ vựng mỗi ngày', 'Mỗi em 3 từ trong chính các bài em đang học (theo cấp độ, bài đã học + bài được giao), ưu tiên từ em hay sai, không lặp lại. Không tính vào giới hạn 3 tin/ngày.'],
     ['quay', '👋 Nhắc em nghỉ lâu', 'Em nghỉ từ 3 ngày: thay cho nhắc mỗi tối, chỉ 1 tin riêng (kèm bài em đang học) ở mốc 3 · 7 · 14 · 30 ngày; nghỉ quá 45 ngày thì thôi nhắc.'],

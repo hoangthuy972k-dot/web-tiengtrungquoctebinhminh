@@ -3040,6 +3040,8 @@
     $('#lessonHub').dataset.levelId = levelId;
     $('#lessonHubTitle').textContent = 'Bài ' + lesson.number + (lesson.titleHanzi ? ': ' + lesson.titleHanzi : '') + ' – ' + lesson.title;
     if ($('#hubTomTat')) $('#hubTomTat').hidden = !window.TomTatBai;
+    // Hoi co (hoi-co.js): nut hoi + cau hoi cua em + hoi dap co ghim duoi bai
+    if (window.HoiCo) window.HoiCo.hub({ bai: lesson.fullPageUrl, tenBai: (PRACTICE_LEVEL_LABEL[levelId] || levelId) + ' · Bài ' + lesson.number });
 
     var tabIds = hubTabsOf(levelId, lesson);
     var doneCount = tabIds.filter(function (t) { return isHubTileDone(lesson, t); }).length;
@@ -3510,6 +3512,7 @@
           (step.key === 'final' ? 'Đúng từ 70% để qua bài' : step.key === 'game' ? 'Làm ít nhất 2 dạng' + (coBaiTapSgk(pathState.lesson) ? ' (bắt buộc có Bài tập SGK)' : '') + ', đúng từ 70% để được ✓' : last ? '' : 'Làm xong bước này để được đánh dấu ✓')) + '</span>') +
       '</div>' +
       '<div class="pb-actions">' +
+        (window.HoiCo ? '<button type="button" class="pb-hoi" id="pbHoi" aria-label="Hỏi cô về bước này"><svg viewBox="0 0 24 24" aria-hidden="true" class="hc-ic"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.4"/><path d="M12 16.5h.01"/></svg><span class="pb-long">Hỏi cô</span></button>' : '') +
         '<button type="button" class="pb-map" id="pbMap">Lộ trình</button>' +
         '<button type="button" class="pb-next" id="pbNext">' + (next
           ? '<span class="pb-long">Tiếp tục: ' + next.title + ' →</span><span class="pb-short">' + (done ? 'Tiếp tục →' : 'Bỏ qua') + '</span>'
@@ -3523,6 +3526,10 @@
       if (denMoi[st.lesson.fullPageUrl + '|' + pathStepsOf(st.lesson)[st.idx].key]) { hienThapDen(false); return; }
       if (next) openPathStep(st.levelId, st.lesson, pathStepsOf(st.lesson).indexOf(next));
       else { pathState = null; updatePathBar(); showResultsPractice(st.levelId, st.lesson); }
+    });
+    if ($('#pbHoi')) $('#pbHoi').addEventListener('click', function () {
+      var st = pathState;
+      if (st && window.HoiCo) window.HoiCo.mo({ bai: st.lesson.fullPageUrl, tenBai: (PRACTICE_LEVEL_LABEL[st.levelId] || st.levelId) + ' · Bài ' + st.lesson.number, buoc: pathStepsOf(st.lesson)[st.idx].title });
     });
     $('#pbMap').addEventListener('click', function () {
       var st = pathState;
@@ -14118,6 +14125,7 @@
 
   // Cho "📅 Hom nay em on gi" (public/js/on-hom-nay.js): dung lai DUNG cac ham cua trang (lich on SRS,
   // the ngu phap, du lieu bai, ngay hoc, nhiem vu) — khong chep lai logic.
+  window.HyvDangNhap = function () { openAuthModal('login'); }; // hoi-co.js: khach bam "Hoi co"
   window.HyvHomNay = {
     srsAll: srsAll, srsAnswer: srsAnswer, srsFillDetails: srsFillDetails, srsRecallMatch: srsRecallMatch,
     srsPyParse: srsPyParse, srsStats: srsStats,

@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="/css/admin-giu-chan.css">
 <link rel="stylesheet" href="/css/admin-khoa-hoc.css">
 <link rel="stylesheet" href="/css/admin-de-on.css">
+<link rel="stylesheet" href="/css/admin-hoi-dap.css">
 </head>
 <body class="admin-body">
 
@@ -63,6 +64,7 @@
     <button type="button" class="tr-tab" data-tab="hvc" role="tab" aria-selected="false">🎯 Học vs Chơi</button>
     <button type="button" class="tr-tab" data-tab="bct" role="tab" aria-selected="false">📋 Báo cáo tuần</button>
     <button type="button" class="tr-tab" data-tab="gc" role="tab" aria-selected="false">📈 Giữ chân</button>
+    <button type="button" class="tr-tab" data-tab="hd" role="tab" aria-selected="false">💬 Hỏi đáp <span class="gy-dem" id="hdTabDem" hidden>0</span></button>
     <button type="button" class="tr-tab" data-tab="gopy" role="tab" aria-selected="false">💬 Góp ý <span class="gy-dem" id="gyTabDem" hidden>0</span></button>
     <button type="button" class="tr-tab" data-tab="qmk" role="tab" aria-selected="false">🔑 Quên mật khẩu <span class="gy-dem" id="qmkTabDem" hidden>0</span></button>
     <button type="button" class="tr-tab" data-tab="ntin" role="tab" aria-selected="false">🌾 Tin nhắn nông trại <span class="gy-dem" id="ntinTabDem" hidden>0</span></button>
@@ -150,6 +152,9 @@
   <!-- Giu chan: hoc sinh co quay lai, dang nghi bao lau, hay dung o buoc nao (so lieu chung, khong co ten): GET /api/admin/giu-chan (giu-chan.js) -->
   <div id="trGiuChan" hidden></div>
 
+  <!-- Hoi dap trong bai: cau hoi hoc sinh gui tu nut "Hoi co" (hoi-co.js) -->
+  <div id="trHoiDap" hidden></div>
+
   <!-- Gop y cua hoc sinh -->
   <div id="trGopY" hidden></div>
 
@@ -178,6 +183,7 @@
 <script src="/js/admin-giu-chan.js"></script>
 <script src="/js/admin-thong-bao.js"></script>
 <script src="/js/admin-de-on.js"></script>
+<script src="/js/admin-hoi-dap.js"></script>
 <script src="/js/admin-khoa-hoc.js"></script>
 </body>
 </html>

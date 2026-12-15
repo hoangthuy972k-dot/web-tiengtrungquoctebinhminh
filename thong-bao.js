@@ -420,6 +420,19 @@ module.exports = function (app, o) {
     } catch (e) { console.error('Thong bao: bao bai da cham loi —', e.message); return 'loi'; }
   }
 
+  // Co tra loi cau hoi em hoi trong bai (hoi-co.js) — dung loai 'cham' (co phan hoi viec hoc cua em), 1 tin / cau hoi.
+  // x: { id, tenBai, tl, url }
+  async function coTraLoi(uid, x) {
+    try {
+      await chuanBi();
+      if (!bat() || !cfg.cham || !x || !x.id) return 'tat';
+      if (!(await duocGui(uid, 'cham')) || !(await subCua(uid)).length) return 'tat';
+      if (!(await giuKhoa(uid, 'hoi:' + x.id))) return 'trung';
+      return await guiChoEm(uid, { loai: 'cham', gom: 'hoi:' + x.id, title: '💬 Cô đã trả lời câu hỏi của em',
+        body: cat((x.tenBai ? x.tenBai + ' — ' : '') + x.tl, 120), tag: 'hoi-' + x.id, url: x.url || '/', ttl: 86400 });
+    } catch (e) { console.error('Thong bao: bao co tra loi loi —', e.message); return 'loi'; }
+  }
+
   // Hom nay em da hoc chua: sao hoc (gio hoc, cau dung, tro choi, nhiem vu) — chi mo web (sao "vao web") khong tinh
   function daHoc(s, day) {
     if (!s || s.day !== day) return false;
@@ -998,7 +1011,7 @@ module.exports = function (app, o) {
     res.json({ ok: true, lop: lop.name, hs: ids.length, hsNhan, may, mayOk: ok });
   }));
 
-  const api = { initTable: chuanBi, baiMoi, daCham, moiPhut, nhacToi, tuMoiNgay, tongKetTuan, emailQuay, ngayHocCuoi, chonTu, guiHangCho, gioYen, daHoc, _cfg: () => cfg };
+  const api = { initTable: chuanBi, baiMoi, daCham, coTraLoi, moiPhut, nhacToi, tuMoiNgay, tongKetTuan, emailQuay, ngayHocCuoi, chonTu, guiHangCho, gioYen, daHoc, _cfg: () => cfg };
   o.thongBao = api; // khoa-hoc.js / server.js goi qua HOC_THEM_DEPS.thongBao
   return api;
 };

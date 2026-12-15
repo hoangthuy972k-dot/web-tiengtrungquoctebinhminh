@@ -1,0 +1,99 @@
+% ten: 李月 大卫 玛丽 王方 谢朋 谢老师
+#7.1
+G [请|qǐng]问，您是李老师吗？
+G 今天十月八[号|hào]。
+G [今天|jīntiān]是五月一号。
+G 我[问|wèn]李老师，“家”字怎么写。
+G 今天是十二[月|yuè]二十五号。
+G [请|qǐng]问，你会说汉语吗？
+C 玛丽：[请]问，今天是几[月]几号？　王方：[今天]是十一月三[号]。　玛丽：谢谢！　王方：[不客气]。你会说汉语！你是哪国人？　玛丽：我是美国人。 || 问,岁
+X 请问/，/您/是/谢老师/吗 # 请问 đứng đầu câu để hỏi lịch sự; sau đó là câu hỏi có/không với 吗.
+X 今天/是/三/月/八/号 # Ngày tháng: tháng (三月) trước, ngày (八号) sau, ngược với tiếng Việt.
+X 大卫/问/王方/今天/几/号 # 问 + người được hỏi (王方) + điều muốn hỏi (今天几号).
+X 请问/，/你/的/汉语/老师/是/谁 # 请问 đứng đầu; 你的汉语老师 làm chủ ngữ, 谁 ở chỗ của câu trả lời.
+D Hôm nay là ngày gì?
+¶ 大卫是美国学生，玛丽是他的同学。大卫问玛丽：“请问，今天几月几号？”玛丽：“今天十月十二号。”大卫：“谢谢你！”玛丽：“不客气。”
+¶ 大卫：“玛丽，谢老师的女儿多大了？”玛丽：“她女儿今天十三岁了！”大卫：“今天？十三岁了？”玛丽：“是，今天十三岁了。”
+¶ 大卫：“谢老师今年多大了？”玛丽：“谢老师今年四十一岁。”
+? Hôm nay là ngày mấy tháng mấy? :: 十月十三号 ;; *十月十二号 ;; 十二月十号 # Đoạn 1: 今天十月十二号; 13 là tuổi con gái thầy Tạ.
+? Vì sao Đại Vệ ngạc nhiên hỏi lại “今天？十三岁了？”? :: *Vì hôm nay đúng là ngày con gái thầy Tạ tròn 13 tuổi ;; Vì thầy Tạ mới 13 tuổi ;; Vì Mary không biết hôm nay ngày mấy # Đoạn 2: 今天十三岁了 nghĩa là hôm nay bé vừa tròn 13 tuổi, tức là sinh nhật bé.
+?? 大卫问谢老师今天几号。 :: S # Đoạn 1: Đại Vệ hỏi Mary, không phải hỏi thầy Tạ.
+?= Con gái thầy Tạ sinh vào ngày mấy tháng mấy? Gõ bằng chữ Hán. => 十月十二号 # Hôm nay (10/12) bé vừa tròn 13 tuổi, vậy sinh nhật bé là ngày 12 tháng 10.
+?~ Đại Vệ hỏi ai về ngày hôm nay? Trả lời bằng tiếng Trung. => 他问玛丽。 :: [玛丽] # Đoạn 1: 大卫问玛丽.
+?~ Năm nay thầy Tạ bao nhiêu tuổi? Trả lời bằng tiếng Trung. => 谢老师今年四十一岁。 :: [四十一] # Đoạn 3: 谢老师今年四十一岁.
+S 今天号十。 => 今天十号。 / 今天是十号。 # Tiếng Việt nói “ngày mười”; tiếng Trung số đứng TRƯỚC 号: 十号.
+S 今天是八号九月。 => 今天是九月八号。 # Tiếng Trung nói tháng trước, ngày sau: 九月八号.
+S 今天是号几？ => 今天{是|}几号？ # Hỏi ngày: 几 đứng trước 号 (几号), không nói 号几 như “ngày mấy”.
+V Đặt câu hỏi cho ngày tháng, dùng 几月几号 :: 今天是六月一号。 => 今天{是|}几月几号？ # Thay 六 bằng 几 và 一 bằng 几: 几月几号.
+V Thêm 请问 để hỏi lịch sự hơn :: 您是王老师吗？ => 请问，您是王老师吗？ # 请问 (cho hỏi) đặt ở đầu câu.
+T Cho hỏi, bạn là Vương Phương phải không? => 请问，你是王方吗？ # “Cho hỏi” là 请问; “… phải không” dùng 吗.
+T Hôm nay là ngày 20 tháng 11. => 今天{是|}十一月二十号。 # Tháng trước, ngày sau: 十一月二十号.
+T Tôi hỏi Mary, Mary hỏi David. => 我问玛丽，玛丽问大卫。 # 问 + người được hỏi.
+T Tôi hỏi cô Lý chữ “月” đọc thế nào. => 我问李老师“月”字怎么读。 # 问 + 李老师 + điều muốn hỏi (“月”字怎么读).
+W Viết đoạn hỏi đáp với một bạn: hỏi lịch sự hôm nay là ngày mấy tháng mấy, rồi cảm ơn. :: 请问,今天,几,月,号,谢谢
+
+#7.2
+G 王方，[星期|xīngqī]五是几号？
+G [昨天|zuótiān]是五月二十号吗？
+G [明天|míngtiān]是十一月一号，星期六。
+G 今天星期二，[昨天|zuótiān]星期几？
+G 昨天是二号，[明天|míngtiān]是几号？
+G 请问，明天是[星期|xīngqī]几？
+C 玛丽：今天[星期]几？　大卫：今天星期三。　玛丽：[昨天]是几号？　大卫：昨天十月九[号]。　玛丽：[明天]是十月十一号吗？　大卫：[是]，明天星期四。 || 岁,问
+X 昨天/是/星期/几 # Hỏi thứ: 星期几; 几 đứng sau 星期.
+X 昨天/不/是/星期一 # Phủ định ngày, thứ dùng 不是.
+X 今天/是/九月/三十/号/，/星期/二 # Ngày tháng trước, thứ sau; tháng trước ngày.
+X 请问/，/明天/是/几/号 # 请问 đầu câu; hỏi ngày: 几号.
+D Ngày 18 là thứ mấy?
+¶ 今天是十月十五号，星期三。大卫问他的中国同学王方：“王方，昨天是星期一吗？”王方：“不是，昨天是星期二。”
+¶ 大卫：“明天呢？明天是几号？”王方：“明天是十月十六号，星期四。”
+¶ 王方：“大卫，你问几号做什么？”大卫：“十月十八号我妈妈五十岁了！”王方：“十八号是星期六。”大卫：“我妈妈是美国人，她今年四十九岁。谢谢你！”王方：“不客气！”
+? Hôm qua là ngày mấy? :: *十月十四号 ;; 十月十六号 ;; 十月十三号 # Hôm nay là 15 thì hôm qua là 14; 16 là ngày mai.
+? Vì sao Đại Vệ hỏi nhiều về ngày? :: *Vì ngày 18 mẹ anh ấy tròn 50 tuổi ;; Vì ngày mai anh ấy có bài kiểm tra ;; Vì Vương Phương hỏi anh ấy # Đoạn 3: 十月十八号我妈妈五十岁了.
+?? 大卫说昨天是星期二。 :: S # Đoạn 1: Đại Vệ hỏi 昨天是星期一吗; Vương Phương mới là người nói hôm qua là thứ Ba.
+?= Ngày 20 tháng 10 là thứ mấy? Gõ bằng chữ Hán. => 星期一 # Ngày 18 là thứ Bảy, 19 là Chủ nhật, nên 20 là thứ Hai (星期一).
+?~ Hôm nay là thứ mấy? Trả lời bằng tiếng Trung. => 今天{是|}星期三。 :: [星期三] # Đoạn 1: 今天是十月十五号，星期三.
+?~ Ngày 18 tháng 10, mẹ Đại Vệ bao nhiêu tuổi? Trả lời bằng tiếng Trung. => 她五十岁了。 :: [五十] # Đoạn 3: 十月十八号我妈妈五十岁了.
+S 今天是二星期。 => 今天{是|}星期二。 # Thứ trong tuần: 星期 + số (星期二), không đặt số trước 星期.
+S 明天星期五不是。 => 明天不是星期五。 # 不是 đứng trước phần được phủ định: 不是星期五.
+S 今天是星期几号？ => 今天{是|}星期几？ / 今天{是|}几号？ # Hỏi thứ là 星期几, hỏi ngày là 几号; không ghép thành 星期几号.
+V Đặt câu hỏi cho thứ, dùng 星期几 :: 明天是星期五。 => 明天{是|}星期几？ # Thay 五 bằng 几: 星期几.
+V Đổi 今天 thành 明天 và sửa ngày cho đúng :: 今天是六月九号。 => 明天是六月十号。 # Ngày mai là ngày sau hôm nay một ngày: 九号 thành 十号.
+T Hôm nay là thứ Hai. => 今天{是|}星期一。 # Chú ý: “thứ Hai” của tiếng Việt là 星期一 (ngày đầu tuần), không phải 星期二.
+T Hôm qua là ngày mấy? => 昨天{是|}几号？ # “Ngày mấy” là 几号.
+T Ngày mai là thứ Bảy, ngày 15 tháng 3. => 明天{是|}星期六，三月十五号。 / 明天{是|}三月十五号，星期六。 # “Thứ Bảy” là 星期六; ngày tháng viết tháng trước, ngày sau.
+T Hôm qua không phải là thứ Năm. => 昨天不是星期四。 # “Thứ Năm” là 星期四; phủ định dùng 不是.
+W Viết về hôm qua, hôm nay và ngày mai: ngày mấy tháng mấy, thứ mấy. :: 昨天,今天,明天,星期,月,号
+
+#7.3
+G 星期六我不[去|qù]学校。
+G 李老师的[学校|xuéxiào]很大。
+G 大卫，你[看|kàn]汉语书吗？
+G 我有很多汉语[书|shū]。
+G 昨天我去[学校|xuéxiào]看李老师。
+G 星期五你[去|qù]谁家？
+C 大卫：王方，明天[星期]几？　王方：明天星期五。　大卫：你[去]学校吗？　王方：去，我去[学校]写汉字。你呢？　大卫：我去谢朋家，他有很多汉语[书]。我去他家[看]书。 || 号,岁
+X 你/星期六/去/学校/吗 = 星期六/你/去/学校/吗 # Thời gian 星期六 đứng trước hoặc sau chủ ngữ, nhưng phải trước động từ 去.
+X 我/去/朋友/家/看/书 # 去 + nơi đến + việc làm: 去朋友家看书.
+X 大卫/明天/不/去/学校 = 明天/大卫/不/去/学校 # 明天 trước hoặc sau chủ ngữ; 不 đứng trước 去.
+X 她/去/学校/做/什么 # Hỏi mục đích: 去 + nơi đến + 做什么.
+D Thứ Bảy đi đâu?
+¶ 今天是十一月七号，星期五。玛丽问大卫：“明天你去学校吗？”大卫：“不去，我去谢朋家。谢朋有很多汉语书，我去他家看书。你呢？”
+¶ 玛丽：“我明天去李老师家。李老师的中国菜很好吃，我去她家做菜。”
+¶ 王方：“我明天去学校写汉字。我会读很多汉字，不会写。玛丽，李老师明天去学校吗？”玛丽：“她不去学校，我去她家！”
+? Ngày mai Đại Vệ đi đâu? :: *Nhà Tạ Bằng ;; Trường học ;; Nhà cô Lý # Đoạn 1: 不去，我去谢朋家.
+? Vì sao Đại Vệ đến nhà Tạ Bằng? :: *Vì Tạ Bằng có nhiều sách tiếng Trung ;; Vì Tạ Bằng biết nấu món Trung Quốc ;; Vì Tạ Bằng là giáo viên của anh ấy # Đoạn 1: 谢朋有很多汉语书，我去他家看书.
+?? 玛丽明天去学校。 :: S # Đoạn 2: Mary ngày mai đến nhà cô Lý.
+?= Ngày mai là ngày mấy tháng mấy? Gõ bằng chữ Hán. => 十一月八号 / 八号 # Hôm nay là 7 tháng 11 nên ngày mai là 8 tháng 11.
+?~ 玛丽去李老师家做什么？ => 她去李老师家做菜。 :: [做菜|做中国菜] # Đoạn 2: 我去她家做菜.
+?~ Ngày mai ai đến trường? Trả lời bằng tiếng Trung. => 王方{明天|}去学校。 :: [王方] # Đoạn 3: Vương Phương nói 我明天去学校写汉字.
+S 我去学校明天。 => 我明天去学校。 / 明天我去学校。 # Thời gian (明天) phải đứng TRƯỚC động từ, không đặt cuối câu như tiếng Việt.
+S 他去看书学校。 => 他去学校看书。 # Đi đâu làm gì: 去 + nơi đến (学校) + việc làm (看书).
+S 明天你去不学校？ => 明天你去学校吗？ / 你明天去学校吗？ # 不 không đứng giữa động từ và nơi đến; hỏi có/không thì dùng 吗 cuối câu.
+V Đặt câu hỏi cho mục đích, dùng 做什么 :: 王方去谢朋家看书。 => 王方去谢朋家做什么？ # Thay việc làm 看书 bằng 做什么.
+V Nối hai câu thành một câu (去 + nơi đến + việc làm) :: 玛丽去朋友家。玛丽做中国菜。 => 玛丽去朋友家做中国菜。 # Chủ ngữ chung nói một lần; 去朋友家 trước, việc làm 做中国菜 sau.
+T Ngày mai cô Lý không đến trường. => 明天李老师不去学校。 / 李老师明天不去学校。 # 明天 trước động từ; 不 + 去 + 学校.
+T Bạn đọc sách gì? => 你看什么书？ # “Đọc sách” là 看书; “sách gì” là 什么书.
+T Thứ Sáu tôi đến nhà Tạ Bằng đọc sách. => 星期五我去谢朋家看书。 / 我星期五去谢朋家看书。 # Thời gian trước động từ; 去 + nơi đến + việc làm.
+T Trường của bạn có lớn không? => 你{的|}学校大吗？ / 你们{的|}学校大吗？ # Vị ngữ tính từ 大; hỏi có/không thêm 吗.
+W Viết về kế hoạch ngày mai: ngày mấy, thứ mấy, em đi đâu, làm gì. :: 明天,星期,去,学校,看,书

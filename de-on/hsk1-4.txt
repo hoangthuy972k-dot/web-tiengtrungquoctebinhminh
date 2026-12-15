@@ -1,0 +1,81 @@
+% it
+% ten: 李月 大卫 玛丽 王方 谢朋
+% Bài khóa 1 chỉ thêm 她 谁 的 汉语 (chưa có 他、呢) nên không soạn bài đọc; bài khóa 2 thêm 哪 呢 他 同学 朋友, bài đọc ở bài khóa 3.
+#4.1
+G [她|tā]是王方，她是中国学生。
+G 你的老师是[谁|shéi]？
+G 李月是王方[的|de]汉语老师。
+G 她是[汉语|Hànyǔ]老师，不是学生。
+G [谁|shéi]是李月？——我是李月。
+G [她|tā]叫什么名字？她是美国人吗？
+C 王方：玛丽，她是[谁]？　玛丽：她是我的[汉语]老师，她[叫]李月。　王方：李老师是[中国]人吗？　玛丽：是。　王方：李老师，您[好]！ || 的,再见
+X 她/是/谁/的/老师 # 谁的 + danh từ hỏi “của ai”: 谁的老师; có từ để hỏi thì không thêm 吗.
+X 她/的/汉语/老师/是/中国人 # 她的 đứng trước 汉语老师 (giáo viên tiếng Trung của cô ấy); vị ngữ 是中国人.
+X 谁/是/你/的/汉语/老师 = 你/的/汉语/老师/是/谁 # 谁 đứng đầu hoặc cuối câu đều được; 你的 đứng trước 汉语老师.
+X 她/不/是/我/的/学生 # 不 trước 是; 我的 đứng trước danh từ 学生.
+S 她是谁吗？ => 她是谁？ # Câu đã có từ để hỏi 谁 thì không thêm 吗.
+S 李月是我老师的汉语。 => 李月是我的汉语老师。 # Tiếng Việt nói “giáo viên tiếng Trung của tôi”; tiếng Trung đặt người sở hữu trước: 我的 + 汉语老师.
+S 王方是学生的我。 => 王方是我的学生。 # “Học sinh của tôi” là 我的学生: 我的 đứng TRƯỚC danh từ, ngược với tiếng Việt.
+V Đặt câu hỏi cho phần tên 李月, dùng 谁 :: 她是李月。 => 她是谁？ # Thay tên người bằng từ để hỏi 谁, giữ nguyên vị trí; không thêm 吗.
+V Nối hai câu thành một câu, dùng 我的 :: 她是老师。我是她的学生。 => 她是我的老师。 # Cô ấy là giáo viên, tôi là học sinh của cô ấy, nghĩa là cô ấy là giáo viên của tôi: 我的老师.
+T Cô ấy không phải là giáo viên của tôi. => 她不是我的老师。 # “Của tôi” là 我的, đứng trước 老师; phủ định dùng 不是.
+T Ai là giáo viên tiếng Trung của Mary? => 谁是玛丽的汉语老师？ / 玛丽的汉语老师是谁？ # “Của Mary” là 玛丽的; “giáo viên tiếng Trung” là 汉语老师; 谁 đứng đầu hoặc cuối câu.
+T Giáo viên tiếng Trung của tôi là người Mỹ. => 我的汉语老师是美国人。 # 我的汉语老师 làm chủ ngữ; quốc tịch dùng 是 + 美国人.
+T Cô ấy là học sinh của ai? => 她是谁的学生？ # “Của ai” là 谁的, đứng trước 学生.
+W Giới thiệu cô giáo tiếng Trung của em: cô tên là gì, là người nước nào, là giáo viên của ai. :: 她,谁,的,汉语,老师,叫
+
+#4.2
+G 大卫是[哪|nǎ]国人？
+G 我叫王方，你[呢|ne]？
+G [他|tā]叫大卫，他是美国人。
+G 玛丽是我的[同学|tóngxué]，她不是我的老师。
+G 谢朋是我的[朋友|péngyou]，他是中国人。
+G 他是谁？——他是我的[朋友|péngyou]大卫。
+C 谢朋：你好！我叫谢朋。你叫什么名字？　玛丽：我叫玛丽。　谢朋：你是[哪]国人？　玛丽：我是美国人。你[呢]？　谢朋：我是中国人。　玛丽：[他]是谁？　谢朋：他是我的[同学]，他叫大卫。　玛丽：大卫是[中国]人吗？　谢朋：不是，他是美国人。 || 谁,汉语
+X 王方/的/朋友/是/哪/国/人 # 哪 + 国 + 人 hỏi quốc tịch; 王方的 đứng trước 朋友.
+X 他/是/我/的/同学 # 我的 + 同学: bạn cùng lớp của tôi.
+X 她/是/美国人/，/你/呢 # Nói về cô ấy trước, rồi hỏi lại bằng 你呢 (còn bạn?).
+X 她/是/我/的/朋友/，/不/是/我/的/同学 # Khẳng định trước (是我的朋友), phủ định sau (不是我的同学).
+S 你是哪国人吗？ => 你是哪国人？ # Câu đã có từ để hỏi 哪 thì không thêm 吗.
+S 你是人哪国？ => 你是哪国人？ # Tiếng Việt nói “người nước nào”; tiếng Trung đặt 哪国 trước 人.
+S 我是中国人，呢你？ => 我是中国人，你呢？ # 呢 đứng SAU danh từ / đại từ: 你呢 (còn bạn?).
+V Rút gọn câu hỏi thứ hai, dùng 呢 :: 我叫大卫。你叫什么名字？ => 我叫大卫，你呢？ # Câu hỏi giống câu vừa nói thì chỉ cần 你 + 呢.
+V Đặt câu hỏi cho phần quốc tịch, dùng 哪 :: 谢朋是中国人。 => 谢朋是哪国人？ # Thay 中国 bằng 哪国, giữ 人; không thêm 吗.
+T Bạn cùng lớp của bạn là người nước nào? => 你{的|}同学是哪国人？ # “Bạn cùng lớp của bạn” là 你的同学; “người nước nào” là 哪国人.
+T David là bạn cùng lớp của tôi. => 大卫是我{的|}同学。 # “Bạn cùng lớp” là 同学; 我的 đứng trước.
+T Tôi là học sinh, còn bạn? => 我是学生，你呢？ # “Còn bạn?” là 你呢.
+T Giáo viên tiếng Trung của anh ấy là người nước nào? => 他的汉语老师是哪国人？ # 他的 + 汉语老师 làm chủ ngữ; hỏi quốc tịch dùng 哪国人.
+W Viết một đoạn hỏi đáp với một bạn mới quen: hỏi tên, quốc tịch, hỏi lại bằng 呢, rồi giới thiệu một người bạn của em. :: 哪,呢,他,同学,朋友,是
+
+#4.3
+G 他是你[同学|tóngxué]吗？——不是，他是我朋友。
+G 王方是谁？她是谢朋的[朋友|péngyou]吗？
+G 我是中国人，你的朋友[呢|ne]？
+G [他|tā]不是老师，他是学生。
+G 你的朋友叫什么名字？是[哪|nǎ]国人？
+G [谁|shéi]是你的同学？
+C 谢朋：玛丽，你的朋友是[谁]？　玛丽：我的朋友是王方，她是中国人。　谢朋：大卫[呢]？他是你的朋友吗？　玛丽：他[不]是我的朋友，他是我的[同学]。他是美国人。　谢朋：你的汉语老师是[哪]国人？　玛丽：李老师是中国人。 || 名字,谢谢
+X 王方/是/你/的/朋友/吗 # Câu hỏi có/không: 王方是你的朋友 + 吗.
+X 我/的/同学/是/美国人/，/你/的/同学/呢 # Nói về bạn cùng lớp của mình trước, rồi hỏi lại: 你的同学呢.
+X 谁/是/谢朋/的/朋友 = 谢朋/的/朋友/是/谁 # 谁 đứng đầu hoặc cuối câu; 谢朋的 đứng trước 朋友.
+X 他/不/是/中国人/，/他/是/美国人 # 不是 phủ định, vế sau 是 nói cái đúng.
+D Bạn bè của Mary
+¶ 王方是中国学生，玛丽是她的同学，玛丽是美国人。
+¶ 王方：“玛丽，他是谁？”玛丽：“他叫大卫，他是我的朋友，不是我的同学。”王方：“他是哪国人？”玛丽：“他是美国人。”王方：“她呢？她是谁？”玛丽：“她是李老师，她是我的汉语老师。她是中国人。”
+¶ 王方：“谢朋呢？他是你的朋友吗？”玛丽：“谢朋是我的同学，他是中国人，他是李老师的学生。”
+? 大卫是玛丽的什么人？ :: 同学 ;; *朋友 ;; 老师 # Đoạn 2: 他是我的朋友，不是我的同学 — Đại Vệ là bạn của Mary.
+? Trong bài, ai KHÔNG phải là bạn cùng lớp của Mary? :: 王方 ;; *大卫 ;; 谢朋 # Vương Phương (đoạn 1) và Tạ Bằng (đoạn 3) đều là 同学 của Mary; Đại Vệ chỉ là 朋友.
+?? 谢朋是美国人。 :: S # Đoạn 3: Tạ Bằng là người Trung Quốc.
+?= Trong bài có mấy người là người Trung Quốc? Gõ số bằng chữ Hán. => 三 # Vương Phương, thầy cô Lý và Tạ Bằng là người Trung Quốc: 3 người. Mary và Đại Vệ là người Mỹ.
+?~ 李老师是谁的汉语老师？ => 她是玛丽的汉语老师。 :: [玛丽] # Đoạn 2: 她是我的汉语老师 — người nói là Mary.
+?~ Tạ Bằng là học sinh của ai? Trả lời bằng tiếng Trung. => 谢朋是李老师的学生。 :: [李老师|李月] # Đoạn 3: 他是李老师的学生.
+S 她不是我的同学，是朋友我。 => 她不是我的同学，{她|}是我的朋友。 # “Bạn của tôi” là 我的朋友: 我的 đứng trước 朋友.
+S 大卫是不我的朋友。 => 大卫不是我的朋友。 # 不 đứng trước 是: 不是, không nói 是不.
+S 李老师是哪人？ => 李老师是哪国人？ # Hỏi quốc tịch phải nói 哪国人, có chữ 国 ở giữa.
+V Đổi câu hỏi thứ hai thành câu hỏi rút gọn, dùng 呢 :: 他是你的同学吗？她是你的同学吗？ => 他是你的同学吗？她呢？ # Câu hỏi giống câu trước chỉ khác người, nên chỉ giữ 她 + 呢.
+V Thật ra Mary là bạn cùng lớp. Sửa câu dưới đây, dùng 不是……，是…… :: 玛丽是我的朋友。 => 玛丽不是我的朋友，{她|玛丽|}是我的同学。 # Phủ định cái sai (不是我的朋友), rồi nói cái đúng (是我的同学).
+T Mary là bạn của tôi, còn David? => 玛丽是我的朋友，大卫呢？ # “Còn David?” là 大卫呢; 我的 đứng trước 朋友.
+T Vương Phương là bạn cùng lớp của anh ấy à? => 王方是他的同学吗？ # “Của anh ấy” là 他的; câu hỏi có/không thêm 吗.
+T Bạn của Tạ Bằng là người Mỹ. => 谢朋的朋友是美国人。 # “Bạn của Tạ Bằng” là 谢朋的朋友; quốc tịch dùng 是 + 美国人.
+T Bạn của bạn là ai? => 你的朋友是谁？ / 谁是你的朋友？ # 你的朋友 + 是 + 谁; 谁 cũng đứng đầu câu được.
+W Giới thiệu hai người: một bạn cùng lớp và một người bạn không học cùng lớp với em (tên, quốc tịch). :: 他,她,的,同学,朋友,不是

@@ -1,0 +1,39 @@
+% it
+% ten: 李月 大卫 玛丽 王方 谢朋
+% Bài 1 chỉ dạy 你 好 您 你们 (bài khóa 1–3) và 对不起 没关系 (từ bài khóa 2). Chưa có 我、是、不、很、吗 nên mỗi bài khóa chỉ soạn G, X, S, V, T.
+#1.1
+G 大卫，[你好|nǐ hǎo]！
+G 李月：“[你|nǐ]好！”谢朋：“你好！”
+G 你[好|hǎo]，王方！——你好，玛丽！
+X 你好/，/玛丽 = 玛丽/，/你好 # Tên người được chào đứng trước hoặc sau 你好 đều được, ngăn bằng dấu phẩy.
+X 谢朋/，/你/好 = 你/好/，/谢朋 # Chào một bạn: 你 + 好; tên gọi 谢朋 đặt đầu hoặc cuối câu.
+S 好你！ => 你好！ # Tiếng Việt nói “chào bạn” nên hay đặt 好 lên trước; tiếng Trung nói 你好: 你 trước, 好 sau.
+S 你们好，李月！ => 李月，你好！ / 你好，李月！ # Chỉ chào MỘT người (李月) thì dùng 你, không dùng 你们 (các bạn).
+V Đổi thành lời chào lễ phép hơn, dùng 您 :: 你好，王方！ => 您好，王方！ / 王方，您好！ # Chào người lớn tuổi hoặc người mình kính trọng thì đổi 你 thành 您.
+T Chào Tạ Bằng! => 谢朋，你好！ / 你好，谢朋！ # “Chào + tên” là tên + 你好 hoặc 你好 + tên, ngăn bằng dấu phẩy.
+T — Chào Mary! — Chào Lý Nguyệt! => {玛丽，你好|你好，玛丽}！——{李月，你好|你好，李月}！ # Mỗi người chào lại người kia bằng 你好; tên đặt trước hay sau 你好 đều được.
+
+#1.2
+G [您|nín]好！——你好，谢朋！
+G 玛丽，王方，[你们|nǐmen]好！
+G 大卫：“李月，你好！”李月：“[你好|nǐ hǎo]，大卫！”
+G 你们好！——[您|nín]好！
+X 大卫/，/李月/，/你们/好 = 你们/好/，/大卫/，/李月 = 李月/，/大卫/，/你们/好 = 你们/好/，/李月/，/大卫 # Chào hai người trở lên dùng 你们好; tên người được chào đặt trước hoặc sau lời chào.
+X 您/好/，/王方 = 王方/，/您/好 # Lời chào lễ phép: 您 + 好; tên gọi đặt đầu hoặc cuối câu.
+S 您们好！ => 你们好！ # Không có 您们: 您 chỉ dùng cho MỘT người; chào nhiều người thì nói 你们好.
+S 好您，谢朋！ => 谢朋，您好！ / 您好，谢朋！ # 好 phải đứng SAU 您: 您好, không theo thứ tự “chào ông” của tiếng Việt.
+S 王方，玛丽，你好！ => 王方，玛丽，你们好！ / 你们好，王方，玛丽！ # Gọi hai người (王方 và 玛丽) thì phải dùng 你们好, không dùng 你好.
+V Đổi lời chào một người thành lời chào hai người, dùng 你们 :: 李月，你好！ => 李月，谢朋，你们好！ / 谢朋，李月，你们好！ / 你们好，李月，谢朋！ / 你们好，谢朋，李月！ # Thêm tên 谢朋 vào lời gọi, rồi đổi 你 thành 你们 vì chào hai người.
+T Chào các bạn! => 你们好！ # “Các bạn” là 你们, chào nhiều người thì nói 你们好.
+T Cháu chào ông ạ! — Chào cháu! => 您好！——你好！ # Cháu chào ông phải lễ phép nên dùng 您好; ông chào lại cháu dùng 你好.
+
+#1.3
+G [对不起|duìbuqǐ]，王方！
+G 对不起！——[没关系|méi guānxi]！
+G 大卫，对[不|bu]起！——没关系！
+G 谢朋：“玛丽，对不起！”玛丽：“没[关系|guānxi]！”
+X 对不起/，/李月 = 李月/，/对不起 # Lời xin lỗi 对不起 và tên người đặt trước hay sau đều được, ngăn bằng dấu phẩy.
+X 没关系/，/大卫 = 大卫/，/没关系 # Đáp lại lời xin lỗi là 没关系; tên người đặt trước hoặc sau.
+V Đổi lời chào thành lời xin lỗi, dùng 对不起 :: 玛丽，你好！ => 玛丽，对不起！ / 对不起，玛丽！ # Giữ tên 玛丽, thay 你好 bằng 对不起 (xin lỗi).
+T Xin lỗi Vương Phương! — Không sao! => {王方，对不起|对不起，王方}！——没关系！ # “Xin lỗi” là 对不起; “không sao” là 没关系.
+T Không sao đâu, Tạ Bằng! => 没关系，谢朋！ / 谢朋，没关系！ # “Không sao” là 没关系; tên gọi đặt đầu hoặc cuối câu.

@@ -1,0 +1,132 @@
+% ten: 王方 李月 谢朋
+#4.1
+G 今天是我妈妈的[生日|shēngrì]。
+G 大卫，生日[快乐|kuàilè]！
+G 这本书是我[给|gěi]你买的。
+G 这些水果是谁[送|sòng]的？
+G 这本书是王方[写|xiě]的。
+G 和朋友们在一起，我很[快乐|kuàilè]。
+C 今天是谢朋的[生日]。早上，王方[给]他打电话：“谢朋，生日[快乐]！”中午，李月[送]给他一本书，书的[颜色]很漂亮。谢朋说：“谢谢你们！” || 跑步,出院
+X 这/本/书/是/我/送/给/你/的 # Nhấn mạnh người tặng: 是 + 我送给你 + 的; 送给 + người nhận.
+X 这/个/杯子/是/谁/给/你/买/的 # 是……的 hỏi người làm; 给你 (cho bạn) đứng trước động từ 买.
+X 李月/给/王方/买/了/一/个/新/杯子 # 给 + người được nhận đứng trước động từ 买; 了 sau động từ, rồi đến 一个新杯子.
+X 明天/是/我/女儿/的/生日 = 我/女儿/的/生日/是/明天 # 我女儿的生日: định ngữ 我女儿 + 的 đứng trước 生日; hai vế hai bên 是 đổi chỗ được.
+D Sinh nhật Lý Nguyệt
+¶ 星期六是李月的生日，她今年二十岁。中午，她的同学们都来她家，大家都说：“李月，生日快乐！”李月的妈妈做了很多菜，大家一起吃饭。
+¶ 王方送给她两个杯子，是在学校前面的商店买的，一个六十五块。谢朋送给她一本书。李月问：“这本书是谁写的？”谢朋说：“是我爸爸写的。他是老师，也写书。”李月很高兴：“太谢谢你了！”
+¶ 大卫没有来。下午三点，大卫给李月打电话：“对不起，李月！我和爸爸妈妈在北京旅游，今天不能去你家。生日快乐！我给你买了一块手表，下个星期给你。”李月说：“谢谢你！你们旅游快乐！”
+? 王方送给李月的是什么？ :: *杯子 ;; 书 ;; 手表 # Đoạn 2: 王方送给她两个杯子. Sách là quà của Tạ Bằng, đồng hồ là quà Đại Vệ.
+? Cuốn sách Tạ Bằng tặng là do ai viết? :: *Bố của Tạ Bằng ;; Tạ Bằng ;; Lý Nguyệt # Đoạn 2: 是我爸爸写的 — bố Tạ Bằng là thầy giáo và cũng viết sách.
+?? 星期六大卫去了李月家。 :: S # Đoạn 3: 大卫没有来, anh ấy đang đi du lịch Bắc Kinh với bố mẹ và chỉ gọi điện chúc mừng.
+?= 王方送的两个杯子是多少钱？ => 一百三十块 / 一百三十 / 130块 / 130 # Mỗi cái 65 tệ, hai cái là 130 tệ.
+?~ 大卫现在在哪儿？ => 在北京。 :: [北京] # Đoạn 3: 我和爸爸妈妈在北京旅游.
+?~ 大卫给李月买了什么？ => 一块手表。 :: [手表] # Đoạn 3: 我给你买了一块手表.
+S 我给打电话他。 => 我给他打电话。 # 给 + người nhận đứng TRƯỚC động từ 打电话, không đặt người ở cuối như tiếng Việt “gọi điện cho anh ấy”.
+S 生日快乐你！ => 你生日快乐！ / 生日快乐！ # Lời chúc 生日快乐 đứng sau người được chúc hoặc đứng một mình, không thêm 你 ở cuối.
+S 明天是生日我妈妈。 => 明天是我妈妈的生日。 / 我妈妈的生日是明天。 # Định ngữ 我妈妈的 đứng TRƯỚC danh từ 生日.
+V Dùng 是……的 nhấn mạnh người mua :: 妈妈给我买了这个杯子。 => 这个杯子是妈妈给我买的。 / 这个杯子是我妈妈给我买的。 # Đưa 这个杯子 lên đầu, phần nhấn mạnh 妈妈给我买 đặt giữa 是 và 的.
+V Dùng 给 viết lại câu “gọi điện cho mẹ” :: 我打电话，打给妈妈。 => 我给妈妈打电话。 # 给 + người nhận + 打电话: 给妈妈 đứng trước động từ.
+T Chúc mừng sinh nhật mẹ! => 妈妈，生日快乐！ / 生日快乐，妈妈！ # Lời chúc sinh nhật là 生日快乐; gọi người trước hoặc sau đều được.
+T Cái cốc này là bạn học tặng tôi. => 这个杯子是{我|}同学送{给|}我的。 # Nhấn mạnh người tặng: 是 + 同学送给我 + 的.
+T Hôm qua tôi đã gọi điện cho bố. => 昨天我给爸爸打电话了。 / 我昨天给爸爸打电话了。 / 昨天我给爸爸打了{一个|个}电话。 / 我昨天给爸爸打了{一个|个}电话。 # 给爸爸 đứng trước 打电话; thời gian 昨天 đứng trước động từ.
+T Sinh nhật của con gái bạn là ngày mấy tháng mấy? => 你女儿的生日是几月几号？ / 你女儿生日是几月几号？ # Hỏi ngày: 几月几号, tháng trước ngày sau.
+W Kể về một lần sinh nhật đáng nhớ: sinh nhật của ai, ai đến, ai tặng gì, quà mua ở đâu. :: 生日,快乐,给,送,买,的
+
+#4.2
+G 下午三点，我去学校[接|jiē]女儿。
+G 今天[晚上|wǎnshang]我们去看电影吧。
+G 这个字怎么读？你去[问|wèn]一下老师吧。
+G 妈妈打电话的时候，是我[接|jiē]的。
+G 你[晚上|wǎnshang]几点睡觉？
+G 大卫[问|wèn]我：“你的生日是几号？”
+C 李月的女儿在学校学习。每天下午四点，李月去学校[接]她。今天李月工作很[忙]，是她[丈夫]去接的。[晚上]，李月[问]女儿：“今天在学校怎么样？”女儿说：“很好！” || 报纸,跑步
+X 今天/晚上/我/给/你/打/电话 = 我/今天/晚上/给/你/打/电话 # Thời gian 今天晚上 trước hoặc sau chủ ngữ; 给你 đứng trước 打电话.
+X 他/问/我/明天/去/不/去/北京 # 问 + người + câu hỏi chính phản 去不去.
+X 爸爸/每天/下午/都/去/学校/接/我 = 每天/下午/爸爸/都/去/学校/接/我 # 每天下午……都; đi đến nơi (去学校) rồi mới làm việc (接我).
+X 你/是/几/点/去/接/她/的 # Hỏi thời gian của việc đã xảy ra: 是 + 几点 + 去接她 + 的.
+D Cuộc gọi không để lại tên
+¶ 星期三上午，王方不在家，家里来了一个电话。电话是王方的儿子接的，他今年七岁。打电话的人说：“我是你妈妈的朋友。下午五点，我想请你妈妈吃饭。”
+¶ 晚上王方回来了，儿子说：“妈妈，上午有一个人给你打电话。”王方问：“他叫什么名字？”儿子说：“我没问。他说他是你的朋友，想请你下午五点吃饭。”王方说：“下午五点？现在都晚上七点了！”
+¶ 王方想了想，问儿子：“他说汉语吗？”儿子说：“他说汉语，他的汉语不太好。”王方说：“那是大卫！”她给大卫打电话，大卫说：“没关系，我们明天晚上一起吃饭吧！”
+? Ai nghe cuộc điện thoại buổi sáng? :: *Con trai Vương Phương ;; Vương Phương ;; Đại Vệ # Đoạn 1: 电话是王方的儿子接的.
+? Vì sao Vương Phương đoán được người gọi là Đại Vệ? :: *Vì người đó nói tiếng Trung chưa tốt ;; Vì người đó nói tên mình ;; Vì người đó gọi lúc năm giờ # Đoạn 3: con trai nói 他的汉语不太好; trong số bạn của cô, Đại Vệ là người Mỹ.
+?? 王方的儿子问了打电话的人叫什么名字。 :: S # Đoạn 2: con trai nói 我没问 (con không hỏi).
+?= Lúc Vương Phương về đến nhà thì đã qua giờ hẹn mấy tiếng? Gõ số. => 2 / 两 / 两个小时 / 2个小时 # Hẹn ăn lúc 5 giờ chiều, Vương Phương về lúc 7 giờ tối: đã qua 2 tiếng.
+?~ 打电话的人想请王方做什么？ => 请她吃饭。 :: [吃饭|吃] # Đoạn 1: 我想请你妈妈吃饭.
+?~ 大卫想什么时候和王方一起吃饭？ => 明天晚上。 :: [明天] # Đoạn 3: 我们明天晚上一起吃饭吧.
+S 他七点晚上回家。 => 他晚上七点回家。 / 晚上七点他回家。 # Thời gian lớn đứng trước, nhỏ đứng sau: 晚上七点, ngược với tiếng Việt “bảy giờ tối”.
+S 明天下午我没去接你。 => 明天下午我不去接你{了|}。 / 明天下午我不能去接你{了|}。 / 我明天下午不去接你{了|}。 # Việc ở tương lai (明天) phủ định bằng 不, không dùng 没.
+S 我每天下午接女儿在学校。 => 我每天下午{都|}去学校接女儿。 / 每天下午我{都|}去学校接女儿。 / 我每天下午{都|}在学校接女儿。 # Nơi chốn 在学校 / 去学校 đứng TRƯỚC động từ 接.
+V Dùng 是……的 nhấn mạnh người đi đón :: 昨天爸爸去学校接我。 => 昨天是爸爸去学校接我的。 / 昨天是爸爸去学校接的我。 # 是 đứng trước 爸爸 (phần nhấn mạnh), 的 ở cuối câu hoặc trước tân ngữ 我.
+V Thêm 一下 để lời đề nghị nhẹ nhàng hơn :: 你问老师吧。 => 你问一下老师吧。 / 你去问一下老师吧。 # 一下 đứng ngay sau động từ 问, trước tân ngữ 老师.
+T Tối hôm qua ai gọi điện cho bạn vậy? => 昨天晚上是谁给你打的电话？ / 昨天晚上谁给你打电话了？ / 昨天晚上是谁给你打电话的？ # Hỏi người làm việc đã xảy ra: 是谁……的; 给你 đứng trước 打电话.
+T Chiều mai bạn có thể đến trường đón con gái tôi không? => 明天下午你能去学校接我女儿吗？ / 你明天下午能去学校接我女儿吗？ # “Đón” là 接; 去学校 đứng trước 接我女儿.
+T Tôi không biết, bạn hỏi mẹ tôi đi. => 我不知道，你问{一下|}我妈妈吧。 # “Không biết” là 不知道; lời khuyên nhẹ dùng 吧 ở cuối.
+T Bảy giờ tối nay chúng ta cùng ăn cơm nhé. => 今天晚上七点我们一起吃饭吧。 / 我们今天晚上七点一起吃饭吧。 # 今天晚上七点: buổi trước, giờ sau, đứng trước động từ.
+W Kể về một cuộc điện thoại em nhận được: ai gọi, ai nghe máy, người đó hỏi gì, tối hôm đó em làm gì. :: 接,晚上,问,打电话,谁,的
+
+#4.3
+G 我[非常|fēicháng]喜欢这个电影。
+G 今天的电影七点[开始|kāishǐ]。
+G 李月是九岁的时候[开始|kāishǐ]跑步的。
+G 今天天气[非常|fēicháng]好，我们去踢足球吧。
+G 我学汉语学了两[年|nián]了。
+G 大卫[开始|kāishǐ]工作了，他每天都很忙。
+C 大卫是美国人，他[非常]喜欢中国。他[是]十八岁的[时候][开始]学习汉语的，现在学了五[年]了。他说：“我想在中国工作。” || 手表,出院
+X 你/是/几/岁/开始/跑步/的 # Hỏi thời điểm bắt đầu (việc đã xảy ra): 是 + 几岁 + 开始跑步 + 的.
+X 电影/下午/三点/开始 = 下午/三点/电影/开始 # Thời gian 下午三点 đứng trước động từ 开始, không đứng cuối câu.
+X 我/非常/喜欢/和/朋友/一起/踢/足球 # 非常 đứng trước 喜欢; 和朋友一起 đứng trước 踢足球.
+X 她/跑步/跑/了/五/年/了 # Động từ có tân ngữ + thời lượng: lặp động từ 跑步跑了 + 五年; 了 cuối câu: đến nay vẫn chạy.
+D Học đá bóng
+¶ 谢朋非常喜欢踢足球。他是八岁的时候开始踢足球的，今年他二十岁了。他的爸爸也非常喜欢运动，每天早上都去跑步。
+¶ 星期天下午，谢朋和同学们在学校踢足球。大卫问：“你们几点开始？”谢朋说：“三点开始，五点不踢了。你也来吧！”大卫说：“我不太会踢，我是上个月开始学的。”谢朋说：“没关系，你来吧！”
+¶ 三点二十，大卫来了。他问：“我能和你们一起踢吗？”谢朋说：“好啊！”大家一起踢足球，五点他们不踢了。大卫非常高兴，他说：“和你们一起踢足球太快乐了！下个星期天我也来！”
+? Tạ Bằng đá bóng được bao nhiêu năm rồi? :: *十二年 ;; 八年 ;; 二十年 # Đoạn 1: bắt đầu đá từ năm 8 tuổi, năm nay 20 tuổi: 12 năm.
+? Đại Vệ nói “我是上个月开始学的”, ý anh ấy là gì? :: *Anh ấy mới tập đá bóng nên đá chưa giỏi ;; Anh ấy không thích đá bóng ;; Anh ấy đã đá bóng nhiều năm # Câu trước là 我不太会踢; mới bắt đầu học từ tháng trước nên chưa giỏi.
+?? 谢朋的爸爸不喜欢运动。 :: S # Đoạn 1: 他的爸爸也非常喜欢运动，每天早上都去跑步.
+?= 大卫踢了多少分钟足球？ => 一百分钟 / 一百 / 100分钟 / 100 # Đại Vệ đến lúc 3 giờ 20 và đá đến 5 giờ: 100 phút.
+?~ 星期天下午他们在哪儿踢足球？ => 在学校。 :: [学校] # Đoạn 2: 谢朋和同学们在学校踢足球.
+?~ 大卫觉得和大家一起踢足球怎么样？ => 太快乐了。 :: [快乐|高兴] # Đoạn 3: 和你们一起踢足球太快乐了.
+S 我很非常喜欢他。 => 我非常喜欢他。 / 我很喜欢他。 # 很 và 非常 đều là “rất”, chỉ dùng một từ.
+S 电影开始七点。 => 电影七点开始。 # Thời gian 七点 đứng TRƯỚC động từ 开始, không để sau như tiếng Việt “bắt đầu lúc bảy giờ”.
+S 我学了汉语三年了。 => 我学汉语学了三年了。 / 我学了三年汉语了。 / 我学汉语三年了。 # Có tân ngữ thì lặp động từ (学汉语学了三年) hoặc đặt thời lượng trước tân ngữ (学了三年汉语).
+V Dùng 是……的 hỏi bạn bắt đầu học tiếng Trung khi nào :: 你开始学汉语了。 => 你是什么时候开始学汉语的？ / 你什么时候开始学汉语的？ # Hỏi thời điểm của việc đã xảy ra: 是 + 什么时候 + động từ + 的.
+V Thêm 开始 vào câu :: 我十岁的时候写汉字。 => 我十岁的时候开始写汉字。 / 我是十岁的时候开始写汉字的。 # 开始 + động từ: bắt đầu làm; đứng ngay trước 写汉字.
+T Phim bắt đầu lúc mấy giờ? => 电影几点开始？ / 电影什么时候开始？ # Thời gian (几点) đứng trước động từ 开始.
+T Bạn học tiếng Trung được mấy năm rồi? => 你学汉语学了几年了？ / 你学了几年汉语了？ / 你学汉语几年了？ # Thời lượng 几年 đứng sau động từ lặp lại hoặc trước tân ngữ; 了 cuối câu.
+T Hôm nay chúng tôi rất vui. => 今天我们非常高兴。 / 我们今天非常高兴。 / 今天我们很高兴。 / 我们今天很高兴。 # “Rất” là 非常 hoặc 很, đứng trước tính từ 高兴.
+T Bố tôi rất thích uống trà Trung Quốc. => 我爸爸非常喜欢喝中国茶。 / 我爸爸很喜欢喝中国茶。 # 非常/很 đứng trước 喜欢; “trà Trung Quốc” là 中国茶.
+W Kể về một sở thích của em: thích gì, bắt đầu từ năm mấy tuổi, đến nay được mấy năm, vì sao thích. :: 非常,开始,时候,年,喜欢,了
+
+#4.4
+G 你学汉语多[长|cháng]时间了？
+G 王方在北京住了[两|liǎng]年多了。
+G 李月[帮|bāng]我买了一本书。
+G 我给你们[介绍|jièshào]一下，这是我的同学大卫。
+G 电影[已经|yǐjīng]开始十分钟了。
+G 你能[帮|bāng]我看一下这个字吗？
+C 王方：大卫，你学汉语多[长]时间了？　大卫：[已经]一年多了。我的汉语老师[是]李月给我[介绍]的。　王方：我也想学，你能[帮]我问一下那个老师吗？ || 颜色,跑步
+X 李月/在/北京/住/了/多/长/时间 # Hỏi khoảng thời gian: động từ + 了 + 多长时间.
+X 我/来/给/你们/介绍/一下 # 给你们 (cho các bạn) đứng trước động từ 介绍; 一下 đứng sau động từ.
+X 我/已经/在/这个学校/工作/两年/了 = 我/在/这个学校/已经/工作/两年/了 # 已经……了; 已经 đứng trước 在这个学校 hoặc ngay trước 工作.
+X 王方/帮/妈妈/做/了/两/个/菜 # 帮 + người + việc: 帮妈妈做菜; 了 sau 做, rồi đến 两个菜.
+D Người khách không nói được tiếng Trung
+¶ 大卫今年二十五岁，是美国人。他是二十二岁的时候来北京的。他在一个饭店工作，这个工作是他的中国朋友谢朋帮他介绍的。大卫非常喜欢这个工作，他说：“在饭店工作，我能认识很多人，也能每天说汉语。”
+¶ 星期六晚上，饭店里来了一个美国人，他不会说汉语，饭店里的人都不知道他想吃什么。大卫说：“我来帮你们吧！”他问那个人想吃什么，那个人说想吃北京菜，也想喝中国茶。
+¶ 那个人非常高兴，他问大卫：“你的汉语非常好！你在中国多长时间了？”大卫说：“谢谢！我的汉语老师很好。”那个人说：“我下个月开始在北京工作，你能帮我介绍一个汉语老师吗？”大卫说：“好啊，我给你介绍我的老师李月吧。”
+? Công việc ở nhà hàng của Đại Vệ do ai giới thiệu? :: *Tạ Bằng ;; Lý Nguyệt ;; Người khách Mỹ # Đoạn 1: 这个工作是他的中国朋友谢朋帮他介绍的. Lý Nguyệt là cô giáo tiếng Trung của Đại Vệ.
+? Vì sao người khách người Mỹ rất vui? :: *Vì Đại Vệ giúp anh ấy nói với nhà hàng bằng tiếng Trung ;; Vì món ăn ở đây rẻ ;; Vì Đại Vệ là bạn học cũ của anh ấy # Đoạn 2–3: khách không biết tiếng Trung, Đại Vệ hỏi giúp khách muốn ăn gì nên khách rất vui.
+?? 那个美国人会说汉语。 :: S # Đoạn 2: 他不会说汉语.
+?= 大卫在北京住了几年了？ => 三年 / 三年了 / 三 / 3 # Đến Bắc Kinh năm 22 tuổi, năm nay 25 tuổi: 3 năm.
+?~ 那个美国人请大卫帮他做什么？ => 帮他介绍一个汉语老师。 :: [介绍] [老师] # Đoạn 3: 你能帮我介绍一个汉语老师吗？
+?~ 大卫为什么喜欢在饭店工作？ => 他能认识很多人，也能每天说汉语。 :: [认识|人] [汉语|说] # Đoạn 1: làm ở nhà hàng được quen nhiều người và ngày nào cũng nói tiếng Trung; cần nêu cả hai ý.
+S 他已经来北京两年。 => 他已经来北京两年了。 / 他来北京已经两年了。 # 已经 thường đi với 了 ở cuối câu: 已经……了.
+S 我介绍你一下，这是我朋友。 => 我给你介绍一下，这是我朋友。 / 我来介绍一下，这是我朋友。 # “Giới thiệu cho bạn” là 给你介绍; 介绍你 lại thành “giới thiệu bạn (với người khác)”.
+S 你帮一下我吧。 => 你帮我一下吧。 # Tân ngữ là đại từ (我) đứng ngay sau động từ, 一下 đứng sau: 帮我一下.
+V Dùng 已经……了 viết lại câu :: 李月在医院工作两年多。 => 李月已经在医院工作两年多了。 / 李月在医院已经工作两年多了。 / 李月在医院工作已经两年多了。 # 已经 đứng trước cụm động từ hoặc trước thời lượng; 了 ở cuối câu.
+V Dùng 多长时间 hỏi về khoảng thời gian :: 王方在北京住了三个月了。 => 王方在北京住了多长时间了？ / 王方在北京住了多长时间？ # Thay 三个月 bằng 多长时间; không thêm 吗.
+T Tôi đến Bắc Kinh đã hơn hai năm rồi. => 我来北京已经两年多了。 / 我已经来北京两年多了。 # “Hơn hai năm” là 两年多; 已经……了.
+T Để tôi giới thiệu một chút, đây là bố tôi. => 我{来|}介绍一下，这是我爸爸。 / 我给你们介绍一下，这是我爸爸。 / 我给你介绍一下，这是我爸爸。 # 介绍一下: giới thiệu một chút; 给 + người nghe đứng trước 介绍.
+T Bạn có thể giúp tôi gọi một chiếc taxi không? => 你能帮我叫{一个|个|}出租车吗？ # 帮 + người + việc: 帮我叫出租车; hỏi khả năng dùng 能……吗.
+T Bạn quen anh ấy bao lâu rồi? => 你认识他多长时间了？ / 你和他认识多长时间了？ # Hỏi khoảng thời gian: 多长时间 đứng sau động từ, 了 cuối câu.
+W Giới thiệu một người bạn hoặc thầy cô của em: quen nhau bao lâu rồi, ai giới thiệu, người đó đã giúp em việc gì. :: 已经,长,两,帮,介绍,认识

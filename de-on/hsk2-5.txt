@@ -1,0 +1,132 @@
+% ten: 王方 李月 谢朋
+#5.1
+G 李月不在家，她在[外面|wàimiàn]跑步。
+G 明天有朋友来，我要[准备|zhǔnbèi]一些水果。
+G 你不想去？那我们[就|jiù]在家看电视吧。
+G 你会做[鱼|yú]吗？
+G 你们[准备|zhǔnbèi]什么时候去北京旅游？
+G 我们[准备|zhǔnbèi]明天上午去医院看王老师。
+C 星期天中午，李月的丈夫问：“我们去[外面]吃饭吧？”李月说：“今天太热了，我们[就]在家吃吧。我昨天买了[鱼]，我做鱼，你[准备]米饭。”吃饭的时候，丈夫说：“我[觉得]你做的鱼太好吃了！” || 跑步,出院
+X 今天/我们/就/在/家/吃/吧 = 我们/今天/就/在/家/吃/吧 # 就 đứng sau chủ ngữ, trước cụm 在家吃: “thì cứ ăn ở nhà”.
+X 外面/太/热/了/，/我们/不/去/跑步/了 # 太……了 nói lý do; 不……了: thay đổi dự định, không đi nữa.
+X 你/准备/给/他/做/什么/菜 # 准备 + việc định làm; 给他 đứng trước động từ 做.
+X 他/最/爱/吃/妈妈/做/的/鱼 # 妈妈做的 làm định ngữ cho 鱼; 最 đứng trước động từ 爱.
+D Ăn ở nhà
+¶ 星期五下午，谢朋给王方打电话：“晚上我们去外面吃饭怎么样？学校旁边的饭店菜很好吃。”王方说：“我不想去外面吃，星期五外面人太多了。我们就在家吃吧。”
+¶ 谢朋问：“那你准备做什么菜？”王方说：“你最喜欢吃鱼，我就做鱼吧。”五点，王方去商店买了鱼和一些菜，鱼四十八块，菜二十块。她回家开始做饭。
+¶ 六点四十，谢朋回来了，大卫也和他一起来了。谢朋说：“大卫今天也没吃饭，我请他来我们家吃。”王方说：“没关系！我准备的菜很多。”三个人一起吃饭，大卫说：“我觉得你做的鱼最好吃！”
+? Vì sao Vương Phương không muốn ra ngoài ăn? :: *Vì tối thứ Sáu bên ngoài quá đông người ;; Vì cô ấy không thích cá ;; Vì cô ấy bị ốm # Đoạn 1: 星期五外面人太多了.
+? 晚上谁和谢朋一起回来了？ :: *大卫 ;; 李月 ;; 王老师 # Đoạn 3: 谢朋回来了，大卫也和他一起来了.
+?? 王方是上午去商店买鱼的。 :: S # Đoạn 2: 五点 (năm giờ chiều) cô ấy mới đi mua cá.
+?= 鱼和菜是多少钱？ => 六十八块 / 六十八 / 68块 / 68 # Cá 48 tệ + rau 20 tệ = 68 tệ.
+?~ 谢朋为什么请大卫来家里吃饭？ => 大卫今天也没吃饭。 :: [没吃饭|没吃] # Đoạn 3: 大卫今天也没吃饭，我请他来我们家吃.
+?~ 大卫觉得王方做的鱼怎么样？ => 最好吃。 :: [好吃] # Đoạn 3: 我觉得你做的鱼最好吃.
+S 我不想去吃外面。 => 我不想去外面吃{饭|}。 # Tiếng Việt nói “ăn ngoài”, tiếng Trung đặt nơi chốn trước động từ: 去外面吃.
+S 今天我准备了做鱼。 => 今天我准备做鱼。 / 我今天准备做鱼。 # 准备 + động từ là “định làm”, việc chưa làm nên không thêm 了.
+S 那就我们在家吃吧。 => 那我们就在家吃吧。 # 就 là phó từ, đứng SAU chủ ngữ 我们, trước động từ.
+V Dùng 就 nói “thì cứ…” :: 你不想去外面，我们在家吃吧。 => 你不想去外面，我们就在家吃吧。 / 你不想去外面，那我们就在家吃吧。 # 就 đứng sau chủ ngữ 我们, trước 在家吃.
+V Dùng 准备 hỏi người kia định làm gì :: 星期天你做什么？ => 星期天你准备做什么？ / 你星期天准备做什么？ # 准备 đứng trước động từ 做, nghĩa là “định”.
+T Hôm nay bên ngoài rất lạnh, chúng ta ăn ở nhà nhé. => 今天外面很冷，我们{就|}在家吃{饭|}吧。 # “Bên ngoài” là 外面; 在家 đứng trước 吃; rủ rê dùng 吧.
+T Tối nay mẹ định nấu món cá. => 今天晚上妈妈准备做鱼。 / 妈妈今天晚上准备做鱼。 # “Định” là 准备 + động từ; “nấu cá” là 做鱼.
+T Bạn không thích uống trà thì uống nước đi. => 你不喜欢喝茶，{那|}就喝水吧。 # 就 “thì” đứng trước động từ 喝; 吧 cuối câu làm lời khuyên.
+T Cá hôm nay là ai mua vậy? => 今天的鱼是谁买的？ # Hỏi người làm việc đã xảy ra: 是谁买的.
+W Cuối tuần nhà em ăn ở nhà hay ra ngoài ăn? Ai chuẩn bị, nấu món gì, em thích món nào nhất. :: 外面,准备,就,鱼,在家,最
+
+#5.2
+G 这[件|jiàn]衣服是我妈妈买的。
+G 你觉得这本书怎么样？——[还|hái]可以。
+G 下午你[可以|kěyǐ]来我家吗？
+G 这件衣服的颜色很[不错|búcuò]。
+G 今天[有点儿|yǒudiǎnr]热，我们不去跑步了。
+G 你[可以|kěyǐ]帮我看一下吗？
+C 星期六，王方和妈妈去商店给爸爸买衣服。王方看见一[件]，颜色很[不错]。妈妈说：“颜色是不错，[就]是有点儿小。”王方说：“我们[可以][问]一下有没有大的。” || 跑步,鱼
+X 这/件/衣服/的/颜色/还/可以 # 这件衣服的颜色 làm chủ ngữ; 还可以 = cũng tạm được.
+X 明天/我/可以/不/去/学校/吗 = 我/明天/可以/不/去/学校/吗 # 可以不 + động từ: được phép không làm; thời gian 明天 trước hoặc sau chủ ngữ.
+X 这/个/房间/有点儿/小/，/我们/去/旁边/那个/吧 # 有点儿 + tính từ (điều không vừa ý); 旁边那个 = cái phòng bên cạnh.
+X 这/本/书/很/不错/，/你/可以/看/一下 # 很不错 = khá hay; 可以 + 看一下: có thể xem thử.
+D Đi mua áo
+¶ 星期天上午，李月和王方一起去商店买衣服。李月看见一件衣服，颜色很漂亮，一百九十八块。她问王方：“你帮我看一下，这件怎么样？”王方说：“颜色很不错，就是有点儿长。”
+¶ 李月问：“有没有小一点儿的？”商店里的一个小姐说：“有，这件小的您可以看看。”小的颜色也很漂亮，一百五十块。李月说：“这件很好，我就买这件吧！”
+¶ 王方也想买衣服。她看了很多件，都不太喜欢。十二点，她们都有点儿累了，王方说：“我们去吃饭吧，下个星期我还来。”中午，她们在商店旁边的饭店吃饭，李月说：“今天谢谢你帮我看衣服，我请你吃饭！”
+? Vương Phương thấy chiếc áo đầu tiên thế nào? :: *Màu rất đẹp nhưng hơi dài ;; Màu không đẹp ;; Quá nhỏ # Đoạn 1: 颜色很不错，就是有点儿长.
+? Vì sao Vương Phương không mua áo? :: *Vì cô xem nhiều chiếc nhưng đều không thích lắm ;; Vì cô không mang tiền ;; Vì áo nào cũng quá nhỏ # Đoạn 3: 她看了很多件，都不太喜欢.
+?? 李月买的是小的那件衣服。 :: Đ # Đoạn 2: cô ấy hỏi áo nhỏ hơn, rồi mua chiếc nhỏ giá 150 tệ.
+?= Chiếc áo Lý Nguyệt mua rẻ hơn chiếc đầu tiên bao nhiêu tiền? => 四十八块 / 四十八 / 48块 / 48 # 198 tệ − 150 tệ = 48 tệ.
+?~ 中午她们在哪儿吃饭？ => 在商店旁边的饭店。 :: [饭店] # Đoạn 3: 她们在商店旁边的饭店吃饭.
+?~ 李月为什么请王方吃饭？ => 王方帮她看衣服了。 :: [帮|看] # Đoạn 3: 今天谢谢你帮我看衣服，我请你吃饭.
+S 这件衣服有点儿漂亮。 => 这件衣服很漂亮。 / 这件衣服非常漂亮。 # 有点儿 chỉ dùng cho điều không như ý (有点儿大, 有点儿累); khen đẹp thì dùng 很 / 非常.
+S 这件衣服一点儿大。 => 这件衣服有点儿大。 # “Hơi to” là 有点儿 + tính từ; 一点儿 đứng SAU tính từ khi so sánh (大一点儿).
+S 我买两件衣服了昨天。 => 昨天我买了两件衣服。 / 我昨天买了两件衣服。 # Thời gian 昨天 đứng trước động từ; 了 đặt ngay sau 买.
+V Dùng 有点儿 nói điều không vừa ý :: 这件衣服很大，我不想买。 => 这件衣服有点儿大，我不想买。 # 有点儿 + tính từ diễn tả điều hơi không như ý.
+V Dùng 可以 để xin phép :: 我想坐这儿。 => 我可以坐这儿吗？ # Xin phép: 我可以 + động từ + 吗.
+T Món này cũng được, chỉ là hơi nóng. => 这个菜还可以，就是有点儿热。 # “Cũng được” là 还可以; “chỉ là hơi…” là 就是有点儿…….
+T Mẹ tôi mua cho tôi hai chiếc áo mới. => {我|}妈妈给我买了两件新衣服。 # Lượng từ của 衣服 là 件; 给我 đứng trước 买.
+T Tôi có thể xem đồng hồ của bạn một chút không? => 我可以看一下你的手表吗？ # Xin phép dùng 可以……吗; 看一下 = xem một chút.
+T Bộ phim này cũng được, không hay lắm. => 这个电影还可以，不太好看。 # 还可以 = tạm được; “không… lắm” là 不太…….
+W Kể về một lần đi mua quần áo: đi với ai, thấy chiếc nào, màu thế nào, có vừa không, cuối cùng mua chiếc nào. :: 件,还,可以,不错,有点儿,就
+
+#5.3
+G 明天有汉语[考试|kǎoshì]，我要在家学习。
+G 这个电影很有[意思|yìsi]。
+G 王方[在|zài]房间里看书呢。
+G 大卫的汉语[考试|kǎoshì]是下个星期一。
+G 我不知道这个字的[意思|yìsi]，你可以问一下老师。
+G 下雨了，我们不去踢足球[了|le]。
+C 大卫：王方，今天去不去踢足球？　王方：我[有点儿]累，不去了。明天有汉语[考试]，我[在]看书[呢]。　大卫：你看的是什么书？　王方：汉字书。书里有十几个字，我不知道它们的[意思]。 || 鱼,出院
+X 他们/在/学校/前面/踢/足球/呢 # 在 + nơi chốn đứng trước động từ; 呢 cuối câu: việc đang diễn ra.
+X 你/知道/这/个/字/的/意思/吗 # 这个字的意思 làm tân ngữ của 知道; câu hỏi có/không nên có 吗.
+X 我/觉得/昨天/的/考试/还/可以 = 昨天/的/考试/我/觉得/还/可以 # 还可以 = tạm được; 昨天的考试 có thể đưa lên đầu câu làm chủ đề.
+X 今天/外面/有点儿/冷/，/我/不/去/跑步/了 # 有点儿冷 nói lý do; 不……了: đổi ý, không đi nữa.
+D Những chữ chưa học
+¶ 星期一上午，王方和大卫有汉语考试。考试九点开始，考一百二十分钟。汉语考试有听和说，也有读和写。
+¶ 下午，大卫给王方打电话：“今天去不去踢足球？”王方说：“不去了，我有点儿累。”大卫问：“你在家做什么呢？”王方说：“我在看书呢。上午考试的时候，有十几个字我不知道是什么意思，我想看看它们的意思。”
+¶ 大卫说：“我觉得今天的考试还可以。你不知道的字是哪些？”王方说了几个字，大卫说：“这些字我也不知道！我们一起去问一下王老师吧。”王老师说：“这些字我们下个星期学。”大卫和王方听了都很高兴。
+? Vì sao chiều hôm đó Vương Phương không đi đá bóng? :: *Vì cô hơi mệt và muốn xem lại những chữ không biết ;; Vì trời mưa ;; Vì cô phải đi làm # Đoạn 2: 我有点儿累, và cô đang xem sách để tìm nghĩa những chữ không biết.
+? Vì sao cuối cùng hai người đều vui? :: *Vì những chữ đó tuần sau lớp mới học ;; Vì thầy nói họ thi rất tốt ;; Vì Đại Vệ biết hết các chữ đó # Đoạn 3: thầy Vương nói 这些字我们下个星期学 — chữ chưa học nên không biết cũng không sao.
+?? 大卫知道王方不知道的那些字。 :: S # Đoạn 3: 这些字我也不知道 — Đại Vệ cũng không biết.
+?= Bài thi kết thúc lúc mấy giờ? Gõ giờ bằng chữ Hán. => 十一点 / {上午|}十一点{钟|} # Bắt đầu lúc 9 giờ, thi 120 phút (hai tiếng): 11 giờ.
+?~ 王方下午在家做什么？ => 她在看书。 :: [看书|书] # Đoạn 2: 我在看书呢.
+?~ 他们去问谁？ => 王老师。 :: [王老师|老师] # Đoạn 3: 我们一起去问一下王老师吧.
+S 爸爸在睡觉了。 => 爸爸在睡觉呢。 / 爸爸在睡觉。 # Việc đang làm: 在 + động từ (+ 呢), không dùng 了.
+S 这个字的意思什么？ => 这个字是什么意思？ / 这个字的意思是什么？ # Câu hỏi “nghĩa là gì” phải có động từ 是.
+S 明天我有考试汉语。 => 明天我有汉语考试。 / 我明天有汉语考试。 # “Thi tiếng Trung” là 汉语考试: định ngữ 汉语 đứng TRƯỚC 考试.
+V Dùng 在……呢 nói việc đang làm :: 妈妈做饭。 => 妈妈在做饭呢。 / 妈妈在做饭。 # 在 đứng trước động từ, 呢 ở cuối: việc đang diễn ra.
+V Dùng 不……了 nói đổi ý, không làm nữa :: 我下午去踢足球。 => 我下午不去踢足球了。 / 下午我不去踢足球了。 # 不 + động từ + 了: trước định làm, bây giờ không làm nữa.
+T Lúc bạn gọi điện, tôi đang xem tivi. => 你{给我|}打电话的时候，我在看电视{呢|}。 # “Lúc…” là ……的时候; việc đang làm dùng 在 + động từ.
+T Tôi không biết chữ này có nghĩa là gì. => 我不知道这个字是什么意思。 / 我不知道这个字的意思。 # 不知道 + câu hỏi nhỏ 这个字是什么意思.
+T Mấy hôm nay mẹ tôi hơi mệt. => 这几天我妈妈有点儿累。 / 我妈妈这几天有点儿累。 # “Hơi mệt” là 有点儿累; 这几天 đứng trước vị ngữ.
+T Bài thi hôm qua của bạn thế nào? => 你昨天的考试怎么样？ / 昨天的考试你觉得怎么样？ / 你觉得昨天的考试怎么样？ # Hỏi ý kiến: ……怎么样 hoặc 你觉得……怎么样; 昨天的考试 làm chủ ngữ hoặc tân ngữ.
+W Kể về một kỳ thi gần đây của em: thi môn gì, lúc nào, phần nào làm tốt, phần nào chưa tốt, có chữ nào không biết nghĩa không. :: 考试,意思,还,可以,有点儿,呢
+
+#5.4
+G 早上我喜欢喝一杯[咖啡|kāfēi]。
+G 早上跑步[对|duì]身体很好。
+G 吃饭[以后|yǐhòu]，我们去外面看看吧。
+G 你多吃[一点儿|yìdiǎnr]鱼吧。
+G [对|duì]，他是我的同学。
+G 他[已经|yǐjīng]跑了四十分钟了。
+C 大卫每天都喝三杯[咖啡]。医生说：“咖啡太多了，[对]身体不好。”大卫说：“我知道了，[以后]我每天[少]喝一点儿。”现在他每天喝一杯，他觉得身体好[多]了。 || 鱼,件
+X 多/吃/水果/对/身体/很/好 # Cấu trúc 对……好: 对身体 đứng trước 很好.
+X 吃饭/以后/我/想/喝/一/杯/咖啡 = 我/吃饭/以后/想/喝/一/杯/咖啡 # ……以后 (sau khi…) đứng SAU sự việc 吃饭; cụm này đứng đầu câu hoặc sau chủ ngữ.
+X 我/已经/喝/了/两/杯/茶/了 # 已经 đứng trước động từ; 了 sau động từ và cuối câu.
+X 晚上/喝/咖啡/对/身体/不/好 # Chủ ngữ là cả cụm 晚上喝咖啡; 对身体 đứng trước 不好.
+D Bốn cốc cà phê
+¶ 谢朋在一个大学工作，他每天都非常忙。早上，他喝一杯咖啡；中午，他喝一杯咖啡；下午，他还要喝两杯。他说：“不喝咖啡，我就想睡觉。”
+¶ 这个星期，谢朋晚上不能睡觉，眼睛也不太好。他去医院看医生。医生问：“你每天喝几杯咖啡？”谢朋说：“四杯。”医生说：“四杯太多了，这对你的身体不好。以后每天喝一杯吧，下午不要喝。”
+¶ 以后，谢朋每天早上喝一杯咖啡，下午喝水。他也开始跑步了，每天跑三十分钟。两个星期以后，他晚上能睡觉了，身体也好多了。谢朋很高兴，他给医生打电话说：“谢谢您！”
+? Vì sao Tạ Bằng uống nhiều cà phê? :: *Vì không uống thì anh ấy buồn ngủ ;; Vì cà phê rất rẻ ;; Vì bác sĩ bảo anh ấy uống # Đoạn 1: 不喝咖啡，我就想睡觉.
+? Vì sao Tạ Bằng đi khám bác sĩ? :: *Vì buổi tối anh ấy không ngủ được ;; Vì anh ấy bị đau chân ;; Vì anh ấy muốn mua thuốc # Đoạn 2: 晚上不能睡觉，眼睛也不太好.
+?? 现在谢朋下午也喝咖啡。 :: S # Đoạn 3: bây giờ chỉ uống một cốc buổi sáng, buổi chiều uống nước.
+?= Bây giờ mỗi ngày Tạ Bằng uống ít hơn trước mấy cốc cà phê? => 三杯 / 三 / 3 / 三杯咖啡 # Trước kia 4 cốc, bây giờ 1 cốc: ít hơn 3 cốc.
+?~ 医生说谢朋以后每天喝几杯咖啡？ => 一杯。 :: [一|1] # Đoạn 2: 以后每天喝一杯吧.
+?~ 谢朋每天跑步跑多长时间？ => 三十分钟。 :: [三十|30] # Đoạn 3: 每天跑三十分钟.
+S 你要喝少一点儿咖啡。 => 你要少喝一点儿咖啡。 / 你要少喝点儿咖啡。 # “Uống ít” là 少喝: 少 đứng TRƯỚC động từ, 一点儿 sau động từ.
+S 以后吃饭，我们去看电影吧。 => 吃饭以后，我们去看电影吧。 / 我们吃饭以后去看电影吧。 # “Sau khi ăn” là 吃饭以后: 以后 đứng SAU sự việc, ngược với tiếng Việt.
+S 他看了已经三本书。 => 他已经看了三本书{了|}。 # 已经 là phó từ, đứng TRƯỚC động từ 看.
+V Dùng 对……好 viết lại :: 每天跑步，身体很好。 => 每天跑步对身体很好。 # 对 + 身体 đứng trước 很好: tốt cho sức khỏe.
+V Dùng ……以后 nói “sau khi về nhà” :: 我回家，我给你打电话。 => 我回家以后给你打电话。 / 回家以后我给你打电话。 # Việc trước + 以后 + việc sau; bỏ chủ ngữ lặp lại.
+T Xem tivi nhiều quá không tốt cho mắt. => 电视看多了对眼睛不好。 / 看电视看多了对眼睛不好。 # Động từ + 多了 = làm quá nhiều; 对眼睛不好 = không tốt cho mắt.
+T Sau này sáng nào tôi cũng đi chạy bộ. => 以后我每天早上都去跑步。 / 我以后每天早上都去跑步。 / 以后每天早上我都去跑步。 # 以后 (sau này) đứng đầu câu hoặc sau chủ ngữ; 每天早上……都.
+T Đúng rồi, chiếc đồng hồ này là của bố tôi. => 对，这块手表是我爸爸的。 # 对 = đúng; lượng từ của 手表 là 块; 我爸爸的 = của bố tôi.
+T Sáng nay tôi đã uống hai cốc cà phê rồi. => 今天早上我已经喝了两杯咖啡{了|}。 / 我今天早上已经喝了两杯咖啡{了|}。 # 已经 trước động từ; “hai cốc” là 两杯.
+W Kể về một thói quen ăn uống của em: thích uống gì, mỗi ngày uống bao nhiêu, có tốt cho sức khỏe không, sau này em muốn thay đổi gì. :: 咖啡,对,以后,少,多,一点儿

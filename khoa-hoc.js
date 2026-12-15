@@ -211,6 +211,36 @@ function khoaBai(cap, so) {
   return ra;
 }
 
+// Tu dien cua ca cap (pinyin, nghia, Han Viet) — giai thich cau go chu / dien tu sau khi nop de on
+const TU_DIEN = new Map();
+const CAP_DUOI = { hsk3: ['hsk3', 'hsk2', 'hsk1'], hsk2: ['hsk2', 'hsk1'] };
+const TEN_CAP_TU = { hsk1: 'HSK 1', hsk2: 'HSK 2', hsk3: 'HSK 3' };
+function tuDien(cap) {
+  if (TU_DIEN.has(cap)) return TU_DIEN.get(cap);
+  const m = new Map();
+  for (const cd of CAP_DUOI[cap] || [cap]) for (let so = 1; so <= 40; so++) {
+    const f = path.join(PUB, 'js', (cd === 'hsk2' ? '' : cd + '-') + 'bai-' + so + '-data.js'); // HSK 2 cu: bai-N-data.js
+    if (!fs.existsSync(f)) continue;
+    try {
+      const sb = { window: {}, document: { addEventListener() {}, querySelector() { return null; } } };
+      vm.runInNewContext(fs.readFileSync(f, 'utf8') + '\n;this.__v = vocabData;', sb, { timeout: 3000 });
+      sb.__v.forEach((v) => { const zh = String(v.zh || '').trim(); if (zh && !m.has(zh)) m.set(zh, { py: String(v.py || ''), vn: String(v.vn || ''), hv: String(v.hv || ''), bai: (TEN_CAP_TU[cd] || cd) + ' · Bài ' + so }); });
+    } catch (e) { console.error('de-on: khong doc duoc tu dien', f, e.message); }
+  }
+  TU_DIEN.set(cap, m);
+  return m;
+}
+// Gan nghia tu cho dap an la 1 tu (go chu Han, dien tu)
+function themTu(cap, ds, dapAn) {
+  const td = tuDien(cap);
+  deOn.oCua(ds).forEach((x) => {
+    if (x.q || !(x.c.loai === 'G' || x.c.loai === 'C')) return;
+    const a = dapAn[x.ma], t = a && td.get(a.mau);
+    if (t) a.tu = t;
+  });
+  return dapAn;
+}
+
 // Nhan ngan gon cua 1 bai tap (trang hoc sinh, the trang chu, trang co giao deu dung)
 function tenBt(it) {
   if (it.loai === 'bai-web') return 'Học trên web: ' + nhanBai(it.bai) + (it.phan && it.phan.length ? ' — ' + it.phan.map((p) => TEN_PHAN[p] || p).join(', ') : '');
@@ -683,7 +713,7 @@ module.exports = function (app, o) {
     if (!f || !lop || f.buoi.lop !== lop.id || f.it.loai !== 'de-on') { res.status(404).json({ error: 'Không tìm thấy đề ôn này trong lớp của em.' }); return null; }
     return f;
   }
-  const ketQuaDe = (ds, tl, kq, them) => Object.assign({ tl, ct: kq.ct, phan: kq.phan, dung: kq.dung, tong: kq.tong, dapAn: deOn.dapAn(ds) }, them);
+  const ketQuaDe = (ds, tl, kq, them, cap) => Object.assign({ tl, ct: kq.ct, phan: kq.phan, dung: kq.dung, tong: kq.tong, dapAn: themTu(cap || 'hsk3', ds, deOn.dapAn(ds)) }, them);
   app.get('/api/khoa-hoc/de-on/:bt', o.requireAuth, o.asyncRoute(async (req, res) => {
     const f = await deCuaEm(req, res);
     if (!f) return;
@@ -691,7 +721,7 @@ module.exports = function (app, o) {
     const n = await layNop(f.it.id, req.user.id);
     const out = { id: f.it.id, ten: tenBt(f.it), han: f.it.han, ghiChu: f.it.ghiChu || '', phut: phutDe(ds), soCau: deOn.soCau(ds), cau: ds.map(deOn.choEm), tenLoai: deOn.TEN_LOAI, nguongChu: deOn.NGUONG_CHU, nop: null };
     if (n && n.tt === 'lam-lai') out.nhan = n.nx || 'Cô muốn em làm lại đề này.';
-    else if (n && n.kq) out.nop = ketQuaDe(ds, n.tl || {}, deOn.cham(ds, n.tl || {}, n.kq.sua), { diem: n.diem, nx: n.nx || '', luc: n.nopLuc, lan: n.kq.lan || 1, cao: n.kq.cao == null ? n.diem : n.kq.cao });
+    else if (n && n.kq) out.nop = ketQuaDe(ds, n.tl || {}, deOn.cham(ds, n.tl || {}, n.kq.sua), { diem: n.diem, nx: n.nx || '', luc: n.nopLuc, lan: n.kq.lan || 1, cao: n.kq.cao == null ? n.diem : n.kq.cao }, f.it.cap);
     res.json(out);
   }));
   app.post('/api/khoa-hoc/de-on/:bt', o.requireAuth, o.asyncRoute(async (req, res) => {
@@ -707,14 +737,14 @@ module.exports = function (app, o) {
       n.kq.lan = (n.kq.lan || 1) + 1;
       n.kq.cao = Math.max(n.kq.cao == null ? n.diem || 0 : n.kq.cao, kq.diem);
       await ghiNop(n);
-      return res.json(ketQuaDe(ds, tl, kq, { diem: kq.diem, luyen: true, diemCo: n.diem, lan: n.kq.lan, cao: n.kq.cao, nx: '' }));
+      return res.json(ketQuaDe(ds, tl, kq, { diem: kq.diem, luyen: true, diemCo: n.diem, lan: n.kq.lan, cao: n.kq.cao, nx: '' }, f.it.cap));
     }
     const coDoan = ds.some((c) => c.loai === 'W' && tl[c.ma]); // co doan tu viet -> co xem lai
     await ghiNop({
       bt: f.it.id, uid, buoi: f.buoi.id, lop: f.buoi.lop, tt: 'cham', diem: kq.diem, nx: '', nopLuc: now, chamLuc: now, anhXoa: false, anh: [],
       tl, kq: { dung: kq.dung, tong: kq.tong, diem: kq.diem, lan: 1, cao: kq.diem }, tuDong: coDoan,
     });
-    res.json(ketQuaDe(ds, tl, kq, { diem: kq.diem, lan: 1, cao: kq.diem, nx: '' }));
+    res.json(ketQuaDe(ds, tl, kq, { diem: kq.diem, lan: 1, cao: kq.diem, nx: '' }, f.it.cap));
   }));
 
   // Xem anh: hoc sinh chu anh (Bearer) hoac co giao (X-Admin-Password)

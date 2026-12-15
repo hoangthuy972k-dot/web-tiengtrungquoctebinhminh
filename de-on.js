@@ -18,6 +18,35 @@ function moRong(s) {
   m[1].split('|').forEach((x) => moRong(s.slice(0, m.index) + x + s.slice(m.index + m[0].length)).forEach((y) => { if (out.indexOf(y) < 0) out.push(y); }));
   return out;
 }
+// Cac cach viet co soan san (moi cach lay ban mo rong dau tien) — hien "Cũng đúng" sau khi nop
+// Cach viet tu nhien de hien: moi nhom {a|b|} lay lua chon dau, nhung bo lua chon lap lai chu da chon o nhom truoc
+// (vd {我|}下午{我|}到 -> 我下午到, khong phai 我下午我到)
+function moTuNhien(s) {
+  const da = [];
+  const tron = (t) => { let x = t; for (let k = 0; k < 9 && /\{/.test(x); k++) x = x.replace(/\{[^{}]*\}/g, ''); return x; };
+  function giai(t) {
+    let out = '', i = 0;
+    while (i < t.length) {
+      if (t[i] !== '{') { out += t[i++]; continue; }
+      let d = 0, j = i, st = i + 1;
+      const op = [];
+      for (; j < t.length; j++) {
+        if (t[j] === '{') d++;
+        else if (t[j] === '}') { d--; if (d === 0) break; }
+        else if (t[j] === '|' && d === 1) { op.push(t.slice(st, j)); st = j + 1; }
+      }
+      op.push(t.slice(st, j));
+      const chon = op.find((o) => { const p = tron(o); return p === '' || !da.some((c) => c.indexOf(p) >= 0 || p.indexOf(c) >= 0); });
+      const p = chon == null ? op[0] : chon;
+      if (tron(p)) da.push(tron(p));
+      out += giai(p);
+      i = j + 1;
+    }
+    return out;
+  }
+  return giai(s);
+}
+const dsGoc = (s) => s.split(' / ').map((x) => moTuNhien(x.trim())).filter(Boolean);
 const dsDapAn = (s) => { const o = []; s.split(' / ').forEach((x) => moRong(x.trim()).forEach((y) => { if (y && o.indexOf(y) < 0) o.push(y); })); return o; };
 // Cau mau hien cho hoc sinh: lay cach viet dau tien
 const tachGiai = (s) => { const i = s.lastIndexOf(' # '); return i < 0 ? [s.trim(), ''] : [s.slice(0, i).trim(), s.slice(i + 3).trim()]; };
@@ -53,12 +82,12 @@ function docFile(noiDung, tenFile) {
       } else if (k === '?=') {
         const [h, p] = than.split(' => ');
         if (!p) loi(n, 'thieu =>');
-        q.k = 'go'; q.hoi = h.trim(); q.da = dsDapAn(p); q.diem = 2;
+        q.k = 'go'; q.hoi = h.trim(); q.da = dsDapAn(p); q.goc = dsGoc(p); q.diem = 2;
       } else {
         const [h, r] = than.split(' => ');
         const [mau, y] = (r || '').split(' :: ');
         if (!y) loi(n, 'thieu => hoac ::');
-        q.k = 'go'; q.hoi = h.trim(); q.da = dsDapAn(mau); q.y = (y.match(/\[[^\]]+\]/g) || []).map((x) => x.slice(1, -1).split('|')); q.diem = 3;
+        q.k = 'go'; q.hoi = h.trim(); q.da = dsDapAn(mau); q.goc = dsGoc(mau); q.y = (y.match(/\[[^\]]+\]/g) || []).map((x) => x.slice(1, -1).split('|')); q.diem = 3;
         if (!q.y.length) loi(n, 'thieu y cham [ ]');
       }
       doc.cau.push(q);
@@ -88,16 +117,16 @@ function docFile(noiDung, tenFile) {
     } else if (k === 'S') {
       const [sai, p] = than.split(' => ');
       if (!p) loi(n, 'thieu =>');
-      c.hoi = sai.trim(); c.da = dsDapAn(p); c.diem = 2;
+      c.hoi = sai.trim(); c.da = dsDapAn(p); c.goc = dsGoc(p); c.diem = 2;
     } else if (k === 'V') {
       const [yc, r] = than.split(' :: ');
       const [h, p] = (r || '').split(' => ');
       if (!p) loi(n, 'thieu :: hoac =>');
-      c.yc = yc.trim(); c.hoi = h.trim(); c.da = dsDapAn(p); c.diem = 2;
+      c.yc = yc.trim(); c.hoi = h.trim(); c.da = dsDapAn(p); c.goc = dsGoc(p); c.diem = 2;
     } else if (k === 'T') {
       const [h, p] = than.split(' => ');
       if (!p) loi(n, 'thieu =>');
-      c.hoi = h.trim(); c.da = dsDapAn(p); c.diem = 3;
+      c.hoi = h.trim(); c.da = dsDapAn(p); c.goc = dsGoc(p); c.diem = 3;
     } else if (k === 'W') {
       const [h, t] = than.split(' :: ');
       c.hoi = h.trim(); c.tu = (t || '').split(',').map((x) => x.trim()).filter(Boolean); c.diem = 8;
@@ -189,9 +218,9 @@ function oCua(ds) {
 }
 // Cau mau de hien sau khi nop
 function mauCua(x) {
-  if (x.q) return x.q.k === 'chon' ? x.q.pa[x.q.dap] : x.q.da[0];
+  if (x.q) return x.q.k === 'chon' ? x.q.pa[x.q.dap] : (x.q.goc || x.q.da)[0];
   if (x.i != null) return x.c.da[x.i];
-  return x.c.loai === 'W' ? '' : x.c.da[0];
+  return x.c.loai === 'W' ? '' : (x.c.goc || x.c.da)[0];
 }
 function sachTl(ds, vao) {
   const tl = {};
@@ -247,7 +276,15 @@ function choEm(c) {
 // Sau khi nop / cho co giao: dap an + giai thich theo tung o
 function dapAn(ds) {
   const o = {};
-  oCua(ds).forEach((x) => { o[x.ma] = { mau: mauCua(x), giai: (x.q || x.c).giai || '' }; if (x.q && x.q.k === 'chon') o[x.ma].so = x.q.dap; });
+  oCua(ds).forEach((x) => {
+    o[x.ma] = { mau: mauCua(x), giai: (x.q || x.c).giai || '' };
+    if (x.q && x.q.k === 'chon') o[x.ma].so = x.q.dap;
+    // Cach viet khac cung dung (toi da 3) — de em thay khong chi co 1 dap an
+    const nguon = x.q || (x.i != null ? null : x.c);
+    const goc = !nguon || nguon.k === 'chon' || nguon.loai === 'W' ? [] : nguon.goc || nguon.da || [];
+    const khac = goc.filter((a) => a !== o[x.ma].mau).slice(0, 3);
+    if (khac.length) o[x.ma].khac = khac;
+  });
   return o;
 }
 // De bai 1 o tra loi (bang cham cua co)

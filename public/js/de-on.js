@@ -48,7 +48,7 @@
     d.cau.forEach(function (c) { if (!cuoi || cuoi.loai !== c.loai) { cuoi = { loai: c.loai, ds: [] }; phan.push(cuoi); } cuoi.ds.push(c); });
     var h = '<div class="deo' + (kq ? ' is-xong' : '') + '"><button type="button" class="kh-ve" data-de-dong><span aria-hidden="true">←</span> Khóa học</button>' +
       '<h1>' + e(d.ten) + '</h1>';
-    if (kq) h += veKq();
+    if (kq) h += veKq() + veSai() + '<h2 class="deo-toan">Toàn bộ bài làm</h2>';
     else {
       h += '<p class="deo-phu">' + d.soCau + ' câu, khoảng ' + d.phut + ' phút. ' + (X.luyen ? 'Lần này để luyện, không đổi điểm đã nộp.' : 'Bài tự lưu trên máy này, em có thể nghỉ rồi làm tiếp.') + '</p>';
       if (d.nhan) h += '<p class="kh-lai"><b>Cô nhắn:</b> ' + e(d.nhan) + '</p>';
@@ -137,6 +137,78 @@
     }
     return { h: h, stt: stt };
   }
+  /* ───── mục "Các câu em làm sai" (sau khi nộp) ───── */
+  var TEN_NGAN = { G: 'Gõ chữ Hán', C: 'Điền từ', X: 'Xếp câu', D: 'Đọc hiểu', S: 'Sửa câu sai', V: 'Viết lại câu', T: 'Dịch câu', W: 'Viết đoạn' };
+  function boDau(s) { return String(s || '').replace(/[\s，。！？、；：,.!?;:"'“”‘’（）()…·]/g, ''); }
+  // Tô những chữ của đáp án mà bài em thiếu / sai (so dãy con chung dài nhất)
+  function toKhac(mau, tl) {
+    var a = String(mau || ''), b = boDau(tl);
+    if (!b || !/[㐀-鿿]/.test(a)) return X.esc(a);
+    var ca = a.split(''), n = ca.length, m = b.length, d = [], i, j;
+    for (i = 0; i <= n; i++) { d.push([]); for (j = 0; j <= m; j++) d[i].push(0); }
+    for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--) d[i][j] = ca[i] === b[j] ? d[i + 1][j + 1] + 1 : Math.max(d[i + 1][j], d[i][j + 1]);
+    var co = [], x = 0, y = 0;
+    // bài em gần như không giống đáp án thì không tô (tô cả câu chỉ rối mắt)
+    if (d[0][0] < boDau(a).length * 0.35) return X.esc(a);
+    while (x < n && y < m) { if (ca[x] === b[y]) { co[x] = 1; x++; y++; } else if (d[x + 1][y] >= d[x][y + 1]) x++; else y++; }
+    var h = '', mo = false;
+    ca.forEach(function (ch, k) {
+      var thieu = !co[k] && /[㐀-鿿A-Za-z0-9]/.test(ch);
+      if (thieu && !mo) { h += '<mark>'; mo = true; } else if (!thieu && mo) { h += '</mark>'; mo = false; }
+      h += X.esc(ch);
+    });
+    return h + (mo ? '</mark>' : '');
+  }
+  function zhHay(s) { return /[㐀-鿿]/.test(s) ? zh(s) : X.esc(s); }
+  // Danh sách ô sai theo thứ tự câu trong đề: { ma, n, c, q, i }
+  function oSai() {
+    var ra = [], stt = 0, k = X.kq;
+    X.d.cau.forEach(function (c) {
+      if (c.loai === 'C') c.manh.slice(1).forEach(function (_, i) { stt++; var ma = c.ma + '_' + i; if (k.ct[ma] && k.ct[ma].r < 1) ra.push({ ma: ma, n: stt, c: c, i: i }); });
+      else if (c.loai === 'D') c.cau.forEach(function (q) { stt++; if (k.ct[q.ma] && k.ct[q.ma].r < 1) ra.push({ ma: q.ma, n: stt, c: c, q: q }); });
+      else { stt++; if (k.ct[c.ma] && k.ct[c.ma].r < 1) ra.push({ ma: c.ma, n: stt, c: c }); }
+    });
+    return ra;
+  }
+  function deCua(o) {
+    var c = o.c, e = X.esc;
+    if (o.q) return '<span class="deo-s-nguon">Bài đọc “' + zh(c.ten) + '”</span>' + zh(o.q.hoi);
+    if (c.loai === 'G') return zh(c.truoc) + ' <b class="deo-s-trong">＿＿ (' + e(c.py) + ')</b> ' + zh(c.sau);
+    if (c.loai === 'C') return zh((c.manh[o.i] || '').replace(/　/g, ' ').slice(-24)) + ' <b class="deo-s-trong">＿' + (o.n) + '＿</b> ' + zh((c.manh[o.i + 1] || '').replace(/　/g, ' ').slice(0, 24));
+    if (c.loai === 'X') return 'Các từ: ' + zh(c.tu.join(' / '));
+    if (c.loai === 'V') return e(c.yc) + ': ' + zh(c.hoi);
+    if (c.loai === 'T') return e(c.hoi);
+    if (c.loai === 'S') return 'Câu sai: ' + zh(c.hoi);
+    return e(c.hoi);
+  }
+  function veSai() {
+    var ds = oSai(), e = X.esc, k = X.kq;
+    if (!ds.length) return '<section class="kh-the deo-sai-hop is-sach"><h2>Các câu em làm sai</h2><p>Em không sai câu nào. Giỏi lắm! 🎉</p></section>';
+    return '<section class="kh-the deo-sai-hop"><h2>Các câu em làm sai <span>(' + ds.length + ')</span></h2>' +
+      '<p class="deo-phu">Đọc kỹ đáp án và giải thích, chữ <mark>tô vàng</mark> là chỗ bài em thiếu hoặc viết khác.</p><ol class="deo-sai-ds">' +
+      ds.map(function (o) {
+        var ct = k.ct[o.ma] || {}, a = k.dapAn[o.ma] || {}, v = X.tl[o.ma], chon = o.q && o.q.k === 'chon';
+        var em = v == null || String(v).trim() === '' ? '' : chon ? (o.q.pa[v] || '') : String(v);
+        var viet = !chon && o.i == null && o.c.loai !== 'G';
+        var giai = [];
+        if (a.giai) giai.push(e(a.giai));
+        if (a.tu) giai.push(zh(a.mau) + ' <i>' + e(a.tu.py) + '</i>: ' + e(a.tu.vn) + (a.tu.hv ? ' · Hán Việt: ' + e(a.tu.hv) : '') + (a.tu.bai ? ' · từ mới ' + e(a.tu.bai) : '') + '.');
+        if (ct.ghi) giai.push(e(ct.ghi));
+        if (o.c.loai === 'W') giai.push('Cô sẽ đọc lại đoạn văn của em và có thể chỉnh điểm phần này.');
+        if (!giai.length && viet && em) giai.push('So câu của em với đáp án đúng ở trên rồi viết lại cả câu một lần cho nhớ.');
+        return '<li class="deo-s ' + (ct.r > 0 ? 'is-nua' : 'is-sai') + '">' +
+          '<div class="deo-s-dau"><b>Câu ' + o.n + '</b><span>' + e(TEN_NGAN[o.c.loai] || '') + '</span><em>' + (ct.r > 0 ? 'Được ' + Math.round(ct.r * 100) + '% điểm' : 'Sai') + '</em></div>' +
+          '<p class="deo-s-de">' + deCua(o) + '</p>' +
+          '<dl>' +
+            '<dt>Em trả lời</dt><dd class="deo-s-em">' + (em ? zhHay(em) : '<i>(bỏ trống)</i>') + '</dd>' +
+            (o.c.loai === 'W' ? '' : '<dt>Đáp án đúng</dt><dd class="deo-s-dung" lang="zh-CN">' + (viet && em ? toKhac(a.mau, em) : zhHay(a.mau || '')) + '</dd>') +
+            (a.khac && a.khac.length ? '<dt>Cũng đúng</dt><dd class="deo-s-khac">' + a.khac.map(zhHay).join('<br>') + '</dd>' : '') +
+            (giai.length ? '<dt>Giải thích</dt><dd class="deo-s-giai">' + giai.join('<br>') + '</dd>' : '') +
+          '</dl>' +
+          '<button type="button" class="deo-s-xem" data-de-xem="' + o.ma + '">Xem câu này trong bài ↓</button></li>';
+      }).join('') + '</ol></section>';
+  }
+
   function veKq() {
     var k = X.kq, e = X.esc, d = X.d, loai = [];
     d.cau.forEach(function (c) { if (loai.indexOf(c.loai) < 0) loai.push(c.loai); });
@@ -173,6 +245,11 @@
     if (!b || !X.khung.contains(b)) return;
     if (b.hasAttribute('data-de-dong')) { X.dong(); return; }
     if (b.hasAttribute('data-de-nop')) { nop(); return; }
+    if (b.hasAttribute('data-de-xem')) {
+      var mx = b.getAttribute('data-de-xem'), dich = $('[data-ma="' + mx + '"]', X.khung) || $('[data-lo="' + mx + '"]', X.khung) || $('[data-ma="' + mx.split('_')[0] + '"]', X.khung);
+      if (dich) { dich.scrollIntoView({ behavior: 'smooth', block: 'center' }); dich.classList.add('is-nhay'); setTimeout(function () { dich.classList.remove('is-nhay'); }, 1600); }
+      return;
+    }
     if (b.hasAttribute('data-de-sai')) { X.sai = !X.sai; b.setAttribute('aria-pressed', X.sai); b.textContent = X.sai ? 'Xem cả bài' : 'Chỉ xem câu sai'; dem(); return; }
     if (b.hasAttribute('data-de-lai')) { X.kq = null; X.luyen = true; X.tl = {}; X.sai = false; X.lo = null; ve(); window.scrollTo(0, 0); return; }
     if (X.kq) return;

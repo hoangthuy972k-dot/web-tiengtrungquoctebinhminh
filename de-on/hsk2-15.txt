@@ -99,7 +99,7 @@ T Bố tôi sắp về rồi, chúng ta đợi bố cùng ăn cơm. => {我|}爸
 W Kể về một lần em đợi người thân hoặc bạn về: họ đi đâu, đi bằng gì, vì sao muộn, thời tiết thế nào (ít nhất 30 chữ). :: 妹妹,阴,公共汽车,都,回来,接
 
 #15.4
-G 明天的考试你[准备|zhǔnbèi]好了吗？
+G 下个星期的考试，大卫已经[准备|zhǔnbèi]好了。
 G 衣服我都[买|mǎi]好了。
 G 今年我们班的学生比去年[多|duō]。
 G 这个新年我过[得|de]非常高兴。

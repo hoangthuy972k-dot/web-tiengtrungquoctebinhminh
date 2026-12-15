@@ -1,0 +1,132 @@
+% ten: 王一雪 一雪 刘明 刘小雪 小雪 小明 王一飞 一飞 白家月 家月 李文
+#11.1
+G 我今天[头|tóu]有点儿疼，不想去上课。
+G 你哪儿[疼|téng]？我们去医院看看吧。
+G 爷爷[经常|jīngcháng]去医院看病。
+G 我太累了，不想[动|dòng]。
+G 妹妹在房间里坐[着|zhe]看书。
+G 弟弟一回家[就|jiù]玩手机。
+C 王老师：李文，你哪儿不舒服？　李文：我[头]有点儿[疼]，[一]看书就疼。　王老师：你这几天[经常]头疼吗？　李文：是，这几天都疼。　王老师：那你别看书了，在椅子上坐[着]休息一会儿吧。 || 笔,门
+X 他/一/下课/就/去/打篮球 # 一……就……: hễ / vừa làm việc này thì làm ngay việc kia; 一 và 就 đều đứng trước động từ.
+X 爷爷/喜欢/在/门口/坐着 # V + 着: trạng thái kéo dài (ngồi đó); nơi chốn 在门口 đứng trước động từ.
+X 都/十点/了/，/他/怎么/还/不/起床 # 都……了: đã (muộn) rồi; 怎么还不 + động từ: sao vẫn chưa…, mang ý trách nhẹ.
+X 妈妈/经常/跟/朋友/去/喝/咖啡 # 经常 đứng sau chủ ngữ, trước cụm 跟朋友; 跟 + người đứng trước động từ 去.
+D Lý Văn hay đau đầu
+¶ 星期三上午，王老师在教室上课。她看见李文在椅子上坐着，不看书，也不写字。王老师问：“李文，你怎么了？”李文说：“老师，我头疼，有点儿不舒服。”
+¶ 下课后，王老师问他：“你经常头疼吗？”李文说：“这个星期经常疼。我一看手机，头就疼。”王老师问：“你每天晚上几点睡觉？”李文说：“十二点半。我经常在床上看两个多小时手机。”
+¶ 王老师说：“你晚上别看手机了，早一点儿睡觉。你现在回家休息吧，明天头还疼，就去医院看看。”李文说：“谢谢老师！”那天晚上，李文十点就睡觉了。第二天早上，他的头不疼了。
+? Cô Vương nhận ra Lý Văn không khỏe nhờ đâu? :: *Lý Văn ngồi im, không đọc sách cũng không viết chữ ;; Lý Văn đến lớp muộn ;; Lý Văn đang chơi điện thoại trong giờ học # Đoạn 1: cô thấy Lý Văn 在椅子上坐着，不看书，也不写字.
+? Theo bài, vì sao Lý Văn hay đau đầu? :: *Vì tối nào cũng nằm trên giường xem điện thoại đến khuya ;; Vì không ăn sáng ;; Vì học quá nhiều # Đoạn 2: cậu 一看手机，头就疼, tối nào cũng xem điện thoại hơn hai tiếng, 12 giờ rưỡi mới ngủ.
+?? 李文第二天头还很疼。 :: S # Đoạn 3: tối đó ngủ lúc 10 giờ, 第二天早上，他的头不疼了.
+?= Tối hôm đó Lý Văn đi ngủ sớm hơn mọi khi bao lâu? Trả lời bằng chữ Hán. => 两个半小时 / 两个小时三十分钟 / 两个小时三十分 / 一百五十分钟 / 150分钟 # Thường ngủ lúc 12 giờ 30, hôm đó ngủ lúc 10 giờ: sớm hơn 2 tiếng rưỡi.
+?~ 王老师让李文晚上别做什么？ => 别看手机。 :: [手机] # Đoạn 3: 你晚上别看手机了.
+?~ Cô Vương dặn: nếu ngày mai vẫn đau đầu thì Lý Văn nên làm gì? Trả lời bằng tiếng Trung. => 去医院看看。 :: [医院] # Đoạn 3: 明天头还疼，就去医院看看.
+S 他坐着在椅子上。 => 他在椅子上坐着。 # Nơi chốn 在椅子上 đứng trước động từ, không để sau như tiếng Việt “ngồi trên ghế”.
+S 我头疼经常。 => 我经常头疼。 # Phó từ tần suất 经常 đứng trước động từ / vị ngữ, không để cuối câu.
+S 弟弟一到家看电视。 => 弟弟一到家就看电视。 # Cấu trúc 一……就…… phải có 就 trước động từ thứ hai.
+V Dùng 一……就…… nối hai câu :: 妹妹看见小狗。妹妹很高兴。 => 妹妹一看见小狗就很高兴。 / 妹妹一看见小狗就高兴。 # 一 + việc trước, 就 + kết quả ngay sau đó; chủ ngữ chỉ nói một lần.
+V Dùng 都……了，怎么还…… để nhắc nhở :: 已经十一点了，你还不睡觉吗？ => 都十一点了，你怎么还不睡觉？ # 都……了: đã muộn rồi; 怎么还不: sao vẫn chưa; bỏ 吗 vì đã có 怎么.
+T Mấy ngày nay mẹ tôi thường đau đầu. => 这几天{我|}妈妈经常头疼。 / {我|}妈妈这几天经常头疼。 # 经常 đứng trước 头疼; “mấy ngày nay” là 这几天.
+T Tay tôi cứ cử động là đau. => 我的手一动就疼。 / 我手一动就疼。 # 一……就……: hễ cử động (动) là đau (疼).
+T Bạn cứ ngồi đây nhé, tôi đi gọi bác sĩ. => 你在这儿坐着{吧|}，我去叫医生。 # V + 着: cứ ngồi đó (trạng thái kéo dài); 叫医生: gọi bác sĩ.
+T Hễ trời mưa là tôi đau đầu. => 一下雨，我就头疼。 / 一下雨我就头疼。 / 一下雨，我的头就疼。 # 一 + 下雨, 就 + 头疼; 就 đứng sau chủ ngữ 我.
+W Viết về một lần em bị đau hoặc không khỏe: em đau ở đâu, thường bị khi nào, có cử động được không, ai giúp em. :: 头,疼,经常,动,着,舒服
+
+#11.2
+G [路上|lùshang]车很多，你开慢一点儿。
+G 外边下[着|zhe]雨呢，你别出去了。
+G 爷爷走路走得很[慢|màn]。
+G 妈妈做着饭呢，你帮她[接|jiē]一下电话。
+G 这件衣服没[那么|nàme]贵，我们买吧。
+G 雪下得[这么|zhème]大，我们打车吧。
+C 李文：家月，你到哪儿了？　白家月：我还在[路上]，现在下[着]雨，公交车开得很[慢]。　李文：没关系，我在门口等你，你走慢[一点儿]。你的头还疼吗？　白家月：没有早上[那么]疼了。 || 笔,词
+X 外边/还/下/着/雪/呢 # V + 着 + 宾语 + 呢: việc đang tiếp diễn (vẫn đang có tuyết); 着 đứng ngay sau động từ 下.
+X 今天/的/雨/没有/昨天/那么/大/了 # 没有……那么……了: mức độ đã giảm, không còn như trước; 了 cuối câu chỉ sự thay đổi.
+X 他/在/路上/开着/车/呢 # 开着车呢: đang lái xe; nơi chốn 在路上 đứng trước động từ.
+X 路上/人/很多/，/大家/走/得/很/慢 # Bổ ngữ trạng thái: 走 + 得 + 很慢; vế trước nói nguyên nhân.
+D Tuyết rơi trên đường đến nhà bà
+¶ 星期六上午九点半，刘明开车送王一雪和孩子们去奶奶家。奶奶家离他们家不远，开车四十分钟就到了。但是今天下着大雪，路上车也很多，刘明开得很慢。
+¶ 十点，奶奶打电话来了。刘明开着车，王一雪就帮他接了电话。奶奶问：“雪这么大，你们到哪儿了？”王一雪说：“我们还在路上。车太多了，我们开得慢一点儿，您别等我们吃饭。”
+¶ 小明说：“爸爸，你开快一点儿吧！”刘明说：“下雪的时候不能开快。”十一点半，他们到了奶奶家。小明一下车就说：“奶奶，我很想您！”奶奶给他们做了很多饺子。
+? Vì sao hôm nay Lưu Minh lái xe chậm? :: *Vì tuyết rơi to và trên đường nhiều xe ;; Vì xe bị hỏng ;; Vì anh ấy không biết đường # Đoạn 1: 今天下着大雪，路上车也很多，刘明开得很慢.
+? Vì sao Vương Nhất Tuyết nghe điện thoại của bà? :: *Vì Lưu Minh đang lái xe ;; Vì điện thoại của Lưu Minh bị hỏng ;; Vì Tiểu Minh không muốn nghe # Đoạn 2: 刘明开着车，王一雪就帮他接了电话.
+?? 奶奶家离刘明家很远。 :: S # Đoạn 1: 奶奶家离他们家不远, bình thường lái xe 40 phút là đến.
+?= Hôm nay họ đi lâu hơn bình thường bao nhiêu? Trả lời bằng chữ Hán. => 一个小时二十分钟 / 一个小时二十分 / 一小时二十分钟 / 八十分钟 / 80分钟 # Đi lúc 9 giờ 30, đến lúc 11 giờ 30: 2 tiếng; bình thường 40 phút; lâu hơn 1 tiếng 20 phút.
+?~ 奶奶给他们做了什么？ => 饺子。 :: [饺子] # Đoạn 3: 奶奶给他们做了很多饺子.
+?~ 小明想让爸爸怎么开车？ => 开快一点儿。 :: [快] # Đoạn 3: 小明说“爸爸，你开快一点儿吧”.
+S 你说一点儿慢。 => 你说慢一点儿。 / 你慢一点儿说。 # Tính từ + 一点儿 đứng sau động từ (说慢一点儿), không đặt 一点儿 trước tính từ.
+S 你帮我接电话一下。 => 你帮我接一下电话。 # 一下 đứng ngay sau động từ, trước tân ngữ: 接一下电话.
+S 他在开车着。 => 他开着车呢。 / 他在开车{呢|}。 / 他正在开车{呢|}。 # 着 đứng ngay sau động từ (开着车), hoặc dùng 在 + động từ, không để 着 cuối câu.
+V Dùng động từ + 慢一点儿 để nhắc ai :: 你吃得太快了。 => 你吃慢一点儿{吧|}。 / 你慢一点儿吃{吧|}。 / 你吃慢点儿{吧|}。 / 你慢点儿吃{吧|}。 # Động từ + 慢一点儿: làm chậm lại một chút.
+V Dùng 没(有)……那么……了 nói mức độ đã giảm :: 今天我的头还疼，但是比昨天好。 => 今天我的头没{有|}昨天那么疼了。 / 我的头今天没{有|}昨天那么疼了。 # A 没有 B 那么 + tính từ + 了: không còn… như trước nữa.
+T Bên ngoài đang có tuyết rơi. => 外边下着雪{呢|}。 / 外边{正|}在下雪{呢|}。 / 外边正下着雪{呢|}。 # 下着雪 (呢): đang có tuyết; 着 đứng ngay sau động từ.
+T Trên đường có rất nhiều người. => 路上有很多人。 / 路上人很多。 # 路上: trên đường; câu tồn tại 路上 + 有 + 很多人.
+T Bạn có thể nói chậm một chút không? => 你能说慢一点儿吗？ / 你可以说慢一点儿吗？ / 你能说慢点儿吗？ / 你可以说慢点儿吗？ # Động từ + 慢一点儿; “có thể… không” là 能/可以……吗.
+T Bây giờ trên đường không còn nhiều xe như vậy nữa. => 现在路上的车没{有|}那么多了。 / 现在路上车没{有|}那么多了。 # 没有那么 + tính từ + 了: không còn… như vậy nữa.
+W Viết về một ngày trời mưa hoặc tuyết em đi học: trên đường thế nào, xe đi nhanh hay chậm, ai gọi điện cho em, em nói gì. :: 路上,慢,着,那么,这么,一点儿
+
+#11.3
+G 外边很冷，快[进|jìn]房间吧。
+G 吃完[药|yào]，你要好好休息。
+G 爷爷的[身体|shēntǐ]很好，每天都去跑步。
+G 上课[时|shí]不能玩手机。
+G 我[最|zuì]喜欢吃妈妈做的饺子。
+G 身体不舒服时[更|gèng]要多喝水。
+C 李文：老师好！　王老师：李文，快请[进]！　李文：我来看看家月。家月，你的[身体]怎么样了？　白家月：吃了医生给的[药]，我的头不那么疼了。　李文：生病[时]要多喝水。你[最]喜欢喝什么？我去买。 || 笔,题
+X 弟弟/最/喜欢/的/颜色/是/红色 # 最 đứng trước 喜欢; 弟弟最喜欢的 làm định ngữ cho 颜色.
+X 你/想/不/想/去/看/电影 # Câu hỏi chính phản: 想不想; đã có dạng V不V thì không thêm 吗.
+X 吃饭/时/不要/说话 # ……时 = ……的时候 (khi…); 不要 + động từ: đừng làm gì.
+X 我/吃了/药/就/好多了 = 吃了/药/我/就/好多了 # 吃了药 (uống thuốc xong) + 就 + 好多了 (đỡ hơn nhiều).
+D Đến thăm Lý Văn
+¶ 星期四，李文生病了，没去上课。下午五点，白家月和王老师去看他。李文说：“请进，请进！”王老师问：“你身体怎么样了？”李文说：“昨天我头很疼，今天吃了药，好多了。”
+¶ 医生说这个药一天吃三次，早上、中午和晚上都要吃。白家月看了看桌子，问：“中午的药你吃了吗？”李文说：“啊，中午我在睡觉，还没吃！”王老师说：“生病时更要好好吃药、好好吃饭。”
+¶ 白家月问：“你想不想吃饭？”李文说：“我最喜欢吃饺子。”王老师说：“好，我们给你做饺子。”她们做了一个小时，六点半，饺子做好了。李文吃了很多，说：“这是我吃过的最好吃的饺子！”
+? Vì sao thứ Năm Lý Văn không đi học? :: *Vì cậu ấy bị ốm ;; Vì cậu ấy phải đi thăm bạn ;; Vì trời mưa to # Đoạn 1: 李文生病了，没去上课.
+? Lý Văn quên làm việc gì? :: *Uống thuốc buổi trưa ;; Ăn sáng ;; Gọi điện cho cô Vương # Đoạn 2: thuốc phải uống ba lần, nhưng 中午我在睡觉，还没吃.
+?? 李文今天头还很疼。 :: S # Đoạn 1: hôm qua đau đầu nhiều, hôm nay uống thuốc rồi 好多了.
+?= 她们几点开始做饺子？ => 五点半 / 五点三十{分|} / 5点半 / 5点30{分|} # Làm mất một tiếng, 6 giờ 30 xong: bắt đầu lúc 5 giờ 30.
+?~ 医生说这个药一天吃几次？ => 三次。 :: [三次|三|3] # Đoạn 2: 这个药一天吃三次.
+?~ 李文想吃什么？ => 饺子。 :: [饺子] # Đoạn 3: 我最喜欢吃饺子.
+S 我喜欢最吃面条儿。 => 我最喜欢吃面条儿。 # 最 đứng trước động từ 喜欢, không đứng sau.
+S 你想不想去吗？ => 你想不想去？ / 你想去吗？ # Câu hỏi V不V (想不想) đã là câu hỏi, không thêm 吗.
+S 上课时候别说话。 => 上课的时候别说话。 / 上课时别说话。 # Nói 的时候 (có 的) hoặc chỉ dùng 时; không nói “上课时候”.
+V Dùng dạng V不V để hỏi :: 你喝茶吗？ => 你喝不喝茶？ # Câu hỏi chính phản: 喝不喝; bỏ 吗.
+V Dùng 最 viết lại câu :: 这三家饭馆，这家的菜比那两家都好吃。 => 这三家饭馆，这家的菜最好吃。 / 这家饭馆的菜最好吃。 # 最 + tính từ: nhất (so với tất cả các nhà hàng còn lại).
+T Sức khỏe ông bà bạn thế nào? => 你爷爷奶奶{的|}身体怎么样？ / 你的爷爷奶奶{的|}身体怎么样？ / 你爷爷、奶奶{的|}身体怎么样？ # Hỏi sức khỏe: ……身体怎么样.
+T Khi ngủ đừng xem điện thoại. => 睡觉时{别|不要}看手机。 / 睡觉的时候{别|不要}看手机。 # ……时 / ……的时候: khi…; 别 / 不要 + động từ.
+T Tôi thích màu xanh lá nhất. => 我最喜欢绿色。 / 我最喜欢的颜色是绿色。 # 最 đứng trước 喜欢: thích nhất.
+T Khi ốm càng phải nghỉ ngơi cho tốt. => 生病时更要好好休息。 / 生病的时候更要好好休息。 / 身体不舒服时更要好好休息。 # ……时: khi…; 更要: càng phải; 好好休息: nghỉ ngơi cho tốt.
+W Viết về một lần em đi thăm bạn hoặc người nhà bị ốm: người đó thế nào, có uống thuốc không, thích ăn gì nhất, em làm gì giúp. :: 进,药,身体,时,最,更
+
+#11.4
+G 学校旁边有一家[药店|yàodiàn]。
+G 姐姐[从|cóng]北京给我买了一个礼物。
+G 妈妈看我很累，[就|jiù]让我去休息。
+G 我生病了，朋友们都来[看|kàn]我。
+G 爸爸[送|sòng]我到学校门口。
+G 这几天我经常去[医院|yīyuàn]看奶奶。
+C 这几天我[经常]头疼，昨天我[从]药店买了一些药，但是吃了药还是疼。今天上午，妈妈看我不舒服，[就]开车[送]我去医院了。医生说我要多休息。下午，李文也来[看]我了。 || 笔,题
+X 我/从/药店/买了/一些/药 # 从 + nơi + động từ: mua từ đâu; 了 đứng sau 买, số lượng 一些 đứng trước 药.
+X 药店/离/我家/很/近 = 我家/离/药店/很/近 # A 离 B 很近: hai nơi gần nhau; đổi chỗ A, B nghĩa không đổi.
+X 我/从/医院/回来/就/睡觉了 # 从医院回来: từ bệnh viện về; 就 đứng trước động từ thứ hai, nối hai việc liền nhau.
+X 妈妈/开车/送/我/去/医院/了 # 送 + người + 去 + nơi: đưa ai đến đâu; 开车 đứng trước chỉ cách thức.
+D Chị chăm em
+¶ 今天是星期天。早上，弟弟小明说他头疼，不想吃饭。爸爸、妈妈都去上班了，我就去家门口的药店给他买了药。药店的人说，这个药一天吃两次，吃了饭再吃。
+¶ 中午十二点，小明吃了药，睡了两个小时。下午三点，他说：“姐姐，我的头不那么疼了，我想吃面条儿。”我给他做了面条儿，他都吃完了。吃完面条儿，他跟我一起看了一会儿电视。
+¶ 晚上，爸爸、妈妈回来了。妈妈看小明好多了，就笑了。她说：“小雪，谢谢你！今天你是最好的姐姐。”我也很高兴。现在小明已经睡了，我还要看一会儿书。
+? Vì sao Tiểu Tuyết đi mua thuốc cho em? :: *Vì bố mẹ đều đi làm ;; Vì em trai bảo chị đi ;; Vì hiệu thuốc ở rất xa nhà # Đoạn 1: 爸爸、妈妈都去上班了, nên chị đi mua; hiệu thuốc ở ngay cửa nhà (家门口).
+? Buổi chiều Tiểu Minh thế nào? :: *Đỡ đau đầu và muốn ăn mì ;; Vẫn rất đau, không ăn gì ;; Đi bệnh viện với mẹ # Đoạn 2: 我的头不那么疼了，我想吃面条儿.
+?? 药店离小雪家很远。 :: S # Đoạn 1: hiệu thuốc ở 家门口 (ngay cửa nhà).
+?= 小明睡到几点？ => 两点 / 下午两点 / 2点 / 下午2点 # Uống thuốc lúc 12 giờ trưa rồi ngủ hai tiếng: dậy lúc 2 giờ chiều.
+?~ 药店的人说，这个药什么时候吃？ => 吃了饭再吃。 :: [饭] # Đoạn 1: 吃了饭再吃 (ăn xong mới uống).
+?~ 妈妈为什么谢谢小雪？ => 因为小雪给弟弟买药、做饭。 :: [药|面条儿|饭] # Đoạn 1–3: Tiểu Tuyết mua thuốc và nấu mì cho em, nên mẹ cảm ơn.
+S 我从超市买水果了很多。 => 我从超市买了很多水果。 # 了 đứng ngay sau động từ 买; số lượng 很多 đứng trước danh từ 水果.
+S 妈妈看我不舒服，就送去我医院。 => 妈妈看我不舒服，就送我去医院{了|}。 # 送 + người + 去 + nơi: người được đưa đứng ngay sau 送.
+S 他们来看我了都。 => 他们都来看我了。 # 都 đứng trước động từ, không để cuối câu.
+V Dùng 从 để nói mua ở đâu :: 我在网上买了这本书。 => 我从网上买了这本书。 # 从 + nơi + 买: mua từ đâu; thay 在 bằng 从.
+V Dùng 看……就…… nối hai câu :: 老师看见我很累。老师让我回家休息。 => 老师看我很累，就让我回家休息{了|}。 # 看 + tình huống, 就 + việc làm ngay: thấy… liền…; chủ ngữ 老师 nói một lần.
+T Bên cạnh nhà tôi có một hiệu thuốc. => 我家旁边有一{家|个}药店。 / 我家旁边有个药店。 # Câu tồn tại: 我家旁边 + 有 + 一家药店.
+T Bà tôi từ Tây An đến thăm tôi. => {我|}奶奶从西安来看我了。 / {我|}奶奶从西安来看我。 # 从 + nơi + 来 + 看 + người: từ đâu đến thăm ai.
+T Từ siêu thị về, chúng tôi cùng nấu cơm. => 从超市回来，我们一起做饭{了|}。 / 我们从超市回来{就|}一起做饭{了|}。 # 从……回来: từ… về; 一起 đứng trước động từ 做饭.
+T Mọi người về hết rồi, tôi cũng phải về nhà đây. => 大家都回去了，我也要回家了。 / 大家都走了，我也要回家了。 # 都……了: đều đã…; 也要……了: cũng sắp phải….
+W Viết nhật ký một ngày em hoặc người nhà không khỏe: mua thuốc ở đâu, ai đưa đi bệnh viện, ai đến thăm, bây giờ thế nào. :: 药店,从,送,看,身体,舒服

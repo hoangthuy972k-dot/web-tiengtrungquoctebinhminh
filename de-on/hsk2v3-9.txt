@@ -1,0 +1,132 @@
+% ten: 王一雪 一雪 刘明 刘小雪 小雪 小明 王一飞 一飞 白家月 家月 李文
+#9.1
+G 爸爸的电脑[坏|huài]了，他明天去商店看看。
+G 书店[旁边|pángbiān]有一家奶茶店，我们去喝一杯吧。
+G 那个穿白色衣服的[男孩儿|nánháir]是你弟弟吗？
+G 这件衣服真好看，我也想买一件[这样|zhèyàng]的。
+G 弟弟的[个子|gèzi]很高，他喜欢打篮球。
+G 这个蛋糕没有上次的[那么|nàme]好吃。
+C 小雪：妈妈，[旁边]那个[男孩儿]是谁？　王一雪：他是李老师的儿子，今年十岁。　小雪：他的[个子]真高！弟弟没有他[那么]高。我想跟他一起打篮球，但是我的篮球[坏]了。 || 已经,颜色
+X 这家/店/的/奶茶/没有/那家/那么/好喝 # So sánh kém: A 没有 B 那么 + tính từ (trà sữa quán này không ngon bằng quán kia); 那么 đứng ngay trước 好喝.
+X 旁边/那家/商店/的/衣服/很/便宜 # 旁边 đứng trước làm định ngữ: 旁边那家商店 (cửa hàng bên cạnh kia); 的衣服 là chủ ngữ, 很便宜 là vị ngữ.
+X 我/也/想/买/这样/的/手表 # 这样的 + danh từ: “loại đồng hồ như thế này”; 也 đứng trước động từ năng nguyện 想.
+X 他/昨天/买/的/手机/已经/坏/了 = 昨天/他/买/的/手机/已经/坏/了 # 他昨天买的 bổ nghĩa cho 手机; 已经……了: đã hỏng rồi. 昨天 có thể đứng trước hoặc sau 他 trong phần định ngữ.
+D Mua quần cho Tiểu Minh
+¶ 星期六上午，刘明和王一雪去商场给儿子小明买裤子。小明的裤子坏了，他想要一条黑色的。商场里人很多，他们看了三家店，都没有找到小明喜欢的。
+¶ 在第四家店，王一雪看见旁边有一个男孩儿，他穿的裤子就是黑色的。王一雪说：“这样的裤子真好看，我们买一条吧！”刘明说：“那个男孩儿个子很高。小明的个子没有他那么高，穿这样的裤子不会好看。”
+¶ 店里的售货员拿来一条小一点儿的黑色裤子，一百八十块。刘明觉得有点儿贵，但是王一雪说：“小明下个星期过生日，这是给他的生日礼物。”他们就买了这条裤子。回家后，小明穿上新裤子，非常高兴。
+? Vì sao hai vợ chồng đi trung tâm thương mại? :: *Vì quần của Tiểu Minh bị hỏng ;; Vì Tiểu Minh muốn mua quần màu trắng ;; Vì quần ở trung tâm thương mại đang rẻ # Đoạn 1: 小明的裤子坏了 nên bố mẹ đi mua quần mới; Tiểu Minh muốn quần màu đen, bài không nói hàng đang rẻ.
+? Vì sao lúc đầu Lưu Minh không muốn mua chiếc quần giống cậu bé kia? :: *Vì Tiểu Minh không cao bằng cậu bé đó ;; Vì chiếc quần đó quá đắt ;; Vì Tiểu Minh không thích màu đen # Đoạn 2: 小明的个子没有他那么高, mặc kiểu quần đó sẽ không đẹp. Chuyện “hơi đắt” là với chiếc quần ở đoạn 3.
+?? 他们在第一家店就买到了裤子。 :: S # Đoạn 1–2: ba cửa hàng đầu không tìm được, đến cửa hàng thứ tư (第四家店) mới mua.
+?= 他们去了几家店？ => 四家 / 四 / 4家 / 4 # Xem ba cửa hàng không có, rồi mua ở 第四家店: tổng cộng 4 cửa hàng.
+?~ 这条裤子多少钱？ => 一百八十块。 :: [一百八十|180] # Đoạn 3: chiếc quần nhỏ hơn giá 一百八十块.
+?~ Vì sao Vương Nhất Tuyết vẫn muốn mua dù Lưu Minh thấy hơi đắt? Trả lời bằng tiếng Trung. => 因为小明下个星期过生日。 :: [生日|礼物] # Đoạn 3: tuần sau là sinh nhật Tiểu Minh, chiếc quần là quà sinh nhật.
+S 我的个子没有哥哥很高。 => 我的个子没有哥哥{那么|}高。 / 我没有哥哥{那么|}高。 # Câu so sánh với 没有 không dùng 很; dùng 那么 (hoặc bỏ trống) trước tính từ.
+S 我的手机坏。 => 我的手机坏了。 # 坏 ở đây chỉ sự thay đổi (đã hỏng rồi) nên phải có 了 cuối câu.
+S 我想买裤子这样。 => 我想买这样的裤子。 # Tiếng Việt nói “quần như thế này”, tiếng Trung đặt 这样的 trước danh từ 裤子.
+V Dùng 没有……那么…… viết lại câu, nghĩa không đổi :: 今天比昨天冷。 => 昨天没有今天{那么|}冷。 # A 比 B 冷 = B 没有 A 那么冷: đổi chỗ hai vế, 那么 có thể bỏ.
+V Gộp hai câu thành câu tồn tại có 旁边 :: 这里有一家奶茶店。它在超市的旁边。 => 超市旁边有一家奶茶店。 # Câu tồn tại: nơi chốn (超市旁边) + 有 + số + lượng từ + vật; bỏ 的 giữa 超市 và 旁边 cho tự nhiên.
+T Chiếc điện thoại này hỏng rồi. => 这个手机坏了。 / 这部手机坏了。 # 坏了: đã hỏng; lượng từ của 手机 dùng 个.
+T Em gái tôi không cao bằng tôi. => {我|}妹妹没有我{那么|}高。 / {我|}妹妹的个子没有我{那么|}高。 # So sánh kém: A 没有 B (那么) 高.
+T Cậu bé bên cạnh là con trai của cô Vương. => 旁边{那个|的}男孩儿是王老师的儿子。 # 旁边 đứng trước 那个男孩儿 hoặc 旁边的男孩儿; 王老师的儿子: con trai của cô Vương.
+T Tôi không thích quần áo kiểu như thế này. => 我不喜欢这样的衣服。 # “Kiểu như thế này” là 这样的, đặt trước danh từ 衣服.
+W Viết về một người bạn hoặc người trong nhà: người đó cao không, so với em thế nào, thích mặc quần áo kiểu gì, có đồ gì bị hỏng không. :: 个子,高,没有,那么,这样,坏
+
+#9.2
+G 学校[门口|ménkǒu]有很多卖水果的。
+G 妈妈不喜欢喝[咖啡|kāfēi]，她喜欢喝茶。
+G 我家[离|lí]公司有点儿远，我每天坐公交车上班。
+G 太晚了，我们[还是|háishi]打车回家吧。
+G 机场[离|lí]这儿很远，坐出租车要一个小时。
+G 那家咖啡店就在超市[旁边|pángbiān]。
+C 小雪：爸爸，商场[门口]有一家奶茶店，我们去喝杯奶茶吧。　刘明：我想喝[咖啡]。　小雪：咖啡店[离]这儿有点儿远，我们[还是]去奶茶店吧。　刘明：好吧。喝了奶茶，我们[就]回家。 || 坏,高
+X 我家/离/学校/有点儿/远 = 学校/离/我家/有点儿/远 # A 离 B + 远/近: nói khoảng cách giữa hai nơi; đổi chỗ A và B nghĩa không đổi. 有点儿 đứng trước tính từ 远.
+X 我们/还是/坐/公交车/去/吧 # 还是……吧: đề nghị chọn cách này; 还是 đứng sau chủ ngữ, 吧 ở cuối câu.
+X 吃了/饭/我们/就/去/商场 = 我们/吃了/饭/就/去/商场 # V + 了 + …, 就 + V: làm xong việc trước thì làm ngay việc sau; 就 đứng trước động từ thứ hai.
+X 医院/门口/有/很多/出租车 # Câu tồn tại: nơi chốn (医院门口) + 有 + 很多 + danh từ.
+D Trà sữa hay cà phê
+¶ 星期天下午三点，刘明一家人在商场买东西。买完东西，小雪说：“商场门口有一家奶茶店，那里的奶茶非常好喝，我们去喝一杯吧！”刘明说：“我不想喝奶茶，我想喝咖啡。”
+¶ 王一雪说：“商场里没有咖啡店。超市旁边有一家，离这儿不远，走过去要二十分钟。”刘明说：“二十分钟不远，我们还是去咖啡店吧，那家店的咖啡很好喝。”小雪说：“我累了，不想走。”
+¶ 王一雪想了想，说：“这样吧，你一个人去喝咖啡，我和小雪在奶茶店等你。”刘明问：“你不喝咖啡吗？”王一雪说：“下午喝了咖啡，我晚上就不想睡觉了。我喝杯奶茶吧。”四点，刘明一个人去了咖啡店，五点半他回来了，他们一起打车回家。
+? Vì sao Lưu Minh không cùng mọi người vào quán trà sữa? :: *Vì anh ấy muốn uống cà phê ;; Vì quán trà sữa ở quá xa ;; Vì anh ấy không thích trung tâm thương mại # Đoạn 1: 我不想喝奶茶，我想喝咖啡. Quán trà sữa ở ngay cổng trung tâm thương mại.
+? Vì sao Vương Nhất Tuyết không đi uống cà phê? :: *Vì buổi chiều uống cà phê thì tối khó ngủ ;; Vì cô ấy thấy quán cà phê quá xa ;; Vì quán cà phê đã đóng cửa # Đoạn 3: cô nói chiều uống cà phê thì tối không muốn ngủ (下午喝了咖啡，晚上就不想睡觉了), nên uống trà sữa.
+?? 咖啡店在商场里边。 :: S # Đoạn 2: 商场里没有咖啡店; quán cà phê ở bên cạnh siêu thị.
+?= 刘明去咖啡店，去了多长时间？ => 一个半小时 / 一个小时三十分钟 / 一个小时三十分 / 九十分钟 / 90分钟 # Đi lúc 4 giờ, về lúc 5 giờ rưỡi: 1 tiếng rưỡi (90 phút).
+?~ 小雪为什么不想去咖啡店？ => 因为她累了，不想走。 :: [累|不想走] # Đoạn 2: 小雪说“我累了，不想走”.
+?~ 王一雪和小雪在哪儿等刘明？ => 在奶茶店等他。 :: [奶茶] # Đoạn 3: 我和小雪在奶茶店等你.
+S 我家从学校很远。 => 我家离学校很远。 / 学校离我家很远。 # Nói khoảng cách dùng 离, không dùng 从 (người Việt hay dịch “từ nhà đến trường” thành 从).
+S 你喝咖啡还是喝茶吗？ => 你喝咖啡还是{喝|}茶？ # Câu hỏi lựa chọn với 还是 đã là câu hỏi, không thêm 吗.
+S 我想喝一咖啡。 => 我想喝一杯咖啡。 / 我想喝杯咖啡。 # Giữa số từ và danh từ phải có lượng từ: 一杯咖啡.
+V Dùng 离 viết lại câu :: 从我家到超市很远。 => 我家离超市很远。 / 超市离我家很远。 # A 离 B + 远: nơi này cách nơi kia xa; không cần 从……到…….
+V Dùng 还是……吧 để đưa ra đề nghị :: 外边下雨了，我们在家看电视。 => 外边下雨了，我们还是在家看电视吧。 / 外边下雨了，还是在家看电视吧。 # 还是 đứng trước phần được đề nghị, 吧 ở cuối câu: “hay là… đi”.
+T Bệnh viện cách nhà tôi hơi xa. => 医院离我家有点儿远。 / 我家离医院有点儿远。 # A 离 B 有点儿远; “hơi” là 有点儿, đứng trước tính từ.
+T Ở cổng trường có một quán cà phê. => 学校门口有一{家|个}咖啡店。 # Câu tồn tại: 学校门口 + 有 + 一家 + 咖啡店.
+T Muộn rồi, hay là chúng ta về nhà đi. => {太|}晚了，{我们|}还是回家吧。 # 还是……吧: đề nghị; “muộn rồi” là 晚了 hoặc 太晚了.
+T Ăn sáng xong tôi sẽ đi làm. => 吃了早饭，我就去上班。 / 我吃了早饭就去上班。 / 吃完早饭，我就去上班。 / 我吃完早饭就去上班。 # V + 了 + …, 就 + V: xong việc trước thì làm ngay việc sau.
+W Viết về một quán ăn hoặc quán nước gần nhà hay trường em: quán ở đâu, cách nhà bao xa, em thích uống gì ở đó, đi cùng ai. :: 门口,离,远,咖啡,还是,杯
+
+#9.3
+G 书店离学校很[近|jìn]，走五分钟就到。
+G 爷爷每天[走路|zǒulù]去买菜。
+G 从你家到机场要多[长|cháng]时间？
+G 外边下雨了，我们[打车|dǎchē]去吧。
+G 爸爸一个星期打两[次|cì]篮球。
+G 晚饭后，我想跟妈妈出去[走|zǒu]走。
+C 白家月：李文，饭馆[离]这儿远吗？　李文：不远，很[近]。　白家月：我们打车去还是[走路]去？　李文：天气不错，我们[还是]走路去吧。　白家月：要走多[长]时间？　李文：十几分钟就到了。 || 咖啡,门口
+X 从/你家/到/学校/要/多长时间 # Hỏi thời gian bao lâu: 要 + 多长时间; 从……到…… chỉ quãng đường.
+X 我们/还是/走路/回家/吧 # 还是……吧: đề nghị chọn đi bộ; 走路 đứng trước 回家 chỉ cách thức.
+X 书店/离/我家/很/近 = 我家/离/书店/很/近 # A 离 B 很近: hai nơi gần nhau; đổi chỗ A, B nghĩa không đổi.
+X 吃了/饭/我们/出去/走走/吧 = 我们/吃了/饭/出去/走走/吧 # 走走: lặp động từ để nói “đi dạo một chút”; 吧 ở cuối câu để rủ.
+D Đi bộ về trường
+¶ 星期五晚上，李文和白家月在学校旁边的饭馆吃饭。吃完饭已经八点了。李文说：“我们打车回去吧，打车五分钟就到。”白家月说：“饭馆离学校很近，我们还是走路吧。我们每天都在教室里，没有时间运动，今天运动运动吧。”
+¶ 李文问：“走路要多长时间？”白家月说：“二十多分钟。”他们走了十分钟，外边下雨了。李文说：“下雨了，我们还是打车吧。”但是这里没有出租车，他们就在一家商店门口等了一会儿。雨不下了，他们走回了学校。
+¶ 到学校的时候，已经八点四十了。白家月说：“对不起，我说二十多分钟，但是我们走了这么长时间！”李文说：“没关系，今天我们运动了。但是下次，我们还是坐公交车吧！”
+? Lúc đầu Lý Văn muốn về trường bằng cách nào? :: *打车 ;; 走路 ;; 坐公交车 # Đoạn 1: 李文说“我们打车回去吧”. Đi bộ là ý của Bạch Gia Nguyệt; xe buýt là ý của Lý Văn cho lần sau.
+? Vì sao Bạch Gia Nguyệt muốn đi bộ? :: *Vì muốn vận động một chút ;; Vì không có tiền đi taxi ;; Vì trời đang mưa # Đoạn 1: hai bạn ngày nào cũng ngồi trong lớp, không có thời gian vận động, nên 今天运动运动吧. Lúc đó trời chưa mưa.
+?? 他们走路的时候下雨了。 :: Đ # Đoạn 2: 他们走了十分钟，外边下雨了.
+?= 从饭馆走回学校，他们走了多长时间？ => 四十分钟 / 40分钟 # Ăn xong lúc 8 giờ, về đến trường 8 giờ 40: mất 40 phút, lâu hơn “hai mươi mấy phút” Gia Nguyệt nói.
+?~ 下雨的时候，他们在哪儿等？ => 在一家商店门口等。 :: [商店|门口] # Đoạn 2: 他们就在一家商店门口等了一会儿.
+?~ 下次李文想怎么回学校？ => 坐公交车。 :: [公交车] # Đoạn 3: 下次，我们还是坐公交车吧.
+S 坐车要多少时间？ => 坐车要多长时间？ # Hỏi “bao lâu” dùng 多长时间, không dùng 多少 (dịch từng chữ “bao nhiêu thời gian”).
+S 超市离很近我家。 => 超市离我家很近。 / 我家离超市很近。 # Cấu trúc A 离 B + 近: 离 đi liền với nơi thứ hai, tính từ 近 đứng cuối.
+S 我走路半个小时去学校。 => 我走路去学校要半个小时。 / 走路去学校要半个小时。 # Thời gian kéo dài đặt sau, có 要: 走路去学校 + 要 + 半个小时.
+V Dùng 多长时间 để hỏi phần “một tiếng” :: 从这儿到机场要一个小时。 => 从这儿到机场要多长时间？ # Thay 一个小时 bằng 多长时间, các phần khác giữ nguyên.
+V Lặp lại động từ để nói “làm một chút cho thoải mái” :: 你累了，在家休息一下吧。 => 你累了，在家休息休息吧。 # Động từ hai âm tiết lặp lại theo kiểu ABAB: 休息休息, thay cho 休息一下.
+T Đi bộ đến siêu thị mất bao lâu? => 走路去超市要多长时间？ / 走路到超市要多长时间？ # “Mất bao lâu” là 要多长时间, đặt sau 走路去超市.
+T Bến xe cách đây rất gần. => 车站离这儿很近。 / 车站离这里很近。 # A 离 B 很近; “đây” là 这儿 hoặc 这里.
+T Chúng ta ra ngoài đi dạo một chút đi. => 我们出去走走吧。 / 我们出去走一走吧。 / 我们去外边走走吧。 # Lặp động từ 走走 (đi dạo một chút); 吧 ở cuối để rủ.
+T Tôi đi bộ đến trường mất hơn hai mươi phút. => 我走路去学校要二十多分钟。 / 我走路到学校要二十多分钟。 # “Hơn hai mươi phút” là 二十多分钟; thời gian đặt sau 要.
+W Viết về đường từ nhà em đến trường: cách bao xa, em đi bộ hay đi xe, mất bao lâu, trời mưa thì em đi thế nào. :: 离,近,走路,多长时间,打车,还是
+
+#9.4
+G 这[周|zhōu]我工作很忙，没有时间去商场。
+G 我们下[周|zhōu]去北京旅游。
+G 我[跟|gēn]妈妈去超市买了很多水果。
+G 我们在咖啡店[坐|zuò]了坐，就回家了。
+G 这家店的衣服没有商场里的[好看|hǎokàn]。
+G 看[完|wán]电影，我们就打车回家了。
+C 这[周]刘明不上班。星期六上午，我[跟]他去商场给小雪买生日礼物。商场里的东西[没有]网上的那么便宜，我们看了很长时间，还是没买。[因为]商场离家很近，所以我们就[走]回家了。 || 咖啡,旁边
+X 这周/我/跟/朋友/去了/一家/咖啡店 = 我/这周/跟/朋友/去了/一家/咖啡店 # 跟 + người đứng trước động từ 去; thời gian 这周 đứng đầu câu hoặc sau chủ ngữ.
+X 商店里/的/衣服/没有/商场里/的/好看 # So sánh kém: A 没有 B + tính từ; 商场里的 = 商场里的衣服, bỏ danh từ để khỏi lặp.
+X 因为/下雨了/，/所以/我们/没/去/跑步 # 因为 mở vế nguyên nhân, 所以 đứng đầu vế kết quả, trước chủ ngữ 我们.
+X 我们/在/门口/坐了坐/就/回家了 # V 了 V (坐了坐): đã làm một lúc ngắn; nơi chốn 在门口 đứng trước động từ.
+D Nhật ký cuối tuần của Tiểu Tuyết
+¶ 这周星期六是妈妈的生日。上午，我跟爸爸去商场给妈妈买礼物。我们想买一块手表，但是商场里的手表都很贵，一块要三千多块钱。爸爸说：“太贵了，我们去旁边的商店看看吧。”
+¶ 商店里的手表没有商场里的那么好看，但是很便宜，一块要五百块。我们看了看，买了一块红色的。买完礼物，我们在门口的咖啡店坐了坐，爸爸喝了一杯咖啡，二十八块；我喝了一杯奶茶，十五块。
+¶ 因为商店离家很近，所以我们走路回家了。晚上，妈妈看见礼物，非常高兴。她说：“这块手表真漂亮！我很喜欢这样的颜色。”爸爸和我也都很高兴。
+? Vì sao họ không mua đồng hồ ở trung tâm thương mại? :: *Vì đồng hồ ở đó quá đắt ;; Vì ở đó không có đồng hồ màu đỏ ;; Vì mẹ không thích trung tâm thương mại # Đoạn 1: đồng hồ ở trung tâm thương mại 一块要三千多块钱, bố thấy 太贵了.
+? Đồng hồ ở cửa hàng bên cạnh thế nào so với ở trung tâm thương mại? :: *Không đẹp bằng nhưng rẻ hơn nhiều ;; Đẹp hơn và đắt hơn ;; Đẹp như nhau nhưng đắt hơn # Đoạn 2: 没有商场里的那么好看，但是很便宜 (500 tệ so với hơn 3000 tệ).
+?? 他们打车回家了。 :: S # Đoạn 3: cửa hàng gần nhà nên họ 走路回家.
+?= 在咖啡店，他们花了多少钱？ => 四十三{块|块钱|元|} / 43{块|块钱|元|} # Cà phê 28 tệ + trà sữa 15 tệ = 43 tệ.
+?~ 小雪和爸爸为什么去商场？ => 去给妈妈买生日礼物。 :: [礼物|生日] # Đoạn 1: thứ Bảy là sinh nhật mẹ, hai bố con đi mua quà.
+?~ 妈妈觉得手表怎么样？ => 她觉得很漂亮，很喜欢。 :: [漂亮|喜欢|好看] # Đoạn 3: 这块手表真漂亮！我很喜欢这样的颜色.
+S 我这周跟妈妈去超市了买东西。 => 我这周跟妈妈去超市买东西了。 / 这周我跟妈妈去超市买东西了。 # Trong chuỗi 去超市买东西, 了 đặt cuối câu (hoặc sau động từ sau 买), không chen giữa hai cụm.
+S 因为天气很冷，我们所以没出去。 => 因为天气很冷，所以我们没{有|}出去。 # 所以 đứng đầu vế sau, trước chủ ngữ 我们.
+S 我们坐了坐在咖啡店。 => 我们在咖啡店坐了坐。 / 我们在咖啡店坐了一会儿。 # Nơi chốn 在咖啡店 phải đứng trước động từ, không để sau như tiếng Việt.
+V Dùng V了V để nói “đã xem qua một chút” :: 我在网上看了一会儿那家饭馆的菜。 => 我在网上看了看那家饭馆的菜。 # 看了一会儿 → 看了看: lặp động từ, giữa có 了 vì việc đã xảy ra.
+V Dùng 因为……所以…… nối hai câu :: 这周我很忙。我没去跑步。 => 因为这周我很忙，所以{我|}没{有|}去跑步。 / 因为我这周很忙，所以{我|}没{有|}去跑步。 # 因为 + nguyên nhân, 所以 + kết quả; 所以 đứng đầu vế sau.
+T Tuần này tôi được nghỉ. => 这周我休息。 / 我这周休息。 # “Tuần này” là 这周, đứng đầu câu hoặc sau chủ ngữ.
+T Tuần sau tôi đi siêu thị cùng mẹ. => 下周我{跟|和}妈妈去超市。 / 我下周{跟|和}妈妈去超市。 # 跟/和 + người đứng trước động từ 去; 下周 đứng trước 跟妈妈.
+T Xem phim xong, chúng tôi đi bộ về nhà. => 看完电影，我们{就|}走回家了。 / 看完电影，我们{就|}走路回家了。 / 我们看完电影{就|}走回家了。 / 我们看完电影{就|}走路回家了。 # 看完: xem xong; 走回家 / 走路回家: đi bộ về nhà; 了 cuối câu vì việc đã xảy ra.
+T Quần áo ở cửa hàng này không đẹp bằng ở trung tâm thương mại. => 这家{商店|店}的衣服没有商场{里|}的{那么|}好看。 # A 没有 B (那么) 好看; 商场里的 = 商场里的衣服.
+W Viết nhật ký một ngày cuối tuần của tuần này: em đi đâu với ai, mua hoặc uống gì, so sánh hai nơi, về nhà bằng cách nào. :: 周,跟,完,没有,因为,所以

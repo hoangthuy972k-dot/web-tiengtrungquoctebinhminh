@@ -16,6 +16,16 @@
 <meta name="description" content="Đấu 1–1 trực tuyến với bạn cùng lớp: 10 câu nhanh từ chính những bài em đã học, cùng lúc, 10 giây mỗi câu.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#fbf5ea">
+<!-- Xem truoc khi gui link thach dau qua Zalo / Messenger -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hi Hán 喜汉">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Thách đấu chữ Hán · Hi Hán 喜汉">
+<meta property="og:description" content="Bạn em vừa chơi 10 câu chữ Hán và thách em vượt điểm. Mở link, đăng nhập và nhận lời nhé!">
+<meta property="og:url" content="https://hihanchinese.online/dau">
+<meta property="og:image" content="https://hihanchinese.online/images/og/hi-han.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Noto+Serif+SC:wght@400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/dau.css">
@@ -62,6 +72,26 @@
 
     <p class="dau-san" id="sanSang" hidden></p>
 
+    <section class="dau-the dau-thach" id="theThach">
+      <div class="dau-thach-dau">
+        <span class="dau-thach-ic" aria-hidden="true"><img src="/images/game/duel-bell.svg" alt="" draggable="false"></span>
+        <div>
+          <h2>🔗 Thách đấu qua link <span lang="zh">挑战书</span></h2>
+          <p class="dau-nhat">Em chơi trước 10 câu, rồi gửi link qua Zalo hay Messenger. Bạn chơi lúc nào cũng được trong 7 ngày — xem ai cao điểm hơn!</p>
+        </div>
+      </div>
+      <button type="button" class="dau-nut dau-nut-do" id="nutTaoThach">⚔️ Tạo thách đấu</button>
+      <p class="dau-loi" id="loiThach" role="alert"></p>
+      <div class="dau-thach-ds-dau">
+        <h3>Thách đấu của em</h3>
+        <div class="dau-tab" role="tablist">
+          <button type="button" role="tab" data-th="tao" class="is-on" id="tabThTao" aria-selected="true">Em tạo</button>
+          <button type="button" role="tab" data-th="nhan" id="tabThNhan" aria-selected="false">Em nhận</button>
+        </div>
+      </div>
+      <div id="dsThach" class="dau-thach-ds"><p class="dau-nhat">Đang tải…</p></div>
+    </section>
+
     <form class="dau-the dau-nhapma" id="formMa" autocomplete="off">
       <label for="oMa">Có mã phòng của bạn? <span lang="zh">房间号</span></label>
       <div class="dau-nhapma-hang">
@@ -98,8 +128,23 @@
         <li>Mỗi câu đúng <b>+1 ⭐</b>, thắng thêm <b>+2 ⭐</b> (tối đa 10 ⭐ một trận, chung hạn sao trò chơi mỗi ngày).</li>
         <li><b>Tìm đối thủ</b>: máy bốc ngẫu nhiên một bạn <b>cùng cấp</b> đang mở trang Đấu và cho hai em vào trận luôn. Em đang ở sảnh cũng có thể được ghép — nếu em không có mặt thì trận tự huỷ, không tính thua.</li>
         <li>Rời trận giữa chừng là xử thua.</li>
+        <li><b>Thách đấu qua link</b>: em chơi trước 10 câu rồi gửi link. Bạn nhận lời chơi đúng 10 câu đó (mỗi người 1 lượt) trong 7 ngày. Mỗi ngày em tạo được 5 thách đấu.</li>
       </ul>
     </details>
+  </section>
+
+  <!-- Thach dau qua link: xem truoc khi choi / ket qua sau khi choi -->
+  <section class="dau-man dau-th" id="manThach" hidden>
+    <div class="dau-th-dau" id="thDau"></div>
+    <div class="dau-th-nut" id="thNut"></div>
+    <p class="dau-kq-sao" id="thSao"></p>
+    <section class="dau-the dau-th-xh" id="thXhThe" hidden>
+      <h2>🏆 Bảng thách đấu <span lang="zh">排行</span></h2>
+      <ol class="dau-th-xh-ds" id="thXh"></ol>
+    </section>
+    <h2 class="dau-kq-h" id="thXemLaiH" hidden>Xem lại từng câu <span lang="zh">答案解析</span></h2>
+    <ol class="dau-kq-ds" id="thXemLai"></ol>
+    <button type="button" class="dau-nut dau-nut-trang" id="nutThVeSanh">Về sảnh Đấu</button>
   </section>
 
   <!-- Dang tim doi thu -->

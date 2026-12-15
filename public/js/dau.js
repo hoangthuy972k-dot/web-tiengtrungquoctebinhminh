@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var MAN = ['manDn', 'manSanh', 'manTim', 'manPhong', 'manVs', 'manDau', 'manKq'];
+  var MAN = ['manDn', 'manSanh', 'manTim', 'manPhong', 'manVs', 'manDau', 'manKq', 'manThach'];
   var CHU = ['A', 'B', 'C', 'D'];
   var HAN = /[㐀-鿿]/;
   var NV = window.NhanVat;
@@ -47,6 +47,7 @@
     MAN.forEach(function (m) { $(m).hidden = m !== id; });
     document.body.classList.toggle('dau-choi', id === 'manVs' || id === 'manDau');
     if (id === 'manSanh' || id === 'manPhong') henSanh(id === 'manPhong' ? 1500 : 200);
+    if (id === 'manSanh' && S.tok) taiDsThach();
     window.scrollTo(0, 0);
   }
   var tbHen = 0;
@@ -152,6 +153,7 @@
       (t.coBai ? '<small>📚 Câu hỏi lấy từ: ' + esc(t.nguon || (t.soBai + ' bài em đã học')) + '</small>'
         : '<small class="is-canh">Em chưa học bài nào có từ vựng — học 1 bài rồi quay lại đấu nhé!</small>') + '</div>';
     ['nutTim', 'nutTaoPhong'].forEach(function (id) { $(id).disabled = !t.coBai; });
+    nutTaoTh();
     var ss = $('sanSang');
     if (ss) {
       ss.hidden = !t.coBai;
@@ -326,6 +328,7 @@
       S.henDem.forEach(clearTimeout); S.henDem = []; clearTimeout(S.henCau); S.henCauI = -1;
     }
     S.phong = null;
+    TH = null; $('manDau').classList.remove('is-mot');
     hoiTran();
   }
   function hoiTran() {
@@ -450,7 +453,10 @@
       var giay = Math.ceil(con / 1000);
       $('dGioSo').textContent = mo ? giay : '';
       if (mo && S.chon < 0 && giay <= 3 && giay > 0 && giay !== S.tickCuoi) { S.tickCuoi = giay; am('tick'); }
-      if (mo && con <= 0 && S.chon < 0) khoaLua('Hết giờ ⏰');
+      if (mo && con <= 0 && S.chon < 0) {
+        khoaLua('Hết giờ ⏰');
+        if (TH && TH.hetI !== S.hienI) { TH.hetI = S.hienI; chonTh(S.hienI, -1); }
+      }
       if (mo) S.raf = requestAnimationFrame(buoc);
     })();
   }
@@ -471,6 +477,7 @@
     if (performance.now() > S.het + 400) return;
     S.chon = j;
     danhDauChon();
+    if (TH) { $('dTb').textContent = 'Đã chọn…'; chonTh(i, j); return; }
     $('dTb').textContent = 'Đã chọn — chờ ' + (st && st.doi.bot ? 'Rô-bốt' : 'bạn') + '…';
     api('POST', '/api/dau/tran/' + S.tranId + '/tl', { i: i, chon: j }).then(function (d) {
       if (S.hienI !== i) return;
@@ -547,7 +554,16 @@
       $('kqDau').innerHTML = '<img src="/images/game/' + tieuDe[2] + '.svg" alt="" draggable="false"><h1>' + tieuDe[0] + ' <span lang="zh">' + tieuDe[1] + '</span></h1>' + (lyDo ? '<p>' + esc(lyDo) + '</p>' : '');
       $('kqTi').innerHTML = benKq(st.toi, 'Em', k.kq === 'thang') + '<span class="dau-kq-vs">VS</span>' + benKq(st.doi, st.doi.bot ? st.doi.ten : tenNgan(st.doi.ten), k.kq === 'thua');
       document.querySelector('.dau-kq-h').hidden = !k.ds.length;
-      $('kqDs').innerHTML = k.ds.map(function (q, i) {
+      $('kqDs').innerHTML = htmlXemLai(k.ds, st.doi.bot ? 'rô-bốt' : 'bạn');
+      am(k.kq === 'thang' ? 'thang' : k.kq === 'thua' ? 'thua' : 'dem');
+      if (k.kq === 'thang') { rung([80, 50, 80, 50, 160]); phaoHoa(); }
+      guiSao(st.id, k.sao);
+    }
+    ketQuaLai(st, k);
+  }
+  // Danh sach xem lai tung cau (tran truc tuyen + thach dau). tenDoi rong = khong co doi thu
+  function htmlXemLai(ds, tenDoi) {
+    return ds.map(function (q, i) {
         var dung = q.toiChon === q.dap;
         var de = q.nghe ? '🔊 ' + q.nghe : q.zh;
         return '<li class="dau-kq-cau ' + (dung ? 'is-dung' : 'is-sai') + '"><div class="dau-kq-cau-dau"><span class="dau-kq-so">' + (i + 1) + '</span>' +
@@ -555,15 +571,13 @@
           (de ? '<p class="dau-kq-de"' + (HAN.test(de) ? ' lang="zh"' : '') + '>' + esc(de) + '</p>' : '') + (q.ctx ? '<p class="dau-kq-ctx">' + esc(q.ctx) + '</p>' : '') +
           '<ul class="dau-kq-lua">' + q.opts.map(function (o, j) {
             var cl = j === q.dap ? 'is-dap' : j === q.toiChon ? 'is-sai' : '';
-            var nhan = (j === q.toiChon ? '<em>em</em>' : '') + (j === q.doiChon ? '<em class="is-doi">' + esc(st.doi.bot ? 'rô-bốt' : 'bạn') + '</em>' : '');
+            var nhan = (j === q.toiChon ? '<em>em</em>' : '') + (tenDoi && j === q.doiChon ? '<em class="is-doi">' + esc(tenNgan(tenDoi)) + '</em>' : '');
             return '<li class="' + cl + '"' + (HAN.test(o) ? ' lang="zh"' : '') + '><span>' + CHU[j] + '</span>' + esc(o) + nhan + '</li>';
           }).join('') + '</ul>' + (q.toiChon < 0 ? '<p class="dau-kq-het">Em hết giờ ở câu này.</p>' : '') +
           (q.why ? '<p class="dau-kq-why"><b>Giải thích:</b> ' + esc(q.why) + '</p>' : '') + '</li>';
       }).join('');
-      am(k.kq === 'thang' ? 'thang' : k.kq === 'thua' ? 'thua' : 'dem');
-      if (k.kq === 'thang') { rung([80, 50, 80, 50, 160]); phaoHoa(); }
-      guiSao(st.id, k.sao);
-    }
+  }
+  function ketQuaLai(st, k) {
     // dau lai
     var nut = $('nutLai');
     nut.disabled = !!k.doiRoi || k.lai.toi;
@@ -628,13 +642,328 @@
     hien('manSanh');
   });
 
+  /* ================= THACH DAU QUA LINK (choi lech gio) ================= */
+  // Em bam "Tạo thách đấu" -> choi truoc 10 cau -> gui link /dau?thach=<id> qua Zalo / Messenger (navigator.share, khong
+  // co thi chep link). Ban mo link: thay ai thach + diem can vuot -> choi dung 10 cau do, sau moi cau thay nguoi ra de
+  // cau do dung hay sai ("bong") -> ket qua + bang thach dau + xem lai. May chu: dau-mot.js (/api/dau/thach...).
+  var TH = null;        // dang choi: { id, laChu, doi: {id, ten, av}|null, n, vet: [], vetDoi: [], diem, diemDoi, gui, hetI }
+  var thTab = 'tao';
+
+  function linkTh(id) { return location.origin + '/dau?thach=' + id; }
+  function ngayNgan(ms) { var x = new Date(ms); return x.getDate() + '/' + (x.getMonth() + 1); }
+  function soDep(n) { return Number(n || 0).toLocaleString('vi-VN'); }
+  function datUrl(url) { try { history.replaceState(null, '', url); } catch (e) { /* bo qua */ } }
+
+  // Gui link: dien thoai mo bang chia se (chon Zalo / Messenger); may tinh / khong ho tro thi chep link
+  function chepTh(chu, bao) {
+    (navigator.clipboard ? navigator.clipboard.writeText(chu) : Promise.reject()).then(function () { thongBao(bao || 'Đã chép link — dán vào Zalo gửi bạn nhé!'); })
+      .catch(function () { window.prompt('Chép link này gửi cho bạn:', chu); });
+  }
+  function guiTh(d) {
+    var url = linkTh(d.id);
+    var chu = d.toi && d.toi.xong
+      ? 'Mình được ' + soDep(d.toi.diem) + ' điểm (' + d.toi.dung + '/' + d.n + ' câu đúng) ở Thách đấu chữ Hán. Bạn vượt được không? ⚔️'
+      : 'Vào thách đấu chữ Hán với mình nhé! ⚔️';
+    if (navigator.share) {
+      navigator.share({ title: 'Thách đấu chữ Hán · Hi Hán', text: chu, url: url }).catch(function (e) {
+        if (!e || e.name !== 'AbortError') chepTh(chu + ' ' + url);
+      });
+    } else chepTh(chu + ' ' + url);
+  }
+
+  /* ---- danh sach "Thach dau cua em" o sanh ---- */
+  function taiDsThach() {
+    api('GET', '/api/dau/thach-cua-em').then(function (d) { S.dsTh = d; veDsThach(); })
+      .catch(function (e) { if (e.status !== 401) $('dsThach').innerHTML = '<p class="dau-loi">' + esc(e.message) + '</p>'; });
+  }
+  function nutTaoTh() {
+    var d = S.dsTh, coBai = !S.sanh || S.sanh.toi.coBai;
+    var b = $('nutTaoThach');
+    b.disabled = !coBai || (d && !d.conTao);
+    b.textContent = d && !d.conTao ? 'Hôm nay em đã tạo đủ ' + d.toiDa + ' thách đấu' : '⚔️ Tạo thách đấu';
+  }
+  function veDsThach() {
+    var d = S.dsTh;
+    if (!d) return;
+    nutTaoTh();
+    var moi = d.tao.reduce(function (s, x) { return s + (x.moi || 0); }, 0);
+    $('tabThTao').innerHTML = 'Em tạo' + (moi ? ' <span class="dau-th-moi">' + moi + ' mới</span>' : '');
+    [['tao', $('tabThTao')], ['nhan', $('tabThNhan')]].forEach(function (x) {
+      x[1].classList.toggle('is-on', thTab === x[0]);
+      x[1].setAttribute('aria-selected', thTab === x[0] ? 'true' : 'false');
+    });
+    var ds = thTab === 'tao' ? d.tao : d.nhan;
+    if (!ds.length) {
+      $('dsThach').innerHTML = '<p class="dau-nhat">' + (thTab === 'tao'
+        ? 'Em chưa tạo thách đấu nào. Bấm <b>Tạo thách đấu</b>, chơi 10 câu rồi gửi link cho bạn nhé!'
+        : 'Khi bạn gửi link thách đấu và em chơi xong, kết quả sẽ hiện ở đây.') + '</p>';
+      return;
+    }
+    $('dsThach').innerHTML = ds.map(function (x) {
+      var dong, diem;
+      if (thTab === 'tao') {
+        dong = !x.chuKq ? 'Em chưa chơi xong lượt của mình — bấm để chơi tiếp'
+          : x.soNguoi ? x.soNguoi + ' bạn đã nhận lời · cao nhất: ' + esc(tenNgan(x.tot.ten)) + ' ' + soDep(x.tot.diem)
+          : x.conHan ? 'Chưa bạn nào nhận lời — bấm để gửi link' : 'Không có bạn nào nhận lời';
+        if (!x.conHan) dong += ' · đã hết hạn';
+        diem = x.chuKq ? soDep(x.chuKq.diem) : '–';
+        return '<button type="button" class="dau-th-hang" data-moth="' + esc(x.id) + '"><span class="dau-th-hang-chu"><b>Đề ngày ' + ngayNgan(x.tao) +
+          (x.moi ? '<span class="dau-th-moi">' + x.moi + ' mới</span>' : '') + '</b><small>' + dong + '</small></span>' +
+          '<span class="dau-th-diem">' + diem + '<small>điểm em</small></span></button>';
+      }
+      var kq = x.kq === 'thang' ? '<span class="dau-th-kq is-thang">Em thắng</span>' : x.kq === 'thua' ? '<span class="dau-th-kq is-thua">Em thua</span>' : x.kq === 'hoa' ? '<span class="dau-th-kq">Hòa</span>' : '';
+      dong = x.xong ? kq + ' · ' + esc(x.chuTen) + ': ' + soDep(x.chuDiem) + ' điểm' : 'Em chưa chơi xong — bấm để chơi tiếp';
+      return '<button type="button" class="dau-th-hang" data-moth="' + esc(x.id) + '"><span class="dau-th-hang-chu"><b>' + esc(x.chuTen) + ' thách em</b><small>' + dong + '</small></span>' +
+        '<span class="dau-th-diem">' + (x.xong ? soDep(x.diem) : '–') + '<small>điểm em</small></span></button>';
+    }).join('');
+  }
+  [$('tabThTao'), $('tabThNhan')].forEach(function (b) {
+    b.addEventListener('click', function () { thTab = b.dataset.th; veDsThach(); });
+  });
+  $('dsThach').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-moth]');
+    if (b) moThach(b.dataset.moth);
+  });
+  $('nutTaoThach').addEventListener('click', function () {
+    var b = $('nutTaoThach');
+    b.disabled = true;
+    $('loiThach').textContent = '';
+    api('POST', '/api/dau/thach').then(function (d) { batThach(d.id); })
+      .catch(function (e) { $('loiThach').textContent = e.message; nutTaoTh(); });
+  });
+
+  /* ---- man xem thach dau (truoc / sau khi choi) ---- */
+  function moThach(id) {
+    TH = null;
+    api('GET', '/api/dau/thach/' + id).then(veThach).catch(function (e) {
+      if (e.status === 401) return;
+      thongBao(e.message);
+      datUrl('/dau');
+      hien('manSanh');
+    });
+  }
+  function muc(ds) {
+    return '<div class="dau-th-muc">' + ds.map(function (x) { return '<span class="dau-th-o"><b>' + x[0] + '</b><small>' + x[1] + '</small></span>'; }).join('') + '</div>';
+  }
+  function veThach(d) {
+    S.thD = d;
+    datUrl('/dau?thach=' + d.id);
+    clearTimeout(S.henSanh); clearTimeout(S.henTran); S.tranId = '';
+    hien('manThach');
+    var k = d.ketQua, dau = $('thDau'), nut = $('thNut');
+    var chuTen = esc(d.chu.ten);
+    $('thSao').textContent = '';
+    $('nutThVeSanh').hidden = false;
+    if (k && d.laChu) {
+      dau.className = 'dau-th-dau is-chu';
+      dau.innerHTML = '<span class="dau-th-nv">' + hinhNv(d.chu.id, d.chu.av) + '</span><h1>Đề thách đấu của em đã sẵn sàng!</h1>' +
+        muc([[soDep(d.toi.diem), 'điểm của em'], [d.toi.dung + '/' + d.n, 'câu đúng']]) +
+        '<p>' + (d.soNguoi ? '<b>' + d.soNguoi + ' bạn</b> đã nhận lời. ' : 'Gửi link cho bạn: bạn chơi đúng 10 câu này và thử vượt điểm em. ') +
+        (d.conHan ? 'Link dùng được đến hết ngày ' + ngayNgan(d.het) + '.' : 'Link đã hết hạn.') + '</p>';
+      nut.innerHTML = d.conHan
+        ? '<div class="dau-th-hang2"><button type="button" class="dau-nut dau-nut-do" data-thnut="gui">📤 Gửi qua Zalo</button>' +
+          '<button type="button" class="dau-nut dau-nut-trang" data-thnut="chep">📋 Chép link</button></div><p class="dau-th-link">' + esc(linkTh(d.id)) + '</p>'
+        : '<button type="button" class="dau-nut dau-nut-do" data-thnut="moi">⚔️ Tạo thách đấu mới</button>';
+    } else if (k) {
+      var tit = { thang: ['Em vượt được ' + chuTen + ' rồi!', '胜利', 'duel-trophy'], thua: ['Chưa vượt được ' + chuTen + '…', '再接再厉', 'duel-muscle'], hoa: ['Hòa với ' + chuTen + '!', '平局', 'duel-ribbon'] }[k.kq] || ['Em chơi xong rồi!', '完成', 'duel-ribbon'];
+      dau.className = 'dau-th-dau is-' + (k.kq || 'hoa');
+      dau.innerHTML = '<img class="dau-th-huy" src="/images/game/' + tit[2] + '.svg" alt="" draggable="false"><h1>' + tit[0] + ' <span lang="zh">' + tit[1] + '</span></h1>' +
+        '<div class="dau-kq-ti" style="width:100%">' + benKq({ id: d.toi.id, av: d.toi.av, diem: d.toi.diem, dung: d.toi.dung }, 'Em', k.kq === 'thang') + '<span class="dau-kq-vs">VS</span>' +
+        benKq({ id: d.chu.id, av: d.chu.av, diem: d.chuKq ? d.chuKq.diem : 0, dung: d.chuKq ? d.chuKq.dung : 0 }, d.chu.ten, k.kq === 'thua') + '</div>' +
+        (k.hang ? '<p>Em xếp hạng <b>' + k.hang + '/' + d.soNguoi + '</b> trong các bạn nhận lời.</p>' : '');
+      nut.innerHTML = '<button type="button" class="dau-nut dau-nut-do" data-thnut="moi">⚔️ Tạo thách đấu của em</button>' +
+        '<p class="dau-nhat" style="text-align:center">Tự ra đề 10 câu từ bài em đã học rồi thách lại ' + chuTen + ' nhé!</p>';
+      if (k.kq === 'thang') { am('thang'); rung([80, 50, 80, 50, 160]); if (!S.thPhao || S.thPhao !== d.id) { S.thPhao = d.id; phaoHoa(); } }
+    } else {
+      // chua choi / dang choi do
+      dau.className = 'dau-th-dau';
+      if (d.laChu) {
+        dau.innerHTML = '<span class="dau-th-nv">' + hinhNv(d.chu.id, d.chu.av) + '</span><h1>Em chưa chơi xong đề của mình</h1>' +
+          '<p>Chơi xong 10 câu là có link gửi bạn. Câu đang mở lúc em rời đi được tính hết giờ.</p>';
+        nut.innerHTML = '<button type="button" class="dau-nut dau-nut-do" data-thnut="choi">▶ Chơi tiếp</button>';
+      } else {
+        dau.innerHTML = '<span class="dau-th-nv">' + hinhNv(d.chu.id, d.chu.av) + '</span><h1><b>' + chuTen + '</b> thách em đấu chữ Hán!</h1>' +
+          (d.chuKq ? muc([[soDep(d.chuKq.diem), 'điểm cần vượt'], [d.chuKq.dung + '/' + d.n, 'câu đúng']]) : '') +
+          '<p>' + d.n + ' câu từ bài bạn ấy đã học, mỗi câu 10 giây. Đúng được 100 điểm + thưởng nhanh tới 50. Mỗi người chỉ chơi 1 lần.</p>';
+        if (!d.chuKq) nut.innerHTML = '<p class="dau-nhat" style="text-align:center">Bạn ấy chưa chơi xong lượt của mình — lát nữa em mở lại link nhé.</p>';
+        else if (d.toi) nut.innerHTML = '<button type="button" class="dau-nut dau-nut-do" data-thnut="choi">▶ Chơi tiếp</button>';
+        else if (!d.conHan) nut.innerHTML = '<p class="dau-nhat" style="text-align:center">Thách đấu này đã hết hạn (link dùng được 7 ngày).</p>' +
+          '<button type="button" class="dau-nut dau-nut-do" data-thnut="moi">⚔️ Tạo thách đấu của em</button>';
+        else nut.innerHTML = '<button type="button" class="dau-nut dau-nut-do" data-thnut="choi">⚔️ Nhận lời thách đấu</button>';
+      }
+    }
+    // bang thach dau: nguoi ra de (tham chieu) + cac ban nhan loi
+    var coXh = d.chuKq && (d.xh.length || k);
+    $('thXhThe').hidden = !coXh;
+    if (coXh) {
+      var dong = '<li class="is-chu"><span class="so">👑</span><span class="nv">' + hinhNv(d.chu.id, d.chu.av) + '</span><span class="ten">' + esc(d.laChu ? 'Em' : d.chu.ten) + ' <small>(ra đề)</small></span>' +
+        '<span class="d">' + soDep(d.chuKq.diem) + '<small>' + d.chuKq.dung + '/' + d.n + ' câu</small></span></li>';
+      dong += d.xh.map(function (r) {
+        var so = r.hang <= 3 ? '<img src="/images/game/duel-medal-' + r.hang + '.svg" alt="' + r.hang + '">' : r.hang;
+        return '<li' + (r.la ? ' class="is-toi"' : '') + '><span class="so">' + so + '</span><span class="nv">' + hinhNv(r.id, r.av) + '</span>' +
+          '<span class="ten" title="' + esc(r.ten) + '">' + esc(tenNgan(r.ten)) + (r.la ? ' <small>(em)</small>' : '') + (r.kq === 'thang' ? ' <small>· vượt đề</small>' : '') + '</span>' +
+          '<span class="d">' + soDep(r.diem) + '<small>' + r.dung + '/' + d.n + ' câu</small></span></li>';
+      }).join('');
+      if (!d.xh.length) dong += '<li><span class="so">–</span><span class="nv"></span><span class="ten"><small>Chưa bạn nào nhận lời</small></span><span class="d"></span></li>';
+      $('thXh').innerHTML = dong;
+    }
+    // xem lai (sau khi em choi xong)
+    $('thXemLaiH').hidden = !k;
+    $('thXemLai').innerHTML = k ? htmlXemLai(k.ds, d.laChu ? '' : d.chu.ten) : '';
+    if (k) thachSao(d.id, k.sao);
+  }
+  $('thNut').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-thnut]');
+    if (!b || b.disabled || !S.thD) return;
+    var lam = b.dataset.thnut, d = S.thD;
+    if (lam === 'choi') { b.disabled = true; batThach(d.id); }
+    else if (lam === 'gui') guiTh(d);
+    else if (lam === 'chep') chepTh(linkTh(d.id), 'Đã chép link — dán vào Zalo gửi bạn nhé!');
+    else if (lam === 'moi') {
+      b.disabled = true;
+      api('POST', '/api/dau/thach').then(function (x) { batThach(x.id); })
+        .catch(function (er) { b.disabled = false; thongBao(er.message); });
+    }
+  });
+  $('nutThVeSanh').addEventListener('click', function () {
+    TH = null; S.thD = null;
+    datUrl('/dau');
+    hien('manSanh');
+  });
+  // Sao: moi thach dau gui 1 lan (nho tren may)
+  function thachSao(id, n) {
+    var khoa = 'hyv_dau_th_sao_' + id, da = false;
+    try { da = !!localStorage.getItem(khoa); } catch (e) { da = !!S.saoDa['th' + id]; }
+    if (da || S.saoDa['th' + id] || !n) { $('thSao').textContent = n && da ? '⭐ Đã nhận +' + n + ' sao' : ''; return; }
+    S.saoDa['th' + id] = 1;
+    try { localStorage.setItem(khoa, '1'); } catch (e) { /* bo qua */ }
+    $('thSao').textContent = '⭐ Đang cộng sao…';
+    api('POST', '/api/stars/game', { n: n }).then(function (x) {
+      var g = x.gameAwarded || 0;
+      $('thSao').textContent = g ? '⭐ +' + g + ' sao' : '⭐ Hôm nay em đã nhận đủ sao trò chơi rồi — mai chơi tiếp nhé!';
+    }).catch(function () { $('thSao').textContent = ''; });
+  }
+
+  /* ---- choi luot thach dau (dung lai man Dang dau) ---- */
+  function batThach(id) {
+    api('POST', '/api/dau/thach/' + id + '/bat').then(function (d) {
+      if (d.xong) { moThach(id); return; }
+      clearTimeout(S.henSanh); clearTimeout(S.henTran); clearTimeout(S.henCau);
+      S.tranId = ''; S.datTen = '';
+      TH = { id: id, laChu: d.laChu, doi: d.doi || null, n: d.n, vet: d.vet || [], vetDoi: d.vetDoi || [], diem: d.diem, diemDoi: d.diemDoi || 0, gui: false, hetI: -1 };
+      S.st = { n: d.n, qMs: d.qMs, pha: 'choi' };
+      S.hienI = -1; S.loI = -1; S.chon = -1;
+      datUrl('/dau?thach=' + id);
+      $('manDau').classList.toggle('is-mot', !!d.laChu);
+      $('dToiNv').innerHTML = hinhNv(d.toi.id, d.toi.av);
+      $('dToiTen').textContent = 'Em';
+      if (TH.doi) { $('dDoiNv').innerHTML = hinhNv(TH.doi.id, TH.doi.av); $('dDoiTen').textContent = tenNgan(TH.doi.ten); }
+      hien('manDau');
+      $('dLenh').textContent = d.i ? 'Chơi tiếp câu ' + (d.i + 1) + '…' : 'Sẵn sàng…';
+      $('dDe').className = 'dau-de is-viet'; $('dDe').textContent = d.laChu ? 'Em ra đề — chơi thật tốt nhé!' : 'Vượt điểm ' + (TH.doi ? TH.doi.ten : 'bạn') + ' nào!';
+      $('dCtx').textContent = ''; $('dNghe').hidden = true; $('dLua').innerHTML = ''; $('dTb').textContent = '';
+      bangTh();
+      var c = d;
+      S.henCau = setTimeout(function () { if (TH && TH.id === id) { hienCau(c.cau, c.conMs); bangTh(); } }, d.sauMs);
+    }).catch(function (e) {
+      if (e.status === 401) return;
+      thongBao(e.message);
+      moThach(id);
+    });
+  }
+  function bangTh() {
+    if (!TH) return;
+    var a = TH.diem, b = TH.diemDoi;
+    if ($('dToiDiem').textContent !== String(a)) { $('dToiDiem').textContent = a; lacLai($('dToiDiem'), 'is-nay'); }
+    if ($('dDoiDiem').textContent !== String(b)) { $('dDoiDiem').textContent = b; lacLai($('dDoiDiem'), 'is-nay'); }
+    $('dKeo').style.width = (a + b ? Math.max(8, Math.min(92, (a / (a + b)) * 100)) : 50) + '%';
+    function vet(ds, nhan) {
+      var o = '<small>' + esc(nhan) + '</small>';
+      for (var k = 0; k < TH.n; k++) o += '<span class="dau-cham ' + (k < ds.length ? (ds[k] ? 'ok' : 'sai') : k === S.hienI && ds === TH.vet ? 'nay' : '') + '"></span>';
+      return o;
+    }
+    $('dVetToi').innerHTML = vet(TH.vet, 'Em');
+    $('dVetDoi').innerHTML = TH.doi ? vet(TH.vetDoi, tenNgan(TH.doi.ten)) : '';
+    document.querySelector('.b-doi').classList.remove('is-tl');
+  }
+  function chonTh(i, j) {
+    if (!TH || TH.gui) return;
+    TH.gui = true;
+    var id = TH.id;
+    api('POST', '/api/dau/thach/' + id + '/tl', { i: i, chon: j }).then(function (x) {
+      if (!TH || TH.id !== id) return;
+      TH.gui = false;
+      loTh(x, i);
+      if (x.xong) { setTimeout(function () { if (TH && TH.id === id) moThach(id); }, 2000); return; }
+      var c = x.tiep;
+      S.henCau = setTimeout(function () { if (TH && TH.id === id && S.man === 'manDau') { hienCau(c.cau, c.conMs); bangTh(); } }, c.sauMs);
+    }).catch(function (e) {
+      if (!TH || TH.id !== id) return;
+      TH.gui = false;
+      if (e.d && e.d.xong) { moThach(id); return; }
+      thongBao(e.message);
+      // mat mang / cau da dong: hoi lai may chu de dong bo (cau con gio thi hien lai, het gio thi sang cau sau)
+      setTimeout(function () { if (TH && TH.id === id) batThach(id); }, 1500);
+    });
+  }
+  function loTh(x, i) {
+    S.loI = i;
+    TH.diem = x.tong.diem;
+    TH.vet[i] = x.dung ? 1 : 0;
+    var bo = x.bong;
+    if (bo) { TH.vetDoi[i] = bo.dung ? 1 : 0; TH.diemDoi = bo.tong; }
+    Array.prototype.forEach.call($('dLua').querySelectorAll('.dau-o'), function (b) {
+      var j = Number(b.dataset.j);
+      b.disabled = true;
+      if (j === x.dap) b.classList.add('is-dap');
+      if (j === x.chon) b.classList.add(x.dung ? 'is-dung' : 'is-sai');
+      if (bo && TH.doi && j === bo.chon) b.insertAdjacentHTML('beforeend', '<span class="dau-o-doi" title="' + esc(TH.doi.ten) + ' chọn">' + hinhNv(TH.doi.id, TH.doi.av) + '</span>');
+    });
+    var b0 = $('dLua').querySelector('[data-j="' + x.chon + '"]');
+    if (x.dung) { am('dung'); rung(30); if (b0) bayDiem('+' + x.diem, b0); } else { am('sai'); rung([40, 30, 40]); if (b0) lacLai(b0, 'is-lac'); }
+    var tb = x.het ? 'Hết giờ ⏰' : x.dung ? 'Đúng! +' + x.diem : 'Sai rồi';
+    if (bo && TH.doi) tb += ' · ' + tenNgan(TH.doi.ten) + ': ' + (bo.chon < 0 ? 'hết giờ' : bo.dung ? 'đúng +' + bo.diem : 'sai');
+    $('dTb').innerHTML = '<b>' + esc(tb) + '</b>' + (x.why ? '<span class="dau-why" lang="zh">' + esc(x.why) + '</span>' : '');
+    $('dTb').className = 'dau-tb ' + (x.dung ? 'is-dung' : 'is-sai');
+    bangTh();
+  }
+
+  // Khach (chua dang nhap) mo link thach dau: xem ai thach + diem can vuot, dang nhap xong quay lai dung link
+  function khachThach(id) {
+    fetch('/api/dau/thach/' + id + '/xem', { cache: 'no-store' }).catch(loiMang).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.error || 'Không mở được thách đấu.'); return d; });
+    }).then(function (d) {
+      hien('manThach');
+      $('nutThVeSanh').hidden = true;
+      $('thDau').className = 'dau-th-dau';
+      $('thDau').innerHTML = '<div class="dau-hero" aria-hidden="true"><img src="/images/game/duel-kid-a.svg" alt="" draggable="false"><img class="dau-hero-vs" src="/images/game/duel-vs.svg" alt="" draggable="false"><img src="/images/game/duel-kid-b.svg" alt="" draggable="false"></div>' +
+        '<h1><b>' + esc(d.ten) + '</b> thách em đấu chữ Hán!</h1>' + (d.chuKq ? muc([[soDep(d.chuKq.diem), 'điểm cần vượt'], [d.chuKq.dung + '/' + d.n, 'câu đúng']]) : '') +
+        '<p>' + d.n + ' câu nhanh, mỗi câu 10 giây. ' + (d.conHan ? 'Em đăng nhập (hoặc đăng ký miễn phí) để nhận lời nhé!' : 'Thách đấu này đã hết hạn, nhưng em vẫn có thể tự tạo thách đấu mới.') + '</p>';
+      var ve = '/?ve=' + encodeURIComponent('/dau?thach=' + id) + '#dang-nhap';
+      $('thNut').innerHTML = '<a class="dau-nut dau-nut-do" href="' + ve + '">Đăng nhập để nhận lời ⚔️</a>' +
+        '<p class="dau-nhat" style="text-align:center">Chưa có tài khoản? Bấm nút trên rồi chọn <b>Đăng ký</b> — xong là quay lại đúng thách đấu này.</p>';
+    }).catch(function (e) {
+      hien('manDn');
+      thongBao(e.message);
+    });
+  }
+  // Mo thang link thach dau: tai sanh 1 lan (de biet em co bai chua) ma khong hien sanh
+  function taiSanhNgam() {
+    api('GET', '/api/dau/sanh').then(function (d) { S.sanh = d; }).catch(function () { /* bo qua */ });
+  }
+
   /* ---------------- khoi dong ---------------- */
+  var thUrl = (new URLSearchParams(location.search).get('thach') || '').toLowerCase().replace(/[^0-9a-f]/g, '');
   var a = auth();
-  if (!a) { hien('manDn'); return; }
+  if (!a) {
+    if (thUrl.length === 12) khachThach(thUrl); else hien('manDn');
+    return;
+  }
   S.tok = a.token;
   var maUrl = (new URLSearchParams(location.search).get('ma') || '').replace(/\D/g, '');
   if (maUrl) { try { history.replaceState(null, '', '/dau'); } catch (e) { /* bo qua */ } }
-  hien('manSanh');
+  if (thUrl.length === 12) { moThach(thUrl); taiSanhNgam(); }
+  else hien('manSanh');
   if (maUrl.length === 4) { $('oMa').value = maUrl; setTimeout(function () { vaoMa(maUrl); }, 300); }
   // Tab an lau roi mo lai: hoi ngay
   document.addEventListener('visibilitychange', function () {

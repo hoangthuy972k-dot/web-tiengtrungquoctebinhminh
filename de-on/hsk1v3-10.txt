@@ -1,0 +1,98 @@
+% ten: 王一雪 一雪 刘明 小雪 小明
+#10.1
+G 这个[杯子|bēizi]真漂亮，多少钱？
+G 请问，[售货员|shòuhuòyuán]在哪儿？
+G 牛奶在[这边|zhèbiān]，包子在那边。
+G 一个包子多少[钱|qián]？
+G [这些|zhèxiē]杯子是新的吗？
+G 那个杯子九[块|kuài]钱。
+C 一雪：请问，牛奶在哪儿？　售货员：在[这边]。　一雪：多少[钱]？　售货员：[这些]五[块]，那些七块。　一雪：我还想买一个[杯子]。　售货员：杯子在那边。 || 本,狗
+X 这些/杯子/多少/钱/一/个 = 这些/杯子/一/个/多少/钱 # Hỏi giá theo đơn vị: 多少钱一个 hoặc 一个多少钱 đều đúng; 这些杯子 đứng đầu.
+X 那些/牛奶/是/谁/的 # 那些 (những… kia) đứng trước danh từ 牛奶; 谁的 làm tân ngữ sau 是.
+X 我/想/买/这/个/杯子 # 想 + 买 + tân ngữ; 这个 đứng trước danh từ 杯子.
+X 杯子/在/这边/，/牛奶/在/那边 = 牛奶/在/那边/，/杯子/在/这边 # Hai vế “vật + 在 + 这边/那边”, đổi chỗ cho nhau được.
+D Mua cốc
+¶ 星期天上午，王一雪去一家小店买杯子，她有五十块钱。售货员：“杯子在这边。这些是新的，十块钱一个；那些不是新的，五块钱一个。”
+¶ 一雪：“新的真漂亮！我家有四口人，我买四个新的吧。”售货员：“好的。”一雪：“请问，你们有牛奶吗？”售货员：“对不起，我们这个店没有牛奶。”
+? Vì sao những cái cốc kia chỉ năm đồng một cái? :: *Vì chúng không phải cốc mới ;; Vì chúng rất nhỏ ;; Vì chúng không đẹp # Đoạn 1: 那些不是新的，五块钱一个. Bài không nói chúng nhỏ hay xấu.
+? Vì sao Nhất Tuyết mua bốn cái cốc? :: Vì cốc rất rẻ ;; *Vì nhà cô ấy có bốn người ;; Vì người bán hàng bảo mua bốn cái # Đoạn 2: 我家有四口人，我买四个新的吧: mỗi người một cái.
+?? 这个店有牛奶。 :: S # Đoạn 2: người bán hàng nói 我们这个店没有牛奶.
+?= Mua cốc xong, Nhất Tuyết còn bao nhiêu tiền? Gõ bằng chữ Hán. => 十块{钱|} / 十 # Bốn cốc mới, mỗi cái 十块: 40 đồng. 50 − 40 = 10 đồng (十块).
+?~ 新杯子多少钱一个？ => 十块钱一个。 :: [十块|十] # Đoạn 1: 这些是新的，十块钱一个.
+?~ Nhất Tuyết khen cốc mới thế nào? Trả lời bằng tiếng Trung. => 新的真漂亮。 :: [漂亮] # Đoạn 2: 一雪 nói 新的真漂亮.
+S 一个杯子五钱。 => 一个杯子五块{钱|}。 # Nói giá phải có đơn vị 块: 五块 hoặc 五块钱, không nói 五钱.
+S 你的手机多少钱吗？ => 你的手机多少钱？ # Câu đã có từ để hỏi 多少 thì không thêm 吗.
+S 我想买杯子这些。 => 我想买这些杯子。 # Tiếng Việt nói “những cái cốc này”; tiếng Trung đặt 这些 trước danh từ.
+V Dùng 这些 / 那些 nói số nhiều :: 这个杯子是新的，那个杯子不是新的。 => 这些杯子是新的，那些{杯子|}不是新的。 # 这个 → 这些, 那个 → 那些 khi nói nhiều cái; phần còn lại giữ nguyên.
+V Hỏi giá của cái cốc, dùng 多少钱 :: 这个杯子八块钱。 => 这个杯子多少钱？ # Thay 八块钱 bằng 多少钱; có từ để hỏi thì không thêm 吗.
+T Những cái cốc này mười đồng một cái. => 这些杯子十块{钱|}一个。 / 这些杯子一个十块{钱|}。 # “Những cái… này” là 这些; giá theo đơn vị: 十块钱一个.
+T Cái điện thoại kia bao nhiêu tiền? => 那个手机多少钱？ # 那个 đứng trước 手机; hỏi giá dùng 多少钱, không thêm 吗.
+T Những quyển sách kia là của cô Vương. => 那些书是王老师的。 # “Những… kia” là 那些, đứng trước danh từ 书; 王老师的 = của cô Vương.
+T Bên này có cốc mới không? => 这边有新杯子吗？ / 这边有新的杯子吗？ # “Bên này” là 这边, đứng đầu câu; câu tồn tại: nơi chốn + 有 + vật + 吗.
+W Em đi mua đồ ở một cửa hàng nhỏ: hỏi người bán hàng món đồ ở đâu, hỏi giá, mua mấy cái và trả bao nhiêu tiền. :: 杯子,售货员,这边,钱,块,这些
+
+#10.2
+G [这儿|zhèr]有出租车吗？
+G 这儿的[水果|shuǐguǒ]真多！
+G 今天超市里人很[少|shǎo]。
+G 一[斤|jīn]苹果多少钱？
+G 我妈妈非常喜欢吃[苹果|píngguǒ]。
+G 这个电脑很[便宜|piányi]。
+C 一雪：请问，[这儿]的苹果多少钱一[斤]？　售货员：三块五。　一雪：真[便宜]！我买四斤。今天买[水果]的人很[少]。 || 第,唱
+X 这儿/的/水果/很/便宜 # 这儿的水果 làm chủ ngữ; tính từ 便宜 làm vị ngữ, có 很 đứng trước, không cần 是.
+X 苹果/三/块/五/一/斤 = 苹果/一/斤/三/块/五 # Giá theo cân: 三块五一斤 hoặc 一斤三块五 đều đúng.
+X 我/想/买/五/斤/苹果 # Số + lượng từ (五斤) đứng trước danh từ 苹果.
+X 这/家/店/的/人/不/少 # Câu vị ngữ tính từ: 这家店的人 làm chủ ngữ, 不少 (không ít) làm vị ngữ.
+D Mua táo
+¶ 星期六上午，王一雪和妈妈去买水果。一家店的苹果七块一斤，一雪：“这儿的苹果不便宜！”她们去前边的那家店。
+¶ 前边那家店的售货员：“苹果四块一斤，非常便宜。”一雪：“这儿的苹果好吃吗？”售货员：“很好吃！你们看看。”妈妈：“我们买五斤吧。”
+¶ 售货员：“五斤二十块。”一雪：“妈妈，这儿的苹果真便宜，买苹果的人也不少。”
+? Vì sao lúc đầu hai mẹ con không mua táo? :: *Vì táo ở cửa hàng đầu tiên đắt quá ;; Vì táo ở đó không ngon ;; Vì cửa hàng đó không có táo # Đoạn 1: táo ở đó 七块一斤, Nhất Tuyết chê 不便宜, nên hai mẹ con sang cửa hàng phía trước.
+? Ở cửa hàng phía trước, có nhiều người mua táo không? :: Không, rất ít người ;; *Có, khá đông người mua ;; Bài không nói # Đoạn 3: 买苹果的人也不少 (người mua táo cũng không ít), tức là khá đông.
+?? 前边那家店的苹果很便宜。 :: Đ # Đoạn 2: 苹果四块一斤，非常便宜.
+?= Nếu mua năm cân táo ở cửa hàng đầu tiên thì hết bao nhiêu tiền? Gõ bằng chữ Hán. => 三十五块{钱|} / 三十五 # Cửa hàng đầu bán 七块一斤: 7 × 5 = 35 đồng.
+?~ 她们买几斤苹果？ => 她们买五斤。 :: [五斤] # Đoạn 2: mẹ nói 我们买五斤吧.
+?~ 前边那家店的苹果多少钱一斤？ => 四块钱一斤。 :: [四块|四] # Đoạn 2: người bán nói 苹果四块一斤.
+S 我买苹果五斤。 => 我买五斤苹果。 # Số + lượng từ đứng TRƯỚC danh từ: 五斤苹果, không nói 苹果五斤 như “táo năm cân”.
+S 这儿的苹果便宜很。 => 这儿的苹果很便宜。 # Tiếng Việt nói “rẻ lắm”; tiếng Trung 很 đứng TRƯỚC tính từ: 很便宜.
+S 今天超市很少人。 => 今天超市人很少。 / 今天超市里人很少。 # 少 không đứng ngay trước danh từ; nói “người ít”: 人很少.
+V Dùng 少 nói ngược lại :: 这儿的人很多。 => 这儿的人很少。 / 这儿人很少。 # Đổi 多 thành 少, phần còn lại giữ nguyên; 很 vẫn đứng trước tính từ.
+V Hỏi giá một cân táo :: 这些苹果四块一斤。 => 这些苹果多少钱一斤？ / 这些苹果一斤多少钱？ # Thay 四块 bằng 多少钱; 一斤 đứng trước hoặc sau 多少钱.
+T Trái cây ở siêu thị rất rẻ. => 超市的水果{很|非常|真}便宜。 / 超市里的水果{很|非常|真}便宜。 # “Ở siêu thị” làm định ngữ: 超市的水果; tính từ 便宜 làm vị ngữ có 很 đứng trước.
+T Em muốn mua ba cân táo. => 我想买三斤苹果。 # “Muốn” là 想; số + lượng từ 斤 + 苹果.
+T Ở đây có những loại trái cây gì? => 这儿有什么水果？ # Câu tồn tại: 这儿 + 有 + 什么水果; có 什么 thì không thêm 吗.
+T Trái cây ở đây không nhiều, cũng không rẻ. => 这儿的水果不多，也不便宜。 # 不多, 不便宜: 不 đứng trước tính từ; “cũng” là 也 đứng trước 不.
+W Em đi chợ mua trái cây: hỏi giá một cân, mua mấy cân, đắt hay rẻ, ở đó đông người hay ít người. :: 这儿,水果,斤,苹果,便宜,少
+
+#10.3
+G 这家[商店|shāngdiàn]的衣服很多。
+G 妈妈想买三[件|jiàn]衣服。
+G 这个电脑九十[元|yuán]。
+G 你看，这个杯子[怎么样|zěnmeyàng]？
+G 这儿的衣服太[贵|guì]！
+G 妹妹不喜欢[穿|chuān]新衣服。
+C 刘明：这家[商店]的衣服真漂亮！你看，这[件]怎么样？　一雪：很好看，多少钱？　刘明：八十[元]。　一雪：不[贵]。小雪能[穿]吗？ || 苹果,唱
+X 你/看/这/件/衣服/怎么样 # 你看 (bạn xem) đứng đầu; 这 + lượng từ 件 + 衣服; 怎么样 đứng cuối để hỏi ý kiến, không thêm 吗.
+X 那/家/商店/的/衣服/很/贵 # 那家商店的衣服 làm chủ ngữ; 很贵 làm vị ngữ, không cần 是.
+X 你/妹妹/能/穿/这/件/衣服/吗 # 能 đứng trước động từ 穿; 这件衣服 làm tân ngữ; 吗 ở cuối.
+X 这/件/衣服/九十/元 # Câu vị ngữ danh từ chỉ giá: 这件衣服 + 九十元, không cần 是.
+D Mua quần áo
+¶ 星期天下午，刘明和王一雪去一家商店买孩子的衣服。这家商店很大，衣服非常多。
+¶ 刘明：“你看这件，八十元，怎么样？”一雪：“好看，太贵！那儿有四十元的，也很漂亮。”刘明：“小雪喜欢穿新衣服，我们买那件四十元的吧。”
+¶ 他们去那边看男孩子的衣服。一件五十元，小明能穿，一雪买一件。
+? Vì sao họ không mua chiếc áo tám mươi đồng? :: *Vì nó đắt quá ;; Vì nó không đẹp ;; Vì Tiểu Tuyết không mặc vừa # Đoạn 2: 一雪 nói 好看，太贵: đẹp nhưng đắt quá.
+? Chiếc áo năm mươi đồng là cho ai? :: 小雪 ;; *小明 ;; 刘明 # Đoạn 3: đó là quần áo con trai, 小明能穿.
+?? 八十元的衣服不好看。 :: S # Đoạn 2: 一雪 khen chiếc 八十元 很好看, chỉ là quá đắt.
+?= Hai bộ quần áo mua hết tổng cộng bao nhiêu tiền? Gõ bằng chữ Hán. => 九十元 / 九十 / 九十块{钱|} # Áo cho Tiểu Tuyết 四十元 + áo cho Tiểu Minh 五十元 = 九十元.
+?~ 这家商店怎么样？ => 很大，衣服非常多。 :: [大] [多] # Đoạn 1: 这家商店很大，衣服非常多; cần nêu hai ý lớn và nhiều quần áo.
+?~ Tiểu Tuyết thích mặc gì? Trả lời bằng tiếng Trung. => 她喜欢穿新衣服。 :: [新衣服|新的] # Đoạn 2: 刘明 nói 小雪喜欢穿新衣服.
+S 我想买一个衣服。 => 我想买一件衣服。 # Quần áo dùng lượng từ 件, không dùng 个.
+S 你的新手机怎么样吗？ => 你的新手机怎么样？ # 怎么样 đã là từ để hỏi, không thêm 吗.
+S 这是衣服女孩子。 => 这是女孩子的衣服。 # Tiếng Việt nói “quần áo con gái”; tiếng Trung đặt người sở hữu trước: 女孩子的衣服.
+V Dùng 怎么样 để hỏi ý kiến :: 这件衣服好看吗？ => 这件衣服怎么样？ # Thay 好看吗 bằng 怎么样 để hỏi người kia thấy thế nào.
+V Dùng 也 nối hai ý thành một câu :: 这件衣服很好看。这件衣服不贵。 => 这件衣服很好看，也不贵。 / 这件衣服很好看，它也不贵。 # Vế sau không nhắc lại chủ ngữ (hoặc dùng 它), 也 đứng trước 不贵.
+T Chiếc áo này bao nhiêu tiền? => 这件衣服多少钱？ # “Chiếc áo này” là 这件衣服, lượng từ 件; hỏi giá dùng 多少钱.
+T Em gái tôi không thích mặc quần áo con trai. => 我妹妹不喜欢穿男孩子的衣服。 # 不 đứng trước 喜欢; “quần áo con trai” là 男孩子的衣服.
+T Cửa hàng này thế nào? => 这家商店怎么样？ / 这个商店怎么样？ # Cửa hàng dùng lượng từ 家; 怎么样 đứng cuối câu hỏi ý kiến.
+T Cái máy tính này đắt, cái kia rẻ. => 这个电脑{很|}贵，那个{电脑|}{很|}便宜。 # Tính từ 贵 / 便宜 làm vị ngữ; so sánh hai vế thì có thể bỏ 很.
+W Em đi mua quần áo với người nhà: cửa hàng thế nào, chiếc áo bao nhiêu tiền, đắt hay rẻ, ai mặc được. :: 商店,件,衣服,元,贵,穿

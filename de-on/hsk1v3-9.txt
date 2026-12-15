@@ -1,0 +1,99 @@
+% ten: 王一飞 一飞 李文 白家月 家月 陈天中 天中 王一雪 一雪 杨同乐 同乐
+#9.1
+G 我家[前边|qiánbian]是一个大医院。
+G 医院[外边|wàibian]有很多出租车。
+G 这[家|jiā]店的包子非常好吃。
+G 我不喜欢[那个|nàge]电影院，它太小。
+G 超市里[边|bian]有很多人。
+G [那个|nàge]人是谁？是你哥哥吗？
+C 李文：家月，学校[前边]有一[家]电影院。　家月：是[新]的吗？　李文：是。我们明天去[那个]电影院看电影，好吗？　家月：好！我们在电影院[外边]见吧。 || 只,午饭
+X 超市/外边/有/一/家/书店 # Câu tồn tại: nơi chốn (超市外边) + 有 + số + lượng từ 家 + danh từ; cửa hàng, quán dùng lượng từ 家.
+X 我们/晚上/在/医院/外边/见/吧 = 晚上/我们/在/医院/外边/见/吧 # Thời gian 晚上 đứng trước nơi chốn 在医院外边; cả hai đều trước động từ 见.
+X 我/不/想/去/那个/超市 # 那个 đứng trước danh từ 超市 (siêu thị đó); 不想 + 去 + nơi đến.
+X 我/家/前边/是/学校 # Câu tồn tại với 是: nơi chốn 我家前边 + 是 + vật ở đó, khi biết chắc chỗ đó là gì.
+D Hẹn xem phim
+¶ 学校前边有一家新电影院，电影院外边有一家包子店。星期五下午，李文和白家月想去看电影。
+¶ 李文：“我们去学校前边的那个电影院吧，晚上七点有一个新电影。”家月：“好！我们几点见？”李文：“六点在电影院外边见吧，我们去包子店吃晚饭。”
+¶ 六点，家月到电影院外边，没看见李文。六点十分，李文到。李文：“对不起！”家月：“没关系。我们去吃包子吧！”
+? Rạp chiếu phim mới ở đâu? :: *学校前边 ;; 包子店外边 ;; 超市前边 # Đoạn 1: 学校前边有一家新电影院. Quán bánh bao mới là ở bên ngoài rạp.
+? Vì sao Lý Văn nói 对不起? :: *Vì bạn ấy đến muộn mười phút ;; Vì rạp không có phim mới ;; Vì bạn ấy không thích bánh bao # Đoạn 3: hẹn 六点, nhưng 六点十分 Lý Văn mới đến, nên xin lỗi.
+?? 包子店在电影院外边。 :: Đ # Đoạn 1: 电影院外边有一家包子店.
+?= Lý Văn đến muộn mấy phút? Gõ bằng chữ Hán. => 十分钟 / 十分 / 十 # Hẹn 六点, Lý Văn đến 六点十分: muộn 10 phút.
+?~ 他们几点看电影？ => 晚上七点。 :: [七点] # Đoạn 2: 晚上七点有一个新电影, nên hai bạn xem phim lúc bảy giờ tối.
+?~ Trước khi xem phim, hai bạn ăn tối ở đâu? Trả lời bằng tiếng Trung. => 他们在包子店吃晚饭。 :: [包子] # Đoạn 2: Lý Văn rủ 去包子店吃晚饭; quán ở ngay ngoài rạp.
+S 前边学校有一家超市。 => 学校前边有一家超市。 # Tiếng Việt nói “phía trước trường”; tiếng Trung đặt danh từ trước, phương vị từ sau: 学校前边.
+S 我们见外边电影院吧。 => 我们在电影院外边见吧。 # Nơi gặp phải là 在 + danh từ + 外边, đặt trước động từ 见.
+S 我喜欢电影院那个。 => 我喜欢那个电影院。 # Tiếng Việt nói “rạp chiếu phim đó”; tiếng Trung đặt 那个 trước danh từ.
+V Viết lại thành câu tồn tại với 有 (nơi chốn đứng đầu) :: 一家超市在医院前边。 => 医院前边有一家超市。 # Câu tồn tại: nơi chốn + 有 + số + lượng từ + vật.
+V Dùng 是 thay 有 (biết chắc chỗ đó là gì) :: 超市外边有一家包子店。 => 超市外边是一家包子店。 # 有 chỉ nói “có”; 是 nói rõ chỗ đó chính là cái gì. Phần còn lại giữ nguyên.
+T Phía trước nhà tôi có một hiệu sách. => 我家前边有一{家|个}书店。 # Câu tồn tại: 我家前边 + 有 + 一家书店; cửa hàng dùng lượng từ 家 (hoặc 个).
+T Bảy giờ tối chúng ta gặp nhau ở bên ngoài siêu thị nhé. => 晚上七点我们在超市外边见吧。 / 我们晚上七点在超市外边见吧。 # Thời gian 晚上七点 đứng trước nơi chốn 在超市外边; 吧 cuối câu để rủ.
+T Tôi không thích quán bánh bao đó. => 我不喜欢那个包子店。 # “Quán đó” là 那个包子店: 那个 đứng trước danh từ.
+T Bên ngoài bệnh viện có rất nhiều người. => 医院外边有很多人。 / 医院外边人很多。 # Câu tồn tại: 医院外边 + 有 + 很多人; hoặc để 很多 làm vị ngữ.
+W Viết về khu nhà em: phía trước nhà là gì, bên ngoài có những cửa hàng nào, em thích cửa hàng nào. :: 前边,外边,家,那个,有,是
+
+#9.2
+G 桌子[上|shang]有一个手机，是谁的？
+G 我的[椅子|yǐzi]在哪儿？
+G 这是我的[第|dì]三本中文书。
+G 你有几[本|běn]中文书？
+G [那|nà]是我的电脑，不是你的。
+G 你在哪儿[学习|xuéxí]中文？
+C 天中：家月，桌子[上]有一[本]书，是你的吗？　家月：不是。[那]是李文的书，我的书在[椅子]上。　天中：这是你的[第]几本中文书？　家月：第五本。 || 只,午饭
+X 桌子/上/有/三/本/书 # Câu tồn tại: 桌子上 + 有 + số + lượng từ 本 + 书; phương vị từ 上 đứng sau danh từ.
+X 姐姐/星期六下午/在/书店/学习 = 星期六下午/姐姐/在/书店/学习 # Thời gian (星期六下午) đứng trước nơi chốn (在书店); cả hai đứng trước động từ 学习.
+X 这/是/我/的/第/一/本/书 # Số thứ tự: 第 + số + lượng từ: 第一本; 我的 đứng trước.
+X 那/是/谁/的/中文书 # 那 làm chủ ngữ; 谁的 + danh từ hỏi “của ai”; có từ để hỏi thì không thêm 吗.
+D Cuốn sách của ai?
+¶ 星期一上午，陈天中到学校，看见他的椅子上有一本中文书。那不是他的书。书上有一个名字：白家月。
+¶ 天中：“家月，这本书是你的吗？”家月：“是我的，谢谢你！这是我的第三本中文书，第一本和第二本在家里。”天中：“不客气。你今天下午在哪儿学习？”家月：“我下午在书店学习，书店里人不多。”
+¶ 天中：“我也想去。我们三点在书店前见，好吗？”家月：“好的！”
+? Lúc đầu cuốn sách ở đâu? :: 桌子上 ;; *天中的椅子上 ;; 书店里 # Đoạn 1: Thiên Trung thấy 他的椅子上有一本中文书.
+? Vì sao Thiên Trung biết sách là của Gia Nguyệt? :: *Vì trên sách có tên Gia Nguyệt ;; Vì Lý Văn nói cho bạn ấy biết ;; Vì đó là cuốn sách thứ nhất của Gia Nguyệt # Đoạn 1: 书上有一个名字：白家月. Cuốn này là cuốn thứ ba (第三本), không phải cuốn thứ nhất.
+?? 天中和家月三点在学校前边见。 :: S # Đoạn 3: hai bạn hẹn 在书店前见, không phải trước trường.
+?= Cuốn sách trên ghế là cuốn sách tiếng Trung thứ mấy của Gia Nguyệt? Gõ bằng chữ Hán. => 第三本 / 第三 # Đoạn 2: 这是我的第三本中文书; cuốn thứ nhất và thứ hai để ở nhà.
+?~ 家月今天下午在哪儿学习？ => 她在书店学习。 :: [书店] # Đoạn 2: Gia Nguyệt nói 我下午在书店学习.
+?~ Vì sao Gia Nguyệt thích học ở hiệu sách? Trả lời bằng tiếng Trung. => 书店里人不多。 :: [不多] # Đoạn 2: 书店里人不多 (hiệu sách ít người, yên tĩnh để học).
+S 桌子上有一书。 => 桌子上有一本书。 # Giữa số và danh từ phải có lượng từ; sách dùng 本: 一本书.
+S 我在学校明天学习。 => 我明天在学校学习。 / 明天我在学校学习。 # Khi có cả thời gian và nơi chốn: thời gian (明天) đứng TRƯỚC nơi chốn (在学校).
+S 你的书在上桌子。 => 你的书在桌子上。 # Phương vị từ 上 đứng sau danh từ: 桌子上 (trên bàn), ngược với tiếng Việt.
+V Thêm 第二本 để nói đây là cuốn sách thứ hai của em :: 这是我的书。 => 这是我的第二本书。 # Số thứ tự: 第 + số + lượng từ, đặt trước danh từ 书.
+V Thêm 明天下午 vào đúng chỗ :: 我在家学习。 => 我明天下午在家学习。 / 明天下午我在家学习。 # Thời gian đứng sau chủ ngữ hoặc đầu câu, luôn trước 在家.
+T Trên bàn có ba cuốn sách tiếng Trung. => 桌子上有三本中文书。 # Câu tồn tại: 桌子上 + 有 + 三本中文书; sách dùng lượng từ 本.
+T Đó là ghế của ai? => 那是谁的椅子？ # “Đó” là 那; “của ai” là 谁的 đặt trước 椅子.
+T Thứ Bảy em học ở nhà. => 我星期六在家学习。 / 星期六我在家学习。 # Thời gian 星期六 đứng trước nơi chốn 在家, cả hai trước động từ 学习.
+T Đây là cuốn sách tiếng Trung thứ tư của tôi. => 这是我的第四本中文书。 # Số thứ tự 第四 + lượng từ 本 + 中文书.
+W Viết về góc học tập của em: trên bàn, trên ghế có gì, em có mấy cuốn sách tiếng Trung, em thường học ở đâu và vào lúc nào. :: 椅子,上,本,书,第,学习
+
+#9.3
+G 你哥哥[做|zuò]什么工作？
+G 我[白天|báitiān]上课，晚上在家休息。
+G 我[和|hé]妈妈去超市买东西。
+G 我的中国[朋友|péngyou]会做饺子。
+G 李文唱歌很[好听|hǎotīng]。
+G 星期天我和朋友们在外边[玩|wán]。
+C 一雪：同乐，星期天你做什么？　同乐：我白天在家[读书]，晚上和[朋友]们去唱[歌]。　一雪：你唱歌真[好听]！我星期天在家看[电视]，和我的小狗玩。 || 第,本
+X 星期六/白天/我/在/家/读书 = 我/星期六/白天/在/家/读书 # Thời gian (星期六白天) đứng trước nơi chốn (在家); chủ ngữ 我 đứng đầu hoặc sau thời gian.
+X 我/星期天/和/朋友/去/书店 = 星期天/我/和/朋友/去/书店 # 和 + người (和朋友) đứng trước động từ 去; thời gian đứng trước 和朋友.
+X 朋友/们/唱/的/歌/很/好听 # 朋友们唱的歌 là chủ ngữ (的 nối phần bổ nghĩa với 歌); 好听 làm vị ngữ, không cần 是.
+X 你/和/谁/去/看/电影 # 和谁 (với ai) đứng trước cụm động từ 去看电影; có 谁 thì không thêm 吗.
+D Tối thứ Bảy
+¶ 王一雪家有一只小狗，它一岁，非常喜欢玩。星期六白天，一雪在家读书、做饭，小狗在房间里玩。
+¶ 晚上六点，杨同乐：“一雪，晚上我和朋友们去外边唱歌，你去吗？”一雪：“我唱歌不好听，我想在家和小狗看电视。”同乐：“没关系，你唱的歌很好听！”一雪：“好吧。”
+¶ 七点，他们去唱歌。十点半，一雪到家。小狗在房间外，它不高兴：一雪晚上没和它玩！
+? Ban ngày thứ Bảy, Nhất Tuyết làm gì? :: 唱歌 ;; *读书、做饭 ;; 看电视 # Đoạn 1: 星期六白天，一雪在家读书、做饭. Hát là buổi tối, xem ti vi chỉ là điều cô ấy muốn làm.
+? Vì sao lúc đầu Nhất Tuyết không muốn đi? :: *Vì cô ấy nghĩ mình hát không hay ;; Vì buổi tối cô ấy phải đi làm ;; Vì con chó của cô ấy không vui # Đoạn 2: 一雪 nói 我唱歌不好听, muốn ở nhà xem ti vi với chó.
+?? 一雪星期六晚上在家看电视。 :: S # Đoạn 3: bảy giờ tối cô ấy đi hát, mười giờ rưỡi mới về nhà, nên không ở nhà xem ti vi.
+?= Nhất Tuyết về đến nhà lúc mấy giờ? Gõ bằng chữ Hán. => {晚上|}十点半 # Đoạn 3: 十点半，一雪到家.
+?~ Vì sao con chó không vui? Trả lời bằng tiếng Trung. => 一雪晚上没和它玩。 :: [没] [玩] # Đoạn 3: tối đó Nhất Tuyết đi hát, không chơi với chó (没和它玩).
+?~ Dương Đồng Lạc rủ Nhất Tuyết đi làm gì? Trả lời bằng tiếng Trung. => 去外边唱歌。 :: [唱歌|唱] # Đoạn 2: 我和朋友们去外边唱歌，你去吗.
+S 我白天在家读书，和晚上看电视。 => 我白天在家读书，晚上看电视。 # 和 chỉ nối danh từ (我和你), không nối hai vế câu như chữ “và” trong tiếng Việt.
+S 我去唱歌和朋友。 => 我和朋友{们|}去唱歌。 # 和 + người phải đứng trước động từ, không để cuối câu như “với bạn” trong tiếng Việt.
+S 我喜欢看电视在晚上。 => 我晚上喜欢看电视。 / 晚上我喜欢看电视。 # Thời gian (晚上) đứng trước động từ, không để cuối câu.
+V Dùng 和 nối thành một câu :: 我去书店。我的朋友也去书店。 => 我和{我的|}朋友去书店。 # A 和 B + động từ: hai người cùng làm một việc; bỏ 也 và chỉ nói động từ một lần.
+V Dùng 白天……，晚上…… nối hai việc :: 爸爸工作。爸爸看电视。 => 爸爸白天工作，晚上{他|}看电视。 / 白天爸爸工作，晚上{他|爸爸|}看电视。 # 白天 và 晚上 đứng trước động từ của mỗi vế để nói ban ngày làm gì, buổi tối làm gì.
+T Bài hát này rất hay. => 这个歌{很|真|非常}好听。 # “Hay” (nghe hay) là 好听; tính từ làm vị ngữ, không thêm 是.
+T Ban ngày chị tôi đi làm, buổi tối chị ấy đọc sách ở nhà. => {我|}姐姐白天上班，晚上{她|}在家读书。 / 白天{我|}姐姐上班，晚上{她|}在家读书。 # 白天 / 晚上 đứng trước động từ; “ở nhà” là 在家 đứng trước 读书.
+T Con chó của em thích chơi với trẻ con. => 我的狗喜欢和孩子{们|}玩。 / 我的小狗喜欢和孩子{们|}玩。 # “Chơi với trẻ con” là 和孩子玩, 和 + người đứng trước động từ 玩.
+T Tối nay em xem ti vi với bố. => 今天晚上我和爸爸看电视。 / 我今天晚上和爸爸看电视。 # Thời gian đứng đầu câu hoặc sau chủ ngữ; 和爸爸 đứng trước động từ 看.
+W Viết về ngày Chủ nhật của em: ban ngày làm gì, buổi tối làm gì, với ai; em có thích hát, xem ti vi hay chơi với chó mèo không. :: 白天,和,朋友,唱,电视,玩

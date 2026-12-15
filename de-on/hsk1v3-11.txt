@@ -1,0 +1,99 @@
+% ten: 王一飞 一飞 李文 刘明 刘小雪 小雪 小明 西安饭店
+#11.1
+G 你什么[时候|shíhou]下班？
+G 学校外边有一家[饭店|fàndiàn]。
+G 你[知道|zhīdào]她叫什么名字吗？
+G 妈妈[正在|zhèngzài]做饭呢。
+G 你[找|zhǎo]谁？——我找王老师。
+G 爸爸今天不[开车|kāichē]，他坐出租车上班。
+C 一飞：喂，李文，你现在在哪儿？　李文：我不[知道]，我[正在]找西安饭店呢。　一飞：饭店在医院前边。你什么[时候]能到？　李文：我没开[车]，我坐出租车，五分钟能到。　一飞：好，我在[饭店]外边。 || 斤,苹果
+X 你/什么/时候/去/学校 = 什么/时候/你/去/学校 # 什么时候 là trạng ngữ thời gian, đứng trước động từ 去 (sau hoặc trước chủ ngữ); không thêm 吗.
+X 我/正在/找/我/的/手机 # 正在 đứng ngay trước động từ 找 (đang tìm).
+X 我/不/知道/他/是/谁 # 不 đứng trước 知道; phần “anh ấy là ai” (他是谁) làm tân ngữ của 知道.
+X 爸爸/正在/开车/呢 # 正在 + động từ + 呢: đang làm gì; 呢 ở cuối câu.
+D Tìm nhà hàng
+¶ 星期五晚上，王一飞和李文在西安饭店吃饭。六点半，一飞到饭店，李文还没到。一飞：“喂，李文，你什么时候能到？”李文：“我也不知道。我正在找饭店呢。它在书店前边吗？”
+¶ 一飞：“不是，饭店在医院前边。你开车没开车？”李文：“没开车，我坐出租车。”一飞：“坐出租车，十分钟能到。”
+¶ 李文七点到饭店。他：“对不起，我不知道这家饭店在哪儿。”一飞：“没关系！我们吃饭吧。”
+? Lúc sáu giờ rưỡi, Lý Văn đang làm gì? :: *Đang tìm nhà hàng ;; Đang lái xe ;; Đang ăn cơm # Đoạn 1: 李文 nói 我正在找饭店呢; bạn ấy không lái xe mà đi taxi.
+? Lý Văn đến nhà hàng bằng gì? :: Tự lái xe ;; *Đi taxi ;; Đi bộ # Đoạn 2: 没开车，我坐出租车.
+?? 西安饭店在书店前边。 :: S # Đoạn 2: Nhất Phi nói 不是，饭店在医院前边. Lý Văn tưởng nhầm là trước hiệu sách.
+?= Lý Văn đến muộn hơn Nhất Phi bao nhiêu phút? Gõ bằng chữ Hán. => 三十分钟 / 三十分 / 三十 # Nhất Phi đến 六点半 (6:30), Lý Văn đến 七点 (7:00): 30 phút.
+?~ Vì sao Lý Văn đến muộn? Trả lời bằng tiếng Trung. => 他不知道饭店在哪儿。 :: [不知道] # Đoạn 3: Lý Văn xin lỗi vì 我不知道这家饭店在哪儿, phải đi tìm.
+?~ 饭店在哪儿？ => 在医院前边。 :: [医院] # Đoạn 2: 饭店在医院前边, không phải trước hiệu sách.
+S 我们到饭店什么时候？ => 我们什么时候{能|}到饭店？ / 什么时候我们{能|}到饭店？ # Hỏi thời gian: 什么时候 đứng trước động từ, không để cuối câu như “khi nào” trong tiếng Việt.
+S 我知道不他在哪儿。 => 我不知道他在哪儿。 # 不 đứng trước động từ 知道: 不知道.
+S 你开车没开车吗？ => 你开车没开车？ / 你开没开车？ / 你开车没有？ # Câu hỏi chính phản (开车没开车) đã là câu hỏi, không thêm 吗.
+V Dùng 正在……呢 (đang) :: 李文找饭店。 => 李文正在找饭店{呢|}。 # 正在 đứng trước động từ 找, 呢 cuối câu (có thể có hoặc không).
+V Đổi thành câu hỏi chính phản (V 不 V) :: 你开车吗？ => 你开车不开车？ / 你开不开车？ # Câu hỏi chính phản ghép khẳng định + phủ định: 开车不开车; bỏ 吗.
+T Mẹ đang tìm điện thoại của mẹ. => 妈妈正在找{她的|}手机{呢|}。 # “Đang” là 正在, đứng trước động từ 找; 呢 cuối câu.
+T Tôi không biết số điện thoại của cô Vương. => 我不知道王老师的{电话|手机}号。 / 我不知道王老师的电话。 # 不知道 + tân ngữ; “số điện thoại của cô Vương” là 王老师的电话号.
+T Phía trước siêu thị có một nhà hàng rất lớn. => 超市前边有一{家|个}{很|非常}大的饭店。 # Câu tồn tại: 超市前边 + 有 + 一家 + 很大的饭店; nhà hàng dùng lượng từ 家.
+T Khi nào bạn đến được hiệu sách? => 你什么时候能到书店？ / 什么时候你能到书店？ # 什么时候 đứng trước 能到; “đến được” là 能到.
+W Em hẹn bạn ăn ở một nhà hàng nhưng bạn không tìm thấy: gọi điện hỏi bạn đang ở đâu, khi nào đến, có lái xe không, chỉ đường cho bạn. :: 时候,饭店,知道,正在,找,开车
+
+#11.2
+G 爸爸[在|zài]开车呢。
+G 我哥哥在中国[读|dú]大学。
+G [大学|dàxué]的课多不多？
+G 他是[大学生|dàxuéshēng]，不是老师。
+G 我想[学|xué]中文，你呢？
+G 我妹妹想学[医|yī]。
+C 一飞：李文，你现在[在]做什么？　李文：我在看书。　一飞：你哥哥还在[读]大学吗？　李文：对，他还是[大学生]，他学[医]，他的[课]非常多。 || 斤,件
+X 王老师/的/女儿/在/大学/学/中文 # 在 + nơi chốn (在大学) đứng trước động từ 学; 王老师的女儿 là chủ ngữ.
+X 他们/在/上课/呢 # 在 + động từ + 呢: đang làm gì; 在 ở đây là “đang”.
+X 你/是/不/是/学/医/的 # Câu hỏi chính phản 是不是 thay cho 吗; 学医的 = người học y.
+X 李文/的/哥哥/在/读/大学 # 在 (đang) đứng trước động từ 读; 读大学 = học đại học.
+D Chị gái của Lý Văn
+¶ 王一飞和李文在饭店吃饭。一飞：“李文，你姐姐在做什么工作？”李文：“她不工作，她还在读大学，她学医。”
+¶ 一飞：“学医忙不忙？”李文：“非常忙。她白天上课，晚上在医院学习。星期六也上课，星期天在家休息。”
+¶ 一飞：“她在哪儿读大学？”李文：“在法国。现在法国是下午，她正在上课呢。”
+? Chị gái Lý Văn học đại học ở đâu? :: 中国 ;; *法国 ;; 泰国 # Đoạn 3: 李文 nói 在法国.
+? Theo Lý Văn, lúc này chị ấy đang làm gì? :: *Đang lên lớp ;; Đang ngủ ;; Đang làm việc ở bệnh viện # Đoạn 3: ở Pháp lúc đó là buổi chiều, 她正在上课呢.
+?? 李文的姐姐在医院工作。 :: S # Đoạn 1: 她不工作，她还在读大学; buổi tối chị ấy đến bệnh viện để học, không phải đi làm.
+?= Chị gái Lý Văn được nghỉ vào thứ mấy? Gõ bằng chữ Hán. => 星期天 / 星期日 # Đoạn 2: 星期六也上课，星期天在家休息.
+?~ 李文的姐姐学什么？ => 她学医。 :: [医] # Đoạn 1: 她还在读大学，她学医.
+?~ Học y có bận không? Chị ấy học thế nào? Trả lời bằng tiếng Trung. => 非常忙，她白天上课，晚上在医院学习。 :: [忙] [上课] [医院] # Đoạn 2: 非常忙, ban ngày lên lớp, buổi tối học ở bệnh viện.
+S 他在学呢中文。 => 他在学中文呢。 / 他正在学中文呢。 # 呢 là trợ từ ngữ khí, luôn đứng cuối câu, sau tân ngữ 中文.
+S 你学习忙不忙吗？ => 你学习忙不忙？ / 你学习忙吗？ # 忙不忙 đã là câu hỏi chính phản, không thêm 吗.
+S 我哥哥学医在大学。 => 我哥哥在大学学医。 # 在 + nơi chốn đứng trước động từ, không để cuối câu như tiếng Việt “học y ở đại học”.
+V Dùng 在……呢 nói việc đang làm :: 妹妹看电视。 => 妹妹在看电视{呢|}。 / 妹妹正在看电视{呢|}。 # 在 / 正在 đứng trước động từ 看, 呢 cuối câu.
+V Đổi thành câu hỏi chính phản :: 你是大学生吗？ => 你是不是大学生？ # Thay 是……吗 bằng 是不是, bỏ 吗.
+T Chị gái tôi là sinh viên, chị ấy học y. => {我|}姐姐是大学生，她学医。 # “Sinh viên” là 大学生; “học y” là 学医, không cần 在大学.
+T Bạn học gì ở đại học? => 你在大学学什么？ # 在大学 đứng trước động từ 学; 什么 ở vị trí tân ngữ, không thêm 吗.
+T Bây giờ mẹ đang nấu cơm. => 妈妈现在{正在|在}做饭{呢|}。 / 现在妈妈{正在|在}做饭{呢|}。 # “Đang” là 在 / 正在 đứng trước động từ; 现在 đứng đầu câu hoặc sau chủ ngữ.
+T Trường đại học đó có lớn không? => 那个大学大不大？ / 那个大学大吗？ # Hỏi bằng câu chính phản 大不大 hoặc 大吗; 那个 đứng trước 大学.
+W Viết về một người anh, chị hoặc bạn đang học đại học: học ở đâu, học ngành gì, có bận không, bây giờ đang làm gì. :: 在,读,大学,大学生,学,医
+
+#11.3
+G 我[弟弟|dìdi]今年八岁。
+G 你明天几点[起床|qǐchuáng]？
+G 小狗在桌子下[睡觉|shuìjiào]。
+G [昨天|zuótiān]晚上我在家看电视。
+G 老师[对|duì]我们说：“明天没有课。”
+G 晚上我[要|yào]在家读书。
+C 刘明：小雪，你[昨天]几点睡觉？　小雪：十点。　刘明：弟弟呢？　小雪：他十一点[睡]，今天还没[起床]呢。　刘明：他今天去[哪里]？　小雪：他[对]我说，他要和小朋友们去超市。 || 便宜,苹果
+X 弟弟/还/在/睡觉/呢 # 还 (vẫn còn) + 在 (đang) + động từ 睡觉 + 呢.
+X 你/昨天/晚上/几/点/睡觉 = 昨天/晚上/你/几/点/睡觉 # Thời gian 昨天晚上 đứng trước hoặc sau chủ ngữ; 几点 đứng trước động từ 睡觉.
+X 那里/有/很/多/小朋友 # Câu tồn tại: nơi chốn 那里 + 有 + 很多小朋友.
+X 我/明天/要/去/医院 = 明天/我/要/去/医院 # 要 (sẽ, phải) đứng trước động từ 去; thời gian 明天 đầu câu hoặc sau chủ ngữ.
+D Em trai ngủ nướng
+¶ 星期天早上八点，刘小雪起床。弟弟小明还在睡觉。爸爸刘明问她：“弟弟起床没起床？”小雪：“没有，他还在睡呢。”
+¶ 爸爸：“他昨天晚上几点睡觉？”小雪：“十一点半。昨天晚上他和小朋友们在房间里玩电脑。”
+¶ 爸爸：“我们九点要去超市，他去不去？”小雪：“他不去。昨天他对我说，他上午要在家睡觉，下午要和小朋友们去学校外边玩。”爸爸：“那里有什么？”小雪：“那里有一家新书店。”
+? Vì sao tối qua Tiểu Minh ngủ muộn? :: *Vì em chơi máy tính với các bạn nhỏ ;; Vì em đọc sách ở nhà sách ;; Vì em xem phim ở rạp # Đoạn 2: 昨天晚上他和小朋友们在房间里玩电脑, đến 11 giờ rưỡi mới ngủ.
+? Theo lời Tiểu Minh, chiều nay em sẽ đi đâu? :: 超市 ;; *学校外边 ;; 医院 # Đoạn 3: 下午要和小朋友们去学校外边玩; em không đi siêu thị với bố.
+?? 小明今天上午和爸爸去超市。 :: S # Đoạn 3: 小雪 nói 他不去, buổi sáng em muốn ở nhà ngủ.
+?= Tối qua Tiểu Minh đi ngủ lúc mấy giờ? Gõ bằng chữ Hán. => {晚上|}十一点半 # Đoạn 2: Tiểu Tuyết trả lời bố: 十一点半.
+?~ 学校外边有什么？ => 那里有一家新书店。 :: [书店] # Đoạn 3: 那里有一家新书店.
+?~ 小雪几点起床？ => 她八点起床。 :: [八点] # Đoạn 1: 星期天早上八点，刘小雪起床.
+S 我弟弟起床七点。 => 我弟弟七点起床。 / 七点我弟弟起床。 # Giờ (七点) đứng trước động từ 起床, không để cuối câu.
+S 他说对我：“我不去。” => 他对我说：“我不去。” # 对 + người phải đứng trước động từ 说: 对我说, không nói 说对我 như “nói với tôi”.
+S 你去哪里吗？ => 你去哪里？ / 你去哪儿？ # Câu có từ để hỏi 哪里 thì không thêm 吗.
+V Dùng 对……说 viết lại câu :: 妈妈说：“起床吧！”（mẹ nói với em trai） => 妈妈对弟弟说：“起床吧！” # 对 + người nghe (弟弟) đặt trước động từ 说.
+V Dùng 要 nói việc sắp làm :: 我明天去医院看爸爸。 => 我明天要去医院看爸爸。 / 明天我要去医院看爸爸。 # 要 đứng ngay trước động từ 去 để nói kế hoạch sắp làm.
+T Tối qua em trai tôi đi ngủ lúc mười giờ. => {我|}弟弟昨天晚上十点睡觉。 / 昨天晚上{我|}弟弟十点睡觉。 # Thời gian 昨天晚上 và giờ 十点 đều đứng trước động từ 睡觉.
+T Các bạn nhỏ đang chơi ở đằng kia. => 小朋友们{正在|在}那里玩{呢|}。 # “Đằng kia” là 那里; “đang chơi ở đằng kia” = 在那里玩, có thể thêm 正 và 呢.
+T Mẹ hỏi tôi: “Con dậy chưa?” => 妈妈问我：“你起床没起床？” / 妈妈问我：“你起没起床？” / 妈妈问我：“你起床没有？” # Hỏi việc đã xảy ra chưa dùng câu chính phản với 没: 起床没起床.
+T Ngày mai tôi phải dậy lúc sáu giờ. => 明天我要六点起床。 / 我明天要六点起床。 # “Phải” là 要, đứng trước giờ 六点 và động từ 起床.
+W Viết về hôm qua của em và kế hoạch ngày mai: hôm qua mấy giờ dậy, mấy giờ ngủ; ngày mai em phải làm gì, đi đâu. :: 起床,睡觉,昨天,要,说,哪里

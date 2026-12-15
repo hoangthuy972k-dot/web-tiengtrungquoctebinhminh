@@ -1,0 +1,90 @@
+/* Hoi co ngay trong bai — public/js/hoi-co.js. Mau lay tu token chung (style.css) nen tu theo giao dien sang / toi. */
+.hc-ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -4px; }
+
+/* nut tren thanh lo trinh */
+.pb-hoi {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; min-width: 44px; padding: 0 14px;
+  border: none; border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.14); color: #fff;
+  font: inherit; font-weight: 700; font-size: 0.9rem; cursor: pointer; white-space: nowrap;
+}
+.pb-hoi:hover { background: rgba(255, 255, 255, 0.24); }
+.pb-hoi:focus-visible { outline: 2px solid var(--xv-ffe19a, #ffe19a); outline-offset: 2px; }
+.pb-hoi .hc-ic { width: 18px; height: 18px; vertical-align: 0; }
+@media (max-width: 640px) { .pb-hoi { padding: 0; width: 44px; } }
+
+/* hop thoai */
+body.hc-mo { overflow: hidden; }
+.hc-nen {
+  position: fixed; inset: 0; z-index: 400;
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+  background: rgba(31, 26, 23, 0.55);
+}
+.hc-nen[hidden] { display: none; }
+.hc-hop {
+  width: min(560px, 100%); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px);
+  display: flex; flex-direction: column;
+  background: var(--color-surface); color: var(--fg-gray-900);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+.hc-dau { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 14px 10px 20px; border-bottom: 1px solid var(--color-border); }
+.hc-dau h2 { margin: 0; font-size: 1.15rem; display: flex; align-items: center; gap: 8px; color: var(--fg-red-700, var(--color-red-700)); }
+.hc-dong { width: 44px; height: 44px; border: none; border-radius: 50%; background: transparent; color: inherit; font-size: 1.1rem; cursor: pointer; }
+.hc-dong:hover { background: var(--color-gray-100); }
+.hc-than { padding: 14px 20px 20px; overflow-y: auto; overscroll-behavior: contain; }
+.hc-goi { margin: 4px 0 14px; line-height: 1.55; }
+.hc-nut-hang { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.hc-nut-hang .btn { min-height: 44px; }
+
+.hc-form { display: flex; flex-direction: column; gap: 6px; }
+.hc-ngu-canh { margin: 0 0 6px; padding: 8px 12px; border-radius: var(--radius-md); background: var(--color-red-50); font-size: 0.92rem; }
+.hc-ngu-canh span { color: var(--fg-text-muted); }
+.hc-nhan-o { font-weight: 700; font-size: 0.92rem; margin-top: 4px; }
+.hc-nhan-o small { font-weight: 500; color: var(--fg-text-muted); }
+.hc-o {
+  width: 100%; box-sizing: border-box; min-height: 44px; padding: 10px 12px;
+  border: 1.5px solid var(--color-border); border-radius: var(--radius-md);
+  background: var(--color-surface); color: inherit; font: inherit; font-size: 1rem; line-height: 1.5;
+}
+textarea.hc-o { resize: vertical; min-height: 104px; }
+.hc-o:focus { outline: none; border-color: var(--color-red-600); box-shadow: 0 0 0 3px var(--color-red-100); }
+.hc-dem { display: flex; justify-content: space-between; gap: 8px; margin: 0; font-size: 0.8rem; color: var(--fg-text-muted); font-variant-numeric: tabular-nums; }
+.hc-loi { margin: 0; min-height: 1.2em; color: var(--color-error); font-size: 0.9rem; font-weight: 600; }
+.hc-meo { margin: 6px 0 0; font-size: 0.8rem; color: var(--fg-text-muted); line-height: 1.45; }
+.hc-xong { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px; border-radius: var(--radius-md); background: var(--color-success-bg); line-height: 1.5; }
+.hc-xong b { color: var(--color-success); }
+.hc-xong:focus { outline: none; }
+
+.hc-cua-em { margin-top: 16px; border-top: 1px solid var(--color-border); padding-top: 10px; }
+.hc-cua-em summary { min-height: 44px; display: flex; align-items: center; gap: 6px; font-weight: 700; cursor: pointer; }
+.hc-nhan { display: inline-block; padding: 1px 8px; border-radius: var(--radius-pill); background: var(--color-red-600); color: #fff; font-size: 0.72rem; font-weight: 700; line-height: 1.6; }
+
+/* danh sach cau hoi */
+.hc-ds { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.hc-cau { padding: 10px 12px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.hc-cau.is-moi { border-color: var(--color-red-600); box-shadow: 0 0 0 2px var(--color-red-100); }
+.hc-cau p { margin: 0; }
+.hc-cau-dau { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.78rem; color: var(--fg-text-muted); margin-bottom: 4px !important; }
+.hc-ngu { font-family: var(--font-hanzi-display); font-size: 1.05rem; margin-bottom: 4px !important; }
+.hc-hoi { line-height: 1.5; overflow-wrap: anywhere; }
+.hc-tl { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: var(--color-gold-50); line-height: 1.55; overflow-wrap: anywhere; }
+.hc-tl b { color: var(--fg-gold-700, var(--color-gold-700)); }
+.hc-cho { color: var(--fg-text-muted); font-size: 0.88rem; margin-top: 6px !important; }
+
+/* khoi tren trang tong quan bai */
+.hc-hub { margin-top: var(--space-5, 24px); padding: 16px; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); }
+.hc-hub-dau { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.hc-hub-dau h2 { margin: 0; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+.hc-hub-nut { display: flex; gap: 8px; flex-wrap: wrap; }
+.hc-hub-nut .btn { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
+.hc-phu { margin: 8px 0 0; color: var(--fg-text-muted); font-size: 0.9rem; line-height: 1.5; }
+.hc-them { margin-top: 8px; min-height: 44px; }
+@media (max-width: 480px) {
+  .hc-nen { align-items: flex-end; padding: 0; }
+  .hc-hop { width: 100%; max-height: 92vh; max-height: 92dvh; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .hc-hub-nut, .hc-hub-nut .btn { width: 100%; }
+  .hc-hub-nut .btn { justify-content: center; }
+}
+.hc-than > .hc-cua-em:first-child { margin-top: 0; border-top: 0; padding-top: 0; }

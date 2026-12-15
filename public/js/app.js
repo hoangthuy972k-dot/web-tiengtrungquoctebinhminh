@@ -701,22 +701,7 @@
       if (sidebar.classList.contains('is-open')) closeSidebar();
     });
 
-    var levelsToggle = $('#levelsToggle');
-    var levelsSubmenu = $('#levelsSubmenu');
-    // Dien thoai / may tinh bang: danh sach cap do gon lai mac dinh (may tinh rong >= 1080px van mo san)
-    var coCapDang = false;
-    try { coCapDang = !!capDangHocTrangChu(); } catch (e) { /* bo qua */ }
-    // (ra soat 2026-12-08) em da co cap dang hoc thi may tinh cung gon lai — menu khoi dai 11 cap
-    if (coCapDang || !(window.matchMedia && matchMedia('(min-width: 1080px)').matches)) {
-      levelsToggle.classList.remove('is-open');
-      levelsSubmenu.classList.remove('is-open');
-      levelsToggle.setAttribute('aria-expanded', 'false');
-    }
-    levelsToggle.addEventListener('click', function () {
-      var isOpen = levelsToggle.classList.toggle('is-open');
-      levelsSubmenu.classList.toggle('is-open', isOpen);
-      levelsToggle.setAttribute('aria-expanded', String(isOpen));
-    });
+    // Muc "Cap do" luon mo san, hien du cac cap (co Thuy 2026-12-15: "cho hien ra khong can an di")
 
     // "Vui học": 4 muc noi bat, cac muc con lai gap vao "Xem thêm" (nho lua chon cua em) — ra soat bo cuc 2026-12-08
     var vuiMore = $('#vuiHocMore'), vuiThem = $('#vuiHocThem');
@@ -770,41 +755,23 @@
 
   /* Menu trai chia nhom giong trang chu (NHOM_CAP): giao trinh moi dung truoc, nang cao va giao trinh cu gap lai
      — truoc day 11 cap mot cot, "HSK 1" cu nam tren "HSK 1 (3.0 Mới)" nen rat de bam nham. */
-  var menuNhomMo = {}; // nhom em vua bam mo / dong (trong phien)
   function renderLevelSubmenu() {
     var wrap = $('#levelsSubmenu');
     wrap.innerHTML = '';
-    var cap = capHoc();
     NHOM_CAP.forEach(function (nh) {
       var ids = nh.ids.filter(function (id) { return DASHBOARD_LEVEL_IDS.indexOf(id) >= 0; });
       if (!ids.length) return;
-      var mo = true;
-      if (nh.gon) {
-        mo = nh.key in menuNhomMo ? menuNhomMo[nh.key] : ids.some(function (id) { return id === practiceLevel || id === cap; });
-        var dau = document.createElement('button');
-        dau.type = 'button';
-        dau.className = 'app-nav-nhom' + (mo ? ' is-open' : '');
-        dau.setAttribute('aria-expanded', String(mo));
-        dau.setAttribute('data-nhom', nh.key);
-        dau.innerHTML = '<span>' + nh.menu + '</span><svg class="icon app-nav-chevron" viewBox="0 0 24 24" aria-hidden="true" width="14" height="14"><polyline points="6 9 12 15 18 9"/></svg>';
-        dau.addEventListener('click', function () {
-          menuNhomMo[nh.key] = !mo;
-          renderLevelSubmenu();
-          var n = wrap.querySelector('[data-nhom="' + nh.key + '"]');
-          if (n) n.focus();
-        });
-        wrap.appendChild(dau);
-      } else if (nh.menu) {
+      if (nh.menu) {
         var ten = document.createElement('span');
         ten.className = 'app-nav-nhom-ten';
         ten.textContent = nh.menu;
         wrap.appendChild(ten);
       }
-      if (mo) ids.forEach(function (id) {
+      ids.forEach(function (id) {
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.setAttribute('data-cap', id);
-        btn.className = 'app-nav-subitem' + (id === practiceLevel ? ' is-active' : '') + (nh.gon ? ' is-con' : '');
+        btn.className = 'app-nav-subitem' + (id === practiceLevel ? ' is-active' : '');
         btn.innerHTML = '<span class="app-nav-dot is-' + LEVEL_COLOR[id] + '"></span>' + (LEVEL_CARD_NAME[id] || id) + (nh.key === 'cu' ? ' · cũ' : '');
         btn.addEventListener('click', function () { selectLevel(id); });
         wrap.appendChild(btn);
@@ -871,7 +838,7 @@
     { key: 'v3', ten: 'HSK 3.0 — giáo trình mới', phu: 'Thi theo chuẩn mới từ 07/2026 · nên chọn nếu em mới bắt đầu', ids: ['hsk1v3', 'hsk2v3', 'hsk3v3', 'hsk4v3'], menu: 'Giáo trình mới' },
     { key: 'cao', ten: 'HSK 4 – 6 · nâng cao', phu: 'Học tiếp sau HSK 3', ids: ['hsk4', 'hsk5', 'hsk6'], gon: true, menu: 'HSK 4 – 6 nâng cao' },
     { key: 'cu', ten: 'HSK 1 – 3 · giáo trình cũ (2.0)', phu: 'Dành cho lớp đang học giáo trình HSK cũ', ids: ['hsk1', 'hsk2', 'hsk3'], gon: true, menu: 'Giáo trình cũ' },
-    { key: 'yct', ten: 'Thiếu nhi', phu: 'Trẻ em 6–12 tuổi', ids: ['yct'] }
+    { key: 'yct', ten: 'Thiếu nhi', phu: 'Trẻ em 6–12 tuổi', ids: ['yct'], menu: 'Thiếu nhi' }
   ];
   var NHOM_CU_KEY = 'hyv_cap_cu_mo';
   // nhom thu gon nao dang mo: { cu: true, cao: true } (ban ghi cu la true/false cho rieng nhom 'cu')
@@ -3280,6 +3247,48 @@
     return ps.length; // xong het
   }
 
+  // Cac buoc cua bai (buoc bai khong co noi dung tinh la da xong, giong the "bo qua" o lo trinh)
+  function denBuoc(lesson) {
+    return pathStepsOf(lesson).map(function (s, i) {
+      var xong = pathStepDone(lesson, s);
+      return { i: i, key: s.key, title: s.title, min: s.min, xong: xong };
+    });
+  }
+  // Buoc VUA xong ma chua khen: bam "Tiep tuc" (hoac xong Khoi dong / Tu moi thi tu hien) -> man khen (den-long.js)
+  var denMoi = {}; // "url|buoc" -> true
+  function hienThapDen(xemLai) {
+    var st = pathState;
+    if (!st) return;
+    var step = pathStepsOf(st.lesson)[st.idx], khoa = st.lesson.fullPageUrl + '|' + step.key;
+    delete denMoi[khoa];
+    $('#pathBar').classList.remove('den-moi');
+    var buoc = denBuoc(st.lesson), d = getLessonScores(st.lesson)[step.key] || {};
+    var chua = buoc.filter(function (b) { return !b.xong; });
+    var sau = chua.filter(function (b) { return b.i > st.idx; })[0] || chua[0] || null;
+    var coDiem = ['warmup', 'vocab', 'grammar'].indexOf(step.key) >= 0 && d.total > 0;
+    window.DenLong.thap({
+      buoc: buoc, vua: step.key, sau: sau, xemLai: xemLai,
+      dung: coDiem ? Number(d.correct) || 0 : 0, tong: coDiem ? d.total : 0,
+      chuoi: computeStreak(readJSON(STORAGE_KEYS.studyDays, [])), sao: saoHomNay,
+      tiep: function () {
+        if (sau) openPathStep(st.levelId, st.lesson, sau.i);
+        else { pathState = null; updatePathBar(); showResultsPractice(st.levelId, st.lesson); }
+      },
+      nghi: function () { pathState = null; updatePathBar(); showLessonHub(st.levelId, st.lesson); }
+    });
+    if (typeof sfxQueue === 'function') { try { sfxQueue('correct'); } catch (e) { /* bo qua */ } }
+    phaoGiay();
+  }
+  function tuHienThapDen(khoa) {
+    setTimeout(function () {
+      var st = pathState;
+      if (!st || !denMoi[khoa]) return;
+      var step = pathStepsOf(st.lesson)[st.idx], sec = document.getElementById(step.section), dk = document.getElementById('authModal');
+      if (st.lesson.fullPageUrl + '|' + step.key !== khoa || !sec || sec.hidden || (dk && dk.classList.contains('is-open'))) return;
+      hienThapDen(true);
+    }, 1800);
+  }
+
   function renderLessonPath(levelId, lesson) {
     // Chua biet bai co phan Khoi dong khong -> kiem truoc roi moi ve (khoi nhay tu 8 buoc xuong 7)
     if (!(lesson.fullPageUrl in kdMap())) {
@@ -3451,17 +3460,22 @@
     if (!(khoaBuoc in pbDoneLuc)) pbDoneLuc[khoaBuoc] = done;
     else if (done && !pbDoneLuc[khoaBuoc]) {
       pbDoneLuc[khoaBuoc] = true;
+      if (step.key !== 'final') { // kiem tra cuoi bai da co man ket qua + chung nhan rieng
+        denMoi[khoaBuoc] = true;
+        if (step.key === 'warmup' || step.key === 'vocab') tuHienThapDen(khoaBuoc);
+      }
       moiDangKySauBuoc(pathState.levelId, step);
     }
     var last = pathState.idx === ps.length - 1;
     // Bo qua buoc bai khong co noi dung
     var hien = ps.filter(function (s) { return !pathStepSkipped(pathState.lesson, s); });
     var next = ps.filter(function (s, i) { return i > pathState.idx && hien.indexOf(s) >= 0; })[0] || null;
+    bar.classList.toggle('den-moi', !!denMoi[khoaBuoc]);
     bar.classList.toggle('chua-xong', !done); // dang lam do: thanh thu nho, khong tranh cho voi nut cua bai
     bar.innerHTML =
       '<div class="pb-info">' +
-        '<span class="pb-step"><span class="pb-dem">Bước ' + (hien.indexOf(step) + 1 || 1) + '/' + hien.length + ' · </span>' + step.title + (done ? ' <em>✓ đã xong</em>' : '') + '</span>' +
-        '<span class="pb-track">' + hien.map(function (s) {
+        '<span class="pb-step"><span class="pb-dem">Bước ' + (pathState.idx + 1) + '/' + ps.length + ' · </span>' + step.title + (done ? ' <em>✓ đã xong</em>' : '') + '</span>' +
+        '<span class="pb-track">' + ps.map(function (s) {
           return '<i class="' + (pathStepDone(pathState.lesson, s) ? 'is-done' : '') + (s === step ? ' is-here' : '') + '"></i>';
         }).join('') + '</span>' +
         (done ? '' : '<span class="pb-hint">' + (pathStepRetry(pathState.lesson, step) ||
@@ -3478,7 +3492,8 @@
     $('#pbNext').addEventListener('click', function () {
       var st = pathState;
       if (!st) return;
-      if (st.idx < pathStepsOf(st.lesson).length - 1) openPathStep(st.levelId, st.lesson, st.idx + 1);
+      if (denMoi[st.lesson.fullPageUrl + '|' + pathStepsOf(st.lesson)[st.idx].key]) { hienThapDen(false); return; }
+      if (next) openPathStep(st.levelId, st.lesson, pathStepsOf(st.lesson).indexOf(next));
       else { pathState = null; updatePathBar(); showResultsPractice(st.levelId, st.lesson); }
     });
     $('#pbMap').addEventListener('click', function () {

@@ -1,0 +1,67 @@
+/* Man khen sau khi xong 1 buoc — xem public/js/den-long.js */
+.dl-man {
+  --dl-vien: #3a2320; --dl-chu: #33231d; --dl-mo: #6b574b; --dl-nhan: #8f540c; --dl-giay: #fff;
+  --dl-nen: linear-gradient(#fff3d4, #ffe3b4 62%, #f7cf94); --dl-day: #8a6a4c;
+  --dl-o: #ecdcc2; --dl-quang: #ffd874; --dl-tat: #e6dccb; --dl-tat-so: #7d6c54; --dl-xong: #2f7a4f;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .dl-man {
+    --dl-vien: #120d17; --dl-chu: #f8ecd9; --dl-mo: #cdbba6; --dl-nhan: #f2bf6b; --dl-giay: #332a36;
+    --dl-nen: linear-gradient(#221c38, #37294a 62%, #573852); --dl-day: #a98a6c;
+    --dl-o: #57495a; --dl-quang: #ffcf6b; --dl-tat: #4b4157; --dl-tat-so: #c9bcd6; --dl-xong: #4fae78;
+  }
+}
+html[data-theme="dark"] .dl-man {
+  --dl-vien: #120d17; --dl-chu: #f8ecd9; --dl-mo: #cdbba6; --dl-nhan: #f2bf6b; --dl-giay: #332a36;
+  --dl-nen: linear-gradient(#221c38, #37294a 62%, #573852); --dl-day: #a98a6c;
+  --dl-o: #57495a; --dl-quang: #ffcf6b; --dl-tat: #4b4157; --dl-tat-so: #c9bcd6; --dl-xong: #4fae78;
+}
+
+.dl-vien { display: inline-flex; align-items: center; gap: 7px; padding: 5px 14px; border: 2px solid var(--dl-o); border-radius: 999px; background: var(--dl-giay); color: var(--dl-chu); font-weight: 700; font-size: 0.94rem; }
+.dl-viens { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+/* den long trang tri */
+.dl-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.dl-moc { stroke: var(--dl-day); }
+.dl-nap { fill: #f0b93c; stroke: #3a2320; }
+.dl-than { fill: #e0492f; stroke: #3a2320; }
+.dl-nan { stroke: #c93820; }
+.dl-tua { stroke: #d8432c; }
+.dl-quang { fill: var(--dl-quang); opacity: 0.4; }
+@keyframes dl-bung { 0% { transform: scale(0.4); opacity: 0; } 55% { transform: scale(1.14); opacity: 1; } 100% { transform: scale(1); } }
+
+.dl-khoa { overflow: hidden; }
+.dl-man { position: fixed; inset: 0; z-index: 1100; overflow-y: auto; background: var(--dl-nen); color: var(--dl-chu); animation: dl-hien 0.25s ease both; }
+@keyframes dl-hien { from { opacity: 0; } }
+.dl-man-trong { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 100%; max-width: 560px; margin: 0 auto; padding: 24px 18px calc(24px + env(safe-area-inset-bottom)); text-align: center; }
+.dl-nhan { margin: 0; font-size: 0.98rem; font-weight: 700; color: var(--dl-nhan); }
+.dl-to { width: clamp(104px, 20vh, 168px); padding: 12px 0 4px; }
+.dl-to .dl-svg { transform-origin: 50% 0; animation: dl-bung 0.8s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+.dl-khen { margin: 0; font-size: clamp(1.6rem, 5vw, 2.1rem); line-height: 1.3; font-weight: 800; }
+.dl-khen [lang="zh"] { white-space: nowrap; }
+
+/* hang buoc nho: ✓ da xong, so = chua lam */
+.dl-nho { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
+.dl-nho li { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 2px solid var(--dl-o); border-radius: 50%; background: var(--dl-tat); color: var(--dl-tat-so); font-weight: 800; font-size: 0.95rem; }
+.dl-nho li.is-xong { border-color: var(--dl-xong); background: var(--dl-xong); color: #fff; }
+.dl-nho li.is-sau { border-color: var(--dl-nhan); background: var(--dl-giay); color: var(--dl-nhan); }
+.dl-con { margin: 0; font-weight: 700; }
+
+.dl-the { display: flex; flex-direction: column; align-items: stretch; gap: 4px; width: 100%; margin-top: 8px; padding: 16px; border: 3px solid var(--dl-vien); border-radius: 20px; background: var(--dl-giay); color: var(--dl-chu); }
+.dl-ten { margin: 0 0 10px; font-size: clamp(1.25rem, 4vw, 1.6rem); line-height: 1.25; font-weight: 800; color: inherit; text-wrap: balance; }
+.dl-nut { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 12px 28px; border: 3px solid var(--dl-vien); border-radius: 18px; background: #c8412c; color: #fff; box-shadow: 0 6px 0 var(--dl-vien); font: inherit; font-size: 1.25rem; font-weight: 800; white-space: nowrap; cursor: pointer; transition: transform 0.12s ease, box-shadow 0.12s ease; }
+.dl-nut:hover { background: #b53722; }
+.dl-nut:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--dl-vien); }
+.dl-nut:focus-visible { outline: 3px solid #e8a33a; outline-offset: 3px; }
+.dl-nghi { min-height: 46px; margin-top: 10px; border: 0; background: none; color: var(--dl-mo); font: inherit; font-weight: 700; cursor: pointer; }
+.dl-nghi:hover { color: var(--dl-chu); text-decoration: underline; }
+.dl-nghi:focus-visible, .dl-x:focus-visible { outline: 3px solid var(--dl-nhan); outline-offset: 2px; border-radius: 10px; }
+.dl-x { position: absolute; right: 12px; top: 12px; width: 46px; height: 46px; border: 0; background: none; color: var(--dl-mo); font-size: 1.25rem; cursor: pointer; }
+
+/* thanh duoi: buoc vua xong -> nut "Tiep tuc" nhap nho */
+.path-bar.den-moi .pb-next { animation: dl-nhay 1.4s ease-in-out infinite; }
+@keyframes dl-nhay { 50% { transform: scale(1.06); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-man, .dl-to .dl-svg, .path-bar.den-moi .pb-next { animation: none !important; }
+}

@@ -962,6 +962,10 @@ button {
   color: var(--fg-text-muted);
 }
 
+/* Muc "Cap do" luon mo, chi la tieu de (khong bam) */
+.app-nav-cap { cursor: default; }
+.app-nav-cap:hover { background: transparent; color: var(--fg-gray-700); }
+
 .app-nav-expand .app-nav-chevron {
   margin-left: auto;
   transition: transform 0.18s var(--ease-standard);

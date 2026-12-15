@@ -1,0 +1,131 @@
+#4.1
+G 我没去[过|guo]西安。
+G [商场|shāngchǎng]里有很多卖衣服的店。
+G 这家商场很大，我们[进去|jìnqu]看看吧。
+G 这[条|tiáo]裤子太贵了，我不买了。
+G 妹妹的[裤子|kùzi]是在网上买的。
+G 你吃[过|guo]北京烤鸭吗？
+C 安妮：“家月，你去[过]那家[商场]吗？”白家月：“没去过，网上说是新开的。”安妮：“我们[进去]看看吧！我想买一[条]新[裤子]。”白家月：“好啊！” || 次,间
+X 她/去/过/两/次/西安 = 她/去/过/西安/两/次 # 过 đứng ngay sau động từ 去; số lần 两次 đứng sau 去过, trước hoặc sau nơi chốn 西安.
+X 这/条/裤子/我/还/没/穿/过 = 我/还/没/穿/过/这/条/裤子 # Phủ định của 过: 没 + động từ + 过; tân ngữ 这条裤子 đặt đầu câu hoặc sau 穿过.
+X 这/家/商场/里/的/衣服/不/贵 # 这家商场里的 làm định ngữ cho 衣服; 不 đứng trước tính từ 贵.
+X 你/在/中国/买/过/衣服/吗 = 在/中国/你/买/过/衣服/吗 # Hỏi kinh nghiệm: động từ + 过 + tân ngữ + 吗; 在中国 đứng trước động từ.
+D 新开的商场
+¶ 星期六，安妮和白家月去了学校那边的一家商场。这家商场是上个月新开的，她们都没来过。商场里人很多，安妮说：“我们进去看看吧！”
+¶ 商场里有很多卖衣服的店。安妮想买一条裤子，她看了看，一条裤子要三百多块。安妮说：“太贵了！”售货员说：“今天买两条，一条只要一百五十块。”
+¶ 白家月说：“我也想买一条裤子，那我们一起买吧！”她们一起买了两条，安妮一条，白家月一条，两个人都很高兴。安妮说：“我没在中国买过衣服，这是第一次！”白家月说：“我也是第一次来这么大的商场。”
+? Vì sao trước đó hai bạn chưa từng đến trung tâm thương mại này? :: *Vì nó mới mở tháng trước ;; Vì nó ở rất xa trường ;; Vì đồ ở đó rất đắt # Đoạn 1: 这家商场是上个月新开的，她们都没来过.
+? Lúc đầu một chiếc quần giá bao nhiêu? :: *Hơn 300 tệ ;; 150 tệ ;; Đúng 300 tệ # Đoạn 2: 一条裤子要三百多块 — hơn 300 tệ; 150 tệ là giá khi mua hai chiếc.
+?? Đây là lần đầu tiên Annie mua quần áo ở Trung Quốc. :: Đ # Đoạn 3: 我没在中国买过衣服，这是第一次.
+?= Hai bạn mua chung hai chiếc quần. Mỗi người trả bao nhiêu tệ? Gõ số. => 150 / 一百五十 / 一百五 / 150块 / 一百五十块 / 一百五十块钱 # Mua hai chiếc thì mỗi chiếc chỉ 150 tệ; mỗi người mua một chiếc nên trả 150 tệ.
+?~ 安妮想在商场买什么？ => 她想买一条裤子。 :: [裤子] # Đoạn 2: 安妮想买一条裤子.
+?~ Muốn mỗi chiếc quần chỉ có 150 tệ thì phải mua mấy chiếc? Trả lời bằng tiếng Trung. => 两条。 :: [两条|两|二] # Đoạn 2: người bán nói 今天买两条，一条只要一百五十块.
+S 我没去过了北京。 => 我没去过北京。 / 我没有去过北京。 # Phủ định của 过 là 没 + động từ + 过, không thêm 了.
+S 我买了一个裤子。 => 我买了一条裤子。 # Lượng từ của quần là 条: 一条裤子, không dùng 个.
+S 我去西安过。 => 我去过西安。 # 过 đứng NGAY sau động từ, trước tân ngữ: 去过西安; tiếng Việt “đã đi Tây An rồi” để “rồi” ở cuối nên hay sai.
+V Dùng 过 để kể kinh nghiệm (không nói thời gian) :: 去年我去了一次西安。 => 我去过一次西安。 / 我去过西安。 / 我去过西安一次。 # Kể kinh nghiệm: động từ + 过; bỏ thời gian 去年 và 了.
+V Đổi sang câu phủ định :: 我来过这家商场。 => 我没来过这家商场。 / 我没有来过这家商场。 # Phủ định của 过 dùng 没 (没有) trước động từ, 过 vẫn giữ.
+T Tôi chưa từng ăn vịt quay Bắc Kinh. => 我没{有|}吃过北京烤鸭。 # “Chưa từng” là 没 + động từ + 过.
+T Bên ngoài lạnh quá, chúng ta vào trong đi. => 外边太冷了，我们进去吧。 / 外面太冷了，我们进去吧。 # “Vào trong” là 进去; “… quá” là 太……了.
+T Cái quần này bao nhiêu tiền? => 这条裤子多少钱？ # Lượng từ của quần là 条: 这条裤子.
+T Mẹ tôi chưa từng đi máy bay. => {我|我的}妈妈没{有|}坐过飞机。 # 没 + 坐 + 过 + 飞机.
+W Kể về một trung tâm thương mại (hoặc cửa hàng) em đã từng đến hoặc chưa từng đến: ở đâu, có gì, em muốn vào mua gì. :: 过,商场,进去,条,裤子,没
+
+#4.2
+G 我喜欢[白色|báisè]的衣服。
+G [因为|yīnwèi]今天很冷，所以我在家看书。
+G 这件衣服很漂亮，你[试|shì]试吧。
+G 妈妈给我买了一件[红色|hóngsè]的衣服。
+G 他生病了，[所以|suǒyǐ]今天没来上课。
+G 这件太大了，我想试试那件小[的|de]。
+C 白家月：“安妮，这两件衣服你想买哪件？”安妮：“我想买[红色]的。”白家月：“为什么不买[白色]的？”安妮：“[因为]我的衣服都是白色的，[所以]想买一件红色的。”白家月：“那你去[试]一下吧。” || 条,远
+X 因为/今天/下雨/，/所以/我/没/去/商场 # 因为 đứng đầu vế nguyên nhân, 所以 đứng đầu vế kết quả.
+X 这/件/衣服/我/想/试/一下 = 我/想/试/一下/这/件/衣服 # 试一下 = thử một chút; tân ngữ 这件衣服 đặt đầu câu hoặc sau 试一下.
+X 我/没/穿/过/红色/的/衣服 # 没 + 穿 + 过; định ngữ 红色的 đứng trước 衣服.
+X 妈妈/给/我/买/了/一/条/白色/的/裤子 # 给我 đứng trước 买; 了 sau 买; 一条 + 白色的 + 裤子.
+D 红色的裤子
+¶ 星期天，王一雪和刘小雪去商场买衣服。刘小雪看见了一条白色的裤子，说：“妈妈，我想买这条白色的。”王一雪说：“你已经有三条白色的裤子了，为什么还买白色的？”刘小雪说：“因为我们学校的学生都穿白色的。”
+¶ 王一雪说：“这条红色的也很漂亮，你试试吧。”刘小雪试了试红色的，妈妈和售货员都说很好看。白色的三百块，红色的二百块，所以刘小雪买了红色的。
+¶ 星期一，刘小雪穿红色的裤子去学校。老师说：“小雪，今天你真漂亮！”同学们也说她穿红色的很好看。刘小雪很高兴，回家后她说：“妈妈，明天我还想穿这条红色的！”
+? Vì sao lúc đầu Tiểu Tuyết muốn mua quần trắng? :: *Vì học sinh trường em đều mặc màu trắng ;; Vì quần trắng rẻ hơn ;; Vì mẹ thích màu trắng # Đoạn 1: 因为我们学校的学生都穿白色的. Quần trắng còn đắt hơn (300 tệ).
+? Vì sao cuối cùng Tiểu Tuyết mua quần đỏ? :: *Vì mặc thử thấy đẹp mà lại rẻ hơn ;; Vì cửa hàng hết quần trắng ;; Vì cô giáo bảo em mặc màu đỏ # Đoạn 2: mẹ và người bán đều khen đẹp, quần đỏ 200 tệ còn quần trắng 300 tệ, 所以买了红色的.
+?? Trước hôm đi mua, Tiểu Tuyết đã có quần màu trắng. :: Đ # Đoạn 1: mẹ nói 你已经有三条白色的裤子了.
+?= Quần đỏ rẻ hơn quần trắng bao nhiêu tệ? Gõ số. => 100 / 一百 / 一百块 / 100块 / 一百块钱 # Quần trắng 300 tệ, quần đỏ 200 tệ: rẻ hơn 100 tệ.
+?~ 星期一谁说刘小雪很漂亮？ => 老师和同学们。 :: [老师|同学] # Đoạn 3: cô giáo nói 今天你真漂亮, các bạn cũng khen.
+?~ Tiểu Tuyết đã có mấy chiếc quần trắng? Trả lời bằng tiếng Trung. => 三条。 :: [三|3] # Đoạn 1: 你已经有三条白色的裤子了.
+S 你试试一下吧。 => 你试试吧。 / 你试一下吧。 # Lặp động từ (试试) đã có nghĩa “thử một chút”, không thêm 一下 nữa; chọn một trong hai.
+S 这两件衣服，白色是我的，红色是我妹妹的。 => 这两件衣服，白色的是我的，红色的是我妹妹的。 # Muốn nói “cái màu trắng” phải dùng cụm chữ 的: 白色的; 白色 chỉ là tên màu.
+S 因为下雨了，我们所以没出去。 => 因为下雨了，所以我们没出去。 / 因为下雨，所以我们没出去。 # 所以 đứng ĐẦU vế kết quả, trước chủ ngữ 我们.
+V Dùng 因为……所以…… :: 我今天很累。我不想出去。 => 因为我今天很累，所以不想出去。 / 因为我今天很累，所以我不想出去。 / 因为今天我很累，所以我不想出去。 # 因为 + nguyên nhân, 所以 + kết quả.
+V Dùng cụm chữ 的 để không lặp lại danh từ :: 我不喜欢红色的衣服，我喜欢白色的衣服。 => 我不喜欢红色的衣服，我喜欢白色的。 / 我不喜欢红色的，我喜欢白色的。 # Danh từ đã rõ (衣服) có thể bỏ, chỉ giữ 白色的.
+T Bạn mặc thử chiếc áo đỏ này xem. => 你试试这件红色的衣服{吧|}。 / 你试一下这件红色的衣服{吧|}。 / 这件红色的衣服你试试{吧|}。 # “Thử” là 试试 / 试一下; định ngữ 红色的 đứng trước 衣服.
+T Vì tôi không có tiền nên không mua. => 因为我没{有|}钱，所以{我|}没买。 / 因为我没{有|}钱，所以{我|}不买{了|}。 # 因为 + nguyên nhân, 所以 + kết quả; “không có tiền” là 没有钱.
+T Cái màu trắng đắt, cái màu đỏ rẻ. => 白色的{很|}贵，红色的{很|}便宜。 # “Cái màu trắng” là cụm chữ 的: 白色的.
+T Tôi chưa từng mặc quần đỏ. => 我没{有|}穿过红色的裤子。 # 没 + 穿 + 过; 红色的 đứng trước 裤子.
+W Kể chuyện em đi mua quần áo: em muốn mua màu gì, người đi cùng khuyên gì, em mặc thử ra sao, cuối cùng mua cái nào và vì sao. :: 因为,所以,试,白色,红色,的
+
+#4.3
+G 妹妹的[书包|shūbāo]里有三本书。
+G 李文在那边，你[过去|guòqu]问问他吧。
+G 我喜欢[绿色|lǜsè]，绿色很漂亮。
+G 爸爸的手机是[黑色|hēisè]的。
+G 这条裤子很便宜，那条[更|gèng]便宜。
+G 我也喜欢红色，但我[更|gèng]喜欢白色。
+C 安妮：“家月，那边有卖[书包]的，我们[过去]看看吧！我想给弟弟买一个。”白家月：“这个[黑色]的怎么样？”安妮：“我弟弟不喜欢黑色，他喜欢[绿色]。”白家月：“那这个绿色的[更]好看，也很便宜。” || 条,次
+X 这/个/绿色/的/书包/更/便宜 # 更 đứng trước tính từ 便宜; định ngữ 绿色的 đứng trước 书包.
+X 我/想/给/弟弟/买/一/个/书包 = 我/想/买/一/个/书包/给/弟弟 # 给弟弟 (cho em trai) thường đứng trước động từ 买; cũng có thể nói 买……给弟弟.
+X 我/喜欢/绿色/，/也/喜欢/黑色 # 也 đứng sau chủ ngữ (ẩn), trước động từ 喜欢 của vế sau.
+X 这/两/个/书包/我/都/喜欢 # Tân ngữ 这两个书包 đưa lên đầu câu; 都 đứng trước 喜欢, chỉ cả hai cái.
+D 给弟弟买书包
+¶ 安妮的弟弟今年九岁，上小学。下个月安妮要回法国，她想给弟弟买一个书包。星期六下午，她和白家月去了商场。卖书包的店在商场那边，她们就过去看了看。
+¶ 店里有很多书包，有红色的、绿色的、黑色的。白家月说：“这个黑色的很好看。”安妮说：“我弟弟不喜欢黑色，他更喜欢绿色。”她们看了一个绿色的书包，三百块钱。售货员说：“那个绿色的更大，也更便宜，只要二百五十块。”
+¶ 安妮试了试，觉得大的书包太大了，弟弟还小。所以她买了三百块的那个。白家月说：“你弟弟会很喜欢！”
+? Annie mua cặp cho ai? :: *Em trai ;; Bạch Gia Nguyệt ;; Chính mình # Đoạn 1: 她想给弟弟买一个书包.
+? Vì sao Annie không mua chiếc cặp xanh lá to? :: *Vì cặp quá to so với em trai ;; Vì nó đắt hơn ;; Vì em trai không thích màu xanh lá # Đoạn 3: 大的书包太大了，弟弟还小. Chiếc to còn rẻ hơn, và em trai rất thích màu xanh lá.
+?? Em trai Annie thích màu đen hơn màu xanh lá. :: S # Đoạn 2: 我弟弟不喜欢黑色，他更喜欢绿色.
+?= Chiếc cặp Annie mua đắt hơn chiếc cặp to bao nhiêu tệ? Gõ số. => 50 / 五十 / 五十块 / 50块 / 五十块钱 # Annie mua chiếc 300 tệ, chiếc to 250 tệ: đắt hơn 50 tệ.
+?~ 安妮的弟弟今年多大？ => 九岁。 :: [九|9] # Đoạn 1: 安妮的弟弟今年九岁.
+?~ Tháng sau Annie sẽ đi đâu? Trả lời bằng tiếng Trung. => 回法国。 :: [法国] # Đoạn 1: 下个月安妮要回法国, vì vậy cô mua quà cho em trai.
+S 我喜欢绿色更。 => 我更喜欢绿色。 # 更 đứng TRƯỚC động từ/tính từ: 更喜欢; tiếng Việt “thích … hơn” để “hơn” sau nên hay sai.
+S 这个书包很更好看。 => 这个书包更好看。 # 更 đã chỉ mức độ, không dùng cùng 很.
+S 我有一个书包黑色。 => 我有一个黑色的书包。 / 我有一个黑色书包。 # Màu sắc làm định ngữ phải đứng TRƯỚC danh từ: 黑色的书包.
+V Thêm 更 vào vế sau để nói “còn … hơn” :: 西安的面条儿很好吃，这家饭店的面条儿很好吃。 => 西安的面条儿很好吃，这家饭店的面条儿更好吃。 # 更 thay cho 很 ở vế sau: 更好吃 = còn ngon hơn.
+V Dùng 过去 :: 你到那边去看看吧。 => 你过去看看吧。 # 过去 = qua đó (rời chỗ người nói, đến chỗ khác); thay cho 到那边去.
+T Tôi thích màu xanh lá hơn. => 我更喜欢绿色。 # 更 đứng trước 喜欢.
+T Cặp sách của em trai tôi màu đen. => {我|我的}弟弟的书包是黑色的。 # Nói màu của đồ vật: 是 + 黑色 + 的.
+T Bạn ấy ở bên kia, chúng ta qua đó đi. => {她|他}在那边，我们过去吧。 # “Qua đó” là 过去; “đi” (rủ) dùng 吧.
+T Cái cặp này đẹp, cái kia còn đẹp hơn. => 这个书包很{好看|漂亮}，那个更{好看|漂亮}。 / 这个很{好看|漂亮}，那个更{好看|漂亮}。 # “Còn … hơn” là 更 + tính từ.
+W Em đi mua một món đồ (cặp sách, áo…) để tặng người thân: có những màu nào, người đó thích màu gì hơn, cuối cùng em chọn cái nào. :: 书包,过去,绿色,黑色,更,的
+
+#4.4
+G 你喜欢什么[颜色|yánsè]？
+G 这件衣服的[颜色|yánsè]很好看。
+G 我[试|shì]了试那条裤子，有点儿大。
+G 我没[穿|chuān]过黑色的衣服。
+G 妈妈说我穿绿色的很[好看|hǎokàn]。
+G 我不喜欢这个[颜色|yánsè]。
+C 今天我和妈妈去了一家新开的商场。我[试]了试一件绿色的衣服，妈妈说这个[颜色]很好看。我没穿[过]绿色的衣服，[因为]我觉得绿色不好看。但今天我觉得我穿绿色的也很好看，[所以]就买了。 || 更,条
+X 你/喜欢/什么/颜色/的/衣服 # 什么颜色的 làm định ngữ, đứng trước 衣服.
+X 这/个/颜色/我/没/穿/过 = 我/没/穿/过/这/个/颜色 # 没 + 穿 + 过; tân ngữ 这个颜色 đặt đầu câu hoặc sau 穿过.
+X 因为/东西/很/便宜/，/所以/商场/里/人/很/多 # 因为 + nguyên nhân (东西很便宜), 所以 + kết quả (人很多).
+X 她/试/了/试/那/条/白色/的/裤子 # Việc đã làm: 试了试; 那条 + 白色的 + 裤子.
+D 给爸爸买衣服
+¶ 今天是星期天，我和妈妈去商场给爸爸买衣服。因为爸爸每天都很忙，所以他没有时间自己去买。爸爸的衣服都是黑色和白色的，妈妈说：“我们给他买一件别的颜色的吧！”
+¶ 那家店里的衣服有很多颜色：白色的、黑色的、红色的、绿色的。我们看了看，一件绿色的三百二十块，一件黑色的二百八十块。我觉得黑色的更便宜，妈妈说：“绿色的更好看，你爸爸没穿过绿色的，我们买绿色的吧。”
+¶ 晚上，爸爸回来了。他试了试绿色的衣服，说：“这个颜色我没穿过，真不错！”我和妈妈都很高兴。爸爸说：“明天我就穿这件去上班！”
+? Vì sao hai mẹ con đi mua áo cho bố? :: *Vì bố bận, không có thời gian tự đi mua ;; Vì bố không thích đi trung tâm thương mại ;; Vì bố bị ốm # Đoạn 1: 因为爸爸每天都很忙，所以他没有时间自己去买.
+? Cuối cùng hai mẹ con mua áo màu gì? :: *Xanh lá ;; Đen ;; Trắng # Đoạn 2–3: mẹ nói 我们买绿色的吧, tối bố mặc thử áo xanh lá.
+?? Trước đây bố Tiểu Tuyết đã từng mặc áo màu xanh lá. :: S # Đoạn 3: bố nói 这个颜色我没穿过 — chưa từng mặc màu này.
+?= Áo xanh lá đắt hơn áo đen bao nhiêu tệ? Gõ số. => 40 / 四十 / 四十块 / 40块 / 四十块钱 # Áo xanh lá 320 tệ, áo đen 280 tệ: chênh 40 tệ.
+?~ 爸爸的衣服都是什么颜色的？ => 黑色和白色的。 :: [黑色] [白色] # Đoạn 1: 爸爸的衣服都是黑色和白色的; cần đủ hai màu.
+?~ Bố định ngày mai làm gì với chiếc áo mới? Trả lời bằng tiếng Trung. => 他明天穿这件衣服去上班。 :: [穿] [上班] # Đoạn 3: 明天我就穿这件去上班.
+S 你喜欢颜色什么？ => 你喜欢什么颜色？ # 什么 đứng TRƯỚC danh từ: 什么颜色; tiếng Việt “màu gì” để “gì” sau nên hay sai.
+S 因为下雨，所以我们没去商场了。 => 因为下雨{了|}，所以我们没去商场。 # Câu phủ định với 没 không dùng 了 ở cuối.
+S 我有很多衣服颜色白色。 => 我有很多白色的衣服。 / 我有很多白色衣服。 # Màu sắc làm định ngữ đứng trước danh từ: 白色的衣服; không nói 衣服颜色白色.
+V Đặt câu hỏi về màu sắc :: 我的书包是黑色的。 => 你的书包是什么颜色的？ / 你的书包是什么颜色？ # Thay 黑色 bằng 什么颜色, đổi 我的 thành 你的.
+V Ghép hai câu, dùng 因为……所以…… :: 这件衣服的颜色很好看。我买了。 => 因为这件衣服的颜色很好看，所以我买了。 / 因为这件衣服的颜色很好看，所以我买了这件。 # 因为 + nguyên nhân, 所以 + kết quả.
+T Tôi thích màu của chiếc cặp này. => 我喜欢这个书包的颜色。 # Định ngữ 这个书包的 đứng trước 颜色.
+T Bố tôi chưa từng mặc áo màu xanh lá. => {我|我的}爸爸没{有|}穿过绿色的衣服。 # 没 + 穿 + 过; 绿色的 đứng trước 衣服.
+T Vì hôm nay trời lạnh nên tôi mặc hai chiếc áo. => 因为今天{天气|}很冷，所以我穿了两件衣服。 # 因为……所以……; lượng từ của áo là 件.
+T Mẹ bảo tôi mặc thử chiếc quần đen. => 妈妈让我试试{那条|这条|}黑色的裤子。 / 妈妈让我试一下{那条|这条|}黑色的裤子。 # Câu kiêm ngữ 让 + người + việc; “mặc thử” là 试试 / 试一下.
+W Viết nhật ký ngắn về một lần đi mua sắm: đi với ai, đi đâu, thấy những màu gì, mặc thử gì, mua gì và vì sao. :: 颜色,因为,所以,过,试,商场

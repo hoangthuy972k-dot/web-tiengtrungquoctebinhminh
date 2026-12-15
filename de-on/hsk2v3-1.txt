@@ -1,0 +1,132 @@
+% ten: 王一飞 王一雪 一飞 一雪 白家月 家月 陈天中 天中 李文 刘明 刘小雪 小雪 小语 安娜
+#1.1
+G 明天下午三点，爸爸开车去机场[接|jiē]妹妹。
+G 昨天晚上我[给|gěi]妈妈打电话了。
+G 姐姐[让|ràng]我去超市买一些牛奶和面包。
+G 你们有问题[就|jiù]问老师吧。
+G 这[就|jiù]是我的新手机，好看吧？
+G 今天晚上，李文[请|qǐng]我们去饭店吃饺子。
+C 陈天中：“喂，李文，明天上午你有时间吗？我妹妹坐飞机来北京，妈妈[让]我去机场[接]她，我上午有课，不能去。”李文：“没事，我去吧！”陈天中：“太好了！我现在就[给]她打电话。”李文：“好。你妹妹[是]大学生[吧]？”陈天中：“对，她今年二十岁。” || 很,呢
+X 这/就/是/我/的/新/电脑 # 就是 = chính là, nhấn mạnh: 就 đứng ngay trước 是; 我的 + 新 + 电脑 làm tân ngữ.
+X 爸爸/明天/上午/去/机场/接/我 = 明天/上午/爸爸/去/机场/接/我 # Thời gian 明天上午 đứng trước hoặc sau chủ ngữ, nhưng phải trước động từ; đi đến nơi (去机场) rồi mới làm việc (接我).
+X 医生/让/我/多/喝/热水 # Câu kiêm ngữ: 医生 + 让 + 我 + việc phải làm; 我 vừa là tân ngữ của 让 vừa là chủ ngữ của 多喝热水.
+X 你们/有事/就/给/我/打电话 = 有事/你们/就/给/我/打电话 # “Có việc thì…”: 有事 + 就 + việc làm; 给我 (cho tôi) đứng trước 打电话, không đặt sau như tiếng Việt.
+D 去机场接人
+¶ 星期六上午，安妮给白家月打电话：“家月，我姐姐今天下午坐飞机来北京，三点到。妈妈让我去机场接她，我下午有课，不能去。你能去机场接她吗？”白家月说：“没问题，我下午没事。你姐姐叫什么名字？”安妮说：“她叫安娜，是医生。我现在就给她打电话，说你去接她。”
+¶ 下午两点四十，白家月到了机场。三点二十，她看见一个女士在找人，就问：“您好！您就是安娜吧？”那个女士说：“对不起，我不是安娜，我在找我儿子。”三点半，安娜给白家月打电话：“你好，我是安妮的姐姐。我在机场的书店里。”白家月就去书店接了她。
+¶ 晚上五点，安妮下课了。她请姐姐和白家月去饭店吃饭。安娜说：“家月，谢谢你来接我！你的中文真好！”白家月说：“不客气，我们是好朋友。”
+? Vì sao Annie không tự đi đón chị gái? :: *Vì chiều hôm đó Annie có tiết học ;; Vì Annie bị ốm ;; Vì Annie không biết chị đến lúc mấy giờ # Đoạn 1: Annie nói 我下午有课，不能去 (chiều có tiết, không đi được), nên nhờ Bạch Gia Nguyệt.
+? Người phụ nữ Bạch Gia Nguyệt hỏi lúc 3 giờ 20 là ai? :: Chị gái của Annie ;; *Một người mẹ đang tìm con trai ;; Một cô bác sĩ ở sân bay # Đoạn 2: bà ấy nói 我不是安娜，我在找我儿子, tức là một người mẹ đang tìm con trai. An Na mới là bác sĩ.
+?? Bạch Gia Nguyệt gặp chị của Annie ở hiệu sách trong sân bay. :: Đ # Đoạn 2: An Na gọi điện nói 我在机场的书店里, rồi Gia Nguyệt đến hiệu sách đón chị.
+?= Từ lúc Bạch Gia Nguyệt đến sân bay đến lúc An Na gọi điện là bao nhiêu phút? Gõ số phút. => 50 / 五十 / 50分钟 / 五十分钟 / 五十分 # Đến lúc 2 giờ 40, An Na gọi lúc 3 giờ 30: từ 2:40 đến 3:30 là 50 phút.
+?~ 安娜做什么工作？ => 她是医生。 :: [医生] # Đoạn 1: Annie giới thiệu chị mình 她叫安娜，是医生.
+?~ Buổi tối, ai mời mọi người đi ăn? Trả lời bằng tiếng Trung. => 安妮请姐姐和白家月吃饭。 :: [安妮] [请] # Đoạn 3: Annie tan học lúc 5 giờ rồi 请姐姐和白家月去饭店吃饭; câu trả lời cần có 安妮 và động từ 请.
+S 我给姐姐打电话昨天晚上。 => {昨天晚上我|我昨天晚上}给姐姐打电话了。 / {昨天晚上我|我昨天晚上}给姐姐打了{一个|个}电话。 # Tiếng Việt để thời gian ở cuối (“tối qua”), tiếng Trung thì thời gian 昨天晚上 phải đứng TRƯỚC động từ (đầu câu hoặc sau chủ ngữ).
+S 妈妈让我接妹妹在机场。 => 妈妈让我去机场接妹妹。 / 妈妈让我{到|在}机场接妹妹。 # Nơi chốn không để cuối câu như tiếng Việt: phải nói 去机场接妹妹 (đi sân bay đón em) hoặc 在机场接妹妹.
+S 您是王老师的姐姐吧吗？ => 您是王老师的姐姐吧？ / 您是王老师的姐姐吗？ # Một câu hỏi chỉ dùng MỘT trợ từ cuối câu: đoán gần chắc thì dùng 吧, hỏi thật thì dùng 吗, không dùng cả hai.
+V Dùng 让 viết lại thành một câu (người nói là mẹ, “你” là em) :: 妈妈说：“你去超市买水果。” => 妈妈让我去超市买水果。 / 妈妈叫我去超市买水果。 # Câu kiêm ngữ: 妈妈 + 让 + 我 + 去超市买水果; “你” trong lời mẹ chính là 我.
+V Đổi 吗 thành 吧 để hỏi khi em đã đoán gần chắc :: 她是你女朋友吗？ => 她是你女朋友吧？ / 她是你的女朋友吧？ / 她就是你{的|}女朋友吧？ # 吧 ở cuối câu dùng khi người hỏi đã đoán trước, chỉ muốn xác nhận lại.
+T Mẹ bảo tôi buổi tối về nhà ăn cơm. => 妈妈{让|叫}我晚上回家吃饭。 / 晚上妈妈{让|叫}我回家吃饭。 / {我|}妈妈{让|叫}我晚上回家吃饭。 # “Bảo ai làm gì” là 让/叫 + người + việc; thời gian 晚上 đứng trước 回家.
+T Đây chính là nhà của chúng tôi. => 这就是我们{的|}家。 / 这儿就是我们{的|}家。 / 这里就是我们{的|}家。 # “Chính là” dịch là 就是, 就 đứng trước 是.
+T Chị là chị gái của Lý Văn phải không ạ? (em đoán vậy) => {您|你}{就|}是李文的姐姐吧？ # Đã đoán gần chắc thì dùng 吧 ở cuối câu; nói với người lớn hơn nên dùng 您.
+T Ngày mai bạn có thể đến sân bay đón tôi không? => {你明天|明天你}{能|可以}{来|去|到}机场接我吗？ # 能/可以 đứng trước động từ; 来机场 (đến sân bay) rồi 接我 (đón tôi); thời gian 明天 đứng trước động từ.
+W Một người bạn sắp đến thành phố của em. Viết tin nhắn cho bạn: ai sẽ đi đón, đón ở đâu, lúc mấy giờ; có việc gì thì gọi cho em. :: 接,给,让,就,吧,机场
+
+#1.2
+G 我是第一[次|cì]来这家饭店。
+G 去年我和家人去西安[旅游|lǚyóu]了。
+G 你是什么[时候|shíhou]到北京的？
+G 我们是坐[出租车|chūzūchē]来的。
+G 我是来北京学[中文|Zhōngwén]的，不是来玩的。
+G 这个月你去了几[次|cì]超市？
+C 王一雪：“李文，你是第一[次]来西安吗？”李文：“对，我是[和]同学们来的。”王一雪：“你们是[怎么]来的？”李文：“我们是坐火车来[的]。”王一雪：“你们是来[旅游]的吧？”李文：“是的，我们想在这儿玩三天。” || 就,谁
+X 他们/是/去年/来/中国/的 = 他们/是/去年/来/的/中国 # Câu 是……的 nhấn mạnh thời gian của việc đã xảy ra: 是 đứng trước 去年, 的 đứng cuối câu (hoặc ngay sau động từ 来).
+X 这/是/我/第一次/来/北京 # “Lần đầu tiên” 第一次 đứng TRƯỚC động từ 来, không đặt cuối câu như tiếng Việt.
+X 你们/是/什么时候/到/的 # Hỏi thời gian của việc đã xảy ra: 是 + 什么时候 + động từ + 的.
+X 他/是/来/中国/旅游/的 # 是……的 nhấn mạnh mục đích: 来中国 (đến Trung Quốc) + 旅游 (để du lịch), 的 cuối câu.
+D 第一次来北京
+¶ 白家月的爸爸妈妈是法国人。他们是星期五晚上九点到北京的，在飞机上坐了十二个小时。这是他们第一次来中国，白家月很高兴，她是坐出租车去机场接他们的。
+¶ 星期六早上，白家月和爸爸妈妈去饭店吃早饭。服务员问：“你们是来旅游的吧？”白家月的爸爸说：“对，我们是来看女儿的，也想在北京玩几天。”服务员说：“您的中文真好！您是在哪儿学的？”爸爸说：“我是在法国学的，我女儿也是我的老师。”
+¶ 下午，他们坐出租车去了一家很大的商店。妈妈买了三件衣服，爸爸买了一些茶。晚上，白家月问妈妈：“你们喜欢北京吗？”妈妈说：“非常喜欢！明年我们还想再来一次。”
+? Bố mẹ Bạch Gia Nguyệt đến Bắc Kinh bằng phương tiện gì? :: *Máy bay ;; Tàu hỏa ;; Taxi # Đoạn 1: họ 在飞机上坐了十二个小时, tức là đi máy bay; taxi là Gia Nguyệt đi ra sân bay đón.
+? Bố của Gia Nguyệt đã học tiếng Trung ở đâu? :: Ở Trung Quốc ;; *Ở Pháp ;; Ở khách sạn # Đoạn 2: ông nói 我是在法国学的 — câu 是……的 nhấn mạnh nơi chốn.
+?? Đây là lần thứ hai bố mẹ Gia Nguyệt đến Trung Quốc. :: S # Đoạn 1: 这是他们第一次来中国 — đây là lần đầu tiên.
+?= Máy bay của bố mẹ Gia Nguyệt cất cánh lúc mấy giờ (giờ Bắc Kinh)? Gõ bằng chữ Hán hoặc số. => 上午九点 / 早上九点 / 九点 / 9点 / 上午9点 / 早上9点 # Họ đến lúc 9 giờ tối thứ Sáu và ngồi máy bay 12 tiếng: 21 giờ trừ 12 tiếng là 9 giờ sáng.
+?~ 白家月的妈妈在商店买了什么？ => 她买了三件衣服。 :: [衣服] # Đoạn 3: 妈妈买了三件衣服; còn trà là bố mua.
+?~ Mẹ Gia Nguyệt có muốn đến Bắc Kinh nữa không? Khi nào? Trả lời bằng tiếng Trung. => 想，她明年还想再来一次。 :: [明年] # Đoạn 3: mẹ nói 明年我们还想再来一次 — năm sau còn muốn đến nữa.
+S 我是昨天来北京。 => 我是昨天来北京的。 / 我是昨天来的北京。 / 我昨天来北京了。 # Đã có 是 để nhấn mạnh thời gian thì cuối câu (hoặc sau động từ) phải có 的: 是……的.
+S 我来中国第一次。 => 我第一次来中国。 / 这是我第一次来中国。 # Tiếng Việt nói “đến … lần đầu tiên”, tiếng Trung thì 第一次 đứng TRƯỚC động từ: 第一次来中国.
+S 明年我想去旅游西安。 => 明年我想去西安旅游。 / 我明年想去西安旅游。 # 旅游 không mang tân ngữ nơi chốn ở sau; phải nói 去 + nơi + 旅游: 去西安旅游.
+V Dùng câu 是……的 để nhấn mạnh cách đi :: 我们坐出租车去了饭店。 => 我们是坐出租车去饭店的。 / 我们是坐出租车去的饭店。 # Việc đã xảy ra, muốn nhấn mạnh cách đi (坐出租车) thì dùng 是 + cách đi + 去饭店 + 的; bỏ 了.
+V Đặt câu hỏi về thời gian, dùng 是……的 và 什么时候 :: 王老师到学校了。 => 王老师是什么时候到学校的？ / 王老师是什么时候到的学校？ # Việc đã xảy ra, hỏi thời gian: 是 + 什么时候 + 到学校 + 的; bỏ 了.
+T Đây là lần đầu tiên tôi đi máy bay. => 这是我第一次坐飞机。 / 我是第一次坐飞机。 # “Đi máy bay” là 坐飞机; 第一次 đứng trước 坐飞机.
+T Chúng tôi đến bằng tàu hỏa. => 我们是坐火车来的。 / 我们坐火车来的。 # Nhấn mạnh cách đến của việc đã xảy ra: 是 + 坐火车 + 来 + 的.
+T Năm ngoái bạn đã đến Tây An mấy lần? => {你去年|去年你}去了几次西安？ / {你去年|去年你}去西安去了几次？ / {你去年|去年你}去了西安几次？ # “Mấy lần” là 几次, đứng sau động từ 去了; thời gian 去年 đứng trước động từ.
+T Bố mẹ tôi đến để thăm tôi, không phải đến du lịch. => {我|我的}爸爸妈妈是来看我的，不是来旅游的。 # Nhấn mạnh mục đích bằng 是 + 来 + việc + 的; vế phủ định 不是来旅游的.
+W Kể về lần đầu tiên em đến một thành phố: em đi khi nào, đi bằng gì, đi với ai, đến đó để làm gì. :: 第一次,旅游,是,的,坐,和
+
+#1.3
+G 明天上午你能来[帮忙|bāngmáng]吗？
+G [不好意思|bù hǎoyìsi]，我今天下午有课。
+G 我[已经|yǐjīng]给他打电话了。
+G 你不想吃饺子？[那|nà]我们吃面条儿吧。
+G 妹妹是昨天晚上[到|dào]的。
+G 我哥哥[已经|yǐjīng]是大学生了。
+C 安妮：“喂，家月，你在哪儿？我想请你[帮忙]。”白家月：“[不好意思]，我在书店，什么事？”安妮：“书店里有中文书吗？你能给我买一[本]吗？”白家月：“这里[已经]没有中文书了。”安妮：“[那]我明天去大学的书店看看吧。” || 岁,接
+X 我/已经/到/北京/了 # 已经 đứng trước động từ, 了 đặt cuối câu: 已经……了 = đã … rồi.
+X 不好意思/，/我/下午/要/上课 = 不好意思/，/下午/我/要/上课 # 不好意思 (xin lỗi, ngại quá) đứng đầu câu; thời gian 下午 đứng trước hoặc sau chủ ngữ, nhưng phải trước 要上课.
+X 你/能/来/帮忙/吗 # 能 đứng trước 来帮忙; câu hỏi có/không thêm 吗 ở cuối.
+X 那/我们/坐/出租车/去/吧 # 那 (vậy thì) đứng đầu câu, nối với lời người kia vừa nói; 坐出租车 (cách đi) đứng trước 去.
+D 谁能来帮忙？
+¶ 星期六上午，陈天中想晚上请朋友们来家里吃饺子。他一个人不会做饺子，就给李文打电话：“李文，你下午有时间吗？我想请你来帮忙。”李文说：“不好意思，我已经在火车上了。我去西安看我姐姐，星期一回学校。”
+¶ 十点，陈天中给安妮打电话。安妮说：“我今天下午有课，五点下课。那我下课就去你家，好吗？”陈天中说：“太好了！我现在去超市买菜。”下午，陈天中一个人去超市买了很多菜和一些水果。
+¶ 五点四十，安妮到了，白家月也来了。白家月非常会做饺子，安妮不太会做，陈天中就去做米饭。晚上七点，饺子和米饭已经在桌子上了。陈天中说：“谢谢你们！不好意思，你们今天太忙了！”白家月说：“没事！你的米饭也很好吃！”
+? Vì sao Lý Văn không đến giúp được? :: *Vì Lý Văn đang trên tàu đi Tây An ;; Vì chiều đó Lý Văn có tiết học ;; Vì Lý Văn không biết làm sủi cảo # Đoạn 1: Lý Văn nói 我已经在火车上了，我去西安看我姐姐. Người có tiết học buổi chiều là Annie.
+? Trong ba người, ai làm sủi cảo giỏi nhất? :: Trần Thiên Trung ;; An Ni ;; *Bạch Gia Nguyệt # Đoạn 3: 白家月非常会做饺子; Annie làm chưa giỏi, Thiên Trung không biết làm nên đi nấu cơm.
+?? Trần Thiên Trung tự đi siêu thị mua đồ ăn. :: Đ # Đoạn 2: 陈天中一个人去超市买了很多菜和一些水果 — anh ấy đi một mình.
+?= Từ lúc Annie tan học đến lúc cô ấy đến nhà Thiên Trung là bao nhiêu phút? Gõ số phút. => 40 / 四十 / 40分钟 / 四十分钟 / 四十分 # Annie tan học lúc 5 giờ (đoạn 2) và đến nơi lúc 5 giờ 40 (đoạn 3): 40 phút.
+?~ 李文哪天回学校？ => 星期一回学校。 :: [星期一] # Đoạn 1: Lý Văn đi Tây An thăm chị, 星期一回学校.
+?~ Tối hôm đó, Thiên Trung tự làm món gì? Trả lời bằng tiếng Trung. => 他做了米饭。 :: [米饭] # Đoạn 3: Thiên Trung không biết làm sủi cảo nên 去做米饭; cuối bài Gia Nguyệt khen 你的米饭也很好吃.
+S 我已经吃饭。 => 我已经吃饭了。 / 我已经吃了饭了。 # 已经 (đã) thường đi với 了 ở cuối câu: 已经……了; thiếu 了 thì câu chưa trọn.
+S 不好意思，我明天不有时间。 => 不好意思，{我明天|明天我}没{有|}时间。 # Phủ định của 有 luôn là 没有 (hoặc 没), không bao giờ là 不有.
+S 你能帮忙我吗？ => 你能帮我{一个|个}忙吗？ / 你能帮我吗？ # 帮忙 là động từ ly hợp, không mang tân ngữ phía sau; người được giúp đặt giữa: 帮我个忙, hoặc chỉ nói 帮我.
+V Dùng 已经……了 để nói việc đã xảy ra :: 安妮到机场。 => 安妮已经到机场了。 / 安妮已经到了机场。 # 已经 đứng trước động từ 到, 了 đặt ở cuối câu (hoặc sau 到).
+V Thêm 那 vào đầu câu để nói “vậy thì” (bạn vừa nói hôm nay rất bận) :: 我们明天去超市吧。 => 那我们明天去超市吧。 / 那我们明天再去超市吧。 # 那 đứng đầu câu, nối với điều người kia vừa nói, rồi đưa ra ý kiến mới.
+T Xin lỗi, tôi đã ăn tối rồi. => {不好意思|对不起}，我已经吃{晚饭|饭|}了。 / {不好意思|对不起}，我已经吃了晚饭了。 # “Xin lỗi” dùng 不好意思 (nhẹ nhàng) hoặc 对不起; “đã … rồi” là 已经……了.
+T Mẹ tôi đã về nước rồi. => {我|我的}妈妈已经回国了。 # 已经 đứng trước động từ 回国, 了 ở cuối câu.
+T Bạn đến lúc mấy giờ? (hỏi việc đã xảy ra) => 你是几点到的？ / 你是几点来的？ / 你几点到的？ # Hỏi thời gian của việc đã xảy ra dùng 是……的: 是 + 几点 + 到 + 的.
+T Bạn không muốn đi à? Vậy thì tôi đi một mình. => 你不想去{吗|}？那我一个人去{吧|}。 # “Vậy thì” là 那, đứng đầu câu sau; “một mình” là 一个人, đứng trước 去.
+W Em gọi điện nhờ một người bạn giúp một việc, nhưng bạn ấy xin lỗi vì không rảnh. Viết đoạn hội thoại hoặc kể lại cuộc gọi đó. :: 帮忙,不好意思,已经,那,时间,了
+
+#1.4
+G 王老师给我们[介绍|jièshào]了她的家人。
+G 我[有时|yǒushí]在家做饭，有时去饭店吃。
+G “女士”是什么[意思|yìsi]？
+G 我不[懂|dǒng]你的意思，你再说一下吧。
+G 昨天晚上，哥哥请我吃了[北京烤鸭|Běijīng kǎoyā]。
+G 我[有时|yǒushí]不知道这个字怎么写。
+C 妈妈，我在北京很好。昨天，一雪姐姐请我们吃了[北京烤鸭]，非常好吃。她还给我们[介绍]了北京的饭店和商店。我们的中文不太好，[有时]不懂她说什么。我问她“好玩儿”是什么[意思]，她就在手机上写汉字给我们看。这个星期我们[已经]去了三家商店。 || 帮忙,次
+X 我/给/你们/介绍/一下 # “Giới thiệu cho ai”: 给 + người + 介绍, không nói 介绍给你们一下; 一下 đứng sau động từ 介绍.
+X 我/不/太/懂/她/的/意思 = 她/的/意思/我/不/太/懂 # 不太 + 懂 = không hiểu lắm; tân ngữ 她的意思 đứng sau 懂 hoặc đưa lên đầu câu làm chủ đề.
+X 我/有时/在/家/吃/晚饭 = 有时/我/在/家/吃/晚饭 # 有时 (có lúc) đứng sau hoặc trước chủ ngữ, nhưng phải trước động từ; nơi chốn 在家 đứng trước 吃晚饭.
+X 一雪姐姐/请/我们/吃了/北京烤鸭 # Câu kiêm ngữ với 请: người mời + 请 + người được mời + 吃了 + món ăn.
+D 我在北京很好
+¶ 妈妈：您好！我和白家月已经到北京四天了。王老师的姐姐王一雪工作很忙，这几天她都是下午五点下班，下班后就来饭店看我们。
+¶ 昨天晚上，一雪姐姐请我们吃了北京烤鸭，真好吃！吃饭的时候，她给我们介绍了很多北京好吃的东西。我们的中文不太好，有时不懂她的意思。她说星期天早上来接我们去西安饭店吃早饭，我不懂“星期天”的意思，我想是星期一。白家月说：“星期天就是星期日。”
+¶ 今天上午我们在饭店休息，下午去超市买了水果和牛奶。北京的水果很便宜，苹果五块钱一斤。妈妈，我很喜欢北京！明年您和爸爸也来北京旅游吧！安妮，星期五晚上。
+? Mấy hôm nay chị Vương Nhất Tuyết tan làm lúc mấy giờ? :: Bốn giờ chiều ;; *Năm giờ chiều ;; Bảy giờ tối # Đoạn 1: 这几天她都是下午五点下班, tan làm xong thì đến khách sạn thăm các bạn.
+? Lúc đầu Annie hiểu 星期天 là ngày nào? :: Chủ nhật ;; *Thứ Hai ;; Thứ Sáu # Đoạn 2: 我想是星期一 — Annie tưởng là thứ Hai, Gia Nguyệt phải giải thích 星期天就是星期日.
+?? Lúc nào Annie cũng hiểu chị Nhất Tuyết nói gì. :: S # Đoạn 2: 我们的中文不太好，有时不懂她的意思 — có lúc các bạn không hiểu.
+?= Annie viết thư tối thứ Sáu. Annie đến Bắc Kinh vào thứ mấy? Gõ bằng chữ Hán. => 星期一 # Đã đến Bắc Kinh 4 ngày (đoạn 1); thứ Sáu lùi lại 4 ngày là thứ Hai.
+?~ 安妮今天下午买了什么？ => 她买了水果和牛奶。 :: [水果|苹果] [牛奶] # Đoạn 3: 下午去超市买了水果和牛奶; cần đủ hai thứ.
+?~ Annie mời ai sang Bắc Kinh du lịch vào năm sau? Trả lời bằng tiếng Trung. => 她请妈妈和爸爸明年来北京旅游。 :: [妈妈] [爸爸] # Đoạn 3: 明年您和爸爸也来北京旅游吧 — Annie mời bố và mẹ.
+S 老师给我们介绍很多中国菜了。 => 老师给我们介绍了很多中国菜。 # Tân ngữ có số lượng (很多中国菜) thì 了 đứng ngay sau động từ: 介绍了很多…, không đặt 了 ở cuối câu.
+S 我不懂这个字的什么意思。 => 我不懂这个字是什么意思。 / 我不知道这个字是什么意思。 / 我不懂这个字的意思。 # Hỏi “nghĩa là gì” phải có 是: 这个字是什么意思; không nói 字的什么意思.
+S 我介绍你我的朋友。 => 我{来|}给你介绍{一下|}我{的|}朋友。 # Tiếng Việt nói “giới thiệu bạn tôi cho bạn”, tiếng Trung thì 给 + người nghe đứng TRƯỚC 介绍: 我给你介绍我的朋友.
+V Dùng câu kiêm ngữ với 请 :: 昨天晚上我们吃了北京烤鸭，是一雪姐姐买的。 => 昨天晚上一雪姐姐请我们吃了北京烤鸭。 / 一雪姐姐昨天晚上请我们吃了北京烤鸭。 # “Ai mời ai ăn gì”: 一雪姐姐 + 请 + 我们 + 吃了北京烤鸭; thời gian đứng trước động từ.
+V Nối hai câu bằng 有时……有时…… :: 星期天我在家看书。星期天我去朋友家玩。 => 星期天我有时在家看书，有时去朋友家玩。 / 我星期天有时在家看书，有时去朋友家玩。 # 有时……有时…… = lúc thì…, lúc thì…; mỗi 有时 đứng ngay trước một việc.
+T Bạn có hiểu ý của tôi không? => 你懂我的意思吗？ / 我的意思你懂吗？ # “Hiểu” là 懂; “ý” là 意思; câu hỏi có/không thêm 吗.
+T Để tôi giới thiệu một chút, đây là bạn học của tôi, Trần Thiên Trung. => 我{来|}介绍一下，这是我{的|}同学陈天中。 / 我{来|}给{你|你们|大家}介绍一下，这是我{的|}同学陈天中。 # “Giới thiệu một chút” là 介绍一下; “đây là” là 这是.
+T Thỉnh thoảng tôi đi học bằng taxi. => {我有时|有时我}坐出租车去学校。 / {我有时|有时我}坐出租车去上学。 / {我有时|有时我}坐出租车上学。 # 有时 đứng trước động từ; cách đi 坐出租车 đứng trước 去学校.
+T Tôi muốn mời cô Vương ăn vịt quay Bắc Kinh. => 我想请王老师吃北京烤鸭。 # Câu kiêm ngữ: 我 + 想请 + 王老师 + 吃北京烤鸭.
+W Viết tin nhắn kể cho bố mẹ về mấy ngày đầu ở một nơi mới: ai mời em ăn gì, ai giới thiệu cho em điều gì, có chỗ nào em chưa hiểu. :: 介绍,有时,懂,意思,北京烤鸭,请

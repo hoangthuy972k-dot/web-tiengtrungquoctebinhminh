@@ -1,0 +1,131 @@
+#3.1
+G 妈妈下午五点[回来|huílai]。
+G 你的房间[这么|zhème]大啊！
+G 那本书你看[完|wán]了吗？
+G 晚饭已经做[好|hǎo]了，你过来吃吧。
+G 你吃[完|wán]饭就去睡觉吧。
+G 今天的菜[这么|zhème]好吃，是谁做的？
+C 刘小雪：“妈妈，我[回来]了！”王一雪：“今天怎么[这么]晚？”刘小雪：“我在学校的书店里看[完]了一本书。”王一雪：“晚饭[已经]做好了，你[过来]吃吧。”刘小雪：“好，谢谢妈妈！” || 次,远
+X 这/本/书/我/已经/看/完/了 = 我/已经/看/完/这/本/书/了 # Bổ ngữ kết quả: 看 + 完 (đọc xong); 已经……了 bao quanh; tân ngữ 这本书 đặt đầu câu hoặc sau 看完.
+X 你/今天/怎么/这么/忙 = 今天/你/怎么/这么/忙 # 怎么 (sao) + 这么 (thế này) + tính từ: hỏi với ý ngạc nhiên; 今天 đứng trước hoặc sau chủ ngữ.
+X 爸爸/还/没/做/完/工作 = 工作/爸爸/还/没/做/完 # Phủ định bổ ngữ kết quả: 还没 + 做完, không thêm 了.
+X 你/回来/的/时候/给/我/打电话 # 你回来的时候 (lúc bạn về) làm trạng ngữ thời gian, đứng trước 给我打电话.
+D 爸爸回来晚了
+¶ 星期三晚上，王一雪下班回家，就去做饭。六点半，饭菜都做好了，刘小雪也写完了汉字，刘明还没回来。王一雪给他打电话，他说：“医院里病人太多了，我的工作还没做完。你们吃饭吧，我八点回家。”
+¶ 八点，刘明还没回来。九点，刘小雪看完了电视，她问妈妈：“爸爸怎么这么晚还不回来？”王一雪说：“爸爸是医生，医院里有很多病人。”九点二十，刘明回来了。
+¶ 王一雪说：“你今天这么忙啊！饭菜已经不热了，我给你做面条儿吧。”刘明说：“谢谢！今天我还没吃午饭呢。”刘小雪说：“爸爸，你吃完饭就去睡觉吧！”
+? Vì sao Lưu Minh về muộn? :: *Vì bệnh viện có quá nhiều bệnh nhân ;; Vì xe của anh bị hỏng ;; Vì anh đi ăn với bạn # Đoạn 1: anh nói 医院里病人太多了，我的工作还没做完.
+? Vì sao Vương Nhất Tuyết nấu mì cho chồng? :: *Vì cơm canh đã nguội ;; Vì anh ấy không thích ăn cơm ;; Vì Tiểu Tuyết muốn ăn mì # Đoạn 3: 饭菜已经不热了 nên chị nấu mì cho anh.
+?? Hôm đó Lưu Minh đã ăn trưa rồi. :: S # Đoạn 3: anh nói 今天我还没吃午饭呢 — hôm nay anh còn chưa ăn trưa.
+?= Lưu Minh về nhà muộn hơn giờ anh hẹn bao nhiêu phút? Gõ số phút. => 80 / 八十 / 80分钟 / 八十分钟 / 一个小时二十分钟 / 一个小时二十分 # Anh hẹn 8 giờ về (đoạn 1) nhưng 9 giờ 20 mới về (đoạn 2): muộn 1 tiếng 20 phút = 80 phút.
+?~ 六点半的时候，刘小雪做完了什么？ => 她写完了汉字。 :: [汉字] # Đoạn 1: 刘小雪也写完了汉字.
+?~ Tiểu Tuyết khuyên bố ăn xong thì làm gì? Trả lời bằng tiếng Trung. => 去睡觉。 :: [睡觉|睡] # Đoạn 3: 爸爸，你吃完饭就去睡觉吧.
+S 我吃饭完了。 => 我吃完饭了。 / 我吃完了。 # Bổ ngữ kết quả 完 phải đứng NGAY sau động từ 吃, tân ngữ 饭 đứng sau: 吃完饭.
+S 我回来家了。 => 我回家了。 / 我回家来了。 # Nơi chốn (家) phải đặt giữa 回 và 来: 回家来, hoặc chỉ nói 回家; không đặt sau 回来.
+S 今天这么很冷，你多穿一件衣服吧。 => 今天这么冷，你多穿一件衣服吧。 # 这么 đã chỉ mức độ, không thêm 很 nữa: 这么冷.
+V Thêm bổ ngữ 完 để nói việc đã làm xong :: 我已经写了汉字。 => 我已经写完汉字了。 / 汉字我已经写完了。 / 我已经写完了汉字。 # 写 + 完 = viết xong; 已经……了 giữ nguyên.
+V Dùng 这么 để nói “… thế này”, nhấn mạnh :: 今天很冷，你怎么只穿一件衣服？ => 今天这么冷，你怎么只穿一件衣服？ # 这么 thay cho 很, nhấn mạnh “lạnh thế này”.
+T Sao hôm nay bạn về muộn thế? => {你今天|今天你}怎么这么晚{回来|回家}{啊|}？ / {你今天|今天你}怎么回来{得|}这么晚{啊|}？ # “Sao … thế” là 怎么这么 + tính từ.
+T Tôi đã ăn xong cơm rồi, bạn ăn đi. => 我{已经|}吃完饭了，你吃吧。 # Bổ ngữ kết quả: 吃完饭; lời mời/khuyên dùng 吧.
+T Tôi đã nấu xong bữa tối rồi. => 我已经做{好|完}晚饭了。 / 晚饭我已经做{好|完}了。 / 我已经做{好|完}了晚饭。 # “Nấu xong” là 做好 (hoặc 做完); “đã … rồi” là 已经……了.
+T Mấy giờ mẹ bạn về? => {你|你的}妈妈几点{回来|回家}？ # “Về” (về đến chỗ người nói) là 回来; 几点 đứng trước động từ.
+W Kể lại một buổi tối ở nhà em: ai về muộn, vì sao, bữa tối nấu xong lúc mấy giờ, mọi người làm xong việc gì. :: 回来,这么,完,好,晚,已经
+
+#3.2
+G 星期六我们[一起|yìqǐ]去超市吧。
+G 今天下雨，我不想[出去|chūqu]。
+G 你[想|xiǎng]一想，明天我们去哪儿玩？
+G 我还没想[好|hǎo]买什么。
+G 你[看|kàn]一看，这件衣服怎么样？
+G 爸爸[出去|chūqu]了，不在家。
+C 刘小雪：“妈妈，星期天我们[一起]去看电影吧！”王一雪：“好啊！看什么电影？”刘小雪：“我还没想[好]呢。”王一雪：“那你再想一[想]。我们几点[出去]？”刘小雪：“下午两点吧。电影[票]我在网上买！” || 远,名
+X 晚上/你/想/出去/吃饭/吗 = 你/晚上/想/出去/吃饭/吗 # 出去吃饭 = ra ngoài ăn; 想 đứng trước 出去; 晚上 đứng trước hoặc sau chủ ngữ.
+X 你/再/想/一想/吧 # Lặp động từ 想一想 = nghĩ thử, nghĩ thêm chút (việc chưa làm); 再 đứng trước động từ.
+X 我/还/没/想/好/去/哪儿 # 还没想好 = chưa nghĩ xong; việc chưa quyết là 去哪儿, đặt sau 想好.
+X 明天/我们/一起/坐/火车/去/西安 = 我们/明天/一起/坐/火车/去/西安 # 一起 đứng TRƯỚC động từ; cách đi 坐火车 trước 去西安.
+D 星期天去哪儿玩？
+¶ 星期五晚上，刘小雪问爸爸妈妈：“这个星期天我们一起出去玩，好吗？”刘明说：“好啊！你想去哪儿？”刘小雪说：“我还没想好。”王一雪说：“那你再想一想，想好了我们就在网上买票。”
+¶ 刘小雪在网上看了一个小时，她想去北京大学看看，也想去看电影。北京大学很大，她想看看那儿的教室和书店。去北京大学要坐一个小时的公交车，电影是下午三点的。
+¶ 星期六晚上，刘明说：“星期天上午我要去医院，下午两点回来。”刘小雪说：“那我们上午别去北京大学了，下午一起去看电影吧！”王一雪说：“好，电影票我来买。”
+? Vì sao cuối cùng Tiểu Tuyết không chọn đi Đại học Bắc Kinh? :: *Vì sáng Chủ nhật bố phải đến bệnh viện ;; Vì vé vào trường đắt ;; Vì mẹ không thích đi xe buýt # Đoạn 3: bố nói 星期天上午我要去医院, nên Tiểu Tuyết nói 上午别去北京大学了.
+? Theo mẹ, nghĩ xong thì cả nhà mua vé ở đâu? :: *Trên mạng ;; Ở rạp chiếu phim ;; Ở trường học # Đoạn 1: 想好了我们就在网上买票.
+?? Sáng Chủ nhật bố Tiểu Tuyết phải đi làm. :: Đ # Đoạn 3: 星期天上午我要去医院 — bố là bác sĩ, buổi sáng phải đến bệnh viện.
+?= Bố về nhà lúc 2 giờ. Từ lúc đó đến lúc phim chiếu còn bao nhiêu phút? Gõ số phút. => 60 / 六十 / 60分钟 / 六十分钟 / 一个小时 # Phim chiếu lúc 3 giờ chiều (đoạn 2): từ 2 giờ đến 3 giờ là 60 phút.
+?~ 星期天上午刘明要去哪儿？ => 他要去医院。 :: [医院] # Đoạn 3: 星期天上午我要去医院.
+?~ Chiều Chủ nhật cả nhà sẽ làm gì? Trả lời bằng tiếng Trung. => 一起去看电影。 :: [电影] # Đoạn 3: Tiểu Tuyết đề nghị 下午一起去看电影吧, mẹ đồng ý mua vé.
+S 我们去一起西安吧。 => 我们一起去西安吧。 # 一起 là trạng ngữ, phải đứng TRƯỚC động từ 去; tiếng Việt “đi cùng nhau” dễ làm đặt sai.
+S 我还没想好了。 => 我还没想好{呢|}。 # Câu phủ định với 还没 không dùng 了; có thể thêm 呢 ở cuối.
+S 明天我们出去饭店吃饭吧。 => 明天我们出去吃饭吧。 / 明天我们去饭店吃饭吧。 # 出去 không mang tân ngữ nơi chốn; nói 出去吃饭 hoặc 去饭店吃饭.
+V Dùng hình thức lặp động từ (想一想) để nói nhẹ nhàng :: 你再想一下。 => 你再想一想。 / 你再想想。 # Lặp động từ một âm tiết: 想一想 hoặc 想想, nghĩa như 想一下.
+V Dùng 一起 ghép hai câu :: 我去超市。妈妈也去超市。 => 我和妈妈一起去超市。 / 妈妈和我一起去超市。 # A 和 B + 一起 + động từ; 一起 đứng trước 去.
+T Tối nay chúng ta cùng ra ngoài ăn cơm nhé! => {今天晚上|晚上}我们一起出去吃饭吧！ / 我们{今天晚上|晚上}一起出去吃饭吧！ # “Cùng” là 一起, đứng trước 出去; “nhé” dùng 吧.
+T Bạn xem thử chiếc áo này đi. => 你看一看这件衣服{吧|}。 / 你看看这件衣服{吧|}。 # “Xem thử” dùng lặp động từ 看一看 / 看看.
+T Bạn có muốn đi Tây An cùng chúng tôi không? => 你想和我们一起去西安吗？ / 你想不想和我们一起去西安？ # 和我们一起 đứng trước 去西安.
+T Mẹ tôi ra ngoài rồi, năm giờ chiều về. => {我|我的}妈妈出去了，下午五点{回来|回家}。 # “Ra ngoài” là 出去; “về” là 回来.
+W Rủ bạn hoặc người nhà cuối tuần cùng ra ngoài chơi: đi đâu, mấy giờ đi, làm gì; nếu chưa nghĩ xong thì hẹn nghĩ thêm. :: 一起,出去,想,好,吧,再
+
+#3.3
+G 衣服我已经[洗|xǐ]好了。
+G 这件事我想[自己|zìjǐ]做。
+G 你[为什么|wèishénme]不喜欢吃饺子？
+G 这个电影[不错|búcuò]，你也去看看吧。
+G 你[拿|ná]的是谁的书？
+G [西安|Xī'ān]的面条儿很好吃。
+C 刘明：“小雪，水果我都洗[好]了，你[自己]拿吧。”刘小雪：“谢谢爸爸！我去洗洗[手]。爸爸，[为什么]你不吃？”刘明：“我已经吃了两个了。”刘小雪：“这个苹果[不错]，真好吃！” || 名,次
+X 我/在/网上/看/了/看/西安/的/饭店 # Lặp động từ cho việc đã làm: 看了看 (了 chen giữa); 在网上 đứng trước động từ.
+X 你/为什么/不/想/去/西安 = 为什么/你/不/想/去/西安 # 为什么 đứng trước động từ (sau hoặc trước chủ ngữ), không đặt cuối câu.
+X 这/件/事/你/自己/做/吧 = 你/自己/做/这/件/事/吧 # 自己 đứng ngay sau chủ ngữ, trước động từ: 你自己做.
+X 苹果/我/已经/洗/好/了 = 我/已经/洗/好/苹果/了 # 洗 + 好 = rửa xong (rửa sạch sẵn); tân ngữ 苹果 đứng đầu câu hoặc sau 洗好.
+D 为什么去西安？
+¶ 星期六晚上，王一雪洗好了水果，让刘明和刘小雪自己拿。刘小雪拿了一个苹果，说：“爸爸，妈妈，我想好了，我们去西安旅游吧！”刘明问：“为什么想去西安？”
+¶ 刘小雪说：“我在网上看了看，西安有很多好吃的东西，面条儿和包子都很不错。我的同学去年去了西安，她说西安非常好玩儿。”王一雪说：“西安很远，坐火车要五个小时，坐飞机要两个小时。”
+¶ 刘明想了想，说：“这个星期天我要上班，我们下个月去吧。星期天你和妈妈去北京大学看看。”刘小雪说：“好吧！那下个月我们坐飞机去西安！”
+? Vì sao Tiểu Tuyết muốn đi Tây An? :: *Vì ở đó có nhiều món ngon ;; Vì bố làm việc ở đó ;; Vì đi máy bay rẻ # Đoạn 2: 西安有很多好吃的东西，面条儿和包子都很不错; bạn học còn nói Tây An rất vui.
+? Vì sao cả nhà không đi Tây An vào Chủ nhật này? :: *Vì Chủ nhật bố phải đi làm ;; Vì Tây An quá xa ;; Vì Tiểu Tuyết chưa nghĩ xong # Đoạn 3: bố nói 这个星期天我要上班, nên để tháng sau đi.
+?? Bạn học của Tiểu Tuyết đã đi Tây An năm ngoái. :: Đ # Đoạn 2: 我的同学去年去了西安.
+?= Đi Tây An bằng tàu hỏa lâu hơn đi máy bay mấy tiếng? Gõ số. => 3 / 三 / 三个小时 / 3个小时 # Tàu hỏa 5 tiếng, máy bay 2 tiếng: 5 − 2 = 3 tiếng.
+?~ 刘小雪拿了什么？ => 她拿了一个苹果。 :: [苹果] # Đoạn 1: 刘小雪拿了一个苹果.
+?~ Chủ nhật này Tiểu Tuyết và mẹ sẽ đi đâu? Trả lời bằng tiếng Trung. => 去北京大学。 :: [北京大学] # Đoạn 3: bố nói 星期天你和妈妈去北京大学看看.
+S 昨天我看看了那本书。 => 昨天我看了看那本书。 / 我昨天看了看那本书。 # Lặp động từ cho việc đã xảy ra: 了 đứng giữa hai động từ: 看了看, không nói 看看了.
+S 这些菜是我做自己的。 => 这些菜是我自己做的。 # 自己 đứng ngay sau chủ ngữ 我 và trước động từ 做.
+S 你不去西安为什么？ => 你为什么不去西安？ / 为什么你不去西安？ # 为什么 đứng trước động từ (hoặc đầu câu), không đặt ở cuối câu như tiếng Việt “… vì sao?”.
+V Dùng hình thức 看了看 (việc đã làm, làm nhanh) :: 我看了一下那件衣服。 => 我看了看那件衣服。 # Việc đã làm: 看了看 = 看了一下.
+V Đặt câu hỏi hỏi lý do, dùng 为什么 :: 他今天没来上课。 => 他今天为什么没来上课？ / 他为什么今天没来上课？ / 为什么他今天没来上课？ / 今天他为什么没来上课？ # 为什么 đứng trước động từ (hoặc trước chủ ngữ).
+T Bạn đi rửa tay đi. => 你去洗洗手吧。 / 你去洗一下手吧。 / 你去洗手吧。 # “Rửa tay” là 洗手; nói nhẹ nhàng dùng 洗洗手.
+T Món mì ở nhà hàng này khá ngon. => 这{家|个}饭店的面条儿{很|}不错。 # “Khá ngon / không tồi” là 不错; định ngữ 这家饭店的 đứng trước 面条儿.
+T Tại sao bạn không ăn táo? => 你为什么不吃苹果？ / 为什么你不吃苹果？ # 为什么 đứng trước động từ 不吃.
+T Việc của mình thì mình tự làm. => 自己的事自己做。 / 自己的事{情|}自己做。 # 自己的事 (việc của mình) làm chủ đề; 自己做 = tự làm.
+W Đề xuất một nơi em muốn cùng gia đình đi du lịch: em đã xem gì trên mạng, ở đó có gì ngon, có gì hay, vì sao em muốn đi. :: 为什么,不错,看了看,自己,西安,旅游
+
+#3.4
+G 爸爸每天开车[送|sòng]我去学校。
+G 我有点儿累，想[回去|huíqu]睡觉。
+G 她[每|měi]个星期都去超市。
+G 今天工作太多了，我很[累|lèi]。
+G 星期天你在家[休息|xiūxi]休息吧。
+G 我[送|sòng]了妈妈一件新衣服。
+C 刘小雪：爸爸是医生，[每]天都很忙。今天早上，他开车[送]我去学校，送完我就去医院上班了。晚上八点，爸爸[回来]了，他说他很[累]。妈妈说：“你吃完饭就[休息]休息吧。” || 远,名
+X 我/每天/都/坐/公交车/去/学校 = 每天/我/都/坐/公交车/去/学校 # 每天……都……: 都 đứng trước động từ; 每天 đứng trước hoặc sau chủ ngữ.
+X 你/太/累/了/，/休息/休息/吧 # Động từ hai âm tiết lặp lại theo kiểu ABAB: 休息休息, không thêm 一.
+X 爸爸/开车/送/我/去/机场 # 送 + người + 去 + nơi: đưa ai đi đâu; 开车 (cách đi) đứng trước 送.
+X 我/想/回去/看看/我/妈妈 # 回去 (về, rời khỏi chỗ người nói) + 看看 (thăm): hai việc nối tiếp.
+D 爸爸太累了
+¶ 刘明是医生，这个月他每天都很忙。每天早上七点，他开车送刘小雪去学校，送完孩子就去医院上班。晚上他九点多回家，回来就睡觉，每天只睡六个小时。
+¶ 星期六上午，刘明在家休息。王一雪说：“你太累了，今天别做饭了，我和小雪做！”刘明说：“好，那我回房间休息休息。”刘小雪洗了水果，王一雪做了面条儿，十二点饭就做好了。
+¶ 中午，刘明吃完饭，说：“你们做的面条儿真不错！”下午一点半他去睡觉，睡了三个小时。晚上，刘小雪送了爸爸一件新衣服。刘明很高兴，说：“明天我送你们去西安饭店吃饭！”
+? Mỗi sáng Lưu Minh làm gì trước khi đi làm? :: *Lái xe đưa con đến trường ;; Đi siêu thị mua đồ ;; Nấu bữa sáng cho cả nhà # Đoạn 1: 每天早上七点，他开车送刘小雪去学校，送完孩子就去医院上班.
+? Trưa thứ Bảy ai nấu mì? :: *Vương Nhất Tuyết ;; Lưu Minh ;; Lưu Tiểu Tuyết # Đoạn 2: 刘小雪洗了水果，王一雪做了面条儿 — Tiểu Tuyết rửa hoa quả, mẹ nấu mì.
+?? Chiều thứ Bảy Lưu Minh đến bệnh viện làm việc. :: S # Đoạn 3: chiều đó anh ở nhà ngủ 3 tiếng.
+?= Chiều thứ Bảy Lưu Minh ngủ dậy lúc mấy giờ? Gõ bằng chữ Hán hoặc số. => 四点半 / 下午四点半 / 4点半 / 4点30 / 四点三十 / 下午四点三十 # Đi ngủ lúc 1 giờ 30, ngủ 3 tiếng: dậy lúc 4 giờ 30.
+?~ 晚上刘小雪送了爸爸什么？ => 一件新衣服。 :: [衣服] # Đoạn 3: 刘小雪送了爸爸一件新衣服.
+?~ Lưu Minh khen món gì? Trả lời bằng tiếng Trung. => 面条儿。 :: [面条] # Đoạn 3: 你们做的面条儿真不错.
+S 我今天累很。 => {我今天|今天我}很累。 / {我今天|今天我}太累了。 / {我今天|今天我}非常累。 # Phó từ chỉ mức độ (很) đứng TRƯỚC tính từ: 很累; tiếng Việt “mệt lắm” để sau nên hay sai.
+S 明天我送去机场你。 => 明天我送你去机场。 / 我明天送你去机场。 # 送 + người + 去 + nơi: người được đưa (你) đứng ngay sau 送.
+S 他每个天都开车上班。 => 他每天都开车上班。 # 天 là danh từ kiêm lượng từ, nói thẳng 每天, không thêm 个.
+V Dùng 每……都…… :: 他星期一到星期日都在医院上班。 => 他每天都在医院上班。 # 每天 = ngày nào cũng; sau 每天 phải có 都 trước động từ.
+V Dùng hình thức lặp động từ hai âm tiết :: 你今天很累，休息一下吧。 => 你今天很累，休息休息吧。 # Động từ hai âm tiết lặp theo kiểu ABAB: 休息休息 = 休息一下.
+T Sáng mai tôi đưa bạn ra sân bay. => {明天早上|明天上午}我送你去机场。 / 我{明天早上|明天上午}送你去机场。 # “Đưa ai đi đâu” là 送 + người + 去 + nơi.
+T Tuần nào tôi cũng gọi điện cho mẹ. => {我每个星期|每个星期我}都给{我|}妈妈打电话。 # 每个星期……都……; 给妈妈 đứng trước 打电话.
+T Bạn mệt rồi, về nghỉ ngơi đi. => 你累了，回去休息{休息|一下|}吧。 # “Về” (rời chỗ người nói) là 回去; lời khuyên dùng 吧.
+T Tôi đã tặng em gái một quyển sách. => 我送了妹妹一本书。 / 我送给妹妹一本书。 / 我送给了妹妹一本书。 / 我给妹妹送了一本书。 # “Tặng” là 送: 送 + người + vật; 了 đứng sau 送.
+W Kể về một người trong nhà em rất bận và hay mệt: người đó mỗi ngày làm gì, em và mọi người làm gì để người đó được nghỉ ngơi. :: 每,累,送,回去,休息,都

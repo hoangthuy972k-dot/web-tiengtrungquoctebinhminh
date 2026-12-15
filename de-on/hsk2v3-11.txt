@@ -7,7 +7,7 @@ G 我太累了，不想[动|dòng]。
 G 妹妹在房间里坐[着|zhe]看书。
 G 弟弟一回家[就|jiù]玩手机。
 C 王老师：李文，你哪儿不舒服？　李文：我[头]有点儿[疼]，[一]看书就疼。　王老师：你这几天[经常]头疼吗？　李文：是，这几天都疼。　王老师：那你别看书了，在椅子上坐[着]休息一会儿吧。 || 笔,门
-X 他/一/下课/就/去/打篮球 # 一……就……: hễ / vừa làm việc này thì làm ngay việc kia; 一 và 就 đều đứng trước động từ.
+X 妹妹/一/到家/就/开始/看书 # 一……就……: hễ / vừa làm việc này thì làm ngay việc kia; 一 và 就 đều đứng trước động từ.
 X 爷爷/喜欢/在/门口/坐着 # V + 着: trạng thái kéo dài (ngồi đó); nơi chốn 在门口 đứng trước động từ.
 X 都/十点/了/，/他/怎么/还/不/起床 # 都……了: đã (muộn) rồi; 怎么还不 + động từ: sao vẫn chưa…, mang ý trách nhẹ.
 X 妈妈/经常/跟/朋友/去/喝/咖啡 # 经常 đứng sau chủ ngữ, trước cụm 跟朋友; 跟 + người đứng trước động từ 去.

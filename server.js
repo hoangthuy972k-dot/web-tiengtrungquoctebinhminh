@@ -2041,7 +2041,7 @@ const hocChoi = require('./hoc-choi')(app, {
 const HOC_THEM_DEPS = {
   DATA_DIR, USE_DB, db: () => dbPool, readJsonFile, writeJsonFile, requireAuth, requireAdmin, asyncRoute, vnDayKey, vnWeekKey, VN_OFFSET_MS,
   baiOnCua, tuVungBai, loadUserNames, loadClassState, loadStar, saveStar, rollStarDay, addStars,
-  loadScoreOf, loadResume, loadPartDone, loadExamDef, // bao-cao-tuan.js
+  loadScoreOf, loadResume, loadPartDone, loadExamDef, // bao-cao-tuan.js (giu-chan.js dung loadPartDone)
   findUserById, mucLucBai: () => MUC_LUC_BAI, // thong-bao.js: 3 tu vung moi ngay theo cap em dang hoc
   baiGiaoLop: (st, classId) => numberedAssignments(st, classId).map((a) => a.lessonUrl), // tu-tien.js: bai thay co da giao = cong phap mo
   // thong-bao.js: email "Hi Hán nhớ em" (em nghi 7–30 ngay) qua dich vu email da cau hinh cho quen mat khau
@@ -2049,7 +2049,7 @@ const HOC_THEM_DEPS = {
   dsTaiKhoanEmail: async () => (await loadUsers()).filter((u) => u && u.email).map((u) => ({ id: u.id, name: u.name, email: u.email })),
 };
 // thong-bao.js (Web Push tu dong: bai tap moi / bai da cham / nhac hoc buoi toi) tu gan HOC_THEM_DEPS.thongBao de khoa-hoc.js goi.
-const hocThem = ['truyen-doc', 'the-chu', 'moi-ngay', 'dau-mot', 'bao-cao-tuan', 'thu-thach-lop', 'thong-bao', 'khoa-hoc', 'tu-tien', 'tiem-ben-song', 'shadowing'].map((ten) => {
+const hocThem = ['truyen-doc', 'the-chu', 'moi-ngay', 'dau-mot', 'bao-cao-tuan', 'giu-chan', 'thu-thach-lop', 'thong-bao', 'khoa-hoc', 'tu-tien', 'tiem-ben-song', 'shadowing'].map((ten) => {
   try { return require('./' + ten)(app, HOC_THEM_DEPS); } catch (e) {
     if (e.code === 'MODULE_NOT_FOUND' && String(e.message).indexOf("'./" + ten + "'") >= 0) return null;
     throw e;

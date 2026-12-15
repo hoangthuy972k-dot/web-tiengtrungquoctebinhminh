@@ -1,0 +1,99 @@
+% ten: 王一飞 一飞 小语 陈天中 白家月 李文
+#2.1
+G [请问|qǐngwèn]，你们老师叫什么名字？
+G 大家好！[我|wǒ]叫王一飞。
+G 王老师：“你叫[什么|shénme]名字？”安妮：“我叫安妮。”
+G 同学，[你|nǐ]叫什么？
+G 小语，你好！我[叫|jiào]李文。
+G 白家月：“老师，您叫什么[名字|míngzi]？”
+C 王老师：“[同学]们好！”同学们：“老师好！”王老师：“你好！[请问]，你叫[什么]名字？”安妮：“老师，[您]好！我[叫]安妮。”王老师：“安妮，你好！” || 名字,再见
+X 我/叫/白家月/，/你/叫/什么 # Tự giới thiệu 我叫 + tên, rồi hỏi lại 你叫什么; 什么 đứng cuối, sau 叫.
+X 谢谢/你/，/小语 = 小语/，/谢谢/你 # Người được cảm ơn đứng ngay sau 谢谢: 谢谢你; lời gọi 小语 đặt đầu hoặc cuối câu.
+X 王老师/，/我/叫/陈天中 = 我/叫/陈天中/，/王老师 # 我叫 + tên; lời gọi 王老师 đặt đầu hoặc cuối câu.
+X 请问/，/同学/，/你/叫/什么/名字 = 同学/，/请问/，/你/叫/什么/名字 # 请问 (xin hỏi) đứng đầu câu hỏi; câu hỏi tên: 你叫什么名字, 什么 đứng trước 名字.
+D 你叫什么名字？
+¶ 王老师：“同学们好！”同学们：“王老师好！”王老师：“请问，你叫什么名字？”陈天中：“老师，您好！我叫陈天中。”王老师：“陈天中，你好！”
+¶ 王老师：“你们好！请问，你们叫什么名字？”安妮：“我叫安妮。”白家月：“老师好！我叫白家月。”王老师：“安妮，白家月，你们好！”
+¶ 李文：“老师，您好！我叫李文。”王老师：“李文，你好！”李文：“你好！你叫什么名字？”小语：“你好！我叫小语。”王老师：“大家再见！”同学们：“老师再见！”
+? Cô Vương hỏi tên bạn nào đầu tiên? :: *陈天中 ;; 安妮 ;; 李文 # Đoạn 1: cô hỏi 你叫什么名字 và 陈天中 trả lời trước tiên. Annie ở đoạn 2, Lý Văn ở đoạn 3.
+? Ở đoạn 2, cô Vương hỏi tên mấy bạn cùng một lúc? :: Một bạn ;; *Hai bạn ;; Ba bạn # Cô hỏi 你们叫什么名字 (hỏi nhiều người), rồi Annie và Bạch Gia Nguyệt cùng trả lời, nên là hai bạn.
+?? Cô Vương có hỏi tên Lý Văn. :: S # Đoạn 3: Lý Văn tự chào cô và nói tên (我叫李文), cô không hỏi; cô chỉ chào lại 李文，你好.
+?= Ở đoạn 2, bạn nào trả lời sau Annie? Gõ tên bằng chữ Hán. => 白家月 # Đoạn 2: Annie nói 我叫安妮, sau đó 白家月 chào cô rồi nói tên mình.
+?~ Lý Văn hỏi Tiểu Ngữ câu gì? Viết lại bằng tiếng Trung. => 你叫什么名字？ :: [叫什么|什么名字] # Đoạn 3: Lý Văn chào rồi hỏi tên: 你叫什么名字, có thể nói gọn 你叫什么.
+?~ Cuối giờ, cô Vương chào cả lớp thế nào? Viết bằng tiếng Trung. => 大家再见！ :: [再见] [大家|同学们|你们] # Đoạn 3: cô nói 大家再见 (tạm biệt mọi người); nói 同学们，再见 cũng đúng ý.
+S 你叫名字什么？ => 你叫什么{名字|}？ # Tiếng Việt nói “tên gì” nên hay viết 名字什么; tiếng Trung thì 什么 đứng TRƯỚC danh từ: 什么名字.
+S 我名字小语。 => 我叫小语。 # Thiếu động từ: “tôi tên là…” phải dùng 叫: 我叫小语. Không nói 我名字 + tên.
+S 张老师，你们好！我叫陈天中。 => 张老师{好|，您好|，你好}！我叫陈天中。 / {您|你}好，张老师！我叫陈天中。 # 你们 chỉ dùng khi chào nhiều người; chào một thầy giáo thì dùng 您好 (lễ phép) hoặc 张老师好.
+V Thêm 请问 ở đầu câu và đổi 你 thành 您 cho lễ phép :: 你叫什么名字？ => 请问，您叫什么名字？ # Hỏi tên người trên: 请问 đứng đầu câu, 你 đổi thành 您.
+V Đổi thành câu hỏi tên của nhiều bạn, dùng 你们 :: 同学，你叫什么名字？ => 同学们，你们叫什么名字？ / 你们叫什么名字？ # Hỏi nhiều người: 同学 thêm 们 thành 同学们, 你 đổi thành 你们.
+T Xin hỏi, thầy Trương tên là gì ạ? => 请问，张老师叫什么名字？ # “Xin hỏi” là 请问, đặt đầu câu; “tên là gì” là 叫什么名字.
+T Mình tên là Trần Thiên Trung, bạn tên là gì? => 我叫陈天中，你叫什么{名字|}？ # “Tên là” dùng 叫: 我叫陈天中; hỏi lại 你叫什么名字, có thể nói gọn 你叫什么.
+T Cảm ơn cô Vương ạ! Tạm biệt cô! => {王老师，谢谢您|谢谢您，王老师|谢谢王老师|王老师，谢谢你|谢谢你，王老师}！{老师再见|再见，老师|老师，再见|王老师再见|王老师，再见|再见，王老师|再见}！ # “Cảm ơn cô” lễ phép là 谢谢您; “tạm biệt cô” là 老师再见 hoặc 再见.
+T Chào mọi người! Mình tên là Annie. Xin hỏi, các bạn tên là gì? => {大家|你们|同学们}好！我叫安妮。请问，你们叫什么{名字|}？ # “Chào mọi người” là 大家好; “mình tên là” là 我叫; hỏi nhiều người dùng 你们叫什么名字.
+W Ngày đầu vào lớp tiếng Trung: em chào cô và cả lớp, nói tên mình, hỏi tên một bạn mới, cảm ơn bạn ấy rồi chào tạm biệt. :: 你好,请问,叫,什么,名字,我
+
+#2.2
+G 我[不|bù]是陈天中，我是王一飞。
+G [对不起|duìbuqǐ]，张老师！——没事，同学！
+G 小语[是|shì]AI，不是学生。
+G [没事|méishì]！我叫陈天中，不叫李文。
+G 我是老师，你们是[学生|xuésheng]。
+G 对不起，王老师！——[没关系|méi guānxi]！
+C 王一飞：“老师，您好！请问，您叫[什么]名字？”小语：“你好！我叫小语，我[不]是老师，我[是]AI。”王一飞：“小语，[对不起]！”小语：“[没关系]！” || 学生,你们
+X 陈天中/不/是/老师/，/是/学生 = 陈天中/是/学生/，/不/是/老师 # 不 đứng ngay trước 是 thành 不是; vế khẳng định và vế phủ định đổi chỗ được, chủ ngữ chỉ nói một lần.
+X 对不起/，/我/不/叫/安妮 # 不 đứng trước động từ 叫: 不叫 (không tên là); 对不起 đứng đầu câu.
+X 张老师/，/对不起 = 对不起/，/张老师 # Lời gọi 张老师 đặt trước hoặc sau 对不起 đều được.
+X 我/不/是/王老师/，/是/张老师 = 我/是/张老师/，/不/是/王老师 # 我不是… 是… : chủ ngữ 我 chỉ cần nói một lần; hai vế đổi chỗ được.
+D 我不是王老师
+¶ 王一飞：“王老师，您好！”张老师：“你好！我不是王老师，我是张老师。”王一飞：“对不起，张老师！”张老师：“没关系。请问，你叫什么名字？”王一飞：“我叫王一飞，我是学生。”
+¶ 李文：“白家月，你好！”安妮：“你好，李文！我不是白家月，我是安妮。”李文：“对不起，安妮！”安妮：“没事！”
+¶ 陈天中：“王一飞，你好！”李文：“你好！我不是王一飞，我是李文。”陈天中：“对不起，李文！”李文：“没关系！”
+? Vì sao Nhất Phi nói 对不起 với cô giáo? :: *Vì cậu gọi nhầm cô Trương là cô Vương ;; Vì cậu quên tên của mình ;; Vì cậu không phải học sinh # Đoạn 1: Nhất Phi chào 王老师 nhưng cô nói 我不是王老师，我是张老师, nên cậu xin lỗi vì chào nhầm.
+? Lý Văn tưởng Annie là ai? :: *白家月 ;; 王老师 ;; 小语 # Đoạn 2: Lý Văn chào “白家月，你好”, Annie phải nói 我不是白家月，我是安妮.
+?? Trần Thiên Trung gọi đúng tên Lý Văn. :: S # Đoạn 3: Thiên Trung gọi Lý Văn là 王一飞, Lý Văn phải nói 我不是王一飞，我是李文.
+?= Trong bài có mấy người bị gọi nhầm tên? => 3 / 三 # Cô Trương bị gọi thành cô Vương (đoạn 1), Annie bị gọi thành Bạch Gia Nguyệt (đoạn 2), Lý Văn bị gọi thành Vương Nhất Phi (đoạn 3): 3 người.
+?~ Cô giáo ở đoạn 1 thật ra là ai? Trả lời bằng tiếng Trung. => 是张老师。 :: [张老师] # Đoạn 1: cô nói 我是张老师, không phải 王老师.
+?~ Annie trả lời thế nào khi Lý Văn xin lỗi? => 没事！ :: [没事|没关系] # Đoạn 2: Annie đáp 没事 (không sao); nói 没关系 cũng cùng nghĩa.
+S 我是不陈天中。 => 我不是陈天中。 # 不 phải đứng TRƯỚC 是: 不是 (không phải là); 是不 là sai trật tự.
+S 我不是叫安妮，我叫白家月。 => 我不叫安妮，我叫白家月。 # Tiếng Việt nói “không phải tên là” nên hay thêm 是; tiếng Trung phủ định 叫 chỉ cần 不叫.
+S 我叫是白家月。 => 我叫白家月。 / 我是白家月。 # Tiếng Việt “tôi tên là” dễ dịch thành 叫是; chỉ dùng MỘT động từ: 我叫白家月 hoặc 我是白家月.
+V Đổi sang câu phủ định, dùng 不 :: 安妮是老师。 => 安妮不是老师。 # Phủ định của 是 là 不是: 不 đứng ngay trước 是.
+V Nói ngược lại: em không tên là Bạch Gia Nguyệt, dùng 不叫 :: 我叫白家月。 => 我不叫白家月。 # Phủ định của 叫 là 不叫: 不 đứng ngay trước động từ 叫.
+T Xin lỗi cô Vương ạ! — Không sao! => {王老师，对不起|对不起，王老师}！——{没关系|没事}！ # “Xin lỗi” là 对不起; “không sao” là 没关系 hoặc 没事.
+T Em là học sinh, không phải giáo viên. => 我是学生，{我|}不是老师。 / 我不是老师，{我|}是学生。 # “Là” là 是, “không phải là” là 不是; hai vế đổi chỗ được.
+T Không sao, mình tên là Vương Nhất Phi. => {没关系|没事}，我叫王一飞。 # “Không sao” là 没关系 hoặc 没事; “mình tên là” là 我叫.
+T Xin lỗi, bạn tên là gì? — Mình tên là Lý Văn, không phải Trần Thiên Trung. => 对不起，你叫什么{名字|}？——我叫李文，{我|}不{叫|是}陈天中。 # “Xin lỗi” là 对不起; “không phải (tên là)” dùng 不叫 hoặc 不是, 不 đứng trước động từ.
+W Em bị bạn gọi nhầm tên: viết đoạn hội thoại ngắn, bạn gọi sai tên, em nói mình không phải người đó và nói tên thật, bạn xin lỗi, em đáp lại. :: 不,是,对不起,没关系,没事,叫
+
+#2.3
+G 认识您，我[很|hěn]高兴！
+G 我叫陈天中，[认识|rènshi]你很高兴。
+G 小语[也|yě]很高兴。
+G 王老师，认识您很[高兴|gāoxìng]！
+G 李文是学生，王一飞[也|yě]是学生。
+G 安妮，白家月，[认识|rènshi]你们很高兴！
+C 安妮：“你好！请问，你叫[什么]名字？”李文：“安妮，你好！我叫李文，我是学生。”安妮：“我[也]是[学生]。”李文：“[认识]你，我很[高兴]！”安妮：“认识你，我也很高兴！” || 名字,没关系
+X 我/很/高兴/认识/你们 = 认识/你们/我/很/高兴 # 很高兴认识你们 hoặc 认识你们，我很高兴 đều được; 很 đứng trước 高兴.
+X 王一飞/是/学生/，/陈天中/也/是/学生 # 也 (cũng) đứng sau chủ ngữ 陈天中 và trước 是; vế có 也 phải đứng sau.
+X 安妮/也/不/是/老师 # 也 đứng trước 不: 也不是 = cũng không phải.
+X 白家月/，/认识/你/很/高兴 = 认识/你/很/高兴/，/白家月 # 认识你很高兴: 认识你 đứng trước 很高兴; lời gọi 白家月 đặt đầu hoặc cuối câu.
+D 认识你很高兴
+¶ 王一飞：“你好！我叫王一飞，我是学生。”李文：“你好！我也是学生，我叫李文。认识你很高兴！”王一飞：“认识你，我也很高兴！”
+¶ 白家月：“你们好！我叫白家月。”李文：“你好，白家月！我叫李文。认识你，我很高兴！”白家月：“我也很高兴认识你们！”
+¶ 王老师：“同学们好！我是王老师。”同学们：“王老师好！”白家月：“老师，认识您很高兴！”王老师：“认识你们，我也很高兴！”
+? Ở đoạn 1, ai nói “rất vui được làm quen” trước? :: 王一飞 ;; *李文 ;; 白家月 # Đoạn 1: Lý Văn nói 认识你很高兴 trước, Nhất Phi đáp lại 我也很高兴.
+? Ở đoạn 2, Bạch Gia Nguyệt nói rất vui được làm quen với ai? :: *Với cả Nhất Phi và Lý Văn ;; Chỉ với Lý Văn ;; Với cô Vương # Đoạn 2: Gia Nguyệt chào 你们好 và nói 认识你们 (các bạn), tức là cả hai bạn đang đứng đó; cô Vương đến ở đoạn 3.
+?? Lý Văn cũng là học sinh. :: Đ # Đoạn 1: Nhất Phi nói 我是学生, Lý Văn đáp 我也是学生.
+?= Trong bài có mấy người nói “我也很高兴”? => 3 / 三 # Nhất Phi (đoạn 1), Bạch Gia Nguyệt (đoạn 2: 我也很高兴认识你们) và cô Vương (đoạn 3): 3 người.
+?~ Cô Vương đáp lại thế nào khi Bạch Gia Nguyệt nói rất vui được làm quen với cô? => 认识你们，我也很高兴！ :: [也] [高兴] # Đoạn 3: cô nói 认识你们，我也很高兴 (cô cũng rất vui được làm quen với các em).
+?~ Nhất Phi là học sinh hay giáo viên? Trả lời bằng tiếng Trung. => 王一飞是学生。 :: [学生] # Đoạn 1: Nhất Phi tự giới thiệu 我是学生.
+S 王老师，认识您我是很高兴。 => 王老师，认识您{，|}我很高兴。 / 王老师，{我|}很高兴认识您。 / 王老师，认识您很高兴。 # Tiếng Việt nói “tôi rất là vui” nên hay thêm 是; tính từ 高兴 làm vị ngữ không dùng 是: 我很高兴.
+S 我是学生，安妮是也学生。 => 我是学生，安妮也是学生。 # 也 là phó từ, đứng TRƯỚC động từ 是: 也是, không đặt sau 是.
+S 陈天中，认识你我高兴！ => 陈天中，认识你{，|}我很高兴！ / 陈天中，{我|}很高兴认识你！ / 陈天中，认识你很高兴！ # Tính từ làm vị ngữ trong câu kể thường cần 很: 我很高兴; nói 我高兴 một mình nghe như đang so sánh, chưa trọn câu.
+V Thêm 也 để nói Trần Thiên Trung cũng là học sinh :: 陈天中是学生。 => 陈天中也是学生。 # 也 đứng sau chủ ngữ, trước 是.
+V Viết lại theo kiểu “很高兴认识…” :: 认识您，我很高兴。 => {我|}很高兴认识您。 # Đưa 很高兴 lên trước, 认识您 ra sau: 我很高兴认识您, có thể bỏ 我.
+T Rất vui được làm quen với thầy Trương! => {我|}很高兴认识张老师！ / 认识张老师{，|}我很高兴！ / 认识张老师很高兴！ / 张老师，{我|}很高兴认识您！ / 张老师，认识您{，我|}很高兴！ # “Rất vui được làm quen với…” là 很高兴认识… hoặc 认识…，我很高兴; nói với thầy thì dùng 您.
+T Tôi cũng rất vui. => 我也很高兴。 # “Cũng” là 也, đứng sau 我 và trước 很高兴.
+T Mình tên là Trần Thiên Trung, rất vui được làm quen với các bạn. => 我叫陈天中，{我|}很高兴认识{你们|大家}。 / 我叫陈天中，认识{你们|大家}{，我|}很高兴。 # “Các bạn” là 你们 hoặc 大家; “rất vui được làm quen” là 很高兴认识.
+T Tiểu Ngữ cũng không phải là học sinh. => 小语也不是学生。 # 也 đứng trước 不是: 也不是 = cũng không phải.
+W Làm quen với một bạn mới trong lớp: chào, nói tên, hỏi tên bạn, nói em là học sinh và rất vui được làm quen; bạn đáp lại là bạn ấy cũng rất vui. :: 认识,很,高兴,也,叫,是

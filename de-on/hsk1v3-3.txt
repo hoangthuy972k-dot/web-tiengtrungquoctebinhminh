@@ -1,0 +1,99 @@
+% ten: 王一飞 一飞 小语 陈天中 白家月 家月 李文 王一雪 一雪
+#3.1
+G 我是[中国|Zhōngguó]人，我叫李文。
+G 小语，你好！我是[法国|Fǎguó]人，我叫安妮。
+G 陈天中是我[的|de]同学。
+G 我的[中文|Zhōngwén]名字叫白家月。
+G 王一飞也是中国[人|rén]。
+G 白家月是王老师[的|de]学生。
+C 李文：“你好！我叫李文，我是中国人。”白家月：“你好！我叫白家月，我不是中国[人]，我是[法国]人。”李文：“认识你很高兴！你[的]中文很好！”白家月：“[谢谢]！王老师是我的[中文]老师。” || 名字,没关系
+X 我/的/中文/老师/是/中国人 # 我的中文老师: người sở hữu 我 + 的 + 中文老师; phần bổ nghĩa đứng trước danh từ.
+X 安妮/不/是/中国人/，/是/法国人 = 安妮/是/法国人/，/不/是/中国人 # Tên nước + 人 = người nước đó; 不是 phủ định, 是 khẳng định, hai vế đổi chỗ được.
+X 李文/是/我/的/中国/同学 # 我的中国同学: 我的 đứng trước, 中国 bổ nghĩa cho 同学 nên cũng đứng trước 同学.
+X 白家月/的/同学/也/是/法国人 # 白家月的同学 là chủ ngữ; 也 đứng trước 是.
+D 我不是中国人
+¶ 安妮：“你好！我叫安妮，我是法国人。”白家月：“你好！我叫白家月。认识你很高兴！”安妮：“白家月，你的中文很好！你是中国人。”白家月：“谢谢！我不是中国人，我也是法国人。白家月是我的中文名字。”安妮：“对不起！”白家月：“没关系！”
+¶ 白家月：“我的中文老师是王老师，王老师是中国人。”安妮：“王老师也是我的中文老师！”
+¶ 李文：“你们好！我叫李文，我是中国人。我也是王老师的学生。”白家月：“李文，认识你很高兴！”
+? Lúc đầu, Annie nghĩ Bạch Gia Nguyệt là người nước nào? :: *Người Trung Quốc ;; Người Pháp ;; Bài không nói # Đoạn 1: Annie nói 你是中国人, sau đó Gia Nguyệt mới nói 我不是中国人.
+? Vì sao Annie nghĩ như vậy? :: *Vì tiếng Trung của Gia Nguyệt rất tốt ;; Vì Gia Nguyệt là giáo viên ;; Vì Gia Nguyệt tự nói mình là người Trung Quốc # Đoạn 1: Annie khen 你的中文很好 rồi đoán Gia Nguyệt là người Trung Quốc; tên 白家月 cũng chỉ là tên tiếng Trung.
+?? Annie và Bạch Gia Nguyệt học cùng một cô giáo tiếng Trung. :: Đ # Đoạn 2: Gia Nguyệt nói cô giáo tiếng Trung của mình là cô Vương, Annie nói 王老师也是我的中文老师.
+?= Trong bài có mấy người Trung Quốc? => 2 / 两 / 二 # Cô Vương (đoạn 2) và Lý Văn (đoạn 3) là người Trung Quốc; Annie và Gia Nguyệt là người Pháp.
+?~ Cô Vương là người nước nào? Trả lời bằng tiếng Trung. => 王老师是中国人。 :: [中国人|中国] # Đoạn 2: Gia Nguyệt nói 王老师是中国人.
+?~ Lý Văn là học sinh của ai? Trả lời bằng tiếng Trung. => 李文是王老师的学生。 :: [王老师] [学生] # Đoạn 3: Lý Văn nói 我也是王老师的学生.
+S 我是人中国。 => 我是中国人。 # Tiếng Việt nói “người Trung Quốc” (người trước); tiếng Trung tên nước đứng TRƯỚC 人: 中国人.
+S 白家月的老师中文是王老师。 => 白家月的中文老师是王老师。 # “Giáo viên tiếng Trung” thì 中文 bổ nghĩa cho 老师 nên đứng trước: 中文老师.
+S 安妮是同学的我。 => 安妮是我的同学。 # Tiếng Việt nói “bạn học của tôi”; tiếng Trung người sở hữu đứng trước: 我的同学.
+V Dùng 也 nối hai câu thành một câu :: 白家月是法国人。安妮是法国人。 => 白家月是法国人，安妮也是法国人。 # Người thứ hai giống người thứ nhất thì dùng 也, đứng sau chủ ngữ 安妮 và trước 是.
+V Thêm 我的 để nói đây là giáo viên tiếng Trung của em :: 王老师是中文老师。 => 王老师是我的中文老师。 # 我的 đứng trước 中文老师: người sở hữu + 的 + danh từ.
+T Thầy Trương không phải người Pháp. => 张老师不是法国人。 # “Người Pháp” là 法国人; “không phải” là 不是.
+T Bạn học của tôi là người Pháp. => 我的同学是法国人。 / 我同学是法国人。 # “Bạn học của tôi” là 我的同学, 我 đứng trước; “người Pháp” là 法国人.
+T Tiếng Trung của Annie rất tốt. => 安妮的中文很好。 # “Tiếng Trung của Annie” là 安妮的中文; “rất tốt” là 很好, không dùng 是.
+T Lý Văn là bạn học của tôi, bạn ấy là người Trung Quốc. => 李文是我的同学，{李文|他|}是中国人。 / 我的同学李文是中国人。 # “Bạn học của tôi” là 我的同学; “người Trung Quốc” là 中国人.
+W Giới thiệu em và một bạn trong lớp tiếng Trung: tên, người nước nào, giáo viên tiếng Trung của các em là ai. :: 人,的,中国,中文,法国,是
+
+#3.2
+G [这|zhè]是我的中文老师。
+G [谁|shéi]是你的中文老师？
+G 李文的[女朋友|nǚpéngyou]是中国人。
+G 请问，您是[哪|nǎ]国人？
+G [她|tā]不是我的女朋友，她是我的同学。
+G 陈天中是[泰国|Tàiguó]人。
+C 陈天中：“安妮，这是[谁]？”安妮：“[这]是我的同学白家月。”陈天中：“白家月是[哪]国人？”安妮：“她是法国人。我[也]是法国人。”陈天中：“我的女朋友是[泰国]人。” || 很,认识
+X 这/是/谁/的/中文/老师 # Hỏi “của ai” dùng 谁的: 谁的中文老师; 这是 đứng đầu câu.
+X 你/的/中文/老师/是/哪/国/人 # Hỏi quốc tịch: 是哪国人, 哪 đứng trước 国人.
+X 她/是/谁/的/女朋友 # 谁的女朋友: 谁 + 的 + 女朋友, người sở hữu đứng trước.
+X 这/是/王老师/，/她/是/中国人 # Giới thiệu người: 这是 + tên; câu sau dùng 她 thay cho 王老师.
+D 这是谁？
+¶ 王一飞：“李文，这是你的女朋友！”李文：“不是，不是！她是我的同学，她叫白家月。”王一飞：“白家月是哪国人？”李文：“她是法国人。她的中文很好。”
+¶ 王一飞：“这是谁？”李文：“这是陈天中的女朋友，她是泰国人。”王一飞：“陈天中是哪国人？”李文：“陈天中也是泰国人。”
+¶ 王一飞：“这是王老师！王老师是我的中文老师。”李文：“王老师也是我的中文老师！”
+? Lúc đầu, Nhất Phi nghĩ cô gái đầu tiên là ai? :: *Bạn gái của Lý Văn ;; Bạn học của Nhất Phi ;; Cô giáo tiếng Trung # Đoạn 1: Nhất Phi nói 这是你的女朋友, Lý Văn vội nói 不是, cô ấy là bạn học tên Bạch Gia Nguyệt.
+? Ai là người Thái Lan? :: 白家月 ;; *陈天中 ;; 王老师 # Đoạn 2: bạn gái của Thiên Trung là người Thái, và 陈天中也是泰国人. Gia Nguyệt là người Pháp, cô Vương không được nói quốc tịch.
+?? Nhất Phi và Lý Văn học cùng một cô giáo tiếng Trung. :: Đ # Đoạn 3: Nhất Phi nói cô Vương là cô giáo tiếng Trung của mình, Lý Văn nói 王老师也是我的中文老师.
+?= Bài nói đến mấy người Thái Lan? => 2 / 两 / 二 # Bạn gái của Thiên Trung và chính Thiên Trung (đoạn 2): 2 người.
+?~ Bạch Gia Nguyệt là người nước nào? Trả lời bằng tiếng Trung. => 她是法国人。 :: [法国] # Đoạn 1: Lý Văn nói 她是法国人.
+?~ Lý Văn khen Bạch Gia Nguyệt điều gì? Trả lời bằng tiếng Trung. => 她的中文很好。 :: [中文] [好] # Đoạn 1: Lý Văn nói tiếng Trung của Gia Nguyệt rất tốt: 她的中文很好.
+S 白家月是人哪国？ => 白家月是哪国人？ # Tiếng Việt nói “người nước nào”; tiếng Trung đảo ngược: 哪国 đứng trước 人.
+S 她是女朋友我。 => 她是我{的|}女朋友。 # Tiếng Việt nói “bạn gái tôi”; tiếng Trung người sở hữu đứng trước: 我的女朋友 (có thể bỏ 的: 我女朋友).
+S 你的同学是什么国人？ => 你的同学是哪国人？ / 你同学是哪国人？ # Tiếng Việt “nước gì” dễ dịch thành 什么国; hỏi quốc tịch phải dùng 哪国人.
+V Đặt câu hỏi về quốc tịch, dùng 哪国 :: 安妮是法国人。 => 安妮是哪国人？ # Thay 法国 bằng 哪国, các từ khác giữ nguyên.
+V Đặt câu hỏi để biết người này là ai, dùng 谁 :: 这是王老师。 => 这是谁？ # Thay người được giới thiệu (王老师) bằng 谁.
+T Đây là ai? — Đây là bạn gái của Lý Văn. => 这是谁？——这是李文{的|}女朋友。 # “Ai” là 谁, đứng cuối câu: 这是谁; “bạn gái của Lý Văn” là 李文的女朋友.
+T Cô ấy là người Thái Lan, không phải người Trung Quốc. => 她是泰国人，{她|}不是中国人。 / 她不是中国人，{她|}是泰国人。 # “Cô ấy” là 她; “người Thái Lan” là 泰国人; “không phải” là 不是.
+T Thầy Trương là người nước nào? => 张老师是哪国人？ # Hỏi quốc tịch: 是哪国人.
+T Đây là bạn học người Pháp của tôi. => 这是我的法国同学。 / 这是我的同学，{她|}是法国人。 # “Bạn học người Pháp của tôi” là 我的法国同学: 我的 đứng đầu, 法国 bổ nghĩa cho 同学.
+W Đưa ảnh cho bạn xem và giới thiệu: đây là ai, người đó tên gì, là người nước nào, là gì của em. :: 这,谁,哪,国,她,的
+
+#3.3
+G [喂|wèi]，请问，您是王老师吗？
+G 你姐姐[工作|gōngzuò]忙吗？
+G [我们|wǒmen]的中文老师不太忙。
+G 白家月[想|xiǎng]她的姐姐。
+G 李文的姐姐工作[还|hái]很忙。
+G [对|duì]，我是王一飞的姐姐。
+C 安妮：“[喂]，白家月！我是安妮。”白家月：“安妮，你好！你的工作[忙]吗？”安妮：“[对]，很忙。你也很忙吗？”白家月：“我不[太]忙。我很[想]你！” || 中文,名字
+X 我/姐姐/工作/不/太/忙 # 不太 + tính từ: không … lắm; 不太 đứng ngay trước 忙.
+X 我们/的/老师/工作/很/忙 # 我们的老师 là chủ ngữ; 工作很忙 nói công việc rất bận.
+X 你/是/白家月/的/姐姐/吗 # Câu hỏi có/không: câu kể + 吗 ở cuối, trật tự từ giữ nguyên.
+X 她/是/你/的/女朋友/吗 # 你的女朋友: người sở hữu đứng trước; 吗 đứng cuối câu hỏi.
+D 喂，你是谁？
+¶ 白家月：“喂，你好！”王一雪：“你好！请问，你是谁？”白家月：“我是白家月。”王一雪：“我是一飞的姐姐，我叫王一雪。你是一飞的女朋友吗？”白家月：“不是，不是！我是一飞的同学。”王一雪：“对不起！认识你很高兴。”白家月：“没关系！认识您，我也很高兴。”
+¶ 王一雪：“一飞忙吗？”白家月：“对，一飞很忙，我们也很忙。王老师是我们的中文老师，王老师也很忙！”
+¶ 王一雪：“我工作不太忙。我很想一飞，再见！”白家月：“再见！”
+? Người gọi điện là ai? :: *Chị gái của Nhất Phi ;; Bạn gái của Nhất Phi ;; Cô Vương # Đoạn 1: người gọi nói 我是一飞的姐姐，我叫王一雪.
+? Vì sao Vương Nhất Tuyết nói 对不起? :: *Vì chị tưởng Gia Nguyệt là bạn gái của Nhất Phi ;; Vì chị quên tên em trai ;; Vì công việc của chị bận quá # Đoạn 1: chị hỏi Gia Nguyệt có phải bạn gái của Nhất Phi không; Gia Nguyệt nói chỉ là bạn học, nên chị xin lỗi.
+?? Công việc của Vương Nhất Tuyết rất bận. :: S # Đoạn 3: chị nói 我工作不太忙 (không bận lắm).
+?= Gõ tên chị gái của Nhất Phi bằng chữ Hán. => 王一雪 # Đoạn 1: 我叫王一雪; họ 王 giống em trai 王一飞.
+?~ Bạch Gia Nguyệt là gì của Nhất Phi? Trả lời bằng tiếng Trung. => 她是一飞的同学。 :: [同学] # Đoạn 1: Gia Nguyệt nói mình là bạn học của Nhất Phi, không phải bạn gái.
+?~ Cô Vương có bận không? Trả lời bằng tiếng Trung. => 王老师很忙。 :: [忙] # Đoạn 2: Gia Nguyệt nói 王老师也很忙.
+S 你是哪国人吗？ => 你是哪国人？ # Câu đã có từ để hỏi 哪 thì không thêm 吗 ở cuối.
+S 我太不忙。 => 我不太忙。 # “Không … lắm” là 不太 + tính từ: 不 đứng trước 太.
+S 王老师，我们想您很。 => 王老师，我们很想您。 # Tiếng Việt nói “nhớ cô lắm” nên hay đặt 很 ở cuối; tiếng Trung 很 đứng TRƯỚC động từ 想: 很想您.
+V Đổi thành câu hỏi, dùng 吗 :: 你姐姐是中国人。 => 你姐姐是中国人吗？ / 你的姐姐是中国人吗？ # Thêm 吗 vào cuối câu kể để thành câu hỏi có/không.
+V Dùng 不太 để nói nhẹ đi :: 白家月的工作不忙。 => 白家月的工作不太忙。 # 不太忙 = không bận lắm, nhẹ hơn 不忙; 太 đứng giữa 不 và 忙.
+T A lô, chị ơi, em là Nhất Phi đây. => 喂，姐姐，我是{王|}一飞。 # Nghe/gọi điện thoại mở đầu bằng 喂; “em là…” là 我是….
+T Bạn có bận không? — Đúng vậy, rất bận. => 你忙吗？——对，{我|}很忙。 # Hỏi có/không dùng 吗; “đúng vậy” là 对; “rất bận” là 很忙.
+T Chúng tôi cũng rất nhớ cô Vương. => 我们也很想王老师。 # “Nhớ” là 想; 也 và 很 đều đứng trước 想: 也很想.
+T Chị gái tôi không phải giáo viên. => 我{的|}姐姐不是老师。 # “Chị gái tôi” là 我姐姐 hoặc 我的姐姐; “không phải” là 不是.
+W Gọi điện cho chị gái (hoặc một người bạn ở xa): chào bằng 喂, hỏi công việc có bận không, nói mình không bận lắm và rất nhớ người đó. :: 喂,工作,忙,吗,想,我们

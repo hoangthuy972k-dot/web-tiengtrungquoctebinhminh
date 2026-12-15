@@ -173,7 +173,7 @@
     } else if (k === 'giai-dau' && D.gd) {
       var g = D.gd;
       x.dong = 'Hạng ' + (g.tierTen || 'Đồng') + (g.hang ? ' · đứng thứ ' + g.hang + '/' + g.soNguoi : '') + ' · ' + (g.saoTuan || 0) + ' ⭐ tuần này';
-      if (g.canLen) x.cho.push('Thêm ' + g.canLen + ' ⭐ là vào nhóm lên hạng ở Giải đấu tuần');
+      if (g.hang && g.canLen) x.cho.push('Thêm ' + g.canLen + ' ⭐ là vào nhóm lên hạng ở Giải đấu tuần');
     } else if (k === 'game') {
       x.dong = tong('game') ? tong('game') + ' câu đúng ở sân chơi' : 'Hàng chục trò ôn từ, không cần học trước';
       if (A && !tong('game')) x.nhan = 'moi';

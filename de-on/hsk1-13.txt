@@ -1,0 +1,99 @@
+% ten: 王方 谢朋 李月 大卫
+#13.1
+G [喂|wèi]，王方在家吗？
+G 我是学生，谢朋[也|yě]是学生。
+G 你在[学习|xuéxí]什么呢？
+G 明天[上午|shàngwǔ]我们去医院看王方。
+G 爸爸在看什么[呢|ne]？
+G 妈妈在[做|zuò]菜呢。
+C 大卫：[喂]，李月，你现在在做什么？　李月：我在[学习]汉语呢。　大卫：王方[也]在学习吗？　李月：她没有学习，她在看电影呢。　大卫：明天[上午]你在家吗？　李月：不在，我[去]学校。 || 本,爱
+X 我/妈妈/也/是/老师 # 也 đứng sau chủ ngữ, trước động từ 是.
+X 李月/在/学习/汉语/呢 # Đang làm gì: 在 + động từ + tân ngữ + 呢.
+X 大卫/上午/也/不/在/家 = 上午/大卫/也/不/在/家 # 也 đứng trước 不; thời gian 上午 trước hoặc sau chủ ngữ.
+X 他/也/在/写/汉字/呢 # 也 đứng trước 在 (đang); 呢 ở cuối câu.
+D Gọi điện buổi sáng
+¶ 星期六上午九点，大卫在家，他想去看电影。“喂，李月，你在做什么呢？”李月说：“我在家学习呢，我在写汉字。”
+¶ 大卫问：“谢朋呢？他也在学习吗？”李月说：“他没有学习，他在商店工作呢。”大卫问：“王方也在工作吗？”李月说：“是，她在医院。”
+¶ 大卫说：“那我们下午去看电影，好吗？”李月说：“好，我三点前写汉字，三点去。”
+? Lúc Đại Vệ gọi, Lý Nguyệt đang làm gì? :: *Viết chữ Hán ở nhà ;; Xem phim ;; Làm việc ở cửa hàng # Đoạn 1: 我在家学习呢，我在写汉字. Làm việc ở cửa hàng là Tạ Bằng.
+? Sáng thứ Bảy, những ai đang làm việc? :: *Tạ Bằng và Vương Phương ;; Lý Nguyệt và Đại Vệ ;; Chỉ có Vương Phương # Đoạn 2: Tạ Bằng 在商店工作, Vương Phương 也在工作 ở bệnh viện.
+?? 王方星期六上午在医院。 :: Đ # Đoạn 2: 王方也在工作吗？——是，她在医院.
+?= Lý Nguyệt viết chữ Hán đến mấy giờ? Gõ bằng chữ Hán. => 三点 / 下午三点 # Đoạn 3: 我三点前写汉字，三点去.
+?~ 谢朋在做什么？ => 他在商店工作呢。 :: [商店] [工作] # Đoạn 2: 他在商店工作呢.
+?~ Đại Vệ rủ Lý Nguyệt chiều đi làm gì? Trả lời bằng tiếng Trung. => 去看电影。 :: [电影] # Đoạn 3: 那我们下午去看电影，好吗.
+S 也王方是医生。 => 王方也是医生。 # 也 là phó từ, phải đứng SAU chủ ngữ và trước động từ.
+S 我上午明天去医院。 => 我明天上午去医院。 / 明天上午我去医院。 # Tiếng Việt nói “sáng mai”, tiếng Trung nói đơn vị lớn trước: 明天上午.
+S 她在学习呢汉语。 => 她在学习汉语呢。 # 呢 luôn ở cuối câu, sau tân ngữ 汉语.
+V Dùng 在……呢 nói việc đang diễn ra :: 李月写汉字。 => 李月在写汉字{呢|}。 # 在 đứng trước động từ 写; 呢 cuối câu (có thể bỏ).
+V Dùng 也 nối hai câu :: 王方在医院工作。她的女儿在医院工作。 => 王方在医院工作，她的女儿也在医院工作。 / 王方在医院工作，她女儿也在医院工作。 # Vế sau giống vế trước: thêm 也 sau chủ ngữ 她的女儿.
+T A lô, bố của Lý Nguyệt có nhà không? => 喂，李月的爸爸在家吗？ / 喂，李月爸爸在家吗？ # Mở đầu cuộc gọi bằng 喂; 在家吗 = có ở nhà không.
+T Bạn của tôi cũng biết nói tiếng Trung. => 我的朋友也会说汉语。 / 我朋友也会说汉语。 # 也 đứng trước 会.
+T Họ đang xem phim. => 他们在看电影{呢|}。 # Đang làm gì: 在 + 看电影 (+ 呢).
+T Sáng nay Tạ Bằng không ở nhà, anh ấy đang làm việc ở cửa hàng. => 今天上午谢朋不在家，他在商店工作{呢|}。 / 谢朋今天上午不在家，他在商店工作{呢|}。 # 今天上午 = sáng nay; 在商店工作呢 = đang làm việc ở cửa hàng.
+W Kể xem bây giờ mọi người trong nhà em đang làm gì (bố, mẹ, em và một người bạn). :: 在,呢,也,学习,上午,喂
+
+#13.2
+G 现在十一点，李月在[睡觉|shuìjiào]呢。
+G 王方中午在家看[电视|diànshì]。
+G 大卫[喜欢|xǐhuan]吃中国菜。
+G 我[也|yě]喜欢看电影。
+G 你的猫喜欢在[椅子|yǐzi]上睡觉。
+G 李月不喜欢[喝|hē]茶，她喜欢喝水。
+C 李月：妈妈，爸爸在做什么呢？　妈妈：他在[睡觉]呢。　李月：我能看[电视]吗？　妈妈：能。你[喜欢]看什么？　李月：我喜欢看中国电影，你[呢]？　妈妈：我[也]喜欢看中国电影。 || 本,杯子
+X 王方/不/喜欢/看/电视 # 不 đứng trước 喜欢; 喜欢 + động từ + tân ngữ.
+X 李月/中午/在/家/睡觉 = 中午/李月/在/家/睡觉 # Thời gian 中午 trước nơi chốn 在家; cả hai trước động từ 睡觉.
+X 谢朋/也/喜欢/喝/茶 # 也 đứng sau chủ ngữ, trước 喜欢.
+X 我/爸爸/在/看/电视/呢 # 在 + 看电视 + 呢: đang xem ti vi.
+D Một ngày thứ Bảy
+¶ 李月家有三口人：爸爸、妈妈和李月。爸爸是医生，妈妈是老师。
+¶ 昨天是星期六。上午，爸爸在睡觉，他星期五在医院工作。妈妈在看电视，她喜欢看中国电影。李月不喜欢看电视，她在学习汉语。
+¶ 下午，李月和妈妈去商店买水果。爸爸也想去，他说：“我也喜欢吃水果！”
+? Sáng hôm qua bố Lý Nguyệt làm gì? :: *睡觉 ;; 看电视 ;; 学习汉语 # Đoạn 2: 上午，爸爸在睡觉. Xem ti vi là mẹ, học tiếng Trung là Lý Nguyệt.
+? Ai thích xem phim Trung Quốc? :: *Mẹ Lý Nguyệt ;; Lý Nguyệt ;; Bố Lý Nguyệt # Đoạn 2: 妈妈在看电视，她喜欢看中国电影.
+?? 李月喜欢看电视。 :: S # Đoạn 2: 李月不喜欢看电视.
+?= Nhà Lý Nguyệt có mấy người? Gõ bằng chữ Hán. => 三口人 / 三口 / 三个人 / 三 # Đoạn 1: 李月家有三口人.
+?~ 下午李月和妈妈去哪儿？ => 去商店。 :: [商店] # Đoạn 3: 李月和妈妈去商店买水果.
+?~ Vì sao sáng thứ Bảy bố Lý Nguyệt ngủ? Trả lời bằng tiếng Trung. => 他星期五在医院工作。 :: [星期五] [医院|工作] # Đoạn 2: 他星期五在医院工作 — thứ Sáu ông làm ở bệnh viện, thứ Bảy nghỉ ngơi.
+S 我不也喜欢看电视。 => 我也不喜欢看电视。 # 也 đứng trước 不: 也不喜欢 (cũng không thích).
+S 我喜欢睡觉在家。 => 我喜欢在家睡觉。 # Nơi chốn 在家 đứng TRƯỚC động từ 睡觉, không để cuối câu như tiếng Việt.
+S 大卫喜欢睡觉中午。 => 大卫中午喜欢睡觉。 / 中午大卫喜欢睡觉。 / 大卫喜欢中午睡觉。 # Thời gian 中午 phải đứng trước động từ, không đặt cuối câu.
+V Dùng 也 nối hai câu :: 大卫喜欢看中国电影。李月喜欢看中国电影。 => 大卫喜欢看中国电影，李月也喜欢{看中国电影|}。 # Vế sau giống vế trước: thêm 也 sau 李月.
+V Rút gọn câu hỏi bằng 呢 :: 我喜欢看电视。你喜欢看电视吗？ => 我喜欢看电视，你呢？ # Câu hỏi lặp lại ý trước thì dùng 你呢 (còn bạn?).
+T Con mèo nhà tôi rất thích ngủ. => 我家的猫很喜欢睡觉。 / 我家猫很喜欢睡觉。 # 很 đứng trước 喜欢; 喜欢 + 睡觉.
+T Bố tôi không thích xem ti vi, ông ấy thích đọc sách. => 我爸爸不喜欢看电视，他喜欢看书。 / 我爸爸不喜欢看电视，他喜欢读书。 # 不喜欢 + 看电视; vế sau 他喜欢看书.
+T Bây giờ Đại Vệ đang ngủ. => 大卫现在在睡觉{呢|}。 / 现在大卫在睡觉{呢|}。 # 现在 trước 在睡觉; 在 + động từ = đang.
+T Bạn có thích uống trà Trung Quốc không? => 你喜欢喝中国茶吗？ # 喜欢 + 喝 + 中国茶 + 吗.
+W Viết về sở thích của gia đình em: ai thích xem ti vi, ai thích ngủ, em thích làm gì. :: 喜欢,电视,睡觉,也,在,呢
+
+#13.3
+G 李月下午[给|gěi]爸爸打电话。
+G 王方在工作，你明天[打电话|dǎ diànhuà]吧。
+G 我们去商店买水果[吧|ba]。
+G 你[喜欢|xǐhuan]给朋友打电话吗？
+G 现在十二点，我们去[吃饭|chīfàn]吧。
+G 爸爸，你[什么|shénme]时候给王方打电话？
+C 大卫：李月，你[给]谢朋打电话吗？　李月：他在[睡觉]呢，我下午给他[打电话]。　大卫：好。那我们去看电影[吧]。　李月：好，几点去？　大卫：三[点]。 || 爱,椅子
+X 我/下午/给/王方/打电话 = 下午/我/给/王方/打电话 # 给 + người + 打电话: gọi điện cho ai; 给王方 đứng trước 打电话.
+X 我们/去/医院/看/谢朋/吧 # 吧 cuối câu để rủ: đi bệnh viện thăm Tạ Bằng nhé.
+X 你/明天/上午/给/我/打电话/吧 = 明天/上午/你/给/我/打电话/吧 # Thời gian 明天上午 trước 给我打电话; 吧 cuối câu là lời đề nghị.
+X 大卫/在/给/妈妈/打电话/呢 # 在 (đang) đứng trước 给妈妈打电话; 呢 cuối câu.
+D Số điện thoại của cô giáo
+¶ 星期三上午，大卫想给王老师打电话。他问李月：“王老师的电话是多少？”李月说：“是82304517。”
+¶ 大卫打电话：“喂，是王老师吗？”“不是，我是她的女儿。我妈妈在学校工作呢，你中午十二点打吧，她中午在家吃饭。”
+¶ 中午十二点十分，大卫给王老师打电话。王老师说：“大卫，你好！我在吃饭呢。”
+? Lần gọi đầu tiên, ai nghe máy? :: *Con gái cô Vương ;; Cô Vương ;; Lý Nguyệt # Đoạn 2: 不是，我是她的女儿.
+? Vì sao lần đầu Đại Vệ không nói chuyện được với cô Vương? :: *Vì cô ấy đang làm việc ở trường ;; Vì cô ấy đang ngủ ;; Vì Lý Nguyệt cho sai số # Đoạn 2: 我妈妈在学校工作呢.
+?? 王老师中午在学校吃饭。 :: S # Đoạn 2: 她中午在家吃饭.
+?= Lần thứ hai Đại Vệ gọi lúc mấy giờ? Gõ bằng chữ Hán. => 十二点十分 / 中午十二点十分 # Đoạn 3: 中午十二点十分，大卫给王老师打电话.
+?~ Khi Đại Vệ gọi lần thứ hai, cô Vương đang làm gì? Trả lời bằng tiếng Trung. => 她在吃饭呢。 :: [吃饭] # Đoạn 3: 我在吃饭呢.
+?~ Đại Vệ hỏi ai số điện thoại của cô Vương? Trả lời bằng tiếng Trung. => 李月。 :: [李月] # Đoạn 1: 他问李月：“王老师的电话是多少？”
+S 我打电话给妈妈。 => 我给妈妈打电话。 # Tiếng Việt nói “gọi điện cho mẹ”; tiếng Trung đặt 给 + người TRƯỚC 打电话.
+S 你下午给谢朋打吧电话。 => 你下午给谢朋打电话吧。 / 下午你给谢朋打电话吧。 # 吧 luôn đứng cuối câu, không chen vào giữa 打电话.
+S 李月的电话是什么？ => 李月的电话是多少？ # Hỏi số điện thoại dùng 多少, không dùng 什么 như “là gì” trong tiếng Việt.
+V Dùng 吧 để mời, rủ :: 你明天来我家。 => 你明天来我家吧。 / 明天你来我家吧。 # Thêm 吧 cuối câu: lời mời nhẹ nhàng.
+V Đặt câu hỏi với 什么时候 :: 王方明天给李月打电话。 => 王方什么时候给李月打电话？ # Thay 明天 bằng 什么时候, đặt trước 给李月打电话.
+T Bạn gọi điện cho cô Vương đi, cô ấy đang ở nhà. => 你给王老师打电话吧，她在家{呢|}。 # 给 + người + 打电话 + 吧; 她在家 = cô ấy ở nhà.
+T Mẹ tôi đang gọi điện thoại. => 我妈妈在打电话{呢|}。 # 在 + 打电话 (+ 呢) = đang gọi điện.
+T Chúng ta về nhà ăn cơm đi. => 我们回家吃饭吧。 # Rủ rê: 吧 cuối câu; 回家 + 吃饭.
+T Đại Vệ không thích gọi điện thoại. => 大卫不喜欢打电话。 # 不喜欢 + 打电话.
+W Viết tin nhắn cho bạn: em muốn gọi điện cho bạn lúc mấy giờ, rủ bạn đi đâu. :: 给,打电话,吧,在,呢,喂

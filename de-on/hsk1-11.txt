@@ -1,0 +1,98 @@
+% ten: 王方 谢朋 李月 大卫
+#11.1
+G [现在|xiànzài]八点，王方在医院工作。
+G 大卫下午三[点|diǎn]去商店。
+G 李月九点十[分|fēn]去学校。
+G 你[中午|zhōngwǔ]想吃什么？
+G 谢朋十二点在商店[吃饭|chīfàn]。
+G 你们下午[几|jǐ]点去医院？
+C 大卫：李月，[现在]几点？　李月：现在十一点四十[分]。　大卫：你[中午]在哪儿吃饭？　李月：在学校。我十二[点]去吃饭。你呢？　大卫：我想[吃]中国菜。 || 本,坐
+X 王方/中午/十二点/吃饭 = 中午/十二点/王方/吃饭 # Thời gian (中午十二点) đứng trước động từ 吃饭, có thể đặt đầu câu hoặc sau chủ ngữ.
+X 现在/下午/三点/十分 # Nói giờ: buổi (下午) trước, rồi giờ (三点), rồi phút (十分).
+X 谢朋/几点/去/商店/工作 # 几点 đứng trước động từ 去; có 几 thì không thêm 吗.
+X 我/中午/不/在/家/吃饭 = 中午/我/不/在/家/吃饭 # Thời gian 中午 trước nơi chốn 在家; 不 đặt trước 在家.
+D Ăn trưa lúc mấy giờ?
+¶ 王方是医生。她八点去医院工作，中午十二点吃饭。
+¶ 今天是星期四。李月去医院看王方。李月问：“王方，现在几点？”王方说：“现在十一点五十分。我十二点吃饭，你想吃什么？”李月说：“我想吃米饭和中国菜。”
+¶ 十二点十分，王方说：“对不起，李月！医院里人很多。现在我能去吃饭了。”
+? Vương Phương bắt đầu làm việc lúc mấy giờ? :: *八点 ;; 十二点 ;; 十一点五十分 # Đoạn 1: 她八点去医院工作. 十二点 là giờ ăn trưa, 十一点五十分 là lúc Lý Nguyệt hỏi giờ.
+? Vì sao Vương Phương nói 对不起 với Lý Nguyệt? :: *Vì cô ấy đi ăn muộn hơn giờ đã nói ;; Vì cô ấy không thích cơm ;; Vì hôm nay cô ấy không làm việc # Cô nói 十二点吃饭, nhưng 十二点十分 mới đi được vì bệnh viện đông người.
+?? 李月想吃米饭。 :: Đ # Đoạn 2: 我想吃米饭和中国菜.
+?= Từ lúc Lý Nguyệt hỏi giờ đến lúc hai người đi ăn là bao nhiêu phút? Gõ bằng chữ Hán. => 二十分 / 二十 / 二十分钟 # Hỏi giờ lúc 十一点五十分, đi ăn lúc 十二点十分: 20 phút.
+?~ 王方几点去医院工作？ => 八点。 :: [八点|8点] # Đoạn 1: 她八点去医院工作.
+?~ Lúc Lý Nguyệt hỏi giờ, đồng hồ chỉ mấy giờ? Trả lời bằng tiếng Trung. => 十一点五十分。 :: [十一点|11点] [五十|50] # Đoạn 2: 现在十一点五十分.
+S 我吃饭十二点。 => 我十二点吃饭。 / 十二点我吃饭。 # Thời gian đứng TRƯỚC động từ, không để cuối câu như tiếng Việt.
+S 她在医院中午吃饭。 => 她中午在医院吃饭。 / 中午她在医院吃饭。 # Có cả thời gian và nơi chốn: thời gian (中午) đứng trước nơi chốn (在医院).
+S 现在几点吗？ => 现在几点？ # Câu có 几 đã là câu hỏi, không thêm 吗.
+V Đặt câu hỏi cho phần giờ (dùng 几点) :: 王方中午十二点吃饭。 => 王方中午几点吃饭？ / 王方几点吃饭？ # Thay 十二点 bằng 几点, giữ nguyên vị trí trước động từ.
+V Đưa thời gian lên đầu câu :: 谢朋十点去商店。 => 十点谢朋去商店。 # Thời gian có thể đứng đầu câu hoặc sau chủ ngữ, nhưng luôn trước động từ.
+T Bây giờ là chín giờ mười lăm phút. => 现在九点十五分。 / 现在是九点十五分。 # Giờ trước, phút sau: 九点十五分.
+T Buổi trưa bố bạn ăn cơm ở đâu? => 你爸爸中午在哪儿吃饭？ / 中午你爸爸在哪儿吃饭？ # 中午 (thời gian) trước 在哪儿 (nơi chốn), rồi mới đến 吃饭.
+T Mười hai giờ trưa, mẹ tôi ăn cơm ở nhà. => 中午十二点我妈妈在家吃饭。 / 我妈妈中午十二点在家吃饭。 # Thời gian 中午十二点 trước nơi chốn 在家; cả hai đứng trước 吃饭.
+T Tạ Bằng mấy giờ đi làm? => 谢朋几点去工作？ / 谢朋几点工作？ # 几点 đứng trước động từ.
+W Viết về một ngày của em: mấy giờ đi học, mấy giờ ăn trưa, ăn ở đâu, bây giờ là mấy giờ. :: 现在,点,分,中午,吃饭,在
+
+#11.2
+G 王方的儿子什么[时候|shíhou]回中国？
+G 大卫中午不[回|huí]家吃饭。
+G [我们|wǒmen]下午去商店买杯子。
+G 谢朋想看中国[电影|diànyǐng]。
+G 李月[星期|xīngqī]五回学校。
+G 王方的女儿在我们[前面|qiánmiàn]。
+C 李月：爸爸，你什么[时候]回家？　爸爸：下午六点。　李月：[我们]七点去看[电影]，好吗？　爸爸：好。你想看什么电影？　李月：中国电影。　爸爸：好，我六点[回]家，我们六点二十[分]去。 || 本,坐
+X 我们/星期六/去/看/电影 = 星期六/我们/去/看/电影 # Thời gian 星期六 trước động từ; 去 + 看电影 (đi làm gì).
+X 王方/什么时候/回/医院 # 什么时候 đứng trước động từ 回, không để cuối câu như “khi nào” trong tiếng Việt.
+X 大卫/想/和/我们/去/看/电影 # 想 đứng đầu cụm động từ; 和我们 đứng trước 去看电影.
+X 谢朋/下午/几点/回/家 = 下午/谢朋/几点/回/家 # 下午几点 là thời gian, đứng trước 回家.
+D Đi xem phim
+¶ 李月和大卫是同学。星期五下午，李月问大卫：“我们什么时候去看电影？”大卫说：“星期六下午三点，好吗？”李月说：“对不起，三点我在商店工作，五点四十分能去。”大卫说：“好，那我们六点去看电影。”
+¶ 星期六，李月五点三十分回家，她妈妈在家做菜。李月说：“妈妈，我和大卫去看电影，我不在家吃饭。”妈妈问：“你什么时候回家？”李月说：“九点。”
+? 他们几点去看电影？ :: *六点 ;; 三点 ;; 五点四十分 # Đoạn 1: cuối cùng hẹn 我们六点去看电影. 三点 Lý Nguyệt bận, 五点四十分 là giờ sớm nhất cô có thể đi.
+? Vì sao Lý Nguyệt không đi xem phim lúc ba giờ được? :: *Vì lúc đó cô ấy làm việc ở cửa hàng ;; Vì lúc đó cô ấy ăn cơm ở nhà ;; Vì cô ấy không thích phim # Đoạn 1: 三点我在商店工作.
+?? 星期六李月在家吃饭。 :: S # Đoạn 2: 我不在家吃饭 — cô đi xem phim với Đại Vệ.
+?= Thứ Bảy Lý Nguyệt ở nhà bao nhiêu phút rồi mới đi xem phim? Gõ bằng chữ Hán. => 三十分 / 三十 / 三十分钟 # Về nhà 五点三十分, đi xem phim lúc 六点: 30 phút.
+?~ Lý Nguyệt nói với mẹ mấy giờ cô sẽ về? Trả lời bằng tiếng Trung. => 九点。 :: [九点|9点] # Đoạn 2: 你什么时候回家？——九点.
+?~ Lúc Lý Nguyệt về, mẹ cô đang làm gì? Trả lời bằng tiếng Trung. => 她在家做菜。 :: [做菜|做饭] # Đoạn 2: 她妈妈在家做菜.
+S 你们去美国什么时候？ => 你们什么时候去美国？ # Tiếng Việt để “khi nào” ở cuối, tiếng Trung đặt 什么时候 TRƯỚC động từ.
+S 我看电影中国。 => 我看中国电影。 # Từ bổ nghĩa 中国 đứng trước danh từ 电影 (phim Trung Quốc → 中国电影).
+S 你们什么时候去商店吗？ => 你们什么时候去商店？ # Đã có 什么时候 thì không thêm 吗.
+V Đặt câu hỏi với 什么时候 :: 大卫星期五回美国。 => 大卫什么时候回美国？ # Thay 星期五 bằng 什么时候, vẫn đặt trước 回.
+V Thay 我和李月 bằng một đại từ :: 我和李月明天去商店。 => 我们明天去商店。 / 明天我们去商店。 # 我 + người khác = 我们.
+T Chúng tôi muốn xem phim Trung Quốc. => 我们想看中国电影。 # 想 + 看 + 中国电影.
+T Thứ Năm con trai cô ấy về nhà. => 她儿子星期四回家。 / 星期四她儿子回家。 / 她的儿子星期四回家。 / 星期四她的儿子回家。 # Thời gian 星期四 trước động từ 回家.
+T Mấy giờ chúng ta đi xem phim? => 我们几点去看电影？ # 几点 đứng trước 去看电影.
+T Khi nào Vương Phương có thể về nhà? => 王方什么时候能回家？ # 什么时候 trước 能; 能 trước 回家.
+W Viết tin nhắn rủ bạn đi xem phim: hẹn ngày nào, mấy giờ đi, mấy giờ về nhà. :: 什么时候,回,我们,电影,点,去
+
+#11.3
+G 大卫[住|zhù]在学校前面。
+G 王方下午五点[前|qián]回医院。
+G 大卫的爸爸妈妈住在[美国|Měiguó]。
+G 我们星期三去北京，[星期|xīngqī]六回家。
+G 你想[什么|shénme]时候去看电影？
+G 谢朋的女儿住在[哪儿|nǎr]？
+C 王方：李月，你[住]在哪儿？　李月：我住在学校[里]。　王方：你什么[时候]回家？　李月：星期五。我想五点[前]回家，我妈妈做菜。　王方：你家[有]几口人？　李月：四口。 || 本,喝
+X 大卫/住/在/医院/后面 # 住在 + nơi chốn: sống ở đâu; 医院后面 = phía sau bệnh viện.
+X 我/六点/前/回/家 = 六点/前/我/回/家 # 六点前 (trước sáu giờ) là thời gian, đứng trước 回家.
+X 你/爸爸/住/在/北京/吗 # 住在北京 + 吗 hỏi có/không.
+X 星期五/前/我们/能/回/学校 = 我们/星期五/前/能/回/学校 # 星期五前 đứng đầu câu hoặc sau chủ ngữ; 能 đứng trước động từ 回.
+D Đi Bắc Kinh
+¶ 大卫是美国人，他住在学校里。他的中国朋友谢朋住在北京。
+¶ 大卫想星期二去北京看谢朋。谢朋问：“你想在我家住几天？”大卫说：“住三天，我星期五前回学校。”谢朋说：“好！我家前面有一个商店，商店里的菜很好吃。”
+¶ 星期二下午，大卫去北京。星期四下午，大卫回学校。
+? 谢朋住在哪儿？ :: *北京 ;; 学校里 ;; 美国 # Đoạn 1: 谢朋住在北京. Đại Vệ mới là người ở trong trường.
+? Đại Vệ về trường lúc nào? :: *Chiều thứ Năm ;; Thứ Sáu ;; Chiều thứ Ba # Đoạn 3: 星期四下午，大卫回学校 — trước thứ Sáu như anh đã nói.
+?? 谢朋家前面有一个商店。 :: Đ # Đoạn 2: 我家前面有一个商店.
+?= Đại Vệ định ở nhà Tạ Bằng mấy ngày? Gõ bằng chữ Hán. => 三天 / 三 # Đoạn 2: 住三天.
+?~ 大卫什么时候去北京？ => 星期二下午。 :: [星期二] # Đoạn 3: 星期二下午，大卫去北京.
+?~ Tạ Bằng nói món ăn ở cửa hàng trước nhà thế nào? Trả lời bằng tiếng Trung. => 很好吃。 :: [好吃] # Đoạn 2: 商店里的菜很好吃.
+S 我在住北京。 => 我住在北京。 / 我在北京住。 # Nói nơi sống: 住在 + nơi chốn (hoặc 在 + nơi chốn + 住), không đặt 在 trước 住 rồi nối thẳng nơi chốn.
+S 前星期五我回家。 => 星期五前我回家。 / 我星期五前回家。 # “Trước thứ Sáu” là 星期五前: 前 đứng SAU mốc thời gian, ngược với tiếng Việt.
+S 大卫想住四天在北京。 => 大卫想在北京住四天。 # Nơi chốn 在北京 đứng trước động từ 住; số ngày 四天 đứng sau động từ.
+V Thêm “trước sáu giờ” vào câu :: 爸爸回家。 => 爸爸六点前回家。 / 六点前爸爸回家。 # 六点前 là thời gian, đặt trước động từ 回家.
+V Đặt câu hỏi cho nơi ở (dùng 哪儿) :: 王方住在医院后面。 => 王方住在哪儿？ # Thay 医院后面 bằng 哪儿: 住在哪儿.
+T Đại Vệ sống ở Bắc Kinh, không sống ở Mỹ. => 大卫住在北京，不住在美国。 / 大卫在北京住，不在美国住。 # 住在 + nơi chốn; phủ định đặt 不 trước 住.
+T Tôi về nhà ăn cơm trước mười hai giờ. => 我十二点前回家吃饭。 / 十二点前我回家吃饭。 # 十二点前 đứng trước 回家吃饭, không để cuối câu.
+T Con trai bà ấy sống ở phía sau trường học. => 她儿子住在学校后面。 / 她的儿子住在学校后面。 # 住在 + 学校后面.
+T Trước thứ Ba bạn có thể về nhà không? => 你星期二前能回家吗？ / 星期二前你能回家吗？ # 星期二前 là thời gian, đứng trước 能回家.
+W Viết về nơi em sống: em sống ở đâu, gần đó có gì, cuối tuần mấy giờ em về nhà. :: 住,前,回,家,点,星期

@@ -1,0 +1,99 @@
+% ten: 王方 谢朋 李月 大卫
+#9.1
+G 这是谁的[猫|māo]？是王方的吗？
+G 李月的[小|xiǎo]狗今年三岁了。
+G 王方的女儿想买一个小[椅子|yǐzi]。
+G 大卫今天不[在|zài]学校，他在家。
+G 你看，你的杯子在[那儿|nàr]！
+G 妈妈，大卫家有[狗|gǒu]吗？
+C 李月：大卫，你的狗[在]家吗？　大卫：不在家，在我朋友[那儿]。　李月：你朋友是[谁]？　大卫：是王方。　李月：王方家有[猫]吗？　大卫：有，她的猫很[小]。 || 多少,写
+X 大卫/的/小/猫/在/那儿 # 大卫的小猫 là chủ ngữ (的 nối người sở hữu với vật); 在 + 那儿 nói con mèo ở đằng kia.
+X 王方/今天/不/在/学校 = 今天/王方/不/在/学校 # Thời gian 今天 đứng trước hoặc sau chủ ngữ; 不 đặt ngay trước 在.
+X 那/是/李月/的/椅子 # 那 làm chủ ngữ, 是 + 李月的椅子 (người sở hữu + 的 + vật).
+X 你/家/有/狗/吗 # 你家 + 有 + 狗 là câu “có”; thêm 吗 cuối câu thành câu hỏi có/không.
+D Con mèo của Lý Nguyệt
+¶ 李月家有猫，猫很小，今年一岁。王方家有狗，狗很大，今年五岁了。
+¶ 星期六下午，李月去王方家写汉字。王方问：“李月，你的猫呢？在家吗？”李月说：“不在家。我妈妈今天去商店买杯子，猫在妈妈那儿。”
+¶ 王方的狗不想吃米饭，想吃李月的菜。李月说：“对不起，小狗，这是我的菜！”
+? Chiều thứ Bảy, con mèo của Lý Nguyệt ở đâu? :: *Ở chỗ mẹ Lý Nguyệt ;; Ở nhà Lý Nguyệt ;; Ở nhà Vương Phương # Đoạn 2: Lý Nguyệt nói mèo 不在家, mà ở chỗ mẹ (在妈妈那儿).
+? Vì sao Lý Nguyệt nói 对不起 với con chó? :: *Vì cô ấy không cho chó ăn món của mình ;; Vì cô ấy làm mất con mèo ;; Vì cô ấy đến nhà Vương Phương muộn # Đoạn 3: con chó muốn ăn món của Lý Nguyệt; cô nói “xin lỗi, đây là món của tớ”, tức là không cho nó ăn.
+?? 王方的狗很小。 :: S # Đoạn 1: 王方家有狗，狗很大. Con nhỏ là mèo của Lý Nguyệt.
+?= Con chó lớn hơn con mèo mấy tuổi? Gõ bằng chữ Hán. => 四岁 / 四 # Chó 五岁, mèo 一岁: 5 − 1 = 4 tuổi.
+?~ 星期六下午李月去王方家做什么？ => 她去写汉字。 :: [写] # Đoạn 2: 李月去王方家写汉字; câu trả lời cần có động từ 写.
+?~ Hôm nay mẹ Lý Nguyệt đi đâu, làm gì? Trả lời bằng tiếng Trung. => 她去商店买杯子。 :: [商店] [杯子] # Đoạn 2: 我妈妈今天去商店买杯子.
+S 李月今天学校。 => 李月今天在学校。 / 今天李月在学校。 # Nói ai ở đâu phải có động từ 在: người + 在 + nơi chốn; tiếng Việt “ở” không được bỏ.
+S 她想买椅子小。 => 她想买小椅子。 / 她想买一个小椅子。 # Tính từ 小 đứng TRƯỚC danh từ (小椅子), ngược với tiếng Việt “ghế nhỏ”.
+S 那是椅子我的。 => 那是我的椅子。 # “Ghế của tôi” trong tiếng Trung là 我的椅子: người sở hữu + 的 đứng trước vật.
+V Viết câu phủ định (dùng 不在) :: 王方的狗在家。 => 王方的狗不在家。 # Phủ định của 在 là 不在; 不 đứng ngay trước 在.
+V Đặt câu hỏi xem con mèo nhỏ đó là của ai (dùng 谁) :: 那是李月的小猫。 => 那是谁的小猫？ # Thay 李月 bằng 谁, giữ 的: 谁的小猫 = mèo nhỏ của ai; có 谁 thì không thêm 吗.
+T Con chó của Đại Vệ ở đằng kia. => 大卫的狗在那儿。 # “Ở đằng kia” là 在那儿; 大卫的狗 làm chủ ngữ.
+T Hôm nay mẹ tôi không ở nhà. => 今天我妈妈不在家。 / 我妈妈今天不在家。 # 不在家 = không ở nhà; thời gian 今天 đứng đầu câu hoặc sau chủ ngữ.
+T Cái ghế đó bao nhiêu tiền? => 那个椅子多少钱？ # “Cái ghế đó” là 那个椅子; hỏi giá dùng 多少钱 ở cuối.
+T Đây là con mèo nhỏ của ai? => 这是谁的小猫？ # 这是 + 谁的 + 小猫; 小 đứng trước 猫.
+W Viết về con vật ở nhà em hoặc nhà bạn em: con gì, mấy tuổi, to hay nhỏ, bây giờ đang ở đâu. :: 猫,狗,小,在,那儿,椅子
+
+#9.2
+G 你女儿在[哪儿|nǎr]读书？
+G 王方的儿子是[医生|yīshēng]。
+G 李月的妈妈在[医院|yīyuàn]工作。
+G 我[儿子|érzi]今年十九岁，他在北京读书。
+G 王方的书在大卫的杯子[下面|xiàmiàn]。
+G 谢朋在商店[工作|gōngzuò]，他不是老师。
+C 大卫：王方，你在哪儿[工作]？　王方：我在[医院]工作，我是[医生]。　大卫：你[儿子]呢？　王方：他在学校，他是学生。　大卫：我的汉语书呢？　王方：在椅子[下面]。 || 写,多少
+X 王方/的/儿子/在/医院/工作 # Câu “làm việc ở đâu”: chủ ngữ + 在 + nơi chốn + 工作; 在医院 đứng trước động từ.
+X 你/妈妈/在/哪儿/工作 # Hỏi nơi làm việc: 在 + 哪儿 + 工作; có 哪儿 thì không thêm 吗.
+X 我/的/汉语书/在/椅子/下面 # Vị trí: danh từ 椅子 + phương vị từ 下面 (dưới ghế), ngược với tiếng Việt.
+X 谢朋/的/儿子/在/哪儿/读书 # 在哪儿 đứng trước động từ 读书 để hỏi con trai Tạ Bằng học ở đâu.
+D Ở bệnh viện
+¶ 王方是医生，她在北京的一个医院工作。她有一个儿子，今年二十岁，在美国读书。
+¶ 星期一下午，大卫去医院看王方。王方问：“大卫，你在哪儿工作？”大卫说：“我在学校工作，我是老师。你儿子呢？他是医生吗？”王方说：“不是，他是学生。他想做医生。”
+¶ 大卫想喝茶。王方说：“茶在那儿，杯子在椅子下面。”
+? 王方在哪儿工作？ :: *在医院 ;; 在学校 ;; 在美国 # Đoạn 1: 她在北京的一个医院工作. Trường học là chỗ làm của Đại Vệ, Mỹ là nơi con trai cô học.
+? Con trai Vương Phương bây giờ làm gì? :: *Đi học ở Mỹ ;; Làm bác sĩ ở Bắc Kinh ;; Làm thầy giáo ở trường # Đoạn 1 và 2: 在美国读书, 他是学生; cậu chỉ MUỐN làm bác sĩ (想做医生).
+?? 大卫是医生。 :: S # Đoạn 2: 我在学校工作，我是老师. Đại Vệ là giáo viên.
+?= Con trai Vương Phương năm nay bao nhiêu tuổi? Gõ bằng chữ Hán. => 二十岁 / 二十 # Đoạn 1: 今年二十岁.
+?~ 大卫在哪儿工作？ => 他在学校工作。 :: [学校] # Đoạn 2: 我在学校工作.
+?~ Cái cốc ở đâu? Trả lời bằng tiếng Trung. => 杯子在椅子下面。 :: [椅子] [下面] # Đoạn 3: 杯子在椅子下面.
+S 我妈妈工作在医院。 => 我妈妈在医院工作。 # Tiếng Việt nói “làm việc ở bệnh viện”; tiếng Trung đặt 在 + nơi chốn TRƯỚC động từ: 在医院工作.
+S 你儿子在哪儿工作吗？ => 你儿子在哪儿工作？ # Câu đã có từ để hỏi 哪儿 thì không thêm 吗.
+S 书在下面椅子。 => 书在椅子下面。 # Phương vị từ 下面 đứng SAU danh từ: 椅子下面 (dưới ghế).
+V Đặt câu hỏi cho nơi làm việc (dùng 哪儿) :: 王方的儿子在美国工作。 => 王方的儿子在哪儿工作？ # Thay 美国 bằng 哪儿, giữ nguyên trật tự 在 + 哪儿 + 工作.
+V Viết câu phủ định :: 谢朋的女儿在医院工作。 => 谢朋的女儿不在医院工作。 # 不 đứng trước 在 + nơi chốn, không đặt trước 工作.
+T Con gái cô ấy làm việc ở cửa hàng nào? => 她女儿在哪个商店工作？ / 她的女儿在哪个商店工作？ # “Cửa hàng nào” là 哪个商店; 在哪个商店 đứng trước 工作.
+T Mẹ Đại Vệ làm việc ở Mỹ, bà ấy là bác sĩ. => 大卫的妈妈在美国工作，她是医生。 / 大卫妈妈在美国工作，她是医生。 # 在美国 đứng trước 工作; vế sau dùng 是 nói nghề.
+T Sách tiếng Trung của bạn ở dưới cái cốc của tôi. => 你的汉语书在我的杯子下面。 # 在 + 我的杯子下面; phương vị từ 下面 đứng sau danh từ.
+T Hôm nay Tạ Bằng không ở nhà, anh ấy ở bệnh viện. => 今天谢朋不在家，他在医院。 / 谢朋今天不在家，他在医院。 # 不在家 = không ở nhà; 在医院 = ở bệnh viện.
+W Viết về công việc của người thân: ai, làm nghề gì, làm việc ở đâu. :: 在,哪儿,工作,医院,医生,儿子
+
+#9.3
+G 大卫的[爸爸|bàba]是美国人，他是老师。
+G 我的杯子[呢|ne]？不在椅子下面。
+G 王方的爸爸今天在[家|jiā]吗？
+G 你爸爸[在|zài]哪个医院工作？
+G 爸爸，你的[医生|yīshēng]朋友叫什么名字？
+G 这个杯子是[谁|shéi]的？是爸爸的吗？
+C 谢朋：李月，你[爸爸]在家吗？　李月：不在家。　谢朋：他在哪儿[呢]？　李月：他在[医院]，他是医生。　谢朋：你[妈妈]呢？　李月：她在商店，她想[买]杯子。 || 椅子,多少
+X 你/爸爸/在/哪儿/呢 # Hỏi “bố bạn đâu rồi”: 在哪儿 + 呢 ở cuối cho mềm câu hỏi.
+X 我/爸爸/不/在/医院/工作 # 不 đứng trước 在医院; nói về người thân thì 我爸爸 không cần 的.
+X 大卫/的/爸爸/会/说/汉语 # 会 + 说 + 汉语: biết nói tiếng Trung; 会 đứng trước động từ.
+X 爸爸/想/去/商店/买/茶 # 想 đứng trước 去; 去商店 (đi đến đâu) rồi mới 买茶 (làm gì).
+D Bố đâu rồi?
+¶ 李月的爸爸是医生，他在医院工作。李月的妈妈是老师，她在学校工作。
+¶ 今天下午，王方去李月家。王方问：“你爸爸在家吗？”李月说：“不在家，他在医院呢。”王方问：“你妈妈呢？”李月说：“她今天不在学校，她在商店买茶。”
+¶ 王方想看李月爸爸的书。李月说：“爸爸的书在那儿，椅子下面有很多。”
+? Mẹ Lý Nguyệt làm việc ở đâu? :: *Trường học ;; Cửa hàng ;; Bệnh viện # Đoạn 1: 她在学校工作. Hôm nay bà chỉ đi cửa hàng mua trà, không phải làm việc ở đó.
+? Vương Phương muốn xem gì? :: *Sách của bố Lý Nguyệt ;; Sách của mẹ Lý Nguyệt ;; Cái cốc của Lý Nguyệt # Đoạn 3: 王方想看李月爸爸的书.
+?? 李月的爸爸今天在家。 :: S # Đoạn 2: 不在家，他在医院呢.
+?= Chiều nay mẹ Lý Nguyệt ở đâu? Gõ bằng chữ Hán. => 商店 / 在商店 # Đoạn 2: 她在商店买茶.
+?~ 李月的妈妈想买什么？ => 她想买茶。 :: [茶] # Đoạn 2: 她在商店买茶.
+?~ Bố Lý Nguyệt làm việc ở đâu? Trả lời bằng tiếng Trung. => 他在医院工作。 :: [医院] # Đoạn 1: 他在医院工作.
+S 爸爸我是医生。 => 我爸爸是医生。 / 我的爸爸是医生。 # “Bố tôi” trong tiếng Trung là 我爸爸: người sở hữu đứng trước.
+S 王方的爸爸是在北京。 => 王方的爸爸在北京。 # Nói ai ở đâu chỉ dùng 在, không thêm 是 như chữ “là”.
+S 那是爸爸书。 => 那是爸爸的书。 # Vật của ai phải có 的: 爸爸的书; chỉ người thân (我爸爸) mới bỏ được 的.
+V Rút gọn câu hỏi thứ hai bằng 呢 :: 李月在家吗？王方在家吗？ => 李月在家吗？王方呢？ # Câu hỏi giống câu trước thì chỉ cần danh từ + 呢 (còn … thì sao).
+V Đặt câu hỏi “ai làm việc ở bệnh viện” (dùng 谁) :: 李月的爸爸在医院工作。 => 谁在医院工作？ # Thay chủ ngữ 李月的爸爸 bằng 谁; trật tự câu giữ nguyên.
+T Bố tôi không làm việc ở trường học. => 我爸爸不在学校工作。 / 我的爸爸不在学校工作。 # 不 đặt trước 在学校, cả cụm đứng trước 工作.
+T Bố của Vương Phương đâu rồi? => 王方的爸爸呢？ / 王方的爸爸在哪儿{呢|}？ # “… đâu rồi?” dùng danh từ + 呢, hoặc 在哪儿呢.
+T Bố tôi muốn mua một cái cốc nhỏ. => 我爸爸想买一个小杯子。 / 我的爸爸想买一个小杯子。 # 想 + 买; 一个 + 小杯子, tính từ 小 trước danh từ.
+T Hôm nay bố cô ấy ở bệnh viện. => 今天她爸爸在医院。 / 她爸爸今天在医院。 / 今天她的爸爸在医院。 / 她的爸爸今天在医院。 # 在医院 = ở bệnh viện; thời gian đứng đầu câu hoặc sau chủ ngữ.
+W Viết về bố mẹ em: tên là gì, làm nghề gì, làm việc ở đâu, hôm nay ở đâu. :: 爸爸,妈妈,在,哪儿,工作,呢

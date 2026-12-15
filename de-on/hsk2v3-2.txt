@@ -1,0 +1,131 @@
+#2.1
+G 我坐[公交车|gōngjiāochē]去公司上班。
+G 医院有点儿[远|yuǎn]，我们坐出租车去吧。
+G 下雨了，我们[还是|háishi]打车去吧。
+G 我很想去，[但|dàn]明天我有课。
+G 晚上这儿不太好[打车|dǎchē]。
+G 安妮想去[北京大学|Běijīng Dàxué]学中文。
+C 陈天中：“李文，我们怎么去西安饭店？坐公交车吗？”李文：“[车站]有点儿[远]。现在下雨了，我们[还是]打车去吧。”陈天中：“下雨的时候好[打车]吗？”李文：“不太好打车，[但]我们可以在手机上叫车。” || 次,介绍
+X 我们/还是/坐/公交车/去/吧 = 还是/我们/坐/公交车/去/吧 # 还是……吧: đề nghị cách tốt hơn; 还是 đứng trước hoặc sau chủ ngữ 我们, 吧 ở cuối câu.
+X 这儿/有/去/北京大学/的/公交车/吗 # Định ngữ 去北京大学的 đứng TRƯỚC danh từ 公交车, không để sau như tiếng Việt “xe buýt đi Đại học Bắc Kinh”.
+X 医院/有点儿/远/，/我们/打车/去/吧 # 有点儿 + tính từ (有点儿远); 打车 (cách đi) đứng trước 去.
+X 这儿/晚上/好/打车/吗 = 晚上/这儿/好/打车/吗 # 好 + động từ = dễ làm việc đó: 好打车 (dễ bắt taxi); thời gian 晚上 đứng trước hoặc sau 这儿.
+D 怎么去北京大学
+¶ 星期天上午，安妮和白家月想去北京大学看李文。李文是北京大学的学生，他请她们中午在学校吃饭。饭店的服务员说：“这儿有到北京大学的公交车，但车站有点儿远，坐公交车要一个小时，两块钱。打车要三十分钟，四十块钱。”
+¶ 白家月说：“我们坐公交车去吧，很便宜。”安妮说：“现在已经十点了。李文十一点下课，下课后就来接我们。坐公交车去，到学校就十一点多了。我们还是打车去吧。”白家月说：“好，那我们打车去。”
+¶ 今天下雨，不太好打车。她们十点五十上了出租车，十一点二十到了北京大学。李文说：“没事，我们去吃饭吧！今天的午饭我请你们！”
+? Vì sao lúc đầu Gia Nguyệt muốn đi xe buýt? :: *Vì đi xe buýt rẻ ;; Vì bến xe ở gần ;; Vì trời đang mưa # Đoạn 2: 我们坐公交车去吧，很便宜 — xe buýt chỉ 2 tệ, còn taxi 40 tệ. Bến xe thì hơi xa.
+? Vì sao Annie đề nghị 还是打车去吧? :: *Vì đi xe buýt sẽ đến muộn ;; Vì Annie không thích xe buýt ;; Vì taxi rẻ hơn # Đoạn 2: đã 10 giờ, xe buýt mất 1 tiếng nên đến nơi đã hơn 11 giờ, trong khi Lý Văn 11 giờ tan học ra đón.
+?? Đi xe buýt đến Đại học Bắc Kinh rẻ hơn đi taxi. :: Đ # Đoạn 1: xe buýt 两块钱, taxi 四十块钱.
+?= Hai bạn đến Đại học Bắc Kinh muộn bao nhiêu phút so với giờ Lý Văn tan học? Gõ số phút. => 20 / 二十 / 20分钟 / 二十分钟 / 二十分 # Lý Văn tan học lúc 11 giờ (đoạn 2), hai bạn đến lúc 11 giờ 20 (đoạn 3): muộn 20 phút.
+?~ 李文请她们做什么？ => 他请她们中午在学校吃饭。 :: [吃饭|午饭] # Đoạn 1: 他请她们中午在学校吃饭; cuối bài anh ấy cũng nói 今天的午饭我请你们.
+?~ Đi xe buýt đến Đại học Bắc Kinh mất bao lâu? Trả lời bằng tiếng Trung. => 要一个小时。 :: [一个小时|一小时|六十分钟] # Đoạn 1: 坐公交车要一个小时; taxi thì chỉ 30 phút.
+S 请问，公交车去机场的在哪儿？ => 请问，{去|到}机场的公交车在哪儿？ / 请问，{去|到}机场的公交车在哪里？ # Định ngữ (去机场的) phải đứng TRƯỚC danh từ: 去机场的公交车; tiếng Việt để sau (“xe buýt đi sân bay”) nên hay viết sai.
+S 那个车站是很远。 => 那个车站很远。 / 那个车站有点儿远。 # Vị ngữ là tính từ (远) thì không dùng 是; chỉ cần 很远.
+S 下雨了，我们去打车北京大学吧。 => 下雨了，我们{还是|}打车去北京大学吧。 # 打车 không mang nơi đến phía sau; phải nói 打车 + 去 + nơi: 打车去北京大学.
+V Dùng 还是……吧 để đề nghị cách tốt hơn :: 太远了，我们不要坐公交车，打车去。 => 太远了，我们还是打车去吧。 / 太远了，还是打车去吧。 # 还是 + cách tốt hơn + 吧: 还是打车去吧; bỏ phần “不要坐公交车”.
+V Dùng 但 nối hai câu :: 这件衣服很漂亮。这件衣服有点儿贵。 => 这件衣服很漂亮，但有点儿贵。 / 这件衣服很漂亮，但是有点儿贵。 # 但 (nhưng) đứng đầu vế sau; chủ ngữ 这件衣服 không cần nhắc lại.
+T Xin hỏi, ở đây có xe buýt đi sân bay không? => 请问，{这儿|这里}有{去|到}机场的公交车吗？ # Định ngữ 去机场的 đứng trước 公交车; câu hỏi có/không thêm 吗.
+T Hôm nay trời mưa, chúng ta vẫn nên đi taxi thì hơn. => 今天下雨{了|}，我们还是打车{去|}吧。 / 今天下雨{了|}，还是打车{去|}吧。 # “Vẫn nên … thì hơn” là 还是……吧.
+T Món ăn ở nhà hàng này rất ngon nhưng hơi đắt. => 这{家|个}饭店的菜很好吃，但{是|}有点儿贵。 # “Nhưng” là 但/但是; “hơi đắt” là 有点儿贵 (有点儿 đứng trước tính từ).
+T Anh trai tôi là sinh viên Đại học Bắc Kinh. => {我|我的}哥哥是北京大学的{学生|大学生}。 # Định ngữ 北京大学的 đứng trước 学生.
+W Em muốn đến một nơi khá xa (trường học, bệnh viện…). Viết đoạn ngắn: đi xe buýt thì thế nào, đi taxi thì thế nào, cuối cùng em chọn cách nào và vì sao. :: 公交车,车站,远,打车,还是,但
+
+#2.2
+G 今天的饭菜真好吃[啊|a]！
+G 这家医院有三百多[名|míng]医生。
+G [网上|wǎngshang]说明天会下雨。
+G 他是[外国|wàiguó]人，但他的中文很好。
+G 这[间|jiān]教室很大，能坐一百多人。
+G 这个超市一天能卖一[万|wàn]多个包子。
+C 李文：“安妮，这就是我们的[教室]。”安妮：“教室真大[啊]！能坐多少人？”李文：“能坐八十多人。我们学校有三[万]多名学生，也有很多[外国]学生。”安妮：“你是怎么知道的？”李文：“我是在[网上]看的。” || 间,远
+X 这个/大学/有/三千多/名/外国/学生 # Số ước lượng: 三千多 (hơn ba nghìn), sau đó là lượng từ 名 rồi danh từ 外国学生.
+X 这/是/我/在/网上/买/的 # 是……的 nhấn mạnh nơi chốn: 在网上 đứng trước động từ 买, 的 ở cuối câu.
+X 那边/有/一/间/大/教室 # Lượng từ của phòng là 间: 一间教室; tính từ một chữ 大 đứng ngay trước 教室.
+X 今天/的/北京烤鸭/真/好吃/啊 # Câu cảm thán: 真 + tính từ + 啊 ở cuối câu.
+D 在北京大学
+¶ 中午，李文和安妮、白家月在北京大学里看看。北京大学真大啊！白家月问：“你们学校有多少学生？”李文说：“学生有四万多名。外国学生也很多，我的同学里就有十多个外国人。”
+¶ 他们去看了李文的教室。这间教室很大，能坐一百多个人。现在不是上课的时候，教室里只有几个学生在学习。安妮说：“我也想来这儿学中文！”李文说：“好啊！你可以在网上看看学校的介绍。”
+¶ 下午一点，李文请她们在学校里吃饭。学校的饭菜很便宜，三个人吃了六十多块钱。安妮说：“学校的饭真好吃啊！”白家月说：“明年我们就来这儿学习吧！”
+? Lý Văn có khoảng bao nhiêu bạn học là người nước ngoài? :: *Hơn mười người ;; Hơn một trăm người ;; Hơn bốn vạn người # Đoạn 1: 我的同学里就有十多个外国人; 四万多 là số sinh viên cả trường.
+? Lúc ba người đến xem, trong phòng học có bao nhiêu người? :: Hơn một trăm người ;; *Chỉ vài sinh viên ;; Không có ai # Đoạn 2: phòng ngồi được hơn 100 người, nhưng lúc đó không phải giờ học nên 只有几个学生在学习.
+?? Theo bài, bữa ăn ở trường rất đắt. :: S # Đoạn 3: 学校的饭菜很便宜, ba người chỉ hết hơn 60 tệ.
+?= Ba người ăn trưa hết hơn 60 tệ. Trung bình mỗi người khoảng hơn bao nhiêu tệ? Gõ số. => 20 / 二十 / 二十多 / 20多 / 二十多块 / 二十多块钱 / 20多块 / 二十块 # 六十多 chia cho 3 người: mỗi người hơn 20 tệ (二十多块).
+?~ 安妮想在北京大学做什么？ => 她想来这儿学中文。 :: [学中文|学习|学汉语] # Đoạn 2: Annie nói 我也想来这儿学中文.
+?~ Lý Văn bảo Annie xem giới thiệu của trường ở đâu? Trả lời bằng tiếng Trung. => 在网上看。 :: [网上] # Đoạn 2: 你可以在网上看看学校的介绍.
+S 我们学校有两万名多学生。 => 我们学校有两万多名学生。 # 多 (hơn) đứng ngay sau số 两万, TRƯỚC lượng từ 名: 两万多名学生.
+S 我的同学里有很多国外人。 => 我的同学里有很多外国人。 / 我的同学里有很多外国学生。 # “Người nước ngoài” là 外国人; 国外 nghĩa là “ở nước ngoài”, không ghép với 人.
+S 这件衣服我在网上是买的。 => 这件衣服我是在网上买的。 / 这件衣服是我在网上买的。 # Trong câu 是……的, 是 đứng TRƯỚC phần được nhấn mạnh (在网上), không đặt sát động từ.
+V Dùng 多 để nói số ước lượng (hơn một trăm) :: 这家饭店有一百零三个房间。 => 这家饭店有一百多个房间。 # 一百零三 là hơn một trăm: 一百多 + 个 + 房间.
+V Dùng 真……啊 để cảm thán :: 北京大学很大。 => 北京大学真大啊！ # Cảm thán: 真 + tính từ + 啊; bỏ 很.
+T Trường chúng tôi có hơn hai nghìn sinh viên nước ngoài. => 我们学校有两千多{名|个}外国学生。 # “Hơn hai nghìn” là 两千多, 多 đứng trước lượng từ 名/个.
+T Chiếc điện thoại này tôi mua trên mạng. => 这个手机是我在网上买的。 / 这个手机我是在网上买的。 / 这个手机我在网上买的。 # “Trên mạng” là 在网上, đứng trước động từ 买; nhấn mạnh việc đã xảy ra dùng 是……的.
+T Phòng học này rộng quá! => 这{间|个}教室真大啊！ / 这{间|个}教室太大了！ # Lượng từ của phòng là 间; cảm thán dùng 真……啊 hoặc 太……了.
+T Ngày mai bạn có học ở phòng học này không? => {你明天|明天你}在这{间|个}教室上课吗？ # Nơi chốn 在这间教室 đứng trước động từ 上课.
+W Giới thiệu ngôi trường của em: trường có khoảng bao nhiêu học sinh, có học sinh nước ngoài không, phòng học thế nào, em xem thông tin về trường ở đâu. :: 多,名,外国,教室,网上,啊
+
+#2.3
+G 这儿的电影[票|piào]很便宜。
+G [别|bié]说话，老师来了。
+G 下雨了，你[别|bié]去超市了。
+G 这是妈妈做[的|de]菜，很好吃。
+G 我们买的火车[票|piào]是明天上午的。
+G 去机场还不[到|dào]三十分钟。
+C 陈天中：“李文，这是我在网上买[的]电影[票]，我们晚上去看吧！”李文：“多少钱？”陈天中：“不[到]四十块。”李文：“谢谢！我晚上有课，[但]九点就下课了。”陈天中：“电影是九点半的，你下课[就]来吧。” || 远,名
+X 你/别/在/教室/里/吃/东西 = 在/教室/里/你/别/吃/东西 # 别 (đừng) đứng trước cụm động từ; nơi chốn 在教室里 đứng trước 吃东西.
+X 这/是/姐姐/给/我/买/的/手机 # Định ngữ 姐姐给我买的 đứng trước 手机, có 的 nối.
+X 他们/卖/的/水果/很/便宜 # Cụm 他们卖的 làm định ngữ cho 水果: “hoa quả họ bán”.
+X 一/杯/茶/还/不/到/十/块/钱 # 不到 + số = chưa đến; 还 đứng trước 不到 để nhấn mạnh “còn chưa đến”.
+D 买火车票
+¶ 星期五晚上，陈天中想和李文去西安玩两天。陈天中说：“我在网上看了，明天上午八点有去西安的火车，票是三百多块钱。”李文问：“飞机票呢？”陈天中说：“飞机票有点儿贵，要八百多。我们还是坐火车去吧。”
+¶ 李文说：“好啊！你在网上买吧。”陈天中说：“我买的票是八点的，我们七点就要坐出租车去。”李文说：“七点？太早了！我能七点半起床吗？”陈天中说：“别七点半起床了，六点就起床吧！”
+¶ 星期六早上六点，陈天中给李文打电话，李文还在睡觉。六点二十，李文起床了。他们七点十分上了出租车，七点四十到了车站。陈天中说：“还不到八点，没问题！”他们在火车上吃了早饭，都很高兴。
+? Vì sao hai bạn chọn đi tàu hỏa? :: *Vì vé máy bay đắt hơn ;; Vì tàu hỏa nhanh hơn ;; Vì Lý Văn không thích đi máy bay # Đoạn 1: vé tàu hơn 300 tệ, vé máy bay hơn 800 tệ, 飞机票有点儿贵 nên 还是坐火车去吧.
+? Ai mua vé tàu? :: *Trần Thiên Trung ;; Lý Văn ;; Người phục vụ khách sạn # Đoạn 2: Lý Văn nói 你在网上买吧, rồi Thiên Trung nói 我买的票是八点的.
+?? Sáng thứ Bảy, Lý Văn dậy lúc 6 giờ. :: S # Đoạn 3: 6 giờ Thiên Trung gọi thì Lý Văn vẫn đang ngủ; 六点二十 Lý Văn mới dậy.
+?= Lúc hai bạn đến ga thì còn bao nhiêu phút nữa tàu chạy? Gõ số phút. => 20 / 二十 / 20分钟 / 二十分钟 / 二十分 # Đến ga lúc 7 giờ 40, tàu chạy lúc 8 giờ: còn 20 phút.
+?~ 他们是在哪儿吃的早饭？ => 在火车上吃的。 :: [火车] # Đoạn 3: 他们在火车上吃了早饭.
+?~ Thiên Trung bảo Lý Văn dậy lúc mấy giờ? Trả lời bằng tiếng Trung. => 六点起床。 :: [六点|6点] # Đoạn 2: 别七点半起床了，六点就起床吧.
+S 上课了，你不说话！ => 上课了，{你|}别说话{了|}！ / 上课了，{你|}不要说话{了|}！ # Khuyên/cấm “đừng” phải dùng 别 hoặc 不要; 不 + động từ chỉ là “không làm”, không có nghĩa “đừng”.
+S 这是电影票我买的。 => 这是我买的电影票。 / 这电影票是我买的。 # Định ngữ 我买的 phải đứng TRƯỚC danh từ 电影票; tiếng Việt để sau (“vé xem phim tôi mua”).
+S 我买了的票是明天的。 => 我买的票是明天的。 # Trong định ngữ “động từ + 的” không thêm 了: 我买的票.
+V Dùng 别 thay cho 不要 :: 太晚了，不要给他打电话了。 => 太晚了，别给他打电话了。 / 太晚了，你别给他打电话了。 # 别 = 不要 (đừng), đứng trước động từ; 了 cuối câu giữ nguyên: 别……了.
+V Biến câu đầu thành định ngữ, ghép thành một câu :: 那个人卖水果。他是我爸爸。 => 卖水果的那个人是我爸爸。 / 那个卖水果的人是我爸爸。 # Cụm 卖水果的 đứng trước 人 làm định ngữ: “người bán hoa quả”.
+T Vé xem phim ở đây chưa đến 30 tệ. => 这{儿|里}的电影票{还|}不到三十块{钱|}。 # “Chưa đến” + số là 不到; định ngữ 这儿的 đứng trước 电影票.
+T Bạn đừng mua nữa, tôi đã mua rồi. => {你|}别买了，我已经买了。 # “Đừng … nữa” là 别……了; “đã … rồi” là 已经……了.
+T Đây là bánh bao do mẹ tôi làm. => 这是{我|}妈妈做的包子。 / 这些包子是{我|}妈妈做的。 # Định ngữ 妈妈做的 đứng trước 包子.
+T Chúng ta đừng đi xem phim nữa, ở nhà xem ti vi thôi. => 我们别去看电影了，在家看电视吧。 / 我们还是别去看电影了，在家看电视吧。 / 我们别去看电影了，还是在家看电视吧。 # “Đừng … nữa” là 别……了; đề nghị cách khác dùng 吧 (có thể thêm 还是).
+W Bạn rủ em đi xem phim, nhưng em thấy một cách khác tốt hơn. Viết đoạn hội thoại hoặc tin nhắn: vé mua ở đâu, giá bao nhiêu, em khuyên bạn thế nào. :: 票,别,还是,网上,的,不到
+
+#2.4
+G 你[过来|guòlai]一下，我有事问你。
+G 星期天我们家吃饺子，你也[过来|guòlai]吧！
+G 学校里还有一家[书店|shūdiàn]，书很便宜。
+G 我们有时间还想[再|zài]来北京。
+G 这个电影院不大，[但|dàn]电影票很便宜。
+G 网上说，这个大学有两千多名[外国|wàiguó]学生。
+C 天中，你好！今天我和安妮去了北京大学。我们是[打车]去的，坐公交车要一个多小时。北京大学真大啊！学校里有很多[外国]学生，[教室]也很多。学校里还有一家电影院，电影[票]不到三十块钱。今天我们没看电影，下次有时间再[过来]看。 || 别,名
+X 你/有/时间/就/过来/玩/吧 # 有时间 + 就 + 过来玩: “rảnh thì qua chơi”; 吧 ở cuối câu là lời mời.
+X 饭店/里/还/有/一/家/书店 # 还有 = còn có; lượng từ của cửa hàng là 家: 一家书店.
+X 下次/我们/再/过来/吧 = 我们/下次/再/过来/吧 # 下次 (lần sau) đứng trước hoặc sau chủ ngữ; 再 đứng trước động từ 过来.
+X 这/家/电影院/的/票/不/贵 # 这家电影院的 làm định ngữ cho 票; 不 đứng trước tính từ 贵.
+D 一个好玩儿的星期天
+¶ 今天是星期天，我和安妮去了北京大学。我们是坐公交车去的，车站有点儿远。我们九点上车，在车上坐了五十分钟。北京大学真大啊！学校里有很多外国学生，我们还看见了两个法国人。
+¶ 中午，我们在学校里吃饭。吃饭的时候，一个中国学生问我们：“你们是这儿的学生吧？”安妮说：“不是，我们是来玩的。”他说：“学校里有一家电影院，那儿卖的票很便宜，你们可以去看看。”
+¶ 我们去了那家电影院。电影票只要二十多块钱，但下午的电影已经没有票了。安妮说：“别看了，我们还是回饭店吧。”晚上，我给陈天中打电话，说：“北京大学很好玩儿，下个星期你也过来吧！”
+? Hai bạn đến trường bằng phương tiện gì? :: *Xe buýt ;; Taxi ;; Tàu hỏa # Đoạn 1: 我们是坐公交车去的 — câu 是……的 nhấn mạnh cách đi.
+? Vì sao hai bạn không xem phim? :: *Vì suất chiều đã hết vé ;; Vì vé quá đắt ;; Vì rạp phim ở quá xa # Đoạn 3: vé chỉ hơn 20 tệ, nhưng 下午的电影已经没有票了.
+?? Người sinh viên Trung Quốc đoán đúng rằng hai bạn là sinh viên ở đó. :: S # Đoạn 2: anh ấy hỏi 你们是这儿的学生吧, Annie trả lời 不是，我们是来玩的.
+?= Hai bạn đến Đại học Bắc Kinh lúc mấy giờ? Gõ bằng chữ Hán hoặc số. => 九点五十 / 九点五十分 / 9点50 / 9点50分 / 上午九点五十 / 上午九点五十分 # Lên xe lúc 9 giờ, ngồi xe 50 phút: đến lúc 9 giờ 50.
+?~ 白家月让谁下个星期也去北京大学？ => 陈天中。 :: [陈天中|天中] # Đoạn 3: buổi tối Gia Nguyệt gọi cho Trần Thiên Trung: 下个星期你也过来吧.
+?~ Theo người sinh viên Trung Quốc, vé ở rạp phim của trường thế nào? Trả lời bằng tiếng Trung. => 很便宜。 :: [便宜] # Đoạn 2: 那儿卖的票很便宜.
+S 我们再来北京下次。 => 下次我们再来北京。 / 我们下次再来北京。 # Tiếng Việt để “lần sau” ở cuối, tiếng Trung thì 下次 đứng đầu câu hoặc sau chủ ngữ, trước động từ.
+S 这本书三十块多钱。 => 这本书三十多块{钱|}。 # Số tròn chục + 多 + lượng từ: 三十多块, không nói 三十块多.
+S 这儿的人真多吗！ => 这{儿|里}的人真多啊！ # Câu cảm thán dùng 啊 ở cuối; 吗 chỉ dùng cho câu hỏi.
+V Dùng 过来 :: 请你到这儿来一下。 => 请你过来一下。 / 你过来一下。 # 过来 = qua đây, đến chỗ người nói; thay cho 到这儿来.
+V Dùng định ngữ “động từ + 的”, ghép thành một câu :: 我在超市买了水果。水果很好吃。 => 我在超市买的水果很好吃。 # Cụm 我在超市买的 đứng trước 水果 làm định ngữ; không giữ 了.
+T Lần sau chúng tôi còn muốn đến đây xem phim. => {我们下次|下次我们}还想{再|}{过来|来}看电影。 # “Lần sau” 下次 đứng trước động từ; “còn muốn” là 还想.
+T Thầy Vương, thầy có thể qua đây một chút không ạ? => 王老师，您{能|可以}过来一下吗？ # “Qua đây” là 过来, 一下 đứng sau động từ; nói với thầy dùng 您.
+T Trong trường có một nhà hàng, đồ ăn rất rẻ. => 学校里有一家饭店，{菜|饭菜|饭}很便宜。 / 学校里有一家饭店，那儿的{菜|饭菜|饭}很便宜。 # “Một nhà hàng” là 一家饭店 (lượng từ 家).
+T Chiếc áo mà bạn mua rất đẹp. => 你买的{那件|这件|}衣服很{漂亮|好看}。 # Định ngữ 你买的 đứng trước 衣服.
+W Viết tin nhắn kể cho bạn về một nơi em mới đến thăm (trường học, công viên…): em đi bằng gì, ở đó có gì, vé giá bao nhiêu, rủ bạn lần sau cùng qua đó. :: 过来,真,多,票,还是,的

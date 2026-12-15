@@ -2987,10 +2987,9 @@
     if (!box) {
       box = document.createElement('div');
       box.id = 'hubXemThu';
+      var q = document.getElementById('hubQuickWrap');
+      q.parentNode.insertBefore(box, q);
     }
-    // Cau HOI chon cap thi dat tren lo trinh; dong nhac "dang xem thu" nam duoi, khoi choan cho
-    var q = document.getElementById(xt && xt.kieu === 'hoi' ? 'lessonPath' : 'hubQuickWrap');
-    q.parentNode.insertBefore(box, q);
     if (!xt) { box.hidden = true; box.innerHTML = ''; return; }
     var moi = rsEsc(PRACTICE_LEVEL_LABEL[levelId] || levelId), cu = rsEsc(PRACTICE_LEVEL_LABEL[xt.cap] || xt.cap);
     box.hidden = false;
@@ -3061,8 +3060,6 @@
 
     var grid = $('#hubTileGrid');
     grid.innerHTML = '';
-    $('#lessonHub').classList.toggle('co-den', pathEnabled(lesson));
-    veHubVien();
     if (pathEnabled(lesson)) {
       grid.hidden = true;
       renderLessonPath(levelId, lesson);
@@ -3071,7 +3068,7 @@
     }
     grid.hidden = false;
     $('#lessonPath').hidden = true;
-    $('#lpCando').innerHTML = '';
+    if (document.getElementById('lpCando')) document.getElementById('lpCando').innerHTML = '';
     $('.hub-progress-label').textContent = 'Tiến độ tổng';
     tabIds.forEach(function (tabId) {
       var def = HUB_TAB_DEFS[tabId];
@@ -3283,70 +3280,13 @@
     return ps.length; // xong het
   }
 
-  // Cac den cua bai (bo buoc bai khong co noi dung); i = so thu tu goc trong pathStepsOf
-  function denBuoc(lesson) {
-    return pathStepsOf(lesson).map(function (s, i) {
-      var xong = pathStepDone(lesson, s);
-      return { i: i, key: s.key, title: s.title, min: s.min, xong: xong, thu: xong ? '' : pathStepRetry(lesson, s),
-        dang: !xong && rsHasPrefix(lesson, HUB_RESUME_PREFIX[s.key] || [s.key]), sgk: s.key === 'game' && coBaiTapSgk(lesson), bo: pathStepSkipped(lesson, s) };
-    }).filter(function (b) { return !b.bo; });
-  }
-  // Vien "ngay lien" + "sao" o goc tren (sao lay tu su kien hw:stars cua widgets.js)
-  var hubSaoTong = null;
-  window.addEventListener('hw:stars', function (e) {
-    var d = e.detail || {}, moi = d.loggedIn && d.ready ? (Number(d.total) || 0) : null;
-    if (moi !== hubSaoTong) { hubSaoTong = moi; veHubVien(); }
-  });
-  function veHubVien() {
-    var el = $('#hubVien');
-    if (!el) return;
-    var chuoi = computeStreak(readJSON(STORAGE_KEYS.studyDays, []));
-    el.innerHTML = (chuoi ? '<span class="dl-vien"><img src="/images/game/kt-flame.svg" alt="" width="20" height="20">' + chuoi + ' ngày liền</span>' : '') +
-      (hubSaoTong ? '<span class="dl-vien"><img src="/images/game/kt-star.svg" alt="" width="20" height="20">' + hubSaoTong + ' sao</span>' : '');
-  }
-
-  // Buoc VUA xong ma chua khoe: bam "Tiep tuc" (hoac xong Khoi dong / Tu moi thi tu hien) -> man "Vua thap them 1 den"
-  var denMoi = {}; // "url|buoc" -> true
-  function hienThapDen(xemLai) {
-    var st = pathState;
-    if (!st) return;
-    var step = pathStepsOf(st.lesson)[st.idx], khoa = st.lesson.fullPageUrl + '|' + step.key;
-    delete denMoi[khoa];
-    $('#pathBar').classList.remove('den-moi');
-    var buoc = denBuoc(st.lesson), d = getLessonScores(st.lesson)[step.key] || {};
-    var chua = buoc.filter(function (b) { return !b.xong; });
-    var sau = chua.filter(function (b) { return b.i > st.idx; })[0] || chua[0] || null;
-    var coDiem = ['warmup', 'vocab', 'grammar'].indexOf(step.key) >= 0 && d.total > 0;
-    window.DenLong.thap({
-      buoc: buoc, vua: step.key, sau: sau, xemLai: xemLai,
-      dung: coDiem ? Number(d.correct) || 0 : 0, tong: coDiem ? d.total : 0,
-      chuoi: computeStreak(readJSON(STORAGE_KEYS.studyDays, [])), sao: saoHomNay,
-      tiep: function () {
-        if (sau) openPathStep(st.levelId, st.lesson, sau.i);
-        else { pathState = null; updatePathBar(); showResultsPractice(st.levelId, st.lesson); }
-      },
-      nghi: function () { denMoi[khoa] = true; pathState = null; updatePathBar(); showLessonHub(st.levelId, st.lesson); }
-    });
-    if (typeof sfxQueue === 'function') { try { sfxQueue('correct'); } catch (e) { /* bo qua */ } }
-    phaoGiay();
-  }
-  function tuHienThapDen(khoa) {
-    setTimeout(function () {
-      var st = pathState;
-      if (!st || !denMoi[khoa]) return;
-      var step = pathStepsOf(st.lesson)[st.idx], sec = document.getElementById(step.section), dk = document.getElementById('authModal');
-      if (st.lesson.fullPageUrl + '|' + step.key !== khoa || !sec || sec.hidden || (dk && dk.classList.contains('is-open'))) return;
-      hienThapDen(true);
-    }, 1800);
-  }
-
   function renderLessonPath(levelId, lesson) {
     // Chua biet bai co phan Khoi dong khong -> kiem truoc roi moi ve (khoi nhay tu 8 buoc xuong 7)
     if (!(lesson.fullPageUrl in kdMap())) {
       var cho = $('#lessonPath');
       cho.hidden = false;
-      cho.innerHTML = '<p style="color:var(--color-gray-500);margin:8px 4px;">Đang tải lộ trình…</p>';
-      $('#lpCando').innerHTML = '';
+      cho.innerHTML = '<li class="lp-step"><p style="color:var(--color-gray-500);margin:8px 4px;">Đang tải lộ trình…</p></li>';
+      if (document.getElementById('lpCando')) document.getElementById('lpCando').innerHTML = '';
       kiemKhoiDong(lesson).then(function () {
         if (!$('#lessonHub').hidden && currentHubLesson === lesson) renderLessonPath(levelId, lesson);
       });
@@ -3354,6 +3294,11 @@
     }
     var cur = pathCurrentIndex(lesson);
     var ps = pathStepsOf(lesson);
+    var doneCount = ps.filter(function (s) { return pathStepDone(lesson, s); }).length;
+    var pct = Math.round(doneCount / ps.length * 100);
+    $('.hub-progress-label').textContent = cur >= ps.length ? 'Hoàn thành ' + ps.length + '/' + ps.length + ' bước 🎉' : 'Bước ' + (cur + 1) + '/' + ps.length;
+    $('#hubProgressFill').style.width = pct + '%';
+    $('#hubProgressPct').textContent = pct + '%';
 
     // Bai khong co ngu phap: danh dau bo qua roi ve lai (chi kiem tra 1 lan / bai)
     var gKey = lesson.fullPageUrl + '|grammar';
@@ -3380,26 +3325,33 @@
       }
     }
 
-    // Den long (den-long.js): moi buoc 1 den, buoc cuoi la ruong. Buoc bai khong co thi khong treo den.
     var list = $('#lessonPath');
     list.hidden = false;
-    $('#lpCando').innerHTML = candoDongHtml(lesson, levelId);
-    var buoc = denBuoc(lesson), next = fqBaiSau(levelId, lesson), nay = -1, vua = '';
-    buoc.forEach(function (b, j) {
-      var khoa = lesson.fullPageUrl + '|' + b.key;
-      if (b.i === cur) nay = j;
-      if (denMoi[khoa]) { vua = b.key; delete denMoi[khoa]; }
-    });
-    list.innerHTML = window.DenLong.ve({
-      buoc: buoc, nay: nay, vua: vua,
-      the: '<div class="dl-chu"><p class="dl-nhan">Cả dây đèn đã sáng</p><h2 class="dl-ten">Em đã xong bài ' + lesson.number + '! <span lang="zh">恭喜！</span></h2>' +
-        (next ? '<button type="button" class="dl-phu" data-dl-kq>Xem kết quả bài này</button>' : '<p class="dl-ta">Đây là bài cuối của cấp này.</p>') + '</div>' +
-        '<button type="button" class="dl-nut" data-dl-' + (next ? 'sau>Học bài ' + next.number : 'kq>Xem kết quả') + ' <span aria-hidden="true">▶</span></button>'
-    });
-    $all('[data-dl-kq]', list).forEach(function (b) { b.addEventListener('click', function () { showResultsPractice(levelId, lesson); }); });
-    $all('[data-dl-sau]', list).forEach(function (b) {
-      b.addEventListener('click', function () { showLessonHub(levelId, next); window.scrollTo({ top: 0, behavior: 'smooth' }); });
-    });
+    // Dong "Hoc xong bai nay em se co the..." / "Gio em da co the..." ngay tren lo trinh
+    var canDoEl = document.getElementById('lpCando');
+    if (!canDoEl) {
+      canDoEl = document.createElement('div');
+      canDoEl.id = 'lpCando';
+      list.parentNode.insertBefore(canDoEl, list);
+    }
+    canDoEl.innerHTML = candoDongHtml(lesson, levelId);
+    list.innerHTML = ps.map(function (s, i) {
+      var done = pathStepDone(lesson, s);
+      var skipped = pathStepSkipped(lesson, s);
+      var retry = done ? '' : pathStepRetry(lesson, s);
+      var state = done ? 'is-done' + (skipped ? ' is-skipped' : '') : (i === cur ? 'is-current' : (i > cur ? 'is-later' : 'is-open')) + (retry ? ' is-retry' : '');
+      var badge = skipped ? 'Bài này không có phần này — bỏ qua' : done ? '✓ Đã xong' : retry ? retry : (i === cur ? 'Bắt đầu ở đây' : (i > cur ? 'Gợi ý: làm bước ' + (cur + 1) + ' trước' : ''));
+      return '<li class="lp-step ' + state + '">' +
+        '<button type="button" class="lp-btn" data-path-step="' + i + '">' +
+          '<span class="lp-node" aria-hidden="true">' + (done ? '✓' : (i + 1)) + '</span>' +
+          '<span class="lp-body">' +
+            '<span class="lp-top"><b>' + s.title + '</b><span class="lp-min">' + s.min + "'</span></span>" +
+            '<span class="lp-desc">' + s.desc + '</span>' +
+            (badge ? '<span class="lp-badge">' + badge + '</span>' : '') +
+          '</span>' +
+          '<span class="lp-go" aria-hidden="true">' + (i === cur ? 'Học ngay →' : '→') + '</span>' +
+        '</button></li>';
+    }).join('');
     $all('[data-path-step]', list).forEach(function (btn) {
       btn.addEventListener('click', function () { openPathStep(levelId, lesson, parseInt(btn.getAttribute('data-path-step'), 10)); });
     });
@@ -3411,10 +3363,10 @@
     }).join('');
     var cta = $('#hubCtaWrap');
     cta.innerHTML =
-      '<details class="dl-them"><summary>Luyện thêm (không bắt buộc)</summary><div class="lp-extra-row">' + extra + '</div></details>' +
-      '<div class="dl-lk">' +
-        '<button type="button" id="lpResults">' + uiIcon('trophy') + 'Xem kết quả cuối bài</button>' +
-        '<a href="' + lessonHref(lesson.fullPageUrl) + '" target="_blank" rel="noopener">' + uiIcon('teacher') + 'Chế độ giáo viên / trình chiếu (toàn bộ bài trên 1 trang)</a>' +
+      '<div class="lp-extra"><p class="lp-extra-title">Luyện thêm (không bắt buộc)</p><div class="lp-extra-row">' + extra + '</div></div>' +
+      '<div class="lp-foot">' +
+        '<button type="button" class="hub-cta" id="lpResults">' + uiIcon('trophy') + 'Xem kết quả cuối bài</button>' +
+        '<a class="lp-teacher" href="' + lessonHref(lesson.fullPageUrl) + '" target="_blank" rel="noopener">' + uiIcon('teacher') + 'Chế độ giáo viên / trình chiếu (toàn bộ bài trên 1 trang)</a>' +
       '</div>';
     $('#lpResults').addEventListener('click', function () { showResultsPractice(levelId, lesson); });
     $all('[data-path-extra]', cta).forEach(function (btn) {
@@ -3499,21 +3451,16 @@
     if (!(khoaBuoc in pbDoneLuc)) pbDoneLuc[khoaBuoc] = done;
     else if (done && !pbDoneLuc[khoaBuoc]) {
       pbDoneLuc[khoaBuoc] = true;
-      if (step.key !== 'final') { // kiem tra cuoi bai da co man ket qua + chung nhan rieng
-        denMoi[khoaBuoc] = true;
-        if (step.key === 'warmup' || step.key === 'vocab') tuHienThapDen(khoaBuoc);
-      }
       moiDangKySauBuoc(pathState.levelId, step);
     }
     var last = pathState.idx === ps.length - 1;
     // Bo qua buoc bai khong co noi dung
     var hien = ps.filter(function (s) { return !pathStepSkipped(pathState.lesson, s); });
     var next = ps.filter(function (s, i) { return i > pathState.idx && hien.indexOf(s) >= 0; })[0] || null;
-    bar.classList.toggle('den-moi', !!denMoi[khoaBuoc]);
     bar.classList.toggle('chua-xong', !done); // dang lam do: thanh thu nho, khong tranh cho voi nut cua bai
     bar.innerHTML =
       '<div class="pb-info">' +
-        '<span class="pb-step"><span class="pb-dem">Đèn ' + (hien.indexOf(step) + 1 || 1) + '/' + hien.length + ' · </span>' + step.title + (done ? ' <em>✓ đã sáng</em>' : '') + '</span>' +
+        '<span class="pb-step"><span class="pb-dem">Bước ' + (hien.indexOf(step) + 1 || 1) + '/' + hien.length + ' · </span>' + step.title + (done ? ' <em>✓ đã xong</em>' : '') + '</span>' +
         '<span class="pb-track">' + hien.map(function (s) {
           return '<i class="' + (pathStepDone(pathState.lesson, s) ? 'is-done' : '') + (s === step ? ' is-here' : '') + '"></i>';
         }).join('') + '</span>' +
@@ -3531,8 +3478,7 @@
     $('#pbNext').addEventListener('click', function () {
       var st = pathState;
       if (!st) return;
-      if (denMoi[st.lesson.fullPageUrl + '|' + pathStepsOf(st.lesson)[st.idx].key]) { hienThapDen(false); return; }
-      if (next) openPathStep(st.levelId, st.lesson, pathStepsOf(st.lesson).indexOf(next));
+      if (st.idx < pathStepsOf(st.lesson).length - 1) openPathStep(st.levelId, st.lesson, st.idx + 1);
       else { pathState = null; updatePathBar(); showResultsPractice(st.levelId, st.lesson); }
     });
     $('#pbMap').addEventListener('click', function () {
@@ -7760,7 +7706,7 @@
     }
     var pb = $('#pbNext'), du = dpViewed && dpViewed.size === dpScenes.length;
     nav.innerHTML = '<div class="hth-sau"><b>' + (du ? 'Em đã đi hết ' + dpScenes.length + ' đoạn hội thoại!' : 'Xong đoạn ' + (dpIndex + 1) + '!') + '</b>' +
-      (du ? '' : '<p>Còn đoạn em chưa xem, bấm ở hàng trên cùng nhé.</p>') + (du && pb ? '<button type="button" class="ht-nut">Thắp đèn' + mui + '</button>' : '') + '</div>';
+      (du ? '' : '<p>Còn đoạn em chưa xem, bấm ở hàng trên cùng nhé.</p>') + (du && pb ? '<button type="button" class="ht-nut">Sang bước tiếp' + mui + '</button>' : '') + '</div>';
     if (du && pb) $('button', nav).addEventListener('click', function () { rpStopRec(); var p = $('#pbNext'); if (p) p.click(); });
   }
   // Buoc Doc theo: luyen doc to co cham tung cau (public/js/doc-to.js, chi nap khi mo buoc nay)
@@ -10088,7 +10034,7 @@
     var rule = !gs ? '' : gs.done
       ? '<p class="gp-rule is-done">✓ Đã qua bước Luyện tập (' + gs.loai + ' dạng bài · đúng ' + gs.pct + '%).</p>'
       : '<p class="gp-rule">Chỉ cần làm <b>' + gs.can + ' dạng bài</b>' +
-          (gs.canSgk ? ', trong đó <b>bắt buộc có Bài tập SGK</b>' + (gs.daSgk ? ' (✓ đã làm)' : '') : '') + ', đúng từ <b>70%</b> là đèn này sáng.' +
+          (gs.canSgk ? ', trong đó <b>bắt buộc có Bài tập SGK</b>' + (gs.daSgk ? ' (✓ đã làm)' : '') : '') + ', đúng từ <b>70%</b> là xong bước này.' +
           (gs.tried ? ' Hiện tại: ' + gs.loai + ' dạng · đúng ' + gs.pct + '%.' : '') + '</p>';
     wrap.innerHTML = rule + '<div class="game-picker-grid">' + types.map(function (type) {
       var def = type === 'errfix' ? errfixDef() : GAME_TYPE_DEFS[type];

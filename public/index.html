@@ -33,7 +33,6 @@
 <link rel="stylesheet" href="/css/khoa-hoc-home.css" />
 <link rel="stylesheet" href="/css/cai-app.css" />
 <link rel="stylesheet" href="/css/home-today.css" />
-<link rel="stylesheet" href="/css/den-long.css" />
 <link rel="stylesheet" href="/css/hoc-tu.css" />
 <link rel="stylesheet" href="/css/hoi-thoai.css" />
 </head>
@@ -370,22 +369,18 @@
     </section>
 
     <section class="dash-section" id="lessonHub" hidden>
-      <div class="dl-dau">
-        <button type="button" class="level-detail-back" id="lessonHubBack">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-          Danh sách bài học
-        </button>
-        <div class="dl-viens" id="hubVien"></div>
-      </div>
+      <button type="button" class="level-detail-back" id="lessonHubBack">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Danh sách bài học
+      </button>
       <h1 id="lessonHubTitle">Bài 1</h1>
       <div class="hub-progress-row">
         <span class="hub-progress-label">Tiến độ tổng</span>
         <div class="hub-progress-bar"><div class="hub-progress-fill" id="hubProgressFill" style="width:0%"></div></div>
         <span class="hub-progress-pct" id="hubProgressPct">0%</span>
       </div>
-      <div id="lessonPath" hidden></div>
-      <div id="lpCando"></div>
       <div id="hubQuickWrap"></div>
+      <ol class="lesson-path" id="lessonPath" hidden></ol>
       <div class="hub-tile-grid" id="hubTileGrid"></div>
       <div id="hubCtaWrap"></div>
     </section>
@@ -467,7 +462,7 @@
         </div>
       </div>
       <div class="vp-tabs" id="vpTabs"></div>
-      <p class="vp-tabs-hint" id="vpTabsHint" hidden>✅ Chỉ cần làm xong <b>một</b> kiểu (học từng chặng hoặc một kiểu đố) là đèn này sáng.</p>
+      <p class="vp-tabs-hint" id="vpTabsHint" hidden>✅ Chỉ cần làm xong <b>một</b> kiểu (học từng chặng hoặc một kiểu đố) là xong bước này.</p>
       <div id="vpContent"></div>
     </section>
 
@@ -931,7 +926,6 @@
 <script src="/js/bai-tap-sgk.js"></script>
 <script src="/js/phat-am-de.js"></script>
 <script src="/js/cau-sai.js"></script>
-<script src="/js/den-long.js"></script>
 <script src="/js/hoc-tu.js"></script>
 <script src="/js/hoi-thoai.js"></script>
 <script src="/js/app.js"></script>

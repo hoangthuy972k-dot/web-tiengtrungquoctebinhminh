@@ -327,7 +327,7 @@
   // Cac khoa luu tien do RIENG cua nguoi dang hoc — xoa khi dang xuat
   var KHOA_TIEN_DO = ['hyv_visited_lessons', 'hyv_study_days', 'hyv_lesson_scores', 'hyv_review_wrong_words', 'hyv_srs',
     'hyv_daily_tasks', 'hyv_day_sec', 'hyv_last_lesson', 'hyv_resume', 'hyv_quick_review', 'hyv_wb_answers', 'hyv_khoi_dong', 'hyv_level_pick',
-    'hyv_srs_gram', 'hyv_badges', 'hyv_comeback', 'hyv_ohn', 'hyv_cau_sai', 'hyv_so_tu'];
+    'hyv_srs_gram', 'hyv_badges', 'hyv_comeback', 'hyv_ohn', 'hyv_cau_sai', 'hyv_so_tu', 'hyv_muc_tieu'];
   function xoaTienDoTrenMay() {
     KHOA_TIEN_DO.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) { /* bo qua */ } });
     // Ky luc tung tro o San choi chu Han (/game): hyv_tn_kl_<tro>
@@ -1300,6 +1300,7 @@
         '</div>' +
         '<p class="dash-cta-sub">' + next + '</p>' +
         '<div class="resume-sao" id="resumeSao" hidden></div>' +
+        (window.MucTieuBaiUI ? window.MucTieuBaiUI.resumeHtml() : '') +
         '<div class="resume-actions">' +
           '<button type="button" class="btn btn-white" data-resume="go">' + (target.finished ? 'Ôn lại bài ' + l.number : 'Học tiếp') + uiIcon('arrow') + '</button>' +
           // (bo nut "On N tu hom nay": trung voi khoi "Tu den han on" cua the "Hom nay em on gi" ngay phia tren)
@@ -1310,6 +1311,7 @@
     var on = box.querySelector('[data-resume="review"]');
     if (on) on.addEventListener('click', function () { runTask('review'); });
     veResumeSao();
+    if (window.MucTieuBaiUI) window.MucTieuBaiUI.ganResume(box);
     box.querySelector('[data-resume="levels"]').addEventListener('click', function () {
       practiceLevel = target.levelId;
       selectLevel(target.levelId);
@@ -2764,6 +2766,9 @@
     return ra;
   }
   function candoCua(lesson, levelId) {
+    // Muc tieu giao tiep viet tay cho tung bai (muc-tieu-bai.js, nap tre) — chua co thi tu suy tu chu de nhu cu
+    var mtDau = window.MucTieuBaiUI ? window.MucTieuBaiUI.canDo(lesson) : '';
+    if (mtDau) return mtDau;
     if (!lesson || !lesson.topic) return '';
     var lv = levelId || capCuaBai(lesson);
     var topic = String(lesson.topic);
@@ -2833,6 +2838,27 @@
       ? '<p class="cando-line is-done"><span aria-hidden="true">✅</span> <b>Giờ em đã có thể:</b> ' + rsEsc(cd) + '.</p>'
       : '<p class="cando-line"><span aria-hidden="true">🎯</span> <b>Học xong bài này, em sẽ có thể:</b> ' + rsEsc(cd) + '.</p>';
   }
+  // "Sau bai nay em noi duoc…" (muc-tieu-bai-ui.js): doc mau, mo 1 buoc cua bai, ve lai khi du lieu muc tieu ve
+  if (window.MucTieuBaiUI) window.MucTieuBaiUI.noiVoi({
+    noi: function (zh) { vpSpeak(zh); },
+    moBuoc: function (url, key) {
+      var lv = '', bai = null;
+      Object.keys((APP_DATA && APP_DATA.lessons) || {}).some(function (id) {
+        bai = APP_DATA.lessons[id].filter(function (x) { return x.fullPageUrl === url; })[0] || null;
+        if (bai) lv = id;
+        return !!bai;
+      });
+      if (!bai) return;
+      showLessonHub(lv, bai);
+      var idx = pathStepsOf(bai).map(function (s) { return s.key; }).indexOf(key);
+      if (idx >= 0) openPathStep(lv, bai, idx);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    daTai: function () {
+      if ($('#home') && !$('#home').hidden) renderLevelCards();
+      if ($('#lessonHub') && !$('#lessonHub').hidden && currentHubLesson) renderLessonPath(currentHubLevelId, currentHubLesson);
+    }
+  });
 
   function renderLessonList(id) {
     renderLevelCert(id);
@@ -3373,13 +3399,15 @@
       canDoEl.id = 'lpCando';
       list.parentNode.insertBefore(canDoEl, list);
     }
-    canDoEl.innerHTML = candoDongHtml(lesson, levelId);
+    if (window.MucTieuBaiUI) window.MucTieuBaiUI.veHub(canDoEl, lesson, { fallback: candoDongHtml(lesson, levelId), xong: baiDaXong(lesson) });
+    else canDoEl.innerHTML = candoDongHtml(lesson, levelId);
     list.innerHTML = ps.map(function (s, i) {
       var done = pathStepDone(lesson, s);
       var skipped = pathStepSkipped(lesson, s);
-      var retry = done ? '' : pathStepRetry(lesson, s);
-      var state = done ? 'is-done' + (skipped ? ' is-skipped' : '') : (i === cur ? 'is-current' : (i > cur ? 'is-later' : 'is-open')) + (retry ? ' is-retry' : '');
-      var badge = skipped ? 'Bài này không có phần này — bỏ qua' : done ? (buocQuaNhanh(lesson, s) ? '⚡ Qua nhanh' : '✓ Đã xong') : retry ? retry : (i === cur ? 'Bắt đầu ở đây' : (i > cur ? 'Gợi ý: làm bước ' + (cur + 1) + ' trước' : ''));
+      // + "On lai: <muc tieu>" khi em tu danh gia "Chua chac" muc tieu noi vao buoc nay (muc-tieu-bai-ui.js)
+      var retry = (done ? '' : pathStepRetry(lesson, s)) || (!skipped && window.MucTieuBaiUI ? window.MucTieuBaiUI.onLaiBuoc(lesson, s.key) : '');
+      var state = done ? 'is-done' + (skipped ? ' is-skipped' : '') + (retry ? ' is-retry' : '') : (i === cur ? 'is-current' : (i > cur ? 'is-later' : 'is-open')) + (retry ? ' is-retry' : '');
+      var badge = skipped ? 'Bài này không có phần này — bỏ qua' : retry ? retry : done ? (buocQuaNhanh(lesson, s) ? '⚡ Qua nhanh' : '✓ Đã xong') : (i === cur ? 'Bắt đầu ở đây' : (i > cur ? 'Gợi ý: làm bước ' + (cur + 1) + ' trước' : ''));
       return '<li class="lp-step ' + state + '">' +
         '<button type="button" class="lp-btn" data-path-step="' + i + '">' +
           '<span class="lp-node" aria-hidden="true">' + (done ? '✓' : (i + 1)) + '</span>' +
@@ -4240,6 +4268,8 @@
       setTimeout(function () { document.body.classList.remove('print-cert'); }, 500);
     });
     $('#fqDone').addEventListener('click', function () { pathState = null; updatePathBar(); showResultsPractice(st.levelId, st.lesson); });
+    // Qua bai: "Em tu danh gia" tung muc tieu giao tiep (khung rieng #mtTuDanhGia, muc-tieu-bai-ui.js)
+    if ((pass || datTruoc) && window.MucTieuBaiUI) window.MucTieuBaiUI.tuDanhGia(wrap, st.lesson);
   }
 
   /* ---------------- Warmup (khoi dong: noi hinh anh voi chu Han) ---------------- */

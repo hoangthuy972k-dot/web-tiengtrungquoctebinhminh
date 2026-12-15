@@ -99,9 +99,17 @@
     }).then(function (blob) {
       var tep = blob && typeof File === 'function' ? new File([blob], 'hi-han-thanh-tich.png', { type: 'image/png' }) : null;
       if (tep && navigator.canShare && navigator.canShare({ files: [tep] })) {
-        return navigator.share({ files: [tep], text: loi, title: 'Hi Hán 喜汉' }).catch(function () { /* em bam huy */ });
+        return navigator.share({ files: [tep], text: loi, title: 'Hi Hán 喜汉' }).catch(function (e) {
+          if (e && e.name === 'AbortError') return; // em bam huy
+          return taiVe(blob); // trinh duyet khong cho chia se -> tai anh ve
+        });
       }
-      // May tinh: tai anh + chep loi moi
+      return taiVe(blob);
+    }).catch(function () { thongBao(o.nut, 'Chưa tạo được ảnh, em thử lại nhé'); })
+      .then(function () { if (o.nut) o.nut.disabled = false; });
+
+    // May tinh / khong chia se duoc: tai anh + chep loi moi
+    function taiVe(blob) {
       if (blob) {
         var a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
@@ -112,8 +120,7 @@
       var chep = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(loi) : Promise.reject();
       return chep.then(function () { thongBao(o.nut, '✓ Đã tải ảnh và chép lời mời — dán vào Zalo/Facebook nhé'); },
         function () { thongBao(o.nut, '✓ Đã tải ảnh về máy'); });
-    }).catch(function () { thongBao(o.nut, 'Chưa tạo được ảnh, em thử lại nhé'); })
-      .then(function () { if (o.nut) o.nut.disabled = false; });
+    }
   }
 
   window.ChiaSe = { thanhTich: thanhTich, ve: ve };

@@ -1008,6 +1008,7 @@
           '<p class="lq-meta">' + lessons.length + ' bài · ' + words + ' từ vựng · mỗi bài khoảng 30 phút theo lộ trình 6–7 bước</p>' +
           '<div class="lq-actions"><button type="button" class="btn btn-primary" data-lq-go>Học thử bài 1 ngay</button>' +
           '<button type="button" class="btn btn-ghost" data-lq-list>Xem danh sách bài</button></div>' +
+          '<p class="lq-meta">Muốn chắc hơn? <a href="/xep-trinh-do">Làm bài kiểm tra trình độ 5 phút</a> — câu hỏi từ vựng thật của từng cấp.</p>' +
           '<button type="button" class="lq-back" data-lq-redo>↻ Trả lời lại</button>';
       }
       ov.innerHTML = html + '</div>';
@@ -1039,18 +1040,13 @@
     var auth = readJSON(STORAGE_KEYS.auth, null);
     var studied = Object.keys(readJSON(STORAGE_KEYS.lessonScores, {})).length > 0 || !!getLastLesson();
     box.hidden = !!(auth && auth.token) || studied || !!readJSON(WELCOME_KEY, false);
-    var pick = readJSON(LEVEL_PICK_KEY, null);
-    var tryId = pick && READY_LEVELS[pick.id] ? pick.id : 'hsk1v3';
+    var tryId = capBatDau();
     $('#welcomeTry').textContent = 'Học thử ' + (PRACTICE_LEVEL_LABEL[tryId] || tryId) + ' · bài 1';
   }
   function initWelcome() {
     if (!$('#welcome')) return;
     $('#welcomeClose').addEventListener('click', function () { writeJSON(WELCOME_KEY, true); renderWelcome(); });
-    $('#welcomeQuiz').addEventListener('click', openLevelQuiz);
-    $('#welcomeTry').addEventListener('click', function () {
-      var pick = readJSON(LEVEL_PICK_KEY, null);
-      startFirstLesson(pick && READY_LEVELS[pick.id] ? pick.id : 'hsk1v3');
-    });
+    $('#welcomeTry').addEventListener('click', function () { startFirstLesson(capBatDau()); });
     $('#levelQuizBtn').addEventListener('click', openLevelQuiz);
     renderWelcome();
   }
@@ -1058,8 +1054,8 @@
   // Mo thang lo trinh bai 1 cua cap do (hoc thu, khong can dang ky)
   // Em chua hoc bai nao thi bat dau o cap nao: cap em da ghim > cap bai kiem tra goi y > HSK 1 giao trinh moi
   function capBatDau() {
-    var cap = capHoc(), pick = readJSON(LEVEL_PICK_KEY, null);
-    return cap || (pick && READY_LEVELS[pick.id] ? pick.id : 'hsk1v3');
+    var cap = capHoc(), xtd = readJSON('hyv_xep_trinh_do', null), pick = readJSON(LEVEL_PICK_KEY, null);
+    return cap || (xtd && READY_LEVELS[xtd.cap] ? xtd.cap : '') || (pick && READY_LEVELS[pick.id] ? pick.id : 'hsk1v3');
   }
   function startFirstLesson(levelId) {
     var lessons = (APP_DATA.lessons && APP_DATA.lessons[levelId]) || [];
@@ -1270,14 +1266,13 @@
         '<div class="dash-cta-text">' +
           '<p class="dash-cta-eyebrow">Bắt đầu học</p>' +
           '<h2 id="resumeTitle">Học bài đầu tiên của em</h2>' +
-          '<p class="dash-cta-sub">Mỗi bài là một lộ trình 6–7 bước, khoảng 30 phút. Chưa biết học cấp nào? Làm bài kiểm tra nhanh 2 phút.</p>' +
+          '<p class="dash-cta-sub">Mỗi bài là một lộ trình 6–7 bước, khoảng 30 phút. Chưa biết học cấp nào? Làm bài kiểm tra trình độ 5 phút, không cần đăng ký.</p>' +
           '<div class="resume-actions">' +
             '<button type="button" class="btn btn-white" data-resume="start">Học thử ' + (PRACTICE_LEVEL_LABEL[tryId] || tryId) + ' · bài 1</button>' +
-            '<button type="button" class="btn btn-outline-white" data-resume="quiz">Mình nên học cấp nào?</button>' +
+            '<a class="btn btn-outline-white" href="/xep-trinh-do">Kiểm tra trình độ · 5 phút</a>' +
           '</div>' +
         '</div>';
       box.querySelector('[data-resume="start"]').addEventListener('click', function () { startFirstLesson(tryId); });
-      box.querySelector('[data-resume="quiz"]').addEventListener('click', openLevelQuiz);
       return;
     }
     // Da co bai dang hoc: dua the len DAU trang chu (truoc nhiem vu, cap do) — viec quan trong nhat

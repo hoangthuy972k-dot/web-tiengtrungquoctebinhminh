@@ -1,0 +1,99 @@
+% ten: 王一雪 一雪 杨同乐 同乐 刘明 白家月 家月 陈天中 天中 安妮 李文 王一飞 一飞
+#5.1
+G [今天|jīntiān]十月一号，星期三。
+G 安妮，今天[星期|xīngqī]几？
+G 王老师星期六[休息|xiūxi]。
+G 三[月|yuè]八号是星期五吗？
+G [星期日|xīngqīrì]我不休息，我很忙。
+G 十二月二十五[日|rì]是星期几？
+C 白家月：一飞，今天几[号]？　王一飞：今天二十号。　白家月：今天[星期]几？　王一飞：星期六。我今天[休息]，不忙。　白家月：我不休息，我星期六很[忙]。　王一飞：你[星期日]休息吗？　白家月：对。 || 岁,口
+X 今天/是/十二/月/二十/号 # Ngày tháng tiếng Trung đi từ lớn đến nhỏ: 月 trước, 号 sau (ngược với tiếng Việt “ngày 20 tháng 12”).
+X 你/星期/几/休息 = 星期/几/你/休息 # Từ chỉ thời gian 星期几 đứng trước động từ 休息, có thể đứng trước hoặc sau chủ ngữ 你.
+X 王老师/今天/不/休息 = 今天/王老师/不/休息 # 今天 đứng trước động từ; 不 đứng ngay trước 休息.
+X 我/爸爸/星期六/和/星期日/休息 = 星期六/和/星期日/我/爸爸/休息 # Thời gian (星期六和星期日) đứng trước động từ, trước hoặc sau chủ ngữ; không đặt sau 休息.
+D 星期几休息？
+¶ 李文：“家月，今天几号？”白家月：“今天十一月三号，星期一。”李文：“你星期几休息？”白家月：“我星期六和星期日休息。你呢？”
+¶ 李文：“我很忙，星期六不休息，星期日休息。”白家月：“我妈妈是老师，她星期日也不休息。”李文：“你妈妈很忙！”
+¶ 白家月：“十一月九号是星期日，你休息吗？”李文：“对，我休息。”白家月：“很好！我和哥哥也休息。”
+? Lý Văn được nghỉ ngày nào trong tuần? :: 星期六 ;; *星期日 ;; 星期六和星期日 # Đoạn 2: Lý Văn 星期六不休息，星期日休息. Nghỉ cả thứ Bảy và Chủ nhật là Gia Nguyệt.
+? Mẹ Gia Nguyệt thế nào vào Chủ nhật? :: Được nghỉ ở nhà ;; *Không được nghỉ ;; Đi học tiếng Trung # Đoạn 2: 她星期日也不休息 — mẹ Gia Nguyệt Chủ nhật cũng không nghỉ.
+?? 白家月星期六不休息。 :: S # Đoạn 1: Gia Nguyệt nghỉ cả thứ Bảy và Chủ nhật; người thứ Bảy không nghỉ là Lý Văn.
+?= Ngày 3 là thứ Hai. Vậy thứ Sáu tuần đó là ngày mấy? (gõ số) => 七 / 七号 / 十一月七号 / 七日 # Thứ Hai ngày 3 → thứ Ba 4, thứ Tư 5, thứ Năm 6, thứ Sáu 7.
+?~ Gia Nguyệt nghỉ những ngày nào? Trả lời bằng tiếng Trung. => 她星期六和星期日休息。 :: [星期六] [星期日|星期天] # Đoạn 1: Gia Nguyệt nói 我星期六和星期日休息.
+?~ Hôm hai người nói chuyện là thứ mấy? Trả lời bằng tiếng Trung. => 今天星期一。 :: [星期一] # Đoạn 1: 今天十一月三号，星期一.
+S 今天三号十一月。 => 今天{是|}十一月三号。 # Tiếng Việt nói “ngày 3 tháng 11”; tiếng Trung đi từ lớn đến nhỏ: 十一月三号.
+S 王老师休息星期日。 => 王老师星期日休息。 / 星期日王老师休息。 # Từ chỉ thời gian đứng TRƯỚC động từ: 星期日休息, không đặt sau như tiếng Việt “nghỉ Chủ nhật”.
+S 今天是星期七。 => 今天{是|}星期日。 # Tiếng Trung không có 星期七; “Chủ nhật” là 星期日 (hoặc 星期天).
+V Đặt câu hỏi về ngày tháng, dùng 几月几号 :: 今天十月九号。 => 今天几月几号？ / 今天是几月几号？ # Thay số tháng và số ngày bằng 几: 几月几号.
+V Đặt câu hỏi về thứ, dùng 星期几 :: 十月九号是星期五。 => 十月九号是星期几？ / 十月九号星期几？ # Thay 星期五 bằng 星期几; câu đã có từ để hỏi 几 thì không thêm 吗.
+T Hôm nay là ngày 2 tháng 9, thứ Ba. => 今天{是|}九月二号，星期二。 / 今天{是|}九月二日，星期二。 # Ngày tháng: 九月二号, tháng trước ngày sau; “thứ Ba” là 星期二.
+T Thứ Bảy bạn có nghỉ không? => 你星期六休息吗？ / 星期六你休息吗？ # “Thứ Bảy” là 星期六, đứng trước động từ 休息; câu hỏi có/không thêm 吗.
+T Ngày 1 tháng 6 là thứ mấy? => 六月一{号|日}是星期几？ / 六月一{号|日}星期几？ # Hỏi thứ dùng 星期几; ngày tháng: 六月一号.
+T Hôm nay Chủ nhật, mẹ tôi không nghỉ. => 今天{是|}星期日，{我|}妈妈不休息。 # “Chủ nhật” là 星期日; “không nghỉ” là 不休息, 不 đứng trước động từ.
+W Viết về hôm nay: hôm nay ngày mấy tháng mấy, thứ mấy; em có nghỉ không, người nhà em nghỉ vào thứ mấy. :: 今天,月,号,星期,休息,星期日
+
+#5.2
+G 我爸爸[会|huì]做饺子。
+G [星期天|xīngqītiān]我做饭。
+G 你会做什么[菜|cài]？
+G 李文不会做[面条儿|miàntiáor]。
+G 安妮会做[一些|yìxiē]泰国菜。
+G 王老师今天不[做饭|zuò fàn]，她休息。
+C 刘明：同乐，你会[做饭]吗？　杨同乐：会。　刘明：你[会]做什么？　杨同乐：我会做[饺子]，也会做[一些]中国菜。[星期天]我做饭。　刘明：我不会做饭，我妈妈会。 || 岁,号
+X 你/会/做/饺子/吗 # Động từ năng nguyện 会 đứng trước động từ chính: 会 + 做 + 饺子; câu hỏi có/không thêm 吗.
+X 星期天/我/妈妈/做饭 = 我/妈妈/星期天/做饭 # Thời gian 星期天 đứng trước động từ 做饭, trước hoặc sau chủ ngữ.
+X 你/妈妈/会/做/什么 # Hỏi biết làm gì: 会做什么; 什么 đứng ở chỗ của tân ngữ, không thêm 吗.
+X 我/不/会/做/中国/菜 # Phủ định của 会 là 不会: 不 đứng trước 会.
+D 谁会做饭？
+¶ 王一雪：“同乐，你会做饭吗？”杨同乐：“会！我会做面条儿，也会做一些中国菜。你呢？”王一雪：“我不会做饭。我爸爸会做饭，他很会做饺子。”
+¶ 杨同乐：“你家星期天谁做饭？”王一雪：“星期六妈妈做饭，星期天爸爸做饭。我和哥哥不做饭。”
+¶ 杨同乐：“你哥哥也不会做饭吗？”王一雪：“他会做面条儿，不会做饺子。”杨同乐：“星期天我也休息，我也做饭。”
+? Ai nấu ăn ở nhà Nhất Tuyết vào Chủ nhật? :: 妈妈 ;; *爸爸 ;; 哥哥 # Đoạn 2: 星期六妈妈做饭，星期天爸爸做饭.
+? Anh trai Nhất Tuyết biết làm món gì? :: 饺子 ;; *面条儿 ;; 泰国菜 # Đoạn 3: 他会做面条儿，不会做饺子.
+?? 王一雪会做饺子。 :: S # Đoạn 1: Nhất Tuyết nói 我不会做饭; người giỏi làm sủi cảo là bố cô.
+?= Nhà Nhất Tuyết có mấy người biết nấu ăn? (gõ số) => 三 / 三个 / 三个人 # Bố (làm sủi cảo), mẹ (nấu thứ Bảy) và anh trai (làm mì) biết nấu; Nhất Tuyết thì không: 3 người.
+?~ Đồng Lạc biết làm những món gì? Trả lời bằng tiếng Trung. => 他会做面条儿和一些中国菜。 :: [面条] [中国菜] # Đoạn 1: 杨同乐 biết làm mì và một số món Trung Quốc.
+?~ Nhất Tuyết có biết nấu ăn không? Trả lời bằng tiếng Trung. => 她不会做饭。 :: [不会] # Đoạn 1: 我不会做饭 — Nhất Tuyết không biết nấu ăn.
+S 我会饺子。 => 我会做饺子。 # Sau 会 phải có động từ: 会做饺子 (biết làm sủi cảo), không nói 会饺子.
+S 你会做什么吗？ => 你会做什么？ # Câu đã có từ để hỏi 什么 thì không thêm 吗 ở cuối.
+S 我不会做饭，也我不会做菜。 => 我不会做饭，也不会做菜。 / 我不会做饭，我也不会做菜。 # 也 là phó từ, đứng sau chủ ngữ và trước động từ: 我也不会, không đặt 也 trước 我.
+V Viết câu phủ định với 会 :: 我哥哥会做面条儿。 => 我哥哥不会做面条儿。 # Phủ định của 会 là 不会: thêm 不 ngay trước 会.
+V Đặt câu hỏi về món ăn, dùng 什么 :: 安妮会做饺子。 => 安妮会做什么？ # Thay 饺子 bằng 什么, giữ nguyên trật tự; không thêm 吗.
+T Bố tôi biết làm sủi cảo, mẹ tôi biết làm mì. => {我|}爸爸会做饺子，{我|}妈妈会做面条儿。 # “Biết làm” là 会做; 会 đứng trước động từ 做.
+T Chủ nhật tôi không nấu ăn. => 星期天我不做饭。 / 我星期天不做饭。 # 星期天 đứng trước động từ; “không nấu ăn” là 不做饭.
+T Chị gái tôi biết làm một vài món Thái Lan. => 我{的|}姐姐会做一些泰国菜。 # “Một vài” là 一些, đứng trước danh từ 泰国菜.
+T Nhất Phi biết nấu ăn, em gái cậu ấy thì không. => 一飞会做饭，他{的|}妹妹不会{做饭|}。 / 一飞会做饭，一飞的妹妹不会{做饭|}。 # “Biết nấu ăn” là 会做饭; “thì không” là 不会, có thể bỏ 做饭 cho gọn.
+W Viết về việc nấu ăn ở nhà em: ai biết nấu ăn, biết làm những món gì, Chủ nhật ai nấu. :: 会,做饭,做,饺子,一些,星期天
+
+#5.3
+G 刘明，你也[下班|xiàbān]吗？
+G 安妮有一个[新|xīn]电脑。
+G 你的电脑[真|zhēn]好看！
+G 一飞很[喜欢|xǐhuan]做饭。
+G 这个电脑是新的，[它|tā]很好看。
+G 这个[电脑|diànnǎo]是谁的？
+C 陈天中：一雪，你[下班]吗？　王一雪：不，我还很忙。天中，这个[新]电脑是你的吗？　陈天中：不是，是我妹妹的。她很[喜欢]电脑。　王一雪：这个电脑[真]好看，我也很喜欢[它]。 || 口,号
+X 一飞/的/电脑/真/好看 # 真 + tính từ để khen: 真好看; 真 đứng trước 好看.
+X 我/妈妈/很/喜欢/中国/菜 # 很 đứng trước động từ tâm lý 喜欢: 很喜欢 + tân ngữ.
+X 你/喜欢/什么/菜 # Hỏi thích món gì: 喜欢什么菜; 什么 + danh từ đứng sau 喜欢.
+X 这/个/电脑/是/新/的 # 是……的 nói tính chất: 是新的 = “là đồ mới”; 这个 đứng trước 电脑.
+D 新电脑
+¶ 星期五，王一雪和杨同乐下班。王一雪：“同乐，这是你的新电脑吗？真好看！”杨同乐：“不是我的，是我哥哥的。他很喜欢它。”
+¶ 王一雪：“我的电脑不是新的，它今年八岁。”杨同乐：“八岁！你喜欢它吗？”王一雪：“很喜欢，我女儿也很喜欢它。”
+¶ 杨同乐：“我哥哥有三个电脑，这个是新的。”王一雪：“三个！你哥哥真喜欢电脑！”
+? Chiếc máy tính mới là của ai? :: 杨同乐 ;; *杨同乐的哥哥 ;; 王一雪 # Đoạn 1: Đồng Lạc nói 不是我的，是我哥哥的.
+? Máy tính của Nhất Tuyết thế nào? :: *Đã dùng tám năm, cô vẫn thích ;; Mới mua, rất đẹp ;; Là của con gái cô # Đoạn 2: 它今年八岁 — máy đã tám năm, không mới, nhưng Nhất Tuyết vẫn 很喜欢.
+?? 王一雪不喜欢她的电脑。 :: S # Đoạn 2: Nhất Tuyết nói 很喜欢, con gái cô cũng thích chiếc máy này.
+?= Anh trai Đồng Lạc có mấy chiếc máy tính không phải máy mới? (gõ số) => 二 / 两 / 两个 # Anh ấy có 3 chiếc, 1 chiếc mới: 3 − 1 = 2.
+?~ Hôm đó là thứ mấy? Trả lời bằng tiếng Trung. => 星期五。 :: [星期五] # Đoạn 1: câu chuyện xảy ra 星期五, lúc hai người tan làm.
+?~ Ai thích chiếc máy tính cũ của Nhất Tuyết? Trả lời bằng tiếng Trung. => 王一雪和她女儿。 :: [一雪|她|我] [女儿] # Đoạn 2: Nhất Tuyết 很喜欢, 我女儿也很喜欢它.
+S 这是我的电脑新。 => 这是我的新电脑。 # Tính từ một âm tiết như 新 đứng TRƯỚC danh từ: 新电脑, không đặt sau như tiếng Việt “máy tính mới”.
+S 你的电脑好看真！ => 你的电脑真好看！ # 真 là phó từ, đứng trước tính từ: 真好看; tiếng Việt “đẹp thật” đặt “thật” sau nên hay viết nhầm.
+S 我喜欢很这个电脑。 => 我很喜欢这个电脑。 # 很 đứng trước 喜欢, không chen giữa 喜欢 và tân ngữ.
+V Dùng 真 để khen :: 这个电脑很好看。 => 这个电脑真好看！ # Thay 很 bằng 真 để câu thành lời khen, cảm thán.
+V Thay danh từ nhắc lại ở câu sau bằng 它 :: 这是我的新电脑。我很喜欢这个电脑。 => 这是我的新电脑。我很喜欢它。 # Đồ vật, con vật đã nhắc rồi thì câu sau dùng 它 (nó) thay cho 这个电脑.
+T Máy tính mới của bạn đẹp thật! => 你的新电脑真好看！ # “Máy tính mới” là 新电脑, 新 đứng trước; “đẹp thật” là 真好看, 真 đứng trước 好看.
+T Em gái tôi không thích sủi cảo. => 我{的|}妹妹不喜欢饺子。 # “Không thích” là 不喜欢, 不 đứng trước 喜欢.
+T Bạn cũng tan làm à? => 你也下班吗？ # “Cũng” là 也, đứng trước động từ 下班; hỏi có/không thêm 吗.
+T Đây là máy tính của cô Vương, nó không phải là máy mới. => 这是王老师的电脑，它不是新的。 / 这是王老师的电脑，{它|}不是新电脑。 # “Nó” chỉ đồ vật là 它; “không phải máy mới” là 不是新的.
+W Giới thiệu một món đồ mới em rất thích (máy tính, điện thoại…): nó là của ai, có đẹp không, vì sao em thích nó. :: 新,电脑,真,好看,喜欢,它

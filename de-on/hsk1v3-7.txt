@@ -1,0 +1,98 @@
+% ten: 王一雪 一雪 杨同乐 同乐 刘明 白家月 家月 陈天中 天中 安妮 李文 王一飞 一飞
+#7.1
+G 一飞，[现在|xiànzài]九点二十。
+G 我爸爸[早上|zǎoshang]六点做饭。
+G 王老师上午有[课|kè]吗？
+G 明天[下午|xiàwǔ]我休息。
+G 星期六早上八点[见|jiàn]吧！
+G 现在是十点十五[分|fēn]。
+C 白家月：安妮，现在几[点]？　安妮：十点十[分]。　白家月：我十一点有[课]，你呢？　安妮：我上午没有课，[下午]有课。　白家月：好，我们明天见[吧]！ || 月,口
+X 我/上午/十/点/有/课 = 上午/十/点/我/有/课 # Thời gian làm trạng ngữ đứng TRƯỚC động từ 有; từ lớn đến nhỏ: 上午 trước, 十点 sau; có thể đứng trước hoặc sau chủ ngữ.
+X 我们/明天/下午/见/吧 = 明天/下午/我们/见/吧 # 吧 cuối câu để rủ, đề nghị; thời gian 明天下午 đứng trước động từ 见.
+X 你/下午/几/点/休息 = 下午/你/几/点/休息 # Hỏi giờ dùng 几点, đứng trước động từ 休息; 下午 đứng trước 几点.
+X 我们/去/超市/吧 # Rủ rê: câu kể + 吧 ở cuối = “… nhé”.
+D 几点见？
+¶ 星期五早上，安妮：“家月，现在几点？”白家月：“七点五十分。”安妮：“我上午九点有中文课，下午没有课。”
+¶ 白家月：“我上午没有课，下午三点有课。我们上午去超市吧？”安妮：“上午我有课。我们下午五点见吧！”白家月：“好，下午五点见！”
+¶ 安妮：“我们去哪儿？”白家月：“去西安饭店吃晚饭吧！我们坐出租车去。”
+? Sáng hôm đó An Ni có tiết học lúc mấy giờ? :: 七点五十分 ;; *九点 ;; 三点 # Đoạn 1: 我上午九点有中文课; 七点五十分 là giờ lúc hai người nói chuyện, 三点 là giờ học của Gia Nguyệt.
+? Vì sao hai người không đi siêu thị vào buổi sáng? :: *Vì buổi sáng An Ni có tiết học ;; Vì buổi sáng Gia Nguyệt có tiết học ;; Vì buổi sáng siêu thị không mở cửa # Đoạn 2: Gia Nguyệt rủ đi buổi sáng, An Ni đáp 上午我有课.
+?? 白家月上午有课。 :: S # Đoạn 2: Gia Nguyệt nói 我上午没有课, cô ấy có tiết lúc 3 giờ chiều.
+?= Từ lúc An Ni hỏi giờ đến lúc vào tiết của cô ấy là bao nhiêu phút? (gõ số) => 七十 / 七十分 / 七十分钟 # Lúc hỏi là 7 giờ 50, tiết học lúc 9 giờ: 10 phút + 60 phút = 70 phút.
+?~ Hai người hẹn gặp lúc mấy giờ? Trả lời bằng tiếng Trung. => 下午五点。 :: [下午] [五点] # Đoạn 2: 我们下午五点见吧 — hẹn 5 giờ chiều.
+?~ Hai người định đi đâu ăn tối, đi bằng gì? Trả lời bằng tiếng Trung. => 去西安饭店，坐出租车去。 :: [西安饭店] [出租车] # Đoạn 3: đi ăn tối ở 西安饭店 và đi bằng taxi.
+S 我有课九点。 => 我九点有课。 / 九点我有课。 # Giờ giấc làm trạng ngữ phải đứng TRƯỚC động từ; tiếng Việt nói “có tiết lúc 9 giờ” nên hay đặt giờ ở cuối.
+S 现在八点十五分早上。 => 现在{是|}早上八点十五{分|}。 # Thời gian đi từ lớn đến nhỏ: 早上 đứng trước 八点十五分 (ngược với tiếng Việt “8 giờ 15 sáng”).
+S 下午我们见三点吧。 => 我们下午三点见吧。 / 下午三点我们见吧。 # Giờ hẹn 三点 cũng là trạng ngữ thời gian, đứng cùng 下午 trước động từ 见.
+V Dùng 吧 để rủ bạn :: 我们明天去超市。 => 我们明天去超市吧。 / 明天我们去超市吧。 # Thêm 吧 vào cuối câu kể để thành lời rủ, đề nghị (= “… nhé”).
+V Thêm “早上七点” vào câu cho đúng vị trí :: 我做饭。 => 我早上七点做饭。 / 早上七点我做饭。 # Thời gian đứng trước động từ, trước hoặc sau chủ ngữ; 早上 đứng trước 七点.
+T Bây giờ là 3 giờ 10 phút chiều. => 现在{是|}下午三点十{分|}。 # Thời gian từ lớn đến nhỏ: 下午 trước, 三点十分 sau.
+T Sáng mai tôi có tiết học lúc 8 giờ. => 明天{早上|上午}我八点有课。 / 明天{早上|上午}八点我有课。 / 我明天{早上|上午}八点有课。 # Mọi từ chỉ thời gian đứng trước 有课, theo thứ tự 明天 → 早上 → 八点.
+T Chúng ta gặp nhau lúc 6 giờ chiều nhé! => 我们下午六点见吧！ / 下午六点我们见吧！ # “Nhé” để rủ là 吧 ở cuối câu; 下午六点 đứng trước động từ 见.
+T Chiều nay thầy Vương không có tiết. => 王老师今天下午没有课。 / 今天下午王老师没有课。 # “Chiều nay” là 今天下午, đứng trước 没有课; phủ định 有 là 没有.
+W Hẹn một bạn đi chơi: bây giờ là mấy giờ, hôm nay em có tiết lúc nào (sáng hay chiều), rủ bạn gặp lúc mấy giờ. :: 现在,点,分,上午,下午,吧
+
+#7.2
+G 我们去[电影院|diànyǐngyuàn]吧。
+G 安妮很喜欢[看|kàn]中国电影。
+G 对不起，我下午有[事|shì]。
+G 一飞明天早上八点[上课|shàngkè]。
+G 我们十一点[半|bàn]下课。
+G 我下午还有课[呢|ne]。
+C 李文：家月，明天我们去[电影院]看电影吧！　白家月：明天我还[上课]呢。　李文：你几点[下课]？　白家月：下午四点[半]。　李文：好，我们五点去电影院，看七点的[电影]。 || 事,课
+X 我/明天/下午/还/上课/呢 = 明天/下午/我/还/上课/呢 # 还……呢: nhấn mạnh việc vẫn còn (còn phải lên lớp); 呢 đứng cuối câu.
+X 你/想/去/电影院/看/电影/吗 # Liên động: 去电影院 (đi đâu) + 看电影 (làm gì); 想 đứng trước 去.
+X 我们/几/点/下课 # Hỏi giờ dùng 几点, đứng trước động từ 下课.
+X 王老师/下午/四/点/半/下课 = 下午/四/点/半/王老师/下课 # 四点半 = 4 giờ rưỡi, 半 đứng sau 点; thời gian đứng trước động từ.
+D 看电影
+¶ 星期五上午，李文：“家月，下午我们去电影院看电影吧！”白家月：“下午我还上课呢。”李文：“你几点下课？”白家月：“四点半下课。五点我还有事呢。”
+¶ 李文：“电影院有五点和七点半的电影。”白家月：“我们看七点半的吧。”李文：“好！六点我们去吃饺子吧？”白家月：“好，我很喜欢饺子。”
+? Vì sao hai người không xem phim lúc 5 giờ? :: Vì 5 giờ Gia Nguyệt mới tan học ;; *Vì 5 giờ Gia Nguyệt còn có việc ;; Vì rạp không có phim lúc 5 giờ # Đoạn 1: 五点我还有事呢. Gia Nguyệt tan học lúc 4 rưỡi, rạp có phim 5 giờ.
+? Trước khi xem phim, hai người làm gì? :: Đi siêu thị mua đồ ;; *Đi ăn sủi cảo ;; Về nhà nấu cơm # Đoạn 2: Lý Văn rủ 六点我们去吃饺子吧, phim chiếu lúc 7 rưỡi.
+?? 白家月星期五下午上课。 :: Đ # Đoạn 1: chiều thứ Sáu Gia Nguyệt 还上课呢, đến 4 rưỡi mới tan học.
+?= Từ lúc Gia Nguyệt tan học đến giờ hai người đi ăn là bao nhiêu phút? (gõ số) => 九十 / 九十分 / 九十分钟 # Tan học 4 giờ 30, đi ăn lúc 6 giờ: 30 phút + 60 phút = 90 phút.
+?~ Mấy giờ Gia Nguyệt tan học? Trả lời bằng tiếng Trung. => 她四点半下课。 :: [四点半] # Đoạn 1: Gia Nguyệt trả lời 四点半下课.
+?~ Hai người xem phim lúc mấy giờ? Trả lời bằng tiếng Trung. => 七点半。 :: [七点半] # Đoạn 2: rạp có phim 5 giờ và 7 rưỡi; Gia Nguyệt chọn 七点半的.
+S 我们看电影去电影院吧。 => 我们去电影院看电影吧。 # Liên động: đi đâu (去电影院) trước, làm gì (看电影) sau.
+S 现在三半点。 => 现在三点半。 # “Ba giờ rưỡi” là 三点半: 半 đứng sau 点.
+S 我下课四点半。 => 我四点半下课。 / 四点半我下课。 # Giờ giấc đứng TRƯỚC động từ 下课, không đặt cuối câu như tiếng Việt “tan học lúc 4 rưỡi”.
+V Thêm 呢 cuối câu để nhấn mạnh “vẫn còn” :: 我明天还有课。 => 我明天还有课呢。 # 还……呢: 呢 đặt cuối câu, nhấn mạnh việc vẫn còn đó.
+V Đặt câu hỏi về giờ tan học, dùng 几点 :: 安妮五点半下课。 => 安妮几点下课？ # Thay 五点半 bằng 几点, giữ nguyên vị trí trước động từ; không thêm 吗.
+T Tôi không muốn đi xem phim, chiều nay tôi có việc. => 我不想去看电影，{我|}今天下午有事。 / 我不想去看电影，今天下午我有事。 # “Đi xem phim” là 去看电影; “có việc” là 有事.
+T Mấy giờ bạn vào học? => 你几点上课？ # “Vào học” là 上课; 几点 đứng trước động từ.
+T Bây giờ là 5 giờ rưỡi. => 现在{是|}五点半。 # “Rưỡi” là 半, đứng sau 点.
+T Chủ nhật tôi thích đi rạp xem phim Trung Quốc. => 星期天我喜欢去电影院看中国电影。 / 我星期天喜欢去电影院看中国电影。 # 喜欢 + 去电影院 + 看中国电影; 星期天 đứng trước động từ.
+W Rủ một bạn đi xem phim; bạn nói còn có tiết hoặc có việc, hai người hẹn lại giờ khác (nói rõ mấy giờ tan học, mấy giờ xem phim). :: 电影院,看,电影,事,下课,半
+
+#7.3
+G 王老师[在|zài]哪儿上课？
+G 我爸爸[晚上|wǎnshang]六点下班。
+G 晚上的[医院|yīyuàn]也很忙。
+G 杨同乐早上七点[上班|shàngbān]。
+G 刘明二十[分钟|fēnzhōng]后下班。
+G [店|diàn]里有饺子吗？
+C 白家月：喂，天中，你[在]哪儿？　陈天中：我在[医院]，我今天上班。　白家月：你几点下班？　陈天中：[晚上]七点。　白家月：我在家[里]呢。你下班[后]去店里买些菜吧。 || 号,口
+X 安妮/在/医院/上班 # 在 + nơi chốn đứng TRƯỚC động từ: 在医院上班 = làm việc ở bệnh viện.
+X 我/妈妈/晚上/在/家/里/做饭 = 晚上/我/妈妈/在/家/里/做饭 # Thứ tự: thời gian → 在 + nơi chốn → động từ; 里 đứng sau 家.
+X 你/五/分钟/后/去/店/里/吧 = 五/分钟/后/你/去/店/里/吧 # 五分钟后 = 5 phút sau, 后 đứng sau khoảng thời gian; cả cụm đứng trước động từ.
+X 爸爸/几/点/上班 # Hỏi giờ đi làm: 几点 đứng trước động từ 上班.
+D 晚饭吃什么？
+¶ 星期一下午五点，白家月在家里。白家月：“喂，天中，你在哪儿呢？”陈天中：“我在医院呢，我今天上班。”白家月：“你几点下班？”陈天中：“晚上六点半下班。”
+¶ 白家月：“家里没有菜，你下班后去店里买些菜，好吗？”陈天中：“好。我还想买牛奶。”白家月：“店里有包子，你也买十个包子吧，我做面条儿。”
+¶ 白家月：“我晚上八点还有课呢，我们七点吃晚饭吧。”陈天中：“好！我六点半下班，下班后去店里，七点在家。”
+? Lúc nói chuyện, Thiên Trung đang ở đâu? :: 家里 ;; *医院 ;; 店里 # Đoạn 1: 我在医院呢 — Thiên Trung đang làm ở bệnh viện; Gia Nguyệt mới là người ở nhà.
+? Vì sao Gia Nguyệt muốn ăn tối lúc 7 giờ? :: *Vì 8 giờ tối cô ấy còn có tiết học ;; Vì 7 giờ Thiên Trung tan làm ;; Vì 7 giờ cửa hàng đóng cửa # Đoạn 3: 我晚上八点还有课呢 nên phải ăn sớm.
+?? 陈天中晚上七点下班。 :: S # Đoạn 1 và 3: Thiên Trung tan làm lúc 6 rưỡi; 7 giờ là lúc anh về đến nhà.
+?= Thiên Trung tan làm xong có bao nhiêu phút để mua đồ và về đến nhà lúc 7 giờ? (gõ số) => 三十 / 三十分 / 三十分钟 # Tan làm 6 giờ 30, có mặt ở nhà 7 giờ: 30 phút.
+?~ Thiên Trung phải mua những gì ở cửa hàng? Trả lời bằng tiếng Trung. => 菜、牛奶和包子。 :: [菜] [牛奶] [包子] # Đoạn 2: Gia Nguyệt dặn mua rau và bánh bao, Thiên Trung muốn mua thêm sữa.
+?~ Tối nay Gia Nguyệt làm gì? Trả lời bằng tiếng Trung. => 她做面条儿，八点上课。 :: [面条] [课] # Đoạn 2 và 3: Gia Nguyệt nấu mì, 8 giờ tối còn có tiết học.
+S 我工作在医院。 => 我在医院工作。 / 我在医院上班。 # 在 + nơi chốn phải đứng TRƯỚC động từ; tiếng Việt nói “làm việc ở bệnh viện” nên hay đặt 在医院 ở cuối.
+S 我后十分钟去。 => 我十分钟后去。 / 十分钟后我去。 # “10 phút sau” là 十分钟后: 后 đứng SAU khoảng thời gian, ngược với tiếng Việt “sau 10 phút”.
+S 爸爸在里店买菜。 => 爸爸在店里买菜。 # “Trong cửa hàng” là 店里: 里 đứng sau danh từ, ngược với tiếng Việt “trong + cửa hàng”.
+V Thêm “在家里” vào câu cho đúng vị trí :: 我妹妹休息。 => 我妹妹在家{里|}休息。 # 在 + nơi chốn đứng giữa chủ ngữ và động từ: 在家里休息.
+V Dùng ……后 gộp hai câu :: 我下班。我去超市。 => 我下班后去超市。 # Việc xảy ra trước + 后 + việc xảy ra sau; chủ ngữ nói một lần.
+T Tối nay mẹ tôi ở nhà. => {我|}妈妈今天晚上在家{里|}。 / 今天晚上{我|}妈妈在家{里|}。 # “Tối nay” là 今天晚上; “ở nhà” là 在家 hoặc 在家里.
+T Chị gái tôi làm việc ở bệnh viện. => 我{的|}姐姐在医院工作。 / 我{的|}姐姐在医院上班。 # 在医院 đứng trước động từ 工作 / 上班.
+T Mười phút sau tôi đi siêu thị. => 我十分钟后去超市。 / 十分钟后我去超市。 # “Mười phút sau” là 十分钟后, đứng trước động từ 去.
+T Bạn đang ở đâu thế? — Tôi đang ở trong cửa hàng. => 你在哪儿{呢|}？——我在店里{呢|}。 # Hỏi chỗ đang ở: 在哪儿(呢); “trong cửa hàng” là 店里, 里 đứng sau 店.
+W Gọi điện cho người nhà lúc chiều: em đang ở đâu, mấy giờ tan làm hoặc tan học, sau đó em đi đâu mua gì, mấy phút sau thì về. :: 在,里,晚上,上班,分钟,后

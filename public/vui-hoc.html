@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<!-- Mo thang vui-hoc.html (CDN phuc vu, JS/CSS khong co ?v= -> ban cu ca tuan) -> chuyen sang /vui-hoc qua Node; Node xoa the nay. -->
+<meta http-equiv="refresh" content="0;url=/vui-hoc" data-chi-tep>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#c8372d">
+<link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hi Hán">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Vui học hôm nay 快乐学习 · Hi Hán 喜汉</title>
+<meta name="description" content="Tất cả trò vui học tiếng Trung ở một nơi: 3 nhiệm vụ mỗi ngày, rương quà bất ngờ, huy hiệu và tiến độ của em ở từng trò.">
+<meta name="theme-color" content="#fdf1da">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Noto+Serif+SC:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/vui-hoc.css">
+</head>
+<body class="vh">
+
+<header class="vh-top">
+  <a class="vh-ve" href="/"><span aria-hidden="true">←</span> Trang chủ</a>
+  <h1 class="vh-tieude">Vui học hôm nay <b lang="zh">快乐学习</b></h1>
+</header>
+
+<main class="vh-main">
+
+  <!-- Nhiem vu + ruong -->
+  <section class="vh-hop vh-nv" id="vhNv" aria-labelledby="vhNvTen">
+    <div class="vh-nv-dau">
+      <div>
+        <h2 id="vhNvTen">3 nhiệm vụ hôm nay</h2>
+        <p class="vh-phu" id="vhNvPhu">Xong cả 3 là mở được rương quà bất ngờ.</p>
+      </div>
+      <p class="vh-chuoi" id="vhChuoi" hidden></p>
+    </div>
+    <p class="vh-dang" id="vhNvDang">Đang lấy nhiệm vụ…</p>
+    <ol class="vh-nv-ds" id="vhNvDs"></ol>
+    <div class="vh-ruong" id="vhRuong" hidden>
+      <button type="button" class="vh-ruong-nut" id="vhRuongNut" disabled>
+        <svg class="vh-ruong-ve" viewBox="0 0 120 100" aria-hidden="true">
+          <g class="vh-ruong-nap">
+            <path d="M14 44 Q14 18 60 18 Q106 18 106 44 Z" fill="#e0863a" stroke="#2b1d3a" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M40 20 Q38 30 40 44 M80 20 Q82 30 80 44" fill="none" stroke="#2b1d3a" stroke-width="3"/>
+            <path d="M40 20 V44 H80 V20" fill="#ffc83d" stroke="#2b1d3a" stroke-width="3" stroke-linejoin="round"/>
+          </g>
+          <rect class="vh-ruong-than" x="14" y="44" width="92" height="44" rx="6" fill="#c8662a" stroke="#2b1d3a" stroke-width="4"/>
+          <rect x="40" y="44" width="40" height="44" fill="#ffc83d" stroke="#2b1d3a" stroke-width="3"/>
+          <rect x="52" y="50" width="16" height="16" rx="3" fill="#fff8ec" stroke="#2b1d3a" stroke-width="3"/>
+          <circle cx="60" cy="58" r="2.5" fill="#2b1d3a"/>
+        </svg>
+        <span class="vh-ruong-chu" id="vhRuongChu">Rương quà hôm nay</span>
+      </button>
+      <p class="vh-ruong-kq" id="vhRuongKq" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- Khach -->
+  <section class="vh-hop vh-khach" id="vhKhach" hidden>
+    <h2>Đăng nhập để nhận nhiệm vụ và rương quà</h2>
+    <p>Mỗi ngày em có 3 nhiệm vụ vui học. Làm xong là mở rương nhận sao, sưu tập huy hiệu và lên giải đấu tuần.</p>
+    <a class="vh-nut vh-nut-chinh" href="/?ve=%2Fvui-hoc#dang-nhap">Đăng nhập</a>
+  </section>
+
+  <!-- Viec dang cho -->
+  <section class="vh-hop vh-cho" id="vhCho" hidden aria-labelledby="vhChoTen">
+    <h2 id="vhChoTen">Đang chờ em</h2>
+    <ul class="vh-cho-ds" id="vhChoDs"></ul>
+  </section>
+
+  <!-- Tat ca tro -->
+  <section aria-labelledby="vhTroTen">
+    <h2 class="vh-muc" id="vhTroTen">Tất cả trò vui học</h2>
+    <ul class="vh-tro" id="vhTro"></ul>
+  </section>
+
+  <!-- Huy hieu -->
+  <section class="vh-hop" id="vhHh" hidden aria-labelledby="vhHhTen">
+    <div class="vh-nv-dau">
+      <h2 id="vhHhTen">Huy hiệu vui học</h2>
+      <p class="vh-phu" id="vhHhDem"></p>
+    </div>
+    <ul class="vh-hh" id="vhHhDs"></ul>
+    <button type="button" class="vh-nut vh-nut-phu vh-hh-them" id="vhHhThem" aria-controls="vhHhDs" hidden>Xem cả huy hiệu</button>
+  </section>
+</main>
+
+<div class="vh-tb" id="vhTb" role="status" aria-live="polite" hidden></div>
+
+<script src="/js/chia-se.js"></script>
+<script src="/js/vui-hoc.js"></script>
+</body>
+</html>

@@ -67,7 +67,8 @@
   function gui() {
     S.hen = null;
     var a = auth();
-    if (!a || S.dangGui || S.cho <= 0 || S.het) return;
+    // Da het tran sao van gui (cham, it lan) de tinh nhiem vu vui hoc — may chu khong cong them sao
+    if (!a || S.dangGui || S.cho <= 0) return;
     var n = Math.min(10, S.cho);
     S.dangGui = true;
     fetch('/api/stars/game', {
@@ -83,6 +84,7 @@
         S.homNay = d.gameToday || 0;
         S.tran = d.gameCap || 0;
         if (duoc) veNhan();
+        if (d.vuiHoc) baoNhiemVu(d.vuiHoc);
         if (S.tran && S.homNay >= S.tran) {
           S.het = true;
           S.cho = 0;
@@ -99,6 +101,12 @@
         if (S.cho > 0 && !S.het) hen(1500);
       });
   }
+  // Xong 1 nhiem vu vui hoc (/vui-hoc) trong luc choi
+  function baoNhiemVu(v) {
+    var chu = '✅ Xong nhiệm vụ: <b>' + String(v.viec).replace(/[<>&]/g, '') + '</b> (' + v.soXong + '/' + v.tong + ')';
+    if (v.duRuong) chu += '<br><a href="/vui-hoc" style="color:inherit;font-weight:800">🎁 Rương quà đã mở được — bấm để nhận!</a>';
+    thongBao(chu);
+  }
   function hen(ms) {
     if (S.hen) return;
     S.hen = setTimeout(gui, ms);
@@ -114,7 +122,7 @@
       if (S.boLo === 1 || S.boLo % 10 === 0) veNhan();
       return;
     }
-    if (S.het) return;
+    if (S.het) { S.cho += them; hen(6000); return; }
     S.cho += them;
     bay('+1 ⭐');
     if (thuong) setTimeout(function () { bay('🔥 ' + S.chuoi + ' câu liền · +1 ⭐', 'is-chuoi'); }, 350);

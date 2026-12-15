@@ -290,7 +290,7 @@ app.get('/asset-map', (req, res) => {
 // CDN cua Hostinger phuc vu thang cac duong dan co duoi .html nen chung khong di
 // qua day, khong duoc dong dau ?v= va trinh duyet giu mai ban CSS/JS cu. Cac trang
 // dung thuong xuyen co them duong dan khong duoi file de luon qua Node.
-const CLEAN_PAGES = { '/lop': 'lop.html', '/choi': 'choi.html', '/quet': 'quet.html', '/nghieng': 'nghieng.html', '/van-dong': 'van-dong.html', '/dk': 'dk.html', '/dua': 'dua.html','/game': 'game.html', '/bao-cao': 'admin.html', '/admin': 'admin.html', '/hsk30': 'hsk30.html', '/nong-trai': 'nong-trai.html', '/truyen': 'truyen.html', '/shadowing': 'shadowing.html', '/shadowing-soan': 'shadowing-soan.html', '/the-chu': 'the-chu.html', '/moi-ngay': 'moi-ngay.html', '/dau': 'dau.html', '/thu-thach-lop': 'thu-thach-lop.html', '/khoa-hoc': 'khoa-hoc.html', '/tu-hom-nay': 'tu-hom-nay.html', '/tu-tien': 'tu-tien.html', '/tiem': 'tiem.html', '/thi-lop': 'thi-lop.html', '/xep-trinh-do': 'xep-trinh-do.html', '/thi': 'exam/test/index.html' };
+const CLEAN_PAGES = { '/lop': 'lop.html', '/choi': 'choi.html', '/quet': 'quet.html', '/nghieng': 'nghieng.html', '/van-dong': 'van-dong.html', '/dk': 'dk.html', '/dua': 'dua.html','/game': 'game.html', '/bao-cao': 'admin.html', '/admin': 'admin.html', '/hsk30': 'hsk30.html', '/nong-trai': 'nong-trai.html', '/truyen': 'truyen.html', '/shadowing': 'shadowing.html', '/shadowing-soan': 'shadowing-soan.html', '/the-chu': 'the-chu.html', '/moi-ngay': 'moi-ngay.html', '/dau': 'dau.html', '/thu-thach-lop': 'thu-thach-lop.html', '/khoa-hoc': 'khoa-hoc.html', '/tu-hom-nay': 'tu-hom-nay.html', '/tu-tien': 'tu-tien.html', '/tiem': 'tiem.html', '/thi-lop': 'thi-lop.html', '/xep-trinh-do': 'xep-trinh-do.html', '/vui-hoc': 'vui-hoc.html', '/thi': 'exam/test/index.html' };
 
 // Trang Phat am da bo: ai con giu duong dan cu thi dua ve trang chu
 app.get(['/phat-am', '/phat-am.html'], (req, res) => res.redirect(301, '/'));
@@ -1953,7 +1953,13 @@ app.post('/api/stars/game', requireAuth, asyncRoute(async (req, res) => {
     s.dayGame = (s.dayGame || 0) + gained;
     await saveStar(req.user.id, s);
   } else if (!truoc) starGameLuc.set(req.user.id, now);
-  res.json(Object.assign(starView(s, 0), { gameAwarded: gained }));
+  // Nhiem vu vui hoc (vui-hoc.js): tinh ca khi da het tran sao — em van dang choi that
+  let nv = null;
+  if (n > 0 && HOC_THEM_DEPS.vuiHoc) {
+    const tro = HOC_THEM_DEPS.vuiHoc.troTuTrang(typeof req.body?.tro === 'string' ? req.body.tro : (req.get('referer') || ''));
+    if (tro) { try { nv = await HOC_THEM_DEPS.vuiHoc.ghi(req.user.id, tro, n); } catch (e) { console.error('Vui hoc ghi:', e.message); } }
+  }
+  res.json(Object.assign(starView(s, 0), { gameAwarded: gained }, nv ? { vuiHoc: nv } : {}));
 }));
 
 // Xong ca 3 "nhiem vu hom nay" (on tu cu + hoc tiep + doc thanh ngu): +10 sao, 1 lan / ngay.
@@ -2049,8 +2055,12 @@ const HOC_THEM_DEPS = {
   dsTaiKhoanEmail: async () => (await loadUsers()).filter((u) => u && u.email).map((u) => ({ id: u.id, name: u.name, email: u.email })),
 };
 // thong-bao.js (Web Push tu dong: bai tap moi / bai da cham / nhac hoc buoi toi) tu gan HOC_THEM_DEPS.thongBao de khoa-hoc.js goi.
-const hocThem = ['truyen-doc', 'the-chu', 'moi-ngay', 'dau-mot', 'bao-cao-tuan', 'giu-chan', 'thu-thach-lop', 'thong-bao', 'khoa-hoc', 'tu-tien', 'tiem-ben-song', 'shadowing'].map((ten) => {
-  try { return require('./' + ten)(app, HOC_THEM_DEPS); } catch (e) {
+const hocThem = ['truyen-doc', 'the-chu', 'moi-ngay', 'dau-mot', 'bao-cao-tuan', 'giu-chan', 'thu-thach-lop', 'thong-bao', 'khoa-hoc', 'tu-tien', 'tiem-ben-song', 'shadowing', 'vui-hoc'].map((ten) => {
+  try {
+    const m = require('./' + ten)(app, HOC_THEM_DEPS);
+    if (ten === 'vui-hoc') HOC_THEM_DEPS.vuiHoc = m; // POST /api/stars/game ghi nhiem vu vui hoc
+    return m;
+  } catch (e) {
     if (e.code === 'MODULE_NOT_FOUND' && String(e.message).indexOf("'./" + ten + "'") >= 0) return null;
     throw e;
   }

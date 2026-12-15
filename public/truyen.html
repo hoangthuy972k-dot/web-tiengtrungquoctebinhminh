@@ -55,6 +55,16 @@
       <a href="/?ve=%2Ftruyen#dang-nhap">Đăng nhập</a> để mở truyện theo bài em đã học, lưu truyện đã đọc và nhận sao.
     </p>
 
+    <!-- Truyện dài kỳ: mỗi thứ Hai mở 1 kỳ (nội dung lấy từ /api/truyen/ky — kỳ chưa mở không tải trước được) -->
+    <section class="tr-ky" id="trKy" aria-labelledby="trKyTen" hidden>
+      <div class="tr-ky-dau">
+        <h2 id="trKyTen">Truyện dài kỳ <span lang="zh" class="tr-zh-nho">连载故事</span></h2>
+        <p>Mỗi thứ Hai mở một kỳ mới — đọc hết kỳ này để biết chuyện gì xảy ra tiếp theo.</p>
+      </div>
+      <div class="tr-ky-ds" id="trKyDs"></div>
+    </section>
+
+    <h2 class="tr-muc" id="trMucNgan">Truyện ngắn theo cấp</h2>
     <div class="tr-cap" role="tablist" aria-label="Chọn cấp độ" id="trCap"></div>
     <div class="tr-luoi" id="trLuoi" role="tabpanel" aria-live="polite">
       <p class="tr-cho">Đang tải truyện…</p>
@@ -87,6 +97,7 @@
           <p class="tr-bai-vn" id="trDocVn"></p>
         </div>
       </header>
+      <p class="tr-ky-nhac" id="trKyNhac" hidden></p>
       <div class="tr-nghe-ca">
         <button type="button" class="tr-nut tr-nut-chinh" id="trNgheCa"><span aria-hidden="true">🔊</span> <span class="tr-nghe-ca-chu">Nghe cả truyện</span></button>
         <p class="tr-meo">Bấm vào một từ để xem pinyin, nghĩa và nghe đọc.</p>

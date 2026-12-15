@@ -203,6 +203,14 @@ function chamDoan(c, v, baiDoc) {
   let chep = false;
   for (let i = 0; i + 18 <= nn.length && !chep; i += 6) if (bd.indexOf(nn.slice(i, i + 18)) >= 0) chep = true;
   if (chep) { r *= 0.5; ghi.push('có đoạn chép từ bài đọc'); }
+  // tru diem theo loi may soat duoc (2026-12-15 co dong y): loi ngu phap -10%, loi dau cau -5%, toi da -50%
+  const soat = n ? soatDoan(s) : null;
+  if (soat && soat.loi.length) {
+    const dau = soat.loi.filter((l) => /dấu/.test(l.ly)).length, np = soat.loi.length - dau;
+    const tru = Math.min(0.5, np * 0.1 + dau * 0.05);
+    r = Math.max(0, r - tru);
+    ghi.push('trừ ' + Math.round(tru * 100) + '% vì ' + (np ? np + ' lỗi ngữ pháp' : '') + (np && dau ? ', ' : '') + (dau ? dau + ' lỗi dấu câu' : ''));
+  }
   return { r, ghi: ghi.join(' · ') + '.' };
 }
 

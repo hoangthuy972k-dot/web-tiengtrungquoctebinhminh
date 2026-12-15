@@ -196,7 +196,7 @@
         if (a.giai) giai.push(e(a.giai));
         if (a.tu) giai.push(zh(a.mau) + ' <i>' + e(a.tu.py) + '</i>: ' + e(a.tu.vn) + (a.tu.hv ? ' · Hán Việt: ' + e(a.tu.hv) : '') + (a.tu.bai ? ' · từ mới ' + e(a.tu.bai) : '') + '.');
         if (ct.ghi) giai.push(e(ct.ghi));
-        if (o.c.loai === 'W' && ct.r < 1) giai.push('Muốn được trọn điểm: viết ít nhất ' + X.d.nguongChu + ' chữ, dùng ít nhất ' + Math.min(4, o.c.tu.length) + ' từ gợi ý (' + zh(o.c.tu.join('、')) + '), tự viết, không chép bài đọc.');
+        if (o.c.loai === 'W' && ct.r < 1) giai.push('Muốn được trọn điểm: viết ít nhất ' + X.d.nguongChu + ' chữ, dùng ít nhất ' + Math.min(4, o.c.tu.length) + ' từ gợi ý (' + zh(o.c.tu.join('、')) + '), tự viết, không chép bài đọc, và không mắc lỗi máy chỉ ra (mỗi lỗi ngữ pháp trừ 10%, lỗi dấu câu trừ 5%).');
         if (!giai.length && viet && em) giai.push('So câu của em với đáp án đúng ở trên rồi viết lại cả câu một lần cho nhớ.');
         return '<li class="deo-s ' + (ct.r > 0 ? 'is-nua' : 'is-sai') + '">' +
           '<div class="deo-s-dau"><b>Câu ' + o.n + '</b><span>' + e(TEN_NGAN[o.c.loai] || '') + '</span><em>' + (ct.r >= 1 ? 'Đủ điểm · còn lỗi cần sửa' : ct.r > 0 ? 'Được ' + Math.round(ct.r * 100) + '% điểm' : 'Sai') + '</em></div>' +

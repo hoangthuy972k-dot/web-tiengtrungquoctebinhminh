@@ -103,7 +103,7 @@ files.forEach(function (f) {
 const TRANG_GOC = {
   '/game': 'game.html', '/shadowing': 'shadowing.html', '/moi-ngay': 'moi-ngay.html', '/truyen': 'truyen.html',
   '/the-chu': 'the-chu.html', '/tu-tien': 'tu-tien.html', '/tiem': 'tiem.html', '/nong-trai': 'nong-trai.html',
-  '/xep-trinh-do': 'xep-trinh-do.html', '/vui-hoc': 'vui-hoc.html'
+  '/xep-trinh-do': 'xep-trinh-do.html', '/vui-hoc': 'vui-hoc.html', '/giai-dau': 'giai-dau.html'
 };
 const goc = Object.keys(TRANG_GOC).filter((u) => fs.existsSync(path.join(ROOT, 'public', TRANG_GOC[u])));
 goc.forEach(function (u) {

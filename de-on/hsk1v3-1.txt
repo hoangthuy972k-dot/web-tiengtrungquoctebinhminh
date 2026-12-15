@@ -1,0 +1,99 @@
+% ten: 小语 王一飞 一飞 李文
+#1.1
+G 一飞，[你好|nǐ hǎo]！我是小语。
+G [大家|dàjiā]好！我是王一飞。
+G 王老师，你[好|hǎo]吗？
+G 我很[好|hǎo]，你呢？
+G 她是[王老师|Wáng lǎoshī]吗？
+G 你好！我是小语，我不是[王老师|Wáng lǎoshī]。
+C 王老师：[大家]好！　小语：[王老师]，你好！　一飞：小语，[你好]！　王老师：一飞，你好[吗]？　一飞：我[很]好，王老师。 || 是,呢
+X 小语/，/你/好/吗 = 你/好/吗/，/小语 # Câu hỏi thăm dùng 你好吗, 吗 luôn đứng cuối câu; tên người được gọi 小语 đặt đầu hoặc cuối câu, ngăn bằng dấu phẩy.
+X 王老师/很/好/，/小语/也/很/好 = 小语/很/好/，/王老师/也/很/好 # 也 (cũng) đứng sau chủ ngữ, trước 很好 của vế thứ hai; vế nào đứng trước cũng được.
+X 她/是/王老师/，/不/是/小语 = 她/不/是/小语/，/是/王老师 # 不 đứng ngay trước 是 thành 不是 (không phải là); vế khẳng định 是王老师 và vế phủ định 不是小语 đổi chỗ cho nhau được.
+X 你/是/王一飞/吗 # Câu hỏi có/không: câu kể 你是王一飞 rồi thêm 吗 ở cuối, không đổi trật tự từ.
+D 小语，你好
+¶ 小语是AI。一飞：“小语，你好！”小语：“王老师，你好！”一飞：“我不是王老师，我是王一飞。”
+¶ 小语：“一飞，你好！那她是王老师吗？”一飞：“是，她是王老师。”小语：“王老师，你好！我是小语。”王老师：“小语，你好！”
+¶ 一飞：“王老师，你好吗？”王老师：“很好！一飞，你也好吗？”一飞：“我也很好。”王老师：“大家好吗？”大家：“很好，很好！”
+? Lúc đầu, Tiểu Ngữ nghĩ Nhất Phi là ai? :: 小语 ;; *王老师 ;; 大家 # Đoạn 1: 小语 chào 一飞 bằng “王老师，你好”, nên Tiểu Ngữ tưởng Nhất Phi là cô Vương; vì thế 一飞 mới nói 我不是王老师.
+? Ở đoạn 3, ai hỏi thăm sức khỏe cả lớp? :: 一飞 ;; 小语 ;; *王老师 # Đoạn 3: 王老师 hỏi 大家好吗 (mọi người có khỏe không). 一飞 chỉ hỏi thăm cô Vương, 小语 không nói gì ở đoạn này.
+?? 一飞很好，大家也很好。 :: Đ # Đoạn 3: 一飞 nói 我也很好, cả lớp đáp 很好，很好, nên câu này đúng.
+?= Gõ họ tên đầy đủ của Nhất Phi bằng chữ Hán. => 王一飞 # Đoạn 1: 一飞 tự giới thiệu 我是王一飞; họ 王 đứng trước tên 一飞.
+?~ 王老师好吗？ => 她很好。 :: [很好] # Đoạn 3: cô Vương đáp “很好”, nên trả lời 她很好 hoặc 王老师很好.
+?~ Tiểu Ngữ chào cô Vương thế nào? Viết lại lời chào bằng tiếng Trung. => 王老师，你好！ :: [王老师|老师] [你好|好] # Đoạn 2: khi đã biết ai là cô Vương, 小语 chào “王老师，你好”: tên người được chào + 你好.
+S 好王老师！ => 王老师{，你|}好！ / 你好，王老师！ # Tiếng Việt nói “chào cô Vương” nên hay viết 好 lên trước; tiếng Trung thì người được chào đứng TRƯỚC 好: 王老师好 hoặc 王老师，你好.
+S 王老师，我是很好。 => 王老师，我很好。 # Tính từ 好 làm vị ngữ không cần 是: nói 我很好, không nói 我是很好 (dịch từng chữ “tôi là khỏe” là sai).
+S 一飞很好，大家很也好。 => 一飞很好，大家也很好。 # 也 là phó từ, đứng ngay sau chủ ngữ và trước 很: 大家也很好, không đặt 也 sau 很.
+V Đổi thành câu hỏi, dùng 吗 :: 小语很好。 => 小语好吗？ / 小语很好吗？ # Thêm 吗 vào cuối câu kể để thành câu hỏi có/không; hỏi thăm sức khỏe thường nói gọn 小语好吗.
+V Dùng 不是 để nói ngược lại (phủ định) :: 我是王老师。 => 我不是王老师。 # Phủ định của 是 là 不是: 不 đứng ngay trước 是, các từ khác giữ nguyên.
+T Chào cô Vương, em là Nhất Phi. => 王老师，你好！我是{王|}一飞。 / 你好，王老师！我是{王|}一飞。 / 王老师好！我是{王|}一飞。 / 王老师，您好！我是{王|}一飞。 # “Chào cô Vương” là 王老师，你好 hoặc 王老师好, họ 王 đứng trước 老师; “em là Nhất Phi” là 我是一飞.
+T Chào mọi người! Tôi là Tiểu Ngữ. => 大家好！我是{AI|}小语。 # “Chào mọi người” là 大家好, 大家 đứng trước 好; “tôi là” là 我是.
+T Cô Vương rất khỏe, tôi cũng rất khỏe. => 王老师很好，我也很好。 # “Khỏe” là 好, “rất khỏe” là 很好; “cũng” là 也, đứng sau 我 và trước 很好.
+T Nhất Phi khỏe không? — Nhất Phi rất khỏe. => 一飞好吗？——{他|一飞|王一飞}很好。 / 王一飞好吗？——{他|一飞|王一飞}很好。 # Hỏi thăm sức khỏe: tên + 好吗; trả lời: 他很好, không thêm 是.
+W Em vào lớp mới. Viết lời chào cô Vương và cả lớp, nói em là ai, hỏi cô có khỏe không và trả lời khi cô hỏi lại em. :: 你好,大家,好,王老师,是,很
+
+#1.2
+G 老师，[您|nín]好！我是学生。
+G [你们|nǐmen]好！你们都是学生吗？
+G 一飞是[学生|xuésheng]，小语不是学生。
+G 老师很好，学生[们|men]也很好。
+G [老师|lǎoshī]们好！我是王一飞。
+G 我不是老师，我是[学生|xuésheng]。
+C 王老师：[你们]好！我是王老师。　一飞：王老师，[您]好！我是王一飞，我是[学生]。　小语：王老师好！我是小语。　王老师：小语，你[也]是学生吗？　小语：我不是学生，我也不是[老师]，我是AI。 || 好,呢
+X 王老师/，/您/好/吗 = 您/好/吗/，/王老师 # Hỏi thăm người trên dùng 您 thay cho 你: 您好吗; tên người được gọi đặt đầu hoặc cuối câu.
+X 你们/都/是/学生/吗 # 都 (đều) đứng sau chủ ngữ 你们 và trước 是; 吗 đứng cuối câu hỏi.
+X 她/不/是/学生/，/是/老师 = 她/是/老师/，/不/是/学生 # 不是 phủ định, 是 khẳng định; hai vế đổi chỗ được, chủ ngữ 她 chỉ nói một lần ở đầu.
+X 王老师/是/我们/的/老师 # 我们的老师: người sở hữu 我们 + 的 + 老师, phần bổ nghĩa đứng trước danh từ.
+D 她是老师吗？
+¶ 一飞：“你好！你也是学生吗？”她：“你好！我不是学生。”
+¶ 她：“大家好！我是王老师，是你们的老师。”学生们：“老师，您好！”一飞：“老师，您好！”
+¶ 王老师：“一飞，你好吗？”一飞：“我很好。老师，您也好吗？”王老师：“我也很好。小语，你好！”小语：“王老师好！一飞，你好！我是AI小语。”一飞：“小语，你是老师吗？”小语：“我不是。”
+? Lúc đầu, Nhất Phi nghĩ cô ấy là ai? :: 王老师 ;; *学生 ;; 小语 # Đoạn 1: 一飞 hỏi “你也是学生吗”, tức là cậu tưởng cô ấy cũng là học sinh. Đến đoạn 2 mới biết cô là 王老师.
+? Vì sao cả lớp nói “您好” với cô Vương? :: Vì cô Vương là bạn học ;; *Vì cô là giáo viên, dùng 您 để tỏ lễ phép ;; Vì trong lớp có nhiều người # 您 là cách xưng hô kính trọng với người trên như thầy cô. Chào nhiều người thì dùng 你们, không phải 您.
+?? 一飞是王老师的学生。 :: Đ # Đoạn 2: cô Vương nói 我是你们的老师 với cả lớp, 一飞 là học sinh trong lớp nên là học sinh của cô.
+?= Nhất Phi hỏi ai “你是老师吗”? Gõ tên bằng chữ Hán. => 小语 / AI小语 # Đoạn 3: sau khi 小语 chào và nói 我是AI小语, 一飞 hỏi lại 小语 có phải giáo viên không.
+?~ Nhất Phi là ai? Trả lời bằng tiếng Trung. => 他是学生。 :: [学生] # Đoạn 1 và 2: 一飞 hỏi “你也是学生吗” (cũng là học sinh), cô Vương là 你们的老师, nên 一飞 là học sinh.
+?~ 小语是老师吗？ => 不是，她是AI。 :: [不是|不] [AI] # Đoạn 3: 一飞 hỏi 小语 có phải giáo viên không, 小语 đáp 我不是; đoạn 3 cũng nói 小语 là AI.
+S 老师们，您们好！ => 老师们，你们好！ / 老师们好！ # Không có 您们: chào nhiều người lớn vẫn dùng 你们好, hoặc nói gọn 老师们好.
+S 她是老师王。 => 她是王老师。 # Tiếng Việt nói “cô Vương” (chức danh trước, họ sau); tiếng Trung ngược lại: họ 王 đứng trước 老师.
+S 老师，大家们都很好。 => 老师，大家都很好。 / 老师，我们都很好。 # 大家 đã có nghĩa “mọi người” (số nhiều) nên không thêm 们.
+V Đổi lời chào một người thành chào nhiều người (dùng 们) :: 你好！我是你的老师。 => 你们好！我是你们的老师。 # Thêm 们 sau 你 ở cả hai chỗ: 你们好, 你们的老师.
+V Dùng 您 cho lễ phép hơn :: 你是王老师吗？ => 您是王老师吗？ # Hỏi người trên (thầy cô, người lớn tuổi) thì đổi 你 thành 您, phần còn lại giữ nguyên.
+T Chào các em, cô là cô Vương. => {你们|大家}好，我是王老师。 / 同学们好，我是王老师。 # “Chào các em” (nhiều người) là 你们好 hoặc 大家好; “cô là cô Vương” là 我是王老师, họ 王 đứng trước 老师.
+T Chào cô Vương ạ, em là Nhất Phi. => 王老师，您好！我是{王|}一飞。 / 您好，王老师！我是{王|}一飞。 / 王老师好！我是{王|}一飞。 # “Ạ” lễ phép: dùng 您好 hoặc 王老师好; “em là” là 我是.
+T Chúng tôi đều là học sinh, không phải là giáo viên. => 我们都是学生，{我们都|我们|}不是老师。 # “Đều là” là 都是, 都 đứng sau 我们; “không phải là” là 不是.
+T Các bạn đều khỏe chứ? => 你们都好吗？ / 大家都好吗？ / 你们好吗？ / 大家好吗？ # “Các bạn” là 你们 hoặc 大家; “đều” là 都 trước 好; câu hỏi có/không thêm 吗 ở cuối.
+W Ngày đầu vào lớp: em chào cô giáo thật lễ phép và chào các bạn, nói em là học sinh, hỏi các bạn có phải đều là học sinh không. :: 您,你们,老师,学生,们,大家
+
+#1.3
+G 小语，[谢谢|xièxie]你！
+G 谢谢您！——[不客气|bú kèqi]！
+G [同学|tóngxué]们好！我是王老师。
+G 小语，[再见|zàijiàn]！王老师，再见！
+G 你们都是我的[同学|tóngxué]。
+G 李文：一飞，[不客气|bú kèqi]！
+C 一飞：王老师，[您]好！　王老师：一飞，你好！李文，你好！你们是[同学]吗？　李文：是。　一飞：李文，[谢谢]你！　李文：[不客气]！　王老师：一飞，李文，再见！　一飞、李文：老师，[再见]！ || 也,吗
+X 谢谢/你们/，/同学们 = 同学们/，/谢谢/你们 # Người được cảm ơn đứng ngay sau 谢谢: 谢谢你们; lời gọi 同学们 đặt đầu hoặc cuối câu.
+X 王老师/，/谢谢/您 = 谢谢/您/，/王老师 # Cảm ơn người trên dùng 谢谢您; tên người được gọi đặt đầu hoặc cuối câu.
+X 李文/是/我/的/同学 = 我/的/同学/是/李文 # 我的同学: 我 + 的 + 同学, người sở hữu đứng trước; câu 是 hai đầu đổi chỗ được.
+X 我们/都/不/是/老师 # 都 đứng trước 不是: 都不是 = đều không phải; 都 luôn đứng sau chủ ngữ 我们.
+D 谢谢你，同学
+¶ 一飞：“李文，谢谢你！”李文：“不客气！我们是同学。”一飞：“小语，你也是我们的同学吗？”小语：“我不是你们的同学，我是AI。”
+¶ 王老师：“同学们，你们好！”学生们：“老师，您好！”王老师：“一飞，李文，你们好吗？”一飞：“我很好，谢谢老师！”李文：“我也很好。”
+¶ 王老师：“大家再见！”学生们：“老师再见！”小语：“一飞，再见！”一飞：“小语，再见！谢谢你！”小语：“不客气！”
+? Ai là bạn cùng lớp của Nhất Phi? :: 小语 ;; *李文 ;; 王老师 # Đoạn 1: 李文 nói 我们是同学. 小语 nói mình không phải bạn cùng lớp, 王老师 là giáo viên.
+? Lý Văn nói “我们是同学” để làm gì? :: Để chào tạm biệt Nhất Phi ;; *Để nói: bạn cùng lớp với nhau, không cần khách sáo ;; Để hỏi Nhất Phi có khỏe không # Câu này nói ngay sau 不客气, ý là bạn bè cùng lớp thì không cần cảm ơn khách sáo.
+?? 一飞和李文都很好。 :: Đ # Đoạn 2: 一飞 nói 我很好, 李文 nói 我也很好.
+?= Cuối giờ, học sinh chào tạm biệt cô Vương thế nào? Gõ câu bằng chữ Hán. => 老师再见 / 王老师再见 / 再见老师 / 再见王老师 # Đoạn 3: học sinh đáp 老师再见; gọi người trước rồi nói 再见.
+?~ Nhất Phi nói 谢谢 với những ai? => 李文、王老师和小语。 :: [李文] [老师] [小语] # Đoạn 1: cảm ơn 李文; đoạn 2: 谢谢老师; đoạn 3: cảm ơn 小语. Cần nêu đủ ba người.
+?~ Tiểu Ngữ có phải là học sinh không? Trả lời bằng tiếng Trung. => 不是，小语是AI。 :: [不是|不] [AI] # Đoạn 1: 小语 nói mình không phải bạn cùng lớp mà là AI, nên trả lời 不是，她是AI.
+S 一飞是同学我。 => 一飞是我{的|}同学。 # Tiếng Việt nói “bạn học của tôi” (người sở hữu đứng sau); tiếng Trung ngược lại: 我的同学, người sở hữu đứng trước.
+S 都我们是同学。 => 我们都是同学。 # 都 là phó từ, phải đứng sau chủ ngữ 我们, trước 是; không đặt 都 đầu câu như “tất cả chúng tôi”.
+S 李文没是老师，她是学生。 => 李文不是老师，{她|}是学生。 # Phủ định của 是 luôn là 不是, không bao giờ dùng 没是.
+V Viết lại cho lễ phép hơn, dùng 您 :: 王老师，谢谢你！ => 王老师，谢谢您！ / 谢谢您，王老师！ # Cảm ơn thầy cô thì đổi 你 thành 您 cho kính trọng.
+V Dùng 都 gộp hai câu thành một :: 李文是我的同学。一飞也是我的同学。 => 李文和一飞都是我的同学。 / 一飞和李文都是我的同学。 # Nối hai người bằng 和, bỏ 也, rồi đặt 都 trước 是: A 和 B 都是…….
+T Cảm ơn các bạn! — Không có gì, chúng ta là bạn cùng lớp mà. => 谢谢{你们|大家}！——不客气，我们{|都}是同学。 # “Cảm ơn các bạn” là 谢谢你们, người được cảm ơn đứng sau 谢谢; đáp lại bằng 不客气; “bạn cùng lớp” là 同学.
+T Tạm biệt cô Vương, tạm biệt các bạn! => 王老师，再见！{同学们|大家|你们}，再见！ / 再见，王老师！再见，{同学们|大家|你们}！ / 王老师，再见！再见，{同学们|大家|你们}！ / 再见，王老师！{同学们|大家|你们}，再见！ # “Tạm biệt” là 再见; người được chào có thể đứng trước hoặc sau 再见; “các bạn” là 同学们, 大家 hoặc 你们.
+T Cô Vương không phải là bạn học của chúng tôi, cô ấy là giáo viên. => 王老师不是我们{的|}同学，{她|}是{我们的|}老师。 # “Không phải là” là 不是; “bạn học của chúng tôi” là 我们的同学, 我们 đứng trước.
+T Cảm ơn bạn, Tiểu Ngữ! Tạm biệt! => 谢谢你，小语！再见！ / 小语，谢谢{你|}！再见！ / 谢谢小语！再见！ # “Cảm ơn bạn” là 谢谢你; tên người được gọi đặt đầu hoặc cuối câu; “tạm biệt” là 再见.
+W Cuối buổi học: em cảm ơn một bạn cùng lớp và bạn ấy đáp lại, rồi em chào tạm biệt cô giáo thật lễ phép và chào các bạn. :: 谢谢,不客气,同学,再见,您,们

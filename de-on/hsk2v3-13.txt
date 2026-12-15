@@ -1,0 +1,132 @@
+% ten: 王一飞 一飞 白家月 家月 安妮 李文 陈天中 天中 杨同乐 同乐
+#13.1
+G [新年|xīnnián]的时候，我们一家人一起吃饺子。
+G 这个星期王老师[教|jiāo]我们做饺子。
+G 我爷爷很喜欢[花|huā]，他家门口有很多红色的花。
+G 我[希望|xīwàng]明年能去北京学习。
+G 这本中文书是哥哥[送给|sònggěi]我的。
+G 服务员拿给我们两杯[奶茶|nǎichá]。
+C 安妮：天中，[新年]就要到了，你给妈妈准备礼物了吗？　陈天中：还没有。我妈妈很喜欢[花]，我想送[给]她一些红色的花。　安妮：学校旁边有一个花店，那儿的花很便宜。　陈天中：太好了！我[希望]妈妈新年过得快乐。你呢？　安妮：我会说中文了，我想[教]妈妈说中文。 || 已经,门口
+X 爸爸/送给/妹妹/一个/生日/蛋糕 = 妹妹/送给/爸爸/一个/生日/蛋糕 # Động từ + 给 + người nhận + vật (一个生日蛋糕): người đứng ngay sau 给, vật ở cuối câu.
+X 新年/快要/到/了/，/你/准备/礼物/了/吗 # 快要……了 = sắp…rồi, 了 không bỏ được; vế sau là câu hỏi 准备礼物了吗.
+X 每天/王老师/教/我们/写/汉字 = 王老师/每天/教/我们/写/汉字 # 教 + người học (我们) + việc học (写汉字); 每天 đứng trước hoặc sau chủ ngữ.
+X 售货员/卖给/我/两斤/苹果 # 卖给 + người mua (我) + hàng (两斤苹果): người đứng trước, vật đứng sau.
+D Quà năm mới
+¶ 还有一个星期就是新年了。这一年，李文每个星期六下午都教安妮和陈天中中文，从两点教到四点。安妮说：“李文教得非常好，我们给他准备一个新年礼物吧。”天中说：“他很喜欢运动，每天早上都去跑步。我们送给他一个篮球，怎么样？”
+¶ 星期五下午，他们去了学校旁边的商场。一个篮球要二百块，安妮觉得有点儿贵。售货员说：“新年的时候买，可以便宜五十块。”他们就买了。天中说：“李文的妈妈下个星期来看他，我们也送给她一些花吧！”他们去花店买了一些红色的花，花了八十块。
+¶ 星期六下午，他们拿着礼物去了李文家。李文看见篮球和花，非常高兴。他说：“谢谢你们！我希望明年还能教你们中文。”
+? 为什么他们要送李文篮球？ :: 因为李文没有篮球 ;; *因为李文喜欢运动 ;; 因为篮球很便宜 # Đoạn 1: Thiên Trung nói 他很喜欢运动，每天早上都去跑步, nên chọn quả bóng rổ.
+? Vì sao cuối cùng hai bạn vẫn mua quả bóng? :: An Ni thấy bóng rất rẻ ;; *Dịp năm mới mua được giảm 50 tệ ;; Lý Văn bảo họ mua # Đoạn 2: An Ni thấy 200 tệ hơi đắt, nhưng người bán nói mua dịp năm mới 可以便宜五十块, nên họ mua.
+?? 那些花是送给李文的。 :: S # Đoạn 2: hoa là để tặng mẹ của Lý Văn (我们也送给她一些花吧), không phải tặng Lý Văn.
+?= Hai bạn tiêu tất cả bao nhiêu tiền cho quà? Gõ bằng chữ Hán. => 二百三十块 / 二百三十 / 二百三十元 / 230块 / 230 # Bóng 200 tệ được giảm 50 còn 150 tệ, hoa 80 tệ: 150 + 80 = 230 tệ.
+?~ 李文每天早上做什么？ => 他去跑步。 :: [跑步|跑] # Đoạn 1: 每天早上都去跑步.
+?~ 星期六李文说他希望什么？ => 明年还能教他们中文。 :: [明年] [教] # Đoạn 3: Lý Văn mong sang năm vẫn được dạy hai bạn tiếng Trung.
+S 我想送给一些花妈妈。 => 我想送给妈妈一些花。 / 我想送妈妈一些花。 # Sau 送给 là người nhận trước (妈妈), vật tặng (一些花) đứng cuối câu.
+S 王老师教汉字给我们。 => 王老师教我们汉字。 / 王老师教给我们汉字。 / 王老师教我们写汉字。 # 教 mang hai tân ngữ: 教 + người học + điều được dạy; không nói “教汉字给我们” như tiếng Việt “dạy chữ Hán cho chúng tôi”.
+S 姐姐给送我一个新书包。 => 姐姐送给我一个新书包。 / 姐姐送我一个新书包。 # 给 đứng SAU động từ: 送给我, không đặt 给 trước 送.
+V Dùng cấu trúc 拿给 + người + vật để nói lại câu :: 服务员给我们拿了两杯茶。 => 服务员拿给我们两杯茶。 / 服务员拿给了我们两杯茶。 # 拿给 + người (我们) + vật (两杯茶): người đứng ngay sau 给.
+V Thêm 希望 để nói đây là điều mình mong muốn :: 明年我去中国学习。 => 我希望明年{能|可以|}去中国学习。 / 明年我希望{能|可以|}去中国学习。 # 希望 đứng sau chủ ngữ 我, phần mong muốn đi sau; có thể thêm 能 trước 去.
+T Anh trai tôi dạy tôi bơi. => {我|}哥哥教我游泳。 # “Dạy ai làm gì” là 教 + người + việc: 教我游泳.
+T Tôi muốn tặng chị gái một quyển sách tiếng Trung. => 我想送{给|}{我|}姐姐一本中文书。 / 我想送{给|}{我|}姐姐一本汉语书。 # 送给 + người (姐姐) + vật (一本中文书); có thể nói 送姐姐 không có 给.
+T Sắp đến năm mới rồi, chúng ta đi mua hoa đi. => 新年{就|快}要到了，我们去买{一些|}花吧。 # “Sắp…rồi” là 就要……了 / 快要……了; “đi…đi” (rủ) là 吧 cuối câu.
+T Tôi hy vọng ngày mai trời không mưa. => {我|}希望明天不下雨。 / 明天{我|}希望不下雨。 # “Hy vọng” là 希望; “trời mưa” là 下雨, phủ định việc tương lai dùng 不.
+W Năm mới sắp đến, em muốn tặng quà cho ai? Tặng gì, vì sao, em mong điều gì cho người ấy? :: 新年,送给,希望,花,礼物,教
+
+#13.2
+G 你的手机在桌子[上面|shàngmiàn]。
+G [洗手间|xǐshǒujiān]就在教室的后面。
+G 我的书包[里面|lǐmiàn]有两个本子和三本书。
+G “白”字比“日”字多一[笔|bǐ]。
+G 这个[题|tí]我做错了，你能帮我看看吗？
+G 今天我们学的词比昨天[少|shǎo]三个。
+C 王老师：同学们，今天我们写“问”字。“问”字的[里面]是“口”。　安妮：老师，“问”[比]“口”多几[笔]？　王老师：多三笔。你们在本子[上面]写五个“问”字吧。　陈天中：老师，我想去一下[洗手间]，可以吗？　王老师：可以，快去快回。 || 一会儿,漂亮
+X 坐地铁/比/坐公交车/快/二十分钟 # Câu 比 có số lượng chênh lệch: A + 比 + B + tính từ (快) + số lượng (二十分钟); số lượng đứng SAU tính từ.
+X 我的/书包/里面/有/两个/本子 # “Trong cặp có…”: nơi chốn 我的书包里面 làm chủ ngữ + 有 + vật.
+X 桌子/上面/的/那本/书/是/谁/的 # 桌子上面的 bổ nghĩa cho 那本书; câu hỏi 是谁的 (của ai) ở cuối.
+X 我/今天/写/的/字/比/昨天/多/了/二十个 = 今天/我/写/的/字/比/昨天/多/了/二十个 # A (我今天写的字) + 比 + B (昨天) + 多了 + số lượng (二十个).
+D Thừa một nét
+¶ 星期三上午，王老师给学生们考汉字。她说一个词，学生们在本子上面写。这次考试有二十五个词，比上次多了五个。考试十点开始，十点半考完。
+¶ 考试的时候，陈天中想去洗手间。王老师说：“考完再去吧。”天中等了二十多分钟。十点半，他一写完，就跑着去了洗手间。
+¶ 第二天，王老师说：“安妮写对了二十四个，天中写对了二十个。”天中问：“老师，我哪儿写错了？”王老师说：“你写的‘白’字多了一笔，是‘自己’的‘自’。还有‘洗手间’的‘洗’，你也写错了。”天中说：“下次写完，我好好看看再走！”
+? Thiên Trung đi nhà vệ sinh lúc nào? :: Trong lúc đang thi ;; *Sau khi thi xong ;; Trước khi thi # Đoạn 2: cô Vương bảo 考完再去吧, nên cậu đợi đến 10 giờ rưỡi, viết xong mới chạy đi.
+? Chữ 白 Thiên Trung viết sai thế nào? :: Viết thiếu một nét ;; *Viết thừa một nét, thành chữ 自 ;; Viết thành chữ 日 # Đoạn 3: 你写的“白”字多了一笔，是“自己”的“自”.
+?? 安妮写对的词比天中多四个。 :: Đ # Đoạn 3: An Ni đúng 24 từ, Thiên Trung đúng 20 từ: 24 − 20 = 4.
+?= Lần thi trước có bao nhiêu từ? Gõ bằng chữ Hán. => 二十个 / 二十 / 二十个词 / 20个 / 20 # Lần này 25 từ, nhiều hơn lần trước 5 từ: 25 − 5 = 20.
+?~ 考试的时候，王老师说一个词，学生们做什么？ => 在本子上面写。 :: [写] [本子] # Đoạn 1: 学生们在本子上面写.
+?~ Ngoài chữ 白, Thiên Trung còn viết sai chữ nào? Trả lời bằng tiếng Trung. => “洗”字。 / 洗手间的洗。 :: [洗] # Đoạn 3: chữ 洗 trong 洗手间 cậu cũng viết sai.
+S 我的书比他的书三本多。 => 我的书比他的{书|}多三本。 # Số lượng chênh lệch (三本) đứng SAU tính từ 多, không đứng trước như tiếng Việt “nhiều hơn ba quyển” bị đảo.
+S 今天比昨天很冷。 => 今天比昨天冷。 / 今天比昨天冷多了。 / 今天比昨天冷得多。 # Câu so sánh 比 không dùng 很 trước tính từ; muốn nói “lạnh hơn nhiều” thì thêm 多了 / 得多 sau tính từ.
+S 在书包里面有两个本子。 => 书包里面有两个本子。 / 书包里有两个本子。 # Câu “ở đâu có gì”: nơi chốn làm chủ ngữ đứng đầu câu, không thêm 在 trước nó.
+V Dùng 比 và cụm số lượng để gộp hai câu :: 我有八个本子。妹妹有五个本子。 => 我的本子比妹妹{的|}多三个。 / 我比妹妹多三个本子。 / 妹妹的本子比我{的|}少三个。 / 妹妹比我少三个本子。 # 8 − 5 = 3: A + 比 + B + 多/少 + 三个; số lượng đứng sau tính từ.
+V Thêm cụm số lượng để nói “nhiều hơn mười từ” :: 我今天学的词比昨天多。 => 我今天学的词比昨天多{了|}十个。 / 今天我学的词比昨天多{了|}十个。 # Cụm số lượng 十个 đặt sau tính từ 多 (có thể thêm 了: 多了十个).
+T Xin hỏi, nhà vệ sinh ở đâu ạ? => 请问，洗手间在{哪儿|哪里}？ # “Nhà vệ sinh” là 洗手间; hỏi nơi chốn: 在哪儿.
+T Em trai tôi nhỏ hơn tôi năm tuổi. => {我|}弟弟比我小五岁。 # A + 比 + B + 小 + 五岁: số tuổi chênh lệch đứng sau tính từ 小.
+T Trên bàn có một cốc cà phê. => 桌子上{面|}有一杯咖啡。 # Nơi chốn 桌子上面 đứng đầu câu + 有 + vật; lượng từ của cà phê là 杯.
+T Chữ này nhiều hơn chữ kia hai nét. => 这个字比那个{字|}多两笔。 # 比 + số lượng: 多两笔; “nét chữ” là 笔.
+W Kể về giờ học tiếng Trung hôm nay: em học bao nhiêu từ, nhiều hơn hôm qua mấy từ, em viết sai chữ nào, chữ đó nhiều hơn chữ nào mấy nét. :: 比,笔,上面,里面,词,写
+
+#13.3
+G 这本书我是[上网|shàngwǎng]买的，比书店便宜十块。
+G 天中今天没来上课，[可能|kěnéng]生病了。
+G 你[那样|nàyàng]做不对，妈妈会不高兴的。
+G 这件红色的衣服比那件白色的贵[一点儿|yìdiǎnr]。
+G 今天比昨天热[一些|yìxiē]，我们去游泳吧。
+G 这个本子[这么|zhème]漂亮，是在哪儿买的？
+C 陈天中：家月，你的书包真漂亮！是在商场买的吗？　白家月：不是，我是[上网]买的。　陈天中：网上的东西[可能]比商场便宜吧？　白家月：对，比商场便宜[一些]，但是我等了五天。　陈天中：我也想买一个[那样]的书包。　白家月：好啊，这个颜色的有点儿贵，白色的[比]它便宜三十块。 || 洗,头
+X 这个/本子/比/那个/贵/一点儿 = 那个/本子/比/这个/贵/一点儿 # A + 比 + B + tính từ + 一点儿: chênh lệch nhỏ thì 一点儿 đứng SAU tính từ 贵.
+X 这些/书/是/我/上网/买/的 = 这些/书/我/是/上网/买/的 # Câu 是……的 nhấn mạnh cách mua (上网买); 的 đứng cuối câu.
+X 他/今天/可能/不/来/了 = 今天/他/可能/不/来/了 # 可能 (có lẽ) đứng trước 不来; 了 cuối câu báo tình hình thay đổi.
+X 我/也/想/穿/那样/的/衣服 # 那样的 + danh từ = “… như thế kia”; 也 đứng trước 想.
+D Cặp sách mua trên mạng
+¶ 星期天，白家月和安妮去商场买书包。家月看见一个绿色的书包，非常喜欢，但是它要三百块，家月觉得太贵了。安妮说：“这样的书包在网上可能便宜一些，我们上网看看吧。”
+¶ 她们上网找了一会儿，找到了一个那样的书包，二百六十块。家月说：“网上的东西可能不太好吧？”安妮说：“我的书包也是上网买的，你看，很好啊！”家月就在网上买了。
+¶ 五天后，书包到了。家月打开一看，它比商场的那个小一点儿，但是也很漂亮。家月笑着说：“没关系，我的书不多，书包小一点儿也可以。”
+? 家月为什么没在商场买书包？ :: 她不喜欢那个颜色 ;; *她觉得太贵了 ;; 商场没有绿色的书包 # Đoạn 1: chiếc cặp xanh lá giá 300 tệ, 家月觉得太贵了.
+? Lúc đầu Gia Nguyệt lo điều gì khi mua trên mạng? :: Hàng giao chậm ;; *Đồ trên mạng có thể không tốt ;; Trên mạng không có màu xanh lá # Đoạn 2: cô hỏi 网上的东西可能不太好吧？ An Ni lấy cặp của mình ra để cô yên tâm.
+?? 网上买的书包比商场的大一点儿。 :: S # Đoạn 3: cặp mua trên mạng 比商场的那个小一点儿, tức là nhỏ hơn chứ không lớn hơn.
+?= Mua trên mạng, Gia Nguyệt trả ít hơn ở trung tâm thương mại bao nhiêu tiền? Gõ bằng chữ Hán. => 四十块 / 四十 / 四十元 / 40块 / 40 # Ở trung tâm thương mại 300 tệ, trên mạng 260 tệ: 300 − 260 = 40 tệ.
+?~ 安妮的书包是在哪儿买的？ => 网上。 / 她是上网买的。 :: [网] # Đoạn 2: An Ni nói 我的书包也是上网买的.
+?~ 书包比商场的小，家月说什么？ => 没关系，小一点儿也可以。 :: [没关系|可以] # Đoạn 3: cô nói 没关系……小一点儿也可以, vì sách của cô không nhiều.
+S 今天比昨天有点儿冷。 => 今天比昨天冷一点儿。 / 今天比昨天冷一些。 # Câu 比 không dùng 有点儿 trước tính từ; chênh lệch nhỏ thì đặt 一点儿 / 一些 SAU tính từ.
+S 我的书包是上网买。 => 我的书包是上网买的。 / 我的书包是在网上买的。 # Câu 是……的 nhấn mạnh cách làm phải có 的 ở cuối.
+S 这个本子便宜比那个一点儿。 => 这个本子比那个{本子|}便宜一点儿。 # Trật tự câu 比: A + 比 + B + tính từ + 一点儿; tính từ 便宜 đứng sau 比那个.
+V Dùng 比……一点儿 để so sánh hai cái bánh :: 这个蛋糕三十块，那个蛋糕二十八块。 => 这个蛋糕比那个{蛋糕|}贵{一点儿|一些}。 / 那个蛋糕比这个{蛋糕|}便宜{一点儿|一些}。 # Chỉ chênh 2 tệ là ít, nên dùng 一点儿 / 一些 sau tính từ 贵 hoặc 便宜.
+V Dùng 可能 để nói phỏng đoán :: 他没来上课，我想他生病了。 => 他没来上课，{他|}可能{是|}生病了。 # 可能 (có lẽ) đứng trước phần đoán 生病了, thay cho 我想.
+T Quyển vở này tôi mua trên mạng. => 这个本子我是{上网|在网上}买的。 / 这个本子是我{上网|在网上}买的。 / 我是{上网|在网上}买的这个本子。 # Nhấn mạnh cách mua dùng 是……的; “mua trên mạng” là 上网买 hoặc 在网上买.
+T Có lẽ ngày mai trời sẽ mưa. => 明天可能{会|}下雨。 # “Có lẽ” là 可能, đứng sau thời gian 明天, trước 下雨.
+T Bạn đừng nói như vậy. => {你|}{别|不要}那样说。 # “Như vậy” là 那样, đứng trước động từ 说; “đừng” là 别 hoặc 不要.
+T Phòng của bạn rộng hơn phòng tôi một chút. => 你的房间比我的{房间|}大{一点儿|一些}。 # Chênh lệch ít: tính từ 大 + 一点儿 / 一些, đặt sau 比我的.
+W Em đã bao giờ mua đồ trên mạng chưa? Kể: em mua gì, so với ở cửa hàng thì rẻ hay đắt hơn bao nhiêu, đồ mua về thế nào. :: 上网,可能,比,一点儿,便宜,那样
+
+#13.4
+G 王老师[告诉|gàosu]我们，下星期三考试。
+G 我们[班|bān]的同学都很喜欢唱中文歌。
+G 安妮[送给|sònggěi]我一个漂亮的杯子。
+G 他们班比我们班多四个[学生|xuésheng]。
+G 我[记得|jìde]你说过，你会做饺子。
+G 我们一起[准备|zhǔnbèi]新年礼物吧。
+C 今天我们[班]的同学去饭馆吃饭，一起过新年，王老师也来了。安妮[告诉]我，她送[给]王老师一本中文书。我送给王老师的是一个杯子，比安妮的书便宜[一点儿]。我[希望]王老师喜欢我们的礼物。 || 洗手间,可能
+X 他/告诉/我/明天/不/上课 # 告诉 + người nghe (我) + nội dung (明天不上课), không cần 给.
+X 我们/班/的/女同学/比/男同学/多/三个 # A (我们班的女同学) + 比 + B (男同学) + 多 + 三个.
+X 请/告诉/王老师/我/在/门口/等/她 # 请 đầu câu; 告诉 + người (王老师) + nội dung (我在门口等她).
+X 妈妈/拿给/我/一杯/热/牛奶 # 拿给 + người (我) + vật (一杯热牛奶).
+D Ai bảo cậu thế?
+¶ 星期一早上，李文告诉陈天中：“王老师说，下午我们班不上课。”天中很高兴，下午就和朋友去打篮球了。
+¶ 下午两点，王老师来到教室。班里有十五个学生，那天来了十二个。她问安妮：“天中呢？”安妮说：“他可能去打篮球了。”王老师说：“好，那我们开始上课吧。”
+¶ 晚上，王老师给天中打电话。天中说：“李文告诉我今天下午不上课。”王老师笑了：“我说的是明天下午不上课，不是今天！”天中说：“对不起，老师！明天我早一点儿来学校，问问今天学的词。”第二天，李文听了这件事，说：“对不起，是我听错了！”
+? Vì sao chiều thứ Hai Thiên Trung không đến lớp? :: Cậu ấy bị ốm ;; *Cậu ấy nghĩ chiều hôm đó không phải học ;; Cô Vương cho cậu ấy nghỉ # Đoạn 1 và 3: Lý Văn nói với cậu là chiều nay không học, nên cậu đi chơi bóng rổ.
+? 王老师说的是哪天不上课？ :: 今天上午 ;; 今天下午 ;; *明天下午 # Đoạn 3: cô nói 我说的是明天下午不上课.
+?? 安妮知道天中去打篮球了。 :: S # Đoạn 2: An Ni chỉ đoán 他可能去打篮球了 (có lẽ), bạn ấy không biết chắc.
+?= Chiều hôm đó lớp có mấy bạn không đến? Gõ bằng chữ Hán. => 三个 / 三 / 三个学生 / 3个 / 3 # Lớp có 15 bạn, chiều đó đến 12 bạn: 15 − 12 = 3.
+?~ 天中下午去做什么了？ => 去打篮球了。 :: [篮球] # Đoạn 1: 下午就和朋友去打篮球了.
+?~ Ngày mai Thiên Trung định làm gì? Trả lời bằng tiếng Trung. => 早一点儿来学校，问问今天学的词。 :: [早] [词] # Đoạn 3: cậu nói sẽ đến trường sớm một chút để hỏi những từ đã học hôm nay.
+S 他告诉给我他的名字。 => 他告诉我他的名字。 / 他告诉我他叫什么名字。 # 告诉 mang thẳng hai tân ngữ: 告诉 + người + điều được nói, không thêm 给.
+S 我们班有学生二十个。 => 我们班有二十个学生。 # Số + lượng từ (二十个) đứng TRƯỚC danh từ 学生, không để sau như tiếng Việt.
+S 她比我们班的同学都很高。 => 她比我们班的同学都高。 # Câu 比 không dùng 很 trước tính từ.
+V Dùng 告诉 để kể lại lời Lý Văn :: 李文对我说：“明天考试。” => 李文告诉我明天{要|}考试。 # 告诉 + 我 + nội dung, bỏ dấu ngoặc kép và chữ 说.
+V Dùng 比 + cụm số lượng để so sánh hai lớp :: 我们班有十八个学生，他们班有十五个学生。 => 我们班比他们班多三个学生。 / 我们班的学生比他们班多三个。 / 他们班比我们班少三个学生。 / 他们班的学生比我们班少三个。 # 18 − 15 = 3: A + 比 + B + 多/少 + 三个.
+T Chuyện này bạn đừng nói cho mẹ tôi biết. => 这件事你{别|不要}告诉我妈妈。 / 你{别|不要}告诉我妈妈这件事。 # “Nói cho ai biết” là 告诉 + người; “đừng” là 别 / 不要.
+T Lớp chúng tôi có mười hai bạn nữ. => 我们班有十二个女{同学|学生}。 # “Lớp” là 班; số lượng 十二个 đứng trước 女同学.
+T Chị ấy đưa cho tôi một cốc trà nóng. => 她拿给我一杯热茶。 / 她给我拿了一杯热茶。 # “Đưa cho ai cái gì” là 拿给 + người + vật.
+T Tôi hy vọng sang năm lớp chúng ta có thể cùng đi Bắc Kinh. => {我|}希望{明年我们班|我们班明年}{能|可以}一起去北京。 # “Hy vọng” là 希望; “có thể” là 能 / 可以 trước 一起去北京.
+W Viết như nhật ký về lớp em dịp năm mới: lớp có bao nhiêu bạn, các bạn tặng nhau hoặc tặng thầy cô gì, ai đã nói cho em biết tin gì. :: 班,告诉,送给,新年,希望,比

@@ -1,0 +1,99 @@
+% ten: 王一雪 一雪 杨同乐 同乐 刘明 白家月 家月 陈天中 天中 安妮 李文 王一飞 一飞
+#4.1
+G 李文[有|yǒu]三个中国同学。
+G 安妮有[多少|duōshao]个泰国同学？
+G 我姐姐有十九[个|gè]学生。
+G 王老师很[忙|máng]，她有二十八个学生。
+G 陈天中，你[有|yǒu]女朋友吗？
+G 我们有七个[法国|Fǎguó]同学，也有五个泰国同学。
+C 刘明：一雪，你的工作[忙]吗？　王一雪：很忙，我是中文老师。　刘明：你[有]多少个学生？　王一雪：我有二十六[个]学生。　刘明：你的学生是[哪]国人？　王一雪：是[泰国]人。 || 谁,名字
+X 一雪/有/三十/个/学生 # Câu chữ 有: chủ ngữ + 有 + số + 个 + danh từ; giữa số và danh từ phải có lượng từ 个.
+X 你/有/多少/个/中国/同学 # Hỏi số lượng: 有 + 多少 + (个) + danh từ; 多少 đứng đúng chỗ của con số trong câu trả lời.
+X 我/姐姐/很/忙/，/她/有/九/个/学生 = 我/姐姐/有/九/个/学生/，/她/很/忙 # Hai vế đổi chỗ được; 很 đứng trước 忙, 有 + 九个 + 学生.
+X 请问/，/这/个/学生/叫/什么/名字 # 这个 + danh từ: “học sinh này”, 个 đứng sau 这; 请问 đặt ở đầu câu hỏi.
+D 王老师有多少个学生？
+¶ 刘明：“喂，一雪，你好！你的工作忙吗？”王一雪：“很忙！我是中文老师，我有二十个学生。”刘明：“请问，你的学生是哪国人？”
+¶ 王一雪：“十二个是法国人，八个是泰国人。”刘明：“安妮是法国人，她是你的学生吗？”王一雪：“对！安妮是我的学生，她很好。”
+¶ 刘明：“我的姐姐也是老师，她有三十个学生。她也很忙。”王一雪：“你姐姐也是中文老师吗？”刘明：“不是。她的学生是中国人。”
+? Nhất Tuyết có bao nhiêu học sinh người Pháp? :: 八个 ;; *十二个 ;; 二十个 # Đoạn 2: 十二个是法国人, 八个是泰国人; 二十个 là tổng số học sinh của cô.
+? Ai có nhiều học sinh hơn? :: 王一雪 ;; *刘明的姐姐 ;; 安妮 # Nhất Tuyết có 二十个学生, chị gái Lưu Minh có 三十个学生, nên chị gái Lưu Minh có nhiều hơn. An Ni là học sinh, không phải giáo viên.
+?? 安妮是王一雪的学生。 :: Đ # Đoạn 2: Nhất Tuyết trả lời 对！安妮是我的学生.
+?= Chị gái Lưu Minh có nhiều hơn Nhất Tuyết bao nhiêu học sinh? (gõ số) => 十 / 十个 # 30 − 20 = 10: chị gái Lưu Minh có 三十个, Nhất Tuyết có 二十个.
+?~ Công việc của Nhất Tuyết thế nào? Trả lời bằng tiếng Trung. => 她很忙。 :: [忙] # Đoạn 1: Lưu Minh hỏi công việc có bận không, Nhất Tuyết đáp “很忙”.
+?~ Học sinh của chị gái Lưu Minh là người nước nào? Trả lời bằng tiếng Trung. => 她的学生是中国人。 :: [中国] # Đoạn 3: chị gái Lưu Minh không dạy tiếng Trung, học sinh của chị là người Trung Quốc.
+S 我有三学生。 => 我有三个学生。 # Giữa số và danh từ phải có lượng từ: 三个学生. Tiếng Việt nói “ba học sinh” không cần lượng từ nên hay bỏ sót 个.
+S 你有学生多少个？ => 你有多少{个|}学生？ # 多少 (+个) đứng TRƯỚC danh từ, đúng chỗ con số: 有多少个学生, không đặt 多少个 ở cuối như tiếng Việt “học sinh bao nhiêu”.
+S 她是有二十个同学。 => 她有二十个同学。 # Câu chữ 有 không cần thêm 是: “cô ấy có” là 她有, không phải “cô ấy là có”.
+V Đặt câu hỏi về số lượng, dùng 多少 :: 一飞有八个同学。 => 一飞有多少{个|}同学？ # Thay con số 八 bằng 多少, giữ nguyên các từ khác; 个 sau 多少 có thể bỏ.
+V Đổi thành câu hỏi có/không, dùng 吗 :: 李文有中国同学。 => 李文有中国同学吗？ # Thêm 吗 vào cuối câu kể, không đổi trật tự từ.
+T Chị gái tôi có mười học sinh người Thái Lan. => 我{的|}姐姐有十个泰国学生。 # “Có” là 有; số + 个 + 泰国学生; “người Thái Lan” đứng trước 学生.
+T Cô Vương rất bận, cô ấy có ba mươi học sinh. => 王老师很忙，{她|}有三十个学生。 # “Rất bận” là 很忙; “có ba mươi học sinh” là 有三十个学生, không thiếu 个.
+T Người này là ai? Là bạn học của bạn à? => 这个人是谁？是你{的|}同学吗？ # “Người này” là 这个人, 个 sau 这; hỏi “ai” dùng 谁 thì không thêm 吗; câu sau là câu hỏi có/không nên có 吗.
+T Lý Văn có ba người chị, các chị ấy cũng là giáo viên. => 李文有三个姐姐，{她们|}也是老师。 # “Ba người chị” là 三个姐姐; “các chị ấy” là 她们; 也 đứng trước 是.
+W Giới thiệu lớp học của em: lớp có bao nhiêu học sinh, các bạn là người nước nào, cô giáo có bận không. :: 有,多少,个,学生,忙,国
+
+#4.2
+G 我家有五[口|kǒu]人。
+G 一雪家有[几|jǐ]口人？
+G 李文有三个姐姐，安妮[呢|ne]？
+G 陈天中[没有|méiyǒu]姐姐，也没有妹妹。
+G 我[爸爸|bàba]是法国人，妈妈是中国人。
+G 我有一个哥哥[和|hé]一个妹妹。
+C 杨同乐：家月，你家有[几]口人？　白家月：五口人：爸爸、妈妈、[哥哥]、姐姐和我。　杨同乐：你[没有]妹妹吗？　白家月：没有。你[呢]？　杨同乐：我家有四[口]人，我有一个妹妹。 || 名字,谁
+X 安妮/家/有/几/口/人 # Hỏi số người trong nhà: 家 + 有 + 几 + 口 + 人; lượng từ 口 dùng cho người trong gia đình.
+X 我/没有/哥哥/，/你/呢 # Hỏi lại gọn bằng 呢: nói về mình trước, rồi 你呢 = “còn bạn?”. Phủ định của 有 là 没有.
+X 爸爸/和/妈妈/很/忙 = 妈妈/和/爸爸/很/忙 # 和 nối hai danh từ 爸爸 và 妈妈 làm chủ ngữ; hai người đổi chỗ được.
+X 李文/和/白家月/是/同学 = 白家月/和/李文/是/同学 # A 和 B 是同学: 和 nối hai tên người; hai tên đổi chỗ được.
+D 谁有哥哥？
+¶ 李文：“家月，你家有几口人？”白家月：“我家有五口人：爸爸、妈妈、哥哥、妹妹和我。你呢？”李文：“我家有三口人，爸爸、妈妈和我。我没有哥哥，也没有妹妹。”
+¶ 白家月：“天中家有几口人？”李文：“天中家有六口人。天中有三个姐姐，没有哥哥。”
+¶ 白家月：“天中的姐姐是老师吗？”李文：“对，她们是中文老师，工作很忙。”白家月：“我妈妈也是中文老师，她也很忙。”
+? Nhà ai đông người nhất? :: 李文家 ;; 白家月家 ;; *陈天中家 # Nhà Thiên Trung 6 người, nhà Gia Nguyệt 5 người, nhà Lý Văn 3 người.
+? Lý Văn có anh chị em không? :: Có một anh trai ;; Có một em gái ;; *Không có anh chị em nào # Nhà Lý Văn chỉ có 3 người: bố, mẹ và Lý Văn; Lý Văn nói không có anh trai, cũng không có em gái.
+?? 陈天中有哥哥。 :: S # Đoạn 2: Thiên Trung có ba chị gái nhưng không có anh trai.
+?= Nhà Gia Nguyệt và nhà Lý Văn cộng lại có bao nhiêu người? (gõ số) => 八 / 八口 / 八口人 / 八个人 # 5 người (nhà Gia Nguyệt) + 3 người (nhà Lý Văn) = 8.
+?~ Các chị gái của Thiên Trung làm nghề gì? Trả lời bằng tiếng Trung. => 她们是中文老师。 :: [老师] # Đoạn 3: Lý Văn nói các chị của Thiên Trung là giáo viên tiếng Trung.
+?~ Nhà Lý Văn có những ai? Trả lời bằng tiếng Trung. => 爸爸、妈妈和李文。 :: [爸爸] [妈妈] # Đoạn 1: nhà Lý Văn có ba người: bố, mẹ và Lý Văn; cần nêu đủ 爸爸 và 妈妈.
+S 我家有四人。 => 我家有四口人。 / 我家有四个人。 # Giữa số và 人 phải có lượng từ; nói về người trong nhà dùng 口: 四口人.
+S 我不有妹妹。 => 我没有妹妹。 # Phủ định của 有 luôn là 没有, không bao giờ nói 不有.
+S 我有哥哥，和我有妹妹。 => 我有哥哥，{我|}也有妹妹。 / 我有哥哥和妹妹。 # 和 chỉ nối hai danh từ (哥哥和妹妹), không nối hai vế câu như chữ “và” trong tiếng Việt; nối hai vế dùng 也.
+V Dùng 呢 để hỏi lại cho gọn :: 我是中国人。你是哪国人？ => 我是中国人，你呢？ # Khi hỏi lại đúng điều mình vừa nói, thay cả câu hỏi bằng 你呢.
+V Đổi sang câu phủ định :: 安妮有哥哥。 => 安妮没有哥哥。 # Phủ định câu chữ 有 là 没有; các từ khác giữ nguyên.
+T Nhà cô Vương có mấy người? => 王老师家有几口人？ # Hỏi số người trong gia đình: 家有几口人; lượng từ 口 dùng cho người trong nhà.
+T Tôi không có em gái, bạn thì sao? => 我没有妹妹，你呢？ # “Không có” là 没有; “bạn thì sao” là 你呢.
+T Bố tôi là người Thái Lan, mẹ tôi cũng là người Thái Lan. => {我|}爸爸是泰国人，{我|}妈妈也是{泰国人|}。 # “Cũng là” là 也是, 也 đứng sau chủ ngữ 妈妈; vế sau có thể nói gọn 妈妈也是.
+T Nhà An Ni có bốn người: bố, mẹ, chị gái và An Ni. => 安妮家有四口人{：|，}爸爸、妈妈、姐姐和安妮。 # “Bốn người” trong nhà là 四口人; người cuối cùng nối bằng 和.
+W Giới thiệu gia đình em: nhà có mấy người, gồm những ai, em có anh chị em không; rồi hỏi lại bạn. :: 家,口,几,和,没有,呢
+
+#4.3
+G 王老师有三个[孩子|háizi]。
+G 刘明的[儿子|érzi]今年七岁。
+G 一雪的女儿今年[多大|duō dà]？
+G 我[今年|jīnnián]二十岁，我姐姐二十六。
+G [他|tā]是我哥哥，他是老师。
+G 杨同乐的妹妹今年九[岁|suì]。
+C 安妮：王老师，这是您[女儿]吗？　王老师：对，她[今年]六岁。　安妮：我妹妹也六[岁]。王老师，这是您哥哥吗？[他]今年[多]大？　王老师：他三十八岁。 || 几,口
+X 您/女儿/今年/多/大 # Hỏi tuổi người lớn hoặc hỏi lễ phép: 多大; 今年 đứng sau chủ ngữ, trước 多大.
+X 他/今年/十/岁 = 今年/他/十/岁 # Nói tuổi không cần 是: chủ ngữ + (今年) + số + 岁; 今年 đứng trước hoặc sau chủ ngữ.
+X 王一雪/的/儿子/叫/什么/名字 # 王一雪的儿子: người sở hữu + 的 + danh từ; hỏi tên dùng 叫什么名字.
+X 你/哥哥/的/女儿/几/岁 # Hỏi tuổi trẻ nhỏ dùng 几岁; 你哥哥的女儿 = con gái của anh trai bạn.
+D 一雪的孩子
+¶ 杨同乐：“一雪，你好！这个孩子是谁？”王一雪：“他是我儿子。”杨同乐：“他今年几岁？”王一雪：“他今年六岁。我还有一个女儿，她今年十二岁。”
+¶ 杨同乐：“你女儿是学生吗？”王一雪：“对，王老师是她的老师。王老师也有一个女儿，今年十二岁，她和我女儿是同学。”
+¶ 杨同乐：“我也有一个孩子，是儿子，他今年九岁。”王一雪：“你儿子是哪国人？”杨同乐：“他是中国人，他妈妈是法国人。”
+? Vương Nhất Tuyết có mấy người con? :: Một ;; *Hai ;; Ba # Nhất Tuyết có một con trai 6 tuổi, và 还有一个女儿 (còn có một con gái) — tổng cộng hai con.
+? Ai là bạn cùng lớp của con gái Nhất Tuyết? :: *Con gái của cô Vương ;; Con trai của Nhất Tuyết ;; Con trai của Đồng Lạc # Đoạn 2: con gái cô Vương cũng 12 tuổi, 她和我女儿是同学.
+?? 杨同乐的儿子今年六岁。 :: S # Đoạn 3: con trai Đồng Lạc 9 tuổi; 6 tuổi là con trai Nhất Tuyết.
+?= Con gái Nhất Tuyết hơn con trai cô ấy mấy tuổi? (gõ số) => 六 / 六岁 # Con gái 12 tuổi, con trai 6 tuổi: 12 − 6 = 6.
+?~ 王老师的女儿多大？ => 她今年十二岁。 :: [十二] # Đoạn 2: con gái cô Vương 今年十二岁, bằng tuổi con gái Nhất Tuyết.
+?~ Đồng Lạc có con không? Con trai hay con gái? Trả lời bằng tiếng Trung. => 有，他有一个儿子。 :: [儿子] # Đoạn 3: Đồng Lạc có một người con, 是儿子, năm nay 9 tuổi.
+S 他今年是十岁。 => 他今年十岁。 # Nói tuổi là câu vị ngữ danh từ: số + 岁 làm vị ngữ trực tiếp, không thêm 是.
+S 我妹妹有九岁。 => 我妹妹{今年|}九岁。 # Tiếng Trung không dùng 有 để nói tuổi; chỉ cần chủ ngữ + số + 岁.
+S 这是女儿王老师。 => 这是王老师的女儿。 # Tiếng Việt nói “con gái cô Vương” (người sở hữu đứng sau); tiếng Trung ngược lại: 王老师的女儿.
+V Hỏi tuổi người lớn, dùng 多大 :: 刘明今年三十二岁。 => 刘明今年多大？ / 刘明多大？ # Thay “số + 岁” bằng 多大; hỏi người lớn dùng 多大, không dùng 几岁.
+V Đặt câu hỏi về tuổi của bé, dùng 几 :: 她女儿今年五岁。 => 她女儿今年几岁？ / 她女儿几岁？ # Trẻ nhỏ dưới 10 tuổi thường hỏi bằng 几岁: thay con số 五 bằng 几.
+T Con trai anh năm nay mấy tuổi? => {你|您}儿子今年几岁？ / {你|您}的儿子今年几岁？ / {你|您}儿子几岁？ # Hỏi tuổi bé trai dùng 几岁; 今年 đứng sau chủ ngữ.
+T Năm nay tôi mười tám tuổi. => 我今年十八{岁|}。 / 今年我十八{岁|}。 # Nói tuổi không cần 是; 今年 đứng trước hoặc sau 我.
+T Cậu ấy là con trai của cô Vương. => 他是王老师的儿子。 # “Con trai của cô Vương” là 王老师的儿子: người sở hữu + 的 đứng trước.
+T Lưu Minh có một con trai và một con gái. => 刘明有一个儿子和一个女儿。 / 刘明有一个女儿和一个儿子。 # “Một con trai” là 一个儿子; hai danh từ nối bằng 和.
+W Giới thiệu một gia đình em quen: họ có mấy người con, con trai hay con gái, năm nay mỗi người bao nhiêu tuổi. :: 孩子,儿子,女儿,今年,岁,多大

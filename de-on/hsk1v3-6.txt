@@ -1,0 +1,99 @@
+% ten: 王一雪 一雪 杨同乐 同乐 刘明 白家月 家月 陈天中 天中 安妮 李文 王一飞 一飞
+#6.1
+G 王老师的[手机|shǒujī]号是多少？
+G 我家没有[电话|diànhuà]，我有手机。
+G 我的手机[号|hào]是13811020567。
+G 安妮的新[手机|shǒujī]真好看。
+G 喂，你好！请问这是王一雪的[电话|diànhuà]吗？
+G 我没有家月的手机[号|hào]。
+C 李文：家月，这是你的新[手机]吗？真好看！　白家月：对，我很喜欢它。　李文：你的手机[号]是多少？　白家月：13702851964。你的[呢]？　李文：我的是13366082714。你家有[电话]吗？　白家月：[没有]。 || 几,岁
+X 一飞/的/手机/号/是/多少 # Hỏi số điện thoại: ……的手机号是多少; hỏi số điện thoại dùng 多少, không dùng 几.
+X 刘明/家/有/电话/吗 # Câu chữ 有 + 吗: 刘明家 (nhà Lưu Minh) là chủ ngữ, 有电话 là vị ngữ.
+X 这/个/手机/是/谁/的 # 是谁的 = “của ai”; 谁的 đứng cuối câu, không thêm 吗.
+X 喂/，/请问/你/是/谁 # Nghe điện thoại: 喂 đứng đầu; 请问 + câu hỏi cho lịch sự; câu có 谁 không thêm 吗.
+D 天中的手机号
+¶ 安妮：“李文，你有天中的手机号吗？”李文：“有，是13910286475。”安妮：“谢谢你！”李文：“不客气。”
+¶ 安妮：“喂，你好！你是天中吗？”“对不起，我不是天中，我是他哥哥。这是我的手机。天中有新手机，他的新手机号是13520647718。”安妮：“谢谢您！”
+¶ 安妮：“李文，天中的手机号不是13910286475，他有新手机。”李文：“对不起！我家没有电话，我也没有他的新号。”
+? Số 13910286475 bây giờ là của ai? :: 陈天中 ;; *陈天中的哥哥 ;; 李文 # Đoạn 2: người nghe máy nói 我是他哥哥，这是我的手机 — số này là của anh trai Thiên Trung.
+? Vì sao An Ni gọi số Lý Văn đưa mà không gặp được Thiên Trung? :: *Vì Thiên Trung đã có điện thoại mới, số mới ;; Vì Thiên Trung không có điện thoại ;; Vì Lý Văn không có số của Thiên Trung # Đoạn 2: 天中有新手机, số Lý Văn đưa là số cũ, giờ anh trai Thiên Trung dùng.
+?? 李文家有电话。 :: S # Đoạn 3: Lý Văn nói 我家没有电话.
+?= Số điện thoại mới của Thiên Trung là số nào? (gõ số) => 13520647718 # Đoạn 2: anh trai Thiên Trung đọc số mới 13520647718.
+?~ Khi An Ni gọi số đó, ai nghe máy? Trả lời bằng tiếng Trung. => 天中的哥哥。 :: [哥哥] # Đoạn 2: người nghe máy nói 我不是天中，我是他哥哥.
+?~ Lý Văn nói gì khi biết mình đưa nhầm số? Trả lời bằng tiếng Trung. => 对不起！ :: [对不起] # Đoạn 3: Lý Văn xin lỗi An Ni bằng câu 对不起.
+S 她的号手机是多少？ => 她的手机号是多少？ # Tiếng Việt nói “số điện thoại” (số đứng trước); tiếng Trung ngược lại: 手机号, phần bổ nghĩa 手机 đứng trước 号.
+S 请问，刘明的电话号是几？ => 请问，刘明的电话号是多少？ # Hỏi số điện thoại (dãy số dài) luôn dùng 多少, không dùng 几.
+S 你有手机号一飞吗？ => 你有一飞的手机号吗？ # “Số điện thoại của Nhất Phi” là 一飞的手机号: người sở hữu + 的 đứng trước.
+V Đặt câu hỏi về số điện thoại, dùng 多少 :: 李文的手机号是13088776655。 => 李文的手机号是多少？ # Thay dãy số bằng 多少, các từ khác giữ nguyên.
+V Dùng 也 viết gộp câu thứ hai :: 我有手机。安妮有手机。 => 我有手机，安妮也有{手机|}。 # 也 đứng sau chủ ngữ 安妮, trước 有; có thể bỏ 手机 ở vế sau cho gọn.
+T Số điện thoại di động của mẹ bạn là bao nhiêu? => 你妈妈的手机号是多少？ / 你{的|}妈妈的手机号是多少？ # “Số điện thoại di động” là 手机号; hỏi số dùng 是多少.
+T Em gái tôi không có điện thoại di động. => 我{的|}妹妹没有手机。 # “Không có” là 没有, không nói 不有.
+T Đây là điện thoại mới của tôi, nó rất đẹp. => 这是我的新手机，它{很|真}好看。 # “Điện thoại mới của tôi” là 我的新手机; “nó” chỉ đồ vật là 它.
+T Số điện thoại bàn nhà bạn là bao nhiêu? => 你家{的|}电话号是多少？ # Điện thoại bàn là 电话 (điện thoại di động là 手机); hỏi số dùng 多少.
+W Em mới quen một bạn: hỏi bạn có điện thoại không, xin số điện thoại của bạn, rồi đọc số của em và hỏi nhà bạn có điện thoại bàn không. :: 手机,电话,号,多少,有,没有
+
+#6.2
+G [明天|míngtiān]我和妈妈去超市。
+G [哪儿|nǎr]有超市？
+G 爸爸[去|qù]超市买一些菜。
+G 我想买[些|xiē]饺子。
+G 安妮星期天想去超市买[东西|dōngxi]。
+G 我妹妹不喜欢[牛奶|niúnǎi]。
+C 王一雪：一飞，[明天]我去超市[买]东西，你去吗？　王一飞：我也[想]去。我们[去]哪个超市？　王一雪：去中国超市。你想买什么？　王一飞：我想买一些[牛奶]。 || 哪儿,岁
+X 我/明天/去/超市/买/牛奶 = 明天/我/去/超市/买/牛奶 # Câu liên động: 去 + nơi chốn + việc làm (去超市买牛奶); 明天 đứng trước hoặc sau chủ ngữ.
+X 你/想/去/哪儿 # Động từ năng nguyện 想 (muốn) đứng trước động từ 去; 哪儿 đứng sau 去, không thêm 吗.
+X 安妮/去/超市/买/什么 # Đi đâu trước, làm gì sau: 去超市 + 买什么.
+X 我/不/想/去/超市 # Phủ định của 想 là 不想: 不 đứng trước 想.
+D 去超市
+¶ 星期六，白家月和陈天中休息。陈天中：“家月，明天你想去哪儿？”白家月：“我想去超市买东西。我家没有牛奶，也没有菜。”
+¶ 陈天中：“我也想去超市，我想买一些饺子。我不会做饺子。”白家月：“我会做饺子！你不想买饺子吗？”
+¶ 陈天中：“你会做饺子？真好！我想去你家。”白家月：“好！明天我们去超市买些菜，我做饺子。”
+? Hai người định đi siêu thị vào thứ mấy? :: 星期六 ;; *星期日 ;; 星期五 # Hai người nói chuyện vào 星期六 và hẹn 明天 (ngày mai) đi siêu thị, vậy là Chủ nhật.
+? Vì sao Thiên Trung muốn mua sủi cảo? :: *Vì cậu ấy không biết làm sủi cảo ;; Vì nhà cậu ấy không có sữa ;; Vì Gia Nguyệt không thích sủi cảo # Đoạn 2: Thiên Trung nói 我不会做饺子, nên muốn mua sẵn.
+?? 白家月家有牛奶。 :: S # Đoạn 1: Gia Nguyệt nói 我家没有牛奶，也没有菜.
+?= Cuối cùng ai sẽ làm sủi cảo? Gõ tên bằng chữ Hán. => 白家月 / 家月 # Đoạn 3: Gia Nguyệt nói 我做饺子 — hai người mua rau rồi Gia Nguyệt làm sủi cảo.
+?~ Thiên Trung có biết làm sủi cảo không? Trả lời bằng tiếng Trung. => 他不会做饺子。 :: [不会] # Đoạn 2: 我不会做饺子 — Thiên Trung không biết làm.
+?~ Gia Nguyệt muốn đi siêu thị mua gì? Trả lời bằng tiếng Trung. => 她想买牛奶和菜。 :: [牛奶] [菜] # Đoạn 1: nhà Gia Nguyệt không có sữa, cũng không có rau, nên cô muốn mua 牛奶 và 菜.
+S 我去买东西超市。 => 我去超市买东西。 # Câu liên động: đi đến đâu (去超市) trước, làm gì (买东西) sau; không đặt nơi chốn cuối câu như tiếng Việt “đi mua đồ ở siêu thị”.
+S 我明天想不去超市。 => 我明天不想去超市。 / 明天我不想去超市。 # 不 phủ định 想 phải đứng trước 想: 不想去, không phải 想不去.
+S 我想买牛奶一些。 => 我想买一些牛奶。 / 我想买些牛奶。 # 一些 (một ít) đứng TRƯỚC danh từ: 一些牛奶.
+V Nối thành một câu liên động (đi đâu + làm gì) :: 我去超市。我买菜。 => 我去超市买菜。 # Gộp lại theo thứ tự hành động: 去超市 + 买菜, chủ ngữ 我 chỉ nói một lần.
+V Đặt câu hỏi về nơi chốn, dùng 哪儿 :: 王老师明天去超市。 => 王老师明天去哪儿？ / 明天王老师去哪儿？ # Thay 超市 bằng 哪儿; câu có 哪儿 không thêm 吗.
+T Ngày mai bạn muốn đi đâu? => 你明天想去哪儿？ / 明天你想去哪儿？ # “Muốn đi” là 想去; 明天 đứng trước động từ; hỏi nơi chốn dùng 哪儿.
+T Mẹ tôi đi siêu thị mua một ít sữa. => {我|}妈妈去超市买{一|}些牛奶。 # Câu liên động 去超市 + 买牛奶; “một ít” là 一些 hoặc 些, đứng trước 牛奶.
+T Chủ nhật tôi không muốn đi siêu thị. => 星期天我不想去超市。 / 我星期天不想去超市。 # “Không muốn” là 不想; 星期天 đứng trước động từ.
+T Chị gái tôi muốn mua một chiếc máy tính mới. => 我{的|}姐姐想买一个新电脑。 / 我{的|}姐姐想买新电脑。 # “Muốn mua” là 想买; “máy tính mới” là 新电脑, 新 đứng trước.
+W Kể kế hoạch ngày mai của em: em muốn đi đâu, đến đó mua gì, đi với ai. :: 明天,去,哪儿,想,超市,买
+
+#6.3
+G 我们星期六去哪儿吃[晚饭|wǎnfàn]？
+G 西安饭店的饺子[非常|fēicháng]好吃。
+G 你们[怎么|zěnme]去西安饭店？
+G 爸爸[坐|zuò]出租车去超市。
+G 我妹妹不想吃[米饭|mǐfàn]，她想吃面条儿。
+G [那边|nàbiān]的包子好吃吗？
+C 刘明：同乐，我们去哪儿[吃]晚饭？　杨同乐：去西安饭店，[那边]的饺子非常好吃。　刘明：我不想吃饺子，我想吃[米饭]。　杨同乐：西安饭店也有米饭。　刘明：好。你[怎么]去？　杨同乐：我[坐]出租车去，你呢？　刘明：我也坐出租车。 || 非常,号
+X 你/明天/怎么/去/超市 = 明天/你/怎么/去/超市 # 怎么 + động từ để hỏi cách làm: 怎么去 = đi bằng cách nào; 明天 đứng trước hoặc sau chủ ngữ.
+X 你/想/吃/什么 # 想 + 吃 + 什么: muốn ăn gì; 什么 đứng chỗ tân ngữ.
+X 我们/坐/出租车/去/吃/晚饭 # Liên động: phương tiện (坐出租车) → 去 → việc làm (吃晚饭), theo đúng thứ tự xảy ra.
+X 中国/菜/非常/好吃 # 非常 (cực kỳ) là phó từ, đứng trước tính từ 好吃.
+D 星期天的晚饭
+¶ 星期天，王一雪：“我们今天去哪儿吃晚饭？”儿子：“我想去西安饭店！那边的包子非常好吃。”女儿：“我不想吃包子，我想吃米饭和菜。”
+¶ 王一雪：“西安饭店也有米饭和菜，我们去西安饭店。”爸爸：“好！我们坐出租车去。”
+¶ 西安饭店的包子真好吃！儿子吃五个包子，爸爸吃三个包子。女儿吃米饭和一些菜，妈妈吃饺子。
+? Ai muốn ăn bánh bao? :: 女儿 ;; *儿子 ;; 王一雪 # Đoạn 1: con trai muốn đến Tây An vì 那边的包子非常好吃; con gái thì 不想吃包子.
+? Vì sao cả nhà vẫn đi nhà hàng Tây An dù con gái không muốn ăn bánh bao? :: *Vì nhà hàng đó cũng có cơm và món ăn ;; Vì con gái thích đi taxi ;; Vì bố không biết nấu ăn # Đoạn 2: 西安饭店也有米饭和菜 — con gái ăn cơm và rau ở đó được.
+?? 王一雪吃包子。 :: S # Đoạn 3: mẹ (Nhất Tuyết) ăn sủi cảo; người ăn bánh bao là con trai và bố.
+?= Cả nhà ăn tất cả bao nhiêu cái bánh bao? (gõ số) => 八 / 八个 # Con trai 5 cái, bố 3 cái: 5 + 3 = 8.
+?~ Con gái ăn gì? Trả lời bằng tiếng Trung. => 她吃米饭和一些菜。 :: [米饭] [菜] # Đoạn 3: 女儿吃米饭和一些菜.
+?~ Cả nhà đến nhà hàng bằng gì? Trả lời bằng tiếng Trung. => 他们坐出租车去。 :: [出租车] # Đoạn 2: bố nói 我们坐出租车去.
+S 你去超市怎么？ => 你怎么去超市？ # 怎么 (bằng cách nào) đứng TRƯỚC động từ: 怎么去, không đặt cuối câu như tiếng Việt “đi siêu thị thế nào”.
+S 我们吃晚饭去西安饭店。 => 我们去西安饭店吃晚饭。 # Liên động: đi đến nơi (去西安饭店) trước, làm gì (吃晚饭) sau.
+S 这个包子好吃非常。 => 这个包子非常好吃。 # 非常 là phó từ, đứng trước tính từ; tiếng Việt “ngon cực kỳ” đặt sau nên hay viết nhầm.
+V Đặt câu hỏi về cách đi, dùng 怎么 :: 一雪坐出租车去超市。 => 一雪怎么去超市？ # Thay 坐出租车 bằng 怎么, đặt ngay trước 去.
+V Nối thành một câu liên động (phương tiện + 去 + nơi đến) :: 我们坐出租车。我们去西安饭店。 => 我们坐出租车去西安饭店。 # Phương tiện 坐出租车 đứng trước, 去 + nơi đến đứng sau; chủ ngữ nói một lần.
+T Tôi không thích ăn cơm, tôi thích ăn mì. => 我不喜欢吃米饭，{我|}喜欢吃面条儿。 # “Thích ăn” là 喜欢吃; “cơm” là 米饭, “mì” là 面条儿.
+T Thiên Trung muốn ăn bánh bao, không muốn ăn sủi cảo. => {陈|}天中想吃包子，不想吃饺子。 # “Muốn ăn” là 想吃, phủ định là 不想吃.
+T Hôm nay chúng tôi đi taxi đến nhà hàng Tây An ăn tối. => 今天我们坐出租车去西安饭店吃晚饭。 / 我们今天坐出租车去西安饭店吃晚饭。 # Thứ tự: thời gian → phương tiện (坐出租车) → 去 + nơi → việc (吃晚饭).
+T Món Thái Lan cực kỳ ngon, tôi rất thích. => 泰国菜非常好吃，我很喜欢{它|}。 # “Cực kỳ ngon” là 非常好吃; “rất thích” là 很喜欢.
+W Rủ người nhà đi ăn tối cuối tuần: đi nhà hàng nào, ở đó món gì ngon, mỗi người muốn ăn gì, đi bằng gì. :: 吃,晚饭,好吃,怎么,坐,出租车

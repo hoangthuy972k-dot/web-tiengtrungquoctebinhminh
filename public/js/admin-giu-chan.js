@@ -83,9 +83,15 @@
       'Bước mà bài không có (ví dụ bài mở đầu không có Ngữ pháp) thì không tính cho bài đó. Bước Luyện viết / Kể lại (HSK 4 3.0, HSK 5 – 6) chưa được máy chủ ghi lại nên chưa có ở đây.</p>';
     if (!d.pheu.length) return h + '<p class="admin-empty">Chưa có tài khoản nào làm bài trên lộ trình.</p>';
     return h + '<div class="gc-pheus">' + d.pheu.map(function (f) {
-      var nx = f.rot
-        ? '<p class="gc-nx">⚠️ Nhiều em dừng sau bước <b>' + esc(f.rot.sau) + '</b>: ' + f.rot.tu + '% làm bước ' + esc(f.rot.sau) + ', chỉ ' + f.rot.con + '% làm tiếp bước ' + esc(f.rot.toi) + '.</p>'
-        : '<p class="gc-nx is-ok">Không có bước nào bị bỏ hẳn (giữa hai bước liền nhau không giảm quá 10%).</p>';
+      var nx = (f.boQua
+          ? '<p class="gc-nx">⏭ Nhiều em <b>bỏ qua</b> bước <b>' + esc(f.boQua.ten) + '</b>: chỉ ' + f.boQua.pt + '% làm, trong khi ' + f.boQua.ptSau + '% vẫn làm bước ' + esc(f.boQua.sau) + ' phía sau.</p>' : '') +
+        (f.rot
+          ? '<p class="gc-nx">⚠️ Nhiều em dừng sau bước <b>' + esc(f.rot.sau) + '</b>: ' + f.rot.tu + '% làm bước ' + esc(f.rot.sau) + ', chỉ ' + f.rot.con + '% làm tiếp bước ' + esc(f.rot.toi) + '.</p>' : '');
+      if (!nx) nx = '<p class="gc-nx is-ok">Không có bước nào bị bỏ hẳn (giữa hai bước liền nhau không giảm quá 10%).</p>';
+      if (f.dung && (f.dung.length || f.xongBai != null)) {
+        nx += '<p class="gc-dung">🏁 <b>' + (f.xongBai || 0) + '%</b> lượt học bài làm tới bước cuối.' +
+          (f.dung.length ? ' Dừng hẳn (không làm bước nào sau nữa) nhiều nhất sau: ' + f.dung.map(function (x) { return '<b>' + esc(x.ten) + '</b> ' + x.pt + '%'; }).join(' · ') + '.' : '') + '</p>';
+      }
       return '<section class="gc-pheu"><div class="gc-pheu-dau"><b>' + esc(f.ten) + '</b> <span class="tr-muted">' + so(f.luot) + ' lượt học bài · ' + so(f.tk) + ' tài khoản</span></div>' + nx +
         '<ol class="gc-buoc">' + f.buoc.map(function (b) {
           var rot = f.rot && f.rot.toi === b.ten;

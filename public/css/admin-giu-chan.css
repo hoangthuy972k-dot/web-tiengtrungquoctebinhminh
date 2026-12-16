@@ -15,6 +15,7 @@
 .gc-pheu { min-width: 0; padding: 12px 14px; border-radius: var(--radius-md); background: var(--color-white); box-shadow: var(--shadow-sm); }
 .gc-pheu-dau { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 6px; }
 .gc-nx { margin: 0 0 8px; padding: 8px 10px; border-radius: var(--radius-sm, 8px); background: var(--color-red-50); color: var(--color-red-700, #9b2c1d); font-size: .9rem; line-height: 1.45; }
+.gc-dung { margin: 0 0 8px; padding: 8px 10px; border-radius: var(--radius-sm, 8px); background: var(--color-amber-50, #fdf4e3); font-size: .9rem; line-height: 1.45; }
 .gc-nx.is-ok { background: var(--color-green-50); color: var(--color-green-700, #23663f); }
 .gc-buoc { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .gc-buoc li { display: grid; grid-template-columns: minmax(0, 7.5em) minmax(0, 1fr) auto; align-items: center; gap: 8px; font-size: .92rem; }

@@ -189,10 +189,12 @@ module.exports = function (app, o) {
       });
     });
     const pheu = {}; // nhom -> { luot, tk:Set, buoc:{ k: { co, lam } } }
-    const moiPheu = () => ({ luot: 0, tk: new Set(), buoc: {} });
-    const vaoPheu = (f, uid, coBuoc, daLam) => {
+    const moiPheu = () => ({ luot: 0, tk: new Set(), buoc: {}, cuoi: {} });
+    // cuoiK = buoc xa nhat lot hoc bai nay da lam (theo thu tu lo trinh) -> "dung han" sau buoc do
+    const vaoPheu = (f, uid, coBuoc, daLam, cuoiK) => {
       f.luot++;
       f.tk.add(uid);
+      if (cuoiK) f.cuoi[cuoiK] = (f.cuoi[cuoiK] || 0) + 1;
       coBuoc.forEach((b) => {
         const x = f.buoc[b] || (f.buoc[b] = { co: 0, lam: 0 });
         x.co++;
@@ -208,8 +210,11 @@ module.exports = function (app, o) {
         const daLam = new Set(Object.keys(pd[uid][url] || {}).filter((p) => coBuoc.has(p)));
         if (!daLam.size) return;
         const nk = nhomCuaCap[cap] || 'khac';
-        vaoPheu(pheu[nk] || (pheu[nk] = moiPheu()), uid, coBuoc, daLam);
-        vaoPheu(pheu.tatCa || (pheu.tatCa = moiPheu()), uid, coBuoc, daLam);
+        const thuTuBai = buocCuaCap(cap).filter((b) => coBuoc.has(b));
+        let cuoiK = '';
+        thuTuBai.forEach((b) => { if (daLam.has(b)) cuoiK = b; });
+        vaoPheu(pheu[nk] || (pheu[nk] = moiPheu()), uid, coBuoc, daLam, cuoiK);
+        vaoPheu(pheu.tatCa || (pheu.tatCa = moiPheu()), uid, coBuoc, daLam, cuoiK);
       });
     });
     function raPheu(k, ten, f) {
@@ -226,7 +231,32 @@ module.exports = function (app, o) {
         const giam = a.pt - b.pt;
         if (giam >= 10 && (!rot || giam > rot.giam)) rot = { sau: a.ten, toi: b.ten, tu: a.pt, con: b.pt, giam };
       }
-      return { k, ten, luot: f.luot, tk: f.tk.size, buoc, rot };
+      // Buoc bi BO QUA (2026-12-16): it em lam buoc nay nhung nhieu em van lam buoc sau -> khong phai "dung", ma la nhay qua
+      let boQua = null;
+      for (let i = 0; i < buoc.length - 1; i++) {
+        const a = buoc[i];
+        if (a.co < 3) continue;
+        let sau = null;
+        for (let j = i + 1; j < buoc.length; j++) if (buoc[j].co >= 3 && (!sau || buoc[j].pt > sau.pt)) sau = buoc[j];
+        if (sau && sau.pt - a.pt >= 15 && (!boQua || sau.pt - a.pt > boQua.giam)) boQua = { ten: a.ten, pt: a.pt, sau: sau.ten, ptSau: sau.pt, giam: sau.pt - a.pt };
+      }
+      // "dung sau Luyen tap" thuc ra la bo qua Luyen noi -> tim cho rot that, bo qua buoc bi nhay qua
+      if (rot && boQua && rot.toi === boQua.ten) {
+        rot = null;
+        const ds = buoc.filter((x) => x.ten !== boQua.ten);
+        for (let i = 1; i < ds.length; i++) {
+          const x = ds[i - 1], y = ds[i];
+          if (x.co < 3) continue;
+          const giam = x.pt - y.pt;
+          if (giam >= 10 && (!rot || giam > rot.giam)) rot = { sau: x.ten, toi: y.ten, tu: x.pt, con: y.pt, giam };
+        }
+      }
+      // Diem dung that: lot hoc bai dung han sau buoc nao (khong lam buoc nao phia sau nua); buoc cuoi = lam het bai
+      const cuoiCung = buoc.length ? buoc[buoc.length - 1].k : '';
+      const dung = buoc.filter((b) => b.k !== cuoiCung && f.cuoi[b.k]).map((b) => ({ ten: b.ten, pt: Math.round(100 * f.cuoi[b.k] / f.luot) }))
+        .filter((x) => x.pt >= 8).sort((a, b) => b.pt - a.pt).slice(0, 3);
+      const xongBai = cuoiCung ? Math.round(100 * (f.cuoi[cuoiCung] || 0) / f.luot) : 0;
+      return { k, ten, luot: f.luot, tk: f.tk.size, buoc, rot, boQua, dung, xongBai };
     }
     const pheuDs = [raPheu('tatCa', 'Tất cả các cấp', pheu.tatCa)]
       .concat(NHOM.map((n) => raPheu(n.k, n.ten, pheu[n.k])))

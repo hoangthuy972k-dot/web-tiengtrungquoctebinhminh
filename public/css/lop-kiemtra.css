@@ -1204,7 +1204,9 @@ button.kt-min-o[disabled] { cursor: default; opacity: .7; }
 .kt-xep-dong.is-dung .kt-xep-kq { color: var(--kt-xanh); }
 .kt-xep-dong.is-sai .kt-xep-kq { color: #c0392b; }
 .kt-xep .kt-tu { margin: 6px 0; }
-.kt-xep button.kt-tu-o { font-family: inherit; color: inherit; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+/* .kt button { font: inherit } manh hon .kt-tu-o -> o chu dang nut bi teo ve co chu thuong; dat lai co to o day (2026-12-16) */
+.kt-xep .kt-tu-o { padding: 10px 22px; font-size: clamp(2rem, 4.2vw, 3rem); font-weight: 600; line-height: 1.25; }
+.kt-xep button.kt-tu-o { color: inherit; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 .kt-xep button.kt-tu-o:disabled { cursor: default; }
 .kt-xep .kt-tu-o.is-dat { background: #fff; border-color: var(--kt-vang); }
 .kt-xep .kt-tu-o.is-trong { visibility: hidden; }

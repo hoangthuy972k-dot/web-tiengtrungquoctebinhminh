@@ -1,10 +1,11 @@
 // Giong doc may chu (Azure) khi co giao bat o /admin: nap doc-zh.js (cung ?v= voi file nay, xem
 // tools/stamp-assets.js). Khong bat thi doc-zh.js de speechSynthesis chay y nhu cu.
 // Quy tac phien am dung chung (pinyin-che-do.js) cung nap nhu vay, cung ?v=.
+// ?v= cua chinh file nay (dau chung tools/stamp-assets.js) — file tu nap sau (luyen-noi.js...) dung lai
+var LE_V=(function(){var me=document.currentScript,m=me&&/[?&]v=([^&]+)/.exec(me.src||'');return m?m[1]:'';})();
 (function(){
-  var me=document.currentScript,v=me&&/[?&]v=([^&]+)/.exec(me.src||'');
   function nap(ten,id){
-    var s=document.createElement('script');s.src='/js/'+ten+(v?'?v='+v[1]:'');
+    var s=document.createElement('script');s.src='/js/'+ten+(LE_V?'?v='+LE_V:'');
     if(id) s.id=id;
     (document.head||document.documentElement).appendChild(s);
   }
@@ -176,6 +177,8 @@ function showTab(id,btn){
   // Thanh lo trinh: to dung buoc / buoc con dang mo (moi duong vao: #hash, nut cu, Tiep theo)
   if(window.ltLoTrinh) window.ltLoTrinh.dongBo(id);
   if(id==='tongket' && typeof buildSummary==='function') buildSummary();
+  // Luyen noi: nap khi mo buoc; roi buoc thi tat micro
+  if(id==='speak') buildSpeaking(0); else if(window.LuyenNoi) window.LuyenNoi.stop();
   if(id==='dialog'){ var a=document.querySelector('.dlg-tb.active'); markDlgViewed(a?parseInt(a.dataset.idx,10)||0:0); }
 }
 
@@ -1072,188 +1075,84 @@ function checkMC(qi,chosen){
   window.exerciseScores.mc={correct:okC,total:mcData.length,done:done};
 }
 
-// ══ LUYỆN NÓI 3 TẦNG ══
-function showSpeak(tier,btn){
-  document.querySelectorAll('.speak-tb').forEach(function(b){b.classList.remove('active');});
-  btn.classList.add('active');
-  buildSpeaking(tier);
-}
-function buildSpeaking(tier){
-  const w=document.getElementById('speak-wrap');
-  if(speakingData.mode==='ai-speak'&&speakingData.tasks){
-    const d=speakingData;
-    const items=d.tasks.map(function(t,i){
-      const chips=[t.grammar].concat(t.need).map(function(g){return '<span class="task-chip">'+g.label+'</span>';}).join('');
-      return '<div class="task-card">'+
-        '<div class="task-role">'+(i+1)+'. '+t.situation+'</div>'+
-        '<div class="qa-question">'+
-          '<button type="button" class="speak-box-btn" data-action="speak" data-text="'+t.q_zh.replace(/"/g,'&quot;')+'">'+LOA_SVG+'Nghe câu hỏi</button>'+
-          '<div class="qa-zh">'+t.q_zh+'</div><div class="qa-py">'+t.q_py+'</div><div class="qa-vn">'+t.q_vn+'</div>'+
-        '</div>'+
-        '<div class="task-guide">Câu trả lời của em cần có đủ những ý sau:</div>'+
-        '<div class="task-struct">'+chips+'</div>'+
-        '<button class="show-ans-btn" data-action="toggle-show" data-target="ts'+i+'">Xem câu trả lời mẫu ▾</button>'+
-        '<div class="task-sample" id="ts'+i+'"><div class="ts-zh">'+t.sample+' '+miniSpeakBtn(t.sample)+'</div><div class="ts-py">'+t.sample_py+'</div><div class="ts-vn">'+t.sample_vn+'</div></div>'+
-        (t.tip?'<div class="task-note"><b>💡 Lưu ý:</b> '+t.tip+'</div>':'')+
-        buildRecorderHtml(i,t.sample)+
-      '</div>';
-    }).join('');
-    w.innerHTML='<div class="tier-intro">'+d.intro+'</div><div class="speak-grid">'+items+'</div>';
-    return;
-  }
-  if(speakingData.questions){
-    const d=speakingData;
-    const items=d.questions.map(function(q,i){
-      return '<div class="task-card">'+
-        '<div class="qa-question">'+
-          '<button type="button" class="speak-box-btn" data-action="speak" data-text="'+q.q_zh.replace(/"/g,'&quot;')+'">'+LOA_SVG+'Nghe câu hỏi</button>'+
-          '<div class="qa-zh">'+q.q_zh+'</div><div class="qa-vn">'+q.q_vn+'</div>'+
-        '</div>'+
-        (q.hint?'<div class="task-struct"><span class="task-chip">'+q.hint+'</span></div>':'')+
-        '<button class="show-ans-btn" data-action="toggle-show" data-target="ts'+i+'">Xem câu trả lời gợi ý ▾</button>'+
-        '<div class="task-sample" id="ts'+i+'"><div class="ts-zh">'+q.sample+' '+miniSpeakBtn(q.sample)+'</div><div class="ts-vn">'+q.sample_vn+'</div></div>'+
-        (q.note?'<div class="task-note"><b>💡 Lưu ý thực tế:</b> '+q.note+'</div>':'')+
-        buildRecorderHtml(i,q.sample)+
-        '</div>';
-    }).join('');
-    w.innerHTML='<div class="tier-intro">'+d.intro+'</div><div class="speak-grid">'+items+'</div>';
-    return;
-  }
-  if(tier===1){
-    const d=speakingData.t1;
-    const models=d.models.map(function(m){
-      return '<div class="model-card"><div class="model-zh">'+m.zh+' '+miniSpeakBtn(m.zh)+'</div>'+
-        '<div class="model-py">'+m.py+'</div><div class="model-vn">'+m.vn+'</div></div>';
-    }).join('');
-    w.innerHTML='<div class="tier-intro"><b>Tầng 1 · Mô phỏng:</b> '+d.intro+'</div><div class="speak-grid two">'+models+'</div>';
-  } else if(tier===2){
-    const d=speakingData.t2;
-    const drills=d.drills.map(function(dr,i){
-      const frame=dr.frame.replace('＿＿','<b>＿＿</b>');
-      const opts=dr.options.map(function(o){return '<span class="drill-opt">'+o+'</span>';}).join('');
-      const samples=dr.samples.map(function(s){return '<div class="ds">✓ '+s+' '+miniSpeakBtn(s)+'</div>';}).join('');
-      return '<div class="drill-card"><div class="drill-frame">'+frame+'</div>'+
-        '<div class="drill-py">'+dr.frame_py+'</div><div class="drill-vn">'+dr.vn+'</div>'+
-        '<div style="font-size:0.78rem;color:var(--soft);margin-bottom:6px;">Thay bằng:</div>'+
-        '<div class="drill-opts">'+opts+'</div>'+
-        '<button class="show-ans-btn" data-action="toggle-show" data-target="ds'+i+'">Xem câu mẫu ▾</button>'+
-        '<div class="drill-samples" id="ds'+i+'">'+samples+'</div></div>';
-    }).join('');
-    w.innerHTML='<div class="tier-intro"><b>Tầng 2 · Có hướng dẫn:</b> '+d.intro+'</div><div class="speak-grid two">'+drills+'</div>';
-  } else {
-    const d=speakingData.t3;
-    const tasks=d.tasks.map(function(t,i){
-      const chips=t.structure.map(function(s){return '<span class="task-chip">'+s+'</span>';}).join('');
-      return '<div class="task-card"><div class="task-role">'+t.role+'</div>'+
-        '<div class="task-guide">'+t.guide+'</div>'+
-        '<div style="font-size:0.78rem;color:var(--soft);margin-bottom:6px;">Gợi ý cấu trúc để bám theo:</div>'+
-        '<div class="task-struct">'+chips+'</div>'+
-        '<button class="show-ans-btn" data-action="toggle-show" data-target="ts'+i+'">Xem đoạn nói mẫu ▾</button>'+
-        '<div class="task-sample" id="ts'+i+'"><div class="ts-zh">'+t.sample+' '+miniSpeakBtn(t.sample)+'</div><div class="ts-vn">'+t.sample_vn+'</div></div>'+
-        (t.note?'<div class="task-note"><b>💡 Lưu ý thực tế:</b> '+t.note+'</div>':'')+
-        buildRecorderHtml(i,t.sample)+
-        '</div>';
-    }).join('');
-    w.innerHTML='<div class="tier-intro"><b>Tầng 3 · Nói tự do:</b> '+d.intro+'</div><div class="speak-grid">'+tasks+'</div>';
-  }
-}
-
-// ══════════════════════════════════════════
-// GHI ÂM (Phần 4 · Luyện nói — MediaRecorder + Azure Pronunciation Assessment)
-// ══════════════════════════════════════════
-const recState={};
-function buildRecorderHtml(i,referenceText){
-  return '<div class="rec-box" id="rec'+i+'" data-ref="'+referenceText.replace(/"/g,'&quot;')+'">'+
-    '<div class="rec-row">'+
-      '<button type="button" class="rec-btn rec-start" data-action="rec-start" data-idx="'+i+'">🎙️ Ghi âm</button>'+
-      '<button type="button" class="rec-btn rec-stop" data-action="rec-stop" data-idx="'+i+'" disabled>⏹ Dừng</button>'+
-      '<button type="button" class="rec-btn rec-play" data-action="rec-play" data-idx="'+i+'" disabled>▶ Nghe lại</button>'+
-      '<button type="button" class="rec-btn rec-submit" data-action="rec-submit" data-idx="'+i+'" disabled>📤 Chấm điểm</button>'+
-    '</div>'+
-    '<div class="rec-status" id="rec-status'+i+'">Bấm 🎙️ Ghi âm rồi đọc to câu mẫu ở trên.</div>'+
-    '<div class="rec-result" id="rec-result'+i+'"></div>'+
-  '</div>';
-}
-function recStart(i){
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-    document.getElementById('rec-status'+i).textContent='Trình duyệt không hỗ trợ ghi âm.';return;
-  }
-  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
-    const mr=new MediaRecorder(stream);
-    const chunks=[];
-    mr.ondataavailable=function(e){if(e.data.size>0)chunks.push(e.data);};
-    mr.onstop=function(){
-      stream.getTracks().forEach(function(t){t.stop();});
-      const blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});
-      recState[i]={blob:blob,url:URL.createObjectURL(blob)};
-      savePageScore('speak',{done:true});
-      document.getElementById('rec-status'+i).textContent='✓ Đã ghi âm xong. Nghe lại hoặc gửi chấm điểm.';
-      document.querySelector('#rec'+i+' .rec-play').disabled=false;
-      document.querySelector('#rec'+i+' .rec-submit').disabled=false;
-      document.querySelector('#rec'+i+' .rec-start').disabled=false;
-    };
-    mr.start();
-    recState[i]=recState[i]||{};
-    recState[i].mr=mr;
-    document.getElementById('rec-status'+i).textContent='🔴 Đang ghi âm... bấm ⏹ khi nói xong.';
-    document.querySelector('#rec'+i+' .rec-start').disabled=true;
-    document.querySelector('#rec'+i+' .rec-stop').disabled=false;
-  }).catch(function(){
-    document.getElementById('rec-status'+i).textContent='Không thể truy cập micro — hãy cho phép quyền micro rồi thử lại.';
+// ══ LUYỆN NÓI — public/js/luyen-noi.js (+ doc-to.js chấm từng chữ, + css/luyen-noi.css) ══
+// Nạp khi học sinh mở bước Luyện nói (showTab('speak')), cùng ?v= với file này.
+// Một câu một lần: Nói theo mẫu (máy nghe, tô xanh/đỏ, 1–3 sao) → Tự trả lời.
+// Không có nhận diện giọng nói / micro bị chặn -> ghi âm nghe lại hoặc tự đánh dấu.
+// Xong từ 3 câu (bài ít hơn 3 câu thì tất cả) = xong bước (page-speak).
+var lnNapP=null,lnInst=null;
+function lnNapTep(url,css){
+  return new Promise(function(ok,loi){
+    var el;
+    if(css){el=document.createElement('link');el.rel='stylesheet';el.href=url;}
+    else{el=document.createElement('script');el.src=url;}
+    el.onload=ok;el.onerror=loi;
+    document.head.appendChild(el);
   });
 }
-function recStop(i){
-  if(recState[i]&&recState[i].mr&&recState[i].mr.state==='recording')recState[i].mr.stop();
-  document.querySelector('#rec'+i+' .rec-stop').disabled=true;
+function napLuyenNoi(){
+  if(window.LuyenNoi&&window.DocTo&&document.querySelector('link[href*="/css/luyen-noi.css"]')) return Promise.resolve();
+  if(!lnNapP){
+    var q=LE_V?'?v='+LE_V:'';
+    lnNapP=Promise.all([
+      document.querySelector('link[href*="/css/luyen-noi.css"]')?null:lnNapTep('/css/luyen-noi.css'+q,true).catch(function(){}),
+      window.DocTo?null:lnNapTep('/js/doc-to.js'+q).catch(function(){}), // thiếu doc-to: vẫn ghi âm / tự đánh dấu được
+      window.LuyenNoi?null:lnNapTep('/js/luyen-noi.js'+q)
+    ]).catch(function(e){lnNapP=null;throw e;});
+  }
+  return lnNapP;
 }
-function recPlay(i){
-  if(!recState[i]||!recState[i].url)return;
-  const a=new Audio(recState[i].url);a.play();
+function showSpeak(tier,btn){
+  document.querySelectorAll('.speak-tb').forEach(function(b){b.classList.toggle('active',b===btn);});
+  buildSpeaking(tier);
 }
-function recSubmit(i){
-  if(!recState[i]||!recState[i].blob)return;
-  const box=document.getElementById('rec'+i);
-  const referenceText=box.dataset.ref;
-  const resultEl=document.getElementById('rec-result'+i);
-  const statusEl=document.getElementById('rec-status'+i);
-  statusEl.textContent='⏳ Đang chấm điểm...';
-  document.querySelector('#rec'+i+' .rec-submit').disabled=true;
-  const reader=new FileReader();
-  reader.onloadend=function(){
-    const b64=reader.result.split(',')[1];
-    fetch('/api/speech-assess',{
-      method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({audioBase64:b64,mimeType:recState[i].blob.type,referenceText:referenceText})
-    }).then(function(r){return r.json().then(function(j){return {ok:r.ok,data:j};});})
-      .then(function(res){
-        document.querySelector('#rec'+i+' .rec-submit').disabled=false;
-        if(!res.ok){
-          statusEl.textContent='';
-          resultEl.innerHTML='<div class="rec-fallback">🙈 Chưa bật chấm điểm AI ('+(res.data.error||'')+'). Hãy tự nghe lại và đối chiếu với câu mẫu ở trên nhé — đó vẫn là cách luyện tập rất tốt!</div>';
-          window.exerciseScores.speak=window.exerciseScores.speak||{done:0,total:0};
-          window.exerciseScores.speak.done++;window.exerciseScores.speak.total++;
-          return;
-        }
-        const d=res.data;
-        resultEl.innerHTML='<div class="rec-scores">'+
-          '<div class="rec-score-item"><span>Phát âm</span><b>'+Math.round(d.pronunciation)+'</b></div>'+
-          '<div class="rec-score-item"><span>Độ chính xác</span><b>'+Math.round(d.accuracy)+'</b></div>'+
-          '<div class="rec-score-item"><span>Trôi chảy</span><b>'+Math.round(d.fluency)+'</b></div>'+
-          '<div class="rec-score-item"><span>Đầy đủ</span><b>'+Math.round(d.completeness)+'</b></div>'+
-          '</div>'+(d.recognizedText?'<div class="rec-recognized">Máy nghe được: "'+d.recognizedText+'"</div>':'');
-        statusEl.textContent='✓ Đã chấm điểm xong.';
-        window.exerciseScores.speak=window.exerciseScores.speak||{done:0,total:0,scores:[]};
-        window.exerciseScores.speak.done++;window.exerciseScores.speak.total++;
-        window.exerciseScores.speak.scores=window.exerciseScores.speak.scores||[];
-        window.exerciseScores.speak.scores.push(d.pronunciation);
-      }).catch(function(){
-        document.querySelector('#rec'+i+' .rec-submit').disabled=false;
-        statusEl.textContent='';
-        resultEl.innerHTML='<div class="rec-fallback">Không gửi được — hãy thử lại, hoặc tự đối chiếu với câu mẫu.</div>';
-      });
-  };
-  reader.readAsDataURL(recState[i].blob);
+function lnDongBoTang(t){
+  document.querySelectorAll('.speak-tb').forEach(function(b){b.classList.toggle('active',+b.dataset.tier===t);});
 }
+// Nút "Sang bước tiếp →": giống nút "Tiếp theo" ở chân trang (thanh lộ trình); không có thì sang thẻ kế
+function lnSangBuocSau(){
+  var b=document.querySelector('.lt-tiep .lt-sau');
+  if(b){b.click();return;}
+  var tabs=[].slice.call(document.querySelectorAll('.tab-btn[data-tab]'));
+  for(var i=0;i<tabs.length;i++){
+    if(tabs[i].dataset.tab==='speak'&&tabs[i+1]){showTab(tabs[i+1].dataset.tab,tabs[i+1]);window.scrollTo(0,0);return;}
+  }
+}
+function lnLuu(r,doi){
+  window.exerciseScores.speak={done:r.xong,total:r.total,dat:r.dat,sao:r.sao,scores:r.scores};
+  if(doi&&r.done) savePageScore('speak',{done:true,total:r.total,correct:r.dat,sao:r.sao});
+}
+function buildSpeaking(tier){
+  var w=document.getElementById('speak-wrap');
+  if(!w||typeof speakingData==='undefined') return;
+  if(lnInst){ if(tier) lnInst.denTang(tier); return; }
+  if(!w.querySelector('.ln')) w.innerHTML='<div class="ln-cho">Đang mở phần luyện nói…</div>';
+  napLuyenNoi().then(function(){
+    if(lnInst||!window.LuyenNoi) return;
+    lnInst=window.LuyenNoi.mount(w,speakingData,{
+      key:location.pathname,
+      tang:tier||0,
+      say:function(t){speakZh(t);},
+      onSave:lnLuu,
+      onPass:function(i){starAnswer('speak|'+i);},
+      onNext:lnSangBuocSau,
+      onTier:lnDongBoTang
+    });
+  },function(){
+    w.innerHTML='<div class="ln-cho">Chưa tải được phần luyện nói (mạng yếu?). <button type="button" data-action="ln-thu-lai">Thử lại</button></div>';
+  });
+}
+// Lời dẫn của mục (HTML cũ còn nói "ghi âm, gửi chấm điểm AI") + nút tầng của bài cũ
+(function(){
+  if(typeof speakingData==='undefined') return;
+  var sub=document.querySelector('#speak .sec-sub');
+  if(sub) sub.textContent='Nghe cô hỏi 🔊 → chạm 🎙️ và nói to → máy nghe, tô màu từng chữ, chấm sao. Từng câu một — xong 3 câu là xong bước này.';
+  document.querySelectorAll('.speak-tb').forEach(function(b){
+    var d=speakingData['t'+b.dataset.tier];
+    if(!d) b.remove();
+  });
+})();
+
 
 // ══════════════════════════════════════════
 // PHẦN 2 · NGHE (Listening comprehension — TTS + trắc nghiệm)
@@ -1574,10 +1473,7 @@ document.addEventListener('click', function(e){
   if(action==='judge'){ judgeDictation(parseInt(el.dataset.idx,10), el.dataset.val==='1', el); return; }
   if(action==='check-listen-mc'){ checkListenMC(parseInt(el.dataset.idx,10), parseInt(el.dataset.ci,10)); return; }
   if(action==='check-errorfix'){ checkErrorFix(parseInt(el.dataset.qi,10), parseInt(el.dataset.ci,10)); return; }
-  if(action==='rec-start'){ e.stopPropagation(); recStart(parseInt(el.dataset.idx,10)); return; }
-  if(action==='rec-stop'){ e.stopPropagation(); recStop(parseInt(el.dataset.idx,10)); return; }
-  if(action==='rec-play'){ e.stopPropagation(); recPlay(parseInt(el.dataset.idx,10)); return; }
-  if(action==='rec-submit'){ e.stopPropagation(); recSubmit(parseInt(el.dataset.idx,10)); return; }
+  if(action==='ln-thu-lai'){ e.stopPropagation(); buildSpeaking(0); return; }
 });
 
 // ══════════════════════════════════════════
@@ -1620,7 +1516,8 @@ function tronDapAn(ds,khoa){
 if(typeof mcData!=='undefined')tronDapAn(mcData,'q');
 if(typeof errorFixData!=='undefined')tronDapAn(errorFixData,'wrong');
 if(typeof mcData!=='undefined')buildMC();
-if(typeof speakingData!=='undefined')buildSpeaking(1);
+// Luyện nói nạp khi mở bước (showTab('speak')); mục đang mở sẵn trong HTML thì nạp luôn
+if(typeof speakingData!=='undefined'){var spSec=document.getElementById('speak');if(spSec&&spSec.classList.contains('active'))buildSpeaking(0);}
 if(typeof listenData!=='undefined')buildListen();
 if(typeof errorFixData!=='undefined')buildErrorFix();
 

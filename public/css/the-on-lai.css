@@ -1,0 +1,130 @@
+/* Thẻ ôn lại tại chỗ (public/js/the-on-lai.js) — nằm dưới phần phản hồi khi làm sai.
+   Dùng cả trên trang bài học (lesson-template.css) lẫn trong app (style.css) nên tự khai
+   báo màu (--ol-*), lấy theo token sẵn có nếu trang có. Nền tối: html.ho-tro-toi[data-theme="dark"]. */
+.ol-the {
+  --ol-nen: var(--card, var(--color-surface, #fffdf8));
+  --ol-vien: var(--border, var(--color-border, #e6e2da));
+  --ol-chu: var(--ink, #1f1a17);
+  --ol-phu: var(--mid, #5f5952);
+  --ol-py: var(--py, var(--color-pinyin, #8a5a0f));
+  --ol-tu: #2f5fdb;
+  --ol-tu-nen: #eaf0ff;
+  --ol-np: #1a7d44;
+  --ol-np-nen: #e9f6ee;
+  --ol-nhan: var(--ol-tu);
+  --ol-nhan-nen: var(--ol-tu-nen);
+  margin-top: 8px;
+  border: 1px solid var(--ol-vien);
+  border-left: 3px solid var(--ol-nhan);
+  border-radius: 10px;
+  background: var(--ol-nen);
+  color: var(--ol-chu);
+  font-family: 'Be Vietnam Pro', 'Noto Serif SC', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+  overflow: hidden;
+}
+.ol-the.ol-np { --ol-nhan: var(--ol-np); --ol-nhan-nen: var(--ol-np-nen); }
+html.ho-tro-toi[data-theme="dark"] .ol-the {
+  --ol-nen: #292522;
+  --ol-vien: #3d3631;
+  --ol-chu: #ece6dc;
+  --ol-phu: #b3aaa0;
+  --ol-py: #e2b563;
+  --ol-tu: #8fb0ff;
+  --ol-tu-nen: #1e2a44;
+  --ol-np: #6fcf97;
+  --ol-np-nen: #1c3324;
+}
+
+/* Dòng thu gọn: 📘 Xem lại: 认真 rènzhēn — nghiêm túc  ▸ */
+.ol-the > summary {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 30px 8px 10px;
+  position: relative;
+  cursor: pointer;
+  list-style: none;
+  white-space: nowrap;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+.ol-the > summary::-webkit-details-marker { display: none; }
+.ol-the > summary::after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -5px;
+  border-right: 2px solid var(--ol-phu);
+  border-bottom: 2px solid var(--ol-phu);
+  transform: rotate(45deg);
+  transition: transform 0.15s;
+}
+.ol-the[open] > summary::after { transform: rotate(-135deg); margin-top: -1px; }
+.ol-the > summary:hover,
+.ol-the > summary:focus-visible { background: var(--ol-nhan-nen); }
+.ol-the > summary:focus-visible { outline: 2px solid var(--ol-nhan); outline-offset: -2px; }
+.ol-ico { flex: none; }
+.ol-nhan { flex: none; font-weight: 700; color: var(--ol-nhan); }
+.ol-zh { flex: none; font-family: 'Noto Serif SC', 'Be Vietnam Pro', serif; font-size: 1.05rem; font-weight: 700; color: var(--ol-chu); }
+.ol-py { flex: none; color: var(--ol-py); font-size: 0.84rem; }
+.ol-vn,
+.ol-ten { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--ol-phu); }
+.ol-ten { color: var(--ol-chu); font-weight: 600; }
+
+/* Phần mở ra */
+.ol-than { padding: 2px 12px 12px; border-top: 1px dashed var(--ol-vien); }
+.ol-dau { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 8px 0 4px; }
+.ol-zh-lon { font-family: 'Noto Serif SC', 'Be Vietnam Pro', serif; font-size: 1.6rem; font-weight: 700; line-height: 1.2; color: var(--ol-chu); }
+.ol-py-lon { flex-basis: 100%; color: var(--ol-py); font-size: 0.95rem; }
+.ol-dong { margin-top: 3px; overflow-wrap: anywhere; }
+.ol-dong b, .ol-ct b { color: var(--ol-chu); font-weight: 600; }
+.ol-loai { color: var(--ol-phu); font-size: 0.8rem; }
+.ol-np-ten { margin: 8px 0 4px; font-weight: 700; overflow-wrap: anywhere; }
+.ol-ct { padding: 6px 8px; border-radius: 8px; background: var(--ol-nhan-nen); overflow-wrap: anywhere; }
+.ol-vd { margin-top: 8px; padding-left: 8px; border-left: 2px solid var(--ol-vien); }
+.ol-vd-zh { font-family: 'Noto Serif SC', 'Be Vietnam Pro', serif; font-size: 1rem; color: var(--ol-chu); overflow-wrap: anywhere; }
+.ol-vd-py { color: var(--ol-py); font-size: 0.8rem; overflow-wrap: anywhere; }
+.ol-vd-vn { color: var(--ol-phu); font-size: 0.82rem; overflow-wrap: anywhere; }
+.ol-loa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-left: 4px;
+  padding: 0;
+  border: 1px solid var(--ol-vien);
+  border-radius: 50%;
+  background: var(--ol-nen);
+  color: var(--ol-nhan);
+  vertical-align: middle;
+  cursor: pointer;
+}
+.ol-loa svg { width: 17px; height: 17px; }
+.ol-loa:hover { background: var(--ol-nhan-nen); }
+.ol-hoc {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  margin-top: 10px;
+  padding: 6px 14px;
+  border: 1px solid var(--ol-nhan);
+  border-radius: 999px;
+  background: var(--ol-nhan-nen);
+  color: var(--ol-nhan);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ol-hoc:hover { filter: brightness(0.97); }
+@media (max-width: 400px) {
+  .ol-the > summary { padding-left: 8px; gap: 5px; font-size: 0.84rem; }
+}

@@ -48,7 +48,9 @@ const SHARED = [
   'css/luyen-noi.css',
   'js/doc-to.js',       // cham tung chu cho Luyen noi (app.js cung dung, lay ?v= rieng qua /asset-map)
   'js/tung-cau.js',     // YCT: hoi thoai "Tung cau" — lesson-engine.js tu nap (cung ?v=); app.js cung dung
-  'css/tung-cau.css'
+  'css/tung-cau.css',
+  'js/the-on-lai.js',   // lesson-engine.js tu nap (cung ?v=) — the on lai tai cho khi lam sai
+  'css/the-on-lai.css'
 ];
 
 // Git luu file voi LF, may Windows checkout ra CRLF (core.autocrlf), con may chu

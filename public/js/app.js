@@ -7136,6 +7136,7 @@
         $('#grSubtitle').textContent = diem.length + ' điểm ngữ pháp · mỗi điểm kèm bài tập ngay bên dưới';
         window.NguPhapTab.render($('#grTabs'), $('#grContent'), diem, {
           key: lesson.fullPageUrl,
+          tab: olTabNguPhap(diem, lesson.fullPageUrl), // mo tu the on lai tai cho (Luyen tap) -> dung diem ngu phap do
           speak: vpSpeak,
           tieng: function (dung) { sfxQueue(dung ? 'correct' : 'wrong'); demCauNgayHoc(); },
           onScore: function (d) { recordLessonScore(currentHubLesson, 'grammar', d); }
@@ -9707,6 +9708,77 @@
   var gpGameData = null;
   var gpMode = null;
 
+  /* ---- The on lai tai cho (public/js/the-on-lai.js + css/the-on-lai.css) ----
+     Lam SAI 1 cau Luyen tap -> duoi phan phan hoi hien the thu gon cho tu / diem ngu phap
+     cau do dang hoi, lay tu vocabData + the ngu phap (.grammar-card) cua chinh bai.
+     Khong doi diem, sao hay luong bai. Nap song song khi mo Luyen tap (khong chan ve man). */
+  var olApp = { url: null, bo: null, p: null };
+  var olNapP = null;
+  var olMoDiem = null; // { i, ten } — "Hoc phan ngu phap nay" -> mo dung diem o buoc Ngu phap
+  function napTheOnLai() {
+    if (window.TheOnLai && document.querySelector('link[href*="/css/the-on-lai.css"]')) return Promise.resolve();
+    if (!olNapP) {
+      olNapP = Promise.all([
+        document.querySelector('link[href*="/css/the-on-lai.css"]') ? null : new Promise(function (xong) {
+          var l = document.createElement('link');
+          l.rel = 'stylesheet';
+          l.href = window.__assetUrl('/css/the-on-lai.css');
+          l.onload = xong;
+          l.onerror = function () { l.remove(); xong(); };
+          document.head.appendChild(l);
+        }),
+        window.TheOnLai ? null : napScript('/js/the-on-lai.js')
+      ]).then(function () { olNapP = null; });
+    }
+    return olNapP;
+  }
+  function olChuanBi(levelId, lesson) {
+    var url = lesson.fullPageUrl;
+    if (olApp.url === url && (olApp.bo || olApp.p)) return;
+    olApp = { url: url, bo: null, p: null };
+    var p = olApp.p = Promise.all([
+      napTheOnLai(),
+      loadLessonRawData(lesson),
+      loadLessonGrammar(lesson).catch(function () { return []; })
+    ]).then(function (r) {
+      if (olApp.p !== p || !window.TheOnLai) return;
+      olApp.bo = window.TheOnLai.tao({ vocab: r[1].vocabData || [], grammar: r[2] || [] });
+      olApp.p = null;
+      window.TheOnLai.noi = function (t) { vpSpeak(t); };
+      window.TheOnLai.moNguPhap = function (i) {
+        var bai = currentHubLesson;
+        if (!bai || bai.fullPageUrl !== olApp.url) return;
+        var g = (grammarCache[bai.fullPageUrl] || [])[i];
+        olMoDiem = { i: i, ten: g ? g.title : '', url: bai.fullPageUrl };
+        var st = pathState, buoc = -1;
+        if (st && st.lesson === bai) pathStepsOf(bai).forEach(function (x, k) { if (x.key === 'grammar') buoc = k; });
+        if (buoc >= 0) openPathStep(st.levelId, bai, buoc);
+        else showGrammarPractice(currentHubLevelId, bai);
+      };
+    }).catch(function () { if (olApp.p === p) olApp = { url: null, bo: null, p: null }; });
+  }
+  // kieu: fill | sort | mc | errfix | match | sgkKho | sgkAb (TheOnLai.info) -> chuoi HTML ('' neu khong co)
+  function olHtml(kieu, q, them) {
+    if (!olApp.bo || !window.TheOnLai || !currentHubLesson || currentHubLesson.fullPageUrl !== olApp.url) return '';
+    var f = window.TheOnLai.info[kieu];
+    var info = f ? f(q, them) : null;
+    return info ? olApp.bo.html(info) : '';
+  }
+  function olThem(fb, kieu, q, them) {
+    if (!fb) return;
+    var h = olHtml(kieu, q, them);
+    if (h) fb.insertAdjacentHTML('beforeend', h);
+  }
+  // Tab can mo khi vao buoc Ngu phap tu nut "Hoc phan ngu phap nay" (roi xoa)
+  function olTabNguPhap(diem, url) {
+    var m = olMoDiem;
+    olMoDiem = null;
+    if (!m || m.url !== url || !diem || !diem.length) return undefined;
+    var ten = String(m.ten || '').replace(/\s+/g, '');
+    for (var k = 0; k < diem.length; k++) if (ten && String(diem[k].ten || '').replace(/\s+/g, '') === ten) return k;
+    return m.i < diem.length ? m.i : undefined;
+  }
+
   function showGamePractice(levelId, lesson) {
     currentHubLevelId = levelId;
     currentHubLesson = lesson;
@@ -9731,6 +9803,7 @@
 
     gpMode = null;
     rsHideNotice('#gpContent');
+    olChuanBi(levelId, lesson); // the on lai tai cho khi lam sai (khong chan ve man)
     Promise.all([loadLessonGameData(lesson), oxTaiNhom(levelId, lesson)]).then(function (res) {
       var data = res[0];
       // Bo "Ôn bài cũ": chi hien khi cac bai truoc co du cau (bai 1 -> khong co)
@@ -9840,7 +9913,8 @@
       var skBai = currentHubLesson;
       window.BaiTapSgk.mount($('#gpGameArea'), data, {
         key: (skBai.fullPageUrl.match(/([\w-]+)\.html$/) || [])[1] || skBai.fullPageUrl,
-        onDone: function (r) { recordGameScore(skBai, 'sgk', r.correct, r.total); }
+        onDone: function (r) { recordGameScore(skBai, 'sgk', r.correct, r.total); },
+        onLai: function (x) { return x.kho ? olHtml('sgkKho', x.kho, x.dap) : olHtml('sgkAb', x.ab); }
       });
     }
   }
@@ -9980,6 +10054,7 @@
       leftEl.classList.remove('is-sel');
       rightEl.classList.add('mg-shake');
       fb.innerHTML = '<span style="color:var(--color-red-600);">✗ Chưa đúng, thử lại!</span>';
+      olThem(fb, 'match', data[gmSel]);
       setTimeout(function () { rightEl.classList.remove('mg-shake'); }, 350);
     }
     gmSel = null;
@@ -10040,6 +10115,7 @@
         input.classList.add(correct ? 'is-correct' : 'is-wrong');
         fb.textContent = correct ? '✓ Đúng rồi!' : '✗ Đáp án: "' + q.ans + '"';
         fb.insertAdjacentHTML('beforeend', giaiThichHtml(q, correct));
+        if (!correct) olThem(fb, 'fill', q);
         fb.className = 'fg-fb ' + (correct ? 'is-correct' : 'is-wrong');
         pgbRecord('gmFill', i, correct);
         if (v) srsSignal(srsWordFor(q.ans), correct); // o bo trong khong tinh la tra loi
@@ -10136,6 +10212,7 @@
         card.classList.add(correct ? 'is-correct' : 'is-wrong');
         fb.textContent = correct ? '✓ Đúng!' : '✗ Đáp án: "' + s.ans + '"';
         fb.className = 'sg-fb ' + (correct ? 'is-correct' : 'is-wrong');
+        if (!correct) olThem(fb, 'sort', s);
         pgbRecord('gmSort', i, correct);
         if (!correct && placed) ghiCauSai({ k: 'xep', lenh: 'Nghe rồi xếp các từ thành câu đúng', tu: s.words, dap: s.ans, speak: s.audio || s.ans, why: giaiThichCua(s), tl: placed }, 'luyen');
         if (correct) ok++;
@@ -10254,6 +10331,9 @@
         fb.textContent = correct ? '✓ Đúng rồi!' : '✗ Đáp án: "' + q.opts[q.ans] + '"';
         // Sua loi sai: giai thich la phan chinh -> luon hien day du
         fb.insertAdjacentHTML('beforeend', giaiThichHtml(q, correct && opts.gameKey !== 'errfix'));
+        // On bai cu (onxoay): cau cua bai khac -> khong co the cua bai nay
+        if (!correct && opts.gameKey === 'errfix') olThem(fb, 'errfix', q, !!opts.blankMode);
+        else if (!correct && opts.gameKey === 'mc') olThem(fb, 'mc', q);
         updateScore();
         if (!rsRestoring) {
           if (Object.keys(answered).length >= data.length) { rsClear(mcKey); rsHideNotice('#gpContent'); }

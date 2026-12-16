@@ -54,6 +54,11 @@
     var chon = {};           // "p" -> chi so o trong dang chon (phan kho)
     var baoLoi = {};         // "p_c" -> loi nhac tam thoi (chua luu)
     function luu() { ghi(key, st); }
+    // Thẻ ôn lại tại chỗ khi làm sai (the-on-lai.js) — bên gọi truyền opts.onLai(cau) -> HTML
+    function onLai(x) {
+      if (typeof opts.onLai !== 'function') return '';
+      try { return opts.onLai(x) || ''; } catch (e) { return ''; }
+    }
 
     // Danh sach o trong cua phan kho: [{c, j, dap}]
     function oKho(p) {
@@ -120,14 +125,15 @@
       var daDung = s.o.filter(Boolean);
       var i = 0;
       var cauHtml = p.cau.map(function (c, ci) {
-        var manh = c.s.split(TRONG), out = esc(manh[0]);
+        var manh = c.s.split(TRONG), out = esc(manh[0]), saiDau = null;
         for (var k = 1; k < manh.length; k++) {
           var idx = i++, o = ds[idx], v = s.o[idx];
+          if (s.kt && v !== o.dap && saiDau == null) saiDau = o.dap;
           var cls = 'nd-o' + (v ? ' is-full' : '') + (!s.kt && idx === dangChon ? ' is-active' : '') + (s.kt ? (v === o.dap ? ' is-ok' : ' is-bad') : '');
           out += '<button type="button" class="' + cls + '" data-sk-o="' + pi + '_' + idx + '"' + (s.kt ? ' disabled' : '') + '>' + (v ? esc(v) : '&nbsp;') + '</button>' +
             (s.kt && v !== o.dap ? '<span class="nd-sua">' + esc(o.dap) + '</span>' : '') + esc(manh[k]);
         }
-        return '<li class="lv-zh">' + out + '</li>';
+        return '<li class="lv-zh">' + out + (saiDau != null ? onLai({ kho: c, dap: saiDau }) : '') + '</li>';
       }).join('');
       var xong = s.o.indexOf(null) < 0;
       return '<div class="nd-kho sk-kho">' + p.tu.map(function (w) {
@@ -149,6 +155,7 @@
             return '<button type="button" class="' + cls + '" data-sk-ab="' + pi + '_' + ci + '_' + oi + '"' + (xong ? ' disabled' : '') + '>' + 'ABCDEF'.charAt(oi) + '. ' + esc(o) + '</button>';
           }).join('') + '</div>' +
           (xong ? '<div class="pb-why ' + (v === c.ans ? 'ok' : 'bad') + '"><b>' + (v === c.ans ? '✓ Đúng.' : '✗ Chưa đúng.') + '</b> ' + esc(c.giai || '') + '</div>' : '') +
+          (xong && v !== c.ans ? onLai({ ab: c }) : '') +
         '</li>';
       }).join('') + '</ol>';
     }

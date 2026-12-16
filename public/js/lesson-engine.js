@@ -1004,6 +1004,38 @@ function anGoiY(scope){
   (scope||document).querySelectorAll('.hint-btn').forEach(function(b){ b.setAttribute('aria-expanded','false'); b.classList.remove('open'); });
 }
 
+// ══ THẺ ÔN LẠI TẠI CHỖ — public/js/the-on-lai.js (+ css/the-on-lai.css), cùng ?v= với file này ══
+// Làm SAI một câu luyện tập -> dưới phần phản hồi hiện thẻ thu gọn cho từ / điểm ngữ pháp câu đó
+// đang hỏi (lấy từ vocabData + thẻ ngữ pháp của chính trang). Không đổi điểm, sao hay luồng bài.
+// Thẻ ngữ pháp gốc bị widgets.js thay bằng giao diện "ví dụ trước" khi DOMContentLoaded -> chụp lại ngay.
+var olNguPhapGoc=(function(){var s=document.getElementById('grammar');return s?s.cloneNode(true):null;})();
+var olBo=null;
+function olCaiDat(){
+  if(!window.TheOnLai) return;
+  TheOnLai.noi=function(t){speakZh(t);};
+  if(document.getElementById('grammar')) TheOnLai.moNguPhap=function(i){
+    showTab('grammar');
+    var el=document.querySelector('#grammar .gd-point[data-gd="'+i+'"]')||document.querySelectorAll('#grammar .grammar-card')[i]||document.getElementById('grammar');
+    window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY-100),behavior:'smooth'}); // chừa thanh lộ trình dính trên cùng
+  };
+}
+(function(){
+  var q=LE_V?'?v='+LE_V:'';
+  if(!document.querySelector('link[href*="/css/the-on-lai.css"]')){
+    var l=document.createElement('link');l.rel='stylesheet';l.href='/css/the-on-lai.css'+q;document.head.appendChild(l);
+  }
+  if(window.TheOnLai){olCaiDat();return;}
+  var s=document.createElement('script');s.src='/js/the-on-lai.js'+q;s.onload=olCaiDat;
+  document.head.appendChild(s);
+})();
+// kieu: fill | sort | mc | errfix | match (TheOnLai.info) — hoặc truyền thẳng info {focus, full, exp, loai}
+function themOnLai(fb,kieu,q,them){
+  if(!fb||!window.TheOnLai) return;
+  if(!olBo) olBo=TheOnLai.tao({vocab:typeof vocabData!=='undefined'?vocabData:[],grammar:TheOnLai.docNguPhap(olNguPhapGoc)});
+  var info=typeof kieu==='string'?(TheOnLai.info[kieu]?TheOnLai.info[kieu](q,them):null):kieu;
+  if(info) olBo.gan(fb,info);
+}
+
 // ══════════════════════════════════════════
 // FILL BLANK
 // ══════════════════════════════════════════
@@ -1031,6 +1063,7 @@ function checkFill(){
     fb.className='q-fb '+(c?'ok':'err');
     fb.textContent=c?'✓ Đúng rồi!':'✗ Đáp án：「'+q.ans+'」';
     themGiaiThich(fb,q,c);
+    if(!c) themOnLai(fb,'fill',q);
     if(c){ok++;starAnswer('fill|'+i);}
   });
   const pct=Math.round(ok/fillData.length*100);
@@ -1098,6 +1131,7 @@ function checkSort(){
     az.classList.remove('ok-z','err-z');az.classList.add(c?'ok-z':'err-z');
     fb.className='q-fb '+(c?'ok':'err');
     fb.textContent=c?'✓ Đúng!':'✗ Đáp án：「'+s.ans+'」';
+    if(!c) themOnLai(fb,'sort',s);
     if(c){ok++;starAnswer('sort|'+i);}
   });
   const pct=Math.round(ok/sortData.length*100);
@@ -1169,6 +1203,7 @@ function mClickR(i){
     const re=document.getElementById('mr'+i);
     re.classList.add('m-shake');
     document.getElementById('m-fb').innerHTML='<span style="color:var(--red)">✗ Chưa đúng, thử lại!</span>';
+    themOnLai(document.getElementById('m-fb'),'match',matchData[mSel]);
     setTimeout(function(){re.classList.remove('m-shake');},350);
   }
   mSel=null;
@@ -1212,6 +1247,7 @@ function checkMC(qi,chosen){
   fb.className='q-fb '+(c?'ok':'err');
   fb.textContent=c?'✓ Đúng rồi!':'✗ Đáp án：「'+q.opts[q.ans]+'」';
   themGiaiThich(fb,q,c);
+  if(!c) themOnLai(fb,'mc',q);
   const done=mcAns.filter(Boolean).length;
   let okC=0;mcData.forEach(function(_,i){if(mcAns[i]&&document.getElementById('mf'+i).classList.contains('ok'))okC++;});
   const sb=document.getElementById('mc-score');sb.style.display='flex';
@@ -1343,6 +1379,7 @@ function checkListenAnswer(gi,qi,chosen){
   });
   fb.className='q-fb '+(c?'ok':'err');
   fb.textContent=c?'✓ Đúng rồi!':'✗ Đáp án：「'+q.opts[q.ans]+'」';
+  if(!c) themOnLai(fb,'mc',q);
   let total=0,ok=0,done=0;
   listenData.forEach(function(g,gi2){g.questions.forEach(function(qq,qi2){
     total++;
@@ -1463,6 +1500,10 @@ function checkDictation(i){
   const answerText=item.lines.map(function(ln){return ln.blank;}).join(' / ');
   const pyvn=item.lines.map(function(ln){return ln.py?('<div style="margin-top:4px;font-size:0.82rem;">'+ln.py+'<br><span style="color:var(--soft)">'+ln.vn+'</span></div>'):'';}).join('');
   fb.innerHTML=(allOk?'✓ Đúng rồi!':'✗ Đáp án：「'+answerText+'」')+pyvn;
+  if(!allOk){
+    const sai=item.lines.filter(function(ln,li){return document.getElementById('dict'+i+'_'+li).classList.contains('err');})[0];
+    if(sai) themOnLai(fb,{focus:sai.blank,full:(sai.pre||'')+sai.blank+(sai.post||''),loai:'tu'});
+  }
   updateListenWbScore();
 }
 function checkListenMC(i,ci){
@@ -1480,6 +1521,7 @@ function checkListenMC(i,ci){
   });
   fb.className='q-fb '+(c?'ok':'err');
   fb.innerHTML=(c?'✓ Đúng rồi!':'✗ Đáp án：「'+item.options[item.ans]+'」')+'<div style="margin-top:6px;color:var(--soft);font-size:0.82rem;">'+(item.explain||'')+'</div>';
+  if(!c&&window.TheOnLai) themOnLai(fb,TheOnLai.infoChon(item.q||'',item.options,item.ans,item.explain||''));
   updateListenWbScore();
 }
 function updateListenWbScore(){
@@ -1534,6 +1576,7 @@ function checkErrorFix(qi,chosen){
   // Sua loi sai: giai thich la phan chinh cua bai -> hien day du ca khi dung
   fb.textContent=c?'✓ Đúng rồi!':'✗ Đáp án：「'+q.opts[q.ans]+'」';
   themGiaiThich(fb,q,false);
+  if(!c) themOnLai(fb,'errfix',q,typeof errorFixMode!=='undefined'&&errorFixMode==='wordchoice');
   const done=errAns.filter(Boolean).length;
   let ok=0;errorFixData.forEach(function(_,i){if(errAns[i]&&document.getElementById('ef'+i).classList.contains('ok'))ok++;});
   const sb=document.getElementById('errfix-score');sb.style.display='flex';

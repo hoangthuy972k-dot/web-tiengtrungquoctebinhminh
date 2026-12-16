@@ -62,7 +62,10 @@
   function cyrb53(str) { var h1 = 0xdeadbeef, h2 = 0x41c6ce57, i, ch; for (i = 0; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507); h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507); h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909); return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36); }
   function fileUrl(t) { var ma = cyrb53(String(t).replace(BO_DAU, '')); return '/audio/tts/' + ma.slice(0, 2) + '/' + ma + '.mp3'; }
   function fileDaChay() { try { return !!localStorage.getItem(FILE_OK); } catch (e) { return false; } }
-  function dungFile() { return !bat() && khongGiong(); }
+  // iPhone / iPad: giong may (speechSynthesis) bi tat khi gat cong tac im lang va bi chan khi doc tu dong (sau khi tai cau hoi)
+  // -> uu tien file Edge (the <audio> van phat), thieu file thi quay ve giong may (2026-12-16)
+  var IOS = /iP(hone|ad|od)/.test(navigator.userAgent || '') || (/Macintosh/.test(navigator.userAgent || '') && (navigator.maxTouchPoints || 0) > 1);
+  function dungFile() { return !bat() && (khongGiong() || IOS); }
   function boDanhDau() { if (!kgTam && !daGhiKhong()) return; kgTam = false; try { localStorage.removeItem(KG_KEY); } catch (e) { /* bo qua */ } }
   function bat() { return !!(cfg && ((cfg.p === 'azure' && cfg.on) || (cfg.gg && khongGiong())) && Date.now() > hongDen); }
   function coTheNghe() { return bat() || !khongGiong() || fileDaChay(); }
@@ -246,6 +249,8 @@
   function fileHong(it) {
     luot++; clearTimeout(henCho);
     try { loa().pause(); } catch (e) { /* bo qua */ }
+    // may co giong Trung (iPhone): khong co file -> doc bang giong may, khong bao loi
+    if (!khongGiong() && SS && speak0) { dang = null; trinhDuyet(it); sau(); return; }
     try { localStorage.removeItem(FILE_OK); } catch (e) { /* bo qua */ }
     baoKhongNghe(); biNgat(it, 'synthesis-failed'); sau();
   }

@@ -7548,6 +7548,11 @@
   // rieng cau do. Cac cap khac giu nguyen (luon hien).
   var dpHideVn = false;
   var dpLineShown = {};
+  // Hoan thanh buoc Hoi thoai (2026-12-16): dpMo = doan da mo, dpLam = doan em da LAM (nghe audio /
+  // bam nghe 1 cau / doc theo / tra loi nghe hieu / doc toi cau cuoi). Xem dpKiemXong.
+  var dpMo = null;
+  var dpLam = null;
+  var dpGhiXong = false;
 
   function showDialoguePractice(levelId, lesson) {
     currentHubLevelId = levelId;
@@ -7578,6 +7583,9 @@
       dpScenes = dialogData;
       dpIndex = 0;
       dpViewed = new Set();
+      dpMo = new Set();
+      dpLam = new Set();
+      dpGhiXong = false;
       dpQuizState = {};
       // Hoi thoai: an san pinyin + nghia tu HSK 3 tro len (co giao yeu cau), bam tung cau / nut de hien
       dpHideVn = /\/(?:hsk[3456]|hsk[34]v3)-bai-\d+\.html/.test(lesson.fullPageUrl || '');
@@ -7594,6 +7602,8 @@
         dpIndex = Math.min(Math.max(0, dpSaved.index || 0), dialogData.length - 1);
         dpQuizState = dpSaved.quiz || {};
         (dpSaved.viewed || []).forEach(function (i) { dpViewed.add(i); });
+        (dpSaved.mo || []).forEach(function (i) { dpMo.add(i); });
+        (dpSaved.lam || []).forEach(function (i) { dpLam.add(i); });
         if (dpTotalQuiz > 0) pgbLoad('dpq', dpSaved.results, dpTotalQuiz);
         rsNotice('#dpContent', 'Tiếp tục ở <b>đoạn hội thoại ' + (dpIndex + 1) + '/' + dialogData.length + '</b> như lần trước.', function () {
           rsClear('dialog');
@@ -7645,13 +7655,14 @@
       return !(sc.preQuiz && sc.preQuiz.length) || (st && st.revealed);
     });
     if (dpViewed && dpViewed.size === dpScenes.length && allQuizDone) { rsClear('dialog'); return; }
-    var hasWork = dpIndex > 0 || (dpViewed && dpViewed.size > 1) || Object.keys(dpQuizState).some(function (k) {
+    var hasWork = dpIndex > 0 || (dpViewed && dpViewed.size > 1) || (dpLam && dpLam.size > 0) || Object.keys(dpQuizState).some(function (k) {
       return (dpQuizState[k] && dpQuizState[k].hien > 1) || Object.keys((dpQuizState[k] && dpQuizState[k].answers) || {}).length;
     });
     if (!hasWork) return;
     rsSet('dialog', {
       index: dpIndex, scenes: dpScenes.length, quizTotal: dpTotalQuiz, quiz: dpQuizState,
-      viewed: dpViewed ? Array.from(dpViewed) : [], results: dpTotalQuiz > 0 ? pgbSnap('dpq') : []
+      viewed: dpViewed ? Array.from(dpViewed) : [], results: dpTotalQuiz > 0 ? pgbSnap('dpq') : [],
+      mo: dpMo ? Array.from(dpMo) : [], lam: dpLam ? Array.from(dpLam) : []
     });
   }
 
@@ -7662,6 +7673,8 @@
       wrap.innerHTML = '<p style="color:var(--color-gray-500);">Bài học này chưa có hội thoại.</p>';
       return;
     }
+    if (dpMo) { dpMo.add(dpIndex); dpKiemXong(); }
+    dpGanLam(wrap);
     var audioBase = audioBaseFor(currentHubLesson);
     var audioSrc = audioBase ? audioBase + '/dlg-' + (dpIndex + 1) + '.mp3' : null;
     var laBaiKhoaDp = /\/hsk[56]-bai-\d+\.html/.test((currentHubLesson && currentHubLesson.fullPageUrl) || '');
@@ -7776,10 +7789,40 @@
     if (hopHoi) dpHoi(hopHoi, scene, state, function () { state.revealed = true; renderDialogueScene(); dpSave(); }, 'Xem bài khoá', 'Bỏ qua, xem luôn bài khoá');
   }
 
+  // Doan nay em da di toi cuoi (het cac cau / sang Dong vai, Ap dung) — vua "xem het" vua "co lam"
   function dpDaXem() {
     if (!dpViewed) return;
     dpViewed.add(dpIndex);
-    if (dpViewed.size === dpScenes.length) recordLessonScore(currentHubLesson, 'dialog', { done: true });
+    dpGhiLam();
+  }
+  function dpGhiLam() {
+    if (!dpLam || !dpScenes[dpIndex]) return;
+    dpLam.add(dpIndex);
+    dpMo.add(dpIndex);
+    dpKiemXong();
+  }
+  // Xong buoc Hoi thoai ('dialog' = {done:true}) khi: da LAM it nhat 1 doan VA da mo it nhat nua so
+  // doan (lam tron len; 1–2 doan thi ca bai) — hoac cach cu: di het moi doan (dpViewed).
+  function dpCanMo(n) { return n <= 2 ? n : Math.ceil(n / 2); }
+  function dpKiemXong() {
+    if (dpGhiXong || !dpViewed || !currentHubLesson) return;
+    var n = dpScenes.length;
+    if (!n) return;
+    if ((dpLam.size >= 1 && dpMo.size >= dpCanMo(n)) || dpViewed.size === n) {
+      dpGhiXong = true;
+      recordLessonScore(currentHubLesson, 'dialog', { done: true });
+      dpSave();
+    }
+  }
+  // Dau hieu "co lam" o man Hoi thoai: phat audio (goc / may doc), bam loa 1 cau, bam 🎙️ Doc theo,
+  // tra loi cau nghe hieu / bat tu. Gan 1 lan vao #dpContent (cac khoi ben trong ve lai thoai mai).
+  function dpGanLam(wrap) {
+    if (!wrap || wrap._dpLam) return;
+    wrap._dpLam = true;
+    wrap.addEventListener('play', function () { dpGhiLam(); }, true);
+    wrap.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('[data-speak], .hth-phat, .dt-mic, .ht-chon, .rp-btn')) dpGhiLam();
+    });
   }
   function dpHoi(hop, scene, state, tiep, nutTiep, nutBo) {
     var idx = dpIndex;
@@ -7832,9 +7875,18 @@
     host.toggleAttribute('data-gon', buoc === 2);
     if (buoc > 2) window.HoiThoai.dungMay(host);
     var sang2 = function () { window.HoiThoai.dungMay(host); dpDoiBuoc(2); };
-    body.innerHTML = '<div class="dpb-than" id="dpbThan">' + (buoc === 2 ? linesHtml : buoc === 4 ? dpApDungHtml(scene) : '') + '</div><div class="hth-nav" id="dpbNav"></div>';
+    // YCT: buoc 2 mac dinh la "Tung cau" (tung-cau.js); xem ca bai thi co nut nho de quay lai
+    var tcBat = buoc === 2 && dpLaYct() && !dpTcHong && dpTcCheDo();
+    var tcDoi = buoc === 2 && dpLaYct() && !tcBat && !dpTcHong ? '<button type="button" class="dlg-che-do dp-tc-doi">👆 Từng câu</button>' : '';
+    body.innerHTML = '<div class="dpb-than" id="dpbThan">' + (tcBat ? '<div class="dp-tc"></div>' : tcDoi + (buoc === 2 ? linesHtml : buoc === 4 ? dpApDungHtml(scene) : '')) + '</div><div class="hth-nav" id="dpbNav"></div>';
     var than = $('#dpbThan', body);
-    if (buoc === 1) {
+    if (tcDoi) {
+      napTungCau();
+      $('.dp-tc-doi', than).addEventListener('click', function () { dpTcDatCheDo(true); renderDialogueScene(); });
+    }
+    if (tcBat) {
+      dpTcGan(than, body, scene, state, cac);
+    } else if (buoc === 1) {
       if (scene.preQuiz && scene.preQuiz.length) dpHoi(than, scene, state, sang2, 'Xem các bạn ấy nói gì');
       else window.HoiThoai.batTu(than, {
         scene: scene, tu: (lessonDataCache[currentHubLesson.fullPageUrl] || {}).vocabData || [], tiep: sang2, nutTiep: 'Xem các bạn ấy nói gì',
@@ -7899,6 +7951,57 @@
     nav.innerHTML = '<div class="hth-sau"><b>' + (du ? 'Em đã đi hết ' + dpScenes.length + ' đoạn hội thoại!' : 'Xong đoạn ' + (dpIndex + 1) + '!') + '</b>' +
       (du ? '' : '<p>Còn đoạn em chưa xem, bấm ở hàng trên cùng nhé.</p>') + (du && pb ? '<button type="button" class="ht-nut">Sang bước tiếp' + mui + '</button>' : '') + '</div>';
     if (du && pb) $('button', nav).addEventListener('click', function () { rpStopRec(); var p = $('#pbNext'); if (p) p.click(); });
+  }
+  // YCT (thieu nhi): buoc 2 hien TUNG CAU trong bong bong to (public/js/tung-cau.js + css/tung-cau.css).
+  // Lua chon "Xem ca bai" nho o hyv_tung_cau (dung chung voi trang bai hoc); mac dinh la Tung cau.
+  var tcNap = null, dpTcHong = false;
+  function dpLaYct() { return /\/yct-bai-\d+\.html$/.test((currentHubLesson && currentHubLesson.fullPageUrl) || ''); }
+  function dpTcCheDo() { try { return localStorage.getItem('hyv_tung_cau') !== '0'; } catch (e) { return true; } }
+  function dpTcDatCheDo(b) { try { localStorage.setItem('hyv_tung_cau', b ? '1' : '0'); } catch (e) { /* bo qua */ } }
+  function napTungCau() {
+    if (!tcNap) tcNap = window.TungCau ? Promise.resolve() : new Promise(function (xong) {
+      var el = document.createElement('script');
+      el.src = window.__assetUrl('/js/tung-cau.js');
+      el.onload = xong;
+      el.onerror = function () { tcNap = null; xong(); };
+      document.head.appendChild(el);
+    });
+    return tcNap;
+  }
+  function dpTcGan(than, body, scene, state, cac) {
+    var idx = dpIndex, hop = $('.dp-tc', than), host = $('#dpAudioHost');
+    var sau = cac.filter(function (b) { return b.n > 2; })[0], ke = dpScenes[idx + 1];
+    napTungCau().then(function () {
+      if (!hop || !document.body.contains(hop) || dpIndex !== idx) return;
+      if (!window.TungCau) { dpTcHong = true; renderDialogueScene(); return; }
+      var ua = navigator.userActivation;
+      window.TungCau.mount(hop, {
+        lines: scene.lines, li: state.tcLi || 0, tuDoc: !ua || ua.isActive,
+        nutCuoi: sau ? 'Xong' : ke ? 'Đoạn sau' : 'Xong bài',
+        ten: function (sp) { return vaiTen(scene, sp); },
+        avatar: function (sp) { return nvAvatar(scene, sp); },
+        say: function (zh) { window.HoiThoai.dungMay(host); vpSpeak(zh); },
+        onLine: function (li, n) { state.tcLi = li; if (li === n - 1) dpGhiLam(); dpSave(); },
+        onNghe: function () { dpGhiLam(); },
+        onCa: function () { dpTcDatCheDo(false); renderDialogueScene(); },
+        onEnd: function () {
+          state.tcLi = 0;
+          dpDaXem();
+          if (!sau && ke) { // khong con Dong vai / Ap dung: sang luon doan sau
+            rpStopRec();
+            state.xong = true;
+            dpIndex = idx + 1;
+            renderDialogueTabs();
+            renderDialogueScene();
+            dpSave();
+            $('#dialoguePractice').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+          }
+          dpVeNav(body, scene, state, 2, cac);
+          dpSave();
+        }
+      });
+    });
   }
   // Buoc Doc theo: luyen doc to co cham tung cau (public/js/doc-to.js, chi nap khi mo buoc nay)
   var dtNap = null;

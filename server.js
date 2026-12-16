@@ -248,7 +248,7 @@ setImmediate(() => {
 // sinh khong hoi AI trong luc thi, va bo qua trang quan tri.
 const WIDGET_TAGS = '<link rel="stylesheet" href="/css/widgets.css" />\n<script src="/js/widgets.js" defer></script>\n';
 // Trang lop.html la man hinh chieu len lop — khong gan nut noi cho do roi mat.
-const WIDGET_EXCLUDE_RE = /[\\/](exam[\\/]test[\\/]index\.html|admin\.html|lop\.html|choi\.html|quet\.html|nghieng\.html|van-dong\.html|dk\.html|dua\.html|hsk30\.html|thi-lop\.html|tiem\.html)$/;
+const WIDGET_EXCLUDE_RE = /[\\/](exam[\\/]test[\\/]index\.html|admin\.html|lop\.html|choi\.html|quet\.html|nghieng\.html|van-dong\.html|dk\.html|dua\.html|hsk30\.html|thi-lop\.html|tiem\.html|diem-danh\.html|dd\.html)$/;
 const ASSET_REF_RE = /(<(?:script|link)\b[^>]*?\b(?:src|href)=")(\/(?:js|css|exam)\/[^"?#]+\.(?:js|css))(")/g;
 
 // HTML da xu ly, nho theo file: chi lam lai khi file HTML doi (mtime/size) hoac bat ky
@@ -290,7 +290,7 @@ app.get('/asset-map', (req, res) => {
 // CDN cua Hostinger phuc vu thang cac duong dan co duoi .html nen chung khong di
 // qua day, khong duoc dong dau ?v= va trinh duyet giu mai ban CSS/JS cu. Cac trang
 // dung thuong xuyen co them duong dan khong duoi file de luon qua Node.
-const CLEAN_PAGES = { '/lop': 'lop.html', '/choi': 'choi.html', '/quet': 'quet.html', '/nghieng': 'nghieng.html', '/van-dong': 'van-dong.html', '/dk': 'dk.html', '/dua': 'dua.html','/game': 'game.html', '/bao-cao': 'admin.html', '/admin': 'admin.html', '/hsk30': 'hsk30.html', '/nong-trai': 'nong-trai.html', '/truyen': 'truyen.html', '/shadowing': 'shadowing.html', '/shadowing-soan': 'shadowing-soan.html', '/the-chu': 'the-chu.html', '/moi-ngay': 'moi-ngay.html', '/dau': 'dau.html', '/thu-thach-lop': 'thu-thach-lop.html', '/khoa-hoc': 'khoa-hoc.html', '/tu-hom-nay': 'tu-hom-nay.html', '/tu-tien': 'tu-tien.html', '/tiem': 'tiem.html', '/thi-lop': 'thi-lop.html', '/xep-trinh-do': 'xep-trinh-do.html', '/vui-hoc': 'vui-hoc.html', '/giai-dau': 'giai-dau.html', '/so-tu': 'so-tu.html', '/thi': 'exam/test/index.html' };
+const CLEAN_PAGES = { '/lop': 'lop.html', '/choi': 'choi.html', '/quet': 'quet.html', '/nghieng': 'nghieng.html', '/van-dong': 'van-dong.html', '/dk': 'dk.html', '/dua': 'dua.html','/game': 'game.html', '/bao-cao': 'admin.html', '/admin': 'admin.html', '/hsk30': 'hsk30.html', '/nong-trai': 'nong-trai.html', '/truyen': 'truyen.html', '/shadowing': 'shadowing.html', '/shadowing-soan': 'shadowing-soan.html', '/the-chu': 'the-chu.html', '/moi-ngay': 'moi-ngay.html', '/dau': 'dau.html', '/thu-thach-lop': 'thu-thach-lop.html', '/khoa-hoc': 'khoa-hoc.html', '/tu-hom-nay': 'tu-hom-nay.html', '/tu-tien': 'tu-tien.html', '/tiem': 'tiem.html', '/thi-lop': 'thi-lop.html', '/xep-trinh-do': 'xep-trinh-do.html', '/vui-hoc': 'vui-hoc.html', '/giai-dau': 'giai-dau.html', '/so-tu': 'so-tu.html', '/diem-danh': 'diem-danh.html', '/dd': 'dd.html','/thi': 'exam/test/index.html' };
 
 // Trang Phat am da bo: ai con giu duong dan cu thi dua ve trang chu
 app.get(['/phat-am', '/phat-am.html'], (req, res) => res.redirect(301, '/'));
@@ -2050,13 +2050,16 @@ const HOC_THEM_DEPS = {
   loadAllStars, // giai-dau.js: giai dau tuan theo sao tuan
   loadScoreOf, loadResume, loadPartDone, loadExamDef, // bao-cao-tuan.js (giu-chan.js dung loadPartDone)
   findUserById, mucLucBai: () => MUC_LUC_BAI, // thong-bao.js: 3 tu vung moi ngay theo cap em dang hoc
+  // diem-danh.js (diem danh QR /diem-danh, hoc sinh quet /dd): doc / ghi CHUNG kho diem danh theo ngay cua /lop
+  docDiemDanh: (classId) => readAttendance(classId), ghiDiemDanhNgay: (classId, day, doi) => ghiDiemDanhNgay(classId, day, doi),
+  quaNhieu, clientIp,
   baiGiaoLop: (st, classId) => numberedAssignments(st, classId).map((a) => a.lessonUrl), // tu-tien.js: bai thay co da giao = cong phap mo
   // thong-bao.js: email "Hi Hán nhớ em" (em nghi 7–30 ngay) qua dich vu email da cau hinh cho quen mat khau
   guiEmail, coEmail: () => !!cauHinhEmail(),
   dsTaiKhoanEmail: async () => (await loadUsers()).filter((u) => u && u.email).map((u) => ({ id: u.id, name: u.name, email: u.email })),
 };
 // thong-bao.js (Web Push tu dong: bai tap moi / bai da cham / nhac hoc buoi toi) tu gan HOC_THEM_DEPS.thongBao de khoa-hoc.js goi.
-const hocThem = ['truyen-doc', 'the-chu', 'moi-ngay', 'dau-mot', 'bao-cao-tuan', 'giu-chan', 'thu-thach-lop', 'thong-bao', 'khoa-hoc', 'tu-tien', 'tiem-ben-song', 'shadowing', 'giai-dau', 'vui-hoc', 'so-tu', 'hoi-co'].map((ten) => {
+const hocThem = ['truyen-doc', 'the-chu', 'moi-ngay', 'dau-mot', 'bao-cao-tuan', 'giu-chan', 'thu-thach-lop', 'thong-bao', 'khoa-hoc', 'tu-tien', 'tiem-ben-song', 'shadowing', 'giai-dau', 'vui-hoc', 'so-tu', 'hoi-co', 'diem-danh'].map((ten) => {
   try {
     const m = require('./' + ten)(app, HOC_THEM_DEPS);
     if (ten === 'vui-hoc') HOC_THEM_DEPS.vuiHoc = m; // POST /api/stars/game ghi nhiem vu vui hoc
@@ -4827,6 +4830,13 @@ app.post('/api/admin/attendance', requireAdmin, asyncRoute(async (req, res) => {
     if (v !== 'co' && DD_ST.indexOf(v) === -1) return res.status(400).json({ error: 'Trạng thái điểm danh không hợp lệ.' });
     if (ids.has(k)) doi.push([k, v]);
   }
+  await ghiDiemDanhNgay(classId, day, doi);
+  res.json({ ok: true, date: day, so: doi.length });
+}));
+// Ghi diem danh 1 ngay cua 1 lop: doi = [[rosterId, 'co'|'vcp'|'vkp'|'muon'], ...] ('co' = xoa dong).
+// Dung chung: POST /api/admin/attendance (/lop) va diem-danh.js (diem danh QR /diem-danh, hoc sinh quet /dd).
+async function ghiDiemDanhNgay(classId, day, doi) {
+  if (!doi.length) return;
   const now = Date.now();
   if (!USE_DB) {
     const d = readClassFile();
@@ -4840,8 +4850,7 @@ app.post('/api/admin/attendance', requireAdmin, asyncRoute(async (req, res) => {
       else await classDbWrite('INSERT INTO class_attendance (class_id, day, roster_id, st, ms) VALUES (?,?,?,?,?) ON DUPLICATE KEY UPDATE st = VALUES(st), ms = VALUES(ms)', [classId, day, rid, v, now]);
     }
   }
-  res.json({ ok: true, date: day, so: doi.length });
-}));
+}
 
 /* ---------- Diem thuong lop (+1/+2/+3, lop-diemthuong.js) ----------
    Moi dong = 1 em (roster row); lan = 1 lan bam (thuong ca lop = nhieu dong cung lan) de hoan tac ca lan.

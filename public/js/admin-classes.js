@@ -368,6 +368,7 @@
         '<div class="tc-actions">' +
           '<button type="button" class="tc-mini" data-rename="' + esc(c.id) + '">Đổi tên</button>' +
           '<button type="button" class="tc-mini" data-newcode="' + esc(c.id) + '">Tạo mã mới</button>' +
+          '<a class="tc-mini" href="/diem-danh?lop=' + encodeURIComponent(c.id) + '" target="_blank" rel="noopener" style="text-decoration:none" title="Chiếu mã QR để học sinh tự điểm danh bằng điện thoại">📱 Điểm danh QR</a>' +
           '<button type="button" class="tc-mini is-danger" data-delclass="' + esc(c.id) + '">Xoá lớp</button>' +
         '</div></div>';
     }).join('');

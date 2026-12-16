@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<!-- Mo thang diem-danh.html (CDN phuc vu, JS/CSS khong co ?v=) -> chuyen sang /diem-danh qua Node; Node xoa the nay. -->
+<meta http-equiv="refresh" content="0;url=/diem-danh" data-chi-tep>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#fbf3e4">
+<title>Điểm danh QR · Hi Hán 喜汉</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect x=%225%22 y=%225%22 width=%2290%22 height=%2290%22 rx=%2222%22 fill=%22%232f8a57%22/><text x=%2250%22 y=%2268%22 font-size=%2250%22 text-anchor=%22middle%22 fill=%22%23fff6e9%22 font-family=%22sans-serif%22 font-weight=%22700%22>到</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@400..900&display=swap" rel="stylesheet" />
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/diem-danh.css" />
+</head>
+<body>
+  <header class="dd-top">
+    <a class="dd-pill" href="/lop"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>Chế độ lớp học</a>
+    <h1 id="ddTieuDe">Điểm danh QR</h1>
+    <div class="dd-top-r"><button type="button" class="dd-pill" id="ddDoiLop" hidden>🏫 Đổi lớp</button></div>
+  </header>
+
+  <main class="dd-main">
+    <!-- Mat khau quan tri (giong /lop, /thi-lop) -->
+    <section id="ddDangNhap" class="dd-the dd-hep" hidden>
+      <h2>Đăng nhập thầy cô</h2>
+      <p class="dd-goi-y">Nhập mật khẩu quản trị (giống trang Báo cáo) để mở điểm danh và xem danh sách lớp.</p>
+      <form id="ddDnForm" class="dd-dn">
+        <input type="password" id="ddMk" autocomplete="current-password" placeholder="Mật khẩu quản trị" aria-label="Mật khẩu quản trị" required />
+        <button type="submit" class="dd-nut dd-nut-chinh">Vào</button>
+      </form>
+      <p class="dd-loi" id="ddDnLoi" hidden></p>
+    </section>
+
+    <!-- Chon lop -->
+    <section id="ddChonLop" hidden>
+      <div class="dd-the">
+        <h2>Chọn lớp để điểm danh</h2>
+        <p class="dd-goi-y">Học sinh dùng điện thoại quét mã QR trên bảng, đăng nhập tài khoản của mình rồi bấm “Xác nhận có mặt”. Mã đổi sau mỗi 15 giây nên ảnh chụp gửi cho bạn ở nhà sẽ không dùng được.</p>
+        <div class="dd-lop-ds" id="ddDsLop"><p class="dd-goi-y">Đang tải…</p></div>
+      </div>
+    </section>
+
+    <!-- Mot lop -->
+    <section id="ddLop" hidden>
+      <div class="dd-tabs" role="tablist" aria-label="Điểm danh">
+        <button type="button" role="tab" id="ddTab-hom" aria-controls="ddTabHom" aria-selected="true" data-tab="hom">📱 Hôm nay</button>
+        <button type="button" role="tab" id="ddTab-ls" aria-controls="ddTabLs" aria-selected="false" data-tab="ls">🗓️ Lịch sử &amp; Excel</button>
+        <button type="button" role="tab" id="ddTab-xh" aria-controls="ddTabXh" aria-selected="false" data-tab="xh">🏆 Bảng xếp hạng chuyên cần</button>
+      </div>
+
+      <!-- Hom nay: QR + danh sach -->
+      <div id="ddTabHom" role="tabpanel" aria-labelledby="ddTab-hom" class="dd-hom">
+        <div class="dd-qr-o" id="ddQrO">
+          <div class="dd-qr-dau"><b id="ddQrLop"></b><span class="dd-qr-tt" id="ddQrTt">Chưa mở điểm danh</span></div>
+          <div class="dd-qr-hang">
+            <div class="dd-qr tat" id="ddQr">Bấm “▶ Mở điểm danh” để hiện mã QR</div>
+            <div class="dd-dem" id="ddDem" hidden>
+              <div class="dd-dem-so">
+                <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="nen" cx="50" cy="50" r="42"/><circle class="vong" id="ddDemVong" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="0"/></svg>
+                <b id="ddDemSo">15</b>
+              </div>
+              <span>giây nữa mã đổi</span>
+            </div>
+          </div>
+          <p class="dd-url" id="ddUrl" hidden></p>
+          <div class="dd-so-lon" aria-live="polite">
+            <div class="co"><b id="ddSoCo">0</b><span>có mặt</span></div>
+            <div class="muon"><b id="ddSoMuon">0</b><span>đến muộn</span></div>
+            <div><b id="ddSoChua">0</b><span>chưa quét</span></div>
+          </div>
+          <div class="dd-moi" id="ddMoi" aria-hidden="true"></div>
+          <div class="dd-nut-hang">
+            <button type="button" class="dd-nut dd-nut-chinh dd-nut-lon" id="ddMo">▶ Mở điểm danh</button>
+            <button type="button" class="dd-nut dd-nut-do dd-nut-lon" id="ddDong" hidden>⏹ Đóng điểm danh</button>
+            <button type="button" class="dd-nut dd-nut-lon" id="ddPhongTo">⛶ Phóng to chiếu bảng</button>
+          </div>
+          <label class="dd-muon">Tính <b>đến muộn</b> nếu quét sau
+            <input type="number" id="ddMuonPhut" min="0" max="240" value="10" inputmode="numeric" /> phút kể từ lúc mở</label>
+        </div>
+
+        <div>
+          <div class="dd-the">
+            <h3>Đã điểm danh <small id="ddDaDem"></small>
+              <label class="dd-chk"><input type="checkbox" id="ddAnTen" /> Ẩn tên khi chiếu</label></h3>
+            <ol class="dd-da" id="ddDaQuet"></ol>
+            <p class="dd-goi-y" id="ddDaTrong">Chưa có bạn nào quét.</p>
+          </div>
+          <div class="dd-the">
+            <h3>Chưa quét <small id="ddChuaDem"></small></h3>
+            <p class="dd-goi-y">Bấm vào tên để <b>điểm danh hộ</b> (em không mang điện thoại). Tên có dấu ⚠ là em chưa gắn tài khoản nên chưa tự quét được.</p>
+            <div class="dd-chua" id="ddChua"></div>
+            <div class="dd-danh-vang" id="ddDanhVangO" hidden>
+              <button type="button" class="dd-nut dd-nut-vien-do" id="ddDanhVang">Đánh dấu các em chưa quét là vắng (không phép)</button>
+              <p class="dd-goi-y">Chỉ đánh dấu các em chưa có trạng thái nào hôm nay; em đã báo vắng có phép giữ nguyên. Sửa lại được ở Chế độ lớp học → 📋 Điểm danh hôm nay.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lich su -->
+      <div id="ddTabLs" role="tabpanel" aria-labelledby="ddTab-ls" hidden>
+        <div class="dd-the">
+          <div class="dd-loc" id="ddLsLoc">
+            <button type="button" data-pham="tuan" aria-pressed="false">Tuần này</button>
+            <button type="button" data-pham="thang" aria-pressed="true">Tháng này</button>
+            <button type="button" data-pham="hocky" aria-pressed="false">Học kỳ này</button>
+            <button type="button" data-pham="tatca" aria-pressed="false">Tất cả</button>
+            <span class="dd-day"></span>
+            <button type="button" class="dd-nut dd-nut-chinh" id="ddXuat">⬇ Xuất Excel</button>
+          </div>
+          <div id="ddLsNoi"><p class="dd-goi-y">Đang tải…</p></div>
+          <p class="dd-chu-giai"><span class="dd-o-tt co">✓</span> có mặt <span class="dd-o-tt muon">M</span> đến muộn <span class="dd-o-tt vcp">P</span> vắng có phép <span class="dd-o-tt vkp">K</span> vắng không phép <span class="dd-o-tt chua">·</span> chưa quét · Ngày có 📱 là buổi điểm danh QR; ngày khác lấy từ Điểm danh hôm nay ở Chế độ lớp học.</p>
+        </div>
+      </div>
+
+      <!-- Bang xep hang -->
+      <div id="ddTabXh" role="tabpanel" aria-labelledby="ddTab-xh" hidden>
+        <div class="dd-the">
+          <div class="dd-loc" id="ddXhLoc">
+            <button type="button" data-pham="thang" aria-pressed="true">Tháng này</button>
+            <button type="button" data-pham="hocky" aria-pressed="false">Học kỳ này</button>
+            <button type="button" data-pham="tatca" aria-pressed="false">Tất cả</button>
+          </div>
+          <div class="dd-xh-nut">
+            <button type="button" class="dd-nut dd-nut-chinh dd-nut-lon" id="ddQuayMo">🎡 Vòng quay may mắn</button>
+            <button type="button" class="dd-nut dd-nut-lon" id="ddPhaoHoa">🎆 Ăn mừng</button>
+          </div>
+          <div id="ddXhNoi"><p class="dd-goi-y">Đang tải…</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="ddHop"></div>
+  <script src="/js/vendor/qrcode.js"></script>
+  <script src="/js/phao-giay.js"></script>
+  <script src="/js/diem-danh.js"></script>
+</body>
+</html>

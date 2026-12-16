@@ -46,7 +46,9 @@ const SHARED = [
   'js/ve-nong-trai.js', // lesson-engine.js tu nap (cung ?v=) — nut "Về nông trại" khi di tu nong trai sang
   'js/luyen-noi.js',    // lesson-engine.js tu nap (cung ?v=) khi mo buoc Luyen noi
   'css/luyen-noi.css',
-  'js/doc-to.js'        // cham tung chu cho Luyen noi (app.js cung dung, lay ?v= rieng qua /asset-map)
+  'js/doc-to.js',       // cham tung chu cho Luyen noi (app.js cung dung, lay ?v= rieng qua /asset-map)
+  'js/the-on-lai.js',   // lesson-engine.js tu nap (cung ?v=) — the on lai tai cho khi lam sai
+  'css/the-on-lai.css'
 ];
 
 // Git luu file voi LF, may Windows checkout ra CRLF (core.autocrlf), con may chu

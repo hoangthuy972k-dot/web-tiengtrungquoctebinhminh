@@ -20,7 +20,7 @@
    sai: khop dap an thi bao dung, khong khop thi hien dap an mau de em tu
    so. Diem bai hoc chi tinh cac dang tu cham.
 
-   Dung: NguPhapTab.render(oTab, oNoiDung, diem, { key, speak(zh), onScore({correct,total}) })
+   Dung: NguPhapTab.render(oTab, oNoiDung, diem, { key, speak(zh), onScore({correct,total}), tab? })
    ══════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -191,6 +191,8 @@
     var st = docLuu(key);
     st.a = st.a || {};
     if (typeof st.tab !== 'number' || st.tab < 0 || st.tab >= diem.length) st.tab = 0;
+    // Mo thang 1 diem (vd tu "the on lai tai cho" o Luyen tap: opts.tab = chi so diem)
+    if (typeof opts.tab === 'number' && opts.tab >= 0 && opts.tab < diem.length) st.tab = opts.tab;
     var daGhiDiem = false;
     // Tung man nho (mac dinh) hay ca trang dai — em tu chon, nho tren may
     var tung = true;

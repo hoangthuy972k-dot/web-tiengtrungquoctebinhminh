@@ -4068,7 +4068,16 @@ function partsOfLesson(scores) {
   const out = {};
   Object.keys(scores || {}).forEach((k) => {
     let key = k;
-    if (k.indexOf('page-') === 0) key = 'page';
+    // Trang bai hoc (lesson-engine) ghi 'page-<buoc>': van gop vao 'page', va (2026-12-16) cac buoc co tren lo trinh
+    // cung tinh cho chinh buoc do — truoc day Hoi thoai / Luyen noi lam o trang bai khong duoc dem (bao cao Giu chan, bai giao)
+    if (k.indexOf('page-') === 0) {
+      const buoc = k.slice(5);
+      if (['warmup', 'vocab', 'dialog', 'speak'].indexOf(buoc) >= 0) {
+        const y = partScore(scores[k]);
+        if (y) { const c = out[buoc]; out[buoc] = c ? { correct: c.correct + y.correct, total: c.total + y.total } : y; }
+      }
+      key = 'page';
+    }
     else if (k.indexOf('workbook') === 0) key = 'workbook';
     else if (k === 'quiz' || k === 'quick') key = 'final';
     if (LESSON_PARTS.indexOf(key) === -1) return;

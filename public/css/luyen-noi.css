@@ -43,6 +43,21 @@ html.ho-tro-toi[data-theme="dark"] .ln {
   --ln-mic: #e0654f;
   --ln-mic-d: #f0786b;
 }
+/* Trong app (index.html chỉ nạp style.css, không có --ink… của trang bài; app.js bọc .ln-trong-app):
+   lấy theo token của app — các token này tự đổi khi nền tối */
+.ln-trong-app .ln {
+  --ink: var(--color-gray-900, #1f1a17);
+  --ink2: var(--color-gray-700, #38332e);
+  --mid: var(--color-gray-600, #5f5952);
+  --soft: var(--color-gray-500, #7d776e);
+  --border: var(--color-gray-200, #e6e2da);
+  --card: var(--color-white, #fff);
+  --bg: var(--color-gray-50, #fafaf7);
+  --gold: var(--fg-gold-600, #b7791f);
+  --sky-d: var(--fg-red-700, #a82d24);
+}
+.ln-trong-app .ln-cho { color: var(--color-gray-500, #7d776e); }
+.ln-trong-app .ln-cho button { border-color: var(--color-gray-200, #e6e2da); background: var(--color-white, #fff); color: var(--color-gray-900, #1f1a17); }
 .ln *, .ln *::before, .ln *::after { box-sizing: border-box; }
 .ln .hanzi, .ln-dich-zh, .ln-bong-zh, .ln-khung, .ln-live { font-family: 'Noto Serif SC', 'Be Vietnam Pro', serif; }
 .ln-cho { padding: 18px; color: var(--mid); text-align: center; }

@@ -7,6 +7,7 @@
        onSave(r, doi)// r = {xong, total, dat, sao, can, done, scores}; doi = vừa có kết quả mới
        onPass(i),    // câu i lần đầu đạt ★★ nhờ máy chấm (cộng sao)
        onNext(),     // nút "Sang bước tiếp →"
+       nhanTiep,     // chữ trên nút đó (mặc định "Sang bước tiếp →"; app ngoài lộ trình: "Về bài học →")
        onTier(t),    // câu đang mở thuộc tầng t (bài cũ t1/t2/t3) -> tô nút tầng
        tang          // mở thẳng tầng này (bài cũ)
      });
@@ -199,6 +200,7 @@
     if (!ds.length) { hop.innerHTML = '<p class="ln-cho">Bài này chưa có phần luyện nói.</p>'; return null; }
     var N = ds.length, CAN = Math.min(3, N);
     var KEY = opts.key || location.pathname;
+    var NHAN_TIEP = esc(opts.nhanTiep || 'Sang bước tiếp →');
     var kho = docKho(KEY);
     kho.c = kho.c && typeof kho.c === 'object' ? kho.c : {};
     var SR = root.SpeechRecognition || root.webkitSpeechRecognition || null;
@@ -441,7 +443,7 @@
       if (vuaXongBuoc) {
         h += '<div class="ln-mung" role="status"><img src="' + ANH_MUNG + '" alt="" width="40" height="40"><div><b>Em đã xong bước Luyện nói!</b>' +
           '<span>Nói thêm để lấy thêm sao, hoặc sang bước tiếp theo.</span></div>' +
-          '<button type="button" class="ln-nut-chinh" data-ln-tiep>Sang bước tiếp →</button></div>';
+          '<button type="button" class="ln-nut-chinh" data-ln-tiep>' + NHAN_TIEP + '</button></div>';
       }
       h += '<article class="ln-the' + (m === 'tu' ? ' is-tu' : '') + '">';
       if (it.tang) h += '<div class="ln-tang">' + TEN_TANG[it.tang] + '</div>';
@@ -482,7 +484,7 @@
           (thieu > 0 ? '<button type="button" class="ln-nut-chinh" data-ln-on>Nói tiếp câu chưa làm</button>'
             : chuaDat.length ? '<button type="button" class="ln-nut-phu" data-ln-on>↻ Luyện lại câu chưa đạt (' + chuaDat.length + ')</button>'
               : '<button type="button" class="ln-nut-phu" data-ln-cau="0">↻ Luyện lại từ đầu</button>') +
-          '<button type="button" class="' + (thieu > 0 ? 'ln-nut-phu' : 'ln-nut-chinh') + '" data-ln-tiep>Sang bước tiếp →</button>' +
+          '<button type="button" class="' + (thieu > 0 ? 'ln-nut-phu' : 'ln-nut-chinh') + '" data-ln-tiep>' + NHAN_TIEP + '</button>' +
         '</div></article>';
     }
 

@@ -2990,7 +2990,7 @@
   var HUB_RESUME_PREFIX = {
     warmup: ['warmup'], vocab: ['vocab:q:'], flash: ['flash'], grammar: ['grammar:q:'], dialog: ['dialog'],
     listen: ['listen:q:', 'listen:dialog', 'listen:wb'], game: ['game:match', 'game:fill', 'game:sort', 'game:errfix', 'game:mc', 'game:onxoay'],
-    speak: ['speak:ai', 'speak:rec:'], translate: ['translate:q:'], workbook: ['workbook']
+    speak: [], translate: ['translate:q:'], workbook: ['workbook']
   };
 
   // Mo bai o cap khac cap em dang hoc: da chon cap -> chi la xem thu; chua chon -> hoi 1 lan
@@ -3622,6 +3622,9 @@
           if (others.length) fq.hidden = true;
         }
       });
+      // Roi man Luyen noi (Quay lai, sang buoc khac, menu...) -> tat micro dang nghe
+      var sp = document.getElementById('speakPractice');
+      if (lnApp && sp && sp.hidden) lnApp.stop();
       updatePathBar();
     }).observe(main, { attributes: true, attributeFilter: ['hidden'], subtree: true });
   })();
@@ -7899,9 +7902,8 @@
   }
   // Buoc Doc theo: luyen doc to co cham tung cau (public/js/doc-to.js, chi nap khi mo buoc nay)
   var dtNap = null;
-  function dtGan(than, scene) {
-    if (!than || !currentHubLesson) return;
-    var bai = currentHubLesson, idx = dpIndex;
+  // Nap doc-to.js mot lan (dung chung: buoc Doc theo + Luyen noi cham tung chu)
+  function napDocTo() {
     if (!dtNap) dtNap = window.DocTo ? Promise.resolve() : new Promise(function (xong) {
       var el = document.createElement('script');
       el.src = window.__assetUrl('/js/doc-to.js');
@@ -7909,7 +7911,12 @@
       el.onerror = function () { dtNap = null; xong(); };
       document.head.appendChild(el);
     });
-    dtNap.then(function () {
+    return dtNap;
+  }
+  function dtGan(than, scene) {
+    if (!than || !currentHubLesson) return;
+    var bai = currentHubLesson, idx = dpIndex;
+    napDocTo().then(function () {
       if (!window.DocTo || !document.body.contains(than)) return;
       window.DocTo.mount(than, {
         key: bai.fullPageUrl + '#' + idx, scene: scene, say: vpSpeak,
@@ -9183,13 +9190,16 @@
     }
   }
 
-  /* ---------------- Speaking practice (Luyen noi: reuses the lesson's real speakingData) ---------------- */
-  /* Two shapes exist in the data files: HSK2 "questions" (flat, all with real recording + AI scoring),
-     and HSK1 "t1/t2/t3" (3-tier: mo phong / co huong dan / noi tu do, only tier 3 has recording). */
+  /* ---------------- Luyen noi (speakingData cua bai) ----------------
+     Dung chung module voi trang bai hoc: public/js/luyen-noi.js (LuyenNoi.mount) + doc-to.js (cham
+     tung chu) + css/luyen-noi.css, nap khi mo man nay. Ca ba dang du lieu (ai-speak · questions ·
+     bai cu t1/t2/t3) deu thanh "tung cau mot": may nghe (Web Speech zh-CN, mien phi) to xanh/do,
+     1–3 sao; khong co nhan dien thi ghi am nghe lai / tu danh dau — khong nut chet, khong AI tra phi.
+     Xong tu 3 cau (bai it hon thi tat ca) = xong buoc 'speak' cua lo trinh.
+     HSK 1: them the "Hoi thoai phan xa" (htp*, giu nguyen). */
 
   var spData = null;
-  var spTierMode = 1;
-  var spRecState = {};
+  var spTab = 'ln';     // 'ln' = Luyen noi (LuyenNoi) · 'htp' = Hoi thoai phan xa (HSK 1)
 
   /* ---------------- Luyen viet (HSK 5 · buoc 6): public/js/luyen-viet.js ---------------- */
   function showWritingPractice(levelId, lesson) {
@@ -9298,26 +9308,24 @@
     $('#quickReviewPractice').hidden = true;
     $('#reviewPractice').hidden = true;
     $('#spTabs').innerHTML = '';
+    lnAppDung();
     $('#spContent').innerHTML = '<p style="color:var(--color-gray-500);">Đang tải...</p>';
 
     rsHideNotice('#spContent');
     htpHuy(); htp = null; spDialog = null;
     Promise.all([loadLessonSpeaking(lesson), loadLessonRawData(lesson).catch(function () { return {}; })]).then(function (res) {
-      var speakingData = res[0];
-      spData = speakingData;
+      if (currentHubLesson !== lesson) return;
+      spData = res[0] || null;
       spDialog = (res[1] && res[1].dialogData) || null;
       spOn = [];
       if (HTP_LEVELS[levelId]) htpNapOn(levelId, lesson).then(function (on) {
         if (currentHubLesson !== lesson) return;
         spOn = on;
         // dang o man chon doan thi ve lai de hien lua chon "Ca bai + on bai truoc"
-        if (spTierMode === 0 && (!htp || htp.phase === 'pick')) renderSpeakContent();
+        if (spTab === 'htp' && (!htp || htp.phase === 'pick')) renderSpeakContent();
       });
-      var savedTier = rsGet('speak:tier');
-      spTierMode = [2, 3].indexOf(savedTier) >= 0 ? savedTier : 1;
-      // HSK 1: mac dinh Hoi thoai phan xa (tab 0); da chon tab khac thi giu
-      if (htpCo()) spTierMode = [0, 1, 2, 3, 'q'].indexOf(savedTier) >= 0 ? savedTier : 0;
-      spRecState = {};
+      // Mac dinh la Luyen noi; HSK 1 em da chon the Hoi thoai phan xa thi giu
+      spTab = htpCo() && rsGet('speak:tab') === 'htp' ? 'htp' : 'ln';
       renderSpeakTabs();
       renderSpeakContent();
     }).catch(function () {
@@ -9327,680 +9335,121 @@
     $('#speakPractice').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  var SP_TIER_LABELS = { 1: 'Tầng 1 · Mô phỏng', 2: 'Tầng 2 · Có hướng dẫn', 3: 'Tầng 3 · Nói tự do' };
-
+  // HSK 1 (co bai khoa): hai the — Luyen noi · Hoi thoai phan xa. Bai khac: khong co thanh the.
   function renderSpeakTabs() {
     var wrap = $('#spTabs');
-    var tabs = [];
-    if (htpCo()) tabs.push([0, '🔁 Hội thoại phản xạ']);
-    if (spData && (spData.questions || spData.mode === 'ai-speak')) { if (tabs.length) tabs.push(['q', '💬 Trả lời câu hỏi']); }
-    else if (spData) [1, 2, 3].forEach(function (tier) { tabs.push([tier, SP_TIER_LABELS[tier]]); });
-    if (tabs.length < 2) {
-      wrap.innerHTML = '';
-      return;
-    }
+    if (!htpCo()) { wrap.innerHTML = ''; return; }
+    var tabs = [['ln', '🎙️ Luyện nói'], ['htp', '🔁 Hội thoại phản xạ']];
     wrap.innerHTML = tabs.map(function (t) {
-      return '<button type="button" class="vp-tab' + (t[0] === spTierMode ? ' active' : '') + '" data-sp-tier="' + t[0] + '">' + t[1] + '</button>';
+      return '<button type="button" class="vp-tab' + (t[0] === spTab ? ' active' : '') + '" data-sp-tab="' + t[0] + '">' + t[1] + '</button>';
     }).join('');
-    $all('[data-sp-tier]', wrap).forEach(function (btn) {
+    $all('[data-sp-tab]', wrap).forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var v = btn.getAttribute('data-sp-tier');
-        spTierMode = v === 'q' ? 'q' : parseInt(v, 10);
+        spTab = btn.getAttribute('data-sp-tab') === 'htp' ? 'htp' : 'ln';
         htpHuy();
         rsHideNotice('#spContent');
-        rsSet('speak:tier', htpCo() ? spTierMode : (spTierMode === 1 ? null : spTierMode));
-        $all('[data-sp-tier]', wrap).forEach(function (b) { b.classList.remove('active'); });
-        btn.classList.add('active');
+        rsSet('speak:tab', spTab === 'htp' ? 'htp' : null);
+        $all('[data-sp-tab]', wrap).forEach(function (b) { b.classList.toggle('active', b === btn); });
         renderSpeakContent();
       });
     });
   }
 
+  var SP_LOI_DAN = 'Nghe cô hỏi 🔊 → chạm 🎙️ và nói to → máy nghe, tô màu từng chữ, chấm sao. Từng câu một — xong 3 câu là xong bước này.';
   function renderSpeakContent() {
     var wrap = $('#spContent');
-    if (spTierMode === 0 && htpCo()) { renderSpeakHtp(wrap); return; }
+    var sub = $('#spSubtitle');
+    if (spTab === 'htp' && htpCo()) {
+      lnAppDung();
+      if (sub) sub.textContent = 'Máy đọc lời bạn kia — em nói câu của mình ngay sau đó, máy nghe và chấm từng câu.';
+      renderSpeakHtp(wrap);
+      return;
+    }
+    htpHuy();
+    if (sub) sub.textContent = SP_LOI_DAN;
     if (!spData) {
+      lnAppDung();
       wrap.innerHTML = '<p style="color:var(--color-gray-500);">Bài học này chưa có bài luyện nói.</p>';
       return;
     }
-    if (spData.mode === 'ai-speak' && spData.tasks) {
-      renderSpeakAI(wrap, spData);
-    } else if (spData.questions) {
-      renderSpeakQuestions(wrap, spData.questions);
-    } else if (spTierMode === 1 && spData.t1) {
-      renderSpeakTier1(wrap, spData.t1);
-    } else if (spTierMode === 2 && spData.t2) {
-      renderSpeakTier2(wrap, spData.t2);
-    } else if (spTierMode === 3 && spData.t3) {
-      renderSpeakTier3(wrap, spData.t3);
-    } else {
-      wrap.innerHTML = '<p style="color:var(--color-gray-500);">Bài học này chưa có bài luyện nói.</p>';
-    }
+    spGanLuyenNoi(wrap, currentHubLesson);
   }
 
-  /* ---------------- Luyen noi voi AI (speakingData.mode === 'ai-speak') ----------------
-     Moi cau hoi la mot tinh huong doi song lay tu noi dung bai khoa. Hoc sinh bam ghi
-     am va tra loi bang tieng Trung: trinh duyet vua ghi am (MediaRecorder — de nghe
-     lai) vua nhan dien giong noi (Web Speech API, zh-CN) de lay loi hoc sinh vua noi.
-     Sau do cham diem theo 4 tieu chi: Noi dung (45) · Mau cau (25) · Tu vung (10) ·
-     Do troi chay (20), cong 3 diem thuong neu noi them y mo rong.
-     Neu server co AZURE_SPEECH_KEY thi goi them /api/speech-assess de lay diem phat am. */
-
-  var spAi = {};        // idx -> { recording, mr, rec, stream, blob, url, finalText, seconds, score }
-  var spAiTasks = [];
+  var lnApp = null;     // khung LuyenNoi dang gan (moi luc chi mot)
+  var lnAppNapP = null;
+  function lnAppDung() { if (lnApp) { lnApp.go(); lnApp = null; } }
+  // Nap luyen-noi.css + doc-to.js + luyen-noi.js (?v= rieng tung file qua window.__assetUrl)
+  function napLuyenNoiApp() {
+    var coCss = !!document.querySelector('link[href*="/css/luyen-noi.css"]');
+    if (window.LuyenNoi && window.DocTo && coCss) return Promise.resolve();
+    if (!lnAppNapP) {
+      lnAppNapP = Promise.all([
+        coCss ? null : new Promise(function (xong) {
+          var l = document.createElement('link');
+          l.rel = 'stylesheet';
+          l.href = window.__assetUrl('/css/luyen-noi.css');
+          l.onload = xong;
+          l.onerror = function () { l.remove(); xong(); };
+          document.head.appendChild(l);
+        }),
+        napDocTo(),   // thieu doc-to: van ghi am / tu danh dau duoc
+        window.LuyenNoi ? null : napScript('/js/luyen-noi.js')
+      ]).then(function () { lnAppNapP = null; });
+    }
+    return lnAppNapP;
+  }
+  // Dang o buoc 'speak' cua lo trinh (mo tu lo trinh, thanh "Tiep tuc" dang hien)?
+  function spTrongLoTrinh(lesson) {
+    var st = pathState;
+    if (!st || st.lesson !== lesson) return false;
+    var s = pathStepsOf(st.lesson)[st.idx];
+    return !!(s && s.key === 'speak');
+  }
+  // Nut "Sang buoc tiep →" cua LuyenNoi: nhu nut "Tiep tuc" cua thanh lo trinh (xong buoc thi hien
+  // man khen roi sang buoc sau); ngoai lo trinh (Luyen them, bai duoc giao) thi ve trang bai hoc
+  function spSangBuocSau() {
+    var pb = $('#pbNext'), bar = $('#pathBar');
+    if (currentHubLesson && spTrongLoTrinh(currentHubLesson) && pb && bar && !bar.hidden) { pb.click(); return; }
+    if (currentHubLevelId && currentHubLesson) showLessonHub(currentHubLevelId, currentHubLesson);
+  }
+  // Ghi diem buoc Noi khi da xong tu 3 cau: correct = so cau dat ★★ tro len (hoac tu danh dau),
+  // giu lan tot nhat (nhu htpKetThuc). Mo lai ma may da co tien do xong (vd lam o trang bai hoc)
+  // nhung chua co diem 'speak' -> ghi luon de lo trinh danh dau ✓.
+  function spLuuNoi(lesson, r, doi) {
+    if (!r || !r.done || !lesson) return;
+    var prev = getLessonScores(lesson).speak;
+    var coRoi = !!(prev && (prev.done || prev.total > 0));
+    if (coRoi && !doi) return;
+    if (coRoi && prev.total > 0 && (Number(prev.correct) || 0) / prev.total >= r.dat / r.total) return;
+    recordLessonScore(lesson, 'speak', { correct: r.dat, total: r.total, done: true });
+  }
+  function spGanLuyenNoi(wrap, lesson) {
+    lnAppDung();
+    wrap.innerHTML = '<div class="ln-trong-app"><div class="ln-cho">Đang mở phần luyện nói…</div></div>';
+    var hop = wrap.firstChild, data = spData;
+    napLuyenNoiApp().then(function () {
+      if (!document.body.contains(hop) || currentHubLesson !== lesson) return;
+      if (!window.LuyenNoi) {
+        hop.innerHTML = '<div class="ln-cho">Chưa tải được phần luyện nói (mạng yếu?). <button type="button" data-sp-thu-lai>Thử lại</button></div>';
+        $('[data-sp-thu-lai]', hop).addEventListener('click', function () { spGanLuyenNoi(wrap, lesson); });
+        return;
+      }
+      lnApp = window.LuyenNoi.mount(hop, data, {
+        key: lesson.fullPageUrl,   // = duong dan trang bai hoc -> tien do dung chung voi buoc Luyen noi o do
+        say: vpSpeak,
+        nhanTiep: spTrongLoTrinh(lesson) ? '' : 'Về bài học →',
+        onSave: function (r, doi) { spLuuNoi(lesson, r, doi); },
+        // cung khoa sao voi trang bai hoc (starAnswer('speak|i')) -> moi cau chi duoc thuong 1 lan
+        onPass: function (i) { if (window.hwStarAnswer) window.hwStarAnswer(lesson.fullPageUrl + '|page-speak|' + i); },
+        onNext: spSangBuocSau
+      });
+    });
+  }
 
   function spEsc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
-  }
-
-  // Bo dau cau/khoang trang de so khop tu khoa (may nhan dien thuong tu them 。，？)
-  function spNorm(text) {
-    return String(text || '')
-      .replace(/[\s　]/g, '')
-      .replace(/[，。！？、；：,.!?;:'"()（）「」『』]/g, '');
-  }
-
-  function spHitAny(text, list) {
-    for (var i = 0; i < (list || []).length; i++) {
-      if (list[i] && text.indexOf(list[i]) >= 0) return list[i];
-    }
-    return null;
-  }
-
-  function spAiScore(task, transcript, seconds) {
-    var t = spNorm(transcript);
-    var len = t.length;
-    var fb = [];
-
-    var need = task.need || [];
-    var needHits = need.map(function (n) { return { label: n.label, hit: !!spHitAny(t, n.any), eg: n.any[0] }; });
-    var okNeed = needHits.filter(function (x) { return x.hit; }).length;
-    var contentPts = need.length ? Math.round(okNeed / need.length * 45) : (len ? 45 : 0);
-
-    var gram = task.grammar;
-    var gramHit = gram ? !!spHitAny(t, gram.any) : true;
-    var gramPts = gramHit ? 25 : 0;
-
-    var vocab = task.vocab || [];
-    var vocabHit = vocab.filter(function (w) { return t.indexOf(w) >= 0; });
-    var vocabTarget = Math.max(1, Math.min(vocab.length, 3));
-    var vocabPts = vocab.length ? Math.round(Math.min(1, vocabHit.length / vocabTarget) * 10) : 10;
-
-    var minLen = task.minLen || 10;
-    var lenRatio = Math.min(1, len / minLen);
-    var rate = seconds > 0 ? len / seconds : 0;
-    var fluPts = Math.round(lenRatio * 14);
-    if (len >= minLen * 0.6 && rate >= 1 && rate <= 6) fluPts += 6;
-    else if (len >= minLen * 0.6) fluPts += 3;
-    fluPts = Math.min(20, fluPts);
-
-    var bonusHit = task.bonus ? !!spHitAny(t, task.bonus.any) : false;
-    var total = contentPts + gramPts + vocabPts + fluPts + (bonusHit ? 3 : 0);
-    if (!len) total = 0;
-    total = Math.max(0, Math.min(100, total));
-
-    needHits.forEach(function (x) {
-      if (!x.hit) fb.push({ type: 'bad', text: 'Chưa có ý: ' + x.label + ' (ví dụ: ' + x.eg + ')' });
-    });
-    if (gram && !gramHit) fb.push({ type: 'bad', text: 'Chưa dùng mẫu câu của bài: ' + gram.label });
-    if (gram && gramHit) fb.push({ type: 'good', text: 'Dùng đúng mẫu câu: ' + gram.label });
-    if (vocab.length && vocabHit.length) fb.push({ type: 'good', text: 'Có dùng từ mới của bài: ' + vocabHit.join('、') });
-    var vocabMiss = vocab.filter(function (w) { return t.indexOf(w) < 0; });
-    if (vocabMiss.length && vocabHit.length < vocabTarget) fb.push({ type: 'tip', text: 'Có thể thêm từ của bài: ' + vocabMiss.join('、') });
-    if (len && len < minLen) fb.push({ type: 'tip', text: 'Câu trả lời hơi ngắn (' + len + ' chữ) — hãy nói thêm một câu nữa cho đủ ý (khoảng ' + minLen + ' chữ trở lên).' });
-    if (len && rate > 7) fb.push({ type: 'tip', text: 'Em nói khá nhanh, thử nói chậm và rõ từng chữ hơn.' });
-    if (len && rate && rate < 1) fb.push({ type: 'tip', text: 'Em nói hơi chậm và ngắt nhiều, hãy luyện đọc trôi câu mẫu vài lần.' });
-    if (bonusHit) fb.push({ type: 'good', text: 'Điểm cộng: ' + task.bonus.label });
-    if (!len) fb = [{ type: 'bad', text: 'AI chưa nghe được tiếng nói nào. Hãy bấm 🎙️ rồi nói to, gần micro và thử lại.' }];
-
-    return {
-      total: total, transcript: transcript || '', chars: len, rate: rate,
-      parts: [
-        { key: 'content', label: 'Nội dung', got: contentPts, max: 45 },
-        { key: 'grammar', label: 'Mẫu câu', got: gramPts, max: 25 },
-        { key: 'vocab', label: 'Từ vựng', got: vocabPts, max: 10 },
-        { key: 'fluency', label: 'Trôi chảy', got: fluPts, max: 20 }
-      ],
-      feedback: fb
-    };
-  }
-
-  function spAiLevel(total) {
-    if (total >= 85) return { cls: 'is-great', text: 'Rất tốt! Em trả lời đủ ý và đúng mẫu câu.' };
-    if (total >= 70) return { cls: 'is-good', text: 'Khá tốt — chỉ cần bổ sung vài ý còn thiếu.' };
-    if (total >= 50) return { cls: 'is-mid', text: 'Tạm được. Hãy xem câu mẫu rồi nói lại một lần nữa.' };
-    return { cls: 'is-low', text: 'Cần luyện thêm. Nghe câu mẫu, đọc theo rồi ghi âm lại nhé.' };
-  }
-
-  function spAiCardHtml(task, i) {
-    var chips = (task.need || []).map(function (n) {
-      return '<span class="spai-chip">' + spEsc(n.label) + '</span>';
-    }).join('');
-    return '<div class="spai-card" id="spAiCard' + i + '">' +
-      '<div class="spai-head"><span class="spai-num">' + (i + 1) + '</span>' +
-        '<span class="spai-sit">' + spEsc(task.situation || '') + '</span></div>' +
-      '<div class="spai-q">' +
-        '<div class="spai-q-zh hanzi">' + spEsc(task.q_zh) +
-          ' <button type="button" class="vp-speak-btn" data-speak="' + spEsc(task.q_zh) + '" aria-label="Nghe đọc">' + uiIcon('loa') + '</button></div>' +
-        '<div class="spai-q-py">' + spEsc(task.q_py || '') + '</div>' +
-        '<div class="spai-q-vn">' + spEsc(task.q_vn || '') + '</div>' +
-      '</div>' +
-      (task.grammar ? '<div class="spai-must">Mẫu câu cần dùng: <b class="hanzi">' + spEsc(task.grammar.label) + '</b></div>' : '') +
-      (chips ? '<div class="spai-chips">' + chips + '</div>' : '') +
-      '<div class="spai-actions">' +
-        '<button type="button" class="spai-btn spai-rec" data-spai-rec="' + i + '">🎙️ Bắt đầu nói</button>' +
-        '<button type="button" class="spai-btn spai-play" data-spai-play="' + i + '" disabled>▶ Nghe lại</button>' +
-        '<button type="button" class="spai-btn spai-ghost" data-spai-sample="' + i + '">💡 Câu mẫu</button>' +
-      '</div>' +
-      '<div class="spai-status" id="spAiStatus' + i + '">Bấm 🎙️ rồi trả lời bằng tiếng Trung — AI sẽ nghe và chấm điểm.</div>' +
-      '<div class="spai-result" id="spAiResult' + i + '"></div>' +
-      '<div class="spai-sample" id="spAiSample' + i + '" hidden>' +
-        '<div class="spai-sample-zh hanzi">' + spEsc(task.sample) +
-          ' <button type="button" class="vp-speak-btn" data-speak="' + spEsc(task.sample) + '" aria-label="Nghe đọc">' + uiIcon('loa') + '</button></div>' +
-        '<div class="spai-sample-py">' + spEsc(task.sample_py || '') + '</div>' +
-        '<div class="spai-sample-vn">' + spEsc(task.sample_vn || '') + '</div>' +
-        (task.tip ? '<div class="spai-tip">💡 ' + spEsc(task.tip) + '</div>' : '') +
-      '</div>' +
-    '</div>';
-  }
-
-  function renderSpeakAI(wrap, data) {
-    spAiTasks = data.tasks || [];
-    spAi = {};
-    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    wrap.innerHTML =
-      '<div class="spai-intro">' + spEsc(data.intro || '') + '</div>' +
-      (SR ? '' : '<div class="spai-nosr">⚠️ Trình duyệt này chưa hỗ trợ nhận diện giọng nói nên AI không tự nghe được. Em vẫn ghi âm và nghe lại được; để AI chấm điểm hãy mở bằng <b>Chrome</b> hoặc <b>Microsoft Edge</b>.</div>') +
-      '<div class="spai-summary" id="spAiSummary">Đã chấm 0/' + spAiTasks.length + ' câu</div>' +
-      spAiTasks.map(spAiCardHtml).join('');
-
-    $all('[data-speak]', wrap).forEach(function (btn) {
-      btn.addEventListener('click', function () { vpSpeak(btn.getAttribute('data-speak')); });
-    });
-    $all('[data-spai-rec]', wrap).forEach(function (btn) {
-      btn.addEventListener('click', function () { spAiToggle(parseInt(btn.getAttribute('data-spai-rec'), 10)); });
-    });
-    $all('[data-spai-play]', wrap).forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var st = spAi[parseInt(btn.getAttribute('data-spai-play'), 10)];
-        if (st && st.url) new Audio(st.url).play();
-      });
-    });
-    $all('[data-spai-sample]', wrap).forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var box = $('#spAiSample' + btn.getAttribute('data-spai-sample'));
-        box.hidden = !box.hidden;
-        btn.textContent = box.hidden ? '💡 Câu mẫu' : '🙈 Ẩn câu mẫu';
-      });
-    });
-
-    // Diem cac cau da chấm o lan hoc truoc
-    var aiSaved = rsGet('speak:ai');
-    if (aiSaved && aiSaved.n === spAiTasks.length && aiSaved.scores) {
-      var restored = 0;
-      rsQuiet(function () {
-        Object.keys(aiSaved.scores).forEach(function (k) {
-          var i = parseInt(k, 10), sc = aiSaved.scores[k];
-          if (!spAiTasks[i] || !sc || typeof sc.total !== 'number') return;
-          spAi[i] = { score: sc };
-          if (sc.self) {
-            $('#spAiResult' + i).innerHTML = '<div class="spai-self">Bạn tự chấm: <b>' + sc.total + '/100</b></div>';
-          } else if (sc.parts) {
-            spAiRenderResult(i, spAiTasks[i], sc);
-          }
-          $('#spAiStatus' + i).innerHTML = '<span class="spai-done">✓ Đã chấm ở lần học trước — bấm 🎙️ để nói lại.</span>';
-          restored++;
-        });
-        spAiUpdateSummary();
-      });
-      if (restored) {
-        rsNotice('#spContent', 'Đã khôi phục điểm <b>' + restored + '/' + spAiTasks.length + '</b> câu đã luyện nói.', function () {
-          rsClear('speak:ai');
-          renderSpeakContent();
-        });
-      }
-    }
-  }
-
-  function spAiToggle(i) {
-    var st = spAi[i];
-    if (st && st.recording) spAiStop(i); else spAiStart(i);
-  }
-
-  function spAiBtn(i) { return $('#spAiCard' + i + ' .spai-rec'); }
-
-  function spAiStart(i) {
-    var st = spAi[i] = spAi[i] || {};
-    var statusEl = $('#spAiStatus' + i);
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
-      statusEl.innerHTML = '<span class="spai-warn">Trình duyệt không hỗ trợ ghi âm. Hãy dùng Chrome hoặc Edge.</span>';
-      return;
-    }
-    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
-      var chunks = [];
-      var mr = null;
-      try { mr = new MediaRecorder(stream); } catch (e) { mr = null; }
-      if (mr) {
-        mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
-        mr.onstop = function () {
-          var blob = new Blob(chunks, { type: mr.mimeType || 'audio/webm' });
-          st.blob = blob;
-          if (st.url) URL.revokeObjectURL(st.url);
-          st.url = URL.createObjectURL(blob);
-          var playBtn = $('#spAiCard' + i + ' .spai-play');
-          if (playBtn) playBtn.disabled = false;
-        };
-        try { mr.start(); } catch (e) { mr = null; }
-      }
-      st.stream = stream; st.mr = mr; st.recording = true; st.t0 = Date.now();
-      st.finalText = ''; st.srTries = 0;
-      var btn = spAiBtn(i);
-      if (btn) { btn.textContent = '⏹ Dừng & chấm điểm'; btn.classList.add('is-rec'); }
-      statusEl.innerHTML = '<span class="spai-live">🔴 Đang nghe… hãy nói câu trả lời của em.</span>' +
-        '<span class="spai-interim" id="spAiInterim' + i + '"></span>';
-      $('#spAiResult' + i).innerHTML = '';
-      spAiStartSR(i);
-      st.timer = setTimeout(function () { if (st.recording) spAiStop(i); }, 60000);
-    }).catch(function () {
-      statusEl.innerHTML = '<span class="spai-warn">Không truy cập được micro — hãy cho phép quyền micro cho trang này rồi thử lại.</span>';
-    });
-  }
-
-  function spAiStartSR(i) {
-    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    var st = spAi[i];
-    if (!SR) { st.noSR = true; return; }
-    var rec;
-    try { rec = new SR(); } catch (e) { st.noSR = true; return; }
-    rec.lang = 'zh-CN';
-    rec.continuous = true;
-    rec.interimResults = true;
-    rec.maxAlternatives = 1;
-    rec.onresult = function (e) {
-      var interim = '';
-      for (var k = e.resultIndex; k < e.results.length; k++) {
-        if (e.results[k].isFinal) st.finalText += e.results[k][0].transcript;
-        else interim += e.results[k][0].transcript;
-      }
-      var el = $('#spAiInterim' + i);
-      var shown = st.finalText + interim;
-      if (el) el.textContent = shown ? ' 「' + shown + '」' : '';
-    };
-    rec.onerror = function (e) {
-      if (e && (e.error === 'not-allowed' || e.error === 'service-not-allowed')) st.srBlocked = true;
-    };
-    rec.onend = function () {
-      if (st.recording && st.srTries < 4) {
-        st.srTries++;
-        try { rec.start(); } catch (err) { /* bo qua */ }
-      }
-    };
-    try { rec.start(); } catch (e) { st.noSR = true; }
-    st.rec = rec;
-  }
-
-  function spAiStop(i) {
-    var st = spAi[i];
-    if (!st || !st.recording) return;
-    st.recording = false;
-    clearTimeout(st.timer);
-    st.seconds = (Date.now() - st.t0) / 1000;
-    if (st.rec) { try { st.rec.stop(); } catch (e) { /* bo qua */ } }
-    if (st.mr && st.mr.state === 'recording') { try { st.mr.stop(); } catch (e) { /* bo qua */ } }
-    if (st.stream) st.stream.getTracks().forEach(function (t) { t.stop(); });
-    var btn = spAiBtn(i);
-    if (btn) { btn.textContent = '🎙️ Ghi âm lại'; btn.classList.remove('is-rec'); }
-    $('#spAiStatus' + i).innerHTML = '<span class="spai-wait">⏳ AI đang nghe lại và chấm điểm…</span>';
-    setTimeout(function () { spAiFinish(i); }, 800);
-  }
-
-  function spAiFinish(i) {
-    var st = spAi[i], task = spAiTasks[i];
-    var text = (st.finalText || '').trim();
-    if (!text && (st.noSR || st.srBlocked)) {
-      $('#spAiStatus' + i).innerHTML = '<span class="spai-warn">AI chưa nghe được (trình duyệt không hỗ trợ hoặc chặn nhận diện giọng nói). Hãy nghe lại bản ghi và tự đối chiếu với câu mẫu.</span>';
-      $('#spAiResult' + i).innerHTML = '<div class="spai-self">Tự đánh giá câu trả lời của em: ' +
-        '<button type="button" class="spai-self-btn" data-self="' + i + '" data-val="50">Chưa đạt</button>' +
-        '<button type="button" class="spai-self-btn" data-self="' + i + '" data-val="75">Khá</button>' +
-        '<button type="button" class="spai-self-btn" data-self="' + i + '" data-val="90">Tốt</button></div>';
-      $all('[data-self="' + i + '"]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          st.score = { total: parseInt(b.getAttribute('data-val'), 10), self: true };
-          $('#spAiResult' + i).innerHTML = '<div class="spai-self">Bạn tự chấm: <b>' + st.score.total + '/100</b></div>';
-          spAiUpdateSummary();
-        });
-      });
-      return;
-    }
-    var score = spAiScore(task, text, st.seconds || 0);
-    st.score = score;
-    spAiRenderResult(i, task, score);
-    spAiUpdateSummary();
-    spAiTryPron(i, text);
-  }
-
-  function spAiRenderResult(i, task, score) {
-    var lv = spAiLevel(score.total);
-    var bars = score.parts.map(function (p) {
-      var pct = Math.round(p.got / p.max * 100);
-      return '<div class="spai-bar-row"><span class="spai-bar-label">' + p.label + '</span>' +
-        '<div class="spai-bar"><i style="width:' + pct + '%"></i></div>' +
-        '<span class="spai-bar-num">' + p.got + '/' + p.max + '</span></div>';
-    }).join('');
-    var fb = score.feedback.map(function (f) {
-      var icon = f.type === 'good' ? '✅' : f.type === 'bad' ? '⚠️' : '💡';
-      return '<li class="spai-fb-' + f.type + '">' + icon + ' ' + spEsc(f.text) + '</li>';
-    }).join('');
-    $('#spAiStatus' + i).innerHTML = '<span class="spai-done">✓ Đã chấm xong.</span>';
-    $('#spAiResult' + i).innerHTML =
-      '<div class="spai-score ' + lv.cls + '">' +
-        '<div class="spai-score-num">' + score.total + '<span>/100</span></div>' +
-        '<div class="spai-score-text">' + lv.text + '</div>' +
-      '</div>' +
-      '<div class="spai-heard">🎧 AI nghe được: <b class="hanzi">' + (score.transcript ? spEsc(score.transcript) : '(không nghe rõ)') + '</b>' +
-        (score.chars ? ' <span class="spai-meta">· ' + score.chars + ' chữ · ' + score.rate.toFixed(1) + ' chữ/giây</span>' : '') + '</div>' +
-      '<div class="spai-bars">' + bars + '</div>' +
-      '<ul class="spai-fb">' + fb + '</ul>' +
-      '<div class="spai-pron" id="spAiPron' + i + '"></div>';
-  }
-
-  // Diem phat am tu Azure (chi chay khi server da cau hinh AZURE_SPEECH_KEY);
-  // that bai thi im lang, phan cham diem chinh o tren van hoat dong binh thuong.
-  function spAiTryPron(i, text) {
-    var st = spAi[i];
-    if (!st || !st.blob || !text) return;
-    var reader = new FileReader();
-    reader.onloadend = function () {
-      var b64 = String(reader.result).split(',')[1];
-      fetch('/api/speech-assess', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ audioBase64: b64, mimeType: st.blob.type, referenceText: text.slice(0, 200) })
-      }).then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (d) {
-          if (!d || typeof d.pronunciation !== 'number') return;
-          var el = $('#spAiPron' + i);
-          if (el) el.innerHTML = '<span class="spai-pron-tag">Phát âm (AI): <b>' + Math.round(d.pronunciation) + '/100</b>' +
-            ' · chuẩn xác ' + Math.round(d.accuracy) + ' · trôi chảy ' + Math.round(d.fluency) + '</span>';
-        }).catch(function () { /* bo qua */ });
-    };
-    reader.readAsDataURL(st.blob);
-  }
-
-  function spAiUpdateSummary() {
-    var done = 0, sum = 0;
-    spAiTasks.forEach(function (t, i) {
-      var st = spAi[i];
-      if (st && st.score && typeof st.score.total === 'number') { done++; sum += st.score.total; }
-    });
-    var el = $('#spAiSummary');
-    if (el) {
-      el.innerHTML = done
-        ? 'Đã chấm <b>' + done + '/' + spAiTasks.length + '</b> câu · Điểm trung bình <b>' + Math.round(sum / done) + '/100</b>'
-        : 'Đã chấm 0/' + spAiTasks.length + ' câu';
-    }
-    if (done && currentHubLesson) {
-      recordLessonScore(currentHubLesson, 'speak', { correct: Math.round(sum), total: spAiTasks.length * 100 });
-    }
-    if (done >= spAiTasks.length) {
-      rsClear('speak:ai');
-    } else if (done) {
-      var scores = {};
-      spAiTasks.forEach(function (t, i) {
-        var st = spAi[i];
-        if (!st || !st.score || typeof st.score.total !== 'number') return;
-        var sc = st.score;
-        scores[i] = sc.self ? { total: sc.total, self: true } : { total: sc.total, transcript: sc.transcript, chars: sc.chars, rate: sc.rate, parts: sc.parts, feedback: sc.feedback };
-      });
-      rsSet('speak:ai', { n: spAiTasks.length, scores: scores });
-    }
-  }
-
-  function bindSpeakButtons(wrap) {
-    $all('[data-speak]', wrap).forEach(function (btn) {
-      btn.addEventListener('click', function () { vpSpeak(btn.getAttribute('data-speak')); });
-    });
-    $all('.sp-toggle-btn', wrap).forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var target = $('#' + btn.getAttribute('data-target'));
-        target.hidden = !target.hidden;
-      });
-    });
-  }
-
-  function recorderBoxHtml(i, referenceText) {
-    return '<div class="sp-rec-box" id="spRec' + i + '" data-ref="' + referenceText.replace(/"/g, '&quot;') + '">' +
-      '<div class="sp-rec-row">' +
-        '<button type="button" class="sp-rec-btn sp-rec-start" data-action="rec-start" data-idx="' + i + '">🎙️ Ghi âm</button>' +
-        '<button type="button" class="sp-rec-btn sp-rec-stop" data-action="rec-stop" data-idx="' + i + '" disabled>⏹ Dừng</button>' +
-        '<button type="button" class="sp-rec-btn sp-rec-play" data-action="rec-play" data-idx="' + i + '" disabled>▶ Nghe lại</button>' +
-        '<button type="button" class="sp-rec-btn sp-rec-submit" data-action="rec-submit" data-idx="' + i + '" disabled>📤 Chấm điểm</button>' +
-      '</div>' +
-      '<div class="sp-rec-status" id="spRecStatus' + i + '">Bấm 🎙️ Ghi âm rồi đọc to câu mẫu ở trên.</div>' +
-      '<div class="sp-rec-result" id="spRecResult' + i + '"></div>' +
-    '</div>';
-  }
-
-  function bindRecorderButtons(wrap) {
-    $all('[data-action="rec-start"]', wrap).forEach(function (btn) {
-      btn.addEventListener('click', function () { spRecStart(parseInt(btn.getAttribute('data-idx'), 10)); });
-    });
-    $all('[data-action="rec-stop"]', wrap).forEach(function (btn) {
-      btn.addEventListener('click', function () { spRecStop(parseInt(btn.getAttribute('data-idx'), 10)); });
-    });
-    $all('[data-action="rec-play"]', wrap).forEach(function (btn) {
-      btn.addEventListener('click', function () { spRecPlay(parseInt(btn.getAttribute('data-idx'), 10)); });
-    });
-    $all('[data-action="rec-submit"]', wrap).forEach(function (btn) {
-      btn.addEventListener('click', function () { spRecSubmit(parseInt(btn.getAttribute('data-idx'), 10)); });
-    });
-  }
-
-  function spRecKey() { return 'speak:rec:' + (spData && spData.questions ? 'q' : 't3'); }
-  function spRecCount() { return $all('.sp-rec-box', $('#spContent')).length; }
-
-  function spRecSave(i, d) {
-    var key = spRecKey();
-    var saved = rsGet(key) || { n: spRecCount(), results: {} };
-    if (saved.n !== spRecCount()) saved = { n: spRecCount(), results: {} };
-    saved.results[i] = {
-      pronunciation: d.pronunciation, accuracy: d.accuracy, fluency: d.fluency,
-      completeness: d.completeness, recognizedText: d.recognizedText || ''
-    };
-    if (Object.keys(saved.results).length >= saved.n) rsClear(key);
-    else rsSet(key, saved);
-  }
-
-  function spRecRestore() {
-    var key = spRecKey();
-    var saved = rsGet(key);
-    var n = spRecCount();
-    if (!saved || saved.n !== n || !saved.results) return;
-    var count = 0;
-    Object.keys(saved.results).forEach(function (k) {
-      var d = saved.results[k];
-      var resultEl = $('#spRecResult' + k);
-      if (!resultEl || !d) return;
-      resultEl.innerHTML = '<div class="sp-rec-scores">' +
-        '<div class="sp-rec-score-item"><span>Phát âm</span><b>' + Math.round(d.pronunciation) + '</b></div>' +
-        '<div class="sp-rec-score-item"><span>Độ chính xác</span><b>' + Math.round(d.accuracy) + '</b></div>' +
-        '<div class="sp-rec-score-item"><span>Trôi chảy</span><b>' + Math.round(d.fluency) + '</b></div>' +
-        '<div class="sp-rec-score-item"><span>Đầy đủ</span><b>' + Math.round(d.completeness) + '</b></div>' +
-        '</div>' + (d.recognizedText ? '<div class="sp-rec-recognized">Máy nghe được: "' + rsEsc(d.recognizedText) + '"</div>' : '');
-      $('#spRecStatus' + k).textContent = '✓ Đã chấm ở lần học trước — ghi âm lại để luyện tiếp.';
-      count++;
-    });
-    if (count) {
-      rsNotice('#spContent', 'Đã khôi phục điểm <b>' + count + '/' + n + '</b> câu đã ghi âm.', function () {
-        rsClear(key);
-        renderSpeakContent();
-      });
-    }
-  }
-
-  function renderSpeakQuestions(wrap, questions) {
-    wrap.innerHTML = questions.map(function (q, i) {
-      return '<div class="sp-card">' +
-        '<div class="sp-question">' +
-          '<button type="button" class="vp-quiz-play-btn" data-speak="' + q.q_zh.replace(/"/g, '&quot;') + '">' + uiIcon('loa') + 'Nghe câu hỏi</button>' +
-          '<div class="sp-q-zh hanzi">' + q.q_zh + '</div>' +
-          '<div class="sp-q-vn">' + q.q_vn + '</div>' +
-        '</div>' +
-        (q.hint ? '<div class="sp-hint">' + q.hint + '</div>' : '') +
-        '<button type="button" class="sp-toggle-btn" data-target="spSample' + i + '">Xem câu trả lời gợi ý ▾</button>' +
-        '<div class="sp-sample" id="spSample' + i + '" hidden>' +
-          '<div class="sp-sample-zh hanzi">' + q.sample + ' <button type="button" class="vp-speak-btn" data-speak="' + q.sample.replace(/"/g, '&quot;') + '" aria-label="Nghe đọc">' + uiIcon('loa') + '</button></div>' +
-          '<div class="sp-sample-vn">' + q.sample_vn + '</div>' +
-        '</div>' +
-        (q.note ? '<div class="sp-note">💡 ' + q.note + '</div>' : '') +
-        recorderBoxHtml(i, q.sample) +
-      '</div>';
-    }).join('');
-
-    bindSpeakButtons(wrap);
-    bindRecorderButtons(wrap);
-    spRecRestore();
-  }
-
-  function renderSpeakTier1(wrap, t1) {
-    var models = (t1.models || []).map(function (m) {
-      return '<div class="sp-model-card">' +
-        '<div class="sp-model-zh hanzi">' + m.zh + ' <button type="button" class="vp-speak-btn" data-speak="' + m.zh.replace(/"/g, '&quot;') + '" aria-label="Nghe đọc">' + uiIcon('loa') + '</button></div>' +
-        '<div class="sp-model-py">' + m.py + '</div>' +
-        '<div class="sp-model-vn">' + m.vn + '</div>' +
-      '</div>';
-    }).join('');
-    wrap.innerHTML = '<div class="sp-tier-intro">' + (t1.intro || '') + '</div><div class="sp-model-grid">' + models + '</div>';
-    bindSpeakButtons(wrap);
-  }
-
-  function renderSpeakTier2(wrap, t2) {
-    var drills = (t2.drills || []).map(function (dr, i) {
-      var frame = (dr.frame || '').replace(/＿＿/g, '<b>＿＿</b>');
-      var optsHtml = (dr.options || []).map(function (o) { return '<span class="sp-drill-opt">' + o + '</span>'; }).join('');
-      var samplesHtml = (dr.samples || []).map(function (s) {
-        return '<div class="sp-drill-sample">✓ ' + s + ' <button type="button" class="vp-speak-btn" data-speak="' + s.replace(/"/g, '&quot;') + '" aria-label="Nghe đọc">' + uiIcon('loa') + '</button></div>';
-      }).join('');
-      return '<div class="sp-drill-card">' +
-        '<div class="sp-drill-frame hanzi">' + frame + '</div>' +
-        '<div class="sp-drill-py">' + (dr.frame_py || '') + '</div>' +
-        '<div class="sp-drill-vn">' + (dr.vn || '') + '</div>' +
-        '<div class="sp-drill-opts">' + optsHtml + '</div>' +
-        '<button type="button" class="sp-toggle-btn" data-target="spDrill' + i + '">Xem câu mẫu ▾</button>' +
-        '<div class="sp-drill-samples" id="spDrill' + i + '" hidden>' + samplesHtml + '</div>' +
-      '</div>';
-    }).join('');
-    wrap.innerHTML = '<div class="sp-tier-intro">' + (t2.intro || '') + '</div><div class="sp-drill-grid">' + drills + '</div>';
-    bindSpeakButtons(wrap);
-  }
-
-  function renderSpeakTier3(wrap, t3) {
-    var tasks = (t3.tasks || []).map(function (t, i) {
-      var chips = (t.structure || []).map(function (s) { return '<span class="sp-hint">' + s + '</span>'; }).join('');
-      return '<div class="sp-card">' +
-        '<div class="sp-task-role">' + t.role + '</div>' +
-        '<div class="sp-task-guide">' + t.guide + '</div>' +
-        '<div class="sp-hint-row">' + chips + '</div>' +
-        '<button type="button" class="sp-toggle-btn" data-target="spSample' + i + '">Xem đoạn nói mẫu ▾</button>' +
-        '<div class="sp-sample" id="spSample' + i + '" hidden>' +
-          '<div class="sp-sample-zh hanzi">' + t.sample + ' <button type="button" class="vp-speak-btn" data-speak="' + t.sample.replace(/"/g, '&quot;') + '" aria-label="Nghe đọc">' + uiIcon('loa') + '</button></div>' +
-          '<div class="sp-sample-vn">' + t.sample_vn + '</div>' +
-        '</div>' +
-        (t.note ? '<div class="sp-note">💡 ' + t.note + '</div>' : '') +
-        recorderBoxHtml(i, t.sample) +
-      '</div>';
-    }).join('');
-    wrap.innerHTML = '<div class="sp-tier-intro">' + (t3.intro || '') + '</div>' + tasks;
-    bindSpeakButtons(wrap);
-    bindRecorderButtons(wrap);
-    spRecRestore();
-  }
-
-  function spRecStart(i) {
-    var statusEl = $('#spRecStatus' + i);
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      statusEl.textContent = 'Trình duyệt không hỗ trợ ghi âm.';
-      return;
-    }
-    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
-      var mr = new MediaRecorder(stream);
-      var chunks = [];
-      mr.ondataavailable = function (e) { if (e.data.size > 0) chunks.push(e.data); };
-      mr.onstop = function () {
-        stream.getTracks().forEach(function (t) { t.stop(); });
-        var blob = new Blob(chunks, { type: mr.mimeType || 'audio/webm' });
-        spRecState[i] = spRecState[i] || {};
-        spRecState[i].blob = blob;
-        spRecState[i].url = URL.createObjectURL(blob);
-        statusEl.textContent = '✓ Đã ghi âm xong. Nghe lại hoặc gửi chấm điểm.';
-        var box = $('#spRec' + i);
-        box.querySelector('.sp-rec-play').disabled = false;
-        box.querySelector('.sp-rec-submit').disabled = false;
-        box.querySelector('.sp-rec-start').disabled = false;
-      };
-      mr.start();
-      spRecState[i] = spRecState[i] || {};
-      spRecState[i].mr = mr;
-      statusEl.textContent = '🔴 Đang ghi âm... bấm ⏹ khi nói xong.';
-      var box = $('#spRec' + i);
-      box.querySelector('.sp-rec-start').disabled = true;
-      box.querySelector('.sp-rec-stop').disabled = false;
-    }).catch(function () {
-      statusEl.textContent = 'Không thể truy cập micro — hãy cho phép quyền micro rồi thử lại.';
-    });
-  }
-
-  function spRecStop(i) {
-    if (spRecState[i] && spRecState[i].mr && spRecState[i].mr.state === 'recording') spRecState[i].mr.stop();
-    $('#spRec' + i).querySelector('.sp-rec-stop').disabled = true;
-  }
-
-  function spRecPlay(i) {
-    if (!spRecState[i] || !spRecState[i].url) return;
-    new Audio(spRecState[i].url).play();
-  }
-
-  function spRecSubmit(i) {
-    if (!spRecState[i] || !spRecState[i].blob) return;
-    var box = $('#spRec' + i);
-    var referenceText = box.dataset.ref;
-    var statusEl = $('#spRecStatus' + i);
-    var resultEl = $('#spRecResult' + i);
-    statusEl.textContent = '⏳ Đang chấm điểm...';
-    box.querySelector('.sp-rec-submit').disabled = true;
-    var reader = new FileReader();
-    reader.onloadend = function () {
-      var b64 = reader.result.split(',')[1];
-      fetch('/api/speech-assess', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ audioBase64: b64, mimeType: spRecState[i].blob.type, referenceText: referenceText })
-      }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, data: j }; }); })
-        .then(function (res) {
-          box.querySelector('.sp-rec-submit').disabled = false;
-          if (!res.ok) {
-            statusEl.textContent = '';
-            resultEl.innerHTML = '<div class="sp-rec-fallback">🙈 Chưa bật chấm điểm AI (' + (res.data.error || '') + '). Hãy tự nghe lại và đối chiếu với câu mẫu ở trên nhé!</div>';
-            return;
-          }
-          var d = res.data;
-          spRecSave(i, d);
-          resultEl.innerHTML = '<div class="sp-rec-scores">' +
-            '<div class="sp-rec-score-item"><span>Phát âm</span><b>' + Math.round(d.pronunciation) + '</b></div>' +
-            '<div class="sp-rec-score-item"><span>Độ chính xác</span><b>' + Math.round(d.accuracy) + '</b></div>' +
-            '<div class="sp-rec-score-item"><span>Trôi chảy</span><b>' + Math.round(d.fluency) + '</b></div>' +
-            '<div class="sp-rec-score-item"><span>Đầy đủ</span><b>' + Math.round(d.completeness) + '</b></div>' +
-            '</div>' + (d.recognizedText ? '<div class="sp-rec-recognized">Máy nghe được: "' + d.recognizedText + '"</div>' : '');
-          statusEl.textContent = '✓ Đã chấm điểm xong.';
-        }).catch(function () {
-          box.querySelector('.sp-rec-submit').disabled = false;
-          statusEl.textContent = '';
-          resultEl.innerHTML = '<div class="sp-rec-fallback">Không gửi được — hãy thử lại, hoặc tự đối chiếu với câu mẫu.</div>';
-        });
-    };
-    reader.readAsDataURL(spRecState[i].blob);
   }
 
   /* ---------------- Game on tap (gop chung match/fill/sort/errfix/mc vao 1 man hinh) ---------------- */

@@ -179,7 +179,7 @@ function showTab(id,btn){
   if(id==='tongket' && typeof buildSummary==='function') buildSummary();
   // Luyen noi: nap khi mo buoc; roi buoc thi tat micro
   if(id==='speak') buildSpeaking(0); else if(window.LuyenNoi) window.LuyenNoi.stop();
-  if(id==='dialog'){ var a=document.querySelector('.dlg-tb.active'); markDlgViewed(a?parseInt(a.dataset.idx,10)||0:0); }
+  if(id==='dialog'){ var a=document.querySelector('.dlg-tb.active'),ai=a?parseInt(a.dataset.idx,10)||0:0; markDlgViewed(ai); dlgTcDocCau(ai); }
 }
 
 // ══════════════════════════════════════════
@@ -761,20 +761,27 @@ function buildDialogs(){
       '<audio class="real-audio" controls preload="none" src="'+AUDIO_BASE+'/dlg-'+(di+1)+'.mp3" onerror="audioLoadError(this)"></audio>'+
       '<div class="audio-hint">Nghe từng câu, lặp lại theo (shadowing) — nghe 2 lượt trước khi luyện nói.</div>'+
       '</div>'):'');
+    // YCT: che do "Tung cau" (tung-cau.js) — nut doi sang lai khi dang xem ca bai
+    if(DLG_TC) h+='<button type="button" class="dlg-che-do" hidden>👆 Từng câu</button><div class="dlg-tc"></div>';
+    h+='<div class="dlg-full">';
     d.lines.forEach(function(l){
       const isR=l.sp===1;
       const sc=spColors[l.sp]||spColors[0];
       h+='<div class="dlg-line'+(isR?' r':'')+'">'+
         // Giao trinh HSK 3.0 moi: d.nguoi[sp] = {ten, anh} -> mat nhan vat cat tu sach thay chu A/B
         ((d.nguoi&&d.nguoi[l.sp]&&d.nguoi[l.sp].anh)?'<div class="dlg-sp co-anh"><img src="'+d.nguoi[l.sp].anh+'" alt="">'+(d.nguoi[l.sp].ten||'')+'</div>':'<div class="dlg-sp '+sc[0]+'">'+(spLetters[l.sp]||'A')+'</div>')+
-        '<div class="dlg-bub '+sc[1]+'">'+
-        '<div class="dlg-zh">'+l.zh+'</div>'+
+        // Cham vao bong bong (hoac loa nho) = nghe cau do
+        '<div class="dlg-bub '+sc[1]+'" title="Bấm để nghe câu này">'+
+        '<div class="dlg-zh">'+l.zh+miniSpeakBtn(String(l.zh).replace(/<[^>]*>/g,''))+'</div>'+
         '<div class="dlg-py">'+l.py+'</div>'+
         '<div class="dlg-vn">'+l.vn+'</div></div></div>';
     });
+    h+='</div>';
     div.innerHTML=h;
     w.appendChild(div);
   });
+  dlgGanLam(w);
+  if(DLG_TC) dlgTcNap();
   if(AUDIO_BASE && !document.getElementById('dlg-extra-wrap')){
     let extraWrap=null,idx=1;
     (function tryNext(){
@@ -802,15 +809,154 @@ function showDlg(i,btn){
   document.querySelectorAll('.dlg-card').forEach(function(c){c.classList.remove('active');});
   document.querySelectorAll('.dlg-tb').forEach(function(b){b.classList.remove('active');});
   document.getElementById('dlg'+i).classList.add('active');
-  btn.classList.add('active');
+  if(!btn) btn=document.querySelector('.dlg-tb[data-idx="'+i+'"]');
+  if(btn) btn.classList.add('active');
   markDlgViewed(i);
+  dlgTcDocCau(i);
 }
-// Doc het cac doan hoi thoai = hoan thanh phan Hoi thoai
-var dlgViewed={};
+// ── Hoan thanh phan Hoi thoai (page-dialog) — 2026-12-16 ──
+// Xong khi em (a) da LAM voi it nhat 1 doan: nghe audio / bam nghe 1 cau / doc toi cau cuoi
+// (cuon xuong het doan, hoac Tiep toi cau cuoi o che do Tung cau), VA (b) da mo it nhat nua
+// so doan (lam tron len; bai 1–2 doan thi ca bai). Van giu cach cu: mo het cac doan (tu 2 doan
+// tro len) cung tinh xong. Chi mo trang thi KHONG tinh.
+var dlgViewed={},dlgLam={},dlgDaGhi=false;
+function dlgCanMo(n){return n<=2?n:Math.ceil(n/2);}
 function markDlgViewed(i){
   if(typeof dialogData==='undefined')return;
   dlgViewed[i]=true;
-  if(Object.keys(dlgViewed).length>=dialogData.length)savePageScore('dialog',{done:true});
+  dlgKiemXong();
+}
+function markDlgLam(i){
+  if(typeof dialogData==='undefined'||!(i>=0))return;
+  dlgLam[i]=true;dlgViewed[i]=true;
+  dlgKiemXong();
+}
+function dlgKiemXong(){
+  if(dlgDaGhi)return;
+  var n=dialogData.length,mo=Object.keys(dlgViewed).length,lam=Object.keys(dlgLam).length;
+  if((lam>=1&&mo>=dlgCanMo(n))||(n>=2&&mo>=n)){dlgDaGhi=true;savePageScore('dialog',{done:true});}
+}
+function dlgSoDoan(el){var c=el&&el.closest&&el.closest('.dlg-card');return c?parseInt(c.id.slice(3),10):-1;}
+// Dau hieu "co lam": phat audio goc, bam loa / bong bong de nghe, cuon toi cau cuoi cua doan
+var dlgCuon={tay:0,cuoiAn:{}};
+function dlgGanLam(w){
+  if(w._dlgLam)return;
+  w._dlgLam=true;
+  w.addEventListener('play',function(e){markDlgLam(dlgSoDoan(e.target));},true);
+  w.addEventListener('click',function(e){
+    var t=e.target;
+    if(t.closest('.dlg-che-do')){dlgTcDoi(true);return;}
+    if(t.closest('.speak-mini')){markDlgLam(dlgSoDoan(t));return;}
+    var bub=t.closest('.dlg-full .dlg-bub');
+    if(!bub||t.closest('.dlg-py,button,a,audio'))return;
+    var nut=bub.querySelector('.speak-mini');
+    if(nut)speakZh(nut.getAttribute('data-text'));
+    markDlgLam(dlgSoDoan(bub));
+  });
+  // Cuon toi cau cuoi: chi tinh khi chinh em cuon (cau cuoi luc mo doan con nam duoi man hinh)
+  function tay(){dlgCuon.tay=Date.now();}
+  ['wheel','touchmove','keydown'].forEach(function(ev){window.addEventListener(ev,tay,{passive:true});});
+  var cho=false;
+  window.addEventListener('scroll',function(){
+    if(cho)return;cho=true;
+    setTimeout(function(){
+      cho=false;
+      if(Date.now()-dlgCuon.tay>1500)return;
+      var sec=document.getElementById('dialog');
+      if(!sec||!sec.classList.contains('active'))return;
+      var card=w.querySelector('.dlg-card.active');
+      if(!card||card.classList.contains('tc-bat'))return;
+      var i=dlgSoDoan(card);
+      if(!dlgCuon.cuoiAn[i]||dlgLam[i])return;
+      var ls=card.querySelectorAll('.dlg-full .dlg-line'),cuoi=ls[ls.length-1];
+      if(!cuoi)return;
+      var r=cuoi.getBoundingClientRect();
+      if(r.bottom>0&&r.bottom<=window.innerHeight)markDlgLam(i);
+    },120);
+  },{passive:true});
+}
+// Luc mo 1 doan: cau cuoi co nam duoi man hinh khong (co thi cuon toi do moi la "doc het")
+function dlgDanhDauCuoi(i){
+  var card=document.getElementById('dlg'+i);
+  if(!card)return;
+  var ls=card.querySelectorAll('.dlg-full .dlg-line'),cuoi=ls[ls.length-1];
+  if(cuoi&&!dlgCuon.cuoiAn[i])dlgCuon.cuoiAn[i]=cuoi.getBoundingClientRect().top>window.innerHeight;
+}
+
+// ── YCT: che do "Tung cau" (public/js/tung-cau.js + css/tung-cau.css, cung ?v= voi file nay) ──
+var DLG_TC=/\/yct-bai-\d+\.html/.test(location.pathname);
+var dlgTc=[];
+var DLG_NV=[['gau-truc','Gấu Trúc'],['cao','Cáo'],['ho','Hổ'],['ca-heo','Cá Heo']];
+function dlgTcBat(){return !!(window.TungCau&&window.TungCau.bat());}
+function dlgTcNap(){
+  if(window.TungCau){dlgTcDung();return;}
+  var q=LE_V?'?v='+LE_V:'';
+  lnNapTep('/css/tung-cau.css'+q,true).catch(function(){});
+  lnNapTep('/js/tung-cau.js'+q).then(dlgTcDung).catch(function(){});
+}
+// Em vua bam (con trong luc thao tac) thi moi tu doc — mo trang bang #hash khong tu phat tieng
+function dlgTcCoBam(){var u=navigator.userActivation;return u?!!u.isActive:true;}
+function dlgTcGan(i,li,doc){
+  var d=dialogData[i],hop=document.querySelector('#dlg'+i+' .dlg-tc');
+  if(!d||!hop||!window.TungCau)return;
+  if(dlgTc[i])dlgTc[i].huy();
+  dlgTc[i]=window.TungCau.mount(hop,{
+    lines:d.lines,li:li||0,tuDoc:!!doc,
+    nutCuoi:i<dialogData.length-1?'Đoạn sau':'Xong bài',
+    ten:function(sp){var n=d.nguoi&&d.nguoi[sp];return n&&n.ten?n.ten:DLG_NV[sp%4][1];},
+    avatar:function(sp){
+      var n=d.nguoi&&d.nguoi[sp];
+      return n&&n.anh?'<img class="tc-anh-that" src="'+n.anh+'" alt="" draggable="false">'
+        :'<img class="nv-anh nv-thu" src="/images/game/lop-team-'+DLG_NV[sp%4][0]+'.svg" alt="" draggable="false">';
+    },
+    say:speakZh,
+    onLine:function(k,n){if(k===n-1)markDlgLam(i);},
+    onNghe:function(){markDlgLam(i);},
+    onCa:function(){dlgTcDoi(false);},
+    onEnd:function(){
+      markDlgLam(i);
+      if(i<dialogData.length-1){
+        showDlg(i+1);
+        var c=document.getElementById('dlg'+(i+1));
+        if(c&&c.scrollIntoView)c.scrollIntoView({block:'nearest',behavior:'smooth'});
+        return;
+      }
+      hop.innerHTML='<div class="tc"><div class="tc-het"><b>🎉 Con đã nghe hết '+(dialogData.length>1?'cả '+dialogData.length+' đoạn':'cả bài')+'!</b>'+
+        '<div class="tc-nut"><button type="button" class="tc-tiep" data-tc="sau">Sang bước tiếp <span aria-hidden="true">→</span></button>'+
+        '<button type="button" class="tc-nghe" data-tc="lai">↺ Nghe lại từ đầu</button></div></div></div>';
+      hop.querySelector('[data-tc="sau"]').addEventListener('click',lnSangBuocSau);
+      hop.querySelector('[data-tc="lai"]').addEventListener('click',function(){
+        dlgTcGan(i,0,false);
+        if(dialogData.length>1){dlgTcGan(0,0,false);showDlg(0);}else dlgTcDocCau(0);
+      });
+    }
+  });
+}
+function dlgTcDung(){
+  if(!window.TungCau)return;
+  dialogData.forEach(function(_,i){dlgTcGan(i,0,false);});
+  document.querySelectorAll('#dlg-wrap .dlg-che-do').forEach(function(x){x.hidden=false;});
+  dlgTcDoi(dlgTcBat(),true);
+}
+// Bat / tat che do Tung cau cho moi doan (nho lua chon trong hyv_tung_cau)
+function dlgTcDoi(bat,dauTien){
+  if(!window.TungCau)return;
+  if(!dauTien)window.TungCau.datBat(bat);
+  document.querySelectorAll('#dlg-wrap .dlg-card').forEach(function(c){c.classList.toggle('tc-bat',bat);});
+  if(window.speechSynthesis)window.speechSynthesis.cancel();
+  var a=document.querySelector('#dlg-wrap .dlg-card.active');
+  if(!a)return;
+  var i=dlgSoDoan(a);
+  if(bat){if(!dauTien)dlgTcDocCau(i);}
+  else{dlgCuon.cuoiAn[i]=false;dlgDanhDauCuoi(i);}
+}
+// Mo 1 doan: che do Tung cau -> doc cau dang hien (neu em vua bam); xem ca bai -> ghi cau cuoi con an khong
+function dlgTcDocCau(i){
+  var c=document.getElementById('dlg'+i);
+  if(c&&c.classList.contains('tc-bat')&&dlgTc[i]){
+    var sec=document.getElementById('dialog');
+    if(sec&&sec.classList.contains('active')&&dlgTcCoBam())speakZh((c.querySelector('.tc-zh')||{}).textContent||'');
+  }else dlgDanhDauCuoi(i);
 }
 
 // ══════════════════════════════════════════

@@ -264,6 +264,9 @@
   function coGiongZh() {
     if (!window.speechSynthesis) return false;
     if (window.DocZh && DocZh.bat()) return true; // giong may chu (Azure, doc-zh.js): may khong co giong Trung cung nghe duoc
+    // May khong co giong Trung (nhieu may Android): doc-zh.js va speechSynthesis.speak -> phat file giong Edge tao san
+    // (/audio/tts, co cho gan het tu va cau trong bai) -> van doc duoc, van ra cau nghe (2026-12-16)
+    if (window.DocZh && DocZh.dungFile && DocZh.dungFile()) return true;
     if (!giongZh) giongZh = chonGiongZh();
     if (giongZh) return true;
     return (speechSynthesis.getVoices() || []).length ? false : null;
@@ -334,13 +337,16 @@
     } catch (e) { ket(false); }
   }
   // may nay da thu ma khong phat duoc tieng -> khong xin cau nghe nua
-  function mayKhongNghe() { try { return localStorage.getItem((window.DocZh ? DocZh.khoa('hyv_nt_khong_nghe') : 'hyv_nt_khong_nghe')) === '1'; } catch (e) { return false; } }
+  // Dang doc bang file Edge: bo qua dau "khong nghe duoc" cu (ghi tu truoc khi co file) — file thieu thi chi cau do hien pinyin
+  function dungFileEdge() { return !!(window.DocZh && DocZh.dungFile && DocZh.dungFile()); }
+  function mayKhongNghe() { if (dungFileEdge()) return false; try { return localStorage.getItem((window.DocZh ? DocZh.khoa('hyv_nt_khong_nghe') : 'hyv_nt_khong_nghe')) === '1'; } catch (e) { return false; } }
   function xinCauNghe() { return coGiongZh() === true && !mayKhongNghe(); }
   // May chac chan khong doc duoc (khong co giong Trung, may chu cung khong co giong) -> bo kieu cau nghe
   function nghiDuoc() { return !mayKhongNghe() && (coGiongZh() !== false || !ttsHong); }
   // Em bam "Em khong nghe duoc": nhieu may co giong Trung trong danh sach nhung phat ra im lang (may khong tu biet duoc)
   // -> ghi nho tren may nay, tu gio khong ra cau nghe nua (cau dang lam hien pinyin de van tra loi duoc)
   function datKhongNghe() {
+    if (dungFileEdge()) return; // 1 file thieu / loi mang khong duoc tat han cau nghe tren may nay
     try { localStorage.setItem((window.DocZh ? DocZh.khoa('hyv_nt_khong_nghe') : 'hyv_nt_khong_nghe'), '1'); } catch (e) { /* bo qua */ }
   }
   function nutKhongNghe() { return '<button type="button" class="nt-nghe-khong" data-nghe-khong>🔇 Em không nghe được</button>'; }

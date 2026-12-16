@@ -410,6 +410,7 @@
     },
     dung: function () { if (SS) SS.cancel(); else dungMayChu(); },
     bat: bat,                                              // true = dang doc bang giong may chu
+    dungFile: dungFile,                                    // true = may khong co giong Trung -> doc bang file Edge tao san (tu / cau trong bai)
     coTheNghe: coTheNghe,                                  // false = may khong co giong Trung va may chu khong doc thay
     huongDan: moHuongDan,                                  // mo hop huong dan cai giong doc
     baoKhongNghe: baoKhongNghe,                            // hien thanh bao "chua nghe duoc" (1 lan / trang)

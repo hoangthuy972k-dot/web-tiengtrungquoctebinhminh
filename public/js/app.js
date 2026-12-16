@@ -12707,9 +12707,10 @@
     function veLopDs() {
       var q = foldVnAuth($('#lopTim').value || '');
       $('#lopDs').innerHTML = lopDn.roster.filter(function (r) {
-        return !q || foldVnAuth(r.name).indexOf(q) !== -1;
+        return !q || foldVnAuth(r.name).indexOf(q) !== -1 || String(r.stt) === q.trim();
       }).map(function (r) {
-        return '<li><button type="button" class="auth-lop-ten' + (r.coTk ? '' : ' is-chua') + '" data-lop-rid="' + lbEsc(r.id) + '">' + lbEsc(r.name) +
+        // r.stt: so thu tu trong so cua co — 2 ban trung ten nhin so de chon dung
+        return '<li><button type="button" class="auth-lop-ten' + (r.coTk ? '' : ' is-chua') + '" data-lop-rid="' + lbEsc(r.id) + '">' + (r.stt ? '<b class="ten-stt">' + r.stt + '.</b> ' : '') + lbEsc(r.name) +
           (r.coTk ? '' : ' <small>· chưa có tài khoản</small>') + '</button></li>';
       }).join('') || '<li class="auth-lop-trong">Không thấy tên em? Báo thầy cô nhé.</li>';
     }
@@ -13069,7 +13070,7 @@
   function pickHtml() {
     var p = assignPick;
     var q = foldVn(assignPickFilter);
-    var list = p.roster.filter(function (r) { return !q || foldVn(r.name).indexOf(q) !== -1; });
+    var list = p.roster.filter(function (r) { return !q || foldVn(r.name).indexOf(q) !== -1 || String(r.stt) === q.trim(); });
     return '<div class="assign-head"><div><h2>👋 Em là ai trong lớp ' + assignEsc(p.cls.name) + '?</h2>' +
         '<p>Chọn đúng <b>tên của em</b> trong danh sách lớp. Thầy cô sẽ biết em đã vào lớp.</p>' + pickAccHtml() + '</div>' +
         (p.mode === 'join' ? '<button type="button" class="assign-switch" id="assignPickCancel">Huỷ</button>'
@@ -13079,7 +13080,7 @@
       '<ul class="assign-pick">' + list.map(function (r) {
         // Ten da co tai khoan khac chon: van bam duoc de xem email cua tai khoan do
         return '<li><button type="button" class="assign-pick-btn' + (r.taken ? ' is-taken' : '') + '" data-rid="' + assignEsc(r.id) + '">' +
-          assignEsc(r.name) + (r.taken ? ' <small>· đã có bạn chọn</small>' : '') + '</button></li>';
+          (r.stt ? '<b class="ten-stt">' + r.stt + '.</b> ' : '') + assignEsc(r.name) + (r.taken ? ' <small>· đã có bạn chọn</small>' : '') + '</button></li>';
       }).join('') + (list.length ? '' : '<li class="assign-pick-empty">Không thấy tên em? Báo thầy cô thêm vào danh sách nhé.</li>') + '</ul>' +
       (p.roster.some(function (r) { return r.taken; }) ? '<p class="assign-pick-note">Tên em ghi <b>«đã có bạn chọn»</b>? Có thể em đã chọn tên bằng <b>một tài khoản khác</b> (ví dụ trên điện thoại). <b>Bấm vào tên em</b> để xem đó là email nào, rồi đăng nhập bằng email ấy là vào thẳng lớp — không cần chọn lại.</p>' : '') +
       '<div class="assign-pick-taken" id="assignPickTaken" hidden></div>' +
@@ -13137,7 +13138,7 @@
         var r = p.roster.filter(function (x) { return x.id === rid; })[0] || {};
         var name = r.name || b.textContent;
         if (r.taken) { moTenDaChon(box, r); return; }
-        if (!window.confirm('Em là "' + name + '" đúng không?')) return;
+        if (!window.confirm('Em là "' + (r.stt ? r.stt + '. ' : '') + name + '" đúng không?')) return;
         b.disabled = true;
         var req = p.mode === 'join'
           ? assignPost('/api/class/join', { code: p.code, rosterId: b.getAttribute('data-rid') })

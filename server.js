@@ -885,7 +885,7 @@ app.post('/api/auth/lop-ds', asyncRoute(async (req, res) => {
   if (!cls) return res.status(404).json({ error: 'Không tìm thấy lớp có mã này. Kiểm tra lại mã thầy cô đưa nhé.' });
   const roster = st.roster.filter((r) => r.classId === cls.id).sort((a, b) => a.sort - b.sort);
   if (!roster.length) return res.status(400).json({ error: 'Lớp này chưa có danh sách tên. Em đăng nhập bằng email nhé.' });
-  res.json({ class: { name: cls.name }, roster: roster.map((r) => ({ id: r.id, name: r.name, coTk: !!r.userId })) });
+  res.json({ class: { name: cls.name }, roster: roster.map((r) => ({ id: r.id, name: r.name, stt: sttCua(r), coTk: !!r.userId })) });
 }));
 
 app.post('/api/auth/login-lop', asyncRoute(async (req, res) => {
@@ -3937,6 +3937,12 @@ async function initClassTables() {
   } catch (err) {
     if (err.code !== 'ER_DUP_FIELDNAME') throw err;
   }
+  // Ma hoc vien trong so cua co (vd HV261585) — dien khi "Danh so theo so" (2026-12-16)
+  try {
+    await dbPool.query('ALTER TABLE class_roster ADD COLUMN ma VARCHAR(20) NULL');
+  } catch (err) {
+    if (err.code !== 'ER_DUP_FIELDNAME') throw err;
+  }
   await dbPool.query(
     'CREATE TABLE IF NOT EXISTS lesson_done (' +
       'user_id VARCHAR(36) NOT NULL, lesson_url VARCHAR(120) NOT NULL, first_ms BIGINT NOT NULL, ' +
@@ -4046,8 +4052,14 @@ async function readClassState() {
     classes: c.map((r) => ({ id: r.id, name: r.name, code: r.code, createdMs: Number(r.created_ms) })),
     members,
     assignments: a.map((r) => ({ id: r.id, classId: r.class_id, lessonUrl: r.lesson_url, note: r.note || '', parts: r.parts ? String(r.parts).split(',') : [], dueMs: Number(r.due_ms), createdMs: Number(r.created_ms) })),
-    roster: ro.map((r) => ({ id: r.id, classId: r.class_id, name: r.name, userId: r.user_id || null, sort: r.sort })),
+    roster: ro.map((r) => ({ id: r.id, classId: r.class_id, name: r.name, userId: r.user_id || null, sort: r.sort, ma: r.ma || '' })),
   };
+}
+// So thu tu trong so diem danh cua co (STT) = cot sort cua danh sach lop. Lop chua danh so: sort 1..N tu luc dan
+// danh sach nen van hien dung. Ten khong co trong so (sau "Danh so theo so") co sort >= 1000 -> khong co so.
+function sttCua(r) {
+  const n = Number(r && r.sort);
+  return Number.isInteger(n) && n >= 1 && n < 1000 ? n : null;
 }
 // Cac phan cua 1 bai hoc ma giao vien co the giao rieng (khoa = ten phan trong
 // lessonScores cua hoc sinh). Giao "ca bai" = chi can lam Kiem tra cuoi ('final').
@@ -4298,7 +4310,8 @@ async function rosterChoHocSinh(roster, userId) {
   }));
   return roster.map((r) => {
     const taken = !!r.userId && r.userId !== userId;
-    return taken ? { id: r.id, name: r.name, taken, goiY: goiY[r.userId] || '' } : { id: r.id, name: r.name, taken };
+    // stt: so thu tu trong so cua co — 2 ban trung ten nhin so la biet ten nao cua minh
+    return taken ? { id: r.id, name: r.name, stt: sttCua(r), taken, goiY: goiY[r.userId] || '' } : { id: r.id, name: r.name, stt: sttCua(r), taken };
   });
 }
 
@@ -4404,15 +4417,147 @@ function cleanRosterNames(raw) {
     let name = cells.length > 1
       ? cells.filter((c) => !/^[\d.,/\-\s]+$/.test(c) && !/@/.test(c)).sort((a, b) => b.length - a.length)[0] || ''
       : (cells[0] || '');
-    name = name.replace(/^\s*\d+\s*[.)\-:]\s*/, '').replace(/\s+/g, ' ').trim().slice(0, 100);
-    // Ten viet HOA toan bo (hay gap khi copy tu so diem) -> "Luong Kim Chi"
-    if (name && name === name.toLocaleUpperCase('vi') && /[A-ZÀ-Ỹ]/.test(name)) {
-      name = name.toLocaleLowerCase('vi').replace(/(^|\s)(\S)/g, (m, sp, ch) => sp + ch.toLocaleUpperCase('vi'));
-    }
+    name = chuanTenHs(name.replace(/^\s*\d+\s*[.)\-:]\s*/, ''));
     if (name && !/^(stt|họ và tên|họ tên|ho va ten|tên|name)$/i.test(name)) out.push(name);
   });
   return out.slice(0, 300);
 }
+// Gon khoang trang; ten viet HOA toan bo (hay gap khi copy tu so diem) -> "Nguyen Van An"
+function chuanTenHs(s) {
+  let name = String(s || '').normalize('NFC').replace(/\s+/g, ' ').trim().slice(0, 100);
+  if (name && name === name.toLocaleUpperCase('vi') && /[A-ZÀ-Ỹ]/.test(name)) {
+    name = name.toLocaleLowerCase('vi').replace(/(^|\s)(\S)/g, (m, sp, ch) => sp + ch.toLocaleUpperCase('vi'));
+  }
+  return name;
+}
+
+// ---------- Danh so theo so diem danh cua co (2026-12-16) ----------
+// Co dan danh sach trong so (moi dong: STT [ma hoc vien] Ho ten — copy tu Excel cung duoc) -> STT thanh cot sort
+// cua danh sach lop, de man diem danh hien "4. Nguyen Van A" va "Chua quet: so 3, 7, 12" cho co danh vao so.
+// Khop tung dong voi ten tren web: trung ma hoc vien (neu da luu) > dung ten > dung ten khi bo dau > cung bo chu
+// (so viet "Thi Bao Tran Le", web "Le Thi Bao Tran"). Ten trung nhau (2 em cung ho ten) khop theo thu tu cu, danh dau
+// trung de co kiem lai. Khong bao gio xoa ten hay go tai khoan: ten tren web khong co trong so -> sort 1000+ (khong so).
+const MA_HV_RE = /^[A-Z]{1,4}\d{3,}$/i;
+const STT_TOI_DA = 999;
+function docDongSo(raw) {
+  const loi = [], dong = [];
+  String(raw || '').split(/\r?\n/).slice(0, 400).forEach((line) => {
+    if (!line.trim()) return;
+    let stt = null, ma = '', ten = '';
+    if (line.indexOf('\t') >= 0) {
+      const cells = line.split('\t').map((c) => c.trim()).filter(Boolean);
+      const iSo = cells.findIndex((c) => /^\d{1,4}[.)]?$/.test(c));
+      if (iSo >= 0) stt = parseInt(cells[iSo], 10);
+      const conLai = cells.filter((c, i) => i !== iSo);
+      const iMa = conLai.findIndex((c) => MA_HV_RE.test(c));
+      if (iMa >= 0) ma = conLai[iMa].toUpperCase();
+      ten = conLai.filter((c, i) => i !== iMa && !/\d/.test(c) && !/@/.test(c))
+        .sort((a, b) => b.length - a.length)[0] || '';
+    } else {
+      const m = line.match(/^\s*(\d{1,4})(?:\s*[.)\-:]\s*|\s+)(.*)$/);
+      if (m) {
+        stt = parseInt(m[1], 10);
+        const tu = m[2].trim().split(/\s+/);
+        const iMa = tu.findIndex((t) => MA_HV_RE.test(t));
+        if (iMa >= 0) ma = tu.splice(iMa, 1)[0].toUpperCase();
+        ten = tu.filter((t) => !/\d/.test(t) && !/@/.test(t)).join(' ');
+      }
+    }
+    ten = chuanTenHs(ten);
+    if (stt == null || !ten) { loi.push(line.trim().slice(0, 120)); return; }
+    if (stt < 1 || stt > STT_TOI_DA) { loi.push(line.trim().slice(0, 120)); return; }
+    dong.push({ stt, ma: ma.slice(0, 20), tenSo: ten });
+  });
+  return { dong, loi };
+}
+const tenThuong = (s) => String(s || '').normalize('NFC').toLocaleLowerCase('vi').replace(/\s+/g, ' ').trim();
+const tenBoDau = (s) => tenThuong(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+const boChu = (s) => s.split(' ').sort().join(' ');
+// -> { matched, new, notInBook, conflicts, ignored }
+function khopSo(roster, dong) {
+  const ro = roster.slice().sort((a, b) => a.sort - b.sort);
+  const daLay = new Set();
+  const ketQua = new Array(dong.length).fill(null);
+  const cach = [
+    ['ma', (x) => x.ma ? String(x.ma).toUpperCase() : '', (d) => d.ma],
+    ['chinh-xac', (x) => tenThuong(x.name), (d) => tenThuong(d.tenSo)],
+    ['bo-dau', (x) => tenBoDau(x.name), (d) => tenBoDau(d.tenSo)],
+    ['dao-tu', (x) => boChu(tenThuong(x.name)), (d) => boChu(tenThuong(d.tenSo))],
+    ['dao-tu', (x) => boChu(tenBoDau(x.name)), (d) => boChu(tenBoDau(d.tenSo))],
+  ];
+  // Khop het cac dong o muc chat truoc roi moi sang muc long hon (ten dung chinh xac khong bi dong khac "cuop")
+  cach.forEach(([ten, khoaWeb, khoaSo]) => {
+    dong.forEach((d, i) => {
+      if (ketQua[i]) return;
+      const k = khoaSo(d);
+      if (!k) return;
+      // Nhieu ten cung khoa (2 em trung ten): uu tien dong dang mang dung so nay (dan lai lan 2 khong bi dao so), roi theo thu tu cu
+      const ung = ro.filter((x) => !daLay.has(x.id) && khoaWeb(x) === k);
+      const r = ung.find((x) => sttCua(x) === d.stt) || ung[0];
+      if (r) { daLay.add(r.id); ketQua[i] = { r, cach: ten }; }
+    });
+  });
+  const demWeb = {}, demSo = {};
+  ro.forEach((x) => { const k = tenBoDau(x.name); demWeb[k] = (demWeb[k] || 0) + 1; });
+  dong.forEach((d) => { const k = tenBoDau(d.tenSo); demSo[k] = (demSo[k] || 0) + 1; });
+  const matched = [], moi = [];
+  dong.forEach((d, i) => {
+    const kq = ketQua[i];
+    if (!kq) { moi.push({ stt: d.stt, ma: d.ma, tenSo: d.tenSo, trung: (demSo[tenBoDau(d.tenSo)] || 0) > 1 || (demWeb[tenBoDau(d.tenSo)] || 0) > 0 }); return; }
+    const k = tenBoDau(kq.r.name);
+    matched.push({ stt: d.stt, ma: d.ma, tenSo: d.tenSo, ten: kq.r.name, rosterId: kq.r.id, cachKhop: kq.cach,
+      trung: (demWeb[k] || 0) > 1 || (demSo[tenBoDau(d.tenSo)] || 0) > 1, coTk: !!kq.r.userId, sttCu: sttCua(kq.r) });
+  });
+  const notInBook = ro.filter((x) => !daLay.has(x.id)).map((x) => ({ rosterId: x.id, ten: x.name, sttCu: sttCua(x), coTk: !!x.userId }));
+  const theoSo = {};
+  dong.forEach((d) => { (theoSo[d.stt] = theoSo[d.stt] || []).push(d.tenSo); });
+  const conflicts = Object.keys(theoSo).filter((s) => theoSo[s].length > 1).map((s) => ({ stt: Number(s), ten: theoSo[s] }));
+  matched.sort((a, b) => a.stt - b.stt);
+  moi.sort((a, b) => a.stt - b.stt);
+  return { matched, new: moi, notInBook, conflicts };
+}
+
+// { classId, text, apply } -> apply false: xem truoc; apply true: luu (co so trung thi tu choi)
+app.post('/api/admin/roster/stt', requireAdmin, asyncRoute(async (req, res) => {
+  const classId = String(req.body?.classId || '');
+  const st = await loadClassState();
+  if (!st.classes.some((c) => c.id === classId)) return res.status(404).json({ error: 'Không tìm thấy lớp.' });
+  const { dong, loi } = docDongSo(req.body?.text);
+  if (!dong.length) return res.status(400).json({ error: 'Không đọc được dòng nào. Mỗi dòng bắt đầu bằng số thứ tự, ví dụ: 1 HV000001 Nguyễn Văn An', ignored: loi });
+  const roster = st.roster.filter((r) => r.classId === classId);
+  const kq = Object.assign(khopSo(roster, dong), { ignored: loi });
+  if (!req.body?.apply) return res.json(Object.assign({ ok: true, applied: false }, kq));
+  if (kq.conflicts.length) {
+    return res.status(400).json(Object.assign({ error: 'Có số thứ tự bị trùng (' + kq.conflicts.map((c) => c.stt).join(', ') + '). Sửa lại trong ô dán rồi lưu nhé.' }, kq));
+  }
+  // Ten khong co trong so: giu thu tu cu, xuong cuoi (sort 1000+)
+  const doi = {}; // rosterId -> { sort, ma? }
+  kq.matched.forEach((m) => { doi[m.rosterId] = { sort: m.stt, ma: m.ma || null }; });
+  kq.notInBook.forEach((x, i) => { doi[x.rosterId] = { sort: 1000 + i + 1 }; });
+  const them = kq.new.map((n) => ({ id: newShortId(), classId, name: n.tenSo, userId: null, sort: n.stt, ma: n.ma || '' }));
+  if (!USE_DB) {
+    const d = readClassFile();
+    d.roster.forEach((x) => {
+      const o = doi[x.id];
+      if (!o || x.classId !== classId) return;
+      x.sort = o.sort;
+      if (o.ma) x.ma = o.ma;
+    });
+    d.roster = d.roster.concat(them);
+    writeClassFile(d);
+  } else {
+    for (const id of Object.keys(doi)) {
+      const o = doi[id];
+      if (o.ma) await dbPool.query('UPDATE class_roster SET sort = ?, ma = ? WHERE id = ? AND class_id = ?', [o.sort, o.ma, id, classId]);
+      else await dbPool.query('UPDATE class_roster SET sort = ? WHERE id = ? AND class_id = ?', [o.sort, id, classId]);
+    }
+    for (const r of them) {
+      await dbPool.query('INSERT INTO class_roster (id, class_id, name, user_id, sort, ma) VALUES (?,?,?,?,?,?)', [r.id, r.classId, r.name, null, r.sort, r.ma || null]);
+    }
+    classChanged();
+  }
+  res.json(Object.assign({ ok: true, applied: true, soKhop: kq.matched.length, soMoi: them.length, soNgoaiSo: kq.notInBook.length }, kq));
+}));
 
 app.post('/api/admin/roster', requireAdmin, asyncRoute(async (req, res) => {
   const classId = String(req.body?.classId || '');
@@ -4737,7 +4882,7 @@ app.get('/api/admin/oral', requireAdmin, asyncRoute(async (req, res) => {
       const avg = k.scores.length ? Math.round((k.scores.reduce((s, x) => s + x, 0) / k.scores.length) * 10) / 10 : null;
       // lan: tung lan cham (cho Bang diem lop o man Cham diem mieng)
       const coMieng = k.scores.length > 0 || (tayMieng[r.id] && tayMieng[r.id].mieng != null) || false;
-      return { id: r.id, name: r.name, no: r.sort, times: k.times, lastMs: k.lastMs, lastScore: k.lastScore, avg: avg, coMieng, lan: k.lan.sort((a, b) => a.ms - b.ms) };
+      return { id: r.id, name: r.name, no: sttCua(r), times: k.times, lastMs: k.lastMs, lastScore: k.lastScore, avg: avg, coMieng, lan: k.lan.sort((a, b) => a.ms - b.ms) };
     });
   res.json({ classes, roster });
 }));
@@ -4957,7 +5102,7 @@ app.get('/api/admin/points', requireAdmin, asyncRoute(async (req, res) => {
   const sao = await loadStarsFor(memberIds);
   const now = Date.now();
 
-  const out = roster.map((r, i) => {
+  const out = roster.map((r) => {
     const d = (r.userId && st.members[r.userId] && st.members[r.userId].classId === classId)
       ? (done[r.userId] || {}) : null;
     // Chuyen can = so bai tap da lam xong (dung han hoac muon deu tinh)
@@ -4973,7 +5118,7 @@ app.get('/api/admin/points', requireAdmin, asyncRoute(async (req, res) => {
     const xd = p.build + (phatBieu[r.id] || 0);
     const mg = p.mieng != null ? p.mieng : o.mieng;
     return {
-      id: r.id, no: i + 1, name: r.name,
+      id: r.id, no: sttCua(r), name: r.name,
       joined: !!d,
       chuyenCan, tongBai: list.length,
       build: xd, mid: p.mid, final: p.final,

@@ -65,6 +65,8 @@
       .map(function (u) { return byId[u]; })
       .sort(function (a, b) { return (a.name || '').localeCompare(b.name || '', 'vi'); });
   }
+  // So thu tu trong so diem danh cua co (= sort); ten khong co trong so (sort >= 1000) -> khong so
+  function sttOf(r) { var n = Number(r && r.sort); return n >= 1 && n < 1000 && n === Math.floor(n) ? n : null; }
   // Trang thai cua 1 bai giao voi tung hoc sinh trong lop
   function rosterOf(classId) {
     return (T.classes().roster || []).filter(function (r) { return r.classId === classId; })
@@ -145,7 +147,7 @@
     }
     var rows = r.map(function (s) {
       return '<tr>' +
-        '<td class="dm-no">' + s.no + '</td>' +
+        '<td class="dm-no">' + (s.no || '–') + '</td>' +
         '<td class="dm-name">' + esc(s.name) + (s.joined ? '' : ' <small class="dm-out">chưa vào lớp</small>') + '</td>' +
         '<td class="dm-auto">' + s.chuyenCan + '<i>/' + s.tongBai + '</i></td>' +
         '<td class="dm-auto dm-sao" title="Tuần này +' + ((s.sao && s.sao.week) || 0) + ' sao">' +
@@ -497,11 +499,11 @@
       if (!freeNames.length) return '';
       return '<select class="tc-link" data-user="' + esc(s.id) + '" aria-label="Gắn tên cho ' + esc(s.name) + '">' +
         '<option value="">Gắn với tên trong danh sách…</option>' +
-        freeNames.map(function (r) { return '<option value="' + esc(r.id) + '">' + esc(r.name) + '</option>'; }).join('') + '</select>';
+        freeNames.map(function (r) { return '<option value="' + esc(r.id) + '">' + (sttOf(r) ? sttOf(r) + '. ' : '') + esc(r.name) + '</option>'; }).join('') + '</select>';
     }
     var table = rows.length
-      ? '<div class="admin-table-wrap"><table class="admin-table tc-roster"><thead><tr><th>#</th><th>Học sinh</th><th>Tài khoản trên web</th><th>Học gần nhất</th><th></th></tr></thead><tbody>' +
-        rows.map(function (row, i) {
+      ? '<div class="admin-table-wrap"><table class="admin-table tc-roster"><thead><tr><th title="Số thứ tự trong sổ điểm danh">STT</th><th>Học sinh</th><th>Tài khoản trên web</th><th>Học gần nhất</th><th></th></tr></thead><tbody>' +
+        rows.map(function (row) {
           var s = row.s;
           var acc = s
             ? '<button type="button" class="tc-stu" data-stu="' + esc(s.id) + '">✅ ' + esc(s.name) + '</button><div class="tr-email">' + esc(s.email) + '</div>'
@@ -514,8 +516,8 @@
           }
           if (s) actions.push(moveSel(s, selClass));
           if (row.extra) actions.push(linkSel(s));
-          return '<tr class="' + (s ? '' : 'is-out') + (row.extra ? ' is-extra' : '') + '"><td class="tr-muted">' + (i + 1) + '</td>' +
-            '<td><b>' + esc(row.name) + '</b>' + (row.extra ? ' <span class="tc-extra">chưa có trong danh sách</span>' : '') + '</td>' +
+          return '<tr class="' + (s ? '' : 'is-out') + (row.extra ? ' is-extra' : '') + '"><td class="tc-stt">' + (row.r ? (sttOf(row.r) || '–') : '') + '</td>' +
+            '<td><b>' + esc(row.name) + '</b>' + (row.r && row.r.ma ? ' <span class="tr-muted tc-ma">' + esc(row.r.ma) + '</span>' : '') + (row.extra ? ' <span class="tc-extra">chưa có trong danh sách</span>' : '') + '</td>' +
             '<td>' + acc + '</td>' +
             '<td>' + (s && s.lastActive ? vnDate(new Date(s.lastActive).getTime()) : '—') + '</td>' +
             '<td><div class="tc-row-actions">' + actions.join('') + '</div></td></tr>';
@@ -529,10 +531,83 @@
         '<p class="tr-hint">Mỗi dòng 1 học sinh. Copy thẳng từ Excel cũng được (cột STT, lớp… tự bỏ). Tên viết HOA sẽ tự đổi thành "Nguyễn Văn An". Tên đã có sẽ bỏ qua.</p>' +
         '<textarea id="tcRosterText" rows="8" placeholder="1. Lương Kim Chi&#10;2. Phan Minh Thông&#10;…"></textarea>' +
         '<button type="button" class="btn btn-primary" id="tcRosterAdd">Thêm vào danh sách</button></details>' +
+      sttSection() +
       (none.length ? '<details class="tc-none"><summary>Tài khoản chưa vào lớp nào (' + none.length + ')</summary><ul>' +
         none.map(function (s) { return '<li><span>' + esc(s.name) + ' <span class="tr-muted">' + esc(s.email) + '</span></span>' + moveSel(s, null) + '</li>'; }).join('') +
         '</ul></details>' : '') +
     '</section>';
+  }
+
+  /* ---------- Danh so theo so diem danh cua co ----------
+     Co dan danh sach trong so (STT, ma hoc vien, ho ten) -> Xem truoc (khop voi ten tren web) -> Luu so thu tu.
+     May chu: POST /api/admin/roster/stt { classId, text, apply }. Khong xoa ten, khong go tai khoan.         */
+  var sttS = { classId: null, text: '', xem: null, loi: '', mo: false };
+  var CACH_KHOP = { 'ma': 'trùng mã HV', 'chinh-xac': 'đúng tên', 'bo-dau': 'khác dấu', 'dao-tu': 'đảo thứ tự chữ' };
+  function sttSection() {
+    if (sttS.classId !== selClass) sttS = { classId: selClass, text: '', xem: null, loi: '', mo: false };
+    var x = sttS.xem;
+    var h = '<details class="tc-none tc-paste tc-stt-o" id="tcSttO"' + (sttS.mo ? ' open' : '') + '><summary>🔢 Đánh số theo sổ</summary>' +
+      '<p class="tr-hint">Dán danh sách trong <b>sổ điểm danh</b> của cô: mỗi dòng <b>số thứ tự</b>, mã học viên (nếu có) và họ tên — copy thẳng từ Excel cũng được. ' +
+      'Màn điểm danh sẽ hiện “4. Nguyễn Văn An” và báo <b>số nào chưa quét</b>. Không xoá tên nào, không gỡ tài khoản nào.</p>' +
+      '<textarea id="tcSttText" rows="8" placeholder="1 HV000001 Nguyễn Văn An&#10;2 HV000002 Trần Thị Bình&#10;3. Lê Minh Châu&#10;…">' + esc(sttS.text) + '</textarea>' +
+      '<div class="tc-stt-nut"><button type="button" class="btn" id="tcSttXem">Xem trước</button>' +
+      (x && !x.conflicts.length ? '<button type="button" class="btn btn-primary" id="tcSttLuu">Lưu số thứ tự</button>' : '') + '</div>' +
+      (sttS.loi ? '<p class="tc-stt-loi">' + esc(sttS.loi) + '</p>' : '');
+    if (x) h += sttXemHtml(x);
+    return h + '</details>';
+  }
+  function sttXemHtml(x) {
+    var dong = x.matched.map(function (m) { return { stt: m.stt, ma: m.ma, so: m.tenSo, web: m.ten, m: m }; })
+      .concat(x['new'].map(function (n) { return { stt: n.stt, ma: n.ma, so: n.tenSo, web: '', moi: true, trung: n.trung }; }))
+      .sort(function (a, b) { return a.stt - b.stt; });
+    var trungStt = {};
+    x.conflicts.forEach(function (c) { trungStt[c.stt] = 1; });
+    var soTrung = x.matched.filter(function (m) { return m.trung; }).length;
+    var h = '<p class="tc-stt-tom"><b>' + x.matched.length + '</b> tên khớp · <b>' + x['new'].length + '</b> tên mới (sẽ thêm vào danh sách) · <b>' + x.notInBook.length + '</b> tên trên web không có trong sổ' +
+      (soTrung ? ' · <span class="tc-stt-canh">⚠ ' + soTrung + ' tên trùng nhau — kiểm tra lại</span>' : '') + '</p>';
+    if (x.conflicts.length) h += '<p class="tc-stt-loi">Số thứ tự bị trùng: ' + x.conflicts.map(function (c) { return '<b>' + c.stt + '</b> (' + c.ten.map(esc).join(', ') + ')'; }).join('; ') + '. Sửa trong ô dán rồi bấm Xem trước lại.</p>';
+    h += '<div class="admin-table-wrap"><table class="admin-table tc-stt-bang"><thead><tr><th>STT</th><th>Tên trong sổ</th><th>Tên trên web</th><th></th></tr></thead><tbody>' +
+      dong.map(function (d) {
+        var tt = d.moi ? '<span class="tc-stt-moi">➕ mới</span>' + (d.trung ? ' <span class="tc-stt-canh" title="Trùng tên với bạn khác — cô kiểm tra lại">⚠ trùng tên</span>' : '')
+          : d.m.trung ? '<span class="tc-stt-canh" title="Có 2 bạn cùng tên — khớp theo thứ tự cũ, cô kiểm tra lại">⚠ trùng tên</span>'
+          : '<span class="tc-stt-ok">✓ ' + esc(CACH_KHOP[d.m.cachKhop] || '') + '</span>';
+        return '<tr' + (trungStt[d.stt] ? ' class="is-loi"' : '') + '><td><b>' + d.stt + '</b></td><td>' + esc(d.so) + (d.ma ? ' <span class="tr-muted">' + esc(d.ma) + '</span>' : '') + '</td>' +
+          '<td>' + (d.moi ? '<span class="tr-muted">— chưa có, sẽ thêm</span>' : esc(d.web) + (d.m.coTk ? ' <span class="tr-muted">· có tài khoản</span>' : '')) + '</td><td>' + tt + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+    if (x.notInBook.length) {
+      h += '<p class="tr-hint"><b>Tên trên web không có trong sổ</b> (giữ nguyên, xếp cuối danh sách, không có số): ' +
+        x.notInBook.map(function (n) { return esc(n.ten) + (n.coTk ? ' (có tài khoản)' : ''); }).join(', ') + '. Nếu là cùng một bạn viết khác tên, sửa tên ở bảng trên rồi xem trước lại.</p>';
+    }
+    if (x.ignored && x.ignored.length) h += '<p class="tr-hint">Bỏ qua ' + x.ignored.length + ' dòng không có số thứ tự: ' + x.ignored.slice(0, 5).map(function (l) { return '“' + esc(l) + '”'; }).join(', ') + (x.ignored.length > 5 ? '…' : '') + '</p>';
+    return h;
+  }
+  function bindStt(box) {
+    var o = $('#tcSttO', box);
+    if (!o) return;
+    o.addEventListener('toggle', function () { sttS.mo = o.open; });
+    var ta = $('#tcSttText', box);
+    ta.addEventListener('input', function () { sttS.text = ta.value; });
+    $('#tcSttXem', box).addEventListener('click', function () {
+      sttS.text = ta.value;
+      if (!sttS.text.trim() || busy) return;
+      sttS.loi = '';
+      api('POST', '/api/admin/roster/stt', { classId: selClass, text: sttS.text, apply: false })
+        .then(function (d) { sttS.xem = d; render(); })
+        .catch(function (e) { sttS.xem = null; sttS.loi = e.message; render(); });
+    });
+    var luu = $('#tcSttLuu', box);
+    if (luu) luu.addEventListener('click', function () {
+      var x = sttS.xem;
+      if (busy || !x) return;
+      if (!window.confirm('Lưu số thứ tự theo sổ?\n' + x.matched.length + ' tên khớp được đánh số' + (x['new'].length ? ', thêm ' + x['new'].length + ' tên mới' : '') +
+        (x.notInBook.length ? ', ' + x.notInBook.length + ' tên không có trong sổ xếp cuối (không số)' : '') + '.')) return;
+      run(api('POST', '/api/admin/roster/stt', { classId: selClass, text: sttS.text, apply: true })).then(function (d) {
+        if (d && d.applied) {
+          sttS.xem = null; sttS.text = ''; sttS.mo = false; diemData = null;
+          alert('Đã đánh số ' + d.soKhop + ' tên' + (d.soMoi ? ', thêm ' + d.soMoi + ' tên mới' : '') + '. Màn điểm danh giờ hiện số thứ tự theo sổ.');
+        }
+      });
+    });
   }
 
   // ---------- Su kien ----------
@@ -552,6 +627,7 @@
       el.addEventListener('keydown', function (e) { if (e.key === 'Enter') el.blur(); });
     });
     bindDan(box);
+    bindStt(box);
     var lvSel = $('#tcLevel', box);
     if (lvSel) {
       // mac dinh: cap + bai ke tiep cua bai giao gan nhat cho lop dang chon

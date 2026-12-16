@@ -168,6 +168,8 @@ module.exports = function (app, o) {
     return { st, cls, roster };
   }
   const dangMo = (p) => !!p && !p.dong && p.day === homNay();
+  // So thu tu trong so diem danh cua co (= sort cua danh sach lop, giong sttCua o server.js); ten ngoai so (sort >= 1000) -> null
+  const stt = (r) => { const n = Number(r && r.sort); return Number.isInteger(n) && n >= 1 && n < 1000 ? n : null; };
   const soPhut = (v, d) => {
     const n = Math.round(Number(v));
     return Number.isFinite(n) && n >= 0 && n <= 240 ? n : d;
@@ -206,7 +208,7 @@ module.exports = function (app, o) {
     }));
     return {
       lop: { id: L.cls.id, name: L.cls.name },
-      roster: L.roster.map((r) => ({ id: r.id, name: r.name, coTk: !!r.userId })),
+      roster: L.roster.map((r) => ({ id: r.id, stt: stt(r), ma: r.ma || '', name: r.name, coTk: !!r.userId })),
       ngay: ngay.map((d) => {
         const p = phienNgay[d];
         return { day: d, qr: !!p, moMs: p ? p.moMs : 0, muonPhut: p ? p.muonPhut : null };
@@ -324,7 +326,7 @@ module.exports = function (app, o) {
     const ds = L.roster.map((r) => {
       const q = daQuet[r.id];
       const mark = vang[r.id] || '';
-      return { id: r.id, name: r.name, coTk: !!r.userId, quet: q ? { ms: q.ms, st: mark || 'co', nguon: q.nguon } : null, mark };
+      return { id: r.id, stt: stt(r), name: r.name, coTk: !!r.userId, quet: q ? { ms: q.ms, st: mark || 'co', nguon: q.nguon } : null, mark };
     });
     res.json({
       homNay: hom, now: Date.now(), lop: { id: L.cls.id, name: L.cls.name },
@@ -448,14 +450,14 @@ module.exports = function (app, o) {
         else if (tyLe >= 0.5) dh = 'jiayou';
         else dh = 'dengni';
       }
-      return { id: r.id, name: r.name, co, muon, vang, chuoi, chuoiMax, tyLe: Math.round(tyLe * 100), som: som[r.id] || 0, danhHieu: dh ? DANH_HIEU[dh] : null };
+      return { id: r.id, stt: r.stt, name: r.name, co, muon, vang, chuoi, chuoiMax, tyLe: Math.round(tyLe * 100), som: som[r.id] || 0, danhHieu: dh ? DANH_HIEU[dh] : null };
     }).sort((x, y) => y.co - x.co || x.muon - y.muon || y.chuoi - x.chuoi || x.name.localeCompare(y.name, 'vi'));
     let somMax = 0;
     hang.forEach((h, i) => { h.hang = i && h.co === hang[i - 1].co && h.muon === hang[i - 1].muon && h.chuoi === hang[i - 1].chuoi ? hang[i - 1].hang : i + 1; somMax = Math.max(somMax, h.som); });
     if (somMax >= 2) hang.forEach((h) => { if (h.som === somMax) h.som1 = SOM; });
     const hom = homNay();
     const coMatHomNay = b.ngay.some((n) => n.day === hom)
-      ? b.roster.filter((r) => { const s = b.o[r.id][hom]; return (s === 'co' || s === 'muon') && b.quetNgay[hom] && b.quetNgay[hom][r.id]; }).map((r) => ({ id: r.id, name: r.name }))
+      ? b.roster.filter((r) => { const s = b.o[r.id][hom]; return (s === 'co' || s === 'muon') && b.quetNgay[hom] && b.quetNgay[hom][r.id]; }).map((r) => ({ id: r.id, stt: r.stt, name: r.name }))
       : [];
     res.json({ lop: b.lop, pham, tu, den, soBuoi: N, hang, coMatHomNay, danhHieu: Object.values(DANH_HIEU).concat([SOM]) });
   }));

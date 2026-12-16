@@ -2669,7 +2669,7 @@
     }
     $('#lopBuildList').innerHTML = ds.map(function (r) {
       return '<div class="lop-build-row' + (r.build > 0 ? ' has' : '') + '" data-id="' + r.id + '">' +
-        '<span class="lop-build-no">' + r.no + '</span>' +
+        '<span class="lop-build-no">' + (r.no || '–') + '</span>' +
         '<span class="lop-build-name">' + esc(r.name) + '</span>' +
         '<span class="lop-build-sum">' + (r.build > 0 ? '+' + r.build : '') + '</span>' +
         '<button type="button" class="lop-build-minus" data-d="-1" title="Trừ 1 điểm">−</button>' +

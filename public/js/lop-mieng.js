@@ -238,7 +238,7 @@
         '<span class="lmi-gian"></span><label class="lmi-bky">Sắp xếp <select id="lmiSx"><option value="no">Theo số thứ tự</option><option value="ten">Theo tên</option><option value="cao">Điểm TB cao → thấp</option><option value="thap">Điểm TB thấp → cao</option><option value="it">Ít được gọi nhất</option></select></label></div>' +
       '<div class="lmi-bwrap"><table class="lmi-bt"><thead><tr><th>#</th><th>Họ tên</th><th>Số lần</th><th>Các lần chấm</th><th>TB</th><th>Gần nhất</th><th title="Số buổi vắng (có phép + không phép), từ trước đến nay">Vắng</th><th title="Điểm thưởng lớp tháng này">Điểm thưởng</th><th></th></tr></thead><tbody>' +
       (loc.length ? loc.map(function (r) {
-        return '<tr><td class="lmi-bt-so">' + (r.k.no || r.i + 1) + '</td><td class="lmi-bt-ten">' + tenHtml(r.k.name) + '</td><td>' + r.l.length + '</td>' +
+        return '<tr><td class="lmi-bt-so">' + (r.k.no || (S.src.indexOf('sv:') === 0 ? '–' : r.i + 1)) + '</td><td class="lmi-bt-ten">' + tenHtml(r.k.name) + '</td><td>' + r.l.length + '</td>' +
           '<td><span class="lmi-lan">' + (r.l.length ? r.l.map(function (x) { return '<i class="lmi-tb-' + loai(x.score) + '" title="' + ngay(x.ms) + '">' + x.score + '</i>'; }).join('') : '<small>—</small>') + '</span></td>' +
           '<td><b class="lmi-tbo lmi-tb-' + r.loai + '">' + so(r.tb) + '</b></td><td><small>' + (ngay(r.cuoi) || '—') + '</small></td>' +
           '<td title="Có phép ' + r.vcp + ' · Không phép ' + r.vkp + ' · Đi muộn ' + r.muon + '">' + (r.vang ? '<b>' + r.vang + '</b>' : '<small>0</small>') + (coMat(r.k.id) ? '' : ' <small class="lmi-vang-tag">hôm nay</small>') + '</td>' +
@@ -261,7 +261,7 @@
     for (var i = 1; i <= max; i++) dau.push('Lần ' + i);
     dau.push('Điểm TB', 'Xếp loại', 'Số buổi vắng', 'Điểm thưởng tháng này');
     var dong = [dau.map(q).join(',')].concat(rows.map(function (r) {
-      var c = [r.k.no || r.i + 1, r.k.name, r.l.length];
+      var c = [r.k.no || (S.src.indexOf('sv:') === 0 ? '' : r.i + 1), r.k.name, r.l.length];
       for (var j = 0; j < max; j++) c.push(r.l[j] ? r.l[j].score : '');
       c.push(r.tb == null ? '' : r.tb, r.tb == null ? 'Chưa kiểm tra' : TEN_LOAI[r.loai].replace(/\s*\(.*$/, ''), r.vang, r.thuong);
       return c.map(q).join(',');

@@ -312,6 +312,16 @@
 .tc-stu.is-out { color: var(--color-gray-500); cursor: default; font-weight: 400; }
 .tc-paste textarea { width: 100%; margin: var(--space-2) 0; padding: 10px 12px; border: 1px solid var(--color-gray-200, #e6e2da); border-radius: var(--radius-md); font: inherit; font-size: 0.92rem; resize: vertical; }
 .tc-paste[open] summary { margin-bottom: var(--space-2); }
+/* Danh so theo so diem danh (admin-classes.js sttSection) */
+.tc-stt { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--color-gray-600); }
+.tc-ma { font-size: 0.78rem; font-weight: 500; }
+.tc-stt-nut { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.tc-stt-tom { margin: var(--space-3) 0 var(--space-2); font-size: 0.92rem; }
+.tc-stt-loi { margin: var(--space-2) 0; padding: 8px 12px; border-radius: var(--radius-md); background: #fdebe7; color: var(--color-red-600); font-size: 0.9rem; }
+.tc-stt-ok { color: #2f8a57; font-weight: 600; font-size: 0.85rem; white-space: nowrap; }
+.tc-stt-moi { color: #1f6fb2; font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
+.tc-stt-canh { color: var(--color-gold-600); font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
+.tc-stt-bang tr.is-loi td { background: #fdebe7; }
 .tc-session { display: inline-block; font-size: 0.78rem; font-weight: 800; color: #fff; background: var(--color-red-600); border-radius: var(--radius-pill); padding: 1px 9px; margin-right: 4px; vertical-align: middle; }
 .tc-parts { margin-top: var(--space-2); padding-top: var(--space-2); border-top: 1px dashed var(--color-gray-100); }
 .tc-check input[type="radio"] { width: auto; min-height: 0; accent-color: var(--color-red-600); }

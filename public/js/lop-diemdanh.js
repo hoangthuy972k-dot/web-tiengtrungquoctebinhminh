@@ -223,7 +223,7 @@
     if (P.loi) { el.innerHTML = '<p class="ddn-trong">' + esc(P.loi) + '</p>'; veDem(); return; }
     el.innerHTML = P.kids.map(function (k, i) {
       var s = trangThai(P.src, k.id);
-      return '<div class="ddn-hs is-' + s + '" data-hs="' + esc(k.id) + '"><span class="ddn-so">' + (k.no || i + 1) + '</span><b class="ddn-ten">' + esc(k.name) + '</b>' +
+      return '<div class="ddn-hs is-' + s + '" data-hs="' + esc(k.id) + '"><span class="ddn-so" title="Số thứ tự trong sổ">' + (P.src.indexOf('sv:') === 0 ? (k.no || '–') : i + 1) + '</span><b class="ddn-ten">' + esc(k.name) + '</b>' +
         '<span class="ddn-chon" role="radiogroup" aria-label="' + esc(k.name) + '">' + ST.map(function (x) {
           return '<button type="button" role="radio" aria-checked="' + (s === x[0]) + '" class="ddn-st ddn-st-' + x[0] + (s === x[0] ? ' on' : '') + '" data-st="' + x[0] + '" data-id="' + esc(k.id) + '" title="' + x[1] + '">' + NGAN[x[0]] + '</button>';
         }).join('') + '</span></div>';

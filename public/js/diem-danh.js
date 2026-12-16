@@ -46,6 +46,9 @@
     $('#ddDoiLop').hidden = man !== 'lop';
     if (man !== 'lop') $('#ddTieuDe').textContent = 'Điểm danh QR';
   }
+  // So thu tu trong so diem danh cua co (STT cua danh sach lop): "4. " — ten ngoai so khong co so
+  function soTen(h) { return h && h.stt ? h.stt + '. ' : ''; }
+  function sttHtml(h) { return h && h.stt ? '<span class="dd-stt">' + h.stt + '.</span> ' : ''; }
   function gio(ms) { var d = new Date(ms); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
   function pad(x) { return (x < 10 ? '0' : '') + x; }
   function ngayNgan(k) { var d = new Date(k + 'T00:00:00Z'); return THU[d.getUTCDay()] + ' ' + d.getUTCDate() + '/' + (d.getUTCMonth() + 1); }
@@ -194,17 +197,18 @@
     $('#ddDaDem').textContent = da.length + '/' + d.ds.length + ' em';
     $('#ddChuaDem').textContent = chua.length ? chua.length + ' em' : '';
     $('#ddDaTrong').hidden = da.length > 0;
-    $('#ddDaQuet').innerHTML = da.map(function (h, i) {
+    $('#ddDaQuet').innerHTML = da.map(function (h) {
       var st = h.quet.st;
       var chip = st === 'muon' ? '<span class="dd-chip muon">Muộn</span>' : st === 'co' ? '<span class="dd-chip mo">' + (h.quet.nguon === 'tay' ? 'Cô điểm hộ' : 'Có mặt') + '</span>' : '<span class="dd-chip vang">' + esc(CHU[st] || st) + '</span>';
-      return '<li><span class="so">' + (i + 1) + '</span><span class="ten">' + esc(h.name) + '</span><span>' + chip + ' <time>' + gio(h.quet.ms) + '</time></span>' +
+      return '<li><span class="so" title="Số thứ tự trong sổ">' + (h.stt || '–') + '</span><span class="ten">' + esc(h.name) + '</span><span>' + chip + ' <time>' + gio(h.quet.ms) + '</time></span>' +
         (p ? '<button type="button" data-bo="' + esc(h.id) + '" title="Bỏ điểm danh của ' + esc(h.name) + '" aria-label="Bỏ điểm danh của ' + esc(h.name) + '">✕</button>' : '<span></span>') + '</li>';
     }).join('');
     $('#ddChua').innerHTML = chua.map(function (h) {
       var m = h.mark ? ' <small>' + esc(CHU[h.mark]) + '</small>' : '';
-      return '<button type="button" class="' + (h.mark || '') + '" data-hs="' + esc(h.id) + '"' + (p ? '' : ' disabled') + '>' + (h.coTk ? '' : '⚠ ') + esc(h.name) + m + '</button>';
+      return '<button type="button" class="' + (h.mark || '') + '" data-hs="' + esc(h.id) + '"' + (p ? '' : ' disabled') + '>' + (h.coTk ? '' : '⚠ ') + sttHtml(h) + '<span class="ten">' + esc(h.name) + '</span>' + m + '</button>';
     }).join('') || '<p class="dd-goi-y">Cả lớp đã điểm danh 🎉</p>';
     $('#ddDanhVangO').hidden = !p || mo || !chua.some(function (h) { return !h.mark; });
+    veThieu(p, chua);
     // ten vua quet (chieu bang)
     var moi = [];
     da.forEach(function (h) { if (!T.biet[h.id]) { T.biet[h.id] = 1; moi.push(h); } });
@@ -213,12 +217,24 @@
       moi.forEach(function (h) {
         var s = document.createElement('span');
         if (h.quet.st === 'muon') s.className = 'muon';
-        s.textContent = '🎉 ' + tenGoi(h.name);
+        s.innerHTML = '🎉 ' + (h.stt ? '<b class="stt">' + h.stt + '</b> ' : '') + '<span class="ten">' + esc(tenGoi(h.name)) + '</span>';
         o.insertBefore(s, o.firstChild);
       });
       while (o.children.length > 6) o.removeChild(o.lastChild);
     }
     T.daVeLanDau = true;
+  }
+  // Dong "Chua quet: so 3, 7, 12" (chi so, khong ten) — co nhin la danh vao so; van hien khi bat "An ten khi chieu"
+  function veThieu(p, chua) {
+    var o = $('#ddThieu');
+    if (!p) { o.hidden = true; return; }
+    o.hidden = false;
+    if (!chua.length) { o.className = 'dd-thieu du'; o.textContent = '✓ Đủ cả lớp'; return; }
+    var so = chua.filter(function (h) { return h.stt; }).map(function (h) { return h.stt; }).sort(function (a, b) { return a - b; });
+    var khong = chua.length - so.length;
+    o.className = 'dd-thieu';
+    o.innerHTML = '<span class="nhan">Chưa quét:</span> ' + (so.length ? 'số <b>' + so.join(', ') + '</b>' : '') +
+      (khong ? '<small>' + khong + ' em chưa có số trong sổ</small>' : '');
   }
   // "Nguyen Thi Thu Ha" -> "Thu Ha" (chieu bang gon)
   function tenGoi(ten) { var p = String(ten).trim().split(/\s+/); return p.length > 2 ? p.slice(-2).join(' ') : ten; }
@@ -261,7 +277,7 @@
     var h = (T.hom && T.hom.ds || []).filter(function (x) { return x.id === id; })[0];
     if (!h) return;
     var root = $('#ddHop');
-    root.innerHTML = '<div class="dd-hop-nen"><div class="dd-hop" role="dialog" aria-modal="true" aria-labelledby="ddHoTen"><h3 id="ddHoTen">Điểm danh hộ: ' + esc(h.name) + '</h3><p>Dùng khi em có mặt nhưng không quét được (không mang điện thoại, chưa có tài khoản…).</p>' +
+    root.innerHTML = '<div class="dd-hop-nen"><div class="dd-hop" role="dialog" aria-modal="true" aria-labelledby="ddHoTen"><h3 id="ddHoTen">Điểm danh hộ: ' + esc(soTen(h) + h.name) + '</h3><p>Dùng khi em có mặt nhưng không quét được (không mang điện thoại, chưa có tài khoản…).</p>' +
       '<div class="dd-hop-nut"><button type="button" class="dd-nut" data-k="">Huỷ</button><button type="button" class="dd-nut" data-k="muon">Đến muộn</button><button type="button" class="dd-nut dd-nut-chinh" data-k="co">✓ Có mặt</button></div></div></div>';
     var dong = function () { root.innerHTML = ''; };
     $('.dd-hop-nen').addEventListener('click', function (e) {
@@ -277,7 +293,7 @@
   function boDiemDanh(id) {
     var h = (T.hom && T.hom.ds || []).filter(function (x) { return x.id === id; })[0];
     if (!h) return;
-    hop('Bỏ điểm danh?', 'Bỏ lượt điểm danh hôm nay của ' + h.name + ' (ví dụ quét nhầm). Em có thể quét lại khi điểm danh còn mở.', 'Bỏ điểm danh', function () {
+    hop('Bỏ điểm danh?', 'Bỏ lượt điểm danh hôm nay của ' + soTen(h) + h.name + ' (ví dụ quét nhầm). Em có thể quét lại khi điểm danh còn mở.', 'Bỏ điểm danh', function () {
       delete T.biet[id];
       api('POST', '/api/diem-danh/tay', { classId: T.lop.id, rosterId: id, st: 'xoa' }).then(taiHom).catch(function (e) { thongBao(e.message); });
     }, 'dd-nut-do');
@@ -301,9 +317,9 @@
       var h = '<div class="dd-bang-o"><table class="dd-bang"><thead><tr><th>STT</th><th class="ten">Họ tên</th>' +
         d.ngay.map(function (n) { return '<th scope="col" title="' + (n.qr ? 'Điểm danh QR' + (n.moMs ? ', mở lúc ' + gio(n.moMs) : '') : 'Điểm danh ở Chế độ lớp học') + '">' + (n.qr ? '📱<br>' : '') + esc(ngayNgan(n.day)) + '</th>'; }).join('') +
         '<th>Có mặt</th><th>Muộn</th><th>Vắng P</th><th>Vắng KP</th></tr></thead><tbody>';
-      d.roster.forEach(function (r, i) {
+      d.roster.forEach(function (r) {
         var t = tong[r.id];
-        h += '<tr><td>' + (i + 1) + '</td><th scope="row" class="ten" title="' + esc(r.name) + '">' + esc(r.name) + '</th>' +
+        h += '<tr><td>' + (r.stt || '–') + '</td><th scope="row" class="ten" title="' + esc(r.name) + '">' + esc(r.name) + '</th>' +
           d.ngay.map(function (n) {
             var s = d.o[r.id][n.day] || '';
             var g = d.gio[r.id] && d.gio[r.id][n.day];
@@ -329,10 +345,11 @@
     var d = T.ls;
     if (!d || !d.ngay.length) { thongBao('Chưa có buổi điểm danh nào để xuất trong khoảng này.'); return; }
     var tong = tinhTong(d);
-    var dong = [['STT', 'Họ tên'].concat(d.ngay.map(function (n) { var x = n.day.split('-'); return x[2] + '/' + x[1] + '/' + x[0]; }), ['Số buổi có mặt', 'Tổng số buổi', 'Muộn', 'Vắng P', 'Vắng KP', 'Chưa quét'])];
-    d.roster.forEach(function (r, i) {
+    var coMa = d.roster.some(function (r) { return r.ma; });
+    var dong = [['STT'].concat(coMa ? ['Mã HV'] : [], ['Họ tên']).concat(d.ngay.map(function (n) { var x = n.day.split('-'); return x[2] + '/' + x[1] + '/' + x[0]; }), ['Số buổi có mặt', 'Tổng số buổi', 'Muộn', 'Vắng P', 'Vắng KP', 'Chưa quét'])];
+    d.roster.forEach(function (r) {
       var t = tong[r.id];
-      dong.push([i + 1, r.name].concat(d.ngay.map(function (n) { return CHU[d.o[r.id][n.day] || '']; }), [t.co + t.muon, d.ngay.length, t.muon, t.vcp, t.vkp, t.chua]));
+      dong.push([r.stt || ''].concat(coMa ? [r.ma || ''] : [], [r.name]).concat(d.ngay.map(function (n) { return CHU[d.o[r.id][n.day] || '']; }), [t.co + t.muon, d.ngay.length, t.muon, t.vcp, t.vkp, t.chua]));
     });
     var csv = '﻿' + dong.map(function (r) {
       return r.map(function (v) { v = String(v == null ? '' : v); return /[",;\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(',');
@@ -363,11 +380,11 @@
       var h = '<p class="dd-goi-y">' + d.soBuoi + ' buổi học' + (d.tu ? ' từ ' + ngayNgan(d.tu) : '') + ' đến ' + ngayNgan(d.den) + '. Xếp theo số buổi có mặt, ít muộn hơn, chuỗi có mặt liên tiếp dài hơn.</p>';
       h += '<div class="dd-buc">' + thu.map(function (x, i) {
         if (!x) return '<div></div>';
-        return '<div class="' + lop[i] + '"><span class="vuong" aria-hidden="true">' + vuong[i] + '</span><span class="ten">' + esc(x.name) + '</span>' + veDanhHieu(x.danhHieu) +
+        return '<div class="' + lop[i] + '"><span class="vuong" aria-hidden="true">' + vuong[i] + '</span><span class="ten">' + sttHtml(x) + esc(x.name) + '</span>' + veDanhHieu(x.danhHieu) +
           '<span class="dd-chip mo">' + x.co + '/' + d.soBuoi + ' buổi</span><div class="bac">' + x.hang + '</div></div>';
       }).join('') + '</div>';
       h += '<ol class="dd-xh">' + d.hang.map(function (x) {
-        return '<li><span class="hang">' + x.hang + '</span><span class="ten">' + esc(x.name) + (x.som1 ? '<span class="dd-som" title="' + esc(x.som1.mo) + '">' + esc(x.som1.zh + ' · ' + x.som1.vi) + '</span>' : '') +
+        return '<li><span class="hang">' + x.hang + '</span><span class="ten">' + sttHtml(x) + esc(x.name) + (x.som1 ? '<span class="dd-som" title="' + esc(x.som1.mo) + '">' + esc(x.som1.zh + ' · ' + x.som1.vi) + '</span>' : '') +
           '<small>' + x.tyLe + '% buổi có mặt' + (x.chuoi >= 2 ? ' · 🔥 ' + x.chuoi + ' buổi liền' : '') + '</small></span>' + veDanhHieu(x.danhHieu) +
           '<span class="so"><span class="dd-chip mo">✓ ' + x.co + '</span>' + (x.muon ? '<span class="dd-chip muon">Muộn ' + x.muon + '</span>' : '') + (x.vang ? '<span class="dd-chip vang">Vắng ' + x.vang + '</span>' : '') + '</span></li>';
       }).join('') + '</ol>';

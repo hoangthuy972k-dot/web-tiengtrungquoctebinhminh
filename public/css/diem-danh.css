@@ -141,7 +141,17 @@ html[data-theme="dark"] .dd-tabs button[aria-selected="true"] { background: var(
 .dd-da li time { color: var(--dd-phu); font-variant-numeric: tabular-nums; font-size: 0.9rem; }
 .dd-da li button { border: none; background: none; color: var(--dd-phu); min-width: 36px; min-height: 36px; border-radius: 8px; }
 .dd-da li button:hover { background: var(--dd-xam-nhat); color: var(--dd-do); }
-.dd-an-ten .dd-da .ten, .dd-an-ten .dd-moi span, .dd-an-ten .dd-chua button { filter: blur(7px); }
+/* An ten khi chieu: chi lam mo TEN — so thu tu trong so van doc duoc */
+.dd-an-ten .dd-da .ten, .dd-an-ten .dd-moi .ten, .dd-an-ten .dd-chua button .ten { filter: blur(7px); }
+.dd-stt { font-weight: 800; color: var(--dd-phu); font-variant-numeric: tabular-nums; }
+.dd-chua button .dd-stt { color: var(--dd-xanh); }
+.dd-moi .stt { font-variant-numeric: tabular-nums; }
+/* "Chua quet: so 3, 7, 12" duoi 3 o dem — chu to de doc tu cuoi lop */
+.dd-thieu { margin: 0; width: 100%; max-width: 760px; padding: 10px 16px; border-radius: 16px; background: var(--dd-xam-nhat); border: 2px dashed var(--dd-o); font-size: clamp(1.15rem, 2.2vw, 1.6rem); font-weight: 700; line-height: 1.35; }
+.dd-thieu .nhan { color: var(--dd-phu); }
+.dd-thieu b { font-size: 1.25em; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; color: var(--dd-do); }
+.dd-thieu small { display: block; font-size: 0.62em; font-weight: 600; color: var(--dd-phu); }
+.dd-thieu.du { background: var(--dd-xanh-nhat); border-style: solid; border-color: var(--dd-xanh); color: var(--dd-xanh); }
 .dd-chua { display: flex; flex-wrap: wrap; gap: 8px; }
 .dd-chua button { min-height: 44px; padding: 6px 14px; border-radius: 12px; border: 2px dashed var(--dd-o); background: var(--dd-giay); font-weight: 600; }
 .dd-chua button:hover { border-style: solid; border-color: var(--dd-xanh); }
@@ -161,6 +171,7 @@ html[data-theme="dark"] .dd-tabs button[aria-selected="true"] { background: var(
 .dd-qr-o:fullscreen .dd-url { font-size: clamp(1.1rem, 2.4vh, 1.6rem); }
 .dd-qr-o:fullscreen .dd-so-lon { max-width: 900px; }
 .dd-qr-o:fullscreen .dd-so-lon b { font-size: clamp(2.6rem, 7vh, 4.6rem); }
+.dd-qr-o:fullscreen .dd-thieu { max-width: 1100px; font-size: clamp(1.5rem, 4vh, 2.6rem); }
 .dd-qr-o:fullscreen .dd-moi span { font-size: 1.3rem; }
 .dd-qr-o:fullscreen .dd-muon { display: none; }
 

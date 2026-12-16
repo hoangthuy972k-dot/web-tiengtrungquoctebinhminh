@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kiểm tra loa đọc tiếng Trung · Hi Hán</title>
+<style>
+  body { margin: 0; font-family: 'Be Vietnam Pro', system-ui, sans-serif; background: #fdfbf7; color: #3a2e2d; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 40px; }
+  h1 { font-size: 1.35rem; margin: 0 0 6px; }
+  p { line-height: 1.5; }
+  .nut { display: block; width: 100%; min-height: 52px; margin: 12px 0 4px; border: 2px solid #2b1d3a; border-radius: 14px;
+    background: #fff; font: inherit; font-size: 1.05rem; font-weight: 600; cursor: pointer; }
+  .nut.chinh { background: #c84b31; color: #fff; }
+  .kq { min-height: 1.4em; font-weight: 600; }
+  .ok { color: #23803d; } .hong { color: #b3261e; }
+  pre { white-space: pre-wrap; word-break: break-word; background: #f3ede2; border-radius: 12px; padding: 12px; font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🔊 Kiểm tra loa đọc tiếng Trung</h1>
+  <p>Bấm lần lượt 3 nút, xem máy có đọc 你好 không. Xong chụp màn hình gửi cô nhé.</p>
+
+  <button class="nut" id="b1" type="button">1. Đọc 你好 bằng giọng của điện thoại</button>
+  <div class="kq" id="k1"></div>
+  <button class="nut" id="b2" type="button">2. Phát 你好 bằng file âm thanh của web</button>
+  <div class="kq" id="k2"></div>
+  <button class="nut" id="b3" type="button">3. Đọc 你好 như trong bài học</button>
+  <div class="kq" id="k3"></div>
+
+  <button class="nut chinh" id="b4" type="button">Nút 1 im lặng, nút 2 có tiếng? Bấm vào đây để luôn đọc bằng file</button>
+  <div class="kq" id="k4"></div>
+
+  <pre id="tt"></pre>
+</main>
+<script src="/js/doc-zh.js"></script>
+<script src="/js/thu-loa.js"></script>
+</body>
+</html>

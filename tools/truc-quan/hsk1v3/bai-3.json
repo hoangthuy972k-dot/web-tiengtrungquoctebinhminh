@@ -1,0 +1,435 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh nơi nổi tiếng, chạm một ảnh rồi chạm tên nước (hoặc tiếng) hợp với ảnh đó.",
+    "goiY": "chọn tên nước / tiếng đúng cho mỗi ảnh",
+    "nhanTen": "Tên",
+    "khen": "🎉 Đúng hết! Em biết người ta đến từ nước nào rồi!",
+    "mon": [
+      {
+        "anh": "truong-thanh",
+        "ten": "中国",
+        "giai": "Vạn Lý Trường Thành — công trình nổi tiếng nhất của 中国 Zhōngguó (Trung Quốc)."
+      },
+      {
+        "anh": "eiffel",
+        "ten": "法国",
+        "giai": "Tháp Eiffel ở Paris, thủ đô nước 法国 Fǎguó (Pháp) — quê của Bạch Gia Nguyệt."
+      },
+      {
+        "anh": "chua-thai",
+        "ten": "泰国",
+        "giai": "Chùa Wat Arun bên sông ở Bangkok — 泰国 Tàiguó (Thái Lan)."
+      },
+      {
+        "anh": "chu-han",
+        "ten": "中文",
+        "giai": "Chữ Hán viết bằng bút lông — đó là 中文 Zhōngwén: tiếng Trung."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "中国",
+        "人"
+      ],
+      "anh": [
+        {
+          "anh": "truong-thanh",
+          "chu": "中国 — Vạn Lý Trường Thành"
+        }
+      ],
+      "cum": {
+        "中国": [
+          "中国人",
+          "中国老师"
+        ],
+        "人": [
+          "法国人",
+          "哪国人"
+        ]
+      },
+      "vd": {
+        "中国": [
+          "我是中国人。"
+        ],
+        "人": [
+          [
+            "白家月是法国人。",
+            "Bạch Gia Nguyệt là người Pháp."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "法国",
+        "泰国"
+      ],
+      "anh": [
+        {
+          "anh": "eiffel",
+          "chu": "法国 — tháp Eiffel"
+        },
+        {
+          "anh": "chua-thai",
+          "chu": "泰国 — chùa Wat Arun"
+        }
+      ],
+      "cum": {
+        "法国": [
+          "法国学生"
+        ],
+        "泰国": [
+          "泰国人"
+        ]
+      },
+      "vd": {
+        "法国": [
+          "我是法国人。"
+        ],
+        "泰国": [
+          "她也是泰国人。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "中文",
+        "的"
+      ],
+      "anh": [
+        {
+          "anh": "chu-han",
+          "chu": "中文 — chữ Hán"
+        }
+      ],
+      "cum": {
+        "中文": [
+          "中文名字",
+          "中文老师"
+        ],
+        "的": [
+          "我的名字",
+          "老师的名字"
+        ]
+      },
+      "vd": {
+        "中文": [
+          [
+            "你的中文名字是什么？",
+            "Tên tiếng Trung của bạn là gì?"
+          ]
+        ],
+        "的": [
+          "我的中文老师也是中国人。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "这",
+        "谁"
+      ],
+      "cum": {
+        "谁": [
+          "谁的"
+        ]
+      },
+      "vd": {
+        "这": [
+          [
+            "这是我们的老师。",
+            "Đây là cô giáo của chúng tôi."
+          ]
+        ],
+        "谁": [
+          "这是谁？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "女朋友",
+        "她"
+      ],
+      "anh": [
+        {
+          "anh": "nam-tay",
+          "chu": "女朋友 — nắm tay bạn gái"
+        }
+      ],
+      "cum": {
+        "女朋友": [
+          "女朋友的名字"
+        ],
+        "她": [
+          "她的名字"
+        ]
+      },
+      "vd": {
+        "女朋友": [
+          "这是我女朋友。"
+        ],
+        "她": [
+          [
+            "她是我姐姐，她不太忙。",
+            "Cô ấy là chị gái tôi, chị ấy không bận lắm."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "哪",
+        "国"
+      ],
+      "cum": {
+        "哪": [
+          "哪国",
+          "是哪国人"
+        ],
+        "国": [
+          "中国",
+          "泰国"
+        ]
+      },
+      "vd": {
+        "哪": [
+          "你女朋友是哪国人？"
+        ],
+        "国": [
+          [
+            "王老师是哪国人？——中国人。",
+            "Cô Vương là người nước nào? — Người Trung Quốc."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "喂",
+        "姐姐"
+      ],
+      "anh": [
+        {
+          "anh": "goi-dien",
+          "chu": "喂！— a lô, gọi điện"
+        }
+      ],
+      "cum": {
+        "姐姐": [
+          "姐姐的名字"
+        ]
+      },
+      "vd": {
+        "喂": [
+          "喂，一飞！",
+          [
+            "喂，你好！我是李文。",
+            "A lô, xin chào! Mình là Lý Văn."
+          ]
+        ],
+        "姐姐": [
+          [
+            "我姐姐工作很忙。",
+            "Chị gái tôi làm việc rất bận."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "工作",
+        "忙"
+      ],
+      "anh": [
+        {
+          "anh": "ban-lam-viec",
+          "chu": "工作很忙 — việc nhiều quá"
+        }
+      ],
+      "cum": {
+        "工作": [
+          "我的工作",
+          "姐姐的工作"
+        ],
+        "忙": [
+          "很忙",
+          "太忙了"
+        ]
+      },
+      "vd": {
+        "工作": [
+          "你工作还忙吗？"
+        ],
+        "忙": [
+          "你也很忙吗？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "还",
+        "太"
+      ],
+      "cum": {
+        "还": [
+          "还好",
+          "还是学生"
+        ],
+        "太": [
+          "太好了",
+          "太高兴了"
+        ]
+      },
+      "vd": {
+        "还": [
+          "对，还很忙。"
+        ],
+        "太": [
+          "我不太忙。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "吗",
+        "对"
+      ],
+      "cum": {
+        "吗": [
+          "好吗",
+          "是吗"
+        ],
+        "对": [
+          "不对",
+          "对了"
+        ]
+      },
+      "vd": {
+        "吗": [
+          [
+            "你认识她吗？",
+            "Bạn có quen cô ấy không?"
+          ]
+        ],
+        "对": [
+          [
+            "你是陈天中吗？——对，我是。",
+            "Bạn là Trần Thiên Trung phải không? — Đúng, là mình."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "我们",
+        "想"
+      ],
+      "cum": {
+        "我们": [
+          "我们的老师",
+          "我们同学"
+        ],
+        "想": [
+          [
+            "很想你",
+            "rất nhớ bạn"
+          ]
+        ]
+      },
+      "vd": {
+        "我们": [
+          "我们很想你。"
+        ],
+        "想": [
+          "我也想你们。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "李文",
+        "白家月"
+      ],
+      [
+        "安妮",
+        "陈天中"
+      ],
+      [
+        "王一雪",
+        "王一飞"
+      ]
+    ],
+    "anh": [
+      null,
+      null,
+      {
+        "anh": "goi-dien",
+        "chu": "喂！— gọi video cho em trai"
+      }
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "truong-thanh",
+      "tacPham": "Great Wall of China July 2006",
+      "tacGia": "Nicolas Perrault III",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=11726877"
+    },
+    {
+      "anh": "eiffel",
+      "tacPham": "Paris 75007 Champ-de-Mars lawn 20170526 Eiffel Tower (2)",
+      "tacGia": "xiquinhosilva from Cacau",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=67416699"
+    },
+    {
+      "anh": "chua-thai",
+      "tacPham": "Wat Arun from Chao Phraya River",
+      "tacGia": "Diliff",
+      "giayPhep": "CC BY 2.5",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.5/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=332534"
+    },
+    {
+      "anh": "chu-han",
+      "tacPham": "HK 中環 Central 香港大會堂 City Hall high block Exhibition Gallery Chinese Calligraphy painting art November 2020 SS2 07",
+      "tacGia": "Menayi Angsahua NOVAS",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=97086324"
+    },
+    {
+      "anh": "nam-tay",
+      "tacPham": "Adult couple holding hands",
+      "tacGia": "Alice Donovan Rouse (@alicekat)",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=79267061"
+    },
+    {
+      "anh": "goi-dien",
+      "tacPham": "Hand-smartphone-technology-calling",
+      "tacGia": "Không rõ tác giả",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=41823380"
+    },
+    {
+      "anh": "ban-lam-viec",
+      "tacPham": "Part of my messy desk (430672681)",
+      "tacGia": "Mack Male from Edmonton, AB, Canada",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=109571044"
+    }
+  ]
+}

@@ -1,0 +1,458 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ hợp với ảnh đó.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Đúng hết! Cuối tuần của em có đủ sách, ti vi và cún con rồi!",
+    "mon": [
+      {
+        "anh": "cho-con",
+        "ten": "狗",
+        "giai": "Chú cún con — 狗 gǒu: con chó (一只小狗)."
+      },
+      {
+        "anh": "ti-vi",
+        "ten": "电视",
+        "giai": "Chiếc ti vi đặt trên kệ — 电视 diànshì; xem ti vi là 看电视."
+      },
+      {
+        "anh": "ghe",
+        "ten": "椅子",
+        "giai": "Cái ghế để ngồi — 椅子 yǐzi."
+      },
+      {
+        "anh": "sach",
+        "ten": "书",
+        "giai": "Chồng sách — 书 shū; đếm sách dùng 本: 一本书."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "前边",
+        "家"
+      ],
+      "anh": [
+        {
+          "anh": "/images/truc-quan/hsk1v3/bai-7/rap-phim.webp",
+          "chu": "一家电影院 — một rạp chiếu phim"
+        }
+      ],
+      "cum": {
+        "前边": [
+          "学校前边",
+          "前边有"
+        ],
+        "家": [
+          [
+            "一家电影院",
+            "một rạp chiếu phim"
+          ],
+          [
+            "一家书店",
+            "một hiệu sách"
+          ]
+        ]
+      },
+      "vd": {
+        "前边": [
+          "学校前边有一家电影院。"
+        ],
+        "家": [
+          [
+            "那家饭店的饺子很好吃。",
+            "Sủi cảo của nhà hàng kia rất ngon."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "边",
+        "外边"
+      ],
+      "cum": {
+        "边": [
+          "前边",
+          "那边"
+        ],
+        "外边": [
+          "家外边",
+          "在外边"
+        ]
+      },
+      "vd": {
+        "边": [
+          [
+            "你的书在那边。",
+            "Sách của bạn ở bên kia."
+          ]
+        ],
+        "外边": [
+          "我们七点在电影院外边见，好吗？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "那",
+        "那个"
+      ],
+      "cum": {
+        "那": [
+          "那本书",
+          "那边"
+        ],
+        "那个": [
+          "那个人",
+          "那个书店"
+        ]
+      },
+      "vd": {
+        "那": [
+          "那是谁的书？"
+        ],
+        "那个": [
+          "我们晚上去那个电影院看电影吧。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "椅子",
+        "上"
+      ],
+      "anh": [
+        {
+          "anh": "ghe",
+          "chu": "椅子 — cái ghế"
+        }
+      ],
+      "cum": {
+        "椅子": [
+          "一个椅子"
+        ],
+        "上": [
+          "桌子上",
+          "椅子上"
+        ]
+      },
+      "vd": {
+        "椅子": [
+          [
+            "房间里有两个椅子。",
+            "Trong phòng có hai cái ghế."
+          ]
+        ],
+        "上": [
+          "椅子上有一本中文书。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "第",
+        "本"
+      ],
+      "cum": {
+        "第": [
+          "第一",
+          "第二"
+        ],
+        "本": [
+          "一本书",
+          "这本书"
+        ]
+      },
+      "vd": {
+        "第": [
+          "这是我的第二本中文书。"
+        ],
+        "本": [
+          [
+            "我想买两本中文书。",
+            "Tôi muốn mua hai quyển sách tiếng Trung."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "书",
+        "读书"
+      ],
+      "anh": [
+        {
+          "anh": "sach",
+          "chu": "书 — sách"
+        }
+      ],
+      "cum": {
+        "书": [
+          "中文书",
+          "我的书"
+        ],
+        "读书": [
+          "喜欢读书",
+          "在家读书"
+        ]
+      },
+      "vd": {
+        "书": [
+          [
+            "这本书真好看！",
+            "Quyển sách này hay thật!"
+          ]
+        ],
+        "读书": [
+          "我白天在家里读书。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "学习",
+        "白天"
+      ],
+      "cum": {
+        "学习": [
+          "学习中文",
+          "在学校学习"
+        ],
+        "白天": [
+          "白天上课",
+          "白天工作"
+        ]
+      },
+      "vd": {
+        "学习": [
+          "我明天上午在学校学习。"
+        ],
+        "白天": [
+          [
+            "白天我很忙，晚上休息。",
+            "Ban ngày tôi rất bận, buổi tối thì nghỉ."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "做",
+        "玩"
+      ],
+      "cum": {
+        "做": [
+          "做什么"
+        ],
+        "玩": [
+          "和朋友玩",
+          "喜欢玩"
+        ]
+      },
+      "vd": {
+        "做": [
+          "明天星期六，你做什么？"
+        ],
+        "玩": [
+          [
+            "星期天你想去哪儿玩？",
+            "Chủ nhật bạn muốn đi đâu chơi?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "和",
+        "朋友"
+      ],
+      "cum": {
+        "和": [
+          "书和电脑",
+          "猫和狗"
+        ],
+        "朋友": [
+          "好朋友",
+          "中国朋友"
+        ]
+      },
+      "vd": {
+        "和": [
+          [
+            "我有一只猫和一只狗。",
+            "Tôi có một con mèo và một con chó."
+          ]
+        ],
+        "朋友": [
+          [
+            "他是我的好朋友。",
+            "Cậu ấy là bạn thân của tôi."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "唱",
+        "歌"
+      ],
+      "anh": [
+        {
+          "anh": "micro",
+          "chu": "唱歌 — hát karaoke"
+        }
+      ],
+      "cum": {
+        "唱": [
+          "唱歌",
+          "会唱"
+        ],
+        "歌": [
+          "中文歌",
+          "好听的歌"
+        ]
+      },
+      "vd": {
+        "唱": [
+          "你唱歌很好听。"
+        ],
+        "歌": [
+          [
+            "你会唱中文歌吗？",
+            "Bạn biết hát bài tiếng Trung không?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "好听"
+      ],
+      "cum": {
+        "好听": [
+          "很好听",
+          "非常好听"
+        ]
+      },
+      "vd": {
+        "好听": [
+          [
+            "这个歌真好听！",
+            "Bài hát này hay thật!"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "电视",
+        "狗"
+      ],
+      "anh": [
+        {
+          "anh": "ti-vi",
+          "chu": "看电视 — xem ti vi"
+        },
+        {
+          "anh": "cho-con",
+          "chu": "小狗 — cún con"
+        }
+      ],
+      "cum": {
+        "电视": [
+          "看电视",
+          "喜欢看电视"
+        ],
+        "狗": [
+          "一只狗",
+          "小狗"
+        ]
+      },
+      "vd": {
+        "电视": [
+          [
+            "晚上我和爸爸看电视。",
+            "Buổi tối tôi xem ti vi với bố."
+          ]
+        ],
+        "狗": [
+          "我也有一只小狗。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "李文",
+        "白家月"
+      ],
+      [
+        "白家月",
+        "陈天中"
+      ],
+      [
+        "王一雪",
+        "杨同乐"
+      ]
+    ],
+    "anh": [
+      null,
+      null,
+      null
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "cho-con",
+      "tacPham": "Beagle puppy portrait",
+      "tacGia": "Tim Lloyd",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=2173356"
+    },
+    {
+      "anh": "ti-vi",
+      "tacPham": "A flat-screen television",
+      "tacGia": "EvanProdromou",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=90962827"
+    },
+    {
+      "anh": "ghe",
+      "tacPham": "Wooden Chair",
+      "tacGia": "epSos.de",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=33654618"
+    },
+    {
+      "anh": "sach",
+      "tacPham": "Mel nest stack of books",
+      "tacGia": "Doug Coldwell",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=46426512"
+    },
+    {
+      "anh": "/images/truc-quan/hsk1v3/bai-7/rap-phim.webp",
+      "tacPham": "Dedicated home theater",
+      "tacGia": "Geoff Sloan",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=46904406"
+    },
+    {
+      "anh": "micro",
+      "tacPham": "Microphone on a karaoke night (Unsplash)",
+      "tacGia": "Kane Reinholdtsen kanereinholdtsen",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=61689997"
+    }
+  ]
+}

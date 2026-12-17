@@ -1,0 +1,393 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ hợp với ảnh đó.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Đúng hết! Giờ em kể được về gia đình mình rồi!",
+    "mon": [
+      {
+        "anh": "ngoi-nha",
+        "ten": "家",
+        "giai": "Ngôi nhà xinh — nơi cả nhà sum họp: 家 jiā (nhà, gia đình)."
+      },
+      {
+        "anh": "banh-sn",
+        "ten": "岁",
+        "giai": "Bánh sinh nhật cắm nến theo số tuổi — 岁 suì: tuổi (几岁？ mấy tuổi?)."
+      },
+      {
+        "anh": "/images/truc-quan/yct/bai-1/ba-qua-tao.webp",
+        "ten": "个",
+        "giai": "Ba quả táo — đếm đồ vật thường dùng lượng từ 个 gè: 一个, 两个…"
+      },
+      {
+        "anh": "do-choi",
+        "ten": "孩子",
+        "giai": "Đồ chơi xếp hình — đồ chơi của 孩子 háizi (con, trẻ con)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "有",
+        "没有"
+      ],
+      "cum": {
+        "有": [
+          "有工作",
+          "有中国朋友"
+        ],
+        "没有": [
+          "没有工作",
+          "没有哥哥"
+        ]
+      },
+      "vd": {
+        "有": [
+          "她有二十个学生。"
+        ],
+        "没有": [
+          "我没有哥哥。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "多少",
+        "个"
+      ],
+      "anh": [
+        {
+          "anh": "/images/truc-quan/yct/bai-1/ba-qua-tao.webp",
+          "chu": "一个、两个…… — đếm bằng 个"
+        }
+      ],
+      "cum": {
+        "多少": [
+          "多少人",
+          "多少学生"
+        ],
+        "个": [
+          "一个",
+          "几个"
+        ]
+      },
+      "vd": {
+        "多少": [
+          "她有多少个学生？"
+        ],
+        "个": [
+          [
+            "我有一个姐姐，两个妹妹。",
+            "Tôi có một chị gái và hai em gái."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "哥哥",
+        "妹妹"
+      ],
+      "cum": {
+        "哥哥": [
+          "两个哥哥"
+        ],
+        "妹妹": [
+          "妹妹的名字"
+        ]
+      },
+      "vd": {
+        "哥哥": [
+          [
+            "你有几个哥哥？",
+            "Bạn có mấy anh trai?"
+          ]
+        ],
+        "妹妹": [
+          [
+            "我妹妹也是学生。",
+            "Em gái tôi cũng là học sinh."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "爸爸",
+        "妈妈"
+      ],
+      "cum": {
+        "爸爸": [
+          "爸爸和妈妈"
+        ],
+        "妈妈": [
+          "妈妈的工作"
+        ]
+      },
+      "vd": {
+        "爸爸": [
+          [
+            "我爸爸是老师。",
+            "Bố tôi là giáo viên."
+          ]
+        ],
+        "妈妈": [
+          [
+            "爸爸、妈妈，我很想你们！",
+            "Bố mẹ ơi, con nhớ bố mẹ lắm!"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "儿子",
+        "女儿"
+      ],
+      "cum": {
+        "儿子": [
+          "有儿子"
+        ],
+        "女儿": [
+          "两个女儿"
+        ]
+      },
+      "vd": {
+        "儿子": [
+          "这是您儿子吗？"
+        ],
+        "女儿": [
+          [
+            "王老师有女儿吗？——没有。",
+            "Cô Vương có con gái không? — Không có."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "孩子",
+        "他"
+      ],
+      "anh": [
+        {
+          "anh": "do-choi",
+          "chu": "孩子的玩具 — đồ chơi của trẻ con"
+        }
+      ],
+      "cum": {
+        "孩子": [
+          "几个孩子",
+          "孩子们"
+        ],
+        "他": [
+          "他的名字",
+          "他家"
+        ]
+      },
+      "vd": {
+        "孩子": [
+          "我有两个孩子。"
+        ],
+        "他": [
+          [
+            "他是我哥哥。",
+            "Anh ấy là anh trai tôi."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "家",
+        "口"
+      ],
+      "anh": [
+        {
+          "anh": "ngoi-nha",
+          "chu": "家 — ngôi nhà"
+        }
+      ],
+      "cum": {
+        "家": [
+          "我家",
+          "老师家"
+        ],
+        "口": [
+          "几口人",
+          "四口人"
+        ]
+      },
+      "vd": {
+        "家": [
+          "你家有几口人？"
+        ],
+        "口": [
+          "我家有四口人。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "几",
+        "岁"
+      ],
+      "anh": [
+        {
+          "anh": "banh-sn",
+          "chu": "几岁？— nến trên bánh sinh nhật"
+        }
+      ],
+      "cum": {
+        "几": [
+          "几个",
+          "几个哥哥"
+        ],
+        "岁": [
+          "几岁",
+          "五岁"
+        ]
+      },
+      "vd": {
+        "几": [
+          "您儿子几岁？"
+        ],
+        "岁": [
+          [
+            "我女儿四岁，我儿子两岁。",
+            "Con gái tôi bốn tuổi, con trai tôi hai tuổi."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "多",
+        "大"
+      ],
+      "cum": {
+        "多": [
+          "多大",
+          "很多"
+        ],
+        "大": [
+          "不大",
+          "很大"
+        ]
+      },
+      "vd": {
+        "多": [
+          "您女儿多大？"
+        ],
+        "大": [
+          [
+            "你多大？——我二十。",
+            "Bạn bao nhiêu tuổi? — Mình hai mươi."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "今年",
+        "呢"
+      ],
+      "cum": {
+        "今年": [
+          "今年几岁"
+        ],
+        "呢": [
+          "你呢"
+        ]
+      },
+      "vd": {
+        "今年": [
+          "她今年十二。"
+        ],
+        "呢": [
+          "我叫白家月，你呢？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "和"
+      ],
+      "cum": {
+        "和": [
+          "哥哥和姐姐",
+          [
+            "老师和学生",
+            "thầy và trò"
+          ]
+        ]
+      },
+      "vd": {
+        "和": [
+          "爸爸、妈妈、妹妹和我。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "刘明",
+        "王一雪"
+      ],
+      [
+        "王一雪",
+        "杨同乐"
+      ],
+      [
+        "王一雪",
+        "杨同乐"
+      ]
+    ],
+    "anh": [
+      null,
+      {
+        "anh": "ngoi-nha",
+        "chu": "你家有几口人？"
+      },
+      null
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "ngoi-nha",
+      "tacPham": "John Hobson House at dusk - Astoria, Oregon",
+      "tacGia": "Steve Morgan",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=20380591"
+    },
+    {
+      "anh": "banh-sn",
+      "tacPham": "Blue candles on birthday cake",
+      "tacGia": "Joey Gannon from Pittsburgh, PA",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=3204564"
+    },
+    {
+      "anh": "/images/truc-quan/yct/bai-1/ba-qua-tao.webp",
+      "tacPham": "Pink Lady apples",
+      "tacGia": "Zozza",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=1974319"
+    },
+    {
+      "anh": "do-choi",
+      "tacPham": "Toy Blocks (50995087111)",
+      "tacGia": "ajay_suresh",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=101300749"
+    }
+  ]
+}

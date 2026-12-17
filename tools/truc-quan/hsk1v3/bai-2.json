@@ -1,0 +1,292 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ hợp với tình huống trong ảnh.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Đúng hết! Em đã biết hỏi tên, xin lỗi và nói mình vui rồi!",
+    "mon": [
+      {
+        "anh": "/images/truc-quan/hsk1v3/bai-1/bat-tay.webp",
+        "ten": "认识",
+        "giai": "Hai bàn tay bắt nhau khi mới gặp — 认识 rènshi: quen, làm quen (很高兴认识你！)."
+      },
+      {
+        "anh": "the-ten",
+        "ten": "名字",
+        "giai": "Thẻ tên để ghi 名字 míngzi — tên của mình, để người khác biết mình tên là gì."
+      },
+      {
+        "anh": "do-ca-phe",
+        "ten": "对不起",
+        "giai": "Lỡ tay làm đổ cà phê của bạn — phải nói ngay 对不起 duìbuqǐ: xin lỗi."
+      },
+      {
+        "anh": "nhay-vui",
+        "ten": "高兴",
+        "giai": "Nhảy cẫng lên vì vui quá — 高兴 gāoxìng: vui, vui vẻ."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "请问",
+        "名字"
+      ],
+      "anh": [
+        {
+          "anh": "the-ten",
+          "chu": "名字 — thẻ ghi tên"
+        }
+      ],
+      "cum": {
+        "名字": [
+          [
+            "中文名字",
+            "tên tiếng Trung"
+          ]
+        ]
+      },
+      "vd": {
+        "请问": [
+          "请问，你叫什么名字？"
+        ],
+        "名字": [
+          "你叫什么名字？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "叫",
+        "什么"
+      ],
+      "cum": {
+        "叫": [
+          "叫什么名字"
+        ],
+        "什么": [
+          "是什么"
+        ]
+      },
+      "vd": {
+        "叫": [
+          "我叫李文。"
+        ],
+        "什么": [
+          [
+            "你叫什么？——我叫AI小语。",
+            "Bạn tên gì? — Mình tên là AI Tiểu Ngữ."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "你",
+        "我"
+      ],
+      "cum": {
+        "你": [
+          "谢谢你"
+        ]
+      },
+      "vd": {
+        "你": [
+          "你好，安妮！"
+        ],
+        "我": [
+          [
+            "我不是老师，我是学生。",
+            "Tôi không phải giáo viên, tôi là học sinh."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "是",
+        "不"
+      ],
+      "cum": {
+        "是": [
+          "是学生",
+          "是老师"
+        ],
+        "不": [
+          "不客气",
+          "不认识"
+        ]
+      },
+      "vd": {
+        "是": [
+          "我是白家月。"
+        ],
+        "不": [
+          "我不是安妮。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "对不起",
+        "没关系"
+      ],
+      "anh": [
+        {
+          "anh": "do-ca-phe",
+          "chu": "对不起！— 没关系！"
+        }
+      ],
+      "vd": {
+        "对不起": [
+          [
+            "对不起，王老师！",
+            "Em xin lỗi cô Vương ạ!"
+          ]
+        ],
+        "没关系": [
+          "没关系！"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "没事"
+      ],
+      "vd": {
+        "没事": [
+          "没事！没事！"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "很",
+        "高兴"
+      ],
+      "anh": [
+        {
+          "anh": "nhay-vui",
+          "chu": "很高兴！— vui quá!"
+        }
+      ],
+      "cum": {
+        "很": [
+          "很好",
+          "很高兴"
+        ],
+        "高兴": [
+          "不高兴"
+        ]
+      },
+      "vd": {
+        "很": [
+          [
+            "我很好，谢谢你！",
+            "Mình khỏe lắm, cảm ơn bạn!"
+          ]
+        ],
+        "高兴": [
+          "很高兴认识你。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "认识",
+        "也"
+      ],
+      "anh": [
+        {
+          "anh": "/images/truc-quan/hsk1v3/bai-1/bat-tay.webp",
+          "chu": "认识你很高兴！— bắt tay làm quen"
+        }
+      ],
+      "cum": {
+        "认识": [
+          "认识你",
+          "认识老师"
+        ],
+        "也": [
+          "也是",
+          "也很高兴"
+        ]
+      },
+      "vd": {
+        "认识": [
+          [
+            "我认识王老师。",
+            "Tôi quen cô Vương."
+          ]
+        ],
+        "也": [
+          "认识你我也很高兴。",
+          [
+            "王老师也很高兴。",
+            "Cô Vương cũng rất vui."
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "王老师",
+        "陈天中"
+      ],
+      [
+        "陈天中",
+        "白家月"
+      ],
+      [
+        "李文",
+        "白家月"
+      ]
+    ],
+    "anh": [
+      null,
+      null,
+      {
+        "anh": "/images/truc-quan/hsk1v3/bai-1/bat-tay.webp",
+        "chu": "Lần đầu gặp nhau thường bắt tay."
+      }
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "/images/truc-quan/hsk1v3/bai-1/bat-tay.webp",
+      "tacPham": "Handshake (Workshop Cologne '06)",
+      "tacGia": "Tobias Wolter",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=690035"
+    },
+    {
+      "anh": "the-ten",
+      "tacPham": "Name Tag",
+      "tacGia": "Daragang Nagueña",
+      "giayPhep": "CC BY 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=175527590"
+    },
+    {
+      "anh": "do-ca-phe",
+      "tacPham": "Coffee beans spilling out of a cup",
+      "tacGia": "Christoph",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=46261267"
+    },
+    {
+      "anh": "nhay-vui",
+      "tacPham": "Sunset-1176695",
+      "tacGia": "j_nnesk_sser (Pixabay)",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=52643902"
+    }
+  ]
+}

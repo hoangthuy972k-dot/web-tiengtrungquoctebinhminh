@@ -1,0 +1,489 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ hợp với ảnh đó.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Đúng hết! Em nhớ từ mới nhanh quá!",
+    "mon": [
+      {
+        "anh": "mua",
+        "ten": "下雨",
+        "giai": "Che ô đi giữa trời mưa to — 下雨 xià yǔ: mưa, trời mưa."
+      },
+      {
+        "anh": "tuyet",
+        "ten": "雪",
+        "giai": "Cây cối, đường núi phủ trắng — đó là 雪 xuě: tuyết (下雪: tuyết rơi)."
+      },
+      {
+        "anh": "nhiet-ke",
+        "ten": "生病",
+        "giai": "Cặp nhiệt độ khi thấy người không khoẻ — 生病 shēngbìng: bị ốm."
+      },
+      {
+        "anh": "nuoc",
+        "ten": "水",
+        "giai": "Cốc nước trong veo — 水 shuǐ: nước (喝水: uống nước)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "天气",
+        "天"
+      ],
+      "cum": {
+        "天气": [
+          "今天的天气",
+          "好天气"
+        ],
+        "天": [
+          [
+            "这里的天",
+            "trời ở đây"
+          ],
+          [
+            "今天的天",
+            "trời hôm nay"
+          ]
+        ]
+      },
+      "vd": {
+        "天气": [
+          "今天天气怎么样？",
+          [
+            "明天的天气很好，我们去看电影吧。",
+            "Thời tiết ngày mai đẹp, chúng mình đi xem phim nhé."
+          ]
+        ],
+        "天": [
+          "这里的天不太好，下雨了。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "下雨",
+        "雨"
+      ],
+      "anh": [
+        {
+          "anh": "mua",
+          "chu": "下雨 — trời mưa to"
+        }
+      ],
+      "cum": {
+        "下雨": [
+          "下雨了",
+          "不下雨"
+        ],
+        "雨": [
+          "大雨",
+          "小雨"
+        ]
+      },
+      "vd": {
+        "下雨": [
+          [
+            "外边下雨了，我们在家看电视吧。",
+            "Ngoài trời mưa rồi, chúng mình ở nhà xem ti vi nhé."
+          ]
+        ],
+        "雨": [
+          "雨大吗？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "下",
+        "雪"
+      ],
+      "anh": [
+        {
+          "anh": "tuyet",
+          "chu": "下雪 — tuyết rơi trắng núi"
+        }
+      ],
+      "cum": {
+        "下": [
+          "下雪",
+          [
+            "下大雨",
+            "mưa to"
+          ]
+        ],
+        "雪": [
+          "大雪",
+          "看雪"
+        ]
+      },
+      "vd": {
+        "下": [
+          "昨天下雪了。"
+        ],
+        "雪": [
+          [
+            "我很想去看雪。",
+            "Mình rất muốn đi ngắm tuyết."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "冷",
+        "热"
+      ],
+      "anh": [
+        {
+          "anh": "lanh",
+          "chu": "冷还是热？— nhìn nhiệt kế"
+        }
+      ],
+      "cum": {
+        "冷": [
+          "很冷",
+          "太冷了"
+        ],
+        "热": [
+          "很热",
+          "太热了"
+        ]
+      },
+      "vd": {
+        "冷": [
+          "是的，太冷了。"
+        ],
+        "热": [
+          [
+            "今天很热，我们去超市买些水果吧。",
+            "Hôm nay nóng quá, chúng mình đi siêu thị mua ít hoa quả nhé."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "有点儿",
+        "觉得"
+      ],
+      "cum": {
+        "有点儿": [
+          "有点儿冷",
+          "有点儿贵"
+        ],
+        "觉得": [
+          "觉得冷",
+          "不觉得"
+        ]
+      },
+      "vd": {
+        "有点儿": [
+          "有点儿大，我觉得很冷。"
+        ],
+        "觉得": [
+          [
+            "你觉得这个饭店的菜怎么样？",
+            "Bạn thấy món ăn ở nhà hàng này thế nào?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "这里",
+        "来"
+      ],
+      "cum": {
+        "这里": [
+          "在这里",
+          "这里有"
+        ],
+        "来": [
+          "不来",
+          "来这里"
+        ]
+      },
+      "vd": {
+        "这里": [
+          [
+            "这里有一家书店，那里有一家医院。",
+            "Ở đây có một hiệu sách, đằng kia có một bệnh viện."
+          ]
+        ],
+        "来": [
+          [
+            "明天你来我家吃饭吧。",
+            "Ngày mai bạn đến nhà mình ăn cơm nhé."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "了"
+      ],
+      "cum": {
+        "了": [
+          "冷了",
+          "来了"
+        ]
+      },
+      "vd": {
+        "了": [
+          [
+            "八点了，他还没起床。",
+            "8 giờ rồi, cậu ấy vẫn chưa dậy."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "公司",
+        "回"
+      ],
+      "anh": [
+        {
+          "anh": "cong-ty",
+          "chu": "公司 — toà nhà công ty"
+        }
+      ],
+      "cum": {
+        "公司": [
+          "去公司",
+          "在公司"
+        ],
+        "回": [
+          "回家",
+          "回学校"
+        ]
+      },
+      "vd": {
+        "公司": [
+          "你昨天没来公司，生病了？"
+        ],
+        "回": [
+          [
+            "你几点回家？——六点。",
+            "Mấy giờ bạn về nhà? — Sáu giờ."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "生病",
+        "病"
+      ],
+      "anh": [
+        {
+          "anh": "nhiet-ke",
+          "chu": "生病了 — cặp nhiệt độ"
+        }
+      ],
+      "cum": {
+        "生病": [
+          "生病了",
+          "没生病"
+        ],
+        "病": [
+          "病人",
+          "他的病"
+        ]
+      },
+      "vd": {
+        "生病": [
+          [
+            "我妈妈生病了，我在医院。",
+            "Mẹ mình bị ốm, mình đang ở bệnh viện."
+          ]
+        ],
+        "病": [
+          "医生，我病了。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "看病",
+        "药"
+      ],
+      "anh": [
+        {
+          "anh": "thuoc",
+          "chu": "吃药 — uống thuốc"
+        }
+      ],
+      "cum": {
+        "看病": [
+          "去医院看病",
+          "给他看病"
+        ],
+        "药": [
+          "吃药",
+          "买药"
+        ]
+      },
+      "vd": {
+        "看病": [
+          "对，我昨天去医院看病了。"
+        ],
+        "药": [
+          "好的，吃一点儿药，今天休息半天吧。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "一点儿",
+        "再"
+      ],
+      "cum": {
+        "一点儿": [
+          "吃一点儿",
+          "喝一点儿热水"
+        ],
+        "再": [
+          "再吃一点儿",
+          "再来"
+        ]
+      },
+      "vd": {
+        "一点儿": [
+          [
+            "这件衣服有点儿大，有小一点儿的吗？",
+            "Cái áo này hơi rộng, có cái nhỏ hơn một chút không?"
+          ]
+        ],
+        "再": [
+          "回家后再喝些热水。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "喝",
+        "水"
+      ],
+      "anh": [
+        {
+          "anh": "nuoc",
+          "chu": "一杯水 — một cốc nước"
+        }
+      ],
+      "cum": {
+        "喝": [
+          "喝牛奶",
+          "想喝"
+        ],
+        "水": [
+          "热水",
+          "一杯水"
+        ]
+      },
+      "vd": {
+        "喝": [
+          [
+            "我想喝一杯牛奶。",
+            "Mình muốn uống một cốc sữa."
+          ]
+        ],
+        "水": [
+          [
+            "天冷了，你多喝点儿热水。",
+            "Trời lạnh rồi, bạn uống nhiều nước ấm vào."
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "王一雪",
+        "王一飞"
+      ],
+      [
+        "王一雪",
+        "杨同乐"
+      ],
+      [
+        "杨同乐",
+        "医生"
+      ]
+    ],
+    "anh": [
+      null,
+      {
+        "anh": "tuyet",
+        "chu": "昨天下雪了。"
+      },
+      {
+        "anh": "thuoc",
+        "chu": "吃药 — uống thuốc"
+      }
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "mua",
+      "tacPham": "A man walks through heavy rain under an umbrella in Kigali, Rwanda. Emmanuel Kwizera",
+      "tacGia": "Emmanuelkwizera",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=87450277"
+    },
+    {
+      "anh": "tuyet",
+      "tacPham": "Snowing street to Fanealm",
+      "tacGia": "Llorenzi",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=12442179"
+    },
+    {
+      "anh": "nhiet-ke",
+      "tacPham": "Clinical thermometer 38.7",
+      "tacGia": "Menchi",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=51236"
+    },
+    {
+      "anh": "nuoc",
+      "tacPham": "Glass of water ouside",
+      "tacGia": "Kurt Kaiser",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=105399729"
+    },
+    {
+      "anh": "lanh",
+      "tacPham": "Thermometer - by Don",
+      "tacGia": "Don from USA",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=386045"
+    },
+    {
+      "anh": "cong-ty",
+      "tacPham": "Warner studios office building burbank",
+      "tacGia": "Junkyardsparkle",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=31343686"
+    },
+    {
+      "anh": "thuoc",
+      "tacPham": "Lexapro pills",
+      "tacGia": "Tom Varco",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=1031875"
+    }
+  ]
+}

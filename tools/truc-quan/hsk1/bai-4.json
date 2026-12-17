@@ -16,6 +16,11 @@
         "giai": "Mấy người nắm tay nhau ngắm hoàng hôn — 朋友 péngyou: bạn bè (好朋友: bạn thân)."
       },
       {
+        "anh": "/images/truc-quan/hsk1v3/bai-1/lop-trong.webp",
+        "ten": "同学",
+        "giai": "Lớp học kê những bàn đôi — các bạn ngồi học cùng một lớp là 同学 tóngxué: bạn cùng lớp."
+      },
+      {
         "anh": "na",
         "ten": "哪",
         "giai": "Quả địa cầu có rất nhiều nước — muốn hỏi ai đó từ nước nào đến: 你是哪国人？ (哪 nǎ: nào)."
@@ -29,6 +34,10 @@
         "朋友"
       ],
       "anh": [
+        {
+          "anh": "/images/truc-quan/hsk1v3/bai-1/lop-trong.webp",
+          "chu": "同学们"
+        },
         {
           "anh": "pengyou",
           "chu": "好朋友"
@@ -192,6 +201,14 @@
       "giayPhep": "CC0",
       "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "nguon": "https://stocksnap.io/photo/silhouette-family-Q7UIKF58IR"
+    },
+    {
+      "anh": "/images/truc-quan/hsk1v3/bai-1/lop-trong.webp",
+      "tacPham": "Empty classroom views",
+      "tacGia": "Shanmughapriya200410",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=194273588"
     },
     {
       "anh": "na",

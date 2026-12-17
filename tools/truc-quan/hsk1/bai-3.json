@@ -6,9 +6,9 @@
     "khen": "🎉 Đúng hết! Thầy cô, tên, Trung Quốc, nước Mỹ — em nhớ hết rồi!",
     "mon": [
       {
-        "anh": "laoshi",
+        "anh": "/images/truc-quan/hsk1v3/bai-1/bang-den.webp",
         "ten": "老师",
-        "giai": "Bàn tay cầm phấn viết bài lên bảng — người giảng bài là 老师 lǎoshī: thầy giáo, cô giáo."
+        "giai": "Tấm bảng đen viết đầy bài giảng — người đứng viết bảng là 老师 lǎoshī: thầy giáo, cô giáo."
       },
       {
         "anh": "mingzi",
@@ -35,8 +35,12 @@
       ],
       "anh": [
         {
-          "anh": "laoshi",
+          "anh": "/images/truc-quan/hsk1v3/bai-1/bang-den.webp",
           "chu": "老师"
+        },
+        {
+          "anh": "/images/truc-quan/hsk1v3/bai-1/lop-trong.webp",
+          "chu": "学生"
         }
       ],
       "cum": {
@@ -191,12 +195,12 @@
   },
   "nguonAnh": [
     {
-      "anh": "laoshi",
-      "tacPham": "Somalian woman teacher writing chalkboard",
-      "tacGia": "The African Union Mission in Somalia",
-      "giayPhep": "CC0",
-      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "nguon": "https://www.rawpixel.com/image/8708881/photo-image-public-domain-woman-person"
+      "anh": "/images/truc-quan/hsk1v3/bai-1/bang-den.webp",
+      "tacPham": "Mathematics (cryptography) on a blackboard",
+      "tacGia": "David Malone",
+      "giayPhep": "CC BY 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=74912011"
     },
     {
       "anh": "mingzi",
@@ -221,6 +225,14 @@
       "giayPhep": "CC BY 2.0",
       "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
       "nguon": "https://commons.wikimedia.org/w/index.php?curid=4800579"
+    },
+    {
+      "anh": "/images/truc-quan/hsk1v3/bai-1/lop-trong.webp",
+      "tacPham": "Empty classroom views",
+      "tacGia": "Shanmughapriya200410",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=194273588"
     }
   ]
 }

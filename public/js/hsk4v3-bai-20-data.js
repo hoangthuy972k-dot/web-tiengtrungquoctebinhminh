@@ -6750,6 +6750,8 @@ var trucQuanData = {
     "vn": "Hàng Châu (thủ phủ tỉnh Chiết Giang)"
    }
   ],
+  "nhanTen": "Từ mới",
+  "nhanVi": "Từ đi kèm",
   "mon": [
    {
     "src": "/images/hsk4v3/bai-20/anh/tau-cao-toc.webp",

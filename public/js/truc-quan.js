@@ -63,7 +63,7 @@
     if (!K || !K.mon || !K.mon.length) return;
     // coVi: kiểu món ăn (tên món + vị, HSK4 3.0 bài 5). Không có danh sách vị -> mỗi ảnh một ô.
     var coVi = !!(K.vi && K.vi.length), nTen = K.nhanTen || (coVi ? 'Tên món' : 'Từ'), nVi = K.nhanVi || 'Vị';
-    var goiChon = coVi ? 'tên món hoặc vị' : 'từ';
+    var goiChon = coVi ? (K.nhanTen ? nTen.toLowerCase() + ' hoặc ' + nVi.toLowerCase() : 'tên món hoặc vị') : (K.nhanTen ? nTen.toLowerCase() : 'từ');
     var n = K.mon.length, tong = n * (coVi ? 2 : 1);
     // Thứ tự thẻ tên xáo mỗi lần làm (ảnh giữ thứ tự số ①②③④ như trong sách)
     var tenXao = K.mon.map(function (m, i) { return i; });
@@ -83,7 +83,7 @@
       '<div class="tq-mo-py">' + esc(tq.anhMo.py) + ' · ' + esc(tq.anhMo.vn) + '</div><p>' + esc(tq.anhMo.chu) + '</p></figcaption></figure>' : '';
 
     el.innerHTML = '<div class="tq tq-kd">' + hero +
-      '<div class="tq-kd-de"><span class="tq-nhan">看图配对</span> ' + esc(K.de) + '</div>' +
+      '<div class="tq-kd-de"><span class="tq-nhan">看图配对</span> ' + esc(String(K.de || '').replace(/^看图配对\s*[—–-]\s*/, '')) + '</div>' +
       '<div class="tq-kd-luoi">' + K.mon.map(function (m, i) {
         return '<div class="tq-mon" data-i="' + i + '">' +
           '<button type="button" class="tq-mon-anh" data-anh="' + i + '" aria-label="Ảnh số ' + (i + 1) + '">' + anh({ src: m.src, w: m.w, h: m.h, chu: 'Ảnh số ' + (i + 1) }) +
@@ -195,7 +195,7 @@
         $('.tq-diem b').textContent = dung;
         $('.tq-diem-nhan').textContent = 'Đúng';
         $('.tq-diem').classList.add('xong');
-        goi.textContent = dung === tong ? (K.khen || '🎉 Đúng hết! Em sành ăn món Trung rồi đấy.') : 'Đúng ' + dung + '/' + tong + '. Ô đỏ là chưa đúng — chạm vào để gỡ ra và ghép lại, hoặc bấm “Giải thích”.';
+        goi.textContent = dung === tong ? (K.khen || (coVi && !K.nhanTen ? '🎉 Đúng hết! Em sành ăn món Trung rồi đấy.' : '🎉 Đúng hết! Giỏi lắm!')) : 'Đúng ' + dung + '/' + tong + '. Ô đỏ là chưa đúng — chạm vào để gỡ ra và ghép lại, hoặc bấm “Giải thích”.';
         K.mon.forEach(function (m, i) { if (dungO('ten', i) && (!coVi || dungO('vi', i)) && typeof o.sao === 'function') o.sao(i); });
         if (typeof o.ghi === 'function') o.ghi(dung, tong);
       } else if (lam === 'lai') {
@@ -333,6 +333,7 @@
   // Dòng mô tả bước Khởi động — giữ nguyên chữ cũ cho kiểu món ăn (có danh sách vị)
   function moTa(tq, ngan) {
     var K = (tq && tq.khoiDong) || {}, n = (K.mon || []).length;
+    if (K.vi && K.vi.length && K.nhanTen) { var l = (K.nhanTen + ' và ' + (K.nhanVi || 'Vị')).toLowerCase(); return ngan ? '看图配对 · ' + n + ' ảnh — ghép ' + l : '看图配对 — nhìn ảnh, ghép mỗi ảnh với ' + l + ', rồi bấm Kiểm tra'; }
     if (K.vi && K.vi.length) return ngan ? '看图配对 · ' + n + ' món — ghép tên món và vị' : '看图配对 — nhìn ảnh, ghép mỗi món với tên món và vị, rồi bấm Kiểm tra';
     var g = K.goiY || 'chọn từ đúng cho mỗi ảnh';
     return ngan ? '看图配对 · ' + n + ' ảnh — ' + g : '看图配对 — nhìn ảnh, ' + g + ', rồi bấm Kiểm tra';

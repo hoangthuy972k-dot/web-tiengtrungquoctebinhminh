@@ -5988,6 +5988,8 @@ var trucQuanData = {
     "vn": "đi"
    }
   ],
+  "nhanTen": "Từ mới",
+  "nhanVi": "Động từ đi kèm",
   "mon": [
    {
     "src": "/images/hsk4v3/bai-11/anh/thu-vien.webp",

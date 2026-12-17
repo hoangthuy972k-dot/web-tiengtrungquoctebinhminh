@@ -5726,6 +5726,8 @@ var trucQuanData = {
     "vn": "chạy bộ"
    }
   ],
+  "nhanTen": "Tên",
+  "nhanVi": "Động từ đi kèm",
   "mon": [
    {
     "src": "/images/hsk4v3/bai-17/anh/bong-ban.webp",

@@ -6542,6 +6542,8 @@ var trucQuanData = {
     "vn": "nước Ý (Italia)"
    }
   ],
+  "nhanTen": "Từ mới",
+  "nhanVi": "Từ đi kèm",
   "mon": [
    {
     "src": "/images/hsk4v3/bai-19/anh/kinh-kich.webp",

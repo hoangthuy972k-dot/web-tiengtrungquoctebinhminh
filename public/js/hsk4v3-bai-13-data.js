@@ -6980,6 +6980,8 @@ var trucQuanData = {
     "vn": "bánh ú (bánh gói lá tre)"
    }
   ],
+  "nhanTen": "Ngày lễ",
+  "nhanVi": "Món ăn",
   "mon": [
    {
     "src": "/images/hsk4v3/bai-13/anh/banh-trung-thu.webp",

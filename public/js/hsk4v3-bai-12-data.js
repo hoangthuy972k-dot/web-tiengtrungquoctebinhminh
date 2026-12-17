@@ -5912,6 +5912,8 @@ var trucQuanData = {
     "vn": "cuối năm"
    }
   ],
+  "nhanTen": "Từ mới",
+  "nhanVi": "Từ đi kèm",
   "mon": [
    {
     "src": "/images/hsk4v3/bai-12/anh/ao-len.webp",

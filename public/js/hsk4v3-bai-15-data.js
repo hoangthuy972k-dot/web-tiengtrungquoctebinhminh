@@ -5384,6 +5384,8 @@ var trucQuanData = {
     "vn": "mẫu đơn, bảng biểu"
    }
   ],
+  "nhanTen": "Từ mới",
+  "nhanVi": "Từ đi kèm",
   "mon": [
    {
     "src": "/images/hsk4v3/bai-15/anh/guong.webp",

@@ -5767,6 +5767,8 @@ var trucQuanData = {
     "vn": "cái (lượng từ chung)"
    }
   ],
+  "nhanTen": "Món đồ",
+  "nhanVi": "Lượng từ",
   "mon": [
    {
     "src": "/images/hsk4v3/bai-14/anh/tra.webp",

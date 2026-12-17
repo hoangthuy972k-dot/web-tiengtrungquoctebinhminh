@@ -5626,6 +5626,8 @@ var trucQuanData = {
     "vn": "nếm thử"
    }
   ],
+  "nhanTen": "Tên",
+  "nhanVi": "Động từ đi kèm",
   "mon": [
    {
     "src": "/images/hsk4v3/bai-18/anh/xe-dap.webp",

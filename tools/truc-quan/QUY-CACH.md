@@ -54,21 +54,21 @@ nên mọi chế độ hội thoại đều thấy mặt nhân vật.
 
 ```jsonc
 {
-  "anhMo": { "anh": "lop-hoc", "zh": "学生", "chu": "chú thích tiếng Việt" },   // tuỳ chọn; chỉ hiện trong mục Khởi động
+  "anhMo": { "anh": "lop-trong", "zh": "学生", "chu": "chú thích tiếng Việt" },   // tuỳ chọn; chỉ hiện trong mục Khởi động
   "khoiDong": {                                  // bỏ hẳn với hsk5/hsk6
     "de": "Câu hướng dẫn (tiếng Việt)",
     "goiY": "chọn từ đúng cho mỗi ảnh",          // chen vào tiêu đề: "看图配对 — nhìn ảnh, <goiY>, rồi bấm Kiểm tra"
     "nhanTen": "Từ",                             // nhãn ô ghép (vd "Số", "Từ mới")
     "khen": "🎉 Đúng hết! …",                    // câu khen khi đúng hết
     "mon": [                                      // 2–6 ảnh; mỗi "ten" là một từ mới của bài, không lặp
-      { "anh": "lao-shi", "ten": "老师", "giai": "Giải thích vì sao ảnh này là 老师" }
+      { "anh": "bang-den", "ten": "老师", "giai": "Giải thích vì sao ảnh này là 老师" }
     ]
     // "vi": [...] + mỗi mon "vi": [...] → ghép 2 ô (kiểu bài 5 HSK4 3.0). Ít khi cần.
   },
   "capTu": [                                      // mọi từ mới (trừ tên riêng) phải nằm trong đúng MỘT cặp
     {
       "tu": ["老师", "学生"],                      // 1–2 từ mới đi đôi với nhau
-      "anh": [{ "anh": "lao-shi", "chu": "老师" }],   // 0–2 ảnh
+      "anh": [{ "anh": "bang-den", "chu": "老师" }],   // 0–2 ảnh
       "cum": { "老师": ["王老师", ["好老师", "thầy giáo tốt", "hǎo lǎoshī"]] },
       "vd":  { "老师": ["老师，您好！", ["老师们，再见！", "Chào tạm biệt các thầy cô ạ!"]] }
     }
@@ -76,17 +76,17 @@ nên mọi chế độ hội thoại đều thấy mặt nhân vật.
   "hoiThoai": {
     "kieu": "chat",                               // KHÔNG dùng cho hsk5/hsk6
     "nguoi": [["王老师", "小语"], ["王老师", "同学们", "小语"]],  // mỗi đoạn: tên theo sp = 0, 1, 2…
-    "anh": [null, "ca-lop", { "anh": "vo-chong", "chu": "chú thích" }]  // ảnh đầu đoạn (tuỳ chọn)
+    "anh": [null, "lop-trong", { "anh": "dai-phat-thanh", "chu": "chú thích" }]  // ảnh đầu đoạn (tuỳ chọn)
   },
   "nguonAnh": [
-    { "anh": "lao-shi", "tacPham": "Tên ảnh gốc", "tacGia": "Tác giả", "giayPhep": "CC BY 2.0",
+    { "anh": "bang-den", "tacPham": "Tên ảnh gốc", "tacGia": "Tác giả", "giayPhep": "CC BY 2.0",
       "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/", "nguon": "https://commons.wikimedia.org/…" }
   ]
 }
 ```
 
-* **Ảnh**: `"lao-shi"` = `public/images/truc-quan/<khoa>/bai-N/lao-shi.webp`.
-  Dùng lại ảnh của bài/khoá khác thì ghi đường dẫn đầy đủ `"/images/truc-quan/hsk1v3/bai-1/lao-shi.webp"`
+* **Ảnh**: `"bang-den"` = `public/images/truc-quan/<khoa>/bai-N/bang-den.webp`.
+  Dùng lại ảnh của bài/khoá khác thì ghi đường dẫn đầy đủ `"/images/truc-quan/hsk1v3/bai-1/bang-den.webp"`
   — vẫn phải có dòng `nguonAnh` với đúng đường dẫn đó.
 * **Cụm (`cum`)**: chuỗi = lấy từ `colloFull` của chính từ đó (nghĩa + pinyin tự lấy);
   cụm mới ghi `[zh, nghĩa]` hoặc `[zh, nghĩa, pinyin]` (thiếu pinyin thì tự sinh).
@@ -115,12 +115,16 @@ nên mọi chế độ hội thoại đều thấy mặt nhân vật.
 * Câu ví dụ mới chỉ dùng từ đã học tới bài đó; đan ngữ pháp/từ bài trước (ôn xoáy ốc).
 * Không lặp câu trong bài, không nhân bản một khuôn câu cho nhiều từ; ít câu cũng được.
 * Mỗi từ 1–2 cụm, 1–2 câu; ưu tiên câu sẵn có trong `exList`, chỉ viết câu mới khi cần đỡ trùng.
-* 看图配对: chọn 4 từ **cụ thể, chụp được** (đồ vật, người, hành động rõ). `giai` nói vì sao ảnh = từ.
+* 看图配对: chọn 4 từ **cụ thể, chụp được** (đồ vật, bàn tay, cảnh — không mặt người). `giai` nói vì sao ảnh = từ.
 * YCT: câu rất ngắn, giọng trẻ con ("Con đếm…"). HSK5/6: thẻ cặp ghép từ cùng trường nghĩa
   (恩爱 + 婚姻, 蚊子 + 叮); ảnh chỉ cho từ cụ thể, từ trừu tượng (如何, 居然, 暗暗) để không ảnh.
 
 ## Ảnh
 
+* **Không ảnh có người nhận ra được** (thấy rõ mặt), **không bao giờ có trẻ em**, không ảnh báo chí /
+  tị nạn / sự kiện / đám đông. Ưu tiên đồ vật, bàn tay, cảnh vật (bảng đen thay cho thầy cô, lớp trống
+  thay cho học sinh, hai bàn tay bắt nhau thay cho người chào nhau). Không tìm được ảnh như vậy thì để từ đó
+  không ảnh — người trong bài đã có mặt vẽ tay ở phần hội thoại.
 * Nguồn: Wikimedia Commons (CC0 / CC BY / CC BY-SA / PD), Pixabay, Pexels, Unsplash. Ảnh chụp thật,
   không lấy tranh sách giáo khoa, không ảnh có chữ/logo to, không ảnh người nổi tiếng.
 * Tìm nhanh qua Openverse (gom Commons, Flickr CC):

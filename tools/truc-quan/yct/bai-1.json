@@ -1,8 +1,8 @@
 {
   "anhMo": {
-    "anh": "/images/truc-quan/hsk1v3/bai-1/lao-shi.webp",
+    "anh": "/images/truc-quan/hsk1v3/bai-1/bang-den.webp",
     "zh": "老师",
-    "chu": "Cô giáo đang giúp các bạn nhỏ làm bài. Gặp cô, con chào: 老师好！"
+    "chu": "Bảng đen trong lớp — cô giáo viết bài lên bảng. Gặp cô, con chào: 老师好！"
   },
   "khoiDong": {
     "de": "Con đếm xem trong ảnh có mấy con, mấy quả rồi chọn số đúng nhé.",
@@ -61,12 +61,8 @@
       ],
       "anh": [
         {
-          "anh": "/images/truc-quan/hsk1v3/bai-1/lao-shi.webp",
-          "chu": "老师"
-        },
-        {
-          "anh": "/images/truc-quan/hsk1v3/bai-1/tam-biet.webp",
-          "chu": "再见！"
+          "anh": "/images/truc-quan/hsk1v3/bai-1/bang-den.webp",
+          "chu": "老师 viết bảng"
         }
       ],
       "vd": {
@@ -224,28 +220,20 @@
       "nguon": "https://commons.wikimedia.org/w/index.php?curid=1561199"
     },
     {
-      "anh": "/images/truc-quan/hsk1v3/bai-1/lao-shi.webp",
-      "tacPham": "A Lebanese teacher lends a hand to Syrian children in Zaatari, Jordan (cropped)",
-      "tacGia": "DFID",
-      "giayPhep": "CC BY 2.0",
-      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
-      "nguon": "https://commons.wikimedia.org/w/index.php?curid=65383931"
-    },
-    {
-      "anh": "/images/truc-quan/hsk1v3/bai-1/tam-biet.webp",
-      "tacPham": "St Patrick’s Day Parade in 2023",
-      "tacGia": "conall..",
-      "giayPhep": "CC BY 2.0",
-      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
-      "nguon": "https://www.flickr.com/photos/16176711@N02/52753507326"
-    },
-    {
       "anh": "/images/truc-quan/hsk1v3/bai-1/bat-tay.webp",
       "tacPham": "Handshake (Workshop Cologne '06)",
       "tacGia": "Tobias Wolter",
       "giayPhep": "CC BY-SA 3.0",
       "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "nguon": "https://commons.wikimedia.org/w/index.php?curid=690035"
+    },
+    {
+      "anh": "/images/truc-quan/hsk1v3/bai-1/bang-den.webp",
+      "tacPham": "Mathematics (cryptography) on a blackboard",
+      "tacGia": "David Malone",
+      "giayPhep": "CC BY 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=74912011"
     }
   ]
 }

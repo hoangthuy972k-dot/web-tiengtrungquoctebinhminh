@@ -1,9 +1,4 @@
 {
-  "anhMo": {
-    "anh": "lop-hoc",
-    "zh": "学生",
-    "chu": "Một lớp học ở Chiết Giang (Trung Quốc): các bạn 学生 mặc đồng phục, ngồi học cùng nhau."
-  },
   "khoiDong": {
     "de": "Nhìn ảnh, chạm một ảnh rồi chạm thẻ từ hợp với ảnh đó.",
     "goiY": "chọn từ đúng cho mỗi ảnh",
@@ -11,19 +6,19 @@
     "khen": "🎉 Đúng hết! Em nhớ từ mới giỏi quá!",
     "mon": [
       {
-        "anh": "lao-shi",
+        "anh": "bang-den",
         "ten": "老师",
-        "giai": "Cô giáo cúi xuống giúp học sinh làm bài — 老师 lǎoshī là thầy giáo, cô giáo."
+        "giai": "Bảng đen đầy chữ phấn — người viết bảng và giảng bài cho cả lớp là 老师 lǎoshī (thầy giáo, cô giáo)."
       },
       {
-        "anh": "tong-xue",
-        "ten": "同学",
-        "giai": "Hai bạn ngồi học cạnh nhau — 同学 tóngxué là bạn học, bạn cùng lớp."
+        "anh": "lop-trong",
+        "ten": "学生",
+        "giai": "Phòng học với những dãy bàn ghế — người ngồi học ở đây là 学生 xuésheng (học sinh, sinh viên)."
       },
       {
-        "anh": "tam-biet",
-        "ten": "再见",
-        "giai": "Cô ấy vẫy tay từ trong xe lúc đi — khi chia tay ta nói 再见 zàijiàn: tạm biệt."
+        "anh": "bat-tay",
+        "ten": "你好",
+        "giai": "Hai bàn tay bắt nhau khi gặp mặt — lúc gặp nhau ta chào 你好 nǐ hǎo."
       },
       {
         "anh": "qua-tang",
@@ -42,10 +37,6 @@
         {
           "anh": "bat-tay",
           "chu": "你好！— bắt tay chào"
-        },
-        {
-          "anh": "tam-biet",
-          "chu": "再见！— vẫy tay tạm biệt"
         }
       ],
       "vd": {
@@ -68,12 +59,12 @@
       ],
       "anh": [
         {
-          "anh": "lao-shi",
-          "chu": "老师"
+          "anh": "bang-den",
+          "chu": "老师 viết bảng"
         },
         {
-          "anh": "lop-hoc",
-          "chu": "学生们"
+          "anh": "lop-trong",
+          "chu": "lớp học của 学生"
         }
       ],
       "cum": {
@@ -132,12 +123,6 @@
         "同学",
         "们"
       ],
-      "anh": [
-        {
-          "anh": "tong-xue",
-          "chu": "同学"
-        }
-      ],
       "cum": {
         "同学": [
           "同学们",
@@ -164,12 +149,6 @@
       "tu": [
         "大家",
         "你们"
-      ],
-      "anh": [
-        {
-          "anh": "ca-lop",
-          "chu": "大家好！"
-        }
       ],
       "cum": {
         "大家": [
@@ -254,38 +233,6 @@
   },
   "nguonAnh": [
     {
-      "anh": "lop-hoc",
-      "tacPham": "100 Hours of Astronomy, 瑞安市高楼镇中学天文课1",
-      "tacGia": "IAU Office for Astronomy Outreach",
-      "giayPhep": "CC BY 2.0",
-      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
-      "nguon": "https://commons.wikimedia.org/w/index.php?curid=94697207"
-    },
-    {
-      "anh": "lao-shi",
-      "tacPham": "A Lebanese teacher lends a hand to Syrian children in Zaatari, Jordan (cropped)",
-      "tacGia": "DFID",
-      "giayPhep": "CC BY 2.0",
-      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
-      "nguon": "https://commons.wikimedia.org/w/index.php?curid=65383931"
-    },
-    {
-      "anh": "tong-xue",
-      "tacPham": "Taiwanese students studying English",
-      "tacGia": "Everlong",
-      "giayPhep": "CC BY-SA 3.0",
-      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "nguon": "https://commons.wikimedia.org/w/index.php?curid=12731869"
-    },
-    {
-      "anh": "tam-biet",
-      "tacPham": "St Patrick’s Day Parade in 2023",
-      "tacGia": "conall..",
-      "giayPhep": "CC BY 2.0",
-      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
-      "nguon": "https://www.flickr.com/photos/16176711@N02/52753507326"
-    },
-    {
       "anh": "qua-tang",
       "tacPham": "Giving a gift",
       "tacGia": "asenat29",
@@ -302,12 +249,20 @@
       "nguon": "https://commons.wikimedia.org/w/index.php?curid=690035"
     },
     {
-      "anh": "ca-lop",
-      "tacPham": "My class in Ghana (14662707635)",
-      "tacGia": "Charlie from United Kingdom",
-      "giayPhep": "CC BY 2.0",
-      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
-      "nguon": "https://commons.wikimedia.org/w/index.php?curid=38913010"
+      "anh": "bang-den",
+      "tacPham": "Mathematics (cryptography) on a blackboard",
+      "tacGia": "David Malone",
+      "giayPhep": "CC BY 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=74912011"
+    },
+    {
+      "anh": "lop-trong",
+      "tacPham": "Empty classroom views",
+      "tacGia": "Shanmughapriya200410",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=194273588"
     }
   ]
 }

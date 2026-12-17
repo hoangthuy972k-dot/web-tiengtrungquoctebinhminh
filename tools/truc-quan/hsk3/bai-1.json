@@ -1,8 +1,8 @@
 {
   "anhMo": {
-    "anh": "da-ngoai",
+    "anh": "xe-dap-gio",
     "zh": "周末",
-    "chu": "Cuối tuần mùa xuân ở Nhật: nhiều gia đình trải bạt dưới hoa anh đào, ăn uống và trò chuyện."
+    "chu": "Cuối tuần mùa thu bên hồ: chiếc xe đạp với giỏ đồ ăn đã sẵn sàng cho một buổi dã ngoại."
   },
   "khoiDong": {
     "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
@@ -11,14 +11,14 @@
     "khen": "🎉 Đúng hết! Em đã nhớ từ mới của bài rồi.",
     "mon": [
       {
-        "anh": "tro-choi",
+        "anh": "tay-cam",
         "ten": "游戏",
-        "giai": "Hai bạn nhỏ ngồi trên sofa chơi game trên TV — 游戏 yóuxì là trò chơi (玩儿游戏: chơi game)."
+        "giai": "Ba chiếc tay cầm chơi game — 游戏 yóuxì là trò chơi (玩儿游戏: chơi game)."
       },
       {
-        "anh": "bai-tap",
+        "anh": "vo-bai-tap",
         "ten": "作业",
-        "giai": "Mẹ ngồi cạnh con làm bài tập về nhà — 作业 zuòyè (写作业 / 做作业: làm bài tập)."
+        "giai": "Cuốn vở viết kín chữ Hán và cây bút — bài tập về nhà là 作业 zuòyè (写作业 / 做作业: làm bài tập)."
       },
       {
         "anh": "banh-mi",
@@ -40,7 +40,7 @@
       ],
       "anh": [
         {
-          "anh": "da-ngoai",
+          "anh": "xe-dap-gio",
           "chu": "周末去公园"
         }
       ],
@@ -118,7 +118,7 @@
       ],
       "anh": [
         {
-          "anh": "tro-choi",
+          "anh": "tay-cam",
           "chu": "玩儿游戏"
         }
       ],
@@ -156,7 +156,7 @@
       ],
       "anh": [
         {
-          "anh": "bai-tap",
+          "anh": "vo-bai-tap",
           "chu": "写作业"
         }
       ],
@@ -328,30 +328,6 @@
   },
   "nguonAnh": [
     {
-      "anh": "da-ngoai",
-      "tacPham": "A194 Japan Maruyama Park Hanari Picnic time in the night (4764443670)",
-      "tacGia": "DANIEL JULIE from Paris, France",
-      "giayPhep": "CC BY 2.0",
-      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
-      "nguon": "https://commons.wikimedia.org/w/index.php?curid=24245296"
-    },
-    {
-      "anh": "tro-choi",
-      "tacPham": "Two little boys are playing video games at home sitting on sofa",
-      "tacGia": "Shixart1985",
-      "giayPhep": "CC BY 2.0",
-      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
-      "nguon": "https://commons.wikimedia.org/w/index.php?curid=194219283"
-    },
-    {
-      "anh": "bai-tap",
-      "tacPham": "Homework 02",
-      "tacGia": "Kwameghana(Bright Kwame Ayisi)",
-      "giayPhep": "CC0",
-      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
-      "nguon": "https://commons.wikimedia.org/w/index.php?curid=149517171"
-    },
-    {
       "anh": "banh-mi",
       "tacPham": "Vegan no-knead whole wheat bread loaf, September 2010.jpg",
       "tacGia": "Veganbaking.net",
@@ -374,6 +350,30 @@
       "giayPhep": "CC BY-SA 4.0",
       "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "nguon": "https://commons.wikimedia.org/w/index.php?curid=69576548"
+    },
+    {
+      "anh": "xe-dap-gio",
+      "tacPham": "Bicycle with picnic basket in autumn",
+      "tacGia": "R. A. Clark",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=63338934"
+    },
+    {
+      "anh": "tay-cam",
+      "tacPham": "Sixth generation era game controllers",
+      "tacGia": "Cke77",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=1016018"
+    },
+    {
+      "anh": "vo-bai-tap",
+      "tacPham": "Chinese language homework",
+      "tacGia": "Simon Shek from Los Angeles, USA",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=22649934"
     }
   ]
 }

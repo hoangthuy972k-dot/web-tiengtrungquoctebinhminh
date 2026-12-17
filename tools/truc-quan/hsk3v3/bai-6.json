@@ -1,0 +1,535 @@
+{
+ "khoiDong": {
+  "de": "Bài 6 kể chuyến đi tàu cao tốc từ Bắc Kinh tới Thượng Hải. Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+  "goiY": "chọn từ mới đúng cho mỗi ảnh",
+  "nhanTen": "Từ mới",
+  "khen": "🎉 Đúng hết! Lên tàu cao tốc thôi!",
+  "mon": [
+   {
+    "anh": "gao-tie",
+    "ten": "高铁",
+    "giai": "Đoàn tàu đầu nhọn đỗ ở sân ga — tàu cao tốc 高铁 gāotiě. Bài khoá: 咱们坐高铁去，怎么样？"
+   },
+   {
+    "anh": "er-ji",
+    "ten": "耳机",
+    "giai": "Chiếc tai nghe chụp tai — 耳机 ěrjī (耳 tai + 机 máy). Gia Nguyệt: 我的耳机没电了。"
+   },
+   {
+    "anh": "hong-lv-deng",
+    "ten": "红绿灯",
+    "giai": "Cột đèn đang bật đèn đỏ — đèn giao thông 红绿灯 hónglǜdēng (đỏ 红 + xanh 绿 + đèn 灯)."
+   },
+   {
+    "anh": "sha-fa",
+    "ten": "沙发",
+    "giai": "Bộ ghế dài êm ái trong phòng khách — 沙发 shāfā (phiên âm từ “sofa”)."
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "tu": [
+    "该",
+    "必须"
+   ],
+   "cum": {
+    "该": [
+     "该走了",
+     "该睡觉了"
+    ],
+    "必须": [
+     "必须去",
+     "必须早点儿去"
+    ]
+   },
+   "vd": {
+    "该": [
+     "已经十一点了，你该睡觉了。",
+     [
+      "天快黑了，我们该回家了。",
+      "Trời sắp tối rồi, chúng ta phải về nhà thôi."
+     ]
+    ],
+    "必须": [
+     "明天考试，你今天晚上必须早点儿睡觉。",
+     [
+      "去机场以前，你必须检查一下护照。",
+      "Trước khi ra sân bay, bạn nhất định phải kiểm tra lại hộ chiếu."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "打算",
+    "选择"
+   ],
+   "cum": {
+    "打算": [
+     "打算去旅游",
+     "有什么打算"
+    ],
+    "选择": [
+     "选择哪个",
+     "自己选择"
+    ]
+   },
+   "vd": {
+    "打算": [
+     "这个星期六你有什么打算？",
+     [
+      "放假以后，我打算跟朋友去上海玩儿。",
+      "Sau khi được nghỉ, tôi định cùng bạn đi Thượng Hải chơi."
+     ]
+    ],
+    "选择": [
+     "这两个都很好，我不知道选择哪个。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "高铁",
+    "放假"
+   ],
+   "anh": [
+    {
+     "anh": "gao-tie",
+     "chu": "高铁"
+    }
+   ],
+   "cum": {
+    "高铁": [
+     "坐高铁",
+     "高铁票"
+    ],
+    "放假": [
+     "放假的时候",
+     "什么时候放假"
+    ]
+   },
+   "vd": {
+    "高铁": [
+     "坐高铁从北京去西安要四个多小时。"
+    ],
+    "放假": [
+     "学校下个星期放假，你打算去哪儿玩儿？"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "刷",
+    "检票"
+   ],
+   "anh": [
+    {
+     "anh": "jian-piao",
+     "chu": "刷票进站"
+    }
+   ],
+   "cum": {
+    "刷": [
+     "刷护照",
+     "刷手机"
+    ],
+    "检票": [
+     "检票口",
+     "开始检票"
+    ]
+   },
+   "vd": {
+    "刷": [
+     "坐地铁的时候刷手机就可以。"
+    ],
+    "检票": [
+     "火车快开了，我们去检票吧。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "路口",
+    "红绿灯"
+   ],
+   "anh": [
+    {
+     "anh": "hong-lv-deng",
+     "chu": "红绿灯"
+    }
+   ],
+   "cum": {
+    "路口": [
+     "前面的路口",
+     "第二个路口"
+    ],
+    "红绿灯": [
+     "过红绿灯",
+     "两个红绿灯"
+    ]
+   },
+   "vd": {
+    "路口": [
+     "到了第二个路口往左走。",
+     [
+      "你在路口等我，我马上就到。",
+      "Bạn đợi tôi ở ngã tư nhé, tôi tới ngay."
+     ]
+    ],
+    "红绿灯": [
+     "过了两个红绿灯就到我家了。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "小心",
+    "迟到"
+   ],
+   "cum": {
+    "小心": [
+     "路上小心",
+     "开车小心"
+    ],
+    "迟到": [
+     "上课迟到",
+     "别迟到"
+    ]
+   },
+   "vd": {
+    "小心": [
+     "下雨了，路上小心！",
+     [
+      "外面很黑，你开车要小心一点儿。",
+      "Bên ngoài tối lắm, bạn lái xe phải cẩn thận một chút."
+     ]
+    ],
+    "迟到": [
+     "他今天又迟到了，老师有点儿不高兴。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "后来",
+    "以前"
+   ],
+   "cum": {
+    "后来": [
+     "后来呢",
+     "后来怎么样了"
+    ],
+    "以前": [
+     "吃饭以前",
+     "很久以前"
+    ]
+   },
+   "vd": {
+    "后来": [
+     "我以前不喜欢吃鱼，后来越来越喜欢了。"
+    ],
+    "以前": [
+     "我以前没吃过北京烤鸭。",
+     [
+      "睡觉以前，我常常听一会儿音乐。",
+      "Trước khi ngủ, tôi thường nghe nhạc một lúc."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "如果",
+    "行"
+   ],
+   "cum": {
+    "如果": [
+     "如果有时间",
+     "如果下雨"
+    ],
+    "行": [
+     "行吗",
+     "不行"
+    ]
+   },
+   "vd": {
+    "如果": [
+     "如果明天下雨，我们就不去爬山了。"
+    ],
+    "行": [
+     "明天下午三点见，行吗？——行，没问题。",
+     [
+      "你一个人去不行，我跟你一起去。",
+      "Bạn đi một mình không được đâu, tôi đi cùng bạn."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "急",
+    "越"
+   ],
+   "cum": {
+    "急": [
+     "别急",
+     "很急"
+    ],
+    "越": [
+     "越来越多",
+     "越来越冷"
+    ]
+   },
+   "vd": {
+    "急": [
+     "别急，我们还有半个小时。"
+    ],
+    "越": [
+     "天气越来越冷了。",
+     [
+      "我的汉语越来越好，听得懂老师说的话了。",
+      "Tiếng Trung của tôi ngày càng tốt, nghe hiểu lời thầy cô nói rồi."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "耳机",
+    "充电宝"
+   ],
+   "anh": [
+    {
+     "anh": "er-ji",
+     "chu": "耳机"
+    },
+    {
+     "anh": "chong-dian-bao",
+     "chu": "充电宝"
+    }
+   ],
+   "cum": {
+    "耳机": [
+     "用耳机",
+     "新耳机"
+    ],
+    "充电宝": [
+     "带充电宝",
+     "用充电宝"
+    ]
+   },
+   "vd": {
+    "耳机": [
+     "我坐地铁的时候喜欢用耳机听音乐。"
+    ],
+    "充电宝": [
+     "手机快没电了，你的充电宝能用一下吗？"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "常用",
+    "检查"
+   ],
+   "cum": {
+    "常用": [
+     "常用的东西",
+     "常用的汉字"
+    ],
+    "检查": [
+     "检查一下",
+     "检查身体"
+    ]
+   },
+   "vd": {
+    "常用": [
+     "这些都是常用的汉字，你要记住。"
+    ],
+    "检查": [
+     "考试的时候，写完了要再检查一下。",
+     [
+      "上车以前，请再检查一下行李。",
+      "Trước khi lên xe, xin hãy kiểm tra lại hành lý một lần nữa."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "分开"
+   ],
+   "cum": {
+    "分开": [
+     "别分开",
+     "分开洗"
+    ]
+   },
+   "vd": {
+    "分开": [
+     "这两件衣服要分开洗。",
+     [
+      "人太多了，我们别分开走。",
+      "Đông người quá, chúng ta đừng đi tách nhau."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "电梯"
+   ],
+   "anh": [
+    {
+     "anh": "dian-ti",
+     "chu": "电梯"
+    }
+   ],
+   "cum": {
+    "电梯": [
+     "坐电梯",
+     "电梯坏了"
+    ]
+   },
+   "vd": {
+    "电梯": [
+     "电梯坏了，我们走上去吧。",
+     [
+      "我家在十二层，每天都坐电梯。",
+      "Nhà tôi ở tầng mười hai, ngày nào cũng đi thang máy."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "沙发",
+    "安静"
+   ],
+   "anh": [
+    {
+     "anh": "sha-fa",
+     "chu": "沙发"
+    }
+   ],
+   "cum": {
+    "沙发": [
+     "坐在沙发上",
+     "新沙发"
+    ],
+    "安静": [
+     "很安静",
+     "请安静"
+    ]
+   },
+   "vd": {
+    "沙发": [
+     "爸爸坐在沙发上看电视。"
+    ],
+    "安静": [
+     "这个小区很安静，晚上没有人说话。",
+     [
+      "教室里很安静，大家都在看书。",
+      "Trong lớp học rất yên tĩnh, mọi người đều đang đọc sách."
+     ]
+    ]
+   }
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat",
+  "nguoi": [
+   [
+    "李文",
+    "白家月"
+   ],
+   [
+    "刘明",
+    "李文"
+   ],
+   [
+    "白家月",
+    "李文"
+   ],
+   [
+    "白家月"
+   ]
+  ],
+  "anh": [
+   {
+    "anh": "ca-phe",
+    "chu": "Hai người ngồi bàn chuyện trong quán cà phê"
+   },
+   null,
+   null,
+   null
+  ]
+ },
+ "nguonAnh": [
+  {
+   "anh": "gao-tie",
+   "tacPham": "CRH380A at Luoyang Longmen Station, 2014",
+   "tacGia": "A1AA1A",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=33245684"
+  },
+  {
+   "anh": "er-ji",
+   "tacPham": "JLab Studio Black Headphones",
+   "tacGia": "Maomaoox",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=115847308"
+  },
+  {
+   "anh": "hong-lv-deng",
+   "tacPham": "Modern British LED Traffic Light",
+   "tacGia": "Unisouth",
+   "giayPhep": "CC BY 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/3.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=3934535"
+  },
+  {
+   "anh": "sha-fa",
+   "tacPham": "HK Ka Wah Centre showflat 深灣9 Marinella T6-A living room Sofa Oct-2011",
+   "tacGia": "GardenKings",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=16887683"
+  },
+  {
+   "anh": "dian-ti",
+   "tacPham": "Dallas DART Cityplace⧸Uptown Station - Inclined Elevator Door",
+   "tacGia": "Forssa01",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=185428796"
+  },
+  {
+   "anh": "jian-piao",
+   "tacPham": "RID clearing CRH gate",
+   "tacGia": "Jonaski4400",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=36811321"
+  },
+  {
+   "anh": "chong-dian-bao",
+   "tacPham": "SAMSUNG BATTERY PACK (POWER BANK) EB-PG850",
+   "tacGia": "Dinkun Chen",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=119881540"
+  },
+  {
+   "anh": "ca-phe",
+   "tacPham": "Coffee in Montreal (Unsplash)",
+   "tacGia": "Luke Chesser",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=58806290"
+  }
+ ]
+}

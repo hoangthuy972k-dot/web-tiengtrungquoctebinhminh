@@ -1,0 +1,501 @@
+{
+ "khoiDong": {
+  "de": "Bài 14 kể chuyện mượn sách, trả sách ở thư viện. Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+  "goiY": "chọn từ mới đúng cho mỗi ảnh",
+  "nhanTen": "Từ mới",
+  "khen": "🎉 Đúng hết! Em sẵn sàng vào thư viện rồi.",
+  "mon": [
+   {
+    "anh": "ci-dian",
+    "ten": "词典",
+    "giai": "Cuốn sách dày mở ra, chữ nhỏ xếp theo vần — 词典 cídiǎn (từ điển). Lý Văn: 我借的这本词典最好今天还。"
+   },
+   {
+    "anh": "tu-shu-guan",
+    "ten": "图书馆",
+    "giai": "Những dãy giá sách dài — 图书馆 túshūguǎn (thư viện), nơi Gia Nguyệt đi trả sách và mượn sách."
+   },
+   {
+    "anh": "bao-zhi",
+    "ten": "报纸",
+    "giai": "Một chồng báo giấy — 报纸 bàozhǐ. Annie muốn đến thư viện 看看中文报纸。"
+   },
+   {
+    "anh": "dian-zi-shu",
+    "ten": "电子书",
+    "giai": "Máy đọc sách bên cốc cà phê — đọc 电子书 diànzǐshū (sách điện tử), không cần đến thư viện."
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "tu": [
+    "词典",
+    "电子书"
+   ],
+   "anh": [
+    {
+     "anh": "ci-dian",
+     "chu": "一本词典"
+    },
+    {
+     "anh": "dian-zi-shu",
+     "chu": "看电子书"
+    }
+   ],
+   "cum": {
+    "词典": [
+     "一本词典",
+     "汉语词典"
+    ],
+    "电子书": [
+     "看电子书",
+     "手机上的电子书"
+    ]
+   },
+   "vd": {
+    "词典": [
+     "我想买一本汉语词典。",
+     [
+      "上课的时候别忘记带词典。",
+      "Lúc lên lớp đừng quên mang từ điển."
+     ]
+    ],
+    "电子书": [
+     "现在很多人喜欢在手机上看电子书。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "图书馆",
+    "报纸"
+   ],
+   "anh": [
+    {
+     "anh": "tu-shu-guan",
+     "chu": "学校图书馆"
+    },
+    {
+     "anh": "bao-zhi",
+     "chu": "一张张报纸"
+    }
+   ],
+   "cum": {
+    "图书馆": [
+     "去图书馆",
+     "学校图书馆"
+    ],
+    "报纸": [
+     "看报纸",
+     "中文报纸"
+    ]
+   },
+   "vd": {
+    "图书馆": [
+     "我常常去图书馆看书。",
+     [
+      "学校图书馆星期六也开门吗？",
+      "Thư viện trường thứ Bảy có mở cửa không?"
+     ]
+    ],
+    "报纸": [
+     "爷爷每天早上都看报纸。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "被",
+    "忘记"
+   ],
+   "cum": {
+    "被": [
+     "被别人借走了",
+     "被弟弟吃了"
+    ],
+    "忘记": [
+     "别忘记",
+     "忘记带"
+    ]
+   },
+   "vd": {
+    "被": [
+     "我的蛋糕被弟弟吃了。"
+    ],
+    "忘记": [
+     "坐飞机别忘记带护照。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "名人",
+    "故事"
+   ],
+   "cum": {
+    "名人": [
+     "中国名人",
+     "一位名人"
+    ],
+    "故事": [
+     "讲故事",
+     "有意思的故事"
+    ]
+   },
+   "vd": {
+    "名人": [
+     "他是我们这儿的名人，大家都认识他。"
+    ],
+    "故事": [
+     "小时候，妈妈每天晚上都给我讲故事。",
+     [
+      "这个名人的故事你听说过吗？",
+      "Câu chuyện về người nổi tiếng này bạn đã nghe kể chưa?"
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "然后",
+    "最后"
+   ],
+   "cum": {
+    "然后": [
+     "先……然后……",
+     "然后再去"
+    ],
+    "最后": [
+     "最后一天",
+     "到最后"
+    ]
+   },
+   "vd": {
+    "然后": [
+     "我们先吃饭，然后去看电影吧。"
+    ],
+    "最后": [
+     "明天是最后一天，你一定要去。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "节",
+    "班级"
+   ],
+   "cum": {
+    "节": [
+     "两节课",
+     "第一节课"
+    ],
+    "班级": [
+     "每个班级",
+     "班级晚会"
+    ]
+   },
+   "vd": {
+    "节": [
+     "今天上午我们有四节课。",
+     [
+      "第一节课八点开始，你别来晚了。",
+      "Tiết đầu tiên bắt đầu lúc tám giờ, cậu đừng đến muộn nhé."
+     ]
+    ],
+    "班级": [
+     "我们班级一共有三十个学生。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "表演",
+    "节目"
+   ],
+   "anh": [
+    {
+     "anh": "wu-tai",
+     "chu": "sân khấu chờ 表演节目"
+    }
+   ],
+   "cum": {
+    "表演": [
+     "一起表演",
+     "看表演"
+    ],
+    "节目": [
+     "表演节目",
+     "电视节目"
+    ]
+   },
+   "vd": {
+    "表演": [
+     "她表演得非常好，大家都很喜欢。"
+    ],
+    "节目": [
+     "这个电视节目很有意思。",
+     [
+      "新年晚会上你打算表演什么节目？",
+      "Ở buổi liên hoan năm mới bạn định biểu diễn tiết mục gì?"
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "女生",
+    "留学生"
+   ],
+   "cum": {
+    "女生": [
+     "几个女生",
+     "男生和女生"
+    ],
+    "留学生": [
+     "外国留学生",
+     "很多留学生"
+    ]
+   },
+   "vd": {
+    "女生": [
+     "我们班有十五个女生。"
+    ],
+    "留学生": [
+     "我们学校有很多外国留学生。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "校长",
+    "面前"
+   ],
+   "cum": {
+    "校长": [
+     "新校长",
+     "校长和老师们"
+    ],
+    "面前": [
+     "在大家面前",
+     "在老师面前"
+    ]
+   },
+   "vd": {
+    "校长": [
+     "我们的校长很年轻。"
+    ],
+    "面前": [
+     "他就站在我面前，我都没看见。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "有些",
+    "相信"
+   ],
+   "cum": {
+    "有些": [
+     "有些紧张",
+     "有些人"
+    ],
+    "相信": [
+     "相信自己",
+     "不相信"
+    ]
+   },
+   "vd": {
+    "有些": [
+     "今天有些冷，你多穿点儿衣服。"
+    ],
+    "相信": [
+     "我相信你一定能考好。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "新年"
+   ],
+   "anh": [
+    {
+     "anh": "yan-hua",
+     "chu": "pháo hoa đón 新年"
+    }
+   ],
+   "cum": {
+    "新年": [
+     "新年快乐",
+     "新年晚会"
+    ]
+   },
+   "vd": {
+    "新年": [
+     "新年快乐！",
+     [
+      "过新年的时候，爸爸妈妈都放假在家。",
+      "Dịp năm mới, bố mẹ đều được nghỉ ở nhà."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "跳",
+    "一块儿"
+   ],
+   "cum": {
+    "跳": [
+     "又唱又跳",
+     "跳得很高"
+    ],
+    "一块儿": [
+     "一块儿去",
+     "一块儿吃饭"
+    ]
+   },
+   "vd": {
+    "跳": [
+     "他跳得很高。"
+    ],
+    "一块儿": [
+     "下个星期咱们一块儿去爬山吧。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "网站",
+    "视频"
+   ],
+   "cum": {
+    "网站": [
+     "学校的网站",
+     "中文网站"
+    ],
+    "视频": [
+     "看视频",
+     "晚会的视频"
+    ]
+   },
+   "vd": {
+    "网站": [
+     "这个网站上有很多中文电子书。"
+    ],
+    "视频": [
+     "这个视频很有意思，你也看看吧。",
+     [
+      "昨天我在网上看了一个做菜的视频。",
+      "Hôm qua tôi xem trên mạng một video dạy nấu ăn."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "最好",
+    "怎么办"
+   ],
+   "cum": {
+    "最好": [
+     "最好别去",
+     "最好早点儿来"
+    ],
+    "怎么办": [
+     "不知道怎么办",
+     "那怎么办"
+    ]
+   },
+   "vd": {
+    "最好": [
+     [
+      "明天考试，你最好早点儿睡觉。",
+      "Mai thi rồi, tốt nhất cậu nên đi ngủ sớm."
+     ]
+    ],
+    "怎么办": [
+     "我的手机丢了，怎么办？"
+    ]
+   }
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat",
+  "nguoi": [
+   [
+    "李文",
+    "白家月"
+   ],
+   [
+    "安妮",
+    "白家月"
+   ],
+   [
+    "李文",
+    "白家月"
+   ],
+   [
+    "白家月"
+   ]
+  ],
+  "anh": [
+   null,
+   null,
+   null,
+   {
+    "anh": "wu-tai",
+    "chu": "sân khấu buổi liên hoan năm mới của trường"
+   }
+  ]
+ },
+ "nguonAnh": [
+  {
+   "anh": "bao-zhi",
+   "tacPham": "Altpapier",
+   "tacGia": "Fix 1998, reworked by Suhadi Sadono",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=11643599"
+  },
+  {
+   "anh": "tu-shu-guan",
+   "tacPham": "HK 香港仔公共圖書館 Aberdeen Public Library interior bookshelves May 2016 DSC 002",
+   "tacGia": "KoomAienwingea",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=50054712"
+  },
+  {
+   "anh": "dian-zi-shu",
+   "tacPham": "Amazon Kindle Paperwhite 5 Eleventh Generation (C2V2L3) 6-inch e-reader in etui",
+   "tacGia": "WrS.tm.pl",
+   "giayPhep": "Public domain",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=130370156"
+  },
+  {
+   "anh": "wu-tai",
+   "tacPham": "PlayhouseTheatreInterior",
+   "tacGia": "Peripatetic",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=5497830"
+  },
+  {
+   "anh": "yan-hua",
+   "tacPham": "Fireworks Expanding Outward in the Night Sky",
+   "tacGia": "Jalfyn Benging",
+   "giayPhep": "CC BY 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=180024720"
+  },
+  {
+   "anh": "ci-dian",
+   "tacPham": "Latin dictionary",
+   "tacGia": "Dr. Marcus Gossler",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=462068"
+  }
+ ]
+}

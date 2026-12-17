@@ -1,0 +1,557 @@
+{
+ "khoiDong": {
+  "de": "Bài 2 diễn ra ở nhà hàng: gọi món, xin bát đũa, đặt đồ ăn. Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+  "goiY": "chọn từ mới đúng cho mỗi ảnh",
+  "nhanTen": "Từ mới",
+  "khen": "🎉 Đúng hết! Em gọi món bằng tiếng Trung được rồi đấy.",
+  "mon": [
+   {
+    "anh": "cai-dan",
+    "ten": "菜单",
+    "giai": "Cuốn thực đơn mở ra, đầy tên món và giá — 菜单 càidān. Bài khoá: 你们看看菜单，想吃点儿什么？"
+   },
+   {
+    "anh": "kuai-zi",
+    "ten": "筷子",
+    "giai": "Một đôi đũa gác trên giá — 筷子 kuàizi; một đôi đũa là 一双筷子."
+   },
+   {
+    "anh": "dan-gao",
+    "ten": "蛋糕",
+    "giai": "Miếng bánh kem nhiều lớp — 蛋糕 dàngāo. Lý Văn kể: 早饭……有时候吃一块蛋糕。"
+   },
+   {
+    "anh": "fang-bian-mian",
+    "ten": "方便面",
+    "giai": "Cốc mì vừa bóc nắp, chế nước sôi là ăn được — 方便面 fāngbiànmiàn (mì ăn liền)."
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "tu": [
+    "菜单",
+    "张"
+   ],
+   "anh": [
+    {
+     "anh": "cai-dan",
+     "chu": "菜单"
+    }
+   ],
+   "cum": {
+    "菜单": [
+     "看菜单",
+     "拿菜单"
+    ],
+    "张": [
+     "这张菜单",
+     "两张票"
+    ]
+   },
+   "vd": {
+    "菜单": [
+     "服务员，请给我们看一下菜单。"
+    ],
+    "张": [
+     "我买了两张电影票。",
+     [
+      "这张照片是在机场照的。",
+      "Bức ảnh này chụp ở sân bay."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "饿",
+    "渴"
+   ],
+   "cum": {
+    "饿": [
+     "很饿",
+     "有点儿饿"
+    ],
+    "渴": [
+     "很渴",
+     "渴了"
+    ]
+   },
+   "vd": {
+    "饿": [
+     "我早上没吃饭，现在饿了。",
+     [
+      "你饿不饿？我们先去吃点儿东西吧。",
+      "Bạn có đói không? Mình đi ăn chút gì trước đã."
+     ]
+    ],
+    "渴": [
+     "天太热了，我很渴，想喝点儿水。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "又",
+    "只"
+   ],
+   "cum": {
+    "又": [
+     "又忙又累",
+     "又来了"
+    ],
+    "只": [
+     "只有",
+     "只会"
+    ]
+   },
+   "vd": {
+    "又": [
+     "他昨天来过，今天又来了。",
+     [
+      "我的手机又不见了！",
+      "Điện thoại của tôi lại không thấy đâu rồi!"
+     ]
+    ],
+    "只": [
+     "我们班只有五个男同学。",
+     [
+      "他只会说一点儿汉语。",
+      "Anh ấy chỉ biết nói một chút tiếng Trung."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "客气",
+    "热情"
+   ],
+   "cum": {
+    "客气": [
+     "别客气",
+     "太客气了"
+    ],
+    "热情": [
+     "很热情",
+     "热情的服务员"
+    ]
+   },
+   "vd": {
+    "客气": [
+     "谢谢你！——不客气。",
+     [
+      "您太客气了，下次我请您吃饭。",
+      "Anh khách sáo quá, lần sau em mời anh ăn cơm."
+     ]
+    ],
+    "热情": [
+     "我的中国朋友都很热情。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "饮料",
+    "尝"
+   ],
+   "anh": [
+    {
+     "anh": "yin-liao",
+     "chu": "各种饮料"
+    }
+   ],
+   "cum": {
+    "饮料": [
+     "喝饮料",
+     "买饮料"
+    ],
+    "尝": [
+     "尝尝",
+     "尝一下"
+    ]
+   },
+   "vd": {
+    "饮料": [
+     "奶茶和咖啡都是我爱喝的饮料。",
+     [
+      "去机场的路上，我们买了一些饮料。",
+      "Trên đường ra sân bay, chúng tôi mua ít đồ uống."
+     ]
+    ],
+    "尝": [
+     "这是我做的蛋糕，你尝一下吧。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "服务",
+    "员"
+   ],
+   "cum": {
+    "服务": [
+     "服务很好",
+     "热情的服务"
+    ],
+    "员": [
+     "服务员",
+     "售货员"
+    ]
+   },
+   "vd": {
+    "服务": [
+     "这家酒店的服务非常好。"
+    ],
+    "员": [
+     "那个售货员很热情。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "双",
+    "筷子"
+   ],
+   "anh": [
+    {
+     "anh": "kuai-zi",
+     "chu": "一双筷子"
+    }
+   ],
+   "cum": {
+    "双": [
+     "两双筷子",
+     "一双眼睛"
+    ],
+    "筷子": [
+     "用筷子",
+     "拿筷子"
+    ]
+   },
+   "vd": {
+    "双": [
+     "她有一双大眼睛。"
+    ],
+    "筷子": [
+     "吃饺子的时候，我喜欢用筷子。",
+     [
+      "你会用筷子吗？我可以教你。",
+      "Bạn biết dùng đũa không? Mình có thể dạy bạn."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "勺子",
+    "用"
+   ],
+   "anh": [
+    {
+     "anh": "shao-zi",
+     "chu": "用勺子吃"
+    }
+   ],
+   "cum": {
+    "勺子": [
+     "一个勺子",
+     "拿勺子"
+    ],
+    "用": [
+     "用手机",
+     "请慢用"
+    ]
+   },
+   "vd": {
+    "勺子": [
+     "我还不太会用筷子，你们有勺子吗？"
+    ],
+    "用": [
+     "我可以用一下你的手机吗？"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "碗",
+    "鸡"
+   ],
+   "anh": [
+    {
+     "anh": "ji-rou-fan",
+     "chu": "鸡肉饭"
+    }
+   ],
+   "cum": {
+    "碗": [
+     "一碗米饭",
+     "洗碗"
+    ],
+    "鸡": [
+     "鸡肉",
+     "鸡蛋"
+    ]
+   },
+   "vd": {
+    "碗": [
+     "我早上吃了一碗面条儿。",
+     [
+      "吃完饭，我来洗碗吧。",
+      "Ăn xong để tôi rửa bát nhé."
+     ]
+    ],
+    "鸡": [
+     "你喜欢吃鸡肉还是鱼？"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "马上",
+    "好久"
+   ],
+   "cum": {
+    "马上": [
+     "马上来",
+     "马上回来"
+    ],
+    "好久": [
+     "好久不见",
+     "等了好久"
+    ]
+   },
+   "vd": {
+    "马上": [
+     "电影马上就要开始了。",
+     [
+      "别着急，我马上就到机场。",
+      "Đừng sốt ruột, tôi sắp tới sân bay rồi."
+     ]
+    ],
+    "好久": [
+     "好久不见，你还好吗？"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "选",
+    "外卖"
+   ],
+   "anh": [
+    {
+     "anh": "wai-mai",
+     "chu": "送外卖"
+    }
+   ],
+   "cum": {
+    "选": [
+     "选一个",
+     "选哪个"
+    ],
+    "外卖": [
+     "点外卖",
+     "送外卖"
+    ]
+   },
+   "vd": {
+    "选": [
+     "这两件衣服都很好看，我不知道选哪件。",
+     [
+      "我在手机上选好了菜，半个小时就送到了。",
+      "Tôi chọn món trên điện thoại, nửa tiếng là giao tới."
+     ]
+    ],
+    "外卖": [
+     "今天太累了，我们点外卖吧。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "不用",
+    "方便"
+   ],
+   "cum": {
+    "不用": [
+     "不用谢",
+     "不用着急"
+    ],
+    "方便": [
+     "很方便",
+     "不方便"
+    ]
+   },
+   "vd": {
+    "不用": [
+     "不用谢，这是我应该做的。"
+    ],
+    "方便": [
+     "我家离地铁站很近，坐地铁很方便。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "方便面",
+    "简单"
+   ],
+   "anh": [
+    {
+     "anh": "fang-bian-mian",
+     "chu": "一碗方便面"
+    }
+   ],
+   "cum": {
+    "方便面": [
+     "吃方便面",
+     "一碗方便面"
+    ],
+    "简单": [
+     "简单的菜",
+     "很简单"
+    ]
+   },
+   "vd": {
+    "方便面": [
+     "方便面很方便，但是不能经常吃。"
+    ],
+    "简单": [
+     "这次考试很简单，大家都考得很好。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "蛋糕"
+   ],
+   "anh": [
+    {
+     "anh": "dan-gao",
+     "chu": "一块蛋糕"
+    }
+   ],
+   "cum": {
+    "蛋糕": [
+     "生日蛋糕",
+     "一块蛋糕"
+    ]
+   },
+   "vd": {
+    "蛋糕": [
+     "今天是妈妈的生日，我给她买了一个蛋糕。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "记"
+   ],
+   "cum": {
+    "记": [
+     "记住",
+     "记一下"
+    ]
+   },
+   "vd": {
+    "记": [
+     "这些汉字你都记住了吗？",
+     [
+      "请记一下我的手机号码。",
+      "Bạn ghi lại số điện thoại của tôi nhé."
+     ]
+    ]
+   }
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat",
+  "nguoi": [
+   [
+    "王一雪",
+    "李文",
+    "白家月"
+   ],
+   [
+    "王一雪",
+    "服务员",
+    "白家月"
+   ],
+   [
+    "白家月",
+    "李文",
+    "王一雪"
+   ],
+   [
+    "李文"
+   ]
+  ]
+ },
+ "nguonAnh": [
+  {
+   "anh": "cai-dan",
+   "tacPham": "HK YTM 佐敦道 12 Jordan Road 耀棠閣 Glory Court shop 馬華餐廳 Malaysian Chinese Restaurant menu September 2022 Px3 02",
+   "tacGia": "WaikalAMPO Cheiasah 30",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=122955149"
+  },
+  {
+   "anh": "kuai-zi",
+   "tacPham": "Chopstick",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=655554",
+   "tacGia": "毛抜き"
+  },
+  {
+   "anh": "dan-gao",
+   "tacPham": "Red velvet cake slice",
+   "tacGia": "~Twon~ (Flickr)",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=6827008"
+  },
+  {
+   "anh": "fang-bian-mian",
+   "tacPham": "United Airlines instant noodles snack",
+   "tacGia": "BrokenSphere",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=3016690"
+  },
+  {
+   "anh": "yin-liao",
+   "tacPham": "HK 南區 Southern District 田灣 Tin Wan 嘉禾街 14-22 Ka Wo Street 嘉禾大廈 Ka Wo Building shop 惠康超市 Wellcome Supermarket March 2022 Px3 soft drink bottles",
+   "tacGia": "SHOOTANGYAEIN 200 Liuam",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=115844422"
+  },
+  {
+   "anh": "shao-zi",
+   "tacPham": "Chinese wonton soup on a spoon with vegetables",
+   "tacGia": "HungryHuy",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=87521798"
+  },
+  {
+   "anh": "ji-rou-fan",
+   "tacPham": "Hainanese Chicken Rice",
+   "tacGia": "Terence",
+   "giayPhep": "CC BY 2.5",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.5",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=696774"
+  },
+  {
+   "anh": "wai-mai",
+   "tacPham": "Food delivery driver in car",
+   "tacGia": "Meanwell Packaging",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=120365102"
+  }
+ ]
+}

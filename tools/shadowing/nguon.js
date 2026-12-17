@@ -827,8 +827,6 @@ module.exports = [
     ghi: 'Trailer bản lồng tiếng phổ thông Đài Loan (tên ở Đài Loan: 腦筋急轉彎). Năm cảm xúc trong đầu cô bé Riley. Phụ đề chữ phồn thể in sẵn trong hình. Từ chủ đề: 开心, 难过, 生气, 害怕.' },
   { id: 'phim-phi-vu-dong-vat', loai: 'phim', bo: 'Disney · Pixar (lồng tiếng Đài Loan)', cap: 'HSK 4', zh: '疯狂动物城 · 中文版预告', vi: 'Phi vụ động trời (Zootopia) — trailer lồng tiếng Trung', vid: 'w_1N-k53PX8', kenh: '迪士尼影業 (Disney Đài Loan, kênh chính thức)', dai: 154, cau: '',
     ghi: 'Trailer bản lồng tiếng phổ thông Đài Loan (tên ở Đài Loan: 動物方城市). Thỏ Judy làm cảnh sát, cùng cáo Nick phá án. Phụ đề chữ phồn thể in sẵn trong hình. Từ chủ đề: 警察, 兔子, 狐狸, 城市.' },
-  { id: 'phim-na-tra-2', loai: 'phim', bo: 'Hoạt hình Trung Quốc nâng cao', cap: 'HSK 5', zh: '哪吒之魔童闹海 · 预告', vi: 'Na Tra 2: Ma đồng náo hải — trailer', vid: 'oVURYfWg3RU', kenh: 'Mandarin Motion Pictures 東方影業 (nhà phát hành ở Đài Loan)', dai: 104, cau: '',
-    ghi: 'Trailer phim hoạt hình ăn khách nhất Trung Quốc. Câu ngắn nhưng nhiều từ văn chương. Phụ đề chữ phồn thể kèm tiếng Anh in sẵn trong hình. Từ chủ đề: 哪吒, 敖丙, 师父, 命运.' },
   { id: 'phim-trung-quoc-ky-dam-1', loai: 'phim', bo: 'Hoạt hình Trung Quốc nâng cao', cap: 'HSK 5–6', zh: '中国奇谭 · 小妖怪的夏天', vi: 'Chuyện lạ Trung Hoa: Mùa hè của chú yêu quái nhỏ', vid: '2iefR6VbE8E', kenh: '哔哩哔哩动画 Bilibili (kênh chính thức)', dai: 1353, cau: '',
     ghi: 'Tập 1 của loạt phim ngắn nổi tiếng do Xưởng phim Mỹ thuật Thượng Hải làm: một chú heo yêu quái nhỏ làm việc dưới trướng đại vương, bối cảnh Tây Du Ký. Phụ đề chữ Hán giản thể kèm tiếng Anh in sẵn trong hình (kênh còn có phụ đề CC chữ Hán, em bấm nút CC nếu muốn). Từ chủ đề: 妖怪, 大王, 唐僧, 上班.' },
 ];

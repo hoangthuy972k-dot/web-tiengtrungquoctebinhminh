@@ -1,0 +1,326 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Em nhớ từ mới bài 4 rồi đấy.",
+    "mon": [
+      {
+        "anh": "sheng-ri",
+        "ten": "生日",
+        "giai": "Bánh kem cắm đầy nến — ngày 生日 shēngrì (sinh nhật). Câu chúc: 生日快乐！"
+      },
+      {
+        "anh": "jie-dian-hua",
+        "ten": "接",
+        "giai": "Bàn tay nhấc ống nghe điện thoại — 接电话 jiē diànhuà (nghe máy). Bài khoá: 是儿子接的。"
+      },
+      {
+        "anh": "wan-shang",
+        "ten": "晚上",
+        "giai": "Thành phố lên đèn khi trời tối — 晚上 wǎnshang là buổi tối."
+      },
+      {
+        "anh": "liang-bei-cha",
+        "ten": "两",
+        "giai": "Hai bát trà trên bàn — 两 liǎng dùng trước lượng từ: 两杯茶 (hai chén trà), 两个人."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "生日",
+        "快乐"
+      ],
+      "anh": [
+        {
+          "anh": "sheng-ri",
+          "chu": "生日快乐！"
+        }
+      ],
+      "cum": {
+        "生日": [
+          "过生日",
+          "我的生日"
+        ],
+        "快乐": [
+          "很快乐",
+          "快乐的一天"
+        ]
+      },
+      "vd": {
+        "生日": [
+          "你的生日是几月几号？",
+          [
+            "明天是我妈妈的生日，我想送她一块手表。",
+            "Mai là sinh nhật mẹ tôi, tôi muốn tặng mẹ một chiếc đồng hồ."
+          ]
+        ],
+        "快乐": [
+          "新年快乐！",
+          "她今天很快乐。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "接",
+        "给"
+      ],
+      "anh": [
+        {
+          "anh": "jie-dian-hua",
+          "chu": "接电话"
+        }
+      ],
+      "cum": {
+        "接": [
+          "接电话",
+          "来接我"
+        ],
+        "给": [
+          "给他打电话",
+          "给妈妈买"
+        ]
+      },
+      "vd": {
+        "接": [
+          "我去机场接你。",
+          [
+            "下午三点我去学校接女儿。",
+            "Ba giờ chiều tôi đến trường đón con gái."
+          ]
+        ],
+        "给": [
+          "妈妈给我买了一块手表。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "晚上",
+        "问"
+      ],
+      "anh": [
+        {
+          "anh": "wan-shang",
+          "chu": "晚上"
+        }
+      ],
+      "cum": {
+        "晚上": [
+          "今天晚上",
+          "晚上八点"
+        ],
+        "问": [
+          "问老师",
+          "问一下"
+        ]
+      },
+      "vd": {
+        "晚上": [
+          "晚上你想吃什么？",
+          [
+            "今天晚上我们一起去看电影，好吗？",
+            "Tối nay chúng mình cùng đi xem phim nhé?"
+          ]
+        ],
+        "问": [
+          "我想问老师一个问题。",
+          [
+            "你问问大卫，他知道。",
+            "Bạn hỏi David xem, cậu ấy biết đấy."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "开始",
+        "已经"
+      ],
+      "cum": {
+        "开始": [
+          "几点开始",
+          "开始学习"
+        ],
+        "已经": [
+          "已经来了",
+          "已经很晚了"
+        ]
+      },
+      "vd": {
+        "开始": [
+          "我们几点开始上课？",
+          [
+            "我九岁开始学习汉语。",
+            "Tôi bắt đầu học tiếng Trung từ năm chín tuổi."
+          ]
+        ],
+        "已经": [
+          "王老师已经回家了。",
+          [
+            "我已经知道了，谢谢你。",
+            "Tôi biết rồi, cảm ơn bạn."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "长",
+        "两"
+      ],
+      "anh": [
+        {
+          "anh": "liang-bei-cha",
+          "chu": "两杯茶"
+        }
+      ],
+      "cum": {
+        "长": [
+          "很长",
+          "长时间"
+        ],
+        "两": [
+          "两个人",
+          "两天"
+        ]
+      },
+      "vd": {
+        "长": [
+          "这条河很长。",
+          [
+            "你在北京住了多长时间？",
+            "Bạn sống ở Bắc Kinh bao lâu rồi?"
+          ]
+        ],
+        "两": [
+          "我有两个孩子。",
+          [
+            "桌子上有两杯茶，一杯是你的。",
+            "Trên bàn có hai cốc trà, một cốc là của bạn."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "帮",
+        "介绍"
+      ],
+      "cum": {
+        "帮": [
+          "帮我",
+          "帮他接"
+        ],
+        "介绍": [
+          "介绍一下",
+          "给你介绍"
+        ]
+      },
+      "vd": {
+        "帮": [
+          "你能帮我一下吗？",
+          [
+            "妈妈很忙，我帮她做饭。",
+            "Mẹ rất bận, tôi giúp mẹ nấu cơm."
+          ]
+        ],
+        "介绍": [
+          "请介绍一下你自己。",
+          [
+            "我给你介绍一下，这是我的同学大卫。",
+            "Để tôi giới thiệu một chút, đây là bạn học của tôi, David."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "非常"
+      ],
+      "cum": {
+        "非常": [
+          "非常好",
+          "非常喜欢"
+        ]
+      },
+      "vd": {
+        "非常": [
+          "这件衣服非常漂亮。",
+          [
+            "我非常喜欢这块新手表。",
+            "Tôi cực kỳ thích chiếc đồng hồ mới này."
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "女",
+        "男"
+      ],
+      [
+        "男",
+        "女"
+      ],
+      [
+        "女",
+        "男"
+      ],
+      [
+        "男",
+        "女"
+      ]
+    ],
+    "anh": [
+      {
+        "anh": "sheng-ri",
+        "chu": "生日快乐！"
+      },
+      {
+        "anh": "jie-dian-hua",
+        "chu": "电话是儿子接的"
+      }
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "sheng-ri",
+      "tacPham": "Birthday cake (8973445388) (cropped)",
+      "tacGia": "James Petts from London, England",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=125570905"
+    },
+    {
+      "anh": "jie-dian-hua",
+      "tacPham": "Holding a black telephone receiver near a vintage rotary phone on a wooden table in a well-lit room",
+      "tacGia": "Shixart1985",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=198938004"
+    },
+    {
+      "anh": "wan-shang",
+      "tacPham": "Singapore Skyline Raffles Place",
+      "tacGia": "Image by Calvin Teo (User:Advanced)",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=1514235"
+    },
+    {
+      "anh": "liang-bei-cha",
+      "tacPham": "Two small tasting cups of Lapsang Souchong",
+      "tacGia": "Difference engine",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=60382508"
+    }
+  ]
+}

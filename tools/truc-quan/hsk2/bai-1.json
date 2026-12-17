@@ -1,0 +1,337 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Em nhớ từ mới bài 1 rồi đấy.",
+    "mon": [
+      {
+        "anh": "lu-you",
+        "ten": "旅游",
+        "giai": "Thiên Đàn (天坛) ở Bắc Kinh — nơi ai đến Bắc Kinh 旅游 lǚyóu (du lịch) cũng ghé thăm. Bài khoá: 九月去北京旅游最好。"
+      },
+      {
+        "anh": "zu-qiu",
+        "ten": "足球",
+        "giai": "Quả bóng đá nằm trên sân cỏ — 足球 zúqiú. Đá bóng là 踢足球 tī zúqiú."
+      },
+      {
+        "anh": "yi-zi",
+        "ten": "椅子",
+        "giai": "Một chiếc ghế có lưng tựa — 椅子 yǐzi. Bài khoá: 我们要不要买几个新的椅子？"
+      },
+      {
+        "anh": "yan-jing",
+        "ten": "眼睛",
+        "giai": "Chú mèo có đôi mắt màu cam rất to — 眼睛 yǎnjing là mắt. Bài khoá: 我觉得它的眼睛最漂亮。"
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "踢",
+        "足球"
+      ],
+      "anh": [
+        {
+          "anh": "zu-qiu",
+          "chu": "踢足球"
+        }
+      ],
+      "cum": {
+        "踢": [
+          "踢足球",
+          "去踢球"
+        ],
+        "足球": [
+          "看足球",
+          "一个足球"
+        ]
+      },
+      "vd": {
+        "踢": [
+          [
+            "星期六上午我和同学去学校踢足球。",
+            "Sáng thứ Bảy tôi cùng bạn học đến trường đá bóng."
+          ]
+        ],
+        "足球": [
+          "这是我的足球。",
+          [
+            "你喜欢看足球吗？",
+            "Bạn có thích xem bóng đá không?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "运动",
+        "一起"
+      ],
+      "cum": {
+        "运动": [
+          "喜欢运动",
+          "每天运动"
+        ],
+        "一起": [
+          "一起去",
+          "一起吃饭"
+        ]
+      },
+      "vd": {
+        "运动": [
+          "我每天都运动。",
+          [
+            "爸爸很喜欢运动，星期六他都去学校运动。",
+            "Bố rất thích vận động, thứ Bảy nào bố cũng đến trường tập."
+          ]
+        ],
+        "一起": [
+          "我们一起去旅游吧。",
+          [
+            "明天中午我们一起吃饭，好吗？",
+            "Trưa mai chúng mình cùng ăn cơm nhé?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "旅游",
+        "要"
+      ],
+      "anh": [
+        {
+          "anh": "lu-you",
+          "chu": "去北京旅游"
+        }
+      ],
+      "cum": {
+        "旅游": [
+          "去旅游",
+          "喜欢旅游"
+        ],
+        "要": [
+          "要去",
+          "要买"
+        ]
+      },
+      "vd": {
+        "旅游": [
+          "我很喜欢旅游。",
+          [
+            "明年三月我想和妈妈去中国旅游。",
+            "Tháng ba năm sau tôi muốn cùng mẹ đi Trung Quốc du lịch."
+          ]
+        ],
+        "要": [
+          "我要学习英语。",
+          [
+            "下午我要去商店买东西。",
+            "Chiều nay tôi phải đi cửa hàng mua đồ."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "新",
+        "椅子"
+      ],
+      "anh": [
+        {
+          "anh": "yi-zi",
+          "chu": "新椅子"
+        }
+      ],
+      "cum": {
+        "新": [
+          "新椅子",
+          "新同学"
+        ],
+        "椅子": [
+          "买椅子",
+          "椅子上"
+        ]
+      },
+      "vd": {
+        "新": [
+          [
+            "这是我的新同学，她是北京人。",
+            "Đây là bạn học mới của tôi, bạn ấy là người Bắc Kinh."
+          ]
+        ],
+        "椅子": [
+          "请坐这个椅子。",
+          [
+            "我的书在椅子上。",
+            "Sách của tôi ở trên ghế."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "它",
+        "眼睛"
+      ],
+      "anh": [
+        {
+          "anh": "yan-jing",
+          "chu": "它的眼睛"
+        }
+      ],
+      "cum": {
+        "它": [
+          "它的名字",
+          "喜欢它"
+        ],
+        "眼睛": [
+          "大眼睛",
+          "漂亮的眼睛"
+        ]
+      },
+      "vd": {
+        "它": [
+          [
+            "这是我朋友的狗，它三岁了。",
+            "Đây là con chó của bạn tôi, nó ba tuổi rồi."
+          ]
+        ],
+        "眼睛": [
+          "她的眼睛很大。",
+          [
+            "那个小狗的眼睛大不大？",
+            "Mắt con chó nhỏ kia có to không?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "觉得",
+        "最"
+      ],
+      "cum": {
+        "觉得": [
+          "觉得很好",
+          "觉得好吃"
+        ],
+        "最": [
+          "最好",
+          "最喜欢"
+        ]
+      },
+      "vd": {
+        "觉得": [
+          "我觉得这个菜很好吃。",
+          [
+            "你觉得这个椅子怎么样？",
+            "Bạn thấy cái ghế này thế nào?"
+          ]
+        ],
+        "最": [
+          [
+            "你最喜欢喝什么？——我最喜欢喝茶。",
+            "Bạn thích uống gì nhất? — Tôi thích uống trà nhất."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "为什么",
+        "也"
+      ],
+      "cum": {
+        "为什么": [
+          "为什么不去",
+          "为什么喜欢"
+        ],
+        "也": [
+          "也是",
+          "也喜欢"
+        ]
+      },
+      "vd": {
+        "为什么": [
+          "你为什么喜欢踢足球？",
+          [
+            "你为什么不去医院？",
+            "Sao bạn không đi bệnh viện?"
+          ]
+        ],
+        "也": [
+          "我也是越南人。",
+          [
+            "我喜欢看电影，我朋友也喜欢看电影。",
+            "Tôi thích xem phim, bạn tôi cũng thích xem phim."
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "男",
+        "女"
+      ],
+      [
+        "女",
+        "男"
+      ],
+      [
+        "男",
+        "女"
+      ],
+      [
+        "男",
+        "女"
+      ]
+    ],
+    "anh": [
+      {
+        "anh": "lu-you",
+        "chu": "Thiên Đàn, Bắc Kinh — 九月去北京旅游最好"
+      }
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "lu-you",
+      "tacPham": "20200110 Temple of Heaven-1",
+      "tacGia": "Balon Greyjoy",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=128285181"
+    },
+    {
+      "anh": "zu-qiu",
+      "tacPham": "Soccer ball on grass",
+      "tacGia": "Speedrunz",
+      "giayPhep": "CC BY 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=203707673"
+    },
+    {
+      "anh": "yi-zi",
+      "tacPham": "A wooden chair with a cotton niwar webbed back",
+      "tacGia": "RAJIVVASUDEV",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=128605492"
+    },
+    {
+      "anh": "yan-jing",
+      "tacPham": "Close up of cat with orange eyes",
+      "tacGia": "Aerous",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=164651877"
+    }
+  ]
+}

@@ -1,0 +1,260 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Em nhớ từ mới bài 15 rồi đấy. 新年快乐！",
+    "mon": [
+      {
+        "anh": "xin-nian",
+        "ten": "新年",
+        "giai": "Pháo hoa rực rỡ trên bầu trời thành phố — đón 新年 xīnnián (năm mới). Câu chúc: 新年快乐！"
+      },
+      {
+        "anh": "piao",
+        "ten": "票",
+        "giai": "Tấm vé tàu cao tốc Thượng Hải – Nam Kinh — 票 piào (vé); vé tàu là 火车票."
+      },
+      {
+        "anh": "huo-che-zhan",
+        "ten": "火车站",
+        "giai": "Sân ga có đoàn tàu cao tốc đang đỗ — 火车站 huǒchēzhàn (ga tàu hoả). Bài khoá: 火车站人多不多？"
+      },
+      {
+        "anh": "yin",
+        "ten": "阴",
+        "giai": "Bầu trời xám xịt, không thấy mặt trời — trời 阴 yīn (âm u). Bài khoá: 今天阴，比昨天更冷。"
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "新年",
+        "大家"
+      ],
+      "anh": [
+        {
+          "anh": "xin-nian",
+          "chu": "新年快乐！"
+        }
+      ],
+      "cum": {
+        "新年": [
+          "过新年",
+          "新年快乐"
+        ],
+        "大家": [
+          "大家好",
+          "欢迎大家"
+        ]
+      },
+      "vd": {
+        "新年": [
+          "新年的时候我们都回家。",
+          [
+            "你们那儿怎么过新年？",
+            "Chỗ các bạn đón năm mới thế nào?"
+          ]
+        ],
+        "大家": [
+          "大家好！",
+          [
+            "老师让大家明天早上九点到教室。",
+            "Thầy bảo mọi người chín giờ sáng mai có mặt ở lớp."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "票",
+        "火车站"
+      ],
+      "anh": [
+        {
+          "anh": "piao",
+          "chu": "火车票"
+        },
+        {
+          "anh": "huo-che-zhan",
+          "chu": "火车站"
+        }
+      ],
+      "cum": {
+        "票": [
+          "买票",
+          "火车票"
+        ],
+        "火车站": [
+          "去火车站",
+          "在火车站等"
+        ]
+      },
+      "vd": {
+        "票": [
+          "火车票多少钱？",
+          [
+            "我已经买好了两张火车票。",
+            "Tôi đã mua xong hai vé tàu rồi."
+          ]
+        ],
+        "火车站": [
+          "我在火车站等你。",
+          [
+            "从宾馆到火车站要多长时间？",
+            "Từ khách sạn đến ga tàu mất bao lâu?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "阴",
+        "更"
+      ],
+      "anh": [
+        {
+          "anh": "yin",
+          "chu": "阴天"
+        }
+      ],
+      "cum": {
+        "阴": [
+          "阴天",
+          "天阴了"
+        ],
+        "更": [
+          "更好",
+          "更快"
+        ]
+      },
+      "vd": {
+        "阴": [
+          "今天是阴天。",
+          [
+            "阴天的时候，我不想出去。",
+            "Những hôm trời âm u, tôi không muốn ra ngoài."
+          ]
+        ],
+        "更": [
+          "他比我更忙。",
+          [
+            "我觉得坐火车比坐飞机更有意思。",
+            "Tôi thấy đi tàu hoả thú vị hơn đi máy bay."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "妹妹",
+        "公共汽车"
+      ],
+      "anh": [
+        {
+          "anh": "/images/truc-quan/hsk2/bai-7/gong-gong-qi-che.webp",
+          "chu": "坐公共汽车"
+        }
+      ],
+      "cum": {
+        "妹妹": [
+          "两个妹妹",
+          "妹妹的票"
+        ],
+        "公共汽车": [
+          "坐公共汽车",
+          "等公共汽车"
+        ]
+      },
+      "vd": {
+        "妹妹": [
+          "我妹妹今年十岁。",
+          [
+            "妹妹比我小三岁，她很爱笑。",
+            "Em gái kém tôi ba tuổi, em ấy rất hay cười."
+          ]
+        ],
+        "公共汽车": [
+          "我每天坐公共汽车上班。",
+          [
+            "等了二十分钟，公共汽车还没来。",
+            "Đợi hai mươi phút rồi mà xe buýt vẫn chưa đến."
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "男",
+        "女"
+      ],
+      [
+        "男",
+        "女"
+      ],
+      [
+        "男",
+        "女"
+      ],
+      [
+        "男",
+        "女"
+      ]
+    ],
+    "anh": [
+      null,
+      null,
+      null,
+      {
+        "anh": "xin-nian",
+        "chu": "新年快到了"
+      }
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "xin-nian",
+      "tacPham": "2018 New Year Fireworks in George Town, Penang",
+      "tacGia": "Semi-auto",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=65696216"
+    },
+    {
+      "anh": "piao",
+      "tacPham": "China G Train Ticket",
+      "tacGia": "Andrewssi2",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=34811541"
+    },
+    {
+      "anh": "huo-che-zhan",
+      "tacPham": "CRH380A-2868 EMU at Kunming South Railway Station",
+      "tacGia": "Baycrest",
+      "giayPhep": "CC BY-SA 2.5",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=65518237"
+    },
+    {
+      "anh": "yin",
+      "tacPham": "Water Sky",
+      "tacGia": "Mabra99",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=25766283"
+    },
+    {
+      "anh": "/images/truc-quan/hsk2/bai-7/gong-gong-qi-che.webp",
+      "tacPham": "MTA New York City Bus New Flyer C40LF 988",
+      "tacGia": "AEMoreira042281",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=7126636"
+    }
+  ]
+}

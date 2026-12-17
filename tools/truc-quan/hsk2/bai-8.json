@@ -1,0 +1,261 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Em nhớ từ mới bài 8 rồi đấy.",
+    "mon": [
+      {
+        "anh": "fu-wu-yuan",
+        "ten": "服务员",
+        "giai": "Người bưng khay cà phê ra cho khách — 服务员 fúwùyuán (nhân viên phục vụ). Bài khoá: 服务员，我房间的门打不开了。"
+      },
+      {
+        "anh": "bai",
+        "ten": "白",
+        "giai": "Chiếc áo sơ mi màu trắng — 白 bái (trắng). Bài khoá: 这件白的有点儿长。"
+      },
+      {
+        "anh": "hei",
+        "ten": "黑",
+        "giai": "Chiếc áo phông màu đen treo trên mắc — 黑 hēi (đen). Bài khoá: 那件黑的有点儿贵。"
+      },
+      {
+        "anh": "gui",
+        "ten": "贵",
+        "giai": "Nhẫn vàng gắn kim cương — rất 贵 guì (đắt). 太贵了！"
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "白",
+        "黑"
+      ],
+      "anh": [
+        {
+          "anh": "bai",
+          "chu": "白的"
+        },
+        {
+          "anh": "hei",
+          "chu": "黑的"
+        }
+      ],
+      "cum": {
+        "白": [
+          "白的",
+          "白衣服"
+        ],
+        "黑": [
+          "黑的",
+          "天黑了"
+        ]
+      },
+      "vd": {
+        "白": [
+          "这只猫是白色的。",
+          [
+            "这件白的很漂亮，我想试试。",
+            "Chiếc màu trắng này đẹp quá, tôi muốn thử."
+          ]
+        ],
+        "黑": [
+          "天已经黑了。",
+          [
+            "我的自行车是黑的。",
+            "Xe đạp của tôi màu đen."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "服务员",
+        "等"
+      ],
+      "anh": [
+        {
+          "anh": "fu-wu-yuan",
+          "chu": "服务员"
+        }
+      ],
+      "cum": {
+        "服务员": [
+          "叫服务员",
+          "问服务员"
+        ],
+        "等": [
+          "等一下",
+          "等公共汽车"
+        ]
+      },
+      "vd": {
+        "服务员": [
+          "服务员，请给我一杯水。"
+        ],
+        "等": [
+          "请等一下。",
+          [
+            "你在门外等我，我就来。",
+            "Bạn đợi tôi ngoài cửa, tôi ra ngay."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "让",
+        "告诉"
+      ],
+      "cum": {
+        "让": [
+          "让我看看",
+          "不让"
+        ],
+        "告诉": [
+          "告诉我",
+          "告诉老师"
+        ]
+      },
+      "vd": {
+        "让": [
+          "请让一下。",
+          [
+            "妈妈不让我晚上喝咖啡。",
+            "Mẹ không cho tôi uống cà phê buổi tối."
+          ]
+        ],
+        "告诉": [
+          "请告诉我你的名字。",
+          [
+            "你知道他的电话吗？请告诉我。",
+            "Bạn biết số điện thoại của anh ấy không? Nói cho tôi với."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "找",
+        "事情"
+      ],
+      "cum": {
+        "找": [
+          "找工作",
+          "找到"
+        ],
+        "事情": [
+          "什么事情",
+          "很多事情"
+        ]
+      },
+      "vd": {
+        "找": [
+          "我找不到我的手表了。"
+        ],
+        "事情": [
+          "我今天有很多事情要做。",
+          [
+            "有什么事情，你给我打电话吧。",
+            "Có việc gì thì bạn gọi điện cho tôi nhé."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "贵"
+      ],
+      "anh": [
+        {
+          "anh": "gui",
+          "chu": "太贵了"
+        }
+      ],
+      "cum": {
+        "贵": [
+          "很贵",
+          "太贵了"
+        ]
+      },
+      "vd": {
+        "贵": [
+          "这块手表太贵了。",
+          [
+            "机场的咖啡很贵。",
+            "Cà phê ở sân bay rất đắt."
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "男",
+        "女"
+      ],
+      [
+        "男",
+        "女"
+      ],
+      [
+        "男",
+        "服务员"
+      ],
+      [
+        "售货员",
+        "女"
+      ]
+    ],
+    "anh": [
+      null,
+      null,
+      {
+        "anh": "fu-wu-yuan",
+        "chu": "服务员"
+      },
+      {
+        "anh": "bai",
+        "chu": "这件白的有点儿长"
+      }
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "fu-wu-yuan",
+      "tacPham": "Serving coffee in a cafe during the morning hours with a waiter carrying a tray of drinks for customers",
+      "tacGia": "Shixart1985",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=189498721"
+    },
+    {
+      "anh": "bai",
+      "tacPham": "Womens orvis shirt white",
+      "tacGia": "Punker1999",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=166103428"
+    },
+    {
+      "anh": "hei",
+      "tacPham": "Clean-blank-shirt-hanger",
+      "tacGia": "Pajju12",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=130914366"
+    },
+    {
+      "anh": "gui",
+      "tacPham": "3 diamond rings",
+      "tacGia": "Mauro Cateb",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=18011703"
+    }
+  ]
+}

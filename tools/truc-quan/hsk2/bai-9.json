@@ -1,0 +1,289 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Em nhớ từ mới bài 9 rồi đấy.",
+    "mon": [
+      {
+        "anh": "tiao-wu",
+        "ten": "跳舞",
+        "giai": "Đôi giày múa ba lê — dùng khi 跳舞 tiàowǔ (nhảy múa). Bài khoá: 我第一次跳舞是在七岁的时候。"
+      },
+      {
+        "anh": "shang-ban",
+        "ten": "上班",
+        "giai": "Bàn làm việc có máy tính ở văn phòng — nơi người ta 上班 shàngbān (đi làm)."
+      },
+      {
+        "anh": "ti",
+        "ten": "题",
+        "giai": "Tờ giấy đầy bài toán, có người đang giải — 题 tí (câu hỏi, đề bài); làm bài là 做题."
+      },
+      {
+        "anh": "wan",
+        "ten": "完",
+        "giai": "Đĩa ăn đã sạch, chỉ còn dĩa và thìa — ăn xong rồi: 吃完了. 完 wán = xong, hết."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "跳舞",
+        "第一"
+      ],
+      "anh": [
+        {
+          "anh": "tiao-wu",
+          "chu": "跳舞"
+        }
+      ],
+      "cum": {
+        "跳舞": [
+          "去跳舞",
+          "会跳舞"
+        ],
+        "第一": [
+          "第一天",
+          "第一个问题"
+        ]
+      },
+      "vd": {
+        "跳舞": [
+          "晚上我们去跳舞吧。",
+          [
+            "你会跳舞吗？我想跟你学。",
+            "Bạn biết nhảy không? Tôi muốn học bạn."
+          ]
+        ],
+        "第一": [
+          "这是我第一次来中国。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "上班",
+        "从"
+      ],
+      "anh": [
+        {
+          "anh": "shang-ban",
+          "chu": "上班"
+        }
+      ],
+      "cum": {
+        "上班": [
+          "去上班",
+          "几点上班"
+        ],
+        "从": [
+          "从这儿",
+          "从家到公司"
+        ]
+      },
+      "vd": {
+        "上班": [
+          "我每天九点上班。",
+          [
+            "我丈夫每天坐公共汽车去上班。",
+            "Chồng tôi ngày nào cũng đi xe buýt đi làm."
+          ]
+        ],
+        "从": [
+          "从这儿到学校很近。",
+          [
+            "从我家到公司要一个小时。",
+            "Từ nhà tôi đến công ty mất một tiếng."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "题",
+        "完"
+      ],
+      "anh": [
+        {
+          "anh": "ti",
+          "chu": "做题"
+        },
+        {
+          "anh": "wan",
+          "chu": "吃完了"
+        }
+      ],
+      "cum": {
+        "题": [
+          "做题",
+          "第一题"
+        ],
+        "完": [
+          "做完",
+          "吃完"
+        ]
+      },
+      "vd": {
+        "题": [
+          "这道题我不会。",
+          [
+            "老师，第三题是什么意思？",
+            "Thưa thầy, câu ba nghĩa là gì ạ?"
+          ]
+        ],
+        "完": [
+          "我吃完饭了。",
+          [
+            "你看完这本书以后，给我看看。",
+            "Bạn đọc xong quyển sách này thì cho tôi xem với."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "懂",
+        "问题"
+      ],
+      "cum": {
+        "懂": [
+          "听懂",
+          "看懂"
+        ],
+        "问题": [
+          "一个问题",
+          "没问题"
+        ]
+      },
+      "vd": {
+        "懂": [
+          "我看懂了这本书。"
+        ],
+        "问题": [
+          "我有一个问题想问你。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "希望",
+        "欢迎"
+      ],
+      "cum": {
+        "希望": [
+          "希望你来",
+          "希望明天"
+        ],
+        "欢迎": [
+          "欢迎你",
+          "欢迎来"
+        ]
+      },
+      "vd": {
+        "希望": [
+          "我希望明天天气好。",
+          [
+            "希望你早点儿出院。",
+            "Mong bạn sớm được xuất viện."
+          ]
+        ],
+        "欢迎": [
+          "欢迎来中国！",
+          [
+            "欢迎大家来我们学校！",
+            "Chào mừng mọi người đến trường chúng tôi!"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "错"
+      ],
+      "cum": {
+        "错": [
+          "写错了",
+          "说错"
+        ]
+      },
+      "vd": {
+        "错": [
+          "对不起，我说错了。",
+          "这个字你写错了。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "男",
+        "女"
+      ],
+      [
+        "男",
+        "老师"
+      ],
+      [
+        "男",
+        "女"
+      ],
+      [
+        "男",
+        "女"
+      ]
+    ],
+    "anh": [
+      null,
+      {
+        "anh": "tiao-wu",
+        "chu": "学习跳舞"
+      },
+      {
+        "anh": "shang-ban",
+        "chu": "他从下个星期一开始上班"
+      },
+      {
+        "anh": "ti",
+        "chu": "题太多，我没做完"
+      }
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "tiao-wu",
+      "tacPham": "Ballet shoes used by Dame Margot Fonteyn de Arias - Bata Shoe Museum - DSC00333",
+      "tacGia": "Daderot",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=30474246"
+    },
+    {
+      "anh": "shang-ban",
+      "tacPham": "An office table and computers (Unsplash)",
+      "tacGia": "Patryk Sobczak patryksobczak",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=61739944"
+    },
+    {
+      "anh": "ti",
+      "tacPham": "Tutoring Math",
+      "tacGia": "Preply.com Images",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=112411194"
+    },
+    {
+      "anh": "wan",
+      "tacPham": "Liat Portal for Foodie Disorder - Empty plate after meal consumption with sauce residue and utensils",
+      "tacGia": "HaJunkiyada",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=https://commons.wikimedia.org/wiki/Special:Redirect/page/183820851"
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Em nhớ từ mới bài 10 rồi đấy.",
+    "mon": [
+      {
+        "anh": "ji-dan",
+        "ten": "鸡蛋",
+        "giai": "Quả trứng gà vỏ nâu — 鸡蛋 jīdàn. Bài khoá: 羊肉、鸡蛋、面条、西瓜，真不少！"
+      },
+      {
+        "anh": "xi-gua",
+        "ten": "西瓜",
+        "giai": "Miếng dưa hấu đỏ, vỏ xanh — 西瓜 xīguā (dưa hấu)."
+      },
+      {
+        "anh": "shou-ji",
+        "ten": "手机",
+        "giai": "Chiếc điện thoại di động nằm trên bàn, cạnh máy tính — 手机 shǒujī. Bài khoá: 手机在桌子上呢，电脑旁边。"
+      },
+      {
+        "anh": "xi",
+        "ten": "洗",
+        "giai": "Đôi bàn tay đang rửa dưới vòi nước — 洗 xǐ (rửa, giặt): 洗手 rửa tay, 洗衣服 giặt quần áo."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "鸡蛋",
+        "西瓜"
+      ],
+      "anh": [
+        {
+          "anh": "ji-dan",
+          "chu": "鸡蛋"
+        },
+        {
+          "anh": "xi-gua",
+          "chu": "西瓜"
+        }
+      ],
+      "cum": {
+        "鸡蛋": [
+          "吃鸡蛋",
+          "一个鸡蛋"
+        ],
+        "西瓜": [
+          "买西瓜",
+          "一个西瓜"
+        ]
+      },
+      "vd": {
+        "鸡蛋": [
+          "我今天早上吃了一个鸡蛋。"
+        ],
+        "西瓜": [
+          "西瓜很甜。",
+          [
+            "这个西瓜多少钱？",
+            "Quả dưa hấu này bao nhiêu tiền?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "手机",
+        "别"
+      ],
+      "anh": [
+        {
+          "anh": "shou-ji",
+          "chu": "手机在桌子上"
+        }
+      ],
+      "cum": {
+        "手机": [
+          "我的手机",
+          "新手机"
+        ],
+        "别": [
+          "别走",
+          "别问"
+        ]
+      },
+      "vd": {
+        "手机": [
+          "我的手机没电了。",
+          [
+            "我的手机是黑色的，你看见了吗？",
+            "Điện thoại của tôi màu đen, bạn có thấy không?"
+          ]
+        ],
+        "别": [
+          "别着急，我们还有时间。",
+          [
+            "别等我了，你们先吃吧。",
+            "Đừng đợi tôi nữa, các bạn ăn trước đi."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "洗",
+        "正在"
+      ],
+      "anh": [
+        {
+          "anh": "xi",
+          "chu": "洗手"
+        }
+      ],
+      "cum": {
+        "洗": [
+          "洗手",
+          "洗衣服"
+        ],
+        "正在": [
+          "正在上课",
+          "正在吃饭"
+        ]
+      },
+      "vd": {
+        "洗": [
+          "我每天都洗衣服。",
+          [
+            "吃饭以前要洗手。",
+            "Trước khi ăn cơm phải rửa tay."
+          ]
+        ],
+        "正在": [
+          "他们正在教室里上课。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "课",
+        "帮助"
+      ],
+      "cum": {
+        "课": [
+          "上课",
+          "汉语课"
+        ],
+        "帮助": [
+          "帮助同学",
+          "谢谢你的帮助"
+        ]
+      },
+      "vd": {
+        "课": [
+          "明天的课是汉语课。",
+          [
+            "下课以后我们一起去游泳吧。",
+            "Tan học chúng mình cùng đi bơi nhé."
+          ]
+        ],
+        "帮助": [
+          "他常常帮助同学。",
+          [
+            "你帮助了我很多，非常谢谢你。",
+            "Bạn đã giúp tôi rất nhiều, cảm ơn bạn lắm."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "哥哥"
+      ],
+      "cum": {
+        "哥哥": [
+          "两个哥哥",
+          "哥哥的手机"
+        ]
+      },
+      "vd": {
+        "哥哥": [
+          "我哥哥在北京工作。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "男",
+        "女"
+      ],
+      [
+        "男",
+        "女"
+      ],
+      [
+        "男",
+        "女"
+      ],
+      [
+        "男",
+        "女"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "ji-dan",
+      "tacPham": "Chicken egg 2009-06-04",
+      "tacGia": "Sun Ladder",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=6941472"
+    },
+    {
+      "anh": "xi-gua",
+      "tacPham": "Watermelon slice (52036486544)",
+      "tacGia": "Ravi Talwar",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=124735878"
+    },
+    {
+      "anh": "shou-ji",
+      "tacPham": "White work table with notes, smartphone and laptop (Unsplash)",
+      "tacGia": "JESHOOTS.COM jeshoots",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=61739903"
+    },
+    {
+      "anh": "xi",
+      "tacPham": "Washing hands with soap (1)",
+      "tacGia": "Beat Ruest",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=88253030"
+    }
+  ]
+}

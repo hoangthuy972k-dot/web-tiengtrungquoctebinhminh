@@ -1,0 +1,362 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Em nhớ từ mới bài 6 rồi đấy.",
+    "mon": [
+      {
+        "anh": "zi-xing-che",
+        "ten": "自行车",
+        "giai": "Chiếc xe đạp dựng ở chỗ gửi xe bên đường — 自行车 zìxíngchē. Bài khoá: 我在门外看见他的自行车了。"
+      },
+      {
+        "anh": "yang-rou",
+        "ten": "羊肉",
+        "giai": "Những xiên thịt cừu nướng — 羊肉 yángròu (thịt dê, thịt cừu), món rất nổi tiếng ở Trung Quốc."
+      },
+      {
+        "anh": "mian-tiao",
+        "ten": "面条",
+        "giai": "Bát mì nước có thịt và hành lá — 面条 miàntiáo (mì sợi). Bài khoá: 来一点儿面条吧。"
+      },
+      {
+        "anh": "lan-qiu",
+        "ten": "打篮球",
+        "giai": "Quả bóng rơi vào rổ — môn bóng rổ; chơi bóng rổ là 打篮球 dǎ lánqiú."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "门",
+        "外"
+      ],
+      "anh": [
+        {
+          "anh": "men",
+          "chu": "门"
+        }
+      ],
+      "cum": {
+        "门": [
+          "开门",
+          "学校的门"
+        ],
+        "外": [
+          "门外",
+          "外面"
+        ]
+      },
+      "vd": {
+        "门": [
+          "他在门口等你。",
+          [
+            "请开门，我是你的同学。",
+            "Mở cửa giúp mình, mình là bạn học của cậu đây."
+          ]
+        ],
+        "外": [
+          "他是外国人。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "自行车",
+        "经常"
+      ],
+      "anh": [
+        {
+          "anh": "zi-xing-che",
+          "chu": "自行车"
+        }
+      ],
+      "cum": {
+        "自行车": [
+          "骑自行车",
+          "新自行车"
+        ],
+        "经常": [
+          "经常去",
+          "经常运动"
+        ]
+      },
+      "vd": {
+        "自行车": [
+          "我每天骑自行车上班。",
+          [
+            "你的新自行车多少钱？",
+            "Xe đạp mới của bạn bao nhiêu tiền?"
+          ]
+        ],
+        "经常": [
+          "我经常去图书馆。",
+          [
+            "爸爸经常给我买书。",
+            "Bố thường mua sách cho tôi."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "羊肉",
+        "好吃"
+      ],
+      "anh": [
+        {
+          "anh": "yang-rou",
+          "chu": "羊肉"
+        }
+      ],
+      "cum": {
+        "羊肉": [
+          "吃羊肉",
+          "买羊肉"
+        ],
+        "好吃": [
+          "很好吃",
+          "最好吃"
+        ]
+      },
+      "vd": {
+        "羊肉": [
+          "我不太喜欢吃羊肉。"
+        ],
+        "好吃": [
+          "妈妈做的饭很好吃。",
+          [
+            "这个饭馆的鱼非常好吃。",
+            "Món cá của quán này cực kỳ ngon."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "面条"
+      ],
+      "anh": [
+        {
+          "anh": "mian-tiao",
+          "chu": "一碗面条"
+        }
+      ],
+      "cum": {
+        "面条": [
+          "吃面条",
+          "做面条"
+        ]
+      },
+      "vd": {
+        "面条": [
+          "我喜欢吃牛肉面条。",
+          [
+            "早上我吃了一点儿面条。",
+            "Sáng nay tôi ăn một ít mì."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "打篮球",
+        "游泳"
+      ],
+      "anh": [
+        {
+          "anh": "lan-qiu",
+          "chu": "打篮球"
+        },
+        {
+          "anh": "you-yong",
+          "chu": "去游泳"
+        }
+      ],
+      "cum": {
+        "打篮球": [
+          "去打篮球",
+          "一起打篮球"
+        ],
+        "游泳": [
+          "去游泳",
+          "会游泳"
+        ]
+      },
+      "vd": {
+        "打篮球": [
+          "你会打篮球吗？",
+          [
+            "大卫打篮球的时候，我在旁边看。",
+            "Lúc David chơi bóng rổ, tôi đứng bên cạnh xem."
+          ]
+        ],
+        "游泳": [
+          "夏天我们常常去游泳。",
+          [
+            "我不会游泳，你可以帮我吗？",
+            "Tôi không biết bơi, bạn giúp tôi được không?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "因为",
+        "所以"
+      ],
+      "cum": {
+        "因为": [
+          "因为下雨",
+          "因为生病"
+        ],
+        "所以": [
+          "所以不去",
+          "所以休息"
+        ]
+      },
+      "vd": {
+        "因为": [
+          "因为生病，他没来上课。"
+        ],
+        "所以": [
+          "今天很累，所以我想早点儿休息。",
+          [
+            "因为外面很冷，所以我们在家吃饭。",
+            "Vì bên ngoài rất lạnh nên chúng tôi ăn cơm ở nhà."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "公斤"
+      ],
+      "anh": [
+        {
+          "anh": "gong-jin",
+          "chu": "多少公斤？"
+        }
+      ],
+      "cum": {
+        "公斤": [
+          "一公斤",
+          "多少公斤"
+        ]
+      },
+      "vd": {
+        "公斤": [
+          "这条鱼有两公斤。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "姐姐"
+      ],
+      "cum": {
+        "姐姐": [
+          "两个姐姐",
+          "姐姐的房间"
+        ]
+      },
+      "vd": {
+        "姐姐": [
+          "姐姐比我大三岁。",
+          [
+            "我姐姐很漂亮，她的眼睛很大。",
+            "Chị tôi rất xinh, mắt chị ấy rất to."
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "男",
+        "女"
+      ],
+      [
+        "女",
+        "男"
+      ],
+      [
+        "女",
+        "男"
+      ],
+      [
+        "男",
+        "女"
+      ]
+    ],
+    "anh": [
+      null,
+      {
+        "anh": "yang-rou",
+        "chu": "今天的羊肉很好吃"
+      }
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "zi-xing-che",
+      "tacPham": "Bicycle parking",
+      "tacGia": "David Shay",
+      "giayPhep": "CC BY-SA 2.5",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=1794789"
+    },
+    {
+      "anh": "yang-rou",
+      "tacPham": "Jumbo kebab at Xinjiang Restaurant (20141121184744)",
+      "tacGia": "N509FZ",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=39567931"
+    },
+    {
+      "anh": "mian-tiao",
+      "tacPham": "JP 沖繩 Okinawa 那霸市 Naha City 國際通 Kokusai-dori shop 沖繩自家製生麵 Yunami Sakashita-ten 板下店 Restaurant food 豬肉 Pork 排骨麵 rib noodle soup bowl February 2026 N13P 03",
+      "tacGia": "NORTLAUKAU 26088 JP",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=184334107"
+    },
+    {
+      "anh": "lan-qiu",
+      "tacPham": "2011-06-07 Basketball in hoop still shot",
+      "tacGia": "Ildar Sagdejev (Specious)",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=15440182"
+    },
+    {
+      "anh": "men",
+      "tacPham": "200 years ancient wooden door of Tajhat Landlord's Palace",
+      "tacGia": "Sd Raihan",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=87549987"
+    },
+    {
+      "anh": "you-yong",
+      "tacPham": "Swimming Pool lanes and starting blocks",
+      "tacGia": "KeepActive Australia from Melbourne, VIC, Australia",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=143044637"
+    },
+    {
+      "anh": "gong-jin",
+      "tacPham": "Bathroom Scale",
+      "tacGia": "Angelsharum",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=31653312"
+    }
+  ]
+}

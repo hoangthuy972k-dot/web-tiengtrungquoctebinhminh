@@ -1,0 +1,342 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Em nhớ từ mới bài 7 rồi đấy.",
+    "mon": [
+      {
+        "anh": "jiao-shi",
+        "ten": "教室",
+        "giai": "Phòng học có bảng đen và các dãy bàn ghế — 教室 jiàoshì. Bài khoá: 他还在教室学习呢。"
+      },
+      {
+        "anh": "ji-chang",
+        "ten": "机场",
+        "giai": "Sân đỗ máy bay và nhà ga hàng không — 机场 jīchǎng (sân bay); máy bay là 飞机."
+      },
+      {
+        "anh": "gong-gong-qi-che",
+        "ten": "公共汽车",
+        "giai": "Chiếc xe buýt chạy trong thành phố — 公共汽车 gōnggòng qìchē. Đi xe buýt là 坐公共汽车."
+      },
+      {
+        "anh": "lu",
+        "ten": "路",
+        "giai": "Con đường rộng có ô tô chạy — 路 lù (đường). Bài khoá: 路上车太多了。"
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "教室"
+      ],
+      "anh": [
+        {
+          "anh": "jiao-shi",
+          "chu": "教室"
+        }
+      ],
+      "cum": {
+        "教室": [
+          "在教室",
+          "教室里"
+        ]
+      },
+      "vd": {
+        "教室": [
+          "教室里有很多学生。",
+          [
+            "老师已经在教室了，我们快走吧。",
+            "Thầy giáo đã ở trong lớp rồi, chúng mình đi nhanh lên."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "机场",
+        "到"
+      ],
+      "anh": [
+        {
+          "anh": "ji-chang",
+          "chu": "到机场"
+        }
+      ],
+      "cum": {
+        "机场": [
+          "去机场",
+          "在机场"
+        ],
+        "到": [
+          "到学校",
+          "几点到"
+        ]
+      },
+      "vd": {
+        "机场": [
+          "我们在机场见面吧。"
+        ],
+        "到": [
+          "你到了吗？",
+          [
+            "我们几点能到机场？",
+            "Mấy giờ chúng ta đến được sân bay?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "路",
+        "走"
+      ],
+      "anh": [
+        {
+          "anh": "lu",
+          "chu": "路上车很多"
+        }
+      ],
+      "cum": {
+        "路": [
+          "走路",
+          "这条路"
+        ],
+        "走": [
+          "走路",
+          "慢慢走"
+        ]
+      },
+      "vd": {
+        "路": [
+          "这条路很长。"
+        ],
+        "走": [
+          "我们走路去吧。",
+          [
+            "你走慢一点儿，我累了。",
+            "Bạn đi chậm một chút, tôi mệt rồi."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "离",
+        "远"
+      ],
+      "cum": {
+        "离": [
+          "离这儿",
+          "离家很远"
+        ],
+        "远": [
+          "很远",
+          "不远"
+        ]
+      },
+      "vd": {
+        "离": [
+          "我家离学校很近。",
+          [
+            "医院离这儿远不远？",
+            "Bệnh viện cách đây có xa không?"
+          ]
+        ],
+        "远": [
+          "我家不远。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "公共汽车",
+        "小时"
+      ],
+      "anh": [
+        {
+          "anh": "gong-gong-qi-che",
+          "chu": "坐公共汽车"
+        }
+      ],
+      "cum": {
+        "公共汽车": [
+          "坐公共汽车",
+          "公共汽车很慢"
+        ],
+        "小时": [
+          "一个小时",
+          "半个小时"
+        ]
+      },
+      "vd": {
+        "公共汽车": [
+          "公共汽车来了。"
+        ],
+        "小时": [
+          "我们等了两个小时。",
+          [
+            "我每天学习两个小时汉语。",
+            "Mỗi ngày tôi học tiếng Trung hai tiếng."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "慢",
+        "快"
+      ],
+      "cum": {
+        "慢": [
+          "很慢",
+          "慢一点儿"
+        ],
+        "快": [
+          "很快",
+          "快一点儿"
+        ]
+      },
+      "vd": {
+        "慢": [
+          "请你说慢一点儿。"
+        ],
+        "快": [
+          "他跑得很快。",
+          [
+            "快到十二点了，我们去吃饭吧。",
+            "Sắp mười hai giờ rồi, chúng mình đi ăn cơm thôi."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "公司"
+      ],
+      "anh": [
+        {
+          "anh": "gong-si",
+          "chu": "公司"
+        }
+      ],
+      "cum": {
+        "公司": [
+          "去公司",
+          "在公司工作"
+        ]
+      },
+      "vd": {
+        "公司": [
+          "我在一家大公司工作。",
+          [
+            "我丈夫的公司离家很远。",
+            "Công ty của chồng tôi cách nhà rất xa."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "过"
+      ],
+      "cum": {
+        "过": [
+          [
+            "过生日",
+            "mừng sinh nhật"
+          ],
+          [
+            "过新年",
+            "đón năm mới"
+          ]
+        ]
+      },
+      "vd": {
+        "过": [
+          "我们怎么过春节？",
+          [
+            "明天是我女儿的生日，我们在饭馆给她过生日。",
+            "Mai là sinh nhật con gái tôi, chúng tôi tổ chức sinh nhật cho con ở nhà hàng."
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "女",
+        "男"
+      ],
+      [
+        "男",
+        "女"
+      ],
+      [
+        "男",
+        "女"
+      ],
+      [
+        "男",
+        "女"
+      ]
+    ],
+    "anh": [
+      {
+        "anh": "jiao-shi",
+        "chu": "他还在教室学习呢"
+      },
+      null,
+      {
+        "anh": "gong-gong-qi-che",
+        "chu": "坐公共汽车要一个多小时"
+      }
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "jiao-shi",
+      "tacPham": "2003-09-30 UNC-CH Phillips classroom 2",
+      "tacGia": "Ildar Sagdejev (Specious)",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=4277893"
+    },
+    {
+      "anh": "ji-chang",
+      "tacPham": "Terminal 1 building from Airplane parking lot at Delhi Airport (cropped)",
+      "tacGia": "IM3847",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=177798178"
+    },
+    {
+      "anh": "gong-gong-qi-che",
+      "tacPham": "MTA New York City Bus New Flyer C40LF 988",
+      "tacGia": "AEMoreira042281",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=7126636"
+    },
+    {
+      "anh": "lu",
+      "tacPham": "Yangon, Strand Road, Myanmar, Burma",
+      "tacGia": "Vyacheslav Argenberg",
+      "giayPhep": "CC BY 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=112784769"
+    },
+    {
+      "anh": "gong-si",
+      "tacPham": "Joint Central Government Office Building, Executive Yuan 20130708",
+      "tacGia": "Chongkian",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=27369111"
+    }
+  ]
+}

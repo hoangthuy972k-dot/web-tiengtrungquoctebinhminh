@@ -1,0 +1,248 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Em nhớ từ mới bài 14 rồi đấy.",
+    "mon": [
+      {
+        "anh": "qing",
+        "ten": "晴",
+        "giai": "Trời xanh, nắng đẹp, không mưa — trời 晴 qíng (quang, nắng). Bài khoá: 今天天气很晴。"
+      },
+      {
+        "anh": "wan-r",
+        "ten": "玩儿",
+        "giai": "Công viên giải trí với tàu lượn, đu quay — nơi để đi 玩儿 wánr (chơi)."
+      },
+      {
+        "anh": "bai",
+        "ten": "百",
+        "giai": "Biển báo ghi số 100 — 一百 yìbǎi; 百 bǎi là trăm."
+      },
+      {
+        "anh": "guo",
+        "ten": "过",
+        "giai": "Con dấu nhập cảnh đóng trong hộ chiếu — chứng tỏ em đã từng đến nơi đó: 去过 qùguo. 过 guo = đã từng."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "晴",
+        "玩儿"
+      ],
+      "anh": [
+        {
+          "anh": "qing",
+          "chu": "晴天"
+        },
+        {
+          "anh": "wan-r",
+          "chu": "去玩儿"
+        }
+      ],
+      "cum": {
+        "晴": [
+          "晴天",
+          "天晴了"
+        ],
+        "玩儿": [
+          "去玩儿",
+          "来我家玩儿"
+        ]
+      },
+      "vd": {
+        "晴": [
+          "明天是晴天。",
+          [
+            "天晴了，我们出去跑步吧。",
+            "Trời nắng rồi, chúng mình ra ngoài chạy bộ đi."
+          ]
+        ],
+        "玩儿": [
+          "孩子们在外面玩儿。",
+          [
+            "你什么时候来我家玩儿？",
+            "Khi nào bạn đến nhà mình chơi?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "过",
+        "次"
+      ],
+      "anh": [
+        {
+          "anh": "guo",
+          "chu": "去过"
+        }
+      ],
+      "cum": {
+        "过": [
+          "去过",
+          "没去过"
+        ],
+        "次": [
+          "第一次",
+          "去过两次"
+        ]
+      },
+      "vd": {
+        "过": [
+          "她没吃过中国菜。",
+          [
+            "你坐过飞机吗？",
+            "Bạn đã từng đi máy bay chưa?"
+          ]
+        ],
+        "次": [
+          "这是我第一次吃中国菜。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "虽然",
+        "但是"
+      ],
+      "cum": {
+        "虽然": [
+          "虽然很累",
+          "虽然下雨"
+        ],
+        "但是": [
+          "但是很贵",
+          "但是没去"
+        ]
+      },
+      "vd": {
+        "虽然": [
+          "虽然下雨，但是他还是去了。",
+          [
+            "虽然羊肉很好吃，但是我不能吃太多。",
+            "Tuy thịt cừu rất ngon nhưng tôi không được ăn nhiều quá."
+          ]
+        ],
+        "但是": [
+          "我想去，但是没有时间。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "有意思"
+      ],
+      "cum": {
+        "有意思": [
+          "很有意思",
+          "有意思的书"
+        ]
+      },
+      "vd": {
+        "有意思": [
+          "这本书很有意思。",
+          [
+            "昨天的汉语课很有意思。",
+            "Tiết tiếng Trung hôm qua rất thú vị."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "百"
+      ],
+      "anh": [
+        {
+          "anh": "bai",
+          "chu": "一百"
+        }
+      ],
+      "cum": {
+        "百": [
+          "一百",
+          "一百块"
+        ]
+      },
+      "vd": {
+        "百": [
+          "这件衣服一百块钱。",
+          [
+            "我们学校有三百个学生。",
+            "Trường chúng tôi có ba trăm học sinh."
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "女",
+        "男"
+      ],
+      [
+        "男",
+        "女"
+      ],
+      [
+        "男",
+        "女"
+      ],
+      [
+        "男",
+        "女"
+      ]
+    ],
+    "anh": [
+      null,
+      {
+        "anh": "guo",
+        "chu": "你去过中国吗？"
+      },
+      {
+        "anh": "qing",
+        "chu": "今天天气很晴"
+      }
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "qing",
+      "tacPham": "Main path lined with stone pillars to the ruined Khmer Hindu temple of Wat Phou, Champasak, Laos",
+      "tacGia": "Basile Morin",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=92388355"
+    },
+    {
+      "anh": "wan-r",
+      "tacPham": "Cedar Point east view",
+      "tacGia": "Larry Pieniazek, User:Lar, en:User:Lar (primary)",
+      "giayPhep": "CC BY 2.5",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.5/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=1182274"
+    },
+    {
+      "anh": "bai",
+      "tacPham": "Thai road sign R-32 -100",
+      "tacGia": "มองโกเลีย๔๔",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=61919034"
+    },
+    {
+      "anh": "guo",
+      "tacPham": "Passport stamp Albania",
+      "tacGia": "Stolbovsky",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=49243051"
+    }
+  ]
+}

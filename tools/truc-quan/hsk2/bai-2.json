@@ -1,0 +1,354 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Em nhớ từ mới bài 2 rồi đấy.",
+    "mon": [
+      {
+        "anh": "nao-zhong",
+        "ten": "起床",
+        "giai": "Chiếc đồng hồ báo thức — sáng chuông reo là phải 起床 qǐchuáng (thức dậy). Bài khoá: 我每天6点起床。"
+      },
+      {
+        "anh": "pao-bu",
+        "ten": "跑步",
+        "giai": "Đôi giày chạy bộ — mang giày này để 跑步 pǎobù (chạy bộ). Bài khoá: 我每天早上都要出去跑步。"
+      },
+      {
+        "anh": "yao",
+        "ten": "药",
+        "giai": "Những viên thuốc trắng và hồng — 药 yào là thuốc; uống thuốc là 吃药 chī yào."
+      },
+      {
+        "anh": "mi",
+        "ten": "米",
+        "giai": "Thước dây dùng để đo chiều dài, chiều cao — đơn vị là 米 mǐ (mét). Bài khoá: 一米8几。"
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "起床",
+        "早上"
+      ],
+      "anh": [
+        {
+          "anh": "nao-zhong",
+          "chu": "早上起床"
+        }
+      ],
+      "cum": {
+        "起床": [
+          "几点起床",
+          "早上起床"
+        ],
+        "早上": [
+          "今天早上",
+          "每天早上"
+        ]
+      },
+      "vd": {
+        "起床": [
+          "弟弟还没起床。",
+          [
+            "星期天我不想起床，想在家睡觉。",
+            "Chủ nhật tôi không muốn dậy, muốn ở nhà ngủ."
+          ]
+        ],
+        "早上": [
+          "早上的天气很冷。",
+          [
+            "每天早上妈妈都喝一杯茶。",
+            "Sáng nào mẹ cũng uống một cốc trà."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "跑步",
+        "每"
+      ],
+      "anh": [
+        {
+          "anh": "pao-bu",
+          "chu": "去跑步"
+        }
+      ],
+      "cum": {
+        "跑步": [
+          "去跑步",
+          "早上跑步"
+        ],
+        "每": [
+          "每天",
+          "每个星期"
+        ]
+      },
+      "vd": {
+        "跑步": [
+          "跑步对身体很好。",
+          [
+            "我觉得早上跑步最好。",
+            "Tôi thấy chạy bộ buổi sáng là tốt nhất."
+          ]
+        ],
+        "每": [
+          "我每天都学习中文。",
+          [
+            "我们每个星期都一起去踢足球。",
+            "Tuần nào chúng tôi cũng cùng đi đá bóng."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "生病",
+        "药"
+      ],
+      "anh": [
+        {
+          "anh": "yao",
+          "chu": "生病了要吃药"
+        }
+      ],
+      "cum": {
+        "生病": [
+          "生病了",
+          "生病的时候"
+        ],
+        "药": [
+          "吃药",
+          "买药"
+        ]
+      },
+      "vd": {
+        "生病": [
+          "你生病了吗？",
+          [
+            "我生病了，今天不能去学校。",
+            "Tôi bị ốm rồi, hôm nay không đi học được."
+          ]
+        ],
+        "药": [
+          "医生给了我一点儿药。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "身体",
+        "出院"
+      ],
+      "cum": {
+        "身体": [
+          "身体怎么样",
+          "身体不舒服"
+        ],
+        "出院": [
+          "出院了",
+          "出院回家"
+        ]
+      },
+      "vd": {
+        "身体": [
+          "爸爸的身体很好。",
+          [
+            "你身体不好，为什么不去医院？",
+            "Sức khỏe bạn không tốt, sao không đi bệnh viện?"
+          ]
+        ],
+        "出院": [
+          "他明天就可以出院了。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "高",
+        "米"
+      ],
+      "anh": [
+        {
+          "anh": "mi",
+          "chu": "一米八"
+        }
+      ],
+      "cum": {
+        "高": [
+          "很高",
+          "不高"
+        ],
+        "米": [
+          "一米八",
+          "多少米"
+        ]
+      },
+      "vd": {
+        "高": [
+          "这座楼很高。",
+          [
+            "我朋友很高，他一米九。",
+            "Bạn tôi rất cao, cậu ấy cao một mét chín."
+          ]
+        ],
+        "米": [
+          "他高一米八。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "忙",
+        "累"
+      ],
+      "cum": {
+        "忙": [
+          "很忙",
+          "太忙了"
+        ],
+        "累": [
+          "很累",
+          "觉得累"
+        ]
+      },
+      "vd": {
+        "忙": [
+          "老师最近很忙。",
+          [
+            "你忙不忙？下午我们一起去看电影吧。",
+            "Bạn có bận không? Chiều nay mình cùng đi xem phim nhé."
+          ]
+        ],
+        "累": [
+          "你累不累？",
+          [
+            "今天踢了足球，我觉得很累。",
+            "Hôm nay đá bóng xong, tôi thấy rất mệt."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "休息",
+        "时间"
+      ],
+      "cum": {
+        "休息": [
+          "休息一下",
+          "在家休息"
+        ],
+        "时间": [
+          "有时间",
+          "没有时间"
+        ]
+      },
+      "vd": {
+        "休息": [
+          "我们休息十分钟。",
+          [
+            "你生病了，在家好好休息吧。",
+            "Bạn ốm rồi, ở nhà nghỉ ngơi cho khỏe nhé."
+          ]
+        ],
+        "时间": [
+          "时间过得真快。",
+          [
+            "星期六上午你有时间吗？",
+            "Sáng thứ Bảy bạn có rảnh không?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "知道"
+      ],
+      "cum": {
+        "知道": [
+          "不知道",
+          "知道了"
+        ]
+      },
+      "vd": {
+        "知道": [
+          "我不知道他叫什么名字。",
+          [
+            "你知道大卫为什么没来吗？",
+            "Bạn có biết vì sao David không đến không?"
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "女",
+        "男"
+      ],
+      [
+        "女",
+        "男"
+      ],
+      [
+        "男",
+        "女"
+      ],
+      [
+        "男",
+        "女"
+      ]
+    ],
+    "anh": [
+      null,
+      {
+        "anh": "yao",
+        "chu": "吃药了吗？"
+      },
+      {
+        "anh": "mi",
+        "chu": "他多高？一米8几"
+      }
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "nao-zhong",
+      "tacPham": "Classic alarm clock 20180513",
+      "tacGia": "Santeri Viinamäki",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=69164863"
+    },
+    {
+      "anh": "pao-bu",
+      "tacPham": "K-Swiss Tubes Run 100 running shoe",
+      "tacGia": "Mk2010",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=19658327"
+    },
+    {
+      "anh": "yao",
+      "tacPham": "Medical Drugs for Pharmacy Health Shop of Medicine",
+      "tacGia": "epSos.de",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=33654631"
+    },
+    {
+      "anh": "mi",
+      "tacPham": "Retractable twenty meter tape measure 2",
+      "tacGia": "W.carter",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=77541786"
+    }
+  ]
+}

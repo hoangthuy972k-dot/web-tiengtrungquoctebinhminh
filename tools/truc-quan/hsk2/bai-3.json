@@ -1,0 +1,359 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Em nhớ từ mới bài 3 rồi đấy.",
+    "mon": [
+      {
+        "anh": "shou-biao",
+        "ten": "手表",
+        "giai": "Chiếc đồng hồ đeo tay dây da — 手表 shǒubiǎo. Một chiếc đồng hồ là 一块手表."
+      },
+      {
+        "anh": "bao-zhi",
+        "ten": "报纸",
+        "giai": "Một chồng báo giấy — 报纸 bàozhǐ. Đọc báo là 看报纸."
+      },
+      {
+        "anh": "niu-nai",
+        "ten": "牛奶",
+        "giai": "Cốc sữa trắng trên bàn gỗ — 牛奶 niúnǎi (sữa bò). Uống sữa là 喝牛奶."
+      },
+      {
+        "anh": "fang-jian",
+        "ten": "房间",
+        "giai": "Căn phòng có giường lớn, rèm trắng — 房间 fángjiān là căn phòng. Bài khoá: 这是谁的房间？"
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "手表",
+        "块"
+      ],
+      "anh": [
+        {
+          "anh": "shou-biao",
+          "chu": "一块手表"
+        }
+      ],
+      "cum": {
+        "手表": [
+          "买手表",
+          "新手表"
+        ],
+        "块": [
+          "十块钱",
+          "几块钱"
+        ]
+      },
+      "vd": {
+        "手表": [
+          "我的手表坏了。",
+          [
+            "我觉得这块手表最漂亮。",
+            "Tôi thấy chiếc đồng hồ này đẹp nhất."
+          ]
+        ],
+        "块": [
+          "我只有十块钱。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "钱",
+        "买"
+      ],
+      "cum": {
+        "钱": [
+          "多少钱",
+          "没有钱"
+        ],
+        "买": [
+          "想买",
+          "买什么"
+        ]
+      },
+      "vd": {
+        "钱": [
+          "我没有钱了。",
+          [
+            "这个椅子多少钱？",
+            "Cái ghế này bao nhiêu tiền?"
+          ]
+        ],
+        "买": [
+          "这是爸爸买给我的。",
+          [
+            "明天我要去商店买牛奶。",
+            "Mai tôi phải đi cửa hàng mua sữa."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "报纸",
+        "昨天"
+      ],
+      "anh": [
+        {
+          "anh": "bao-zhi",
+          "chu": "昨天的报纸"
+        }
+      ],
+      "cum": {
+        "报纸": [
+          "看报纸",
+          "今天的报纸"
+        ],
+        "昨天": [
+          "昨天晚上",
+          "昨天买的"
+        ]
+      },
+      "vd": {
+        "报纸": [
+          "爸爸每天看报纸。"
+        ],
+        "昨天": [
+          "昨天我很忙。",
+          [
+            "昨天下午你为什么没来踢足球？",
+            "Chiều qua sao bạn không đến đá bóng?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "送",
+        "牛奶"
+      ],
+      "anh": [
+        {
+          "anh": "niu-nai",
+          "chu": "喝牛奶"
+        }
+      ],
+      "cum": {
+        "送": [
+          "送给她",
+          "送你回家"
+        ],
+        "牛奶": [
+          "喝牛奶",
+          "热牛奶"
+        ]
+      },
+      "vd": {
+        "送": [
+          "这是他送给我的礼物。",
+          [
+            "我送你回家吧。",
+            "Để tôi đưa bạn về nhà nhé."
+          ]
+        ],
+        "牛奶": [
+          "我每天早上喝牛奶。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "房间",
+        "旁边"
+      ],
+      "anh": [
+        {
+          "anh": "fang-jian",
+          "chu": "我的房间"
+        }
+      ],
+      "cum": {
+        "房间": [
+          "我的房间",
+          "房间里"
+        ],
+        "旁边": [
+          "在旁边",
+          "房间旁边"
+        ]
+      },
+      "vd": {
+        "房间": [
+          "我的房间不大。",
+          [
+            "房间里有一个桌子和三个椅子。",
+            "Trong phòng có một cái bàn và ba cái ghế."
+          ]
+        ],
+        "旁边": [
+          "我家旁边有一个商店。",
+          [
+            "医院旁边有一个饭店。",
+            "Bên cạnh bệnh viện có một nhà hàng."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "丈夫",
+        "女儿"
+      ],
+      "cum": {
+        "丈夫": [
+          "丈夫的手表",
+          "她的丈夫"
+        ],
+        "女儿": [
+          "有女儿",
+          "女儿的房间"
+        ]
+      },
+      "vd": {
+        "丈夫": [
+          "她丈夫是医生。",
+          [
+            "她丈夫每天早上都去跑步。",
+            "Chồng cô ấy sáng nào cũng đi chạy bộ."
+          ]
+        ],
+        "女儿": [
+          "我女儿今年五岁。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "漂亮",
+        "颜色"
+      ],
+      "anh": [
+        {
+          "anh": "yan-se",
+          "chu": "很多颜色"
+        }
+      ],
+      "cum": {
+        "漂亮": [
+          "很漂亮",
+          "漂亮的房间"
+        ],
+        "颜色": [
+          "什么颜色",
+          "喜欢的颜色"
+        ]
+      },
+      "vd": {
+        "漂亮": [
+          "这件衣服很漂亮。"
+        ],
+        "颜色": [
+          "你喜欢什么颜色？",
+          [
+            "你的新手表是什么颜色的？",
+            "Đồng hồ mới của bạn màu gì?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "谁"
+      ],
+      "cum": {
+        "谁": [
+          "是谁",
+          "谁的"
+        ]
+      },
+      "vd": {
+        "谁": [
+          "刚才是谁来了？",
+          [
+            "这个足球是谁的？",
+            "Quả bóng này là của ai?"
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "女",
+        "男"
+      ],
+      [
+        "男",
+        "女"
+      ],
+      [
+        "男",
+        "女"
+      ]
+    ],
+    "anh": [
+      {
+        "anh": "shou-biao",
+        "chu": "这块手表是你的吗？"
+      },
+      {
+        "anh": "bao-zhi",
+        "chu": "今天早上的报纸"
+      },
+      {
+        "anh": "fang-jian",
+        "chu": "这是谁的房间？"
+      }
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "shou-biao",
+      "tacPham": "Citizen wristwatch",
+      "tacGia": "Petar Milošević",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=53949809"
+    },
+    {
+      "anh": "bao-zhi",
+      "tacPham": "The Hoya stack",
+      "tacGia": "Patrickneil",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=9826022"
+    },
+    {
+      "anh": "niu-nai",
+      "tacPham": "Glass of milk",
+      "tacGia": "Santeri Viinamäki",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=54154543"
+    },
+    {
+      "anh": "fang-jian",
+      "tacPham": "Canopy bed of Amantaka Suite in Amantaka luxury Resort & Hotel in Luang Prabang Laos",
+      "tacGia": "Basile Morin",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=138344663"
+    },
+    {
+      "anh": "yan-se",
+      "tacPham": "Colored pencils chevre",
+      "tacGia": "Chevre",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=2525301"
+    }
+  ]
+}

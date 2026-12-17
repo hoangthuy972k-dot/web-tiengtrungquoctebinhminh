@@ -5253,11 +5253,11 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "王一雪",
-    "anh": "/images/hsk4v3/nv/yixue.webp"
+    "anh": "/images/nhan-vat/yixue.svg"
    },
    {
     "ten": "刘小雪",
-    "anh": "/images/hsk4v3/nv/xiaoxue.webp"
+    "anh": "/images/nhan-vat/xiaoxue.svg"
    }
   ],
   "preQuiz": [
@@ -5327,19 +5327,19 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "李文",
-    "anh": "/images/hsk4v3/nv/liwen.webp"
+    "anh": "/images/nhan-vat/liwen.svg"
    },
    {
     "ten": "安妮",
-    "anh": "/images/hsk4v3/nv/annie.webp"
+    "anh": "/images/nhan-vat/annie.svg"
    },
    {
     "ten": "陈天中",
-    "anh": "/images/hsk4v3/nv/chen.webp"
+    "anh": "/images/nhan-vat/chen.svg"
    },
    {
     "ten": "白家月",
-    "anh": "/images/hsk4v3/nv/bai.webp"
+    "anh": "/images/nhan-vat/bai.svg"
    }
   ],
   "preQuiz": [
@@ -5421,7 +5421,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -5498,7 +5498,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "白家月",
-    "anh": "/images/hsk4v3/nv/bai.webp"
+    "anh": "/images/nhan-vat/bai.svg"
    }
   ],
   "preQuiz": [
@@ -6507,4 +6507,1780 @@ var writingData = {
   "zh": "我最喜欢的小说是《老人与海》。这部作品的作者是一位美国作家，它曾经获得过世界文学大奖。小说主要讲的是一位打鱼老人的故事。老人已经八十多天没有打到鱼了，别人都觉得他运气不好，只有一个男孩一直相信他。有一天，老人一个人去了很远的海上，终于有一条大鱼上钩了。这条鱼比他的船还长，老人把鱼线拉了整整三天两夜，最后终于抓住了它。可是在回来的路上，鲨鱼不是从左边游过来，就是从右边游过来，老人一路上都在跟它们打，最后大鱼只剩下了一副骨头。小说的文字很简单，却给我留下了很深的印象。第一次读的时候，很多词我不认识，就看一页是一页，能懂一点儿是一点儿；后来我又把它看了好几遍，有一个暑假，我把它读了整整一个月。这部小说告诉我：人可以失败，但是不能放弃。",
   "py": "Wǒ zuì xǐhuan de xiǎoshuō shì «lǎorén yǔ hǎi». Zhè bù zuòpǐn de zuòzhě shì yí wèi Měiguó zuòjiā, tā céngjīng huòdé guò shìjiè wénxué dàjiǎng. Xiǎoshuō zhǔyào jiǎng de shì yí wèi dǎyú lǎorén de gùshi. Lǎorén yǐjīng bāshí duō tiān méiyǒu dǎdào yú le, biérén dōu juéde tā yùnqi bù hǎo, zhǐyǒu yí gè nánhái yìzhí xiāngxìn tā. Yǒu yì tiān, lǎorén yí gè rén qù le hěn yuǎn de hǎi shàng, zhōngyú yǒu yì tiáo dà yú shàng gōu le. Zhè tiáo yú bǐ tā de chuán hái cháng, lǎorén bǎ yú xiàn lā le zhěngzhěng sān tiān liǎng yè, zuìhòu zhōngyú zhuāzhù le tā. Kěshì zài huílai de lùshang, shāyú bú shì cóng zuǒbian yóu guòlai, jiùshì cóng yòubian yóu guòlai, lǎorén yílù shang dōu zài gēn tāmen dǎ, zuìhòu dà yú zhǐ shèngxià le yí fù gǔtou. Xiǎoshuō de wénzì hěn jiǎndān, què gěi wǒ liúxia le hěn shēn de yìnxiàng. Dì yí cì dú de shíhou, hěn duō cí wǒ bú rènshi, jiù kàn yí yè shì yí yè, néng dǒng yìdiǎnr shì yìdiǎnr; hòulái wǒ yòu bǎ tā kàn le hǎojǐ biàn, yǒu yí gè shǔjià, wǒ bǎ tā dú le zhěngzhěng yí gè yuè. Zhè bù xiǎoshuō gàosu wǒ: rén kěyǐ shībài, dànshì bù néng fàngqì."
  }
+};
+var trucQuanData = {
+ "anhMo": {
+  "src": "/images/hsk4v3/bai-19/anh/nha-hat.webp",
+  "w": 720,
+  "h": 540,
+  "chu": "Bài khoá 2: Lý Văn mời mọi người đi xem Kinh kịch: 下周六晚上，我请大家去国家大剧院看京剧，怎么样？ Nhà hát Lớn Quốc gia ở Bắc Kinh có mái vòm hình quả trứng khổng lồ nằm giữa hồ nước.",
+  "zh": "国家大剧院",
+  "py": "Guójiā Dàjùyuàn",
+  "vn": "Nhà hát Lớn Quốc gia (Trung Quốc)"
+ },
+ "khoiDong": {
+  "de": "看图配对 — Nghệ thuật và văn hoá! Ghép mỗi ảnh với TỪ MỚI và TỪ ĐI KÈM (唱京剧, 得奖…). Chạm một thẻ bên dưới rồi chạm vào ảnh (hoặc chạm ảnh trước).",
+  "vi": [
+   {
+    "zh": "唱",
+    "py": "chàng",
+    "vn": "hát"
+   },
+   {
+    "zh": "得",
+    "py": "dé",
+    "vn": "được, giành (giải)"
+   },
+   {
+    "zh": "演出",
+    "py": "yǎnchū",
+    "vn": "buổi biểu diễn"
+   },
+   {
+    "zh": "意大利",
+    "py": "Yìdàlì",
+    "vn": "nước Ý (Italia)"
+   }
+  ],
+  "mon": [
+   {
+    "src": "/images/hsk4v3/bai-19/anh/kinh-kich.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "京剧",
+    "py": "Jīngjù",
+    "vn": "Kinh kịch (kịch Bắc Kinh)",
+    "vi": [
+     "唱"
+    ],
+    "giai": "Mặt nạ vẽ theo kiểu hoá trang (脸谱) của Kinh kịch. Diễn Kinh kịch là 唱京剧 (hát Kinh kịch); đi xem là 看京剧."
+   },
+   {
+    "src": "/images/hsk4v3/bai-19/anh/cup.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "奖",
+    "py": "jiǎng",
+    "vn": "giải thưởng",
+    "vi": [
+     "得"
+    ],
+    "giai": "Một chiếc cúp — giải thưởng cho người thắng cuộc. Đoạt giải là 得奖 / 获奖: 他得了一等奖."
+   },
+   {
+    "src": "/images/hsk4v3/bai-19/anh/nha-hat.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "国家大剧院",
+    "py": "Guójiā Dàjùyuàn",
+    "vn": "Nhà hát Lớn Quốc gia (Trung Quốc)",
+    "vi": [
+     "演出"
+    ],
+    "giai": "Nhà hát Lớn Quốc gia (Bắc Kinh), mái vòm như quả trứng phản chiếu trên mặt hồ. Ở đây có nhiều 演出 (buổi biểu diễn): 国家大剧院的演出."
+   },
+   {
+    "src": "/images/hsk4v3/bai-19/anh/marco-polo.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "马可·波罗",
+    "py": "Mǎkě·Bōluó",
+    "vn": "Marco Polo",
+    "vi": [
+     "意大利"
+    ],
+    "giai": "Bức tranh khảm chân dung Marco Polo — 意大利旅行家, đến Trung Quốc năm 1275 và viết 《马可·波罗游记》."
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 0,
+     "zh": "话剧",
+     "py": "huàjù",
+     "pos": "Danh từ",
+     "vn": "kịch nói",
+     "hv": "thoại kịch",
+     "cum": [
+      {
+       "zh": "演话剧",
+       "py": "yǎn huàjù",
+       "vn": "diễn kịch nói"
+      },
+      {
+       "zh": "一场话剧",
+       "py": "yì chǎng huàjù",
+       "vn": "một buổi diễn kịch"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "周末我和朋友去剧院看了一场话剧，演员们演得特别好。",
+       "py": "Zhōumò wǒ hé péngyou qù jùyuàn kàn le yì chǎng huàjù, yǎnyuánmen yǎn de tèbié hǎo.",
+       "vn": "Cuối tuần tôi với bạn đi nhà hát xem một buổi kịch nói, các diễn viên diễn rất hay."
+      },
+      {
+       "zh": "这个话剧讲的是一个普通家庭的故事，很多观众都看哭了。",
+       "py": "Zhège huàjù jiǎng de shì yí gè pǔtōng jiātíng de gùshi, hěn duō guānzhòng dōu kànkū le.",
+       "vn": "Vở kịch nói này kể chuyện một gia đình bình thường, nhiều khán giả xem mà khóc."
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "zh": "排",
+     "py": "pái",
+     "pos": "Động từ",
+     "vn": "tập (diễn), dàn dựng (tiết mục)",
+     "hv": "bài",
+     "cum": [
+      {
+       "zh": "排节目",
+       "py": "pái jiémù",
+       "vn": "tập tiết mục"
+      },
+      {
+       "zh": "排好了",
+       "py": "páihǎo le",
+       "vn": "tập xong rồi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "为了参加艺术节，我们每天下午都在教室里排节目。",
+       "py": "Wèile cānjiā yìshùjié, wǒmen měitiān xiàwǔ dōu zài jiàoshì lǐ pái jiémù.",
+       "vn": "Để tham gia lễ hội nghệ thuật, chiều nào chúng tôi cũng tập tiết mục trong lớp."
+      },
+      {
+       "zh": "这个节目我们已经排了三个星期了。",
+       "py": "Zhège jiémù wǒmen yǐjīng pái le sān gè xīngqī le.",
+       "vn": "Tiết mục này chúng tôi đã tập ba tuần rồi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 3,
+     "zh": "内心",
+     "py": "nèixīn",
+     "pos": "Danh từ",
+     "vn": "trong lòng, nội tâm",
+     "hv": "nội tâm",
+     "cum": [
+      {
+       "zh": "内心的想法",
+       "py": "nèixīn de xiǎngfǎ",
+       "vn": "suy nghĩ trong lòng"
+      },
+      {
+       "zh": "从内心感谢",
+       "py": "cóng nèixīn gǎnxiè",
+       "vn": "cảm ơn từ đáy lòng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他表面上很平静，其实内心特别激动。",
+       "py": "Tā biǎomiàn shàng hěn píngjìng, qíshí nèixīn tèbié jīdòng.",
+       "vn": "Ngoài mặt anh ấy rất bình tĩnh, thực ra trong lòng vô cùng xúc động."
+      },
+      {
+       "zh": "我从内心感谢那些帮助过我的老师。",
+       "py": "Wǒ cóng nèixīn gǎnxiè nàxiē bāngzhù guò wǒ de lǎoshī.",
+       "vn": "Tôi từ tận đáy lòng biết ơn những thầy cô đã giúp đỡ tôi."
+      }
+     ]
+    },
+    {
+     "i": 4,
+     "zh": "自信",
+     "py": "zìxìn",
+     "pos": "Tính từ / Danh từ / Động từ",
+     "vn": "tự tin; lòng tự tin",
+     "hv": "tự tin",
+     "cum": [
+      {
+       "zh": "对自己有自信",
+       "py": "duì zìjǐ yǒu zìxìn",
+       "vn": "tin vào bản thân"
+      },
+      {
+       "zh": "自信心",
+       "py": "zìxìnxīn",
+       "vn": "lòng tự tin"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "多上台说中文，你就会越来越自信。",
+       "py": "Duō shàngtái shuō Zhōngwén, nǐ jiù huì yuèláiyuè zìxìn.",
+       "vn": "Lên sân khấu nói tiếng Trung nhiều vào, con sẽ ngày càng tự tin."
+      },
+      {
+       "zh": "面试的时候要自信一点儿，说话声音大一点儿。",
+       "py": "Miànshì de shíhou yào zìxìn yìdiǎnr, shuōhuà shēngyīn dà yìdiǎnr.",
+       "vn": "Lúc phỏng vấn phải tự tin một chút, nói to hơn một chút."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 6,
+     "zh": "歌手",
+     "py": "gēshǒu",
+     "pos": "Danh từ",
+     "vn": "ca sĩ",
+     "hv": "ca thủ",
+     "cum": [
+      {
+       "zh": "有名的歌手",
+       "py": "yǒumíng de gēshǒu",
+       "vn": "ca sĩ nổi tiếng"
+      },
+      {
+       "zh": "歌手比赛",
+       "py": "gēshǒu bǐsài",
+       "vn": "cuộc thi ca sĩ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我从小的理想就是当一名歌手。",
+       "py": "Wǒ cóng xiǎo de lǐxiǎng jiùshì dāng yì míng gēshǒu.",
+       "vn": "Ước mơ từ nhỏ của tôi là làm ca sĩ."
+      },
+      {
+       "zh": "这位歌手在越南也很有名，很多年轻人都喜欢她。",
+       "py": "Zhè wèi gēshǒu zài Yuènán yě hěn yǒumíng, hěn duō niánqīngrén dōu xǐhuan tā.",
+       "vn": "Ca sĩ này ở Việt Nam cũng rất nổi tiếng, nhiều bạn trẻ thích cô ấy."
+      }
+     ]
+    },
+    {
+     "i": 7,
+     "zh": "歌声",
+     "py": "gēshēng",
+     "pos": "Danh từ",
+     "vn": "tiếng hát, giọng hát",
+     "hv": "ca thanh",
+     "cum": [
+      {
+       "zh": "好听的歌声",
+       "py": "hǎotīng de gēshēng",
+       "vn": "giọng hát dễ nghe"
+      },
+      {
+       "zh": "听到歌声",
+       "py": "tīngdào gēshēng",
+       "vn": "nghe thấy tiếng hát"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "从教室里传来了孩子们快乐的歌声。",
+       "py": "Cóng jiàoshì lǐ chuánlái le háizimen kuàilè de gēshēng.",
+       "vn": "Từ trong lớp vọng ra tiếng hát vui vẻ của bọn trẻ."
+      },
+      {
+       "zh": "听到这熟悉的歌声，我想起了大学生活。",
+       "py": "Tīngdào zhè shúxi de gēshēng, wǒ xiǎngqǐ le dàxué shēnghuó.",
+       "vn": "Nghe giọng hát quen thuộc này, tôi nhớ lại thời đại học."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 5,
+     "zh": "少年",
+     "py": "shàonián",
+     "pos": "Danh từ",
+     "vn": "thiếu niên",
+     "hv": "thiếu niên",
+     "cum": [
+      {
+       "zh": "少年时代",
+       "py": "shàonián shídài",
+       "vn": "thời niên thiếu"
+      },
+      {
+       "zh": "少年宫",
+       "py": "shàonián gōng",
+       "vn": "cung thiếu nhi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他少年时就开始学京剧，现在已经是很有名的演员了。",
+       "py": "Tā shàonián shí jiù kāishǐ xué jīngjù, xiànzài yǐjīng shì hěn yǒumíng de yǎnyuán le.",
+       "vn": "Anh ấy học Kinh kịch từ thời niên thiếu, bây giờ đã là diễn viên rất nổi tiếng."
+      },
+      {
+       "zh": "少年时代的朋友，到现在还常常联系。",
+       "py": "Shàonián shídài de péngyou, dào xiànzài hái chángcháng liánxì.",
+       "vn": "Những người bạn thời thiếu niên, đến giờ vẫn thường liên lạc."
+      }
+     ]
+    },
+    {
+     "i": 12,
+     "zh": "青年",
+     "py": "qīngnián",
+     "pos": "Danh từ",
+     "vn": "thanh niên, người trẻ",
+     "hv": "thanh niên",
+     "cum": [
+      {
+       "zh": "青年作家",
+       "py": "qīngnián zuòjiā",
+       "vn": "nhà văn trẻ"
+      },
+      {
+       "zh": "青年人",
+       "py": "qīngnián rén",
+       "vn": "thanh niên, người trẻ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个作者是现在最受欢迎的青年作家。",
+       "py": "Zhège zuòzhě shì xiànzài zuì shòu huānyíng de qīngnián zuòjiā.",
+       "vn": "Tác giả này là nhà văn trẻ được yêu thích nhất hiện nay."
+      },
+      {
+       "zh": "青年人要有自己的梦想，并且为它努力。",
+       "py": "Qīngnián rén yào yǒu zìjǐ de mèngxiǎng, bìngqiě wèi tā nǔlì.",
+       "vn": "Người trẻ phải có ước mơ của riêng mình và nỗ lực vì nó."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 9,
+     "zh": "演员",
+     "py": "yǎnyuán",
+     "pos": "Danh từ",
+     "vn": "diễn viên",
+     "hv": "diễn viên",
+     "cum": [
+      {
+       "zh": "青年演员",
+       "py": "qīngnián yǎnyuán",
+       "vn": "diễn viên trẻ"
+      },
+      {
+       "zh": "当演员",
+       "py": "dāng yǎnyuán",
+       "vn": "làm diễn viên"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这位演员不仅会演戏，还会唱歌。",
+       "py": "Zhè wèi yǎnyuán bùjǐn huì yǎn xì, hái huì chànggē.",
+       "vn": "Diễn viên này không chỉ biết diễn kịch mà còn biết hát."
+      },
+      {
+       "zh": "当演员很辛苦，常常要工作到很晚。",
+       "py": "Dāng yǎnyuán hěn xīnkǔ, chángcháng yào gōngzuò dào hěn wǎn.",
+       "vn": "Làm diễn viên rất vất vả, thường phải làm việc đến khuya."
+      }
+     ]
+    },
+    {
+     "i": 10,
+     "zh": "演唱",
+     "py": "yǎnchàng",
+     "pos": "Động từ",
+     "vn": "biểu diễn (hát), trình bày ca khúc",
+     "hv": "diễn xướng",
+     "cum": [
+      {
+       "zh": "演唱会",
+       "py": "yǎnchànghuì",
+       "vn": "buổi biểu diễn ca nhạc"
+      },
+      {
+       "zh": "现场演唱",
+       "py": "xiànchǎng yǎnchàng",
+       "vn": "hát trực tiếp"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "周末我和朋友去看了一场演唱会，人特别多。",
+       "py": "Zhōumò wǒ hé péngyou qù kàn le yì chǎng yǎnchànghuì, rén tèbié duō.",
+       "vn": "Cuối tuần tôi với bạn đi xem một buổi biểu diễn ca nhạc, người đông kinh khủng."
+      },
+      {
+       "zh": "晚会上，她用中文为大家演唱，观众都说她唱得很好。",
+       "py": "Wǎnhuì shàng, tā yòng Zhōngwén wèi dàjiā yǎnchàng, guānzhòng dōu shuō tā chàng de hěn hǎo.",
+       "vn": "Trong buổi dạ hội, cô ấy hát bằng tiếng Trung cho mọi người nghe, khán giả đều khen cô hát hay."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 13,
+     "zh": "观众",
+     "py": "guānzhòng",
+     "pos": "Danh từ",
+     "vn": "khán giả, người xem",
+     "hv": "quan chúng",
+     "cum": [
+      {
+       "zh": "现场观众",
+       "py": "xiànchǎng guānzhòng",
+       "vn": "khán giả tại chỗ"
+      },
+      {
+       "zh": "受观众欢迎",
+       "py": "shòu guānzhòng huānyíng",
+       "vn": "được khán giả yêu thích"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "演出结束后，观众们都站起来为演员鼓掌。",
+       "py": "Yǎnchū jiéshù hòu, guānzhòngmen dōu zhàn qǐlai wèi yǎnyuán gǔzhǎng.",
+       "vn": "Buổi diễn kết thúc, khán giả đều đứng dậy vỗ tay cho diễn viên."
+      },
+      {
+       "zh": "这个节目的观众越来越多，每周都有很多人看。",
+       "py": "Zhège jiémù dì guānzhòng yuèláiyuè duō, měi zhōu dōu yǒu hěn duō rén kàn.",
+       "vn": "Khán giả của chương trình này ngày càng đông, tuần nào cũng đông người xem."
+      }
+     ]
+    },
+    {
+     "i": 20,
+     "zh": "入",
+     "py": "rù",
+     "pos": "Động từ",
+     "vn": "vào",
+     "hv": "nhập",
+     "cum": [
+      {
+       "zh": "入座",
+       "py": "rùzuò",
+       "vn": "vào chỗ ngồi"
+      },
+      {
+       "zh": "入场",
+       "py": "rù chǎng",
+       "vn": "vào hội trường"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "演出马上开始了，请观众们尽快入座。",
+       "py": "Yǎnchū mǎshàng kāishǐ le, qǐng guānzhòngmen jǐnkuài rùzuò.",
+       "vn": "Buổi diễn sắp bắt đầu, mời quý khán giả nhanh chóng vào chỗ."
+      },
+      {
+       "zh": "观众入场以后，大家都把手机关了。",
+       "py": "Guānzhòng rù chǎng yǐhòu, dàjiā dōu bǎshou jīguān le.",
+       "vn": "Khán giả vào rạp xong, mọi người đều tắt điện thoại."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 26,
+     "zh": "鼓掌",
+     "py": "gǔzhǎng",
+     "pos": "Động từ",
+     "vn": "vỗ tay",
+     "hv": "cổ chưởng",
+     "cum": [
+      {
+       "zh": "为他鼓掌",
+       "py": "wèi tā gǔzhǎng",
+       "vn": "vỗ tay cho anh ấy"
+      },
+      {
+       "zh": "热烈鼓掌",
+       "py": "rèliè gǔzhǎng",
+       "vn": "vỗ tay nhiệt liệt"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他讲完以后，大家都为他鼓掌。",
+       "py": "Tā jiǎngwán yǐhòu, dàjiā dōu wèi tā gǔzhǎng.",
+       "vn": "Anh ấy nói xong, mọi người đều vỗ tay cho anh ấy."
+      },
+      {
+       "zh": "表演结束了，观众们热烈鼓掌了好久。",
+       "py": "Biǎoyǎn jiéshù le, guānzhòngmen rèliè gǔzhǎng le hǎojiǔ.",
+       "vn": "Tiết mục kết thúc, khán giả vỗ tay nhiệt liệt rất lâu."
+      }
+     ]
+    },
+    {
+     "i": 25,
+     "zh": "期待",
+     "py": "qīdài",
+     "pos": "Động từ",
+     "vn": "mong chờ, mong đợi",
+     "hv": "kỳ đãi",
+     "cum": [
+      {
+       "zh": "期待这场演出",
+       "py": "qīdài zhè chǎng yǎnchū",
+       "vn": "mong chờ buổi diễn này"
+      },
+      {
+       "zh": "期待你的到来",
+       "py": "qīdài nǐ de dàolái",
+       "vn": "mong bạn đến"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我们都很期待和你再次见面。",
+       "py": "Wǒmen dōu hěn qīdài hé nǐ zàicì jiànmiàn.",
+       "vn": "Chúng tôi đều rất mong được gặp lại bạn."
+      },
+      {
+       "zh": "假期快到了，孩子们都很期待去海边玩儿。",
+       "py": "Jiàqī kuài dào le, háizimen dōu hěn qīdài qù hǎibiān wánr.",
+       "vn": "Kỳ nghỉ sắp đến, bọn trẻ đều rất mong được đi biển chơi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 8,
+     "zh": "度假",
+     "py": "dùjià",
+     "pos": "Động từ",
+     "vn": "đi nghỉ (mát), nghỉ dưỡng",
+     "hv": "độ giả",
+     "cum": [
+      {
+       "zh": "去海边度假",
+       "py": "qù hǎibiān dùjià",
+       "vn": "ra biển nghỉ mát"
+      },
+      {
+       "zh": "出国度假",
+       "py": "chūguó dùjià",
+       "vn": "ra nước ngoài nghỉ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "今年暑假，我们全家打算去海边度假。",
+       "py": "Jīnnián shǔjià, wǒmen quánjiā dǎsuàn qù hǎibiān dùjià.",
+       "vn": "Kỳ nghỉ hè năm nay, cả nhà tôi định ra biển nghỉ mát."
+      },
+      {
+       "zh": "爸爸妈妈去南方度假了，这几天我一个人在家。",
+       "py": "Bàba māma qù nánfāng dùjià le, zhè jǐ tiān wǒ yí gè rén zài jiā.",
+       "vn": "Bố mẹ đi nghỉ ở miền Nam rồi, mấy hôm nay tôi ở nhà một mình."
+      }
+     ]
+    },
+    {
+     "i": 11,
+     "zh": "留下",
+     "py": "liúxia",
+     "pos": "Động từ",
+     "vn": "để lại, lưu lại; ở lại",
+     "hv": "lưu hạ",
+     "cum": [
+      {
+       "zh": "留下很深的印象",
+       "py": "liúxia hěn shēn de yìnxiàng",
+       "vn": "để lại ấn tượng sâu"
+      },
+      {
+       "zh": "留下电话号码",
+       "py": "liúxia diànhuà hàomǎ",
+       "vn": "để lại số điện thoại"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这次旅行给我们留下了很多美好的回忆。",
+       "py": "Zhè cì lǚxíng gěi wǒmen liúxia le hěn duō měihǎo de huíyì.",
+       "vn": "Chuyến đi này để lại cho chúng tôi rất nhiều kỷ niệm đẹp."
+      },
+      {
+       "zh": "如果有问题，请留下您的电话号码。",
+       "py": "Rúguǒ yǒu wèntí, qǐng liúxia nín de diànhuà hàomǎ.",
+       "vn": "Nếu có vấn đề gì, xin để lại số điện thoại của ông/bà."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 14,
+     "zh": "功课",
+     "py": "gōngkè",
+     "pos": "Danh từ",
+     "vn": "bài vở; (做功课) tìm hiểu, chuẩn bị trước",
+     "hv": "công khoá",
+     "cum": [
+      {
+       "zh": "做功课",
+       "py": "zuò gōngkè",
+       "vn": "làm bài / chuẩn bị trước"
+      },
+      {
+       "zh": "复习功课",
+       "py": "fùxí gōngkè",
+       "vn": "ôn bài"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "去面试以前，你最好先做做功课，了解一下那家公司。",
+       "py": "Qù miànshì yǐqián, nǐ zuìhǎo xiān zuòzuo gōngkè, liǎojiě yíxià nà jiā gōngsī.",
+       "vn": "Trước khi đi phỏng vấn, bạn nên tìm hiểu trước một chút về công ty đó."
+      },
+      {
+       "zh": "考试前一个星期，他每天晚上都复习功课到十二点。",
+       "py": "Kǎoshì qián yí gè xīngqī, tā měitiān wǎnshang dōu fùxí gōngkè dào shí èr diǎn.",
+       "vn": "Một tuần trước kỳ thi, tối nào cậu ấy cũng ôn bài đến mười hai giờ."
+      }
+     ]
+    },
+    {
+     "i": 41,
+     "zh": "报考",
+     "py": "bàokǎo",
+     "pos": "Động từ",
+     "vn": "đăng ký dự thi (vào trường, ngành)",
+     "hv": "báo khảo",
+     "cum": [
+      {
+       "zh": "报考大学",
+       "py": "bàokǎo dàxué",
+       "vn": "đăng ký thi đại học"
+      },
+      {
+       "zh": "报考专业",
+       "py": "bàokǎo zhuānyè",
+       "vn": "chuyên ngành đăng ký thi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "姐姐今年报考了北京的一所大学。",
+       "py": "Jiějie jīnnián bàokǎo le Běijīng de yì suǒ dàxué.",
+       "vn": "Năm nay chị tôi đăng ký thi vào một trường đại học ở Bắc Kinh."
+      },
+      {
+       "zh": "选择报考专业的时候，要多考虑自己的兴趣。",
+       "py": "Xuǎnzé bàokǎo zhuānyè de shíhou, yào duō kǎolǜ zìjǐ de xìngqù.",
+       "vn": "Khi chọn ngành dự thi, phải cân nhắc nhiều đến sở thích của bản thân."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 15,
+     "zh": "转发",
+     "py": "zhuǎnfā",
+     "pos": "Động từ",
+     "vn": "chuyển tiếp, chia sẻ lại",
+     "hv": "chuyển phát",
+     "cum": [
+      {
+       "zh": "转发信息",
+       "py": "zhuǎnfā xìnxī",
+       "vn": "chuyển tiếp tin nhắn"
+      },
+      {
+       "zh": "转发到朋友圈",
+       "py": "zhuǎnfā dào péngyouquān",
+       "vn": "chia sẻ lên vòng bạn bè (WeChat)"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "经理给我发了几条信息，我把他的信息转发给你。",
+       "py": "Jīnglǐ gěi wǒ fā le jǐ tiáo xìnxī, wǒ bǎ tā de xìnxī zhuǎnfā gěi nǐ.",
+       "vn": "Quản lý gửi cho tôi mấy tin nhắn, tôi chuyển tiếp tin nhắn của anh ấy cho cậu."
+      },
+      {
+       "zh": "这条消息还不清楚是不是真的，先别转发。",
+       "py": "Zhè tiáo xiāoxi hái bù qīngchu shì bu shì zhēn de, xiān bié zhuǎnfā.",
+       "vn": "Tin này chưa rõ có thật hay không, đừng chia sẻ vội."
+      }
+     ]
+    },
+    {
+     "i": 40,
+     "zh": "图片",
+     "py": "túpiàn",
+     "pos": "Danh từ",
+     "vn": "hình ảnh, tranh ảnh",
+     "hv": "đồ phiến",
+     "cum": [
+      {
+       "zh": "看图片",
+       "py": "kàn túpiàn",
+       "vn": "xem ảnh"
+      },
+      {
+       "zh": "网上的图片",
+       "py": "wǎngshang de túpiàn",
+       "vn": "ảnh trên mạng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他把旅行时拍的图片都转发给了我们。",
+       "py": "Tā bǎ lǚxíng shí pāi de túpiàn dōu zhuǎnfā gěi le wǒmen.",
+       "vn": "Anh ấy chuyển cho chúng tôi hết những tấm ảnh chụp khi đi du lịch."
+      },
+      {
+       "zh": "这本书图片很多，小孩子也看得懂。",
+       "py": "Zhè běn shū túpiàn hěn duō, xiǎoháizi yě kàn de dǒng.",
+       "vn": "Cuốn sách này nhiều tranh ảnh, trẻ nhỏ cũng đọc hiểu được."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 36,
+     "zh": "文章",
+     "py": "wénzhāng",
+     "pos": "Danh từ",
+     "vn": "bài văn, bài viết",
+     "hv": "văn chương",
+     "cum": [
+      {
+       "zh": "写文章",
+       "py": "xiě wénzhāng",
+       "vn": "viết bài"
+      },
+      {
+       "zh": "发表文章",
+       "py": "fābiǎo wénzhāng",
+       "vn": "đăng bài"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你理解这篇文章的意思了吗？",
+       "py": "Nǐ lǐjiě zhè piān wénzhāng de yìsi le ma?",
+       "vn": "Bạn đã hiểu ý của bài viết này chưa?"
+      },
+      {
+       "zh": "他写的文章常常发表在学校的网页上。",
+       "py": "Tā xiě de wénzhāng chángcháng fābiǎo zài xuéxiào de wǎng yè shàng.",
+       "vn": "Bài viết của anh ấy thường được đăng trên trang web của trường."
+      }
+     ]
+    },
+    {
+     "i": 39,
+     "zh": "文字",
+     "py": "wénzì",
+     "pos": "Danh từ",
+     "vn": "chữ viết; lời văn, câu chữ",
+     "hv": "văn tự",
+     "cum": [
+      {
+       "zh": "文字加图片",
+       "py": "wénzì jiā túpiàn",
+       "vn": "chữ kèm ảnh"
+      },
+      {
+       "zh": "中国文字",
+       "py": "Zhōngguó wénzì",
+       "vn": "chữ viết Trung Quốc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这部小说的文字很美，我都看了好几遍了。",
+       "py": "Zhè bù xiǎoshuō de wénzì hěn měi, wǒ dōu kàn le hǎojǐ biàn le.",
+       "vn": "Lời văn của cuốn tiểu thuyết này rất đẹp, tôi đã đọc mấy lượt rồi."
+      },
+      {
+       "zh": "这些文字是一千多年前写的，现在还看得很清楚。",
+       "py": "Zhèxiē wénzì shì yìqiān duō nián qián xiě de, xiànzài hái kàn de hěn qīngchu.",
+       "vn": "Những dòng chữ này được viết từ hơn một nghìn năm trước, giờ vẫn còn nhìn rõ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-19/anh/nha-hat.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "国家大剧院 · Nhà hát Lớn Quốc gia"
+    }
+   ],
+   "tu": [
+    {
+     "i": 17,
+     "zh": "国家大剧院",
+     "py": "Guójiā Dàjùyuàn",
+     "pos": "Danh từ riêng",
+     "vn": "Nhà hát Lớn Quốc gia (Trung Quốc)",
+     "hv": "Quốc gia Đại kịch viện",
+     "cum": [
+      {
+       "zh": "去国家大剧院",
+       "py": "qù Guójiā Dàjùyuàn",
+       "vn": "đi Nhà hát Lớn Quốc gia"
+      },
+      {
+       "zh": "国家大剧院的演出",
+       "py": "Guójiā Dàjùyuàn de yǎnchū",
+       "vn": "buổi diễn ở Nhà hát Lớn Quốc gia"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "国家大剧院的样子很特别，像一个大鸡蛋。",
+       "py": "Guójiā Dàjùyuàn de yàngzi hěn tèbié, xiàng yí gè dà jīdàn.",
+       "vn": "Hình dáng của Nhà hát Lớn Quốc gia rất đặc biệt, giống một quả trứng gà khổng lồ."
+      },
+      {
+       "zh": "国家大剧院就在北京市中心，交通很方便。",
+       "py": "Guójiā Dàjùyuàn jiù zài Běijīng shì zhōngxīn, jiāotōng hěn fāngbiàn.",
+       "vn": "Nhà hát Lớn Quốc gia nằm ngay trung tâm Bắc Kinh, đi lại rất thuận tiện."
+      }
+     ]
+    },
+    {
+     "i": 16,
+     "zh": "入口",
+     "py": "rùkǒu",
+     "pos": "Danh từ",
+     "vn": "lối vào, cửa vào",
+     "hv": "nhập khẩu",
+     "cum": [
+      {
+       "zh": "入口处",
+       "py": "rùkǒu chù",
+       "vn": "chỗ lối vào"
+      },
+      {
+       "zh": "地铁入口",
+       "py": "dìtiě rùkǒu",
+       "vn": "cửa vào ga tàu điện"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "地铁站的入口在银行旁边，出口在马路对面。",
+       "py": "Dìtiězhàn de rùkǒu zài yínháng pángbiān, chūkǒu zài mǎlù duìmiàn.",
+       "vn": "Lối vào ga tàu điện ngầm ở bên cạnh ngân hàng, lối ra ở bên kia đường."
+      },
+      {
+       "zh": "景区的入口人太多了，我们排了半个小时的队。",
+       "py": "Jǐngqū de rùkǒu rén tài duō le, wǒmen pái le bàn gè xiǎoshí de duì.",
+       "vn": "Lối vào khu du lịch đông quá, chúng tôi xếp hàng mất nửa tiếng."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-19/anh/kinh-kich.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "京剧脸谱 · mặt nạ Kinh kịch"
+    }
+   ],
+   "tu": [
+    {
+     "i": 18,
+     "zh": "京剧",
+     "py": "Jīngjù",
+     "pos": "Danh từ riêng",
+     "vn": "Kinh kịch (kịch Bắc Kinh)",
+     "hv": "Kinh kịch",
+     "cum": [
+      {
+       "zh": "看京剧",
+       "py": "kàn jīngjù",
+       "vn": "xem Kinh kịch"
+      },
+      {
+       "zh": "唱京剧",
+       "py": "chàng jīngjù",
+       "vn": "hát Kinh kịch"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "京剧已经有两百多年的历史了，很多外国人也喜欢看。",
+       "py": "Jīngjù yǐjīng yǒu liǎngbǎi duō nián de lìshǐ le, hěn duō wàiguórén yě xǐhuan kàn.",
+       "vn": "Kinh kịch đã có lịch sử hơn hai trăm năm, nhiều người nước ngoài cũng thích xem."
+      },
+      {
+       "zh": "我听不懂京剧唱的是什么，可是觉得很好听。",
+       "py": "Wǒ tīngbudǒng jīngjù chàng de shì shénme, kěshì juéde hěn hǎotīng.",
+       "vn": "Tôi nghe không hiểu Kinh kịch hát gì, nhưng thấy rất hay."
+      }
+     ]
+    },
+    {
+     "i": 19,
+     "zh": "梅兰芳",
+     "py": "Méi Lánfāng",
+     "pos": "Danh từ riêng",
+     "vn": "Mai Lan Phương",
+     "hv": "Mai Lan Phương",
+     "cum": [
+      {
+       "zh": "梅兰芳先生",
+       "py": "Méi Lánfāng xiānsheng",
+       "vn": "ông Mai Lan Phương"
+      },
+      {
+       "zh": "京剧艺术家梅兰芳",
+       "py": "Jīngjù yìshùjiā Méi Lánfāng",
+       "vn": "nghệ sĩ Kinh kịch Mai Lan Phương"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "梅兰芳把中国京剧介绍给了全世界。",
+       "py": "Méi Lánfāng bǎ Zhōngguó jīngjù jièshào gěi le quán shìjiè.",
+       "vn": "Mai Lan Phương đã giới thiệu Kinh kịch Trung Quốc với cả thế giới."
+      },
+      {
+       "zh": "梅兰芳演了五十多年京剧，留下了很多有名的作品。",
+       "py": "Méi Lánfāng yǎn le wǔshí duō nián jīngjù, liúxia le hěn duō yǒumíng de zuòpǐn.",
+       "vn": "Mai Lan Phương diễn Kinh kịch hơn năm mươi năm, để lại nhiều tác phẩm nổi tiếng."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 22,
+     "zh": "功夫",
+     "py": "gōngfu",
+     "pos": "Danh từ",
+     "vn": "tay nghề, bản lĩnh; công sức; võ thuật",
+     "hv": "công phu",
+     "cum": [
+      {
+       "zh": "中国功夫",
+       "py": "Zhōngguó gōngfu",
+       "vn": "võ thuật Trung Quốc"
+      },
+      {
+       "zh": "下功夫",
+       "py": "xià gōngfu",
+       "vn": "bỏ công sức"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "要想学好中文，就得多下功夫。",
+       "py": "Yào xiǎng xuéhǎo Zhōngwén, jiù děi duō xià gōngfu.",
+       "vn": "Muốn học giỏi tiếng Trung thì phải bỏ nhiều công sức."
+      },
+      {
+       "zh": "很多外国人是看了功夫电影以后才开始学中文的。",
+       "py": "Hěn duō wàiguórén shì kàn le gōngfu diànyǐng yǐhòu cái kāishǐ xué Zhōngwén de.",
+       "vn": "Nhiều người nước ngoài sau khi xem phim võ thuật mới bắt đầu học tiếng Trung."
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "zh": "艺术",
+     "py": "yìshù",
+     "pos": "Danh từ",
+     "vn": "nghệ thuật",
+     "hv": "nghệ thuật",
+     "cum": [
+      {
+       "zh": "艺术节",
+       "py": "yìshùjié",
+       "vn": "lễ hội nghệ thuật"
+      },
+      {
+       "zh": "艺术作品",
+       "py": "yìshù zuòpǐn",
+       "vn": "tác phẩm nghệ thuật"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我姐姐从小就喜欢艺术，后来当上了画家。",
+       "py": "Wǒ jiějie cóng xiǎo jiù xǐhuan yìshù, hòulái dāngshang le huàjiā.",
+       "vn": "Chị tôi từ nhỏ đã thích nghệ thuật, sau này trở thành hoạ sĩ."
+      },
+      {
+       "zh": "这个城市有很多艺术活动，周末可以去看看。",
+       "py": "Zhège chéngshì yǒu hěn duō yìshù huódòng, zhōumò kěyǐ qù kànkan.",
+       "vn": "Thành phố này có nhiều hoạt động nghệ thuật, cuối tuần có thể đi xem."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-19/anh/cup.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "奖杯 · cúp giải thưởng"
+    }
+   ],
+   "tu": [
+    {
+     "i": 23,
+     "zh": "获奖",
+     "py": "huòjiǎng",
+     "pos": "Động từ",
+     "vn": "đoạt giải, được giải",
+     "hv": "hoạch tưởng",
+     "cum": [
+      {
+       "zh": "获奖作品",
+       "py": "huòjiǎng zuòpǐn",
+       "vn": "tác phẩm đoạt giải"
+      },
+      {
+       "zh": "获奖演员",
+       "py": "huòjiǎng yǎnyuán",
+       "vn": "diễn viên đoạt giải"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这部获奖作品写的是一个普通少年的故事。",
+       "py": "Zhè bù huòjiǎng zuòpǐn xiě de shì yí gè pǔtōng shàonián de gùshi.",
+       "vn": "Tác phẩm đoạt giải này viết về câu chuyện của một thiếu niên bình thường."
+      },
+      {
+       "zh": "获奖的同学请明天上午到办公室来。",
+       "py": "Huòjiǎng de tóngxué qǐng míngtiān shàngwǔ dào bàngōngshì lái.",
+       "vn": "Các bạn đoạt giải sáng mai mời đến văn phòng."
+      }
+     ]
+    },
+    {
+     "i": 24,
+     "zh": "奖",
+     "py": "jiǎng",
+     "pos": "Danh từ",
+     "vn": "giải thưởng",
+     "hv": "tưởng",
+     "cum": [
+      {
+       "zh": "一等奖",
+       "py": "yīděngjiǎng",
+       "vn": "giải nhất"
+      },
+      {
+       "zh": "二等奖",
+       "py": "èr děng jiǎng",
+       "vn": "giải nhì"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这次比赛他得了一等奖。",
+       "py": "Zhè cì bǐsài tā dé le yīděngjiǎng.",
+       "vn": "Cuộc thi lần này anh ấy được giải nhất."
+      },
+      {
+       "zh": "我们班在唱歌比赛中得了二等奖。",
+       "py": "Wǒmen bān zài chànggē bǐsài zhōng de le èr děng jiǎng.",
+       "vn": "Lớp tôi giành giải nhì trong cuộc thi hát."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 27,
+     "zh": "邀请",
+     "py": "yāoqǐng",
+     "pos": "Động từ",
+     "vn": "mời; lời mời",
+     "hv": "yêu thỉnh",
+     "cum": [
+      {
+       "zh": "收到邀请",
+       "py": "shōudào yāoqǐng",
+       "vn": "nhận được lời mời"
+      },
+      {
+       "zh": "接受邀请",
+       "py": "jiēshòu yāoqǐng",
+       "vn": "nhận lời mời"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "收到演出邀请后，他们马上就开始排新节目。",
+       "py": "Shōudào yǎnchū yāoqǐng hòu, tāmen mǎshàng jiù kāishǐ pái xīn jiémù.",
+       "vn": "Nhận được lời mời biểu diễn, họ lập tức bắt đầu tập tiết mục mới."
+      },
+      {
+       "zh": "谢谢你的邀请，我一定准时到。",
+       "py": "Xièxie nǐ de yāoqǐng, wǒ yídìng zhǔnshí dào.",
+       "vn": "Cảm ơn lời mời của bạn, tôi nhất định sẽ đến đúng giờ."
+      }
+     ]
+    },
+    {
+     "i": 28,
+     "zh": "庆祝",
+     "py": "qìngzhù",
+     "pos": "Động từ",
+     "vn": "ăn mừng, chúc mừng, kỷ niệm",
+     "hv": "khánh chúc",
+     "cum": [
+      {
+       "zh": "庆祝生日",
+       "py": "qìngzhù shēngrì",
+       "vn": "tổ chức sinh nhật"
+      },
+      {
+       "zh": "庆祝一下",
+       "py": "qìngzhù yíxià",
+       "vn": "ăn mừng một chút"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "下周五是妈妈的生日，我们一起庆祝一下吧。",
+       "py": "Xià zhōuwǔ shì māma de shēngrì, wǒmen yìqǐ qìngzhù yíxià ba.",
+       "vn": "Thứ Sáu tuần sau là sinh nhật mẹ, chúng mình cùng tổ chức một chút nhé."
+      },
+      {
+       "zh": "为了庆祝爷爷八十岁生日，全家人都回老家了。",
+       "py": "Wèile qìngzhù yéye bāshí suì shēngrì, quánjiārén dōu huí lǎojiā le.",
+       "vn": "Để mừng sinh nhật tám mươi của ông, cả nhà đều về quê."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 21,
+     "zh": "指",
+     "py": "zhǐ",
+     "pos": "Động từ",
+     "vn": "chỉ (vào); ám chỉ",
+     "hv": "chỉ",
+     "cum": [
+      {
+       "zh": "用手指",
+       "py": "yòng shǒuzhǐ",
+       "vn": "dùng tay chỉ"
+      },
+      {
+       "zh": "指路",
+       "py": "zhǐ lù",
+       "vn": "chỉ đường"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "孩子指着天上的飞机，高兴地叫了起来。",
+       "py": "Háizi zhǐ zhe tiānshang de fēijī, gāoxìng de jiào le qǐlai.",
+       "vn": "Đứa bé chỉ vào chiếc máy bay trên trời, vui sướng kêu lên."
+      },
+      {
+       "zh": "你说的“那个人”，指的是谁？",
+       "py": "Nǐ shuō de “nàge rén”, zhǐ de shì shuí?",
+       "vn": "“Người đó” mà bạn nói là chỉ ai?"
+      }
+     ]
+    },
+    {
+     "i": 29,
+     "zh": "点头",
+     "py": "diǎntóu",
+     "pos": "Động từ",
+     "vn": "gật đầu",
+     "hv": "điểm đầu",
+     "cum": [
+      {
+       "zh": "点头同意",
+       "py": "diǎntóu tóngyì",
+       "vn": "gật đầu đồng ý"
+      },
+      {
+       "zh": "点头答应",
+       "py": "diǎntóu dāying",
+       "vn": "gật đầu nhận lời"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "在有的国家，点头是“不”的意思。",
+       "py": "Zài yǒude guójiā, diǎntóu shì “bù” de yìsi.",
+       "vn": "Ở có những nước, gật đầu lại có nghĩa là “không”."
+      },
+      {
+       "zh": "老师问大家听懂了没有，同学们都点了点头。",
+       "py": "Lǎoshī wèn dàjiā tīngdǒng le méiyǒu, tóngxuémen dōu diǎn le diǎntóu.",
+       "vn": "Cô hỏi mọi người đã hiểu chưa, các bạn đều gật đầu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 30,
+     "zh": "作品",
+     "py": "zuòpǐn",
+     "pos": "Danh từ",
+     "vn": "tác phẩm",
+     "hv": "tác phẩm",
+     "cum": [
+      {
+       "zh": "文学作品",
+       "py": "wénxué zuòpǐn",
+       "vn": "tác phẩm văn học"
+      },
+      {
+       "zh": "艺术作品",
+       "py": "yìshù zuòpǐn",
+       "vn": "tác phẩm nghệ thuật"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这位作家的作品我几乎都读过。",
+       "py": "Zhè wèi zuòjiā de zuòpǐn wǒ jīhū dōu dú guò.",
+       "vn": "Tác phẩm của nhà văn này tôi gần như đã đọc hết."
+      },
+      {
+       "zh": "这些艺术作品都是学生们自己做的。",
+       "py": "Zhèxiē yìshù zuòpǐn dōu shì xuéshengmen zìjǐ zuò de.",
+       "vn": "Những tác phẩm nghệ thuật này đều do học sinh tự làm."
+      }
+     ]
+    },
+    {
+     "i": 32,
+     "zh": "世纪",
+     "py": "shìjì",
+     "pos": "Danh từ",
+     "vn": "thế kỷ",
+     "hv": "thế kỷ",
+     "cum": [
+      {
+       "zh": "二十一世纪",
+       "py": "èrshíyī shìjì",
+       "vn": "thế kỷ 21"
+      },
+      {
+       "zh": "上个世纪",
+       "py": "shàng gè shìjì",
+       "vn": "thế kỷ trước"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "二十一世纪，科技发展得越来越快。",
+       "py": "Èrshíyī shìjì, kējì fāzhǎn de yuèláiyuè kuài.",
+       "vn": "Thế kỷ 21, khoa học công nghệ phát triển ngày càng nhanh."
+      },
+      {
+       "zh": "爷爷常说，上个世纪的生活跟现在完全不同。",
+       "py": "Yéye cháng shuō, shàng gè shìjì de shēnghuó gēn xiànzài wánquán bùtóng.",
+       "vn": "Ông thường bảo, cuộc sống thế kỷ trước hoàn toàn khác bây giờ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 31,
+     "zh": "作者",
+     "py": "zuòzhě",
+     "pos": "Danh từ",
+     "vn": "tác giả",
+     "hv": "tác giả",
+     "cum": [
+      {
+       "zh": "这本书的作者",
+       "py": "zhè běn shū de zuòzhě",
+       "vn": "tác giả cuốn sách này"
+      },
+      {
+       "zh": "作者介绍",
+       "py": "zuòzhě jièshào",
+       "vn": "giới thiệu tác giả"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这本书的作者是一位年轻的医生。",
+       "py": "Zhè běn shū de zuòzhě shì yí wèi niánqīng de yīshēng.",
+       "vn": "Tác giả cuốn sách này là một bác sĩ trẻ."
+      },
+      {
+       "zh": "读完这本书，我很想见见它的作者。",
+       "py": "Dúwán zhè běn shū, wǒ hěn xiǎng jiànjian tā de zuòzhě.",
+       "vn": "Đọc xong cuốn sách này, tôi rất muốn gặp tác giả của nó."
+      }
+     ]
+    },
+    {
+     "i": 33,
+     "zh": "读者",
+     "py": "dúzhě",
+     "pos": "Danh từ",
+     "vn": "độc giả, người đọc",
+     "hv": "độc giả",
+     "cum": [
+      {
+       "zh": "年轻读者",
+       "py": "niánqīng dúzhě",
+       "vn": "độc giả trẻ"
+      },
+      {
+       "zh": "受读者欢迎",
+       "py": "shòu dúzhě huānyíng",
+       "vn": "được độc giả yêu thích"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这本小说很受年轻读者的欢迎。",
+       "py": "Zhè běn xiǎoshuō hěn shòu niánqīng dúzhě de huānyíng.",
+       "vn": "Cuốn tiểu thuyết này rất được độc giả trẻ yêu thích."
+      },
+      {
+       "zh": "这本小说的读者大部分是中学生。",
+       "py": "Zhè běn xiǎoshuō de dúzhě dà bùfen shì zhōngxuéshēng.",
+       "vn": "Độc giả của cuốn tiểu thuyết này phần lớn là học sinh cấp hai, cấp ba."
+      }
+     ]
+    },
+    {
+     "i": 34,
+     "zh": "作家",
+     "py": "zuòjiā",
+     "pos": "Danh từ",
+     "vn": "nhà văn",
+     "hv": "tác gia",
+     "cum": [
+      {
+       "zh": "著名作家",
+       "py": "zhùmíng zuòjiā",
+       "vn": "nhà văn nổi tiếng"
+      },
+      {
+       "zh": "成为作家",
+       "py": "chéngwéi zuòjiā",
+       "vn": "trở thành nhà văn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "十几年后，她成为了一名优秀作家。",
+       "py": "Shíjǐ nián hòu, tā chéng wèile yì míng yōuxiù zuòjiā.",
+       "vn": "Mười mấy năm sau, cô ấy đã trở thành một nhà văn xuất sắc."
+      },
+      {
+       "zh": "她一边工作一边写小说，后来成为了一名作家。",
+       "py": "Tā yìbiān gōngzuò yìbiān xiě xiǎoshuō, hòulái chéng wèile yì míng zuòjiā.",
+       "vn": "Cô ấy vừa đi làm vừa viết tiểu thuyết, sau này trở thành nhà văn."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-19/anh/marco-polo.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "马可·波罗 · Marco Polo (tranh khảm)"
+    }
+   ],
+   "tu": [
+    {
+     "i": 43,
+     "zh": "马可·波罗",
+     "py": "Mǎkě·Bōluó",
+     "pos": "Danh từ riêng",
+     "vn": "Marco Polo",
+     "hv": "Mã Khả Ba La",
+     "cum": [
+      {
+       "zh": "马可·波罗的故事",
+       "py": "Mǎkě·Bōluó de gùshi",
+       "vn": "câu chuyện về Marco Polo"
+      },
+      {
+       "zh": "马可·波罗来到中国",
+       "py": "Mǎkě·Bōluó láidào Zhōngguó",
+       "vn": "Marco Polo đến Trung Quốc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "马可·波罗在中国大约生活了17年。",
+       "py": "Mǎkě·Bōluó zài Zhōngguó dàyuē shēnghuó le 17 nián.",
+       "vn": "Marco Polo đã sống ở Trung Quốc khoảng 17 năm."
+      },
+      {
+       "zh": "马可·波罗回到意大利以后，把在中国看到的事情讲给别人听。",
+       "py": "Mǎkě·Bōluó huídào Yìdàlì yǐhòu, bǎ zài Zhōngguó kàndào de shìqing jiǎng gěi biérén tīng.",
+       "vn": "Marco Polo trở về Ý rồi kể cho người khác nghe những điều đã thấy ở Trung Quốc."
+      }
+     ]
+    },
+    {
+     "i": 44,
+     "zh": "意大利",
+     "py": "Yìdàlì",
+     "pos": "Danh từ riêng",
+     "vn": "nước Ý (Italia)",
+     "hv": "Ý Đại Lợi",
+     "cum": [
+      {
+       "zh": "意大利菜",
+       "py": "Yìdàlì cài",
+       "vn": "món Ý"
+      },
+      {
+       "zh": "去意大利",
+       "py": "qù Yìdàlì",
+       "vn": "đi Ý"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我很想去意大利看看那里的艺术作品。",
+       "py": "Wǒ hěn xiǎng qù Yìdàlì kànkan nàli de yìshù zuòpǐn.",
+       "vn": "Tôi rất muốn đến Ý ngắm các tác phẩm nghệ thuật ở đó."
+      },
+      {
+       "zh": "意大利菜里，我最喜欢吃的是面条。",
+       "py": "Yìdàlì cài lǐ, wǒ zuì xǐhuan chī de shì miàntiáo.",
+       "vn": "Trong các món Ý, tôi thích nhất là mì."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 45,
+     "zh": "马可·波罗游记",
+     "py": "Mǎkě·Bōluó Yóujì",
+     "pos": "Danh từ riêng",
+     "vn": "Du ký Marco Polo",
+     "hv": "Mã Khả Ba La du ký",
+     "cum": [
+      {
+       "zh": "读《马可·波罗游记》",
+       "py": "dú «Mǎkě·Bōluó Yóujì»",
+       "vn": "đọc “Du ký Marco Polo”"
+      },
+      {
+       "zh": "写游记",
+       "py": "xiě yóujì",
+       "vn": "viết du ký"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "很多欧洲人是从《马可·波罗游记》中了解中国的。",
+       "py": "Hěn duō Ōuzhōu rén shì cóng «Mǎkě·Bōluó Yóujì» zhōng liǎojiě Zhōngguó de.",
+       "vn": "Nhiều người châu Âu đã biết đến Trung Quốc qua “Du ký Marco Polo”."
+      },
+      {
+       "zh": "《马可·波罗游记》里写了很多当时中国城市的样子。",
+       "py": "«Mǎkě·Bōluó Yóujì» lǐ xiě le hěn duō dāngshí Zhōngguó chéngshì de yàngzi.",
+       "vn": "《Du ký Marco Polo》 viết nhiều về diện mạo các thành phố Trung Quốc thời đó."
+      }
+     ]
+    },
+    {
+     "i": 35,
+     "zh": "版",
+     "py": "bǎn",
+     "pos": "Danh từ",
+     "vn": "bản, phiên bản, ấn bản",
+     "hv": "bản",
+     "cum": [
+      {
+       "zh": "中文版",
+       "py": "zhōngwén bǎn",
+       "vn": "bản tiếng Trung"
+      },
+      {
+       "zh": "手机版",
+       "py": "shǒujī bǎn",
+       "vn": "phiên bản điện thoại"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这本书的越南语版去年刚出版。",
+       "py": "Zhè běn shū de Yuènányǔ bǎn qùnián gāng chūbǎn.",
+       "vn": "Bản tiếng Việt của cuốn sách này năm ngoái mới xuất bản."
+      },
+      {
+       "zh": "这个App有手机版，也有电脑版。",
+       "py": "Zhège App yǒu shǒujī bǎn, yě yǒu diànnǎo bǎn.",
+       "vn": "Ứng dụng này có bản điện thoại, cũng có bản máy tính."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 46,
+     "zh": "东方旅行日记",
+     "py": "Dōngfāng Lǚxíng Rìjì",
+     "pos": "Danh từ riêng",
+     "vn": "Nhật ký du hành phương Đông",
+     "hv": "Đông phương lữ hành nhật ký",
+     "cum": [
+      {
+       "zh": "旅行日记",
+       "py": "lǚxíng rìjì",
+       "vn": "nhật ký du lịch"
+      },
+      {
+       "zh": "写日记",
+       "py": "xiě rìjì",
+       "vn": "viết nhật ký"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "白家月希望《东方旅行日记》也能让更多人了解中国。",
+       "py": "Bái Jiāyuè xīwàng «Dōngfāng Lǚxíng Rìjì» yě néng ràng gèng duō rén liǎojiě Zhōngguó.",
+       "vn": "Bạch Gia Nguyệt mong “Nhật ký du hành phương Đông” cũng giúp nhiều người hiểu thêm về Trung Quốc."
+      },
+      {
+       "zh": "白家月打算把这些年在中国拍的照片也放进《东方旅行日记》里。",
+       "py": "Bái Jiāyuè dǎsuàn bǎ zhèxiē nián zài Zhōngguó pāi de zhàopiàn yě fàngjìn «Dōngfāng Lǚxíng Rìjì» lǐ.",
+       "vn": "Bạch Gia Nguyệt định đưa cả ảnh chụp những năm ở Trung Quốc vào 《Nhật ký du hành phương Đông》."
+      }
+     ]
+    },
+    {
+     "i": 42,
+     "zh": "文学",
+     "py": "wénxué",
+     "pos": "Danh từ",
+     "vn": "văn học",
+     "hv": "văn học",
+     "cum": [
+      {
+       "zh": "中国文学",
+       "py": "Zhōngguó wénxué",
+       "vn": "văn học Trung Quốc"
+      },
+      {
+       "zh": "文学作品",
+       "py": "wénxué zuòpǐn",
+       "vn": "tác phẩm văn học"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我从小就喜欢文学，最喜欢看小说。",
+       "py": "Wǒ cóng xiǎo jiù xǐhuan wénxué, zuì xǐhuan kàn xiǎoshuō.",
+       "vn": "Tôi thích văn học từ nhỏ, thích nhất là đọc tiểu thuyết."
+      },
+      {
+       "zh": "读文学作品，能让我们更了解一个国家的文化。",
+       "py": "Dú wénxué zuòpǐn, néng ràng wǒmen gèng liǎojiě yí gè guójiā de wénhuà.",
+       "vn": "Đọc tác phẩm văn học giúp chúng ta hiểu hơn về văn hoá của một đất nước."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 38,
+     "zh": "整理",
+     "py": "zhěnglǐ",
+     "pos": "Động từ",
+     "vn": "sắp xếp, chỉnh lý, thu dọn",
+     "hv": "chỉnh lý",
+     "cum": [
+      {
+       "zh": "整理房间",
+       "py": "zhěnglǐ fángjiān",
+       "vn": "dọn phòng"
+      },
+      {
+       "zh": "整理笔记",
+       "py": "zhěnglǐ bǐjì",
+       "vn": "chỉnh lý vở ghi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "桌子上的东西太乱了，我把它们整理了半个小时。",
+       "py": "Zhuōzi shàng de dōngxi tài luàn le, wǒ bǎ tāmen zhěnglǐ le bàn gè xiǎoshí.",
+       "vn": "Đồ trên bàn lộn xộn quá, tôi sắp xếp chúng mất nửa tiếng."
+      },
+      {
+       "zh": "考试前，我把这学期的笔记都整理了一遍。",
+       "py": "Kǎoshì qián, wǒ bǎ zhè xuéqī de bǐjì dōu zhěnglǐ le yí biàn.",
+       "vn": "Trước kỳ thi, tôi sắp xếp lại toàn bộ ghi chép học kỳ này một lượt."
+      }
+     ]
+    },
+    {
+     "i": 37,
+     "zh": "全部",
+     "py": "quánbù",
+     "pos": "Danh từ",
+     "vn": "toàn bộ, tất cả",
+     "hv": "toàn bộ",
+     "cum": [
+      {
+       "zh": "全部做完",
+       "py": "quánbù zuòwán",
+       "vn": "làm xong hết"
+      },
+      {
+       "zh": "全部的钱",
+       "py": "quánbù de qián",
+       "vn": "toàn bộ số tiền"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "今天的作业我已经全部做完了。",
+       "py": "Jīntiān de zuòyè wǒ yǐjīng quánbù zuòwán le.",
+       "vn": "Bài tập hôm nay tôi đã làm xong hết rồi."
+      },
+      {
+       "zh": "这个月的工资，他全部用来给父母买礼物了。",
+       "py": "Zhège yuè de gōngzī, tā quánbù yònglái gěi fùmǔ mǎi lǐwù le.",
+       "vn": "Tiền lương tháng này, anh ấy dùng toàn bộ để mua quà cho bố mẹ."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat"
+ },
+ "nguonAnh": [
+  {
+   "anh": "/images/hsk4v3/bai-19/anh/kinh-kich.webp",
+   "tacPham": "Peking Opera Face Mask",
+   "tacGia": "Gaurav Dhwaj Khadka",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=144781637"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-19/anh/cup.webp",
+   "tacPham": "Spyros Louis Breal Cup front close",
+   "tacGia": "FocalPoint",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=56219235"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-19/anh/nha-hat.webp",
+   "tacPham": "Beijing Egg.jpg",
+   "tacGia": "Vera & Jean-Christophe",
+   "giayPhep": "CC BY-SA 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=4086009"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-19/anh/marco-polo.webp",
+   "tacPham": "Marco-polo-hanbury",
+   "tacGia": "Lotho2",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=15653041"
+  }
+ ]
 };

@@ -1,0 +1,1005 @@
+{
+ "_ghiChu": "Học trực quan — gan.js đọc file này, sinh trucQuanData trong public/js/hsk4v3-bai-13-data.js. Định dạng: tools/hsk4v3/QUY-CACH.md mục “Học trực quan”. Ảnh: public/images/hsk4v3/bai-13/anh/*.webp (720×540, ảnh tự do giấy phép, ghi nguồn ở nguonAnh).",
+ "anhMo": {
+  "anh": "anh/banh-trung-thu",
+  "zh": "月饼",
+  "chu": "Bài khoá 2: Vợ chồng Vương Nhất Phi mời Gia Nguyệt, Annie và Thiên Trung đón Tết Trung thu — 来，大家快吃月饼！Hôm đó cũng là sinh nhật ông của Lý Văn nên Lý Văn ở nhà với ông — 中秋节和生日赶在了一块儿，真巧、真好！"
+ },
+ "khoiDong": {
+  "de": "看图配对 — Mỗi ảnh là một món gắn với một ngày lễ truyền thống. Ghép ảnh với TÊN NGÀY LỄ và TÊN MÓN ĂN trong ảnh. Chạm một thẻ bên dưới rồi chạm vào ảnh (hoặc chạm ảnh trước).",
+  "nhan": [
+   "Ngày lễ",
+   "Món ăn"
+  ],
+  "mon": [
+   {
+    "anh": "anh/banh-trung-thu",
+    "ten": "中秋节",
+    "vi": [
+     "月饼"
+    ],
+    "giai": "Bánh Trung thu (月饼) — tròn như mặt trăng rằm tháng Tám, tượng trưng cho 团圆 (sum họp). 中秋节晚上，一家人一边吃月饼，一边看月亮。"
+   },
+   {
+    "anh": "anh/com-tat-nien",
+    "ten": "除夕",
+    "vi": [
+     "年夜饭"
+    ],
+    "giai": "Một bàn đầy món ăn — bữa cơm tất niên (年夜饭) đêm giao thừa (除夕). Cả nhà quây quần ăn cơm, rồi cùng xem 春晚."
+   },
+   {
+    "anh": "anh/banh-troi",
+    "ten": "元宵节",
+    "vi": [
+     "汤圆"
+    ],
+    "giai": "Bát viên trôi nước nóng (汤圆, miền Bắc gọi là 元宵) — món của Tết Nguyên tiêu (元宵节, rằm tháng Giêng). Đêm đó người ta còn đi 看灯 (ngắm đèn lồng)."
+   },
+   {
+    "anh": "anh/banh-u",
+    "ten": "端午节",
+    "vi": [
+     "粽子"
+    ],
+    "giai": "Bánh ú gói lá tre (粽子) — món của Tết Đoan ngọ (端午节, mùng 5 tháng 5 âm lịch). Ngày này còn có đua thuyền rồng (龙舟比赛)."
+   }
+  ],
+  "vi": [
+   "月饼",
+   "年夜饭",
+   {
+    "zh": "汤圆",
+    "py": "tāngyuán",
+    "vn": "bánh trôi, chè trôi nước"
+   },
+   {
+    "zh": "粽子",
+    "py": "zòngzi",
+    "vn": "bánh ú (bánh gói lá tre)"
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "tu": [
+    "熊",
+    "老虎"
+   ],
+   "anh": [
+    {
+     "anh": "anh/gau",
+     "chu": "熊 · con gấu"
+    },
+    {
+     "anh": "anh/ho",
+     "chu": "老虎 · con hổ"
+    }
+   ],
+   "cum": {
+    "熊": [
+     "一只熊",
+     "大熊猫"
+    ],
+    "老虎": [
+     "一只老虎",
+     "怕老虎"
+    ]
+   },
+   "vd": {
+    "熊": [
+     "这只熊看起来很可爱，其实非常危险。",
+     [
+      "熊冬天不太出来活动，大部分时间都在睡觉。",
+      "Mùa đông gấu ít ra ngoài hoạt động, phần lớn thời gian đều ngủ."
+     ]
+    ],
+    "老虎": [
+     "老虎一般白天睡觉，晚上出来找吃的。",
+     [
+      "小时候我最怕老虎，电视里的老虎我都不敢看。",
+      "Hồi nhỏ tôi sợ hổ nhất, hổ trên tivi tôi cũng không dám xem."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "东北虎",
+    "级"
+   ],
+   "cum": {
+    "东北虎": [
+     "一只东北虎",
+     "保护东北虎"
+    ],
+    "级": [
+     "HSK四级",
+     "六级大风"
+    ]
+   },
+   "vd": {
+    "东北虎": [
+     "东北虎生活在很冷的地方，所以毛特别厚。",
+     [
+      "我在动物园里第一次看到了东北虎，它比我想的还大。",
+      "Lần đầu tiên tôi thấy hổ Đông Bắc ở vườn thú, nó còn to hơn tôi tưởng."
+     ]
+    ],
+    "级": [
+     "我去年考过了HSK四级，今年打算考五级。",
+     [
+      "明天有六级大风，出门的时候要注意安全。",
+      "Ngày mai có gió cấp sáu, ra ngoài nhớ chú ý an toàn."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "北京野生动物园",
+    "区"
+   ],
+   "cum": {
+    "北京野生动物园": [
+     "去北京野生动物园",
+     "野生动物"
+    ],
+    "区": [
+     "动物区",
+     "教学区"
+    ]
+   },
+   "vd": {
+    "北京野生动物园": [
+     "北京野生动物园有几千只动物，一天都看不完。",
+     [
+      "周末我们全家开车去了北京野生动物园。",
+      "Cuối tuần cả nhà tôi lái xe đi Công viên Động vật hoang dã Bắc Kinh."
+     ]
+    ],
+    "区": [
+     "学校的生活区有食堂、超市和宿舍，非常方便。",
+     [
+      "老虎区的动物比较危险，大家千万别下车。",
+      "Động vật ở khu hổ khá nguy hiểm, mọi người tuyệt đối đừng xuống xe."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "树林",
+    "美"
+   ],
+   "anh": [
+    {
+     "anh": "anh/rung",
+     "chu": "一片树林 · một khu rừng"
+    }
+   ],
+   "cum": {
+    "树林": [
+     "一片树林",
+     "走进树林"
+    ],
+    "美": [
+     "又大又美",
+     "美极了"
+    ]
+   },
+   "vd": {
+    "树林": [
+     "我家后面有一片小树林，夏天特别凉快。",
+     [
+      "天黑了，我们别再往树林里走了。",
+      "Trời tối rồi, chúng ta đừng đi vào rừng nữa."
+     ]
+    ],
+    "美": [
+     "秋天的北京特别美，到处都是红叶。",
+     [
+      "下过雪以后，这个小城美极了。",
+      "Sau khi tuyết rơi, thị trấn nhỏ này đẹp vô cùng."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "景区",
+    "节假日"
+   ],
+   "cum": {
+    "景区": [
+     "旅游景区",
+     "景区门票"
+    ],
+    "节假日": [
+     "节假日出去玩",
+     "节假日加班"
+    ]
+   },
+   "vd": {
+    "景区": [
+     "每到节假日，这个景区的游客都特别多。",
+     [
+      "这个景区的门票不贵，学生还能打五折。",
+      "Vé vào khu du lịch này không đắt, học sinh còn được giảm một nửa."
+     ]
+    ],
+    "节假日": [
+     "每到节假日，商场里都特别热闹。",
+     [
+      "节假日人太多了，我们还是在家待着吧。",
+      "Ngày lễ đông người quá, chúng ta cứ ở nhà thôi."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "千万",
+    "开玩笑"
+   ],
+   "cum": {
+    "千万": [
+     "千万别忘了",
+     "千万要小心"
+    ],
+    "开玩笑": [
+     "别开玩笑了",
+     "不是开玩笑"
+    ]
+   },
+   "vd": {
+    "千万": [
+     "明天的考试很重要，你千万不要迟到。",
+     [
+      "这件事你千万别告诉妈妈。",
+      "Chuyện này bạn tuyệt đối đừng nói với mẹ nhé."
+     ]
+    ],
+    "开玩笑": [
+     "他喜欢跟朋友开玩笑，大家都觉得他很幽默。",
+     [
+      "别开玩笑了，快告诉我发生了什么事。",
+      "Đừng đùa nữa, mau nói tôi biết đã xảy ra chuyện gì."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "喊",
+    "出现"
+   ],
+   "cum": {
+    "喊": [
+     "喊人",
+     "喊名字"
+    ],
+    "出现": [
+     "出现在门口",
+     "出现问题"
+    ]
+   },
+   "vd": {
+    "喊": [
+     "我在楼下喊了你半天，你怎么都没听见？",
+     [
+      "妈妈在楼下喊我吃饭，我马上就下去了。",
+      "Mẹ gọi tôi ăn cơm ở dưới nhà, tôi xuống ngay."
+     ]
+    ],
+    "出现": [
+     "电影开始十分钟以后，他才出现。",
+     [
+      "电脑又出现问题了，你帮我看看吧。",
+      "Máy tính lại có vấn đề rồi, bạn xem giúp tôi với."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "月饼",
+    "中秋节"
+   ],
+   "anh": [
+    {
+     "anh": "anh/banh-trung-thu",
+     "chu": "月饼 · bánh Trung thu"
+    }
+   ],
+   "cum": {
+    "月饼": [
+     "吃月饼",
+     "送月饼"
+    ],
+    "中秋节": [
+     "过中秋节",
+     "中秋节快乐"
+    ]
+   },
+   "vd": {
+    "月饼": [
+     "中秋节的时候，中国人常常给亲戚朋友送月饼。",
+     [
+      "这块月饼太甜了，我们两个人一起吃吧。",
+      "Cái bánh Trung thu này ngọt quá, hai đứa mình ăn chung đi."
+     ]
+    ],
+    "中秋节": [
+     "中秋节晚上，一家人一边吃月饼，一边看月亮。",
+     [
+      "今年中秋节我不能回家，只好跟家人打视频电话。",
+      "Trung thu năm nay tôi không về nhà được, đành gọi video cho gia đình."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "葡萄",
+    "香"
+   ],
+   "anh": [
+    {
+     "anh": "anh/nho",
+     "chu": "一串葡萄 · một chùm nho"
+    }
+   ],
+   "cum": {
+    "葡萄": [
+     "一串葡萄",
+     "新鲜的葡萄"
+    ],
+    "香": [
+     "闻着很香",
+     "吃得很香"
+    ]
+   },
+   "vd": {
+    "葡萄": [
+     "这些葡萄又大又甜，你尝尝。",
+     [
+      "这串葡萄是我从老家带来的，你尝尝甜不甜。",
+      "Chùm nho này tôi mang từ quê lên, bạn nếm xem có ngọt không."
+     ]
+    ],
+    "香": [
+     "妈妈做的饭特别香，我每次都吃两碗。",
+     [
+      "昨天太累了，晚上睡得特别香。",
+      "Hôm qua mệt quá, tối ngủ rất say."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "剧院",
+    "演出"
+   ],
+   "cum": {
+    "剧院": [
+     "剧院门口",
+     "大剧院"
+    ],
+    "演出": [
+     "看演出",
+     "一场演出"
+    ]
+   },
+   "vd": {
+    "剧院": [
+     "周末我们去剧院看了一场京剧。",
+     [
+      "我们早点儿出发吧，剧院离这儿有点儿远。",
+      "Chúng ta xuất phát sớm chút đi, nhà hát cách đây hơi xa."
+     ]
+    ],
+    "演出": [
+     "这个乐队下个月要来越南演出。",
+     [
+      "这次演出非常成功，大家都说很好看。",
+      "Buổi biểu diễn lần này rất thành công, ai cũng khen hay."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "街道",
+    "到来"
+   ],
+   "cum": {
+    "街道": [
+     "干净的街道",
+     "热闹的街道"
+    ],
+    "到来": [
+     "春节到来",
+     "新年的到来"
+    ]
+   },
+   "vd": {
+    "街道": [
+     "春节前，街道两边都挂上了红灯笼。",
+     [
+      "这条街道晚上特别热闹，有很多卖小吃的。",
+      "Con phố này buổi tối rất náo nhiệt, có nhiều người bán đồ ăn vặt."
+     ]
+    ],
+    "到来": [
+     "冬天到来以前，我们得买几件厚衣服。",
+     [
+      "随着冬天的到来，天气越来越冷了。",
+      "Cùng với mùa đông đến, thời tiết ngày càng lạnh."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "赶",
+    "巧"
+   ],
+   "cum": {
+    "赶": [
+     "正赶上",
+     "赶上节假日"
+    ],
+    "巧": [
+     "太巧了",
+     "不巧"
+    ]
+   },
+   "vd": {
+    "赶": [
+     "我们去北京那天，正赶上下大雨。",
+     [
+      "我们去旅游那几天，正赶上节假日，到处都是人。",
+      "Mấy ngày chúng tôi đi du lịch đúng vào dịp lễ, chỗ nào cũng đông người."
+     ]
+    ],
+    "巧": [
+     "真巧，你也在这儿买东西！",
+     [
+      "真不巧，你来的时候他刚出去。",
+      "Thật không may, lúc bạn đến thì anh ấy vừa đi ra ngoài."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "加拿大",
+    "之中"
+   ],
+   "cum": {
+    "加拿大": [
+     "在加拿大留学",
+     "加拿大的冬天"
+    ],
+    "之中": [
+     "这些人之中",
+     "三个人之中"
+    ]
+   },
+   "vd": {
+    "加拿大": [
+     "加拿大的冬天很长，有时候气温会降到零下三十度。",
+     [
+      "我哥哥在加拿大留学，每年只回来一次。",
+      "Anh trai tôi du học ở Canada, mỗi năm chỉ về một lần."
+     ]
+    ],
+    "之中": [
+     "我们班同学之中，他的中文说得最好。",
+     [
+      "这三本书之中，你最喜欢哪一本？",
+      "Trong ba cuốn sách này, bạn thích cuốn nào nhất?"
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "铁路",
+    "人员"
+   ],
+   "cum": {
+    "铁路": [
+     "一条铁路",
+     "高速铁路"
+    ],
+    "人员": [
+     "工作人员",
+     "服务人员"
+    ]
+   },
+   "vd": {
+    "铁路": [
+     "这条铁路修好以后，从我家到北京只要两个小时。",
+     [
+      "节假日的时候，铁路工作人员比平时更忙。",
+      "Vào ngày lễ, nhân viên đường sắt bận hơn ngày thường."
+     ]
+    ],
+    "人员": [
+     "有问题可以去问景区的工作人员。",
+     [
+      "飞机上的服务人员对每位客人都很热情。",
+      "Nhân viên phục vụ trên máy bay đều rất nhiệt tình với mỗi hành khách."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "反向",
+    "团圆"
+   ],
+   "cum": {
+    "反向": [
+     "反向团圆",
+     "反向旅游"
+    ],
+    "团圆": [
+     "团圆饭",
+     "一家团圆"
+    ]
+   },
+   "vd": {
+    "反向": [
+     "周力的父母知道儿子这次不能回家后，就决定来一次“反向团圆”。",
+     [
+      "春节那天，他请父母来北京玩儿，这就是“反向旅游”。",
+      "Dịp Tết, anh ấy mời bố mẹ lên Bắc Kinh chơi — đó chính là “du lịch ngược chiều”."
+     ]
+    ],
+    "团圆": [
+     "中秋节是家人团圆的节日。",
+     [
+      "我们一家人已经五年没团圆了。",
+      "Gia đình chúng tôi đã năm năm chưa được sum họp."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "左右",
+    "大约"
+   ],
+   "cum": {
+    "左右": [
+     "五点左右",
+     "一个小时左右"
+    ],
+    "大约": [
+     "大约有一百人",
+     "大约三公里"
+    ]
+   },
+   "vd": {
+    "左右": [
+     "我每天晚上十一点左右睡觉。",
+     [
+      "从这儿走到地铁站，十分钟左右就到了。",
+      "Từ đây đi bộ đến ga tàu điện ngầm khoảng mười phút là tới."
+     ]
+    ],
+    "大约": [
+     "这个城市大约有一千万人。",
+     [
+      "今天大约有一百人参加了这个活动。",
+      "Hôm nay khoảng một trăm người tham gia hoạt động này."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "烤",
+    "西红柿"
+   ],
+   "anh": [
+    {
+     "anh": "anh/ca-chua",
+     "chu": "新鲜的西红柿 · cà chua tươi"
+    }
+   ],
+   "cum": {
+    "烤": [
+     "北京烤鸭",
+     "烤面包"
+    ],
+    "西红柿": [
+     "西红柿鸡蛋汤",
+     "新鲜的西红柿"
+    ]
+   },
+   "vd": {
+    "烤": [
+     "在儿子家，他们做了一桌儿子爱吃的饭菜，有烤肉、烤鱼、饺子等等，还有西红柿鸡蛋汤。",
+     [
+      "周末我们在河边烤鱼，大家玩得很开心。",
+      "Cuối tuần chúng tôi nướng cá bên bờ sông, mọi người chơi rất vui."
+     ]
+    ],
+    "西红柿": [
+     "西红柿炒鸡蛋做起来很简单，我也会做。",
+     [
+      "夏天的西红柿又红又甜，我常常直接吃。",
+      "Cà chua mùa hè vừa đỏ vừa ngọt, tôi thường ăn sống luôn."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "作为",
+    "传统"
+   ],
+   "cum": {
+    "作为": [
+     "作为朋友",
+     "作为一名医生"
+    ],
+    "传统": [
+     "传统节日",
+     "传统文化"
+    ]
+   },
+   "vd": {
+    "作为": [
+     "作为老师，我希望每个学生都能进步。",
+     [
+      "作为朋友，我觉得你应该先跟父母商量一下。",
+      "Là bạn bè, tôi nghĩ bạn nên bàn với bố mẹ trước."
+     ]
+    ],
+    "传统": [
+     "吃月饼是中秋节的传统。",
+     [
+      "包饺子是我们家过年的传统。",
+      "Gói sủi cảo là truyền thống đón Tết của nhà tôi."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "有着",
+    "意义"
+   ],
+   "cum": {
+    "有着": [
+     "有着特别的意义",
+     "有着很大的不同"
+    ],
+    "意义": [
+     "有意义",
+     "没有意义"
+    ]
+   },
+   "vd": {
+    "有着": [
+     "这首歌对我有着特别的意义。",
+     [
+      "这个小城有着很长的历史。",
+      "Thị trấn nhỏ này có lịch sử rất lâu đời."
+     ]
+    ],
+    "意义": [
+     "这次比赛对我来说很有意义。",
+     [
+      "我觉得每天只玩手机，生活没有意义。",
+      "Tôi thấy ngày nào cũng chỉ chơi điện thoại thì cuộc sống chẳng có ý nghĩa gì."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "美食",
+    "年夜饭"
+   ],
+   "anh": [
+    {
+     "anh": "anh/com-tat-nien",
+     "chu": "一桌年夜饭 · một bàn cơm tất niên"
+    }
+   ],
+   "cum": {
+    "美食": [
+     "当地美食",
+     "传统美食"
+    ],
+    "年夜饭": [
+     "吃年夜饭",
+     "准备年夜饭"
+    ]
+   },
+   "vd": {
+    "美食": [
+     "来到成都，一定要尝尝这里的美食。",
+     [
+      "我们去上海旅游的时候，吃了很多当地美食。",
+      "Lúc đi du lịch Thượng Hải, chúng tôi đã ăn rất nhiều món ngon địa phương."
+     ]
+    ],
+    "年夜饭": [
+     "今年的年夜饭是爸爸做的，一共有十二个菜。",
+     [
+      "今年我们没在家做年夜饭，而是去饭馆吃的。",
+      "Năm nay nhà tôi không nấu cơm tất niên ở nhà mà ra nhà hàng ăn."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "回忆",
+    "童年",
+    "记忆"
+   ],
+   "cum": {
+    "回忆": [
+     "美好的回忆",
+     "回忆童年"
+    ],
+    "童年": [
+     "快乐的童年",
+     "童年的朋友"
+    ],
+    "记忆": [
+     "童年的记忆",
+     "记忆力"
+    ]
+   },
+   "vd": {
+    "回忆": [
+     "这些照片让我回忆起了大学生活。",
+     [
+      "爷爷常常跟我们回忆他年轻时候的事。",
+      "Ông thường kể lại với chúng tôi chuyện hồi ông còn trẻ."
+     ]
+    ],
+    "童年": [
+     "我的童年是在农村过的，每天都很快乐。",
+     [
+      "看到小时候的这些东西，我想起了自己快乐的童年。",
+      "Nhìn những món đồ hồi nhỏ này, tôi nhớ lại tuổi thơ vui vẻ của mình."
+     ]
+    ],
+    "记忆": [
+     "那次旅行给我留下了很深的记忆。",
+     [
+      "奶奶年龄大了，记忆力越来越差。",
+      "Bà đã lớn tuổi, trí nhớ ngày càng kém."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "已",
+    "仍然"
+   ],
+   "cum": {
+    "已": [
+     "早已",
+     "已过去十年"
+    ],
+    "仍然": [
+     "仍然记得",
+     "仍然坚持"
+    ]
+   },
+   "vd": {
+    "已": [
+     "会议已开始，请大家把手机关上。",
+     [
+      "飞机已起飞，请大家坐好。",
+      "Máy bay đã cất cánh, mời mọi người ngồi yên."
+     ]
+    ],
+    "仍然": [
+     "十年过去了，他仍然住在那个小区。",
+     [
+      "即使下大雨，他仍然准时来上课了。",
+      "Dù trời mưa to, anh ấy vẫn đến lớp đúng giờ."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "中年",
+    "兄弟"
+   ],
+   "cum": {
+    "中年": [
+     "人到中年",
+     "中年人"
+    ],
+    "兄弟": [
+     "兄弟姐妹",
+     "兄弟俩"
+    ]
+   },
+   "vd": {
+    "中年": [
+     "那位中年人是我们的新老师。",
+     [
+      "人到中年，工作和家庭都很重要。",
+      "Bước vào tuổi trung niên, công việc và gia đình đều rất quan trọng."
+     ]
+    ],
+    "兄弟": [
+     "他们兄弟三个，一个比一个高。",
+     [
+      "他们兄弟俩一个爱唱歌，一个爱跳舞。",
+      "Hai anh em họ, một người thích hát, một người thích nhảy."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "元宵节",
+    "端午节"
+   ],
+   "anh": [
+    {
+     "anh": "anh/banh-troi",
+     "chu": "汤圆 · bánh trôi (Tết Nguyên tiêu)"
+    },
+    {
+     "anh": "anh/banh-u",
+     "chu": "粽子 · bánh ú (Tết Đoan ngọ)"
+    }
+   ],
+   "cum": {
+    "元宵节": [
+     "过元宵节",
+     "元宵节看灯"
+    ],
+    "端午节": [
+     "吃粽子",
+     "龙舟比赛"
+    ]
+   },
+   "vd": {
+    "元宵节": [
+     "元宵节晚上，大家一起去看灯、吃元宵。",
+     [
+      "元宵节过完，春节才算真正结束了。",
+      "Qua Tết Nguyên tiêu thì Tết mới thực sự kết thúc."
+     ]
+    ],
+    "端午节": [
+     "端午节的时候，人们会吃粽子、看龙舟比赛。",
+     [
+      "端午节放假三天，我打算回老家看看。",
+      "Tết Đoan ngọ được nghỉ ba ngày, tôi định về quê thăm nhà."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "除夕",
+    "春晚"
+   ],
+   "cum": {
+    "除夕": [
+     "除夕晚上",
+     "除夕那天"
+    ],
+    "春晚": [
+     "看春晚",
+     "春晚节目"
+    ]
+   },
+   "vd": {
+    "除夕": [
+     "除夕夜，到处都很热闹。",
+     [
+      "除夕那天，我们全家都在奶奶家过。",
+      "Đêm giao thừa, cả nhà tôi đều đón ở nhà bà."
+     ]
+    ],
+    "春晚": [
+     "很多中国人除夕晚上都会看春晚。",
+     [
+      "今年春晚的节目你觉得怎么样？",
+      "Bạn thấy các tiết mục Gala Xuân năm nay thế nào?"
+     ]
+    ]
+   }
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat",
+  "anhNhanVat": "svg"
+ },
+ "nguonAnh": [
+  {
+   "anh": "anh/banh-trung-thu",
+   "tacPham": "Mooncake",
+   "tacGia": "Lybil BER",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=18193968"
+  },
+  {
+   "anh": "anh/com-tat-nien",
+   "tacPham": "Reunion dinner 210123",
+   "tacGia": "Yenajong",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=134447748"
+  },
+  {
+   "anh": "anh/banh-troi",
+   "tacPham": "Wufangzhai Tangyuan in Wuhan",
+   "tacGia": "Zheng Zhou",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=146031558"
+  },
+  {
+   "anh": "anh/banh-u",
+   "tacPham": "Zongzi",
+   "tacGia": "The original uploader was Allentchang at English Wikipedia.",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=3957651"
+  },
+  {
+   "anh": "anh/ho",
+   "tacPham": "Siberian Tiger (29250157550)",
+   "tacGia": "Mathias Appel",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=53774197"
+  },
+  {
+   "anh": "anh/gau",
+   "tacPham": "Brown bear (Ursus arctos arctos) running",
+   "tacGia": "Malene Thyssen",
+   "giayPhep": "CC BY 2.5",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.5/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=2171406"
+  },
+  {
+   "anh": "anh/nho",
+   "tacPham": "Shiraz Grapes",
+   "tacGia": "Chrisada Sookdhis",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=2151340"
+  },
+  {
+   "anh": "anh/rung",
+   "tacPham": "Mezmay, Forest, Trees, Russia",
+   "tacGia": "Vyacheslav Argenberg",
+   "giayPhep": "CC BY 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=130406104"
+  },
+  {
+   "anh": "anh/ca-chua",
+   "tacPham": "Tomato je",
+   "tacGia": "Softeis",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=143779"
+  }
+ ]
+}

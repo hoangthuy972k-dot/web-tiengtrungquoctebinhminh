@@ -1,0 +1,792 @@
+{
+ "_ghiChu": "Học trực quan — gan.js đọc file này, sinh trucQuanData trong public/js/hsk4v3-bai-18-data.js. Định dạng: tools/hsk4v3/QUY-CACH.md mục “Học trực quan”. Ảnh: public/images/hsk4v3/bai-18/anh/*.webp (720×540, ảnh tự do giấy phép, ghi nguồn ở nguonAnh).",
+ "anhMo": {
+  "anh": "anh/xe-dap",
+  "zh": "共享单车",
+  "chu": "Bài khoá 1: Annie đi xe buýt rồi đạp xe đạp công cộng đến trường bạn: 天中、家月，你们猜我是怎么过来的？ Ở Trung Quốc chỉ cần quét mã QR là mở khoá được xe."
+ },
+ "khoiDong": {
+  "de": "看图配对 — Công nghệ trong đời sống! Ghép mỗi ảnh với TÊN và ĐỘNG TỪ đi kèm (骑共享单车, 扫二维码…). Chạm một thẻ bên dưới rồi chạm vào ảnh (hoặc chạm ảnh trước).",
+  "nhan": [
+   "Tên",
+   "Động từ đi kèm"
+  ],
+  "mon": [
+   {
+    "anh": "anh/xe-dap",
+    "ten": "共享单车",
+    "vi": [
+     "骑"
+    ],
+    "giai": "Hàng xe đạp công cộng trên phố Bắc Kinh. Đi xe đạp là 骑: 骑共享单车 — Annie 骑共享单车 đến chỗ hẹn."
+   },
+   {
+    "anh": "anh/ma-qr",
+    "ten": "二维码",
+    "vi": [
+     "扫"
+    ],
+    "giai": "Màn hình hiện mã QR để thanh toán. Quét mã là 扫二维码: 对着二维码扫一下 — hướng điện thoại vào mã QR quét một cái."
+   },
+   {
+    "anh": "anh/may-in-3d",
+    "ten": "3D打印机",
+    "vi": [
+     "打印"
+    ],
+    "giai": "Đầu in của máy in 3D đang in từng lớp nhựa. 3D打印 = in 3D; ngoài ra 打印文件 = in tài liệu."
+   },
+   {
+    "anh": "anh/pho-an-vat",
+    "ten": "小吃",
+    "vi": [
+     "尝"
+    ],
+    "giai": "Chợ đêm đồ ăn vặt lên đèn rực rỡ. Đến nơi mới nhớ 尝尝当地的小吃 — nếm thử món ăn vặt địa phương."
+   }
+  ],
+  "vi": [
+   {
+    "zh": "骑",
+    "py": "qí",
+    "vn": "cưỡi, đạp (xe)"
+   },
+   {
+    "zh": "扫",
+    "py": "sǎo",
+    "vn": "quét (mã)"
+   },
+   {
+    "zh": "打印",
+    "py": "dǎyìn",
+    "vn": "in (ấn)"
+   },
+   {
+    "zh": "尝",
+    "py": "cháng",
+    "vn": "nếm thử"
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "tu": [
+    "共享单车",
+    "推"
+   ],
+   "anh": [
+    {
+     "anh": "anh/xe-dap",
+     "chu": "共享单车 · xe đạp công cộng"
+    }
+   ],
+   "cum": {
+    "共享单车": [
+     "骑共享单车",
+     "共享经济"
+    ],
+    "推": [
+     "推门",
+     "推着走"
+    ]
+   },
+   "vd": {
+    "共享单车": [
+     "即使下小雨，他也骑共享单车去上班。",
+     [
+      "地铁站出口有很多共享单车，骑到公司只要五分钟。",
+      "Cửa ra ga tàu điện ngầm có nhiều xe đạp công cộng, đạp đến công ty chỉ mất năm phút."
+     ]
+    ],
+    "推": [
+     "门上写着“推”，你别拉了。",
+     [
+      "自行车坏了，他只好推着走回家。",
+      "Xe đạp hỏng, anh ấy đành dắt bộ về nhà."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "二维码",
+    "对"
+   ],
+   "anh": [
+    {
+     "anh": "anh/ma-qr",
+     "chu": "扫二维码 · quét mã QR"
+    }
+   ],
+   "cum": {
+    "二维码": [
+     "扫二维码",
+     "二维码支付"
+    ],
+    "对": [
+     "对着镜子",
+     "对着电脑"
+    ]
+   },
+   "vd": {
+    "二维码": [
+     "在这家饭店，扫一下桌子上的二维码就能点菜。",
+     [
+      "现在很多地方都用二维码付钱，不用带钱包了。",
+      "Giờ nhiều nơi trả tiền bằng mã QR, không cần mang ví nữa."
+     ]
+    ],
+    "对": [
+     "她每天早上对着镜子练习说中文。",
+     [
+      "他每天都对着电脑工作，眼睛很累。",
+      "Anh ấy ngày nào cũng ngồi trước máy tính làm việc, mắt rất mỏi."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "注册",
+    "费用"
+   ],
+   "cum": {
+    "注册": [
+     "注册成功",
+     "网上注册"
+    ],
+    "费用": [
+     "旅行费用",
+     "学习费用"
+    ]
+   },
+   "vd": {
+    "注册": [
+     "我用手机号注册了一个新账号。",
+     [
+      "在网上注册成功以后，就能免费听这些课了。",
+      "Đăng ký thành công trên mạng xong là có thể nghe miễn phí các bài giảng này."
+     ]
+    ],
+    "费用": [
+     "这次旅行的费用到底是多少？咱们还是一起算一下吧。",
+     [
+      "去中国留学，一年的学习费用大约要多少钱？",
+      "Đi du học Trung Quốc, chi phí học tập một năm khoảng bao nhiêu tiền?"
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "说明",
+    "按"
+   ],
+   "cum": {
+    "说明": [
+     "使用说明",
+     "说明原因"
+    ],
+    "按": [
+     "按要求",
+     "按一下"
+    ]
+   },
+   "vd": {
+    "说明": [
+     "你从手机上打开使用说明，按说明一步一步做就行了。",
+     [
+      "不能来上课的同学，要提前跟老师说明原因。",
+      "Bạn nào không đến lớp được phải nói rõ lý do với thầy cô trước."
+     ]
+    ],
+    "按": [
+     [
+      "请大家按要求把作业写在本子上。",
+      "Mời mọi người làm bài tập vào vở theo yêu cầu."
+     ],
+     [
+      "想坐电梯的话，按一下这里就可以了。",
+      "Muốn đi thang máy thì bấm vào chỗ này một cái là được."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "出口",
+    "取"
+   ],
+   "anh": [
+    {
+     "anh": "anh/loi-ra",
+     "chu": "出口 · lối ra"
+    }
+   ],
+   "cum": {
+    "出口": [
+     "地铁站出口",
+     "在出口等"
+    ],
+    "取": [
+     "取快递",
+     "取票"
+    ]
+   },
+   "vd": {
+    "出口": [
+     "我们约好了在地铁站A出口见面。",
+     [
+      "电影结束后，大家从左边的出口出去。",
+      "Phim kết thúc, mọi người đi ra bằng lối ra bên trái."
+     ]
+    ],
+    "取": [
+     "我去取个快递，顺便买个早餐，你想吃什么？",
+     [
+      "下了飞机，我们先去取行李，然后坐车去酒店。",
+      "Xuống máy bay, chúng tôi đi lấy hành lý trước rồi đi xe về khách sạn."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "办事",
+    "差点儿"
+   ],
+   "cum": {
+    "办事": [
+     "去银行办事",
+     "办事认真"
+    ],
+    "差点儿": [
+     "差点儿忘了",
+     "差点儿哭了"
+    ]
+   },
+   "vd": {
+    "办事": [
+     [
+      "下午我要出去办事，你帮我接一下电话吧。",
+      "Chiều tôi phải ra ngoài làm chút việc, bạn nghe điện thoại giúp tôi nhé."
+     ],
+     [
+      "他办事很认真，大家都很放心。",
+      "Anh ấy làm việc rất cẩn thận, mọi người đều rất yên tâm."
+     ]
+    ],
+    "差点儿": [
+     "由于早上起晚了，他们差点儿没赶上飞机。",
+     [
+      "看到这个好消息，她激动得差点儿哭了。",
+      "Thấy tin vui này, cô ấy xúc động suýt khóc."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "拍",
+    "点赞"
+   ],
+   "cum": {
+    "拍": [
+     "拍照",
+     "拍视频"
+    ],
+    "点赞": [
+     "给……点赞",
+     "点个赞"
+    ]
+   },
+   "vd": {
+    "拍": [
+     "这张照片是用手机拍的，效果特别好。",
+     [
+      "我们在长城上拍了很多照片，风景美极了。",
+      "Chúng tôi chụp rất nhiều ảnh trên Vạn Lý Trường Thành, phong cảnh đẹp vô cùng."
+     ]
+    ],
+    "点赞": [
+     [
+      "大家都给这个小吃视频点赞，说看起来太好吃了。",
+      "Mọi người đều bấm thích video món ăn vặt này, bảo trông ngon quá."
+     ],
+     [
+      "我发的照片，妈妈每次都第一个点赞。",
+      "Ảnh tôi đăng, lần nào mẹ cũng là người bấm thích đầu tiên."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "各个",
+    "小组"
+   ],
+   "cum": {
+    "各个": [
+     "各个国家",
+     "各个方面"
+    ],
+    "小组": [
+     "小组讨论",
+     "学习小组"
+    ]
+   },
+   "vd": {
+    "各个": [
+     "我们班的同学来自世界各个国家。",
+     [
+      "这次活动，各个部门都有人参加。",
+      "Hoạt động lần này, phòng ban nào cũng có người tham gia."
+     ]
+    ],
+    "小组": [
+     "老师让我们分成几个小组讨论。",
+     [
+      "我们学习小组每个周六下午都在图书馆见面。",
+      "Nhóm học tập của chúng tôi chiều thứ Bảy nào cũng gặp nhau ở thư viện."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "讨论",
+    "提出"
+   ],
+   "cum": {
+    "讨论": [
+     "讨论问题",
+     "讨论一下"
+    ],
+    "提出": [
+     "提出建议",
+     "提出问题"
+    ]
+   },
+   "vd": {
+    "讨论": [
+     "我们周五开个会，讨论一下怎么解决这个问题。",
+     [
+      "这个问题大家讨论了一个小时，还是没有结果。",
+      "Vấn đề này mọi người thảo luận cả tiếng đồng hồ mà vẫn chưa có kết quả."
+     ]
+    ],
+    "提出": [
+     "他们提出了一个能够更好地保护环境的建议。",
+     [
+      "会上，大家提出了很多好办法。",
+      "Trong cuộc họp, mọi người đưa ra nhiều cách hay."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "演",
+    "厨师"
+   ],
+   "anh": [
+    {
+     "anh": "anh/dau-bep",
+     "chu": "厨师做菜 · đầu bếp nấu ăn"
+    }
+   ],
+   "cum": {
+    "演": [
+     "演电影",
+     "演员"
+    ],
+    "厨师": [
+     "当厨师",
+     "饭店的厨师"
+    ]
+   },
+   "vd": {
+    "演": [
+     "她在这部电影里演一位老师。",
+     [
+      "他从小就想当演员，演一部自己喜欢的电影。",
+      "Từ nhỏ anh ấy đã muốn làm diễn viên, đóng một bộ phim mình thích."
+     ]
+    ],
+    "厨师": [
+     "这家饭店的厨师做的菜又好看又好吃。",
+     [
+      "我哥哥是一名厨师，他做的鱼特别好吃。",
+      "Anh trai tôi là đầu bếp, món cá anh ấy nấu cực ngon."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "各地",
+    "著名"
+   ],
+   "cum": {
+    "各地": [
+     "世界各地",
+     "全国各地"
+    ],
+    "著名": [
+     "著名景点",
+     "著名大学"
+    ]
+   },
+   "vd": {
+    "各地": [
+     "春节前，各地火车站都增加了服务人员，保证大家出行安全。",
+     [
+      "每年都有世界各地的游客来这里旅游。",
+      "Năm nào cũng có du khách khắp nơi trên thế giới đến đây du lịch."
+     ]
+    ],
+    "著名": [
+     "北京有很多著名的景点，比如长城和故宫。",
+     [
+      "这位著名作家的书在越南也有很多读者。",
+      "Sách của nhà văn nổi tiếng này ở Việt Nam cũng có rất nhiều độc giả."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "小吃",
+    "多样"
+   ],
+   "anh": [
+    {
+     "anh": "anh/pho-an-vat",
+     "chu": "小吃街 · phố ăn vặt"
+    }
+   ],
+   "cum": {
+    "小吃": [
+     "小吃街",
+     "地方小吃"
+    ],
+    "多样": [
+     "丰富多样",
+     "多种多样"
+    ]
+   },
+   "vd": {
+    "小吃": [
+     "这条小吃街有中国各地的著名小吃。",
+     [
+      "来到一个新地方，我最喜欢尝尝当地的小吃。",
+      "Đến một nơi mới, tôi thích nhất là nếm thử món ăn vặt địa phương."
+     ]
+    ],
+    "多样": [
+     "现在的学习方式越来越多样，在家里也可以上课。",
+     [
+      "这里的水果种类多样，一年四季都吃得到。",
+      "Hoa quả ở đây đa dạng chủng loại, bốn mùa đều có mà ăn."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "互联网",
+    "推出",
+    "大大"
+   ],
+   "cum": {
+    "互联网": [
+     "放到互联网上",
+     "互联网公司"
+    ],
+    "推出": [
+     "推出新菜",
+     "推出服务"
+    ],
+    "大大": [
+     "大大提高",
+     "大大方便了"
+    ]
+   },
+   "vd": {
+    "互联网": [
+     "互联网让我们的生活越来越方便，我们可以在网上购物，也可以和在外地的父母视频聊天儿。",
+     [
+      "有了互联网，在家也能看到世界各地的新闻。",
+      "Có Internet, ở nhà cũng có thể xem tin tức khắp nơi trên thế giới."
+     ]
+    ],
+    "推出": [
+     "这是我们新推出的一道菜，叫香辣鱼块。",
+     [
+      "这家饭馆每个月都会推出一道新菜。",
+      "Nhà hàng này tháng nào cũng ra mắt một món mới."
+     ]
+    ],
+    "大大": [
+     "共享单车大大方便了我们的出行。",
+     [
+      "多听多说，能大大提高你的口语水平。",
+      "Nghe nhiều nói nhiều có thể nâng cao đáng kể trình độ khẩu ngữ của bạn."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "AI眼镜",
+    "3D打印机"
+   ],
+   "anh": [
+    {
+     "anh": "anh/may-in-3d",
+     "chu": "3D打印机 · máy in 3D"
+    }
+   ],
+   "cum": {
+    "AI眼镜": [
+     "戴AI眼镜",
+     "AI眼镜翻译"
+    ],
+    "3D打印机": [
+     "一台3D打印机",
+     "3D打印"
+    ]
+   },
+   "vd": {
+    "AI眼镜": [
+     "戴上AI眼镜，看中文菜单时就能马上知道越南语的意思。",
+     [
+      "戴着AI眼镜去旅游，不会说当地的话也不怕了。",
+      "Đeo kính AI đi du lịch thì không biết nói tiếng địa phương cũng chẳng sợ."
+     ]
+    ],
+    "3D打印机": [
+     "这些漂亮的花瓶都是用3D打印机做出来的。",
+     [
+      "学校新买了一台3D打印机，同学们都想试一试。",
+      "Trường mới mua một chiếc máy in 3D, các bạn đều muốn thử."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "上门",
+    "预约"
+   ],
+   "cum": {
+    "上门": [
+     "上门服务",
+     "上门取快递"
+    ],
+    "预约": [
+     "提前预约",
+     "预约时间"
+    ]
+   },
+   "vd": {
+    "上门": [
+     "在网上预约后，明天会有人上门修空调。",
+     [
+      "奶奶年龄大了，医生每周上门给她检查一次身体。",
+      "Bà đã lớn tuổi, bác sĩ mỗi tuần đến tận nhà khám sức khoẻ cho bà một lần."
+     ]
+    ],
+    "预约": [
+     "去那家医院看病要先在网上预约。",
+     [
+      "这家饭馆人很多，最好提前一天预约。",
+      "Nhà hàng này đông khách lắm, tốt nhất nên đặt trước một ngày."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "到底",
+    "猜"
+   ],
+   "cum": {
+    "到底": [
+     "到底怎么办",
+     "到底去不去"
+    ],
+    "猜": [
+     "猜一猜",
+     "猜不出来"
+    ]
+   },
+   "vd": {
+    "到底": [
+     "你们到底还来不来？",
+     [
+      "你到底想买哪件？我们都逛了两个小时了。",
+      "Rốt cuộc bạn muốn mua cái nào? Chúng mình dạo hai tiếng rồi đấy."
+     ]
+    ],
+    "猜": [
+     "你猜得没错，这些小吃都是她自己做的。",
+     [
+      "你猜猜盒子里是什么？猜对了就送给你。",
+      "Bạn đoán xem trong hộp là gì? Đoán đúng thì tặng bạn luôn."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "仅",
+    "现有"
+   ],
+   "cum": {
+    "仅": [
+     "仅用几天",
+     "仅有"
+    ],
+    "现有": [
+     "现有条件",
+     "现有的资料"
+    ]
+   },
+   "vd": {
+    "仅": [
+     "这道题我们都做不出来，他仅用不到五分钟就做出来了。",
+     [
+      "这个小城仅有一家电影院。",
+      "Thị trấn nhỏ này chỉ có một rạp chiếu phim."
+     ]
+    ],
+    "现有": [
+     "现有的资料还不够，我们得再去图书馆找找。",
+     [
+      "在现有条件下，我们只能先这样做了。",
+      "Với điều kiện hiện có, chúng ta đành làm như vậy trước đã."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "原因",
+    "然而"
+   ],
+   "cum": {
+    "原因": [
+     "什么原因",
+     "主要原因"
+    ],
+    "然而": [
+     "然而又",
+     "然而现在"
+    ]
+   },
+   "vd": {
+    "原因": [
+     "他迟到的原因是路上堵车。",
+     [
+      "你知道他突然离开公司的原因吗？",
+      "Bạn có biết lý do anh ấy đột ngột nghỉ việc ở công ty không?"
+     ]
+    ],
+    "然而": [
+     "他很想出去旅行，然而工作太忙，一直没有时间。",
+     [
+      "大家都以为他会生气，然而他只是笑了笑。",
+      "Ai cũng tưởng anh ấy sẽ giận, vậy mà anh ấy chỉ cười cười."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "不必",
+    "亲戚"
+   ],
+   "cum": {
+    "不必": [
+     "不必担心",
+     "不必客气"
+    ],
+    "亲戚": [
+     "走亲戚",
+     "亲戚朋友"
+    ]
+   },
+   "vd": {
+    "不必": [
+     "时间还早，你不必着急。",
+     [
+      "这点儿小事你不必放在心上。",
+      "Chuyện nhỏ này bạn không cần để bụng."
+     ]
+    ],
+    "亲戚": [
+     "春节的时候，很多亲戚都来我家聚会。",
+     [
+      "我家亲戚很多，过年的时候家里特别热闹。",
+      "Nhà tôi có nhiều họ hàng, dịp Tết nhà rất náo nhiệt."
+     ]
+    ]
+   }
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat",
+  "anhNhanVat": "svg"
+ },
+ "nguonAnh": [
+  {
+   "anh": "anh/xe-dap",
+   "tacPham": "Beijing bikes 2023",
+   "tacGia": "Toadspike",
+   "giayPhep": "CC BY 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=157458421"
+  },
+  {
+   "anh": "anh/ma-qr",
+   "tacPham": "FutaBus POS QR code payment screen for bus tickets",
+   "tacGia": "Pk.over",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=123075565"
+  },
+  {
+   "anh": "anh/may-in-3d",
+   "tacPham": "Felix 3D Printer - Printing Head Cropped",
+   "tacGia": "Jonathan Juursema",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=31457922"
+  },
+  {
+   "anh": "anh/pho-an-vat",
+   "tacPham": "DZ6 0963 Nighttime entrance to a bustling open-air food market brightly lit with decorative archway and colorful mascots flanking rows of red plastic chairs and food stalls",
+   "tacGia": "PattayaPatrol",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=191639474"
+  },
+  {
+   "anh": "anh/dau-bep",
+   "tacPham": "Wok cooking and the heat source by The Pocket in Nanjing.jpg",
+   "tacGia": "The Pocket from Nanjin, China",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=1765928"
+  },
+  {
+   "anh": "anh/loi-ra",
+   "tacPham": "Glass exit sign",
+   "tacGia": "Alton",
+   "giayPhep": "CC BY 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=3430712"
+  }
+ ]
+}

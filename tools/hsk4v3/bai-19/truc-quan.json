@@ -1,0 +1,879 @@
+{
+ "_ghiChu": "Học trực quan — gan.js đọc file này, sinh trucQuanData trong public/js/hsk4v3-bai-19-data.js. Định dạng: tools/hsk4v3/QUY-CACH.md mục “Học trực quan”. Ảnh: public/images/hsk4v3/bai-19/anh/*.webp (720×540, ảnh tự do giấy phép, ghi nguồn ở nguonAnh).",
+ "anhMo": {
+  "anh": "anh/nha-hat",
+  "zh": "国家大剧院",
+  "chu": "Bài khoá 2: Lý Văn mời mọi người đi xem Kinh kịch: 下周六晚上，我请大家去国家大剧院看京剧，怎么样？ Nhà hát Lớn Quốc gia ở Bắc Kinh có mái vòm hình quả trứng khổng lồ nằm giữa hồ nước."
+ },
+ "khoiDong": {
+  "de": "看图配对 — Nghệ thuật và văn hoá! Ghép mỗi ảnh với TỪ MỚI và TỪ ĐI KÈM (唱京剧, 得奖…). Chạm một thẻ bên dưới rồi chạm vào ảnh (hoặc chạm ảnh trước).",
+  "nhan": [
+   "Từ mới",
+   "Từ đi kèm"
+  ],
+  "mon": [
+   {
+    "anh": "anh/kinh-kich",
+    "ten": "京剧",
+    "vi": [
+     "唱"
+    ],
+    "giai": "Mặt nạ vẽ theo kiểu hoá trang (脸谱) của Kinh kịch. Diễn Kinh kịch là 唱京剧 (hát Kinh kịch); đi xem là 看京剧."
+   },
+   {
+    "anh": "anh/cup",
+    "ten": "奖",
+    "vi": [
+     "得"
+    ],
+    "giai": "Một chiếc cúp — giải thưởng cho người thắng cuộc. Đoạt giải là 得奖 / 获奖: 他得了一等奖."
+   },
+   {
+    "anh": "anh/nha-hat",
+    "ten": "国家大剧院",
+    "vi": [
+     "演出"
+    ],
+    "giai": "Nhà hát Lớn Quốc gia (Bắc Kinh), mái vòm như quả trứng phản chiếu trên mặt hồ. Ở đây có nhiều 演出 (buổi biểu diễn): 国家大剧院的演出."
+   },
+   {
+    "anh": "anh/marco-polo",
+    "ten": "马可·波罗",
+    "vi": [
+     "意大利"
+    ],
+    "giai": "Bức tranh khảm chân dung Marco Polo — 意大利旅行家, đến Trung Quốc năm 1275 và viết 《马可·波罗游记》."
+   }
+  ],
+  "vi": [
+   {
+    "zh": "唱",
+    "py": "chàng",
+    "vn": "hát"
+   },
+   {
+    "zh": "得",
+    "py": "dé",
+    "vn": "được, giành (giải)"
+   },
+   {
+    "zh": "演出",
+    "py": "yǎnchū",
+    "vn": "buổi biểu diễn"
+   },
+   "意大利"
+  ]
+ },
+ "capTu": [
+  {
+   "tu": [
+    "话剧",
+    "排"
+   ],
+   "cum": {
+    "话剧": [
+     "演话剧",
+     "一场话剧"
+    ],
+    "排": [
+     "排节目",
+     "排好了"
+    ]
+   },
+   "vd": {
+    "话剧": [
+     "周末我和朋友去剧院看了一场话剧，演员们演得特别好。",
+     [
+      "这个话剧讲的是一个普通家庭的故事，很多观众都看哭了。",
+      "Vở kịch nói này kể chuyện một gia đình bình thường, nhiều khán giả xem mà khóc."
+     ]
+    ],
+    "排": [
+     "为了参加艺术节，我们每天下午都在教室里排节目。",
+     [
+      "这个节目我们已经排了三个星期了。",
+      "Tiết mục này chúng tôi đã tập ba tuần rồi."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "内心",
+    "自信"
+   ],
+   "cum": {
+    "内心": [
+     "内心的想法",
+     "从内心感谢"
+    ],
+    "自信": [
+     "对自己有自信",
+     "自信心"
+    ]
+   },
+   "vd": {
+    "内心": [
+     "他表面上很平静，其实内心特别激动。",
+     [
+      "我从内心感谢那些帮助过我的老师。",
+      "Tôi từ tận đáy lòng biết ơn những thầy cô đã giúp đỡ tôi."
+     ]
+    ],
+    "自信": [
+     "多上台说中文，你就会越来越自信。",
+     [
+      "面试的时候要自信一点儿，说话声音大一点儿。",
+      "Lúc phỏng vấn phải tự tin một chút, nói to hơn một chút."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "歌手",
+    "歌声"
+   ],
+   "cum": {
+    "歌手": [
+     "有名的歌手",
+     "歌手比赛"
+    ],
+    "歌声": [
+     "好听的歌声",
+     "听到歌声"
+    ]
+   },
+   "vd": {
+    "歌手": [
+     "我从小的理想就是当一名歌手。",
+     [
+      "这位歌手在越南也很有名，很多年轻人都喜欢她。",
+      "Ca sĩ này ở Việt Nam cũng rất nổi tiếng, nhiều bạn trẻ thích cô ấy."
+     ]
+    ],
+    "歌声": [
+     "从教室里传来了孩子们快乐的歌声。",
+     [
+      "听到这熟悉的歌声，我想起了大学生活。",
+      "Nghe giọng hát quen thuộc này, tôi nhớ lại thời đại học."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "少年",
+    "青年"
+   ],
+   "cum": {
+    "少年": [
+     "少年时代",
+     "少年宫"
+    ],
+    "青年": [
+     "青年作家",
+     "青年人"
+    ]
+   },
+   "vd": {
+    "少年": [
+     "他少年时就开始学京剧，现在已经是很有名的演员了。",
+     [
+      "少年时代的朋友，到现在还常常联系。",
+      "Những người bạn thời thiếu niên, đến giờ vẫn thường liên lạc."
+     ]
+    ],
+    "青年": [
+     "这个作者是现在最受欢迎的青年作家。",
+     [
+      "青年人要有自己的梦想，并且为它努力。",
+      "Người trẻ phải có ước mơ của riêng mình và nỗ lực vì nó."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "演员",
+    "演唱"
+   ],
+   "cum": {
+    "演员": [
+     "青年演员",
+     "当演员"
+    ],
+    "演唱": [
+     "演唱会",
+     "现场演唱"
+    ]
+   },
+   "vd": {
+    "演员": [
+     "这位演员不仅会演戏，还会唱歌。",
+     [
+      "当演员很辛苦，常常要工作到很晚。",
+      "Làm diễn viên rất vất vả, thường phải làm việc đến khuya."
+     ]
+    ],
+    "演唱": [
+     "周末我和朋友去看了一场演唱会，人特别多。",
+     [
+      "晚会上，她用中文为大家演唱，观众都说她唱得很好。",
+      "Trong buổi dạ hội, cô ấy hát bằng tiếng Trung cho mọi người nghe, khán giả đều khen cô hát hay."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "观众",
+    "入"
+   ],
+   "cum": {
+    "观众": [
+     "现场观众",
+     "受观众欢迎"
+    ],
+    "入": [
+     "入座",
+     "入场"
+    ]
+   },
+   "vd": {
+    "观众": [
+     "演出结束后，观众们都站起来为演员鼓掌。",
+     [
+      "这个节目的观众越来越多，每周都有很多人看。",
+      "Khán giả của chương trình này ngày càng đông, tuần nào cũng đông người xem."
+     ]
+    ],
+    "入": [
+     "演出马上开始了，请观众们尽快入座。",
+     [
+      "观众入场以后，大家都把手机关了。",
+      "Khán giả vào rạp xong, mọi người đều tắt điện thoại."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "鼓掌",
+    "期待"
+   ],
+   "cum": {
+    "鼓掌": [
+     "为他鼓掌",
+     "热烈鼓掌"
+    ],
+    "期待": [
+     "期待这场演出",
+     "期待你的到来"
+    ]
+   },
+   "vd": {
+    "鼓掌": [
+     "他讲完以后，大家都为他鼓掌。",
+     [
+      "表演结束了，观众们热烈鼓掌了好久。",
+      "Tiết mục kết thúc, khán giả vỗ tay nhiệt liệt rất lâu."
+     ]
+    ],
+    "期待": [
+     "我们都很期待和你再次见面。",
+     [
+      "假期快到了，孩子们都很期待去海边玩儿。",
+      "Kỳ nghỉ sắp đến, bọn trẻ đều rất mong được đi biển chơi."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "度假",
+    "留下"
+   ],
+   "cum": {
+    "度假": [
+     "去海边度假",
+     "出国度假"
+    ],
+    "留下": [
+     "留下很深的印象",
+     "留下电话号码"
+    ]
+   },
+   "vd": {
+    "度假": [
+     "今年暑假，我们全家打算去海边度假。",
+     [
+      "爸爸妈妈去南方度假了，这几天我一个人在家。",
+      "Bố mẹ đi nghỉ ở miền Nam rồi, mấy hôm nay tôi ở nhà một mình."
+     ]
+    ],
+    "留下": [
+     "这次旅行给我们留下了很多美好的回忆。",
+     [
+      "如果有问题，请留下您的电话号码。",
+      "Nếu có vấn đề gì, xin để lại số điện thoại của ông/bà."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "功课",
+    "报考"
+   ],
+   "cum": {
+    "功课": [
+     "做功课",
+     "复习功课"
+    ],
+    "报考": [
+     "报考大学",
+     "报考专业"
+    ]
+   },
+   "vd": {
+    "功课": [
+     "去面试以前，你最好先做做功课，了解一下那家公司。",
+     [
+      "考试前一个星期，他每天晚上都复习功课到十二点。",
+      "Một tuần trước kỳ thi, tối nào cậu ấy cũng ôn bài đến mười hai giờ."
+     ]
+    ],
+    "报考": [
+     "姐姐今年报考了北京的一所大学。",
+     [
+      "选择报考专业的时候，要多考虑自己的兴趣。",
+      "Khi chọn ngành dự thi, phải cân nhắc nhiều đến sở thích của bản thân."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "转发",
+    "图片"
+   ],
+   "cum": {
+    "转发": [
+     "转发信息",
+     "转发到朋友圈"
+    ],
+    "图片": [
+     "看图片",
+     "网上的图片"
+    ]
+   },
+   "vd": {
+    "转发": [
+     "经理给我发了几条信息，我把他的信息转发给你。",
+     [
+      "这条消息还不清楚是不是真的，先别转发。",
+      "Tin này chưa rõ có thật hay không, đừng chia sẻ vội."
+     ]
+    ],
+    "图片": [
+     "他把旅行时拍的图片都转发给了我们。",
+     [
+      "这本书图片很多，小孩子也看得懂。",
+      "Cuốn sách này nhiều tranh ảnh, trẻ nhỏ cũng đọc hiểu được."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "文章",
+    "文字"
+   ],
+   "cum": {
+    "文章": [
+     "写文章",
+     "发表文章"
+    ],
+    "文字": [
+     "文字加图片",
+     "中国文字"
+    ]
+   },
+   "vd": {
+    "文章": [
+     "你理解这篇文章的意思了吗？",
+     [
+      "他写的文章常常发表在学校的网页上。",
+      "Bài viết của anh ấy thường được đăng trên trang web của trường."
+     ]
+    ],
+    "文字": [
+     "这部小说的文字很美，我都看了好几遍了。",
+     [
+      "这些文字是一千多年前写的，现在还看得很清楚。",
+      "Những dòng chữ này được viết từ hơn một nghìn năm trước, giờ vẫn còn nhìn rõ."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "国家大剧院",
+    "入口"
+   ],
+   "anh": [
+    {
+     "anh": "anh/nha-hat",
+     "chu": "国家大剧院 · Nhà hát Lớn Quốc gia"
+    }
+   ],
+   "cum": {
+    "国家大剧院": [
+     "去国家大剧院",
+     "国家大剧院的演出"
+    ],
+    "入口": [
+     "入口处",
+     "地铁入口"
+    ]
+   },
+   "vd": {
+    "国家大剧院": [
+     "国家大剧院的样子很特别，像一个大鸡蛋。",
+     [
+      "国家大剧院就在北京市中心，交通很方便。",
+      "Nhà hát Lớn Quốc gia nằm ngay trung tâm Bắc Kinh, đi lại rất thuận tiện."
+     ]
+    ],
+    "入口": [
+     "地铁站的入口在银行旁边，出口在马路对面。",
+     [
+      "景区的入口人太多了，我们排了半个小时的队。",
+      "Lối vào khu du lịch đông quá, chúng tôi xếp hàng mất nửa tiếng."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "京剧",
+    "梅兰芳"
+   ],
+   "anh": [
+    {
+     "anh": "anh/kinh-kich",
+     "chu": "京剧脸谱 · mặt nạ Kinh kịch"
+    }
+   ],
+   "cum": {
+    "京剧": [
+     "看京剧",
+     "唱京剧"
+    ],
+    "梅兰芳": [
+     "梅兰芳先生",
+     "京剧艺术家梅兰芳"
+    ]
+   },
+   "vd": {
+    "京剧": [
+     "京剧已经有两百多年的历史了，很多外国人也喜欢看。",
+     [
+      "我听不懂京剧唱的是什么，可是觉得很好听。",
+      "Tôi nghe không hiểu Kinh kịch hát gì, nhưng thấy rất hay."
+     ]
+    ],
+    "梅兰芳": [
+     "梅兰芳把中国京剧介绍给了全世界。",
+     [
+      "梅兰芳演了五十多年京剧，留下了很多有名的作品。",
+      "Mai Lan Phương diễn Kinh kịch hơn năm mươi năm, để lại nhiều tác phẩm nổi tiếng."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "功夫",
+    "艺术"
+   ],
+   "cum": {
+    "功夫": [
+     "中国功夫",
+     "下功夫"
+    ],
+    "艺术": [
+     "艺术节",
+     "艺术作品"
+    ]
+   },
+   "vd": {
+    "功夫": [
+     "要想学好中文，就得多下功夫。",
+     [
+      "很多外国人是看了功夫电影以后才开始学中文的。",
+      "Nhiều người nước ngoài sau khi xem phim võ thuật mới bắt đầu học tiếng Trung."
+     ]
+    ],
+    "艺术": [
+     "我姐姐从小就喜欢艺术，后来当上了画家。",
+     [
+      "这个城市有很多艺术活动，周末可以去看看。",
+      "Thành phố này có nhiều hoạt động nghệ thuật, cuối tuần có thể đi xem."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "获奖",
+    "奖"
+   ],
+   "anh": [
+    {
+     "anh": "anh/cup",
+     "chu": "奖杯 · cúp giải thưởng"
+    }
+   ],
+   "cum": {
+    "获奖": [
+     "获奖作品",
+     "获奖演员"
+    ],
+    "奖": [
+     "一等奖",
+     "二等奖"
+    ]
+   },
+   "vd": {
+    "获奖": [
+     "这部获奖作品写的是一个普通少年的故事。",
+     [
+      "获奖的同学请明天上午到办公室来。",
+      "Các bạn đoạt giải sáng mai mời đến văn phòng."
+     ]
+    ],
+    "奖": [
+     "这次比赛他得了一等奖。",
+     [
+      "我们班在唱歌比赛中得了二等奖。",
+      "Lớp tôi giành giải nhì trong cuộc thi hát."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "邀请",
+    "庆祝"
+   ],
+   "cum": {
+    "邀请": [
+     "收到邀请",
+     "接受邀请"
+    ],
+    "庆祝": [
+     "庆祝生日",
+     "庆祝一下"
+    ]
+   },
+   "vd": {
+    "邀请": [
+     "收到演出邀请后，他们马上就开始排新节目。",
+     [
+      "谢谢你的邀请，我一定准时到。",
+      "Cảm ơn lời mời của bạn, tôi nhất định sẽ đến đúng giờ."
+     ]
+    ],
+    "庆祝": [
+     "下周五是妈妈的生日，我们一起庆祝一下吧。",
+     [
+      "为了庆祝爷爷八十岁生日，全家人都回老家了。",
+      "Để mừng sinh nhật tám mươi của ông, cả nhà đều về quê."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "指",
+    "点头"
+   ],
+   "cum": {
+    "指": [
+     "用手指",
+     "指路"
+    ],
+    "点头": [
+     "点头同意",
+     "点头答应"
+    ]
+   },
+   "vd": {
+    "指": [
+     "孩子指着天上的飞机，高兴地叫了起来。",
+     [
+      "你说的“那个人”，指的是谁？",
+      "“Người đó” mà bạn nói là chỉ ai?"
+     ]
+    ],
+    "点头": [
+     "在有的国家，点头是“不”的意思。",
+     [
+      "老师问大家听懂了没有，同学们都点了点头。",
+      "Cô hỏi mọi người đã hiểu chưa, các bạn đều gật đầu."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "作品",
+    "世纪"
+   ],
+   "cum": {
+    "作品": [
+     "文学作品",
+     "艺术作品"
+    ],
+    "世纪": [
+     "二十一世纪",
+     "上个世纪"
+    ]
+   },
+   "vd": {
+    "作品": [
+     "这位作家的作品我几乎都读过。",
+     [
+      "这些艺术作品都是学生们自己做的。",
+      "Những tác phẩm nghệ thuật này đều do học sinh tự làm."
+     ]
+    ],
+    "世纪": [
+     "二十一世纪，科技发展得越来越快。",
+     [
+      "爷爷常说，上个世纪的生活跟现在完全不同。",
+      "Ông thường bảo, cuộc sống thế kỷ trước hoàn toàn khác bây giờ."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "作者",
+    "读者",
+    "作家"
+   ],
+   "cum": {
+    "作者": [
+     "这本书的作者",
+     "作者介绍"
+    ],
+    "读者": [
+     "年轻读者",
+     "受读者欢迎"
+    ],
+    "作家": [
+     "著名作家",
+     "成为作家"
+    ]
+   },
+   "vd": {
+    "作者": [
+     "这本书的作者是一位年轻的医生。",
+     [
+      "读完这本书，我很想见见它的作者。",
+      "Đọc xong cuốn sách này, tôi rất muốn gặp tác giả của nó."
+     ]
+    ],
+    "读者": [
+     "这本小说很受年轻读者的欢迎。",
+     [
+      "这本小说的读者大部分是中学生。",
+      "Độc giả của cuốn tiểu thuyết này phần lớn là học sinh cấp hai, cấp ba."
+     ]
+    ],
+    "作家": [
+     "十几年后，她成为了一名优秀作家。",
+     [
+      "她一边工作一边写小说，后来成为了一名作家。",
+      "Cô ấy vừa đi làm vừa viết tiểu thuyết, sau này trở thành nhà văn."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "马可·波罗",
+    "意大利"
+   ],
+   "anh": [
+    {
+     "anh": "anh/marco-polo",
+     "chu": "马可·波罗 · Marco Polo (tranh khảm)"
+    }
+   ],
+   "cum": {
+    "马可·波罗": [
+     "马可·波罗的故事",
+     "马可·波罗来到中国"
+    ],
+    "意大利": [
+     "意大利菜",
+     "去意大利"
+    ]
+   },
+   "vd": {
+    "马可·波罗": [
+     "马可·波罗在中国大约生活了17年。",
+     [
+      "马可·波罗回到意大利以后，把在中国看到的事情讲给别人听。",
+      "Marco Polo trở về Ý rồi kể cho người khác nghe những điều đã thấy ở Trung Quốc."
+     ]
+    ],
+    "意大利": [
+     "我很想去意大利看看那里的艺术作品。",
+     [
+      "意大利菜里，我最喜欢吃的是面条。",
+      "Trong các món Ý, tôi thích nhất là mì."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "马可·波罗游记",
+    "版"
+   ],
+   "cum": {
+    "马可·波罗游记": [
+     "读《马可·波罗游记》",
+     "写游记"
+    ],
+    "版": [
+     "中文版",
+     "手机版"
+    ]
+   },
+   "vd": {
+    "马可·波罗游记": [
+     "很多欧洲人是从《马可·波罗游记》中了解中国的。",
+     [
+      "《马可·波罗游记》里写了很多当时中国城市的样子。",
+      "《Du ký Marco Polo》 viết nhiều về diện mạo các thành phố Trung Quốc thời đó."
+     ]
+    ],
+    "版": [
+     "这本书的越南语版去年刚出版。",
+     [
+      "这个App有手机版，也有电脑版。",
+      "Ứng dụng này có bản điện thoại, cũng có bản máy tính."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "东方旅行日记",
+    "文学"
+   ],
+   "cum": {
+    "东方旅行日记": [
+     "旅行日记",
+     "写日记"
+    ],
+    "文学": [
+     "中国文学",
+     "文学作品"
+    ]
+   },
+   "vd": {
+    "东方旅行日记": [
+     "白家月希望《东方旅行日记》也能让更多人了解中国。",
+     [
+      "白家月打算把这些年在中国拍的照片也放进《东方旅行日记》里。",
+      "Bạch Gia Nguyệt định đưa cả ảnh chụp những năm ở Trung Quốc vào 《Nhật ký du hành phương Đông》."
+     ]
+    ],
+    "文学": [
+     "我从小就喜欢文学，最喜欢看小说。",
+     [
+      "读文学作品，能让我们更了解一个国家的文化。",
+      "Đọc tác phẩm văn học giúp chúng ta hiểu hơn về văn hoá của một đất nước."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "整理",
+    "全部"
+   ],
+   "cum": {
+    "整理": [
+     "整理房间",
+     "整理笔记"
+    ],
+    "全部": [
+     "全部做完",
+     "全部的钱"
+    ]
+   },
+   "vd": {
+    "整理": [
+     "桌子上的东西太乱了，我把它们整理了半个小时。",
+     [
+      "考试前，我把这学期的笔记都整理了一遍。",
+      "Trước kỳ thi, tôi sắp xếp lại toàn bộ ghi chép học kỳ này một lượt."
+     ]
+    ],
+    "全部": [
+     "今天的作业我已经全部做完了。",
+     [
+      "这个月的工资，他全部用来给父母买礼物了。",
+      "Tiền lương tháng này, anh ấy dùng toàn bộ để mua quà cho bố mẹ."
+     ]
+    ]
+   }
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat",
+  "anhNhanVat": "svg"
+ },
+ "nguonAnh": [
+  {
+   "anh": "anh/kinh-kich",
+   "tacPham": "Peking Opera Face Mask",
+   "tacGia": "Gaurav Dhwaj Khadka",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=144781637"
+  },
+  {
+   "anh": "anh/cup",
+   "tacPham": "Spyros Louis Breal Cup front close",
+   "tacGia": "FocalPoint",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=56219235"
+  },
+  {
+   "anh": "anh/nha-hat",
+   "tacPham": "Beijing Egg.jpg",
+   "tacGia": "Vera & Jean-Christophe",
+   "giayPhep": "CC BY-SA 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=4086009"
+  },
+  {
+   "anh": "anh/marco-polo",
+   "tacPham": "Marco-polo-hanbury",
+   "tacGia": "Lotho2",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=15653041"
+  }
+ ]
+}

@@ -1,0 +1,833 @@
+{
+ "_ghiChu": "Học trực quan — gan.js đọc file này, sinh trucQuanData trong public/js/hsk4v3-bai-11-data.js. Định dạng: tools/hsk4v3/QUY-CACH.md mục “Học trực quan”. Ảnh: public/images/hsk4v3/bai-11/anh/*.webp (720×540, ảnh tự do giấy phép, ghi nguồn ở nguonAnh).",
+ "anhMo": {
+  "anh": "anh/di-dao",
+  "zh": "散步",
+  "chu": "Bài khoá 1: Lý Văn và Bạch Gia Nguyệt đi dạo trong công viên. Người cao tuổi ở đây có người hát, có người nhảy, có người 打太极拳 — 真是活到老学到老！Còn ông bà em sáng sáng thường làm gì?"
+ },
+ "khoiDong": {
+  "de": "看图配对 — Nhìn 4 ảnh, ghép mỗi ảnh với TỪ MỚI và ĐỘNG TỪ hay đi kèm với nó (thẻ ở hàng thứ hai). Chạm một thẻ bên dưới rồi chạm vào ảnh (hoặc chạm ảnh trước).",
+  "nhan": [
+   "Từ mới",
+   "Động từ đi kèm"
+  ],
+  "mon": [
+   {
+    "anh": "anh/thu-vien",
+    "ten": "资料",
+    "vi": [
+     "查"
+    ],
+    "giai": "Phòng đọc thư viện với giá sách và tài liệu bày trên bàn. Tìm tài liệu là 查资料 (tra tài liệu): 去图书馆查资料, 在网上查资料."
+   },
+   {
+    "anh": "anh/piano",
+    "ten": "钢琴",
+    "vi": [
+     "弹"
+    ],
+    "giai": "Bàn tay đang chơi đàn piano. Chơi đàn phím, đàn dây dùng 弹 (tán): 弹钢琴, 弹吉他 — không nói “打钢琴”."
+   },
+   {
+    "anh": "anh/giang-duong",
+    "ten": "教授",
+    "vi": [
+     "讲"
+    ],
+    "giai": "Giảng đường đại học: giáo sư đứng trên bục giảng bài cho sinh viên. 教授讲课 — giáo sư giảng bài."
+   },
+   {
+    "anh": "anh/di-dao",
+    "ten": "散步",
+    "vi": [
+     "去"
+    ],
+    "giai": "Hai người đang thong thả đi dạo trên con đường trong công viên. 散步 đã là động từ “đi dạo”, nên thường nói 去公园散步 (đi công viên dạo bộ) — không nói “打散步”."
+   }
+  ],
+  "vi": [
+   {
+    "zh": "查",
+    "py": "chá",
+    "vn": "tra, tìm (tài liệu)"
+   },
+   {
+    "zh": "弹",
+    "py": "tán",
+    "vn": "đánh, gảy (đàn)"
+   },
+   {
+    "zh": "讲",
+    "py": "jiǎng",
+    "vn": "giảng, nói"
+   },
+   {
+    "zh": "去",
+    "py": "qù",
+    "vn": "đi"
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "tu": [
+    "老年",
+    "太极拳"
+   ],
+   "cum": {
+    "老年": [
+     "老年人",
+     "老年大学"
+    ],
+    "太极拳": [
+     "打太极拳",
+     "学太极拳"
+    ]
+   },
+   "vd": {
+    "老年": [
+     "我奶奶退休以后，每周都去老年大学上课。",
+     [
+      "我爷爷说，老年生活一点儿也不无聊，每天都有事情做。",
+      "Ông tôi nói cuộc sống tuổi già chẳng buồn chán chút nào, ngày nào cũng có việc để làm."
+     ]
+    ],
+    "太极拳": [
+     "每天早上，公园里都有很多人在打太极拳。",
+     [
+      "我爸爸六十岁才开始学太极拳，现在打得非常好。",
+      "Bố tôi sáu mươi tuổi mới bắt đầu học Thái Cực quyền, giờ đã tập rất giỏi."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "散步",
+    "无聊"
+   ],
+   "anh": [
+    {
+     "anh": "anh/di-dao",
+     "chu": "在公园里散步 · đi dạo trong công viên"
+    }
+   ],
+   "cum": {
+    "散步": [
+     "去公园散步",
+     "饭后散步"
+    ],
+    "无聊": [
+     "觉得无聊",
+     "一点儿都不无聊"
+    ]
+   },
+   "vd": {
+    "散步": [
+     "晚饭后出去散散步，对身体有好处。",
+     [
+      "下雨了，我们今天别去散步了，在家看看书吧。",
+      "Trời mưa rồi, hôm nay mình đừng đi dạo nữa, ở nhà đọc sách đi."
+     ]
+    ],
+    "无聊": [
+     "周末一个人在家，我觉得特别无聊。",
+     [
+      "这个电影太无聊了，我看了一半就睡着了。",
+      "Bộ phim này chán quá, tôi xem được một nửa thì ngủ mất."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "丰富",
+    "羡慕"
+   ],
+   "cum": {
+    "丰富": [
+     "丰富的经验",
+     "丰富了不少"
+    ],
+    "羡慕": [
+     "让人羡慕",
+     "太羡慕你了"
+    ]
+   },
+   "vd": {
+    "丰富": [
+     "老王工作三十年了，有很丰富的工作经验。",
+     [
+      "这本书的内容很丰富，大人和孩子都喜欢看。",
+      "Cuốn sách này nội dung rất phong phú, người lớn và trẻ con đều thích đọc."
+     ]
+    ],
+    "羡慕": [
+     "姐姐，我太羡慕你的工作了！从来不加班，而且工资高。",
+     [
+      "大家都很羡慕他，因为他的中文说得跟中国人一样好。",
+      "Mọi người đều rất ngưỡng mộ anh ấy, vì anh ấy nói tiếng Trung giỏi như người Trung Quốc."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "即使",
+    "仍"
+   ],
+   "cum": {
+    "即使": [
+     "即使……也……",
+     "即使再忙"
+    ],
+    "仍": [
+     "仍很重要",
+     "仍在工作"
+    ]
+   },
+   "vd": {
+    "即使": [
+     "即使明天下大雨，我们也会按时出发。",
+     [
+      "即使再忙，妈妈也会每天给我打一个电话。",
+      "Dù bận đến mấy, ngày nào mẹ cũng gọi cho tôi một cuộc điện thoại."
+     ]
+    ],
+    "仍": [
+     "已经十点了，他仍在办公室工作。",
+     [
+      "毕业十年了，我们几个老同学仍常常见面。",
+      "Tốt nghiệp mười năm rồi, mấy người bạn học cũ chúng tôi vẫn thường gặp nhau."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "活",
+    "继续",
+    "重新"
+   ],
+   "cum": {
+    "活": [
+     "活到老学到老",
+     "干活"
+    ],
+    "继续": [
+     "继续学习",
+     "继续努力"
+    ],
+    "重新": [
+     "重新开始",
+     "重新写"
+    ]
+   },
+   "vd": {
+    "活": [
+     "我奶奶说，她想健健康康地活到一百岁。",
+     [
+      "周末我在家干了一天的活儿，累极了。",
+      "Cuối tuần tôi ở nhà làm việc cả ngày, mệt rã rời."
+     ]
+    ],
+    "继续": [
+     "他总说，老年人也要继续学习。",
+     [
+      "休息十分钟，然后我们继续上课。",
+      "Nghỉ mười phút, sau đó chúng ta tiếp tục học."
+     ]
+    ],
+    "重新": [
+     "这篇作文写得不好，我想重新写一遍。",
+     [
+      "没考好也没关系，我们可以重新开始。",
+      "Thi không tốt cũng không sao, chúng ta có thể bắt đầu lại."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "孔子",
+    "一生"
+   ],
+   "anh": [
+    {
+     "anh": "anh/khong-tu",
+     "chu": "孔子像 · tượng Khổng Tử"
+    }
+   ],
+   "cum": {
+    "孔子": [
+     "孔子说过",
+     "教育家孔子"
+    ],
+    "一生": [
+     "一生中",
+     "影响一生"
+    ]
+   },
+   "vd": {
+    "孔子": [
+     "“学而不厌”是两千多年前中国教育家孔子说过的话。",
+     "孔子有很多学生，他一生都在教书。"
+    ],
+    "一生": [
+     "学习是人一生的事情，要活到老学到老。",
+     [
+      "选择什么样的工作，会影响一个人的一生。",
+      "Chọn công việc như thế nào sẽ ảnh hưởng đến cả cuộc đời một người."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "网友",
+    "网页"
+   ],
+   "cum": {
+    "网友": [
+     "和网友聊天儿",
+     "很多网友"
+    ],
+    "网页": [
+     "打开网页",
+     "做网页"
+    ]
+   },
+   "vd": {
+    "网友": [
+     "很多网友在网上分享自己的学习经验。",
+     [
+      "我在网上认识了一位中国网友，他常常帮我练口语。",
+      "Tôi quen một người bạn Trung Quốc trên mạng, cậu ấy thường giúp tôi luyện nói."
+     ]
+    ],
+    "网页": [
+     "这个网页打不开，你帮我看看吧。",
+     [
+      "老师把这节课的资料放在学校的网页上了。",
+      "Thầy đã đưa tài liệu của tiết học này lên trang web của trường."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "数字",
+    "科技"
+   ],
+   "cum": {
+    "数字": [
+     "数字教室",
+     "数字社会"
+    ],
+    "科技": [
+     "科技发展",
+     "科技公司"
+    ]
+   },
+   "vd": {
+    "数字": [
+     "真是数字社会啊，我要的信息马上就查到了。",
+     [
+      "你帮我记一下这些数字，这是他的电话号码。",
+      "Bạn ghi giúp tôi mấy con số này nhé, đây là số điện thoại của anh ấy."
+     ]
+    ],
+    "科技": [
+     "随着科技的发展，我们的生活越来越方便了。",
+     [
+      "他在一家科技公司工作，每天都很忙。",
+      "Anh ấy làm việc ở một công ty công nghệ, ngày nào cũng rất bận."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "点名",
+    "留"
+   ],
+   "cum": {
+    "点名": [
+     "上课点名",
+     "点完名"
+    ],
+    "留": [
+     "留出时间",
+     "留作业"
+    ]
+   },
+   "vd": {
+    "点名": [
+     [
+      "每节课老师都要点名，所以大家都不敢迟到。",
+      "Tiết nào thầy cô cũng điểm danh, nên mọi người đều không dám đến muộn."
+     ],
+     [
+      "上课点名的时候，小王没到，大家都很担心他。",
+      "Lúc điểm danh đầu giờ, Tiểu Vương không có mặt, mọi người đều rất lo cho cậu ấy."
+     ]
+    ],
+    "留": [
+     "即使每天工作很忙，我也会留出时间读书。",
+     [
+      "今天老师没留作业，我们可以好好休息一下了。",
+      "Hôm nay thầy không giao bài tập, chúng ta có thể nghỉ ngơi thoải mái rồi."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "教授",
+    "律师"
+   ],
+   "anh": [
+    {
+     "anh": "anh/giang-duong",
+     "chu": "教授讲课 · giáo sư giảng bài"
+    }
+   ],
+   "cum": {
+    "教授": [
+     "李教授",
+     "大学教授"
+    ],
+    "律师": [
+     "当律师",
+     "请律师"
+    ]
+   },
+   "vd": {
+    "教授": [
+     "李教授不在北京，这个问题咱们可以和他在线上交流。",
+     [
+      "这位大学教授不但课讲得好，而且对学生特别热情。",
+      "Vị giáo sư đại học này không những giảng hay mà còn rất nhiệt tình với sinh viên."
+     ]
+    ],
+    "律师": [
+     "我有一位很优秀的律师朋友。",
+     [
+      "他从小就想当律师，后来他真的当上了律师。",
+      "Từ nhỏ anh ấy đã muốn làm luật sư, về sau anh ấy thật sự đã trở thành luật sư."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "线上",
+    "线下"
+   ],
+   "cum": {
+    "线上": [
+     "线上教学",
+     "线上购物"
+    ],
+    "线下": [
+     "线下活动",
+     "线上线下"
+    ]
+   },
+   "vd": {
+    "线上": [
+     "他们不是在聊天儿，而是在开线上会议。",
+     [
+      "现在很多老年人也学会了线上购物。",
+      "Bây giờ nhiều người cao tuổi cũng đã biết mua sắm trực tuyến."
+     ]
+    ],
+    "线下": [
+     "这门课一半在线上上，一半在线下上。",
+     [
+      "我们先在线上聊了几次，后来又一起参加了线下活动。",
+      "Chúng tôi trò chuyện trên mạng vài lần trước, sau đó lại cùng tham gia hoạt động trực tiếp."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "视频",
+    "记录"
+   ],
+   "cum": {
+    "视频": [
+     "看视频",
+     "视频电话"
+    ],
+    "记录": [
+     "会议记录",
+     "记录下来"
+    ]
+   },
+   "vd": {
+    "视频": [
+     "老师不仅可以在屏幕上写字，还可以直接给大家放视频。",
+     [
+      "我每天晚上都跟家人打视频电话。",
+      "Tối nào tôi cũng gọi video cho gia đình."
+     ]
+    ],
+    "记录": [
+     "开会的时候，我负责做记录。",
+     [
+      "老师说的这几点很重要，你们最好记录下来。",
+      "Mấy điểm thầy nói rất quan trọng, các em nên ghi lại."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "资料",
+    "获取"
+   ],
+   "anh": [
+    {
+     "anh": "anh/thu-vien",
+     "chu": "在图书馆查资料 · tra tài liệu ở thư viện"
+    }
+   ],
+   "cum": {
+    "资料": [
+     "学习资料",
+     "查资料"
+    ],
+    "获取": [
+     "获取知识",
+     "获取信息"
+    ]
+   },
+   "vd": {
+    "资料": [
+     "为了写这篇文章，他在图书馆查了很多资料。",
+     [
+      "我还没找到需要的资料，明天再去图书馆看看。",
+      "Tôi vẫn chưa tìm được tài liệu cần, mai lại lên thư viện xem sao."
+     ]
+    ],
+    "获取": [
+     "现在人们主要通过手机获取信息。",
+     [
+      "通过看新闻，我们可以快速获取信息。",
+      "Qua việc xem tin tức, chúng ta có thể nhanh chóng nắm được thông tin."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "自学",
+    "口语"
+   ],
+   "cum": {
+    "自学": [
+     "自学中文",
+     "自学能力"
+    ],
+    "口语": [
+     "练口语",
+     "口语水平"
+    ]
+   },
+   "vd": {
+    "自学": [
+     "我哥哥是自学弹钢琴的，没上过一节课。",
+     [
+      "他的自学能力很好，很多知识都是自己在网上学的。",
+      "Khả năng tự học của anh ấy rất tốt, nhiều kiến thức là tự học trên mạng."
+     ]
+    ],
+    "口语": [
+     "我自己学外语的经验是，开始学习时要特别重视口语，多听多说。",
+     [
+      "为了练口语，他每天都找中国朋友聊天儿。",
+      "Để luyện nói, ngày nào anh ấy cũng tìm bạn Trung Quốc trò chuyện."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "礼貌",
+    "打招呼"
+   ],
+   "cum": {
+    "礼貌": [
+     "有礼貌",
+     "不礼貌"
+    ],
+    "打招呼": [
+     "主动打招呼",
+     "笑着打招呼"
+    ]
+   },
+   "vd": {
+    "礼貌": [
+     "姐姐家的两个孩子很有礼貌。",
+     [
+      "在图书馆大声打电话是很不礼貌的。",
+      "Gọi điện thoại to tiếng trong thư viện là rất bất lịch sự."
+     ]
+    ],
+    "打招呼": [
+     "我刚坐下，她就过来和我打招呼。",
+     [
+      "每天早上见到邻居，我都会主动跟他们打招呼。",
+      "Sáng nào gặp hàng xóm, tôi cũng chủ động chào hỏi họ."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "家长",
+    "分数"
+   ],
+   "cum": {
+    "家长": [
+     "家长会",
+     "学生家长"
+    ],
+    "分数": [
+     "考试分数",
+     "只关心分数"
+    ]
+   },
+   "vd": {
+    "家长": [
+     "明天下午学校开家长会，你爸爸妈妈会来吗？",
+     [
+      "很多家长希望孩子周末也去上课，可孩子们更想出去玩。",
+      "Nhiều phụ huynh muốn con cuối tuần cũng đi học, nhưng bọn trẻ lại muốn ra ngoài chơi hơn."
+     ]
+    ],
+    "分数": [
+     "所以，他们只关心孩子的分数，结果孩子压力特别大。",
+     [
+      "分数不是最重要的，学到知识才是最重要的。",
+      "Điểm số không phải quan trọng nhất, học được kiến thức mới là quan trọng nhất."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "成功",
+    "优秀"
+   ],
+   "cum": {
+    "成功": [
+     "成功的人生",
+     "获得成功"
+    ],
+    "优秀": [
+     "优秀的学生",
+     "优秀员工"
+    ]
+   },
+   "vd": {
+    "成功": [
+     "这次活动举办得很成功。",
+     [
+      "只要每天努力一点儿，总有一天你会成功的。",
+      "Chỉ cần mỗi ngày cố gắng một chút, sẽ có ngày bạn thành công."
+     ]
+    ],
+    "优秀": [
+     "他非常优秀，把任务交给他，我很放心。",
+     [
+      "她的成绩一直很优秀，每年都是班里的第一名。",
+      "Thành tích của cô ấy luôn xuất sắc, năm nào cũng đứng nhất lớp."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "做法",
+    "棒"
+   ],
+   "cum": {
+    "做法": [
+     "这种做法",
+     "菜的做法"
+    ],
+    "棒": [
+     "太棒了",
+     "做得很棒"
+    ]
+   },
+   "vd": {
+    "做法": [
+     "这道菜的做法很简单，你一学就会。",
+     [
+      "上课的时候一直玩手机，这种做法很不好。",
+      "Trong giờ học cứ chơi điện thoại mãi, cách làm này rất không tốt."
+     ]
+    ],
+    "棒": [
+     "你的中文说得真棒！",
+     [
+      "你这次考了第一？太棒了！",
+      "Lần này bạn thi được hạng nhất à? Tuyệt quá!"
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "目的",
+    "养成"
+   ],
+   "cum": {
+    "目的": [
+     "学习目的",
+     "达到目的"
+    ],
+    "养成": [
+     "养成好习惯",
+     "养成坏习惯"
+    ]
+   },
+   "vd": {
+    "目的": [
+     "你来中国留学的目的是什么？",
+     [
+      "他学中文的目的是以后来中国工作。",
+      "Mục đích học tiếng Trung của anh ấy là sau này sang Trung Quốc làm việc."
+     ]
+    ],
+    "养成": [
+     "我从小就养成了早睡早起的习惯。",
+     [
+      "孩子玩手机的时间太长，很容易养成坏习惯。",
+      "Trẻ con chơi điện thoại quá lâu rất dễ hình thành thói quen xấu."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "弹",
+    "钢琴"
+   ],
+   "anh": [
+    {
+     "anh": "anh/piano",
+     "chu": "弹钢琴 · chơi đàn piano"
+    }
+   ],
+   "cum": {
+    "弹": [
+     "弹吉他",
+     "弹一首歌"
+    ],
+    "钢琴": [
+     "一架钢琴",
+     "钢琴课"
+    ]
+   },
+   "vd": {
+    "弹": [
+     "小雪很喜欢弹钢琴，每天都会练习至少两个小时。",
+     [
+      "他吉他弹得很好，大家都请他再弹一首歌。",
+      "Anh ấy chơi ghi-ta rất hay, mọi người đều nhờ anh ấy đàn thêm một bài."
+     ]
+    ],
+    "钢琴": [
+     "我女儿从五岁开始学钢琴。",
+     [
+      "客厅里放着一架钢琴，是爸爸送给我的生日礼物。",
+      "Trong phòng khách có đặt một cây đàn piano, là quà sinh nhật bố tặng tôi."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "准时",
+    "快速"
+   ],
+   "cum": {
+    "准时": [
+     "准时上课",
+     "准时到达"
+    ],
+    "快速": [
+     "快速发展",
+     "快速阅读"
+    ]
+   },
+   "vd": {
+    "准时": [
+     "这趟飞机准时起飞了。",
+     [
+      "明天的考试八点开始，请大家准时到。",
+      "Bài thi ngày mai bắt đầu lúc tám giờ, mời mọi người đến đúng giờ."
+     ]
+    ],
+    "快速": [
+     "在世界快速变化的今天，“学而不厌”变得更加重要。",
+     [
+      "这种方法可以帮助你快速记住生词。",
+      "Phương pháp này có thể giúp bạn nhanh chóng nhớ từ mới."
+     ]
+    ]
+   }
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat",
+  "anhNhanVat": "svg"
+ },
+ "nguonAnh": [
+  {
+   "anh": "anh/piano",
+   "tacPham": "Piano keys by Hans Braxmeier.jpg",
+   "tacGia": "Hans Braxmeier",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Piano_keys_by_Hans_Braxmeier.jpg"
+  },
+  {
+   "anh": "anh/di-dao",
+   "tacPham": "Park na Środuli, Sosnowiec, Jesień 2021.jpg",
+   "tacGia": "Krzysztof Popławski",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Park_na_%C5%9Aroduli,_Sosnowiec,_Jesie%C5%84_2021.jpg"
+  },
+  {
+   "anh": "anh/giang-duong",
+   "tacPham": "Mathematics lecture at the Helsinki University of Technology.jpg",
+   "tacGia": "Tungsten",
+   "giayPhep": "Public domain",
+   "giayPhepUrl": "",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Mathematics_lecture_at_the_Helsinki_University_of_Technology.jpg"
+  },
+  {
+   "anh": "anh/khong-tu",
+   "tacPham": "Statue of Confucius at Beijing temple.JPG",
+   "tacGia": "Mx. Granger",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Statue_of_Confucius_at_Beijing_temple.JPG"
+  },
+  {
+   "anh": "anh/thu-vien",
+   "tacPham": "CCC Main Library Reading Room",
+   "tacGia": "Mrogers93",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=60595719"
+  }
+ ]
+}

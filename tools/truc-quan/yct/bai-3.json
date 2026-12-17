@@ -1,0 +1,206 @@
+{
+  "khoiDong": {
+    "de": "Con nhìn từng ảnh, nghĩ xem ảnh nói từ nào rồi chọn thẻ đúng nhé.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Tuyệt vời! Con chọn đúng hết rồi!",
+    "mon": [
+      {
+        "anh": "dia-cau",
+        "ten": "国",
+        "giai": "Quả địa cầu có rất nhiều nước — 国 guó là nước, quốc gia."
+      },
+      {
+        "anh": "nguoi-di-bo",
+        "ten": "人",
+        "giai": "Một người đang đi bộ — chữ 人 rén trông như hai chân đang bước."
+      },
+      {
+        "anh": "go-cua",
+        "ten": "谁",
+        "giai": "Cốc cốc! Có ai gõ cửa — 谁 shéi? Ai đó?"
+      },
+      {
+        "anh": "truong-thanh",
+        "ten": "中国人",
+        "giai": "Vạn Lý Trường Thành ở Trung Quốc. Người Trung Quốc gọi là 中国人 Zhōngguó rén."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "他",
+        "谁"
+      ],
+      "anh": [
+        {
+          "anh": "go-cua",
+          "chu": "谁？— Ai đó?"
+        }
+      ],
+      "cum": {
+        "谁": [
+          [
+            "是谁",
+            "là ai"
+          ]
+        ]
+      },
+      "vd": {
+        "他": [
+          "他叫明明。"
+        ],
+        "谁": [
+          "你是谁？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "是"
+      ],
+      "cum": {
+        "是": [
+          [
+            "是老师",
+            "là cô giáo"
+          ],
+          [
+            "不是",
+            "không phải"
+          ]
+        ]
+      },
+      "vd": {
+        "是": [
+          "我是乐乐。",
+          "她是老师。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "哪",
+        "国"
+      ],
+      "anh": [
+        {
+          "anh": "dia-cau",
+          "chu": "哪国？— nước nào?"
+        }
+      ],
+      "cum": {
+        "哪": [
+          [
+            "哪国",
+            "nước nào"
+          ]
+        ],
+        "国": [
+          [
+            "中国",
+            "Trung Quốc"
+          ]
+        ]
+      },
+      "vd": {
+        "哪": [
+          "她是哪国人？"
+        ],
+        "国": [
+          "老师是哪国人？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "人",
+        "中国人"
+      ],
+      "anh": [
+        {
+          "anh": "nguoi-di-bo",
+          "chu": "人 — người"
+        },
+        {
+          "anh": "truong-thanh",
+          "chu": "中国 — Trung Quốc"
+        }
+      ],
+      "cum": {
+        "人": [
+          [
+            "哪国人",
+            "người nước nào"
+          ]
+        ],
+        "中国人": [
+          [
+            "是中国人",
+            "là người Trung Quốc"
+          ]
+        ]
+      },
+      "vd": {
+        "人": [
+          "他不是中国人。"
+        ],
+        "中国人": [
+          "老师是中国人吗？"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "乐乐",
+        "甜甜"
+      ],
+      [
+        "明明",
+        "乐乐"
+      ],
+      [
+        "乐乐",
+        "明明"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "dia-cau",
+      "tacPham": "Mappamondo- Nord America",
+      "tacGia": "Amber Avalona",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=116717128"
+    },
+    {
+      "anh": "nguoi-di-bo",
+      "tacPham": "Walking At Sunset",
+      "tacGia": "Giuseppe Milo",
+      "giayPhep": "CC BY 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=72726051"
+    },
+    {
+      "anh": "go-cua",
+      "tacPham": "Knock, knock - Door detail - Sascha Grosser",
+      "tacGia": "Sascha Grosser",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=72000355"
+    },
+    {
+      "anh": "truong-thanh",
+      "tacPham": "Great Wall of China July 2006",
+      "tacGia": "Nicolas Perrault III",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=11726877"
+    }
+  ]
+}

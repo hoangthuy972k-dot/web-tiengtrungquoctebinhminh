@@ -1,0 +1,239 @@
+{
+  "khoiDong": {
+    "de": "Con nhìn từng ảnh, đoán xem ảnh nói từ nào rồi chọn thẻ đúng nhé.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Giỏi quá! Con đoán đúng hết rồi!",
+    "mon": [
+      {
+        "anh": "cho-vui",
+        "ten": "高兴",
+        "giai": "Chú chó cười toe, lè lưỡi — chú đang rất vui: 高兴 gāoxìng."
+      },
+      {
+        "anh": "/images/truc-quan/hsk1v3/bai-1/bat-tay.webp",
+        "ten": "认识",
+        "giai": "Hai bàn tay bắt nhau khi gặp bạn mới — làm quen: 认识 rènshi."
+      },
+      {
+        "anh": "/images/truc-quan/hsk1v3/bai-1/qua-tang.webp",
+        "ten": "什么",
+        "giai": "Hộp quà bí mật! Bên trong là 什么 shénme — cái gì nhỉ?"
+      },
+      {
+        "anh": "khong-cho",
+        "ten": "不",
+        "giai": "Biển có gạch chéo đỏ: chó KHÔNG được vào — 不 bù là không."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "我",
+        "她"
+      ],
+      "vd": {
+        "我": [
+          "我叫乐乐。"
+        ],
+        "她": [
+          "她叫什么？",
+          [
+            "她很高兴。",
+            "Bạn ấy rất vui."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "叫",
+        "什么"
+      ],
+      "anh": [
+        {
+          "anh": "/images/truc-quan/hsk1v3/bai-1/qua-tang.webp",
+          "chu": "什么？— cái gì?"
+        }
+      ],
+      "cum": {
+        "叫": [
+          [
+            "叫什么",
+            "tên là gì"
+          ]
+        ]
+      },
+      "vd": {
+        "叫": [
+          "你叫乐乐吗？"
+        ],
+        "什么": [
+          "你好！你叫什么？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "认识"
+      ],
+      "anh": [
+        {
+          "anh": "/images/truc-quan/hsk1v3/bai-1/bat-tay.webp",
+          "chu": "认识你，很高兴！"
+        }
+      ],
+      "cum": {
+        "认识": [
+          [
+            "认识你",
+            "quen bạn"
+          ],
+          [
+            "认识老师",
+            "quen cô giáo"
+          ]
+        ]
+      },
+      "vd": {
+        "认识": [
+          "我认识她。",
+          [
+            "你认识老师吗？",
+            "Con có quen cô giáo không?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "很",
+        "高兴"
+      ],
+      "anh": [
+        {
+          "anh": "cho-vui",
+          "chu": "很高兴！— rất vui!"
+        }
+      ],
+      "cum": {
+        "很": [
+          [
+            "很好",
+            "rất tốt, rất khỏe"
+          ]
+        ],
+        "高兴": [
+          [
+            "很高兴",
+            "rất vui"
+          ],
+          [
+            "不高兴",
+            "không vui"
+          ]
+        ]
+      },
+      "vd": {
+        "很": [
+          "我很好。",
+          "老师很好。"
+        ],
+        "高兴": [
+          "我很高兴！",
+          "你高兴吗？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "吗",
+        "不"
+      ],
+      "anh": [
+        {
+          "anh": "khong-cho",
+          "chu": "不 — không được vào"
+        }
+      ],
+      "cum": {
+        "吗": [
+          [
+            "好吗",
+            "có khỏe không"
+          ]
+        ],
+        "不": [
+          [
+            "不认识",
+            "không quen"
+          ],
+          [
+            "不好",
+            "không tốt"
+          ]
+        ]
+      },
+      "vd": {
+        "吗": [
+          "你好吗？"
+        ],
+        "不": [
+          "我不叫乐乐，我叫明明。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "乐乐",
+        "甜甜"
+      ],
+      [
+        "明明",
+        "乐乐"
+      ],
+      [
+        "甜甜",
+        "明明"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "cho-vui",
+      "tacPham": "Happy Dog (2593900179)",
+      "tacGia": "Rennett Stowe from USA",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=26303154"
+    },
+    {
+      "anh": "/images/truc-quan/hsk1v3/bai-1/bat-tay.webp",
+      "tacPham": "Handshake (Workshop Cologne '06)",
+      "tacGia": "Tobias Wolter",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=690035"
+    },
+    {
+      "anh": "/images/truc-quan/hsk1v3/bai-1/qua-tang.webp",
+      "tacPham": "Giving a gift",
+      "tacGia": "asenat29",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=34971379"
+    },
+    {
+      "anh": "khong-cho",
+      "tacPham": "Tiverton , No Dogs Sign - geograph.org.uk - 6474560",
+      "tacGia": "Lewis Clarke",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=150230570"
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "khoiDong": {
+    "de": "Con nhìn từng ảnh rồi chọn từ đúng nhé. Nhìn kỹ hai cái tổ chim!",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Giỏi quá! Con chọn đúng hết rồi!",
+    "mon": [
+      {
+        "anh": "nha",
+        "ten": "家",
+        "giai": "Ngôi nhà mái đỏ xinh xắn — 家 jiā là nhà, gia đình."
+      },
+      {
+        "anh": "vit-me",
+        "ten": "妈妈",
+        "giai": "Vịt mẹ dẫn đàn vịt con đi bơi — 妈妈 māma là mẹ."
+      },
+      {
+        "anh": "to-trung",
+        "ten": "有",
+        "giai": "Trong tổ có ba quả trứng — 有 yǒu là có."
+      },
+      {
+        "anh": "to-trong",
+        "ten": "没有",
+        "giai": "Tổ trống trơn, không có quả trứng nào — 没有 méiyǒu là không có."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "爸爸",
+        "妈妈"
+      ],
+      "anh": [
+        {
+          "anh": "vit-me",
+          "chu": "妈妈 — vịt mẹ và các con"
+        }
+      ],
+      "cum": {
+        "爸爸": [
+          [
+            "好爸爸",
+            "người bố tốt"
+          ]
+        ],
+        "妈妈": [
+          [
+            "爸爸妈妈",
+            "bố mẹ"
+          ]
+        ]
+      },
+      "vd": {
+        "爸爸": [
+          "我爸爸是老师。"
+        ],
+        "妈妈": [
+          "我妈妈是中国人。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "哥哥",
+        "姐姐"
+      ],
+      "cum": {
+        "哥哥": [
+          [
+            "哥哥姐姐",
+            "anh chị"
+          ]
+        ],
+        "姐姐": [
+          [
+            "一个姐姐",
+            "một chị gái"
+          ]
+        ]
+      },
+      "vd": {
+        "哥哥": [
+          "我哥哥叫明明。"
+        ],
+        "姐姐": [
+          "她是我姐姐。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "妹妹",
+        "和"
+      ],
+      "cum": {
+        "和": [
+          [
+            "爸爸和妈妈",
+            "bố và mẹ"
+          ]
+        ]
+      },
+      "vd": {
+        "妹妹": [
+          "我妹妹叫甜甜。",
+          "你有妹妹吗？"
+        ],
+        "和": [
+          "我有一个哥哥和一个妹妹。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "家",
+        "口"
+      ],
+      "anh": [
+        {
+          "anh": "nha",
+          "chu": "家 — nhà"
+        },
+        {
+          "anh": "chim-canh-cut",
+          "chu": "Một nhà chim cánh cụt"
+        }
+      ],
+      "cum": {
+        "家": [
+          [
+            "老师家",
+            "nhà cô giáo"
+          ]
+        ],
+        "口": [
+          [
+            "三口人",
+            "ba người (trong nhà)"
+          ],
+          [
+            "几口人",
+            "mấy người"
+          ]
+        ]
+      },
+      "vd": {
+        "家": [
+          "我家有爸爸、妈妈和我。"
+        ],
+        "口": [
+          "我家有五口人。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "有",
+        "没有"
+      ],
+      "anh": [
+        {
+          "anh": "to-trung",
+          "chu": "有 — có trứng"
+        },
+        {
+          "anh": "to-trong",
+          "chu": "没有 — không có trứng"
+        }
+      ],
+      "cum": {
+        "有": [
+          [
+            "有哥哥",
+            "có anh trai"
+          ]
+        ],
+        "没有": [
+          [
+            "没有姐姐",
+            "không có chị gái"
+          ]
+        ]
+      },
+      "vd": {
+        "有": [
+          "我有一个姐姐。"
+        ],
+        "没有": [
+          "我没有哥哥。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "几",
+        "个"
+      ],
+      "cum": {
+        "几": [
+          [
+            "几个",
+            "mấy (cái, người)"
+          ]
+        ],
+        "个": [
+          [
+            "一个",
+            "một (cái, người)"
+          ]
+        ]
+      },
+      "vd": {
+        "几": [
+          "你有几个哥哥？"
+        ],
+        "个": [
+          "我有三个妹妹。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "乐乐",
+        "明明"
+      ],
+      [
+        "明明",
+        "甜甜"
+      ],
+      [
+        "甜甜",
+        "乐乐"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "nha",
+      "tacPham": "Cottage, 259 Williams Street",
+      "tacGia": "Kiwi05",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=37908530"
+    },
+    {
+      "anh": "vit-me",
+      "tacPham": "Mandarin Duck with Ducklings - geograph.org.uk - 7899938",
+      "tacGia": "Christine Matthews",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=169921402"
+    },
+    {
+      "anh": "to-trung",
+      "tacPham": "Bird-nest-with-eggs-Sitia-Crete",
+      "tacGia": "Petro Stelte",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=163103350"
+    },
+    {
+      "anh": "to-trong",
+      "tacPham": "Empty nest, Torre - geograph.org.uk - 5474242",
+      "tacGia": "Derek Harper",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=138059410"
+    },
+    {
+      "anh": "chim-canh-cut",
+      "tacPham": "Emperor penguins in Antarctica",
+      "tacGia": "Dafna Ben nun",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=117757803"
+    }
+  ]
+}

@@ -1,0 +1,787 @@
+{
+ "_ghiChu": "Học trực quan — gan.js đọc file này, sinh trucQuanData trong public/js/hsk4v3-bai-16-data.js. Định dạng: tools/hsk4v3/QUY-CACH.md mục “Học trực quan”. Ảnh: public/images/hsk4v3/bai-16/anh/*.webp (720×540, ảnh tự do giấy phép, ghi nguồn ở nguonAnh).",
+ "anhMo": {
+  "anh": "anh/huy-chuyen",
+  "zh": "取消",
+  "chu": "Bài khoá 1: Bạch Gia Nguyệt định cuối tuần đi Nam Kinh, nhưng trường đột ngột báo có kỳ thi, nên 我已经把机票和酒店取消了。Vương Nhất Tuyết nói: 真是计划赶不上变化啊！ — Kế hoạch không theo kịp thay đổi."
+ },
+ "khoiDong": {
+  "de": "看图配对 — Kế hoạch và thay đổi! Ghép mỗi ảnh với TỪ MỚI và TỪ ĐI KÈM thường gặp (地铁时间表, 逛街, 观看电影…). Chạm một thẻ bên dưới rồi chạm vào ảnh (hoặc chạm ảnh trước).",
+  "nhan": [
+   "Từ mới",
+   "Từ đi kèm"
+  ],
+  "mon": [
+   {
+    "anh": "anh/lich-tau",
+    "ten": "时间表",
+    "vi": [
+     "地铁"
+    ],
+    "giai": "Bảng giờ tàu ở một ga tàu điện ngầm Bắc Kinh (地铁时间表). Muốn đi đúng giờ thì 按照时间表 — theo đúng thời gian biểu."
+   },
+   {
+    "anh": "anh/pho-di-bo",
+    "ten": "逛",
+    "vi": [
+     "街"
+    ],
+    "giai": "Phố đi bộ ở Trường Sa, người đi dạo đông đúc. Đi dạo phố là 逛街; cũng nói 逛商场, 逛公园."
+   },
+   {
+    "anh": "anh/rap-phim",
+    "ten": "观看",
+    "vi": [
+     "电影"
+    ],
+    "giai": "Rạp chiếu phim với hàng ghế đỏ hướng về màn ảnh lớn. 观看 là “xem” trang trọng: 观看电影, 观看比赛, 观看演出. Trong bài: 在家观看了一部电影."
+   },
+   {
+    "anh": "anh/huy-chuyen",
+    "ten": "取消",
+    "vi": [
+     "航班"
+    ],
+    "giai": "Bảng thông tin ở sân bay hiện toàn chữ CANCELLED — các chuyến bay bị huỷ: 航班取消了. Trong bài, Lý Văn 把机票和酒店取消了."
+   }
+  ],
+  "vi": [
+   {
+    "zh": "地铁",
+    "py": "dìtiě",
+    "vn": "tàu điện ngầm"
+   },
+   {
+    "zh": "街",
+    "py": "jiē",
+    "vn": "phố, đường phố"
+   },
+   {
+    "zh": "电影",
+    "py": "diànyǐng",
+    "vn": "phim, điện ảnh"
+   },
+   {
+    "zh": "航班",
+    "py": "hángbān",
+    "vn": "chuyến bay"
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "tu": [
+    "本来",
+    "只好"
+   ],
+   "cum": {
+    "本来": [
+     "本来打算",
+     "本来就……"
+    ],
+    "只好": [
+     "只好在家复习",
+     "只好等着"
+    ]
+   },
+   "vd": {
+    "本来": [
+     "我本来想周末去看电影，可是后来有事，就没去成。",
+     [
+      "我本来不想去，后来朋友一直请我，我就去了。",
+      "Lúc đầu tôi không muốn đi, sau đó bạn cứ mời mãi nên tôi đi."
+     ]
+    ],
+    "只好": [
+     "最后一班车已经走了，我们只好打车回家。",
+     [
+      "门打不开，我只好在门口等妈妈回来。",
+      "Không mở được cửa, tôi đành đứng ở cửa đợi mẹ về."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "赶上",
+    "旅行"
+   ],
+   "cum": {
+    "赶上": [
+     "赶上火车",
+     "没赶上"
+    ],
+    "旅行": [
+     "旅行计划",
+     "一次旅行"
+    ]
+   },
+   "vd": {
+    "赶上": [
+     "我跑得很快，终于赶上了最后一班车。",
+     [
+      "今天起晚了，我没赶上第一节课。",
+      "Hôm nay dậy muộn, tôi không kịp tiết học đầu tiên."
+     ]
+    ],
+    "旅行": [
+     "暑假我打算和朋友去云南旅行。",
+     [
+      "这次旅行虽然很累，但是很有意思。",
+      "Chuyến đi lần này tuy mệt nhưng rất thú vị."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "推迟",
+    "取消"
+   ],
+   "anh": [
+    {
+     "anh": "anh/huy-chuyen",
+     "chu": "航班取消了 · chuyến bay bị huỷ"
+    }
+   ],
+   "cum": {
+    "推迟": [
+     "推迟会议",
+     "推迟到明天"
+    ],
+    "取消": [
+     "取消计划",
+     "取消会议"
+    ]
+   },
+   "vd": {
+    "推迟": [
+     "因为天气不好，比赛推迟到下周举行。",
+     [
+      "老师生病了，今天的课推迟到周五上。",
+      "Thầy ốm rồi, buổi học hôm nay lùi sang thứ Sáu."
+     ]
+    ],
+    "取消": [
+     "因为下大雨，今天的航班都取消了。",
+     [
+      "下这么大的雪，运动会只好取消了。",
+      "Tuyết rơi lớn thế này, đại hội thể thao đành phải huỷ."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "可惜",
+    "失望"
+   ],
+   "cum": {
+    "可惜": [
+     "太可惜了",
+     "可惜的是"
+    ],
+    "失望": [
+     "感到失望",
+     "对……很失望"
+    ]
+   },
+   "vd": {
+    "可惜": [
+     "这么好的机会，你不去真可惜。",
+     [
+      "这件衣服只穿过一次就不能穿了，太可惜了。",
+      "Bộ quần áo này mới mặc một lần đã không mặc được nữa, tiếc quá."
+     ]
+    ],
+    "失望": [
+     "你一定能做好，别让大家失望。",
+     [
+      "那家饭馆的菜没有网上说的那么好，让人有点儿失望。",
+      "Món ăn quán đó không ngon như trên mạng nói, hơi thất vọng."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "确实",
+    "关键"
+   ],
+   "cum": {
+    "确实": [
+     "确实很重要",
+     "确实说得对"
+    ],
+    "关键": [
+     "问题的关键",
+     "关键时候"
+    ]
+   },
+   "vd": {
+    "确实": [
+     "这个办法确实不错，我们试试吧。",
+     [
+      "你说的确实是个好办法，我再想想。",
+      "Cách bạn nói quả thật là cách hay, để tôi nghĩ thêm."
+     ]
+    ],
+    "关键": [
+     "学好外语的关键是多听多说。",
+     [
+      "关键时候，还是老朋友最愿意帮忙。",
+      "Lúc then chốt, vẫn là bạn cũ sẵn lòng giúp nhất."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "等到",
+    "早晨"
+   ],
+   "cum": {
+    "等到": [
+     "等到明年",
+     "等到他回来"
+    ],
+    "早晨": [
+     "每天早晨",
+     "早晨的空气"
+    ]
+   },
+   "vd": {
+    "等到": [
+     "等到工作不那么忙了，我想和家人去海边玩儿几天。",
+     [
+      "等到孩子睡着了，妈妈才开始做自己的事。",
+      "Đợi đến khi con ngủ, mẹ mới bắt đầu làm việc của mình."
+     ]
+    ],
+    "早晨": [
+     "每天早晨，爷爷都去公园打太极拳。",
+     [
+      "早晨的公园特别安静，我们出去走走吧。",
+      "Buổi sáng sớm công viên rất yên tĩnh, chúng mình ra ngoài đi dạo đi."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "忽然",
+    "一切"
+   ],
+   "cum": {
+    "忽然": [
+     "忽然下雨了",
+     "忽然想起"
+    ],
+    "一切": [
+     "一切顺利",
+     "一切问题"
+    ]
+   },
+   "vd": {
+    "忽然": [
+     "我们正在上课，外面忽然下起了大雨。",
+     [
+      "走到半路，我忽然想起来手机没带。",
+      "Đi được nửa đường, tôi chợt nhớ ra mình quên mang điện thoại."
+     ]
+    ],
+    "一切": [
+     "别担心，一切都会好起来的。",
+     [
+      "祝你在新的城市一切顺利！",
+      "Chúc bạn mọi việc suôn sẻ ở thành phố mới!"
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "增加",
+    "调整"
+   ],
+   "cum": {
+    "增加": [
+     "增加内容",
+     "增加了一倍"
+    ],
+    "调整": [
+     "调整时间",
+     "调整心情"
+    ]
+   },
+   "vd": {
+    "增加": [
+     "这两年，来越南旅游的中国人增加了很多。",
+     [
+      "这学期的课增加了两节口语课。",
+      "Học kỳ này có thêm hai tiết khẩu ngữ."
+     ]
+    ],
+    "调整": [
+     "考试推迟了，我得调整一下复习计划。",
+     [
+      "考试前一天要调整好心情，别太紧张。",
+      "Một ngày trước kỳ thi phải điều chỉnh tâm trạng thật tốt, đừng quá căng thẳng."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "错误",
+    "并且"
+   ],
+   "cum": {
+    "错误": [
+     "改错误",
+     "错误的想法"
+    ],
+    "并且": [
+     "……，并且……",
+     "并且做得很好"
+    ]
+   },
+   "vd": {
+    "错误": [
+     "每个人都会犯错误，关键是要及时改。",
+     [
+      "这次作业里有几个错误，你自己找找看。",
+      "Bài tập lần này có vài lỗi, em tự tìm thử xem."
+     ]
+    ],
+    "并且": [
+     "他学习很努力，并且经常帮助同学。",
+     [
+      "这家店的菜很好吃，并且价钱也不贵。",
+      "Món ăn cửa hàng này rất ngon, hơn nữa giá cũng không đắt."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "例子",
+    "详细"
+   ],
+   "cum": {
+    "例子": [
+     "举个例子",
+     "用例子说明"
+    ],
+    "详细": [
+     "详细地介绍",
+     "详细情况"
+    ]
+   },
+   "vd": {
+    "例子": [
+     "你能举个例子吗？我还不太明白。",
+     [
+      "不知道这个词怎么用的时候，可以看看书上的例子。",
+      "Khi không biết dùng từ này thế nào, có thể xem các ví dụ trong sách."
+     ]
+    ],
+    "详细": [
+     "老师，这个问题可以讲得再详细一点儿吗？",
+     [
+      "他把这次旅行的详细情况都写在日记里了。",
+      "Anh ấy viết hết những chi tiết của chuyến đi lần này vào nhật ký."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "时间表",
+    "把握"
+   ],
+   "anh": [
+    {
+     "anh": "anh/lich-tau",
+     "chu": "地铁时间表 · bảng giờ tàu điện ngầm"
+    }
+   ],
+   "cum": {
+    "时间表": [
+     "按照时间表",
+     "火车时间表"
+    ],
+    "把握": [
+     "没有把握",
+     "把握机会"
+    ]
+   },
+   "vd": {
+    "时间表": [
+     "考试前，我给自己做了一份复习时间表。",
+     [
+      "我看了一下火车时间表，下一班车是十点二十。",
+      "Tôi xem bảng giờ tàu hoả rồi, chuyến tiếp theo là mười giờ hai mươi."
+     ]
+    ],
+    "把握": [
+     "这次考试我复习得很认真，很有把握。",
+     [
+      "这次机会很难得，你一定要把握住。",
+      "Cơ hội lần này rất hiếm, bạn nhất định phải nắm lấy."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "相反",
+    "部分"
+   ],
+   "cum": {
+    "相反": [
+     "正好相反",
+     "相反的方向"
+    ],
+    "部分": [
+     "一部分人",
+     "大部分"
+    ]
+   },
+   "vd": {
+    "相反": [
+     "我们俩的看法正好相反。",
+     [
+      "他以为我会生气，相反，我觉得他说得很对。",
+      "Anh ấy tưởng tôi sẽ giận, ngược lại, tôi thấy anh ấy nói rất đúng."
+     ]
+    ],
+    "部分": [
+     "这篇文章可以分成三个部分。",
+     [
+      "我们班大部分同学都去过北京。",
+      "Phần lớn bạn trong lớp tôi đều đã từng đến Bắc Kinh."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "轻松",
+    "灵活"
+   ],
+   "cum": {
+    "轻松": [
+     "比较轻松",
+     "轻松一下"
+    ],
+    "灵活": [
+     "灵活调整",
+     "灵活的方法"
+    ]
+   },
+   "vd": {
+    "轻松": [
+     "考完试了，周末好好儿轻松轻松吧。",
+     [
+      "这次的作业很简单，大家都轻松地完成了。",
+      "Bài tập lần này rất đơn giản, mọi người đều làm xong một cách nhẹ nhàng."
+     ]
+    ],
+    "灵活": [
+     "这份工作的时间很灵活，我可以自己安排。",
+     [
+      "学生词不能只记，还要学会灵活运用。",
+      "Học từ mới không thể chỉ học thuộc, còn phải biết vận dụng linh hoạt."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "标准",
+    "严格"
+   ],
+   "cum": {
+    "标准": [
+     "标准答案",
+     "招聘标准"
+    ],
+    "严格": [
+     "严格要求自己",
+     "严格的老师"
+    ]
+   },
+   "vd": {
+    "标准": [
+     "她的普通话说得非常标准。",
+     [
+      "这家公司的招聘标准很高，很难进去。",
+      "Tiêu chuẩn tuyển dụng của công ty này rất cao, rất khó vào."
+     ]
+    ],
+    "严格": [
+     "我们老师对学生要求很严格。",
+     [
+      "这个学校对学生的要求非常严格。",
+      "Trường này yêu cầu với học sinh vô cùng nghiêm khắc."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "取得",
+    "说不定"
+   ],
+   "cum": {
+    "取得": [
+     "取得成绩",
+     "取得进步"
+    ],
+    "说不定": [
+     "说不定就成功了",
+     "说不定他已经走了"
+    ]
+   },
+   "vd": {
+    "取得": [
+     "经过一年的努力，他终于取得了好成绩。",
+     [
+      "只要坚持下去，你也能取得进步。",
+      "Chỉ cần kiên trì, bạn cũng có thể tiến bộ."
+     ]
+    ],
+    "说不定": [
+     "带上伞吧，说不定下午会下雨。",
+     [
+      "你再去问问吧，说不定还有票呢。",
+      "Bạn hỏi lại xem, biết đâu vẫn còn vé đấy."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "却",
+    "不得不"
+   ],
+   "cum": {
+    "却": [
+     "却没来",
+     "却很高兴"
+    ],
+    "不得不": [
+     "不得不改变计划",
+     "不得不加班"
+    ]
+   },
+   "vd": {
+    "却": [
+     "我叫了他好几次，他却没听见。",
+     [
+      "外面很冷，他却只穿了一件衬衫。",
+      "Bên ngoài rất lạnh, vậy mà anh ấy chỉ mặc một chiếc áo sơ mi."
+     ]
+    ],
+    "不得不": [
+     "因为生病，他不得不在家休息了一个星期。",
+     [
+      "电脑坏了，我不得不用手机写作业。",
+      "Máy tính hỏng rồi, tôi buộc phải làm bài tập bằng điện thoại."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "约",
+    "不便"
+   ],
+   "cum": {
+    "约": [
+     "约好了",
+     "约个时间"
+    ],
+    "不便": [
+     "带来不便",
+     "不便说"
+    ]
+   },
+   "vd": {
+    "约": [
+     "我约了几个朋友周末一起去爬山。",
+     [
+      "我跟王老师约好了，明天下午去他办公室。",
+      "Tôi đã hẹn với thầy Vương, chiều mai đến văn phòng thầy."
+     ]
+    ],
+    "不便": [
+     "这里交通不便，去市中心要两个多小时。",
+     [
+      "电梯正在检查，给大家带来不便，非常抱歉。",
+      "Thang máy đang được kiểm tra, gây bất tiện cho mọi người, thành thật xin lỗi."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "也许",
+    "无法",
+    "接受"
+   ],
+   "cum": {
+    "也许": [
+     "也许会",
+     "也许明天"
+    ],
+    "无法": [
+     "无法参加",
+     "无法联系"
+    ],
+    "接受": [
+     "接受邀请",
+     "接受任务"
+    ]
+   },
+   "vd": {
+    "也许": [
+     "他还没回消息，也许在忙吧。",
+     [
+      "也许明天会下雨，我们下周再去吧。",
+      "Có lẽ mai trời mưa, tuần sau chúng ta hẵng đi."
+     ]
+    ],
+    "无法": [
+     "雨太大了，我们无法按时出发。",
+     [
+      "手机没电了，我无法给家里打电话。",
+      "Điện thoại hết pin, tôi không có cách nào gọi về nhà."
+     ]
+    ],
+    "接受": [
+     "他很愿意接受别人的意见。",
+     [
+      "他很高兴地接受了这个工作。",
+      "Anh ấy vui vẻ nhận công việc này."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "逛",
+    "有趣"
+   ],
+   "anh": [
+    {
+     "anh": "anh/pho-di-bo",
+     "chu": "逛街 · dạo phố"
+    }
+   ],
+   "cum": {
+    "逛": [
+     "逛街",
+     "逛公园"
+    ],
+    "有趣": [
+     "有趣的故事",
+     "有趣的人"
+    ]
+   },
+   "vd": {
+    "逛": [
+     "周末我常和妈妈去商场逛逛。",
+     [
+      "吃完晚饭，我们一家人去河边逛了逛。",
+      "Ăn tối xong, cả nhà tôi ra bờ sông đi dạo."
+     ]
+    ],
+    "有趣": [
+     "这本书里有很多有趣的故事。",
+     [
+      "我们的汉语老师说话很有趣，大家都爱听。",
+      "Thầy dạy tiếng Hán của chúng tôi nói chuyện rất thú vị, ai cũng thích nghe."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "观看",
+    "部"
+   ],
+   "anh": [
+    {
+     "anh": "anh/rap-phim",
+     "chu": "在电影院观看电影 · xem phim ở rạp"
+    }
+   ],
+   "cum": {
+    "观看": [
+     "观看比赛",
+     "观看演出"
+    ],
+    "部": [
+     "一部电影",
+     "一部小说"
+    ]
+   },
+   "vd": {
+    "观看": [
+     "很多人来到体育馆观看足球比赛。",
+     [
+      "晚会上，同学们一边观看演出，一边为朋友加油。",
+      "Trong buổi dạ hội, các bạn vừa xem biểu diễn vừa cổ vũ cho bạn mình."
+     ]
+    ],
+    "部": [
+     "这部小说我看了三遍，每一遍都有新的发现。",
+     [
+      "这部电影我已经看过两遍了，还想再看一遍。",
+      "Bộ phim này tôi đã xem hai lần rồi, vẫn muốn xem thêm lần nữa."
+     ]
+    ]
+   }
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat",
+  "anhNhanVat": "svg"
+ },
+ "nguonAnh": [
+  {
+   "anh": "anh/lich-tau",
+   "tacPham": "Eastbound train timetable at L1 Jianguomen Station (20210906162603)",
+   "tacGia": "N509FZ",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=109789895"
+  },
+  {
+   "anh": "anh/pho-di-bo",
+   "tacPham": "Changsha Pedestrian Street 3 July 2024G",
+   "tacGia": "Huangdan2060",
+   "giayPhep": "CC BY 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=150188898"
+  },
+  {
+   "anh": "anh/huy-chuyen",
+   "tacPham": "2025 AC Strike YYZ cancellation board 1",
+   "tacGia": "OhanaUnitedTalk page",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=172783454"
+  },
+  {
+   "anh": "anh/rap-phim",
+   "tacPham": "Tervetuloa ainutlaatuiseen Maximiin",
+   "tacGia": "JIP",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=177754442"
+  }
+ ]
+}

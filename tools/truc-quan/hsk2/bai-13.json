@@ -1,0 +1,313 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Em nhớ từ mới bài 13 rồi đấy.",
+    "mon": [
+      {
+        "anh": "qian-bi",
+        "ten": "铅笔",
+        "giai": "Cây bút chì đang được gọt — 铅笔 qiānbǐ. Bài khoá: 那个手里拿着铅笔的呢？"
+      },
+      {
+        "anh": "bin-guan",
+        "ten": "宾馆",
+        "giai": "Toà nhà khách sạn bên đường — 宾馆 bīnguǎn (khách sạn, nhà khách). Bài khoá: 这离新宾馆远吗？"
+      },
+      {
+        "anh": "lu-kou",
+        "ten": "路口",
+        "giai": "Ngã tư nhìn từ trên cao, các con đường gặp nhau — 路口 lùkǒu. Bài khoá: 到了前面的路口再往右走。"
+      },
+      {
+        "anh": "shou",
+        "ten": "手",
+        "giai": "Lòng bàn tay mở ra — 手 shǒu (tay). 手里 = trong tay; 洗手 = rửa tay."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "手",
+        "拿"
+      ],
+      "anh": [
+        {
+          "anh": "shou",
+          "chu": "手"
+        },
+        {
+          "anh": "na",
+          "chu": "手里拿着杯子"
+        }
+      ],
+      "cum": {
+        "手": [
+          "手里",
+          "两只手"
+        ],
+        "拿": [
+          "拿书",
+          "帮我拿"
+        ]
+      },
+      "vd": {
+        "手": [
+          "请举手。",
+          [
+            "我的手很冷，我们快回家吧。",
+            "Tay tôi lạnh quá, chúng mình mau về nhà thôi."
+          ]
+        ],
+        "拿": [
+          "请帮我拿一下这本书。",
+          "他手里拿着手机。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "着",
+        "铅笔"
+      ],
+      "anh": [
+        {
+          "anh": "qian-bi",
+          "chu": "铅笔"
+        }
+      ],
+      "cum": {
+        "着": [
+          "拿着",
+          "坐着看"
+        ],
+        "铅笔": [
+          "一支铅笔",
+          "用铅笔写"
+        ]
+      },
+      "vd": {
+        "着": [
+          "他坐着看电视。",
+          [
+            "妈妈笑着说：“生日快乐！”",
+            "Mẹ cười nói: “Chúc mừng sinh nhật!”"
+          ]
+        ],
+        "铅笔": [
+          "请给我一支铅笔。",
+          [
+            "我的铅笔找不到了，你看见了吗？",
+            "Tôi không tìm thấy bút chì của mình, bạn có thấy không?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "一直",
+        "往"
+      ],
+      "anh": [
+        {
+          "anh": "yi-zhi",
+          "chu": "一直往前走"
+        }
+      ],
+      "cum": {
+        "一直": [
+          "一直走",
+          "一直等"
+        ],
+        "往": [
+          "往前走",
+          "往右"
+        ]
+      },
+      "vd": {
+        "一直": [
+          "他一直在等你。",
+          [
+            "一直往前走，医院就在路口右边。",
+            "Cứ đi thẳng về phía trước, bệnh viện ở ngay bên phải ngã tư."
+          ]
+        ],
+        "往": [
+          "请往这边看。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "路口",
+        "宾馆"
+      ],
+      "anh": [
+        {
+          "anh": "lu-kou",
+          "chu": "路口"
+        },
+        {
+          "anh": "bin-guan",
+          "chu": "宾馆"
+        }
+      ],
+      "cum": {
+        "路口": [
+          "第一个路口",
+          "在路口等"
+        ],
+        "宾馆": [
+          "住宾馆",
+          "宾馆的服务员"
+        ]
+      },
+      "vd": {
+        "路口": [
+          "路口有很多车。"
+        ],
+        "宾馆": [
+          "我们住在这家宾馆。",
+          [
+            "宾馆离机场远不远？",
+            "Khách sạn cách sân bay có xa không?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "长",
+        "笑"
+      ],
+      "cum": {
+        "长": [
+          "长得很高",
+          "长大"
+        ],
+        "笑": [
+          "爱笑",
+          "笑着说"
+        ]
+      },
+      "vd": {
+        "长": [
+          "孩子长得很快。",
+          [
+            "她长得很漂亮，眼睛大大的。",
+            "Cô ấy rất xinh, đôi mắt to tròn."
+          ]
+        ],
+        "笑": [
+          "他笑了。",
+          "别笑我。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "班"
+      ],
+      "cum": {
+        "班": [
+          "我们班",
+          "班里"
+        ]
+      },
+      "vd": {
+        "班": [
+          "我们班有二十个学生。",
+          [
+            "我们班的同学都喜欢唱歌。",
+            "Các bạn lớp mình đều thích hát."
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "女",
+        "男"
+      ],
+      [
+        "男",
+        "女"
+      ],
+      [
+        "女",
+        "男"
+      ],
+      [
+        "女",
+        "男"
+      ]
+    ],
+    "anh": [
+      null,
+      {
+        "anh": "qian-bi",
+        "chu": "手里拿着铅笔"
+      },
+      null,
+      {
+        "anh": "lu-kou",
+        "chu": "到了前面的路口再往右走"
+      }
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "qian-bi",
+      "tacPham": "Sharpener with Pencil",
+      "tacGia": "Alexander Klink",
+      "giayPhep": "CC BY 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=9677296"
+    },
+    {
+      "anh": "bin-guan",
+      "tacPham": "Mount Pleasant Hotel, Belle Vue Terrace, Malvern - geograph.org.uk - 1356538",
+      "tacGia": "Bob Embleton",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=14087759"
+    },
+    {
+      "anh": "lu-kou",
+      "tacPham": "Crossroad in winter 2",
+      "tacGia": "Victor Vizu.",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=12690243"
+    },
+    {
+      "anh": "shou",
+      "tacPham": "Right Hand Palm",
+      "tacGia": "Eyefive45",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=127044270"
+    },
+    {
+      "anh": "na",
+      "tacPham": "Coffee cup in hands at a cafe during a morning break with a focus on espresso served on a small plate",
+      "tacGia": "Shixart1985",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=189589719"
+    },
+    {
+      "anh": "yi-zhi",
+      "tacPham": "Australia's Longest Straight Road 146,6 km - panoramio",
+      "tacGia": "Korkut Tas",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=53531958"
+    }
+  ]
+}

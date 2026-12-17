@@ -1,0 +1,245 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Em nhớ từ mới bài 12 rồi đấy.",
+    "mon": [
+      {
+        "anh": "xue",
+        "ten": "雪",
+        "giai": "Tuyết phủ trắng hai bên đường — 雪 xuě (tuyết); tuyết rơi là 下雪. Bài khoá: 下雪了，今天真冷。"
+      },
+      {
+        "anh": "du",
+        "ten": "度",
+        "giai": "Chiếc nhiệt kế phủ đầy tuyết — đo nhiệt độ bằng 度 dù (độ): 零下十度 = âm mười độ."
+      },
+      {
+        "anh": "chuan",
+        "ten": "穿",
+        "giai": "Người đang mặc chiếc áo phao dày — 穿 chuān (mặc). Trời lạnh phải 穿得多一点儿."
+      },
+      {
+        "anh": "jin",
+        "ten": "进",
+        "giai": "Hai cánh cửa mở rộng vào trong phòng — 进 jìn (vào): 请进！进房间。"
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "雪",
+        "穿"
+      ],
+      "anh": [
+        {
+          "anh": "xue",
+          "chu": "下雪了"
+        },
+        {
+          "anh": "chuan",
+          "chu": "穿得多"
+        }
+      ],
+      "cum": {
+        "雪": [
+          "下雪",
+          "大雪"
+        ],
+        "穿": [
+          "穿衣服",
+          "穿得少"
+        ]
+      },
+      "vd": {
+        "雪": [
+          "这里冬天常常下雪。",
+          [
+            "外面下雪了，我们别出去了。",
+            "Bên ngoài tuyết rơi rồi, chúng mình đừng ra ngoài nữa."
+          ]
+        ],
+        "穿": [
+          "他喜欢穿白色的鞋。",
+          [
+            "今天很冷，你多穿一件衣服吧。",
+            "Hôm nay lạnh lắm, bạn mặc thêm một chiếc áo đi."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "零",
+        "度"
+      ],
+      "anh": [
+        {
+          "anh": "du",
+          "chu": "零下十度"
+        }
+      ],
+      "cum": {
+        "零": [
+          "零度",
+          "零下"
+        ],
+        "度": [
+          "十度",
+          "多少度"
+        ]
+      },
+      "vd": {
+        "零": [
+          "现在是零下五度。"
+        ],
+        "度": [
+          "今天三十五度，太热了。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "进",
+        "近"
+      ],
+      "anh": [
+        {
+          "anh": "jin",
+          "chu": "请进！"
+        }
+      ],
+      "cum": {
+        "进": [
+          "进来",
+          "进教室"
+        ],
+        "近": [
+          "很近",
+          "离这儿很近"
+        ]
+      },
+      "vd": {
+        "进": [
+          "请进！",
+          [
+            "老师进教室了，大家别说话了。",
+            "Thầy vào lớp rồi, mọi người đừng nói chuyện nữa."
+          ]
+        ],
+        "近": [
+          "这儿离公司近吗？",
+          [
+            "我家离机场很近，坐车十分钟就到。",
+            "Nhà tôi rất gần sân bay, đi xe mười phút là đến."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "妻子",
+        "弟弟"
+      ],
+      "cum": {
+        "妻子": [
+          "他的妻子",
+          "妻子和孩子"
+        ],
+        "弟弟": [
+          "两个弟弟",
+          "弟弟的手机"
+        ]
+      },
+      "vd": {
+        "妻子": [
+          "他和妻子一起去旅游。"
+        ],
+        "弟弟": [
+          "我弟弟比我小两岁。",
+          [
+            "弟弟正在洗衣服，你等他一下。",
+            "Em trai đang giặt quần áo, bạn đợi cậu ấy một chút."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "得"
+      ],
+      "cum": {
+        "得": [
+          "说得很快",
+          "做得不错"
+        ]
+      },
+      "vd": {
+        "得": [
+          "他说得很清楚。",
+          [
+            "你跑步跑得真快！",
+            "Bạn chạy bộ nhanh thật đấy!"
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "男",
+        "女"
+      ],
+      [
+        "女",
+        "男"
+      ],
+      [
+        "女",
+        "男"
+      ],
+      [
+        "男",
+        "女"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "xue",
+      "tacPham": "Snowy street in Noshiro City 20210121d",
+      "tacGia": "掬茶",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=114516794"
+    },
+    {
+      "anh": "du",
+      "tacPham": "Thermometer on Mt. Howard (12645517404)",
+      "tacGia": "Oregon Department of Transportation",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=35841548"
+    },
+    {
+      "anh": "chuan",
+      "tacPham": "Adidas Helionic Down Jacket",
+      "tacGia": "Adenosine Triphosphate",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=121928726"
+    },
+    {
+      "anh": "jin",
+      "tacPham": "Interior front view of Daejojeon Hall through open doors at Changdeokgung Palace in Seoul",
+      "tacGia": "Basile Morin",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=150254574"
+    }
+  ]
+}

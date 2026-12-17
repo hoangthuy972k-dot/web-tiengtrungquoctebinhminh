@@ -1,0 +1,811 @@
+{
+ "_ghiChu": "Học trực quan — gan.js đọc file này, sinh trucQuanData trong public/js/hsk4v3-bai-14-data.js. Định dạng: tools/hsk4v3/QUY-CACH.md mục “Học trực quan”. Ảnh: public/images/hsk4v3/bai-14/anh/*.webp (720×540, ảnh tự do giấy phép, ghi nguồn ở nguonAnh).",
+ "anhMo": {
+  "anh": "anh/tra",
+  "zh": "茶叶",
+  "chu": "Bài khoá 1: Sáng thứ Bảy, Annie đến tiệm trà. 这里茶叶这么多，究竟买哪种好呢？Cô bán hàng giới thiệu: hôm nay mua đủ hai lạng tặng nửa lạng. Ở Trung Quốc, trà thường được cân theo 两 (lạng, 50 g) và 斤 (cân, 500 g)."
+ },
+ "khoiDong": {
+  "de": "看图配对 — Đi mua sắm phải nói đúng LƯỢNG TỪ! Ghép mỗi ảnh với TÊN MÓN ĐỒ và LƯỢNG TỪ đi kèm (一__茶叶, 一__外套…). Chạm một thẻ bên dưới rồi chạm vào ảnh (hoặc chạm ảnh trước).",
+  "nhan": [
+   "Món đồ",
+   "Lượng từ"
+  ],
+  "mon": [
+   {
+    "anh": "anh/tra",
+    "ten": "茶叶",
+    "vi": [
+     "两"
+    ],
+    "giai": "Lá trà khô bán theo cân: 一两茶叶 (một lạng trà = 50 g), 半斤茶叶. Trong bài, Annie 先买六两这种绿茶."
+   },
+   {
+    "anh": "anh/ao-khoac",
+    "ten": "外套",
+    "vi": [
+     "件"
+    ],
+    "giai": "Áo khoác dài. Quần áo mặc phần trên dùng 件: 一件外套, 一件毛衣, 一件衬衫."
+   },
+   {
+    "anh": "anh/tat",
+    "ten": "袜子",
+    "vi": [
+     "双"
+    ],
+    "giai": "Một đôi tất len. Đồ đi theo đôi dùng 双: 一双袜子, 一双鞋, 一双筷子."
+   },
+   {
+    "anh": "anh/hop",
+    "ten": "盒子",
+    "vi": [
+     "个"
+    ],
+    "giai": "Hộp quà thắt nơ đỏ. 盒子 dùng lượng từ 个: 买一个盒子装进去 — mua một cái hộp để đựng trà tặng người khác."
+   }
+  ],
+  "vi": [
+   "两",
+   {
+    "zh": "件",
+    "py": "jiàn",
+    "vn": "chiếc (áo, quần áo)"
+   },
+   {
+    "zh": "双",
+    "py": "shuāng",
+    "vn": "đôi"
+   },
+   {
+    "zh": "个",
+    "py": "gè",
+    "vn": "cái (lượng từ chung)"
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "tu": [
+    "茶叶",
+    "两"
+   ],
+   "anh": [
+    {
+     "anh": "anh/tra",
+     "chu": "一两茶叶 · một lạng trà"
+    }
+   ],
+   "cum": {
+    "茶叶": [
+     "买茶叶",
+     "茶叶店"
+    ],
+    "两": [
+     "二两",
+     "多少钱一两"
+    ]
+   },
+   "vd": {
+    "茶叶": [
+     "听说这家店的茶叶不错，我想买一些送给爸爸。",
+     [
+      "这种茶叶闻着很香，喝起来也不错。",
+      "Loại trà này ngửi rất thơm, uống cũng ngon."
+     ]
+    ],
+    "两": [
+     "这种茶叶多少钱一两？",
+     [
+      "我只要二两就够了，太多了喝不完。",
+      "Tôi chỉ cần hai lạng là đủ, nhiều quá uống không hết."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "盒子",
+    "装"
+   ],
+   "anh": [
+    {
+     "anh": "anh/hop",
+     "chu": "礼物盒子 · hộp quà"
+    }
+   ],
+   "cum": {
+    "盒子": [
+     "一个盒子",
+     "打开盒子"
+    ],
+    "装": [
+     "装进盒子",
+     "装满了"
+    ]
+   },
+   "vd": {
+    "盒子": [
+     "这个盒子里装的是什么？",
+     [
+      "这个盒子太小了，装不下这么多月饼。",
+      "Cái hộp này nhỏ quá, không đựng nổi nhiều bánh Trung thu thế này."
+     ]
+    ],
+    "装": [
+     "我把书都装进包里了。",
+     [
+      "他把要带的衣服都装进了箱子里。",
+      "Anh ấy cho hết quần áo cần mang vào vali."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "抱歉",
+    "暂时"
+   ],
+   "cum": {
+    "抱歉": [
+     "很抱歉",
+     "抱歉，打扰了"
+    ],
+    "暂时": [
+     "暂时没有",
+     "暂时不用"
+    ]
+   },
+   "vd": {
+    "抱歉": [
+     "很抱歉，让您久等了。",
+     [
+      "真抱歉，我今天有事，不能陪你去商场了。",
+      "Thật xin lỗi, hôm nay tôi bận, không đi trung tâm thương mại cùng bạn được."
+     ]
+    ],
+    "暂时": [
+     "这个问题暂时还没有办法解决。",
+     [
+      "你的行李可以暂时放在这儿，下午再来拿。",
+      "Hành lý của bạn có thể tạm để ở đây, chiều quay lại lấy."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "满",
+    "减"
+   ],
+   "cum": {
+    "满": [
+     "满一百减三十",
+     "坐满了"
+    ],
+    "减": [
+     "满100减30",
+     "减了一半"
+    ]
+   },
+   "vd": {
+    "满": [
+     "电影院里坐满了人。",
+     [
+      "弟弟今年满十八岁了，可以自己去旅游了。",
+      "Em trai năm nay tròn mười tám tuổi, có thể tự đi du lịch rồi."
+     ]
+    ],
+    "减": [
+     "这个月我想减几斤。",
+     [
+      "这家店的衣服满三百减五十，挺值的。",
+      "Quần áo cửa hàng này mua đủ ba trăm giảm năm mươi, khá hời."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "各位",
+    "顾客"
+   ],
+   "cum": {
+    "各位": [
+     "各位老师",
+     "各位好"
+    ],
+    "顾客": [
+     "年轻顾客",
+     "吸引顾客"
+    ]
+   },
+   "vd": {
+    "各位": [
+     "各位同学，请安静一下。",
+     [
+      "各位老师，今天的会就开到这儿，谢谢大家。",
+      "Thưa các thầy cô, cuộc họp hôm nay đến đây thôi, cảm ơn mọi người."
+     ]
+    ],
+    "顾客": [
+     "这家店的服务很好，顾客都很满意。",
+     [
+      "为了让顾客满意，售货员每天都很努力。",
+      "Để khách hàng hài lòng, nhân viên bán hàng ngày nào cũng rất cố gắng."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "本",
+    "广播"
+   ],
+   "cum": {
+    "本": [
+     "本店",
+     "本人"
+    ],
+    "广播": [
+     "听广播",
+     "机场广播"
+    ]
+   },
+   "vd": {
+    "本": [
+     "本店今天所有商品打八折。",
+     [
+      "本店的茶叶都是今年的新茶，非常新鲜。",
+      "Trà của tiệm chúng tôi đều là trà mới năm nay, rất tươi."
+     ]
+    ],
+    "广播": [
+     "广播里说，飞机要晚点一个小时。",
+     [
+      "我每天早上一边吃早饭，一边听广播。",
+      "Sáng nào tôi cũng vừa ăn sáng vừa nghe đài."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "假日",
+    "低价",
+    "促销"
+   ],
+   "anh": [
+    {
+     "anh": "anh/khuyen-mai",
+     "chu": "超市促销 · siêu thị khuyến mãi"
+    }
+   ],
+   "cum": {
+    "假日": [
+     "假日活动",
+     "国庆假日"
+    ],
+    "低价": [
+     "低价商品",
+     "低价机票"
+    ],
+    "促销": [
+     "促销活动",
+     "正在促销"
+    ]
+   },
+   "vd": {
+    "假日": [
+     "本商场正在举办运动鞋假日低价促销活动。",
+     [
+      "国庆假日，很多商场都在举办活动。",
+      "Dịp nghỉ lễ Quốc khánh, nhiều trung tâm thương mại đều tổ chức hoạt động."
+     ]
+    ],
+    "低价": [
+     "这家超市经常低价卖水果。",
+     [
+      "我在网上买到了一张低价机票，比平时便宜一半。",
+      "Tôi mua được một vé máy bay giá rẻ trên mạng, rẻ hơn ngày thường một nửa."
+     ]
+    ],
+    "促销": [
+     "超市在做促销，牛奶买一送一。",
+     [
+      "这几天超市正在促销，我们去多买一些水果吧。",
+      "Mấy hôm nay siêu thị đang khuyến mãi, chúng ta đi mua nhiều hoa quả một chút đi."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "广告",
+    "牌子"
+   ],
+   "cum": {
+    "广告": [
+     "做广告",
+     "广告上说"
+    ],
+    "牌子": [
+     "什么牌子",
+     "老牌子"
+    ]
+   },
+   "vd": {
+    "广告": [
+     "电视上的广告太多了。",
+     [
+      "广告上说这种牛奶对身体好，可是谁知道是不是真的呢？",
+      "Quảng cáo nói loại sữa này tốt cho sức khỏe, nhưng ai biết có thật không?"
+     ]
+    ],
+    "牌子": [
+     "你的手机是什么牌子的？",
+     [
+      "这个牌子的鞋很有名，可是价钱太贵了。",
+      "Giày hiệu này rất nổi tiếng, nhưng giá đắt quá."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "降价",
+    "价钱"
+   ],
+   "cum": {
+    "降价": [
+     "降价了",
+     "等降价"
+    ],
+    "价钱": [
+     "问价钱"
+    ]
+   },
+   "vd": {
+    "降价": [
+     "等这件外套降价了我再买。",
+     [
+      "这台电脑降价了，比上个月便宜了五百块。",
+      "Cái máy tính này giảm giá rồi, rẻ hơn tháng trước năm trăm tệ."
+     ]
+    ],
+    "价钱": [
+     "价钱合适的话，我就买。",
+     [
+      "买东西以前，最好先问清楚价钱。",
+      "Trước khi mua đồ, tốt nhất nên hỏi rõ giá trước."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "样式",
+    "种类"
+   ],
+   "cum": {
+    "样式": [
+     "各种样式",
+     [
+      "这种样式",
+      "kiểu dáng này"
+     ]
+    ],
+    "种类": [
+     "商品种类",
+     "不同种类"
+    ]
+   },
+   "vd": {
+    "样式": [
+     "这件外套样式不错，就是颜色有点儿深。",
+     [
+      "这家店的毛衣样式很多，我都不知道选哪件了。",
+      "Áo len ở cửa hàng này nhiều kiểu quá, tôi chẳng biết chọn chiếc nào."
+     ]
+    ],
+    "种类": [
+     "这家店水果的种类很多。",
+     [
+      "图书馆里书的种类很丰富，什么书都有。",
+      "Sách trong thư viện rất phong phú về chủng loại, sách gì cũng có."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "商业",
+    "商品"
+   ],
+   "anh": [
+    {
+     "anh": "anh/sieu-thi",
+     "chu": "超市里的商品 · hàng hoá trong siêu thị"
+    }
+   ],
+   "cum": {
+    "商业": [
+     "商业区",
+     "商业街"
+    ],
+    "商品": [
+     "新商品",
+     "降价商品"
+    ]
+   },
+   "vd": {
+    "商业": [
+     "这条街是城市的商业中心。",
+     [
+      "这条商业街到了晚上特别热闹。",
+      "Con phố thương mại này đến tối rất náo nhiệt."
+     ]
+    ],
+    "商品": [
+     "超市里的商品真多，什么都有。",
+     [
+      "这家超市的商品很全，在这儿什么都能买到。",
+      "Hàng hoá ở siêu thị này rất đầy đủ, ở đây mua gì cũng có."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "盲盒",
+    "缺"
+   ],
+   "cum": {
+    "盲盒": [
+     "开盲盒",
+     "买盲盒"
+    ],
+    "缺": [
+     "缺货",
+     "什么都不缺"
+    ]
+   },
+   "vd": {
+    "盲盒": [
+     "很多年轻人都喜欢买盲盒。",
+     [
+      "我妹妹每个月都要买几个盲盒，打开以前谁也不知道里面是什么。",
+      "Em gái tôi tháng nào cũng mua vài cái hộp mù, trước khi mở chẳng ai biết bên trong là gì."
+     ]
+    ],
+    "缺": [
+     "我们公司现在很缺人。",
+     [
+      "做这道菜还缺两个鸡蛋，你去楼下买一下吧。",
+      "Nấu món này còn thiếu hai quả trứng, bạn xuống dưới nhà mua giúp nhé."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "许多",
+    "表示"
+   ],
+   "cum": {
+    "许多": [
+     "许多人",
+     "许多变化"
+    ],
+    "表示": [
+     "表示感谢",
+     "表示同意"
+    ]
+   },
+   "vd": {
+    "许多": [
+     "许多人都喜欢在网上买东西。",
+     [
+      "这几年，我的老家发生了许多变化。",
+      "Mấy năm nay, quê tôi đã có rất nhiều thay đổi."
+     ]
+    ],
+    "表示": [
+     "他表示一定会按时完成工作。",
+     [
+      "听了我的想法，父母都表示同意。",
+      "Nghe suy nghĩ của tôi xong, bố mẹ đều tỏ ý đồng ý."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "加上",
+    "使得"
+   ],
+   "cum": {
+    "加上": [
+     "加上价格便宜",
+     "加上交通方便"
+    ],
+    "使得": [
+     "使得大家很高兴",
+     "这使得"
+    ]
+   },
+   "vd": {
+    "加上": [
+     "他每天都练习，加上老师教得好，进步特别快。",
+     [
+      "这里风景很美，加上交通方便，每年来旅游的人很多。",
+      "Ở đây phong cảnh rất đẹp, cộng thêm giao thông thuận tiện, năm nào cũng đông người đến du lịch."
+     ]
+    ],
+    "使得": [
+     "这次旅行使得我们的关系更好了。",
+     [
+      "这次没考好，使得他更加努力了。",
+      "Lần này thi không tốt khiến anh ấy càng nỗ lực hơn."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "态度",
+    "友好"
+   ],
+   "cum": {
+    "态度": [
+     "服务态度",
+     "学习态度"
+    ],
+    "友好": [
+     "对人友好",
+     "友好的笑"
+    ]
+   },
+   "vd": {
+    "态度": [
+     "他的学习态度很认真。",
+     [
+      "这家饭馆的菜不错，可是服务态度不太好。",
+      "Món ăn ở quán này ngon, nhưng thái độ phục vụ không tốt lắm."
+     ]
+    ],
+    "友好": [
+     "这里的人对外国人很友好。",
+     [
+      "邻居们都很友好，常常帮我们的忙。",
+      "Hàng xóm đều rất thân thiện, thường giúp đỡ chúng tôi."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "者",
+    "仔细"
+   ],
+   "cum": {
+    "者": [
+     "作者",
+     "读者"
+    ],
+    "仔细": [
+     "仔细检查",
+     "做事很仔细"
+    ]
+   },
+   "vd": {
+    "者": [
+     "这本书的读者大多是年轻人。",
+     [
+      "这次比赛的参加者都是大学生。",
+      "Những người tham gia cuộc thi lần này đều là sinh viên."
+     ]
+    ],
+    "仔细": [
+     "考试的时候要仔细看题。",
+     [
+      "你仔细想想，手机最后放在哪儿了？",
+      "Bạn nghĩ kỹ xem, điện thoại lúc nãy để ở đâu?"
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "对于",
+    "不光"
+   ],
+   "cum": {
+    "对于": [
+     "对于这个问题",
+     "对于……来说"
+    ],
+    "不光": [
+     "不光……还……",
+     "不光是"
+    ]
+   },
+   "vd": {
+    "对于": [
+     "对于这个问题，大家有什么看法？",
+     [
+      "对于刚来中国的留学生来说，最难的是听懂别人说话。",
+      "Đối với du học sinh mới sang Trung Quốc, khó nhất là nghe hiểu người khác nói."
+     ]
+    ],
+    "不光": [
+     "不光我喜欢，我的朋友们也都喜欢。",
+     [
+      "这家店不光卖茶叶，还卖各种杯子。",
+      "Tiệm này không chỉ bán trà mà còn bán đủ loại cốc chén."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "外套",
+    "袜子"
+   ],
+   "anh": [
+    {
+     "anh": "anh/ao-khoac",
+     "chu": "一件外套 · một chiếc áo khoác"
+    },
+    {
+     "anh": "anh/tat",
+     "chu": "一双袜子 · một đôi tất"
+    }
+   ],
+   "cum": {
+    "外套": [
+     "一件外套",
+     "脱外套"
+    ],
+    "袜子": [
+     "一双袜子",
+     "穿袜子"
+    ]
+   },
+   "vd": {
+    "外套": [
+     "天冷了，出门记得穿外套。",
+     [
+      "房间里很暖，你把外套脱了吧。",
+      "Trong phòng ấm lắm, bạn cởi áo khoác ra đi."
+     ]
+    ],
+    "袜子": [
+     "我买了三双袜子。",
+     [
+      "冬天穿厚袜子，脚就不会冷了。",
+      "Mùa đông đi tất dày thì chân sẽ không lạnh."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "究竟",
+    "首先"
+   ],
+   "cum": {
+    "究竟": [
+     "究竟是谁",
+     "究竟为什么"
+    ],
+    "首先": [
+     "首先要",
+     "首先……然后……"
+    ]
+   },
+   "vd": {
+    "究竟": [
+     "你究竟去不去？快决定吧！",
+     [
+      "他昨天没来上课，究竟是为什么？",
+      "Hôm qua cậu ấy không đến lớp, rốt cuộc là vì sao?"
+     ]
+    ],
+    "首先": [
+     "首先，我要感谢大家的帮助。",
+     [
+      "做饭的时候，首先要把手洗干净。",
+      "Khi nấu ăn, trước hết phải rửa tay sạch sẽ."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "分为",
+    "超过"
+   ],
+   "cum": {
+    "分为": [
+     "分为两种",
+     "分为几组"
+    ],
+    "超过": [
+     "超过一百人",
+     "不超过三天"
+    ]
+   },
+   "vd": {
+    "分为": [
+     "这座桥分为上下两层。",
+     [
+      "这次考试分为听力和口语两个部分。",
+      "Bài thi lần này chia thành hai phần nghe và nói."
+     ]
+    ],
+    "超过": [
+     "这次参加比赛的人超过了一百个。",
+     [
+      "每天玩手机最好不要超过一个小时。",
+      "Mỗi ngày chơi điện thoại tốt nhất đừng quá một tiếng."
+     ]
+    ]
+   }
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat",
+  "anhNhanVat": "svg"
+ },
+ "nguonAnh": [
+  {
+   "anh": "anh/tra",
+   "tacPham": "Osmanthusblacktealeaves",
+   "tacGia": "Badagnani",
+   "giayPhep": "CC BY 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=3487771"
+  },
+  {
+   "anh": "anh/ao-khoac",
+   "tacPham": "Coat, army",
+   "tacGia": "A. Levy Ltd.",
+   "giayPhep": "CC BY 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=65643140"
+  },
+  {
+   "anh": "anh/tat",
+   "tacPham": "Socks, pair infant's",
+   "tacGia": "Auckland War Memorial Museum (Tāmaki Paenga Hira)",
+   "giayPhep": "CC BY 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=83071351"
+  },
+  {
+   "anh": "anh/hop",
+   "tacPham": "Brown gift box with red ribbon and bow",
+   "tacGia": "Shixart1985",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=194784498"
+  },
+  {
+   "anh": "anh/sieu-thi",
+   "tacPham": "SPAR supermarket interior Son Moro Cala Millor Mallorca",
+   "tacGia": "Steffen Mokosch",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=180715482"
+  },
+  {
+   "anh": "anh/khuyen-mai",
+   "tacPham": "Yonghui Supermarket’s promotional activities on the second day before closing",
+   "tacGia": "Fumikas Sagisavas",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=153238591"
+  }
+ ]
+}

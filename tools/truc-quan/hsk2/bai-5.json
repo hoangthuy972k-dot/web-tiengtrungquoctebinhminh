@@ -1,0 +1,334 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Em nhớ từ mới bài 5 rồi đấy.",
+    "mon": [
+      {
+        "anh": "yu",
+        "ten": "鱼",
+        "giai": "Con cá nướng bày trên đĩa — 鱼 yú (cá). Bài khoá: 就做你爱吃的鱼吧。"
+      },
+      {
+        "anh": "ka-fei",
+        "ten": "咖啡",
+        "giai": "Tách cà phê đen trên đĩa — 咖啡 kāfēi; uống cà phê là 喝咖啡."
+      },
+      {
+        "anh": "jian",
+        "ten": "件",
+        "giai": "Cả hàng áo sơ mi treo trên giá — đếm áo dùng lượng từ 件 jiàn: 一件衣服, 这件."
+      },
+      {
+        "anh": "kao-shi",
+        "ten": "考试",
+        "giai": "Tờ phiếu trả lời trắc nghiệm của bài thi — 考试 kǎoshì (kỳ thi, đi thi)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "鱼",
+        "准备"
+      ],
+      "anh": [
+        {
+          "anh": "yu",
+          "chu": "准备做鱼"
+        }
+      ],
+      "cum": {
+        "鱼": [
+          "吃鱼",
+          "做鱼"
+        ],
+        "准备": [
+          "准备做菜",
+          "准备好了"
+        ]
+      },
+      "vd": {
+        "鱼": [
+          "我最喜欢吃鱼。",
+          [
+            "妈妈今天晚上做鱼，你来我家吃饭吧。",
+            "Tối nay mẹ nấu cá, bạn đến nhà mình ăn cơm nhé."
+          ]
+        ],
+        "准备": [
+          "我准备去北京旅游。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "件",
+        "不错"
+      ],
+      "anh": [
+        {
+          "anh": "jian",
+          "chu": "这件不错"
+        }
+      ],
+      "cum": {
+        "件": [
+          "一件衣服",
+          "这件"
+        ],
+        "不错": [
+          "很不错",
+          "菜不错"
+        ]
+      },
+      "vd": {
+        "件": [
+          "我要买两件衣服。"
+        ],
+        "不错": [
+          "今天天气不错。",
+          [
+            "这个饭馆的菜不错，我们明天再来吧。",
+            "Món ăn của quán này khá ngon, mai mình lại đến nhé."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "外面"
+      ],
+      "anh": [
+        {
+          "anh": "xia-yu",
+          "chu": "外面在下雨"
+        }
+      ],
+      "cum": {
+        "外面": [
+          "在外面",
+          "外面下雨"
+        ]
+      },
+      "vd": {
+        "外面": [
+          "孩子在外面玩儿。",
+          [
+            "外面下雨了，我们在家看电视吧。",
+            "Bên ngoài mưa rồi, chúng mình ở nhà xem tivi thôi."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "考试",
+        "意思"
+      ],
+      "anh": [
+        {
+          "anh": "kao-shi",
+          "chu": "汉语考试"
+        }
+      ],
+      "cum": {
+        "考试": [
+          "汉语考试",
+          "考试的时候"
+        ],
+        "意思": [
+          "什么意思",
+          "有意思"
+        ]
+      },
+      "vd": {
+        "考试": [
+          "明天有一个汉语考试。",
+          [
+            "考试的时候不能说话。",
+            "Trong giờ thi không được nói chuyện."
+          ]
+        ],
+        "意思": [
+          "这个词是什么意思？",
+          [
+            "我觉得这本书很有意思。",
+            "Tôi thấy quyển sách này rất hay."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "咖啡",
+        "对"
+      ],
+      "anh": [
+        {
+          "anh": "ka-fei",
+          "chu": "一杯咖啡"
+        }
+      ],
+      "cum": {
+        "咖啡": [
+          "喝咖啡",
+          "一杯咖啡"
+        ],
+        "对": [
+          "对身体好",
+          "对我说"
+        ]
+      },
+      "vd": {
+        "咖啡": [
+          "我每天早上喝一杯咖啡。"
+        ],
+        "对": [
+          "运动对身体很好。",
+          [
+            "老师对我们非常好。",
+            "Thầy giáo đối xử với chúng tôi rất tốt."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "还",
+        "可以"
+      ],
+      "cum": {
+        "还": [
+          "还有",
+          "还没有"
+        ],
+        "可以": [
+          "可以去",
+          "不可以"
+        ]
+      },
+      "vd": {
+        "还": [
+          "他还没回家。",
+          "你还想吃什么？"
+        ],
+        "可以": [
+          "这里可以吃饭吗？",
+          [
+            "我可以坐这个椅子吗？",
+            "Tôi ngồi cái ghế này được không?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "就",
+        "以后"
+      ],
+      "cum": {
+        "就": [
+          "就来",
+          "就在这儿"
+        ],
+        "以后": [
+          "考试以后",
+          "以后见"
+        ]
+      },
+      "vd": {
+        "就": [
+          "我就住在这儿。",
+          [
+            "你先去，我就来。",
+            "Bạn đi trước đi, tôi đến ngay."
+          ]
+        ],
+        "以后": [
+          "下课以后我们去踢足球。",
+          [
+            "考试以后我想去旅游。",
+            "Thi xong tôi muốn đi du lịch."
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "男",
+        "女"
+      ],
+      [
+        "女",
+        "男"
+      ],
+      [
+        "女",
+        "男"
+      ],
+      [
+        "女",
+        "男"
+      ]
+    ],
+    "anh": [
+      null,
+      {
+        "anh": "jian",
+        "chu": "这件衣服怎么样？"
+      },
+      null,
+      {
+        "anh": "ka-fei",
+        "chu": "喝咖啡吗？"
+      }
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "yu",
+      "tacPham": "Sinaing na tulingan (braised fish)",
+      "tacGia": "Micluna",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=127616802"
+    },
+    {
+      "anh": "ka-fei",
+      "tacPham": "A small cup of coffee",
+      "tacGia": "Julius Schorzman",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=107645"
+    },
+    {
+      "anh": "jian",
+      "tacPham": "Button down dress shirts for men",
+      "tacGia": "Modern Fellows",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=119314338"
+    },
+    {
+      "anh": "kao-shi",
+      "tacPham": "Scantron form 815-E Half Testing Sheet",
+      "tacGia": "Lexilovescaffeine",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=194319592"
+    },
+    {
+      "anh": "xia-yu",
+      "tacPham": "Rain window reflection (5784253711)",
+      "tacGia": "waferboard",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=180322084"
+    }
+  ]
+}

@@ -1,0 +1,958 @@
+{
+ "_ghiChu": "Học trực quan — gan.js đọc file này, sinh trucQuanData trong public/js/hsk4v3-bai-20-data.js. Định dạng: tools/hsk4v3/QUY-CACH.md mục “Học trực quan”. Ảnh: public/images/hsk4v3/bai-20/anh/*.webp (720×540, ảnh tự do giấy phép, ghi nguồn ở nguonAnh).",
+ "anhMo": {
+  "anh": "anh/tay-ho",
+  "zh": "西湖",
+  "chu": "Bài khoá 1: Gia Nguyệt, Annie và Thiên Trung đi tàu cao tốc đến Hàng Châu: 咱们在车上吃晚餐，到站后就先去西湖吧，夜里的西湖更美。 Tây Hồ Hàng Châu nổi tiếng với hồ nước, đình đài và núi xa."
+ },
+ "khoiDong": {
+  "de": "看图配对 — Lên đường du lịch! Ghép mỗi ảnh với TỪ MỚI và TỪ ĐI KÈM (坐动车, 过安检…). Chạm một thẻ bên dưới rồi chạm vào ảnh (hoặc chạm ảnh trước).",
+  "nhan": [
+   "Từ mới",
+   "Từ đi kèm"
+  ],
+  "mon": [
+   {
+    "anh": "anh/tau-cao-toc",
+    "ten": "动车",
+    "vi": [
+     "坐"
+    ],
+    "giai": "Tàu cao tốc đỗ ở ga Thượng Hải. Đi tàu là 坐动车 (văn viết: 乘动车). Từ Thượng Hải đến Hàng Châu chỉ hơn một tiếng."
+   },
+   {
+    "anh": "anh/an-ninh",
+    "ten": "安检",
+    "vi": [
+     "过"
+    ],
+    "giai": "Khu soi chiếu an ninh ở sân bay với lối xếp hàng. Qua cửa an ninh là 过安检: 安检完就等着登机了."
+   },
+   {
+    "anh": "anh/li-xi",
+    "ten": "红包",
+    "vi": [
+     "发"
+    ],
+    "giai": "Phong bao lì xì đỏ có tiền bên trong. Lì xì (cho người khác) là 发红包 / 给红包; nhận lì xì là 收红包."
+   },
+   {
+    "anh": "anh/tay-ho",
+    "ten": "西湖",
+    "vi": [
+     "杭州"
+    ],
+    "giai": "Đình bên Tây Hồ lúc hoàng hôn. Tây Hồ nổi tiếng nhất ở Hàng Châu: 杭州西湖. (Hà Nội cũng có một Tây Hồ!)"
+   }
+  ],
+  "vi": [
+   {
+    "zh": "坐",
+    "py": "zuò",
+    "vn": "ngồi, đi (tàu xe)"
+   },
+   {
+    "zh": "过",
+    "py": "guò",
+    "vn": "qua, đi qua"
+   },
+   {
+    "zh": "发",
+    "py": "fā",
+    "vn": "phát, gửi"
+   },
+   "杭州"
+  ]
+ },
+ "capTu": [
+  {
+   "tu": [
+    "堵车",
+    "车速"
+   ],
+   "anh": [
+    {
+     "anh": "anh/tac-duong",
+     "chu": "堵车 · tắc đường"
+    }
+   ],
+   "cum": {
+    "堵车": [
+     "路上堵车",
+     "上下班堵车"
+    ],
+    "车速": [
+     "注意车速"
+    ]
+   },
+   "vd": {
+    "堵车": [
+     "下班时间路上车多，经常堵车。",
+     [
+      "今天早上路上堵车，到公司的时候已经九点半了。",
+      "Sáng nay đường tắc, đến công ty đã chín rưỡi."
+     ]
+    ],
+    "车速": [
+     "下雨天路滑，开车时一定要注意车速。",
+     [
+      "高铁的车速比普通火车快得多。",
+      "Tốc độ tàu cao tốc nhanh hơn tàu hoả thường nhiều."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "动车",
+    "列"
+   ],
+   "anh": [
+    {
+     "anh": "anh/tau-cao-toc",
+     "chu": "一列动车 · một đoàn tàu cao tốc"
+    }
+   ],
+   "cum": {
+    "动车": [
+     "坐动车",
+     "动车票"
+    ],
+    "列": [
+     "一列火车",
+     "那列高铁"
+    ]
+   },
+   "vd": {
+    "动车": [
+     "从上海坐动车去杭州，一个多小时就到了。",
+     [
+      "动车上很安静，我一路都在看书。",
+      "Trên tàu cao tốc rất yên tĩnh, tôi đọc sách suốt dọc đường."
+     ]
+    ],
+    "列": [
+     "我们还没有看清楚，一列火车就快速开了过去。",
+     [
+      "下一列开往北京的动车是几点的？",
+      "Chuyến tàu cao tốc tiếp theo đi Bắc Kinh là mấy giờ?"
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "乘",
+    "大巴"
+   ],
+   "cum": {
+    "乘": [
+     "乘飞机",
+     "改乘下一趟"
+    ],
+    "大巴": [
+     "坐大巴",
+     "旅游大巴"
+    ]
+   },
+   "vd": {
+    "乘": [
+     "要是路上堵车，你们就改乘地铁。",
+     [
+      "乘地铁的人越来越多，大家要注意排队。",
+      "Người đi tàu điện ngầm ngày càng đông, mọi người chú ý xếp hàng."
+     ]
+    ],
+    "大巴": [
+     "从机场到市中心，可以坐机场大巴。",
+     [
+      "我们坐了五个小时的大巴才到那个小城。",
+      "Chúng tôi đi xe khách năm tiếng mới tới thị trấn nhỏ đó."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "难道",
+    "无"
+   ],
+   "cum": {
+    "难道": [
+     "难道你不知道吗？",
+     "难道他不来了？"
+    ],
+    "无": [
+     "无座票",
+     "无人"
+    ]
+   },
+   "vd": {
+    "难道": [
+     "这么冷的天，你只穿了一件衬衫，难道不怕感冒吗？",
+     [
+      "都十点了，难道他还没起床？",
+      "Mười giờ rồi, lẽ nào cậu ấy vẫn chưa dậy?"
+     ]
+    ],
+    "无": [
+     "节假日火车票很难买，有时候只能买到无座票。",
+     [
+      "这件事跟你无关，你就别担心了。",
+      "Chuyện này không liên quan đến bạn, bạn đừng lo nữa."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "晚餐",
+    "夜"
+   ],
+   "cum": {
+    "晚餐": [
+     "吃晚餐",
+     "准备晚餐"
+    ],
+    "夜": [
+     "半夜",
+     "一夜没睡"
+    ]
+   },
+   "vd": {
+    "晚餐": [
+     "酒店的晚餐六点开始，七点半结束。",
+     [
+      "今天的晚餐是我做的，你们尝尝怎么样。",
+      "Bữa tối hôm nay là tôi nấu, mọi người nếm thử xem thế nào."
+     ]
+    ],
+    "夜": [
+     "我们在杭州玩了三天两夜。",
+     [
+      "为了准备考试，他昨天一夜没睡。",
+      "Để chuẩn bị thi, hôm qua cậu ấy thức trắng cả đêm."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "杭州",
+    "西湖"
+   ],
+   "anh": [
+    {
+     "anh": "anh/tay-ho",
+     "chu": "杭州西湖 · Tây Hồ Hàng Châu"
+    }
+   ],
+   "cum": {
+    "杭州": [
+     "去杭州",
+     "杭州的茶"
+    ],
+    "西湖": [
+     "西湖边",
+     "夜里的西湖"
+    ]
+   },
+   "vd": {
+    "杭州": [
+     "杭州离上海不远，坐动车一个多小时就到了。",
+     [
+      "杭州的茶很有名，我们买了一些带回家。",
+      "Trà Hàng Châu rất nổi tiếng, chúng tôi mua một ít mang về."
+     ]
+    ],
+    "西湖": [
+     "河内也有一个西湖，晚上很多人去那儿散步。",
+     [
+      "我们在西湖边走了两个小时，一点儿也不累。",
+      "Chúng tôi đi dạo bên Tây Hồ hai tiếng, chẳng thấy mệt chút nào."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "苏州",
+    "苏州园林"
+   ],
+   "anh": [
+    {
+     "anh": "anh/vuon-to-chau",
+     "chu": "苏州园林 · vườn cổ Tô Châu"
+    }
+   ],
+   "cum": {
+    "苏州": [
+     "去苏州",
+     "从上海到苏州"
+    ],
+    "苏州园林": [
+     "看苏州园林",
+     "参观苏州园林"
+    ]
+   },
+   "vd": {
+    "苏州": [
+     "苏州园林很有名，每年都有很多外国游客来参观。",
+     [
+      "苏州的小吃又好看又好吃，每一样我都想尝尝。",
+      "Món ăn vặt Tô Châu vừa đẹp vừa ngon, món nào tôi cũng muốn nếm thử."
+     ]
+    ],
+    "苏州园林": [
+     "苏州园林很美，一年四季都有不同的美景。",
+     [
+      "苏州园林里的风景美得像画一样。",
+      "Phong cảnh trong vườn cổ Tô Châu đẹp như tranh vẽ."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "安检",
+    "登机"
+   ],
+   "anh": [
+    {
+     "anh": "anh/an-ninh",
+     "chu": "安检口 · cửa kiểm tra an ninh"
+    }
+   ],
+   "cum": {
+    "安检": [
+     "过安检",
+     "安检口"
+    ],
+    "登机": [
+     "登机牌",
+     "登机口"
+    ]
+   },
+   "vd": {
+    "安检": [
+     "坐地铁也要安检，所以要提前出门。",
+     [
+      "过安检的时候，要把电脑从包里拿出来。",
+      "Khi qua cửa an ninh, phải lấy máy tính ra khỏi túi."
+     ]
+    ],
+    "登机": [
+     "还有半个小时就要登机了，我们快走吧。",
+     [
+      "请大家拿好登机牌，十分钟后开始登机。",
+      "Mời mọi người cầm sẵn thẻ lên máy bay, mười phút nữa bắt đầu lên máy bay."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "航班",
+    "值机"
+   ],
+   "cum": {
+    "航班": [
+     "国际航班",
+     "早上的航班"
+    ],
+    "值机": [
+     "网上值机",
+     "办理值机"
+    ]
+   },
+   "vd": {
+    "航班": [
+     "因为天气不好，今天很多航班都晚点了。",
+     [
+      "我坐的是早上七点的航班，所以五点就得出门。",
+      "Tôi đi chuyến bay bảy giờ sáng, nên năm giờ đã phải ra khỏi nhà."
+     ]
+    ],
+    "值机": [
+     "现在可以在手机上值机，又方便又节约时间。",
+     [
+      "国际航班最好提前三个小时到机场办理值机。",
+      "Chuyến bay quốc tế tốt nhất nên đến sân bay trước ba tiếng để làm thủ tục."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "旅客",
+    "牌"
+   ],
+   "cum": {
+    "旅客": [
+     "各位旅客",
+     "旅客朋友们"
+    ],
+    "牌": [
+     "车牌",
+     "门牌"
+    ]
+   },
+   "vd": {
+    "旅客": [
+     "这位旅客，请问您有什么需要？",
+     [
+      "各位旅客，前面就是杭州站了，请带好您的行李。",
+      "Kính thưa quý khách, phía trước là ga Hàng Châu, xin mang theo hành lý của mình."
+     ]
+    ],
+    "牌": [
+     "这辆车的车牌号是多少？",
+     [
+      "我只记得那辆车是红色的，没看清楚车牌。",
+      "Tôi chỉ nhớ chiếc xe đó màu đỏ, không nhìn rõ biển số."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "靠",
+    "窗户"
+   ],
+   "cum": {
+    "靠": [
+     "靠窗的座位",
+     "靠自己"
+    ],
+    "窗户": [
+     "开窗户",
+     "关上窗户"
+    ]
+   },
+   "vd": {
+    "靠": [
+     "他累极了，靠在椅子上就睡着了。",
+     [
+      "学好中文不能只靠老师，还要靠自己多练习。",
+      "Học giỏi tiếng Trung không thể chỉ dựa vào thầy cô, còn phải tự luyện tập nhiều."
+     ]
+    ],
+    "窗户": [
+     "外边下雨了，快把窗户关上吧。",
+     [
+      "房间里太热了，你把窗户打开吧。",
+      "Trong phòng nóng quá, bạn mở cửa sổ ra đi."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "转机",
+    "百分之"
+   ],
+   "cum": {
+    "转机": [
+     "在西安转机",
+     "不用转机"
+    ],
+    "百分之": [
+     "百分之五十",
+     "百分之百"
+    ]
+   },
+   "vd": {
+    "转机": [
+     "转机会比直飞更便宜。",
+     [
+      "从越南去西安需要转机吗？",
+      "Từ Việt Nam đi Tây An có cần nối chuyến không?"
+     ]
+    ],
+    "百分之": [
+     "这次考试，我们班百分之九十的同学都通过了。",
+     [
+      "这家店今天所有的东西都便宜百分之二十。",
+      "Hôm nay mọi món ở cửa hàng này đều rẻ hơn hai mươi phần trăm."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "小说",
+    "老舍"
+   ],
+   "cum": {
+    "小说": [
+     "看小说",
+     "一本小说"
+    ],
+    "老舍": [
+     "老舍的小说",
+     "老舍的话剧"
+    ]
+   },
+   "vd": {
+    "小说": [
+     "这本小说太有意思了，我一个晚上就看完了。",
+     [
+      "这部小说很长，我看了一个月才看完。",
+      "Cuốn tiểu thuyết này rất dài, tôi đọc một tháng mới xong."
+     ]
+    ],
+    "老舍": [
+     "老舍是北京人，他的小说写了很多北京人的生活。",
+     [
+      "老舍写过很多话剧，到现在还常常在剧院演出。",
+      "Lão Xá viết nhiều vở kịch nói, đến nay vẫn thường được diễn ở nhà hát."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "唐诗",
+    "流利"
+   ],
+   "cum": {
+    "唐诗": [
+     "读唐诗",
+     "背唐诗"
+    ],
+    "流利": [
+     "说得很流利",
+     "流利的中文"
+    ]
+   },
+   "vd": {
+    "唐诗": [
+     "中国的孩子从小就开始背唐诗。",
+     [
+      "爷爷每天早上都读唐诗，有时候还给我讲诗里的故事。",
+      "Sáng nào ông cũng đọc thơ Đường, có lúc còn kể cho tôi nghe câu chuyện trong thơ."
+     ]
+    ],
+    "流利": [
+     "你中文说得真流利！学了多久了？",
+     [
+      "她才学了一年中文，就能用流利的中文介绍自己了。",
+      "Cô ấy mới học tiếng Trung một năm đã có thể giới thiệu bản thân bằng tiếng Trung lưu loát."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "卷",
+    "里"
+   ],
+   "cum": {
+    "卷": [
+     "万卷书",
+     "第一卷"
+    ],
+    "里": [
+     "万里长城",
+     "几里路"
+    ]
+   },
+   "vd": {
+    "卷": [
+     "这套小说一共有三卷，我已经看完两卷了。",
+     [
+      "这本书的上卷我看完了，下卷还没买到。",
+      "Quyển thượng của bộ sách này tôi đọc xong rồi, quyển hạ vẫn chưa mua được."
+     ]
+    ],
+    "里": [
+     "我家离学校只有两里路，走路十分钟就到了。",
+     [
+      "万里长城太长了，我们一天只爬了一小段。",
+      "Vạn Lý Trường Thành dài quá, cả ngày chúng tôi chỉ leo được một đoạn ngắn."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "泼水节",
+    "泼"
+   ],
+   "cum": {
+    "泼水节": [
+     "过泼水节",
+     "泼水节上"
+    ],
+    "泼": [
+     "泼水",
+     "被泼了一身水"
+    ]
+   },
+   "vd": {
+    "泼水节": [
+     "泼水节上，大家互相泼水，祝对方新年幸福。",
+     [
+      "每年四月，很多游客专门去云南过泼水节。",
+      "Tháng Tư hằng năm, nhiều du khách đến Vân Nam chỉ để đón Tết té nước."
+     ]
+    ],
+    "泼": [
+     "孩子们互相泼水，玩得特别开心。",
+     [
+      "他不小心被泼了一身水，可是一点儿也不生气。",
+      "Anh ấy bất ngờ bị té ướt cả người nhưng chẳng giận chút nào."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "西双版纳",
+    "少数"
+   ],
+   "cum": {
+    "西双版纳": [
+     "去西双版纳",
+     "云南西双版纳"
+    ],
+    "少数": [
+     "少数民族",
+     "少数人"
+    ]
+   },
+   "vd": {
+    "西双版纳": [
+     "西双版纳一年四季都很暖和，冬天去旅行特别舒服。",
+     [
+      "西双版纳的水果特别多，又便宜又新鲜。",
+      "Hoa quả ở Tây Song Bản Nạp rất nhiều, vừa rẻ vừa tươi."
+     ]
+    ],
+    "少数": [
+     "只有少数人反对这个计划，多数人都同意。",
+     [
+      "大部分同学同意周末去爬山，只有少数人想去看电影。",
+      "Phần lớn các bạn đồng ý cuối tuần đi leo núi, chỉ số ít muốn đi xem phim."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "民族",
+    "唐装"
+   ],
+   "cum": {
+    "民族": [
+     "民族文化",
+     "民族服装"
+    ],
+    "唐装": [
+     "穿唐装",
+     "红色的唐装"
+    ]
+   },
+   "vd": {
+    "民族": [
+     "中国有56个民族，越南有54个民族。",
+     [
+      "每个民族都有自己的传统节日。",
+      "Dân tộc nào cũng có ngày lễ truyền thống của riêng mình."
+     ]
+    ],
+    "唐装": [
+     "过春节的时候，爷爷喜欢穿唐装。",
+     [
+      "他穿上唐装，看起来很像一位老师。",
+      "Anh ấy mặc áo Đường trang vào, trông rất giống một thầy giáo."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "从中",
+    "总结"
+   ],
+   "cum": {
+    "从中": [
+     "从中了解",
+     "从中学到"
+    ],
+    "总结": [
+     "总结经验",
+     "总结一下"
+    ]
+   },
+   "vd": {
+    "从中": [
+     "这次失败让他从中学到了很多。",
+     [
+      "多跟中国朋友聊天儿，你能从中学到很多书上没有的话。",
+      "Trò chuyện nhiều với bạn Trung Quốc, bạn có thể học được nhiều câu không có trong sách."
+     ]
+    ],
+    "总结": [
+     "旅行回来以后，我们一起总结了这次的经验。",
+     [
+      "每次考试以后，我都会总结一下自己的问题。",
+      "Sau mỗi kỳ thi, tôi đều tổng kết lại những vấn đề của mình."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "道路",
+    "特点"
+   ],
+   "cum": {
+    "道路": [
+     "城市道路",
+     "人生道路"
+    ],
+    "特点": [
+     "有特点",
+     "主要特点"
+    ]
+   },
+   "vd": {
+    "道路": [
+     "下雪以后，道路很滑，开车要小心。",
+     [
+      "这几年城市道路多了不少，可是车也越来越多。",
+      "Mấy năm nay đường phố nhiều thêm không ít, nhưng xe cũng ngày càng nhiều."
+     ]
+    ],
+    "特点": [
+     "这个手机的特点是拍照好看，很适合年轻人。",
+     [
+      "你能说说南方菜和北方菜有什么特点吗？",
+      "Bạn có thể nói món miền Nam và món miền Bắc có đặc điểm gì không?"
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "所有",
+    "意见"
+   ],
+   "cum": {
+    "所有": [
+     "所有人",
+     "所有问题"
+    ],
+    "意见": [
+     "提意见",
+     "听听大家的意见"
+    ]
+   },
+   "vd": {
+    "所有": [
+     "所有的工作都要在这周末前完成。",
+     [
+      "所有的同学都到了，我们出发吧。",
+      "Tất cả các bạn đến đủ rồi, chúng ta xuất phát thôi."
+     ]
+    ],
+    "意见": [
+     "您好，您对我们的服务有什么意见吗？",
+     [
+      "做决定以前，我想先听听父母的意见。",
+      "Trước khi quyết định, tôi muốn nghe ý kiến của bố mẹ trước."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "细",
+    "烦恼"
+   ],
+   "cum": {
+    "细": [
+     "想得很细",
+     "细雨"
+    ],
+    "烦恼": [
+     "忘记烦恼",
+     "为……烦恼"
+    ]
+   },
+   "vd": {
+    "细": [
+     "这件事你再想细一点儿，别着急决定。",
+     [
+      "外面下着细雨，我们带上伞再出门吧。",
+      "Bên ngoài đang mưa phùn, chúng ta mang ô rồi hãy ra ngoài."
+     ]
+    ],
+    "烦恼": [
+     "我心情不好的时候，就会干点儿自己喜欢的事情，这样能让我暂时忘记烦恼。",
+     [
+      "每个人都有自己的烦恼，说出来会好一点儿。",
+      "Ai cũng có nỗi phiền muộn của riêng mình, nói ra sẽ dễ chịu hơn."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "节省",
+    "红包"
+   ],
+   "anh": [
+    {
+     "anh": "anh/li-xi",
+     "chu": "红包 · phong bao lì xì"
+    }
+   ],
+   "cum": {
+    "节省": [
+     "节省时间",
+     "节省钱"
+    ],
+    "红包": [
+     "发红包",
+     "收红包"
+    ]
+   },
+   "vd": {
+    "节省": [
+     "坐地铁上班，可以节省很多时间。",
+     [
+      "网上购物能节省不少时间。",
+      "Mua sắm trên mạng có thể tiết kiệm khá nhiều thời gian."
+     ]
+    ],
+    "红包": [
+     "过春节的时候，爷爷奶奶给了我一个大红包。",
+     [
+      "春节的时候，孩子们最高兴的事就是收红包。",
+      "Dịp Tết, điều bọn trẻ vui nhất là nhận lì xì."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "当",
+    "要是"
+   ],
+   "cum": {
+    "当": [
+     "就当是……",
+     "就当没听见"
+    ],
+    "要是": [
+     "要是……就……",
+     "要是……的话"
+    ]
+   },
+   "vd": {
+    "当": [
+     "这次没考好，就当是一次经验吧，下次努力就是了。",
+     [
+      "他说的话你别当真，他是开玩笑的。",
+      "Lời cậu ấy nói bạn đừng coi là thật, cậu ấy đùa thôi."
+     ]
+    ],
+    "要是": [
+     "要是出去的话，咱们就爬山，否则我哪儿都不去。",
+     [
+      "要是明天天气好，我们就去公园烤肉。",
+      "Nếu mai trời đẹp, chúng ta sẽ đi công viên nướng thịt."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "导游",
+    "解释"
+   ],
+   "cum": {
+    "导游": [
+     "中文导游",
+     "跟着导游"
+    ],
+    "解释": [
+     "解释清楚",
+     "解释原因"
+    ]
+   },
+   "vd": {
+    "导游": [
+     "我姐姐是导游，经常带外国游客去长城。",
+     [
+      "跟着导游走，就不会找不到路了。",
+      "Đi theo hướng dẫn viên thì sẽ không bị lạc đường."
+     ]
+    ],
+    "解释": [
+     "这个问题你都解释清楚了，我们完全理解，会支持你们的。",
+     [
+      "你先别生气，听我解释一下。",
+      "Bạn đừng giận vội, nghe tôi giải thích đã."
+     ]
+    ]
+   }
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat",
+  "anhNhanVat": "svg"
+ },
+ "nguonAnh": [
+  {
+   "anh": "anh/tay-ho",
+   "tacPham": "Jixianting, West Lake, Hangzhou, China - 01",
+   "tacGia": "Stefan Fussan",
+   "giayPhep": "CC BY-SA 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=83898788"
+  },
+  {
+   "anh": "anh/vuon-to-chau",
+   "tacPham": "20090905 Suzhou Lion Grove Garden 4515",
+   "tacGia": "Jakub Hałun",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=8968931"
+  },
+  {
+   "anh": "anh/an-ninh",
+   "tacPham": "ACV Eureka-Arcata Airport Security Check",
+   "tacGia": "Brandon5485",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=122329265"
+  },
+  {
+   "anh": "anh/tau-cao-toc",
+   "tacPham": "20260517-China Railway High Speed op station in Shanghai (55309467886)",
+   "tacGia": "risastla",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=193633226"
+  },
+  {
+   "anh": "anh/tac-duong",
+   "tacPham": "Traffic jam in Haikou, Hainan, China 01",
+   "tacGia": "Anna Frodesiak",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=18007351"
+  },
+  {
+   "anh": "anh/li-xi",
+   "tacPham": "Angpao, Hongbao Chinese Red Envelop with Money.jpg",
+   "tacGia": "User:Jpquidores",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=30674270"
+  }
+ ]
+}

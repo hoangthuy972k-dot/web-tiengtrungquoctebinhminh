@@ -22,7 +22,7 @@
 
 "dialogs": [
   {"tab":"Mua trà ở tiệm trà","scene":"茶叶店 · Tiệm trà (sáng thứ Bảy, Annie đến tiệm mua trà)","anh":"kv-1",
-   "nguoi":[{"ten":"售货员","anh":"shouhuoyuan"},"安妮"],
+   "nguoi":[{"ten":"售货员","anh":"/images/nhan-vat/shouhuoyuan.svg"},"安妮"],
    "preQuiz":[
      {"q":"安妮想知道：","opts":["红茶的价格","绿茶的价格","有没有红茶","买哪种茶合适"],"ans":3},
      {"q":"安妮最后买了：","opts":["半两绿茶","五两绿茶","六两绿茶","一斤绿茶"],"ans":2}],
@@ -38,7 +38,7 @@
    "kelaiMau":"安妮到茶叶店买茶叶，售货员问她要什么茶。她不知道究竟买哪种好，售货员向她介绍了不同的茶叶。安妮想买一些茶自己喝，再买些送人。但她想买的一种绿茶暂时没有了。售货员向她介绍说，自己喝的话，可以买另一种绿茶，今天满二两送半两，超过半斤再送小礼物；送人的话，可以买个盒子装进去。安妮最后买了六两绿茶和一个盒子，盒子里装了半斤，剩下的用纸包起来了。"},
 
   {"tab":"Mua giày thể thao","scene":"商场 · Trung tâm thương mại (chiều Chủ nhật, Vương Nhất Tuyết muốn mua giày thể thao, Vương Nhất Phi đi cùng)","anh":"kv-2",
-   "nguoi":[{"ten":"广播员","anh":"guangboyuan"},"王一雪","王一飞",{"ten":"售货员","anh":"shouhuoyuan2"}],
+   "nguoi":[{"ten":"广播员","anh":"/images/nhan-vat/guangboyuan.svg"},"王一雪","王一飞",{"ten":"售货员","anh":"/images/nhan-vat/shouhuoyuan-nam.svg"}],
    "preQuiz":[
      {"q":"商场做的运动鞋促销活动是：","opts":["打一折","打五折","打七折","打八五折"],"ans":1},
      {"q":"关于运动鞋，王一飞更重视什么？","opts":["价格高不高","质量好不好","降价没降价","好看不好看"],"ans":1}],

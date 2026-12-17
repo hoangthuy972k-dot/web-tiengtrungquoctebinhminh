@@ -4457,11 +4457,11 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "王一雪",
-    "anh": "/images/hsk4v3/nv/yixue.webp"
+    "anh": "/images/nhan-vat/yixue.svg"
    },
    {
     "ten": "杨同乐",
-    "anh": "/images/hsk4v3/nv/tongle.webp"
+    "anh": "/images/nhan-vat/tongle.svg"
    }
   ],
   "preQuiz": [
@@ -4531,11 +4531,11 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "王一雪",
-    "anh": "/images/hsk4v3/nv/yixue.webp"
+    "anh": "/images/nhan-vat/yixue.svg"
    },
    {
     "ten": "杨同乐",
-    "anh": "/images/hsk4v3/nv/tongle.webp"
+    "anh": "/images/nhan-vat/tongle.svg"
    }
   ],
   "preQuiz": [
@@ -4617,7 +4617,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -4682,7 +4682,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -5691,4 +5691,1619 @@ var writingData = {
   "zh": "为了了解同学们的运动情况，我在班里做了一个调查，一共问了十位同学。调查发现，其中七位同学有锻炼的习惯，他们每周锻炼三次左右，每次一个小时左右。大家的锻炼方式不太一样：有人爱在操场跑步，有人喜欢打乒乓球，还有两位同学办了健身房的会员卡。他们说，健身房环境好、设备全，还有专业教练，能帮助大家把动作做准确。另外三位同学几乎不运动，原因是学习太忙，有时候连周末都要上课，更没有时间锻炼了。小王告诉我，他以前体重增加了不少，后来坚持每天跑步，仅仅两个月就瘦了五公斤，体育老师还表扬他取得了很大的进步。我认为，运动会就要到了，同学们应该互相鼓励，一起参加锻炼。只要方法科学，并且不断坚持，我们的身体就一定会越来越健康。",
   "py": "Wèile liǎojiě tóngxuémen de yùndòng qíngkuàng, wǒ zài bān lǐ zuò le yí gè diàochá, yígòng wèn le shí wèi tóngxué. Diàochá fāxiàn, qízhōng qī wèi tóngxué yǒu duànliàn de xíguàn, tāmen měi zhōu duànliàn sān cì zuǒyòu, měi cì yí gè xiǎoshí zuǒyòu. Dàjiā de duànliàn fāngshì bú tài yíyàng: yǒurén ài zài cāochǎng pǎobù, yǒurén xǐhuan dǎ pīngpāngqiú, hái yǒu liǎng wèi tóngxué bàn le jiànshēnfáng de huìyuánkǎ. Tāmen shuō, jiànshēnfáng huánjìng hǎo, shèbèi quán, hái yǒu zhuānyè jiàoliàn, néng bāngzhù dàjiā bǎ dòngzuò zuò zhǔnquè. Lìngwài sān wèi tóngxué jīhū bú yùndòng, yuányīn shì xuéxí tài máng, yǒushíhou lián zhōumò dōu yào shàngkè, gèng méiyǒu shíjiān duànliàn le. Xiǎo Wáng gàosu wǒ, tā yǐqián tǐzhòng zēngjiā le bùshǎo, hòulái jiānchí měitiān pǎobù, jǐnjǐn liǎng gè yuè jiù shòu le wǔ gōngjīn, tǐyù lǎoshī hái biǎoyáng tā qǔdé le hěn dà de jìnbù. Wǒ rènwéi, yùndònghuì jiù yào dào le, tóngxuémen yīnggāi hùxiāng gǔlì, yìqǐ cānjiā duànliàn. Zhǐyào fāngfǎ kēxué, bìngqiě búduàn jiānchí, wǒmen de shēntǐ jiù yídìng huì yuèláiyuè jiànkāng."
  }
+};
+var trucQuanData = {
+ "anhMo": {
+  "src": "/images/hsk4v3/bai-17/anh/phong-gym.webp",
+  "w": 720,
+  "h": 540,
+  "chu": "Bài khoá 1: Tan làm, Dương Đồng Lạc từ chối đi nhờ xe chị Nhất Tuyết vì 我一会儿还要去一趟健身房。Cậu ấy mới làm thẻ hội viên ở phòng gym cạnh cơ quan. Còn em, em thích rèn luyện bằng cách nào?",
+  "zh": "健身房",
+  "py": "jiànshēnfáng",
+  "vn": "phòng tập thể hình, phòng gym"
+ },
+ "khoiDong": {
+  "de": "看图配对 — Vận động và ăn uống lành mạnh! Ghép mỗi ảnh với TÊN và ĐỘNG TỪ đi kèm (打乒乓球, 喝果汁…). Chạm một thẻ bên dưới rồi chạm vào ảnh (hoặc chạm ảnh trước).",
+  "vi": [
+   {
+    "zh": "打",
+    "py": "dǎ",
+    "vn": "chơi (môn bóng)"
+   },
+   {
+    "zh": "喝",
+    "py": "hē",
+    "vn": "uống"
+   },
+   {
+    "zh": "吃",
+    "py": "chī",
+    "vn": "ăn"
+   },
+   {
+    "zh": "跑步",
+    "py": "pǎobù",
+    "vn": "chạy bộ"
+   }
+  ],
+  "nhanTen": "Tên",
+  "nhanVi": "Động từ đi kèm",
+  "mon": [
+   {
+    "src": "/images/hsk4v3/bai-17/anh/bong-ban.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "乒乓球",
+    "py": "pīngpāngqiú",
+    "vn": "bóng bàn",
+    "vi": [
+     "打"
+    ],
+    "giai": "Trận bóng bàn ở một giải đấu lớn. Chơi bóng bàn là 打乒乓球 — dùng 打 với các môn dùng tay/vợt: 打篮球, 打网球."
+   },
+   {
+    "src": "/images/hsk4v3/bai-17/anh/nuoc-cam.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "果汁",
+    "py": "guǒzhī",
+    "vn": "nước ép trái cây",
+    "vi": [
+     "喝"
+    ],
+    "giai": "Một ly nước cam ép. Đồ uống dùng 喝: 喝果汁, 喝酸奶. Trong bài, Đồng Lạc 带了饼干、酸奶和果汁."
+   },
+   {
+    "src": "/images/hsk4v3/bai-17/anh/banh-quy.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "饼干",
+    "py": "bǐnggān",
+    "vn": "bánh quy",
+    "vi": [
+     "吃"
+    ],
+    "giai": "Bánh quy giòn. Đồ ăn dùng 吃: 吃饼干. Lượng từ: 一包饼干 (một gói), 一块饼干 (một chiếc)."
+   },
+   {
+    "src": "/images/hsk4v3/bai-17/anh/san-van-dong.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "操场",
+    "py": "cāochǎng",
+    "vn": "sân tập, sân thể thao (của trường)",
+    "vi": [
+     "跑步"
+    ],
+    "giai": "Sân vận động có đường chạy màu đỏ. 有人爱在操场跑步 — có người thích chạy bộ ở sân vận động."
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 0,
+     "zh": "路过",
+     "py": "lùguò",
+     "pos": "Động từ",
+     "vn": "đi ngang qua, đi qua",
+     "hv": "lộ quá",
+     "cum": [
+      {
+       "zh": "正好路过",
+       "py": "zhènghǎo lùguò",
+       "vn": "tiện đi ngang qua"
+      },
+      {
+       "zh": "路过超市",
+       "py": "lùguò chāoshì",
+       "vn": "đi ngang qua siêu thị"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "昨天我在回家的路上路过了一家新开的咖啡店。",
+       "py": "Zuótiān wǒ zài huíjiā de lùshang lùguò le yì jiā xīn kāi de kāfēidiàn.",
+       "vn": "Hôm qua trên đường về nhà tôi đi ngang qua một quán cà phê mới mở."
+      },
+      {
+       "zh": "每天上班，我都要路过一个小公园。",
+       "py": "Měitiān shàngbān, wǒ dōu yào lùguò yí gè xiǎo gōngyuán.",
+       "vn": "Ngày nào đi làm tôi cũng đi ngang qua một công viên nhỏ."
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "zh": "趟",
+     "py": "tàng",
+     "pos": "Lượng từ",
+     "vn": "chuyến, lượt (đi – về)",
+     "hv": "thảng",
+     "cum": [
+      {
+       "zh": "去一趟",
+       "py": "qù yí tàng",
+       "vn": "đi một chuyến"
+      },
+      {
+       "zh": "回一趟家",
+       "py": "huí yí tàng jiā",
+       "vn": "về nhà một chuyến"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "明天我要去一趟上海，咱们下周再约时间见面吧。",
+       "py": "Míngtiān wǒ yào qù yí tàng Shànghǎi, zánmen xià zhōu zài yuē shíjiān jiànmiàn ba.",
+       "vn": "Mai tôi phải đi Thượng Hải một chuyến, tuần sau chúng ta hẹn thời gian gặp nhau nhé."
+      },
+      {
+       "zh": "手机忘在办公室了，我只好又回去了一趟。",
+       "py": "Shǒujī wàng zài bàngōngshì le, wǒ zhǐhǎo yòu huíqu le yí tàng.",
+       "vn": "Quên điện thoại ở văn phòng, tôi đành phải quay lại một chuyến."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-17/anh/phong-gym.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "健身房 · phòng tập gym"
+    }
+   ],
+   "tu": [
+    {
+     "i": 2,
+     "zh": "健身房",
+     "py": "jiànshēnfáng",
+     "pos": "Danh từ",
+     "vn": "phòng tập thể hình, phòng gym",
+     "hv": "kiện thân phòng",
+     "cum": [
+      {
+       "zh": "去健身房",
+       "py": "qù jiànshēnfáng",
+       "vn": "đi phòng gym"
+      },
+      {
+       "zh": "健身房会员卡",
+       "py": "jiànshēnfáng huìyuánkǎ",
+       "vn": "thẻ hội viên phòng gym"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这家健身房环境好、设备全，所以会员特别多。",
+       "py": "Zhè jiā jiànshēnfáng huánjìng hǎo, shèbèi quán, suǒyǐ huìyuán tèbié duō.",
+       "vn": "Phòng gym này môi trường tốt, thiết bị đầy đủ, nên hội viên rất đông."
+      },
+      {
+       "zh": "这家健身房离地铁站很近，下班去很方便。",
+       "py": "Zhè jiā jiànshēnfáng lí dìtiězhàn hěn jìn, xiàbān qù hěn fāngbiàn.",
+       "vn": "Phòng gym này gần ga tàu điện ngầm, tan làm đến tập rất tiện."
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "zh": "健身",
+     "py": "jiànshēn",
+     "pos": "Động từ",
+     "vn": "tập thể hình, rèn luyện sức khoẻ",
+     "hv": "kiện thân",
+     "cum": [
+      {
+       "zh": "坚持健身",
+       "py": "jiānchí jiànshēn",
+       "vn": "kiên trì tập luyện"
+      },
+      {
+       "zh": "健身习惯",
+       "py": "jiànshēn xíguàn",
+       "vn": "thói quen tập luyện"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他每天下班以后都去健身，已经坚持一年了。",
+       "py": "Tā měitiān xiàbān yǐhòu dōu qù jiànshēn, yǐjīng jiānchí yì nián le.",
+       "vn": "Ngày nào tan làm anh ấy cũng đi tập, đã kiên trì được một năm rồi."
+      },
+      {
+       "zh": "健身最重要的不是热情，而是坚持。",
+       "py": "Jiànshēn zuì zhòngyào de bú shì rèqíng, érshì jiānchí.",
+       "vn": "Tập thể hình, quan trọng nhất không phải là hứng thú mà là kiên trì."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 4,
+     "zh": "体重",
+     "py": "tǐzhòng",
+     "pos": "Danh từ",
+     "vn": "cân nặng",
+     "hv": "thể trọng",
+     "cum": [
+      {
+       "zh": "保持体重",
+       "py": "bǎochí tǐzhòng",
+       "vn": "giữ cân nặng"
+      },
+      {
+       "zh": "标准体重",
+       "py": "biāozhǔn tǐzhòng",
+       "vn": "cân nặng chuẩn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "时间长了，他感觉自己的身体越来越差，体重也一直增加。",
+       "py": "Shíjiān cháng le, tā gǎnjué zìjǐ de shēntǐ yuèláiyuè chà, tǐzhòng yě yìzhí zēngjiā.",
+       "vn": "Lâu dần, anh ấy cảm thấy sức khoẻ của mình ngày càng kém, cân nặng cũng tăng mãi."
+      },
+      {
+       "zh": "过了一个春节，我的体重又增加了三公斤。",
+       "py": "Guò le yí gè Chūnjié, wǒ de tǐzhòng yòu zēngjiā le sān gōngjīn.",
+       "vn": "Qua một cái Tết, cân nặng của tôi lại tăng thêm ba cân."
+      }
+     ]
+    },
+    {
+     "i": 5,
+     "zh": "会员",
+     "py": "huìyuán",
+     "pos": "Danh từ",
+     "vn": "hội viên, thành viên",
+     "hv": "hội viên",
+     "cum": [
+      {
+       "zh": "办会员卡",
+       "py": "bàn huìyuánkǎ",
+       "vn": "làm thẻ hội viên"
+      },
+      {
+       "zh": "会员价",
+       "py": "huìyuán jià",
+       "vn": "giá hội viên"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "楼下新开了一家超市，正在做活动，办会员还送小礼物。",
+       "py": "Lóuxià xīn kāi le yì jiā chāoshì, zhèngzài zuò huódòng, bàn huìyuán hái sòng xiǎo lǐwù.",
+       "vn": "Dưới nhà mới mở một siêu thị, đang có chương trình, làm hội viên còn được tặng quà nhỏ."
+      },
+      {
+       "zh": "用会员卡买东西可以便宜一点儿。",
+       "py": "Yòng huìyuánkǎ mǎi dōngxi kěyǐ piányi yìdiǎnr.",
+       "vn": "Mua hàng bằng thẻ hội viên có thể rẻ hơn một chút."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-17/anh/banh-quy.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "一块饼干 · một chiếc bánh quy"
+    },
+    {
+     "src": "/images/hsk4v3/bai-17/anh/sua-chua.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "一杯酸奶 · một cốc sữa chua"
+    }
+   ],
+   "tu": [
+    {
+     "i": 6,
+     "zh": "饼干",
+     "py": "bǐnggān",
+     "pos": "Danh từ",
+     "vn": "bánh quy",
+     "hv": "bính can",
+     "cum": [
+      {
+       "zh": "一包饼干",
+       "py": "yì bāo bǐnggān",
+       "vn": "một gói bánh quy"
+      },
+      {
+       "zh": "巧克力饼干",
+       "py": "qiǎokèlì bǐnggān",
+       "vn": "bánh quy sô-cô-la"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "孩子饿了，我给他拿了几块饼干。",
+       "py": "Háizi è le, wǒ gěi tā ná le jǐ kuài bǐnggān.",
+       "vn": "Con đói rồi, tôi lấy cho nó mấy cái bánh quy."
+      },
+      {
+       "zh": "路上饿了可以吃点儿饼干，我给你放在包里了。",
+       "py": "Lùshang è le kěyǐ chī diǎnr bǐnggān, wǒ gěi nǐ fàngzài bāo lǐ le.",
+       "vn": "Đi đường đói thì ăn chút bánh quy, mẹ để trong túi cho con rồi."
+      }
+     ]
+    },
+    {
+     "i": 7,
+     "zh": "酸奶",
+     "py": "suānnǎi",
+     "pos": "Danh từ",
+     "vn": "sữa chua",
+     "hv": "toan nãi",
+     "cum": [
+      {
+       "zh": "一盒酸奶",
+       "py": "yì hé suānnǎi",
+       "vn": "một hộp sữa chua"
+      },
+      {
+       "zh": "水果酸奶",
+       "py": "shuǐguǒ suānnǎi",
+       "vn": "sữa chua trái cây"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "她早上一般都会喝杯酸奶，觉得这样对身体有好处。",
+       "py": "Tā zǎoshang yìbān dōu huì hē bēi suānnǎi, juéde zhèyàng duì shēntǐ yǒu hǎochù.",
+       "vn": "Buổi sáng cô ấy thường ăn một hộp sữa chua, thấy như vậy tốt cho sức khoẻ."
+      },
+      {
+       "zh": "这种酸奶有点儿酸，加点儿水果就好吃多了。",
+       "py": "Zhè zhǒng suānnǎi yǒudiǎnr suān, jiā diǎnr shuǐguǒ jiù hǎochī duō le.",
+       "vn": "Loại sữa chua này hơi chua, cho thêm chút hoa quả là ngon hơn nhiều."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-17/anh/nuoc-cam.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "一杯果汁 · một ly nước ép"
+    }
+   ],
+   "tu": [
+    {
+     "i": 8,
+     "zh": "果汁",
+     "py": "guǒzhī",
+     "pos": "Danh từ",
+     "vn": "nước ép trái cây",
+     "hv": "quả trấp",
+     "cum": [
+      {
+       "zh": "一杯果汁",
+       "py": "yì bēi guǒzhī",
+       "vn": "một cốc nước ép"
+      },
+      {
+       "zh": "新鲜果汁",
+       "py": "xīnxiān guǒzhī",
+       "vn": "nước ép tươi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "跟可乐相比，新鲜的果汁对身体更有好处。",
+       "py": "Gēn kělè xiāngbǐ, xīnxiān de guǒzhī duì shēntǐ gèng yǒu hǎochù.",
+       "vn": "So với cô-ca, nước ép tươi tốt cho sức khoẻ hơn."
+      },
+      {
+       "zh": "服务员，请给我来一杯果汁，不要放冰。",
+       "py": "Fúwùyuán, qǐng gěi wǒ lái yì bēi guǒzhī, búyào fàng bīng.",
+       "vn": "Phục vụ ơi, cho tôi một ly nước ép, đừng cho đá."
+      }
+     ]
+    },
+    {
+     "i": 17,
+     "zh": "好处",
+     "py": "hǎochù",
+     "pos": "Danh từ",
+     "vn": "lợi ích, điều tốt",
+     "hv": "hảo xứ",
+     "cum": [
+      {
+       "zh": "对身体有好处",
+       "py": "duì shēntǐ yǒu hǎochù",
+       "vn": "có lợi cho sức khoẻ"
+      },
+      {
+       "zh": "好处和坏处",
+       "py": "hǎochù hé huàichù",
+       "vn": "lợi ích và tác hại"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "多走路对身体有很多好处。",
+       "py": "Duō zǒulù duì shēntǐ yǒu hěn duō hǎochù.",
+       "vn": "Đi bộ nhiều có rất nhiều lợi ích cho sức khoẻ."
+      },
+      {
+       "zh": "吃水果有很多好处，不过也不能吃得太多。",
+       "py": "Chī shuǐguǒ yǒu hěn duō hǎochù, búguò yě bù néng chī de tài duō.",
+       "vn": "Ăn hoa quả có nhiều lợi ích, nhưng cũng không được ăn quá nhiều."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 9,
+     "zh": "教练",
+     "py": "jiàoliàn",
+     "pos": "Danh từ",
+     "vn": "huấn luyện viên",
+     "hv": "giáo luyện",
+     "cum": [
+      {
+       "zh": "健身教练",
+       "py": "jiànshēn jiàoliàn",
+       "vn": "huấn luyện viên thể hình"
+      },
+      {
+       "zh": "足球教练",
+       "py": "zúqiú jiàoliàn",
+       "vn": "huấn luyện viên bóng đá"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "健身房里一般还有专业教练，能帮助大家把动作做准确。",
+       "py": "Jiànshēnfáng lǐ yìbān hái yǒu zhuānyè jiàoliàn, néng bāngzhù dàjiā bǎ dòngzuò zuò zhǔnquè.",
+       "vn": "Trong phòng gym thường còn có huấn luyện viên chuyên nghiệp, giúp mọi người tập động tác cho chuẩn."
+      },
+      {
+       "zh": "我们的足球教练以前是国家队的队员。",
+       "py": "Wǒmen de zúqiú jiàoliàn yǐqián shì guójiāduì de duìyuán.",
+       "vn": "Huấn luyện viên bóng đá của chúng tôi trước đây là cầu thủ đội tuyển quốc gia."
+      }
+     ]
+    },
+    {
+     "i": 10,
+     "zh": "动作",
+     "py": "dòngzuò",
+     "pos": "Danh từ",
+     "vn": "động tác",
+     "hv": "động tác",
+     "cum": [
+      {
+       "zh": "做动作",
+       "py": "zuò dòngzuò",
+       "vn": "làm động tác"
+      },
+      {
+       "zh": "简单的动作",
+       "py": "jiǎndān de dòngzuò",
+       "vn": "động tác đơn giản"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "教练先教了他一些最简单的动作。",
+       "py": "Jiàoliàn xiān jiào le tā yìxiē zuì jiǎndān de dòngzuò.",
+       "vn": "Huấn luyện viên dạy anh ấy vài động tác đơn giản nhất trước."
+      },
+      {
+       "zh": "这个动作有点儿难，我练了好几遍才学会。",
+       "py": "Zhège dòngzuò yǒudiǎnr nán, wǒ liàn le hǎojǐ biàn cái xuéhuì.",
+       "vn": "Động tác này hơi khó, tôi tập mấy lần mới làm được."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 11,
+     "zh": "科学",
+     "py": "kēxué",
+     "pos": "Tính từ / Danh từ",
+     "vn": "khoa học, hợp lý; (môn) khoa học",
+     "hv": "khoa học",
+     "cum": [
+      {
+       "zh": "不科学",
+       "py": "bù kēxué",
+       "vn": "không khoa học"
+      },
+      {
+       "zh": "科学的发展",
+       "py": "kēxué de fāzhǎn",
+       "vn": "sự phát triển của khoa học"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "随着科学的发展，人们的生活方式发生了很大的变化。",
+       "py": "Suízhe kēxué de fāzhǎn, rénmen de shēnghuó fāngshì fāshēng le hěn dà de biànhuà.",
+       "vn": "Cùng với sự phát triển của khoa học, cách sống của con người đã thay đổi rất lớn."
+      },
+      {
+       "zh": "每天只吃水果来减肥，这种方法很不科学。",
+       "py": "Měitiān zhǐ chī shuǐguǒ lái jiǎnféi, zhè zhǒng fāngfǎ hěn bù kēxué.",
+       "vn": "Mỗi ngày chỉ ăn hoa quả để giảm cân, cách này rất không khoa học."
+      }
+     ]
+    },
+    {
+     "i": 12,
+     "zh": "受伤",
+     "py": "shòushāng",
+     "pos": "Động từ",
+     "vn": "bị thương",
+     "hv": "thụ thương",
+     "cum": [
+      {
+       "zh": "容易受伤",
+       "py": "róngyì shòushāng",
+       "vn": "dễ bị thương"
+      },
+      {
+       "zh": "受了伤",
+       "py": "shòu le shāng",
+       "vn": "bị thương rồi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "受伤以后，他连走路都困难，更不能去健身房锻炼了。",
+       "py": "Shòushāng yǐhòu, tā lián zǒulù dōu kùnnan, gèng bù néng qù jiànshēnfáng duànliàn le.",
+       "vn": "Sau khi bị thương, anh ấy đến đi bộ còn khó khăn, càng không thể đến phòng gym tập luyện."
+      },
+      {
+       "zh": "他踢球的时候受伤了，只好在家休息。",
+       "py": "Tā tī qiú de shíhou shòushāng le, zhǐ hǎozài jiā xiūxi.",
+       "vn": "Anh ấy bị thương lúc đá bóng, đành phải nghỉ ở nhà."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-17/anh/thiet-bi.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "健身设备 · thiết bị tập thể dục"
+    }
+   ],
+   "tu": [
+    {
+     "i": 18,
+     "zh": "设备",
+     "py": "shèbèi",
+     "pos": "Danh từ",
+     "vn": "thiết bị",
+     "hv": "thiết bị",
+     "cum": [
+      {
+       "zh": "健身设备",
+       "py": "jiànshēn shèbèi",
+       "vn": "thiết bị tập luyện"
+      },
+      {
+       "zh": "买设备",
+       "py": "mǎi shèbèi",
+       "vn": "mua thiết bị"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我们学校数字教室的设备都很新。",
+       "py": "Wǒmen xuéxiào shùzì jiàoshì de shèbèi dōu hěn xīn.",
+       "vn": "Thiết bị của lớp học số ở trường chúng tôi đều rất mới."
+      },
+      {
+       "zh": "公园里新装了一些健身设备，早上很多老人去那儿锻炼。",
+       "py": "Gōngyuán lǐ xīn zhuāng le yìxiē jiànshēn shèbèi, zǎoshang hěn duō lǎorén qù nàr duànliàn.",
+       "vn": "Công viên mới lắp một số thiết bị tập thể dục, buổi sáng nhiều cụ già ra đó rèn luyện."
+      }
+     ]
+    },
+    {
+     "i": 19,
+     "zh": "全身",
+     "py": "quánshēn",
+     "pos": "Danh từ",
+     "vn": "toàn thân, khắp người",
+     "hv": "toàn thân",
+     "cum": [
+      {
+       "zh": "锻炼全身",
+       "py": "duànliàn quánshēn",
+       "vn": "rèn luyện toàn thân"
+      },
+      {
+       "zh": "全身运动",
+       "py": "quánshēn yùndòng",
+       "vn": "vận động toàn thân"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "第一次健身以后，我第二天全身都疼。",
+       "py": "Dì yí cì jiànshēn yǐhòu, wǒ dì èr tiān quánshēn dōu téng.",
+       "vn": "Lần đầu tập gym xong, hôm sau tôi đau khắp người."
+      },
+      {
+       "zh": "游泳是一项全身运动，对身体特别好。",
+       "py": "Yóuyǒng shì yí xiàng quánshēn yùndòng, duì shēntǐ tèbié hǎo.",
+       "vn": "Bơi lội là môn vận động toàn thân, rất tốt cho sức khoẻ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 14,
+     "zh": "其中",
+     "py": "qízhōng",
+     "pos": "Danh từ",
+     "vn": "trong đó, trong số đó",
+     "hv": "kỳ trung",
+     "cum": [
+      {
+       "zh": "其中一个",
+       "py": "qízhōng yí gè",
+       "vn": "một cái trong số đó"
+      },
+      {
+       "zh": "其中有",
+       "py": "qízhōng yǒu",
+       "vn": "trong đó có"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "挺多的，其中还有几个水平很高的。",
+       "py": "Tǐng duō de, qízhōng hái yǒu jǐ gè shuǐpíng hěn gāo de.",
+       "vn": "Khá nhiều, trong đó còn có mấy người trình độ rất cao."
+      },
+      {
+       "zh": "我们班有三十个学生，其中一半是女生。",
+       "py": "Wǒmen bān yǒu sānshí gè xuésheng, qízhōng yíbàn shì nǚshēng.",
+       "vn": "Lớp tôi có ba mươi học sinh, trong đó một nửa là nữ."
+      }
+     ]
+    },
+    {
+     "i": 15,
+     "zh": "之",
+     "py": "zhī",
+     "pos": "Trợ từ",
+     "vn": "(trợ từ văn viết) của, giống 的",
+     "hv": "chi",
+     "cum": [
+      {
+       "zh": "……之一",
+       "py": "…… Zhīyī",
+       "vn": "một trong …"
+      },
+      {
+       "zh": "三分之一",
+       "py": "sānfēnzhī yī",
+       "vn": "một phần ba"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "可以说，乒乓球是中国人生活中最常见的运动之一。",
+       "py": "Kěyǐ shuō, pīngpāngqiú shì Zhōngguórén shēnghuó zhōng zuì chángjiàn de yùndòng zhīyī.",
+       "vn": "Có thể nói, bóng bàn là một trong những môn thể thao phổ biến nhất trong đời sống người Trung Quốc."
+      },
+      {
+       "zh": "长城是世界上最有名的地方之一。",
+       "py": "Chángchéng shì shìjiè shàng zuì yǒumíng de dìfang zhīyī.",
+       "vn": "Vạn Lý Trường Thành là một trong những nơi nổi tiếng nhất thế giới."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 16,
+     "zh": "火",
+     "py": "huǒ",
+     "pos": "Tính từ / Danh từ",
+     "vn": "hot, đắt khách, thịnh hành; lửa",
+     "hv": "hỏa",
+     "cum": [
+      {
+       "zh": "火起来",
+       "py": "huǒ qǐlai",
+       "vn": "trở nên hot"
+      },
+      {
+       "zh": "特别火",
+       "py": "tèbié huǒ",
+       "vn": "cực kỳ hot"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这家饭馆最近特别火，每天都有很多人排队。",
+       "py": "Zhè jiā fànguǎn zuìjìn tèbié huǒ, měitiān dōu yǒu hěn duō rén páiduì.",
+       "vn": "Quán ăn này dạo gần đây rất hot, ngày nào cũng có nhiều người xếp hàng."
+      },
+      {
+       "zh": "这个视频在网上火起来以后，视频里的小狗也出名了。",
+       "py": "Zhège shìpín zài wǎngshang huǒ qǐlai yǐhòu, shìpín lǐ de xiǎogǒu yě chūmíng le.",
+       "vn": "Sau khi video này nổi đình nổi đám trên mạng, chú chó trong video cũng nổi tiếng theo."
+      }
+     ]
+    },
+    {
+     "i": 25,
+     "zh": "帅",
+     "py": "shuài",
+     "pos": "Tính từ",
+     "vn": "đẹp trai, phong độ, ngầu",
+     "hv": "soái",
+     "cum": [
+      {
+       "zh": "长得帅",
+       "py": "zhǎng de shuài",
+       "vn": "đẹp trai"
+      },
+      {
+       "zh": "帅哥",
+       "py": "shuàigē",
+       "vn": "anh đẹp trai"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你哥哥长得真帅！",
+       "py": "Nǐ gēge zhǎng de zhēn shuài!",
+       "vn": "Anh trai bạn đẹp trai thật!"
+      },
+      {
+       "zh": "他今天穿得这么帅，是不是要去见女朋友？",
+       "py": "Tā jīntiān chuān de zhème shuài, shì bu shì yào qù jiàn nǚpéngyou?",
+       "vn": "Hôm nay cậu ấy ăn mặc bảnh thế, có phải đi gặp bạn gái không?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 20,
+     "zh": "准确",
+     "py": "zhǔnquè",
+     "pos": "Tính từ",
+     "vn": "chính xác, chuẩn",
+     "hv": "chuẩn xác",
+     "cum": [
+      {
+       "zh": "准确的时间",
+       "py": "zhǔnquè de shíjiān",
+       "vn": "thời gian chính xác"
+      },
+      {
+       "zh": "不太准确",
+       "py": "bú tài zhǔnquè",
+       "vn": "chưa chính xác lắm"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "A：您看我这个句子写得对吗？B：不太准确，你再检查一下吧。",
+       "py": "A: nín kàn wǒ zhège jùzi xiě de duì ma? B: bú tài zhǔnquè, nǐ zài jiǎnchá yíxià ba.",
+       "vn": "A: Thầy xem câu này em viết đúng chưa ạ? B: Chưa chính xác lắm, em kiểm tra lại đi."
+      },
+      {
+       "zh": "请告诉我准确的时间，我好去机场接你。",
+       "py": "Qǐng gàosu wǒ zhǔnquè de shíjiān, wǒ hǎo qù jīchǎng jiē nǐ.",
+       "vn": "Cho tôi biết giờ chính xác, để tôi ra sân bay đón bạn."
+      }
+     ]
+    },
+    {
+     "i": 21,
+     "zh": "仅仅",
+     "py": "jǐnjǐn",
+     "pos": "Phó từ",
+     "vn": "chỉ, vẻn vẹn, chỉ mới",
+     "hv": "cận cận",
+     "cum": [
+      {
+       "zh": "仅仅一个月",
+       "py": "jǐnjǐn yí gè yuè",
+       "vn": "chỉ một tháng"
+      },
+      {
+       "zh": "仅仅是开始",
+       "py": "jǐnjǐn shì kāishǐ",
+       "vn": "mới chỉ là bắt đầu"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他仅仅用了十分钟就做完了作业。",
+       "py": "Tā jǐnjǐn yòng le shí fēnzhōng jiù zuòwán le zuòyè.",
+       "vn": "Cậu ấy chỉ mất mười phút đã làm xong bài tập."
+      },
+      {
+       "zh": "这仅仅是开始，以后的路还很长。",
+       "py": "Zhè jǐnjǐn shì kāishǐ, yǐhòu de lù hái hěn cháng.",
+       "vn": "Đây mới chỉ là khởi đầu, chặng đường phía sau còn rất dài."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 22,
+     "zh": "表扬",
+     "py": "biǎoyáng",
+     "pos": "Động từ",
+     "vn": "khen ngợi, biểu dương",
+     "hv": "biểu dương",
+     "cum": [
+      {
+       "zh": "受到表扬",
+       "py": "shòudào biǎoyáng",
+       "vn": "được khen"
+      },
+      {
+       "zh": "得到老师的表扬",
+       "py": "dédào lǎoshī de biǎoyáng",
+       "vn": "được thầy cô khen"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "老师表扬白家月坚持每天学习中文。",
+       "py": "Lǎoshī biǎoyáng Bái Jiāyuè jiānchí měitiān xuéxí Zhōngwén.",
+       "vn": "Cô giáo khen Bạch Gia Nguyệt kiên trì học tiếng Trung mỗi ngày."
+      },
+      {
+       "zh": "因为每天都认真写作业，小明受到了老师的表扬。",
+       "py": "Yīnwèi měitiān dōu rènzhēn xiě zuòyè, Xiǎomíng shòudào le lǎoshī de biǎoyáng.",
+       "vn": "Vì ngày nào cũng làm bài tập chăm chỉ, Tiểu Minh được thầy cô khen."
+      }
+     ]
+    },
+    {
+     "i": 24,
+     "zh": "鼓励",
+     "py": "gǔlì",
+     "pos": "Động từ",
+     "vn": "khích lệ, động viên, cổ vũ",
+     "hv": "cổ lệ",
+     "cum": [
+      {
+       "zh": "鼓励孩子",
+       "py": "gǔlì háizi",
+       "vn": "động viên con"
+      },
+      {
+       "zh": "互相鼓励",
+       "py": "hùxiāng gǔlì",
+       "vn": "động viên lẫn nhau"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "妈妈总是鼓励我多交朋友、多运动。",
+       "py": "Māma zǒngshì gǔlì wǒ duō jiāo péngyou, duō yùndòng.",
+       "vn": "Mẹ luôn động viên tôi kết bạn nhiều, vận động nhiều."
+      },
+      {
+       "zh": "考试前，同学们互相鼓励，大家都不那么紧张了。",
+       "py": "Kǎoshì qián, tóngxuémen hùxiāng gǔlì, dàjiā dōu bú nàme jǐnzhāng le.",
+       "vn": "Trước kỳ thi, các bạn động viên lẫn nhau, ai cũng bớt căng thẳng."
+      }
+     ]
+    },
+    {
+     "i": 23,
+     "zh": "进步",
+     "py": "jìnbù",
+     "pos": "Động từ / Tính từ",
+     "vn": "tiến bộ",
+     "hv": "tiến bộ",
+     "cum": [
+      {
+       "zh": "取得进步",
+       "py": "qǔdé jìnbù",
+       "vn": "đạt được tiến bộ"
+      },
+      {
+       "zh": "有进步",
+       "py": "yǒu jìnbù",
+       "vn": "có tiến bộ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "仅仅半年，你的中文就进步了这么多！",
+       "py": "Jǐnjǐn bàn nián, nǐ de Zhōngwén jiù jìnbù le zhème duō!",
+       "vn": "Chỉ nửa năm mà tiếng Trung của bạn đã tiến bộ nhiều thế này!"
+      },
+      {
+       "zh": "这学期你的口语有进步，继续加油！",
+       "py": "Zhè xuéqī nǐ de kǒuyǔ yǒu jìnbù, jìxù jiāyóu!",
+       "vn": "Học kỳ này khẩu ngữ của em có tiến bộ, tiếp tục cố lên nhé!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 32,
+     "zh": "不断",
+     "py": "búduàn",
+     "pos": "Phó từ / Động từ",
+     "vn": "không ngừng, liên tục",
+     "hv": "bất đoạn",
+     "cum": [
+      {
+       "zh": "不断提高",
+       "py": "búduàn tígāo",
+       "vn": "không ngừng nâng cao"
+      },
+      {
+       "zh": "不断进步",
+       "py": "búduàn jìnbù",
+       "vn": "không ngừng tiến bộ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "公司给我们的任务不断增加，我们越来越忙了。",
+       "py": "Gōngsī gěi wǒmen de rènwu búduàn zēngjiā, wǒmen yuèláiyuè máng le.",
+       "vn": "Nhiệm vụ công ty giao cho chúng tôi không ngừng tăng lên, chúng tôi ngày càng bận."
+      },
+      {
+       "zh": "只有不断学习，才能跟上社会的发展。",
+       "py": "Zhǐyǒu búduàn xuéxí, cáinéng gēnshang shèhuì de fāzhǎn.",
+       "vn": "Chỉ có không ngừng học tập mới theo kịp sự phát triển của xã hội."
+      }
+     ]
+    },
+    {
+     "i": 34,
+     "zh": "训练",
+     "py": "xùnliàn",
+     "pos": "Động từ",
+     "vn": "huấn luyện, tập luyện",
+     "hv": "huấn luyện",
+     "cum": [
+      {
+       "zh": "进行训练",
+       "py": "jìnxíng xùnliàn",
+       "vn": "tiến hành huấn luyện"
+      },
+      {
+       "zh": "每天训练",
+       "py": "měitiān xùnliàn",
+       "vn": "tập luyện mỗi ngày"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "运动员每天早上六点就开始训练。",
+       "py": "Yùndòngyuán měitiān zǎoshang liù diǎn jiù kāishǐ xùnliàn.",
+       "vn": "Vận động viên sáng nào cũng bắt đầu tập luyện từ sáu giờ."
+      },
+      {
+       "zh": "下雨天不能去操场，队员们就在体育馆里训练。",
+       "py": "Xiàyǔtiān bù néng qù cāochǎng, duìyuánmen jiù zài tǐyùguǎn lǐ xùnliàn.",
+       "vn": "Ngày mưa không ra sân được, các đội viên tập luyện trong nhà thi đấu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-17/anh/bong-ban.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "打乒乓球 · chơi bóng bàn"
+    }
+   ],
+   "tu": [
+    {
+     "i": 26,
+     "zh": "乒乓球",
+     "py": "pīngpāngqiú",
+     "pos": "Danh từ",
+     "vn": "bóng bàn",
+     "hv": "binh bang cầu",
+     "cum": [
+      {
+       "zh": "打乒乓球",
+       "py": "dǎ pīngpāngqiú",
+       "vn": "chơi bóng bàn"
+      },
+      {
+       "zh": "乒乓球比赛",
+       "py": "pīngpāngqiú bǐsài",
+       "vn": "trận đấu bóng bàn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "周末我常和爸爸一起打乒乓球。",
+       "py": "Zhōumò wǒ cháng hé bàba yìqǐ dǎ pīngpāngqiú.",
+       "vn": "Cuối tuần tôi hay chơi bóng bàn cùng bố."
+      },
+      {
+       "zh": "乒乓球不大，打起来却要跑来跑去，挺累的。",
+       "py": "Pīngpāngqiú bú dà, dǎqǐ lái què yào pǎo lái pǎo qù, tǐng lèi de.",
+       "vn": "Quả bóng bàn không to, nhưng chơi thì phải chạy tới chạy lui, khá mệt."
+      }
+     ]
+    },
+    {
+     "i": 27,
+     "zh": "队",
+     "py": "duì",
+     "pos": "Danh từ",
+     "vn": "đội; hàng",
+     "hv": "đội",
+     "cum": [
+      {
+       "zh": "国家队",
+       "py": "guójiāduì",
+       "vn": "đội tuyển quốc gia"
+      },
+      {
+       "zh": "乒乓球队",
+       "py": "pīngpāngqiú duì",
+       "vn": "đội bóng bàn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "A：听说你进入了学校的乒乓球队？B：没错，我很喜欢打乒乓球，而且打得很好。",
+       "py": "A: tīngshuō nǐ jìnrù le xuéxiào de pīngpāngqiú duì? B: méicuò, wǒ hěn xǐhuan dǎ pīngpāngqiú, érqiě dǎ de hěn hǎo.",
+       "vn": "A: Nghe nói cậu vào đội bóng bàn của trường rồi à? B: Đúng vậy, mình rất thích chơi bóng bàn, mà còn chơi rất giỏi."
+      },
+      {
+       "zh": "我们学校的篮球队今年拿了第一名。",
+       "py": "Wǒmen xuéxiào de lánqiúduì jīnnián ná le dì yì míng.",
+       "vn": "Đội bóng rổ trường tôi năm nay giành giải nhất."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 33,
+     "zh": "队员",
+     "py": "duìyuán",
+     "pos": "Danh từ",
+     "vn": "đội viên, thành viên đội",
+     "hv": "đội viên",
+     "cum": [
+      {
+       "zh": "队员们",
+       "py": "duìyuánmen",
+       "vn": "các đội viên"
+      },
+      {
+       "zh": "新队员",
+       "py": "xīn duìyuán",
+       "vn": "đội viên mới"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我们队一共有十二名队员。",
+       "py": "Wǒmen duì yígòng yǒu shí èr míng duìyuán.",
+       "vn": "Đội chúng tôi có tổng cộng mười hai đội viên."
+      },
+      {
+       "zh": "新队员来了以后，老队员都很热情地帮助他们。",
+       "py": "Xīn duìyuán lái le yǐhòu, lǎo duìyuán dōu hěn rèqíng de bāngzhù tāmen.",
+       "vn": "Đội viên mới đến, các đội viên cũ đều nhiệt tình giúp đỡ họ."
+      }
+     ]
+    },
+    {
+     "i": 35,
+     "zh": "球队",
+     "py": "qiúduì",
+     "pos": "Danh từ",
+     "vn": "đội bóng",
+     "hv": "cầu đội",
+     "cum": [
+      {
+       "zh": "喜欢的球队",
+       "py": "xǐhuan de qiúduì",
+       "vn": "đội bóng yêu thích"
+      },
+      {
+       "zh": "足球队",
+       "py": "zú qiúduì",
+       "vn": "đội bóng đá"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "A：昨天的比赛结果怎么样？B：三比二，我们球队最后赢了。",
+       "py": "A: zuótiān de bǐsài jiéguǒ zěnmeyàng? B: sān bǐ èr, wǒmen qiúduì zuìhòu yíng le.",
+       "vn": "A: Kết quả trận đấu hôm qua thế nào? B: Ba – hai, cuối cùng đội chúng tôi thắng."
+      },
+      {
+       "zh": "我最喜欢的球队今天没赢，心里有点儿难过。",
+       "py": "Wǒ zuì xǐhuan de qiúduì jīntiān méi yíng, xīnli yǒudiǎnr nánguò.",
+       "vn": "Đội bóng tôi thích nhất hôm nay không thắng, trong lòng hơi buồn."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 36,
+     "zh": "球迷",
+     "py": "qiúmí",
+     "pos": "Danh từ",
+     "vn": "người hâm mộ (môn bóng), fan bóng",
+     "hv": "cầu mê",
+     "cum": [
+      {
+       "zh": "足球迷",
+       "py": "zúqiúmí",
+       "vn": "fan bóng đá"
+      },
+      {
+       "zh": "球迷们",
+       "py": "qiúmímen",
+       "vn": "các fan"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我爸爸是个足球迷，每场比赛都要看。",
+       "py": "Wǒ bàba shì gè zúqiúmí, měi chǎng bǐsài dōu yào kàn.",
+       "vn": "Bố tôi là fan bóng đá, trận nào cũng phải xem."
+      },
+      {
+       "zh": "比赛还没开始，体育馆里就坐满了球迷。",
+       "py": "Bǐsài hái méi kāishǐ, tǐyùguǎn lǐ jiù zuò mǎn le qiúmí.",
+       "vn": "Trận đấu chưa bắt đầu, nhà thi đấu đã kín chỗ người hâm mộ."
+      }
+     ]
+    },
+    {
+     "i": 38,
+     "zh": "大赛",
+     "py": "dàsài",
+     "pos": "Danh từ",
+     "vn": "giải đấu lớn, cuộc thi lớn",
+     "hv": "đại tái",
+     "cum": [
+      {
+       "zh": "参加大赛",
+       "py": "cānjiā dàsài",
+       "vn": "tham gia giải đấu lớn"
+      },
+      {
+       "zh": "国际大赛",
+       "py": "guójì dàsài",
+       "vn": "giải đấu quốc tế"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "参加世界大赛以前，队员们训练得更努力了。",
+       "py": "Cānjiā shìjiè dàsài yǐqián, duìyuánmen xùnliàn de gèng nǔlì le.",
+       "vn": "Trước khi tham gia giải đấu thế giới, các đội viên tập luyện càng chăm chỉ hơn."
+      },
+      {
+       "zh": "她第一次参加国际大赛，就得了第二名。",
+       "py": "Tā dì yí cì cānjiā guójì dàsài, jiù dé le dì èr míng.",
+       "vn": "Lần đầu tham gia giải quốc tế, cô ấy đã giành giải nhì."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 39,
+     "zh": "赢",
+     "py": "yíng",
+     "pos": "Động từ",
+     "vn": "thắng",
+     "hv": "doanh",
+     "cum": [
+      {
+       "zh": "赢了对手",
+       "py": "yíng le duìshǒu",
+       "vn": "thắng đối thủ"
+      },
+      {
+       "zh": "输赢",
+       "py": "shūyíng",
+       "vn": "thắng thua"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "昨天的比赛，我们队赢了对手两个球。",
+       "py": "Zuótiān de bǐsài, wǒmen duì yíng le duìshǒu liǎng gè qiú.",
+       "vn": "Trận đấu hôm qua, đội chúng tôi thắng đối thủ hai bàn."
+      },
+      {
+       "zh": "比赛重要的不是输赢，而是大家一起努力的过程。",
+       "py": "Bǐsài zhòngyào de bú shì shūyíng, érshì dàjiā yìqǐ nǔlì de guòchéng.",
+       "vn": "Điều quan trọng trong thi đấu không phải thắng thua mà là quá trình mọi người cùng nỗ lực."
+      }
+     ]
+    },
+    {
+     "i": 29,
+     "zh": "赢得",
+     "py": "yíngdé",
+     "pos": "Động từ",
+     "vn": "giành được, đạt được",
+     "hv": "doanh đắc",
+     "cum": [
+      {
+       "zh": "赢得比赛",
+       "py": "yíngdé bǐsài",
+       "vn": "thắng trận đấu"
+      },
+      {
+       "zh": "赢得尊重",
+       "py": "yíngdé zūnzhòng",
+       "vn": "giành được sự tôn trọng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这位歌手赢得了很多年轻人的喜爱。",
+       "py": "Zhè wèi gēshǒu yíngdé le hěn duō niánqīngrén de xǐ'ài.",
+       "vn": "Ca sĩ này đã giành được sự yêu mến của rất nhiều người trẻ."
+      },
+      {
+       "zh": "他说话很有礼貌，很快就赢得了大家的尊重。",
+       "py": "Tā shuōhuà hěn yǒu lǐmào, hěn kuài jiù yíngdé le dàjiā de zūnzhòng.",
+       "vn": "Anh ấy nói năng rất lễ phép, nhanh chóng giành được sự tôn trọng của mọi người."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 30,
+     "zh": "叫作",
+     "py": "jiàozuò",
+     "pos": "Động từ",
+     "vn": "gọi là, được gọi là",
+     "hv": "khiếu tác",
+     "cum": [
+      {
+       "zh": "这种……叫作……",
+       "py": "zhè zhǒng…… jiàozuò……",
+       "vn": "loại … này gọi là …"
+      },
+      {
+       "zh": "人们把它叫作……",
+       "py": "rénmen bǎ tā jiàozuò……",
+       "vn": "người ta gọi nó là …"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这种运动叫作太极拳。",
+       "py": "Zhè zhǒng yùndòng jiàozuò tàijíquán.",
+       "vn": "Môn thể thao này gọi là Thái Cực quyền."
+      },
+      {
+       "zh": "他总是帮同学们解决问题，大家把他叫作“小老师”。",
+       "py": "Tā zǒngshì bāng tóngxuémen jiějué wèntí, dàjiā bǎ tā jiàozuò “xiǎo lǎoshī”.",
+       "vn": "Cậu ấy luôn giúp các bạn giải quyết vấn đề, mọi người gọi cậu là “thầy giáo nhỏ”."
+      }
+     ]
+    },
+    {
+     "i": 28,
+     "zh": "项",
+     "py": "xiàng",
+     "pos": "Lượng từ",
+     "vn": "hạng mục, môn (lượng từ cho hạng mục, nhiệm vụ, môn thi đấu)",
+     "hv": "hạng",
+     "cum": [
+      {
+       "zh": "一项任务",
+       "py": "yí xiàng rènwu",
+       "vn": "một nhiệm vụ"
+      },
+      {
+       "zh": "这项运动",
+       "py": "zhè xiàng yùndòng",
+       "vn": "môn thể thao này"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这项任务很重要，你一定要按时完成。",
+       "py": "Zhè xiàng rènwu hěn zhòngyào, nǐ yídìng yào ànshí wánchéng.",
+       "vn": "Nhiệm vụ này rất quan trọng, em nhất định phải hoàn thành đúng hạn."
+      },
+      {
+       "zh": "跑步是一项简单又有用的运动。",
+       "py": "Pǎobù shì yí xiàng jiǎndān yòu yǒuyòng de yùndòng.",
+       "vn": "Chạy bộ là một môn thể thao đơn giản mà hữu ích."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 31,
+     "zh": "梦",
+     "py": "mèng",
+     "pos": "Danh từ / Động từ",
+     "vn": "giấc mơ; mơ, nằm mơ",
+     "hv": "mộng",
+     "cum": [
+      {
+       "zh": "做梦",
+       "py": "zuòmèng",
+       "vn": "nằm mơ"
+      },
+      {
+       "zh": "梦见",
+       "py": "mèngjiàn",
+       "vn": "mơ thấy"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "昨天晚上我做了一个梦，梦见自己成了乒乓球运动员。",
+       "py": "Zuótiān wǎnshang wǒ zuò le yí gè mèng, mèngjiàn zìjǐ chéng le pīngpāngqiú yùndòngyuán.",
+       "vn": "Đêm qua tôi nằm mơ, mơ thấy mình trở thành vận động viên bóng bàn."
+      },
+      {
+       "zh": "昨天晚上我梦见了小时候的老家。",
+       "py": "Zuótiān wǎnshang wǒ mèngjiàn le xiǎoshíhou de lǎojiā.",
+       "vn": "Tối qua tôi mơ thấy quê nhà hồi nhỏ."
+      }
+     ]
+    },
+    {
+     "i": 37,
+     "zh": "梦想",
+     "py": "mèngxiǎng",
+     "pos": "Danh từ / Động từ",
+     "vn": "ước mơ; mơ ước",
+     "hv": "mộng tưởng",
+     "cum": [
+      {
+       "zh": "实现梦想",
+       "py": "shíxiàn mèngxiǎng",
+       "vn": "thực hiện ước mơ"
+      },
+      {
+       "zh": "我的梦想",
+       "py": "wǒ de mèngxiǎng",
+       "vn": "ước mơ của tôi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "A：你儿子以后想做什么工作？B：他的梦想是当一名医生。",
+       "py": "A: nǐ érzi yǐhòu xiǎng zuò shénme gōngzuò? B: tā de mèngxiǎng shì dāng yì míng yīshēng.",
+       "vn": "A: Con trai chị sau này muốn làm nghề gì? B: Ước mơ của nó là làm bác sĩ."
+      },
+      {
+       "zh": "为了自己的梦想，他每天都练习到很晚。",
+       "py": "Wèile zìjǐ de mèngxiǎng, tā měitiān dōu liànxí dào hěn wǎn.",
+       "vn": "Vì ước mơ của mình, ngày nào cậu ấy cũng luyện tập đến khuya."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-17/anh/san-van-dong.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "学校操场 · sân vận động trường"
+    }
+   ],
+   "tu": [
+    {
+     "i": 13,
+     "zh": "操场",
+     "py": "cāochǎng",
+     "pos": "Danh từ",
+     "vn": "sân tập, sân thể thao (của trường)",
+     "hv": "thao trường",
+     "cum": [
+      {
+       "zh": "学校操场",
+       "py": "xuéxiào cāochǎng",
+       "vn": "sân trường"
+      },
+      {
+       "zh": "操场上",
+       "py": "cāochǎng shàng",
+       "vn": "trên sân"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "放学以后，很多学生在操场上踢足球。",
+       "py": "Fàngxué yǐhòu, hěn duō xuésheng zài cāochǎng shàng tī zúqiú.",
+       "vn": "Tan học, nhiều học sinh đá bóng trên sân."
+      },
+      {
+       "zh": "天太热了，中午操场上一个人也没有。",
+       "py": "Tiān tài rè le, zhōngwǔ cāochǎng shàng yí gè rén yě méiyǒu.",
+       "vn": "Trời nóng quá, buổi trưa trên sân không có một bóng người."
+      }
+     ]
+    },
+    {
+     "i": 40,
+     "zh": "连",
+     "py": "lián",
+     "pos": "Giới từ",
+     "vn": "ngay cả, đến cả",
+     "hv": "liên",
+     "cum": [
+      {
+       "zh": "连……都……",
+       "py": "lián…… dōu……",
+       "vn": "đến cả … đều …"
+      },
+      {
+       "zh": "连饭都没吃",
+       "py": "lián fàn dōu méi chī",
+       "vn": "đến cơm cũng chưa ăn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "今天早上他连脸都没来得及洗，更没有时间准备早饭了。",
+       "py": "Jīntiān zǎoshang tā lián liǎn dōu méi láidejí xǐ, gèng méiyǒu shíjiān zhǔnbèi zǎofàn le.",
+       "vn": "Sáng nay cậu ấy đến mặt còn không kịp rửa, càng không có thời gian chuẩn bị bữa sáng."
+      },
+      {
+       "zh": "他太忙了，连周末都在加班。",
+       "py": "Tā tài máng le, lián zhōumò dōu zài jiābān.",
+       "vn": "Anh ấy bận quá, đến cuối tuần cũng phải tăng ca."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat"
+ },
+ "nguonAnh": [
+  {
+   "anh": "/images/hsk4v3/bai-17/anh/san-van-dong.webp",
+   "tacPham": "J R Tucker High School stadium Henrico VA 2023-05-13 09-41-10",
+   "tacGia": "G. Edward Johnson",
+   "giayPhep": "CC BY 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=132223718"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-17/anh/bong-ban.webp",
+   "tacPham": "Fort Tryon Park td (2019-04-27) - Subway Terrace 29",
+   "tacGia": "Tdorante10",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=112651171"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-17/anh/nuoc-cam.webp",
+   "tacPham": "Jugo de naranja 2",
+   "tacGia": "Saloca",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=10567001"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-17/anh/sua-chua.webp",
+   "tacPham": "Turkish strained yogurt",
+   "tacGia": "Takeaway",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=36038530"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-17/anh/banh-quy.webp",
+   "tacPham": "Cornish fairings.jpg",
+   "tacGia": "Foodista",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=6350943"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-17/anh/phong-gym.webp",
+   "tacPham": "Adult gym interior with cardio equipment on first floor of Medway Park Sports Centre, Gillingham, Kent, England",
+   "tacGia": "Sunolafjagtenben-hur",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=163026660"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-17/anh/thiet-bi.webp",
+   "tacPham": "Brooklyn Bridge Park td (2019-08-23) 191 - Pier 2, Outdoor Fitness Equipment",
+   "tacGia": "Tdorante10",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=109358158"
+  }
+ ]
 };

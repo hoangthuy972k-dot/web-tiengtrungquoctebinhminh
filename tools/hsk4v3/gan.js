@@ -84,6 +84,11 @@ function trucQuan(so, TQ, T, P) {
     out.khoiDong = {
       de: K.de || '',
       vi,
+      // nhãn hai ô (mặc định Tên món / Vị), lời khen, gợi ý — cho bài không phải món ăn
+      ...(Array.isArray(K.nhan) && K.nhan[0] ? { nhanTen: K.nhan[0] } : K.nhanTen ? { nhanTen: K.nhanTen } : {}),
+      ...(Array.isArray(K.nhan) && K.nhan[1] ? { nhanVi: K.nhan[1] } : K.nhanVi ? { nhanVi: K.nhanVi } : {}),
+      ...(K.khen ? { khen: K.khen } : {}),
+      ...(K.goiY ? { goiY: K.goiY } : {}),
       mon: K.mon.map((m) => {
         const w = tuMoi(m.ten);
         (m.vi || []).forEach((x) => { if (!vi.some((v) => v.zh === x)) bao('khoiDong: vi ' + x + ' khong co trong danh sach vi'); });

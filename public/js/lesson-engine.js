@@ -113,6 +113,15 @@ const LESSON_NUM=(function(){var m=location.pathname.match(/bai-(\d+)/);return m
 // AUDIO_BASE + '/audio' + đường dẫn — có ACAO:* nên fetch HEAD vẫn đọc được), bớt một vòng qua Node.
 const AUDIO_HOST='https://amthanh.hihanchinese.online/audio/audio';
 const AUDIO_BASE=(function(){var m=location.pathname.match(/\/(?:([a-z0-9]+)-)?bai-(\d+)\.html/);if(!m||m[1]==='yct')return null;return AUDIO_HOST+(m[1]?'/'+m[1]+'-bai-'+m[2]:'/bai-'+m[2]);})();
+// Lỗi tải ảnh/âm thanh: CSP chặn onerror="…" viết trong HTML, nên bắt sự kiện error ở pha capture
+document.addEventListener('error', function (e) {
+  var el = e.target, k = el && el.getAttribute && el.getAttribute('data-loi');
+  if (!k) return;
+  if (k === 'audio') { if (typeof audioLoadError === 'function') audioLoadError(el); }
+  else if (k === 'xoa') el.remove();
+  else if (k === 'em') el.replaceWith(document.createTextNode(el.getAttribute('data-em') || ''));
+}, true);
+
 function audioLoadError(el){el.outerHTML='<span class="audio-missing">⚠️ Chưa có file audio gốc cho phần này.</span>';}
 // Dò tìm tuần tự base/prefix-1.mp3, prefix-2.mp3... (dừng khi không còn file/không phải audio),
 // dùng chung cho các phần có SỐ LƯỢNG track thay đổi theo từng bài (từ mới, nghe bổ sung...).
@@ -128,7 +137,7 @@ function fetchAudioParts(base,prefix,container,onFound,onEmpty){
         if(onFound) onFound(idx);
         container.insertAdjacentHTML('beforeend',
           '<div class="vocab-audio-part"><span class="vap-label">Phần '+idx+'</span>'+
-          '<audio class="real-audio" controls preload="none" src="'+base+'/'+prefix+'-'+idx+'.mp3" onerror="audioLoadError(this)"></audio></div>');
+          '<audio class="real-audio" controls preload="none" src="'+base+'/'+prefix+'-'+idx+'.mp3" data-loi="audio"></audio></div>');
         idx++;
         tryNext();
       } else if(idx===1 && onEmpty){ onEmpty(); }
@@ -593,7 +602,7 @@ function buildVocab(){
     // O hinh cua tu: uu tien anh minh hoa (v.img), khong co thi dung emoji.
     // Anh loi (chua ve kip) se tu an di va emoji hien lai, nen khong bao gio vo o.
     const icon=v.img
-      ? '<img class="vc-img" src="'+v.img+'" alt="'+v.vn+'" loading="lazy" decoding="async" onerror="this.remove()">'+
+      ? '<img class="vc-img" src="'+v.img+'" alt="'+v.vn+'" loading="lazy" decoding="async" data-loi="xoa">'+
         '<span class="vc-emoji is-fallback">'+v.em+'</span>'
       : '<span class="vc-emoji">'+v.em+'</span>';
     d.innerHTML='<div class="vc-icon'+(v.img?' has-img':'')+'"><span class="vc-num">'+v.n+'</span>'+icon+'</div>'+
@@ -758,7 +767,7 @@ function updateFlash(){
   const v=vocabData[fOrder[fIdx]];
   const fem=document.getElementById('ff-em');
   fem.innerHTML=v.img
-    ? '<img class="f-img" src="'+v.img+'" alt="'+v.vn+'" loading="lazy" decoding="async" onerror="this.replaceWith(document.createTextNode(\''+v.em+'\'))">'
+    ? '<img class="f-img" src="'+v.img+'" alt="'+v.vn+'" loading="lazy" decoding="async" data-loi="em" data-em="'+v.em+'">'
     : v.em;
   document.getElementById('ff-zh').textContent=v.zh;
   document.getElementById('ff-py').textContent=v.py;
@@ -791,7 +800,7 @@ function buildDialogs(){
     let h=(TQ_CHAT?tqCanh(d.scene):'<div class="dlg-scene">🎭 '+d.scene+'</div>')+(d.anh?'<img class="dlg-scene-anh" src="'+d.anh+'" alt="" loading="lazy">':'')+
       (AUDIO_BASE?('<div class="audio-box real-box">'+
       '<span class="a-label"><span class="a-ico">🎙️</span> Audio gốc giáo trình</span>'+
-      '<audio class="real-audio" controls preload="none" src="'+AUDIO_BASE+'/dlg-'+(di+1)+'.mp3" onerror="audioLoadError(this)"></audio>'+
+      '<audio class="real-audio" controls preload="none" src="'+AUDIO_BASE+'/dlg-'+(di+1)+'.mp3" data-loi="audio"></audio>'+
       '<div class="audio-hint">Nghe từng câu, lặp lại theo (shadowing) — nghe 2 lượt trước khi luyện nói.</div>'+
       '</div>'):'');
     // YCT: che do "Tung cau" (tung-cau.js) — nut doi sang lai khi dang xem ca bai
@@ -1497,7 +1506,7 @@ function buildListenWorkbook(){
     if(part){
       h+='<div class="listen-passage" style="text-align:center;">'+
         '<div style="font-weight:600;color:var(--mid);margin-bottom:8px;">🎧 Audio '+(parts.length>1?'phần '+(pi+1)+' · ':'')+'câu '+part.from+'-'+part.to+' (bản ghi âm gốc sách bài tập)</div>'+
-        '<audio class="real-audio" controls preload="none" src="'+part.src+'" onerror="audioLoadError(this)" style="width:100%;max-width:480px;"></audio></div>';
+        '<audio class="real-audio" controls preload="none" src="'+part.src+'" data-loi="audio" style="width:100%;max-width:480px;"></audio></div>';
     }
     if(dIdx.length){
       h+='<div class="sec-sub" style="margin:18px 0 10px;font-weight:600;color:var(--ink);">📝 Nghe điền từ còn thiếu ('+rangeLabel(dIdx.map(function(i){return listenData.dictation[i];}))+')</div>'+

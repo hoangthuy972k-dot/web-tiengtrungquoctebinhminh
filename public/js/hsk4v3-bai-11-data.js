@@ -4723,11 +4723,11 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "白家月",
-    "anh": "/images/hsk4v3/nv/bai.webp"
+    "anh": "/images/nhan-vat/bai.svg"
    },
    {
     "ten": "李文",
-    "anh": "/images/hsk4v3/nv/liwen.webp"
+    "anh": "/images/nhan-vat/liwen.svg"
    }
   ],
   "preQuiz": [
@@ -4797,15 +4797,15 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "安妮",
-    "anh": "/images/hsk4v3/nv/annie.webp"
+    "anh": "/images/nhan-vat/annie.svg"
    },
    {
     "ten": "白家月",
-    "anh": "/images/hsk4v3/nv/bai.webp"
+    "anh": "/images/nhan-vat/bai.svg"
    },
    {
     "ten": "李文",
-    "anh": "/images/hsk4v3/nv/liwen.webp"
+    "anh": "/images/nhan-vat/liwen.svg"
    }
   ],
   "preQuiz": [
@@ -4881,7 +4881,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "白家月",
-    "anh": "/images/hsk4v3/nv/bai.webp"
+    "anh": "/images/nhan-vat/bai.svg"
    }
   ],
   "preQuiz": [
@@ -4964,7 +4964,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -5953,4 +5953,1659 @@ var writingData = {
   "zh": "我最喜欢的课堂教学方式，不是老师一个人在上面讲、学生在下面记笔记，而是老师和学生一起交流、线上线下结合的方式。上大学以后，我们经常在数字教室上课。教授拍照点名，特别节约时间；课上老师会给我们放视频，还会让我们分成小组讨论，就是说，每个人都有机会练口语，不只是听，还要自己说、自己想。课后，即使课上没听明白，我也能在学校网站上找到视频记录再看一遍。网上到处是学习资料，自学也更方便了。我觉得这种上课方式一方面让课堂变得更丰富、更有趣，另一方面也让我养成了自学的好习惯。就是以后不在学校了，我也会继续用这种方法学习，活到老学到老。",
   "py": "Wǒ zuì xǐhuan de kètáng jiàoxué fāngshì, bú shì lǎoshī yí gè rén zài shàngmian jiǎng, xuésheng zài xiàmian jì bǐjì, érshì lǎoshī hé xuésheng yìqǐ jiāoliú, xiànshàng xiànxià jiéhé de fāngshì. Shàng dàxué yǐhòu, wǒmen jīngcháng zài shùzì jiàoshì shàngkè. Jiàoshòu pāizhào diǎnmíng, tèbié jiéyuē shíjiān; kè shàng lǎoshī huì gěi wǒmen fàng shìpín, hái huì ràng wǒmen fēnchéng xiǎozǔ tǎolùn, jiùshì shuō, měi gè rén dōu yǒu jīhuì liàn kǒuyǔ, bù zhǐshì tīng, hái yào zìjǐ shuō, zìjǐ xiǎng. Kèhòu, jíshǐ kè shàng méi tīng míngbai, wǒ yě néng zài xuéxiào wǎngzhàn shàng zhǎodào shìpín jìlù zài kàn yí biàn. Wǎngshang dàochù shì xuéxí zīliào, zìxué yě gèng fāngbiàn le. Wǒ juéde zhè zhǒng shàngkè fāngshì yìfāngmiàn ràng kètáng biànde gèng fēngfù, gèng yǒuqù, lìngyìfāngmiàn yě ràng wǒ yǎngchéng le zìxué de hǎo xíguàn. Jiùshì yǐhòu bú zài xuéxiào le, wǒ yě huì jìxù yòng zhè zhǒng fāngfǎ xuéxí, huó dào lǎo xuédào lǎo."
  }
+};
+var trucQuanData = {
+ "anhMo": {
+  "src": "/images/hsk4v3/bai-11/anh/di-dao.webp",
+  "w": 720,
+  "h": 540,
+  "chu": "Bài khoá 1: Lý Văn và Bạch Gia Nguyệt đi dạo trong công viên. Người cao tuổi ở đây có người hát, có người nhảy, có người 打太极拳 — 真是活到老学到老！Còn ông bà em sáng sáng thường làm gì?",
+  "zh": "散步",
+  "py": "sànbù",
+  "vn": "đi dạo, tản bộ"
+ },
+ "khoiDong": {
+  "de": "看图配对 — Nhìn 4 ảnh, ghép mỗi ảnh với TỪ MỚI và ĐỘNG TỪ hay đi kèm với nó (thẻ ở hàng thứ hai). Chạm một thẻ bên dưới rồi chạm vào ảnh (hoặc chạm ảnh trước).",
+  "vi": [
+   {
+    "zh": "查",
+    "py": "chá",
+    "vn": "tra, tìm (tài liệu)"
+   },
+   {
+    "zh": "弹",
+    "py": "tán",
+    "vn": "đánh, gảy (đàn)"
+   },
+   {
+    "zh": "讲",
+    "py": "jiǎng",
+    "vn": "giảng, nói"
+   },
+   {
+    "zh": "去",
+    "py": "qù",
+    "vn": "đi"
+   }
+  ],
+  "nhanTen": "Từ mới",
+  "nhanVi": "Động từ đi kèm",
+  "mon": [
+   {
+    "src": "/images/hsk4v3/bai-11/anh/thu-vien.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "资料",
+    "py": "zīliào",
+    "vn": "tài liệu, tư liệu",
+    "vi": [
+     "查"
+    ],
+    "giai": "Phòng đọc thư viện với giá sách và tài liệu bày trên bàn. Tìm tài liệu là 查资料 (tra tài liệu): 去图书馆查资料, 在网上查资料."
+   },
+   {
+    "src": "/images/hsk4v3/bai-11/anh/piano.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "钢琴",
+    "py": "gāngqín",
+    "vn": "đàn piano, dương cầm",
+    "vi": [
+     "弹"
+    ],
+    "giai": "Bàn tay đang chơi đàn piano. Chơi đàn phím, đàn dây dùng 弹 (tán): 弹钢琴, 弹吉他 — không nói “打钢琴”."
+   },
+   {
+    "src": "/images/hsk4v3/bai-11/anh/giang-duong.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "教授",
+    "py": "jiàoshòu",
+    "vn": "giáo sư",
+    "vi": [
+     "讲"
+    ],
+    "giai": "Giảng đường đại học: giáo sư đứng trên bục giảng bài cho sinh viên. 教授讲课 — giáo sư giảng bài."
+   },
+   {
+    "src": "/images/hsk4v3/bai-11/anh/di-dao.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "散步",
+    "py": "sànbù",
+    "vn": "đi dạo, tản bộ",
+    "vi": [
+     "去"
+    ],
+    "giai": "Hai người đang thong thả đi dạo trên con đường trong công viên. 散步 đã là động từ “đi dạo”, nên thường nói 去公园散步 (đi công viên dạo bộ) — không nói “打散步”."
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 0,
+     "zh": "老年",
+     "py": "lǎonián",
+     "pos": "Danh từ",
+     "vn": "tuổi già, người cao tuổi",
+     "hv": "lão niên",
+     "cum": [
+      {
+       "zh": "老年人",
+       "py": "lǎoniánrén",
+       "vn": "người cao tuổi"
+      },
+      {
+       "zh": "老年大学",
+       "py": "lǎonián dàxué",
+       "vn": "trường đại học người cao tuổi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我奶奶退休以后，每周都去老年大学上课。",
+       "py": "Wǒ nǎinai tuìxiū yǐhòu, měi zhōu dōu qù lǎonián dàxué shàngkè.",
+       "vn": "Bà tôi sau khi nghỉ hưu, tuần nào cũng đi học ở trường đại học người cao tuổi."
+      },
+      {
+       "zh": "我爷爷说，老年生活一点儿也不无聊，每天都有事情做。",
+       "py": "Wǒ yéye shuō, lǎonián shēnghuó yìdiǎnr yě bù wúliáo, měitiān dōu yǒu shìqing zuò.",
+       "vn": "Ông tôi nói cuộc sống tuổi già chẳng buồn chán chút nào, ngày nào cũng có việc để làm."
+      }
+     ]
+    },
+    {
+     "i": 9,
+     "zh": "太极拳",
+     "py": "Tàijíquán",
+     "pos": "Danh từ riêng",
+     "vn": "Thái Cực quyền",
+     "hv": "Thái Cực quyền",
+     "cum": [
+      {
+       "zh": "打太极拳",
+       "py": "dǎ Tàijíquán",
+       "vn": "đánh Thái Cực quyền"
+      },
+      {
+       "zh": "学太极拳",
+       "py": "xué Tàijíquán",
+       "vn": "học Thái Cực quyền"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "每天早上，公园里都有很多人在打太极拳。",
+       "py": "Měitiān zǎoshang, gōngyuán lǐ dōu yǒu hěn duō rén zài dǎ Tàijíquán.",
+       "vn": "Sáng nào trong công viên cũng có rất nhiều người đang tập Thái Cực quyền."
+      },
+      {
+       "zh": "我爸爸六十岁才开始学太极拳，现在打得非常好。",
+       "py": "Wǒ bàba liùshí suì cái kāishǐ xué Tàijíquán, xiànzài dǎ de fēicháng hǎo.",
+       "vn": "Bố tôi sáu mươi tuổi mới bắt đầu học Thái Cực quyền, giờ đã tập rất giỏi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-11/anh/di-dao.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "在公园里散步 · đi dạo trong công viên"
+    }
+   ],
+   "tu": [
+    {
+     "i": 1,
+     "zh": "散步",
+     "py": "sànbù",
+     "pos": "Động từ",
+     "vn": "đi dạo, tản bộ",
+     "hv": "tản bộ",
+     "cum": [
+      {
+       "zh": "去公园散步",
+       "py": "qù gōngyuán sànbù",
+       "vn": "đi dạo công viên"
+      },
+      {
+       "zh": "饭后散步",
+       "py": "fàn hòu sànbù",
+       "vn": "đi dạo sau bữa ăn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "晚饭后出去散散步，对身体有好处。",
+       "py": "Wǎnfàn hòu chūqu sàn sànbù, duì shēntǐ yǒu hǎochù.",
+       "vn": "Ăn tối xong ra ngoài đi dạo một chút, tốt cho sức khỏe."
+      },
+      {
+       "zh": "下雨了，我们今天别去散步了，在家看看书吧。",
+       "py": "Xiàyǔ le, wǒmen jīntiān bié qù sànbù le, zài jiā kàn kànshū ba.",
+       "vn": "Trời mưa rồi, hôm nay mình đừng đi dạo nữa, ở nhà đọc sách đi."
+      }
+     ]
+    },
+    {
+     "i": 8,
+     "zh": "无聊",
+     "py": "wúliáo",
+     "pos": "Tính từ",
+     "vn": "buồn chán, nhàm chán; vô vị",
+     "hv": "vô liêu",
+     "cum": [
+      {
+       "zh": "觉得无聊",
+       "py": "juéde wúliáo",
+       "vn": "thấy chán"
+      },
+      {
+       "zh": "一点儿都不无聊",
+       "py": "yìdiǎnr dōu bù wúliáo",
+       "vn": "chẳng chán chút nào"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "周末一个人在家，我觉得特别无聊。",
+       "py": "Zhōumò yí gè rén zài jiā, wǒ juéde tèbié wúliáo.",
+       "vn": "Cuối tuần ở nhà một mình, tôi thấy chán vô cùng."
+      },
+      {
+       "zh": "这个电影太无聊了，我看了一半就睡着了。",
+       "py": "Zhège diànyǐng tài wúliáo le, wǒ kàn le yíbàn jiù shuìzháo le.",
+       "vn": "Bộ phim này chán quá, tôi xem được một nửa thì ngủ mất."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 2,
+     "zh": "丰富",
+     "py": "fēngfù",
+     "pos": "Tính từ",
+     "vn": "phong phú, dồi dào",
+     "hv": "phong phú",
+     "cum": [
+      {
+       "zh": "丰富的经验",
+       "py": "fēngfù de jīngyàn",
+       "vn": "kinh nghiệm dồi dào"
+      },
+      {
+       "zh": "丰富了不少",
+       "py": "fēngfù le bùshǎo",
+       "vn": "phong phú hơn nhiều"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "老王工作三十年了，有很丰富的工作经验。",
+       "py": "Lǎo Wáng gōngzuò sānshí nián le, yǒu hěn fēngfù de gōngzuò jīngyàn.",
+       "vn": "Ông Vương làm việc ba mươi năm rồi, có kinh nghiệm làm việc rất phong phú."
+      },
+      {
+       "zh": "这本书的内容很丰富，大人和孩子都喜欢看。",
+       "py": "Zhè běn shū de nèiróng hěn fēngfù, dàrén hé háizi dōu xǐhuan kàn.",
+       "vn": "Cuốn sách này nội dung rất phong phú, người lớn và trẻ con đều thích đọc."
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "zh": "羡慕",
+     "py": "xiànmù",
+     "pos": "Động từ",
+     "vn": "ngưỡng mộ, ước ao (được như người khác)",
+     "hv": "tiện mộ",
+     "cum": [
+      {
+       "zh": "让人羡慕",
+       "py": "ràng rén xiànmù",
+       "vn": "khiến người ta ngưỡng mộ"
+      },
+      {
+       "zh": "太羡慕你了",
+       "py": "tài xiànmù nǐ le",
+       "vn": "ngưỡng mộ bạn quá"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "姐姐，我太羡慕你的工作了！从来不加班，而且工资高。",
+       "py": "Jiějie, wǒ tài xiànmù nǐ de gōngzuò le! Cónglái bù jiābān, érqiě gōngzī gāo.",
+       "vn": "Chị ơi, em ngưỡng mộ công việc của chị quá! Chưa bao giờ phải tăng ca, mà lương lại cao."
+      },
+      {
+       "zh": "大家都很羡慕他，因为他的中文说得跟中国人一样好。",
+       "py": "Dàjiā dōu hěn xiànmù tā, yīnwèi tā de Zhōngwén shuō de gēn Zhōngguórén yíyàng hǎo.",
+       "vn": "Mọi người đều rất ngưỡng mộ anh ấy, vì anh ấy nói tiếng Trung giỏi như người Trung Quốc."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 4,
+     "zh": "即使",
+     "py": "jíshǐ",
+     "pos": "Liên từ",
+     "vn": "cho dù, dù cho, ngay cả khi",
+     "hv": "tức sử",
+     "cum": [
+      {
+       "zh": "即使……也……",
+       "py": "jíshǐ…… yě……",
+       "vn": "cho dù … cũng …"
+      },
+      {
+       "zh": "即使再忙",
+       "py": "jíshǐ zài máng",
+       "vn": "cho dù bận đến mấy"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "即使明天下大雨，我们也会按时出发。",
+       "py": "Jíshǐ míngtiān xià dàyǔ, wǒmen yě huì ànshí chūfā.",
+       "vn": "Cho dù ngày mai mưa to, chúng ta cũng sẽ xuất phát đúng giờ."
+      },
+      {
+       "zh": "即使再忙，妈妈也会每天给我打一个电话。",
+       "py": "Jíshǐ zài máng, māma yě huì měitiān gěi wǒ dǎ yí gè diànhuà.",
+       "vn": "Dù bận đến mấy, ngày nào mẹ cũng gọi cho tôi một cuộc điện thoại."
+      }
+     ]
+    },
+    {
+     "i": 36,
+     "zh": "仍",
+     "py": "réng",
+     "pos": "Phó từ",
+     "vn": "vẫn, vẫn còn",
+     "hv": "nhưng",
+     "cum": [
+      {
+       "zh": "仍很重要",
+       "py": "réng hěn zhòngyào",
+       "vn": "vẫn rất quan trọng"
+      },
+      {
+       "zh": "仍在工作",
+       "py": "réng zài gōngzuò",
+       "vn": "vẫn đang làm việc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "已经十点了，他仍在办公室工作。",
+       "py": "Yǐjīng shí diǎn le, tā réng zài bàngōngshì gōngzuò.",
+       "vn": "Đã mười giờ rồi, anh ấy vẫn đang làm việc ở văn phòng."
+      },
+      {
+       "zh": "毕业十年了，我们几个老同学仍常常见面。",
+       "py": "Bìyè shí nián le, wǒmen jǐ gè lǎo tóngxué réng chángcháng jiànmiàn.",
+       "vn": "Tốt nghiệp mười năm rồi, mấy người bạn học cũ chúng tôi vẫn thường gặp nhau."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 5,
+     "zh": "活",
+     "py": "huó",
+     "pos": "Động từ / Tính từ / Danh từ",
+     "vn": "sống; sinh động, linh hoạt; việc, công việc",
+     "hv": "hoạt",
+     "cum": [
+      {
+       "zh": "活到老学到老",
+       "py": "huó dào lǎo xuédào lǎo",
+       "vn": "sống đến già học đến già"
+      },
+      {
+       "zh": "干活",
+       "py": "gàn huó",
+       "vn": "làm việc (chân tay)"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我奶奶说，她想健健康康地活到一百岁。",
+       "py": "Wǒ nǎinai shuō, tā xiǎng jiànjiàn-kāngkāng de huó dào yìbǎi suì.",
+       "vn": "Bà tôi nói, bà muốn sống khỏe mạnh đến một trăm tuổi."
+      },
+      {
+       "zh": "周末我在家干了一天的活儿，累极了。",
+       "py": "Zhōumò wǒ zài jiā gān le yì tiān de huór, lèi jí le.",
+       "vn": "Cuối tuần tôi ở nhà làm việc cả ngày, mệt rã rời."
+      }
+     ]
+    },
+    {
+     "i": 6,
+     "zh": "继续",
+     "py": "jìxù",
+     "pos": "Động từ",
+     "vn": "tiếp tục",
+     "hv": "kế tục",
+     "cum": [
+      {
+       "zh": "继续学习",
+       "py": "jìxù xuéxí",
+       "vn": "tiếp tục học"
+      },
+      {
+       "zh": "继续努力",
+       "py": "jìxù nǔlì",
+       "vn": "tiếp tục cố gắng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他总说，老年人也要继续学习。",
+       "py": "Tā zǒng shuō, lǎoniánrén yě yào jìxù xuéxí.",
+       "vn": "Ông luôn nói, người cao tuổi cũng phải tiếp tục học tập."
+      },
+      {
+       "zh": "休息十分钟，然后我们继续上课。",
+       "py": "Xiūxi shí fēnzhōng, ránhòu wǒmen jìxù shàngkè.",
+       "vn": "Nghỉ mười phút, sau đó chúng ta tiếp tục học."
+      }
+     ]
+    },
+    {
+     "i": 41,
+     "zh": "重新",
+     "py": "chóngxīn",
+     "pos": "Phó từ",
+     "vn": "lại (từ đầu), làm lại",
+     "hv": "trùng tân",
+     "cum": [
+      {
+       "zh": "重新开始",
+       "py": "chóngxīn kāishǐ",
+       "vn": "bắt đầu lại"
+      },
+      {
+       "zh": "重新写",
+       "py": "chóngxīn xiě",
+       "vn": "viết lại"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这篇作文写得不好，我想重新写一遍。",
+       "py": "Zhè piān zuòwén xiě de bù hǎo, wǒ xiǎng chóngxīn xiě yí biàn.",
+       "vn": "Bài văn này viết chưa tốt, tôi muốn viết lại một lần."
+      },
+      {
+       "zh": "没考好也没关系，我们可以重新开始。",
+       "py": "Méi kǎohǎo yě méiguānxì, wǒmen kěyǐ chóngxīn kāishǐ.",
+       "vn": "Thi không tốt cũng không sao, chúng ta có thể bắt đầu lại."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-11/anh/khong-tu.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "孔子像 · tượng Khổng Tử"
+    }
+   ],
+   "tu": [
+    {
+     "i": 42,
+     "zh": "孔子",
+     "py": "Kǒngzǐ",
+     "pos": "Danh từ riêng",
+     "vn": "Khổng Tử",
+     "hv": "Khổng Tử",
+     "cum": [
+      {
+       "zh": "孔子说过",
+       "py": "Kǒngzǐ shuō guò",
+       "vn": "Khổng Tử từng nói"
+      },
+      {
+       "zh": "教育家孔子",
+       "py": "jiàoyùjiā Kǒngzǐ",
+       "vn": "nhà giáo dục Khổng Tử"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "“学而不厌”是两千多年前中国教育家孔子说过的话。",
+       "py": "“Xué ér bú yàn” shì liǎngqiān duō nián qián Zhōngguó jiàoyùjiā Kǒngzǐ shuō guò de huà.",
+       "vn": "“Học nhi bất yếm” là câu nói của nhà giáo dục Trung Quốc Khổng Tử hơn hai nghìn năm trước."
+      },
+      {
+       "zh": "孔子有很多学生，他一生都在教书。",
+       "py": "Kǒngzǐ yǒu hěn duō xuésheng, tā yìshēng dōu zài jiāoshū.",
+       "vn": "Khổng Tử có rất nhiều học trò, cả đời ông đều dạy học."
+      }
+     ]
+    },
+    {
+     "i": 32,
+     "zh": "一生",
+     "py": "yìshēng",
+     "pos": "Danh từ",
+     "vn": "cả đời, suốt đời",
+     "hv": "nhất sinh",
+     "cum": [
+      {
+       "zh": "一生中",
+       "py": "yìshēng zhōng",
+       "vn": "trong cả cuộc đời"
+      },
+      {
+       "zh": "影响一生",
+       "py": "yǐngxiǎng yìshēng",
+       "vn": "ảnh hưởng cả đời"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "学习是人一生的事情，要活到老学到老。",
+       "py": "Xuéxí shì rén yìshēng de shìqing, yào huó dào lǎo xuédào lǎo.",
+       "vn": "Học tập là việc cả đời của con người, phải sống đến già học đến già."
+      },
+      {
+       "zh": "选择什么样的工作，会影响一个人的一生。",
+       "py": "Xuǎnzé shénmeyàng de gōngzuò, huì yǐngxiǎng yí gè rén de yìshēng.",
+       "vn": "Chọn công việc như thế nào sẽ ảnh hưởng đến cả cuộc đời một người."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 7,
+     "zh": "网友",
+     "py": "wǎngyǒu",
+     "pos": "Danh từ",
+     "vn": "bạn trên mạng, cư dân mạng",
+     "hv": "võng hữu",
+     "cum": [
+      {
+       "zh": "和网友聊天儿",
+       "py": "hé wǎngyǒu liáotiānr",
+       "vn": "trò chuyện với bạn trên mạng"
+      },
+      {
+       "zh": "很多网友",
+       "py": "hěn duō wǎngyǒu",
+       "vn": "nhiều cư dân mạng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "很多网友在网上分享自己的学习经验。",
+       "py": "Hěn duō wǎngyǒu zài wǎngshang fēnxiǎng zìjǐ de xuéxí jīngyàn.",
+       "vn": "Nhiều cư dân mạng chia sẻ kinh nghiệm học tập của mình trên mạng."
+      },
+      {
+       "zh": "我在网上认识了一位中国网友，他常常帮我练口语。",
+       "py": "Wǒ zài wǎngshang rènshi le yí wèi Zhōngguó wǎngyǒu, tā chángcháng bāng wǒ liàn kǒuyǔ.",
+       "vn": "Tôi quen một người bạn Trung Quốc trên mạng, cậu ấy thường giúp tôi luyện nói."
+      }
+     ]
+    },
+    {
+     "i": 38,
+     "zh": "网页",
+     "py": "wǎngyè",
+     "pos": "Danh từ",
+     "vn": "trang web",
+     "hv": "võng hiệt",
+     "cum": [
+      {
+       "zh": "打开网页",
+       "py": "dǎkāi wǎngyè",
+       "vn": "mở trang web"
+      },
+      {
+       "zh": "做网页",
+       "py": "zuò wǎngyè",
+       "vn": "làm trang web"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个网页打不开，你帮我看看吧。",
+       "py": "Zhège wǎngyè dǎ bu kāi, nǐ bāng wǒ kànkan ba.",
+       "vn": "Trang web này không mở được, bạn xem giúp mình với."
+      },
+      {
+       "zh": "老师把这节课的资料放在学校的网页上了。",
+       "py": "Lǎoshī bǎ zhè jié kè de zīliào fàngzài xuéxiào de wǎngyè shàng le.",
+       "vn": "Thầy đã đưa tài liệu của tiết học này lên trang web của trường."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 10,
+     "zh": "数字",
+     "py": "shùzì",
+     "pos": "Tính từ / Danh từ",
+     "vn": "(kỹ thuật) số; con số, chữ số",
+     "hv": "số tự",
+     "cum": [
+      {
+       "zh": "数字教室",
+       "py": "shùzì jiàoshì",
+       "vn": "lớp học số"
+      },
+      {
+       "zh": "数字社会",
+       "py": "shùzì shèhuì",
+       "vn": "xã hội số"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "真是数字社会啊，我要的信息马上就查到了。",
+       "py": "Zhēnshì shùzì shèhuì a, wǒ yào de xìnxī mǎshàng jiù chádào le.",
+       "vn": "Đúng là xã hội số, thông tin tôi cần tra một cái là ra ngay."
+      },
+      {
+       "zh": "你帮我记一下这些数字，这是他的电话号码。",
+       "py": "Nǐ bāng wǒ jì yíxià zhèxiē shùzì, zhè shì tā de diànhuà hàomǎ.",
+       "vn": "Bạn ghi giúp tôi mấy con số này nhé, đây là số điện thoại của anh ấy."
+      }
+     ]
+    },
+    {
+     "i": 20,
+     "zh": "科技",
+     "py": "kējì",
+     "pos": "Danh từ",
+     "vn": "khoa học kỹ thuật, công nghệ",
+     "hv": "khoa kỹ",
+     "cum": [
+      {
+       "zh": "科技发展",
+       "py": "kējì fāzhǎn",
+       "vn": "khoa học kỹ thuật phát triển"
+      },
+      {
+       "zh": "科技公司",
+       "py": "kējì gōngsī",
+       "vn": "công ty công nghệ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "随着科技的发展，我们的生活越来越方便了。",
+       "py": "Suízhe kējì de fāzhǎn, wǒmen de shēnghuó yuèláiyuè fāngbiàn le.",
+       "vn": "Cùng với sự phát triển của khoa học kỹ thuật, cuộc sống của chúng ta ngày càng tiện lợi."
+      },
+      {
+       "zh": "他在一家科技公司工作，每天都很忙。",
+       "py": "Tā zài yì jiā kējì gōngsī gōngzuò, měitiān dōu hěn máng.",
+       "vn": "Anh ấy làm việc ở một công ty công nghệ, ngày nào cũng rất bận."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 11,
+     "zh": "点名",
+     "py": "diǎnmíng",
+     "pos": "Động từ",
+     "vn": "điểm danh",
+     "hv": "điểm danh",
+     "cum": [
+      {
+       "zh": "上课点名",
+       "py": "shàngkè diǎnmíng",
+       "vn": "điểm danh trên lớp"
+      },
+      {
+       "zh": "点完名",
+       "py": "diǎn wán míng",
+       "vn": "điểm danh xong"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "每节课老师都要点名，所以大家都不敢迟到。",
+       "py": "Měi jié kè lǎoshī dōu yào diǎnmíng, suǒyǐ dàjiā dōu bù gǎn chídào.",
+       "vn": "Tiết nào thầy cô cũng điểm danh, nên mọi người đều không dám đến muộn."
+      },
+      {
+       "zh": "上课点名的时候，小王没到，大家都很担心他。",
+       "py": "Shàngkè diǎnmíng de shíhou, Xiǎo Wáng méi dào, dàjiā dōu hěn dānxīn tā.",
+       "vn": "Lúc điểm danh đầu giờ, Tiểu Vương không có mặt, mọi người đều rất lo cho cậu ấy."
+      }
+     ]
+    },
+    {
+     "i": 29,
+     "zh": "留",
+     "py": "liú",
+     "pos": "Động từ",
+     "vn": "để lại, dành ra; ở lại",
+     "hv": "lưu",
+     "cum": [
+      {
+       "zh": "留出时间",
+       "py": "liúchū shíjiān",
+       "vn": "dành ra thời gian"
+      },
+      {
+       "zh": "留作业",
+       "py": "liú zuòyè",
+       "vn": "giao bài tập về nhà"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "即使每天工作很忙，我也会留出时间读书。",
+       "py": "Jíshǐ měitiān gōngzuò hěn máng, wǒ yě huì liúchū shíjiān dúshū.",
+       "vn": "Cho dù mỗi ngày công việc rất bận, tôi cũng sẽ dành thời gian đọc sách."
+      },
+      {
+       "zh": "今天老师没留作业，我们可以好好休息一下了。",
+       "py": "Jīntiān lǎoshī méi liú zuòyè, wǒmen kěyǐ hǎohāo xiūxi yíxià le.",
+       "vn": "Hôm nay thầy không giao bài tập, chúng ta có thể nghỉ ngơi thoải mái rồi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-11/anh/giang-duong.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "教授讲课 · giáo sư giảng bài"
+    }
+   ],
+   "tu": [
+    {
+     "i": 12,
+     "zh": "教授",
+     "py": "jiàoshòu",
+     "pos": "Danh từ",
+     "vn": "giáo sư",
+     "hv": "giáo thụ",
+     "cum": [
+      {
+       "zh": "李教授",
+       "py": "lǐ jiàoshòu",
+       "vn": "giáo sư Lý"
+      },
+      {
+       "zh": "大学教授",
+       "py": "dàxué jiàoshòu",
+       "vn": "giáo sư đại học"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "李教授不在北京，这个问题咱们可以和他在线上交流。",
+       "py": "Lǐ jiàoshòu bú zài Běijīng, zhège wèntí zánmen kěyǐ hé tā zài xiànshàng jiāoliú.",
+       "vn": "Giáo sư Lý không ở Bắc Kinh, vấn đề này chúng ta có thể trao đổi trực tuyến với ông ấy."
+      },
+      {
+       "zh": "这位大学教授不但课讲得好，而且对学生特别热情。",
+       "py": "Zhè wèi dàxué jiàoshòu búdàn kè jiǎng de hǎo, érqiě duì xuésheng tèbié rèqíng.",
+       "vn": "Vị giáo sư đại học này không những giảng hay mà còn rất nhiệt tình với sinh viên."
+      }
+     ]
+    },
+    {
+     "i": 35,
+     "zh": "律师",
+     "py": "lǜshī",
+     "pos": "Danh từ",
+     "vn": "luật sư",
+     "hv": "luật sư",
+     "cum": [
+      {
+       "zh": "当律师",
+       "py": "dāng lǜshī",
+       "vn": "làm luật sư"
+      },
+      {
+       "zh": "请律师",
+       "py": "qǐng lǜshī",
+       "vn": "thuê luật sư"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我有一位很优秀的律师朋友。",
+       "py": "Wǒ yǒu yí wèi hěn yōuxiù de lǜshī péngyou.",
+       "vn": "Tôi có một người bạn là luật sư rất xuất sắc."
+      },
+      {
+       "zh": "他从小就想当律师，后来他真的当上了律师。",
+       "py": "Tā cóng xiǎo jiù xiǎng dāng lǜshī, hòulái tā zhēn de dāngshang le lǜshī.",
+       "vn": "Từ nhỏ anh ấy đã muốn làm luật sư, về sau anh ấy thật sự đã trở thành luật sư."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 13,
+     "zh": "线上",
+     "py": "xiànshàng",
+     "pos": "Danh từ",
+     "vn": "trực tuyến, online",
+     "hv": "tuyến thượng",
+     "cum": [
+      {
+       "zh": "线上教学",
+       "py": "xiànshàng jiàoxué",
+       "vn": "dạy học trực tuyến"
+      },
+      {
+       "zh": "线上购物",
+       "py": "xiànshàng gòuwù",
+       "vn": "mua sắm trực tuyến"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他们不是在聊天儿，而是在开线上会议。",
+       "py": "Tāmen bú shì zài liáotiānr, érshì zài kāi xiànshàng huìyì.",
+       "vn": "Họ không phải đang tán gẫu, mà là đang họp trực tuyến."
+      },
+      {
+       "zh": "现在很多老年人也学会了线上购物。",
+       "py": "Xiànzài hěn duō lǎoniánrén yě xuéhuì le xiànshàng gòuwù.",
+       "vn": "Bây giờ nhiều người cao tuổi cũng đã biết mua sắm trực tuyến."
+      }
+     ]
+    },
+    {
+     "i": 14,
+     "zh": "线下",
+     "py": "xiànxià",
+     "pos": "Danh từ",
+     "vn": "trực tiếp, offline (ngoài đời thực)",
+     "hv": "tuyến hạ",
+     "cum": [
+      {
+       "zh": "线下活动",
+       "py": "xiànxià huódòng",
+       "vn": "hoạt động trực tiếp"
+      },
+      {
+       "zh": "线上线下",
+       "py": "xiànshàng xiànxià",
+       "vn": "trực tuyến lẫn trực tiếp"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这门课一半在线上上，一半在线下上。",
+       "py": "Zhè mén kè yíbàn zàixiàn shàngshang, yíbàn zài xiànxià shàng.",
+       "vn": "Môn này một nửa học trực tuyến, một nửa học trực tiếp."
+      },
+      {
+       "zh": "我们先在线上聊了几次，后来又一起参加了线下活动。",
+       "py": "Wǒmen xiān zài xiànshàng liáo le jǐ cì, hòulái yòu yìqǐ cānjiā le xiànxià huódòng.",
+       "vn": "Chúng tôi trò chuyện trên mạng vài lần trước, sau đó lại cùng tham gia hoạt động trực tiếp."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 15,
+     "zh": "视频",
+     "py": "shìpín",
+     "pos": "Danh từ",
+     "vn": "video",
+     "hv": "thị tần",
+     "cum": [
+      {
+       "zh": "看视频",
+       "py": "kàn shìpín",
+       "vn": "xem video"
+      },
+      {
+       "zh": "视频电话",
+       "py": "shìpín diànhuà",
+       "vn": "cuộc gọi video"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "老师不仅可以在屏幕上写字，还可以直接给大家放视频。",
+       "py": "Lǎoshī bùjǐn kěyǐ zài píngmù shàng xiězì, hái kěyǐ zhíjiē gěi dàjiā fàng shìpín.",
+       "vn": "Thầy cô không những viết được lên màn hình mà còn có thể chiếu video trực tiếp cho mọi người."
+      },
+      {
+       "zh": "我每天晚上都跟家人打视频电话。",
+       "py": "Wǒ měitiān wǎnshang dōu gēn jiārén dǎ shìpín diànhuà.",
+       "vn": "Tối nào tôi cũng gọi video cho gia đình."
+      }
+     ]
+    },
+    {
+     "i": 16,
+     "zh": "记录",
+     "py": "jìlù",
+     "pos": "Danh từ",
+     "vn": "bản ghi, biên bản; (động từ) ghi lại",
+     "hv": "ký lục",
+     "cum": [
+      {
+       "zh": "会议记录",
+       "py": "huìyì jìlù",
+       "vn": "biên bản cuộc họp"
+      },
+      {
+       "zh": "记录下来",
+       "py": "jìlù xiàlai",
+       "vn": "ghi lại"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "开会的时候，我负责做记录。",
+       "py": "Kāihuì de shíhou, wǒ fùzé zuò jìlù.",
+       "vn": "Lúc họp, tôi phụ trách ghi biên bản."
+      },
+      {
+       "zh": "老师说的这几点很重要，你们最好记录下来。",
+       "py": "Lǎoshī shuō de zhè jǐ diǎn hěn zhòngyào, nǐmen zuìhǎo jìlù xiàlai.",
+       "vn": "Mấy điểm thầy nói rất quan trọng, các em nên ghi lại."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-11/anh/thu-vien.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "在图书馆查资料 · tra tài liệu ở thư viện"
+    }
+   ],
+   "tu": [
+    {
+     "i": 17,
+     "zh": "资料",
+     "py": "zīliào",
+     "pos": "Danh từ",
+     "vn": "tài liệu, tư liệu",
+     "hv": "tư liệu",
+     "cum": [
+      {
+       "zh": "学习资料",
+       "py": "xuéxí zīliào",
+       "vn": "tài liệu học tập"
+      },
+      {
+       "zh": "查资料",
+       "py": "chá zīliào",
+       "vn": "tra tài liệu"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "为了写这篇文章，他在图书馆查了很多资料。",
+       "py": "Wèile xiě zhè piān wénzhāng, tā zài túshūguǎn chá le hěn duō zīliào.",
+       "vn": "Để viết bài này, anh ấy đã tra rất nhiều tài liệu ở thư viện."
+      },
+      {
+       "zh": "我还没找到需要的资料，明天再去图书馆看看。",
+       "py": "Wǒ hái méi zhǎodào xūyào de zīliào, míngtiān zài qù túshūguǎn kànkan.",
+       "vn": "Tôi vẫn chưa tìm được tài liệu cần, mai lại lên thư viện xem sao."
+      }
+     ]
+    },
+    {
+     "i": 21,
+     "zh": "获取",
+     "py": "huòqǔ",
+     "pos": "Động từ",
+     "vn": "thu được, tiếp nhận, lấy được",
+     "hv": "hoạch thủ",
+     "cum": [
+      {
+       "zh": "获取知识",
+       "py": "huòqǔ zhīshi",
+       "vn": "tiếp thu kiến thức"
+      },
+      {
+       "zh": "获取信息",
+       "py": "huòqǔ xìnxī",
+       "vn": "thu nhận thông tin"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "现在人们主要通过手机获取信息。",
+       "py": "Xiànzài rénmen zhǔyào tōngguò shǒujī huòqǔ xìnxī.",
+       "vn": "Bây giờ mọi người chủ yếu tiếp nhận thông tin qua điện thoại."
+      },
+      {
+       "zh": "通过看新闻，我们可以快速获取信息。",
+       "py": "Tōngguò kàn xīnwén, wǒmen kěyǐ kuàisù huòqǔ xìnxī.",
+       "vn": "Qua việc xem tin tức, chúng ta có thể nhanh chóng nắm được thông tin."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 18,
+     "zh": "自学",
+     "py": "zìxué",
+     "pos": "Động từ",
+     "vn": "tự học",
+     "hv": "tự học",
+     "cum": [
+      {
+       "zh": "自学中文",
+       "py": "zìxué Zhōngwén",
+       "vn": "tự học tiếng Trung"
+      },
+      {
+       "zh": "自学能力",
+       "py": "zìxué nénglì",
+       "vn": "khả năng tự học"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我哥哥是自学弹钢琴的，没上过一节课。",
+       "py": "Wǒ gēge shì zìxué tángāngqín de, méi shàng guò yì jié kè.",
+       "vn": "Anh tôi tự học đàn piano, chưa từng học một buổi nào."
+      },
+      {
+       "zh": "他的自学能力很好，很多知识都是自己在网上学的。",
+       "py": "Tā de zìxué nénglì hěn hǎo, hěn duō zhīshi dōu shì zìjǐ zài wǎng shàngxué de.",
+       "vn": "Khả năng tự học của anh ấy rất tốt, nhiều kiến thức là tự học trên mạng."
+      }
+     ]
+    },
+    {
+     "i": 19,
+     "zh": "口语",
+     "py": "kǒuyǔ",
+     "pos": "Danh từ",
+     "vn": "khẩu ngữ, (kỹ năng) nói",
+     "hv": "khẩu ngữ",
+     "cum": [
+      {
+       "zh": "练口语",
+       "py": "liàn kǒuyǔ",
+       "vn": "luyện nói"
+      },
+      {
+       "zh": "口语水平",
+       "py": "kǒuyǔ shuǐpíng",
+       "vn": "trình độ nói"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我自己学外语的经验是，开始学习时要特别重视口语，多听多说。",
+       "py": "Wǒ zìjǐ xué wàiyǔ de jīngyàn shì, kāishǐ xuéxí shí yào tèbié zhòngshì kǒuyǔ, duō tīng duō shuō.",
+       "vn": "Kinh nghiệm học ngoại ngữ của tôi là lúc mới học phải đặc biệt coi trọng kỹ năng nói, nghe nhiều nói nhiều."
+      },
+      {
+       "zh": "为了练口语，他每天都找中国朋友聊天儿。",
+       "py": "Wèile liàn kǒuyǔ, tā měitiān dōu zhǎo Zhōngguó péngyou liáotiānr.",
+       "vn": "Để luyện nói, ngày nào anh ấy cũng tìm bạn Trung Quốc trò chuyện."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 22,
+     "zh": "礼貌",
+     "py": "lǐmào",
+     "pos": "Danh từ / Tính từ",
+     "vn": "lễ phép, lịch sự",
+     "hv": "lễ mạo",
+     "cum": [
+      {
+       "zh": "有礼貌",
+       "py": "yǒu lǐmào",
+       "vn": "lễ phép"
+      },
+      {
+       "zh": "不礼貌",
+       "py": "bù lǐmào",
+       "vn": "không lịch sự"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "姐姐家的两个孩子很有礼貌。",
+       "py": "Jiějie jiā de liǎng gè háizi hěn yǒu lǐmào.",
+       "vn": "Hai đứa con nhà chị rất lễ phép."
+      },
+      {
+       "zh": "在图书馆大声打电话是很不礼貌的。",
+       "py": "Zài túshūguǎn dàshēng dǎdiànhuà shì hěn bù lǐmào de.",
+       "vn": "Gọi điện thoại to tiếng trong thư viện là rất bất lịch sự."
+      }
+     ]
+    },
+    {
+     "i": 23,
+     "zh": "打招呼",
+     "py": "dǎ zhāohu",
+     "pos": "Cụm động từ",
+     "vn": "chào hỏi",
+     "hv": "đả chiêu hô",
+     "cum": [
+      {
+       "zh": "主动打招呼",
+       "py": "zhǔdòng dǎ zhāohu",
+       "vn": "chủ động chào"
+      },
+      {
+       "zh": "笑着打招呼",
+       "py": "xiào zhe dǎ zhāohu",
+       "vn": "cười chào"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我刚坐下，她就过来和我打招呼。",
+       "py": "Wǒ gāng zuòxia, tā jiù guòlai hé wǒ dǎ zhāohu.",
+       "vn": "Tôi vừa ngồi xuống, cô ấy đã đến chào hỏi tôi."
+      },
+      {
+       "zh": "每天早上见到邻居，我都会主动跟他们打招呼。",
+       "py": "Měitiān zǎoshang jiàndào línjū, wǒ dōu huì zhǔdòng gēn tāmen dǎ zhāohu.",
+       "vn": "Sáng nào gặp hàng xóm, tôi cũng chủ động chào hỏi họ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 24,
+     "zh": "家长",
+     "py": "jiāzhǎng",
+     "pos": "Danh từ",
+     "vn": "phụ huynh",
+     "hv": "gia trưởng",
+     "cum": [
+      {
+       "zh": "家长会",
+       "py": "jiāzhǎng huì",
+       "vn": "họp phụ huynh"
+      },
+      {
+       "zh": "学生家长",
+       "py": "xuésheng jiāzhǎng",
+       "vn": "phụ huynh học sinh"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "明天下午学校开家长会，你爸爸妈妈会来吗？",
+       "py": "Míngtiān xiàwǔ xuéxiào kāi jiāzhǎng huì, nǐ bàba māma huì lái ma?",
+       "vn": "Chiều mai trường họp phụ huynh, bố mẹ cậu có đến không?"
+      },
+      {
+       "zh": "很多家长希望孩子周末也去上课，可孩子们更想出去玩。",
+       "py": "Hěn duō jiāzhǎng xīwàng háizi zhōumò yě qù shàngkè, kě háizimen gèng xiǎng chūqu wán.",
+       "vn": "Nhiều phụ huynh muốn con cuối tuần cũng đi học, nhưng bọn trẻ lại muốn ra ngoài chơi hơn."
+      }
+     ]
+    },
+    {
+     "i": 26,
+     "zh": "分数",
+     "py": "fēnshù",
+     "pos": "Danh từ",
+     "vn": "điểm số",
+     "hv": "phân số",
+     "cum": [
+      {
+       "zh": "考试分数",
+       "py": "kǎoshì fēnshù",
+       "vn": "điểm thi"
+      },
+      {
+       "zh": "只关心分数",
+       "py": "zhǐ guānxīn fēnshù",
+       "vn": "chỉ quan tâm điểm số"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "所以，他们只关心孩子的分数，结果孩子压力特别大。",
+       "py": "Suǒyǐ, tāmen zhǐ guānxīn háizi de fēnshù, jiéguǒ háizi yālì tèbié dà.",
+       "vn": "Vì vậy họ chỉ quan tâm điểm số của con, kết quả là con bị áp lực vô cùng lớn."
+      },
+      {
+       "zh": "分数不是最重要的，学到知识才是最重要的。",
+       "py": "Fēnshù bú shì zuì zhòngyào de, xuédào zhīshi cái shì zuì zhòngyào de.",
+       "vn": "Điểm số không phải quan trọng nhất, học được kiến thức mới là quan trọng nhất."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 25,
+     "zh": "成功",
+     "py": "chénggōng",
+     "pos": "Tính từ / Động từ",
+     "vn": "thành công",
+     "hv": "thành công",
+     "cum": [
+      {
+       "zh": "成功的人生",
+       "py": "chénggōng de rénshēng",
+       "vn": "cuộc đời thành công"
+      },
+      {
+       "zh": "获得成功",
+       "py": "huòdé chénggōng",
+       "vn": "đạt được thành công"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这次活动举办得很成功。",
+       "py": "Zhè cì huódòng jǔbàn de hěn chénggōng.",
+       "vn": "Hoạt động lần này tổ chức rất thành công."
+      },
+      {
+       "zh": "只要每天努力一点儿，总有一天你会成功的。",
+       "py": "Zhǐyào měitiān nǔlì yìdiǎnr, zǒng yǒu yì tiān nǐ huì chénggōng de.",
+       "vn": "Chỉ cần mỗi ngày cố gắng một chút, sẽ có ngày bạn thành công."
+      }
+     ]
+    },
+    {
+     "i": 34,
+     "zh": "优秀",
+     "py": "yōuxiù",
+     "pos": "Tính từ",
+     "vn": "ưu tú, xuất sắc",
+     "hv": "ưu tú",
+     "cum": [
+      {
+       "zh": "优秀的学生",
+       "py": "yōuxiù de xuésheng",
+       "vn": "học sinh ưu tú"
+      },
+      {
+       "zh": "优秀员工",
+       "py": "yōuxiù yuángōng",
+       "vn": "nhân viên xuất sắc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他非常优秀，把任务交给他，我很放心。",
+       "py": "Tā fēicháng yōuxiù, bǎ rènwu jiāogěi tā, wǒ hěn fàngxīn.",
+       "vn": "Anh ấy rất xuất sắc, giao nhiệm vụ cho anh ấy tôi rất yên tâm."
+      },
+      {
+       "zh": "她的成绩一直很优秀，每年都是班里的第一名。",
+       "py": "Tā de chéngjì yìzhí hěn yōuxiù, měinián dōu shì bān lǐ de dì yì míng.",
+       "vn": "Thành tích của cô ấy luôn xuất sắc, năm nào cũng đứng nhất lớp."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 30,
+     "zh": "做法",
+     "py": "zuòfǎ",
+     "pos": "Danh từ",
+     "vn": "cách làm",
+     "hv": "tố pháp",
+     "cum": [
+      {
+       "zh": "这种做法",
+       "py": "zhè zhǒng zuòfǎ",
+       "vn": "cách làm này"
+      },
+      {
+       "zh": "菜的做法",
+       "py": "cài de zuòfǎ",
+       "vn": "cách nấu món ăn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这道菜的做法很简单，你一学就会。",
+       "py": "Zhè dào cài de zuòfǎ hěn jiǎndān, nǐ yì xué jiù huì.",
+       "vn": "Cách nấu món này rất đơn giản, bạn học một cái là biết ngay."
+      },
+      {
+       "zh": "上课的时候一直玩手机，这种做法很不好。",
+       "py": "Shàngkè de shíhou yìzhí wán shǒujī, zhè zhǒng zuòfǎ hěn bù hǎo.",
+       "vn": "Trong giờ học cứ chơi điện thoại mãi, cách làm này rất không tốt."
+      }
+     ]
+    },
+    {
+     "i": 31,
+     "zh": "棒",
+     "py": "bàng",
+     "pos": "Tính từ",
+     "vn": "giỏi, tuyệt, cừ",
+     "hv": "bổng",
+     "cum": [
+      {
+       "zh": "太棒了",
+       "py": "tài bàng le",
+       "vn": "tuyệt quá"
+      },
+      {
+       "zh": "做得很棒",
+       "py": "zuò de hěn bàng",
+       "vn": "làm rất tốt"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你的中文说得真棒！",
+       "py": "Nǐ de Zhōngwén shuō de zhēn bàng!",
+       "vn": "Bạn nói tiếng Trung giỏi thật!"
+      },
+      {
+       "zh": "你这次考了第一？太棒了！",
+       "py": "Nǐ zhè cì kǎo le dì yī? Tài bàng le!",
+       "vn": "Lần này bạn thi được hạng nhất à? Tuyệt quá!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 27,
+     "zh": "目的",
+     "py": "mùdì",
+     "pos": "Danh từ",
+     "vn": "mục đích",
+     "hv": "mục đích",
+     "cum": [
+      {
+       "zh": "学习目的",
+       "py": "xuéxí mùdì",
+       "vn": "mục đích học tập"
+      },
+      {
+       "zh": "达到目的",
+       "py": "dádào mùdì",
+       "vn": "đạt được mục đích"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你来中国留学的目的是什么？",
+       "py": "Nǐ lái Zhōngguó liúxué de mùdì shì shénme?",
+       "vn": "Mục đích bạn sang Trung Quốc du học là gì?"
+      },
+      {
+       "zh": "他学中文的目的是以后来中国工作。",
+       "py": "Tā xué Zhōngwén de mùdì shì yǐhòu lái Zhōngguó gōngzuò.",
+       "vn": "Mục đích học tiếng Trung của anh ấy là sau này sang Trung Quốc làm việc."
+      }
+     ]
+    },
+    {
+     "i": 28,
+     "zh": "养成",
+     "py": "yǎngchéng",
+     "pos": "Động từ",
+     "vn": "hình thành, tạo thành (thói quen)",
+     "hv": "dưỡng thành",
+     "cum": [
+      {
+       "zh": "养成好习惯",
+       "py": "yǎngchéng hǎo xíguàn",
+       "vn": "hình thành thói quen tốt"
+      },
+      {
+       "zh": "养成坏习惯",
+       "py": "yǎngchéng huài xíguàn",
+       "vn": "nhiễm thói quen xấu"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我从小就养成了早睡早起的习惯。",
+       "py": "Wǒ cóng xiǎo jiù yǎngchéng le zǎo shuì zǎoqǐ de xíguàn.",
+       "vn": "Từ nhỏ tôi đã có thói quen ngủ sớm dậy sớm."
+      },
+      {
+       "zh": "孩子玩手机的时间太长，很容易养成坏习惯。",
+       "py": "Háizi wán shǒujī de shíjiān tài cháng, hěn róngyì yǎngchéng huài xíguàn.",
+       "vn": "Trẻ con chơi điện thoại quá lâu rất dễ hình thành thói quen xấu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-11/anh/piano.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "弹钢琴 · chơi đàn piano"
+    }
+   ],
+   "tu": [
+    {
+     "i": 39,
+     "zh": "弹",
+     "py": "tán",
+     "pos": "Động từ",
+     "vn": "đánh, gảy (đàn)",
+     "hv": "đàn",
+     "cum": [
+      {
+       "zh": "弹吉他",
+       "py": "tán jítā",
+       "vn": "chơi guitar"
+      },
+      {
+       "zh": "弹一首歌",
+       "py": "tán yì shǒu gē",
+       "vn": "đánh một bản nhạc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "小雪很喜欢弹钢琴，每天都会练习至少两个小时。",
+       "py": "Xiǎoxuě hěn xǐhuan tángāngqín, měitiān dōu huì liànxí zhìshǎo liǎng gè xiǎoshí.",
+       "vn": "Tiểu Tuyết rất thích đánh đàn piano, ngày nào cũng tập ít nhất hai tiếng."
+      },
+      {
+       "zh": "他吉他弹得很好，大家都请他再弹一首歌。",
+       "py": "Tā jítā tán de hěn hǎo, dàjiā dōu qǐng tā zài tán yì shǒu gē.",
+       "vn": "Anh ấy chơi ghi-ta rất hay, mọi người đều nhờ anh ấy đàn thêm một bài."
+      }
+     ]
+    },
+    {
+     "i": 40,
+     "zh": "钢琴",
+     "py": "gāngqín",
+     "pos": "Danh từ",
+     "vn": "đàn piano, dương cầm",
+     "hv": "cương cầm",
+     "cum": [
+      {
+       "zh": "一架钢琴",
+       "py": "yí jià gāngqín",
+       "vn": "một chiếc đàn piano"
+      },
+      {
+       "zh": "钢琴课",
+       "py": "gāngqín kè",
+       "vn": "giờ học piano"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我女儿从五岁开始学钢琴。",
+       "py": "Wǒ nǚ'ér cóng wǔ suì kāishǐ xué gāngqín.",
+       "vn": "Con gái tôi bắt đầu học piano từ năm tuổi."
+      },
+      {
+       "zh": "客厅里放着一架钢琴，是爸爸送给我的生日礼物。",
+       "py": "Kètīng lǐ fàng zhe yí jià gāngqín, shì bàba sònggěi wǒ de shēngrì lǐwù.",
+       "vn": "Trong phòng khách có đặt một cây đàn piano, là quà sinh nhật bố tặng tôi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 37,
+     "zh": "准时",
+     "py": "zhǔnshí",
+     "pos": "Tính từ",
+     "vn": "đúng giờ",
+     "hv": "chuẩn thời",
+     "cum": [
+      {
+       "zh": "准时上课",
+       "py": "zhǔnshí shàngkè",
+       "vn": "lên lớp đúng giờ"
+      },
+      {
+       "zh": "准时到达",
+       "py": "zhǔnshí dàodá",
+       "vn": "đến đúng giờ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这趟飞机准时起飞了。",
+       "py": "Zhè tàng fēijī zhǔnshí qǐfēi le.",
+       "vn": "Chuyến bay này cất cánh đúng giờ."
+      },
+      {
+       "zh": "明天的考试八点开始，请大家准时到。",
+       "py": "Míngtiān de kǎoshì bā diǎn kāishǐ, qǐng dàjiā zhǔnshí dào.",
+       "vn": "Bài thi ngày mai bắt đầu lúc tám giờ, mời mọi người đến đúng giờ."
+      }
+     ]
+    },
+    {
+     "i": 33,
+     "zh": "快速",
+     "py": "kuàisù",
+     "pos": "Tính từ",
+     "vn": "nhanh chóng, tốc độ cao",
+     "hv": "khoái tốc",
+     "cum": [
+      {
+       "zh": "快速发展",
+       "py": "kuàisù fāzhǎn",
+       "vn": "phát triển nhanh"
+      },
+      {
+       "zh": "快速阅读",
+       "py": "kuàisù yuèdú",
+       "vn": "đọc nhanh"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "在世界快速变化的今天，“学而不厌”变得更加重要。",
+       "py": "Zài shìjiè kuàisù biànhuà de jīntiān, “xué ér bú yàn” biànde gèngjiā zhòngyào.",
+       "vn": "Trong thời đại ngày nay khi thế giới thay đổi nhanh chóng, “học không biết chán” càng trở nên quan trọng."
+      },
+      {
+       "zh": "这种方法可以帮助你快速记住生词。",
+       "py": "Zhè zhǒng fāngfǎ kěyǐ bāngzhù nǐ kuàisù jìzhù shēngcí.",
+       "vn": "Phương pháp này có thể giúp bạn nhanh chóng nhớ từ mới."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat"
+ },
+ "nguonAnh": [
+  {
+   "anh": "/images/hsk4v3/bai-11/anh/piano.webp",
+   "tacPham": "Piano keys by Hans Braxmeier.jpg",
+   "tacGia": "Hans Braxmeier",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Piano_keys_by_Hans_Braxmeier.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-11/anh/di-dao.webp",
+   "tacPham": "Park na Środuli, Sosnowiec, Jesień 2021.jpg",
+   "tacGia": "Krzysztof Popławski",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Park_na_%C5%9Aroduli,_Sosnowiec,_Jesie%C5%84_2021.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-11/anh/giang-duong.webp",
+   "tacPham": "Mathematics lecture at the Helsinki University of Technology.jpg",
+   "tacGia": "Tungsten",
+   "giayPhep": "Public domain",
+   "giayPhepUrl": "",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Mathematics_lecture_at_the_Helsinki_University_of_Technology.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-11/anh/khong-tu.webp",
+   "tacPham": "Statue of Confucius at Beijing temple.JPG",
+   "tacGia": "Mx. Granger",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Statue_of_Confucius_at_Beijing_temple.JPG"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-11/anh/thu-vien.webp",
+   "tacPham": "CCC Main Library Reading Room",
+   "tacGia": "Mrogers93",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=60595719"
+  }
+ ]
 };

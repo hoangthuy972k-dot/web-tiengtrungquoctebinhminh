@@ -22,7 +22,7 @@
 
 "dialogs": [
   {"tab":"Mua áo len cho mẹ","scene":"在商场 · Ở trung tâm thương mại (Dương Đồng Lạc và vợ là Vương Nhất Phi mua quần áo cho bố mẹ) — 小语助力: “老妈” là cách gọi mẹ thân mật, trìu mến trong khẩu ngữ (giống “mẹ già nhà mình”).","anh":"kv-1",
-   "nguoi":["王一飞","杨同乐",{"ten":"售货员","anh":"shouhuoyuan"}],
+   "nguoi":["王一飞","杨同乐",{"ten":"售货员","anh":"/images/nhan-vat/shouhuoyuan.svg"}],
    "preQuiz":[
      {"q":"杨同乐认为毛衣的颜色怎么样？","opts":["很合适","不合适","正流行","太深了"],"ans":1},
      {"q":"商场年底有什么活动？","opts":["买一送一","买二送一","全场七折","免费送货"],"ans":2}],

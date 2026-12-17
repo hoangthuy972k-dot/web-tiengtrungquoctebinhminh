@@ -7,12 +7,8 @@
       ],
       "anh": [
         {
-          "anh": "dai-phat-thanh",
+          "anh": "micro-dai",
           "chu": "电台"
-        },
-        {
-          "anh": "giam-khao",
-          "chu": "评委"
         }
       ],
       "cum": {
@@ -69,7 +65,7 @@
       ],
       "anh": [
         {
-          "anh": "an-ai",
+          "anh": "nam-tay",
           "chu": "恩爱"
         }
       ],
@@ -510,36 +506,12 @@
   "hoiThoai": {
     "anh": [
       {
-        "anh": "vo-chong",
-        "chu": "Vợ chồng già"
+        "anh": "nhan-cuoi",
+        "chu": "Đôi nhẫn cưới"
       }
     ]
   },
   "nguonAnh": [
-    {
-      "anh": "vo-chong",
-      "tacPham": "Serbian old couple",
-      "tacGia": "Nebasjoa",
-      "giayPhep": "CC BY-SA 4.0",
-      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "nguon": "https://commons.wikimedia.org/w/index.php?curid=128873882"
-    },
-    {
-      "anh": "an-ai",
-      "tacPham": "Old couple in love (cropped)",
-      "tacGia": "Ian MacKenzie",
-      "giayPhep": "CC BY 2.0",
-      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
-      "nguon": "https://commons.wikimedia.org/w/index.php?curid=84191091"
-    },
-    {
-      "anh": "dai-phat-thanh",
-      "tacPham": "WTUL Microphone",
-      "tacGia": "Tulane Public Relations",
-      "giayPhep": "CC BY 2.0",
-      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
-      "nguon": "https://commons.wikimedia.org/w/index.php?curid=8872689"
-    },
     {
       "anh": "con-muoi",
       "tacPham": "Mosquito on human skin",
@@ -549,12 +521,28 @@
       "nguon": "https://commons.wikimedia.org/w/index.php?curid=83022999"
     },
     {
-      "anh": "giam-khao",
-      "tacPham": "Grand Jury of the Paris Opera Awards 2013",
-      "tacGia": "Awardsopera",
-      "giayPhep": "CC BY-SA 3.0",
-      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "nguon": "https://commons.wikimedia.org/w/index.php?curid=24580528"
+      "anh": "micro-dai",
+      "tacPham": "WWOZ radio studios in Jackson Brewery, May 2025 - microphones",
+      "tacGia": "Infrogmation",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=165271745"
+    },
+    {
+      "anh": "nam-tay",
+      "tacPham": "Adult couple holding hands",
+      "tacGia": "Alice Donovan Rouse (@alicekat)",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=79267061"
+    },
+    {
+      "anh": "nhan-cuoi",
+      "tacPham": "Two golden wedding rings",
+      "tacGia": "Rgaudin",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=30574945"
     }
   ]
 }

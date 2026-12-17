@@ -1,0 +1,833 @@
+{
+ "_ghiChu": "Học trực quan — gan.js đọc file này, sinh trucQuanData trong public/js/hsk4v3-bai-17-data.js. Định dạng: tools/hsk4v3/QUY-CACH.md mục “Học trực quan”. Ảnh: public/images/hsk4v3/bai-17/anh/*.webp (720×540, ảnh tự do giấy phép, ghi nguồn ở nguonAnh).",
+ "anhMo": {
+  "anh": "anh/phong-gym",
+  "zh": "健身房",
+  "chu": "Bài khoá 1: Tan làm, Dương Đồng Lạc từ chối đi nhờ xe chị Nhất Tuyết vì 我一会儿还要去一趟健身房。Cậu ấy mới làm thẻ hội viên ở phòng gym cạnh cơ quan. Còn em, em thích rèn luyện bằng cách nào?"
+ },
+ "khoiDong": {
+  "de": "看图配对 — Vận động và ăn uống lành mạnh! Ghép mỗi ảnh với TÊN và ĐỘNG TỪ đi kèm (打乒乓球, 喝果汁…). Chạm một thẻ bên dưới rồi chạm vào ảnh (hoặc chạm ảnh trước).",
+  "nhan": [
+   "Tên",
+   "Động từ đi kèm"
+  ],
+  "mon": [
+   {
+    "anh": "anh/bong-ban",
+    "ten": "乒乓球",
+    "vi": [
+     "打"
+    ],
+    "giai": "Trận bóng bàn ở một giải đấu lớn. Chơi bóng bàn là 打乒乓球 — dùng 打 với các môn dùng tay/vợt: 打篮球, 打网球."
+   },
+   {
+    "anh": "anh/nuoc-cam",
+    "ten": "果汁",
+    "vi": [
+     "喝"
+    ],
+    "giai": "Một ly nước cam ép. Đồ uống dùng 喝: 喝果汁, 喝酸奶. Trong bài, Đồng Lạc 带了饼干、酸奶和果汁."
+   },
+   {
+    "anh": "anh/banh-quy",
+    "ten": "饼干",
+    "vi": [
+     "吃"
+    ],
+    "giai": "Bánh quy giòn. Đồ ăn dùng 吃: 吃饼干. Lượng từ: 一包饼干 (một gói), 一块饼干 (một chiếc)."
+   },
+   {
+    "anh": "anh/san-van-dong",
+    "ten": "操场",
+    "vi": [
+     "跑步"
+    ],
+    "giai": "Sân vận động có đường chạy màu đỏ. 有人爱在操场跑步 — có người thích chạy bộ ở sân vận động."
+   }
+  ],
+  "vi": [
+   {
+    "zh": "打",
+    "py": "dǎ",
+    "vn": "chơi (môn bóng)"
+   },
+   {
+    "zh": "喝",
+    "py": "hē",
+    "vn": "uống"
+   },
+   {
+    "zh": "吃",
+    "py": "chī",
+    "vn": "ăn"
+   },
+   {
+    "zh": "跑步",
+    "py": "pǎobù",
+    "vn": "chạy bộ"
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "tu": [
+    "路过",
+    "趟"
+   ],
+   "cum": {
+    "路过": [
+     "正好路过",
+     "路过超市"
+    ],
+    "趟": [
+     "去一趟",
+     "回一趟家"
+    ]
+   },
+   "vd": {
+    "路过": [
+     "昨天我在回家的路上路过了一家新开的咖啡店。",
+     [
+      "每天上班，我都要路过一个小公园。",
+      "Ngày nào đi làm tôi cũng đi ngang qua một công viên nhỏ."
+     ]
+    ],
+    "趟": [
+     "明天我要去一趟上海，咱们下周再约时间见面吧。",
+     [
+      "手机忘在办公室了，我只好又回去了一趟。",
+      "Quên điện thoại ở văn phòng, tôi đành phải quay lại một chuyến."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "健身房",
+    "健身"
+   ],
+   "anh": [
+    {
+     "anh": "anh/phong-gym",
+     "chu": "健身房 · phòng tập gym"
+    }
+   ],
+   "cum": {
+    "健身房": [
+     "去健身房",
+     "健身房会员卡"
+    ],
+    "健身": [
+     "坚持健身",
+     "健身习惯"
+    ]
+   },
+   "vd": {
+    "健身房": [
+     "这家健身房环境好、设备全，所以会员特别多。",
+     [
+      "这家健身房离地铁站很近，下班去很方便。",
+      "Phòng gym này gần ga tàu điện ngầm, tan làm đến tập rất tiện."
+     ]
+    ],
+    "健身": [
+     "他每天下班以后都去健身，已经坚持一年了。",
+     [
+      "健身最重要的不是热情，而是坚持。",
+      "Tập thể hình, quan trọng nhất không phải là hứng thú mà là kiên trì."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "体重",
+    "会员"
+   ],
+   "cum": {
+    "体重": [
+     "保持体重",
+     "标准体重"
+    ],
+    "会员": [
+     "办会员卡",
+     "会员价"
+    ]
+   },
+   "vd": {
+    "体重": [
+     "时间长了，他感觉自己的身体越来越差，体重也一直增加。",
+     [
+      "过了一个春节，我的体重又增加了三公斤。",
+      "Qua một cái Tết, cân nặng của tôi lại tăng thêm ba cân."
+     ]
+    ],
+    "会员": [
+     "楼下新开了一家超市，正在做活动，办会员还送小礼物。",
+     [
+      "用会员卡买东西可以便宜一点儿。",
+      "Mua hàng bằng thẻ hội viên có thể rẻ hơn một chút."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "饼干",
+    "酸奶"
+   ],
+   "anh": [
+    {
+     "anh": "anh/banh-quy",
+     "chu": "一块饼干 · một chiếc bánh quy"
+    },
+    {
+     "anh": "anh/sua-chua",
+     "chu": "一杯酸奶 · một cốc sữa chua"
+    }
+   ],
+   "cum": {
+    "饼干": [
+     "一包饼干",
+     "巧克力饼干"
+    ],
+    "酸奶": [
+     "一盒酸奶",
+     "水果酸奶"
+    ]
+   },
+   "vd": {
+    "饼干": [
+     "孩子饿了，我给他拿了几块饼干。",
+     [
+      "路上饿了可以吃点儿饼干，我给你放在包里了。",
+      "Đi đường đói thì ăn chút bánh quy, mẹ để trong túi cho con rồi."
+     ]
+    ],
+    "酸奶": [
+     "她早上一般都会喝杯酸奶，觉得这样对身体有好处。",
+     [
+      "这种酸奶有点儿酸，加点儿水果就好吃多了。",
+      "Loại sữa chua này hơi chua, cho thêm chút hoa quả là ngon hơn nhiều."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "果汁",
+    "好处"
+   ],
+   "anh": [
+    {
+     "anh": "anh/nuoc-cam",
+     "chu": "一杯果汁 · một ly nước ép"
+    }
+   ],
+   "cum": {
+    "果汁": [
+     "一杯果汁",
+     "新鲜果汁"
+    ],
+    "好处": [
+     "对身体有好处",
+     "好处和坏处"
+    ]
+   },
+   "vd": {
+    "果汁": [
+     "跟可乐相比，新鲜的果汁对身体更有好处。",
+     [
+      "服务员，请给我来一杯果汁，不要放冰。",
+      "Phục vụ ơi, cho tôi một ly nước ép, đừng cho đá."
+     ]
+    ],
+    "好处": [
+     [
+      "多走路对身体有很多好处。",
+      "Đi bộ nhiều có rất nhiều lợi ích cho sức khoẻ."
+     ],
+     [
+      "吃水果有很多好处，不过也不能吃得太多。",
+      "Ăn hoa quả có nhiều lợi ích, nhưng cũng không được ăn quá nhiều."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "教练",
+    "动作"
+   ],
+   "cum": {
+    "教练": [
+     "健身教练",
+     "足球教练"
+    ],
+    "动作": [
+     "做动作",
+     "简单的动作"
+    ]
+   },
+   "vd": {
+    "教练": [
+     "健身房里一般还有专业教练，能帮助大家把动作做准确。",
+     [
+      "我们的足球教练以前是国家队的队员。",
+      "Huấn luyện viên bóng đá của chúng tôi trước đây là cầu thủ đội tuyển quốc gia."
+     ]
+    ],
+    "动作": [
+     "教练先教了他一些最简单的动作。",
+     [
+      "这个动作有点儿难，我练了好几遍才学会。",
+      "Động tác này hơi khó, tôi tập mấy lần mới làm được."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "科学",
+    "受伤"
+   ],
+   "cum": {
+    "科学": [
+     "不科学",
+     "科学的发展"
+    ],
+    "受伤": [
+     "容易受伤",
+     "受了伤"
+    ]
+   },
+   "vd": {
+    "科学": [
+     "随着科学的发展，人们的生活方式发生了很大的变化。",
+     [
+      "每天只吃水果来减肥，这种方法很不科学。",
+      "Mỗi ngày chỉ ăn hoa quả để giảm cân, cách này rất không khoa học."
+     ]
+    ],
+    "受伤": [
+     "受伤以后，他连走路都困难，更不能去健身房锻炼了。",
+     [
+      "他踢球的时候受伤了，只好在家休息。",
+      "Anh ấy bị thương lúc đá bóng, đành phải nghỉ ở nhà."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "设备",
+    "全身"
+   ],
+   "anh": [
+    {
+     "anh": "anh/thiet-bi",
+     "chu": "健身设备 · thiết bị tập thể dục"
+    }
+   ],
+   "cum": {
+    "设备": [
+     "健身设备",
+     "买设备"
+    ],
+    "全身": [
+     "锻炼全身",
+     "全身运动"
+    ]
+   },
+   "vd": {
+    "设备": [
+     "我们学校数字教室的设备都很新。",
+     [
+      "公园里新装了一些健身设备，早上很多老人去那儿锻炼。",
+      "Công viên mới lắp một số thiết bị tập thể dục, buổi sáng nhiều cụ già ra đó rèn luyện."
+     ]
+    ],
+    "全身": [
+     "第一次健身以后，我第二天全身都疼。",
+     [
+      "游泳是一项全身运动，对身体特别好。",
+      "Bơi lội là môn vận động toàn thân, rất tốt cho sức khoẻ."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "其中",
+    "之"
+   ],
+   "cum": {
+    "其中": [
+     "其中一个",
+     "其中有"
+    ],
+    "之": [
+     "……之一",
+     "三分之一"
+    ]
+   },
+   "vd": {
+    "其中": [
+     "挺多的，其中还有几个水平很高的。",
+     [
+      "我们班有三十个学生，其中一半是女生。",
+      "Lớp tôi có ba mươi học sinh, trong đó một nửa là nữ."
+     ]
+    ],
+    "之": [
+     "可以说，乒乓球是中国人生活中最常见的运动之一。",
+     [
+      "长城是世界上最有名的地方之一。",
+      "Vạn Lý Trường Thành là một trong những nơi nổi tiếng nhất thế giới."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "火",
+    "帅"
+   ],
+   "cum": {
+    "火": [
+     "火起来",
+     "特别火"
+    ],
+    "帅": [
+     "长得帅",
+     "帅哥"
+    ]
+   },
+   "vd": {
+    "火": [
+     "这家饭馆最近特别火，每天都有很多人排队。",
+     [
+      "这个视频在网上火起来以后，视频里的小狗也出名了。",
+      "Sau khi video này nổi đình nổi đám trên mạng, chú chó trong video cũng nổi tiếng theo."
+     ]
+    ],
+    "帅": [
+     "你哥哥长得真帅！",
+     [
+      "他今天穿得这么帅，是不是要去见女朋友？",
+      "Hôm nay cậu ấy ăn mặc bảnh thế, có phải đi gặp bạn gái không?"
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "准确",
+    "仅仅"
+   ],
+   "cum": {
+    "准确": [
+     "准确的时间",
+     "不太准确"
+    ],
+    "仅仅": [
+     "仅仅一个月",
+     "仅仅是开始"
+    ]
+   },
+   "vd": {
+    "准确": [
+     "A：您看我这个句子写得对吗？B：不太准确，你再检查一下吧。",
+     [
+      "请告诉我准确的时间，我好去机场接你。",
+      "Cho tôi biết giờ chính xác, để tôi ra sân bay đón bạn."
+     ]
+    ],
+    "仅仅": [
+     "他仅仅用了十分钟就做完了作业。",
+     [
+      "这仅仅是开始，以后的路还很长。",
+      "Đây mới chỉ là khởi đầu, chặng đường phía sau còn rất dài."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "表扬",
+    "鼓励",
+    "进步"
+   ],
+   "cum": {
+    "表扬": [
+     "受到表扬",
+     "得到老师的表扬"
+    ],
+    "鼓励": [
+     "鼓励孩子",
+     "互相鼓励"
+    ],
+    "进步": [
+     "取得进步",
+     "有进步"
+    ]
+   },
+   "vd": {
+    "表扬": [
+     "老师表扬白家月坚持每天学习中文。",
+     [
+      "因为每天都认真写作业，小明受到了老师的表扬。",
+      "Vì ngày nào cũng làm bài tập chăm chỉ, Tiểu Minh được thầy cô khen."
+     ]
+    ],
+    "鼓励": [
+     "妈妈总是鼓励我多交朋友、多运动。",
+     [
+      "考试前，同学们互相鼓励，大家都不那么紧张了。",
+      "Trước kỳ thi, các bạn động viên lẫn nhau, ai cũng bớt căng thẳng."
+     ]
+    ],
+    "进步": [
+     "仅仅半年，你的中文就进步了这么多！",
+     [
+      "这学期你的口语有进步，继续加油！",
+      "Học kỳ này khẩu ngữ của em có tiến bộ, tiếp tục cố lên nhé!"
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "不断",
+    "训练"
+   ],
+   "cum": {
+    "不断": [
+     "不断提高",
+     "不断进步"
+    ],
+    "训练": [
+     "进行训练",
+     "每天训练"
+    ]
+   },
+   "vd": {
+    "不断": [
+     "公司给我们的任务不断增加，我们越来越忙了。",
+     [
+      "只有不断学习，才能跟上社会的发展。",
+      "Chỉ có không ngừng học tập mới theo kịp sự phát triển của xã hội."
+     ]
+    ],
+    "训练": [
+     "运动员每天早上六点就开始训练。",
+     [
+      "下雨天不能去操场，队员们就在体育馆里训练。",
+      "Ngày mưa không ra sân được, các đội viên tập luyện trong nhà thi đấu."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "乒乓球",
+    "队"
+   ],
+   "anh": [
+    {
+     "anh": "anh/bong-ban",
+     "chu": "打乒乓球 · chơi bóng bàn"
+    }
+   ],
+   "cum": {
+    "乒乓球": [
+     "打乒乓球",
+     "乒乓球比赛"
+    ],
+    "队": [
+     "国家队",
+     "乒乓球队"
+    ]
+   },
+   "vd": {
+    "乒乓球": [
+     "周末我常和爸爸一起打乒乓球。",
+     [
+      "乒乓球不大，打起来却要跑来跑去，挺累的。",
+      "Quả bóng bàn không to, nhưng chơi thì phải chạy tới chạy lui, khá mệt."
+     ]
+    ],
+    "队": [
+     "A：听说你进入了学校的乒乓球队？B：没错，我很喜欢打乒乓球，而且打得很好。",
+     [
+      "我们学校的篮球队今年拿了第一名。",
+      "Đội bóng rổ trường tôi năm nay giành giải nhất."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "队员",
+    "球队"
+   ],
+   "cum": {
+    "队员": [
+     "队员们",
+     "新队员"
+    ],
+    "球队": [
+     "喜欢的球队",
+     "足球队"
+    ]
+   },
+   "vd": {
+    "队员": [
+     "我们队一共有十二名队员。",
+     [
+      "新队员来了以后，老队员都很热情地帮助他们。",
+      "Đội viên mới đến, các đội viên cũ đều nhiệt tình giúp đỡ họ."
+     ]
+    ],
+    "球队": [
+     "A：昨天的比赛结果怎么样？B：三比二，我们球队最后赢了。",
+     [
+      "我最喜欢的球队今天没赢，心里有点儿难过。",
+      "Đội bóng tôi thích nhất hôm nay không thắng, trong lòng hơi buồn."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "球迷",
+    "大赛"
+   ],
+   "cum": {
+    "球迷": [
+     "足球迷",
+     "球迷们"
+    ],
+    "大赛": [
+     "参加大赛",
+     "国际大赛"
+    ]
+   },
+   "vd": {
+    "球迷": [
+     "我爸爸是个足球迷，每场比赛都要看。",
+     [
+      "比赛还没开始，体育馆里就坐满了球迷。",
+      "Trận đấu chưa bắt đầu, nhà thi đấu đã kín chỗ người hâm mộ."
+     ]
+    ],
+    "大赛": [
+     "参加世界大赛以前，队员们训练得更努力了。",
+     [
+      "她第一次参加国际大赛，就得了第二名。",
+      "Lần đầu tham gia giải quốc tế, cô ấy đã giành giải nhì."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "赢",
+    "赢得"
+   ],
+   "cum": {
+    "赢": [
+     "赢了对手",
+     "输赢"
+    ],
+    "赢得": [
+     "赢得比赛",
+     "赢得尊重"
+    ]
+   },
+   "vd": {
+    "赢": [
+     [
+      "昨天的比赛，我们队赢了对手两个球。",
+      "Trận đấu hôm qua, đội chúng tôi thắng đối thủ hai bàn."
+     ],
+     [
+      "比赛重要的不是输赢，而是大家一起努力的过程。",
+      "Điều quan trọng trong thi đấu không phải thắng thua mà là quá trình mọi người cùng nỗ lực."
+     ]
+    ],
+    "赢得": [
+     "这位歌手赢得了很多年轻人的喜爱。",
+     [
+      "他说话很有礼貌，很快就赢得了大家的尊重。",
+      "Anh ấy nói năng rất lễ phép, nhanh chóng giành được sự tôn trọng của mọi người."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "叫作",
+    "项"
+   ],
+   "cum": {
+    "叫作": [
+     "这种……叫作……",
+     "人们把它叫作……"
+    ],
+    "项": [
+     "一项任务",
+     "这项运动"
+    ]
+   },
+   "vd": {
+    "叫作": [
+     "这种运动叫作太极拳。",
+     [
+      "他总是帮同学们解决问题，大家把他叫作“小老师”。",
+      "Cậu ấy luôn giúp các bạn giải quyết vấn đề, mọi người gọi cậu là “thầy giáo nhỏ”."
+     ]
+    ],
+    "项": [
+     "这项任务很重要，你一定要按时完成。",
+     [
+      "跑步是一项简单又有用的运动。",
+      "Chạy bộ là một môn thể thao đơn giản mà hữu ích."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "梦",
+    "梦想"
+   ],
+   "cum": {
+    "梦": [
+     "做梦",
+     "梦见"
+    ],
+    "梦想": [
+     "实现梦想",
+     "我的梦想"
+    ]
+   },
+   "vd": {
+    "梦": [
+     "昨天晚上我做了一个梦，梦见自己成了乒乓球运动员。",
+     [
+      "昨天晚上我梦见了小时候的老家。",
+      "Tối qua tôi mơ thấy quê nhà hồi nhỏ."
+     ]
+    ],
+    "梦想": [
+     "A：你儿子以后想做什么工作？B：他的梦想是当一名医生。",
+     [
+      "为了自己的梦想，他每天都练习到很晚。",
+      "Vì ước mơ của mình, ngày nào cậu ấy cũng luyện tập đến khuya."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "操场",
+    "连"
+   ],
+   "anh": [
+    {
+     "anh": "anh/san-van-dong",
+     "chu": "学校操场 · sân vận động trường"
+    }
+   ],
+   "cum": {
+    "操场": [
+     "学校操场",
+     "操场上"
+    ],
+    "连": [
+     "连……都……",
+     "连饭都没吃"
+    ]
+   },
+   "vd": {
+    "操场": [
+     "放学以后，很多学生在操场上踢足球。",
+     [
+      "天太热了，中午操场上一个人也没有。",
+      "Trời nóng quá, buổi trưa trên sân không có một bóng người."
+     ]
+    ],
+    "连": [
+     "今天早上他连脸都没来得及洗，更没有时间准备早饭了。",
+     [
+      "他太忙了，连周末都在加班。",
+      "Anh ấy bận quá, đến cuối tuần cũng phải tăng ca."
+     ]
+    ]
+   }
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat",
+  "anhNhanVat": "svg"
+ },
+ "nguonAnh": [
+  {
+   "anh": "anh/san-van-dong",
+   "tacPham": "J R Tucker High School stadium Henrico VA 2023-05-13 09-41-10",
+   "tacGia": "G. Edward Johnson",
+   "giayPhep": "CC BY 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=132223718"
+  },
+  {
+   "anh": "anh/bong-ban",
+   "tacPham": "Fort Tryon Park td (2019-04-27) - Subway Terrace 29",
+   "tacGia": "Tdorante10",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=112651171"
+  },
+  {
+   "anh": "anh/nuoc-cam",
+   "tacPham": "Jugo de naranja 2",
+   "tacGia": "Saloca",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=10567001"
+  },
+  {
+   "anh": "anh/sua-chua",
+   "tacPham": "Turkish strained yogurt",
+   "tacGia": "Takeaway",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=36038530"
+  },
+  {
+   "anh": "anh/banh-quy",
+   "tacPham": "Cornish fairings.jpg",
+   "tacGia": "Foodista",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=6350943"
+  },
+  {
+   "anh": "anh/phong-gym",
+   "tacPham": "Adult gym interior with cardio equipment on first floor of Medway Park Sports Centre, Gillingham, Kent, England",
+   "tacGia": "Sunolafjagtenben-hur",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=163026660"
+  },
+  {
+   "anh": "anh/thiet-bi",
+   "tacPham": "Brooklyn Bridge Park td (2019-08-23) 191 - Pier 2, Outdoor Fitness Equipment",
+   "tacGia": "Tdorante10",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=109358158"
+  }
+ ]
+}

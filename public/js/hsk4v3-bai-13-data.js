@@ -5691,15 +5691,15 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "刘小明",
-    "anh": "/images/hsk4v3/nv/xiaoming.webp"
+    "anh": "/images/nhan-vat/xiaoming.svg"
    },
    {
     "ten": "王一雪",
-    "anh": "/images/hsk4v3/nv/yixue.webp"
+    "anh": "/images/nhan-vat/yixue.svg"
    },
    {
     "ten": "刘明",
-    "anh": "/images/hsk4v3/nv/liuming.webp"
+    "anh": "/images/nhan-vat/liuming.svg"
    }
   ],
   "preQuiz": [
@@ -5775,23 +5775,23 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "王一飞",
-    "anh": "/images/hsk4v3/nv/yifei.webp"
+    "anh": "/images/nhan-vat/yifei.svg"
    },
    {
     "ten": "杨同乐",
-    "anh": "/images/hsk4v3/nv/tongle.webp"
+    "anh": "/images/nhan-vat/tongle.svg"
    },
    {
     "ten": "陈天中",
-    "anh": "/images/hsk4v3/nv/chen.webp"
+    "anh": "/images/nhan-vat/chen.svg"
    },
    {
     "ten": "白家月",
-    "anh": "/images/hsk4v3/nv/bai.webp"
+    "anh": "/images/nhan-vat/bai.svg"
    },
    {
     "ten": "安妮",
-    "anh": "/images/hsk4v3/nv/annie.webp"
+    "anh": "/images/nhan-vat/annie.svg"
    }
   ],
   "preQuiz": [
@@ -5873,7 +5873,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -5962,7 +5962,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -6945,4 +6945,1993 @@ var writingData = {
   "zh": "在越南，我最喜欢过春节。作为一年里最重要的传统节日，春节对越南人来说有着特别的意义。每当春节到来，不管在哪里工作，人们都想回家和家人团圆。春节前，大家既要打扫卫生，又要准备各种美食。去年春节，发生了一件让我难忘的事。那时我在胡志明市工作，由于工作需要，除夕不能回家，心里很难过。除夕晚上八点左右，突然有人敲门。我打开门一看，怎么也没想到是爸爸妈妈！原来他们大约早上六点就坐上了火车，还带来了妈妈包的粽子。那天晚上，我们一边吃年夜饭，一边聊天，我感觉特别幸福。这是我最美好的记忆之一。每当回忆起那个春节，我都觉得：地点可以变，但家人的爱永远不会变。",
   "py": "Zài Yuènán, wǒ zuì xǐhuan guò Chūnjié. Zuòwéi yì nián lǐ zuì zhòngyào de chuántǒng jiérì, Chūnjié duì Yuènánrén láishuō yǒuzhe tèbié de yìyì. Měi dāng Chūnjié dàolái, bùguǎn zài nǎlǐ gōngzuò, rénmen dōu xiǎng huíjiā hé jiārén tuányuán. Chūnjié qián, dàjiā jì yào dǎsǎo wèishēng, yòu yào zhǔnbèi gèzhǒng měishí. Qùnián Chūnjié, fāshēng le yí jiàn ràng wǒ nánwàng de shì. Nà shí wǒ zài Húzhìmíng Shì gōngzuò, yóuyú gōngzuò xūyào, Chúxī bù néng huíjiā, xīnli hěn nánguò. Chúxī wǎnshang bā diǎn zuǒyòu, tūrán yǒurén qiāo mén. Wǒ dǎ kāimén yí kàn, zěnme yě méi xiǎngdào shì bàba māma! Yuánlái tāmen dàyuē zǎoshang liù diǎn jiù zuòshang le huǒchē, hái dàilái le māma bāo de zòngzi. Nàtiān wǎnshang, wǒmen yìbiān chī niányèfàn, yìbiān liáotiān, wǒ gǎnjué tèbié xìngfú. Zhè shì wǒ zuì měihǎo de jìyì zhīyī. Měi dāng huíyì qǐ nàge Chūnjié, wǒ dōu juéde: dìdiǎn kěyǐ biàn, dàn jiārén de ài yǒngyuǎn bú huì biàn."
  }
+};
+var trucQuanData = {
+ "anhMo": {
+  "src": "/images/hsk4v3/bai-13/anh/banh-trung-thu.webp",
+  "w": 720,
+  "h": 540,
+  "chu": "Bài khoá 2: Vợ chồng Vương Nhất Phi mời Gia Nguyệt, Annie và Thiên Trung đón Tết Trung thu — 来，大家快吃月饼！Hôm đó cũng là sinh nhật ông của Lý Văn nên Lý Văn ở nhà với ông — 中秋节和生日赶在了一块儿，真巧、真好！",
+  "zh": "月饼",
+  "py": "yuèbing",
+  "vn": "bánh Trung thu"
+ },
+ "khoiDong": {
+  "de": "看图配对 — Mỗi ảnh là một món gắn với một ngày lễ truyền thống. Ghép ảnh với TÊN NGÀY LỄ và TÊN MÓN ĂN trong ảnh. Chạm một thẻ bên dưới rồi chạm vào ảnh (hoặc chạm ảnh trước).",
+  "vi": [
+   {
+    "zh": "月饼",
+    "py": "yuèbing",
+    "vn": "bánh Trung thu"
+   },
+   {
+    "zh": "年夜饭",
+    "py": "niányèfàn",
+    "vn": "bữa cơm tất niên (đêm giao thừa)"
+   },
+   {
+    "zh": "汤圆",
+    "py": "tāngyuán",
+    "vn": "bánh trôi, chè trôi nước"
+   },
+   {
+    "zh": "粽子",
+    "py": "zòngzi",
+    "vn": "bánh ú (bánh gói lá tre)"
+   }
+  ],
+  "nhanTen": "Ngày lễ",
+  "nhanVi": "Món ăn",
+  "mon": [
+   {
+    "src": "/images/hsk4v3/bai-13/anh/banh-trung-thu.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "中秋节",
+    "py": "Zhōngqiūjié",
+    "vn": "Tết Trung thu (rằm tháng Tám âm lịch)",
+    "vi": [
+     "月饼"
+    ],
+    "giai": "Bánh Trung thu (月饼) — tròn như mặt trăng rằm tháng Tám, tượng trưng cho 团圆 (sum họp). 中秋节晚上，一家人一边吃月饼，一边看月亮。"
+   },
+   {
+    "src": "/images/hsk4v3/bai-13/anh/com-tat-nien.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "除夕",
+    "py": "Chúxī",
+    "vn": "đêm giao thừa (ngày 30 Tết)",
+    "vi": [
+     "年夜饭"
+    ],
+    "giai": "Một bàn đầy món ăn — bữa cơm tất niên (年夜饭) đêm giao thừa (除夕). Cả nhà quây quần ăn cơm, rồi cùng xem 春晚."
+   },
+   {
+    "src": "/images/hsk4v3/bai-13/anh/banh-troi.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "元宵节",
+    "py": "Yuánxiāojié",
+    "vn": "Tết Nguyên tiêu (rằm tháng Giêng)",
+    "vi": [
+     "汤圆"
+    ],
+    "giai": "Bát viên trôi nước nóng (汤圆, miền Bắc gọi là 元宵) — món của Tết Nguyên tiêu (元宵节, rằm tháng Giêng). Đêm đó người ta còn đi 看灯 (ngắm đèn lồng)."
+   },
+   {
+    "src": "/images/hsk4v3/bai-13/anh/banh-u.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "端午节",
+    "py": "Duānwǔjié",
+    "vn": "Tết Đoan ngọ (mùng 5 tháng 5 âm lịch)",
+    "vi": [
+     "粽子"
+    ],
+    "giai": "Bánh ú gói lá tre (粽子) — món của Tết Đoan ngọ (端午节, mùng 5 tháng 5 âm lịch). Ngày này còn có đua thuyền rồng (龙舟比赛)."
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-13/anh/gau.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "熊 · con gấu"
+    },
+    {
+     "src": "/images/hsk4v3/bai-13/anh/ho.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "老虎 · con hổ"
+    }
+   ],
+   "tu": [
+    {
+     "i": 0,
+     "zh": "熊",
+     "py": "xióng",
+     "pos": "Danh từ",
+     "vn": "con gấu",
+     "hv": "hùng",
+     "cum": [
+      {
+       "zh": "一只熊",
+       "py": "yì zhī xióng",
+       "vn": "một con gấu"
+      },
+      {
+       "zh": "大熊猫",
+       "py": "dàxióngmāo",
+       "vn": "gấu trúc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这只熊看起来很可爱，其实非常危险。",
+       "py": "Zhè zhī xióng kànqǐlai hěn kě'ài, qíshí fēicháng wēixiǎn.",
+       "vn": "Con gấu này trông thì đáng yêu, thực ra rất nguy hiểm."
+      },
+      {
+       "zh": "熊冬天不太出来活动，大部分时间都在睡觉。",
+       "py": "Xióng dōngtiān bú tài chūlai huódòng, dà bùfen shíjiān dōu zài shuìjiào.",
+       "vn": "Mùa đông gấu ít ra ngoài hoạt động, phần lớn thời gian đều ngủ."
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "zh": "老虎",
+     "py": "lǎohǔ",
+     "pos": "Danh từ",
+     "vn": "con hổ, con cọp",
+     "hv": "lão hổ",
+     "cum": [
+      {
+       "zh": "一只老虎",
+       "py": "yì zhī lǎohǔ",
+       "vn": "một con hổ"
+      },
+      {
+       "zh": "怕老虎",
+       "py": "pà lǎohǔ",
+       "vn": "sợ hổ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "老虎一般白天睡觉，晚上出来找吃的。",
+       "py": "Lǎohǔ yìbān báitiān shuìjiào, wǎnshang chūlai zhǎo chī de.",
+       "vn": "Hổ thường ban ngày ngủ, ban đêm mới ra ngoài kiếm ăn."
+      },
+      {
+       "zh": "小时候我最怕老虎，电视里的老虎我都不敢看。",
+       "py": "Xiǎoshíhou wǒ zuì pà lǎohǔ, diànshì lǐ de lǎohǔ wǒ dōu bù gǎn kàn.",
+       "vn": "Hồi nhỏ tôi sợ hổ nhất, hổ trên tivi tôi cũng không dám xem."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 11,
+     "zh": "东北虎",
+     "py": "Dōngběihǔ",
+     "pos": "Danh từ riêng",
+     "vn": "hổ Đông Bắc (hổ Siberia)",
+     "hv": "Đông Bắc hổ",
+     "cum": [
+      {
+       "zh": "一只东北虎",
+       "py": "yì zhī Dōngběihǔ",
+       "vn": "một con hổ Đông Bắc"
+      },
+      {
+       "zh": "保护东北虎",
+       "py": "bǎohù Dōngběihǔ",
+       "vn": "bảo vệ hổ Đông Bắc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "东北虎生活在很冷的地方，所以毛特别厚。",
+       "py": "Dōngběihǔ shēnghuó zài hěn lěng de dìfang, suǒyǐ máo tèbié hòu.",
+       "vn": "Hổ Đông Bắc sống ở nơi rất lạnh, nên lông cực dày."
+      },
+      {
+       "zh": "我在动物园里第一次看到了东北虎，它比我想的还大。",
+       "py": "Wǒ zài dòngwùyuán lǐ dì yí cì kàndào le Dōngběihǔ, tā bǐ wǒ xiǎng de hái dà.",
+       "vn": "Lần đầu tiên tôi thấy hổ Đông Bắc ở vườn thú, nó còn to hơn tôi tưởng."
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "zh": "级",
+     "py": "jí",
+     "pos": "Lượng từ",
+     "vn": "cấp, bậc; khoá (năm nhập học)",
+     "hv": "cấp",
+     "cum": [
+      {
+       "zh": "HSK四级",
+       "py": "hSK sì jí",
+       "vn": "HSK cấp 4"
+      },
+      {
+       "zh": "六级大风",
+       "py": "liù jí dàfēng",
+       "vn": "gió cấp 6"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我去年考过了HSK四级，今年打算考五级。",
+       "py": "Wǒ qùnián kǎo guò le HSK sì jí, jīnnián dǎsuàn kǎo wǔ jí.",
+       "vn": "Năm ngoái tôi đã thi đỗ HSK cấp 4, năm nay định thi cấp 5."
+      },
+      {
+       "zh": "明天有六级大风，出门的时候要注意安全。",
+       "py": "Míngtiān yǒu liù jí dàfēng, chūmén de shíhou yào zhùyì ānquán.",
+       "vn": "Ngày mai có gió cấp sáu, ra ngoài nhớ chú ý an toàn."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 12,
+     "zh": "北京野生动物园",
+     "py": "Běijīng Yěshēng Dòngwùyuán",
+     "pos": "Danh từ riêng",
+     "vn": "Công viên Động vật hoang dã Bắc Kinh",
+     "hv": "Bắc Kinh dã sinh động vật viên",
+     "cum": [
+      {
+       "zh": "去北京野生动物园",
+       "py": "qù Běijīng yěshēng dòngwùyuán",
+       "vn": "đi Công viên Động vật hoang dã Bắc Kinh"
+      },
+      {
+       "zh": "野生动物",
+       "py": "yěshēng dòngwù",
+       "vn": "động vật hoang dã"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "北京野生动物园有几千只动物，一天都看不完。",
+       "py": "Běijīng yěshēng dòngwùyuán yǒu jǐqiān zhǐ dòngwù, yì tiān dōu kàn bu wán.",
+       "vn": "Công viên Động vật hoang dã Bắc Kinh có mấy nghìn con thú, một ngày xem không hết."
+      },
+      {
+       "zh": "周末我们全家开车去了北京野生动物园。",
+       "py": "Zhōumò wǒmen quánjiā kāichē qù le Běijīng yěshēng dòngwùyuán.",
+       "vn": "Cuối tuần cả nhà tôi lái xe đi Công viên Động vật hoang dã Bắc Kinh."
+      }
+     ]
+    },
+    {
+     "i": 6,
+     "zh": "区",
+     "py": "qū",
+     "pos": "Danh từ",
+     "vn": "khu, khu vực; quận",
+     "hv": "khu",
+     "cum": [
+      {
+       "zh": "动物区",
+       "py": "dòngwù qū",
+       "vn": "khu động vật"
+      },
+      {
+       "zh": "教学区",
+       "py": "jiàoxué qū",
+       "vn": "khu giảng đường"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "学校的生活区有食堂、超市和宿舍，非常方便。",
+       "py": "Xuéxiào de shēnghuó qū yǒu shítáng, chāoshì hé sùshè, fēicháng fāngbiàn.",
+       "vn": "Khu sinh hoạt của trường có nhà ăn, siêu thị và ký túc xá, rất tiện."
+      },
+      {
+       "zh": "老虎区的动物比较危险，大家千万别下车。",
+       "py": "Lǎohǔ qū de dòngwù bǐjiào wēixiǎn, dàjiā qiānwàn bié xià chē.",
+       "vn": "Động vật ở khu hổ khá nguy hiểm, mọi người tuyệt đối đừng xuống xe."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-13/anh/rung.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "一片树林 · một khu rừng"
+    }
+   ],
+   "tu": [
+    {
+     "i": 4,
+     "zh": "树林",
+     "py": "shùlín",
+     "pos": "Danh từ",
+     "vn": "rừng cây, rặng cây",
+     "hv": "thụ lâm",
+     "cum": [
+      {
+       "zh": "一片树林",
+       "py": "yí piàn shùlín",
+       "vn": "một khoảnh rừng"
+      },
+      {
+       "zh": "走进树林",
+       "py": "zǒujìn shùlín",
+       "vn": "đi vào rừng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我家后面有一片小树林，夏天特别凉快。",
+       "py": "Wǒ jiā hòumian yǒu yí piàn xiǎo shùlín, xiàtiān tèbié liángkuai.",
+       "vn": "Sau nhà tôi có một rặng cây nhỏ, mùa hè mát vô cùng."
+      },
+      {
+       "zh": "天黑了，我们别再往树林里走了。",
+       "py": "Tiān hēi le, wǒmen bié zài wǎng shùlín lǐ zǒu le.",
+       "vn": "Trời tối rồi, chúng ta đừng đi vào rừng nữa."
+      }
+     ]
+    },
+    {
+     "i": 7,
+     "zh": "美",
+     "py": "měi",
+     "pos": "Tính từ",
+     "vn": "đẹp",
+     "hv": "mỹ",
+     "cum": [
+      {
+       "zh": "又大又美",
+       "py": "yòu dà yòu měi",
+       "vn": "vừa rộng vừa đẹp"
+      },
+      {
+       "zh": "美极了",
+       "py": "měi jí le",
+       "vn": "đẹp tuyệt"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "秋天的北京特别美，到处都是红叶。",
+       "py": "Qiūtiān de Běijīng tèbié měi, dàochù dōu shì hóngyè.",
+       "vn": "Bắc Kinh mùa thu đẹp vô cùng, khắp nơi toàn lá đỏ."
+      },
+      {
+       "zh": "下过雪以后，这个小城美极了。",
+       "py": "Xià guò xuě yǐhòu, zhège xiǎochéng měi jí le.",
+       "vn": "Sau khi tuyết rơi, thị trấn nhỏ này đẹp vô cùng."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 5,
+     "zh": "景区",
+     "py": "jǐngqū",
+     "pos": "Danh từ",
+     "vn": "khu du lịch, khu thắng cảnh",
+     "hv": "cảnh khu",
+     "cum": [
+      {
+       "zh": "旅游景区",
+       "py": "lǚyóu jǐngqū",
+       "vn": "khu du lịch"
+      },
+      {
+       "zh": "景区门票",
+       "py": "jǐngqū ménpiào",
+       "vn": "vé vào khu du lịch"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "每到节假日，这个景区的游客都特别多。",
+       "py": "Měi dào jiéjiàrì, zhège jǐngqū de yóukè dōu tèbié duō.",
+       "vn": "Cứ đến dịp lễ, du khách ở khu du lịch này lại cực kỳ đông."
+      },
+      {
+       "zh": "这个景区的门票不贵，学生还能打五折。",
+       "py": "Zhège jǐngqū de ménpiào bú guì, xuésheng huán néng dǎ wǔ zhé.",
+       "vn": "Vé vào khu du lịch này không đắt, học sinh còn được giảm một nửa."
+      }
+     ]
+    },
+    {
+     "i": 8,
+     "zh": "节假日",
+     "py": "jiéjiàrì",
+     "pos": "Danh từ",
+     "vn": "ngày lễ, ngày nghỉ",
+     "hv": "tiết giả nhật",
+     "cum": [
+      {
+       "zh": "节假日出去玩",
+       "py": "jiéjiàrì chūqu wán",
+       "vn": "ngày lễ đi chơi"
+      },
+      {
+       "zh": "节假日加班",
+       "py": "jiéjiàrì jiābān",
+       "vn": "tăng ca ngày lễ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "每到节假日，商场里都特别热闹。",
+       "py": "Měi dào jiéjiàrì, shāngchǎng lǐ dōu tèbié rènao.",
+       "vn": "Cứ đến ngày lễ, trung tâm thương mại lại cực kỳ náo nhiệt."
+      },
+      {
+       "zh": "节假日人太多了，我们还是在家待着吧。",
+       "py": "Jiéjiàrì rén tài duō le, wǒmen háishi zài jiā dāi zhe ba.",
+       "vn": "Ngày lễ đông người quá, chúng ta cứ ở nhà thôi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 9,
+     "zh": "千万",
+     "py": "qiānwàn",
+     "pos": "Phó từ",
+     "vn": "nhất định, tuyệt đối (lời dặn dò)",
+     "hv": "thiên vạn",
+     "cum": [
+      {
+       "zh": "千万别忘了",
+       "py": "qiānwàn bié wàng le",
+       "vn": "nhất định đừng quên"
+      },
+      {
+       "zh": "千万要小心",
+       "py": "qiānwàn yào xiǎoxīn",
+       "vn": "nhất định phải cẩn thận"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "明天的考试很重要，你千万不要迟到。",
+       "py": "Míngtiān de kǎoshì hěn zhòngyào, nǐ qiānwàn búyào chídào.",
+       "vn": "Bài thi ngày mai rất quan trọng, em tuyệt đối đừng đến muộn."
+      },
+      {
+       "zh": "这件事你千万别告诉妈妈。",
+       "py": "Zhè jiàn shì nǐ qiānwàn bié gàosu māma.",
+       "vn": "Chuyện này bạn tuyệt đối đừng nói với mẹ nhé."
+      }
+     ]
+    },
+    {
+     "i": 10,
+     "zh": "开玩笑",
+     "py": "kāi wánxiào",
+     "pos": "Cụm từ",
+     "vn": "nói đùa, đùa giỡn; coi như trò đùa",
+     "hv": "khai ngoạn tiếu",
+     "cum": [
+      {
+       "zh": "别开玩笑了",
+       "py": "bié kāi wánxiào le",
+       "vn": "đừng đùa nữa"
+      },
+      {
+       "zh": "不是开玩笑",
+       "py": "bú shì kāi wánxiào",
+       "vn": "không phải chuyện đùa"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他喜欢跟朋友开玩笑，大家都觉得他很幽默。",
+       "py": "Tā xǐhuan gēn péngyou kāi wánxiào, dàjiā dōu juéde tā hěn yōumò.",
+       "vn": "Anh ấy thích đùa với bạn bè, ai cũng thấy anh ấy rất hài hước."
+      },
+      {
+       "zh": "别开玩笑了，快告诉我发生了什么事。",
+       "py": "Bié kāi wánxiào le, kuài gàosu wǒ fāshēng le shénme shì.",
+       "vn": "Đừng đùa nữa, mau nói tôi biết đã xảy ra chuyện gì."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 2,
+     "zh": "喊",
+     "py": "hǎn",
+     "pos": "Động từ",
+     "vn": "kêu to, hét; gọi (ai)",
+     "hv": "hảm",
+     "cum": [
+      {
+       "zh": "喊人",
+       "py": "hǎn rén",
+       "vn": "gọi người"
+      },
+      {
+       "zh": "喊名字",
+       "py": "hǎn míngzi",
+       "vn": "gọi tên"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我在楼下喊了你半天，你怎么都没听见？",
+       "py": "Wǒ zài lóuxià hǎn le nǐ bàntiān, nǐ zěnme dōu méi tīngjiàn?",
+       "vn": "Mình gọi cậu ở dưới lầu nửa ngày, sao cậu mãi chẳng nghe thấy gì?"
+      },
+      {
+       "zh": "妈妈在楼下喊我吃饭，我马上就下去了。",
+       "py": "Māma zài lóuxià hǎn wǒ chīfàn, wǒ mǎshàng jiù xiàqu le.",
+       "vn": "Mẹ gọi tôi ăn cơm ở dưới nhà, tôi xuống ngay."
+      }
+     ]
+    },
+    {
+     "i": 32,
+     "zh": "出现",
+     "py": "chūxiàn",
+     "pos": "Động từ",
+     "vn": "xuất hiện",
+     "hv": "xuất hiện",
+     "cum": [
+      {
+       "zh": "出现在门口",
+       "py": "chūxiàn zài ménkǒu",
+       "vn": "xuất hiện ở cửa"
+      },
+      {
+       "zh": "出现问题",
+       "py": "chūxiàn wèntí",
+       "vn": "xảy ra vấn đề"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "电影开始十分钟以后，他才出现。",
+       "py": "Diànyǐng kāishǐ shí fēnzhōng yǐhòu, tā cái chūxiàn.",
+       "vn": "Phim bắt đầu được mười phút anh ấy mới xuất hiện."
+      },
+      {
+       "zh": "电脑又出现问题了，你帮我看看吧。",
+       "py": "Diànnǎo yòu chūxiàn wèntí le, nǐ bāng wǒ kànkan ba.",
+       "vn": "Máy tính lại có vấn đề rồi, bạn xem giúp tôi với."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-13/anh/banh-trung-thu.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "月饼 · bánh Trung thu"
+    }
+   ],
+   "tu": [
+    {
+     "i": 13,
+     "zh": "月饼",
+     "py": "yuèbing",
+     "pos": "Danh từ",
+     "vn": "bánh Trung thu",
+     "hv": "nguyệt bính",
+     "cum": [
+      {
+       "zh": "吃月饼",
+       "py": "chī yuèbing",
+       "vn": "ăn bánh Trung thu"
+      },
+      {
+       "zh": "送月饼",
+       "py": "sòng yuèbing",
+       "vn": "tặng bánh Trung thu"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "中秋节的时候，中国人常常给亲戚朋友送月饼。",
+       "py": "Zhōngqiūjié de shíhou, Zhōngguórén chángcháng gěi qīnqi péngyou sòng yuèbing.",
+       "vn": "Dịp Trung thu, người Trung Quốc thường tặng bánh Trung thu cho họ hàng, bạn bè."
+      },
+      {
+       "zh": "这块月饼太甜了，我们两个人一起吃吧。",
+       "py": "Zhè kuài yuèbing tài tián le, wǒmen liǎng gè rén yìqǐ chī ba.",
+       "vn": "Cái bánh Trung thu này ngọt quá, hai đứa mình ăn chung đi."
+      }
+     ]
+    },
+    {
+     "i": 21,
+     "zh": "中秋节",
+     "py": "Zhōngqiūjié",
+     "pos": "Danh từ riêng",
+     "vn": "Tết Trung thu (rằm tháng Tám âm lịch)",
+     "hv": "Trung thu tiết",
+     "cum": [
+      {
+       "zh": "过中秋节",
+       "py": "guò Zhōngqiūjié",
+       "vn": "đón Tết Trung thu"
+      },
+      {
+       "zh": "中秋节快乐",
+       "py": "Zhōngqiūjié kuàilè",
+       "vn": "Trung thu vui vẻ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "中秋节晚上，一家人一边吃月饼，一边看月亮。",
+       "py": "Zhōngqiūjié wǎnshang, yì jiārén yìbiān chī yuèbing, yìbiān kàn yuèliang.",
+       "vn": "Tối Trung thu, cả nhà vừa ăn bánh Trung thu vừa ngắm trăng."
+      },
+      {
+       "zh": "今年中秋节我不能回家，只好跟家人打视频电话。",
+       "py": "Jīnnián Zhōngqiūjié wǒ bù néng huíjiā, zhǐhǎo gēn jiārén dǎ shìpín diànhuà.",
+       "vn": "Trung thu năm nay tôi không về nhà được, đành gọi video cho gia đình."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-13/anh/nho.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "一串葡萄 · một chùm nho"
+    }
+   ],
+   "tu": [
+    {
+     "i": 14,
+     "zh": "葡萄",
+     "py": "pútao",
+     "pos": "Danh từ",
+     "vn": "quả nho",
+     "hv": "bồ đào",
+     "cum": [
+      {
+       "zh": "一串葡萄",
+       "py": "yí chuàn pútao",
+       "vn": "một chùm nho"
+      },
+      {
+       "zh": "新鲜的葡萄",
+       "py": "xīnxiān de pútao",
+       "vn": "nho tươi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这些葡萄又大又甜，你尝尝。",
+       "py": "Zhèxiē pútao yòu dà yòu tián, nǐ chángchang.",
+       "vn": "Chỗ nho này vừa to vừa ngọt, bạn nếm thử xem."
+      },
+      {
+       "zh": "这串葡萄是我从老家带来的，你尝尝甜不甜。",
+       "py": "Zhè chuàn pútao shì wǒ cóng lǎojiā dàilái de, nǐ chángchang tián bu tián.",
+       "vn": "Chùm nho này tôi mang từ quê lên, bạn nếm xem có ngọt không."
+      }
+     ]
+    },
+    {
+     "i": 15,
+     "zh": "香",
+     "py": "xiāng",
+     "pos": "Tính từ",
+     "vn": "thơm; (ăn) ngon, (ngủ) say",
+     "hv": "hương",
+     "cum": [
+      {
+       "zh": "闻着很香",
+       "py": "wén zhe hěn xiāng",
+       "vn": "ngửi thấy thơm"
+      },
+      {
+       "zh": "吃得很香",
+       "py": "chī de hěn xiāng",
+       "vn": "ăn ngon lành"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "妈妈做的饭特别香，我每次都吃两碗。",
+       "py": "Māma zuò de fàn tèbié xiāng, wǒ měi cì dōu chī liǎng wǎn.",
+       "vn": "Cơm mẹ nấu thơm ngon lắm, lần nào tôi cũng ăn hai bát."
+      },
+      {
+       "zh": "昨天太累了，晚上睡得特别香。",
+       "py": "Zuótiān tài lèi le, wǎnshang shuì de tèbié xiāng.",
+       "vn": "Hôm qua mệt quá, tối ngủ rất say."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 17,
+     "zh": "剧院",
+     "py": "jùyuàn",
+     "pos": "Danh từ",
+     "vn": "nhà hát",
+     "hv": "kịch viện",
+     "cum": [
+      {
+       "zh": "剧院门口",
+       "py": "jùyuàn ménkǒu",
+       "vn": "cổng nhà hát"
+      },
+      {
+       "zh": "大剧院",
+       "py": "dà jùyuàn",
+       "vn": "nhà hát lớn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "周末我们去剧院看了一场京剧。",
+       "py": "Zhōumò wǒmen qù jùyuàn kàn le yì chǎng jīngjù.",
+       "vn": "Cuối tuần chúng tôi đến nhà hát xem một vở Kinh kịch."
+      },
+      {
+       "zh": "我们早点儿出发吧，剧院离这儿有点儿远。",
+       "py": "Wǒmen zǎodiǎnr chūfā ba, jùyuàn lí zhèr yǒudiǎnr yuǎn.",
+       "vn": "Chúng ta xuất phát sớm chút đi, nhà hát cách đây hơi xa."
+      }
+     ]
+    },
+    {
+     "i": 18,
+     "zh": "演出",
+     "py": "yǎnchū",
+     "pos": "Động từ",
+     "vn": "biểu diễn; buổi biểu diễn",
+     "hv": "diễn xuất",
+     "cum": [
+      {
+       "zh": "看演出",
+       "py": "kàn yǎnchū",
+       "vn": "xem biểu diễn"
+      },
+      {
+       "zh": "一场演出",
+       "py": "yì chǎng yǎnchū",
+       "vn": "một buổi biểu diễn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个乐队下个月要来越南演出。",
+       "py": "Zhège yuèduì xià gè yuè yào lái Yuènán yǎnchū.",
+       "vn": "Ban nhạc này tháng sau sẽ sang Việt Nam biểu diễn."
+      },
+      {
+       "zh": "这次演出非常成功，大家都说很好看。",
+       "py": "Zhè cì yǎnchū fēicháng chénggōng, dàjiā dōu shuō hěn hǎokàn.",
+       "vn": "Buổi biểu diễn lần này rất thành công, ai cũng khen hay."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 16,
+     "zh": "街道",
+     "py": "jiēdào",
+     "pos": "Danh từ",
+     "vn": "đường phố, phố",
+     "hv": "nhai đạo",
+     "cum": [
+      {
+       "zh": "干净的街道",
+       "py": "gānjìng de jiēdào",
+       "vn": "đường phố sạch sẽ"
+      },
+      {
+       "zh": "热闹的街道",
+       "py": "rènao de jiēdào",
+       "vn": "đường phố náo nhiệt"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "春节前，街道两边都挂上了红灯笼。",
+       "py": "Chūnjié qián, jiēdào liǎngbiān dōu guàshàng le hóng dēnglong.",
+       "vn": "Trước Tết, hai bên đường phố đều treo đèn lồng đỏ."
+      },
+      {
+       "zh": "这条街道晚上特别热闹，有很多卖小吃的。",
+       "py": "Zhè tiáo jiēdào wǎnshang tèbié rènao, yǒu hěn duō mài xiǎochī de.",
+       "vn": "Con phố này buổi tối rất náo nhiệt, có nhiều người bán đồ ăn vặt."
+      }
+     ]
+    },
+    {
+     "i": 37,
+     "zh": "到来",
+     "py": "dàolái",
+     "pos": "Động từ",
+     "vn": "đến (thời điểm, mùa, ngày lễ)",
+     "hv": "đáo lai",
+     "cum": [
+      {
+       "zh": "春节到来",
+       "py": "chūnjié dàolái",
+       "vn": "Tết đến"
+      },
+      {
+       "zh": "新年的到来",
+       "py": "xīnnián de dàolái",
+       "vn": "năm mới đến"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "冬天到来以前，我们得买几件厚衣服。",
+       "py": "Dōngtiān dàolái yǐqián, wǒmen děi mǎi jǐ jiàn hòu yīfu.",
+       "vn": "Trước khi mùa đông đến, chúng ta phải mua mấy bộ quần áo dày."
+      },
+      {
+       "zh": "随着冬天的到来，天气越来越冷了。",
+       "py": "Suízhe dōngtiān de dàolái, tiānqì yuèláiyuè lěng le.",
+       "vn": "Cùng với mùa đông đến, thời tiết ngày càng lạnh."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 19,
+     "zh": "赶",
+     "py": "gǎn",
+     "pos": "Động từ",
+     "vn": "gặp đúng (dịp), trùng (vào)",
+     "hv": "cản",
+     "cum": [
+      {
+       "zh": "正赶上",
+       "py": "zhèng gǎnshang",
+       "vn": "vừa đúng gặp lúc"
+      },
+      {
+       "zh": "赶上节假日",
+       "py": "gǎnshang jiéjiàrì",
+       "vn": "gặp đúng dịp lễ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我们去北京那天，正赶上下大雨。",
+       "py": "Wǒmen qù Běijīng nàtiān, zhèng gǎnshang xià dàyǔ.",
+       "vn": "Hôm chúng tôi đến Bắc Kinh, đúng lúc gặp mưa to."
+      },
+      {
+       "zh": "我们去旅游那几天，正赶上节假日，到处都是人。",
+       "py": "Wǒmen qù lǚyóu nà jǐ tiān, zhèng gǎnshang jiéjiàrì, dàochù dōu shì rén.",
+       "vn": "Mấy ngày chúng tôi đi du lịch đúng vào dịp lễ, chỗ nào cũng đông người."
+      }
+     ]
+    },
+    {
+     "i": 20,
+     "zh": "巧",
+     "py": "qiǎo",
+     "pos": "Tính từ",
+     "vn": "khéo, trùng hợp, đúng lúc",
+     "hv": "xảo",
+     "cum": [
+      {
+       "zh": "太巧了",
+       "py": "tài qiǎo le",
+       "vn": "khéo quá"
+      },
+      {
+       "zh": "不巧",
+       "py": "bù qiǎo",
+       "vn": "không may"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "真巧，你也在这儿买东西！",
+       "py": "Zhēn qiǎo, nǐ yě zài zhèr mǎi dōngxi!",
+       "vn": "Trùng hợp thật, cậu cũng mua đồ ở đây à!"
+      },
+      {
+       "zh": "真不巧，你来的时候他刚出去。",
+       "py": "Zhēn bù qiǎo, nǐ lái de shíhou tā gāng chūqu.",
+       "vn": "Thật không may, lúc bạn đến thì anh ấy vừa đi ra ngoài."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 22,
+     "zh": "加拿大",
+     "py": "Jiānádà",
+     "pos": "Danh từ riêng",
+     "vn": "Ca-na-đa",
+     "hv": "Gia Nã Đại",
+     "cum": [
+      {
+       "zh": "在加拿大留学",
+       "py": "zài Jiānádà liúxué",
+       "vn": "du học ở Canada"
+      },
+      {
+       "zh": "加拿大的冬天",
+       "py": "Jiānádà de dōngtiān",
+       "vn": "mùa đông Canada"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "加拿大的冬天很长，有时候气温会降到零下三十度。",
+       "py": "Jiānádà de dōngtiān hěn cháng, yǒushíhou qìwēn huì jiàng dào língxià sānshí dù.",
+       "vn": "Mùa đông Canada rất dài, có lúc nhiệt độ xuống tới âm ba mươi độ."
+      },
+      {
+       "zh": "我哥哥在加拿大留学，每年只回来一次。",
+       "py": "Wǒ gēge zài Jiānádà liúxué, měinián zhǐ huílai yí cì.",
+       "vn": "Anh trai tôi du học ở Canada, mỗi năm chỉ về một lần."
+      }
+     ]
+    },
+    {
+     "i": 23,
+     "zh": "之中",
+     "py": "zhīzhōng",
+     "pos": "Danh từ",
+     "vn": "trong (số), giữa",
+     "hv": "chi trung",
+     "cum": [
+      {
+       "zh": "这些人之中",
+       "py": "zhèxiē rén zhīzhōng",
+       "vn": "trong số những người này"
+      },
+      {
+       "zh": "三个人之中",
+       "py": "sān gè rén zhīzhōng",
+       "vn": "trong ba người"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我们班同学之中，他的中文说得最好。",
+       "py": "Wǒmen bān tóngxué zhīzhōng, tā de Zhōngwén shuō de zuìhǎo.",
+       "vn": "Trong số các bạn lớp mình, cậu ấy nói tiếng Trung giỏi nhất."
+      },
+      {
+       "zh": "这三本书之中，你最喜欢哪一本？",
+       "py": "Zhè sān běn shū zhīzhōng, nǐ zuì xǐhuan nǎ yì běn?",
+       "vn": "Trong ba cuốn sách này, bạn thích cuốn nào nhất?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 24,
+     "zh": "铁路",
+     "py": "tiělù",
+     "pos": "Danh từ",
+     "vn": "đường sắt",
+     "hv": "thiết lộ",
+     "cum": [
+      {
+       "zh": "一条铁路",
+       "py": "yì tiáo tiělù",
+       "vn": "một tuyến đường sắt"
+      },
+      {
+       "zh": "高速铁路",
+       "py": "gāosù tiělù",
+       "vn": "đường sắt cao tốc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这条铁路修好以后，从我家到北京只要两个小时。",
+       "py": "Zhè tiáo tiělù xiūhǎo yǐhòu, cóng wǒ jiā dào Běijīng zhǐyào liǎng gè xiǎoshí.",
+       "vn": "Tuyến đường sắt này làm xong rồi thì từ nhà tôi đến Bắc Kinh chỉ mất hai tiếng."
+      },
+      {
+       "zh": "节假日的时候，铁路工作人员比平时更忙。",
+       "py": "Jiéjiàrì de shíhou, tiělù gōngzuò rényuán bǐ píngshí gèng máng.",
+       "vn": "Vào ngày lễ, nhân viên đường sắt bận hơn ngày thường."
+      }
+     ]
+    },
+    {
+     "i": 25,
+     "zh": "人员",
+     "py": "rényuán",
+     "pos": "Danh từ",
+     "vn": "nhân viên, người (làm công việc gì)",
+     "hv": "nhân viên",
+     "cum": [
+      {
+       "zh": "工作人员",
+       "py": "gōngzuò rényuán",
+       "vn": "nhân viên"
+      },
+      {
+       "zh": "服务人员",
+       "py": "fúwù rényuán",
+       "vn": "nhân viên phục vụ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "有问题可以去问景区的工作人员。",
+       "py": "Yǒu wèntí kěyǐ qù wèn jǐngqū de gōngzuò rényuán.",
+       "vn": "Có vấn đề gì thì có thể hỏi nhân viên khu du lịch."
+      },
+      {
+       "zh": "飞机上的服务人员对每位客人都很热情。",
+       "py": "Fēijī shàng de fúwù rényuán duì měi wèi kèrén dōu hěn rèqíng.",
+       "vn": "Nhân viên phục vụ trên máy bay đều rất nhiệt tình với mỗi hành khách."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 26,
+     "zh": "反向",
+     "py": "fǎnxiàng",
+     "pos": "Động từ",
+     "vn": "ngược chiều, theo hướng ngược lại",
+     "hv": "phản hướng",
+     "cum": [
+      {
+       "zh": "反向团圆",
+       "py": "fǎnxiàng tuányuán",
+       "vn": "sum họp ngược"
+      },
+      {
+       "zh": "反向旅游",
+       "py": "fǎnxiàng lǚyóu",
+       "vn": "du lịch ngược (đi nơi vắng người)"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "周力的父母知道儿子这次不能回家后，就决定来一次“反向团圆”。",
+       "py": "Zhōu Lì de fùmǔ zhīdao érzi zhè cì bù néng huíjiā hòu, jiù juédìng lái yí cì “fǎnxiàng tuányuán”.",
+       "vn": "Bố mẹ Chu Lực biết lần này con trai không về được, liền quyết định làm một cuộc “sum họp ngược”."
+      },
+      {
+       "zh": "春节那天，他请父母来北京玩儿，这就是“反向旅游”。",
+       "py": "Chūnjié nàtiān, tā qǐng fùmǔ lái Běijīng wánr, zhè jiùshì “fǎnxiàng lǚyóu”.",
+       "vn": "Dịp Tết, anh ấy mời bố mẹ lên Bắc Kinh chơi — đó chính là “du lịch ngược chiều”."
+      }
+     ]
+    },
+    {
+     "i": 27,
+     "zh": "团圆",
+     "py": "tuányuán",
+     "pos": "Động từ",
+     "vn": "sum họp, đoàn tụ",
+     "hv": "đoàn viên",
+     "cum": [
+      {
+       "zh": "团圆饭",
+       "py": "tuányuánfàn",
+       "vn": "bữa cơm đoàn viên"
+      },
+      {
+       "zh": "一家团圆",
+       "py": "yì jiā tuányuán",
+       "vn": "cả nhà sum họp"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "中秋节是家人团圆的节日。",
+       "py": "Zhōngqiūjié shì jiārén tuányuán de jiérì.",
+       "vn": "Tết Trung thu là ngày lễ gia đình sum họp."
+      },
+      {
+       "zh": "我们一家人已经五年没团圆了。",
+       "py": "Wǒmen yì jiārén yǐjīng wǔ nián méi tuányuán le.",
+       "vn": "Gia đình chúng tôi đã năm năm chưa được sum họp."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 28,
+     "zh": "左右",
+     "py": "zuǒyòu",
+     "pos": "Danh từ",
+     "vn": "khoảng, chừng (đứng sau số)",
+     "hv": "tả hữu",
+     "cum": [
+      {
+       "zh": "五点左右",
+       "py": "wǔ diǎn zuǒyòu",
+       "vn": "khoảng năm giờ"
+      },
+      {
+       "zh": "一个小时左右",
+       "py": "yí gè xiǎoshí zuǒyòu",
+       "vn": "khoảng một tiếng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我每天晚上十一点左右睡觉。",
+       "py": "Wǒ měitiān wǎnshang shí yìdiǎn zuǒyòu shuìjiào.",
+       "vn": "Tối nào tôi cũng đi ngủ khoảng mười một giờ."
+      },
+      {
+       "zh": "从这儿走到地铁站，十分钟左右就到了。",
+       "py": "Cóng zhèr zǒudào dìtiězhàn, shí fēnzhōng zuǒyòu jiù dào le.",
+       "vn": "Từ đây đi bộ đến ga tàu điện ngầm khoảng mười phút là tới."
+      }
+     ]
+    },
+    {
+     "i": 29,
+     "zh": "大约",
+     "py": "dàyuē",
+     "pos": "Phó từ",
+     "vn": "khoảng, ước chừng (đứng trước số)",
+     "hv": "đại ước",
+     "cum": [
+      {
+       "zh": "大约有一百人",
+       "py": "dàyuē yǒu yìbǎi rén",
+       "vn": "có khoảng một trăm người"
+      },
+      {
+       "zh": "大约三公里",
+       "py": "dàyuē sān gōnglǐ",
+       "vn": "khoảng ba cây số"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个城市大约有一千万人。",
+       "py": "Zhège chéngshì dàyuē yǒu yì qiānwàn rén.",
+       "vn": "Thành phố này có khoảng mười triệu người."
+      },
+      {
+       "zh": "今天大约有一百人参加了这个活动。",
+       "py": "Jīntiān dàyuē yǒu yìbǎi rén cānjiā le zhège huódòng.",
+       "vn": "Hôm nay khoảng một trăm người tham gia hoạt động này."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-13/anh/ca-chua.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "新鲜的西红柿 · cà chua tươi"
+    }
+   ],
+   "tu": [
+    {
+     "i": 30,
+     "zh": "烤",
+     "py": "kǎo",
+     "pos": "Động từ",
+     "vn": "nướng",
+     "hv": "khảo",
+     "cum": [
+      {
+       "zh": "北京烤鸭",
+       "py": "Běijīngkǎoyā",
+       "vn": "vịt quay Bắc Kinh"
+      },
+      {
+       "zh": "烤面包",
+       "py": "kǎo miànbāo",
+       "vn": "bánh mì nướng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "在儿子家，他们做了一桌儿子爱吃的饭菜，有烤肉、烤鱼、饺子等等，还有西红柿鸡蛋汤。",
+       "py": "Zài érzi jiā, tāmen zuò le yì zhuō érzi ài chī de fàncài, yǒu kǎoròu, kǎo yú, jiǎozi děngděng, hái yǒu xīhóngshì jīdàn tāng.",
+       "vn": "Ở nhà con trai, họ nấu một mâm toàn món con thích ăn: thịt nướng, cá nướng, sủi cảo…, còn có canh trứng cà chua."
+      },
+      {
+       "zh": "周末我们在河边烤鱼，大家玩得很开心。",
+       "py": "Zhōumò wǒmen zài hébiān kǎo yú, dàjiā wán de hěn kāixīn.",
+       "vn": "Cuối tuần chúng tôi nướng cá bên bờ sông, mọi người chơi rất vui."
+      }
+     ]
+    },
+    {
+     "i": 31,
+     "zh": "西红柿",
+     "py": "xīhóngshì",
+     "pos": "Danh từ",
+     "vn": "cà chua",
+     "hv": "tây hồng thị",
+     "cum": [
+      {
+       "zh": "西红柿鸡蛋汤",
+       "py": "xīhóngshì jīdàn tāng",
+       "vn": "canh trứng cà chua"
+      },
+      {
+       "zh": "新鲜的西红柿",
+       "py": "xīnxiān de xīhóngshì",
+       "vn": "cà chua tươi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "西红柿炒鸡蛋做起来很简单，我也会做。",
+       "py": "Xīhóngshì chǎo jīdàn zuò qǐlai hěn jiǎndān, wǒ yě huì zuò.",
+       "vn": "Trứng xào cà chua làm rất đơn giản, tôi cũng biết làm."
+      },
+      {
+       "zh": "夏天的西红柿又红又甜，我常常直接吃。",
+       "py": "Xiàtiān de xīhóngshì yòu hóng yòu tián, wǒ chángcháng zhíjiē chī.",
+       "vn": "Cà chua mùa hè vừa đỏ vừa ngọt, tôi thường ăn sống luôn."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 33,
+     "zh": "作为",
+     "py": "zuòwéi",
+     "pos": "Giới từ / Động từ",
+     "vn": "với tư cách là, là (một …); coi là",
+     "hv": "tác vi",
+     "cum": [
+      {
+       "zh": "作为朋友",
+       "py": "zuòwéi péngyou",
+       "vn": "là bạn bè"
+      },
+      {
+       "zh": "作为一名医生",
+       "py": "zuòwéi yì míng yīshēng",
+       "vn": "là một bác sĩ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "作为老师，我希望每个学生都能进步。",
+       "py": "Zuòwéi lǎoshī, wǒ xīwàng měi gè xuésheng dōu néng jìnbù.",
+       "vn": "Là giáo viên, tôi mong em học sinh nào cũng tiến bộ."
+      },
+      {
+       "zh": "作为朋友，我觉得你应该先跟父母商量一下。",
+       "py": "Zuòwéi péngyou, wǒ juéde nǐ yīnggāi xiān gēn fùmǔ shāngliang yíxià.",
+       "vn": "Là bạn bè, tôi nghĩ bạn nên bàn với bố mẹ trước."
+      }
+     ]
+    },
+    {
+     "i": 34,
+     "zh": "传统",
+     "py": "chuántǒng",
+     "pos": "Tính từ / Danh từ",
+     "vn": "(thuộc) truyền thống; truyền thống",
+     "hv": "truyền thống",
+     "cum": [
+      {
+       "zh": "传统节日",
+       "py": "chuántǒng jiérì",
+       "vn": "ngày lễ truyền thống"
+      },
+      {
+       "zh": "传统文化",
+       "py": "chuántǒng wénhuà",
+       "vn": "văn hoá truyền thống"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "吃月饼是中秋节的传统。",
+       "py": "Chī yuèbing shì Zhōngqiūjié de chuántǒng.",
+       "vn": "Ăn bánh Trung thu là truyền thống của Tết Trung thu."
+      },
+      {
+       "zh": "包饺子是我们家过年的传统。",
+       "py": "Bāo jiǎozi shì wǒmen jiā guònián de chuántǒng.",
+       "vn": "Gói sủi cảo là truyền thống đón Tết của nhà tôi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 35,
+     "zh": "有着",
+     "py": "yǒuzhe",
+     "pos": "Động từ",
+     "vn": "có (văn viết, với danh từ trừu tượng)",
+     "hv": "hữu trước",
+     "cum": [
+      {
+       "zh": "有着特别的意义",
+       "py": "yǒuzhe tèbié de yìyì",
+       "vn": "có ý nghĩa đặc biệt"
+      },
+      {
+       "zh": "有着很大的不同",
+       "py": "yǒuzhe hěn dà de bùtóng",
+       "vn": "có sự khác biệt lớn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这首歌对我有着特别的意义。",
+       "py": "Zhè shǒu gē duì wǒ yǒuzhe tèbié de yìyì.",
+       "vn": "Bài hát này có ý nghĩa đặc biệt đối với tôi."
+      },
+      {
+       "zh": "这个小城有着很长的历史。",
+       "py": "Zhège xiǎochéng yǒuzhe hěn cháng de lìshǐ.",
+       "vn": "Thị trấn nhỏ này có lịch sử rất lâu đời."
+      }
+     ]
+    },
+    {
+     "i": 36,
+     "zh": "意义",
+     "py": "yìyì",
+     "pos": "Danh từ",
+     "vn": "ý nghĩa",
+     "hv": "ý nghĩa",
+     "cum": [
+      {
+       "zh": "有意义",
+       "py": "yǒu yìyì",
+       "vn": "có ý nghĩa"
+      },
+      {
+       "zh": "没有意义",
+       "py": "méiyǒu yìyì",
+       "vn": "vô nghĩa"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这次比赛对我来说很有意义。",
+       "py": "Zhè cì bǐsài duì wǒ láishuō hěn yǒu yìyì.",
+       "vn": "Cuộc thi lần này đối với tôi rất có ý nghĩa."
+      },
+      {
+       "zh": "我觉得每天只玩手机，生活没有意义。",
+       "py": "Wǒ juéde měitiān zhǐ wán shǒujī, shēnghuó méiyǒu yìyì.",
+       "vn": "Tôi thấy ngày nào cũng chỉ chơi điện thoại thì cuộc sống chẳng có ý nghĩa gì."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-13/anh/com-tat-nien.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "一桌年夜饭 · một bàn cơm tất niên"
+    }
+   ],
+   "tu": [
+    {
+     "i": 38,
+     "zh": "美食",
+     "py": "měishí",
+     "pos": "Danh từ",
+     "vn": "món ngon, đồ ăn ngon",
+     "hv": "mỹ thực",
+     "cum": [
+      {
+       "zh": "当地美食",
+       "py": "dāngdì měishí",
+       "vn": "món ngon địa phương"
+      },
+      {
+       "zh": "传统美食",
+       "py": "chuántǒng měishí",
+       "vn": "món ăn truyền thống"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "来到成都，一定要尝尝这里的美食。",
+       "py": "Láidào Chéngdū, yídìng yào chángchang zhèli de měishí.",
+       "vn": "Đến Thành Đô nhất định phải nếm thử món ngon ở đây."
+      },
+      {
+       "zh": "我们去上海旅游的时候，吃了很多当地美食。",
+       "py": "Wǒmen qù Shànghǎi lǚyóu de shíhou, chī le hěn duō dāngdì měishí.",
+       "vn": "Lúc đi du lịch Thượng Hải, chúng tôi đã ăn rất nhiều món ngon địa phương."
+      }
+     ]
+    },
+    {
+     "i": 39,
+     "zh": "年夜饭",
+     "py": "niányèfàn",
+     "pos": "Danh từ",
+     "vn": "bữa cơm tất niên (đêm giao thừa)",
+     "hv": "niên dạ phạn",
+     "cum": [
+      {
+       "zh": "吃年夜饭",
+       "py": "chī niányèfàn",
+       "vn": "ăn cơm tất niên"
+      },
+      {
+       "zh": "准备年夜饭",
+       "py": "zhǔnbèi niányèfàn",
+       "vn": "chuẩn bị cơm tất niên"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "今年的年夜饭是爸爸做的，一共有十二个菜。",
+       "py": "Jīnnián de niányèfàn shì bàba zuò de, yígòng yǒu shí èr gè cài.",
+       "vn": "Cơm tất niên năm nay là bố nấu, tổng cộng mười hai món."
+      },
+      {
+       "zh": "今年我们没在家做年夜饭，而是去饭馆吃的。",
+       "py": "Jīnnián wǒmen méi zài jiā zuò niányèfàn, érshì qù fànguǎn chī de.",
+       "vn": "Năm nay nhà tôi không nấu cơm tất niên ở nhà mà ra nhà hàng ăn."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 40,
+     "zh": "回忆",
+     "py": "huíyì",
+     "pos": "Động từ",
+     "vn": "nhớ lại, hồi tưởng; kỷ niệm",
+     "hv": "hồi ức",
+     "cum": [
+      {
+       "zh": "美好的回忆",
+       "py": "měihǎo de huíyì",
+       "vn": "kỷ niệm đẹp"
+      },
+      {
+       "zh": "回忆童年",
+       "py": "huíyì tóngnián",
+       "vn": "nhớ lại tuổi thơ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这些照片让我回忆起了大学生活。",
+       "py": "Zhèxiē zhàopiàn ràng wǒ huíyì qǐ le dàxué shēnghuó.",
+       "vn": "Những tấm ảnh này làm tôi nhớ lại thời sinh viên."
+      },
+      {
+       "zh": "爷爷常常跟我们回忆他年轻时候的事。",
+       "py": "Yéye chángcháng gēn wǒmen huíyì tā niánqīng shíhou de shì.",
+       "vn": "Ông thường kể lại với chúng tôi chuyện hồi ông còn trẻ."
+      }
+     ]
+    },
+    {
+     "i": 41,
+     "zh": "童年",
+     "py": "tóngnián",
+     "pos": "Danh từ",
+     "vn": "tuổi thơ, thời thơ ấu",
+     "hv": "đồng niên",
+     "cum": [
+      {
+       "zh": "快乐的童年",
+       "py": "kuàilè de tóngnián",
+       "vn": "tuổi thơ vui vẻ"
+      },
+      {
+       "zh": "童年的朋友",
+       "py": "tóngnián de péngyou",
+       "vn": "bạn thời thơ ấu"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我的童年是在农村过的，每天都很快乐。",
+       "py": "Wǒ de tóngnián shì zài nóngcūn guò de, měitiān dōu hěn kuàilè.",
+       "vn": "Tuổi thơ của tôi trôi qua ở nông thôn, ngày nào cũng vui."
+      },
+      {
+       "zh": "看到小时候的这些东西，我想起了自己快乐的童年。",
+       "py": "Kàndào xiǎoshíhou de zhèxiē dōngxi, wǒ xiǎngqǐ le zìjǐ kuàilè de tóngnián.",
+       "vn": "Nhìn những món đồ hồi nhỏ này, tôi nhớ lại tuổi thơ vui vẻ của mình."
+      }
+     ]
+    },
+    {
+     "i": 42,
+     "zh": "记忆",
+     "py": "jìyì",
+     "pos": "Danh từ",
+     "vn": "ký ức, trí nhớ",
+     "hv": "ký ức",
+     "cum": [
+      {
+       "zh": "童年的记忆",
+       "py": "tóngnián de jìyì",
+       "vn": "ký ức tuổi thơ"
+      },
+      {
+       "zh": "记忆力",
+       "py": "jìyìlì",
+       "vn": "trí nhớ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "那次旅行给我留下了很深的记忆。",
+       "py": "Nà cì lǚxíng gěi wǒ liúxià le hěn shēn de jìyì.",
+       "vn": "Chuyến du lịch đó để lại cho tôi ký ức rất sâu đậm."
+      },
+      {
+       "zh": "奶奶年龄大了，记忆力越来越差。",
+       "py": "Nǎinai niánlíng dà le, jìyìlì yuèláiyuè chà.",
+       "vn": "Bà đã lớn tuổi, trí nhớ ngày càng kém."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 43,
+     "zh": "已",
+     "py": "yǐ",
+     "pos": "Phó từ",
+     "vn": "đã (văn viết của 已经)",
+     "hv": "dĩ",
+     "cum": [
+      {
+       "zh": "早已",
+       "py": "zǎoyǐ",
+       "vn": "từ lâu đã"
+      },
+      {
+       "zh": "已过去十年",
+       "py": "yǐ guòqu shí nián",
+       "vn": "đã qua mười năm"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "会议已开始，请大家把手机关上。",
+       "py": "Huìyì yǐ kāishǐ, qǐng dàjiā bǎ shǒujī guānshàng.",
+       "vn": "Cuộc họp đã bắt đầu, mọi người vui lòng tắt điện thoại."
+      },
+      {
+       "zh": "飞机已起飞，请大家坐好。",
+       "py": "Fēijī yǐ qǐfēi, qǐng dàjiā zuò hǎo.",
+       "vn": "Máy bay đã cất cánh, mời mọi người ngồi yên."
+      }
+     ]
+    },
+    {
+     "i": 45,
+     "zh": "仍然",
+     "py": "réngrán",
+     "pos": "Phó từ",
+     "vn": "vẫn, vẫn còn",
+     "hv": "nhưng nhiên",
+     "cum": [
+      {
+       "zh": "仍然记得",
+       "py": "réngrán jìde",
+       "vn": "vẫn nhớ"
+      },
+      {
+       "zh": "仍然坚持",
+       "py": "réngrán jiānchí",
+       "vn": "vẫn kiên trì"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "十年过去了，他仍然住在那个小区。",
+       "py": "Shí nián guòqu le, tā réngrán zhù zài nàge xiǎoqū.",
+       "vn": "Mười năm trôi qua, anh ấy vẫn sống ở khu nhà đó."
+      },
+      {
+       "zh": "即使下大雨，他仍然准时来上课了。",
+       "py": "Jíshǐ xià dàyǔ, tā réngrán zhǔnshí lái shàngkè le.",
+       "vn": "Dù trời mưa to, anh ấy vẫn đến lớp đúng giờ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 44,
+     "zh": "中年",
+     "py": "zhōngnián",
+     "pos": "Danh từ",
+     "vn": "tuổi trung niên",
+     "hv": "trung niên",
+     "cum": [
+      {
+       "zh": "人到中年",
+       "py": "rén dào zhōngnián",
+       "vn": "bước vào tuổi trung niên"
+      },
+      {
+       "zh": "中年人",
+       "py": "zhōngnián rén",
+       "vn": "người trung niên"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "那位中年人是我们的新老师。",
+       "py": "Nà wèi zhōngnián rén shì wǒmen de xīn lǎoshī.",
+       "vn": "Người trung niên kia là thầy giáo mới của chúng tôi."
+      },
+      {
+       "zh": "人到中年，工作和家庭都很重要。",
+       "py": "Rén dào zhōngnián, gōngzuò hé jiātíng dōu hěn zhòngyào.",
+       "vn": "Bước vào tuổi trung niên, công việc và gia đình đều rất quan trọng."
+      }
+     ]
+    },
+    {
+     "i": 46,
+     "zh": "兄弟",
+     "py": "xiōngdì",
+     "pos": "Danh từ",
+     "vn": "anh em (trai)",
+     "hv": "huynh đệ",
+     "cum": [
+      {
+       "zh": "兄弟姐妹",
+       "py": "xiōngdì jiěmèi",
+       "vn": "anh chị em"
+      },
+      {
+       "zh": "兄弟俩",
+       "py": "xiōngdì liǎ",
+       "vn": "hai anh em"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他们兄弟三个，一个比一个高。",
+       "py": "Tāmen xiōngdì sān gè, yí gè bǐ yí gè gāo.",
+       "vn": "Ba anh em nhà họ, người sau cao hơn người trước."
+      },
+      {
+       "zh": "他们兄弟俩一个爱唱歌，一个爱跳舞。",
+       "py": "Tāmen xiōngdì liǎ yí gè ài chànggē, yí gè ài tiàowǔ.",
+       "vn": "Hai anh em họ, một người thích hát, một người thích nhảy."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-13/anh/banh-troi.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "汤圆 · bánh trôi (Tết Nguyên tiêu)"
+    },
+    {
+     "src": "/images/hsk4v3/bai-13/anh/banh-u.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "粽子 · bánh ú (Tết Đoan ngọ)"
+    }
+   ],
+   "tu": [
+    {
+     "i": 47,
+     "zh": "元宵节",
+     "py": "Yuánxiāojié",
+     "pos": "Danh từ riêng",
+     "vn": "Tết Nguyên tiêu (rằm tháng Giêng)",
+     "hv": "Nguyên tiêu tiết",
+     "cum": [
+      {
+       "zh": "过元宵节",
+       "py": "guò Yuánxiāojié",
+       "vn": "đón Tết Nguyên tiêu"
+      },
+      {
+       "zh": "元宵节看灯",
+       "py": "Yuánxiāojié kàn dēng",
+       "vn": "Nguyên tiêu xem đèn lồng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "元宵节晚上，大家一起去看灯、吃元宵。",
+       "py": "Yuánxiāojié wǎnshang, dàjiā yìqǐ qù kàn dēng, chī yuánxiāo.",
+       "vn": "Tối Nguyên tiêu, mọi người cùng đi xem đèn, ăn bánh trôi."
+      },
+      {
+       "zh": "元宵节过完，春节才算真正结束了。",
+       "py": "Yuánxiāojié guòwán, Chūnjié cái suàn zhēnzhèng jiéshù le.",
+       "vn": "Qua Tết Nguyên tiêu thì Tết mới thực sự kết thúc."
+      }
+     ]
+    },
+    {
+     "i": 48,
+     "zh": "端午节",
+     "py": "Duānwǔjié",
+     "pos": "Danh từ riêng",
+     "vn": "Tết Đoan ngọ (mùng 5 tháng 5 âm lịch)",
+     "hv": "Đoan ngọ tiết",
+     "cum": [
+      {
+       "zh": "吃粽子",
+       "py": "chī zòngzi",
+       "vn": "ăn bánh tro"
+      },
+      {
+       "zh": "龙舟比赛",
+       "py": "lóngzhōu bǐsài",
+       "vn": "đua thuyền rồng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "端午节的时候，人们会吃粽子、看龙舟比赛。",
+       "py": "Duānwǔjié de shíhou, rénmen huì chī zòngzi, kàn lóngzhōu bǐsài.",
+       "vn": "Dịp Tết Đoan ngọ, mọi người ăn bánh tro, xem đua thuyền rồng."
+      },
+      {
+       "zh": "端午节放假三天，我打算回老家看看。",
+       "py": "Duānwǔjié fàngjià sān tiān, wǒ dǎsuàn huí lǎojiā kànkan.",
+       "vn": "Tết Đoan ngọ được nghỉ ba ngày, tôi định về quê thăm nhà."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 49,
+     "zh": "除夕",
+     "py": "Chúxī",
+     "pos": "Danh từ riêng",
+     "vn": "đêm giao thừa (ngày 30 Tết)",
+     "hv": "trừ tịch",
+     "cum": [
+      {
+       "zh": "除夕晚上",
+       "py": "Chúxī wǎnshang",
+       "vn": "tối giao thừa"
+      },
+      {
+       "zh": "除夕那天",
+       "py": "Chúxī nàtiān",
+       "vn": "hôm giao thừa"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "除夕夜，到处都很热闹。",
+       "py": "Chúxī yè, dàochù dōu hěn rènao.",
+       "vn": "Đêm giao thừa, chỗ nào cũng náo nhiệt."
+      },
+      {
+       "zh": "除夕那天，我们全家都在奶奶家过。",
+       "py": "Chúxī nàtiān, wǒmen quánjiā dōu zài nǎinai jiā guò.",
+       "vn": "Đêm giao thừa, cả nhà tôi đều đón ở nhà bà."
+      }
+     ]
+    },
+    {
+     "i": 50,
+     "zh": "春晚",
+     "py": "Chūnwǎn",
+     "pos": "Danh từ riêng",
+     "vn": "Gala Xuân (chương trình văn nghệ đêm giao thừa)",
+     "hv": "xuân vãn",
+     "cum": [
+      {
+       "zh": "看春晚",
+       "py": "kàn Chūnwǎn",
+       "vn": "xem Gala Xuân"
+      },
+      {
+       "zh": "春晚节目",
+       "py": "Chūnwǎn jiémù",
+       "vn": "tiết mục Gala Xuân"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "很多中国人除夕晚上都会看春晚。",
+       "py": "Hěn duō Zhōngguórén Chúxī wǎnshang dōu huì kàn Chūnwǎn.",
+       "vn": "Rất nhiều người Trung Quốc tối giao thừa đều xem Gala Xuân."
+      },
+      {
+       "zh": "今年春晚的节目你觉得怎么样？",
+       "py": "Jīnnián Chūnwǎn de jiémù nǐ juéde zěnmeyàng?",
+       "vn": "Bạn thấy các tiết mục Gala Xuân năm nay thế nào?"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat"
+ },
+ "nguonAnh": [
+  {
+   "anh": "/images/hsk4v3/bai-13/anh/banh-trung-thu.webp",
+   "tacPham": "Mooncake",
+   "tacGia": "Lybil BER",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=18193968"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-13/anh/com-tat-nien.webp",
+   "tacPham": "Reunion dinner 210123",
+   "tacGia": "Yenajong",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=134447748"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-13/anh/banh-troi.webp",
+   "tacPham": "Wufangzhai Tangyuan in Wuhan",
+   "tacGia": "Zheng Zhou",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=146031558"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-13/anh/banh-u.webp",
+   "tacPham": "Zongzi",
+   "tacGia": "The original uploader was Allentchang at English Wikipedia.",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=3957651"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-13/anh/ho.webp",
+   "tacPham": "Siberian Tiger (29250157550)",
+   "tacGia": "Mathias Appel",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=53774197"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-13/anh/gau.webp",
+   "tacPham": "Brown bear (Ursus arctos arctos) running",
+   "tacGia": "Malene Thyssen",
+   "giayPhep": "CC BY 2.5",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.5/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=2171406"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-13/anh/nho.webp",
+   "tacPham": "Shiraz Grapes",
+   "tacGia": "Chrisada Sookdhis",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=2151340"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-13/anh/rung.webp",
+   "tacPham": "Mezmay, Forest, Trees, Russia",
+   "tacGia": "Vyacheslav Argenberg",
+   "giayPhep": "CC BY 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=130406104"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-13/anh/ca-chua.webp",
+   "tacPham": "Tomato je",
+   "tacGia": "Softeis",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=143779"
+  }
+ ]
 };

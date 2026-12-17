@@ -1,0 +1,810 @@
+{
+ "_ghiChu": "Học trực quan — gan.js đọc file này, sinh trucQuanData trong public/js/hsk4v3-bai-12-data.js. Định dạng: tools/hsk4v3/QUY-CACH.md mục “Học trực quan”. Ảnh: public/images/hsk4v3/bai-12/anh/*.webp (720×540, ảnh tự do giấy phép, ghi nguồn ở nguonAnh).",
+ "anhMo": {
+  "anh": "anh/ao-len",
+  "zh": "毛衣",
+  "chu": "Bài khoá 1: Dương Đồng Lạc và vợ đi trung tâm thương mại mua áo len cho bố mẹ — cuối năm cửa hàng đang giảm giá 30%. Em đã bao giờ chọn quà cho bố mẹ chưa? Em sẽ chọn gì?"
+ },
+ "khoiDong": {
+  "de": "看图配对 — Nhìn 4 ảnh, ghép mỗi ảnh với TỪ MỚI và TỪ HAY ĐI KÈM với nó (thẻ hàng thứ hai, đều là từ trong bài). Chạm một thẻ bên dưới rồi chạm vào ảnh (hoặc chạm ảnh trước).",
+  "nhan": [
+   "Từ mới",
+   "Từ đi kèm"
+  ],
+  "mon": [
+   {
+    "anh": "anh/ao-len",
+    "ten": "毛衣",
+    "vi": [
+     "脱"
+    ],
+    "giai": "Chiếc áo len đan tay treo trên móc. Vào nhà ấm thì 脱毛衣 (cởi áo len), ra ngoài lạnh thì 穿毛衣. Trong bài, bé Tiểu Minh nổi nóng với bà chỉ vì chuyện 脱、挂衣服."
+   },
+   {
+    "anh": "anh/mui",
+    "ten": "鼻子",
+    "vi": [
+     "闻"
+    ],
+    "giai": "Cái mũi của chú chó — dùng mũi để 闻 (ngửi). Bài khoá 4: Lâm Tĩnh Tĩnh 闻到 mùi canh gà quen thuộc từ nhỏ, 鼻子还是酸了 (sống mũi cay cay, muốn khóc)."
+   },
+   {
+    "anh": "anh/que",
+    "ten": "老家",
+    "vi": [
+     "回"
+    ],
+    "giai": "Một làng quê yên bình. 回老家 = về quê. Dương Đồng Lạc 老家在上海, ở xa bố mẹ nhưng 条件允许时 lại về thăm."
+   },
+   {
+    "anh": "anh/giam-gia",
+    "ten": "打折",
+    "vi": [
+     "年底"
+    ],
+    "giai": "Phố mua sắm ở Trường Sa treo biển “打折” (giảm giá). Bài khoá 1: cô bán hàng nói 我们店正好年底有活动，全场打七折 — cuối năm cả cửa hàng giảm 30%."
+   }
+  ],
+  "vi": [
+   "脱",
+   "闻",
+   {
+    "zh": "回",
+    "py": "huí",
+    "vn": "về"
+   },
+   "年底"
+  ]
+ },
+ "capTu": [
+  {
+   "tu": [
+    "毛衣",
+    "暖"
+   ],
+   "anh": [
+    {
+     "anh": "anh/ao-len",
+     "chu": "一件厚毛衣 · một chiếc áo len dày"
+    }
+   ],
+   "cum": {
+    "毛衣": [
+     "一件毛衣",
+     "给妈妈买毛衣"
+    ],
+    "暖": [
+     "暖暖的",
+     "温暖"
+    ]
+   },
+   "vd": {
+    "毛衣": [
+     "天气越来越冷了，妈妈给我买了一件厚毛衣。",
+     [
+      "外面下雪了，出门的时候别忘了穿毛衣。",
+      "Bên ngoài tuyết rơi rồi, lúc ra ngoài đừng quên mặc áo len."
+     ]
+    ],
+    "暖": [
+     "收到父母寄来的毛衣，我心里暖暖的。",
+     [
+      "天气暖了，公园里散步的人越来越多。",
+      "Trời ấm lên rồi, người đi dạo trong công viên ngày càng đông."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "样子",
+    "适合"
+   ],
+   "cum": {
+    "样子": [
+     "衣服的样子",
+     "看样子"
+    ],
+    "适合": [
+     "适合老年人",
+     "适合穿"
+    ]
+   },
+   "vd": {
+    "样子": [
+     "看他的样子，今天心情不怎么好。",
+     [
+      "这双鞋样子好看，穿着也很舒服。",
+      "Đôi giày này kiểu dáng đẹp, đi vào cũng rất thoải mái."
+     ]
+    ],
+    "适合": [
+     "这个工作既轻松又离家近，很适合你。",
+     [
+      "这个公园很安静，特别适合老年人散步。",
+      "Công viên này rất yên tĩnh, đặc biệt hợp cho người cao tuổi đi dạo."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "售货员",
+    "质量"
+   ],
+   "cum": {
+    "售货员": [
+     "问售货员",
+     "热情的售货员"
+    ],
+    "质量": [
+     "提高质量",
+     "质量问题"
+    ]
+   },
+   "vd": {
+    "售货员": [
+     "这家店的售货员很热情，有任何问题都可以问她们。",
+     [
+      "我问售货员有没有大一点儿的，她马上去帮我找了。",
+      "Tôi hỏi cô bán hàng có cỡ lớn hơn không, cô ấy lập tức đi tìm giúp tôi."
+     ]
+    ],
+    "质量": [
+     "这家店的东西不仅便宜，而且质量也不错。",
+     [
+      "这台电脑才用了一个月就坏了，质量太差了。",
+      "Cái máy tính này mới dùng một tháng đã hỏng, chất lượng tệ quá."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "年底",
+    "打折"
+   ],
+   "anh": [
+    {
+     "anh": "anh/giam-gia",
+     "chu": "商店打折 · cửa hàng giảm giá"
+    }
+   ],
+   "cum": {
+    "年底": [
+     "今年年底",
+     "到了年底"
+    ],
+    "打折": [
+     "打七折",
+     "不打折"
+    ]
+   },
+   "vd": {
+    "年底": [
+     "一到年底，公司就特别忙，大家都得加班。",
+     [
+      "今年年底我打算带父母去南方旅游。",
+      "Cuối năm nay tôi định đưa bố mẹ đi du lịch miền Nam."
+     ]
+    ],
+    "打折": [
+     [
+      "商场年底打折的时候，我陪妈妈去买了一件大衣。",
+      "Lúc trung tâm thương mại giảm giá cuối năm, tôi đi cùng mẹ mua một chiếc áo khoác dày."
+     ],
+     [
+      "这家店的衣服从来不打折，可是质量特别好。",
+      "Quần áo cửa hàng này chưa bao giờ giảm giá, nhưng chất lượng cực tốt."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "全",
+    "值"
+   ],
+   "cum": {
+    "全": [
+     "全家",
+     "全都"
+    ],
+    "值": [
+     "挺值的",
+     "不值"
+    ]
+   },
+   "vd": {
+    "全": [
+     "春节的时候，我们全家都回老家过年。",
+     [
+      "你说的这些我全都记下来了。",
+      "Những gì bạn nói tôi đều ghi lại hết rồi."
+     ]
+    ],
+    "值": [
+     "看到父母这么高兴，我觉得花多少钱都值了。",
+     [
+      "这本书虽然有点儿贵，但是内容很丰富，挺值的。",
+      "Cuốn sách này tuy hơi đắt nhưng nội dung rất phong phú, khá đáng tiền."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "期",
+    "听力"
+   ],
+   "cum": {
+    "期": [
+     "这期杂志",
+     "第三期"
+    ],
+    "听力": [
+     "听力考试",
+     "练习听力"
+    ]
+   },
+   "vd": {
+    "期": [
+     "这期杂志有一篇文章是关于家庭教育的。",
+     [
+      "这期节目请来了一位很有名的律师。",
+      "Chương trình kỳ này mời được một vị luật sư rất nổi tiếng."
+     ]
+    ],
+    "听力": [
+     "爷爷年纪大了，听力不太好，跟他说话要大声一点儿。",
+     [
+      "为了提高听力，我每天都听半个小时中文新闻。",
+      "Để nâng cao khả năng nghe, ngày nào tôi cũng nghe nửa tiếng tin tức tiếng Trung."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "烦",
+    "脾气"
+   ],
+   "cum": {
+    "烦": [
+     "有点儿烦",
+     "烦死了"
+    ],
+    "脾气": [
+     "发脾气",
+     "对他发脾气"
+    ]
+   },
+   "vd": {
+    "烦": [
+     "昨天我的银行卡丢了，我现在心里很烦。",
+     [
+      "外面一直有人大声说话，我听得很烦。",
+      "Bên ngoài cứ có người nói to, tôi nghe mà bực cả mình."
+     ]
+    ],
+    "脾气": [
+     "我爸爸脾气特别好，从来没对我们发过脾气。",
+     [
+      "心里烦的时候，也不应该对家人发脾气。",
+      "Lúc trong lòng bực bội cũng không nên nổi nóng với người nhà."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "脱",
+    "挂"
+   ],
+   "cum": {
+    "脱": [
+     "脱衣服",
+     "把外套脱了"
+    ],
+    "挂": [
+     "挂衣服",
+     "挂在墙上"
+    ]
+   },
+   "vd": {
+    "脱": [
+     "进门以前，请把鞋脱了。",
+     [
+      "房间里太热了，我把毛衣脱了下来。",
+      "Trong phòng nóng quá, tôi cởi áo len ra."
+     ]
+    ],
+    "挂": [
+     "奶奶把我的毛衣挂在了门后面。",
+     [
+      "他还没说完，我就把电话挂了。",
+      "Anh ấy còn chưa nói xong, tôi đã cúp máy rồi."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "批评",
+    "道歉"
+   ],
+   "cum": {
+    "批评": [
+     "被老师批评",
+     "批评得对"
+    ],
+    "道歉": [
+     "向奶奶道歉",
+     "跟他道个歉"
+    ]
+   },
+   "vd": {
+    "批评": [
+     "他上课总是迟到，被老师批评了。",
+     [
+      "妈妈批评我的时候，我知道她是为我好。",
+      "Lúc mẹ phê bình tôi, tôi biết mẹ làm vậy là vì muốn tốt cho tôi."
+     ]
+    ],
+    "道歉": [
+     "这件事是我做错了，我应该向你道歉。",
+     [
+      "你说错了话，就应该马上向她道歉。",
+      "Bạn nói sai thì nên lập tức xin lỗi cô ấy."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "伤心",
+    "冷静"
+   ],
+   "cum": {
+    "伤心": [
+     "别伤心",
+     "让人伤心"
+    ],
+    "冷静": [
+     "冷静下来",
+     "冷静地想一想"
+    ]
+   },
+   "vd": {
+    "伤心": [
+     "听说小狗丢了，妹妹伤心地哭了一个晚上。",
+     [
+      "这次比赛我们没拿到第一，大家都很伤心。",
+      "Trận đấu lần này chúng tôi không giành được hạng nhất, mọi người đều rất buồn."
+     ]
+    ],
+    "冷静": [
+     "这位护士工作认真，最大的优点是遇到任何事情都很冷静。",
+     [
+      "你先冷静一下，我们再好好儿谈谈。",
+      "Bạn bình tĩnh lại đã, rồi chúng ta nói chuyện đàng hoàng."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "老家",
+    "城"
+   ],
+   "anh": [
+    {
+     "anh": "anh/que",
+     "chu": "回老家 · về quê"
+    }
+   ],
+   "cum": {
+    "老家": [
+     "回老家",
+     "老家的菜"
+    ],
+    "城": [
+     "城里",
+     "进城"
+    ]
+   },
+   "vd": {
+    "老家": [
+     "每年春节，我都要回老家看爷爷奶奶。",
+     [
+      "我已经三年没回老家了，很想那里的家人。",
+      "Tôi đã ba năm không về quê, rất nhớ người thân ở đó."
+     ]
+    ],
+    "城": [
+     "爷爷奶奶住在城外，周末我们常开车去看他们。",
+     [
+      "我奶奶住在老家，很少进城。",
+      "Bà tôi sống ở quê, rất ít khi lên phố."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "自",
+    "待"
+   ],
+   "cum": {
+    "自": [
+     "自毕业后",
+     "自那以后"
+    ],
+    "待": [
+     "在家待着",
+     "待一会儿"
+    ]
+   },
+   "vd": {
+    "自": [
+     "他自2006年就离开了老家，在上海读大学。",
+     [
+      "自上大学以后，我每年只回家两次。",
+      "Từ khi lên đại học, mỗi năm tôi chỉ về nhà hai lần."
+     ]
+    ],
+    "待": [
+     "周末我不喜欢在家待着，更喜欢出去走走。",
+     [
+      "下雨了，我们就在家里待着吧。",
+      "Trời mưa rồi, chúng ta cứ ở nhà thôi."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "父亲",
+    "母亲",
+    "父母"
+   ],
+   "cum": {
+    "父亲": [
+     "父亲节",
+     "像父亲一样"
+    ],
+    "母亲": [
+     "母亲节",
+     "照顾母亲"
+    ],
+    "父母": [
+     "照顾父母",
+     "和父母商量"
+    ]
+   },
+   "vd": {
+    "父亲": [
+     "我父亲是一名医生，工作很忙，但总是抽时间陪我们。",
+     [
+      "父亲平时很少说话，可是很关心我们。",
+      "Bố tôi ngày thường ít nói, nhưng rất quan tâm chúng tôi."
+     ]
+    ],
+    "母亲": [
+     "这次母亲专门做了林静静最爱喝的鸡汤。",
+     [
+      "母亲节那天，我给妈妈买了一些花。",
+      "Hôm Ngày của Mẹ, tôi mua tặng mẹ ít hoa."
+     ]
+    ],
+    "父母": [
+     "无论工作多忙，我们都应该常给父母打电话。",
+     [
+      "我毕业以后想回老家工作，这样可以待在父母身边。",
+      "Tôi tốt nghiệp xong muốn về quê làm việc, như vậy có thể ở bên cạnh bố mẹ."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "父子",
+    "母子"
+   ],
+   "cum": {
+    "父子": [
+     "父子关系",
+     "父子俩"
+    ],
+    "母子": [
+     "母子俩",
+     "母子之间"
+    ]
+   },
+   "vd": {
+    "父子": [
+     "周末父子俩经常一起去公园跑步。",
+     [
+      "他们父子俩长得很像，一看就知道是一家人。",
+      "Hai cha con họ trông rất giống nhau, nhìn là biết người một nhà."
+     ]
+    ],
+    "母子": [
+     "母子俩一边做饭，一边聊天，非常开心。",
+     [
+      "母子之间有什么话都可以说出来。",
+      "Giữa mẹ và con, có điều gì cũng có thể nói ra."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "条件",
+    "允许"
+   ],
+   "cum": {
+    "条件": [
+     "生活条件",
+     "工作条件"
+    ],
+    "允许": [
+     "不允许",
+     "允许他参加"
+    ]
+   },
+   "vd": {
+    "条件": [
+     "这几年家里的生活条件越来越好了。",
+     [
+      "这家公司的工作条件很好，可是离我家太远了。",
+      "Điều kiện làm việc của công ty này rất tốt, nhưng xa nhà tôi quá."
+     ]
+    ],
+    "允许": [
+     "我们换条路走吧，前面那个路口不允许右转。",
+     [
+      "妈妈不允许我晚上十点以后玩手机。",
+      "Mẹ không cho phép tôi chơi điện thoại sau mười giờ tối."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "闻",
+    "鼻子"
+   ],
+   "anh": [
+    {
+     "anh": "anh/mui",
+     "chu": "用鼻子闻 · dùng mũi ngửi"
+    }
+   ],
+   "cum": {
+    "闻": [
+     "闻到香味",
+     "很难闻"
+    ],
+    "鼻子": [
+     "高鼻子",
+     "用鼻子闻"
+    ]
+   },
+   "vd": {
+    "闻": [
+     "你闻闻，这是什么味道？好香啊！",
+     [
+      "一进门我就闻到了妈妈做的红烧肉的味道。",
+      "Vừa vào cửa tôi đã ngửi thấy mùi thịt kho mẹ nấu."
+     ]
+    ],
+    "鼻子": [
+     "我感冒了，鼻子不舒服，什么味道都闻不到。",
+     [
+      "小狗的鼻子特别好，很远的东西都能闻到。",
+      "Mũi của chú chó rất thính, thứ ở rất xa cũng ngửi thấy được."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "味道",
+    "鲜"
+   ],
+   "cum": {
+    "味道": [
+     "妈妈的味道",
+     "幸福的味道"
+    ],
+    "鲜": [
+     "鲜鱼",
+     "新鲜"
+    ]
+   },
+   "vd": {
+    "味道": [
+     "当闻到从小就熟悉的味道时，平时冷静的她鼻子还是酸了。",
+     [
+      "这道菜的味道跟我老家的一样。",
+      "Món này có hương vị giống hệt món ở quê tôi."
+     ]
+    ],
+    "鲜": [
+     "这家饭馆的汤味道特别鲜，每次来我都要点。",
+     [
+      "这条鱼是早上刚买的，做汤特别鲜。",
+      "Con cá này sáng nay mới mua, nấu canh rất ngọt."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "强",
+    "勇敢"
+   ],
+   "cum": {
+    "强": [
+     "比什么都强",
+     "比我强"
+    ],
+    "勇敢": [
+     "很勇敢",
+     "勇敢地说出来"
+    ]
+   },
+   "vd": {
+    "强": [
+     "他的中文水平比我强多了。",
+     [
+      "她的学习能力很强，一个月就学会了开车。",
+      "Khả năng học của cô ấy rất tốt, một tháng đã học được lái xe."
+     ]
+    ],
+    "勇敢": [
+     "这个孩子很勇敢，打针的时候一点儿也没哭。",
+     [
+      "你应该勇敢地把自己的想法说出来。",
+      "Bạn nên mạnh dạn nói ra suy nghĩ của mình."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "无论",
+    "另外"
+   ],
+   "cum": {
+    "无论": [
+     "无论是谁",
+     "无论刮风还是下雨"
+    ],
+    "另外": [
+     "另外一个",
+     "另外再加"
+    ]
+   },
+   "vd": {
+    "无论": [
+     "无论你遇到什么困难，我都会在你身边。",
+     [
+      "无论是谁，进门以前都得先脱鞋。",
+      "Bất kể là ai, trước khi vào cửa đều phải cởi giày."
+     ]
+    ],
+    "另外": [
+     "请加一碗米饭，另外再加一双筷子。",
+     [
+      "这个房间太小了，我们另外找一个吧。",
+      "Phòng này nhỏ quá, chúng ta tìm phòng khác đi."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "卫生",
+    "将"
+   ],
+   "cum": {
+    "卫生": [
+     "打扫卫生",
+     "讲卫生"
+    ],
+    "将": [
+     "将材料交给老师",
+     "将门关上"
+    ]
+   },
+   "vd": {
+    "卫生": [
+     "这家小饭馆不仅便宜，而且很卫生。",
+     [
+      "周末我们全家一起打扫卫生。",
+      "Cuối tuần cả nhà tôi cùng dọn dẹp vệ sinh."
+     ]
+    ],
+    "将": [
+     "请将您的护照放在这里。",
+     [
+      "请大家将手机放在桌子上，考试马上开始。",
+      "Mời mọi người đặt điện thoại lên bàn, bài thi sắp bắt đầu."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "商量",
+    "估计"
+   ],
+   "cum": {
+    "商量": [
+     "和父母商量",
+     "商量好了"
+    ],
+    "估计": [
+     "我估计",
+     "估计要等很久"
+    ]
+   },
+   "vd": {
+    "商量": [
+     "这件事我得跟家人商量一下再决定。",
+     [
+      "我们商量好了，这个周末一起去看爷爷奶奶。",
+      "Chúng tôi đã bàn xong, cuối tuần này cùng đi thăm ông bà."
+     ]
+    ],
+    "估计": [
+     "路上车太多了，我估计他半个小时以后才能到。",
+     [
+      "天这么阴，估计一会儿要下雨。",
+      "Trời âm u thế này, chắc lát nữa sẽ mưa."
+     ]
+    ]
+   }
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat",
+  "anhNhanVat": "svg"
+ },
+ "nguonAnh": [
+  {
+   "anh": "anh/ao-len",
+   "tacPham": "Hand knitted sweater",
+   "tacGia": "Christmas videos",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=119047722"
+  },
+  {
+   "anh": "anh/mui",
+   "tacPham": "Dog nose2",
+   "tacGia": "Mark Watson",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=14785307"
+  },
+  {
+   "anh": "anh/que",
+   "tacPham": "The Roots Of A Lifetime",
+   "tacGia": "Julien Seguinot",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=71376926"
+  },
+  {
+   "anh": "anh/giam-gia",
+   "tacPham": "Changsha Pedestrian Street 3 July 2024B",
+   "tacGia": "Huangdan2060",
+   "giayPhep": "CC BY 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=150188465"
+  }
+ ]
+}

@@ -4645,15 +4645,15 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "王一飞",
-    "anh": "/images/hsk4v3/nv/yifei.webp"
+    "anh": "/images/nhan-vat/yifei.svg"
    },
    {
     "ten": "杨同乐",
-    "anh": "/images/hsk4v3/nv/tongle.webp"
+    "anh": "/images/nhan-vat/tongle.svg"
    },
    {
     "ten": "售货员",
-    "anh": "/images/hsk4v3/bai-12/shouhuoyuan.webp"
+    "anh": "/images/nhan-vat/shouhuoyuan.svg"
    }
   ],
   "preQuiz": [
@@ -4723,11 +4723,11 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "刘明",
-    "anh": "/images/hsk4v3/nv/liuming.webp"
+    "anh": "/images/nhan-vat/liuming.svg"
    },
    {
     "ten": "王一雪",
-    "anh": "/images/hsk4v3/nv/yixue.webp"
+    "anh": "/images/nhan-vat/yixue.svg"
    }
   ],
   "preQuiz": [
@@ -4809,7 +4809,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -4886,7 +4886,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -5877,4 +5877,1644 @@ var writingData = {
   "zh": "我更喜欢大家庭。我的老家在一个小城，从小我就和爷爷、奶奶、父母生活在一起。父母为了让我们生活得更好而每天努力工作，平时是爷爷奶奶照顾我，给我做最鲜的鱼汤。无论我遇到什么困难，家里总有人可以和我商量。有一次我考试考得不怎么好，心里很烦，还对奶奶发了脾气，可是奶奶一点儿也没生气，还陪我聊天儿。后来我向她道了歉，心里暖暖的。当然，我不是不知道大家庭也有不方便的地方，比如大家的生活习惯不一样，有时候不得不互相让一让。可是我觉得，一家人待在一起，互相关心，互相照顾，比什么都强。现在我一个人在外地学习，每当想起老家熟悉的味道，我就特别想念他们。对我来说，热热闹闹的大家庭才是最幸福的家庭。",
   "py": "Wǒ gèng xǐhuan dà jiātíng. Wǒ de lǎojiā zài yí gè xiǎochéng, cóng xiǎo wǒ jiù hé yéye, nǎinai, fùmǔ shēnghuó zài yìqǐ. Fùmǔ wèile ràng wǒmen shēnghuó de gèng hǎo ér měitiān nǔlì gōngzuò, píngshí shì yéye nǎinai zhàogu wǒ, gěi wǒ zuò zuì xiān de yú tāng. Wúlùn wǒ yùdào shénme kùnnan, jiāli zǒng yǒurén kěyǐ hé wǒ shāngliang. Yǒu yí cì wǒ kǎoshì kǎo de bù zěnme hǎo, xīnli hěn fán, hái duì nǎinai fā le píqi, kěshì nǎinai yìdiǎnr yě méi shēngqì, hái péi wǒ liáotiānr. Hòulái wǒ xiàng tā dào le qiàn, xīnli nuǎnnuan de. Dāngrán, wǒ bú shì bù zhīdao dà jiātíng yě yǒu bù fāngbiàn de dìfang, bǐrú dàjiā de shēnghuó xíguàn bù yíyàng, yǒushíhou bùdébù hùxiāng ràng yi ràng. Kěshì wǒ juéde, yì jiārén dāi zài yìqǐ, hùxiāng guānxīn, hùxiāng zhàogu, bǐ shénme dōu qiáng. Xiànzài wǒ yí gè rén zài wàidì xuéxí, měi dāng xiǎngqǐ lǎojiā shúxi de wèidào, wǒ jiù tèbié xiǎngniàn tāmen. Duì wǒ láishuō, rèrè-nàonào de dà jiātíng cái shì zuì xìngfú de jiātíng."
  }
+};
+var trucQuanData = {
+ "anhMo": {
+  "src": "/images/hsk4v3/bai-12/anh/ao-len.webp",
+  "w": 720,
+  "h": 540,
+  "chu": "Bài khoá 1: Dương Đồng Lạc và vợ đi trung tâm thương mại mua áo len cho bố mẹ — cuối năm cửa hàng đang giảm giá 30%. Em đã bao giờ chọn quà cho bố mẹ chưa? Em sẽ chọn gì?",
+  "zh": "毛衣",
+  "py": "máoyī",
+  "vn": "áo len"
+ },
+ "khoiDong": {
+  "de": "看图配对 — Nhìn 4 ảnh, ghép mỗi ảnh với TỪ MỚI và TỪ HAY ĐI KÈM với nó (thẻ hàng thứ hai, đều là từ trong bài). Chạm một thẻ bên dưới rồi chạm vào ảnh (hoặc chạm ảnh trước).",
+  "vi": [
+   {
+    "zh": "脱",
+    "py": "tuō",
+    "vn": "cởi (quần áo, giày, mũ)"
+   },
+   {
+    "zh": "闻",
+    "py": "wén",
+    "vn": "ngửi"
+   },
+   {
+    "zh": "回",
+    "py": "huí",
+    "vn": "về"
+   },
+   {
+    "zh": "年底",
+    "py": "niándǐ",
+    "vn": "cuối năm"
+   }
+  ],
+  "nhanTen": "Từ mới",
+  "nhanVi": "Từ đi kèm",
+  "mon": [
+   {
+    "src": "/images/hsk4v3/bai-12/anh/ao-len.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "毛衣",
+    "py": "máoyī",
+    "vn": "áo len",
+    "vi": [
+     "脱"
+    ],
+    "giai": "Chiếc áo len đan tay treo trên móc. Vào nhà ấm thì 脱毛衣 (cởi áo len), ra ngoài lạnh thì 穿毛衣. Trong bài, bé Tiểu Minh nổi nóng với bà chỉ vì chuyện 脱、挂衣服."
+   },
+   {
+    "src": "/images/hsk4v3/bai-12/anh/mui.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "鼻子",
+    "py": "bízi",
+    "vn": "mũi",
+    "vi": [
+     "闻"
+    ],
+    "giai": "Cái mũi của chú chó — dùng mũi để 闻 (ngửi). Bài khoá 4: Lâm Tĩnh Tĩnh 闻到 mùi canh gà quen thuộc từ nhỏ, 鼻子还是酸了 (sống mũi cay cay, muốn khóc)."
+   },
+   {
+    "src": "/images/hsk4v3/bai-12/anh/que.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "老家",
+    "py": "lǎojiā",
+    "vn": "quê, quê nhà",
+    "vi": [
+     "回"
+    ],
+    "giai": "Một làng quê yên bình. 回老家 = về quê. Dương Đồng Lạc 老家在上海, ở xa bố mẹ nhưng 条件允许时 lại về thăm."
+   },
+   {
+    "src": "/images/hsk4v3/bai-12/anh/giam-gia.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "打折",
+    "py": "dǎzhé",
+    "vn": "giảm giá",
+    "vi": [
+     "年底"
+    ],
+    "giai": "Phố mua sắm ở Trường Sa treo biển “打折” (giảm giá). Bài khoá 1: cô bán hàng nói 我们店正好年底有活动，全场打七折 — cuối năm cả cửa hàng giảm 30%."
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-12/anh/ao-len.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "一件厚毛衣 · một chiếc áo len dày"
+    }
+   ],
+   "tu": [
+    {
+     "i": 0,
+     "zh": "毛衣",
+     "py": "máoyī",
+     "pos": "Danh từ",
+     "vn": "áo len",
+     "hv": "mao y",
+     "cum": [
+      {
+       "zh": "一件毛衣",
+       "py": "yí jiàn máoyī",
+       "vn": "một chiếc áo len"
+      },
+      {
+       "zh": "给妈妈买毛衣",
+       "py": "gěi māma mǎi máoyī",
+       "vn": "mua áo len cho mẹ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "天气越来越冷了，妈妈给我买了一件厚毛衣。",
+       "py": "Tiānqì yuèláiyuè lěng le, māma gěi wǒ mǎi le yí jiàn hòu máoyī.",
+       "vn": "Trời ngày càng lạnh, mẹ mua cho tôi một chiếc áo len dày."
+      },
+      {
+       "zh": "外面下雪了，出门的时候别忘了穿毛衣。",
+       "py": "Wàimian xià xuě le, chūmén de shíhou bié wàng le chuān máoyī.",
+       "vn": "Bên ngoài tuyết rơi rồi, lúc ra ngoài đừng quên mặc áo len."
+      }
+     ]
+    },
+    {
+     "i": 40,
+     "zh": "暖",
+     "py": "nuǎn",
+     "pos": "Tính từ",
+     "vn": "ấm, ấm áp",
+     "hv": "noãn",
+     "cum": [
+      {
+       "zh": "暖暖的",
+       "py": "nuǎnnuan de",
+       "vn": "ấm áp"
+      },
+      {
+       "zh": "温暖",
+       "py": "wēnnuǎn",
+       "vn": "ấm áp"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "收到父母寄来的毛衣，我心里暖暖的。",
+       "py": "Shōudào fùmǔ jìlái de máoyī, wǒ xīnli nuǎnnuan de.",
+       "vn": "Nhận được chiếc áo len bố mẹ gửi đến, trong lòng tôi ấm áp."
+      },
+      {
+       "zh": "天气暖了，公园里散步的人越来越多。",
+       "py": "Tiānqì nuǎn le, gōngyuán lǐ sànbù de rén yuèláiyuè duō.",
+       "vn": "Trời ấm lên rồi, người đi dạo trong công viên ngày càng đông."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 1,
+     "zh": "样子",
+     "py": "yàngzi",
+     "pos": "Danh từ",
+     "vn": "kiểu dáng, kiểu; dáng vẻ",
+     "hv": "dạng tử",
+     "cum": [
+      {
+       "zh": "衣服的样子",
+       "py": "yīfu de yàngzi",
+       "vn": "kiểu dáng quần áo"
+      },
+      {
+       "zh": "看样子",
+       "py": "kàn yàngzi",
+       "vn": "xem ra, trông có vẻ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "看他的样子，今天心情不怎么好。",
+       "py": "Kàn tā de yàngzi, jīntiān xīnqíng bù zěnme hǎo.",
+       "vn": "Nhìn dáng vẻ của cậu ấy thì hôm nay tâm trạng không tốt lắm."
+      },
+      {
+       "zh": "这双鞋样子好看，穿着也很舒服。",
+       "py": "Zhè shuāng xié yàngzi hǎokàn, chuān zhe yě hěn shūfu.",
+       "vn": "Đôi giày này kiểu dáng đẹp, đi vào cũng rất thoải mái."
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "zh": "适合",
+     "py": "shìhé",
+     "pos": "Động từ",
+     "vn": "hợp với, phù hợp với",
+     "hv": "thích hợp",
+     "cum": [
+      {
+       "zh": "适合老年人",
+       "py": "shìhé lǎoniánrén",
+       "vn": "hợp với người già"
+      },
+      {
+       "zh": "适合穿",
+       "py": "shìhé chuān",
+       "vn": "hợp để mặc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个工作既轻松又离家近，很适合你。",
+       "py": "Zhège gōngzuò jì qīngsōng yòu lí jiā jìn, hěn shìhé nǐ.",
+       "vn": "Công việc này vừa nhẹ nhàng vừa gần nhà, rất hợp với bạn."
+      },
+      {
+       "zh": "这个公园很安静，特别适合老年人散步。",
+       "py": "Zhège gōngyuán hěn ānjìng, tèbié shìhé lǎoniánrén sànbù.",
+       "vn": "Công viên này rất yên tĩnh, đặc biệt hợp cho người cao tuổi đi dạo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 3,
+     "zh": "售货员",
+     "py": "shòuhuòyuán",
+     "pos": "Danh từ",
+     "vn": "nhân viên bán hàng",
+     "hv": "thụ hóa viên",
+     "cum": [
+      {
+       "zh": "问售货员",
+       "py": "wèn shòuhuòyuán",
+       "vn": "hỏi nhân viên bán hàng"
+      },
+      {
+       "zh": "热情的售货员",
+       "py": "rèqíng de shòuhuòyuán",
+       "vn": "nhân viên bán hàng nhiệt tình"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这家店的售货员很热情，有任何问题都可以问她们。",
+       "py": "Zhè jiā diàn de shòuhuòyuán hěn rèqíng, yǒu rènhé wèntí dōu kěyǐ wèn tāmen.",
+       "vn": "Nhân viên bán hàng của cửa hàng này rất nhiệt tình, có bất kỳ thắc mắc nào cũng có thể hỏi họ."
+      },
+      {
+       "zh": "我问售货员有没有大一点儿的，她马上去帮我找了。",
+       "py": "Wǒ wèn shòuhuòyuán yǒu méiyǒu dà yìdiǎnr de, tā mǎshàng qù bāng wǒ zhǎo le.",
+       "vn": "Tôi hỏi cô bán hàng có cỡ lớn hơn không, cô ấy lập tức đi tìm giúp tôi."
+      }
+     ]
+    },
+    {
+     "i": 4,
+     "zh": "质量",
+     "py": "zhìliàng",
+     "pos": "Danh từ",
+     "vn": "chất lượng",
+     "hv": "chất lượng",
+     "cum": [
+      {
+       "zh": "提高质量",
+       "py": "tígāo zhìliàng",
+       "vn": "nâng cao chất lượng"
+      },
+      {
+       "zh": "质量问题",
+       "py": "zhìliàng wèntí",
+       "vn": "vấn đề chất lượng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这家店的东西不仅便宜，而且质量也不错。",
+       "py": "Zhè jiā diàn de dōngxi bùjǐn piányi, érqiě zhìliàng yě búcuò.",
+       "vn": "Đồ ở cửa hàng này không những rẻ mà chất lượng cũng không tệ."
+      },
+      {
+       "zh": "这台电脑才用了一个月就坏了，质量太差了。",
+       "py": "Zhè tái diànnǎo cái yòng le yí gè yuè jiù huài le, zhìliàng tài chà le.",
+       "vn": "Cái máy tính này mới dùng một tháng đã hỏng, chất lượng tệ quá."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-12/anh/giam-gia.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "商店打折 · cửa hàng giảm giá"
+    }
+   ],
+   "tu": [
+    {
+     "i": 6,
+     "zh": "年底",
+     "py": "niándǐ",
+     "pos": "Danh từ",
+     "vn": "cuối năm",
+     "hv": "niên để",
+     "cum": [
+      {
+       "zh": "今年年底",
+       "py": "jīnnián niándǐ",
+       "vn": "cuối năm nay"
+      },
+      {
+       "zh": "到了年底",
+       "py": "dào le niándǐ",
+       "vn": "đến cuối năm"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "一到年底，公司就特别忙，大家都得加班。",
+       "py": "Yí dào niándǐ, gōngsī jiù tèbié máng, dàjiā dōu děi jiābān.",
+       "vn": "Cứ đến cuối năm là công ty đặc biệt bận, mọi người đều phải tăng ca."
+      },
+      {
+       "zh": "今年年底我打算带父母去南方旅游。",
+       "py": "Jīnnián niándǐ wǒ dǎsuàn dài fùmǔ qù nánfāng lǚyóu.",
+       "vn": "Cuối năm nay tôi định đưa bố mẹ đi du lịch miền Nam."
+      }
+     ]
+    },
+    {
+     "i": 8,
+     "zh": "打折",
+     "py": "dǎzhé",
+     "pos": "Động từ",
+     "vn": "giảm giá",
+     "hv": "đả chiết",
+     "cum": [
+      {
+       "zh": "打七折",
+       "py": "dǎ qī zhé",
+       "vn": "giảm 30%"
+      },
+      {
+       "zh": "不打折",
+       "py": "bù dǎzhé",
+       "vn": "không giảm giá"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "商场年底打折的时候，我陪妈妈去买了一件大衣。",
+       "py": "Shāngchǎng niándǐ dǎzhé de shíhou, wǒ péi māma qù mǎi le yí jiàn dàyī.",
+       "vn": "Lúc trung tâm thương mại giảm giá cuối năm, tôi đi cùng mẹ mua một chiếc áo khoác dày."
+      },
+      {
+       "zh": "这家店的衣服从来不打折，可是质量特别好。",
+       "py": "Zhè jiā diàn de yīfu cónglái bù dǎzhé, kěshì zhìliàng tèbié hǎo.",
+       "vn": "Quần áo cửa hàng này chưa bao giờ giảm giá, nhưng chất lượng cực tốt."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 7,
+     "zh": "全",
+     "py": "quán",
+     "pos": "Tính từ / Phó từ",
+     "vn": "toàn bộ, cả; đều, hoàn toàn",
+     "hv": "toàn",
+     "cum": [
+      {
+       "zh": "全家",
+       "py": "quánjiā",
+       "vn": "cả nhà"
+      },
+      {
+       "zh": "全都",
+       "py": "quán dōu",
+       "vn": "tất cả đều"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "春节的时候，我们全家都回老家过年。",
+       "py": "Chūnjié de shíhou, wǒmen quánjiā dōu huí lǎojiā guònián.",
+       "vn": "Dịp Tết, cả nhà chúng tôi đều về quê ăn Tết."
+      },
+      {
+       "zh": "你说的这些我全都记下来了。",
+       "py": "Nǐ shuō de zhèxiē wǒ quán dōu jì xiàlai le.",
+       "vn": "Những gì bạn nói tôi đều ghi lại hết rồi."
+      }
+     ]
+    },
+    {
+     "i": 9,
+     "zh": "值",
+     "py": "zhí",
+     "pos": "Tính từ / Động từ",
+     "vn": "đáng (giá); đáng để",
+     "hv": "trị",
+     "cum": [
+      {
+       "zh": "挺值的",
+       "py": "tǐng zhí de",
+       "vn": "rất đáng"
+      },
+      {
+       "zh": "不值",
+       "py": "bù zhí",
+       "vn": "không đáng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "看到父母这么高兴，我觉得花多少钱都值了。",
+       "py": "Kàndào fùmǔ zhème gāoxìng, wǒ juéde huā duōshao qián dōu zhí le.",
+       "vn": "Thấy bố mẹ vui như vậy, tôi thấy tiêu bao nhiêu tiền cũng đáng."
+      },
+      {
+       "zh": "这本书虽然有点儿贵，但是内容很丰富，挺值的。",
+       "py": "Zhè běn shū suīrán yǒudiǎnr guì, dànshì nèiróng hěn fēngfù, tǐng zhí de.",
+       "vn": "Cuốn sách này tuy hơi đắt nhưng nội dung rất phong phú, khá đáng tiền."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 11,
+     "zh": "期",
+     "py": "qī",
+     "pos": "Lượng từ",
+     "vn": "kỳ, khóa, đợt (lượng từ)",
+     "hv": "kỳ",
+     "cum": [
+      {
+       "zh": "这期杂志",
+       "py": "zhè qī zázhì",
+       "vn": "số tạp chí kỳ này"
+      },
+      {
+       "zh": "第三期",
+       "py": "dì sān qī",
+       "vn": "kỳ thứ ba"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这期杂志有一篇文章是关于家庭教育的。",
+       "py": "Zhè qī zázhì yǒu yì piān wénzhāng shì guānyú jiātíng jiàoyù de.",
+       "vn": "Số tạp chí kỳ này có một bài viết về giáo dục gia đình."
+      },
+      {
+       "zh": "这期节目请来了一位很有名的律师。",
+       "py": "Zhè qī jiémù qǐnglái le yí wèi hěn yǒumíng de lǜshī.",
+       "vn": "Chương trình kỳ này mời được một vị luật sư rất nổi tiếng."
+      }
+     ]
+    },
+    {
+     "i": 12,
+     "zh": "听力",
+     "py": "tīnglì",
+     "pos": "Danh từ",
+     "vn": "thính lực, khả năng nghe; (môn) nghe",
+     "hv": "thính lực",
+     "cum": [
+      {
+       "zh": "听力考试",
+       "py": "tīnglì kǎoshì",
+       "vn": "thi nghe"
+      },
+      {
+       "zh": "练习听力",
+       "py": "liànxí tīnglì",
+       "vn": "luyện nghe"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "爷爷年纪大了，听力不太好，跟他说话要大声一点儿。",
+       "py": "Yéye niánjì dà le, tīnglì bú tài hǎo, gēn tā shuōhuà yào dàshēng yìdiǎnr.",
+       "vn": "Ông đã lớn tuổi, tai nghe không tốt lắm, nói chuyện với ông phải nói to một chút."
+      },
+      {
+       "zh": "为了提高听力，我每天都听半个小时中文新闻。",
+       "py": "Wèile tígāo tīnglì, wǒ měitiān dōu tīng bàn gè xiǎoshí Zhōngwén xīnwén.",
+       "vn": "Để nâng cao khả năng nghe, ngày nào tôi cũng nghe nửa tiếng tin tức tiếng Trung."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 13,
+     "zh": "烦",
+     "py": "fán",
+     "pos": "Tính từ / Động từ",
+     "vn": "bực bội, phiền muộn; làm phiền",
+     "hv": "phiền",
+     "cum": [
+      {
+       "zh": "有点儿烦",
+       "py": "yǒudiǎnr fán",
+       "vn": "hơi bực bội"
+      },
+      {
+       "zh": "烦死了",
+       "py": "fán sǐ le",
+       "vn": "bực chết đi được"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "昨天我的银行卡丢了，我现在心里很烦。",
+       "py": "Zuótiān wǒ de yínhángkǎ diū le, wǒ xiànzài xīnli hěn fán.",
+       "vn": "Hôm qua tôi làm mất thẻ ngân hàng, giờ trong lòng rất bực bội."
+      },
+      {
+       "zh": "外面一直有人大声说话，我听得很烦。",
+       "py": "Wàimian yìzhí yǒurén dàshēng shuōhuà, wǒ tīng de hěn fán.",
+       "vn": "Bên ngoài cứ có người nói to, tôi nghe mà bực cả mình."
+      }
+     ]
+    },
+    {
+     "i": 16,
+     "zh": "脾气",
+     "py": "píqi",
+     "pos": "Danh từ",
+     "vn": "tính khí; cơn nóng giận",
+     "hv": "tì khí",
+     "cum": [
+      {
+       "zh": "发脾气",
+       "py": "fā píqi",
+       "vn": "nổi nóng"
+      },
+      {
+       "zh": "对他发脾气",
+       "py": "duì tā fā píqi",
+       "vn": "nổi nóng với anh ấy"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我爸爸脾气特别好，从来没对我们发过脾气。",
+       "py": "Wǒ bàba píqi tèbié hǎo, cónglái méi duì wǒmen fā guò píqi.",
+       "vn": "Bố tôi tính rất hiền, chưa bao giờ nổi nóng với chúng tôi."
+      },
+      {
+       "zh": "心里烦的时候，也不应该对家人发脾气。",
+       "py": "Xīnli fán de shíhou, yě bú yīnggāi duì jiārén fā píqi.",
+       "vn": "Lúc trong lòng bực bội cũng không nên nổi nóng với người nhà."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 14,
+     "zh": "脱",
+     "py": "tuō",
+     "pos": "Động từ",
+     "vn": "cởi (quần áo, giày, mũ)",
+     "hv": "thoát",
+     "cum": [
+      {
+       "zh": "脱衣服",
+       "py": "tuō yīfu",
+       "vn": "cởi quần áo"
+      },
+      {
+       "zh": "把外套脱了",
+       "py": "bǎ wàitào tuō le",
+       "vn": "cởi áo khoác ra"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "进门以前，请把鞋脱了。",
+       "py": "Jìn mén yǐqián, qǐng bǎ xié tuō le.",
+       "vn": "Trước khi vào nhà, xin hãy cởi giày ra."
+      },
+      {
+       "zh": "房间里太热了，我把毛衣脱了下来。",
+       "py": "Fángjiān lǐ tài rè le, wǒ bǎ máoyī tuō le xiàlai.",
+       "vn": "Trong phòng nóng quá, tôi cởi áo len ra."
+      }
+     ]
+    },
+    {
+     "i": 15,
+     "zh": "挂",
+     "py": "guà",
+     "pos": "Động từ",
+     "vn": "treo, móc",
+     "hv": "quải",
+     "cum": [
+      {
+       "zh": "挂衣服",
+       "py": "guà yīfu",
+       "vn": "treo quần áo"
+      },
+      {
+       "zh": "挂在墙上",
+       "py": "guà zài qiáng shàng",
+       "vn": "treo trên tường"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "奶奶把我的毛衣挂在了门后面。",
+       "py": "Nǎinai bǎ wǒ de máoyī guà zài le mén hòumian.",
+       "vn": "Bà treo áo len của tôi ở sau cửa."
+      },
+      {
+       "zh": "他还没说完，我就把电话挂了。",
+       "py": "Tā hái méi shuōwán, wǒ jiù bǎ diànhuà guà le.",
+       "vn": "Anh ấy còn chưa nói xong, tôi đã cúp máy rồi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 18,
+     "zh": "批评",
+     "py": "pīpíng",
+     "pos": "Động từ",
+     "vn": "phê bình, trách mắng",
+     "hv": "phê bình",
+     "cum": [
+      {
+       "zh": "被老师批评",
+       "py": "bèi lǎoshī pīpíng",
+       "vn": "bị thầy phê bình"
+      },
+      {
+       "zh": "批评得对",
+       "py": "pīpíng de duì",
+       "vn": "phê bình đúng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他上课总是迟到，被老师批评了。",
+       "py": "Tā shàngkè zǒngshì chídào, bèi lǎoshī pīpíng le.",
+       "vn": "Cậu ấy lên lớp hay đến muộn nên bị thầy giáo phê bình."
+      },
+      {
+       "zh": "妈妈批评我的时候，我知道她是为我好。",
+       "py": "Māma pīpíng wǒ de shíhou, wǒ zhīdao tā shì wèi wǒ hǎo.",
+       "vn": "Lúc mẹ phê bình tôi, tôi biết mẹ làm vậy là vì muốn tốt cho tôi."
+      }
+     ]
+    },
+    {
+     "i": 19,
+     "zh": "道歉",
+     "py": "dàoqiàn",
+     "pos": "Động từ",
+     "vn": "xin lỗi",
+     "hv": "đạo khiểm",
+     "cum": [
+      {
+       "zh": "向奶奶道歉",
+       "py": "xiàng nǎinai dàoqiàn",
+       "vn": "xin lỗi bà"
+      },
+      {
+       "zh": "跟他道个歉",
+       "py": "gēn tā dào gè qiàn",
+       "vn": "xin lỗi anh ấy một tiếng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这件事是我做错了，我应该向你道歉。",
+       "py": "Zhè jiàn shì shì wǒ zuòcuò le, wǒ yīnggāi xiàng nǐ dàoqiàn.",
+       "vn": "Việc này là tôi làm sai, tôi nên xin lỗi bạn."
+      },
+      {
+       "zh": "你说错了话，就应该马上向她道歉。",
+       "py": "Nǐ shuōcuò le huà, jiù yīnggāi mǎshàng xiàng tā dàoqiàn.",
+       "vn": "Bạn nói sai thì nên lập tức xin lỗi cô ấy."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 17,
+     "zh": "伤心",
+     "py": "shāngxīn",
+     "pos": "Tính từ",
+     "vn": "đau lòng, buồn",
+     "hv": "thương tâm",
+     "cum": [
+      {
+       "zh": "别伤心",
+       "py": "bié shāngxīn",
+       "vn": "đừng buồn"
+      },
+      {
+       "zh": "让人伤心",
+       "py": "ràng rén shāngxīn",
+       "vn": "khiến người ta đau lòng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "听说小狗丢了，妹妹伤心地哭了一个晚上。",
+       "py": "Tīngshuō xiǎogǒu diū le, mèimei shāngxīn de kū le yí gè wǎnshang.",
+       "vn": "Nghe nói chú chó con bị lạc, em gái buồn khóc cả buổi tối."
+      },
+      {
+       "zh": "这次比赛我们没拿到第一，大家都很伤心。",
+       "py": "Zhè cì bǐsài wǒmen méi nádào dì yī, dàjiā dōu hěn shāngxīn.",
+       "vn": "Trận đấu lần này chúng tôi không giành được hạng nhất, mọi người đều rất buồn."
+      }
+     ]
+    },
+    {
+     "i": 35,
+     "zh": "冷静",
+     "py": "lěngjìng",
+     "pos": "Tính từ",
+     "vn": "điềm tĩnh, bình tĩnh",
+     "hv": "lãnh tĩnh",
+     "cum": [
+      {
+       "zh": "冷静下来",
+       "py": "lěngjìng xiàlai",
+       "vn": "bình tĩnh lại"
+      },
+      {
+       "zh": "冷静地想一想",
+       "py": "lěngjìng de xiǎng yi xiǎng",
+       "vn": "bình tĩnh suy nghĩ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这位护士工作认真，最大的优点是遇到任何事情都很冷静。",
+       "py": "Zhè wèi hùshi gōngzuò rènzhēn, zuìdà de yōudiǎn shì yùdào rènhé shìqing dōu hěn lěngjìng.",
+       "vn": "Cô y tá này làm việc chăm chỉ, ưu điểm lớn nhất là gặp bất cứ chuyện gì cũng rất bình tĩnh."
+      },
+      {
+       "zh": "你先冷静一下，我们再好好儿谈谈。",
+       "py": "Nǐ xiān lěngjìng yíxià, wǒmen zài hǎohāor tántan.",
+       "vn": "Bạn bình tĩnh lại đã, rồi chúng ta nói chuyện đàng hoàng."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-12/anh/que.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "回老家 · về quê"
+    }
+   ],
+   "tu": [
+    {
+     "i": 20,
+     "zh": "老家",
+     "py": "lǎojiā",
+     "pos": "Danh từ",
+     "vn": "quê, quê nhà",
+     "hv": "lão gia",
+     "cum": [
+      {
+       "zh": "回老家",
+       "py": "huí lǎojiā",
+       "vn": "về quê"
+      },
+      {
+       "zh": "老家的菜",
+       "py": "lǎojiā de cài",
+       "vn": "món ăn quê nhà"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "每年春节，我都要回老家看爷爷奶奶。",
+       "py": "Měinián Chūnjié, wǒ dōu yào huí lǎojiā kàn yéye nǎinai.",
+       "vn": "Tết năm nào tôi cũng về quê thăm ông bà."
+      },
+      {
+       "zh": "我已经三年没回老家了，很想那里的家人。",
+       "py": "Wǒ yǐjīng sān nián méi huí lǎojiā le, hěn xiǎng nàli de jiārén.",
+       "vn": "Tôi đã ba năm không về quê, rất nhớ người thân ở đó."
+      }
+     ]
+    },
+    {
+     "i": 38,
+     "zh": "城",
+     "py": "chéng",
+     "pos": "Danh từ",
+     "vn": "thành phố, thành, phố",
+     "hv": "thành",
+     "cum": [
+      {
+       "zh": "城里",
+       "py": "chéng lǐ",
+       "vn": "trong thành phố"
+      },
+      {
+       "zh": "进城",
+       "py": "jìn chéng",
+       "vn": "lên phố"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "爷爷奶奶住在城外，周末我们常开车去看他们。",
+       "py": "Yéye nǎinai zhù zài chéng wài, zhōumò wǒmen cháng kāichē qù kàn tāmen.",
+       "vn": "Ông bà sống ở ngoại thành, cuối tuần chúng tôi hay lái xe đi thăm ông bà."
+      },
+      {
+       "zh": "我奶奶住在老家，很少进城。",
+       "py": "Wǒ nǎinai zhù zài lǎojiā, hěn shǎo jìn chéng.",
+       "vn": "Bà tôi sống ở quê, rất ít khi lên phố."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 21,
+     "zh": "自",
+     "py": "zì",
+     "pos": "Giới từ",
+     "vn": "từ (khi), kể từ",
+     "hv": "tự",
+     "cum": [
+      {
+       "zh": "自毕业后",
+       "py": "zì bìyè hòu",
+       "vn": "từ sau khi tốt nghiệp"
+      },
+      {
+       "zh": "自那以后",
+       "py": "zì nà yǐhòu",
+       "vn": "từ đó về sau"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他自2006年就离开了老家，在上海读大学。",
+       "py": "Tā zì 2006 nián jiù líkāi le lǎojiā, zài Shànghǎi dú dàxué.",
+       "vn": "Anh ấy từ năm 2006 đã rời quê, học đại học ở Thượng Hải."
+      },
+      {
+       "zh": "自上大学以后，我每年只回家两次。",
+       "py": "Zì shàng dàxué yǐhòu, wǒ měinián zhǐ huíjiā liǎng cì.",
+       "vn": "Từ khi lên đại học, mỗi năm tôi chỉ về nhà hai lần."
+      }
+     ]
+    },
+    {
+     "i": 31,
+     "zh": "待",
+     "py": "dāi",
+     "pos": "Động từ",
+     "vn": "ở, ở lại (một nơi)",
+     "hv": "đãi",
+     "cum": [
+      {
+       "zh": "在家待着",
+       "py": "zài jiā dāi zhe",
+       "vn": "ở nhà"
+      },
+      {
+       "zh": "待一会儿",
+       "py": "dāi yíhuìr",
+       "vn": "ở lại một lát"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "周末我不喜欢在家待着，更喜欢出去走走。",
+       "py": "Zhōumò wǒ bù xǐhuan zài jiā dāi zhe, gèng xǐhuan chūqu zǒuzou.",
+       "vn": "Cuối tuần tôi không thích ở nhà, thích ra ngoài đi dạo hơn."
+      },
+      {
+       "zh": "下雨了，我们就在家里待着吧。",
+       "py": "Xiàyǔ le, wǒmen jiù zài jiāli dāi zhe ba.",
+       "vn": "Trời mưa rồi, chúng ta cứ ở nhà thôi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 37,
+     "zh": "父亲",
+     "py": "fùqīn",
+     "pos": "Danh từ",
+     "vn": "cha, bố, phụ thân",
+     "hv": "phụ thân",
+     "cum": [
+      {
+       "zh": "父亲节",
+       "py": "fùqīnjié",
+       "vn": "Ngày của Bố"
+      },
+      {
+       "zh": "像父亲一样",
+       "py": "xiàng fùqīn yíyàng",
+       "vn": "giống như bố"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我父亲是一名医生，工作很忙，但总是抽时间陪我们。",
+       "py": "Wǒ fùqīn shì yì míng yīshēng, gōngzuò hěn máng, dàn zǒngshì chōu shíjiān péi wǒmen.",
+       "vn": "Bố tôi là bác sĩ, công việc rất bận nhưng luôn dành thời gian ở bên chúng tôi."
+      },
+      {
+       "zh": "父亲平时很少说话，可是很关心我们。",
+       "py": "Fùqīn píngshí hěn shǎo shuōhuà, kěshì hěn guānxīn wǒmen.",
+       "vn": "Bố tôi ngày thường ít nói, nhưng rất quan tâm chúng tôi."
+      }
+     ]
+    },
+    {
+     "i": 30,
+     "zh": "母亲",
+     "py": "mǔqīn",
+     "pos": "Danh từ",
+     "vn": "mẹ, mẫu thân",
+     "hv": "mẫu thân",
+     "cum": [
+      {
+       "zh": "母亲节",
+       "py": "mǔqīnjié",
+       "vn": "Ngày của Mẹ"
+      },
+      {
+       "zh": "照顾母亲",
+       "py": "zhàogu mǔqīn",
+       "vn": "chăm sóc mẹ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这次母亲专门做了林静静最爱喝的鸡汤。",
+       "py": "Zhè cì mǔqīn zhuānmén zuò le Lín Jìngjìng zuì ài hē de jītāng.",
+       "vn": "Lần này mẹ đặc biệt nấu món canh gà mà Lâm Tĩnh Tĩnh thích uống nhất."
+      },
+      {
+       "zh": "母亲节那天，我给妈妈买了一些花。",
+       "py": "Mǔqīnjié nàtiān, wǒ gěi māma mǎi le yìxiē huā.",
+       "vn": "Hôm Ngày của Mẹ, tôi mua tặng mẹ ít hoa."
+      }
+     ]
+    },
+    {
+     "i": 22,
+     "zh": "父母",
+     "py": "fùmǔ",
+     "pos": "Danh từ",
+     "vn": "bố mẹ, cha mẹ",
+     "hv": "phụ mẫu",
+     "cum": [
+      {
+       "zh": "照顾父母",
+       "py": "zhàogu fùmǔ",
+       "vn": "chăm sóc bố mẹ"
+      },
+      {
+       "zh": "和父母商量",
+       "py": "hé fùmǔ shāngliang",
+       "vn": "bàn bạc với bố mẹ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "无论工作多忙，我们都应该常给父母打电话。",
+       "py": "Wúlùn gōngzuò duō máng, wǒmen dōu yīnggāi cháng gěi fùmǔ dǎdiànhuà.",
+       "vn": "Dù công việc bận đến đâu, chúng ta cũng nên thường xuyên gọi điện cho bố mẹ."
+      },
+      {
+       "zh": "我毕业以后想回老家工作，这样可以待在父母身边。",
+       "py": "Wǒ bìyè yǐhòu xiǎng huí lǎojiā gōngzuò, zhèyàng kěyǐ dāi zài fùmǔ shēnbiān.",
+       "vn": "Tôi tốt nghiệp xong muốn về quê làm việc, như vậy có thể ở bên cạnh bố mẹ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 23,
+     "zh": "父子",
+     "py": "fùzǐ",
+     "pos": "Danh từ",
+     "vn": "cha con (cha và con trai)",
+     "hv": "phụ tử",
+     "cum": [
+      {
+       "zh": "父子关系",
+       "py": "fùzǐ guānxi",
+       "vn": "quan hệ cha con"
+      },
+      {
+       "zh": "父子俩",
+       "py": "fùzǐ liǎ",
+       "vn": "hai cha con"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "周末父子俩经常一起去公园跑步。",
+       "py": "Zhōumò fùzǐ liǎ jīngcháng yìqǐ qù gōngyuán pǎobù.",
+       "vn": "Cuối tuần hai cha con thường cùng nhau chạy bộ ở công viên."
+      },
+      {
+       "zh": "他们父子俩长得很像，一看就知道是一家人。",
+       "py": "Tāmen fùzǐ liǎ zhǎng de hěn xiàng, yí kàn jiù zhīdao shì yì jiārén.",
+       "vn": "Hai cha con họ trông rất giống nhau, nhìn là biết người một nhà."
+      }
+     ]
+    },
+    {
+     "i": 24,
+     "zh": "母子",
+     "py": "mǔzǐ",
+     "pos": "Danh từ",
+     "vn": "mẹ con (mẹ và con trai)",
+     "hv": "mẫu tử",
+     "cum": [
+      {
+       "zh": "母子俩",
+       "py": "mǔzǐ liǎ",
+       "vn": "hai mẹ con"
+      },
+      {
+       "zh": "母子之间",
+       "py": "mǔzǐ zhījiān",
+       "vn": "giữa mẹ và con"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "母子俩一边做饭，一边聊天，非常开心。",
+       "py": "Mǔzǐ liǎ yìbiān zuòfàn, yìbiān liáotiān, fēicháng kāixīn.",
+       "vn": "Hai mẹ con vừa nấu cơm vừa trò chuyện, rất vui vẻ."
+      },
+      {
+       "zh": "母子之间有什么话都可以说出来。",
+       "py": "Mǔzǐ zhījiān yǒu shénme huà dōu kěyǐ shuō chūlai.",
+       "vn": "Giữa mẹ và con, có điều gì cũng có thể nói ra."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 26,
+     "zh": "条件",
+     "py": "tiáojiàn",
+     "pos": "Danh từ",
+     "vn": "điều kiện",
+     "hv": "điều kiện",
+     "cum": [
+      {
+       "zh": "生活条件",
+       "py": "shēnghuó tiáojiàn",
+       "vn": "điều kiện sống"
+      },
+      {
+       "zh": "工作条件",
+       "py": "gōngzuò tiáojiàn",
+       "vn": "điều kiện làm việc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这几年家里的生活条件越来越好了。",
+       "py": "Zhè jǐ nián jiāli de shēnghuó tiáojiàn yuèláiyuè hǎo le.",
+       "vn": "Mấy năm nay điều kiện sống của gia đình ngày càng tốt hơn."
+      },
+      {
+       "zh": "这家公司的工作条件很好，可是离我家太远了。",
+       "py": "Zhè jiā gōngsī de gōngzuò tiáojiàn hěn hǎo, kěshì lí wǒ jiā tài yuǎn le.",
+       "vn": "Điều kiện làm việc của công ty này rất tốt, nhưng xa nhà tôi quá."
+      }
+     ]
+    },
+    {
+     "i": 27,
+     "zh": "允许",
+     "py": "yǔnxǔ",
+     "pos": "Động từ",
+     "vn": "cho phép",
+     "hv": "doãn hứa",
+     "cum": [
+      {
+       "zh": "不允许",
+       "py": "bù yǔnxǔ",
+       "vn": "không cho phép"
+      },
+      {
+       "zh": "允许他参加",
+       "py": "yǔnxǔ tā cānjiā",
+       "vn": "cho phép anh ấy tham gia"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我们换条路走吧，前面那个路口不允许右转。",
+       "py": "Wǒmen huàn tiáo lù zǒu ba, qiánmian nàge lùkǒu bù yǔnxǔ yòu zhuǎn.",
+       "vn": "Chúng ta đi đường khác đi, ngã tư phía trước không cho phép rẽ phải."
+      },
+      {
+       "zh": "妈妈不允许我晚上十点以后玩手机。",
+       "py": "Māma bù yǔnxǔ wǒ wǎnshang shí diǎn yǐhòu wán shǒujī.",
+       "vn": "Mẹ không cho phép tôi chơi điện thoại sau mười giờ tối."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-12/anh/mui.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "用鼻子闻 · dùng mũi ngửi"
+    }
+   ],
+   "tu": [
+    {
+     "i": 33,
+     "zh": "闻",
+     "py": "wén",
+     "pos": "Động từ",
+     "vn": "ngửi",
+     "hv": "văn",
+     "cum": [
+      {
+       "zh": "闻到香味",
+       "py": "wéndào xiāngwèi",
+       "vn": "ngửi thấy mùi thơm"
+      },
+      {
+       "zh": "很难闻",
+       "py": "hěn nánwén",
+       "vn": "khó ngửi, hôi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你闻闻，这是什么味道？好香啊！",
+       "py": "Nǐ wénwen, zhè shì shénme wèidào? Hǎo xiāng a!",
+       "vn": "Bạn ngửi thử xem, mùi gì thế này? Thơm quá!"
+      },
+      {
+       "zh": "一进门我就闻到了妈妈做的红烧肉的味道。",
+       "py": "Yí jìn mén wǒ jiù wéndào le māma zuò de hóngshāoròu de wèidào.",
+       "vn": "Vừa vào cửa tôi đã ngửi thấy mùi thịt kho mẹ nấu."
+      }
+     ]
+    },
+    {
+     "i": 36,
+     "zh": "鼻子",
+     "py": "bízi",
+     "pos": "Danh từ",
+     "vn": "mũi",
+     "hv": "tị tử",
+     "cum": [
+      {
+       "zh": "高鼻子",
+       "py": "gāo bízi",
+       "vn": "mũi cao"
+      },
+      {
+       "zh": "用鼻子闻",
+       "py": "yòng bízi wén",
+       "vn": "ngửi bằng mũi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我感冒了，鼻子不舒服，什么味道都闻不到。",
+       "py": "Wǒ gǎnmào le, bízi bù shūfu, shénme wèidào dōu wén bu dào.",
+       "vn": "Tôi bị cảm, mũi khó chịu, mùi gì cũng không ngửi thấy."
+      },
+      {
+       "zh": "小狗的鼻子特别好，很远的东西都能闻到。",
+       "py": "Xiǎogǒu de bízi tèbié hǎo, hěn yuǎn de dōngxi dōu néng wéndào.",
+       "vn": "Mũi của chú chó rất thính, thứ ở rất xa cũng ngửi thấy được."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 34,
+     "zh": "味道",
+     "py": "wèidào",
+     "pos": "Danh từ",
+     "vn": "mùi vị, hương vị",
+     "hv": "vị đạo",
+     "cum": [
+      {
+       "zh": "妈妈的味道",
+       "py": "māma de wèidào",
+       "vn": "hương vị của mẹ"
+      },
+      {
+       "zh": "幸福的味道",
+       "py": "xìngfú de wèidào",
+       "vn": "hương vị hạnh phúc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "当闻到从小就熟悉的味道时，平时冷静的她鼻子还是酸了。",
+       "py": "Dāng wéndào cóng xiǎo jiù shúxi de wèidào shí, píngshí lěngjìng de tā bízi háishi suān le.",
+       "vn": "Khi ngửi thấy mùi vị quen thuộc từ nhỏ, cô vốn ngày thường điềm tĩnh mà sống mũi vẫn cay cay."
+      },
+      {
+       "zh": "这道菜的味道跟我老家的一样。",
+       "py": "Zhè dào cài de wèidào gēn wǒ lǎojiā de yíyàng.",
+       "vn": "Món này có hương vị giống hệt món ở quê tôi."
+      }
+     ]
+    },
+    {
+     "i": 39,
+     "zh": "鲜",
+     "py": "xiān",
+     "pos": "Tính từ",
+     "vn": "(vị) ngọt thanh, ngon; tươi",
+     "hv": "tiên",
+     "cum": [
+      {
+       "zh": "鲜鱼",
+       "py": "xiānyú",
+       "vn": "cá tươi"
+      },
+      {
+       "zh": "新鲜",
+       "py": "xīnxiān",
+       "vn": "tươi mới"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这家饭馆的汤味道特别鲜，每次来我都要点。",
+       "py": "Zhè jiā fànguǎn de tāng wèidào tèbié xiān, měi cì lái wǒ dōu yào diǎn.",
+       "vn": "Canh của quán này vị đặc biệt ngọt thanh, lần nào đến tôi cũng gọi."
+      },
+      {
+       "zh": "这条鱼是早上刚买的，做汤特别鲜。",
+       "py": "Zhè tiáo yú shì zǎoshang gāng mǎi de, zuò tāng tèbié xiān.",
+       "vn": "Con cá này sáng nay mới mua, nấu canh rất ngọt."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 5,
+     "zh": "强",
+     "py": "qiáng",
+     "pos": "Tính từ",
+     "vn": "hơn, tốt hơn; mạnh",
+     "hv": "cường",
+     "cum": [
+      {
+       "zh": "比什么都强",
+       "py": "bǐ shénme dōu qiáng",
+       "vn": "hơn bất cứ thứ gì"
+      },
+      {
+       "zh": "比我强",
+       "py": "bǐ wǒ qiáng",
+       "vn": "giỏi hơn tôi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他的中文水平比我强多了。",
+       "py": "Tā de Zhōngwén shuǐpíng bǐ wǒ qiáng duō le.",
+       "vn": "Trình độ tiếng Trung của anh ấy giỏi hơn tôi nhiều."
+      },
+      {
+       "zh": "她的学习能力很强，一个月就学会了开车。",
+       "py": "Tā de xuéxí nénglì hěn qiáng, yí gè yuè jiù xuéhuì le kāichē.",
+       "vn": "Khả năng học của cô ấy rất tốt, một tháng đã học được lái xe."
+      }
+     ]
+    },
+    {
+     "i": 41,
+     "zh": "勇敢",
+     "py": "yǒnggǎn",
+     "pos": "Tính từ",
+     "vn": "dũng cảm, can đảm",
+     "hv": "dũng cảm",
+     "cum": [
+      {
+       "zh": "很勇敢",
+       "py": "hěn yǒnggǎn",
+       "vn": "rất dũng cảm"
+      },
+      {
+       "zh": "勇敢地说出来",
+       "py": "yǒnggǎn de shuō chūlai",
+       "vn": "dũng cảm nói ra"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个孩子很勇敢，打针的时候一点儿也没哭。",
+       "py": "Zhège háizi hěn yǒnggǎn, dǎzhēn de shíhou yìdiǎnr yě méi kū.",
+       "vn": "Đứa bé này rất dũng cảm, lúc tiêm không khóc chút nào."
+      },
+      {
+       "zh": "你应该勇敢地把自己的想法说出来。",
+       "py": "Nǐ yīnggāi yǒnggǎn de bǎ zìjǐ de xiǎngfǎ shuō chūlai.",
+       "vn": "Bạn nên mạnh dạn nói ra suy nghĩ của mình."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 25,
+     "zh": "无论",
+     "py": "wúlùn",
+     "pos": "Liên từ",
+     "vn": "bất kể, dù … (cũng)",
+     "hv": "vô luận",
+     "cum": [
+      {
+       "zh": "无论是谁",
+       "py": "wúlùn shì shuí",
+       "vn": "dù là ai"
+      },
+      {
+       "zh": "无论刮风还是下雨",
+       "py": "wúlùn guāfēng háishi xiàyǔ",
+       "vn": "dù gió hay mưa"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "无论你遇到什么困难，我都会在你身边。",
+       "py": "Wúlùn nǐ yùdào shénme kùnnan, wǒ dōu huì zài nǐ shēnbiān.",
+       "vn": "Dù em gặp khó khăn gì, anh cũng sẽ ở bên cạnh em."
+      },
+      {
+       "zh": "无论是谁，进门以前都得先脱鞋。",
+       "py": "Wúlùn shì shuí, jìn mén yǐqián dōu děi xiān tuō xié.",
+       "vn": "Bất kể là ai, trước khi vào cửa đều phải cởi giày."
+      }
+     ]
+    },
+    {
+     "i": 28,
+     "zh": "另外",
+     "py": "lìngwài",
+     "pos": "Phó từ / Đại từ / Liên từ",
+     "vn": "riêng, thêm (ngoài ra); khác; ngoài ra",
+     "hv": "lánh ngoại",
+     "cum": [
+      {
+       "zh": "另外一个",
+       "py": "lìngwài yí gè",
+       "vn": "một cái khác"
+      },
+      {
+       "zh": "另外再加",
+       "py": "lìngwài zài jiā",
+       "vn": "ngoài ra thêm"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "请加一碗米饭，另外再加一双筷子。",
+       "py": "Qǐng jiā yì wǎn mǐfàn, lìngwài zài jiā yì shuāng kuàizi.",
+       "vn": "Cho thêm một bát cơm, ngoài ra thêm một đôi đũa nữa."
+      },
+      {
+       "zh": "这个房间太小了，我们另外找一个吧。",
+       "py": "Zhège fángjiān tài xiǎo le, wǒmen lìngwài zhǎo yí gè ba.",
+       "vn": "Phòng này nhỏ quá, chúng ta tìm phòng khác đi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 29,
+     "zh": "卫生",
+     "py": "wèishēng",
+     "pos": "Danh từ / Tính từ",
+     "vn": "vệ sinh; sạch sẽ, hợp vệ sinh",
+     "hv": "vệ sinh",
+     "cum": [
+      {
+       "zh": "打扫卫生",
+       "py": "dǎsǎo wèishēng",
+       "vn": "dọn dẹp vệ sinh"
+      },
+      {
+       "zh": "讲卫生",
+       "py": "jiǎng wèishēng",
+       "vn": "giữ vệ sinh"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这家小饭馆不仅便宜，而且很卫生。",
+       "py": "Zhè jiā xiǎo fànguǎn bùjǐn piányi, érqiě hěn wèishēng.",
+       "vn": "Quán ăn nhỏ này không những rẻ mà còn rất sạch sẽ."
+      },
+      {
+       "zh": "周末我们全家一起打扫卫生。",
+       "py": "Zhōumò wǒmen quánjiā yìqǐ dǎsǎo wèishēng.",
+       "vn": "Cuối tuần cả nhà tôi cùng dọn dẹp vệ sinh."
+      }
+     ]
+    },
+    {
+     "i": 32,
+     "zh": "将",
+     "py": "jiāng",
+     "pos": "Giới từ",
+     "vn": "đem, lấy (= 把, văn viết)",
+     "hv": "tương",
+     "cum": [
+      {
+       "zh": "将材料交给老师",
+       "py": "jiāng cáiliào jiāogěi lǎoshī",
+       "vn": "nộp hồ sơ cho thầy"
+      },
+      {
+       "zh": "将门关上",
+       "py": "jiāng mén guānshàng",
+       "vn": "đóng cửa lại"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "请将您的护照放在这里。",
+       "py": "Qǐng jiāng nín de hùzhào fàngzài zhèli.",
+       "vn": "Xin hãy đặt hộ chiếu của ông / bà ở đây."
+      },
+      {
+       "zh": "请大家将手机放在桌子上，考试马上开始。",
+       "py": "Qǐng dàjiā jiāng shǒujī fàngzài zhuōzi shàng, kǎoshì mǎshàng kāishǐ.",
+       "vn": "Mời mọi người đặt điện thoại lên bàn, bài thi sắp bắt đầu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 42,
+     "zh": "商量",
+     "py": "shāngliang",
+     "pos": "Động từ",
+     "vn": "bàn bạc, thương lượng",
+     "hv": "thương lượng",
+     "cum": [
+      {
+       "zh": "和父母商量",
+       "py": "hé fùmǔ shāngliang",
+       "vn": "bàn với bố mẹ"
+      },
+      {
+       "zh": "商量好了",
+       "py": "shāngliang hǎo le",
+       "vn": "bàn xong rồi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这件事我得跟家人商量一下再决定。",
+       "py": "Zhè jiàn shì wǒ děi gēn jiārén shāngliang yíxià zài juédìng.",
+       "vn": "Việc này tôi phải bàn với người nhà rồi mới quyết định."
+      },
+      {
+       "zh": "我们商量好了，这个周末一起去看爷爷奶奶。",
+       "py": "Wǒmen shāngliang hǎo le, zhège zhōumò yìqǐ qù kàn yéye nǎinai.",
+       "vn": "Chúng tôi đã bàn xong, cuối tuần này cùng đi thăm ông bà."
+      }
+     ]
+    },
+    {
+     "i": 10,
+     "zh": "估计",
+     "py": "gūjì",
+     "pos": "Động từ",
+     "vn": "đoán chừng, ước chừng, chắc là",
+     "hv": "cổ kế",
+     "cum": [
+      {
+       "zh": "我估计",
+       "py": "wǒ gūjì",
+       "vn": "tôi đoán"
+      },
+      {
+       "zh": "估计要等很久",
+       "py": "gūjì yào děng hěn jiǔ",
+       "vn": "chắc phải đợi lâu"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "路上车太多了，我估计他半个小时以后才能到。",
+       "py": "Lùshang chē tài duō le, wǒ gūjì tā bàn gè xiǎoshí yǐhòu cáinéng dào.",
+       "vn": "Đường đông xe quá, tôi đoán nửa tiếng nữa anh ấy mới đến được."
+      },
+      {
+       "zh": "天这么阴，估计一会儿要下雨。",
+       "py": "Tiān zhème yīn, gūjì yíhuìr yào xiàyǔ.",
+       "vn": "Trời âm u thế này, chắc lát nữa sẽ mưa."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat"
+ },
+ "nguonAnh": [
+  {
+   "anh": "/images/hsk4v3/bai-12/anh/ao-len.webp",
+   "tacPham": "Hand knitted sweater",
+   "tacGia": "Christmas videos",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=119047722"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-12/anh/mui.webp",
+   "tacPham": "Dog nose2",
+   "tacGia": "Mark Watson",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=14785307"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-12/anh/que.webp",
+   "tacPham": "The Roots Of A Lifetime",
+   "tacGia": "Julien Seguinot",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=71376926"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-12/anh/giam-gia.webp",
+   "tacPham": "Changsha Pedestrian Street 3 July 2024B",
+   "tacGia": "Huangdan2060",
+   "giayPhep": "CC BY 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=150188465"
+  }
+ ]
 };

@@ -1,0 +1,721 @@
+{
+ "_ghiChu": "Học trực quan — gan.js đọc file này, sinh trucQuanData trong public/js/hsk4v3-bai-15-data.js. Định dạng: tools/hsk4v3/QUY-CACH.md mục “Học trực quan”. Ảnh: public/images/hsk4v3/bai-15/anh/*.webp (720×540, ảnh tự do giấy phép, ghi nguồn ở nguonAnh).",
+ "anhMo": {
+  "anh": "anh/dien-don",
+  "zh": "填写",
+  "chu": "Bài khoá 2: Lý Văn kể với Trần Thiên Trung chuyện đi ứng tuyển thực tập ở một công ty dược: 我先在网上报名，填写个人信息，然后等公司通知我去参加笔试。Em đã từng đi phỏng vấn xin việc làm thêm chưa?"
+ },
+ "khoiDong": {
+  "de": "看图配对 — Ghép mỗi ảnh với TỪ MỚI và TỪ HAY ĐI KÈM với nó (照镜子, 发短信, 理发店…). Chạm một thẻ bên dưới rồi chạm vào ảnh (hoặc chạm ảnh trước).",
+  "nhan": [
+   "Từ mới",
+   "Từ đi kèm"
+  ],
+  "mon": [
+   {
+    "anh": "anh/guong",
+    "ten": "镜子",
+    "vi": [
+     "照"
+    ],
+    "giai": "Tấm gương trên bồn rửa mặt. Soi gương là 照镜子 (zhào jìngzi). Trước buổi phỏng vấn, Lý Văn 在镜子前把自我介绍练一练."
+   },
+   {
+    "anh": "anh/tin-nhan",
+    "ten": "短信",
+    "vi": [
+     "发"
+    ],
+    "giai": "Tin nhắn trên điện thoại. Gửi tin nhắn là 发短信; nhận tin nhắn là 收到短信 — Lý Văn 收到一条短信, biết mình đã qua vòng phỏng vấn."
+   },
+   {
+    "anh": "anh/tiem-cat-toc",
+    "ten": "理发",
+    "vi": [
+     "店"
+    ],
+    "giai": "Tiệm cắt tóc với ghế xoay và gương lớn. Cắt tóc là 理发, tiệm cắt tóc là 理发店. Trước buổi phỏng vấn, Lý Văn 去理发店把头发理了理."
+   },
+   {
+    "anh": "anh/dien-don",
+    "ten": "填写",
+    "vi": [
+     "表格"
+    ],
+    "giai": "Một tờ đơn còn trống. 填写表格 = điền vào mẫu đơn; ứng tuyển online cũng phải 填写个人信息 (điền thông tin cá nhân)."
+   }
+  ],
+  "vi": [
+   {
+    "zh": "照",
+    "py": "zhào",
+    "vn": "soi (gương), chiếu"
+   },
+   {
+    "zh": "发",
+    "py": "fā",
+    "vn": "gửi, phát"
+   },
+   {
+    "zh": "店",
+    "py": "diàn",
+    "vn": "tiệm, cửa hàng"
+   },
+   {
+    "zh": "表格",
+    "py": "biǎogé",
+    "vn": "mẫu đơn, bảng biểu"
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "tu": [
+    "镜子",
+    "理发"
+   ],
+   "anh": [
+    {
+     "anh": "anh/guong",
+     "chu": "照镜子 · soi gương"
+    },
+    {
+     "anh": "anh/tiem-cat-toc",
+     "chu": "理发店 · tiệm cắt tóc"
+    }
+   ],
+   "cum": {
+    "镜子": [
+     "照镜子",
+     "在镜子前"
+    ],
+    "理发": [
+     "理发店",
+     "理发师"
+    ]
+   },
+   "vd": {
+    "镜子": [
+     "她出门前总是要照照镜子。",
+     [
+      "镜子里的我看起来有点儿累，昨天晚上没睡好。",
+      "Tôi trong gương trông hơi mệt, tối qua ngủ không ngon."
+     ]
+    ],
+    "理发": [
+     "下午我去理发，你想跟我一起去吗？",
+     [
+      "头发太长了，周末我得去理发。",
+      "Tóc dài quá rồi, cuối tuần tôi phải đi cắt tóc."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "短信",
+    "消息"
+   ],
+   "anh": [
+    {
+     "anh": "anh/tin-nhan",
+     "chu": "收到短信 · nhận được tin nhắn"
+    }
+   ],
+   "cum": {
+    "短信": [
+     "收到短信",
+     "回短信"
+    ],
+    "消息": [
+     "好消息",
+     "收到消息"
+    ]
+   },
+   "vd": {
+    "短信": [
+     "到了以后给我发个短信，我就放心了。",
+     [
+      "现在大家都用手机聊天儿，很少发短信了。",
+      "Giờ mọi người đều nhắn tin bằng ứng dụng trên điện thoại, ít khi gửi tin nhắn SMS nữa."
+     ]
+    ],
+    "消息": [
+     "我已经等了好几天了，还是没有收到他的消息。",
+     [
+      "告诉你一个好消息：我通过HSK四级考试了！",
+      "Báo bạn một tin vui: mình đã thi đỗ HSK cấp 4 rồi!"
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "激动",
+    "扔"
+   ],
+   "cum": {
+    "激动": [
+     "非常激动",
+     "激动得哭了"
+    ],
+    "扔": [
+     "扔掉",
+     "扔球"
+    ]
+   },
+   "vd": {
+    "激动": [
+     "是的，我激动得昨天晚上都没睡好。",
+     [
+      "第一次在电视上看到自己，他激动极了。",
+      "Lần đầu thấy mình trên tivi, anh ấy xúc động vô cùng."
+     ]
+    ],
+    "扔": [
+     "别把垃圾扔在地上，扔到垃圾桶里吧。",
+     [
+      "这些旧衣服还能穿，别扔掉，送给需要的人吧。",
+      "Mấy bộ quần áo cũ này vẫn mặc được, đừng vứt đi, tặng cho người cần đi."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "报名",
+    "填写"
+   ],
+   "anh": [
+    {
+     "anh": "anh/dien-don",
+     "chu": "填写表格 · điền đơn"
+    }
+   ],
+   "cum": {
+    "报名": [
+     "网上报名",
+     "报名参加"
+    ],
+    "填写": [
+     "填写表格",
+     "填写清楚"
+    ]
+   },
+   "vd": {
+    "报名": [
+     "我已经报名参加HSK四级考试了。",
+     [
+      "这次比赛的报名时间是下周一到周五。",
+      "Thời gian đăng ký cuộc thi lần này là từ thứ Hai đến thứ Sáu tuần sau."
+     ]
+    ],
+    "填写": [
+     "请大家先填写这张表，然后交给我。",
+     [
+      "填写电话号码的时候一定要仔细，千万别写错了。",
+      "Khi điền số điện thoại nhất định phải cẩn thận, tuyệt đối đừng viết sai."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "笔试",
+    "答"
+   ],
+   "cum": {
+    "笔试": [
+     "参加笔试",
+     "通过笔试"
+    ],
+    "答": [
+     "答题",
+     "答错"
+    ]
+   },
+   "vd": {
+    "笔试": [
+     "这次笔试考得不太好，我有点儿担心。",
+     [
+      "笔试一共两个小时，我提前二十分钟就答完了。",
+      "Bài thi viết tổng cộng hai tiếng, tôi làm xong sớm hai mươi phút."
+     ]
+    ],
+    "答": [
+     "这道题太难了，我没答出来。",
+     [
+      "老师的问题，他一个也没答对。",
+      "Câu hỏi của thầy, cậu ấy không trả lời đúng câu nào."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "面试",
+    "自我"
+   ],
+   "cum": {
+    "面试": [
+     "去面试",
+     "通过面试"
+    ],
+    "自我": [
+     "自我介绍",
+     "自我管理"
+    ]
+   },
+   "vd": {
+    "面试": [
+     "你觉得面试的时候需要注意哪些方面？",
+     [
+      "明天去面试，你最好穿得正式一点儿。",
+      "Mai đi phỏng vấn, tốt nhất bạn nên ăn mặc trang trọng một chút."
+     ]
+    ],
+    "自我": [
+     "请先做一个简单的自我介绍吧。",
+     [
+      "新同学来了，老师让她先做个自我介绍。",
+      "Có bạn mới đến, cô giáo bảo bạn ấy tự giới thiệu trước."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "应聘",
+    "招聘"
+   ],
+   "cum": {
+    "应聘": [
+     "应聘工作",
+     "应聘成功"
+    ],
+    "招聘": [
+     "招聘信息",
+     "招聘会"
+    ]
+   },
+   "vd": {
+    "应聘": [
+     "他去那家公司应聘翻译，下周就去面试。",
+     [
+      "这次来应聘的人很多，我有点儿担心。",
+      "Lần này người đến ứng tuyển rất đông, tôi hơi lo."
+     ]
+    ],
+    "招聘": [
+     "学校下周有一个招聘会，很多公司都会来招聘。",
+     [
+      "我们饭馆正在招聘服务员，你有朋友想来吗？",
+      "Nhà hàng chúng tôi đang tuyển nhân viên phục vụ, bạn có người quen muốn đến không?"
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "实习",
+    "经历"
+   ],
+   "cum": {
+    "实习": [
+     "去公司实习",
+     "实习机会"
+    ],
+    "经历": [
+     "工作经历",
+     "学习经历"
+    ]
+   },
+   "vd": {
+    "实习": [
+     "你以前实习过吗？是在哪儿实习的？",
+     [
+      "在医院实习的那三个月，我学到了很多书上没有的东西。",
+      "Ba tháng thực tập ở bệnh viện, tôi học được nhiều điều không có trong sách."
+     ]
+    ],
+    "经历": [
+     "这几年，他经历了很多困难，也变得更成熟了。",
+     [
+      "那次一个人去旅游的经历，我到现在还记得。",
+      "Trải nghiệm một mình đi du lịch lần đó, đến giờ tôi vẫn còn nhớ."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "医药",
+    "工厂"
+   ],
+   "cum": {
+    "医药": [
+     "医药公司",
+     "医药专业"
+    ],
+    "工厂": [
+     "汽车工厂",
+     "在工厂上班"
+    ]
+   },
+   "vd": {
+    "医药": [
+     "她是学医药的，毕业后想去医院工作。",
+     [
+      "我姐姐在一家医药公司工作，经常出差。",
+      "Chị tôi làm ở một công ty dược, thường xuyên đi công tác."
+     ]
+    ],
+    "工厂": [
+     "这家工厂有三百多个工人。",
+     [
+      "这家工厂主要做自行车，每年卖到很多国家。",
+      "Nhà máy này chủ yếu sản xuất xe đạp, mỗi năm bán sang nhiều nước."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "由",
+    "部门",
+    "负责人"
+   ],
+   "cum": {
+    "由": [
+     "由我来负责",
+     "由学校举办"
+    ],
+    "部门": [
+     "部门经理",
+     "不同部门"
+    ],
+    "负责人": [
+     "找负责人",
+     "跟负责人联系"
+    ]
+   },
+   "vd": {
+    "由": [
+     "这次活动是由他们公司来安排的。",
+     [
+      "这件事由你决定吧，我听你的。",
+      "Việc này do bạn quyết định đi, tôi nghe theo bạn."
+     ]
+    ],
+    "部门": [
+     "你在公司哪个部门工作？",
+     [
+      "我刚来公司，还不太熟悉各个部门的同事。",
+      "Tôi mới vào công ty, vẫn chưa quen lắm đồng nghiệp ở các phòng ban."
+     ]
+    ],
+    "负责人": [
+     "这次活动的负责人是王老师。",
+     [
+      "活动负责人让我们八点以前到。",
+      "Người phụ trách hoạt động bảo chúng tôi đến trước tám giờ."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "不论",
+    "肯定"
+   ],
+   "cum": {
+    "不论": [
+     "不论什么时候",
+     "不论是谁"
+    ],
+    "肯定": [
+     "肯定会",
+     "肯定没问题"
+    ]
+   },
+   "vd": {
+    "不论": [
+     "不论刮风还是下雨，他每天都去跑步。",
+     [
+      "不论多忙，他每天都会留出时间陪孩子。",
+      "Bất kể bận đến đâu, ngày nào anh ấy cũng dành thời gian ở bên con."
+     ]
+    ],
+    "肯定": [
+     "他今天没来上课，肯定是生病了。",
+     [
+      "你这么努力，这次考试肯定没问题。",
+      "Bạn chăm chỉ như vậy, kỳ thi lần này chắc chắn không có vấn đề gì."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "能够",
+    "运用"
+   ],
+   "cum": {
+    "能够": [
+     "能够完成",
+     "能够理解"
+    ],
+    "运用": [
+     "运用知识",
+     "运用到工作中"
+    ]
+   },
+   "vd": {
+    "能够": [
+     "我已经能够和中国朋友进行简单交流了。",
+     [
+      "我希望明年能够去中国留学。",
+      "Tôi hy vọng năm sau có thể sang Trung Quốc du học."
+     ]
+    ],
+    "运用": [
+     "学了语法，还要多在生活中运用。",
+     [
+      "学过的生词要多运用，才能真正记住。",
+      "Từ mới đã học phải vận dụng nhiều thì mới thực sự nhớ được."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "规定",
+    "单位"
+   ],
+   "cum": {
+    "规定": [
+     "公司规定",
+     "按照规定"
+    ],
+    "单位": [
+     "工作单位",
+     "单位领导"
+    ]
+   },
+   "vd": {
+    "规定": [
+     "学校规定，上课的时候不能玩手机。",
+     [
+      "按照规定，进教室以前要先把手机交给老师。",
+      "Theo quy định, trước khi vào phòng phải nộp điện thoại cho thầy cô."
+     ]
+    ],
+    "单位": [
+     "我们单位离家很近，我每天骑车上班。",
+     [
+      "他们单位每年都安排大家去旅游一次。",
+      "Cơ quan anh ấy năm nào cũng tổ chức cho mọi người đi du lịch một lần."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "课堂",
+    "完全"
+   ],
+   "cum": {
+    "课堂": [
+     "课堂上",
+     "课堂练习"
+    ],
+    "完全": [
+     "完全不同",
+     "完全明白"
+    ]
+   },
+   "vd": {
+    "课堂": [
+     "王老师的课堂特别活跃，大家都很喜欢。",
+     [
+      "课堂上不明白的地方，下课后可以去问老师。",
+      "Chỗ nào trên lớp chưa hiểu, tan học có thể đi hỏi thầy cô."
+     ]
+    ],
+    "完全": [
+     "他说什么我完全听不懂。",
+     [
+      "这两个字看起来差不多，意思完全不同。",
+      "Hai chữ này trông gần giống nhau, nhưng ý nghĩa hoàn toàn khác."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "例如",
+    "不如"
+   ],
+   "cum": {
+    "例如": [
+     "例如：……",
+     "例如北京、上海"
+    ],
+    "不如": [
+     "不如以前",
+     "不如去问问"
+    ]
+   },
+   "vd": {
+    "例如": [
+     "我喜欢很多运动，例如游泳、跑步和打篮球。",
+     [
+      "这个城市有很多有名的小吃，例如饺子、面条什么的。",
+      "Thành phố này có nhiều món ăn vặt nổi tiếng, ví dụ như sủi cảo, mì sợi chẳng hạn."
+     ]
+    ],
+    "不如": [
+     "这家店不如那家店环境好。",
+     [
+      "外面下雨了，我们不如在家看电影吧。",
+      "Bên ngoài mưa rồi, chi bằng chúng ta ở nhà xem phim đi."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "细节",
+    "答案"
+   ],
+   "cum": {
+    "细节": [
+     "注意细节",
+     "细节问题"
+    ],
+    "答案": [
+     "正确答案",
+     "找到答案"
+    ]
+   },
+   "vd": {
+    "细节": [
+     "面试的时候，穿衣服、说话这些细节都很重要。",
+     [
+      "做菜的时候，什么时候放鸡蛋这样的细节也很重要。",
+      "Khi nấu ăn, những chi tiết như lúc nào cho trứng vào cũng rất quan trọng."
+     ]
+    ],
+    "答案": [
+     "你知道这道题的答案吗？",
+     [
+      "先自己想一想，别马上看答案。",
+      "Tự suy nghĩ trước đã, đừng xem đáp án ngay."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "职业",
+    "毕业生"
+   ],
+   "cum": {
+    "职业": [
+     "选择职业",
+     "职业方向"
+    ],
+    "毕业生": [
+     "大学毕业生",
+     "毕业生找工作"
+    ]
+   },
+   "vd": {
+    "职业": [
+     "你对自己的职业发展有什么打算？",
+     [
+      "医生是一个让人尊重的职业。",
+      "Bác sĩ là một nghề được mọi người tôn trọng."
+     ]
+    ],
+    "毕业生": [
+     "今年的大学毕业生比去年多了不少。",
+     [
+      "每年六月，很多毕业生都忙着找工作。",
+      "Tháng Sáu hằng năm, nhiều sinh viên tốt nghiệp đều bận rộn tìm việc."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "考虑",
+    "期中"
+   ],
+   "cum": {
+    "考虑": [
+     "认真考虑",
+     "考虑清楚"
+    ],
+    "期中": [
+     "期中考试",
+     "期中成绩"
+    ]
+   },
+   "vd": {
+    "考虑": [
+     "买房子是大事，你一定要好好考虑考虑。",
+     [
+      "你考虑一下，明天再告诉我你的决定。",
+      "Bạn cân nhắc đi, ngày mai hãy cho tôi biết quyết định của bạn."
+     ]
+    ],
+    "期中": [
+     "下周就要期中考试了，图书馆里的人特别多。",
+     [
+      "期中成绩出来了，我比上次进步了不少。",
+      "Điểm giữa kỳ có rồi, tôi tiến bộ hơn lần trước khá nhiều."
+     ]
+    ]
+   }
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat",
+  "anhNhanVat": "svg"
+ },
+ "nguonAnh": [
+  {
+   "anh": "anh/guong",
+   "tacPham": "Hotel room toilet (bathroom) with hand wash sink, mirror, waste bin, toilet, etc., in Bergen, Norway 2018-03-16 C. Also wall and floor tiles.jpg",
+   "tacGia": "Wolfmann",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=67534458"
+  },
+  {
+   "anh": "anh/tin-nhan",
+   "tacPham": "Mobile phone text messages",
+   "tacGia": "BardotD",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=51042310"
+  },
+  {
+   "anh": "anh/dien-don",
+   "tacPham": "Passport application form blank Russia",
+   "tacGia": "Rakoon",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=157482671"
+  },
+  {
+   "anh": "anh/tiem-cat-toc",
+   "tacPham": "Valhalla Cave Davie Barbershop Classic Barber Chairs",
+   "tacGia": "Leverageroi",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=155362685"
+  }
+ ]
+}

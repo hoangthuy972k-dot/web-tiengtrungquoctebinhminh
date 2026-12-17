@@ -1,0 +1,296 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Em nhớ từ mới bài 11 rồi đấy.",
+    "mon": [
+      {
+        "anh": "chang-ge",
+        "ten": "唱歌",
+        "giai": "Hai chiếc micro hát karaoke — cầm micro để 唱歌 chàng gē (hát). Bài khoá: 昨天和你一起唱歌的人是谁？"
+      },
+      {
+        "anh": "pian-yi",
+        "ten": "便宜",
+        "giai": "Sạp dưa hấu ngoài chợ, bổ sẵn từng miếng — hôm nay dưa 便宜 piányi (rẻ). Bài khoá: 三块五一斤，比昨天便宜。"
+      },
+      {
+        "anh": "nan",
+        "ten": "男",
+        "giai": "Biển chỉ nhà vệ sinh nam — 男 nán (nam, con trai): 男的, 男朋友."
+      },
+      {
+        "anh": "nv",
+        "ten": "女",
+        "giai": "Biển chỉ nhà vệ sinh nữ — 女 nǚ (nữ, con gái): 女的, 女孩子."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "男",
+        "女"
+      ],
+      "anh": [
+        {
+          "anh": "nan",
+          "chu": "男"
+        },
+        {
+          "anh": "nv",
+          "chu": "女"
+        }
+      ],
+      "cum": {
+        "男": [
+          "男孩子",
+          "男同学"
+        ],
+        "女": [
+          "女孩子",
+          "女老师"
+        ]
+      },
+      "vd": {
+        "男": [
+          "这个班男学生比较多。",
+          [
+            "那个男的是谁？你认识吗？",
+            "Người đàn ông kia là ai? Bạn có quen không?"
+          ]
+        ],
+        "女": [
+          "她是一个女老师。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "唱歌",
+        "说话"
+      ],
+      "anh": [
+        {
+          "anh": "chang-ge",
+          "chu": "唱歌"
+        }
+      ],
+      "cum": {
+        "唱歌": [
+          "喜欢唱歌",
+          "唱歌跳舞"
+        ],
+        "说话": [
+          "别说话",
+          "和他说话"
+        ]
+      },
+      "vd": {
+        "唱歌": [
+          "我们一起去唱歌吧。",
+          [
+            "我女儿很喜欢唱歌，也喜欢跳舞。",
+            "Con gái tôi rất thích hát, cũng thích nhảy múa."
+          ]
+        ],
+        "说话": [
+          "他正在跟朋友说话。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "比",
+        "便宜"
+      ],
+      "anh": [
+        {
+          "anh": "pian-yi",
+          "chu": "比昨天便宜"
+        }
+      ],
+      "cum": {
+        "比": [
+          "比我高",
+          "比昨天冷"
+        ],
+        "便宜": [
+          "很便宜",
+          "便宜一点儿"
+        ]
+      },
+      "vd": {
+        "比": [
+          "今天比昨天冷。",
+          [
+            "我哥哥比我高，他一米九。",
+            "Anh tôi cao hơn tôi, anh ấy cao một mét chín."
+          ]
+        ],
+        "便宜": [
+          "这儿的东西很便宜。",
+          [
+            "这件黑的比那件白的便宜。",
+            "Chiếc màu đen này rẻ hơn chiếc màu trắng kia."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "可能",
+        "去年"
+      ],
+      "cum": {
+        "可能": [
+          "可能来",
+          "很可能"
+        ],
+        "去年": [
+          "去年冬天",
+          "比去年"
+        ]
+      },
+      "vd": {
+        "可能": [
+          "明天可能会下雨。",
+          [
+            "他可能在教室，你去找找他吧。",
+            "Có lẽ cậu ấy ở lớp học, bạn đi tìm cậu ấy xem."
+          ]
+        ],
+        "去年": [
+          "我去年去过北京。",
+          [
+            "去年九月我开始学习汉语。",
+            "Tháng chín năm ngoái tôi bắt đầu học tiếng Trung."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "右边"
+      ],
+      "cum": {
+        "右边": [
+          "在右边",
+          "学校右边"
+        ]
+      },
+      "vd": {
+        "右边": [
+          "请往右边看。",
+          [
+            "医院在学校的右边。",
+            "Bệnh viện ở bên phải trường học."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "孩子"
+      ],
+      "cum": {
+        "孩子": [
+          "两个孩子",
+          "孩子们"
+        ]
+      },
+      "vd": {
+        "孩子": [
+          "我家有两个孩子。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "姓"
+      ],
+      "cum": {
+        "姓": [
+          "姓什么",
+          [
+            "姓王的老师",
+            "thầy giáo họ Vương"
+          ]
+        ]
+      },
+      "vd": {
+        "姓": [
+          "请问您贵姓？",
+          "我姓阮，叫阮文。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "男",
+        "王方"
+      ],
+      [
+        "男",
+        "女"
+      ],
+      [
+        "女",
+        "售货员"
+      ],
+      [
+        "女",
+        "男"
+      ]
+    ],
+    "anh": [
+      {
+        "anh": "chang-ge",
+        "chu": "一起唱歌"
+      },
+      null,
+      {
+        "anh": "pian-yi",
+        "chu": "西瓜比昨天便宜"
+      }
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "chang-ge",
+      "tacPham": "Singstar usb microphones",
+      "tacGia": "DynaBlast",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=2246391"
+    },
+    {
+      "anh": "pian-yi",
+      "tacPham": "Watermelon slice",
+      "tacGia": "Mishra12krati",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=162773045"
+    },
+    {
+      "anh": "nan",
+      "tacPham": "2024 TCR World Tour at El Pinar - Helmet toilet signs (cropped)",
+      "tacGia": "NaBUru38",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=153624854"
+    },
+    {
+      "anh": "nv",
+      "tacPham": "2024 TCR World Tour at El Pinar - Helmet toilet signs (cropped)",
+      "tacGia": "NaBUru38",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=153624854"
+    }
+  ]
+}

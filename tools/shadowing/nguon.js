@@ -798,4 +798,37 @@ module.exports = [
 11.27|14.07|停车坐爱枫林晚，|Dừng xe vì mê rừng phong buổi chiều,
 14.31|17.52|霜叶红于二月花。|lá sương đỏ hơn cả hoa tháng hai.`,
   },
+
+  // ---------- Phim hoat hinh (loai 'phim') ----------
+  // Phim co ban quyen: CHI nhung video do chinh kenh chu so huu dang (kiem tra 2026-12-17: phat duoc khi nhung, co phu de chu Han).
+  // KHONG chep loi thoai vao web (cau: ''). Phu de: chu Han in san trong hinh; video chi co phu de CC cua kenh thi dat cc = ma ngon ngu (vd 'zh-Hans') de YouTube tu bat.
+  // bo = ten bo phim de gom nhom tren trang. ghi = tom tat + vai tu don nen de y (loi cua minh, khong phai loi thoai).
+  { id: 'phim-cong-chua-ngu', loai: 'phim', bo: 'Truyện công chúa · 碰碰狐 Pinkfong', cap: 'HSK 2–3', zh: '睡美人', vi: 'Người đẹp ngủ trong rừng (công chúa Aurora)', vid: 'P1rq72a1YjA', kenh: '碰碰狐 Pinkfong (kênh chính thức tiếng Trung)', dai: 314, cau: '',
+    ghi: 'Truyện cổ tích kể bằng lời và bài hát: nàng công chúa trúng lời nguyền ngủ say, hoàng tử đến đánh thức. Phụ đề chữ Hán giản thể to, rõ trong hình. Từ chủ đề: 公主, 王子, 精灵, 美丽.' },
+  { id: 'phim-cong-chua-bach-tuyet', loai: 'phim', bo: 'Truyện công chúa · 碰碰狐 Pinkfong', cap: 'HSK 2–3', zh: '白雪公主', vi: 'Nàng Bạch Tuyết', vid: 'EdBh39w1YAY', kenh: '碰碰狐 Pinkfong (kênh chính thức tiếng Trung)', dai: 360, cau: '',
+    ghi: 'Bạch Tuyết, chiếc gương thần và bảy chú lùn, kể bằng lời và bài hát. Phụ đề chữ Hán giản thể to, rõ trong hình. Từ chủ đề: 镜子, 世界上, 苹果, 醒来.' },
+  { id: 'phim-cong-chua-toc-dai', loai: 'phim', bo: 'Truyện công chúa · 碰碰狐 Pinkfong', cap: 'HSK 2–3', zh: '长发公主', vi: 'Công chúa tóc dài (Rapunzel)', vid: 'BmE9MyQkYso', kenh: '碰碰狐 Pinkfong (kênh chính thức tiếng Trung)', dai: 316, cau: '',
+    ghi: 'Công chúa tóc dài bị nhốt trong tòa tháp, tiếng hát của nàng dẫn hoàng tử tới. Phụ đề chữ Hán giản thể to, rõ trong hình. Từ chủ đề: 头发, 高塔, 歌声, 王子.' },
+  { id: 'phim-babybus-toan-8', loai: 'phim', bo: '宝宝巴士 · BabyBus', cap: 'HSK 1–2', zh: '奇奇妙妙 · 妙妙被困在了大树上', vi: 'Kiki và Miumiu: Miumiu mắc kẹt trên cây', vid: 'zwhZJHe6B_8', kenh: '寶寶巴士 BabyBus (kênh chính thức)', dai: 609, cau: '',
+    ghi: 'Loạt "Phiêu lưu toán học": gấu trúc Kiki cùng các bạn tìm cách giúp Miumiu bị kẹt trên cây. Câu ngắn, nói chậm, hợp người mới học. Phụ đề chữ Hán phồn thể in sẵn trong hình. Từ chủ đề: 一二三, 树, 帮, 谢谢.' },
+  { id: 'phim-sieu-canh-cam', loai: 'phim', bo: '超级飞侠 · Super Wings', cap: 'HSK 2–3', zh: '超级飞侠 · 一起消灭感冒病毒', vi: 'Super Wings: Cùng đánh bại virus cảm cúm', vid: '8l18IJ9Fskw', kenh: '超级飞侠 Super Wings (kênh chính thức)', dai: 662, cau: '',
+    ghi: 'Một bạn nhỏ bị cảm, các máy bay Super Wings giúp cả nhà phòng bệnh. Phụ đề chữ Hán giản thể in sẵn trong hình (chữ nhỏ, em xem toàn màn hình). Từ chủ đề: 感冒, 病毒, 口罩, 洗手.' },
+  { id: 'phim-sieu-canh-singapore', loai: 'phim', bo: '超级飞侠 · Super Wings', cap: 'HSK 2–3', zh: '超级飞侠 · 去新加坡拍电影', vi: 'Super Wings: Đến Singapore quay phim', vid: 'sk0dG3xfuM4', kenh: '超级飞侠 Super Wings (kênh chính thức)', dai: 662, cau: '',
+    ghi: 'Hai bạn nhỏ quay phim ở Singapore, có công viên vườn cây và tượng sư tử biển. Phụ đề chữ Hán in sẵn trong hình (chữ nhỏ, em xem toàn màn hình). Từ chủ đề: 新加坡, 拍电影, 导演, 帮忙.' },
+  { id: 'phim-yang-kuaile-01', loai: 'phim', bo: '喜羊羊与灰太狼 · Cừu vui vẻ và Sói xám', cap: 'HSK 3–4', zh: '羊羊快乐的一年 · 第1集', vi: 'Cừu vui vẻ: Một năm vui vẻ, tập 1', vid: 'CTv5KGvYF0o', kenh: '喜羊羊與灰太狼動畫 - kênh chính thức', dai: 800, cau: '',
+    ghi: 'Tập mở đầu loạt "Một năm vui vẻ của bầy cừu": làng cừu và Sói xám (灰太狼). Phụ đề chữ Hán giản thể in sẵn trong hình. Từ chủ đề: 喜羊羊, 灰太狼, 羊村, 快乐.' },
+  { id: 'phim-yang-kuaile-02', loai: 'phim', bo: '喜羊羊与灰太狼 · Cừu vui vẻ và Sói xám', cap: 'HSK 3–4', zh: '羊羊快乐的一年 · 先知的梦', vi: 'Cừu vui vẻ: Giấc mơ của nhà tiên tri', vid: 'G3GD_OuIlRA', kenh: '喜羊羊與灰太狼動畫 - kênh chính thức', dai: 800, cau: '',
+    ghi: 'Tập 2: chuyện giấc mơ của "nhà tiên tri" ở làng cừu. Phụ đề chữ Hán giản thể in sẵn trong hình. Từ chủ đề: 做梦, 先知, 相信, 羊村.' },
+  { id: 'phim-xiong-ba-bing', loai: 'phim', bo: '熊出没 · Gấu Boonie', cap: 'HSK 4', zh: '熊出没 · 老爸生病了', vi: 'Gấu Boonie: Bố bị ốm', vid: 'jioGO7vz-Hg', kenh: '熊出没 Boonie Bears (kênh chính thức)', dai: 780, cau: '',
+    ghi: 'Một tập về chuyện "bố bị ốm" trong khu rừng của hai anh em gấu và Trọc Mạnh (光头强). Phụ đề chữ Hán giản thể in sẵn trong hình. Nói nhanh, có giọng Đông Bắc. Từ chủ đề: 老爸, 生病, 医院, 吃药.' },
+  { id: 'phim-xiong-zhi-shu', loai: 'phim', bo: '熊出没 · Gấu Boonie', cap: 'HSK 4', zh: '熊出没 · 植树英雄', vi: 'Gấu Boonie: Anh hùng trồng cây', vid: '2fGXdaz2GBo', kenh: '熊出没 Boonie Bears (kênh chính thức)', dai: 780, cau: '',
+    ghi: 'Mùa xuân, chuyện trồng cây trong khu rừng của hai anh em gấu. Phụ đề chữ Hán giản thể in sẵn trong hình. Nói nhanh, có giọng Đông Bắc. Từ chủ đề: 植树, 春天, 树苗, 森林.' },
+  { id: 'phim-dau-nao-dac-cong', loai: 'phim', bo: 'Disney · Pixar (lồng tiếng Đài Loan)', cap: 'HSK 4', zh: '头脑特工队 · 中文版预告', vi: 'Những mảnh ghép cảm xúc (Inside Out) — trailer lồng tiếng Trung', vid: '1T_LbO3DqCM', kenh: '迪士尼影業 (Disney Đài Loan, kênh chính thức)', dai: 148, cau: '',
+    ghi: 'Trailer bản lồng tiếng phổ thông Đài Loan (tên ở Đài Loan: 腦筋急轉彎). Năm cảm xúc trong đầu cô bé Riley. Phụ đề chữ phồn thể in sẵn trong hình. Từ chủ đề: 开心, 难过, 生气, 害怕.' },
+  { id: 'phim-phi-vu-dong-vat', loai: 'phim', bo: 'Disney · Pixar (lồng tiếng Đài Loan)', cap: 'HSK 4', zh: '疯狂动物城 · 中文版预告', vi: 'Phi vụ động trời (Zootopia) — trailer lồng tiếng Trung', vid: 'w_1N-k53PX8', kenh: '迪士尼影業 (Disney Đài Loan, kênh chính thức)', dai: 154, cau: '',
+    ghi: 'Trailer bản lồng tiếng phổ thông Đài Loan (tên ở Đài Loan: 動物方城市). Thỏ Judy làm cảnh sát, cùng cáo Nick phá án. Phụ đề chữ phồn thể in sẵn trong hình. Từ chủ đề: 警察, 兔子, 狐狸, 城市.' },
+  { id: 'phim-na-tra-2', loai: 'phim', bo: 'Hoạt hình Trung Quốc nâng cao', cap: 'HSK 5', zh: '哪吒之魔童闹海 · 预告', vi: 'Na Tra 2: Ma đồng náo hải — trailer', vid: 'oVURYfWg3RU', kenh: 'Mandarin Motion Pictures 東方影業 (nhà phát hành ở Đài Loan)', dai: 104, cau: '',
+    ghi: 'Trailer phim hoạt hình ăn khách nhất Trung Quốc. Câu ngắn nhưng nhiều từ văn chương. Phụ đề chữ phồn thể kèm tiếng Anh in sẵn trong hình. Từ chủ đề: 哪吒, 敖丙, 师父, 命运.' },
+  { id: 'phim-trung-quoc-ky-dam-1', loai: 'phim', bo: 'Hoạt hình Trung Quốc nâng cao', cap: 'HSK 5–6', zh: '中国奇谭 · 小妖怪的夏天', vi: 'Chuyện lạ Trung Hoa: Mùa hè của chú yêu quái nhỏ', vid: '2iefR6VbE8E', kenh: '哔哩哔哩动画 Bilibili (kênh chính thức)', dai: 1353, cau: '',
+    ghi: 'Tập 1 của loạt phim ngắn nổi tiếng do Xưởng phim Mỹ thuật Thượng Hải làm: một chú heo yêu quái nhỏ làm việc dưới trướng đại vương, bối cảnh Tây Du Ký. Phụ đề chữ Hán giản thể kèm tiếng Anh in sẵn trong hình (kênh còn có phụ đề CC chữ Hán, em bấm nút CC nếu muốn). Từ chủ đề: 妖怪, 大王, 唐僧, 上班.' },
 ];

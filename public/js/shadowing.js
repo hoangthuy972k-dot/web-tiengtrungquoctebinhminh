@@ -12,7 +12,7 @@
   var DAT = window.DocTo ? DocTo.PASS : 70;
   var HINH_PHAT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>', HINH_DUNG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
 
-  var ds = [], loc = (/[?&]loc=(phat-am|truyen|tho|hat)\b/.exec(location.search) || [])[1] || 'tat', bai = null, may = null, chon = -1, chuO = [], chuSang = -1;
+  var ds = [], loc = (/[?&]loc=(phat-am|truyen|tho|hat|phim)\b/.exec(location.search) || [])[1] || 'tat', bai = null, may = null, chon = -1, chuO = [], chuSang = -1;
   var caiDat = Object.assign({ py: 1, hv: 1, vi: 1, dungCau: 0, lap: 0, toc: 1, dungAm: 1 }, ls('hyv_shadowing', {}));
   // bai phat am mac dinh dung sau moi muc de em doc theo; nho rieng voi bai truyen / bai hat
   function laAm() { return !!bai && bai.loai === 'phat-am'; }
@@ -23,13 +23,16 @@
   function diem(id) { return (ls('hyv_docto', {}) || {})['shadowing:' + id] || {}; }
   function soDat(id, n) { var b = diem(id), k = 0; for (var i = 0; i < n; i++) if (b[i] && (b[i].s >= DAT || b[i].k)) k++; return k; }
   var NHOM_AM = [['am', 'Bảng âm', 'Nghe từng âm, nhìn khẩu hình rồi đọc theo.'], ['thanh', 'Thanh điệu', 'Bốn thanh và cách ghép hai thanh liền nhau.'], ['cap', 'Cặp âm dễ nhầm', 'Đặt hai âm cạnh nhau để nghe ra chỗ khác.'], ['ve', 'Câu líu lưỡi 绕口令', 'Đọc chậm cho đúng trước, rồi nhanh dần.']];
+  // phim hoat hinh: gom theo bo phim (truong bo), giu thu tu xuat hien
+  function nhomBo(a) { var r = [], o = {}; a.forEach(function (b) { var k = b.bo || 'Phim khác'; if (!o[k]) r.push(o[k] = [k, []]); o[k][1].push(b); }); return r; }
   function veDs() {
-    var nhom = [['tat', 'Tất cả'], ['phat-am', 'Phát âm'], ['truyen', 'Truyện, hội thoại'], ['tho', 'Thơ Đường'], ['hat', 'Bài hát']];
+    var nhom = [['tat', 'Tất cả'], ['phat-am', 'Phát âm'], ['truyen', 'Truyện, hội thoại'], ['tho', 'Thơ Đường'], ['hat', 'Bài hát'], ['phim', 'Phim hoạt hình']];
     $('shLoc').innerHTML = nhom.map(function (x) { return '<button type="button" data-loc="' + x[0] + '" aria-pressed="' + (loc === x[0]) + '">' + x[1] + '</button>'; }).join('');
     function luoi(a) { return '<div class="sh-luoi">' + a.map(veThe).join('') + '</div>'; }
     function khoi(ten, phu, a) { return a.length ? '<section class="sh-nhom"><h2>' + ten + '</h2>' + (phu ? '<p>' + phu + '</p>' : '') + luoi(a) + '</section>' : ''; }
     function loai(k) { return ds.filter(function (b) { return b.loai === k; }); }
-    var h = loc === 'phat-am' ? NHOM_AM.map(function (n) { return khoi(n[1], n[2], loai(loc).filter(function (b) { return (b.nhom || 'am') === n[0]; })); }).join('')
+    var h = loc === 'phim' ? nhomBo(loai('phim')).map(function (n) { return khoi(esc(n[0]), '', n[1]); }).join('')
+      : loc === 'phat-am' ? NHOM_AM.map(function (n) { return khoi(n[1], n[2], loai(loc).filter(function (b) { return (b.nhom || 'am') === n[0]; })); }).join('')
       : loc === 'tat' ? nhom.slice(1).map(function (n) { return khoi(n[1], '', loai(n[0])); }).join('') : (loai(loc).length ? luoi(loai(loc)) : '');
     $('shLuoi').innerHTML = h || '<p class="sh-cho">Chưa có bài nào ở mục này.</p>';
   }
@@ -38,7 +41,7 @@
       return '<a class="sh-the" href="#' + esc(b.id) + '">' +
         '<span class="sh-the-anh">' + (b.vid ? '<img src="https://i.ytimg.com/vi/' + esc(b.vid) + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">' : '') + (b.dai && b.loai !== 'phat-am' ? '<i>' + gio(b.dai) + '</i>' : '') + '</span>' +
         '<span class="sh-the-chu"><b lang="zh">' + esc(b.zh) + '</b><span>' + esc(b.vi) + '</span>' +
-        '<small><em>' + esc(b.cap) + '</em>' + (b.so ? (k ? 'Đã đọc ' + k + '/' + b.so + don : b.so + don) : 'Nghe và hát theo') + '</small></span></a>';
+        '<small><em>' + esc(b.cap) + '</em>' + (b.so ? (k ? 'Đã đọc ' + k + '/' + b.so + don : b.so + don) : b.loai === 'phim' ? 'Xem và nói theo' : 'Nghe và hát theo') + '</small></span></a>';
   }
   function taiDs() {
     return fetch('/api/shadowing').then(function (r) { return r.json(); }).then(function (d) { ds = d.bai || []; veDs(); })
@@ -59,7 +62,8 @@
       $('shHai').classList.toggle('khong-loi', !b.cau.length); $('shHoc').classList.toggle('sh-hoc-trong', !b.cau.length);
       $('shNguon').innerHTML = (b.ghi ? esc(b.ghi) + '<br>' : '') + (b.vid ? 'Video: <a href="https://www.youtube.com/watch?v=' + esc(b.vid) + '" target="_blank" rel="noopener">' + esc(b.kenh || 'YouTube') + '</a>' + (b.phep ? ' (giấy phép ' + esc(b.phep) + ')' : '') : '');
       veDsCau();
-      if (b.cau.length) chonCau(0); else { $('shCau').innerHTML = '<p class="sh-cho">' + (b.cc === 'vi' ? 'Chữ Hán có sẵn trong hình, dòng phụ đề bên dưới là lời dịch tiếng Việt. Em nhìn chữ rồi hát theo nhé.' : 'Bài này chưa có lời từng câu. Em nhìn chữ trong video rồi hát theo nhé.') + '</p>'; if (LA_CO) oDan(b); $('shTruoc').disabled = $('shSau').disabled = false; }
+      if (b.cau.length) chonCau(0); else { $('shCau').innerHTML = '<p class="sh-cho">' + (b.loai === 'phim' ? (b.cc ? 'Phụ đề chữ Hán của kênh tự bật trong khung video (nếu chưa thấy, em bấm nút CC trên video).' : 'Phụ đề chữ Hán có sẵn trong video.') + ' Em bấm ⏸ sau mỗi câu, nói theo, rồi bấm ▶ tiếp nhé. Câu nhanh quá thì chọn tốc độ 0.75 hoặc bấm −5s nghe lại.'
+        : b.cc === 'vi' ?'Chữ Hán có sẵn trong hình, dòng phụ đề bên dưới là lời dịch tiếng Việt. Em nhìn chữ rồi hát theo nhé.' : 'Bài này chưa có lời từng câu. Em nhìn chữ trong video rồi hát theo nhé.') + '</p>'; if (LA_CO && b.loai !== 'phim') oDan(b); $('shTruoc').disabled = $('shSau').disabled = false; }
       nutTua(!b.cau.length);
       $('shTruoc').setAttribute('aria-label', b.cau.length ? 'Câu trước' : 'Lùi 5 giây'); $('shSau').setAttribute('aria-label', b.cau.length ? 'Câu sau' : 'Tới 5 giây');
       may = ShMay.tao($('shVideo'), b, { nhip: nhip, doi: doiPhat, loi: function (chu) { var l = $('shLoi'); l.hidden = false; l.textContent = chu; } });

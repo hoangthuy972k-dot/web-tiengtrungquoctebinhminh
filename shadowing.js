@@ -28,7 +28,7 @@ module.exports = function (app, d) {
     return them.concat(SAN.filter((b) => !ma.has(b.id)).map((b) => Object.assign({ san: 1 }, b)));
   }
   const SAN_MA = new Set(SAN.map((b) => b.id));
-  const gon = (b) => ({ id: b.id, loai: b.loai, nhom: b.nhom, cap: b.cap, zh: b.zh, vi: b.vi, vid: b.vid, mp4: b.mp4, kenh: b.kenh, so: (b.cau || []).length, dai: b.dai || ((b.cau || []).length ? b.cau[b.cau.length - 1].e - (b.tu || 0) : 0) });
+  const gon = (b) => ({ id: b.id, loai: b.loai, nhom: b.nhom, bo: b.bo, cap: b.cap, zh: b.zh, vi: b.vi, vid: b.vid, mp4: b.mp4, kenh: b.kenh, so: (b.cau || []).length, dai: b.dai || ((b.cau || []).length ? b.cau[b.cau.length - 1].e - (b.tu || 0) : 0) });
 
   app.get('/api/shadowing', d.asyncRoute(async (req, res) => {
     res.json({ bai: (await tatCa()).filter((b) => !b.an).map(gon) });
@@ -71,7 +71,7 @@ module.exports = function (app, d) {
     const loi = (m) => { const e = new Error(m); e.status = 400; throw e; };
     const r = {
       id: /^[a-z0-9-]{3,40}$/.test(String(x.id || '')) ? x.id : 'v' + Date.now().toString(36),
-      loai: /^(hat|phat-am|tho)$/.test(x.loai) ? x.loai : 'truyen', cap: chuoi(x.cap, 20) || 'HSK 2', zh: chuoi(x.zh, 60), vi: chuoi(x.vi, 100),
+      loai: /^(hat|phat-am|tho|phim)$/.test(x.loai) ? x.loai : 'truyen', cap: chuoi(x.cap, 20) || 'HSK 2', zh: chuoi(x.zh, 60), vi: chuoi(x.vi, 100),
       kenh: chuoi(x.kenh, 80), phep: chuoi(x.phep, 40), ghi: chuoi(x.ghi, 300), an: x.an ? 1 : 0,
     };
     if (/^[\w-]{11}$/.test(String(x.vid || ''))) r.vid = x.vid;
@@ -80,6 +80,7 @@ module.exports = function (app, d) {
     if (!r.zh) loi('Thiếu tên bài bằng chữ Hán.');
     const tu = giay(x.tu); if (tu) r.tu = tu;
     if (r.loai === 'phat-am') { r.nhom = /^(am|thanh|cap|ve)$/.test(x.nhom) ? x.nhom : 'am'; r.meo = chuoi(x.meo, 400); }
+    if (r.loai === 'phim' && chuoi(x.bo, 60)) r.bo = chuoi(x.bo, 60); // phim hoat hinh: ten bo phim de gom nhom
     if (/^[a-zA-Z-]{2,10}$/.test(String(x.cc || ''))) r.cc = x.cc; // ngon ngu phu de YouTube bat san khi bai chua co loi
     r.cau = (Array.isArray(x.cau) ? x.cau : []).slice(0, MAX_CAU).map((c) => {
       const zh = chuoi(c && c.zh, MAX_CHU), n = [...zh].length;

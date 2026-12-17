@@ -1,0 +1,455 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ hợp với ảnh đó.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Đúng hết! Em sẵn sàng đi siêu thị rồi!",
+    "mon": [
+      {
+        "anh": "dien-thoai",
+        "ten": "手机",
+        "giai": "Điện thoại cầm trên tay — 手机 shǒujī (手 tay + 机 máy): điện thoại di động."
+      },
+      {
+        "anh": "sieu-thi",
+        "ten": "超市",
+        "giai": "Những dãy kệ đầy hàng — 超市 chāoshì: siêu thị, nơi ta 买东西 (mua đồ)."
+      },
+      {
+        "anh": "sua",
+        "ten": "牛奶",
+        "giai": "Cốc sữa trắng — 牛奶 niúnǎi: sữa bò."
+      },
+      {
+        "anh": "taxi",
+        "ten": "出租车",
+        "giai": "Xe taxi trên phố — 出租车 chūzūchē; đi taxi thì nói 坐出租车."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "手机",
+        "电话"
+      ],
+      "anh": [
+        {
+          "anh": "dien-thoai",
+          "chu": "手机 — điện thoại di động"
+        },
+        {
+          "anh": "dien-thoai-ban",
+          "chu": "电话 — điện thoại bàn"
+        }
+      ],
+      "cum": {
+        "手机": [
+          "新手机",
+          "手机号"
+        ],
+        "电话": [
+          "电话号",
+          "他的电话"
+        ]
+      },
+      "vd": {
+        "手机": [
+          [
+            "这是我的新手机。",
+            "Đây là điện thoại mới của tôi."
+          ]
+        ],
+        "电话": [
+          [
+            "你家的电话号是多少？",
+            "Số điện thoại nhà bạn là bao nhiêu?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "号"
+      ],
+      "cum": {
+        "号": [
+          "手机号",
+          "多少号"
+        ]
+      },
+      "vd": {
+        "号": [
+          [
+            "老师，您的手机号是多少？",
+            "Cô ơi, số điện thoại của cô là bao nhiêu ạ?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "明天",
+        "去"
+      ],
+      "cum": {
+        "明天": [
+          "明天去"
+        ],
+        "去": [
+          "去超市",
+          "不去"
+        ]
+      },
+      "vd": {
+        "明天": [
+          "家月，明天你去哪儿？"
+        ],
+        "去": [
+          [
+            "我想去中国。",
+            "Tôi muốn đi Trung Quốc."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "哪儿",
+        "那边"
+      ],
+      "cum": {
+        "哪儿": [
+          "去哪儿",
+          "哪儿有"
+        ],
+        "那边": [
+          "那边的超市",
+          "去那边"
+        ]
+      },
+      "vd": {
+        "哪儿": [
+          [
+            "哪儿有超市？",
+            "Ở đâu có siêu thị?"
+          ]
+        ],
+        "那边": [
+          "那边的包子非常好吃。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "想",
+        "买"
+      ],
+      "cum": {
+        "想": [
+          "想去",
+          "想吃"
+        ],
+        "买": [
+          "买东西",
+          "买牛奶"
+        ]
+      },
+      "vd": {
+        "想": [
+          "我哥哥不想休息。"
+        ],
+        "买": [
+          "你去超市买什么？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "超市",
+        "东西"
+      ],
+      "anh": [
+        {
+          "anh": "sieu-thi",
+          "chu": "超市 — siêu thị"
+        }
+      ],
+      "cum": {
+        "超市": [
+          "去超市",
+          "超市的东西"
+        ],
+        "东西": [
+          "一些东西",
+          "好东西"
+        ]
+      },
+      "vd": {
+        "超市": [
+          "我想去超市买东西。"
+        ],
+        "东西": [
+          [
+            "我想买一些东西。",
+            "Tôi muốn mua ít đồ."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "些",
+        "牛奶"
+      ],
+      "anh": [
+        {
+          "anh": "sua",
+          "chu": "牛奶 — sữa bò"
+        }
+      ],
+      "cum": {
+        "些": [
+          "这些包子"
+        ],
+        "牛奶": [
+          "买牛奶",
+          "超市的牛奶"
+        ]
+      },
+      "vd": {
+        "些": [
+          "我想买些牛奶。"
+        ],
+        "牛奶": [
+          [
+            "我女儿很喜欢牛奶。",
+            "Con gái tôi rất thích sữa."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "吃",
+        "晚饭"
+      ],
+      "cum": {
+        "吃": [
+          "吃米饭",
+          "吃包子"
+        ],
+        "晚饭": [
+          "吃晚饭",
+          "做晚饭"
+        ]
+      },
+      "vd": {
+        "吃": [
+          [
+            "你想吃什么？",
+            "Bạn muốn ăn gì?"
+          ]
+        ],
+        "晚饭": [
+          "星期天我们去哪儿吃晚饭？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "包子",
+        "米饭"
+      ],
+      "anh": [
+        {
+          "anh": "banh-bao",
+          "chu": "包子 — bánh bao"
+        },
+        {
+          "anh": "com",
+          "chu": "米饭 — cơm trắng"
+        }
+      ],
+      "cum": {
+        "包子": [
+          "买包子"
+        ],
+        "米饭": [
+          "一些米饭",
+          "好吃的米饭"
+        ]
+      },
+      "vd": {
+        "包子": [
+          "我想吃包子。"
+        ],
+        "米饭": [
+          "妈妈，我想吃米饭，不想吃包子。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "非常",
+        "好吃"
+      ],
+      "cum": {
+        "非常": [
+          "非常忙",
+          "非常喜欢"
+        ],
+        "好吃": [
+          "很好吃",
+          "不好吃"
+        ]
+      },
+      "vd": {
+        "非常": [
+          [
+            "我非常喜欢中国菜。",
+            "Tôi cực kỳ thích món ăn Trung Quốc."
+          ]
+        ],
+        "好吃": [
+          [
+            "妈妈做的饺子很好吃。",
+            "Sủi cảo mẹ làm rất ngon."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "坐",
+        "出租车"
+      ],
+      "anh": [
+        {
+          "anh": "taxi",
+          "chu": "坐出租车 — đi taxi"
+        }
+      ],
+      "cum": {
+        "坐": [
+          "坐车去",
+          "请坐"
+        ],
+        "出租车": [
+          "坐出租车"
+        ]
+      },
+      "vd": {
+        "坐": [
+          [
+            "老师，您请坐。",
+            "Thưa cô, mời cô ngồi ạ."
+          ]
+        ],
+        "出租车": [
+          "坐出租车去。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "怎么"
+      ],
+      "cum": {
+        "怎么": [
+          "怎么去",
+          "怎么做"
+        ]
+      },
+      "vd": {
+        "怎么": [
+          "我们怎么去？"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "李文",
+        "白家月"
+      ],
+      [
+        "陈天中",
+        "白家月"
+      ],
+      [
+        "王一雪",
+        "刘明",
+        "刘小雪"
+      ]
+    ],
+    "anh": [
+      {
+        "anh": "dien-thoai",
+        "chu": "你的手机号是多少？"
+      },
+      null,
+      null
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "dien-thoai",
+      "tacPham": "Black smartphone in hand (Unsplash)",
+      "tacGia": "Dennis Cortés cortes",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=62246488"
+    },
+    {
+      "anh": "sieu-thi",
+      "tacPham": "HK Central NEXXUS Building Market Place by Jasons Supermarket Aisle 1",
+      "tacGia": "MPCoridro",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=6609506"
+    },
+    {
+      "anh": "sua",
+      "tacPham": "Glass of milk",
+      "tacGia": "Santeri Viinamäki",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=54154543"
+    },
+    {
+      "anh": "taxi",
+      "tacPham": "BD05416 leaving ZBAA T3 (20211229145241)",
+      "tacGia": "N509FZ",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=113827017"
+    },
+    {
+      "anh": "dien-thoai-ban",
+      "tacPham": "AT&T push button telephone western electric model 2500 dmg black",
+      "tacGia": "Jonathan Mauer",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=50534668"
+    },
+    {
+      "anh": "banh-bao",
+      "tacPham": "Baozi",
+      "tacGia": "own work",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=2191975"
+    },
+    {
+      "anh": "com",
+      "tacPham": "Bowl of rice at restaurant Long Wall",
+      "tacGia": "JIP",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=130465401"
+    }
+  ]
+}

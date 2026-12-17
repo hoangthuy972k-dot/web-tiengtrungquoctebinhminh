@@ -1,0 +1,421 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ hợp với ảnh đó.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Đúng hết! Em nhớ từ mới nhanh quá!",
+    "mon": [
+      {
+        "anh": "thien-dan",
+        "ten": "北京",
+        "giai": "Thiên Đàn — công trình nổi tiếng ở 北京 Běijīng (Bắc Kinh), quê của cô Vương."
+      },
+      {
+        "anh": "binh-gom",
+        "ten": "西安",
+        "giai": "Đội quân đất nung (binh mã dũng) — niềm tự hào của 西安 Xī’ān (Tây An)."
+      },
+      {
+        "anh": "may-bay",
+        "ten": "飞机",
+        "giai": "Chiếc máy bay đang bay — 飞机 fēijī; đi máy bay là 坐飞机."
+      },
+      {
+        "anh": "daxing",
+        "ten": "机场",
+        "giai": "Sảnh chờ rộng thênh thang — 机场 jīchǎng: sân bay (大兴机场 ở Bắc Kinh)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "爱",
+        "哪个"
+      ],
+      "cum": {
+        "爱": [
+          "爱唱歌",
+          "爱吃饺子"
+        ],
+        "哪个": [
+          "哪个人",
+          "哪个好玩儿"
+        ]
+      },
+      "vd": {
+        "爱": [
+          "你们爱吃哪个菜？"
+        ],
+        "哪个": [
+          [
+            "你喜欢哪个杯子？——这个。",
+            "Bạn thích cái cốc nào? — Cái này."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "去年",
+        "年"
+      ],
+      "cum": {
+        "去年": [
+          "去年来",
+          "去年上大学"
+        ],
+        "年": [
+          "一年",
+          "学了三年"
+        ]
+      },
+      "vd": {
+        "去年": [
+          "去年我和男朋友去了西安，今年我想去北京。"
+        ],
+        "年": [
+          [
+            "我哥哥在北京住了两年。",
+            "Anh trai mình đã sống ở Bắc Kinh hai năm."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "男朋友",
+        "家人"
+      ],
+      "anh": [
+        {
+          "anh": "/images/truc-quan/hsk1v3/bai-3/nam-tay.webp",
+          "chu": "男朋友 — nắm tay bạn trai"
+        }
+      ],
+      "cum": {
+        "男朋友": [
+          "她的男朋友",
+          "男朋友的家人"
+        ],
+        "家人": [
+          "爱家人",
+          [
+            "家人和朋友",
+            "người nhà và bạn bè"
+          ]
+        ]
+      },
+      "vd": {
+        "男朋友": [
+          [
+            "我姐姐的男朋友是医生。",
+            "Bạn trai của chị mình là bác sĩ."
+          ]
+        ],
+        "家人": [
+          "我家人都在北京。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "几",
+        "小时"
+      ],
+      "anh": [
+        {
+          "anh": "/images/truc-quan/hsk1v3/bai-7/dong-ho.webp",
+          "chu": "几个小时？— mấy tiếng đồng hồ?"
+        }
+      ],
+      "cum": {
+        "几": [
+          "几个小时",
+          "几年"
+        ],
+        "小时": [
+          "一个小时",
+          "半个小时"
+        ]
+      },
+      "vd": {
+        "几": [
+          "前几年我去了西安，非常好玩儿。"
+        ],
+        "小时": [
+          "九个小时。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "北京",
+        "西安"
+      ],
+      "anh": [
+        {
+          "anh": "thien-dan",
+          "chu": "北京 — Thiên Đàn"
+        },
+        {
+          "anh": "binh-gom",
+          "chu": "西安 — đội quân đất nung"
+        }
+      ],
+      "cum": {
+        "北京": [
+          "去北京",
+          "北京的天气"
+        ],
+        "西安": [
+          "去西安",
+          "好玩儿的西安"
+        ]
+      },
+      "vd": {
+        "北京": [
+          "我和王老师都是北京人，北京非常漂亮。"
+        ],
+        "西安": [
+          [
+            "西安的饺子很好吃。",
+            "Sủi cảo ở Tây An rất ngon."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "飞机",
+        "要"
+      ],
+      "anh": [
+        {
+          "anh": "may-bay",
+          "chu": "坐飞机 — đi máy bay"
+        }
+      ],
+      "cum": {
+        "飞机": [
+          "坐飞机",
+          "飞机上"
+        ],
+        "要": [
+          "要三个小时",
+          "要多少钱"
+        ]
+      },
+      "vd": {
+        "飞机": [
+          "你们的飞机到北京要几个小时？"
+        ],
+        "要": [
+          [
+            "坐火车去西安要几个小时？",
+            "Đi tàu hoả đến Tây An mất mấy tiếng?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "时间",
+        "早"
+      ],
+      "cum": {
+        "时间": [
+          "有时间",
+          "没有时间"
+        ],
+        "早": [
+          "很早",
+          "早点儿来"
+        ]
+      },
+      "vd": {
+        "时间": [
+          "星期天我姐姐也有时间，她可以去机场接你们。"
+        ],
+        "早": [
+          "我们星期日早上八点到大兴机场，早不早？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "机场",
+        "大兴机场"
+      ],
+      "anh": [
+        {
+          "anh": "daxing",
+          "chu": "大兴机场 — sân bay Đại Hưng, Bắc Kinh"
+        }
+      ],
+      "cum": {
+        "机场": [
+          "去机场",
+          "在机场"
+        ],
+        "大兴机场": [
+          "到大兴机场",
+          "去大兴机场"
+        ]
+      },
+      "vd": {
+        "机场": [
+          "她可以去机场接你们，你们也可以住我家。"
+        ],
+        "大兴机场": [
+          "那我们和您姐姐在大兴机场见！"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "接",
+        "住"
+      ],
+      "cum": {
+        "接": [
+          "接我",
+          "来接"
+        ],
+        "住": [
+          "住在北京",
+          "住哪里"
+        ]
+      },
+      "vd": {
+        "接": [
+          "她可以去机场接你们。"
+        ],
+        "住": [
+          [
+            "你住在哪儿？——我住在书店后边。",
+            "Bạn sống ở đâu? — Mình sống ở phía sau hiệu sách."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "好玩儿",
+        "那"
+      ],
+      "cum": {
+        "好玩儿": [
+          "很好玩儿",
+          "不好玩儿"
+        ],
+        "那": [
+          [
+            "那好吧",
+            "vậy thì được"
+          ]
+        ]
+      },
+      "vd": {
+        "好玩儿": [
+          [
+            "西安很好玩儿，你也去看看吧。",
+            "Tây An vui lắm, bạn cũng đi xem thử nhé."
+          ]
+        ],
+        "那": [
+          [
+            "你不想去北京？那我们去西安吧。",
+            "Bạn không muốn đi Bắc Kinh à? Vậy chúng mình đi Tây An nhé."
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "李文",
+        "陈天中",
+        "白家月"
+      ],
+      [
+        "李文",
+        "安妮",
+        "陈天中"
+      ],
+      [
+        "王老师",
+        "白家月",
+        "安妮"
+      ]
+    ],
+    "anh": [
+      {
+        "anh": "/images/truc-quan/hsk1v3/bai-5/mon-an.webp",
+        "chu": "中国菜 — bữa cơm Trung Quốc"
+      },
+      null,
+      null
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "thien-dan",
+      "tacPham": "SA Temple of Heaven",
+      "tacGia": "Saad Akhtar from New Delhi, India",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=346445"
+    },
+    {
+      "anh": "binh-gom",
+      "tacPham": "Terracotta Army Pit 1 - 2",
+      "tacGia": "Maros M r a z (Maros)",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=2704700"
+    },
+    {
+      "anh": "may-bay",
+      "tacPham": "B-6505 A330-243 Air China YVR 07AUG11 (6019146227)",
+      "tacGia": "Ken Fielding",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=32293064"
+    },
+    {
+      "anh": "daxing",
+      "tacPham": "Waiting room of Daxing Airport Railway Station (20190925172423)",
+      "tacGia": "N509FZ",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=82531550"
+    },
+    {
+      "anh": "/images/truc-quan/hsk1v3/bai-3/nam-tay.webp",
+      "tacPham": "Adult couple holding hands",
+      "tacGia": "Alice Donovan Rouse (@alicekat)",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=79267061"
+    },
+    {
+      "anh": "/images/truc-quan/hsk1v3/bai-7/dong-ho.webp",
+      "tacPham": "Modern functual kept battery driven wall clock",
+      "tacGia": "Islander61",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=89255135"
+    },
+    {
+      "anh": "/images/truc-quan/hsk1v3/bai-5/mon-an.webp",
+      "tacPham": "Special foods & cuisines in Chongqing - Family Dinner 3rd",
+      "tacGia": "Jason M. C., Han",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=78342888"
+    }
+  ]
+}

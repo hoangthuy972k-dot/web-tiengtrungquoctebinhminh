@@ -1,0 +1,443 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ hợp với ảnh đó.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Đúng hết! Ngày nghỉ của em chắc vui lắm!",
+    "mon": [
+      {
+        "anh": "may-tinh",
+        "ten": "电脑",
+        "giai": "Chiếc máy tính xách tay trên bàn — 电脑 diànnǎo: máy tính."
+      },
+      {
+        "anh": "nau-an",
+        "ten": "做饭",
+        "giai": "Đảo thức ăn trong chảo trên bếp — 做饭 zuò fàn: nấu ăn, nấu cơm."
+      },
+      {
+        "anh": "sui-cao",
+        "ten": "饺子",
+        "giai": "Đĩa sủi cảo luộc — 饺子 jiǎozi, món người Trung Quốc rất thích."
+      },
+      {
+        "anh": "vong",
+        "ten": "休息",
+        "giai": "Nằm võng thư giãn ngày nghỉ — 休息 xiūxi: nghỉ, nghỉ ngơi."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "今天",
+        "星期"
+      ],
+      "cum": {
+        "今天": [
+          [
+            "今天的菜",
+            "món ăn hôm nay"
+          ]
+        ],
+        "星期": [
+          "星期几",
+          "星期一"
+        ]
+      },
+      "vd": {
+        "今天": [
+          "今天几号？"
+        ],
+        "星期": [
+          [
+            "今天星期几？——星期五。",
+            "Hôm nay thứ mấy? — Thứ sáu."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "月",
+        "号"
+      ],
+      "anh": [
+        {
+          "anh": "lich",
+          "chu": "几月几号？— lịch để bàn: 7月11号"
+        }
+      ],
+      "cum": {
+        "月": [
+          "几月",
+          "五月"
+        ],
+        "号": [
+          "几号",
+          "十号"
+        ]
+      },
+      "vd": {
+        "月": [
+          [
+            "今天五月二十号。",
+            "Hôm nay là ngày 20 tháng 5."
+          ]
+        ],
+        "号": [
+          "今天9月8号。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "日",
+        "星期日"
+      ],
+      "cum": {
+        "日": [
+          "五月一日",
+          "几月几日"
+        ]
+      },
+      "vd": {
+        "日": [
+          [
+            "今天是五月一日。",
+            "Hôm nay là ngày 1 tháng 5."
+          ]
+        ],
+        "星期日": [
+          "星期日。今天我休息。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "星期天",
+        "休息"
+      ],
+      "anh": [
+        {
+          "anh": "vong",
+          "chu": "星期天休息 — Chủ nhật nằm võng"
+        }
+      ],
+      "cum": {
+        "休息": [
+          "想休息",
+          "不休息"
+        ]
+      },
+      "vd": {
+        "星期天": [
+          "星期天我也做饭。"
+        ],
+        "休息": [
+          [
+            "你今天休息吗？——不，我很忙。",
+            "Hôm nay bạn nghỉ à? — Không, mình bận lắm."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "做饭",
+        "做"
+      ],
+      "anh": [
+        {
+          "anh": "nau-an",
+          "chu": "做饭 — nấu ăn"
+        }
+      ],
+      "cum": {
+        "做饭": [
+          "想做饭"
+        ],
+        "做": [
+          "做菜",
+          "做什么"
+        ]
+      },
+      "vd": {
+        "做饭": [
+          "你会做饭吗？"
+        ],
+        "做": [
+          "你会做什么？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "面条儿",
+        "饺子"
+      ],
+      "anh": [
+        {
+          "anh": "mi",
+          "chu": "面条儿 — mì sợi"
+        },
+        {
+          "anh": "sui-cao",
+          "chu": "饺子 — sủi cảo"
+        }
+      ],
+      "cum": {
+        "面条儿": [
+          "做面条儿"
+        ],
+        "饺子": [
+          "中国饺子"
+        ]
+      },
+      "vd": {
+        "面条儿": [
+          "我会做面条儿、饺子。"
+        ],
+        "饺子": [
+          [
+            "你喜欢饺子吗？",
+            "Bạn có thích sủi cảo không?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "一些",
+        "菜"
+      ],
+      "anh": [
+        {
+          "anh": "mon-an",
+          "chu": "一些中国菜 — vài món ăn Trung Quốc"
+        }
+      ],
+      "cum": {
+        "一些": [
+          "一些菜",
+          "一些饺子"
+        ],
+        "菜": [
+          "中国菜",
+          "做菜"
+        ]
+      },
+      "vd": {
+        "一些": [
+          "也会做一些菜。"
+        ],
+        "菜": [
+          "你会做这两个菜吗？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "会",
+        "喜欢"
+      ],
+      "cum": {
+        "会": [
+          "会做饭",
+          "不会"
+        ],
+        "喜欢": [
+          "喜欢中国菜",
+          "很喜欢"
+        ]
+      },
+      "vd": {
+        "会": [
+          [
+            "爸爸不会做饭，妈妈会。",
+            "Bố không biết nấu ăn, mẹ thì biết."
+          ]
+        ],
+        "喜欢": [
+          [
+            "我很喜欢我的中文老师。",
+            "Tôi rất thích cô giáo tiếng Trung của tôi."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "新",
+        "电脑"
+      ],
+      "anh": [
+        {
+          "anh": "may-tinh",
+          "chu": "新电脑 — máy tính mới"
+        }
+      ],
+      "cum": {
+        "新": [
+          "新同学",
+          "新老师"
+        ],
+        "电脑": [
+          "新电脑",
+          "我的电脑"
+        ]
+      },
+      "vd": {
+        "新": [
+          [
+            "我们有一个新同学。",
+            "Lớp chúng tôi có một bạn mới."
+          ]
+        ],
+        "电脑": [
+          "这是你的新电脑吗？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "真",
+        "好看"
+      ],
+      "cum": {
+        "真": [
+          "真好",
+          "真高兴"
+        ],
+        "好看": [
+          "很好看",
+          "不好看"
+        ]
+      },
+      "vd": {
+        "真": [
+          [
+            "今天我真高兴！",
+            "Hôm nay tôi vui thật!"
+          ]
+        ],
+        "好看": [
+          "真好看！"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "下班"
+      ],
+      "cum": {
+        "下班": [
+          "下班做饭"
+        ]
+      },
+      "vd": {
+        "下班": [
+          "同乐，下班吗？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "它"
+      ],
+      "cum": {
+        "它": [
+          "喜欢它"
+        ]
+      },
+      "vd": {
+        "它": [
+          "我也很喜欢它。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "刘明",
+        "王一雪"
+      ],
+      [
+        "王一雪",
+        "杨同乐"
+      ],
+      [
+        "王一雪",
+        "杨同乐"
+      ]
+    ],
+    "anh": [
+      null,
+      null,
+      {
+        "anh": "may-tinh",
+        "chu": "这是你的新电脑吗？"
+      }
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "may-tinh",
+      "tacPham": "HP ENVY 14 eb0001nx Laptop",
+      "tacGia": "Kskhh",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=114708355"
+    },
+    {
+      "anh": "nau-an",
+      "tacPham": "Ginger chicken (3168342551)",
+      "tacGia": "Ginny",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=8196053"
+    },
+    {
+      "anh": "sui-cao",
+      "tacPham": "Jiaozi GS CN",
+      "tacGia": "Emcc83",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=102442263"
+    },
+    {
+      "anh": "vong",
+      "tacPham": "Hammock - Polynesia",
+      "tacGia": "Chris McClave from Connecticut, United States",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=4098084"
+    },
+    {
+      "anh": "lich",
+      "tacPham": "Desk calendar 2022 July 11 - 03-53PM",
+      "tacGia": "Nesnad",
+      "giayPhep": "CC BY 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=120330130"
+    },
+    {
+      "anh": "mi",
+      "tacPham": "Lanzhou-style beef noodle soup at Qiaotou (20190610190359)",
+      "tacGia": "N509FZ",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=79613972"
+    },
+    {
+      "anh": "mon-an",
+      "tacPham": "Special foods & cuisines in Chongqing - Family Dinner 3rd",
+      "tacGia": "Jason M. C., Han",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=78342888"
+    }
+  ]
+}

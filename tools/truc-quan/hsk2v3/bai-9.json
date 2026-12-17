@@ -1,0 +1,282 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Đi uống cà phê thôi — mà nhớ đi bộ nhé!",
+    "mon": [
+      {
+        "anh": "ca-phe",
+        "ten": "咖啡",
+        "giai": "Tách cà phê sữa có vẽ hình trên mặt — 咖啡 kāfēi (喝咖啡: uống cà phê)."
+      },
+      {
+        "anh": "cua-hang",
+        "ten": "门口",
+        "giai": "Chỗ cửa ra vào của một cửa hàng — 门口 ménkǒu (商店门口: trước cửa hàng)."
+      },
+      {
+        "anh": "/images/truc-quan/hsk2v3/bai-5/di-bo.webp",
+        "ten": "走路",
+        "giai": "Những đôi chân bước trên vỉa hè — 走路 zǒulù là đi bộ (走路回家: đi bộ về nhà)."
+      },
+      {
+        "anh": "huou",
+        "ten": "高",
+        "giai": "Hai chú hươu cao cổ cao vượt cả bụi cây — 高 gāo là cao (个子很高)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "咖啡",
+        "门口"
+      ],
+      "anh": [
+        {
+          "anh": "ca-phe",
+          "chu": "一杯咖啡 — một tách cà phê"
+        },
+        {
+          "anh": "cua-hang",
+          "chu": "商店门口 — trước cửa hàng"
+        }
+      ],
+      "cum": {
+        "咖啡": [
+          "喝咖啡",
+          "咖啡店"
+        ],
+        "门口": [
+          "学校门口",
+          "在门口等"
+        ]
+      },
+      "vd": {
+        "咖啡": [
+          "喝了咖啡，晚上就别想睡觉了。"
+        ],
+        "门口": [
+          "门口有家奶茶店。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "离",
+        "近"
+      ],
+      "cum": {
+        "离": [
+          "离学校很近",
+          "离家多远"
+        ],
+        "近": [
+          "很近",
+          "近一点儿"
+        ]
+      },
+      "vd": {
+        "离": [
+          "现在离我的生日还有三天。"
+        ],
+        "近": [
+          "这里离家很近，还是走路吧。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "走路",
+        "周"
+      ],
+      "anh": [
+        {
+          "anh": "/images/truc-quan/hsk2v3/bai-5/di-bo.webp",
+          "chu": "走路 — đi bộ"
+        }
+      ],
+      "cum": {
+        "走路": [
+          "走路去",
+          "走路回家"
+        ],
+        "周": [
+          "这周",
+          "下周"
+        ]
+      },
+      "vd": {
+        "走路": [
+          [
+            "这周我每天都走路上班。",
+            "Tuần này ngày nào tôi cũng đi bộ đi làm."
+          ]
+        ],
+        "周": [
+          "下周我们一起去打篮球吧。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "高",
+        "个子"
+      ],
+      "anh": [
+        {
+          "anh": "huou",
+          "chu": "很高 — rất cao"
+        }
+      ],
+      "cum": {
+        "高": [
+          "很高",
+          "比我高"
+        ],
+        "个子": [
+          "高个子",
+          "他的个子"
+        ]
+      },
+      "vd": {
+        "高": [
+          "妹妹有姐姐高吗？"
+        ],
+        "个子": [
+          "她的个子比我高。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "这样",
+        "那么"
+      ],
+      "cum": {
+        "这样": [
+          "这样做",
+          "这样的人"
+        ],
+        "那么": [
+          "那么远",
+          "那么贵"
+        ]
+      },
+      "vd": {
+        "这样": [
+          "这样的手表比那样的贵。"
+        ],
+        "那么": [
+          "儿子的个子没有他那么高。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "旁边",
+        "男孩儿"
+      ],
+      "cum": {
+        "旁边": [
+          "学校旁边",
+          "在旁边"
+        ],
+        "男孩儿": [
+          "一个男孩儿",
+          "那个男孩儿"
+        ]
+      },
+      "vd": {
+        "旁边": [
+          "咖啡店就在商店旁边。"
+        ],
+        "男孩儿": [
+          "那个男孩儿篮球打得很好。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "坏"
+      ],
+      "cum": {
+        "坏": [
+          "坏了",
+          "没坏"
+        ]
+      },
+      "vd": {
+        "坏": [
+          "我的手表坏了，不知道现在几点。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "王一雪",
+        "刘明"
+      ],
+      [
+        "王一雪",
+        "刘明"
+      ],
+      [
+        "王一雪",
+        "刘明"
+      ],
+      [
+        "王一雪"
+      ]
+    ],
+    "anh": [
+      null,
+      {
+        "anh": "cua-hang",
+        "chu": "Ra khỏi cửa hàng"
+      },
+      {
+        "anh": "ca-phe",
+        "chu": "Cà phê ở quán này ngon lắm"
+      }
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "ca-phe",
+      "tacPham": "Latte art",
+      "tacGia": "Mortefot from Flickr",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=738641"
+    },
+    {
+      "anh": "cua-hang",
+      "tacPham": "HK CWB Sino Plaza Metro Books shop entrance 2",
+      "tacGia": "Bmetrosino",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=8326851"
+    },
+    {
+      "anh": "/images/truc-quan/hsk2v3/bai-5/di-bo.webp",
+      "tacPham": "Pedestrians' Feet (Unsplash)",
+      "tacGia": "Tobias Zils herrzett",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=61669032"
+    },
+    {
+      "anh": "huou",
+      "tacPham": "Giraffe Ithala KZN South Africa Luca Galuzzi 2004",
+      "tacGia": "Luca Galuzzi (Lucag)",
+      "giayPhep": "CC BY-SA 2.5",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=1810579"
+    }
+  ]
+}

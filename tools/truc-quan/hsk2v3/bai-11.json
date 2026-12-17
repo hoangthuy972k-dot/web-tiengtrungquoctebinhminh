@@ -1,0 +1,279 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Chúc em lúc nào cũng khoẻ, không phải uống thuốc!",
+    "mon": [
+      {
+        "anh": "thuoc",
+        "ten": "药",
+        "giai": "Những viên thuốc nhiều màu — 药 yào (吃药: uống thuốc)."
+      },
+      {
+        "anh": "hieu-thuoc",
+        "ten": "药店",
+        "giai": "Quầy có kệ xếp đầy hộp thuốc — 药店 yàodiàn là hiệu thuốc."
+      },
+      {
+        "anh": "duong",
+        "ten": "路上",
+        "giai": "Xe cộ nối đuôi nhau trên đường — 路上 lùshang là trên đường (路上车很多)."
+      },
+      {
+        "anh": "oc",
+        "ten": "慢",
+        "giai": "Chú ốc sên bò từng chút một — 慢 màn là chậm (开慢一点儿: lái chậm một chút)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "药",
+        "药店"
+      ],
+      "anh": [
+        {
+          "anh": "thuoc",
+          "chu": "药 — thuốc"
+        },
+        {
+          "anh": "hieu-thuoc",
+          "chu": "药店 — hiệu thuốc"
+        }
+      ],
+      "cum": {
+        "药": [
+          "吃药",
+          "买药"
+        ],
+        "药店": [
+          "去药店",
+          "最近的药店"
+        ]
+      },
+      "vd": {
+        "药": [
+          "医生开了一些药，吃完就好多了。"
+        ],
+        "药店": [
+          "药店就在医院旁边。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "头",
+        "疼"
+      ],
+      "cum": {
+        "头": [
+          "头疼",
+          "头不舒服"
+        ],
+        "疼": [
+          "很疼",
+          "不疼"
+        ]
+      },
+      "vd": {
+        "头": [
+          "现在头没那么疼了。"
+        ],
+        "疼": [
+          "现在不能动，一动就疼。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "动"
+      ],
+      "cum": {
+        "动": [
+          "动一动",
+          "别动"
+        ]
+      },
+      "vd": {
+        "动": [
+          [
+            "头疼的时候别动，休息一会儿吧。",
+            "Lúc đau đầu thì đừng cử động, nghỉ một lát đi."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "身体",
+        "时"
+      ],
+      "cum": {
+        "身体": [
+          "好身体",
+          "身体不舒服"
+        ],
+        "时": [
+          "上课时",
+          "吃饭时"
+        ]
+      },
+      "vd": {
+        "身体": [
+          "我一有时间就去运动，身体比以前好多了。"
+        ],
+        "时": [
+          "身体不舒服时更要好好吃饭。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "经常",
+        "最"
+      ],
+      "cum": {
+        "经常": [
+          "经常去",
+          "经常运动"
+        ],
+        "最": [
+          "最喜欢",
+          "最近的药店"
+        ]
+      },
+      "vd": {
+        "经常": [
+          "我经常跟朋友去踢足球。"
+        ],
+        "最": [
+          "在我们家，爸爸最高。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "进",
+        "着"
+      ],
+      "cum": {
+        "进": [
+          "请进",
+          "进教室"
+        ],
+        "着": [
+          "坐着",
+          "拿着"
+        ]
+      },
+      "vd": {
+        "进": [
+          "李文，快请进！"
+        ],
+        "着": [
+          "教室的门开着。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "路上",
+        "慢"
+      ],
+      "anh": [
+        {
+          "anh": "duong",
+          "chu": "路上车很多 — trên đường nhiều xe"
+        },
+        {
+          "anh": "oc",
+          "chu": "很慢 — rất chậm"
+        }
+      ],
+      "cum": {
+        "路上": [
+          "在路上",
+          "回家的路上"
+        ],
+        "慢": [
+          "慢一点儿",
+          "走得很慢"
+        ]
+      },
+      "vd": {
+        "路上": [
+          "路上要小心。"
+        ],
+        "慢": [
+          "他跑得比我慢。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "王老师",
+        "白家月"
+      ],
+      [
+        "王老师",
+        "白家月",
+        "李文"
+      ],
+      [
+        "王老师",
+        "白家月",
+        "李文"
+      ],
+      [
+        "白家月"
+      ]
+    ],
+    "anh": [
+      null,
+      null,
+      {
+        "anh": "thuoc",
+        "chu": "Bác sĩ kê ít thuốc cho Gia Nguyệt"
+      }
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "thuoc",
+      "tacPham": "Four colors of pills",
+      "tacGia": "Ragesoss",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=5289257"
+    },
+    {
+      "anh": "hieu-thuoc",
+      "tacPham": "Pharmacie in Paulista Avenue",
+      "tacGia": "Wilfredor",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=57940687"
+    },
+    {
+      "anh": "duong",
+      "tacPham": "BAB 659 traffic jam 100 2386",
+      "tacGia": "LosHawlos",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=453127"
+    },
+    {
+      "anh": "oc",
+      "tacPham": "Common snail",
+      "tacGia": "macrophile on Flickr",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=81761"
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Sẵn sàng bay sang Trung Quốc thêm lần nữa!",
+    "mon": [
+      {
+        "anh": "duong",
+        "ten": "路",
+        "giai": "Con đường trải dài phía trước — 路 lù (一条路; 走路: đi bộ)."
+      },
+      {
+        "anh": "chim",
+        "ten": "鸟",
+        "giai": "Chú chim nhỏ đậu trên cành — 鸟 niǎo (小鸟: chim nhỏ)."
+      },
+      {
+        "anh": "san-bay",
+        "ten": "机场",
+        "giai": "Nhà ga sân bay mái rộng, đèn sáng trưng — 机场 jīchǎng (sân bay)."
+      },
+      {
+        "anh": "may-bay",
+        "ten": "飞",
+        "giai": "Chiếc máy bay đang bay trên trời — 飞 fēi là bay (飞到北京: bay đến Bắc Kinh)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "机场",
+        "机票"
+      ],
+      "anh": [
+        {
+          "anh": "san-bay",
+          "chu": "机场 — sân bay"
+        }
+      ],
+      "cum": {
+        "机场": [
+          "去机场",
+          "到机场接"
+        ],
+        "机票": [
+          "买机票",
+          "一张机票"
+        ]
+      },
+      "vd": {
+        "机场": [
+          "机场离这儿很远，要早点儿出门。"
+        ],
+        "机票": [
+          "我记得你那次的机票很便宜。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "飞",
+        "鸟"
+      ],
+      "anh": [
+        {
+          "anh": "may-bay",
+          "chu": "飞 — bay"
+        },
+        {
+          "anh": "chim",
+          "chu": "小鸟 — chú chim nhỏ"
+        }
+      ],
+      "cum": {
+        "飞": [
+          "飞到北京",
+          "飞过来"
+        ],
+        "鸟": [
+          "一只鸟",
+          "小鸟"
+        ]
+      },
+      "vd": {
+        "飞": [
+          "我们好像小鸟，一起飞到北京，再一起飞回这里。"
+        ],
+        "鸟": [
+          "你看，那只小鸟多漂亮啊！"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "出国",
+        "出门"
+      ],
+      "cum": {
+        "出国": [
+          "出国旅游",
+          "第一次出国"
+        ],
+        "出门": [
+          "出门旅游",
+          "早点儿出门"
+        ]
+      },
+      "vd": {
+        "出国": [
+          "儿子就要出国上大学了。"
+        ],
+        "出门": [
+          "今天下着雪，我不想出门。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "姓名",
+        "高中"
+      ],
+      "cum": {
+        "姓名": [
+          "写姓名",
+          "你的姓名"
+        ],
+        "高中": [
+          "上高中",
+          "高中的同学"
+        ]
+      },
+      "vd": {
+        "姓名": [
+          "请您说一下他的姓名，我看看有没有这个人。"
+        ],
+        "高中": [
+          "他是我的高中同学，我们认识十多年了。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "路",
+        "好像"
+      ],
+      "anh": [
+        {
+          "anh": "duong",
+          "chu": "一条路 — một con đường"
+        }
+      ],
+      "cum": {
+        "路": [
+          "一条路",
+          "去机场的路"
+        ],
+        "好像": [
+          "好像下雨了",
+          "好像认识"
+        ]
+      },
+      "vd": {
+        "路": [
+          "路上车很多，我们坐地铁去吧。"
+        ],
+        "好像": [
+          [
+            "我们好像走错路了。",
+            "Hình như chúng ta đi nhầm đường rồi."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "门票"
+      ],
+      "anh": [
+        {
+          "anh": "/images/truc-quan/hsk2v3/bai-2/ve.webp",
+          "chu": "票 — vé"
+        }
+      ],
+      "cum": {
+        "门票": [
+          "买门票",
+          "网上买门票"
+        ]
+      },
+      "vd": {
+        "门票": [
+          "我记得这里的门票不到10块钱。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "王老师",
+        "白家月",
+        "陈天中"
+      ],
+      [
+        "王老师",
+        "白家月",
+        "陈天中",
+        "李文"
+      ],
+      [
+        "王老师",
+        "白家月",
+        "陈天中",
+        "李文"
+      ],
+      [
+        "李文"
+      ]
+    ],
+    "anh": [
+      null,
+      null,
+      {
+        "anh": "may-bay",
+        "chu": "Lại sắp được bay sang Bắc Kinh rồi"
+      },
+      {
+        "anh": "chim",
+        "chu": "“Chúng mình giống như hai chú chim nhỏ”"
+      }
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "duong",
+      "tacPham": "Empty road in Sahara",
+      "tacGia": "Zakmkldz",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=87630309"
+    },
+    {
+      "anh": "chim",
+      "tacPham": "Common Kingfisher Alcedo atthis",
+      "tacGia": "Andreas Trepte",
+      "giayPhep": "CC BY-SA 2.5",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=29351592"
+    },
+    {
+      "anh": "san-bay",
+      "tacPham": "Berlin Brandenburg Airport Terminal 1 at night",
+      "tacGia": "Arne Müseler",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=95930804"
+    },
+    {
+      "anh": "may-bay",
+      "tacPham": "Hb-izh saab-2000 airplane",
+      "tacGia": "Bolla",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=15151942"
+    },
+    {
+      "anh": "/images/truc-quan/hsk2v3/bai-2/ve.webp",
+      "tacPham": "HK Hung Hom 寶石戲院 Lux Theatre historical exhibits - movie tickets n seating floorplan Mar-2013",
+      "tacGia": "Mandralimari",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=25075376"
+    }
+  ]
+}

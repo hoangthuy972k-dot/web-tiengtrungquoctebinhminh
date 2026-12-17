@@ -4304,6 +4304,51 @@
     kdpMo(lesson); // 1 phut phat am tu tu vung cua bai, truoc phan ghep tranh
 
     rsHideNotice('#wpContent');
+    // Bai co trucQuanData: 看图配对 (anh mon an + the ten mon + the vi) thay khoi ghep tranh cu.
+    // Diem ghi y nhu cu: recordLessonScore(..., 'warmup', {correct, total}).
+    loadLessonRawData(lesson).then(function (d) {
+      var tq = d && d.trucQuanData;
+      if (!(tq && tq.khoiDong && tq.khoiDong.mon && tq.khoiDong.mon.length)) return false;
+      return napTrucQuan().then(function (ok) {
+        if (!ok || currentHubLesson !== lesson) return ok;
+        $('#wpSubtitle').textContent = '看图配对 · ' + tq.khoiDong.mon.length + ' món — ghép tên món và vị';
+        window.TrucQuan.khoiDong($('#wpContent'), tq, {
+          doc: vpSpeak,
+          nguon: true,
+          ghi: function (dung, tong) { recordLessonScore(lesson, 'warmup', { correct: dung, total: tong }); }
+        });
+        return true;
+      });
+    }).catch(function () { return false; }).then(function (daVe) {
+      if (daVe || currentHubLesson !== lesson) return;
+      khoiDongCu(levelId, lesson);
+    });
+
+    $('#warmupPractice').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // Nap truc-quan.css + truc-quan.js (?v= rieng tung file qua window.__assetUrl)
+  var tqAppNapP = null;
+  function napTrucQuan() {
+    var coCss = !!document.querySelector('link[href*="/css/truc-quan.css"]');
+    if (window.TrucQuan && coCss) return Promise.resolve(true);
+    if (!tqAppNapP) {
+      tqAppNapP = Promise.all([
+        coCss ? null : new Promise(function (xong) {
+          var l = document.createElement('link');
+          l.rel = 'stylesheet';
+          l.href = window.__assetUrl('/css/truc-quan.css');
+          l.onload = xong;
+          l.onerror = function () { l.remove(); xong(); };
+          document.head.appendChild(l);
+        }),
+        window.TrucQuan ? null : napScript('/js/truc-quan.js')
+      ]).then(function () { tqAppNapP = null; return !!window.TrucQuan; });
+    }
+    return tqAppNapP;
+  }
+
+  function khoiDongCu(levelId, lesson) {
     loadLessonWarmup(lesson).then(function (data) {
       wpItems = data || [];
       wpSel = null;
@@ -4327,8 +4372,6 @@
     }).catch(function () {
       $('#wpContent').innerHTML = '<p style="color:var(--color-gray-500);">Không tải được nội dung khởi động của bài này.</p>';
     });
-
-    $('#warmupPractice').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   var wpOrder = { cards: [], opts: [] };
@@ -5737,7 +5780,9 @@
             writingData: iframe.contentWindow.writingData || null,
             retellData: iframe.contentWindow.retellData || null,
             synonymData: iframe.contentWindow.synonymData || null,
-            sgkData: iframe.contentWindow.sgkData || null
+            sgkData: iframe.contentWindow.sgkData || null,
+            // Hoc truc quan (truc-quan.js) — chi bai co tools/hsk4v3/bai-N/truc-quan.json
+            trucQuanData: iframe.contentWindow.trucQuanData || null
           }));
         } catch (e) {
           document.body.removeChild(iframe);
@@ -5832,6 +5877,9 @@
     { id: 'listen-zh', label: 'Nghe → chọn từ' }
   ];
   var vpMode = 'hoc';
+  var vpTq = null; // trucQuanData cua bai dang mo (null = bai thuong)
+  var VP_TAB_TQ = { id: 'cap', label: 'Thẻ trực quan' };
+  function vpTabs() { return vpTq ? [VP_TAB_TQ].concat(VP_TABS) : VP_TABS; }
   var vpMoThem = false; // da bam mo cac kieu do khac chua
   var vpVocab = [];
   // Cau noi cho So tu (so-tu.js): tu cua the dang xem, bai dang hoc, va dua tu vua danh dau len dau lich on
@@ -6026,8 +6074,11 @@
     rsHideNotice('#vpContent');
     loadLessonVocab(lesson).then(function (vocabData) {
       vpVocab = vocabData;
+      // Bai co the tu theo cap (trucQuanData.capTu): them tab "Thẻ trực quan" dung dau va mo san
+      var dl = lessonDataCache[lesson.fullPageUrl];
+      vpTq = dl && dl.trucQuanData && dl.trucQuanData.capTu && dl.trucQuanData.capTu.length ? dl.trucQuanData : null;
       var savedMode = rsGet('vocab:mode');
-      vpMode = VP_TABS.some(function (t) { return t.id === savedMode; }) ? savedMode : 'hoc';
+      vpMode = vpTabs().some(function (t) { return t.id === savedMode; }) ? savedMode : (vpTq ? 'cap' : 'hoc');
       vpMoThem = false;
       vpQuiz = null;
       $('#vpSubtitle').textContent = vocabData.length + ' từ trong bài học này';
@@ -6045,9 +6096,10 @@
     var wrap = $('#vpTabs');
     wrap.innerHTML = '';
     // Hai tab chinh; 4 kieu do cu gap lai cho do roi mat
-    var mo = vpMoThem || VP_TABS.slice(2).some(function (t) { return t.id === vpMode; });
+    var tabs = vpTabs(), soChinh = vpTq ? 3 : 2;
+    var mo = vpMoThem || tabs.slice(soChinh).some(function (t) { return t.id === vpMode; });
     $('#vpTabsHint').hidden = !mo;
-    VP_TABS.slice(0, mo ? VP_TABS.length : 2).forEach(function (t) {
+    tabs.slice(0, mo ? tabs.length : soChinh).forEach(function (t) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'vp-tab' + (t.id === vpMode ? ' active' : '');
@@ -6056,7 +6108,7 @@
         vpMode = t.id;
         vpQuiz = null;
         rsHideNotice('#vpContent');
-        rsSet('vocab:mode', t.id === 'hoc' ? null : t.id);
+        rsSet('vocab:mode', t.id === 'hoc' && !vpTq ? null : t.id);
         renderVpTabs();
         renderVpContent();
       });
@@ -6094,8 +6146,35 @@
     });
   }
 
+  // The tu theo cap (truc-quan.js): anh, net chu, cum tu, vi du — chi de hoc, khong ghi diem;
+  // buoc Tu moi van tinh xong o "Học từng chặng" nhu cu (nut o cuoi the dan sang do).
+  function renderVpCap() {
+    var wrap = $('#vpContent'), bai = currentHubLesson, tq = vpTq;
+    wrap.innerHTML = '<p style="color:var(--color-gray-500);">Đang tải...</p>';
+    napTrucQuan().then(function (ok) {
+      if (currentHubLesson !== bai || vpMode !== 'cap') return;
+      if (!ok) { vpMode = 'hoc'; renderVpTabs(); renderVpHoc(); return; }
+      var m = bai.fullPageUrl.match(/\/lessons\/([\w-]+)\.html$/);
+      window.TrucQuan.theTu(wrap, tq, {
+        doc: vpSpeak,
+        nguon: true,
+        pinyin: !!(window.PinyinCheDo && window.PinyinCheDo.hien(bai.fullPageUrl, 'hoc')),
+        hz: m ? { lib: window.__assetUrl('/js/vendor/hanzi-writer.min.js'), net: window.__assetUrl('/js/' + m[1] + '-strokes.js') } : null,
+        cuoi: '<div class="tq-cuoi"><button type="button" class="tq-nut tq-nut-chinh" data-vp-sang="hoc">Xem xong rồi? Học từng chặng để ghi nhớ →</button></div>'
+      });
+      var sang = wrap.querySelector('[data-vp-sang]');
+      if (sang) sang.addEventListener('click', function () {
+        vpMode = 'hoc'; vpQuiz = null; rsSet('vocab:mode', 'hoc');
+        renderVpTabs(); renderVpContent();
+        $('#vocabPractice').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  }
+
   function renderVpContent() {
-    if (vpMode === 'hoc') {
+    if (vpMode === 'cap' && vpTq) {
+      renderVpCap();
+    } else if (vpMode === 'hoc') {
       renderVpHoc();
     } else if (vpMode === 'list') {
       renderVpList();

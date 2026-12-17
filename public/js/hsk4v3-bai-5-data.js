@@ -4799,15 +4799,15 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "刘明",
-    "anh": "/images/hsk4v3/nv/liuming.webp"
+    "anh": "/images/nhan-vat/liuming.svg"
    },
    {
     "ten": "白家月",
-    "anh": "/images/hsk4v3/nv/bai.webp"
+    "anh": "/images/nhan-vat/bai.svg"
    },
    {
     "ten": "王一雪",
-    "anh": "/images/hsk4v3/nv/yixue.webp"
+    "anh": "/images/nhan-vat/yixue.svg"
    }
   ],
   "preQuiz": [
@@ -4883,19 +4883,19 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "王一雪",
-    "anh": "/images/hsk4v3/nv/yixue.webp"
+    "anh": "/images/nhan-vat/yixue.svg"
    },
    {
     "ten": "白家月",
-    "anh": "/images/hsk4v3/nv/bai.webp"
+    "anh": "/images/nhan-vat/bai.svg"
    },
    {
     "ten": "刘明",
-    "anh": "/images/hsk4v3/nv/liuming.webp"
+    "anh": "/images/nhan-vat/liuming.svg"
    },
    {
     "ten": "李文",
-    "anh": "/images/hsk4v3/nv/liwen.webp"
+    "anh": "/images/nhan-vat/liwen.svg"
    }
   ],
   "preQuiz": [
@@ -4971,7 +4971,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -5036,7 +5036,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -5984,4 +5984,1838 @@ var writingData = {
   "zh": "我来自越南，越南菜的种类够多的，味道也够丰富的。一般来说，北方人喜欢吃咸一点儿的，南方人更喜欢吃甜的，中部人最爱吃辣，有的菜辣是辣，不过非常香。越南人每天至少吃一次米饭或者米线，最有名的越南河粉就是用米做的，汤是用牛骨头煮了好几个小时才做成的。越南菜用油不多，还会配很多新鲜的蔬菜，既好吃又健康。在越南，一家人吃饭的时候，大家聚在一起，要等爷爷奶奶拿起筷子，年轻人再开始吃，这是尊重老人的表现。和朋友聚餐就比较随意了，有时候一个人请客，有时候各付各的。欢迎大家来美食节尝尝越南菜！",
   "py": "Wǒ láizì Yuènán, Yuènán cài de zhǒnglèi gòu duō de, wèidào yě gòu fēngfù de. Yìbān láishuō, běifāngrén xǐhuan chī xián yìdiǎnr de, nánfāngrén gèng xǐhuan chī tián de, zhōngbù rén zuì ài chī là, yǒude cài là shì là, búguò fēicháng xiāng. Yuènánrén měitiān zhìshǎo chī yí cì mǐfàn huòzhě mǐxiàn, zuì yǒumíng de Yuènán héfěn jiùshì yòng mǐ zuò de, tāng shì yòng niú gǔtou zhǔ le hǎojǐ gè xiǎoshí cái zuòchéng de. Yuènán cài yòng yóu bù duō, hái huì pèi hěn duō xīnxiān de shūcài, jì hǎochī yòu jiànkāng. Zài Yuènán, yì jiārén chīfàn de shíhou, dàjiā jù zài yìqǐ, yào děng yéye nǎinai náqǐ kuàizi, niánqīngrén zài kāishǐ chī, zhè shì zūnzhòng lǎorén de biǎoxiàn. Hé péngyou jùcān jiù bǐjiào suíyì le, yǒushíhou yí gè rén qǐngkè, yǒushíhou gè fù gè de. Huānyíng dàjiā lái měishí jié chángchang Yuènán cài!"
  }
+};
+var trucQuanData = {
+ "anhMo": {
+  "src": "/images/hsk4v3/bai-5/anh/shuizhuyu.webp",
+  "w": 800,
+  "h": 600,
+  "chu": "Bài khoá 1: Lưu Minh “专门” nấu 水煮鱼 cho Bạch Gia Nguyệt. Nhìn thì đỏ rực, rất cay — nhưng thật ra chỉ có lớp trên cùng là dầu ớt. Còn em: 你敢吃吗？",
+  "zh": "水煮鱼",
+  "py": "Shuǐzhǔyú",
+  "vn": "cá luộc cay (món Tứ Xuyên, cá nấu trong dầu ớt)"
+ },
+ "khoiDong": {
+  "de": "看图配对 — Nhìn 4 ảnh, ghép mỗi món với TÊN MÓN và VỊ chính của nó. Chạm một thẻ bên dưới rồi chạm vào ảnh (hoặc chạm ảnh trước).",
+  "vi": [
+   {
+    "zh": "酸",
+    "py": "suān",
+    "vn": "chua"
+   },
+   {
+    "zh": "甜",
+    "py": "tián",
+    "vn": "ngọt"
+   },
+   {
+    "zh": "咸",
+    "py": "xián",
+    "vn": "mặn"
+   },
+   {
+    "zh": "辣",
+    "py": "là",
+    "vn": "cay"
+   }
+  ],
+  "mon": [
+   {
+    "src": "/images/hsk4v3/bai-5/anh/laziji.webp",
+    "w": 800,
+    "h": 600,
+    "chu": "",
+    "ten": "辣子鸡",
+    "py": "Làzǐjī",
+    "vn": "gà xào ớt khô (món Tứ Xuyên)",
+    "vi": [
+     "辣"
+    ],
+    "giai": "Gà chặt miếng nhỏ chiên giòn rồi xào với rất nhiều ớt khô — món nổi tiếng vùng Trùng Khánh, Tứ Xuyên. Vị chính: 辣 (cay)."
+   },
+   {
+    "src": "/images/hsk4v3/bai-5/anh/hongshao-yangrou.webp",
+    "w": 800,
+    "h": 600,
+    "chu": "",
+    "ten": "红烧羊肉",
+    "py": "Hóngshāo Yángròu",
+    "vn": "thịt dê (cừu) kho tàu",
+    "vi": [
+     "咸"
+    ],
+    "giai": "“红烧” là kho với xì dầu cho thịt có màu nâu đỏ; thịt dê (cừu) kho đậm đà. Vị chính: 咸 (mặn)."
+   },
+   {
+    "src": "/images/hsk4v3/bai-5/anh/songshu-guiyu.webp",
+    "w": 800,
+    "h": 600,
+    "chu": "",
+    "ten": "松鼠鳜鱼",
+    "py": "Sōngshǔ Guìyú",
+    "vn": "cá quế hình con sóc (món Tô Châu)",
+    "vi": [
+     "甜",
+     "酸"
+    ],
+    "giai": "Cá quế khứa hoa, chiên giòn cho cong lên như con sóc (松鼠), rưới sốt cà chua — món nổi tiếng của Tô Châu. Vị: 酸甜 (chua ngọt), ngọt là chính."
+   },
+   {
+    "src": "/images/hsk4v3/bai-5/anh/suantang-mixian.webp",
+    "w": 800,
+    "h": 600,
+    "chu": "",
+    "ten": "酸汤米线",
+    "py": "Suāntāng Mǐxiàn",
+    "vn": "bún nước canh chua (Quý Châu)",
+    "vi": [
+     "酸"
+    ],
+    "giai": "Bún gạo (米线) ăn với nước canh chua đỏ (酸汤) — đặc sản Quý Châu (贵州). Vị chính: 酸 (chua)."
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-5/anh/dau-ot.webp",
+     "w": 800,
+     "h": 600,
+     "chu": "辣椒油 · dầu ớt"
+    },
+    {
+     "src": "/images/hsk4v3/bai-5/anh/rot-canh.webp",
+     "w": 800,
+     "h": 600,
+     "chu": "倒汤 · rót nước dùng"
+    }
+   ],
+   "tu": [
+    {
+     "i": 4,
+     "zh": "油",
+     "py": "yóu",
+     "pos": "Danh từ",
+     "vn": "dầu, mỡ (ăn)",
+     "hv": "du",
+     "cum": [
+      {
+       "zh": "辣椒油",
+       "py": "làjiāo yóu",
+       "vn": "dầu ớt"
+      },
+      {
+       "zh": "一瓶油",
+       "py": "yì píng yóu",
+       "vn": "một chai dầu"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "其实只有最上面那一层是油。",
+       "py": "Qíshí zhǐyǒu zuì shàngmian nà yì céng shì yóu.",
+       "vn": "Thật ra chỉ có lớp trên cùng là dầu thôi."
+      },
+      {
+       "zh": "家里没油了，你去超市买一瓶吧。",
+       "py": "Jiāli méi yóu le, nǐ qù chāoshì mǎi yì píng ba.",
+       "vn": "Nhà hết dầu rồi, bạn ra siêu thị mua một chai nhé."
+      }
+     ]
+    },
+    {
+     "i": 7,
+     "zh": "倒",
+     "py": "dào",
+     "pos": "Động từ",
+     "vn": "đổ, rót, rưới",
+     "hv": "đảo",
+     "cum": [
+      {
+       "zh": "倒茶",
+       "py": "dào chá",
+       "vn": "rót trà"
+      },
+      {
+       "zh": "倒进去",
+       "py": "dào jìnqu",
+       "vn": "đổ vào"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这道菜是先用水把鱼煮熟，最后再倒上辣椒油。",
+       "py": "Zhè dào cài shì xiān yòngshuǐ bǎ yú zhǔshú, zuìhòu zài dào shàng làjiāo yóu.",
+       "vn": "Món này là trước tiên dùng nước luộc chín cá, cuối cùng mới rưới dầu ớt lên."
+      },
+      {
+       "zh": "客人来了，快给客人倒杯茶。",
+       "py": "Kèrén lái le, kuài gěi kèrén dào bēi chá.",
+       "vn": "Khách đến rồi, mau rót cho khách chén trà."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-5/anh/sui-cao.webp",
+     "w": 800,
+     "h": 600,
+     "chu": "煮熟的饺子 · sủi cảo đã luộc chín"
+    }
+   ],
+   "tu": [
+    {
+     "i": 3,
+     "zh": "煮",
+     "py": "zhǔ",
+     "pos": "Động từ",
+     "vn": "luộc, nấu (trong nước)",
+     "hv": "chử",
+     "cum": [
+      {
+       "zh": "煮饺子",
+       "py": "zhǔ jiǎozi",
+       "vn": "luộc sủi cảo"
+      },
+      {
+       "zh": "煮鸡蛋",
+       "py": "zhǔ jīdàn",
+       "vn": "luộc trứng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "已经煮了十多分钟了，饺子熟了吧？",
+       "py": "Yǐjīng zhǔ le shí duō fēnzhōng le, jiǎozi shú le ba?",
+       "vn": "Đã luộc hơn mười phút rồi, sủi cảo chín rồi chứ?"
+      },
+      {
+       "zh": "妈妈每天早上给我煮一个鸡蛋。",
+       "py": "Māma měitiān zǎoshang gěi wǒ zhǔ yí gè jīdàn.",
+       "vn": "Sáng nào mẹ cũng luộc cho tôi một quả trứng."
+      }
+     ]
+    },
+    {
+     "i": 6,
+     "zh": "熟",
+     "py": "shú",
+     "pos": "Tính từ",
+     "vn": "chín (đồ ăn); quen, thân quen",
+     "hv": "thục",
+     "cum": [
+      {
+       "zh": "煮熟",
+       "py": "zhǔshú",
+       "vn": "luộc chín"
+      },
+      {
+       "zh": "没做熟",
+       "py": "méi zuò shú",
+       "vn": "chưa nấu chín"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "肉一定要做熟了再吃。",
+       "py": "Ròu yídìng yào zuò shú le zài chī.",
+       "vn": "Thịt nhất định phải nấu chín rồi mới ăn."
+      },
+      {
+       "zh": "我们虽然没有见过面，但至少在网上聊过很多次，也算比较熟悉了。",
+       "py": "Wǒmen suīrán méiyǒu jiàn guò miàn, dàn zhìshǎo zài wǎngshang liáo guò hěn duō cì, yě suàn bǐjiào shúxi le.",
+       "vn": "Tuy chúng tôi chưa gặp mặt, nhưng ít nhất cũng đã trò chuyện trên mạng nhiều lần, coi như khá quen rồi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-5/anh/ot.webp",
+     "w": 800,
+     "h": 600,
+     "chu": "红辣椒 · ớt đỏ"
+    }
+   ],
+   "tu": [
+    {
+     "i": 8,
+     "zh": "辣椒",
+     "py": "làjiāo",
+     "pos": "Danh từ",
+     "vn": "ớt",
+     "hv": "lạt tiêu",
+     "cum": [
+      {
+       "zh": "放辣椒",
+       "py": "fàng làjiāo",
+       "vn": "cho ớt"
+      },
+      {
+       "zh": "红辣椒",
+       "py": "hóng làjiāo",
+       "vn": "ớt đỏ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个菜别放辣椒，我的孩子吃不了辣。",
+       "py": "Zhège cài bié fàng làjiāo, wǒ de háizi chī bu le là.",
+       "vn": "Món này đừng cho ớt, con tôi không ăn cay được."
+      },
+      {
+       "zh": "四川人做菜的时候喜欢放很多辣椒。",
+       "py": "Sìchuān rén zuò cài de shíhou xǐhuan fàng hěn duō làjiāo.",
+       "vn": "Người Tứ Xuyên khi nấu ăn thích cho rất nhiều ớt."
+      }
+     ]
+    },
+    {
+     "i": 9,
+     "zh": "辣",
+     "py": "là",
+     "pos": "Tính từ",
+     "vn": "cay",
+     "hv": "lạt",
+     "cum": [
+      {
+       "zh": "吃辣",
+       "py": "chī là",
+       "vn": "ăn cay"
+      },
+      {
+       "zh": "不怕辣",
+       "py": "bú pà là",
+       "vn": "không sợ cay"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "辣是辣，但是非常好吃！",
+       "py": "Là shì là, dànshì fēicháng hǎochī!",
+       "vn": "Cay thì cay thật, nhưng rất ngon!"
+      },
+      {
+       "zh": "这道菜看起来很辣，我不敢吃。",
+       "py": "Zhè dào cài kànqǐlai hěn là, wǒ bù gǎn chī.",
+       "vn": "Món này trông có vẻ rất cay, tôi không dám ăn."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-5/anh/shuizhuyu.webp",
+     "w": 800,
+     "h": 600,
+     "chu": "一道水煮鱼 · một món cá luộc cay"
+    }
+   ],
+   "tu": [
+    {
+     "i": 10,
+     "zh": "水煮鱼",
+     "py": "Shuǐzhǔyú",
+     "pos": "Danh từ riêng",
+     "vn": "cá luộc cay (món Tứ Xuyên, cá nấu trong dầu ớt)",
+     "hv": "thủy chử ngư",
+     "cum": [
+      {
+       "zh": "做水煮鱼",
+       "py": "zuò Shuǐzhǔyú",
+       "vn": "làm món cá luộc cay"
+      },
+      {
+       "zh": "一道水煮鱼",
+       "py": "yí dào Shuǐzhǔyú",
+       "vn": "một món cá luộc cay"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你还没吃过水煮鱼吧？这是我专门为你做的。",
+       "py": "Nǐ hái méi chī guò Shuǐzhǔyú ba? Zhè shì wǒ zhuānmén wèi nǐ zuò de.",
+       "vn": "Cháu chưa ăn cá luộc cay bao giờ nhỉ? Đây là món cô làm riêng cho cháu."
+      },
+      {
+       "zh": "我第一次吃水煮鱼的时候，辣得一直喝水。",
+       "py": "Wǒ dì yí cì chī Shuǐzhǔyú de shíhou, là děi yìzhí hē shuǐ.",
+       "vn": "Lần đầu ăn cá luộc cay, tôi cay đến mức uống nước liên tục."
+      }
+     ]
+    },
+    {
+     "i": 5,
+     "zh": "道",
+     "py": "dào",
+     "pos": "Lượng từ",
+     "vn": "món (ăn); đạo, bước (thủ tục); câu (đề)",
+     "hv": "đạo",
+     "cum": [
+      {
+       "zh": "一道菜",
+       "py": "yí dào cài",
+       "vn": "một món ăn"
+      },
+      {
+       "zh": "一道题",
+       "py": "yí dào tí",
+       "vn": "một câu hỏi (đề)"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这道菜是谁做的？太好吃了！",
+       "py": "Zhè dào cài shì shuí zuò de? Tài hǎochī le!",
+       "vn": "Món này ai nấu vậy? Ngon quá!"
+      },
+      {
+       "zh": "今天的考试一共有二十道题。",
+       "py": "Jīntiān de kǎoshì yígòng yǒu èrshí dào tí.",
+       "vn": "Bài thi hôm nay có tất cả hai mươi câu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-5/anh/mon-trung.webp",
+     "w": 800,
+     "h": 600,
+     "chu": "一桌中餐 · một bàn cơm kiểu Trung Quốc"
+    }
+   ],
+   "tu": [
+    {
+     "i": 1,
+     "zh": "中餐",
+     "py": "zhōngcān",
+     "pos": "Danh từ",
+     "vn": "món ăn Trung Quốc, cơm Trung",
+     "hv": "trung xan",
+     "cum": [
+      {
+       "zh": "吃中餐",
+       "py": "chī zhōngcān",
+       "vn": "ăn món Trung"
+      },
+      {
+       "zh": "中餐厅",
+       "py": "zhōngcān tīng",
+       "vn": "nhà hàng Trung Hoa"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "家月，你来中国至少两个月了，习惯吃中餐了吗？",
+       "py": "Jiāyuè, nǐ lái Zhōngguó zhìshǎo liǎng gè yuè le, xíguàn chī zhōngcān le ma?",
+       "vn": "Gia Nguyệt, cháu đến Trung Quốc ít nhất cũng hai tháng rồi, đã quen ăn món Trung chưa?"
+      },
+      {
+       "zh": "我既喜欢吃中餐，又喜欢吃西餐。",
+       "py": "Wǒ jì xǐhuan chī zhōngcān, yòu xǐhuan chī xī cān.",
+       "vn": "Tôi vừa thích ăn món Trung, lại vừa thích ăn món Tây."
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "zh": "专门",
+     "py": "zhuānmén",
+     "pos": "Phó từ / Tính từ",
+     "vn": "riêng, đặc biệt (để làm gì); chuyên (môn)",
+     "hv": "chuyên môn",
+     "cum": [
+      {
+       "zh": "专门为你做的",
+       "py": "zhuānmén wèi nǐ zuò de",
+       "vn": "làm riêng cho bạn"
+      },
+      {
+       "zh": "专门研究",
+       "py": "zhuānmén yánjiū",
+       "vn": "chuyên nghiên cứu"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这是我专门为你准备的礼物，希望你喜欢。",
+       "py": "Zhè shì wǒ zhuānmén wèi nǐ zhǔnbèi de lǐwù, xīwàng nǐ xǐhuan.",
+       "vn": "Đây là món quà tôi chuẩn bị riêng cho bạn, mong bạn thích."
+      },
+      {
+       "zh": "周末他专门来看我，还给我带了很多水果。",
+       "py": "Zhōumò tā zhuānmén lái kàn wǒ, huán gěi wǒ dài le hěn duō shuǐguǒ.",
+       "vn": "Cuối tuần anh ấy cất công đến thăm tôi, còn mang cho tôi rất nhiều hoa quả."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 0,
+     "zh": "至少",
+     "py": "zhìshǎo",
+     "pos": "Phó từ",
+     "vn": "ít nhất, tối thiểu",
+     "hv": "chí thiểu",
+     "cum": [
+      {
+       "zh": "至少两个月",
+       "py": "zhìshǎo liǎng gè yuè",
+       "vn": "ít nhất hai tháng"
+      },
+      {
+       "zh": "至少一次",
+       "py": "zhìshǎo yí cì",
+       "vn": "ít nhất một lần"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "每年至少有两百名留学生来我校学习中文专业。",
+       "py": "Měinián zhìshǎo yǒu liǎngbǎi míng liúxuéshēng lái wǒ xiào xuéxí Zhōngwén zhuānyè.",
+       "vn": "Mỗi năm có ít nhất hai trăm du học sinh đến trường chúng tôi học chuyên ngành tiếng Trung."
+      },
+      {
+       "zh": "这个菜至少要煮二十分钟。",
+       "py": "Zhège cài zhìshǎo yào zhǔ èrshí fēnzhōng.",
+       "vn": "Món này phải nấu ít nhất hai mươi phút."
+      }
+     ]
+    },
+    {
+     "i": 17,
+     "zh": "达到",
+     "py": "dádào",
+     "pos": "Động từ",
+     "vn": "đạt tới, đạt được",
+     "hv": "đạt đáo",
+     "cum": [
+      {
+       "zh": "达到水平",
+       "py": "dádào shuǐpíng",
+       "vn": "đạt trình độ"
+      },
+      {
+       "zh": "达到要求",
+       "py": "dádào yāoqiú",
+       "vn": "đạt yêu cầu"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你做的水煮鱼已经达到饭馆的水平了！",
+       "py": "Nǐ zuò de Shuǐzhǔyú yǐjīng dádào fànguǎn de shuǐpíng le!",
+       "vn": "Món cá luộc cay bạn nấu đã đạt tới trình độ nhà hàng rồi!"
+      },
+      {
+       "zh": "经过一年的努力，他的中文终于达到了HSK四级水平。",
+       "py": "Jīngguò yì nián de nǔlì, tā de Zhōngwén zhōngyú dádào le HSK sì jí shuǐpíng.",
+       "vn": "Sau một năm nỗ lực, tiếng Trung của anh ấy cuối cùng đã đạt trình độ HSK 4."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 11,
+     "zh": "敢",
+     "py": "gǎn",
+     "pos": "Động từ",
+     "vn": "dám",
+     "hv": "cảm",
+     "cum": [
+      {
+       "zh": "不敢吃",
+       "py": "bù gǎn chī",
+       "vn": "không dám ăn"
+      },
+      {
+       "zh": "敢不敢",
+       "py": "gǎn bu gǎn",
+       "vn": "có dám không"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我们以前不太敢吃辣，吃完可能会肚子不舒服。",
+       "py": "Wǒmen yǐqián bú tài gǎn chī là, chīwán kěnéng huì dùzi bù shūfu.",
+       "vn": "Trước đây chúng tôi không dám ăn cay lắm, ăn xong có thể bị khó chịu trong bụng."
+      },
+      {
+       "zh": "这么高的地方，我不敢往下看。",
+       "py": "Zhème gāo de dìfang, wǒ bù gǎn wǎng xià kàn.",
+       "vn": "Chỗ cao thế này, tôi không dám nhìn xuống."
+      }
+     ]
+    },
+    {
+     "i": 12,
+     "zh": "肚子",
+     "py": "dùzi",
+     "pos": "Danh từ",
+     "vn": "bụng",
+     "hv": "đỗ tử",
+     "cum": [
+      {
+       "zh": "吃坏肚子",
+       "py": "chīhuài dùzi",
+       "vn": "ăn đau bụng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我肚子有点儿不舒服，想休息一下。",
+       "py": "Wǒ dùzi yǒudiǎnr bù shūfu, xiǎng xiūxi yíxià.",
+       "vn": "Bụng tôi hơi khó chịu, muốn nghỉ một lát."
+      },
+      {
+       "zh": "中午没吃饭，现在肚子饿极了。",
+       "py": "Zhōngwǔ méi chīfàn, xiànzài dùzi è jí le.",
+       "vn": "Trưa không ăn cơm, giờ bụng đói lắm rồi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 13,
+     "zh": "相同",
+     "py": "xiāngtóng",
+     "pos": "Tính từ",
+     "vn": "giống nhau, như nhau",
+     "hv": "tương đồng",
+     "cum": [
+      {
+       "zh": "相同的字",
+       "py": "xiāngtóng de zì",
+       "vn": "những chữ giống nhau"
+      },
+      {
+       "zh": "完全相同",
+       "py": "wánquán xiāngtóng",
+       "vn": "hoàn toàn giống nhau"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "中文真有意思，相同的字，顺序一换，意思就变了。",
+       "py": "Zhōngwén zhēn yǒu yìsi, xiāngtóng de zì, shùnxù yí huàn, yìsi jiù biàn le.",
+       "vn": "Tiếng Trung thú vị thật, cùng những chữ ấy, đổi thứ tự một cái là nghĩa thay đổi ngay."
+      },
+      {
+       "zh": "我们俩的爱好完全相同，都喜欢吃辣。",
+       "py": "Wǒmen liǎ de àihào wánquán xiāngtóng, dōu xǐhuan chī là.",
+       "vn": "Sở thích của hai chúng tôi hoàn toàn giống nhau, đều thích ăn cay."
+      }
+     ]
+    },
+    {
+     "i": 14,
+     "zh": "顺序",
+     "py": "shùnxù",
+     "pos": "Danh từ",
+     "vn": "thứ tự",
+     "hv": "thuận tự",
+     "cum": [
+      {
+       "zh": "按顺序",
+       "py": "àn shùnxù",
+       "vn": "theo thứ tự"
+      },
+      {
+       "zh": "说话的顺序",
+       "py": "shuōhuà de shùnxù",
+       "vn": "thứ tự nói"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "请大家按照顺序上车，不要着急。",
+       "py": "Qǐng dàjiā ànzhào shùnxù shàng chē, búyào zháojí.",
+       "vn": "Mời mọi người lên xe theo thứ tự, đừng vội."
+      },
+      {
+       "zh": "这几个句子的顺序错了，请你再看看。",
+       "py": "Zhè jǐ gè jùzi de shùnxù cuò le, qǐng nǐ zài kànkan.",
+       "vn": "Thứ tự mấy câu này sai rồi, em xem lại nhé."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 15,
+     "zh": "够",
+     "py": "gòu",
+     "pos": "Phó từ / Động từ",
+     "vn": "thật là, khá là (够……的); đủ",
+     "hv": "cú",
+     "cum": [
+      {
+       "zh": "够高的",
+       "py": "gòu gāo de",
+       "vn": "cao thật đấy"
+      },
+      {
+       "zh": "够不够",
+       "py": "gòu bu gòu",
+       "vn": "có đủ không"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你的中文水平够高的，这都听懂了！",
+       "py": "Nǐ de Zhōngwén shuǐpíng gòu gāo de, zhè dōu tīngdǒng le!",
+       "vn": "Trình độ tiếng Trung của cháu cao thật đấy, cái này cũng nghe hiểu!"
+      },
+      {
+       "zh": "明天请家月和李文来家里吃饭，四个菜够不够？",
+       "py": "Míngtiān qǐng Jiāyuè hé Lǐ Wén lái jiāli chīfàn, sì gè cài gòu búgòu?",
+       "vn": "Mai mời Gia Nguyệt và Lý Văn đến nhà ăn cơm, bốn món có đủ không?"
+      }
+     ]
+    },
+    {
+     "i": 16,
+     "zh": "不够",
+     "py": "búgòu",
+     "pos": "Phó từ / Động từ",
+     "vn": "chưa đủ, không đủ",
+     "hv": "bất cú",
+     "cum": [
+      {
+       "zh": "不够辣",
+       "py": "búgòu là",
+       "vn": "chưa đủ cay"
+      },
+      {
+       "zh": "不够甜",
+       "py": "búgòu tián",
+       "vn": "chưa đủ ngọt"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "“怕不辣”是担心菜还不够辣呢。",
+       "py": "“Pà bú là” shì dānxīn cài hái búgòu là ne.",
+       "vn": "“Sợ không cay” là lo món ăn còn chưa đủ cay đấy."
+      },
+      {
+       "zh": "我尝了一下，还不够甜，再加一点儿糖吧。",
+       "py": "Wǒ cháng le yíxià, hái búgòu tián, zài jiā yìdiǎnr táng ba.",
+       "vn": "Tôi nếm thử rồi, vẫn chưa đủ ngọt, thêm chút đường nữa đi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-5/anh/ban-tiec.webp",
+     "w": 800,
+     "h": 600,
+     "chu": "大家聚在一起吃饭 · mọi người quây quần ăn uống"
+    }
+   ],
+   "tu": [
+    {
+     "i": 18,
+     "zh": "聚",
+     "py": "jù",
+     "pos": "Động từ",
+     "vn": "tụ tập, quây quần",
+     "hv": "tụ",
+     "cum": [
+      {
+       "zh": "聚在一起",
+       "py": "jù zài yìqǐ",
+       "vn": "tụ tập lại với nhau"
+      },
+      {
+       "zh": "聚一聚",
+       "py": "jù yi jù",
+       "vn": "gặp mặt tụ tập một chút"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "周末，白家月、陈天中、李文和安妮聚在一起吃午餐。",
+       "py": "Zhōumò, Bái Jiāyuè, Chén Tiānzhōng, Lǐ Wén hé Ānní jù zài yìqǐ chī wǔcān.",
+       "vn": "Cuối tuần, Bạch Gia Nguyệt, Trần Thiên Trung, Lý Văn và Annie tụ tập ăn trưa cùng nhau."
+      },
+      {
+       "zh": "好久没见了，周末大家聚一聚吧。",
+       "py": "Hǎojiǔ méi jiàn le, zhōumò dàjiā jù yi jù ba.",
+       "vn": "Lâu lắm không gặp rồi, cuối tuần mọi người tụ tập một bữa nhé."
+      }
+     ]
+    },
+    {
+     "i": 26,
+     "zh": "聚餐",
+     "py": "jùcān",
+     "pos": "Động từ",
+     "vn": "ăn uống tụ tập, liên hoan",
+     "hv": "tụ xan",
+     "cum": [
+      {
+       "zh": "一起聚餐",
+       "py": "yìqǐ jùcān",
+       "vn": "cùng đi ăn"
+      },
+      {
+       "zh": "公司聚餐",
+       "py": "gōngsī jùcān",
+       "vn": "liên hoan công ty"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "大家把钱转给了他，还笑着说下次再一起聚餐。",
+       "py": "Dàjiā bǎ qián zhuǎn gěi le tā, hái xiào zhe shuō xià cì zài yìqǐ jùcān.",
+       "vn": "Mọi người chuyển tiền cho anh ấy, còn cười nói lần sau lại cùng nhau đi ăn."
+      },
+      {
+       "zh": "明天晚上公司聚餐，你来不来？",
+       "py": "Míngtiān wǎnshang gōngsī jùcān, nǐ lái bu lái?",
+       "vn": "Tối mai công ty liên hoan, bạn có đến không?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-5/anh/tra-tien.webp",
+     "w": 800,
+     "h": 600,
+     "chu": "用手机付钱 · trả tiền bằng điện thoại"
+    }
+   ],
+   "tu": [
+    {
+     "i": 24,
+     "zh": "各",
+     "py": "gè",
+     "pos": "Phó từ / Đại từ",
+     "vn": "mỗi, các; ai nấy (đều)",
+     "hv": "các",
+     "cum": [
+      {
+       "zh": "各付各的",
+       "py": "gè fù gè de",
+       "vn": "ai trả phần nấy"
+      },
+      {
+       "zh": "各点一道菜",
+       "py": "gè diǎn yí dào cài",
+       "vn": "mỗi người gọi một món"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "结账时，李文想请客，但大家觉得还是各付各的更合适。",
+       "py": "Jiézhàng shí, Lǐ Wén xiǎng qǐngkè, dàn dàjiā juéde háishi gè fù gè de gèng héshì.",
+       "vn": "Lúc thanh toán, Lý Văn muốn mời, nhưng mọi người thấy vẫn là ai trả phần nấy thì hợp hơn."
+      },
+      {
+       "zh": "刘明和两个孩子也各点了一道菜。",
+       "py": "Liú Míng hé liǎng gè háizi yě gè diǎn le yí dào cài.",
+       "vn": "Lưu Minh và hai đứa con cũng mỗi người gọi một món."
+      }
+     ]
+    },
+    {
+     "i": 25,
+     "zh": "付",
+     "py": "fù",
+     "pos": "Động từ",
+     "vn": "trả (tiền), thanh toán",
+     "hv": "phó",
+     "cum": [
+      {
+       "zh": "付钱",
+       "py": "fùqián",
+       "vn": "trả tiền"
+      },
+      {
+       "zh": "用手机付",
+       "py": "yòng shǒujī fù",
+       "vn": "trả bằng điện thoại"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "李文付完钱后，大家把钱转给了他。",
+       "py": "Lǐ Wén fù wán qián hòu, dàjiā bǎ qián zhuǎn gěi le tā.",
+       "vn": "Sau khi Lý Văn trả tiền xong, mọi người chuyển tiền lại cho anh ấy."
+      },
+      {
+       "zh": "谢谢！多少钱？我把钱付给你。",
+       "py": "Xièxie! Duōshao qián? Wǒ bǎ qián fùgěi nǐ.",
+       "vn": "Cảm ơn nhé! Bao nhiêu tiền? Tôi trả tiền cho bạn."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-5/anh/canh-chua.webp",
+     "w": 800,
+     "h": 600,
+     "chu": "贵州酸汤 · canh chua Quý Châu"
+    }
+   ],
+   "tu": [
+    {
+     "i": 22,
+     "zh": "酸",
+     "py": "suān",
+     "pos": "Tính từ",
+     "vn": "chua; mỏi, ê ẩm",
+     "hv": "toan",
+     "cum": [
+      {
+       "zh": "酸汤",
+       "py": "suān tāng",
+       "vn": "canh chua"
+      },
+      {
+       "zh": "酸甜",
+       "py": "suāntián",
+       "vn": "chua ngọt"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个苹果有点儿酸，你吃那个吧。",
+       "py": "Zhège píngguǒ yǒudiǎnr suān, nǐ chī nàge ba.",
+       "vn": "Quả táo này hơi chua, bạn ăn quả kia đi."
+      },
+      {
+       "zh": "爬了一天的山，我的腿很酸。",
+       "py": "Pá le yì tiān de shān, wǒ de tuǐ hěn suān.",
+       "vn": "Leo núi cả ngày, chân tôi mỏi nhừ."
+      }
+     ]
+    },
+    {
+     "i": 23,
+     "zh": "汤",
+     "py": "tāng",
+     "pos": "Danh từ",
+     "vn": "canh, súp, nước dùng",
+     "hv": "thang",
+     "cum": [
+      {
+       "zh": "喝汤",
+       "py": "hē tāng",
+       "vn": "ăn (uống) canh"
+      },
+      {
+       "zh": "一碗汤",
+       "py": "yì wǎn tāng",
+       "vn": "một bát canh"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个汤看起来很好喝。",
+       "py": "Zhège tāng kànqǐlai hěn hǎohē.",
+       "vn": "Món canh này trông có vẻ rất ngon."
+      },
+      {
+       "zh": "吃饭以前先喝一碗汤，对身体好。",
+       "py": "Chīfàn yǐqián xiān hē yì wǎn tāng, duì shēntǐ hǎo.",
+       "vn": "Trước bữa cơm uống một bát canh, tốt cho sức khỏe."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-5/anh/suantang-mixian.webp",
+     "w": 800,
+     "h": 600,
+     "chu": "一碗酸汤米线 · một bát bún canh chua"
+    }
+   ],
+   "tu": [
+    {
+     "i": 30,
+     "zh": "贵州",
+     "py": "Guìzhōu",
+     "pos": "Danh từ riêng",
+     "vn": "tỉnh Quý Châu",
+     "hv": "Quý Châu",
+     "cum": [
+      {
+       "zh": "贵州酸汤",
+       "py": "Guìzhōu suān tāng",
+       "vn": "canh chua Quý Châu"
+      },
+      {
+       "zh": "贵州菜",
+       "py": "Guìzhōu cài",
+       "vn": "món Quý Châu"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "安妮听说贵州酸汤很有名，点了酸汤米线。",
+       "py": "Ānní tīngshuō Guìzhōu suān tāng hěn yǒumíng, diǎn le Suāntāng Mǐxiàn.",
+       "vn": "Annie nghe nói canh chua Quý Châu rất nổi tiếng, nên gọi bún canh chua."
+      },
+      {
+       "zh": "贵州人既爱吃酸的，又爱吃辣的。",
+       "py": "Guìzhōu rén jì ài chī suān de, yòu ài chī là de.",
+       "vn": "Người Quý Châu vừa thích ăn chua vừa thích ăn cay."
+      }
+     ]
+    },
+    {
+     "i": 31,
+     "zh": "酸汤米线",
+     "py": "Suāntāng Mǐxiàn",
+     "pos": "Danh từ riêng",
+     "vn": "bún nước canh chua (Quý Châu)",
+     "hv": "toan thang mễ tuyến",
+     "cum": [
+      {
+       "zh": "一碗酸汤米线",
+       "py": "yì wǎn Suāntāng Mǐxiàn",
+       "vn": "một bát bún canh chua"
+      },
+      {
+       "zh": "点酸汤米线",
+       "py": "diǎn Suāntāng Mǐxiàn",
+       "vn": "gọi bún canh chua"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "酸汤米线又酸又辣，夏天吃特别舒服。",
+       "py": "Suāntāng Mǐxiàn yòu suān yòu là, xiàtiān chī tèbié shūfu.",
+       "vn": "Bún canh chua vừa chua vừa cay, ăn vào mùa hè đặc biệt dễ chịu."
+      },
+      {
+       "zh": "学校旁边新开了一家店，专门卖酸汤米线。",
+       "py": "Xuéxiào pángbiān xīn kāi le yì jiā diàn, zhuānmén mài Suāntāng Mǐxiàn.",
+       "vn": "Cạnh trường mới mở một quán chuyên bán bún canh chua."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-5/anh/laziji.webp",
+     "w": 800,
+     "h": 600,
+     "chu": "辣子鸡 · gà xào ớt khô"
+    },
+    {
+     "src": "/images/hsk4v3/bai-5/anh/songshu-guiyu.webp",
+     "w": 800,
+     "h": 600,
+     "chu": "松鼠鳜鱼 · cá quế hình con sóc"
+    }
+   ],
+   "tu": [
+    {
+     "i": 27,
+     "zh": "辣子鸡",
+     "py": "Làzǐjī",
+     "pos": "Danh từ riêng",
+     "vn": "gà xào ớt khô (món Tứ Xuyên)",
+     "hv": "lạt tử kê",
+     "cum": [
+      {
+       "zh": "一道辣子鸡",
+       "py": "yí dào Làzǐjī",
+       "vn": "một món gà xào ớt"
+      },
+      {
+       "zh": "点辣子鸡",
+       "py": "diǎn Làzǐjī",
+       "vn": "gọi gà xào ớt"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "白家月想吃辣的，要了辣子鸡。",
+       "py": "Bái Jiāyuè xiǎng chī là de, yào le Làzǐjī.",
+       "vn": "Bạch Gia Nguyệt muốn ăn cay, gọi món gà xào ớt khô."
+      },
+      {
+       "zh": "辣子鸡辣是辣，不过非常香。",
+       "py": "Làzǐjī là shì là, búguò fēicháng xiāng.",
+       "vn": "Gà xào ớt khô cay thì cay thật, nhưng rất thơm."
+      }
+     ]
+    },
+    {
+     "i": 28,
+     "zh": "松鼠鳜鱼",
+     "py": "Sōngshǔ Guìyú",
+     "pos": "Danh từ riêng",
+     "vn": "cá quế hình con sóc (món Tô Châu)",
+     "hv": "tùng thử quyết ngư",
+     "cum": [
+      {
+       "zh": "尝尝松鼠鳜鱼",
+       "py": "chángchang Sōngshǔ Guìyú",
+       "vn": "nếm thử cá quế hình sóc"
+      },
+      {
+       "zh": "苏州的松鼠鳜鱼",
+       "py": "Sūzhōu de Sōngshǔ Guìyú",
+       "vn": "cá quế hình sóc Tô Châu"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "陈天中爱吃甜的，想尝尝松鼠鳜鱼。",
+       "py": "Chén Tiānzhōng ài chī tián de, xiǎng chángchang Sōngshǔ Guìyú.",
+       "vn": "Trần Thiên Trung thích ăn ngọt, muốn nếm thử món cá quế hình con sóc."
+      },
+      {
+       "zh": "松鼠鳜鱼的样子像一只松鼠，味道酸甜可口。",
+       "py": "Sōngshǔ Guìyú de yàngzi xiàng yì zhī sōngshǔ, wèidào suāntián kěkǒu.",
+       "vn": "Món cá quế hình con sóc trông như một con sóc, vị chua ngọt rất ngon miệng."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-5/anh/hongshao-yangrou.webp",
+     "w": 800,
+     "h": 600,
+     "chu": "红烧羊肉 · thịt dê kho"
+    }
+   ],
+   "tu": [
+    {
+     "i": 20,
+     "zh": "咸",
+     "py": "xián",
+     "pos": "Tính từ",
+     "vn": "mặn",
+     "hv": "hàm",
+     "cum": [
+      {
+       "zh": "吃咸的",
+       "py": "chī xián de",
+       "vn": "ăn đồ mặn"
+      },
+      {
+       "zh": "又咸又辣",
+       "py": "yòu xián yòu là",
+       "vn": "vừa mặn vừa cay"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "李文更喜欢吃咸的，选了红烧羊肉和一道凉菜。",
+       "py": "Lǐ Wén gèng xǐhuan chī xián de, xuǎn le Hóngshāo Yángròu hé yí dào liángcài.",
+       "vn": "Lý Văn thích ăn mặn hơn, chọn món thịt dê kho tàu và một món nguội."
+      },
+      {
+       "zh": "你尝尝，这道菜是不是做得太咸了？",
+       "py": "Nǐ chángchang, zhè dào cài shì bu shì zuò de tài xián le?",
+       "vn": "Bạn nếm thử xem, món này có phải nấu mặn quá không?"
+      }
+     ]
+    },
+    {
+     "i": 29,
+     "zh": "红烧羊肉",
+     "py": "Hóngshāo Yángròu",
+     "pos": "Danh từ riêng",
+     "vn": "thịt dê (cừu) kho tàu",
+     "hv": "hồng thiêu dương nhục",
+     "cum": [
+      {
+       "zh": "一道红烧羊肉",
+       "py": "yí dào Hóngshāo Yángròu",
+       "vn": "một món dê kho"
+      },
+      {
+       "zh": "红烧肉",
+       "py": "hóngshāoròu",
+       "vn": "thịt kho tàu"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "妈妈做的红烧羊肉既好看又好吃。",
+       "py": "Māma zuò de Hóngshāo Yángròu jì hǎokàn yòu hǎochī.",
+       "vn": "Thịt dê kho tàu mẹ làm vừa đẹp mắt lại vừa ngon."
+      },
+      {
+       "zh": "这家饭馆的红烧羊肉很有名，每天都有很多人来吃。",
+       "py": "Zhè jiā fànguǎn de Hóngshāo Yángròu hěn yǒumíng, měitiān dōu yǒu hěn duō rén lái chī.",
+       "vn": "Món thịt dê kho của quán này rất nổi tiếng, ngày nào cũng có nhiều người đến ăn."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-5/anh/dua-chuot.webp",
+     "w": 800,
+     "h": 600,
+     "chu": "凉菜 · món nguội (dưa chuột trộn)"
+    }
+   ],
+   "tu": [
+    {
+     "i": 19,
+     "zh": "午餐",
+     "py": "wǔcān",
+     "pos": "Danh từ",
+     "vn": "bữa trưa",
+     "hv": "ngọ xan",
+     "cum": [
+      {
+       "zh": "吃午餐",
+       "py": "chī wǔcān",
+       "vn": "ăn trưa"
+      },
+      {
+       "zh": "午餐时间",
+       "py": "wǔcān shíjiān",
+       "vn": "giờ ăn trưa"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "今天吃午餐的时候，我们点了很多菜。",
+       "py": "Jīntiān chī wǔcān de shíhou, wǒmen diǎn le hěn duō cài.",
+       "vn": "Hôm nay lúc ăn trưa chúng tôi gọi rất nhiều món."
+      },
+      {
+       "zh": "学校的午餐又便宜又好吃。",
+       "py": "Xuéxiào de wǔcān yòu piányi yòu hǎochī.",
+       "vn": "Bữa trưa ở trường vừa rẻ vừa ngon."
+      }
+     ]
+    },
+    {
+     "i": 21,
+     "zh": "凉",
+     "py": "liáng",
+     "pos": "Tính từ",
+     "vn": "nguội, lạnh; mát",
+     "hv": "lương",
+     "cum": [
+      {
+       "zh": "凉菜",
+       "py": "liángcài",
+       "vn": "món nguội (món trộn)"
+      },
+      {
+       "zh": "凉水",
+       "py": "liáng shuǐ",
+       "vn": "nước lạnh"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你们怎么还不吃？一会儿菜都凉了。",
+       "py": "Nǐmen zěnme hái bù chī? Yíhuìr cài dōu liáng le.",
+       "vn": "Sao các bạn vẫn chưa ăn? Lát nữa thức ăn nguội hết bây giờ."
+      },
+      {
+       "zh": "夏天我最喜欢吃凉菜。",
+       "py": "Xiàtiān wǒ zuì xǐhuan chī liángcài.",
+       "vn": "Mùa hè tôi thích ăn món nguội nhất."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 33,
+     "zh": "正式",
+     "py": "zhèngshì",
+     "pos": "Tính từ",
+     "vn": "trang trọng, chính thức",
+     "hv": "chính thức",
+     "cum": [
+      {
+       "zh": "正式聚餐",
+       "py": "zhèngshì jùcān",
+       "vn": "bữa tiệc trang trọng"
+      },
+      {
+       "zh": "正式场合",
+       "py": "zhèngshì chǎnghé",
+       "vn": "dịp trang trọng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "在中国，正式聚餐和普通聚餐不同。",
+       "py": "Zài Zhōngguó, zhèngshì jùcān hé pǔtōng jùcān bùtóng.",
+       "vn": "Ở Trung Quốc, bữa tiệc trang trọng và bữa ăn bình thường khác nhau."
+      },
+      {
+       "zh": "明天的会很正式，你最好穿得正式一点儿。",
+       "py": "Míngtiān de huì hěn zhèngshì, nǐ zuìhǎo chuān de zhèngshì yìdiǎnr.",
+       "vn": "Cuộc họp ngày mai rất trang trọng, bạn tốt nhất nên mặc chỉnh tề một chút."
+      }
+     ]
+    },
+    {
+     "i": 34,
+     "zh": "普通",
+     "py": "pǔtōng",
+     "pos": "Tính từ",
+     "vn": "bình thường, thông thường",
+     "hv": "phổ thông",
+     "cum": [
+      {
+       "zh": "普通聚餐",
+       "py": "pǔtōng jùcān",
+       "vn": "bữa ăn bình thường"
+      },
+      {
+       "zh": "普通人",
+       "py": "pǔtōngrén",
+       "vn": "người bình thường"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他只是一个普通的学生，但学习非常努力。",
+       "py": "Tā zhǐshì yí gè pǔtōng de xuésheng, dàn xuéxí fēicháng nǔlì.",
+       "vn": "Anh ấy chỉ là một sinh viên bình thường, nhưng học hành vô cùng chăm chỉ."
+      },
+      {
+       "zh": "今天只是普通的聚餐，大家穿得随意一点儿就行。",
+       "py": "Jīntiān zhǐshì pǔtōng de jùcān, dàjiā chuān de suíyì yìdiǎnr jiù xíng.",
+       "vn": "Hôm nay chỉ là bữa liên hoan bình thường, mọi người mặc thoải mái một chút là được."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 32,
+     "zh": "随意",
+     "py": "suíyì",
+     "pos": "Tính từ",
+     "vn": "tùy ý, thoải mái, không câu nệ",
+     "hv": "tùy ý",
+     "cum": [
+      {
+       "zh": "请随意",
+       "py": "qǐng suíyì",
+       "vn": "xin cứ tự nhiên"
+      },
+      {
+       "zh": "坐得随意",
+       "py": "zuò de suíyì",
+       "vn": "ngồi tùy ý"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "今天吃饭的时候，大家坐得比较随意。",
+       "py": "Jīntiān chīfàn de shíhou, dàjiā zuò de bǐjiào suíyì.",
+       "vn": "Hôm nay lúc ăn cơm, mọi người ngồi khá tùy ý."
+      },
+      {
+       "zh": "朋友聚餐比较随意，想坐哪儿就坐哪儿。",
+       "py": "Péngyou jùcān bǐjiào suíyì, xiǎng zuò nǎr jiù zuò nǎr.",
+       "vn": "Bạn bè tụ tập ăn uống khá thoải mái, muốn ngồi đâu thì ngồi đó."
+      }
+     ]
+    },
+    {
+     "i": 35,
+     "zh": "重视",
+     "py": "zhòngshì",
+     "pos": "Động từ",
+     "vn": "coi trọng, chú trọng",
+     "hv": "trọng thị",
+     "cum": [
+      {
+       "zh": "重视健康",
+       "py": "zhòngshì jiànkāng",
+       "vn": "coi trọng sức khỏe"
+      },
+      {
+       "zh": "重视教育",
+       "py": "zhòngshì jiàoyù",
+       "vn": "coi trọng giáo dục"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "正式聚餐时人们比较重视座位的安排。",
+       "py": "Zhèngshì jùcān shí rénmen bǐjiào zhòngshì zuòwèi de ānpái.",
+       "vn": "Khi ăn tiệc trang trọng, người ta khá coi trọng việc sắp xếp chỗ ngồi."
+      },
+      {
+       "zh": "我们越来越重视身体健康了。",
+       "py": "Wǒmen yuèláiyuè zhòngshì shēntǐ jiànkāng le.",
+       "vn": "Chúng ta ngày càng coi trọng sức khỏe."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-5/anh/cho-ngoi.webp",
+     "w": 800,
+     "h": 600,
+     "chu": "座位 · chỗ ngồi quanh bàn tròn"
+    }
+   ],
+   "tu": [
+    {
+     "i": 36,
+     "zh": "座位",
+     "py": "zuòwèi",
+     "pos": "Danh từ",
+     "vn": "chỗ ngồi, ghế ngồi",
+     "hv": "tọa vị",
+     "cum": [
+      {
+       "zh": "座位的安排",
+       "py": "zuòwèi de ānpái",
+       "vn": "sắp xếp chỗ ngồi"
+      },
+      {
+       "zh": "找座位",
+       "py": "zhǎo zuòwèi",
+       "vn": "tìm chỗ ngồi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "请问，这个座位有人吗？——没有人，您坐吧。",
+       "py": "Qǐngwèn, zhège zuòwèi yǒurén ma? — Méiyǒu rén, nín zuò ba.",
+       "vn": "Xin hỏi, chỗ này có ai ngồi chưa? — Không có ai, mời bác ngồi."
+      },
+      {
+       "zh": "电影快开始了，我们快去找座位吧。",
+       "py": "Diànyǐng kuài kāishǐ le, wǒmen kuài qù zhǎo zuòwèi ba.",
+       "vn": "Phim sắp chiếu rồi, mình mau đi tìm chỗ ngồi thôi."
+      }
+     ]
+    },
+    {
+     "i": 40,
+     "zh": "面对",
+     "py": "miànduì",
+     "pos": "Động từ",
+     "vn": "đối diện, quay mặt về phía; đối mặt",
+     "hv": "diện đối",
+     "cum": [
+      {
+       "zh": "面对门口",
+       "py": "miànduì ménkǒu",
+       "vn": "đối diện cửa ra vào"
+      },
+      {
+       "zh": "面对困难",
+       "py": "miànduì kùnnan",
+       "vn": "đối mặt khó khăn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "年龄比较大的客人往往会坐在中间或者面对门口的座位。",
+       "py": "Niánlíng bǐjiào dà de kèrén wǎngwǎng huì zuò zài zhōngjiān huòzhě miànduì ménkǒu de zuòwèi.",
+       "vn": "Khách lớn tuổi thường ngồi ở giữa hoặc chỗ đối diện cửa ra vào."
+      },
+      {
+       "zh": "面对困难，我们不能害怕。",
+       "py": "Miànduì kùnnan, wǒmen bù néng hàipà.",
+       "vn": "Đối mặt với khó khăn, chúng ta không được sợ hãi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 37,
+     "zh": "安排",
+     "py": "ānpái",
+     "pos": "Động từ / Danh từ",
+     "vn": "sắp xếp, bố trí; sự sắp xếp",
+     "hv": "an bài",
+     "cum": [
+      {
+       "zh": "安排座位",
+       "py": "ānpái zuòwèi",
+       "vn": "sắp xếp chỗ ngồi"
+      },
+      {
+       "zh": "安排时间",
+       "py": "ānpái shíjiān",
+       "vn": "sắp xếp thời gian"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "比如可以按照年龄大小来安排。",
+       "py": "Bǐrú kěyǐ ànzhào niánlíng dàxiǎo lái ānpái.",
+       "vn": "Ví dụ có thể sắp xếp theo tuổi lớn nhỏ."
+      },
+      {
+       "zh": "这个周末你有什么安排？",
+       "py": "Zhège zhōumò nǐ yǒu shénme ānpái?",
+       "vn": "Cuối tuần này bạn có kế hoạch gì?"
+      }
+     ]
+    },
+    {
+     "i": 38,
+     "zh": "按照",
+     "py": "ànzhào",
+     "pos": "Giới từ",
+     "vn": "theo, dựa theo",
+     "hv": "án chiếu",
+     "cum": [
+      {
+       "zh": "按照年龄",
+       "py": "ànzhào niánlíng",
+       "vn": "theo tuổi"
+      },
+      {
+       "zh": "按照要求",
+       "py": "ànzhào yāoqiú",
+       "vn": "theo yêu cầu"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "请大家按照老师的要求写作业。",
+       "py": "Qǐng dàjiā ànzhào lǎoshī de yāoqiú xiě zuòyè.",
+       "vn": "Mời các bạn làm bài tập theo yêu cầu của thầy cô."
+      },
+      {
+       "zh": "我们按照地图走，很快就找到了那家饭馆。",
+       "py": "Wǒmen ànzhào dìtú zǒu, hěn kuài jiù zhǎodào le nà jiā fànguǎn.",
+       "vn": "Chúng tôi đi theo bản đồ, rất nhanh đã tìm được quán ăn đó."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 39,
+     "zh": "年龄",
+     "py": "niánlíng",
+     "pos": "Danh từ",
+     "vn": "tuổi tác, độ tuổi",
+     "hv": "niên linh",
+     "cum": [
+      {
+       "zh": "年龄大小",
+       "py": "niánlíng dàxiǎo",
+       "vn": "tuổi lớn nhỏ"
+      },
+      {
+       "zh": "不同年龄",
+       "py": "bùtóng niánlíng",
+       "vn": "các lứa tuổi khác nhau"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "随着年龄的增长，他越来越懂事了。",
+       "py": "Suízhe niánlíng de zēngzhǎng, tā yuèláiyuè dǒngshì le.",
+       "vn": "Cùng với tuổi tác tăng lên, cậu ấy ngày càng hiểu chuyện."
+      },
+      {
+       "zh": "我们班同学的年龄都差不多。",
+       "py": "Wǒmen bān tóngxué de niánlíng dōu chàbuduō.",
+       "vn": "Các bạn trong lớp tôi đều xấp xỉ tuổi nhau."
+      }
+     ]
+    },
+    {
+     "i": 43,
+     "zh": "尊重",
+     "py": "zūnzhòng",
+     "pos": "Động từ",
+     "vn": "tôn trọng, kính trọng",
+     "hv": "tôn trọng",
+     "cum": [
+      {
+       "zh": "尊重老人",
+       "py": "zūnzhòng lǎorén",
+       "vn": "kính trọng người già"
+      },
+      {
+       "zh": "互相尊重",
+       "py": "hùxiāng zūnzhòng",
+       "vn": "tôn trọng lẫn nhau"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "她认为这么做是照顾客人、尊重老人的表现。",
+       "py": "Tā rènwéi zhème zuò shì zhàogu kèrén, zūnzhòng lǎorén de biǎoxiàn.",
+       "vn": "Cô ấy cho rằng làm như vậy là biểu hiện của việc quan tâm khách và tôn trọng người già."
+      },
+      {
+       "zh": "我们要尊重每个国家的饮食文化。",
+       "py": "Wǒmen yào zūnzhòng měi gè guójiā de yǐnshí wénhuà.",
+       "vn": "Chúng ta phải tôn trọng văn hóa ẩm thực của mỗi quốc gia."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 41,
+     "zh": "主人",
+     "py": "zhǔrén",
+     "pos": "Danh từ",
+     "vn": "chủ nhà (người mời khách)",
+     "hv": "chủ nhân",
+     "cum": [
+      {
+       "zh": "主人和客人",
+       "py": "zhǔrén hé kèrén",
+       "vn": "chủ và khách"
+      },
+      {
+       "zh": "热情的主人",
+       "py": "rèqíng de zhǔrén",
+       "vn": "chủ nhà nhiệt tình"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "大家坐下时，主人会请客人先坐。",
+       "py": "Dàjiā zuòxia shí, zhǔrén huì qǐngkè rén xiān zuò.",
+       "vn": "Khi mọi người ngồi xuống, chủ nhà sẽ mời khách ngồi trước."
+      },
+      {
+       "zh": "主人非常热情，做了一大桌菜。",
+       "py": "Zhǔrén fēicháng rèqíng, zuò le yí dà zhuō cài.",
+       "vn": "Chủ nhà rất nhiệt tình, làm cả một bàn đầy thức ăn."
+      }
+     ]
+    },
+    {
+     "i": 42,
+     "zh": "等",
+     "py": "děng",
+     "pos": "Giới từ",
+     "vn": "đợi đến khi, chờ đến lúc",
+     "hv": "đẳng",
+     "cum": [
+      {
+       "zh": "等我忙完了",
+       "py": "děng wǒ máng wán le",
+       "vn": "đợi tớ làm xong việc"
+      },
+      {
+       "zh": "等老人坐下后",
+       "py": "děng lǎorén zuòxia hòu",
+       "vn": "đợi người già ngồi xuống"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "如果聚餐时有老人，年轻人要等老人坐下后再坐。",
+       "py": "Rúguǒ jùcān shí yǒu lǎorén, niánqīngrén yào děng lǎorén zuòxia hòu zài zuò.",
+       "vn": "Nếu bữa tiệc có người già, người trẻ phải đợi người già ngồi xuống rồi mới ngồi."
+      },
+      {
+       "zh": "等我写完作业，再跟你出去玩。",
+       "py": "Děng wǒ xiěwán zuòyè, zài gēn nǐ chūqu wán.",
+       "vn": "Đợi tớ làm xong bài tập rồi tớ đi chơi với cậu."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat"
+ },
+ "nguonAnh": [
+  {
+   "anh": "/images/hsk4v3/bai-5/anh/shuizhuyu.webp",
+   "tacPham": "Sliced Fish in Hot Chili Oil.jpg",
+   "tacGia": "我乃野云鹤",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Sliced_Fish_in_Hot_Chili_Oil.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-5/anh/laziji.webp",
+   "tacPham": "Laziji at Beijing Yibin Hostel (20210625111300).jpg",
+   "tacGia": "N509FZ",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Laziji_at_Beijing_Yibin_Hostel_(20210625111300).jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-5/anh/hongshao-yangrou.webp",
+   "tacPham": "羊腩煲 Lamb brisket pot November 2025 N13P 03.jpg (Dongguan)",
+   "tacGia": "ONWPY WHHCALIO 50028",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:GD_%E5%BB%A3%E6%9D%B1%E7%9C%81_Guangdong_DG_%E6%9D%B1%E8%8E%9E%E5%B8%82_DongGuan_%E5%AF%AE%E6%AD%A5_Liaobu_%E9%A6%99%E5%B8%82%E5%8F%A4%E9%8E%AE%E7%BE%8E%E9%A3%9F%E5%9F%8E_XiangShi_Ancient_Town_Food_Palace_Restaurant_%E7%BE%8A%E8%85%A9%E7%85%B2_Lamb_brisket_pot_November_2025_N13P_03.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-5/anh/songshu-guiyu.webp",
+   "tacPham": "Squirrel-shaped mandarin fish (8482833747).jpg",
+   "tacGia": "Charles Haynes",
+   "giayPhep": "CC BY-SA 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Squirrel-shaped_mandarin_fish_(8482833747).jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-5/anh/suantang-mixian.webp",
+   "tacPham": "King of Tomato Broth - Yun Gui Chuan, Brick Lane 2026-09-22.jpg",
+   "tacGia": "Andy Li",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:King_of_Tomato_Broth_-_Yun_Gui_Chuan,_Brick_Lane_2026-09-22.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-5/anh/dau-ot.webp",
+   "tacPham": "Homemade Hot Chili Oil (28940935855).png",
+   "tacGia": "Sharon Chen",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Homemade_Hot_Chili_Oil_(28940935855).png"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-5/anh/rot-canh.webp",
+   "tacPham": "Jiaozi soup being poured from kettle at Xijiayuan Jiaozi, Baiqiao Dajie (20250101125347).jpg",
+   "tacGia": "N509FZ",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Jiaozi_soup_being_poured_from_kettle_at_Xijiayuan_Jiaozi,_Baiqiao_Dajie_(20250101125347).jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-5/anh/sui-cao.webp",
+   "tacPham": "Cuisine of China 0053.JPG",
+   "tacGia": "Brücke-Osteuropa",
+   "giayPhep": "Public domain",
+   "giayPhepUrl": "",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Cuisine_of_China_0053.JPG"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-5/anh/ot.webp",
+   "tacPham": "Box of Chilis (Unsplash).jpg",
+   "tacGia": "Jonathan Niederhoffer",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Box_of_Chilis_(Unsplash).jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-5/anh/mon-trung.webp",
+   "tacPham": "Chinese meal.jpg",
+   "tacGia": "ZiCheng Xu",
+   "giayPhep": "CC BY-SA 2.5",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Chinese_meal.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-5/anh/ban-tiec.webp",
+   "tacPham": "Comida chinesa.jpg",
+   "tacGia": "MadeinChina",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Comida_chinesa.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-5/anh/tra-tien.webp",
+   "tacPham": "Alipay and WeChat pay signs in BurgerKing ZBAA (20170309123855).jpg",
+   "tacGia": "N509FZ",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Alipay_and_WeChat_pay_signs_in_BurgerKing_ZBAA_(20170309123855).jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-5/anh/canh-chua.webp",
+   "tacPham": "酸汤牛肉.jpg",
+   "tacGia": "Leeinm",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:%E9%85%B8%E6%B1%A4%E7%89%9B%E8%82%89.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-5/anh/dua-chuot.webp",
+   "tacPham": "Pine and Crane DTLA - smashed cucumber salad.jpg",
+   "tacGia": "Benoît Prieur",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Pine_and_Crane_DTLA_-_smashed_cucumber_salad.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-5/anh/cho-ngoi.webp",
+   "tacPham": "Private room at Xinjiang Plaza, Beijing (20220101170729).jpg",
+   "tacGia": "N509FZ",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Private_room_at_Xinjiang_Plaza,_Beijing_(20220101170729).jpg"
+  }
+ ]
 };

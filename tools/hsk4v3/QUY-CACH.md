@@ -53,3 +53,16 @@ Giống Bài 1: `so, zh, py, vn, chuDe, icon, mucTieu[3 mục tiêu của sách,
 - Ngữ pháp 4下 theo mục lục (để ôn xoáy ốc giữa các bài 11–20):
   11 即使……也…… · 就是……也…… · 不是……而是…… · 就是说 ‖ 12 不怎么 · 双重否定 · 无论……都/也…… · 为了……而…… ‖ 13 怎么都/也+不/没…… · 一+量词+比+一+量词 · 大约/左右 · 作为 ‖ 14 究竟 · 首先……然后/其次…… · 加上 · 对于 ‖ 15 再也不/没…… · 由 · 把+宾+动(+一/了)+动 · A不如B(+形) ‖ 16 把+宾+动+了 · ……，并且…… · 说不定 · 却 ‖ 17 你×你的吧 · 一A一B · 主语+表扬/批评+宾1+动+宾2 · 连……也/都……，……更…… ‖ 18 数+形+量 · 主语+让/叫+宾+动+其他 · 到底 · ……，然而…… ‖ 19 不是……就是…… · 动+一×是一× · 把+宾+动+动量补语 · 把+宾+动+时量补语 ‖ 20 难道 · 反问句 (đại từ nghi vấn) · ×就×(点儿)吧 · 要是……，(就)……，否则……
 - Ôn xoáy ốc: dùng cả ngữ pháp bài 1–10 (xem `tools/hsk4v3/bai-*/bai.json` → nguphap[].ten) và các bài 4下 trước bài mình.
+
+## Học trực quan (tuỳ chọn) — `bai-N/truc-quan.json`
+
+Mẫu: **Bài 5**. Có file này thì bài được: 看图配对 thay khối ghép tranh Khởi động, “Thẻ trực quan” (từ mới theo **cặp**, ảnh thật, nét chữ, cụm từ, ví dụ tô đỏ) và hội thoại kiểu chat với mặt nhân vật vẽ tay. Bài không có file → giữ nguyên như cũ. Chạy cả trên trang bài (lesson-engine.js) lẫn lộ trình trong app (app.js), cùng module `public/js/truc-quan.js` + `public/css/truc-quan.css`. Điểm vẫn ghi y như cũ (`warmup`/`page-warmup`, `page-vocab`).
+- `anhMo` `{anh, zh, chu}` — ảnh mở đầu (món/vật chính của bài), `zh` phải là từ mới (lấy pinyin, nghĩa).
+- `khoiDong` `{de, mon[{anh, ten, vi[], giai}], vi[{zh,py,vn}]}` — `ten` là từ mới của bài; `vi` = các đáp án đúng (vd 松鼠鳜鱼 `["甜","酸"]`); `giai` = giải thích tiếng Việt khi bấm “Giải thích”.
+- `capTu[]` `{tu:[2 từ mới], anh:[{anh, chu}] (0–2 ảnh, bỏ trống nếu từ trừu tượng — không có ảnh còn hơn ảnh sai), cum:{từ:[2 cụm]}, vd:{từ:[2 câu]}}`.
+  - `cum`: chỉ **cụm từ** (động–tân, định–trung, số–lượng…), **không** chủ–vị kiểu 雨大/肚子疼. Viết chuỗi = lấy từ `collo` của tu.json (có sẵn nghĩa); cụm mới `[zh, nghĩa]`; máy đọc sai biến điệu thì `[zh, nghĩa, pinyin]`.
+  - `vd`: chuỗi = câu `ex` có sẵn trong tu.json (lấy nghĩa); câu mới `[zh, nghĩa]` — chỉ dùng từ HSK 1–3 + các bài HSK 4 (3.0) đã học, lồng ngữ pháp cũ. Câu phải chứa đúng từ đó; **không câu nào lặp lại** giữa các cặp (`--kiem` báo).
+- `hoiThoai` `{kieu:"chat", anhNhanVat:"svg"}` — bong bóng trái/phải, bối cảnh tiếng Việt; mặt nhân vật lấy `public/images/nhan-vat/<mã>.svg` (mã như bảng NV trong gan.js; dùng chung mọi bài).
+- `nguonAnh[]` `{anh, tacPham, tacGia, giayPhep, giayPhepUrl, nguon}` — **mọi ảnh** đều phải có dòng nguồn (CC BY / BY-SA bắt buộc ghi tác giả); hiện ở mục “Nguồn ảnh” thu gọn cuối bài.
+- Ảnh: Wikimedia Commons (CC0 / CC BY / CC BY-SA / PD), Pexels, Unsplash, Pixabay; ảnh thật thấy rõ vật, không ảnh AI/có watermark; webp 800×600, ≤ 80 KB vào `public/images/hsk4v3/bai-N/anh/`; ảnh gốc tải về để ngoài repo.
+- Kiểm tra: `node tools/hsk4v3/gan.js --kiem N`. Ghi riêng file dữ liệu một bài: `node tools/hsk4v3/gan.js --chi-data N` rồi `node tools/stamp-assets.js --that`.

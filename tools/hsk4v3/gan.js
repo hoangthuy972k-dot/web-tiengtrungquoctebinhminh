@@ -36,12 +36,99 @@ function anh(x, so) {
   if (/^nv:/.test(x)) return '/images/hsk4v3/nv/' + x.slice(3) + '.webp';
   return '/images/hsk4v3/bai-' + so + '/' + x + '.webp';
 }
-function nguoi(x, so) {
+// svg = true: bai co truc-quan.json "hoiThoai.anhNhanVat":"svg" -> mat ve tay public/images/nhan-vat/<ma>.svg
+function nguoi(x, so, svg) {
   if (typeof x === 'string') {
     if (!NV[x]) loi.push('Bai ' + so + ': chua co anh nhan vat ' + x);
+    const ve = svg && NV[x] && '/images/nhan-vat/' + NV[x] + '.svg';
+    if (ve && fs.existsSync(path.join(PUB, ve))) return { ten: x, anh: ve };
     return { ten: x, anh: NV[x] ? anh('nv:' + NV[x]) : '' };
   }
   return { ten: x.ten, anh: anh(x.anh, so) };
+}
+
+// Kich thuoc anh webp (VP8 / VP8L / VP8X) — de the <img> co width/height, trang khong nhay khi anh tai
+function coWebp(f) {
+  try {
+    const b = fs.readFileSync(f), loai = b.toString('ascii', 12, 16);
+    if (loai === 'VP8X') return { w: 1 + b.readUIntLE(24, 3), h: 1 + b.readUIntLE(27, 3) };
+    if (loai === 'VP8 ') return { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
+    if (loai === 'VP8L') { const n = b.readUInt32LE(21); return { w: 1 + (n & 0x3fff), h: 1 + ((n >> 14) & 0x3fff) }; }
+  } catch (e) { /* thieu file: bao o duoi */ }
+  return null;
+}
+
+const TEN_RIENG = ['中国', '苏州', '四川', '北京', '上海'];
+// ---------- Hoc truc quan (tuy chon): tools/hsk4v3/bai-N/truc-quan.json -> trucQuanData ----------
+// Khong co file -> bai giu nguyen nhu cu. Dinh dang: QUY-CACH.md muc "Hoc truc quan".
+function trucQuan(so, TQ, T, P) {
+  const bao = (s) => loi.push('Bai ' + so + ': truc-quan ' + s);
+  const tuTheo = {};
+  T.forEach((w, i) => { tuTheo[w.zh] = i; });
+  const nghiaCau = {}; // cau vi du cua tu.json -> nghia
+  T.forEach((w) => (w.ex || []).forEach((e) => { nghiaCau[e[0]] = e[1]; }));
+  const hinh = (x, chu) => {
+    const src = anh(x, so), co = coWebp(path.join(PUB, src));
+    if (!co) bao('thieu anh ' + src);
+    return { src, w: co ? co.w : 800, h: co ? co.h : 600, chu: chu || '' };
+  };
+  const tuMoi = (zh) => { const i = tuTheo[zh]; if (i == null) bao('khong co tu ' + zh + ' trong tu.json'); return i == null ? null : T[i]; };
+  const out = {};
+  if (TQ.anhMo) {
+    const w = tuMoi(TQ.anhMo.zh);
+    out.anhMo = Object.assign(hinh(TQ.anhMo.anh), { zh: TQ.anhMo.zh, py: w ? w.py : '', vn: w ? w.vn : '', chu: TQ.anhMo.chu || '' });
+  }
+  if (TQ.khoiDong) {
+    const K = TQ.khoiDong;
+    const vi = (K.vi || []).map((v) => (typeof v === 'string' ? (() => { const w = tuMoi(v); return { zh: v, py: w ? w.py : '', vn: w ? w.vn : '' }; })() : v));
+    out.khoiDong = {
+      de: K.de || '',
+      vi,
+      mon: K.mon.map((m) => {
+        const w = tuMoi(m.ten);
+        (m.vi || []).forEach((x) => { if (!vi.some((v) => v.zh === x)) bao('khoiDong: vi ' + x + ' khong co trong danh sach vi'); });
+        return Object.assign(hinh(m.anh), { ten: m.ten, py: w ? w.py : '', vn: w ? w.vn : '', vi: m.vi || [], giai: m.giai || '' });
+      }),
+    };
+  }
+  if (TQ.capTu) {
+    const daDung = {};
+    out.capTu = TQ.capTu.map((c, ci) => ({
+      anh: (c.anh || []).map((a) => hinh(a.anh, a.chu)),
+      tu: c.tu.map((zh) => {
+        const w = tuMoi(zh);
+        if (!w) return { zh };
+        const cumGoc = {};
+        (w.collo || []).forEach((x) => { cumGoc[x[0]] = x[1]; });
+        const cum = ((c.cum || {})[zh] || []).map((x) => {
+          const z = Array.isArray(x) ? x[0] : x, vn = Array.isArray(x) ? x[1] : cumGoc[x];
+          if (vn == null) bao('cap ' + (ci + 1) + ': cum ' + z + ' khong co trong collo cua ' + zh + ' (ghi [zh, nghia])');
+          // Cum tu la mot cum, khong phai cau: pinyin viet thuong — tru khi mo dau bang ten rieng
+          const py0 = P(z), rieng = TEN_RIENG.concat(T.filter((x) => /riêng/.test(x.pos)).map((x) => x.zh)).some((r) => z.indexOf(r) === 0);
+          if (Array.isArray(x) && x[2]) return { zh: z, py: x[2], vn: vn || '' }; // [zh, nghia, pinyin] khi may doc sai bien dieu
+          return { zh: z, py: rieng ? py0 : py0.charAt(0).toLowerCase() + py0.slice(1), vn: vn || '' };
+        });
+        const vd = ((c.vd || {})[zh] || (w.ex || []).map((e) => e[0])).map((x) => {
+          const z = Array.isArray(x) ? x[0] : x, vn = Array.isArray(x) ? x[1] : nghiaCau[x];
+          if (vn == null) bao('cap ' + (ci + 1) + ': cau “' + z + '” chua co nghia (ghi [zh, nghia])');
+          if (z.indexOf(zh) < 0) bao('cap ' + (ci + 1) + ': cau “' + z + '” khong chua tu ' + zh);
+          if (daDung[z]) bao('cau lap lai: “' + z + '” (cap ' + daDung[z] + ' va ' + (ci + 1) + ')');
+          daDung[z] = ci + 1;
+          return { zh: z, py: P(z), vn: vn || '' };
+        });
+        return { i: tuTheo[zh], zh, py: w.py, pos: w.pos, vn: w.vn, hv: w.hv || '', cum, vd };
+      }),
+    }));
+  }
+  if (TQ.hoiThoai) out.hoiThoai = { kieu: TQ.hoiThoai.kieu || '' };
+  out.nguonAnh = (TQ.nguonAnh || []).map((n) => Object.assign({}, n, { anh: anh(n.anh, so) }));
+  // Moi anh dung trong bai phai co dong ghi nguon (CC BY / BY-SA bat buoc ghi tac gia)
+  const coNguon = {};
+  out.nguonAnh.forEach((n) => { coNguon[n.anh] = true; });
+  [out.anhMo].concat(out.khoiDong ? out.khoiDong.mon : [], ...(out.capTu || []).map((c) => c.anh)).filter(Boolean).forEach((h) => {
+    if (!coNguon[h.src]) bao('anh ' + h.src + ' chua ghi nguon trong nguonAnh');
+  });
+  return out;
 }
 
 // So net + du lieu net viet cua mot chu (hanzi-writer-data)
@@ -86,9 +173,12 @@ function dungBai(so) {
     };
   });
 
+  const fTq = path.join(dir, 'truc-quan.json');
+  const TQ = fs.existsSync(fTq) ? docJ(fTq) : null;
+  const veSvg = !!(TQ && TQ.hoiThoai && TQ.hoiThoai.anhNhanVat === 'svg');
   const wuData = (B.wu || []).map((w) => ({ img: anh(w.img, so), label: w.label, py: w.py, letter: w.letter }));
   const dialogData = B.dialogs.map((d) => {
-    const o = { scene: d.scene, anh: anh(d.anh, so), nguoi: (d.nguoi || []).map((x) => nguoi(x, so)), preQuiz: d.preQuiz || [],
+    const o = { scene: d.scene, anh: anh(d.anh, so), nguoi: (d.nguoi || []).map((x) => nguoi(x, so, veSvg)), preQuiz: d.preQuiz || [],
       lines: d.lines.map((l) => ({ sp: l.sp || 0, zh: l.zh, py: P(l.zh), vn: l.vn })) };
     if (d.doan) o.doan = true;
     return o;
@@ -134,6 +224,7 @@ function dungBai(so) {
   }) } };
 
   const data = { vocabData, wuData, dialogData, listenData, matchData, fillData, sortData, mcData, speakingData, translateData, translateDataRev, sgkData, writingData };
+  if (TQ) data.trucQuanData = trucQuan(so, TQ, T, P); // chi bai co truc-quan.json moi co bien nay
   return { so, url, T, B, data, npt, dg };
 }
 
@@ -261,6 +352,17 @@ if (iKiem >= 0) {
     L.npt.map((g) => g.bt.reduce((a, b) => a + b.cau.length, 0)).join('/') + ' cau), ' + L.data.sgkData.length + ' phan SGK, ' + L.data.mcData.length + ' trac nghiem');
   const cua = loi.filter((x) => x.indexOf('Bai ' + L.so + ':') === 0);
   console.log(cua.length ? 'CAN XEM:\n  ' + cua.join('\n  ') : 'Khong co loi.');
+  process.exit(0);
+}
+// --chi-data N: chi ghi lai public/js/hsk4v3-bai-N-data.js (+ -strokes.js) cua MOT bai — vd sua
+// truc-quan.json xong. Khong dung trang, ngu phap, data.js (chay --bai thi cac file chung chi con bai do).
+const iChiData = process.argv.indexOf('--chi-data');
+if (iChiData >= 0) {
+  const L = ds.find((x) => x.so === +process.argv[iChiData + 1]);
+  const cua = L ? loi.filter((x) => x.indexOf('Bai ' + L.so + ':') === 0) : loi;
+  if (!L || cua.length) { console.log('Khong ghi — CAN XEM:\n  ' + cua.join('\n  ')); process.exit(1); }
+  ghiData(L);
+  console.log('Da ghi public/js/' + CAP + '-bai-' + L.so + '-data.js' + (L.data.trucQuanData ? ' (co trucQuanData)' : '') + ' — nho chay node tools/stamp-assets.js --that');
   process.exit(0);
 }
 ds.forEach((L) => { ghiData(L); ghiTrang(L); });

@@ -16,6 +16,27 @@ var LE_V=(function(){var me=document.currentScript,m=me&&/[?&]v=([^&]+)/.exec(me
   // Di tu nong trai sang (Học kiếm sao) -> nut "Về nông trại"
   if(!document.querySelector('script[src*="/js/ve-nong-trai.js"]')) nap('ve-nong-trai.js');
 })();
+// Hoc truc quan (truc-quan.js + css): CHI bai co bien trucQuanData (tools/hsk4v3/bai-N/truc-quan.json).
+// Bai khac: TQ = null, moi thu giu nguyen nhu cu.
+var TQ=(typeof trucQuanData!=='undefined'&&trucQuanData)?trucQuanData:null;
+var TQ_CHAT=!!(TQ&&TQ.hoiThoai&&TQ.hoiThoai.kieu==='chat');
+var tqNapP=null;
+function napTrucQuan(){
+  if(window.TrucQuan) return Promise.resolve(true);
+  if(!tqNapP){
+    var v=LE_V?'?v='+LE_V:'';
+    if(!document.querySelector('link[href*="/css/truc-quan.css"]')){
+      var l=document.createElement('link');l.rel='stylesheet';l.href='/css/truc-quan.css'+v;document.head.appendChild(l);
+    }
+    tqNapP=new Promise(function(ok){
+      var s=document.createElement('script');s.src='/js/truc-quan.js'+v;
+      s.onload=function(){ok(!!window.TrucQuan);};s.onerror=function(){tqNapP=null;ok(false);};
+      document.head.appendChild(s);
+    });
+  }
+  return tqNapP;
+}
+if(TQ_CHAT) napTrucQuan(); // css bong bong chat nap som (khong chan ve trang)
 // ══════════════════════════════════════════
 // AUDIO (Web Speech API — không có file mp3 thật)
 // ══════════════════════════════════════════
@@ -751,11 +772,12 @@ const spLetters=['A','B','C','D'];
 function buildDialogs(){
   const w=document.getElementById('dlg-wrap');
   w.innerHTML='';
+  if(TQ_CHAT) w.classList.add('tq-chat');
   dialogData.forEach(function(d,di){
     const div=document.createElement('div');
     div.className='dlg-card'+(di===0?' active':'');
     div.id='dlg'+di;
-    let h='<div class="dlg-scene">🎭 '+d.scene+'</div>'+(d.anh?'<img class="dlg-scene-anh" src="'+d.anh+'" alt="" loading="lazy">':'')+
+    let h=(TQ_CHAT?tqCanh(d.scene):'<div class="dlg-scene">🎭 '+d.scene+'</div>')+(d.anh?'<img class="dlg-scene-anh" src="'+d.anh+'" alt="" loading="lazy">':'')+
       (AUDIO_BASE?('<div class="audio-box real-box">'+
       '<span class="a-label"><span class="a-ico">🎙️</span> Audio gốc giáo trình</span>'+
       '<audio class="real-audio" controls preload="none" src="'+AUDIO_BASE+'/dlg-'+(di+1)+'.mp3" onerror="audioLoadError(this)"></audio>'+
@@ -765,7 +787,8 @@ function buildDialogs(){
     if(DLG_TC) h+='<button type="button" class="dlg-che-do" hidden>👆 Từng câu</button><div class="dlg-tc"></div>';
     h+='<div class="dlg-full">';
     d.lines.forEach(function(l){
-      const isR=l.sp===1;
+      // Kieu chat (bai co trucQuanData): nguoi thu 2, 4 o ben phai; con lai giu nhu cu
+      const isR=TQ_CHAT&&!d.doan?l.sp%2===1:l.sp===1;
       const sc=spColors[l.sp]||spColors[0];
       h+='<div class="dlg-line'+(isR?' r':'')+'">'+
         // Giao trinh HSK 3.0 moi: d.nguoi[sp] = {ten, anh} -> mat nhan vat cat tu sach thay chu A/B
@@ -804,6 +827,12 @@ function buildDialogs(){
       }).catch(function(){});
     })();
   }
+}
+// Boi canh hoi thoai kieu chat: '中文 · tiếng Việt' -> tieng Viet in to, tieng Trung in nho
+function tqCanh(scene){
+  var t=String(scene||''),i=t.indexOf(' · ');
+  if(i<0) return '<div class="tq-canh"><span class="tq-canh-vn">🎭 '+t+'</span></div>';
+  return '<div class="tq-canh"><span class="tq-canh-vn">🎭 '+t.slice(i+3)+'</span><span class="tq-canh-zh" lang="zh">'+t.slice(0,i)+'</span></div>';
 }
 function showDlg(i,btn){
   document.querySelectorAll('.dlg-card').forEach(function(c){c.classList.remove('active');});
@@ -1668,7 +1697,75 @@ document.addEventListener('click', function(e){
 // ══════════════════════════════════════════
 // INIT
 // ══════════════════════════════════════════
-if(typeof wuData!=='undefined'&&wuData&&wuData.length)buildWarmup();
+// ── Hoc truc quan (chi bai co trucQuanData): 看图配对 thay khoi ghep tranh cu; the tu theo cap
+// dat truoc danh sach tu chi tiet (nut doi qua lai); nguon anh o cuoi trang. Nap truc-quan.js
+// khong duoc -> quay ve dung y khoi cu. Diem ghi y nhu cu: page-warmup, page-vocab.
+function tqAn(ds,an){ ds.forEach(function(x){ if(x) x.style.display=an?'none':''; }); }
+function tqNguonCuoi(){
+  if(!TQ||!TQ.nguonAnh||!TQ.nguonAnh.length||document.getElementById('tq-nguon-trang')) return;
+  var main=document.querySelector('.main');
+  if(!main) return;
+  var d=document.createElement('div');
+  d.className='tq';d.id='tq-nguon-trang';
+  d.innerHTML=window.TrucQuan.nguon(TQ);
+  main.appendChild(d);
+}
+function tqKhoiDongTrang(){
+  var sec=document.getElementById('warmup');
+  if(!sec){ buildWarmup(); return; }
+  var cu=[].slice.call(sec.children).filter(function(c){ return !c.classList.contains('sec-head'); });
+  tqAn(cu,true);
+  var hop=document.createElement('div');
+  hop.className='tq-hop';hop.textContent='Đang tải…';
+  sec.appendChild(hop);
+  napTrucQuan().then(function(ok){
+    if(!ok){ hop.remove(); tqAn(cu,false); buildWarmup(); return; }
+    var sub=sec.querySelector('.sec-sub');
+    if(sub) sub.textContent='看图配对 — nhìn ảnh, ghép mỗi món với tên món và vị, rồi bấm Kiểm tra';
+    window.TrucQuan.khoiDong(hop,TQ,{
+      doc:function(t){ speakZh(t); },
+      ghi:function(dung,tong){ savePageScore('warmup',{correct:dung,total:tong}); },
+      sao:function(i){ starAnswer('warmup|tq'+i); }
+    });
+    tqNguonCuoi();
+  });
+}
+function tqTuTrang(){
+  var sec=document.getElementById('vocab');
+  var head=sec&&sec.querySelector('.sec-head');
+  if(!head) return;
+  var cu=[sec.querySelector('.lesson-tabs'),sec.querySelector('.flip-tip'),document.getElementById('vocab-grid'),document.getElementById('vocab-audio-box')];
+  napTrucQuan().then(function(ok){
+    if(!ok) return; // giu nguyen danh sach chi tiet
+    var KEY='hyv_tq_xem',xem='cap';
+    try{ xem=localStorage.getItem(KEY)==='chi'?'chi':'cap'; }catch(e){}
+    var sw=document.createElement('div');
+    sw.className='tq tq-xem';sw.setAttribute('role','group');sw.setAttribute('aria-label','Cách xem từ mới');
+    sw.innerHTML='<button type="button" class="tq-nut" data-xem="cap">🖼️ Thẻ trực quan ('+TQ.capTu.length+' cặp)</button>'+
+      '<button type="button" class="tq-nut" data-xem="chi">📋 Danh sách chi tiết ('+vocabData.length+' từ)</button>';
+    var hop=document.createElement('div');
+    head.parentNode.insertBefore(sw,head.nextSibling);
+    sw.parentNode.insertBefore(hop,sw.nextSibling);
+    function dat(x){
+      xem=x;
+      cu.forEach(function(c){ if(c) c.style.display=x==='cap'?'none':''; });
+      hop.style.display=x==='cap'?'':'none';
+      sw.querySelectorAll('[data-xem]').forEach(function(b){ var on=b.getAttribute('data-xem')===x; b.classList.toggle('is-on',on); b.setAttribute('aria-pressed',on?'true':'false'); });
+      try{ localStorage.setItem(KEY,x); }catch(e){}
+    }
+    sw.addEventListener('click',function(e){ var b=e.target.closest('[data-xem]'); if(b) dat(b.getAttribute('data-xem')); });
+    window.TrucQuan.theTu(hop,TQ,{
+      doc:function(t){ speakZh(t); },
+      pinyin:!!(window.PinyinCheDo&&window.PinyinCheDo.hien(location.pathname,'hoc')),
+      hz:{lib:'/js/vendor/hanzi-writer.min.js',net:HZ_STROKES_URL},
+      daXem:function(){ savePageScore('vocab',{done:true}); }
+    });
+    dat(xem);
+    tqNguonCuoi();
+  });
+}
+if(TQ&&TQ.khoiDong&&typeof wuData!=='undefined'&&wuData&&wuData.length) tqKhoiDongTrang();
+else if(typeof wuData!=='undefined'&&wuData&&wuData.length)buildWarmup();
 // Bai khong co phan Khoi dong (du lieu rong) thi bo han the do, mo the ke tiep
 (function boKhoiDongRong(){
   if(typeof wuData!=='undefined'&&wuData&&wuData.length) return;
@@ -1679,7 +1776,7 @@ if(typeof wuData!=='undefined'&&wuData&&wuData.length)buildWarmup();
   sec.remove();
   if(dangMo){ var b=document.querySelector('.tab-btn[data-tab]'); if(b) showTab(b.dataset.tab,b); }
 })();
-if(typeof vocabData!=='undefined'){ isHsk4Page()?buildVocabHsk4():buildVocab(); }
+if(typeof vocabData!=='undefined'){ isHsk4Page()?buildVocabHsk4():buildVocab(); if(TQ&&TQ.capTu&&TQ.capTu.length) tqTuTrang(); }
 buildHanViet();
 if(typeof vocabData!=='undefined')updateFlash();
 if(typeof dialogData!=='undefined'){buildDialogs();hideDialogAudioIfMissing();}

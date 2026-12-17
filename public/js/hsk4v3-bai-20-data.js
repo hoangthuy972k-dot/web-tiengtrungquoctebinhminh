@@ -5439,15 +5439,15 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "安妮",
-    "anh": "/images/hsk4v3/nv/annie.webp"
+    "anh": "/images/nhan-vat/annie.svg"
    },
    {
     "ten": "白家月",
-    "anh": "/images/hsk4v3/nv/bai.webp"
+    "anh": "/images/nhan-vat/bai.svg"
    },
    {
     "ten": "陈天中",
-    "anh": "/images/hsk4v3/nv/chen.webp"
+    "anh": "/images/nhan-vat/chen.svg"
    }
   ],
   "preQuiz": [
@@ -5517,23 +5517,23 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "李文",
-    "anh": "/images/hsk4v3/nv/liwen.webp"
+    "anh": "/images/nhan-vat/liwen.svg"
    },
    {
     "ten": "白家月",
-    "anh": "/images/hsk4v3/nv/bai.webp"
+    "anh": "/images/nhan-vat/bai.svg"
    },
    {
     "ten": "陈天中",
-    "anh": "/images/hsk4v3/nv/chen.webp"
+    "anh": "/images/nhan-vat/chen.svg"
    },
    {
     "ten": "安妮",
-    "anh": "/images/hsk4v3/nv/annie.webp"
+    "anh": "/images/nhan-vat/annie.svg"
    },
    {
     "ten": "值机员",
-    "anh": "/images/hsk4v3/bai-20/zhijiyuan.webp"
+    "anh": "/images/nhan-vat/zhijiyuan.svg"
    }
   ],
   "preQuiz": [
@@ -5621,7 +5621,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -5710,7 +5710,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -6715,4 +6715,1911 @@ var writingData = {
   "zh": "远距离旅行要注意什么呢？好计划是成功的一半，准备越细，烦恼越少。第一，出发前要了解目的地的天气和道路交通特点，安排好每天的活动。不提前了解天气，怎么能带对衣服呢？第二，节假日要早点儿订机票、酒店和门票，否则很难订到。要是想节省钱，可以选择转机，机票有时能便宜百分之三十以上。虽然有些累，但累就累点儿吧，节省下来的钱可以多去几个地方。第三，坐飞机至少要提前两个小时到机场，值机、安检都需要时间，要是晚了，就可能错过航班。第四，护照、登机牌等重要的东西一定要放好，难道你愿意到了机场才发现忘带护照吗？最后，到了少数民族地区，要尊重那里的文化和习惯，多听听导游的解释。旅行不只是看风景，更是了解世界的好机会。",
   "py": "Yuǎn jùlí lǚxíng yào zhùyì shénme ne? Hǎo jìhuà shì chénggōng de yíbàn, zhǔnbèi yuè xì, fánnǎo yuè shǎo. Dì yī, chūfā qián yào liǎojiě mùdìdì de tiānqì hé dàolù jiāotōng tèdiǎn, ānpái hǎo měitiān de huódòng. Bù tíqián liǎojiě tiānqì, zěnme néng dài duì yīfu ne? Dì èr, jiéjiàrì yào zǎodiǎnr dìng jīpiào, jiǔdiàn hé ménpiào, fǒuzé hěn nán dìng dào. Yàoshi xiǎng jiéshěng qián, kěyǐ xuǎnzé zhuǎnjī, jīpiào yǒushí néng piányi bǎi fēn zhī sānshí yǐshàng. Suīrán yǒuxiē lèi, dàn lèi jiù lèi diǎnr ba, jiéshěng xiàlai de qián kěyǐ duō qù jǐ gè dìfang. Dì sān, zuò fēijī zhìshǎo yào tíqián liǎng gè xiǎoshí dào jīchǎng, zhíjī, ānjiǎn dōu xūyào shíjiān, yàoshi wǎn le, jiù kěnéng cuòguò hángbān. Dì sì, hùzhào, dēngjīpái děng zhòngyào de dōngxi yídìng yào fànghǎo, nándào nǐ yuànyì dào le jīchǎng cái fāxiàn wàng dài hùzhào ma? Zuìhòu, dào le shǎoshù mínzú dìqū, yào zūnzhòng nàli de wénhuà hé xíguàn, duō tīngting dǎoyóu de jiěshì. Lǚxíng bù zhǐshì kàn fēngjǐng, gèng shì liǎojiě shìjiè de hǎo jīhuì."
  }
+};
+var trucQuanData = {
+ "anhMo": {
+  "src": "/images/hsk4v3/bai-20/anh/tay-ho.webp",
+  "w": 720,
+  "h": 540,
+  "chu": "Bài khoá 1: Gia Nguyệt, Annie và Thiên Trung đi tàu cao tốc đến Hàng Châu: 咱们在车上吃晚餐，到站后就先去西湖吧，夜里的西湖更美。 Tây Hồ Hàng Châu nổi tiếng với hồ nước, đình đài và núi xa.",
+  "zh": "西湖",
+  "py": "Xī Hú",
+  "vn": "Tây Hồ (Hàng Châu)"
+ },
+ "khoiDong": {
+  "de": "看图配对 — Lên đường du lịch! Ghép mỗi ảnh với TỪ MỚI và TỪ ĐI KÈM (坐动车, 过安检…). Chạm một thẻ bên dưới rồi chạm vào ảnh (hoặc chạm ảnh trước).",
+  "vi": [
+   {
+    "zh": "坐",
+    "py": "zuò",
+    "vn": "ngồi, đi (tàu xe)"
+   },
+   {
+    "zh": "过",
+    "py": "guò",
+    "vn": "qua, đi qua"
+   },
+   {
+    "zh": "发",
+    "py": "fā",
+    "vn": "phát, gửi"
+   },
+   {
+    "zh": "杭州",
+    "py": "Hángzhōu",
+    "vn": "Hàng Châu (thủ phủ tỉnh Chiết Giang)"
+   }
+  ],
+  "mon": [
+   {
+    "src": "/images/hsk4v3/bai-20/anh/tau-cao-toc.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "动车",
+    "py": "dòngchē",
+    "vn": "tàu cao tốc (tàu động lực phân tán)",
+    "vi": [
+     "坐"
+    ],
+    "giai": "Tàu cao tốc đỗ ở ga Thượng Hải. Đi tàu là 坐动车 (văn viết: 乘动车). Từ Thượng Hải đến Hàng Châu chỉ hơn một tiếng."
+   },
+   {
+    "src": "/images/hsk4v3/bai-20/anh/an-ninh.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "安检",
+    "py": "ānjiǎn",
+    "vn": "kiểm tra an ninh (soi chiếu)",
+    "vi": [
+     "过"
+    ],
+    "giai": "Khu soi chiếu an ninh ở sân bay với lối xếp hàng. Qua cửa an ninh là 过安检: 安检完就等着登机了."
+   },
+   {
+    "src": "/images/hsk4v3/bai-20/anh/li-xi.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "红包",
+    "py": "hóngbāo",
+    "vn": "phong bao lì xì; tiền thưởng",
+    "vi": [
+     "发"
+    ],
+    "giai": "Phong bao lì xì đỏ có tiền bên trong. Lì xì (cho người khác) là 发红包 / 给红包; nhận lì xì là 收红包."
+   },
+   {
+    "src": "/images/hsk4v3/bai-20/anh/tay-ho.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "西湖",
+    "py": "Xī Hú",
+    "vn": "Tây Hồ (Hàng Châu)",
+    "vi": [
+     "杭州"
+    ],
+    "giai": "Đình bên Tây Hồ lúc hoàng hôn. Tây Hồ nổi tiếng nhất ở Hàng Châu: 杭州西湖. (Hà Nội cũng có một Tây Hồ!)"
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-20/anh/tac-duong.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "堵车 · tắc đường"
+    }
+   ],
+   "tu": [
+    {
+     "i": 0,
+     "zh": "堵车",
+     "py": "dǔchē",
+     "pos": "Động từ",
+     "vn": "tắc đường, kẹt xe",
+     "hv": "đổ xa",
+     "cum": [
+      {
+       "zh": "路上堵车",
+       "py": "lùshang dǔchē",
+       "vn": "trên đường bị tắc"
+      },
+      {
+       "zh": "上下班堵车",
+       "py": "shàngxiàbān dǔchē",
+       "vn": "tắc đường giờ đi làm, tan làm"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "下班时间路上车多，经常堵车。",
+       "py": "Xiàbān shíjiān lùshang chē duō, jīngcháng dǔchē.",
+       "vn": "Giờ tan tầm trên đường nhiều xe, thường xuyên tắc đường."
+      },
+      {
+       "zh": "今天早上路上堵车，到公司的时候已经九点半了。",
+       "py": "Jīntiān zǎoshang lùshang dǔchē, dào gōngsī de shíhou yǐjīng jiǔ diǎn bàn le.",
+       "vn": "Sáng nay đường tắc, đến công ty đã chín rưỡi."
+      }
+     ]
+    },
+    {
+     "i": 5,
+     "zh": "车速",
+     "py": "chēsù",
+     "pos": "Danh từ",
+     "vn": "tốc độ xe (tàu)",
+     "hv": "xa tốc",
+     "cum": [
+      {
+       "zh": "注意车速",
+       "py": "zhùyì chēsù",
+       "vn": "chú ý tốc độ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "下雨天路滑，开车时一定要注意车速。",
+       "py": "Xiàyǔtiān lù huá, kāichē shí yídìng yào zhùyì chēsù.",
+       "vn": "Trời mưa đường trơn, khi lái xe nhất định phải chú ý tốc độ."
+      },
+      {
+       "zh": "高铁的车速比普通火车快得多。",
+       "py": "Gāotiě de chēsù bǐ pǔtōng huǒchē kuài de duō.",
+       "vn": "Tốc độ tàu cao tốc nhanh hơn tàu hoả thường nhiều."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-20/anh/tau-cao-toc.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "一列动车 · một đoàn tàu cao tốc"
+    }
+   ],
+   "tu": [
+    {
+     "i": 4,
+     "zh": "动车",
+     "py": "dòngchē",
+     "pos": "Danh từ",
+     "vn": "tàu cao tốc (tàu động lực phân tán)",
+     "hv": "động xa",
+     "cum": [
+      {
+       "zh": "坐动车",
+       "py": "zuò dòngchē",
+       "vn": "đi tàu cao tốc"
+      },
+      {
+       "zh": "动车票",
+       "py": "dòngchē piào",
+       "vn": "vé tàu cao tốc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "从上海坐动车去杭州，一个多小时就到了。",
+       "py": "Cóng Shànghǎi zuò dòngchē qù Hángzhōu, yí gè duō xiǎoshí jiù dào le.",
+       "vn": "Từ Thượng Hải đi tàu cao tốc đến Hàng Châu, hơn một tiếng là tới."
+      },
+      {
+       "zh": "动车上很安静，我一路都在看书。",
+       "py": "Dòngchē shàng hěn ānjìng, wǒ yílù dōu zài kànshū.",
+       "vn": "Trên tàu cao tốc rất yên tĩnh, tôi đọc sách suốt dọc đường."
+      }
+     ]
+    },
+    {
+     "i": 6,
+     "zh": "列",
+     "py": "liè",
+     "pos": "Lượng từ",
+     "vn": "đoàn, chuyến (tàu); hàng, dãy",
+     "hv": "liệt",
+     "cum": [
+      {
+       "zh": "一列火车",
+       "py": "yí liè huǒchē",
+       "vn": "một đoàn tàu"
+      },
+      {
+       "zh": "那列高铁",
+       "py": "nà liè gāotiě",
+       "vn": "đoàn tàu cao tốc loại G kia"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我们还没有看清楚，一列火车就快速开了过去。",
+       "py": "Wǒmen hái méiyǒu kàn qīngchu, yí liè huǒchē jiù kuàisù kāi le guòqu.",
+       "vn": "Chúng tôi còn chưa nhìn rõ, một đoàn tàu đã chạy vụt qua."
+      },
+      {
+       "zh": "下一列开往北京的动车是几点的？",
+       "py": "Xià yí liè kāi wǎng Běijīng de dòngchē shì jǐ diǎn de?",
+       "vn": "Chuyến tàu cao tốc tiếp theo đi Bắc Kinh là mấy giờ?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 1,
+     "zh": "乘",
+     "py": "chéng",
+     "pos": "Động từ",
+     "vn": "đi, đáp (tàu, xe, máy bay)",
+     "hv": "thừa",
+     "cum": [
+      {
+       "zh": "乘飞机",
+       "py": "chéng fēijī",
+       "vn": "đi máy bay"
+      },
+      {
+       "zh": "改乘下一趟",
+       "py": "gǎi chéng xià yí tàng",
+       "vn": "đổi sang chuyến sau"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "要是路上堵车，你们就改乘地铁。",
+       "py": "Yàoshi lùshang dǔchē, nǐmen jiù gǎi chéng dìtiě.",
+       "vn": "Nếu trên đường tắc xe thì các bạn đổi sang đi tàu điện ngầm."
+      },
+      {
+       "zh": "乘地铁的人越来越多，大家要注意排队。",
+       "py": "Chéng dìtiě de rén yuèláiyuè duō, dàjiā yào zhùyì páiduì.",
+       "vn": "Người đi tàu điện ngầm ngày càng đông, mọi người chú ý xếp hàng."
+      }
+     ]
+    },
+    {
+     "i": 9,
+     "zh": "大巴",
+     "py": "dàbā",
+     "pos": "Danh từ",
+     "vn": "xe khách (xe buýt) cỡ lớn",
+     "hv": "đại ba",
+     "cum": [
+      {
+       "zh": "坐大巴",
+       "py": "zuò dàbā",
+       "vn": "đi xe khách"
+      },
+      {
+       "zh": "旅游大巴",
+       "py": "lǚyóu dàbā",
+       "vn": "xe du lịch"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "从机场到市中心，可以坐机场大巴。",
+       "py": "Cóng jīchǎng dào shì zhōngxīn, kěyǐ zuò jīchǎng dàbā.",
+       "vn": "Từ sân bay vào trung tâm thành phố có thể đi xe buýt sân bay."
+      },
+      {
+       "zh": "我们坐了五个小时的大巴才到那个小城。",
+       "py": "Wǒmen zuò le wǔ gè xiǎoshí de dàbā cái dào nàge xiǎochéng.",
+       "vn": "Chúng tôi đi xe khách năm tiếng mới tới thị trấn nhỏ đó."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 2,
+     "zh": "难道",
+     "py": "nándào",
+     "pos": "Phó từ",
+     "vn": "lẽ nào, chẳng lẽ",
+     "hv": "nan đạo",
+     "cum": [
+      {
+       "zh": "难道你不知道吗？",
+       "py": "nándào nǐ bù zhīdao ma?",
+       "vn": "chẳng lẽ bạn không biết?"
+      },
+      {
+       "zh": "难道他不来了？",
+       "py": "nándào tā bù lái le?",
+       "vn": "chẳng lẽ anh ấy không đến nữa?"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这么冷的天，你只穿了一件衬衫，难道不怕感冒吗？",
+       "py": "Zhème lěng de tiān, nǐ zhǐ chuān le yí jiàn chènshān, nándào bú pà gǎnmào ma?",
+       "vn": "Trời lạnh thế này mà cậu chỉ mặc mỗi một chiếc áo sơ mi, lẽ nào không sợ bị cảm à?"
+      },
+      {
+       "zh": "都十点了，难道他还没起床？",
+       "py": "Dōu shí diǎn le, nándào tā hái méi qǐchuáng?",
+       "vn": "Mười giờ rồi, lẽ nào cậu ấy vẫn chưa dậy?"
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "zh": "无",
+     "py": "wú",
+     "pos": "Động từ",
+     "vn": "không có",
+     "hv": "vô",
+     "cum": [
+      {
+       "zh": "无座票",
+       "py": "wú zuò piào",
+       "vn": "vé không có chỗ ngồi (vé đứng)"
+      },
+      {
+       "zh": "无人",
+       "py": "wú rén",
+       "vn": "không có người"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "节假日火车票很难买，有时候只能买到无座票。",
+       "py": "Jiéjiàrì huǒchēpiào hěn nán mǎi, yǒushíhou zhǐnéng mǎidào wú zuò piào.",
+       "vn": "Dịp lễ vé tàu rất khó mua, có lúc chỉ mua được vé không có chỗ ngồi."
+      },
+      {
+       "zh": "这件事跟你无关，你就别担心了。",
+       "py": "Zhè jiàn shì gēn nǐ wúguān, nǐ jiù bié dānxīn le.",
+       "vn": "Chuyện này không liên quan đến bạn, bạn đừng lo nữa."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 7,
+     "zh": "晚餐",
+     "py": "wǎncān",
+     "pos": "Danh từ",
+     "vn": "bữa tối",
+     "hv": "vãn xan",
+     "cum": [
+      {
+       "zh": "吃晚餐",
+       "py": "chī wǎncān",
+       "vn": "ăn tối"
+      },
+      {
+       "zh": "准备晚餐",
+       "py": "zhǔnbèi wǎncān",
+       "vn": "chuẩn bị bữa tối"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "酒店的晚餐六点开始，七点半结束。",
+       "py": "Jiǔdiàn de wǎncān liù diǎn kāishǐ, qī diǎn bàn jiéshù.",
+       "vn": "Bữa tối của khách sạn bắt đầu lúc sáu giờ, kết thúc lúc bảy rưỡi."
+      },
+      {
+       "zh": "今天的晚餐是我做的，你们尝尝怎么样。",
+       "py": "Jīntiān de wǎncān shì wǒ zuò de, nǐmen chángchang zěnmeyàng.",
+       "vn": "Bữa tối hôm nay là tôi nấu, mọi người nếm thử xem thế nào."
+      }
+     ]
+    },
+    {
+     "i": 8,
+     "zh": "夜",
+     "py": "yè",
+     "pos": "Danh từ / Lượng từ",
+     "vn": "đêm; (lượng từ) đêm",
+     "hv": "dạ",
+     "cum": [
+      {
+       "zh": "半夜",
+       "py": "bànyè",
+       "vn": "nửa đêm"
+      },
+      {
+       "zh": "一夜没睡",
+       "py": "yí yè méi shuì",
+       "vn": "cả đêm không ngủ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我们在杭州玩了三天两夜。",
+       "py": "Wǒmen zài Hángzhōu wán le sān tiān liǎng yè.",
+       "vn": "Chúng tôi chơi ở Hàng Châu ba ngày hai đêm."
+      },
+      {
+       "zh": "为了准备考试，他昨天一夜没睡。",
+       "py": "Wèile zhǔnbèi kǎoshì, tā zuótiān yí yè méi shuì.",
+       "vn": "Để chuẩn bị thi, hôm qua cậu ấy thức trắng cả đêm."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-20/anh/tay-ho.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "杭州西湖 · Tây Hồ Hàng Châu"
+    }
+   ],
+   "tu": [
+    {
+     "i": 10,
+     "zh": "杭州",
+     "py": "Hángzhōu",
+     "pos": "Danh từ riêng",
+     "vn": "Hàng Châu (thủ phủ tỉnh Chiết Giang)",
+     "hv": "Hàng Châu",
+     "cum": [
+      {
+       "zh": "去杭州",
+       "py": "qù Hángzhōu",
+       "vn": "đi Hàng Châu"
+      },
+      {
+       "zh": "杭州的茶",
+       "py": "Hángzhōu de chá",
+       "vn": "trà Hàng Châu"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "杭州离上海不远，坐动车一个多小时就到了。",
+       "py": "Hángzhōu lí Shànghǎi bù yuǎn, zuò dòngchē yí gè duō xiǎoshí jiù dào le.",
+       "vn": "Hàng Châu cách Thượng Hải không xa, đi tàu cao tốc hơn một tiếng là tới."
+      },
+      {
+       "zh": "杭州的茶很有名，我们买了一些带回家。",
+       "py": "Hángzhōu de chá hěn yǒumíng, wǒmen mǎi le yìxiē dài huíjiā.",
+       "vn": "Trà Hàng Châu rất nổi tiếng, chúng tôi mua một ít mang về."
+      }
+     ]
+    },
+    {
+     "i": 11,
+     "zh": "西湖",
+     "py": "Xī Hú",
+     "pos": "Danh từ riêng",
+     "vn": "Tây Hồ (Hàng Châu)",
+     "hv": "Tây Hồ",
+     "cum": [
+      {
+       "zh": "西湖边",
+       "py": "Xī Hú biān",
+       "vn": "bên Tây Hồ"
+      },
+      {
+       "zh": "夜里的西湖",
+       "py": "yèli de Xī Hú",
+       "vn": "Tây Hồ ban đêm"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "河内也有一个西湖，晚上很多人去那儿散步。",
+       "py": "Hénèi yě yǒu yí gè Xī Hú, wǎnshang hěn duō rén qù nàr sànbù.",
+       "vn": "Hà Nội cũng có một Hồ Tây, buổi tối rất nhiều người đến đó đi dạo."
+      },
+      {
+       "zh": "我们在西湖边走了两个小时，一点儿也不累。",
+       "py": "Wǒmen zài Xī Hú biān zǒu le liǎng gè xiǎoshí, yìdiǎnr yě bú lèi.",
+       "vn": "Chúng tôi đi dạo bên Tây Hồ hai tiếng, chẳng thấy mệt chút nào."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-20/anh/vuon-to-chau.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "苏州园林 · vườn cổ Tô Châu"
+    }
+   ],
+   "tu": [
+    {
+     "i": 12,
+     "zh": "苏州",
+     "py": "Sūzhōu",
+     "pos": "Danh từ riêng",
+     "vn": "Tô Châu (tỉnh Giang Tô)",
+     "hv": "Tô Châu",
+     "cum": [
+      {
+       "zh": "去苏州",
+       "py": "qù Sūzhōu",
+       "vn": "đi Tô Châu"
+      },
+      {
+       "zh": "从上海到苏州",
+       "py": "cóng Shànghǎi dào Sūzhōu",
+       "vn": "từ Thượng Hải đến Tô Châu"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "苏州园林很有名，每年都有很多外国游客来参观。",
+       "py": "Sūzhōu Yuánlín hěn yǒumíng, měinián dōu yǒu hěn duō wàiguó yóukè lái cānguān.",
+       "vn": "Vườn Tô Châu rất nổi tiếng, năm nào cũng có nhiều du khách nước ngoài đến tham quan."
+      },
+      {
+       "zh": "苏州的小吃又好看又好吃，每一样我都想尝尝。",
+       "py": "Sūzhōu de xiǎochī yòu hǎokàn yòu hǎochī, měi yíyàng wǒ dōu xiǎng chángchang.",
+       "vn": "Món ăn vặt Tô Châu vừa đẹp vừa ngon, món nào tôi cũng muốn nếm thử."
+      }
+     ]
+    },
+    {
+     "i": 13,
+     "zh": "苏州园林",
+     "py": "Sūzhōu Yuánlín",
+     "pos": "Danh từ riêng",
+     "vn": "vườn cổ điển Tô Châu",
+     "hv": "Tô Châu viên lâm",
+     "cum": [
+      {
+       "zh": "看苏州园林",
+       "py": "kàn Sūzhōu Yuánlín",
+       "vn": "ngắm vườn Tô Châu"
+      },
+      {
+       "zh": "参观苏州园林",
+       "py": "cānguān Sūzhōu Yuánlín",
+       "vn": "tham quan vườn Tô Châu"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "苏州园林很美，一年四季都有不同的美景。",
+       "py": "Sūzhōu Yuánlín hěn měi, yì nián sìjì dōu yǒu bùtóng de měijǐng.",
+       "vn": "Vườn Tô Châu rất đẹp, bốn mùa trong năm đều có cảnh đẹp khác nhau."
+      },
+      {
+       "zh": "苏州园林里的风景美得像画一样。",
+       "py": "Sūzhōu Yuánlín lǐ de fēngjǐng měi de xiàng huà yíyàng.",
+       "vn": "Phong cảnh trong vườn cổ Tô Châu đẹp như tranh vẽ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-20/anh/an-ninh.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "安检口 · cửa kiểm tra an ninh"
+    }
+   ],
+   "tu": [
+    {
+     "i": 14,
+     "zh": "安检",
+     "py": "ānjiǎn",
+     "pos": "Động từ",
+     "vn": "kiểm tra an ninh (soi chiếu)",
+     "hv": "an kiểm",
+     "cum": [
+      {
+       "zh": "过安检",
+       "py": "guò ānjiǎn",
+       "vn": "qua kiểm tra an ninh"
+      },
+      {
+       "zh": "安检口",
+       "py": "ānjiǎn kǒu",
+       "vn": "cửa kiểm tra an ninh"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "坐地铁也要安检，所以要提前出门。",
+       "py": "Zuò dìtiě yě yào ānjiǎn, suǒyǐ yào tíqián chūmén.",
+       "vn": "Đi tàu điện ngầm cũng phải kiểm tra an ninh, vì vậy phải ra khỏi nhà sớm."
+      },
+      {
+       "zh": "过安检的时候，要把电脑从包里拿出来。",
+       "py": "Guò ānjiǎn de shíhou, yào bǎ diànnǎo cóng bāo lǐ náchū lái.",
+       "vn": "Khi qua cửa an ninh, phải lấy máy tính ra khỏi túi."
+      }
+     ]
+    },
+    {
+     "i": 15,
+     "zh": "登机",
+     "py": "dēngjī",
+     "pos": "Động từ",
+     "vn": "lên máy bay",
+     "hv": "đăng cơ",
+     "cum": [
+      {
+       "zh": "登机牌",
+       "py": "dēngjīpái",
+       "vn": "thẻ lên máy bay"
+      },
+      {
+       "zh": "登机口",
+       "py": "dēngjī kǒu",
+       "vn": "cửa lên máy bay"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "还有半个小时就要登机了，我们快走吧。",
+       "py": "Hái yǒu bàn gè xiǎoshí jiù yào dēngjī le, wǒmen kuài zǒu ba.",
+       "vn": "Còn nửa tiếng nữa là lên máy bay rồi, chúng ta đi nhanh thôi."
+      },
+      {
+       "zh": "请大家拿好登机牌，十分钟后开始登机。",
+       "py": "Qǐng dàjiā náhǎo dēngjīpái, shí fēnzhōng hòu kāishǐ dēngjī.",
+       "vn": "Mời mọi người cầm sẵn thẻ lên máy bay, mười phút nữa bắt đầu lên máy bay."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 17,
+     "zh": "航班",
+     "py": "hángbān",
+     "pos": "Danh từ",
+     "vn": "chuyến bay",
+     "hv": "hàng ban",
+     "cum": [
+      {
+       "zh": "国际航班",
+       "py": "guójì hángbān",
+       "vn": "chuyến bay quốc tế"
+      },
+      {
+       "zh": "早上的航班",
+       "py": "zǎoshang de hángbān",
+       "vn": "chuyến bay buổi sáng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "因为天气不好，今天很多航班都晚点了。",
+       "py": "Yīnwèi tiānqì bù hǎo, jīntiān hěn duō hángbān dōu wǎndiǎn le.",
+       "vn": "Vì thời tiết xấu, hôm nay rất nhiều chuyến bay đều bị trễ."
+      },
+      {
+       "zh": "我坐的是早上七点的航班，所以五点就得出门。",
+       "py": "Wǒ zuò de shì zǎoshang qī diǎn de hángbān, suǒyǐ wǔ diǎn jiù děi chūmén.",
+       "vn": "Tôi đi chuyến bay bảy giờ sáng, nên năm giờ đã phải ra khỏi nhà."
+      }
+     ]
+    },
+    {
+     "i": 18,
+     "zh": "值机",
+     "py": "zhíjī",
+     "pos": "Động từ",
+     "vn": "làm thủ tục lên máy bay (check-in)",
+     "hv": "trị cơ",
+     "cum": [
+      {
+       "zh": "网上值机",
+       "py": "wǎngshang zhíjī",
+       "vn": "check-in trực tuyến"
+      },
+      {
+       "zh": "办理值机",
+       "py": "bànlǐ zhíjī",
+       "vn": "làm thủ tục check-in"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "现在可以在手机上值机，又方便又节约时间。",
+       "py": "Xiànzài kěyǐ zài shǒujī shàng zhíjī, yòu fāngbiàn yòu jiéyuē shíjiān.",
+       "vn": "Bây giờ có thể check-in trên điện thoại, vừa tiện vừa tiết kiệm thời gian."
+      },
+      {
+       "zh": "国际航班最好提前三个小时到机场办理值机。",
+       "py": "Guójì hángbān zuìhǎo tíqián sān gè xiǎoshí dào jīchǎng bànlǐ zhíjī.",
+       "vn": "Chuyến bay quốc tế tốt nhất nên đến sân bay trước ba tiếng để làm thủ tục."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 19,
+     "zh": "旅客",
+     "py": "lǚkè",
+     "pos": "Danh từ",
+     "vn": "hành khách, lữ khách",
+     "hv": "lữ khách",
+     "cum": [
+      {
+       "zh": "各位旅客",
+       "py": "gèwèi lǚkè",
+       "vn": "quý vị hành khách"
+      },
+      {
+       "zh": "旅客朋友们",
+       "py": "lǚkè péngyoumen",
+       "vn": "các bạn hành khách"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这位旅客，请问您有什么需要？",
+       "py": "Zhè wèi lǚkè, qǐngwèn nín yǒu shénme xūyào?",
+       "vn": "Thưa quý khách, xin hỏi quý khách cần gì ạ?"
+      },
+      {
+       "zh": "各位旅客，前面就是杭州站了，请带好您的行李。",
+       "py": "Gèwèi lǚkè, qiánmian jiùshì Hángzhōu zhàn le, qǐng dàihǎo nín de xíngli.",
+       "vn": "Kính thưa quý khách, phía trước là ga Hàng Châu, xin mang theo hành lý của mình."
+      }
+     ]
+    },
+    {
+     "i": 20,
+     "zh": "牌",
+     "py": "pái",
+     "pos": "Danh từ",
+     "vn": "biển, bảng, thẻ",
+     "hv": "bài",
+     "cum": [
+      {
+       "zh": "车牌",
+       "py": "chē pái",
+       "vn": "biển số xe"
+      },
+      {
+       "zh": "门牌",
+       "py": "mén pái",
+       "vn": "biển số nhà"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这辆车的车牌号是多少？",
+       "py": "Zhè liàng chē de chē pái hào shì duōshao?",
+       "vn": "Biển số của chiếc xe này là bao nhiêu?"
+      },
+      {
+       "zh": "我只记得那辆车是红色的，没看清楚车牌。",
+       "py": "Wǒ zhǐ jìde nà liàng chē shì hóngsè de, méi kàn qīngchu chē pái.",
+       "vn": "Tôi chỉ nhớ chiếc xe đó màu đỏ, không nhìn rõ biển số."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 21,
+     "zh": "靠",
+     "py": "kào",
+     "pos": "Động từ",
+     "vn": "sát, cạnh; tựa vào, dựa vào",
+     "hv": "kháo",
+     "cum": [
+      {
+       "zh": "靠窗的座位",
+       "py": "kào chuāng de zuòwèi",
+       "vn": "chỗ ngồi cạnh cửa sổ"
+      },
+      {
+       "zh": "靠自己",
+       "py": "kào zìjǐ",
+       "vn": "dựa vào bản thân"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他累极了，靠在椅子上就睡着了。",
+       "py": "Tā lèi jí le, kào zài yǐzi shàng jiù shuìzháo le.",
+       "vn": "Anh ấy mệt quá, dựa vào ghế là ngủ thiếp đi."
+      },
+      {
+       "zh": "学好中文不能只靠老师，还要靠自己多练习。",
+       "py": "Xuéhǎo Zhōngwén bù néng zhǐ kào lǎoshī, hái yào kào zìjǐ duō liànxí.",
+       "vn": "Học giỏi tiếng Trung không thể chỉ dựa vào thầy cô, còn phải tự luyện tập nhiều."
+      }
+     ]
+    },
+    {
+     "i": 22,
+     "zh": "窗户",
+     "py": "chuānghu",
+     "pos": "Danh từ",
+     "vn": "cửa sổ",
+     "hv": "song hộ",
+     "cum": [
+      {
+       "zh": "开窗户",
+       "py": "kāi chuānghu",
+       "vn": "mở cửa sổ"
+      },
+      {
+       "zh": "关上窗户",
+       "py": "guānshàng chuānghu",
+       "vn": "đóng cửa sổ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "外边下雨了，快把窗户关上吧。",
+       "py": "Wàibian xiàyǔ le, kuài bǎ chuānghu guānshàng ba.",
+       "vn": "Bên ngoài mưa rồi, mau đóng cửa sổ lại đi."
+      },
+      {
+       "zh": "房间里太热了，你把窗户打开吧。",
+       "py": "Fángjiān lǐ tài rè le, nǐ bǎ chuānghu dǎkāi ba.",
+       "vn": "Trong phòng nóng quá, bạn mở cửa sổ ra đi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 23,
+     "zh": "转机",
+     "py": "zhuǎnjī",
+     "pos": "Động từ",
+     "vn": "chuyển máy bay, bay nối chuyến",
+     "hv": "chuyển cơ",
+     "cum": [
+      {
+       "zh": "在西安转机",
+       "py": "zài Xī'ān zhuǎnjī",
+       "vn": "nối chuyến ở Tây An"
+      },
+      {
+       "zh": "不用转机",
+       "py": "búyòng zhuǎnjī",
+       "vn": "không phải nối chuyến"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "转机会比直飞更便宜。",
+       "py": "Zhuǎnjī huì bǐ zhífēi gèng piányi.",
+       "vn": "Bay nối chuyến sẽ rẻ hơn bay thẳng."
+      },
+      {
+       "zh": "从越南去西安需要转机吗？",
+       "py": "Cóng Yuènán qù Xī'ān xūyào zhuǎnjī ma?",
+       "vn": "Từ Việt Nam đi Tây An có cần nối chuyến không?"
+      }
+     ]
+    },
+    {
+     "i": 36,
+     "zh": "百分之",
+     "py": "bǎi fēn zhī",
+     "pos": "Cụm từ",
+     "vn": "phần trăm (… %)",
+     "hv": "bách phân chi",
+     "cum": [
+      {
+       "zh": "百分之五十",
+       "py": "bǎi fēn zhī wǔshí",
+       "vn": "50%"
+      },
+      {
+       "zh": "百分之百",
+       "py": "bǎi fēn zhī bǎi",
+       "vn": "100%, hoàn toàn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这次考试，我们班百分之九十的同学都通过了。",
+       "py": "Zhè cì kǎoshì, wǒmen bān bǎi fēn zhī jiǔshí de tóngxué dōu tōngguò le.",
+       "vn": "Kỳ thi lần này, 90% học sinh lớp chúng tôi đều đỗ."
+      },
+      {
+       "zh": "这家店今天所有的东西都便宜百分之二十。",
+       "py": "Zhè jiā diàn jīntiān suǒyǒu de dōngxi dōu piányi bǎi fēn zhī èrshí.",
+       "vn": "Hôm nay mọi món ở cửa hàng này đều rẻ hơn hai mươi phần trăm."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 16,
+     "zh": "小说",
+     "py": "xiǎoshuō",
+     "pos": "Danh từ",
+     "vn": "tiểu thuyết, truyện",
+     "hv": "tiểu thuyết",
+     "cum": [
+      {
+       "zh": "看小说",
+       "py": "kàn xiǎoshuō",
+       "vn": "đọc tiểu thuyết"
+      },
+      {
+       "zh": "一本小说",
+       "py": "yì běn xiǎoshuō",
+       "vn": "một cuốn tiểu thuyết"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这本小说太有意思了，我一个晚上就看完了。",
+       "py": "Zhè běn xiǎoshuō tài yǒu yìsi le, wǒ yí gè wǎnshang jiù kànwán le.",
+       "vn": "Cuốn tiểu thuyết này hay quá, tôi đọc xong chỉ trong một buổi tối."
+      },
+      {
+       "zh": "这部小说很长，我看了一个月才看完。",
+       "py": "Zhè bù xiǎoshuō hěn cháng, wǒ kàn le yí gè yuè cái kànwán.",
+       "vn": "Cuốn tiểu thuyết này rất dài, tôi đọc một tháng mới xong."
+      }
+     ]
+    },
+    {
+     "i": 24,
+     "zh": "老舍",
+     "py": "Lǎoshě",
+     "pos": "Danh từ riêng",
+     "vn": "Lão Xá (nhà văn Trung Quốc)",
+     "hv": "Lão Xá",
+     "cum": [
+      {
+       "zh": "老舍的小说",
+       "py": "Lǎoshě de xiǎoshuō",
+       "vn": "tiểu thuyết của Lão Xá"
+      },
+      {
+       "zh": "老舍的话剧",
+       "py": "Lǎoshě de huàjù",
+       "vn": "kịch nói của Lão Xá"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "老舍是北京人，他的小说写了很多北京人的生活。",
+       "py": "Lǎoshě shì Běijīngrén, tā de xiǎoshuō xiě le hěn duō Běijīngrén de shēnghuó.",
+       "vn": "Lão Xá là người Bắc Kinh, tiểu thuyết của ông viết rất nhiều về cuộc sống của người Bắc Kinh."
+      },
+      {
+       "zh": "老舍写过很多话剧，到现在还常常在剧院演出。",
+       "py": "Lǎoshě xiě guò hěn duō huàjù, dào xiànzài hái chángcháng zài jùyuàn yǎnchū.",
+       "vn": "Lão Xá viết nhiều vở kịch nói, đến nay vẫn thường được diễn ở nhà hát."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 25,
+     "zh": "唐诗",
+     "py": "Tángshī",
+     "pos": "Danh từ riêng",
+     "vn": "thơ Đường",
+     "hv": "Đường thi",
+     "cum": [
+      {
+       "zh": "读唐诗",
+       "py": "dú Tángshī",
+       "vn": "đọc thơ Đường"
+      },
+      {
+       "zh": "背唐诗",
+       "py": "bèi Tángshī",
+       "vn": "học thuộc thơ Đường"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "中国的孩子从小就开始背唐诗。",
+       "py": "Zhōngguó de háizi cóng xiǎo jiù kāishǐ bèi Tángshī.",
+       "vn": "Trẻ em Trung Quốc từ nhỏ đã bắt đầu học thuộc thơ Đường."
+      },
+      {
+       "zh": "爷爷每天早上都读唐诗，有时候还给我讲诗里的故事。",
+       "py": "Yéye měitiān zǎoshang dōu dú Tángshī, yǒushíhou huán gěi wǒ jiǎng shī lǐ de gùshi.",
+       "vn": "Sáng nào ông cũng đọc thơ Đường, có lúc còn kể cho tôi nghe câu chuyện trong thơ."
+      }
+     ]
+    },
+    {
+     "i": 48,
+     "zh": "流利",
+     "py": "liúlì",
+     "pos": "Tính từ",
+     "vn": "lưu loát, trôi chảy",
+     "hv": "lưu lợi",
+     "cum": [
+      {
+       "zh": "说得很流利",
+       "py": "shuō de hěn liúlì",
+       "vn": "nói rất lưu loát"
+      },
+      {
+       "zh": "流利的中文",
+       "py": "liúlì de Zhōngwén",
+       "vn": "tiếng Trung lưu loát"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你中文说得真流利！学了多久了？",
+       "py": "Nǐ Zhōngwén shuō de zhēn liúlì! Xué le duōjiǔ le?",
+       "vn": "Bạn nói tiếng Trung lưu loát thật! Học bao lâu rồi?"
+      },
+      {
+       "zh": "她才学了一年中文，就能用流利的中文介绍自己了。",
+       "py": "Tā cái xué le yì nián Zhōngwén, jiù néng yòng liúlì de Zhōngwén jièshào zìjǐ le.",
+       "vn": "Cô ấy mới học tiếng Trung một năm đã có thể giới thiệu bản thân bằng tiếng Trung lưu loát."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 40,
+     "zh": "卷",
+     "py": "juàn",
+     "pos": "Lượng từ",
+     "vn": "quyển, cuốn (sách); tập",
+     "hv": "quyển",
+     "cum": [
+      {
+       "zh": "万卷书",
+       "py": "wàn juàn shū",
+       "vn": "vạn quyển sách"
+      },
+      {
+       "zh": "第一卷",
+       "py": "dì yí juàn",
+       "vn": "tập thứ nhất"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这套小说一共有三卷，我已经看完两卷了。",
+       "py": "Zhè tào xiǎoshuō yígòng yǒu sān juàn, wǒ yǐjīng kànwán liǎng juàn le.",
+       "vn": "Bộ tiểu thuyết này có tổng cộng ba tập, tôi đã đọc xong hai tập rồi."
+      },
+      {
+       "zh": "这本书的上卷我看完了，下卷还没买到。",
+       "py": "Zhè běn shū de shàng juàn wǒ kànwán le, xià juàn hái méi mǎidào.",
+       "vn": "Quyển thượng của bộ sách này tôi đọc xong rồi, quyển hạ vẫn chưa mua được."
+      }
+     ]
+    },
+    {
+     "i": 41,
+     "zh": "里",
+     "py": "lǐ",
+     "pos": "Lượng từ",
+     "vn": "dặm (đơn vị đo chiều dài Trung Quốc, 1 dặm = 500 m)",
+     "hv": "lý",
+     "cum": [
+      {
+       "zh": "万里长城",
+       "py": "wànlǐ Chángchéng",
+       "vn": "Vạn Lý Trường Thành"
+      },
+      {
+       "zh": "几里路",
+       "py": "jǐ lǐ lù",
+       "vn": "mấy dặm đường"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我家离学校只有两里路，走路十分钟就到了。",
+       "py": "Wǒ jiā lí xuéxiào zhǐyǒu liǎng lǐ lù, zǒulù shí fēnzhōng jiù dào le.",
+       "vn": "Nhà tôi cách trường chỉ có hai dặm (1 km), đi bộ mười phút là tới."
+      },
+      {
+       "zh": "万里长城太长了，我们一天只爬了一小段。",
+       "py": "Wànlǐ Chángchéng tài cháng le, wǒmen yì tiān zhǐ pá le yì xiǎo duàn.",
+       "vn": "Vạn Lý Trường Thành dài quá, cả ngày chúng tôi chỉ leo được một đoạn ngắn."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 26,
+     "zh": "泼水节",
+     "py": "Pōshuǐjié",
+     "pos": "Danh từ riêng",
+     "vn": "Tết té nước (lễ hội năm mới của dân tộc Thái)",
+     "hv": "Bát thủy tiết",
+     "cum": [
+      {
+       "zh": "过泼水节",
+       "py": "guò Pōshuǐjié",
+       "vn": "đón Tết té nước"
+      },
+      {
+       "zh": "泼水节上",
+       "py": "Pōshuǐjié shàng",
+       "vn": "trong Tết té nước"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "泼水节上，大家互相泼水，祝对方新年幸福。",
+       "py": "Pōshuǐjié shàng, dàjiā hùxiāng pō shuǐ, zhù duìfāng xīnnián xìngfú.",
+       "vn": "Trong Tết té nước, mọi người té nước vào nhau, chúc nhau năm mới hạnh phúc."
+      },
+      {
+       "zh": "每年四月，很多游客专门去云南过泼水节。",
+       "py": "Měinián sì yuè, hěn duō yóukè zhuānmén qù Yúnnán guò Pōshuǐjié.",
+       "vn": "Tháng Tư hằng năm, nhiều du khách đến Vân Nam chỉ để đón Tết té nước."
+      }
+     ]
+    },
+    {
+     "i": 47,
+     "zh": "泼",
+     "py": "pō",
+     "pos": "Động từ",
+     "vn": "té, hắt (nước)",
+     "hv": "bát",
+     "cum": [
+      {
+       "zh": "泼水",
+       "py": "pō shuǐ",
+       "vn": "té nước"
+      },
+      {
+       "zh": "被泼了一身水",
+       "py": "bèi pō le yì shēn shuǐ",
+       "vn": "bị té ướt cả người"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "孩子们互相泼水，玩得特别开心。",
+       "py": "Háizimen hùxiāng pō shuǐ, wán de tèbié kāixīn.",
+       "vn": "Bọn trẻ té nước vào nhau, chơi cực kỳ vui."
+      },
+      {
+       "zh": "他不小心被泼了一身水，可是一点儿也不生气。",
+       "py": "Tā bù xiǎoxīn bèi pō le yì shēn shuǐ, kěshì yìdiǎnr yě bù shēngqì.",
+       "vn": "Anh ấy bất ngờ bị té ướt cả người nhưng chẳng giận chút nào."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 27,
+     "zh": "西双版纳",
+     "py": "Xīshuāngbǎnnà",
+     "pos": "Danh từ riêng",
+     "vn": "Tây Song Bản Nạp (Vân Nam)",
+     "hv": "Tây Song Bản Nạp",
+     "cum": [
+      {
+       "zh": "去西双版纳",
+       "py": "qù Xīshuāngbǎnnà",
+       "vn": "đi Tây Song Bản Nạp"
+      },
+      {
+       "zh": "云南西双版纳",
+       "py": "yúnnán Xīshuāngbǎnnà",
+       "vn": "Tây Song Bản Nạp, Vân Nam"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "西双版纳一年四季都很暖和，冬天去旅行特别舒服。",
+       "py": "Xīshuāngbǎnnà yì nián sìjì dōu hěn nuǎnhuo, dōngtiān qù lǚxíng tèbié shūfu.",
+       "vn": "Tây Song Bản Nạp bốn mùa đều ấm áp, mùa đông đi du lịch đặc biệt dễ chịu."
+      },
+      {
+       "zh": "西双版纳的水果特别多，又便宜又新鲜。",
+       "py": "Xīshuāngbǎnnà de shuǐguǒ tèbié duō, yòu piányi yòu xīnxiān.",
+       "vn": "Hoa quả ở Tây Song Bản Nạp rất nhiều, vừa rẻ vừa tươi."
+      }
+     ]
+    },
+    {
+     "i": 43,
+     "zh": "少数",
+     "py": "shǎoshù",
+     "pos": "Danh từ",
+     "vn": "thiểu số, số ít",
+     "hv": "thiểu số",
+     "cum": [
+      {
+       "zh": "少数民族",
+       "py": "shǎoshù mínzú",
+       "vn": "dân tộc thiểu số"
+      },
+      {
+       "zh": "少数人",
+       "py": "shǎoshù rén",
+       "vn": "số ít người"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "只有少数人反对这个计划，多数人都同意。",
+       "py": "Zhǐyǒu shǎoshù rén fǎnduì zhège jìhuà, duōshù rén dōu tóngyì.",
+       "vn": "Chỉ có số ít người phản đối kế hoạch này, đa số đều đồng ý."
+      },
+      {
+       "zh": "大部分同学同意周末去爬山，只有少数人想去看电影。",
+       "py": "Dà bùfen tóngxué tóngyì zhōumò qù páshān, zhǐyǒu shǎoshù rén xiǎng qù kàn diànyǐng.",
+       "vn": "Phần lớn các bạn đồng ý cuối tuần đi leo núi, chỉ số ít muốn đi xem phim."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 44,
+     "zh": "民族",
+     "py": "mínzú",
+     "pos": "Danh từ",
+     "vn": "dân tộc",
+     "hv": "dân tộc",
+     "cum": [
+      {
+       "zh": "民族文化",
+       "py": "mínzú wénhuà",
+       "vn": "văn hóa dân tộc"
+      },
+      {
+       "zh": "民族服装",
+       "py": "mínzú fúzhuāng",
+       "vn": "trang phục dân tộc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "中国有56个民族，越南有54个民族。",
+       "py": "Zhōngguó yǒu 56 gè mínzú, Yuènán yǒu 54 gè mínzú.",
+       "vn": "Trung Quốc có 56 dân tộc, Việt Nam có 54 dân tộc."
+      },
+      {
+       "zh": "每个民族都有自己的传统节日。",
+       "py": "Měi gè mínzú dōu yǒu zìjǐ de chuántǒng jiérì.",
+       "vn": "Dân tộc nào cũng có ngày lễ truyền thống của riêng mình."
+      }
+     ]
+    },
+    {
+     "i": 49,
+     "zh": "唐装",
+     "py": "Tángzhuāng",
+     "pos": "Danh từ riêng",
+     "vn": "áo Đường trang (trang phục truyền thống Trung Quốc)",
+     "hv": "Đường trang",
+     "cum": [
+      {
+       "zh": "穿唐装",
+       "py": "chuān Tángzhuāng",
+       "vn": "mặc áo Đường trang"
+      },
+      {
+       "zh": "红色的唐装",
+       "py": "hóngsè de Tángzhuāng",
+       "vn": "áo Đường trang màu đỏ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "过春节的时候，爷爷喜欢穿唐装。",
+       "py": "Guò Chūnjié de shíhou, yéye xǐhuan chuān Tángzhuāng.",
+       "vn": "Lúc đón Tết, ông thích mặc áo Đường trang."
+      },
+      {
+       "zh": "他穿上唐装，看起来很像一位老师。",
+       "py": "Tā chuānshang Tángzhuāng, kànqǐlai hěn xiàng yí wèi lǎoshī.",
+       "vn": "Anh ấy mặc áo Đường trang vào, trông rất giống một thầy giáo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 28,
+     "zh": "从中",
+     "py": "cóngzhōng",
+     "pos": "Phó từ",
+     "vn": "từ trong đó, qua đó",
+     "hv": "tòng trung",
+     "cum": [
+      {
+       "zh": "从中了解",
+       "py": "cóngzhōng liǎojiě",
+       "vn": "qua đó tìm hiểu"
+      },
+      {
+       "zh": "从中学到",
+       "py": "cóngzhōng xuédào",
+       "vn": "học được từ đó"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这次失败让他从中学到了很多。",
+       "py": "Zhè cì shībài ràng tā cóngzhōng xuédào le hěn duō.",
+       "vn": "Lần thất bại này giúp anh ấy học được rất nhiều điều từ đó."
+      },
+      {
+       "zh": "多跟中国朋友聊天儿，你能从中学到很多书上没有的话。",
+       "py": "Duō gēn Zhōngguó péngyou liáotiānr, nǐ néng cóngzhōng xuédào hěn duō shū shàng méiyǒu de huà.",
+       "vn": "Trò chuyện nhiều với bạn Trung Quốc, bạn có thể học được nhiều câu không có trong sách."
+      }
+     ]
+    },
+    {
+     "i": 29,
+     "zh": "总结",
+     "py": "zǒngjié",
+     "pos": "Động từ",
+     "vn": "tổng kết, đúc kết",
+     "hv": "tổng kết",
+     "cum": [
+      {
+       "zh": "总结经验",
+       "py": "zǒngjié jīngyàn",
+       "vn": "đúc kết kinh nghiệm"
+      },
+      {
+       "zh": "总结一下",
+       "py": "zǒngjié yíxià",
+       "vn": "tổng kết một chút"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "旅行回来以后，我们一起总结了这次的经验。",
+       "py": "Lǚxíng huílai yǐhòu, wǒmen yìqǐ zǒngjié le zhè cì de jīngyàn.",
+       "vn": "Đi du lịch về, chúng tôi cùng nhau đúc kết kinh nghiệm của chuyến đi này."
+      },
+      {
+       "zh": "每次考试以后，我都会总结一下自己的问题。",
+       "py": "Měi cì kǎoshì yǐhòu, wǒ dōu huì zǒngjié yíxià zìjǐ de wèntí.",
+       "vn": "Sau mỗi kỳ thi, tôi đều tổng kết lại những vấn đề của mình."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 30,
+     "zh": "道路",
+     "py": "dàolù",
+     "pos": "Danh từ",
+     "vn": "đường sá, con đường",
+     "hv": "đạo lộ",
+     "cum": [
+      {
+       "zh": "城市道路",
+       "py": "chéngshì dàolù",
+       "vn": "đường sá thành phố"
+      },
+      {
+       "zh": "人生道路",
+       "py": "rénshēng dàolù",
+       "vn": "con đường đời"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "下雪以后，道路很滑，开车要小心。",
+       "py": "Xià xuě yǐhòu, dàolù hěn huá, kāichē yào xiǎoxīn.",
+       "vn": "Sau khi tuyết rơi, đường rất trơn, lái xe phải cẩn thận."
+      },
+      {
+       "zh": "这几年城市道路多了不少，可是车也越来越多。",
+       "py": "Zhè jǐ nián chéngshì dàolù duō le bùshǎo, kěshì chē yě yuèláiyuè duō.",
+       "vn": "Mấy năm nay đường phố nhiều thêm không ít, nhưng xe cũng ngày càng nhiều."
+      }
+     ]
+    },
+    {
+     "i": 31,
+     "zh": "特点",
+     "py": "tèdiǎn",
+     "pos": "Danh từ",
+     "vn": "đặc điểm",
+     "hv": "đặc điểm",
+     "cum": [
+      {
+       "zh": "有特点",
+       "py": "yǒu tèdiǎn",
+       "vn": "có nét riêng"
+      },
+      {
+       "zh": "主要特点",
+       "py": "zhǔyào tèdiǎn",
+       "vn": "đặc điểm chính"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个手机的特点是拍照好看，很适合年轻人。",
+       "py": "Zhège shǒujī de tèdiǎn shì pāizhào hǎokàn, hěn shìhé niánqīngrén.",
+       "vn": "Đặc điểm của chiếc điện thoại này là chụp ảnh đẹp, rất hợp với người trẻ."
+      },
+      {
+       "zh": "你能说说南方菜和北方菜有什么特点吗？",
+       "py": "Nǐ néng shuōshuo nánfāng cài hé běifāng cài yǒu shénme tèdiǎn ma?",
+       "vn": "Bạn có thể nói món miền Nam và món miền Bắc có đặc điểm gì không?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 32,
+     "zh": "所有",
+     "py": "suǒyǒu",
+     "pos": "Tính từ",
+     "vn": "tất cả, mọi",
+     "hv": "sở hữu",
+     "cum": [
+      {
+       "zh": "所有人",
+       "py": "suǒyǒu rén",
+       "vn": "tất cả mọi người"
+      },
+      {
+       "zh": "所有问题",
+       "py": "suǒyǒu wèntí",
+       "vn": "tất cả vấn đề"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "所有的工作都要在这周末前完成。",
+       "py": "Suǒyǒu de gōngzuò dōu yào zài zhè zhōumò qián wánchéng.",
+       "vn": "Tất cả công việc đều phải hoàn thành trước cuối tuần này."
+      },
+      {
+       "zh": "所有的同学都到了，我们出发吧。",
+       "py": "Suǒyǒu de tóngxué dōu dào le, wǒmen chūfā ba.",
+       "vn": "Tất cả các bạn đến đủ rồi, chúng ta xuất phát thôi."
+      }
+     ]
+    },
+    {
+     "i": 33,
+     "zh": "意见",
+     "py": "yìjiàn",
+     "pos": "Danh từ",
+     "vn": "ý kiến; ý kiến phản đối",
+     "hv": "ý kiến",
+     "cum": [
+      {
+       "zh": "提意见",
+       "py": "tí yìjiàn",
+       "vn": "góp ý"
+      },
+      {
+       "zh": "听听大家的意见",
+       "py": "tīngting dàjiā de yìjiàn",
+       "vn": "nghe ý kiến của mọi người"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "您好，您对我们的服务有什么意见吗？",
+       "py": "Nín hǎo, nín duì wǒmen de fúwù yǒu shénme yìjiàn ma?",
+       "vn": "Chào quý khách, quý khách có ý kiến gì về dịch vụ của chúng tôi không ạ?"
+      },
+      {
+       "zh": "做决定以前，我想先听听父母的意见。",
+       "py": "Zuò juédìng yǐqián, wǒ xiǎng xiān tīngting fùmǔ de yìjiàn.",
+       "vn": "Trước khi quyết định, tôi muốn nghe ý kiến của bố mẹ trước."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 34,
+     "zh": "细",
+     "py": "xì",
+     "pos": "Tính từ",
+     "vn": "kỹ, tỉ mỉ; mảnh, nhỏ",
+     "hv": "tế",
+     "cum": [
+      {
+       "zh": "想得很细",
+       "py": "xiǎng de hěn xì",
+       "vn": "nghĩ rất kỹ"
+      },
+      {
+       "zh": "细雨",
+       "py": "xì yǔ",
+       "vn": "mưa phùn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这件事你再想细一点儿，别着急决定。",
+       "py": "Zhè jiàn shì nǐ zài xiǎng xì yìdiǎnr, bié zháojí juédìng.",
+       "vn": "Việc này bạn nghĩ kỹ thêm chút nữa, đừng vội quyết định."
+      },
+      {
+       "zh": "外面下着细雨，我们带上伞再出门吧。",
+       "py": "Wàimian xià zhe xì yǔ, wǒmen dàishàng sǎn zài chūmén ba.",
+       "vn": "Bên ngoài đang mưa phùn, chúng ta mang ô rồi hãy ra ngoài."
+      }
+     ]
+    },
+    {
+     "i": 35,
+     "zh": "烦恼",
+     "py": "fánnǎo",
+     "pos": "Tính từ",
+     "vn": "phiền não, buồn phiền; (danh từ) nỗi phiền muộn",
+     "hv": "phiền não",
+     "cum": [
+      {
+       "zh": "忘记烦恼",
+       "py": "wàngjì fánnǎo",
+       "vn": "quên phiền muộn"
+      },
+      {
+       "zh": "为……烦恼",
+       "py": "wèi…… fánnǎo",
+       "vn": "buồn phiền vì …"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我心情不好的时候，就会干点儿自己喜欢的事情，这样能让我暂时忘记烦恼。",
+       "py": "Wǒ xīnqíng bù hǎo de shíhou, jiù huì gàn diǎnr zìjǐ xǐhuan de shìqing, zhèyàng néng ràng wǒ zànshí wàngjì fánnǎo.",
+       "vn": "Lúc tâm trạng không tốt, tôi sẽ làm chút việc mình thích, như vậy có thể giúp tôi tạm quên phiền muộn."
+      },
+      {
+       "zh": "每个人都有自己的烦恼，说出来会好一点儿。",
+       "py": "Měi gè rén dōu yǒu zìjǐ de fánnǎo, shuō chūlai huì hǎo yìdiǎnr.",
+       "vn": "Ai cũng có nỗi phiền muộn của riêng mình, nói ra sẽ dễ chịu hơn."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-20/anh/li-xi.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "红包 · phong bao lì xì"
+    }
+   ],
+   "tu": [
+    {
+     "i": 37,
+     "zh": "节省",
+     "py": "jiéshěng",
+     "pos": "Động từ",
+     "vn": "tiết kiệm",
+     "hv": "tiết tỉnh",
+     "cum": [
+      {
+       "zh": "节省时间",
+       "py": "jiéshěng shíjiān",
+       "vn": "tiết kiệm thời gian"
+      },
+      {
+       "zh": "节省钱",
+       "py": "jiéshěng qián",
+       "vn": "tiết kiệm tiền"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "坐地铁上班，可以节省很多时间。",
+       "py": "Zuò dìtiě shàngbān, kěyǐ jiéshěng hěn duō shíjiān.",
+       "vn": "Đi tàu điện ngầm đi làm có thể tiết kiệm rất nhiều thời gian."
+      },
+      {
+       "zh": "网上购物能节省不少时间。",
+       "py": "Wǎngshang gòuwù néng jiéshěng bùshǎo shíjiān.",
+       "vn": "Mua sắm trên mạng có thể tiết kiệm khá nhiều thời gian."
+      }
+     ]
+    },
+    {
+     "i": 39,
+     "zh": "红包",
+     "py": "hóngbāo",
+     "pos": "Danh từ",
+     "vn": "phong bao lì xì; tiền thưởng",
+     "hv": "hồng bao",
+     "cum": [
+      {
+       "zh": "发红包",
+       "py": "fā hóngbāo",
+       "vn": "phát lì xì"
+      },
+      {
+       "zh": "收红包",
+       "py": "shōu hóngbāo",
+       "vn": "nhận lì xì"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "过春节的时候，爷爷奶奶给了我一个大红包。",
+       "py": "Guò Chūnjié de shíhou, yéye nǎinai gěi le wǒ yí gè dà hóngbāo.",
+       "vn": "Lúc ăn Tết, ông bà cho tôi một phong bao lì xì to."
+      },
+      {
+       "zh": "春节的时候，孩子们最高兴的事就是收红包。",
+       "py": "Chūnjié de shíhou, háizimen zuì gāoxìng de shì jiùshì shōu hóngbāo.",
+       "vn": "Dịp Tết, điều bọn trẻ vui nhất là nhận lì xì."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 38,
+     "zh": "当",
+     "py": "dàng",
+     "pos": "Động từ",
+     "vn": "coi như, xem như",
+     "hv": "đáng",
+     "cum": [
+      {
+       "zh": "就当是……",
+       "py": "jiù dàng shì……",
+       "vn": "coi như là …"
+      },
+      {
+       "zh": "就当没听见",
+       "py": "jiù dàng méi tīngjiàn",
+       "vn": "coi như không nghe thấy"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这次没考好，就当是一次经验吧，下次努力就是了。",
+       "py": "Zhè cì méi kǎohǎo, jiù dàng shì yí cì jīngyàn ba, xià cì nǔlì jiùshì le.",
+       "vn": "Lần này thi không tốt thì cứ coi như là một lần rút kinh nghiệm, lần sau cố gắng là được."
+      },
+      {
+       "zh": "他说的话你别当真，他是开玩笑的。",
+       "py": "Tā shuō de huà nǐ bié dàngzhēn, tā shì kāiwánxiào de.",
+       "vn": "Lời cậu ấy nói bạn đừng coi là thật, cậu ấy đùa thôi."
+      }
+     ]
+    },
+    {
+     "i": 42,
+     "zh": "要是",
+     "py": "yàoshi",
+     "pos": "Liên từ",
+     "vn": "nếu, nếu như",
+     "hv": "yếu thị",
+     "cum": [
+      {
+       "zh": "要是……就……",
+       "py": "yàoshi…… jiù……",
+       "vn": "nếu … thì …"
+      },
+      {
+       "zh": "要是……的话",
+       "py": "yàoshi…… dehuà",
+       "vn": "nếu như …"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "要是出去的话，咱们就爬山，否则我哪儿都不去。",
+       "py": "Yàoshi chūqu dehuà, zánmen jiù páshān, fǒuzé wǒ nǎr dōu bú qù.",
+       "vn": "Nếu đi ra ngoài thì mình đi leo núi, nếu không thì tớ chẳng đi đâu cả."
+      },
+      {
+       "zh": "要是明天天气好，我们就去公园烤肉。",
+       "py": "Yàoshi míngtiān tiānqì hǎo, wǒmen jiù qù gōngyuán kǎoròu.",
+       "vn": "Nếu mai trời đẹp, chúng ta sẽ đi công viên nướng thịt."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 45,
+     "zh": "导游",
+     "py": "dǎoyóu",
+     "pos": "Danh từ / Động từ",
+     "vn": "hướng dẫn viên du lịch; dẫn đoàn tham quan",
+     "hv": "đạo du",
+     "cum": [
+      {
+       "zh": "中文导游",
+       "py": "zhōngwén dǎoyóu",
+       "vn": "hướng dẫn viên tiếng Trung"
+      },
+      {
+       "zh": "跟着导游",
+       "py": "gēnzhe dǎoyóu",
+       "vn": "đi theo hướng dẫn viên"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我姐姐是导游，经常带外国游客去长城。",
+       "py": "Wǒ jiějie shì dǎoyóu, jīngcháng dài wàiguó yóukè qù Chángchéng.",
+       "vn": "Chị tôi là hướng dẫn viên du lịch, thường dẫn khách nước ngoài đi Trường Thành."
+      },
+      {
+       "zh": "跟着导游走，就不会找不到路了。",
+       "py": "Gēnzhe dǎoyóu zǒu, jiù bú huì zhǎobudào lù le.",
+       "vn": "Đi theo hướng dẫn viên thì sẽ không bị lạc đường."
+      }
+     ]
+    },
+    {
+     "i": 46,
+     "zh": "解释",
+     "py": "jiěshì",
+     "pos": "Động từ",
+     "vn": "giải thích",
+     "hv": "giải thích",
+     "cum": [
+      {
+       "zh": "解释清楚",
+       "py": "jiěshì qīngchu",
+       "vn": "giải thích rõ"
+      },
+      {
+       "zh": "解释原因",
+       "py": "jiěshì yuányīn",
+       "vn": "giải thích nguyên nhân"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个问题你都解释清楚了，我们完全理解，会支持你们的。",
+       "py": "Zhège wèntí nǐ dōu jiěshì qīngchu le, wǒmen wánquán lǐjiě, huì zhīchí nǐmen de.",
+       "vn": "Vấn đề này anh đã giải thích rõ rồi, chúng tôi hoàn toàn hiểu, sẽ ủng hộ các anh."
+      },
+      {
+       "zh": "你先别生气，听我解释一下。",
+       "py": "Nǐ xiān bié shēngqì, tīng wǒ jiěshì yíxià.",
+       "vn": "Bạn đừng giận vội, nghe tôi giải thích đã."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat"
+ },
+ "nguonAnh": [
+  {
+   "anh": "/images/hsk4v3/bai-20/anh/tay-ho.webp",
+   "tacPham": "Jixianting, West Lake, Hangzhou, China - 01",
+   "tacGia": "Stefan Fussan",
+   "giayPhep": "CC BY-SA 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=83898788"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-20/anh/vuon-to-chau.webp",
+   "tacPham": "20090905 Suzhou Lion Grove Garden 4515",
+   "tacGia": "Jakub Hałun",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=8968931"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-20/anh/an-ninh.webp",
+   "tacPham": "ACV Eureka-Arcata Airport Security Check",
+   "tacGia": "Brandon5485",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=122329265"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-20/anh/tau-cao-toc.webp",
+   "tacPham": "20260517-China Railway High Speed op station in Shanghai (55309467886)",
+   "tacGia": "risastla",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=193633226"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-20/anh/tac-duong.webp",
+   "tacPham": "Traffic jam in Haikou, Hainan, China 01",
+   "tacGia": "Anna Frodesiak",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=18007351"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-20/anh/li-xi.webp",
+   "tacPham": "Angpao, Hongbao Chinese Red Envelop with Money.jpg",
+   "tacGia": "User:Jpquidores",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=30674270"
+  }
+ ]
 };

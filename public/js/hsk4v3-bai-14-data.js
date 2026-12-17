@@ -4445,11 +4445,11 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "售货员",
-    "anh": "/images/hsk4v3/bai-14/shouhuoyuan.webp"
+    "anh": "/images/nhan-vat/shouhuoyuan.svg"
    },
    {
     "ten": "安妮",
-    "anh": "/images/hsk4v3/nv/annie.webp"
+    "anh": "/images/nhan-vat/annie.svg"
    }
   ],
   "preQuiz": [
@@ -4519,19 +4519,19 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "广播员",
-    "anh": "/images/hsk4v3/bai-14/guangboyuan.webp"
+    "anh": "/images/nhan-vat/guangboyuan.svg"
    },
    {
     "ten": "王一雪",
-    "anh": "/images/hsk4v3/nv/yixue.webp"
+    "anh": "/images/nhan-vat/yixue.svg"
    },
    {
     "ten": "王一飞",
-    "anh": "/images/hsk4v3/nv/yifei.webp"
+    "anh": "/images/nhan-vat/yifei.svg"
    },
    {
     "ten": "售货员",
-    "anh": "/images/hsk4v3/bai-14/shouhuoyuan2.webp"
+    "anh": "/images/nhan-vat/shouhuoyuan-nam.svg"
    }
   ],
   "preQuiz": [
@@ -4613,7 +4613,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -4696,7 +4696,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -5732,4 +5732,1597 @@ var writingData = {
   "zh": "我平时一般在周末去超市或者商场买东西。对于购物，我的想法是：合适才买。每次出门以前，我首先想想自己究竟需要什么，然后把要买的东西写下来。到了商场，我不光看质量，还看价格，会从各方面仔细比较。上个月，我想买一件外套。有一家店正在举办促销活动，全场五折，加上售货员态度很友好，我差点儿就买了一件很贵的。可是我仔细一看，发现那件外套的样式并不适合我，就没有买。后来，我在另一家店买到了一件价钱不高、质量也很好的外套，穿起来很舒服。我觉得，买东西不能只看广告和低价，选择合适的才是最好的。",
   "py": "Wǒ píngshí yìbān zài zhōumò qù chāoshì huòzhě shāngchǎng mǎi dōngxi. Duìyú gòuwù, wǒ de xiǎngfǎ shì: héshì cái mǎi. Měi cì chūmén yǐqián, wǒ shǒuxiān xiǎngxiang zìjǐ jiūjìng xūyào shénme, ránhòu bǎ yào mǎi de dōngxi xiěxiàlái. Dào le shāngchǎng, wǒ bùguāng kàn zhìliàng, hái kàn jiàgé, huì cóng gè fāngmiàn zǐxì bǐjiào. Shàng gè yuè, wǒ xiǎng mǎi yí jiàn wàitào. Yǒu yì jiā diàn zhèngzài jǔbàn cùxiāo huódòng, quán chǎng wǔ zhé, jiāshàng shòuhuòyuán tàidù hěn yǒuhǎo, wǒ chàdiǎnr jiù mǎi le yí jiàn hěn guì de. Kěshì wǒ zǐxì yí kàn, fāxiàn nà jiàn wàitào de yàngshì bìng bú shìhé wǒ, jiù méiyǒu mǎi. Hòulái, wǒ zài lìng yì jiā diàn mǎidào le yí jiàn jiàqián bù gāo, zhìliàng yě hěn hǎo de wàitào, chuān qǐlai hěn shūfu. Wǒ juéde, mǎi dōngxi bù néng zhǐ kàn guǎnggào hé dījià, xuǎnzé héshì de cái shì zuìhǎo de."
  }
+};
+var trucQuanData = {
+ "anhMo": {
+  "src": "/images/hsk4v3/bai-14/anh/tra.webp",
+  "w": 720,
+  "h": 540,
+  "chu": "Bài khoá 1: Sáng thứ Bảy, Annie đến tiệm trà. 这里茶叶这么多，究竟买哪种好呢？Cô bán hàng giới thiệu: hôm nay mua đủ hai lạng tặng nửa lạng. Ở Trung Quốc, trà thường được cân theo 两 (lạng, 50 g) và 斤 (cân, 500 g).",
+  "zh": "茶叶",
+  "py": "cháyè",
+  "vn": "lá trà, chè (khô), trà"
+ },
+ "khoiDong": {
+  "de": "看图配对 — Đi mua sắm phải nói đúng LƯỢNG TỪ! Ghép mỗi ảnh với TÊN MÓN ĐỒ và LƯỢNG TỪ đi kèm (一__茶叶, 一__外套…). Chạm một thẻ bên dưới rồi chạm vào ảnh (hoặc chạm ảnh trước).",
+  "vi": [
+   {
+    "zh": "两",
+    "py": "liǎng",
+    "vn": "lạng (đơn vị cân của TQ, = 50 g)"
+   },
+   {
+    "zh": "件",
+    "py": "jiàn",
+    "vn": "chiếc (áo, quần áo)"
+   },
+   {
+    "zh": "双",
+    "py": "shuāng",
+    "vn": "đôi"
+   },
+   {
+    "zh": "个",
+    "py": "gè",
+    "vn": "cái (lượng từ chung)"
+   }
+  ],
+  "mon": [
+   {
+    "src": "/images/hsk4v3/bai-14/anh/tra.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "茶叶",
+    "py": "cháyè",
+    "vn": "lá trà, chè (khô), trà",
+    "vi": [
+     "两"
+    ],
+    "giai": "Lá trà khô bán theo cân: 一两茶叶 (một lạng trà = 50 g), 半斤茶叶. Trong bài, Annie 先买六两这种绿茶."
+   },
+   {
+    "src": "/images/hsk4v3/bai-14/anh/ao-khoac.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "外套",
+    "py": "wàitào",
+    "vn": "áo khoác",
+    "vi": [
+     "件"
+    ],
+    "giai": "Áo khoác dài. Quần áo mặc phần trên dùng 件: 一件外套, 一件毛衣, 一件衬衫."
+   },
+   {
+    "src": "/images/hsk4v3/bai-14/anh/tat.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "袜子",
+    "py": "wàzi",
+    "vn": "tất, vớ",
+    "vi": [
+     "双"
+    ],
+    "giai": "Một đôi tất len. Đồ đi theo đôi dùng 双: 一双袜子, 一双鞋, 一双筷子."
+   },
+   {
+    "src": "/images/hsk4v3/bai-14/anh/hop.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "盒子",
+    "py": "hézi",
+    "vn": "hộp",
+    "vi": [
+     "个"
+    ],
+    "giai": "Hộp quà thắt nơ đỏ. 盒子 dùng lượng từ 个: 买一个盒子装进去 — mua một cái hộp để đựng trà tặng người khác."
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-14/anh/tra.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "一两茶叶 · một lạng trà"
+    }
+   ],
+   "tu": [
+    {
+     "i": 0,
+     "zh": "茶叶",
+     "py": "cháyè",
+     "pos": "Danh từ",
+     "vn": "lá trà, chè (khô), trà",
+     "hv": "trà diệp",
+     "cum": [
+      {
+       "zh": "买茶叶",
+       "py": "mǎi cháyè",
+       "vn": "mua trà"
+      },
+      {
+       "zh": "茶叶店",
+       "py": "cháyè diàn",
+       "vn": "tiệm trà"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "听说这家店的茶叶不错，我想买一些送给爸爸。",
+       "py": "Tīngshuō zhè jiā diàn de cháyè búcuò, wǒ xiǎng mǎi yìxiē sònggěi bàba.",
+       "vn": "Nghe nói trà của tiệm này rất ngon, tôi muốn mua ít tặng bố."
+      },
+      {
+       "zh": "这种茶叶闻着很香，喝起来也不错。",
+       "py": "Zhè zhǒng cháyè wén zhe hěn xiāng, hē qǐlai yě búcuò.",
+       "vn": "Loại trà này ngửi rất thơm, uống cũng ngon."
+      }
+     ]
+    },
+    {
+     "i": 6,
+     "zh": "两",
+     "py": "liǎng",
+     "pos": "Lượng từ",
+     "vn": "lạng (đơn vị cân của TQ, = 50 g)",
+     "hv": "lạng",
+     "cum": [
+      {
+       "zh": "二两",
+       "py": "èr liǎng",
+       "vn": "hai lạng (100 g)"
+      },
+      {
+       "zh": "多少钱一两",
+       "py": "duōshao qián yì liǎng",
+       "vn": "bao nhiêu tiền một lạng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这种茶叶多少钱一两？",
+       "py": "Zhè zhǒng cháyè duōshao qián yì liǎng?",
+       "vn": "Loại trà này bao nhiêu tiền một lạng?"
+      },
+      {
+       "zh": "我只要二两就够了，太多了喝不完。",
+       "py": "Wǒ zhǐyào èr liǎng jiù gòu le, tài duō le hē bu wán.",
+       "vn": "Tôi chỉ cần hai lạng là đủ, nhiều quá uống không hết."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-14/anh/hop.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "礼物盒子 · hộp quà"
+    }
+   ],
+   "tu": [
+    {
+     "i": 8,
+     "zh": "盒子",
+     "py": "hézi",
+     "pos": "Danh từ",
+     "vn": "hộp",
+     "hv": "hạp tử",
+     "cum": [
+      {
+       "zh": "一个盒子",
+       "py": "yí gè hézi",
+       "vn": "một cái hộp"
+      },
+      {
+       "zh": "打开盒子",
+       "py": "dǎkāi hézi",
+       "vn": "mở hộp"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个盒子里装的是什么？",
+       "py": "Zhège hézi lǐ zhuāng de shì shénme?",
+       "vn": "Trong cái hộp này đựng gì vậy?"
+      },
+      {
+       "zh": "这个盒子太小了，装不下这么多月饼。",
+       "py": "Zhège hézi tài xiǎo le, zhuāng bu xià zhème duō yuèbing.",
+       "vn": "Cái hộp này nhỏ quá, không đựng nổi nhiều bánh Trung thu thế này."
+      }
+     ]
+    },
+    {
+     "i": 9,
+     "zh": "装",
+     "py": "zhuāng",
+     "pos": "Động từ",
+     "vn": "đựng, cho vào, xếp vào; lắp đặt",
+     "hv": "trang",
+     "cum": [
+      {
+       "zh": "装进盒子",
+       "py": "zhuāngjìn hézi",
+       "vn": "cho vào hộp"
+      },
+      {
+       "zh": "装满了",
+       "py": "zhuāngmǎn le",
+       "vn": "đựng đầy rồi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我把书都装进包里了。",
+       "py": "Wǒ bǎ shū dōu zhuāngjìn bāo lǐ le.",
+       "vn": "Tôi cho hết sách vào cặp rồi."
+      },
+      {
+       "zh": "他把要带的衣服都装进了箱子里。",
+       "py": "Tā bǎ yào dài de yīfu dōu zhuāngjìn le xiāngzi lǐ.",
+       "vn": "Anh ấy cho hết quần áo cần mang vào vali."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 3,
+     "zh": "抱歉",
+     "py": "bàoqiàn",
+     "pos": "Tính từ",
+     "vn": "xin lỗi, áy náy",
+     "hv": "bão khiểm",
+     "cum": [
+      {
+       "zh": "很抱歉",
+       "py": "hěn bàoqiàn",
+       "vn": "rất xin lỗi"
+      },
+      {
+       "zh": "抱歉，打扰了",
+       "py": "bàoqiàn, dǎrǎo le",
+       "vn": "xin lỗi đã làm phiền"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "很抱歉，让您久等了。",
+       "py": "Hěn bàoqiàn, ràng nín jiǔ děng le.",
+       "vn": "Rất xin lỗi, đã để anh chờ lâu."
+      },
+      {
+       "zh": "真抱歉，我今天有事，不能陪你去商场了。",
+       "py": "Zhēn bàoqiàn, wǒ jīntiān yǒu shì, bù néng péi nǐ qù shāngchǎng le.",
+       "vn": "Thật xin lỗi, hôm nay tôi bận, không đi trung tâm thương mại cùng bạn được."
+      }
+     ]
+    },
+    {
+     "i": 4,
+     "zh": "暂时",
+     "py": "zànshí",
+     "pos": "Tính từ",
+     "vn": "tạm thời, trong lúc này",
+     "hv": "tạm thời",
+     "cum": [
+      {
+       "zh": "暂时没有",
+       "py": "zànshí méiyǒu",
+       "vn": "tạm thời không có"
+      },
+      {
+       "zh": "暂时不用",
+       "py": "zànshí búyòng",
+       "vn": "tạm thời không dùng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个问题暂时还没有办法解决。",
+       "py": "Zhège wèntí zànshí hái méiyǒu bànfǎ jiějué.",
+       "vn": "Vấn đề này tạm thời vẫn chưa có cách giải quyết."
+      },
+      {
+       "zh": "你的行李可以暂时放在这儿，下午再来拿。",
+       "py": "Nǐ de xíngli kěyǐ zànshí fàngzài zhèr, xiàwǔ zài lái ná.",
+       "vn": "Hành lý của bạn có thể tạm để ở đây, chiều quay lại lấy."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 5,
+     "zh": "满",
+     "py": "mǎn",
+     "pos": "Động từ / Tính từ",
+     "vn": "đủ, tròn (đạt một mức); đầy",
+     "hv": "mãn",
+     "cum": [
+      {
+       "zh": "满一百减三十",
+       "py": "mǎn yìbǎi jiǎn sānshí",
+       "vn": "đủ 100 giảm 30"
+      },
+      {
+       "zh": "坐满了",
+       "py": "zuò mǎn le",
+       "vn": "ngồi kín"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "电影院里坐满了人。",
+       "py": "Diànyǐngyuàn lǐ zuò mǎn le rén.",
+       "vn": "Rạp chiếu phim đã kín chỗ người ngồi."
+      },
+      {
+       "zh": "弟弟今年满十八岁了，可以自己去旅游了。",
+       "py": "Dìdi jīnnián mǎn shíbā suì le, kěyǐ zìjǐ qù lǚyóu le.",
+       "vn": "Em trai năm nay tròn mười tám tuổi, có thể tự đi du lịch rồi."
+      }
+     ]
+    },
+    {
+     "i": 17,
+     "zh": "减",
+     "py": "jiǎn",
+     "pos": "Động từ",
+     "vn": "giảm, bớt, trừ",
+     "hv": "giảm",
+     "cum": [
+      {
+       "zh": "满100减30",
+       "py": "mǎn 100 jiǎn 30",
+       "vn": "đủ 100 giảm 30"
+      },
+      {
+       "zh": "减了一半",
+       "py": "jiǎn le yíbàn",
+       "vn": "giảm một nửa"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个月我想减几斤。",
+       "py": "Zhège yuè wǒ xiǎng jiǎn jǐ jīn.",
+       "vn": "Tháng này tôi muốn giảm vài cân."
+      },
+      {
+       "zh": "这家店的衣服满三百减五十，挺值的。",
+       "py": "Zhè jiā diàn de yīfu mǎn sānbǎi jiǎn wǔshí, tǐng zhí de.",
+       "vn": "Quần áo cửa hàng này mua đủ ba trăm giảm năm mươi, khá hời."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 10,
+     "zh": "各位",
+     "py": "gèwèi",
+     "pos": "Đại từ",
+     "vn": "các vị, quý vị, mọi người",
+     "hv": "các vị",
+     "cum": [
+      {
+       "zh": "各位老师",
+       "py": "gèwèi lǎoshī",
+       "vn": "kính thưa các thầy cô"
+      },
+      {
+       "zh": "各位好",
+       "py": "gèwèi hǎo",
+       "vn": "chào mọi người"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "各位同学，请安静一下。",
+       "py": "Gèwèi tóngxué, qǐng ānjìng yíxià.",
+       "vn": "Các em học sinh, xin trật tự một chút."
+      },
+      {
+       "zh": "各位老师，今天的会就开到这儿，谢谢大家。",
+       "py": "Gèwèi lǎoshī, jīntiān de huì jiù kāidào zhèr, xièxie dàjiā.",
+       "vn": "Thưa các thầy cô, cuộc họp hôm nay đến đây thôi, cảm ơn mọi người."
+      }
+     ]
+    },
+    {
+     "i": 11,
+     "zh": "顾客",
+     "py": "gùkè",
+     "pos": "Danh từ",
+     "vn": "khách hàng (mua hàng)",
+     "hv": "cố khách",
+     "cum": [
+      {
+       "zh": "年轻顾客",
+       "py": "niánqīng gùkè",
+       "vn": "khách hàng trẻ"
+      },
+      {
+       "zh": "吸引顾客",
+       "py": "xīyǐn gùkè",
+       "vn": "thu hút khách"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这家店的服务很好，顾客都很满意。",
+       "py": "Zhè jiā diàn de fúwù hěn hǎo, gùkè dōu hěn mǎnyì.",
+       "vn": "Dịch vụ của tiệm này rất tốt, khách hàng ai cũng hài lòng."
+      },
+      {
+       "zh": "为了让顾客满意，售货员每天都很努力。",
+       "py": "Wèile ràng gùkè mǎnyì, shòuhuòyuán měitiān dōu hěn nǔlì.",
+       "vn": "Để khách hàng hài lòng, nhân viên bán hàng ngày nào cũng rất cố gắng."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 12,
+     "zh": "本",
+     "py": "běn",
+     "pos": "Đại từ",
+     "vn": "(của) chúng tôi, … này (cách nói trang trọng của bên nói)",
+     "hv": "bản",
+     "cum": [
+      {
+       "zh": "本店",
+       "py": "běn diàn",
+       "vn": "cửa hàng chúng tôi"
+      },
+      {
+       "zh": "本人",
+       "py": "běnrén",
+       "vn": "bản thân tôi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "本店今天所有商品打八折。",
+       "py": "Běn diàn jīntiān suǒyǒu shāngpǐn dǎ bā zhé.",
+       "vn": "Hôm nay tất cả hàng của cửa hàng chúng tôi giảm 20%."
+      },
+      {
+       "zh": "本店的茶叶都是今年的新茶，非常新鲜。",
+       "py": "Běn diàn de cháyè dōu shì jīnnián de xīnchá, fēicháng xīnxiān.",
+       "vn": "Trà của tiệm chúng tôi đều là trà mới năm nay, rất tươi."
+      }
+     ]
+    },
+    {
+     "i": 16,
+     "zh": "广播",
+     "py": "guǎngbō",
+     "pos": "Danh từ / Động từ",
+     "vn": "loa phát thanh, đài phát thanh; phát thanh",
+     "hv": "quảng bá",
+     "cum": [
+      {
+       "zh": "听广播",
+       "py": "tīng guǎngbō",
+       "vn": "nghe đài"
+      },
+      {
+       "zh": "机场广播",
+       "py": "jīchǎng guǎngbō",
+       "vn": "loa sân bay"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "广播里说，飞机要晚点一个小时。",
+       "py": "Guǎngbō lǐ shuō, fēijī yào wǎndiǎn yí gè xiǎoshí.",
+       "vn": "Loa thông báo máy bay sẽ chậm một tiếng."
+      },
+      {
+       "zh": "我每天早上一边吃早饭，一边听广播。",
+       "py": "Wǒ měitiān zǎoshang yìbiān chī zǎofàn, yìbiān tīng guǎngbō.",
+       "vn": "Sáng nào tôi cũng vừa ăn sáng vừa nghe đài."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-14/anh/khuyen-mai.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "超市促销 · siêu thị khuyến mãi"
+    }
+   ],
+   "tu": [
+    {
+     "i": 13,
+     "zh": "假日",
+     "py": "jiàrì",
+     "pos": "Danh từ",
+     "vn": "ngày nghỉ, ngày lễ",
+     "hv": "giả nhật",
+     "cum": [
+      {
+       "zh": "假日活动",
+       "py": "jiàrì huódòng",
+       "vn": "hoạt động ngày nghỉ"
+      },
+      {
+       "zh": "国庆假日",
+       "py": "guóqìng jiàrì",
+       "vn": "kỳ nghỉ Quốc khánh"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "本商场正在举办运动鞋假日低价促销活动。",
+       "py": "Běn shāngchǎng zhèngzài jǔbàn yùndòngxié jiàrì dījià cùxiāo huódòng.",
+       "vn": "Trung tâm thương mại chúng tôi đang tổ chức chương trình khuyến mãi giá thấp ngày lễ cho giày thể thao."
+      },
+      {
+       "zh": "国庆假日，很多商场都在举办活动。",
+       "py": "Guóqìng jiàrì, hěn duō shāngchǎng dōu zài jǔbàn huódòng.",
+       "vn": "Dịp nghỉ lễ Quốc khánh, nhiều trung tâm thương mại đều tổ chức hoạt động."
+      }
+     ]
+    },
+    {
+     "i": 14,
+     "zh": "低价",
+     "py": "dījià",
+     "pos": "Danh từ",
+     "vn": "giá thấp, giá rẻ",
+     "hv": "đê giá",
+     "cum": [
+      {
+       "zh": "低价商品",
+       "py": "dījià shāngpǐn",
+       "vn": "hàng giá rẻ"
+      },
+      {
+       "zh": "低价机票",
+       "py": "dījià jīpiào",
+       "vn": "vé máy bay giá rẻ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这家超市经常低价卖水果。",
+       "py": "Zhè jiā chāoshì jīngcháng dījià mài shuǐguǒ.",
+       "vn": "Siêu thị này hay bán trái cây giá rẻ."
+      },
+      {
+       "zh": "我在网上买到了一张低价机票，比平时便宜一半。",
+       "py": "Wǒ zài wǎngshang mǎidào le yì zhāng dījià jīpiào, bǐ píngshí piányi yíbàn.",
+       "vn": "Tôi mua được một vé máy bay giá rẻ trên mạng, rẻ hơn ngày thường một nửa."
+      }
+     ]
+    },
+    {
+     "i": 15,
+     "zh": "促销",
+     "py": "cùxiāo",
+     "pos": "Động từ",
+     "vn": "khuyến mãi, đẩy mạnh bán hàng",
+     "hv": "xúc tiêu",
+     "cum": [
+      {
+       "zh": "促销活动",
+       "py": "cùxiāo huódòng",
+       "vn": "chương trình khuyến mãi"
+      },
+      {
+       "zh": "正在促销",
+       "py": "zhèngzài cùxiāo",
+       "vn": "đang khuyến mãi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "超市在做促销，牛奶买一送一。",
+       "py": "Chāoshì zài zuò cùxiāo, niúnǎi mǎi yí sòng yī.",
+       "vn": "Siêu thị đang khuyến mãi, sữa mua một tặng một."
+      },
+      {
+       "zh": "这几天超市正在促销，我们去多买一些水果吧。",
+       "py": "Zhè jǐ tiān chāoshì zhèngzài cùxiāo, wǒmen qù duō mǎi yìxiē shuǐguǒ ba.",
+       "vn": "Mấy hôm nay siêu thị đang khuyến mãi, chúng ta đi mua nhiều hoa quả một chút đi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 18,
+     "zh": "广告",
+     "py": "guǎnggào",
+     "pos": "Danh từ",
+     "vn": "quảng cáo",
+     "hv": "quảng cáo",
+     "cum": [
+      {
+       "zh": "做广告",
+       "py": "zuò guǎnggào",
+       "vn": "làm quảng cáo"
+      },
+      {
+       "zh": "广告上说",
+       "py": "guǎnggào shàng shuō",
+       "vn": "quảng cáo nói"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "电视上的广告太多了。",
+       "py": "Diànshì shàng de guǎnggào tài duō le.",
+       "vn": "Quảng cáo trên tivi nhiều quá."
+      },
+      {
+       "zh": "广告上说这种牛奶对身体好，可是谁知道是不是真的呢？",
+       "py": "Guǎnggào shàng shuō zhè zhǒng niúnǎi duì shēntǐ hǎo, kěshì shuí zhīdao shì bu shì zhēn de ne?",
+       "vn": "Quảng cáo nói loại sữa này tốt cho sức khỏe, nhưng ai biết có thật không?"
+      }
+     ]
+    },
+    {
+     "i": 20,
+     "zh": "牌子",
+     "py": "páizi",
+     "pos": "Danh từ",
+     "vn": "nhãn hiệu, thương hiệu",
+     "hv": "bài tử",
+     "cum": [
+      {
+       "zh": "什么牌子",
+       "py": "shénme páizi",
+       "vn": "hãng gì"
+      },
+      {
+       "zh": "老牌子",
+       "py": "lǎo páizi",
+       "vn": "thương hiệu lâu đời"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你的手机是什么牌子的？",
+       "py": "Nǐ de shǒujī shì shénme páizi de?",
+       "vn": "Điện thoại của bạn hãng gì?"
+      },
+      {
+       "zh": "这个牌子的鞋很有名，可是价钱太贵了。",
+       "py": "Zhège páizi de xié hěn yǒumíng, kěshì jiàqián tài guì le.",
+       "vn": "Giày hiệu này rất nổi tiếng, nhưng giá đắt quá."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 21,
+     "zh": "降价",
+     "py": "jiàngjià",
+     "pos": "Động từ",
+     "vn": "giảm giá, hạ giá",
+     "hv": "giáng giá",
+     "cum": [
+      {
+       "zh": "降价了",
+       "py": "jiàngjià le",
+       "vn": "giảm giá rồi"
+      },
+      {
+       "zh": "等降价",
+       "py": "děng jiàngjià",
+       "vn": "chờ giảm giá"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "等这件外套降价了我再买。",
+       "py": "Děng zhè jiàn wàitào jiàngjià le wǒ zài mǎi.",
+       "vn": "Đợi chiếc áo khoác này giảm giá rồi tôi mới mua."
+      },
+      {
+       "zh": "这台电脑降价了，比上个月便宜了五百块。",
+       "py": "Zhè tái diànnǎo jiàngjià le, bǐ shàng gè yuè piányi le wǔbǎi kuài.",
+       "vn": "Cái máy tính này giảm giá rồi, rẻ hơn tháng trước năm trăm tệ."
+      }
+     ]
+    },
+    {
+     "i": 23,
+     "zh": "价钱",
+     "py": "jiàqián",
+     "pos": "Danh từ",
+     "vn": "giá tiền, giá cả",
+     "hv": "giá tiền",
+     "cum": [
+      {
+       "zh": "问价钱",
+       "py": "wèn jiàqián",
+       "vn": "hỏi giá"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "价钱合适的话，我就买。",
+       "py": "Jiàqián héshì de huà, wǒ jiù mǎi.",
+       "vn": "Nếu giá hợp lý thì tôi mua."
+      },
+      {
+       "zh": "买东西以前，最好先问清楚价钱。",
+       "py": "Mǎi dōngxi yǐqián, zuìhǎo xiān wèn qīngchu jiàqián.",
+       "vn": "Trước khi mua đồ, tốt nhất nên hỏi rõ giá trước."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 22,
+     "zh": "样式",
+     "py": "yàngshì",
+     "pos": "Danh từ",
+     "vn": "kiểu dáng, mẫu mã",
+     "hv": "dạng thức",
+     "cum": [
+      {
+       "zh": "各种样式",
+       "py": "gèzhǒng yàngshì",
+       "vn": "đủ kiểu dáng"
+      },
+      {
+       "zh": "这种样式",
+       "py": "zhè zhǒng yàngshì",
+       "vn": "kiểu dáng này"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这件外套样式不错，就是颜色有点儿深。",
+       "py": "Zhè jiàn wàitào yàngshì búcuò, jiùshì yánsè yǒudiǎnr shēn.",
+       "vn": "Chiếc áo khoác này kiểu dáng được, chỉ có màu hơi đậm."
+      },
+      {
+       "zh": "这家店的毛衣样式很多，我都不知道选哪件了。",
+       "py": "Zhè jiā diàn de máoyī yàngshì hěn duō, wǒ dōu bù zhīdao xuǎn nǎ jiàn le.",
+       "vn": "Áo len ở cửa hàng này nhiều kiểu quá, tôi chẳng biết chọn chiếc nào."
+      }
+     ]
+    },
+    {
+     "i": 26,
+     "zh": "种类",
+     "py": "zhǒnglèi",
+     "pos": "Danh từ",
+     "vn": "chủng loại, loại",
+     "hv": "chủng loại",
+     "cum": [
+      {
+       "zh": "商品种类",
+       "py": "shāngpǐn zhǒnglèi",
+       "vn": "chủng loại hàng"
+      },
+      {
+       "zh": "不同种类",
+       "py": "bùtóng zhǒnglèi",
+       "vn": "các loại khác nhau"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这家店水果的种类很多。",
+       "py": "Zhè jiā diàn shuǐguǒ de zhǒnglèi hěn duō.",
+       "vn": "Tiệm này có rất nhiều loại trái cây."
+      },
+      {
+       "zh": "图书馆里书的种类很丰富，什么书都有。",
+       "py": "Túshūguǎn lǐ shū de zhǒnglèi hěn fēngfù, shénme shū dōu yǒu.",
+       "vn": "Sách trong thư viện rất phong phú về chủng loại, sách gì cũng có."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-14/anh/sieu-thi.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "超市里的商品 · hàng hoá trong siêu thị"
+    }
+   ],
+   "tu": [
+    {
+     "i": 24,
+     "zh": "商业",
+     "py": "shāngyè",
+     "pos": "Danh từ",
+     "vn": "thương mại, kinh doanh",
+     "hv": "thương nghiệp",
+     "cum": [
+      {
+       "zh": "商业区",
+       "py": "shāngyè qū",
+       "vn": "khu thương mại"
+      },
+      {
+       "zh": "商业街",
+       "py": "shāngyè jiē",
+       "vn": "phố thương mại"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这条街是城市的商业中心。",
+       "py": "Zhè tiáo jiē shì chéngshì de shāngyè zhōngxīn.",
+       "vn": "Con phố này là trung tâm thương mại của thành phố."
+      },
+      {
+       "zh": "这条商业街到了晚上特别热闹。",
+       "py": "Zhè tiáo shāngyè jiē dào le wǎnshang tèbié rènao.",
+       "vn": "Con phố thương mại này đến tối rất náo nhiệt."
+      }
+     ]
+    },
+    {
+     "i": 25,
+     "zh": "商品",
+     "py": "shāngpǐn",
+     "pos": "Danh từ",
+     "vn": "hàng hóa, sản phẩm (để bán)",
+     "hv": "thương phẩm",
+     "cum": [
+      {
+       "zh": "新商品",
+       "py": "xīn shāngpǐn",
+       "vn": "hàng mới"
+      },
+      {
+       "zh": "降价商品",
+       "py": "jiàngjià shāngpǐn",
+       "vn": "hàng giảm giá"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "超市里的商品真多，什么都有。",
+       "py": "Chāoshì lǐ de shāngpǐn zhēn duō, shénme dōu yǒu.",
+       "vn": "Hàng hóa trong siêu thị nhiều thật, cái gì cũng có."
+      },
+      {
+       "zh": "这家超市的商品很全，在这儿什么都能买到。",
+       "py": "Zhè jiā chāoshì de shāngpǐn hěn quán, zài zhèr shénme dōu néng mǎidào.",
+       "vn": "Hàng hoá ở siêu thị này rất đầy đủ, ở đây mua gì cũng có."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 27,
+     "zh": "盲盒",
+     "py": "mánghé",
+     "pos": "Danh từ",
+     "vn": "hộp mù (hộp quà bí ẩn)",
+     "hv": "manh hạp",
+     "cum": [
+      {
+       "zh": "开盲盒",
+       "py": "kāi mánghé",
+       "vn": "mở hộp mù"
+      },
+      {
+       "zh": "买盲盒",
+       "py": "mǎi mánghé",
+       "vn": "mua hộp mù"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "很多年轻人都喜欢买盲盒。",
+       "py": "Hěn duō niánqīngrén dōu xǐhuan mǎi mánghé.",
+       "vn": "Nhiều người trẻ thích mua hộp mù."
+      },
+      {
+       "zh": "我妹妹每个月都要买几个盲盒，打开以前谁也不知道里面是什么。",
+       "py": "Wǒ mèimei měi gè yuè dōu yào mǎi jǐ gè mánghé, dǎkāi yǐqián shuí yě bù zhīdao lǐmian shì shénme.",
+       "vn": "Em gái tôi tháng nào cũng mua vài cái hộp mù, trước khi mở chẳng ai biết bên trong là gì."
+      }
+     ]
+    },
+    {
+     "i": 28,
+     "zh": "缺",
+     "py": "quē",
+     "pos": "Động từ",
+     "vn": "thiếu, hết",
+     "hv": "khuyết",
+     "cum": [
+      {
+       "zh": "缺货",
+       "py": "quē huò",
+       "vn": "hết hàng"
+      },
+      {
+       "zh": "什么都不缺",
+       "py": "shénme dōu bù quē",
+       "vn": "không thiếu thứ gì"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我们公司现在很缺人。",
+       "py": "Wǒmen gōngsī xiànzài hěn quē rén.",
+       "vn": "Công ty chúng tôi bây giờ rất thiếu người."
+      },
+      {
+       "zh": "做这道菜还缺两个鸡蛋，你去楼下买一下吧。",
+       "py": "Zuò zhè dào cài hái quē liǎng gè jīdàn, nǐ qù lóuxià mǎi yíxià ba.",
+       "vn": "Nấu món này còn thiếu hai quả trứng, bạn xuống dưới nhà mua giúp nhé."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 29,
+     "zh": "许多",
+     "py": "xǔduō",
+     "pos": "Số từ",
+     "vn": "nhiều, rất nhiều",
+     "hv": "hứa đa",
+     "cum": [
+      {
+       "zh": "许多人",
+       "py": "xǔduō rén",
+       "vn": "nhiều người"
+      },
+      {
+       "zh": "许多变化",
+       "py": "xǔduō biànhuà",
+       "vn": "nhiều thay đổi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "许多人都喜欢在网上买东西。",
+       "py": "Xǔduō rén dōu xǐhuan zài wǎngshang mǎi dōngxi.",
+       "vn": "Rất nhiều người thích mua đồ trên mạng."
+      },
+      {
+       "zh": "这几年，我的老家发生了许多变化。",
+       "py": "Zhè jǐ nián, wǒ de lǎojiā fāshēng le xǔduō biànhuà.",
+       "vn": "Mấy năm nay, quê tôi đã có rất nhiều thay đổi."
+      }
+     ]
+    },
+    {
+     "i": 30,
+     "zh": "表示",
+     "py": "biǎoshì",
+     "pos": "Động từ",
+     "vn": "bày tỏ, cho biết, tỏ ý",
+     "hv": "biểu thị",
+     "cum": [
+      {
+       "zh": "表示感谢",
+       "py": "biǎoshì gǎnxiè",
+       "vn": "bày tỏ lòng cảm ơn"
+      },
+      {
+       "zh": "表示同意",
+       "py": "biǎoshì tóngyì",
+       "vn": "tỏ ý đồng ý"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他表示一定会按时完成工作。",
+       "py": "Tā biǎoshì yídìng huì ànshí wánchéng gōngzuò.",
+       "vn": "Anh ấy cho biết nhất định sẽ hoàn thành công việc đúng hạn."
+      },
+      {
+       "zh": "听了我的想法，父母都表示同意。",
+       "py": "Tīng le wǒ de xiǎngfǎ, fùmǔ dōu biǎoshì tóngyì.",
+       "vn": "Nghe suy nghĩ của tôi xong, bố mẹ đều tỏ ý đồng ý."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 31,
+     "zh": "加上",
+     "py": "jiāshàng",
+     "pos": "Liên từ",
+     "vn": "thêm vào đó, cộng thêm",
+     "hv": "gia thượng",
+     "cum": [
+      {
+       "zh": "加上价格便宜",
+       "py": "jiāshàng jiàgé piányi",
+       "vn": "cộng thêm giá rẻ"
+      },
+      {
+       "zh": "加上交通方便",
+       "py": "jiāshàng jiāotōng fāngbiàn",
+       "vn": "thêm giao thông thuận tiện"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他每天都练习，加上老师教得好，进步特别快。",
+       "py": "Tā měitiān dōu liànxí, jiāshàng lǎoshī jiào de hǎo, jìnbù tèbié kuài.",
+       "vn": "Ngày nào cậu ấy cũng luyện, thêm vào đó thầy dạy giỏi, nên tiến bộ rất nhanh."
+      },
+      {
+       "zh": "这里风景很美，加上交通方便，每年来旅游的人很多。",
+       "py": "Zhèli fēngjǐng hěn měi, jiāshàng jiāotōng fāngbiàn, měinián lái lǚyóu de rén hěn duō.",
+       "vn": "Ở đây phong cảnh rất đẹp, cộng thêm giao thông thuận tiện, năm nào cũng đông người đến du lịch."
+      }
+     ]
+    },
+    {
+     "i": 34,
+     "zh": "使得",
+     "py": "shǐde",
+     "pos": "Động từ",
+     "vn": "khiến cho, làm cho",
+     "hv": "sử đắc",
+     "cum": [
+      {
+       "zh": "使得大家很高兴",
+       "py": "shǐde dàjiā hěn gāoxìng",
+       "vn": "khiến mọi người rất vui"
+      },
+      {
+       "zh": "这使得",
+       "py": "zhè shǐde",
+       "vn": "điều này khiến"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这次旅行使得我们的关系更好了。",
+       "py": "Zhè cì lǚxíng shǐde wǒmen de guānxi gèng hǎo le.",
+       "vn": "Chuyến du lịch này khiến quan hệ của chúng tôi tốt hơn."
+      },
+      {
+       "zh": "这次没考好，使得他更加努力了。",
+       "py": "Zhè cì méi kǎohǎo, shǐde tā gèngjiā nǔlì le.",
+       "vn": "Lần này thi không tốt khiến anh ấy càng nỗ lực hơn."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 32,
+     "zh": "态度",
+     "py": "tàidù",
+     "pos": "Danh từ",
+     "vn": "thái độ",
+     "hv": "thái độ",
+     "cum": [
+      {
+       "zh": "服务态度",
+       "py": "fúwù tàidù",
+       "vn": "thái độ phục vụ"
+      },
+      {
+       "zh": "学习态度",
+       "py": "xuéxí tàidù",
+       "vn": "thái độ học tập"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他的学习态度很认真。",
+       "py": "Tā de xuéxí tàidù hěn rènzhēn.",
+       "vn": "Thái độ học tập của cậu ấy rất nghiêm túc."
+      },
+      {
+       "zh": "这家饭馆的菜不错，可是服务态度不太好。",
+       "py": "Zhè jiā fànguǎn de cài búcuò, kěshì fúwù tàidù bú tài hǎo.",
+       "vn": "Món ăn ở quán này ngon, nhưng thái độ phục vụ không tốt lắm."
+      }
+     ]
+    },
+    {
+     "i": 33,
+     "zh": "友好",
+     "py": "yǒuhǎo",
+     "pos": "Tính từ",
+     "vn": "thân thiện, hữu nghị",
+     "hv": "hữu hảo",
+     "cum": [
+      {
+       "zh": "对人友好",
+       "py": "duì rén yǒuhǎo",
+       "vn": "thân thiện với mọi người"
+      },
+      {
+       "zh": "友好的笑",
+       "py": "yǒuhǎo de xiào",
+       "vn": "nụ cười thân thiện"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这里的人对外国人很友好。",
+       "py": "Zhèli de rén duì wàiguórén hěn yǒuhǎo.",
+       "vn": "Người ở đây rất thân thiện với người nước ngoài."
+      },
+      {
+       "zh": "邻居们都很友好，常常帮我们的忙。",
+       "py": "Línjūmen dōu hěn yǒuhǎo, chángcháng bāng wǒmen de máng.",
+       "vn": "Hàng xóm đều rất thân thiện, thường giúp đỡ chúng tôi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 35,
+     "zh": "者",
+     "py": "zhě",
+     "pos": "Trợ từ",
+     "vn": "người (làm việc gì), -giả",
+     "hv": "giả",
+     "cum": [
+      {
+       "zh": "作者",
+       "py": "zuòzhě",
+       "vn": "tác giả"
+      },
+      {
+       "zh": "读者",
+       "py": "dúzhě",
+       "vn": "độc giả"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这本书的读者大多是年轻人。",
+       "py": "Zhè běn shū de dúzhě dàduō shì niánqīngrén.",
+       "vn": "Độc giả của cuốn sách này phần lớn là người trẻ."
+      },
+      {
+       "zh": "这次比赛的参加者都是大学生。",
+       "py": "Zhè cì bǐsài de cānjiā zhě dōu shì dàxuéshēng.",
+       "vn": "Những người tham gia cuộc thi lần này đều là sinh viên."
+      }
+     ]
+    },
+    {
+     "i": 36,
+     "zh": "仔细",
+     "py": "zǐxì",
+     "pos": "Tính từ",
+     "vn": "kỹ, kỹ lưỡng, cẩn thận",
+     "hv": "tử tế",
+     "cum": [
+      {
+       "zh": "仔细检查",
+       "py": "zǐxì jiǎnchá",
+       "vn": "kiểm tra kỹ"
+      },
+      {
+       "zh": "做事很仔细",
+       "py": "zuòshì hěn zǐxì",
+       "vn": "làm việc rất cẩn thận"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "考试的时候要仔细看题。",
+       "py": "Kǎoshì de shíhou yào zǐxì kàn tí.",
+       "vn": "Lúc thi phải đọc đề thật kỹ."
+      },
+      {
+       "zh": "你仔细想想，手机最后放在哪儿了？",
+       "py": "Nǐ zǐxì xiǎngxiang, shǒujī zuìhòu fàngzài nǎr le?",
+       "vn": "Bạn nghĩ kỹ xem, điện thoại lúc nãy để ở đâu?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 37,
+     "zh": "对于",
+     "py": "duìyú",
+     "pos": "Giới từ",
+     "vn": "đối với, về (việc …)",
+     "hv": "đối vu",
+     "cum": [
+      {
+       "zh": "对于这个问题",
+       "py": "duìyú zhège wèntí",
+       "vn": "đối với vấn đề này"
+      },
+      {
+       "zh": "对于……来说",
+       "py": "duìyú…… láishuō",
+       "vn": "đối với … mà nói"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "对于这个问题，大家有什么看法？",
+       "py": "Duìyú zhège wèntí, dàjiā yǒu shénme kànfǎ?",
+       "vn": "Về vấn đề này, mọi người có ý kiến gì?"
+      },
+      {
+       "zh": "对于刚来中国的留学生来说，最难的是听懂别人说话。",
+       "py": "Duìyú gāng lái Zhōngguó de liúxuéshēng láishuō, zuì nán de shì tīngdǒng biérén shuōhuà.",
+       "vn": "Đối với du học sinh mới sang Trung Quốc, khó nhất là nghe hiểu người khác nói."
+      }
+     ]
+    },
+    {
+     "i": 38,
+     "zh": "不光",
+     "py": "bùguāng",
+     "pos": "Liên từ / Phó từ",
+     "vn": "không chỉ, không những",
+     "hv": "bất quang",
+     "cum": [
+      {
+       "zh": "不光……还……",
+       "py": "bùguāng…… hái……",
+       "vn": "không những … mà còn …"
+      },
+      {
+       "zh": "不光是",
+       "py": "bùguāng shì",
+       "vn": "không chỉ là"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "不光我喜欢，我的朋友们也都喜欢。",
+       "py": "Bùguāng wǒ xǐhuan, wǒ de péngyoumen yě dōu xǐhuan.",
+       "vn": "Không chỉ tôi thích, các bạn tôi cũng đều thích."
+      },
+      {
+       "zh": "这家店不光卖茶叶，还卖各种杯子。",
+       "py": "Zhè jiā diàn bùguāng mài cháyè, hái mài gèzhǒng bēizi.",
+       "vn": "Tiệm này không chỉ bán trà mà còn bán đủ loại cốc chén."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-14/anh/ao-khoac.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "一件外套 · một chiếc áo khoác"
+    },
+    {
+     "src": "/images/hsk4v3/bai-14/anh/tat.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "一双袜子 · một đôi tất"
+    }
+   ],
+   "tu": [
+    {
+     "i": 39,
+     "zh": "外套",
+     "py": "wàitào",
+     "pos": "Danh từ",
+     "vn": "áo khoác",
+     "hv": "ngoại sáo",
+     "cum": [
+      {
+       "zh": "一件外套",
+       "py": "yí jiàn wàitào",
+       "vn": "một chiếc áo khoác"
+      },
+      {
+       "zh": "脱外套",
+       "py": "tuō wàitào",
+       "vn": "cởi áo khoác"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "天冷了，出门记得穿外套。",
+       "py": "Tiān lěng le, chūmén jìde chuān wàitào.",
+       "vn": "Trời lạnh rồi, ra ngoài nhớ mặc áo khoác."
+      },
+      {
+       "zh": "房间里很暖，你把外套脱了吧。",
+       "py": "Fángjiān lǐ hěn nuǎn, nǐ bǎ wàitào tuō le ba.",
+       "vn": "Trong phòng ấm lắm, bạn cởi áo khoác ra đi."
+      }
+     ]
+    },
+    {
+     "i": 40,
+     "zh": "袜子",
+     "py": "wàzi",
+     "pos": "Danh từ",
+     "vn": "tất, vớ",
+     "hv": "miệt tử",
+     "cum": [
+      {
+       "zh": "一双袜子",
+       "py": "yì shuāng wàzi",
+       "vn": "một đôi tất"
+      },
+      {
+       "zh": "穿袜子",
+       "py": "chuān wàzi",
+       "vn": "đi tất"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我买了三双袜子。",
+       "py": "Wǒ mǎi le sān shuāng wàzi.",
+       "vn": "Tôi mua ba đôi tất."
+      },
+      {
+       "zh": "冬天穿厚袜子，脚就不会冷了。",
+       "py": "Dōngtiān chuān hòu wàzi, jiǎo jiù bú huì lěng le.",
+       "vn": "Mùa đông đi tất dày thì chân sẽ không lạnh."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 1,
+     "zh": "究竟",
+     "py": "jiūjìng",
+     "pos": "Phó từ",
+     "vn": "rốt cuộc, cuối cùng thì",
+     "hv": "cứu cánh",
+     "cum": [
+      {
+       "zh": "究竟是谁",
+       "py": "jiūjìng shì shuí",
+       "vn": "rốt cuộc là ai"
+      },
+      {
+       "zh": "究竟为什么",
+       "py": "jiūjìng wèishénme",
+       "vn": "rốt cuộc tại sao"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你究竟去不去？快决定吧！",
+       "py": "Nǐ jiūjìng qù bu qù? Kuài juédìng ba!",
+       "vn": "Rốt cuộc cậu có đi hay không? Quyết nhanh lên!"
+      },
+      {
+       "zh": "他昨天没来上课，究竟是为什么？",
+       "py": "Tā zuótiān méi lái shàngkè, jiūjìng shì wèishénme?",
+       "vn": "Hôm qua cậu ấy không đến lớp, rốt cuộc là vì sao?"
+      }
+     ]
+    },
+    {
+     "i": 19,
+     "zh": "首先",
+     "py": "shǒuxiān",
+     "pos": "Phó từ",
+     "vn": "trước hết, đầu tiên",
+     "hv": "thủ tiên",
+     "cum": [
+      {
+       "zh": "首先要",
+       "py": "shǒuxiān yào",
+       "vn": "trước hết phải"
+      },
+      {
+       "zh": "首先……然后……",
+       "py": "shǒuxiān…… ránhòu……",
+       "vn": "trước hết … sau đó …"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "首先，我要感谢大家的帮助。",
+       "py": "Shǒuxiān, wǒ yào gǎnxiè dàjiā de bāngzhù.",
+       "vn": "Trước hết, tôi xin cảm ơn sự giúp đỡ của mọi người."
+      },
+      {
+       "zh": "做饭的时候，首先要把手洗干净。",
+       "py": "Zuòfàn de shíhou, shǒuxiān yào bǎshou xǐ gānjìng.",
+       "vn": "Khi nấu ăn, trước hết phải rửa tay sạch sẽ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 2,
+     "zh": "分为",
+     "py": "fēnwéi",
+     "pos": "Động từ",
+     "vn": "chia thành, chia ra làm",
+     "hv": "phân vi",
+     "cum": [
+      {
+       "zh": "分为两种",
+       "py": "fēnwéi liǎng zhǒng",
+       "vn": "chia thành hai loại"
+      },
+      {
+       "zh": "分为几组",
+       "py": "fēnwéi jǐ zǔ",
+       "vn": "chia thành mấy nhóm"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这座桥分为上下两层。",
+       "py": "Zhè zuò qiáo fēnwéi shàngxià liǎng céng.",
+       "vn": "Cây cầu này chia thành hai tầng trên dưới."
+      },
+      {
+       "zh": "这次考试分为听力和口语两个部分。",
+       "py": "Zhè cì kǎoshì fēnwéi tīnglì hé kǒuyǔ liǎng gè bùfen.",
+       "vn": "Bài thi lần này chia thành hai phần nghe và nói."
+      }
+     ]
+    },
+    {
+     "i": 7,
+     "zh": "超过",
+     "py": "chāoguò",
+     "pos": "Động từ",
+     "vn": "vượt quá, hơn",
+     "hv": "siêu quá",
+     "cum": [
+      {
+       "zh": "超过一百人",
+       "py": "chāoguò yìbǎi rén",
+       "vn": "hơn một trăm người"
+      },
+      {
+       "zh": "不超过三天",
+       "py": "bù chāoguò sān tiān",
+       "vn": "không quá ba ngày"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这次参加比赛的人超过了一百个。",
+       "py": "Zhè cì cānjiā bǐsài de rén chāoguò le yìbǎi gè.",
+       "vn": "Số người tham gia cuộc thi lần này vượt quá một trăm."
+      },
+      {
+       "zh": "每天玩手机最好不要超过一个小时。",
+       "py": "Měitiān wán shǒujī zuìhǎo búyào chāoguò yí gè xiǎoshí.",
+       "vn": "Mỗi ngày chơi điện thoại tốt nhất đừng quá một tiếng."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat"
+ },
+ "nguonAnh": [
+  {
+   "anh": "/images/hsk4v3/bai-14/anh/tra.webp",
+   "tacPham": "Osmanthusblacktealeaves",
+   "tacGia": "Badagnani",
+   "giayPhep": "CC BY 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=3487771"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-14/anh/ao-khoac.webp",
+   "tacPham": "Coat, army",
+   "tacGia": "A. Levy Ltd.",
+   "giayPhep": "CC BY 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=65643140"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-14/anh/tat.webp",
+   "tacPham": "Socks, pair infant's",
+   "tacGia": "Auckland War Memorial Museum (Tāmaki Paenga Hira)",
+   "giayPhep": "CC BY 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=83071351"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-14/anh/hop.webp",
+   "tacPham": "Brown gift box with red ribbon and bow",
+   "tacGia": "Shixart1985",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=194784498"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-14/anh/sieu-thi.webp",
+   "tacPham": "SPAR supermarket interior Son Moro Cala Millor Mallorca",
+   "tacGia": "Steffen Mokosch",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=180715482"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-14/anh/khuyen-mai.webp",
+   "tacPham": "Yonghui Supermarket’s promotional activities on the second day before closing",
+   "tacGia": "Fumikas Sagisavas",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=153238591"
+  }
+ ]
 };

@@ -4539,11 +4539,11 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "王一雪",
-    "anh": "/images/hsk4v3/nv/yixue.webp"
+    "anh": "/images/nhan-vat/yixue.svg"
    },
    {
     "ten": "白家月",
-    "anh": "/images/hsk4v3/nv/bai.webp"
+    "anh": "/images/nhan-vat/bai.svg"
    }
   ],
   "preQuiz": [
@@ -4613,11 +4613,11 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "杨同乐",
-    "anh": "/images/hsk4v3/nv/tongle.webp"
+    "anh": "/images/nhan-vat/tongle.svg"
    },
    {
     "ten": "王一雪",
-    "anh": "/images/hsk4v3/nv/yixue.webp"
+    "anh": "/images/nhan-vat/yixue.svg"
    }
   ],
   "preQuiz": [
@@ -4699,7 +4699,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "白家月",
-    "anh": "/images/hsk4v3/nv/bai.webp"
+    "anh": "/images/nhan-vat/bai.svg"
    }
   ],
   "preQuiz": [
@@ -4764,7 +4764,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -5790,4 +5790,1573 @@ var writingData = {
   "zh": "小林，你好！听说你最近总是不能按时完成任务，压力很大，我想给你提几个建议。首先，每天早晨花十分钟做一个详细的时间表，并且把最重要的事情放在第一位，给每件事都留出足够的时间。其次，要尽量按照计划做事，别想到什么就做什么，这样做事才更有把握。不过，计划常常赶不上变化，有时候你准备好了一切，却忽然增加了新的任务，或者会议时间推迟了。这时候不要失望，也不用着急，关键是根据情况灵活调整计划。另外，每完成一件事，就把它从时间表上删了，你会觉得越来越轻松。最后，我相信只要你既能坚持计划，又能接受变化，说不定下个月你就能按时完成所有任务了。加油！",
   "py": "Xiǎo Lín, nǐhǎo! Tīngshuō nǐ zuìjìn zǒngshì bù néng ànshí wánchéng rènwu, yālì hěn dà, wǒ xiǎng gěi nǐ tí jǐ gè jiànyì. Shǒuxiān, měitiān zǎochen huā shí fēnzhōng zuò yí gè xiángxì de shíjiānbiǎo, bìngqiě bǎ zuì zhòngyào de shìqing fàngzài dì yí wèi, gěi měi jiàn shì dōu liúchū zúgòu de shíjiān. Qícì, yào jǐnliàng ànzhào jìhuà zuòshì, bié xiǎngdào shénme jiù zuò shénme, zhèyàng zuòshì cái gèng yǒu bǎwò. Búguò, jìhuà chángcháng gǎn bu shàng biànhuà, yǒushíhou nǐ zhǔnbèi hǎo le yíqiè, què hūrán zēngjiā le xīn de rènwu, huòzhě huìyì shíjiān tuīchí le. Zhè shíhou búyào shīwàng, yě búyòng zháojí, guānjiàn shì gēnjù qíngkuàng línghuó tiáozhěng jìhuà. Lìngwài, měi wánchéng yí jiàn shì, jiù bǎ tā cóng shíjiānbiǎo shàng shān le, nǐ huì juéde yuèláiyuè qīngsōng. Zuìhòu, wǒ xiāngxìn zhǐyào nǐ jì néng jiānchí jìhuà, yòu néng jiēshòu biànhuà, shuōbudìng xià gè yuè nǐ jiù néng ànshí wánchéng suǒyǒu rènwu le. Jiāyóu!"
  }
+};
+var trucQuanData = {
+ "anhMo": {
+  "src": "/images/hsk4v3/bai-16/anh/huy-chuyen.webp",
+  "w": 720,
+  "h": 540,
+  "chu": "Bài khoá 1: Bạch Gia Nguyệt định cuối tuần đi Nam Kinh, nhưng trường đột ngột báo có kỳ thi, nên 我已经把机票和酒店取消了。Vương Nhất Tuyết nói: 真是计划赶不上变化啊！ — Kế hoạch không theo kịp thay đổi.",
+  "zh": "取消",
+  "py": "qǔxiāo",
+  "vn": "hủy, hủy bỏ"
+ },
+ "khoiDong": {
+  "de": "看图配对 — Kế hoạch và thay đổi! Ghép mỗi ảnh với TỪ MỚI và TỪ ĐI KÈM thường gặp (地铁时间表, 逛街, 观看电影…). Chạm một thẻ bên dưới rồi chạm vào ảnh (hoặc chạm ảnh trước).",
+  "vi": [
+   {
+    "zh": "地铁",
+    "py": "dìtiě",
+    "vn": "tàu điện ngầm"
+   },
+   {
+    "zh": "街",
+    "py": "jiē",
+    "vn": "phố, đường phố"
+   },
+   {
+    "zh": "电影",
+    "py": "diànyǐng",
+    "vn": "phim, điện ảnh"
+   },
+   {
+    "zh": "航班",
+    "py": "hángbān",
+    "vn": "chuyến bay"
+   }
+  ],
+  "mon": [
+   {
+    "src": "/images/hsk4v3/bai-16/anh/lich-tau.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "时间表",
+    "py": "shíjiānbiǎo",
+    "vn": "thời gian biểu, lịch trình",
+    "vi": [
+     "地铁"
+    ],
+    "giai": "Bảng giờ tàu ở một ga tàu điện ngầm Bắc Kinh (地铁时间表). Muốn đi đúng giờ thì 按照时间表 — theo đúng thời gian biểu."
+   },
+   {
+    "src": "/images/hsk4v3/bai-16/anh/pho-di-bo.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "逛",
+    "py": "guàng",
+    "vn": "dạo, đi dạo (xem), đi chơi",
+    "vi": [
+     "街"
+    ],
+    "giai": "Phố đi bộ ở Trường Sa, người đi dạo đông đúc. Đi dạo phố là 逛街; cũng nói 逛商场, 逛公园."
+   },
+   {
+    "src": "/images/hsk4v3/bai-16/anh/rap-phim.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "观看",
+    "py": "guānkàn",
+    "vn": "xem, theo dõi (phim, biểu diễn, thi đấu)",
+    "vi": [
+     "电影"
+    ],
+    "giai": "Rạp chiếu phim với hàng ghế đỏ hướng về màn ảnh lớn. 观看 là “xem” trang trọng: 观看电影, 观看比赛, 观看演出. Trong bài: 在家观看了一部电影."
+   },
+   {
+    "src": "/images/hsk4v3/bai-16/anh/huy-chuyen.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "取消",
+    "py": "qǔxiāo",
+    "vn": "hủy, hủy bỏ",
+    "vi": [
+     "航班"
+    ],
+    "giai": "Bảng thông tin ở sân bay hiện toàn chữ CANCELLED — các chuyến bay bị huỷ: 航班取消了. Trong bài, Lý Văn 把机票和酒店取消了."
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 0,
+     "zh": "本来",
+     "py": "běnlái",
+     "pos": "Phó từ / Tính từ",
+     "vn": "vốn dĩ, lúc đầu; vốn có, ban đầu",
+     "hv": "bản lai",
+     "cum": [
+      {
+       "zh": "本来打算",
+       "py": "běnlái dǎsuàn",
+       "vn": "vốn định"
+      },
+      {
+       "zh": "本来就……",
+       "py": "běnlái jiù……",
+       "vn": "vốn dĩ đã …"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我本来想周末去看电影，可是后来有事，就没去成。",
+       "py": "Wǒ běnlái xiǎng zhōumò qù kàn diànyǐng, kěshì hòulái yǒu shì, jiù méi qùchéng.",
+       "vn": "Tôi vốn định cuối tuần đi xem phim, nhưng sau đó có việc nên không đi được."
+      },
+      {
+       "zh": "我本来不想去，后来朋友一直请我，我就去了。",
+       "py": "Wǒ běnlái bù xiǎng qù, hòulái péngyou yìzhí qǐng wǒ, wǒ jiù qù le.",
+       "vn": "Lúc đầu tôi không muốn đi, sau đó bạn cứ mời mãi nên tôi đi."
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "zh": "只好",
+     "py": "zhǐhǎo",
+     "pos": "Phó từ",
+     "vn": "đành phải, đành",
+     "hv": "chỉ hảo",
+     "cum": [
+      {
+       "zh": "只好在家复习",
+       "py": "zhǐhǎo zài jiā fùxí",
+       "vn": "đành ở nhà ôn bài"
+      },
+      {
+       "zh": "只好等着",
+       "py": "zhǐhǎo děng zhe",
+       "vn": "đành ngồi chờ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "最后一班车已经走了，我们只好打车回家。",
+       "py": "Zuìhòu yì bān chē yǐjīng zǒu le, wǒmen zhǐhǎo dǎchē huíjiā.",
+       "vn": "Chuyến xe cuối cùng đã chạy rồi, chúng tôi đành bắt taxi về nhà."
+      },
+      {
+       "zh": "门打不开，我只好在门口等妈妈回来。",
+       "py": "Mén dǎ bu kāi, wǒ zhǐhǎo zài ménkǒu děng māma huílai.",
+       "vn": "Không mở được cửa, tôi đành đứng ở cửa đợi mẹ về."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 2,
+     "zh": "赶上",
+     "py": "gǎnshàng",
+     "pos": "Động từ",
+     "vn": "đuổi kịp, theo kịp; kịp (chuyến xe …)",
+     "hv": "cản thượng",
+     "cum": [
+      {
+       "zh": "赶上火车",
+       "py": "gǎnshàng huǒchē",
+       "vn": "kịp chuyến tàu"
+      },
+      {
+       "zh": "没赶上",
+       "py": "méi gǎnshàng",
+       "vn": "không kịp"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我跑得很快，终于赶上了最后一班车。",
+       "py": "Wǒ pǎo de hěn kuài, zhōngyú gǎnshàng le zuìhòu yì bān chē.",
+       "vn": "Tôi chạy rất nhanh, cuối cùng cũng kịp chuyến xe cuối cùng."
+      },
+      {
+       "zh": "今天起晚了，我没赶上第一节课。",
+       "py": "Jīntiān qǐwǎn le, wǒ méi gǎnshàng dì yì jié kè.",
+       "vn": "Hôm nay dậy muộn, tôi không kịp tiết học đầu tiên."
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "zh": "旅行",
+     "py": "lǚxíng",
+     "pos": "Động từ",
+     "vn": "đi du lịch, đi chơi xa",
+     "hv": "lữ hành",
+     "cum": [
+      {
+       "zh": "旅行计划",
+       "py": "lǚxíng jìhuà",
+       "vn": "kế hoạch du lịch"
+      },
+      {
+       "zh": "一次旅行",
+       "py": "yí cì lǚxíng",
+       "vn": "một chuyến du lịch"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "暑假我打算和朋友去云南旅行。",
+       "py": "Shǔjià wǒ dǎsuàn hé péngyou qù Yúnnán lǚxíng.",
+       "vn": "Kỳ nghỉ hè tôi định cùng bạn đi du lịch Vân Nam."
+      },
+      {
+       "zh": "这次旅行虽然很累，但是很有意思。",
+       "py": "Zhè cì lǚxíng suīrán hěn lèi, dànshì hěn yǒu yìsi.",
+       "vn": "Chuyến đi lần này tuy mệt nhưng rất thú vị."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-16/anh/huy-chuyen.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "航班取消了 · chuyến bay bị huỷ"
+    }
+   ],
+   "tu": [
+    {
+     "i": 4,
+     "zh": "推迟",
+     "py": "tuīchí",
+     "pos": "Động từ",
+     "vn": "hoãn, lùi lại (thời gian)",
+     "hv": "thôi trì",
+     "cum": [
+      {
+       "zh": "推迟会议",
+       "py": "tuīchí huìyì",
+       "vn": "hoãn cuộc họp"
+      },
+      {
+       "zh": "推迟到明天",
+       "py": "tuīchí dào míngtiān",
+       "vn": "hoãn đến ngày mai"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "因为天气不好，比赛推迟到下周举行。",
+       "py": "Yīnwèi tiānqì bù hǎo, bǐsài tuīchí dào xià zhōu jǔxíng.",
+       "vn": "Vì thời tiết không tốt, trận đấu được hoãn đến tuần sau mới tổ chức."
+      },
+      {
+       "zh": "老师生病了，今天的课推迟到周五上。",
+       "py": "Lǎoshī shēngbìng le, jīntiān de kè tuīchí dào zhōuwǔ shàng.",
+       "vn": "Thầy ốm rồi, buổi học hôm nay lùi sang thứ Sáu."
+      }
+     ]
+    },
+    {
+     "i": 5,
+     "zh": "取消",
+     "py": "qǔxiāo",
+     "pos": "Động từ",
+     "vn": "hủy, hủy bỏ",
+     "hv": "thủ tiêu",
+     "cum": [
+      {
+       "zh": "取消计划",
+       "py": "qǔxiāo jìhuà",
+       "vn": "hủy kế hoạch"
+      },
+      {
+       "zh": "取消会议",
+       "py": "qǔxiāo huìyì",
+       "vn": "hủy cuộc họp"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "因为下大雨，今天的航班都取消了。",
+       "py": "Yīnwèi xià dàyǔ, jīntiān de hángbān dōu qǔxiāo le.",
+       "vn": "Vì mưa to, các chuyến bay hôm nay đều bị hủy."
+      },
+      {
+       "zh": "下这么大的雪，运动会只好取消了。",
+       "py": "Xià zhème dà de xuě, yùndònghuì zhǐhǎo qǔxiāo le.",
+       "vn": "Tuyết rơi lớn thế này, đại hội thể thao đành phải huỷ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 6,
+     "zh": "可惜",
+     "py": "kěxī",
+     "pos": "Tính từ",
+     "vn": "đáng tiếc, tiếc",
+     "hv": "khả tích",
+     "cum": [
+      {
+       "zh": "太可惜了",
+       "py": "tài kěxī le",
+       "vn": "tiếc quá"
+      },
+      {
+       "zh": "可惜的是",
+       "py": "kěxī de shì",
+       "vn": "điều đáng tiếc là"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这么好的机会，你不去真可惜。",
+       "py": "Zhème hǎo de jīhuì, nǐ bú qù zhēn kěxī.",
+       "vn": "Cơ hội tốt thế này, bạn không đi thì thật đáng tiếc."
+      },
+      {
+       "zh": "这件衣服只穿过一次就不能穿了，太可惜了。",
+       "py": "Zhè jiàn yīfu zhǐ chuān guò yí cì jiù bù néng chuān le, tài kěxī le.",
+       "vn": "Bộ quần áo này mới mặc một lần đã không mặc được nữa, tiếc quá."
+      }
+     ]
+    },
+    {
+     "i": 33,
+     "zh": "失望",
+     "py": "shīwàng",
+     "pos": "Tính từ / Động từ",
+     "vn": "thất vọng",
+     "hv": "thất vọng",
+     "cum": [
+      {
+       "zh": "感到失望",
+       "py": "gǎndào shīwàng",
+       "vn": "cảm thấy thất vọng"
+      },
+      {
+       "zh": "对……很失望",
+       "py": "duì…… hěn shīwàng",
+       "vn": "thất vọng về …"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你一定能做好，别让大家失望。",
+       "py": "Nǐ yídìng néng zuòhǎo, bié ràng dàjiā shīwàng.",
+       "vn": "Bạn nhất định làm tốt được, đừng để mọi người thất vọng."
+      },
+      {
+       "zh": "那家饭馆的菜没有网上说的那么好，让人有点儿失望。",
+       "py": "Nà jiā fànguǎn de cài méiyǒu wǎngshang shuō de nàme hǎo, ràng rén yǒudiǎnr shīwàng.",
+       "vn": "Món ăn quán đó không ngon như trên mạng nói, hơi thất vọng."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 7,
+     "zh": "确实",
+     "py": "quèshí",
+     "pos": "Phó từ",
+     "vn": "quả thật, đúng là, thật sự",
+     "hv": "xác thực",
+     "cum": [
+      {
+       "zh": "确实很重要",
+       "py": "quèshí hěn zhòngyào",
+       "vn": "thật sự rất quan trọng"
+      },
+      {
+       "zh": "确实说得对",
+       "py": "quèshí shuō de duì",
+       "vn": "nói quả thật đúng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个办法确实不错，我们试试吧。",
+       "py": "Zhège bànfǎ quèshí búcuò, wǒmen shìshi ba.",
+       "vn": "Cách này quả thật không tồi, chúng ta thử xem."
+      },
+      {
+       "zh": "你说的确实是个好办法，我再想想。",
+       "py": "Nǐ shuō dí quèshí shì gè hǎo bànfǎ, wǒ zài xiǎngxiang.",
+       "vn": "Cách bạn nói quả thật là cách hay, để tôi nghĩ thêm."
+      }
+     ]
+    },
+    {
+     "i": 16,
+     "zh": "关键",
+     "py": "guānjiàn",
+     "pos": "Danh từ / Tính từ",
+     "vn": "then chốt, mấu chốt; quan trọng nhất",
+     "hv": "quan kiện",
+     "cum": [
+      {
+       "zh": "问题的关键",
+       "py": "wèntí de guānjiàn",
+       "vn": "mấu chốt của vấn đề"
+      },
+      {
+       "zh": "关键时候",
+       "py": "guānjiàn shíhou",
+       "vn": "thời khắc then chốt"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "学好外语的关键是多听多说。",
+       "py": "Xuéhǎo wàiyǔ de guānjiàn shì duō tīng duō shuō.",
+       "vn": "Mấu chốt để học giỏi ngoại ngữ là nghe nhiều nói nhiều."
+      },
+      {
+       "zh": "关键时候，还是老朋友最愿意帮忙。",
+       "py": "Guānjiàn shíhou, háishi lǎo péngyou zuì yuànyì bāngmáng.",
+       "vn": "Lúc then chốt, vẫn là bạn cũ sẵn lòng giúp nhất."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 8,
+     "zh": "等到",
+     "py": "děngdào",
+     "pos": "Giới từ",
+     "vn": "đợi đến khi, chờ đến lúc",
+     "hv": "đẳng đáo",
+     "cum": [
+      {
+       "zh": "等到明年",
+       "py": "děngdào míngnián",
+       "vn": "đợi đến sang năm"
+      },
+      {
+       "zh": "等到他回来",
+       "py": "děngdào tā huílai",
+       "vn": "đợi anh ấy về"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "等到工作不那么忙了，我想和家人去海边玩儿几天。",
+       "py": "Děngdào gōngzuò bú nàme máng le, wǒ xiǎng hé jiārén qù hǎibiān wánr jǐ tiān.",
+       "vn": "Đợi đến khi công việc không bận như thế nữa, tôi muốn cùng gia đình ra biển chơi mấy ngày."
+      },
+      {
+       "zh": "等到孩子睡着了，妈妈才开始做自己的事。",
+       "py": "Děngdào háizi shuìzháo le, māma cái kāishǐ zuò zìjǐ de shì.",
+       "vn": "Đợi đến khi con ngủ, mẹ mới bắt đầu làm việc của mình."
+      }
+     ]
+    },
+    {
+     "i": 9,
+     "zh": "早晨",
+     "py": "zǎochen",
+     "pos": "Danh từ",
+     "vn": "sáng sớm, buổi sáng",
+     "hv": "tảo thần",
+     "cum": [
+      {
+       "zh": "每天早晨",
+       "py": "měitiān zǎochen",
+       "vn": "mỗi sáng"
+      },
+      {
+       "zh": "早晨的空气",
+       "py": "zǎochen de kōngqì",
+       "vn": "không khí buổi sáng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "每天早晨，爷爷都去公园打太极拳。",
+       "py": "Měitiān zǎochen, yéye dōu qù gōngyuán dǎ tàijíquán.",
+       "vn": "Sáng sớm nào ông cũng ra công viên đánh Thái Cực quyền."
+      },
+      {
+       "zh": "早晨的公园特别安静，我们出去走走吧。",
+       "py": "Zǎochen de gōngyuán tèbié ānjìng, wǒmen chūqu zǒuzou ba.",
+       "vn": "Buổi sáng sớm công viên rất yên tĩnh, chúng mình ra ngoài đi dạo đi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 10,
+     "zh": "忽然",
+     "py": "hūrán",
+     "pos": "Phó từ",
+     "vn": "bỗng nhiên, đột nhiên, chợt",
+     "hv": "hốt nhiên",
+     "cum": [
+      {
+       "zh": "忽然下雨了",
+       "py": "hūrán xiàyǔ le",
+       "vn": "bỗng trời mưa"
+      },
+      {
+       "zh": "忽然想起",
+       "py": "hūrán xiǎngqǐ",
+       "vn": "chợt nhớ ra"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我们正在上课，外面忽然下起了大雨。",
+       "py": "Wǒmen zhèngzài shàngkè, wàimian hūrán xiàqǐ le dàyǔ.",
+       "vn": "Chúng tôi đang học thì bên ngoài bỗng đổ mưa to."
+      },
+      {
+       "zh": "走到半路，我忽然想起来手机没带。",
+       "py": "Zǒudào bàn lù, wǒ hūrán xiǎng qǐlai shǒujī méi dài.",
+       "vn": "Đi được nửa đường, tôi chợt nhớ ra mình quên mang điện thoại."
+      }
+     ]
+    },
+    {
+     "i": 28,
+     "zh": "一切",
+     "py": "yíqiè",
+     "pos": "Đại từ",
+     "vn": "tất cả, mọi thứ, hết thảy",
+     "hv": "nhất thiết",
+     "cum": [
+      {
+       "zh": "一切顺利",
+       "py": "yíqiè shùnlì",
+       "vn": "mọi việc thuận lợi"
+      },
+      {
+       "zh": "一切问题",
+       "py": "yíqiè wèntí",
+       "vn": "mọi vấn đề"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "别担心，一切都会好起来的。",
+       "py": "Bié dānxīn, yíqiè dōu huì hǎoqǐlai de.",
+       "vn": "Đừng lo, mọi thứ rồi sẽ tốt đẹp thôi."
+      },
+      {
+       "zh": "祝你在新的城市一切顺利！",
+       "py": "Zhù nǐ zài xīn de chéngshì yíqiè shùnlì!",
+       "vn": "Chúc bạn mọi việc suôn sẻ ở thành phố mới!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 11,
+     "zh": "增加",
+     "py": "zēngjiā",
+     "pos": "Động từ",
+     "vn": "tăng, tăng thêm, thêm",
+     "hv": "tăng gia",
+     "cum": [
+      {
+       "zh": "增加内容",
+       "py": "zēngjiā nèiróng",
+       "vn": "thêm nội dung"
+      },
+      {
+       "zh": "增加了一倍",
+       "py": "zēngjiā le yí bèi",
+       "vn": "tăng gấp đôi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这两年，来越南旅游的中国人增加了很多。",
+       "py": "Zhè liǎng nián, lái Yuènán lǚyóu de Zhōngguórén zēngjiā le hěn duō.",
+       "vn": "Hai năm nay, người Trung Quốc đến Việt Nam du lịch tăng lên rất nhiều."
+      },
+      {
+       "zh": "这学期的课增加了两节口语课。",
+       "py": "Zhè xuéqī de kè zēngjiā le liǎng jié kǒuyǔ kè.",
+       "vn": "Học kỳ này có thêm hai tiết khẩu ngữ."
+      }
+     ]
+    },
+    {
+     "i": 12,
+     "zh": "调整",
+     "py": "tiáozhěng",
+     "pos": "Động từ",
+     "vn": "điều chỉnh",
+     "hv": "điều chỉnh",
+     "cum": [
+      {
+       "zh": "调整时间",
+       "py": "tiáozhěng shíjiān",
+       "vn": "điều chỉnh thời gian"
+      },
+      {
+       "zh": "调整心情",
+       "py": "tiáozhěng xīnqíng",
+       "vn": "điều chỉnh tâm trạng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "考试推迟了，我得调整一下复习计划。",
+       "py": "Kǎoshì tuīchí le, wǒ děi tiáozhěng yíxià fùxí jìhuà.",
+       "vn": "Kỳ thi bị hoãn, tôi phải điều chỉnh lại kế hoạch ôn tập."
+      },
+      {
+       "zh": "考试前一天要调整好心情，别太紧张。",
+       "py": "Kǎoshì qián yì tiān yào tiáozhěng hǎo xīnqíng, bié tài jǐnzhāng.",
+       "vn": "Một ngày trước kỳ thi phải điều chỉnh tâm trạng thật tốt, đừng quá căng thẳng."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 13,
+     "zh": "错误",
+     "py": "cuòwù",
+     "pos": "Danh từ / Tính từ",
+     "vn": "lỗi, sai lầm; sai",
+     "hv": "thác ngộ",
+     "cum": [
+      {
+       "zh": "改错误",
+       "py": "gǎi cuòwù",
+       "vn": "sửa lỗi"
+      },
+      {
+       "zh": "错误的想法",
+       "py": "cuòwù de xiǎngfǎ",
+       "vn": "suy nghĩ sai lầm"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "每个人都会犯错误，关键是要及时改。",
+       "py": "Měi gè rén dōu huì fàn cuòwù, guānjiàn shì yào jíshí gǎi.",
+       "vn": "Ai cũng sẽ mắc sai lầm, then chốt là phải kịp thời sửa."
+      },
+      {
+       "zh": "这次作业里有几个错误，你自己找找看。",
+       "py": "Zhè cì zuòyè lǐ yǒu jǐ gè cuòwù, nǐ zìjǐ zhǎozhao kàn.",
+       "vn": "Bài tập lần này có vài lỗi, em tự tìm thử xem."
+      }
+     ]
+    },
+    {
+     "i": 14,
+     "zh": "并且",
+     "py": "bìngqiě",
+     "pos": "Liên từ",
+     "vn": "và, hơn nữa, đồng thời",
+     "hv": "tịnh thả",
+     "cum": [
+      {
+       "zh": "……，并且……",
+       "py": "……, Bìngqiě……",
+       "vn": "…, hơn nữa …"
+      },
+      {
+       "zh": "并且做得很好",
+       "py": "bìngqiě zuò de hěn hǎo",
+       "vn": "hơn nữa làm rất tốt"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他学习很努力，并且经常帮助同学。",
+       "py": "Tā xuéxí hěn nǔlì, bìngqiě jīngcháng bāngzhù tóngxué.",
+       "vn": "Cậu ấy học rất chăm, hơn nữa còn thường giúp đỡ bạn bè."
+      },
+      {
+       "zh": "这家店的菜很好吃，并且价钱也不贵。",
+       "py": "Zhè jiā diàn de cài hěn hǎochī, bìngqiě jiàqián yě bú guì.",
+       "vn": "Món ăn cửa hàng này rất ngon, hơn nữa giá cũng không đắt."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 15,
+     "zh": "例子",
+     "py": "lìzi",
+     "pos": "Danh từ",
+     "vn": "ví dụ",
+     "hv": "lệ tử",
+     "cum": [
+      {
+       "zh": "举个例子",
+       "py": "jǔ gè lìzi",
+       "vn": "nêu một ví dụ"
+      },
+      {
+       "zh": "用例子说明",
+       "py": "yòng lìzi shuōmíng",
+       "vn": "dùng ví dụ để giải thích"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你能举个例子吗？我还不太明白。",
+       "py": "Nǐ néng jǔ gè lìzi ma? Wǒ hái bú tài míngbai.",
+       "vn": "Bạn có thể nêu một ví dụ không? Tôi vẫn chưa hiểu lắm."
+      },
+      {
+       "zh": "不知道这个词怎么用的时候，可以看看书上的例子。",
+       "py": "Bù zhīdao zhège cí zěnme yòng de shíhou, kěyǐ kàn kànshū shàng de lìzi.",
+       "vn": "Khi không biết dùng từ này thế nào, có thể xem các ví dụ trong sách."
+      }
+     ]
+    },
+    {
+     "i": 17,
+     "zh": "详细",
+     "py": "xiángxì",
+     "pos": "Tính từ",
+     "vn": "chi tiết, tỉ mỉ",
+     "hv": "tường tế",
+     "cum": [
+      {
+       "zh": "详细地介绍",
+       "py": "xiángxì de jièshào",
+       "vn": "giới thiệu chi tiết"
+      },
+      {
+       "zh": "详细情况",
+       "py": "xiángxì qíngkuàng",
+       "vn": "tình hình cụ thể"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "老师，这个问题可以讲得再详细一点儿吗？",
+       "py": "Lǎoshī, zhège wèntí kěyǐ jiǎng de zài xiángxì yìdiǎnr ma?",
+       "vn": "Thưa thầy, vấn đề này thầy có thể giảng chi tiết hơn một chút không ạ?"
+      },
+      {
+       "zh": "他把这次旅行的详细情况都写在日记里了。",
+       "py": "Tā bǎ zhè cì lǚxíng de xiángxì qíngkuàng dōu xiě zài rìjì lǐ le.",
+       "vn": "Anh ấy viết hết những chi tiết của chuyến đi lần này vào nhật ký."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-16/anh/lich-tau.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "地铁时间表 · bảng giờ tàu điện ngầm"
+    }
+   ],
+   "tu": [
+    {
+     "i": 18,
+     "zh": "时间表",
+     "py": "shíjiānbiǎo",
+     "pos": "Danh từ",
+     "vn": "thời gian biểu, lịch trình",
+     "hv": "thời gian biểu",
+     "cum": [
+      {
+       "zh": "按照时间表",
+       "py": "ànzhào shíjiānbiǎo",
+       "vn": "theo thời gian biểu"
+      },
+      {
+       "zh": "火车时间表",
+       "py": "huǒchē shíjiānbiǎo",
+       "vn": "bảng giờ tàu"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "考试前，我给自己做了一份复习时间表。",
+       "py": "Kǎoshì qián, wǒ gěi zìjǐ zuò le yí fèn fùxí shíjiānbiǎo.",
+       "vn": "Trước kỳ thi, tôi lập cho mình một thời gian biểu ôn tập."
+      },
+      {
+       "zh": "我看了一下火车时间表，下一班车是十点二十。",
+       "py": "Wǒ kàn le yíxià huǒchē shíjiānbiǎo, xià yì bān chē shì shí diǎn èrshí.",
+       "vn": "Tôi xem bảng giờ tàu hoả rồi, chuyến tiếp theo là mười giờ hai mươi."
+      }
+     ]
+    },
+    {
+     "i": 19,
+     "zh": "把握",
+     "py": "bǎwò",
+     "pos": "Danh từ",
+     "vn": "sự nắm chắc, phần chắc chắn",
+     "hv": "bả ác",
+     "cum": [
+      {
+       "zh": "没有把握",
+       "py": "méiyǒu bǎwò",
+       "vn": "không chắc"
+      },
+      {
+       "zh": "把握机会",
+       "py": "bǎwò jīhuì",
+       "vn": "nắm bắt cơ hội"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这次考试我复习得很认真，很有把握。",
+       "py": "Zhè cì kǎoshì wǒ fùxí de hěn rènzhēn, hěn yǒu bǎwò.",
+       "vn": "Kỳ thi này tôi ôn rất kỹ, rất nắm chắc."
+      },
+      {
+       "zh": "这次机会很难得，你一定要把握住。",
+       "py": "Zhè cì jīhuì hěn nándé, nǐ yídìng yào bǎwò zhù.",
+       "vn": "Cơ hội lần này rất hiếm, bạn nhất định phải nắm lấy."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 20,
+     "zh": "相反",
+     "py": "xiāngfǎn",
+     "pos": "Liên từ / Tính từ",
+     "vn": "ngược lại; trái ngược",
+     "hv": "tương phản",
+     "cum": [
+      {
+       "zh": "正好相反",
+       "py": "zhènghǎo xiāngfǎn",
+       "vn": "hoàn toàn ngược lại"
+      },
+      {
+       "zh": "相反的方向",
+       "py": "xiāngfǎn de fāngxiàng",
+       "vn": "hướng ngược lại"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我们俩的看法正好相反。",
+       "py": "Wǒmen liǎ de kànfǎ zhènghǎo xiāngfǎn.",
+       "vn": "Quan điểm của hai chúng tôi hoàn toàn trái ngược."
+      },
+      {
+       "zh": "他以为我会生气，相反，我觉得他说得很对。",
+       "py": "Tā yǐwéi wǒ huì shēngqì, xiāngfǎn, wǒ juéde tā shuō de hěn duì.",
+       "vn": "Anh ấy tưởng tôi sẽ giận, ngược lại, tôi thấy anh ấy nói rất đúng."
+      }
+     ]
+    },
+    {
+     "i": 21,
+     "zh": "部分",
+     "py": "bùfen",
+     "pos": "Danh từ",
+     "vn": "phần, bộ phận",
+     "hv": "bộ phận",
+     "cum": [
+      {
+       "zh": "一部分人",
+       "py": "yí bùfen rén",
+       "vn": "một bộ phận người"
+      },
+      {
+       "zh": "大部分",
+       "py": "dà bùfen",
+       "vn": "phần lớn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这篇文章可以分成三个部分。",
+       "py": "Zhè piān wénzhāng kěyǐ fēnchéng sān gè bùfen.",
+       "vn": "Bài văn này có thể chia thành ba phần."
+      },
+      {
+       "zh": "我们班大部分同学都去过北京。",
+       "py": "Wǒmen bān dà bùfen tóngxué dōu qù guò Běijīng.",
+       "vn": "Phần lớn bạn trong lớp tôi đều đã từng đến Bắc Kinh."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 22,
+     "zh": "轻松",
+     "py": "qīngsōng",
+     "pos": "Tính từ",
+     "vn": "thoải mái, nhẹ nhõm, nhàn",
+     "hv": "khinh tùng",
+     "cum": [
+      {
+       "zh": "比较轻松",
+       "py": "bǐjiào qīngsōng",
+       "vn": "khá thoải mái"
+      },
+      {
+       "zh": "轻松一下",
+       "py": "qīngsōng yíxià",
+       "vn": "thư giãn một chút"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "考完试了，周末好好儿轻松轻松吧。",
+       "py": "Kǎowán shì le, zhōumò hǎohāor qīngsōng qīngsōng ba.",
+       "vn": "Thi xong rồi, cuối tuần thư giãn cho thoải mái đi."
+      },
+      {
+       "zh": "这次的作业很简单，大家都轻松地完成了。",
+       "py": "Zhè cì de zuòyè hěn jiǎndān, dàjiā dōu qīngsōng de wánchéng le.",
+       "vn": "Bài tập lần này rất đơn giản, mọi người đều làm xong một cách nhẹ nhàng."
+      }
+     ]
+    },
+    {
+     "i": 27,
+     "zh": "灵活",
+     "py": "línghuó",
+     "pos": "Tính từ",
+     "vn": "linh hoạt",
+     "hv": "linh hoạt",
+     "cum": [
+      {
+       "zh": "灵活调整",
+       "py": "línghuó tiáozhěng",
+       "vn": "điều chỉnh linh hoạt"
+      },
+      {
+       "zh": "灵活的方法",
+       "py": "línghuó de fāngfǎ",
+       "vn": "cách làm linh hoạt"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这份工作的时间很灵活，我可以自己安排。",
+       "py": "Zhè fèn gōngzuò de shíjiān hěn línghuó, wǒ kěyǐ zìjǐ ānpái.",
+       "vn": "Thời gian làm công việc này rất linh hoạt, tôi có thể tự sắp xếp."
+      },
+      {
+       "zh": "学生词不能只记，还要学会灵活运用。",
+       "py": "Xué shēngcí bù néng zhǐ jì, hái yào xuéhuì línghuó yùnyòng.",
+       "vn": "Học từ mới không thể chỉ học thuộc, còn phải biết vận dụng linh hoạt."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 23,
+     "zh": "标准",
+     "py": "biāozhǔn",
+     "pos": "Tính từ / Danh từ",
+     "vn": "chuẩn; tiêu chuẩn",
+     "hv": "tiêu chuẩn",
+     "cum": [
+      {
+       "zh": "标准答案",
+       "py": "biāozhǔn dá'àn",
+       "vn": "đáp án chuẩn"
+      },
+      {
+       "zh": "招聘标准",
+       "py": "zhāopìn biāozhǔn",
+       "vn": "tiêu chuẩn tuyển dụng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "她的普通话说得非常标准。",
+       "py": "Tā de pǔtōnghuà shuō de fēicháng biāozhǔn.",
+       "vn": "Tiếng phổ thông của cô ấy nói rất chuẩn."
+      },
+      {
+       "zh": "这家公司的招聘标准很高，很难进去。",
+       "py": "Zhè jiā gōngsī de zhāopìn biāozhǔn hěn gāo, hěn nán jìnqu.",
+       "vn": "Tiêu chuẩn tuyển dụng của công ty này rất cao, rất khó vào."
+      }
+     ]
+    },
+    {
+     "i": 24,
+     "zh": "严格",
+     "py": "yángé",
+     "pos": "Tính từ / Động từ",
+     "vn": "nghiêm khắc, nghiêm ngặt, chặt chẽ",
+     "hv": "nghiêm cách",
+     "cum": [
+      {
+       "zh": "严格要求自己",
+       "py": "yángé yāoqiú zìjǐ",
+       "vn": "nghiêm khắc với bản thân"
+      },
+      {
+       "zh": "严格的老师",
+       "py": "yángé de lǎoshī",
+       "vn": "người thầy nghiêm khắc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我们老师对学生要求很严格。",
+       "py": "Wǒmen lǎoshī duì xuésheng yāoqiú hěn yángé.",
+       "vn": "Thầy giáo chúng tôi yêu cầu học sinh rất nghiêm."
+      },
+      {
+       "zh": "这个学校对学生的要求非常严格。",
+       "py": "Zhège xuéxiào duì xuésheng de yāoqiú fēicháng yángé.",
+       "vn": "Trường này yêu cầu với học sinh vô cùng nghiêm khắc."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 25,
+     "zh": "取得",
+     "py": "qǔdé",
+     "pos": "Động từ",
+     "vn": "đạt được, giành được",
+     "hv": "thủ đắc",
+     "cum": [
+      {
+       "zh": "取得成绩",
+       "py": "qǔdé chéngjì",
+       "vn": "đạt thành tích"
+      },
+      {
+       "zh": "取得进步",
+       "py": "qǔdé jìnbù",
+       "vn": "có tiến bộ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "经过一年的努力，他终于取得了好成绩。",
+       "py": "Jīngguò yì nián de nǔlì, tā zhōngyú qǔdé le hǎo chéngjì.",
+       "vn": "Trải qua một năm nỗ lực, cuối cùng anh ấy đã đạt được thành tích tốt."
+      },
+      {
+       "zh": "只要坚持下去，你也能取得进步。",
+       "py": "Zhǐyào jiānchí xiàqu, nǐ yě néng qǔdé jìnbù.",
+       "vn": "Chỉ cần kiên trì, bạn cũng có thể tiến bộ."
+      }
+     ]
+    },
+    {
+     "i": 26,
+     "zh": "说不定",
+     "py": "shuōbudìng",
+     "pos": "Phó từ",
+     "vn": "không chừng, biết đâu, có khi",
+     "hv": "thuyết bất định",
+     "cum": [
+      {
+       "zh": "说不定就成功了",
+       "py": "shuōbudìng jiù chénggōng le",
+       "vn": "biết đâu lại thành công"
+      },
+      {
+       "zh": "说不定他已经走了",
+       "py": "shuōbudìng tā yǐjīng zǒu le",
+       "vn": "có khi anh ấy đi rồi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "带上伞吧，说不定下午会下雨。",
+       "py": "Dàishàng sǎn ba, shuōbudìng xiàwǔ huì xiàyǔ.",
+       "vn": "Mang ô theo đi, không chừng chiều nay sẽ mưa."
+      },
+      {
+       "zh": "你再去问问吧，说不定还有票呢。",
+       "py": "Nǐ zài qù wènwen ba, shuōbudìng hái yǒu piào ne.",
+       "vn": "Bạn hỏi lại xem, biết đâu vẫn còn vé đấy."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 29,
+     "zh": "却",
+     "py": "què",
+     "pos": "Phó từ",
+     "vn": "lại, nhưng lại, mà lại",
+     "hv": "khước",
+     "cum": [
+      {
+       "zh": "却没来",
+       "py": "què méi lái",
+       "vn": "lại không đến"
+      },
+      {
+       "zh": "却很高兴",
+       "py": "què hěn gāoxìng",
+       "vn": "lại rất vui"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我叫了他好几次，他却没听见。",
+       "py": "Wǒ jiào le tā hǎojǐ cì, tā què méi tīngjiàn.",
+       "vn": "Tôi gọi anh ấy mấy lần liền, anh ấy lại không nghe thấy."
+      },
+      {
+       "zh": "外面很冷，他却只穿了一件衬衫。",
+       "py": "Wàimian hěn lěng, tā què zhǐ chuān le yí jiàn chènshān.",
+       "vn": "Bên ngoài rất lạnh, vậy mà anh ấy chỉ mặc một chiếc áo sơ mi."
+      }
+     ]
+    },
+    {
+     "i": 30,
+     "zh": "不得不",
+     "py": "bùdébù",
+     "pos": "Phó từ",
+     "vn": "không thể không, buộc phải",
+     "hv": "bất đắc bất",
+     "cum": [
+      {
+       "zh": "不得不改变计划",
+       "py": "bùdébù gǎibiàn jìhuà",
+       "vn": "buộc phải thay đổi kế hoạch"
+      },
+      {
+       "zh": "不得不加班",
+       "py": "bùdébù jiābān",
+       "vn": "buộc phải tăng ca"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "因为生病，他不得不在家休息了一个星期。",
+       "py": "Yīnwèi shēngbìng, tā bùdébù zài jiā xiūxi le yí gè xīngqī.",
+       "vn": "Vì ốm, anh ấy buộc phải nghỉ ở nhà một tuần."
+      },
+      {
+       "zh": "电脑坏了，我不得不用手机写作业。",
+       "py": "Diànnǎo huài le, wǒ bùdébù yòng shǒujī xiězuò yè.",
+       "vn": "Máy tính hỏng rồi, tôi buộc phải làm bài tập bằng điện thoại."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 31,
+     "zh": "约",
+     "py": "yuē",
+     "pos": "Động từ / Phó từ",
+     "vn": "hẹn; khoảng chừng",
+     "hv": "ước",
+     "cum": [
+      {
+       "zh": "约好了",
+       "py": "yuēhǎo le",
+       "vn": "đã hẹn xong"
+      },
+      {
+       "zh": "约个时间",
+       "py": "yuē gè shíjiān",
+       "vn": "hẹn một thời gian"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我约了几个朋友周末一起去爬山。",
+       "py": "Wǒ yuē le jǐ gè péngyou zhōumò yìqǐ qù páshān.",
+       "vn": "Tôi đã hẹn mấy người bạn cuối tuần cùng đi leo núi."
+      },
+      {
+       "zh": "我跟王老师约好了，明天下午去他办公室。",
+       "py": "Wǒ gēn Wáng lǎoshī yuēhǎo le, míngtiān xiàwǔ qù tā bàngōngshì.",
+       "vn": "Tôi đã hẹn với thầy Vương, chiều mai đến văn phòng thầy."
+      }
+     ]
+    },
+    {
+     "i": 32,
+     "zh": "不便",
+     "py": "búbiàn",
+     "pos": "Tính từ / Động từ",
+     "vn": "bất tiện; không tiện (làm gì)",
+     "hv": "bất tiện",
+     "cum": [
+      {
+       "zh": "带来不便",
+       "py": "dàilái búbiàn",
+       "vn": "gây bất tiện"
+      },
+      {
+       "zh": "不便说",
+       "py": "búbiàn shuō",
+       "vn": "không tiện nói"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这里交通不便，去市中心要两个多小时。",
+       "py": "Zhèli jiāotōng búbiàn, qù shì zhōngxīn yào liǎng gè duō xiǎoshí.",
+       "vn": "Ở đây đi lại bất tiện, đến trung tâm thành phố mất hơn hai tiếng."
+      },
+      {
+       "zh": "电梯正在检查，给大家带来不便，非常抱歉。",
+       "py": "Diàntī zhèngzài jiǎnchá, gěi dàjiā dàilái búbiàn, fēicháng bàoqiàn.",
+       "vn": "Thang máy đang được kiểm tra, gây bất tiện cho mọi người, thành thật xin lỗi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 34,
+     "zh": "也许",
+     "py": "yěxǔ",
+     "pos": "Phó từ",
+     "vn": "có lẽ, có thể",
+     "hv": "dã hứa",
+     "cum": [
+      {
+       "zh": "也许会",
+       "py": "yěxǔ huì",
+       "vn": "có lẽ sẽ"
+      },
+      {
+       "zh": "也许明天",
+       "py": "yěxǔ míngtiān",
+       "vn": "có lẽ ngày mai"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他还没回消息，也许在忙吧。",
+       "py": "Tā hái méi huí xiāoxi, yěxǔ zài máng ba.",
+       "vn": "Anh ấy vẫn chưa trả lời tin nhắn, có lẽ đang bận."
+      },
+      {
+       "zh": "也许明天会下雨，我们下周再去吧。",
+       "py": "Yěxǔ míngtiān huì xiàyǔ, wǒmen xià zhōu zài qù ba.",
+       "vn": "Có lẽ mai trời mưa, tuần sau chúng ta hẵng đi."
+      }
+     ]
+    },
+    {
+     "i": 39,
+     "zh": "无法",
+     "py": "wúfǎ",
+     "pos": "Động từ",
+     "vn": "không thể, không có cách nào",
+     "hv": "vô pháp",
+     "cum": [
+      {
+       "zh": "无法参加",
+       "py": "wúfǎ cānjiā",
+       "vn": "không thể tham gia"
+      },
+      {
+       "zh": "无法联系",
+       "py": "wúfǎ liánxì",
+       "vn": "không liên lạc được"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "雨太大了，我们无法按时出发。",
+       "py": "Yǔ tài dà le, wǒmen wúfǎ ànshí chūfā.",
+       "vn": "Mưa to quá, chúng tôi không thể xuất phát đúng giờ."
+      },
+      {
+       "zh": "手机没电了，我无法给家里打电话。",
+       "py": "Shǒujī méi diàn le, wǒ wúfǎ gěi jiāli dǎdiànhuà.",
+       "vn": "Điện thoại hết pin, tôi không có cách nào gọi về nhà."
+      }
+     ]
+    },
+    {
+     "i": 40,
+     "zh": "接受",
+     "py": "jiēshòu",
+     "pos": "Động từ",
+     "vn": "tiếp nhận, chấp nhận, nhận",
+     "hv": "tiếp thụ",
+     "cum": [
+      {
+       "zh": "接受邀请",
+       "py": "jiēshòu yāoqǐng",
+       "vn": "nhận lời mời"
+      },
+      {
+       "zh": "接受任务",
+       "py": "jiēshòu rènwu",
+       "vn": "nhận nhiệm vụ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他很愿意接受别人的意见。",
+       "py": "Tā hěn yuànyì jiēshòu biérén de yìjiàn.",
+       "vn": "Anh ấy rất sẵn lòng tiếp thu ý kiến của người khác."
+      },
+      {
+       "zh": "他很高兴地接受了这个工作。",
+       "py": "Tā hěn gāoxìng de jiēshòu le zhège gōngzuò.",
+       "vn": "Anh ấy vui vẻ nhận công việc này."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-16/anh/pho-di-bo.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "逛街 · dạo phố"
+    }
+   ],
+   "tu": [
+    {
+     "i": 35,
+     "zh": "逛",
+     "py": "guàng",
+     "pos": "Động từ",
+     "vn": "dạo, đi dạo (xem), đi chơi",
+     "hv": "cuống",
+     "cum": [
+      {
+       "zh": "逛街",
+       "py": "guàngjiē",
+       "vn": "dạo phố"
+      },
+      {
+       "zh": "逛公园",
+       "py": "guàng gōngyuán",
+       "vn": "dạo công viên"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "周末我常和妈妈去商场逛逛。",
+       "py": "Zhōumò wǒ cháng hé māma qù shāngchǎng guàngguang.",
+       "vn": "Cuối tuần tôi hay cùng mẹ đi dạo trung tâm thương mại."
+      },
+      {
+       "zh": "吃完晚饭，我们一家人去河边逛了逛。",
+       "py": "Chīwán wǎnfàn, wǒmen yì jiārén qù hébiān guàng le guàng.",
+       "vn": "Ăn tối xong, cả nhà tôi ra bờ sông đi dạo."
+      }
+     ]
+    },
+    {
+     "i": 36,
+     "zh": "有趣",
+     "py": "yǒuqù",
+     "pos": "Tính từ",
+     "vn": "thú vị, hay",
+     "hv": "hữu thú",
+     "cum": [
+      {
+       "zh": "有趣的故事",
+       "py": "yǒuqù de gùshi",
+       "vn": "câu chuyện thú vị"
+      },
+      {
+       "zh": "有趣的人",
+       "py": "yǒuqù de rén",
+       "vn": "người thú vị"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这本书里有很多有趣的故事。",
+       "py": "Zhè běn shū lǐ yǒu hěn duō yǒuqù de gùshi.",
+       "vn": "Cuốn sách này có rất nhiều câu chuyện thú vị."
+      },
+      {
+       "zh": "我们的汉语老师说话很有趣，大家都爱听。",
+       "py": "Wǒmen de Hànyǔ lǎoshī shuōhuà hěn yǒuqù, dàjiā dōu ài tīng.",
+       "vn": "Thầy dạy tiếng Hán của chúng tôi nói chuyện rất thú vị, ai cũng thích nghe."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-16/anh/rap-phim.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "在电影院观看电影 · xem phim ở rạp"
+    }
+   ],
+   "tu": [
+    {
+     "i": 37,
+     "zh": "观看",
+     "py": "guānkàn",
+     "pos": "Động từ",
+     "vn": "xem, theo dõi (phim, biểu diễn, thi đấu)",
+     "hv": "quan khán",
+     "cum": [
+      {
+       "zh": "观看比赛",
+       "py": "guānkàn bǐsài",
+       "vn": "xem thi đấu"
+      },
+      {
+       "zh": "观看演出",
+       "py": "guānkàn yǎnchū",
+       "vn": "xem biểu diễn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "很多人来到体育馆观看足球比赛。",
+       "py": "Hěn duō rén láidào tǐyùguǎn guānkàn zúqiú bǐsài.",
+       "vn": "Rất nhiều người đến sân vận động xem trận đấu bóng đá."
+      },
+      {
+       "zh": "晚会上，同学们一边观看演出，一边为朋友加油。",
+       "py": "Wǎnhuì shàng, tóngxuémen yìbiān guānkàn yǎnchū, yìbiān wèi péngyou jiāyóu.",
+       "vn": "Trong buổi dạ hội, các bạn vừa xem biểu diễn vừa cổ vũ cho bạn mình."
+      }
+     ]
+    },
+    {
+     "i": 38,
+     "zh": "部",
+     "py": "bù",
+     "pos": "Lượng từ",
+     "vn": "bộ, cuốn (phim, sách, tác phẩm)",
+     "hv": "bộ",
+     "cum": [
+      {
+       "zh": "一部电影",
+       "py": "yí bù diànyǐng",
+       "vn": "một bộ phim"
+      },
+      {
+       "zh": "一部小说",
+       "py": "yí bù xiǎoshuō",
+       "vn": "một cuốn tiểu thuyết"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这部小说我看了三遍，每一遍都有新的发现。",
+       "py": "Zhè bù xiǎoshuō wǒ kàn le sān biàn, měi yí biàn dōu yǒu xīn de fāxiàn.",
+       "vn": "Cuốn tiểu thuyết này tôi đọc ba lần, lần nào cũng có phát hiện mới."
+      },
+      {
+       "zh": "这部电影我已经看过两遍了，还想再看一遍。",
+       "py": "Zhè bù diànyǐng wǒ yǐjīng kàn guò liǎng biàn le, hái xiǎng zài kàn yí biàn.",
+       "vn": "Bộ phim này tôi đã xem hai lần rồi, vẫn muốn xem thêm lần nữa."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat"
+ },
+ "nguonAnh": [
+  {
+   "anh": "/images/hsk4v3/bai-16/anh/lich-tau.webp",
+   "tacPham": "Eastbound train timetable at L1 Jianguomen Station (20210906162603)",
+   "tacGia": "N509FZ",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=109789895"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-16/anh/pho-di-bo.webp",
+   "tacPham": "Changsha Pedestrian Street 3 July 2024G",
+   "tacGia": "Huangdan2060",
+   "giayPhep": "CC BY 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=150188898"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-16/anh/huy-chuyen.webp",
+   "tacPham": "2025 AC Strike YYZ cancellation board 1",
+   "tacGia": "OhanaUnitedTalk page",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=172783454"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-16/anh/rap-phim.webp",
+   "tacPham": "Tervetuloa ainutlaatuiseen Maximiin",
+   "tacGia": "JIP",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=177754442"
+  }
+ ]
 };

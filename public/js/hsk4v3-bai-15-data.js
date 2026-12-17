@@ -4115,11 +4115,11 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "陈天中",
-    "anh": "/images/hsk4v3/nv/chen.webp"
+    "anh": "/images/nhan-vat/chen.svg"
    },
    {
     "ten": "李文",
-    "anh": "/images/hsk4v3/nv/liwen.webp"
+    "anh": "/images/nhan-vat/liwen.svg"
    }
   ],
   "preQuiz": [
@@ -4189,11 +4189,11 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "陈天中",
-    "anh": "/images/hsk4v3/nv/chen.webp"
+    "anh": "/images/nhan-vat/chen.svg"
    },
    {
     "ten": "李文",
-    "anh": "/images/hsk4v3/nv/liwen.webp"
+    "anh": "/images/nhan-vat/liwen.svg"
    }
   ],
   "preQuiz": [
@@ -4275,7 +4275,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -4346,7 +4346,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -5349,4 +5349,1434 @@ var writingData = {
   "zh": "安妮：听说你要去一家国际公司应聘，我根据上次我们一起练习面试的经验，给你写了几条建议。一、报名以前，先把公司的情况了解了解，例如公司主要做什么、在招聘什么样的人。二、在网上填写个人信息的时候要认真，最好把每一项都检查检查再提交。三、笔试主要考专业知识，你可以把学过的内容复习复习。四、面试一般由部门负责人来做，他会让你介绍自己的学习经历、实习经历和对工作的想法。一个人在家练不如请朋友帮你听听，你也可以在镜子前把自我介绍练一练。五、面试那天要穿得正式一点儿，注意细节，回答问题时别太紧张。上次面试我迟到了五分钟，从那以后我再也不敢晚出门了，所以你一定要早点儿出发。不论结果怎么样，这次经历对你都肯定有帮助。祝你成功！",
   "py": "Ānní: tīngshuō nǐ yào qù yì jiā guójì gōngsī yìngpìn, wǒ gēnjù shàng cì wǒmen yìqǐ liànxí miànshì de jīngyàn, gěi nǐ xiě le jǐ tiáo jiànyì. Yī, bàomíng yǐqián, xiān bǎ gōngsī de qíngkuàng liǎojiě liǎojiě, lìrú gōngsī zhǔyào zuò shénme, zài zhāopìn shénmeyàng de rén. Èr, zài wǎngshang tiánxiě gèrén xìnxī de shíhou yào rènzhēn, zuìhǎo bǎ měi yí xiàng dōu jiǎnchá jiǎnchá zài tíjiāo. Sān, bǐshì zhǔyào kǎo zhuānyè zhīshi, nǐ kěyǐ bǎ xué guò de nèiróng fùxí fùxí. Sì, miànshì yìbān yóu bùmén fùzérén lái zuò, tā huì ràng nǐ jièshào zìjǐ de xuéxí jīnglì, shíxí jīnglì hé duì gōngzuò de xiǎngfǎ. Yí gè rén zài jiā liàn bùrú qǐng péngyou bāng nǐ tīngting, nǐ yě kěyǐ zài jìngzi qián bǎ zìwǒ jièshào liàn yi liàn. Wǔ, miànshì nàtiān yào chuān de zhèngshì yìdiǎnr, zhùyì xìjié, huídá wèntí shí bié tài jǐnzhāng. Shàng cì miànshì wǒ chídào le wǔ fēnzhōng, cóng nà yǐhòu wǒ zài yě bù gǎn wǎn chūmén le, suǒyǐ nǐ yídìng yào zǎodiǎnr chūfā. Búlùn jiéguǒ zěnmeyàng, zhè cì jīnglì duì nǐ dōu kěndìng yǒu bāngzhù. Zhù nǐ chénggōng!"
  }
+};
+var trucQuanData = {
+ "anhMo": {
+  "src": "/images/hsk4v3/bai-15/anh/dien-don.webp",
+  "w": 720,
+  "h": 540,
+  "chu": "Bài khoá 2: Lý Văn kể với Trần Thiên Trung chuyện đi ứng tuyển thực tập ở một công ty dược: 我先在网上报名，填写个人信息，然后等公司通知我去参加笔试。Em đã từng đi phỏng vấn xin việc làm thêm chưa?",
+  "zh": "填写",
+  "py": "tiánxiě",
+  "vn": "điền (vào mẫu, đơn)"
+ },
+ "khoiDong": {
+  "de": "看图配对 — Ghép mỗi ảnh với TỪ MỚI và TỪ HAY ĐI KÈM với nó (照镜子, 发短信, 理发店…). Chạm một thẻ bên dưới rồi chạm vào ảnh (hoặc chạm ảnh trước).",
+  "vi": [
+   {
+    "zh": "照",
+    "py": "zhào",
+    "vn": "soi (gương), chiếu"
+   },
+   {
+    "zh": "发",
+    "py": "fā",
+    "vn": "gửi, phát"
+   },
+   {
+    "zh": "店",
+    "py": "diàn",
+    "vn": "tiệm, cửa hàng"
+   },
+   {
+    "zh": "表格",
+    "py": "biǎogé",
+    "vn": "mẫu đơn, bảng biểu"
+   }
+  ],
+  "mon": [
+   {
+    "src": "/images/hsk4v3/bai-15/anh/guong.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "镜子",
+    "py": "jìngzi",
+    "vn": "gương soi",
+    "vi": [
+     "照"
+    ],
+    "giai": "Tấm gương trên bồn rửa mặt. Soi gương là 照镜子 (zhào jìngzi). Trước buổi phỏng vấn, Lý Văn 在镜子前把自我介绍练一练."
+   },
+   {
+    "src": "/images/hsk4v3/bai-15/anh/tin-nhan.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "短信",
+    "py": "duǎnxìn",
+    "vn": "tin nhắn (điện thoại)",
+    "vi": [
+     "发"
+    ],
+    "giai": "Tin nhắn trên điện thoại. Gửi tin nhắn là 发短信; nhận tin nhắn là 收到短信 — Lý Văn 收到一条短信, biết mình đã qua vòng phỏng vấn."
+   },
+   {
+    "src": "/images/hsk4v3/bai-15/anh/tiem-cat-toc.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "理发",
+    "py": "lǐfà",
+    "vn": "cắt tóc",
+    "vi": [
+     "店"
+    ],
+    "giai": "Tiệm cắt tóc với ghế xoay và gương lớn. Cắt tóc là 理发, tiệm cắt tóc là 理发店. Trước buổi phỏng vấn, Lý Văn 去理发店把头发理了理."
+   },
+   {
+    "src": "/images/hsk4v3/bai-15/anh/dien-don.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "填写",
+    "py": "tiánxiě",
+    "vn": "điền (vào mẫu, đơn)",
+    "vi": [
+     "表格"
+    ],
+    "giai": "Một tờ đơn còn trống. 填写表格 = điền vào mẫu đơn; ứng tuyển online cũng phải 填写个人信息 (điền thông tin cá nhân)."
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-15/anh/guong.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "照镜子 · soi gương"
+    },
+    {
+     "src": "/images/hsk4v3/bai-15/anh/tiem-cat-toc.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "理发店 · tiệm cắt tóc"
+    }
+   ],
+   "tu": [
+    {
+     "i": 24,
+     "zh": "镜子",
+     "py": "jìngzi",
+     "pos": "Danh từ",
+     "vn": "gương soi",
+     "hv": "kính tử",
+     "cum": [
+      {
+       "zh": "照镜子",
+       "py": "zhào jìngzi",
+       "vn": "soi gương"
+      },
+      {
+       "zh": "在镜子前",
+       "py": "zài jìngzi qián",
+       "vn": "trước gương"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "她出门前总是要照照镜子。",
+       "py": "Tā chūmén qián zǒngshì yào zhàozhao jìngzi.",
+       "vn": "Trước khi ra ngoài cô ấy luôn soi gương một chút."
+      },
+      {
+       "zh": "镜子里的我看起来有点儿累，昨天晚上没睡好。",
+       "py": "Jìngzi lǐ de wǒ kànqǐlai yǒudiǎnr lèi, zuótiān wǎnshang méi shuìhǎo.",
+       "vn": "Tôi trong gương trông hơi mệt, tối qua ngủ không ngon."
+      }
+     ]
+    },
+    {
+     "i": 23,
+     "zh": "理发",
+     "py": "lǐfà",
+     "pos": "Động từ",
+     "vn": "cắt tóc",
+     "hv": "lý phát",
+     "cum": [
+      {
+       "zh": "理发店",
+       "py": "lǐfàdiàn",
+       "vn": "tiệm cắt tóc"
+      },
+      {
+       "zh": "理发师",
+       "py": "lǐfàshī",
+       "vn": "thợ cắt tóc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "下午我去理发，你想跟我一起去吗？",
+       "py": "Xiàwǔ wǒ qù lǐfà, nǐ xiǎng gēn wǒ yìqǐ qù ma?",
+       "vn": "Chiều tôi đi cắt tóc, bạn muốn đi cùng không?"
+      },
+      {
+       "zh": "头发太长了，周末我得去理发。",
+       "py": "Tóufa tài cháng le, zhōumò wǒ děi qù lǐfà.",
+       "vn": "Tóc dài quá rồi, cuối tuần tôi phải đi cắt tóc."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-15/anh/tin-nhan.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "收到短信 · nhận được tin nhắn"
+    }
+   ],
+   "tu": [
+    {
+     "i": 20,
+     "zh": "短信",
+     "py": "duǎnxìn",
+     "pos": "Danh từ",
+     "vn": "tin nhắn (điện thoại)",
+     "hv": "đoản tín",
+     "cum": [
+      {
+       "zh": "收到短信",
+       "py": "shōudào duǎnxìn",
+       "vn": "nhận được tin nhắn"
+      },
+      {
+       "zh": "回短信",
+       "py": "huí duǎnxìn",
+       "vn": "trả lời tin nhắn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "到了以后给我发个短信，我就放心了。",
+       "py": "Dào le yǐhòu gěi wǒ fā gè duǎnxìn, wǒ jiù fàngxīn le.",
+       "vn": "Đến nơi thì nhắn tin cho mình, mình mới yên tâm."
+      },
+      {
+       "zh": "现在大家都用手机聊天儿，很少发短信了。",
+       "py": "Xiànzài dàjiā dōu yòng shǒujī liáotiānr, hěn shǎo fā duǎnxìn le.",
+       "vn": "Giờ mọi người đều nhắn tin bằng ứng dụng trên điện thoại, ít khi gửi tin nhắn SMS nữa."
+      }
+     ]
+    },
+    {
+     "i": 9,
+     "zh": "消息",
+     "py": "xiāoxi",
+     "pos": "Danh từ",
+     "vn": "tin, tin tức",
+     "hv": "tiêu tức",
+     "cum": [
+      {
+       "zh": "好消息",
+       "py": "hǎo xiāoxi",
+       "vn": "tin tốt"
+      },
+      {
+       "zh": "收到消息",
+       "py": "shōudào xiāoxi",
+       "vn": "nhận được tin"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我已经等了好几天了，还是没有收到他的消息。",
+       "py": "Wǒ yǐjīng děng le hǎojǐ tiān le, háishi méiyǒu shōudào tā de xiāoxi.",
+       "vn": "Tôi đã đợi mấy ngày rồi mà vẫn chưa nhận được tin của anh ấy."
+      },
+      {
+       "zh": "告诉你一个好消息：我通过HSK四级考试了！",
+       "py": "Gàosu nǐ yí gè hǎo xiāoxi: wǒ tōngguò HSK sì jí kǎoshì le!",
+       "vn": "Báo bạn một tin vui: mình đã thi đỗ HSK cấp 4 rồi!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 21,
+     "zh": "激动",
+     "py": "jīdòng",
+     "pos": "Tính từ / Động từ",
+     "vn": "xúc động, phấn khích; làm xúc động",
+     "hv": "kích động",
+     "cum": [
+      {
+       "zh": "非常激动",
+       "py": "fēicháng jīdòng",
+       "vn": "vô cùng xúc động"
+      },
+      {
+       "zh": "激动得哭了",
+       "py": "jīdòng de kū le",
+       "vn": "xúc động đến phát khóc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "是的，我激动得昨天晚上都没睡好。",
+       "py": "Shì de, wǒ jīdòng de zuótiān wǎnshang dōu méi shuìhǎo.",
+       "vn": "Đúng vậy, tôi phấn khích đến mức tối qua ngủ cũng không ngon."
+      },
+      {
+       "zh": "第一次在电视上看到自己，他激动极了。",
+       "py": "Dì yí cì zài diànshì shàng kàndào zìjǐ, tā jīdòng jí le.",
+       "vn": "Lần đầu thấy mình trên tivi, anh ấy xúc động vô cùng."
+      }
+     ]
+    },
+    {
+     "i": 22,
+     "zh": "扔",
+     "py": "rēng",
+     "pos": "Động từ",
+     "vn": "ném, quăng; vứt (bỏ)",
+     "hv": "nhưng",
+     "cum": [
+      {
+       "zh": "扔掉",
+       "py": "rēngdiào",
+       "vn": "vứt đi"
+      },
+      {
+       "zh": "扔球",
+       "py": "rēng qiú",
+       "vn": "ném bóng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "别把垃圾扔在地上，扔到垃圾桶里吧。",
+       "py": "Bié bǎ lājī rēng zài dìshang, rēngdào lājītǒng lǐ ba.",
+       "vn": "Đừng vứt rác ra đất, vứt vào thùng rác đi."
+      },
+      {
+       "zh": "这些旧衣服还能穿，别扔掉，送给需要的人吧。",
+       "py": "Zhèxiē jiù yīfu hái néng chuān, bié rēngdiào, sònggěi xūyào de rén ba.",
+       "vn": "Mấy bộ quần áo cũ này vẫn mặc được, đừng vứt đi, tặng cho người cần đi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-15/anh/dien-don.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "填写表格 · điền đơn"
+    }
+   ],
+   "tu": [
+    {
+     "i": 10,
+     "zh": "报名",
+     "py": "bàomíng",
+     "pos": "Động từ",
+     "vn": "đăng ký (tham gia)",
+     "hv": "báo danh",
+     "cum": [
+      {
+       "zh": "网上报名",
+       "py": "wǎngshang bàomíng",
+       "vn": "đăng ký trên mạng"
+      },
+      {
+       "zh": "报名参加",
+       "py": "bàomíng cānjiā",
+       "vn": "đăng ký tham gia"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我已经报名参加HSK四级考试了。",
+       "py": "Wǒ yǐjīng bàomíng cānjiā HSK sì jí kǎoshì le.",
+       "vn": "Tôi đã đăng ký thi HSK cấp 4 rồi."
+      },
+      {
+       "zh": "这次比赛的报名时间是下周一到周五。",
+       "py": "Zhè cì bǐsài de bàomíng shíjiān shì xià zhōuyī dào zhōuwǔ.",
+       "vn": "Thời gian đăng ký cuộc thi lần này là từ thứ Hai đến thứ Sáu tuần sau."
+      }
+     ]
+    },
+    {
+     "i": 11,
+     "zh": "填写",
+     "py": "tiánxiě",
+     "pos": "Động từ",
+     "vn": "điền (vào mẫu, đơn)",
+     "hv": "điền tả",
+     "cum": [
+      {
+       "zh": "填写表格",
+       "py": "tiánxiě biǎogé",
+       "vn": "điền bảng biểu"
+      },
+      {
+       "zh": "填写清楚",
+       "py": "tiánxiě qīngchu",
+       "vn": "điền rõ ràng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "请大家先填写这张表，然后交给我。",
+       "py": "Qǐng dàjiā xiān tiánxiě zhè zhāng biǎo, ránhòu jiāogěi wǒ.",
+       "vn": "Mời mọi người điền vào bảng này trước rồi nộp cho tôi."
+      },
+      {
+       "zh": "填写电话号码的时候一定要仔细，千万别写错了。",
+       "py": "Tiánxiě diànhuà hàomǎ de shíhou yídìng yào zǐxì, qiānwàn bié xiěcuò le.",
+       "vn": "Khi điền số điện thoại nhất định phải cẩn thận, tuyệt đối đừng viết sai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 12,
+     "zh": "笔试",
+     "py": "bǐshì",
+     "pos": "Động từ",
+     "vn": "thi viết",
+     "hv": "bút thí",
+     "cum": [
+      {
+       "zh": "参加笔试",
+       "py": "cānjiā bǐshì",
+       "vn": "dự thi viết"
+      },
+      {
+       "zh": "通过笔试",
+       "py": "tōngguò bǐshì",
+       "vn": "qua vòng thi viết"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这次笔试考得不太好，我有点儿担心。",
+       "py": "Zhè cì bǐshì kǎo de bú tài hǎo, wǒ yǒudiǎnr dānxīn.",
+       "vn": "Lần thi viết này làm không tốt lắm, tôi hơi lo."
+      },
+      {
+       "zh": "笔试一共两个小时，我提前二十分钟就答完了。",
+       "py": "Bǐshì yígòng liǎng gè xiǎoshí, wǒ tíqián èrshí fēnzhōng jiù dá wán le.",
+       "vn": "Bài thi viết tổng cộng hai tiếng, tôi làm xong sớm hai mươi phút."
+      }
+     ]
+    },
+    {
+     "i": 14,
+     "zh": "答",
+     "py": "dá",
+     "pos": "Động từ",
+     "vn": "trả lời, làm bài",
+     "hv": "đáp",
+     "cum": [
+      {
+       "zh": "答题",
+       "py": "dátí",
+       "vn": "làm bài, trả lời câu hỏi"
+      },
+      {
+       "zh": "答错",
+       "py": "dá cuò",
+       "vn": "trả lời sai"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这道题太难了，我没答出来。",
+       "py": "Zhè dào tí tài nán le, wǒ méi dá chūlai.",
+       "vn": "Câu này khó quá, tôi không trả lời ra được."
+      },
+      {
+       "zh": "老师的问题，他一个也没答对。",
+       "py": "Lǎoshī de wèntí, tā yí gè yě méi dá duì.",
+       "vn": "Câu hỏi của thầy, cậu ấy không trả lời đúng câu nào."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 13,
+     "zh": "面试",
+     "py": "miànshì",
+     "pos": "Động từ",
+     "vn": "phỏng vấn, thi vấn đáp",
+     "hv": "diện thí",
+     "cum": [
+      {
+       "zh": "去面试",
+       "py": "qù miànshì",
+       "vn": "đi phỏng vấn"
+      },
+      {
+       "zh": "通过面试",
+       "py": "tōngguò miànshì",
+       "vn": "qua vòng phỏng vấn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你觉得面试的时候需要注意哪些方面？",
+       "py": "Nǐ juéde miànshì de shíhou xūyào zhùyì nǎxiē fāngmiàn?",
+       "vn": "Bạn thấy khi phỏng vấn cần chú ý những mặt nào?"
+      },
+      {
+       "zh": "明天去面试，你最好穿得正式一点儿。",
+       "py": "Míngtiān qù miànshì, nǐ zuìhǎo chuān de zhèngshì yìdiǎnr.",
+       "vn": "Mai đi phỏng vấn, tốt nhất bạn nên ăn mặc trang trọng một chút."
+      }
+     ]
+    },
+    {
+     "i": 25,
+     "zh": "自我",
+     "py": "zìwǒ",
+     "pos": "Đại từ",
+     "vn": "bản thân, tự (mình)",
+     "hv": "tự ngã",
+     "cum": [
+      {
+       "zh": "自我介绍",
+       "py": "zìwǒ jièshào",
+       "vn": "tự giới thiệu"
+      },
+      {
+       "zh": "自我管理",
+       "py": "zìwǒ guǎnlǐ",
+       "vn": "tự quản lý"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "请先做一个简单的自我介绍吧。",
+       "py": "Qǐng xiān zuò yí gè jiǎndān de zìwǒ jièshào ba.",
+       "vn": "Mời bạn tự giới thiệu ngắn gọn trước nhé."
+      },
+      {
+       "zh": "新同学来了，老师让她先做个自我介绍。",
+       "py": "Xīn tóngxué lái le, lǎoshī ràng tā xiān zuò gè zìwǒ jièshào.",
+       "vn": "Có bạn mới đến, cô giáo bảo bạn ấy tự giới thiệu trước."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 2,
+     "zh": "应聘",
+     "py": "yìngpìn",
+     "pos": "Động từ",
+     "vn": "ứng tuyển, dự tuyển (xin việc)",
+     "hv": "ứng sính",
+     "cum": [
+      {
+       "zh": "应聘工作",
+       "py": "yìngpìn gōngzuò",
+       "vn": "ứng tuyển việc làm"
+      },
+      {
+       "zh": "应聘成功",
+       "py": "yìngpìn chénggōng",
+       "vn": "ứng tuyển thành công"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他去那家公司应聘翻译，下周就去面试。",
+       "py": "Tā qù nà jiā gōngsī yìngpìn fānyì, xià zhōu jiù qù miànshì.",
+       "vn": "Anh ấy ứng tuyển vị trí phiên dịch ở công ty đó, tuần sau đi phỏng vấn."
+      },
+      {
+       "zh": "这次来应聘的人很多，我有点儿担心。",
+       "py": "Zhè cì lái yìngpìn de rén hěn duō, wǒ yǒudiǎnr dānxīn.",
+       "vn": "Lần này người đến ứng tuyển rất đông, tôi hơi lo."
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "zh": "招聘",
+     "py": "zhāopìn",
+     "pos": "Động từ",
+     "vn": "tuyển dụng, tuyển người",
+     "hv": "chiêu sính",
+     "cum": [
+      {
+       "zh": "招聘信息",
+       "py": "zhāopìn xìnxī",
+       "vn": "thông tin tuyển dụng"
+      },
+      {
+       "zh": "招聘会",
+       "py": "zhāopìnhuì",
+       "vn": "hội chợ việc làm"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "学校下周有一个招聘会，很多公司都会来招聘。",
+       "py": "Xuéxiào xià zhōu yǒu yí gè zhāopìnhuì, hěn duō gōngsī dōu huì lái zhāopìn.",
+       "vn": "Tuần sau trường có hội chợ việc làm, nhiều công ty sẽ đến tuyển người."
+      },
+      {
+       "zh": "我们饭馆正在招聘服务员，你有朋友想来吗？",
+       "py": "Wǒmen fànguǎn zhèngzài zhāopìn fúwùyuán, nǐ yǒu péngyou xiǎng lái ma?",
+       "vn": "Nhà hàng chúng tôi đang tuyển nhân viên phục vụ, bạn có người quen muốn đến không?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 4,
+     "zh": "实习",
+     "py": "shíxí",
+     "pos": "Động từ",
+     "vn": "thực tập",
+     "hv": "thực tập",
+     "cum": [
+      {
+       "zh": "去公司实习",
+       "py": "qù gōngsī shíxí",
+       "vn": "đến công ty thực tập"
+      },
+      {
+       "zh": "实习机会",
+       "py": "shíxí jīhuì",
+       "vn": "cơ hội thực tập"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你以前实习过吗？是在哪儿实习的？",
+       "py": "Nǐ yǐqián shíxí guò ma? Shì zài nǎr shíxí de?",
+       "vn": "Trước đây bạn thực tập chưa? Thực tập ở đâu?"
+      },
+      {
+       "zh": "在医院实习的那三个月，我学到了很多书上没有的东西。",
+       "py": "Zài yīyuàn shíxí de nà sān gè yuè, wǒ xuédào le hěn duō shū shàng méiyǒu de dōngxi.",
+       "vn": "Ba tháng thực tập ở bệnh viện, tôi học được nhiều điều không có trong sách."
+      }
+     ]
+    },
+    {
+     "i": 8,
+     "zh": "经历",
+     "py": "jīnglì",
+     "pos": "Danh từ / Động từ",
+     "vn": "trải nghiệm, những việc đã trải qua; trải qua",
+     "hv": "kinh lịch",
+     "cum": [
+      {
+       "zh": "工作经历",
+       "py": "gōngzuò jīnglì",
+       "vn": "quá trình làm việc"
+      },
+      {
+       "zh": "学习经历",
+       "py": "xuéxí jīnglì",
+       "vn": "quá trình học tập"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这几年，他经历了很多困难，也变得更成熟了。",
+       "py": "Zhè jǐ nián, tā jīnglì le hěn duō kùnnan, yě biànde gèng chéngshú le.",
+       "vn": "Mấy năm nay anh ấy trải qua nhiều khó khăn, cũng trở nên chín chắn hơn."
+      },
+      {
+       "zh": "那次一个人去旅游的经历，我到现在还记得。",
+       "py": "Nà cì yí gè rén qù lǚyóu de jīnglì, wǒ dào xiànzài hái jìde.",
+       "vn": "Trải nghiệm một mình đi du lịch lần đó, đến giờ tôi vẫn còn nhớ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 1,
+     "zh": "医药",
+     "py": "yīyào",
+     "pos": "Danh từ",
+     "vn": "y dược, thuốc men",
+     "hv": "y dược",
+     "cum": [
+      {
+       "zh": "医药公司",
+       "py": "yīyào gōngsī",
+       "vn": "công ty dược"
+      },
+      {
+       "zh": "医药专业",
+       "py": "yīyào zhuānyè",
+       "vn": "ngành y dược"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "她是学医药的，毕业后想去医院工作。",
+       "py": "Tā shì xué yīyào de, bìyè hòu xiǎng qù yīyuàn gōngzuò.",
+       "vn": "Cô ấy học ngành y dược, tốt nghiệp xong muốn làm ở bệnh viện."
+      },
+      {
+       "zh": "我姐姐在一家医药公司工作，经常出差。",
+       "py": "Wǒ jiějie zài yì jiā yīyào gōngsī gōngzuò, jīngcháng chūchāi.",
+       "vn": "Chị tôi làm ở một công ty dược, thường xuyên đi công tác."
+      }
+     ]
+    },
+    {
+     "i": 28,
+     "zh": "工厂",
+     "py": "gōngchǎng",
+     "pos": "Danh từ",
+     "vn": "nhà máy, xưởng",
+     "hv": "công xưởng",
+     "cum": [
+      {
+       "zh": "汽车工厂",
+       "py": "qìchē gōngchǎng",
+       "vn": "nhà máy ô tô"
+      },
+      {
+       "zh": "在工厂上班",
+       "py": "zài gōngchǎng shàngbān",
+       "vn": "đi làm ở nhà máy"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这家工厂有三百多个工人。",
+       "py": "Zhè jiā gōngchǎng yǒu sānbǎi duō gè gōngrén.",
+       "vn": "Nhà máy này có hơn ba trăm công nhân."
+      },
+      {
+       "zh": "这家工厂主要做自行车，每年卖到很多国家。",
+       "py": "Zhè jiā gōngchǎng zhǔyào zuò zìxíngchē, měinián mài dào hěn duō guójiā.",
+       "vn": "Nhà máy này chủ yếu sản xuất xe đạp, mỗi năm bán sang nhiều nước."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 15,
+     "zh": "由",
+     "py": "yóu",
+     "pos": "Giới từ",
+     "vn": "do (ai làm)",
+     "hv": "do",
+     "cum": [
+      {
+       "zh": "由我来负责",
+       "py": "yóu wǒ lái fùzé",
+       "vn": "do tôi phụ trách"
+      },
+      {
+       "zh": "由学校举办",
+       "py": "yóu xuéxiào jǔbàn",
+       "vn": "do trường tổ chức"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这次活动是由他们公司来安排的。",
+       "py": "Zhè cì huódòng shì yóu tāmen gōngsī lái ānpái de.",
+       "vn": "Hoạt động lần này do công ty họ sắp xếp."
+      },
+      {
+       "zh": "这件事由你决定吧，我听你的。",
+       "py": "Zhè jiàn shì yóu nǐ juédìng ba, wǒ tīng nǐ de.",
+       "vn": "Việc này do bạn quyết định đi, tôi nghe theo bạn."
+      }
+     ]
+    },
+    {
+     "i": 16,
+     "zh": "部门",
+     "py": "bùmén",
+     "pos": "Danh từ",
+     "vn": "bộ phận, phòng ban",
+     "hv": "bộ môn",
+     "cum": [
+      {
+       "zh": "部门经理",
+       "py": "bùmén jīnglǐ",
+       "vn": "trưởng phòng"
+      },
+      {
+       "zh": "不同部门",
+       "py": "bùtóng bùmén",
+       "vn": "các phòng ban khác nhau"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你在公司哪个部门工作？",
+       "py": "Nǐ zài gōngsī nǎge bùmén gōngzuò?",
+       "vn": "Bạn làm ở phòng ban nào của công ty?"
+      },
+      {
+       "zh": "我刚来公司，还不太熟悉各个部门的同事。",
+       "py": "Wǒ gāng lái gōngsī, hái bú tài shúxi gège bùmén de tóngshì.",
+       "vn": "Tôi mới vào công ty, vẫn chưa quen lắm đồng nghiệp ở các phòng ban."
+      }
+     ]
+    },
+    {
+     "i": 17,
+     "zh": "负责人",
+     "py": "fùzérén",
+     "pos": "Danh từ",
+     "vn": "người phụ trách",
+     "hv": "phụ trách nhân",
+     "cum": [
+      {
+       "zh": "找负责人",
+       "py": "zhǎo fùzérén",
+       "vn": "tìm người phụ trách"
+      },
+      {
+       "zh": "跟负责人联系",
+       "py": "gēn fùzérén liánxì",
+       "vn": "liên hệ người phụ trách"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这次活动的负责人是王老师。",
+       "py": "Zhè cì huódòng de fùzérén shì Wáng lǎoshī.",
+       "vn": "Người phụ trách hoạt động lần này là thầy Vương."
+      },
+      {
+       "zh": "活动负责人让我们八点以前到。",
+       "py": "Huódòng fùzérén ràng wǒmen bā diǎn yǐqián dào.",
+       "vn": "Người phụ trách hoạt động bảo chúng tôi đến trước tám giờ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 18,
+     "zh": "不论",
+     "py": "búlùn",
+     "pos": "Liên từ",
+     "vn": "bất kể, bất luận, dù",
+     "hv": "bất luận",
+     "cum": [
+      {
+       "zh": "不论什么时候",
+       "py": "búlùn shénme shíhou",
+       "vn": "bất kể lúc nào"
+      },
+      {
+       "zh": "不论是谁",
+       "py": "búlùn shì shuí",
+       "vn": "bất kể là ai"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "不论刮风还是下雨，他每天都去跑步。",
+       "py": "Búlùn guāfēng háishi xiàyǔ, tā měitiān dōu qù pǎobù.",
+       "vn": "Bất kể trời gió hay mưa, ngày nào anh ấy cũng đi chạy bộ."
+      },
+      {
+       "zh": "不论多忙，他每天都会留出时间陪孩子。",
+       "py": "Búlùn duō máng, tā měitiān dōu huì liúchū shíjiān péi háizi.",
+       "vn": "Bất kể bận đến đâu, ngày nào anh ấy cũng dành thời gian ở bên con."
+      }
+     ]
+    },
+    {
+     "i": 19,
+     "zh": "肯定",
+     "py": "kěndìng",
+     "pos": "Phó từ / Tính từ",
+     "vn": "chắc chắn, nhất định; khẳng định",
+     "hv": "khẳng định",
+     "cum": [
+      {
+       "zh": "肯定会",
+       "py": "kěndìng huì",
+       "vn": "chắc chắn sẽ"
+      },
+      {
+       "zh": "肯定没问题",
+       "py": "kěndìng méi wèntí",
+       "vn": "chắc chắn không vấn đề gì"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他今天没来上课，肯定是生病了。",
+       "py": "Tā jīntiān méi lái shàngkè, kěndìng shì shēngbìng le.",
+       "vn": "Hôm nay cậu ấy không đi học, chắc chắn là bị ốm rồi."
+      },
+      {
+       "zh": "你这么努力，这次考试肯定没问题。",
+       "py": "Nǐ zhème nǔlì, zhè cì kǎoshì kěndìng méi wèntí.",
+       "vn": "Bạn chăm chỉ như vậy, kỳ thi lần này chắc chắn không có vấn đề gì."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 26,
+     "zh": "能够",
+     "py": "nénggòu",
+     "pos": "Động từ",
+     "vn": "có thể, có khả năng",
+     "hv": "năng cấu",
+     "cum": [
+      {
+       "zh": "能够完成",
+       "py": "nénggòu wánchéng",
+       "vn": "có thể hoàn thành"
+      },
+      {
+       "zh": "能够理解",
+       "py": "nénggòu lǐjiě",
+       "vn": "có thể hiểu"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我已经能够和中国朋友进行简单交流了。",
+       "py": "Wǒ yǐjīng nénggòu hé Zhōngguó péngyou jìnxíng jiǎndān jiāoliú le.",
+       "vn": "Tôi đã có thể giao tiếp đơn giản với bạn Trung Quốc rồi."
+      },
+      {
+       "zh": "我希望明年能够去中国留学。",
+       "py": "Wǒ xīwàng míngnián nénggòu qù Zhōngguó liúxué.",
+       "vn": "Tôi hy vọng năm sau có thể sang Trung Quốc du học."
+      }
+     ]
+    },
+    {
+     "i": 27,
+     "zh": "运用",
+     "py": "yùnyòng",
+     "pos": "Động từ",
+     "vn": "vận dụng, sử dụng",
+     "hv": "vận dụng",
+     "cum": [
+      {
+       "zh": "运用知识",
+       "py": "yùnyòng zhīshi",
+       "vn": "vận dụng kiến thức"
+      },
+      {
+       "zh": "运用到工作中",
+       "py": "yùnyòng dào gōngzuò zhōng",
+       "vn": "vận dụng vào công việc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "学了语法，还要多在生活中运用。",
+       "py": "Xué le yǔfǎ, hái yào duō zài shēnghuó zhōng yùnyòng.",
+       "vn": "Học ngữ pháp rồi còn phải vận dụng nhiều trong cuộc sống."
+      },
+      {
+       "zh": "学过的生词要多运用，才能真正记住。",
+       "py": "Xué guò de shēngcí yào duō yùnyòng, cáinéng zhēnzhèng jìzhù.",
+       "vn": "Từ mới đã học phải vận dụng nhiều thì mới thực sự nhớ được."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 29,
+     "zh": "规定",
+     "py": "guīdìng",
+     "pos": "Danh từ / Động từ",
+     "vn": "quy định",
+     "hv": "quy định",
+     "cum": [
+      {
+       "zh": "公司规定",
+       "py": "gōngsī guīdìng",
+       "vn": "công ty quy định"
+      },
+      {
+       "zh": "按照规定",
+       "py": "ànzhào guīdìng",
+       "vn": "theo quy định"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "学校规定，上课的时候不能玩手机。",
+       "py": "Xuéxiào guīdìng, shàngkè de shíhou bù néng wán shǒujī.",
+       "vn": "Trường quy định khi lên lớp không được chơi điện thoại."
+      },
+      {
+       "zh": "按照规定，进教室以前要先把手机交给老师。",
+       "py": "Ànzhào guīdìng, jìn jiàoshì yǐqián yào xiān bǎ shǒujī jiāogěi lǎoshī.",
+       "vn": "Theo quy định, trước khi vào phòng phải nộp điện thoại cho thầy cô."
+      }
+     ]
+    },
+    {
+     "i": 6,
+     "zh": "单位",
+     "py": "dānwèi",
+     "pos": "Danh từ",
+     "vn": "đơn vị, cơ quan (nơi làm việc)",
+     "hv": "đơn vị",
+     "cum": [
+      {
+       "zh": "工作单位",
+       "py": "gōngzuò dānwèi",
+       "vn": "nơi làm việc"
+      },
+      {
+       "zh": "单位领导",
+       "py": "dānwèi lǐngdǎo",
+       "vn": "lãnh đạo cơ quan"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我们单位离家很近，我每天骑车上班。",
+       "py": "Wǒmen dānwèi lí jiā hěn jìn, wǒ měitiān qíchē shàngbān.",
+       "vn": "Cơ quan tôi gần nhà, ngày nào tôi cũng đạp xe đi làm."
+      },
+      {
+       "zh": "他们单位每年都安排大家去旅游一次。",
+       "py": "Tāmen dānwèi měinián dōu ānpái dàjiā qù lǚyóu yí cì.",
+       "vn": "Cơ quan anh ấy năm nào cũng tổ chức cho mọi người đi du lịch một lần."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 30,
+     "zh": "课堂",
+     "py": "kètáng",
+     "pos": "Danh từ",
+     "vn": "lớp học, giờ học trên lớp",
+     "hv": "khóa đường",
+     "cum": [
+      {
+       "zh": "课堂上",
+       "py": "kètáng shàng",
+       "vn": "trên lớp"
+      },
+      {
+       "zh": "课堂练习",
+       "py": "kètáng liànxí",
+       "vn": "bài tập trên lớp"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "王老师的课堂特别活跃，大家都很喜欢。",
+       "py": "Wáng lǎoshī de kètáng tèbié huóyuè, dàjiā dōu hěn xǐhuan.",
+       "vn": "Giờ học của thầy Vương rất sôi nổi, ai cũng thích."
+      },
+      {
+       "zh": "课堂上不明白的地方，下课后可以去问老师。",
+       "py": "Kètáng shàng bù míngbai de dìfang, xià kèhòu kěyǐ qù wèn lǎoshī.",
+       "vn": "Chỗ nào trên lớp chưa hiểu, tan học có thể đi hỏi thầy cô."
+      }
+     ]
+    },
+    {
+     "i": 31,
+     "zh": "完全",
+     "py": "wánquán",
+     "pos": "Phó từ / Tính từ",
+     "vn": "hoàn toàn; đầy đủ, trọn vẹn",
+     "hv": "hoàn toàn",
+     "cum": [
+      {
+       "zh": "完全不同",
+       "py": "wánquán bùtóng",
+       "vn": "hoàn toàn khác"
+      },
+      {
+       "zh": "完全明白",
+       "py": "wánquán míngbai",
+       "vn": "hiểu hoàn toàn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他说什么我完全听不懂。",
+       "py": "Tā shuō shénme wǒ wánquán tīngbudǒng.",
+       "vn": "Anh ấy nói gì tôi hoàn toàn nghe không hiểu."
+      },
+      {
+       "zh": "这两个字看起来差不多，意思完全不同。",
+       "py": "Zhè liǎng gè zì kànqǐlai chàbuduō, yìsi wánquán bùtóng.",
+       "vn": "Hai chữ này trông gần giống nhau, nhưng ý nghĩa hoàn toàn khác."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 32,
+     "zh": "例如",
+     "py": "lìrú",
+     "pos": "Động từ",
+     "vn": "ví dụ như, chẳng hạn",
+     "hv": "lệ như",
+     "cum": [
+      {
+       "zh": "例如：……",
+       "py": "lìrú:……",
+       "vn": "ví dụ: …"
+      },
+      {
+       "zh": "例如北京、上海",
+       "py": "lìrú Běijīng, Shànghǎi",
+       "vn": "chẳng hạn Bắc Kinh, Thượng Hải"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我喜欢很多运动，例如游泳、跑步和打篮球。",
+       "py": "Wǒ xǐhuan hěn duō yùndòng, lìrú yóuyǒng, pǎobù hé dǎ lánqiú.",
+       "vn": "Tôi thích nhiều môn thể thao, chẳng hạn như bơi, chạy bộ và chơi bóng rổ."
+      },
+      {
+       "zh": "这个城市有很多有名的小吃，例如饺子、面条什么的。",
+       "py": "Zhège chéngshì yǒu hěn duō yǒumíng de xiǎochī, lìrú jiǎozi, miàntiáo shénme de.",
+       "vn": "Thành phố này có nhiều món ăn vặt nổi tiếng, ví dụ như sủi cảo, mì sợi chẳng hạn."
+      }
+     ]
+    },
+    {
+     "i": 33,
+     "zh": "不如",
+     "py": "bùrú",
+     "pos": "Động từ",
+     "vn": "không bằng; chi bằng",
+     "hv": "bất như",
+     "cum": [
+      {
+       "zh": "不如以前",
+       "py": "bùrú yǐqián",
+       "vn": "không bằng trước đây"
+      },
+      {
+       "zh": "不如去问问",
+       "py": "bùrú qù wènwen",
+       "vn": "chi bằng đi hỏi thử"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这家店不如那家店环境好。",
+       "py": "Zhè jiā diàn bùrú nà jiā diàn huánjìng hǎo.",
+       "vn": "Cửa hàng này môi trường không tốt bằng cửa hàng kia."
+      },
+      {
+       "zh": "外面下雨了，我们不如在家看电影吧。",
+       "py": "Wàimian xiàyǔ le, wǒmen bùrú zài jiā kàn diànyǐng ba.",
+       "vn": "Bên ngoài mưa rồi, chi bằng chúng ta ở nhà xem phim đi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 34,
+     "zh": "细节",
+     "py": "xìjié",
+     "pos": "Danh từ",
+     "vn": "chi tiết",
+     "hv": "tế tiết",
+     "cum": [
+      {
+       "zh": "注意细节",
+       "py": "zhùyì xìjié",
+       "vn": "chú ý chi tiết"
+      },
+      {
+       "zh": "细节问题",
+       "py": "xìjié wèntí",
+       "vn": "vấn đề chi tiết"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "面试的时候，穿衣服、说话这些细节都很重要。",
+       "py": "Miànshì de shíhou, chuān yīfu, shuōhuà zhèxiē xìjié dōu hěn zhòngyào.",
+       "vn": "Khi phỏng vấn, những chi tiết như ăn mặc, nói năng đều rất quan trọng."
+      },
+      {
+       "zh": "做菜的时候，什么时候放鸡蛋这样的细节也很重要。",
+       "py": "Zuò cài de shíhou, shénme shíhou fàng jīdàn zhèyàng de xìjié yě hěn zhòngyào.",
+       "vn": "Khi nấu ăn, những chi tiết như lúc nào cho trứng vào cũng rất quan trọng."
+      }
+     ]
+    },
+    {
+     "i": 35,
+     "zh": "答案",
+     "py": "dá'àn",
+     "pos": "Danh từ",
+     "vn": "đáp án, lời giải",
+     "hv": "đáp án",
+     "cum": [
+      {
+       "zh": "正确答案",
+       "py": "zhèngquè dá'àn",
+       "vn": "đáp án đúng"
+      },
+      {
+       "zh": "找到答案",
+       "py": "zhǎodào dá'àn",
+       "vn": "tìm ra đáp án"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你知道这道题的答案吗？",
+       "py": "Nǐ zhīdao zhè dào tí de dá'àn ma?",
+       "vn": "Bạn biết đáp án câu này không?"
+      },
+      {
+       "zh": "先自己想一想，别马上看答案。",
+       "py": "Xiān zìjǐ xiǎng yi xiǎng, bié mǎshàng kàn dá'àn.",
+       "vn": "Tự suy nghĩ trước đã, đừng xem đáp án ngay."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 36,
+     "zh": "职业",
+     "py": "zhíyè",
+     "pos": "Danh từ",
+     "vn": "nghề nghiệp",
+     "hv": "chức nghiệp",
+     "cum": [
+      {
+       "zh": "选择职业",
+       "py": "xuǎnzé zhíyè",
+       "vn": "chọn nghề"
+      },
+      {
+       "zh": "职业方向",
+       "py": "zhíyè fāngxiàng",
+       "vn": "định hướng nghề nghiệp"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你对自己的职业发展有什么打算？",
+       "py": "Nǐ duì zìjǐ de zhíyè fāzhǎn yǒu shénme dǎsuàn?",
+       "vn": "Bạn có dự định gì cho sự phát triển nghề nghiệp của mình?"
+      },
+      {
+       "zh": "医生是一个让人尊重的职业。",
+       "py": "Yīshēng shì yí gè ràng rén zūnzhòng de zhíyè.",
+       "vn": "Bác sĩ là một nghề được mọi người tôn trọng."
+      }
+     ]
+    },
+    {
+     "i": 7,
+     "zh": "毕业生",
+     "py": "bìyèshēng",
+     "pos": "Danh từ",
+     "vn": "sinh viên tốt nghiệp, người mới ra trường",
+     "hv": "tất nghiệp sinh",
+     "cum": [
+      {
+       "zh": "大学毕业生",
+       "py": "dàxué bìyèshēng",
+       "vn": "sinh viên tốt nghiệp đại học"
+      },
+      {
+       "zh": "毕业生找工作",
+       "py": "bìyèshēng zhǎo gōngzuò",
+       "vn": "người mới ra trường tìm việc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "今年的大学毕业生比去年多了不少。",
+       "py": "Jīnnián de dàxué bìyèshēng bǐ qùnián duō le bùshǎo.",
+       "vn": "Sinh viên tốt nghiệp năm nay nhiều hơn năm ngoái không ít."
+      },
+      {
+       "zh": "每年六月，很多毕业生都忙着找工作。",
+       "py": "Měinián liùyuè, hěn duō bìyèshēng dōu máng zhe zhǎo gōngzuò.",
+       "vn": "Tháng Sáu hằng năm, nhiều sinh viên tốt nghiệp đều bận rộn tìm việc."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 5,
+     "zh": "考虑",
+     "py": "kǎolǜ",
+     "pos": "Động từ",
+     "vn": "suy nghĩ, cân nhắc, tính đến",
+     "hv": "khảo lự",
+     "cum": [
+      {
+       "zh": "认真考虑",
+       "py": "rènzhēn kǎolǜ",
+       "vn": "cân nhắc kỹ"
+      },
+      {
+       "zh": "考虑清楚",
+       "py": "kǎolǜ qīngchu",
+       "vn": "nghĩ cho rõ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "买房子是大事，你一定要好好考虑考虑。",
+       "py": "Mǎi fángzi shì dàshì, nǐ yídìng yào hǎohāo kǎolǜ kǎolǜ.",
+       "vn": "Mua nhà là việc lớn, bạn nhất định phải cân nhắc cho kỹ."
+      },
+      {
+       "zh": "你考虑一下，明天再告诉我你的决定。",
+       "py": "Nǐ kǎolǜ yíxià, míngtiān zài gàosu wǒ nǐ de juédìng.",
+       "vn": "Bạn cân nhắc đi, ngày mai hãy cho tôi biết quyết định của bạn."
+      }
+     ]
+    },
+    {
+     "i": 0,
+     "zh": "期中",
+     "py": "qīzhōng",
+     "pos": "Danh từ",
+     "vn": "giữa kỳ (học kỳ)",
+     "hv": "kỳ trung",
+     "cum": [
+      {
+       "zh": "期中考试",
+       "py": "qīzhōng kǎoshì",
+       "vn": "thi giữa kỳ"
+      },
+      {
+       "zh": "期中成绩",
+       "py": "qīzhōng chéngjì",
+       "vn": "điểm giữa kỳ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "下周就要期中考试了，图书馆里的人特别多。",
+       "py": "Xià zhōu jiù yào qīzhōng kǎoshì le, túshūguǎn lǐ de rén tèbié duō.",
+       "vn": "Tuần sau là thi giữa kỳ rồi, trong thư viện đông người lắm."
+      },
+      {
+       "zh": "期中成绩出来了，我比上次进步了不少。",
+       "py": "Qīzhōng chéngjì chūlai le, wǒ bǐ shàng cì jìnbù le bùshǎo.",
+       "vn": "Điểm giữa kỳ có rồi, tôi tiến bộ hơn lần trước khá nhiều."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat"
+ },
+ "nguonAnh": [
+  {
+   "anh": "/images/hsk4v3/bai-15/anh/guong.webp",
+   "tacPham": "Hotel room toilet (bathroom) with hand wash sink, mirror, waste bin, toilet, etc., in Bergen, Norway 2018-03-16 C. Also wall and floor tiles.jpg",
+   "tacGia": "Wolfmann",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=67534458"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-15/anh/tin-nhan.webp",
+   "tacPham": "Mobile phone text messages",
+   "tacGia": "BardotD",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=51042310"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-15/anh/dien-don.webp",
+   "tacPham": "Passport application form blank Russia",
+   "tacGia": "Rakoon",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=157482671"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-15/anh/tiem-cat-toc.webp",
+   "tacPham": "Valhalla Cave Davie Barbershop Classic Barber Chairs",
+   "tacGia": "Leverageroi",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=155362685"
+  }
+ ]
 };

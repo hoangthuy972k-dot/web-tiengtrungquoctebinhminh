@@ -4420,15 +4420,15 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "老师",
-    "anh": "/images/hsk4v3/bai-1/gv.webp"
+    "anh": "/images/nhan-vat/gv.svg"
    },
    {
     "ten": "白家月",
-    "anh": "/images/hsk4v3/nv/bai.webp"
+    "anh": "/images/nhan-vat/bai.svg"
    },
    {
     "ten": "白家月、陈天中",
-    "anh": "/images/hsk4v3/nv/chen.webp"
+    "anh": "/images/nhan-vat/chen.svg"
    }
   ],
   "preQuiz": [
@@ -4492,11 +4492,11 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "陈天中",
-    "anh": "/images/hsk4v3/nv/chen.webp"
+    "anh": "/images/nhan-vat/chen.svg"
    },
    {
     "ten": "白家月",
-    "anh": "/images/hsk4v3/nv/bai.webp"
+    "anh": "/images/nhan-vat/bai.svg"
    }
   ],
   "preQuiz": [
@@ -4566,7 +4566,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -4631,7 +4631,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -5598,4 +5598,1587 @@ var writingData = {
   "zh": "随着中国的发展，越来越多的外国学生来到中国的大学学习。来了以后，大家先要把护照、签证和入学通知书交给学院的老师，办好入学手续和学生证，然后在网上选课。在大学里，你可以先上一年的中文课程，然后根据自己的兴趣和需要选择专业。除了读本科课程，还可以申请读硕士研究生或者博士研究生。要是你成绩好、表现好，就有机会获得奖学金，这样能减轻不少经济压力。想要更快地适应大学生活，一方面要多跟中国学生交流，另一方面要多参加校园活动。有任何问题，都可以去找老师。欢迎你来中国留学！",
   "py": "Suízhe Zhōngguó de fāzhǎn, yuèláiyuè duō de wàiguó xuésheng láidào Zhōngguó de dàxué xuéxí. Lái le yǐhòu, dàjiā xiān yào bǎ hùzhào, qiānzhèng hé rùxué tōngzhīshū jiāogěi xuéyuàn de lǎoshī, bànhǎo rùxué shǒuxù hé xuéshengzhèng, ránhòu zài wǎngshang xuǎnkè. Zài dàxué lǐ, nǐ kěyǐ xiān shàng yì nián de Zhōngwén kèchéng, ránhòu gēnjù zìjǐ de xìngqù hé xūyào xuǎnzé zhuānyè. Chúle dú běnkē kèchéng, hái kěyǐ shēnqǐng dú shuòshì yánjiūshēng huòzhě bóshì yánjiūshēng. Yàoshi nǐ chéngjì hǎo, biǎoxiàn hǎo, jiù yǒu jīhuì huòdé jiǎngxuéjīn, zhèyàng néng jiǎnqīng bùshǎo jīngjì yālì. Xiǎng yào gèng kuài de shìyìng dàxué shēnghuó, yìfāngmiàn yào duō gēn Zhōngguó xuésheng jiāoliú, lìngyìfāngmiàn yào duō cānjiā xiàoyuán huódòng. Yǒu rènhé wèntí, dōu kěyǐ qù zhǎo lǎoshī. Huānyíng nǐ lái Zhōngguó liúxué!"
  }
+};
+var trucQuanData = {
+ "anhMo": {
+  "src": "/images/hsk4v3/bai-1/anh/shitang.webp",
+  "w": 720,
+  "h": 540,
+  "chu": "Bài 1: Bạch Gia Nguyệt và Trần Thiên Trung vừa làm xong thủ tục nhập học. Trường rộng như “一座小城市” — có thư viện, siêu thị và 好几个食堂. Còn em: trường em có mấy nhà ăn?",
+  "zh": "食堂",
+  "py": "shítáng",
+  "vn": "nhà ăn, căng-tin"
+ },
+ "khoiDong": {
+  "de": "Nhìn 4 ảnh, ghép mỗi ảnh với TỪ MỚI đúng và ĐỘNG TỪ hay đi kèm với nó (vd 带 + 证件 = mang giấy tờ, 读 + 博士 = học tiến sĩ). Chạm một thẻ bên dưới rồi chạm vào ảnh (hoặc chạm ảnh trước).",
+  "vi": [
+   {
+    "zh": "带",
+    "py": "dài",
+    "vn": "mang theo"
+   },
+   {
+    "zh": "去",
+    "py": "qù",
+    "vn": "đi (đến)"
+   },
+   {
+    "zh": "读",
+    "py": "dú",
+    "vn": "học (bậc học)"
+   },
+   {
+    "zh": "做",
+    "py": "zuò",
+    "vn": "làm"
+   }
+  ],
+  "nhanTen": "Từ mới",
+  "nhanVi": "Động từ đi kèm",
+  "khen": "🎉 Đúng hết! Em đã sẵn sàng nhập học rồi đấy.",
+  "mon": [
+   {
+    "src": "/images/hsk4v3/bai-1/anh/visa.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "证件",
+    "py": "zhèngjiàn",
+    "vn": "giấy tờ (tùy thân)",
+    "vi": [
+     "带"
+    ],
+    "giai": "Hộ chiếu, visa, thẻ sinh viên… đều là 证件 (giấy tờ). Đi máy bay, làm thủ tục nhập học đều phải 带证件 / 带好证件 (mang theo giấy tờ)."
+   },
+   {
+    "src": "/images/hsk4v3/bai-1/anh/shitang.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "食堂",
+    "py": "shítáng",
+    "vn": "nhà ăn, căng-tin",
+    "vi": [
+     "去"
+    ],
+    "giai": "Nhà ăn của trường: 学校食堂. Nói “đi nhà ăn ăn cơm” là 去食堂吃饭 — 食堂 là nơi chốn nên đi với 去 / 在."
+   },
+   {
+    "src": "/images/hsk4v3/bai-1/anh/bo-si.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "博士",
+    "py": "bóshì",
+    "vn": "tiến sĩ",
+    "vi": [
+     "读"
+    ],
+    "giai": "Áo choàng tiến sĩ trong lễ tốt nghiệp. Học tiến sĩ: 读博士 (cũng nói 读本科, 读硕士). Không nói ✗当博士 khi muốn nói “học tiến sĩ”."
+   },
+   {
+    "src": "/images/hsk4v3/bai-1/anh/cang.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "贸易",
+    "py": "màoyì",
+    "vn": "thương mại, mậu dịch",
+    "vi": [
+     "做"
+    ],
+    "giai": "Tàu chở container ở cảng — hàng hóa đi khắp thế giới: đó là 国际贸易 (thương mại quốc tế), ngành Trần Thiên Trung muốn học. Làm thương mại: 做贸易."
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-1/anh/visa.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "签证 · visa dán trong hộ chiếu"
+    }
+   ],
+   "tu": [
+    {
+     "i": 0,
+     "zh": "签证",
+     "py": "qiānzhèng",
+     "pos": "Danh từ",
+     "vn": "thị thực, visa",
+     "hv": "thiêm chứng",
+     "cum": [
+      {
+       "zh": "办签证",
+       "py": "bàn qiānzhèng",
+       "vn": "làm visa"
+      },
+      {
+       "zh": "签证到期",
+       "py": "qiānzhèng dàoqī",
+       "vn": "visa hết hạn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我的学生签证下个月就到期了。",
+       "py": "Wǒ de xuésheng qiānzhèng xià gè yuè jiù dàoqī le.",
+       "vn": "Visa du học của tôi tháng sau là hết hạn rồi."
+      },
+      {
+       "zh": "要是签证办不下来，我就只能明年再来中国了。",
+       "py": "Yàoshi qiānzhèng bàn bu xiàlai, wǒ jiù zhǐnéng míngnián zài lái Zhōngguó le.",
+       "vn": "Nếu không làm được visa thì tôi chỉ có thể sang Trung Quốc vào năm sau."
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "zh": "证件",
+     "py": "zhèngjiàn",
+     "pos": "Danh từ",
+     "vn": "giấy tờ (tùy thân)",
+     "hv": "chứng kiện",
+     "cum": [
+      {
+       "zh": "带证件",
+       "py": "dài zhèngjiàn",
+       "vn": "mang giấy tờ"
+      },
+      {
+       "zh": "检查证件",
+       "py": "jiǎnchá zhèngjiàn",
+       "vn": "kiểm tra giấy tờ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "坐飞机的时候，一定要带好证件。",
+       "py": "Zuò fēijī de shíhou, yídìng yào dàihǎo zhèngjiàn.",
+       "vn": "Khi đi máy bay nhất định phải mang đủ giấy tờ."
+      },
+      {
+       "zh": "护照和签证都是很重要的证件，你一定要放好。",
+       "py": "Hùzhào hé qiānzhèng dōu shì hěn zhòngyào de zhèngjiàn, nǐ yídìng yào fànghǎo.",
+       "vn": "Hộ chiếu và visa đều là giấy tờ rất quan trọng, bạn nhất định phải cất kỹ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 1,
+     "zh": "入学",
+     "py": "rùxué",
+     "pos": "Động từ",
+     "vn": "nhập học, vào trường",
+     "hv": "nhập học",
+     "cum": [
+      {
+       "zh": "入学手续",
+       "py": "rùxué shǒuxù",
+       "vn": "thủ tục nhập học"
+      },
+      {
+       "zh": "入学考试",
+       "py": "rùxué kǎoshì",
+       "vn": "kỳ thi đầu vào"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "在学院办公室，白家月和陈天中在办理入学手续。",
+       "py": "Zài xuéyuàn bàngōngshì, Bái Jiāyuè hé Chén Tiānzhōng zài bànlǐ rùxué shǒuxù.",
+       "vn": "Ở văn phòng học viện, Bạch Gia Nguyệt và Trần Thiên Trung đang làm thủ tục nhập học."
+      },
+      {
+       "zh": "我是2024年入学的，学的是国际经济专业。",
+       "py": "Wǒ shì 2024 nián rùxué de, xué de shì guójì jīngjì zhuānyè.",
+       "vn": "Tôi nhập học năm 2024, học chuyên ngành kinh tế quốc tế."
+      }
+     ]
+    },
+    {
+     "i": 5,
+     "zh": "证",
+     "py": "zhèng",
+     "pos": "Danh từ",
+     "vn": "thẻ, giấy chứng nhận",
+     "hv": "chứng",
+     "cum": [
+      {
+       "zh": "学生证",
+       "py": "xuéshengzhèng",
+       "vn": "thẻ sinh viên"
+      },
+      {
+       "zh": "办学生证",
+       "py": "bàn xuéshengzhèng",
+       "vn": "làm thẻ sinh viên"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "进图书馆要带学生证。",
+       "py": "Jìn túshūguǎn yào dài xuéshengzhèng.",
+       "vn": "Vào thư viện phải mang thẻ sinh viên."
+      },
+      {
+       "zh": "入学以后，学校会给每个学生办一张学生证。",
+       "py": "Rùxué yǐhòu, xuéxiào huì gěi měi gè xuésheng bàn yì zhāng xuéshengzhèng.",
+       "vn": "Sau khi nhập học, trường sẽ làm cho mỗi sinh viên một thẻ sinh viên."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 2,
+     "zh": "通知",
+     "py": "tōngzhī",
+     "pos": "Động từ / Danh từ",
+     "vn": "thông báo; giấy báo, thông báo",
+     "hv": "thông tri",
+     "cum": [
+      {
+       "zh": "收到通知",
+       "py": "shōudào tōngzhī",
+       "vn": "nhận được thông báo"
+      },
+      {
+       "zh": "通知大家",
+       "py": "tōngzhī dàjiā",
+       "vn": "thông báo cho mọi người"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "明天的活动在三楼教室，请你通知一下大家。",
+       "py": "Míngtiān de huódòng zài sān lóu jiàoshì, qǐng nǐ tōngzhī yíxià dàjiā.",
+       "vn": "Hoạt động ngày mai ở phòng học tầng ba, bạn thông báo cho mọi người giúp nhé."
+      },
+      {
+       "zh": "老师通知我们明天八点出发。",
+       "py": "Lǎoshī tōngzhī wǒmen míngtiān bā diǎn chūfā.",
+       "vn": "Thầy thông báo cho chúng tôi 8 giờ sáng mai xuất phát."
+      }
+     ]
+    },
+    {
+     "i": 4,
+     "zh": "材料",
+     "py": "cáiliào",
+     "pos": "Danh từ",
+     "vn": "hồ sơ, tài liệu; vật liệu",
+     "hv": "tài liệu",
+     "cum": [
+      {
+       "zh": "准备材料",
+       "py": "zhǔnbèi cáiliào",
+       "vn": "chuẩn bị hồ sơ"
+      },
+      {
+       "zh": "交材料",
+       "py": "jiāo cáiliào",
+       "vn": "nộp hồ sơ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "申请奖学金的材料，你准备好了吗？",
+       "py": "Shēnqǐng jiǎngxuéjīn de cáiliào, nǐ zhǔnbèi hǎo le ma?",
+       "vn": "Hồ sơ xin học bổng bạn chuẩn bị xong chưa?"
+      },
+      {
+       "zh": "收到学校的通知以后，他马上开始准备入学材料。",
+       "py": "Shōudào xuéxiào de tōngzhī yǐhòu, tā mǎshàng kāishǐ zhǔnbèi rùxué cáiliào.",
+       "vn": "Nhận được thông báo của trường, cậu ấy lập tức bắt đầu chuẩn bị hồ sơ nhập học."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 9,
+     "zh": "申请",
+     "py": "shēnqǐng",
+     "pos": "Động từ",
+     "vn": "xin, nộp đơn xin, đăng ký",
+     "hv": "thân thỉnh",
+     "cum": [
+      {
+       "zh": "申请签证",
+       "py": "shēnqǐng qiānzhèng",
+       "vn": "xin visa"
+      },
+      {
+       "zh": "申请到",
+       "py": "shēnqǐng dào",
+       "vn": "xin được"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "她打算申请读硕士研究生。",
+       "py": "Tā dǎsuàn shēnqǐng dú shuòshì yánjiūshēng.",
+       "vn": "Cô ấy định nộp đơn học thạc sĩ."
+      },
+      {
+       "zh": "这次申请的人特别多，我有点儿担心。",
+       "py": "Zhè cì shēnqǐng de rén tèbié duō, wǒ yǒudiǎnr dānxīn.",
+       "vn": "Lần này người nộp đơn rất đông, tôi hơi lo."
+      }
+     ]
+    },
+    {
+     "i": 10,
+     "zh": "奖学金",
+     "py": "jiǎngxuéjīn",
+     "pos": "Danh từ",
+     "vn": "học bổng",
+     "hv": "tưởng học kim",
+     "cum": [
+      {
+       "zh": "获得奖学金",
+       "py": "huòdé jiǎngxuéjīn",
+       "vn": "nhận được học bổng"
+      },
+      {
+       "zh": "拿奖学金",
+       "py": "ná jiǎngxuéjīn",
+       "vn": "lấy học bổng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "她获得了三年的奖学金，高兴极了。",
+       "py": "Tā huòdé le sān nián de jiǎngxuéjīn, gāoxìng jí le.",
+       "vn": "Cô ấy giành được học bổng ba năm, vui vô cùng."
+      },
+      {
+       "zh": "你要是想拿奖学金，就得好好学习。",
+       "py": "Nǐ yàoshi xiǎng ná jiǎngxuéjīn, jiù de hǎohāo xuéxí.",
+       "vn": "Nếu bạn muốn có học bổng thì phải học hành chăm chỉ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 11,
+     "zh": "表现",
+     "py": "biǎoxiàn",
+     "pos": "Động từ / Danh từ",
+     "vn": "thể hiện, biểu hiện; sự thể hiện",
+     "hv": "biểu hiện",
+     "cum": [
+      {
+       "zh": "表现好",
+       "py": "biǎoxiàn hǎo",
+       "vn": "biểu hiện tốt"
+      },
+      {
+       "zh": "工作表现",
+       "py": "gōngzuò biǎoxiàn",
+       "vn": "biểu hiện trong công việc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这学期他在学校表现得很好。",
+       "py": "Zhè xuéqī tā zài xuéxiào biǎoxiàn de hěn hǎo.",
+       "vn": "Học kỳ này cậu ấy thể hiện rất tốt ở trường."
+      },
+      {
+       "zh": "她在比赛中表现得非常好，大家都为她高兴。",
+       "py": "Tā zài bǐsài zhōng biǎoxiàn de fēicháng hǎo, dàjiā dōu wèi tā gāoxìng.",
+       "vn": "Cô ấy thể hiện rất tốt trong cuộc thi, mọi người đều mừng cho cô."
+      }
+     ]
+    },
+    {
+     "i": 12,
+     "zh": "获得",
+     "py": "huòdé",
+     "pos": "Động từ",
+     "vn": "giành được, đạt được",
+     "hv": "hoạch đắc",
+     "cum": [
+      {
+       "zh": "获得机会",
+       "py": "huòdé jīhuì",
+       "vn": "có được cơ hội"
+      },
+      {
+       "zh": "获得第一名",
+       "py": "huòdé dì yì míng",
+       "vn": "giành giải nhất"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "因为表现好，他获得了一次去北京学习的机会。",
+       "py": "Yīnwèi biǎoxiàn hǎo, tā huòdé le yí cì qù Běijīng xuéxí de jīhuì.",
+       "vn": "Vì biểu hiện tốt, cậu ấy có được một cơ hội đi Bắc Kinh học."
+      },
+      {
+       "zh": "经过一年的努力，她在汉语比赛中获得了第一名。",
+       "py": "Jīngguò yì nián de nǔlì, tā zài Hànyǔ bǐsài zhōng huòdé le dì yì míng.",
+       "vn": "Sau một năm nỗ lực, cô ấy giành giải nhất trong cuộc thi tiếng Hán."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 13,
+     "zh": "要是",
+     "py": "yàoshi",
+     "pos": "Liên từ",
+     "vn": "nếu, nếu như",
+     "hv": "yếu thị",
+     "cum": [
+      {
+       "zh": "要是有时间",
+       "py": "yàoshi yǒu shíjiān",
+       "vn": "nếu có thời gian"
+      },
+      {
+       "zh": "要是下雨",
+       "py": "yàoshi xiàyǔ",
+       "vn": "nếu trời mưa"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "要是明天不下雨，我们就去公园走走。",
+       "py": "Yàoshi míngtiān bú xiàyǔ, wǒmen jiù qù gōngyuán zǒuzou.",
+       "vn": "Nếu mai không mưa thì chúng ta đi dạo công viên."
+      },
+      {
+       "zh": "要是有不明白的地方，你就给我打电话。",
+       "py": "Yàoshi yǒu bù míngbai de dìfang, nǐ jiù gěi wǒ dǎdiànhuà.",
+       "vn": "Nếu có chỗ nào không hiểu thì bạn gọi điện cho tôi."
+      }
+     ]
+    },
+    {
+     "i": 6,
+     "zh": "任何",
+     "py": "rènhé",
+     "pos": "Đại từ",
+     "vn": "bất kỳ, bất cứ",
+     "hv": "nhậm hà",
+     "cum": [
+      {
+       "zh": "任何人",
+       "py": "rènhé rén",
+       "vn": "bất kỳ ai"
+      },
+      {
+       "zh": "任何时候",
+       "py": "rènhé shíhou",
+       "vn": "bất cứ lúc nào"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这件事很重要，你不要告诉任何人。",
+       "py": "Zhè jiàn shì hěn zhòngyào, nǐ búyào gàosu rènhé rén.",
+       "vn": "Chuyện này rất quan trọng, bạn đừng nói với bất kỳ ai."
+      },
+      {
+       "zh": "他刚来中国的时候，没有任何朋友。",
+       "py": "Tā gāng lái Zhōngguó de shíhou, méiyǒu rènhé péngyou.",
+       "vn": "Lúc mới đến Trung Quốc, anh ấy không có người bạn nào."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 14,
+     "zh": "减轻",
+     "py": "jiǎnqīng",
+     "pos": "Động từ",
+     "vn": "giảm nhẹ, giảm bớt",
+     "hv": "giảm khinh",
+     "cum": [
+      {
+       "zh": "减轻压力",
+       "py": "jiǎnqīng yālì",
+       "vn": "giảm áp lực"
+      },
+      {
+       "zh": "减轻不少",
+       "py": "jiǎnqīng bùshǎo",
+       "vn": "giảm được không ít"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "爸爸找到了新工作，家里的经济压力减轻了不少。",
+       "py": "Bàba zhǎodào le xīn gōngzuò, jiāli de jīngjì yālì jiǎnqīng le bùshǎo.",
+       "vn": "Bố tìm được việc mới, áp lực kinh tế trong nhà giảm đi không ít."
+      },
+      {
+       "zh": "听音乐可以帮我减轻学习压力。",
+       "py": "Tīng yīnyuè kěyǐ bāng wǒ jiǎnqīng xuéxí yālì.",
+       "vn": "Nghe nhạc có thể giúp tôi giảm áp lực học tập."
+      }
+     ]
+    },
+    {
+     "i": 16,
+     "zh": "压力",
+     "py": "yālì",
+     "pos": "Danh từ",
+     "vn": "áp lực",
+     "hv": "áp lực",
+     "cum": [
+      {
+       "zh": "学习压力",
+       "py": "xuéxí yālì",
+       "vn": "áp lực học tập"
+      },
+      {
+       "zh": "工作压力",
+       "py": "gōngzuò yālì",
+       "vn": "áp lực công việc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "快考试了，大家的压力都很大。",
+       "py": "Kuài kǎoshì le, dàjiā de yālì dōu hěn dà.",
+       "vn": "Sắp thi rồi, áp lực của mọi người đều rất lớn."
+      },
+      {
+       "zh": "有压力的时候，我喜欢一个人去跑步。",
+       "py": "Yǒu yālì de shíhou, wǒ xǐhuan yí gè rén qù pǎobù.",
+       "vn": "Khi có áp lực, tôi thích chạy bộ một mình."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-1/anh/cang.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "国际贸易 · tàu chở container ở cảng"
+    }
+   ],
+   "tu": [
+    {
+     "i": 15,
+     "zh": "经济",
+     "py": "jīngjì",
+     "pos": "Danh từ",
+     "vn": "kinh tế; tình hình tài chính",
+     "hv": "kinh tế",
+     "cum": [
+      {
+       "zh": "经济发展",
+       "py": "jīngjì fāzhǎn",
+       "vn": "phát triển kinh tế"
+      },
+      {
+       "zh": "经济条件",
+       "py": "jīngjì tiáojiàn",
+       "vn": "điều kiện kinh tế"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这几年，这座城市的经济发展得非常快。",
+       "py": "Zhè jǐ nián, zhè zuò chéngshì de jīngjì fāzhǎn de fēicháng kuài.",
+       "vn": "Mấy năm nay, kinh tế của thành phố này phát triển rất nhanh."
+      },
+      {
+       "zh": "他家经济条件不太好，所以他一边学习一边工作。",
+       "py": "Tā jiā jīngjì tiáojiàn bú tài hǎo, suǒyǐ tā yìbiān xuéxí yìbiān gōngzuò.",
+       "vn": "Điều kiện kinh tế nhà cậu ấy không tốt lắm, nên cậu vừa học vừa làm."
+      }
+     ]
+    },
+    {
+     "i": 36,
+     "zh": "贸易",
+     "py": "màoyì",
+     "pos": "Danh từ",
+     "vn": "thương mại, mậu dịch",
+     "hv": "mậu dịch",
+     "cum": [
+      {
+       "zh": "贸易公司",
+       "py": "màoyì gōngsī",
+       "vn": "công ty thương mại"
+      },
+      {
+       "zh": "做贸易",
+       "py": "zuò màoyì",
+       "vn": "làm thương mại"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他毕业后在一家贸易公司工作。",
+       "py": "Tā bìyè hòu zài yì jiā màoyì gōngsī gōngzuò.",
+       "vn": "Sau khi tốt nghiệp anh ấy làm ở một công ty thương mại."
+      },
+      {
+       "zh": "我哥哥做国际贸易，常常要去别的国家。",
+       "py": "Wǒ gēge zuò guójì màoyì, chángcháng yào qù biéde guójiā.",
+       "vn": "Anh trai tôi làm thương mại quốc tế, thường phải đi nước khác."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 31,
+     "zh": "国际",
+     "py": "guójì",
+     "pos": "Tính từ / Danh từ",
+     "vn": "quốc tế",
+     "hv": "quốc tế",
+     "cum": [
+      {
+       "zh": "国际公司",
+       "py": "guójì gōngsī",
+       "vn": "công ty quốc tế"
+      },
+      {
+       "zh": "国际学生",
+       "py": "guójì xuésheng",
+       "vn": "sinh viên quốc tế"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我们学校有很多国际学生，大家常常一起参加活动。",
+       "py": "Wǒmen xuéxiào yǒu hěn duō guójì xuésheng, dàjiā chángcháng yìqǐ cānjiā huódòng.",
+       "vn": "Trường chúng tôi có nhiều sinh viên quốc tế, mọi người thường cùng nhau tham gia hoạt động."
+      },
+      {
+       "zh": "这家国际公司需要会说中文和英语的人。",
+       "py": "Zhè jiā guójì gōngsī xūyào huì shuō Zhōngwén hé Yīngyǔ de rén.",
+       "vn": "Công ty quốc tế này cần người biết nói tiếng Trung và tiếng Anh."
+      }
+     ]
+    },
+    {
+     "i": 33,
+     "zh": "教育",
+     "py": "jiàoyù",
+     "pos": "Danh từ / Động từ",
+     "vn": "giáo dục; dạy dỗ",
+     "hv": "giáo dục",
+     "cum": [
+      {
+       "zh": "中文教育",
+       "py": "zhōngwén jiàoyù",
+       "vn": "giáo dục tiếng Trung"
+      },
+      {
+       "zh": "教育孩子",
+       "py": "jiàoyù háizi",
+       "vn": "dạy dỗ con cái"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "父母要好好儿教育孩子。",
+       "py": "Fùmǔ yào hǎohāor jiàoyù háizi.",
+       "vn": "Cha mẹ phải dạy dỗ con cái thật tốt."
+      },
+      {
+       "zh": "我妹妹对教育很有热情，打算考教育专业。",
+       "py": "Wǒ mèimei duì jiàoyù hěn yǒu rèqíng, dǎsuàn kǎo jiàoyù zhuānyè.",
+       "vn": "Em gái tôi rất nhiệt huyết với giáo dục, định thi vào ngành giáo dục."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 27,
+     "zh": "通过",
+     "py": "tōngguò",
+     "pos": "Giới từ / Động từ",
+     "vn": "thông qua, qua; vượt qua (kỳ thi)",
+     "hv": "thông quá",
+     "cum": [
+      {
+       "zh": "通过考试",
+       "py": "tōngguò kǎoshì",
+       "vn": "đỗ kỳ thi"
+      },
+      {
+       "zh": "通过努力",
+       "py": "tōngguò nǔlì",
+       "vn": "nhờ nỗ lực"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他通过了HSK四级考试。",
+       "py": "Tā tōngguò le HSK sì jí kǎoshì.",
+       "vn": "Anh ấy đã đỗ kỳ thi HSK cấp 4."
+      },
+      {
+       "zh": "通过一年的学习，我已经能用中文和中国朋友聊天了。",
+       "py": "Tōngguò yì nián de xuéxí, wǒ yǐjīng néng yòng Zhōngwén hé Zhōngguó péngyou liáotiān le.",
+       "vn": "Qua một năm học tập, tôi đã có thể dùng tiếng Trung trò chuyện với bạn bè Trung Quốc."
+      }
+     ]
+    },
+    {
+     "i": 28,
+     "zh": "交流",
+     "py": "jiāoliú",
+     "pos": "Động từ",
+     "vn": "giao lưu, trao đổi",
+     "hv": "giao lưu",
+     "cum": [
+      {
+       "zh": "文化交流",
+       "py": "wénhuà jiāoliú",
+       "vn": "giao lưu văn hóa"
+      },
+      {
+       "zh": "多交流",
+       "py": "duō jiāoliú",
+       "vn": "giao lưu nhiều"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "要想学好中文，一方面要多读中文书，另一方面要多和中国人交流。",
+       "py": "Yào xiǎng xuéhǎo Zhōngwén, yìfāngmiàn yào duō dú Zhōngwén shū, lìngyìfāngmiàn yào duō hé Zhōngguórén jiāoliú.",
+       "vn": "Muốn học giỏi tiếng Trung, một mặt phải đọc nhiều sách tiếng Trung, mặt khác phải giao lưu nhiều với người Trung Quốc."
+      },
+      {
+       "zh": "下课以后，我常常和中国同学用中文交流。",
+       "py": "Xiàkè yǐhòu, wǒ chángcháng hé Zhōngguó tóngxué yòng Zhōngwén jiāoliú.",
+       "vn": "Sau giờ học, tôi thường trò chuyện bằng tiếng Trung với các bạn Trung Quốc."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 18,
+     "zh": "随着",
+     "py": "suízhe",
+     "pos": "Giới từ",
+     "vn": "cùng với, theo (sự thay đổi)",
+     "hv": "tùy trước",
+     "cum": [
+      {
+       "zh": "随着时间",
+       "py": "suízhe shíjiān",
+       "vn": "theo thời gian"
+      },
+      {
+       "zh": "随着……的发展",
+       "py": "suízhe…… de fāzhǎn",
+       "vn": "cùng với sự phát triển của …"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "随着天气越来越冷，去公园跑步的人少了。",
+       "py": "Suízhe tiānqì yuèláiyuè lěng, qù gōngyuán pǎobù de rén shǎo le.",
+       "vn": "Trời càng ngày càng lạnh, người đi chạy bộ ở công viên ít đi."
+      },
+      {
+       "zh": "随着时间一天天过去，他慢慢适应了这里的生活。",
+       "py": "Suízhe shíjiān yìtiāntiān guòqu, tā mànmàn shìyìng le zhèli de shēnghuó.",
+       "vn": "Ngày qua ngày, cậu ấy dần dần thích nghi với cuộc sống ở đây."
+      }
+     ]
+    },
+    {
+     "i": 29,
+     "zh": "适应",
+     "py": "shìyìng",
+     "pos": "Động từ",
+     "vn": "thích nghi, thích ứng",
+     "hv": "thích ứng",
+     "cum": [
+      {
+       "zh": "适应环境",
+       "py": "shìyìng huánjìng",
+       "vn": "thích nghi môi trường"
+      },
+      {
+       "zh": "慢慢适应",
+       "py": "mànmàn shìyìng",
+       "vn": "dần dần thích nghi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "刚来北京的时候，我很不适应这里的天气。",
+       "py": "Gāng lái Běijīng de shíhou, wǒ hěn bú shìyìng zhèli de tiānqì.",
+       "vn": "Lúc mới đến Bắc Kinh, tôi rất không quen thời tiết ở đây."
+      },
+      {
+       "zh": "到了新环境，要给自己一点儿时间去适应。",
+       "py": "Dào le xīn huánjìng, yào gěi zìjǐ yìdiǎnr shíjiān qù shìyìng.",
+       "vn": "Đến môi trường mới, phải cho mình một chút thời gian để thích nghi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-1/anh/shitang.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "学校食堂 · nhà ăn của trường"
+    },
+    {
+     "src": "/images/hsk4v3/bai-1/anh/toa-nha.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "一座大楼 · một tòa nhà"
+    }
+   ],
+   "tu": [
+    {
+     "i": 7,
+     "zh": "食堂",
+     "py": "shítáng",
+     "pos": "Danh từ",
+     "vn": "nhà ăn, căng-tin",
+     "hv": "thực đường",
+     "cum": [
+      {
+       "zh": "学校食堂",
+       "py": "xuéxiào shítáng",
+       "vn": "nhà ăn của trường"
+      },
+      {
+       "zh": "去食堂吃饭",
+       "py": "qù shítáng chīfàn",
+       "vn": "đi nhà ăn ăn cơm"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "咱们晚上别去食堂吃饭了，我请你出去吃吧。",
+       "py": "Zánmen wǎnshang bié qù shítáng chīfàn le, wǒ qǐng nǐ chūqu chī ba.",
+       "vn": "Tối nay chúng mình đừng ăn ở nhà ăn nữa, tôi mời bạn ra ngoài ăn nhé."
+      },
+      {
+       "zh": "学校食堂的菜又便宜又好吃，中午总是有很多人。",
+       "py": "Xuéxiào shítáng de cài yòu piányi yòu hǎochī, zhōngwǔ zǒngshì yǒu hěn duō rén.",
+       "vn": "Món ăn ở nhà ăn của trường vừa rẻ vừa ngon, buổi trưa lúc nào cũng đông người."
+      }
+     ]
+    },
+    {
+     "i": 8,
+     "zh": "座",
+     "py": "zuò",
+     "pos": "Lượng từ",
+     "vn": "tòa, ngọn (núi, nhà, thành phố, cầu…)",
+     "hv": "tọa",
+     "cum": [
+      {
+       "zh": "一座大楼",
+       "py": "yí zuò dàlóu",
+       "vn": "một tòa nhà"
+      },
+      {
+       "zh": "一座山",
+       "py": "yí zuò shān",
+       "vn": "một ngọn núi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我家旁边有一座很高的大楼。",
+       "py": "Wǒ jiā pángbiān yǒu yí zuò hěn gāo de dàlóu.",
+       "vn": "Cạnh nhà tôi có một tòa nhà rất cao."
+      },
+      {
+       "zh": "我们学校后面有一座小山，周末常有学生去爬山。",
+       "py": "Wǒmen xuéxiào hòumian yǒu yí zuò xiǎo shān, zhōumò cháng yǒu xuésheng qù páshān.",
+       "vn": "Sau trường chúng tôi có một ngọn núi nhỏ, cuối tuần thường có sinh viên đi leo núi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 17,
+     "zh": "加油",
+     "py": "jiāyóu",
+     "pos": "Động từ",
+     "vn": "cố lên; cổ vũ, cố gắng",
+     "hv": "gia du",
+     "cum": [
+      {
+       "zh": "一起加油",
+       "py": "yìqǐ jiāyóu",
+       "vn": "cùng cố gắng"
+      },
+      {
+       "zh": "给他加油",
+       "py": "gěi tā jiāyóu",
+       "vn": "cổ vũ cho anh ấy"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我们要去给参加比赛的同学加油，你去吗？",
+       "py": "Wǒmen yào qù gěi cānjiā bǐsài de tóngxué jiāyóu, nǐ qù ma?",
+       "vn": "Bọn mình đi cổ vũ các bạn thi đấu, cậu đi không?"
+      },
+      {
+       "zh": "明天就要考试了，加油！你一定没问题。",
+       "py": "Míngtiān jiù yào kǎoshì le, jiāyóu! Nǐ yídìng méi wèntí.",
+       "vn": "Mai thi rồi, cố lên! Bạn nhất định không có vấn đề gì đâu."
+      }
+     ]
+    },
+    {
+     "i": 26,
+     "zh": "活动",
+     "py": "huódòng",
+     "pos": "Danh từ / Động từ",
+     "vn": "hoạt động; vận động",
+     "hv": "hoạt động",
+     "cum": [
+      {
+       "zh": "参加活动",
+       "py": "cānjiā huódòng",
+       "vn": "tham gia hoạt động"
+      },
+      {
+       "zh": "校园活动",
+       "py": "xiàoyuán huódòng",
+       "vn": "hoạt động trong trường"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "坐了一上午了，站起来活动活动吧。",
+       "py": "Zuò le yí shàngwǔ le, zhàn qǐlai huódòng huódòng ba.",
+       "vn": "Ngồi cả buổi sáng rồi, đứng dậy vận động một chút đi."
+      },
+      {
+       "zh": "这个周末学校有文化活动，我们一起去参加吧。",
+       "py": "Zhège zhōumò xuéxiào yǒu wénhuà huódòng, wǒmen yìqǐ qù cānjiā ba.",
+       "vn": "Cuối tuần này trường có hoạt động văn hóa, chúng mình cùng đi tham gia nhé."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 19,
+     "zh": "课程",
+     "py": "kèchéng",
+     "pos": "Danh từ",
+     "vn": "khóa học, chương trình học, môn học",
+     "hv": "khóa trình",
+     "cum": [
+      {
+       "zh": "中文课程",
+       "py": "zhōngwén kèchéng",
+       "vn": "khóa tiếng Trung"
+      },
+      {
+       "zh": "一门课程",
+       "py": "yì mén kèchéng",
+       "vn": "một môn học"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这门课程很有意思，选的人特别多。",
+       "py": "Zhè mén kèchéng hěn yǒu yìsi, xuǎn de rén tèbié duō.",
+       "vn": "Môn học này rất thú vị, rất nhiều người chọn."
+      },
+      {
+       "zh": "这学期的课程很多，每天都要上六节课。",
+       "py": "Zhè xuéqī de kèchéng hěn duō, měitiān dōu yào shàng liù jié kè.",
+       "vn": "Học kỳ này có nhiều môn, mỗi ngày phải học sáu tiết."
+      }
+     ]
+    },
+    {
+     "i": 20,
+     "zh": "专业",
+     "py": "zhuānyè",
+     "pos": "Danh từ / Tính từ",
+     "vn": "chuyên ngành; chuyên nghiệp",
+     "hv": "chuyên nghiệp",
+     "cum": [
+      {
+       "zh": "选择专业",
+       "py": "xuǎnzé zhuānyè",
+       "vn": "chọn chuyên ngành"
+      },
+      {
+       "zh": "专业知识",
+       "py": "zhuānyè zhīshi",
+       "vn": "kiến thức chuyên ngành"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "选择专业的时候，要想想自己对什么感兴趣。",
+       "py": "Xuǎnzé zhuānyè de shíhou, yào xiǎngxiang zìjǐ duì shénme gǎnxìngqù.",
+       "vn": "Khi chọn chuyên ngành, phải nghĩ xem mình hứng thú với điều gì."
+      },
+      {
+       "zh": "他的专业是经济，可是他更喜欢历史。",
+       "py": "Tā de zhuānyè shì jīngjì, kěshì tā gèng xǐhuan lìshǐ.",
+       "vn": "Chuyên ngành của anh ấy là kinh tế, nhưng anh ấy thích lịch sử hơn."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 21,
+     "zh": "本科",
+     "py": "běnkē",
+     "pos": "Danh từ",
+     "vn": "hệ đại học (cử nhân)",
+     "hv": "bản khoa",
+     "cum": [
+      {
+       "zh": "读本科",
+       "py": "dú běnkē",
+       "vn": "học đại học"
+      },
+      {
+       "zh": "本科生",
+       "py": "běnkēshēng",
+       "vn": "sinh viên đại học"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "李雪还有一年就本科毕业了。",
+       "py": "Lǐ Xuě hái yǒu yì nián jiù běnkē bìyè le.",
+       "vn": "Lý Tuyết còn một năm nữa là tốt nghiệp đại học."
+      },
+      {
+       "zh": "读本科的时候，她就决定以后要读硕士。",
+       "py": "Dú běnkē de shíhou, tā jiù juédìng yǐhòu yào dú shuòshì.",
+       "vn": "Khi còn học đại học, cô ấy đã quyết định sau này sẽ học thạc sĩ."
+      }
+     ]
+    },
+    {
+     "i": 22,
+     "zh": "硕士",
+     "py": "shuòshì",
+     "pos": "Danh từ",
+     "vn": "thạc sĩ",
+     "hv": "thạc sĩ",
+     "cum": [
+      {
+       "zh": "读硕士",
+       "py": "dú shuòshì",
+       "vn": "học thạc sĩ"
+      },
+      {
+       "zh": "硕士研究生",
+       "py": "shuòshì yánjiūshēng",
+       "vn": "học viên thạc sĩ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "她用了三年时间读完了硕士。",
+       "py": "Tā yòng le sān nián shíjiān dúwán le shuòshì.",
+       "vn": "Cô ấy mất ba năm để học xong thạc sĩ."
+      },
+      {
+       "zh": "在中国，读硕士一般要两到三年。",
+       "py": "Zài Zhōngguó, dú shuòshì yìbān yào liǎng dào sān nián.",
+       "vn": "Ở Trung Quốc, học thạc sĩ thường mất hai đến ba năm."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-1/anh/bo-si.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "博士服 · áo choàng tiến sĩ"
+    }
+   ],
+   "tu": [
+    {
+     "i": 23,
+     "zh": "研究生",
+     "py": "yánjiūshēng",
+     "pos": "Danh từ",
+     "vn": "học viên sau đại học, nghiên cứu sinh",
+     "hv": "nghiên cứu sinh",
+     "cum": [
+      {
+       "zh": "考研究生",
+       "py": "kǎo yánjiūshēng",
+       "vn": "thi cao học"
+      },
+      {
+       "zh": "研究生考试",
+       "py": "yánjiūshēng kǎoshì",
+       "vn": "kỳ thi cao học"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "研究生的课程比本科难多了。",
+       "py": "Yánjiūshēng de kèchéng bǐ běnkē nánduō le.",
+       "vn": "Chương trình cao học khó hơn đại học nhiều."
+      },
+      {
+       "zh": "研究生考试很难，他每天在图书馆学习到很晚。",
+       "py": "Yánjiūshēng kǎoshì hěn nán, tā měitiān zài túshūguǎn xuéxí dào hěn wǎn.",
+       "vn": "Kỳ thi cao học rất khó, ngày nào cậu ấy cũng học ở thư viện đến rất khuya."
+      }
+     ]
+    },
+    {
+     "i": 24,
+     "zh": "博士",
+     "py": "bóshì",
+     "pos": "Danh từ",
+     "vn": "tiến sĩ",
+     "hv": "bác sĩ",
+     "cum": [
+      {
+       "zh": "读博士",
+       "py": "dú bóshì",
+       "vn": "học tiến sĩ"
+      },
+      {
+       "zh": "博士学位",
+       "py": "bóshì xuéwèi",
+       "vn": "học vị tiến sĩ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "王老师是北京大学的博士，研究中国历史。",
+       "py": "Wáng lǎoshī shì běijīngdàxué de bóshì, yánjiū Zhōngguó lìshǐ.",
+       "vn": "Thầy Vương là tiến sĩ của Đại học Bắc Kinh, nghiên cứu lịch sử Trung Quốc."
+      },
+      {
+       "zh": "读完硕士以后，他还想继续读博士。",
+       "py": "Dúwán shuòshì yǐhòu, tā hái xiǎng jìxù dú bóshì.",
+       "vn": "Học xong thạc sĩ, anh ấy còn muốn học tiếp tiến sĩ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-1/anh/nghien-cuu.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "做研究 · làm nghiên cứu trong phòng thí nghiệm"
+    },
+    {
+     "src": "/images/hsk4v3/bai-1/anh/thu-vien.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "书里的知识 · kiến thức trong sách"
+    }
+   ],
+   "tu": [
+    {
+     "i": 25,
+     "zh": "研究",
+     "py": "yánjiū",
+     "pos": "Động từ",
+     "vn": "nghiên cứu; tìm hiểu kỹ",
+     "hv": "nghiên cứu",
+     "cum": [
+      {
+       "zh": "做研究",
+       "py": "zuò yánjiū",
+       "vn": "làm nghiên cứu"
+      },
+      {
+       "zh": "研究问题",
+       "py": "yánjiū wèntí",
+       "vn": "nghiên cứu vấn đề"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这位老师研究中国文化已经二十多年了。",
+       "py": "Zhè wèi lǎoshī yánjiū Zhōngguó wénhuà yǐjīng èrshí duō nián le.",
+       "vn": "Vị giáo viên này đã nghiên cứu văn hóa Trung Quốc hơn hai mươi năm."
+      },
+      {
+       "zh": "这个问题很难，我们得好好儿研究一下。",
+       "py": "Zhège wèntí hěn nán, wǒmen de hǎohāor yánjiū yíxià.",
+       "vn": "Vấn đề này rất khó, chúng ta phải nghiên cứu kỹ một chút."
+      }
+     ]
+    },
+    {
+     "i": 38,
+     "zh": "知识",
+     "py": "zhīshi",
+     "pos": "Danh từ",
+     "vn": "kiến thức, tri thức",
+     "hv": "tri thức",
+     "cum": [
+      {
+       "zh": "学习知识",
+       "py": "xuéxí zhīshi",
+       "vn": "học kiến thức"
+      },
+      {
+       "zh": "文化知识",
+       "py": "wénhuà zhīshi",
+       "vn": "kiến thức văn hóa"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "她除了复习大学学过的课程，还读了一些新的专业书，希望更多地了解这方面的知识。",
+       "py": "Tā chúle fùxí dà xuéxue guò de kèchéng, hái dú le yìxiē xīn de zhuānyè shū, xīwàng gèng duō dì liǎojiě zhè fāngmiàn de zhīshi.",
+       "vn": "Ngoài ôn lại các môn đã học ở đại học, cô ấy còn đọc thêm sách chuyên ngành mới, mong hiểu thêm kiến thức về mặt này."
+      },
+      {
+       "zh": "上大学不只是为了学知识，也是为了认识更多的人。",
+       "py": "Shàng dàxué bù zhǐshì wèile xué zhīshi, yě shì wèile rènshi gèng duō de rén.",
+       "vn": "Học đại học không chỉ để học kiến thức, mà còn để quen biết thêm nhiều người."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 30,
+     "zh": "将来",
+     "py": "jiānglái",
+     "pos": "Danh từ",
+     "vn": "tương lai, sau này",
+     "hv": "tương lai",
+     "cum": [
+      {
+       "zh": "将来的工作",
+       "py": "jiānglái de gōngzuò",
+       "vn": "công việc sau này"
+      },
+      {
+       "zh": "为将来做准备",
+       "py": "wèi jiānglái zuò zhǔnbèi",
+       "vn": "chuẩn bị cho tương lai"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我将来想开一家自己的饭馆。",
+       "py": "Wǒ jiānglái xiǎng kāi yì jiā zìjǐ de fànguǎn.",
+       "vn": "Sau này tôi muốn mở một quán ăn của riêng mình."
+      },
+      {
+       "zh": "为了将来能找到好工作，他现在非常努力。",
+       "py": "Wèile jiānglái néng zhǎodào hǎo gōngzuò, tā xiànzài fēicháng nǔlì.",
+       "vn": "Để sau này tìm được việc tốt, bây giờ cậu ấy rất cố gắng."
+      }
+     ]
+    },
+    {
+     "i": 32,
+     "zh": "当",
+     "py": "dāng",
+     "pos": "Động từ",
+     "vn": "làm, đảm nhiệm (nghề, chức vụ)",
+     "hv": "đương",
+     "cum": [
+      {
+       "zh": "当医生",
+       "py": "dāng yīshēng",
+       "vn": "làm bác sĩ"
+      },
+      {
+       "zh": "当老师",
+       "py": "dāng lǎoshī",
+       "vn": "làm giáo viên"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我小时候想当医生，现在想当老师。",
+       "py": "Wǒ xiǎoshíhou xiǎng dāng yīshēng, xiànzài xiǎng dāng lǎoshī.",
+       "vn": "Hồi nhỏ tôi muốn làm bác sĩ, bây giờ muốn làm giáo viên."
+      },
+      {
+       "zh": "他当了十年中文老师，教过很多国际学生。",
+       "py": "Tā dāng le shí nián Zhōngwén lǎoshī, jiào guò hěn duō guójì xuésheng.",
+       "vn": "Anh ấy làm giáo viên tiếng Trung mười năm, đã dạy rất nhiều sinh viên quốc tế."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 34,
+     "zh": "成为",
+     "py": "chéngwéi",
+     "pos": "Động từ",
+     "vn": "trở thành",
+     "hv": "thành vi",
+     "cum": [
+      {
+       "zh": "成为朋友",
+       "py": "chéngwéi péngyou",
+       "vn": "trở thành bạn bè"
+      },
+      {
+       "zh": "成为一名作家",
+       "py": "chéngwéi yì míng zuòjiā",
+       "vn": "trở thành một nhà văn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我们刚认识一个月，就成为了好朋友。",
+       "py": "Wǒmen gāng rènshi yí gè yuè, jiù chéngwéi le hǎo péngyou.",
+       "vn": "Chúng tôi mới quen một tháng đã trở thành bạn thân."
+      },
+      {
+       "zh": "通过努力，他终于成为了一名医生。",
+       "py": "Tōngguò nǔlì, tā zhōngyú chéngwéi le yì míng yīshēng.",
+       "vn": "Nhờ nỗ lực, cuối cùng anh ấy đã trở thành bác sĩ."
+      }
+     ]
+    },
+    {
+     "i": 35,
+     "zh": "教师",
+     "py": "jiàoshī",
+     "pos": "Danh từ",
+     "vn": "giáo viên",
+     "hv": "giáo sư",
+     "cum": [
+      {
+       "zh": "中文教师",
+       "py": "zhōngwén jiàoshī",
+       "vn": "giáo viên tiếng Trung"
+      },
+      {
+       "zh": "教师节",
+       "py": "jiàoshījié",
+       "vn": "Ngày nhà giáo"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "王一飞是一名中文教师。",
+       "py": "Wáng Yīfēi shì yì míng Zhōngwén jiàoshī.",
+       "vn": "Vương Nhất Phi là giáo viên tiếng Trung."
+      },
+      {
+       "zh": "九月十日是中国的教师节，学生们会给老师送花。",
+       "py": "Jiǔ yuè shí rì shì Zhōngguó de jiàoshījié, xuéshengmen huì gěi lǎoshī sòng huā.",
+       "vn": "Ngày 10 tháng 9 là Ngày nhà giáo của Trung Quốc, học sinh sẽ tặng hoa cho thầy cô."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 37,
+     "zh": "方面",
+     "py": "fāngmiàn",
+     "pos": "Danh từ",
+     "vn": "phương diện, mặt, lĩnh vực",
+     "hv": "phương diện",
+     "cum": [
+      {
+       "zh": "这方面",
+       "py": "zhè fāngmiàn",
+       "vn": "mặt này, lĩnh vực này"
+      },
+      {
+       "zh": "各方面",
+       "py": "gè fāngmiàn",
+       "vn": "mọi mặt"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我对经济方面的问题很感兴趣。",
+       "py": "Wǒ duì jīngjì fāngmiàn de wèntí hěn gǎnxìngqù.",
+       "vn": "Tôi rất hứng thú với các vấn đề về mặt kinh tế."
+      },
+      {
+       "zh": "他学习、工作各方面都表现得很好。",
+       "py": "Tā xuéxí, gōngzuò gè fāngmiàn dōu biǎoxiàn de hěn hǎo.",
+       "vn": "Về mọi mặt học tập, công việc, anh ấy đều thể hiện rất tốt."
+      }
+     ]
+    },
+    {
+     "i": 39,
+     "zh": "另",
+     "py": "lìng",
+     "pos": "Đại từ",
+     "vn": "khác, (cái) kia",
+     "hv": "lánh",
+     "cum": [
+      {
+       "zh": "另一个",
+       "py": "lìng yí gè",
+       "vn": "một cái khác"
+      },
+      {
+       "zh": "另一方面",
+       "py": "lìngyìfāngmiàn",
+       "vn": "mặt khác"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个不好看，给我看看另一个吧。",
+       "py": "Zhège bù hǎokàn, gěi wǒ kànkan lìng yí gè ba.",
+       "vn": "Cái này không đẹp, cho tôi xem cái khác đi."
+      },
+      {
+       "zh": "他有两个哥哥，一个是医生，另一个是教师。",
+       "py": "Tā yǒu liǎng gè gēge, yí gè shì yīshēng, lìng yí gè shì jiàoshī.",
+       "vn": "Anh ấy có hai người anh, một người là bác sĩ, người kia là giáo viên."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat"
+ },
+ "nguonAnh": [
+  {
+   "anh": "/images/hsk4v3/bai-1/anh/shitang.webp",
+   "tacPham": "Dalian University in 2018 64, college canteen.jpg",
+   "tacGia": "tomsky",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Dalian_University_in_2018_64,_college_canteen.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-1/anh/visa.webp",
+   "tacPham": "Visa of Russian Federation on a Chinese Passport.jpg",
+   "tacGia": "Government of Russian Federation",
+   "giayPhep": "Public domain",
+   "giayPhepUrl": "",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Visa_of_Russian_Federation_on_a_Chinese_Passport.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-1/anh/bo-si.webp",
+   "tacPham": "UIUC doctoral regalia.jpg",
+   "tacGia": "Deliveryreviled",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:UIUC_doctoral_regalia.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-1/anh/cang.webp",
+   "tacPham": "Container ship and cranes - geograph.org.uk - 4912845.jpg",
+   "tacGia": "Jonathan Thacker",
+   "giayPhep": "CC BY-SA 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Container_ship_and_cranes_-_geograph.org.uk_-_4912845.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-1/anh/toa-nha.webp",
+   "tacPham": "Main building of Tsinghua University (20190709103617).jpg",
+   "tacGia": "N509FZ",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Main_building_of_Tsinghua_University_(20190709103617).jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-1/anh/nghien-cuu.webp",
+   "tacPham": "CDC scientist transfers H7N9.png",
+   "tacGia": "James Gathany (CDC)",
+   "giayPhep": "Public domain",
+   "giayPhepUrl": "",
+   "nguon": "https://commons.wikimedia.org/wiki/File:CDC_scientist_transfers_H7N9.png"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-1/anh/thu-vien.webp",
+   "tacPham": "HKUST 香港科技大學 Library 圖書館 bookcase bookback old culture in Chiense Sept-2013.JPG",
+   "tacGia": "Dfoatlamfenddolmaon",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:HKUST_%E9%A6%99%E6%B8%AF%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%B8_Library_%E5%9C%96%E6%9B%B8%E9%A4%A8_bookcase_bookback_old_culture_in_Chiense_Sept-2013.JPG"
+  }
+ ]
 };

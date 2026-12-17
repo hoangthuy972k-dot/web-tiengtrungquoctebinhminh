@@ -22,7 +22,7 @@
 
 "dialogs": [
   {"tab":"Báo cáo công việc","scene":"在王一雪办公室 · Ở văn phòng Vương Nhất Tuyết (một đồng nghiệp đến báo cáo công việc với chị)","anh":"kv-1",
-   "nguoi":[{"ten":"同事","anh":"tongshi"},"王一雪"],
+   "nguoi":[{"ten":"同事","anh":"/images/nhan-vat/tongshi.svg"},"王一雪"],
    "preQuiz":[
      {"q":"同事把什么发到王一雪的邮箱了？","opts":["网店的名字","客户的信息","要买的东西","调查的计划"],"ans":3},
      {"q":"除了超市，同事还打算在哪儿进行调查？","opts":["网店","大学","菜市场","国际公司"],"ans":0}],
@@ -38,7 +38,7 @@
    "kelaiMau":"昨天同事把市场调查的计划书发到王一雪的邮箱，并请她看看在内容方面有没有需要改的。王一雪觉得计划书写得不错，就是调查的地点只有超市，不太够。同事说她会再加一些网店，并认真准备，按时完成任务。王一雪建议她做调查的时候要细心，注意了解客户真正的想法，如果遇到什么问题，及时跟她联系。"},
 
   {"tab":"Xin lời khuyên trước chuyến công tác","scene":"在公司 · Ở công ty (đồng nghiệp xin lời khuyên của Dương Đồng Lạc; nơi công sở Trung Quốc hay gọi đồng nghiệp lớn tuổi hơn, thân thiết là “×哥 / ×姐” — anh …, chị …, còn ở dịp trang trọng thì gọi chức danh như 经理)","anh":"kv-2",
-   "nguoi":[{"ten":"同事","anh":"tongshi"},"杨同乐"],
+   "nguoi":[{"ten":"同事","anh":"/images/nhan-vat/tongshi.svg"},"杨同乐"],
    "preQuiz":[
      {"q":"同事要去上海做什么？","opts":["出差","旅游","购物","看朋友"],"ans":0},
      {"q":"同事已经准备好什么了？","opts":["行李","新产品","要问的问题","给客户的礼物"],"ans":2}],

@@ -4290,11 +4290,11 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "陈天中",
-    "anh": "/images/hsk4v3/nv/chen.webp"
+    "anh": "/images/nhan-vat/chen.svg"
    },
    {
     "ten": "路人",
-    "anh": "/images/hsk4v3/bai-4/luren.webp"
+    "anh": "/images/nhan-vat/luren.svg"
    }
   ],
   "preQuiz": [
@@ -4364,11 +4364,11 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "白家月",
-    "anh": "/images/hsk4v3/nv/bai.webp"
+    "anh": "/images/nhan-vat/bai.svg"
    },
    {
     "ten": "邻居",
-    "anh": "/images/hsk4v3/bai-4/linju.webp"
+    "anh": "/images/nhan-vat/linju.svg"
    }
   ],
   "preQuiz": [
@@ -4438,7 +4438,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -4509,7 +4509,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -5481,4 +5481,1522 @@ var writingData = {
   "zh": "我们班一共有十二个同学，其中八个住在学校里，四个住在校外。住在校内的同学往往走路或者骑自行车去上课，他们觉得这样既方便，又能锻炼身体。住在校外的同学有的坐地铁，有的骑电动车。坐地铁不会堵车，能省不少时间，再说地铁站里还能买到早餐，没来得及吃早饭也不用担心。骑电动车速度快，充电也很方便，不过下大雨的时候就骑不了了。我觉得，绿色出行不仅能保护环境，也能让我们的心情更加愉快。要是距离不远，大家就尽量走路或者骑自行车吧！",
   "py": "Wǒmen bān yígòng yǒu shí èr gè tóngxué, qízhōng bā gè zhù zài xuéxiào lǐ, sì gè zhù zài xiào wài. Zhù zài xiào nèi de tóngxué wǎngwǎng zǒulù huòzhě qí zìxíngchē qù shàngkè, tāmen juéde zhèyàng jì fāngbiàn, yòu néng duànliàn shēntǐ. Zhù zài xiào wài de tóngxué yǒude zuò dìtiě, yǒude qí diàndòngchē. Zuò dìtiě bú huì dǔchē, néng shěng bùshǎo shíjiān, zàishuō dìtiězhàn lǐ hái néng mǎidào zǎocān, méi láidejí chī zǎofàn yě búyòng dānxīn. Qí diàndòngchē sùdù kuài, chōngdiàn yě hěn fāngbiàn, búguò xià dàyǔ de shíhou jiù qí bu liǎo le. Wǒ juéde, lǜsè chūxíng bùjǐn néng bǎohù huánjìng, yě néng ràng wǒmen de xīnqíng gèngjiā yúkuài. Yàoshi jùlí bù yuǎn, dàjiā jiù jǐnliàng zǒulù huòzhě qí zìxíngchē ba!"
  }
+};
+var trucQuanData = {
+ "anhMo": {
+  "src": "/images/hsk4v3/bai-4/anh/xe-dien.webp",
+  "w": 720,
+  "h": 540,
+  "chu": "Bài 4: Ở các thành phố Trung Quốc, xe điện 电动车 có mặt khắp nơi — đi quãng ngắn vừa nhanh vừa rẻ, “既方便又省钱”. Ở ga tàu điện ngầm còn có chỗ sạc điện thoại miễn phí, có cả xe đồ ăn sáng. Em hay đi học bằng phương tiện gì?",
+  "zh": "电动车",
+  "py": "diàndòngchē",
+  "vn": "xe điện (xe đạp điện / xe máy điện)"
+ },
+ "khoiDong": {
+  "de": "Nhìn 4 ảnh, ghép mỗi ảnh với TỪ MỚI đúng và ĐỘNG TỪ hay đi kèm với nó (vd 骑 + 电动车 = đi xe điện). Chạm một thẻ bên dưới rồi chạm vào ảnh (hoặc chạm ảnh trước).",
+  "vi": [
+   {
+    "zh": "提",
+    "py": "tí",
+    "vn": "xách"
+   },
+   {
+    "zh": "吃",
+    "py": "chī",
+    "vn": "ăn"
+   },
+   {
+    "zh": "送",
+    "py": "sòng",
+    "vn": "tặng"
+   },
+   {
+    "zh": "骑",
+    "py": "qí",
+    "vn": "đi, cưỡi (xe)"
+   }
+  ],
+  "nhanTen": "Từ mới",
+  "nhanVi": "Động từ đi kèm",
+  "khen": "🎉 Đúng hết! Em là người hàng xóm tốt bụng rồi đấy.",
+  "mon": [
+   {
+    "src": "/images/hsk4v3/bai-4/anh/tui.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "袋子",
+    "py": "dàizi",
+    "vn": "túi, bao",
+    "vi": [
+     "提"
+    ],
+    "giai": "Túi đựng đồ đi chợ. Xách túi: 提袋子 — 提 là xách (tay buông thẳng xuống), như Gia Nguyệt 提 đồ lên lầu giúp cô hàng xóm."
+   },
+   {
+    "src": "/images/hsk4v3/bai-4/anh/bua-sang.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "早餐",
+    "py": "zǎocān",
+    "vn": "bữa sáng",
+    "vi": [
+     "吃"
+    ],
+    "giai": "Bữa sáng kiểu Trung Quốc: bánh bao, quẩy, sữa đậu nành… 吃早餐 = ăn sáng. Ở ga tàu điện ngầm có 早餐车 (xe bán đồ ăn sáng)."
+   },
+   {
+    "src": "/images/hsk4v3/bai-4/anh/hoa-tuoi.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "鲜花",
+    "py": "xiānhuā",
+    "vn": "hoa tươi",
+    "vi": [
+     "送"
+    ],
+    "giai": "Một bó hoa tươi: 一束鲜花. Tặng hoa: 送鲜花 (送 + ai + 鲜花), vd 母亲节给妈妈送鲜花."
+   },
+   {
+    "src": "/images/hsk4v3/bai-4/anh/xe-dien.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "电动车",
+    "py": "diàndòngchē",
+    "vn": "xe điện (xe đạp điện / xe máy điện)",
+    "vi": [
+     "骑"
+    ],
+    "giai": "Xe đạp điện / xe máy điện. Các loại xe có yên ngồi “cưỡi” lên dùng 骑: 骑电动车, 骑自行车 (còn ô tô thì 开车)."
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 1,
+     "zh": "停",
+     "py": "tíng",
+     "pos": "Động từ",
+     "vn": "dừng, ngừng, tạnh; đỗ (xe)",
+     "hv": "đình",
+     "cum": [
+      {
+       "zh": "雨停了",
+       "py": "yǔ tíng le",
+       "vn": "mưa tạnh rồi"
+      },
+      {
+       "zh": "停车",
+       "py": "tíngchē",
+       "vn": "đỗ xe"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "外面的雨停了，咱们出去走走吧。",
+       "py": "Wàimian de yǔ tíng le, zánmen chūqu zǒuzou ba.",
+       "vn": "Mưa ngoài trời tạnh rồi, mình ra ngoài đi dạo chút đi."
+      },
+      {
+       "zh": "这里不能停车，请您开到前面去。",
+       "py": "Zhèli bù néng tíngchē, qǐng nín kāidào qiánmian qù.",
+       "vn": "Ở đây không được đỗ xe, mời anh lái lên phía trước."
+      }
+     ]
+    },
+    {
+     "i": 4,
+     "zh": "信号",
+     "py": "xìnhào",
+     "pos": "Danh từ",
+     "vn": "tín hiệu, sóng (điện thoại)",
+     "hv": "tín hiệu",
+     "cum": [
+      {
+       "zh": "没有信号",
+       "py": "méiyǒu xìnhào",
+       "vn": "không có sóng"
+      },
+      {
+       "zh": "信号不好",
+       "py": "xìnhào bù hǎo",
+       "vn": "sóng yếu"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "山上的信号不太好，电话打不通。",
+       "py": "Shānshang de xìnhào bú tài hǎo, diànhuà dǎ bù tōng.",
+       "vn": "Trên núi sóng không tốt lắm, gọi điện không được."
+      },
+      {
+       "zh": "地铁里信号不好，我等会儿再给你打。",
+       "py": "Dìtiě lǐ xìnhào bù hǎo, wǒ děng huìr zài gěi nǐ dǎ.",
+       "vn": "Trong tàu điện ngầm sóng yếu, lát nữa tôi gọi lại cho bạn."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 2,
+     "zh": "交",
+     "py": "jiāo",
+     "pos": "Động từ",
+     "vn": "nộp, đóng (tiền); giao (cho ai)",
+     "hv": "giao",
+     "cum": [
+      {
+       "zh": "交作业",
+       "py": "jiāo zuòyè",
+       "vn": "nộp bài tập"
+      },
+      {
+       "zh": "交房租",
+       "py": "jiāo fángzū",
+       "vn": "đóng tiền nhà"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "明天以前要把作业交给老师。",
+       "py": "Míngtiān yǐqián yào bǎ zuòyè jiāogěi lǎoshī.",
+       "vn": "Trước ngày mai phải nộp bài tập cho thầy."
+      },
+      {
+       "zh": "你的房租交了吗？房东刚才打电话问了。",
+       "py": "Nǐ de fángzū jiāo le ma? Fángdōng gāngcái dǎdiànhuà wèn le.",
+       "vn": "Tiền nhà của bạn đóng chưa? Chủ nhà vừa gọi điện hỏi đấy."
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "zh": "费",
+     "py": "fèi",
+     "pos": "Danh từ / Động từ",
+     "vn": "phí, tiền (phải trả); tốn, hao",
+     "hv": "phí",
+     "cum": [
+      {
+       "zh": "电话费",
+       "py": "diàn huàfèi",
+       "vn": "tiền điện thoại"
+      },
+      {
+       "zh": "学费",
+       "py": "xuéfèi",
+       "vn": "học phí"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "骑自行车不费钱，还能锻炼身体。",
+       "py": "Qí zìxíngchē bú fèi qián, hái néng duànliàn shēntǐ.",
+       "vn": "Đi xe đạp không tốn tiền, lại còn rèn luyện được thân thể."
+      },
+      {
+       "zh": "这个月的电话费有点儿高，我得少打点儿电话。",
+       "py": "Zhège yuè de diàn huàfèi yǒudiǎnr gāo, wǒ děi shǎo dǎ diǎnr diànhuà.",
+       "vn": "Tiền điện thoại tháng này hơi cao, tôi phải gọi ít đi một chút."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 6,
+     "zh": "联系",
+     "py": "liánxì",
+     "pos": "Động từ",
+     "vn": "liên hệ, liên lạc",
+     "hv": "liên hệ",
+     "cum": [
+      {
+       "zh": "跟他联系",
+       "py": "gēn tā liánxì",
+       "vn": "liên lạc với anh ấy"
+      },
+      {
+       "zh": "保持联系",
+       "py": "bǎochí liánxì",
+       "vn": "giữ liên lạc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "今天我再准备一下材料，明天跟您联系。",
+       "py": "Jīntiān wǒ zài zhǔnbèi yíxià cáiliào, míngtiān gēn nín liánxì.",
+       "vn": "Hôm nay tôi chuẩn bị thêm hồ sơ, ngày mai sẽ liên hệ với anh/chị."
+      },
+      {
+       "zh": "毕业以后，我们也要常常联系啊。",
+       "py": "Bìyè yǐhòu, wǒmen yě yào chángcháng liánxì ā.",
+       "vn": "Tốt nghiệp rồi, chúng mình cũng phải thường xuyên liên lạc nhé."
+      }
+     ]
+    },
+    {
+     "i": 7,
+     "zh": "方式",
+     "py": "fāngshì",
+     "pos": "Danh từ",
+     "vn": "cách, phương thức",
+     "hv": "phương thức",
+     "cum": [
+      {
+       "zh": "联系方式",
+       "py": "liánxì fāngshì",
+       "vn": "cách liên lạc"
+      },
+      {
+       "zh": "学习方式",
+       "py": "xuéxí fāngshì",
+       "vn": "cách học"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你能给我留一个联系方式吗？",
+       "py": "Nǐ néng gěi wǒ liú yí gè liánxì fāngshì ma?",
+       "vn": "Bạn có thể để lại cho tôi cách liên lạc không?"
+      },
+      {
+       "zh": "每个人的学习方式不一样，自己喜欢的就是最好的。",
+       "py": "Měi gè rén de xuéxí fāngshì bù yíyàng, zìjǐ xǐhuan de jiùshì zuìhǎo de.",
+       "vn": "Cách học của mỗi người mỗi khác, mình thích cách nào thì đó là cách tốt nhất."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 5,
+     "zh": "感谢",
+     "py": "gǎnxiè",
+     "pos": "Động từ",
+     "vn": "cảm ơn, biết ơn",
+     "hv": "cảm tạ",
+     "cum": [
+      {
+       "zh": "太感谢你了",
+       "py": "tài gǎnxiè nǐ le",
+       "vn": "cảm ơn bạn nhiều lắm"
+      },
+      {
+       "zh": "感谢大家",
+       "py": "gǎnxiè dàjiā",
+       "vn": "cảm ơn mọi người"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "感谢大家这几天对我的帮助。",
+       "py": "Gǎnxiè dàjiā zhè jǐ tiān duì wǒ de bāngzhù.",
+       "vn": "Cảm ơn mọi người mấy ngày nay đã giúp đỡ tôi."
+      },
+      {
+       "zh": "你帮了我这么多，真不知道怎么感谢你。",
+       "py": "Nǐ bāng le wǒ zhème duō, zhēn bù zhīdao zěnme gǎnxiè nǐ.",
+       "vn": "Bạn giúp tôi nhiều thế, thật không biết cảm ơn bạn thế nào."
+      }
+     ]
+    },
+    {
+     "i": 8,
+     "zh": "客气",
+     "py": "kèqi",
+     "pos": "Động từ / Tính từ",
+     "vn": "khách sáo; lịch sự, nhã nhặn",
+     "hv": "khách khí",
+     "cum": [
+      {
+       "zh": "别客气",
+       "py": "bié kèqi",
+       "vn": "đừng khách sáo"
+      },
+      {
+       "zh": "很客气",
+       "py": "hěn kèqi",
+       "vn": "rất lịch sự"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他对每个人都很客气。",
+       "py": "Tā duì měi gè rén dōu hěn kèqi.",
+       "vn": "Anh ấy rất lịch sự với mọi người."
+      },
+      {
+       "zh": "大家都是朋友，别客气，多吃点儿！",
+       "py": "Dàjiā dōu shì péngyou, bié kèqi, duō chī diǎnr!",
+       "vn": "Mọi người đều là bạn bè cả, đừng khách sáo, ăn nhiều vào!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 0,
+     "zh": "啊",
+     "py": "ā",
+     "pos": "Thán từ",
+     "vn": "á, à (thốt lên khi ngạc nhiên, hốt hoảng, chợt nhận ra)",
+     "hv": "a",
+     "cum": [
+      {
+       "zh": "啊，下雨了！",
+       "py": "ā, xiàyǔ le!",
+       "vn": "Á, mưa rồi!"
+      },
+      {
+       "zh": "啊，我想起来了",
+       "py": "ā, wǒ xiǎng qǐlai le",
+       "vn": "À, tôi nhớ ra rồi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "啊，我忘带钥匙了！",
+       "py": "Ā, wǒ wàng dài yàoshi le!",
+       "vn": "Á, tôi quên mang chìa khóa rồi!"
+      },
+      {
+       "zh": "啊，下雪了！我们快出去看看吧。",
+       "py": "Ā, xià xuě le! Wǒmen kuài chūqu kànkan ba.",
+       "vn": "Á, tuyết rơi rồi! Mình mau ra ngoài xem đi."
+      }
+     ]
+    },
+    {
+     "i": 17,
+     "zh": "辛苦",
+     "py": "xīnkǔ",
+     "pos": "Động từ / Tính từ",
+     "vn": "vất vả; làm phiền (ai) vất vả",
+     "hv": "tân khổ",
+     "cum": [
+      {
+       "zh": "辛苦你了",
+       "py": "xīnkǔ nǐ le",
+       "vn": "làm phiền bạn rồi"
+      },
+      {
+       "zh": "很辛苦",
+       "py": "hěn xīnkǔ",
+       "vn": "rất vất vả"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "爸爸每天工作很辛苦。",
+       "py": "Bàba měitiān gōngzuò hěn xīnkǔ.",
+       "vn": "Bố mỗi ngày làm việc rất vất vả."
+      },
+      {
+       "zh": "你今天帮我搬家，辛苦你了！",
+       "py": "Nǐ jīntiān bāng wǒ bānjiā, xīnkǔ nǐ le!",
+       "vn": "Hôm nay bạn giúp tôi chuyển nhà, vất vả cho bạn quá!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-4/anh/tui.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "提袋子 · xách túi"
+    }
+   ],
+   "tu": [
+    {
+     "i": 10,
+     "zh": "提",
+     "py": "tí",
+     "pos": "Động từ",
+     "vn": "xách (tay buông thẳng xuống)",
+     "hv": "đề",
+     "cum": [
+      {
+       "zh": "提袋子",
+       "py": "tí dàizi",
+       "vn": "xách túi"
+      },
+      {
+       "zh": "提不动",
+       "py": "tí bu dòng",
+       "vn": "xách không nổi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "妈妈提着一大袋水果回来了。",
+       "py": "Māma tí zhe yí dà dài shuǐguǒ huílai le.",
+       "vn": "Mẹ xách một túi hoa quả to về."
+      },
+      {
+       "zh": "这些东西太重了，我一个人提不动。",
+       "py": "Zhèxiē dōngxi tài zhòng le, wǒ yí gè rén tí bu dòng.",
+       "vn": "Đồ này nặng quá, một mình tôi xách không nổi."
+      }
+     ]
+    },
+    {
+     "i": 11,
+     "zh": "袋子",
+     "py": "dàizi",
+     "pos": "Danh từ",
+     "vn": "túi, bao",
+     "hv": "đại tử",
+     "cum": [
+      {
+       "zh": "纸袋子",
+       "py": "zhǐ dàizi",
+       "vn": "túi giấy"
+      },
+      {
+       "zh": "一个袋子",
+       "py": "yí gè dàizi",
+       "vn": "một cái túi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "去超市的时候，我习惯自己带袋子。",
+       "py": "Qù chāoshì de shíhou, wǒ xíguàn zìjǐ dài dàizi.",
+       "vn": "Khi đi siêu thị, tôi quen tự mang túi."
+      },
+      {
+       "zh": "你把这些苹果放进袋子里吧。",
+       "py": "Nǐ bǎ zhèxiē píngguǒ fàngjìn dàizi lǐ ba.",
+       "vn": "Bạn cho mấy quả táo này vào túi đi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 12,
+     "zh": "重",
+     "py": "zhòng",
+     "pos": "Tính từ / Danh từ",
+     "vn": "nặng; trọng lượng, cân nặng",
+     "hv": "trọng",
+     "cum": [
+      {
+       "zh": "太重了",
+       "py": "tài zhòng le",
+       "vn": "nặng quá"
+      },
+      {
+       "zh": "有多重",
+       "py": "yǒu duō zhòng",
+       "vn": "nặng bao nhiêu"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你的书包怎么这么重？里面放了什么？",
+       "py": "Nǐ de shūbāo zěnme zhème zhòng? Lǐmian fàng le shénme?",
+       "vn": "Cặp sách của bạn sao nặng thế? Bên trong để gì vậy?"
+      },
+      {
+       "zh": "这个西瓜有多重？我看有十公斤吧。",
+       "py": "Zhège xīguā yǒu duō zhòng? Wǒ kàn yǒu shí gōngjīn ba.",
+       "vn": "Quả dưa hấu này nặng bao nhiêu? Tôi đoán phải mười cân."
+      }
+     ]
+    },
+    {
+     "i": 27,
+     "zh": "力气",
+     "py": "lìqi",
+     "pos": "Danh từ",
+     "vn": "sức lực, sức",
+     "hv": "lực khí",
+     "cum": [
+      {
+       "zh": "没力气",
+       "py": "méi lìqi",
+       "vn": "hết sức"
+      },
+      {
+       "zh": "力气很大",
+       "py": "lìqi hěn dà",
+       "vn": "rất khỏe"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "咱们先休息休息吧，我一点儿力气也没有了。",
+       "py": "Zánmen xiān xiūxi xiūxi ba, wǒ yìdiǎnr lìqi yě méiyǒu le.",
+       "vn": "Mình nghỉ một lát đi, tôi chẳng còn chút sức nào nữa."
+      },
+      {
+       "zh": "他个子不高，不过力气很大。",
+       "py": "Tā gèzi bù gāo, búguò lìqi hěn dà.",
+       "vn": "Anh ấy không cao, có điều rất khỏe."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 15,
+     "zh": "之间",
+     "py": "zhījiān",
+     "pos": "Danh từ",
+     "vn": "giữa (hai / nhiều người, vật, thời điểm)",
+     "hv": "chi gian",
+     "cum": [
+      {
+       "zh": "邻居之间",
+       "py": "línjū zhījiān",
+       "vn": "giữa hàng xóm với nhau"
+      },
+      {
+       "zh": "朋友之间",
+       "py": "péngyou zhījiān",
+       "vn": "giữa bạn bè"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我们俩之间的事，你就别管了。",
+       "py": "Wǒmen liǎ zhījiān de shì, nǐ jiù bié guǎn le.",
+       "vn": "Chuyện giữa hai chúng tôi, bạn đừng xen vào."
+      },
+      {
+       "zh": "北京和上海之间有很多火车，非常方便。",
+       "py": "Běijīng hé Shànghǎi zhījiān yǒu hěn duō huǒchē, fēicháng fāngbiàn.",
+       "vn": "Giữa Bắc Kinh và Thượng Hải có rất nhiều chuyến tàu, vô cùng tiện lợi."
+      }
+     ]
+    },
+    {
+     "i": 16,
+     "zh": "互相",
+     "py": "hùxiāng",
+     "pos": "Phó từ",
+     "vn": "lẫn nhau, với nhau",
+     "hv": "hỗ tương",
+     "cum": [
+      {
+       "zh": "互相帮助",
+       "py": "hùxiāng bāngzhù",
+       "vn": "giúp đỡ lẫn nhau"
+      },
+      {
+       "zh": "互相了解",
+       "py": "hùxiāng liǎojiě",
+       "vn": "hiểu nhau"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我们俩经常互相学习对方的语言。",
+       "py": "Wǒmen liǎ jīngcháng hùxiāng xuéxí duìfāng de yǔyán.",
+       "vn": "Hai chúng tôi thường học ngôn ngữ của nhau."
+      },
+      {
+       "zh": "在新的环境里，大家要多互相了解。",
+       "py": "Zài xīn de huánjìng lǐ, dàjiā yào duō hùxiāng liǎojiě.",
+       "vn": "Ở môi trường mới, mọi người nên tìm hiểu nhau nhiều hơn."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 13,
+     "zh": "算",
+     "py": "suàn",
+     "pos": "Động từ",
+     "vn": "coi như, được tính là; tính (toán)",
+     "hv": "toán",
+     "cum": [
+      {
+       "zh": "不算远",
+       "py": "bú suàn yuǎn",
+       "vn": "không xa lắm"
+      },
+      {
+       "zh": "算了",
+       "py": "suànle",
+       "vn": "thôi, bỏ đi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这里离学校不算远，走路十分钟就到。",
+       "py": "Zhèli lí xuéxiào bú suàn yuǎn, zǒulù shí fēnzhōng jiù dào.",
+       "vn": "Chỗ này cách trường không xa lắm, đi bộ mười phút là tới."
+      },
+      {
+       "zh": "算了，太晚了，我们明天再去吧。",
+       "py": "Suànle, tài wǎn le, wǒmen míngtiān zài qù ba.",
+       "vn": "Thôi bỏ đi, muộn quá rồi, mai chúng ta hãy đi."
+      }
+     ]
+    },
+    {
+     "i": 14,
+     "zh": "再说",
+     "py": "zàishuō",
+     "pos": "Liên từ",
+     "vn": "hơn nữa, vả lại, với lại",
+     "hv": "tái thuyết",
+     "cum": [
+      {
+       "zh": "以后再说",
+       "py": "yǐhòu zàishuō",
+       "vn": "để sau hãy tính"
+      },
+      {
+       "zh": "明天再说",
+       "py": "míngtiān zàishuō",
+       "vn": "mai tính"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我不想去看电影，票太贵了，再说我明天还要考试。",
+       "py": "Wǒ bù xiǎng qù kàn diànyǐng, piào tài guì le, zàishuō wǒ míngtiān hái yào kǎoshì.",
+       "vn": "Tôi không muốn đi xem phim, vé đắt quá, vả lại mai tôi còn phải thi."
+      },
+      {
+       "zh": "这件事我们以后再说吧，先吃饭。",
+       "py": "Zhè jiàn shì wǒmen yǐhòu zàishuō ba, xiān chīfàn.",
+       "vn": "Chuyện này để sau hãy tính, ăn cơm trước đã."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 18,
+     "zh": "出行",
+     "py": "chūxíng",
+     "pos": "Động từ",
+     "vn": "đi lại, ra ngoài đi đường",
+     "hv": "xuất hành",
+     "cum": [
+      {
+       "zh": "出行方式",
+       "py": "chūxíng fāngshì",
+       "vn": "cách đi lại"
+      },
+      {
+       "zh": "绿色出行",
+       "py": "lǜsè chūxíng",
+       "vn": "đi lại xanh"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "绿色出行既能保护环境，又能锻炼身体。",
+       "py": "Lǜsè chūxíng jì néng bǎohù huánjìng, yòu néng duànliàn shēntǐ.",
+       "vn": "Đi lại xanh vừa bảo vệ môi trường, vừa rèn luyện được thân thể."
+      },
+      {
+       "zh": "放假的时候出行的人特别多，最好早点儿买票。",
+       "py": "Fàngjià de shíhou chūxíng de rén tèbié duō, zuìhǎo zǎodiǎnr mǎipiào.",
+       "vn": "Ngày nghỉ người đi lại đặc biệt đông, tốt nhất nên mua vé sớm."
+      }
+     ]
+    },
+    {
+     "i": 19,
+     "zh": "距离",
+     "py": "jùlí",
+     "pos": "Danh từ / Động từ",
+     "vn": "khoảng cách, cự ly; cách (xa)",
+     "hv": "cự li",
+     "cum": [
+      {
+       "zh": "短距离",
+       "py": "duǎn jùlí",
+       "vn": "cự ly ngắn"
+      },
+      {
+       "zh": "距离不远",
+       "py": "jùlí bù yuǎn",
+       "vn": "khoảng cách không xa"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我家距离学校很近，走路五分钟就到。",
+       "py": "Wǒ jiā jùlí xuéxiào hěn jìn, zǒulù wǔ fēnzhōng jiù dào.",
+       "vn": "Nhà tôi cách trường rất gần, đi bộ năm phút là tới."
+      },
+      {
+       "zh": "这么短的距离，不用打车，走过去吧。",
+       "py": "Zhème duǎn de jùlí, búyòng dǎchē, zǒu guòqu ba.",
+       "vn": "Khoảng cách ngắn thế này, không cần gọi taxi, đi bộ qua thôi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-4/anh/xe-dien.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "电动车 · xe điện đỗ bên đường"
+    }
+   ],
+   "tu": [
+    {
+     "i": 22,
+     "zh": "电动车",
+     "py": "diàndòngchē",
+     "pos": "Danh từ",
+     "vn": "xe điện (xe đạp điện / xe máy điện)",
+     "hv": "điện động xa",
+     "cum": [
+      {
+       "zh": "骑电动车",
+       "py": "qí diàndòngchē",
+       "vn": "đi xe điện"
+      },
+      {
+       "zh": "一辆电动车",
+       "py": "yí liàng diàndòngchē",
+       "vn": "một chiếc xe điện"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我每天骑电动车上班，二十分钟就到了。",
+       "py": "Wǒ měitiān qí diàndòngchē shàngbān, èrshí fēnzhōng jiù dào le.",
+       "vn": "Hằng ngày tôi đi xe điện đi làm, hai mươi phút là đến."
+      },
+      {
+       "zh": "在中国的城市里，骑电动车的人特别多。",
+       "py": "Zài Zhōngguó de chéngshì lǐ, qí diàndòngchē de rén tèbié duō.",
+       "vn": "Ở các thành phố Trung Quốc, người đi xe điện rất đông."
+      }
+     ]
+    },
+    {
+     "i": 25,
+     "zh": "流行",
+     "py": "liúxíng",
+     "pos": "Động từ",
+     "vn": "thịnh hành, đang mốt, phổ biến",
+     "hv": "lưu hành",
+     "cum": [
+      {
+       "zh": "很流行",
+       "py": "hěn liúxíng",
+       "vn": "rất thịnh hành"
+      },
+      {
+       "zh": "越来越流行",
+       "py": "yuèláiyuè liúxíng",
+       "vn": "ngày càng thịnh hành"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "是啊，看来今年比较流行绿色。",
+       "py": "Shì ā, kànlái jīnnián bǐjiào liúxíng lǜsè.",
+       "vn": "Đúng thế, xem ra năm nay khá chuộng màu xanh lá."
+      },
+      {
+       "zh": "这种衣服今年很流行，很多年轻人都在穿。",
+       "py": "Zhè zhǒng yīfu jīnnián hěn liúxíng, hěn duō niánqīngrén dōu zài chuān.",
+       "vn": "Kiểu quần áo này năm nay rất thịnh hành, nhiều người trẻ đang mặc."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-4/anh/sac-dien.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "充电 · sạc điện"
+    }
+   ],
+   "tu": [
+    {
+     "i": 24,
+     "zh": "充电",
+     "py": "chōngdiàn",
+     "pos": "Động từ",
+     "vn": "sạc điện, sạc pin",
+     "hv": "sung điện",
+     "cum": [
+      {
+       "zh": "给手机充电",
+       "py": "gěi shǒujī chōngdiàn",
+       "vn": "sạc điện thoại"
+      },
+      {
+       "zh": "充一下电",
+       "py": "chōng yíxià diàn",
+       "vn": "sạc một chút"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我的手机快没电了，这里能充电吗？",
+       "py": "Wǒ de shǒujī kuài méi diàn le, zhèli néng chōngdiàn ma?",
+       "vn": "Điện thoại tôi sắp hết pin rồi, ở đây sạc được không?"
+      },
+      {
+       "zh": "电动车每天晚上都要充电。",
+       "py": "Diàndòngchē měitiān wǎnshang dōu yào chōngdiàn.",
+       "vn": "Xe điện tối nào cũng phải sạc."
+      }
+     ]
+    },
+    {
+     "i": 31,
+     "zh": "免费",
+     "py": "miǎnfèi",
+     "pos": "Động từ",
+     "vn": "miễn phí",
+     "hv": "miễn phí",
+     "cum": [
+      {
+       "zh": "免费上网",
+       "py": "miǎnfèi shàngwǎng",
+       "vn": "lên mạng miễn phí"
+      },
+      {
+       "zh": "免费服务",
+       "py": "miǎnfèi fúwù",
+       "vn": "dịch vụ miễn phí"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个博物馆每周二免费。",
+       "py": "Zhège bówùguǎn měi zhōu èr miǎnfèi.",
+       "vn": "Bảo tàng này thứ Ba hằng tuần miễn phí."
+      },
+      {
+       "zh": "这家咖啡店可以免费上网。",
+       "py": "Zhè jiā kāfēidiàn kěyǐ miǎnfèi shàngwǎng.",
+       "vn": "Quán cà phê này được lên mạng miễn phí."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 23,
+     "zh": "速度",
+     "py": "sùdù",
+     "pos": "Danh từ",
+     "vn": "tốc độ",
+     "hv": "tốc độ",
+     "cum": [
+      {
+       "zh": "速度快",
+       "py": "sùdù kuài",
+       "vn": "tốc độ nhanh"
+      },
+      {
+       "zh": "上网速度",
+       "py": "shàngwǎng sùdù",
+       "vn": "tốc độ mạng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "开车的时候，速度不要太快。",
+       "py": "Kāichē de shíhou, sùdù búyào tài kuài.",
+       "vn": "Khi lái xe, tốc độ đừng quá nhanh."
+      },
+      {
+       "zh": "这里的网络速度很快，下载软件一会儿就好了。",
+       "py": "Zhèli de wǎngluò sùdù hěn kuài, xiàzài ruǎnjiàn yíhuìr jiù hǎo le.",
+       "vn": "Mạng ở đây tốc độ rất nhanh, tải phần mềm một lát là xong."
+      }
+     ]
+    },
+    {
+     "i": 20,
+     "zh": "往往",
+     "py": "wǎngwǎng",
+     "pos": "Phó từ",
+     "vn": "thường thường, thường (theo quy luật)",
+     "hv": "vãng vãng",
+     "cum": [
+      {
+       "zh": "往往是",
+       "py": "wǎngwǎng shì",
+       "vn": "thường là"
+      },
+      {
+       "zh": "往往会",
+       "py": "wǎngwǎng huì",
+       "vn": "thường sẽ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "周末的时候，这家饭馆往往人很多。",
+       "py": "Zhōumò de shíhou, zhè jiā fànguǎn wǎngwǎng rén hěn duō.",
+       "vn": "Cuối tuần, nhà hàng này thường rất đông."
+      },
+      {
+       "zh": "早上七八点的时候，路上往往车很多。",
+       "py": "Zǎoshang qī bā diǎn de shíhou, lùshang wǎngwǎng chē hěn duō.",
+       "vn": "Bảy tám giờ sáng, trên đường thường rất đông xe."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 21,
+     "zh": "既",
+     "py": "jì",
+     "pos": "Phó từ",
+     "vn": "vừa…, đã… (lại…)",
+     "hv": "ký",
+     "cum": [
+      {
+       "zh": "既……又……",
+       "py": "jì…… yòu……",
+       "vn": "vừa … vừa …"
+      },
+      {
+       "zh": "既方便又便宜",
+       "py": "jì fāngbiàn yòu piányi",
+       "vn": "vừa tiện vừa rẻ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个房子既安静又干净，就是有点儿远。",
+       "py": "Zhège fángzi jì ānjìng yòu gānjìng, jiùshì yǒudiǎnr yuǎn.",
+       "vn": "Căn nhà này vừa yên tĩnh vừa sạch sẽ, chỉ có điều hơi xa."
+      },
+      {
+       "zh": "坐地铁既快又便宜，所以我每天坐地铁上班。",
+       "py": "Zuò dìtiě jì kuài yòu piányi, suǒyǐ wǒ měitiān zuò dìtiě shàngbān.",
+       "vn": "Đi tàu điện ngầm vừa nhanh vừa rẻ, nên ngày nào tôi cũng đi tàu điện ngầm đi làm."
+      }
+     ]
+    },
+    {
+     "i": 26,
+     "zh": "省",
+     "py": "shěng",
+     "pos": "Động từ",
+     "vn": "tiết kiệm, đỡ tốn",
+     "hv": "tỉnh",
+     "cum": [
+      {
+       "zh": "省钱",
+       "py": "shěng qián",
+       "vn": "tiết kiệm tiền"
+      },
+      {
+       "zh": "省时间",
+       "py": "shěng shíjiān",
+       "vn": "tiết kiệm thời gian"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "在网上买东西能省不少钱。",
+       "py": "Zài wǎngshang mǎi dōngxi néng shěng bùshǎo qián.",
+       "vn": "Mua đồ trên mạng tiết kiệm được khá nhiều tiền."
+      },
+      {
+       "zh": "坐地铁比坐公共汽车省时间。",
+       "py": "Zuò dìtiě bǐ zuò gōnggòngqìchē shěng shíjiān.",
+       "vn": "Đi tàu điện ngầm tiết kiệm thời gian hơn đi xe buýt."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 28,
+     "zh": "乘客",
+     "py": "chéngkè",
+     "pos": "Danh từ",
+     "vn": "hành khách",
+     "hv": "thừa khách",
+     "cum": [
+      {
+       "zh": "一位乘客",
+       "py": "yí wèi chéngkè",
+       "vn": "một hành khách"
+      },
+      {
+       "zh": "地铁乘客",
+       "py": "dìtiě chéngkè",
+       "vn": "hành khách tàu điện ngầm"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "一位乘客看到了，问她需不需要帮忙。",
+       "py": "Yí wèi chéngkè kàndào le, wèn tā xū bu xūyào bāngmáng.",
+       "vn": "Một hành khách nhìn thấy, hỏi cô ấy có cần giúp không."
+      },
+      {
+       "zh": "地铁上，很多乘客都在看手机。",
+       "py": "Dìtiě shàng, hěn duō chéngkè dōu zài kàn shǒujī.",
+       "vn": "Trên tàu điện ngầm, rất nhiều hành khách đang xem điện thoại."
+      }
+     ]
+    },
+    {
+     "i": 29,
+     "zh": "购买",
+     "py": "gòumǎi",
+     "pos": "Động từ",
+     "vn": "mua (trang trọng)",
+     "hv": "cấu mãi",
+     "cum": [
+      {
+       "zh": "购买车票",
+       "py": "gòumǎi chēpiào",
+       "vn": "mua vé xe"
+      },
+      {
+       "zh": "网上购买",
+       "py": "wǎngshang gòumǎi",
+       "vn": "mua trên mạng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "您可以在网上购买火车票。",
+       "py": "Nín kěyǐ zài wǎngshang gòumǎi huǒchēpiào.",
+       "vn": "Quý khách có thể mua vé tàu hỏa trên mạng."
+      },
+      {
+       "zh": "购买东西以前，最好比较一下价格。",
+       "py": "Gòumǎi dōngxi yǐqián, zuìhǎo bǐjiào yíxià jiàgé.",
+       "vn": "Trước khi mua đồ, tốt nhất nên so sánh giá một chút."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-4/anh/bua-sang.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "中式早餐 · bữa sáng kiểu Trung Quốc"
+    }
+   ],
+   "tu": [
+    {
+     "i": 32,
+     "zh": "早餐",
+     "py": "zǎocān",
+     "pos": "Danh từ",
+     "vn": "bữa sáng",
+     "hv": "tảo xan",
+     "cum": [
+      {
+       "zh": "吃早餐",
+       "py": "chī zǎocān",
+       "vn": "ăn sáng"
+      },
+      {
+       "zh": "早餐车",
+       "py": "zǎocān chē",
+       "vn": "xe đồ ăn sáng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "小王选好早餐后，突然发现手机没电了。",
+       "py": "Xiǎo Wáng xuǎnhǎo zǎocān hòu, tūrán fāxiàn shǒujī méi diàn le.",
+       "vn": "Tiểu Vương chọn xong đồ ăn sáng thì chợt phát hiện điện thoại hết pin."
+      },
+      {
+       "zh": "早餐一定要吃，不吃对身体不好。",
+       "py": "Zǎocān yídìng yào chī, bù chī duì shēntǐ bù hǎo.",
+       "vn": "Bữa sáng nhất định phải ăn, không ăn có hại cho sức khỏe."
+      }
+     ]
+    },
+    {
+     "i": 30,
+     "zh": "食物",
+     "py": "shíwù",
+     "pos": "Danh từ",
+     "vn": "đồ ăn, thức ăn",
+     "hv": "thực vật",
+     "cum": [
+      {
+       "zh": "健康的食物",
+       "py": "jiànkāng de shíwù",
+       "vn": "đồ ăn lành mạnh"
+      },
+      {
+       "zh": "带食物",
+       "py": "dài shíwù",
+       "vn": "mang đồ ăn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这家超市的食物都很新鲜。",
+       "py": "Zhè jiā chāoshì de shíwù dōu hěn xīnxiān.",
+       "vn": "Đồ ăn ở siêu thị này đều rất tươi."
+      },
+      {
+       "zh": "去爬山的时候，记得带一些食物和水。",
+       "py": "Qù páshān de shíhou, jìde dài yìxiē shíwù hé shuǐ.",
+       "vn": "Khi đi leo núi, nhớ mang theo ít đồ ăn và nước."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 9,
+     "zh": "剩",
+     "py": "shèng",
+     "pos": "Động từ",
+     "vn": "còn lại, thừa lại",
+     "hv": "thặng",
+     "cum": [
+      {
+       "zh": "剩下的",
+       "py": "shèngxià de",
+       "vn": "phần còn lại"
+      },
+      {
+       "zh": "还剩十分钟",
+       "py": "hái shèng shí fēnzhōng",
+       "vn": "còn mười phút"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "还剩不少菜，我们带回家吃吧。",
+       "py": "Hái shèng bùshǎo cài, wǒmen dài huíjiā chī ba.",
+       "vn": "Còn thừa khá nhiều món, mình mang về nhà ăn đi."
+      },
+      {
+       "zh": "离考试只剩一个星期了，我得好好复习。",
+       "py": "Lí kǎoshì zhǐ shèng yí gè xīngqī le, wǒ de hǎohāo fùxí.",
+       "vn": "Chỉ còn một tuần nữa là thi rồi, tôi phải ôn tập cho tốt."
+      }
+     ]
+    },
+    {
+     "i": 33,
+     "zh": "来得及",
+     "py": "láidejí",
+     "pos": "Động từ",
+     "vn": "kịp, còn kịp",
+     "hv": "lai đắc cập",
+     "cum": [
+      {
+       "zh": "还来得及",
+       "py": "hái láidejí",
+       "vn": "vẫn còn kịp"
+      },
+      {
+       "zh": "来不及了",
+       "py": "láibují le",
+       "vn": "không kịp nữa rồi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你吃完早餐再走吧，来得及。",
+       "py": "Nǐ chīwán zǎocān zài zǒu ba, láidejí.",
+       "vn": "Bạn ăn sáng xong hẵng đi, kịp mà."
+      },
+      {
+       "zh": "别着急，电影七点半才开始，现在去还来得及。",
+       "py": "Bié zháojí, diànyǐng qī diǎn bàn cái kāishǐ, xiànzài qù hái láidejí.",
+       "vn": "Đừng vội, phim bảy rưỡi mới chiếu, giờ đi vẫn còn kịp."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-4/anh/hoa-tuoi.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "一束鲜花 · một bó hoa tươi"
+    }
+   ],
+   "tu": [
+    {
+     "i": 34,
+     "zh": "鲜花",
+     "py": "xiānhuā",
+     "pos": "Danh từ",
+     "vn": "hoa tươi",
+     "hv": "tiên hoa",
+     "cum": [
+      {
+       "zh": "一束鲜花",
+       "py": "yí shù xiānhuā",
+       "vn": "một bó hoa tươi"
+      },
+      {
+       "zh": "送鲜花",
+       "py": "sòng xiānhuā",
+       "vn": "tặng hoa tươi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "母亲节那天，我给妈妈买了一束鲜花。",
+       "py": "Mǔqīnjié nàtiān, wǒ gěi māma mǎi le yí shù xiānhuā.",
+       "vn": "Ngày của Mẹ, tôi mua cho mẹ một bó hoa tươi."
+      },
+      {
+       "zh": "客厅里放一些鲜花，整个房间都更漂亮了。",
+       "py": "Kètīng lǐ fàng yìxiē xiānhuā, zhěnggè fángjiān dōu gèng piàoliang le.",
+       "vn": "Đặt ít hoa tươi trong phòng khách, cả căn phòng đẹp hẳn lên."
+      }
+     ]
+    },
+    {
+     "i": 35,
+     "zh": "顺便",
+     "py": "shùnbiàn",
+     "pos": "Phó từ",
+     "vn": "tiện thể, nhân tiện",
+     "hv": "thuận tiện",
+     "cum": [
+      {
+       "zh": "顺便买",
+       "py": "shùnbiàn mǎi",
+       "vn": "tiện thể mua"
+      },
+      {
+       "zh": "顺便问一下",
+       "py": "shùnbiàn wènyíxià",
+       "vn": "nhân tiện hỏi chút"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你要去超市吗？能不能顺便帮我买个面包？",
+       "py": "Nǐ yào qù chāoshì ma? Néng bu néng shùnbiàn bāng wǒ mǎi gè miànbāo?",
+       "vn": "Bạn định đi siêu thị à? Có thể tiện thể mua giúp tôi cái bánh mì không?"
+      },
+      {
+       "zh": "下班回家的时候，我顺便去花店买了一束鲜花。",
+       "py": "Xiàbān huíjiā de shíhou, wǒ shùnbiàn qù huādiàn mǎi le yí shù xiānhuā.",
+       "vn": "Lúc tan làm về nhà, tôi tiện ghé tiệm hoa mua một bó hoa tươi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 36,
+     "zh": "心情",
+     "py": "xīnqíng",
+     "pos": "Danh từ",
+     "vn": "tâm trạng",
+     "hv": "tâm tình",
+     "cum": [
+      {
+       "zh": "心情好",
+       "py": "xīnqíng hǎo",
+       "vn": "tâm trạng tốt"
+      },
+      {
+       "zh": "影响心情",
+       "py": "yǐngxiǎng xīnqíng",
+       "vn": "ảnh hưởng tâm trạng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "考试没考好，他这几天心情不太好。",
+       "py": "Kǎoshì méi kǎohǎo, tā zhè jǐ tiān xīnqíng bú tài hǎo.",
+       "vn": "Thi không tốt, mấy hôm nay tâm trạng cậu ấy không vui lắm."
+      },
+      {
+       "zh": "今天天气很好，我的心情也特别好。",
+       "py": "Jīntiān tiānqì hěn hǎo, wǒ de xīnqíng yě tèbié hǎo.",
+       "vn": "Hôm nay trời đẹp, tâm trạng tôi cũng đặc biệt tốt."
+      }
+     ]
+    },
+    {
+     "i": 37,
+     "zh": "更加",
+     "py": "gèngjiā",
+     "pos": "Phó từ",
+     "vn": "càng, càng thêm, hơn nữa",
+     "hv": "cánh gia",
+     "cum": [
+      {
+       "zh": "更加努力",
+       "py": "gèngjiā nǔlì",
+       "vn": "cố gắng hơn"
+      },
+      {
+       "zh": "更加方便",
+       "py": "gèngjiā fāngbiàn",
+       "vn": "tiện hơn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "是的，我希望自己的身体更加健康。",
+       "py": "Shì de, wǒ xīwàng zìjǐ de shēntǐ gèngjiā jiànkāng.",
+       "vn": "Đúng vậy, tôi mong cơ thể mình khỏe mạnh hơn nữa."
+      },
+      {
+       "zh": "来中国以后，我更加喜欢中国文化了。",
+       "py": "Lái Zhōngguó yǐhòu, wǒ gèngjiā xǐhuan Zhōngguó wénhuà le.",
+       "vn": "Từ khi đến Trung Quốc, tôi càng thích văn hóa Trung Quốc hơn."
+      }
+     ]
+    },
+    {
+     "i": 38,
+     "zh": "愉快",
+     "py": "yúkuài",
+     "pos": "Tính từ",
+     "vn": "vui vẻ, vui tươi, dễ chịu",
+     "hv": "du khoái",
+     "cum": [
+      {
+       "zh": "周末愉快",
+       "py": "zhōumò yúkuài",
+       "vn": "cuối tuần vui vẻ"
+      },
+      {
+       "zh": "愉快的一天",
+       "py": "yúkuài de yì tiān",
+       "vn": "một ngày vui vẻ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "小王因为这件事，一天的心情都非常愉快。",
+       "py": "Xiǎo Wáng yīnwèi zhè jiàn shì, yì tiān de xīnqíng dōu fēicháng yúkuài.",
+       "vn": "Vì chuyện này mà cả ngày tâm trạng Tiểu Vương rất vui."
+      },
+      {
+       "zh": "和朋友们在一起的时间总是很愉快。",
+       "py": "Hé péngyoumen zài yìqǐ de shíjiān zǒngshì hěn yúkuài.",
+       "vn": "Thời gian ở bên bạn bè lúc nào cũng rất vui vẻ."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat"
+ },
+ "nguonAnh": [
+  {
+   "anh": "/images/hsk4v3/bai-4/anh/xe-dien.webp",
+   "tacPham": "Electric bicycle 382803341 2d7f28657a z.jpg",
+   "tacGia": "Christopher",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Electric_bicycle_382803341_2d7f28657a_z.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-4/anh/tui.webp",
+   "tacPham": "Hemdchentuete.jpg",
+   "tacGia": "Phrontis",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Hemdchentuete.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-4/anh/bua-sang.webp",
+   "tacPham": "Chinese breakfast 2009.JPG",
+   "tacGia": "Gerbil",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Chinese_breakfast_2009.JPG"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-4/anh/hoa-tuoi.webp",
+   "tacPham": "Rose and carnation flower bouquet 01.jpg",
+   "tacGia": "Suyash Dwivedi",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Rose_and_carnation_flower_bouquet_01.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-4/anh/sac-dien.webp",
+   "tacPham": "Charging Point outside VerdeMobility premises.jpg",
+   "tacGia": "Asimverse",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Charging_Point_outside_VerdeMobility_premises.jpg"
+  }
+ ]
 };

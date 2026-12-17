@@ -22,7 +22,7 @@
 
 "dialogs": [
   {"tab":"Làm thủ tục nhập học","scene":"在学院办公室 · Ở văn phòng học viện (Bạch Gia Nguyệt và Trần Thiên Trung làm thủ tục nhập học)","anh":"kv-1",
-   "nguoi":[{"ten":"老师","anh":"gv"},"白家月",{"ten":"白家月、陈天中","anh":"nv:chen"}],
+   "nguoi":[{"ten":"老师","anh":"/images/nhan-vat/gv.svg"},"白家月",{"ten":"白家月、陈天中","anh":"/images/nhan-vat/chen.svg"}],
    "preQuiz":[
      {"q":"老师给白家月什么了？","opts":["护照","签证","学生证","入学通知书"],"ans":2},
      {"q":"他们什么时候开始上课？","opts":["今天","明天","下周一","两周后"],"ans":2}],

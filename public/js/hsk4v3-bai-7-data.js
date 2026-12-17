@@ -4308,11 +4308,11 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "同事",
-    "anh": "/images/hsk4v3/bai-7/tongshi.webp"
+    "anh": "/images/nhan-vat/tongshi.svg"
    },
    {
     "ten": "王一雪",
-    "anh": "/images/hsk4v3/nv/yixue.webp"
+    "anh": "/images/nhan-vat/yixue.svg"
    }
   ],
   "preQuiz": [
@@ -4382,11 +4382,11 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "同事",
-    "anh": "/images/hsk4v3/bai-7/tongshi.webp"
+    "anh": "/images/nhan-vat/tongshi.svg"
    },
    {
     "ten": "杨同乐",
-    "anh": "/images/hsk4v3/nv/tongle.webp"
+    "anh": "/images/nhan-vat/tongle.svg"
    }
   ],
   "preQuiz": [
@@ -4456,7 +4456,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -4533,7 +4533,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -5529,4 +5529,1507 @@ var writingData = {
   "zh": "小明：你好！收到你的邮件，知道你最近很苦恼，觉得现在的工作没有发展机会。我很理解你的心情，不过我想谈谈我的看法。你刚进入社会一年，适应新工作往往需要比较长的时间。拿我来说，刚开始工作的时候，我也觉得每天的任务又多又没意思，后来才发现，在和客户交流方面，我学到了很多课本中没有的知识。我觉得，现在的工作一方面能使你积累经验，另一方面也能帮你打好基础。如果总是换工作，可能会使你的发展受到影响。当然，既然你真的不喜欢这份工作，也可以先想清楚自己最想做什么，再做决定。有什么困难，及时跟我联系就是了。祝你工作顺利！你的朋友小林",
   "py": "Xiǎomíng: nǐhǎo! Shōudào nǐ de yóujiàn, zhīdao nǐ zuìjìn hěn kǔnǎo, juéde xiànzài de gōngzuò méiyǒu fāzhǎn jīhuì. Wǒ hěn lǐjiě nǐ de xīnqíng, búguò wǒ xiǎng tántan wǒ de kànfǎ. Nǐ gāng jìnrù shèhuì yì nián, shìyìng xīn gōngzuò wǎngwǎng xūyào bǐjiào cháng de shíjiān. Ná wǒ láishuō, gāng kāishǐ gōngzuò de shíhou, wǒ yě juéde měitiān de rènwù yòu duō yòu méi yìsi, hòulái cái fāxiàn, zài hé kèhù jiāoliú fāngmiàn, wǒ xuédào le hěn duō kèběn zhōng méiyǒu de zhīshi. Wǒ juéde, xiànzài de gōngzuò yìfāngmiàn néng shǐ nǐ jīlěi jīngyàn, lìngyìfāngmiàn yě néng bāng nǐ dǎhǎo jīchǔ. Rúguǒ zǒngshì huàn gōngzuò, kěnéng huì shǐ nǐ de fāzhǎn shòudào yǐngxiǎng. Dāngrán, jìrán nǐ zhēn de bù xǐhuan zhè fèn gōngzuò, yě kěyǐ xiān xiǎng qīngchu zìjǐ zuì xiǎng zuò shénme, zài zuò juédìng. Yǒu shénme kùnnan, jíshí gēn wǒ liánxì jiùshì le. Zhù nǐ gōngzuò shùnlì! Nǐ de péngyou Xiǎo Lín"
  }
+};
+var trucQuanData = {
+ "anhMo": {
+  "src": "/images/hsk4v3/bai-7/anh/sieu-thi.webp",
+  "w": 560,
+  "h": 420,
+  "chu": "Bài 7: Tiểu Trương được giám đốc giao 任务 đi 出差 Thượng Hải làm 市场调查 — 采访 khách hàng để biết họ thật sự nghĩ gì về 产品 mới. Em đã bao giờ được hỏi ý kiến về một sản phẩm chưa?",
+  "zh": "市场",
+  "py": "shìchǎng",
+  "vn": "chợ; thị trường"
+ },
+ "khoiDong": {
+  "de": "Nhìn 4 ảnh, ghép mỗi ảnh với TỪ MỚI đúng và TỪ hay đi kèm với nó (vd 菜 + 市场 = chợ). Chạm một thẻ bên dưới rồi chạm vào ảnh (hoặc chạm ảnh trước).",
+  "vi": [
+   {
+    "zh": "菜",
+    "py": "cài",
+    "vn": "rau, đồ ăn"
+   },
+   {
+    "zh": "去",
+    "py": "qù",
+    "vn": "đi"
+   },
+   {
+    "zh": "介绍",
+    "py": "jièshào",
+    "vn": "giới thiệu"
+   },
+   {
+    "zh": "接受",
+    "py": "jiēshòu",
+    "vn": "nhận, chấp nhận"
+   }
+  ],
+  "nhanTen": "Từ mới",
+  "nhanVi": "Từ đi kèm",
+  "khen": "🎉 Đúng hết! Em sẵn sàng đi làm ở công ty Trung Quốc rồi.",
+  "mon": [
+   {
+    "src": "/images/hsk4v3/bai-7/anh/cho.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "市场",
+    "py": "shìchǎng",
+    "vn": "chợ; thị trường",
+    "vi": [
+     "菜"
+    ],
+    "giai": "Chợ rau, thịt, hoa quả — 菜市场. 市场 còn là “thị trường”: 市场调查 (khảo sát thị trường) là nhiệm vụ của Tiểu Trương."
+   },
+   {
+    "src": "/images/hsk4v3/bai-7/anh/vali.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "出差",
+    "py": "chūchāi",
+    "vn": "đi công tác",
+    "vi": [
+     "去"
+    ],
+    "giai": "Vali kéo ở sân bay — đi công tác: 去上海出差; công tác về: 出差回来."
+   },
+   {
+    "src": "/images/hsk4v3/bai-7/anh/sieu-thi.webp",
+    "w": 560,
+    "h": 420,
+    "chu": "",
+    "ten": "产品",
+    "py": "chǎnpǐn",
+    "vn": "sản phẩm",
+    "vi": [
+     "介绍"
+    ],
+    "giai": "Kệ hàng đầy sản phẩm. Giới thiệu sản phẩm: 介绍产品; sản phẩm mới: 新产品."
+   },
+   {
+    "src": "/images/hsk4v3/bai-7/anh/micro.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "采访",
+    "py": "cǎifǎng",
+    "vn": "phỏng vấn; hỏi chuyện để lấy thông tin",
+    "vi": [
+     "接受"
+    ],
+    "giai": "Micro của phóng viên. Nhận lời phỏng vấn: 接受采访; phỏng vấn khách hàng: 采访客户."
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-7/anh/cho.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "菜市场 · chợ"
+    }
+   ],
+   "tu": [
+    {
+     "i": 1,
+     "zh": "市场",
+     "py": "shìchǎng",
+     "pos": "Danh từ",
+     "vn": "chợ; thị trường",
+     "hv": "thị trường",
+     "cum": [
+      {
+       "zh": "菜市场",
+       "py": "cài shìchǎng",
+       "vn": "chợ (rau, thịt, cá)"
+      },
+      {
+       "zh": "国际市场",
+       "py": "guójì shìchǎng",
+       "vn": "thị trường quốc tế"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "周末我常常陪妈妈去菜市场买菜。",
+       "py": "Zhōumò wǒ chángcháng péi māma qù cài shìchǎng mǎi cài.",
+       "vn": "Cuối tuần tôi thường đi cùng mẹ ra chợ mua thức ăn."
+      },
+      {
+       "zh": "这种手机在国际市场上卖得很好。",
+       "py": "Zhè zhǒng shǒujī zài guójì shìchǎng shàng mài de hěn hǎo.",
+       "vn": "Loại điện thoại này bán rất chạy trên thị trường quốc tế."
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "zh": "调查",
+     "py": "diàochá",
+     "pos": "Động từ",
+     "vn": "điều tra, khảo sát",
+     "hv": "điều tra",
+     "cum": [
+      {
+       "zh": "做市场调查",
+       "py": "zuò shìchǎng diàochá",
+       "vn": "làm khảo sát thị trường"
+      },
+      {
+       "zh": "调查结果",
+       "py": "diàochá jiéguǒ",
+       "vn": "kết quả khảo sát"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "调查结果出来以后，我们再决定下一步怎么做。",
+       "py": "Diàochá jiéguǒ chūlai yǐhòu, wǒmen zài juédìng xià yí bù zěnme zuò.",
+       "vn": "Có kết quả khảo sát rồi chúng ta hãy quyết định bước tiếp theo làm gì."
+      },
+      {
+       "zh": "老师想调查一下大家每天学习多长时间。",
+       "py": "Lǎoshī xiǎng diàochá yíxià dàjiā měitiān xuéxí duō chángshíjiān.",
+       "vn": "Cô giáo muốn tìm hiểu xem mỗi ngày mọi người học bao lâu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 3,
+     "zh": "计划",
+     "py": "jìhuà",
+     "pos": "Danh từ / Động từ",
+     "vn": "kế hoạch; lên kế hoạch, dự định",
+     "hv": "kế hoạch",
+     "cum": [
+      {
+       "zh": "做计划",
+       "py": "zuò jìhuà",
+       "vn": "lập kế hoạch"
+      },
+      {
+       "zh": "学习计划",
+       "py": "xuéxí jìhuà",
+       "vn": "kế hoạch học tập"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我计划明年去中国读研究生。",
+       "py": "Wǒ jìhuà míngnián qù Zhōngguó dú yánjiūshēng.",
+       "vn": "Tôi dự định sang năm sang Trung Quốc học cao học."
+      },
+      {
+       "zh": "新学期开始了，我给自己做了一个学习计划。",
+       "py": "Xīn xuéqī kāishǐ le, wǒ gěi zìjǐ zuò le yí gè xuéxí jìhuà.",
+       "vn": "Học kỳ mới bắt đầu, tôi lập cho mình một kế hoạch học tập."
+      }
+     ]
+    },
+    {
+     "i": 10,
+     "zh": "任务",
+     "py": "rènwù",
+     "pos": "Danh từ",
+     "vn": "nhiệm vụ, công việc được giao",
+     "hv": "nhiệm vụ",
+     "cum": [
+      {
+       "zh": "完成任务",
+       "py": "wánchéng rènwù",
+       "vn": "hoàn thành nhiệm vụ"
+      },
+      {
+       "zh": "接到任务",
+       "py": "jiēdào rènwù",
+       "vn": "nhận nhiệm vụ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "上周，小张接到经理的任务，去几家公司做市场调查了。",
+       "py": "Shàng zhōu, Xiǎo Zhāng jiēdào jīnglǐ de rènwù, qù jǐ jiā gōngsī zuò shìchǎng diàochá le.",
+       "vn": "Tuần trước, Tiểu Trương nhận nhiệm vụ của giám đốc, đi mấy công ty làm khảo sát thị trường."
+      },
+      {
+       "zh": "这个任务很重，我们得一起想办法。",
+       "py": "Zhège rènwù hěn zhòng, wǒmen děi yìqǐ xiǎng bànfǎ.",
+       "vn": "Nhiệm vụ này rất nặng, chúng ta phải cùng nghĩ cách."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 4,
+     "zh": "内容",
+     "py": "nèiróng",
+     "pos": "Danh từ",
+     "vn": "nội dung",
+     "hv": "nội dung",
+     "cum": [
+      {
+       "zh": "主要内容",
+       "py": "zhǔyào nèiróng",
+       "vn": "nội dung chính"
+      },
+      {
+       "zh": "内容丰富",
+       "py": "nèiróng fēngfù",
+       "vn": "nội dung phong phú"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这本书的内容很有意思，我看了三遍。",
+       "py": "Zhè běn shū de nèiróng hěn yǒu yìsi, wǒ kàn le sān biàn.",
+       "vn": "Nội dung cuốn sách này rất thú vị, tôi đã đọc ba lần."
+      },
+      {
+       "zh": "你能用几句话说说这个电影的主要内容吗？",
+       "py": "Nǐ néng yòng jǐ jù huà shuōshuo zhège diànyǐng de zhǔyào nèiróng ma?",
+       "vn": "Bạn có thể dùng vài câu nói nội dung chính của bộ phim này không?"
+      }
+     ]
+    },
+    {
+     "i": 5,
+     "zh": "改",
+     "py": "gǎi",
+     "pos": "Động từ",
+     "vn": "sửa, sửa đổi, thay đổi",
+     "hv": "cải",
+     "cum": [
+      {
+       "zh": "改一下",
+       "py": "gǎi yíxià",
+       "vn": "sửa một chút"
+      },
+      {
+       "zh": "改时间",
+       "py": "gǎi shíjiān",
+       "vn": "đổi thời gian"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个字写错了，你改一下吧。",
+       "py": "Zhège zì xiěcuò le, nǐ gǎi yíxià ba.",
+       "vn": "Chữ này viết sai rồi, bạn sửa một chút đi."
+      },
+      {
+       "zh": "明天下午我有事，会议能不能改时间？",
+       "py": "Míngtiān xiàwǔ wǒ yǒu shì, huìyì néng bu néng gǎi shíjiān?",
+       "vn": "Chiều mai tôi có việc, cuộc họp có thể đổi giờ không?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 6,
+     "zh": "细心",
+     "py": "xìxīn",
+     "pos": "Tính từ",
+     "vn": "cẩn thận, tỉ mỉ, chu đáo",
+     "hv": "tế tâm",
+     "cum": [
+      {
+       "zh": "做事细心",
+       "py": "zuòshì xìxīn",
+       "vn": "làm việc cẩn thận"
+      },
+      {
+       "zh": "细心的人",
+       "py": "xìxīn de rén",
+       "vn": "người chu đáo"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他做事很细心，经理把重要的工作都交给他。",
+       "py": "Tā zuòshì hěn xìxīn, jīnglǐ bǎ zhòngyào de gōngzuò dōu jiāogěi tā.",
+       "vn": "Anh ấy làm việc rất cẩn thận, giám đốc giao hết việc quan trọng cho anh ấy."
+      },
+      {
+       "zh": "她是个细心的人，很少写错字。",
+       "py": "Tā shì gè xìxīn de rén, hěn shǎo xiěcuò zì.",
+       "vn": "Cô ấy là người cẩn thận, rất ít khi viết sai chữ."
+      }
+     ]
+    },
+    {
+     "i": 11,
+     "zh": "及时",
+     "py": "jíshí",
+     "pos": "Phó từ / Tính từ",
+     "vn": "kịp thời, ngay (không chậm trễ)",
+     "hv": "cập thời",
+     "cum": [
+      {
+       "zh": "及时联系",
+       "py": "jíshí liánxì",
+       "vn": "liên hệ kịp thời"
+      },
+      {
+       "zh": "来得很及时",
+       "py": "lái de hěn jíshí",
+       "vn": "đến rất đúng lúc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你来得真及时，我们正需要人帮忙呢。",
+       "py": "Nǐ lái de zhēn jíshí, wǒmen zhèng xūyào rén bāngmáng ne.",
+       "vn": "Bạn đến thật đúng lúc, chúng tôi đang cần người giúp đây."
+      },
+      {
+       "zh": "有什么问题要及时解决，别等到最后。",
+       "py": "Yǒu shénme wèntí yào jíshí jiějué, bié děngdào zuìhòu.",
+       "vn": "Có vấn đề gì thì phải giải quyết kịp thời, đừng đợi đến cuối."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-7/anh/micro.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "采访 · phỏng vấn"
+    }
+   ],
+   "tu": [
+    {
+     "i": 7,
+     "zh": "客户",
+     "py": "kèhù",
+     "pos": "Danh từ",
+     "vn": "khách hàng",
+     "hv": "khách hộ",
+     "cum": [
+      {
+       "zh": "老客户",
+       "py": "lǎo kèhù",
+       "vn": "khách hàng quen"
+      },
+      {
+       "zh": "和客户交流",
+       "py": "hé kèhù jiāoliú",
+       "vn": "trao đổi với khách hàng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他是我们的老客户，每年都买我们的产品。",
+       "py": "Tā shì wǒmen de lǎo kèhù, měinián dōu mǎi wǒmen de chǎnpǐn.",
+       "vn": "Ông ấy là khách hàng quen của chúng tôi, năm nào cũng mua sản phẩm của chúng tôi."
+      },
+      {
+       "zh": "和客户交流的时候，要认真听他们的想法。",
+       "py": "Hé kèhù jiāoliú de shíhou, yào rènzhēn tīng tāmen de xiǎngfǎ.",
+       "vn": "Khi trao đổi với khách hàng phải chăm chú nghe suy nghĩ của họ."
+      }
+     ]
+    },
+    {
+     "i": 14,
+     "zh": "采访",
+     "py": "cǎifǎng",
+     "pos": "Động từ",
+     "vn": "phỏng vấn; hỏi chuyện để lấy thông tin",
+     "hv": "thái phỏng",
+     "cum": [
+      {
+       "zh": "采访客户",
+       "py": "cǎifǎng kèhù",
+       "vn": "phỏng vấn khách hàng"
+      },
+      {
+       "zh": "接受采访",
+       "py": "jiēshòu cǎifǎng",
+       "vn": "nhận lời phỏng vấn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "记者采访了几位参加比赛的学生。",
+       "py": "Jìzhě cǎifǎng le jǐ wèi cānjiā bǐsài de xuésheng.",
+       "vn": "Phóng viên phỏng vấn mấy học sinh tham gia cuộc thi."
+      },
+      {
+       "zh": "比赛结束以后，他接受了电视台的采访。",
+       "py": "Bǐsài jiéshù yǐhòu, tā jiēshòu le diànshìtái de cǎifǎng.",
+       "vn": "Thi đấu xong, anh ấy nhận lời phỏng vấn của đài truyền hình."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 9,
+     "zh": "想法",
+     "py": "xiǎngfǎ",
+     "pos": "Danh từ",
+     "vn": "suy nghĩ, ý kiến, ý tưởng",
+     "hv": "tưởng pháp",
+     "cum": [
+      {
+       "zh": "好想法",
+       "py": "hǎo xiǎngfǎ",
+       "vn": "ý tưởng hay"
+      },
+      {
+       "zh": "说说你的想法",
+       "py": "shuōshuo nǐ de xiǎngfǎ",
+       "vn": "nói suy nghĩ của bạn đi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你有什么想法，都可以说出来。",
+       "py": "Nǐ yǒu shénme xiǎngfǎ, dōu kěyǐ shuō chūlai.",
+       "vn": "Bạn có suy nghĩ gì cứ nói ra."
+      },
+      {
+       "zh": "这是个好想法，我们试试吧。",
+       "py": "Zhè shì gè hǎo xiǎngfǎ, wǒmen shìshi ba.",
+       "vn": "Đây là một ý tưởng hay, chúng ta thử xem."
+      }
+     ]
+    },
+    {
+     "i": 16,
+     "zh": "看法",
+     "py": "kànfǎ",
+     "pos": "Danh từ",
+     "vn": "cách nhìn, quan điểm, ý kiến",
+     "hv": "khán pháp",
+     "cum": [
+      {
+       "zh": "我的看法",
+       "py": "wǒ de kànfǎ",
+       "vn": "quan điểm của tôi"
+      },
+      {
+       "zh": "有不同看法",
+       "py": "yǒu bùtóng kànfǎ",
+       "vn": "có ý kiến khác"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "关于换工作，你有什么看法？",
+       "py": "Guānyú huàn gōngzuò, nǐ yǒu shénme kànfǎ?",
+       "vn": "Về chuyện đổi việc, bạn có quan điểm gì?"
+      },
+      {
+       "zh": "对这个问题，我和他有不同看法。",
+       "py": "Duì zhège wèntí, wǒ hé tā yǒu bùtóng kànfǎ.",
+       "vn": "Về vấn đề này, tôi và anh ấy có quan điểm khác nhau."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-7/anh/vali.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "出差 · đi công tác"
+    }
+   ],
+   "tu": [
+    {
+     "i": 12,
+     "zh": "出差",
+     "py": "chūchāi",
+     "pos": "Động từ",
+     "vn": "đi công tác",
+     "hv": "xuất sai",
+     "cum": [
+      {
+       "zh": "经常出差",
+       "py": "jīngcháng chūchāi",
+       "vn": "thường xuyên đi công tác"
+      },
+      {
+       "zh": "出差回来",
+       "py": "chūchāi huílai",
+       "vn": "đi công tác về"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我爸爸经常出差，一个月只在家住十几天。",
+       "py": "Wǒ bàba jīngcháng chūchāi, yí gè yuè zhǐ zài jiā zhù shíjǐ tiān.",
+       "vn": "Bố tôi thường xuyên đi công tác, một tháng chỉ ở nhà hơn chục ngày."
+      },
+      {
+       "zh": "她出差回来，给每个同事都带了礼物。",
+       "py": "Tā chūchāi huílai, gěi měi gè tóngshì dōu dài le lǐwù.",
+       "vn": "Cô ấy đi công tác về, mang quà cho từng đồng nghiệp."
+      }
+     ]
+    },
+    {
+     "i": 17,
+     "zh": "提前",
+     "py": "tíqián",
+     "pos": "Động từ",
+     "vn": "làm trước, sớm hơn (thời gian định trước); dời lên sớm",
+     "hv": "đề tiền",
+     "cum": [
+      {
+       "zh": "提前准备",
+       "py": "tíqián zhǔnbèi",
+       "vn": "chuẩn bị trước"
+      },
+      {
+       "zh": "提前一天",
+       "py": "tíqián yì tiān",
+       "vn": "sớm một ngày"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "明天的会很重要，大家最好提前十分钟到。",
+       "py": "Míngtiān de huì hěn zhòngyào, dàjiā zuìhǎo tíqián shí fēnzhōng dào.",
+       "vn": "Cuộc họp ngày mai rất quan trọng, mọi người tốt nhất đến sớm mười phút."
+      },
+      {
+       "zh": "火车票要提前买，不然就买不到了。",
+       "py": "Huǒchēpiào yào tíqián mǎi, bùrán jiù mǎi bu dào le.",
+       "vn": "Vé tàu phải mua trước, không thì sẽ không mua được."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 13,
+     "zh": "经验",
+     "py": "jīngyàn",
+     "pos": "Danh từ",
+     "vn": "kinh nghiệm",
+     "hv": "kinh nghiệm",
+     "cum": [
+      {
+       "zh": "工作经验",
+       "py": "gōngzuò jīngyàn",
+       "vn": "kinh nghiệm làm việc"
+      },
+      {
+       "zh": "经验丰富",
+       "py": "jīngyàn fēngfù",
+       "vn": "giàu kinh nghiệm"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "王老师教了二十年书，很有经验。",
+       "py": "Wáng lǎoshī jiào le èrshí nián shū, hěn yǒu jīngyàn.",
+       "vn": "Thầy Vương dạy học hai mươi năm, rất có kinh nghiệm."
+      },
+      {
+       "zh": "我刚毕业，没有工作经验，可是我学得很快。",
+       "py": "Wǒ gāng bìyè, méiyǒu gōngzuò jīngyàn, kěshì wǒ xué de hěn kuài.",
+       "vn": "Em vừa tốt nghiệp, chưa có kinh nghiệm làm việc, nhưng em học rất nhanh."
+      }
+     ]
+    },
+    {
+     "i": 31,
+     "zh": "积累",
+     "py": "jīlěi",
+     "pos": "Động từ",
+     "vn": "tích lũy, gom góp",
+     "hv": "tích lũy",
+     "cum": [
+      {
+       "zh": "积累经验",
+       "py": "jīlěi jīngyàn",
+       "vn": "tích lũy kinh nghiệm"
+      },
+      {
+       "zh": "慢慢积累",
+       "py": "mànmàn jīlěi",
+       "vn": "tích lũy dần dần"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "学词语要每天慢慢积累，不能光在考试前几天看。",
+       "py": "Xué cíyǔ yào měitiān mànmàn jīlěi, bù néng guāng zài kǎoshì qián jǐ tiān kàn.",
+       "vn": "Học từ vựng phải tích lũy dần mỗi ngày, không thể chỉ xem vào mấy ngày trước khi thi."
+      },
+      {
+       "zh": "在饭馆工作的那一年，使我积累了不少经验。",
+       "py": "Zài fànguǎn gōngzuò de nà yì nián, shǐ wǒ jīlěi le bùshǎo jīngyàn.",
+       "vn": "Năm làm việc ở quán ăn đó giúp tôi tích lũy được không ít kinh nghiệm."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-7/anh/sieu-thi.webp",
+     "w": 560,
+     "h": 420,
+     "chu": "产品 · sản phẩm trên kệ"
+    }
+   ],
+   "tu": [
+    {
+     "i": 15,
+     "zh": "产品",
+     "py": "chǎnpǐn",
+     "pos": "Danh từ",
+     "vn": "sản phẩm",
+     "hv": "sản phẩm",
+     "cum": [
+      {
+       "zh": "新产品",
+       "py": "xīn chǎnpǐn",
+       "vn": "sản phẩm mới"
+      },
+      {
+       "zh": "电子产品",
+       "py": "diànzǐ chǎnpǐn",
+       "vn": "sản phẩm điện tử"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这家公司的新产品下个月就要开始卖了。",
+       "py": "Zhè jiā gōngsī de xīn chǎnpǐn xià gè yuè jiù yào kāishǐ mài le.",
+       "vn": "Sản phẩm mới của công ty này tháng sau sẽ bắt đầu bán."
+      },
+      {
+       "zh": "现在年轻人买新产品，常常先在网上看看别人的看法。",
+       "py": "Xiànzài niánqīngrén mǎi xīn chǎnpǐn, chángcháng xiān zài wǎngshang kànkan biérén de kànfǎ.",
+       "vn": "Bây giờ người trẻ mua sản phẩm mới thường xem ý kiến người khác trên mạng trước."
+      }
+     ]
+    },
+    {
+     "i": 27,
+     "zh": "效果",
+     "py": "xiàoguǒ",
+     "pos": "Danh từ",
+     "vn": "hiệu quả, kết quả (tốt)",
+     "hv": "hiệu quả",
+     "cum": [
+      {
+       "zh": "效果很好",
+       "py": "xiàoguǒ hěn hǎo",
+       "vn": "hiệu quả rất tốt"
+      },
+      {
+       "zh": "学习效果",
+       "py": "xuéxí xiàoguǒ",
+       "vn": "hiệu quả học tập"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我最近一直坚持跑步，我觉得效果很好，身体比以前好多了。",
+       "py": "Wǒ zuìjìn yìzhí jiānchí pǎobù, wǒ juéde xiàoguǒ hěn hǎo, shēntǐ bǐ yǐqián hǎoduō le.",
+       "vn": "Gần đây tôi luôn kiên trì chạy bộ, tôi thấy hiệu quả rất tốt, sức khỏe tốt hơn trước nhiều."
+      },
+      {
+       "zh": "每天大声读半个小时，学习效果非常好。",
+       "py": "Měitiān dàshēng dú bàn gè xiǎoshí, xuéxí xiàoguǒ fēicháng hǎo.",
+       "vn": "Mỗi ngày đọc to nửa tiếng, hiệu quả học tập vô cùng tốt."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 24,
+     "zh": "优点",
+     "py": "yōudiǎn",
+     "pos": "Danh từ",
+     "vn": "ưu điểm, điểm mạnh",
+     "hv": "ưu điểm",
+     "cum": [
+      {
+       "zh": "最大的优点",
+       "py": "zuìdà de yōudiǎn",
+       "vn": "ưu điểm lớn nhất"
+      },
+      {
+       "zh": "学习别人的优点",
+       "py": "xuéxí biérén de yōudiǎn",
+       "vn": "học ưu điểm của người khác"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "她的优点是做事认真，从来不迟到。",
+       "py": "Tā de yōudiǎn shì zuòshì rènzhēn, cónglái bù chídào.",
+       "vn": "Ưu điểm của cô ấy là làm việc nghiêm túc, chưa bao giờ đến muộn."
+      },
+      {
+       "zh": "这个房子最大的优点是离地铁站很近。",
+       "py": "Zhège fángzi zuìdà de yōudiǎn shì lí dìtiězhàn hěn jìn.",
+       "vn": "Ưu điểm lớn nhất của căn nhà này là rất gần ga tàu điện ngầm."
+      }
+     ]
+    },
+    {
+     "i": 25,
+     "zh": "缺点",
+     "py": "quēdiǎn",
+     "pos": "Danh từ",
+     "vn": "khuyết điểm, nhược điểm",
+     "hv": "khuyết điểm",
+     "cum": [
+      {
+       "zh": "有缺点",
+       "py": "yǒu quēdiǎn",
+       "vn": "có khuyết điểm"
+      },
+      {
+       "zh": "改缺点",
+       "py": "gǎi quēdiǎn",
+       "vn": "sửa khuyết điểm"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "每个人都有缺点，有缺点没关系，改了就是了。",
+       "py": "Měi gè rén dōu yǒu quēdiǎn, yǒu quēdiǎn méiguānxì, gǎi le jiùshì le.",
+       "vn": "Ai cũng có khuyết điểm, có khuyết điểm không sao, sửa là được."
+      },
+      {
+       "zh": "这家饭馆的菜很好吃，缺点是人太多，要排很长时间的队。",
+       "py": "Zhè jiā fànguǎn de cài hěn hǎochī, quēdiǎn shì rén tài duō, yào pái hěn chángshíjiān de duì.",
+       "vn": "Đồ ăn quán này rất ngon, nhược điểm là quá đông, phải xếp hàng rất lâu."
+      }
+     ]
+    },
+    {
+     "i": 28,
+     "zh": "点",
+     "py": "diǎn",
+     "pos": "Danh từ",
+     "vn": "điểm (mặt, khía cạnh)",
+     "hv": "điểm",
+     "cum": [
+      {
+       "zh": "这一点",
+       "py": "zhè yìdiǎn",
+       "vn": "điểm này"
+      },
+      {
+       "zh": "有几点建议",
+       "py": "yǒu jǐ diǎn jiànyì",
+       "vn": "có vài điểm đề nghị"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这一点很重要，大家一定要注意。",
+       "py": "Zhè yìdiǎn hěn zhòngyào, dàjiā yídìng yào zhùyì.",
+       "vn": "Điểm này rất quan trọng, mọi người nhất định phải chú ý."
+      },
+      {
+       "zh": "关于这次活动，我有几点建议。",
+       "py": "Guānyú zhè cì huódòng, wǒ yǒu jǐ diǎn jiànyì.",
+       "vn": "Về hoạt động lần này, tôi có vài điểm đề nghị."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 21,
+     "zh": "笔",
+     "py": "bǐ",
+     "pos": "Lượng từ",
+     "vn": "khoản, món, vụ (tiền bạc, làm ăn)",
+     "hv": "bút",
+     "cum": [
+      {
+       "zh": "一笔钱",
+       "py": "yì bǐ qián",
+       "vn": "một khoản tiền"
+      },
+      {
+       "zh": "一笔生意",
+       "py": "yì bǐ shēngyi",
+       "vn": "một vụ làm ăn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他工作了三年，存了一笔钱，打算自己开一家小店。",
+       "py": "Tā gōngzuò le sān nián, cún le yì bǐ qián, dǎsuàn zìjǐ kāi yì jiā xiǎodiàn.",
+       "vn": "Anh ấy đi làm ba năm, dành dụm được một khoản tiền, định tự mở một cửa hàng nhỏ."
+      },
+      {
+       "zh": "奶奶生病花了一大笔钱。",
+       "py": "Nǎinai shēngbìng huā le yí dà bǐ qián.",
+       "vn": "Bà bị ốm tốn một khoản tiền lớn."
+      }
+     ]
+    },
+    {
+     "i": 22,
+     "zh": "生意",
+     "py": "shēngyi",
+     "pos": "Danh từ",
+     "vn": "việc làm ăn, kinh doanh, buôn bán",
+     "hv": "sinh ý",
+     "cum": [
+      {
+       "zh": "做生意",
+       "py": "zuò shēngyi",
+       "vn": "làm ăn, buôn bán"
+      },
+      {
+       "zh": "生意很好",
+       "py": "shēngyi hěn hǎo",
+       "vn": "buôn bán đắt khách"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这家饭馆的菜又便宜又好吃，生意特别好。",
+       "py": "Zhè jiā fànguǎn de cài yòu piányi yòu hǎochī, shēngyi tèbié hǎo.",
+       "vn": "Món ăn của quán này vừa rẻ vừa ngon, làm ăn cực kỳ phát đạt."
+      },
+      {
+       "zh": "他大学毕业以后，就跟爸爸一起做生意了。",
+       "py": "Tā dàxué bìyè yǐhòu, jiù gēn bàba yìqǐ zuò shēngyi le.",
+       "vn": "Tốt nghiệp đại học xong, anh ấy theo bố làm ăn buôn bán."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 0,
+     "zh": "打扰",
+     "py": "dǎrǎo",
+     "pos": "Động từ",
+     "vn": "làm phiền, quấy rầy",
+     "hv": "đả nhiễu",
+     "cum": [
+      {
+       "zh": "打扰一下",
+       "py": "dǎrǎo yíxià",
+       "vn": "làm phiền một chút"
+      },
+      {
+       "zh": "别打扰他",
+       "py": "bié dǎrǎo tā",
+       "vn": "đừng quấy rầy anh ấy"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他正在准备明天的考试，我们别打扰他了。",
+       "py": "Tā zhèngzài zhǔnbèi míngtiān de kǎoshì, wǒmen bié dǎrǎo tā le.",
+       "vn": "Anh ấy đang chuẩn bị cho kỳ thi ngày mai, chúng ta đừng làm phiền anh ấy nữa."
+      },
+      {
+       "zh": "打扰一下，请问去火车站怎么走？",
+       "py": "Dǎrǎo yíxià, qǐngwèn qù huǒchēzhàn zěnme zǒu?",
+       "vn": "Làm phiền một chút, cho hỏi đến ga tàu đi thế nào?"
+      }
+     ]
+    },
+    {
+     "i": 20,
+     "zh": "谈",
+     "py": "tán",
+     "pos": "Động từ",
+     "vn": "nói chuyện, bàn bạc, trao đổi",
+     "hv": "đàm",
+     "cum": [
+      {
+       "zh": "谈生意",
+       "py": "tán shēngyi",
+       "vn": "bàn chuyện làm ăn"
+      },
+      {
+       "zh": "谈工作",
+       "py": "tán gōngzuò",
+       "vn": "bàn công việc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "请你谈谈对这个问题的看法。",
+       "py": "Qǐng nǐ tántan duì zhège wèntí de kànfǎ.",
+       "vn": "Mời bạn nói qua quan điểm của mình về vấn đề này."
+      },
+      {
+       "zh": "经理正在跟客户谈生意，你等一会儿再进去吧。",
+       "py": "Jīnglǐ zhèngzài gēn kèhù tán shēngyi, nǐ děng yíhuìr zài jìnqu ba.",
+       "vn": "Giám đốc đang bàn chuyện làm ăn với khách, bạn đợi một lát rồi hãy vào."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 19,
+     "zh": "既然",
+     "py": "jìrán",
+     "pos": "Liên từ",
+     "vn": "đã … (thì …), một khi đã …",
+     "hv": "ký nhiên",
+     "cum": [
+      {
+       "zh": "既然这样",
+       "py": "jìrán zhèyàng",
+       "vn": "đã vậy thì"
+      },
+      {
+       "zh": "既然来了",
+       "py": "jìrán lái le",
+       "vn": "đã đến rồi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "既然你不舒服，就早点儿回家休息吧。",
+       "py": "Jìrán nǐ bù shūfu, jiù zǎodiǎnr huíjiā xiūxi ba.",
+       "vn": "Bạn đã không khỏe thì về nhà nghỉ sớm đi."
+      },
+      {
+       "zh": "既然来了，就多住几天吧。",
+       "py": "Jìrán lái le, jiù duō zhù jǐ tiān ba.",
+       "vn": "Đã đến rồi thì ở thêm vài ngày nữa đi."
+      }
+     ]
+    },
+    {
+     "i": 18,
+     "zh": "便于",
+     "py": "biànyú",
+     "pos": "Động từ",
+     "vn": "tiện cho, thuận tiện để, dễ (làm gì)",
+     "hv": "tiện vu",
+     "cum": [
+      {
+       "zh": "便于交流",
+       "py": "biànyú jiāoliú",
+       "vn": "tiện trao đổi"
+      },
+      {
+       "zh": "便于查找",
+       "py": "biànyú cházhǎo",
+       "vn": "dễ tìm kiếm"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我把生词写在本子上，便于复习。",
+       "py": "Wǒ bǎ shēngcí xiě zài běnzi shàng, biànyú fùxí.",
+       "vn": "Tôi viết từ mới vào vở để tiện ôn tập."
+      },
+      {
+       "zh": "图书馆的每本书都有自己的号，便于查找。",
+       "py": "Túshūguǎn de měi běn shū dōu yǒu zìjǐ de hào, biànyú cházhǎo.",
+       "vn": "Mỗi cuốn sách trong thư viện đều có số riêng để dễ tìm."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 23,
+     "zh": "困难",
+     "py": "kùnnan",
+     "pos": "Danh từ / Tính từ",
+     "vn": "khó khăn",
+     "hv": "khốn nan",
+     "cum": [
+      {
+       "zh": "遇到困难",
+       "py": "yùdào kùnnan",
+       "vn": "gặp khó khăn"
+      },
+      {
+       "zh": "有困难",
+       "py": "yǒu kùnnan",
+       "vn": "có khó khăn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个问题虽然很困难，但是我们一定能解决。",
+       "py": "Zhège wèntí suīrán hěn kùnnan, dànshì wǒmen yídìng néng jiějué.",
+       "vn": "Vấn đề này tuy rất khó, nhưng chúng ta nhất định giải quyết được."
+      },
+      {
+       "zh": "要是你有困难，就告诉我，我一定帮你。",
+       "py": "Yàoshi nǐ yǒu kùnnan, jiù gàosu wǒ, wǒ yídìng bāng nǐ.",
+       "vn": "Nếu bạn có khó khăn thì nói với tôi, tôi nhất định giúp bạn."
+      }
+     ]
+    },
+    {
+     "i": 32,
+     "zh": "使",
+     "py": "shǐ",
+     "pos": "Động từ",
+     "vn": "làm cho, khiến cho",
+     "hv": "sử",
+     "cum": [
+      {
+       "zh": "使人高兴",
+       "py": "shǐ rén gāoxìng",
+       "vn": "khiến người ta vui"
+      },
+      {
+       "zh": "使我明白了",
+       "py": "shǐ wǒ míngbai le",
+       "vn": "giúp tôi hiểu ra"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个好消息使大家都很高兴。",
+       "py": "Zhège hǎo xiāoxi shǐ dàjiā dōu hěn gāoxìng.",
+       "vn": "Tin vui này khiến mọi người đều rất vui."
+      },
+      {
+       "zh": "老师的话使我明白了学习的重要性。",
+       "py": "Lǎoshī de huà shǐ wǒ míngbai le xuéxí de zhòngyàoxìng.",
+       "vn": "Lời cô giáo giúp tôi hiểu tầm quan trọng của việc học."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 33,
+     "zh": "进入",
+     "py": "jìnrù",
+     "pos": "Động từ",
+     "vn": "bước vào, đi vào",
+     "hv": "tiến nhập",
+     "cum": [
+      {
+       "zh": "进入大学",
+       "py": "jìnrù dàxué",
+       "vn": "vào đại học"
+      },
+      {
+       "zh": "进入公司",
+       "py": "jìnrù gōngsī",
+       "vn": "vào công ty"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "随着天气越来越冷，北京已经进入了冬天。",
+       "py": "Suízhe tiānqì yuèláiyuè lěng, Běijīng yǐjīng jìnrù le dōngtiān.",
+       "vn": "Thời tiết ngày càng lạnh, Bắc Kinh đã bước vào mùa đông."
+      },
+      {
+       "zh": "进入公司的第一年，我学到了很多东西。",
+       "py": "Jìnrù gōngsī de dì yì nián, wǒ xuédào le hěn duō dōngxi.",
+       "vn": "Năm đầu tiên vào công ty, tôi học được rất nhiều điều."
+      }
+     ]
+    },
+    {
+     "i": 34,
+     "zh": "社会",
+     "py": "shèhuì",
+     "pos": "Danh từ",
+     "vn": "xã hội",
+     "hv": "xã hội",
+     "cum": [
+      {
+       "zh": "进入社会",
+       "py": "jìnrù shèhuì",
+       "vn": "bước vào xã hội"
+      },
+      {
+       "zh": "社会经验",
+       "py": "shèhuì jīngyàn",
+       "vn": "kinh nghiệm xã hội"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "大学生应该多参加社会活动，积累一些经验。",
+       "py": "Dàxuéshēng yīnggāi duō cānjiā shèhuì huódòng, jīlěi yìxiē jīngyàn.",
+       "vn": "Sinh viên nên tham gia nhiều hoạt động xã hội, tích lũy chút kinh nghiệm."
+      },
+      {
+       "zh": "他刚进入社会，还没有什么社会经验。",
+       "py": "Tā gāng jìnrù shèhuì, hái méiyǒu shénme shèhuì jīngyàn.",
+       "vn": "Cậu ấy vừa bước vào xã hội, chưa có mấy kinh nghiệm xã hội."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 35,
+     "zh": "管理",
+     "py": "guǎnlǐ",
+     "pos": "Động từ",
+     "vn": "quản lý",
+     "hv": "quản lý",
+     "cum": [
+      {
+       "zh": "管理公司",
+       "py": "guǎnlǐ gōngsī",
+       "vn": "quản lý công ty"
+      },
+      {
+       "zh": "时间管理",
+       "py": "shíjiān guǎnlǐ",
+       "vn": "quản lý thời gian"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他管理这家公司已经十年了。",
+       "py": "Tā guǎnlǐ zhè jiā gōngsī yǐjīng shí nián le.",
+       "vn": "Ông ấy quản lý công ty này đã mười năm rồi."
+      },
+      {
+       "zh": "学会时间管理，你就不会总是觉得忙了。",
+       "py": "Xuéhuì shíjiān guǎnlǐ, nǐ jiù bú huì zǒngshì juéde máng le.",
+       "vn": "Học được cách quản lý thời gian thì bạn sẽ không lúc nào cũng thấy bận."
+      }
+     ]
+    },
+    {
+     "i": 37,
+     "zh": "能力",
+     "py": "nénglì",
+     "pos": "Danh từ",
+     "vn": "năng lực, khả năng",
+     "hv": "năng lực",
+     "cum": [
+      {
+       "zh": "工作能力",
+       "py": "gōngzuò nénglì",
+       "vn": "năng lực làm việc"
+      },
+      {
+       "zh": "学习能力",
+       "py": "xuéxí nénglì",
+       "vn": "khả năng học tập"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他的工作能力很高，经理很喜欢他。",
+       "py": "Tā de gōngzuò nénglì hěn gāo, jīnglǐ hěn xǐhuan tā.",
+       "vn": "Năng lực làm việc của anh ấy rất cao, giám đốc rất quý anh ấy."
+      },
+      {
+       "zh": "小孩子的学习能力比大人高，一教就会。",
+       "py": "Xiǎoháizi de xuéxí nénglì bǐ dàrén gāo, yí jiào jiù huì.",
+       "vn": "Khả năng học của trẻ con cao hơn người lớn, dạy là biết ngay."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 36,
+     "zh": "基础",
+     "py": "jīchǔ",
+     "pos": "Danh từ",
+     "vn": "nền tảng, cơ sở, căn bản",
+     "hv": "cơ sở",
+     "cum": [
+      {
+       "zh": "打好基础",
+       "py": "dǎhǎo jīchǔ",
+       "vn": "xây chắc nền tảng"
+      },
+      {
+       "zh": "中文基础",
+       "py": "zhōngwén jīchǔ",
+       "vn": "nền tảng tiếng Trung"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "学什么都要先打好基础，不能着急。",
+       "py": "Xué shénme dōu yào xiān dǎhǎo jīchǔ, bù néng zháojí.",
+       "vn": "Học gì cũng phải xây chắc nền tảng trước, không được vội."
+      },
+      {
+       "zh": "她的中文基础很好，所以学得很快。",
+       "py": "Tā de Zhōngwén jīchǔ hěn hǎo, suǒyǐ xué de hěn kuài.",
+       "vn": "Nền tảng tiếng Trung của cô ấy rất tốt nên học rất nhanh."
+      }
+     ]
+    },
+    {
+     "i": 29,
+     "zh": "一下",
+     "py": "yíxià",
+     "pos": "Phó từ",
+     "vn": "ngay lập tức, bỗng chốc, một cái là",
+     "hv": "nhất hạ",
+     "cum": [
+      {
+       "zh": "一下就明白了",
+       "py": "yíxià jiù míngbai le",
+       "vn": "hiểu ngay"
+      },
+      {
+       "zh": "一下就找到了",
+       "py": "yíxià jiù zhǎodào le",
+       "vn": "tìm thấy ngay"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这道题看起来很难，老师一讲，我一下就明白了。",
+       "py": "Zhè dào tí kànqǐlai hěn nán, lǎoshī yì jiǎng, wǒ yíxià jiù míngbai le.",
+       "vn": "Bài này trông rất khó, cô giảng một cái là tôi hiểu ngay."
+      },
+      {
+       "zh": "他的个子很高，我在机场一下就找到了他。",
+       "py": "Tā de gèzi hěn gāo, wǒ zài jīchǎng yíxià jiù zhǎodào le tā.",
+       "vn": "Anh ấy rất cao, ở sân bay tôi tìm thấy anh ấy ngay."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 8,
+     "zh": "真正",
+     "py": "zhēnzhèng",
+     "pos": "Tính từ / Phó từ",
+     "vn": "thật sự, đích thực, chân chính",
+     "hv": "chân chính",
+     "cum": [
+      {
+       "zh": "真正的朋友",
+       "py": "zhēnzhèng de péngyou",
+       "vn": "người bạn thật sự"
+      },
+      {
+       "zh": "真正了解",
+       "py": "zhēnzhèng liǎojiě",
+       "vn": "thật sự hiểu"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "在中国住了一年，我才真正了解了中国人的生活。",
+       "py": "Zài Zhōngguó zhù le yì nián, wǒ cái zhēnzhèng liǎojiě le Zhōngguórén de shēnghuó.",
+       "vn": "Sống ở Trung Quốc một năm, tôi mới thật sự hiểu cuộc sống của người Trung Quốc."
+      },
+      {
+       "zh": "真正的朋友会在你最困难的时候帮助你。",
+       "py": "Zhēnzhèng de péngyou huì zài nǐ zuì kùnnan de shíhou bāngzhù nǐ.",
+       "vn": "Người bạn thật sự sẽ giúp bạn lúc bạn khó khăn nhất."
+      }
+     ]
+    },
+    {
+     "i": 26,
+     "zh": "实际",
+     "py": "shíjì",
+     "pos": "Tính từ / Danh từ",
+     "vn": "thực tế",
+     "hv": "thực tế",
+     "cum": [
+      {
+       "zh": "实际情况",
+       "py": "shíjì qíngkuàng",
+       "vn": "tình hình thực tế"
+      },
+      {
+       "zh": "实际上",
+       "py": "shíjìshang",
+       "vn": "thực ra"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个计划很好，但是不太实际。",
+       "py": "Zhège jìhuà hěn hǎo, dànshì bú tài shíjì.",
+       "vn": "Kế hoạch này rất hay, nhưng không thực tế lắm."
+      },
+      {
+       "zh": "他看起来很年轻，实际上已经五十岁了。",
+       "py": "Tā kànqǐlai hěn niánqīng, shíjìshang yǐjīng wǔshí suì le.",
+       "vn": "Ông ấy trông rất trẻ, thực ra đã năm mươi tuổi rồi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 30,
+     "zh": "份",
+     "py": "fèn",
+     "pos": "Lượng từ",
+     "vn": "phần, bản, suất; (một) công việc",
+     "hv": "phần",
+     "cum": [
+      {
+       "zh": "一份工作",
+       "py": "yí fèn gōngzuò",
+       "vn": "một công việc"
+      },
+      {
+       "zh": "一份礼物",
+       "py": "yí fèn lǐwù",
+       "vn": "một món quà"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我想找一份离家近的工作。",
+       "py": "Wǒ xiǎng zhǎo yí fèn lí jiā jìn de gōngzuò.",
+       "vn": "Tôi muốn tìm một công việc gần nhà."
+      },
+      {
+       "zh": "生日那天，朋友送了我一份特别的礼物。",
+       "py": "Shēngrì nàtiān, péngyou sòng le wǒ yí fèn tèbié de lǐwù.",
+       "vn": "Hôm sinh nhật, bạn tặng tôi một món quà đặc biệt."
+      }
+     ]
+    },
+    {
+     "i": 38,
+     "zh": "今后",
+     "py": "jīnhòu",
+     "pos": "Danh từ",
+     "vn": "từ nay về sau, sau này",
+     "hv": "kim hậu",
+     "cum": [
+      {
+       "zh": "今后的打算",
+       "py": "jīnhòu de dǎsuàn",
+       "vn": "dự định sau này"
+      },
+      {
+       "zh": "今后一定",
+       "py": "jīnhòu yídìng",
+       "vn": "từ nay nhất định"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这次是我不对，今后一定注意。",
+       "py": "Zhè cì shì wǒ bú duì, jīnhòu yídìng zhùyì.",
+       "vn": "Lần này là tôi sai, từ nay nhất định sẽ chú ý."
+      },
+      {
+       "zh": "毕业以后，你今后有什么打算？",
+       "py": "Bìyè yǐhòu, nǐ jīnhòu yǒu shénme dǎsuàn?",
+       "vn": "Tốt nghiệp xong, sau này bạn có dự định gì?"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat"
+ },
+ "nguonAnh": [
+  {
+   "anh": "/images/hsk4v3/bai-7/anh/sieu-thi.webp",
+   "tacPham": "Faced products on a supermarket shelf.JPG",
+   "tacGia": "Amnesiac86",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Faced_products_on_a_supermarket_shelf.JPG"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-7/anh/cho.webp",
+   "tacPham": "Fresh Square Meat, Vegetable And Fruit Stall.jpg",
+   "tacGia": "Prosperity Horizons",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Fresh_Square_Meat,_Vegetable_And_Fruit_Stall.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-7/anh/vali.webp",
+   "tacPham": "E2A0423.jpg",
+   "tacGia": "Aatu Dorochenko",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:E2A0423.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-7/anh/micro.webp",
+   "tacPham": "Microphone at a poetry reading.jpg",
+   "tacGia": "Kritzolina",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Microphone_at_a_poetry_reading.jpg"
+  }
+ ]
 };

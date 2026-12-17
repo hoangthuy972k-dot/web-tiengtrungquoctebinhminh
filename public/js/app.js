@@ -3264,7 +3264,9 @@
     var url = lesson.fullPageUrl;
     if (url in kdMap()) return Promise.resolve();
     return loadLessonRawData(lesson).then(function (d) {
-      kdMap()[url] = !!(d.wuData && d.wuData.length);
+      // Bai co 看图配对 (trucQuanData.khoiDong) van co buoc Khoi dong du khong co wuData
+      var tqKd = d.trucQuanData && d.trucQuanData.khoiDong && d.trucQuanData.khoiDong.mon;
+      kdMap()[url] = !!(d.wuData && d.wuData.length) || !!(tqKd && tqKd.length);
       writeJSON(KD_KEY, { v: ASSET_VERSION, m: kdMap() });
     }).catch(function () { kdMap()[url] = true; });
   }
@@ -4311,7 +4313,7 @@
       if (!(tq && tq.khoiDong && tq.khoiDong.mon && tq.khoiDong.mon.length)) return false;
       return napTrucQuan().then(function (ok) {
         if (!ok || currentHubLesson !== lesson) return ok;
-        $('#wpSubtitle').textContent = '看图配对 · ' + tq.khoiDong.mon.length + ' món — ghép tên món và vị';
+        $('#wpSubtitle').textContent = window.TrucQuan.moTa ? window.TrucQuan.moTa(tq, true) : '看图配对 · ' + tq.khoiDong.mon.length + ' món — ghép tên món và vị';
         window.TrucQuan.khoiDong($('#wpContent'), tq, {
           doc: vpSpeak,
           nguon: true,
@@ -5791,6 +5793,7 @@
         }
         document.body.removeChild(iframe);
         tronPhuongAn(data);
+        tqGanHoiThoai(data);
         lessonDataCache[lesson.fullPageUrl] = data;
         resolve(data);
       };
@@ -5799,6 +5802,18 @@
         reject(new Error('Không tải được ' + dataUrl));
       };
       doc.body.appendChild(script);
+    });
+  }
+
+  // Hoc truc quan cac khoa khac HSK4 (3.0) (tools/truc-quan/gan.js): trucQuanData.hoiThoai.nguoi[i] (mat nhan vat
+  // theo sp) va .anh[i] (anh boi canh) -> gan vao dialogData[i] khi bai khoa chua co — giong lesson-engine.js
+  function tqGanHoiThoai(data) {
+    var H = data && data.trucQuanData && data.trucQuanData.hoiThoai;
+    if (!H || !data.dialogData) return;
+    data.dialogData.forEach(function (d, i) {
+      if (!d) return;
+      if (!d.nguoi && H.nguoi && H.nguoi[i] && H.nguoi[i].length) d.nguoi = H.nguoi[i];
+      if (!d.anh && H.anh && H.anh[i] && H.anh[i].src) d.anh = H.anh[i].src;
     });
   }
 
@@ -6154,7 +6169,8 @@
     napTrucQuan().then(function (ok) {
       if (currentHubLesson !== bai || vpMode !== 'cap') return;
       if (!ok) { vpMode = 'hoc'; renderVpTabs(); renderVpHoc(); return; }
-      var m = bai.fullPageUrl.match(/\/lessons\/([\w-]+)\.html$/);
+      // Chi cac khoa co file -strokes.js moi co nut xem net chu (HSK 3/4/5/6 2.0 khong co)
+      var m = bai.fullPageUrl.match(/\/lessons\/((?:(?:hsk1|hsk1v3|hsk2v3|hsk3v3|hsk4v3|yct)-)?bai-\d+)\.html$/);
       window.TrucQuan.theTu(wrap, tq, {
         doc: vpSpeak,
         nguon: true,

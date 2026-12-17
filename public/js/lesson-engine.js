@@ -37,6 +37,17 @@ function napTrucQuan(){
   return tqNapP;
 }
 if(TQ_CHAT) napTrucQuan(); // css bong bong chat nap som (khong chan ve trang)
+// Khoa khac HSK4 (3.0) (tools/truc-quan/gan.js): hoiThoai.nguoi[i] = [{ten, anh svg}] theo sp, hoiThoai.anh[i] = anh boi canh
+// -> gan vao dialogData[i] khi bai khoa chua co (moi noi ve hoi thoai: bong bong, Tung cau, dong vai deu dung d.nguoi/d.anh)
+(function tqGanHoiThoai(){
+  var H=TQ&&TQ.hoiThoai;
+  if(!H||typeof dialogData==='undefined'||!dialogData) return;
+  dialogData.forEach(function(d,i){
+    if(!d) return;
+    if(!d.nguoi&&H.nguoi&&H.nguoi[i]&&H.nguoi[i].length) d.nguoi=H.nguoi[i];
+    if(!d.anh&&H.anh&&H.anh[i]&&H.anh[i].src) d.anh=H.anh[i].src;
+  });
+})();
 // ══════════════════════════════════════════
 // AUDIO (Web Speech API — không có file mp3 thật)
 // ══════════════════════════════════════════
@@ -1719,9 +1730,9 @@ function tqKhoiDongTrang(){
   hop.className='tq-hop';hop.textContent='Đang tải…';
   sec.appendChild(hop);
   napTrucQuan().then(function(ok){
-    if(!ok){ hop.remove(); tqAn(cu,false); buildWarmup(); return; }
+    if(!ok){ hop.remove(); tqAn(cu,false); if(tqCoWu()) buildWarmup(); else boKhoiDongRong(true); return; }
     var sub=sec.querySelector('.sec-sub');
-    if(sub) sub.textContent='看图配对 — nhìn ảnh, ghép mỗi món với tên món và vị, rồi bấm Kiểm tra';
+    if(sub) sub.textContent=window.TrucQuan.moTa?window.TrucQuan.moTa(TQ,false):'看图配对 — nhìn ảnh, ghép mỗi món với tên món và vị, rồi bấm Kiểm tra';
     window.TrucQuan.khoiDong(hop,TQ,{
       doc:function(t){ speakZh(t); },
       ghi:function(dung,tong){ savePageScore('warmup',{correct:dung,total:tong}); },
@@ -1764,18 +1775,22 @@ function tqTuTrang(){
     tqNguonCuoi();
   });
 }
-if(TQ&&TQ.khoiDong&&typeof wuData!=='undefined'&&wuData&&wuData.length) tqKhoiDongTrang();
-else if(typeof wuData!=='undefined'&&wuData&&wuData.length)buildWarmup();
+function tqCoWu(){ return typeof wuData!=='undefined'&&!!wuData&&wuData.length>0; }
+// Bai co trucQuanData.khoiDong: 看图配对 thay khoi cu — ca khi bai khong co wuData (HSK4 2.0…), mien la trang co the #warmup
+var TQ_KD=!!(TQ&&TQ.khoiDong&&TQ.khoiDong.mon&&TQ.khoiDong.mon.length&&document.getElementById('warmup'));
+if(TQ_KD) tqKhoiDongTrang();
+else if(tqCoWu())buildWarmup();
 // Bai khong co phan Khoi dong (du lieu rong) thi bo han the do, mo the ke tiep
-(function boKhoiDongRong(){
-  if(typeof wuData!=='undefined'&&wuData&&wuData.length) return;
+boKhoiDongRong(false);
+function boKhoiDongRong(ep){
+  if(!ep&&(tqCoWu()||TQ_KD)) return;
   var sec=document.getElementById('warmup');
   if(!sec) return;
   var dangMo=sec.classList.contains('active');
   document.querySelectorAll('[data-tab="warmup"]').forEach(function(b){ b.remove(); });
   sec.remove();
   if(dangMo){ var b=document.querySelector('.tab-btn[data-tab]'); if(b) showTab(b.dataset.tab,b); }
-})();
+}
 if(typeof vocabData!=='undefined'){ isHsk4Page()?buildVocabHsk4():buildVocab(); if(TQ&&TQ.capTu&&TQ.capTu.length) tqTuTrang(); }
 buildHanViet();
 if(typeof vocabData!=='undefined')updateFlash();

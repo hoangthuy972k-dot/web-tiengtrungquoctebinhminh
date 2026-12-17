@@ -1,0 +1,313 @@
+{
+  "anhMo": {
+    "anh": "lop-hoc",
+    "zh": "学生",
+    "chu": "Một lớp học ở Chiết Giang (Trung Quốc): các bạn 学生 mặc đồng phục, ngồi học cùng nhau."
+  },
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm thẻ từ hợp với ảnh đó.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Đúng hết! Em nhớ từ mới giỏi quá!",
+    "mon": [
+      {
+        "anh": "lao-shi",
+        "ten": "老师",
+        "giai": "Cô giáo cúi xuống giúp học sinh làm bài — 老师 lǎoshī là thầy giáo, cô giáo."
+      },
+      {
+        "anh": "tong-xue",
+        "ten": "同学",
+        "giai": "Hai bạn ngồi học cạnh nhau — 同学 tóngxué là bạn học, bạn cùng lớp."
+      },
+      {
+        "anh": "tam-biet",
+        "ten": "再见",
+        "giai": "Cô ấy vẫy tay từ trong xe lúc đi — khi chia tay ta nói 再见 zàijiàn: tạm biệt."
+      },
+      {
+        "anh": "qua-tang",
+        "ten": "谢谢",
+        "giai": "Được tặng quà thì nói 谢谢 xièxie (cảm ơn); người tặng đáp 不客气 bú kèqi (đừng khách sáo)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "你好",
+        "再见"
+      ],
+      "anh": [
+        {
+          "anh": "bat-tay",
+          "chu": "你好！— bắt tay chào"
+        },
+        {
+          "anh": "tam-biet",
+          "chu": "再见！— vẫy tay tạm biệt"
+        }
+      ],
+      "vd": {
+        "你好": [
+          "AI小语，你好！"
+        ],
+        "再见": [
+          "老师，再见！",
+          [
+            "王老师，再见！",
+            "Tạm biệt cô Vương ạ!"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "老师",
+        "学生"
+      ],
+      "anh": [
+        {
+          "anh": "lao-shi",
+          "chu": "老师"
+        },
+        {
+          "anh": "lop-hoc",
+          "chu": "学生们"
+        }
+      ],
+      "cum": {
+        "老师": [
+          "王老师",
+          "谢谢老师"
+        ],
+        "学生": [
+          "好学生"
+        ]
+      },
+      "vd": {
+        "老师": [
+          "老师，您好！",
+          [
+            "老师们，再见！",
+            "Chào tạm biệt các thầy cô ạ!"
+          ]
+        ],
+        "学生": [
+          "学生们学习打招呼用语。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "谢谢",
+        "不客气"
+      ],
+      "anh": [
+        {
+          "anh": "qua-tang",
+          "chu": "谢谢！— 不客气！"
+        }
+      ],
+      "cum": {
+        "谢谢": [
+          "谢谢你"
+        ]
+      },
+      "vd": {
+        "谢谢": [
+          "谢谢！",
+          [
+            "小语，谢谢你！",
+            "Cảm ơn cậu, Tiểu Ngữ!"
+          ]
+        ],
+        "不客气": [
+          "不客气！"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "同学",
+        "们"
+      ],
+      "anh": [
+        {
+          "anh": "tong-xue",
+          "chu": "同学"
+        }
+      ],
+      "cum": {
+        "同学": [
+          "同学们",
+          "好同学"
+        ],
+        "们": [
+          "老师们",
+          "学生们"
+        ]
+      },
+      "vd": {
+        "同学": [
+          "同学们，再见！"
+        ],
+        "们": [
+          [
+            "谢谢老师们！",
+            "Cảm ơn các thầy cô ạ!"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "大家",
+        "你们"
+      ],
+      "anh": [
+        {
+          "anh": "ca-lop",
+          "chu": "大家好！"
+        }
+      ],
+      "cum": {
+        "大家": [
+          "谢谢大家"
+        ]
+      },
+      "vd": {
+        "大家": [
+          "大家好！"
+        ],
+        "你们": [
+          [
+            "同学们，你们好！",
+            "Chào các bạn!"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "您",
+        "王老师"
+      ],
+      "cum": {
+        "您": [
+          "谢谢您"
+        ],
+        "王老师": [
+          "谢谢王老师"
+        ]
+      },
+      "vd": {
+        "您": [
+          [
+            "老师，谢谢您！",
+            "Em cảm ơn cô ạ!"
+          ]
+        ],
+        "王老师": [
+          "AI小语，你好！——王老师，你好！"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "好"
+      ],
+      "cum": {
+        "好": [
+          [
+            "好老师",
+            "thầy giáo tốt, cô giáo giỏi",
+            "hǎo lǎoshī"
+          ]
+        ]
+      },
+      "vd": {
+        "好": [
+          "你们好！"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "王老师",
+        "小语"
+      ],
+      [
+        "王老师",
+        "同学们",
+        "小语"
+      ],
+      [
+        "王老师",
+        "同学们",
+        "小语"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "lop-hoc",
+      "tacPham": "100 Hours of Astronomy, 瑞安市高楼镇中学天文课1",
+      "tacGia": "IAU Office for Astronomy Outreach",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=94697207"
+    },
+    {
+      "anh": "lao-shi",
+      "tacPham": "A Lebanese teacher lends a hand to Syrian children in Zaatari, Jordan (cropped)",
+      "tacGia": "DFID",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=65383931"
+    },
+    {
+      "anh": "tong-xue",
+      "tacPham": "Taiwanese students studying English",
+      "tacGia": "Everlong",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=12731869"
+    },
+    {
+      "anh": "tam-biet",
+      "tacPham": "St Patrick’s Day Parade in 2023",
+      "tacGia": "conall..",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://www.flickr.com/photos/16176711@N02/52753507326"
+    },
+    {
+      "anh": "qua-tang",
+      "tacPham": "Giving a gift",
+      "tacGia": "asenat29",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=34971379"
+    },
+    {
+      "anh": "bat-tay",
+      "tacPham": "Handshake (Workshop Cologne '06)",
+      "tacGia": "Tobias Wolter",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=690035"
+    },
+    {
+      "anh": "ca-lop",
+      "tacPham": "My class in Ghana (14662707635)",
+      "tacGia": "Charlie from United Kingdom",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=38913010"
+    }
+  ]
+}

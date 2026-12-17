@@ -5,7 +5,8 @@
    Dùng chung cho trang bài (lesson-engine.js) và lộ trình học trong app (app.js).
 
    API (o = tuỳ chọn của nơi gọi):
-     TrucQuan.khoiDong(el, tq, o)  看图配对: ghép ảnh món ăn với tên món + vị.
+     TrucQuan.khoiDong(el, tq, o)  看图配对: ghép ảnh với thẻ từ. Có tq.khoiDong.vi (HSK4 3.0 bài 5) -> mỗi ảnh
+         hai ô (tên món + vị); không có -> mỗi ảnh một ô (nhãn tq.khoiDong.nhanTen, mặc định “Từ”).
          o.doc(zh)             đọc tiếng Trung
          o.ghi(dung, tong)     gọi khi bấm Kiểm tra đã ghép đủ (ghi điểm bước Khởi động)
          o.sao(i)              (tuỳ chọn) món thứ i ghép đúng cả tên và vị
@@ -15,6 +16,8 @@
          o.hz = { lib: url hanzi-writer, net: url -strokes.js }, o.cuoi (HTML nút ở cuối), o.nguon
      TrucQuan.canh(scene)          HTML dòng bối cảnh hội thoại (tiếng Việt to, tiếng Trung nhỏ)
      TrucQuan.nguon(tq)            HTML khối “Nguồn ảnh” (thu gọn)
+     TrucQuan.moTa(tq, ngan)       dòng mô tả bước Khởi động (trang bài: ngan=false; app: ngan=true)
+   Dữ liệu các khoá khác HSK4 (3.0) sinh bằng tools/truc-quan/gan.js (xem tools/truc-quan/QUY-CACH.md).
    CSP: không script/handler inline — mọi sự kiện gắn bằng addEventListener. */
 (function () {
   'use strict';
@@ -58,7 +61,10 @@
     o = o || {};
     var K = tq.khoiDong, doc = docBang(o);
     if (!K || !K.mon || !K.mon.length) return;
-    var n = K.mon.length, tong = n * 2;
+    // coVi: kiểu món ăn (tên món + vị, HSK4 3.0 bài 5). Không có danh sách vị -> mỗi ảnh một ô.
+    var coVi = !!(K.vi && K.vi.length), nTen = K.nhanTen || (coVi ? 'Tên món' : 'Từ'), nVi = K.nhanVi || 'Vị';
+    var goiChon = coVi ? 'tên món hoặc vị' : 'từ';
+    var n = K.mon.length, tong = n * (coVi ? 2 : 1);
     // Thứ tự thẻ tên xáo mỗi lần làm (ảnh giữ thứ tự số ①②③④ như trong sách)
     var tenXao = K.mon.map(function (m, i) { return i; });
     function xao() {
@@ -82,12 +88,12 @@
         return '<div class="tq-mon" data-i="' + i + '">' +
           '<button type="button" class="tq-mon-anh" data-anh="' + i + '" aria-label="Ảnh số ' + (i + 1) + '">' + anh({ src: m.src, w: m.w, h: m.h, chu: 'Ảnh số ' + (i + 1) }) +
           '<span class="tq-mon-so">' + (i + 1) + '</span></button>' +
-          '<button type="button" class="tq-o" data-o="ten|' + i + '"><span class="tq-o-nhan">Tên món</span><span class="tq-o-gt">？</span></button>' +
-          '<button type="button" class="tq-o" data-o="vi|' + i + '"><span class="tq-o-nhan">Vị</span><span class="tq-o-gt">？</span></button>' +
+          '<button type="button" class="tq-o" data-o="ten|' + i + '"><span class="tq-o-nhan">' + esc(nTen) + '</span><span class="tq-o-gt">？</span></button>' +
+          (coVi ? '<button type="button" class="tq-o" data-o="vi|' + i + '"><span class="tq-o-nhan">' + esc(nVi) + '</span><span class="tq-o-gt">？</span></button>' : '') +
         '</div>';
       }).join('') + '</div>' +
-      '<div class="tq-kd-the"><div class="tq-kd-hang"><span class="tq-kd-tieu">Tên món</span><div class="tq-kd-ds" data-ds="ten"></div></div>' +
-      '<div class="tq-kd-hang"><span class="tq-kd-tieu">Vị</span><div class="tq-kd-ds" data-ds="vi"></div></div></div>' +
+      '<div class="tq-kd-the"><div class="tq-kd-hang"><span class="tq-kd-tieu">' + esc(nTen) + '</span><div class="tq-kd-ds" data-ds="ten"></div></div>' +
+      (coVi ? '<div class="tq-kd-hang"><span class="tq-kd-tieu">' + esc(nVi) + '</span><div class="tq-kd-ds" data-ds="vi"></div></div>' : '') + '</div>' +
       '<div class="tq-kd-goi" aria-live="polite"></div>' +
       '<div class="tq-kd-nut"><span class="tq-diem"><span class="tq-diem-nhan">Đã ghép</span> <b>0</b>/' + tong + '</span>' +
         '<button type="button" class="tq-nut tq-nut-chinh" data-lam="kiem">Kiểm tra</button>' +
@@ -106,7 +112,7 @@
         return '<button type="button" class="tq-the' + (dung ? ' da-dung' : '') + (chon && chon.loai === 'ten' && chon.gt === m.ten ? ' dang-chon' : '') +
           '" data-the="ten" data-gt="' + esc(m.ten) + '"' + (dung ? ' aria-disabled="true"' : '') + '><span class="tq-the-zh" lang="zh">' + esc(m.ten) + '</span><span class="tq-the-py">' + esc(m.py) + '</span></button>';
       }).join('');
-      $('[data-ds="vi"]').innerHTML = K.vi.map(function (v) {
+      if (coVi) $('[data-ds="vi"]').innerHTML = K.vi.map(function (v) {
         var dung = daDung('vi', v.zh);
         return '<button type="button" class="tq-the tq-the-vi' + (dung ? ' da-dung' : '') + (chon && chon.loai === 'vi' && chon.gt === v.zh ? ' dang-chon' : '') +
           '" data-the="vi" data-gt="' + esc(v.zh) + '"' + (dung ? ' aria-disabled="true"' : '') + '><span class="tq-the-zh" lang="zh">' + esc(v.zh) + '</span><span class="tq-the-py">' + esc(v.py) + '</span></button>';
@@ -164,7 +170,7 @@
         if (chon) { dat1(chon.loai, +p[1], chon.gt); return; } // thẻ vị chạm vào ô tên vẫn vào đúng ô vị của món đó
         if (dat[k]) { delete dat[k]; boDanhGia(); veThe(); veO(); goi.textContent = 'Đã gỡ thẻ ra.'; return; }
         chonAnh = +p[1]; chon = null; veThe(); veO();
-        goi.textContent = 'Ảnh số ' + (chonAnh + 1) + ': giờ chạm một thẻ tên món hoặc vị.';
+        goi.textContent = 'Ảnh số ' + (chonAnh + 1) + ': giờ chạm một thẻ ' + goiChon + '.';
         return;
       }
       var a = e.target.closest('[data-anh]');
@@ -172,7 +178,7 @@
         var i = +a.getAttribute('data-anh');
         if (chon) { dat1(chon.loai, i, chon.gt); return; }
         chonAnh = chonAnh === i ? -1 : i; veO();
-        goi.textContent = chonAnh >= 0 ? 'Ảnh số ' + (i + 1) + ': giờ chạm một thẻ tên món hoặc vị.' : '';
+        goi.textContent = chonAnh >= 0 ? 'Ảnh số ' + (i + 1) + ': giờ chạm một thẻ ' + goiChon + '.' : '';
         return;
       }
       var nut = e.target.closest('[data-lam]');
@@ -189,8 +195,8 @@
         $('.tq-diem b').textContent = dung;
         $('.tq-diem-nhan').textContent = 'Đúng';
         $('.tq-diem').classList.add('xong');
-        goi.textContent = dung === tong ? '🎉 Đúng hết! Em sành ăn món Trung rồi đấy.' : 'Đúng ' + dung + '/' + tong + '. Ô đỏ là chưa đúng — chạm vào để gỡ ra và ghép lại, hoặc bấm “Giải thích”.';
-        K.mon.forEach(function (m, i) { if (dungO('ten', i) && dungO('vi', i) && typeof o.sao === 'function') o.sao(i); });
+        goi.textContent = dung === tong ? (K.khen || '🎉 Đúng hết! Em sành ăn món Trung rồi đấy.') : 'Đúng ' + dung + '/' + tong + '. Ô đỏ là chưa đúng — chạm vào để gỡ ra và ghép lại, hoặc bấm “Giải thích”.';
+        K.mon.forEach(function (m, i) { if (dungO('ten', i) && (!coVi || dungO('vi', i)) && typeof o.sao === 'function') o.sao(i); });
         if (typeof o.ghi === 'function') o.ghi(dung, tong);
       } else if (lam === 'lai') {
         dat = {}; chon = null; chonAnh = -1; xao(); boDanhGia(); veThe(); veO();
@@ -203,7 +209,7 @@
             return '<div class="tq-giai-1">' + anh({ src: m.src, w: m.w, h: m.h, chu: m.ten }) +
               '<div><div class="tq-giai-dau"><span class="tq-mon-so">' + (i + 1) + '</span> <b lang="zh">' + esc(m.ten) + '</b> ' +
               '<button type="button" class="tq-loa" data-tq-doc="' + esc(m.ten) + '" aria-label="Nghe đọc">' + LOA + '</button> <span class="tq-the-py">' + esc(m.py) + '</span>' +
-              m.vi.map(function (v) { return ' <span class="tq-vi-dap" lang="zh">' + esc(v) + '</span>'; }).join('') + '</div>' +
+              (m.vi || []).map(function (v) { return ' <span class="tq-vi-dap" lang="zh">' + esc(v) + '</span>'; }).join('') + '</div>' +
               '<div class="tq-giai-vn">' + esc(m.vn) + '</div><p>' + esc(m.giai) + '</p></div></div>';
           }).join('');
         }
@@ -272,7 +278,7 @@
     function xem() { if (!daXem) { daXem = true; if (typeof o.daXem === 'function') o.daXem(); } }
     var caps = tq.capTu || [];
     el.innerHTML = '<div class="tq tq-tu-wrap' + (o.pinyin ? ' hien-py' : '') + '">' +
-      '<div class="tq-tu-dau"><span class="tq-nhan">词语</span> ' + caps.length + ' cặp từ đi đôi với nhau — chạm chữ, cụm từ hay câu để nghe; bấm ✏️ xem cách viết. ' +
+      '<div class="tq-tu-dau"><span class="tq-nhan">词语</span> ' + caps.length + ' cặp từ đi đôi với nhau — chạm chữ, cụm từ hay câu để nghe' + (o.hz && o.hz.net ? '; bấm ✏️ xem cách viết. ' : '. ') +
       '<button type="button" class="tq-nut tq-py-het" aria-pressed="' + (o.pinyin ? 'true' : 'false') + '">' + (o.pinyin ? 'Ẩn pinyin tất cả' : 'Hiện pinyin tất cả') + '</button></div>' +
       caps.map(function (c, ci) {
         var hinh = (c.anh || []).length ? '<div class="tq-cap-anh so-' + c.anh.length + '">' + c.anh.map(function (h) {
@@ -281,7 +287,7 @@
         return '<article class="tq-cap' + (o.pinyin ? ' hien-py' : '') + '" data-cap="' + ci + '">' +
           '<header class="tq-cap-dau"><span class="tq-cap-so">' + (ci + 1) + '</span><span lang="zh">' + c.tu.map(function (t) { return esc(t.zh); }).join(' + ') + '</span>' +
           '<button type="button" class="tq-nut tq-py-1" aria-pressed="' + (o.pinyin ? 'true' : 'false') + '">' + (o.pinyin ? 'Ẩn pinyin' : 'Hiện pinyin') + '</button></header>' +
-          hinh + '<div class="tq-cap-hai">' + c.tu.map(function (t, ti) {
+          hinh + '<div class="tq-cap-hai' + (c.tu.length === 1 ? ' mot' : '') + '">' + c.tu.map(function (t, ti) {
             return '<section class="tq-tu">' +
               '<div class="tq-tu-dong"><button type="button" class="tq-tu-zh" lang="zh" data-tq-doc="' + esc(t.zh) + '" aria-label="Nghe ' + esc(t.zh) + '">' + esc(t.zh) + '</button>' +
                 '<span class="tq-tu-nut"><button type="button" class="tq-loa" data-tq-doc="' + esc(t.zh) + '" aria-label="Nghe đọc">' + LOA + '</button>' +
@@ -324,5 +330,13 @@
     });
   }
 
-  window.TrucQuan = { khoiDong: khoiDong, theTu: theTu, canh: canh, nguon: nguon };
+  // Dòng mô tả bước Khởi động — giữ nguyên chữ cũ cho kiểu món ăn (có danh sách vị)
+  function moTa(tq, ngan) {
+    var K = (tq && tq.khoiDong) || {}, n = (K.mon || []).length;
+    if (K.vi && K.vi.length) return ngan ? '看图配对 · ' + n + ' món — ghép tên món và vị' : '看图配对 — nhìn ảnh, ghép mỗi món với tên món và vị, rồi bấm Kiểm tra';
+    var g = K.goiY || 'chọn từ đúng cho mỗi ảnh';
+    return ngan ? '看图配对 · ' + n + ' ảnh — ' + g : '看图配对 — nhìn ảnh, ' + g + ', rồi bấm Kiểm tra';
+  }
+
+  window.TrucQuan = { khoiDong: khoiDong, theTu: theTu, canh: canh, nguon: nguon, moTa: moTa };
 })();

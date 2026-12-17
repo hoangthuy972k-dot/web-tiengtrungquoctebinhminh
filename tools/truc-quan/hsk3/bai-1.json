@@ -1,0 +1,379 @@
+{
+  "anhMo": {
+    "anh": "da-ngoai",
+    "zh": "周末",
+    "chu": "Cuối tuần mùa xuân ở Nhật: nhiều gia đình trải bạt dưới hoa anh đào, ăn uống và trò chuyện."
+  },
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Em đã nhớ từ mới của bài rồi.",
+    "mon": [
+      {
+        "anh": "tro-choi",
+        "ten": "游戏",
+        "giai": "Hai bạn nhỏ ngồi trên sofa chơi game trên TV — 游戏 yóuxì là trò chơi (玩儿游戏: chơi game)."
+      },
+      {
+        "anh": "bai-tap",
+        "ten": "作业",
+        "giai": "Mẹ ngồi cạnh con làm bài tập về nhà — 作业 zuòyè (写作业 / 做作业: làm bài tập)."
+      },
+      {
+        "anh": "banh-mi",
+        "ten": "面包",
+        "giai": "Một ổ bánh mì nguyên cám vừa nướng — 面包 miànbāo."
+      },
+      {
+        "anh": "ban-do",
+        "ten": "地图",
+        "giai": "Bản đồ du lịch một thành phố — 地图 dìtú (看地图: xem bản đồ)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "周末",
+        "打算"
+      ],
+      "anh": [
+        {
+          "anh": "da-ngoai",
+          "chu": "周末去公园"
+        }
+      ],
+      "cum": {
+        "周末": [
+          "这个周末",
+          "周末的打算"
+        ],
+        "打算": [
+          "有什么打算",
+          "打算去旅游"
+        ]
+      },
+      "vd": {
+        "周末": [
+          "这个周末我要去旅游。",
+          [
+            "上个周末我跟朋友去公园看花了。",
+            "Cuối tuần trước tôi cùng bạn đi công viên ngắm hoa."
+          ]
+        ],
+        "打算": [
+          "下个月我打算去旅游。",
+          "你打算什么时候搬？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "啊",
+        "跟"
+      ],
+      "cum": {
+        "啊": [
+          "是啊",
+          "好啊"
+        ],
+        "跟": [
+          "跟朋友一起",
+          "跟老师学"
+        ]
+      },
+      "vd": {
+        "啊": [
+          "是啊，我已经找好饭馆儿了。",
+          [
+            "你来了啊！快进来吧。",
+            "Bạn đến rồi à! Mau vào đi."
+          ]
+        ],
+        "跟": [
+          "你能跟我一起去吗？",
+          "我喜欢跟朋友聊天。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "小丽",
+        "小刚"
+      ],
+      "vd": {
+        "小丽": [
+          "小丽，周末你有什么打算？"
+        ],
+        "小刚": [
+          "小刚早就想好了。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "游戏",
+        "一直"
+      ],
+      "anh": [
+        {
+          "anh": "tro-choi",
+          "chu": "玩儿游戏"
+        }
+      ],
+      "cum": {
+        "游戏": [
+          "玩儿游戏",
+          "手机游戏"
+        ],
+        "一直": [
+          "一直想去",
+          "一直下雨"
+        ]
+      },
+      "vd": {
+        "游戏": [
+          "弟弟很喜欢玩儿手机游戏。",
+          [
+            "玩儿了两个小时游戏，眼睛有点儿累了。",
+            "Chơi game hai tiếng rồi, mắt hơi mỏi."
+          ]
+        ],
+        "一直": [
+          "他一直在办公室工作。",
+          [
+            "雨一直下，我们就在家里看电视吧。",
+            "Mưa cứ rơi mãi, chúng ta ở nhà xem tivi thôi."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "作业",
+        "复习"
+      ],
+      "anh": [
+        {
+          "anh": "bai-tap",
+          "chu": "写作业"
+        }
+      ],
+      "cum": {
+        "作业": [
+          "写作业",
+          "交作业"
+        ],
+        "复习": [
+          "复习课文",
+          "认真复习"
+        ]
+      },
+      "vd": {
+        "作业": [
+          "作业写完了吗？",
+          [
+            "妈妈一边做饭，一边看我写作业。",
+            "Mẹ vừa nấu cơm vừa xem tôi làm bài tập."
+          ]
+        ],
+        "复习": [
+          "我早就复习好了。",
+          "考试快到了，你复习得怎么样？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "着急"
+      ],
+      "cum": {
+        "着急": [
+          "别着急",
+          "很着急"
+        ]
+      },
+      "vd": {
+        "着急": [
+          "你怎么一点儿也不着急？",
+          "如果你着急，我们就先走吧。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "南方",
+        "北方"
+      ],
+      "cum": {
+        "南方": [
+          "去南方",
+          "南方人"
+        ],
+        "北方": [
+          "北方的冬天",
+          "去北方"
+        ]
+      },
+      "vd": {
+        "南方": [
+          "南方我一直想去看看。",
+          [
+            "南方比北方热多了。",
+            "Miền Nam nóng hơn miền Bắc nhiều."
+          ]
+        ],
+        "北方": [
+          "冬天北方很冷。",
+          "我是北方人。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "面包",
+        "带"
+      ],
+      "anh": [
+        {
+          "anh": "banh-mi",
+          "chu": "面包"
+        }
+      ],
+      "cum": {
+        "面包": [
+          "买面包",
+          "面包和牛奶"
+        ],
+        "带": [
+          "带钱",
+          "带伞"
+        ]
+      },
+      "vd": {
+        "面包": [
+          "今天的面包真便宜。",
+          [
+            "早上我吃了一个面包，喝了一杯牛奶。",
+            "Sáng nay tôi ăn một cái bánh mì, uống một cốc sữa."
+          ]
+        ],
+        "带": [
+          "再多带几件衣服吧。",
+          "我没带地图，我们问问那边的游客吧。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "地图",
+        "搬"
+      ],
+      "anh": [
+        {
+          "anh": "ban-do",
+          "chu": "地图"
+        },
+        {
+          "anh": "thung-do",
+          "chu": "搬家"
+        }
+      ],
+      "cum": {
+        "地图": [
+          "看地图",
+          "一张地图"
+        ],
+        "搬": [
+          "搬家",
+          "搬东西"
+        ]
+      },
+      "vd": {
+        "地图": [
+          "别着急，车上有电子地图。",
+          [
+            "我们看看地图吧，火车站离这儿远不远？",
+            "Chúng ta xem bản đồ đi, ga tàu cách đây có xa không?"
+          ]
+        ],
+        "搬": [
+          "这么多东西，你怎么一个人搬？",
+          "我们是去旅游，不是搬家，还是少带一些吧。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "小刚",
+        "小丽"
+      ],
+      [
+        "儿子",
+        "妈妈"
+      ],
+      [
+        "小刚",
+        "小丽"
+      ],
+      [
+        "小丽",
+        "小刚"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "da-ngoai",
+      "tacPham": "A194 Japan Maruyama Park Hanari Picnic time in the night (4764443670)",
+      "tacGia": "DANIEL JULIE from Paris, France",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=24245296"
+    },
+    {
+      "anh": "tro-choi",
+      "tacPham": "Two little boys are playing video games at home sitting on sofa",
+      "tacGia": "Shixart1985",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=194219283"
+    },
+    {
+      "anh": "bai-tap",
+      "tacPham": "Homework 02",
+      "tacGia": "Kwameghana(Bright Kwame Ayisi)",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=149517171"
+    },
+    {
+      "anh": "banh-mi",
+      "tacPham": "Vegan no-knead whole wheat bread loaf, September 2010.jpg",
+      "tacGia": "Veganbaking.net",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=20031188"
+    },
+    {
+      "anh": "ban-do",
+      "tacPham": "Bydgoszcz-Tourist-Map BWA",
+      "tacGia": "Wikibenchris",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=51314155"
+    },
+    {
+      "anh": "thung-do",
+      "tacPham": "Moving-boxes",
+      "tacGia": "MoveON moving",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=69576548"
+    }
+  ]
+}

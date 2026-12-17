@@ -1,0 +1,246 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ hợp với ảnh đó.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Đúng hết! Giờ giấc, ăn cơm, xem phim — em nhớ hết rồi!",
+    "mon": [
+      {
+        "anh": "dian",
+        "ten": "点",
+        "giai": "Đồng hồ báo thức chỉ đúng sáu giờ — 点 diǎn: giờ (六点: 6 giờ; 现在几点？)."
+      },
+      {
+        "anh": "dianying",
+        "ten": "电影",
+        "giai": "Những hàng ghế đỏ trong rạp chiếu phim — 看电影 kàn diànyǐng: xem phim."
+      },
+      {
+        "anh": "chifan",
+        "ten": "吃饭",
+        "giai": "Đôi đũa gắp một đũa mì — 吃饭 chī fàn: ăn cơm, ăn bữa (中午几点吃饭？)."
+      },
+      {
+        "anh": "zhu",
+        "ten": "住",
+        "giai": "Những toà chung cư ở Bắc Kinh — nơi mọi người 住 zhù: ở, sống (你住在哪儿？)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "现在",
+        "点"
+      ],
+      "anh": [
+        {
+          "anh": "dian",
+          "chu": "六点"
+        }
+      ],
+      "cum": {
+        "现在": [
+          "现在几点",
+          "现在去"
+        ],
+        "点": [
+          "几点",
+          "六点"
+        ]
+      },
+      "vd": {
+        "现在": [
+          "现在我在家看书。"
+        ],
+        "点": [
+          "我下午三点去商店。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "分",
+        "前"
+      ],
+      "cum": {
+        "分": [
+          "几点几分",
+          "十分"
+        ],
+        "前": [
+          "吃饭前",
+          "六点前"
+        ]
+      },
+      "vd": {
+        "分": [
+          "现在十二点十分。"
+        ],
+        "前": [
+          "十二点前我能回家。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "中午",
+        "吃饭"
+      ],
+      "anh": [
+        {
+          "anh": "chifan",
+          "chu": "吃饭"
+        }
+      ],
+      "cum": {
+        "中午": [
+          "今天中午",
+          "明天中午"
+        ],
+        "吃饭": [
+          "去吃饭",
+          "在家吃饭"
+        ]
+      },
+      "vd": {
+        "中午": [
+          "中午你想吃什么？"
+        ],
+        "吃饭": [
+          "你想几点吃饭？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "我们",
+        "电影"
+      ],
+      "anh": [
+        {
+          "anh": "dianying",
+          "chu": "看电影"
+        }
+      ],
+      "cum": {
+        "我们": [
+          "我们的老师",
+          "我们的学校"
+        ],
+        "电影": [
+          "看电影",
+          "中国电影"
+        ]
+      },
+      "vd": {
+        "我们": [
+          "我们是同学。"
+        ],
+        "电影": [
+          "我想看中国电影。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "时候",
+        "回"
+      ],
+      "cum": {
+        "时候": [
+          "什么时候",
+          "吃饭的时候"
+        ],
+        "回": [
+          "回家",
+          "回中国"
+        ]
+      },
+      "vd": {
+        "时候": [
+          "你什么时候去北京？"
+        ],
+        "回": [
+          "我下午五点回家。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "住"
+      ],
+      "anh": [
+        {
+          "anh": "zhu",
+          "chu": "住"
+        }
+      ],
+      "cum": {
+        "住": [
+          "住这儿",
+          "住在中国"
+        ]
+      },
+      "vd": {
+        "住": [
+          "你住在哪儿？",
+          [
+            "我朋友住在医院后面。",
+            "Bạn tôi sống ở phía sau bệnh viện."
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "学生",
+        "朋友"
+      ],
+      [
+        "女儿",
+        "妈妈"
+      ],
+      [
+        "爸爸",
+        "女儿"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "dian",
+      "tacPham": "Old fashioned clock on wooden table",
+      "tacGia": "Nenad Stojkovic",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=115213136"
+    },
+    {
+      "anh": "dianying",
+      "tacPham": "Free cinema seats image",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://www.rawpixel.com/image/5927096/photo-image-public-domain-room-free"
+    },
+    {
+      "anh": "chifan",
+      "tacPham": "DFC_0137: a close up of a plate of food with chopsticks",
+      "tacGia": "PattayaPatrol",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "nguon": "https://www.flickr.com/photos/194424926@N05/54562243048"
+    },
+    {
+      "anh": "zhu",
+      "tacPham": "View of apartment buildings from an apartment building, Beijing - panoramio",
+      "tacGia": "The Erica Chang",
+      "giayPhep": "CC BY 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=56259118"
+    }
+  ]
+}

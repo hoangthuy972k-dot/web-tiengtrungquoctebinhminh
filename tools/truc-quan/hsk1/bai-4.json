@@ -1,0 +1,205 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ hợp với ảnh đó.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Đúng hết! Tiếng Trung, bạn bè, nước nào — em giỏi lắm!",
+    "mon": [
+      {
+        "anh": "hanyu",
+        "ten": "汉语",
+        "giai": "Trang sách giáo khoa in toàn chữ Hán — học 汉语 Hànyǔ (tiếng Trung) là học đọc những chữ này."
+      },
+      {
+        "anh": "pengyou",
+        "ten": "朋友",
+        "giai": "Mấy người nắm tay nhau ngắm hoàng hôn — 朋友 péngyou: bạn bè (好朋友: bạn thân)."
+      },
+      {
+        "anh": "na",
+        "ten": "哪",
+        "giai": "Quả địa cầu có rất nhiều nước — muốn hỏi ai đó từ nước nào đến: 你是哪国人？ (哪 nǎ: nào)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "同学",
+        "朋友"
+      ],
+      "anh": [
+        {
+          "anh": "pengyou",
+          "chu": "好朋友"
+        }
+      ],
+      "cum": {
+        "同学": [
+          "同学们",
+          "中国同学"
+        ],
+        "朋友": [
+          "好朋友",
+          [
+            "美国朋友",
+            "bạn người Mỹ"
+          ]
+        ]
+      },
+      "vd": {
+        "同学": [
+          "他是我同学。"
+        ],
+        "朋友": [
+          "他是我的中国朋友。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "他",
+        "她"
+      ],
+      "cum": {
+        "他": [
+          [
+            "他的朋友",
+            "bạn của anh ấy"
+          ]
+        ],
+        "她": [
+          "她的名字"
+        ]
+      },
+      "vd": {
+        "他": [
+          "他是谁？"
+        ],
+        "她": [
+          "她是谁？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "汉语",
+        "的"
+      ],
+      "anh": [
+        {
+          "anh": "hanyu",
+          "chu": "汉语书"
+        }
+      ],
+      "cum": {
+        "汉语": [
+          "汉语老师",
+          "汉语名字"
+        ],
+        "的": [
+          "我的名字",
+          "老师的学生"
+        ]
+      },
+      "vd": {
+        "汉语": [
+          "你的汉语老师是谁？"
+        ],
+        "的": [
+          "她是我的汉语老师。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "谁",
+        "哪"
+      ],
+      "anh": [
+        {
+          "anh": "na",
+          "chu": "哪国人？"
+        }
+      ],
+      "cum": {
+        "谁": [
+          "是谁",
+          "谁的"
+        ],
+        "哪": [
+          "哪国人"
+        ]
+      },
+      "vd": {
+        "谁": [
+          [
+            "李月的同学是谁？",
+            "Bạn cùng lớp của Lý Nguyệt là ai?"
+          ]
+        ],
+        "哪": [
+          "你的朋友是哪国人？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "呢"
+      ],
+      "cum": {
+        "呢": [
+          "你呢"
+        ]
+      },
+      "vd": {
+        "呢": [
+          "我叫李月，你呢？"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "朋友",
+        "学生"
+      ],
+      [
+        "学生",
+        "朋友"
+      ],
+      [
+        "朋友",
+        "学生"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "hanyu",
+      "tacPham": "Chinese textbook in Classical Chinese in 1911",
+      "tacGia": "Siew Jonathan and 萧其炘 Xiao Qi Xin",
+      "giayPhep": "CC BY-SA 2.5",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=27761354"
+    },
+    {
+      "anh": "pengyou",
+      "tacPham": "Silhouette Family",
+      "tacGia": "RachelH",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://stocksnap.io/photo/silhouette-family-Q7UIKF58IR"
+    },
+    {
+      "anh": "na",
+      "tacPham": "Longobardo-Dias terrestrial globe",
+      "tacGia": "British Library - public domain",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=131187799"
+    }
+  ]
+}

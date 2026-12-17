@@ -1,0 +1,287 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ hợp với ảnh đó.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Đúng hết! Mèo, chó, ghế, bệnh viện — em giỏi quá!",
+    "mon": [
+      {
+        "anh": "mao",
+        "ten": "猫",
+        "giai": "Một chú mèo con ngồi nhìn lên — 猫 māo: con mèo (小猫: mèo con)."
+      },
+      {
+        "anh": "gou",
+        "ten": "狗",
+        "giai": "Hai chú chó con nằm trên cát — 狗 gǒu: con chó (小狗: chó con)."
+      },
+      {
+        "anh": "yizi",
+        "ten": "椅子",
+        "giai": "Chiếc ghế gỗ có tựa lưng — 椅子 yǐzi: cái ghế."
+      },
+      {
+        "anh": "yiyuan",
+        "ten": "医院",
+        "giai": "Cổng một bệnh viện ở Thượng Hải, tấm biển đỏ có hai chữ 医院 yīyuàn: bệnh viện."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "猫",
+        "小"
+      ],
+      "anh": [
+        {
+          "anh": "mao",
+          "chu": "小猫"
+        }
+      ],
+      "cum": {
+        "猫": [
+          "小猫",
+          "我的猫"
+        ],
+        "小": [
+          "小杯子",
+          "很小"
+        ]
+      },
+      "vd": {
+        "猫": [
+          "你家有猫吗？"
+        ],
+        "小": [
+          "这个杯子很小。",
+          [
+            "我家的小猫三岁了。",
+            "Con mèo nhỏ nhà tôi ba tuổi rồi."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "狗",
+        "下面"
+      ],
+      "anh": [
+        {
+          "anh": "gou",
+          "chu": "小狗"
+        }
+      ],
+      "cum": {
+        "狗": [
+          "小狗",
+          "他的小狗"
+        ],
+        "下面": [
+          "书下面",
+          "在下面"
+        ]
+      },
+      "vd": {
+        "狗": [
+          "你的狗在哪儿？"
+        ],
+        "下面": [
+          "我的杯子在椅子下面。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "椅子",
+        "在"
+      ],
+      "anh": [
+        {
+          "anh": "yizi",
+          "chu": "椅子"
+        }
+      ],
+      "cum": {
+        "椅子": [
+          "椅子下面",
+          "这个椅子"
+        ],
+        "在": [
+          "在家",
+          "在学校"
+        ]
+      },
+      "vd": {
+        "椅子": [
+          "那个椅子多少钱？"
+        ],
+        "在": [
+          "我朋友在学校。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "那儿",
+        "哪儿"
+      ],
+      "cum": {
+        "那儿": [
+          "在那儿",
+          "去那儿"
+        ],
+        "哪儿": [
+          "在哪儿",
+          "去哪儿"
+        ]
+      },
+      "vd": {
+        "那儿": [
+          "我的书在那儿。"
+        ],
+        "哪儿": [
+          "你去哪儿？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "医院",
+        "医生"
+      ],
+      "anh": [
+        {
+          "anh": "yiyuan",
+          "chu": "医院"
+        },
+        {
+          "anh": "yisheng",
+          "chu": "医生"
+        }
+      ],
+      "cum": {
+        "医院": [
+          "去医院",
+          "在医院"
+        ],
+        "医生": [
+          "好医生",
+          "中国医生"
+        ]
+      },
+      "vd": {
+        "医院": [
+          "明天我去医院。"
+        ],
+        "医生": [
+          "我爸爸是医生。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "儿子",
+        "爸爸"
+      ],
+      "cum": {
+        "儿子": [
+          "有儿子",
+          "他的儿子"
+        ],
+        "爸爸": [
+          "爸爸的书",
+          "爸爸的工作"
+        ]
+      },
+      "vd": {
+        "儿子": [
+          "你儿子几岁了？"
+        ],
+        "爸爸": [
+          "爸爸在家看书。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "工作"
+      ],
+      "cum": {
+        "工作": [
+          "去工作",
+          "我的工作"
+        ]
+      },
+      "vd": {
+        "工作": [
+          "你爸爸在哪儿工作？",
+          [
+            "我妈妈在中国工作，她是汉语老师。",
+            "Mẹ tôi làm việc ở Trung Quốc, mẹ là giáo viên tiếng Trung."
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "女儿",
+        "妈妈"
+      ],
+      [
+        "学生",
+        "老师"
+      ],
+      [
+        "朋友",
+        "儿子"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "mao",
+      "tacPham": "Kitten",
+      "tacGia": "NH53",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://www.flickr.com/photos/33143388@N04/19230699842"
+    },
+    {
+      "anh": "gou",
+      "tacPham": "Beach Dog Puppies on Playa Fronton, Dominican Republic",
+      "tacGia": "travelmag.com",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://www.flickr.com/photos/113306963@N05/52757385121"
+    },
+    {
+      "anh": "yizi",
+      "tacPham": "A wooden chair with a cotton niwar webbed back",
+      "tacGia": "RAJIVVASUDEV",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=128605492"
+    },
+    {
+      "anh": "yiyuan",
+      "tacPham": "Eastern Hepatobiliary Surgery Hospital (Yangpu Campus)-20190811",
+      "tacGia": "Shwangtianyuan",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=81238494"
+    },
+    {
+      "anh": "yisheng",
+      "tacPham": "Stethoscope Medical",
+      "tacGia": "Negative Space",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://stocksnap.io/photo/stethoscope-medical-9M1HWW2JFV"
+    }
+  ]
+}

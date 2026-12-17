@@ -1,0 +1,305 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ hợp với ảnh đó.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Đúng hết! Trà, cơm, cửa hàng, tiền — em sẵn sàng đi mua sắm rồi!",
+    "mon": [
+      {
+        "anh": "cha",
+        "ten": "茶",
+        "giai": "Ấm tử sa và chén trà xanh — 茶 chá: trà (喝茶: uống trà)."
+      },
+      {
+        "anh": "mifan",
+        "ten": "米饭",
+        "giai": "Một bát cơm trắng vừa nấu — 米饭 mǐfàn: cơm."
+      },
+      {
+        "anh": "shangdian",
+        "ten": "商店",
+        "giai": "Kệ đầy đồ uống trong một cửa hàng — 商店 shāngdiàn: cửa hàng (去商店买东西)."
+      },
+      {
+        "anh": "qian",
+        "ten": "钱",
+        "giai": "Đồng tiền xu cổ của Trung Quốc có lỗ vuông — 钱 qián: tiền (多少钱？: bao nhiêu tiền?)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "喝",
+        "茶"
+      ],
+      "anh": [
+        {
+          "anh": "cha",
+          "chu": "喝茶"
+        }
+      ],
+      "cum": {
+        "喝": [
+          "喝什么",
+          "想喝"
+        ],
+        "茶": [
+          "喝茶",
+          "中国茶"
+        ]
+      },
+      "vd": {
+        "喝": [
+          "你想喝茶吗？"
+        ],
+        "茶": [
+          "我妈妈不喝茶。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "吃",
+        "米饭"
+      ],
+      "anh": [
+        {
+          "anh": "mifan",
+          "chu": "米饭"
+        }
+      ],
+      "cum": {
+        "吃": [
+          "吃菜",
+          "吃什么"
+        ],
+        "米饭": [
+          "做米饭",
+          "好吃的米饭"
+        ]
+      },
+      "vd": {
+        "吃": [
+          "你想吃什么？"
+        ],
+        "米饭": [
+          "米饭很好吃。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "下午",
+        "商店"
+      ],
+      "anh": [
+        {
+          "anh": "shangdian",
+          "chu": "商店"
+        }
+      ],
+      "cum": {
+        "下午": [
+          "今天下午",
+          "明天下午"
+        ],
+        "商店": [
+          "去商店",
+          "这个商店"
+        ]
+      },
+      "vd": {
+        "下午": [
+          "下午我去学校看书。"
+        ],
+        "商店": [
+          "你去商店买什么？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "买",
+        "钱"
+      ],
+      "anh": [
+        {
+          "anh": "qian",
+          "chu": "钱"
+        }
+      ],
+      "cum": {
+        "买": [
+          "买书",
+          "买茶"
+        ],
+        "钱": [
+          "有钱"
+        ]
+      },
+      "vd": {
+        "买": [
+          "我想买茶。"
+        ],
+        "钱": [
+          "那个杯子多少钱？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "个",
+        "杯子"
+      ],
+      "anh": [
+        {
+          "anh": "beizi",
+          "chu": "杯子"
+        }
+      ],
+      "cum": {
+        "个": [
+          "几个",
+          "一个"
+        ],
+        "杯子": [
+          "买杯子",
+          "这个杯子"
+        ]
+      },
+      "vd": {
+        "个": [
+          "你想买几个杯子？"
+        ],
+        "杯子": [
+          "这是我的杯子。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "这",
+        "那"
+      ],
+      "cum": {
+        "这": [
+          "这个商店"
+        ],
+        "那": [
+          "那个杯子"
+        ]
+      },
+      "vd": {
+        "这": [
+          "这是我妈妈。"
+        ],
+        "那": [
+          "那是我的书。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "多少",
+        "块"
+      ],
+      "cum": {
+        "多少": [
+          "多少钱",
+          "多少人"
+        ],
+        "块": [
+          "几块钱"
+        ]
+      },
+      "vd": {
+        "多少": [
+          "这个菜多少钱？"
+        ],
+        "块": [
+          "这个杯子20块钱。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "想"
+      ],
+      "cum": {
+        "想": [
+          "想吃",
+          "想去中国"
+        ]
+      },
+      "vd": {
+        "想": [
+          "我想喝茶。",
+          [
+            "明天下午我想去商店买书。",
+            "Chiều mai tôi muốn đi cửa hàng mua sách."
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "服务员",
+        "学生"
+      ],
+      [
+        "妈妈",
+        "女儿"
+      ],
+      [
+        "学生",
+        "售货员"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "cha",
+      "tacPham": "Cup of green tea and tea pot on table",
+      "tacGia": "Thomas Berg from Oslo, Norway",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=3701068"
+    },
+    {
+      "anh": "mifan",
+      "tacPham": "Steamed rice in bowl 01",
+      "tacGia": "Anna Frodesiak",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=15599710"
+    },
+    {
+      "anh": "shangdian",
+      "tacPham": "ドリンク (15727473543)",
+      "tacGia": "General Eccentric",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=39720399"
+    },
+    {
+      "anh": "qian",
+      "tacPham": "Yuan Coin (9850081944)",
+      "tacGia": "Gary Todd from Xinzheng, China",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=108879839"
+    },
+    {
+      "anh": "beizi",
+      "tacPham": "Colorful plastic cups and mugs",
+      "tacGia": "Rlevente",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=34247794"
+    }
+  ]
+}

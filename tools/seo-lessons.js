@@ -102,7 +102,7 @@ files.forEach(function (f) {
 // Trang cong khai o goc: gan canonical + Open Graph (giu nguyen description cua trang)
 const TRANG_GOC = {
   '/game': 'game.html', '/shadowing': 'shadowing.html', '/moi-ngay': 'moi-ngay.html', '/truyen': 'truyen.html',
-  '/the-chu': 'the-chu.html', '/tu-tien': 'tu-tien.html', '/tiem': 'tiem.html', '/nong-trai': 'nong-trai.html',
+  '/the-chu': 'the-chu.html', '/tu-tien': 'tu-tien.html', '/tiem': 'tiem.html', '/ho-chieu': 'ho-chieu.html', '/nong-trai': 'nong-trai.html',
   '/xep-trinh-do': 'xep-trinh-do.html', '/vui-hoc': 'vui-hoc.html', '/giai-dau': 'giai-dau.html'
 };
 const goc = Object.keys(TRANG_GOC).filter((u) => fs.existsSync(path.join(ROOT, 'public', TRANG_GOC[u])));

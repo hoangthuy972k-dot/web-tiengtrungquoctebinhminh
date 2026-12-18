@@ -41,6 +41,7 @@
     'nong-trai': '<path d="M3 21V10l9-6 9 6v11"/><path d="M9 21v-6h6v6"/><path d="M3 21h18"/>',
     game: '<rect x="2" y="7" width="20" height="12" rx="4"/><path d="M7 11v4M5 13h4M15.5 12.5h.01M18 15h.01"/>',
     tiem: '<path d="M4 10v10h16V10"/><path d="M3 5h18l1 4a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0z"/><path d="M10 20v-5h4v5"/>',
+    'ho-chieu': '<rect x="5" y="3" width="14" height="18" rx="2.5"/><circle cx="12" cy="10.5" r="3.5"/><path d="M8.5 10.5h7M12 7c-1.3 2-1.3 5 0 7M9 17.5h6"/>',
     shadowing: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10 8v5l4.5-2.5z"/><path d="M8 21h8"/>',
     'tu-tien': '<circle cx="12" cy="6.5" r="2.5"/><path d="M12 9v5M7.5 12.5 12 11l4.5 1.5"/><path d="M5 19c2-3 4.5-3.5 7-3.5s5 .5 7 3.5"/><path d="M4 21h16"/>',
     truyen: '<path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2z"/><path d="M20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z"/>',
@@ -63,6 +64,7 @@
     { k: 'truyen', ten: 'Truyện song ngữ', url: '/truyen', mau: '#d9f2d9', mo: 'Truyện ngắn theo cấp và truyện dài kỳ mỗi tuần.' },
     { k: 'dau', ten: 'Đấu 1–1 với bạn', url: '/dau', mau: '#ffd6d6', mo: 'Đấu trực tiếp hoặc gửi link thách đấu cho bạn.' },
     { k: 'tiem', ten: 'Tiệm nhỏ bến sông', url: '/tiem', mau: '#ffe2c2', mo: 'Mở tiệm, học tên hàng, lượng từ và đọc giá tiền.' },
+    { k: 'ho-chieu', ten: 'Hộ Chiếu Vạn Dặm', url: '/ho-chieu', mau: '#cdeeea', mo: 'Du lịch 10 nơi ở Trung Quốc, chơi thử thách, đóng dấu hộ chiếu.' },
     { k: 'nong-trai', ten: 'Nông trại của em', url: '/nong-trai', mau: '#dff3c9', mo: 'Dùng sao học tập để nuôi thú, trồng cây, trang trí.' },
     { k: 'shadowing', ten: 'Shadowing video', url: '/shadowing', mau: '#d4f1f4', mo: 'Xem video có phụ đề từng câu và đọc theo.' },
     { k: 'tu-hom-nay', ten: '3 từ hôm nay', url: '/tu-hom-nay', mau: '#f3e2ff', mo: 'Mỗi ngày 3 từ mới theo cấp em đang học.' },
@@ -174,6 +176,11 @@
       var g = D.gd;
       x.dong = 'Hạng ' + (g.tierTen || 'Đồng') + (g.hang ? ' · đứng thứ ' + g.hang + '/' + g.soNguoi : '') + ' · ' + (g.saoTuan || 0) + ' ⭐ tuần này';
       if (g.hang && g.canLen) x.cho.push('Thêm ' + g.canLen + ' ⭐ là vào nhóm lên hạng ở Giải đấu tuần');
+    } else if (k === 'ho-chieu') {
+      // tien do luu tren may (mau-game/ho-chieu-van-dam/nguon/app.js: KHOA)
+      var hc = ls('ho-chieu-van-dam-v1' + (A && A.user && A.user.id ? ':' + A.user.id : ''), null), so10 = hc && hc.den ? Object.keys(hc.den).length : 0;
+      x.dong = so10 ? 'Đã đóng ' + so10 + '/10 con dấu' : '';
+      if (!so10) x.nhan = 'moi';
     } else if (k === 'game') {
       x.dong = tong('game') ? tong('game') + ' câu đúng ở sân chơi' : 'Hàng chục trò ôn từ, không cần học trước';
       if (A && !tong('game')) x.nhan = 'moi';

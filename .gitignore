@@ -15,3 +15,6 @@ public/audio/
 
 # may thu song song (DATA_DIR rieng)
 data-*/
+
+# Ban 1 file cua game Ho Chieu Van Dam (dung lai bang nguon/dung.js)
+mau-game/ho-chieu-van-dam/index.html

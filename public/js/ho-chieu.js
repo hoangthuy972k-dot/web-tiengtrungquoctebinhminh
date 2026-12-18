@@ -251,6 +251,159 @@ const HINH = {
   gz: '<path fill="none" stroke="#e08a00" stroke-width="3" d="M24 60c8-18 8-26 0-42M40 60c-8-18-8-26 0-42M24 18h16M27 26h10M29 34h6M29 42h6M27 50h10"/><path stroke="#e08a00" stroke-width="3" d="M32 18V3"/><ellipse cx="32" cy="18" rx="9" ry="3" fill="#ffc457"/><ellipse cx="32" cy="60" rx="10" ry="3" fill="#b86f00"/>'
 };
 
+// ============ KHO CAU DO cua 10 thu thach — moi lan choi rut ngau nhien nen di lai khong trung. Them cau: ghi vao day, tu moi ghi vao tu-dien.js ============
+const DE = {
+  bj: { rut: 4, ds: [ // gach theo dung thu tu + nghia
+    [['我', '想', '去', '长城'], 'Mình muốn đi Trường Thành.'], [['我们', '坐', '火车', '去', '北京'], 'Chúng mình đi tàu hoả đến Bắc Kinh.'],
+    [['长城', '很长', '，', '也', '很高'], 'Trường Thành rất dài, cũng rất cao.'], [['不到', '长城', '非', '好汉'], 'Chưa đến Trường Thành thì chưa phải hảo hán.'],
+    [['我', '很喜欢', '吃', '北京烤鸭'], 'Mình rất thích ăn vịt quay Bắc Kinh.'], [['从', '北京', '到', '上海', '很远'], 'Từ Bắc Kinh đến Thượng Hải rất xa.'],
+    [['长城', '上面', '有', '很多人'], 'Trên Trường Thành có rất nhiều người.'], [['请', '给我', '一杯', '热茶'], 'Cho mình xin một chén trà nóng.']] },
+  sh: { rut: 5, ds: [ // cau, toa do ga dich, nghia
+    ['往东坐两站。', [2, 0], 'Đi về phía đông 2 ga.'], ['往北坐一站。', [0, -1], 'Đi về phía bắc 1 ga.'], ['往西坐三站。', [-3, 0], 'Đi về phía tây 3 ga.'], ['往南坐一站。', [0, 1], 'Đi về phía nam 1 ga.'],
+    ['先往西坐三站，再往东坐一站。', [-2, 0], 'Trước đi tây 3 ga, rồi đi đông 1 ga.'], ['先往南坐两站，再往北坐三站。', [0, -1], 'Trước đi nam 2 ga, rồi đi bắc 3 ga.'], ['先往东坐三站，再往西坐两站。', [1, 0], 'Trước đi đông 3 ga, rồi đi tây 2 ga.'],
+    ['先往东坐一站，再回人民广场，然后往南坐两站。', [0, 2], 'Đi đông 1 ga, quay lại Quảng trường Nhân dân, rồi đi nam 2 ga.'], ['先往北坐两站，再回人民广场，然后往西坐一站。', [-1, 0], 'Đi bắc 2 ga, quay lại Quảng trường Nhân dân, rồi đi tây 1 ga.']] },
+  xa: { ds: { // moi manh tuong 2 cach noi, rut 1
+    dau: [['我的头在哪儿？', 'Đầu của ta đâu rồi?'], ['没有头，我看不见你。', 'Không có đầu, ta không nhìn thấy ngươi.']],
+    tay: [['没有手，我怎么拿东西？', 'Không có tay, ta cầm đồ thế nào?'], ['我要写字，我的手呢？', 'Ta muốn viết chữ, tay của ta đâu?']],
+    chan: [['没有脚，我不能走路。', 'Không có chân, ta không đi được.'], ['我想跑步，我的脚在哪儿？', 'Ta muốn chạy bộ, chân của ta ở đâu?']],
+    kiem: [['请给我一把剑。', 'Xin đưa ta một thanh kiếm.'], ['我是军人，我要一把剑。', 'Ta là quân nhân, ta cần một thanh kiếm.']],
+    than: [['我没有身体，真冷啊！', 'Ta không có thân, lạnh quá!'], ['衣服在这儿，我的身体呢？', 'Áo ở đây, thân của ta đâu?']],
+    ngua: [['我的好朋友是一匹马。', 'Bạn thân của ta là một con ngựa.'], ['我想骑马去长安。', 'Ta muốn cưỡi ngựa đến Trường An.']] } },
+  cd: { rut: 3, ds: [ // loai do, [tu, dung loai?, nghia]
+    ['吃的', [['米饭', 1, 'cơm'], ['椅子', 0, 'cái ghế'], ['苹果', 1, 'quả táo'], ['面条', 1, 'mì sợi'], ['手机', 0, 'điện thoại']]],
+    ['喝的', [['水', 1, 'nước'], ['书', 0, 'sách'], ['牛奶', 1, 'sữa'], ['茶', 1, 'trà'], ['衣服', 0, 'quần áo']]],
+    ['动物', [['猫', 1, 'mèo'], ['电脑', 0, 'máy tính'], ['鸟', 1, 'chim'], ['狗', 1, 'chó'], ['杯子', 0, 'cái cốc']]],
+    ['水果', [['西瓜', 1, 'dưa hấu'], ['桌子', 0, 'cái bàn'], ['香蕉', 1, 'quả chuối'], ['葡萄', 1, 'quả nho'], ['汽车', 0, 'ô tô']]],
+    ['甜的', [['蛋糕', 1, 'bánh kem'], ['盐', 0, 'muối'], ['巧克力', 1, 'sô-cô-la'], ['糖', 1, 'kẹo, đường'], ['药', 0, 'thuốc']]]] },
+  cq: { rut: 4, ds: [
+    ['我要两块豆腐和一条鱼。', { dou: 2, yu: 1 }, 'Tôi muốn 2 miếng đậu phụ và 1 con cá.'], ['请给我三个鸡蛋、一棵白菜。', { dan: 3, cai: 1 }, 'Cho tôi 3 quả trứng, 1 cây cải thảo.'],
+    ['我不吃鱼。来两个土豆、一个辣椒。', { tu: 2, la: 1 }, 'Tôi không ăn cá. Cho 2 củ khoai tây, 1 quả ớt.'], ['来四片牛肉、一块豆腐，不要辣椒！', { niu: 4, dou: 1 }, 'Cho 4 lát thịt bò, 1 miếng đậu phụ, không lấy ớt!'],
+    ['来一条鱼、三块豆腐。', { yu: 1, dou: 3 }, 'Cho 1 con cá, 3 miếng đậu phụ.'], ['我要四个鸡蛋，不要牛肉。', { dan: 4 }, 'Tôi muốn 4 quả trứng, không lấy thịt bò.'],
+    ['请给我两棵白菜、一个土豆。', { cai: 2, tu: 1 }, 'Cho tôi 2 cây cải thảo, 1 củ khoai tây.'], ['我们很饿！来五片牛肉和两个辣椒。', { niu: 5, la: 2 }, 'Chúng tôi đói lắm! Cho 5 lát thịt bò và 2 quả ớt.']] },
+  hz: { rut: 1, // chen dau va chen cuoi co dinh (chen cuoi nhac lai chen dau), chen giua rut ngau nhien
+    dau: ['绿茶怕热：用八十度的水，放三克茶叶，等两分钟。', [80, 3, 2], 'Trà xanh sợ nóng: nước 80 độ, 3 gam trà, đợi 2 phút.'],
+    ds: [['小朋友喝淡茶：七十五度的水，一克茶叶，一分钟就好。', [75, 1, 1], 'Trẻ em uống trà loãng: nước 75 độ, 1 gam trà, 1 phút là được.'], ['红茶不怕热：用九十五度的水，放五克茶叶，等三分钟。', [95, 5, 3], 'Hồng trà không sợ nóng: nước 95 độ, 5 gam trà, đợi 3 phút.'],
+      ['老师喜欢浓茶：九十度的水，六克茶叶，四分钟。', [90, 6, 4], 'Thầy cô thích trà đặc: nước 90 độ, 6 gam trà, 4 phút.'], ['今天很热，喝凉一点儿的茶：六十度的水，两克茶叶，五分钟。', [60, 2, 5], 'Hôm nay nóng, uống trà mát một chút: nước 60 độ, 2 gam trà, 5 phút.']],
+    cuoi: ['跟第一杯一样，可是多放一克茶叶，多等一分钟。', [80, 4, 3], 'Giống chén đầu tiên (80 độ, 3 gam, 2 phút) nhưng thêm 1 gam và thêm 1 phút.'] },
+  gl: { rut: 7, ds: [
+    ['往左走！', 'L', 'Đi sang trái!'], ['一直往前走！', 'U', 'Cứ đi thẳng!'], ['停！前面有船。', 'S', 'Dừng! Phía trước có thuyền.'], ['左边有石头，往右走！', 'R', 'Bên trái có đá, đi sang phải!'],
+    ['右边和前面都有石头！', 'L', 'Bên phải và phía trước đều có đá!'], ['左边和右边都有石头！', 'U', 'Bên trái và bên phải đều có đá!'], ['左边和前面都有石头！', 'R', 'Bên trái và phía trước đều có đá!'], ['水牛在过河，等一下！', 'S', 'Trâu đang qua sông, đợi một chút!'],
+    ['右边有船，往左走！', 'L', 'Bên phải có thuyền, đi sang trái!'], ['前面没有石头，往前走！', 'U', 'Phía trước không có đá, đi thẳng!'], ['左边有水牛，往右走！', 'R', 'Bên trái có trâu, đi sang phải!'], ['前面有水牛，停！', 'S', 'Phía trước có trâu, dừng lại!']] },
+  yn: { rut: 4, ds: [ // cau, so tien, nghia, mau hoa, mau hoa thu 2
+    ['玫瑰十块钱一把，我要三把。', 30, 'Hoa hồng 10 tệ một bó, mình lấy 3 bó. 10 × 3 = 30', '#e2336b'], ['这种花八块钱一朵，买四朵。', 32, 'Loại hoa này 8 tệ một bông, mua 4 bông. 8 × 4 = 32', '#f29a1f'],
+    ['一把玫瑰十五块，一朵白花六块，一共多少钱？', 21, 'Một bó hồng 15 tệ, một bông hoa trắng 6 tệ. 15 + 6 = 21', '#e2336b', '#ffffff'], ['两把花五十块，今天便宜四块。', 46, 'Hai bó hoa 50 tệ, hôm nay rẻ hơn 4 tệ. 50 − 4 = 46', '#d6418f'],
+    ['白花五块钱一朵，我买五朵。', 25, 'Hoa trắng 5 tệ một bông, mình mua 5 bông. 5 × 5 = 25', '#ffffff'], ['我要两把玫瑰，一把二十块。', 40, 'Mình lấy 2 bó hồng, một bó 20 tệ. 20 × 2 = 40', '#e2336b'],
+    ['黄花七块，红花九块，我都要。', 16, 'Hoa vàng 7 tệ, hoa đỏ 9 tệ, mình lấy cả hai. 7 + 9 = 16', '#ffc83d', '#d8343a'], ['一共三十六块，学生便宜六块。', 30, 'Tổng cộng 36 tệ, học sinh được bớt 6 tệ. 36 − 6 = 30', '#b07be0']] },
+  hb: { rut: 6, ds: [ // chu, bo, phan con lai, nghia, xep doc?, goi y
+    ['冷', '冫', '令', 'lạnh', 0, 'Lạnh như băng.'], ['河', '氵', '可', 'sông', 0, 'Sông thì đầy nước.'], ['灯', '火', '丁', 'đèn', 0, 'Ngày xưa đèn thắp bằng lửa.'], ['城', '土', '成', 'thành phố', 0, 'Tường thành xưa đắp bằng đất.'],
+    ['雪', '雨', '彐', 'tuyết', 1, 'Tuyết cũng từ trên trời rơi xuống như mưa.'], ['冰', '冫', '水', 'băng', 0, 'Nước gặp lạnh thì thành băng.'], ['滑', '氵', '骨', 'trơn', 0, 'Sàn có nước thì rất trơn.'], ['湖', '氵', '胡', 'hồ', 0, 'Hồ chứa đầy nước.'],
+    ['海', '氵', '每', 'biển', 0, 'Biển mênh mông toàn là nước.'], ['炒', '火', '少', 'xào', 0, 'Muốn xào nấu thì phải có lửa.'], ['地', '土', '也', 'mặt đất', 0, 'Mặt đất thì làm bằng đất.'], ['雷', '雨', '田', 'sấm', 1, 'Sấm nổ ầm ầm lúc trời mưa.']] },
+  gz: { rut: 6, ds: [['虾饺', 'há cảo tôm'], ['烧卖', 'xíu mại'], ['叉烧包', 'bánh bao xá xíu'], ['肠粉', 'bánh cuốn'], ['蛋挞', 'tart trứng'], ['早茶', 'trà sáng'], ['凤爪', 'chân gà hấp'], ['糯米鸡', 'xôi gà lá sen'], ['豆浆', 'sữa đậu nành'], ['粥', 'cháo']] }
+};
+const rut = k => tron(DE[k].ds).slice(0, DE[k].rut);
+
+// ---------- QUA LUU NIEM: moi noi 3 mon; lan ghe thu 1, 2, 3 duoc mon thu 1, 2, 3 (tinh tu so lan ghe da luu, khong can may chu luu them). Hinh 48x48 ve tay ----------
+const QUA = {
+  bj: [['京剧脸谱', 'Jīngjù liǎnpǔ', 'mặt nạ Kinh kịch', '<path fill="#fff" stroke="#e4d8bd" d="M8 8q16-8 32 0v16c0 12-8 20-16 20S8 36 8 24z"/><path fill="#d8343a" d="M8 8q8-4 13-5c1 8-3 10-3 18-4 2-8 1-10-1zM40 8q-8-4-13-5c-1 8 3 10 3 18 4 2 8 1 10-1zM24 28l5 12q-5 4-10 0z"/><path fill="#1d1d24" d="M11 18q6-5 11 2-6 4-11-2zM37 18q-6-5-11 2 6 4 11-2zM19 33q5 4 10 0-5 6-10 0z"/><path fill="#ffc83d" d="M22 5h4l-2 10z"/>'],
+    ['糖葫芦', 'tánghúlu', 'kẹo hồ lô', '<path stroke="#b98a4c" stroke-width="3" stroke-linecap="round" d="M9 43 39 5"/><g fill="#e0262d"><circle cx="17" cy="33" r="7"/><circle cx="24" cy="24" r="7"/><circle cx="31" cy="15" r="7"/></g><g fill="#ffb3a6"><circle cx="15" cy="31" r="2"/><circle cx="22" cy="22" r="2"/><circle cx="29" cy="13" r="2"/></g>'],
+    ['风筝', 'fēngzheng', 'con diều', '<path fill="#3f8fe0" d="M24 3 39 17 24 36 9 17z"/><path fill="#ffc83d" d="M24 3v33L9 17z"/><path stroke="#fff" stroke-width="2" d="M24 3v33M9 17h30"/><path d="M24 36q8 3 2 7t4 5" stroke="#d8343a" stroke-width="2.500" fill="none"/><path fill="#d8343a" d="m22 40 7-3v6z"/>']],
+  sh: [['旗袍', 'qípáo', 'sườn xám', '<path fill="#c9283e" d="M19 4h10l8 6-2 8-5-2c0 6 4 12 4 28H14c0-16 4-22 4-28l-5 2-2-8z"/><path d="M24 4c0 5 4 6 7 8M30 44l-2-14" stroke="#ffd257" stroke-width="2" fill="none"/><g fill="#ffd9e2"><circle cx="20" cy="26" r="2.500"/><circle cx="26" cy="36" r="2.500"/><circle cx="19" cy="38" r="2"/></g>'],
+    ['大闸蟹', 'dàzháxiè', 'cua lông', '<path d="M10 24 3 18M9 29l-7 1M12 34l-6 6M38 24l7-6M39 29l7 1M36 34l6 6" stroke="#c9481f" stroke-width="3" stroke-linecap="round"/><ellipse cx="24" cy="28" rx="15" ry="11" fill="#e8622c"/><path fill="#e8622c" d="M12 20C4 18 4 8 12 6l-1 6 5-4c3 5 1 11-4 12zM36 20c8-2 8-12 0-14l1 6-5-4c-3 5-1 11 4 12z"/><circle cx="20" cy="23" r="2" fill="#2a1410"/><circle cx="28" cy="23" r="2" fill="#2a1410"/><path d="M19 31q5 4 10 0" stroke="#8c2f12" stroke-width="2" fill="none"/>'],
+    ['明信片', 'míngxìnpiàn', 'bưu thiếp', '<path fill="#fffaf0" stroke="#cdb98c" stroke-width="1.500" d="M4 10h40v29H4z"/><path fill="#8a5bb8" d="M6 12h22v25H6z"/><path fill="#ffb1c9" d="M16 15h2l1 14h-4z"/><circle cx="17" cy="23" r="3" fill="#ff5c9c"/><path fill="#4c3488" d="M6 31h22v6H6zM22 22h5v12h-5z"/><path fill="#d8343a" d="M34 13h8v9h-8z"/><path stroke="#b7a47c" stroke-width="1.500" d="M31 27h11M31 31h11M31 35h8"/>']],
+  xa: [['小兵马俑', 'xiǎo bīngmǎyǒng', 'tượng binh mã nhỏ', '<path fill="#8a6a4a" d="M12 44c0-10 4-16 12-16s12 6 12 16z"/><path fill="#b98f66" d="M16 14h16v9c0 6-4 9-8 9s-8-3-8-9z"/><path fill="#6f5236" d="M14 15c0-7 4-10 10-10s10 3 10 10l-3-2H17zM22 1h6v6h-6z"/><path fill="#4e3722" d="M19 18h3v2h-3zM26 18h3v2h-3zM20 25h8l-2 2h-4z"/><path stroke="#5a4029" stroke-width="1.500" d="M15 37h18M14 41h20M24 32v12"/>'],
+    ['灯笼', 'dēnglong', 'đèn lồng', '<path stroke="#d9a63a" stroke-width="2" d="M24 2v7M20 37v8M24 37v9M28 37v8"/><path fill="#e0a92e" d="M17 8h14v4H17zM17 34h14v4H17z"/><ellipse cx="24" cy="23" rx="17" ry="12" fill="#e23b2e"/><path d="M17 12q-6 11 0 22M31 12q6 11 0 22M24 11v24" stroke="#ff9a76" stroke-width="1.800" fill="none"/>'],
+    ['皮影', 'píyǐng', 'rối bóng', '<path fill="#fff1cf" d="M3 6h42v34H3z"/><path fill="#b5341f" d="M22 12c4-4 10-1 9 5l3 3-4 2c0 3-3 4-5 4l6 6-3 8H16l3-9c-3-4-3-8 1-10-2-4 0-7 2-9z"/><path stroke="#2c6b4f" stroke-width="2" d="M14 45l6-14M36 45l-6-12"/><path fill="#fff1cf" d="M26 16h2v2h-2zM21 30h6v1.500h-6zM20 34h6v1.500h-6z"/><path fill="#7a4d1e" d="M1 4h46v4H1zM1 38h46v4H1z"/>']],
+  cd: [['熊猫玩具', 'xióngmāo wánjù', 'gấu trúc bông', '<ellipse cx="24" cy="36" rx="13" ry="10" fill="#23302b"/><ellipse cx="24" cy="36" rx="8" ry="8" fill="#fff"/><circle cx="12" cy="8" r="5" fill="#23302b"/><circle cx="36" cy="8" r="5" fill="#23302b"/><ellipse cx="24" cy="17" rx="16" ry="13" fill="#fff" stroke="#e4d8bd"/><ellipse cx="17" cy="17" rx="4" ry="5" fill="#23302b"/><ellipse cx="31" cy="17" rx="4" ry="5" fill="#23302b"/><circle cx="18" cy="16" r="1.500" fill="#fff"/><circle cx="30" cy="16" r="1.500" fill="#fff"/><path d="M20 24q4 3 8 0" stroke="#23302b" stroke-width="1.800" fill="none"/><path fill="#e23b5c" d="M18 29h12l-6 3z"/>'],
+    ['盖碗', 'gàiwǎn', 'chén trà có nắp', '<path fill="#fff" stroke="#c9d8e4" d="M9 20h30c0 12-5 19-15 19S9 32 9 20z"/><path fill="#dfeef7" d="M7 17q17-13 34 0v3H7z"/><path fill="#2f6fbe" d="M20 5h8v5h-8zM14 26q5-4 10 0t10 0v3q-5 4-10 0t-10 0z"/><ellipse cx="24" cy="41" rx="18" ry="4" fill="#cfe2ef"/>'],
+    ['竹笛', 'zhúdí', 'sáo trúc', '<path stroke="#c99a45" stroke-width="7" stroke-linecap="round" d="M7 39 41 9"/><path stroke="#8b5e24" stroke-width="7.500" d="m12 34.500 2-1.700M34 15l2-1.700"/><g fill="#5a3a14"><circle cx="19" cy="28.500" r="1.600"/><circle cx="23" cy="25" r="1.600"/><circle cx="27" cy="21.500" r="1.600"/><circle cx="31" cy="18" r="1.600"/></g><path d="M8 41q-3 5 2 6" stroke="#d8343a" stroke-width="2.500" fill="none"/>']],
+  cq: [['火锅底料', 'huǒguō dǐliào', 'gói cốt lẩu', '<path fill="#c9281f" d="M9 5h30l2 38H7z"/><path fill="#8c1712" d="M9 5h30v5H9zM7.500 38h33l.500 5H7z"/><circle cx="24" cy="23" r="9" fill="#ffc83d"/><path fill="#e8431f" d="M17 23h14c0 5-3 7-7 7s-7-2-7-7z"/><path d="M20 20q-2-2 0-4M24 20q-2-2 0-4M28 20q-2-2 0-4" stroke="#c9281f" stroke-width="1.500" fill="none"/>'],
+    ['花椒', 'huājiāo', 'hoa tiêu', '<path d="M24 46C22 34 26 24 24 8M24 30 12 20M24 24l12-10M24 36l12-8" stroke="#5c8a3a" stroke-width="2.500" fill="none"/><g fill="#b5342a"><circle cx="24" cy="8" r="5"/><circle cx="12" cy="19" r="5"/><circle cx="17" cy="11" r="4.500"/><circle cx="36" cy="13" r="5"/><circle cx="32" cy="22" r="4"/><circle cx="37" cy="27" r="5"/><circle cx="9" cy="28" r="4"/></g><path fill="#76ab4a" d="M24 40q-14 2-16-7 12-2 16 7z"/>'],
+    ['缆车票', 'lǎnchē piào', 'vé cáp treo', '<path fill="#fff0c9" stroke="#e0c078" d="M4 12h40v8a4 4 0 0 0 0 8v8H4v-8a4 4 0 0 0 0-8z"/><path stroke="#d8a84a" stroke-width="1.500" stroke-dasharray="2 2" d="M34 13v22"/><path stroke="#6b4a2c" stroke-width="1.500" d="M6 18 32 14"/><path fill="#d8343a" d="M12 21h14v10H12z"/><path fill="#bfeaf5" d="M14 23h4v4h-4zM20 23h4v4h-4z"/><path stroke="#6b4a2c" stroke-width="1.500" d="M19 16v5"/>']],
+  hz: [['扇子', 'shànzi', 'cái quạt', '<path fill="#fff3dc" d="M24 42 3 20C14 5 34 5 45 20z"/><path stroke="#b5652d" stroke-width="1.800" d="M24 42 3 20M24 42 12 12M24 42V9M24 42l12-30M24 42l21-22"/><path fill="#0e9384" d="M3 20C14 5 34 5 45 20l-2 2C33 9 15 9 5 22z"/><g fill="#f06f95"><circle cx="17" cy="20" r="2.500"/><circle cx="30" cy="18" r="2.500"/><circle cx="24" cy="24" r="2"/></g>'],
+    ['雨伞', 'yǔsǎn', 'cái ô', '<path fill="#e2574c" d="M24 5C12 5 4 14 3 25q5-4 10 0 5-4 11 0 6-4 11 0 5-4 10 0C44 14 36 5 24 5z"/><path d="M24 5c-5 5-8 12-11 20M24 5c5 5 8 12 11 20M24 5v20" stroke="#fff3dc" stroke-width="1.500" fill="none"/><path d="M24 25v15q0 5 5 4t4-5M24 2v4" stroke="#7a4d1e" stroke-width="2.500" fill="none" stroke-linecap="round"/>'],
+    ['茶壶', 'cháhú', 'ấm trà', '<path fill="#9c5230" d="M10 22h24c3 10-2 19-12 19S7 32 10 22z"/><path fill="#b9683f" d="M12 21q10-9 20 0z"/><circle cx="22" cy="13" r="3" fill="#7a3d20"/><path fill="#9c5230" d="M33 27c5 0 6-6 10-10l2 3c-4 5-4 13-13 14z"/><path d="M10 24c-9-2-9 13 1 12" stroke="#9c5230" stroke-width="3.500" fill="none"/><path d="M17 31q5-4 10 0" stroke="#e8b48c" stroke-width="1.800" fill="none"/>']],
+  gl: [['桂花糕', 'guìhuāgāo', 'bánh quế hoa', '<path fill="#fff8e2" d="M6 22 24 13l18 9-18 9z"/><path fill="#f1dfae" d="M6 22v10l18 9V31z"/><path fill="#e3cc8e" d="M42 22v10l-18 9V31z"/><g fill="#f5a81c"><circle cx="20" cy="20" r="2"/><circle cx="27" cy="18" r="2"/><circle cx="30" cy="24" r="2"/><circle cx="22" cy="26" r="2"/><circle cx="15" cy="23" r="1.600"/></g>'],
+    ['绣球', 'xiùqiú', 'quả cầu thêu', '<path d="M24 2v7M24 37v5M20 41v6M24 41v6M28 41v6" stroke="#d8343a" stroke-width="2"/><circle cx="24" cy="23" r="14" fill="#d8343a"/><path fill="#ffc83d" d="M24 9q8 14 0 28-8-14 0-28z"/><path fill="#2f9e57" d="M10 23q7-9 14-1-7 9-14 1zM38 23q-7-9-14-1 7 9 14 1z"/><circle cx="24" cy="23" r="3" fill="#fff"/>'],
+    ['竹筏', 'zhúfá', 'bè tre', '<path d="M3 38q5-4 10 0t10 0 10 0 10 0" stroke="#4aa3b8" stroke-width="3" fill="none"/><g stroke="#c79a45" stroke-width="5" stroke-linecap="round"><path d="M6 24h36M5 30h38"/></g><path stroke="#7a5320" stroke-width="2" d="M13 21v12M35 21v12"/><path stroke="#8b5e24" stroke-width="2.500" d="M31 4 24 34"/><path fill="#f0d48a" d="M12 20 19 12l7 8z"/>']],
+  yn: [['鲜花饼', 'xiānhuābǐng', 'bánh hoa tươi', '<ellipse cx="24" cy="30" rx="19" ry="11" fill="#d99a4a"/><ellipse cx="24" cy="25" rx="19" ry="11" fill="#f6cf8c"/><g fill="#e2557f"><circle cx="24" cy="20" r="3.500"/><circle cx="29" cy="24" r="3.500"/><circle cx="27" cy="29" r="3.500"/><circle cx="21" cy="29" r="3.500"/><circle cx="19" cy="24" r="3.500"/></g><circle cx="24" cy="25" r="2.500" fill="#ffe08a"/>'],
+    ['普洱茶', "pǔ'ěrchá", 'trà Phổ Nhĩ', '<circle cx="24" cy="24" r="19" fill="#f4ead3" stroke="#dccba2"/><circle cx="24" cy="24" r="14" fill="#6b4226"/><g stroke="#8f5f38" stroke-width="2" stroke-linecap="round"><path d="m15 20 6 3M27 16l5 5M18 30l7-3M29 28l5 3M22 14l2 5M24 33l3 2"/></g><circle cx="24" cy="24" r="4" fill="#4f8a4a"/>'],
+    ['银手镯', 'yín shǒuzhuó', 'vòng bạc', '<ellipse cx="24" cy="25" rx="18" ry="14" fill="none" stroke="#aebccb" stroke-width="7"/><ellipse cx="24" cy="24" rx="18" ry="14" fill="none" stroke="#e6eef5" stroke-width="3" stroke-dasharray="5 3"/><path fill="#ffc83d" d="m38 5 1.500 4 4 1.500-4 1.500-1.500 4-1.500-4-4-1.500 4-1.500z"/>']],
+  hb: [['围巾', 'wéijīn', 'khăn quàng', '<path fill="#d8343a" d="M8 12q16 10 32 0l3 8q-19 12-38 0z"/><path fill="#b7232e" d="M26 22h11l3 20H28z"/><path stroke="#fff" stroke-width="2.500" d="M27.500 29h11M28.500 35h11M14 15l-2 8M32 16l2 8"/><path stroke="#d8343a" stroke-width="2" d="M29 42v4M33 42v4M37 42v4"/>'],
+    ['冰灯', 'bīngdēng', 'đèn băng', '<path fill="#bfe3ff" d="M12 14 24 4l12 10v26H12z"/><path fill="#8fc8ff" d="M24 4l12 10v26H24z"/><circle cx="24" cy="26" r="9" fill="#ffd257"/><circle cx="24" cy="26" r="5" fill="#fff4c4"/><path fill="#5d9bd2" d="M8 40h32v5H8z"/><path stroke="#fff" stroke-width="2" d="M16 17v16"/>'],
+    ['红肠', 'hóngcháng', 'xúc xích đỏ', '<path d="M10 14q2 22 28 24" stroke="#a52a22" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M8 13q2 20 24 24" stroke="#d9604e" stroke-width="3" stroke-linecap="round" fill="none"/><path stroke="#e8c98a" stroke-width="2.500" d="M9 8 7 3M43 40l4 2"/>']],
+  gz: [['舞狮', 'wǔshī', 'múa lân', '<path fill="#d8343a" d="M6 20C6 8 14 4 24 4s18 4 18 16c0 14-8 24-18 24S6 34 6 20z"/><path fill="#ffc83d" d="M24 2l4 7h-8zM8 8l7 3-6 6zM40 8l-7 3 6 6z"/><circle cx="16" cy="19" r="6" fill="#fff"/><circle cx="32" cy="19" r="6" fill="#fff"/><circle cx="17" cy="20" r="3" fill="#1d1d24"/><circle cx="31" cy="20" r="3" fill="#1d1d24"/><path fill="#7c1620" d="M12 29h24q-2 11-12 11T12 29z"/><path fill="#fff" d="M14 29h20v4H14z"/><circle cx="24" cy="25" r="3" fill="#2f9e57"/>'],
+    ['荔枝', 'lìzhī', 'quả vải', '<path d="M24 4q-2 8-10 14M24 4q4 8 10 12" stroke="#6b4a1c" stroke-width="2.500" fill="none"/><path fill="#4f9e4a" d="M24 6q10-6 18 2-10 6-18-2z"/><circle cx="14" cy="29" r="11" fill="#d93a4b"/><circle cx="34" cy="28" r="11" fill="#e85566"/><path fill="#fff" d="M34 17a11 11 0 0 0-10 14q10 4 19-1c2-7-3-13-9-13z"/><g fill="#a3202f"><circle cx="10" cy="26" r="1.200"/><circle cx="16" cy="24" r="1.200"/><circle cx="13" cy="32" r="1.200"/><circle cx="19" cy="31" r="1.200"/></g>'],
+    ['木棉花', 'mùmiánhuā', 'hoa gạo', '<g fill="#e8452c"><path d="M24 24C14 20 14 6 24 3c10 3 10 17 0 21zM24 24c-8 8-20 2-20-8 8-6 19-1 20 8zM24 24c8 8 20 2 20-8-8-6-19-1-20 8zM24 24c-3 10-14 13-19 5 3-9 13-11 19-5zM24 24c3 10 14 13 19 5-3-9-13-11-19-5z"/></g><circle cx="24" cy="23" r="5" fill="#ffd257"/><path stroke="#7a4d1e" stroke-width="3" d="M24 30v16"/>']]
+};
+
+// ============ PHIM GIOI THIEU moi noi (chieu khi tau den ga) ============
+// File phim: public/video/ho-chieu/<id>.mp4 (dung bang dung-phim.js, khong tieng, 4 canh x 5 giay). Phu de o day, khop tung canh:
+// [chu Han, nghia]. Tu moi ghi vao tu-dien.js. tg: nguoi quay (giay phep Pexels; rieng Cap Nhi Tan: Wikimedia Commons CC BY-SA 4.0).
+const GIAY_CANH = 5;
+const PHIM = {
+  bj: { tg: 'Tom Fisk, Giang Vu, photolife simon, Polina Tankilevitch', ds: [['欢迎来到北京！', 'Chào mừng em đến Bắc Kinh!'], ['长城真长啊！', 'Trường Thành dài thật đấy!'], ['这是故宫，很大，也很漂亮。', 'Đây là Cố Cung, rất rộng và cũng rất đẹp.'], ['北京烤鸭很好吃！', 'Vịt quay Bắc Kinh rất ngon!']] },
+  sh: { tg: 'lewei Wang, LayG Traveller, Usman AbdulrasheedGambo', ds: [['欢迎来到上海！', 'Chào mừng em đến Thượng Hải!'], ['这里有很多高楼。', 'Ở đây có rất nhiều nhà cao tầng.'], ['江上有一条大船。', 'Trên sông có một con tàu lớn.'], ['晚上的外滩真漂亮！', 'Bến Thượng Hải buổi tối đẹp thật!']] },
+  xa: { tg: 'LayG Traveller, Paul Bill', ds: [['欢迎来到西安！', 'Chào mừng em đến Tây An!'], ['你看，这么多兵马俑！', 'Em xem, nhiều tượng binh mã thế này!'], ['他们两千多岁了。', 'Họ hơn hai nghìn tuổi rồi.'], ['城墙上有一口大钟。', 'Trên tường thành có một quả chuông lớn.']] },
+  cd: { tg: 'Maciej Głowiński, LayG Traveller, Chiara Gelso', ds: [['欢迎来到成都！', 'Chào mừng em đến Thành Đô!'], ['你看，大熊猫！', 'Em xem, gấu trúc kìa!'], ['它很喜欢吃竹子。', 'Nó rất thích ăn trúc.'], ['成都人喜欢去公园喝茶。', 'Người Thành Đô thích ra công viên uống trà.']] },
+  cq: { tg: 'LayG Traveller, H&CO', ds: [['欢迎来到重庆！', 'Chào mừng em đến Trùng Khánh!'], ['你看，地铁开进楼里了！', 'Em xem, tàu điện chạy vào trong toà nhà kìa!'], ['晚上的洪崖洞真漂亮！', 'Hồng Nhai Động buổi tối đẹp thật!'], ['重庆火锅很辣！', 'Lẩu Trùng Khánh rất cay!']] },
+  hz: { tg: 'LayG Traveller, Acres of Film, 夕云 简', ds: [['欢迎来到杭州！', 'Chào mừng em đến Hàng Châu!'], ['我们坐船去看西湖吧。', 'Mình đi thuyền ngắm Tây Hồ nhé.'], ['春天，湖边有很多花。', 'Mùa xuân, bên hồ có rất nhiều hoa.'], ['来，喝一杯龙井茶！', 'Nào, uống một chén trà Long Tỉnh!']] },
+  gl: { tg: 'Zhicheng Wu, Cfq938888 Chen, LayG Traveller', ds: [['欢迎来到桂林！', 'Chào mừng em đến Quế Lâm!'], ['这里的山真好看！', 'Núi ở đây đẹp thật!'], ['漓江的水很绿。', 'Nước sông Li rất xanh.'], ['我们去坐竹筏吧！', 'Mình đi bè tre nhé!']] },
+  yn: { tg: 'LayG Traveller, chet ong', ds: [['欢迎来到云南！', 'Chào mừng em đến Vân Nam!'], ['洱海的水很蓝。', 'Nước hồ Nhĩ Hải rất xanh.'], ['昆明的花又多又便宜。', 'Hoa ở Côn Minh vừa nhiều vừa rẻ.'], ['早上的雪山真漂亮！', 'Núi tuyết buổi sáng đẹp thật!']] },
+  hb: { tg: 'Techyan', gp: 'CC BY-SA 4.0', ds: [['欢迎来到哈尔滨！', 'Chào mừng em đến Cáp Nhĩ Tân!'], ['这些房子是冰做的。', 'Những ngôi nhà này làm bằng băng.'], ['冰里面有灯！', 'Trong băng có đèn!'], ['晚上的冰城真漂亮！', 'Thành phố băng buổi tối đẹp thật!']] },
+  gz: { tg: 'Slava Kol, LayG Traveller, Sapol Churanon', ds: [['欢迎来到广州！', 'Chào mừng em đến Quảng Châu!'], ['这条江叫珠江。', 'Con sông này tên là Châu Giang.'], ['晚上，广州塔会变颜色！', 'Buổi tối, Tháp Quảng Châu biết đổi màu!'], ['早上，我们去喝早茶。', 'Buổi sáng, mình đi uống trà sáng.']] }
+};
+
+// ============ NHAN VAT VE TAY: mat tron, dung chung cho em hoc sinh, ban cung toa va nguoi o tung noi ============
+// Mu mo khoa theo danh hieu (HIEU trong du-lieu.js, cung thu tu)
+const MU = [['nonla', 'Nón lá'], ['taibeo', 'Mũ tai bèo'], ['kinh', 'Kính râm'], ['gautruc', 'Mũ gấu trúc'], ['kimco', 'Vòng kim cô'], ['vuongmien', 'Vương miện']];
+const DANG = { nu: { toc: '#3b2519', ao: '#e4572e', kieu: 'bim' }, nam: { toc: '#2b1d16', ao: '#2f78d0', kieu: 'ngan' } };
+function mat({ da = '#ffd8b5', toc = '#2b1d16', kieu = 'ngan', mu = '' }) {
+  const sau = {
+    bim: `<path fill="${toc}" d="M-34 2C-40-44 40-44 34 2l-3 16h-62z"/><g fill="${toc}"><circle cx="-35" cy="22" r="8"/><circle cx="-37" cy="34" r="7"/><circle cx="35" cy="22" r="8"/><circle cx="37" cy="34" r="7"/></g><g fill="#ff5c7a"><circle cx="-36" cy="28" r="4"/><circle cx="36" cy="28" r="4"/></g>`,
+    dai: `<path fill="${toc}" d="M-35 0C-40-46 40-46 35 0c2 18 4 30 2 44h-74c-2-14 0-26 2-44z"/>`,
+    bui: `<g fill="${toc}"><circle cx="-24" cy="-32" r="12"/><circle cx="24" cy="-32" r="12"/><path d="M-34 4C-40-42 40-42 34 4z"/></g>`,
+    ngan: `<path fill="${toc}" d="M-33 4C-38-42 38-42 33 4z"/>`, gia: `<path fill="${toc}" d="M-32 6C-36-30 36-30 32 6z"/>`
+  }[kieu];
+  const truoc = kieu === 'gia' ? '' : `<path fill="${toc}" d="M-30 0C-34-40 34-40 30 0 26-9 20-15 12-18 3-9-14-9-20-14c-6 4-8 8-10 14z"/>`;
+  const doi = {
+    nonla: '<path fill="#f3dc9a" d="M-50-12Q-6-62 0-62T50-12Q0 2-50-12z"/><path d="M-34-22Q0-12 34-22M-20-38Q0-31 20-38" stroke="#d9b862" stroke-width="2.500" fill="none"/>',
+    taibeo: '<path fill="#6f9a5a" d="M-25-14C-27-46 27-46 25-14z"/><path fill="#8ab572" d="M-42-8Q-20-22 0-22T42-8Q0 2-42-8z"/>',
+    kinh: '<path fill="#1f2430" d="M-25-2h21v7a10 9 0 0 1-21 0zM4-2h21v7a10 9 0 0 1-21 0zM-6-1H6v3H-6z"/><path stroke="#8fb4d9" stroke-width="2.500" stroke-linecap="round" d="m-20 5 5-4M9 5l5-4"/>',
+    gautruc: '<circle cx="-27" cy="-34" r="11" fill="#23302b"/><circle cx="27" cy="-34" r="11" fill="#23302b"/><path fill="#fff" d="M-36 2C-42-46 42-46 36 2 28-16 14-20 0-20S-28-16-36 2z"/><ellipse cx="-12" cy="-29" rx="5" ry="6" fill="#23302b"/><ellipse cx="12" cy="-29" rx="5" ry="6" fill="#23302b"/>',
+    kimco: '<path d="M-31-9Q0-24 31-9" stroke="#f0b429" stroke-width="6" fill="none"/><path d="M-5-19c-10-4-8-16 0-14M5-19c10-4 8-16 0-14" stroke="#f0b429" stroke-width="4" fill="none" stroke-linecap="round"/><circle cy="-18" r="4" fill="#d8343a"/>',
+    vuongmien: '<path fill="#ffc83d" d="M-26-22l-5-26 15 11L0-58l16 21 15-11-5 26q-26-8-52 0z"/><g fill="#d8343a"><circle cy="-33" r="4"/><circle cx="-18" cy="-30" r="3"/><circle cx="18" cy="-30" r="3"/></g>',
+    bep: '<path fill="#fff" d="M-24-18v-16c-16-2-12-26 4-22 6-14 34-14 40 0 16-4 20 20 4 22v16q-24-8-48 0z"/><path stroke="#dfe6ea" stroke-width="3" d="M-23-24q23-7 46 0"/>',
+    len: '<circle cy="-46" r="9" fill="#fff"/><path fill="#d8343a" d="M-32-8C-36-46 36-46 32-8z"/><path fill="#fff" d="M-35-13Q0-26 35-13v10Q0-14-35-3z"/>',
+    tau: '<path fill="#2c3f75" d="M-31-14C-38-44 38-44 31-14z"/><path fill="#16224a" d="M-33-16Q0-26 33-16v7Q0-18-33-9z"/><circle cy="-29" r="6" fill="#ffc83d"/>',
+    tho: '<path fill="#ffb629" d="M-30-12C-34-48 34-48 30-12z"/><path fill="#f09a10" d="M-38-12Q0-24 38-12v6Q0-16-38-6zM-5-42H5v24H-5z"/>',
+    hoa: '<g transform="translate(-24 -22)"><g fill="#ff5c9c"><circle cy="-7" r="6"/><circle cx="7" cy="-2" r="6"/><circle cx="4" cy="6" r="6"/><circle cx="-4" cy="6" r="6"/><circle cx="-7" cy="-2" r="6"/></g><circle r="4" fill="#ffd257"/></g>', '': ''
+  }[mu];
+  return `${sau}<circle cx="-30" cy="4" r="6" fill="${da}"/><circle cx="30" cy="4" r="6" fill="${da}"/><ellipse cy="3" rx="29" ry="27" fill="${da}"/>${truoc}
+    <g class="mat-chop" fill="#2a1c17"><ellipse cx="-11" cy="6" rx="3.600" ry="4.800"/><ellipse cx="11" cy="6" rx="3.600" ry="4.800"/></g><circle cx="-9.800" cy="4" r="1.400" fill="#fff"/><circle cx="12.200" cy="4" r="1.400" fill="#fff"/>
+    <g fill="#ff8f7d" opacity=".55"><ellipse cx="-19" cy="14" rx="5" ry="3.200"/><ellipse cx="19" cy="14" rx="5" ry="3.200"/></g>${kieu === 'gia' ? `<path fill="${toc}" d="M-24 12Q0 24 24 12 22 44 0 50-22 44-24 12zM-18-4q7-5 13 0M5-4q6-5 13 0" stroke="${toc}" stroke-width="3"/>` : ''}<path fill="#b8382f" d="M-6 15q6 2 12 0-1 7-6 7t-6-7z"/>${doi}`;
+}
+// Ban than (o the cau do, hop thoai)
+const nguoi = (p, lop = '') => `<svg class="nguoi ${lop}" viewBox="-58 -66 116 132" aria-hidden="true"><path fill="${p.ao}" d="M-46 68C-46 40-24 32 0 32s46 8 46 36z"/><path fill="${p.da || '#ffd8b5'}" d="M-9 26H9v8Q0 42-9 34z"/><path fill="#fff" opacity=".85" d="M-12 33 0 46l12-13 5 3L0 56-17 36z"/>${mat(p)}</svg>`;
+// Gau truc: ban cung toa
+const BAN = `<svg class="nguoi" viewBox="0 0 64 64" aria-hidden="true">${HINH.cd}</svg>`;
+const emDang = () => ({ ...(DANG[TD.nv.n] || DANG.nu), mu: (MU[TD.nv.m] || MU[0])[0] });
+// Ca nguoi deo ba lo (ban do, san ga). Goc toa do o bung.
+const khach = (x, y, s = 1) => { const p = emDang(); return `<g class="khach-di" transform="translate(${x} ${y}) scale(${s})"><ellipse cy="64" rx="24" ry="5" fill="#000" opacity=".14"/><rect x="-25" y="2" width="18" height="34" rx="7" fill="#1f9d57"/><path stroke="#17323b" stroke-width="9" stroke-linecap="round" d="M-7 44v16M7 44v16"/><path fill="${p.ao}" d="M-13 2h26l7 45h-40z"/><path stroke="#fff" opacity=".6" stroke-width="3" d="M-8 3v18M8 3v18"/><g class="vay"><path stroke="#ffd8b5" stroke-width="8" stroke-linecap="round" d="M14 12 33-8"/></g><g transform="translate(0 -19) scale(.66)">${mat(p)}</g></g>`; };
+// Nguoi noi cau do o tung noi (Tay An, Thanh Do da co tuong va gau truc)
+const DAN = {
+  bj: { toc: '#2b1d16', ao: '#d88a2a', kieu: 'ngan', mu: 'tho' }, sh: { toc: '#2a1c17', ao: '#2c3f75', kieu: 'dai', mu: 'tau' }, cq: { toc: '#1f1713', ao: '#8e2f35', kieu: 'bui' },
+  hz: { toc: '#eef0ee', ao: '#2f8f80', kieu: 'gia' }, gl: { toc: '#2b1d16', ao: '#2f6f8f', kieu: 'ngan', mu: 'nonla', da: '#f3c79c' }, yn: { toc: '#2a1c17', ao: '#c73a84', kieu: 'dai', mu: 'hoa' },
+  hb: { toc: '#4a2d1a', ao: '#2f6fde', kieu: 'bim', mu: 'len' }, gz: { toc: '#2b1d16', ao: '#f5f1e6', kieu: 'ngan', mu: 'bep' }
+};
+
+// ---------- HAT BAY trong canh (hoa roi, la, tuyet, dom sang) ----------
+const HAT = {
+  bj: ['<path fill="#e2622a" d="M10 1l2 5 6-1-4 4 3 5-6-2-1 6-1-6-6 2 3-5-4-4 6 1z"/>', 8], yn: ['<path fill="#f26aa5" d="M10 2c6 3 6 12 0 16C4 14 4 5 10 2z"/>', 12], hz: ['<path fill="#f7a7c0" d="M10 2c6 3 6 12 0 16C4 14 4 5 10 2z"/>', 12],
+  gl: ['<path fill="#f0b23c" d="M10 4a3 3 0 0 1 3 4 3 3 0 0 1-1 5 3 3 0 0 1-5-1 3 3 0 0 1 0-5 3 3 0 0 1 3-3z"/>', 10], cd: ['<path fill="#5fae4e" d="M2 10q8-7 16 0-8 7-16 0z"/>', 10], hb: ['<circle cx="10" cy="10" r="6" fill="#fff"/>', 26],
+  xa: ['<circle cx="10" cy="10" r="4" fill="#e9c489"/>', 10], sh: ['<circle cx="10" cy="10" r="4" fill="#ffe79a"/>', 12], cq: ['<circle cx="10" cy="10" r="5" fill="#ffb35c"/>', 14], gz: ['<path fill="#e8452c" d="M10 2c6 3 6 12 0 16C4 14 4 5 10 2z"/>', 8]
+};
+const hatBay = id => { const h = HAT[id]; if (!h || it) return ''; const len = /sh|cq/.test(id); return `<div class="hat${len ? ' len' : ''}" aria-hidden="true">${Array.from({ length: h[1] }, (_, i) => `<svg viewBox="0 0 20 20" style="left:${(i * 61 + 7) % 100}%;width:${8 + i * 7 % 11}px;animation-duration:${9 + i * 5 % 9}s;animation-delay:-${i * 3.7 % 15}s;--x:${(i % 5 - 2) * 34}px">${h[0]}</svg>`).join('')}</div>`; };
+
 const ANH = {"bj":{"nho":"/images/ho-chieu/nho/bj.jpg","src":"/images/ho-chieu/bj.jpg","alt":"Trường Thành uốn lượn trên núi","tg":"Jakub Hałun","gp":"CC BY-SA 3.0","trang":"https://commons.wikimedia.org/wiki/File:20090529_Great_Wall_8125.jpg"},"sh":{"nho":"/images/ho-chieu/nho/sh.jpg","src":"/images/ho-chieu/sh.jpg","alt":"Phố Đông Thượng Hải rực sáng ban đêm","tg":"Larry Qian","gp":"CC0","trang":"https://commons.wikimedia.org/wiki/File:Shanghai_Lujiazui_night_skyline_2017_-_Flickr.jpg"},"xa":{"nho":"/images/ho-chieu/nho/xa.jpg","src":"/images/ho-chieu/xa.jpg","alt":"Tượng chiến binh và ngựa đất nung","tg":"Gary Lee Todd, Ph.D.","gp":"CC0","trang":"https://commons.wikimedia.org/wiki/File:Qin_Terracotta_Army,_Pit_1_10.jpg"},"cd":{"nho":"/images/ho-chieu/nho/cd.jpg","src":"/images/ho-chieu/cd.jpg","alt":"Gấu trúc đang ăn trúc","tg":"Chen Wu","gp":"CC BY 2.0","trang":"https://commons.wikimedia.org/wiki/File:Giant_Panda_Eating.jpg"},"cq":{"nho":"/images/ho-chieu/nho/cq.jpg","src":"/images/ho-chieu/cq.jpg","alt":"Tàu điện chạy xuyên toà chung cư ở ga Lý Tử Bá","tg":"David290","gp":"CC BY-SA 4.0","trang":"https://commons.wikimedia.org/wiki/File:%E6%9D%8E%E5%AD%90%E5%9D%9D%E7%AB%99%E8%BD%BB%E8%BD%A8%E7%A9%BF%E6%A5%BC_0023.png"},"hz":{"nho":"/images/ho-chieu/nho/hz.jpg","src":"/images/ho-chieu/hz.jpg","alt":"Tháp Lôi Phong bên Tây Hồ","tg":"Windmemories","gp":"CC BY-SA 4.0","trang":"https://commons.wikimedia.org/wiki/File:20100719_Leifeng_Pagoda_and_West_Lake.jpg"},"gl":{"nho":"/images/ho-chieu/nho/gl.jpg","src":"/images/ho-chieu/gl.jpg","alt":"Núi đá và bè trên sông Li","tg":"Flora-Victoria","gp":"CC0","trang":"https://commons.wikimedia.org/wiki/File:Li_River_cruise_from_Guilin_to_Yangshuo.JPG"},"yn":{"nho":"/images/ho-chieu/nho/yn.jpg","src":"/images/ho-chieu/yn.jpg","alt":"Guồng nước ở cổ thành Lệ Giang","tg":"CEphoto, Uwe Aranas","gp":"CC BY-SA 3.0","trang":"https://commons.wikimedia.org/wiki/File:Lijiang_Yunnan_Old-town-02.jpg"},"hb":{"nho":"/images/ho-chieu/nho/hb.jpg","src":"/images/ho-chieu/hb.jpg","alt":"Lâu đài băng thắp đèn","tg":"Rincewind42","gp":"CC BY 2.0","trang":"https://commons.wikimedia.org/wiki/File:Snow_and_Ice_World_festival_in_Harbin,_China_(3238519038).jpg"},"gz":{"nho":"/images/ho-chieu/nho/gz.jpg","src":"/images/ho-chieu/gz.jpg","alt":"Tháp Quảng Châu","tg":"Tim Wu","gp":"CC BY-SA 4.0","trang":"https://commons.wikimedia.org/wiki/File:Canton_Tower_20220626_(cropped).jpg"},"m_bj":{"nho":"/images/ho-chieu/nho/m_bj.jpg","src":"/images/ho-chieu/m_bj.jpg","alt":"Vịt quay thái lát","tg":"Mr Wabu","gp":"CC BY-SA 2.0","trang":"https://commons.wikimedia.org/wiki/File:Peking_duck_by_Mr_Wabu_in_Beijing.jpg"},"m_sh":{"nho":"/images/ho-chieu/nho/m_sh.jpg","src":"/images/ho-chieu/m_sh.jpg","alt":"Lồng tiểu long bao","tg":"Maksym Kozlenko","gp":"CC BY-SA 4.0","trang":"https://commons.wikimedia.org/wiki/File:2019-02-22_Xiaolongbao_in_%22Taste_Of_Shanghai%22_restaurant,_Sydney,_Australia.jpg"},"m_xa":{"nho":"/images/ho-chieu/nho/m_xa.jpg","src":"/images/ho-chieu/m_xa.jpg","alt":"Bánh kẹp thịt Tây An","tg":"Francesc Fort","gp":"CC BY-SA 4.0","trang":"https://commons.wikimedia.org/wiki/File:Yummy_Lanzhou_-_Roujiamo.jpg"},"m_cd":{"nho":"/images/ho-chieu/nho/m_cd.jpg","src":"/images/ho-chieu/m_cd.jpg","alt":"Đậu phụ Tứ Xuyên sốt cay","tg":"Sichuanfoodlover","gp":"CC BY-SA 4.0","trang":"https://commons.wikimedia.org/wiki/File:Authentic_Mapo_Tofu.jpg"},"m_cq":{"nho":"/images/ho-chieu/nho/m_cq.jpg","src":"/images/ho-chieu/m_cq.jpg","alt":"Nồi lẩu cay hai ngăn","tg":"Akira CA","gp":"CC0","trang":"https://commons.wikimedia.org/wiki/File:Yuanyang_Chongqing_Hotpot_Box_Hill.jpg"},"m_hz":{"nho":"/images/ho-chieu/nho/m_hz.jpg","src":"/images/ho-chieu/m_hz.jpg","alt":"Thịt Đông Pha trong thố đất","tg":"Pauloleong2002","gp":"CC BY-SA 4.0","trang":"https://commons.wikimedia.org/wiki/File:Dongpo_pork_(a_Hangzhou_dish).jpg"},"m_gl":{"nho":"/images/ho-chieu/nho/m_gl.jpg","src":"/images/ho-chieu/m_gl.jpg","alt":"Bát bún gạo Quế Lâm","tg":"Flickr user gigijin","gp":"CC BY-SA 2.0","trang":"https://commons.wikimedia.org/wiki/File:%E6%A1%82%E6%9E%97%E7%B1%B3%E7%B2%89(Guilin_Rice_Noodle_).jpg"},"m_yn":{"nho":"/images/ho-chieu/nho/m_yn.jpg","src":"/images/ho-chieu/m_yn.jpg","alt":"Bát bún qua cầu","tg":"鹿苑","gp":"CC BY-SA 4.0","trang":"https://commons.wikimedia.org/wiki/File:Crossing_Bridge_Rice-noodles_in_Xiangqi_Yuan,_Mengzi_5.jpg"},"m_hb":{"nho":"/images/ho-chieu/nho/m_hb.jpg","src":"/images/ho-chieu/m_hb.jpg","alt":"Đĩa thịt chiên chua ngọt","tg":"CYAN","gp":"CC BY-SA 4.0","trang":"https://commons.wikimedia.org/wiki/File:Guobaorou_a0.jpg"},"m_gz":{"nho":"/images/ho-chieu/nho/m_gz.jpg","src":"/images/ho-chieu/m_gz.jpg","alt":"Lồng há cảo tôm","tg":"N509FZ","gp":"CC BY-SA 4.0","trang":"https://commons.wikimedia.org/wiki/File:Har_Gow_at_Canal_Luna_restaurant,_InterContinental_Guangzhou_Exhibition_Center_(20180923125523).jpg"}};
 // ============ TU DIEN NHO: moi tu trong game -> [pinyin, nghia trong ngu canh]. dung.js bao neu con chu chua co phien am. ============
 // Cat cau theo tu dai nhat, nen cum can nghia rieng thi ghi ca cum (vd 一把剑). Nghia '' = khong ghi gi ben duoi.
@@ -259,14 +412,23 @@ const TU = {
   往: ['wǎng', 'về phía'], 东: ['dōng', 'đông'], 西: ['xī', 'tây'], 南: ['nán', 'nam'], 北: ['běi', 'bắc'], 一站: ['yí zhàn', '1 ga'], 两站: ['liǎng zhàn', '2 ga'], 三站: ['sān zhàn', '3 ga'], 先: ['xiān', 'trước tiên'], 再: ['zài', 'rồi'], 回: ['huí', 'quay lại'], 人民广场: ['Rénmín Guǎngchǎng', 'Q. trường Nhân dân'], 然后: ['ránhòu', 'sau đó'],
   在哪儿: ['zài nǎr', 'ở đâu'], 没有: ['méiyǒu', 'không có'], 怎么: ['zěnme', 'làm sao'], 拿: ['ná', 'cầm'], 东西: ['dōngxi', 'đồ vật'], 不能: ['bù néng', 'không thể'], 走路: ['zǒulù', 'đi bộ'], 请: ['qǐng', 'xin'], 给我: ['gěi wǒ', 'cho ta'], 一把剑: ['yì bǎ jiàn', 'một thanh kiếm'], 真冷啊: ['zhēn lěng a', 'lạnh quá'], 好朋友: ['hǎo péngyou', 'bạn thân'], 是: ['shì', 'là'], 一匹马: ['yì pǐ mǎ', 'một con ngựa'],
   要: ['yào', 'muốn'], 米饭: ['mǐfàn', 'cơm'], 椅子: ['yǐzi', 'cái ghế'], 苹果: ['píngguǒ', 'quả táo'], 面条: ['miàntiáo', 'mì sợi'], 手机: ['shǒujī', 'điện thoại'], 书: ['shū', 'sách'], 牛奶: ['niúnǎi', 'sữa'], 茶: ['chá', 'trà'], 衣服: ['yīfu', 'quần áo'], 猫: ['māo', 'mèo'], 电脑: ['diànnǎo', 'máy tính'], 鸟: ['niǎo', 'chim'], 狗: ['gǒu', 'chó'], 杯子: ['bēizi', 'cái cốc'],
-  我要: ['wǒ yào', 'mình muốn'], 两块: ['liǎng kuài', '2 miếng'], 一块: ['yí kuài', '1 miếng'], 和: ['hé', 'và'], 一条: ['yì tiáo', '1 con'], 三个: ['sān gè', '3 quả'], 一棵: ['yì kē', '1 cây'], 不吃: ['bù chī', 'không ăn'], 来: ['lái', 'cho mình'], 两个: ['liǎng gè', '2 củ'], 一个: ['yí gè', '1 quả'], 四片: ['sì piàn', '4 lát'], 不要: ['bú yào', 'không lấy'],
+  我要: ['wǒ yào', 'mình muốn'], 两块: ['liǎng kuài', '2 miếng'], 一块: ['yí kuài', '1 miếng'], 和: ['hé', 'và'], 一条: ['yì tiáo', '1 con'], 三个: ['sān gè', '3 quả'], 一棵: ['yì kē', '1 cây'], 不吃: ['bù chī', 'không ăn'], 来: ['lái', 'cho mình'], 两个: ['liǎng gè', '2 quả, củ'], 一个: ['yí gè', '1 quả, củ'], 四片: ['sì piàn', '4 lát'], 不要: ['bú yào', 'không lấy'],
   绿茶: ['lǜchá', 'trà xanh'], 怕热: ['pà rè', 'sợ nóng'], 用: ['yòng', 'dùng'], 八十度: ['bāshí dù', '80 độ'], 七十五度: ['qīshíwǔ dù', '75 độ'], 的: ['de', ''], 放: ['fàng', 'cho vào'], 三克: ['sān kè', '3 gam'], 一克: ['yí kè', '1 gam'], 等: ['děng', 'đợi'], 两分钟: ['liǎng fēnzhōng', '2 phút'], 一分钟: ['yì fēnzhōng', '1 phút'], 小朋友: ['xiǎopéngyǒu', 'bạn nhỏ'], 喝: ['hē', 'uống'], 淡茶: ['dànchá', 'trà loãng'], 就好: ['jiù hǎo', 'là được'], 跟: ['gēn', 'với'], 第一杯: ['dì yī bēi', 'chén thứ nhất'], 一样: ['yíyàng', 'giống nhau'], 可是: ['kěshì', 'nhưng'], 多放: ['duō fàng', 'cho thêm'], 多等: ['duō děng', 'đợi thêm'], 时间: ['shíjiān', 'thời gian'],
   左: ['zuǒ', 'trái'], 右: ['yòu', 'phải'], 前: ['qián', 'trước'], 走: ['zǒu', 'đi'], 一直: ['yìzhí', 'cứ thẳng'], 有: ['yǒu', 'có'], 都: ['dōu', 'đều'], 水牛: ['shuǐniú', 'con trâu'], 在过河: ['zài guò hé', 'đang qua sông'], 等一下: ['děng yíxià', 'đợi một chút'],
   十块钱: ['shí kuài qián', '10 tệ'], 八块钱: ['bā kuài qián', '8 tệ'], 一把: ['yì bǎ', '1 bó'], 两把: ['liǎng bǎ', '2 bó'], 三把: ['sān bǎ', '3 bó'], 这种: ['zhè zhǒng', 'loại này'], 一朵: ['yì duǒ', '1 bông'], 四朵: ['sì duǒ', '4 bông'], 买: ['mǎi', 'mua'], 十五块: ['shíwǔ kuài', '15 tệ'], 六块: ['liù kuài', '6 tệ'], 五十块: ['wǔshí kuài', '50 tệ'], 四块: ['sì kuài', '4 tệ'], 白花: ['bái huā', 'hoa trắng'], 一共: ['yígòng', 'tổng cộng'], 多少钱: ['duōshao qián', 'bao nhiêu tiền'], 今天: ['jīntiān', 'hôm nay'], 便宜: ['piányi', 'rẻ hơn'],
   北京人: ['Běijīng rén', 'người Bắc Kinh'], 请你: ['qǐng nǐ', 'mời em'], 吃: ['chī', 'ăn'], 什么: ['shénme', 'gì'], 在: ['zài', 'ở'], 中国: ['Zhōngguó', 'Trung Quốc'], 哪边: ['nǎ biān', 'phía nào'], 东边: ['dōngbian', 'phía đông'], 西边: ['xībian', 'phía tây'], 北边: ['běibian', 'phía bắc'], 中间: ['zhōngjiān', 'ở giữa'], 最喜欢: ['zuì xǐhuan', 'thích nhất'], 的时候: ['de shíhou', 'lúc'], 很多人: ['hěn duō rén', 'nhiều người'], 说: ['shuō', 'nói'], 太: ['tài', 'quá'], 了: ['le', ''], 远: ['yuǎn', 'xa'], 龙井: ['Lóngjǐng', 'Long Tỉnh'], 一种: ['yì zhǒng', 'một loại'], 水果: ['shuǐguǒ', 'hoa quả'], 冬天: ['dōngtiān', 'mùa đông'], 怎么样: ['zěnmeyàng', 'thế nào'], 很冷: ['hěn lěng', 'rất lạnh'], 很热: ['hěn rè', 'rất nóng'], 不冷不热: ['bù lěng bú rè', 'không lạnh không nóng'], 常常: ['chángcháng', 'thường'], 下雨: ['xià yǔ', 'có mưa'], 早上: ['zǎoshang', 'buổi sáng'], 晚上: ['wǎnshang', 'buổi tối'], 半夜: ['bànyè', 'nửa đêm'], 下午五点: ['xiàwǔ wǔ diǎn', '5 giờ chiều'], 为什么: ['wèishénme', 'vì sao'], 叫: ['jiào', 'gọi là'], 小蛮腰: ['xiǎo mányāo', 'eo thon'], 服务员: ['fúwùyuán', 'phục vụ ơi'], 越南: ['Yuènán', 'Việt Nam'],
   上海中心: ['Shànghǎi Zhōngxīn', 'Tháp Thượng Hải'], 外滩: ['Wàitān', 'Bến Thượng Hải'], 长安: ["Cháng'ān", 'Trường An'], 兵马俑: ['bīngmǎyǒng', 'tượng binh mã'], 兵: ['bīng', 'lính'], 俑: ['yǒng', 'tượng chôn theo'], 大熊猫: ['dàxióngmāo', 'gấu trúc lớn'], 天府之国: ['tiānfǔ zhī guó', 'xứ sở trời cho'], 李子坝: ['Lǐzǐbà', 'ga Lý Tử Bá'], 长江: ['Cháng Jiāng', 'Trường Giang'], 上有天堂: ['shàng yǒu tiāntáng', 'trên có thiên đường'], 下有苏杭: ['xià yǒu Sū Háng', 'dưới có Tô Hàng'], 龙井茶: ['lóngjǐngchá', 'trà Long Tỉnh'], 苏东坡: ['Sū Dōngpō', 'Tô Đông Pha'], 苏: ['Sū', 'Tô Châu'], 杭: ['Háng', 'Hàng Châu'], 桂: ['guì', 'cây quế'], 林: ['lín', 'rừng'], 桂林山水甲天下: ['Guìlín shānshuǐ jiǎ tiānxià', 'non nước Quế Lâm nhất thiên hạ'], 甲: ['jiǎ', 'đứng đầu'], 昆明: ['Kūnmíng', 'Côn Minh'], 丽江古城: ['Lìjiāng gǔchéng', 'cổ thành Lệ Giang'], 过桥: ['guò qiáo', 'qua cầu'], 云: ['yún', 'mây'], 松花江: ['Sōnghuā Jiāng', 'sông Tùng Hoa'], 冰城: ['bīngchéng', 'thành phố băng'], 春城: ['chūnchéng', 'thành phố mùa xuân'], 山城: ['shānchéng', 'thành phố núi'], 羊城: ['yángchéng', 'thành phố dê'],
   春: ['chūn', 'mùa xuân'], 麻: ['má', 'tê'], 腰: ['yāo', 'eo'], 羊: ['yáng', 'dê'], 早: ['zǎo', 'sớm'], 山: ['shān', 'núi'], 城: ['chéng', 'thành phố'], 重: ['chóng', 'hai lần'], 庆: ['qìng', 'mừng vui'], 上: ['shàng', 'lên'], 海: ['hǎi', 'biển'], 安: ['ān', 'bình yên'], 京: ['jīng', 'kinh đô'], 喝早茶: ['hē zǎochá', 'uống trà sáng'], 元: ['yuán', 'tệ'], 地铁: ['dìtiě', 'tàu điện ngầm'], 停: ['tíng', 'dừng'], 玫瑰: ['méigui', 'hoa hồng'], 花: ['huā', 'hoa'], 石头: ['shítou', 'đá'], 肠粉: ['chángfěn', 'bánh cuốn'], 蛋挞: ['dàntà', 'tart trứng'],
-  漓江: ['Lí Jiāng', 'sông Li'], 丽江: ['Lìjiāng', 'Lệ Giang'], 广州塔: ['Guǎngzhōu Tǎ', 'Tháp Quảng Châu'], 冰雪大世界: ['Bīngxuě Dàshìjiè', 'Thế giới băng tuyết'], 陕西: ['Shǎnxī', 'Thiểm Tây'], 四川: ['Sìchuān', 'Tứ Xuyên'], 浙江: ['Zhèjiāng', 'Chiết Giang'], 广西: ['Guǎngxī', 'Quảng Tây'], 黑龙江: ['Hēilóngjiāng', 'Hắc Long Giang'], 广东: ['Guǎngdōng', 'Quảng Đông']
+  漓江: ['Lí Jiāng', 'sông Li'], 丽江: ['Lìjiāng', 'Lệ Giang'], 广州塔: ['Guǎngzhōu Tǎ', 'Tháp Quảng Châu'], 冰雪大世界: ['Bīngxuě Dàshìjiè', 'Thế giới băng tuyết'], 陕西: ['Shǎnxī', 'Thiểm Tây'], 四川: ['Sìchuān', 'Tứ Xuyên'], 浙江: ['Zhèjiāng', 'Chiết Giang'], 广西: ['Guǎngxī', 'Quảng Tây'], 黑龙江: ['Hēilóngjiāng', 'Hắc Long Giang'], 广东: ['Guǎngdōng', 'Quảng Đông'],
+  // kho cau do (de-bai.js)
+  很喜欢: ['hěn xǐhuan', 'rất thích'], 喜欢: ['xǐhuan', 'thích'], 从: ['cóng', 'từ'], 到: ['dào', 'đến'], 很远: ['hěn yuǎn', 'rất xa'], 一杯: ['yì bēi', '1 chén'], 热茶: ['rè chá', 'trà nóng'], 看不见: ['kàn bú jiàn', 'không nhìn thấy'], 你: ['nǐ', 'bạn'], 写字: ['xiě zì', 'viết chữ'], 呢: ['ne', 'đâu?'], 跑步: ['pǎobù', 'chạy bộ'], 军人: ['jūnrén', 'quân nhân'], 在这儿: ['zài zhèr', 'ở đây'], 骑马: ['qí mǎ', 'cưỡi ngựa'],
+  西瓜: ['xīguā', 'dưa hấu'], 桌子: ['zhuōzi', 'cái bàn'], 香蕉: ['xiāngjiāo', 'quả chuối'], 葡萄: ['pútao', 'quả nho'], 汽车: ['qìchē', 'ô tô'], 甜的: ['tián de', 'đồ ngọt'], 蛋糕: ['dàngāo', 'bánh kem'], 盐: ['yán', 'muối'], 巧克力: ['qiǎokèlì', 'sô-cô-la'], 糖: ['táng', 'kẹo, đường'], 药: ['yào', 'thuốc'],
+  三块: ['sān kuài', '3 miếng'], 四个: ['sì gè', '4 quả'], 两棵: ['liǎng kē', '2 cây'], 很饿: ['hěn è', 'rất đói'], 五片: ['wǔ piàn', '5 lát'],
+  红茶: ['hóngchá', 'hồng trà'], 不怕热: ['bú pà rè', 'không sợ nóng'], 九十五度: ['jiǔshíwǔ dù', '95 độ'], 九十度: ['jiǔshí dù', '90 độ'], 六十度: ['liùshí dù', '60 độ'], 两克: ['liǎng kè', '2 gam'], 五克: ['wǔ kè', '5 gam'], 六克: ['liù kè', '6 gam'], 三分钟: ['sān fēnzhōng', '3 phút'], 四分钟: ['sì fēnzhōng', '4 phút'], 五分钟: ['wǔ fēnzhōng', '5 phút'], 老师: ['lǎoshī', 'thầy cô'], 浓茶: ['nóngchá', 'trà đặc'], 凉一点儿的: ['liáng yìdiǎnr de', 'mát hơn một chút'],
+  五块钱: ['wǔ kuài qián', '5 tệ'], 五朵: ['wǔ duǒ', '5 bông'], 二十块: ['èrshí kuài', '20 tệ'], 黄花: ['huáng huā', 'hoa vàng'], 红花: ['hóng huā', 'hoa đỏ'], 七块: ['qī kuài', '7 tệ'], 九块: ['jiǔ kuài', '9 tệ'], 三十六块: ['sānshíliù kuài', '36 tệ'], 学生: ['xuésheng', 'học sinh'],
+  上面: ['shàngmiàn', 'bên trên'], 炒: ['chǎo', 'xào'], 地: ['dì', 'mặt đất'], 雷: ['léi', 'sấm'], 凤爪: ['fèngzhǎo', 'chân gà hấp'], 糯米鸡: ['nuòmǐjī', 'xôi gà lá sen'], 豆浆: ['dòujiāng', 'sữa đậu nành'], 粥: ['zhōu', 'cháo'],
+  // phu de phim (phim.js)
+  欢迎来到: ['huānyíng lái dào', 'chào mừng đến'], 真长啊: ['zhēn cháng a', 'dài thật'], 这是: ['zhè shì', 'đây là'], 很大: ['hěn dà', 'rất rộng'], 很漂亮: ['hěn piàoliang', 'rất đẹp'], 很好吃: ['hěn hǎochī', 'rất ngon'], 这里: ['zhèlǐ', 'ở đây'], 很多: ['hěn duō', 'rất nhiều'], 高楼: ['gāolóu', 'nhà cao tầng'], 江上: ['jiāng shàng', 'trên sông'], 一条大船: ['yì tiáo dà chuán', 'một con tàu lớn'], 真漂亮: ['zhēn piàoliang', 'đẹp thật'], 你看: ['nǐ kàn', 'em xem'], 这么多: ['zhème duō', 'nhiều thế này'], 他们: ['tāmen', 'họ'], 两千多岁: ['liǎngqiān duō suì', 'hơn 2000 tuổi'], 城墙上: ['chéngqiáng shàng', 'trên tường thành'], 一口大钟: ['yì kǒu dà zhōng', 'một quả chuông lớn'], 它: ['tā', 'nó'], 成都人: ['Chéngdū rén', 'người Thành Đô'], 公园: ['gōngyuán', 'công viên'], 开进: ['kāijìn', 'chạy vào'], 楼里: ['lóu lǐ', 'trong toà nhà'], 洪崖洞: ['Hóngyádòng', 'Hồng Nhai Động'], 很辣: ['hěn là', 'rất cay'], 看: ['kàn', 'ngắm, xem'], 吧: ['ba', 'nhé'], 春天: ['chūntiān', 'mùa xuân'], 湖边: ['hú biān', 'bên hồ'], 真好看: ['zhēn hǎokàn', 'đẹp thật'], 很绿: ['hěn lǜ', 'rất xanh'], 竹筏: ['zhúfá', 'bè tre'], 洱海: ['Ěrhǎi', 'hồ Nhĩ Hải'], 很蓝: ['hěn lán', 'rất xanh'], 又: ['yòu', 'vừa'], 多: ['duō', 'nhiều'], 这些: ['zhèxiē', 'những'], 房子: ['fángzi', 'ngôi nhà'], 做的: ['zuò de', 'làm bằng'], 里面: ['lǐmiàn', 'bên trong'], 这条江: ['zhè tiáo jiāng', 'con sông này'], 珠江: ['Zhū Jiāng', 'Châu Giang'], 会: ['huì', 'biết'], 变颜色: ['biàn yánsè', 'đổi màu']
 };
 for (const n of NOI) {
   const them = (w, py, vi) => { if (!TU[w] && !/…/.test(w)) TU[w] = [py, vi]; };
@@ -379,12 +541,7 @@ const DO_AN = {
 const CHOI = {
   // ---------- Bac Kinh: xep gach thanh cau ----------
   bj(o, k) {
-    const cau = [
-      [['我', '想', '去', '长城'], 'Mình muốn đi Trường Thành.'],
-      [['我们', '坐', '火车', '去', '北京'], 'Chúng mình đi tàu hoả đến Bắc Kinh.'],
-      [['长城', '很长', '，', '也', '很高'], 'Trường Thành rất dài, cũng rất cao.'],
-      [['不到', '长城', '非', '好汉'], 'Chưa đến Trường Thành thì chưa phải hảo hán.']
-    ];
+    const cau = rut('bj');
     o.innerHTML = '<div class="de"><p class="de-vi"></p></div><div class="tuong" aria-live="polite"></div><div class="gach"></div>';
     const tuong = $c(o, '.tuong'), gach = $c(o, '.gach');
     let i = 0;
@@ -414,13 +571,7 @@ const CHOI = {
 
   // ---------- Thuong Hai: doc chi duong tau dien ngam ----------
   sh(o, k) {
-    const vong = tron([
-      ['往东坐两站。', [2, 0], 'Đi về phía đông 2 ga.'],
-      ['往北坐一站。', [0, -1], 'Đi về phía bắc 1 ga.'],
-      ['先往西坐三站，再往东坐一站。', [-2, 0], 'Trước đi tây 3 ga, rồi đi đông 1 ga.'],
-      ['先往南坐两站，再往北坐三站。', [0, -1], 'Trước đi nam 2 ga, rồi đi bắc 3 ga.'],
-      ['先往东坐一站，再回人民广场，然后往南坐两站。', [0, 2], 'Đi đông 1 ga, quay lại Quảng trường Nhân dân, rồi đi nam 2 ga.']
-    ]);
+    const vong = rut('sh');
     const ga = []; for (let x = -3; x <= 3; x++) ga.push([x, 0]); for (let y = -2; y <= 2; y++) if (y) ga.push([0, y]);
     const P = ([x, y]) => [300 + x * 84, 165 + y * 62];
     o.innerHTML = `<div class="de"><p class="de-zh"></p></div>
@@ -459,7 +610,7 @@ const CHOI = {
       ngua: '<path fill="#a87c52" d="M186 214v-40c-8-6-10-18-6-28 6-12 18-18 36-18l14-28 10-12 4 12 16 10-6 14-18 4-4 24c2 10 0 18-4 22v40h-12v-32h-20v32z"/><path fill="#6b4c30" d="M228 100l10-12-2 24-10 22-8-4zM180 150c-10 8-10 24-8 40 6-8 8-20 12-30z"/><circle cx="246" cy="106" r="2.500" fill="#3a2616"/>'
     };
     const viewer = { dau: '70 10 60 98', tay: '30 92 140 75', chan: '54 166 92 64', kiem: '126 42 56 124', than: '50 92 100 88', ngua: '166 82 100 138' };
-    const hoi = tron([['dau', '我的头在哪儿？', 'Đầu của ta đâu rồi?'], ['tay', '没有手，我怎么拿东西？', 'Không có tay, ta cầm đồ thế nào?'], ['chan', '没有脚，我不能走路。', 'Không có chân, ta không đi được.'], ['kiem', '请给我一把剑。', 'Xin đưa ta một thanh kiếm.'], ['than', '我没有身体，真冷啊！', 'Ta không có thân, lạnh quá!'], ['ngua', '我的好朋友是一匹马。', 'Bạn thân của ta là một con ngựa.']]);
+    const hoi = tron(Object.entries(DE.xa.ds).map(([m, a]) => [m, ...tron(a)[0]]));
     o.innerHTML = `<div class="ham"><svg viewBox="0 0 290 240" class="tuong-xa">${['ngua', 'chan', 'than', 'tay', 'dau', 'kiem'].map(m => `<g class="manh" data-m="${m}">${M[m]}</g>`).join('')}</svg><div class="noi"><p class="de-zh"></p></div></div><div class="khay"></div>`;
     let i = 0;
     const khay = $c(o, '.khay');
@@ -481,11 +632,7 @@ const CHOI = {
 
   // ---------- Thanh Do: gau truc hung do ----------
   cd(o, k) {
-    const L = [
-      ['吃的', [['米饭', 1, 'cơm'], ['椅子', 0, 'cái ghế'], ['苹果', 1, 'quả táo'], ['面条', 1, 'mì sợi'], ['手机', 0, 'điện thoại']]],
-      ['喝的', [['水', 1, 'nước'], ['书', 0, 'sách'], ['牛奶', 1, 'sữa'], ['茶', 1, 'trà'], ['衣服', 0, 'quần áo']]],
-      ['动物', [['猫', 1, 'mèo'], ['电脑', 0, 'máy tính'], ['鸟', 1, 'chim'], ['狗', 1, 'chó'], ['杯子', 0, 'cái cốc']]]
-    ];
+    const L = rut('cd');
     const ds = L.flatMap(([loai, a]) => tron(a).map(x => [loai, ...x]));
     o.innerHTML = `<div class="de"><p class="de-zh">${chuCau('熊猫要')}<b class="loai"></b></p></div>
       <div class="rung" tabindex="0" aria-label="Chạm làn để di chuyển gấu trúc"><i></i><i></i><i></i><div class="roi"></div><div class="gau"><svg viewBox="0 0 64 64">${HINH.cd}</svg><span class="ro"></span></div><p class="hien"></p></div>
@@ -522,12 +669,7 @@ const CHOI = {
 
   // ---------- Trung Khanh: goi mon lau ----------
   cq(o, k) {
-    const don = [
-      ['我要两块豆腐和一条鱼。', { dou: 2, yu: 1 }, 'Tôi muốn 2 miếng đậu phụ và 1 con cá.'],
-      ['请给我三个鸡蛋、一棵白菜。', { dan: 3, cai: 1 }, 'Cho tôi 3 quả trứng, 1 cây cải thảo.'],
-      ['我不吃鱼。来两个土豆、一个辣椒。', { tu: 2, la: 1 }, 'Tôi không ăn cá. Cho 2 củ khoai tây, 1 quả ớt.'],
-      ['来四片牛肉、一块豆腐，不要辣椒！', { niu: 4, dou: 1 }, 'Cho 4 lát thịt bò, 1 miếng đậu phụ, không lấy ớt!']
-    ];
+    const don = rut('cq');
     o.innerHTML = `<div class="de khach"><p class="de-zh"></p></div><div class="noi-lau"><div class="nuoc"></div></div>
       <div class="ban">${Object.entries(DO_AN).map(([m, [zh, h]]) => `<button data-m="${m}"><svg viewBox="0 0 48 48">${h}</svg>${chuTu(zh)}</button>`).join('')}</div>
       <div class="hai"><button class="nut phu bo">Đổ ra làm lại</button><button class="nut bung">Bưng cho khách</button></div>`;
@@ -548,17 +690,13 @@ const CHOI = {
 
   // ---------- Hang Chau: pha tra ----------
   hz(o, k) {
-    const ct = [
-      ['绿茶怕热：用八十度的水，放三克茶叶，等两分钟。', [80, 3, 2], 'Trà xanh sợ nóng: nước 80 độ, 3 gam trà, đợi 2 phút.'],
-      ['小朋友喝淡茶：七十五度的水，一克茶叶，一分钟就好。', [75, 1, 1], 'Trẻ em uống trà loãng: nước 75 độ, 1 gam trà, 1 phút là được.'],
-      ['跟第一杯一样，可是多放一克茶叶，多等一分钟。', [80, 4, 3], 'Giống chén đầu tiên (80 độ, 3 gam, 2 phút) nhưng thêm 1 gam và thêm 1 phút.']
-    ];
+    const ct = [DE.hz.dau, ...rut('hz'), DE.hz.cuoi];
     const N = [['水', '度', 60, 100, 5, 'độ'], ['茶叶', '克', 1, 6, 1, 'gam'], ['时间', '分钟', 1, 6, 1, 'phút']];
     o.innerHTML = `<div class="de"><p class="de-zh"></p></div><div class="pha"><svg viewBox="0 0 200 150" class="chen"><g class="khoi"><path d="M80 44q-9-12 0-24M100 40q-9-12 0-26M120 44q-9-12 0-24"/></g><path fill="#fff" d="M38 58h124c0 42-22 72-62 72s-62-30-62-72z"/><path class="tra" d="M46 64h108c-1 32-20 56-54 56S47 96 46 64z"/><path fill="none" stroke="#fff" stroke-width="10" d="M160 70c26-4 26 34-12 34"/><ellipse cx="100" cy="138" rx="66" ry="7" fill="#cfe9e3"/></svg>
       <div class="num">${N.map((n, j) => `<div>${chuTu(n[0])}<div><button data-j="${j}" data-d="-1" aria-label="Giảm ${n[0]}">−</button><output id="pha${j}"></output><button data-j="${j}" data-d="1" aria-label="Tăng ${n[0]}">+</button></div><small class="don">${n[3 + 2]}</small></div>`).join('')}</div></div><p class="nho nhac-hz" hidden>Nhắc lại chén thứ nhất: nước 80 độ, 3 gam trà, đợi 2 phút.</p><div class="hai"><button class="nut">Mời khách uống</button></div>`;
     let i = 0, v = [90, 2, 4], khoa = false, loi = 0;
     const veV = () => { v.forEach((x, j) => $c(o, '#pha' + j).textContent = x); const d = Math.min(1, v[1] * (v[2] + 2) / 34); $c(o, '.tra').style.fill = `hsl(${78 - d * 34} ${50 + d * 26}% ${80 - d * 36}%)`; $c(o, '.khoi').style.opacity = (v[0] - 50) / 50; };
-    const ve = () => { k.buoc(i, ct.length); khoa = false; loi = 0; v = [90, 2, 4]; veV(); deZh(o, ct[i][0]); $c(o, '.nhac-hz').hidden = i !== 2; };
+    const ve = () => { k.buoc(i, ct.length); khoa = false; loi = 0; v = [90, 2, 4]; veV(); deZh(o, ct[i][0]); $c(o, '.nhac-hz').hidden = i !== ct.length - 1; };
     $c(o, '.num').onclick = e => { const b = e.target.closest('button'); if (!b || khoa) return; const j = +b.dataset.j, n = N[j]; v[j] = Math.max(n[2], Math.min(n[3], v[j] + b.dataset.d * n[4])); AM.bam(); veV(); };
     $c(o, '.hai button').onclick = () => {
       if (khoa) return; const [cau, d, vi] = ct[i], sai = d.map((x, j) => x !== v[j]);
@@ -571,11 +709,7 @@ const CHOI = {
 
   // ---------- Que Lam: cheo be ----------
   gl(o, k) {
-    const bien = tron([
-      ['往左走！', 'L', 'Đi sang trái!'], ['一直往前走！', 'U', 'Cứ đi thẳng!'], ['停！前面有船。', 'S', 'Dừng! Phía trước có thuyền.'],
-      ['左边有石头，往右走！', 'R', 'Bên trái có đá, đi sang phải!'], ['右边和前面都有石头！', 'L', 'Bên phải và phía trước đều có đá!'],
-      ['左边和右边都有石头！', 'U', 'Bên trái và bên phải đều có đá!'], ['左边和前面都有石头！', 'R', 'Bên trái và phía trước đều có đá!'], ['水牛在过河，等一下！', 'S', 'Trâu đang qua sông, đợi một chút!']
-    ]);
+    const bien = rut('gl');
     o.innerHTML = `<div class="de bien"><p class="de-zh"></p><div class="gio"><i></i></div></div>
       <div class="song"><svg viewBox="0 0 600 250" preserveAspectRatio="xMidYMid slice"><path fill="#bfe8ee" d="M0 0h600v250H0z"/><path fill="#7fb9a5" d="M0 120c20-70 40-90 60-90s36 40 50 80c12-50 30-84 54-84s40 50 56 90c20-30 34-44 50-44s30 20 44 44c16-60 34-94 60-94s42 50 56 92c14-40 26-60 46-60s40 40 60 66h64v30H0z"/><path fill="#3e8d74" d="M0 130c30-50 50-62 70-62s34 30 48 62zM430 130c18-60 42-84 66-84s50 34 70 84zM240 130c10-24 24-34 38-34s30 12 40 34z"/><path fill="#55aebf" d="M0 126h600v124H0z"/><path class="song-nuoc" stroke="#d6f3f6" stroke-width="3" stroke-linecap="round" d="M40 160h70M220 150h50M430 165h80M120 205h90M340 215h110M30 235h60M520 232h60M270 185h50"/>
       <g class="be"><path fill="#b9853c" d="M-62 18h124l10 10H-72z"/><path stroke="#7a5320" stroke-width="2" d="M-64 23H64"/><path fill="#2f6f8f" d="M-12-8h24l5 27h-34z"/><circle cx="0" cy="-18" r="10" fill="#f3c9a0"/><path fill="#e7c66f" d="M-24-20 0-38l24 18z"/><path stroke="#6b4a1c" stroke-width="4" stroke-linecap="round" d="M14-4 46 34"/></g></svg></div>
@@ -599,18 +733,13 @@ const CHOI = {
 
   // ---------- Van Nam: cho hoa ----------
   yn(o, k) {
-    const hoa = m => `<g fill="${m}"><circle cx="24" cy="12" r="8"/><circle cx="35" cy="20" r="8"/><circle cx="31" cy="32" r="8"/><circle cx="17" cy="32" r="8"/><circle cx="13" cy="20" r="8"/></g><circle cx="24" cy="23" r="7" fill="#ffd257"/>`;
-    const mua = [
-      ['玫瑰十块钱一把，我要三把。', 30, 'Hoa hồng 10 tệ một bó, mình lấy 3 bó. 10 × 3 = 30', '#e2336b'],
-      ['这种花八块钱一朵，买四朵。', 32, 'Loại hoa này 8 tệ một bông, mua 4 bông. 8 × 4 = 32', '#f29a1f'],
-      ['一把玫瑰十五块，一朵白花六块，一共多少钱？', 21, 'Một bó hồng 15 tệ, một bông hoa trắng 6 tệ. 15 + 6 = 21', '#b9a6f0'],
-      ['两把花五十块，今天便宜四块。', 46, 'Hai bó hoa 50 tệ, hôm nay rẻ hơn 4 tệ. 50 − 4 = 46', '#d6418f']
-    ];
+    const hoa = m => `<g fill="${m}" stroke="#0002"><circle cx="24" cy="12" r="8"/><circle cx="35" cy="20" r="8"/><circle cx="31" cy="32" r="8"/><circle cx="17" cy="32" r="8"/><circle cx="13" cy="20" r="8"/></g><circle cx="24" cy="23" r="7" fill="#ffd257"/>`;
+    const mua = rut('yn');
     o.innerHTML = `<div class="de khach"><p class="de-zh"></p></div><div class="quay"><div class="gio-hoa"></div><div class="tra-tien"><span>Em đưa</span><b id="tongTien">0</b><span>tệ</span></div></div>
       <div class="tien">${[1, 5, 10, 20].map(n => `<button data-n="${n}" style="--m:${{ 1: '#6fa36f', 5: '#8d6cc0', 10: '#3f7fc0', 20: '#b8863b' }[n]}"><b>${n}</b><span class="zh">元</span></button>`).join('')}</div>
       <div class="hai"><button class="nut phu bo">Lấy lại tiền</button><button class="nut tra">Trả tiền</button></div>`;
     let i = 0, t = 0, loi = 0, khoa = false; const veT = () => $c(o, '#tongTien').textContent = t;
-    const ve = () => { k.buoc(i, mua.length); t = 0; loi = 0; khoa = false; veT(); deZh(o, mua[i][0]); $c(o, '.gio-hoa').innerHTML = [0, 1, 2, 3, 4].map(j => `<svg viewBox="0 0 48 60" style="--j:${j}"><path d="M24 30v28" stroke="#3d9a56" stroke-width="4"/>${hoa(i === 2 && j % 2 ? '#ffffff' : mua[i][3])}</svg>`).join(''); };
+    const ve = () => { k.buoc(i, mua.length); t = 0; loi = 0; khoa = false; veT(); deZh(o, mua[i][0]); $c(o, '.gio-hoa').innerHTML = [0, 1, 2, 3, 4].map(j => `<svg viewBox="0 0 48 60" style="--j:${j}"><path d="M24 30v28" stroke="#3d9a56" stroke-width="4"/>${hoa(j % 2 && mua[i][4] || mua[i][3])}</svg>`).join(''); };
     $c(o, '.tien').onclick = e => { const b = e.target.closest('button'); if (!b || khoa || t + +b.dataset.n > 99) return; t += +b.dataset.n; AM.xu(); veT(); };
     $c(o, '.bo').onclick = () => { if (!khoa) { t = 0; veT(); AM.bam(); } };
     $c(o, '.tra').onclick = () => {
@@ -624,7 +753,7 @@ const CHOI = {
 
   // ---------- Cap Nhi Tan: tac chu bang ----------
   hb(o, k) {
-    const chu = tron([['冷', '冫', '令', 'lạnh', 0, 'Lạnh như băng.'], ['河', '氵', '可', 'sông', 0, 'Sông thì đầy nước.'], ['灯', '火', '丁', 'đèn', 0, 'Ngày xưa đèn thắp bằng lửa.'], ['城', '土', '成', 'thành phố', 0, 'Tường thành xưa đắp bằng đất.'], ['雪', '雨', '彐', 'tuyết', 1, 'Tuyết cũng từ trên trời rơi xuống như mưa.'], ['冰', '冫', '水', 'băng', 0, 'Nước gặp lạnh thì thành băng.'], ['滑', '氵', '骨', 'trơn', 0, 'Sàn có nước thì rất trơn.']]);
+    const chu = rut('hb');
     const bo = [['冫', 'băng'], ['氵', 'nước'], ['火', 'lửa'], ['土', 'đất'], ['雨', 'mưa']];
     o.innerHTML = `<div class="de"><p class="de-vi"></p></div><div class="dem-tuyet"><div class="khoi-bang"></div></div><div class="duc">${bo.map(b => `<button data-b="${b[0]}"><span class="zh">${b[0]}</span><small>bộ ${b[1]}</small></button>`).join('')}</div>`;
     let i = 0, loi = 0, khoa = false; const kb = $c(o, '.khoi-bang');
@@ -640,7 +769,7 @@ const CHOI = {
 
   // ---------- Quang Chau: lat long diem tam ----------
   gz(o, k) {
-    const cap = [['虾饺', 'há cảo tôm'], ['烧卖', 'xíu mại'], ['叉烧包', 'bánh bao xá xíu'], ['肠粉', 'bánh cuốn'], ['蛋挞', 'tart trứng'], ['早茶', 'trà sáng']];
+    const cap = rut('gz');
     const the = tron(cap.flatMap(([a, b], j) => [[j, a, 1], [j, b, 0]]));
     o.innerHTML = `<p class="nho giua" role="status">Mở hai lồng: một chữ Hán, một nghĩa tiếng Việt.</p><div class="long">${the.map((t, j) => `<button data-i="${j}" aria-label="Lồng hấp ${j + 1}"><span class="nap"></span><span class="ruot${t[2] ? ' han' : ''}" data-r="${t[1]}">${t[2] ? chuTu(t[1]) : t[1]}</span></button>`).join('')}</div>`;
     let mo = [], xong = 0, khoa = false; const thay = new Set(); k.buoc(0, cap.length);
@@ -659,14 +788,117 @@ const CHOI = {
   }
 };
 
+// ============ AM THANH: hieu ung + NHAC NEN tu hoa am (dan tranh gay + sao truc), khong tai file nao ============
+// Bai nhac: not viet theo so 1-7 (1=do), "'" len quang, "," xuong quang, "/" nua phach, "." cham doi, "-" keo them 1 phach, 0 nghi. "|" chi de de doc.
+//  - banDo: dan ca 茉莉花 "Hoa nhai" (dan gian, khong ban quyen) · hoc, choi: hai bai tu soan theo thang ngu cung
+const BAI = {
+  banDo: { nhip: 88, goc: 293.66, dem: [1, 1, 1, 5, 1, 4, 5, 1, 5, 1, 5, 5, 5, 5], sao: 1, kieu: 'tha',
+    not: "3 3/ 5/ 6/ 1'/ 1'/ 6/ | 5 5/ 6/ 5 - | 3 3/ 5/ 6/ 1'/ 1'/ 6/ | 5 5/ 6/ 5 - | 5 5 5 3/ 5/ | 6 6 5 - | 3 2/ 3/ 5 3/ 2/ | 1 1/ 2/ 1 - | 3/ 2/ 1/ 3/ 2. 3/ | 5 6/ 1'/ 5 - | 2 3/ 5/ 2/ 3/ 1/ 6,/ | 5, - 6, 1 | 2. 3/ 1/ 2/ 1/ 6,/ | 5, - - -" },
+  hoc: { nhip: 66, goc: 261.63, dem: [1, 5, 4, 5, 1, 4, 5, 1], sao: 2, kieu: 'tha',
+    not: "5, 1 2 3 | 5. 3/ 2 - | 3 5 6 5/ 3/ | 2 - - 0 | 1 2 3 5 | 6. 1'/ 5 - | 3 2 1 6, | 1 - - 0" },
+  choi: { nhip: 112, goc: 293.66, dem: [1, 5, 4, 1, 1, 5, 5, 1], sao: 1, kieu: 'nhay',
+    not: "5/ 6/ 1' 6/ 5/ 3 | 5/ 3/ 2/ 3/ 5 - | 6/ 1'/ 2' 1'/ 6/ 5 | 3/ 5/ 2/ 3/ 1 - | 3/ 5/ 6 5/ 6/ 1' | 2'/ 1'/ 6/ 1'/ 5 - | 6/ 6/ 5/ 3/ 2 3 | 5/ 3/ 2/ 3/ 1 -" }
+};
+const AM = (() => {
+  let c = null, ra = null, vang = null, nho = null, cham = false;
+  const CUNG = [0, 0, 2, 4, 5, 7, 9, 11];
+  const ctx = () => {
+    if (!c) {
+      c = new (window.AudioContext || window.webkitAudioContext)();
+      // nhac -> nho (tu nho lai khi co giong doc) -> loa; mot phan qua tieng vang
+      nho = c.createGain(); nho.gain.value = 1; ra = c.createGain(); ra.gain.value = .85; ra.connect(nho); nho.connect(c.destination);
+      const n = c.sampleRate * 1.7 | 0, b = c.createBuffer(2, n, c.sampleRate); for (let k = 0; k < 2; k++) { const d = b.getChannelData(k); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3.2); }
+      const v = c.createConvolver(); v.buffer = b; vang = c.createGain(); vang.gain.value = .45; vang.connect(v).connect(nho);
+    }
+    if (c.state === 'suspended') c.resume(); return c;
+  };
+  // ---- hieu ung ngan ----
+  const not = (f, t = 0, d = .15, kieu = 'sine', v = .16, f2) => {
+    if (!TD.am || !cham) return;
+    try { const x = ctx(), o = x.createOscillator(), g = x.createGain(), s = x.currentTime + t; o.type = kieu; o.frequency.setValueAtTime(f, s); if (f2) o.frequency.exponentialRampToValueAtTime(f2, s + d); g.gain.setValueAtTime(.0001, s); g.gain.linearRampToValueAtTime(v, s + .012); g.gain.exponentialRampToValueAtTime(.0001, s + d); o.connect(g).connect(x.destination); o.start(s); o.stop(s + d + .03); } catch (e) { /* khong co am thanh */ }
+  };
+  // ---- dan tranh: day gay Karplus-Strong, tinh san 1 lan cho moi cao do ----
+  const kho = {};
+  function day(x, f) {
+    const k = Math.round(f * 10); if (kho[k]) return kho[k];
+    const sr = x.sampleRate, n = sr * 2.3 | 0, N = sr / f - .5, L = Math.ceil(N) + 2, buf = x.createBuffer(1, n, sr), d = buf.getChannelData(0), g = Math.pow(.001, 1 / (f * 2.6)); // tat dan sau ~2,6 giay
+    let p = 0; for (let i = 0; i < L; i++) { p = p * .45 + (Math.random() * 2 - 1) * .55; d[i] = p; }
+    for (let i = L; i < n; i++) { const j = i - N, a = j | 0, t = j - a; const y0 = d[a] + (d[a + 1] - d[a]) * t, y1 = a ? d[a - 1] + (d[a] - d[a - 1]) * t : y0; d[i] = g * (y0 + y1) * .5; }
+    let dinh = 0; for (let i = 0; i < n; i++) dinh = Math.max(dinh, Math.abs(d[i])); const tat = sr * .25 | 0; for (let i = 0; i < n; i++) d[i] *= .9 / dinh * Math.min(1, (n - i) / tat) * Math.min(1, i / 40);
+    return kho[k] = buf;
+  }
+  function gay(x, kenh, f, s, v) { const o = x.createBufferSource(), g = x.createGain(); o.buffer = day(x, f); g.gain.value = v; o.connect(g); g.connect(kenh); o.start(s); }
+  function thoi(x, kenh, f, s, d, v) { // sao truc: tieng tron, hoi rung
+    const o = x.createOscillator(), o2 = x.createOscillator(), g = x.createGain(), g2 = x.createGain(), r = x.createOscillator(), rg = x.createGain();
+    o.type = 'sine'; o2.type = 'triangle'; o.frequency.value = f; o2.frequency.value = f * 2; g2.gain.value = .12; r.frequency.value = 5.2; rg.gain.setValueAtTime(0, s); rg.gain.linearRampToValueAtTime(f * .006, s + Math.min(.4, d)); r.connect(rg); rg.connect(o.frequency);
+    g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(v, s + .07); g.gain.setValueAtTime(v * .85, s + Math.max(.08, d - .08)); g.gain.linearRampToValueAtTime(0, s + d + .06);
+    o.connect(g); o2.connect(g2).connect(g); g.connect(kenh); [o, o2, r].forEach(y => { y.start(s); y.stop(s + d + .1); });
+  }
+  const go = (x, kenh, s, v) => { const o = x.createOscillator(), g = x.createGain(); o.frequency.setValueAtTime(920, s); o.frequency.exponentialRampToValueAtTime(560, s + .05); g.gain.setValueAtTime(v, s); g.gain.exponentialRampToValueAtTime(.0001, s + .07); o.connect(g).connect(kenh); o.start(s); o.stop(s + .09); };
+  // ---- doc bai -> [phach bat dau, so phach, nua cung] ----
+  function docBai(b) {
+    if (b.ds) return b; let t = 0; b.ds = [];
+    b.not.split(/\s+/).forEach(w => {
+      if (w === '|' || !w) return; if (w === '-') { b.ds[b.ds.length - 1][1]++; t++; return; }
+      let d = 1; if (w.includes('/')) d = .5; if (w.includes('.')) d = 1.5; const so = +w[0]; if (so) b.ds.push([t, d, CUNG[so] + (w.match(/'/g) || []).length * 12 - (w.match(/,/g) || []).length * 12]); t += d;
+    });
+    b.dai = t; return b;
+  }
+  // ---- choi lap: cu 150ms xep truoc cac not trong 0,7 giay toi ----
+  let dang = null, hen = 0, muon = 'banDo';
+  function tat(ngay) { if (!dang) return; const x = c, k = dang.kenh; try { k.gain.cancelScheduledValues(x.currentTime); k.gain.setValueAtTime(k.gain.value, x.currentTime); k.gain.linearRampToValueAtTime(0, x.currentTime + (ngay ? .15 : 1.1)); setTimeout(() => { try { k.disconnect(); } catch (e) { /* da tat */ } }, ngay ? 300 : 1400); } catch (e) { /* bo qua */ } dang = null; }
+  function xep() {
+    if (!dang) return; const x = c, { b, kenh } = dang, p = 60 / b.nhip, den = x.currentTime + .7;
+    if (x.currentTime - dang.t0 > 2 + (dang.vong + 1) * b.dai * p) { dang.t0 = x.currentTime + .1; dang.vong = 0; dang.i = 0; dang.o = 0; } // may ngu day: bat dau lai, khong don not
+    for (;;) {
+      const dau = dang.t0 + dang.vong * b.dai * p, f = h => b.goc * Math.pow(2, h / 12);
+      const ds = b.ds, n = ds[dang.i], o = dang.o * .5; // o: nua phach dem
+      if (n && (n[0] <= o || o >= b.dai)) {
+        const s = dau + n[0] * p; if (s > den) return;
+        const sao = (dang.vong % 2 === 1 && b.sao === 1) || b.sao === 2;
+        if (sao) { thoi(x, kenh, f(n[2]), s, n[1] * p * .96, .13); if (b.sao === 2 && n[1] >= 1) gay(x, kenh, f(n[2]), s, .16); } else { gay(x, kenh, f(n[2]), s, .42); if (n[1] >= 2) gay(x, kenh, f(n[2] + 12), s + p * .5, .12); }
+        dang.i++; continue;
+      }
+      if (o < b.dai) {
+        const s = dau + o * p; if (s > den) return; const g = CUNG[b.dem[o / 8 | 0]] - 12, v = dang.o % 8;
+        if (b.kieu === 'tha') { const H = [0, 7, 12, 16, 12, 7]; if (v < 6) gay(x, kenh, f(g + (H[v] === 16 && b.dem[o / 8 | 0] === 5 ? 14 : H[v])), s, v ? .13 : .26); }
+        else { const H = [0, null, 7, 12, 0, null, 7, 12]; if (H[v] !== null) gay(x, kenh, f(g + H[v]), s, v % 4 ? .15 : .3); if (v % 2) go(x, kenh, s, .045); if (v === 0 || v === 4) go(x, kenh, s, .08); }
+        dang.o++; continue;
+      }
+      dang.vong++; dang.i = 0; dang.o = 0;
+    }
+  }
+  const A = {
+    bam: () => not(520, 0, .07, 'triangle', .09), dung: (n = 0) => { const k = Math.pow(2, Math.min(n, 7) / 12 * 2); not(660 * k, 0, .12); not(990 * k, .09, .2); }, sai: () => not(220, 0, .22, 'square', .05, 150),
+    gach: () => { not(170, 0, .1, 'square', .08, 90); not(700, .05, .1, 'triangle', .07); }, nuoc: () => not(380, 0, .16, 'sine', .16, 800), xu: () => { not(1200, 0, .07, 'triangle', .1); not(1600, .06, .12, 'triangle', .1); },
+    bang: () => [1300, 1700, 2100].forEach((f, i) => not(f, i * .06, .2, 'sine', .08)), tau: () => { not(90, 0, 2.4, 'sawtooth', .03, 260); not(740, .1, .5, 'sine', .07); not(587, .1, .5, 'sine', .07); }, ga: () => [784, 659, 523, 659].forEach((f, i) => not(f, i * .22, .5, 'sine', .1)),
+    dau: () => not(120, 0, .25, 'square', .2, 45), thang: () => [523, 659, 784, 1047].forEach((f, i) => not(f, i * .12, .3, 'triangle', .13)), qua: () => [880, 1109, 1319, 1760].forEach((f, i) => not(f, i * .08, .35, 'sine', .1)),
+    // doi bai (bo trong = giu bai dang choi); chi choi khi bat nhac, tab dang mo
+    nen(ten) {
+      if (ten) muon = ten; clearInterval(hen);
+      if (!cham) return; if (!TD.nhac || document.hidden) { tat(true); return; }
+      try {
+        const x = ctx(), b = docBai(BAI[muon]); if (!dang || dang.b !== b) { tat(); const kenh = x.createGain(); kenh.gain.setValueAtTime(0, x.currentTime); kenh.gain.linearRampToValueAtTime(1, x.currentTime + 1.2); kenh.connect(ra); kenh.connect(vang); dang = { b, kenh, t0: x.currentTime + .25, vong: 0, i: 0, o: 0 }; }
+        hen = setInterval(() => { if (c.state === 'running') xep(); }, 150); xep();
+      } catch (e) { /* khong co WebAudio */ }
+    },
+    // co giong doc: nhac nho lai chung d giay
+    nhuong(d) { if (!nho) return; const t = c.currentTime, g = nho.gain; g.cancelScheduledValues(t); g.setTargetAtTime(.22, t, .08); g.setTargetAtTime(1, t + d, .5); },
+    do: () => ({ c, dang, nho, BAI, docBai, day, xep })
+  };
+  document.addEventListener('visibilitychange', () => A.nen());
+  ['click', 'touchend', 'keydown'].forEach(e => document.addEventListener(e, () => { if (!cham) { cham = true; A.nen(); } else if (c && c.state !== 'running' && !document.hidden) c.resume(); }, { capture: true, passive: true }));
+  return A;
+})();
+
 // ============ KHUNG GAME: luu tien do, am thanh, ban do, diem den, dong dau, ho chieu ============
 const $ = s => document.querySelector(s);
 // Tren web: moi tai khoan mot ho chieu rieng (may dung chung khong lan nhau); khach dung khoa chung
 const KHOA_KHACH = 'ho-chieu-van-dam-v1', TK = (() => { try { const a = WEB && JSON.parse(localStorage.getItem('hyv_auth') || 'null'); return a && a.token && a.user && a.user.id ? a : null; } catch (e) { return null; } })();
 const KHOA = KHOA_KHACH + (TK ? ':' + TK.user.id : '');
 const main = $('main');
-let TD = { v: 1, den: {}, duong: [], nghe: {}, am: true, nhac: false, batDau: false, goi: 2 };
-try { const c = JSON.parse(localStorage.getItem(KHOA)); if (c && c.v === 1) TD = { ...TD, ...c }; } catch (e) { /* trinh duyet chan luu: van choi duoc */ }
+let TD = { v: 1, den: {}, duong: [], nghe: {}, am: true, nhac: true, nh2: true, batDau: false, goi: 2, nv: { n: 'nu', m: 0 } };
+try { const c = JSON.parse(localStorage.getItem(KHOA)); if (c && c.v === 1) { if (!c.nh2) { c.nhac = true; c.nh2 = true; } TD = { ...TD, ...c }; } } catch (e) { /* trinh duyet chan luu: van choi duoc */ }
 // dot: so lan xoa hanh trinh cua tai khoan · cho: con dau chua gui duoc len tai khoan (mat mang)
 document.body.dataset.goi = TD.goi;
 const luu = () => { try { localStorage.setItem(KHOA, JSON.stringify(TD)); } catch (e) { /* bo qua */ } };
@@ -674,31 +906,16 @@ const soDen = () => NOI.filter(n => TD.den[n.id]).length;
 const tongDam = () => NOI.reduce((s, n) => s + (TD.den[n.id]?.dam || 0), 0);
 const hieu = d => HIEU.filter(h => d >= h[0]).pop()[1];
 const soVN = n => n.toLocaleString('vi-VN');
-const it = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Hieu ung chuyen dong luon bat (nhieu may Windows tat hoat anh san cho nhe may); ai chong mat thi tat bang nut trong ho chieu
+let it = !!TD.tinh; document.body.classList.toggle('tinh', it);
 
-// ---------- am thanh (tu tao bang WebAudio, khong tai file) ----------
-const AM = (() => {
-  let c = null, nhac = 0;
-  const ctx = () => { c = c || new (window.AudioContext || window.webkitAudioContext)(); if (c.state === 'suspended') c.resume(); return c; };
-  const not = (f, t = 0, d = .15, kieu = 'sine', v = .16, f2) => {
-    if (!TD.am && kieu !== 'nhac') return;
-    try { const x = ctx(), o = x.createOscillator(), g = x.createGain(), s = x.currentTime + t; o.type = kieu === 'nhac' ? 'triangle' : kieu; o.frequency.setValueAtTime(f, s); if (f2) o.frequency.exponentialRampToValueAtTime(f2, s + d); g.gain.setValueAtTime(.0001, s); g.gain.linearRampToValueAtTime(v, s + .012); g.gain.exponentialRampToValueAtTime(.0001, s + d); o.connect(g).connect(x.destination); o.start(s); o.stop(s + d + .03); } catch (e) { /* khong co am thanh */ }
-  };
-  const A = {
-    bam: () => not(520, 0, .07, 'triangle', .09), dung: () => { not(660, 0, .12); not(990, .09, .2); }, sai: () => not(220, 0, .22, 'square', .05, 150),
-    gach: () => { not(170, 0, .1, 'square', .08, 90); not(700, .05, .1, 'triangle', .07); }, nuoc: () => not(380, 0, .16, 'sine', .16, 800), xu: () => { not(1200, 0, .07, 'triangle', .1); not(1600, .06, .12, 'triangle', .1); },
-    bang: () => [1300, 1700, 2100].forEach((f, i) => not(f, i * .06, .2, 'sine', .08)), tau: () => { not(90, 0, 2.4, 'sawtooth', .035, 260); not(740, .1, .5, 'sine', .07); not(587, .1, .5, 'sine', .07); },
-    dau: () => not(120, 0, .25, 'square', .2, 45), thang: () => [523, 659, 784, 1047].forEach((f, i) => not(f, i * .12, .3, 'triangle', .13)),
-    // nhac nen ngu cung, tu sinh
-    nen() { clearInterval(nhac); if (!TD.nhac) return; const N = [392, 440, 523, 587, 659, 784, 880]; let p = 2, i = 0; nhac = setInterval(() => { if (document.hidden) return; i++; if (i % 4 === 1) not(N[p % 3] / 2, 0, 1.6, 'nhac', .035); if (Math.random() < .72) { p = Math.max(0, Math.min(6, p + (Math.random() * 5 | 0) - 2)); not(N[p], 0, .9, 'nhac', .045); } }, 430); }
-  };
-  return A;
-})();
+// am thanh + nhac nen: nhac.js
 let giong = null, daBaoGiong = false;
 const timGiong = () => { try { const v = speechSynthesis.getVoices(); giong = v.find(x => /^zh[-_]CN/i.test(x.lang)) || v.find(x => /^(zh|cmn)/i.test(x.lang)) || null; } catch (e) { /* khong ho tro */ } };
 timGiong(); try { speechSynthesis.addEventListener('voiceschanged', timGiong); } catch (e) { /* bo qua */ }
 function noi(t, bamTay) {
   if (!TD.am) { if (bamTay) bao('Âm thanh đang tắt. Bật lại ở góc trên nhé!'); return; }
+  AM.nhuong(1 + t.length * .32);
   if (WEB && window.DocZh) { DocZh.doc(t, { m: t.length < 5 ? 'tu' : 'cau' }); return; } // giong doc chung cua web (nghe duoc ca tren iPhone)
   try { if (!giong) timGiong(); speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'zh-CN'; if (giong) u.voice = giong; else if (bamTay && !daBaoGiong) { daBaoGiong = true; bao('Máy này có thể chưa cài giọng đọc tiếng Trung.'); } u.rate = .85; speechSynthesis.speak(u); } catch (e) { /* bo qua */ }
 }
@@ -711,6 +928,7 @@ const I = {
   ve: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l-7 7 7 7"/></svg>',
   sao: '<path d="m12 2 3 6.600 7.200.8-5.400 4.800 1.600 7.100L12 17.600l-6.400 3.700 1.600-7.100L1.800 9.400 9 8.600z"/>'
 };
+I.phim = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.500v15a1 1 0 0 0 1.500.900l12-7.500a1 1 0 0 0 0-1.800l-12-7.500A1 1 0 0 0 7 4.500z"/></svg>';
 const sao = n => `<div class="sao" role="img" aria-label="${n} trên 3 sao">${[1, 2, 3].map(i => `<svg viewBox="0 0 24 24" class="${i <= n ? 'co' : ''}">${I.sao}</svg>`).join('')}</div>`;
 const loa = t => `<button class="loa" data-noi="${t}" aria-label="Nghe ${t}">${I.loa}</button>`;
 document.addEventListener('click', e => { const b = e.target.closest('[data-noi]'); if (b) noi(b.dataset.noi, true); });
@@ -728,7 +946,7 @@ function dau(n, ngay, lop = 'dau') {
   return `<svg class="${lop}" viewBox="0 0 200 200" role="img" aria-label="Dấu ${n.vi}"><defs><path id="${id}" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs><g fill="none" stroke="${n.mau}"><circle cx="100" cy="100" r="94" stroke-width="6"/><circle cx="100" cy="100" r="62" stroke-width="3"/></g><text font-size="17" font-weight="700" fill="${n.mau}" letter-spacing="1.500" font-family="Be Vietnam Pro,sans-serif"><textPath href="#${id}" startOffset="25%" text-anchor="middle">${n.vi.toUpperCase()}</textPath></text><text x="100" y="185" text-anchor="middle" font-size="14" font-weight="700" fill="${n.mau}" font-family="Be Vietnam Pro,sans-serif" dy="-8">${ngay}</text><svg x="66" y="48" width="68" height="68" viewBox="0 0 64 64">${HINH[n.id]}</svg><text x="100" y="146" text-anchor="middle" font-size="${n.zh.length > 2 ? 25 : 30}" font-weight="700" fill="${n.mau}" font-family="Noto Serif SC,serif">${n.zh}</text></svg>`;
 }
 const ngayVN = t => { const d = new Date(t); return [d.getDate(), d.getMonth() + 1, d.getFullYear()].map(x => String(x).padStart(2, '0')).join('.'); };
-function man(id, html) { main.innerHTML = `<section class="man" id="${id}">${html}</section>`; return $('#' + id); }
+function man(id, html) { document.body.classList.remove('dang-mo'); main.innerHTML = `<section class="man" id="${id}">${html}</section>`; return $('#' + id); }
 function thanhTren() {
   $('.tren').innerHTML = `${WEB ? `<a class="tron" href="/vui-hoc" aria-label="Về trang Vui học">${I.ve}</a>` : ''}<button class="ten" data-ve>Hộ Chiếu Vạn Dặm<small>万里行</small></button><div class="dam" title="Mỗi nơi tối đa 1.000 dặm"><b>${soVN(tongDam())}</b><small>/ 10.000</small> dặm</div>
     <button class="tron" id="nutAm" aria-pressed="${TD.am}" aria-label="Âm thanh và giọng đọc">${I.loa}</button><button class="tron" id="nutNhac" aria-pressed="${TD.nhac}" aria-label="Nhạc nền">${I.nhac}</button>
@@ -749,23 +967,42 @@ function lop(html) {
   l.addEventListener('keydown', e => { if (e.key === 'Escape') l.remove(); }); l.querySelector('.nut:not(.phu)')?.focus(); return l;
 }
 
-// ---------- canh tau cao toc (dung cho man mo dau va luc di duong) ----------
-const TAU = `<g><path fill="#fff" d="M0 0h700c70 0 130 22 170 62 8 8 3 22-9 22H0z"/><path fill="#d8343a" d="M0 54h858l6 8c8 8 3 22-9 22H0z"/><path fill="#17323b" d="M742 14c34 8 62 22 84 36h-74c-8 0-10-4-10-10z"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => `<rect x="${24 + i * 76}" y="16" width="50" height="25" rx="7" fill="#7fd3e2"/>`).join('')}<path fill="#0a5f70" d="M10 84h820v7H10z"/></g>`;
-const khach = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path fill="#1f9d57" d="M-26 4h16v34h-16z"/><path fill="#2f6fde" d="M-14 0h28l6 46h-40z"/><path stroke="#f3c9a0" stroke-width="8" stroke-linecap="round" d="M14 10 34-8"/><circle cy="-16" r="17" fill="#f3c9a0"/><path fill="#2a1c17" d="M-18-16c-2 14-2 22-4 28h7l2-18zM18-16c2 14 2 22 4 28h-7l-2-18z"/><path fill="#f0d48a" d="M-34-20Q0-60 34-20q-34 12-68 0z"/><circle cx="-6" cy="-12" r="2.400" fill="#2a1c17"/><circle cx="6" cy="-12" r="2.400" fill="#2a1c17"/><path d="M-5-5q5 5 10 0" stroke="#b5483a" stroke-width="2.500" fill="none" stroke-linecap="round"/><path stroke="#17323b" stroke-width="8" stroke-linecap="round" d="M-7 48v14M7 48v14"/></g>`;
-const NUI = (m, y, h) => { let d = `M0 ${y}`; for (let i = 0; i < 2; i++) for (const [x, k] of [[0, .4], [180, 1], [330, .35], [520, .8], [700, .3], [900, .95], [1060, .4], [1200, .4]]) d += `L${i * 1200 + x} ${y - h * k}`; return `<path fill="${m}" d="${d}L2400 700H0z"/>`; };
-const CAY = Array.from({ length: 17 }, (_, i) => `<g transform="translate(${i * 150} 0)"><path stroke="#6b4a1c" stroke-width="9" d="M40 560v-42"/><circle cx="40" cy="502" r="${24 + i % 3 * 6}" fill="${i % 4 ? '#2c8f55' : '#f08fb4'}"/></g>`).slice(0, 8).concat(Array.from({ length: 9 }, (_, i) => `<g transform="translate(${1200 + i * 150} 0)"><path stroke="#6b4a1c" stroke-width="9" d="M40 560v-42"/><circle cx="40" cy="502" r="${24 + i % 3 * 6}" fill="${i % 4 ? '#2c8f55' : '#f08fb4'}"/></g>`)).join('');
-const canh = (dong, tau) => `<svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#8fd9e6" d="M0 0h1200v700H0z"/><circle cx="960" cy="130" r="62" fill="#ffd257"/><g fill="#fff" opacity=".85"><path d="M140 150c0-30 46-34 56-12 12-18 46-10 44 12 22 0 22 26 0 26H140c-20 0-20-26 0-26zM700 90c0-24 38-28 46-10 10-14 38-8 36 10 18 0 18 22 0 22h-82c-16 0-16-22 0-22z"/></g><g class="${dong ? 'nui1' : ''}">${NUI('#63b9b4', 470, 190)}</g><g class="${dong ? 'nui2' : ''}">${NUI('#3a9a86', 520, 110)}</g><path fill="#8ccf77" d="M0 520h1200v180H0z"/><g class="${dong ? 'cay' : ''}">${CAY}</g><path fill="#b9a27c" d="M0 610h1200v90H0z"/><path stroke="#5c6b70" stroke-width="8" d="M0 628h1200"/><g class="${dong ? 'doan-tau' : ''}"><g transform="translate(${tau} 532)">${TAU}</g></g></svg>`;
+// ---------- canh duong tau (man mo dau va luc di duong): troi, nui, Truong Thanh, thap, cau can, tau cao toc ----------
+const BA = h => [0, 1200, 2400].map(x => `<g transform="translate(${x} 0)">${h}</g>`).join(''); // 3 o giong nhau noi tiep de canh troi khong dut
+function DAY(m, y, cao) { // day nui mem, khop hai dau
+  const n = cao.length, w = 1200 / n, P = i => [i * w, y - cao[(i + n) % n]], G = i => { const a = P(i), b = P(i + 1); return (a[0] + b[0]) / 2 + ' ' + (a[1] + b[1]) / 2; };
+  let d = 'M' + G(-1); for (let i = 0; i < n; i++) d += `Q${P(i).join(' ')} ${G(i)}`; return `<path fill="${m}" d="${d}L${1200 - w / 2 + 1} 700L${-w / 2} 700z"/>`;
+}
+const VONG_LAU = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path fill="#c79b66" d="M-22-40h44l4 46h-52z"/><path fill="#a97c4c" d="M-28-52h8v8h8v-8h8v8h8v-8h8v8h8v-8h8v14h-56z"/><path fill="#6d4a2b" d="M-11-28h8v11h-8zM5-28h8v11H5z"/></g>`;
+const THAP = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${[0, 1, 2, 3, 4].map(i => { const w = 46 - i * 7, h = -i * 34; return `<path fill="#fff1d8" d="M${-w * .62} ${h}h${w * 1.24}v-26h${-w * 1.24}z"/><path fill="#8c3b2a" d="M${-w * .12} ${h}h${w * .24}v-15h${-w * .24}z"/><path fill="#c9483a" d="M${-w} ${h - 22}q${w * .5}-2 ${w * .6}-14h${w * .8}q${w * .1} 12 ${w * .6} 14q${-w} 6 ${-w * 2} 0z"/>`; }).join('')}<path stroke="#e0aa3e" stroke-width="4" stroke-linecap="round" d="M0-172v-24"/><circle cy="-186" r="5" fill="#e0aa3e"/></g>`;
+const NHA = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path fill="#fffaf0" d="M0 0v-34h46V0zM44 0v-46h38V0z"/><path fill="#3d4c55" d="M-7-32q10-2 14-12h32q4 10 14 12zM38-44q9-2 12-12h26q4 10 13 12z"/><path fill="#8a5a3c" d="M18 0v-18h11V0z"/><path fill="#c9dfe2" d="M56-30h14v11H56z"/></g>`;
+const CAY = (x, y, s, hoa) => `<g transform="translate(${x} ${y}) scale(${s})"><path stroke="#7a4f2a" stroke-width="9" stroke-linecap="round" d="M0 0v-44M0-26l16-18"/><g fill="${hoa ? '#f59ab9' : '#3f9a5f'}"><circle cx="-20" cy="-58" r="23"/><circle cx="21" cy="-60" r="24"/><circle cy="-80" r="27"/></g><g fill="${hoa ? '#ffc6d8' : '#63b77a'}"><circle cx="-12" cy="-74" r="12"/><circle cx="13" cy="-86" r="11"/></g></g>`;
+const MAY = (x, y, s, o = .9) => `<path transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity="${o}" d="M0 30c-26 0-26-32 2-32C4-26 44-32 54-8c14-16 44-8 42 14 24 0 24 24 0 24z"/>`;
+const TAU = () => `<ellipse cx="430" cy="96" rx="440" ry="7" fill="#000" opacity=".14"/><path fill="#fffdf8" d="M-40 0h735c74 0 134 24 174 64 8 9 3 24-9 24H-40z"/><path fill="#e9e2d6" d="M-40 0h735q22 0 42 3l-777 5z"/><path fill="#d8343a" d="M-40 58h904l5 6c8 9 3 24-9 24H-40z"/><path fill="#ffc83d" d="M-40 54h900l4 5H-40z"/><path fill="#17323b" d="M742 14c36 8 66 24 88 38h-78c-8 0-12-4-12-10z"/><path fill="#4f7d92" d="M752 19c22 6 42 16 58 26h-12c-16-10-32-18-48-21z"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => `<rect x="${22 + i * 76}" y="13" width="54" height="33" rx="9" fill="#8fdbe8"/><path fill="#fff" opacity=".4" d="M${32 + i * 76} 13h12l-14 33h-8v-10z"/>`).join('')}<svg x="405" y="13" width="48" height="33" viewBox="-62 -58 124 85">${mat(emDang())}</svg><svg x="481" y="13" width="48" height="33" viewBox="4 4 56 38.500">${HINH.cd}</svg><circle cx="850" cy="68" r="5" fill="#fff3b0"/>`;
+const DEN_LONG = (x, d, s = 1) => `<g class="den-long" style="animation-delay:-${x % 7 * .6}s;transform-origin:${x}px 0"><path stroke="#a8552f" stroke-width="3" d="M${x} 0v${d}"/><g transform="translate(${x} ${d}) scale(${s})"><path fill="#e8a92e" d="M-13 0h26v7h-26zM-13 47h26v7h-26z"/><ellipse cy="27" rx="32" ry="23" fill="#dc3a2f"/><path d="M-12 5q-12 22 0 44M12 5q12 22 0 44M0 4v46" stroke="#ff9d7c" stroke-width="2.500" fill="none"/><path stroke="#e8a92e" stroke-width="2.500" d="M-5 54v18M0 54v24M5 54v18"/></g></g>`;
+const canh = (dong, tau) => `<svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="troi" x2="0" y2="1"><stop stop-color="#6cc3e4"/><stop offset=".5" stop-color="#bfe8ea"/><stop offset=".78" stop-color="#ffe9c6"/></linearGradient><linearGradient id="suong" x2="0" y2="1"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".75"/></linearGradient></defs><path fill="url(#troi)" d="M0-600h1200V700H0z"/>
+  <circle cx="770" cy="215" r="118" fill="#fff" opacity=".25"/><circle cx="770" cy="215" r="82" fill="#ffd970"/>
+  <g class="may-bay">${BA(MAY(120, 120, 1.3) + MAY(520, 70, .9, .8) + MAY(880, 150, 1.5) + MAY(330, 240, 1, .7))}</g>
+  <g class="${dong ? 'nui1' : ''}">${BA(DAY('#9ed3cf', 480, [90, 210, 130, 260, 120, 190, 80, 230, 140, 180]))}</g><path fill="url(#suong)" d="M0 330h1200v150H0z"/>
+  <g class="${dong ? 'nui2' : ''}">${BA(DAY('#5fb3a0', 545, [60, 150, 110, 170, 70, 120, 160, 90]) + '<g fill="none"><path stroke="#c79b66" stroke-width="17" d="M-10 462C90 400 150 372 250 430S440 366 520 420s120 88 240 170"/><path stroke="#e2bd8a" stroke-width="5" stroke-dasharray="9 6" d="M-10 452C90 390 150 362 250 420S440 356 520 410s120 88 240 170"/></g>' + VONG_LAU(150, 404, 1) + VONG_LAU(425, 396, 1.15) + THAP(900, 470, .95))}</g><path fill="url(#suong)" d="M0 440h1200v110H0z" opacity=".7"/>
+  <g class="${dong ? 'nui3' : ''}">${BA(DAY('#86c777', 575, [30, 58, 36, 66, 28, 52, 40, 60]) + NHA(60, 545, 1.1) + NHA(560, 540, 1) + NHA(700, 552, .8) + NHA(1010, 545, 1.15))}</g>
+  <path fill="#78bd69" d="M0 570h1200v130H0z"/><g class="${dong ? 'cay' : ''}">${BA(CAY(70, 600, .95, 1) + CAY(230, 606, .8) + CAY(400, 600, 1.05, 1) + CAY(560, 606, .85) + CAY(730, 600, 1, 1) + CAY(900, 606, .85) + CAY(1080, 600, 1.05, 1) + [0, 1, 2, 3, 4, 5].map(i => `<path fill="#cfc3ac" d="M${i * 200 + 80} 640h34v70h-34z"/>`).join(''))}</g>
+  <path fill="#efe7d8" d="M0 622h1200v22H0z"/><path fill="#d5c8b0" d="M0 640h1200v8H0z"/><path stroke="#8b98a0" stroke-width="5" d="M0 620h1200"/><g class="${dong ? 'doan-tau' : ''}"><g transform="translate(${tau} 528)">${TAU()}</g></g></svg>`;
 
 // ---------- mo dau ----------
+const chonVai = () => `<div class="chon-vai" role="group" aria-label="Chọn nhân vật">${[['nu', 'Bạn nữ'], ['nam', 'Bạn nam']].map(([k, t]) => `<button data-vai="${k}" aria-pressed="${TD.nv.n === k}">${nguoi({ ...DANG[k], mu: emDang().mu })}<span>${t}</span></button>`).join('')}</div>`;
 function moDau() {
-  const o = man('mo', canh(false, -60) + `<div class="mo-chu"><h1>Hộ Chiếu Vạn Dặm</h1><span class="zh">万里行 · Wànlǐ Xíng</span><p>Đi một ngày đàng, học một sàng chữ!</p><button class="nut" id="batDau">${soDen() ? 'Đi tiếp hành trình' : 'Lên đường nào!'}</button></div>`);
-  o.querySelector('svg').insertAdjacentHTML('beforeend', khach(1000, 590, 1.7));
-  $('#batDau').onclick = () => { AM.dung(); AM.nen(); const lanDau = !TD.batDau; TD.batDau = true; luu(); moBanDo(); if (lanDau) bao('Chọn một nơi trên bản đồ để mua vé tàu nhé!'); };
+  AM.nen('banDo');
+  const o = man('mo', canh(false, 170) + `${['', ' phai'].map(x => `<svg class="day-den${x}" viewBox="0 0 220 190" aria-hidden="true">${DEN_LONG(56, 46, 1.1)}${DEN_LONG(158, 14, .8)}</svg>`).join('')}<div class="mo-chu"><h1>Hộ Chiếu<br>Vạn Dặm</h1><span class="con-dau zh">万里行</span><p>Đi một ngày đàng, học một sàng chữ!</p>${chonVai()}<button class="nut" id="batDau">${soDen() ? 'Đi tiếp hành trình' : 'Lên đường nào!'}</button></div>`);
+  document.body.classList.add('dang-mo');
+  const veKhach = () => { o.querySelector('.mo-khach')?.remove(); o.insertAdjacentHTML('beforeend', `<svg class="mo-khach" viewBox="-56 -64 112 136" aria-hidden="true">${khach(0, 0, 1)}</svg>`); }; veKhach();
+  o.querySelector('.chon-vai').onclick = e => { const b = e.target.closest('[data-vai]'); if (!b) return; TD.nv = { ...TD.nv, n: b.dataset.vai }; luu(); AM.bam(); o.querySelectorAll('[data-vai]').forEach(x => x.setAttribute('aria-pressed', x === b)); veKhach(); };
+  $('#batDau').onclick = () => { AM.dung(); const lanDau = !TD.batDau; TD.batDau = true; luu(); moBanDo(); if (lanDau) bao('Chọn một nơi trên bản đồ để mua vé tàu nhé!'); };
 }
 
 // ---------- ban do ----------
 function moBanDo() {
-  dangChoi = false; thanhTren();
+  dangChoi = false; thanhTren(); AM.nen('banDo');
   const daTinh = new Set(NOI.filter(n => TD.den[n.id]).map(n => n.tinh)), N = Object.fromEntries(NOI.map(n => [n.id, n])), coTinh = Object.fromEntries(NOI.map(n => [n.tinh, n]));
   const dg = TD.duong.map(i => N[i]).filter(Boolean), cuoi = dg[dg.length - 1];
   const path = dg.map((n, i) => { if (!i) return `M${n.x} ${n.y}`; const a = dg[i - 1], mx = (a.x + n.x) / 2 + (n.y - a.y) * .16, my = (a.y + n.y) / 2 - (n.x - a.x) * .16; return `Q${mx} ${my} ${n.x} ${n.y}`; }).join('');
@@ -799,12 +1036,53 @@ function moVe(n) {
   noi(n.zh); l.querySelector('[data-di]').onclick = () => { l.remove(); diTau(n); };
 }
 
-// ---------- di tau ----------
+// ---------- di tau: ban cung toa do 1 tu da hoc (tu chuyen thu hai), trong luc do phim cua noi den duoc tai truoc ----------
+const tuHoc = n => n.tu.filter(t => !/…/.test(t[0]));
 function diTau(n) {
-  const tu = NOI.find(x => x.id === TD.duong[TD.duong.length - 1]);
-  const o = man('tau', canh(true, 160) + `<div class="ve-tau"><div><span class="zh">${tu && tu !== n ? tu.zh : '越南'}</span><small>${tu && tu !== n ? tu.py : 'Yuènán'}</small>${tu && tu !== n ? tu.vi : 'Việt Nam'}</div><i></i><div><span class="zh">${n.zh}</span><small>${n.py}</small>${n.vi}</div></div>`);
-  AM.tau(); let xong = false; const t = () => { if (!xong) { xong = true; moNoi(n, 0); } };
-  o.onclick = t; setTimeout(() => o.isConnected && t(), it ? 900 : 2700);
+  const tu = NOI.find(x => x.id === TD.duong[TD.duong.length - 1]), v = taiPhim(n), biet = NOI.filter(x => TD.den[x.id]).flatMap(tuHoc);
+  const hoi = biet.length > 3 ? tron(biet)[0] : null, dap = hoi && tron([hoi, ...tron(biet.filter(x => x[2] !== hoi[2] && x[0] !== hoi[0])).slice(0, 2)]);
+  const o = man('tau', canh(true, 170) + `<div class="ve-tau"><div><span class="zh">${tu && tu !== n ? tu.zh : '越南'}</span><small>${tu && tu !== n ? tu.py : 'Yuènán'}</small>${tu && tu !== n ? tu.vi : 'Việt Nam'}</div><i></i><div><span class="zh">${n.zh}</span><small>${n.py}</small>${n.vi}</div></div>${hoi ? `<div class="ban-toa">${BAN}<div class="loi"><p>Bạn cùng toa hỏi em:</p><div class="de-zh">${oTu(hoi[0], hoi[1], '').replace(/<small class="ng">.*?<\/small>/, '')}${loa(hoi[0])}</div><div class="ba">${dap.map(x => `<button data-d="${x === hoi ? 1 : 0}">${x[2]}</button>`).join('')}</div><button class="bo-qua">Bỏ qua, xuống tàu</button></div></div>` : ''}`);
+  AM.tau(); let xong = false; const toi = () => { if (xong || !o.isConnected) return; xong = true; o.classList.add('di'); setTimeout(() => o.isConnected && moPhim(n, v), it ? 0 : 520); };
+  if (!hoi) { o.onclick = toi; setTimeout(toi, it ? 900 : 2300); return; }
+  setTimeout(() => o.isConnected && noi(hoi[0]), 900);
+  o.querySelector('.bo-qua').onclick = toi;
+  o.querySelector('.ba').onclick = e => {
+    const b = e.target.closest('[data-d]'); if (!b || xong) return; const ok = b.dataset.d === '1'; ok ? AM.dung() : AM.sai(); o.querySelector('.ba').onclick = null;
+    if (!ok) b.classList.add('sai'); o.querySelector('[data-d="1"]').classList.add('dung'); o.querySelector('.loi p').innerHTML = ok ? 'Giỏi quá, em nhớ lâu thật!' : `Không sao, ${chuRu(hoi[0])} là “${hoi[2]}” nhé.`; o.querySelector('.bo-qua').textContent = 'Xuống tàu'; setTimeout(toi, ok ? 1500 : 2600);
+  };
+}
+
+// ---------- phim gioi thieu: 4 canh, moi canh 1 cau de; phim loi / mang yeu / ban 1 file -> chieu anh voi cung phu de ----------
+function taiPhim(n) {
+  if (!WEB || navigator.connection?.saveData) return null;
+  const v = document.createElement('video'); v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.preload = 'auto'; v.disablePictureInPicture = true; v.src = `/video/ho-chieu/${n.id}.mp4`; v.load(); return v;
+}
+function moPhim(n, v, xemLai) {
+  const p = PHIM[n.id], SO = p.ds.length; let i = -1, hen = 0, kieu = v ? 'phim' : 'anh', het = false; AM.nen('hoc'); AM.ga();
+  const o = man('phim', `<div class="rap"><div class="khung-phim" style="background-image:url('${ANH[n.id].src}')"><div class="chieu"></div><div class="ten-phim"><span class="zh">${n.zh}</span><b>${n.py} · ${n.vi}</b></div><button class="phat" aria-label="Phát phim" hidden>${I.phim}</button></div><ol class="tua">${p.ds.map(() => '<li><i></i></li>').join('')}</ol><div class="phu-de"></div></div><div class="chan"><button class="nut phu" data-lai hidden>Xem lại</button><button class="nut phu" data-t>${xemLai ? 'Đóng phim' : 'Bỏ qua phim'}</button></div>`);
+  o.style.setProperty('--m', n.mau);
+  const khung = o.querySelector('.chieu'), pd = o.querySelector('.phu-de'), phat = o.querySelector('.phat'), lai = o.querySelector('[data-lai]'), di = o.querySelector('[data-t]'), tua = o.querySelectorAll('.tua li');
+  const nguon = `<small class="nguon-phim">${kieu === 'phim' ? `Cảnh quay: ${p.tg} · ${p.gp ? `<a href="https://commons.wikimedia.org/wiki/File:Ice_and_Snow_World-Sculpture_Festival_1.webm" target="_blank" rel="noopener">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.vi" target="_blank" rel="noopener">${p.gp}</a>, đã cắt ghép` : 'Pexels'}` : `Ảnh: ${ANH[n.id].tg} · ${ANH[n.id].gp}`}</small>`;
+  const doi = j => { if (j === i || j >= SO || het) return; i = j; const [zh, vi] = p.ds[j]; pd.innerHTML = `<div class="dong-zh">${chuCau(zh)}${loa(zh)}</div><p>${vi}</p>`; tua.forEach((x, k) => { x.className = k < j ? 'qua' : k === j ? 'nay' : ''; }); noi(zh); };
+  const dung = () => {
+    if (het) return; het = true; clearInterval(hen); tua.forEach(x => { x.className = 'qua'; });
+    pd.innerHTML = `<p class="het">Chạm từng câu để nghe lại</p><div class="ds-cau">${p.ds.map(([zh, vi]) => `<button data-noi="${zh}"><span>${chuRu(zh)}</span><small>${vi}</small></button>`).join('')}</div>${nguon}`;
+    lai.hidden = false; di.className = 'nut'; di.textContent = xemLai ? 'Xong' : 'Khám phá thôi!'; o.querySelector('.rap').classList.add('xong'); o.querySelector('.rap').scrollTop = 0;
+  };
+  const chieuAnh = () => { kieu = 'anh'; clearInterval(hen); v = null; phat.hidden = true; let j = 0; const c = () => { if (!o.isConnected || het) return clearInterval(hen); if (j >= SO) return dung(); khung.innerHTML = `<img class="k${j % 4}" src="${ANH[n.id].src}" alt="${ANH[n.id].alt}">`; doi(j++); }; c(); hen = setInterval(c, GIAY_CANH * 1000); };
+  const chay = () => {
+    het = false; i = -1; o.querySelector('.rap').classList.remove('xong'); lai.hidden = true; di.className = 'nut phu'; di.textContent = xemLai ? 'Đóng phim' : 'Bỏ qua phim'; if (!v) return chieuAnh();
+    pd.innerHTML = '<p class="het">Đang mở phim…</p>'; try { v.currentTime = 0; } catch (e) { /* chua tai xong */ }
+    v.play().catch(() => { if (v && o.isConnected && v.paused) { phat.hidden = false; doi(0); } });
+  };
+  if (v) {
+    khung.append(v); v.addEventListener('error', () => o.isConnected && kieu === 'phim' && chieuAnh()); v.addEventListener('ended', dung);
+    v.addEventListener('timeupdate', () => { if (!v || het || v.paused) return; doi(Math.min(SO - 1, v.currentTime / GIAY_CANH | 0)); }); v.addEventListener('playing', () => { phat.hidden = true; }); if (v.error) chieuAnh();
+    setTimeout(() => { if (o.isConnected && v && !het && v.currentTime === 0 && v.readyState < 3 && phat.hidden) chieuAnh(); }, 9000); // mang qua yeu
+    o.querySelector('.khung-phim').onclick = () => { if (!v || het) return; if (v.paused) v.play().catch(() => {}); else { v.pause(); phat.hidden = false; } };
+  }
+  lai.onclick = () => { AM.bam(); chay(); }; di.onclick = () => { AM.bam(); clearInterval(hen); het = true; if (v) v.pause(); moNoi(n, 0); };
+  if (v && v.error) return; chay();
 }
 
 // ---------- diem den: Ngam canh -> Nem mon -> Hoc tu ----------
@@ -814,12 +1092,13 @@ const MON_HINH = '<path fill="#fff" d="M6 30h52c0 16-10 26-26 26S6 46 6 30z"/><p
 function moNoi(n, b) {
   const [mz, mp, mv, mt] = n.mon;
   const trang = [
-    () => `<div class="trang">${anh(n.id, '', HINH[n.id])}<div class="chu"><div class="ten-noi"><span class="zh">${n.zh}</span><div><b>${n.vi}</b><span>${n.py}${n.tinhVi ? ' · ' + chuRu(n.tinhVi) : ''}</span></div>${loa(n.zh)}</div><p>${chuRu(n.nghia)}</p><div class="y">${n.biet.map(x => `<p><b>${chuRu(x[0])}</b>${chuRu(x[1])}</p>`).join('')}</div></div></div>`,
+    () => `<div class="trang">${anh(n.id, '', HINH[n.id]).replace(/<\/div>$/, `<button class="xem-phim">${I.phim}Xem phim</button></div>`)}<div class="chu"><div class="ten-noi"><span class="zh">${n.zh}</span><div><b>${n.vi}</b><span>${n.py}${n.tinhVi ? ' · ' + chuRu(n.tinhVi) : ''}</span></div>${loa(n.zh)}</div><p>${chuRu(n.nghia)}</p><div class="y">${n.biet.map(x => `<p><b>${chuRu(x[0])}</b>${chuRu(x[1])}</p>`).join('')}</div></div></div>`,
     () => `<div class="trang">${anh('m_' + n.id, '', MON_HINH)}<div class="chu"><div class="ten-noi"><span class="zh">${mz}</span>${loa(mz)}<div><b>${mv}</b><span>${mp}</span></div></div><p>${chuRu(mt)}</p><div class="y"><p><b>Gọi món như người bản địa</b>${chuCau(`服务员，我要${mz}！`)}${loa(`服务员，我要${mz}！`)}</p></div></div></div>`,
     () => `<div class="trang tu-trang" style="display:block;padding:20px 16px"><h2>Hành lý từ vựng</h2><p style="margin:4px 0 14px">Chạm từng thẻ để nghe. Các từ này sẽ dùng ngay trong thử thách.</p><div class="tu-luoi">${n.tu.map(t => `<button data-tu="${t[0]}"><span class="zh">${t[0]}</span><i>${t[1]}</i><small>${t[2]}</small></button>`).join('')}</div></div>`
   ];
   const o = man('noi', `<div class="buoc"><button class="dong" aria-label="Về bản đồ">✕</button>${buocHtml(b)}</div><div class="than-noi">${trang[b]()}</div><div class="chan">${b ? '<button class="nut phu" data-l>Quay lại</button>' : ''}<button class="nut" data-t>${['Đi ăn thôi!', 'Học từ mới', 'Vào thử thách'][b]}</button></div>`);
-  o.style.setProperty('--m', n.mau);
+  o.style.setProperty('--m', n.mau); AM.nen('hoc');
+  const xp = o.querySelector('.xem-phim'); if (xp) xp.onclick = () => { AM.bam(); moPhim(n, taiPhim(n), true); };
   o.querySelector('.dong').onclick = () => { AM.bam(); moBanDo(); };
   o.querySelector('[data-t]').onclick = () => { AM.bam(); b < 2 ? moNoi(n, b + 1) : moChoi(n); };
   const l = o.querySelector('[data-l]'); if (l) l.onclick = () => { AM.bam(); moNoi(n, b - 1); };
@@ -828,37 +1107,47 @@ function moNoi(n, b) {
 
 // ---------- thu thach + hoi nhanh ----------
 function khungChoi(n, b, ten, mo) {
-  const o = man('choi', `<div class="dau-choi"><div class="buoc"><button class="dong" aria-label="Rời thử thách">✕</button>${buocHtml(b)}</div><div class="ten-choi"><div><b>${ten}</b><small>${mo}</small></div><button class="goi" title="Đổi mức gợi ý"></button></div></div><div class="vach"><i></i></div><div class="san-ngoai"><div class="canh-nen">${CANH_NOI(n.id)}</div><div class="san"></div></div>`);
+  const o = man('choi', `<div class="dau-choi"><div class="buoc"><button class="dong" aria-label="Rời thử thách">✕</button>${buocHtml(b)}</div><div class="ten-choi"><div><b>${ten}</b><small>${mo}</small></div><button class="goi" title="Đổi mức gợi ý"></button></div></div><div class="vach"><i></i></div><div class="san-ngoai"><div class="canh-nen">${CANH_NOI(n.id)}${hatBay(n.id)}</div><div class="san"></div></div>`); AM.nen('choi');
   const g = o.querySelector('.goi'), veG = () => { document.body.dataset.goi = TD.goi; g.innerHTML = `<span>Gợi ý</span><b>${['Chỉ chữ Hán', 'Có pinyin', 'Pinyin + nghĩa'][TD.goi]}</b>`; };
   veG(); g.onclick = () => { TD.goi = (TD.goi + 2) % 3; luu(); AM.bam(); veG(); };
   o.style.setProperty('--m', n.mau); o.querySelector('.dong').onclick = () => roiGame(moBanDo); return o;
 }
+// chuoi tra loi dung lien tiep: nay len roi tu mat, khong chiem cho cua tro choi
+let chuoi = 0;
+function tinhChuoi(o, ok) {
+  chuoi = ok ? chuoi + 1 : 0; if (chuoi < 2) return; o.querySelector('.chuoi')?.remove();
+  const moc = { 3: 'Vào đà rồi!', 5: 'Quá đỉnh!', 8: 'Không ai cản nổi!', 12: 'Siêu cao thủ!' }[chuoi], c = document.createElement('div'); c.className = 'chuoi' + (moc ? ' moc' : ''); c.innerHTML = `${moc ? `<b>${moc}</b> ` : ''}Đúng liên tiếp ×${chuoi}`; o.querySelector('.san-ngoai').append(c); setTimeout(() => c.remove(), moc ? 2000 : 1300); if (moc) setTimeout(AM.qua, 260);
+}
 function moChoi(n) {
-  dangChoi = true; const o = khungChoi(n, 3, ...n.choi); let d = 0, t = 0, het = false;
+  dangChoi = true; const o = khungChoi(n, 3, ...n.choi); let d = 0, t = 0, het = false; chuoi = 0;
   const san = o.querySelector('.san');
   const k = {
-    dung: () => { d++; t++; }, sai: (w = 1) => { t += w; }, buoc: (i, m) => { o.querySelector('.vach i').style.width = i / m * 100 + '%'; },
+    dung: () => { d++; t++; tinhChuoi(o, true); }, sai: (w = 1) => { t += w; tinhChuoi(o, false); }, buoc: (i, m) => { o.querySelector('.vach i').style.width = i / m * 100 + '%'; },
     phan: (ok, html, tiep, doc) => phan(o, ok, html, tiep, doc), xong: () => { if (het || !o.isConnected) return; het = true; k.buoc(1, 1); setTimeout(() => o.isConnected && moHoi(n, t ? d / t : 1), 450); }
   };
   CHOI[n.id](san, k);
+  const de = san.querySelector('.de'); if (de && DAN[n.id]) { de.insertAdjacentHTML('afterbegin', nguoi(DAN[n.id], 'dan')); san.classList.add('co-dan'); } // nguoi o noi do ngo len tren the de bai (man hinh du cao)
 }
 function phan(o, ok, html, tiep, doc) {
-  ok ? AM.dung() : AM.sai(); if (doc) setTimeout(() => o.isConnected && noi(doc), 350);
+  ok ? AM.dung(Math.max(0, chuoi - 1)) : AM.sai(); if (doc) setTimeout(() => o.isConnected && noi(doc), 350);
   const p = document.createElement('div'); p.className = 'phan' + (ok ? '' : ' te');
   p.innerHTML = `<div role="status"><strong>${ok ? ['Chuẩn luôn!', 'Giỏi quá!', 'Chính xác!', 'Đúng rồi!'][Math.random() * 4 | 0] : 'Xem lại một chút nhé'}</strong>${html}</div><button class="nut">Tiếp</button>`;
   o.append(p); const b = p.querySelector('button'); b.focus({ preventScroll: true }); b.onclick = () => { AM.bam(); p.remove(); tiep(); };
 }
 function moHoi(n, diemChoi) {
   const o = khungChoi(n, 4, 'Hỏi nhanh đáp gọn', 'Nhớ lại những gì vừa khám phá'), san = o.querySelector('.san'); let i = 0, d = 0;
+  const hoi = n.hoi.slice(); if (TD.am) { const w = tron(tuHoc(n)).slice(0, 4); if (w.length === 4) hoi.splice(1, 0, { nghe: w }); } // cau nghe: chi co khi dang bat tieng
+  const tiepTuc = () => { ++i < hoi.length ? ve() : ketThuc(n, diemChoi * .65 + d / hoi.length * .35); };
+  const cham = (html, doc) => { san.onclick = e => { const b = e.target.closest('[data-j]'); if (!b) return; san.onclick = null; const ok = b.dataset.j === '0'; if (ok) d++; else b.classList.add('sai'); tinhChuoi(o, ok); san.querySelector('[data-j="0"]').classList.add('dung'); phan(o, ok, html(ok), tiepTuc, doc); }; };
   const ve = () => {
-    const [h, a, g] = n.hoi[i], zh = /^[^a-zà-ỹ]+$/i.test(h), ds = tron(a.map((x, j) => [x, j]));
-    o.querySelector('.vach i').style.width = i / n.hoi.length * 100 + '%';
-    san.innerHTML = `${anh(h.includes(n.mon[0]) || a[0] === n.mon[0] ? 'm_' + n.id : n.id, 'hoi-anh', HINH[n.id])}<div class="de"><p class="${zh ? 'de-zh' : 'de-vi'}">${zh ? chuCau(h) + loa(h) : chuRu(h)}</p></div><div class="dap">${ds.map(([x, j]) => `<button data-j="${j}" class="${LA_HAN.test(x) ? 'han' : ''}">${/^[一-龥]+$/.test(x) ? chuTu(x) : chuRu(x)}</button>`).join('')}</div>`;
-    san.style.setProperty('--m', n.mau);
-    san.onclick = e => {
-      const b = e.target.closest('[data-j]'); if (!b) return; san.onclick = null; const ok = b.dataset.j === '0'; if (ok) d++; else b.classList.add('sai');
-      san.querySelector('[data-j="0"]').classList.add('dung'); phan(o, ok, ok ? chuRu(g) : `Đáp án: <b>${chuRu(a[0])}</b>. ${chuRu(g)}`, () => { ++i < n.hoi.length ? ve() : ketThuc(n, diemChoi * .65 + d / n.hoi.length * .35); }, zh ? h : '');
-    };
+    o.querySelector('.vach i').style.width = i / hoi.length * 100 + '%'; san.style.setProperty('--m', n.mau); const x = hoi[i];
+    if (x.nghe) {
+      const w = x.nghe[0]; san.innerHTML = `<div class="de de-nghe"><button class="loa-to" data-noi="${w[0]}" aria-label="Nghe lại">${I.loa}</button><p class="de-vi">Em nghe thấy từ nào?</p><small>Chạm loa để nghe lại</small></div><div class="dap doi-cot">${tron(x.nghe.map((y, j) => [y, j])).map(([y, j]) => `<button data-j="${j}" class="han">${chuTu(y[0])}</button>`).join('')}</div>`;
+      setTimeout(() => o.isConnected && noi(w[0]), 500); cham(() => chuCau(w[0]), w[0]); return;
+    }
+    const [h, a, g] = x, zh = /^[^a-zà-ỹ]+$/i.test(h), ds = tron(a.map((y, j) => [y, j]));
+    san.innerHTML = `${anh(h.includes(n.mon[0]) || a[0] === n.mon[0] ? 'm_' + n.id : n.id, 'hoi-anh', HINH[n.id])}<div class="de"><p class="${zh ? 'de-zh' : 'de-vi'}">${zh ? chuCau(h) + loa(h) : chuRu(h)}</p></div><div class="dap${a.every(y => /^[一-龥]{1,5}$/.test(y) || y.length < 13) ? ' doi-cot' : ''}">${ds.map(([y, j]) => `<button data-j="${j}" class="${LA_HAN.test(y) ? 'han' : ''}">${/^[一-龥]+$/.test(y) ? chuTu(y) : chuRu(y)}</button>`).join('')}</div>`;
+    cham(ok => ok ? chuRu(g) : `Đáp án: <b>${chuRu(a[0])}</b>. ${chuRu(g)}`, zh ? h : '');
   };
   ve();
 }
@@ -869,11 +1158,12 @@ function ketThuc(n, ti) {
   TD.den[n.id] = { luc: cu?.luc || Date.now(), dam: Math.max(dam, cu?.dam || 0), sao: Math.max(s, cu?.sao || 0), lan: (cu?.lan || 0) + 1 };
   if (TK) TD.cho = (TD.cho || []).concat({ id: n.id, dam, sao: s }).slice(-30);
   if (TD.duong[TD.duong.length - 1] !== n.id) TD.duong.push(n.id); if (TD.duong.length > 40) TD.duong = TD.duong.slice(-40); luu(); moBanDo();
-  const sau = hieu(tongDam()), du = moiDu < NOI.length && soDen() === NOI.length;
-  const l = lop(`<div class="ket">${sao(s)}<h2>${du ? 'Em đã đi hết cả hành trình!' : cu ? 'Thăm lại ' + n.vi : 'Đã đến ' + n.vi + '!'}</h2><div class="trang-hc">${dau(n, ngayVN(TD.den[n.id].luc), 'dau-to')}</div><p><b>+${dam} dặm</b> · Tổng cộng ${soVN(tongDam())} / 10.000 dặm</p>${WEB ? '<p class="sao-hoc" role="status"></p>' : ''}${sau !== truoc ? `<p class="len-hieu">Danh hiệu mới: ${sau}</p>` : ''}${s < 3 ? '<p>Đi lại lần nữa để lấy đủ 3 sao nhé, em luôn được giữ điểm cao nhất.</p>' : ''}<div class="nut-hang" style="display:flex;gap:10px"><button class="nut phu" data-hc>Xem hộ chiếu</button><button class="nut" data-x>Đi tiếp</button></div></div>`);
+  const lan = TD.den[n.id].lan, qua = QUA[n.id][lan - 1], sau = hieu(tongDam()), moc = HIEU.findIndex(h => h[1] === sau), du = moiDu < NOI.length && soDen() === NOI.length;
+  const l = lop(`<div class="ket">${sao(s)}<h2>${du ? 'Em đã đi hết cả hành trình!' : cu ? 'Thăm lại ' + n.vi : 'Đã đến ' + n.vi + '!'}</h2><div class="trang-hc${qua ? ' hai-cot' : ''}">${dau(n, ngayVN(TD.den[n.id].luc), 'dau-to')}${qua ? `<button class="qua-moi" data-noi="${qua[0]}" aria-label="Nghe ${qua[0]}"><em>Quà lưu niệm</em><svg viewBox="0 0 48 48" aria-hidden="true">${qua[3]}</svg>${oTu(qua[0], qua[1], qua[2])}</button>` : ''}</div><p><b>+${dam} dặm</b> · Tổng cộng ${soVN(tongDam())} / 10.000 dặm</p>${WEB ? '<p class="sao-hoc" role="status"></p>' : ''}${sau !== truoc ? `<p class="len-hieu">Danh hiệu mới: <b>${sau}</b><button data-mu="${moc}">Đội thử ${MU[moc][1].toLowerCase()}</button></p>` : ''}${s < 3 ? '<p>Đi lại lần nữa để lấy đủ 3 sao nhé, em luôn được giữ điểm cao nhất.</p>' : ''}<div class="nut-hang" style="display:flex;gap:10px"><button class="nut phu" data-hc>Xem hộ chiếu</button><button class="nut" data-x>Đi tiếp</button></div></div>`);
   l.querySelector('[data-hc]').onclick = () => { l.remove(); moHoChieu(); };
+  const mu = l.querySelector('[data-mu]'); if (mu) mu.onclick = () => { TD.nv = { ...TD.nv, m: +mu.dataset.mu }; luu(); AM.qua(); mu.outerHTML = `<span class="doi-roi">${nguoi(emDang())}</span>`; };
   if (WEB) baoSao(l.querySelector('.sao-hoc'));
-  setTimeout(AM.dau, it ? 0 : 900); setTimeout(AM.thang, 1200); if (s > 1) setTimeout(() => phao(du ? 160 : 70), 900);
+  setTimeout(AM.dau, it ? 0 : 900); setTimeout(AM.thang, 1200); if (qua) setTimeout(AM.qua, 1900); if (s > 1) setTimeout(() => phao(du ? 160 : 70), 900);
 }
 function phao(m) {
   if (it) return; const c = document.createElement('canvas'); c.className = 'phao'; document.body.append(c); const x = c.getContext('2d'), W = c.width = innerWidth, H = c.height = innerHeight, mau = ['#d8343a', '#ffc83d', '#1f9d57', '#2f6fde', '#d6418f', '#fff'];
@@ -936,17 +1226,25 @@ function hoiKhach() {
 addEventListener('online', () => dongBo());
 
 // ---------- ho chieu = nhat ky ----------
+const demQua = n => Math.min(3, TD.den[n.id]?.lan || 0);
+const nhanVatHtml = () => { const d = tongDam(); return `<section class="nv"><div class="nv-anh">${nguoi(emDang())}</div><div><h3>Nhân vật của em</h3>${chonVai()}<div class="mu-ds">${MU.map(([, ten], i) => { const co = d >= HIEU[i][0]; return `<button ${co ? `data-mu="${i}" aria-pressed="${TD.nv.m === i}"` : 'disabled'}>${ten}<small>${co ? TD.nv.m === i ? 'Đang đội' : 'Đội thử' : `Cần ${soVN(HIEU[i][0])} dặm`}</small></button>`; }).join('')}</div></div></section>`; };
+const quaHtml = () => { const ds = NOI.filter(demQua), c = NOI.reduce((s, n) => s + demQua(n), 0); return `<section class="so-tu tu-qua"><h3>Tủ quà lưu niệm (${c}/30)</h3><p>Mỗi lần ghé một nơi em được tặng một món, tối đa 3 món mỗi nơi.</p>${ds.length ? `<div class="qua-luoi">${ds.flatMap(n => QUA[n.id].map((q, i) => i < demQua(n) ? `<button data-noi="${q[0]}"><svg viewBox="0 0 48 48" aria-hidden="true">${q[3]}</svg>${oTu(q[0], q[1], q[2])}</button>` : `<div class="khoa"><svg viewBox="0 0 48 48" aria-hidden="true">${q[3]}</svg><small>Ghé lại ${n.vi}</small></div>`)).join('')}</div>` : ''}</section>`; };
 function moHoChieu() {
-  dangChoi = false; thanhTren(); const d = tongDam(), pt = Math.round(soDen() / NOI.length * 100), tu = NOI.filter(n => TD.den[n.id]).flatMap(n => n.tu), tiep = HIEU.find(h => h[0] > d);
+  dangChoi = false; thanhTren(); AM.nen('banDo'); const d = tongDam(), pt = Math.round(soDen() / NOI.length * 100), tu = NOI.filter(n => TD.den[n.id]).flatMap(n => n.tu), tiep = HIEU.find(h => h[0] > d);
   const o = man('hoChieu', `<div class="hc-trong"><div class="hc-dau"><div><h2>Hộ chiếu của em</h2><p>${hieu(d)}${tiep ? ` · còn ${soVN(tiep[0] - d)} dặm nữa là ${tiep[1]}` : ''}</p></div><div><div class="pt" role="progressbar" aria-valuenow="${pt}" aria-valuemin="0" aria-valuemax="100" aria-label="Phần trăm hoàn thành"><i style="width:${pt}%"></i></div><b>${pt}% hành trình</b> · ${soDen()}/${NOI.length} con dấu · ${soVN(d)} dặm</div><button class="nut phu" data-v>Về bản đồ</button></div>
+    ${nhanVatHtml()}
     <div class="hc-luoi">${NOI.map(n => { const x = TD.den[n.id]; return x ? `<button data-id="${n.id}">${dau(n, ngayVN(x.luc))}<b>${n.vi}</b>${sao(x.sao)}<small>${x.dam} dặm · ${x.lan} lần ghé</small></button>` : `<button class="chua" data-id="${n.id}"><span class="dau">${n.zh}</span><b>${n.vi}</b><small>Chưa có dấu</small></button>`; }).join('')}</div>
+    ${quaHtml()}
     <div class="so-tu"><h3>Sổ từ đã học (${tu.length} từ)</h3>${tu.length ? `<div class="tu-luoi" style="--m:#0f7c8c">${tu.map(t => `<button data-tu="${t[0]}"><span class="zh">${t[0]}</span><i>${t[1]}</i><small>${t[2]}</small></button>`).join('')}</div>` : '<p>Đi một nơi để có những từ đầu tiên trong sổ nhé.</p>'}</div>
-    ${soDen() ? '<button class="xoa">Xoá hành trình, chơi lại từ đầu</button>' : ''}</div>`);
+    <button class="xoa tinh-nut">${it ? 'Bật lại hiệu ứng chuyển động' : 'Tắt bớt hiệu ứng chuyển động'}</button>
+    ${soDen() ? '<button class="xoa xoa-het">Xoá hành trình, chơi lại từ đầu</button>' : ''}</div>`);
   o.querySelector('[data-v]').onclick = () => { AM.bam(); moBanDo(); };
   o.addEventListener('click', e => {
+    const nv = e.target.closest('[data-vai],[data-mu]'); if (nv) { TD.nv = nv.dataset.vai ? { ...TD.nv, n: nv.dataset.vai } : { ...TD.nv, m: +nv.dataset.mu }; luu(); AM.bam(); o.querySelector('.nv').outerHTML = nhanVatHtml(); return; }
     const t = e.target.closest('[data-tu]'); if (t) return noi(t.dataset.tu.replace(/…/g, '，'), true);
     const g = e.target.closest('[data-id]'); if (g) { AM.bam(); return moVe(NOI.find(n => n.id === g.dataset.id)); }
-    if (e.target.closest('.xoa')) { const l = lop('<div class="hop"><div class="trong"><h2>Xoá toàn bộ con dấu?</h2><p>Mọi con dấu, dặm đường và sổ từ ' + (TK ? 'trong tài khoản của em' : 'trên máy này') + ' sẽ mất, không lấy lại được.' + (TK ? ' Sao học tập đã nhận thì vẫn giữ.' : '') + '</p><div class="nut-hang"><button class="nut phu" data-x>Giữ lại</button><button class="nut" data-ok>Xoá hết</button></div></div></div>'); l.querySelector('[data-ok]').onclick = async () => {
+    if (e.target.closest('.tinh-nut')) { it = TD.tinh = !it; document.body.classList.toggle('tinh', it); luu(); AM.bam(); e.target.textContent = it ? 'Bật lại hiệu ứng chuyển động' : 'Tắt bớt hiệu ứng chuyển động'; return; }
+    if (e.target.closest('.xoa-het')) { const l = lop('<div class="hop"><div class="trong"><h2>Xoá toàn bộ con dấu?</h2><p>Mọi con dấu, dặm đường và sổ từ ' + (TK ? 'trong tài khoản của em' : 'trên máy này') + ' sẽ mất, không lấy lại được.' + (TK ? ' Sao học tập đã nhận thì vẫn giữ.' : '') + '</p><div class="nut-hang"><button class="nut phu" data-x>Giữ lại</button><button class="nut" data-ok>Xoá hết</button></div></div></div>'); l.querySelector('[data-ok]').onclick = async () => {
       l.remove();
       if (TK) { try { nhanVe(await goi('/xoa', {})); TD.cho = []; } catch (e) { bao('Chưa kết nối được nên chưa xoá. Em thử lại sau nhé!'); return; } }
       else { TD.den = {}; TD.duong = []; }
@@ -955,7 +1253,6 @@ function moHoChieu() {
   });
 }
 
-addEventListener('pointerdown', () => AM.nen(), { once: true });
 thanhTren(); moDau(); dongBo();
 
 })();

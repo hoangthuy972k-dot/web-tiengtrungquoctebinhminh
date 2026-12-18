@@ -11,7 +11,7 @@ const anh = web => Object.fromEntries(ds.map(a => [a.id, {
   src: web ? '/images/ho-chieu/' + a.id + '.jpg' : 'data:image/jpeg;base64,' + fs.readFileSync(path.join(PUB, 'images/ho-chieu', a.id + '.jpg')).toString('base64'),
   alt: a.alt, tg: a.tg, gp: a.gp, trang: a.trang.split('?')[0]
 }]));
-const js = web => [`const WEB = ${web};`, doc('ban-do.js'), doc('du-lieu.js'), 'const ANH = ' + JSON.stringify(anh(web)) + ';', doc('tu-dien.js'), doc('canh-noi.js'), doc('tro-choi.js'), doc('app.js')].join('\n');
+const js = web => [`const WEB = ${web};`, doc('ban-do.js'), doc('du-lieu.js'), doc('de-bai.js'), doc('phim.js'), doc('nhan-vat.js'), 'const ANH = ' + JSON.stringify(anh(web)) + ';', doc('tu-dien.js'), doc('canh-noi.js'), doc('tro-choi.js'), doc('nhac.js'), doc('app.js')].join('\n');
 const FONT = 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Noto+Serif+SC:wght@600;700&display=swap';
 const MO = 'Cầm hộ chiếu đi khắp Trung Quốc trên bản đồ: ngắm cảnh, nếm món ngon, học từ mới, chơi thử thách riêng của từng thành phố rồi đóng dấu.';
 const THAN = '<div id="app"><header class="tren"></header><main></main></div>';
@@ -19,8 +19,8 @@ const THAN = '<div id="app"><header class="tren"></header><main></main></div>';
 // --- 0. kiem: chu Han nao trong noi dung / cau do chua co phien am trong tu-dien.js
 {
   const { tach } = new Function(doc('du-lieu.js') + doc('tu-dien.js') + '\nreturn { tach };')(), thieu = new Set();
-  const chuoi = (doc('du-lieu.js').split('// Ten 31 tinh')[0] + doc('tro-choi.js')).replace(/^\s*\/\/.*$/gm, '').match(/(['"`])(?:(?!\1).)*[一-龥](?:(?!\1).)*\1/g) || [];
-  chuoi.forEach(s => tach(s.slice(1, -1)).forEach(x => x.la && !'冫令氵可火丁土成雨彐骨'.includes(x.w) && thieu.add(x.w + ' (' + s.slice(0, 40) + ')')));
+  const chuoi = (doc('du-lieu.js').split('// Ten 31 tinh')[0] + doc('tro-choi.js') + doc('de-bai.js').split('// ---------- QUA')[0] + doc('phim.js').replace(/tg: '[^']*'/g, '')).replace(/^\s*\/\/.*$/gm, '').match(/(['"`])(?:(?!\1).)*[一-龥](?:(?!\1).)*\1/g) || [];
+  chuoi.forEach(s => tach(s.slice(1, -1)).forEach(x => x.la && !'冫令氵可火丁土成雨彐骨胡每少田'.includes(x.w) && thieu.add(x.w + ' (' + s.slice(0, 40) + ')')));
   if (thieu.size) console.log('CHUA CO PHIEN AM:', [...thieu].join(' | '));
 }
 

@@ -20,12 +20,7 @@ const DO_AN = {
 const CHOI = {
   // ---------- Bac Kinh: xep gach thanh cau ----------
   bj(o, k) {
-    const cau = [
-      [['我', '想', '去', '长城'], 'Mình muốn đi Trường Thành.'],
-      [['我们', '坐', '火车', '去', '北京'], 'Chúng mình đi tàu hoả đến Bắc Kinh.'],
-      [['长城', '很长', '，', '也', '很高'], 'Trường Thành rất dài, cũng rất cao.'],
-      [['不到', '长城', '非', '好汉'], 'Chưa đến Trường Thành thì chưa phải hảo hán.']
-    ];
+    const cau = rut('bj');
     o.innerHTML = '<div class="de"><p class="de-vi"></p></div><div class="tuong" aria-live="polite"></div><div class="gach"></div>';
     const tuong = $c(o, '.tuong'), gach = $c(o, '.gach');
     let i = 0;
@@ -55,13 +50,7 @@ const CHOI = {
 
   // ---------- Thuong Hai: doc chi duong tau dien ngam ----------
   sh(o, k) {
-    const vong = tron([
-      ['往东坐两站。', [2, 0], 'Đi về phía đông 2 ga.'],
-      ['往北坐一站。', [0, -1], 'Đi về phía bắc 1 ga.'],
-      ['先往西坐三站，再往东坐一站。', [-2, 0], 'Trước đi tây 3 ga, rồi đi đông 1 ga.'],
-      ['先往南坐两站，再往北坐三站。', [0, -1], 'Trước đi nam 2 ga, rồi đi bắc 3 ga.'],
-      ['先往东坐一站，再回人民广场，然后往南坐两站。', [0, 2], 'Đi đông 1 ga, quay lại Quảng trường Nhân dân, rồi đi nam 2 ga.']
-    ]);
+    const vong = rut('sh');
     const ga = []; for (let x = -3; x <= 3; x++) ga.push([x, 0]); for (let y = -2; y <= 2; y++) if (y) ga.push([0, y]);
     const P = ([x, y]) => [300 + x * 84, 165 + y * 62];
     o.innerHTML = `<div class="de"><p class="de-zh"></p></div>
@@ -100,7 +89,7 @@ const CHOI = {
       ngua: '<path fill="#a87c52" d="M186 214v-40c-8-6-10-18-6-28 6-12 18-18 36-18l14-28 10-12 4 12 16 10-6 14-18 4-4 24c2 10 0 18-4 22v40h-12v-32h-20v32z"/><path fill="#6b4c30" d="M228 100l10-12-2 24-10 22-8-4zM180 150c-10 8-10 24-8 40 6-8 8-20 12-30z"/><circle cx="246" cy="106" r="2.500" fill="#3a2616"/>'
     };
     const viewer = { dau: '70 10 60 98', tay: '30 92 140 75', chan: '54 166 92 64', kiem: '126 42 56 124', than: '50 92 100 88', ngua: '166 82 100 138' };
-    const hoi = tron([['dau', '我的头在哪儿？', 'Đầu của ta đâu rồi?'], ['tay', '没有手，我怎么拿东西？', 'Không có tay, ta cầm đồ thế nào?'], ['chan', '没有脚，我不能走路。', 'Không có chân, ta không đi được.'], ['kiem', '请给我一把剑。', 'Xin đưa ta một thanh kiếm.'], ['than', '我没有身体，真冷啊！', 'Ta không có thân, lạnh quá!'], ['ngua', '我的好朋友是一匹马。', 'Bạn thân của ta là một con ngựa.']]);
+    const hoi = tron(Object.entries(DE.xa.ds).map(([m, a]) => [m, ...tron(a)[0]]));
     o.innerHTML = `<div class="ham"><svg viewBox="0 0 290 240" class="tuong-xa">${['ngua', 'chan', 'than', 'tay', 'dau', 'kiem'].map(m => `<g class="manh" data-m="${m}">${M[m]}</g>`).join('')}</svg><div class="noi"><p class="de-zh"></p></div></div><div class="khay"></div>`;
     let i = 0;
     const khay = $c(o, '.khay');
@@ -122,11 +111,7 @@ const CHOI = {
 
   // ---------- Thanh Do: gau truc hung do ----------
   cd(o, k) {
-    const L = [
-      ['吃的', [['米饭', 1, 'cơm'], ['椅子', 0, 'cái ghế'], ['苹果', 1, 'quả táo'], ['面条', 1, 'mì sợi'], ['手机', 0, 'điện thoại']]],
-      ['喝的', [['水', 1, 'nước'], ['书', 0, 'sách'], ['牛奶', 1, 'sữa'], ['茶', 1, 'trà'], ['衣服', 0, 'quần áo']]],
-      ['动物', [['猫', 1, 'mèo'], ['电脑', 0, 'máy tính'], ['鸟', 1, 'chim'], ['狗', 1, 'chó'], ['杯子', 0, 'cái cốc']]]
-    ];
+    const L = rut('cd');
     const ds = L.flatMap(([loai, a]) => tron(a).map(x => [loai, ...x]));
     o.innerHTML = `<div class="de"><p class="de-zh">${chuCau('熊猫要')}<b class="loai"></b></p></div>
       <div class="rung" tabindex="0" aria-label="Chạm làn để di chuyển gấu trúc"><i></i><i></i><i></i><div class="roi"></div><div class="gau"><svg viewBox="0 0 64 64">${HINH.cd}</svg><span class="ro"></span></div><p class="hien"></p></div>
@@ -163,12 +148,7 @@ const CHOI = {
 
   // ---------- Trung Khanh: goi mon lau ----------
   cq(o, k) {
-    const don = [
-      ['我要两块豆腐和一条鱼。', { dou: 2, yu: 1 }, 'Tôi muốn 2 miếng đậu phụ và 1 con cá.'],
-      ['请给我三个鸡蛋、一棵白菜。', { dan: 3, cai: 1 }, 'Cho tôi 3 quả trứng, 1 cây cải thảo.'],
-      ['我不吃鱼。来两个土豆、一个辣椒。', { tu: 2, la: 1 }, 'Tôi không ăn cá. Cho 2 củ khoai tây, 1 quả ớt.'],
-      ['来四片牛肉、一块豆腐，不要辣椒！', { niu: 4, dou: 1 }, 'Cho 4 lát thịt bò, 1 miếng đậu phụ, không lấy ớt!']
-    ];
+    const don = rut('cq');
     o.innerHTML = `<div class="de khach"><p class="de-zh"></p></div><div class="noi-lau"><div class="nuoc"></div></div>
       <div class="ban">${Object.entries(DO_AN).map(([m, [zh, h]]) => `<button data-m="${m}"><svg viewBox="0 0 48 48">${h}</svg>${chuTu(zh)}</button>`).join('')}</div>
       <div class="hai"><button class="nut phu bo">Đổ ra làm lại</button><button class="nut bung">Bưng cho khách</button></div>`;
@@ -189,17 +169,13 @@ const CHOI = {
 
   // ---------- Hang Chau: pha tra ----------
   hz(o, k) {
-    const ct = [
-      ['绿茶怕热：用八十度的水，放三克茶叶，等两分钟。', [80, 3, 2], 'Trà xanh sợ nóng: nước 80 độ, 3 gam trà, đợi 2 phút.'],
-      ['小朋友喝淡茶：七十五度的水，一克茶叶，一分钟就好。', [75, 1, 1], 'Trẻ em uống trà loãng: nước 75 độ, 1 gam trà, 1 phút là được.'],
-      ['跟第一杯一样，可是多放一克茶叶，多等一分钟。', [80, 4, 3], 'Giống chén đầu tiên (80 độ, 3 gam, 2 phút) nhưng thêm 1 gam và thêm 1 phút.']
-    ];
+    const ct = [DE.hz.dau, ...rut('hz'), DE.hz.cuoi];
     const N = [['水', '度', 60, 100, 5, 'độ'], ['茶叶', '克', 1, 6, 1, 'gam'], ['时间', '分钟', 1, 6, 1, 'phút']];
     o.innerHTML = `<div class="de"><p class="de-zh"></p></div><div class="pha"><svg viewBox="0 0 200 150" class="chen"><g class="khoi"><path d="M80 44q-9-12 0-24M100 40q-9-12 0-26M120 44q-9-12 0-24"/></g><path fill="#fff" d="M38 58h124c0 42-22 72-62 72s-62-30-62-72z"/><path class="tra" d="M46 64h108c-1 32-20 56-54 56S47 96 46 64z"/><path fill="none" stroke="#fff" stroke-width="10" d="M160 70c26-4 26 34-12 34"/><ellipse cx="100" cy="138" rx="66" ry="7" fill="#cfe9e3"/></svg>
       <div class="num">${N.map((n, j) => `<div>${chuTu(n[0])}<div><button data-j="${j}" data-d="-1" aria-label="Giảm ${n[0]}">−</button><output id="pha${j}"></output><button data-j="${j}" data-d="1" aria-label="Tăng ${n[0]}">+</button></div><small class="don">${n[3 + 2]}</small></div>`).join('')}</div></div><p class="nho nhac-hz" hidden>Nhắc lại chén thứ nhất: nước 80 độ, 3 gam trà, đợi 2 phút.</p><div class="hai"><button class="nut">Mời khách uống</button></div>`;
     let i = 0, v = [90, 2, 4], khoa = false, loi = 0;
     const veV = () => { v.forEach((x, j) => $c(o, '#pha' + j).textContent = x); const d = Math.min(1, v[1] * (v[2] + 2) / 34); $c(o, '.tra').style.fill = `hsl(${78 - d * 34} ${50 + d * 26}% ${80 - d * 36}%)`; $c(o, '.khoi').style.opacity = (v[0] - 50) / 50; };
-    const ve = () => { k.buoc(i, ct.length); khoa = false; loi = 0; v = [90, 2, 4]; veV(); deZh(o, ct[i][0]); $c(o, '.nhac-hz').hidden = i !== 2; };
+    const ve = () => { k.buoc(i, ct.length); khoa = false; loi = 0; v = [90, 2, 4]; veV(); deZh(o, ct[i][0]); $c(o, '.nhac-hz').hidden = i !== ct.length - 1; };
     $c(o, '.num').onclick = e => { const b = e.target.closest('button'); if (!b || khoa) return; const j = +b.dataset.j, n = N[j]; v[j] = Math.max(n[2], Math.min(n[3], v[j] + b.dataset.d * n[4])); AM.bam(); veV(); };
     $c(o, '.hai button').onclick = () => {
       if (khoa) return; const [cau, d, vi] = ct[i], sai = d.map((x, j) => x !== v[j]);
@@ -212,11 +188,7 @@ const CHOI = {
 
   // ---------- Que Lam: cheo be ----------
   gl(o, k) {
-    const bien = tron([
-      ['往左走！', 'L', 'Đi sang trái!'], ['一直往前走！', 'U', 'Cứ đi thẳng!'], ['停！前面有船。', 'S', 'Dừng! Phía trước có thuyền.'],
-      ['左边有石头，往右走！', 'R', 'Bên trái có đá, đi sang phải!'], ['右边和前面都有石头！', 'L', 'Bên phải và phía trước đều có đá!'],
-      ['左边和右边都有石头！', 'U', 'Bên trái và bên phải đều có đá!'], ['左边和前面都有石头！', 'R', 'Bên trái và phía trước đều có đá!'], ['水牛在过河，等一下！', 'S', 'Trâu đang qua sông, đợi một chút!']
-    ]);
+    const bien = rut('gl');
     o.innerHTML = `<div class="de bien"><p class="de-zh"></p><div class="gio"><i></i></div></div>
       <div class="song"><svg viewBox="0 0 600 250" preserveAspectRatio="xMidYMid slice"><path fill="#bfe8ee" d="M0 0h600v250H0z"/><path fill="#7fb9a5" d="M0 120c20-70 40-90 60-90s36 40 50 80c12-50 30-84 54-84s40 50 56 90c20-30 34-44 50-44s30 20 44 44c16-60 34-94 60-94s42 50 56 92c14-40 26-60 46-60s40 40 60 66h64v30H0z"/><path fill="#3e8d74" d="M0 130c30-50 50-62 70-62s34 30 48 62zM430 130c18-60 42-84 66-84s50 34 70 84zM240 130c10-24 24-34 38-34s30 12 40 34z"/><path fill="#55aebf" d="M0 126h600v124H0z"/><path class="song-nuoc" stroke="#d6f3f6" stroke-width="3" stroke-linecap="round" d="M40 160h70M220 150h50M430 165h80M120 205h90M340 215h110M30 235h60M520 232h60M270 185h50"/>
       <g class="be"><path fill="#b9853c" d="M-62 18h124l10 10H-72z"/><path stroke="#7a5320" stroke-width="2" d="M-64 23H64"/><path fill="#2f6f8f" d="M-12-8h24l5 27h-34z"/><circle cx="0" cy="-18" r="10" fill="#f3c9a0"/><path fill="#e7c66f" d="M-24-20 0-38l24 18z"/><path stroke="#6b4a1c" stroke-width="4" stroke-linecap="round" d="M14-4 46 34"/></g></svg></div>
@@ -240,18 +212,13 @@ const CHOI = {
 
   // ---------- Van Nam: cho hoa ----------
   yn(o, k) {
-    const hoa = m => `<g fill="${m}"><circle cx="24" cy="12" r="8"/><circle cx="35" cy="20" r="8"/><circle cx="31" cy="32" r="8"/><circle cx="17" cy="32" r="8"/><circle cx="13" cy="20" r="8"/></g><circle cx="24" cy="23" r="7" fill="#ffd257"/>`;
-    const mua = [
-      ['玫瑰十块钱一把，我要三把。', 30, 'Hoa hồng 10 tệ một bó, mình lấy 3 bó. 10 × 3 = 30', '#e2336b'],
-      ['这种花八块钱一朵，买四朵。', 32, 'Loại hoa này 8 tệ một bông, mua 4 bông. 8 × 4 = 32', '#f29a1f'],
-      ['一把玫瑰十五块，一朵白花六块，一共多少钱？', 21, 'Một bó hồng 15 tệ, một bông hoa trắng 6 tệ. 15 + 6 = 21', '#b9a6f0'],
-      ['两把花五十块，今天便宜四块。', 46, 'Hai bó hoa 50 tệ, hôm nay rẻ hơn 4 tệ. 50 − 4 = 46', '#d6418f']
-    ];
+    const hoa = m => `<g fill="${m}" stroke="#0002"><circle cx="24" cy="12" r="8"/><circle cx="35" cy="20" r="8"/><circle cx="31" cy="32" r="8"/><circle cx="17" cy="32" r="8"/><circle cx="13" cy="20" r="8"/></g><circle cx="24" cy="23" r="7" fill="#ffd257"/>`;
+    const mua = rut('yn');
     o.innerHTML = `<div class="de khach"><p class="de-zh"></p></div><div class="quay"><div class="gio-hoa"></div><div class="tra-tien"><span>Em đưa</span><b id="tongTien">0</b><span>tệ</span></div></div>
       <div class="tien">${[1, 5, 10, 20].map(n => `<button data-n="${n}" style="--m:${{ 1: '#6fa36f', 5: '#8d6cc0', 10: '#3f7fc0', 20: '#b8863b' }[n]}"><b>${n}</b><span class="zh">元</span></button>`).join('')}</div>
       <div class="hai"><button class="nut phu bo">Lấy lại tiền</button><button class="nut tra">Trả tiền</button></div>`;
     let i = 0, t = 0, loi = 0, khoa = false; const veT = () => $c(o, '#tongTien').textContent = t;
-    const ve = () => { k.buoc(i, mua.length); t = 0; loi = 0; khoa = false; veT(); deZh(o, mua[i][0]); $c(o, '.gio-hoa').innerHTML = [0, 1, 2, 3, 4].map(j => `<svg viewBox="0 0 48 60" style="--j:${j}"><path d="M24 30v28" stroke="#3d9a56" stroke-width="4"/>${hoa(i === 2 && j % 2 ? '#ffffff' : mua[i][3])}</svg>`).join(''); };
+    const ve = () => { k.buoc(i, mua.length); t = 0; loi = 0; khoa = false; veT(); deZh(o, mua[i][0]); $c(o, '.gio-hoa').innerHTML = [0, 1, 2, 3, 4].map(j => `<svg viewBox="0 0 48 60" style="--j:${j}"><path d="M24 30v28" stroke="#3d9a56" stroke-width="4"/>${hoa(j % 2 && mua[i][4] || mua[i][3])}</svg>`).join(''); };
     $c(o, '.tien').onclick = e => { const b = e.target.closest('button'); if (!b || khoa || t + +b.dataset.n > 99) return; t += +b.dataset.n; AM.xu(); veT(); };
     $c(o, '.bo').onclick = () => { if (!khoa) { t = 0; veT(); AM.bam(); } };
     $c(o, '.tra').onclick = () => {
@@ -265,7 +232,7 @@ const CHOI = {
 
   // ---------- Cap Nhi Tan: tac chu bang ----------
   hb(o, k) {
-    const chu = tron([['冷', '冫', '令', 'lạnh', 0, 'Lạnh như băng.'], ['河', '氵', '可', 'sông', 0, 'Sông thì đầy nước.'], ['灯', '火', '丁', 'đèn', 0, 'Ngày xưa đèn thắp bằng lửa.'], ['城', '土', '成', 'thành phố', 0, 'Tường thành xưa đắp bằng đất.'], ['雪', '雨', '彐', 'tuyết', 1, 'Tuyết cũng từ trên trời rơi xuống như mưa.'], ['冰', '冫', '水', 'băng', 0, 'Nước gặp lạnh thì thành băng.'], ['滑', '氵', '骨', 'trơn', 0, 'Sàn có nước thì rất trơn.']]);
+    const chu = rut('hb');
     const bo = [['冫', 'băng'], ['氵', 'nước'], ['火', 'lửa'], ['土', 'đất'], ['雨', 'mưa']];
     o.innerHTML = `<div class="de"><p class="de-vi"></p></div><div class="dem-tuyet"><div class="khoi-bang"></div></div><div class="duc">${bo.map(b => `<button data-b="${b[0]}"><span class="zh">${b[0]}</span><small>bộ ${b[1]}</small></button>`).join('')}</div>`;
     let i = 0, loi = 0, khoa = false; const kb = $c(o, '.khoi-bang');
@@ -281,7 +248,7 @@ const CHOI = {
 
   // ---------- Quang Chau: lat long diem tam ----------
   gz(o, k) {
-    const cap = [['虾饺', 'há cảo tôm'], ['烧卖', 'xíu mại'], ['叉烧包', 'bánh bao xá xíu'], ['肠粉', 'bánh cuốn'], ['蛋挞', 'tart trứng'], ['早茶', 'trà sáng']];
+    const cap = rut('gz');
     const the = tron(cap.flatMap(([a, b], j) => [[j, a, 1], [j, b, 0]]));
     o.innerHTML = `<p class="nho giua" role="status">Mở hai lồng: một chữ Hán, một nghĩa tiếng Việt.</p><div class="long">${the.map((t, j) => `<button data-i="${j}" aria-label="Lồng hấp ${j + 1}"><span class="nap"></span><span class="ruot${t[2] ? ' han' : ''}" data-r="${t[1]}">${t[2] ? chuTu(t[1]) : t[1]}</span></button>`).join('')}</div>`;
     let mo = [], xong = 0, khoa = false; const thay = new Set(); k.buoc(0, cap.length);

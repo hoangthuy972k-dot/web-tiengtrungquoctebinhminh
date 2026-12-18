@@ -1,0 +1,544 @@
+{
+ "khoiDong": {
+  "de": "Bài 3 kể chuyện tìm nhà mới và chuyển nhà. Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+  "goiY": "chọn từ mới đúng cho mỗi ảnh",
+  "nhanTen": "Từ mới",
+  "khen": "🎉 Đúng hết! Nhà mới của em đủ đồ rồi đấy.",
+  "mon": [
+   {
+    "anh": "kong-tiao",
+    "ten": "空调",
+    "giai": "Máy lạnh treo tường — 空调 kōngtiáo. Trời nóng thì 开空调."
+   },
+   {
+    "anh": "bing-xiang",
+    "ten": "冰箱",
+    "giai": "Tủ lạnh mở cửa, bên trong có táo, cà rốt — 冰箱 bīngxiāng. Bài khoá: 冰箱是新买的。"
+   },
+   {
+    "anh": "xi-yi-ji",
+    "ten": "洗衣机",
+    "giai": "Máy giặt cửa trước — 洗衣机 xǐyījī (洗 giặt + 衣 áo + 机 máy)."
+   },
+   {
+    "anh": "hua-yuan",
+    "ten": "花园",
+    "giai": "Khoảnh vườn có luống hoa cạnh nhà — 花园 huāyuán. Căn nhà tầng một trong bài 带一个小花园."
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "tu": [
+    "换",
+    "房子"
+   ],
+   "cum": {
+    "换": [
+     "换衣服",
+     "换一个"
+    ],
+    "房子": [
+     "新房子",
+     "找房子"
+    ]
+   },
+   "vd": {
+    "换": [
+     "这件衣服太小了，我想换一件大一点儿的。"
+    ],
+    "房子": [
+     "这个房子离地铁站很近。",
+     [
+      "妈妈想找一个带花园的房子。",
+      "Mẹ muốn tìm một căn nhà có vườn."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "小区",
+    "环境"
+   ],
+   "anh": [
+    {
+     "anh": "xiao-qu",
+     "chu": "小区"
+    }
+   ],
+   "cum": {
+    "小区": [
+     "小区里",
+     "小区门口"
+    ],
+    "环境": [
+     "学习环境",
+     "工作环境"
+    ]
+   },
+   "vd": {
+    "小区": [
+     "我们小区里有一个大超市。",
+     [
+      "小区门口有一个公交车站，很方便。",
+      "Trước cổng khu nhà có một bến xe buýt, rất tiện."
+     ]
+    ],
+    "环境": [
+     "我们学校的学习环境非常好。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "咱们",
+    "挺"
+   ],
+   "cum": {
+    "咱们": [
+     "咱们家",
+     "咱们一起"
+    ],
+    "挺": [
+     "挺不错的",
+     "挺忙的"
+    ]
+   },
+   "vd": {
+    "咱们": [
+     "咱们一起去超市买东西吧。"
+    ],
+    "挺": [
+     "这家饭馆的菜挺好吃的。",
+     [
+      "你的新同学挺热情的。",
+      "Bạn học mới của cậu khá nhiệt tình đấy."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "听说",
+    "初中"
+   ],
+   "cum": {
+    "听说": [
+     "听说过",
+     "听朋友说"
+    ],
+    "初中": [
+     "上初中",
+     "初中的时候"
+    ]
+   },
+   "vd": {
+    "听说": [
+     "听说明天要下雨。"
+    ],
+    "初中": [
+     "我妹妹今年上初中了。",
+     [
+      "初中的时候，我的头发很短。",
+      "Hồi cấp hai, tóc tôi rất ngắn."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "空调",
+    "洗衣机"
+   ],
+   "anh": [
+    {
+     "anh": "kong-tiao",
+     "chu": "空调"
+    },
+    {
+     "anh": "xi-yi-ji",
+     "chu": "洗衣机"
+    }
+   ],
+   "cum": {
+    "空调": [
+     "开空调",
+     "空调坏了"
+    ],
+    "洗衣机": [
+     "用洗衣机",
+     "新洗衣机"
+    ]
+   },
+   "vd": {
+    "空调": [
+     "天气太热了，开空调吧。"
+    ],
+    "洗衣机": [
+     "我家的洗衣机是新买的。",
+     [
+      "这件衣服不能用洗衣机洗。",
+      "Cái áo này không giặt bằng máy được."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "层",
+    "花园"
+   ],
+   "anh": [
+    {
+     "anh": "hua-yuan",
+     "chu": "小花园"
+    }
+   ],
+   "cum": {
+    "层": [
+     "几层",
+     "二十层"
+    ],
+    "花园": [
+     "小花园",
+     "花园里"
+    ]
+   },
+   "vd": {
+    "层": [
+     "我家住在十二层。",
+     [
+      "服务台在一层，你下去问问吧。",
+      "Quầy phục vụ ở tầng một, bạn xuống hỏi thử xem."
+     ]
+    ],
+    "花园": [
+     "我们家的花园里有很多花。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "灯",
+    "关"
+   ],
+   "anh": [
+    {
+     "anh": "deng",
+     "chu": "开灯"
+    }
+   ],
+   "cum": {
+    "灯": [
+     "开灯",
+     "灯坏了"
+    ],
+    "关": [
+     "关门",
+     "关手机"
+    ]
+   },
+   "vd": {
+    "灯": [
+     "房间里太黑了，开灯吧。"
+    ],
+    "关": [
+     "太冷了，请关一下门。",
+     [
+      "走的时候别忘了关灯。",
+      "Lúc đi đừng quên tắt đèn."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "冰箱"
+   ],
+   "anh": [
+    {
+     "anh": "bing-xiang",
+     "chu": "冰箱里"
+    }
+   ],
+   "cum": {
+    "冰箱": [
+     "冰箱里",
+     "新冰箱"
+    ]
+   },
+   "vd": {
+    "冰箱": [
+     "冰箱里还有牛奶和鸡蛋。",
+     [
+      "我买的饮料都放在冰箱里了。",
+      "Đồ uống tôi mua đều để trong tủ lạnh rồi."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "卫生间",
+    "打扫"
+   ],
+   "cum": {
+    "卫生间": [
+     "去卫生间",
+     "两个卫生间"
+    ],
+    "打扫": [
+     "打扫房间",
+     "打扫好了"
+    ]
+   },
+   "vd": {
+    "卫生间": [
+     "请问，卫生间在哪儿？"
+    ],
+    "打扫": [
+     "星期六我和妈妈一起打扫房间。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "搬家",
+    "搬"
+   ],
+   "cum": {
+    "搬家": [
+     "搬家公司",
+     "要搬家了"
+    ],
+    "搬": [
+     "搬东西",
+     "搬桌子"
+    ]
+   },
+   "vd": {
+    "搬家": [
+     "我下个月要搬家了。",
+     [
+      "搬家那天，同学们都来帮忙。",
+      "Hôm chuyển nhà, các bạn cùng lớp đều đến giúp."
+     ]
+    ],
+    "搬": [
+     "这个桌子太大了，我们一起搬吧。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "纸"
+   ],
+   "anh": [
+    {
+     "anh": "zhi-xiang",
+     "chu": "纸箱"
+    }
+   ],
+   "cum": {
+    "纸": [
+     "一张纸",
+     "纸箱"
+    ]
+   },
+   "vd": {
+    "纸": [
+     "请给我一张纸。",
+     [
+      "这个纸箱很大，能放很多书。",
+      "Thùng giấy này to, đựng được nhiều sách."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "办",
+    "信用卡"
+   ],
+   "anh": [
+    {
+     "anh": "xin-yong-ka",
+     "chu": "信用卡"
+    }
+   ],
+   "cum": {
+    "办": [
+     "办事",
+     "办护照"
+    ],
+    "信用卡": [
+     "用信用卡",
+     "一张信用卡"
+    ]
+   },
+   "vd": {
+    "办": [
+     "这件事我明天去办。",
+     [
+      "出国以前，我要先去办护照。",
+      "Trước khi ra nước ngoài, tôi phải đi làm hộ chiếu đã."
+     ]
+    ],
+    "信用卡": [
+     "这儿可以用信用卡吗？"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "还",
+    "银行"
+   ],
+   "cum": {
+    "还": [
+     "还钱",
+     "还书"
+    ],
+    "银行": [
+     "去银行",
+     "银行卡"
+    ]
+   },
+   "vd": {
+    "还": [
+     "这本书明天还给你。"
+    ],
+    "银行": [
+     "我要去银行换钱。",
+     [
+      "银行就在小区旁边，走路五分钟就到。",
+      "Ngân hàng ở ngay cạnh khu nhà, đi bộ năm phút là tới."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "需要",
+    "才"
+   ],
+   "cum": {
+    "需要": [
+     "需要帮忙",
+     "需要多长时间"
+    ],
+    "才": [
+     "才起床",
+     "才能到"
+    ]
+   },
+   "vd": {
+    "需要": [
+     "你需要帮忙吗？"
+    ],
+    "才": [
+     "他十点才起床。",
+     [
+      "飞机晚上十一点才能到。",
+      "Máy bay mãi 11 giờ đêm mới tới."
+     ]
+    ]
+   }
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat",
+  "nguoi": [
+   [
+    "王一雪",
+    "刘明"
+   ],
+   [
+    "王一雪",
+    "刘明"
+   ],
+   [
+    "王一雪",
+    "刘明"
+   ],
+   [
+    "刘明",
+    "王一雪"
+   ]
+  ],
+  "anh": [
+   null,
+   null,
+   null,
+   {
+    "anh": "zhi-xiang",
+    "chu": "纸箱 — chuẩn bị chuyển nhà"
+   }
+  ]
+ },
+ "nguonAnh": [
+  {
+   "anh": "xiao-qu",
+   "tacPham": "Hanhai Qingyu 20170813",
+   "tacGia": "Windmemories",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=77562597"
+  },
+  {
+   "anh": "kong-tiao",
+   "tacPham": "Panasonic AIR CONDITIONER INDOOR UNIT CS-C10KJ2 (2)",
+   "tacGia": "Dinkun Chen",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=128450308"
+  },
+  {
+   "anh": "xi-yi-ji",
+   "tacPham": "A Washing machine IMG 3785",
+   "tacGia": "ברוך שם",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=67057296"
+  },
+  {
+   "anh": "bing-xiang",
+   "tacPham": "Open crisper drawers",
+   "tacGia": "Yoninah",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=75534871"
+  },
+  {
+   "anh": "zhi-xiang",
+   "tacPham": "Open Cardboard Moving Box (32067347137)",
+   "tacGia": "HireAHelper",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=201646356"
+  },
+  {
+   "anh": "xin-yong-ka",
+   "tacPham": "Credit-cards",
+   "tacGia": "Lotus Head",
+   "giayPhep": "CC BY-SA 2.5",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=99950"
+  },
+  {
+   "anh": "hua-yuan",
+   "tacPham": "Flower Garden (DPLA a7c8e4fbebdde9ea5d0fa811e2aa8f1c)",
+   "giayPhep": "Public domain",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=134660086"
+  },
+  {
+   "anh": "deng",
+   "tacPham": "Romantic table lamp",
+   "tacGia": "Wendy .",
+   "giayPhep": "CC BY-SA 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=95233795"
+  }
+ ]
+}

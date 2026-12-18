@@ -1,0 +1,505 @@
+{
+ "khoiDong": {
+  "de": "Bài 13 kể chuyện mời khách, đi làm khách nhà hàng xóm. Nhìn ảnh những thứ chuẩn bị khi có khách, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+  "goiY": "chọn từ mới đúng cho mỗi ảnh",
+  "nhanTen": "Từ mới",
+  "khen": "🎉 Đúng hết! Em đã sẵn sàng đón khách rồi.",
+  "mon": [
+   {
+    "anh": "li-wu",
+    "ten": "礼物",
+    "giai": "Hộp quà thắt nơ — 礼物 lǐwù. Đồng Lạc tặng Tiểu Minh: 我准备了一个小礼物，希望你喜欢！"
+   },
+   {
+    "anh": "pan-zi",
+    "ten": "盘子",
+    "giai": "Chồng đĩa trắng — 盘子 pánzi. Nhất Tuyết nói: 我去把盘子拿过来。"
+   },
+   {
+    "anh": "jiu",
+    "ten": "酒",
+    "giai": "Chai rượu vang và hai ly trên bàn tiếp khách — 酒 jiǔ (rượu). 我把饮料和酒都放进冰箱里了。"
+   },
+   {
+    "anh": "di-tu",
+    "ten": "地图",
+    "giai": "Tấm bản đồ gấp nhiều ô — 地图 dìtú. Nhà hàng xóm người Anh có một tấm 世界地图 (bản đồ thế giới)."
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "tu": [
+    "南方",
+    "北方"
+   ],
+   "cum": {
+    "南方": [
+     "南方菜",
+     "去南方旅游"
+    ],
+    "北方": [
+     "北方人",
+     "中国北方"
+    ]
+   },
+   "vd": {
+    "南方": [
+     "我是南方人，很喜欢吃鱼。"
+    ],
+    "北方": [
+     "很多北方人喜欢吃饺子。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "做法",
+    "不同"
+   ],
+   "cum": {
+    "做法": [
+     "菜的做法",
+     "新的做法"
+    ],
+    "不同": [
+     "有什么不同",
+     "不同的颜色"
+    ]
+   },
+   "vd": {
+    "做法": [
+     "这个菜的做法很简单，我教你。"
+    ],
+    "不同": [
+     "我们两个人的爱好不同。",
+     [
+      "这两件衣服的颜色不同，你喜欢哪件？",
+      "Hai cái áo này khác màu nhau, bạn thích cái nào?"
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "请客",
+    "加"
+   ],
+   "cum": {
+    "请客": [
+     "请客吃饭",
+     "在家请客"
+    ],
+    "加": [
+     "再加一个菜",
+     "加牛奶"
+    ]
+   },
+   "vd": {
+    "请客": [
+     "这次你请客，下次我请吧。",
+     [
+      "考试考得很好，今天晚上我请客！",
+      "Thi được điểm cao, tối nay mình khao!"
+     ]
+    ],
+    "加": [
+     "你的咖啡要不要加牛奶？"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "做客",
+    "客人"
+   ],
+   "cum": {
+    "做客": [
+     "来我家做客",
+     "第一次做客"
+    ],
+    "客人": [
+     "等客人",
+     "客人们"
+    ]
+   },
+   "vd": {
+    "做客": [
+     "上个星期我去朋友家做客了。"
+    ],
+    "客人": [
+     "今天晚上家里有客人，我们要早点儿回家。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "邻居",
+    "夫妻"
+   ],
+   "cum": {
+    "邻居": [
+     "新邻居",
+     "好邻居"
+    ],
+    "夫妻": [
+     "年轻夫妻",
+     "夫妻两个人"
+    ]
+   },
+   "vd": {
+    "邻居": [
+     "我的邻居是一位老师，人很热情。",
+     [
+      "新邻居刚来，我们去问问他们需要什么吧。",
+      "Hàng xóm mới vừa chuyển đến, mình sang hỏi xem họ cần gì nhé."
+     ]
+    ],
+    "夫妻": [
+     "他们夫妻两个人都是医生。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "放",
+    "酒"
+   ],
+   "anh": [
+    {
+     "anh": "jiu",
+     "chu": "一瓶酒和两个杯子"
+    }
+   ],
+   "cum": {
+    "放": [
+     "放进冰箱",
+     "放好"
+    ],
+    "酒": [
+     "喝酒",
+     "一杯酒"
+    ]
+   },
+   "vd": {
+    "放": [
+     [
+      "冰箱里放着很多水果。",
+      "Trong tủ lạnh để rất nhiều hoa quả."
+     ]
+    ],
+    "酒": [
+     "他不喝酒，只喝茶。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "放心",
+    "的话"
+   ],
+   "cum": {
+    "放心": [
+     "不放心",
+     "让妈妈放心"
+    ],
+    "的话": [
+     "有时间的话",
+     "如果……的话"
+    ]
+   },
+   "vd": {
+    "放心": [
+     "我到了就给你打电话，你放心吧。"
+    ],
+    "的话": [
+     "明天下雨的话，我们就不去了。",
+     [
+      "你不忙的话，来我家吃饭吧。",
+      "Nếu bạn không bận thì qua nhà mình ăn cơm nhé."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "晚会",
+    "礼物"
+   ],
+   "anh": [
+    {
+     "anh": "li-wu",
+     "chu": "生日礼物"
+    }
+   ],
+   "cum": {
+    "晚会": [
+     "生日晚会",
+     "新年晚会"
+    ],
+    "礼物": [
+     "送礼物",
+     "小礼物"
+    ]
+   },
+   "vd": {
+    "晚会": [
+     "新年晚会你参加吗？"
+    ],
+    "礼物": [
+     "你去朋友家做客会带什么礼物？",
+     [
+      "这是我给你准备的生日礼物，快打开看看。",
+      "Đây là quà sinh nhật mình chuẩn bị cho bạn, mở ra xem đi."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "来自",
+    "画家"
+   ],
+   "cum": {
+    "来自": [
+     "来自中国",
+     "来自北京"
+    ],
+    "画家": [
+     "一名画家",
+     "中国画家"
+    ]
+   },
+   "vd": {
+    "来自": [
+     "我来自越南，是一名学生。"
+    ],
+    "画家": [
+     "我姐姐是画家，她画的画很漂亮。",
+     [
+      "这位画家来自南方，他画的花特别漂亮。",
+      "Vị hoạ sĩ này đến từ miền Nam, hoa ông ấy vẽ đẹp vô cùng."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "盘子"
+   ],
+   "anh": [
+    {
+     "anh": "pan-zi",
+     "chu": "盘子"
+    }
+   ],
+   "cum": {
+    "盘子": [
+     "拿盘子",
+     "盘子里"
+    ]
+   },
+   "vd": {
+    "盘子": [
+     "桌子上有五个盘子。",
+     [
+      "吃完饭，我来洗盘子吧。",
+      "Ăn xong để mình rửa bát đĩa cho."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "一边",
+    "聊天儿"
+   ],
+   "cum": {
+    "一边": [
+     "一边吃一边聊",
+     "一边走一边说"
+    ],
+    "聊天儿": [
+     "跟朋友聊天儿",
+     "聊了一会儿"
+    ]
+   },
+   "vd": {
+    "一边": [
+     "我喜欢一边跑步，一边听音乐。"
+    ],
+    "聊天儿": [
+     "晚上我常在网上跟朋友聊天儿。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "地图",
+    "点"
+   ],
+   "anh": [
+    {
+     "anh": "di-tu",
+     "chu": "一张地图"
+    }
+   ],
+   "cum": {
+    "地图": [
+     "世界地图",
+     "看地图"
+    ],
+    "点": [
+     "红点",
+     "很多小点"
+    ]
+   },
+   "vd": {
+    "地图": [
+     "你可以在手机上看地图。"
+    ],
+    "点": [
+     "你的白衣服上有一个黑点。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "东方",
+    "文化"
+   ],
+   "cum": {
+    "东方": [
+     "东方文化",
+     "东方人"
+    ],
+    "文化": [
+     "中国文化",
+     "文化不同"
+    ]
+   },
+   "vd": {
+    "东方": [
+     "太阳每天从东方出来。"
+    ],
+    "文化": [
+     "我对中国文化很感兴趣。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "感到",
+    "直到"
+   ],
+   "cum": {
+    "感到": [
+     "感到很高兴",
+     "感到不习惯"
+    ],
+    "直到": [
+     "直到现在",
+     "直到晚上"
+    ]
+   },
+   "vd": {
+    "感到": [
+     "能来中国学习，我感到很高兴。"
+    ],
+    "直到": [
+     "直到现在我还没吃晚饭。",
+     [
+      "他每天学习，直到晚上十二点才睡觉。",
+      "Ngày nào anh ấy cũng học, mãi đến mười hai giờ đêm mới đi ngủ."
+     ]
+    ]
+   }
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat",
+  "nguoi": [
+   [
+    "杨同乐",
+    "王一雪",
+    {
+     "ten": "同事",
+     "anh": "vai-ban-nam"
+    }
+   ],
+   [
+    "王一雪",
+    "刘明"
+   ],
+   [
+    "王一雪",
+    "杨同乐",
+    "刘小明"
+   ],
+   [
+    "王一雪"
+   ]
+  ],
+  "anh": [
+   {
+    "anh": "fan-guan",
+    "chu": "在饭馆"
+   },
+   null,
+   null,
+   {
+    "anh": "/images/truc-quan/hsk3v3/bai-1/ri-ji.webp",
+    "chu": "Nhất Tuyết viết nhật ký"
+   }
+  ]
+ },
+ "nguonAnh": [
+  {
+   "anh": "li-wu",
+   "tacPham": "David Everett Strickler 2016 (Unsplash)",
+   "tacGia": "David Everett Strickler",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=62240577"
+  },
+  {
+   "anh": "pan-zi",
+   "tacPham": "Stack of dinner plates",
+   "tacGia": "Santeri Viinamäki",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=50304375"
+  },
+  {
+   "anh": "jiu",
+   "tacPham": "After Work Drink (Unsplash)",
+   "tacGia": "Guillermo Nolasco",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=61715402"
+  },
+  {
+   "anh": "di-tu",
+   "tacPham": "1877 Vuillemin Folding Pocket Map of Paris, France - Geographicus - Paris-vuillemin-1877",
+   "tacGia": "Vuillemin (Geographicus Rare Antique Maps)",
+   "giayPhep": "Public domain",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=14634393"
+  },
+  {
+   "anh": "fan-guan",
+   "tacPham": "2011.10.17.090653 Tables restaurant Calle Defensa Monserrat Buenos Aires",
+   "tacGia": "Hermann Luyken",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=17864161"
+  },
+  {
+   "anh": "/images/truc-quan/hsk3v3/bai-1/ri-ji.webp",
+   "tacPham": "Person writing in notebook while using laptop at a modern workspace",
+   "tacGia": "Shixart1985",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=186624327"
+  }
+ ]
+}

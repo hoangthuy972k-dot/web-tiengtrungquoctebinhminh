@@ -1,0 +1,568 @@
+{
+ "khoiDong": {
+  "de": "Bài 10 nói về chuyện học ở trường: ghi chép, làm bài, hỏi thầy cô. Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+  "goiY": "chọn từ mới đúng cho mỗi ảnh",
+  "nhanTen": "Từ mới",
+  "khen": "🎉 Đúng hết! Em đã sẵn sàng vào lớp rồi.",
+  "mon": [
+   {
+    "anh": "/images/truc-quan/hsk1v3/bai-1/bang-den.webp",
+    "ten": "黑板",
+    "giai": "Tấm bảng đen viết đầy chữ phấn — 黑板 hēibǎn. Tiểu Tuyết nói: 老师写在黑板上的题都很重要。"
+   },
+   {
+    "anh": "bi-ji",
+    "ten": "笔记",
+    "giai": "Những trang vở ghi chép chi chít chữ — 笔记 bǐjì. Muốn học tốt thì 认真听课，认真记笔记。"
+   },
+   {
+    "anh": "shu-xue",
+    "ten": "数学",
+    "giai": "Bút chì, giấy kẻ ô và máy tính bỏ túi — đồ dùng học môn Toán, 数学 shùxué."
+   },
+   {
+    "anh": "ban-gong-shi",
+    "ten": "办公室",
+    "giai": "Căn phòng có bàn làm việc, ghế xoay — 办公室 bàngōngshì. Không hiểu bài thì 去办公室问问李老师。"
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "tu": [
+    "数学",
+    "历史"
+   ],
+   "anh": [
+    {
+     "anh": "shu-xue",
+     "chu": "做数学题"
+    }
+   ],
+   "cum": {
+    "数学": [
+     "数学课",
+     "数学老师"
+    ],
+    "历史": [
+     "中国历史",
+     "历史课"
+    ]
+   },
+   "vd": {
+    "数学": [
+     "我弟弟从小就喜欢数学。"
+    ],
+    "历史": [
+     "西安的历史很长。",
+     [
+      "我很喜欢上历史课，历史老师讲得很有意思。",
+      "Tôi rất thích giờ Lịch sử, thầy dạy Sử giảng rất thú vị."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "认真",
+    "努力"
+   ],
+   "cum": {
+    "认真": [
+     "认真学习",
+     "认真听"
+    ],
+    "努力": [
+     "努力学习",
+     "更努力"
+    ]
+   },
+   "vd": {
+    "认真": [
+     "他学习非常认真。"
+    ],
+    "努力": [
+     "你这么努力，成绩一定会提高的。",
+     [
+      "为了考上好大学，哥哥每天都很努力。",
+      "Để thi đỗ trường đại học tốt, ngày nào anh trai tôi cũng rất cố gắng."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "笔记",
+    "清楚"
+   ],
+   "anh": [
+    {
+     "anh": "bi-ji",
+     "chu": "上课的笔记"
+    }
+   ],
+   "cum": {
+    "笔记": [
+     "记笔记",
+     "笔记本"
+    ],
+    "清楚": [
+     "看清楚",
+     "写得很清楚"
+    ]
+   },
+   "vd": {
+    "笔记": [
+     "你的笔记能给我看看吗？",
+     [
+      "我把笔记放在桌子上了，你自己去拿吧。",
+      "Mình để vở ghi trên bàn rồi, cậu tự ra lấy nhé."
+     ]
+    ],
+    "清楚": [
+     "老师说的话我没听清楚，你能再说一遍吗？"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "黑板",
+    "讲"
+   ],
+   "anh": [
+    {
+     "anh": "/images/truc-quan/hsk1v3/bai-1/bang-den.webp",
+     "chu": "写在黑板上"
+    }
+   ],
+   "cum": {
+    "黑板": [
+     "写在黑板上",
+     "看黑板"
+    ],
+    "讲": [
+     "讲课",
+     "给学生讲"
+    ]
+   },
+   "vd": {
+    "黑板": [
+     "请大家看黑板。",
+     [
+      "黑板上的字太小了，我看不清楚。",
+      "Chữ trên bảng nhỏ quá, tôi nhìn không rõ."
+     ]
+    ],
+    "讲": [
+     "李老师讲课讲得很清楚。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "作业",
+    "复习"
+   ],
+   "anh": [
+    {
+     "anh": "fu-xi",
+     "chu": "复习"
+    }
+   ],
+   "cum": {
+    "作业": [
+     "写作业",
+     "数学作业"
+    ],
+    "复习": [
+     "好好复习",
+     "复习一下"
+    ]
+   },
+   "vd": {
+    "作业": [
+     "今天的作业不多，我已经写完了。",
+     [
+      "做完作业以后，我们一起去打篮球吧。",
+      "Làm xong bài tập rồi, chúng mình cùng đi chơi bóng rổ nhé."
+     ]
+    ],
+    "复习": [
+     "明天有考试，今天晚上我要好好复习。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "提高",
+    "差"
+   ],
+   "cum": {
+    "提高": [
+     "提高成绩",
+     "提高水平"
+    ],
+    "差": [
+     "考得很差",
+     "差五分八点"
+    ]
+   },
+   "vd": {
+    "提高": [
+     "多听多说能提高汉语水平。"
+    ],
+    "差": [
+     "现在差五分八点。",
+     [
+      "这次考得很差，下次我要更认真。",
+      "Lần này thi kém quá, lần sau mình phải nghiêm túc hơn."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "要求",
+    "难"
+   ],
+   "cum": {
+    "要求": [
+     "考试要求",
+     "老师的要求"
+    ],
+    "难": [
+     "很难",
+     "难写"
+    ]
+   },
+   "vd": {
+    "要求": [
+     "老师要求我们每天写一百个汉字。"
+    ],
+    "难": [
+     "汉字难写吗？——不太难。",
+     [
+      "这个题太难了，我想了很长时间也不会做。",
+      "Bài này khó quá, tôi nghĩ rất lâu mà vẫn không làm được."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "外语",
+    "对话"
+   ],
+   "cum": {
+    "外语": [
+     "学外语",
+     "两门外语"
+    ],
+    "对话": [
+     "用中文对话",
+     "听对话"
+    ]
+   },
+   "vd": {
+    "外语": [
+     "他会说三门外语。",
+     [
+      "我姐姐的外语水平很高。",
+      "Trình độ ngoại ngữ của chị tôi rất cao."
+     ]
+    ],
+    "对话": [
+     "你们两个人用中文对话吧。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "句",
+    "句子"
+   ],
+   "cum": {
+    "句": [
+     "一句话",
+     "几句话"
+    ],
+    "句子": [
+     "写句子",
+     "很长的句子"
+    ]
+   },
+   "vd": {
+    "句": [
+     "我想跟你说几句话。"
+    ],
+    "句子": [
+     "请用这个词说一个句子。",
+     [
+      "这个句子太长了，我读了好几遍。",
+      "Câu này dài quá, tôi đọc mấy lượt liền."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "页",
+    "遍"
+   ],
+   "cum": {
+    "页": [
+     "第五页",
+     "几页"
+    ],
+    "遍": [
+     "再说一遍",
+     "听两遍"
+    ]
+   },
+   "vd": {
+    "页": [
+     "请大家打开书，看第十页。"
+    ],
+    "遍": [
+     "这个电影很好看，我看了三遍。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "遇到",
+    "明白"
+   ],
+   "cum": {
+    "遇到": [
+     "遇到问题",
+     "遇到朋友"
+    ],
+    "明白": [
+     "听明白",
+     "不明白"
+    ]
+   },
+   "vd": {
+    "遇到": [
+     "我在路上遇到了以前的同学。",
+     [
+      "遇到不会的题，你可以去办公室问老师。",
+      "Gặp bài không biết làm, em có thể lên văn phòng hỏi thầy cô."
+     ]
+    ],
+    "明白": [
+     "老师讲得很明白，我都听懂了。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "办公室"
+   ],
+   "anh": [
+    {
+     "anh": "ban-gong-shi",
+     "chu": "办公室"
+    }
+   ],
+   "cum": {
+    "办公室": [
+     "老师办公室",
+     "去办公室"
+    ]
+   },
+   "vd": {
+    "办公室": [
+     "王老师在办公室吗？",
+     [
+      "老师的办公室在三楼，旁边是教室。",
+      "Văn phòng giáo viên ở tầng ba, bên cạnh là phòng học."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "年级",
+    "后年"
+   ],
+   "cum": {
+    "年级": [
+     "几年级",
+     "大学三年级"
+    ],
+    "后年": [
+     "后年九月",
+     "明年和后年"
+    ]
+   },
+   "vd": {
+    "年级": [
+     "你弟弟上几年级了？",
+     [
+      "我妹妹今年上小学一年级。",
+      "Em gái tôi năm nay vào lớp một."
+     ]
+    ],
+    "后年": [
+     "我后年想去中国学习。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "当然",
+    "一般"
+   ],
+   "cum": {
+    "当然": [
+     "当然可以",
+     "当然知道"
+    ],
+    "一般": [
+     "一般都",
+     "很一般"
+    ]
+   },
+   "vd": {
+    "当然": [
+     "你能来，我当然很高兴。"
+    ],
+    "一般": [
+     "我一般晚上十一点睡觉。",
+     [
+      "星期天我一般在家看书，有时候去公园。",
+      "Chủ nhật tôi thường ở nhà đọc sách, thỉnh thoảng đi công viên."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "把"
+   ],
+   "cum": {
+    "把": [
+     "把书还给我",
+     "把名字写在这儿"
+    ]
+   },
+   "vd": {
+    "把": [
+     "请把书放在桌子上。",
+     [
+      "出国的时候别忘了把护照带上。",
+      "Lúc ra nước ngoài đừng quên mang theo hộ chiếu."
+     ]
+    ]
+   }
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat",
+  "nguoi": [
+   [
+    {
+     "ten": "同学",
+     "anh": "vai-hoc-sinh"
+    },
+    "刘小雪"
+   ],
+   [
+    {
+     "ten": "同学",
+     "anh": "vai-hoc-sinh"
+    },
+    "刘小雪"
+   ],
+   [
+    {
+     "ten": "同学",
+     "anh": "vai-hoc-sinh"
+    },
+    {
+     "ten": "李老师",
+     "anh": "vai-co-giao"
+    },
+    "刘小雪"
+   ],
+   [
+    "刘小雪"
+   ]
+  ],
+  "anh": [
+   {
+    "anh": "/images/truc-quan/hsk1v3/bai-1/lop-trong.webp",
+    "chu": "在教室里"
+   },
+   null,
+   {
+    "anh": "ban-gong-shi",
+    "chu": "在李老师的办公室"
+   },
+   {
+    "anh": "dian-nao",
+    "chu": "Tiểu Tuyết viết email cho chị Gia Nguyệt"
+   }
+  ]
+ },
+ "nguonAnh": [
+  {
+   "anh": "bi-ji",
+   "tacPham": "Mathematics, Math, Lecture notes, Rostov-on-Don, Russia",
+   "tacGia": "Vyacheslav Argenberg",
+   "giayPhep": "CC BY 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=130344487"
+  },
+  {
+   "anh": "shu-xue",
+   "tacPham": "Math answers with a pen and calculator",
+   "tacGia": "Smorgasbord",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=16983735"
+  },
+  {
+   "anh": "fu-xi",
+   "tacPham": "Révision Bac",
+   "tacGia": "Turki Samia",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=45174693"
+  },
+  {
+   "anh": "ban-gong-shi",
+   "tacPham": "Michał Frąckowiak - Wikidot Offices",
+   "tacGia": "Michał Frąckowiak",
+   "giayPhep": "CC BY-SA 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=115668062"
+  },
+  {
+   "anh": "dian-nao",
+   "tacPham": "Desktop after work (Unsplash)",
+   "tacGia": "Luca Bravo lucabravo",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=61361252"
+  },
+  {
+   "anh": "/images/truc-quan/hsk1v3/bai-1/bang-den.webp",
+   "tacPham": "Mathematics (cryptography) on a blackboard",
+   "tacGia": "David Malone",
+   "giayPhep": "CC BY 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=74912011"
+  },
+  {
+   "anh": "/images/truc-quan/hsk1v3/bai-1/lop-trong.webp",
+   "tacPham": "Empty classroom views",
+   "tacGia": "Shanmughapriya200410",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=194273588"
+  }
+ ]
+}

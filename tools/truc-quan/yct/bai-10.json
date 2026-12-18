@@ -1,0 +1,207 @@
+{
+  "khoiDong": {
+    "de": "Con nhìn từng ảnh rồi chọn từ đúng nhé: đồng hồ, chú gà trống, quả bí to, mặt trời lặn.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Giỏi quá! Con chọn đúng hết rồi!",
+    "mon": [
+      {
+        "anh": "dong-ho",
+        "ten": "点",
+        "giai": "Đồng hồ treo tường: kim ngắn chỉ số mấy thì là mấy giờ — 点 diǎn là giờ."
+      },
+      {
+        "anh": "ga-trong",
+        "ten": "早上",
+        "giai": "Ò ó o! Gà trống gáy gọi mặt trời dậy — buổi sáng: 早上 zǎoshang."
+      },
+      {
+        "anh": "bi-ngo",
+        "ten": "太",
+        "giai": "Quả bí ngô to quá trời — 太大了！太 tài là quá."
+      },
+      {
+        "anh": "hoang-hon",
+        "ten": "明天见",
+        "giai": "Mặt trời lặn rồi, về nhà thôi — chào bạn: 明天见 míngtiān jiàn, mai gặp nhé!"
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "点",
+        "分"
+      ],
+      "anh": [
+        {
+          "anh": "dong-ho",
+          "chu": "点 — giờ"
+        },
+        {
+          "anh": "dong-ho-bam-giay",
+          "chu": "分 — phút"
+        }
+      ],
+      "cum": {
+        "点": [
+          [
+            "八点",
+            "8 giờ"
+          ]
+        ],
+        "分": [
+          [
+            "十分",
+            "10 phút"
+          ]
+        ]
+      },
+      "vd": {
+        "点": [
+          "现在十点。"
+        ],
+        "分": [
+          "现在七点五十分。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "现在",
+        "早上"
+      ],
+      "anh": [
+        {
+          "anh": "ga-trong",
+          "chu": "早上 — buổi sáng"
+        }
+      ],
+      "cum": {
+        "早上": [
+          [
+            "早上好",
+            "chào buổi sáng"
+          ]
+        ]
+      },
+      "vd": {
+        "现在": [
+          "现在你在哪儿？"
+        ],
+        "早上": [
+          "我早上七点去学校。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "太",
+        "了"
+      ],
+      "anh": [
+        {
+          "anh": "bi-ngo",
+          "chu": "太大了！— to quá!"
+        }
+      ],
+      "cum": {
+        "太": [
+          [
+            "太好了",
+            "tốt quá"
+          ]
+        ],
+        "了": [
+          [
+            "太大了",
+            "to quá"
+          ]
+        ]
+      },
+      "vd": {
+        "太": [
+          "你的狗太大了！"
+        ],
+        "了": [
+          "我的头发太长了！"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "明天见"
+      ],
+      "anh": [
+        {
+          "anh": "hoang-hon",
+          "chu": "明天见！— mai gặp nhé!"
+        }
+      ],
+      "vd": {
+        "明天见": [
+          "老师，明天见！"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "乐乐",
+        "妈妈"
+      ],
+      [
+        "明明",
+        "乐乐"
+      ],
+      [
+        "甜甜",
+        "明明"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "dong-ho",
+      "tacPham": "Wall clock quartz",
+      "tacGia": "Sridhar Rao",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=86451080"
+    },
+    {
+      "anh": "ga-trong",
+      "tacPham": "Orange rooster crowing",
+      "tacGia": "GrinningIodize",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=183226464"
+    },
+    {
+      "anh": "bi-ngo",
+      "tacPham": "Homegrown pumpkin spec. Small atlantic giant 90lbs",
+      "tacGia": "Ude",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=8074498"
+    },
+    {
+      "anh": "hoang-hon",
+      "tacPham": "Sunset 2007-1",
+      "tacGia": "Alvesgaspar",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=2875147"
+    },
+    {
+      "anh": "dong-ho-bam-giay",
+      "tacPham": "Ref. 913 HEUER S.A.V.I.C stopwatch",
+      "tacGia": "Ikonicstopwatch",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=99773156"
+    }
+  ]
+}

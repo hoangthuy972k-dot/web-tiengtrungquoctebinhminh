@@ -4754,11 +4754,11 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "刘明",
-    "anh": "/images/hsk4v3/nv/liuming.webp"
+    "anh": "/images/nhan-vat/liuming.svg"
    },
    {
     "ten": "王一雪",
-    "anh": "/images/hsk4v3/nv/yixue.webp"
+    "anh": "/images/nhan-vat/yixue.svg"
    }
   ],
   "preQuiz": [
@@ -4828,15 +4828,15 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "王一飞",
-    "anh": "/images/hsk4v3/nv/yifei.webp"
+    "anh": "/images/nhan-vat/yifei.svg"
    },
    {
     "ten": "陈天中",
-    "anh": "/images/hsk4v3/nv/chen.webp"
+    "anh": "/images/nhan-vat/chen.svg"
    },
    {
     "ten": "白家月",
-    "anh": "/images/hsk4v3/nv/bai.webp"
+    "anh": "/images/nhan-vat/bai.svg"
    }
   ],
   "preQuiz": [
@@ -4906,7 +4906,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -4983,7 +4983,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -6012,4 +6012,1674 @@ var writingData = {
   "zh": "自然环境和我们的生活紧密相关。我们吃的、喝的、用的，都来自自然环境。环境好，我们的生活才会更健康，而环境不好，很多问题都会出现。现在，垃圾越来越多，有的地方气温越来越高，资源也越来越少，所以保护环境意义重大。那么，我们应该怎么做呢？首先，要选择绿色出行。距离短时走路或者骑自行车，距离长时乘坐公交车或者地铁，这样不仅能节约资源，还对身体好。此外，在日常生活中要拒绝浪费，坚持一水多用、人走灯关、餐餐都“光盘”。最后，要学习垃圾分类知识，从小事做起，做好垃圾分类。保护环境是每个人的责任，不管多忙，我们说什么也得做好这些小事。让我们共同努力，让绿色生活成为我们的日常习惯！",
   "py": "Zìrán huánjìng hé wǒmen de shēnghuó jǐn mì xiāngguān. Wǒmen chī de, hē de, yòng de, dōu láizì zìrán huánjìng. Huánjìng hǎo, wǒmen de shēnghuó cái huì gèng jiànkāng, ér huánjìng bù hǎo, hěn duō wèntí dōu huì chūxiàn. Xiànzài, lājī yuèláiyuè duō, yǒude dìfang qìwēn yuèláiyuè gāo, zīyuán yě yuèláiyuè shǎo, suǒyǐ bǎohù huánjìng yìyì zhòngdà. Nàme, wǒmen yīnggāi zěnme zuò ne? Shǒuxiān, yào xuǎnzé lǜsè chūxíng. Jùlí duǎn shí zǒulù huòzhě qí zìxíngchē, jùlí cháng shí chéngzuò gōngjiāochē huòzhě dìtiě, zhèyàng bùjǐn néng jiéyuē zīyuán, hái duì shēntǐ hǎo. Cǐwài, zài rìcháng shēnghuó zhōng yào jùjué làngfèi, jiānchí yì shuǐ duō yòng, rén zǒu dēng guān, cāncan dōu “guāngpán”. Zuìhòu, yào xuéxí lājī fēnlèi zhīshi, cóng xiǎoshì zuòqǐ, zuòhǎo lājī fēnlèi. Bǎohù huánjìng shì měi gè rén de zérèn, bùguǎn duō máng, wǒmen shuō shénme yě děi zuòhǎo zhèxiē xiǎoshì. Ràng wǒmen gòngtóng nǔlì, ràng lǜsè shēnghuó chéngwéi wǒmen de rìcháng xíguàn!"
  }
+};
+var trucQuanData = {
+ "anhMo": {
+  "src": "/images/hsk4v3/bai-10/anh/tuyet.webp",
+  "w": 720,
+  "h": 540,
+  "chu": "Bài 10: Một chàng trai từ 广州 (gần như không có mùa đông) đi công tác 哈尔滨 — nhiệt độ 零下二十几度, rét cóng! Hai thành phố cách nhau hơn 3000 公里, 气候 và 方言 đều khác hẳn. Nơi em sống mùa đông lạnh bao nhiêu độ?",
+  "zh": "零下",
+  "py": "líng xià",
+  "vn": "dưới 0 độ, âm (… độ)"
+ },
+ "khoiDong": {
+  "de": "Nhìn 4 ảnh, ghép mỗi ảnh với TỪ MỚI đúng và TỪ HAY ĐI KÈM với nó (vd 扔 + 垃圾 = vứt rác). Chạm một thẻ bên dưới rồi chạm vào ảnh (hoặc chạm ảnh trước).",
+  "vi": [
+   {
+    "zh": "扔",
+    "py": "rēng",
+    "vn": "vứt, ném"
+   },
+   {
+    "zh": "种",
+    "py": "zhòng",
+    "vn": "trồng"
+   },
+   {
+    "zh": "降",
+    "py": "jiàng",
+    "vn": "hạ, giảm"
+   },
+   {
+    "zh": "衣服",
+    "py": "yīfu",
+    "vn": "quần áo"
+   }
+  ],
+  "nhanTen": "Từ mới",
+  "nhanVi": "Từ đi kèm",
+  "khen": "🎉 Đúng hết! Nam hay Bắc em cũng nói được về thời tiết rồi.",
+  "mon": [
+   {
+    "src": "/images/hsk4v3/bai-10/anh/thung-rac.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "垃圾",
+    "py": "lājī",
+    "vn": "rác, rác thải",
+    "vi": [
+     "扔"
+    ],
+    "giai": "Các thùng rác chia màu để phân loại. Vứt rác: 扔垃圾; phân loại rác: 垃圾分类."
+   },
+   {
+    "src": "/images/hsk4v3/bai-10/anh/cay-canh.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "植物",
+    "py": "zhíwù",
+    "vn": "thực vật, cây cối",
+    "vi": [
+     "种"
+    ],
+    "giai": "Chậu cây xanh trong nhà. Trồng cây: 种植物; cây xanh: 绿色植物."
+   },
+   {
+    "src": "/images/hsk4v3/bai-10/anh/nhiet-ke-lanh.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "气温",
+    "py": "qìwēn",
+    "vn": "nhiệt độ không khí (thời tiết)",
+    "vi": [
+     "降"
+    ],
+    "giai": "Nhiệt kế ngoài trời giữa mùa đông. Nhiệt độ hạ xuống dưới 0: 气温降到零下."
+   },
+   {
+    "src": "/images/hsk4v3/bai-10/anh/ao-day.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "厚",
+    "py": "hòu",
+    "vn": "dày",
+    "vi": [
+     "衣服"
+    ],
+    "giai": "Áo khoác mùa đông thật dày — 厚衣服. Đi Cáp Nhĩ Tân 说什么也得穿上厚一点儿的衣服!"
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-10/anh/nhiet-ke-lanh.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "零下 · dưới 0 độ"
+    }
+   ],
+   "tu": [
+    {
+     "i": 2,
+     "zh": "零下",
+     "py": "líng xià",
+     "pos": "Cụm từ",
+     "vn": "dưới 0 độ, âm (… độ)",
+     "hv": "linh hạ",
+     "cum": [
+      {
+       "zh": "零下五度",
+       "py": "líng xià wǔ dù",
+       "vn": "âm 5 độ"
+      },
+      {
+       "zh": "降到零下",
+       "py": "jiàng dào líng xià",
+       "vn": "xuống dưới 0 độ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "要是明天气温降到零下，我们就不去爬山了。",
+       "py": "Yàoshi míngtiān qìwēn jiàng dào líng xià, wǒmen jiù bú qù páshān le.",
+       "vn": "Nếu mai nhiệt độ xuống dưới 0 độ thì chúng ta không đi leo núi nữa. (ôn 要是……就…… – Bài 1 · điểm 2)"
+      },
+      {
+       "zh": "哈尔滨的冬天，晚上常常是零下二三十度。",
+       "py": "Hā'ěrbīn de dōngtiān, wǎnshang chángcháng shì líng xià èr sānshí dù.",
+       "vn": "Mùa đông ở Cáp Nhĩ Tân, buổi tối thường âm hai ba mươi độ."
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "zh": "度",
+     "py": "dù",
+     "pos": "Lượng từ",
+     "vn": "độ (đơn vị nhiệt độ)",
+     "hv": "độ",
+     "cum": [
+      {
+       "zh": "三十度",
+       "py": "sānshí dù",
+       "vn": "30 độ"
+      },
+      {
+       "zh": "多少度",
+       "py": "duōshao dù",
+       "vn": "bao nhiêu độ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "北京那天只有零下五度，不过风不大，我们不觉得冷。",
+       "py": "Běijīng nàtiān zhǐyǒu líng xià wǔ dù, búguò fēng bú dà, wǒmen bù juéde lěng.",
+       "vn": "Hôm đó Bắc Kinh chỉ có âm 5 độ, có điều gió không to, chúng tôi không thấy lạnh. (ôn 不过 – Bài 2 · điểm 2)"
+      },
+      {
+       "zh": "你发烧了吗？量一下体温，看看多少度。",
+       "py": "Nǐ fāshāo le ma? Liáng yíxià tǐwēn, kànkan duōshao dù.",
+       "vn": "Bạn sốt à? Đo nhiệt độ xem bao nhiêu độ."
+      }
+     ]
+    },
+    {
+     "i": 15,
+     "zh": "摄氏度",
+     "py": "shèshìdù",
+     "pos": "Lượng từ",
+     "vn": "độ C (độ bách phân)",
+     "hv": "nhiếp thị độ",
+     "cum": [
+      {
+       "zh": "零下十摄氏度",
+       "py": "líng xià shí shèshìdù",
+       "vn": "âm 10 độ C"
+      },
+      {
+       "zh": "三十摄氏度",
+       "py": "sānshí shèshìdù",
+       "vn": "30 độ C"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "天气预报说，明天最高气温三十五摄氏度。",
+       "py": "Tiānqì yùbào shuō, míngtiān zuì gāo qìwēn sān shíwǔ shèshìdù.",
+       "vn": "Dự báo thời tiết nói ngày mai nhiệt độ cao nhất 35 độ C."
+      },
+      {
+       "zh": "水到了零摄氏度就会变成冰。",
+       "py": "Shuǐ dào le líng shèshìdù jiù huì biànchéng bīng.",
+       "vn": "Nước đến 0 độ C sẽ biến thành băng."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 1,
+     "zh": "气温",
+     "py": "qìwēn",
+     "pos": "Danh từ",
+     "vn": "nhiệt độ không khí (thời tiết)",
+     "hv": "khí ôn",
+     "cum": [
+      {
+       "zh": "气温很高",
+       "py": "qìwēn hěn gāo",
+       "vn": "nhiệt độ rất cao"
+      },
+      {
+       "zh": "最高气温",
+       "py": "zuì gāo qìwēn",
+       "vn": "nhiệt độ cao nhất"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "随着气温越来越低，街上穿厚衣服的人也越来越多了。",
+       "py": "Suízhe qìwēn yuèláiyuè dī, jiē shàng chuān hòu yīfu de rén yě yuèláiyuè duō le.",
+       "vn": "Cùng với nhiệt độ ngày càng thấp, người mặc áo dày trên phố cũng ngày càng nhiều. (ôn 随着 – Bài 1 · điểm 3)"
+      },
+      {
+       "zh": "这几天气温很高，出门记得多喝水。",
+       "py": "Zhè jǐ tiān qìwēn hěn gāo, chūmén jìde duō hē shuǐ.",
+       "vn": "Mấy hôm nay nhiệt độ rất cao, ra ngoài nhớ uống nhiều nước."
+      }
+     ]
+    },
+    {
+     "i": 14,
+     "zh": "低于",
+     "py": "dīyú",
+     "pos": "Động từ",
+     "vn": "thấp hơn, dưới (mức)",
+     "hv": "đê vu",
+     "cum": [
+      {
+       "zh": "低于零度",
+       "py": "dīyú líng dù",
+       "vn": "dưới 0 độ"
+      },
+      {
+       "zh": "低于去年",
+       "py": "dīyú qùnián",
+       "vn": "thấp hơn năm ngoái"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这次考试，我的成绩低于平时的水平。",
+       "py": "Zhè cì kǎoshì, wǒ de chéngjì dīyú píngshí de shuǐpíng.",
+       "vn": "Kỳ thi lần này, điểm của tôi thấp hơn trình độ thường ngày."
+      },
+      {
+       "zh": "今年冬天的气温低于去年，大家都说太冷了。",
+       "py": "Jīnnián dōngtiān de qìwēn dīyú qùnián, dàjiā dōu shuō tài lěng le.",
+       "vn": "Nhiệt độ mùa đông năm nay thấp hơn năm ngoái, ai cũng nói lạnh quá."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 7,
+     "zh": "温度",
+     "py": "wēndù",
+     "pos": "Danh từ",
+     "vn": "nhiệt độ",
+     "hv": "ôn độ",
+     "cum": [
+      {
+       "zh": "温度很高",
+       "py": "wēndù hěn gāo",
+       "vn": "nhiệt độ rất cao"
+      },
+      {
+       "zh": "水的温度",
+       "py": "shuǐ de wēndù",
+       "vn": "nhiệt độ của nước"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这里早晚的温度差别很大，你得多带一件衣服。",
+       "py": "Zhèli zǎowǎn de wēndù chābié hěn dà, nǐ děi duō dài yí jiàn yīfu.",
+       "vn": "Ở đây nhiệt độ sáng và tối chênh nhau nhiều, cậu phải mang thêm một cái áo."
+      },
+      {
+       "zh": "洗澡前先试试水的温度，别太热了。",
+       "py": "Xǐzǎo qián xiān shìshi shuǐ de wēndù, bié tài rè le.",
+       "vn": "Trước khi tắm hãy thử nhiệt độ nước trước, đừng để nóng quá."
+      }
+     ]
+    },
+    {
+     "i": 8,
+     "zh": "差别",
+     "py": "chābié",
+     "pos": "Danh từ",
+     "vn": "sự khác biệt, chênh lệch",
+     "hv": "sai biệt",
+     "cum": [
+      {
+       "zh": "差别很大",
+       "py": "chābié hěn dà",
+       "vn": "khác biệt rất lớn"
+      },
+      {
+       "zh": "差别不大",
+       "py": "chābié bú dà",
+       "vn": "khác nhau không nhiều"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这两个手机看起来差不多，其实价格差别很大。",
+       "py": "Zhè liǎng gè shǒujī kànqǐlai chàbuduō, qíshí jiàgé chābié hěn dà.",
+       "vn": "Hai chiếc điện thoại này trông na ná nhau, thật ra giá chênh lệch rất nhiều."
+      },
+      {
+       "zh": "这两个字的意思差别不大，都可以用。",
+       "py": "Zhè liǎng gè zì de yìsi chābié bú dà, dōu kěyǐ yòng.",
+       "vn": "Nghĩa của hai chữ này khác nhau không nhiều, đều có thể dùng."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-10/anh/ao-day.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "厚衣服 · áo dày"
+    }
+   ],
+   "tu": [
+    {
+     "i": 4,
+     "zh": "冻",
+     "py": "dòng",
+     "pos": "Động từ",
+     "vn": "rét cóng, lạnh cóng; đông lại, đóng băng",
+     "hv": "đống",
+     "cum": [
+      {
+       "zh": "冻坏了",
+       "py": "dònghuài le",
+       "vn": "rét cóng; bị lạnh làm hỏng"
+      },
+      {
+       "zh": "冻感冒了",
+       "py": "dòng gǎnmào le",
+       "vn": "bị lạnh đến cảm"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "外面太冷了，我的手都冻红了。",
+       "py": "Wàimian tài lěng le, wǒ de shǒu dōu dòng hóng le.",
+       "vn": "Bên ngoài lạnh quá, tay tôi lạnh đến đỏ cả lên."
+      },
+      {
+       "zh": "昨天穿得太少，我被冻感冒了。",
+       "py": "Zuótiān chuān de tài shǎo, wǒ bèi dòng gǎnmào le.",
+       "vn": "Hôm qua mặc ít quá, tôi bị lạnh đến cảm luôn."
+      }
+     ]
+    },
+    {
+     "i": 9,
+     "zh": "厚",
+     "py": "hòu",
+     "pos": "Tính từ",
+     "vn": "dày",
+     "hv": "hậu",
+     "cum": [
+      {
+       "zh": "厚衣服",
+       "py": "hòu yīfu",
+       "vn": "quần áo dày"
+      },
+      {
+       "zh": "很厚的书",
+       "py": "hěn hòu de shū",
+       "vn": "quyển sách rất dày"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这本书太厚了，一个星期都看不完。",
+       "py": "Zhè běn shū tài hòu le, yí gè xīngqī dōu kàn bu wán.",
+       "vn": "Quyển sách này dày quá, một tuần cũng đọc không hết."
+      },
+      {
+       "zh": "晚上山上很冷，你带一件厚衣服吧。",
+       "py": "Wǎnshang shānshang hěn lěng, nǐ dài yí jiàn hòu yīfu ba.",
+       "vn": "Buổi tối trên núi rất lạnh, bạn mang theo một chiếc áo dày nhé."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-10/anh/quang-chau.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "广州 · Quảng Châu"
+    },
+    {
+     "src": "/images/hsk4v3/bai-10/anh/tuyet.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "哈尔滨的冬天 · mùa đông Cáp Nhĩ Tân"
+    }
+   ],
+   "tu": [
+    {
+     "i": 10,
+     "zh": "广州",
+     "py": "Guǎngzhōu",
+     "pos": "Danh từ riêng",
+     "vn": "Quảng Châu (thành phố lớn ở miền Nam Trung Quốc)",
+     "hv": "Quảng Châu",
+     "cum": [
+      {
+       "zh": "去广州",
+       "py": "qù Guǎngzhōu",
+       "vn": "đi Quảng Châu"
+      },
+      {
+       "zh": "广州人",
+       "py": "Guǎngzhōu rén",
+       "vn": "người Quảng Châu"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我打算寒假去广州，那里冬天比较暖和。",
+       "py": "Wǒ dǎsuàn hánjià qù Guǎngzhōu, nàli dōngtiān bǐjiào nuǎnhuo.",
+       "vn": "Tôi định nghỉ đông đi Quảng Châu, ở đó mùa đông khá ấm."
+      },
+      {
+       "zh": "广州一年四季都有花，所以也叫“花城”。",
+       "py": "Guǎngzhōu yì nián sìjì dōu yǒu huā, suǒyǐ yě jiào “huāchéng”.",
+       "vn": "Quảng Châu bốn mùa đều có hoa, nên còn gọi là “thành phố hoa”."
+      }
+     ]
+    },
+    {
+     "i": 11,
+     "zh": "哈尔滨",
+     "py": "Hā'ěrbīn",
+     "pos": "Danh từ riêng",
+     "vn": "Cáp Nhĩ Tân (thành phố ở vùng Đông Bắc Trung Quốc)",
+     "hv": "Cáp Nhĩ Tân",
+     "cum": [
+      {
+       "zh": "去哈尔滨",
+       "py": "qù Hā'ěrbīn",
+       "vn": "đi Cáp Nhĩ Tân"
+      },
+      {
+       "zh": "哈尔滨的冬天",
+       "py": "Hā'ěrbīn de dōngtiān",
+       "vn": "mùa đông Cáp Nhĩ Tân"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "哈尔滨的冬天又长又冷，不过雪景特别美。",
+       "py": "Hā'ěrbīn de dōngtiān yòu cháng yòu lěng, búguò xuě jǐng tèbié měi.",
+       "vn": "Mùa đông Cáp Nhĩ Tân vừa dài vừa lạnh, có điều cảnh tuyết cực đẹp. (ôn 不过 – Bài 2 · điểm 2)"
+      },
+      {
+       "zh": "从北京坐高铁去哈尔滨，七八个小时就能到。",
+       "py": "Cóng Běijīng zuò gāotiě qù Hā'ěrbīn, qī bā gè xiǎoshí jiù néng dào.",
+       "vn": "Từ Bắc Kinh đi tàu cao tốc đến Cáp Nhĩ Tân, bảy tám tiếng là tới."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 12,
+     "zh": "寒假",
+     "py": "hánjià",
+     "pos": "Danh từ",
+     "vn": "kỳ nghỉ đông",
+     "hv": "hàn giả",
+     "cum": [
+      {
+       "zh": "放寒假",
+       "py": "fàng hánjià",
+       "vn": "được nghỉ đông"
+      },
+      {
+       "zh": "寒假作业",
+       "py": "hánjià zuòyè",
+       "vn": "bài tập nghỉ đông"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "放寒假以后，我打算回老家过年。",
+       "py": "Fàng hánjià yǐhòu, wǒ dǎsuàn huí lǎojiā guònián.",
+       "vn": "Sau khi nghỉ đông, tôi định về quê ăn Tết."
+      },
+      {
+       "zh": "寒假作业太多了，我每天都得写两个小时。",
+       "py": "Hánjià zuòyè tài duō le, wǒ měitiān dōu děi xiě liǎng gè xiǎoshí.",
+       "vn": "Bài tập nghỉ đông nhiều quá, ngày nào tôi cũng phải làm hai tiếng."
+      }
+     ]
+    },
+    {
+     "i": 13,
+     "zh": "暖和",
+     "py": "nuǎnhuo",
+     "pos": "Tính từ / Động từ",
+     "vn": "ấm áp; sưởi cho ấm, làm ấm",
+     "hv": "noãn hòa",
+     "cum": [
+      {
+       "zh": "天气暖和",
+       "py": "tiānqì nuǎnhuo",
+       "vn": "thời tiết ấm áp"
+      },
+      {
+       "zh": "暖和起来",
+       "py": "nuǎnhuo qǐlai",
+       "vn": "ấm dần lên"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "外面太冷了，快进来暖和暖和吧。",
+       "py": "Wàimian tài lěng le, kuài jìnlai nuǎnhuo nuǎnhuo ba.",
+       "vn": "Ngoài trời lạnh quá, mau vào trong sưởi cho ấm đi."
+      },
+      {
+       "zh": "到了三月，天气慢慢暖和起来了。",
+       "py": "Dào le sān yuè, tiānqì mànmàn nuǎnhuo qǐlai le.",
+       "vn": "Sang tháng ba, thời tiết dần dần ấm lên."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 5,
+     "zh": "后悔",
+     "py": "hòuhuǐ",
+     "pos": "Động từ",
+     "vn": "hối hận",
+     "hv": "hậu hối",
+     "cum": [
+      {
+       "zh": "很后悔",
+       "py": "hěn hòuhuǐ",
+       "vn": "rất hối hận"
+      },
+      {
+       "zh": "后悔没参加",
+       "py": "hòuhuǐ méi cānjiā",
+       "vn": "hối hận vì đã không tham gia"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我从来不后悔来中国留学。",
+       "py": "Wǒ cónglái bù hòuhuǐ lái Zhōngguó liúxué.",
+       "vn": "Tôi chưa bao giờ hối hận vì đã sang Trung Quốc du học. (ôn 从来 – Bài 9 · điểm 4)"
+      },
+      {
+       "zh": "那次比赛我没参加，现在很后悔。",
+       "py": "Nà cì bǐsài wǒ méi cānjiā, xiànzài hěn hòuhuǐ.",
+       "vn": "Cuộc thi lần đó tôi không tham gia, giờ rất hối hận."
+      }
+     ]
+    },
+    {
+     "i": 16,
+     "zh": "受不了",
+     "py": "shòubuliǎo",
+     "pos": "Động từ",
+     "vn": "không chịu nổi",
+     "hv": "thụ bất liễu",
+     "cum": [
+      {
+       "zh": "冷得受不了",
+       "py": "lěng de shòubuliǎo",
+       "vn": "lạnh không chịu nổi"
+      },
+      {
+       "zh": "实在受不了",
+       "py": "shízai shòubuliǎo",
+       "vn": "thật sự chịu không nổi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这里夏天太热了，我实在受不了。",
+       "py": "Zhèli xiàtiān tài rè le, wǒ shízai shòubuliǎo.",
+       "vn": "Mùa hè ở đây nóng quá, tôi thật sự chịu không nổi."
+      },
+      {
+       "zh": "房间里太冷了，晚上冷得受不了。",
+       "py": "Fángjiān lǐ tài lěng le, wǎnshang lěng de shòubuliǎo.",
+       "vn": "Trong phòng lạnh quá, buổi tối lạnh không chịu nổi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 0,
+     "zh": "小伙子",
+     "py": "xiǎohuǒzi",
+     "pos": "Danh từ",
+     "vn": "chàng trai trẻ, cậu thanh niên",
+     "hv": "tiểu hỏa tử",
+     "cum": [
+      {
+       "zh": "这个小伙子",
+       "py": "zhège xiǎohuǒzi",
+       "vn": "cậu thanh niên này"
+      },
+      {
+       "zh": "年轻的小伙子",
+       "py": "niánqīng de xiǎohuǒzi",
+       "vn": "chàng trai trẻ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "那个小伙子不仅工作认真，而且对人也很热情。",
+       "py": "Nàge xiǎohuǒzi bùjǐn gōngzuò rènzhēn, érqiě duì rén yě hěn rèqíng.",
+       "vn": "Chàng trai đó không chỉ làm việc chăm chỉ mà còn đối xử với mọi người rất nhiệt tình. (ôn 不仅……而且…… – Bài 3 · điểm 2)"
+      },
+      {
+       "zh": "这个小伙子每天早上六点就起床跑步。",
+       "py": "Zhège xiǎohuǒzi měitiān zǎoshang liù diǎn jiù qǐchuáng pǎobù.",
+       "vn": "Cậu thanh niên này sáng nào cũng dậy lúc sáu giờ để chạy bộ."
+      }
+     ]
+    },
+    {
+     "i": 6,
+     "zh": "就是",
+     "py": "jiùshì",
+     "pos": "Phó từ",
+     "vn": "đúng thế, chính thế (tỏ ý tán thành)",
+     "hv": "tựu thị",
+     "cum": [
+      {
+       "zh": "就是啊",
+       "py": "jiùshì a",
+       "vn": "đúng vậy"
+      },
+      {
+       "zh": "就是嘛",
+       "py": "jiùshì ma",
+       "vn": "chuẩn luôn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "——今天太冷了！——就是啊，我都不想出门了。",
+       "py": "— Jīntiān tài lěng le! — Jiùshì a, wǒ dōu bù xiǎng chūmén le.",
+       "vn": "— Hôm nay lạnh quá! — Đúng thế, tớ chẳng muốn ra khỏi nhà nữa."
+      },
+      {
+       "zh": "——这家店的菜太贵了。——就是嘛，下次别来了。",
+       "py": "— Zhè jiā diàn de cài tài guì le. — Jiùshì ma, xià cì bié lái le.",
+       "vn": "— Món ở quán này đắt quá. — Chuẩn luôn, lần sau đừng đến nữa."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 17,
+     "zh": "举办",
+     "py": "jǔbàn",
+     "pos": "Động từ",
+     "vn": "tổ chức (hoạt động, sự kiện)",
+     "hv": "cử biện",
+     "cum": [
+      {
+       "zh": "举办活动",
+       "py": "jǔbàn huódòng",
+       "vn": "tổ chức hoạt động"
+      },
+      {
+       "zh": "举办比赛",
+       "py": "jǔbàn bǐsài",
+       "vn": "tổ chức cuộc thi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我们学校下个月举办运动会，至少有二十个班参加。",
+       "py": "Wǒmen xuéxiào xià gè yuè jǔbàn yùndònghuì, zhìshǎo yǒu èrshí gè bān cānjiā.",
+       "vn": "Tháng sau trường mình tổ chức đại hội thể thao, ít nhất có hai mươi lớp tham gia. (ôn 至少 – Bài 5 · điểm 1)"
+      },
+      {
+       "zh": "春节的时候，公园里会举办各种活动。",
+       "py": "Chūnjié de shíhou, gōngyuán lǐ huì jǔbàn gèzhǒng huódòng.",
+       "vn": "Dịp Tết, trong công viên sẽ tổ chức đủ loại hoạt động."
+      }
+     ]
+    },
+    {
+     "i": 32,
+     "zh": "开展",
+     "py": "kāizhǎn",
+     "pos": "Động từ",
+     "vn": "triển khai, phát động (hoạt động)",
+     "hv": "khai triển",
+     "cum": [
+      {
+       "zh": "开展活动",
+       "py": "kāizhǎn huódòng",
+       "vn": "triển khai hoạt động"
+      },
+      {
+       "zh": "开展工作",
+       "py": "kāizhǎn gōngzuò",
+       "vn": "triển khai công việc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "学校开展了“节约用水”活动，大家都积极参加。",
+       "py": "Xuéxiào kāizhǎn le “jiéyuē yòngshuǐ” huódòng, dàjiā dōu jījí cānjiā.",
+       "vn": "Trường đã phát động hoạt động “Tiết kiệm nước”, mọi người đều tích cực tham gia."
+      },
+      {
+       "zh": "新经理来了以后，很快就开展了工作。",
+       "py": "Xīn jīnglǐ lái le yǐhòu, hěn kuài jiù kāizhǎn le gōngzuò.",
+       "vn": "Giám đốc mới đến xong, rất nhanh đã triển khai công việc."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-10/anh/cay-canh.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "绿色植物 · cây xanh"
+    }
+   ],
+   "tu": [
+    {
+     "i": 18,
+     "zh": "各种",
+     "py": "gèzhǒng",
+     "pos": "Đại từ",
+     "vn": "các loại, đủ loại",
+     "hv": "các chủng",
+     "cum": [
+      {
+       "zh": "各种活动",
+       "py": "gèzhǒng huódòng",
+       "vn": "các loại hoạt động"
+      },
+      {
+       "zh": "各种问题",
+       "py": "gèzhǒng wèntí",
+       "vn": "đủ thứ vấn đề"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "超市里有各种各样的水果，你想买什么都有。",
+       "py": "Chāoshì lǐ yǒu gèzhǒng gèyàng de shuǐguǒ, nǐ xiǎng mǎi shénme dōu yǒu.",
+       "vn": "Trong siêu thị có đủ loại trái cây, bạn muốn mua gì cũng có."
+      },
+      {
+       "zh": "刚来中国的时候，我遇到了各种问题。",
+       "py": "Gāng lái Zhōngguó de shíhou, wǒ yùdào le gèzhǒng wèntí.",
+       "vn": "Lúc mới sang Trung Quốc, tôi gặp đủ thứ vấn đề."
+      }
+     ]
+    },
+    {
+     "i": 19,
+     "zh": "植物",
+     "py": "zhíwù",
+     "pos": "Danh từ",
+     "vn": "thực vật, cây cối",
+     "hv": "thực vật",
+     "cum": [
+      {
+       "zh": "绿色植物",
+       "py": "lǜsè zhíwù",
+       "vn": "cây xanh"
+      },
+      {
+       "zh": "植物园",
+       "py": "zhíwù yuán",
+       "vn": "vườn thực vật"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我喜欢在房间里种一些植物，看起来很舒服。",
+       "py": "Wǒ xǐhuan zài fángjiān lǐ zhǒng yìxiē zhíwù, kànqǐlai hěn shūfu.",
+       "vn": "Tôi thích trồng ít cây trong phòng, nhìn rất dễ chịu."
+      },
+      {
+       "zh": "周末我们去植物园看花吧。",
+       "py": "Zhōumò wǒmen qù zhíwù yuán kàn huā ba.",
+       "vn": "Cuối tuần chúng ta đi vườn thực vật ngắm hoa nhé."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 20,
+     "zh": "公里",
+     "py": "gōnglǐ",
+     "pos": "Lượng từ",
+     "vn": "ki-lô-mét (km)",
+     "hv": "công lí",
+     "cum": [
+      {
+       "zh": "几公里",
+       "py": "jǐ gōnglǐ",
+       "vn": "mấy cây số"
+      },
+      {
+       "zh": "一公里路",
+       "py": "yì gōnglǐ lù",
+       "vn": "một cây số đường"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我家离学校只有两公里，走路二十分钟就到了。",
+       "py": "Wǒ jiā lí xuéxiào zhǐyǒu liǎng gōnglǐ, zǒulù èrshí fēnzhōng jiù dào le.",
+       "vn": "Nhà tôi cách trường chỉ hai cây số, đi bộ hai mươi phút là tới."
+      },
+      {
+       "zh": "这条路一共有十几公里，我们骑自行车去吧。",
+       "py": "Zhè tiáo lù yígòng yǒu shíjǐ gōnglǐ, wǒmen qí zìxíngchē qù ba.",
+       "vn": "Con đường này dài tổng cộng hơn mười cây số, chúng ta đạp xe đi nhé."
+      }
+     ]
+    },
+    {
+     "i": 21,
+     "zh": "气候",
+     "py": "qìhòu",
+     "pos": "Danh từ",
+     "vn": "khí hậu",
+     "hv": "khí hậu",
+     "cum": [
+      {
+       "zh": "气候不同",
+       "py": "qìhòu bùtóng",
+       "vn": "khí hậu khác nhau"
+      },
+      {
+       "zh": "适应气候",
+       "py": "shìyìng qìhòu",
+       "vn": "thích nghi khí hậu"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "云南的气候四季都很舒服，所以很多人喜欢去那里旅游。",
+       "py": "Yúnnán de qìhòu sìjì dōu hěn shūfu, suǒyǐ hěn duō rén xǐhuan qù nàli lǚyóu.",
+       "vn": "Khí hậu Vân Nam bốn mùa đều dễ chịu, nên nhiều người thích đến đó du lịch."
+      },
+      {
+       "zh": "刚到北方的时候，我很不适应这里的气候。",
+       "py": "Gāng dào běifāng de shíhou, wǒ hěn bú shìyìng zhèli de qìhòu.",
+       "vn": "Lúc mới đến miền Bắc, tôi rất không quen khí hậu ở đây."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 22,
+     "zh": "而",
+     "py": "ér",
+     "pos": "Liên từ",
+     "vn": "còn, mà, nhưng; (vì …) mà (nối hai thành phần)",
+     "hv": "nhi",
+     "cum": [
+      {
+       "zh": "而哈尔滨……",
+       "py": "ér Hā'ěrbīn……",
+       "vn": "còn Cáp Nhĩ Tân thì…"
+      },
+      {
+       "zh": "因为……而……",
+       "py": "yīnwèi…… ér……",
+       "vn": "vì … mà …"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他喜欢安静，而我喜欢热闹。",
+       "py": "Tā xǐhuan ānjìng, ér wǒ xǐhuan rènao.",
+       "vn": "Anh ấy thích yên tĩnh, còn tôi thích náo nhiệt."
+      },
+      {
+       "zh": "南方的冬天很少下雪，而北方的冬天常常下大雪。",
+       "py": "Nánfāng de dōngtiān hěn shǎo xià xuě, ér běifāng de dōngtiān chángcháng xià dàxuě.",
+       "vn": "Mùa đông miền Nam hiếm khi có tuyết, còn mùa đông miền Bắc thường tuyết rơi dày."
+      }
+     ]
+    },
+    {
+     "i": 23,
+     "zh": "此外",
+     "py": "cǐwài",
+     "pos": "Liên từ",
+     "vn": "ngoài ra",
+     "hv": "thử ngoại",
+     "cum": [
+      {
+       "zh": "此外，还……",
+       "py": "cǐwài, hái……",
+       "vn": "ngoài ra, còn…"
+      },
+      {
+       "zh": "此外，……也……",
+       "py": "cǐwài,…… yě……",
+       "vn": "ngoài ra, … cũng…"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个房子离地铁站很近，此外，房租也不高。",
+       "py": "Zhège fángzi lí dìtiězhàn hěn jìn, cǐwài, fángzū yě bù gāo.",
+       "vn": "Căn nhà này gần ga tàu điện ngầm, ngoài ra tiền thuê cũng không cao. (ôn 房租 – Bài 2)"
+      },
+      {
+       "zh": "这家饭馆的菜很好吃，此外，服务员也很热情。",
+       "py": "Zhè jiā fànguǎn de cài hěn hǎochī, cǐwài, fúwùyuán yě hěn rèqíng.",
+       "vn": "Món ăn ở quán này rất ngon, ngoài ra nhân viên phục vụ cũng rất nhiệt tình."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 24,
+     "zh": "方言",
+     "py": "fāngyán",
+     "pos": "Danh từ",
+     "vn": "tiếng địa phương, phương ngữ",
+     "hv": "phương ngôn",
+     "cum": [
+      {
+       "zh": "说方言",
+       "py": "shuō fāngyán",
+       "vn": "nói tiếng địa phương"
+      },
+      {
+       "zh": "听不懂方言",
+       "py": "tīngbudǒng fāngyán",
+       "vn": "nghe không hiểu tiếng địa phương"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我听不懂上海方言，不过上海人都会说普通话。",
+       "py": "Wǒ tīngbudǒng Shànghǎi fāngyán, búguò shànghǎirén dōu huì shuō pǔtōnghuà.",
+       "vn": "Tôi nghe không hiểu tiếng Thượng Hải, có điều người Thượng Hải đều biết nói tiếng phổ thông. (ôn 不过 – Bài 2 · điểm 2)"
+      },
+      {
+       "zh": "爷爷奶奶在家只说方言，我只能听懂一点儿。",
+       "py": "Yéye nǎinai zài jiā zhǐ shuō fāngyán, wǒ zhǐnéng tīngdǒng yìdiǎnr.",
+       "vn": "Ông bà ở nhà chỉ nói tiếng địa phương, tôi chỉ nghe hiểu được một chút."
+      }
+     ]
+    },
+    {
+     "i": 25,
+     "zh": "普通话",
+     "py": "pǔtōnghuà",
+     "pos": "Danh từ",
+     "vn": "tiếng phổ thông (tiếng Trung chuẩn)",
+     "hv": "phổ thông thoại",
+     "cum": [
+      {
+       "zh": "说普通话",
+       "py": "shuō pǔtōnghuà",
+       "vn": "nói tiếng phổ thông"
+      },
+      {
+       "zh": "普通话水平",
+       "py": "pǔtōnghuà shuǐpíng",
+       "vn": "trình độ tiếng phổ thông"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他是广州人，可是普通话说得很好。",
+       "py": "Tā shì Guǎngzhōu rén, kěshì pǔtōnghuà shuō de hěn hǎo.",
+       "vn": "Anh ấy là người Quảng Châu, nhưng nói tiếng phổ thông rất giỏi."
+      },
+      {
+       "zh": "当老师的人，普通话水平一定要高。",
+       "py": "Dāng lǎoshī de rén, pǔtōnghuà shuǐpíng yídìng yào gāo.",
+       "vn": "Người làm giáo viên thì trình độ tiếng phổ thông nhất định phải cao."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 26,
+     "zh": "较",
+     "py": "jiào",
+     "pos": "Phó từ",
+     "vn": "khá, tương đối",
+     "hv": "giảo",
+     "cum": [
+      {
+       "zh": "较远",
+       "py": "jiào yuǎn",
+       "vn": "khá xa"
+      },
+      {
+       "zh": "较多",
+       "py": "jiào duō",
+       "vn": "khá nhiều"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这家饭馆价格较高，不过菜很好吃。",
+       "py": "Zhè jiā fànguǎn jiàgé jiào gāo, búguò cài hěn hǎochī.",
+       "vn": "Nhà hàng này giá khá cao, có điều món ăn rất ngon."
+      },
+      {
+       "zh": "我家离公司较远，每天要坐一个小时地铁。",
+       "py": "Wǒ jiā lí gōngsī jiào yuǎn, měitiān yào zuò yí gè xiǎoshí dìtiě.",
+       "vn": "Nhà tôi khá xa công ty, ngày nào cũng phải đi tàu điện ngầm một tiếng."
+      }
+     ]
+    },
+    {
+     "i": 27,
+     "zh": "使用",
+     "py": "shǐyòng",
+     "pos": "Động từ",
+     "vn": "sử dụng, dùng",
+     "hv": "sử dụng",
+     "cum": [
+      {
+       "zh": "使用手机",
+       "py": "shǐyòng shǒujī",
+       "vn": "sử dụng điện thoại"
+      },
+      {
+       "zh": "使用方法",
+       "py": "shǐyòng fāngfǎ",
+       "vn": "cách sử dụng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这台电脑我已经使用了五年，还很好用。",
+       "py": "Zhè tái diànnǎo wǒ yǐjīng shǐyòng le wǔ nián, hái hěn hǎoyòng.",
+       "vn": "Chiếc máy tính này tôi đã dùng năm năm rồi, vẫn còn dùng tốt."
+      },
+      {
+       "zh": "上课的时候，请不要使用手机。",
+       "py": "Shàngkè de shíhou, qǐng búyào shǐyòng shǒujī.",
+       "vn": "Trong giờ học, xin đừng sử dụng điện thoại."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 28,
+     "zh": "引起",
+     "py": "yǐnqǐ",
+     "pos": "Động từ",
+     "vn": "gây ra, dẫn đến, khơi lên",
+     "hv": "dẫn khởi",
+     "cum": [
+      {
+       "zh": "引起误会",
+       "py": "yǐnqǐ wùhuì",
+       "vn": "gây hiểu lầm"
+      },
+      {
+       "zh": "引起注意",
+       "py": "yǐnqǐ zhùyì",
+       "vn": "gây chú ý"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他的话引起了大家的注意。",
+       "py": "Tā de huà yǐnqǐ le dàjiā de zhùyì.",
+       "vn": "Lời anh ấy đã thu hút sự chú ý của mọi người."
+      },
+      {
+       "zh": "说话不清楚，很容易引起误会。",
+       "py": "Shuōhuà bù qīngchu, hěn róngyì yǐnqǐ wùhuì.",
+       "vn": "Nói không rõ ràng thì rất dễ gây hiểu lầm."
+      }
+     ]
+    },
+    {
+     "i": 29,
+     "zh": "误会",
+     "py": "wùhuì",
+     "pos": "Danh từ / Động từ",
+     "vn": "sự hiểu lầm; hiểu lầm",
+     "hv": "ngộ hội",
+     "cum": [
+      {
+       "zh": "有误会",
+       "py": "yǒu wùhuì",
+       "vn": "có hiểu lầm"
+      },
+      {
+       "zh": "一场误会",
+       "py": "yì chǎng wùhuì",
+       "vn": "một trận hiểu lầm"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你误会了，我不是那个意思。",
+       "py": "Nǐ wùhuì le, wǒ bú shì nàge yìsi.",
+       "vn": "Bạn hiểu lầm rồi, ý tôi không phải vậy."
+      },
+      {
+       "zh": "这只是一场误会，你别生气了。",
+       "py": "Zhè zhǐshì yì chǎng wùhuì, nǐ bié shēngqì le.",
+       "vn": "Đây chỉ là một trận hiểu lầm, bạn đừng giận nữa."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 30,
+     "zh": "亲爱",
+     "py": "qīn'ài",
+     "pos": "Tính từ",
+     "vn": "thân mến, thân yêu",
+     "hv": "thân ái",
+     "cum": [
+      {
+       "zh": "亲爱的同学们",
+       "py": "qīn'ài de tóngxuémen",
+       "vn": "các bạn học sinh thân mến"
+      },
+      {
+       "zh": "亲爱的朋友",
+       "py": "qīn'ài de péngyou",
+       "vn": "bạn thân mến"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "亲爱的妈妈，祝您生日快乐！",
+       "py": "Qīn'ài de māma, zhù nín shēngrì kuàilè!",
+       "vn": "Mẹ yêu quý, chúc mẹ sinh nhật vui vẻ!"
+      },
+      {
+       "zh": "亲爱的朋友们，欢迎你们来我家做客！",
+       "py": "Qīn'ài de péngyoumen, huānyíng nǐmen lái wǒ jiā zuòkè!",
+       "vn": "Các bạn thân mến, chào mừng các bạn đến nhà tôi chơi!"
+      }
+     ]
+    },
+    {
+     "i": 31,
+     "zh": "再次",
+     "py": "zàicì",
+     "pos": "Phó từ",
+     "vn": "lại một lần nữa, lần nữa",
+     "hv": "tái thứ",
+     "cum": [
+      {
+       "zh": "再次感谢",
+       "py": "zàicì gǎnxiè",
+       "vn": "một lần nữa cảm ơn"
+      },
+      {
+       "zh": "再次见到",
+       "py": "zàicì jiàndào",
+       "vn": "gặp lại lần nữa"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我这次考得不好，下学期想再次参加这个考试。",
+       "py": "Wǒ zhè cì kǎo de bù hǎo, xià xuéqī xiǎng zàicì cānjiā zhège kǎoshì.",
+       "vn": "Lần này tôi thi không tốt, kỳ sau muốn thi lại kỳ thi này lần nữa."
+      },
+      {
+       "zh": "毕业十年以后，我们在北京再次见到了。",
+       "py": "Bìyè shí nián yǐhòu, wǒmen zài Běijīng zàicì jiàndào le.",
+       "vn": "Mười năm sau khi tốt nghiệp, chúng tôi lại gặp nhau ở Bắc Kinh."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 33,
+     "zh": "绿色",
+     "py": "lǜsè",
+     "pos": "Tính từ",
+     "vn": "xanh, thân thiện với môi trường",
+     "hv": "lục sắc",
+     "cum": [
+      {
+       "zh": "绿色出行",
+       "py": "lǜsè chūxíng",
+       "vn": "đi lại xanh"
+      },
+      {
+       "zh": "绿色生活",
+       "py": "lǜsè shēnghuó",
+       "vn": "sống xanh"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "现在很多人喜欢买绿色食品。",
+       "py": "Xiànzài hěn duō rén xǐhuan mǎi lǜsè shípǐn.",
+       "vn": "Bây giờ nhiều người thích mua thực phẩm sạch."
+      },
+      {
+       "zh": "骑自行车上班是一种绿色出行方式。",
+       "py": "Qí zìxíngchē shàngbān shì yì zhǒng lǜsè chūxíng fāngshì.",
+       "vn": "Đạp xe đi làm là một cách đi lại xanh."
+      }
+     ]
+    },
+    {
+     "i": 34,
+     "zh": "环保",
+     "py": "huánbǎo",
+     "pos": "Danh từ / Tính từ",
+     "vn": "bảo vệ môi trường; thân thiện với môi trường",
+     "hv": "hoàn bảo",
+     "cum": [
+      {
+       "zh": "环保活动",
+       "py": "huánbǎo huódòng",
+       "vn": "hoạt động bảo vệ môi trường"
+      },
+      {
+       "zh": "很环保",
+       "py": "hěn huánbǎo",
+       "vn": "rất thân thiện môi trường"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "用自己的杯子喝咖啡，既方便又环保。",
+       "py": "Yòng zìjǐ de bēizi hē kāfēi, jì fāngbiàn yòu huánbǎo.",
+       "vn": "Uống cà phê bằng cốc của mình vừa tiện vừa thân thiện môi trường."
+      },
+      {
+       "zh": "周末学校有个环保活动，我们一起去吧。",
+       "py": "Zhōumò xuéxiào yǒu gè huánbǎo huódòng, wǒmen yìqǐ qù ba.",
+       "vn": "Cuối tuần trường có một hoạt động bảo vệ môi trường, chúng ta cùng đi nhé."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 36,
+     "zh": "浪费",
+     "py": "làngfèi",
+     "pos": "Động từ",
+     "vn": "lãng phí",
+     "hv": "lãng phí",
+     "cum": [
+      {
+       "zh": "浪费时间",
+       "py": "làngfèi shíjiān",
+       "vn": "lãng phí thời gian"
+      },
+      {
+       "zh": "浪费钱",
+       "py": "làngfèi qián",
+       "vn": "phí tiền"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "别浪费时间了，我们快走吧。",
+       "py": "Bié làngfèi shíjiān le, wǒmen kuài zǒu ba.",
+       "vn": "Đừng phí thời gian nữa, chúng ta mau đi thôi."
+      },
+      {
+       "zh": "点这么多菜吃不完，太浪费了。",
+       "py": "Diǎn zhème duō cài chī bu wán, tài làngfèi le.",
+       "vn": "Gọi nhiều món thế này ăn không hết, lãng phí quá."
+      }
+     ]
+    },
+    {
+     "i": 39,
+     "zh": "光",
+     "py": "guāng",
+     "pos": "Tính từ",
+     "vn": "hết sạch, sạch trơn",
+     "hv": "quang",
+     "cum": [
+      {
+       "zh": "吃光",
+       "py": "chīguāng",
+       "vn": "ăn sạch"
+      },
+      {
+       "zh": "卖光了",
+       "py": "màiguāng le",
+       "vn": "bán sạch rồi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "菜太好吃了，我们一会儿就吃光了。",
+       "py": "Cài tài hǎochī le, wǒmen yíhuìr jiù chīguāng le.",
+       "vn": "Món ăn ngon quá, chúng tôi một lát đã ăn sạch."
+      },
+      {
+       "zh": "我去晚了，那种面包已经卖光了。",
+       "py": "Wǒ qù wǎn le, nà zhǒng miànbāo yǐjīng màiguāng le.",
+       "vn": "Tôi đến muộn, loại bánh mì đó đã bán hết sạch rồi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 37,
+     "zh": "节约",
+     "py": "jiéyuē",
+     "pos": "Động từ",
+     "vn": "tiết kiệm",
+     "hv": "tiết ước",
+     "cum": [
+      {
+       "zh": "节约用水",
+       "py": "jiéyuē yòngshuǐ",
+       "vn": "tiết kiệm nước"
+      },
+      {
+       "zh": "节约用电",
+       "py": "jiéyuē yòngdiàn",
+       "vn": "tiết kiệm điện"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "每个人平时都应该注意节约用水。",
+       "py": "Měi gè rén píngshí dōu yīnggāi zhùyì jiéyuē yòngshuǐ.",
+       "vn": "Mỗi người hằng ngày đều nên chú ý tiết kiệm nước."
+      },
+      {
+       "zh": "出门的时候把灯关了，可以节约用电。",
+       "py": "Chūmén de shíhou bǎ dēng guān le, kěyǐ jiéyuē yòngdiàn.",
+       "vn": "Ra ngoài thì tắt đèn, có thể tiết kiệm điện."
+      }
+     ]
+    },
+    {
+     "i": 38,
+     "zh": "资源",
+     "py": "zīyuán",
+     "pos": "Danh từ",
+     "vn": "tài nguyên",
+     "hv": "tư nguyên",
+     "cum": [
+      {
+       "zh": "水资源",
+       "py": "shuǐ zīyuán",
+       "vn": "tài nguyên nước"
+      },
+      {
+       "zh": "自然资源",
+       "py": "zìrán zīyuán",
+       "vn": "tài nguyên thiên nhiên"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "水是非常重要的资源，我们要节约用水。",
+       "py": "Shuǐ shì fēicháng zhòngyào de zīyuán, wǒmen yào jiéyuē yòngshuǐ.",
+       "vn": "Nước là tài nguyên vô cùng quan trọng, chúng ta phải tiết kiệm nước."
+      },
+      {
+       "zh": "我们的水资源并不多，每个人都要节约。",
+       "py": "Wǒmen de shuǐ zīyuán bìng bù duō, měi gè rén dōu yào jiéyuē.",
+       "vn": "Tài nguyên nước của chúng ta chẳng hề nhiều, mỗi người đều phải tiết kiệm."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-10/anh/thung-rac.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "垃圾分类 · phân loại rác"
+    }
+   ],
+   "tu": [
+    {
+     "i": 40,
+     "zh": "垃圾",
+     "py": "lājī",
+     "pos": "Danh từ",
+     "vn": "rác, rác thải",
+     "hv": "lạp ngập",
+     "cum": [
+      {
+       "zh": "扔垃圾",
+       "py": "rēng lājī",
+       "vn": "vứt rác"
+      },
+      {
+       "zh": "垃圾桶",
+       "py": "lājītǒng",
+       "vn": "thùng rác"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "请不要乱扔垃圾。",
+       "py": "Qǐng búyào luàn rēng lājī.",
+       "vn": "Xin đừng vứt rác bừa bãi."
+      },
+      {
+       "zh": "垃圾桶已经满了，你下楼的时候带下去吧。",
+       "py": "Lājītǒng yǐjīng mǎn le, nǐ xiàlóu de shíhou dài xiàqu ba.",
+       "vn": "Thùng rác đầy rồi, lúc xuống nhà bạn mang xuống nhé."
+      }
+     ]
+    },
+    {
+     "i": 41,
+     "zh": "分类",
+     "py": "fēnlèi",
+     "pos": "Động từ",
+     "vn": "phân loại",
+     "hv": "phân loại",
+     "cum": [
+      {
+       "zh": "垃圾分类",
+       "py": "lājī fēnlèi",
+       "vn": "phân loại rác"
+      },
+      {
+       "zh": "分好类",
+       "py": "fēn hǎo lèi",
+       "vn": "phân loại xong"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "图书馆的书都按照内容分类。",
+       "py": "Túshūguǎn de shū dōu ànzhào nèiróng fēnlèi.",
+       "vn": "Sách của thư viện đều được phân loại theo nội dung. (ôn 按照 – từ Bài 5)"
+      },
+      {
+       "zh": "做好垃圾分类，每个人都有责任。",
+       "py": "Zuòhǎo lājī fēnlèi, měi gè rén dōu yǒu zérèn.",
+       "vn": "Làm tốt việc phân loại rác là trách nhiệm của mỗi người."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 35,
+     "zh": "拒绝",
+     "py": "jùjué",
+     "pos": "Động từ",
+     "vn": "từ chối, khước từ",
+     "hv": "cự tuyệt",
+     "cum": [
+      {
+       "zh": "拒绝浪费",
+       "py": "jùjué làngfèi",
+       "vn": "nói không với lãng phí"
+      },
+      {
+       "zh": "拒绝邀请",
+       "py": "jùjué yāoqǐng",
+       "vn": "từ chối lời mời"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他请我去看电影，我拒绝了。",
+       "py": "Tā qǐng wǒ qù kàn diànyǐng, wǒ jùjué le.",
+       "vn": "Anh ấy mời tôi đi xem phim, tôi đã từ chối."
+      },
+      {
+       "zh": "要是你不想去，可以直接拒绝。",
+       "py": "Yàoshi nǐ bù xiǎng qù, kěyǐ zhíjiē jùjué.",
+       "vn": "Nếu bạn không muốn đi thì cứ từ chối thẳng."
+      }
+     ]
+    },
+    {
+     "i": 42,
+     "zh": "日常",
+     "py": "rìcháng",
+     "pos": "Tính từ",
+     "vn": "hằng ngày, thường ngày",
+     "hv": "nhật thường",
+     "cum": [
+      {
+       "zh": "日常生活",
+       "py": "rìcháng shēnghuó",
+       "vn": "cuộc sống hằng ngày"
+      },
+      {
+       "zh": "日常用语",
+       "py": "rìcháng yòngyǔ",
+       "vn": "câu nói thường ngày"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "手机已经成为我们日常生活的一部分。",
+       "py": "Shǒujī yǐjīng chéngwéi wǒmen rìcháng shēnghuó de yí bùfen.",
+       "vn": "Điện thoại đã trở thành một phần cuộc sống thường ngày của chúng ta. (ôn 成为 – từ Bài 1)"
+      },
+      {
+       "zh": "这本书里都是日常用语，学了马上就能用。",
+       "py": "Zhè běn shū lǐ dōu shì rìcháng yòngyǔ, xué le mǎshàng jiù néng yòng.",
+       "vn": "Cuốn sách này toàn câu nói thường ngày, học xong dùng được ngay."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat"
+ },
+ "nguonAnh": [
+  {
+   "anh": "/images/hsk4v3/bai-10/anh/tuyet.webp",
+   "tacPham": "Snow and Ice World festival in Harbin, China (3238519038).jpg",
+   "tacGia": "Rincewind42 from China",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Snow_and_Ice_World_festival_in_Harbin,_China_(3238519038).jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-10/anh/thung-rac.webp",
+   "tacPham": "NEA recycling bins, Orchard Road.JPG",
+   "tacGia": "Terence Ong",
+   "giayPhep": "CC BY 2.5",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.5/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:NEA_recycling_bins,_Orchard_Road.JPG"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-10/anh/cay-canh.webp",
+   "tacPham": "Tomato plant 2026 G2.jpg",
+   "tacGia": "George Chernilevsky",
+   "giayPhep": "CC BY 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Tomato_plant_2026_G2.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-10/anh/nhiet-ke-lanh.webp",
+   "tacPham": "Thermometer on Mt. Howard (12645517404).jpg",
+   "tacGia": "Oregon Department of Transportation",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Thermometer_on_Mt._Howard_(12645517404).jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-10/anh/ao-day.webp",
+   "tacPham": "Polo Ralph Lauren winter coat jacket.jpg",
+   "tacGia": "Menswear Market",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Polo_Ralph_Lauren_winter_coat_jacket.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-10/anh/quang-chau.webp",
+   "tacPham": "Guangzhou City God Temple 20250121 02.jpg",
+   "tacGia": "沈澄心",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Guangzhou_City_God_Temple_20250121_02.jpg"
+  }
+ ]
 };

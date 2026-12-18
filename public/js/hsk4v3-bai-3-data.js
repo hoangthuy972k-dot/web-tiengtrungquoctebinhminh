@@ -4609,11 +4609,11 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "陈天中",
-    "anh": "/images/hsk4v3/nv/chen.webp"
+    "anh": "/images/nhan-vat/chen.svg"
    },
    {
     "ten": "同学",
-    "anh": "/images/hsk4v3/bai-3/tongxue.webp"
+    "anh": "/images/nhan-vat/tongxue.svg"
    }
   ],
   "preQuiz": [
@@ -4683,11 +4683,11 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "陈天中",
-    "anh": "/images/hsk4v3/nv/chen.webp"
+    "anh": "/images/nhan-vat/chen.svg"
    },
    {
     "ten": "白家月",
-    "anh": "/images/hsk4v3/nv/bai.webp"
+    "anh": "/images/nhan-vat/bai.svg"
    }
   ],
   "preQuiz": [
@@ -4757,7 +4757,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -4822,7 +4822,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -5796,4 +5796,1628 @@ var writingData = {
   "zh": "手机是我生活中最好的朋友。每天早上，我不仅用手机看新闻，还用它学习中文。在饭馆或超市结账时，我几乎不用现金，扫码就能支付。我也很喜欢网购，在网上购物不仅选择多、价格不高，而且送货很快，有时候甚至上午订的东西下午就送到了。刚来中国的时候，我不熟悉路，于是下载了一个地图软件，现在很容易就能找到目的地。除此以外，我还用手机订票、寄快递、点外卖等等。不过，手机方便是方便，就是容易让人乱花钱，而且要注意保护个人信息。所以，我从来不把密码随便告诉别人，也不在网上发自己的身份证号。",
   "py": "Shǒujī shì wǒ shēnghuó zhōng zuìhǎo de péngyou. Měitiān zǎoshang, wǒ bùjǐn yòng shǒujī kàn xīnwén, hái yòng tā xuéxí Zhōngwén. Zài fànguǎn huò chāoshì jiézhàng shí, wǒ jīhū búyòng xiànjīn, sǎomǎ jiù néng zhīfù. Wǒ yě hěn xǐhuan wǎnggòu, zài wǎngshang gòuwù bùjǐn xuǎnzé duō, jiàgé bù gāo, érqiě sònghuò hěn kuài, yǒushíhou shènzhì shàngwǔ dìng de dōngxi xiàwǔ jiù sòngdào le. Gāng lái Zhōngguó de shíhou, wǒ bù shúxi lù, yúshì xiàzài le yí gè dìtú ruǎnjiàn, xiànzài hěn róngyì jiù néng zhǎodào mùdìdì. Chú cǐ yǐwài, wǒ hái yòng shǒujī dìng piào, jì kuàidì, diǎn wàimài děngděng. Búguò, shǒujī fāngbiàn shì fāngbiàn, jiùshì róngyì ràng rén luàn huāqián, érqiě yào zhùyì bǎohù gèrén xìnxī. Suǒyǐ, wǒ cónglái bù bǎ mìmǎ suíbiàn gàosu biérén, yě bú zài wǎngshang fā zìjǐ de shēnfènzhèng hào."
  }
+};
+var trucQuanData = {
+ "anhMo": {
+  "src": "/images/hsk4v3/bai-3/anh/ma-qr.webp",
+  "w": 720,
+  "h": 540,
+  "chu": "Bài 3: Ở Trung Quốc gần như việc gì cũng 扫码 — trả tiền, gọi món, đi xe buýt, kết bạn WeChat. Trần Thiên Trung giờ đã “不仅会扫码结账，还会用手机在网上购物了”. Còn em, hôm nay em đã quét mã lần nào chưa?",
+  "zh": "扫码",
+  "py": "sǎomǎ",
+  "vn": "quét mã (QR)"
+ },
+ "khoiDong": {
+  "de": "Nhìn 4 ảnh, ghép mỗi ảnh với TỪ MỚI đúng và ĐỘNG TỪ hay đi kèm với nó (vd 寄 + 快递 = gửi chuyển phát nhanh). Chạm một thẻ bên dưới rồi chạm vào ảnh (hoặc chạm ảnh trước).",
+  "vi": [
+   {
+    "zh": "支付",
+    "py": "zhīfù",
+    "vn": "thanh toán"
+   },
+   {
+    "zh": "寄",
+    "py": "jì",
+    "vn": "gửi"
+   },
+   {
+    "zh": "过",
+    "py": "guò",
+    "vn": "qua, băng qua"
+   },
+   {
+    "zh": "输入",
+    "py": "shūrù",
+    "vn": "nhập (vào)"
+   }
+  ],
+  "nhanTen": "Từ mới",
+  "nhanVi": "Động từ đi kèm",
+  "khen": "🎉 Đúng hết! Em dùng điện thoại ở Trung Quốc thạo rồi đấy.",
+  "mon": [
+   {
+    "src": "/images/hsk4v3/bai-3/anh/ma-qr.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "扫码",
+    "py": "sǎomǎ",
+    "vn": "quét mã (QR)",
+    "vi": [
+     "支付"
+    ],
+    "giai": "Mã QR dán ở quầy: chỉ cần 扫码支付 (quét mã thanh toán) bằng WeChat hoặc Alipay. Cũng nói 扫码结账, 扫码点菜."
+   },
+   {
+    "src": "/images/hsk4v3/bai-3/anh/buu-kien.webp",
+    "w": 640,
+    "h": 480,
+    "chu": "",
+    "ten": "快递",
+    "py": "kuàidì",
+    "vn": "chuyển phát nhanh; bưu kiện",
+    "vi": [
+     "寄"
+    ],
+    "giai": "Những gói hàng chuyển phát nhanh. Gửi đi: 寄快递; nhận về: 收快递 / 拿快递. Người giao hàng là 快递员."
+   },
+   {
+    "src": "/images/hsk4v3/bai-3/anh/nga-tu.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "十字路口",
+    "py": "shízì lùkǒu",
+    "vn": "ngã tư",
+    "vi": [
+     "过"
+    ],
+    "giai": "Ngã tư đường phố Bắc Kinh. Qua ngã tư: 过十字路口; đến ngã tư thì rẽ: 到十字路口向左转. Không biết đường thì mở bản đồ trên điện thoại!"
+   },
+   {
+    "src": "/images/hsk4v3/bai-3/anh/mat-khau.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "密码",
+    "py": "mìmǎ",
+    "vn": "mật khẩu, mã PIN",
+    "vi": [
+     "输入"
+    ],
+    "giai": "Bàn phím số để 输入密码 (nhập mật khẩu / mã PIN). Bài khóa dặn: 别把密码随便告诉别人."
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-3/anh/nga-tu.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "十字路口 · ngã tư"
+    }
+   ],
+   "tu": [
+    {
+     "i": 0,
+     "zh": "十字路口",
+     "py": "shízì lùkǒu",
+     "pos": "Danh từ",
+     "vn": "ngã tư",
+     "hv": "thập tự lộ khẩu",
+     "cum": [
+      {
+       "zh": "到十字路口",
+       "py": "dào shízì lùkǒu",
+       "vn": "đến ngã tư"
+      },
+      {
+       "zh": "下一个十字路口",
+       "py": "xià yí gè shízì lùkǒu",
+       "vn": "ngã tư tiếp theo"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "到了十字路口，要是不知道怎么走，就用手机地图吧。",
+       "py": "Dào le shízì lùkǒu, yàoshi bù zhīdao zěnme zǒu, jiù yòng shǒujī dìtú ba.",
+       "vn": "Đến ngã tư, nếu không biết đi thế nào thì dùng bản đồ trên điện thoại nhé."
+      },
+      {
+       "zh": "过十字路口的时候要小心，先看看左右有没有车。",
+       "py": "Guò shízì lùkǒu de shíhou yào xiǎoxīn, xiān kànkan zuǒyòu yǒu méiyǒu chē.",
+       "vn": "Khi qua ngã tư phải cẩn thận, nhìn trái nhìn phải xem có xe không đã."
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "zh": "转",
+     "py": "zhuǎn",
+     "pos": "Động từ",
+     "vn": "rẽ, quay (hướng); chuyển, đổi",
+     "hv": "chuyển",
+     "cum": [
+      {
+       "zh": "向左转",
+       "py": "xiàng zuǒ zhuǎn",
+       "vn": "rẽ trái"
+      },
+      {
+       "zh": "右转",
+       "py": "yòu zhuǎn",
+       "vn": "rẽ phải"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "前面那个路口左转，就能看到学校了。",
+       "py": "Qiánmian nàge lùkǒu zuǒ zhuǎn, jiù néng kàndào xuéxiào le.",
+       "vn": "Ở ngã rẽ phía trước rẽ trái là nhìn thấy trường ngay."
+      },
+      {
+       "zh": "从这儿往前走，到第二个路口向右转。",
+       "py": "Cóng zhèr wǎng qián zǒu, dào dì èr gè lùkǒu xiàng yòu zhuǎn.",
+       "vn": "Từ đây đi thẳng, đến ngã rẽ thứ hai thì rẽ phải."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 1,
+     "zh": "直接",
+     "py": "zhíjiē",
+     "pos": "Tính từ",
+     "vn": "trực tiếp, thẳng",
+     "hv": "trực tiếp",
+     "cum": [
+      {
+       "zh": "直接回家",
+       "py": "zhíjiē huíjiā",
+       "vn": "về thẳng nhà"
+      },
+      {
+       "zh": "直接告诉",
+       "py": "zhíjiē gàosu",
+       "vn": "nói thẳng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你有任何问题，都可以直接问我。",
+       "py": "Nǐ yǒu rènhé wèntí, dōu kěyǐ zhíjiē wèn wǒ.",
+       "vn": "Em có bất kỳ vấn đề gì đều có thể hỏi thẳng tôi."
+      },
+      {
+       "zh": "下了课我不去图书馆了，直接回家。",
+       "py": "Xià le kè wǒ bú qù túshūguǎn le, zhíjiē huíjiā.",
+       "vn": "Tan học tôi không đi thư viện nữa, về thẳng nhà."
+      }
+     ]
+    },
+    {
+     "i": 5,
+     "zh": "正",
+     "py": "zhèng",
+     "pos": "Tính từ",
+     "vn": "ngay, chính (đúng hướng)",
+     "hv": "chính",
+     "cum": [
+      {
+       "zh": "正对面",
+       "py": "zhèng duìmiàn",
+       "vn": "ngay đối diện"
+      },
+      {
+       "zh": "正前方",
+       "py": "zhèng qiánfāng",
+       "vn": "ngay phía trước"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "超市就在学校的正对面。",
+       "py": "Chāoshì jiù zài xuéxiào de zhèng duìmiàn.",
+       "vn": "Siêu thị nằm ngay đối diện trường."
+      },
+      {
+       "zh": "银行在超市的正前面，很好找。",
+       "py": "Yínháng zài chāoshì de zhèng qiánmian, hěn hǎo zhǎo.",
+       "vn": "Ngân hàng ở ngay phía trước siêu thị, rất dễ tìm."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 4,
+     "zh": "熟悉",
+     "py": "shúxi",
+     "pos": "Động từ",
+     "vn": "quen thuộc, thạo, biết rõ",
+     "hv": "thục tất",
+     "cum": [
+      {
+       "zh": "熟悉路",
+       "py": "shúxi lù",
+       "vn": "thạo đường"
+      },
+      {
+       "zh": "熟悉环境",
+       "py": "shúxi huánjìng",
+       "vn": "quen môi trường"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "随着在北京住的时间越来越长，我对这儿越来越熟悉了。",
+       "py": "Suízhe zài Běijīng zhù de shíjiān yuèláiyuè cháng, wǒ duì zhèr yuèláiyuè shúxi le.",
+       "vn": "Theo thời gian sống ở Bắc Kinh ngày càng lâu, tôi ngày càng quen nơi này."
+      },
+      {
+       "zh": "新同学来了一个月，已经熟悉学校的环境了。",
+       "py": "Xīn tóngxué lái le yí gè yuè, yǐjīng shúxi xuéxiào de huánjìng le.",
+       "vn": "Bạn học mới đến được một tháng đã quen với môi trường của trường rồi."
+      }
+     ]
+    },
+    {
+     "i": 6,
+     "zh": "目的地",
+     "py": "mùdìdì",
+     "pos": "Danh từ",
+     "vn": "nơi đến, điểm đến",
+     "hv": "mục đích địa",
+     "cum": [
+      {
+       "zh": "找到目的地",
+       "py": "zhǎodào mùdìdì",
+       "vn": "tìm thấy nơi cần đến"
+      },
+      {
+       "zh": "到达目的地",
+       "py": "dàodá mùdìdì",
+       "vn": "đến nơi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "离目的地还有多远？",
+       "py": "Lí mùdìdì hái yǒu duō yuǎn?",
+       "vn": "Còn cách điểm đến bao xa nữa?"
+      },
+      {
+       "zh": "我们坐了三个小时的车，终于到了目的地。",
+       "py": "Wǒmen zuò le sān gè xiǎoshí de chē, zhōngyú dào le mùdìdì.",
+       "vn": "Chúng tôi ngồi xe ba tiếng, cuối cùng cũng tới nơi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 3,
+     "zh": "正好",
+     "py": "zhènghǎo",
+     "pos": "Phó từ / Tính từ",
+     "vn": "vừa khéo, vừa đúng lúc; vừa vặn",
+     "hv": "chính hảo",
+     "cum": [
+      {
+       "zh": "来得正好",
+       "py": "lái de zhènghǎo",
+       "vn": "đến đúng lúc"
+      },
+      {
+       "zh": "正好有空",
+       "py": "zhènghǎo yǒu kōng",
+       "vn": "vừa khéo rảnh"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这件衣服我穿正好，不大也不小。",
+       "py": "Zhè jiàn yīfu wǒ chuān zhènghǎo, bú dà yě bù xiǎo.",
+       "vn": "Cái áo này tôi mặc vừa khít, không to cũng không nhỏ."
+      },
+      {
+       "zh": "你来得正好，我们正要去吃饭呢。",
+       "py": "Nǐ lái de zhènghǎo, wǒmen zhèng yào qù chīfàn ne.",
+       "vn": "Bạn đến đúng lúc lắm, chúng tôi đang định đi ăn đây."
+      }
+     ]
+    },
+    {
+     "i": 34,
+     "zh": "于是",
+     "py": "yúshì",
+     "pos": "Liên từ",
+     "vn": "thế là, vì vậy",
+     "hv": "vu thị",
+     "cum": [
+      {
+       "zh": "于是决定",
+       "py": "yúshì juédìng",
+       "vn": "thế là quyết định"
+      },
+      {
+       "zh": "于是开始",
+       "py": "yúshì kāishǐ",
+       "vn": "thế là bắt đầu"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我等了半个小时他也没来，于是我就一个人去了。",
+       "py": "Wǒ děng le bàn gè xiǎoshí tā yě méi lái, yúshì wǒ jiù yí gèrén qù le.",
+       "vn": "Tôi đợi nửa tiếng anh ấy cũng không đến, thế là tôi đi một mình."
+      },
+      {
+       "zh": "外面下雨了，于是我们决定在家看电影。",
+       "py": "Wàimian xiàyǔ le, yúshì wǒmen juédìng zài jiā kàn diànyǐng.",
+       "vn": "Bên ngoài mưa rồi, thế là chúng tôi quyết định ở nhà xem phim."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 7,
+     "zh": "下载",
+     "py": "xiàzài",
+     "pos": "Động từ",
+     "vn": "tải về",
+     "hv": "hạ tải",
+     "cum": [
+      {
+       "zh": "下载软件",
+       "py": "xiàzài ruǎnjiàn",
+       "vn": "tải phần mềm"
+      },
+      {
+       "zh": "免费下载",
+       "py": "miǎnfèi xiàzài",
+       "vn": "tải miễn phí"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个软件可以免费下载。",
+       "py": "Zhège ruǎnjiàn kěyǐ miǎnfèi xiàzài.",
+       "vn": "Phần mềm này có thể tải miễn phí."
+      },
+      {
+       "zh": "这个App怎么下载？你能教我吗？",
+       "py": "Zhège App zěnme xiàzài? Nǐ néng jiào wǒ ma?",
+       "vn": "Ứng dụng này tải thế nào? Bạn chỉ tôi được không?"
+      }
+     ]
+    },
+    {
+     "i": 10,
+     "zh": "软件",
+     "py": "ruǎnjiàn",
+     "pos": "Danh từ",
+     "vn": "phần mềm, ứng dụng",
+     "hv": "nhuyễn kiện",
+     "cum": [
+      {
+       "zh": "手机软件",
+       "py": "shǒujī ruǎnjiàn",
+       "vn": "ứng dụng điện thoại"
+      },
+      {
+       "zh": "学习软件",
+       "py": "xuéxí ruǎnjiàn",
+       "vn": "phần mềm học tập"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个学中文的软件很好用，你也下载一个吧。",
+       "py": "Zhège xué Zhōngwén de ruǎnjiàn hěn hǎoyòng, nǐ yě xiàzài yí gè ba.",
+       "vn": "Phần mềm học tiếng Trung này rất dễ dùng, bạn cũng tải một cái đi."
+      },
+      {
+       "zh": "我手机里的软件太多了，有一些一次也没用过。",
+       "py": "Wǒ shǒujī lǐ de ruǎnjiàn tài duō le, yǒu yì xiē yí cì yě méiyòng guò.",
+       "vn": "Điện thoại tôi có quá nhiều ứng dụng, có mấy cái chưa dùng lần nào."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-3/anh/ma-qr.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "扫码支付 · quét mã thanh toán"
+    }
+   ],
+   "tu": [
+    {
+     "i": 12,
+     "zh": "扫码",
+     "py": "sǎomǎ",
+     "pos": "Động từ",
+     "vn": "quét mã (QR)",
+     "hv": "tảo mã",
+     "cum": [
+      {
+       "zh": "扫码支付",
+       "py": "sǎomǎ zhīfù",
+       "vn": "quét mã thanh toán"
+      },
+      {
+       "zh": "扫码点菜",
+       "py": "sǎomǎ diǎn cài",
+       "vn": "quét mã gọi món"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "在这家饭馆吃饭要先扫码点菜。",
+       "py": "Zài zhè jiā fànguǎn chīfàn yào xiān sǎomǎ diǎn cài.",
+       "vn": "Ăn ở quán này phải quét mã gọi món trước."
+      },
+      {
+       "zh": "现在坐公共汽车也可以扫码了。",
+       "py": "Xiànzài zuò gōnggòngqìchē yě kěyǐ sǎomǎ le.",
+       "vn": "Bây giờ đi xe buýt cũng quét mã được rồi."
+      }
+     ]
+    },
+    {
+     "i": 9,
+     "zh": "支付",
+     "py": "zhīfù",
+     "pos": "Động từ",
+     "vn": "chi trả, thanh toán",
+     "hv": "chi phó",
+     "cum": [
+      {
+       "zh": "手机支付",
+       "py": "shǒujī zhīfù",
+       "vn": "thanh toán bằng điện thoại"
+      },
+      {
+       "zh": "网上支付",
+       "py": "wǎngshang zhīfù",
+       "vn": "thanh toán trực tuyến"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "在中国，买一瓶水也可以用手机支付。",
+       "py": "Zài Zhōngguó, mǎi yì píng shuǐ yě kěyǐ yòng shǒujī zhīfù.",
+       "vn": "Ở Trung Quốc, mua một chai nước cũng có thể thanh toán bằng điện thoại."
+      },
+      {
+       "zh": "你想怎么支付？用现金还是用手机？",
+       "py": "Nǐ xiǎng zěnme zhīfù? Yòng xiànjīn háishi yòng shǒujī?",
+       "vn": "Bạn muốn thanh toán thế nào? Dùng tiền mặt hay điện thoại?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 17,
+     "zh": "微信",
+     "py": "Wēixìn",
+     "pos": "Danh từ riêng",
+     "vn": "WeChat (ứng dụng nhắn tin)",
+     "hv": "vi tín",
+     "cum": [
+      {
+       "zh": "加微信",
+       "py": "jiā Wēixìn",
+       "vn": "kết bạn WeChat"
+      },
+      {
+       "zh": "发微信",
+       "py": "fā Wēixìn",
+       "vn": "nhắn WeChat"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我们加个微信吧，有任何问题都可以问我。",
+       "py": "Wǒmen jiā gè Wēixìn ba, yǒu rènhé wèntí dōu kěyǐ wèn wǒ.",
+       "vn": "Mình kết bạn WeChat nhé, có bất kỳ vấn đề gì cứ hỏi mình."
+      },
+      {
+       "zh": "到家以后给我发个微信吧。",
+       "py": "Dào jiā yǐhòu gěi wǒ fā gè Wēixìn ba.",
+       "vn": "Về đến nhà thì nhắn WeChat cho tôi nhé."
+      }
+     ]
+    },
+    {
+     "i": 18,
+     "zh": "支付宝",
+     "py": "Zhīfùbǎo",
+     "pos": "Danh từ riêng",
+     "vn": "Alipay (ví điện tử)",
+     "hv": "chi phó bảo",
+     "cum": [
+      {
+       "zh": "用支付宝",
+       "py": "yòng Zhīfùbǎo",
+       "vn": "dùng Alipay"
+      },
+      {
+       "zh": "下载支付宝",
+       "py": "xiàzài Zhīfùbǎo",
+       "vn": "tải Alipay"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这儿可以用支付宝吗？",
+       "py": "Zhèr kěyǐ yòng Zhīfùbǎo ma?",
+       "vn": "Ở đây dùng Alipay được không?"
+      },
+      {
+       "zh": "我在支付宝上给他转了两百块钱。",
+       "py": "Wǒ zài Zhīfùbǎo shàng gěi tā zhuǎn le liǎngbǎi kuài qián.",
+       "vn": "Tôi chuyển cho anh ấy hai trăm tệ qua Alipay."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 19,
+     "zh": "现金",
+     "py": "xiànjīn",
+     "pos": "Danh từ",
+     "vn": "tiền mặt",
+     "hv": "hiện kim",
+     "cum": [
+      {
+       "zh": "带现金",
+       "py": "dài xiànjīn",
+       "vn": "mang tiền mặt"
+      },
+      {
+       "zh": "用现金",
+       "py": "yòng xiànjīn",
+       "vn": "dùng tiền mặt"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "现在很多年轻人出门都不带现金了。",
+       "py": "Xiànzài hěn duō niánqīngrén chūmén dōu bú dài xiànjīn le.",
+       "vn": "Bây giờ nhiều người trẻ ra ngoài không mang tiền mặt nữa."
+      },
+      {
+       "zh": "我的手机没电了，还好身上带了一点儿现金。",
+       "py": "Wǒ de shǒujī méi diàn le, háihǎo shēnshang dài le yìdiǎnr xiànjīn.",
+       "vn": "Điện thoại tôi hết pin, may mà trong người có mang ít tiền mặt."
+      }
+     ]
+    },
+    {
+     "i": 13,
+     "zh": "结账",
+     "py": "jiézhàng",
+     "pos": "Động từ",
+     "vn": "thanh toán, tính tiền",
+     "hv": "kết trướng",
+     "cum": [
+      {
+       "zh": "扫码结账",
+       "py": "sǎomǎ jiézhàng",
+       "vn": "quét mã thanh toán"
+      },
+      {
+       "zh": "去结账",
+       "py": "qù jiézhàng",
+       "vn": "đi thanh toán"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "服务员，我们吃好了，结账！",
+       "py": "Fúwùyuán, wǒmen chī hǎo le, jiézhàng!",
+       "vn": "Phục vụ ơi, chúng tôi ăn xong rồi, tính tiền!"
+      },
+      {
+       "zh": "今天我请客，我去结账。",
+       "py": "Jīntiān wǒ qǐngkè, wǒ qù jiézhàng.",
+       "vn": "Hôm nay tôi mời, để tôi đi thanh toán."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 20,
+     "zh": "网购",
+     "py": "wǎnggòu",
+     "pos": "Động từ",
+     "vn": "mua hàng trên mạng, mua online",
+     "hv": "võng cấu",
+     "cum": [
+      {
+       "zh": "喜欢网购",
+       "py": "xǐhuan wǎnggòu",
+       "vn": "thích mua online"
+      },
+      {
+       "zh": "第一次网购",
+       "py": "dì yí cì wǎnggòu",
+       "vn": "lần đầu mua online"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我妈妈以前不会网购，现在每天都在网上买东西。",
+       "py": "Wǒ māma yǐqián bú huì wǎnggòu, xiànzài měitiān dōu zài wǎngshang mǎi dōngxi.",
+       "vn": "Trước kia mẹ tôi không biết mua online, giờ ngày nào cũng mua đồ trên mạng."
+      },
+      {
+       "zh": "网购虽然方便，但是有时候买到的东西和照片上的不一样。",
+       "py": "Wǎnggòu suīrán fāngbiàn, dànshì yǒushíhou mǎidào de dōngxi hé zhàopiàn shàng de bù yíyàng.",
+       "vn": "Mua online tuy tiện, nhưng đôi khi đồ mua về khác với trong ảnh."
+      }
+     ]
+    },
+    {
+     "i": 14,
+     "zh": "购物",
+     "py": "gòuwù",
+     "pos": "Động từ",
+     "vn": "mua sắm",
+     "hv": "cấu vật",
+     "cum": [
+      {
+       "zh": "网上购物",
+       "py": "wǎngshang gòuwù",
+       "vn": "mua sắm trên mạng"
+      },
+      {
+       "zh": "去商场购物",
+       "py": "qù shāngchǎng gòuwù",
+       "vn": "đi trung tâm thương mại mua sắm"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "周末我常常跟朋友去商场购物。",
+       "py": "Zhōumò wǒ chángcháng gēn péngyou qù shāngchǎng gòuwù.",
+       "vn": "Cuối tuần tôi thường đi trung tâm thương mại mua sắm với bạn."
+      },
+      {
+       "zh": "我不太喜欢购物，觉得太累了。",
+       "py": "Wǒ bú tài xǐhuan gòuwù, juéde tài lèi le.",
+       "vn": "Tôi không thích mua sắm lắm, thấy mệt quá."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-3/anh/buu-kien.webp",
+     "w": 640,
+     "h": 480,
+     "chu": "快递 · bưu kiện chuyển phát nhanh"
+    }
+   ],
+   "tu": [
+    {
+     "i": 16,
+     "zh": "快递",
+     "py": "kuàidì",
+     "pos": "Danh từ",
+     "vn": "chuyển phát nhanh; bưu kiện",
+     "hv": "khoái đệ",
+     "cum": [
+      {
+       "zh": "收快递",
+       "py": "shōu kuàidì",
+       "vn": "nhận hàng"
+      },
+      {
+       "zh": "快递员",
+       "py": "kuàidìyuán",
+       "vn": "shipper"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我去楼下拿个快递，马上回来。",
+       "py": "Wǒ qù lóuxià ná gè kuàidì, mǎshàng huílai.",
+       "vn": "Tôi xuống dưới lấy bưu kiện, quay lại ngay."
+      },
+      {
+       "zh": "我的快递到了，快递员让我去门口拿。",
+       "py": "Wǒ de kuàidì dào le, kuàidìyuán ràng wǒ qù ménkǒu ná.",
+       "vn": "Hàng của tôi đến rồi, shipper bảo tôi ra cổng lấy."
+      }
+     ]
+    },
+    {
+     "i": 21,
+     "zh": "寄",
+     "py": "jì",
+     "pos": "Động từ",
+     "vn": "gửi (thư, bưu kiện)",
+     "hv": "ký",
+     "cum": [
+      {
+       "zh": "寄快递",
+       "py": "jì kuàidì",
+       "vn": "gửi chuyển phát nhanh"
+      },
+      {
+       "zh": "寄给家人",
+       "py": "jìgěi jiārén",
+       "vn": "gửi cho gia đình"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我给妈妈寄了一些北京的点心。",
+       "py": "Wǒ gěi māma jì le yìxiē Běijīng de diǎnxin.",
+       "vn": "Tôi gửi cho mẹ một ít bánh ngọt Bắc Kinh."
+      },
+      {
+       "zh": "这个快递明天寄出去，后天就能到上海。",
+       "py": "Zhège kuàidì míngtiān jì chūqu, hòutiān jiù néng dào Shànghǎi.",
+       "vn": "Gói hàng này mai gửi đi, ngày kia là tới Thượng Hải."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 15,
+     "zh": "订",
+     "py": "dìng",
+     "pos": "Động từ",
+     "vn": "đặt (hàng, vé, phòng)",
+     "hv": "đính",
+     "cum": [
+      {
+       "zh": "订票",
+       "py": "dìng piào",
+       "vn": "đặt vé"
+      },
+      {
+       "zh": "订房间",
+       "py": "dìng fángjiān",
+       "vn": "đặt phòng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我已经在网上订好了去上海的火车票。",
+       "py": "Wǒ yǐjīng zài wǎngshang dìnghǎo le qù Shànghǎi de huǒchēpiào.",
+       "vn": "Tôi đã đặt xong vé tàu đi Thượng Hải trên mạng."
+      },
+      {
+       "zh": "我们先在网上订个房间吧。",
+       "py": "Wǒmen xiān zài wǎngshang dìng gè fángjiān ba.",
+       "vn": "Chúng ta đặt phòng trên mạng trước đi."
+      }
+     ]
+    },
+    {
+     "i": 23,
+     "zh": "货",
+     "py": "huò",
+     "pos": "Danh từ",
+     "vn": "hàng, hàng hóa",
+     "hv": "hóa",
+     "cum": [
+      {
+       "zh": "送货",
+       "py": "sònghuò",
+       "vn": "giao hàng"
+      },
+      {
+       "zh": "到货",
+       "py": "dào huò",
+       "vn": "hàng về"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这家店发货很快，昨天订的东西今天就到了。",
+       "py": "Zhè jiā diàn fā huò hěn kuài, zuótiān dìng de dōngxi jīntiān jiù dào le.",
+       "vn": "Cửa hàng này gửi hàng rất nhanh, đồ đặt hôm qua hôm nay đã đến."
+      },
+      {
+       "zh": "我买的衣服已经到货了，下午去拿。",
+       "py": "Wǒ mǎi de yīfu yǐjīng dào huò le, xiàwǔ qù ná.",
+       "vn": "Quần áo tôi mua đã về hàng rồi, chiều nay đi lấy."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 11,
+     "zh": "不仅",
+     "py": "bùjǐn",
+     "pos": "Liên từ",
+     "vn": "không những, không chỉ",
+     "hv": "bất cận",
+     "cum": [
+      {
+       "zh": "不仅……还……",
+       "py": "bùjǐn…… hái……",
+       "vn": "không những … mà còn …"
+      },
+      {
+       "zh": "不仅……而且……",
+       "py": "bùjǐn…… érqiě……",
+       "vn": "không những … mà còn …"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这家饭馆的菜不仅好吃，而且很便宜。",
+       "py": "Zhè jiā fànguǎn de cài bùjǐn hǎochī, érqiě hěn piányi.",
+       "vn": "Món ăn ở quán này không những ngon mà còn rẻ."
+      },
+      {
+       "zh": "他不仅会说中文，还会写很多汉字。",
+       "py": "Tā bùjǐn huì shuō Zhōngwén, hái huì xiě hěn duō hànzì.",
+       "vn": "Anh ấy không những nói được tiếng Trung mà còn viết được rất nhiều chữ Hán."
+      }
+     ]
+    },
+    {
+     "i": 24,
+     "zh": "甚至",
+     "py": "shènzhì",
+     "pos": "Liên từ",
+     "vn": "thậm chí, ngay cả",
+     "hv": "thậm chí",
+     "cum": [
+      {
+       "zh": "甚至还",
+       "py": "shènzhì hái",
+       "vn": "thậm chí còn"
+      },
+      {
+       "zh": "甚至连……都……",
+       "py": "shènzhì lián…… dōu……",
+       "vn": "thậm chí ngay cả … cũng …"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他太忙了，甚至连吃饭的时间都没有。",
+       "py": "Tā tài máng le, shènzhì lián chīfàn de shíjiān dōu méiyǒu.",
+       "vn": "Anh ấy bận quá, thậm chí đến thời gian ăn cơm cũng không có."
+      },
+      {
+       "zh": "这个问题太简单了，甚至小孩子都知道。",
+       "py": "Zhège wèntí tài jiǎndān le, shènzhì xiǎoháizi dōu zhīdao.",
+       "vn": "Câu hỏi này đơn giản quá, đến trẻ con cũng biết."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-3/anh/ngon-tay.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "动动手指 · chạm ngón tay lên màn hình"
+    }
+   ],
+   "tu": [
+    {
+     "i": 26,
+     "zh": "手指",
+     "py": "shǒuzhǐ",
+     "pos": "Danh từ",
+     "vn": "ngón tay",
+     "hv": "thủ chỉ",
+     "cum": [
+      {
+       "zh": "动动手指",
+       "py": "dòngdong shǒuzhǐ",
+       "vn": "động ngón tay"
+      },
+      {
+       "zh": "用手指点",
+       "py": "yòng shǒuzhǐ diǎn",
+       "vn": "dùng ngón tay chạm"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "现在动动手指就能订到饭店，太方便了。",
+       "py": "Xiànzài dòngdong shǒuzhǐ jiù néng dìng dào fàndiàn, tài fāngbiàn le.",
+       "vn": "Bây giờ chạm vài cái là đặt được khách sạn, tiện quá."
+      },
+      {
+       "zh": "她用手指在手机上点了一下，就买好了。",
+       "py": "Tā yòng shǒuzhǐ zài shǒujī shàng diǎn le yíxià, jiù mǎihǎo le.",
+       "vn": "Cô ấy chạm ngón tay lên điện thoại một cái là mua xong."
+      }
+     ]
+    },
+    {
+     "i": 27,
+     "zh": "乱",
+     "py": "luàn",
+     "pos": "Phó từ / Tính từ",
+     "vn": "bừa bãi, lung tung; lộn xộn",
+     "hv": "loạn",
+     "cum": [
+      {
+       "zh": "乱花钱",
+       "py": "luàn huāqián",
+       "vn": "tiêu tiền lung tung"
+      },
+      {
+       "zh": "很乱",
+       "py": "hěn luàn",
+       "vn": "rất lộn xộn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你的房间太乱了，快收拾一下吧。",
+       "py": "Nǐ de fángjiān tài luàn le, kuài shōushi yíxià ba.",
+       "vn": "Phòng cậu bừa quá, mau dọn dẹp đi."
+      },
+      {
+       "zh": "钱要用在有用的地方，不能乱花。",
+       "py": "Qián yào yòng zài yǒuyòng de dìfang, bù néng luàn huā.",
+       "vn": "Tiền phải dùng vào chỗ có ích, không được tiêu lung tung."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 28,
+     "zh": "管",
+     "py": "guǎn",
+     "pos": "Động từ",
+     "vn": "quản, kiểm soát, trông coi",
+     "hv": "quản",
+     "cum": [
+      {
+       "zh": "管住自己",
+       "py": "guǎn zhù zìjǐ",
+       "vn": "tự kiểm soát bản thân"
+      },
+      {
+       "zh": "管不住",
+       "py": "guǎn bu zhù",
+       "vn": "không kiểm soát được"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我妈管我管得很严，晚上十点以前必须回家。",
+       "py": "Wǒ mā guǎn wǒ guǎn de hěn yán, wǎnshang shí diǎn yǐqián bìxū huíjiā.",
+       "vn": "Mẹ quản tôi rất nghiêm, phải về nhà trước 10 giờ tối."
+      },
+      {
+       "zh": "这件事你别管了，我自己能解决。",
+       "py": "Zhè jiàn shì nǐ bié guǎn le, wǒ zìjǐ néng jiějué.",
+       "vn": "Việc này bạn đừng bận tâm, tôi tự giải quyết được."
+      }
+     ]
+    },
+    {
+     "i": 36,
+     "zh": "随便",
+     "py": "suíbiàn",
+     "pos": "Tính từ / Động từ / Liên từ",
+     "vn": "tùy tiện, tùy ý; gì cũng được",
+     "hv": "tùy tiện",
+     "cum": [
+      {
+       "zh": "别随便",
+       "py": "bié suíbiàn",
+       "vn": "đừng tùy tiện"
+      },
+      {
+       "zh": "随便看看",
+       "py": "suíbiàn kànkan",
+       "vn": "cứ xem tự nhiên"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "A：你想吃什么？B：随便，你点吧。",
+       "py": "A: nǐ xiǎng chī shénme? B: suíbiàn, nǐ diǎn ba.",
+       "vn": "A: Bạn muốn ăn gì? B: Gì cũng được, bạn gọi đi."
+      },
+      {
+       "zh": "这是别人的东西，不要随便拿。",
+       "py": "Zhè shì biérén de dōngxi, búyào suíbiàn ná.",
+       "vn": "Đây là đồ của người khác, đừng tùy tiện lấy."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 37,
+     "zh": "技术",
+     "py": "jìshù",
+     "pos": "Danh từ",
+     "vn": "kỹ thuật, công nghệ",
+     "hv": "kỹ thuật",
+     "cum": [
+      {
+       "zh": "新技术",
+       "py": "xīn jìshù",
+       "vn": "công nghệ mới"
+      },
+      {
+       "zh": "技术很好",
+       "py": "jìshù hěn hǎo",
+       "vn": "tay nghề giỏi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "随着技术的发展，手机能做的事情越来越多了。",
+       "py": "Suízhe jìshù de fāzhǎn, shǒujī néng zuò de shìqing yuèláiyuè duō le.",
+       "vn": "Cùng với sự phát triển của công nghệ, việc điện thoại làm được ngày càng nhiều."
+      },
+      {
+       "zh": "这位医生的技术很好，很多人来找他看病。",
+       "py": "Zhè wèi yīshēng de jìshù hěn hǎo, hěn duō rén lái zhǎo tā kànbìng.",
+       "vn": "Tay nghề của bác sĩ này rất giỏi, rất nhiều người tìm đến ông ấy khám bệnh."
+      }
+     ]
+    },
+    {
+     "i": 25,
+     "zh": "改变",
+     "py": "gǎibiàn",
+     "pos": "Động từ",
+     "vn": "thay đổi, làm thay đổi",
+     "hv": "cải biến",
+     "cum": [
+      {
+       "zh": "改变习惯",
+       "py": "gǎibiàn xíguàn",
+       "vn": "thay đổi thói quen"
+      },
+      {
+       "zh": "改变生活",
+       "py": "gǎibiàn shēnghuó",
+       "vn": "thay đổi cuộc sống"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "手机改变了我们的生活。",
+       "py": "Shǒujī gǎibiàn le wǒmen de shēnghuó.",
+       "vn": "Điện thoại đã thay đổi cuộc sống của chúng ta."
+      },
+      {
+       "zh": "听了老师的建议，他改变了自己的学习方法。",
+       "py": "Tīng le lǎoshī de jiànyì, tā gǎibiàn le zìjǐ de xuéxí fāngfǎ.",
+       "vn": "Nghe lời khuyên của thầy, cậu ấy đã thay đổi phương pháp học của mình."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 29,
+     "zh": "提供",
+     "py": "tígōng",
+     "pos": "Động từ",
+     "vn": "cung cấp",
+     "hv": "đề cung",
+     "cum": [
+      {
+       "zh": "提供信息",
+       "py": "tígōng xìnxī",
+       "vn": "cung cấp thông tin"
+      },
+      {
+       "zh": "提供帮助",
+       "py": "tígōng bāngzhù",
+       "vn": "giúp đỡ, hỗ trợ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "学校为外国学生提供了很多帮助。",
+       "py": "Xuéxiào wèi wàiguó xuésheng tígōng le hěn duō bāngzhù.",
+       "vn": "Trường đã hỗ trợ sinh viên nước ngoài rất nhiều."
+      },
+      {
+       "zh": "这家宾馆提供早饭，不用出去买了。",
+       "py": "Zhè jiā bīnguǎn tígōng zǎofàn, búyòng chūqu mǎi le.",
+       "vn": "Khách sạn này có phục vụ bữa sáng, không cần ra ngoài mua."
+      }
+     ]
+    },
+    {
+     "i": 31,
+     "zh": "个人",
+     "py": "gèrén",
+     "pos": "Danh từ",
+     "vn": "cá nhân",
+     "hv": "cá nhân",
+     "cum": [
+      {
+       "zh": "个人信息",
+       "py": "gèrén xìnxī",
+       "vn": "thông tin cá nhân"
+      },
+      {
+       "zh": "我个人觉得",
+       "py": "wǒ gèrén juéde",
+       "vn": "cá nhân tôi thấy"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这是我个人的看法，你们觉得呢？",
+       "py": "Zhè shì wǒ gèrén de kànfǎ, nǐmen juéde ne?",
+       "vn": "Đây là quan điểm cá nhân tôi, các bạn thấy sao?"
+      },
+      {
+       "zh": "不要在网上随便写自己的个人信息。",
+       "py": "Búyào zài wǎngshang suíbiàn xiě zìjǐ de gèrén xìnxī.",
+       "vn": "Đừng tùy tiện viết thông tin cá nhân của mình lên mạng."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-3/anh/mat-khau.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "输入密码 · nhập mật khẩu"
+    }
+   ],
+   "tu": [
+    {
+     "i": 30,
+     "zh": "身份证",
+     "py": "shēnfènzhèng",
+     "pos": "Danh từ",
+     "vn": "chứng minh thư, thẻ căn cước",
+     "hv": "thân phận chứng",
+     "cum": [
+      {
+       "zh": "带身份证",
+       "py": "dài shēnfènzhèng",
+       "vn": "mang căn cước"
+      },
+      {
+       "zh": "身份证号",
+       "py": "shēnfènzhèng hào",
+       "vn": "số căn cước"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "坐火车的时候一定要带身份证。",
+       "py": "Zuò huǒchē de shíhou yídìng yào dài shēnfènzhèng.",
+       "vn": "Khi đi tàu hỏa nhất định phải mang căn cước."
+      },
+      {
+       "zh": "办银行卡的时候，需要提供身份证。",
+       "py": "Bàn yínhángkǎ de shíhou, xūyào tígōng shēnfènzhèng.",
+       "vn": "Khi làm thẻ ngân hàng cần xuất trình căn cước."
+      }
+     ]
+    },
+    {
+     "i": 35,
+     "zh": "密码",
+     "py": "mìmǎ",
+     "pos": "Danh từ",
+     "vn": "mật khẩu, mã PIN",
+     "hv": "mật mã",
+     "cum": [
+      {
+       "zh": "输入密码",
+       "py": "shūrù mìmǎ",
+       "vn": "nhập mật khẩu"
+      },
+      {
+       "zh": "忘记密码",
+       "py": "wàngjì mìmǎ",
+       "vn": "quên mật khẩu"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我忘了手机的密码，打不开了。",
+       "py": "Wǒ wàng le shǒujī de mìmǎ, dǎ bu kāi le.",
+       "vn": "Tôi quên mật khẩu điện thoại, không mở được nữa."
+      },
+      {
+       "zh": "密码最好不要用自己的生日。",
+       "py": "Mìmǎ zuìhǎo búyào yòng zìjǐ de shēngrì.",
+       "vn": "Mật khẩu tốt nhất đừng dùng ngày sinh của mình."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 32,
+     "zh": "能否",
+     "py": "néngfǒu",
+     "pos": "Động từ",
+     "vn": "có thể … hay không, liệu có",
+     "hv": "năng phủ",
+     "cum": [
+      {
+       "zh": "能否参加",
+       "py": "néngfǒu cānjiā",
+       "vn": "có thể tham gia không"
+      },
+      {
+       "zh": "能否成功",
+       "py": "néngfǒu chénggōng",
+       "vn": "có thành công không"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "明天的比赛能否进行，还要看天气。",
+       "py": "Míngtiān de bǐsài néngfǒu jìnxíng, hái yào kàn tiānqì.",
+       "vn": "Trận đấu ngày mai có diễn ra được hay không còn phải xem thời tiết."
+      },
+      {
+       "zh": "我也不知道自己能否通过这次考试。",
+       "py": "Wǒ yě bù zhīdao zìjǐ néngfǒu tōngguò zhè cì kǎoshì.",
+       "vn": "Tôi cũng không biết mình có qua được kỳ thi lần này hay không."
+      }
+     ]
+    },
+    {
+     "i": 40,
+     "zh": "保证",
+     "py": "bǎozhèng",
+     "pos": "Động từ / Danh từ",
+     "vn": "bảo đảm, cam đoan; sự bảo đảm",
+     "hv": "bảo chứng",
+     "cum": [
+      {
+       "zh": "保证安全",
+       "py": "bǎozhèng ānquán",
+       "vn": "bảo đảm an toàn"
+      },
+      {
+       "zh": "我保证",
+       "py": "wǒ bǎozhèng",
+       "vn": "tôi cam đoan"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我保证以后不乱花钱了。",
+       "py": "Wǒ bǎozhèng yǐhòu bú luàn huāqián le.",
+       "vn": "Con cam đoan sau này không tiêu tiền lung tung nữa."
+      },
+      {
+       "zh": "每天一定要保证有八个小时的睡觉时间。",
+       "py": "Měitiān yídìng yào bǎozhèng yǒu bā gè xiǎoshí de shuìjiào shíjiān.",
+       "vn": "Mỗi ngày nhất định phải đảm bảo có tám tiếng để ngủ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 33,
+     "zh": "保护",
+     "py": "bǎohù",
+     "pos": "Động từ",
+     "vn": "bảo vệ",
+     "hv": "bảo hộ",
+     "cum": [
+      {
+       "zh": "保护信息",
+       "py": "bǎohù xìnxī",
+       "vn": "bảo vệ thông tin"
+      },
+      {
+       "zh": "保护环境",
+       "py": "bǎohù huánjìng",
+       "vn": "bảo vệ môi trường"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "看手机时间太长对眼睛不好，要注意保护眼睛。",
+       "py": "Kàn shǒujī shíjiān tài cháng duì yǎnjing bù hǎo, yào zhùyì bǎohù yǎnjing.",
+       "vn": "Xem điện thoại quá lâu không tốt cho mắt, phải chú ý bảo vệ mắt."
+      },
+      {
+       "zh": "保护环境是每个人的事。",
+       "py": "Bǎohù huánjìng shì měi gèrén de shì.",
+       "vn": "Bảo vệ môi trường là việc của mỗi người."
+      }
+     ]
+    },
+    {
+     "i": 41,
+     "zh": "网络",
+     "py": "wǎngluò",
+     "pos": "Danh từ",
+     "vn": "mạng, Internet",
+     "hv": "võng lạc",
+     "cum": [
+      {
+       "zh": "网络安全",
+       "py": "wǎngluò ānquán",
+       "vn": "an ninh mạng"
+      },
+      {
+       "zh": "没有网络",
+       "py": "méiyǒu wǎngluò",
+       "vn": "không có mạng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这里没有网络，手机不能用。",
+       "py": "Zhèli méiyǒu wǎngluò, shǒujī bù néng yòng.",
+       "vn": "Ở đây không có mạng, điện thoại không dùng được."
+      },
+      {
+       "zh": "有了网络，在家也能上课。",
+       "py": "Yǒu le wǎngluò, zài jiā yě néng shàngkè.",
+       "vn": "Có mạng Internet, ở nhà cũng học được."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 38,
+     "zh": "法律",
+     "py": "fǎlǜ",
+     "pos": "Danh từ",
+     "vn": "pháp luật, luật",
+     "hv": "pháp luật",
+     "cum": [
+      {
+       "zh": "学法律",
+       "py": "xué fǎlǜ",
+       "vn": "học luật"
+      },
+      {
+       "zh": "法律手段",
+       "py": "fǎlǜ shǒuduàn",
+       "vn": "biện pháp pháp luật"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他大学学的是法律专业。",
+       "py": "Tā dà xuéxue de shì fǎlǜ zhuānyè.",
+       "vn": "Ở đại học anh ấy học chuyên ngành luật."
+      },
+      {
+       "zh": "要是遇到问题，可以用法律保护自己。",
+       "py": "Yàoshi yùdào wèntí, kěyǐ yòng fǎlǜ bǎohù zìjǐ.",
+       "vn": "Nếu gặp vấn đề, có thể dùng pháp luật để bảo vệ mình."
+      }
+     ]
+    },
+    {
+     "i": 39,
+     "zh": "手段",
+     "py": "shǒuduàn",
+     "pos": "Danh từ",
+     "vn": "biện pháp, phương tiện, cách thức",
+     "hv": "thủ đoạn",
+     "cum": [
+      {
+       "zh": "技术手段",
+       "py": "jìshù shǒuduàn",
+       "vn": "biện pháp kỹ thuật"
+      },
+      {
+       "zh": "支付手段",
+       "py": "zhīfù shǒuduàn",
+       "vn": "phương tiện thanh toán"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "现在手机已经成为人们最常用的支付手段。",
+       "py": "Xiànzài shǒujī yǐjīng chéngwéi rénmen zuì chángyòng de zhīfù shǒuduàn.",
+       "vn": "Bây giờ điện thoại đã trở thành phương tiện thanh toán mọi người dùng nhiều nhất."
+      },
+      {
+       "zh": "学习语言的手段很多，比如看电影、听歌。",
+       "py": "Xuéxí yǔyán de shǒuduàn hěn duō, bǐrú kàn diànyǐng, tīng gē.",
+       "vn": "Có rất nhiều cách học ngoại ngữ, ví dụ như xem phim, nghe nhạc."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 8,
+     "zh": "进行",
+     "py": "jìnxíng",
+     "pos": "Động từ",
+     "vn": "tiến hành",
+     "hv": "tiến hành",
+     "cum": [
+      {
+       "zh": "进行交流",
+       "py": "jìnxíng jiāoliú",
+       "vn": "tiến hành giao lưu"
+      },
+      {
+       "zh": "进行比赛",
+       "py": "jìnxíng bǐsài",
+       "vn": "tiến hành thi đấu"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "两国学生在会上进行了交流。",
+       "py": "Liǎng guó xuésheng zài huì shàng jìnxíng le jiāoliú.",
+       "vn": "Sinh viên hai nước đã giao lưu với nhau tại buổi gặp."
+      },
+      {
+       "zh": "比赛正在进行，请大家不要大声说话。",
+       "py": "Bǐsài zhèngzài jìnxíng, qǐng dàjiā búyào dàshēng shuōhuà.",
+       "vn": "Cuộc thi đang diễn ra, mọi người đừng nói to."
+      }
+     ]
+    },
+    {
+     "i": 22,
+     "zh": "等",
+     "py": "děng",
+     "pos": "Trợ từ",
+     "vn": "v.v., vân vân",
+     "hv": "đẳng",
+     "cum": [
+      {
+       "zh": "等等",
+       "py": "děngděng",
+       "vn": "vân vân"
+      },
+      {
+       "zh": "……等方面",
+       "py": "…… Děng fāngmiàn",
+       "vn": "các mặt như …"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我们家附近有超市、银行、医院等，生活很方便。",
+       "py": "Wǒmen jiā fùjìn yǒu chāoshì, yínháng, yīyuàn děng, shēnghuó hěn fāngbiàn.",
+       "vn": "Gần nhà tôi có siêu thị, ngân hàng, bệnh viện…, sống rất tiện."
+      },
+      {
+       "zh": "我去超市买了水果、牛奶、面包等东西。",
+       "py": "Wǒ qù chāoshì mǎi le shuǐguǒ, niúnǎi, miànbāo děng dōngxi.",
+       "vn": "Tôi đi siêu thị mua hoa quả, sữa, bánh mì và các thứ khác."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat"
+ },
+ "nguonAnh": [
+  {
+   "anh": "/images/hsk4v3/bai-3/anh/ma-qr.webp",
+   "tacPham": "Ingenico ISC250 Payment NETS QR.jpg",
+   "tacGia": "Sonixrulerz",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Ingenico_ISC250_Payment_NETS_QR.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-3/anh/buu-kien.webp",
+   "tacPham": "Kerry Express EQD-9869 and Taipei Stadium 20220922.jpg",
+   "tacGia": "ThomasYehYeh",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Kerry_Express_EQD-9869_and_Taipei_Stadium_20220922.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-3/anh/nga-tu.webp",
+   "tacPham": "Beijing Xidan crossroads between Xinwenhuajie and Xirongxianhutong 20160313.jpg",
+   "tacGia": "ウィキ太郎 Wiki Taro",
+   "giayPhep": "Public domain",
+   "giayPhepUrl": "",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Beijing_Xidan_crossroads_between_Xinwenhuajie_and_Xirongxianhutong_20160313.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-3/anh/mat-khau.webp",
+   "tacPham": "ATM pinpad in german.jpg",
+   "tacGia": "Neitram at German Wikipedia",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:ATM_pinpad_in_german.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-3/anh/ngon-tay.webp",
+   "tacPham": "Scrolling on phone.jpg",
+   "tacGia": "Japanexperterna.se",
+   "giayPhep": "CC BY-SA 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Scrolling_on_phone.jpg"
+  }
+ ]
 };

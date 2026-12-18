@@ -22,7 +22,7 @@
 
 "dialogs": [
   {"tab":"Đi xem phòng thuê","scene":"在房东家 · Ở nhà chủ nhà (Bạch Gia Nguyệt muốn thuê nhà, Lý Văn đi cùng cô ấy xem phòng)","anh":"kv-1",
-   "nguoi":[{"ten":"房东","anh":"fangdong"},"白家月"],
+   "nguoi":[{"ten":"房东","anh":"/images/nhan-vat/fangdong.svg"},"白家月"],
    "preQuiz":[
      {"q":"白家月在看的房子每个月房租是多少？","opts":["3500元","5000元","5500元","6500元"],"ans":2},
      {"q":"白家月在看的房子离哪里近？","opts":["公司","地铁站","公交站","大超市"],"ans":1}],

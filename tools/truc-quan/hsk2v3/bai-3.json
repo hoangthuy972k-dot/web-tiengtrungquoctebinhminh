@@ -1,0 +1,329 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! 不错，不错！",
+    "mon": [
+      {
+        "anh": "rua-tao",
+        "ten": "洗",
+        "giai": "Táo được xả dưới vòi nước cho sạch — 洗 xǐ là rửa (洗苹果, 洗手, 洗衣服)."
+      },
+      {
+        "anh": "cam-coc",
+        "ten": "拿",
+        "giai": "Hai bàn tay đang cầm tách cà phê — 拿 ná là cầm, lấy (拿杯子)."
+      },
+      {
+        "anh": "like",
+        "ten": "不错",
+        "giai": "Giơ ngón cái lên khen: khá đấy! — 不错 búcuò nghĩa là không tồi, khá tốt."
+      },
+      {
+        "anh": "met",
+        "ten": "累",
+        "giai": "Chú chó nằm bẹp xuống đất ngủ, chẳng muốn nhúc nhích — mệt quá rồi: 累 lèi."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "回来",
+        "回去"
+      ],
+      "cum": {
+        "回来": [
+          "几点回来",
+          "已经回来了"
+        ],
+        "回去": [
+          "回去吧",
+          "拿回去"
+        ]
+      },
+      "vd": {
+        "回来": [
+          "他六点就回来了。"
+        ],
+        "回去": [
+          "医院就来电话了，让他回去上班。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "一起",
+        "出去"
+      ],
+      "cum": {
+        "一起": [
+          "一起去",
+          "和我一起"
+        ],
+        "出去": [
+          "出去玩儿",
+          "出去吃饭"
+        ]
+      },
+      "vd": {
+        "一起": [
+          "我们每天一起坐公交车来学校。"
+        ],
+        "出去": [
+          "下班以后我们出去走走吧。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "洗",
+        "手"
+      ],
+      "anh": [
+        {
+          "anh": "rua-tao",
+          "chu": "洗苹果 — rửa táo"
+        },
+        {
+          "anh": "rua-tay",
+          "chu": "洗手 — rửa tay"
+        }
+      ],
+      "cum": {
+        "洗": [
+          "洗手",
+          "洗衣服"
+        ],
+        "手": [
+          "两只手",
+          "手里"
+        ]
+      },
+      "vd": {
+        "洗": [
+          "吃个苹果吧，我都洗好了。"
+        ],
+        "手": [
+          "吃饭以前要洗手。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "拿",
+        "自己"
+      ],
+      "anh": [
+        {
+          "anh": "cam-coc",
+          "chu": "拿着杯子 — cầm cái cốc"
+        }
+      ],
+      "cum": {
+        "拿": [
+          "拿过来",
+          "拿给我"
+        ],
+        "自己": [
+          "自己做",
+          "自己的东西"
+        ]
+      },
+      "vd": {
+        "拿": [
+          "爸爸拿了一些水果给孩子们吃。"
+        ],
+        "自己": [
+          "自己的事情自己做。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "这么",
+        "为什么"
+      ],
+      "cum": {
+        "这么": [
+          "这么远",
+          "这么晚"
+        ],
+        "为什么": [
+          "为什么不去",
+          "为什么这么累"
+        ]
+      },
+      "vd": {
+        "这么": [
+          "这么多东西，你一个人拿得了吗？"
+        ],
+        "为什么": [
+          "已经下班了，你为什么还不回去？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "每",
+        "累"
+      ],
+      "anh": [
+        {
+          "anh": "met",
+          "chu": "太累了 — mệt quá"
+        }
+      ],
+      "cum": {
+        "每": [
+          "每天",
+          "每次"
+        ],
+        "累": [
+          "太累了",
+          "不累"
+        ]
+      },
+      "vd": {
+        "每": [
+          "我每个星期都去游泳。"
+        ],
+        "累": [
+          "我昨天晚上没睡好，今天觉得很累。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "完",
+        "送"
+      ],
+      "cum": {
+        "完": [
+          "吃完",
+          "看完了"
+        ],
+        "送": [
+          "送你回家",
+          "送礼物"
+        ]
+      },
+      "vd": {
+        "完": [
+          [
+            "我看完这本书就给你。",
+            "Tôi đọc xong cuốn sách này là đưa bạn ngay."
+          ]
+        ],
+        "送": [
+          "他每天早上都送女朋友去上班。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "不错",
+        "西安"
+      ],
+      "anh": [
+        {
+          "anh": "like",
+          "chu": "不错！— khá đấy!"
+        },
+        {
+          "anh": "tay-an",
+          "chu": "西安 — cổng thành cổ Tây An"
+        }
+      ],
+      "cum": {
+        "不错": [
+          "很不错",
+          "做得不错"
+        ],
+        "西安": [
+          "去西安",
+          "从西安回来"
+        ]
+      },
+      "vd": {
+        "不错": [
+          "这家饭馆儿的菜不错。"
+        ],
+        "西安": [
+          "我们去西安旅游，怎么样？"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "王一雪",
+        "刘明"
+      ],
+      [
+        "王一雪",
+        "刘明"
+      ],
+      [
+        "王一雪",
+        "刘明"
+      ],
+      [
+        "王一雪"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "rua-tao",
+      "tacPham": "Washing apples with water in a sink (15042552883)",
+      "tacGia": "Personal Creations",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=148028910"
+    },
+    {
+      "anh": "cam-coc",
+      "tacPham": "Coffee cup in hands at a cafe during a morning break with a focus on espresso served on a small plate",
+      "tacGia": "Shixart1985",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=189589719"
+    },
+    {
+      "anh": "like",
+      "tacPham": "The Thumbs-up position",
+      "tacGia": "Vaikunda Raja",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=2847003"
+    },
+    {
+      "anh": "met",
+      "tacPham": "Sleeping dogs",
+      "tacGia": "Mohamed Shadhir",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=79414749"
+    },
+    {
+      "anh": "rua-tay",
+      "tacPham": "Washing hands with soap (3)",
+      "tacGia": "Beat Ruest",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=88253034"
+    },
+    {
+      "anh": "tay-an",
+      "tacPham": "Xi'an - City wall - 008",
+      "tacGia": "Maros M r a z (Maros)",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=2705870"
+    }
+  ]
+}

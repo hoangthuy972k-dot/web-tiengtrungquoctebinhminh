@@ -1,0 +1,279 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ hợp với ảnh đó.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Đúng hết! Nấu ăn, viết, đọc — em làm được hết!",
+    "mon": [
+      {
+        "anh": "zuo",
+        "ten": "做",
+        "giai": "Đảo rau trong chảo trên bếp — đang 做菜 zuò cài: nấu ăn (做: làm, nấu)."
+      },
+      {
+        "anh": "cai",
+        "ten": "菜",
+        "giai": "Một đĩa thức ăn xào ăn kèm cơm — 菜 cài: món ăn (中国菜: món Trung Quốc)."
+      },
+      {
+        "anh": "xie",
+        "ten": "写",
+        "giai": "Bàn tay cầm bút viết vào sổ — 写 xiě: viết (写汉字: viết chữ Hán)."
+      },
+      {
+        "anh": "du",
+        "ten": "读",
+        "giai": "Ngón tay dò theo từng dòng chữ trong sách — 读 dú: đọc (thành tiếng)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "做",
+        "菜"
+      ],
+      "anh": [
+        {
+          "anh": "zuo",
+          "chu": "做菜"
+        },
+        {
+          "anh": "cai",
+          "chu": "菜"
+        }
+      ],
+      "cum": {
+        "做": [
+          "做菜",
+          "会做"
+        ],
+        "菜": [
+          "中国菜",
+          "好吃的菜"
+        ]
+      },
+      "vd": {
+        "做": [
+          "你会做中国菜吗？"
+        ],
+        "菜": [
+          "这个菜很好吃。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "很",
+        "好吃"
+      ],
+      "anh": [
+        {
+          "anh": "haochi",
+          "chu": "很好吃！"
+        }
+      ],
+      "cum": {
+        "很": [
+          "很好",
+          "很大"
+        ],
+        "好吃": [
+          "很好吃",
+          "不好吃"
+        ]
+      },
+      "vd": {
+        "很": [
+          "我很好，谢谢！"
+        ],
+        "好吃": [
+          "中国菜好吃吗？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "写",
+        "汉字"
+      ],
+      "anh": [
+        {
+          "anh": "xie",
+          "chu": "写"
+        },
+        {
+          "anh": "hanzi",
+          "chu": "汉字"
+        }
+      ],
+      "cum": {
+        "写": [
+          "写名字",
+          "不会写"
+        ],
+        "汉字": [
+          "写汉字",
+          "读汉字"
+        ]
+      },
+      "vd": {
+        "写": [
+          "你的名字怎么写？"
+        ],
+        "汉字": [
+          "我会写汉字。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "读",
+        "字"
+      ],
+      "anh": [
+        {
+          "anh": "du",
+          "chu": "读"
+        }
+      ],
+      "cum": {
+        "读": [
+          "怎么读",
+          "会读"
+        ],
+        "字": [
+          "写字",
+          [
+            "这个字",
+            "chữ này"
+          ]
+        ]
+      },
+      "vd": {
+        "读": [
+          "你会读这个字吗？"
+        ],
+        "字": [
+          "这个字怎么写？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "会",
+        "说"
+      ],
+      "cum": {
+        "会": [
+          "会说汉语",
+          "不会"
+        ],
+        "说": [
+          "说汉语",
+          "说什么"
+        ]
+      },
+      "vd": {
+        "会": [
+          "我会说汉语。",
+          [
+            "李老师的女儿会写汉字吗？",
+            "Con gái cô Lý có biết viết chữ Hán không?"
+          ]
+        ],
+        "说": [
+          "我妈妈不会说汉语。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "妈妈",
+        "怎么"
+      ],
+      "cum": {
+        "妈妈": [
+          "妈妈做的菜"
+        ],
+        "怎么": [
+          "怎么说"
+        ]
+      },
+      "vd": {
+        "妈妈": [
+          "我妈妈会做中国菜。"
+        ],
+        "怎么": [
+          "这个字怎么读？"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "朋友",
+        "学生"
+      ],
+      [
+        "朋友",
+        "学生"
+      ],
+      [
+        "学生",
+        "朋友"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "zuo",
+      "tacPham": "Stir fried vegtables",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://www.rawpixel.com/image/3294406/free-photo-image-wok-chinese-bowl-stirfry"
+    },
+    {
+      "anh": "cai",
+      "tacPham": "NO SOY Ginger-chili chicken stir fry",
+      "tacGia": "eebAMDG",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://www.flickr.com/photos/199005561@N04/54308995303"
+    },
+    {
+      "anh": "xie",
+      "tacPham": "Journal Notepad",
+      "tacGia": "Cathryn Lavery",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://stocksnap.io/photo/journal-notepad-DPKNIIN5X3"
+    },
+    {
+      "anh": "du",
+      "tacPham": "Book Bible",
+      "tacGia": "Aaron Burden",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://stocksnap.io/photo/book-bible-IA76WO3XF2"
+    },
+    {
+      "anh": "haochi",
+      "tacPham": "HK 深水埗 Sham Shui Po 104 福華街 Fuk Wa Street 圓方餃子粥麵 Yuen Fong restaurant cooked food 餃子 Jiaozi dumpling Dec 2018 SSG 05",
+      "tacGia": "Moalouch Seimhciua 20",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=75325044"
+    },
+    {
+      "anh": "hanzi",
+      "tacPham": "4 trésors du lettre",
+      "tacGia": "Ursus",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=27250688"
+    }
+  ]
+}

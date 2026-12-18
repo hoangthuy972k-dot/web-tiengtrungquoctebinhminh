@@ -1,0 +1,282 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ hợp với ảnh đó.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Đúng hết! Nóng, lạnh, mưa — em nói được thời tiết rồi!",
+    "mon": [
+      {
+        "anh": "re",
+        "ten": "热",
+        "giai": "Mặt trời chói chang giữa trời xanh — trời 热 rè: nóng (太热了！)."
+      },
+      {
+        "anh": "leng",
+        "ten": "冷",
+        "giai": "Cây và cột đèn phủ đầy tuyết — trời 冷 lěng: lạnh."
+      },
+      {
+        "anh": "xiayu",
+        "ten": "下雨",
+        "giai": "Nhìn lên chiếc ô đọng đầy giọt nước — 下雨 xià yǔ: trời mưa."
+      },
+      {
+        "anh": "shuiguo",
+        "ten": "水果",
+        "giai": "Một giỏ đầy nho, táo, cam, lê — 水果 shuǐguǒ: hoa quả, trái cây."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "热",
+        "冷"
+      ],
+      "anh": [
+        {
+          "anh": "re",
+          "chu": "热"
+        },
+        {
+          "anh": "leng",
+          "chu": "冷"
+        }
+      ],
+      "cum": {
+        "热": [
+          "太热了",
+          "很热"
+        ],
+        "冷": [
+          "很冷",
+          "冷水"
+        ]
+      },
+      "vd": {
+        "热": [
+          "今天很热。"
+        ],
+        "冷": [
+          "昨天太冷了。",
+          [
+            "这儿太冷了，我想回家。",
+            "Ở đây lạnh quá, tôi muốn về nhà."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "天气",
+        "下雨"
+      ],
+      "anh": [
+        {
+          "anh": "xiayu",
+          "chu": "下雨了"
+        }
+      ],
+      "cum": {
+        "天气": [
+          "好天气",
+          "今天的天气"
+        ],
+        "下雨": [
+          "下雨了",
+          "明天下雨"
+        ]
+      },
+      "vd": {
+        "天气": [
+          "北京的天气很好。"
+        ],
+        "下雨": [
+          "下雨了！"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "水果",
+        "些"
+      ],
+      "anh": [
+        {
+          "anh": "shuiguo",
+          "chu": "一些水果"
+        }
+      ],
+      "cum": {
+        "水果": [
+          "吃水果",
+          "买水果"
+        ],
+        "些": [
+          "一些水果",
+          "这些书"
+        ]
+      },
+      "vd": {
+        "水果": [
+          "你爱吃什么水果？"
+        ],
+        "些": [
+          "我想买些水果。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "水"
+      ],
+      "anh": [
+        {
+          "anh": "shui",
+          "chu": "一杯水"
+        }
+      ],
+      "cum": {
+        "水": [
+          "喝水",
+          "热水"
+        ]
+      },
+      "vd": {
+        "水": [
+          "我想喝水。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "爱",
+        "太"
+      ],
+      "cum": {
+        "爱": [
+          "爱喝茶",
+          "爱看电影"
+        ],
+        "太": [
+          "太好了",
+          "太多了"
+        ]
+      },
+      "vd": {
+        "爱": [
+          "我爱吃中国菜。"
+        ],
+        "太": [
+          "这个杯子太小了。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "身体",
+        "怎么样"
+      ],
+      "cum": {
+        "身体": [
+          "身体怎么样",
+          "爸爸的身体"
+        ],
+        "怎么样": [
+          "这个怎么样",
+          "汉语怎么样"
+        ]
+      },
+      "vd": {
+        "身体": [
+          "我妈妈身体很好。"
+        ],
+        "怎么样": [
+          "这个菜怎么样？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "小姐",
+        "来"
+      ],
+      "cum": {
+        "小姐": [
+          "王小姐"
+        ],
+        "来": [
+          "来我家",
+          "明天来"
+        ]
+      },
+      "vd": {
+        "小姐": [
+          "李小姐是我的朋友。"
+        ],
+        "来": [
+          "你什么时候来北京？"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "朋友",
+        "学生"
+      ],
+      [
+        "学生",
+        "朋友"
+      ],
+      [
+        "医生",
+        "学生"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "re",
+      "tacPham": "Sunshine",
+      "tacGia": "kynbit",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://www.flickr.com/photos/91267084@N00/295350152"
+    },
+    {
+      "anh": "leng",
+      "tacPham": "Tree and street lamp in winter",
+      "tacGia": "User:Editor at Large",
+      "giayPhep": "CC BY-SA 2.5",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=1415644"
+    },
+    {
+      "anh": "xiayu",
+      "tacPham": "Rain Umbrella",
+      "tacGia": "Freddie Marriage",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://stocksnap.io/photo/rain-umbrella-KU7VC6HZWJ"
+    },
+    {
+      "anh": "shuiguo",
+      "tacPham": "Fruit basket alessi",
+      "tacGia": "Dirk Ingo Franke",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=35039570"
+    },
+    {
+      "anh": "shui",
+      "tacPham": "A full glass of water photographed up close from below. Sky and clouds in the blurry background",
+      "tacGia": "Ivan Radic",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://www.flickr.com/photos/26344495@N05/51273257885"
+    }
+  ]
+}

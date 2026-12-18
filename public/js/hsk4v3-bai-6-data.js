@@ -4180,11 +4180,11 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "白家月",
-    "anh": "/images/hsk4v3/nv/bai.webp"
+    "anh": "/images/nhan-vat/bai.svg"
    },
    {
     "ten": "李文",
-    "anh": "/images/hsk4v3/nv/liwen.webp"
+    "anh": "/images/nhan-vat/liwen.svg"
    }
   ],
   "preQuiz": [
@@ -4260,15 +4260,15 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "李文",
-    "anh": "/images/hsk4v3/nv/liwen.webp"
+    "anh": "/images/nhan-vat/liwen.svg"
    },
    {
     "ten": "护士",
-    "anh": "/images/hsk4v3/bai-6/hushi.webp"
+    "anh": "/images/nhan-vat/hushi.svg"
    },
    {
     "ten": "白家月",
-    "anh": "/images/hsk4v3/nv/bai.webp"
+    "anh": "/images/nhan-vat/bai.svg"
    }
   ],
   "preQuiz": [
@@ -4344,7 +4344,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -4421,7 +4421,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -5424,4 +5424,1506 @@ var writingData = {
   "zh": "小林，你好！看到你的微信，我很担心。你咳嗽咳得这么厉害，还发烧，最好赶快去医院检查一下。在越南看病其实不难，没有什么好担心的。到了医院以后，先找护士，在表上写上你的姓名、性别、国籍和电话号码，然后拿着护照去排队挂号。挂好号以后再去找医生，医生会问你的情况，给你量体温，有时还会做一些检查，好给出合适的治疗方法。有的大医院有国际部，医生会说英文，不过收费比较高。要是你怕语言不通，我明天上午就陪你一起去，还能帮你翻译。看完病以后，一定要按时吃药，多喝水，多休息。你平时身体那么好，偶尔生一次病，很快就会好的。希望你早点儿好起来！",
   "py": "Xiǎo Lín, nǐhǎo! Kàndào nǐ de wēixìn, wǒ hěn dānxīn. Nǐ késou ké de zhème lìhai, hái fāshāo, zuìhǎo gǎnkuài qù yīyuàn jiǎnchá yíxià. Zài Yuènán kànbìng qíshí bù nán, méiyǒu shénme hǎo dānxīn de. Dào le yīyuàn yǐhòu, xiān zhǎo hùshi, zài biǎo shàng xiěshang nǐ de xìngmíng, xìngbié, guójí hé diànhuà hàomǎ, ránhòu ná zhe hùzhào qù páiduì guàhào. Guà hǎo hào yǐhòu zài qù zhǎo yīshēng, yīshēng huì wèn nǐ de qíngkuàng, gěi nǐ liáng tǐwēn, yǒushí hái huì zuò yìxiē jiǎnchá, hǎo gěichū héshì de zhìliáo fāngfǎ. Yǒude dà yīyuàn yǒu guójì bù, yīshēng huì shuō Yīngwén, búguò shōufèi bǐjiào gāo. Yàoshi nǐ pà yǔyán bù tōng, wǒ míngtiān shàngwǔ jiù péi nǐ yìqǐ qù, hái néng bāng nǐ fānyì. Kànwán bìng yǐhòu, yídìng yào ànshí chī yào, duō hē shuǐ, duō xiūxi. Nǐ píngshí shēntǐ nàme hǎo, ǒu'ěr shēng yí cì bìng, hěn kuài jiù huì hǎo de. Xīwàng nǐ zǎodiǎnr hǎoqǐlai!"
  }
+};
+var trucQuanData = {
+ "anhMo": {
+  "src": "/images/hsk4v3/bai-6/anh/sanh-benh-vien.webp",
+  "w": 720,
+  "h": 540,
+  "chu": "Bài 6: Bạch Gia Nguyệt bị ốm, Lý Văn 陪 cô đi khám. Ở bệnh viện Trung Quốc, bước đầu tiên là 挂号 (lấy số) ở sảnh lớn hoặc trên điện thoại, rồi mới gặp bác sĩ. Ở Việt Nam, em đi khám bệnh theo những bước nào?",
+  "zh": "挂号",
+  "py": "guàhào",
+  "vn": "lấy số, đăng ký khám (ở bệnh viện)"
+ },
+ "khoiDong": {
+  "de": "Nhìn 4 ảnh, ghép mỗi ảnh với TỪ MỚI đúng và ĐỘNG TỪ hay đi kèm với nó (vd 量 + 体温 = đo nhiệt độ). Chạm một thẻ bên dưới rồi chạm vào ảnh (hoặc chạm ảnh trước).",
+  "vi": [
+   {
+    "zh": "量",
+    "py": "liáng",
+    "vn": "đo"
+   },
+   {
+    "zh": "问",
+    "py": "wèn",
+    "vn": "hỏi"
+   },
+   {
+    "zh": "怕",
+    "py": "pà",
+    "vn": "sợ"
+   },
+   {
+    "zh": "排队",
+    "py": "páiduì",
+    "vn": "xếp hàng"
+   }
+  ],
+  "nhanTen": "Từ mới",
+  "nhanVi": "Động từ đi kèm",
+  "khen": "🎉 Đúng hết! Đi khám bệnh ở Trung Quốc em không lo nữa rồi.",
+  "mon": [
+   {
+    "src": "/images/hsk4v3/bai-6/anh/nhiet-ke.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "体温",
+    "py": "tǐwēn",
+    "vn": "nhiệt độ cơ thể, thân nhiệt",
+    "vi": [
+     "量"
+    ],
+    "giai": "Nhiệt kế đo thân nhiệt. Đo nhiệt độ: 量体温; sốt thì 体温很高, uống thuốc rồi 体温降下来了."
+   },
+   {
+    "src": "/images/hsk4v3/bai-6/anh/phong-y-ta.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "护士",
+    "py": "hùshi",
+    "vn": "y tá, điều dưỡng",
+    "vi": [
+     "问"
+    ],
+    "giai": "Biển chỉ đường trong một bệnh viện ở Hồng Kông: Nurse Station 護士室 — chữ phồn thể của 护士室 (phòng trực y tá). Không biết đi đâu thì 问护士 (hỏi y tá)."
+   },
+   {
+    "src": "/images/hsk4v3/bai-6/anh/tiem.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "打针",
+    "py": "dǎzhēn",
+    "vn": "tiêm, chích",
+    "vi": [
+     "怕"
+    ],
+    "giai": "Ống tiêm và lọ thuốc. Sợ tiêm: 怕打针 (小孩子一听到打针就哭); tiêm một mũi: 打了一针."
+   },
+   {
+    "src": "/images/hsk4v3/bai-6/anh/sanh-benh-vien.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "大厅",
+    "py": "dàtīng",
+    "vn": "đại sảnh, sảnh",
+    "vi": [
+     "排队"
+    ],
+    "giai": "Sảnh lớn của bệnh viện — nơi mọi người 排队挂号 (xếp hàng lấy số) và đóng phí."
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 0,
+     "zh": "咳嗽",
+     "py": "késou",
+     "pos": "Động từ",
+     "vn": "ho",
+     "hv": "khái thấu",
+     "cum": [
+      {
+       "zh": "一直咳嗽",
+       "py": "yìzhí késou",
+       "vn": "ho suốt"
+      },
+      {
+       "zh": "有点儿咳嗽",
+       "py": "yǒudiǎnr késou",
+       "vn": "hơi ho"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他咳嗽了好几天了，至少应该去医院看看。",
+       "py": "Tā késou le hǎojǐ tiān le, zhìshǎo yīnggāi qù yīyuàn kànkan.",
+       "vn": "Anh ấy ho mấy ngày rồi, ít nhất cũng nên đi bệnh viện khám xem sao."
+      },
+      {
+       "zh": "感冒好了，可是还有点儿咳嗽。",
+       "py": "Gǎnmào hǎo le, kěshì hái yǒudiǎnr késou.",
+       "vn": "Cảm khỏi rồi nhưng vẫn còn hơi ho."
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "zh": "咳",
+     "py": "ké",
+     "pos": "Động từ",
+     "vn": "ho (khục khục)",
+     "hv": "khái",
+     "cum": [
+      {
+       "zh": "咳得很厉害",
+       "py": "ké de hěn lìhai",
+       "vn": "ho rất dữ"
+      },
+      {
+       "zh": "咳了几声",
+       "py": "ké le jǐ shēng",
+       "vn": "ho mấy tiếng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他昨天晚上咳了一夜，一点儿都没睡好。",
+       "py": "Tā zuótiān wǎnshang ké le yí yè, yìdiǎnr dōu méi shuìhǎo.",
+       "vn": "Tối qua anh ấy ho cả đêm, chẳng ngủ được chút nào."
+      },
+      {
+       "zh": "他咳了几声，然后开始说话。",
+       "py": "Tā ké le jǐ shēng, ránhòu kāishǐ shuōhuà.",
+       "vn": "Anh ấy ho mấy tiếng rồi bắt đầu nói."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 2,
+     "zh": "厉害",
+     "py": "lìhai",
+     "pos": "Tính từ",
+     "vn": "dữ dội, ghê gớm, kinh khủng; (khẩu ngữ) giỏi, “đỉnh”",
+     "hv": "lệ hại",
+     "cum": [
+      {
+       "zh": "疼得厉害",
+       "py": "téng de lìhai",
+       "vn": "đau dữ dội"
+      },
+      {
+       "zh": "真厉害",
+       "py": "zhēn lìhai",
+       "vn": "giỏi thật"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他才学了一年中文，就能当翻译了，真厉害！",
+       "py": "Tā cái xué le yì nián Zhōngwén, jiù néng dāng fānyì le, zhēn lìhai!",
+       "vn": "Cậu ấy mới học tiếng Trung một năm mà đã làm phiên dịch được rồi, giỏi thật!"
+      },
+      {
+       "zh": "我的头疼得厉害，今天不能去上课了。",
+       "py": "Wǒ de tóuténg de lìhai, jīntiān bù néng qù shàngkè le.",
+       "vn": "Đầu tôi đau dữ dội, hôm nay không đi học được rồi."
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "zh": "严重",
+     "py": "yánzhòng",
+     "pos": "Tính từ",
+     "vn": "nghiêm trọng, nặng",
+     "hv": "nghiêm trọng",
+     "cum": [
+      {
+       "zh": "很严重",
+       "py": "hěn yánzhòng",
+       "vn": "rất nghiêm trọng"
+      },
+      {
+       "zh": "不太严重",
+       "py": "bú tài yánzhòng",
+       "vn": "không nặng lắm"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他的病并不严重，休息几天就好了。",
+       "py": "Tā de bìng bìng bù yánzhòng, xiūxi jǐ tiān jiù hǎo le.",
+       "vn": "Bệnh của anh ấy thật ra không nặng, nghỉ mấy hôm là khỏi."
+      },
+      {
+       "zh": "这个问题很严重，我们要赶快想办法。",
+       "py": "Zhège wèntí hěn yánzhòng, wǒmen yào gǎnkuài xiǎng bànfǎ.",
+       "vn": "Vấn đề này rất nghiêm trọng, chúng ta phải mau nghĩ cách."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 4,
+     "zh": "赶快",
+     "py": "gǎnkuài",
+     "pos": "Phó từ",
+     "vn": "mau, nhanh lên, ngay",
+     "hv": "cản khoái",
+     "cum": [
+      {
+       "zh": "赶快去",
+       "py": "gǎnkuài qù",
+       "vn": "mau đi"
+      },
+      {
+       "zh": "赶快吃药",
+       "py": "gǎnkuài chī yào",
+       "vn": "mau uống thuốc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "要下雨了，我们赶快回家吧，不然就来不及了。",
+       "py": "Yào xiàyǔ le, wǒmen gǎnkuài huíjiā ba, bùrán jiù láibují le.",
+       "vn": "Sắp mưa rồi, mình mau về nhà thôi, không thì không kịp mất."
+      },
+      {
+       "zh": "你发烧了，赶快去医院看看吧。",
+       "py": "Nǐ fāshāo le, gǎnkuài qù yīyuàn kànkan ba.",
+       "vn": "Bạn sốt rồi, mau đi bệnh viện khám đi."
+      }
+     ]
+    },
+    {
+     "i": 5,
+     "zh": "陪",
+     "py": "péi",
+     "pos": "Động từ",
+     "vn": "đi cùng, ở bên, đưa (ai) đi",
+     "hv": "bồi",
+     "cum": [
+      {
+       "zh": "陪你去",
+       "py": "péi nǐ qù",
+       "vn": "đi cùng bạn"
+      },
+      {
+       "zh": "陪朋友看病",
+       "py": "péi péngyou kànbìng",
+       "vn": "đưa bạn đi khám bệnh"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "周末我要在家陪父母，不能跟你们出去玩了。",
+       "py": "Zhōumò wǒ yào zài jiā péi fùmǔ, bù néng gēn nǐmen chūqu wán le.",
+       "vn": "Cuối tuần tôi phải ở nhà với bố mẹ, không đi chơi với các bạn được."
+      },
+      {
+       "zh": "你一个人去医院我不放心，我陪你去吧。",
+       "py": "Nǐ yí gè rén qù yīyuàn wǒ bú fàngxīn, wǒ péi nǐ qù ba.",
+       "vn": "Bạn đi bệnh viện một mình tôi không yên tâm, để tôi đi cùng bạn."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 6,
+     "zh": "翻译",
+     "py": "fānyì",
+     "pos": "Động từ / Danh từ",
+     "vn": "phiên dịch, dịch; người phiên dịch",
+     "hv": "phiên dịch",
+     "cum": [
+      {
+       "zh": "帮你翻译",
+       "py": "bāng nǐ fānyì",
+       "vn": "dịch giúp bạn"
+      },
+      {
+       "zh": "翻译成中文",
+       "py": "fānyì chéng Zhōngwén",
+       "vn": "dịch sang tiếng Trung"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "请把这句话翻译成越南语。",
+       "py": "Qǐng bǎ zhè jù huà fānyì chéng Yuènányǔ.",
+       "vn": "Hãy dịch câu này sang tiếng Việt."
+      },
+      {
+       "zh": "我的中文不好，看病的时候请朋友帮我翻译。",
+       "py": "Wǒ de Zhōngwén bù hǎo, kànbìng de shíhou qǐng péngyou bāng wǒ fānyì.",
+       "vn": "Tiếng Trung của tôi không tốt, khi đi khám tôi nhờ bạn dịch giúp."
+      }
+     ]
+    },
+    {
+     "i": 31,
+     "zh": "通",
+     "py": "tōng",
+     "pos": "Động từ",
+     "vn": "thông, hiểu (ngôn ngữ); thông suốt",
+     "hv": "thông",
+     "cum": [
+      {
+       "zh": "语言不通",
+       "py": "yǔyán bù tōng",
+       "vn": "bất đồng ngôn ngữ"
+      },
+      {
+       "zh": "打不通",
+       "py": "dǎ bù tōng",
+       "vn": "gọi không được"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我给他打了好几次电话，都打不通。",
+       "py": "Wǒ gěi tā dǎ le hǎojǐ cì diànhuà, dōu dǎ bù tōng.",
+       "vn": "Tôi gọi cho anh ấy mấy lần rồi mà đều không được."
+      },
+      {
+       "zh": "刚到中国的时候语言不通，买东西都很难。",
+       "py": "Gāng dào Zhōngguó de shíhou yǔyán bù tōng, mǎi dōngxi dōu hěn nán.",
+       "vn": "Lúc mới sang Trung Quốc bất đồng ngôn ngữ, mua đồ cũng rất khó."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-6/anh/phong-y-ta.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "護士室 (护士室) · phòng trực y tá"
+    },
+    {
+     "src": "/images/hsk4v3/bai-6/anh/tiem.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "打针 · tiêm"
+    }
+   ],
+   "tu": [
+    {
+     "i": 7,
+     "zh": "护士",
+     "py": "hùshi",
+     "pos": "Danh từ",
+     "vn": "y tá, điều dưỡng",
+     "hv": "hộ sĩ",
+     "cum": [
+      {
+       "zh": "问护士",
+       "py": "wèn hùshi",
+       "vn": "hỏi y tá"
+      },
+      {
+       "zh": "一名护士",
+       "py": "yì míng hùshi",
+       "vn": "một y tá"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "她妈妈是一名护士，每天工作都很忙。",
+       "py": "Tā māma shì yì míng hùshi, měitiān gōngzuò dōu hěn máng.",
+       "vn": "Mẹ cô ấy là y tá, ngày nào cũng làm việc rất bận."
+      },
+      {
+       "zh": "有什么不明白的，可以问一下护士。",
+       "py": "Yǒu shénme bù míngbai de, kěyǐ wènyíxià hùshi.",
+       "vn": "Có gì không hiểu thì có thể hỏi y tá."
+      }
+     ]
+    },
+    {
+     "i": 23,
+     "zh": "打针",
+     "py": "dǎzhēn",
+     "pos": "Động từ",
+     "vn": "tiêm, chích",
+     "hv": "đả châm",
+     "cum": [
+      {
+       "zh": "怕打针",
+       "py": "pà dǎzhēn",
+       "vn": "sợ tiêm"
+      },
+      {
+       "zh": "打了一针",
+       "py": "dǎ le yì zhēn",
+       "vn": "tiêm một mũi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "小孩子一听到打针就哭。",
+       "py": "Xiǎoháizi yì tīngdào dǎzhēn jiù kū.",
+       "vn": "Trẻ con cứ nghe đến tiêm là khóc."
+      },
+      {
+       "zh": "医生说不用打针，吃几天药就好了。",
+       "py": "Yīshēng shuō búyòng dǎzhēn, chī jǐ tiān yào jiù hǎo le.",
+       "vn": "Bác sĩ nói không cần tiêm, uống thuốc vài ngày là khỏi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 8,
+     "zh": "表",
+     "py": "biǎo",
+     "pos": "Danh từ",
+     "vn": "tờ khai, mẫu đơn, bảng (biểu)",
+     "hv": "biểu",
+     "cum": [
+      {
+       "zh": "一张表",
+       "py": "yì zhāng biǎo",
+       "vn": "một tờ khai"
+      },
+      {
+       "zh": "填表",
+       "py": "tián biǎo",
+       "vn": "điền tờ khai"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "办签证的时候要先填一张表。",
+       "py": "Bàn qiānzhèng de shíhou yào xiān tián yì zhāng biǎo.",
+       "vn": "Khi làm visa phải điền một tờ khai trước."
+      },
+      {
+       "zh": "这张表要用中文写，你会写吗？",
+       "py": "Zhè zhāng biǎo yào yòng Zhōngwén xiě, nǐ huì xiě ma?",
+       "vn": "Tờ khai này phải viết bằng tiếng Trung, bạn biết viết không?"
+      }
+     ]
+    },
+    {
+     "i": 9,
+     "zh": "性别",
+     "py": "xìngbié",
+     "pos": "Danh từ",
+     "vn": "giới tính",
+     "hv": "tính biệt",
+     "cum": [
+      {
+       "zh": "写上性别",
+       "py": "xiěshang xìngbié",
+       "vn": "ghi giới tính"
+      },
+      {
+       "zh": "性别：女",
+       "py": "xìngbié: nǚ",
+       "vn": "giới tính: nữ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "报名的时候，性别和年龄都要写清楚。",
+       "py": "Bàomíng de shíhou, xìngbié hé niánlíng dōu yào xiě qīngchu.",
+       "vn": "Khi đăng ký, giới tính và tuổi đều phải ghi rõ."
+      },
+      {
+       "zh": "请在这张表上写好姓名、性别和年龄。",
+       "py": "Qǐng zài zhè zhāng biǎo shàng xiěhǎo xìngmíng, xìngbié hé niánlíng.",
+       "vn": "Hãy ghi rõ họ tên, giới tính và tuổi vào tờ khai này."
+      }
+     ]
+    },
+    {
+     "i": 10,
+     "zh": "国籍",
+     "py": "guójí",
+     "pos": "Danh từ",
+     "vn": "quốc tịch",
+     "hv": "quốc tịch",
+     "cum": [
+      {
+       "zh": "什么国籍",
+       "py": "shénme guójí",
+       "vn": "quốc tịch gì"
+      },
+      {
+       "zh": "越南国籍",
+       "py": "yuènán guójí",
+       "vn": "quốc tịch Việt Nam"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我们班的同学来自十几个国家，国籍都不一样。",
+       "py": "Wǒmen bān de tóngxué láizì shíjǐ gè guójiā, guójí dōu bù yíyàng.",
+       "vn": "Các bạn lớp tôi đến từ hơn mười nước, quốc tịch đều khác nhau."
+      },
+      {
+       "zh": "他在中国住了很多年，不过国籍还是越南。",
+       "py": "Tā zài Zhōngguó zhù le hěn duō nián, búguò guójí háishi Yuènán.",
+       "vn": "Anh ấy sống ở Trung Quốc nhiều năm, có điều quốc tịch vẫn là Việt Nam."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 11,
+     "zh": "家庭",
+     "py": "jiātíng",
+     "pos": "Danh từ",
+     "vn": "gia đình",
+     "hv": "gia đình",
+     "cum": [
+      {
+       "zh": "幸福的家庭",
+       "py": "xìngfú de jiātíng",
+       "vn": "gia đình hạnh phúc"
+      },
+      {
+       "zh": "家庭生活",
+       "py": "jiātíng shēnghuó",
+       "vn": "cuộc sống gia đình"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他是一个很重视家庭的人，周末总是在家陪孩子。",
+       "py": "Tā shì yí gè hěn zhòngshì jiātíng de rén, zhōumò zǒngshì zài jiā péi háizi.",
+       "vn": "Anh ấy là người rất coi trọng gia đình, cuối tuần lúc nào cũng ở nhà với con."
+      },
+      {
+       "zh": "每个家庭都有自己的生活习惯。",
+       "py": "Měi gè jiātíng dōu yǒu zìjǐ de shēnghuó xíguàn.",
+       "vn": "Mỗi gia đình đều có thói quen sinh hoạt riêng."
+      }
+     ]
+    },
+    {
+     "i": 12,
+     "zh": "地址",
+     "py": "dìzhǐ",
+     "pos": "Danh từ",
+     "vn": "địa chỉ",
+     "hv": "địa chỉ",
+     "cum": [
+      {
+       "zh": "家庭地址",
+       "py": "jiātíng dìzhǐ",
+       "vn": "địa chỉ nhà"
+      },
+      {
+       "zh": "新地址",
+       "py": "xīn dìzhǐ",
+       "vn": "địa chỉ mới"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你家的地址是什么？我明天去看你。",
+       "py": "Nǐ jiā de dìzhǐ shì shénme? Wǒ míngtiān qù kàn nǐ.",
+       "vn": "Địa chỉ nhà bạn là gì? Mai tôi đến thăm bạn."
+      },
+      {
+       "zh": "我搬家了，这是我的新地址。",
+       "py": "Wǒ bānjiā le, zhè shì wǒ de xīn dìzhǐ.",
+       "vn": "Tôi chuyển nhà rồi, đây là địa chỉ mới của tôi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 13,
+     "zh": "挂号",
+     "py": "guàhào",
+     "pos": "Động từ",
+     "vn": "lấy số, đăng ký khám (ở bệnh viện)",
+     "hv": "quải hiệu",
+     "cum": [
+      {
+       "zh": "去挂号",
+       "py": "qù guàhào",
+       "vn": "đi lấy số"
+      },
+      {
+       "zh": "网上挂号",
+       "py": "wǎngshang guàhào",
+       "vn": "lấy số trên mạng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "现在很多医院都可以在网上挂号，非常方便。",
+       "py": "Xiànzài hěn duō yīyuàn dōu kěyǐ zài wǎngshang guàhào, fēicháng fāngbiàn.",
+       "vn": "Bây giờ nhiều bệnh viện có thể lấy số trên mạng, rất tiện."
+      },
+      {
+       "zh": "在网上挂号以后，到时间直接去二楼找医生就行。",
+       "py": "Zài wǎngshang guàhào yǐhòu, dào shíjiān zhíjiē qù èr lóu zhǎo yīshēng jiù xíng.",
+       "vn": "Lấy số trên mạng xong, đến giờ cứ lên thẳng tầng hai tìm bác sĩ là được."
+      }
+     ]
+    },
+    {
+     "i": 14,
+     "zh": "排队",
+     "py": "páiduì",
+     "pos": "Động từ",
+     "vn": "xếp hàng",
+     "hv": "bài đội",
+     "cum": [
+      {
+       "zh": "排队挂号",
+       "py": "páiduì guàhào",
+       "vn": "xếp hàng lấy số"
+      },
+      {
+       "zh": "排队买票",
+       "py": "páiduì mǎipiào",
+       "vn": "xếp hàng mua vé"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这家饭馆特别有名，每天都有很多人排队。",
+       "py": "Zhè jiā fànguǎn tèbié yǒumíng, měitiān dōu yǒu hěn duō rén páiduì.",
+       "vn": "Quán này rất nổi tiếng, ngày nào cũng có nhiều người xếp hàng."
+      },
+      {
+       "zh": "人太多了，请大家排队，一个一个来。",
+       "py": "Rén tài duō le, qǐng dàjiā páiduì, yí gè yi gè lái.",
+       "vn": "Đông người quá, mời mọi người xếp hàng, từng người một."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-6/anh/sanh-benh-vien.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "医院大厅 · sảnh bệnh viện"
+    }
+   ],
+   "tu": [
+    {
+     "i": 15,
+     "zh": "大厅",
+     "py": "dàtīng",
+     "pos": "Danh từ",
+     "vn": "đại sảnh, sảnh",
+     "hv": "đại sảnh",
+     "cum": [
+      {
+       "zh": "医院大厅",
+       "py": "yīyuàn dàtīng",
+       "vn": "sảnh bệnh viện"
+      },
+      {
+       "zh": "大厅里",
+       "py": "dàtīng lǐ",
+       "vn": "trong sảnh"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我在酒店大厅等你，你到了给我打电话。",
+       "py": "Wǒ zài jiǔdiàn dàtīng děng nǐ, nǐ dào le gěi wǒ dǎdiànhuà.",
+       "vn": "Tôi đợi bạn ở sảnh khách sạn, bạn đến thì gọi cho tôi."
+      },
+      {
+       "zh": "医院的大厅里人很多，大家都在排队挂号。",
+       "py": "Yīyuàn de dàtīng lǐ rén hěn duō, dàjiā dōu zài páiduì guàhào.",
+       "vn": "Trong sảnh bệnh viện rất đông người, ai cũng đang xếp hàng lấy số."
+      }
+     ]
+    },
+    {
+     "i": 33,
+     "zh": "部",
+     "py": "bù",
+     "pos": "Danh từ",
+     "vn": "bộ phận, khu, khoa, phòng (ban)",
+     "hv": "bộ",
+     "cum": [
+      {
+       "zh": "国际部",
+       "py": "guójì bù",
+       "vn": "khu quốc tế"
+      },
+      {
+       "zh": "市场部",
+       "py": "shìchǎng bù",
+       "vn": "phòng thị trường"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我在公司的市场部工作。",
+       "py": "Wǒ zài gōngsī de shìchǎng bù gōngzuò.",
+       "vn": "Tôi làm ở phòng thị trường của công ty."
+      },
+      {
+       "zh": "国际部的医生会说英语，外国人看病很方便。",
+       "py": "Guójì bù de yīshēng huì shuō Yīngyǔ, wàiguórén kànbìng hěn fāngbiàn.",
+       "vn": "Bác sĩ khu quốc tế biết nói tiếng Anh, người nước ngoài khám bệnh rất tiện."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 17,
+     "zh": "身",
+     "py": "shēn",
+     "pos": "Danh từ / Lượng từ",
+     "vn": "thân, người; (lượng từ) một bộ, khắp người",
+     "hv": "thân",
+     "cum": [
+      {
+       "zh": "出了一身汗",
+       "py": "chū le yì shēn hàn",
+       "vn": "toát mồ hôi khắp người"
+      },
+      {
+       "zh": "一身衣服",
+       "py": "yì shēn yīfu",
+       "vn": "một bộ quần áo"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他今天穿了一身新衣服，看起来很精神。",
+       "py": "Tā jīntiān chuān le yì shēn xīn yīfu, kànqǐlai hěn jīngshén.",
+       "vn": "Hôm nay anh ấy mặc một bộ đồ mới, trông rất tươi tỉnh."
+      },
+      {
+       "zh": "跑完步，我出了一身汗。",
+       "py": "Pǎowán bù, wǒ chū le yì shēn hàn.",
+       "vn": "Chạy bộ xong, tôi ra mồ hôi khắp người."
+      }
+     ]
+    },
+    {
+     "i": 26,
+     "zh": "汗",
+     "py": "hàn",
+     "pos": "Danh từ",
+     "vn": "mồ hôi",
+     "hv": "hãn",
+     "cum": [
+      {
+       "zh": "出汗",
+       "py": "chūhàn",
+       "vn": "ra mồ hôi"
+      },
+      {
+       "zh": "一身汗",
+       "py": "yì shēn hàn",
+       "vn": "mồ hôi khắp người"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "夏天不开空调，在家里坐着也出汗。",
+       "py": "Xiàtiān bù kāi kōngtiáo, zài jiāli zuò zhe yě chūhàn.",
+       "vn": "Mùa hè không bật điều hòa, ngồi trong nhà cũng đổ mồ hôi."
+      },
+      {
+       "zh": "吃了药以后出点儿汗，感冒就会好一些。",
+       "py": "Chī le yào yǐhòu chū diǎnr hàn, gǎnmào jiù huì hǎo yìxiē.",
+       "vn": "Uống thuốc xong ra chút mồ hôi thì cảm sẽ đỡ hơn."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-6/anh/nhiet-ke.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "量体温 · đo nhiệt độ"
+    }
+   ],
+   "tu": [
+    {
+     "i": 20,
+     "zh": "体温",
+     "py": "tǐwēn",
+     "pos": "Danh từ",
+     "vn": "nhiệt độ cơ thể, thân nhiệt",
+     "hv": "thể ôn",
+     "cum": [
+      {
+       "zh": "量体温",
+       "py": "liáng tǐwēn",
+       "vn": "đo nhiệt độ"
+      },
+      {
+       "zh": "体温很高",
+       "py": "tǐwēn hěn gāo",
+       "vn": "sốt cao"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他发烧了，体温有三十九度。",
+       "py": "Tā fāshāo le, tǐwēn yǒu sān shíjiǔ dù.",
+       "vn": "Anh ấy sốt rồi, nhiệt độ lên tới 39 độ."
+      },
+      {
+       "zh": "护士每天早上都来给病人量体温。",
+       "py": "Hùshi měitiān zǎoshang dōu lái gěi bìngrén liáng tǐwēn.",
+       "vn": "Sáng nào y tá cũng đến đo nhiệt độ cho bệnh nhân."
+      }
+     ]
+    },
+    {
+     "i": 21,
+     "zh": "降",
+     "py": "jiàng",
+     "pos": "Động từ",
+     "vn": "hạ, giảm xuống",
+     "hv": "giáng",
+     "cum": [
+      {
+       "zh": "降下来",
+       "py": "jiàng xiàlai",
+       "vn": "hạ xuống"
+      },
+      {
+       "zh": "降温",
+       "py": "jiàngwēn",
+       "vn": "hạ nhiệt; trời trở lạnh"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "明天要降温了，多穿点儿衣服。",
+       "py": "Míngtiān yào jiàngwēn le, duō chuān diǎnr yīfu.",
+       "vn": "Mai trời trở lạnh, mặc thêm áo vào nhé."
+      },
+      {
+       "zh": "吃了药以后，他的体温慢慢降下来了。",
+       "py": "Chī le yào yǐhòu, tā de tǐwēn mànmàn jiàng xiàlai le.",
+       "vn": "Uống thuốc xong, thân nhiệt của anh ấy từ từ hạ xuống."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 22,
+     "zh": "光",
+     "py": "guāng",
+     "pos": "Phó từ",
+     "vn": "chỉ, chỉ có",
+     "hv": "quang",
+     "cum": [
+      {
+       "zh": "光吃药",
+       "py": "guāng chī yào",
+       "vn": "chỉ uống thuốc"
+      },
+      {
+       "zh": "光说不做",
+       "py": "guāng shuō bú zuò",
+       "vn": "chỉ nói không làm"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "学中文光看书不行，还要多说多练。",
+       "py": "Xué Zhōngwén guāng kànshū bùxíng, hái yào duō shuō duō liàn.",
+       "vn": "Học tiếng Trung chỉ đọc sách thì không được, còn phải nói nhiều luyện nhiều."
+      },
+      {
+       "zh": "你不能光吃面包，也要吃点儿水果。",
+       "py": "Nǐ bù néng guāng chī miànbāo, yě yào chī diǎnr shuǐguǒ.",
+       "vn": "Bạn không thể chỉ ăn bánh mì, cũng phải ăn chút hoa quả."
+      }
+     ]
+    },
+    {
+     "i": 24,
+     "zh": "有效",
+     "py": "yǒuxiào",
+     "pos": "Động từ",
+     "vn": "có hiệu quả, có tác dụng; có hiệu lực",
+     "hv": "hữu hiệu",
+     "cum": [
+      {
+       "zh": "很有效",
+       "py": "hěn yǒuxiào",
+       "vn": "rất hiệu quả"
+      },
+      {
+       "zh": "有效的方法",
+       "py": "yǒuxiào de fāngfǎ",
+       "vn": "phương pháp hiệu quả"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "感冒的时候，多喝水、多休息很有效。",
+       "py": "Gǎnmào de shíhou, duō hē shuǐ, duō xiūxi hěn yǒuxiào.",
+       "vn": "Khi bị cảm, uống nhiều nước, nghỉ ngơi nhiều rất có hiệu quả."
+      },
+      {
+       "zh": "这种药对咳嗽很有效。",
+       "py": "Zhè zhǒng yào duì késou hěn yǒuxiào.",
+       "vn": "Loại thuốc này trị ho rất hiệu quả."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 30,
+     "zh": "难受",
+     "py": "nánshòu",
+     "pos": "Tính từ",
+     "vn": "khó chịu (trong người); buồn",
+     "hv": "nan thụ",
+     "cum": [
+      {
+       "zh": "很难受",
+       "py": "hěn nánshòu",
+       "vn": "rất khó chịu"
+      },
+      {
+       "zh": "心里难受",
+       "py": "xīnli nánshòu",
+       "vn": "buồn trong lòng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "听到这个消息，她心里很难受。",
+       "py": "Tīngdào zhège xiāoxi, tā xīnli hěn nánshòu.",
+       "vn": "Nghe tin này, trong lòng cô ấy rất buồn."
+      },
+      {
+       "zh": "我吃坏了肚子，难受了一晚上。",
+       "py": "Wǒ chīhuài le dùzi, nánshòu le yì wǎnshang.",
+       "vn": "Tôi ăn phải đồ hỏng bụng, khó chịu cả tối."
+      }
+     ]
+    },
+    {
+     "i": 28,
+     "zh": "感觉",
+     "py": "gǎnjué",
+     "pos": "Động từ / Danh từ",
+     "vn": "cảm thấy; cảm giác",
+     "hv": "cảm giác",
+     "cum": [
+      {
+       "zh": "感觉好多了",
+       "py": "gǎnjué hǎoduō le",
+       "vn": "thấy đỡ nhiều"
+      },
+      {
+       "zh": "感觉怎么样",
+       "py": "gǎnjué zěnmeyàng",
+       "vn": "thấy thế nào"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "第一次在中国看病，我的感觉是比我想的简单。",
+       "py": "Dì yí cì zài Zhōngguó kànbìng, wǒ de gǎnjué shì bǐ wǒ xiǎng de jiǎndān.",
+       "vn": "Lần đầu khám bệnh ở Trung Quốc, cảm giác của tôi là đơn giản hơn tôi nghĩ."
+      },
+      {
+       "zh": "吃了药，睡了一觉，现在感觉好多了。",
+       "py": "Chī le yào, shuì le yì jiào, xiànzài gǎnjué hǎoduō le.",
+       "vn": "Uống thuốc, ngủ một giấc, giờ thấy đỡ nhiều rồi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 27,
+     "zh": "醒",
+     "py": "xǐng",
+     "pos": "Động từ",
+     "vn": "tỉnh (giấc), thức dậy",
+     "hv": "tỉnh",
+     "cum": [
+      {
+       "zh": "叫醒",
+       "py": "jiàoxǐng",
+       "vn": "gọi dậy"
+      },
+      {
+       "zh": "还没醒",
+       "py": "hái méi xǐng",
+       "vn": "vẫn chưa tỉnh"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我早上六点就醒了，可是八点才起床。",
+       "py": "Wǒ zǎoshang liù diǎn jiù xǐng le, kěshì bā diǎn cái qǐchuáng.",
+       "vn": "Sáng tôi 6 giờ đã tỉnh rồi, nhưng 8 giờ mới dậy khỏi giường."
+      },
+      {
+       "zh": "孩子还没醒，我们说话小声点儿。",
+       "py": "Háizi hái méi xǐng, wǒmen shuōhuà xiǎoshēng diǎnr.",
+       "vn": "Con còn chưa dậy, chúng ta nói nhỏ thôi."
+      }
+     ]
+    },
+    {
+     "i": 16,
+     "zh": "偶尔",
+     "py": "ǒu'ěr",
+     "pos": "Phó từ / Tính từ",
+     "vn": "thỉnh thoảng, đôi khi, lâu lâu",
+     "hv": "ngẫu nhĩ",
+     "cum": [
+      {
+       "zh": "偶尔去一次",
+       "py": "ǒu'ěr qù yí cì",
+       "vn": "thỉnh thoảng đi một lần"
+      },
+      {
+       "zh": "偶尔也会",
+       "py": "ǒu'ěr yě huì",
+       "vn": "đôi khi cũng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我平时不喝咖啡，偶尔工作太累了才喝一杯。",
+       "py": "Wǒ píngshí bù hē kāfēi, ǒu'ěr gōngzuò tài lèi le cái hē yì bēi.",
+       "vn": "Bình thường tôi không uống cà phê, thỉnh thoảng làm việc mệt quá mới uống một cốc."
+      },
+      {
+       "zh": "我身体很好，偶尔感冒一次，也很快就好了。",
+       "py": "Wǒ shēntǐ hěn hǎo, ǒu'ěr gǎnmào yí cì, yě hěn kuài jiù hǎo le.",
+       "vn": "Sức khỏe tôi rất tốt, thỉnh thoảng bị cảm một lần cũng khỏi rất nhanh."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 29,
+     "zh": "低",
+     "py": "dī",
+     "pos": "Tính từ",
+     "vn": "thấp",
+     "hv": "đê",
+     "cum": [
+      {
+       "zh": "温度很低",
+       "py": "wēndù hěn dī",
+       "vn": "nhiệt độ rất thấp"
+      },
+      {
+       "zh": "价格低",
+       "py": "jiàgé dī",
+       "vn": "giá thấp"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这里冬天的温度很低，你至少要带一件厚衣服。",
+       "py": "Zhèli dōngtiān de wēndù hěn dī, nǐ zhìshǎo yào dài yí jiàn hòu yīfu.",
+       "vn": "Mùa đông ở đây nhiệt độ rất thấp, bạn ít nhất phải mang một chiếc áo dày."
+      },
+      {
+       "zh": "这个手机的价格很低，可是很好用。",
+       "py": "Zhège shǒujī de jiàgé hěn dī, kěshì hěn hǎoyòng.",
+       "vn": "Chiếc điện thoại này giá rất thấp, nhưng dùng rất tốt."
+      }
+     ]
+    },
+    {
+     "i": 34,
+     "zh": "收费",
+     "py": "shōufèi",
+     "pos": "Động từ",
+     "vn": "thu phí; mức phí",
+     "hv": "thu phí",
+     "cum": [
+      {
+       "zh": "不收费",
+       "py": "bù shōufèi",
+       "vn": "miễn phí"
+      },
+      {
+       "zh": "收费很高",
+       "py": "shōufèi hěn gāo",
+       "vn": "phí rất cao"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这里停车怎么收费？一个小时多少钱？",
+       "py": "Zhèli tíngchē zěnme shōufèi? Yí gè xiǎoshí duōshao qián?",
+       "vn": "Đỗ xe ở đây tính phí thế nào? Một tiếng bao nhiêu tiền?"
+      },
+      {
+       "zh": "国际部的收费比普通部高一些。",
+       "py": "Guójì bù de shōufèi bǐ pǔtōng bù gāo yìxiē.",
+       "vn": "Phí ở khu quốc tế cao hơn khu thường một chút."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 32,
+     "zh": "过程",
+     "py": "guòchéng",
+     "pos": "Danh từ",
+     "vn": "quá trình, các bước (của một việc)",
+     "hv": "quá trình",
+     "cum": [
+      {
+       "zh": "看病的过程",
+       "py": "kànbìng de guòchéng",
+       "vn": "quy trình khám bệnh"
+      },
+      {
+       "zh": "学习过程",
+       "py": "xuéxí guòchéng",
+       "vn": "quá trình học"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "在学习中文的过程中，我认识了很多中国朋友。",
+       "py": "Zài xuéxí Zhōngwén de guòchéng zhōng, wǒ rènshi le hěn duō Zhōngguó péngyou.",
+       "vn": "Trong quá trình học tiếng Trung, tôi đã quen nhiều bạn Trung Quốc."
+      },
+      {
+       "zh": "做这个菜的过程不难，你看一次就会了。",
+       "py": "Zuò zhège cài de guòchéng bù nán, nǐ kàn yí cì jiù huì le.",
+       "vn": "Các bước làm món này không khó, bạn xem một lần là biết."
+      }
+     ]
+    },
+    {
+     "i": 38,
+     "zh": "步",
+     "py": "bù",
+     "pos": "Danh từ",
+     "vn": "bước",
+     "hv": "bộ",
+     "cum": [
+      {
+       "zh": "第一步",
+       "py": "dì yí bù",
+       "vn": "bước đầu tiên"
+      },
+      {
+       "zh": "下一步",
+       "py": "xià yí bù",
+       "vn": "bước tiếp theo"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "学中文的第一步是学好拼音。",
+       "py": "Xué Zhōngwén de dì yí bù shì xuéhǎo pīnyīn.",
+       "vn": "Bước đầu tiên của việc học tiếng Trung là học tốt pinyin."
+      },
+      {
+       "zh": "下一步我们该做什么？",
+       "py": "Xià yí bù wǒmen gāi zuò shénme?",
+       "vn": "Bước tiếp theo chúng ta nên làm gì?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 25,
+     "zh": "按时",
+     "py": "ànshí",
+     "pos": "Phó từ",
+     "vn": "đúng giờ, đúng hạn",
+     "hv": "án thời",
+     "cum": [
+      {
+       "zh": "按时吃药",
+       "py": "ànshí chī yào",
+       "vn": "uống thuốc đúng giờ"
+      },
+      {
+       "zh": "按时完成",
+       "py": "ànshí wánchéng",
+       "vn": "hoàn thành đúng hạn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个作业你一定要按时交。",
+       "py": "Zhège zuòyè nǐ yídìng yào ànshí jiāo.",
+       "vn": "Bài tập này em nhất định phải nộp đúng hạn."
+      },
+      {
+       "zh": "医生让我按时吃药，多喝水。",
+       "py": "Yīshēng ràng wǒ ànshí chī yào, duō hē shuǐ.",
+       "vn": "Bác sĩ dặn tôi uống thuốc đúng giờ, uống nhiều nước."
+      }
+     ]
+    },
+    {
+     "i": 37,
+     "zh": "治疗",
+     "py": "zhìliáo",
+     "pos": "Động từ",
+     "vn": "điều trị, chữa trị",
+     "hv": "trị liệu",
+     "cum": [
+      {
+       "zh": "治疗方法",
+       "py": "zhìliáo fāngfǎ",
+       "vn": "cách điều trị"
+      },
+      {
+       "zh": "住院治疗",
+       "py": "zhùyuàn zhìliáo",
+       "vn": "nằm viện điều trị"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他的病需要住院治疗一个月。",
+       "py": "Tā de bìng xūyào zhùyuàn zhìliáo yí gè yuè.",
+       "vn": "Bệnh của anh ấy cần nằm viện điều trị một tháng."
+      },
+      {
+       "zh": "经过一个星期的治疗，奶奶的病好多了。",
+       "py": "Jīngguò yí gè xīngqī de zhìliáo, nǎinai de bìng hǎoduō le.",
+       "vn": "Sau một tuần điều trị, bệnh của bà đã đỡ nhiều."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 18,
+     "zh": "结果",
+     "py": "jiéguǒ",
+     "pos": "Danh từ / Liên từ",
+     "vn": "kết quả; kết quả là, rốt cuộc",
+     "hv": "kết quả",
+     "cum": [
+      {
+       "zh": "检查结果",
+       "py": "jiǎnchá jiéguǒ",
+       "vn": "kết quả kiểm tra"
+      },
+      {
+       "zh": "考试结果",
+       "py": "kǎoshì jiéguǒ",
+       "vn": "kết quả thi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我以为他会来，结果他没来。",
+       "py": "Wǒ yǐwéi tā huì lái, jiéguǒ tā méi lái.",
+       "vn": "Tôi tưởng anh ấy sẽ đến, rốt cuộc anh ấy không đến."
+      },
+      {
+       "zh": "检查结果出来了，医生说没什么问题。",
+       "py": "Jiǎnchá jiéguǒ chūlai le, yīshēng shuō méi shénme wèntí.",
+       "vn": "Có kết quả kiểm tra rồi, bác sĩ nói không có vấn đề gì."
+      }
+     ]
+    },
+    {
+     "i": 19,
+     "zh": "性",
+     "py": "xìng",
+     "pos": "Hậu tố",
+     "vn": "tính (chỉ tính chất, phạm vi)",
+     "hv": "tính",
+     "cum": [
+      {
+       "zh": "流行性感冒",
+       "py": "liúxíngxìng gǎnmào",
+       "vn": "cúm (cảm lây lan)"
+      },
+      {
+       "zh": "重要性",
+       "py": "zhòngyàoxìng",
+       "vn": "tầm quan trọng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "学好中文的重要性，大家都知道。",
+       "py": "Xuéhǎo Zhōngwén de zhòngyàoxìng, dàjiā dōu zhīdao.",
+       "vn": "Tầm quan trọng của việc học giỏi tiếng Trung thì ai cũng biết."
+      },
+      {
+       "zh": "医生说我得的是流行性感冒，要多休息。",
+       "py": "Yīshēng shuō wǒ dé de shì liúxíngxìng gǎnmào, yào duō xiūxi.",
+       "vn": "Bác sĩ nói tôi bị cúm, phải nghỉ ngơi nhiều."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 35,
+     "zh": "情况",
+     "py": "qíngkuàng",
+     "pos": "Danh từ",
+     "vn": "tình hình, tình trạng",
+     "hv": "tình huống",
+     "cum": [
+      {
+       "zh": "了解情况",
+       "py": "liǎojiě qíngkuàng",
+       "vn": "tìm hiểu tình hình"
+      },
+      {
+       "zh": "身体情况",
+       "py": "shēntǐ qíngkuàng",
+       "vn": "tình hình sức khỏe"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "最近公司的情况怎么样？",
+       "py": "Zuìjìn gōngsī de qíngkuàng zěnmeyàng?",
+       "vn": "Dạo này tình hình công ty thế nào?"
+      },
+      {
+       "zh": "我每天给妈妈打电话，告诉她我的情况。",
+       "py": "Wǒ měitiān gěi māma dǎdiànhuà, gàosu tā wǒ de qíngkuàng.",
+       "vn": "Ngày nào tôi cũng gọi cho mẹ, kể cho mẹ nghe tình hình của mình."
+      }
+     ]
+    },
+    {
+     "i": 36,
+     "zh": "好",
+     "py": "hǎo",
+     "pos": "Động từ",
+     "vn": "để (dễ / tiện) làm gì",
+     "hv": "hảo",
+     "cum": [
+      {
+       "zh": "好联系",
+       "py": "hǎo liánxì",
+       "vn": "để tiện liên lạc"
+      },
+      {
+       "zh": "好让他放心",
+       "py": "hǎo ràng tā fàngxīn",
+       "vn": "để anh ấy yên tâm"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你早点儿睡，明天好早点儿起床。",
+       "py": "Nǐ zǎodiǎnr shuì, míngtiān hǎo zǎodiǎnr qǐchuáng.",
+       "vn": "Bạn ngủ sớm đi, để mai còn dậy sớm."
+      },
+      {
+       "zh": "你把手机号写在这儿，我们好联系你。",
+       "py": "Nǐ bǎ shǒujīhào xiě zài zhèr, wǒmen hǎo liánxì nǐ.",
+       "vn": "Bạn ghi số điện thoại vào đây để chúng tôi tiện liên lạc với bạn."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat"
+ },
+ "nguonAnh": [
+  {
+   "anh": "/images/hsk4v3/bai-6/anh/sanh-benh-vien.webp",
+   "tacPham": "HK Causeway Bay 聖保祿醫院 Saint Paul's Hospital lobby hall interior.JPG",
+   "tacGia": "Navmulas",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:HK_Causeway_Bay_%E8%81%96%E4%BF%9D%E7%A5%BF%E9%86%AB%E9%99%A2_Saint_Paul%27s_Hospital_lobby_hall_interior.JPG"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-6/anh/nhiet-ke.webp",
+   "tacPham": "Thermometer (Fever) with Mask (50838355502).jpg",
+   "tacGia": "Alabama Extension",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Thermometer_(Fever)_with_Mask_(50838355502).jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-6/anh/phong-y-ta.webp",
+   "tacPham": "HK Ma Tau Wai 327 Prince Edward Road 聖德肋撒醫院 Saint Teresa's Hospital 九龍法國醫院 lift lobby interior sign Nurse station n bedroom numbers Feb-2014.JPG",
+   "tacGia": "Seskiafemndai",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:HK_Ma_Tau_Wai_327_Prince_Edward_Road_%E8%81%96%E5%BE%B7%E8%82%8B%E6%92%92%E9%86%AB%E9%99%A2_Saint_Teresa%27s_Hospital_%E4%B9%9D%E9%BE%8D%E6%B3%95%E5%9C%8B%E9%86%AB%E9%99%A2_lift_lobby_interior_sign_Nurse_station_n_bedroom_numbers_Feb-2014.JPG"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-6/anh/tiem.webp",
+   "tacPham": "Vero Cell COVID-19 vaccine vial, cotton swab and syringe.jpg",
+   "tacGia": "Ajay Kumar Chaurasiya",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Vero_Cell_COVID-19_vaccine_vial,_cotton_swab_and_syringe.jpg"
+  }
+ ]
 };

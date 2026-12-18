@@ -1,0 +1,315 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Đi trung tâm thương mại với Tiểu Tuyết thôi!",
+    "mon": [
+      {
+        "anh": "quan",
+        "ten": "裤子",
+        "giai": "Chiếc quần bò treo trên móc — 裤子 kùzi là cái quần (一条裤子)."
+      },
+      {
+        "anh": "cap",
+        "ten": "书包",
+        "giai": "Những chiếc ba lô nhiều màu để đi học — 书包 shūbāo là cặp sách."
+      },
+      {
+        "anh": "mau",
+        "ten": "颜色",
+        "giai": "Bảng mẫu sơn đủ các màu từ đậm tới nhạt — 颜色 yánsè là màu sắc."
+      },
+      {
+        "anh": "trung-tam",
+        "ten": "商场",
+        "giai": "Toà nhà nhiều tầng, cửa hàng nối nhau hai bên — đó là 商场 shāngchǎng (trung tâm thương mại)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "商场",
+        "进去"
+      ],
+      "anh": [
+        {
+          "anh": "trung-tam",
+          "chu": "商场 — trung tâm thương mại"
+        }
+      ],
+      "cum": {
+        "商场": [
+          "去商场",
+          "商场里"
+        ],
+        "进去": [
+          "进去看看",
+          "走进去"
+        ]
+      },
+      "vd": {
+        "商场": [
+          "商场里的东西很便宜。"
+        ],
+        "进去": [
+          "我看见老师在教室里，你进去找她吧。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "条",
+        "裤子"
+      ],
+      "anh": [
+        {
+          "anh": "quan",
+          "chu": "一条裤子 — một cái quần"
+        }
+      ],
+      "cum": {
+        "条": [
+          "一条裤子",
+          "两条鱼"
+        ],
+        "裤子": [
+          "买裤子",
+          "穿裤子"
+        ]
+      },
+      "vd": {
+        "条": [
+          "你已经有一条黑色的裤子了。"
+        ],
+        "裤子": [
+          "我想买这条白色的裤子。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "白色",
+        "黑色"
+      ],
+      "anh": [
+        {
+          "anh": "ao",
+          "chu": "白色、黑色、绿色的衣服"
+        }
+      ],
+      "cum": {
+        "白色": [
+          "白色的衣服"
+        ],
+        "黑色": [
+          "黑色的裤子"
+        ]
+      },
+      "vd": {
+        "白色": [
+          "你有很多白色的衣服。"
+        ],
+        "黑色": [
+          "红色的、绿色的、黑色的，你想买哪个？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "红色",
+        "绿色"
+      ],
+      "cum": {
+        "红色": [
+          "喜欢红色"
+        ],
+        "绿色": [
+          "绿色的书包"
+        ]
+      },
+      "vd": {
+        "红色": [
+          "你穿红色的很好看。"
+        ],
+        "绿色": [
+          "绿色的书包在那边。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "颜色",
+        "更"
+      ],
+      "anh": [
+        {
+          "anh": "mau",
+          "chu": "什么颜色？— màu gì?"
+        }
+      ],
+      "cum": {
+        "颜色": [
+          "什么颜色",
+          "这个颜色"
+        ],
+        "更": [
+          "更好",
+          "更喜欢"
+        ]
+      },
+      "vd": {
+        "颜色": [
+          "你喜欢什么颜色？"
+        ],
+        "更": [
+          "我更喜欢吃妈妈做的。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "因为",
+        "所以"
+      ],
+      "cum": {
+        "因为": [
+          "因为很忙",
+          "因为……所以……"
+        ],
+        "所以": [
+          "所以没买",
+          "所以很累"
+        ]
+      },
+      "vd": {
+        "因为": [
+          "因为我生病了，今天没去上班。"
+        ],
+        "所以": [
+          "因为是新开的，所以这几天东西很便宜。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "过",
+        "试"
+      ],
+      "cum": {
+        "过": [
+          "去过北京",
+          "没去过"
+        ],
+        "试": [
+          "试一下",
+          "想试"
+        ]
+      },
+      "vd": {
+        "过": [
+          [
+            "我没去过西安，你去过吗？",
+            "Mình chưa đi Tây An bao giờ, cậu đi rồi à?"
+          ]
+        ],
+        "试": [
+          "你试试那条红色的吧。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "书包",
+        "过去"
+      ],
+      "anh": [
+        {
+          "anh": "cap",
+          "chu": "书包 — cặp sách, ba lô"
+        }
+      ],
+      "cum": {
+        "书包": [
+          "买书包",
+          "书包里"
+        ],
+        "过去": [
+          "走过去",
+          "过去看看"
+        ]
+      },
+      "vd": {
+        "书包": [
+          "妈妈，我想买个新书包。"
+        ],
+        "过去": [
+          "你过去拿一下，好吗？"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "刘小雪",
+        "王一雪"
+      ],
+      [
+        "刘小雪",
+        "王一雪"
+      ],
+      [
+        "刘小雪",
+        "王一雪"
+      ],
+      [
+        "刘小雪"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "quan",
+      "tacPham": "Denim Jeans Pant",
+      "tacGia": "Fahad Faisal",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=38295263"
+    },
+    {
+      "anh": "cap",
+      "tacPham": "Fjällräven Kånken backpacks",
+      "tacGia": "Lisa Risager from Denmark",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=35108927"
+    },
+    {
+      "anh": "mau",
+      "tacPham": "Paint color samples",
+      "tacGia": "Magnolia677",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=157378881"
+    },
+    {
+      "anh": "trung-tam",
+      "tacPham": "Krakow Shopping mall (interior), Pawia street, Krakow, Poland",
+      "tacGia": "Zygmunt Put Zetpe0202",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=18123069"
+    },
+    {
+      "anh": "ao",
+      "tacPham": "T-SHIRTS",
+      "tacGia": "NNU-11-Zaclee",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=16646513"
+    }
+  ]
+}

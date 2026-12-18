@@ -1,0 +1,297 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn môn thể thao đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Em biết tên bốn môn thể thao rồi!",
+    "mon": [
+      {
+        "anh": "chay-bo",
+        "ten": "跑步",
+        "giai": "Chiếc giày chạy bộ nhẹ, đế êm — 跑步 pǎobù là chạy bộ."
+      },
+      {
+        "anh": "bong-ro",
+        "ten": "篮球",
+        "giai": "Quả bóng rổ có những đường chỉ chia múi — 篮球 lánqiú (打篮球: chơi bóng rổ)."
+      },
+      {
+        "anh": "boi",
+        "ten": "游泳",
+        "giai": "Bể bơi nước xanh trong vắt — 游泳 yóuyǒng là bơi lội."
+      },
+      {
+        "anh": "bong-da",
+        "ten": "足球",
+        "giai": "Quả bóng đá khâu từ nhiều mảnh da — 足球 zúqiú (踢足球: đá bóng)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "打",
+        "篮球"
+      ],
+      "anh": [
+        {
+          "anh": "bong-ro",
+          "chu": "打篮球 — chơi bóng rổ"
+        }
+      ],
+      "cum": {
+        "打": [
+          "打篮球",
+          "打电话"
+        ],
+        "篮球": [
+          "一个篮球",
+          "看篮球"
+        ]
+      },
+      "vd": {
+        "打": [
+          "我跟同学说好了，一起去打篮球。"
+        ],
+        "篮球": [
+          "他篮球打得很好。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "踢",
+        "足球"
+      ],
+      "anh": [
+        {
+          "anh": "bong-da",
+          "chu": "踢足球 — đá bóng"
+        }
+      ],
+      "cum": {
+        "踢": [
+          "踢足球",
+          "踢得很好"
+        ],
+        "足球": [
+          "看足球",
+          "踢足球的人"
+        ]
+      },
+      "vd": {
+        "踢": [
+          "你踢得怎么样？"
+        ],
+        "足球": [
+          "一到星期天就跟朋友们去踢足球。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "跑",
+        "跑步"
+      ],
+      "anh": [
+        {
+          "anh": "chay-bo",
+          "chu": "跑步 — chạy bộ"
+        }
+      ],
+      "cum": {
+        "跑": [
+          "跑得很快",
+          "跑过来"
+        ],
+        "跑步": [
+          "每天跑步",
+          "喜欢跑步"
+        ]
+      },
+      "vd": {
+        "跑": [
+          "你跑得快不快？"
+        ],
+        "跑步": [
+          [
+            "每天早上我跟爸爸一起去跑步。",
+            "Sáng nào tôi cũng đi chạy bộ cùng bố."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "游泳",
+        "游"
+      ],
+      "anh": [
+        {
+          "anh": "boi",
+          "chu": "游泳 — bơi lội"
+        }
+      ],
+      "cum": {
+        "游泳": [
+          "去游泳",
+          "会游泳"
+        ],
+        "游": [
+          "游得很快",
+          "会游"
+        ]
+      },
+      "vd": {
+        "游泳": [
+          "那你喜欢游泳吗？"
+        ],
+        "游": [
+          "她游得比我快。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "球",
+        "得"
+      ],
+      "cum": {
+        "球": [
+          "踢球",
+          "一个球"
+        ],
+        "得": [
+          "跑得很快",
+          "画得不错"
+        ]
+      },
+      "vd": {
+        "球": [
+          "你足球踢得怎么样？"
+        ],
+        "得": [
+          "他们玩得很高兴。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "运动",
+        "爱好"
+      ],
+      "cum": {
+        "运动": [
+          "喜欢运动",
+          "每天运动"
+        ],
+        "爱好": [
+          "我的爱好",
+          "有爱好"
+        ]
+      },
+      "vd": {
+        "运动": [
+          "我一有时间就去运动。"
+        ],
+        "爱好": [
+          "你有什么爱好？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "从",
+        "开始"
+      ],
+      "cum": {
+        "从": [
+          "从这里",
+          "从西安回来"
+        ],
+        "开始": [
+          "开始上课",
+          "从八点开始"
+        ]
+      },
+      "vd": {
+        "从": [
+          "安妮，你是什么时候从北京回来的？"
+        ],
+        "开始": [
+          "我8岁就开始学中文了。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "往"
+      ],
+      "cum": {
+        "往": [
+          "往前走",
+          "往那边去"
+        ]
+      },
+      "vd": {
+        "往": [
+          "你怎么一下课就往外跑？"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "陈天中",
+        "安妮"
+      ],
+      [
+        "陈天中",
+        "安妮"
+      ],
+      [
+        "陈天中",
+        "安妮"
+      ],
+      [
+        "陈天中"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "chay-bo",
+      "tacPham": "Asics Gel-Cumulus 22",
+      "tacGia": "Petar Milošević",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=98688894"
+    },
+    {
+      "anh": "bong-ro",
+      "tacPham": "Colored basketball",
+      "tacGia": "Hlynz",
+      "giayPhep": "CC BY 2.5",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.5/",
+      "nguon": "https://commons.wikimedia.org/wiki/Special:Redirect/page/2240574"
+    },
+    {
+      "anh": "boi",
+      "tacPham": "Swimming pool at Hotel Terra Barichara",
+      "tacGia": "Bernard Gagnon",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=95745940"
+    },
+    {
+      "anh": "bong-da",
+      "tacPham": "Adidas MLS Tango 12 soccer ball",
+      "tacGia": "Empire-ants",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=89697856"
+    }
+  ]
+}

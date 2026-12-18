@@ -1,0 +1,436 @@
+{
+  "khoiDong": {
+    "de": "Đi chợ, đi cửa hàng! Chạm một ảnh rồi chạm từ hợp với ảnh đó.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Đúng hết! Em đi mua sắm bằng tiếng Trung được rồi!",
+    "mon": [
+      {
+        "anh": "coc",
+        "ten": "杯子",
+        "giai": "Chiếc cốc đặt trên bàn — 杯子 bēizi: cốc, ly."
+      },
+      {
+        "anh": "tao",
+        "ten": "苹果",
+        "giai": "Táo đỏ bày ở sạp — 苹果 píngguǒ: quả táo (两斤苹果: hai cân táo)."
+      },
+      {
+        "anh": "quan-ao",
+        "ten": "衣服",
+        "giai": "Quần áo treo trên giá trong cửa hàng — 衣服 yīfu: quần áo."
+      },
+      {
+        "anh": "tien",
+        "ten": "钱",
+        "giai": "Tờ tiền giấy Trung Quốc mệnh giá 100 元 (tiền xưa) — 钱 qián; hỏi giá thì nói 多少钱？"
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "杯子",
+        "这边"
+      ],
+      "anh": [
+        {
+          "anh": "coc",
+          "chu": "杯子 — cốc, ly"
+        }
+      ],
+      "cum": {
+        "杯子": [
+          "一个杯子",
+          "漂亮的杯子"
+        ],
+        "这边": [
+          "在这边",
+          "这边的水果"
+        ]
+      },
+      "vd": {
+        "杯子": [
+          "请问，有杯子吗？"
+        ],
+        "这边": [
+          "有，杯子在这边。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "售货员",
+        "商店"
+      ],
+      "cum": {
+        "售货员": [
+          "商店的售货员",
+          "问售货员"
+        ],
+        "商店": [
+          "去商店",
+          "这个商店"
+        ]
+      },
+      "vd": {
+        "售货员": [
+          [
+            "我妈妈是售货员。",
+            "Mẹ tôi là nhân viên bán hàng."
+          ]
+        ],
+        "商店": [
+          "这家商店衣服真多！"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "钱",
+        "块"
+      ],
+      "anh": [
+        {
+          "anh": "tien",
+          "chu": "钱 — tờ tiền 100 元"
+        }
+      ],
+      "cum": {
+        "钱": [
+          "多少钱",
+          "有钱"
+        ],
+        "块": [
+          "五块",
+          "十块钱"
+        ]
+      },
+      "vd": {
+        "钱": [
+          "多少钱一个？"
+        ],
+        "块": [
+          "这些五块钱一个。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "这些",
+        "那些"
+      ],
+      "cum": {
+        "这些": [
+          "这些苹果",
+          "这些衣服"
+        ],
+        "那些": [
+          "那些人",
+          "那些书"
+        ]
+      },
+      "vd": {
+        "这些": [
+          [
+            "这些杯子真漂亮！",
+            "Mấy cái cốc này đẹp thật!"
+          ]
+        ],
+        "那些": [
+          "那些十块钱一个。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "这儿",
+        "那儿"
+      ],
+      "cum": {
+        "这儿": [
+          "在这儿",
+          "这儿的东西"
+        ],
+        "那儿": [
+          "在那儿",
+          "去那儿"
+        ]
+      },
+      "vd": {
+        "这儿": [
+          "这儿的水果真不少！"
+        ],
+        "那儿": [
+          "男孩子的衣服在那儿。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "水果",
+        "少"
+      ],
+      "anh": [
+        {
+          "anh": "sap-trai-cay",
+          "chu": "水果 — sạp hoa quả"
+        }
+      ],
+      "cum": {
+        "水果": [
+          "买水果",
+          "吃水果"
+        ],
+        "少": [
+          "很少",
+          "不少"
+        ]
+      },
+      "vd": {
+        "水果": [
+          [
+            "这个商店的水果很便宜。",
+            "Hoa quả ở cửa hàng này rất rẻ."
+          ]
+        ],
+        "少": [
+          [
+            "今天超市人很少。",
+            "Hôm nay siêu thị rất vắng người."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "斤",
+        "苹果"
+      ],
+      "anh": [
+        {
+          "anh": "tao",
+          "chu": "苹果 — táo"
+        }
+      ],
+      "cum": {
+        "斤": [
+          "一斤",
+          "多少钱一斤"
+        ],
+        "苹果": [
+          "买苹果",
+          "吃苹果"
+        ]
+      },
+      "vd": {
+        "斤": [
+          "我想买两斤苹果。"
+        ],
+        "苹果": [
+          [
+            "这些苹果多少钱一斤？",
+            "Chỗ táo này bao nhiêu tiền một cân?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "便宜",
+        "贵"
+      ],
+      "cum": {
+        "便宜": [
+          "很便宜",
+          "便宜一点儿"
+        ],
+        "贵": [
+          "很贵",
+          "太贵了"
+        ]
+      },
+      "vd": {
+        "便宜": [
+          "这儿的苹果真便宜！"
+        ],
+        "贵": [
+          "好看，也不贵。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "衣服",
+        "穿"
+      ],
+      "anh": [
+        {
+          "anh": "quan-ao",
+          "chu": "衣服 — quần áo"
+        }
+      ],
+      "cum": {
+        "衣服": [
+          "买衣服",
+          "漂亮的衣服"
+        ],
+        "穿": [
+          "穿衣服",
+          "穿这件"
+        ]
+      },
+      "vd": {
+        "衣服": [
+          [
+            "你的衣服真漂亮！",
+            "Quần áo của bạn đẹp thật!"
+          ]
+        ],
+        "穿": [
+          "小雪能穿，买一件吧。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "件",
+        "元"
+      ],
+      "cum": {
+        "件": [
+          "一件衣服",
+          "这件衣服"
+        ],
+        "元": [
+          "五元",
+          "十元"
+        ]
+      },
+      "vd": {
+        "件": [
+          [
+            "我想买两件新衣服。",
+            "Tôi muốn mua hai bộ quần áo mới."
+          ]
+        ],
+        "元": [
+          "这件一百元，怎么样？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "怎么样"
+      ],
+      "cum": {
+        "怎么样": [
+          "这个怎么样",
+          "衣服怎么样"
+        ]
+      },
+      "vd": {
+        "怎么样": [
+          [
+            "这个杯子怎么样？——很好看。",
+            "Cái cốc này thế nào? — Đẹp lắm."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "女",
+        "男"
+      ],
+      "cum": {
+        "女": [
+          "女医生",
+          "女老师"
+        ],
+        "男": [
+          "男医生",
+          "男学生"
+        ]
+      },
+      "vd": {
+        "女": [
+          "这些是女孩子穿的衣服。"
+        ],
+        "男": [
+          [
+            "我们的中文老师是男老师。",
+            "Giáo viên tiếng Trung của chúng tôi là thầy giáo."
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "王一雪",
+        "售货员"
+      ],
+      [
+        "王一雪",
+        "售货员"
+      ],
+      [
+        "刘明",
+        "王一雪"
+      ]
+    ],
+    "anh": [
+      null,
+      null,
+      {
+        "anh": "quan-ao",
+        "chu": "这家商店衣服真多！"
+      }
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "coc",
+      "tacPham": "Vintage CORNING Coffee Mug",
+      "tacGia": "Quercus acuta",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=177661330"
+    },
+    {
+      "anh": "tao",
+      "tacPham": "Red Apple-R",
+      "tacGia": "Tahir mq",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=19700300"
+    },
+    {
+      "anh": "quan-ao",
+      "tacPham": "Clothing racks in second hand shop, Prague",
+      "tacGia": "MAKY.OREL",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=76601145"
+    },
+    {
+      "anh": "tien",
+      "tacPham": "Banknote (AM 607534-1)",
+      "tacGia": "Auckland War Memorial Museum",
+      "giayPhep": "CC BY 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=83324896"
+    },
+    {
+      "anh": "sap-trai-cay",
+      "tacPham": "Bali fruit stall 2",
+      "tacGia": "Midori",
+      "giayPhep": "CC BY 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=13299989"
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ hợp với ảnh đó.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Đúng hết! Máy bay, taxi, nhà hàng, đại học — em học xong HSK 1 rồi!",
+    "mon": [
+      {
+        "anh": "feiji",
+        "ten": "飞机",
+        "giai": "Chiếc máy bay đang cất cánh — 飞机 fēijī: máy bay (坐飞机: đi máy bay)."
+      },
+      {
+        "anh": "chuzuche",
+        "ten": "出租车",
+        "giai": "Xe taxi màu vàng ở sân bay Bắc Kinh — 出租车 chūzūchē: xe taxi."
+      },
+      {
+        "anh": "fandian",
+        "ten": "饭店",
+        "giai": "Một nhà hàng Trung Hoa có mái ngói cong — 饭店 fàndiàn: nhà hàng, khách sạn."
+      },
+      {
+        "anh": "daxue",
+        "ten": "大学",
+        "giai": "Cổng trường Đại học Bắc Kinh (北京大学) — 大学 dàxué: trường đại học."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "飞机",
+        "出租车"
+      ],
+      "anh": [
+        {
+          "anh": "feiji",
+          "chu": "坐飞机"
+        },
+        {
+          "anh": "chuzuche",
+          "chu": "坐出租车"
+        }
+      ],
+      "cum": {
+        "飞机": [
+          "坐飞机",
+          "飞机上"
+        ],
+        "出租车": [
+          "坐出租车",
+          "开出租车"
+        ]
+      },
+      "vd": {
+        "飞机": [
+          "我是坐飞机来的。"
+        ],
+        "出租车": [
+          "我们坐出租车去吧。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "饭店",
+        "一起"
+      ],
+      "anh": [
+        {
+          "anh": "fandian",
+          "chu": "饭店"
+        }
+      ],
+      "cum": {
+        "饭店": [
+          "去饭店",
+          "饭店的菜"
+        ],
+        "一起": [
+          "一起去",
+          "一起学习"
+        ]
+      },
+      "vd": {
+        "饭店": [
+          "我们在饭店吃饭吧。"
+        ],
+        "一起": [
+          "我们一起去看电影吧！",
+          [
+            "下午我们一起去商店买东西吧。",
+            "Chiều nay chúng mình cùng đi cửa hàng mua đồ nhé."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "大学",
+        "年"
+      ],
+      "anh": [
+        {
+          "anh": "daxue",
+          "chu": "北京大学"
+        }
+      ],
+      "cum": {
+        "大学": [
+          "上大学",
+          "中国大学"
+        ],
+        "年": [
+          "一年",
+          "三年"
+        ]
+      },
+      "vd": {
+        "大学": [
+          "你在哪个大学学习？"
+        ],
+        "年": [
+          "我是2015年来北京的。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "认识",
+        "高兴"
+      ],
+      "anh": [
+        {
+          "anh": "/images/truc-quan/hsk1v3/bai-1/bat-tay.webp",
+          "chu": "很高兴认识你！"
+        }
+      ],
+      "cum": {
+        "认识": [
+          "认识你",
+          "不认识"
+        ],
+        "高兴": [
+          "很高兴",
+          "太高兴了"
+        ]
+      },
+      "vd": {
+        "认识": [
+          "你认识李老师吗？"
+        ],
+        "高兴": [
+          "今天我很高兴。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "听"
+      ],
+      "anh": [
+        {
+          "anh": "ting",
+          "chu": "听"
+        }
+      ],
+      "cum": {
+        "听": [
+          "听老师说",
+          "听电话"
+        ]
+      },
+      "vd": {
+        "听": [
+          "你听，下雨了。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "朋友",
+        "学生"
+      ],
+      [
+        "朋友",
+        "学生"
+      ],
+      [
+        "学生",
+        "李小姐"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "feiji",
+      "tacPham": "VQ-BVB - Boeing 747-83Q(F) - Silk Way West Airlines takeoff from Schiphol",
+      "tacGia": "Alf van Beem",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=50310678"
+    },
+    {
+      "anh": "chuzuche",
+      "tacPham": "BD05416 leaving ZBAA T3 (20211229145241)",
+      "tacGia": "N509FZ",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=113827017"
+    },
+    {
+      "anh": "fandian",
+      "tacPham": "Uncle Billy's Chinese Restaurant Exterior",
+      "tacGia": "Arthur Taksin",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=154864184"
+    },
+    {
+      "anh": "daxue",
+      "tacPham": "PekingUniversityGate",
+      "tacGia": "Bcnof",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=7335071"
+    },
+    {
+      "anh": "/images/truc-quan/hsk1v3/bai-1/bat-tay.webp",
+      "tacPham": "Handshake (Workshop Cologne '06)",
+      "tacGia": "Tobias Wolter",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=690035"
+    },
+    {
+      "anh": "ting",
+      "tacPham": "Koss headphones",
+      "tacGia": "Abdulla Al Muhairi",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://www.flickr.com/photos/57866029@N00/52459692877"
+    }
+  ]
+}

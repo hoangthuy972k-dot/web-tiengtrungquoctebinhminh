@@ -1,0 +1,452 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ hợp với ảnh đó.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Đúng hết! Em tìm ra hết rồi!",
+    "mon": [
+      {
+        "anh": "meo-ban",
+        "ten": "猫",
+        "giai": "Chú mèo nấp dưới gầm bàn — 猫 māo: con mèo (一只小猫)."
+      },
+      {
+        "anh": "hieu-sach",
+        "ten": "书店",
+        "giai": "Kệ sách cao kín tường — 书店 shūdiàn: hiệu sách, nơi Bạch Gia Nguyệt hẹn Lý Văn."
+      },
+      {
+        "anh": "truong",
+        "ten": "学校",
+        "giai": "Toà nhà và sân trường — 学校 xuéxiào: trường học."
+      },
+      {
+        "anh": "ong-nghe",
+        "ten": "医生",
+        "giai": "Chiếc ống nghe — đồ nghề của 医生 yīshēng (bác sĩ)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "只",
+        "猫"
+      ],
+      "anh": [
+        {
+          "anh": "meo-ban",
+          "chu": "一只小猫 — một chú mèo nhỏ"
+        }
+      ],
+      "cum": {
+        "只": [
+          "一只猫",
+          "那只猫"
+        ],
+        "猫": [
+          "小猫",
+          "我的猫"
+        ]
+      },
+      "vd": {
+        "只": [
+          "房间外有一只小猫。"
+        ],
+        "猫": [
+          "这只小猫真漂亮！"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "桌子",
+        "下"
+      ],
+      "cum": {
+        "桌子": [
+          "桌子下",
+          "这个桌子"
+        ],
+        "下": [
+          "在桌子下"
+        ]
+      },
+      "vd": {
+        "桌子": [
+          [
+            "这个桌子很大。",
+            "Cái bàn này rất to."
+          ]
+        ],
+        "下": [
+          "它在桌子下呢。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "房间",
+        "漂亮"
+      ],
+      "anh": [
+        {
+          "anh": "phong",
+          "chu": "漂亮的房间 — căn phòng đẹp"
+        }
+      ],
+      "cum": {
+        "房间": [
+          "我的房间",
+          "房间里"
+        ],
+        "漂亮": [
+          "很漂亮",
+          "漂亮的房间"
+        ]
+      },
+      "vd": {
+        "房间": [
+          [
+            "我的房间不大，很漂亮。",
+            "Phòng tôi không lớn nhưng rất đẹp."
+          ]
+        ],
+        "漂亮": [
+          [
+            "你女朋友真漂亮！",
+            "Bạn gái cậu xinh thật!"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "外",
+        "前"
+      ],
+      "cum": {
+        "外": [
+          "房间外",
+          "家外"
+        ],
+        "前": [
+          "学校前",
+          "房间前"
+        ]
+      },
+      "vd": {
+        "外": [
+          [
+            "医院外有很多出租车。",
+            "Bên ngoài bệnh viện có rất nhiều taxi."
+          ]
+        ],
+        "前": [
+          "在学校书店前见吧。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "没",
+        "看见"
+      ],
+      "cum": {
+        "没": [
+          "没看见",
+          "没去"
+        ],
+        "看见": [
+          "看见猫",
+          "看见老师"
+        ]
+      },
+      "vd": {
+        "没": [
+          [
+            "我今天没去学校。",
+            "Hôm nay tôi không đến trường."
+          ]
+        ],
+        "看见": [
+          "我没看见，它在哪儿呢？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "小",
+        "大"
+      ],
+      "cum": {
+        "小": [
+          "小猫",
+          "小房间"
+        ],
+        "大": [
+          "大房间",
+          "很大"
+        ]
+      },
+      "vd": {
+        "小": [
+          [
+            "我有一个小妹妹。",
+            "Tôi có một đứa em gái nhỏ."
+          ]
+        ],
+        "大": [
+          [
+            "学校的书店很大。",
+            "Hiệu sách của trường rất lớn."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "学校",
+        "书店"
+      ],
+      "anh": [
+        {
+          "anh": "truong",
+          "chu": "学校 — trường học"
+        },
+        {
+          "anh": "hieu-sach",
+          "chu": "书店 — hiệu sách"
+        }
+      ],
+      "cum": {
+        "学校": [
+          "去学校",
+          "学校里"
+        ],
+        "书店": [
+          "去书店",
+          "书店里"
+        ]
+      },
+      "vd": {
+        "学校": [
+          [
+            "你们学校有多少学生？",
+            "Trường các bạn có bao nhiêu học sinh?"
+          ]
+        ],
+        "书店": [
+          [
+            "我们下午去书店吧。",
+            "Chiều nay chúng mình đi hiệu sách nhé."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "能",
+        "到"
+      ],
+      "cum": {
+        "能": [
+          "能去",
+          "不能"
+        ],
+        "到": [
+          "到学校",
+          "到家"
+        ]
+      },
+      "vd": {
+        "能": [
+          "下午两点你能到吗？"
+        ],
+        "到": [
+          [
+            "你几点到家？",
+            "Mấy giờ bạn về đến nhà?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "午饭",
+        "饭"
+      ],
+      "anh": [
+        {
+          "anh": "com-trua",
+          "chu": "午饭 — bữa trưa"
+        }
+      ],
+      "cum": {
+        "午饭": [
+          "吃午饭",
+          "做午饭"
+        ],
+        "饭": [
+          "吃饭"
+        ]
+      },
+      "vd": {
+        "午饭": [
+          "我在学校吃午饭。"
+        ],
+        "饭": [
+          "小胡，还没吃饭呢？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "病人",
+        "多"
+      ],
+      "cum": {
+        "病人": [
+          "很多病人",
+          "医院的病人"
+        ],
+        "多": [
+          "很多",
+          "不多"
+        ]
+      },
+      "vd": {
+        "病人": [
+          "大医院病人多，医生非常忙。"
+        ],
+        "多": [
+          [
+            "你的中国朋友多吗？",
+            "Bạn có nhiều bạn người Trung Quốc không?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "医生",
+        "工作"
+      ],
+      "anh": [
+        {
+          "anh": "ong-nghe",
+          "chu": "医生 — ống nghe của bác sĩ"
+        }
+      ],
+      "cum": {
+        "医生": [
+          "好医生",
+          "医院的医生"
+        ],
+        "工作": [
+          "在医院工作",
+          "去工作"
+        ]
+      },
+      "vd": {
+        "医生": [
+          "你家有两个医生？"
+        ],
+        "工作": [
+          "我爸爸也在医院工作，他也非常忙。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "在"
+      ],
+      "cum": {
+        "在": [
+          "在房间里",
+          "在书店"
+        ]
+      },
+      "vd": {
+        "在": [
+          [
+            "猫在房间里吗？",
+            "Con mèo có ở trong phòng không?"
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "白家月",
+        "陈天中"
+      ],
+      [
+        "白家月",
+        "李文"
+      ],
+      [
+        "刘明",
+        "医生"
+      ]
+    ],
+    "anh": [
+      null,
+      null,
+      null
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "meo-ban",
+      "tacPham": "Laura cat",
+      "tacGia": "Drink powered machine",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=152286253"
+    },
+    {
+      "anh": "hieu-sach",
+      "tacPham": "Light Novel Bookstore in Macau",
+      "tacGia": "Jacklamf1d14",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=37601043"
+    },
+    {
+      "anh": "truong",
+      "tacPham": "QsicHENGDUBldg",
+      "tacGia": "WhisperToMe",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=43894533"
+    },
+    {
+      "anh": "ong-nghe",
+      "tacPham": "Doctors stethoscope 1",
+      "tacGia": "Stethoscopes",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=4540865"
+    },
+    {
+      "anh": "phong",
+      "tacPham": "Bedroom Mitcham",
+      "tacGia": "Tim Collins",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=19290123"
+    },
+    {
+      "anh": "com-trua",
+      "tacPham": "0 series commemorative lunch box (2)",
+      "tacGia": "Shellparakeet",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=138631075"
+    }
+  ]
+}

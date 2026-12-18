@@ -1,0 +1,251 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ hợp với ảnh đó.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Đúng hết! Sách, trường học, ngày tháng — em nhớ rất nhanh!",
+    "mon": [
+      {
+        "anh": "shu",
+        "ten": "书",
+        "giai": "Một chồng sách dày — 书 shū: sách (看书: đọc sách)."
+      },
+      {
+        "anh": "xuexiao",
+        "ten": "学校",
+        "giai": "Cổng và toà nhà một ngôi trường ở Thành Đô — 学校 xuéxiào: trường học."
+      },
+      {
+        "anh": "kan",
+        "ten": "看",
+        "giai": "Những chiếc ống nhòm để nhìn ra xa — 看 kàn: nhìn, xem (看书: đọc sách)."
+      },
+      {
+        "anh": "hao",
+        "ten": "号",
+        "giai": "Tờ lịch treo tường: số 10 to là ngày — 号 hào: ngày (今天几号？); dưới số có chữ 星期五: thứ Sáu."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "看",
+        "书"
+      ],
+      "anh": [
+        {
+          "anh": "shu",
+          "chu": "书"
+        },
+        {
+          "anh": "kan",
+          "chu": "看"
+        }
+      ],
+      "cum": {
+        "看": [
+          "看书",
+          "看什么"
+        ],
+        "书": [
+          "汉语书",
+          "老师的书"
+        ]
+      },
+      "vd": {
+        "看": [
+          "你看，这个字怎么读？"
+        ],
+        "书": [
+          "我看汉语书。",
+          [
+            "这是谁的书？",
+            "Đây là sách của ai?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "学校",
+        "去"
+      ],
+      "anh": [
+        {
+          "anh": "xuexiao",
+          "chu": "学校"
+        }
+      ],
+      "cum": {
+        "学校": [
+          "我的学校",
+          "中国学校"
+        ],
+        "去": [
+          "去中国",
+          "不去"
+        ]
+      },
+      "vd": {
+        "学校": [
+          "明天我不去学校。"
+        ],
+        "去": [
+          "你去学校做什么？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "号",
+        "月"
+      ],
+      "anh": [
+        {
+          "anh": "hao",
+          "chu": "十号，星期五"
+        }
+      ],
+      "cum": {
+        "号": [
+          "几号"
+        ],
+        "月": [
+          "几月"
+        ]
+      },
+      "vd": {
+        "号": [
+          "明天几号？"
+        ],
+        "月": [
+          "今天是几月几号？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "星期",
+        "今天"
+      ],
+      "cum": {
+        "星期": [
+          "星期几",
+          "星期一"
+        ],
+        "今天": [
+          "今天几号"
+        ]
+      },
+      "vd": {
+        "星期": [
+          "明天星期几？"
+        ],
+        "今天": [
+          "今天星期三。",
+          [
+            "今天我去老师家。",
+            "Hôm nay tôi đến nhà thầy giáo."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "昨天",
+        "明天"
+      ],
+      "cum": {
+        "昨天": [
+          "昨天去"
+        ],
+        "明天": [
+          "明天看书"
+        ]
+      },
+      "vd": {
+        "昨天": [
+          "昨天是星期二。"
+        ],
+        "明天": [
+          "明天你去学校吗？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "请",
+        "问"
+      ],
+      "cum": {
+        "请": [
+          "请说",
+          "请读"
+        ],
+        "问": [
+          "请问",
+          "问老师"
+        ]
+      },
+      "vd": {
+        "请": [
+          "请说汉语。"
+        ],
+        "问": [
+          "请问，你叫什么名字？"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "学生",
+        "朋友"
+      ],
+      [
+        "朋友",
+        "学生"
+      ],
+      [
+        "朋友",
+        "学生"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "shu",
+      "tacPham": "Stack of book",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://www.rawpixel.com/image/8734275/stack-book"
+    },
+    {
+      "anh": "xuexiao",
+      "tacPham": "QsicHENGDUBldg",
+      "tacGia": "WhisperToMe",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=43894533"
+    },
+    {
+      "anh": "kan",
+      "tacPham": "Binoculars - a working collection. - Flickr - jlcwalker",
+      "tacGia": "John from Manchester, uk",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=92183218"
+    },
+    {
+      "anh": "hao",
+      "tacPham": "南壇大眾廟新竹市寺廟登記證與日曆",
+      "tacGia": "Outlookxp",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=64465021"
+    }
+  ]
+}

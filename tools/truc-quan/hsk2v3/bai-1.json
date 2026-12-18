@@ -1,0 +1,310 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Em sẵn sàng cùng Gia Nguyệt và Annie đi Bắc Kinh rồi!",
+    "mon": [
+      {
+        "anh": "vali",
+        "ten": "旅游",
+        "giai": "Chiếc vali kéo — xếp đồ vào vali là sắp đi 旅游 lǚyóu (du lịch) rồi."
+      },
+      {
+        "anh": "vit-quay",
+        "ten": "北京烤鸭",
+        "giai": "Đĩa vịt quay thái lát, bánh tráng mỏng, hành lá và tương — đó là 北京烤鸭 Běijīng kǎoyā."
+      },
+      {
+        "anh": "dien-thoai",
+        "ten": "接",
+        "giai": "Điện thoại đổ chuông, nhấc máy lên nghe — 接电话 jiē diànhuà. 接 còn có nghĩa là đón (接人)."
+      },
+      {
+        "anh": "giup-do",
+        "ten": "帮忙",
+        "giai": "Một bàn tay chìa ra kéo bạn leo lên dốc — 帮忙 bāngmáng là giúp đỡ (请你帮个忙: nhờ bạn giúp một tay)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "接",
+        "让"
+      ],
+      "anh": [
+        {
+          "anh": "dien-thoai",
+          "chu": "接电话 — nghe điện thoại"
+        }
+      ],
+      "cum": {
+        "接": [
+          "接电话",
+          "去机场接"
+        ],
+        "让": [
+          "让我来",
+          "不让"
+        ]
+      },
+      "vd": {
+        "接": [
+          "白家月接了个电话。",
+          [
+            "明天我去机场接你。",
+            "Mai mình ra sân bay đón cậu nhé."
+          ]
+        ],
+        "让": [
+          "王老师让我们说中文。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "给",
+        "介绍"
+      ],
+      "cum": {
+        "给": [
+          "给我打电话",
+          "给你介绍一下"
+        ],
+        "介绍": [
+          "自我介绍",
+          "介绍北京"
+        ]
+      },
+      "vd": {
+        "给": [
+          "一飞给我打电话了。"
+        ],
+        "介绍": [
+          "安妮，我给你介绍一下，这是我的中国朋友李文。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "帮忙",
+        "不好意思"
+      ],
+      "anh": [
+        {
+          "anh": "giup-do",
+          "chu": "帮忙 — giúp một tay"
+        }
+      ],
+      "cum": {
+        "帮忙": [
+          "请你帮忙",
+          "帮了一个忙"
+        ],
+        "不好意思": [
+          "真不好意思"
+        ]
+      },
+      "vd": {
+        "帮忙": [
+          "你有事可以叫李文帮忙。"
+        ],
+        "不好意思": [
+          "不好意思，让你久等了。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "次",
+        "旅游"
+      ],
+      "anh": [
+        {
+          "anh": "vali",
+          "chu": "去旅游 — đi du lịch"
+        }
+      ],
+      "cum": {
+        "次": [
+          "第一次",
+          "下次"
+        ],
+        "旅游": [
+          "去旅游",
+          "来北京旅游"
+        ]
+      },
+      "vd": {
+        "次": [
+          "这已经是我第三次来北京了。"
+        ],
+        "旅游": [
+          "我想去西安旅游。",
+          "我们是来旅游的。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "懂",
+        "意思"
+      ],
+      "cum": {
+        "懂": [
+          "听懂",
+          "懂中文"
+        ],
+        "意思": [
+          "什么意思",
+          "这个字的意思"
+        ]
+      },
+      "vd": {
+        "懂": [
+          "你懂我的意思吗？"
+        ],
+        "意思": [
+          [
+            "这个字是什么意思？",
+            "Chữ này nghĩa là gì?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "就",
+        "那"
+      ],
+      "cum": {
+        "就": [
+          "就来",
+          "现在就去"
+        ],
+        "那": [
+          "那好吧",
+          "那你呢"
+        ]
+      },
+      "vd": {
+        "就": [
+          "你们有事就找我。"
+        ],
+        "那": [
+          "那我们明天再去学校找她。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "已经",
+        "有时"
+      ],
+      "cum": {
+        "已经": [
+          "已经知道",
+          "已经很晚了"
+        ],
+        "有时": [
+          "有时很忙",
+          "有时……有时……"
+        ]
+      },
+      "vd": {
+        "已经": [
+          "我们已经到北京了。"
+        ],
+        "有时": [
+          "有时不太懂她的意思。",
+          "我有时去电影院看个电影。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "北京烤鸭"
+      ],
+      "anh": [
+        {
+          "anh": "vit-quay",
+          "chu": "北京烤鸭 — vịt quay Bắc Kinh"
+        }
+      ],
+      "cum": {
+        "北京烤鸭": [
+          "吃北京烤鸭",
+          "请你吃北京烤鸭"
+        ]
+      },
+      "vd": {
+        "北京烤鸭": [
+          "北京烤鸭是北京的名菜。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "白家月",
+        "王一雪"
+      ],
+      [
+        "白家月",
+        "王一雪"
+      ],
+      [
+        "白家月",
+        "陈天中"
+      ],
+      [
+        "白家月"
+      ]
+    ],
+    "anh": [
+      null,
+      null,
+      {
+        "anh": "dien-thoai",
+        "chu": "Thiên Trung gọi điện cho Gia Nguyệt"
+      }
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "vali",
+      "tacPham": "Cloth Suitcase",
+      "tacGia": "Mk2010",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=12663041"
+    },
+    {
+      "anh": "vit-quay",
+      "tacPham": "Sliced Peking Duck with traditional condiments",
+      "tacGia": "Daifawei",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=87145381"
+    },
+    {
+      "anh": "dien-thoai",
+      "tacPham": "Siemens mobile phone M65",
+      "tacGia": "Keyser Soze",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=736807"
+    },
+    {
+      "anh": "giup-do",
+      "tacPham": "Lending a Hand... (27707003493)",
+      "tacGia": "Shenandoah National Park from Virginia",
+      "giayPhep": "Public domain",
+      "giayPhepUrl": "",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=62022819"
+    }
+  ]
+}

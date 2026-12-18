@@ -1,0 +1,308 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! 生日快乐！",
+    "mon": [
+      {
+        "anh": "ca",
+        "ten": "鱼",
+        "giai": "Con cá — 鱼 yú (一条鱼: một con cá). Tiệc sinh nhật của Tiểu Tuyết có món cá đấy."
+      },
+      {
+        "anh": "but-mau",
+        "ten": "画笔",
+        "giai": "Một hàng bút sáp màu để tô vẽ — 画笔 huàbǐ (bút vẽ, bút màu), món quà bố mẹ tặng Tiểu Tuyết."
+      },
+      {
+        "anh": "giuong",
+        "ten": "床",
+        "giai": "Chiếc giường có gối và chăn trong phòng ngủ — 床 chuáng (上床: lên giường đi ngủ)."
+      },
+      {
+        "anh": "banh-kem",
+        "ten": "蛋糕",
+        "giai": "Bánh kem cắm đầy nến — 蛋糕 dàngāo (生日蛋糕: bánh sinh nhật)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "生日",
+        "蛋糕"
+      ],
+      "anh": [
+        {
+          "anh": "banh-kem",
+          "chu": "生日蛋糕 — bánh sinh nhật"
+        }
+      ],
+      "cum": {
+        "生日": [
+          "过生日",
+          "生日礼物"
+        ],
+        "蛋糕": [
+          "生日蛋糕",
+          "吃蛋糕"
+        ]
+      },
+      "vd": {
+        "生日": [
+          "明天就是女儿的生日了。"
+        ],
+        "蛋糕": [
+          "我再给她买个大大的生日蛋糕。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "快乐",
+        "过"
+      ],
+      "cum": {
+        "快乐": [
+          "生日快乐",
+          "快乐的一天"
+        ],
+        "过": [
+          "过生日",
+          "过新年"
+        ]
+      },
+      "vd": {
+        "快乐": [
+          "小雪，生日快乐！"
+        ],
+        "过": [
+          "中国人过生日的时候一般要吃面条儿。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "画",
+        "画笔"
+      ],
+      "anh": [
+        {
+          "anh": "but-mau",
+          "chu": "画笔 — bút màu"
+        }
+      ],
+      "cum": {
+        "画": [
+          "画画儿",
+          "画得很好"
+        ],
+        "画笔": [
+          "买画笔",
+          "用画笔画"
+        ]
+      },
+      "vd": {
+        "画": [
+          "她喜欢画画。"
+        ],
+        "画笔": [
+          "你觉得画笔怎么样？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "鱼",
+        "肉"
+      ],
+      "anh": [
+        {
+          "anh": "ca",
+          "chu": "鱼 — cá"
+        },
+        {
+          "anh": "thit",
+          "chu": "肉 — thịt"
+        }
+      ],
+      "cum": {
+        "鱼": [
+          "一条鱼",
+          "做鱼"
+        ],
+        "肉": [
+          "吃肉",
+          "鱼和肉"
+        ]
+      },
+      "vd": {
+        "鱼": [
+          "你看，还有鱼啊肉啊什么的。"
+        ],
+        "肉": [
+          [
+            "我不太喜欢吃肉，我更喜欢吃鱼。",
+            "Tôi không thích ăn thịt lắm, tôi thích ăn cá hơn."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "床",
+        "舒服"
+      ],
+      "anh": [
+        {
+          "anh": "giuong",
+          "chu": "床 — cái giường"
+        }
+      ],
+      "cum": {
+        "床": [
+          "床上",
+          "起床"
+        ],
+        "舒服": [
+          "很舒服",
+          "不舒服"
+        ]
+      },
+      "vd": {
+        "床": [
+          "孩子们早早地就上床了。"
+        ],
+        "舒服": [
+          "这个床很舒服。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "打开",
+        "忘"
+      ],
+      "cum": {
+        "打开": [
+          "打开礼物",
+          "打开门"
+        ],
+        "忘": [
+          "别忘了",
+          "忘了带"
+        ]
+      },
+      "vd": {
+        "打开": [
+          "请打开书，我们看第一课。"
+        ],
+        "忘": [
+          "别忘了带礼物。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "长",
+        "地"
+      ],
+      "cum": {
+        "长": [
+          "很长",
+          "长裤子"
+        ],
+        "地": [
+          "高兴地说",
+          "慢慢地吃"
+        ]
+      },
+      "vd": {
+        "长": [
+          [
+            "这条裤子太长了，我试试那条。",
+            "Cái quần này dài quá, để em thử cái kia."
+          ]
+        ],
+        "地": [
+          "爸爸很快地吃完早饭，就去上班了。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "王一雪",
+        "刘明"
+      ],
+      [
+        "王一雪",
+        "刘明",
+        "刘小明",
+        "刘小雪"
+      ],
+      [
+        "王一雪",
+        "刘明",
+        "刘小明",
+        "刘小雪"
+      ],
+      [
+        "王一雪"
+      ]
+    ],
+    "anh": [
+      null,
+      null,
+      {
+        "anh": "banh-kem",
+        "chu": "Bánh sinh nhật thật to"
+      }
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "ca",
+      "tacPham": "Astronotus ocellatus",
+      "tacGia": "Jón Helgi Jónsson (Amything)",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=797620"
+    },
+    {
+      "anh": "but-mau",
+      "tacPham": "Crayons with colors",
+      "tacGia": "Ks.mini",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=18577315"
+    },
+    {
+      "anh": "giuong",
+      "tacPham": "Canopy bed of Amantaka Suite in Amantaka luxury Resort & Hotel in Luang Prabang Laos",
+      "tacGia": "Basile Morin",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=138344663"
+    },
+    {
+      "anh": "banh-kem",
+      "tacPham": "Birthday cake",
+      "tacGia": "Fir0002 at the English Wikipedia project",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=447518"
+    },
+    {
+      "anh": "thit",
+      "tacPham": "Roasted Pork meat",
+      "tacGia": "Iwai-Dialax",
+      "giayPhep": "CC BY 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=164466648"
+    }
+  ]
+}

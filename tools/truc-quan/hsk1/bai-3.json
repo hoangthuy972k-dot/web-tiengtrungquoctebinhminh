@@ -1,0 +1,238 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ hợp với ảnh đó.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Đúng hết! Thầy cô, tên, Trung Quốc, nước Mỹ — em nhớ hết rồi!",
+    "mon": [
+      {
+        "anh": "/images/truc-quan/hsk1v3/bai-1/bang-den.webp",
+        "ten": "老师",
+        "giai": "Tấm bảng đen viết đầy bài giảng — người đứng viết bảng là 老师 lǎoshī: thầy giáo, cô giáo."
+      },
+      {
+        "anh": "mingzi",
+        "ten": "名字",
+        "giai": "Thẻ đeo ghi tên “Glenda” — chữ to trên thẻ là 名字 míngzi: tên. Hỏi tên: 你叫什么名字？"
+      },
+      {
+        "anh": "zhongguo",
+        "ten": "中国",
+        "giai": "Vạn Lý Trường Thành ở Bắc Kinh — biểu tượng của 中国 Zhōngguó: Trung Quốc."
+      },
+      {
+        "anh": "meiguo",
+        "ten": "美国",
+        "giai": "Tượng Nữ thần Tự do ở New York — biểu tượng của 美国 Měiguó: nước Mỹ."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "老师",
+        "学生"
+      ],
+      "anh": [
+        {
+          "anh": "/images/truc-quan/hsk1v3/bai-1/bang-den.webp",
+          "chu": "老师"
+        },
+        {
+          "anh": "/images/truc-quan/hsk1v3/bai-1/lop-trong.webp",
+          "chu": "学生"
+        }
+      ],
+      "cum": {
+        "老师": [
+          "中国老师",
+          "美国老师"
+        ],
+        "学生": [
+          "中国学生",
+          "学生们"
+        ]
+      },
+      "vd": {
+        "老师": [
+          "你是老师吗？"
+        ],
+        "学生": [
+          "我不是老师，我是学生。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "叫",
+        "名字"
+      ],
+      "anh": [
+        {
+          "anh": "mingzi",
+          "chu": "名字"
+        }
+      ],
+      "cum": {
+        "叫": [
+          "叫什么名字"
+        ]
+      },
+      "vd": {
+        "叫": [
+          [
+            "我叫李月，我是学生。",
+            "Mình tên là Lý Nguyệt, mình là học sinh."
+          ]
+        ],
+        "名字": [
+          "老师叫什么名字？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "我",
+        "是"
+      ],
+      "cum": {
+        "是": [
+          "是中国人",
+          "不是"
+        ]
+      },
+      "vd": {
+        "我": [
+          "我是学生。"
+        ],
+        "是": [
+          [
+            "李月是中国人。",
+            "Lý Nguyệt là người Trung Quốc."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "什么",
+        "吗"
+      ],
+      "cum": {
+        "什么": [
+          "是什么"
+        ],
+        "吗": [
+          "是吗"
+        ]
+      },
+      "vd": {
+        "什么": [
+          "什么？你叫李月？"
+        ],
+        "吗": [
+          "你是中国人吗？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "人"
+      ],
+      "cum": {
+        "人": [
+          "中国人",
+          "美国人"
+        ]
+      },
+      "vd": {
+        "人": [
+          "我不是中国人，我是美国人。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "中国",
+        "美国"
+      ],
+      "anh": [
+        {
+          "anh": "zhongguo",
+          "chu": "中国 — Vạn Lý Trường Thành"
+        },
+        {
+          "anh": "meiguo",
+          "chu": "美国 — tượng Nữ thần Tự do"
+        }
+      ],
+      "vd": {
+        "中国": [
+          "我是中国人，我叫李月。"
+        ],
+        "美国": [
+          "老师是美国人吗？"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "老师",
+        "李月"
+      ],
+      [
+        "朋友",
+        "学生"
+      ],
+      [
+        "学生",
+        "朋友"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "/images/truc-quan/hsk1v3/bai-1/bang-den.webp",
+      "tacPham": "Mathematics (cryptography) on a blackboard",
+      "tacGia": "David Malone",
+      "giayPhep": "CC BY 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=74912011"
+    },
+    {
+      "anh": "mingzi",
+      "tacPham": "Name Tag",
+      "tacGia": "Daragang Nagueña",
+      "giayPhep": "CC BY 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=175527590"
+    },
+    {
+      "anh": "zhongguo",
+      "tacPham": "67058-The-Great-Wall, Mutianyu",
+      "tacGia": "xiquinhosilva",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=147289167"
+    },
+    {
+      "anh": "meiguo",
+      "tacPham": "Statue of Liberty, NY",
+      "tacGia": "William Warby",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=4800579"
+    },
+    {
+      "anh": "/images/truc-quan/hsk1v3/bai-1/lop-trong.webp",
+      "tacPham": "Empty classroom views",
+      "tacGia": "Shanmughapriya200410",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=194273588"
+    }
+  ]
+}

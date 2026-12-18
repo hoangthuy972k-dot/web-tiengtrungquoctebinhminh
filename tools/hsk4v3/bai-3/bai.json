@@ -22,7 +22,7 @@
 
 "dialogs": [
   {"tab":"Hỏi đường","scene":"在路上 · Trên đường (Trần Thiên Trung từ trường đi ra thì bị lạc, hỏi đường một bạn học)","anh":"kv-1",
-   "nguoi":["陈天中",{"ten":"同学","anh":"tongxue"}],
+   "nguoi":["陈天中",{"ten":"同学","anh":"/images/nhan-vat/tongxue.svg"}],
    "preQuiz":[
      {"q":"陈天中到十字路口后，应该怎么走？","opts":["向前走","向右转","向左转","向南走"],"ans":1},
      {"q":"为了找到目的地，同学建议陈天中：","opts":["坐地铁","买张地图","用手机地图","问出租车司机"],"ans":2}],

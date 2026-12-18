@@ -1,0 +1,225 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ hợp với ảnh đó.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Đúng hết! Nhà, tuổi, to nhỏ — em nhớ từ mới giỏi quá!",
+    "mon": [
+      {
+        "anh": "jia",
+        "ten": "家",
+        "giai": "Một ngôi nhà có vườn — 家 jiā: nhà, gia đình (我家: nhà tôi)."
+      },
+      {
+        "anh": "kou",
+        "ten": "口",
+        "giai": "Bốn đôi chân của cả nhà đứng cạnh nhau trên tuyết — đếm người trong nhà dùng 口 kǒu: 四口人 (bốn người)."
+      },
+      {
+        "anh": "sui",
+        "ten": "岁",
+        "giai": "Bánh sinh nhật cắm một cây nến — tròn một 岁 suì (tuổi). Hỏi tuổi: 你几岁？"
+      },
+      {
+        "anh": "da",
+        "ten": "大",
+        "giai": "Con voi rất to — 大 dà: lớn, to (多大: bao nhiêu tuổi)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "家",
+        "口"
+      ],
+      "anh": [
+        {
+          "anh": "jia",
+          "chu": "家"
+        },
+        {
+          "anh": "kou",
+          "chu": "四口人"
+        }
+      ],
+      "cum": {
+        "家": [
+          "我家",
+          "老师家"
+        ],
+        "口": [
+          "三口人"
+        ]
+      },
+      "vd": {
+        "家": [
+          "你家有几口人？"
+        ],
+        "口": [
+          "她家有四口人。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "女儿",
+        "岁"
+      ],
+      "anh": [
+        {
+          "anh": "sui",
+          "chu": "一岁"
+        }
+      ],
+      "cum": {
+        "女儿": [
+          "老师的女儿",
+          "有女儿"
+        ],
+        "岁": [
+          [
+            "四岁",
+            "bốn tuổi"
+          ]
+        ]
+      },
+      "vd": {
+        "女儿": [
+          "你女儿几岁了？"
+        ],
+        "岁": [
+          "她今年四岁了。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "今年",
+        "了"
+      ],
+      "cum": {
+        "今年": [
+          "今年几岁"
+        ],
+        "了": [
+          "大了"
+        ]
+      },
+      "vd": {
+        "今年": [
+          "你今年多大了？"
+        ],
+        "了": [
+          "李老师的女儿今年20岁了。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "多",
+        "大"
+      ],
+      "anh": [
+        {
+          "anh": "da",
+          "chu": "大"
+        }
+      ],
+      "cum": {
+        "多": [
+          "多大"
+        ],
+        "大": [
+          "不大"
+        ]
+      },
+      "vd": {
+        "多": [
+          "李老师多大了？"
+        ],
+        "大": [
+          "你朋友多大了？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "有",
+        "几"
+      ],
+      "cum": {
+        "有": [
+          "有中国朋友",
+          "有汉语老师"
+        ],
+        "几": [
+          "几口人"
+        ]
+      },
+      "vd": {
+        "有": [
+          "你有中国朋友吗？",
+          [
+            "李老师有女儿，她女儿是我同学。",
+            "Cô Lý có con gái, con gái cô là bạn cùng lớp của tôi."
+          ]
+        ],
+        "几": [
+          "她女儿几岁了？"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "学生",
+        "朋友"
+      ],
+      [
+        "朋友",
+        "妈妈"
+      ],
+      [
+        "学生",
+        "老师"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "jia",
+      "tacPham": "Moody's Cottages (2008) - pair of semi-detached houses (Cooee and unnamed neighbour)",
+      "tacGia": "Heritage branch staff",
+      "giayPhep": "CC BY 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=53203877"
+    },
+    {
+      "anh": "kou",
+      "tacPham": "Family Shoes",
+      "tacGia": "cogdogblog",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://www.flickr.com/photos/37996646802@N01/51796111030"
+    },
+    {
+      "anh": "sui",
+      "tacPham": "Events Birthday",
+      "tacGia": "Freestocks.org",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://stocksnap.io/photo/events-birthday-7XQHYBOHLC"
+    },
+    {
+      "anh": "da",
+      "tacPham": "African elephant (Loxodonta africana) 2",
+      "tacGia": "Charles J. Sharp",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=54083123"
+    }
+  ]
+}

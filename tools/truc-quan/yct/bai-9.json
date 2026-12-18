@@ -1,0 +1,192 @@
+{
+  "khoiDong": {
+    "de": "Con nhìn từng ảnh rồi chọn từ đúng nhé: bánh nến, mặt trăng, chú chó với quả bóng.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Giỏi quá! Con chọn đúng hết rồi!",
+    "mon": [
+      {
+        "anh": "/images/truc-quan/yct/bai-5/banh-nen.webp",
+        "ten": "生日",
+        "giai": "Bánh kem cắm nến — hôm nay là sinh nhật: 生日 shēngrì."
+      },
+      {
+        "anh": "trang",
+        "ten": "月",
+        "giai": "Mặt trăng tròn — chữ 月 yuè vừa là mặt trăng, vừa là tháng."
+      },
+      {
+        "anh": "cho-bong",
+        "ten": "喜欢",
+        "giai": "Chú chó ngậm quả bóng không rời — chú rất 喜欢 xǐhuan (thích) nó!"
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "生日"
+      ],
+      "anh": [
+        {
+          "anh": "/images/truc-quan/yct/bai-5/banh-nen.webp",
+          "chu": "生日 — sinh nhật"
+        }
+      ],
+      "cum": {
+        "生日": [
+          [
+            "妈妈的生日",
+            "sinh nhật mẹ"
+          ]
+        ]
+      },
+      "vd": {
+        "生日": [
+          "今天是我的生日！"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "月",
+        "号"
+      ],
+      "anh": [
+        {
+          "anh": "trang",
+          "chu": "月 — mặt trăng, tháng"
+        }
+      ],
+      "cum": {
+        "月": [
+          [
+            "五月",
+            "tháng Năm"
+          ]
+        ],
+        "号": [
+          [
+            "一号",
+            "mùng Một"
+          ]
+        ]
+      },
+      "vd": {
+        "月": [
+          "我的生日是十月九号。"
+        ],
+        "号": [
+          "明天是四号。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "今天",
+        "明天"
+      ],
+      "vd": {
+        "今天": [
+          "今天是我妈妈的生日。"
+        ],
+        "明天": [
+          "明天我去学校。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "星期"
+      ],
+      "cum": {
+        "星期": [
+          [
+            "一个星期",
+            "một tuần"
+          ],
+          [
+            "星期一",
+            "thứ Hai"
+          ]
+        ]
+      },
+      "vd": {
+        "星期": [
+          "今天星期几？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "喜欢"
+      ],
+      "anh": [
+        {
+          "anh": "cho-bong",
+          "chu": "喜欢 — thích"
+        }
+      ],
+      "cum": {
+        "喜欢": [
+          [
+            "很喜欢",
+            "rất thích"
+          ]
+        ]
+      },
+      "vd": {
+        "喜欢": [
+          "你喜欢鸟吗？",
+          [
+            "明明喜欢看鱼。",
+            "Minh Minh thích ngắm cá."
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "乐乐",
+        "甜甜"
+      ],
+      [
+        "明明",
+        "甜甜"
+      ],
+      [
+        "乐乐",
+        "明明"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "/images/truc-quan/yct/bai-5/banh-nen.webp",
+      "tacPham": "Creative Commons Birthday Cake and Candles (4825652728)",
+      "tacGia": "Pink Sherbet Photography from USA",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=37312532"
+    },
+    {
+      "anh": "trang",
+      "tacPham": "Harvest Moon in Kolkata September 2026 by Paramanu Sarkar",
+      "tacGia": "Paramanu Sarkar",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=200307714"
+    },
+    {
+      "anh": "cho-bong",
+      "tacPham": "Black dog with yellow ball on grass",
+      "tacGia": "Thegreatmutata",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=150949986"
+    }
+  ]
+}

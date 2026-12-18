@@ -8,16 +8,51 @@
     "朋友": "vai-ban-nam", "男朋友": "vai-ban-nam", "女朋友": "vai-ban-nu", "服务员": "vai-phuc-vu", "医生": "vai-bac-si",
     "售货员": "vai-ban-hang", "大卫": "dawei", "小雨": "xiaoyu2"
   },
+<<<<<<< HEAD
   "hsk1": { "王方": "wangfang", "李月": "liyue", "谢朋": "xiepeng", "李老师": "vai-co-giao", "王老师": "vai-thay-giao", "张老师": "vai-thay-giao", "小王": "xiepeng" },
   "hsk2": { "王方": "wangfang", "李月": "liyue", "张欢": "zhanghuan", "杨笑笑": "yangxiaoxiao", "王老师": "vai-thay-giao", "张老师": "vai-co-giao", "小王": "zhanghuan", "老同学": "yixue", "中介": "shouhuoyuan-nam", "老周": "zhouming", "男": "vai-ban-nam", "女": "vai-ban-nu" },
   "hsk3": { "小丽": "xiaoli", "小刚": "xiaogang", "周明": "zhouming", "小明": "xiaoming2", "李小美": "lixiaomei", "小美": "lixiaomei", "大山": "dashan", "王老师": "vai-thay-giao",
     "马可": "make", "周太太": "wanghong", "张太太": "wangjing", "周经理": "zhouming", "经理": "zhangyuan", "王经理": "zhangyuan", "秘书": "sunyue", "客人": "lijin",
     "同学": "liwen", "女同学": "wangfang", "同事": "vai-ban-nu", "男同事": "liuming", "丈夫": "vai-bo", "妻子": "vai-me", "老同学": "yixue", "中介": "shouhuoyuan-nam", "老周": "zhouming", "男": "vai-ban-nam", "女": "vai-ban-nu" },
+=======
+  "hsk1": { "王方": "wangfang", "李月": "liyue", "谢朋": "xiepeng", "李老师": "vai-co-giao", "王老师": "vai-thay-giao", "张老师": "vai-thay-giao", "小王": "xiepeng", "李小姐": "vai-ban-nu" },
+  "hsk2": { "王方": "wangfang", "李月": "liyue", "张欢": "zhanghuan", "杨笑笑": "yangxiaoxiao", "王老师": "vai-thay-giao", "张老师": "vai-co-giao", "小王": "zhanghuan", "男": "vai-ban-nam", "女": "vai-ban-nu" },
+  "hsk3": { "小丽": "xiaoli", "小刚": "xiaogang", "周明": "zhouming", "小明": "xiaoming2", "李小美": "lixiaomei", "小美": "lixiaomei", "大山": "dashan", "王老师": "vai-thay-giao" },
+>>>>>>> main
   "hsk4": { "孙月": "sunyue", "王静": "wangjing", "李进": "lijin", "马克": "make", "张远": "zhangyuan", "王红": "wanghong", "李老师": "vai-co-giao", "小李": "lijin", "小王": "wangjing" },
   "hsk5": {},
   "hsk6": {},
   "hsk1v3": { "王老师": "yifei" },
   "hsk2v3": { "王老师": "yifei" },
   "hsk3v3": { "王老师": "yifei" },
-  "yct": { "明明": "mingming", "乐乐": "lele" }
+  "yct": { "明明": "mingming", "乐乐": "lele", "甜甜": "tiantian" }
 }
+{
+  "_ghi_chu": "Tên người nói trong hội thoại -> mã mặt (public/images/nhan-vat/<mã>.svg). Tìm theo mục của khoá trước, rồi mục chung. Mặt mới: thêm vào tools/truc-quan/ve-nhan-vat.js rồi chạy nó.",
+  "chung": {
+    "小语": "xiaoyu", "AI小语": "xiaoyu", "白家月": "bai", "安妮": "annie", "陈天中": "chen", "李文": "liwen",
+    "王一飞": "yifei", "王一雪": "yixue", "刘明": "liuming", "刘小雪": "xiaoxue", "刘小明": "xiaoming", "杨同乐": "tongle",
+    "妈妈": "vai-me", "爸爸": "vai-bo", "儿子": "vai-con-trai", "女儿": "vai-con-gai", "爷爷": "vai-ong", "奶奶": "vai-ba",
+    "老师": "vai-co-giao", "女老师": "vai-co-giao", "男老师": "vai-thay-giao", "学生": "vai-hoc-sinh", "同学们": "vai-hoc-sinh",
+    "朋友": "vai-ban-nam", "男朋友": "vai-ban-nam", "女朋友": "vai-ban-nu", "服务员": "vai-phuc-vu", "医生": "vai-bac-si",
+    "售货员": "vai-ban-hang", "大卫": "dawei", "小雨": "xiaoyu2"
+  },
+<<<<<<< HEAD
+  "hsk1": { "王方": "wangfang", "李月": "liyue", "谢朋": "xiepeng", "李老师": "vai-co-giao", "王老师": "vai-thay-giao", "张老师": "vai-thay-giao", "小王": "xiepeng" },
+  "hsk2": { "王方": "wangfang", "李月": "liyue", "张欢": "zhanghuan", "杨笑笑": "yangxiaoxiao", "王老师": "vai-thay-giao", "张老师": "vai-co-giao", "小王": "zhanghuan", "老同学": "yixue", "中介": "shouhuoyuan-nam", "老周": "zhouming", "男": "vai-ban-nam", "女": "vai-ban-nu" },
+  "hsk3": { "小丽": "xiaoli", "小刚": "xiaogang", "周明": "zhouming", "小明": "xiaoming2", "李小美": "lixiaomei", "小美": "lixiaomei", "大山": "dashan", "王老师": "vai-thay-giao",
+    "马可": "make", "周太太": "wanghong", "张太太": "wangjing", "周经理": "zhouming", "经理": "zhangyuan", "王经理": "zhangyuan", "秘书": "sunyue", "客人": "lijin",
+    "同学": "liwen", "女同学": "wangfang", "同事": "vai-ban-nu", "男同事": "liuming", "丈夫": "vai-bo", "妻子": "vai-me", "老同学": "yixue", "中介": "shouhuoyuan-nam", "老周": "zhouming", "男": "vai-ban-nam", "女": "vai-ban-nu" },
+=======
+  "hsk1": { "王方": "wangfang", "李月": "liyue", "谢朋": "xiepeng", "李老师": "vai-co-giao", "王老师": "vai-thay-giao", "张老师": "vai-thay-giao", "小王": "xiepeng", "李小姐": "vai-ban-nu" },
+  "hsk2": { "王方": "wangfang", "李月": "liyue", "张欢": "zhanghuan", "杨笑笑": "yangxiaoxiao", "王老师": "vai-thay-giao", "张老师": "vai-co-giao", "小王": "zhanghuan", "男": "vai-ban-nam", "女": "vai-ban-nu" },
+  "hsk3": { "小丽": "xiaoli", "小刚": "xiaogang", "周明": "zhouming", "小明": "xiaoming2", "李小美": "lixiaomei", "小美": "lixiaomei", "大山": "dashan", "王老师": "vai-thay-giao" },
+>>>>>>> main
+  "hsk4": { "孙月": "sunyue", "王静": "wangjing", "李进": "lijin", "马克": "make", "张远": "zhangyuan", "王红": "wanghong", "李老师": "vai-co-giao", "小李": "lijin", "小王": "wangjing" },
+  "hsk5": {},
+  "hsk6": {},
+  "hsk1v3": { "王老师": "yifei" },
+  "hsk2v3": { "王老师": "yifei" },
+  "hsk3v3": { "王老师": "yifei" },
+  "yct": { "明明": "mingming", "乐乐": "lele", "甜甜": "tiantian" }
+}

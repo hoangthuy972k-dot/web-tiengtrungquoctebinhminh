@@ -1,0 +1,255 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ hợp với ảnh đó.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Đúng hết! Trên, trong, ngồi — em nói được vị trí rồi!",
+    "mon": [
+      {
+        "anh": "zhuozi",
+        "ten": "桌子",
+        "giai": "Chiếc bàn gỗ tròn kê bốn cái ghế — 桌子 zhuōzi: cái bàn."
+      },
+      {
+        "anh": "diannao",
+        "ten": "电脑",
+        "giai": "Máy tính xách tay đặt trên bàn làm việc — 电脑 diànnǎo: máy vi tính."
+      },
+      {
+        "anh": "li",
+        "ten": "里",
+        "giai": "Chú mèo đen nằm ngủ TRONG hộp giấy — 里 li: trong, bên trong (家里: trong nhà)."
+      },
+      {
+        "anh": "zuo",
+        "ten": "坐",
+        "giai": "Một người ngồi trên ghế dài ngắm đồi núi — 坐 zuò: ngồi (请坐: mời ngồi)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "桌子",
+        "上"
+      ],
+      "anh": [
+        {
+          "anh": "zhuozi",
+          "chu": "桌子"
+        }
+      ],
+      "cum": {
+        "桌子": [
+          "桌子下面",
+          "这个桌子"
+        ],
+        "上": [
+          "桌子上",
+          "椅子上"
+        ]
+      },
+      "vd": {
+        "桌子": [
+          "我的书在桌子上。"
+        ],
+        "上": [
+          "桌子上有一个杯子。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "电脑",
+        "和"
+      ],
+      "anh": [
+        {
+          "anh": "diannao",
+          "chu": "电脑"
+        }
+      ],
+      "cum": {
+        "电脑": [
+          "买电脑",
+          "我的电脑"
+        ],
+        "和": [
+          "猫和狗",
+          "爸爸和妈妈"
+        ]
+      },
+      "vd": {
+        "电脑": [
+          "我想买一个电脑。",
+          [
+            "你的电脑多少钱？",
+            "Máy tính của bạn bao nhiêu tiền?"
+          ]
+        ],
+        "和": [
+          "我和妈妈去商店。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "本",
+        "里"
+      ],
+      "anh": [
+        {
+          "anh": "li",
+          "chu": "在……里"
+        }
+      ],
+      "cum": {
+        "本": [
+          "一本书",
+          "那本汉语书"
+        ],
+        "里": [
+          "家里",
+          "商店里"
+        ]
+      },
+      "vd": {
+        "本": [
+          "我想买三本书。"
+        ],
+        "里": [
+          "小猫在家里。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "前面",
+        "后面"
+      ],
+      "cum": {
+        "前面": [
+          "学校前面",
+          "在前面"
+        ],
+        "后面": [
+          "医院后面",
+          "在后面"
+        ]
+      },
+      "vd": {
+        "前面": [
+          "学校前面有一个商店。"
+        ],
+        "后面": [
+          "小狗在我后面。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "坐",
+        "能"
+      ],
+      "anh": [
+        {
+          "anh": "zuo",
+          "chu": "坐"
+        }
+      ],
+      "cum": {
+        "坐": [
+          "请坐",
+          "坐这儿"
+        ],
+        "能": [
+          "能去",
+          "不能"
+        ]
+      },
+      "vd": {
+        "坐": [
+          "请坐，请喝茶。"
+        ],
+        "能": [
+          "我能看看你的书吗？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "这儿",
+        "没有"
+      ],
+      "cum": {
+        "这儿": [
+          "在这儿",
+          "这儿的商店"
+        ],
+        "没有": [
+          "没有钱",
+          "没有人"
+        ]
+      },
+      "vd": {
+        "这儿": [
+          "你的杯子在这儿。"
+        ],
+        "没有": [
+          "桌子上没有书。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "朋友",
+        "学生"
+      ],
+      [
+        "学生",
+        "朋友"
+      ],
+      [
+        "学生",
+        "朋友"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "zhuozi",
+      "tacPham": "Zemplín Museum in Michalovce - History permanent exhibition - Dining room - Late Art Nouveau furniture set, dining table, chairs, early 20th century 01",
+      "tacGia": "ZemplinTemplar",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=191728008"
+    },
+    {
+      "anh": "diannao",
+      "tacPham": "Business Working",
+      "tacGia": "Marc Chouinard",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://stocksnap.io/photo/business-working-PHE63L27S6"
+    },
+    {
+      "anh": "li",
+      "tacPham": "Box nap",
+      "tacGia": "Big Ben in Japan",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "nguon": "https://www.flickr.com/photos/74418647@N00/51513075191"
+    },
+    {
+      "anh": "zuo",
+      "tacPham": "Sitting on Bench in Las Trampas",
+      "tacGia": "strangebiology",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://www.flickr.com/photos/138318928@N02/51857647354"
+    }
+  ]
+}

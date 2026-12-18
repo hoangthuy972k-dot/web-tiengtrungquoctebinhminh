@@ -3,7 +3,7 @@
   --bg:#fafaf7;--card:#fff;--sky:#c8372d;--sky-l:#fdefec;--sky-d:#a82d24;
   --snow:#fdf5e6;--cold:#e9a23b;--warm:#d9580c;--warm-l:#fff1e6;
   --green:#1f8a4c;--green-l:#e9f6ee;--red:#c62828;--red-l:#fdecea;
-  --gold:#b7791f;--gold-l:#fdf5e6;--teal:#0d8a80;--teal-l:#e6f7f5;
+  --gold:#b7791f;--gold-l:#fdf5e6;--teal:#0b7a71;--teal-l:#e6f7f5;
   --purple:#7c3aed;--purple-l:#f3e8ff;
   --py:#a8691a;
   /* Font serif cho tieu de — dung chung voi trang chinh. */
@@ -202,7 +202,7 @@ body{font-family: 'Be Vietnam Pro', 'Noto Serif SC', sans-serif;background:var(-
 .dlg-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px;}
 .dlg-tb{padding:9px 20px;border:2px solid var(--border);border-radius:20px;background:var(--color-white, #fff);font-family: 'Be Vietnam Pro', 'Noto Serif SC', sans-serif;font-size:0.87rem;cursor:pointer;transition:all 0.2s;color:var(--mid);}
 .dlg-tb:hover{border-color:var(--sky);color:var(--sky);}
-.dlg-tb.active{border-color:var(--sky);background:var(--sky-l);color:var(--sky);font-weight:600;}
+.dlg-tb.active{border-color:var(--sky);background:var(--sky-l);color:var(--sky-d);font-weight:600;}
 .dlg-card{background:var(--color-white, #fff);border:1.5px solid var(--border);border-radius:20px;padding:26px;display:none;}
 .dlg-card.active{display:block;}
 .dlg-scene{display:inline-flex;align-items:center;gap:6px;background:var(--teal-l);color:var(--teal);font-size:0.8rem;font-weight:600;padding:5px 14px;border-radius:20px;margin-bottom:22px;}
@@ -543,7 +543,14 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 /* ===== De nhin (2026-10): chu phu dam hon, nhan nho to len, dau trang gon tren dien thoai ===== */
 :root{--soft:#6b645c;}
 .header-badge{font-size:.78rem;letter-spacing:1px;}
-.sec-badge{font-size:.76rem;}
+.sec-badge{font-size:.86rem;}
+/* De nhin (2026-12): gian dong chung cho chu tieng Viet co dau; pinyin/vn hoi thoai to hon; bai khoa dai khong qua 1 dong tren may tinh */
+body{line-height:1.55;}
+.dlg-py{font-size:.84rem;}
+.dlg-vn{font-size:.9rem;}
+.dlg-bub{max-width:44rem;}
+.q-opt{line-height:1.45;}
+.dlg-scene{font-size:.86rem;}
 @media (max-width:640px){
   .site-header{padding:16px 16px 14px;}
   .site-header::before{width:170px;height:170px;bottom:-50px;right:-40px;}
@@ -614,7 +621,7 @@ body.py-mo :is(.dlg-py,.vc-ex-py,.model-py,.drill-py,.qa-py,.ts-py,.h4-ex-py,.h4
 /* Giao trinh HSK 3.0 moi (HSK 4): anh lay tu sach */
 .wu-emoji > img:not(.wu-tranh) { width: 100%; max-width: 168px; height: 112px; object-fit: cover; border-radius: 10px; }
 @media (max-width: 640px) { .wu-emoji > img:not(.wu-tranh) { height: 84px; } }
-.dlg-sp.co-anh { width: 54px; height: auto; flex-direction: column; gap: 2px; background: none; border-radius: 0; font-family: inherit; font-size: 0.7rem; color: var(--mid); }
+.dlg-sp.co-anh { width: 54px; height: auto; flex-direction: column; gap: 2px; background: none; border-radius: 0; font-family: inherit; font-size: 0.78rem; color: var(--mid); }
 .dlg-sp.co-anh img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; box-shadow: 0 0 0 2px var(--sky); }
 .dlg-scene-anh { display: block; width: 100%; max-width: 560px; max-height: 300px; object-fit: cover; margin: 6px auto 12px; border-radius: 14px; }
 

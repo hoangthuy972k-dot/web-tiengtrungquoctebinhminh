@@ -147,7 +147,7 @@
   cursor: pointer;
 }
 .tr-cap-nut b { font-size: 1.02rem; font-weight: 900; }
-.tr-cap-phu { font-size: 0.7rem; color: var(--color-text-muted); }
+.tr-cap-phu { font-size: 0.78rem; color: var(--color-text-muted); }
 .tr-cap-dem { margin-top: 2px; padding: 0 8px; border-radius: 999px; background: var(--lop-o); font-weight: 800; font-size: 0.74rem; }
 .tr-cap-nut.is-chon { background: var(--lop-nhan); color: var(--lop-nhan-chu); box-shadow: 0 4px 0 var(--lop-bong); }
 .tr-cap-nut.is-chon .tr-cap-phu { color: var(--lop-nhan-chu); }

@@ -12,7 +12,7 @@
   --ex-card: #ffffff;
   --ex-ink: #1f1a17;
   --ex-mid: #5f5952;
-  --ex-soft: #7d776e;
+  --ex-soft: #6b645c;
   --ex-line: #e6e2da;
   --ex-chip: #f3f1ec;
   --ex-radius: 22px;
@@ -410,12 +410,12 @@ button.ex-folder:hover { border-color: #e0a59f; transform: translateY(-1px); }
 .rk-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rk-name em { font-style: normal; font-size: 0.72rem; font-weight: 700; color: #fff; background: var(--ex-navy); border-radius: 999px; padding: 2px 8px; margin-left: 6px; vertical-align: 2px; }
 .rk-cell { display: flex; flex-direction: column; line-height: 1.2; font-variant-numeric: tabular-nums; }
-.rk-cell small { color: var(--ex-soft); font-size: 0.72rem; font-weight: 600; }
+.rk-cell small { color: var(--ex-soft); font-size: 0.78rem; font-weight: 600; }
 .rk-cell b { font-size: 0.95rem; }
 .rk-pass { font-style: normal; font-size: 0.68rem; font-weight: 700; color: var(--ex-green); }
 .rk-points { text-align: right; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .rk-points b { display: block; font-size: 1.3rem; color: var(--ex-red); }
-.rk-points small { color: var(--ex-soft); font-size: 0.72rem; font-weight: 600; }
+.rk-points small { color: var(--ex-soft); font-size: 0.78rem; font-weight: 600; }
 .rk-unit { display: none; font-style: normal; }
 .rk-empty { padding: 22px 12px; color: var(--ex-mid); text-align: center; }
 .rk-retry, .rk-more {

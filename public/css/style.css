@@ -164,7 +164,7 @@
   --xt-a51f1f: #a51f1f;
   --xt-a52a2a: #a52a2a;
   --xt-a82d24: #a82d24;
-  --xt-a8691a: #a8691a;
+  --xt-a8691a: #9a5f14;
   --xt-b45309: #b45309;
   --xt-b7791f: #b7791f;
   --xt-be185d: #be185d;
@@ -899,6 +899,7 @@ button {
   margin: 2px 0 0;
   font-size: 0.74rem;
   font-weight: 500;
+  line-height: 1.3;
   color: var(--fg-text-muted);
 }
 
@@ -1577,7 +1578,7 @@ body.pinyin-hidden .vocab-table td.pinyin-cell {
   cursor: pointer;
 }
 .levels-quiz-btn:hover { background: var(--xb-d7ebe3); }
-.level-who { display: block; margin-top: 4px; font-size: 0.74rem; line-height: 1.4; color: var(--fg-text-muted); }
+.level-who { display: block; margin-top: 4px; font-size: 0.82rem; line-height: 1.4; color: var(--fg-text-muted); }
 .level-card.is-picked { box-shadow: 0 0 0 2px #1f6f5c, 0 10px 24px -14px rgba(31, 111, 92, 0.6); }
 .level-tag.level-tag-pick { background: #1f6f5c; color: #fff; }
 .lq-dialog { padding: 28px 22px 22px; max-width: 520px; }
@@ -7714,7 +7715,8 @@ body.pinyin-hidden .py-inline {
 
 .hb-rule {
   margin: var(--space-3) 0 0;
-  font-size: 0.75rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
   color: var(--hb-muted);
   text-align: center;
 }

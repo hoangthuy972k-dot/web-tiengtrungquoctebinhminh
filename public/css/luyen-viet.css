@@ -1,6 +1,6 @@
 /* Luyện viết HSK 5 (luyen-viet.js) — dùng chung cho app và trang bài */
 :root {
-  --lv-card: #fff; --lv-ink: #1f1a17; --lv-mid: #5f5952; --lv-soft: #7d776e; --lv-line: #e6e2da;
+  --lv-card: #fff; --lv-ink: #1f1a17; --lv-mid: #5f5952; --lv-soft: #6b645c; --lv-line: #e6e2da;
   --lv-tint: #faf6ef; --lv-accent: #c8372d; --lv-accent-d: #a82d24; --lv-accent-l: #fdefec; --lv-on-accent: #fff;
   --lv-ok: #1f7a45; --lv-ok-l: #e8f5ec; --lv-bad: #b3261e; --lv-bad-l: #fdecea;
   --lv-warn: #8a5a00; --lv-warn-l: #fff4d6; --lv-mark: #ffe58a; --lv-py: #8a5a0f;

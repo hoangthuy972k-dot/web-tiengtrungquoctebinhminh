@@ -1,0 +1,537 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Em đã nhớ từ mới bài 2 rồi.",
+    "mon": [
+      {
+        "anh": "tiec",
+        "ten": "聚会",
+        "giai": "Một bàn tiệc đầy bánh và đồ ăn bày sẵn cho mọi người cùng đến — 聚会 jùhuì (同学聚会: họp lớp)."
+      },
+      {
+        "anh": "tot-nghiep",
+        "ten": "毕业",
+        "giai": "Tấm bằng, chiếc mũ tốt nghiệp và nhẫn kỷ niệm — 毕业 bìyè (大学毕业: tốt nghiệp đại học)."
+      },
+      {
+        "anh": "/images/hsk4v3/bai-15/anh/tin-nhan.webp",
+        "ten": "短信",
+        "giai": "Bàn tay cầm điện thoại, màn hình toàn tin nhắn — 短信 duǎnxìn (发短信: gửi tin nhắn)."
+      },
+      {
+        "anh": "/images/hsk4v3/bai-15/anh/guong.webp",
+        "ten": "镜子",
+        "giai": "Tấm gương treo trên bồn rửa mặt — 镜子 jìngzi. Bài đọc: 朋友应该像镜子，能帮自己看到缺点。"
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "聚会",
+        "联系"
+      ],
+      "anh": [
+        {
+          "anh": "tiec",
+          "chu": "同学聚会"
+        }
+      ],
+      "cum": {
+        "聚会": [
+          "同学聚会",
+          "朋友聚会"
+        ],
+        "联系": [
+          "跟他联系",
+          "联系一下"
+        ]
+      },
+      "vd": {
+        "聚会": [
+          "请她一起来参加同学聚会。",
+          [
+            "即使工作再忙，他也一定会来参加同学聚会。",
+            "Dù công việc bận đến mấy, anh ấy cũng nhất định đến dự họp lớp."
+          ]
+        ],
+        "联系": [
+          "麻烦你跟她联系一下。",
+          "我们还是经常联系的。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "毕业",
+        "重新"
+      ],
+      "anh": [
+        {
+          "anh": "tot-nghiep",
+          "chu": "大学毕业"
+        }
+      ],
+      "cum": {
+        "毕业": [
+          "毕业后",
+          "大学毕业"
+        ],
+        "重新": [
+          "重新开始",
+          "重新回到"
+        ]
+      },
+      "vd": {
+        "毕业": [
+          "她毕业后就去上海工作了。",
+          [
+            "毕业以后，我们俩一直在一个城市工作。",
+            "Sau khi tốt nghiệp, hai chúng tôi vẫn luôn làm việc ở cùng một thành phố."
+          ]
+        ],
+        "重新": [
+          "我们重新开始吧。",
+          "好像重新回到了校园。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "短信",
+        "交流"
+      ],
+      "anh": [
+        {
+          "anh": "/images/hsk4v3/bai-15/anh/tin-nhan.webp",
+          "chu": "发短信"
+        }
+      ],
+      "cum": {
+        "短信": [
+          "发短信",
+          "收到短信"
+        ],
+        "交流": [
+          "跟他交流",
+          "互相交流"
+        ]
+      },
+      "vd": {
+        "短信": [
+          "我发了短信，你怎么没回复？",
+          "朋友之间经常发各种幽默短信。"
+        ],
+        "交流": [
+          "交流能让人们互相了解。",
+          "我们经常交流学习经验。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "镜子",
+        "好像"
+      ],
+      "anh": [
+        {
+          "anh": "/images/hsk4v3/bai-15/anh/guong.webp",
+          "chu": "照镜子"
+        }
+      ],
+      "cum": {
+        "镜子": [
+          "照镜子",
+          "一面镜子"
+        ],
+        "好像": [
+          "好像见过",
+          "好像不认识"
+        ]
+      },
+      "vd": {
+        "镜子": [
+          "她每天早上都要照镜子。",
+          [
+            "我在镜子里看到自己的脸红了。",
+            "Tôi nhìn thấy trong gương mặt mình đỏ bừng."
+          ]
+        ],
+        "好像": [
+          "应该不认识，但是好像在哪儿见过。",
+          "生活就像镜子，好像你怎么对它，它就怎么对你。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "交",
+        "周围"
+      ],
+      "cum": {
+        "交": [
+          "交朋友",
+          "交新朋友"
+        ],
+        "周围": [
+          "周围的人",
+          "周围的环境"
+        ]
+      },
+      "vd": {
+        "交": [
+          "最近我还交了一个中国朋友。",
+          "怎样才能交到更多的朋友呢？"
+        ],
+        "周围": [
+          "我们还要经常跟周围的人交流。",
+          [
+            "我刚搬来，对周围的环境还不熟悉。",
+            "Tôi vừa chuyển đến, vẫn chưa quen môi trường xung quanh."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "真正",
+        "友谊"
+      ],
+      "cum": {
+        "真正": [
+          "真正的朋友",
+          "真正的友谊"
+        ],
+        "友谊": [
+          "真正的友谊",
+          "我们的友谊"
+        ]
+      },
+      "vd": {
+        "真正": [
+          "什么是真正的朋友？",
+          "必须要有自己真正的朋友。"
+        ],
+        "友谊": [
+          "幽默能帮助人们打开友谊的大门。",
+          "有一段真正的友谊，是多么不容易！"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "逛",
+        "陪"
+      ],
+      "cum": {
+        "逛": [
+          "逛街",
+          "逛公园"
+        ],
+        "陪": [
+          "陪你去",
+          "陪着你"
+        ]
+      },
+      "vd": {
+        "逛": [
+          "周末我喜欢一个人去逛公园。",
+          "你应该找朋友出去逛逛街、看看电影。"
+        ],
+        "陪": [
+          "我想请一天假，陪他去医院看看。",
+          [
+            "今天是周末，我陪奶奶去公园逛了逛。",
+            "Hôm nay cuối tuần, tôi đưa bà đi dạo công viên một vòng."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "丰富",
+        "无聊"
+      ],
+      "cum": {
+        "丰富": [
+          "丰富生活",
+          "丰富的经验"
+        ],
+        "无聊": [
+          "很无聊",
+          "太无聊了"
+        ]
+      },
+      "vd": {
+        "丰富": [
+          "他工作经验很丰富。",
+          "这本书的内容非常丰富。"
+        ],
+        "无聊": [
+          "这部电影真无聊。",
+          [
+            "这个电影一点儿也不幽默，太无聊了。",
+            "Bộ phim này chẳng hài hước chút nào, chán quá."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "正好",
+        "专门"
+      ],
+      "cum": {
+        "正好": [
+          "来得正好",
+          "正好一起去"
+        ],
+        "专门": [
+          "专门去",
+          "专门为你"
+        ]
+      },
+      "vd": {
+        "正好": [
+          "我们下午要去踢足球，正好一起去吧。",
+          [
+            "你来得正好，我刚做好饭。",
+            "Bạn đến đúng lúc lắm, mình vừa nấu xong cơm."
+          ]
+        ],
+        "专门": [
+          "他专门为我们准备了礼物。",
+          "我专门请了一天假去看她。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "适应",
+        "平时"
+      ],
+      "cum": {
+        "适应": [
+          "适应生活",
+          "适应环境"
+        ],
+        "平时": [
+          "平时很忙",
+          "平时工作"
+        ]
+      },
+      "vd": {
+        "适应": [
+          "你适应这儿的生活了吗？",
+          "我还不太适应北方的气候。"
+        ],
+        "平时": [
+          "平时我骑自行车上下班。",
+          "这不是周六吗？平时哪能睡到九点？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "尽管",
+        "却"
+      ],
+      "cum": {
+        "尽管": [
+          "尽管很忙",
+          "尽管这样"
+        ],
+        "却": [
+          "却很难",
+          "却没有"
+        ]
+      },
+      "vd": {
+        "尽管": [
+          "男朋友送给我的这份礼物尽管不贵，但却让我非常感动。",
+          [
+            "尽管他的缺点不少，大家还是很喜欢他。",
+            "Mặc dù anh ấy có không ít khuyết điểm, mọi người vẫn rất quý anh ấy."
+          ]
+        ],
+        "却": [
+          "现在很多人虽然住在同一个楼里，但是却从来没说过话。",
+          "一个脾气不好的人虽然不一定让人讨厌，但是却很难跟人交朋友。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "而",
+        "当"
+      ],
+      "cum": {
+        "而": [
+          "而我",
+          "而不是"
+        ],
+        "当": [
+          "当……的时候",
+          "当我们"
+        ]
+      },
+      "vd": {
+        "而": [
+          "\"明\"字，左边的\"日\"意思是太阳，而右边的\"月\"意思是月亮。",
+          "男人回到家不喜欢跟妻子说，而女人喜欢跟丈夫说。"
+        ],
+        "当": [
+          "当你想发脾气的时候，试试在心里数数。",
+          "当你遇到困难的时候，真正的朋友会站出来。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "困难",
+        "及时"
+      ],
+      "cum": {
+        "困难": [
+          "遇到困难",
+          "有困难"
+        ],
+        "及时": [
+          "及时帮助",
+          "及时告诉"
+        ]
+      },
+      "vd": {
+        "困难": [
+          "这个问题解决起来比较困难。",
+          "我遇到了一点儿困难，你能帮帮我吗？"
+        ],
+        "及时": [
+          "如果感冒了，要及时去医院。",
+          "真正的朋友会站出来，及时给你帮助。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "麻烦",
+        "讨厌"
+      ],
+      "cum": {
+        "麻烦": [
+          "麻烦你",
+          "麻烦别人"
+        ],
+        "讨厌": [
+          "讨厌他",
+          "很讨厌"
+        ]
+      },
+      "vd": {
+        "麻烦": [
+          "这件事说起来有点儿麻烦。",
+          "不麻烦你了，我坐出租车回去。"
+        ],
+        "讨厌": [
+          "我真讨厌这种天气。",
+          [
+            "我最讨厌别人跟我开这种玩笑。",
+            "Tôi ghét nhất là người khác đùa với tôi kiểu này."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "差不多",
+        "理解"
+      ],
+      "cum": {
+        "差不多": [
+          "差不多一半",
+          "差不多一样"
+        ],
+        "理解": [
+          "互相理解",
+          "理解你"
+        ]
+      },
+      "vd": {
+        "差不多": [
+          "李老师差不多六十岁了。",
+          "差不多一半儿吧，张远还专门从国外飞回来呢。"
+        ],
+        "理解": [
+          "朋友之间要互相理解。",
+          "不同的人会有不同的理解。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "马克",
+        "小夏"
+      ],
+      [
+        "小李",
+        "小林"
+      ],
+      [
+        "王静",
+        "孙月"
+      ],
+      [
+        "作者"
+      ],
+      [
+        "作者"
+      ]
+    ],
+    "anh": [
+      null,
+      "tiec",
+      null,
+      null,
+      null
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "tiec",
+      "tacPham": "Whitwell Diamond Jubilee 2012 street party food 2",
+      "tacGia": "Editor5807",
+      "giayPhep": "CC BY 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=36910634"
+    },
+    {
+      "anh": "tot-nghiep",
+      "tacPham": "Graduation diploma, graduation cap and senior ring of Robert Paul Rowan (10009396)",
+      "tacGia": "University of Texas at Arlington Photograph Collection",
+      "giayPhep": "CC BY 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=89046526"
+    },
+    {
+      "anh": "/images/hsk4v3/bai-15/anh/tin-nhan.webp",
+      "tacPham": "Mobile phone text messages",
+      "tacGia": "BardotD",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=51042310"
+    },
+    {
+      "anh": "/images/hsk4v3/bai-15/anh/guong.webp",
+      "tacPham": "Hotel room toilet (bathroom) with hand wash sink, mirror, waste bin, toilet, etc., in Bergen, Norway 2018-03-16 C. Also wall and floor tiles.jpg",
+      "tacGia": "Wolfmann",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=67534458"
+    }
+  ]
+}

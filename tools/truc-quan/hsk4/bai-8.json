@@ -1,0 +1,538 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Em đã nhớ từ mới bài 8 rồi.",
+    "mon": [
+      {
+        "anh": "/images/hsk4v3/bai-9/anh/socola.webp",
+        "ten": "巧克力",
+        "giai": "Hộp sô cô la đủ hình — 巧克力 qiǎokèlì, món quà người ta hay mua ở nước ngoài về tặng 亲戚朋友."
+      },
+      {
+        "anh": "/images/hsk4v3/bai-8/anh/phong-canh.webp",
+        "ten": "景色",
+        "giai": "Núi đá và dòng sông Li ở Quế Lâm — 景色 jǐngsè (phong cảnh). 这里的景色真美！"
+      },
+      {
+        "anh": "/images/hsk4v3/bai-20/anh/tac-duong.webp",
+        "ten": "堵车",
+        "giai": "Cầu vượt dày đặc xe nối đuôi nhau — 堵车 dǔchē (tắc đường), điều bác tài trong bài gặp mỗi ngày."
+      },
+      {
+        "anh": "dai-su-quan",
+        "ten": "大使馆",
+        "giai": "Toà nhà treo quốc kỳ, có hàng rào và cổng bảo vệ — 大使馆 dàshǐguǎn (đại sứ quán), nơi Mark muốn đến."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "巧克力",
+        "亲戚"
+      ],
+      "anh": [
+        {
+          "anh": "/images/hsk4v3/bai-9/anh/socola.webp",
+          "chu": "一盒巧克力"
+        }
+      ],
+      "cum": {
+        "巧克力": [
+          "吃巧克力",
+          "一块巧克力"
+        ],
+        "亲戚": [
+          "亲戚朋友",
+          "亲戚家"
+        ]
+      },
+      "vd": {
+        "巧克力": [
+          "这种巧克力味道不错，你在哪儿买的？",
+          [
+            "她不仅爱吃巧克力，还会自己做。",
+            "Cô ấy không chỉ thích ăn sô cô la mà còn biết tự làm."
+          ]
+        ],
+        "亲戚": [
+          "他是我的一个远房亲戚。",
+          "过年的时候，我们会去亲戚家拜年。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "景色",
+        "放松"
+      ],
+      "anh": [
+        {
+          "anh": "/images/hsk4v3/bai-8/anh/phong-canh.webp",
+          "chu": "美丽的景色"
+        }
+      ],
+      "cum": {
+        "景色": [
+          "景色真美",
+          "这里的景色"
+        ],
+        "放松": [
+          "放松一下",
+          "放松心情"
+        ]
+      },
+      "vd": {
+        "景色": [
+          "这里的景色真美，空气也好。",
+          [
+            "秋天到了，这里的景色比夏天更美。",
+            "Mùa thu đến rồi, phong cảnh ở đây còn đẹp hơn mùa hè."
+          ]
+        ],
+        "放松": [
+          "考试结束了，大家都放松了很多。",
+          "周末去公园走走，可以放松一下心情。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "堵车",
+        "距离"
+      ],
+      "anh": [
+        {
+          "anh": "/images/hsk4v3/bai-20/anh/tac-duong.webp",
+          "chu": "堵车"
+        }
+      ],
+      "cum": {
+        "堵车": [
+          "遇到堵车",
+          "前面堵车"
+        ],
+        "距离": [
+          "距离很远",
+          "距离差不多"
+        ]
+      },
+      "vd": {
+        "堵车": [
+          "一遇到堵车，人们就容易变得没有耐心。",
+          [
+            "下班的时候路上总是堵车，我们最好坐地铁。",
+            "Giờ tan tầm đường lúc nào cũng tắc, tốt nhất chúng ta đi tàu điện ngầm."
+          ]
+        ],
+        "距离": [
+          "公司离我家的距离不算远。",
+          "我们走另外一条路，距离差不多。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "大使馆",
+        "师傅"
+      ],
+      "anh": [
+        {
+          "anh": "dai-su-quan",
+          "chu": "大使馆"
+        }
+      ],
+      "cum": {
+        "大使馆": [
+          "去大使馆",
+          "中国大使馆"
+        ],
+        "师傅": [
+          "谢谢师傅",
+          "师傅，我去……"
+        ]
+      },
+      "vd": {
+        "大使馆": [
+          "我需要去大使馆办签证。",
+          [
+            "去大使馆以前，你要把材料都准备好。",
+            "Trước khi đến đại sứ quán, bạn phải chuẩn bị đầy đủ giấy tờ."
+          ]
+        ],
+        "师傅": [
+          "这位师傅的手艺特别好。",
+          "师傅，我去大使馆，你是不是走错了？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "生命"
+      ],
+      "anh": [
+        {
+          "anh": "mam",
+          "chu": "新的生命"
+        }
+      ],
+      "cum": {
+        "生命": [
+          "生命的颜色",
+          "热爱生命"
+        ]
+      },
+      "vd": {
+        "生命": [
+          "草绿了，那是生命的颜色。",
+          "医生全力抢救病人的生命。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "缺少",
+        "到处"
+      ],
+      "cum": {
+        "缺少": [
+          "缺少锻炼",
+          "不缺少美"
+        ],
+        "到处": [
+          "到处都是",
+          "到处乱放"
+        ]
+      },
+      "vd": {
+        "缺少": [
+          "这个计划缺少具体的时间安排。",
+          "生活中不缺少美，缺少的是发现美的眼睛。"
+        ],
+        "到处": [
+          "只要有心，生活中的美到处都是。",
+          "他喜欢到处旅游，认识不同的朋友。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "伤心",
+        "心情"
+      ],
+      "cum": {
+        "伤心": [
+          "很伤心",
+          "伤心难过"
+        ],
+        "心情": [
+          "心情好",
+          "心情不好"
+        ]
+      },
+      "vd": {
+        "伤心": [
+          "她听到这个消息后伤心地哭了。",
+          "人们在看到黑色时容易让人感到伤心。"
+        ],
+        "心情": [
+          "怎么样，心情好些了吗？",
+          [
+            "尽管下雨了，他的心情却很好。",
+            "Dù trời mưa, tâm trạng anh ấy lại rất tốt."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "愉快",
+        "使"
+      ],
+      "cum": {
+        "愉快": [
+          "心情愉快",
+          "感觉愉快"
+        ],
+        "使": [
+          "使人愉快",
+          "使空气新鲜"
+        ]
+      },
+      "vd": {
+        "愉快": [
+          "还能使人的心情变得愉快。",
+          "黄色和白色让人心情愉快。"
+        ],
+        "使": [
+          "她看都没看过我一眼，怎么样才能使她喜欢我呢？",
+          "在中国生活的三年使他在音乐方面有了很多新的想法。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "压力",
+        "只要"
+      ],
+      "cum": {
+        "压力": [
+          "有压力",
+          "压力很大"
+        ],
+        "只要": [
+          "只要……就……",
+          "只要你好好儿准备"
+        ]
+      },
+      "vd": {
+        "压力": [
+          "适当的压力可以让人更有动力。",
+          [
+            "考试以前压力太大，最好出去散散步。",
+            "Trước kỳ thi áp lực quá lớn, tốt nhất nên ra ngoài đi dạo một chút."
+          ]
+        ],
+        "只要": [
+          "只要这次你好好儿准备，一定能把比赛踢好。",
+          "只要你用心就会发现，身边有那么多有意思的事情，有那么多不一样的生活。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "回忆",
+        "发生"
+      ],
+      "cum": {
+        "回忆": [
+          "回忆过去",
+          "美好的回忆"
+        ],
+        "发生": [
+          "发生变化",
+          "发生什么事"
+        ]
+      },
+      "vd": {
+        "回忆": [
+          "那是一段美好的回忆。",
+          "她经常回忆起自己的童年时光。"
+        ],
+        "发生": [
+          "这件事情是什么时候发生的？",
+          "事情已经发生了，过去的就让它成为过去吧。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "耐心",
+        "态度"
+      ],
+      "cum": {
+        "耐心": [
+          "有耐心",
+          "没有耐心"
+        ],
+        "态度": [
+          "生活的态度",
+          "态度积极"
+        ]
+      },
+      "vd": {
+        "耐心": [
+          "老师对学生很有耐心。",
+          [
+            "教孩子的时候，一定要有耐心。",
+            "Khi dạy trẻ con nhất định phải kiên nhẫn."
+          ]
+        ],
+        "态度": [
+          "生活的态度要自己选择。",
+          "这样才能选对心情，选对生活的态度。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "积极",
+        "阳光"
+      ],
+      "cum": {
+        "积极": [
+          "态度积极",
+          "积极参加"
+        ],
+        "阳光": [
+          "性格阳光",
+          "阳光的人"
+        ]
+      },
+      "vd": {
+        "积极": [
+          "他工作态度很积极，深受领导喜欢。",
+          "生活态度积极向上是她们的共同特点。"
+        ],
+        "阳光": [
+          "他是一个阳光的男孩，总是笑呵呵的。",
+          "喜欢穿白色衣服的女孩子性格比较阳光。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "科学",
+        "证明"
+      ],
+      "cum": {
+        "科学": [
+          "科学研究",
+          "科学证明"
+        ],
+        "证明": [
+          "科学研究证明",
+          "证明自己"
+        ]
+      },
+      "vd": {
+        "科学": [
+          "他从小就对科学很感兴趣。",
+          "科学的发展改变了我们的生活方式。"
+        ],
+        "证明": [
+          "请你证明一下这件事情的真实性。",
+          "科学研究证明，女孩子对衣服颜色的选择往往与她们的性格有关。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "因此",
+        "往往"
+      ],
+      "cum": {
+        "因此": [
+          "因此，……",
+          "因此我们"
+        ],
+        "往往": [
+          "往往与……有关",
+          "往往只叫"
+        ]
+      },
+      "vd": {
+        "因此": [
+          "我认识他很多年，因此，很了解他的性格。",
+          "每个学生的性格、能力不同，因此，老师要根据学生的特点，用不同的方法。"
+        ],
+        "往往": [
+          "除了正式的名字，中国人一般都有个小名。在家里，父母往往只叫孩子的小名。",
+          "有经验的出租车司机往往对道路情况都非常熟悉，他们知道一天的每个时段什么地方可能堵车。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "成为",
+        "特点"
+      ],
+      "cum": {
+        "成为": [
+          "成为过去",
+          "成为律师"
+        ],
+        "特点": [
+          "共同特点",
+          "有什么特点"
+        ]
+      },
+      "vd": {
+        "成为": [
+          "我们俩后来成为了很好的朋友。",
+          [
+            "我们是在一次聚会上认识的，后来成为了好朋友。",
+            "Chúng tôi quen nhau trong một buổi tụ tập, sau đó trở thành bạn thân."
+          ]
+        ],
+        "特点": [
+          "这个地方最大的特点是四季分明。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "李老师",
+        "高老师"
+      ],
+      [
+        "小夏",
+        "马克"
+      ],
+      [
+        "马克",
+        "师傅"
+      ],
+      [
+        "作者"
+      ],
+      [
+        "作者"
+      ]
+    ],
+    "anh": [
+      null,
+      "/images/hsk4v3/bai-8/anh/phong-canh.webp",
+      null,
+      null,
+      null
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "/images/hsk4v3/bai-9/anh/socola.webp",
+      "tacPham": "Chocolate box - Marcolini 01.jpg",
+      "tacGia": "M0tty",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/wiki/File:Chocolate_box_-_Marcolini_01.jpg"
+    },
+    {
+      "anh": "/images/hsk4v3/bai-8/anh/phong-canh.webp",
+      "tacPham": "1996 -261-18 Guilin (Li River) (5069129070).jpg",
+      "tacGia": "Dan Lundberg",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "nguon": "https://commons.wikimedia.org/wiki/File:1996_-261-18_Guilin_(Li_River)_(5069129070).jpg"
+    },
+    {
+      "anh": "/images/hsk4v3/bai-20/anh/tac-duong.webp",
+      "tacPham": "Traffic jam in Haikou, Hainan, China 01",
+      "tacGia": "Anna Frodesiak",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=18007351"
+    },
+    {
+      "anh": "dai-su-quan",
+      "tacPham": "Estonian embassy Ottawa",
+      "tacGia": "Silver Tambur",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=151137578"
+    },
+    {
+      "anh": "mam",
+      "tacPham": "WIkibooks planting-chives sprout",
+      "tacGia": "Chive_seedlings_sprouting.jpg: Norman21 derivative work: Theornamentalist",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=18834673"
+    }
+  ]
+}

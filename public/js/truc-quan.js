@@ -289,7 +289,7 @@
           '<button type="button" class="tq-nut tq-py-1" aria-pressed="' + (o.pinyin ? 'true' : 'false') + '">' + (o.pinyin ? 'Ẩn pinyin' : 'Hiện pinyin') + '</button></header>' +
           hinh + '<div class="tq-cap-hai' + (c.tu.length === 1 ? ' mot' : '') + '">' + c.tu.map(function (t, ti) {
             return '<section class="tq-tu">' +
-              '<div class="tq-tu-dong"><button type="button" class="tq-tu-zh" lang="zh" data-tq-doc="' + esc(t.zh) + '" aria-label="Nghe ' + esc(t.zh) + '">' + esc(t.zh) + '</button>' +
+              '<div class="tq-tu-dong"><button type="button" class="tq-tu-zh' + (Array.from(t.zh || '').length >= 5 ? ' dai' : '') + '" lang="zh" data-tq-doc="' + esc(t.zh) + '" aria-label="Nghe ' + esc(t.zh) + '">' + esc(t.zh) + '</button>' +
                 '<span class="tq-tu-nut"><button type="button" class="tq-loa" data-tq-doc="' + esc(t.zh) + '" aria-label="Nghe đọc">' + LOA + '</button>' +
                 (o.hz && o.hz.net ? '<button type="button" class="tq-loa tq-but" data-net="' + esc(t.zh) + '" aria-label="Xem cách viết ' + esc(t.zh) + '" title="Thứ tự nét">' + BUT + '</button>' : '') + '</span></div>' +
               '<div class="tq-net" hidden></div>' +

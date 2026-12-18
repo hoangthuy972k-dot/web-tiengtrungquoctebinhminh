@@ -131,6 +131,7 @@ html.ho-tro-toi[data-theme="dark"] .tq, html.ho-tro-toi[data-theme="dark"] .tq-c
 .tq-tu { min-width: 0; padding: 14px; border-radius: 18px; background: var(--tq-nen-o); }
 .tq-tu-dong { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .tq-tu-zh { padding: 0; border: 0; background: none; font-size: clamp(2.4rem, 7vw, 3.2rem); font-weight: 700; line-height: 1.15; letter-spacing: 0.04em; }
+.tq-tu-zh.dai { font-size: clamp(1.9rem, 5vw, 2.4rem); letter-spacing: 0; } /* từ 5 chữ trở lên (东方旅行日记) không gãy dòng */
 .tq-tu-nut { display: inline-flex; gap: 6px; margin-left: auto; }
 .tq-but { color: var(--tq-do) !important; }
 .tq-tu-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; }

@@ -79,6 +79,13 @@
   .ht-the.da-lat .ht-tranh { min-height: 60px; line-height: 60px; font-size: 2.8rem; }
   .ht-the.da-lat .ht-tranh img { height: 60px; }
 }
+/* dien thoai hep (~375px): 3 nut chiem gan het thanh -> ten buoc bi cat "Khở…". Nut gon lai, ten buoc duoc xuong 2 dong */
+@media (max-width: 420px) {
+  .path-bar.chua-xong { gap: 6px; padding-left: 12px; }
+  .path-bar.chua-xong .pb-actions { gap: 4px; }
+  .path-bar.chua-xong .pb-map, .path-bar.chua-xong .pb-next { padding: 0 10px; }
+  .path-bar.chua-xong .pb-step { font-size: 0.8rem; line-height: 1.25; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+}
 
 /* hang tab tu moi: 2 tab chinh + nut mo cac kieu khac */
 .vp-tab.la-them { background: none; border-style: dashed; }

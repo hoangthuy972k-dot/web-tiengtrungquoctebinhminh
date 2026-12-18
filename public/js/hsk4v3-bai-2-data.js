@@ -4071,11 +4071,11 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "房东",
-    "anh": "/images/hsk4v3/bai-2/fangdong.webp"
+    "anh": "/images/nhan-vat/fangdong.svg"
    },
    {
     "ten": "白家月",
-    "anh": "/images/hsk4v3/nv/bai.webp"
+    "anh": "/images/nhan-vat/bai.svg"
    }
   ],
   "preQuiz": [
@@ -4133,11 +4133,11 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "李文",
-    "anh": "/images/hsk4v3/nv/liwen.webp"
+    "anh": "/images/nhan-vat/liwen.svg"
    },
    {
     "ten": "白家月",
-    "anh": "/images/hsk4v3/nv/bai.webp"
+    "anh": "/images/nhan-vat/bai.svg"
    }
   ],
   "preQuiz": [
@@ -4207,7 +4207,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "白家月",
-    "anh": "/images/hsk4v3/nv/bai.webp"
+    "anh": "/images/nhan-vat/bai.svg"
    }
   ],
   "preQuiz": [
@@ -4278,7 +4278,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -5258,4 +5258,1467 @@ var writingData = {
   "zh": "大家好！我今年刚从大学毕业，在北京的一家公司工作。由于公司离我现在住的地方比较远，所以我想在公司附近租一个房子。我理想的房子是一室一厅，客厅不用太大，不过房间一定要亮，里边除了一张床以外，最好还有一台空调和一张书桌。我平常工作比较忙，基本上不做饭，所以厨房小一些也没关系。我希望小区周围的环境比较安静，离地铁站近一些，生活上方便。刚工作的时候工资还不太高，房租最好每月不超过三千元。我会按时交房租，并把房子收拾干净。要是你有合适的房子出租，给我打电话或者发信息就是了，我随时都可以去看房。谢谢！",
   "py": "Dàjiā hǎo! Wǒ jīnnián gāng cóng dàxué bìyè, zài Běijīng de yì jiā gōngsī gōngzuò. Yóuyú gōngsī lí wǒ xiànzài zhù de dìfang bǐjiào yuǎn, suǒyǐ wǒ xiǎng zài gōngsī fùjìn zū yí gè fángzi. Wǒ lǐxiǎng de fángzi shì yí shì yì tīng, kètīng búyòng tài dà, búguò fángjiān yídìng yào liàng, lǐbian chúle yì zhāng chuáng yǐwài, zuìhǎo hái yǒu yì tái kōngtiáo hé yì zhāng shūzhuō. Wǒ píngcháng gōngzuò bǐjiào máng, jīběnshàng bú zuòfàn, suǒyǐ chúfáng xiǎo yìxiē yě méiguānxì. Wǒ xīwàng xiǎoqū zhōuwéi de huánjìng bǐjiào ānjìng, lí dìtiězhàn jìn yìxiē, shēnghuó shàng fāngbiàn. Gāng gōngzuò de shíhou gōngzī hái bú tài gāo, fángzū zuìhǎo měi yuè bù chāoguò sānqiān yuán. Wǒ huì ànshí jiāo fángzū, bìng bǎ fángzi shōushi gānjìng. Yàoshi nǐ yǒu héshì de fángzi chūzū, gěi wǒ dǎdiànhuà huòzhě fā xìnxī jiùshì le, wǒ suíshí dōu kěyǐ qù kàn fáng. Xièxie!"
  }
+};
+var trucQuanData = {
+ "anhMo": {
+  "src": "/images/hsk4v3/bai-2/anh/cho-thue.webp",
+  "w": 640,
+  "h": 480,
+  "chu": "Bài 2: Bạch Gia Nguyệt đi thuê nhà. Đi trên phố ở Trung Quốc, em sẽ hay gặp những tấm biển như thế này: “房东直租” — chủ nhà cho thuê trực tiếp, không qua môi giới. Nếu đi thuê nhà, em muốn căn nhà thế nào?",
+  "zh": "出租",
+  "py": "chūzū",
+  "vn": "cho thuê"
+ },
+ "khoiDong": {
+  "de": "Nhìn 4 ảnh, ghép mỗi ảnh với TỪ MỚI đúng và VIỆC hay làm ở đó / với nó (vd 厨房 → 做饭). Chạm một thẻ bên dưới rồi chạm vào ảnh (hoặc chạm ảnh trước).",
+  "vi": [
+   {
+    "zh": "看电视",
+    "py": "kàn diànshì",
+    "vn": "xem tivi"
+   },
+   {
+    "zh": "做饭",
+    "py": "zuò fàn",
+    "vn": "nấu cơm"
+   },
+   {
+    "zh": "洗澡",
+    "py": "xǐzǎo",
+    "vn": "tắm"
+   },
+   {
+    "zh": "搬家",
+    "py": "bānjiā",
+    "vn": "chuyển nhà"
+   }
+  ],
+  "nhanTen": "Từ mới",
+  "nhanVi": "Làm gì",
+  "khen": "🎉 Đúng hết! Em sẵn sàng dọn vào nhà mới rồi.",
+  "mon": [
+   {
+    "src": "/images/hsk4v3/bai-2/anh/phong-khach.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "客厅",
+    "py": "kètīng",
+    "vn": "phòng khách",
+    "vi": [
+     "看电视"
+    ],
+    "giai": "Phòng khách có sofa và tivi — cả nhà hay ngồi đây 看电视. Trong nhật ký của Gia Nguyệt: 客厅里有椅子、沙发，还有一台大电视."
+   },
+   {
+    "src": "/images/hsk4v3/bai-2/anh/bep.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "厨房",
+    "py": "chúfáng",
+    "vn": "nhà bếp, phòng bếp",
+    "vi": [
+     "做饭"
+    ],
+    "giai": "Nhà bếp có bếp nấu, tủ lạnh — nơi 做饭 (nấu cơm). Gia Nguyệt thì “基本上不做饭”, vì ngày thường cô ăn ở nhà ăn của trường."
+   },
+   {
+    "src": "/images/hsk4v3/bai-2/anh/khan.webp",
+    "w": 560,
+    "h": 420,
+    "chu": "",
+    "ten": "毛巾",
+    "py": "máojīn",
+    "vn": "khăn mặt, khăn tắm",
+    "vi": [
+     "洗澡"
+    ],
+    "giai": "Khăn mặt, khăn tắm: lượng từ là 条 (几条毛巾). Dùng khi 洗澡 (tắm) hoặc 洗脸 (rửa mặt)."
+   },
+   {
+    "src": "/images/hsk4v3/bai-2/anh/thung-do.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "收拾",
+    "py": "shōushi",
+    "vn": "dọn dẹp, thu dọn, sắp xếp",
+    "vi": [
+     "搬家"
+    ],
+    "giai": "Những thùng các-tông đựng đồ: trước khi 搬家 (chuyển nhà) phải 收拾东西 (thu dọn đồ đạc) cho gọn."
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-2/anh/cho-thue.webp",
+     "w": 640,
+     "h": 480,
+     "chu": "房东直租 · chủ nhà cho thuê trực tiếp"
+    }
+   ],
+   "tu": [
+    {
+     "i": 0,
+     "zh": "房东",
+     "py": "fángdōng",
+     "pos": "Danh từ",
+     "vn": "chủ nhà (cho thuê)",
+     "hv": "phòng đông",
+     "cum": [
+      {
+       "zh": "热情的房东",
+       "py": "rèqíng de fángdōng",
+       "vn": "chủ nhà nhiệt tình"
+      },
+      {
+       "zh": "给房东打电话",
+       "py": "gěi fángdōng dǎdiànhuà",
+       "vn": "gọi điện cho chủ nhà"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我们的房东很热情，有任何问题都可以找他。",
+       "py": "Wǒmen de fángdōng hěn rèqíng, yǒu rènhé wèntí dōu kěyǐ zhǎo tā.",
+       "vn": "Chủ nhà của chúng tôi rất nhiệt tình, có bất kỳ vấn đề gì đều có thể tìm ông ấy."
+      },
+      {
+       "zh": "房东说，每个月五号以前要把房租给他。",
+       "py": "Fángdōng shuō, měi gè yuè wǔ hào yǐqián yào bǎ fángzū gěi tā.",
+       "vn": "Chủ nhà nói trước ngày mùng 5 hằng tháng phải đưa tiền thuê nhà cho ông ấy."
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "zh": "出租",
+     "py": "chūzū",
+     "pos": "Động từ",
+     "vn": "cho thuê",
+     "hv": "xuất tô",
+     "cum": [
+      {
+       "zh": "出租房子",
+       "py": "chūzū fángzi",
+       "vn": "cho thuê nhà"
+      },
+      {
+       "zh": "房间出租",
+       "py": "fángjiān chūzū",
+       "vn": "phòng cho thuê"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个小区有不少房子出租，价格都不太高。",
+       "py": "Zhège xiǎoqū yǒu bùshǎo fángzi chūzū, jiàgé dōu bú tài gāo.",
+       "vn": "Khu chung cư này có khá nhiều nhà cho thuê, giá đều không cao lắm."
+      },
+      {
+       "zh": "我家楼下有一个房间出租，又大又亮。",
+       "py": "Wǒ jiā lóuxià yǒu yí gè fángjiān chūzū, yòu dà yòu liàng.",
+       "vn": "Tầng dưới nhà tôi có một phòng cho thuê, vừa rộng vừa sáng."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 4,
+     "zh": "租",
+     "py": "zū",
+     "pos": "Động từ",
+     "vn": "thuê; cho thuê",
+     "hv": "tô",
+     "cum": [
+      {
+       "zh": "租房子",
+       "py": "zū fángzi",
+       "vn": "thuê nhà"
+      },
+      {
+       "zh": "租下来",
+       "py": "zū xiàlai",
+       "vn": "thuê luôn (chốt thuê)"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "要租一个好房子也不容易，需要多多比较。",
+       "py": "Yào zū yí gè hǎo fángzi yě bù róngyì, xūyào duōduō bǐjiào.",
+       "vn": "Muốn thuê được một căn nhà tốt cũng không dễ, cần so sánh nhiều."
+      },
+      {
+       "zh": "这个房子离公司很近，我想马上租下来。",
+       "py": "Zhège fángzi lí gōngsī hěn jìn, wǒ xiǎng mǎshàng zū xiàlai.",
+       "vn": "Căn nhà này rất gần công ty, tôi muốn thuê luôn ngay."
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "zh": "房租",
+     "py": "fángzū",
+     "pos": "Danh từ",
+     "vn": "tiền thuê nhà",
+     "hv": "phòng tô",
+     "cum": [
+      {
+       "zh": "交房租",
+       "py": "jiāo fángzū",
+       "vn": "nộp tiền thuê nhà"
+      },
+      {
+       "zh": "房租太贵",
+       "py": "fángzū tài guì",
+       "vn": "tiền thuê quá đắt"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个小区环境好，房租也不高，一个月才5000元。",
+       "py": "Zhège xiǎoqū huánjìng hǎo, fángzū yě bù gāo, yí gè yuè cái 5000 yuán.",
+       "vn": "Khu chung cư này môi trường tốt, tiền thuê cũng không cao, một tháng chỉ 5000 tệ."
+      },
+      {
+       "zh": "这儿的房租太贵了，我只能住得远一点儿。",
+       "py": "Zhèr de fángzū tài guì le, wǒ zhǐnéng zhù de yuǎn yìdiǎnr.",
+       "vn": "Tiền thuê nhà ở đây đắt quá, tôi chỉ có thể ở xa hơn một chút."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-2/anh/phong-khach.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "客厅 · phòng khách có sofa và tivi"
+    }
+   ],
+   "tu": [
+    {
+     "i": 18,
+     "zh": "客厅",
+     "py": "kètīng",
+     "pos": "Danh từ",
+     "vn": "phòng khách",
+     "hv": "khách sảnh",
+     "cum": [
+      {
+       "zh": "在客厅",
+       "py": "zài kètīng",
+       "vn": "ở phòng khách"
+      },
+      {
+       "zh": "大客厅",
+       "py": "dà kètīng",
+       "vn": "phòng khách lớn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "晚饭以后，一家人常常坐在客厅里看电视。",
+       "py": "Wǎnfàn yǐhòu, yì jiārén chángcháng zuò zài kètīng lǐ kàn diànshì.",
+       "vn": "Sau bữa tối, cả nhà thường ngồi trong phòng khách xem tivi."
+      },
+      {
+       "zh": "客厅不大，不过很亮，我很喜欢。",
+       "py": "Kètīng bú dà, búguò hěn liàng, wǒ hěn xǐhuan.",
+       "vn": "Phòng khách không rộng, có điều rất sáng, tôi rất thích."
+      }
+     ]
+    },
+    {
+     "i": 19,
+     "zh": "台",
+     "py": "tái",
+     "pos": "Lượng từ",
+     "vn": "chiếc, cái (máy móc, thiết bị)",
+     "hv": "đài",
+     "cum": [
+      {
+       "zh": "一台电视",
+       "py": "yì tái diànshì",
+       "vn": "một chiếc tivi"
+      },
+      {
+       "zh": "一台电脑",
+       "py": "yì tái diànnǎo",
+       "vn": "một chiếc máy tính"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我的电脑太旧了，想买一台新的。",
+       "py": "Wǒ de diànnǎo tài jiù le, xiǎng mǎi yì tái xīn de.",
+       "vn": "Máy tính của tôi cũ quá rồi, tôi muốn mua một chiếc mới."
+      },
+      {
+       "zh": "夏天太热了，房间里一定要有一台空调。",
+       "py": "Xiàtiān tài rè le, fángjiān lǐ yídìng yào yǒu yì tái kōngtiáo.",
+       "vn": "Mùa hè nóng quá, trong phòng nhất định phải có một chiếc điều hòa."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-2/anh/bep.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "厨房 · nhà bếp"
+    },
+    {
+     "src": "/images/hsk4v3/bai-2/anh/thung-do.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "收拾东西 · thu dọn đồ đạc"
+    }
+   ],
+   "tu": [
+    {
+     "i": 20,
+     "zh": "厨房",
+     "py": "chúfáng",
+     "pos": "Danh từ",
+     "vn": "nhà bếp, phòng bếp",
+     "hv": "trù phòng",
+     "cum": [
+      {
+       "zh": "在厨房做饭",
+       "py": "zài chúfáng zuòfàn",
+       "vn": "nấu cơm trong bếp"
+      },
+      {
+       "zh": "厨房很干净",
+       "py": "chúfáng hěn gānjìng",
+       "vn": "bếp rất sạch"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我们家的厨房不大，不过很干净。",
+       "py": "Wǒmen jiā de chúfáng bú dà, búguò hěn gānjìng.",
+       "vn": "Bếp nhà tôi không rộng, có điều rất sạch sẽ."
+      },
+      {
+       "zh": "妈妈正在厨房做饭，我们一会儿就可以吃了。",
+       "py": "Māma zhèngzài chúfáng zuòfàn, wǒmen yíhuìr jiù kěyǐ chī le.",
+       "vn": "Mẹ đang nấu cơm trong bếp, lát nữa là chúng ta được ăn rồi."
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "zh": "收拾",
+     "py": "shōushi",
+     "pos": "Động từ",
+     "vn": "dọn dẹp, thu dọn, sắp xếp",
+     "hv": "thu thập",
+     "cum": [
+      {
+       "zh": "收拾房间",
+       "py": "shōushi fángjiān",
+       "vn": "dọn phòng"
+      },
+      {
+       "zh": "收拾东西",
+       "py": "shōushi dōngxi",
+       "vn": "thu dọn đồ đạc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "搬家以前，我们要先把东西收拾好。",
+       "py": "Bānjiā yǐqián, wǒmen yào xiān bǎ dōngxi shōushi hǎo.",
+       "vn": "Trước khi chuyển nhà, chúng ta phải thu dọn đồ đạc xong đã."
+      },
+      {
+       "zh": "客人一会儿就到，我们先把客厅收拾一下吧。",
+       "py": "Kèrén yíhuìr jiù dào, wǒmen xiān bǎ kètīng shōushi yíxià ba.",
+       "vn": "Khách sắp đến rồi, chúng ta dọn phòng khách một chút trước đã."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 8,
+     "zh": "种",
+     "py": "zhòng",
+     "pos": "Động từ",
+     "vn": "trồng (cây, hoa)",
+     "hv": "chủng",
+     "cum": [
+      {
+       "zh": "种花",
+       "py": "zhòng huā",
+       "vn": "trồng hoa"
+      },
+      {
+       "zh": "种树",
+       "py": "zhòng shù",
+       "vn": "trồng cây"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "爷爷在院子里种了很多菜。",
+       "py": "Yéye zài yuànzi lǐ zhòng le hěn duō cài.",
+       "vn": "Ông nội trồng rất nhiều rau trong sân."
+      },
+      {
+       "zh": "春天到了，我们在小区里种了很多树。",
+       "py": "Chūntiān dào le, wǒmen zài xiǎoqū lǐ zhòng le hěn duō shù.",
+       "vn": "Mùa xuân đến, chúng tôi trồng rất nhiều cây trong khu chung cư."
+      }
+     ]
+    },
+    {
+     "i": 9,
+     "zh": "周围",
+     "py": "zhōuwéi",
+     "pos": "Danh từ",
+     "vn": "xung quanh, chung quanh",
+     "hv": "chu vi",
+     "cum": [
+      {
+       "zh": "周围的环境",
+       "py": "zhōuwéi de huánjìng",
+       "vn": "môi trường xung quanh"
+      },
+      {
+       "zh": "周围的人",
+       "py": "zhōuwéi de rén",
+       "vn": "những người xung quanh"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "听说小区周围有很多公司，很多年轻人都租住在附近。",
+       "py": "Tīngshuō xiǎoqū zhōuwéi yǒu hěn duō gōngsī, hěn duō niánqīngrén dōu zū zhù zài fùjìn.",
+       "vn": "Nghe nói xung quanh khu chung cư có nhiều công ty, nhiều người trẻ thuê nhà ở gần đây."
+      },
+      {
+       "zh": "我家周围很安静，晚上能睡个好觉。",
+       "py": "Wǒ jiā zhōuwéi hěn ānjìng, wǎnshang néng shuì gè hǎo jué.",
+       "vn": "Quanh nhà tôi rất yên tĩnh, tối ngủ được một giấc ngon."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-2/anh/pho-dem.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "热闹的街道 · con phố náo nhiệt"
+    }
+   ],
+   "tu": [
+    {
+     "i": 13,
+     "zh": "热闹",
+     "py": "rènao",
+     "pos": "Động từ / Tính từ / Danh từ",
+     "vn": "náo nhiệt, nhộn nhịp; vui vẻ cùng nhau",
+     "hv": "nhiệt náo",
+     "cum": [
+      {
+       "zh": "很热闹",
+       "py": "hěn rènao",
+       "vn": "rất náo nhiệt"
+      },
+      {
+       "zh": "热闹的街道",
+       "py": "rènao de jiēdào",
+       "vn": "con phố nhộn nhịp"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "春节的时候，街上特别热闹。",
+       "py": "Chūnjié de shíhou, jiē shàng tèbié rènao.",
+       "vn": "Dịp Tết, ngoài phố đặc biệt náo nhiệt."
+      },
+      {
+       "zh": "周末晚上，这条街上很热闹，有很多卖小吃的。",
+       "py": "Zhōumò wǎnshang, zhè tiáo jiē shàng hěn rènao, yǒu hěn duō mài xiǎochī de.",
+       "vn": "Tối cuối tuần, con phố này rất náo nhiệt, có nhiều hàng bán đồ ăn vặt."
+      }
+     ]
+    },
+    {
+     "i": 12,
+     "zh": "恐怕",
+     "py": "kǒngpà",
+     "pos": "Phó từ",
+     "vn": "e rằng, sợ rằng, có lẽ",
+     "hv": "khủng phạ",
+     "cum": [
+      {
+       "zh": "恐怕不行",
+       "py": "kǒngpà bùxíng",
+       "vn": "e là không được"
+      },
+      {
+       "zh": "恐怕要下雨",
+       "py": "kǒngpà yào xiàyǔ",
+       "vn": "sợ là sắp mưa"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "外边下大雨了，我们恐怕去不了公园了。",
+       "py": "Wàibian xià dàyǔ le, wǒmen kǒngpà qù bu le gōngyuán le.",
+       "vn": "Bên ngoài mưa to rồi, e là chúng ta không đi công viên được rồi."
+      },
+      {
+       "zh": "这个房子太贵了，恐怕我租不起。",
+       "py": "Zhège fángzi tài guì le, kǒngpà wǒ zū bu qǐ.",
+       "vn": "Căn nhà này đắt quá, e là tôi không thuê nổi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 11,
+     "zh": "毕业",
+     "py": "bìyè",
+     "pos": "Động từ",
+     "vn": "tốt nghiệp",
+     "hv": "tất nghiệp",
+     "cum": [
+      {
+       "zh": "刚毕业",
+       "py": "gāng bìyè",
+       "vn": "mới tốt nghiệp"
+      },
+      {
+       "zh": "毕业以后",
+       "py": "bìyè yǐhòu",
+       "vn": "sau khi tốt nghiệp"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他毕业后来到北京工作，并在公司附近租了个房子。",
+       "py": "Tā bìyè hòulái dào Běijīng gōngzuò, bìng zài gōngsī fùjìn zū le gè fángzi.",
+       "vn": "Anh ấy tốt nghiệp xong đến Bắc Kinh làm việc, và thuê một căn nhà gần công ty."
+      },
+      {
+       "zh": "刚毕业的时候，我和两个同学一起租房子住。",
+       "py": "Gāng bìyè de shíhou, wǒ hé liǎng gè tóngxué yìqǐ zū fángzi zhù.",
+       "vn": "Lúc mới tốt nghiệp, tôi cùng hai bạn học thuê nhà ở chung."
+      }
+     ]
+    },
+    {
+     "i": 35,
+     "zh": "工资",
+     "py": "gōngzī",
+     "pos": "Danh từ",
+     "vn": "tiền lương",
+     "hv": "công tư",
+     "cum": [
+      {
+       "zh": "工资不高",
+       "py": "gōngzī bù gāo",
+       "vn": "lương không cao"
+      },
+      {
+       "zh": "发工资",
+       "py": "fā gōngzī",
+       "vn": "phát lương"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个工作工资不高，不过离家很近。",
+       "py": "Zhège gōngzuò gōngzī bù gāo, búguò lí jiā hěn jìn.",
+       "vn": "Công việc này lương không cao, có điều gần nhà."
+      },
+      {
+       "zh": "发了工资以后，我给妈妈买了一件新衣服。",
+       "py": "Fā le gōngzī yǐhòu, wǒ gěi māma mǎi le yí jiàn xīn yīfu.",
+       "vn": "Nhận lương xong, tôi mua cho mẹ một bộ quần áo mới."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-2/anh/khan.webp",
+     "w": 560,
+     "h": 420,
+     "chu": "毛巾 · khăn tắm"
+    }
+   ],
+   "tu": [
+    {
+     "i": 14,
+     "zh": "入住",
+     "py": "rùzhù",
+     "pos": "Động từ",
+     "vn": "dọn vào ở; nhận phòng (khách sạn)",
+     "hv": "nhập trú",
+     "cum": [
+      {
+       "zh": "入住新家",
+       "py": "rùzhù xīn jiā",
+       "vn": "dọn vào nhà mới"
+      },
+      {
+       "zh": "办理入住",
+       "py": "bànlǐ rùzhù",
+       "vn": "làm thủ tục nhận phòng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "入住后我发现，宾馆房间的灯是坏的。",
+       "py": "Rùzhù hòu wǒ fāxiàn, bīnguǎn fángjiān de dēng shì huài de.",
+       "vn": "Nhận phòng xong tôi mới phát hiện đèn phòng khách sạn bị hỏng."
+      },
+      {
+       "zh": "我们下午两点以后才能入住。",
+       "py": "Wǒmen xiàwǔ liǎng diǎn yǐhòu cáinéng rùzhù.",
+       "vn": "Chúng tôi phải sau hai giờ chiều mới làm thủ tục nhận phòng được."
+      }
+     ]
+    },
+    {
+     "i": 24,
+     "zh": "毛巾",
+     "py": "máojīn",
+     "pos": "Danh từ",
+     "vn": "khăn mặt, khăn tắm",
+     "hv": "mao cân",
+     "cum": [
+      {
+       "zh": "一条毛巾",
+       "py": "yì tiáo máojīn",
+       "vn": "một chiếc khăn"
+      },
+      {
+       "zh": "新毛巾",
+       "py": "xīn máojīn",
+       "vn": "khăn mới"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这条毛巾是新的，你用吧。",
+       "py": "Zhè tiáo máojīn shì xīn de, nǐ yòng ba.",
+       "vn": "Chiếc khăn này là khăn mới, bạn dùng đi."
+      },
+      {
+       "zh": "宾馆里有干净的毛巾，你不用自己带了。",
+       "py": "Bīnguǎn lǐ yǒu gānjìng de máojīn, nǐ búyòng zìjǐ dài le.",
+       "vn": "Khách sạn có khăn sạch, bạn không cần tự mang đâu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 16,
+     "zh": "顺利",
+     "py": "shùnlì",
+     "pos": "Tính từ",
+     "vn": "thuận lợi, suôn sẻ",
+     "hv": "thuận lợi",
+     "cum": [
+      {
+       "zh": "一切顺利",
+       "py": "yíqiè shùnlì",
+       "vn": "mọi việc thuận lợi"
+      },
+      {
+       "zh": "很顺利",
+       "py": "hěn shùnlì",
+       "vn": "rất suôn sẻ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "祝你考试顺利！",
+       "py": "Zhù nǐ kǎoshì shùnlì!",
+       "vn": "Chúc bạn thi cử suôn sẻ!"
+      },
+      {
+       "zh": "这次搬家很顺利，一个上午就搬完了。",
+       "py": "Zhè cì bānjiā hěn shùnlì, yí gè shàngwǔ jiù bānwán le.",
+       "vn": "Lần chuyển nhà này rất suôn sẻ, một buổi sáng đã chuyển xong."
+      }
+     ]
+    },
+    {
+     "i": 15,
+     "zh": "日记",
+     "py": "rìjì",
+     "pos": "Danh từ",
+     "vn": "nhật ký",
+     "hv": "nhật ký",
+     "cum": [
+      {
+       "zh": "写日记",
+       "py": "xiě rìjì",
+       "vn": "viết nhật ký"
+      },
+      {
+       "zh": "一篇日记",
+       "py": "yì piān rìjì",
+       "vn": "một bài nhật ký"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "搬进新家后，白家月很开心，写了一篇日记。",
+       "py": "Bān jìn xīn jiā hòu, Bái Jiāyuè hěn kāixīn, xiě le yì piān rìjì.",
+       "vn": "Dọn vào nhà mới, Bạch Gia Nguyệt rất vui, viết một bài nhật ký."
+      },
+      {
+       "zh": "我每天睡觉前都用中文写日记。",
+       "py": "Wǒ měitiān shuìjiào qián dōu yòng Zhōngwén xiě rìjì.",
+       "vn": "Ngày nào trước khi ngủ tôi cũng viết nhật ký bằng tiếng Trung."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 26,
+     "zh": "查看",
+     "py": "chákàn",
+     "pos": "Động từ",
+     "vn": "xem, kiểm tra, tra xem",
+     "hv": "tra khán",
+     "cum": [
+      {
+       "zh": "查看信息",
+       "py": "chákàn xìnxī",
+       "vn": "xem thông tin"
+      },
+      {
+       "zh": "查看邮件",
+       "py": "chákàn yóujiàn",
+       "vn": "kiểm tra email"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这次比赛的通知已经发到大家的邮箱了，请注意查看。",
+       "py": "Zhè cì bǐsài de tōngzhī yǐjīng fādào dàjiā de yóuxiāng le, qǐng zhùyì chákàn.",
+       "vn": "Thông báo cuộc thi lần này đã gửi vào hộp thư mọi người, xin chú ý kiểm tra."
+      },
+      {
+       "zh": "出门以前，我习惯先在手机上查看一下天气。",
+       "py": "Chūmén yǐqián, wǒ xíguàn xiān zài shǒujī shàng chákàn yíxià tiānqì.",
+       "vn": "Trước khi ra ngoài, tôi có thói quen xem thời tiết trên điện thoại trước."
+      }
+     ]
+    },
+    {
+     "i": 28,
+     "zh": "查找",
+     "py": "cházhǎo",
+     "pos": "Động từ",
+     "vn": "tìm kiếm, tra tìm",
+     "hv": "tra trảo",
+     "cum": [
+      {
+       "zh": "上网查找",
+       "py": "shàngwǎng cházhǎo",
+       "vn": "lên mạng tìm"
+      },
+      {
+       "zh": "查找房子",
+       "py": "cházhǎo fángzi",
+       "vn": "tìm nhà"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "那你上网查找租房信息时，一定要小心，不要只看价格。",
+       "py": "Nà nǐ shàngwǎng cházhǎo zū fáng xìnxī shí, yídìng yào xiǎoxīn, búyào zhǐ kàn jiàgé.",
+       "vn": "Khi bạn lên mạng tìm thông tin thuê nhà, nhất định phải cẩn thận, đừng chỉ xem giá."
+      },
+      {
+       "zh": "不认识的字，可以在手机上查找一下。",
+       "py": "Bú rènshi de zì, kěyǐ zài shǒujī shàng cházhǎo yíxià.",
+       "vn": "Chữ nào không biết thì có thể tra trên điện thoại."
+      }
+     ]
+    },
+    {
+     "i": 27,
+     "zh": "信息",
+     "py": "xìnxī",
+     "pos": "Danh từ",
+     "vn": "thông tin; tin nhắn",
+     "hv": "tín tức",
+     "cum": [
+      {
+       "zh": "租房信息",
+       "py": "zū fáng xìnxī",
+       "vn": "thông tin thuê nhà"
+      },
+      {
+       "zh": "发信息",
+       "py": "fā xìnxī",
+       "vn": "gửi tin nhắn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "到了以后给我发个信息，我去接你。",
+       "py": "Dào le yǐhòu gěi wǒ fā gè xìnxī, wǒ qù jiē nǐ.",
+       "vn": "Đến nơi thì nhắn tin cho tôi, tôi đi đón bạn."
+      },
+      {
+       "zh": "这个网站上有很多租房信息，你可以看看。",
+       "py": "Zhège wǎngzhàn shàng yǒu hěn duō zū fáng xìnxī, nǐ kěyǐ kànkan.",
+       "vn": "Trang web này có nhiều thông tin thuê nhà, bạn có thể xem thử."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 31,
+     "zh": "位置",
+     "py": "wèizhì",
+     "pos": "Danh từ",
+     "vn": "vị trí",
+     "hv": "vị trí",
+     "cum": [
+      {
+       "zh": "位置好",
+       "py": "wèizhì hǎo",
+       "vn": "vị trí tốt"
+      },
+      {
+       "zh": "位置方便",
+       "py": "wèizhì fāngbiàn",
+       "vn": "vị trí thuận tiện"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "房租不高，位置也比较好。",
+       "py": "Fángzū bù gāo, wèizhì yě bǐjiào hǎo.",
+       "vn": "Tiền thuê không cao, vị trí cũng khá tốt."
+      },
+      {
+       "zh": "这家饭馆的位置不太好，所以客人不多。",
+       "py": "Zhè jiā fànguǎn de wèizhì bú tài hǎo, suǒyǐ kèrén bù duō.",
+       "vn": "Vị trí quán ăn này không tốt lắm nên không đông khách."
+      }
+     ]
+    },
+    {
+     "i": 32,
+     "zh": "价格",
+     "py": "jiàgé",
+     "pos": "Danh từ",
+     "vn": "giá cả, giá",
+     "hv": "giá cách",
+     "cum": [
+      {
+       "zh": "价格合适",
+       "py": "jiàgé héshì",
+       "vn": "giá phù hợp"
+      },
+      {
+       "zh": "价格不高",
+       "py": "jiàgé bù gāo",
+       "vn": "giá không cao"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "由于这个小区很安静，房子价格也不高，因此，很多人都喜欢在这里租房子。",
+       "py": "Yóuyú zhège xiǎoqū hěn ānjìng, fángzi jiàgé yě bù gāo, yīncǐ, hěn duō rén dōu xǐhuan zài zhèli zū fángzi.",
+       "vn": "Vì khu chung cư này rất yên tĩnh, giá nhà cũng không cao, do đó nhiều người thích thuê nhà ở đây."
+      },
+      {
+       "zh": "这两个房子的价格差不多，不过位置不一样。",
+       "py": "Zhè liǎng gè fángzi de jiàgé chàbuduō, búguò wèizhì bù yíyàng.",
+       "vn": "Giá hai căn nhà này gần như nhau, có điều vị trí khác nhau."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 33,
+     "zh": "理想",
+     "py": "lǐxiǎng",
+     "pos": "Tính từ / Danh từ",
+     "vn": "lý tưởng; ước mơ, hoài bão",
+     "hv": "lý tưởng",
+     "cum": [
+      {
+       "zh": "理想的房子",
+       "py": "lǐxiǎng de fángzi",
+       "vn": "căn nhà lý tưởng"
+      },
+      {
+       "zh": "我的理想",
+       "py": "wǒ de lǐxiǎng",
+       "vn": "ước mơ của tôi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个房子离学校近，价格也不贵，比较理想。",
+       "py": "Zhège fángzi lí xuéxiào jìn, jiàgé yě bú guì, bǐjiào lǐxiǎng.",
+       "vn": "Căn nhà này gần trường, giá cũng không đắt, khá lý tưởng."
+      },
+      {
+       "zh": "我的理想是当一名医生。",
+       "py": "Wǒ de lǐxiǎng shì dāng yì míng yīshēng.",
+       "vn": "Ước mơ của tôi là trở thành một bác sĩ."
+      }
+     ]
+    },
+    {
+     "i": 36,
+     "zh": "感",
+     "py": "gǎn",
+     "pos": "Hậu tố",
+     "vn": "cảm giác, cảm (hậu tố tạo từ)",
+     "hv": "cảm",
+     "cum": [
+      {
+       "zh": "安全感",
+       "py": "ānquángǎn",
+       "vn": "cảm giác an toàn"
+      },
+      {
+       "zh": "幸福感",
+       "py": "xìngfúgǎn",
+       "vn": "cảm giác hạnh phúc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "和家人在一起，我觉得很有幸福感。",
+       "py": "Hé jiārén zài yìqǐ, wǒ juéde hěn yǒu xìngfúgǎn.",
+       "vn": "Ở bên gia đình, tôi thấy rất hạnh phúc."
+      },
+      {
+       "zh": "晚上一个人走路，我觉得没有安全感。",
+       "py": "Wǎnshang yí gè rén zǒulù, wǒ juéde méiyǒu ānquángǎn.",
+       "vn": "Buổi tối đi bộ một mình, tôi thấy không có cảm giác an toàn."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 34,
+     "zh": "由于",
+     "py": "yóuyú",
+     "pos": "Liên từ / Giới từ",
+     "vn": "do, bởi vì, vì",
+     "hv": "do vu",
+     "cum": [
+      {
+       "zh": "由于天气原因",
+       "py": "yóuyú tiānqì yuányīn",
+       "vn": "do thời tiết"
+      },
+      {
+       "zh": "由于大家的努力",
+       "py": "yóuyú dàjiā de nǔlì",
+       "vn": "nhờ sự nỗ lực của mọi người"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "由于路上车太多，我今天迟到了半个小时。",
+       "py": "Yóuyú lùshang chē tài duō, wǒ jīntiān chídào le bàn gè xiǎoshí.",
+       "vn": "Do trên đường quá đông xe, hôm nay tôi đến muộn nửa tiếng."
+      },
+      {
+       "zh": "由于下大雨，很多人今天没来上课。",
+       "py": "Yóuyú xià dàyǔ, hěn duō rén jīntiān méi lái shàngkè.",
+       "vn": "Do mưa to, hôm nay nhiều người không đến lớp."
+      }
+     ]
+    },
+    {
+     "i": 10,
+     "zh": "不过",
+     "py": "búguò",
+     "pos": "Liên từ",
+     "vn": "nhưng, có điều, có điều là",
+     "hv": "bất quá",
+     "cum": [
+      {
+       "zh": "不过有点儿贵",
+       "py": "búguò yǒudiǎnr guì",
+       "vn": "có điều hơi đắt"
+      },
+      {
+       "zh": "不过没关系",
+       "py": "búguò méiguānxì",
+       "vn": "nhưng không sao"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个房子不错，不过离地铁站有点儿远。",
+       "py": "Zhège fángzi búcuò, búguò lí dìtiězhàn yǒudiǎnr yuǎn.",
+       "vn": "Căn nhà này không tệ, có điều hơi xa ga tàu điện ngầm."
+      },
+      {
+       "zh": "这件衣服很好看，不过有点儿贵。",
+       "py": "Zhè jiàn yīfu hěn hǎokàn, búguò yǒudiǎnr guì.",
+       "vn": "Bộ quần áo này rất đẹp, có điều hơi đắt."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 17,
+     "zh": "并",
+     "py": "bìng",
+     "pos": "Liên từ / Phó từ",
+     "vn": "và, đồng thời; (並不) hoàn toàn không, chẳng hề",
+     "hv": "tịnh",
+     "cum": [
+      {
+       "zh": "并不容易",
+       "py": "bìng bù róngyì",
+       "vn": "chẳng hề dễ"
+      },
+      {
+       "zh": "并没有",
+       "py": "bìng méiyǒu",
+       "vn": "hoàn toàn không có"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "学中文并没有你想的那么难。",
+       "py": "Xué Zhōngwén bìng méiyǒu nǐ xiǎng de nàme nán.",
+       "vn": "Học tiếng Trung chẳng hề khó như bạn nghĩ."
+      },
+      {
+       "zh": "老师看完了我的作业，并告诉我哪里写错了。",
+       "py": "Lǎoshī kànwán le wǒ de zuòyè, bìng gàosu wǒ nǎlǐ xiěcuò le.",
+       "vn": "Cô xem xong bài tập của tôi và chỉ cho tôi chỗ viết sai."
+      }
+     ]
+    },
+    {
+     "i": 30,
+     "zh": "同时",
+     "py": "tóngshí",
+     "pos": "Liên từ / Danh từ",
+     "vn": "đồng thời, cùng lúc",
+     "hv": "đồng thời",
+     "cum": [
+      {
+       "zh": "同时了解",
+       "py": "tóngshí liǎojiě",
+       "vn": "đồng thời tìm hiểu"
+      },
+      {
+       "zh": "同时到达",
+       "py": "tóngshí dàodá",
+       "vn": "đến cùng lúc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "学中文的同时，我也在了解中国文化。",
+       "py": "Xué Zhōngwén de tóngshí, wǒ yě zài liǎojiě Zhōngguó wénhuà.",
+       "vn": "Trong khi học tiếng Trung, tôi cũng đang tìm hiểu văn hóa Trung Quốc."
+      },
+      {
+       "zh": "他们俩同时到了教室门口。",
+       "py": "Tāmen liǎ tóngshí dào le jiàoshì ménkǒu.",
+       "vn": "Hai người họ đến cửa lớp cùng một lúc."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 21,
+     "zh": "平常",
+     "py": "píngcháng",
+     "pos": "Danh từ / Tính từ",
+     "vn": "ngày thường, thường ngày; bình thường",
+     "hv": "bình thường",
+     "cum": [
+      {
+       "zh": "平常很忙",
+       "py": "píngcháng hěn máng",
+       "vn": "ngày thường rất bận"
+      },
+      {
+       "zh": "跟平常一样",
+       "py": "gēn píngcháng yíyàng",
+       "vn": "như mọi khi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我平常七点起床，周末八点起床。",
+       "py": "Wǒ píngcháng qī diǎn qǐchuáng, zhōumò bā diǎn qǐchuáng.",
+       "vn": "Ngày thường tôi dậy lúc bảy giờ, cuối tuần tám giờ mới dậy."
+      },
+      {
+       "zh": "今天他跟平常一样，早上六点就去跑步了。",
+       "py": "Jīntiān tā gēn píngcháng yíyàng, zǎoshang liù diǎn jiù qù pǎobù le.",
+       "vn": "Hôm nay anh ấy cũng như mọi ngày, sáu giờ sáng đã đi chạy bộ."
+      }
+     ]
+    },
+    {
+     "i": 22,
+     "zh": "基本上",
+     "py": "jīběnshàng",
+     "pos": "Phó từ",
+     "vn": "về cơ bản, hầu như",
+     "hv": "cơ bản thượng",
+     "cum": [
+      {
+       "zh": "基本上不……",
+       "py": "jīběnshàng bù……",
+       "vn": "hầu như không …"
+      },
+      {
+       "zh": "基本上完成了",
+       "py": "jīběnshàng wánchéng le",
+       "vn": "về cơ bản đã xong"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这本书的内容，我基本上都看懂了。",
+       "py": "Zhè běn shū de nèiróng, wǒ jīběnshàng dōu kàndǒng le.",
+       "vn": "Nội dung cuốn sách này về cơ bản tôi đã đọc hiểu hết."
+      },
+      {
+       "zh": "新家的东西基本上都买好了，只差几条毛巾。",
+       "py": "Xīn jiā de dōngxi jīběnshàng dōu mǎihǎo le, zhǐ chà jǐ tiáo máojīn.",
+       "vn": "Đồ cho nhà mới về cơ bản đã mua đủ, chỉ còn thiếu mấy chiếc khăn."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 5,
+     "zh": "嗯",
+     "py": "ǹg",
+     "pos": "Thán từ",
+     "vn": "ừ, ừm, vâng (đồng ý)",
+     "hv": "ân",
+     "cum": [
+      {
+       "zh": "嗯，好的",
+       "py": "ǹg, hǎo de",
+       "vn": "ừ, được"
+      },
+      {
+       "zh": "嗯，知道了",
+       "py": "ǹg, zhīdao le",
+       "vn": "ừ, biết rồi"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "嗯，我知道了，明天一定准时到。",
+       "py": "Ǹg, wǒ zhīdao le, míngtiān yídìng zhǔnshí dào.",
+       "vn": "Vâng, em biết rồi, mai nhất định đến đúng giờ."
+      },
+      {
+       "zh": "嗯，你说得对，我们再去看看别的房子吧。",
+       "py": "Ǹg, nǐ shuō de duì, wǒmen zài qù kànkan biéde fángzi ba.",
+       "vn": "Ừ, bạn nói đúng, chúng ta đi xem căn khác nữa nhé."
+      }
+     ]
+    },
+    {
+     "i": 7,
+     "zh": "就是",
+     "py": "jiùshì",
+     "pos": "Trợ từ",
+     "vn": "(cứ…) là được; thôi mà (đặt cuối câu, đi với 了)",
+     "hv": "tựu thị",
+     "cum": [
+      {
+       "zh": "放心就是了",
+       "py": "fàngxīn jiùshì le",
+       "vn": "cứ yên tâm"
+      },
+      {
+       "zh": "告诉我就是了",
+       "py": "gàosu wǒ jiùshì le",
+       "vn": "cứ báo tôi là được"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "有什么问题，你给我打电话就是了。",
+       "py": "Yǒu shénme wèntí, nǐ gěi wǒ dǎdiànhuà jiùshì le.",
+       "vn": "Có vấn đề gì thì bạn cứ gọi điện cho tôi là được."
+      },
+      {
+       "zh": "你不用来接我，在家等我就是了。",
+       "py": "Nǐ bú yònglái jiē wǒ, zài jiā děng wǒ jiùshì le.",
+       "vn": "Bạn không cần đến đón tôi, cứ ở nhà đợi tôi là được."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 29,
+     "zh": "接着",
+     "py": "jiēzhe",
+     "pos": "Phó từ / Động từ",
+     "vn": "tiếp đó, sau đó; tiếp tục",
+     "hv": "tiếp trước",
+     "cum": [
+      {
+       "zh": "接着说",
+       "py": "jiēzhe shuō",
+       "vn": "nói tiếp"
+      },
+      {
+       "zh": "先……接着……",
+       "py": "xiān…… jiēzhe……",
+       "vn": "trước … tiếp đó …"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我要先回家住几天，接着跟朋友去上海玩。",
+       "py": "Wǒ yào xiān huíjiā zhù jǐ tiān, jiēzhe gēn péngyou qù Shànghǎi wán.",
+       "vn": "Tôi sẽ về nhà ở mấy hôm trước, sau đó cùng bạn đi Thượng Hải chơi."
+      },
+      {
+       "zh": "你接着说吧，我在听呢。",
+       "py": "Nǐ jiēzhe shuō ba, wǒ zài tīng ne.",
+       "vn": "Bạn nói tiếp đi, tôi đang nghe mà."
+      }
+     ]
+    },
+    {
+     "i": 25,
+     "zh": "建议",
+     "py": "jiànyì",
+     "pos": "Danh từ / Động từ",
+     "vn": "lời khuyên, gợi ý; đề nghị, khuyên",
+     "hv": "kiến nghị",
+     "cum": [
+      {
+       "zh": "好建议",
+       "py": "hǎo jiànyì",
+       "vn": "lời khuyên hay"
+      },
+      {
+       "zh": "建议你……",
+       "py": "jiànyì nǐ……",
+       "vn": "khuyên bạn …"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "医生建议他多喝水，早点儿睡觉。",
+       "py": "Yīshēng jiànyì tā duō hē shuǐ, zǎodiǎnr shuìjiào.",
+       "vn": "Bác sĩ khuyên anh ấy uống nhiều nước, ngủ sớm một chút."
+      },
+      {
+       "zh": "我建议你先上网看看，再去找房东。",
+       "py": "Wǒ jiànyì nǐ xiān shàngwǎng kànkan, zài qù zhǎo fángdōng.",
+       "vn": "Tôi khuyên bạn trước tiên lên mạng xem đã, rồi hãy đi tìm chủ nhà."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 6,
+     "zh": "亮",
+     "py": "liàng",
+     "pos": "Tính từ / Động từ",
+     "vn": "sáng; sáng lên, bật sáng",
+     "hv": "lượng",
+     "cum": [
+      {
+       "zh": "天亮了",
+       "py": "tiānliàng le",
+       "vn": "trời sáng rồi"
+      },
+      {
+       "zh": "又大又亮",
+       "py": "yòu dà yòu liàng",
+       "vn": "vừa rộng vừa sáng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "天还没亮，妈妈就起床做早饭了。",
+       "py": "Tiān hái méi liàng, māma jiù qǐchuáng zuò zǎofàn le.",
+       "vn": "Trời còn chưa sáng, mẹ đã dậy nấu bữa sáng rồi."
+      },
+      {
+       "zh": "这个房间又大又亮，我很满意。",
+       "py": "Zhège fángjiān yòu dà yòu liàng, wǒ hěn mǎnyì.",
+       "vn": "Căn phòng này vừa rộng vừa sáng, tôi rất hài lòng."
+      }
+     ]
+    },
+    {
+     "i": 23,
+     "zh": "整个",
+     "py": "zhěnggè",
+     "pos": "Tính từ",
+     "vn": "cả, toàn bộ",
+     "hv": "chỉnh cá",
+     "cum": [
+      {
+       "zh": "整个上午",
+       "py": "zhěnggè shàngwǔ",
+       "vn": "cả buổi sáng"
+      },
+      {
+       "zh": "整个城市",
+       "py": "zhěnggè chéngshì",
+       "vn": "cả thành phố"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他整个上午都在图书馆学习。",
+       "py": "Tā zhěnggè shàngwǔ dōu zài túshūguǎn xuéxí.",
+       "vn": "Cả buổi sáng anh ấy đều học ở thư viện."
+      },
+      {
+       "zh": "下了一天的雪，整个城市都变白了。",
+       "py": "Xià le yì tiān de xuě, zhěnggè chéngshì dōu biàn bái le.",
+       "vn": "Tuyết rơi cả ngày, cả thành phố đều trắng xóa."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat"
+ },
+ "nguonAnh": [
+  {
+   "anh": "/images/hsk4v3/bai-2/anh/cho-thue.webp",
+   "tacPham": "SZ Shenzhen Pingshan Lantian Road n Chuangjing Road Technology University Student Canteen restaurant March 2025 R12S 05.jpg",
+   "tacGia": "MoaHontrm Bom Suma",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:SZ_Shenzhen_Pingshan_Lantian_Road_n_Chuangjing_Road_Technology_University_Student_Canteen_restaurant_March_2025_R12S_05.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-2/anh/phong-khach.webp",
+   "tacPham": "KseDan SmartStayRide Apartments - Living room interior and dining table at Silver Lake Serbia.png",
+   "tacGia": "KseDanTravel",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:KseDan_SmartStayRide_Apartments_-_Living_room_interior_and_dining_table_at_Silver_Lake_Serbia.png"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-2/anh/bep.webp",
+   "tacPham": "Apartment Kitchen with Sink and Oven.jpg",
+   "tacGia": "Kurt Kaiser",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Apartment_Kitchen_with_Sink_and_Oven.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-2/anh/khan.webp",
+   "tacPham": "HSY- Folded Towels.jpg",
+   "tacGia": "HanSangYoon",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:HSY-_Folded_Towels.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-2/anh/thung-do.webp",
+   "tacPham": "An Overview of Moving Companies and Their Use of Moving Boxes.jpg",
+   "tacGia": "brownpau",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:An_Overview_of_Moving_Companies_and_Their_Use_of_Moving_Boxes.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-2/anh/pho-dem.webp",
+   "tacPham": "Shangxiajiu Pedestrian Street Guangzhou 2026 dllu.jpg",
+   "tacGia": "Daniel Lu (User:dllu)",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Shangxiajiu_Pedestrian_Street_Guangzhou_2026_dllu.jpg"
+  }
+ ]
 };

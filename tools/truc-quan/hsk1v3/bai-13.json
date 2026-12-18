@@ -1,0 +1,450 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ hợp với ảnh đó.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Đúng hết! Em nhớ từ mới nhanh quá!",
+    "mon": [
+      {
+        "anh": "banh-mi",
+        "ten": "面包",
+        "giai": "Ổ bánh mì vừa nướng xong — 面包 miànbāo: bánh mì."
+      },
+      {
+        "anh": "tra",
+        "ten": "茶",
+        "giai": "Ấm trà và hai chén trà — 茶 chá: trà (请喝茶: mời uống trà)."
+      },
+      {
+        "anh": "mot-nua",
+        "ten": "一半",
+        "giai": "Quả cam bổ đôi — mỗi phần là 一半 yíbàn: một nửa."
+      },
+      {
+        "anh": "trung",
+        "ten": "鸡蛋",
+        "giai": "Một quả trứng — 鸡蛋 jīdàn: trứng gà, hay ăn vào bữa sáng."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "可以",
+        "问题"
+      ],
+      "cum": {
+        "可以": [
+          "可以吗",
+          "不可以"
+        ],
+        "问题": [
+          "有问题",
+          "没问题"
+        ]
+      },
+      "vd": {
+        "可以": [
+          "王老师，我可以再问您一个问题吗？"
+        ],
+        "问题": [
+          "可以。你有什么问题？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "再",
+        "一下"
+      ],
+      "cum": {
+        "再": [
+          "再来一个",
+          "再说"
+        ],
+        "一下": [
+          "问一下",
+          "看一下"
+        ]
+      },
+      "vd": {
+        "再": [
+          [
+            "你明天再来吧。",
+            "Ngày mai bạn lại đến nhé."
+          ]
+        ],
+        "一下": [
+          "我不知道。你可以打电话问一下。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "卖",
+        "打电话"
+      ],
+      "anh": [
+        {
+          "anh": "/images/truc-quan/hsk1v3/bai-3/goi-dien.webp",
+          "chu": "打电话 — bấm số gọi điện"
+        }
+      ],
+      "cum": {
+        "卖": [
+          "卖东西",
+          "卖水果"
+        ],
+        "打电话": [
+          "给我打电话",
+          "打电话问"
+        ]
+      },
+      "vd": {
+        "卖": [
+          "那个小店卖不卖手机？"
+        ],
+        "打电话": [
+          [
+            "晚上我给妈妈打电话。",
+            "Buổi tối mình gọi điện cho mẹ."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "服务员",
+        "给"
+      ],
+      "anh": [
+        {
+          "anh": "phuc-vu",
+          "chu": "服务员 — mang cà phê ra bàn"
+        }
+      ],
+      "cum": {
+        "服务员": [
+          "问服务员",
+          "饭店的服务员"
+        ],
+        "给": [
+          "给我",
+          "给你"
+        ]
+      },
+      "vd": {
+        "服务员": [
+          [
+            "服务员，我们要两杯水。",
+            "Anh phục vụ ơi, cho chúng tôi hai cốc nước."
+          ]
+        ],
+        "给": [
+          "我看一下。请给我一杯牛奶。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "女士",
+        "先生"
+      ],
+      "cum": {
+        "女士": [
+          "王女士",
+          "那个女士"
+        ],
+        "先生": [
+          "王先生",
+          "那个先生"
+        ]
+      },
+      "vd": {
+        "女士": [
+          "女士，请坐！您喝什么？"
+        ],
+        "先生": [
+          "先生，请坐！您要什么？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "请",
+        "坐"
+      ],
+      "cum": {
+        "请": [
+          "请问",
+          "请说"
+        ],
+        "坐": [
+          "坐这里",
+          "坐车"
+        ]
+      },
+      "vd": {
+        "请": [
+          [
+            "请大家明天八点来学校。",
+            "Mời mọi người 8 giờ sáng mai đến trường."
+          ]
+        ],
+        "坐": [
+          [
+            "我们坐这里吧，这里不冷。",
+            "Chúng mình ngồi đây nhé, chỗ này không lạnh."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "杯",
+        "茶"
+      ],
+      "anh": [
+        {
+          "anh": "tra",
+          "chu": "两杯茶 — hai chén trà"
+        }
+      ],
+      "cum": {
+        "杯": [
+          "两杯水",
+          "几杯"
+        ],
+        "茶": [
+          "喝茶",
+          "中国茶"
+        ]
+      },
+      "vd": {
+        "杯": [
+          [
+            "你要几杯牛奶？——两杯。",
+            "Bạn lấy mấy cốc sữa? — Hai cốc."
+          ]
+        ],
+        "茶": [
+          "请给我一杯茶吧。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "要",
+        "这个"
+      ],
+      "cum": {
+        "要": [
+          "要什么",
+          "不要"
+        ],
+        "这个": [
+          "这个人",
+          "这个多少钱"
+        ]
+      },
+      "vd": {
+        "要": [
+          "好的。您还要什么？"
+        ],
+        "这个": [
+          [
+            "这个苹果多少钱一斤？",
+            "Táo này bao nhiêu tiền một cân?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "面包",
+        "鸡蛋"
+      ],
+      "anh": [
+        {
+          "anh": "banh-mi",
+          "chu": "面包 — ổ bánh mì"
+        },
+        {
+          "anh": "trung",
+          "chu": "鸡蛋 — quả trứng gà"
+        }
+      ],
+      "cum": {
+        "面包": [
+          "买面包",
+          "一个面包"
+        ],
+        "鸡蛋": [
+          "吃鸡蛋",
+          "一个鸡蛋"
+        ]
+      },
+      "vd": {
+        "面包": [
+          [
+            "这家店的面包很好吃。",
+            "Bánh mì của tiệm này rất ngon."
+          ]
+        ],
+        "鸡蛋": [
+          [
+            "早上我吃两个鸡蛋。",
+            "Buổi sáng mình ăn hai quả trứng."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "早饭"
+      ],
+      "anh": [
+        {
+          "anh": "bua-sang",
+          "chu": "早饭 — đĩa bữa sáng"
+        }
+      ],
+      "cum": {
+        "早饭": [
+          "吃早饭",
+          "在家吃早饭"
+        ]
+      },
+      "vd": {
+        "早饭": [
+          "我还没吃早饭，再要这个面包和鸡蛋吧。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "饺子",
+        "一半"
+      ],
+      "anh": [
+        {
+          "anh": "/images/truc-quan/hsk1v3/bai-5/sui-cao.webp",
+          "chu": "饺子 — sủi cảo"
+        },
+        {
+          "anh": "mot-nua",
+          "chu": "一半 — nửa quả cam"
+        }
+      ],
+      "cum": {
+        "饺子": [
+          "吃饺子",
+          "做饺子"
+        ],
+        "一半": [
+          "吃一半",
+          "一半的钱"
+        ]
+      },
+      "vd": {
+        "饺子": [
+          "我要一斤饺子。"
+        ],
+        "一半": [
+          "四十个太多了，我要一半吧。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "白家月",
+        "王老师"
+      ],
+      [
+        "服务员",
+        "王一雪"
+      ],
+      [
+        "服务员",
+        "刘明"
+      ]
+    ],
+    "anh": [
+      {
+        "anh": "/images/truc-quan/hsk1v3/bai-3/goi-dien.webp",
+        "chu": "你可以打电话问一下。"
+      },
+      null,
+      null
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "banh-mi",
+      "tacPham": "Vegan no-knead whole wheat bread loaf, September 2010",
+      "tacGia": "Veganbaking.net",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=20031188"
+    },
+    {
+      "anh": "tra",
+      "tacPham": "Tai Won Mein restaurant Chinese tea Greenwich Church Street, Greenwich London England",
+      "tacGia": "Acabashi",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=186703721"
+    },
+    {
+      "anh": "mot-nua",
+      "tacPham": "Blood orange - 24896639590",
+      "tacGia": "Rillke",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=47111243"
+    },
+    {
+      "anh": "trung",
+      "tacPham": "Chicken egg 2009-06-04",
+      "tacGia": "Sun Ladder",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=6941472"
+    },
+    {
+      "anh": "/images/truc-quan/hsk1v3/bai-3/goi-dien.webp",
+      "tacPham": "Hand-smartphone-technology-calling",
+      "tacGia": "Không rõ tác giả",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=41823380"
+    },
+    {
+      "anh": "phuc-vu",
+      "tacPham": "Serving coffee in a cafe during the morning hours with a waiter carrying a tray of drinks for customers",
+      "tacGia": "Shixart1985",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=189498721"
+    },
+    {
+      "anh": "bua-sang",
+      "tacPham": "Liat Portal for Foodie Disorder - Israeli breakfast plate with fried egg and avocado",
+      "tacGia": "HaJunkiyada",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=183292413"
+    },
+    {
+      "anh": "/images/truc-quan/hsk1v3/bai-5/sui-cao.webp",
+      "tacPham": "Jiaozi GS CN",
+      "tacGia": "Emcc83",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=102442263"
+    }
+  ]
+}

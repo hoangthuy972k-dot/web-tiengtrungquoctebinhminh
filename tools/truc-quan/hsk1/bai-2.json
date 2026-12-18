@@ -1,0 +1,129 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ hợp với ảnh đó.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Đúng hết! Cảm ơn, tạm biệt — em nói được rồi!",
+    "mon": [
+      {
+        "anh": "xiexie",
+        "ten": "谢谢",
+        "giai": "Được tặng một hộp quà thì nói 谢谢 xièxie: cảm ơn."
+      },
+      {
+        "anh": "bu",
+        "ten": "不",
+        "giai": "Biển có vòng tròn đỏ gạch chéo bàn tay: “không được giữ cửa” — 不 bù nghĩa là không, đừng."
+      },
+      {
+        "anh": "zaijian",
+        "ten": "再见",
+        "giai": "Con tàu rời bến — lúc chia tay người ta vẫy tay nói 再见 zàijiàn: tạm biệt."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "谢谢",
+        "不客气"
+      ],
+      "anh": [
+        {
+          "anh": "xiexie",
+          "chu": "谢谢！— 不客气！"
+        }
+      ],
+      "cum": {
+        "谢谢": [
+          "谢谢你",
+          "谢谢您"
+        ]
+      },
+      "vd": {
+        "谢谢": [
+          "谢谢你！",
+          [
+            "谢谢你们！",
+            "Cảm ơn các bạn!"
+          ]
+        ],
+        "不客气": [
+          "谢谢你！不客气！"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "不",
+        "再见"
+      ],
+      "anh": [
+        {
+          "anh": "bu",
+          "chu": "不 — không, đừng"
+        },
+        {
+          "anh": "zaijian",
+          "chu": "再见！"
+        }
+      ],
+      "cum": {
+        "不": [
+          "不好"
+        ]
+      },
+      "vd": {
+        "不": [
+          "不谢！"
+        ],
+        "再见": [
+          "谢谢，再见！"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "朋友",
+        "学生"
+      ],
+      [
+        "学生",
+        "老师"
+      ],
+      [
+        "老师",
+        "同学们"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "xiexie",
+      "tacPham": "Birthday Gift",
+      "tacGia": "Porapak Apichodilok",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://stocksnap.io/photo/birthday-gift-P36YO6TM0I"
+    },
+    {
+      "anh": "bu",
+      "tacPham": "No Holding Doors Open II",
+      "tacGia": "Mark Morgan Trinidad B",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://www.flickr.com/photos/46102325@N06/53855825037"
+    },
+    {
+      "anh": "zaijian",
+      "tacPham": "A wave goodbye",
+      "tacGia": "Cityswift - Ireland",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://www.flickr.com/photos/48770310@N05/52280615693"
+    }
+  ]
+}

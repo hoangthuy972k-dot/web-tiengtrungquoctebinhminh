@@ -1,0 +1,521 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ hợp với ảnh đó.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Đúng hết! Em nhớ từ mới nhanh quá!",
+    "mon": [
+      {
+        "anh": "tau-hoa",
+        "ten": "火车",
+        "giai": "Đoàn tàu cao tốc đỗ ở sân ga — 火车 huǒchē: tàu hoả (坐火车: đi tàu)."
+      },
+      {
+        "anh": "/images/truc-quan/hsk1v3/bai-3/chu-han.webp",
+        "ten": "汉字",
+        "giai": "Những chữ Hán viết bằng bút lông — 汉字 Hànzì: chữ Hán."
+      },
+      {
+        "anh": "tai-nghe",
+        "ten": "听",
+        "giai": "Chiếc tai nghe — dùng để 听 tīng: nghe (听歌: nghe nhạc)."
+      },
+      {
+        "anh": "/images/truc-quan/hsk1v3/bai-8/truong.webp",
+        "ten": "中学",
+        "giai": "Sân và toà nhà trường học — 中学 zhōngxué: trường trung học."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "上",
+        "火车"
+      ],
+      "anh": [
+        {
+          "anh": "tau-hoa",
+          "chu": "上火车 — lên tàu"
+        }
+      ],
+      "cum": {
+        "上": [
+          "上车",
+          "上火车"
+        ],
+        "火车": [
+          "坐火车",
+          "火车上"
+        ]
+      },
+      "vd": {
+        "上": [
+          "你们上火车后看见王老师了吗？"
+        ],
+        "火车": [
+          [
+            "我们坐火车去西安吧。",
+            "Chúng mình đi tàu hoả đến Tây An nhé."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "中午",
+        "开"
+      ],
+      "cum": {
+        "中午": [
+          "今天中午",
+          "中午回家"
+        ],
+        "开": [
+          "几点开",
+          "开火车"
+        ]
+      },
+      "vd": {
+        "中午": [
+          "中午车开后，有些人在看书，有些人睡觉了。"
+        ],
+        "开": [
+          [
+            "火车几点开？——下午两点。",
+            "Tàu mấy giờ chạy? — 2 giờ chiều."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "有些",
+        "有的"
+      ],
+      "cum": {
+        "有些": [
+          "有些人",
+          "有些东西"
+        ],
+        "有的": [
+          "有的人",
+          "有的学生"
+        ]
+      },
+      "vd": {
+        "有些": [
+          [
+            "有些水果很贵，有些很便宜。",
+            "Có loại hoa quả rất đắt, có loại rất rẻ."
+          ]
+        ],
+        "有的": [
+          "有的人在看书，有的人睡觉了。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "了"
+      ],
+      "cum": {
+        "了": [
+          "火车开了",
+          "写了"
+        ]
+      },
+      "vd": {
+        "了": [
+          "我看了一个电影。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "写",
+        "字"
+      ],
+      "anh": [
+        {
+          "anh": "viet-chu",
+          "chu": "写字 — viết chữ bằng bút lông"
+        }
+      ],
+      "cum": {
+        "写": [
+          "写名字",
+          "会写"
+        ],
+        "字": [
+          "这个字",
+          "写字"
+        ]
+      },
+      "vd": {
+        "写": [
+          [
+            "请你写一下你的名字。",
+            "Bạn hãy viết tên của mình nhé."
+          ]
+        ],
+        "字": [
+          "我会写这些字了，您看！"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "汉语",
+        "汉字"
+      ],
+      "anh": [
+        {
+          "anh": "/images/truc-quan/hsk1v3/bai-3/chu-han.webp",
+          "chu": "汉字 — chữ Hán"
+        }
+      ],
+      "cum": {
+        "汉语": [
+          "学汉语",
+          "汉语老师"
+        ],
+        "汉字": [
+          "写汉字",
+          "很多汉字"
+        ]
+      },
+      "vd": {
+        "汉语": [
+          "你们会说汉语了，也会写汉字了吗？"
+        ],
+        "汉字": [
+          [
+            "我想学写汉字。",
+            "Mình muốn học viết chữ Hán."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "听",
+        "听见"
+      ],
+      "anh": [
+        {
+          "anh": "tai-nghe",
+          "chu": "听歌 — nghe nhạc bằng tai nghe"
+        }
+      ],
+      "cum": {
+        "听": [
+          "听歌",
+          "听老师说"
+        ],
+        "听见": [
+          "没听见",
+          "听见了"
+        ]
+      },
+      "vd": {
+        "听": [
+          "请听老师的问题。"
+        ],
+        "听见": [
+          [
+            "你听见妈妈说话了吗？",
+            "Bạn có nghe thấy mẹ nói gì không?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "不要",
+        "说话"
+      ],
+      "cum": {
+        "不要": [
+          "不要说话",
+          "不要问"
+        ],
+        "说话": [
+          "和朋友说话",
+          "喜欢说话"
+        ]
+      },
+      "vd": {
+        "不要": [
+          [
+            "上课的时候不要看手机。",
+            "Trong giờ học đừng xem điện thoại."
+          ]
+        ],
+        "说话": [
+          "请大家不要说话！"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "都",
+        "哪些"
+      ],
+      "cum": {
+        "都": [
+          "都是",
+          "都会写"
+        ],
+        "哪些": [
+          "哪些人",
+          "哪些东西"
+        ]
+      },
+      "vd": {
+        "都": [
+          "我们都会写了。"
+        ],
+        "哪些": [
+          "你们都会写哪些汉字了？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "明年",
+        "上学"
+      ],
+      "cum": {
+        "明年": [
+          "明年去中国",
+          "明年上大学"
+        ],
+        "上学": [
+          "去上学",
+          "几点上学"
+        ]
+      },
+      "vd": {
+        "明年": [
+          "明年女儿上中学。"
+        ],
+        "上学": [
+          "上学后，他们都忙了。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "中学",
+        "小学"
+      ],
+      "anh": [
+        {
+          "anh": "/images/truc-quan/hsk1v3/bai-8/truong.webp",
+          "chu": "上中学 — vào trung học"
+        }
+      ],
+      "cum": {
+        "中学": [
+          "上中学",
+          "中学的老师"
+        ],
+        "小学": [
+          "上小学",
+          "小学的老师"
+        ]
+      },
+      "vd": {
+        "中学": [
+          [
+            "我姐姐是中学老师。",
+            "Chị mình là giáo viên trung học."
+          ]
+        ],
+        "小学": [
+          "儿子也上小学了。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "中学生",
+        "小学生"
+      ],
+      "cum": {
+        "中学生": [
+          "是中学生",
+          "很多中学生"
+        ],
+        "小学生": [
+          "那些小学生",
+          "小学生的书"
+        ]
+      },
+      "vd": {
+        "中学生": [
+          "我们家有了一个中学生。"
+        ],
+        "小学生": [
+          "还有了一个小学生。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "他们",
+        "她们"
+      ],
+      "cum": {
+        "他们": [
+          [
+            "问他们",
+            "hỏi họ"
+          ],
+          [
+            "给他们打电话",
+            "gọi điện cho họ"
+          ]
+        ],
+        "她们": [
+          [
+            "和她们",
+            "cùng các cô ấy"
+          ],
+          [
+            "给她们",
+            "cho các cô ấy"
+          ]
+        ]
+      },
+      "vd": {
+        "他们": [
+          [
+            "他们是我的同学。",
+            "Họ là bạn học của mình."
+          ]
+        ],
+        "她们": [
+          "她们都是小学生。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "它们"
+      ],
+      "cum": {
+        "它们": [
+          "喜欢它们"
+        ]
+      },
+      "vd": {
+        "它们": [
+          "它们都在桌子上。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "晚"
+      ],
+      "anh": [
+        {
+          "anh": "/images/truc-quan/hsk1v3/bai-7/dem.webp",
+          "chu": "很晚了 — đã khuya"
+        }
+      ],
+      "cum": {
+        "晚": [
+          "很晚",
+          "太晚了"
+        ]
+      },
+      "vd": {
+        "晚": [
+          "太晚了，睡觉吧。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "白家月",
+        "陈天中"
+      ],
+      [
+        "王老师",
+        "同学们",
+        "陈天中"
+      ],
+      [
+        "刘明",
+        "王一雪"
+      ]
+    ],
+    "anh": [
+      {
+        "anh": "tau-hoa",
+        "chu": "你们上火车后看见王老师了吗？"
+      },
+      {
+        "anh": "viet-chu",
+        "chu": "你们都会写哪些汉字了？"
+      },
+      null
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "tau-hoa",
+      "tacPham": "20260517-China Railway High Speed op station in Shanghai (55309467886)",
+      "tacGia": "risastla",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=193633226"
+    },
+    {
+      "anh": "/images/truc-quan/hsk1v3/bai-3/chu-han.webp",
+      "tacPham": "HK 中環 Central 香港大會堂 City Hall high block Exhibition Gallery Chinese Calligraphy painting art November 2020 SS2 07",
+      "tacGia": "Menayi Angsahua NOVAS",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=97086324"
+    },
+    {
+      "anh": "tai-nghe",
+      "tacPham": "Audio Technica ATH-M50 Headphones",
+      "tacGia": "Fletcher6",
+      "giayPhep": "CC BY 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=39415848"
+    },
+    {
+      "anh": "/images/truc-quan/hsk1v3/bai-8/truong.webp",
+      "tacPham": "QsicHENGDUBldg",
+      "tacGia": "WhisperToMe",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=43894533"
+    },
+    {
+      "anh": "viet-chu",
+      "tacPham": "Japanese calligraphy in action 01",
+      "tacGia": "Douglas Perkins",
+      "giayPhep": "CC BY 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=46049787"
+    },
+    {
+      "anh": "/images/truc-quan/hsk1v3/bai-7/dem.webp",
+      "tacPham": "Pudong Shanghai Night Skyline Jan 2018",
+      "tacGia": "David Stanley from Nanaimo, Canada",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=71501706"
+    }
+  ]
+}

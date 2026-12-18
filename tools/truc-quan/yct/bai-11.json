@@ -1,0 +1,276 @@
+{
+  "khoiDong": {
+    "de": "Ăn gì, uống gì nào? Con nhìn từng món rồi chọn tên đúng nhé.",
+    "goiY": "chọn tên món ăn",
+    "nhanTen": "Món",
+    "khen": "🎉 Giỏi quá! Con gọi đúng tên hết các món rồi!",
+    "mon": [
+      {
+        "anh": "com",
+        "ten": "米饭",
+        "giai": "Bát cơm trắng thơm phức — 米饭 mǐfàn là cơm."
+      },
+      {
+        "anh": "mi",
+        "ten": "面条",
+        "giai": "Những sợi mì dài trong bát — 面条 miàntiáo là mì."
+      },
+      {
+        "anh": "sua",
+        "ten": "牛奶",
+        "giai": "Cốc sữa trắng — 牛奶 niúnǎi là sữa."
+      },
+      {
+        "anh": "/images/truc-quan/yct/bai-1/ba-qua-tao.webp",
+        "ten": "苹果",
+        "giai": "Ba quả táo hồng — 苹果 píngguǒ là quả táo."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "米饭",
+        "面条"
+      ],
+      "anh": [
+        {
+          "anh": "com",
+          "chu": "米饭 — cơm"
+        },
+        {
+          "anh": "mi",
+          "chu": "面条 — mì"
+        }
+      ],
+      "cum": {
+        "米饭": [
+          [
+            "吃米饭",
+            "ăn cơm"
+          ]
+        ]
+      },
+      "vd": {
+        "米饭": [
+          "我爱吃米饭。"
+        ],
+        "面条": [
+          "你吃面条吗？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "苹果",
+        "蛋糕"
+      ],
+      "anh": [
+        {
+          "anh": "/images/truc-quan/yct/bai-1/ba-qua-tao.webp",
+          "chu": "苹果 — quả táo"
+        },
+        {
+          "anh": "/images/truc-quan/yct/bai-5/banh-nen.webp",
+          "chu": "蛋糕 — bánh kem"
+        }
+      ],
+      "cum": {
+        "苹果": [
+          [
+            "大苹果",
+            "quả táo to"
+          ]
+        ],
+        "蛋糕": [
+          [
+            "生日蛋糕",
+            "bánh sinh nhật"
+          ]
+        ]
+      },
+      "vd": {
+        "苹果": [
+          [
+            "苹果真好吃！",
+            "Táo ngon thật!"
+          ]
+        ],
+        "蛋糕": [
+          "这个蛋糕太大了！"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "牛奶",
+        "水"
+      ],
+      "anh": [
+        {
+          "anh": "sua",
+          "chu": "牛奶 — sữa"
+        },
+        {
+          "anh": "nuoc",
+          "chu": "水 — nước"
+        }
+      ],
+      "cum": {
+        "牛奶": [
+          [
+            "喝牛奶",
+            "uống sữa"
+          ]
+        ]
+      },
+      "vd": {
+        "牛奶": [
+          "早上我喝牛奶。"
+        ],
+        "水": [
+          "我喜欢喝水。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "吃",
+        "喝"
+      ],
+      "anh": [
+        {
+          "anh": "meo-an-ca",
+          "chu": "吃 — mèo ăn cá"
+        },
+        {
+          "anh": "cho-uong-nuoc",
+          "chu": "喝 — chó uống nước"
+        }
+      ],
+      "cum": {
+        "吃": [
+          [
+            "好吃",
+            "ngon (món ăn)"
+          ]
+        ],
+        "喝": [
+          [
+            "好喝",
+            "ngon (đồ uống)"
+          ]
+        ]
+      },
+      "vd": {
+        "吃": [
+          "猫吃鱼。"
+        ],
+        "喝": [
+          "小狗喝水。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "爱"
+      ],
+      "cum": {
+        "爱": [
+          [
+            "爱吃",
+            "rất thích ăn"
+          ]
+        ]
+      },
+      "vd": {
+        "爱": [
+          "我爱妈妈。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "乐乐",
+        "明明"
+      ],
+      [
+        "甜甜",
+        "乐乐"
+      ],
+      [
+        "明明",
+        "甜甜"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "com",
+      "tacPham": "Bowl of white rice 01",
+      "tacGia": "Douglas Perkins",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=46049805"
+    },
+    {
+      "anh": "mi",
+      "tacPham": "Udon noodle Bowl (Nongshim) 20210701 003",
+      "tacGia": "Mobius6",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=107423546"
+    },
+    {
+      "anh": "sua",
+      "tacPham": "Glass of milk",
+      "tacGia": "Santeri Viinamäki",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=54154543"
+    },
+    {
+      "anh": "/images/truc-quan/yct/bai-1/ba-qua-tao.webp",
+      "tacPham": "Pink Lady apples",
+      "tacGia": "Zozza",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=1974319"
+    },
+    {
+      "anh": "/images/truc-quan/yct/bai-5/banh-nen.webp",
+      "tacPham": "Creative Commons Birthday Cake and Candles (4825652728)",
+      "tacGia": "Pink Sherbet Photography from USA",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=37312532"
+    },
+    {
+      "anh": "nuoc",
+      "tacPham": "Glass-of-water",
+      "tacGia": "Derek Jensen (Tysto)",
+      "giayPhep": "Public domain",
+      "giayPhepUrl": "",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=454125"
+    },
+    {
+      "anh": "meo-an-ca",
+      "tacPham": "Cats eating fish 02",
+      "tacGia": "FBenjr123",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=113347995"
+    },
+    {
+      "anh": "cho-uong-nuoc",
+      "tacPham": "Beagle puppy drinking water from a bowl",
+      "tacGia": "Slyronit",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=156624320"
+    }
+  ]
+}

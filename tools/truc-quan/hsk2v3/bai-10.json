@@ -1,0 +1,288 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Sách vở bút đủ cả — sẵn sàng đi thi!",
+    "mon": [
+      {
+        "anh": "cua",
+        "ten": "门",
+        "giai": "Cánh cửa gỗ đang đóng — 门 mén là cửa (开门 / 门口 / 门后面)."
+      },
+      {
+        "anh": "vo",
+        "ten": "本子",
+        "giai": "Quyển vở mở ra để viết — 本子 běnzi (在本子上写: viết vào vở)."
+      },
+      {
+        "anh": "but",
+        "ten": "笔",
+        "giai": "Cây bút để viết chữ — 笔 bǐ (一支笔)."
+      },
+      {
+        "anh": "bai-thi",
+        "ten": "考试",
+        "giai": "Tờ đề có các câu hỏi, cầm bút điền đáp án — đang 考试 kǎoshì (thi, kiểm tra)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "本子",
+        "笔"
+      ],
+      "anh": [
+        {
+          "anh": "vo",
+          "chu": "本子 — quyển vở"
+        },
+        {
+          "anh": "but",
+          "chu": "笔 — cây bút"
+        }
+      ],
+      "cum": {
+        "本子": [
+          "买本子",
+          "在本子上写"
+        ],
+        "笔": [
+          "用笔写",
+          "我的笔"
+        ]
+      },
+      "vd": {
+        "本子": [
+          "你的本子呢？本子上做错的题也要看一看。"
+        ],
+        "笔": [
+          "书在床上，笔在桌子上。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "门",
+        "后面"
+      ],
+      "anh": [
+        {
+          "anh": "cua",
+          "chu": "门 — cánh cửa"
+        }
+      ],
+      "cum": {
+        "门": [
+          "打开门",
+          "教室的门"
+        ],
+        "后面": [
+          "学校后面",
+          "在后面"
+        ]
+      },
+      "vd": {
+        "门": [
+          "书包在门后面。"
+        ],
+        "后面": [
+          "我们公司后面有一个商店。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "考试",
+        "考"
+      ],
+      "anh": [
+        {
+          "anh": "bai-thi",
+          "chu": "考试 — làm bài thi"
+        }
+      ],
+      "cum": {
+        "考试": [
+          "准备考试",
+          "考完试"
+        ],
+        "考": [
+          "考得很好",
+          "考大学"
+        ]
+      },
+      "vd": {
+        "考试": [
+          "我们下星期就要考试了。"
+        ],
+        "考": [
+          "今天考试考得怎么样？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "词",
+        "题"
+      ],
+      "cum": {
+        "词": [
+          "新词",
+          "词的意思"
+        ],
+        "题": [
+          "做题",
+          "做错题"
+        ]
+      },
+      "vd": {
+        "词": [
+          "这些词的意思我都懂了。"
+        ],
+        "题": [
+          "妈妈让我看书、看做错的题。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "开学",
+        "快要"
+      ],
+      "cum": {
+        "开学": [
+          "快要开学了",
+          "九月开学"
+        ],
+        "快要": [
+          "快要考试了",
+          "快要到了"
+        ]
+      },
+      "vd": {
+        "开学": [
+          "小明，你们明天开学，你准备好了吗？"
+        ],
+        "快要": [
+          "饭菜快要做好了。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "错",
+        "还是"
+      ],
+      "cum": {
+        "错": [
+          "写错了",
+          "做错题"
+        ],
+        "还是": [
+          "考试还是休息"
+        ]
+      },
+      "vd": {
+        "错": [
+          "这个字写错了，左边是“口”，不是“日”。"
+        ],
+        "还是": [
+          [
+            "你想喝咖啡还是喝奶茶？",
+            "Bạn muốn uống cà phê hay trà sữa?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "帮",
+        "笑"
+      ],
+      "cum": {
+        "帮": [
+          "帮我",
+          "帮你做"
+        ],
+        "笑": [
+          "高兴地笑",
+          "笑着说"
+        ]
+      },
+      "vd": {
+        "帮": [
+          "你能帮我叫一下白家月吗？"
+        ],
+        "笑": [
+          "看到生日礼物，儿子高兴地笑了。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "刘明",
+        "刘小明"
+      ],
+      [
+        "王一雪",
+        "刘小雪"
+      ],
+      [
+        "王一雪",
+        "刘小雪",
+        "刘小明"
+      ],
+      [
+        "刘小雪"
+      ]
+    ],
+    "anh": [
+      null,
+      null,
+      null,
+      {
+        "anh": "but",
+        "chu": "Bố chuẩn bị sách vở, bút cho em trai"
+      }
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "cua",
+      "tacPham": "200 years ancient wooden door of Tajhat Landlord's Palace",
+      "tacGia": "Sd Raihan",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=87549987"
+    },
+    {
+      "anh": "vo",
+      "tacPham": "Moleskine ruled notebook, inside view",
+      "tacGia": "Sembazuru",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=90108"
+    },
+    {
+      "anh": "but",
+      "tacPham": "Gel pen versus ballpoint pen",
+      "tacGia": "Intellectualrunoff",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=108133772"
+    },
+    {
+      "anh": "bai-thi",
+      "tacPham": "Hand-writing-exam-classroom",
+      "tacGia": "Alison wood",
+      "giayPhep": "CC BY 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=31443109"
+    }
+  ]
+}

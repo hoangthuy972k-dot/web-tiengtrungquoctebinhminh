@@ -4450,11 +4450,11 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "李文",
-    "anh": "/images/hsk4v3/nv/liwen.webp"
+    "anh": "/images/nhan-vat/liwen.svg"
    },
    {
     "ten": "白家月",
-    "anh": "/images/hsk4v3/nv/bai.webp"
+    "anh": "/images/nhan-vat/bai.svg"
    }
   ],
   "preQuiz": [
@@ -4524,11 +4524,11 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "王一雪",
-    "anh": "/images/hsk4v3/nv/yixue.webp"
+    "anh": "/images/nhan-vat/yixue.svg"
    },
    {
     "ten": "刘明",
-    "anh": "/images/hsk4v3/nv/liuming.webp"
+    "anh": "/images/nhan-vat/liuming.svg"
    }
   ],
   "preQuiz": [
@@ -4598,7 +4598,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -4669,7 +4669,7 @@ var dialogData = [
   "nguoi": [
    {
     "ten": "小语",
-    "anh": "/images/hsk4v3/nv/xiaoyu.webp"
+    "anh": "/images/nhan-vat/xiaoyu.svg"
    }
   ],
   "preQuiz": [
@@ -5662,4 +5662,1566 @@ var writingData = {
   "zh": "在我看来，友情是人生中最美好的东西之一。我和小美是在大学里认识的。刚认识不久，我对她印象就非常好：人很实在，性格阳光，做事也很负责。尽管我们性格不同，她喜欢热闹，我喜欢安静，但是我们有很多共同爱好，都喜欢看书和旅游。有一次我生病了，我不说她也知道我不舒服，每天给我送饭，还帮我复习，我特别感动。从此，我们成了最好的朋友。毕业后，我们去了不同的城市工作，见面的机会少了，不过我们从来没有失去联系，常常在网上聊天儿。我觉得好的友情需要相互理解、相互支持，要多关注对方的感受，尤其是在对方遇到困难的时候。遇见她，我觉得很幸运。",
   "py": "Zài wǒ kànlái, yǒuqíng shì rénshēng zhōng zuì měihǎo de dōngxi zhīyī. Wǒ hé Xiǎoměi shì zài dàxué lǐ rènshi de. Gāng rènshi bùjiǔ, wǒ duì tā yìnxiàng jiù fēicháng hǎo: rén hěn shízài, xìnggé yángguāng, zuòshì yě hěn fùzé. Jǐnguǎn wǒmen xìnggé bùtóng, tā xǐhuan rènao, wǒ xǐhuan ānjìng, dànshì wǒmen yǒu hěn duō gòngtóng àihào, dōu xǐhuan kànshū hé lǚyóu. Yǒu yí cì wǒ shēngbìng le, wǒ bù shuō tā yě zhīdao wǒ bù shūfu, měitiān gěi wǒ sòng fàn, hái bāng wǒ fùxí, wǒ tèbié gǎndòng. Cóngcǐ, wǒmen chéng le zuìhǎo de péngyou. Bìyè hòu, wǒmen qù le bùtóng de chéngshì gōngzuò, jiànmiàn de jīhuì shǎo le, búguò wǒmen cónglái méiyǒu shīqù liánxì, chángcháng zài wǎngshang liáotiānr. Wǒ juéde hǎo de yǒuqíng xūyào xiānghù lǐjiě, xiānghù zhīchí, yào duō guānzhù duìfāng de gǎnshòu, yóuqí shì zài duìfāng yùdào kùnnan de shíhou. Yùjiàn tā, wǒ juéde hěn xìngyùn."
  }
+};
+var trucQuanData = {
+ "anhMo": {
+  "src": "/images/hsk4v3/bai-9/anh/socola.webp",
+  "w": 720,
+  "h": 540,
+  "chu": "Bài 9: Sinh nhật Gia Nguyệt, Lý Văn tặng hoa và 巧克力 — “细心又浪漫”. Dương Đồng Lạc nhờ tình bạn đồng nghiệp mà gặp được 爱情 của đời mình. Với em, điều gì làm nên một tình bạn đẹp?",
+  "zh": "浪漫",
+  "py": "làngmàn",
+  "vn": "lãng mạn"
+ },
+ "khoiDong": {
+  "de": "Nhìn 4 ảnh, ghép mỗi ảnh với TỪ MỚI đúng và phần GHÉP THÀNH CỤM với nó (vd 一盒 + 巧克力 = một hộp sô-cô-la). Chạm một thẻ bên dưới rồi chạm vào ảnh (hoặc chạm ảnh trước).",
+  "vi": [
+   {
+    "zh": "一盒",
+    "py": "yì hé",
+    "vn": "một hộp"
+   },
+   {
+    "zh": "你生日快乐",
+    "py": "nǐ shēngrì kuàilè",
+    "vn": "bạn sinh nhật vui vẻ"
+   },
+   {
+    "zh": "的爱情",
+    "py": "de àiqíng",
+    "vn": "tình yêu …"
+   },
+   {
+    "zh": "很好",
+    "py": "hěn hǎo",
+    "vn": "rất đẹp"
+   }
+  ],
+  "nhanTen": "Từ mới",
+  "nhanVi": "Ghép thành cụm",
+  "khen": "🎉 Đúng hết! Em thật là “细心又浪漫”.",
+  "mon": [
+   {
+    "src": "/images/hsk4v3/bai-9/anh/socola.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "巧克力",
+    "py": "qiǎokèlì",
+    "vn": "sô-cô-la",
+    "vi": [
+     "一盒"
+    ],
+    "giai": "Hộp sô-cô-la — món quà quen thuộc ngày lễ tình nhân: 送女朋友一盒巧克力."
+   },
+   {
+    "src": "/images/hsk4v3/bai-9/anh/banh-sinh-nhat.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "祝",
+    "py": "zhù",
+    "vn": "chúc",
+    "vi": [
+     "你生日快乐"
+    ],
+    "giai": "Bánh sinh nhật thắp nến — câu chúc: 祝你生日快乐！(Lý Văn nói câu này khi tặng quà Gia Nguyệt)."
+   },
+   {
+    "src": "/images/hsk4v3/bai-9/anh/nhan-cuoi.webp",
+    "w": 720,
+    "h": 540,
+    "chu": "",
+    "ten": "浪漫",
+    "py": "làngmàn",
+    "vn": "lãng mạn",
+    "vi": [
+     "的爱情"
+    ],
+    "giai": "Nhẫn cưới bên hoa hồng — biểu tượng của tình yêu lãng mạn: 浪漫的爱情."
+   },
+   {
+    "src": "/images/hsk4v3/bai-9/anh/nang.webp",
+    "w": 640,
+    "h": 480,
+    "chu": "",
+    "ten": "阳光",
+    "py": "yángguāng",
+    "vn": "tươi sáng, lạc quan, năng động; ánh nắng",
+    "vi": [
+     "很好"
+    ],
+    "giai": "Nắng xuyên qua tán cây: 阳光很好. 阳光 còn tả người “tươi sáng”: 性格阳光."
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-9/anh/socola.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "一盒巧克力 · một hộp sô-cô-la"
+    }
+   ],
+   "tu": [
+    {
+     "i": 1,
+     "zh": "巧克力",
+     "py": "qiǎokèlì",
+     "pos": "Danh từ",
+     "vn": "sô-cô-la",
+     "hv": "xảo khắc lực",
+     "cum": [
+      {
+       "zh": "一盒巧克力",
+       "py": "yì hé qiǎokèlì",
+       "vn": "một hộp sô-cô-la"
+      },
+      {
+       "zh": "巧克力蛋糕",
+       "py": "qiǎokèlì dàngāo",
+       "vn": "bánh kem sô-cô-la"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "情人节那天，他送了女朋友一盒巧克力。",
+       "py": "Qíng rén jié nàtiān, tā sòng le nǚpéngyou yì hé qiǎokèlì.",
+       "vn": "Hôm lễ tình nhân, anh ấy tặng bạn gái một hộp sô-cô-la."
+      },
+      {
+       "zh": "我妹妹最爱吃巧克力蛋糕。",
+       "py": "Wǒ mèimei zuì ài chī qiǎokèlì dàngāo.",
+       "vn": "Em gái tôi thích ăn bánh kem sô-cô-la nhất."
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "zh": "浪漫",
+     "py": "làngmàn",
+     "pos": "Tính từ",
+     "vn": "lãng mạn",
+     "hv": "lãng mạn",
+     "cum": [
+      {
+       "zh": "很浪漫",
+       "py": "hěn làngmàn",
+       "vn": "rất lãng mạn"
+      },
+      {
+       "zh": "浪漫的爱情",
+       "py": "làngmàn de àiqíng",
+       "vn": "tình yêu lãng mạn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "在海边看日落，既浪漫又舒服。",
+       "py": "Zài hǎibiān kàn rì luò, jì làngmàn yòu shūfu.",
+       "vn": "Ngắm hoàng hôn bên bờ biển vừa lãng mạn vừa dễ chịu."
+      },
+      {
+       "zh": "结婚十年了，他还常常给妻子准备浪漫的晚餐。",
+       "py": "Jiéhūn shí nián le, tā hái chángcháng gěi qīzi zhǔnbèi làngmàn de wǎncān.",
+       "vn": "Cưới nhau mười năm rồi, anh ấy vẫn thường chuẩn bị bữa tối lãng mạn cho vợ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-9/anh/banh-sinh-nhat.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "祝你生日快乐 · chúc mừng sinh nhật"
+    }
+   ],
+   "tu": [
+    {
+     "i": 0,
+     "zh": "祝",
+     "py": "zhù",
+     "pos": "Động từ",
+     "vn": "chúc",
+     "hv": "chúc",
+     "cum": [
+      {
+       "zh": "祝你成功",
+       "py": "zhù nǐ chénggōng",
+       "vn": "chúc bạn thành công"
+      },
+      {
+       "zh": "祝他们幸福",
+       "py": "zhù tāmen xìngfú",
+       "vn": "chúc họ hạnh phúc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "祝你在新的一年里身体健康，工作顺利！",
+       "py": "Zhù nǐ zài xīn de yì nián lǐ shēntǐ jiànkāng, gōngzuò shùnlì!",
+       "vn": "Chúc bạn năm mới sức khỏe dồi dào, công việc thuận lợi!"
+      },
+      {
+       "zh": "明天你就要考试了，祝你成功！",
+       "py": "Míngtiān nǐ jiù yào kǎoshì le, zhù nǐ chénggōng!",
+       "vn": "Mai bạn thi rồi, chúc bạn thành công!"
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "zh": "感动",
+     "py": "gǎndòng",
+     "pos": "Tính từ / Động từ",
+     "vn": "cảm động; làm cảm động",
+     "hv": "cảm động",
+     "cum": [
+      {
+       "zh": "好感动",
+       "py": "hǎo gǎndòng",
+       "vn": "cảm động quá"
+      },
+      {
+       "zh": "感动了大家",
+       "py": "gǎndòng le dàjiā",
+       "vn": "làm mọi người cảm động"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这个电影让很多人感动得哭了。",
+       "py": "Zhège diànyǐng ràng hěn duō rén gǎndòng de kū le.",
+       "vn": "Bộ phim này khiến rất nhiều người cảm động đến phát khóc."
+      },
+      {
+       "zh": "同学们给老师准备了生日礼物，老师很感动。",
+       "py": "Tóngxuémen gěi lǎoshī zhǔnbèi le shēngrì lǐwù, lǎoshī hěn gǎndòng.",
+       "vn": "Các bạn chuẩn bị quà sinh nhật cho cô giáo, cô rất cảm động."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 4,
+     "zh": "幽默",
+     "py": "yōumò",
+     "pos": "Tính từ",
+     "vn": "hài hước, dí dỏm",
+     "hv": "u mặc",
+     "cum": [
+      {
+       "zh": "很幽默",
+       "py": "hěn yōumò",
+       "vn": "rất hài hước"
+      },
+      {
+       "zh": "幽默的话",
+       "py": "yōumò de huà",
+       "vn": "câu nói dí dỏm"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我们的中文老师特别幽默，上课时大家总是笑个不停。",
+       "py": "Wǒmen de Zhōngwén lǎoshī tèbié yōumò, shàngkè shí dàjiā zǒngshì xiào gè bù tíng.",
+       "vn": "Thầy dạy tiếng Trung của chúng tôi đặc biệt hài hước, trong giờ học mọi người cười không ngớt."
+      },
+      {
+       "zh": "他说话很幽默，跟他在一起总是很开心。",
+       "py": "Tā shuōhuà hěn yōumò, gēn tā zài yìqǐ zǒngshì hěn kāixīn.",
+       "vn": "Anh ấy nói chuyện rất hài hước, ở cạnh anh ấy lúc nào cũng vui."
+      }
+     ]
+    },
+    {
+     "i": 12,
+     "zh": "性格",
+     "py": "xìnggé",
+     "pos": "Danh từ",
+     "vn": "tính cách",
+     "hv": "tính cách",
+     "cum": [
+      {
+       "zh": "性格好",
+       "py": "xìnggé hǎo",
+       "vn": "tính cách tốt"
+      },
+      {
+       "zh": "性格不同",
+       "py": "xìnggé bùtóng",
+       "vn": "tính cách khác nhau"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我和姐姐性格不一样，她喜欢安静，我喜欢热闹。",
+       "py": "Wǒ hé jiějie xìnggé bù yíyàng, tā xǐhuan ānjìng, wǒ xǐhuan rènao.",
+       "vn": "Tôi và chị gái tính cách không giống nhau, chị ấy thích yên tĩnh, tôi thích náo nhiệt."
+      },
+      {
+       "zh": "她性格好，班里的同学都愿意跟她做朋友。",
+       "py": "Tā xìnggé hǎo, bān lǐ de tóngxué dōu yuànyì gēn tā zuò péngyou.",
+       "vn": "Cô ấy tính tình tốt, các bạn trong lớp đều muốn làm bạn với cô ấy."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 5,
+     "zh": "耐心",
+     "py": "nàixīn",
+     "pos": "Tính từ / Danh từ",
+     "vn": "kiên nhẫn; sự kiên nhẫn",
+     "hv": "nại tâm",
+     "cum": [
+      {
+       "zh": "有耐心",
+       "py": "yǒu nàixīn",
+       "vn": "có kiên nhẫn"
+      },
+      {
+       "zh": "耐心地解释",
+       "py": "nàixīn de jiěshì",
+       "vn": "kiên nhẫn giải thích"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "玩拼图需要很多耐心，我玩了一会儿就玩不下去了。",
+       "py": "Wán pīn tú xūyào hěn duō nàixīn, wǒ wán le yíhuìr jiù wán bu xiàqu le.",
+       "vn": "Chơi xếp hình cần rất nhiều kiên nhẫn, tôi chơi một lúc là không chơi nổi nữa."
+      },
+      {
+       "zh": "我问了好几遍，老师还是耐心地给我解释。",
+       "py": "Wǒ wèn le hǎojǐ biàn, lǎoshī háishi nàixīn de gěi wǒ jiěshì.",
+       "vn": "Tôi hỏi mấy lần liền, thầy vẫn kiên nhẫn giải thích cho tôi."
+      }
+     ]
+    },
+    {
+     "i": 22,
+     "zh": "积极",
+     "py": "jījí",
+     "pos": "Tính từ",
+     "vn": "tích cực, hăng hái",
+     "hv": "tích cực",
+     "cum": [
+      {
+       "zh": "积极参加",
+       "py": "jījí cānjiā",
+       "vn": "hăng hái tham gia"
+      },
+      {
+       "zh": "积极回答",
+       "py": "jījí huídá",
+       "vn": "hăng hái trả lời"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "随着比赛越来越近，大家练习得越来越积极。",
+       "py": "Suízhe bǐsài yuèláiyuè jìn, dàjiā liànxí de yuèláiyuè jījí.",
+       "vn": "Cùng với trận đấu ngày càng đến gần, mọi người luyện tập ngày càng hăng hái."
+      },
+      {
+       "zh": "上课的时候，他总是积极回答问题。",
+       "py": "Shàngkè de shíhou, tā zǒngshì jījí huídá wèntí.",
+       "vn": "Trong giờ học, cậu ấy luôn hăng hái trả lời câu hỏi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 6,
+     "zh": "吸引",
+     "py": "xīyǐn",
+     "pos": "Động từ",
+     "vn": "thu hút, lôi cuốn",
+     "hv": "hấp dẫn",
+     "cum": [
+      {
+       "zh": "吸引人",
+       "py": "xīyǐn rén",
+       "vn": "thu hút người ta"
+      },
+      {
+       "zh": "吸引顾客",
+       "py": "xīyǐn gùkè",
+       "vn": "thu hút khách hàng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这家小店的咖啡又香又便宜，吸引了不少年轻人。",
+       "py": "Zhè jiā xiǎodiàn de kāfēi yòu xiāng yòu piányi, xīyǐn le bùshǎo niánqīngrén.",
+       "vn": "Cà phê của tiệm nhỏ này vừa thơm vừa rẻ, thu hút không ít người trẻ."
+      },
+      {
+       "zh": "这本书的故事很吸引人，我一天就看完了。",
+       "py": "Zhè běn shū de gùshi hěn xīyǐn rén, wǒ yì tiān jiù kànwán le.",
+       "vn": "Câu chuyện trong cuốn sách này rất cuốn hút, tôi đọc hết trong một ngày."
+      }
+     ]
+    },
+    {
+     "i": 18,
+     "zh": "印象",
+     "py": "yìnxiàng",
+     "pos": "Danh từ",
+     "vn": "ấn tượng",
+     "hv": "ấn tượng",
+     "cum": [
+      {
+       "zh": "第一印象",
+       "py": "dì yí yìnxiàng",
+       "vn": "ấn tượng đầu tiên"
+      },
+      {
+       "zh": "印象很深",
+       "py": "yìnxiàng hěn shēn",
+       "vn": "ấn tượng sâu sắc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这次旅行给我留下了很深的印象。",
+       "py": "Zhè cì lǚxíng gěi wǒ liúxià le hěn shēn de yìnxiàng.",
+       "vn": "Chuyến du lịch lần này để lại cho tôi ấn tượng rất sâu."
+      },
+      {
+       "zh": "你对新同事的第一印象怎么样？",
+       "py": "Nǐ duì xīn tóngshì de dì yí yìnxiàng zěnmeyàng?",
+       "vn": "Ấn tượng đầu tiên của bạn về đồng nghiệp mới thế nào?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 7,
+     "zh": "当时",
+     "py": "dāngshí",
+     "pos": "Danh từ",
+     "vn": "lúc đó, khi ấy",
+     "hv": "đương thời",
+     "cum": [
+      {
+       "zh": "当时的情况",
+       "py": "dāngshí de qíngkuàng",
+       "vn": "tình hình lúc đó"
+      },
+      {
+       "zh": "当时还不知道",
+       "py": "dāngshí hái bù zhīdao",
+       "vn": "lúc đó còn chưa biết"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我当时太紧张了，一句话也说不出来。",
+       "py": "Wǒ dāngshí tài jǐnzhāng le, yí jù huà yě shuō bu chūlai.",
+       "vn": "Lúc đó tôi căng thẳng quá, một câu cũng không nói ra được."
+      },
+      {
+       "zh": "我们第一次见面的时候，当时还不知道会成为好朋友。",
+       "py": "Wǒmen dì yí cì jiànmiàn de shíhou, dāngshí hái bù zhīdao huì chéngwéi hǎo péngyou.",
+       "vn": "Lần đầu gặp nhau, lúc đó chúng tôi còn chưa biết sẽ trở thành bạn thân."
+      }
+     ]
+    },
+    {
+     "i": 8,
+     "zh": "错过",
+     "py": "cuòguò",
+     "pos": "Động từ",
+     "vn": "bỏ lỡ, lỡ",
+     "hv": "thác quá",
+     "cum": [
+      {
+       "zh": "错过机会",
+       "py": "cuòguò jīhuì",
+       "vn": "bỏ lỡ cơ hội"
+      },
+      {
+       "zh": "错过时间",
+       "py": "cuòguò shíjiān",
+       "vn": "lỡ giờ"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "快走吧，再不走就来不及了，我们会错过火车的。",
+       "py": "Kuài zǒu ba, zài bù zǒu jiù láibují le, wǒmen huì cuòguò huǒchē de.",
+       "vn": "Đi nhanh thôi, không đi ngay thì không kịp, chúng ta sẽ lỡ tàu mất."
+      },
+      {
+       "zh": "这么好的机会，千万别错过。",
+       "py": "Zhème hǎo de jīhuì, qiānwàn bié cuòguò.",
+       "vn": "Cơ hội tốt như vậy, nhất định đừng bỏ lỡ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-9/anh/nhan-cuoi.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "幸福 · hạnh phúc lứa đôi"
+    }
+   ],
+   "tu": [
+    {
+     "i": 9,
+     "zh": "幸运",
+     "py": "xìngyùn",
+     "pos": "Tính từ / Danh từ",
+     "vn": "may mắn; sự may mắn",
+     "hv": "hạnh vận",
+     "cum": [
+      {
+       "zh": "很幸运",
+       "py": "hěn xìngyùn",
+       "vn": "rất may mắn"
+      },
+      {
+       "zh": "幸运的是",
+       "py": "xìngyùn de shì",
+       "vn": "điều may mắn là"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我很幸运，刚到中国就认识了几个热情的中国朋友。",
+       "py": "Wǒ hěn xìngyùn, gāng dào Zhōngguó jiù rènshi le jǐ gè rèqíng de Zhōngguó péngyou.",
+       "vn": "Tôi rất may mắn, vừa đến Trung Quốc đã quen được mấy người bạn Trung Quốc nhiệt tình."
+      },
+      {
+       "zh": "我的手机丢了，幸运的是，第二天就找到了。",
+       "py": "Wǒ de shǒujī diū le, xìngyùn de shì, dì èr tiān jiù zhǎodào le.",
+       "vn": "Điện thoại tôi bị mất, may mắn là hôm sau đã tìm thấy."
+      }
+     ]
+    },
+    {
+     "i": 10,
+     "zh": "幸福",
+     "py": "xìngfú",
+     "pos": "Tính từ / Danh từ",
+     "vn": "hạnh phúc",
+     "hv": "hạnh phúc",
+     "cum": [
+      {
+       "zh": "幸福的生活",
+       "py": "xìngfú de shēnghuó",
+       "vn": "cuộc sống hạnh phúc"
+      },
+      {
+       "zh": "越来越幸福",
+       "py": "yuèláiyuè xìngfú",
+       "vn": "ngày càng hạnh phúc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "随着生活越来越好，老人们也越来越幸福。",
+       "py": "Suízhe shēnghuó yuèláiyuè hǎo, lǎorénmen yě yuèláiyuè xìngfú.",
+       "vn": "Cùng với cuộc sống ngày càng tốt lên, người già cũng ngày càng hạnh phúc."
+      },
+      {
+       "zh": "他们结婚三十年了，一直过着幸福的生活。",
+       "py": "Tāmen jiéhūn sānshí nián le, yìzhí guò zhe xìngfú de shēnghuó.",
+       "vn": "Họ cưới nhau ba mươi năm rồi, luôn sống một cuộc sống hạnh phúc."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 11,
+     "zh": "尽管",
+     "py": "jǐnguǎn",
+     "pos": "Liên từ",
+     "vn": "mặc dù, tuy",
+     "hv": "tận quản",
+     "cum": [
+      {
+       "zh": "尽管如此",
+       "py": "jǐnguǎn rúcǐ",
+       "vn": "mặc dù vậy"
+      },
+      {
+       "zh": "尽管很累",
+       "py": "jǐnguǎn hěn lèi",
+       "vn": "mặc dù rất mệt"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "尽管外边下着大雨，可是来看比赛的人还是很多。",
+       "py": "Jǐnguǎn wàibian xià zhe dàyǔ, kěshì lái kàn bǐsài de rén háishi hěn duō.",
+       "vn": "Mặc dù bên ngoài đang mưa to nhưng người đến xem trận đấu vẫn rất đông."
+      },
+      {
+       "zh": "尽管很累，她还是把作业写完了才睡觉。",
+       "py": "Jǐnguǎn hěn lèi, tā háishi bǎ zuòyè xiěwán le cái shuìjiào.",
+       "vn": "Mặc dù rất mệt, cô ấy vẫn làm xong bài tập rồi mới đi ngủ."
+      }
+     ]
+    },
+    {
+     "i": 19,
+     "zh": "实在",
+     "py": "shízài",
+     "pos": "Tính từ / Phó từ",
+     "vn": "thật thà, chân thật; thật sự, quả thật",
+     "hv": "thực tại",
+     "cum": [
+      {
+       "zh": "人很实在",
+       "py": "rén hěn shízài",
+       "vn": "người rất thật thà"
+      },
+      {
+       "zh": "实在没办法",
+       "py": "shízài méi bànfǎ",
+       "vn": "thật sự hết cách"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这件事我实在不知道怎么办，你帮我想想办法吧。",
+       "py": "Zhè jiàn shì wǒ shízài bù zhīdao zěnmebàn, nǐ bāng wǒ xiǎngxiang bànfǎ ba.",
+       "vn": "Chuyện này tôi thật sự không biết làm thế nào, bạn nghĩ cách giúp tôi với."
+      },
+      {
+       "zh": "他这个人很实在，说过的话一定会做到。",
+       "py": "Tā zhège rén hěn shízài, shuō guò de huà yídìng huì zuòdào.",
+       "vn": "Anh ấy là người rất thật thà, đã nói là nhất định làm."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 13,
+     "zh": "共同",
+     "py": "gòngtóng",
+     "pos": "Tính từ",
+     "vn": "chung; cùng (nhau)",
+     "hv": "cộng đồng",
+     "cum": [
+      {
+       "zh": "共同爱好",
+       "py": "gòngtóng àihào",
+       "vn": "sở thích chung"
+      },
+      {
+       "zh": "共同的朋友",
+       "py": "gòngtóng de péngyou",
+       "vn": "bạn chung"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我们班同学来自不同国家，不过学中文是我们共同的目标。",
+       "py": "Wǒmen bān tóngxué láizì bùtóng guójiā, búguò xué Zhōngwén shì wǒmen gòngtóng de mùbiāo.",
+       "vn": "Bạn lớp tôi đến từ nhiều nước khác nhau, có điều học tiếng Trung là mục tiêu chung của chúng tôi."
+      },
+      {
+       "zh": "我和他是通过一个共同的朋友认识的。",
+       "py": "Wǒ hé tā shì tōngguò yí gè gòngtóng de péngyou rènshi de.",
+       "vn": "Tôi và anh ấy quen nhau qua một người bạn chung."
+      }
+     ]
+    },
+    {
+     "i": 15,
+     "zh": "相互",
+     "py": "xiānghù",
+     "pos": "Phó từ",
+     "vn": "lẫn nhau, với nhau",
+     "hv": "tương hỗ",
+     "cum": [
+      {
+       "zh": "相互帮助",
+       "py": "xiānghù bāngzhù",
+       "vn": "giúp đỡ nhau"
+      },
+      {
+       "zh": "相互理解",
+       "py": "xiānghù lǐjiě",
+       "vn": "thấu hiểu lẫn nhau"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "同学之间应该相互帮助，相互学习。",
+       "py": "Tóngxué zhījiān yīnggāi xiānghù bāngzhù, xiānghù xuéxí.",
+       "vn": "Giữa bạn học với nhau nên giúp đỡ nhau, học hỏi lẫn nhau."
+      },
+      {
+       "zh": "邻居之间相互照顾，生活会方便很多。",
+       "py": "Línjū zhījiān xiānghù zhàogu, shēnghuó huì fāngbiàn hěn duō.",
+       "vn": "Hàng xóm chăm lo cho nhau thì cuộc sống sẽ tiện hơn nhiều."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 16,
+     "zh": "理解",
+     "py": "lǐjiě",
+     "pos": "Động từ",
+     "vn": "hiểu, thấu hiểu, thông cảm",
+     "hv": "lý giải",
+     "cum": [
+      {
+       "zh": "理解别人",
+       "py": "lǐjiě biérén",
+       "vn": "thông cảm cho người khác"
+      },
+      {
+       "zh": "能理解",
+       "py": "néng lǐjiě",
+       "vn": "có thể hiểu"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "你的心情我很理解，不过别太难过了。",
+       "py": "Nǐ de xīnqíng wǒ hěn lǐjiě, búguò bié tài nánguò le.",
+       "vn": "Tâm trạng của bạn tôi rất hiểu, có điều đừng buồn quá."
+      },
+      {
+       "zh": "这句话的意思我不太理解，您能再讲一下吗？",
+       "py": "Zhè jù huà de yìsi wǒ bú tài lǐjiě, nín néng zài jiǎng yíxià ma?",
+       "vn": "Ý của câu này em chưa hiểu lắm, thầy có thể giảng lại một chút không ạ?"
+      }
+     ]
+    },
+    {
+     "i": 17,
+     "zh": "支持",
+     "py": "zhīchí",
+     "pos": "Động từ",
+     "vn": "ủng hộ, hỗ trợ",
+     "hv": "chi trì",
+     "cum": [
+      {
+       "zh": "支持你",
+       "py": "zhīchí nǐ",
+       "vn": "ủng hộ bạn"
+      },
+      {
+       "zh": "家人的支持",
+       "py": "jiārén de zhīchí",
+       "vn": "sự ủng hộ của gia đình"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "不管你做什么决定，我们都支持你。",
+       "py": "Bùguǎn nǐ zuò shénme juédìng, wǒmen dōu zhīchí nǐ.",
+       "vn": "Bất kể bạn quyết định gì, chúng tôi đều ủng hộ bạn."
+      },
+      {
+       "zh": "没有家人的支持，我不可能来中国留学。",
+       "py": "Méiyǒu jiārén de zhīchí, wǒ bù kěnéng lái Zhōngguó liúxué.",
+       "vn": "Không có sự ủng hộ của gia đình, tôi không thể sang Trung Quốc du học."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 14,
+     "zh": "责任",
+     "py": "zérèn",
+     "pos": "Danh từ",
+     "vn": "trách nhiệm",
+     "hv": "trách nhiệm",
+     "cum": [
+      {
+       "zh": "责任感",
+       "py": "zérèngǎn",
+       "vn": "tinh thần trách nhiệm"
+      },
+      {
+       "zh": "有责任",
+       "py": "yǒu zérèn",
+       "vn": "có trách nhiệm"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "照顾好孩子是父母的责任。",
+       "py": "Zhàogu hǎo háizi shì fùmǔ de zérèn.",
+       "vn": "Chăm sóc tốt con cái là trách nhiệm của cha mẹ."
+      },
+      {
+       "zh": "他是个很有责任感的人，交给他的事都做得很好。",
+       "py": "Tā shì gè hěn yǒu zérèngǎn de rén, jiāogěi tā de shì dōu zuò de hěn hǎo.",
+       "vn": "Anh ấy là người rất có tinh thần trách nhiệm, việc giao cho anh ấy đều làm rất tốt."
+      }
+     ]
+    },
+    {
+     "i": 21,
+     "zh": "负责",
+     "py": "fùzé",
+     "pos": "Tính từ / Động từ",
+     "vn": "có trách nhiệm; phụ trách, chịu trách nhiệm",
+     "hv": "phụ trách",
+     "cum": [
+      {
+       "zh": "工作负责",
+       "py": "gōngzuò fùzé",
+       "vn": "làm việc có trách nhiệm"
+      },
+      {
+       "zh": "负责这个项目",
+       "py": "fùzé zhège xiàngmù",
+       "vn": "phụ trách dự án này"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这次活动由小王负责，有问题可以找他。",
+       "py": "Zhè cì huódòng yóu Xiǎo Wáng fùzé, yǒu wèntí kěyǐ zhǎo tā.",
+       "vn": "Hoạt động lần này do Tiểu Vương phụ trách, có vấn đề có thể tìm anh ấy."
+      },
+      {
+       "zh": "经理让我负责这个项目，我得好好准备。",
+       "py": "Jīnglǐ ràng wǒ fùzé zhège xiàngmù, wǒ de hǎohāo zhǔnbèi.",
+       "vn": "Giám đốc giao tôi phụ trách dự án này, tôi phải chuẩn bị thật tốt."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 30,
+     "zh": "人生",
+     "py": "rénshēng",
+     "pos": "Danh từ",
+     "vn": "đời người, cuộc đời",
+     "hv": "nhân sinh",
+     "cum": [
+      {
+       "zh": "人生目标",
+       "py": "rénshēng mùbiāo",
+       "vn": "mục tiêu cuộc đời"
+      },
+      {
+       "zh": "人生中",
+       "py": "rénshēng zhōng",
+       "vn": "trong cuộc đời"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "上大学是我人生中的一件大事。",
+       "py": "Shàng dàxué shì wǒ rénshēng zhōng de yí jiàn dàshì.",
+       "vn": "Vào đại học là một việc lớn trong đời tôi."
+      },
+      {
+       "zh": "每个人的人生目标都不一样。",
+       "py": "Měi gè rén de rénshēng mùbiāo dōu bù yíyàng.",
+       "vn": "Mục tiêu cuộc đời của mỗi người đều không giống nhau."
+      }
+     ]
+    },
+    {
+     "i": 31,
+     "zh": "精彩",
+     "py": "jīngcǎi",
+     "pos": "Tính từ",
+     "vn": "đặc sắc, hấp dẫn, tuyệt vời",
+     "hv": "tinh thái",
+     "cum": [
+      {
+       "zh": "精彩的比赛",
+       "py": "jīngcǎi de bǐsài",
+       "vn": "trận đấu hấp dẫn"
+      },
+      {
+       "zh": "精彩的表演",
+       "py": "jīngcǎi de biǎoyǎn",
+       "vn": "màn biểu diễn đặc sắc"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这场演出太精彩了，可惜你没来，你错过了！",
+       "py": "Zhè chǎng yǎnchū tài jīngcǎi le, kěxī nǐ méi lái, nǐ cuòguò le!",
+       "vn": "Buổi biểu diễn này đặc sắc quá, tiếc là bạn không đến, bạn bỏ lỡ rồi!"
+      },
+      {
+       "zh": "昨天晚上的足球比赛非常精彩。",
+       "py": "Zuótiān wǎnshang de zúqiú bǐsài fēicháng jīngcǎi.",
+       "vn": "Trận bóng đá tối qua vô cùng hấp dẫn."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-9/anh/nang.webp",
+     "w": 640,
+     "h": 480,
+     "chu": "阳光 · ánh nắng"
+    }
+   ],
+   "tu": [
+    {
+     "i": 20,
+     "zh": "阳光",
+     "py": "yángguāng",
+     "pos": "Tính từ / Danh từ",
+     "vn": "tươi sáng, lạc quan, năng động; ánh nắng",
+     "hv": "dương quang",
+     "cum": [
+      {
+       "zh": "阳光很好",
+       "py": "yángguāng hěn hǎo",
+       "vn": "nắng đẹp"
+      },
+      {
+       "zh": "性格阳光",
+       "py": "xìnggé yángguāng",
+       "vn": "tính cách tươi sáng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "今天阳光很好，我们去公园走走吧。",
+       "py": "Jīntiān yángguāng hěn hǎo, wǒmen qù gōngyuán zǒuzou ba.",
+       "vn": "Hôm nay nắng đẹp, chúng ta ra công viên đi dạo đi."
+      },
+      {
+       "zh": "他是个性格阳光的男孩儿，每天都笑着。",
+       "py": "Tā shì gè xìnggé yángguāng de nánháir, měitiān dōu xiào zhe.",
+       "vn": "Cậu ấy là chàng trai tính tình tươi sáng, ngày nào cũng cười."
+      }
+     ]
+    },
+    {
+     "i": 29,
+     "zh": "美好",
+     "py": "měihǎo",
+     "pos": "Tính từ",
+     "vn": "tốt đẹp, đẹp đẽ",
+     "hv": "mỹ hảo",
+     "cum": [
+      {
+       "zh": "美好的生活",
+       "py": "měihǎo de shēnghuó",
+       "vn": "cuộc sống tốt đẹp"
+      },
+      {
+       "zh": "美好的未来",
+       "py": "měihǎo de wèilái",
+       "vn": "tương lai tươi sáng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "大学四年是我人生中最美好的日子。",
+       "py": "Dàxué sì nián shì wǒ rénshēng zhōng zuì měihǎo de rìzi.",
+       "vn": "Bốn năm đại học là những ngày tháng đẹp nhất trong đời tôi."
+      },
+      {
+       "zh": "只要努力，我们一定会有美好的未来。",
+       "py": "Zhǐyào nǔlì, wǒmen yídìng huì yǒu měihǎo de wèilái.",
+       "vn": "Chỉ cần cố gắng, chúng ta nhất định sẽ có tương lai tươi sáng."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 23,
+     "zh": "此",
+     "py": "cǐ",
+     "pos": "Đại từ",
+     "vn": "này, đây (văn viết, trang trọng)",
+     "hv": "thử",
+     "cum": [
+      {
+       "zh": "此次",
+       "py": "cǐ cì",
+       "vn": "lần này"
+      },
+      {
+       "zh": "此时",
+       "py": "cǐshí",
+       "vn": "lúc này"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "此时此刻，我想对大家说一声谢谢。",
+       "py": "Cǐshí cǐ kè, wǒ xiǎng duì dàjiā shuō yì shēng xièxie.",
+       "vn": "Ngay lúc này đây, tôi muốn nói với mọi người một lời cảm ơn."
+      },
+      {
+       "zh": "此次比赛一共有二十个国家参加。",
+       "py": "Cǐ cì bǐsài yígòng yǒu èrshí gè guójiā cānjiā.",
+       "vn": "Cuộc thi lần này có tổng cộng hai mươi quốc gia tham gia."
+      }
+     ]
+    },
+    {
+     "i": 24,
+     "zh": "从此",
+     "py": "cóngcǐ",
+     "pos": "Phó từ",
+     "vn": "từ đó, từ nay về sau",
+     "hv": "tòng thử",
+     "cum": [
+      {
+       "zh": "从此以后",
+       "py": "cóngcǐ yǐhòu",
+       "vn": "từ đó về sau"
+      },
+      {
+       "zh": "从此成了朋友",
+       "py": "cóngcǐ chéng le péngyou",
+       "vn": "từ đó thành bạn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他大学毕业后去了上海，从此我们就很少见面了。",
+       "py": "Tā dàxué bìyè hòu qù le Shànghǎi, cóngcǐ wǒmen jiù hěn shǎo jiànmiàn le.",
+       "vn": "Tốt nghiệp đại học xong anh ấy đi Thượng Hải, từ đó chúng tôi rất ít gặp nhau."
+      },
+      {
+       "zh": "那次旅行以后，她从此喜欢上了中国菜。",
+       "py": "Nà cì lǚxíng yǐhòu, tā cóngcǐ xǐhuan shàng le Zhōngguó cài.",
+       "vn": "Sau chuyến du lịch đó, cô ấy từ đó thích món ăn Trung Quốc."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-9/anh/nhan-cuoi.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "爱情 · tình yêu"
+    }
+   ],
+   "tu": [
+    {
+     "i": 25,
+     "zh": "产生",
+     "py": "chǎnshēng",
+     "pos": "Động từ",
+     "vn": "nảy sinh, sinh ra",
+     "hv": "sản sinh",
+     "cum": [
+      {
+       "zh": "产生兴趣",
+       "py": "chǎnshēng xìngqù",
+       "vn": "nảy sinh hứng thú"
+      },
+      {
+       "zh": "产生问题",
+       "py": "chǎnshēng wèntí",
+       "vn": "phát sinh vấn đề"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "看了这个电影以后，我对中国历史产生了很大的兴趣。",
+       "py": "Kàn le zhège diànyǐng yǐhòu, wǒ duì Zhōngguó lìshǐ chǎnshēng le hěn dà de xìngqù.",
+       "vn": "Xem bộ phim này xong, tôi nảy sinh hứng thú lớn với lịch sử Trung Quốc."
+      },
+      {
+       "zh": "两个人不常交流，就容易产生问题。",
+       "py": "Liǎng gè rén bù cháng jiāoliú, jiù róngyì chǎnshēng wèntí.",
+       "vn": "Hai người không thường xuyên trò chuyện thì dễ nảy sinh vấn đề."
+      }
+     ]
+    },
+    {
+     "i": 26,
+     "zh": "爱情",
+     "py": "àiqíng",
+     "pos": "Danh từ",
+     "vn": "tình yêu (đôi lứa)",
+     "hv": "ái tình",
+     "cum": [
+      {
+       "zh": "爱情故事",
+       "py": "àiqíng gùshi",
+       "vn": "chuyện tình yêu"
+      },
+      {
+       "zh": "美好的爱情",
+       "py": "měihǎo de àiqíng",
+       "vn": "tình yêu đẹp"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这是一个关于爱情的电影，很多人看完都感动得哭了。",
+       "py": "Zhè shì yí gè guānyú àiqíng de diànyǐng, hěn duō rén kànwán dōu gǎndòng de kū le.",
+       "vn": "Đây là bộ phim về tình yêu, nhiều người xem xong cảm động đến phát khóc."
+      },
+      {
+       "zh": "爷爷奶奶的爱情故事，我听了好几遍还想听。",
+       "py": "Yéye nǎinai de àiqíng gùshi, wǒ tīng le hǎojǐ biàn hái xiǎng tīng.",
+       "vn": "Chuyện tình của ông bà, tôi nghe mấy lần rồi vẫn muốn nghe."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 32,
+     "zh": "感情",
+     "py": "gǎnqíng",
+     "pos": "Danh từ",
+     "vn": "tình cảm",
+     "hv": "cảm tình",
+     "cum": [
+      {
+       "zh": "感情很好",
+       "py": "gǎnqíng hěn hǎo",
+       "vn": "tình cảm rất tốt"
+      },
+      {
+       "zh": "感情很深",
+       "py": "gǎnqíng hěn shēn",
+       "vn": "tình cảm sâu đậm"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我们是十年的老朋友了，感情一直很好。",
+       "py": "Wǒmen shì shí nián de lǎo péngyou le, gǎnqíng yìzhí hěn hǎo.",
+       "vn": "Chúng tôi là bạn cũ mười năm rồi, tình cảm luôn rất tốt."
+      },
+      {
+       "zh": "我和这只小狗有了感情，真不想把它送人。",
+       "py": "Wǒ hé zhè zhī xiǎogǒu yǒu le gǎnqíng, zhēn bù xiǎng bǎ tā sòng rén.",
+       "vn": "Tôi đã có tình cảm với chú chó nhỏ này, thật không muốn đem cho người khác."
+      }
+     ]
+    },
+    {
+     "i": 33,
+     "zh": "深",
+     "py": "shēn",
+     "pos": "Tính từ",
+     "vn": "sâu; sâu đậm, sâu sắc",
+     "hv": "thâm",
+     "cum": [
+      {
+       "zh": "印象很深",
+       "py": "yìnxiàng hěn shēn",
+       "vn": "ấn tượng sâu sắc"
+      },
+      {
+       "zh": "水很深",
+       "py": "shuǐ hěn shēn",
+       "vn": "nước rất sâu"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "这条河很深，小孩子不能在这儿游泳。",
+       "py": "Zhè tiáo hé hěn shēn, xiǎoháizi bù néng zài zhèr yóuyǒng.",
+       "vn": "Con sông này rất sâu, trẻ con không được bơi ở đây."
+      },
+      {
+       "zh": "那位老师对我的影响很深。",
+       "py": "Nà wèi lǎoshī duì wǒ de yǐngxiǎng hěn shēn.",
+       "vn": "Người thầy ấy ảnh hưởng đến tôi rất sâu sắc."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 27,
+     "zh": "间",
+     "py": "jiān",
+     "pos": "Danh từ",
+     "vn": "giữa (khoảng giữa, quan hệ giữa)",
+     "hv": "gian",
+     "cum": [
+      {
+       "zh": "同事间",
+       "py": "tóngshì jiān",
+       "vn": "giữa đồng nghiệp"
+      },
+      {
+       "zh": "朋友间",
+       "py": "péngyou jiān",
+       "vn": "giữa bạn bè"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "朋友间应该相互帮助。",
+       "py": "Péngyou jiān yīnggāi xiānghù bāngzhù.",
+       "vn": "Giữa bạn bè với nhau nên giúp đỡ lẫn nhau."
+      },
+      {
+       "zh": "同事间有什么问题，最好早点儿说清楚。",
+       "py": "Tóngshì jiān yǒu shénme wèntí, zuìhǎo zǎodiǎnr shuō qīngchu.",
+       "vn": "Giữa đồng nghiệp có vấn đề gì thì tốt nhất nói rõ sớm."
+      }
+     ]
+    },
+    {
+     "i": 28,
+     "zh": "友情",
+     "py": "yǒuqíng",
+     "pos": "Danh từ",
+     "vn": "tình bạn",
+     "hv": "hữu tình",
+     "cum": [
+      {
+       "zh": "美好的友情",
+       "py": "měihǎo de yǒuqíng",
+       "vn": "tình bạn đẹp"
+      },
+      {
+       "zh": "一份友情",
+       "py": "yí fèn yǒuqíng",
+       "vn": "một tình bạn"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我们从小一起长大，这份友情对我来说特别重要。",
+       "py": "Wǒmen cóng xiǎo yìqǐ zhǎngdà, zhè fèn yǒuqíng duì wǒ láishuō tèbié zhòngyào.",
+       "vn": "Chúng tôi lớn lên cùng nhau từ nhỏ, tình bạn này đối với tôi đặc biệt quan trọng."
+      },
+      {
+       "zh": "尽管我们很少见面，但是我们的友情一直没变。",
+       "py": "Jǐnguǎn wǒmen hěn shǎo jiànmiàn, dànshì wǒmen de yǒuqíng yìzhí méi biàn.",
+       "vn": "Mặc dù chúng tôi ít gặp nhau, nhưng tình bạn của chúng tôi vẫn không thay đổi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 35,
+     "zh": "对方",
+     "py": "duìfāng",
+     "pos": "Danh từ",
+     "vn": "đối phương, người kia, bên kia",
+     "hv": "đối phương",
+     "cum": [
+      {
+       "zh": "理解对方",
+       "py": "lǐjiě duìfāng",
+       "vn": "thấu hiểu đối phương"
+      },
+      {
+       "zh": "对方的感受",
+       "py": "duìfāng de gǎnshòu",
+       "vn": "cảm nhận của người kia"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我给她打了好几次电话，可是对方一直没接。",
+       "py": "Wǒ gěi tā dǎ le hǎojǐ cì diànhuà, kěshì duìfāng yìzhí méi jiē.",
+       "vn": "Tôi gọi cho cô ấy mấy lần liền, nhưng bên kia mãi không nghe máy."
+      },
+      {
+       "zh": "生气的时候，要多想想对方为什么不高兴。",
+       "py": "Shēngqì de shíhou, yào duō xiǎngxiang duìfāng wèishénme bù gāoxìng.",
+       "vn": "Khi giận, hãy nghĩ nhiều hơn xem vì sao người kia không vui."
+      }
+     ]
+    },
+    {
+     "i": 36,
+     "zh": "感受",
+     "py": "gǎnshòu",
+     "pos": "Danh từ / Động từ",
+     "vn": "cảm nhận, cảm giác; cảm nhận được",
+     "hv": "cảm thụ",
+     "cum": [
+      {
+       "zh": "有什么感受",
+       "py": "yǒu shénme gǎnshòu",
+       "vn": "có cảm nhận gì"
+      },
+      {
+       "zh": "感受到温暖",
+       "py": "gǎnshòu dào wēnnuǎn",
+       "vn": "cảm nhận được sự ấm áp"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "来中国以后，我感受到了中国人的热情。",
+       "py": "Lái Zhōngguó yǐhòu, wǒ gǎnshòu dào le Zhōngguórén de rèqíng.",
+       "vn": "Đến Trung Quốc rồi, tôi cảm nhận được sự nhiệt tình của người Trung Quốc."
+      },
+      {
+       "zh": "第一次一个人出国，你有什么感受？",
+       "py": "Dì yí cì yí gè rén chūguó, nǐ yǒu shénme gǎnshòu?",
+       "vn": "Lần đầu tiên một mình ra nước ngoài, bạn có cảm nhận gì?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [
+    {
+     "src": "/images/hsk4v3/bai-9/anh/quan-nho.webp",
+     "w": 720,
+     "h": 540,
+     "chu": "经营一家小饭馆 · kinh doanh quán ăn nhỏ"
+    }
+   ],
+   "tu": [
+    {
+     "i": 34,
+     "zh": "经营",
+     "py": "jīngyíng",
+     "pos": "Động từ",
+     "vn": "vun đắp, gây dựng; kinh doanh, quản lý",
+     "hv": "kinh doanh",
+     "cum": [
+      {
+       "zh": "经营饭馆",
+       "py": "jīngyíng fànguǎn",
+       "vn": "kinh doanh quán ăn"
+      },
+      {
+       "zh": "经营家庭",
+       "py": "jīngyíng jiātíng",
+       "vn": "vun vén gia đình"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他爸爸在学校附近经营一家小饭馆。",
+       "py": "Tā bàba zài xuéxiào fùjìn jīngyíng yì jiā xiǎo fànguǎn.",
+       "vn": "Bố anh ấy kinh doanh một quán ăn nhỏ gần trường."
+      },
+      {
+       "zh": "家庭也需要两个人共同经营。",
+       "py": "Jiātíng yě xūyào liǎng gè rén gòngtóng jīngyíng.",
+       "vn": "Gia đình cũng cần hai người cùng nhau vun đắp."
+      }
+     ]
+    },
+    {
+     "i": 38,
+     "zh": "日子",
+     "py": "rìzi",
+     "pos": "Danh từ",
+     "vn": "ngày; cuộc sống, ngày tháng",
+     "hv": "nhật tử",
+     "cum": [
+      {
+       "zh": "过日子",
+       "py": "guò rìzi",
+       "vn": "sống, sinh sống"
+      },
+      {
+       "zh": "好日子",
+       "py": "hǎo rìzi",
+       "vn": "cuộc sống tốt; ngày đẹp"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "退休以后，爷爷奶奶每天种种花、散散步，日子过得很舒服。",
+       "py": "Tuìxiū yǐhòu, yéye nǎinai měitiān zhǒngzhǒng huā, sàn sànbù, rìzi guò de hěn shūfu.",
+       "vn": "Sau khi nghỉ hưu, ông bà mỗi ngày trồng hoa, đi dạo, sống rất thoải mái."
+      },
+      {
+       "zh": "今天是我们结婚的日子，我想请大家吃饭。",
+       "py": "Jīntiān shì wǒmen jiéhūn de rìzi, wǒ xiǎng qǐng dàjiā chīfàn.",
+       "vn": "Hôm nay là ngày cưới của chúng tôi, tôi muốn mời mọi người ăn cơm."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "anh": [],
+   "tu": [
+    {
+     "i": 37,
+     "zh": "尤其",
+     "py": "yóuqí",
+     "pos": "Phó từ",
+     "vn": "đặc biệt là, nhất là",
+     "hv": "vưu kỳ",
+     "cum": [
+      {
+       "zh": "尤其是",
+       "py": "yóuqí shì",
+       "vn": "đặc biệt là"
+      },
+      {
+       "zh": "尤其重要",
+       "py": "yóuqí zhòngyào",
+       "vn": "đặc biệt quan trọng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "我喜欢吃中国菜，尤其喜欢吃饺子。",
+       "py": "Wǒ xǐhuan chī Zhōngguó cài, yóuqí xǐhuan chī jiǎozi.",
+       "vn": "Tôi thích ăn món Trung Quốc, nhất là thích ăn sủi cảo."
+      },
+      {
+       "zh": "这里冬天很冷，尤其是晚上。",
+       "py": "Zhèli dōngtiān hěn lěng, yóuqí shì wǎnshang.",
+       "vn": "Ở đây mùa đông rất lạnh, nhất là buổi tối."
+      }
+     ]
+    },
+    {
+     "i": 39,
+     "zh": "从来",
+     "py": "cónglái",
+     "pos": "Phó từ",
+     "vn": "từ trước đến nay (luôn / chưa từng)",
+     "hv": "tòng lai",
+     "cum": [
+      {
+       "zh": "从来不",
+       "py": "cónglái bù",
+       "vn": "trước giờ không bao giờ"
+      },
+      {
+       "zh": "从来没……过",
+       "py": "cónglái méi…… guò",
+       "vn": "chưa từng"
+      }
+     ],
+     "vd": [
+      {
+       "zh": "他从来不迟到，今天怎么还没来？",
+       "py": "Tā cónglái bù chídào, jīntiān zěnme hái méi lái?",
+       "vn": "Anh ấy trước giờ chưa bao giờ đến muộn, sao hôm nay vẫn chưa đến?"
+      },
+      {
+       "zh": "我从来没去过长城，明年一定要去一次。",
+       "py": "Wǒ cónglái méi qù guò Chángchéng, míngnián yídìng yào qù yí cì.",
+       "vn": "Tôi chưa từng đến Trường Thành, năm sau nhất định phải đi một lần."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat"
+ },
+ "nguonAnh": [
+  {
+   "anh": "/images/hsk4v3/bai-9/anh/socola.webp",
+   "tacPham": "Chocolate box - Marcolini 01.jpg",
+   "tacGia": "M0tty",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Chocolate_box_-_Marcolini_01.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-9/anh/banh-sinh-nhat.webp",
+   "tacPham": "Italy - birthday cake with candles 5.jpg",
+   "tacGia": "Francesca Cesa Bianchi, Milano",
+   "giayPhep": "CC BY-SA 3.0 it",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/it/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Italy_-_birthday_cake_with_candles_5.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-9/anh/nhan-cuoi.webp",
+   "tacPham": "Wedding rings and roses.jpg",
+   "tacGia": "Dako99",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Wedding_rings_and_roses.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-9/anh/nang.webp",
+   "tacPham": "Sunlight through trees in a spring forest with white flowers.jpg",
+   "tacGia": "Muhammadaziz Abdullayev",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:Sunlight_through_trees_in_a_spring_forest_with_white_flowers.jpg"
+  },
+  {
+   "anh": "/images/hsk4v3/bai-9/anh/quan-nho.webp",
+   "tacPham": "China Si-Chuan Restaurant, Amsterdam (2021) 04.jpg",
+   "tacGia": "Donald Trung Quoc Don",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/wiki/File:China_Si-Chuan_Restaurant,_Amsterdam_(2021)_04.jpg"
+  }
+ ]
 };

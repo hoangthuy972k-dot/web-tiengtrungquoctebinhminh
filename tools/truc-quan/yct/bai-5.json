@@ -1,0 +1,189 @@
+{
+  "khoiDong": {
+    "de": "Con nhìn từng ảnh rồi chọn từ đúng nhé: bánh nến, bóng bay, chú voi, hai chú mèo.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Giỏi lắm! Con chọn đúng hết rồi!",
+    "mon": [
+      {
+        "anh": "banh-nen",
+        "ten": "岁",
+        "giai": "Bánh sinh nhật cắm nến — mỗi năm con lớn thêm một tuổi: 岁 suì."
+      },
+      {
+        "anh": "bong-bay",
+        "ten": "多",
+        "giai": "Ôi, bao nhiêu là bóng bay! Nhiều — 多 duō."
+      },
+      {
+        "anh": "voi",
+        "ten": "大",
+        "giai": "Chú voi to ơi là to — 大 dà là to, lớn."
+      },
+      {
+        "anh": "meo-ngu",
+        "ten": "也",
+        "giai": "Mèo này ngủ, mèo kia cũng ngủ — 也 yě là cũng."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "几岁",
+        "岁"
+      ],
+      "anh": [
+        {
+          "anh": "banh-nen",
+          "chu": "几岁？— mấy tuổi?"
+        }
+      ],
+      "cum": {
+        "岁": [
+          [
+            "六岁",
+            "sáu tuổi"
+          ]
+        ]
+      },
+      "vd": {
+        "几岁": [
+          "你妹妹几岁？"
+        ],
+        "岁": [
+          "我妹妹三岁。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "多大",
+        "多"
+      ],
+      "anh": [
+        {
+          "anh": "bong-bay",
+          "chu": "多 — nhiều"
+        }
+      ],
+      "cum": {
+        "多": [
+          [
+            "很多",
+            "rất nhiều"
+          ]
+        ]
+      },
+      "vd": {
+        "多大": [
+          "你姐姐多大？"
+        ],
+        "多": [
+          "你爸爸多大？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "大",
+        "也"
+      ],
+      "anh": [
+        {
+          "anh": "voi",
+          "chu": "大 — to"
+        },
+        {
+          "anh": "meo-ngu",
+          "chu": "也 — cũng ngủ"
+        }
+      ],
+      "cum": {
+        "大": [
+          [
+            "很大",
+            "rất to"
+          ],
+          [
+            "不大",
+            "không to"
+          ]
+        ],
+        "也": [
+          [
+            "也是",
+            "cũng là"
+          ],
+          [
+            "也有",
+            "cũng có"
+          ]
+        ]
+      },
+      "vd": {
+        "大": [
+          "我家很大。"
+        ],
+        "也": [
+          "我也有妹妹。",
+          [
+            "爸爸也是老师。",
+            "Bố cũng là thầy giáo."
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "明明",
+        "乐乐"
+      ],
+      [
+        "甜甜",
+        "明明"
+      ],
+      [
+        "乐乐",
+        "甜甜"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "banh-nen",
+      "tacPham": "Creative Commons Birthday Cake and Candles (4825652728)",
+      "tacGia": "Pink Sherbet Photography from USA",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=37312532"
+    },
+    {
+      "anh": "bong-bay",
+      "tacPham": "Balloons Colorful Shooting Gallery Folk Festival",
+      "tacGia": "Hans Braxmeier",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=24088307"
+    },
+    {
+      "anh": "voi",
+      "tacPham": "African elephant (Loxodonta africana) 3",
+      "tacGia": "Charles J. Sharp",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=106062156"
+    },
+    {
+      "anh": "meo-ngu",
+      "tacPham": "Two house cats sleeping, May 2009",
+      "tacGia": "miz fiat",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=79075334"
+    }
+  ]
+}

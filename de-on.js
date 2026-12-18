@@ -257,6 +257,22 @@ function sachTl(ds, vao) {
   });
   return tl;
 }
+// Bai dang lam do (luu tam, 2026-12-18): nhu sachTl, rieng cau xep tu (X) la mang chi so o cua choEm(c).tu — em con dang xep
+function sachNhap(ds, vao) {
+  vao = vao && typeof vao === 'object' && !Array.isArray(vao) ? vao : {};
+  const chu = {};
+  Object.keys(vao).forEach((k) => { if (!Array.isArray(vao[k])) chu[k] = vao[k]; });
+  const tl = sachTl(ds, chu);
+  ds.forEach((c) => {
+    if (c.loai !== 'X') return;
+    delete tl[c.ma];
+    const v = vao[c.ma];
+    if (!Array.isArray(v)) return;
+    const s = v.filter((j, i) => Number.isInteger(j) && j >= 0 && j < c.tu.length && v.indexOf(j) === i);
+    if (s.length) tl[c.ma] = s;
+  });
+  return tl;
+}
 // sua: { ma: ti le co giao dat lai }
 function cham(ds, tl, sua) {
   sua = sua || {};
@@ -530,4 +546,4 @@ function thongKe(ds, bai) {
 }
 const soCau = (ds) => ds.reduce((s, c) => s + (c.loai === 'C' ? c.da.length : c.loai === 'D' ? c.cau.length : 1), 0);
 
-module.exports = { CAP, CAP_DUOI, TEN_CAP, nguongCua, tienToBai, soatDoan, chiLoi, LOAI, TEN_LOAI, NGUONG_CHU, kho, docFile, layCau, choEm, dapAn, sachTl, cham, bangO, thongKe, oCua, mauCua, soCau, soChu, chuan, DIR };
+module.exports = { CAP, CAP_DUOI, TEN_CAP, nguongCua, tienToBai, soatDoan, chiLoi, LOAI, TEN_LOAI, NGUONG_CHU, kho, docFile, layCau, choEm, dapAn, sachTl, sachNhap, cham, bangO, thongKe, oCua, mauCua, soCau, soChu, chuan, DIR };

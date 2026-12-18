@@ -159,6 +159,7 @@
         if (dm.cham) tom.push('<span class="kh-a-so is-xong">⭐ ' + dm.cham + ' đã chấm</span>');
         if (dm.cho) tom.push('<span class="kh-a-so is-cho">⏳ ' + dm.cho + ' chờ chấm</span>');
         if (dm.lamLai) tom.push('<span class="kh-a-so is-lai">↺ ' + dm.lamLai + ' làm lại</span>');
+        if (dm.dang) tom.push('<span class="kh-a-so is-cho">✏️ ' + dm.dang + ' đang làm</span>');
         if (dm.chua) tom.push('<span class="kh-a-so">○ ' + dm.chua + ' chưa làm</span>');
         return '<li><span class="kh-a-ic">' + (L.ic || '') + '</span><div><b>' + esc(x.loai === 'anh' ? x.tieuDe : x.ten) + '</b>' +
           '<span class="tr-muted"> · ' + (x.soCau ? x.soCau + ' câu · ' : '') + 'hạn ' + ngayNgan(x.han) + '</span>' + (x.ghiChu ? '<div class="tr-muted">📝 ' + esc(x.ghiChu) + '</div>' : '') +
@@ -196,6 +197,7 @@
           var m = x.m[h.id] || { tt: 'chua' };
           var o = O[m.tt] || O.chua;
           var chu = m.tt === 'cham' ? diemDep(m.diem) : o[0];
+          if (m.nhap) { chu = '✏️ ' + m.nhap.so + '/' + m.nhap.tong; o = [chu, m.tt === 'chua' ? 'is-cho' : o[1], o[2] + ' — đang làm dở ' + m.nhap.so + '/' + m.nhap.tong + ' câu, lần cuối ' + new Date(m.nhap.luc).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'numeric' })]; }
           if ((m.tt === 'xong' || m.tt === 'muon') && x.loai === 'sbt-web' && m.diem != null) chu = '✓ ' + diemDep(m.diem);
           var anh = x.loai === 'de-on' ? m.diem != null : { 'chep-chu': 1, anh: 1, 'sbt-giay': 1 }[x.loai];
           var noi = '<span class="kh-a-oo ' + o[1] + '">' + esc(chu) + (m.muon ? '<small>muộn</small>' : '') + '</span>';
@@ -203,7 +205,7 @@
         }).join('') + '</tr>';
     }).join('');
     return '<div class="admin-table-wrap kh-a-bang"><table class="admin-table"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table></div>' +
-      '<p class="kh-a-nho">✓ đã làm · ○ chưa làm · ✗ quá hạn · ⏳ chờ chấm · ↺ yêu cầu làm lại · 📝 đã gửi ảnh nhưng chưa nộp phiếu · số = điểm. Bấm ô bài nộp ảnh để chấm (chấm được cả em nộp vở trên lớp).</p>';
+      '<p class="kh-a-nho">✓ đã làm · ○ chưa làm · ✏️ đang làm dở (số câu đã làm) · ✗ quá hạn · ⏳ chờ chấm · ↺ yêu cầu làm lại · 📝 đã gửi ảnh nhưng chưa nộp phiếu · số = điểm. Bấm ô bài nộp ảnh để chấm (chấm được cả em nộp vở trên lớp).</p>';
   }
 
   /* ----- trình soạn buổi học ----- */

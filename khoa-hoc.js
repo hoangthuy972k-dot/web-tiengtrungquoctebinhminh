@@ -298,12 +298,20 @@ module.exports = function (app, o) {
         'size INT NOT NULL, created_ms BIGINT NOT NULL, data LONGBLOB NOT NULL, INDEX idx_bai (item_id, user_id)' +
       ')'
     );
+    // De on dang lam do (2026-12-18): tu luu theo tai khoan, nop xong thi xoa
+    await db.query(
+      'CREATE TABLE IF NOT EXISTS kh_nhap (' +
+        'item_id VARCHAR(16) NOT NULL, user_id VARCHAR(36) NOT NULL, class_id VARCHAR(16) NOT NULL, luyen TINYINT NOT NULL DEFAULT 0, ' +
+        'so INT NOT NULL DEFAULT 0, tong INT NOT NULL DEFAULT 0, updated_ms BIGINT NOT NULL, data MEDIUMTEXT NOT NULL, ' +
+        'PRIMARY KEY (item_id, user_id), INDEX idx_lop (class_id), INDEX idx_user (user_id)' +
+      ')'
+    );
   }
 
   // --- ban JSON (may thu, khong co MySQL) ---
   function docFile() {
     const d = o.readJsonFile(FILE) || {};
-    return { buoi: d.buoi || [], nop: d.nop || {}, anh: d.anh || {} };
+    return { buoi: d.buoi || [], nop: d.nop || {}, anh: d.anh || {}, nhap: d.nhap || {} };
   }
   function ghiFile(d) { o.writeJsonFile(FILE, d); }
   function fileAnh(id) { return path.join(DIR_ANH, id); }
@@ -422,6 +430,41 @@ module.exports = function (app, o) {
     if (!o.USE_DB) { const d = docFile(); delete d.nop[btId + '|' + uid]; ghiFile(d); return; }
     await o.db().query('DELETE FROM kh_nop WHERE item_id = ? AND user_id = ?', [btId, uid]);
   }
+  // De on dang lam do: { bt, uid, lop, luyen, so (cau da lam), tong, luc (cung la so ban), tl, cuoi (o lam gan nhat) }
+  const nhapTuDong = (r) => ({ bt: r.item_id, uid: r.user_id, lop: r.class_id, luyen: !!r.luyen, so: Number(r.so), tong: Number(r.tong), luc: Number(r.updated_ms) });
+  async function layNhap(btId, uid) {
+    if (!o.USE_DB) return docFile().nhap[btId + '|' + uid] || null;
+    const [rows] = await o.db().query('SELECT * FROM kh_nhap WHERE item_id = ? AND user_id = ?', [btId, uid]);
+    if (!rows.length) return null;
+    let x = {};
+    try { x = JSON.parse(rows[0].data) || {}; } catch (e) { x = {}; }
+    return Object.assign(nhapTuDong(rows[0]), { tl: x.tl || {}, cuoi: x.cuoi || '' });
+  }
+  // Chi so dem (khong lay bai lam) -> { 'bt|uid': nhap }
+  async function dsNhap(loc) {
+    const out = {};
+    if (!o.USE_DB) {
+      Object.entries(docFile().nhap).forEach(([k, n]) => { if ((!loc.lop || n.lop === loc.lop) && (!loc.uid || n.uid === loc.uid)) out[k] = n; });
+      return out;
+    }
+    const [rows] = await o.db().query('SELECT item_id, user_id, class_id, luyen, so, tong, updated_ms FROM kh_nhap WHERE ' + (loc.lop ? 'class_id = ?' : 'user_id = ?'), [loc.lop || loc.uid]);
+    rows.forEach((r) => { out[r.item_id + '|' + r.user_id] = nhapTuDong(r); });
+    return out;
+  }
+  // Luu tam hong thi danh sach bai / nop bai van phai chay
+  const loiNhap = (e) => { console.error('khoa-hoc: bai lam do —', e.message); return {}; };
+  async function ghiNhap(n) {
+    if (!o.USE_DB) { const d = docFile(); d.nhap[n.bt + '|' + n.uid] = n; ghiFile(d); return; }
+    await o.db().query(
+      'INSERT INTO kh_nhap (item_id, user_id, class_id, luyen, so, tong, updated_ms, data) VALUES (?,?,?,?,?,?,?,?) ' +
+        'ON DUPLICATE KEY UPDATE class_id = VALUES(class_id), luyen = VALUES(luyen), so = VALUES(so), tong = VALUES(tong), updated_ms = VALUES(updated_ms), data = VALUES(data)',
+      [n.bt, n.uid, n.lop, n.luyen ? 1 : 0, n.so, n.tong, n.luc, JSON.stringify({ tl: n.tl, cuoi: n.cuoi })]
+    );
+  }
+  async function xoaNhap(btId, uid) {
+    if (!o.USE_DB) { const d = docFile(); if (d.nhap[btId + '|' + uid]) { delete d.nhap[btId + '|' + uid]; ghiFile(d); } return; }
+    await o.db().query('DELETE FROM kh_nhap WHERE item_id = ? AND user_id = ?', [btId, uid]);
+  }
   async function themAnh(btId, uid, mime, buf) {
     const id = maMoi(12), luc = Date.now();
     if (!o.USE_DB) {
@@ -470,10 +513,12 @@ module.exports = function (app, o) {
     if (!o.USE_DB) {
       const d = docFile();
       Object.keys(d.nop).forEach((k) => { if (btIds.indexOf(d.nop[k].bt) >= 0) delete d.nop[k]; });
+      Object.keys(d.nhap).forEach((k) => { if (btIds.indexOf(d.nhap[k].bt) >= 0) delete d.nhap[k]; });
       ghiFile(d);
       return;
     }
     await o.db().query('DELETE FROM kh_nop WHERE item_id IN (?)', [btIds]);
+    await o.db().query('DELETE FROM kh_nhap WHERE item_id IN (?)', [btIds]);
   }
 
   // Giu anh 60 ngay sau khi cham roi xoa (diem + nhan xet giu nguyen)
@@ -552,6 +597,12 @@ module.exports = function (app, o) {
     }
     return s;
   }
+  // De on lam do: them s.nhap = { so, tong, luc } (tt giu nguyen 'chua' / 'qua-han' / 'cham'… de cho khac khong phai doi)
+  function kemNhap(s, it, uid, nhap) {
+    const p = it.loai === 'de-on' ? nhap[it.id + '|' + uid] : null;
+    if (p && p.so > 0 && p.luyen === (s.tt === 'cham')) s.nhap = { so: p.so, tong: p.tong, luc: p.luc };
+    return s;
+  }
   const daXong = (s) => ['xong', 'muon', 'cho', 'cham'].indexOf(s.tt) >= 0;
 
   function btView(it) {
@@ -585,12 +636,13 @@ module.exports = function (app, o) {
     const coWeb = ds.some((b) => b.bt.some((it) => !LOAI_ANH[it.loai]));
     const done = coWeb ? await o.loadPartDone([uid]) : {};
     const nop = await dsNop({ uid });
+    const nhap = ds.some((b) => b.bt.some((it) => it.loai === 'de-on')) ? await dsNhap({ uid }).catch(loiNhap) : {};
     const now = Date.now();
     return {
       lop,
       buoi: ds.map((b) => ({
         id: b.id, ngay: b.ngay, ghiChu: b.ghiChu, bai: b.bai.map(baiView),
-        bt: b.bt.map((it) => tiepPhan(Object.assign(btView(it), ttBt(it, uid, done, nop, now)))),
+        bt: b.bt.map((it) => tiepPhan(Object.assign(btView(it), kemNhap(ttBt(it, uid, done, nop, now), it, uid, nhap)))),
       })),
     };
   }
@@ -613,7 +665,7 @@ module.exports = function (app, o) {
     res.json({
       lop: d.lop, homNay, cuChua,
       buoi: b && { id: b.id, ngay: b.ngay, bai: b.bai.map((x) => ({ cap: x.cap, so: x.so, ten: x.ten })),
-        bt: b.bt.map((it) => ({ id: it.id, loai: it.loai, ten: it.ten, han: it.han, tt: it.tt, diem: it.diem == null ? null : it.diem, link: it.link || '', phanDs: it.phanDs || null })) },
+        bt: b.bt.map((it) => ({ id: it.id, loai: it.loai, ten: it.ten, han: it.han, tt: it.tt, diem: it.diem == null ? null : it.diem, link: it.link || '', phanDs: it.phanDs || null, nhap: it.nhap || null })) },
     });
   }));
 
@@ -732,7 +784,26 @@ const ketQuaDe = (ds, tl, kq, them, cap) => Object.assign({ tl, ct: kq.ct, phan:
     const out = { id: f.it.id, ten: tenBt(f.it), han: f.it.han, ghiChu: f.it.ghiChu || '', phut: phutDe(ds), soCau: deOn.soCau(ds), cau: ds.map(deOn.choEm), tenLoai: deOn.TEN_LOAI, nguongChu: deOn.nguongCua(f.it.cap), nop: null };
     if (n && n.tt === 'lam-lai') out.nhan = n.nx || 'Cô muốn em làm lại đề này.';
     else if (n && n.kq) out.nop = ketQuaDe(ds, n.tl || {}, deOn.cham(ds, n.tl || {}, n.kq.sua), { diem: n.diem, nx: n.nx || '', luc: n.nopLuc, lan: n.kq.lan || 1, cao: n.kq.cao == null ? n.diem : n.kq.cao }, f.it.cap);
+    const p = await layNhap(f.it.id, req.user.id).catch(loiNhap);
+    if (p && p.luyen === !!out.nop) { const tl = deOn.sachNhap(ds, p.tl); if (Object.keys(tl).length) out.nhap = { tl, ban: p.luc, cuoi: p.cuoi }; }
     res.json(out);
+  }));
+  // Tu luu bai dang lam do. ban = so ban em dang giu: khac ban tren may chu (em vua lam tren may khac) thi KHONG ghi de,
+  // tra ban kia ve de trang gop lai roi gui tiep. Nop roi thi chi nhan ban luyen.
+  app.post('/api/khoa-hoc/de-on/:bt/nhap', o.requireAuth, o.asyncRoute(async (req, res) => {
+    const f = await deCuaEm(req, res);
+    if (!f) return;
+    const uid = req.user.id, ds = cauDe(f.it), b = req.body || {}, luyen = !!b.luyen;
+    const n = await layNop(f.it.id, uid);
+    const daNop = !!(n && n.tt === 'cham' && n.kq);
+    if (daNop !== luyen) return res.json({ ok: false, daNop });
+    const cu = await layNhap(f.it.id, uid), cung = cu && cu.luyen === luyen;
+    if (cung && cu.luc !== Number(b.ban || 0)) return res.json({ ok: false, khac: { tl: deOn.sachNhap(ds, cu.tl), ban: cu.luc } });
+    const tl = deOn.sachNhap(ds, b.tl), so = Object.keys(tl).length;
+    if (!so && !cu) return res.json({ ok: true, ban: 0 });
+    const luc = Math.max(Date.now(), cu ? cu.luc + 1 : 0);
+    await ghiNhap({ bt: f.it.id, uid, lop: f.buoi.lop, luyen, so, tong: deOn.soCau(ds), luc, tl, cuoi: chuoi(b.cuoi, 40) });
+    res.json({ ok: true, ban: luc });
   }));
   app.post('/api/khoa-hoc/de-on/:bt', o.requireAuth, o.asyncRoute(async (req, res) => {
     const f = await deCuaEm(req, res);
@@ -747,12 +818,14 @@ const ketQuaDe = (ds, tl, kq, them, cap) => Object.assign({ tl, ct: kq.ct, phan:
       n.kq.lan = (n.kq.lan || 1) + 1;
       n.kq.cao = Math.max(n.kq.cao == null ? n.diem || 0 : n.kq.cao, kq.diem);
       await ghiNop(n);
+      await xoaNhap(f.it.id, uid).catch(loiNhap);
       return res.json(ketQuaDe(ds, tl, kq, { diem: kq.diem, luyen: true, diemCo: n.diem, lan: n.kq.lan, cao: n.kq.cao, nx: '' }, f.it.cap));
     }
     await ghiNop({
       bt: f.it.id, uid, buoi: f.buoi.id, lop: f.buoi.lop, tt: 'cham', diem: kq.diem, nx: '', nopLuc: now, chamLuc: now, anhXoa: false, anh: [],
       tl, kq: { dung: kq.dung, tong: kq.tong, diem: kq.diem, lan: 1, cao: kq.diem }, tuDong: false, // 2026-12-15 co giao: may cham het, tra ket qua ngay, khong cho co cham
     });
+    await xoaNhap(f.it.id, uid).catch(loiNhap);
     res.json(ketQuaDe(ds, tl, kq, { diem: kq.diem, lan: 1, cao: kq.diem, nx: '' }, f.it.cap));
   }));
 
@@ -800,6 +873,7 @@ const ketQuaDe = (ds, tl, kq, them, cap) => Object.assign({ tl, ct: kq.ct, phan:
     const ds = await dsBuoi(lop.id);
     const done = await o.loadPartDone(ids);
     const nop = await dsNop({ lop: lop.id });
+    const nhap = await dsNhap({ lop: lop.id }).catch(loiNhap);
     const now = Date.now();
     let choCham = 0, canXem = 0;
     const laDe = {}; ds.forEach((b) => b.bt.forEach((it) => { if (it.loai === 'de-on') laDe[it.id] = 1; }));
@@ -814,14 +888,16 @@ const ketQuaDe = (ds, tl, kq, them, cap) => Object.assign({ tl, ct: kq.ct, phan:
         const v = btView(it);
         v.raw = it; // de mo lai trinh soan
         const m = {};
-        const dem = { xong: 0, cho: 0, cham: 0, lamLai: 0, chua: 0 };
+        const dem = { xong: 0, cho: 0, cham: 0, lamLai: 0, dang: 0, chua: 0 };
         ids.forEach((u) => {
-          const s = ttBt(it, u, done, nop, now);
+          const s = kemNhap(ttBt(it, u, done, nop, now), it, u, nhap);
           m[u] = { tt: s.tt, diem: s.diem == null ? null : s.diem, soAnh: s.anh ? s.anh.length : 0, muon: !!s.muon };
+          if (s.nhap && s.tt !== 'cham') m[u].nhap = s.nhap;
           if (s.tt === 'cho') dem.cho++;
           else if (s.tt === 'cham') dem.cham++;
           else if (s.tt === 'lam-lai') dem.lamLai++;
           else if (daXong(s)) dem.xong++;
+          else if (s.nhap) dem.dang++;
           else dem.chua++;
         });
         v.m = m; v.dem = dem;

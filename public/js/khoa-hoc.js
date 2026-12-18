@@ -35,12 +35,13 @@
     if (e && e.name === 'AbortError') throw e;
     var x = new Error('Mất kết nối mạng — em kiểm tra wifi/4G rồi thử lại nhé.'); x.mang = true; throw x;
   }
-  function goi(method, url, body, raw) {
+  // giu: van gui not khi em dang roi trang (luu bai do)
+  function goi(method, url, body, raw, giu) {
     var a = auth(), h = {};
     if (a) h.Authorization = 'Bearer ' + a.token;
     if (raw) h['Content-Type'] = 'image/jpeg';
     else if (body) h['Content-Type'] = 'application/json';
-    return fetch(url, { method: method, headers: h, body: raw || (body ? JSON.stringify(body) : undefined) }).catch(loiMang).then(function (r) {
+    return fetch(url, { method: method, headers: h, body: raw || (body ? JSON.stringify(body) : undefined), keepalive: !!giu }).catch(loiMang).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) {
         if (!r.ok) { var e = new Error(d.error || 'Có lỗi, em thử lại sau nhé.'); e.status = r.status; throw e; }
         return d;
@@ -91,6 +92,7 @@
     if (t === 'cham') return '<span class="kh-chip is-xong">⭐ ' + (bt.loai === 'de-on' ? 'Điểm' : 'Đã chấm') + ': ' + diemDep(bt.diem) + '/10</span>';
     if (t === 'lam-lai') return '<span class="kh-chip is-lai">↺ Cô yêu cầu làm lại</span>';
     if (t === 'nhap') return '<span class="kh-chip ' + (bt.quaHan ? 'is-qua' : 'is-chua') + '">📝 Đã gửi ảnh — còn nộp phiếu đáp án</span>';
+    if (bt.nhap) return '<span class="kh-chip ' + (t === 'qua-han' ? 'is-qua' : 'is-cho') + '">' + (t === 'qua-han' ? '⚠ Quá hạn — đang' : '✏️ Đang') + ' làm ' + bt.nhap.so + '/' + bt.nhap.tong + ' câu</span>';
     if (t === 'qua-han') return '<span class="kh-chip is-qua">⚠ Quá hạn — em làm bù nhé</span>';
     if (bt.loai === 'bai-web' && bt.can > 1 && bt.xong) return '<span class="kh-chip is-chua">Đã xong ' + bt.xong + '/' + bt.can + ' phần</span>';
     return '<span class="kh-chip is-chua">Chưa làm</span>';
@@ -184,9 +186,9 @@
     }
     if (bt.loai === 'de-on') {
       var daCham = bt.tt === 'cham';
-      h += '<p class="kh-bt-ghi">' + (daCham ? 'Đúng ' + bt.dung + '/' + bt.tong + ' câu' + (bt.lan > 1 ? ' · đã làm ' + bt.lan + ' lần, cao nhất ' + diemDep(bt.cao) : '') + (bt.nx ? '<br><b>Cô nhận xét:</b> ' + esc(bt.nx) : '')
+      h += '<p class="kh-bt-ghi">' + (daCham ? 'Đúng ' + bt.dung + '/' + bt.tong + ' câu' + (bt.lan > 1 ? ' · đã làm ' + bt.lan + ' lần, cao nhất ' + diemDep(bt.cao) : '') + (bt.nhap ? ' · đang luyện dở ' + bt.nhap.so + '/' + bt.nhap.tong + ' câu' : '') + (bt.nx ? '<br><b>Cô nhận xét:</b> ' + esc(bt.nx) : '')
         : (bt.tt === 'lam-lai' && bt.nx ? '<b>Cô nhắn:</b> ' + esc(bt.nx) + '<br>' : '') + bt.soCau + ' câu · khoảng ' + bt.phut + ' phút · nộp xong có điểm ngay') + '</p>' +
-        '<div class="kh-bt-hanh"><a class="kh-nut ' + (daCham ? '' : 'is-chinh') + '" href="#de-' + esc(bt.id) + '">' + (daCham ? 'Xem bài, làm lại để luyện' : 'Làm bài →') + '</a></div>';
+        '<div class="kh-bt-hanh"><a class="kh-nut ' + (daCham ? '' : 'is-chinh') + '" href="#de-' + esc(bt.id) + '">' + (daCham ? (bt.nhap ? 'Xem bài, luyện tiếp' : 'Xem bài, làm lại để luyện') : bt.nhap ? 'Làm tiếp →' : 'Làm bài →') + '</a></div>';
       return h + '</li>';
     }
     if (bt.loai === 'chep-chu') {
@@ -459,7 +461,8 @@
       document.body.classList.add('is-de'); DE.hidden = false; window.scrollTo(0, 0);
       window.HyvDeOn.mo({ bt: m[1], goi: goi, esc: esc, khung: DE, uid: (auth().user || {}).id, dong: function () { location.hash = ''; } });
     } else if (!DE.hidden) {
-      document.body.classList.remove('is-de'); DE.hidden = true; DE.innerHTML = ''; window.HyvDeOn.dong(); window.scrollTo(0, 0); tai();
+      document.body.classList.remove('is-de'); DE.hidden = true; DE.innerHTML = ''; window.scrollTo(0, 0);
+      window.HyvDeOn.dong().then(function () { tai(); }); // đợi lưu xong bài dở rồi mới tải, để số câu đúng
     }
   }
   window.addEventListener('hashchange', theoHash);

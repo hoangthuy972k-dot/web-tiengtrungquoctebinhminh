@@ -1,0 +1,500 @@
+{
+ "khoiDong": {
+  "de": "Bài 8 nói về thể thao và sức khoẻ: chơi cầu lông, bị sốt, nằm viện. Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+  "goiY": "chọn từ mới đúng cho mỗi ảnh",
+  "nhanTen": "Từ mới",
+  "khen": "🎉 Đúng hết! Khoẻ mạnh vào bài 8 nào.",
+  "mon": [
+   {
+    "anh": "yu-mao-qiu",
+    "ten": "羽毛球",
+    "giai": "Cây vợt và quả cầu lông có lông vũ — 羽毛球 yǔmáoqiú (羽毛 lông vũ + 球 bóng). Lý Văn: 我下课以后常去打羽毛球。"
+   },
+   {
+    "anh": "ti-yu-guan",
+    "ten": "体育馆",
+    "giai": "Nhà thi đấu trong nhà với sân cầu lông — 体育馆 tǐyùguǎn. Lý Văn thường gặp Thiên Trung ở đây."
+   },
+   {
+    "anh": "ti-wen-ji",
+    "ten": "发烧",
+    "giai": "Nhiệt kế báo 40,2 độ — người này đang sốt cao: 发烧 fāshāo (发高烧)."
+   },
+   {
+    "anh": "er-duo",
+    "ten": "耳朵",
+    "giai": "Cận cảnh một cái tai — 耳朵 ěrduo. Thiên Trung đi bơi về thì 耳朵一直有点儿疼。"
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "tu": [
+    "体育馆",
+    "羽毛球"
+   ],
+   "anh": [
+    {
+     "anh": "ti-yu-guan",
+     "chu": "体育馆"
+    },
+    {
+     "anh": "yu-mao-qiu",
+     "chu": "羽毛球"
+    }
+   ],
+   "cum": {
+    "体育馆": [
+     "去体育馆",
+     "学校的体育馆"
+    ],
+    "羽毛球": [
+     "打羽毛球",
+     "一起打羽毛球"
+    ]
+   },
+   "vd": {
+    "体育馆": [
+     "学校的体育馆很大，我们常在那儿打篮球。"
+    ],
+    "羽毛球": [
+     "星期六我们一起去打羽毛球吧。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "最近",
+    "以后"
+   ],
+   "cum": {
+    "最近": [
+     "最近很忙",
+     "最近怎么样"
+    ],
+    "以后": [
+     "下课以后",
+     "以后再说"
+    ]
+   },
+   "vd": {
+    "最近": [
+     "你最近忙不忙？",
+     [
+      "最近我每天都骑自行车上班。",
+      "Dạo này ngày nào tôi cũng đạp xe đi làm."
+     ]
+    ],
+    "以后": [
+     "以后我想去中国工作。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "常",
+    "习惯"
+   ],
+   "cum": {
+    "常": [
+     "常去",
+     "不常"
+    ],
+    "习惯": [
+     "好习惯",
+     "不习惯"
+    ]
+   },
+   "vd": {
+    "常": [
+     "星期天我常和朋友去爬山。"
+    ],
+    "习惯": [
+     "我已经习惯了这里的天气。",
+     [
+      "早睡早起是一个好习惯。",
+      "Ngủ sớm dậy sớm là một thói quen tốt."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "胖",
+    "健康"
+   ],
+   "cum": {
+    "胖": [
+     "胖了",
+     "有点儿胖"
+    ],
+    "健康": [
+     "身体健康",
+     "健康的生活习惯"
+    ]
+   },
+   "vd": {
+    "胖": [
+     "他比去年胖了一点儿。",
+     [
+      "每天吃这么多甜的东西，会胖的。",
+      "Ngày nào cũng ăn nhiều đồ ngọt thế này sẽ béo đấy."
+     ]
+    ],
+    "健康": [
+     "我奶奶八十岁了，身体还很健康。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "耳朵",
+    "腿"
+   ],
+   "anh": [
+    {
+     "anh": "er-duo",
+     "chu": "耳朵"
+    }
+   ],
+   "cum": {
+    "耳朵": [
+     "耳朵疼",
+     "两只耳朵"
+    ],
+    "腿": [
+     "腿疼",
+     "两条腿"
+    ]
+   },
+   "vd": {
+    "耳朵": [
+     "我耳朵疼，想去医院看看。"
+    ],
+    "腿": [
+     "爬了一天山，我的腿很累。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "发烧",
+    "低"
+   ],
+   "anh": [
+    {
+     "anh": "ti-wen-ji",
+     "chu": "40.2°C — 发高烧"
+    }
+   ],
+   "cum": {
+    "发烧": [
+     "发高烧",
+     "不发烧了"
+    ],
+    "低": [
+     "发低烧",
+     "太低了"
+    ]
+   },
+   "vd": {
+    "发烧": [
+     "孩子发烧了，我们得马上去医院。"
+    ],
+    "低": [
+     "这个椅子太低了，坐着不舒服。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "感冒",
+    "注意"
+   ],
+   "cum": {
+    "感冒": [
+     "感冒了",
+     "感冒药"
+    ],
+    "注意": [
+     "注意身体",
+     "注意休息"
+    ]
+   },
+   "vd": {
+    "感冒": [
+     "天冷了，多穿点儿衣服，别感冒了。"
+    ],
+    "注意": [
+     [
+      "开车的时候要注意红绿灯。",
+      "Khi lái xe phải chú ý đèn giao thông."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "关心",
+    "担心"
+   ],
+   "cum": {
+    "关心": [
+     "关心别人",
+     "很关心"
+    ],
+    "担心": [
+     "别担心",
+     "不用担心"
+    ]
+   },
+   "vd": {
+    "关心": [
+     "妈妈很关心我的身体。"
+    ],
+    "担心": [
+     "别担心，我已经好多了。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "住院",
+    "出院"
+   ],
+   "anh": [
+    {
+     "anh": "bing-chuang",
+     "chu": "giường bệnh — 住院"
+    }
+   ],
+   "cum": {
+    "住院": [
+     "需要住院",
+     "住了三天院"
+    ],
+    "出院": [
+     "能出院",
+     "什么时候出院"
+    ]
+   },
+   "vd": {
+    "住院": [
+     "医生说需要住院做检查。"
+    ],
+    "出院": [
+     "医生说我下个星期就能出院。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "病人",
+    "突然"
+   ],
+   "cum": {
+    "病人": [
+     "看病人",
+     "很多病人"
+    ],
+    "突然": [
+     "突然下雨了",
+     "很突然"
+    ]
+   },
+   "vd": {
+    "病人": [
+     "医生每天早上都来看病人。"
+    ],
+    "突然": [
+     "我们正在上课，外面突然下雨了。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "差不多",
+    "得"
+   ],
+   "cum": {
+    "差不多": [
+     "差不多高",
+     "差不多两年"
+    ],
+    "得": [
+     "得走了",
+     "得多休息"
+    ]
+   },
+   "vd": {
+    "差不多": [
+     "我和哥哥差不多高。"
+    ],
+    "得": [
+     "太晚了，我得回家了。",
+     [
+      "电影差不多要开始了，我们得快点儿走。",
+      "Phim sắp bắt đầu rồi, chúng ta phải đi nhanh lên."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "开",
+    "种"
+   ],
+   "anh": [
+    {
+     "anh": "yao",
+     "chu": "几种药"
+    }
+   ],
+   "cum": {
+    "开": [
+     "开药",
+     "开感冒药"
+    ],
+    "种": [
+     "这种药",
+     "几种水果"
+    ]
+   },
+   "vd": {
+    "开": [
+     "医生，您能给我开点儿感冒药吗？"
+    ],
+    "种": [
+     "这种水果我没吃过。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "方法",
+    "其他"
+   ],
+   "cum": {
+    "方法": [
+     "学习方法",
+     "好方法"
+    ],
+    "其他": [
+     "其他人",
+     "其他东西"
+    ]
+   },
+   "vd": {
+    "方法": [
+     "你学汉语的方法很好。"
+    ],
+    "其他": [
+     "我只认识他，不认识其他人。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "开心",
+    "心里"
+   ],
+   "cum": {
+    "开心": [
+     "很开心",
+     "玩得很开心"
+    ],
+    "心里": [
+     "心里很高兴",
+     "记在心里"
+    ]
+   },
+   "vd": {
+    "开心": [
+     "昨天的生日会我们玩得很开心。"
+    ],
+    "心里": [
+     "他心里很高兴，但是什么也没说。"
+    ]
+   }
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat",
+  "nguoi": [
+   [
+    "李文",
+    "陈天中"
+   ],
+   [
+    "安妮",
+    "陈天中"
+   ],
+   [
+    "安妮",
+    "陈天中"
+   ],
+   [
+    "陈天中"
+   ]
+  ],
+  "anh": [
+   null,
+   null,
+   {
+    "anh": "bing-chuang",
+    "chu": "Phòng bệnh trong bệnh viện"
+   },
+   null
+  ]
+ },
+ "nguonAnh": [
+  {
+   "anh": "yu-mao-qiu",
+   "tacPham": "Rachetă de badminton şi fluturaş",
+   "tacGia": "Vladimir Maftei",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=69770121"
+  },
+  {
+   "anh": "ti-yu-guan",
+   "tacPham": "Badminton Court at IITD",
+   "tacGia": "Ruturajpol",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=184330151"
+  },
+  {
+   "anh": "bing-chuang",
+   "tacPham": "AcıbademHospitalAltunizade (3)",
+   "tacGia": "CeeGee",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=60397926"
+  },
+  {
+   "anh": "yao",
+   "tacPham": "Polish Doxepin Pilva (doxepine) tablets, 10 and 25 mg",
+   "tacGia": "Żółwiciel",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=12253170"
+  },
+  {
+   "anh": "ti-wen-ji",
+   "tacPham": "Digital thermometer displaying 40.2 °C",
+   "tacGia": "Jacek Halicki",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=203107709"
+  },
+  {
+   "anh": "er-duo",
+   "tacPham": "Close up of man's ear 02",
+   "tacGia": "TONY LU",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=119297109"
+  }
+ ]
+}

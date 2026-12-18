@@ -1,0 +1,474 @@
+{
+ "khoiDong": {
+  "de": "Bài 16 kể chuyện đi vườn thú xem gấu trúc. Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+  "goiY": "chọn từ mới đúng cho mỗi ảnh",
+  "nhanTen": "Từ mới",
+  "khen": "🎉 Đúng hết! Mình cùng vào 熊猫馆 thôi.",
+  "mon": [
+   {
+    "anh": "xiong-mao",
+    "ten": "大熊猫",
+    "giai": "Con gấu lông trắng, tai và quanh mắt đen — 大熊猫 dàxióngmāo (gấu trúc), 中国的国宝."
+   },
+   {
+    "anh": "zhu-zi",
+    "ten": "竹子",
+    "giai": "Rừng cây thân thẳng, có đốt — 竹子 zhúzi (tre, trúc), món ăn chính của gấu trúc: 大熊猫只吃竹子。"
+   },
+   {
+    "anh": "zhang-zui",
+    "ten": "嘴",
+    "giai": "Chú mèo đang há to miệng — 嘴 zuǐ (miệng); há miệng là 张嘴 zhāng zuǐ."
+   },
+   {
+    "anh": "zang-xie",
+    "ten": "脏",
+    "giai": "Đôi giày dính đầy bùn đất — 脏 zāng (bẩn). 你的鞋太脏了，快去洗洗吧。"
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "tu": [
+    "大熊猫",
+    "国宝"
+   ],
+   "anh": [
+    {
+     "anh": "xiong-mao",
+     "chu": "中国的国宝"
+    }
+   ],
+   "cum": {
+    "大熊猫": [
+     "一只大熊猫",
+     "可爱的大熊猫"
+    ],
+    "国宝": [
+     "中国的国宝",
+     "国宝大熊猫"
+    ]
+   },
+   "vd": {
+    "大熊猫": [
+     "大熊猫身上只有黑色和白色。",
+     [
+      "我第一次在动物园看见大熊猫，它们可爱极了。",
+      "Lần đầu tiên tôi thấy gấu trúc ở vườn thú, chúng đáng yêu cực kỳ."
+     ]
+    ],
+    "国宝": [
+     "这些画儿都是国宝，有一千多年的历史了。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "竹子",
+    "野生"
+   ],
+   "anh": [
+    {
+     "anh": "zhu-zi",
+     "chu": "很多竹子"
+    }
+   ],
+   "cum": {
+    "竹子": [
+     "吃竹子",
+     "很多竹子"
+    ],
+    "野生": [
+     "野生动物",
+     "野生大熊猫"
+    ]
+   },
+   "vd": {
+    "竹子": [
+     "我家后面有很多竹子，夏天在那里很凉快。"
+    ],
+    "野生": [
+     "这些野生动物生活在大山里。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "动物园",
+    "动物"
+   ],
+   "cum": {
+    "动物园": [
+     "去动物园",
+     "动物园门口"
+    ],
+    "动物": [
+     "小动物",
+     "喜欢动物"
+    ]
+   },
+   "vd": {
+    "动物园": [
+     "动物园离我家不远，走路十分钟就到了。"
+    ],
+    "动物": [
+     "你最喜欢什么动物？"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "张",
+    "嘴"
+   ],
+   "anh": [
+    {
+     "anh": "zhang-zui",
+     "chu": "张着嘴"
+    }
+   ],
+   "cum": {
+    "张": [
+     "张嘴",
+     "张开手"
+    ],
+    "嘴": [
+     "嘴里",
+     "小嘴"
+    ]
+   },
+   "vd": {
+    "张": [
+     "医生说：“请张开嘴，我看一下。”"
+    ],
+    "嘴": [
+     "他嘴里一直说“没事”，其实心里很难过。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "脚",
+    "脸"
+   ],
+   "anh": [],
+   "cum": {
+    "脚": [
+     "脚边",
+     "洗脚"
+    ],
+    "脸": [
+     "洗脸",
+     "小脸"
+    ]
+   },
+   "vd": {
+    "脚": [
+     "走了一天路，我的脚疼极了。"
+    ],
+    "脸": [
+     "他每天早上起床后先洗脸，然后吃早饭。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "脏",
+    "可爱"
+   ],
+   "anh": [
+    {
+     "anh": "zang-xie",
+     "chu": "脏鞋"
+    }
+   ],
+   "cum": {
+    "脏": [
+     "脏衣服",
+     "又脏又小"
+    ],
+    "可爱": [
+     "可爱的小猫",
+     "可爱极了"
+    ]
+   },
+   "vd": {
+    "脏": [
+     "你的鞋太脏了，快去洗洗吧。"
+    ],
+    "可爱": [
+     "你妹妹的女儿长得真可爱。",
+     [
+      "奶奶养的小猫特别可爱，大家都喜欢它。",
+      "Con mèo nhỏ bà nuôi đáng yêu lắm, ai cũng thích nó."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "照顾",
+    "身边"
+   ],
+   "cum": {
+    "照顾": [
+     "照顾老人",
+     "照顾好自己"
+    ],
+    "身边": [
+     "在身边",
+     "身边的人"
+    ]
+   },
+   "vd": {
+    "照顾": [
+     "妈妈生病了，我得在家照顾她。"
+    ],
+    "身边": [
+     "我的手机不在身边，晚一点儿给你打电话。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "好像",
+    "认得"
+   ],
+   "cum": {
+    "好像": [
+     "好像……一样",
+     "好像我们的孩子"
+    ],
+    "认得": [
+     "认得路",
+     "认得这个字"
+    ]
+   },
+   "vd": {
+    "好像": [
+     "这里的冬天好像春天一样，一点儿也不冷。"
+    ],
+    "认得": [
+     "我很久没回去了，那里的路我已经不认得了。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "一会儿",
+    "半天"
+   ],
+   "cum": {
+    "一会儿": [
+     "等一会儿",
+     "一会儿……一会儿……"
+    ],
+    "半天": [
+     "等了半天",
+     "找了半天"
+    ]
+   },
+   "vd": {
+    "一会儿": [
+     "你等我一会儿，我马上就来。",
+     [
+      "弟弟一会儿看书，一会儿玩游戏，作业还没写完。",
+      "Em trai lúc thì đọc sách, lúc thì chơi game, bài tập vẫn chưa làm xong."
+     ]
+    ],
+    "半天": [
+     "我在门口等了你半天，你怎么才来？"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "奇怪",
+    "其实"
+   ],
+   "cum": {
+    "奇怪": [
+     "真奇怪",
+     "奇怪的名字"
+    ],
+    "其实": [
+     "其实不难",
+     "其实应该"
+    ]
+   },
+   "vd": {
+    "奇怪": [
+     "真奇怪，我的手机刚才还在桌子上，现在不见了。"
+    ],
+    "其实": [
+     "他看起来很年轻，其实已经五十多岁了。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "大人",
+    "喜爱"
+   ],
+   "cum": {
+    "大人": [
+     "大人和孩子",
+     "跟大人一起"
+    ],
+    "喜爱": [
+     "最喜爱",
+     "大家喜爱的"
+    ]
+   },
+   "vd": {
+    "大人": [
+     "这个电影大人和孩子都可以看。"
+    ],
+    "喜爱": [
+     "这本书受到了很多孩子的喜爱。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "周末",
+    "全"
+   ],
+   "cum": {
+    "周末": [
+     "这个周末",
+     "每个周末"
+    ],
+    "全": [
+     "全世界",
+     "全家"
+    ]
+   },
+   "vd": {
+    "周末": [
+     "这个周末你打算做什么？",
+     [
+      "上个周末，我们全家去河边玩了。",
+      "Cuối tuần trước cả nhà tôi ra bờ sông chơi."
+     ]
+    ],
+    "全": [
+     "这件事全班同学都知道了。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "关于"
+   ],
+   "cum": {
+    "关于": [
+     "关于这个问题",
+     "关于大熊猫的书"
+    ]
+   },
+   "vd": {
+    "关于": [
+     "我想看一本关于中国历史的书。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "饱"
+   ],
+   "cum": {
+    "饱": [
+     "吃饱了",
+     "没吃饱"
+    ]
+   },
+   "vd": {
+    "饱": [
+     "我吃饱了，你们慢慢吃。",
+     [
+      "早上没吃饱，现在我有点儿饿。",
+      "Sáng nay ăn chưa no, giờ tôi hơi đói."
+     ]
+    ]
+   }
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat",
+  "nguoi": [
+   [
+    "刘小雪",
+    {
+     "ten": "工作人员",
+     "anh": "vai-ban-hang"
+    },
+    "王一雪"
+   ],
+   [
+    "刘小明",
+    "王一雪",
+    "刘小雪"
+   ],
+   [
+    "刘小雪",
+    "王一雪",
+    "刘小明"
+   ],
+   [
+    "王一雪"
+   ]
+  ],
+  "anh": [
+   null,
+   null,
+   null,
+   {
+    "anh": "/images/truc-quan/hsk3v3/bai-1/ri-ji.webp",
+    "chu": "王一雪 viết nhật ký về chuyến đi vườn thú"
+   }
+  ]
+ },
+ "nguonAnh": [
+  {
+   "anh": "xiong-mao",
+   "tacPham": "Panda géant (Ailuropoda melanoleuca) (1)",
+   "tacGia": "Gzen92",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=81579500"
+  },
+  {
+   "anh": "zhu-zi",
+   "tacPham": "Bamboo Grove, Arashiyama, Kyoto, Japan",
+   "tacGia": "Basile Morin",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=82606736"
+  },
+  {
+   "anh": "zhang-zui",
+   "tacPham": "Cat Yawning 2",
+   "tacGia": "Akira 001",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=132463048"
+  },
+  {
+   "anh": "zang-xie",
+   "tacPham": "Mine arbeidssko fra Kloppen",
+   "tacGia": "Øyvind Holmstad",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=73848325"
+  },
+  {
+   "anh": "/images/truc-quan/hsk3v3/bai-1/ri-ji.webp",
+   "tacPham": "Person writing in notebook while using laptop at a modern workspace",
+   "tacGia": "Shixart1985",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=186624327"
+  }
+ ]
+}

@@ -1,0 +1,560 @@
+{
+ "khoiDong": {
+  "de": "Bài 12 nói về thời tiết và bốn mùa (四季) ở Bắc Kinh. Mỗi ảnh là một mùa — chạm một ảnh rồi chạm tên mùa hợp với ảnh đó.",
+  "goiY": "chọn mùa đúng cho mỗi ảnh",
+  "nhanTen": "Mùa",
+  "khen": "🎉 Đúng hết! Em đã gọi đúng tên cả bốn mùa.",
+  "mon": [
+   {
+    "anh": "chun-tian",
+    "ten": "春天",
+    "giai": "Hàng cây anh đào nở trắng hai bên đường — 春天 chūntiān (mùa xuân). Bài khoá: 北京的春天最舒服，天气不冷不热。"
+   },
+   {
+    "anh": "xia-tian",
+    "ten": "夏天",
+    "giai": "Đầm sen xanh mướt, hoa sen nở — 夏天 xiàtiān (mùa hè). 夏天白天很热，但是晚上比较凉快。"
+   },
+   {
+    "anh": "qiu-tian",
+    "ten": "秋天",
+    "giai": "Rừng cây lá đỏ, lá vàng phủ kín lối đi — 秋天 qiūtiān (mùa thu): 树上的叶子都变成了红色、黄色。"
+   },
+   {
+    "anh": "dong-tian",
+    "ten": "冬天",
+    "giai": "Cây cối và công viên phủ đầy tuyết — 冬天 dōngtiān (mùa đông). 冬天虽然冷，但是下雪的时候特别漂亮。"
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "tu": [
+    "街",
+    "开花"
+   ],
+   "anh": [
+    {
+     "anh": "chun-tian",
+     "chu": "街上的树都开花了"
+    }
+   ],
+   "cum": {
+    "街": [
+     "街上",
+     "一条街"
+    ],
+    "开花": [
+     "开花的时候",
+     "开了很多花"
+    ]
+   },
+   "vd": {
+    "街": [
+     "这条街上有很多饭馆。",
+     [
+      "我们去街上走走吧，外面很凉快。",
+      "Mình ra phố đi dạo đi, ngoài trời mát lắm."
+     ]
+    ],
+    "开花": [
+     "我买的花终于开花了。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "公园",
+    "船"
+   ],
+   "anh": [
+    {
+     "anh": "chuan",
+     "chu": "在公园里坐船"
+    }
+   ],
+   "cum": {
+    "公园": [
+     "去公园",
+     "公园门口"
+    ],
+    "船": [
+     "坐船",
+     "一条船"
+    ]
+   },
+   "vd": {
+    "公园": [
+     "我家旁边有一个公园，我每天早上去那儿跑步。"
+    ],
+    "船": [
+     "坐船比坐飞机慢，但是很有意思。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "刮",
+    "风"
+   ],
+   "cum": {
+    "刮": [
+     "刮风",
+     "刮大风"
+    ],
+    "风": [
+     "大风",
+     "有风"
+    ]
+   },
+   "vd": {
+    "刮": [
+     "外面刮大风了，你多穿一件衣服吧。"
+    ],
+    "风": [
+     "今天风很大，骑自行车不太方便。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "伞",
+    "把"
+   ],
+   "anh": [
+    {
+     "anh": "san",
+     "chu": "一把伞"
+    }
+   ],
+   "cum": {
+    "伞": [
+     "雨伞",
+     "带伞"
+    ],
+    "把": [
+     "一把伞",
+     "一把椅子"
+    ]
+   },
+   "vd": {
+    "伞": [
+     "外面下雨了，别忘了带伞。"
+    ],
+    "把": [
+     "教室里有三十把椅子。",
+     [
+      "门口有两把伞，你拿一把吧。",
+      "Ở cửa có hai cái ô, bạn cầm một cái đi."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "借",
+    "雨衣"
+   ],
+   "anh": [
+    {
+     "anh": "yu-yi",
+     "chu": "小狗也穿雨衣"
+    }
+   ],
+   "cum": {
+    "借": [
+     "借书",
+     "借一下"
+    ],
+    "雨衣": [
+     "穿雨衣",
+     "一件雨衣"
+    ]
+   },
+   "vd": {
+    "借": [
+     "我能借一下你的笔吗？",
+     [
+      "我的雨衣借给同事了，所以今天没带。",
+      "Áo mưa của tôi cho đồng nghiệp mượn rồi, nên hôm nay không mang."
+     ]
+    ],
+    "雨衣": [
+     "骑自行车的时候，下雨要穿雨衣。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "新闻",
+    "关注"
+   ],
+   "cum": {
+    "新闻": [
+     "看新闻",
+     "新闻里说"
+    ],
+    "关注": [
+     "关注天气",
+     "关注新闻"
+    ]
+   },
+   "vd": {
+    "新闻": [
+     "爸爸每天晚上都看新闻。"
+    ],
+    "关注": [
+     "最近大家都很关注这个新闻。",
+     [
+      "明天我们要去公园，所以我很关注明天的天气。",
+      "Mai chúng tôi đi công viên nên tôi rất để ý thời tiết ngày mai."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "季节",
+    "四季"
+   ],
+   "cum": {
+    "季节": [
+     "哪个季节",
+     "最喜欢的季节"
+    ],
+    "四季": [
+     "一年四季",
+     "北京的四季"
+    ]
+   },
+   "vd": {
+    "季节": [
+     "这个季节来北京旅游的人特别多。",
+     [
+      "一年有四个季节，我最喜欢秋天。",
+      "Một năm có bốn mùa, tôi thích nhất mùa thu."
+     ]
+    ],
+    "四季": [
+     "这里四季都很舒服，不冷不热。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "春天",
+    "冬天"
+   ],
+   "anh": [
+    {
+     "anh": "chun-tian",
+     "chu": "春天"
+    },
+    {
+     "anh": "dong-tian",
+     "chu": "冬天"
+    }
+   ],
+   "cum": {
+    "春天": [
+     "今年春天",
+     "春天的花"
+    ],
+    "冬天": [
+     "去年冬天",
+     "冬天的时候"
+    ]
+   },
+   "vd": {
+    "春天": [
+     "春天到了，公园里的花都开了。"
+    ],
+    "冬天": [
+     "冬天的早上我不想起床。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "夏天",
+    "凉快"
+   ],
+   "anh": [
+    {
+     "anh": "xia-tian",
+     "chu": "夏天的公园"
+    }
+   ],
+   "cum": {
+    "夏天": [
+     "夏天的晚上",
+     "一到夏天"
+    ],
+    "凉快": [
+     "比较凉快",
+     "凉快的地方"
+    ]
+   },
+   "vd": {
+    "夏天": [
+     "夏天我最喜欢去海边游泳。"
+    ],
+    "凉快": [
+     "这个房间有空调，很凉快。",
+     [
+      "下了一会儿雨，天气凉快多了。",
+      "Mưa một lúc, trời mát hẳn ra."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "秋天",
+    "叶子"
+   ],
+   "anh": [
+    {
+     "anh": "qiu-tian",
+     "chu": "秋天"
+    },
+    {
+     "anh": "ye-zi",
+     "chu": "红色的叶子"
+    }
+   ],
+   "cum": {
+    "秋天": [
+     "秋天的叶子",
+     "今年秋天"
+    ],
+    "叶子": [
+     "绿色的叶子",
+     "树叶"
+    ]
+   },
+   "vd": {
+    "秋天": [
+     "我们秋天去爬山吧，那时候山上的叶子很漂亮。"
+    ],
+    "叶子": [
+     "这种树的叶子很大。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "变",
+    "变成"
+   ],
+   "cum": {
+    "变": [
+     "变好",
+     "变冷"
+    ],
+    "变成": [
+     "变成红色",
+     "慢慢变成"
+    ]
+   },
+   "vd": {
+    "变": [
+     "你一点儿都没变，还是那么年轻。",
+     [
+      "天气变冷了，出门多穿点儿衣服。",
+      "Trời trở lạnh rồi, ra ngoài nhớ mặc thêm áo."
+     ]
+    ],
+    "变成": [
+     "几年不见，那个小男孩儿变成了大学生。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "变化",
+    "常常"
+   ],
+   "cum": {
+    "变化": [
+     "天气变化",
+     "有变化"
+    ],
+    "常常": [
+     "常常来",
+     "常常下雨"
+    ]
+   },
+   "vd": {
+    "变化": [
+     "这几年我们小区的变化很大。",
+     [
+      "这个城市的变化太大了，我都不认识了。",
+      "Thành phố này thay đổi nhiều quá, tôi chẳng nhận ra nữa."
+     ]
+    ],
+    "常常": [
+     "小时候我常常跟爷爷去公园。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "工作日",
+    "刚才"
+   ],
+   "cum": {
+    "工作日": [
+     "工作日的早上",
+     "五个工作日"
+    ],
+    "刚才": [
+     "刚才的电话",
+     "刚才说的话"
+    ]
+   },
+   "vd": {
+    "工作日": [
+     "工作日我七点起床，星期六可以多睡一会儿。"
+    ],
+    "刚才": [
+     "刚才你给我打电话了吗？我没听见。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "地方"
+   ],
+   "cum": {
+    "地方": [
+     "什么地方",
+     "很远的地方"
+    ]
+   },
+   "vd": {
+    "地方": [
+     "你最想去什么地方旅游？",
+     [
+      "北京有很多好玩儿的地方。",
+      "Bắc Kinh có rất nhiều chỗ vui chơi."
+     ]
+    ]
+   }
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat",
+  "nguoi": [
+   [
+    "白家月",
+    "王老师"
+   ],
+   [
+    "白家月",
+    "王老师"
+   ],
+   [
+    "白家月",
+    "王老师"
+   ],
+   [
+    "王老师"
+   ]
+  ],
+  "anh": [
+   null,
+   null,
+   {
+    "anh": "/images/truc-quan/hsk1v3/bai-1/lop-trong.webp",
+    "chu": "在教室里"
+   },
+   {
+    "anh": "/images/truc-quan/hsk3v3/bai-1/ri-ji.webp",
+    "chu": "Cô Vương viết nhật ký"
+   }
+  ]
+ },
+ "nguonAnh": [
+  {
+   "anh": "chun-tian",
+   "tacPham": "Street blossoming cherry trees Yakushidai",
+   "tacGia": "NRRH",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=10981546"
+  },
+  {
+   "anh": "xia-tian",
+   "tacPham": "Lianchi Academy Museum",
+   "tacGia": "유신예",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=180528796"
+  },
+  {
+   "anh": "chuan",
+   "tacPham": "VM Yuanmingyuan Lotus pond 4449",
+   "tacGia": "Vmenkov",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=10763355"
+  },
+  {
+   "anh": "qiu-tian",
+   "tacPham": "Enchanted Autumn In South Italy (236430423)",
+   "tacGia": "Gianfranco Vitolo",
+   "giayPhep": "CC BY 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/3.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=71345987"
+  },
+  {
+   "anh": "ye-zi",
+   "tacPham": "Leaves In Red (135178405)",
+   "tacGia": "Damian",
+   "giayPhep": "CC BY 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/3.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=74049271"
+  },
+  {
+   "anh": "dong-tian",
+   "tacPham": "New York City Hall Park winter",
+   "tacGia": "Ivailo Dochkov",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=710648"
+  },
+  {
+   "anh": "san",
+   "tacPham": "Closeup of black umbrella in rain",
+   "tacGia": "Shixart1985",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=194443088"
+  },
+  {
+   "anh": "yu-yi",
+   "tacPham": "Profile Raincoat 100 percent Recycled PET fabric",
+   "tacGia": "Eco-Pup",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=18405588"
+  },
+  {
+   "anh": "/images/truc-quan/hsk1v3/bai-1/lop-trong.webp",
+   "tacPham": "Empty classroom views",
+   "tacGia": "Shanmughapriya200410",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=194273588"
+  },
+  {
+   "anh": "/images/truc-quan/hsk3v3/bai-1/ri-ji.webp",
+   "tacPham": "Person writing in notebook while using laptop at a modern workspace",
+   "tacGia": "Shixart1985",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=186624327"
+  }
+ ]
+}

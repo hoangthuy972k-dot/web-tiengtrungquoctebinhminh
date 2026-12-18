@@ -1,0 +1,523 @@
+{
+ "khoiDong": {
+  "de": "Bài 11 kể chuyện ở công ty: họp hành, gửi email, xin nghỉ, đi làm ở thành phố khác. Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+  "goiY": "chọn từ mới đúng cho mỗi ảnh",
+  "nhanTen": "Từ mới",
+  "khen": "🎉 Đúng hết! Em đã sẵn sàng đi làm ở công ty rồi.",
+  "mon": [
+   {
+    "anh": "hui-yi",
+    "ten": "会议",
+    "giai": "Phòng họp xếp sẵn ghế và màn chiếu — nơi tổ chức 会议 huìyì (cuộc họp). Bài khoá: 会议地点换到第一会议室。"
+   },
+   {
+    "anh": "bi-ji-ben",
+    "ten": "笔记本",
+    "giai": "Chiếc máy tính xách tay trên bàn — 笔记本 bǐjìběn (nói đủ: 笔记本电脑)."
+   },
+   {
+    "anh": "xiu-jia",
+    "ten": "休假",
+    "giai": "Bãi biển với ô và ghế nằm — nghỉ phép đi chơi là 休假 xiūjià."
+   },
+   {
+    "anh": "cheng-shi",
+    "ten": "城市",
+    "giai": "Những toà nhà chọc trời bên sông Hoàng Phố, Thượng Hải — một 城市 chéngshì (thành phố) rất lớn."
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "tu": [
+    "会议",
+    "室"
+   ],
+   "anh": [
+    {
+     "anh": "hui-yi",
+     "chu": "会议室"
+    }
+   ],
+   "cum": {
+    "会议": [
+     "下午的会议",
+     "参加会议"
+    ],
+    "室": [
+     "会议室",
+     "第一会议室"
+    ]
+   },
+   "vd": {
+    "会议": [
+     "今天的会议很重要，大家别迟到。",
+     [
+      "这次会议的时间和地点都换了。",
+      "Thời gian và địa điểm cuộc họp lần này đều đổi rồi."
+     ]
+    ],
+    "室": [
+     "我们的教室在三层，办公室在一层。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "开会",
+    "经理"
+   ],
+   "cum": {
+    "开会": [
+     "开一个会",
+     "开完会"
+    ],
+    "经理": [
+     "公司经理",
+     "新经理"
+    ]
+   },
+   "vd": {
+    "开会": [
+     [
+      "开会的时候，请大家别看手机。",
+      "Trong lúc họp, mọi người đừng xem điện thoại nhé."
+     ],
+     [
+      "经理在开会，你下午再来吧。",
+      "Giám đốc đang họp, chiều anh quay lại nhé."
+     ]
+    ],
+    "经理": [
+     "我们经理对大家很好，也很关心我们。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "后天",
+    "地点"
+   ],
+   "cum": {
+    "后天": [
+     "后天上午",
+     "后天晚上"
+    ],
+    "地点": [
+     "会议地点",
+     "时间和地点"
+    ]
+   },
+   "vd": {
+    "后天": [
+     "今天是星期三，后天是星期五。",
+     [
+      "后天是妈妈的生日，我想给她买个礼物。",
+      "Ngày kia là sinh nhật mẹ, tôi muốn mua cho mẹ một món quà."
+     ]
+    ],
+    "地点": [
+     "请告诉我考试的时间和地点。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "发",
+    "邮箱"
+   ],
+   "cum": {
+    "发": [
+     "发邮件",
+     "发照片"
+    ],
+    "邮箱": [
+     "公司的邮箱",
+     "看邮箱"
+    ]
+   },
+   "vd": {
+    "发": [
+     "我把照片发给你了，你看看。"
+    ],
+    "邮箱": [
+     [
+      "每天上班以后，我先看一下公司的邮箱。",
+      "Mỗi ngày đến công ty, việc đầu tiên tôi làm là xem hộp thư của công ty."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "笔记本",
+    "声音"
+   ],
+   "anh": [
+    {
+     "anh": "bi-ji-ben",
+     "chu": "笔记本电脑"
+    }
+   ],
+   "cum": {
+    "笔记本": [
+     "笔记本电脑",
+     "带笔记本"
+    ],
+    "声音": [
+     "好听的声音",
+     "听不见声音"
+    ]
+   },
+   "vd": {
+    "笔记本": [
+     "我的笔记本电脑坏了，能用一下你的吗？"
+    ],
+    "声音": [
+     "她唱歌的声音很好听。",
+     [
+      "电视的声音太大了，我听不清楚你说什么。",
+      "Tiếng ti vi to quá, tôi nghe không rõ bạn nói gì."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "或者",
+    "或"
+   ],
+   "cum": {
+    "或者": [
+     "今天或者明天",
+     "坐地铁或者打车"
+    ],
+    "或": [
+     "工作或学习",
+     "一个或两个"
+    ]
+   },
+   "vd": {
+    "或者": [
+     "你可以坐地铁或者打车去学校。",
+     [
+      "星期六或者星期天，我们去看看爷爷吧。",
+      "Thứ Bảy hoặc Chủ nhật, chúng mình đi thăm ông nhé."
+     ]
+    ],
+    "或": [
+     "你可以打电话或发邮件告诉我。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "看来",
+    "只能"
+   ],
+   "cum": {
+    "看来": [
+     "看来不行",
+     "看来要下雨了"
+    ],
+    "只能": [
+     "只能等",
+     "只能走路去"
+    ]
+   },
+   "vd": {
+    "看来": [
+     "这么晚了，看来他今天不会来了。",
+     [
+      "你的汉语说得这么好，看来你学了很长时间。",
+      "Bạn nói tiếng Trung giỏi thế, xem ra học lâu lắm rồi."
+     ]
+    ],
+    "只能": [
+     "电梯坏了，我们只能走上去。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "办法",
+    "解决"
+   ],
+   "cum": {
+    "办法": [
+     "想办法",
+     "好办法"
+    ],
+    "解决": [
+     "解决问题",
+     "一起解决"
+    ]
+   },
+   "vd": {
+    "办法": [
+     "你有什么好办法吗？"
+    ],
+    "解决": [
+     "有问题我们一起解决。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "别人",
+    "同事"
+   ],
+   "cum": {
+    "别人": [
+     "帮助别人",
+     "别人的东西"
+    ],
+    "同事": [
+     "新同事",
+     "公司的同事"
+    ]
+   },
+   "vd": {
+    "别人": [
+     "这是别人的书，你别拿。",
+     [
+      "别着急，我们可以问问别人。",
+      "Đừng sốt ruột, chúng ta có thể hỏi người khác."
+     ]
+    ],
+    "同事": [
+     "我的同事都很热情，经常帮助我。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "请假",
+    "休假"
+   ],
+   "anh": [
+    {
+     "anh": "xiu-jia",
+     "chu": "休假的时候去海边"
+    }
+   ],
+   "cum": {
+    "请假": [
+     "请一天假",
+     "跟经理请假"
+    ],
+    "休假": [
+     "去休假",
+     "休一个星期假"
+    ]
+   },
+   "vd": {
+    "请假": [
+     "他说家里有点儿事，所以请假了。",
+     [
+      "明天我要去医院，想跟经理请假。",
+      "Mai tôi phải đi bệnh viện, muốn xin giám đốc nghỉ."
+     ]
+    ],
+    "休假": [
+     [
+      "经理下个星期去休假，不在公司。",
+      "Tuần sau giám đốc đi nghỉ phép, không có ở công ty."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "怕",
+    "愿意"
+   ],
+   "cum": {
+    "怕": [
+     "怕冷",
+     "怕迟到"
+    ],
+    "愿意": [
+     "愿意帮忙",
+     "不愿意去"
+    ]
+   },
+   "vd": {
+    "怕": [
+     "我妹妹怕狗。",
+     [
+      "我怕迟到，所以早上六点就起床了。",
+      "Tôi sợ đến muộn nên sáu giờ sáng đã dậy."
+     ]
+    ],
+    "愿意": [
+     "你愿意跟我一起去吗？"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "城市",
+    "生活"
+   ],
+   "anh": [
+    {
+     "anh": "cheng-shi",
+     "chu": "上海是一个大城市"
+    }
+   ],
+   "cum": {
+    "城市": [
+     "大城市",
+     "别的城市"
+    ],
+    "生活": [
+     "大学生活",
+     "在北京生活"
+    ]
+   },
+   "vd": {
+    "城市": [
+     "西安是一个历史很长的城市。",
+     [
+      "大城市的生活很方便，但是人太多了。",
+      "Cuộc sống ở thành phố lớn rất tiện, nhưng đông người quá."
+     ]
+    ],
+    "生活": [
+     "他在中国生活了三年。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "离开",
+    "机会"
+   ],
+   "cum": {
+    "离开": [
+     "离开家",
+     "不想离开"
+    ],
+    "机会": [
+     "好机会",
+     "学习的机会"
+    ]
+   },
+   "vd": {
+    "离开": [
+     "我十八岁就离开家去北京上大学了。"
+    ],
+    "机会": [
+     "这是一个很好的机会，你要好好准备。",
+     [
+      "有机会的话，我想去上海看看。",
+      "Nếu có cơ hội, tôi muốn đi Thượng Hải xem thử."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "为"
+   ],
+   "cum": {
+    "为": [
+     "为你准备",
+     "为家人"
+    ]
+   },
+   "vd": {
+    "为": [
+     "这是同事们为你准备的礼物。",
+     [
+      "妈妈为我们做了很多好吃的菜。",
+      "Mẹ nấu cho chúng tôi rất nhiều món ngon."
+     ]
+    ]
+   }
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat",
+  "nguoi": [
+   [
+    "王一雪",
+    "杨同乐"
+   ],
+   [
+    "王一雪",
+    "杨同乐"
+   ],
+   [
+    "王一雪",
+    "杨同乐"
+   ],
+   [
+    "王一雪"
+   ]
+  ],
+  "anh": [
+   null,
+   null,
+   {
+    "anh": "/images/truc-quan/hsk3v3/bai-10/ban-gong-shi.webp",
+    "chu": "在办公室里"
+   },
+   {
+    "anh": "/images/truc-quan/hsk3v3/bai-1/ri-ji.webp",
+    "chu": "Nhất Tuyết viết nhật ký"
+   }
+  ]
+ },
+ "nguonAnh": [
+  {
+   "anh": "hui-yi",
+   "tacPham": "EBACE 2019, Le Grand-Saconnex (EB190648)",
+   "tacGia": "Matti Blume",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=79124695"
+  },
+  {
+   "anh": "bi-ji-ben",
+   "tacPham": "Laptop on a desk (Unsplash)",
+   "tacGia": "Aleksi Tappura",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=58803792"
+  },
+  {
+   "anh": "xiu-jia",
+   "tacPham": "Morning On The Beach (263999951)",
+   "tacGia": "Ruslan Keba",
+   "giayPhep": "CC BY 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/3.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=71278777"
+  },
+  {
+   "anh": "cheng-shi",
+   "tacPham": "Shanghai skyline from the bund",
+   "tacGia": "pxfuel.com",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=86794481"
+  },
+  {
+   "anh": "/images/truc-quan/hsk3v3/bai-10/ban-gong-shi.webp",
+   "tacPham": "Michał Frąckowiak - Wikidot Offices",
+   "tacGia": "Michał Frąckowiak",
+   "giayPhep": "CC BY-SA 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=115668062"
+  },
+  {
+   "anh": "/images/truc-quan/hsk3v3/bai-1/ri-ji.webp",
+   "tacPham": "Person writing in notebook while using laptop at a modern workspace",
+   "tacGia": "Shixart1985",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=186624327"
+  }
+ ]
+}

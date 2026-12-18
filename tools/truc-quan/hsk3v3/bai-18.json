@@ -1,0 +1,498 @@
+{
+ "khoiDong": {
+  "de": "Bài 18 kể chuyện Gia Nguyệt đón Tết ở nhà Lý Văn. Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+  "goiY": "chọn từ mới đúng cho mỗi ảnh",
+  "nhanTen": "Từ mới",
+  "khen": "🎉 Đúng hết! 过年好！",
+  "mon": [
+   {
+    "anh": "deng-long",
+    "ten": "节日",
+    "giai": "Đèn lồng đỏ treo kín phố — dấu hiệu của 节日 jiérì (ngày lễ, ngày Tết). 春节是中国最重要的节日。"
+   },
+   {
+    "anh": "kuang-quan-shui",
+    "ten": "矿泉水",
+    "giai": "Những chai nước đóng chai — 矿泉水 kuàngquánshuǐ (nước khoáng). Cô Trương: 桌子上有饮料，还有矿泉水。"
+   },
+   {
+    "anh": "mu-biao",
+    "ten": "目标",
+    "giai": "Mũi phi tiêu cắm trúng hồng tâm — trúng 目标 mùbiāo (mục tiêu, cái đích nhắm tới). 我的目标是明年去中国留学。"
+   },
+   {
+    "anh": "/images/truc-quan/hsk1v3/bai-1/qua-tang.webp",
+    "ten": "收",
+    "giai": "Hộp quà thắt nơ — được tặng quà thì 收 shōu (nhận) quà: 收礼物。Gia Nguyệt mang quà đến chúc Tết: 这是我准备的礼物，请收下。"
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "tu": [
+    "过节",
+    "节日"
+   ],
+   "anh": [
+    {
+     "anh": "deng-long",
+     "chu": "节日的红灯笼"
+    }
+   ],
+   "cum": {
+    "过节": [
+     "回家过节",
+     "过节的时候"
+    ],
+    "节日": [
+     "重要的节日",
+     "中国的节日"
+    ]
+   },
+   "vd": {
+    "过节": [
+     "过节的时候，超市里人特别多。"
+    ],
+    "节日": [
+     "我最喜欢的节日是春节，因为可以跟家人在一起。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "节",
+    "联欢"
+   ],
+   "cum": {
+    "节": [
+     "春节",
+     "五一节"
+    ],
+    "联欢": [
+     "联欢晚会",
+     "联欢会"
+    ]
+   },
+   "vd": {
+    "节": [
+     "五一节我们放五天假，咱们去旅游吧。"
+    ],
+    "联欢": [
+     "新年的时候，我们班要开一个联欢会。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "阿姨",
+    "叔叔"
+   ],
+   "cum": {
+    "阿姨": [
+     "张阿姨",
+     "谢谢阿姨"
+    ],
+    "叔叔": [
+     "李叔叔",
+     "叔叔阿姨"
+    ]
+   },
+   "vd": {
+    "阿姨": [
+     "阿姨，请问去地铁站怎么走？"
+    ],
+    "叔叔": [
+     "李叔叔是我爸爸的同事，他经常来我家玩儿。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "见面",
+    "收"
+   ],
+   "anh": [
+    {
+     "anh": "/images/truc-quan/hsk1v3/bai-1/qua-tang.webp",
+     "chu": "收礼物"
+    }
+   ],
+   "cum": {
+    "见面": [
+     "第一次见面",
+     "好久没见面"
+    ],
+    "收": [
+     "收下",
+     "收礼物"
+    ]
+   },
+   "vd": {
+    "见面": [
+     "我们好久没见面了，这个星期六一起吃饭吧。",
+     [
+      "第一次跟叔叔阿姨见面，我有些紧张。",
+      "Lần đầu gặp cô chú, tôi hơi hồi hộp."
+     ]
+    ],
+    "收": [
+     "你收到我的邮件了吗？"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "总",
+    "起"
+   ],
+   "cum": {
+    "总": [
+     "总想",
+     "总是"
+    ],
+    "起": [
+     "说起",
+     "问起"
+    ]
+   },
+   "vd": {
+    "总": [
+     "他上课总迟到，老师很不高兴。"
+    ],
+    "起": [
+     "他常常跟我说起他的大学生活。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "矿泉水"
+   ],
+   "anh": [
+    {
+     "anh": "kuang-quan-shui",
+     "chu": "矿泉水"
+    }
+   ],
+   "cum": {
+    "矿泉水": [
+     "喝矿泉水",
+     "买矿泉水"
+    ]
+   },
+   "vd": {
+    "矿泉水": [
+     "天太热了，我想去超市买点儿矿泉水。",
+     [
+      "爬山的时候，最好多带一些矿泉水。",
+      "Khi leo núi, tốt nhất nên mang nhiều nước khoáng một chút."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "刚刚",
+    "刚"
+   ],
+   "cum": {
+    "刚刚": [
+     "刚刚来",
+     "刚刚学会"
+    ],
+    "刚": [
+     "刚下课",
+     "刚……就……"
+    ]
+   },
+   "vd": {
+    "刚刚": [
+     [
+      "我刚刚到家，妈妈就给我打电话了。",
+      "Tôi vừa mới về đến nhà thì mẹ gọi điện cho tôi."
+     ]
+    ],
+    "刚": [
+     "我刚来中国几个月，还没在中国过过春节。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "出发"
+   ],
+   "anh": [],
+   "cum": {
+    "出发": [
+     "几点出发",
+     "从北京出发"
+    ]
+   },
+   "vd": {
+    "出发": [
+     "明天早上七点出发，大家别迟到。",
+     [
+      "我们几点从学校出发？",
+      "Mấy giờ chúng ta xuất phát từ trường?"
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "不久",
+    "发生"
+   ],
+   "cum": {
+    "不久": [
+     "不久前",
+     "过了不久"
+    ],
+    "发生": [
+     "发生了什么事",
+     "发生变化"
+    ]
+   },
+   "vd": {
+    "不久": [
+     "他不久前刚搬到这个小区。"
+    ],
+    "发生": [
+     "昨天路口发生了一件事，很多人都在看。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "学期",
+    "毕业"
+   ],
+   "anh": [],
+   "cum": {
+    "学期": [
+     "这个学期",
+     "最后一个学期"
+    ],
+    "毕业": [
+     "大学毕业",
+     "毕业以后"
+    ]
+   },
+   "vd": {
+    "学期": [
+     "这个学期我选了三门课，每天都很忙。"
+    ],
+    "毕业": [
+     "我姐姐大学毕业以后，在一家银行工作。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "出生",
+    "过去"
+   ],
+   "cum": {
+    "出生": [
+     "出生的时候",
+     "在北京出生"
+    ],
+    "过去": [
+     "过去的事",
+     "过去的照片"
+    ]
+   },
+   "vd": {
+    "出生": [
+     "我是在北京出生的，可是在上海长大。"
+    ],
+    "过去": [
+     "过去这里是一条小河，现在变成了公园。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "坚持",
+    "完成"
+   ],
+   "cum": {
+    "坚持": [
+     "坚持下去",
+     "一直坚持"
+    ],
+    "完成": [
+     "完成作业",
+     "还没完成"
+    ]
+   },
+   "vd": {
+    "坚持": [
+     "他坚持每天跑步，已经坚持了三年了。"
+    ],
+    "完成": [
+     "今天的作业你完成了吗？"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "目标",
+    "发展"
+   ],
+   "anh": [
+    {
+     "anh": "mu-biao",
+     "chu": "目标"
+    }
+   ],
+   "cum": {
+    "目标": [
+     "学习目标",
+     "完成目标"
+    ],
+    "发展": [
+     "发展得很快",
+     "城市的发展"
+    ]
+   },
+   "vd": {
+    "目标": [
+     "我的目标是明年去中国留学。"
+    ],
+    "发展": [
+     "这几年我们城市发展得很快。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "懂得",
+    "只要"
+   ],
+   "cum": {
+    "懂得": [
+     "懂得关心别人",
+     "才懂得"
+    ],
+    "只要": [
+     "只要努力",
+     "只要有时间"
+    ]
+   },
+   "vd": {
+    "懂得": [
+     "长大以后，我才懂得了爸爸妈妈的爱。"
+    ],
+    "只要": [
+     "只要你每天练习，汉语水平就会提高。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "怎样",
+    "大概"
+   ],
+   "cum": {
+    "怎样": [
+     "怎样过节",
+     "怎样学习"
+    ],
+    "大概": [
+     "大概七八天",
+     "大概多少钱"
+    ]
+   },
+   "vd": {
+    "怎样": [
+     "这个菜怎样做才好吃？"
+    ],
+    "大概": [
+     "从我家到公司大概要半个小时。"
+    ]
+   }
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat",
+  "nguoi": [
+   [
+    "白家月",
+    "李文"
+   ],
+   [
+    "白家月",
+    {
+     "ten": "张阿姨",
+     "anh": "vai-me"
+    },
+    {
+     "ten": "李叔叔",
+     "anh": "vai-bo"
+    }
+   ],
+   [
+    "白家月",
+    {
+     "ten": "张阿姨",
+     "anh": "vai-me"
+    }
+   ],
+   [
+    "白家月"
+   ]
+  ],
+  "anh": [
+   null,
+   null,
+   null,
+   {
+    "anh": "/images/truc-quan/hsk3v3/bai-1/ri-ji.webp",
+    "chu": "白家月 viết nhật ký"
+   }
+  ]
+ },
+ "nguonAnh": [
+  {
+   "anh": "deng-long",
+   "tacPham": "Chinese New Year decorations and the Merlion statue, Sentosa, Singapore - 20150222",
+   "tacGia": "C1815.",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=38667758"
+  },
+  {
+   "anh": "kuang-quan-shui",
+   "tacPham": "A droite bouteille d'eau liquide et à gauche complètement congelé",
+   "tacGia": "Vi..Cult...",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=4202428"
+  },
+  {
+   "anh": "mu-biao",
+   "tacPham": "Ausbullen",
+   "tacGia": "barfisch",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=23650254"
+  },
+  {
+   "anh": "/images/truc-quan/hsk3v3/bai-1/ri-ji.webp",
+   "tacPham": "Person writing in notebook while using laptop at a modern workspace",
+   "tacGia": "Shixart1985",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=186624327"
+  },
+  {
+   "anh": "/images/truc-quan/hsk1v3/bai-1/qua-tang.webp",
+   "tacPham": "Giving a gift",
+   "tacGia": "asenat29",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=34971379"
+  }
+ ]
+}

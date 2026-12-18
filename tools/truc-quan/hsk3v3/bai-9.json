@@ -1,0 +1,469 @@
+{
+ "khoiDong": {
+  "de": "Bài 9 nói về thể thao: luyện tập, thi đấu, xem bóng đá. Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+  "goiY": "chọn từ mới đúng cho mỗi ảnh",
+  "nhanTen": "Từ mới",
+  "khen": "🎉 Đúng hết! Em ghi điểm rồi!",
+  "mon": [
+   {
+    "anh": "wang-qiu",
+    "ten": "网球",
+    "giai": "Quả bóng xanh vàng có lớp lông nỉ mắc trên lưới — 网球 wǎngqiú (quần vợt). Gia Nguyệt: 我想参加网球比赛。"
+   },
+   {
+    "anh": "qiu-chang",
+    "ten": "球场",
+    "giai": "Sân cỏ xanh với khán đài xung quanh — 球场 qiúchǎng (sân bóng). Lý Văn: 我正在球场打球呢。"
+   },
+   {
+    "anh": "de-fen",
+    "ten": "得分",
+    "giai": "Bảng điện tử hiện 32 : 23 — tỉ số, điểm của hai đội: 得分 défēn. Thiên Trung: 你们告诉我得分吧。"
+   },
+   {
+    "anh": "pi-jiu",
+    "ten": "啤酒",
+    "giai": "Hai cốc bia, một sẫm một vàng — 啤酒 píjiǔ. Lý Văn: 冰箱里有啤酒和饮料。"
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "tu": [
+    "校园",
+    "卡"
+   ],
+   "cum": {
+    "校园": [
+     "在校园里",
+     "大学校园"
+    ],
+    "卡": [
+     "银行卡",
+     "一张卡"
+    ]
+   },
+   "vd": {
+    "校园": [
+     "我们的校园很大，也很漂亮。"
+    ],
+    "卡": [
+     "我用信用卡买了一个新手机。",
+     [
+      "我的校园卡不见了，你看见了吗？",
+      "Thẻ sinh viên của mình không thấy đâu, bạn có thấy không?"
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "球场",
+    "得分"
+   ],
+   "anh": [
+    {
+     "anh": "qiu-chang",
+     "chu": "足球场"
+    },
+    {
+     "anh": "de-fen",
+     "chu": "得分 32 : 23"
+    }
+   ],
+   "cum": {
+    "球场": [
+     "篮球场",
+     "去球场"
+    ],
+    "得分": [
+     "得了三分",
+     "得分很高"
+    ]
+   },
+   "vd": {
+    "球场": [
+     "下了课我们就去球场打篮球吧。"
+    ],
+    "得分": [
+     [
+      "比赛还没完，现在的得分是三比二。",
+      "Trận đấu chưa xong, tỉ số bây giờ là 3–2."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "网球",
+    "比赛"
+   ],
+   "anh": [
+    {
+     "anh": "wang-qiu",
+     "chu": "网球"
+    }
+   ],
+   "cum": {
+    "网球": [
+     "打网球",
+     "网球场"
+    ],
+    "比赛": [
+     "看比赛",
+     "足球比赛"
+    ]
+   },
+   "vd": {
+    "网球": [
+     "我哥哥网球打得非常好。",
+     [
+      "下午我们去网球场吧，我教你打网球。",
+      "Chiều nay chúng mình ra sân quần vợt nhé, mình dạy bạn chơi."
+     ]
+    ],
+    "比赛": [
+     "我最喜欢看篮球比赛。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "运动会",
+    "参加"
+   ],
+   "cum": {
+    "运动会": [
+     "开运动会",
+     "学校运动会"
+    ],
+    "参加": [
+     "参加比赛",
+     "参加考试"
+    ]
+   },
+   "vd": {
+    "运动会": [
+     "我们学校每年十月开运动会。"
+    ],
+    "参加": [
+     "这次比赛有二十个学生参加。",
+     [
+      "明天的生日会你参加吗？",
+      "Bữa tiệc sinh nhật ngày mai bạn có tham gia không?"
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "练",
+    "练习"
+   ],
+   "cum": {
+    "练": [
+     "练球",
+     "练汉字"
+    ],
+    "练习": [
+     "做练习",
+     "多练习"
+    ]
+   },
+   "vd": {
+    "练": [
+     "你每天练多长时间？"
+    ],
+    "练习": [
+     "这些练习题很简单，我十分钟就做完了。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "体育",
+    "运动员"
+   ],
+   "cum": {
+    "体育": [
+     "体育课",
+     "体育老师"
+    ],
+    "运动员": [
+     "足球运动员",
+     "中国运动员"
+    ]
+   },
+   "vd": {
+    "体育": [
+     "我对体育很感兴趣，几乎每天都锻炼。"
+    ],
+    "运动员": [
+     "这位运动员跑得非常快。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "为了",
+    "只是"
+   ],
+   "cum": {
+    "为了": [
+     "为了比赛",
+     "为了学好汉语"
+    ],
+    "只是": [
+     "只是看看",
+     "只是有点儿贵"
+    ]
+   },
+   "vd": {
+    "为了": [
+     "为了锻炼身体，我每天早上都去跑步。"
+    ],
+    "只是": [
+     "这件衣服很漂亮，只是有点儿贵。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "好多",
+    "几乎"
+   ],
+   "cum": {
+    "好多": [
+     "好多人",
+     "好多年"
+    ],
+    "几乎": [
+     "几乎每天",
+     "几乎没有"
+    ]
+   },
+   "vd": {
+    "好多": [
+     "超市里有好多人。"
+    ],
+    "几乎": [
+     "我几乎每天都去游泳。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "受到",
+    "影响"
+   ],
+   "cum": {
+    "受到": [
+     "受到欢迎",
+     "受到帮助"
+    ],
+    "影响": [
+     "影响学习",
+     "影响很大"
+    ]
+   },
+   "vd": {
+    "受到": [
+     "我受到了很多人的帮助。"
+    ],
+    "影响": [
+     "晚上玩儿手机会影响睡觉。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "得到",
+    "成绩"
+   ],
+   "anh": [
+    {
+     "anh": "jiang-pai",
+     "chu": "得到好成绩"
+    }
+   ],
+   "cum": {
+    "得到": [
+     "得到第一名",
+     "得到帮助"
+    ],
+    "成绩": [
+     "考试成绩",
+     "好成绩"
+    ]
+   },
+   "vd": {
+    "得到": [
+     "这次考试他得到了第一名。"
+    ],
+    "成绩": [
+     [
+      "为了比赛有好成绩，运动员们每天都在练习。",
+      "Để thi đấu đạt thành tích tốt, các vận động viên ngày nào cũng luyện tập."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "主要",
+    "紧张"
+   ],
+   "cum": {
+    "主要": [
+     "主要是",
+     "主要的问题"
+    ],
+    "紧张": [
+     "别紧张",
+     "有点儿紧张"
+    ]
+   },
+   "vd": {
+    "主要": [
+     "我来北京主要是为了学习汉语。"
+    ],
+    "紧张": [
+     "明天考试，我有点儿紧张。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "男生"
+   ],
+   "cum": {
+    "男生": [
+     "男生和女生",
+     "那个男生"
+    ]
+   },
+   "vd": {
+    "男生": [
+     "我们班男生比女生多。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "啤酒"
+   ],
+   "anh": [
+    {
+     "anh": "pi-jiu",
+     "chu": "两杯啤酒"
+    }
+   ],
+   "cum": {
+    "啤酒": [
+     "喝啤酒",
+     "冰啤酒"
+    ]
+   },
+   "vd": {
+    "啤酒": [
+     "我不喝啤酒，给我一杯茶吧。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "回"
+   ],
+   "cum": {
+    "回": [
+     "怎么回事",
+     "两回"
+    ]
+   },
+   "vd": {
+    "回": [
+     "我去过两回北京。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "世界"
+   ],
+   "cum": {
+    "世界": [
+     "世界上",
+     "世界第一"
+    ]
+   },
+   "vd": {
+    "世界": [
+     "这是世界上最高的山。"
+    ]
+   }
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat",
+  "nguoi": [
+   [
+    "李文",
+    "白家月"
+   ],
+   [
+    "李文",
+    "白家月"
+   ],
+   [
+    "陈天中",
+    "李文",
+    "白家月"
+   ],
+   [
+    "李文"
+   ]
+  ]
+ },
+ "nguonAnh": [
+  {
+   "anh": "pi-jiu",
+   "tacPham": "Beer glass microbrewery Heimatliebe in Duderstadt, Lower Saxony, Germany",
+   "tacGia": "Nemracc",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=92649141"
+  },
+  {
+   "anh": "de-fen",
+   "tacPham": "Wheelchair rugby scoreboard (22228)",
+   "tacGia": "Lee Vilenski",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=177512861"
+  },
+  {
+   "anh": "wang-qiu",
+   "tacPham": "Tennis ball at Highgate Cricket Club, Crouch End, London",
+   "tacGia": "Acabashi",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=81032524"
+  },
+  {
+   "anh": "jiang-pai",
+   "tacPham": "Medalla de Oro Londres 2012",
+   "tacGia": "Actualité2016",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=69578358"
+  },
+  {
+   "anh": "qiu-chang",
+   "tacPham": "Santiagobernabeupanoramav45",
+   "tacGia": "لا روسا",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=28736091"
+  }
+ ]
+}

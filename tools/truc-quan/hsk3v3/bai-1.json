@@ -1,0 +1,527 @@
+{
+ "khoiDong": {
+  "de": "Bài 1 kể chuyện đi đón bạn ở sân bay. Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+  "goiY": "chọn từ mới đúng cho mỗi ảnh",
+  "nhanTen": "Từ mới",
+  "khen": "🎉 Đúng hết! Em đã sẵn sàng ra sân bay đón bạn rồi.",
+  "mon": [
+   {
+    "anh": "xiang-zi",
+    "ten": "箱子",
+    "giai": "Chiếc va li màu đen có bánh xe — 箱子 xiāngzi. Bài khoá: 是一个黑色的箱子。"
+   },
+   {
+    "anh": "hu-zhao",
+    "ten": "护照",
+    "giai": "Hai cuốn hộ chiếu trên bàn — 护照 hùzhào, đi nước ngoài phải mang theo (出国要带护照)."
+   },
+   {
+    "anh": "fu-wu-tai",
+    "ten": "服务台",
+    "giai": "Quầy thông tin ở sân bay — 服务台 fúwùtái. Mất hành lý thì đến đây hỏi: 去服务台问问吧。"
+   },
+   {
+    "anh": "mi",
+    "ten": "米",
+    "giai": "Thước dây chia vạch xăng-ti-mét — 100 vạch là 一米 (1 mét). Lý Văn cao 一米八 (1m80)."
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "tu": [
+    "以为",
+    "好像"
+   ],
+   "cum": {
+    "以为": [
+     "还以为",
+     "以为他是老师"
+    ],
+    "好像": [
+     "好像见过",
+     "好像要下雨"
+    ]
+   },
+   "vd": {
+    "以为": [
+     "我以为你是中国人。",
+     [
+      "我以为这个箱子是你的，对不起。",
+      "Tôi cứ tưởng cái va li này là của bạn, xin lỗi nhé."
+     ]
+    ],
+    "好像": [
+     "今天好像要下雨了。",
+     [
+      "你好像有点儿累，快去休息吧。",
+      "Trông bạn có vẻ hơi mệt, mau đi nghỉ đi."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "像",
+    "长"
+   ],
+   "cum": {
+    "像": [
+     "很像",
+     "像他爸爸"
+    ],
+    "长": [
+     "长得很高",
+     "长什么样"
+    ]
+   },
+   "vd": {
+    "像": [
+     "你长得更像你妈妈。"
+    ],
+    "长": [
+     "李文长得很高。",
+     [
+      "你的新同学长什么样？",
+      "Bạn học mới của cậu trông thế nào?"
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "身高",
+    "米"
+   ],
+   "anh": [
+    {
+     "anh": "mi",
+     "chu": "一米 = 100 vạch xăng-ti-mét"
+    }
+   ],
+   "cum": {
+    "身高": [
+     "身高多少",
+     "身高一米七"
+    ],
+    "米": [
+     "一米八",
+     "一百米"
+    ]
+   },
+   "vd": {
+    "身高": [
+     "你的身高是多少？",
+     [
+      "我身高一米六，姐姐比我高一点儿。",
+      "Tôi cao 1m60, chị tôi cao hơn tôi một chút."
+     ]
+    ],
+    "米": [
+     "这个房间有五米长。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "瘦",
+    "年轻"
+   ],
+   "cum": {
+    "瘦": [
+     "很瘦",
+     "比我瘦"
+    ],
+    "年轻": [
+     "年轻人",
+     "年轻的时候"
+    ]
+   },
+   "vd": {
+    "瘦": [
+     "你比去年瘦了。",
+     [
+      "他最近工作太忙，瘦了不少。",
+      "Dạo này anh ấy làm việc bận quá, gầy đi nhiều."
+     ]
+    ],
+    "年轻": [
+     "那个新来的老师看上去很年轻。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "接",
+    "带"
+   ],
+   "cum": {
+    "接": [
+     "接朋友",
+     "去机场接"
+    ],
+    "带": [
+     "带护照",
+     "带他去"
+    ]
+   },
+   "vd": {
+    "接": [
+     "我去机场接他们。",
+     [
+      "下午我去学校接妹妹。",
+      "Chiều nay tôi đến trường đón em gái."
+     ]
+    ],
+    "带": [
+     "我带她去服务台。",
+     [
+      "去机场的时候别忘了带手机。",
+      "Lúc ra sân bay đừng quên mang điện thoại."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "行李",
+    "箱子"
+   ],
+   "anh": [
+    {
+     "anh": "xing-li",
+     "chu": "băng chuyền lấy 行李"
+    },
+    {
+     "anh": "xiang-zi",
+     "chu": "黑色的箱子"
+    }
+   ],
+   "cum": {
+    "行李": [
+     "拿行李",
+     "很多行李"
+    ],
+    "箱子": [
+     "黑色的箱子",
+     "大箱子"
+    ]
+   },
+   "vd": {
+    "行李": [
+     "你的行李多吗？我帮你拿吧。"
+    ],
+    "箱子": [
+     "箱子里有不少重要的东西。",
+     [
+      "这个箱子太重了，我们两个人一起拿吧。",
+      "Cái va li này nặng quá, hai chúng ta cùng xách nhé."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "丢",
+    "着急"
+   ],
+   "cum": {
+    "丢": [
+     "丢东西",
+     "别丢了"
+    ],
+    "着急": [
+     "别着急",
+     "很着急"
+    ]
+   },
+   "vd": {
+    "丢": [
+     "我的手机丢了。",
+     [
+      "出门的时候，我常常丢东西。",
+      "Lúc ra ngoài tôi hay làm rơi mất đồ."
+     ]
+    ],
+    "着急": [
+     "你怎么这么着急？"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "发现",
+    "不见"
+   ],
+   "cum": {
+    "发现": [
+     "发现问题",
+     "没发现"
+    ],
+    "不见": [
+     "不见了",
+     "好像不见了"
+    ]
+   },
+   "vd": {
+    "发现": [
+     "我发现坐飞机来北京的人非常多。"
+    ],
+    "不见": [
+     "我的手表不见了。",
+     [
+      "回到家，我发现手机不见了。",
+      "Về đến nhà, tôi phát hiện điện thoại không thấy đâu."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "护照",
+    "号码"
+   ],
+   "anh": [
+    {
+     "anh": "hu-zhao",
+     "chu": "护照"
+    }
+   ],
+   "cum": {
+    "护照": [
+     "拿护照",
+     "护照丢了"
+    ],
+    "号码": [
+     "电话号码",
+     "手机号码"
+    ]
+   },
+   "vd": {
+    "护照": [
+     "出国要带护照。"
+    ],
+    "号码": [
+     "你的手机号码是多少？",
+     [
+      "请在这儿写上你的护照号码。",
+      "Xin hãy viết số hộ chiếu của bạn vào đây."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "服务台",
+    "帮助"
+   ],
+   "anh": [
+    {
+     "anh": "fu-wu-tai",
+     "chu": "机场服务台"
+    }
+   ],
+   "cum": {
+    "服务台": [
+     "机场服务台",
+     "去服务台"
+    ],
+    "帮助": [
+     "谢谢你的帮助",
+     "帮助朋友"
+    ]
+   },
+   "vd": {
+    "服务台": [
+     "服务台在前面，我们过去问问吧。"
+    ],
+    "帮助": [
+     "谢谢您的帮助。",
+     [
+      "同学们经常帮助我学习汉语。",
+      "Các bạn cùng lớp thường giúp tôi học tiếng Trung."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "应该",
+    "重要"
+   ],
+   "cum": {
+    "应该": [
+     "应该去",
+     "不应该"
+    ],
+    "重要": [
+     "重要的东西",
+     "重要的事情"
+    ]
+   },
+   "vd": {
+    "应该": [
+     "你应该多休息。",
+     [
+      "已经十点了，他应该快到了。",
+      "Đã mười giờ rồi, chắc anh ấy sắp tới rồi."
+     ]
+    ],
+    "重要": [
+     "明天的考试很重要。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "站",
+    "中间"
+   ],
+   "cum": {
+    "站": [
+     "站在门口",
+     "站起来"
+    ],
+    "中间": [
+     "中间的那个",
+     "学校和医院中间"
+    ]
+   },
+   "vd": {
+    "站": [
+     "站在门口的那个人是谁？"
+    ],
+    "中间": [
+     "照片上中间的那个人是我妈妈。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "短",
+    "头发"
+   ],
+   "cum": {
+    "短": [
+     "短头发",
+     "太短了"
+    ],
+    "头发": [
+     "长头发",
+     "洗头发"
+    ]
+   },
+   "vd": {
+    "短": [
+     "这条裤子太短了。",
+     [
+      "天热的时候，我喜欢短头发。",
+      "Lúc trời nóng, tôi thích để tóc ngắn."
+     ]
+    ],
+    "头发": [
+     "她的头发很长，很漂亮。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "照片"
+   ],
+   "cum": {
+    "照片": [
+     "看照片",
+     "一张照片"
+    ]
+   },
+   "vd": {
+    "照片": [
+     "这是我和哥哥的照片。",
+     [
+      "我给你看看我们家的照片吧。",
+      "Để tôi cho bạn xem ảnh gia đình tôi nhé."
+     ]
+    ]
+   }
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat",
+  "nguoi": [
+   [
+    "刘明",
+    "王一雪"
+   ],
+   [
+    "白家月",
+    "李文"
+   ],
+   [
+    "刘明",
+    "王一雪"
+   ],
+   [
+    "李文"
+   ]
+  ],
+  "anh": [
+   null,
+   null,
+   null,
+   {
+    "anh": "ri-ji",
+    "chu": "李文 viết nhật ký trong phòng khách sạn"
+   }
+  ]
+ },
+ "nguonAnh": [
+  {
+   "anh": "xiang-zi",
+   "tacPham": "Suitcase, 24 ‘’ Inch",
+   "tacGia": "ROCKY",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=173135052"
+  },
+  {
+   "anh": "hu-zhao",
+   "tacPham": "Passports on table",
+   "tacGia": "Kristin Hardwick",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=84077960"
+  },
+  {
+   "anh": "fu-wu-tai",
+   "tacPham": "Tourist information desk, Buffalo Niagara International Airport, Cheektowaga, New York - 20220115",
+   "tacGia": "Andre Carrotflower",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=114767728"
+  },
+  {
+   "anh": "mi",
+   "tacPham": "Measuring tape ubt 203",
+   "tacGia": "Tomasz Sienicki",
+   "giayPhep": "CC BY 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/3.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=8893134"
+  },
+  {
+   "anh": "xing-li",
+   "tacPham": "Aeropuerto Internacional de Tallinn, Estonia, 2012-08-05, DD 05",
+   "tacGia": "Diego Delso",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=21376312"
+  },
+  {
+   "anh": "ri-ji",
+   "tacPham": "Person writing in notebook while using laptop at a modern workspace",
+   "tacGia": "Shixart1985",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=186624327"
+  }
+ ]
+}

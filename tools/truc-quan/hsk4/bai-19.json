@@ -1,0 +1,625 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Em đã nhớ từ mới bài 19 rồi.",
+    "mon": [
+      {
+        "anh": "sui-cao",
+        "ten": "饺子",
+        "giai": "Đĩa sủi cảo trắng mềm — 饺子 jiǎozi; Vương Tịnh định làm 羊肉饺子 (sủi cảo thịt dê) cho chồng."
+      },
+      {
+        "anh": "banh-bao",
+        "ten": "包子",
+        "giai": "Những chiếc bánh bao hấp nóng hổi — 包子 bāozi; Lý Tiến đi mua 包子 ở quán gần tiệm cắt tóc."
+      },
+      {
+        "anh": "cau-long",
+        "ten": "羽毛球",
+        "giai": "Quả cầu lông làm bằng lông vũ — 羽毛球 yǔmáoqiú; 打羽毛球: chơi cầu lông."
+      },
+      {
+        "anh": "kinh",
+        "ten": "眼镜",
+        "giai": "Chiếc kính cận — 眼镜 yǎnjìng; 戴眼镜: đeo kính. Annie quên đeo kính nên không nhìn thấy Mark."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "饺子",
+        "厨房"
+      ],
+      "anh": [
+        {
+          "anh": "sui-cao",
+          "chu": "饺子"
+        },
+        {
+          "anh": "/images/hsk4v3/bai-2/anh/bep.webp",
+          "chu": "厨房"
+        }
+      ],
+      "cum": {
+        "饺子": [
+          "包饺子",
+          "吃饺子"
+        ],
+        "厨房": [
+          "在厨房里",
+          "厨房很大"
+        ]
+      },
+      "vd": {
+        "饺子": [
+          "看来今天吃不上羊肉饺子了。",
+          [
+            "春节的时候，一家人一边包饺子一边聊天儿。",
+            "Dịp Tết, cả nhà vừa gói sủi cảo vừa trò chuyện."
+          ]
+        ],
+        "厨房": [
+          "妈妈正在厨房里包饺子，你去帮帮她。",
+          "这套房子有两个卧室、一个客厅和一个厨房。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "刀",
+        "破"
+      ],
+      "anh": [
+        {
+          "anh": "dao",
+          "chu": "一把刀"
+        }
+      ],
+      "cum": {
+        "刀": [
+          "一把刀",
+          "用刀切肉"
+        ],
+        "破": [
+          "弄破了",
+          "衣服破了"
+        ]
+      },
+      "vd": {
+        "刀": [
+          "乘坐飞机时，刀不能带上飞机。",
+          "刚才用刀切肉的时候把手弄破了。"
+        ],
+        "破": [
+          "小心点儿，别把杯子打破了。",
+          "这件衬衫破了一个洞，不能穿了。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "包子",
+        "零钱"
+      ],
+      "anh": [
+        {
+          "anh": "banh-bao",
+          "chu": "包子"
+        }
+      ],
+      "cum": {
+        "包子": [
+          "买包子",
+          "肉包子"
+        ],
+        "零钱": [
+          "带零钱",
+          "换点儿零钱"
+        ]
+      },
+      "vd": {
+        "包子": [
+          "早饭我一般吃两个包子，喝一杯豆浆。",
+          [
+            "这家店的包子又大又便宜，每天早上都有很多人排队。",
+            "Bánh bao quán này vừa to vừa rẻ, sáng nào cũng có nhiều người xếp hàng."
+          ]
+        ],
+        "零钱": [
+          "坐公共汽车要准备零钱，司机不找钱。",
+          "我衣服口袋里有十几块零钱，买包子应该够。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "羽毛球",
+        "场"
+      ],
+      "anh": [
+        {
+          "anh": "cau-long",
+          "chu": "羽毛球"
+        }
+      ],
+      "cum": {
+        "羽毛球": [
+          "打羽毛球",
+          "羽毛球比赛"
+        ],
+        "场": [
+          "一场比赛",
+          "最后一场演出"
+        ]
+      },
+      "vd": {
+        "羽毛球": [
+          "周末我常和朋友去体育馆打羽毛球。",
+          [
+            "下班以后，我常常跟同事去体育馆打羽毛球。",
+            "Tan làm, tôi thường cùng đồng nghiệp đến nhà thi đấu chơi cầu lông."
+          ]
+        ],
+        "场": [
+          "所以很多人一到周末就会到体育馆打几场球。",
+          "那是1994年的冬天，那场雪下得特别大。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "乒乓球",
+        "功夫"
+      ],
+      "anh": [
+        {
+          "anh": "/images/hsk4v3/bai-17/anh/bong-ban.webp",
+          "chu": "乒乓球"
+        }
+      ],
+      "cum": {
+        "乒乓球": [
+          "打乒乓球",
+          "乒乓球桌"
+        ],
+        "功夫": [
+          "中国功夫",
+          "练功夫"
+        ]
+      },
+      "vd": {
+        "乒乓球": [
+          "中国人特别喜欢打乒乓球，在中国你会发现到处都有乒乓球桌。",
+          "在看乒乓球比赛时，尤其是在运动员发球的时候，观众要安静。"
+        ],
+        "功夫": [
+          "今天的晚会太精彩了，特别是那些外国留学生表演的中国功夫。",
+          "A：你对我们国家的文化了解多少？B：我知道中国功夫很厉害，京剧也很有特点。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "眼镜",
+        "戴"
+      ],
+      "anh": [
+        {
+          "anh": "kinh",
+          "chu": "眼镜"
+        }
+      ],
+      "cum": {
+        "眼镜": [
+          "一副眼镜",
+          "戴眼镜"
+        ],
+        "戴": [
+          "戴眼镜",
+          "戴帽子"
+        ]
+      },
+      "vd": {
+        "眼镜": [
+          "今天早上我忘戴眼镜了，看不清楚。",
+          "那个戴眼镜的小伙子是我们的新同事。"
+        ],
+        "戴": [
+          "她戴着一块很漂亮的手表。",
+          "外面太冷了，出门记得戴帽子。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "复印",
+        "打印"
+      ],
+      "anh": [
+        {
+          "anh": "photo",
+          "chu": "复印"
+        }
+      ],
+      "cum": {
+        "复印": [
+          "复印一份",
+          "把护照复印一下"
+        ],
+        "打印": [
+          "打印一份",
+          "重新打印"
+        ]
+      },
+      "vd": {
+        "复印": [
+          "办签证需要复印护照和成绩证明。",
+          [
+            "这份材料请帮我复印三份。",
+            "Tài liệu này nhờ bạn photo giúp tôi ba bản."
+          ]
+        ],
+        "打印": [
+          "这篇文章你打印出来，我想仔细看看。",
+          "申请表都被别人拿走了，我给你重新打印一份，你等一下。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "理发",
+        "脱"
+      ],
+      "anh": [
+        {
+          "anh": "/images/hsk4v3/bai-15/anh/tiem-cat-toc.webp",
+          "chu": "理发店"
+        }
+      ],
+      "cum": {
+        "理发": [
+          "该理发了",
+          "理发店"
+        ],
+        "脱": [
+          "脱衣服",
+          "脱鞋"
+        ]
+      },
+      "vd": {
+        "理发": [
+          "我常去的那家理发店附近有个餐厅，那里的包子很好吃。",
+          "我办了一张那个理发店的会员卡，理发可节约了不少钱。"
+        ],
+        "脱": [
+          "进日本人的家要先脱鞋。",
+          "衣服上也有一点儿血，你把衣服脱下来，我给你洗洗。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "出生",
+        "性别"
+      ],
+      "cum": {
+        "出生": [
+          "出生年月",
+          "同一天出生"
+        ],
+        "性别": [
+          "填写性别",
+          "姓名、性别"
+        ]
+      },
+      "vd": {
+        "出生": [
+          "我妹妹出生那天，正好下了一场大雪。",
+          "他和弟弟同一天出生，兄弟俩长得很像。"
+        ],
+        "性别": [
+          "出生年月、性别、护照号码都要填。",
+          "这个工作不分性别，男女都可以申请。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "学期",
+        "国籍"
+      ],
+      "cum": {
+        "学期": [
+          "这个学期",
+          "下个学期"
+        ],
+        "国籍": [
+          "你的国籍",
+          "不同国籍的人"
+        ]
+      },
+      "vd": {
+        "学期": [
+          "这个学期的课比上个学期难多了。",
+          "新学期开始了，我打算养成课前预习的习惯。"
+        ],
+        "国籍": [
+          "我们班有来自十几个不同国籍的同学。",
+          "申请表上要填写姓名、性别、国籍和护照号码。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "道歉",
+        "打招呼"
+      ],
+      "cum": {
+        "道歉": [
+          "向他道歉",
+          "不用道歉"
+        ],
+        "打招呼": [
+          "跟你打招呼",
+          "和周围的人打招呼"
+        ]
+      },
+      "vd": {
+        "道歉": [
+          "没关系，不用道歉，谁都有粗心填错的时候。",
+          [
+            "是我弄错了，我应该向你道歉。",
+            "Là tôi làm sai, tôi nên xin lỗi bạn."
+          ]
+        ],
+        "打招呼": [
+          "中国人见面时常用\"吃了吗\"来打招呼。",
+          "我早上跟你打招呼，你没看见。想不到又在这儿碰见你了。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "抬",
+        "胳膊"
+      ],
+      "cum": {
+        "抬": [
+          "抬起头",
+          "抬胳膊"
+        ],
+        "胳膊": [
+          "两只胳膊",
+          "胳膊很疼"
+        ]
+      },
+      "vd": {
+        "抬": [
+          "不管遇到什么困难，都要抬起头，勇敢地向前看。",
+          "应该像我这样：先抬胳膊，然后抬腿，最后头再向右转一下。"
+        ],
+        "胳膊": [
+          "他摔倒的时候胳膊受伤了，得去医院看看。",
+          "昨天打了两个小时网球，今天胳膊疼得抬不起来。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "舞蹈",
+        "转"
+      ],
+      "cum": {
+        "舞蹈": [
+          "学舞蹈",
+          "中国舞蹈"
+        ],
+        "转": [
+          "向右转",
+          "左转"
+        ]
+      },
+      "vd": {
+        "舞蹈": [
+          "安娜帮助马克练习舞蹈动作。",
+          "难道你以前在你们国家就学过中国舞蹈吗？"
+        ],
+        "转": [
+          "她转过身，发现是老同学在叫她。",
+          "我以前来过这儿，前面路口左转就到了。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "租",
+        "房东"
+      ],
+      "cum": {
+        "租": [
+          "租房子",
+          "租一辆车"
+        ],
+        "房东": [
+          "我的房东",
+          "联系房东"
+        ]
+      },
+      "vd": {
+        "租": [
+          "你现在租房子住吗？或者租过房子吗？",
+          [
+            "他在郊区租了一套房子。",
+            "Anh ấy thuê một căn nhà ở ngoại ô."
+          ]
+        ],
+        "房东": [
+          "马克为什么一直没联系上房东？",
+          "我的房东人很好，房子有问题他马上就来修。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "吵",
+        "占线"
+      ],
+      "cum": {
+        "吵": [
+          "太吵了",
+          "非常吵"
+        ],
+        "占线": [
+          "电话占线",
+          "一直占线"
+        ]
+      },
+      "vd": {
+        "吵": [
+          "周围环境非常吵。",
+          "图书馆里禁止大声说话，太吵会影响别人。"
+        ],
+        "占线": [
+          "可回家后打电话，电话总是占线。",
+          "现在是上班时间，公司的电话经常占线，你过一会儿再打吧。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "禁止",
+        "座位"
+      ],
+      "cum": {
+        "禁止": [
+          "禁止抽烟",
+          "禁止停车"
+        ],
+        "座位": [
+          "找个座位",
+          "座位不够"
+        ]
+      },
+      "vd": {
+        "禁止": [
+          "这里禁止停车，请把车停到停车场去。",
+          [
+            "这里禁止停车，请把车开到对面去。",
+            "Ở đây cấm đỗ xe, xin hãy lái xe sang phía đối diện."
+          ]
+        ],
+        "座位": [
+          "禁止大声讲话或者离开座位随便走动。",
+          "这个会议室的座位恐怕不够，还是换到旁边那个大的吧。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "马克",
+        "高老师"
+      ],
+      [
+        "李进",
+        "王静"
+      ],
+      [
+        "马克",
+        "安娜"
+      ],
+      [
+        "作者"
+      ],
+      [
+        "作者"
+      ]
+    ],
+    "anh": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "sui-cao",
+      "tacPham": "Cuisine of China 0053.JPG",
+      "tacGia": "Brücke-Osteuropa",
+      "giayPhep": "Public domain",
+      "giayPhepUrl": "",
+      "nguon": "https://commons.wikimedia.org/wiki/File:Cuisine_of_China_0053.JPG"
+    },
+    {
+      "anh": "banh-bao",
+      "tacPham": "Empanadilles xineses (1)",
+      "tacGia": "Francesc Fort",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=85143825"
+    },
+    {
+      "anh": "cau-long",
+      "tacPham": "Shuttlecock - Nelson Art Gallery",
+      "tacGia": "Reddi",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=191832263"
+    },
+    {
+      "anh": "kinh",
+      "tacPham": "Eyeglasses MET CI44.8.61",
+      "tacGia": "The Metropolitan Museum of Art",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=59657910"
+    },
+    {
+      "anh": "/images/hsk4v3/bai-2/anh/bep.webp",
+      "tacPham": "Apartment Kitchen with Sink and Oven.jpg",
+      "tacGia": "Kurt Kaiser",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://commons.wikimedia.org/wiki/File:Apartment_Kitchen_with_Sink_and_Oven.jpg"
+    },
+    {
+      "anh": "dao",
+      "tacPham": "Fennel hearts",
+      "tacGia": "Revital Salomon",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=112417615"
+    },
+    {
+      "anh": "/images/hsk4v3/bai-17/anh/bong-ban.webp",
+      "tacPham": "Fort Tryon Park td (2019-04-27) - Subway Terrace 29",
+      "tacGia": "Tdorante10",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=112651171"
+    },
+    {
+      "anh": "photo",
+      "tacPham": "Sharp MX-7500 photocopier",
+      "tacGia": "Baron Maddock",
+      "giayPhep": "CC BY 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=127804823"
+    },
+    {
+      "anh": "/images/hsk4v3/bai-15/anh/tiem-cat-toc.webp",
+      "tacPham": "Valhalla Cave Davie Barbershop Classic Barber Chairs",
+      "tacGia": "Leverageroi",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=155362685"
+    }
+  ]
+}

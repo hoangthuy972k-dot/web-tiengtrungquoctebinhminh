@@ -1,0 +1,536 @@
+{
+ "khoiDong": {
+  "de": "Bài 4: Đồng Lạc và Nhất Phi chọn nơi đi nghỉ — ra biển hay lên thảo nguyên? Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+  "goiY": "chọn từ mới đúng cho mỗi ảnh",
+  "nhanTen": "Từ mới",
+  "khen": "🎉 Đúng hết! Hành lý đi nghỉ của em sẵn sàng rồi.",
+  "mon": [
+   {
+    "anh": "hai",
+    "ten": "海",
+    "giai": "Bãi cát trắng, nước xanh và sóng vỗ — 海 hǎi (biển); bờ biển là 海边."
+   },
+   {
+    "anh": "cao-yuan",
+    "ten": "草原",
+    "giai": "Đồng cỏ xanh trải tới chân trời ở Nội Mông — 草原 cǎoyuán (thảo nguyên)."
+   },
+   {
+    "anh": "yue-liang",
+    "ten": "月亮",
+    "giai": "Vầng trăng tròn trong đêm — 月亮 yuèliang. Ở thảo nguyên có thể 看月亮."
+   },
+   {
+    "anh": "xiang-ji",
+    "ten": "相机",
+    "giai": "Chiếc máy ảnh có dây đeo — 相机 xiàngjī. Bài khoá: 别忘了拿上新买的相机。"
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "tu": [
+    "假期",
+    "主意"
+   ],
+   "cum": {
+    "假期": [
+     "这个假期",
+     "假期旅游"
+    ],
+    "主意": [
+     "好主意",
+     "这个主意"
+    ]
+   },
+   "vd": {
+    "假期": [
+     "下个假期我想去西安旅游。",
+     [
+      "假期里，我每天都去游泳。",
+      "Trong kỳ nghỉ, ngày nào tôi cũng đi bơi."
+     ]
+    ],
+    "主意": [
+     "你有什么好主意吗？"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "海",
+    "草原"
+   ],
+   "anh": [
+    {
+     "anh": "hai",
+     "chu": "海边"
+    },
+    {
+     "anh": "cao-yuan",
+     "chu": "大草原"
+    }
+   ],
+   "cum": {
+    "海": [
+     "海边",
+     "看海"
+    ],
+    "草原": [
+     "大草原",
+     "草原上"
+    ]
+   },
+   "vd": {
+    "海": [
+     "我家离海很近，走路十分钟就到了。"
+    ],
+    "草原": [
+     "我想去草原看看。",
+     [
+      "草原上有很多牛和羊。",
+      "Trên thảo nguyên có rất nhiều bò và cừu."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "骑",
+    "马"
+   ],
+   "anh": [
+    {
+     "anh": "ma",
+     "chu": "草原上的马"
+    }
+   ],
+   "cum": {
+    "骑": [
+     "骑车",
+     "骑得很快"
+    ],
+    "马": [
+     "骑马",
+     "白马"
+    ]
+   },
+   "vd": {
+    "骑": [
+     "我每天骑车去学校。"
+    ],
+    "马": [
+     "在草原上，马跑得很快。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "羊",
+    "牛"
+   ],
+   "anh": [
+    {
+     "anh": "yang",
+     "chu": "很多羊"
+    }
+   ],
+   "cum": {
+    "羊": [
+     "很多羊",
+     "羊肉"
+    ],
+    "牛": [
+     "牛和羊",
+     "牛肉"
+    ]
+   },
+   "vd": {
+    "羊": [
+     "你吃过羊肉吗？"
+    ],
+    "牛": [
+     "我早上喝了一杯牛奶。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "月亮"
+   ],
+   "anh": [
+    {
+     "anh": "yue-liang",
+     "chu": "月亮"
+    }
+   ],
+   "cum": {
+    "月亮": [
+     "看月亮",
+     "天上的月亮"
+    ]
+   },
+   "vd": {
+    "月亮": [
+     "今天晚上的月亮又大又漂亮。",
+     [
+      "你看，月亮出来了！",
+      "Nhìn kìa, trăng lên rồi!"
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "刻",
+    "起飞"
+   ],
+   "anh": [
+    {
+     "anh": "qi-fei",
+     "chu": "飞机起飞"
+    }
+   ],
+   "cum": {
+    "刻": [
+     "八点一刻",
+     "三刻"
+    ],
+    "起飞": [
+     "几点起飞",
+     "快要起飞了"
+    ]
+   },
+   "vd": {
+    "刻": [
+     "我们七点三刻在学校门口见吧。"
+    ],
+    "起飞": [
+     "飞机快要起飞了，我们快上飞机吧。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "宾馆",
+    "干净"
+   ],
+   "anh": [
+    {
+     "anh": "bin-guan",
+     "chu": "宾馆房间"
+    }
+   ],
+   "cum": {
+    "宾馆": [
+     "住宾馆",
+     "宾馆房间"
+    ],
+    "干净": [
+     "洗干净",
+     "干净的衣服"
+    ]
+   },
+   "vd": {
+    "宾馆": [
+     "我们住的宾馆离机场不远。"
+    ],
+    "干净": [
+     "你的房间真干净！",
+     [
+      "桌子我已经打扫干净了。",
+      "Cái bàn tôi đã lau sạch rồi."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "别的",
+    "一样"
+   ],
+   "cum": {
+    "别的": [
+     "别的东西",
+     "看看别的"
+    ],
+    "一样": [
+     "不一样",
+     "一样大"
+    ]
+   },
+   "vd": {
+    "别的": [
+     "这件衣服太贵了，我们看看别的吧。"
+    ],
+    "一样": [
+     "我和姐姐一样高。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "特别",
+    "满意"
+   ],
+   "cum": {
+    "特别": [
+     "特别好",
+     "特别的礼物"
+    ],
+    "满意": [
+     "非常满意",
+     "不太满意"
+    ]
+   },
+   "vd": {
+    "特别": [
+     "今天特别冷，多穿点儿衣服吧。"
+    ],
+    "满意": [
+     "你对这个房间满意吗？",
+     [
+      "服务员很热情，我们对这家饭馆特别满意。",
+      "Phục vụ rất nhiệt tình, chúng tôi rất hài lòng với nhà hàng này."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "相机",
+    "一定"
+   ],
+   "anh": [
+    {
+     "anh": "xiang-ji",
+     "chu": "新相机"
+    }
+   ],
+   "cum": {
+    "相机": [
+     "新相机",
+     "带相机"
+    ],
+    "一定": [
+     "一定来",
+     "不一定"
+    ]
+   },
+   "vd": {
+    "相机": [
+     "这个相机是我爸爸送给我的生日礼物。",
+     [
+      "出去玩儿的时候，我喜欢带上相机。",
+      "Khi đi chơi, tôi thích mang theo máy ảnh."
+     ]
+    ],
+    "一定": [
+     "明天的考试你一定没问题。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "欢迎",
+    "司机"
+   ],
+   "cum": {
+    "欢迎": [
+     "欢迎来北京",
+     "欢迎再来"
+    ],
+    "司机": [
+     "出租车司机",
+     "公交车司机"
+    ]
+   },
+   "vd": {
+    "欢迎": [
+     "欢迎你来我们家玩儿。"
+    ],
+    "司机": [
+     "出租车司机告诉我，宾馆就在前面。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "晚点",
+    "久"
+   ],
+   "cum": {
+    "晚点": [
+     "飞机晚点",
+     "晚点两个小时"
+    ],
+    "久": [
+     "很久",
+     "多久"
+    ]
+   },
+   "vd": {
+    "晚点": [
+     "火车晚点了一个小时。"
+    ],
+    "久": [
+     "你等了多久了？",
+     [
+      "因为下雨，飞机晚点了，我们在机场等了很久。",
+      "Vì trời mưa, máy bay bị trễ, chúng tôi chờ ở sân bay rất lâu."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "除了",
+    "以外"
+   ],
+   "cum": {
+    "除了": [
+     "除了星期天",
+     "除了我"
+    ],
+    "以外": [
+     "除了你以外",
+     "除了上课以外"
+    ]
+   },
+   "vd": {
+    "除了": [
+     "除了星期天，我每天都上班。"
+    ],
+    "以外": [
+     "除了茶以外，妈妈也喜欢喝咖啡。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "先",
+    "一直"
+   ],
+   "cum": {
+    "先": [
+     "先走",
+     "先吃饭"
+    ],
+    "一直": [
+     "一直往前走",
+     "一直下雨"
+    ]
+   },
+   "vd": {
+    "先": [
+     "你先走吧，我等一会儿再走。",
+     [
+      "咱们先去宾馆放行李，再出去吃饭。",
+      "Mình về khách sạn để hành lý trước, rồi hẵng ra ngoài ăn."
+     ]
+    ],
+    "一直": [
+     "从这儿一直往前走，就到宾馆了。"
+    ]
+   }
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat",
+  "nguoi": [
+   [
+    "杨同乐",
+    "王一飞"
+   ],
+   [
+    "杨同乐",
+    "王一飞"
+   ],
+   [
+    {
+     "ten": "小李",
+     "anh": "vai-ban-nam"
+    },
+    "杨同乐"
+   ],
+   [
+    "王一飞"
+   ]
+  ],
+  "anh": [
+   null,
+   null,
+   null,
+   {
+    "anh": "bin-guan",
+    "chu": "宾馆的房间"
+   }
+  ]
+ },
+ "nguonAnh": [
+  {
+   "anh": "hai",
+   "tacPham": "Long White Sand Beach Uncrowded In The Caribbean (188395989)",
+   "tacGia": "Kijan Ay",
+   "giayPhep": "CC BY 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/3.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=71591034"
+  },
+  {
+   "anh": "cao-yuan",
+   "tacPham": "Grasslands-menggu",
+   "tacGia": "Shizhao (zh.wikipedia)",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=804538"
+  },
+  {
+   "anh": "ma",
+   "tacPham": "Hulunbuir Grasslands, Inner Mongolia - 9758870183",
+   "tacGia": "Sergio Tittarini",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=94703308"
+  },
+  {
+   "anh": "yang",
+   "tacPham": "Flock of Sheep - geograph.org.uk - 4329664",
+   "tacGia": "Matthew Chadwick",
+   "giayPhep": "CC BY-SA 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=128096176"
+  },
+  {
+   "anh": "yue-liang",
+   "tacPham": "2014-08-10, full Moon near perigee",
+   "tacGia": "Sneeuwschaap",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=38290267"
+  },
+  {
+   "anh": "qi-fei",
+   "tacPham": "ANA Cargo, Frankfurt am Main (P1090462)",
+   "tacGia": "Matti Blume",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=123628310"
+  },
+  {
+   "anh": "bin-guan",
+   "tacPham": "Hotel Room Interior 2026-10-13 2",
+   "tacGia": "Yelderberry",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=202146178"
+  },
+  {
+   "anh": "xiang-ji",
+   "tacPham": "GE Digital Camera X5",
+   "tacGia": "Mr.ちゅらさん",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=139240763"
+  }
+ ]
+}

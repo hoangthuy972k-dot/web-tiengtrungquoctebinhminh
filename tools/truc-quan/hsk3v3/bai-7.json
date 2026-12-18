@@ -1,0 +1,534 @@
+{
+ "khoiDong": {
+  "de": "Bài 7 nói chuyện mua sắm: mua xe đạp, quần áo, hoa quả. Mỗi ảnh ghép với TÊN ĐỒ VẬT và LƯỢNG TỪ đi kèm (như 一辆自行车). Chạm một thẻ bên dưới rồi chạm vào ảnh.",
+  "goiY": "chọn tên đồ vật và lượng từ cho mỗi ảnh",
+  "nhanTen": "Đồ vật",
+  "nhanVi": "Lượng từ",
+  "khen": "🎉 Đúng hết! Em dùng lượng từ chuẩn rồi đấy.",
+  "vi": [
+   "辆",
+   "斤",
+   {
+    "zh": "条",
+    "py": "tiáo",
+    "vn": "chiếc, cái (vật dài: váy, quần, cá…)"
+   },
+   {
+    "zh": "个",
+    "py": "gè",
+    "vn": "cái, quả (lượng từ chung)"
+   }
+  ],
+  "mon": [
+   {
+    "anh": "xi-gua",
+    "ten": "西瓜",
+    "vi": [
+     "个"
+    ],
+    "giai": "Quả dưa hấu bổ đôi ở sạp hoa quả — 西瓜 xīguā, đếm bằng 个: 一个西瓜。"
+   },
+   {
+    "anh": "xiang-jiao",
+    "ten": "香蕉",
+    "vi": [
+     "斤"
+    ],
+    "giai": "Những nải chuối chín vàng — 香蕉 xiāngjiāo, mua theo cân: 两斤香蕉 (1 斤 = 0,5 kg)."
+   },
+   {
+    "anh": "/images/truc-quan/hsk3/bai-1/xe-dap-gio.webp",
+    "ten": "自行车",
+    "vi": [
+     "辆"
+    ],
+    "giai": "Chiếc xe đạp có giỏ — 自行车 zìxíngchē, xe cộ đếm bằng 辆: 一辆自行车。"
+   },
+   {
+    "anh": "qun-zi",
+    "ten": "裙子",
+    "vi": [
+     "条"
+    ],
+    "giai": "Chiếc váy dài màu xanh — 裙子 qúnzi, vật dài mềm đếm bằng 条: 一条裙子。"
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "tu": [
+    "辆",
+    "自行车"
+   ],
+   "anh": [
+    {
+     "anh": "/images/truc-quan/hsk3/bai-1/xe-dap-gio.webp",
+     "chu": "一辆自行车"
+    }
+   ],
+   "cum": {
+    "辆": [
+     "一辆车",
+     "两辆出租车"
+    ],
+    "自行车": [
+     "骑自行车",
+     "自行车店"
+    ]
+   },
+   "vd": {
+    "辆": [
+     "我骑着那辆旧自行车去学校。"
+    ],
+    "自行车": [
+     [
+      "星期天我们骑自行车去公园吧。",
+      "Chủ nhật chúng mình đạp xe đi công viên nhé."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "旧",
+    "矮"
+   ],
+   "cum": {
+    "旧": [
+     "旧衣服",
+     "太旧了"
+    ],
+    "矮": [
+     "个子矮",
+     "矮一点儿"
+    ]
+   },
+   "vd": {
+    "旧": [
+     "我的手机太旧了，我想换个新的。"
+    ],
+    "矮": [
+     "我比哥哥矮一点儿。",
+     [
+      "这张桌子太矮了，写字不舒服。",
+      "Cái bàn này thấp quá, viết chữ không thoải mái."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "试",
+    "决定"
+   ],
+   "cum": {
+    "试": [
+     "试一下",
+     "试衣服"
+    ],
+    "决定": [
+     "还没决定",
+     "决定了"
+    ]
+   },
+   "vd": {
+    "试": [
+     "这件衣服很漂亮，你试试吧。"
+    ],
+    "决定": [
+     "我决定明年去中国学习。",
+     [
+      "去哪儿吃饭，你来决定吧。",
+      "Đi đâu ăn cơm thì bạn quyết định nhé."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "大小",
+    "合适"
+   ],
+   "cum": {
+    "大小": [
+     "大小怎么样",
+     "大小一样"
+    ],
+    "合适": [
+     "很合适",
+     "合适的时间"
+    ]
+   },
+   "vd": {
+    "大小": [
+     "这双鞋大小怎么样？"
+    ],
+    "合适": [
+     "明天下午三点去，你觉得合适吗？",
+     [
+      "这条裤子你穿着很合适。",
+      "Cái quần này bạn mặc rất vừa."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "裙子",
+    "短裤"
+   ],
+   "anh": [
+    {
+     "anh": "qun-zi",
+     "chu": "一条裙子"
+    },
+    {
+     "anh": "duan-ku",
+     "chu": "一条短裤"
+    }
+   ],
+   "cum": {
+    "裙子": [
+     "穿裙子",
+     "新裙子"
+    ],
+    "短裤": [
+     "一条短裤",
+     "穿短裤"
+    ]
+   },
+   "vd": {
+    "裙子": [
+     "姐姐穿着一条红色的裙子。"
+    ],
+    "短裤": [
+     "天气太热了，我想穿短裤。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "黄色",
+    "香蕉"
+   ],
+   "anh": [
+    {
+     "anh": "xiang-jiao",
+     "chu": "黄色的香蕉"
+    }
+   ],
+   "cum": {
+    "黄色": [
+     "喜欢黄色",
+     "黄色的花"
+    ],
+    "香蕉": [
+     "吃香蕉",
+     "买香蕉"
+    ]
+   },
+   "vd": {
+    "黄色": [
+     "香蕉是黄色的，西瓜是绿色的。"
+    ],
+    "香蕉": [
+     "我每天早上都吃香蕉，喝牛奶。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "斤",
+    "公斤"
+   ],
+   "anh": [
+    {
+     "anh": "/images/truc-quan/hsk2/bai-6/gong-jin.webp",
+     "chu": "多少公斤？"
+    }
+   ],
+   "cum": {
+    "斤": [
+     "一斤苹果",
+     "多少钱一斤"
+    ],
+    "公斤": [
+     "一公斤",
+     "多少公斤"
+    ]
+   },
+   "vd": {
+    "斤": [
+     "苹果六块钱一斤。"
+    ],
+    "公斤": [
+     "我比去年瘦了三公斤。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "西瓜",
+    "冰"
+   ],
+   "anh": [
+    {
+     "anh": "xi-gua",
+     "chu": "西瓜"
+    }
+   ],
+   "cum": {
+    "西瓜": [
+     "一个西瓜",
+     "吃西瓜"
+    ],
+    "冰": [
+     "冰西瓜",
+     "冰水"
+    ]
+   },
+   "vd": {
+    "西瓜": [
+     "夏天我最喜欢吃西瓜。"
+    ],
+    "冰": [
+     [
+      "冰箱里还有一个西瓜。",
+      "Trong tủ lạnh vẫn còn một quả dưa hấu."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "新鲜",
+    "甜"
+   ],
+   "cum": {
+    "新鲜": [
+     "新鲜的水果",
+     "不新鲜"
+    ],
+    "甜": [
+     "很甜",
+     "太甜了"
+    ]
+   },
+   "vd": {
+    "新鲜": [
+     "这家超市的水果都很新鲜。"
+    ],
+    "甜": [
+     "这个蛋糕太甜了，我不太喜欢。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "极",
+    "更"
+   ],
+   "cum": {
+    "极": [
+     "好极了",
+     "热极了"
+    ],
+    "更": [
+     "更好看",
+     "更便宜"
+    ]
+   },
+   "vd": {
+    "极": [
+     "听说你考了一百分，好极了！"
+    ],
+    "更": [
+     "今天比昨天更冷。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "一共",
+    "毛"
+   ],
+   "cum": {
+    "一共": [
+     "一共多少钱",
+     "一共有"
+    ],
+    "毛": [
+     "五毛钱",
+     "两块五毛"
+    ]
+   },
+   "vd": {
+    "一共": [
+     "我们班一共有二十个学生。",
+     [
+      "这些水果一共多少钱？",
+      "Chỗ hoa quả này tổng cộng bao nhiêu tiền?"
+     ]
+    ],
+    "毛": [
+     "一个包子两块五毛钱。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "不但",
+    "而且"
+   ],
+   "cum": {
+    "不但": [
+     "不但便宜",
+     "不但好看"
+    ],
+    "而且": [
+     "而且很方便",
+     "而且还"
+    ]
+   },
+   "vd": {
+    "不但": [
+     "他不但会说汉语，而且会写汉字。"
+    ],
+    "而且": [
+     "这家饭馆的菜很好吃，而且不贵。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "声",
+    "开机"
+   ],
+   "cum": {
+    "声": [
+     "叫一声",
+     "大声"
+    ],
+    "开机": [
+     "不能开机",
+     "手机开机"
+    ]
+   },
+   "vd": {
+    "声": [
+     "我们都听见了他的笑声。",
+     [
+      "你到了以后，给我打个电话说一声。",
+      "Khi tới nơi, bạn gọi điện báo cho mình một tiếng nhé."
+     ]
+    ],
+    "开机": [
+     "我的手机怎么不能开机了？"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "结婚"
+   ],
+   "cum": {
+    "结婚": [
+     "什么时候结婚",
+     "结婚的时候"
+    ]
+   },
+   "vd": {
+    "结婚": [
+     "我哥哥明年结婚。"
+    ]
+   }
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat",
+  "nguoi": [
+   [
+    "王一雪",
+    "刘明"
+   ],
+   [
+    "王一雪",
+    "刘明"
+   ],
+   [
+    "售货员",
+    "王一雪"
+   ],
+   [
+    "刘明"
+   ]
+  ],
+  "anh": [
+   null,
+   {
+    "anh": "quan-ao",
+    "chu": "Giá treo quần áo trong cửa hàng"
+   },
+   null,
+   null
+  ]
+ },
+ "nguonAnh": [
+  {
+   "anh": "xi-gua",
+   "tacPham": "Watermelon slice",
+   "tacGia": "Mishra12krati",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=162773045"
+  },
+  {
+   "anh": "xiang-jiao",
+   "tacPham": "Bunch of bananas on sale",
+   "tacGia": "Wilfredo Rodríguez (Wilfredor)",
+   "giayPhep": "CC0",
+   "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=25211373"
+  },
+  {
+   "anh": "qun-zi",
+   "tacPham": "Green Poplin Skirt by Sybil Connolly- full length front",
+   "tacGia": "Hunt Museum and Inés Rivilla López",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=85750836"
+  },
+  {
+   "anh": "duan-ku",
+   "tacPham": "Shorts (AM 1999.107.246-5)",
+   "tacGia": "Holeproof Apparel",
+   "giayPhep": "CC BY 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=65675581"
+  },
+  {
+   "anh": "quan-ao",
+   "tacPham": "Clothing racks in second hand shop, Prague",
+   "tacGia": "MAKY.OREL",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=76601145"
+  },
+  {
+   "anh": "/images/truc-quan/hsk3/bai-1/xe-dap-gio.webp",
+   "tacPham": "Bicycle with picnic basket in autumn",
+   "tacGia": "R. A. Clark",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=63338934"
+  },
+  {
+   "anh": "/images/truc-quan/hsk2/bai-6/gong-jin.webp",
+   "tacPham": "Bathroom Scale",
+   "tacGia": "Angelsharum",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=31653312"
+  }
+ ]
+}

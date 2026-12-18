@@ -1,0 +1,513 @@
+{
+ "khoiDong": {
+  "de": "Bài 5: trời nắng đẹp, mọi người đi leo núi và chụp ảnh. Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+  "goiY": "chọn từ mới đúng cho mỗi ảnh",
+  "nhanTen": "Từ mới",
+  "khen": "🎉 Đúng hết! Xỏ giày vào, mình đi leo núi thôi!",
+  "mon": [
+   {
+    "anh": "shan",
+    "ten": "山",
+    "giai": "Bậc đá dài vắt qua núi Thái Sơn — 山 shān; leo núi là 爬山."
+   },
+   {
+    "anh": "xie",
+    "ten": "鞋",
+    "giai": "Đôi giày chạy bộ — 鞋 xié; giày thể thao là 运动鞋. Gia Nguyệt: 我回去穿上运动鞋。"
+   },
+   {
+    "anh": "tai-yang",
+    "ten": "太阳",
+    "giai": "Mặt trời chói sáng trên trời xanh — 太阳 tàiyáng. Trời nắng: 太阳出来了。"
+   },
+   {
+    "anh": "shu",
+    "ten": "树",
+    "giai": "Hàng cây thông cao trong rừng — 树 shù (cây). Nhất Tuyết muốn đứng 在这些树中间 để chụp ảnh."
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "tu": [
+    "总是",
+    "终于"
+   ],
+   "cum": {
+    "总是": [
+     "总是很忙",
+     "总是忘"
+    ],
+    "终于": [
+     "终于到了",
+     "终于找到了"
+    ]
+   },
+   "vd": {
+    "总是": [
+     "他总是第一个到教室。",
+     [
+      "他总是很晚才回家。",
+      "Anh ấy lúc nào cũng mãi muộn mới về nhà."
+     ]
+    ],
+    "终于": [
+     "等了一个小时，公交车终于来了。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "爬",
+    "山"
+   ],
+   "anh": [
+    {
+     "anh": "shan",
+     "chu": "爬山"
+    }
+   ],
+   "cum": {
+    "爬": [
+     "爬树",
+     "爬上去"
+    ],
+    "山": [
+     "山上",
+     "很高的山"
+    ]
+   },
+   "vd": {
+    "爬": [
+     "小猫爬到树上去了。",
+     [
+      "咱们星期六去爬山吧，你一定要来！",
+      "Thứ Bảy mình đi leo núi nhé, cậu nhất định phải đến đấy!"
+     ]
+    ],
+    "山": [
+     "山上有很多树。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "锻炼",
+    "干"
+   ],
+   "cum": {
+    "锻炼": [
+     "锻炼身体",
+     "每天锻炼"
+    ],
+    "干": [
+     "干什么",
+     "干完了"
+    ]
+   },
+   "vd": {
+    "锻炼": [
+     "我爸爸每天早上都去锻炼身体。",
+     [
+      "除了游泳以外，我还喜欢跑步锻炼。",
+      "Ngoài bơi ra, tôi còn thích chạy bộ để rèn luyện."
+     ]
+    ],
+    "干": [
+     "你明天想干什么？"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "鞋",
+    "大衣"
+   ],
+   "anh": [
+    {
+     "anh": "xie",
+     "chu": "运动鞋"
+    }
+   ],
+   "cum": {
+    "鞋": [
+     "运动鞋",
+     "买鞋"
+    ],
+    "大衣": [
+     "穿大衣",
+     "一件大衣"
+    ]
+   },
+   "vd": {
+    "鞋": [
+     "你的新鞋真好看，在哪儿买的？"
+    ],
+    "大衣": [
+     "外面很冷，你穿上大衣再出去吧。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "拍照",
+    "照相"
+   ],
+   "anh": [
+    {
+     "anh": "/images/truc-quan/hsk3v3/bai-4/xiang-ji.webp",
+     "chu": "用相机拍照"
+    }
+   ],
+   "cum": {
+    "拍照": [
+     "喜欢拍照",
+     "不能拍照"
+    ],
+    "照相": [
+     "照个相",
+     "一起照相"
+    ]
+   },
+   "vd": {
+    "拍照": [
+     "这儿不能拍照。",
+     [
+      "在海边拍照的时候，太阳很大。",
+      "Lúc chụp ảnh ở bờ biển, nắng rất to."
+     ]
+    ],
+    "照相": [
+     [
+      "来，大家站到中间，我给你们照相。",
+      "Nào, mọi người đứng vào giữa, tôi chụp ảnh cho các bạn."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "照",
+    "难看"
+   ],
+   "cum": {
+    "照": [
+     "照一张",
+     "照得很好"
+    ],
+    "难看": [
+     "太难看了",
+     "有点儿难看"
+    ]
+   },
+   "vd": {
+    "照": [
+     "你帮我照一张照片，好吗？"
+    ],
+    "难看": [
+     "这件衣服的颜色太难看了。",
+     [
+      "这张照片有点儿难看，我们再照一张吧。",
+      "Tấm này hơi xấu, mình chụp lại tấm nữa nhé."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "比较",
+    "水平"
+   ],
+   "cum": {
+    "比较": [
+     "比较一下",
+     "比较便宜"
+    ],
+    "水平": [
+     "汉语水平",
+     "水平很高"
+    ]
+   },
+   "vd": {
+    "比较": [
+     "今天比较冷，多穿点儿衣服吧。"
+    ],
+    "水平": [
+     "他的汉语水平很高。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "太阳",
+    "树"
+   ],
+   "anh": [
+    {
+     "anh": "tai-yang",
+     "chu": "太阳"
+    },
+    {
+     "anh": "shu",
+     "chu": "很多树"
+    }
+   ],
+   "cum": {
+    "太阳": [
+     "太阳出来了",
+     "太阳很大"
+    ],
+    "树": [
+     "树上",
+     "很多树"
+    ]
+   },
+   "vd": {
+    "太阳": [
+     "太阳出来了，我们出去走走吧。"
+    ],
+    "树": [
+     [
+      "小区里的树都长得很高。",
+      "Cây trong khu nhà đều mọc rất cao."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "感兴趣",
+    "兴趣"
+   ],
+   "cum": {
+    "感兴趣": [
+     "很感兴趣",
+     "对音乐感兴趣"
+    ],
+    "兴趣": [
+     "有兴趣",
+     "没有兴趣"
+    ]
+   },
+   "vd": {
+    "感兴趣": [
+     "我对中国菜很感兴趣。"
+    ],
+    "兴趣": [
+     "我对画画儿很有兴趣。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "收到",
+    "封"
+   ],
+   "cum": {
+    "收到": [
+     "收到礼物",
+     "没收到"
+    ],
+    "封": [
+     "一封信",
+     "几封邮件"
+    ]
+   },
+   "vd": {
+    "收到": [
+     "你的礼物我已经收到了，谢谢！"
+    ],
+    "封": [
+     "我今天收到了三封邮件。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "邮件"
+   ],
+   "cum": {
+    "邮件": [
+     "写邮件",
+     "发邮件"
+    ]
+   },
+   "vd": {
+    "邮件": [
+     "我每天早上都要看邮件。",
+     [
+      "我给老师发了邮件，她还没回。",
+      "Tôi đã gửi email cho cô giáo, cô vẫn chưa trả lời."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "电"
+   ],
+   "cum": {
+    "电": [
+     "没电了",
+     "快没电了"
+    ]
+   },
+   "vd": {
+    "电": [
+     "我的电脑快要没电了。",
+     [
+      "手机没电了，你可以用我的。",
+      "Điện thoại hết pin rồi à, bạn dùng của mình đi."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "难过",
+    "哈哈"
+   ],
+   "cum": {
+    "难过": [
+     "很难过",
+     "别难过"
+    ],
+    "哈哈": [
+     "哈哈大笑",
+     "哈哈，太好了"
+    ]
+   },
+   "vd": {
+    "难过": [
+     "他考试没考好，很难过。",
+     [
+      "行李丢了，她难过得不想说话。",
+      "Mất hành lý, cô ấy buồn đến mức chẳng muốn nói gì."
+     ]
+    ],
+    "哈哈": [
+     "哈哈，你说得太有意思了！"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "音乐",
+    "会"
+   ],
+   "anh": [
+    {
+     "anh": "yin-yue-hui",
+     "chu": "音乐会"
+    }
+   ],
+   "cum": {
+    "音乐": [
+     "听音乐",
+     "中国音乐"
+    ],
+    "会": [
+     "音乐会",
+     "生日会"
+    ]
+   },
+   "vd": {
+    "音乐": [
+     "我每天晚上都听音乐。"
+    ],
+    "会": [
+     "明天晚上我们班有一个生日会。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "结束"
+   ],
+   "cum": {
+    "结束": [
+     "结束了",
+     "几点结束"
+    ]
+   },
+   "vd": {
+    "结束": [
+     "考试结束了，我们去吃饭吧。",
+     [
+      "假期快结束了，我还不想回学校。",
+      "Kỳ nghỉ sắp hết rồi, tôi vẫn chưa muốn quay lại trường."
+     ]
+    ]
+   }
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat",
+  "nguoi": [
+   [
+    "白家月",
+    "李文"
+   ],
+   [
+    "白家月",
+    "王一雪"
+   ],
+   [
+    "王一雪",
+    "白家月"
+   ],
+   [
+    "王一雪"
+   ]
+  ]
+ },
+ "nguonAnh": [
+  {
+   "anh": "xie",
+   "tacPham": "Running shoes",
+   "tacGia": "Tiia Monto",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=54842206"
+  },
+  {
+   "anh": "tai-yang",
+   "tacPham": "The Sun, Clouds And The Sky. 19",
+   "tacGia": "Sabina Bajracharya",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=89492839"
+  },
+  {
+   "anh": "shu",
+   "tacPham": "Lothar Path - Black Forest National Park",
+   "tacGia": "H. Zell",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=93297065"
+  },
+  {
+   "anh": "yin-yue-hui",
+   "tacPham": "WD concert hall stage",
+   "tacGia": "Ilpo's Sojourn (Flickr)",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=1566483"
+  },
+  {
+   "anh": "shan",
+   "tacPham": "泰山 南天门",
+   "tacGia": "Charlie fong",
+   "giayPhep": "Public domain",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=5327850"
+  },
+  {
+   "anh": "/images/truc-quan/hsk3v3/bai-4/xiang-ji.webp",
+   "tacPham": "GE Digital Camera X5",
+   "tacGia": "Mr.ちゅらさん",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=139240763"
+  }
+ ]
+}

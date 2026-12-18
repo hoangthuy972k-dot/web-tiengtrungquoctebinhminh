@@ -1,0 +1,464 @@
+{
+ "khoiDong": {
+  "de": "Bài 15 nói về khu nhà mình ở và con sông nơi mình lớn lên. Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+  "goiY": "chọn từ mới đúng cho mỗi ảnh",
+  "nhanTen": "Từ mới",
+  "khen": "🎉 Đúng hết! Em nhớ từ về nơi mình sống rồi đấy.",
+  "mon": [
+   {
+    "anh": "he",
+    "ten": "河",
+    "giai": "Dòng nước chảy giữa hai bờ cỏ — 河 hé (sông). Nhất Tuyết lớn lên bên bờ sông: 我家就住在河边。"
+   },
+   {
+    "anh": "cao-di",
+    "ten": "草地",
+    "giai": "Thảm cỏ xanh mướt — 草地 cǎodì. Bài khoá: 那里有高高的大树和绿绿的草地。"
+   },
+   {
+    "anh": "ma-lu",
+    "ten": "马路",
+    "giai": "Vạch kẻ cho người đi bộ qua đường — 过马路 guò mǎlù (băng qua đường). 过马路就是超市。"
+   },
+   {
+    "anh": "you-xi",
+    "ten": "游戏",
+    "giai": "Ô nhảy lò cò vẽ phấn trên sân — một trò chơi, 游戏 yóuxì; trẻ con tan học thì 做游戏."
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "tu": [
+    "蓝",
+    "草地"
+   ],
+   "anh": [
+    {
+     "anh": "lan-tian",
+     "chu": "蓝天"
+    },
+    {
+     "anh": "cao-di",
+     "chu": "绿绿的草地"
+    }
+   ],
+   "cum": {
+    "蓝": [
+     "蓝天",
+     "蓝色"
+    ],
+    "草地": [
+     "绿绿的草地",
+     "坐在草地上"
+    ]
+   },
+   "vd": {
+    "蓝": [
+     "今天的天特别蓝，咱们去爬山吧。"
+    ],
+    "草地": [
+     "请大家不要在草地上踢足球。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "附近",
+    "马路"
+   ],
+   "anh": [
+    {
+     "anh": "ma-lu",
+     "chu": "过马路"
+    }
+   ],
+   "cum": {
+    "附近": [
+     "学校附近",
+     "附近的超市"
+    ],
+    "马路": [
+     "过马路",
+     "马路边"
+    ]
+   },
+   "vd": {
+    "附近": [
+     "请问，这附近有银行吗？",
+     [
+      "我家附近新开了一家咖啡馆。",
+      "Gần nhà tôi mới mở một quán cà phê."
+     ]
+    ],
+    "马路": [
+     "过马路的时候要看红绿灯。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "放学",
+    "游戏"
+   ],
+   "anh": [
+    {
+     "anh": "you-xi",
+     "chu": "做游戏"
+    }
+   ],
+   "cum": {
+    "放学": [
+     "放学后",
+     "放学回家"
+    ],
+    "游戏": [
+     "做游戏",
+     "玩游戏"
+    ]
+   },
+   "vd": {
+    "放学": [
+     "弟弟每天下午四点放学，妈妈去学校接他。"
+    ],
+    "游戏": [
+     "你别玩游戏了，该写作业了。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "段",
+    "经过"
+   ],
+   "cum": {
+    "段": [
+     "一段时间",
+     "一段路"
+    ],
+    "经过": [
+     "经过学校",
+     "从这儿经过"
+    ]
+   },
+   "vd": {
+    "段": [
+     "从我家到学校有一段路，我每天骑自行车去。"
+    ],
+    "经过": [
+     "我每天上班都要经过这家超市。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "平时",
+    "聊"
+   ],
+   "cum": {
+    "平时": [
+     "跟平时一样",
+     "比平时早"
+    ],
+    "聊": [
+     "聊天儿",
+     "边吃边聊"
+    ]
+   },
+   "vd": {
+    "平时": [
+     "我平时七点起床，星期天起得比较晚。"
+    ],
+    "聊": [
+     "我们聊了一个多小时，还没聊完。",
+     [
+      "晚上我常常跟朋友在网上聊天儿。",
+      "Buổi tối tôi hay trò chuyện với bạn bè trên mạng."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "老人",
+    "养"
+   ],
+   "anh": [
+    {
+     "anh": "yang-hua",
+     "chu": "养花"
+    }
+   ],
+   "cum": {
+    "老人": [
+     "一位老人",
+     "老人和孩子"
+    ],
+    "养": [
+     "养花",
+     "养猫"
+    ]
+   },
+   "vd": {
+    "老人": [
+     "我爷爷奶奶都是老人了，可是身体很健康。"
+    ],
+    "养": [
+     "奶奶在家养了两只猫和很多花。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "了解",
+    "关系"
+   ],
+   "cum": {
+    "了解": [
+     "不太了解",
+     "了解一下"
+    ],
+    "关系": [
+     "跟……有关系",
+     "没关系"
+    ]
+   },
+   "vd": {
+    "了解": [
+     "我们认识很久了，我很了解他。"
+    ],
+    "关系": [
+     "我和同学们的关系都很好。",
+     [
+      "这件事跟你没有关系，别着急。",
+      "Chuyện này không liên quan đến bạn, đừng lo."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "根据",
+    "以上"
+   ],
+   "cum": {
+    "根据": [
+     "根据需要",
+     "根据天气"
+    ],
+    "以上": [
+     "两千年以上",
+     "十八岁以上"
+    ]
+   },
+   "vd": {
+    "根据": [
+     "我们根据大家的兴趣，选择了去海边旅游。"
+    ],
+    "以上": [
+     "这次考试，八十分以上的同学有十个。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "有名",
+    "景点"
+   ],
+   "cum": {
+    "有名": [
+     "很有名",
+     "有名的饭馆"
+    ],
+    "景点": [
+     "旅游景点",
+     "景点的门票"
+    ]
+   },
+   "vd": {
+    "有名": [
+     "北京烤鸭非常有名，你一定要尝尝。"
+    ],
+    "景点": [
+     "这个景点人太多了，咱们换一个地方吧。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "游客",
+    "外地"
+   ],
+   "cum": {
+    "游客": [
+     "很多游客",
+     "外国游客"
+    ],
+    "外地": [
+     "外地人",
+     "去外地"
+    ]
+   },
+   "vd": {
+    "游客": [
+     "假期的时候，这里的游客特别多。"
+    ],
+    "外地": [
+     "我在外地工作，过年的时候才回家。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "河",
+    "西北"
+   ],
+   "anh": [
+    {
+     "anh": "he",
+     "chu": "一条河"
+    }
+   ],
+   "cum": {
+    "河": [
+     "一条河",
+     "河边"
+    ],
+    "西北": [
+     "中国西北",
+     "东南西北"
+    ]
+   },
+   "vd": {
+    "河": [
+     [
+      "吃完晚饭，我们去河边走走吧。",
+      "Ăn tối xong, mình ra bờ sông đi dạo nhé."
+     ]
+    ],
+    "西北": [
+     "西安在中国的西北，有很多有名的景点。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "可是"
+   ],
+   "cum": {
+    "可是": [
+     "虽然……可是……",
+     "可是没时间"
+    ]
+   },
+   "vd": {
+    "可是": [
+     "这件衣服很漂亮，可是有点儿贵。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "遇见"
+   ],
+   "cum": {
+    "遇见": [
+     "遇见朋友",
+     "在路上遇见"
+    ]
+   },
+   "vd": {
+    "遇见": [
+     "我在机场遇见了我的中学老师。"
+    ]
+   }
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat",
+  "nguoi": [
+   [
+    "杨同乐",
+    "王一雪"
+   ],
+   [
+    "王一雪",
+    "杨同乐"
+   ],
+   [
+    "王一雪",
+    "刘小明"
+   ],
+   [
+    "王一雪"
+   ]
+  ],
+  "anh": [
+   null,
+   null,
+   null,
+   {
+    "anh": "/images/truc-quan/hsk3v3/bai-1/ri-ji.webp",
+    "chu": "王一雪 viết nhật ký về nơi mình lớn lên"
+   }
+  ]
+ },
+ "nguonAnh": [
+  {
+   "anh": "he",
+   "tacPham": "Mumbannar (AU), Glenelg River -- 2019 -- 0752",
+   "tacGia": "Dietmar Rabich",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=84301320"
+  },
+  {
+   "anh": "cao-di",
+   "tacPham": "Lawn of grass",
+   "tacGia": "ProtoKiwi",
+   "giayPhep": "CC BY 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=176720950"
+  },
+  {
+   "anh": "you-xi",
+   "tacPham": "Hopscotch",
+   "tacGia": "FranHogan",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=92753941"
+  },
+  {
+   "anh": "lan-tian",
+   "tacPham": "Large cloud over Mexican landscape",
+   "tacGia": "Tomascastelazo",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=73462291"
+  },
+  {
+   "anh": "yang-hua",
+   "tacPham": "Balcony garden in Vibble Gotland Sweden",
+   "tacGia": "W.carter",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=97821914"
+  },
+  {
+   "anh": "ma-lu",
+   "tacPham": "Pier Zebra Crossing - geograph.org.uk - 4207850",
+   "tacGia": "Gerald England",
+   "giayPhep": "CC BY-SA 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=127148688"
+  },
+  {
+   "anh": "/images/truc-quan/hsk3v3/bai-1/ri-ji.webp",
+   "tacPham": "Person writing in notebook while using laptop at a modern workspace",
+   "tacGia": "Shixart1985",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=186624327"
+  }
+ ]
+}

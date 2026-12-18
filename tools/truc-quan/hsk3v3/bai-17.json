@@ -1,0 +1,471 @@
+{
+ "khoiDong": {
+  "de": "Bài 17 xoay quanh trường lớp và chuyện chọn hướng đi sau khi tốt nghiệp. Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+  "goiY": "chọn từ mới đúng cho mỗi ảnh",
+  "nhanTen": "Từ mới",
+  "khen": "🎉 Đúng hết! Em đã tìm đúng 方向 rồi.",
+  "mon": [
+   {
+    "anh": "lou-ti",
+    "ten": "楼梯",
+    "giai": "Những bậc thang nối các tầng — 楼梯 lóutī (cầu thang bộ). Bạn của Tiểu Tuyết: 我在楼梯那儿等你。"
+   },
+   {
+    "anh": "wu-zi",
+    "ten": "屋子",
+    "giai": "Một căn phòng có cửa sổ, bàn ghế — 屋子 wūzi (phòng, gian nhà). Thiên Trung: 那个屋子里有些跟电脑有关的书。"
+   },
+   {
+    "anh": "fang-xiang",
+    "ten": "方向",
+    "giai": "La bàn chỉ Đông Tây Nam Bắc — 方向 fāngxiàng (phương hướng); đi sai hướng là 走错方向."
+   },
+   {
+    "anh": "/images/truc-quan/hsk3v3/bai-14/ci-dian.webp",
+    "ten": "查",
+    "giai": "Cuốn từ điển dày mở trên bàn — gặp chữ không biết thì 查词典 chá cídiǎn (tra từ điển). Thiên Trung nói: 好，那我上网查一查。"
+   }
+  ]
+ },
+ "capTu": [
+  {
+   "tu": [
+    "向",
+    "方向"
+   ],
+   "anh": [
+    {
+     "anh": "fang-xiang",
+     "chu": "这个方向"
+    }
+   ],
+   "cum": {
+    "向": [
+     "向前走",
+     "向他学习"
+    ],
+    "方向": [
+     "走错方向",
+     "学习方向"
+    ]
+   },
+   "vd": {
+    "向": [
+     "我们向左走，前面就是图书馆。"
+    ],
+    "方向": [
+     "我们走错方向了，机场在东边。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "楼梯",
+    "屋子"
+   ],
+   "anh": [
+    {
+     "anh": "lou-ti",
+     "chu": "走楼梯"
+    },
+    {
+     "anh": "wu-zi",
+     "chu": "屋子里"
+    }
+   ],
+   "cum": {
+    "楼梯": [
+     "走楼梯",
+     "楼梯口"
+    ],
+    "屋子": [
+     "屋子里",
+     "打扫屋子"
+    ]
+   },
+   "vd": {
+    "楼梯": [
+     "电梯坏了，我们走楼梯上去吧。"
+    ],
+    "屋子": [
+     "屋子里太热了，咱们把空调打开吧。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "害怕",
+    "生气"
+   ],
+   "cum": {
+    "害怕": [
+     "很害怕",
+     "害怕考试"
+    ],
+    "生气": [
+     "别生气",
+     "生我的气"
+    ]
+   },
+   "vd": {
+    "害怕": [
+     "我妹妹从小就害怕狗。",
+     [
+      "一个人在家的时候，我有些害怕。",
+      "Lúc ở nhà một mình, tôi hơi sợ."
+     ]
+    ],
+    "生气": [
+     "妈妈生气了，因为我又回家晚了。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "常见",
+    "错"
+   ],
+   "cum": {
+    "常见": [
+     "很常见",
+     "常见的问题"
+    ],
+    "错": [
+     "出错",
+     "做错"
+    ]
+   },
+   "vd": {
+    "常见": [
+     "感冒是冬天很常见的病。"
+    ],
+    "错": [
+     "对不起，这都是我的错。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "认为",
+    "同意"
+   ],
+   "cum": {
+    "认为": [
+     "大家都认为",
+     "认为很重要"
+    ],
+    "同意": [
+     "不同意",
+     "同意我去"
+    ]
+   },
+   "vd": {
+    "认为": [
+     "我认为每天运动对身体很好。"
+    ],
+    "同意": [
+     "妈妈同意我星期六跟朋友去爬山。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "聪明",
+    "难题"
+   ],
+   "cum": {
+    "聪明": [
+     "很聪明",
+     "聪明的孩子"
+    ],
+    "难题": [
+     "一个难题",
+     "遇到难题"
+    ]
+   },
+   "vd": {
+    "聪明": [
+     "这个孩子又聪明又努力，成绩一直很好。"
+    ],
+    "难题": [
+     "这个难题我想了很久，终于解决了。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "查",
+    "有用"
+   ],
+   "anh": [
+    {
+     "anh": "/images/truc-quan/hsk3v3/bai-14/ci-dian.webp",
+     "chu": "查词典"
+    }
+   ],
+   "cum": {
+    "查": [
+     "上网查",
+     "查词典"
+    ],
+    "有用": [
+     "很有用",
+     "有用的网站"
+    ]
+   },
+   "vd": {
+    "查": [
+     "这个字我不认识，我查一下词典。",
+     [
+      "不知道怎么走的话，可以上网查一下。",
+      "Nếu không biết đi thế nào thì có thể lên mạng tra thử."
+     ]
+    ],
+    "有用": [
+     "老师讲的这个方法非常有用。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "继续",
+    "留学"
+   ],
+   "cum": {
+    "继续": [
+     "继续学习",
+     "明天继续"
+    ],
+    "留学": [
+     "出国留学",
+     "去中国留学"
+    ]
+   },
+   "vd": {
+    "继续": [
+     "休息十分钟，然后我们继续上课。"
+    ],
+    "留学": [
+     "我哥哥在中国留学，已经学了两年中文了。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "到处",
+    "国家"
+   ],
+   "cum": {
+    "到处": [
+     "到处找",
+     "到处都是"
+    ],
+    "国家": [
+     "哪个国家",
+     "很多国家"
+    ]
+   },
+   "vd": {
+    "到处": [
+     "春天到了，公园里到处都是花。"
+    ],
+    "国家": [
+     "你去过哪些国家？"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "只有",
+    "真正"
+   ],
+   "cum": {
+    "只有": [
+     "只有……才……",
+     "只有这样"
+    ],
+    "真正": [
+     "真正喜欢",
+     "真正的朋友"
+    ]
+   },
+   "vd": {
+    "只有": [
+     "只有多练习，你的汉语才能越来越好。"
+    ],
+    "真正": [
+     [
+      "他是我真正的朋友，我有事的时候他都会帮助我。",
+      "Cậu ấy là người bạn thật sự của tôi, lúc tôi có chuyện cậu ấy đều giúp."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "有关",
+    "比如"
+   ],
+   "cum": {
+    "有关": [
+     "跟……有关",
+     "有关的书"
+    ],
+    "比如": [
+     "比如说",
+     "比如北京"
+    ]
+   },
+   "vd": {
+    "有关": [
+     "他很喜欢看跟历史有关的电影。"
+    ],
+    "比如": [
+     "我喜欢很多运动，比如游泳、跑步、打篮球。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "关机",
+    "前天"
+   ],
+   "anh": [],
+   "cum": {
+    "关机": [
+     "手机关机了",
+     "关机以后"
+    ],
+    "前天": [
+     "前天晚上",
+     "前天下午"
+    ]
+   },
+   "vd": {
+    "关机": [
+     "上课的时候请大家把手机关机。"
+    ],
+    "前天": [
+     "前天下了一天雨，今天终于晴了。",
+     [
+      "前天我在图书馆遇见了王老师。",
+      "Hôm kia tôi gặp thầy Vương ở thư viện."
+     ]
+    ]
+   }
+  },
+  {
+   "tu": [
+    "容易",
+    "回答"
+   ],
+   "cum": {
+    "容易": [
+     "不容易",
+     "容易出错"
+    ],
+    "回答": [
+     "回答问题",
+     "回答得很好"
+    ]
+   },
+   "vd": {
+    "容易": [
+     "汉字不容易写，但是很有意思。"
+    ],
+    "回答": [
+     "老师问的问题，他都能回答。"
+    ]
+   }
+  },
+  {
+   "tu": [
+    "可"
+   ],
+   "cum": {
+    "可": [
+     "可没有时间",
+     "很想去，可……"
+    ]
+   },
+   "vd": {
+    "可": [
+     "我很想去，可明天我有考试。"
+    ]
+   }
+  }
+ ],
+ "hoiThoai": {
+  "kieu": "chat",
+  "nguoi": [
+   [
+    "刘小雪",
+    {
+     "ten": "同学",
+     "anh": "vai-hoc-sinh"
+    }
+   ],
+   [
+    "白家月",
+    "陈天中"
+   ],
+   [
+    "李文",
+    "陈天中"
+   ],
+   [
+    "陈天中"
+   ]
+  ],
+  "anh": [
+   null,
+   null,
+   null,
+   {
+    "anh": "/images/truc-quan/hsk3v3/bai-1/ri-ji.webp",
+    "chu": "陈天中 viết nhật ký"
+   }
+  ]
+ },
+ "nguonAnh": [
+  {
+   "anh": "fang-xiang",
+   "tacPham": "Askania compass",
+   "tacGia": "Blueberry009",
+   "giayPhep": "Public domain",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=11169845"
+  },
+  {
+   "anh": "lou-ti",
+   "tacPham": "102 University Ave--Palo Alto, CA-Designed by Joseph Bellomo Architects 2014-05-20 21-21",
+   "tacGia": "User:Intheknow214",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=32889890"
+  },
+  {
+   "anh": "wu-zi",
+   "tacPham": "Typical household in northeastern china 29",
+   "tacGia": "Tomskyhaha",
+   "giayPhep": "CC BY-SA 4.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=70461389"
+  },
+  {
+   "anh": "/images/truc-quan/hsk3v3/bai-1/ri-ji.webp",
+   "tacPham": "Person writing in notebook while using laptop at a modern workspace",
+   "tacGia": "Shixart1985",
+   "giayPhep": "CC BY 2.0",
+   "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=186624327"
+  },
+  {
+   "anh": "/images/truc-quan/hsk3v3/bai-14/ci-dian.webp",
+   "tacPham": "Latin dictionary",
+   "tacGia": "Dr. Marcus Gossler",
+   "giayPhep": "CC BY-SA 3.0",
+   "giayPhepUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "nguon": "https://commons.wikimedia.org/w/index.php?curid=462068"
+  }
+ ]
+}

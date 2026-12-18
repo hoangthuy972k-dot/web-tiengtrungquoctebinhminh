@@ -1962,6 +1962,15 @@ app.post('/api/stars/game', requireAuth, asyncRoute(async (req, res) => {
   res.json(Object.assign(starView(s, 0), { gameAwarded: gained }, nv ? { vuiHoc: nv } : {}));
 }));
 
+// Cong n sao tro choi do MAY CHU tinh (ho-chieu.js) — chung tran ngay voi POST /api/stars/game
+async function congSaoGame(uid, n) {
+  const s = await loadStar(uid);
+  rollStarDay(s);
+  const nhan = Math.max(0, Math.min(Math.floor(n) || 0, STAR_GAME_DAY_CAP - (s.dayGame || 0)));
+  if (nhan) { addStars(s, nhan); s.dayGame = (s.dayGame || 0) + nhan; await saveStar(uid, s); }
+  return { nhan, tong: s.total };
+}
+
 // Xong ca 3 "nhiem vu hom nay" (on tu cu + hoc tiep + doc thanh ngu): +10 sao, 1 lan / ngay.
 app.post('/api/stars/tasks', requireAuth, asyncRoute(async (req, res) => {
   const s = await loadStar(req.user.id);
@@ -2047,6 +2056,7 @@ const hocChoi = require('./hoc-choi')(app, {
 const HOC_THEM_DEPS = {
   DATA_DIR, USE_DB, db: () => dbPool, readJsonFile, writeJsonFile, requireAuth, requireAdmin, asyncRoute, vnDayKey, vnWeekKey, VN_OFFSET_MS,
   baiOnCua, tuVungBai, loadUserNames, loadClassState, loadStar, saveStar, rollStarDay, addStars,
+  STAR_GAME_DAY_CAP, congSaoGame, // ho-chieu.js: sao khi dong dau, trong tran sao tro choi moi ngay
   loadAllStars, // giai-dau.js: giai dau tuan theo sao tuan
   loadScoreOf, loadResume, loadPartDone, loadExamDef, // bao-cao-tuan.js (giu-chan.js dung loadPartDone)
   findUserById, mucLucBai: () => MUC_LUC_BAI, // thong-bao.js: 3 tu vung moi ngay theo cap em dang hoc
@@ -2059,7 +2069,7 @@ const HOC_THEM_DEPS = {
   dsTaiKhoanEmail: async () => (await loadUsers()).filter((u) => u && u.email).map((u) => ({ id: u.id, name: u.name, email: u.email })),
 };
 // thong-bao.js (Web Push tu dong: bai tap moi / bai da cham / nhac hoc buoi toi) tu gan HOC_THEM_DEPS.thongBao de khoa-hoc.js goi.
-const hocThem = ['truyen-doc', 'the-chu', 'moi-ngay', 'dau-mot', 'bao-cao-tuan', 'giu-chan', 'thu-thach-lop', 'thong-bao', 'khoa-hoc', 'tu-tien', 'tiem-ben-song', 'shadowing', 'giai-dau', 'vui-hoc', 'so-tu', 'hoi-co', 'diem-danh'].map((ten) => {
+const hocThem = ['truyen-doc', 'the-chu', 'moi-ngay', 'dau-mot', 'bao-cao-tuan', 'giu-chan', 'thu-thach-lop', 'thong-bao', 'khoa-hoc', 'tu-tien', 'tiem-ben-song', 'ho-chieu', 'shadowing', 'giai-dau', 'vui-hoc', 'so-tu', 'hoi-co', 'diem-danh'].map((ten) => {
   try {
     const m = require('./' + ten)(app, HOC_THEM_DEPS);
     if (ten === 'vui-hoc') HOC_THEM_DEPS.vuiHoc = m; // POST /api/stars/game ghi nhiem vu vui hoc

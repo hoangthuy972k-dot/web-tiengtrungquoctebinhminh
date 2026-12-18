@@ -177,8 +177,8 @@
       x.dong = 'Hạng ' + (g.tierTen || 'Đồng') + (g.hang ? ' · đứng thứ ' + g.hang + '/' + g.soNguoi : '') + ' · ' + (g.saoTuan || 0) + ' ⭐ tuần này';
       if (g.hang && g.canLen) x.cho.push('Thêm ' + g.canLen + ' ⭐ là vào nhóm lên hạng ở Giải đấu tuần');
     } else if (k === 'ho-chieu') {
-      // tien do luu tren may (mau-game/ho-chieu-van-dam/nguon/app.js: KHOA)
-      var hc = ls('ho-chieu-van-dam-v1' + (A && A.user && A.user.id ? ':' + A.user.id : ''), null), so10 = hc && hc.den ? Object.keys(hc.den).length : 0;
+      // tai khoan (/api/ho-chieu) hoac ban tren may (mau-game/ho-chieu-van-dam/nguon/app.js: KHOA)
+      var hc = ls('ho-chieu-van-dam-v1' + (A && A.user && A.user.id ? ':' + A.user.id : ''), null), so10 = Math.max(hc && hc.den ? Object.keys(hc.den).length : 0, D.hc && D.hc.den ? Object.keys(D.hc.den).length : 0);
       x.dong = so10 ? 'Đã đóng ' + so10 + '/10 con dấu' : '';
       if (!so10) x.nhan = 'moi';
     } else if (k === 'game') {
@@ -311,6 +311,7 @@
       lay('/api/truyen').then(function (d) { D.tr = d; }),
       lay('/api/truyen/ky-moi').then(function (d) { D.kyMoi = d && d.moi ? d.moi : []; }),
       lay('/api/tiem').then(function (d) { D.tm = d; }),
+      lay('/api/ho-chieu').then(function (d) { D.hc = d; }),
       lay('/api/dau/sanh').then(function (d) { D.dau = d; }),
       lay('/api/dau/thach/cho').then(function (d) { D.thach = d; }),
       lay('/api/giai-dau/toi').then(function (d) { D.gd = d; }),

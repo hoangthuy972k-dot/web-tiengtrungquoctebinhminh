@@ -41,7 +41,7 @@ const BAN_DO={W:1000,H:846,P:[
 // x,y: vi tri tren ban do (don vi cua BAN_DO) · nx,ny: cho dat ghim (tranh de len nhau) · tinh: ten tinh trong BAN_DO
 const NOI = [
   {
-    id: 'bj', zh: '北京', py: 'Běijīng', vi: 'Bắc Kinh', tinh: 'Beijing', mau: '#d8343a', x: 732, y: 335, nx: 700, ny: 268,
+    id: 'bj', zh: '北京', py: 'Běijīng', vi: 'Bắc Kinh', tinh: 'Beijing', mau: '#d8343a', x: 732, y: 335, nx: 688, ny: 252,
     nghia: '北 là phía bắc, 京 là kinh đô: “kinh đô phía bắc”.',
     canh: ['长城', 'Vạn Lý Trường Thành'],
     biet: [
@@ -59,7 +59,7 @@ const NOI = [
     ]
   },
   {
-    id: 'sh', zh: '上海', py: 'Shànghǎi', vi: 'Thượng Hải', tinh: 'Shanghai', mau: '#7a4bd0', x: 848, y: 515, nx: 922, ny: 478,
+    id: 'sh', zh: '上海', py: 'Shànghǎi', vi: 'Thượng Hải', tinh: 'Shanghai', mau: '#7a4bd0', x: 848, y: 515, nx: 924, ny: 456,
     nghia: '上 là lên, 海 là biển: thành phố “hướng ra biển”.',
     canh: ['外滩', 'Bến Thượng Hải'],
     biet: [
@@ -77,7 +77,7 @@ const NOI = [
     ]
   },
   {
-    id: 'xa', zh: '西安', py: "Xī'ān", vi: 'Tây An', tinh: 'Shaanxi', tinhVi: '陕西 · Thiểm Tây', mau: '#b5651d', x: 613, y: 469, nx: 600, ny: 412,
+    id: 'xa', zh: '西安', py: "Xī'ān", vi: 'Tây An', tinh: 'Shaanxi', tinhVi: '陕西 · Thiểm Tây', mau: '#b5651d', x: 613, y: 469, nx: 586, ny: 382,
     nghia: '西 là tây, 安 là bình yên: “phía tây bình yên”.',
     canh: ['兵马俑', 'Đội quân đất nung'],
     biet: [
@@ -131,7 +131,7 @@ const NOI = [
     ]
   },
   {
-    id: 'hz', zh: '杭州', py: 'Hángzhōu', vi: 'Hàng Châu', tinh: 'Zhejiang', tinhVi: '浙江 · Chiết Giang', mau: '#0e9384', x: 827, y: 541, nx: 905, ny: 570,
+    id: 'hz', zh: '杭州', py: 'Hángzhōu', vi: 'Hàng Châu', tinh: 'Zhejiang', tinhVi: '浙江 · Chiết Giang', mau: '#0e9384', x: 827, y: 541, nx: 910, ny: 584,
     nghia: 'Thủ phủ tỉnh Chiết Giang, thành phố bên Tây Hồ.',
     canh: ['西湖', 'Tây Hồ'],
     biet: [
@@ -554,10 +554,12 @@ const CHOI = {
 // ============ KHUNG GAME: luu tien do, am thanh, ban do, diem den, dong dau, ho chieu ============
 const $ = s => document.querySelector(s);
 // Tren web: moi tai khoan mot ho chieu rieng (may dung chung khong lan nhau); khach dung khoa chung
-const KHOA = 'ho-chieu-van-dam-v1' + (() => { try { const a = WEB && JSON.parse(localStorage.getItem('hyv_auth') || 'null'); return a && a.token && a.user && a.user.id ? ':' + a.user.id : ''; } catch (e) { return ''; } })();
+const KHOA_KHACH = 'ho-chieu-van-dam-v1', TK = (() => { try { const a = WEB && JSON.parse(localStorage.getItem('hyv_auth') || 'null'); return a && a.token && a.user && a.user.id ? a : null; } catch (e) { return null; } })();
+const KHOA = KHOA_KHACH + (TK ? ':' + TK.user.id : '');
 const main = $('main');
 let TD = { v: 1, den: {}, duong: [], nghe: {}, am: true, nhac: false, batDau: false };
 try { const c = JSON.parse(localStorage.getItem(KHOA)); if (c && c.v === 1) TD = { ...TD, ...c }; } catch (e) { /* trinh duyet chan luu: van choi duoc */ }
+// dot: so lan xoa hanh trinh cua tai khoan · cho: con dau chua gui duoc len tai khoan (mat mang)
 const luu = () => { try { localStorage.setItem(KHOA, JSON.stringify(TD)); } catch (e) { /* bo qua */ } };
 const soDen = () => NOI.filter(n => TD.den[n.id]).length;
 const tongDam = () => NOI.reduce((s, n) => s + (TD.den[n.id]?.dam || 0), 0);
@@ -663,9 +665,9 @@ function moBanDo() {
     ${BAN_DO.P.map(p => `<path class="tinh${coTinh[p[0]] ? ' co' : ''}${daTinh.has(p[0]) ? ' da' : ''}" style="--m:${coTinh[p[0]]?.mau || ''}" data-t="${p[0]}" d="${p[1]}"/>`).join('')}
     <path class="duong" d="${path}"/>
     ${NOI.map(n => `<path class="noi-day" d="M${n.x} ${n.y}L${n.nx} ${n.ny}"/><circle cx="${n.x}" cy="${n.y}" r="5" fill="${n.mau}" stroke="#fff" stroke-width="2"/>`).join('')}
-    ${NOI.map(n => `<g class="ghim ${TD.den[n.id] ? 'da' : 'moi'}" data-id="${n.id}" tabindex="0" role="button" aria-label="${n.vi}, ${TD.den[n.id] ? 'đã đi' : 'chưa đi'}"><circle class="vongsong" cx="${n.nx}" cy="${n.ny}" r="28"/><g class="than"><circle class="nen" cx="${n.nx}" cy="${n.ny}" r="28"/><svg x="${n.nx - 20}" y="${n.ny - 20}" width="40" height="40" viewBox="0 0 64 64">${HINH[n.id]}</svg>${TD.den[n.id] ? `<circle cx="${n.nx + 21}" cy="${n.ny - 21}" r="11" fill="#1f9d57" stroke="#fff" stroke-width="2.500"/><path d="M${n.nx + 16} ${n.ny - 21}l4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>` : ''}</g><text class="chu" x="${n.nx}" y="${n.ny + 50}">${n.zh}</text></g>`).join('')}
+    ${NOI.map(n => `<g class="ghim ${TD.den[n.id] ? 'da' : 'moi'}" data-id="${n.id}" tabindex="0" role="button" aria-label="${n.vi}, ${TD.den[n.id] ? 'đã đi' : 'chưa đi'}"><circle class="vongsong" cx="${n.nx}" cy="${n.ny}" r="28"/><g class="than"><circle class="nen" cx="${n.nx}" cy="${n.ny}" r="28"/><svg x="${n.nx - 20}" y="${n.ny - 20}" width="40" height="40" viewBox="0 0 64 64">${HINH[n.id]}</svg>${TD.den[n.id] ? `<circle cx="${n.nx + 21}" cy="${n.ny - 21}" r="11" fill="#1f9d57" stroke="#fff" stroke-width="2.500"/><path d="M${n.nx + 16} ${n.ny - 21}l4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>` : ''}</g><text class="chu" x="${n.nx}" y="${n.ny + 50}">${n.zh}</text><text class="py" x="${n.nx}" y="${n.ny + 69}">${n.py}</text></g>`).join('')}
     ${cuoi ? khach(cuoi.x, cuoi.y - 36, .55) : ''}</svg></div>
-    <div class="dai"><p>Đã đi <b>${soDen()}/${NOI.length}</b> nơi · ${hieu(tongDam())}</p><div class="ve-ds">${NOI.map(n => { const d = TD.den[n.id]; return `<button data-id="${n.id}" class="${d ? 'da' : ''}"><svg viewBox="0 0 64 64">${HINH[n.id]}</svg><span><b>${n.zh}</b><small>${n.vi}</small><small>${d ? `Đã đi · ${'★'.repeat(d.sao)}` : 'Chưa đi'}</small></span></button>`; }).join('')}</div></div>`);
+    <div class="dai"><p>Đã đi <b>${soDen()}/${NOI.length}</b> nơi · ${hieu(tongDam())}</p><div class="ve-ds">${NOI.map(n => { const d = TD.den[n.id]; return `<button data-id="${n.id}" class="${d ? 'da' : ''}"><svg viewBox="0 0 64 64">${HINH[n.id]}</svg><span><b>${n.zh}</b><small class="py">${n.py}</small><small>${n.vi}</small><small>${d ? `Đã đi · ${'★'.repeat(d.sao)}` : 'Chưa đi'}</small></span></button>`; }).join('')}</div></div>`);
   const cuon = o.querySelector('.cuon'), svg = cuon.firstElementChild;
   const co = () => { if (!svg.isConnected) return removeEventListener('resize', co); const w = Math.max(720, Math.min(cuon.clientWidth, cuon.clientHeight * BAN_DO.W / BAN_DO.H)); svg.style.width = w + 'px'; svg.style.height = w * BAN_DO.H / BAN_DO.W + 'px'; };
   co(); addEventListener('resize', co);
@@ -749,10 +751,12 @@ function moHoi(n, diemChoi) {
 function ketThuc(n, ti) {
   dangChoi = false; const cu = TD.den[n.id], truoc = hieu(tongDam()), dam = 400 + Math.round(ti * 12) * 50, s = ti >= .85 ? 3 : ti >= .6 ? 2 : 1, moiDu = soDen();
   TD.den[n.id] = { luc: cu?.luc || Date.now(), dam: Math.max(dam, cu?.dam || 0), sao: Math.max(s, cu?.sao || 0), lan: (cu?.lan || 0) + 1 };
+  if (TK) TD.cho = (TD.cho || []).concat({ id: n.id, dam, sao: s }).slice(-30);
   if (TD.duong[TD.duong.length - 1] !== n.id) TD.duong.push(n.id); if (TD.duong.length > 40) TD.duong = TD.duong.slice(-40); luu(); moBanDo();
   const sau = hieu(tongDam()), du = moiDu < NOI.length && soDen() === NOI.length;
-  const l = lop(`<div class="ket">${sao(s)}<h2>${du ? 'Em đã đi hết cả hành trình!' : cu ? 'Thăm lại ' + n.vi : 'Đã đến ' + n.vi + '!'}</h2><div class="trang-hc">${dau(n, ngayVN(TD.den[n.id].luc), 'dau-to')}</div><p><b>+${dam} dặm</b> · Tổng cộng ${soVN(tongDam())} / 10.000 dặm</p>${sau !== truoc ? `<p class="len-hieu">Danh hiệu mới: ${sau}</p>` : ''}${s < 3 ? '<p>Đi lại lần nữa để lấy đủ 3 sao nhé, em luôn được giữ điểm cao nhất.</p>' : ''}<div class="nut-hang" style="display:flex;gap:10px"><button class="nut phu" data-hc>Xem hộ chiếu</button><button class="nut" data-x>Đi tiếp</button></div></div>`);
+  const l = lop(`<div class="ket">${sao(s)}<h2>${du ? 'Em đã đi hết cả hành trình!' : cu ? 'Thăm lại ' + n.vi : 'Đã đến ' + n.vi + '!'}</h2><div class="trang-hc">${dau(n, ngayVN(TD.den[n.id].luc), 'dau-to')}</div><p><b>+${dam} dặm</b> · Tổng cộng ${soVN(tongDam())} / 10.000 dặm</p>${WEB ? '<p class="sao-hoc" role="status"></p>' : ''}${sau !== truoc ? `<p class="len-hieu">Danh hiệu mới: ${sau}</p>` : ''}${s < 3 ? '<p>Đi lại lần nữa để lấy đủ 3 sao nhé, em luôn được giữ điểm cao nhất.</p>' : ''}<div class="nut-hang" style="display:flex;gap:10px"><button class="nut phu" data-hc>Xem hộ chiếu</button><button class="nut" data-x>Đi tiếp</button></div></div>`);
   l.querySelector('[data-hc]').onclick = () => { l.remove(); moHoChieu(); };
+  if (WEB) baoSao(l.querySelector('.sao-hoc'));
   setTimeout(AM.dau, it ? 0 : 900); setTimeout(AM.thang, 1200); if (s > 1) setTimeout(() => phao(du ? 160 : 70), 900);
 }
 function phao(m) {
@@ -760,6 +764,60 @@ function phao(m) {
   const h = Array.from({ length: m }, (_, i) => ({ x: W / 2, y: H * .4, vx: (Math.random() - .5) * 15, vy: -Math.random() * 13 - 3, r: Math.random() * 6, c: mau[i % 6] })); const t0 = performance.now();
   (function ve(t) { x.clearRect(0, 0, W, H); h.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .35; p.vx *= .985; p.r += .15; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-6, -4, 12, 8); x.restore(); }); t - t0 < 2800 ? requestAnimationFrame(ve) : c.remove(); })(t0);
 }
+
+// ---------- luu theo tai khoan + sao hoc tap (chi tren web, may chu: ho-chieu.js) ----------
+async function goi(duong, body) {
+  const r = await fetch('/api/ho-chieu' + duong, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + TK.token }, body: JSON.stringify(body) });
+  if (!r.ok) { const e = new Error('loi ' + r.status); e.status = r.status; throw e; }
+  return r.json();
+}
+function nhanVe(h) { TD.den = h.den; TD.duong = h.duong; TD.dot = h.dot; }
+// Gui lan luot cac con dau dang cho; tra ve ket qua cua con dau cuoi. Moi luc chi 1 luot chay.
+let dangGui = Promise.resolve();
+function guiDau() {
+  const chay = async () => {
+    let kq = null, nhan = 0;
+    while (TD.cho && TD.cho.length) {
+      const x = TD.cho[0];
+      try { kq = await goi('/dau', { ...x, dot: TD.dot || 0 }); } catch (e) { if (e.status !== 400) throw e; kq = null; }
+      TD.cho.shift(); if (kq) { nhan += kq.nhan; if (!TD.cho.length || kq.boQua) nhanVe(kq.h); if (kq.boQua) TD.cho = []; } luu();
+    }
+    return kq && { ...kq, nhan };
+  };
+  const p = dangGui.catch(() => {}).then(chay); dangGui = p.catch(() => {}); return p;
+}
+const SAO1 = `<svg viewBox="0 0 24 24" aria-hidden="true">${I.sao}</svg>`;
+async function baoSao(p) {
+  if (!TK) { p.innerHTML = '<a href="/?ve=%2Fho-chieu#dang-nhap">Đăng nhập</a> để giữ con dấu này và nhận sao học tập.'; return; }
+  p.textContent = 'Đang lưu vào tài khoản…';
+  try {
+    const k = await guiDau(); if (!k) { p.remove(); return; }
+    p.innerHTML = k.nhan ? `${SAO1}<b>+${k.nhan} sao học tập</b>` : k.hetTran ? `Hôm nay em đã nhận đủ ${k.tran} sao trò chơi. Con dấu vẫn được lưu nhé!` : 'Đã lưu. Hôm nay em đã nhận sao ở nơi này rồi.';
+    p.classList.toggle('co', !!k.nhan); if (k.nhan) AM.xu();
+  } catch (e) { p.innerHTML = e.status === 401 ? 'Phiên đăng nhập đã hết. <a href="/?ve=%2Fho-chieu#dang-nhap">Đăng nhập lại</a> để lưu con dấu.' : 'Chưa có mạng. Con dấu giữ trên máy này và sẽ tự lưu lần sau.'; }
+}
+async function dongBo() {
+  if (!TK) return;
+  try {
+    const cu = JSON.stringify([TD.den, TD.duong]);
+    await guiDau(); if (TD.cho && TD.cho.length) return;
+    const h = await goi('/dong-bo', { dot: TD.dot || 0, den: TD.den, duong: TD.duong });
+    if (TD.cho && TD.cho.length) return; // em vua dong dau trong luc cho: lan sau gop
+    nhanVe(h); luu(); if (JSON.stringify([TD.den, TD.duong]) !== cu) veLai(); hoiKhach();
+  } catch (e) { /* mat mang: choi tiep, lan sau gop */ }
+}
+function veLai() { if (document.querySelector('.lop')) return; if ($('#mo')) { thanhTren(); moDau(); } else if ($('#banDo')) moBanDo(); else if ($('#hoChieu')) moHoChieu(); }
+// Em choi luc chua dang nhap roi moi dang nhap: hoi co phai ho chieu cua em khong (may dung chung)
+function hoiKhach() {
+  let k = null; try { k = JSON.parse(localStorage.getItem(KHOA_KHACH)); } catch (e) { /* bo qua */ }
+  const m = k && k.den ? NOI.filter(n => k.den[n.id]).length : 0; if (!m || soDen() || document.querySelector('.lop')) return;
+  const l = lop(`<div class="hop"><div class="trong"><h2>Hộ chiếu này của em à?</h2><p>Máy này có ${m} con dấu chơi lúc chưa đăng nhập. Nếu là của em, mình chuyển vào tài khoản nhé.</p><div class="nut-hang"><button class="nut phu" data-x>Không phải</button><button class="nut" data-ok>Của em</button></div></div></div>`);
+  l.querySelector('[data-ok]').onclick = async () => {
+    l.remove();
+    try { nhanVe(await goi('/dong-bo', { dot: TD.dot || 0, den: k.den, duong: k.duong })); luu(); try { localStorage.removeItem(KHOA_KHACH); } catch (e) { /* bo qua */ } veLai(); bao('Đã chuyển con dấu vào tài khoản của em.'); } catch (e) { bao('Chưa kết nối được. Em tải lại trang thử nhé!'); }
+  };
+}
+addEventListener('online', () => dongBo());
 
 // ---------- ho chieu = nhat ky ----------
 function moHoChieu() {
@@ -772,11 +830,16 @@ function moHoChieu() {
   o.addEventListener('click', e => {
     const t = e.target.closest('[data-tu]'); if (t) return noi(t.dataset.tu.replace(/…/g, '，'), true);
     const g = e.target.closest('[data-id]'); if (g) { AM.bam(); return moVe(NOI.find(n => n.id === g.dataset.id)); }
-    if (e.target.closest('.xoa')) { const l = lop('<div class="hop"><div class="trong"><h2>Xoá toàn bộ con dấu?</h2><p>Mọi con dấu, dặm đường và sổ từ trên máy này sẽ mất, không lấy lại được.</p><div class="nut-hang"><button class="nut phu" data-x>Giữ lại</button><button class="nut" data-ok>Xoá hết</button></div></div></div>'); l.querySelector('[data-ok]').onclick = () => { l.remove(); TD.den = {}; TD.duong = []; luu(); moHoChieu(); }; }
+    if (e.target.closest('.xoa')) { const l = lop('<div class="hop"><div class="trong"><h2>Xoá toàn bộ con dấu?</h2><p>Mọi con dấu, dặm đường và sổ từ ' + (TK ? 'trong tài khoản của em' : 'trên máy này') + ' sẽ mất, không lấy lại được.' + (TK ? ' Sao học tập đã nhận thì vẫn giữ.' : '') + '</p><div class="nut-hang"><button class="nut phu" data-x>Giữ lại</button><button class="nut" data-ok>Xoá hết</button></div></div></div>'); l.querySelector('[data-ok]').onclick = async () => {
+      l.remove();
+      if (TK) { try { nhanVe(await goi('/xoa', {})); TD.cho = []; } catch (e) { bao('Chưa kết nối được nên chưa xoá. Em thử lại sau nhé!'); return; } }
+      else { TD.den = {}; TD.duong = []; }
+      luu(); moHoChieu();
+    }; }
   });
 }
 
 addEventListener('pointerdown', () => AM.nen(), { once: true });
-thanhTren(); moDau();
+thanhTren(); moDau(); dongBo();
 
 })();

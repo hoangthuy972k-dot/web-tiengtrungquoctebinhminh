@@ -2,7 +2,7 @@
 // x,y: vi tri tren ban do (don vi cua BAN_DO) · nx,ny: cho dat ghim (tranh de len nhau) · tinh: ten tinh trong BAN_DO
 const NOI = [
   {
-    id: 'bj', zh: '北京', py: 'Běijīng', vi: 'Bắc Kinh', tinh: 'Beijing', mau: '#d8343a', x: 732, y: 335, nx: 700, ny: 268,
+    id: 'bj', zh: '北京', py: 'Běijīng', vi: 'Bắc Kinh', tinh: 'Beijing', mau: '#d8343a', x: 732, y: 335, nx: 688, ny: 252,
     nghia: '北 là phía bắc, 京 là kinh đô: “kinh đô phía bắc”.',
     canh: ['长城', 'Vạn Lý Trường Thành'],
     biet: [
@@ -20,7 +20,7 @@ const NOI = [
     ]
   },
   {
-    id: 'sh', zh: '上海', py: 'Shànghǎi', vi: 'Thượng Hải', tinh: 'Shanghai', mau: '#7a4bd0', x: 848, y: 515, nx: 922, ny: 478,
+    id: 'sh', zh: '上海', py: 'Shànghǎi', vi: 'Thượng Hải', tinh: 'Shanghai', mau: '#7a4bd0', x: 848, y: 515, nx: 924, ny: 456,
     nghia: '上 là lên, 海 là biển: thành phố “hướng ra biển”.',
     canh: ['外滩', 'Bến Thượng Hải'],
     biet: [
@@ -38,7 +38,7 @@ const NOI = [
     ]
   },
   {
-    id: 'xa', zh: '西安', py: "Xī'ān", vi: 'Tây An', tinh: 'Shaanxi', tinhVi: '陕西 · Thiểm Tây', mau: '#b5651d', x: 613, y: 469, nx: 600, ny: 412,
+    id: 'xa', zh: '西安', py: "Xī'ān", vi: 'Tây An', tinh: 'Shaanxi', tinhVi: '陕西 · Thiểm Tây', mau: '#b5651d', x: 613, y: 469, nx: 586, ny: 382,
     nghia: '西 là tây, 安 là bình yên: “phía tây bình yên”.',
     canh: ['兵马俑', 'Đội quân đất nung'],
     biet: [
@@ -92,7 +92,7 @@ const NOI = [
     ]
   },
   {
-    id: 'hz', zh: '杭州', py: 'Hángzhōu', vi: 'Hàng Châu', tinh: 'Zhejiang', tinhVi: '浙江 · Chiết Giang', mau: '#0e9384', x: 827, y: 541, nx: 905, ny: 570,
+    id: 'hz', zh: '杭州', py: 'Hángzhōu', vi: 'Hàng Châu', tinh: 'Zhejiang', tinhVi: '浙江 · Chiết Giang', mau: '#0e9384', x: 827, y: 541, nx: 910, ny: 584,
     nghia: 'Thủ phủ tỉnh Chiết Giang, thành phố bên Tây Hồ.',
     canh: ['西湖', 'Tây Hồ'],
     biet: [

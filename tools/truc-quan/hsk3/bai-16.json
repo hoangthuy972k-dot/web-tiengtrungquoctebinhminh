@@ -1,0 +1,345 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Giỏi đến mức chẳng cần gợi ý nữa.",
+    "mon": [
+      {
+        "anh": "thanh-pho",
+        "ten": "城市",
+        "giai": "Những toà nhà cao tầng san sát — thành phố 城市 chéngshì (大城市)."
+      },
+      {
+        "anh": "giay-da",
+        "ten": "皮鞋",
+        "giai": "Đôi giày da bóng — 皮鞋 píxié (一双皮鞋)."
+      },
+      {
+        "anh": "mu",
+        "ten": "帽子",
+        "giai": "Chiếc mũ — 帽子 màozi (戴帽子: đội mũ)."
+      },
+      {
+        "anh": "ban-chai",
+        "ten": "刷牙",
+        "giai": "Bàn chải và kem đánh răng — dùng để đánh răng: 刷牙 shuā yá."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "城市"
+      ],
+      "anh": [
+        {
+          "anh": "thanh-pho",
+          "chu": "大城市"
+        }
+      ],
+      "cum": {
+        "城市": [
+          "大城市",
+          "其他城市"
+        ]
+      },
+      "vd": {
+        "城市": [
+          "这个城市真不错，干净、安静、漂亮。",
+          "你觉得哪个城市最好玩儿？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "如果",
+        "认为"
+      ],
+      "cum": {
+        "如果": [
+          "如果有钱",
+          "如果可以"
+        ],
+        "认为": [
+          "大家都认为",
+          "认为很重要"
+        ]
+      },
+      "vd": {
+        "如果": [
+          "如果你太累了，就休息一会儿。",
+          [
+            "如果明天不下雨，我们就去爬山。",
+            "Nếu mai trời không mưa thì chúng ta đi leo núi."
+          ]
+        ],
+        "认为": [
+          "她认为男的不可能去跑步。",
+          [
+            "我认为学汉语最重要的是多说多练习。",
+            "Tôi cho rằng học tiếng Trung quan trọng nhất là nói nhiều, luyện nhiều."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "皮鞋",
+        "帽子"
+      ],
+      "anh": [
+        {
+          "anh": "giay-da",
+          "chu": "一双皮鞋"
+        },
+        {
+          "anh": "mu",
+          "chu": "帽子"
+        }
+      ],
+      "cum": {
+        "皮鞋": [
+          "一双皮鞋",
+          "黑皮鞋"
+        ],
+        "帽子": [
+          "戴帽子",
+          "小帽子"
+        ]
+      },
+      "vd": {
+        "皮鞋": [
+          "这双小皮鞋真好看，谁给你买的？",
+          [
+            "上班的时候，他总是穿黑皮鞋。",
+            "Lúc đi làm, anh ấy luôn đi giày da đen."
+          ]
+        ],
+        "帽子": [
+          "外边冷极了，戴上帽子吧。",
+          "这顶帽子是谁的？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "长",
+        "可爱"
+      ],
+      "cum": {
+        "长": [
+          "长大了",
+          "长得像妈妈"
+        ],
+        "可爱": [
+          "可爱的孩子",
+          "真可爱"
+        ]
+      },
+      "vd": {
+        "长": [
+          "乐乐，你长高了，也长胖了。",
+          [
+            "弟弟长得像妈妈，我长得像爸爸。",
+            "Em trai trông giống mẹ, tôi trông giống bố."
+          ]
+        ],
+        "可爱": [
+          "你家小狗小小的，长得真可爱！",
+          "那孩子特别可爱，出生时特别胖。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "米",
+        "公斤"
+      ],
+      "cum": {
+        "米": [
+          "三百米",
+          "1米8"
+        ],
+        "公斤": [
+          "四公斤",
+          "八十公斤"
+        ]
+      },
+      "vd": {
+        "米": [
+          "离这儿两百米就是学校。",
+          "我打算每天去运动场跑两千米。"
+        ],
+        "公斤": [
+          "那时候她很瘦，瘦得只有40公斤。",
+          "那孩子出生时特别胖，四公斤呢。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "鼻子",
+        "头发"
+      ],
+      "cum": {
+        "鼻子": [
+          "高高的鼻子",
+          "大鼻子"
+        ],
+        "头发": [
+          "长头发",
+          "短头发"
+        ]
+      },
+      "vd": {
+        "鼻子": [
+          "鼻子像爸爸，高高的。",
+          "他的鼻子长得很好看。"
+        ],
+        "头发": [
+          "她喜欢长头发，大女儿不喜欢。",
+          "这个头发长长的是姐姐吧？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "检查",
+        "刷牙"
+      ],
+      "anh": [
+        {
+          "anh": "ban-chai",
+          "chu": "刷牙"
+        }
+      ],
+      "cum": {
+        "检查": [
+          "检查身体",
+          "检查作业"
+        ],
+        "刷牙": [
+          "好好儿刷牙",
+          "睡觉前刷牙"
+        ]
+      },
+      "vd": {
+        "检查": [
+          "只听你说不行，我需要检查一下才清楚。",
+          [
+            "写完作业以后，要再检查一下。",
+            "Làm xong bài tập thì phải kiểm tra lại một lượt."
+          ]
+        ],
+        "刷牙": [
+          "起床以后要先刷牙、洗脸。",
+          "孩子还不会自己刷牙。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "关系",
+        "别人"
+      ],
+      "cum": {
+        "关系": [
+          "关系很好",
+          "跟他的关系"
+        ],
+        "别人": [
+          "帮助别人",
+          "问问别人"
+        ]
+      },
+      "vd": {
+        "关系": [
+          "人和人的关系也不错，遇到问题时，别人都愿意帮助你。",
+          [
+            "我跟同事的关系很好，我们经常一起吃饭。",
+            "Tôi với đồng nghiệp rất thân, chúng tôi thường ăn cơm cùng nhau."
+          ]
+        ],
+        "别人": [
+          "其实，我们应该多对别人笑笑。",
+          [
+            "别人帮助了你，你要说“谢谢”。",
+            "Người khác giúp mình thì mình phải nói \"cảm ơn\"."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "词语"
+      ],
+      "cum": {
+        "词语": [
+          "学新词语",
+          "不懂的词语"
+        ]
+      },
+      "vd": {
+        "词语": [
+          "这些词语我都不认识。",
+          "如果有人能把这个星期学的词语都写对，老师就送给他一件礼物。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "小丽",
+        "周经理"
+      ],
+      [
+        "同事",
+        "小丽"
+      ],
+      [
+        "小刚",
+        "同事"
+      ],
+      [
+        "男"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "thanh-pho",
+      "tacPham": "Downtown Phoenix Aerial Looking Northeast",
+      "tacGia": "DPPed",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=16201270"
+    },
+    {
+      "anh": "giay-da",
+      "tacPham": "RM Williams Kintore Saddle Stitch shoes",
+      "tacGia": "Nick-D",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=79565131"
+    },
+    {
+      "anh": "mu",
+      "tacPham": "A fedora hat, made by Borsalino",
+      "tacGia": "Kjetil Ree",
+      "giayPhep": "CC BY 2.5",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.5/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=432857"
+    },
+    {
+      "anh": "ban-chai",
+      "tacPham": "Toothbrush, Toothpaste, Dental Care (571741) (cropped)",
+      "tacGia": "Steve Buissinne, South Africa",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=91360345"
+    }
+  ]
+}

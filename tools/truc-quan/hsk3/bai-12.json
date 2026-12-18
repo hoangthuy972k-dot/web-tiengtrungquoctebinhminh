@@ -1,0 +1,348 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Hành lý, hộ chiếu đủ cả — sẵn sàng lên đường!",
+    "mon": [
+      {
+        "anh": "mat-troi",
+        "ten": "太阳",
+        "giai": "Mặt trời đỏ rực lúc hoàng hôn — 太阳 tàiyáng (太阳下山了: mặt trời lặn rồi)."
+      },
+      {
+        "anh": "vali",
+        "ten": "行李箱",
+        "giai": "Chiếc vali có bánh xe và tay kéo — 行李箱 xínglixiāng."
+      },
+      {
+        "anh": "ho-chieu",
+        "ten": "护照",
+        "giai": "Cuốn hộ chiếu — đi máy bay ra nước ngoài nhất định phải mang 护照 hùzhào."
+      },
+      {
+        "anh": "bang-den",
+        "ten": "黑板",
+        "giai": "Tấm bảng đen trong lớp học — 黑板 hēibǎn (写在黑板上)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "太阳",
+        "西"
+      ],
+      "anh": [
+        {
+          "anh": "mat-troi",
+          "chu": "太阳下山了"
+        }
+      ],
+      "cum": {
+        "太阳": [
+          "太阳出来了",
+          "太阳下山了"
+        ],
+        "西": [
+          "西边",
+          "往西走"
+        ]
+      },
+      "vd": {
+        "太阳": [
+          "今天太阳不错，你带我出去吧。",
+          [
+            "太阳出来了，我们去公园走走吧。",
+            "Mặt trời lên rồi, mình ra công viên đi dạo đi."
+          ]
+        ],
+        "西": [
+          "出了西门，向左走两百米就能看见。",
+          [
+            "银行在学校西边，离这儿不远。",
+            "Ngân hàng ở phía tây trường, cách đây không xa."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "生气",
+        "自己"
+      ],
+      "cum": {
+        "生气": [
+          "别生气",
+          "很生气"
+        ],
+        "自己": [
+          "自己的东西",
+          "照顾自己"
+        ]
+      },
+      "vd": {
+        "生气": [
+          "别生气，我十分钟就到。",
+          [
+            "他又迟到了，老师很生气。",
+            "Cậu ấy lại đến muộn, thầy giáo rất giận."
+          ]
+        ],
+        "自己": [
+          "我还是自己打出租车去吧。",
+          [
+            "孩子长大了，很多事情要自己做。",
+            "Con lớn rồi, nhiều việc phải tự làm."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "行李箱",
+        "包"
+      ],
+      "anh": [
+        {
+          "anh": "vali",
+          "chu": "行李箱"
+        }
+      ],
+      "cum": {
+        "行李箱": [
+          "一个行李箱",
+          "打开行李箱"
+        ],
+        "包": [
+          "放在包里",
+          "一个包"
+        ]
+      },
+      "vd": {
+        "行李箱": [
+          "能帮我把这些行李箱放到上面吗？我搬不动。",
+          "你把护照放在行李箱里了吗？"
+        ],
+        "包": [
+          "我的包忘在出租车上了，钱包、手机和护照都在里面。",
+          [
+            "你的包太重了，我帮你拿吧。",
+            "Túi của bạn nặng quá, để tôi xách giúp."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "护照",
+        "起飞"
+      ],
+      "anh": [
+        {
+          "anh": "ho-chieu",
+          "chu": "护照"
+        },
+        {
+          "anh": "may-bay",
+          "chu": "飞机起飞"
+        }
+      ],
+      "cum": {
+        "护照": [
+          "带护照",
+          "办护照"
+        ],
+        "起飞": [
+          "飞机起飞",
+          "起飞时间"
+        ]
+      },
+      "vd": {
+        "护照": [
+          "爸爸找了很长时间都没找到他的护照。",
+          [
+            "出国旅游，一定要带好护照。",
+            "Đi du lịch nước ngoài nhất định phải mang theo hộ chiếu."
+          ]
+        ],
+        "起飞": [
+          "对不起，先生，飞机马上就要起飞了，请您关上手机。",
+          [
+            "飞机晚了一个小时才起飞。",
+            "Máy bay trễ một tiếng mới cất cánh."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "发现",
+        "司机"
+      ],
+      "cum": {
+        "发现": [
+          "才发现",
+          "发现问题"
+        ],
+        "司机": [
+          "出租车司机",
+          "问司机"
+        ]
+      },
+      "vd": {
+        "发现": [
+          "司机把我送到机场的时候，我才发现忘记带钱包了。",
+          [
+            "到了学校我才发现，今天是星期六。",
+            "Đến trường tôi mới phát hiện hôm nay là thứ bảy."
+          ]
+        ],
+        "司机": [
+          "他是出租车司机。",
+          "我让司机明天九点前到楼下等您。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "教",
+        "画"
+      ],
+      "anh": [
+        {
+          "anh": "but-ve",
+          "chu": "画画儿"
+        }
+      ],
+      "cum": {
+        "教": [
+          "教汉语",
+          "教学生"
+        ],
+        "画": [
+          "画画儿",
+          "一张画"
+        ]
+      },
+      "vd": {
+        "教": [
+          "那你教教我吧，我一直想学。",
+          [
+            "王老师教我们数学，他讲得特别清楚。",
+            "Thầy Vương dạy chúng tôi môn Toán, thầy giảng cực kỳ dễ hiểu."
+          ]
+        ],
+        "画": [
+          "我很喜欢画画儿，你看这个小狗就是我画的，可爱吗？",
+          "太阳是我画的，小猫是妹妹画的。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "需要",
+        "黑板"
+      ],
+      "anh": [
+        {
+          "anh": "bang-den",
+          "chu": "写在黑板上"
+        }
+      ],
+      "cum": {
+        "需要": [
+          "需要休息",
+          "不需要"
+        ],
+        "黑板": [
+          "黑板上",
+          "写在黑板上"
+        ]
+      },
+      "vd": {
+        "需要": [
+          "我们需要换新的桌子和椅子。",
+          "不需要，休息一下就好了。"
+        ],
+        "黑板": [
+          "黑板上的那个字怎么读？",
+          [
+            "老师把今天的作业写在黑板上了。",
+            "Thầy giáo viết bài tập hôm nay lên bảng rồi."
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "小刚",
+        "小丽"
+      ],
+      [
+        "小刚",
+        "小丽"
+      ],
+      [
+        "周明",
+        "小刚"
+      ],
+      [
+        "老师"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "mat-troi",
+      "tacPham": "084 Sun setting in the Namib desert Photo by Giles Laurent",
+      "tacGia": "Giles Laurent",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=180929006"
+    },
+    {
+      "anh": "vali",
+      "tacPham": "Luggage for sale at Target",
+      "tacGia": "Ser Amantio di Nicolao",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=149802798"
+    },
+    {
+      "anh": "ho-chieu",
+      "tacPham": "EU Passport Cover",
+      "tacGia": "STAR-PASS — A European Citizens' Initiative",
+      "giayPhep": "CC BY 1.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/1.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=185545552"
+    },
+    {
+      "anh": "bang-den",
+      "tacPham": "Empty classroom with no door",
+      "tacGia": "Muzammil",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=139137264"
+    },
+    {
+      "anh": "but-ve",
+      "tacPham": "A notebook with paint brushes",
+      "tacGia": "Tim Arterbury",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=106878932"
+    },
+    {
+      "anh": "may-bay",
+      "tacPham": "Boeing 737-700 of Southwest Airlines preparing to Takeoff KCMH 1",
+      "tacGia": "Sixflashphoto",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=63218101"
+    }
+  ]
+}

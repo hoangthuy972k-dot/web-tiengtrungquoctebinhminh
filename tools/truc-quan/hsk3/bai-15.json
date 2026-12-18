@@ -1,0 +1,425 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Trình độ tiếng Trung của em tiến bộ rõ rồi.",
+    "mon": [
+      {
+        "anh": "dia-cau",
+        "ten": "世界",
+        "giai": "Quả địa cầu — cả thế giới: 世界 shìjiè (世界各地: khắp nơi trên thế giới)."
+      },
+      {
+        "anh": "duong-pho",
+        "ten": "街道",
+        "giai": "Con phố hai bên là nhà và cửa hàng — 街道 jiēdào (街道两边)."
+      },
+      {
+        "anh": "bao",
+        "ten": "新闻",
+        "giai": "Chồng báo in đầy tin tức — xem tin tức là 看新闻 kàn xīnwén."
+      },
+      {
+        "anh": "den-long",
+        "ten": "节日",
+        "giai": "Đèn lồng đỏ treo kín phố — ngày lễ, ngày hội: 节日 jiérì."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "留学",
+        "除了"
+      ],
+      "cum": {
+        "留学": [
+          "去留学",
+          "留学生"
+        ],
+        "除了": [
+          "除了他",
+          "除了这个"
+        ]
+      },
+      "vd": {
+        "留学": [
+          "女儿在国外留学三年了。",
+          [
+            "我打算明年去中国留学。",
+            "Tôi dự định năm sau sang Trung Quốc du học."
+          ]
+        ],
+        "除了": [
+          [
+            "除了打篮球，他还喜欢游泳。",
+            "Ngoài bóng rổ, anh ấy còn thích bơi."
+          ],
+          [
+            "除了星期天，我每天都上班。",
+            "Trừ chủ nhật ra, ngày nào tôi cũng đi làm."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "水平",
+        "提高"
+      ],
+      "cum": {
+        "水平": [
+          "汉语水平",
+          "水平很高"
+        ],
+        "提高": [
+          "提高水平",
+          "提高得快"
+        ]
+      },
+      "vd": {
+        "水平": [
+          "你现在打篮球的水平越来越高了。",
+          "他的英语水平很不错。"
+        ],
+        "提高": [
+          "努力练习才能提高水平。",
+          "我觉得没什么提高，还跟以前一样。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "练习",
+        "完成"
+      ],
+      "cum": {
+        "练习": [
+          "做练习",
+          "多练习"
+        ],
+        "完成": [
+          "完成作业",
+          "还没完成"
+        ]
+      },
+      "vd": {
+        "练习": [
+          "这些练习不太难。",
+          [
+            "老师让我们每天做一个小时练习。",
+            "Thầy bảo chúng tôi mỗi ngày làm bài tập một tiếng."
+          ]
+        ],
+        "完成": [
+          "我已经完成了今天的作业。",
+          [
+            "这个工作很难，一个人完成不了。",
+            "Việc này khó lắm, một mình không làm xong được."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "句子",
+        "其他"
+      ],
+      "cum": {
+        "句子": [
+          "这个句子",
+          "写句子"
+        ],
+        "其他": [
+          "其他人",
+          "其他地方"
+        ]
+      },
+      "vd": {
+        "句子": [
+          "这个句子怎么读？",
+          "请你用这个词造一个句子。"
+        ],
+        "其他": [
+          "我只买了几件衣服，其他也没买什么啊。",
+          [
+            "这个问题我明白了，其他的你再给我讲讲吧。",
+            "Câu này tôi hiểu rồi, mấy câu khác bạn giảng thêm cho tôi nhé."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "发",
+        "上网"
+      ],
+      "cum": {
+        "发": [
+          "发电子邮件",
+          "发给他"
+        ],
+        "上网": [
+          "上网看电影",
+          "用电脑上网"
+        ]
+      },
+      "vd": {
+        "发": [
+          "我的手机能上网，用手机也能发。",
+          "你要发电子邮件吗？"
+        ],
+        "上网": [
+          "弟弟只好上网看自己喜欢的电视节目。",
+          [
+            "晚上别上网上得太晚，早点儿睡觉。",
+            "Buổi tối đừng lên mạng khuya quá, đi ngủ sớm đi."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "要求",
+        "注意"
+      ],
+      "cum": {
+        "要求": [
+          "老师的要求",
+          "要求很高"
+        ],
+        "注意": [
+          "注意安全",
+          "注意身体"
+        ]
+      },
+      "vd": {
+        "要求": [
+          "您对房子还有什么要求吗？",
+          "我只有这一个要求。"
+        ],
+        "注意": [
+          "请注意安全。",
+          "开车的时候要注意路上的行人。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "新闻"
+      ],
+      "anh": [
+        {
+          "anh": "bao",
+          "chu": "看新闻"
+        }
+      ],
+      "cum": {
+        "新闻": [
+          "看新闻",
+          "网上的新闻"
+        ]
+      },
+      "vd": {
+        "新闻": [
+          "今天报纸上有什么新闻吗？",
+          "报纸上有什么有意思的新闻，他都读给我们听。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "花",
+        "极(了)"
+      ],
+      "cum": {
+        "花": [
+          "花钱",
+          "花时间"
+        ],
+        "极(了)": [
+          "好极了",
+          "好吃极了"
+        ]
+      },
+      "vd": {
+        "花": [
+          "这个月你怎么花了这么多钱？",
+          "叔叔让我花时间认真地读一读这本书。"
+        ],
+        "极(了)": [
+          "我的小狗可爱极了。",
+          "这儿的夏天热极了，你不觉得吗？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "节日",
+        "举行"
+      ],
+      "anh": [
+        {
+          "anh": "den-long",
+          "chu": "节日"
+        }
+      ],
+      "cum": {
+        "节日": [
+          "重要的节日",
+          "中国的节日"
+        ],
+        "举行": [
+          "举行比赛",
+          "每年举行"
+        ]
+      },
+      "vd": {
+        "节日": [
+          "春节是中国最重要的节日。",
+          [
+            "你最喜欢中国的哪个节日？",
+            "Bạn thích ngày lễ nào của Trung Quốc nhất?"
+          ]
+        ],
+        "举行": [
+          "学校每年都举行一次运动会。",
+          [
+            "明天下午在大教室举行汉语比赛。",
+            "Chiều mai tổ chức cuộc thi tiếng Trung ở phòng học lớn."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "世界",
+        "各"
+      ],
+      "anh": [
+        {
+          "anh": "dia-cau",
+          "chu": "世界"
+        }
+      ],
+      "cum": {
+        "世界": [
+          "世界上",
+          "世界各地"
+        ],
+        "各": [
+          "各个地方",
+          "各种"
+        ]
+      },
+      "vd": {
+        "世界": [
+          "这是一个美丽的世界。",
+          [
+            "我想去世界各地看看。",
+            "Tôi muốn đi khắp nơi trên thế giới."
+          ]
+        ],
+        "各": [
+          "各个国家的文化都不一样。",
+          [
+            "这次比赛，各班都有两个同学参加。",
+            "Cuộc thi lần này, mỗi lớp đều có hai bạn tham gia."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "街道",
+        "文化"
+      ],
+      "anh": [
+        {
+          "anh": "duong-pho",
+          "chu": "街道"
+        }
+      ],
+      "cum": {
+        "街道": [
+          "街道两边",
+          "干净的街道"
+        ],
+        "文化": [
+          "中国文化",
+          "了解文化"
+        ]
+      },
+      "vd": {
+        "街道": [
+          [
+            "晚上的街道很安静，没有什么人。",
+            "Đường phố buổi tối rất yên tĩnh, chẳng có mấy người."
+          ]
+        ],
+        "文化": [
+          "我对中国文化很感兴趣。",
+          [
+            "学汉语的时候，也要多了解中国文化。",
+            "Khi học tiếng Trung cũng nên tìm hiểu thêm văn hoá Trung Quốc."
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "大山",
+        "老师"
+      ],
+      [
+        "同学",
+        "老师"
+      ],
+      [
+        "小刚",
+        "同事"
+      ],
+      [
+        "男"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "dia-cau",
+      "tacPham": "Globe with yellow background 2",
+      "tacGia": "Wendy Cope",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=146600176"
+    },
+    {
+      "anh": "duong-pho",
+      "tacPham": "High Street Shops - geograph.org.uk - 6292051",
+      "tacGia": "Des Blenkinsopp",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=148067995"
+    },
+    {
+      "anh": "bao",
+      "tacPham": "2011 newspapers Tehran 6030393078",
+      "tacGia": "Kai Hendry from Singapore, Malaysia",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=19959384"
+    },
+    {
+      "anh": "den-long",
+      "tacPham": "Red lanterns (6837879324)",
+      "tacGia": "istolethetv",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=106227448"
+    }
+  ]
+}

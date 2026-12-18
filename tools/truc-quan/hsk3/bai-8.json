@@ -1,0 +1,366 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Em ghép nhanh như đi thang máy vậy.",
+    "mon": [
+      {
+        "anh": "thang-may",
+        "ten": "电梯",
+        "giai": "Hai cánh cửa inox đóng kín ở sảnh toà nhà — thang máy 电梯 diàntī (坐电梯)."
+      },
+      {
+        "anh": "gau-truc",
+        "ten": "熊猫",
+        "giai": "Con vật đen trắng đang gặm trúc — gấu trúc 熊猫 xióngmāo (大熊猫)."
+      },
+      {
+        "anh": "coca",
+        "ten": "可乐",
+        "giai": "Ly nước màu nâu sẫm có đá và ống hút — 可乐 kělè (喝可乐)."
+      },
+      {
+        "anh": "wc",
+        "ten": "洗手间",
+        "giai": "Biển chỉ đường có hình nam, nữ, xe lăn — chỉ tới nhà vệ sinh 洗手间 xǐshǒujiān."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "又"
+      ],
+      "cum": {
+        "又": [
+          "又迟到了",
+          "又来了"
+        ]
+      },
+      "vd": {
+        "又": [
+          "我儿子又没考好，真着急！",
+          "你上午已经喝了一杯咖啡，下午怎么又喝了一杯？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "满意",
+        "安静"
+      ],
+      "cum": {
+        "满意": [
+          "很满意",
+          "让人满意"
+        ],
+        "安静": [
+          "安静的地方",
+          "安静一点儿"
+        ]
+      },
+      "vd": {
+        "满意": [
+          "眼镜怎么样？你觉得满意吗？",
+          [
+            "这个房子又大又安静，我很满意。",
+            "Căn nhà này vừa rộng vừa yên tĩnh, tôi rất hài lòng."
+          ]
+        ],
+        "安静": [
+          "他喜欢安静的地方。",
+          [
+            "考试的时候，教室里特别安静。",
+            "Lúc thi, trong lớp đặc biệt yên tĩnh."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "电梯",
+        "层"
+      ],
+      "anh": [
+        {
+          "anh": "thang-may",
+          "chu": "坐电梯"
+        }
+      ],
+      "cum": {
+        "电梯": [
+          "坐电梯",
+          "等电梯"
+        ],
+        "层": [
+          "二十层",
+          "住几层"
+        ]
+      },
+      "vd": {
+        "电梯": [
+          "最近他搬到了六层，开始坐电梯了。",
+          [
+            "我家在十五层，每天都坐电梯上下楼。",
+            "Nhà tôi ở tầng mười lăm, ngày nào cũng đi thang máy lên xuống."
+          ]
+        ],
+        "层": [
+          "一个有电梯，但是在二十层。",
+          [
+            "这个楼一共有三十层，我们的办公室在十二层。",
+            "Toà nhà này có tất cả ba mươi tầng, văn phòng chúng tôi ở tầng mười hai."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "害怕"
+      ],
+      "cum": {
+        "害怕": [
+          "别害怕",
+          "很害怕"
+        ]
+      },
+      "vd": {
+        "害怕": [
+          "别害怕，只是感冒，休息两天就好了。",
+          "十五层太高了，我都害怕向下看了。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "熊猫"
+      ],
+      "anh": [
+        {
+          "anh": "gau-truc",
+          "chu": "大熊猫"
+        }
+      ],
+      "cum": {
+        "熊猫": [
+          "大熊猫",
+          "一只熊猫"
+        ]
+      },
+      "vd": {
+        "熊猫": [
+          "我是第一次来看大熊猫。",
+          "你看这些大熊猫多可爱啊！"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "见面",
+        "老"
+      ],
+      "cum": {
+        "见面": [
+          "见个面",
+          "跟朋友见面"
+        ],
+        "老": [
+          "老朋友",
+          "老同学"
+        ]
+      },
+      "vd": {
+        "见面": [
+          "他们以前总是见面。",
+          [
+            "下次见面的时候，我给你看看我的照片。",
+            "Lần sau gặp nhau, tôi cho bạn xem ảnh của tôi."
+          ]
+        ],
+        "老": [
+          "她是我的老同学。",
+          "我叔叔虽然老了，但是还很健康。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "可乐",
+        "洗手间"
+      ],
+      "anh": [
+        {
+          "anh": "coca",
+          "chu": "一杯可乐"
+        },
+        {
+          "anh": "wc",
+          "chu": "洗手间"
+        }
+      ],
+      "cum": {
+        "可乐": [
+          "喝可乐",
+          "一杯可乐"
+        ],
+        "洗手间": [
+          "去洗手间",
+          "找洗手间"
+        ]
+      },
+      "vd": {
+        "可乐": [
+          "我想再喝一杯可乐。",
+          [
+            "我不喝可乐，给我一杯绿茶就行。",
+            "Tôi không uống coca, cho tôi một cốc trà xanh là được."
+          ]
+        ],
+        "洗手间": [
+          "我朋友去洗手间了，一会儿就回来。",
+          [
+            "请问，洗手间在几层？",
+            "Xin hỏi, nhà vệ sinh ở tầng mấy?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "一会儿",
+        "马上"
+      ],
+      "cum": {
+        "一会儿": [
+          "等一会儿",
+          "休息一会儿"
+        ],
+        "马上": [
+          "马上回来",
+          "马上就到"
+        ]
+      },
+      "vd": {
+        "一会儿": [
+          "星期天又不上班，你也不让我多睡一会儿。",
+          [
+            "你先休息一会儿，饭马上就好。",
+            "Bạn nghỉ một lát đi, cơm xong ngay đây."
+          ]
+        ],
+        "马上": [
+          "别着急，就在前面，马上就到了。",
+          "吃鸡蛋面，马上就好。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "几乎",
+        "变化"
+      ],
+      "cum": {
+        "几乎": [
+          "几乎没有",
+          "几乎每天"
+        ],
+        "变化": [
+          "变化很大",
+          "没有变化"
+        ]
+      },
+      "vd": {
+        "几乎": [
+          "我考得不太好，汉字几乎一个都不会写。",
+          "我几乎每天都去公园。"
+        ],
+        "变化": [
+          "这个城市这几年变化太快了。",
+          "还不错，你看我的变化很大。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "健康",
+        "重要"
+      ],
+      "cum": {
+        "健康": [
+          "身体健康",
+          "很健康"
+        ],
+        "重要": [
+          "最重要",
+          "重要的事"
+        ]
+      },
+      "vd": {
+        "健康": [
+          "虽然他工作很忙，但是身体一直很健康。",
+          "医生说只要多运动，身体就会更健康。"
+        ],
+        "重要": [
+          "如果你觉得这件事重要，就早点儿告诉我。",
+          "这件事对我来说很重要。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "同事",
+        "小丽"
+      ],
+      [
+        "小明",
+        "马可"
+      ],
+      [
+        "小刚",
+        "小丽"
+      ],
+      [
+        "老同学",
+        "周太太"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "thang-may",
+      "tacPham": "Elevator Door Graphics in Nagoya TV Tower",
+      "tacGia": "Stck w",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=72940998"
+    },
+    {
+      "anh": "gau-truc",
+      "tacPham": "Giant Panda Eating",
+      "tacGia": "Chen Wu from Shanghai, China",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=7605862"
+    },
+    {
+      "anh": "coca",
+      "tacPham": "DSC 7821 A tall glass of cola with ice and a white straw sits on a table softly lit against a blurred evening backdrop of warm bokeh lights",
+      "tacGia": "PattayaPatrol",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=202855133"
+    },
+    {
+      "anh": "wc",
+      "tacPham": "Toilet signs in Portugal",
+      "tacGia": "Yair Haklai",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=117673507"
+    }
+  ]
+}

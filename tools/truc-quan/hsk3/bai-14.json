@@ -1,0 +1,354 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Mang trái cây ra, ngắm trăng thôi!",
+    "mon": [
+      {
+        "anh": "tu-lanh",
+        "ten": "冰箱",
+        "giai": "Chiếc tủ lạnh trong bếp — 冰箱 bīngxiāng (把西瓜放进冰箱)."
+      },
+      {
+        "anh": "mat-trang",
+        "ten": "月亮",
+        "giai": "Vầng trăng tròn trên nền trời đêm — mặt trăng 月亮 yuèliang (看月亮)."
+      },
+      {
+        "anh": "dia",
+        "ten": "盘子",
+        "giai": "Chồng đĩa trắng — đĩa là 盘子 pánzi (洗盘子: rửa đĩa)."
+      },
+      {
+        "anh": "chuoi",
+        "ten": "香蕉",
+        "giai": "Nải chuối vàng chín — 香蕉 xiāngjiāo (买香蕉)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "打扫",
+        "干净"
+      ],
+      "cum": {
+        "打扫": [
+          "打扫房间",
+          "帮忙打扫"
+        ],
+        "干净": [
+          "洗干净",
+          "很干净"
+        ]
+      },
+      "vd": {
+        "打扫": [
+          "她每天都要先把办公室打扫干净，然后才回家。",
+          [
+            "周末我们一起把教室打扫一下吧。",
+            "Cuối tuần chúng mình cùng dọn lớp một chút nhé."
+          ]
+        ],
+        "干净": [
+          "我把衣服洗干净了。",
+          "这个房间真干净。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "然后",
+        "简单"
+      ],
+      "cum": {
+        "然后": [
+          "然后再",
+          "然后才"
+        ],
+        "简单": [
+          "很简单",
+          "简单的问题"
+        ]
+      },
+      "vd": {
+        "然后": [
+          "回家以后，我先做作业，然后吃饭。",
+          [
+            "下了课，我先去图书馆还书，然后去锻炼。",
+            "Tan học, tôi đến thư viện trả sách trước, sau đó đi tập thể dục."
+          ]
+        ],
+        "简单": [
+          "这个问题很简单。",
+          [
+            "这个菜做起来很简单，我教你吧。",
+            "Món này làm rất đơn giản, để tôi dạy bạn."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "冰箱",
+        "盘子"
+      ],
+      "anh": [
+        {
+          "anh": "tu-lanh",
+          "chu": "冰箱"
+        },
+        {
+          "anh": "dia",
+          "chu": "盘子"
+        }
+      ],
+      "cum": {
+        "冰箱": [
+          "冰箱里",
+          "打开冰箱"
+        ],
+        "盘子": [
+          "洗盘子",
+          "一个盘子"
+        ]
+      },
+      "vd": {
+        "冰箱": [
+          "你怎么把冰箱里的东西都吃完了？",
+          "再从冰箱里把香蕉、苹果拿出来放好。"
+        ],
+        "盘子": [
+          "小常，这些盘子都要洗干净。",
+          "我在洗盘子呢，你把电视声音开大一点儿。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "洗澡",
+        "节目"
+      ],
+      "cum": {
+        "洗澡": [
+          "去洗澡",
+          "洗个热水澡"
+        ],
+        "节目": [
+          "电视节目",
+          "好看的节目"
+        ]
+      },
+      "vd": {
+        "洗澡": [
+          "他每天晚上都洗澡。",
+          "你先去洗澡，然后我们再吃饭。"
+        ],
+        "节目": [
+          "这个节目里的小猫小狗特别有意思。",
+          [
+            "晚上八点有一个好看的电视节目。",
+            "Tám giờ tối có một chương trình tivi hay."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "月亮",
+        "像"
+      ],
+      "anh": [
+        {
+          "anh": "mat-trang",
+          "chu": "月亮"
+        }
+      ],
+      "cum": {
+        "月亮": [
+          "看月亮",
+          "今晚的月亮"
+        ],
+        "像": [
+          "像妈妈",
+          "长得像"
+        ]
+      },
+      "vd": {
+        "月亮": [
+          "今天晚上没有月亮。",
+          [
+            "你看，月亮出来了！",
+            "Nhìn kìa, trăng lên rồi!"
+          ]
+        ],
+        "像": [
+          "你的熊猫画得真好，像真的一样。",
+          "小时候像我，现在越来越像她爸爸了。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "刮风"
+      ],
+      "cum": {
+        "刮风": [
+          "刮大风",
+          "不刮风"
+        ]
+      },
+      "vd": {
+        "刮风": [
+          [
+            "外面刮风了，多穿件衣服吧。",
+            "Bên ngoài nổi gió rồi, mặc thêm áo đi."
+          ],
+          [
+            "今天刮风，我们别去爬山了。",
+            "Hôm nay có gió, chúng ta đừng đi leo núi nữa."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "叔叔",
+        "阿姨"
+      ],
+      "cum": {
+        "叔叔": [
+          "叔叔阿姨",
+          "方叔叔"
+        ],
+        "阿姨": [
+          "常阿姨",
+          "谢谢阿姨"
+        ]
+      },
+      "vd": {
+        "叔叔": [
+          "方叔叔爱看教做饭的节目。",
+          "叔叔和阿姨第一次来我们家。"
+        ],
+        "阿姨": [
+          "常阿姨住在我家楼下。",
+          "方叔叔和白阿姨特别热情。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "故事",
+        "声音"
+      ],
+      "cum": {
+        "故事": [
+          "讲故事",
+          "有意思的故事"
+        ],
+        "声音": [
+          "听到声音",
+          "把声音开大"
+        ]
+      },
+      "vd": {
+        "故事": [
+          "爷爷奶奶最喜欢听你讲故事了。",
+          "爷爷奶奶，今天我来给你们讲故事。"
+        ],
+        "声音": [
+          "我很喜欢她的声音。",
+          "你把电视声音开大一点儿。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "菜单",
+        "香蕉"
+      ],
+      "anh": [
+        {
+          "anh": "chuoi",
+          "chu": "香蕉"
+        }
+      ],
+      "cum": {
+        "菜单": [
+          "看菜单",
+          "中文菜单"
+        ],
+        "香蕉": [
+          "买香蕉",
+          "新鲜的香蕉"
+        ]
+      },
+      "vd": {
+        "菜单": [
+          "我们先看看菜单，然后再点菜，好吗？",
+          "这是今天的菜单。"
+        ],
+        "香蕉": [
+          "我们买点儿香蕉吧，家里没有水果了。",
+          "这些香蕉像是放了很久了。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "周明",
+        "周太太"
+      ],
+      [
+        "小刚",
+        "同事"
+      ],
+      [
+        "男",
+        "女"
+      ],
+      [
+        "女"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "tu-lanh",
+      "tacPham": "Open refrigerator with food at night",
+      "tacGia": "W.carter",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=52312628"
+    },
+    {
+      "anh": "dia",
+      "tacPham": "Stack of dinner plates",
+      "tacGia": "Santeri Viinamäki",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=50304375"
+    },
+    {
+      "anh": "mat-trang",
+      "tacPham": "Harvest Moon in Kolkata September 2026 by Paramanu Sarkar",
+      "tacGia": "Paramanu Sarkar",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=200307714"
+    },
+    {
+      "anh": "chuoi",
+      "tacPham": "Cavendish banana from Maracaibo",
+      "tacGia": "Wilfredo Rodríguez (Wilfredor)",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=22552194"
+    }
+  ]
+}

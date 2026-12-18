@@ -1,0 +1,346 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Môn nào em cũng nhận ra rồi.",
+    "mon": [
+      {
+        "anh": "lich-su",
+        "ten": "历史",
+        "giai": "Chiếc đỉnh đồng cổ hàng nghìn năm tuổi — đồ vật của lịch sử: 历史 lìshǐ (历史课: môn Lịch sử)."
+      },
+      {
+        "anh": "the-duc",
+        "ten": "体育",
+        "giai": "Bóng đá, bóng rổ, bóng bầu dục — đồ của giờ thể thao: 体育 tǐyù (体育课: môn Thể dục)."
+      },
+      {
+        "anh": "toan",
+        "ten": "数学",
+        "giai": "Bảng đen viết công thức số phức — môn Toán: 数学 shùxué."
+      },
+      {
+        "anh": "xe-dap",
+        "ten": "自行车",
+        "giai": "Chiếc xe đạp hồng dựng ở giá để xe — 自行车 zìxíngchē (骑自行车)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "个子",
+        "矮"
+      ],
+      "cum": {
+        "个子": [
+          "大个子",
+          "个子一样高"
+        ],
+        "矮": [
+          "比他矮",
+          "矮一点儿"
+        ]
+      },
+      "vd": {
+        "个子": [
+          "你女儿个子真高，比你高多了吧？",
+          [
+            "我们班个子最高的同学是马可。",
+            "Bạn cao nhất lớp mình là Marco."
+          ]
+        ],
+        "矮": [
+          [
+            "弟弟比我矮一点儿，但是比我胖。",
+            "Em trai thấp hơn tôi một chút nhưng béo hơn tôi."
+          ],
+          [
+            "这张桌子太矮了，坐着不舒服。",
+            "Cái bàn này thấp quá, ngồi không thoải mái."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "历史",
+        "数学"
+      ],
+      "anh": [
+        {
+          "anh": "lich-su",
+          "chu": "中国历史"
+        },
+        {
+          "anh": "toan",
+          "chu": "数学课"
+        }
+      ],
+      "cum": {
+        "历史": [
+          "历史课",
+          "中国历史"
+        ],
+        "数学": [
+          "数学课",
+          "数学作业"
+        ]
+      },
+      "vd": {
+        "历史": [
+          "今年十九了，正在国外学习，学历史和数学。",
+          [
+            "我对中国历史很感兴趣。",
+            "Tôi rất có hứng thú với lịch sử Trung Quốc."
+          ]
+        ],
+        "数学": [
+          "给笑笑讲题的那个就是我们班数学老师。",
+          [
+            "数学作业太难了，你能帮我看看吗？",
+            "Bài tập Toán khó quá, bạn xem giúp mình được không?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "体育"
+      ],
+      "anh": [
+        {
+          "anh": "the-duc",
+          "chu": "体育课"
+        }
+      ],
+      "cum": {
+        "体育": [
+          "体育课",
+          "体育比赛"
+        ]
+      },
+      "vd": {
+        "体育": [
+          "那么多人踢足球，他们在比赛吗？不是，他们在上体育课呢。",
+          [
+            "体育课上，我们打了一个小时篮球。",
+            "Trong giờ thể dục, chúng tôi chơi bóng rổ một tiếng."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "自行车",
+        "骑"
+      ],
+      "anh": [
+        {
+          "anh": "xe-dap",
+          "chu": "一辆自行车"
+        }
+      ],
+      "cum": {
+        "自行车": [
+          "一辆自行车",
+          "旧自行车"
+        ],
+        "骑": [
+          "骑车",
+          "骑马"
+        ]
+      },
+      "vd": {
+        "自行车": [
+          [
+            "我每天骑自行车去学校。",
+            "Ngày nào tôi cũng đạp xe đến trường."
+          ]
+        ],
+        "骑": [
+          "这个时间，骑车比坐公共汽车快得多。",
+          "去中山南路骑自行车快还是坐公共汽车快？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "旧",
+        "换"
+      ],
+      "cum": {
+        "旧": [
+          "旧衣服",
+          "太旧了"
+        ],
+        "换": [
+          "换一辆",
+          "换个地方"
+        ]
+      },
+      "vd": {
+        "旧": [
+          "我那辆旧车送给你吧。",
+          "听说你们店可以用旧车换新车？"
+        ],
+        "换": [
+          "又换了？你已经换了四五辆了吧？",
+          [
+            "这件衬衫有点儿小，我想换一件大的。",
+            "Chiếc sơ mi này hơi chật, tôi muốn đổi chiếc to hơn."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "方便",
+        "附近"
+      ],
+      "cum": {
+        "方便": [
+          "很方便",
+          "不方便"
+        ],
+        "附近": [
+          "学校附近",
+          "附近的超市"
+        ]
+      },
+      "vd": {
+        "方便": [
+          "学校里边比学校外边方便，附近有三四个车站。",
+          [
+            "我家附近有超市，买东西很方便。",
+            "Gần nhà tôi có siêu thị, mua đồ rất tiện."
+          ]
+        ],
+        "附近": [
+          "这儿附近有没有安静点儿的咖啡店？",
+          [
+            "学校附近的饭馆儿又便宜又好吃。",
+            "Quán ăn gần trường vừa rẻ vừa ngon."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "地方",
+        "中介"
+      ],
+      "cum": {
+        "地方": [
+          "什么地方",
+          "安静的地方"
+        ],
+        "中介": [
+          "房屋中介",
+          "中介公司"
+        ]
+      },
+      "vd": {
+        "地方": [
+          "我很高兴你们喜欢这个地方，下次我们再来。",
+          "走，找个环境好的地方，我早就想跟你聊聊了。"
+        ],
+        "中介": [
+          [
+            "我们想买房子，先去中介公司问问吧。",
+            "Chúng tôi muốn mua nhà, trước hết đến công ty môi giới hỏi xem."
+          ],
+          [
+            "这个中介很热情，带我们看了三个地方。",
+            "Người môi giới này rất nhiệt tình, dẫn chúng tôi xem ba chỗ."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "主要",
+        "环境"
+      ],
+      "cum": {
+        "主要": [
+          "主要原因",
+          "主要问题"
+        ],
+        "环境": [
+          "学校环境",
+          "学习环境"
+        ]
+      },
+      "vd": {
+        "主要": [
+          "我爸爸身体那么好，主要是因为每天锻炼。",
+          "我儿子的学习比以前好多了，主要是他有兴趣了。"
+        ],
+        "环境": [
+          "这家饭馆的环境真好，菜也很好吃。",
+          [
+            "这个学校环境很好，花多树也多。",
+            "Ngôi trường này môi trường rất tốt, nhiều hoa mà cây cũng nhiều."
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "同学",
+        "大山"
+      ],
+      [
+        "同学",
+        "小明"
+      ],
+      [
+        "同事",
+        "小丽"
+      ],
+      [
+        "大山",
+        "中介"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "lich-su",
+      "tacPham": "Tripod Cauldron (Ding)",
+      "tacGia": "",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=76012162"
+    },
+    {
+      "anh": "xe-dap",
+      "tacPham": "Bicycle parking",
+      "tacGia": "David Shay",
+      "giayPhep": "CC BY-SA 2.5",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=1794789"
+    },
+    {
+      "anh": "the-duc",
+      "tacPham": "Sport stress balls -1 (3693409033)",
+      "tacGia": "Stephen Edmonds from Melbourne, Australia",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=36181860"
+    },
+    {
+      "anh": "toan",
+      "tacPham": "Blackboard bold on a blackboard",
+      "tacGia": "Jacob Rus",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=134887609"
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Em vừa nhìn vừa nghĩ rất nhanh.",
+    "mon": [
+      {
+        "anh": "qua",
+        "ten": "礼物",
+        "giai": "Hộp quà thắt nơ — món quà là 礼物 lǐwù (送礼物, 生日礼物)."
+      },
+      {
+        "anh": "ca-phe-bao",
+        "ten": "一边",
+        "giai": "Tách cà phê đặt cạnh tờ báo — vừa uống cà phê vừa đọc báo: 一边喝咖啡一边看报纸."
+      },
+      {
+        "anh": "vo-man-hinh",
+        "ten": "坏",
+        "giai": "Màn hình điện thoại vỡ nát — hỏng rồi: 手机坏了 (坏 huài)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "终于",
+        "礼物"
+      ],
+      "anh": [
+        {
+          "anh": "qua",
+          "chu": "生日礼物"
+        }
+      ],
+      "cum": {
+        "终于": [
+          "终于到了",
+          "终于找到了"
+        ],
+        "礼物": [
+          "送礼物",
+          "生日礼物"
+        ]
+      },
+      "vd": {
+        "终于": [
+          "我终于找到了那家咖啡店。",
+          "等了很久，火车终于来了。"
+        ],
+        "礼物": [
+          "爸爸从国外带回来一些礼物。",
+          [
+            "这是朋友送我的生日礼物，我特别喜欢。",
+            "Đây là quà sinh nhật bạn tặng tôi, tôi cực kỳ thích."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "爷爷",
+        "奶奶"
+      ],
+      "cum": {
+        "爷爷": [
+          "爷爷奶奶",
+          "看看爷爷"
+        ],
+        "奶奶": [
+          "奶奶做的菜",
+          "跟奶奶聊天儿"
+        ]
+      },
+      "vd": {
+        "爷爷": [
+          "爷爷今年七十岁了。",
+          [
+            "爷爷每天早上都去公园锻炼身体。",
+            "Sáng nào ông cũng ra công viên tập thể dục."
+          ]
+        ],
+        "奶奶": [
+          "奶奶做的菜特别好吃。",
+          "奶奶今年身体很健康。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "遇到",
+        "过去"
+      ],
+      "cum": {
+        "遇到": [
+          "遇到老同学",
+          "遇到问题"
+        ],
+        "过去": [
+          "过去的事",
+          "说过去的事"
+        ]
+      },
+      "vd": {
+        "遇到": [
+          "好久不见！没想到在这儿遇到你了。",
+          [
+            "学习的时候遇到问题，你可以问老师。",
+            "Khi học gặp vấn đề, em có thể hỏi thầy cô."
+          ]
+        ],
+        "过去": [
+          "十年过去了，现在他已经是校长了。",
+          "方校长的办公室过去在四层。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "一边"
+      ],
+      "anh": [
+        {
+          "anh": "ca-phe-bao",
+          "chu": "一边喝咖啡一边看报纸"
+        }
+      ],
+      "cum": {
+        "一边": [
+          "一边吃一边看",
+          "一边走一边聊"
+        ]
+      },
+      "vd": {
+        "一边": [
+          "妈妈一边唱歌一边做饭。",
+          "我丈夫喜欢一边吃早饭一边看报纸。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "一般",
+        "经常"
+      ],
+      "cum": {
+        "一般": [
+          "一般来说",
+          "一般的东西"
+        ],
+        "经常": [
+          "经常来",
+          "经常锻炼"
+        ]
+      },
+      "vd": {
+        "一般": [
+          "我一般十点左右睡觉。",
+          "一般来说，坐飞机比坐火车快。"
+        ],
+        "经常": [
+          "他经常一个人去咖啡店看书。",
+          "我们应该经常锻炼身体。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "愿意",
+        "应该"
+      ],
+      "cum": {
+        "愿意": [
+          "愿意帮忙",
+          "不愿意"
+        ],
+        "应该": [
+          "应该休息",
+          "不应该"
+        ]
+      },
+      "vd": {
+        "愿意": [
+          "大家有了问题，都愿意请他帮忙。",
+          "你愿意跟我一起去吗？"
+        ],
+        "应该": [
+          "你应该多休息，别太累了。",
+          [
+            "已经八点了，他应该到公司了。",
+            "Đã tám giờ rồi, chắc anh ấy đến công ty rồi."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "起来"
+      ],
+      "cum": {
+        "起来": [
+          "站起来",
+          "拿起来"
+        ]
+      },
+      "vd": {
+        "起来": [
+          "别帮他，让他自己站起来，他一定可以。",
+          "孩子笑了起来。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "生活"
+      ],
+      "cum": {
+        "生活": [
+          "生活习惯",
+          "美好的生活"
+        ]
+      },
+      "vd": {
+        "生活": [
+          "我们的生活越来越好了。",
+          [
+            "来中国以后，我的生活变化很大。",
+            "Từ khi sang Trung Quốc, cuộc sống của tôi thay đổi rất nhiều."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "校长",
+        "坏"
+      ],
+      "anh": [
+        {
+          "anh": "vo-man-hinh",
+          "chu": "手机坏了"
+        }
+      ],
+      "cum": {
+        "校长": [
+          "方校长",
+          "校长的办公室"
+        ],
+        "坏": [
+          "累坏了",
+          "坏习惯"
+        ]
+      },
+      "vd": {
+        "校长": [
+          "校长今天有一个重要的会议。",
+          [
+            "我们学校的校长对学生很热情。",
+            "Thầy hiệu trưởng trường tôi rất nhiệt tình với học sinh."
+          ]
+        ],
+        "坏": [
+          "电梯坏了，我是爬上来的。",
+          "今天太忙了，我都忙坏了。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "小刚",
+        "小丽"
+      ],
+      [
+        "小刚",
+        "小丽"
+      ],
+      [
+        "小丽",
+        "同事"
+      ],
+      [
+        "妻子"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "qua",
+      "tacPham": "Gift (4344132308)",
+      "tacGia": "Praveen from Bangalore, India",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=141654143"
+    },
+    {
+      "anh": "ca-phe-bao",
+      "tacPham": "Cafe Braeunerhof Wien 2004",
+      "tacGia": "Photo: Andreas Praefcke",
+      "giayPhep": "CC BY 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/3.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=174732"
+    },
+    {
+      "anh": "vo-man-hinh",
+      "tacPham": "Samsung Galaxy S2 shattered screen",
+      "tacGia": "Ashwin Kumar from Bangalore, India",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=52244516"
+    }
+  ]
+}

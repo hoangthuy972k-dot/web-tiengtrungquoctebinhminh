@@ -1,0 +1,354 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Em nhìn rõ, hiểu rõ rồi đấy.",
+    "mon": [
+      {
+        "anh": "kinh",
+        "ten": "眼镜",
+        "giai": "Cặp kính gọng vàng — 眼镜 yǎnjìng (戴眼镜: đeo kính; 找眼镜: tìm kính)."
+      },
+      {
+        "anh": "tai-nghe",
+        "ten": "音乐",
+        "giai": "Chiếc tai nghe chụp tai — dùng để nghe nhạc: 听音乐 tīng yīnyuè."
+      },
+      {
+        "anh": "cong-vien",
+        "ten": "公园",
+        "giai": "Lối đi, ghế đá, bãi cỏ và hàng cây — đó là 公园 gōngyuán (去公园走走)."
+      },
+      {
+        "anh": "ta",
+        "ten": "锻炼",
+        "giai": "Giá tạ tay trong phòng tập — tập luyện thân thể là 锻炼 duànliàn (锻炼身体)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "眼镜",
+        "清楚"
+      ],
+      "anh": [
+        {
+          "anh": "kinh",
+          "chu": "一副眼镜"
+        }
+      ],
+      "cum": {
+        "眼镜": [
+          "一副眼镜",
+          "戴眼镜"
+        ],
+        "清楚": [
+          "看得清楚",
+          "说清楚"
+        ]
+      },
+      "vd": {
+        "眼镜": [
+          "树那么远，你看得清楚吗？我有眼镜，看得清楚。",
+          [
+            "你的眼镜放在桌子上了，别着急。",
+            "Kính của anh để trên bàn ấy, đừng sốt ruột."
+          ]
+        ],
+        "清楚": [
+          "我一个字也看不清楚。",
+          [
+            "离得太远了，我看不清楚上面的字。",
+            "Xa quá, tôi không nhìn rõ chữ ở trên."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "突然",
+        "刚才"
+      ],
+      "cum": {
+        "突然": [
+          "突然想起来",
+          "突然生病"
+        ],
+        "刚才": [
+          "刚才还在",
+          "刚才的事"
+        ]
+      },
+      "vd": {
+        "突然": [
+          "你怎么突然说要用我的车？",
+          [
+            "他突然站起来，走出了教室。",
+            "Cậu ấy bỗng đứng dậy, đi ra khỏi lớp."
+          ]
+        ],
+        "刚才": [
+          "你刚才说什么？我听不清楚。",
+          [
+            "刚才有人给你打电话，你回一个吧。",
+            "Lúc nãy có người gọi cho bạn, bạn gọi lại đi."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "离开"
+      ],
+      "cum": {
+        "离开": [
+          "离开家",
+          "离不开"
+        ]
+      },
+      "vd": {
+        "离开": [
+          "她刚离开学校，最近一直在家休息。",
+          [
+            "他离开北京已经三年了。",
+            "Anh ấy rời Bắc Kinh đã ba năm rồi."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "帮忙"
+      ],
+      "cum": {
+        "帮忙": [
+          "帮个忙",
+          "过来帮忙"
+        ]
+      },
+      "vd": {
+        "帮忙": [
+          "你快过来帮忙啊。",
+          [
+            "我们要搬家，你周末能来帮忙吗？",
+            "Nhà mình sắp chuyển, cuối tuần bạn đến giúp được không?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "讲",
+        "明白"
+      ],
+      "cum": {
+        "讲": [
+          "讲故事",
+          "讲明白"
+        ],
+        "明白": [
+          "听明白",
+          "不明白"
+        ]
+      },
+      "vd": {
+        "讲": [
+          "这个问题老师讲得很清楚。",
+          "我都讲了三次了，你怎么还听不明白？"
+        ],
+        "明白": [
+          "如果你还不明白，就再问问老师吧。",
+          [
+            "你说得太快了，我没听明白。",
+            "Bạn nói nhanh quá, tôi nghe không hiểu."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "特别",
+        "更"
+      ],
+      "cum": {
+        "特别": [
+          "特别喜欢",
+          "特别的礼物"
+        ],
+        "更": [
+          "更好",
+          "比以前更好"
+        ]
+      },
+      "vd": {
+        "特别": [
+          "外边特别冷，你出去的时候多穿点儿。",
+          "刚才跟朋友聊天儿聊得特别高兴。"
+        ],
+        "更": [
+          "为了让自己更健康，他每天都去锻炼。",
+          [
+            "这件衬衫比那件更好看。",
+            "Chiếc sơ mi này đẹp hơn chiếc kia."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "锻炼",
+        "公园"
+      ],
+      "anh": [
+        {
+          "anh": "ta",
+          "chu": "锻炼身体"
+        },
+        {
+          "anh": "cong-vien",
+          "chu": "公园"
+        }
+      ],
+      "cum": {
+        "锻炼": [
+          "锻炼身体",
+          "每天锻炼"
+        ],
+        "公园": [
+          "去公园",
+          "公园里"
+        ]
+      },
+      "vd": {
+        "锻炼": [
+          "我每天早上都去公园跑步，锻炼身体。",
+          [
+            "下雨了，今天就在家里锻炼吧。",
+            "Trời mưa rồi, hôm nay tập ở nhà thôi."
+          ]
+        ],
+        "公园": [
+          [
+            "春天的时候，公园里的花都开了。",
+            "Vào mùa xuân, hoa trong công viên đều nở cả."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "音乐",
+        "聊天(儿)"
+      ],
+      "anh": [
+        {
+          "anh": "tai-nghe",
+          "chu": "听音乐"
+        }
+      ],
+      "cum": {
+        "音乐": [
+          "听音乐",
+          "音乐会"
+        ],
+        "聊天(儿)": [
+          "跟朋友聊天儿",
+          "聊聊天儿"
+        ]
+      },
+      "vd": {
+        "音乐": [
+          "她特别喜欢听音乐。",
+          "那你请她听音乐会吧，她喜欢听音乐。"
+        ],
+        "聊天(儿)": [
+          "刚才还在这儿跟我们聊天儿呢。",
+          [
+            "周末我常常跟朋友一边喝茶一边聊天儿。",
+            "Cuối tuần tôi hay vừa uống trà vừa trò chuyện với bạn bè."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "睡着"
+      ],
+      "cum": {
+        "睡着": [
+          "睡不着",
+          "很快就睡着了"
+        ]
+      },
+      "vd": {
+        "睡着": [
+          [
+            "昨天晚上我看着电视就睡着了。",
+            "Tối qua tôi đang xem tivi thì ngủ thiếp đi."
+          ],
+          [
+            "喝了那杯咖啡以后，我一直没睡着。",
+            "Uống cốc cà phê đó xong, tôi mãi không ngủ được."
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "周明",
+        "周太太"
+      ],
+      [
+        "女同学",
+        "儿子"
+      ],
+      [
+        "小刚",
+        "同事"
+      ],
+      [
+        "周明",
+        "周太太"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "kinh",
+      "tacPham": "Eyeglasses (AM 71518-7)",
+      "tacGia": "Auckland War Memorial Museum",
+      "giayPhep": "CC BY 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=83124698"
+    },
+    {
+      "anh": "tai-nghe",
+      "tacPham": "Philips-headphones",
+      "tacGia": "Pertsaboy",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=547813"
+    },
+    {
+      "anh": "cong-vien",
+      "tacPham": "Bournemouth , Redhill Park - geograph.org.uk - 1703887",
+      "tacGia": "Lewis Clarke",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=14421728"
+    },
+    {
+      "anh": "ta",
+      "tacPham": "A close-up view of a set of heavy dumbbells",
+      "tacGia": "Shixart1985",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=197293168"
+    }
+  ]
+}

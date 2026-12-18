@@ -1,0 +1,392 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Quần, áo sơ mi, đồ uống, hoa — em gọi tên được cả rồi.",
+    "mon": [
+      {
+        "anh": "quan",
+        "ten": "裤子",
+        "giai": "Một chiếc quần dài treo trên giá — 裤子 kùzi (lượng từ 条: 一条裤子)."
+      },
+      {
+        "anh": "ao-so-mi",
+        "ten": "衬衫",
+        "giai": "Cả dãy áo sơ mi cài cúc treo trong tiệm — 衬衫 chènshān (一件衬衫)."
+      },
+      {
+        "anh": "do-uong",
+        "ten": "饮料",
+        "giai": "Máy bán nước đầy chai nước, trà, nước trái cây — gọi chung là 饮料 yǐnliào."
+      },
+      {
+        "anh": "hoa",
+        "ten": "花",
+        "giai": "Bó tulip hồng cắm trong bình — hoa là 花 huā (买花: mua hoa)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "还是",
+        "或者"
+      ],
+      "cum": {
+        "还是": [
+          "去还是不去",
+          "喝茶还是喝咖啡"
+        ],
+        "或者": [
+          "茶或者咖啡",
+          "今天或者明天"
+        ]
+      },
+      "vd": {
+        "还是": [
+          "你要喝咖啡还是喝茶？",
+          "你周末在家看书还是出去运动？"
+        ],
+        "或者": [
+          "今天晚上吃米饭或者面条都可以。",
+          [
+            "这个周末我打算去爬山或者在家复习。",
+            "Cuối tuần này tôi định đi leo núi hoặc ở nhà ôn bài."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "爬山",
+        "小心"
+      ],
+      "cum": {
+        "爬山": [
+          "去爬山",
+          "喜欢爬山"
+        ],
+        "小心": [
+          "小心点儿",
+          "小心车"
+        ]
+      },
+      "vd": {
+        "爬山": [
+          "小丽还没想好周末去爬山还是去看电影。",
+          [
+            "上次爬山的时候，我的腿疼了三天。",
+            "Lần trước đi leo núi, chân tôi đau mất ba ngày."
+          ]
+        ],
+        "小心": [
+          "过马路的时候要小心汽车。",
+          "这儿的路不好走，你小心点儿。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "条",
+        "裤子"
+      ],
+      "anh": [
+        {
+          "anh": "quan",
+          "chu": "一条裤子"
+        }
+      ],
+      "cum": {
+        "条": [
+          "一条路",
+          "两条鱼"
+        ],
+        "裤子": [
+          "穿裤子",
+          "新裤子"
+        ]
+      },
+      "vd": {
+        "条": [
+          "这条鱼很新鲜。",
+          [
+            "这条路很近，走十分钟就到了。",
+            "Con đường này rất gần, đi mười phút là tới."
+          ]
+        ],
+        "裤子": [
+          "你新给我买的那条裤子放哪儿了？",
+          [
+            "这条裤子太长了，我穿着不舒服。",
+            "Cái quần này dài quá, tôi mặc không thoải mái."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "衬衫",
+        "元"
+      ],
+      "anh": [
+        {
+          "anh": "ao-so-mi",
+          "chu": "衬衫"
+        }
+      ],
+      "cum": {
+        "衬衫": [
+          "白衬衫",
+          "一件衬衫"
+        ],
+        "元": [
+          "多少元",
+          "几百元"
+        ]
+      },
+      "vd": {
+        "衬衫": [
+          "我想买件衬衫。",
+          [
+            "他今天穿着一件白衬衫。",
+            "Hôm nay anh ấy mặc một chiếc áo sơ mi trắng."
+          ]
+        ],
+        "元": [
+          "这上面写着320元。",
+          [
+            "这个西瓜十五元，不贵。",
+            "Quả dưa hấu này mười lăm đồng, không đắt."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "记得",
+        "放"
+      ],
+      "cum": {
+        "记得": [
+          "不记得",
+          "还记得吗"
+        ],
+        "放": [
+          "放在桌子上",
+          "放进包里"
+        ]
+      },
+      "vd": {
+        "记得": [
+          "你还记得我吗？",
+          "他的生日是10月还是11月，我不记得了。"
+        ],
+        "放": [
+          "我的手机放哪儿了？我怎么不记得了？",
+          "桌子上面放着一杯咖啡，是你的吗？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "新鲜",
+        "甜"
+      ],
+      "anh": [
+        {
+          "anh": "dua-hau",
+          "chu": "又新鲜又甜的西瓜"
+        }
+      ],
+      "cum": {
+        "新鲜": [
+          "新鲜水果",
+          "新鲜的鱼"
+        ],
+        "甜": [
+          "有点儿甜",
+          "甜的东西"
+        ]
+      },
+      "vd": {
+        "新鲜": [
+          "这些水果真新鲜，我们买西瓜还是苹果？",
+          [
+            "妈妈每天早上都去买新鲜的水果。",
+            "Sáng nào mẹ cũng đi mua trái cây tươi."
+          ]
+        ],
+        "甜": [
+          "我喜欢喝甜的花茶。",
+          [
+            "这儿的西瓜比别的地方甜。",
+            "Dưa hấu ở đây ngọt hơn chỗ khác."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "只",
+        "饮料"
+      ],
+      "anh": [
+        {
+          "anh": "do-uong",
+          "chu": "饮料"
+        }
+      ],
+      "cum": {
+        "只": [
+          "只有一个",
+          "只要一杯"
+        ],
+        "饮料": [
+          "买饮料",
+          "水果饮料"
+        ]
+      },
+      "vd": {
+        "只": [
+          "我只学汉语，不学英语。",
+          "这儿只卖书，不卖水。"
+        ],
+        "饮料": [
+          "那不是绿茶，是水果饮料。",
+          "桌子上的饮料给你吧。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "舒服"
+      ],
+      "cum": {
+        "舒服": [
+          "很舒服",
+          "身体不舒服"
+        ]
+      },
+      "vd": {
+        "舒服": [
+          "你怎么了？不舒服吗？",
+          [
+            "这把椅子坐着很舒服。",
+            "Cái ghế này ngồi rất thoải mái."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "花",
+        "绿"
+      ],
+      "anh": [
+        {
+          "anh": "hoa",
+          "chu": "花"
+        },
+        {
+          "anh": "tra-xanh",
+          "chu": "绿茶"
+        }
+      ],
+      "cum": {
+        "花": [
+          "买花",
+          "花茶"
+        ],
+        "绿": [
+          "绿茶",
+          "绿色"
+        ]
+      },
+      "vd": {
+        "花": [
+          "公园里种着很多花。",
+          "这是朋友送我的花。"
+        ],
+        "绿": [
+          "这儿没有绿茶。",
+          [
+            "你穿绿衬衫比穿红衬衫好看。",
+            "Bạn mặc sơ mi xanh lá đẹp hơn mặc sơ mi đỏ."
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "小刚",
+        "小丽"
+      ],
+      [
+        "周太太",
+        "周明"
+      ],
+      [
+        "男",
+        "女"
+      ],
+      [
+        "男同事",
+        "小丽"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "quan",
+      "tacPham": "Jeans",
+      "tacGia": "Levi Strauss &amp; Co.",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=59495809"
+    },
+    {
+      "anh": "dua-hau",
+      "tacPham": "Cutted watermelon in steel plate",
+      "tacGia": "Suyash.dwivedi",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=89589256"
+    },
+    {
+      "anh": "ao-so-mi",
+      "tacPham": "Button down dress shirts for men",
+      "tacGia": "Modern Fellows",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=119314338"
+    },
+    {
+      "anh": "hoa",
+      "tacPham": "Rustic tulip vase (Unsplash)",
+      "tacGia": "Jez Timms jeztimms",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=61811663"
+    },
+    {
+      "anh": "tra-xanh",
+      "tacPham": "Green tea - 緑茶 - Flickr - Kanko",
+      "tacGia": "Kanko* from Nagasaki, Japan",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=91799325"
+    },
+    {
+      "anh": "do-uong",
+      "tacPham": "SZ 深圳 Shenzhen 南山 Nanshan 桃園站 TaoYuan Metro Station concourse 農夫山泉 soft drink bottles vending machine January 2025 R12S 06",
+      "tacGia": "MEWO 228 Leongmenapu",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=157580804"
+    }
+  ]
+}

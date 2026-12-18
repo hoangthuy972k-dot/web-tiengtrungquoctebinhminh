@@ -1,0 +1,314 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó. Nhìn kỹ kim đồng hồ nhé!",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Em đọc giờ bằng tiếng Trung giỏi lắm.",
+    "mon": [
+      {
+        "anh": "ngan-hang",
+        "ten": "银行",
+        "giai": "Mặt tiền ngân hàng Trung Tín (中信银行) — ngân hàng là 银行 yínháng (在银行工作)."
+      },
+      {
+        "anh": "nhan-cuoi",
+        "ten": "结婚",
+        "giai": "Đôi nhẫn cưới bên bông hồng — đám cưới, kết hôn: 结婚 jiéhūn."
+      },
+      {
+        "anh": "dong-ho",
+        "ten": "半",
+        "giai": "Kim giờ giữa số 8 và 9, kim phút chỉ số 6 — 8 giờ rưỡi: 八点半 (半 bàn: rưỡi, một nửa)."
+      },
+      {
+        "anh": "dong-ho-2",
+        "ten": "刻",
+        "giai": "Kim giờ ở số 2, kim phút chỉ số 3 — 2 giờ 15: 两点一刻 (一刻 = 15 phút)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "同事",
+        "欢迎"
+      ],
+      "cum": {
+        "同事": [
+          "新同事",
+          "老同事"
+        ],
+        "欢迎": [
+          "欢迎新同事",
+          "很受欢迎"
+        ]
+      },
+      "vd": {
+        "同事": [
+          "她是我们公司新来的同事。",
+          [
+            "我的同事都很热情，总是帮助我。",
+            "Đồng nghiệp của tôi đều rất nhiệt tình, lúc nào cũng giúp đỡ tôi."
+          ]
+        ],
+        "欢迎": [
+          "欢迎你来我们银行。",
+          [
+            "我们班来了一个新同学，大家都很欢迎他。",
+            "Lớp mình có một bạn mới đến, mọi người đều rất chào đón cậu ấy."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "以前",
+        "久"
+      ],
+      "cum": {
+        "以前": [
+          "很久以前",
+          "跟以前一样"
+        ],
+        "久": [
+          "多久",
+          "等了很久"
+        ]
+      },
+      "vd": {
+        "以前": [
+          "我以前在学校工作，现在在银行工作。",
+          [
+            "以前我很瘦，最近越来越胖了。",
+            "Trước đây tôi rất gầy, dạo này ngày càng béo."
+          ]
+        ],
+        "久": [
+          "我在这儿等了很久了。",
+          [
+            "我们好久不见了，你最近怎么样？",
+            "Lâu lắm rồi chúng ta không gặp, dạo này bạn thế nào?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "银行"
+      ],
+      "anh": [
+        {
+          "anh": "ngan-hang",
+          "chu": "银行"
+        }
+      ],
+      "cum": {
+        "银行": [
+          "去银行",
+          "在银行工作"
+        ]
+      },
+      "vd": {
+        "银行": [
+          "我是2010年开始工作的，在银行工作了两年以后，来到了这家公司。",
+          [
+            "明天上午我要去银行办事。",
+            "Sáng mai tôi phải ra ngân hàng làm chút việc."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "感兴趣"
+      ],
+      "cum": {
+        "感兴趣": [
+          "对音乐感兴趣",
+          "越来越感兴趣"
+        ]
+      },
+      "vd": {
+        "感兴趣": [
+          "我对爬山不感兴趣，爬山太累了。",
+          [
+            "弟弟对什么都感兴趣，总是问很多问题。",
+            "Em trai cái gì cũng thấy thú vị, lúc nào cũng hỏi rất nhiều."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "结婚"
+      ],
+      "anh": [
+        {
+          "anh": "nhan-cuoi",
+          "chu": "结婚"
+        }
+      ],
+      "cum": {
+        "结婚": [
+          "跟她结婚",
+          "下个月结婚"
+        ]
+      },
+      "vd": {
+        "结婚": [
+          "你跟她结婚，那我怎么办啊？",
+          [
+            "他们结婚已经十年了。",
+            "Họ kết hôn đã mười năm rồi."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "迟到",
+        "接"
+      ],
+      "cum": {
+        "迟到": [
+          "迟到了十分钟",
+          "别迟到"
+        ],
+        "接": [
+          "去机场接人",
+          "接电话"
+        ]
+      },
+      "vd": {
+        "迟到": [
+          "你看看手表，怎么迟到了？",
+          [
+            "明天上午有考试，你可别迟到。",
+            "Sáng mai có bài thi, bạn đừng có đến muộn đấy."
+          ]
+        ],
+        "接": [
+          "就是那天来公司接你的那个？",
+          [
+            "我下午要去机场接一个朋友。",
+            "Chiều nay tôi phải ra sân bay đón một người bạn."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "半",
+        "刻"
+      ],
+      "anh": [
+        {
+          "anh": "dong-ho",
+          "chu": "八点半"
+        },
+        {
+          "anh": "dong-ho-2",
+          "chu": "两点一刻"
+        }
+      ],
+      "cum": {
+        "半": [
+          "七点半",
+          "一个半小时"
+        ],
+        "刻": [
+          "一刻钟",
+          "两点一刻"
+        ]
+      },
+      "vd": {
+        "半": [
+          "我坐出租车半个小时就回去了。",
+          [
+            "我每天晚上学一个半小时汉语。",
+            "Tối nào tôi cũng học tiếng Trung một tiếng rưỡi."
+          ]
+        ],
+        "刻": [
+          "你迟到了一刻钟。",
+          "现在差一刻九点。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "差"
+      ],
+      "cum": {
+        "差": [
+          "差五分",
+          "差不多"
+        ]
+      },
+      "vd": {
+        "差": [
+          "现在差五分十二点。",
+          [
+            "电影七点开始，现在差十分七点，我们快走吧。",
+            "Phim bắt đầu lúc 7 giờ, bây giờ là 7 giờ kém 10 rồi, mình đi nhanh thôi."
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "男同事",
+        "小刚"
+      ],
+      [
+        "男同事",
+        "小刚"
+      ],
+      [
+        "男同事",
+        "小刚"
+      ],
+      [
+        "小刚",
+        "小丽"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "ngan-hang",
+      "tacPham": "HK 中環 Central 德輔道中 Des Voeux Road night Hong Kong Chinese Bank Building China Citic Bank International Sept 2017 IX1",
+      "tacGia": "NG TING HEN gsow",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=62366442"
+    },
+    {
+      "anh": "nhan-cuoi",
+      "tacPham": "A pair of wedding rings",
+      "tacGia": "Mauro Cateb",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=95583133"
+    },
+    {
+      "anh": "dong-ho",
+      "tacPham": "Modern functual kept battery driven wall clock",
+      "tacGia": "Islander61",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=89255135"
+    },
+    {
+      "anh": "dong-ho-2",
+      "tacPham": "DB station clock, Basel Badischer Bahnhof",
+      "tacGia": "Mike Knell",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=22919449"
+    }
+  ]
+}

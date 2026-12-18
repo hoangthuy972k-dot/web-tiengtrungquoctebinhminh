@@ -1,0 +1,468 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Nhớ tắt điều hoà trước khi ra về nhé!",
+    "mon": [
+      {
+        "anh": "thu-vien",
+        "ten": "图书馆",
+        "giai": "Hai dãy giá sách dài thẳng tắp — thư viện 图书馆 túshūguǎn (去图书馆借书)."
+      },
+      {
+        "anh": "dua",
+        "ten": "筷子",
+        "giai": "Đôi đũa gác trên bát cơm — 筷子 kuàizi (一双筷子: một đôi đũa)."
+      },
+      {
+        "anh": "dieu-hoa",
+        "ten": "空调",
+        "giai": "Máy lạnh treo tường — 空调 kōngtiáo (开空调 / 关空调: bật / tắt điều hoà)."
+      },
+      {
+        "anh": "tau-dien",
+        "ten": "地铁",
+        "giai": "Đoàn tàu dừng ở sân ga dưới lòng đất — tàu điện ngầm 地铁 dìtiě (坐地铁)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "图书馆",
+        "借"
+      ],
+      "anh": [
+        {
+          "anh": "thu-vien",
+          "chu": "图书馆"
+        }
+      ],
+      "cum": {
+        "图书馆": [
+          "去图书馆",
+          "学校图书馆"
+        ],
+        "借": [
+          "借书",
+          "借给他"
+        ]
+      },
+      "vd": {
+        "图书馆": [
+          "教室里人太多了，我们去图书馆学习吧，那儿比较安静。",
+          [
+            "学校图书馆周末也开门。",
+            "Thư viện trường cuối tuần cũng mở cửa."
+          ]
+        ],
+        "借": [
+          "方便的时候再借我用用。",
+          [
+            "我没带伞，你能借我一把吗？",
+            "Tôi không mang ô, bạn cho tôi mượn một cái được không?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "词典",
+        "还"
+      ],
+      "anh": [
+        {
+          "anh": "tu-dien",
+          "chu": "一本词典"
+        }
+      ],
+      "cum": {
+        "词典": [
+          "一本词典",
+          "汉语词典"
+        ],
+        "还": [
+          "还书",
+          "还给他"
+        ]
+      },
+      "vd": {
+        "词典": [
+          "这本词典是我朋友的，不是我的。",
+          [
+            "这个字我不认识，你的词典能借我用一下吗？",
+            "Chữ này tôi không biết, từ điển của bạn cho tôi mượn một chút được không?"
+          ]
+        ],
+        "还": [
+          "把词典还我吧，我要用一下。",
+          [
+            "上个月我跟朋友借了五百块钱，今天还给他了。",
+            "Tháng trước tôi vay bạn năm trăm tệ, hôm nay trả lại cho cậu ấy rồi."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "灯",
+        "空调"
+      ],
+      "anh": [
+        {
+          "anh": "den",
+          "chu": "灯"
+        },
+        {
+          "anh": "dieu-hoa",
+          "chu": "空调"
+        }
+      ],
+      "cum": {
+        "灯": [
+          "开灯",
+          "关灯"
+        ],
+        "空调": [
+          "开空调",
+          "关空调"
+        ]
+      },
+      "vd": {
+        "灯": [
+          "记得把灯关了。",
+          [
+            "你看书的时候，把灯开开吧。",
+            "Lúc đọc sách thì bật đèn lên nhé."
+          ]
+        ],
+        "空调": [
+          "空调下面怎么这么多水？",
+          [
+            "夏天太热了，我们的办公室一直开着空调。",
+            "Mùa hè nóng quá, văn phòng chúng tôi lúc nào cũng bật điều hoà."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "关",
+        "忘记"
+      ],
+      "cum": {
+        "关": [
+          "关门",
+          "关手机"
+        ],
+        "忘记": [
+          "别忘记",
+          "忘记带"
+        ]
+      },
+      "vd": {
+        "关": [
+          "饭菜都做好了，把电脑关了吧？先吃饭。",
+          [
+            "你出去的时候，把门关好。",
+            "Lúc ra ngoài con nhớ đóng cửa cẩn thận."
+          ]
+        ],
+        "忘记": [
+          "会议结束后，别忘记把空调关了。",
+          [
+            "我忘记他的名字了，你还记得吗？",
+            "Tôi quên tên anh ấy rồi, bạn còn nhớ không?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "会议",
+        "结束"
+      ],
+      "cum": {
+        "会议": [
+          "参加会议",
+          "会议室"
+        ],
+        "结束": [
+          "结束了",
+          "还没结束"
+        ]
+      },
+      "vd": {
+        "会议": [
+          "会议结束后，你记得把空调和灯都关了。",
+          [
+            "这个会议开了三个小时，大家都很累。",
+            "Cuộc họp này kéo dài ba tiếng, mọi người đều rất mệt."
+          ]
+        ],
+        "结束": [
+          "运动会什么时候结束？五点左右吧。",
+          "结束一天的工作以后，你和家人一起吃晚饭。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "地铁"
+      ],
+      "anh": [
+        {
+          "anh": "tau-dien",
+          "chu": "坐地铁"
+        }
+      ],
+      "cum": {
+        "地铁": [
+          "坐地铁",
+          "地铁站"
+        ]
+      },
+      "vd": {
+        "地铁": [
+          "上下班都不用坐地铁了，骑自行车就可以。",
+          "这儿附近有眼镜店吗？地铁站旁边有一个。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "双",
+        "筷子"
+      ],
+      "anh": [
+        {
+          "anh": "dua",
+          "chu": "一双筷子"
+        }
+      ],
+      "cum": {
+        "双": [
+          "一双筷子",
+          "两双"
+        ],
+        "筷子": [
+          "用筷子",
+          "拿筷子"
+        ]
+      },
+      "vd": {
+        "双": [
+          "服务员，这儿只有一双筷子，请再给我们拿一双。",
+          [
+            "妈妈给我们每个人拿了一双筷子。",
+            "Mẹ lấy cho mỗi người chúng tôi một đôi đũa."
+          ]
+        ],
+        "筷子": [
+          "拿两双筷子就可以了，今天爸爸不回来吃晚饭。",
+          [
+            "很多外国人觉得用筷子吃饭很难。",
+            "Nhiều người nước ngoài thấy ăn bằng đũa rất khó."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "啤酒",
+        "瓶子"
+      ],
+      "anh": [
+        {
+          "anh": "bia",
+          "chu": "瓶子"
+        }
+      ],
+      "cum": {
+        "啤酒": [
+          "喝啤酒",
+          "一瓶啤酒"
+        ],
+        "瓶子": [
+          "空瓶子",
+          "瓶子里"
+        ]
+      },
+      "vd": {
+        "啤酒": [
+          "你去楼下买几瓶啤酒吧。",
+          [
+            "爸爸生病了，医生不让他喝啤酒。",
+            "Bố bị ốm, bác sĩ không cho bố uống bia."
+          ]
+        ],
+        "瓶子": [
+          "桌子上有一个瓶子，是谁的？",
+          [
+            "瓶子里没有水了，你再去买一瓶吧。",
+            "Trong chai hết nước rồi, bạn đi mua thêm một chai nhé."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "口"
+      ],
+      "cum": {
+        "口": [
+          "喝一口",
+          "一口水"
+        ]
+      },
+      "vd": {
+        "口": [
+          "这种咖啡特别好喝，你快来喝一口吧。",
+          "吃几口饭就饱了。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "笔记本(电脑)",
+        "电子邮件"
+      ],
+      "anh": [
+        {
+          "anh": "laptop",
+          "chu": "笔记本电脑"
+        }
+      ],
+      "cum": {
+        "笔记本(电脑)": [
+          "买笔记本电脑",
+          "用笔记本电脑"
+        ],
+        "电子邮件": [
+          "发电子邮件",
+          "看电子邮件"
+        ]
+      },
+      "vd": {
+        "笔记本(电脑)": [
+          "我的笔记本电脑太旧了，我想换一个。",
+          "小周，你帮我看一下笔记本电脑吧。"
+        ],
+        "电子邮件": [
+          "昨天我还能看电子邮件，今天突然就打不开了。",
+          [
+            "我给你发了一个电子邮件，你看了吗？",
+            "Tôi gửi cho bạn một email rồi, bạn xem chưa?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "习惯"
+      ],
+      "cum": {
+        "习惯": [
+          "好习惯",
+          "还没习惯"
+        ]
+      },
+      "vd": {
+        "习惯": [
+          "我已经很少写信，也很少用笔写字，已经习惯用电脑了。",
+          [
+            "我来北京一年了，已经习惯这儿的天气了。",
+            "Tôi đến Bắc Kinh một năm rồi, đã quen với thời tiết ở đây."
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "小明",
+        "同学"
+      ],
+      [
+        "周明",
+        "小丽"
+      ],
+      [
+        "妈妈",
+        "儿子"
+      ],
+      [
+        "男"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "thu-vien",
+      "tacPham": "Bookshelves Suzzallo Allen Library University of Washington Seattle Washington 2026",
+      "tacGia": "Guywelch2000",
+      "giayPhep": "CC BY 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=184283011"
+    },
+    {
+      "anh": "dua",
+      "tacPham": "Two bowls of soba noodles with chopsticks 2",
+      "tacGia": "Shisma",
+      "giayPhep": "CC BY 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=100321306"
+    },
+    {
+      "anh": "tau-dien",
+      "tacPham": "Kobe-subway-K10-Shinnagata-station-platform-20231001-095647",
+      "tacGia": "LERK",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=139347811"
+    },
+    {
+      "anh": "tu-dien",
+      "tacPham": "Latin dictionary",
+      "tacGia": "Dr. Marcus Gossler",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=462068"
+    },
+    {
+      "anh": "dieu-hoa",
+      "tacPham": "Panasonic AIR CONDITIONER INDOOR UNIT CS-R13KR10",
+      "tacGia": "Dinkun Chen",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=135054301"
+    },
+    {
+      "anh": "den",
+      "tacPham": "A desk lamp",
+      "tacGia": "AirbusA330772673",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=131795682"
+    },
+    {
+      "anh": "bia",
+      "tacPham": "Beer bottles 2018 G1",
+      "tacGia": "George Chernilevsky",
+      "giayPhep": "Public domain",
+      "giayPhepUrl": "",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=68171881"
+    },
+    {
+      "anh": "laptop",
+      "tacPham": "A One Laptop per Child computer (1273754008)",
+      "tacGia": "Simon Law from Montréal, QC, Canada",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=117136579"
+    }
+  ]
+}

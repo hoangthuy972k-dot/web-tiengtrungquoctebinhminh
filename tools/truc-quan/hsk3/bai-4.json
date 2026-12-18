@@ -1,0 +1,355 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Em vừa thông minh vừa chăm chỉ đấy!",
+    "mon": [
+      {
+        "anh": "cup",
+        "ten": "比赛",
+        "giai": "Một dãy cúp chờ trao cho người thắng — có cúp là có cuộc thi đấu: 比赛 bǐsài (参加比赛: tham gia thi đấu)."
+      },
+      {
+        "anh": "anh-chup",
+        "ten": "照片",
+        "giai": "Tấm ảnh cũ dán trong album — bức ảnh là 照片 zhàopiàn (一张照片)."
+      },
+      {
+        "anh": "banh-kem",
+        "ten": "蛋糕",
+        "giai": "Bánh kem sinh nhật cắm nến — 蛋糕 dàngāo (生日蛋糕)."
+      },
+      {
+        "anh": "sieu-thi",
+        "ten": "超市",
+        "giai": "Những dãy kệ đầy hàng hoá — siêu thị là 超市 chāoshì (去超市买东西)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "比赛",
+        "照片"
+      ],
+      "anh": [
+        {
+          "anh": "cup",
+          "chu": "比赛"
+        },
+        {
+          "anh": "anh-chup",
+          "chu": "一张照片"
+        }
+      ],
+      "cum": {
+        "比赛": [
+          "看比赛",
+          "参加比赛"
+        ],
+        "照片": [
+          "一张照片",
+          "看照片"
+        ]
+      },
+      "vd": {
+        "比赛": [
+          "我打算周末去看比赛，你去不去？",
+          [
+            "比赛就要开始了，你快点儿来吧。",
+            "Trận đấu sắp bắt đầu rồi, bạn nhanh lên nhé."
+          ]
+        ],
+        "照片": [
+          "这是你小时候的照片吗？",
+          "那两个笑着看照片的女孩是谁？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "年级",
+        "回答"
+      ],
+      "cum": {
+        "年级": [
+          "几年级",
+          "三年级"
+        ],
+        "回答": [
+          "回答问题",
+          "回答得很好"
+        ]
+      },
+      "vd": {
+        "年级": [
+          "他现在二年级。",
+          "小学五年级的时候，我还很瘦。"
+        ],
+        "回答": [
+          "请你来回答这个问题，好吗？",
+          "我没听懂你的问题，不能回答。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "又",
+        "年轻"
+      ],
+      "cum": {
+        "又": [
+          "又高又漂亮",
+          "又便宜又好吃"
+        ],
+        "年轻": [
+          "年轻人",
+          "很年轻"
+        ]
+      },
+      "vd": {
+        "又": [
+          "那个又高又漂亮的女孩儿是二年级的。",
+          [
+            "这里的西瓜又大又甜，我们买一个吧。",
+            "Dưa hấu ở đây vừa to vừa ngọt, mình mua một quả đi."
+          ]
+        ],
+        "年轻": [
+          "我们公司新来的年轻人，姓周。",
+          [
+            "这家饭馆儿的服务员都很年轻。",
+            "Nhân viên phục vụ của quán này đều rất trẻ."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "聪明",
+        "努力"
+      ],
+      "cum": {
+        "聪明": [
+          "聪明的孩子",
+          "很聪明"
+        ],
+        "努力": [
+          "努力学习",
+          "努力工作"
+        ]
+      },
+      "vd": {
+        "聪明": [
+          "这只小狗很聪明，一学就会。",
+          "他学习很好，是个聪明的孩子。"
+        ],
+        "努力": [
+          "只要你努力，比赛就没问题。",
+          [
+            "虽然汉语很难，但是他学得很努力。",
+            "Tuy tiếng Trung khó nhưng cậu ấy học rất chăm."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "热情",
+        "客人"
+      ],
+      "cum": {
+        "热情": [
+          "对人热情",
+          "热情的服务员"
+        ],
+        "客人": [
+          "等客人",
+          "请客人"
+        ]
+      },
+      "vd": {
+        "热情": [
+          "妈妈很热情，总是帮助人。",
+          "她工作又认真又热情。"
+        ],
+        "客人": [
+          "只要你热情一点儿，客人就会很高兴。",
+          [
+            "家里来客人了，你去买点儿饮料吧。",
+            "Nhà có khách, con đi mua ít đồ uống nhé."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "认真"
+      ],
+      "cum": {
+        "认真": [
+          "认真工作",
+          "认真听"
+        ]
+      },
+      "vd": {
+        "认真": [
+          "你怎么总是听着音乐写作业？别听了，认真写吧。",
+          "他现在二年级，很努力，学习很认真。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "总是",
+        "站"
+      ],
+      "cum": {
+        "总是": [
+          "总是很忙",
+          "总是笑着"
+        ],
+        "站": [
+          "站起来",
+          "站在门口"
+        ]
+      },
+      "vd": {
+        "总是": [
+          "她总是笑着跟客人说话。",
+          [
+            "爸爸总是很忙，周末也在办公室工作。",
+            "Bố lúc nào cũng bận, cuối tuần cũng làm việc ở văn phòng."
+          ]
+        ],
+        "站": [
+          "你怎么总是站着？快坐吧。",
+          [
+            "别站在门口，快进来坐吧。",
+            "Đừng đứng ở cửa, mau vào ngồi đi."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "饿",
+        "蛋糕"
+      ],
+      "anh": [
+        {
+          "anh": "banh-kem",
+          "chu": "生日蛋糕"
+        }
+      ],
+      "cum": {
+        "饿": [
+          "有点儿饿",
+          "饿了"
+        ],
+        "蛋糕": [
+          "生日蛋糕",
+          "一块蛋糕"
+        ]
+      },
+      "vd": {
+        "饿": [
+          "我太饿了，我想吃块儿蛋糕。",
+          [
+            "我早上只喝了一杯牛奶，现在很饿。",
+            "Sáng nay tôi chỉ uống một cốc sữa, giờ đói lắm."
+          ]
+        ],
+        "蛋糕": [
+          "站着吃蛋糕的那个人是谁？",
+          [
+            "妈妈的生日快到了，我们给她做个蛋糕吧。",
+            "Sắp đến sinh nhật mẹ rồi, mình làm cho mẹ một cái bánh kem đi."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "超市"
+      ],
+      "anh": [
+        {
+          "anh": "sieu-thi",
+          "chu": "超市"
+        }
+      ],
+      "cum": {
+        "超市": [
+          "去超市",
+          "超市门口"
+        ]
+      },
+      "vd": {
+        "超市": [
+          "我记得那家超市的西瓜又甜又新鲜。",
+          [
+            "下班以后，我常常去超市买菜。",
+            "Tan làm xong tôi thường đi siêu thị mua thức ăn."
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "小明",
+        "马可"
+      ],
+      [
+        "小丽",
+        "同学"
+      ],
+      [
+        "小刚",
+        "小丽"
+      ],
+      [
+        "经理",
+        "客人"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "sieu-thi",
+      "tacPham": "SPAR supermarket interior Son Moro Cala Millor Mallorca",
+      "tacGia": "Steffen Mokosch",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=180715482"
+    },
+    {
+      "anh": "cup",
+      "tacPham": "LightSaber Combat - Coppe e Premi - The Trophy Cups and Awards",
+      "tacGia": "UbeFoto",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=undefined"
+    },
+    {
+      "anh": "anh-chup",
+      "tacPham": "The Longstones at Beckhampton from Alexander Keiller Museum Photo Album 20000603",
+      "tacGia": "Denis Grant King.",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=157560125"
+    },
+    {
+      "anh": "banh-kem",
+      "tacPham": "Birthday cake",
+      "tacGia": "Fir0002 at the English Wikipedia project",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=447518"
+    }
+  ]
+}

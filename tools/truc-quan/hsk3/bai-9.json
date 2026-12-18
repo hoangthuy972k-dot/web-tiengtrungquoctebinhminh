@@ -1,0 +1,292 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Tiếng Trung của em ngày càng giỏi rồi.",
+    "mon": [
+      {
+        "anh": "chu-han",
+        "ten": "中文",
+        "giai": "Trang giấy kín chữ Hán viết dọc — chữ viết của tiếng Trung: 中文 Zhōngwén (说中文, 学中文)."
+      },
+      {
+        "anh": "lop-hoc",
+        "ten": "班",
+        "giai": "Phòng học với bàn ghế xếp hàng — nơi cả lớp ngồi học: 班 bān (我们班: lớp chúng tôi)."
+      },
+      {
+        "anh": "banh-cuoi",
+        "ten": "最后",
+        "giai": "Đĩa chỉ còn đúng một miếng bánh — miếng cuối cùng: 最后一块 zuìhòu yí kuài."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "中文",
+        "一样"
+      ],
+      "anh": [
+        {
+          "anh": "chu-han",
+          "chu": "中文"
+        }
+      ],
+      "cum": {
+        "中文": [
+          "说中文",
+          "中文名字"
+        ],
+        "一样": [
+          "跟他一样",
+          "不一样"
+        ]
+      },
+      "vd": {
+        "中文": [
+          "我们的中文老师说英语说得跟美国人一样好。",
+          [
+            "他学了两年中文，现在能看懂中文报纸了。",
+            "Anh ấy học tiếng Trung hai năm, giờ đã đọc hiểu được báo tiếng Trung."
+          ]
+        ],
+        "一样": [
+          "这辆车的颜色跟那辆车不一样。",
+          [
+            "我跟姐姐一样，都喜欢吃甜的东西。",
+            "Tôi giống chị tôi, đều thích ăn đồ ngọt."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "班",
+        "中间"
+      ],
+      "anh": [
+        {
+          "anh": "lop-hoc",
+          "chu": "我们班"
+        }
+      ],
+      "cum": {
+        "班": [
+          "我们班",
+          "同班同学"
+        ],
+        "中间": [
+          "在中间",
+          "坐在中间"
+        ]
+      },
+      "vd": {
+        "班": [
+          "这次中文比赛的第一是您班的学生吗？",
+          [
+            "我们班有二十个学生，男生比女生多。",
+            "Lớp chúng tôi có hai mươi học sinh, nam nhiều hơn nữ."
+          ]
+        ],
+        "中间": [
+          "站在中间的那个男孩儿是我的同班同学。",
+          "中间这个是我们班周老师。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "最后",
+        "先"
+      ],
+      "anh": [
+        {
+          "anh": "banh-cuoi",
+          "chu": "最后一块"
+        }
+      ],
+      "cum": {
+        "最后": [
+          "最后一次",
+          "最后一块"
+        ],
+        "先": [
+          "先休息",
+          "先看看"
+        ]
+      },
+      "vd": {
+        "最后": [
+          "对不起，这是最后一次，以后一定不迟到了。",
+          "我们班的学生最后拿了第一。"
+        ],
+        "先": [
+          "我先看看，一会儿再决定。",
+          [
+            "我们先去超市，再去银行。",
+            "Chúng ta đi siêu thị trước rồi hẵng ra ngân hàng."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "放心",
+        "担心"
+      ],
+      "cum": {
+        "放心": [
+          "放心吧",
+          "不放心"
+        ],
+        "担心": [
+          "别担心",
+          "担心考试"
+        ]
+      },
+      "vd": {
+        "放心": [
+          "你放心，我对这儿比较了解。",
+          [
+            "妈妈不放心我一个人去旅游。",
+            "Mẹ không yên tâm để tôi đi du lịch một mình."
+          ]
+        ],
+        "担心": [
+          "如果你担心，就给妈妈打个电话问问吧。",
+          [
+            "别担心，你的感冒很快就会好的。",
+            "Đừng lo, cảm của bạn sẽ khỏi nhanh thôi."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "比较",
+        "了解"
+      ],
+      "cum": {
+        "比较": [
+          "比较难",
+          "比较方便"
+        ],
+        "了解": [
+          "比较了解",
+          "了解他"
+        ]
+      },
+      "vd": {
+        "比较": [
+          "这件事比较难，你再给我几天时间。",
+          "那时候我是长头发，也比较瘦。"
+        ],
+        "了解": [
+          "我很了解他，他每天都在这儿吃饭。",
+          [
+            "我们认识十年了，我很了解她。",
+            "Chúng tôi quen nhau mười năm rồi, tôi rất hiểu cô ấy."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "一定",
+        "参加"
+      ],
+      "cum": {
+        "一定": [
+          "一定要",
+          "不一定"
+        ],
+        "参加": [
+          "参加比赛",
+          "参加考试"
+        ]
+      },
+      "vd": {
+        "一定": [
+          "谢谢老师，我一定努力，下次考试还拿第一。",
+          [
+            "明天的比赛你一定要来看啊！",
+            "Trận đấu ngày mai bạn nhất định phải đến xem nhé!"
+          ]
+        ],
+        "参加": [
+          "下个月的篮球比赛，你能参加吗？",
+          [
+            "我们班有十个同学参加了这次考试。",
+            "Lớp mình có mười bạn tham gia kỳ thi lần này."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "影响"
+      ],
+      "cum": {
+        "影响": [
+          "影响学习",
+          "没有影响"
+        ]
+      },
+      "vd": {
+        "影响": [
+          "这件事对我的工作影响不小。",
+          "少玩儿一会儿电子游戏吧，别影响了学习。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "大山",
+        "马可"
+      ],
+      [
+        "小刚",
+        "小丽"
+      ],
+      [
+        "小刚",
+        "小丽"
+      ],
+      [
+        "同学",
+        "小明"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "lop-hoc",
+      "tacPham": "A Hayesville High School classroom in Clay County, N.C., in 2004",
+      "tacGia": "Harrison Keely",
+      "giayPhep": "CC BY 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=138497187"
+    },
+    {
+      "anh": "banh-cuoi",
+      "tacPham": "Quinoa Chocolate Cake CCBYSA2 Karen Neo",
+      "tacGia": "Karen Neoh",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=103730812"
+    },
+    {
+      "anh": "chu-han",
+      "tacPham": "Heart Sutra Chinese calligraphy sheet 20160913",
+      "tacGia": "Solomon203",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=51375254"
+    }
+  ]
+}

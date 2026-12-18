@@ -1,0 +1,320 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Mùa xuân, mùa hè, cỏ xanh, váy đẹp — em nhớ hết rồi.",
+    "mon": [
+      {
+        "anh": "xuan",
+        "ten": "春(天)",
+        "giai": "Hoa anh đào nở rộ trên nền trời xanh — dấu hiệu mùa xuân: 春天 chūntiān (春天到了，花都开了)."
+      },
+      {
+        "anh": "he",
+        "ten": "夏(天)",
+        "giai": "Bãi biển nắng chói, nước xanh — mùa hè 夏天 xiàtiān là mùa đi biển."
+      },
+      {
+        "anh": "co",
+        "ten": "草",
+        "giai": "Thảm cỏ xanh mướt chụp sát mặt đất — cỏ là 草 cǎo (草地: bãi cỏ)."
+      },
+      {
+        "anh": "vay",
+        "ten": "裙子",
+        "giai": "Chiếc chân váy vàng xoè rộng — 裙子 qúnzi (一条裙子, 穿裙子)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "发烧",
+        "感冒"
+      ],
+      "anh": [
+        {
+          "anh": "nhiet-ke",
+          "chu": "发烧了吗？"
+        }
+      ],
+      "cum": {
+        "发烧": [
+          "有点儿发烧",
+          "发高烧"
+        ],
+        "感冒": [
+          "感冒药",
+          "容易感冒"
+        ]
+      },
+      "vd": {
+        "发烧": [
+          "你不是发烧了吗？怎么还来上班？",
+          "我是不是发烧了？怎么总是觉得冷？"
+        ],
+        "感冒": [
+          "前天感冒，昨天发烧，头也越来越疼。",
+          [
+            "天冷了，多穿点儿衣服，小心感冒。",
+            "Trời lạnh rồi, mặc thêm áo vào, cẩn thận kẻo bị cảm."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "为",
+        "照顾"
+      ],
+      "cum": {
+        "为": [
+          "为孩子做饭",
+          "为大家服务"
+        ],
+        "照顾": [
+          "照顾孩子",
+          "照顾病人"
+        ]
+      },
+      "vd": {
+        "为": [
+          "妈妈每天都为我们做饭。",
+          [
+            "这件衬衫是妈妈为我买的。",
+            "Chiếc sơ mi này là mẹ mua cho tôi."
+          ]
+        ],
+        "照顾": [
+          "谢谢你这几天一直照顾我。",
+          "我儿子生病了，我要在家照顾他。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "当然",
+        "用"
+      ],
+      "cum": {
+        "当然": [
+          "当然可以",
+          "当然知道"
+        ],
+        "用": [
+          "不用去",
+          "不用着急"
+        ]
+      },
+      "vd": {
+        "当然": [
+          "当然可以，你随便看。",
+          "这个问题我当然知道答案。"
+        ],
+        "用": [
+          "医生，我的病用吃药吗？",
+          [
+            "外面不冷，不用穿那么多。",
+            "Bên ngoài không lạnh, không cần mặc nhiều thế."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "季节",
+        "草"
+      ],
+      "anh": [
+        {
+          "anh": "co",
+          "chu": "草"
+        }
+      ],
+      "cum": {
+        "季节": [
+          "四个季节",
+          "哪个季节"
+        ],
+        "草": [
+          "草地",
+          "绿草"
+        ]
+      },
+      "vd": {
+        "季节": [
+          "一年有四个季节：春天、夏天、秋天、冬天。",
+          "每个季节我都喜欢。"
+        ],
+        "草": [
+          "我们要多出来走走，在草地上坐坐。",
+          [
+            "学校门口的草又绿又长。",
+            "Cỏ trước cổng trường vừa xanh vừa dài."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "春(天)",
+        "夏(天)"
+      ],
+      "anh": [
+        {
+          "anh": "xuan",
+          "chu": "春天"
+        },
+        {
+          "anh": "he",
+          "chu": "夏天"
+        }
+      ],
+      "cum": {
+        "春(天)": [
+          "春天的花",
+          "去年春天"
+        ],
+        "夏(天)": [
+          "今年夏天",
+          "喜欢夏天"
+        ]
+      },
+      "vd": {
+        "春(天)": [
+          "春天到了，花都开了。",
+          [
+            "去年春天，我跟朋友去南方旅游了。",
+            "Mùa xuân năm ngoái tôi cùng bạn đi du lịch miền Nam."
+          ]
+        ],
+        "夏(天)": [
+          "夏天到了，天气越来越热。",
+          [
+            "北方的夏天没有南方那么热。",
+            "Mùa hè miền Bắc không nóng bằng miền Nam."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "裙子"
+      ],
+      "anh": [
+        {
+          "anh": "vay",
+          "chu": "一条裙子"
+        }
+      ],
+      "cum": {
+        "裙子": [
+          "一条裙子",
+          "漂亮的裙子"
+        ]
+      },
+      "vd": {
+        "裙子": [
+          "这条裙子是去年买的，今年就不能穿了。",
+          [
+            "商店里的裙子又便宜又漂亮，我买了两条。",
+            "Váy trong cửa hàng vừa rẻ vừa đẹp, tôi mua hai chiếc."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "最近",
+        "越"
+      ],
+      "cum": {
+        "最近": [
+          "最近很忙",
+          "最近怎么样"
+        ],
+        "越": [
+          "越来越好",
+          "越吃越想吃"
+        ]
+      },
+      "vd": {
+        "最近": [
+          "听说你最近不舒服，好些了吗？",
+          "最近天气越来越冷，还总是下雨。"
+        ],
+        "越": [
+          "我觉得汉语越来越难了。",
+          [
+            "雨越下越大，我们别出去了。",
+            "Mưa càng lúc càng to, chúng ta đừng ra ngoài nữa."
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "朋友",
+        "小丽"
+      ],
+      [
+        "周太太",
+        "张太太"
+      ],
+      [
+        "小刚",
+        "小丽"
+      ],
+      [
+        "小刚",
+        "小丽"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "xuan",
+      "tacPham": "Cherry Blossom Spring Sky (4531849640)",
+      "tacGia": "THOR",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=40606581"
+    },
+    {
+      "anh": "he",
+      "tacPham": "Hot Summer",
+      "tacGia": "Marcelo Campi",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=71467610"
+    },
+    {
+      "anh": "nhiet-ke",
+      "tacPham": "Clinical thermometer 38.7",
+      "tacGia": "Menchi",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=51236"
+    },
+    {
+      "anh": "vay",
+      "tacPham": "Long evening skirt",
+      "tacGia": "Tranquil Garden",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=3894368"
+    },
+    {
+      "anh": "co",
+      "tacPham": "HK Wan Chai CRB 華潤大廈 China Resources Building outside green grass lawn May 2013",
+      "tacGia": "Cfaifayeas",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=26058489"
+    }
+  ]
+}

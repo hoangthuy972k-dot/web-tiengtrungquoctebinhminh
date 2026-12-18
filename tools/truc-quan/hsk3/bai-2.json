@@ -1,0 +1,400 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Cây, ô, toà nhà, văn phòng — em nhớ cả rồi.",
+    "mon": [
+      {
+        "anh": "cay",
+        "ten": "树",
+        "giai": "Một cây sồi to đứng giữa cánh đồng — cái cây là 树 shù (一棵树: một cái cây)."
+      },
+      {
+        "anh": "o",
+        "ten": "伞",
+        "giai": "Chiếc ô đỏ có cán gỗ — 伞 sǎn (một cái ô: 一把伞, lượng từ 把 vì ô có tay cầm)."
+      },
+      {
+        "anh": "toa-nha",
+        "ten": "楼",
+        "giai": "Toà nhà chung cư nhiều tầng — 楼 lóu (上楼: lên lầu, 几号楼: toà số mấy)."
+      },
+      {
+        "anh": "van-phong",
+        "ten": "办公室",
+        "giai": "Bàn làm việc có máy tính, giấy tờ — nơi làm việc là 办公室 bàngōngshì."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "腿",
+        "脚"
+      ],
+      "cum": {
+        "腿": [
+          "两条腿",
+          "腿不舒服"
+        ],
+        "脚": [
+          "左脚",
+          "洗脚"
+        ]
+      },
+      "vd": {
+        "腿": [
+          "我的小腿有点儿疼。",
+          [
+            "打了两个小时篮球，我的腿很累。",
+            "Chơi bóng rổ hai tiếng, chân tôi rất mỏi."
+          ]
+        ],
+        "脚": [
+          "鞋太小了，我的脚不舒服。",
+          "我的左脚，你的右脚。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "疼"
+      ],
+      "cum": {
+        "疼": [
+          "头疼",
+          "有点儿疼"
+        ]
+      },
+      "vd": {
+        "疼": [
+          "你哪儿疼？",
+          [
+            "因为昨天睡得太晚，所以今天眼睛有点儿疼。",
+            "Vì hôm qua ngủ muộn quá nên hôm nay hơi đau mắt."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "容易",
+        "难"
+      ],
+      "cum": {
+        "容易": [
+          "容易学",
+          "不容易"
+        ],
+        "难": [
+          "难写",
+          "不太难"
+        ]
+      },
+      "vd": {
+        "容易": [
+          "找到一个好工作不容易。",
+          [
+            "从这儿去机场很容易，坐公共汽车就到了。",
+            "Từ đây ra sân bay rất dễ, đi xe buýt là tới."
+          ]
+        ],
+        "难": [
+          "写汉字很难。",
+          "这道菜很难做。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "树"
+      ],
+      "anh": [
+        {
+          "anh": "cay",
+          "chu": "一棵大树"
+        }
+      ],
+      "cum": {
+        "树": [
+          "一棵树",
+          "树下"
+        ]
+      },
+      "vd": {
+        "树": [
+          "这里有一棵树。",
+          [
+            "学校里的树比去年高多了。",
+            "Cây trong trường cao hơn năm ngoái nhiều."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "楼",
+        "办公室"
+      ],
+      "anh": [
+        {
+          "anh": "toa-nha",
+          "chu": "几号楼？"
+        },
+        {
+          "anh": "van-phong",
+          "chu": "在办公室"
+        }
+      ],
+      "cum": {
+        "楼": [
+          "上楼",
+          "几号楼"
+        ],
+        "办公室": [
+          "在办公室",
+          "办公室里"
+        ]
+      },
+      "vd": {
+        "楼": [
+          "你在几号楼？",
+          [
+            "我家在六楼，每天都要走上去。",
+            "Nhà tôi ở tầng sáu, ngày nào cũng phải đi bộ lên."
+          ]
+        ],
+        "办公室": [
+          "我的办公室在这里。",
+          "我们经常在办公室吃午饭。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "经理",
+        "秘书"
+      ],
+      "cum": {
+        "经理": [
+          "张经理",
+          "找经理"
+        ],
+        "秘书": [
+          "王秘书",
+          "经理的秘书"
+        ]
+      },
+      "vd": {
+        "经理": [
+          "李经理在哪儿？",
+          [
+            "张经理一直在开会，你下午再来吧。",
+            "Giám đốc Trương họp suốt, chiều bạn quay lại nhé."
+          ]
+        ],
+        "秘书": [
+          "刘秘书出去了。",
+          [
+            "新来的秘书跟经理一起去机场了。",
+            "Cô thư ký mới đến đã cùng giám đốc ra sân bay rồi."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "太太"
+      ],
+      "cum": {
+        "太太": [
+          "周太太",
+          "太太和先生"
+        ]
+      },
+      "vd": {
+        "太太": [
+          "周太太在办公室。",
+          "他太太很漂亮。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "拿",
+        "伞"
+      ],
+      "anh": [
+        {
+          "anh": "o",
+          "chu": "一把伞"
+        }
+      ],
+      "cum": {
+        "拿": [
+          "拿东西",
+          "帮我拿"
+        ],
+        "伞": [
+          "雨伞",
+          "带伞"
+        ]
+      },
+      "vd": {
+        "拿": [
+          "你手里拿的是什么？",
+          "别忘了拿你的伞。"
+        ],
+        "伞": [
+          "太阳伞和雨伞不一样。",
+          [
+            "外面雨下得很大，你带伞了吗？",
+            "Ngoài trời mưa to lắm, bạn mang ô chưa?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "把",
+        "辆"
+      ],
+      "anh": [
+        {
+          "anh": "taxi",
+          "chu": "一辆出租车"
+        }
+      ],
+      "cum": {
+        "把": [
+          "一把椅子",
+          "两把伞"
+        ],
+        "辆": [
+          "一辆出租车",
+          "两辆自行车"
+        ]
+      },
+      "vd": {
+        "把": [
+          "那儿有一把椅子。",
+          "这是一把刀，那是一把扇子。"
+        ],
+        "辆": [
+          "我去叫辆出租车。",
+          "这儿有几辆公共汽车？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "胖",
+        "瘦"
+      ],
+      "cum": {
+        "胖": [
+          "有点儿胖",
+          "不胖不瘦"
+        ],
+        "瘦": [
+          "太瘦了",
+          "瘦了"
+        ]
+      },
+      "vd": {
+        "胖": [
+          "最近她吃得很多，胖了五公斤。",
+          [
+            "虽然他吃得很多，但是一点儿也不胖。",
+            "Tuy anh ấy ăn rất nhiều nhưng chẳng béo chút nào."
+          ]
+        ],
+        "瘦": [
+          "我比以前瘦。",
+          "这件衣服有点儿瘦。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "其实"
+      ],
+      "cum": {
+        "其实": [
+          "其实很容易",
+          "其实不难"
+        ]
+      },
+      "vd": {
+        "其实": [
+          "他看起来很年轻，其实已经40岁了。",
+          "其实，我还没吃饭。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "女",
+        "男"
+      ],
+      [
+        "男",
+        "秘书"
+      ],
+      [
+        "女",
+        "男"
+      ],
+      [
+        "男",
+        "女"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "cay",
+      "tacPham": "Single tree in field - geograph.org.uk - 6700175",
+      "tacGia": "N Chadwick",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=152589905"
+    },
+    {
+      "anh": "toa-nha",
+      "tacPham": "20140723 Postmodern apartment buildings in Helmond 02",
+      "tacGia": "Mark Ahsmann",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=37923995"
+    },
+    {
+      "anh": "o",
+      "tacPham": "Red Umbrella 1",
+      "tacGia": "DLG Images",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=119471844"
+    },
+    {
+      "anh": "taxi",
+      "tacPham": "Beijing EU5 Taxi IMG005",
+      "tacGia": "Anonymousfox36",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=110856806"
+    },
+    {
+      "anh": "van-phong",
+      "tacPham": "A view from the office",
+      "tacGia": "Dai Lygad",
+      "giayPhep": "CC BY 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=64529125"
+    }
+  ]
+}

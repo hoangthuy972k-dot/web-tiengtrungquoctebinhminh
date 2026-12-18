@@ -4,9 +4,10 @@ const $ = s => document.querySelector(s);
 const KHOA_KHACH = 'ho-chieu-van-dam-v1', TK = (() => { try { const a = WEB && JSON.parse(localStorage.getItem('hyv_auth') || 'null'); return a && a.token && a.user && a.user.id ? a : null; } catch (e) { return null; } })();
 const KHOA = KHOA_KHACH + (TK ? ':' + TK.user.id : '');
 const main = $('main');
-let TD = { v: 1, den: {}, duong: [], nghe: {}, am: true, nhac: false, batDau: false };
+let TD = { v: 1, den: {}, duong: [], nghe: {}, am: true, nhac: false, batDau: false, goi: 2 };
 try { const c = JSON.parse(localStorage.getItem(KHOA)); if (c && c.v === 1) TD = { ...TD, ...c }; } catch (e) { /* trinh duyet chan luu: van choi duoc */ }
 // dot: so lan xoa hanh trinh cua tai khoan · cho: con dau chua gui duoc len tai khoan (mat mang)
+document.body.dataset.goi = TD.goi;
 const luu = () => { try { localStorage.setItem(KHOA, JSON.stringify(TD)); } catch (e) { /* bo qua */ } };
 const soDen = () => NOI.filter(n => TD.den[n.id]).length;
 const tongDam = () => NOI.reduce((s, n) => s + (TD.den[n.id]?.dam || 0), 0);
@@ -109,12 +110,12 @@ function moBanDo() {
   const path = dg.map((n, i) => { if (!i) return `M${n.x} ${n.y}`; const a = dg[i - 1], mx = (a.x + n.x) / 2 + (n.y - a.y) * .16, my = (a.y + n.y) / 2 - (n.x - a.x) * .16; return `Q${mx} ${my} ${n.x} ${n.y}`; }).join('');
   const o = man('banDo', `<div class="cuon"><svg viewBox="0 0 ${BAN_DO.W} ${BAN_DO.H}" role="group" aria-label="Bản đồ các tỉnh thành Trung Quốc">
     <g class="bong" transform="translate(5 9)">${BAN_DO.P.map(p => `<path d="${p[1]}"/>`).join('')}</g>
-    ${BAN_DO.P.map(p => `<path class="tinh${coTinh[p[0]] ? ' co' : ''}${daTinh.has(p[0]) ? ' da' : ''}" style="--m:${coTinh[p[0]]?.mau || ''}" data-t="${p[0]}" d="${p[1]}"/>`).join('')}
-    <path class="duong" d="${path}"/>
+    ${BAN_DO.P.map((p, i) => `<path class="tinh m${i % 4}${coTinh[p[0]] ? ' co' : ''}${daTinh.has(p[0]) ? ' da' : ''}" style="--m:${coTinh[p[0]]?.mau || ''}" data-t="${p[0]}" d="${p[1]}"/>`).join('')}
+    ${VE_BAN_DO}<path class="duong" d="${path}"/>
     ${NOI.map(n => `<path class="noi-day" d="M${n.x} ${n.y}L${n.nx} ${n.ny}"/><circle cx="${n.x}" cy="${n.y}" r="5" fill="${n.mau}" stroke="#fff" stroke-width="2"/>`).join('')}
-    ${NOI.map(n => `<g class="ghim ${TD.den[n.id] ? 'da' : 'moi'}" data-id="${n.id}" tabindex="0" role="button" aria-label="${n.vi}, ${TD.den[n.id] ? 'đã đi' : 'chưa đi'}"><circle class="vongsong" cx="${n.nx}" cy="${n.ny}" r="28"/><g class="than"><circle class="nen" cx="${n.nx}" cy="${n.ny}" r="28"/><svg x="${n.nx - 20}" y="${n.ny - 20}" width="40" height="40" viewBox="0 0 64 64">${HINH[n.id]}</svg>${TD.den[n.id] ? `<circle cx="${n.nx + 21}" cy="${n.ny - 21}" r="11" fill="#1f9d57" stroke="#fff" stroke-width="2.500"/><path d="M${n.nx + 16} ${n.ny - 21}l4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>` : ''}</g><text class="chu" x="${n.nx}" y="${n.ny + 50}">${n.zh}</text><text class="py" x="${n.nx}" y="${n.ny + 69}">${n.py}</text></g>`).join('')}
+    ${NOI.map(n => `<g class="ghim ${TD.den[n.id] ? 'da' : 'moi'}" style="--m:${n.mau}" data-id="${n.id}" tabindex="0" role="button" aria-label="${n.vi}, ${TD.den[n.id] ? 'đã đi' : 'chưa đi'}"><circle class="vongsong" cx="${n.nx}" cy="${n.ny}" r="28"/><g class="than"><circle class="nen" cx="${n.nx}" cy="${n.ny}" r="28"/><svg x="${n.nx - 20}" y="${n.ny - 20}" width="40" height="40" viewBox="0 0 64 64">${HINH[n.id]}</svg>${TD.den[n.id] ? `<circle cx="${n.nx + 21}" cy="${n.ny - 21}" r="11" fill="#1f9d57" stroke="#fff" stroke-width="2.500"/><path d="M${n.nx + 16} ${n.ny - 21}l4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>` : ''}</g>${nhanGhim(n)}</g>`).join('')}
     ${cuoi ? khach(cuoi.x, cuoi.y - 36, .55) : ''}</svg></div>
-    <div class="dai"><p>Đã đi <b>${soDen()}/${NOI.length}</b> nơi · ${hieu(tongDam())}</p><div class="ve-ds">${NOI.map(n => { const d = TD.den[n.id]; return `<button data-id="${n.id}" class="${d ? 'da' : ''}"><svg viewBox="0 0 64 64">${HINH[n.id]}</svg><span><b>${n.zh}</b><small class="py">${n.py}</small><small>${n.vi}</small><small>${d ? `Đã đi · ${'★'.repeat(d.sao)}` : 'Chưa đi'}</small></span></button>`; }).join('')}</div></div>`);
+    <div class="dai"><p>Đã đi <b>${soDen()}/${NOI.length}</b> nơi · ${hieu(tongDam())}</p><div class="ve-ds">${NOI.map(n => { const d = TD.den[n.id]; return `<button data-id="${n.id}" class="${d ? 'da' : ''}"><img src="${ANH[n.id].nho}" alt="" width="84" height="84" loading="lazy"><span><b>${n.zh}</b><small class="py">${n.py}</small><small>${n.vi}</small></span><em>${d ? '★'.repeat(d.sao) : 'Chưa đi'}</em></button>`; }).join('')}</div></div>`);
   const cuon = o.querySelector('.cuon'), svg = cuon.firstElementChild;
   const co = () => { if (!svg.isConnected) return removeEventListener('resize', co); const w = Math.max(720, Math.min(cuon.clientWidth, cuon.clientHeight * BAN_DO.W / BAN_DO.H)); svg.style.width = w + 'px'; svg.style.height = w * BAN_DO.H / BAN_DO.W + 'px'; };
   co(); addEventListener('resize', co);
@@ -126,16 +127,21 @@ function moBanDo() {
   };
   o.onkeydown = e => { const g = e.target.closest('.ghim'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); moVe(N[g.dataset.id]); } };
 }
+// Nhan ten duoi ghim: chu Han + pinyin tren mot the trang
+function nhanGhim(n) {
+  const w = Math.max(n.zh.length * 25, n.py.length * 9.4) + 20;
+  return `<rect class="nhan-ghim" x="${n.nx - w / 2}" y="${n.ny + 24}" width="${w}" height="51" rx="13"/><text class="chu" x="${n.nx}" y="${n.ny + 49}">${n.zh}</text><text class="py" x="${n.nx}" y="${n.ny + 67}">${n.py}</text>`;
+}
 function moVe(n) {
   const d = TD.den[n.id];
-  const l = lop(`<div class="hop" style="--m:${n.mau}">${anh(n.id, '', HINH[n.id])}<div class="trong"><div class="ten-noi"><span class="zh">${n.zh}</span><div><b>${n.vi}</b><span>${n.py}</span></div>${loa(n.zh)}</div><p>${n.nghia}</p>${d ? `<p><b>Đã đi ngày ${ngayVN(d.luc)}</b> · ${d.dam} dặm ${'★'.repeat(d.sao)}</p>` : ''}<div class="nut-hang"><button class="nut phu" data-x>Để sau</button><button class="nut" data-di>${d ? 'Đi lại lần nữa' : 'Lên tàu'}</button></div></div></div>`);
+  const l = lop(`<div class="hop" style="--m:${n.mau}">${anh(n.id, '', HINH[n.id])}<div class="trong"><div class="ten-noi"><span class="zh">${n.zh}</span><div><b>${n.vi}</b><span>${n.py}</span></div>${loa(n.zh)}</div><p>${chuRu(n.nghia)}</p>${d ? `<p><b>Đã đi ngày ${ngayVN(d.luc)}</b> · ${d.dam} dặm ${'★'.repeat(d.sao)}</p>` : ''}<div class="nut-hang"><button class="nut phu" data-x>Để sau</button><button class="nut" data-di>${d ? 'Đi lại lần nữa' : 'Lên tàu'}</button></div></div></div>`);
   noi(n.zh); l.querySelector('[data-di]').onclick = () => { l.remove(); diTau(n); };
 }
 
 // ---------- di tau ----------
 function diTau(n) {
   const tu = NOI.find(x => x.id === TD.duong[TD.duong.length - 1]);
-  const o = man('tau', canh(true, 160) + `<div class="ve-tau"><div><span class="zh">${tu && tu !== n ? tu.zh : '越南'}</span>${tu && tu !== n ? tu.vi : 'Việt Nam'}</div><i></i><div><span class="zh">${n.zh}</span>${n.vi}</div></div>`);
+  const o = man('tau', canh(true, 160) + `<div class="ve-tau"><div><span class="zh">${tu && tu !== n ? tu.zh : '越南'}</span><small>${tu && tu !== n ? tu.py : 'Yuènán'}</small>${tu && tu !== n ? tu.vi : 'Việt Nam'}</div><i></i><div><span class="zh">${n.zh}</span><small>${n.py}</small>${n.vi}</div></div>`);
   AM.tau(); let xong = false; const t = () => { if (!xong) { xong = true; moNoi(n, 0); } };
   o.onclick = t; setTimeout(() => o.isConnected && t(), it ? 900 : 2700);
 }
@@ -147,8 +153,8 @@ const MON_HINH = '<path fill="#fff" d="M6 30h52c0 16-10 26-26 26S6 46 6 30z"/><p
 function moNoi(n, b) {
   const [mz, mp, mv, mt] = n.mon;
   const trang = [
-    () => `<div class="trang">${anh(n.id, '', HINH[n.id])}<div class="chu"><div class="ten-noi"><span class="zh">${n.zh}</span><div><b>${n.vi}</b><span>${n.py}${n.tinhVi ? ' · ' + n.tinhVi : ''}</span></div>${loa(n.zh)}</div><p>${n.nghia}</p><div class="y">${n.biet.map(x => `<p><b>${x[0]}</b>${x[1]}</p>`).join('')}</div></div></div>`,
-    () => `<div class="trang">${anh('m_' + n.id, '', MON_HINH)}<div class="chu"><div class="ten-noi"><span class="zh">${mz}</span>${loa(mz)}<div><b>${mv}</b><span>${mp}</span></div></div><p>${mt}</p><div class="y"><p><b>Gọi món như người bản địa</b><span class="zh">服务员，我要${mz}！</span><br>Fúwùyuán, wǒ yào ${mp}!<br>Phục vụ ơi, cho mình món này!</p></div></div></div>`,
+    () => `<div class="trang">${anh(n.id, '', HINH[n.id])}<div class="chu"><div class="ten-noi"><span class="zh">${n.zh}</span><div><b>${n.vi}</b><span>${n.py}${n.tinhVi ? ' · ' + chuRu(n.tinhVi) : ''}</span></div>${loa(n.zh)}</div><p>${chuRu(n.nghia)}</p><div class="y">${n.biet.map(x => `<p><b>${chuRu(x[0])}</b>${chuRu(x[1])}</p>`).join('')}</div></div></div>`,
+    () => `<div class="trang">${anh('m_' + n.id, '', MON_HINH)}<div class="chu"><div class="ten-noi"><span class="zh">${mz}</span>${loa(mz)}<div><b>${mv}</b><span>${mp}</span></div></div><p>${chuRu(mt)}</p><div class="y"><p><b>Gọi món như người bản địa</b>${chuCau(`服务员，我要${mz}！`)}${loa(`服务员，我要${mz}！`)}</p></div></div></div>`,
     () => `<div class="trang tu-trang" style="display:block;padding:20px 16px"><h2>Hành lý từ vựng</h2><p style="margin:4px 0 14px">Chạm từng thẻ để nghe. Các từ này sẽ dùng ngay trong thử thách.</p><div class="tu-luoi">${n.tu.map(t => `<button data-tu="${t[0]}"><span class="zh">${t[0]}</span><i>${t[1]}</i><small>${t[2]}</small></button>`).join('')}</div></div>`
   ];
   const o = man('noi', `<div class="buoc"><button class="dong" aria-label="Về bản đồ">✕</button>${buocHtml(b)}</div><div class="than-noi">${trang[b]()}</div><div class="chan">${b ? '<button class="nut phu" data-l>Quay lại</button>' : ''}<button class="nut" data-t>${['Đi ăn thôi!', 'Học từ mới', 'Vào thử thách'][b]}</button></div>`);
@@ -161,7 +167,9 @@ function moNoi(n, b) {
 
 // ---------- thu thach + hoi nhanh ----------
 function khungChoi(n, b, ten, mo) {
-  const o = man('choi', `<div class="buoc"><button class="dong" aria-label="Rời thử thách">✕</button>${buocHtml(b)}</div><div class="buoc" style="padding-top:0"><div style="line-height:1.25"><b>${ten}</b><br><small>${mo}</small></div><div class="vach" style="max-width:260px;margin-left:auto"><i></i></div></div><div class="san"></div>`);
+  const o = man('choi', `<div class="dau-choi"><div class="buoc"><button class="dong" aria-label="Rời thử thách">✕</button>${buocHtml(b)}</div><div class="ten-choi"><div><b>${ten}</b><small>${mo}</small></div><button class="goi" title="Đổi mức gợi ý"></button></div></div><div class="vach"><i></i></div><div class="san-ngoai"><div class="canh-nen">${CANH_NOI(n.id)}</div><div class="san"></div></div>`);
+  const g = o.querySelector('.goi'), veG = () => { document.body.dataset.goi = TD.goi; g.innerHTML = `<span>Gợi ý</span><b>${['Chỉ chữ Hán', 'Có pinyin', 'Pinyin + nghĩa'][TD.goi]}</b>`; };
+  veG(); g.onclick = () => { TD.goi = (TD.goi + 2) % 3; luu(); AM.bam(); veG(); };
   o.style.setProperty('--m', n.mau); o.querySelector('.dong').onclick = () => roiGame(moBanDo); return o;
 }
 function moChoi(n) {
@@ -184,11 +192,11 @@ function moHoi(n, diemChoi) {
   const ve = () => {
     const [h, a, g] = n.hoi[i], zh = /^[^a-zà-ỹ]+$/i.test(h), ds = tron(a.map((x, j) => [x, j]));
     o.querySelector('.vach i').style.width = i / n.hoi.length * 100 + '%';
-    san.innerHTML = `${anh(h.includes(n.mon[0]) || a[0] === n.mon[0] ? 'm_' + n.id : n.id, 'hoi-anh', HINH[n.id])}<div class="de"><p class="${zh ? 'de-zh zh' : 'de-vi'}">${h}</p></div><div class="dap">${ds.map(([x, j]) => `<button data-j="${j}" class="${/[一-龥]/.test(x) ? 'zh' : ''}">${x}</button>`).join('')}</div>`;
+    san.innerHTML = `${anh(h.includes(n.mon[0]) || a[0] === n.mon[0] ? 'm_' + n.id : n.id, 'hoi-anh', HINH[n.id])}<div class="de"><p class="${zh ? 'de-zh' : 'de-vi'}">${zh ? chuCau(h) + loa(h) : chuRu(h)}</p></div><div class="dap">${ds.map(([x, j]) => `<button data-j="${j}" class="${LA_HAN.test(x) ? 'han' : ''}">${/^[一-龥]+$/.test(x) ? chuTu(x) : chuRu(x)}</button>`).join('')}</div>`;
     san.style.setProperty('--m', n.mau);
     san.onclick = e => {
       const b = e.target.closest('[data-j]'); if (!b) return; san.onclick = null; const ok = b.dataset.j === '0'; if (ok) d++; else b.classList.add('sai');
-      san.querySelector('[data-j="0"]').classList.add('dung'); phan(o, ok, ok ? g : `Đáp án: <b>${a[0]}</b>. ${g}`, () => { ++i < n.hoi.length ? ve() : ketThuc(n, diemChoi * .65 + d / n.hoi.length * .35); }, zh ? h : '');
+      san.querySelector('[data-j="0"]').classList.add('dung'); phan(o, ok, ok ? chuRu(g) : `Đáp án: <b>${chuRu(a[0])}</b>. ${chuRu(g)}`, () => { ++i < n.hoi.length ? ve() : ketThuc(n, diemChoi * .65 + d / n.hoi.length * .35); }, zh ? h : '');
     };
   };
   ve();

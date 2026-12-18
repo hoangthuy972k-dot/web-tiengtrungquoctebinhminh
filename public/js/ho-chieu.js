@@ -251,9 +251,117 @@ const HINH = {
   gz: '<path fill="none" stroke="#e08a00" stroke-width="3" d="M24 60c8-18 8-26 0-42M40 60c-8-18-8-26 0-42M24 18h16M27 26h10M29 34h6M29 42h6M27 50h10"/><path stroke="#e08a00" stroke-width="3" d="M32 18V3"/><ellipse cx="32" cy="18" rx="9" ry="3" fill="#ffc457"/><ellipse cx="32" cy="60" rx="10" ry="3" fill="#b86f00"/>'
 };
 
-const ANH = {"bj":{"src":"/images/ho-chieu/bj.jpg","alt":"Trường Thành uốn lượn trên núi","tg":"Jakub Hałun","gp":"CC BY-SA 3.0","trang":"https://commons.wikimedia.org/wiki/File:20090529_Great_Wall_8125.jpg"},"sh":{"src":"/images/ho-chieu/sh.jpg","alt":"Phố Đông Thượng Hải rực sáng ban đêm","tg":"Larry Qian","gp":"CC0","trang":"https://commons.wikimedia.org/wiki/File:Shanghai_Lujiazui_night_skyline_2017_-_Flickr.jpg"},"xa":{"src":"/images/ho-chieu/xa.jpg","alt":"Tượng chiến binh và ngựa đất nung","tg":"Gary Lee Todd, Ph.D.","gp":"CC0","trang":"https://commons.wikimedia.org/wiki/File:Qin_Terracotta_Army,_Pit_1_10.jpg"},"cd":{"src":"/images/ho-chieu/cd.jpg","alt":"Gấu trúc đang ăn trúc","tg":"Chen Wu","gp":"CC BY 2.0","trang":"https://commons.wikimedia.org/wiki/File:Giant_Panda_Eating.jpg"},"cq":{"src":"/images/ho-chieu/cq.jpg","alt":"Tàu điện chạy xuyên toà chung cư ở ga Lý Tử Bá","tg":"David290","gp":"CC BY-SA 4.0","trang":"https://commons.wikimedia.org/wiki/File:%E6%9D%8E%E5%AD%90%E5%9D%9D%E7%AB%99%E8%BD%BB%E8%BD%A8%E7%A9%BF%E6%A5%BC_0023.png"},"hz":{"src":"/images/ho-chieu/hz.jpg","alt":"Tháp Lôi Phong bên Tây Hồ","tg":"Windmemories","gp":"CC BY-SA 4.0","trang":"https://commons.wikimedia.org/wiki/File:20100719_Leifeng_Pagoda_and_West_Lake.jpg"},"gl":{"src":"/images/ho-chieu/gl.jpg","alt":"Núi đá và bè trên sông Li","tg":"Flora-Victoria","gp":"CC0","trang":"https://commons.wikimedia.org/wiki/File:Li_River_cruise_from_Guilin_to_Yangshuo.JPG"},"yn":{"src":"/images/ho-chieu/yn.jpg","alt":"Guồng nước ở cổ thành Lệ Giang","tg":"CEphoto, Uwe Aranas","gp":"CC BY-SA 3.0","trang":"https://commons.wikimedia.org/wiki/File:Lijiang_Yunnan_Old-town-02.jpg"},"hb":{"src":"/images/ho-chieu/hb.jpg","alt":"Lâu đài băng thắp đèn","tg":"Rincewind42","gp":"CC BY 2.0","trang":"https://commons.wikimedia.org/wiki/File:Snow_and_Ice_World_festival_in_Harbin,_China_(3238519038).jpg"},"gz":{"src":"/images/ho-chieu/gz.jpg","alt":"Tháp Quảng Châu","tg":"Tim Wu","gp":"CC BY-SA 4.0","trang":"https://commons.wikimedia.org/wiki/File:Canton_Tower_20220626_(cropped).jpg"},"m_bj":{"src":"/images/ho-chieu/m_bj.jpg","alt":"Vịt quay thái lát","tg":"Mr Wabu","gp":"CC BY-SA 2.0","trang":"https://commons.wikimedia.org/wiki/File:Peking_duck_by_Mr_Wabu_in_Beijing.jpg"},"m_sh":{"src":"/images/ho-chieu/m_sh.jpg","alt":"Lồng tiểu long bao","tg":"Maksym Kozlenko","gp":"CC BY-SA 4.0","trang":"https://commons.wikimedia.org/wiki/File:2019-02-22_Xiaolongbao_in_%22Taste_Of_Shanghai%22_restaurant,_Sydney,_Australia.jpg"},"m_xa":{"src":"/images/ho-chieu/m_xa.jpg","alt":"Bánh kẹp thịt Tây An","tg":"Francesc Fort","gp":"CC BY-SA 4.0","trang":"https://commons.wikimedia.org/wiki/File:Yummy_Lanzhou_-_Roujiamo.jpg"},"m_cd":{"src":"/images/ho-chieu/m_cd.jpg","alt":"Đậu phụ Tứ Xuyên sốt cay","tg":"Sichuanfoodlover","gp":"CC BY-SA 4.0","trang":"https://commons.wikimedia.org/wiki/File:Authentic_Mapo_Tofu.jpg"},"m_cq":{"src":"/images/ho-chieu/m_cq.jpg","alt":"Nồi lẩu cay hai ngăn","tg":"Akira CA","gp":"CC0","trang":"https://commons.wikimedia.org/wiki/File:Yuanyang_Chongqing_Hotpot_Box_Hill.jpg"},"m_hz":{"src":"/images/ho-chieu/m_hz.jpg","alt":"Thịt Đông Pha trong thố đất","tg":"Pauloleong2002","gp":"CC BY-SA 4.0","trang":"https://commons.wikimedia.org/wiki/File:Dongpo_pork_(a_Hangzhou_dish).jpg"},"m_gl":{"src":"/images/ho-chieu/m_gl.jpg","alt":"Bát bún gạo Quế Lâm","tg":"Flickr user gigijin","gp":"CC BY-SA 2.0","trang":"https://commons.wikimedia.org/wiki/File:%E6%A1%82%E6%9E%97%E7%B1%B3%E7%B2%89(Guilin_Rice_Noodle_).jpg"},"m_yn":{"src":"/images/ho-chieu/m_yn.jpg","alt":"Bát bún qua cầu","tg":"鹿苑","gp":"CC BY-SA 4.0","trang":"https://commons.wikimedia.org/wiki/File:Crossing_Bridge_Rice-noodles_in_Xiangqi_Yuan,_Mengzi_5.jpg"},"m_hb":{"src":"/images/ho-chieu/m_hb.jpg","alt":"Đĩa thịt chiên chua ngọt","tg":"CYAN","gp":"CC BY-SA 4.0","trang":"https://commons.wikimedia.org/wiki/File:Guobaorou_a0.jpg"},"m_gz":{"src":"/images/ho-chieu/m_gz.jpg","alt":"Lồng há cảo tôm","tg":"N509FZ","gp":"CC BY-SA 4.0","trang":"https://commons.wikimedia.org/wiki/File:Har_Gow_at_Canal_Luna_restaurant,_InterContinental_Guangzhou_Exhibition_Center_(20180923125523).jpg"}};
+const ANH = {"bj":{"nho":"/images/ho-chieu/nho/bj.jpg","src":"/images/ho-chieu/bj.jpg","alt":"Trường Thành uốn lượn trên núi","tg":"Jakub Hałun","gp":"CC BY-SA 3.0","trang":"https://commons.wikimedia.org/wiki/File:20090529_Great_Wall_8125.jpg"},"sh":{"nho":"/images/ho-chieu/nho/sh.jpg","src":"/images/ho-chieu/sh.jpg","alt":"Phố Đông Thượng Hải rực sáng ban đêm","tg":"Larry Qian","gp":"CC0","trang":"https://commons.wikimedia.org/wiki/File:Shanghai_Lujiazui_night_skyline_2017_-_Flickr.jpg"},"xa":{"nho":"/images/ho-chieu/nho/xa.jpg","src":"/images/ho-chieu/xa.jpg","alt":"Tượng chiến binh và ngựa đất nung","tg":"Gary Lee Todd, Ph.D.","gp":"CC0","trang":"https://commons.wikimedia.org/wiki/File:Qin_Terracotta_Army,_Pit_1_10.jpg"},"cd":{"nho":"/images/ho-chieu/nho/cd.jpg","src":"/images/ho-chieu/cd.jpg","alt":"Gấu trúc đang ăn trúc","tg":"Chen Wu","gp":"CC BY 2.0","trang":"https://commons.wikimedia.org/wiki/File:Giant_Panda_Eating.jpg"},"cq":{"nho":"/images/ho-chieu/nho/cq.jpg","src":"/images/ho-chieu/cq.jpg","alt":"Tàu điện chạy xuyên toà chung cư ở ga Lý Tử Bá","tg":"David290","gp":"CC BY-SA 4.0","trang":"https://commons.wikimedia.org/wiki/File:%E6%9D%8E%E5%AD%90%E5%9D%9D%E7%AB%99%E8%BD%BB%E8%BD%A8%E7%A9%BF%E6%A5%BC_0023.png"},"hz":{"nho":"/images/ho-chieu/nho/hz.jpg","src":"/images/ho-chieu/hz.jpg","alt":"Tháp Lôi Phong bên Tây Hồ","tg":"Windmemories","gp":"CC BY-SA 4.0","trang":"https://commons.wikimedia.org/wiki/File:20100719_Leifeng_Pagoda_and_West_Lake.jpg"},"gl":{"nho":"/images/ho-chieu/nho/gl.jpg","src":"/images/ho-chieu/gl.jpg","alt":"Núi đá và bè trên sông Li","tg":"Flora-Victoria","gp":"CC0","trang":"https://commons.wikimedia.org/wiki/File:Li_River_cruise_from_Guilin_to_Yangshuo.JPG"},"yn":{"nho":"/images/ho-chieu/nho/yn.jpg","src":"/images/ho-chieu/yn.jpg","alt":"Guồng nước ở cổ thành Lệ Giang","tg":"CEphoto, Uwe Aranas","gp":"CC BY-SA 3.0","trang":"https://commons.wikimedia.org/wiki/File:Lijiang_Yunnan_Old-town-02.jpg"},"hb":{"nho":"/images/ho-chieu/nho/hb.jpg","src":"/images/ho-chieu/hb.jpg","alt":"Lâu đài băng thắp đèn","tg":"Rincewind42","gp":"CC BY 2.0","trang":"https://commons.wikimedia.org/wiki/File:Snow_and_Ice_World_festival_in_Harbin,_China_(3238519038).jpg"},"gz":{"nho":"/images/ho-chieu/nho/gz.jpg","src":"/images/ho-chieu/gz.jpg","alt":"Tháp Quảng Châu","tg":"Tim Wu","gp":"CC BY-SA 4.0","trang":"https://commons.wikimedia.org/wiki/File:Canton_Tower_20220626_(cropped).jpg"},"m_bj":{"nho":"/images/ho-chieu/nho/m_bj.jpg","src":"/images/ho-chieu/m_bj.jpg","alt":"Vịt quay thái lát","tg":"Mr Wabu","gp":"CC BY-SA 2.0","trang":"https://commons.wikimedia.org/wiki/File:Peking_duck_by_Mr_Wabu_in_Beijing.jpg"},"m_sh":{"nho":"/images/ho-chieu/nho/m_sh.jpg","src":"/images/ho-chieu/m_sh.jpg","alt":"Lồng tiểu long bao","tg":"Maksym Kozlenko","gp":"CC BY-SA 4.0","trang":"https://commons.wikimedia.org/wiki/File:2019-02-22_Xiaolongbao_in_%22Taste_Of_Shanghai%22_restaurant,_Sydney,_Australia.jpg"},"m_xa":{"nho":"/images/ho-chieu/nho/m_xa.jpg","src":"/images/ho-chieu/m_xa.jpg","alt":"Bánh kẹp thịt Tây An","tg":"Francesc Fort","gp":"CC BY-SA 4.0","trang":"https://commons.wikimedia.org/wiki/File:Yummy_Lanzhou_-_Roujiamo.jpg"},"m_cd":{"nho":"/images/ho-chieu/nho/m_cd.jpg","src":"/images/ho-chieu/m_cd.jpg","alt":"Đậu phụ Tứ Xuyên sốt cay","tg":"Sichuanfoodlover","gp":"CC BY-SA 4.0","trang":"https://commons.wikimedia.org/wiki/File:Authentic_Mapo_Tofu.jpg"},"m_cq":{"nho":"/images/ho-chieu/nho/m_cq.jpg","src":"/images/ho-chieu/m_cq.jpg","alt":"Nồi lẩu cay hai ngăn","tg":"Akira CA","gp":"CC0","trang":"https://commons.wikimedia.org/wiki/File:Yuanyang_Chongqing_Hotpot_Box_Hill.jpg"},"m_hz":{"nho":"/images/ho-chieu/nho/m_hz.jpg","src":"/images/ho-chieu/m_hz.jpg","alt":"Thịt Đông Pha trong thố đất","tg":"Pauloleong2002","gp":"CC BY-SA 4.0","trang":"https://commons.wikimedia.org/wiki/File:Dongpo_pork_(a_Hangzhou_dish).jpg"},"m_gl":{"nho":"/images/ho-chieu/nho/m_gl.jpg","src":"/images/ho-chieu/m_gl.jpg","alt":"Bát bún gạo Quế Lâm","tg":"Flickr user gigijin","gp":"CC BY-SA 2.0","trang":"https://commons.wikimedia.org/wiki/File:%E6%A1%82%E6%9E%97%E7%B1%B3%E7%B2%89(Guilin_Rice_Noodle_).jpg"},"m_yn":{"nho":"/images/ho-chieu/nho/m_yn.jpg","src":"/images/ho-chieu/m_yn.jpg","alt":"Bát bún qua cầu","tg":"鹿苑","gp":"CC BY-SA 4.0","trang":"https://commons.wikimedia.org/wiki/File:Crossing_Bridge_Rice-noodles_in_Xiangqi_Yuan,_Mengzi_5.jpg"},"m_hb":{"nho":"/images/ho-chieu/nho/m_hb.jpg","src":"/images/ho-chieu/m_hb.jpg","alt":"Đĩa thịt chiên chua ngọt","tg":"CYAN","gp":"CC BY-SA 4.0","trang":"https://commons.wikimedia.org/wiki/File:Guobaorou_a0.jpg"},"m_gz":{"nho":"/images/ho-chieu/nho/m_gz.jpg","src":"/images/ho-chieu/m_gz.jpg","alt":"Lồng há cảo tôm","tg":"N509FZ","gp":"CC BY-SA 4.0","trang":"https://commons.wikimedia.org/wiki/File:Har_Gow_at_Canal_Luna_restaurant,_InterContinental_Guangzhou_Exhibition_Center_(20180923125523).jpg"}};
+// ============ TU DIEN NHO: moi tu trong game -> [pinyin, nghia trong ngu canh]. dung.js bao neu con chu chua co phien am. ============
+// Cat cau theo tu dai nhat, nen cum can nghia rieng thi ghi ca cum (vd 一把剑). Nghia '' = khong ghi gi ben duoi.
+const TU = {
+  我: ['wǒ', 'mình'], 我们: ['wǒmen', 'chúng mình'], 我的: ['wǒ de', 'của ta'], 想: ['xiǎng', 'muốn'], 去: ['qù', 'đi đến'], 坐: ['zuò', 'đi (tàu)'], 很长: ['hěn cháng', 'rất dài'], 很高: ['hěn gāo', 'rất cao'], 也: ['yě', 'cũng'], 不到: ['bú dào', 'chưa đến'], 非: ['fēi', 'không phải'], 好汉: ['hǎohàn', 'hảo hán'],
+  往: ['wǎng', 'về phía'], 东: ['dōng', 'đông'], 西: ['xī', 'tây'], 南: ['nán', 'nam'], 北: ['běi', 'bắc'], 一站: ['yí zhàn', '1 ga'], 两站: ['liǎng zhàn', '2 ga'], 三站: ['sān zhàn', '3 ga'], 先: ['xiān', 'trước tiên'], 再: ['zài', 'rồi'], 回: ['huí', 'quay lại'], 人民广场: ['Rénmín Guǎngchǎng', 'Q. trường Nhân dân'], 然后: ['ránhòu', 'sau đó'],
+  在哪儿: ['zài nǎr', 'ở đâu'], 没有: ['méiyǒu', 'không có'], 怎么: ['zěnme', 'làm sao'], 拿: ['ná', 'cầm'], 东西: ['dōngxi', 'đồ vật'], 不能: ['bù néng', 'không thể'], 走路: ['zǒulù', 'đi bộ'], 请: ['qǐng', 'xin'], 给我: ['gěi wǒ', 'cho ta'], 一把剑: ['yì bǎ jiàn', 'một thanh kiếm'], 真冷啊: ['zhēn lěng a', 'lạnh quá'], 好朋友: ['hǎo péngyou', 'bạn thân'], 是: ['shì', 'là'], 一匹马: ['yì pǐ mǎ', 'một con ngựa'],
+  要: ['yào', 'muốn'], 米饭: ['mǐfàn', 'cơm'], 椅子: ['yǐzi', 'cái ghế'], 苹果: ['píngguǒ', 'quả táo'], 面条: ['miàntiáo', 'mì sợi'], 手机: ['shǒujī', 'điện thoại'], 书: ['shū', 'sách'], 牛奶: ['niúnǎi', 'sữa'], 茶: ['chá', 'trà'], 衣服: ['yīfu', 'quần áo'], 猫: ['māo', 'mèo'], 电脑: ['diànnǎo', 'máy tính'], 鸟: ['niǎo', 'chim'], 狗: ['gǒu', 'chó'], 杯子: ['bēizi', 'cái cốc'],
+  我要: ['wǒ yào', 'mình muốn'], 两块: ['liǎng kuài', '2 miếng'], 一块: ['yí kuài', '1 miếng'], 和: ['hé', 'và'], 一条: ['yì tiáo', '1 con'], 三个: ['sān gè', '3 quả'], 一棵: ['yì kē', '1 cây'], 不吃: ['bù chī', 'không ăn'], 来: ['lái', 'cho mình'], 两个: ['liǎng gè', '2 củ'], 一个: ['yí gè', '1 quả'], 四片: ['sì piàn', '4 lát'], 不要: ['bú yào', 'không lấy'],
+  绿茶: ['lǜchá', 'trà xanh'], 怕热: ['pà rè', 'sợ nóng'], 用: ['yòng', 'dùng'], 八十度: ['bāshí dù', '80 độ'], 七十五度: ['qīshíwǔ dù', '75 độ'], 的: ['de', ''], 放: ['fàng', 'cho vào'], 三克: ['sān kè', '3 gam'], 一克: ['yí kè', '1 gam'], 等: ['děng', 'đợi'], 两分钟: ['liǎng fēnzhōng', '2 phút'], 一分钟: ['yì fēnzhōng', '1 phút'], 小朋友: ['xiǎopéngyǒu', 'bạn nhỏ'], 喝: ['hē', 'uống'], 淡茶: ['dànchá', 'trà loãng'], 就好: ['jiù hǎo', 'là được'], 跟: ['gēn', 'với'], 第一杯: ['dì yī bēi', 'chén thứ nhất'], 一样: ['yíyàng', 'giống nhau'], 可是: ['kěshì', 'nhưng'], 多放: ['duō fàng', 'cho thêm'], 多等: ['duō děng', 'đợi thêm'], 时间: ['shíjiān', 'thời gian'],
+  左: ['zuǒ', 'trái'], 右: ['yòu', 'phải'], 前: ['qián', 'trước'], 走: ['zǒu', 'đi'], 一直: ['yìzhí', 'cứ thẳng'], 有: ['yǒu', 'có'], 都: ['dōu', 'đều'], 水牛: ['shuǐniú', 'con trâu'], 在过河: ['zài guò hé', 'đang qua sông'], 等一下: ['děng yíxià', 'đợi một chút'],
+  十块钱: ['shí kuài qián', '10 tệ'], 八块钱: ['bā kuài qián', '8 tệ'], 一把: ['yì bǎ', '1 bó'], 两把: ['liǎng bǎ', '2 bó'], 三把: ['sān bǎ', '3 bó'], 这种: ['zhè zhǒng', 'loại này'], 一朵: ['yì duǒ', '1 bông'], 四朵: ['sì duǒ', '4 bông'], 买: ['mǎi', 'mua'], 十五块: ['shíwǔ kuài', '15 tệ'], 六块: ['liù kuài', '6 tệ'], 五十块: ['wǔshí kuài', '50 tệ'], 四块: ['sì kuài', '4 tệ'], 白花: ['bái huā', 'hoa trắng'], 一共: ['yígòng', 'tổng cộng'], 多少钱: ['duōshao qián', 'bao nhiêu tiền'], 今天: ['jīntiān', 'hôm nay'], 便宜: ['piányi', 'rẻ hơn'],
+  北京人: ['Běijīng rén', 'người Bắc Kinh'], 请你: ['qǐng nǐ', 'mời em'], 吃: ['chī', 'ăn'], 什么: ['shénme', 'gì'], 在: ['zài', 'ở'], 中国: ['Zhōngguó', 'Trung Quốc'], 哪边: ['nǎ biān', 'phía nào'], 东边: ['dōngbian', 'phía đông'], 西边: ['xībian', 'phía tây'], 北边: ['běibian', 'phía bắc'], 中间: ['zhōngjiān', 'ở giữa'], 最喜欢: ['zuì xǐhuan', 'thích nhất'], 的时候: ['de shíhou', 'lúc'], 很多人: ['hěn duō rén', 'nhiều người'], 说: ['shuō', 'nói'], 太: ['tài', 'quá'], 了: ['le', ''], 远: ['yuǎn', 'xa'], 龙井: ['Lóngjǐng', 'Long Tỉnh'], 一种: ['yì zhǒng', 'một loại'], 水果: ['shuǐguǒ', 'hoa quả'], 冬天: ['dōngtiān', 'mùa đông'], 怎么样: ['zěnmeyàng', 'thế nào'], 很冷: ['hěn lěng', 'rất lạnh'], 很热: ['hěn rè', 'rất nóng'], 不冷不热: ['bù lěng bú rè', 'không lạnh không nóng'], 常常: ['chángcháng', 'thường'], 下雨: ['xià yǔ', 'có mưa'], 早上: ['zǎoshang', 'buổi sáng'], 晚上: ['wǎnshang', 'buổi tối'], 半夜: ['bànyè', 'nửa đêm'], 下午五点: ['xiàwǔ wǔ diǎn', '5 giờ chiều'], 为什么: ['wèishénme', 'vì sao'], 叫: ['jiào', 'gọi là'], 小蛮腰: ['xiǎo mányāo', 'eo thon'], 服务员: ['fúwùyuán', 'phục vụ ơi'], 越南: ['Yuènán', 'Việt Nam'],
+  上海中心: ['Shànghǎi Zhōngxīn', 'Tháp Thượng Hải'], 外滩: ['Wàitān', 'Bến Thượng Hải'], 长安: ["Cháng'ān", 'Trường An'], 兵马俑: ['bīngmǎyǒng', 'tượng binh mã'], 兵: ['bīng', 'lính'], 俑: ['yǒng', 'tượng chôn theo'], 大熊猫: ['dàxióngmāo', 'gấu trúc lớn'], 天府之国: ['tiānfǔ zhī guó', 'xứ sở trời cho'], 李子坝: ['Lǐzǐbà', 'ga Lý Tử Bá'], 长江: ['Cháng Jiāng', 'Trường Giang'], 上有天堂: ['shàng yǒu tiāntáng', 'trên có thiên đường'], 下有苏杭: ['xià yǒu Sū Háng', 'dưới có Tô Hàng'], 龙井茶: ['lóngjǐngchá', 'trà Long Tỉnh'], 苏东坡: ['Sū Dōngpō', 'Tô Đông Pha'], 苏: ['Sū', 'Tô Châu'], 杭: ['Háng', 'Hàng Châu'], 桂: ['guì', 'cây quế'], 林: ['lín', 'rừng'], 桂林山水甲天下: ['Guìlín shānshuǐ jiǎ tiānxià', 'non nước Quế Lâm nhất thiên hạ'], 甲: ['jiǎ', 'đứng đầu'], 昆明: ['Kūnmíng', 'Côn Minh'], 丽江古城: ['Lìjiāng gǔchéng', 'cổ thành Lệ Giang'], 过桥: ['guò qiáo', 'qua cầu'], 云: ['yún', 'mây'], 松花江: ['Sōnghuā Jiāng', 'sông Tùng Hoa'], 冰城: ['bīngchéng', 'thành phố băng'], 春城: ['chūnchéng', 'thành phố mùa xuân'], 山城: ['shānchéng', 'thành phố núi'], 羊城: ['yángchéng', 'thành phố dê'],
+  春: ['chūn', 'mùa xuân'], 麻: ['má', 'tê'], 腰: ['yāo', 'eo'], 羊: ['yáng', 'dê'], 早: ['zǎo', 'sớm'], 山: ['shān', 'núi'], 城: ['chéng', 'thành phố'], 重: ['chóng', 'hai lần'], 庆: ['qìng', 'mừng vui'], 上: ['shàng', 'lên'], 海: ['hǎi', 'biển'], 安: ['ān', 'bình yên'], 京: ['jīng', 'kinh đô'], 喝早茶: ['hē zǎochá', 'uống trà sáng'], 元: ['yuán', 'tệ'], 地铁: ['dìtiě', 'tàu điện ngầm'], 停: ['tíng', 'dừng'], 玫瑰: ['méigui', 'hoa hồng'], 花: ['huā', 'hoa'], 石头: ['shítou', 'đá'], 肠粉: ['chángfěn', 'bánh cuốn'], 蛋挞: ['dàntà', 'tart trứng'],
+  漓江: ['Lí Jiāng', 'sông Li'], 丽江: ['Lìjiāng', 'Lệ Giang'], 广州塔: ['Guǎngzhōu Tǎ', 'Tháp Quảng Châu'], 冰雪大世界: ['Bīngxuě Dàshìjiè', 'Thế giới băng tuyết'], 陕西: ['Shǎnxī', 'Thiểm Tây'], 四川: ['Sìchuān', 'Tứ Xuyên'], 浙江: ['Zhèjiāng', 'Chiết Giang'], 广西: ['Guǎngxī', 'Quảng Tây'], 黑龙江: ['Hēilóngjiāng', 'Hắc Long Giang'], 广东: ['Guǎngdōng', 'Quảng Đông']
+};
+for (const n of NOI) {
+  const them = (w, py, vi) => { if (!TU[w] && !/…/.test(w)) TU[w] = [py, vi]; };
+  them(n.zh, n.py, n.vi); them(n.mon[0], n.mon[1], n.mon[2]); n.tu.forEach(t => them(...t));
+}
+const DAI_NHAT = Math.max(...Object.keys(TU).map(w => w.length)), LA_HAN = /[一-龥]/;
+// Cat chuoi (co the lan tieng Viet) thanh [{ w, py, vi } | { chu }]
+function tach(s) {
+  const ra = []; let i = 0;
+  while (i < s.length) {
+    if (!LA_HAN.test(s[i])) { let j = i; while (j < s.length && !LA_HAN.test(s[j])) j++; ra.push({ chu: s.slice(i, j) }); i = j; continue; }
+    let d = Math.min(DAI_NHAT, s.length - i); while (d > 1 && !TU[s.substr(i, d)]) d--;
+    const w = s.substr(i, d), t = TU[w]; ra.push({ w, py: t ? t[0] : '', vi: t ? t[1] : '', la: !t }); i += d;
+  }
+  return ra;
+}
+const oTu = (w, py, vi, them = '') => `<span class="tt"${them}><i class="py">${py || '&nbsp;'}</i><span class="zh">${w}</span><small class="ng">${vi || '&nbsp;'}</small></span>`;
+// 1 tu: pinyin / chu / nghia (tu ghep chua co trong tu dien thi noi cac phan)
+function chuTu(w) { const a = tach(w); return TU[w] ? oTu(w, ...TU[w]) : oTu(w, a.map(x => x.py || x.chu || '').join(' '), a.map(x => x.vi || '').filter(Boolean).join(' ')); }
+// Ca cau chu Han: moi tu 1 cot, cham de nghe rieng tu do. Dau cau dinh vao tu dung truoc (hoac mo ngoac dinh tu sau).
+function chuCau(s) {
+  const a = tach(s), cot = []; let mo = '';
+  a.forEach(x => { if (x.w) { cot.push({ ...x, hien: mo + x.w }); mo = ''; } else { const m = x.chu.match(/^([^“(]*)([“(]?)$/), dau = m ? m[1] : x.chu; if (cot.length) cot[cot.length - 1].hien += dau; else mo += dau; if (m) mo += m[2]; } });
+  return `<span class="cau">${cot.map(c => oTu(c.hien, c.py, c.vi, ` data-noi="${c.w}"`)).join('')}</span>`;
+}
+// Chu Han nam trong cau tieng Viet: pinyin nho tren dau chu
+const chuRu = s => tach(s).map(x => x.w ? `<ruby class="zh">${x.w}<rt>${x.py}</rt></ruby>` : x.chu).join('');
+
+// ============ BOI CANH VE TAY cho man thu thach cua tung noi (SVG 1200x700, neo day). Hai ben trai/phai thay tren may tinh. ============
+const CANH_NOI = (() => {
+  const rd = s => () => (s = s * 16807 % 2147483647) / 2147483647;
+  const nen = (id, a, b, c) => `<defs><linearGradient id="nen-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs><path fill="url(#nen-${id})" d="M0 0h1200v700H0z"/>`;
+  // day doi mem: y = chan, h = cao, n = so ngon, lech theo hat giong
+  const doi = (m, y, h, n, hat) => { const r = rd(hat), b = 1200 / n; let d = `M0 700V${y}`; for (let i = 0; i < n; i++) { const c = h * (.5 + r() * .5); d += `Q${(i + .5) * b} ${y - c * 2} ${(i + 1) * b} ${y - r() * 12}`; } return `<path fill="${m}" d="${d}V700z"/>`; };
+  const may = (x, y, s = 1, o = .8) => `<path transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity="${o}" d="M0 30c-22 0-22-28 2-28C8-20 46-22 54 0c14-12 40-4 38 14 20 0 20 16 0 16z"/>`;
+  const hinh = (id, x, y, w) => `<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 0 64 64">${HINH[id]}</svg>`;
+  const boc = s => `<svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${s}</svg>`;
+  const tre = (x, w, m, r) => { let s = ''; for (let y = 700; y > -40; y -= 92) s += `<rect x="${x}" y="${y - 88}" width="${w}" height="86" rx="${w / 5}" fill="${m}"/><path d="M${x + w * .25} ${y - 80}v70" stroke="#ffffff55" stroke-width="${w / 7}" stroke-linecap="round"/>`; for (let i = 0; i < 5; i++) { const y = 60 + r() * 480, k = r() > .5 ? 1 : -1; s += `<path transform="translate(${x + w / 2} ${y}) scale(${k} 1)" fill="${m}" d="M0 0q40-34 92-24Q50 10 0 0zM0 4q30 10 60 48Q10 50 0 4z"/>`; } return s; };
+  const longDen = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path stroke="#f5c451" stroke-width="3" d="M0-90V0"/><path fill="#f5c451" d="M-14-2h28v8h-28zM-14 52h28v8h-28z"/><ellipse cy="29" rx="36" ry="26" fill="#e23b2e"/><path d="M-14 6q-14 23 0 46M14 6q14 23 0 46M0 4v50" stroke="#ff8f6b" stroke-width="3" fill="none"/><path stroke="#f5c451" stroke-width="3" d="M-6 60v22M0 60v28M6 60v22"/></g>`;
+  const tuyet = (n, hat) => { const r = rd(hat); return `<g fill="#fff">${Array.from({ length: n }, () => `<circle cx="${r() * 1200 | 0}" cy="${r() * 560 | 0}" r="${(1.5 + r() * 3.5).toFixed(1)}" opacity="${(.4 + r() * .6).toFixed(2)}"/>`).join('')}</g>`; };
+  const C = {
+    bj: () => {
+      const W = 'M-20 470C90 380 170 360 270 430S470 520 600 470 830 360 930 410 1110 450 1230 330';
+      const thap = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path fill="#d3ab7c" d="M-34-60h68V50h-68z"/><path fill="#b98a5c" d="M-42-78h16v14h14v-14h24v14h14v-14h16v24h-84z"/><path fill="#7c5636" d="M-10 50V10a10 10 0 0 1 20 0v40zM-24-36h12v14h-12zM12-36h12v14H12z"/></g>`;
+      return nen('bj', '#ffd9b3', '#fff0d6', '#f5e6c4') + '<circle cx="880" cy="170" r="72" fill="#ff9e6d" opacity=".75"/>' + may(150, 110, 1.4) + may(980, 80, 1.1) + may(520, 70, .9, .6) + doi('#c9d3ad', 450, 130, 5, 7) + doi('#a6c193', 500, 90, 6, 21)
+        + `<path d="${W}" fill="none" stroke="#b98a5c" stroke-width="44"/><path d="${W}" transform="translate(0 -24)" fill="none" stroke="#d3ab7c" stroke-width="13" stroke-dasharray="16 12"/><path d="${W}" transform="translate(0 4)" fill="none" stroke="#d3ab7c" stroke-width="26"/>` + thap(160, 378, 1.15) + thap(1010, 420, 1.2) + thap(600, 462, .8) + doi('#7fa972', 590, 70, 5, 5) + doi('#5f9160', 660, 60, 7, 33);
+    },
+    sh: () => {
+      const r = rd(11), nha = (m, lo, hi, w, cua) => { let s = ''; for (let x = -10; x < 1200; x += w + 6) { const h = lo + r() * (hi - lo); s += `<rect x="${x}" y="${640 - h}" width="${w}" height="${h + 60}" rx="4" fill="${m}"/>`; if (cua) for (let y = 652 - h; y < 620; y += 22) for (let k = 10; k < w - 10; k += 16) if (r() > .5) s += `<rect x="${x + k}" y="${y}" width="7" height="10" fill="#ffdf8e" opacity=".8"/>`; } return s; };
+      return nen('sh', '#34266f', '#8a5bb8', '#f3a58f') + tuyet(40, 3).replace(/#fff/, '#ffeec2') + '<circle cx="960" cy="130" r="46" fill="#ffe9b8"/>' + nha('#7a55ae', 120, 300, 58) + nha('#4c3488', 70, 230, 70, 1) + hinh('sh', 20, 250, 400) + hinh('sh', 1020, 420, 200) + '<path fill="#2c1f5e" d="M0 636h1200v64H0z"/><path stroke="#f3a58f" stroke-width="4" stroke-linecap="round" opacity=".6" d="M60 660h120M300 676h90M520 658h150M820 674h110M1010 660h130"/>';
+    },
+    xa: () => {
+      let s = nen('xa', '#f3d7a5', '#e6b97c', '#b97f4c') + '<path fill="#c98f58" d="M0 250h1200v450H0z"/>';
+      [[258, 96, 0], [350, 130, 48], [470, 180, 0]].forEach(([y, w, l], h) => { s += `<path fill="${['#b67c48', '#a36b3c', '#8c5931'][h]}" d="M0 ${y + w * .82}h1200V700H0z"/>`; for (let x = -40 + l; x < 1200; x += w * 1.02) s += hinh('xa', x, y - w * .1, w); });
+      return s + '<path fill="#6f4425" d="M0 655h1200v45H0z"/><path fill="#7d4f2c" d="M0 0h1200v34H0zM70 0h26v250H70zM1104 0h26v250h-26z"/>';
+    },
+    cd: () => { const r = rd(17); let s = nen('cd', '#e9f7d8', '#c9ebbd', '#8fcf8c') + '<circle cx="600" cy="150" r="120" fill="#fffbe0" opacity=".7"/>' + doi('#a9dba0', 520, 90, 4, 3); [30, 300, 860, 1130].forEach(x => { s += `<g opacity=".45">${tre(x, 22, '#79bd74', r)}</g>`; }); [90, 190, 975, 1060].forEach(x => { s += tre(x, 34, '#4da25c', r); }); return s + doi('#5aa962', 660, 40, 9, 4) + hinh('cd', 40, 520, 170) + hinh('cd', 1010, 545, 140); },
+    cq: () => {
+      const r = rd(29), tang = (m, y, h, n, hat) => { let s = doi(m, y, h, n, hat); for (let i = 0; i < 46; i++) s += `<rect x="${r() * 1190 | 0}" y="${y + r() * 100 - 10 | 0}" width="9" height="12" rx="2" fill="${r() > .3 ? '#ffd47a' : '#ff9d6b'}" opacity=".9"/>`; return s; };
+      return nen('cq', '#3a1731', '#8e2f35', '#e3703e') + '<circle cx="930" cy="140" r="50" fill="#ffd9a0"/>' + tang('#5c2036', 400, 120, 5, 8) + tang('#47182f', 500, 90, 6, 13) + '<path d="M0 470C300 420 800 560 1200 470" stroke="#f5c451" stroke-width="6" fill="none"/><path d="M0 452C300 402 800 542 1200 452" stroke="#f5c451" stroke-width="2" fill="none"/>' + longDen(90, 100, 1.3) + longDen(220, 70, 1) + longDen(1000, 70, 1) + longDen(1115, 120, 1.35) + longDen(600, 40, .7) + '<path fill="#6b3a22" d="M0 610h1200v90H0z"/><path fill="#8a4c2c" d="M0 600h1200v22H0z"/>';
+    },
+    hz: () => {
+      const lieu = (x, k) => Array.from({ length: 8 }, (_, i) => `<path d="M${x + i * 24 * k} -10q${(30 - i * 3) * k} ${130 + i % 3 * 50} ${-6 * k} ${230 + (i * 67 % 120)}" stroke="#6fae5e" stroke-width="9" stroke-dasharray="3 12" stroke-linecap="round" fill="none"/>`).join('');
+      const sen = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="60" ry="15" fill="#4f9e78"/><path fill="#f59ab8" d="M0-44q20 22 0 42q-20-20 0-42zM-26-32q26 6 24 30q-28-4-24-30zM26-32q-26 6-24 30q28-4 24-30z"/></g>`;
+      return nen('hz', '#e5f5ee', '#f7f3dc', '#bfe5db') + '<circle cx="820" cy="150" r="54" fill="#ffd79a"/>' + doi('#cfe6d6', 430, 120, 4, 9) + doi('#a5d0b8', 460, 80, 5, 2) + '<path fill="#8fccc0" d="M0 455h1200v245H0z"/><g transform="translate(985 205) scale(1.15)"><path fill="#2f6e5c" d="M90 0l12 22H78zM50 62l40-36 40 36zM40 122l50-40 50 40zM30 186l60-46 60 46z"/><path fill="#d9a04a" d="M72 62h36v24H72zM66 122h48v24H66zM60 186h60v34H60z"/></g><path fill="#5d9c74" d="M930 456q160-40 300 0v20H930z"/><path d="M0 470q160-120 320 0" stroke="#c9b48a" stroke-width="22" fill="none"/><path stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6" d="M380 500h120M700 520h160M120 560h110M900 590h140M480 610h90"/>' + sen(130, 640, 1.3) + sen(270, 590, .9) + sen(1070, 650, 1.3) + sen(930, 620, .9) + lieu(0, 1) + lieu(1200, -1);
+    },
+    gl: () => { const nui = (m, y, a) => a.map(([x, w, h]) => `<path fill="${m}" d="M${x - w} ${y}C${x - w * .7} ${y - h * .6} ${x - w * .5} ${y - h} ${x} ${y - h}S${x + w * .7} ${y - h * .6} ${x + w} ${y}z"/>`).join(''); return nen('gl', '#d7f0f2', '#f4f3dc', '#9fd6d8') + '<circle cx="330" cy="150" r="52" fill="#ffcf8a"/>' + may(760, 100, 1.3) + may(120, 90, 1) + nui('#b9ded5', 460, [[80, 130, 260], [300, 110, 200], [520, 120, 290], [760, 140, 220], [980, 110, 310], [1160, 130, 230]]) + nui('#6fb59f', 470, [[10, 120, 300], [210, 90, 180], [930, 100, 190], [1120, 130, 350]]) + nui('#3c8d75', 480, [[100, 100, 210], [1030, 90, 170], [1200, 90, 260]]) + '<path fill="#62b4bd" d="M0 470h1200v230H0z"/><path stroke="#d9f4f4" stroke-width="4" stroke-linecap="round" opacity=".8" d="M60 520h130M330 560h90M620 520h150M930 560h140M200 630h120M760 640h160"/>'; },
+    yn: () => {
+      const r = rd(41); let s = nen('yn', '#bfe6fb', '#e8f6fb', '#fdeccb') + '<path fill="#8fb3cf" d="M120 450 400 130l90 100 110-130 330 350z"/><path fill="#fff" d="M400 130l-92 105 44-10 30 34 38-40 40 20 30-9zM600 100l-88 104 40 24 34-30 36 44 38-30 50 18z"/>' + may(180, 130, 1.2) + may(900, 110, 1.4) + doi('#b5d989', 460, 60, 5, 6) + doi('#8cc474', 520, 40, 7, 12);
+      ['#f7a8c8', '#ef6ba3', '#c77be0', '#f9b84d'].forEach((m, h) => { for (let x = h * 13 % 30; x < 1200; x += 34 + h * 5) s += `<circle cx="${x + r() * 10}" cy="${545 + h * 42 + r() * 14}" r="${12 + h * 4}" fill="${m}"/><circle cx="${x + 4}" cy="${546 + h * 42}" r="${4 + h}" fill="#fff3b8"/>`; });
+      for (let i = 0; i < 15; i++) s += `<path fill="${i % 2 ? '#fffdf6' : '#d6418f'}" d="M${i * 80} 0h80v44a40 26 0 0 1-80 0z"/>`; return s;
+    },
+    hb: () => nen('hb', '#0c1f4f', '#234a94', '#7fb4e8') + '<path d="M-40 210C180 60 360 260 560 150s400 60 700-60v110C980 270 820 180 600 270S200 190-40 330z" fill="#6ff0c4" opacity=".38"/><path d="M-40 290C220 160 420 330 640 230s380 40 600-40v60C960 300 860 260 640 320S220 270-40 370z" fill="#b59bff" opacity=".35"/>' + tuyet(110, 5) + hinh('hb', -30, 280, 350) + hinh('hb', 900, 250, 380) + hinh('hb', 500, 430, 190) + doi('#d9edff', 600, 40, 5, 4) + doi('#ffffff', 660, 30, 4, 9),
+    gz: () => {
+      let o = ''; for (let x = 0; x < 1200; x += 100) o += `<path d="M${x} 34h100v70h-100zM${x + 22} 54h56v30h-56zM${x} 34l22 20M${x + 100} 34l-22 20M${x} 104l22-20M${x + 100} 104l-22-20" fill="none" stroke="#8a4b24" stroke-width="7"/>`;
+      const xung = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-30-70q-16-20 0-40M0-74q-16-20 0-40M30-70q-16-20 0-40" stroke="#fff" stroke-width="7" opacity=".7" fill="none" stroke-linecap="round"/><ellipse cy="-46" rx="78" ry="20" fill="#e9c689"/><path fill="#cf9d57" d="M-78-46h156v40h-156z"/><ellipse cy="-6" rx="78" ry="20" fill="#cf9d57"/><path stroke="#a8743a" stroke-width="5" d="M-78-28h156M-78-8h156"/><path fill="#b98243" d="M-78 0h156v36a78 18 0 0 1-156 0z"/></g>`;
+      return nen('gz', '#fbe3b5', '#ffefcd', '#f5d296') + '<path fill="#cdeaf0" d="M0 110h1200v330H0z"/>' + may(300, 170, 1.2) + may(820, 150, 1) + doi('#a9d2b4', 430, 50, 6, 3) + hinh('gz', 60, 120, 320) + hinh('gz', 960, 250, 190) + '<path fill="#8a4b24" d="M0 0h1200v34H0zM0 104h1200v12H0zM0 430h1200v20H0zM380 110h16v330h-16zM804 110h16v330h-16z"/>' + o + '<path fill="#f5dcae" d="M0 450h1200v90H0z"/><path fill="#b9693a" d="M0 540h1200v160H0z"/><path fill="#d07f4b" d="M0 530h1200v26H0z"/>' + xung(130, 590, 1.2) + xung(1080, 600, 1.25);
+    }
+  };
+  return id => boc(C[id]());
+})();
+
+// Trang tri ban do: lac da o sa mac, nui tuyet Tay Tang, leu Noi Mong, thuyen va la ban ngoai bien
+const VE_BAN_DO = `<g class="trang-tri"><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75">${[[60, 60], [230, 40], [930, 330], [900, 660], [960, 780], [640, 815], [110, 640], [330, 780], [480, 60], [30, 470]].map(([x, y]) => `<path d="M${x} ${y}q10-9 20 0t20 0t20 0"/>`).join('')}</g>
+  ${[[215, 520, 1], [262, 532, .8], [168, 534, .75], [310, 560, .6]].map(([x, y, s]) => `<g transform="translate(${x} ${y}) scale(${s})"><path fill="#a9b7c4" d="M-34 26 0-28l34 54z"/><path fill="#fff" d="M0-28-14-6l7-2 6 7 7-8 8 3z"/></g>`).join('')}
+  <g transform="translate(190 300)"><path fill="#e3b368" d="M-70 34q30-30 64-10t78-6q26 4 34 16z" opacity=".7"/><path fill="#b8793a" d="M-30 18c0-16 6-22 14-22 4 0 5 6 9 6s5-8 10-8 8 10 12 12l8-16c2-6 12-6 13 0l-6 4-7 22c-2 6-6 8-8 8v14h-4V26h-26v12h-4V26c-6-1-10-4-11-8z"/></g>
+  <g transform="translate(560 300)"><path fill="#fffdf6" stroke="#b98a5c" stroke-width="2" d="M-24 20V4Q0-18 24 4v16z"/><path fill="#d8343a" d="M-27 5Q0-22 27 5 0-8-27 5zM-6 20V8H6v12z"/><g stroke="#7fb069" stroke-width="3" stroke-linecap="round"><path d="M-44 20v-7M-38 20v-10M36 20v-9M43 20v-6"/></g></g>
+  <g transform="translate(925 735)"><path fill="#fffdf6" d="M0-40v48h-30zM5-32 30 8H5z"/><path fill="#b5652d" d="M-38 12h76l-12 18h-52z"/></g>
+  <g transform="translate(92 752)"><circle r="42" fill="#fffdf6" opacity=".85"/><circle r="42" fill="none" stroke="#0f7c8c" stroke-width="3"/><path fill="#d8343a" d="M0-32 8 0h-16z"/><path fill="#0f7c8c" d="M0 32 8 0h-16z"/><circle r="4" fill="#fffdf6"/></g></g>`;
+
 // ============ 10 THU THACH — moi noi mot kieu choi. CHOI[id](o, k): o = khung, k = {dung(),sai(),buoc(i,n),phan(ok,html,tiep),xong()} ============
 const $c = (o, s) => o.querySelector(s);
+// De bang tieng Trung: tung tu co pinyin + nghia (an bot bang nut Goi y) + loa doc ca cau
+const deZh = (o, s) => { $c(o, '.de-zh').innerHTML = chuCau(s) + loa(s); };
+const phimVi = (w, py, vi) => `<small class="nhan"><span class="zh">${w}</span> <i class="py">${py}</i> <span class="ng">${vi}</span></small>`;
 const tron = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]]; } return a; };
 const tronKhac = a => { let b, t = 0; do { b = tron(a); } while (b.join() === a.join() && ++t < 9); return b; };
 
@@ -288,15 +396,15 @@ const CHOI = {
       tu.forEach(t => { hang.innerHTML += `<span class="o-gach${t === '，' ? ' phay' : ''}">${t === '，' ? '，' : ''}</span>`; });
       tuong.prepend(hang);
       if (tu[0] === '，') vt++;
-      gach.innerHTML = tronKhac(tu.filter(t => t !== '，')).map(t => `<button class="vien zh">${t}</button>`).join('');
+      gach.innerHTML = tronKhac(tu.filter(t => t !== '，')).map(t => `<button class="vien" data-t="${t}">${chuTu(t)}</button>`).join('');
       gach.onclick = e => {
         const b = e.target.closest('.vien'); if (!b || b.disabled) return;
-        if (b.textContent === tu[vt]) {
-          b.disabled = true; hang.children[vt].textContent = tu[vt]; hang.children[vt].classList.add('co'); AM.gach(); vt++;
+        if (b.dataset.t === tu[vt]) {
+          b.disabled = true; hang.children[vt].innerHTML = chuTu(tu[vt]); hang.children[vt].classList.add('co'); AM.gach(); if (vt < tu.length - 1) noi(tu[vt]); vt++;
           if (tu[vt] === '，') vt++;
           if (vt >= tu.length) {
             loi < 2 ? k.dung() : k.sai(); hang.classList.add('xong');
-            k.phan(loi < 2, `<b class="zh">${tu.join('')}。</b> ${vi}`, () => { ++i < cau.length ? ve() : k.xong(); }, tu.join(''));
+            k.phan(loi < 2, `${chuCau(tu.join('') + '。')}<span class="vi">${vi}</span>`, () => { ++i < cau.length ? ve() : k.xong(); }, tu.join(''));
           }
         } else { loi++; AM.sai(); rung(b); }
       };
@@ -315,17 +423,17 @@ const CHOI = {
     ]);
     const ga = []; for (let x = -3; x <= 3; x++) ga.push([x, 0]); for (let y = -2; y <= 2; y++) if (y) ga.push([0, y]);
     const P = ([x, y]) => [300 + x * 84, 165 + y * 62];
-    o.innerHTML = `<div class="de"><p class="de-zh zh"></p></div>
-      <svg class="metro" viewBox="-16 -14 632 360" role="group" aria-label="Sơ đồ tàu điện ngầm rút gọn">
+    o.innerHTML = `<div class="de"><p class="de-zh"></p></div>
+      <svg class="metro" viewBox="-26 -22 652 376" role="group" aria-label="Sơ đồ tàu điện ngầm rút gọn">
         <path d="M30 165H570" stroke="#35a455" stroke-width="13" stroke-linecap="round"/><path d="M300 22V308" stroke="#e4323c" stroke-width="13" stroke-linecap="round"/>
-        <text x="300" y="14" class="huong zh">北</text><text x="300" y="328" class="huong zh">南</text><text x="13" y="171" class="huong zh">西</text><text x="588" y="171" class="huong zh">东</text>
+        ${[['北', 'běi', 'bắc', 300, 6, 1], ['南', 'nán', 'nam', 300, 336, 1], ['西', 'xī', 'tây', 6, 166], ['东', 'dōng', 'đông', 594, 166]].map(([w, p, v, x, y, ng]) => `<text x="${x}" y="${y}" class="huong zh">${w}</text><text class="py" x="${ng ? x - 18 : x}" y="${ng ? y : y - 22}" text-anchor="${ng ? 'end' : 'middle'}">${p}</text><text class="ng" x="${ng ? x + 18 : x}" y="${ng ? y : y + 20}" text-anchor="${ng ? 'start' : 'middle'}">${v}</text>`).join('')}
         ${ga.map((g, n) => { const [x, y] = P(g); return `<g class="ga" data-n="${n}" tabindex="0" role="button" aria-label="Ga ${g[0] || g[1] ? n + 1 : 'trung tâm'}"><circle cx="${x}" cy="${y}" r="29" fill="transparent"/><circle class="vong" cx="${x}" cy="${y}" r="15"/></g>`; }).join('')}
         <text x="310" y="203" class="ten-ga zh">人民广场</text>
         <g class="tau"><rect x="-20" y="-13" width="40" height="26" rx="8" fill="#123a52"/><rect x="-14" y="-7" width="28" height="9" rx="3" fill="#bfeaf5"/><circle cx="-9" cy="8" r="2.500" fill="#ffd257"/><circle cx="9" cy="8" r="2.500" fill="#ffd257"/></g>
-      </svg><p class="nho">Tàu luôn xuất phát từ <span class="zh">人民广场</span> (Quảng trường Nhân dân).</p>`;
+      </svg><p class="nho">Tàu luôn xuất phát từ ${chuRu('人民广场')} (Quảng trường Nhân dân).</p>`;
     const tau = $c(o, '.tau'); const dat = g => { const [x, y] = P(g); tau.style.transform = `translate(${x}px,${y}px)`; };
     let i = 0, khoa = false;
-    const ve = () => { k.buoc(i, vong.length); khoa = false; dat([0, 0]); o.querySelectorAll('.ga').forEach(g => g.classList.remove('dung', 'sai')); $c(o, '.de-zh').textContent = vong[i][0]; };
+    const ve = () => { k.buoc(i, vong.length); khoa = false; dat([0, 0]); o.querySelectorAll('.ga').forEach(g => g.classList.remove('dung', 'sai')); deZh(o, vong[i][0]); };
     const chon = el => {
       if (khoa) return; khoa = true;
       const g = ga[+el.dataset.n], [cau, dich, vi] = vong[i], ok = g[0] === dich[0] && g[1] === dich[1];
@@ -333,7 +441,7 @@ const CHOI = {
       o.querySelector(`.ga[data-n="${ga.findIndex(x => x[0] === dich[0] && x[1] === dich[1])}"]`).classList.add('dung');
       if (!ok) el.classList.add('sai');
       veTam(); ok ? k.dung() : k.sai();
-      k.phan(ok, `<b class="zh">${cau}</b> ${vi}`, () => { ++i < vong.length ? ve() : k.xong(); }, cau);
+      k.phan(ok, `${chuCau(cau)}<span class="vi">${vi}</span>`, () => { ++i < vong.length ? ve() : k.xong(); }, cau);
     };
     $c(o, '.metro').addEventListener('click', e => { const g = e.target.closest('.ga'); if (g) chon(g); });
     $c(o, '.metro').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const g = e.target.closest('.ga'); if (g) { e.preventDefault(); chon(g); } } });
@@ -352,11 +460,11 @@ const CHOI = {
     };
     const viewer = { dau: '70 10 60 98', tay: '30 92 140 75', chan: '54 166 92 64', kiem: '126 42 56 124', than: '50 92 100 88', ngua: '166 82 100 138' };
     const hoi = tron([['dau', '我的头在哪儿？', 'Đầu của ta đâu rồi?'], ['tay', '没有手，我怎么拿东西？', 'Không có tay, ta cầm đồ thế nào?'], ['chan', '没有脚，我不能走路。', 'Không có chân, ta không đi được.'], ['kiem', '请给我一把剑。', 'Xin đưa ta một thanh kiếm.'], ['than', '我没有身体，真冷啊！', 'Ta không có thân, lạnh quá!'], ['ngua', '我的好朋友是一匹马。', 'Bạn thân của ta là một con ngựa.']]);
-    o.innerHTML = `<div class="ham"><svg viewBox="0 0 290 240" class="tuong-xa">${['ngua', 'chan', 'than', 'tay', 'dau', 'kiem'].map(m => `<g class="manh" data-m="${m}">${M[m]}</g>`).join('')}</svg><div class="noi"><p class="de-zh zh"></p></div></div><div class="khay"></div>`;
+    o.innerHTML = `<div class="ham"><svg viewBox="0 0 290 240" class="tuong-xa">${['ngua', 'chan', 'than', 'tay', 'dau', 'kiem'].map(m => `<g class="manh" data-m="${m}">${M[m]}</g>`).join('')}</svg><div class="noi"><p class="de-zh"></p></div></div><div class="khay"></div>`;
     let i = 0;
     const khay = $c(o, '.khay');
     const ve = () => {
-      k.buoc(i, hoi.length); $c(o, '.de-zh').textContent = hoi[i][1]; let loi = 0;
+      k.buoc(i, hoi.length); deZh(o, hoi[i][1]); let loi = 0;
       const con = tron(hoi.slice(i).map(h => h[0]));
       khay.innerHTML = con.map(m => `<button data-m="${m}" aria-label="Mảnh tượng"><svg viewBox="${viewer[m]}">${M[m]}</svg></button>`).join('');
       khay.onclick = e => {
@@ -365,7 +473,7 @@ const CHOI = {
         khay.onclick = null; b.style.visibility = 'hidden';
         $c(o, `.manh[data-m="${h[0]}"]`).classList.add('co'); AM.gach();
         loi ? k.sai() : k.dung();
-        k.phan(!loi, `<b class="zh">${h[1]}</b> ${h[2]}`, () => { ++i < hoi.length ? ve() : k.xong(); }, h[1]);
+        k.phan(!loi, `${chuCau(h[1])}<span class="vi">${h[2]}</span>`, () => { ++i < hoi.length ? ve() : k.xong(); }, h[1]);
       };
     };
     ve();
@@ -379,8 +487,8 @@ const CHOI = {
       ['动物', [['猫', 1, 'mèo'], ['电脑', 0, 'máy tính'], ['鸟', 1, 'chim'], ['狗', 1, 'chó'], ['杯子', 0, 'cái cốc']]]
     ];
     const ds = L.flatMap(([loai, a]) => tron(a).map(x => [loai, ...x]));
-    o.innerHTML = `<div class="de"><p class="de-zh"><span class="zh">熊猫要：</span><b class="zh loai"></b></p></div>
-      <div class="rung" tabindex="0" aria-label="Chạm làn để di chuyển gấu trúc"><i></i><i></i><i></i><div class="roi zh"></div><div class="gau"><svg viewBox="0 0 64 64">${HINH.cd}</svg><span class="ro"></span></div><p class="hien"></p></div>
+    o.innerHTML = `<div class="de"><p class="de-zh">${chuCau('熊猫要')}<b class="loai"></b></p></div>
+      <div class="rung" tabindex="0" aria-label="Chạm làn để di chuyển gấu trúc"><i></i><i></i><i></i><div class="roi"></div><div class="gau"><svg viewBox="0 0 64 64">${HINH.cd}</svg><span class="ro"></span></div><p class="hien"></p></div>
       <div class="lai"><button data-d="-1" aria-label="Sang trái">◀</button><span class="nho">Hứng đồ đúng, né đồ sai</span><button data-d="1" aria-label="Sang phải">▶</button></div>`;
     const san = $c(o, '.rung'), roi = $c(o, '.roi'), gau = $c(o, '.gau'), hien = $c(o, '.hien');
     let lan = 1, i = -1, t0 = 0, dang = 0, lr = 1, song = true, cu = '';
@@ -392,19 +500,19 @@ const CHOI = {
     const keTiep = () => {
       if (++i >= ds.length) { song = false; k.xong(); return; }
       k.buoc(i, ds.length);
-      const b = $c(o, '.loai'); if (cu !== ds[i][0]) { cu = ds[i][0]; b.textContent = cu; b.classList.remove('doi'); void b.offsetWidth; b.classList.add('doi'); t0 = performance.now() + 1500; } else t0 = performance.now() + 250;
-      lr = Math.random() * 3 | 0; roi.textContent = ds[i][1]; roi.style.left = (lr * 33.33 + 16.66) + '%'; roi.style.transform = 'translate(-50%,-70px)'; dang = 1;
+      const b = $c(o, '.loai'); if (cu !== ds[i][0]) { cu = ds[i][0]; b.innerHTML = chuTu(cu); noi(cu); b.classList.remove('doi'); void b.offsetWidth; b.classList.add('doi'); t0 = performance.now() + 1500; } else t0 = performance.now() + 250;
+      lr = Math.random() * 3 | 0; roi.innerHTML = chuTu(ds[i][1]); roi.style.left = (lr * 33.33 + 16.66) + '%'; roi.style.transform = 'translate(-50%,-110px)'; dang = 1;
     };
     const khung = t => {
       if (!song || !o.isConnected) return;
       if (dang) {
-        const p = Math.max(0, (t - t0) / 3300), H = san.clientHeight;
-        roi.style.transform = `translate(-50%,${-70 + p * (H - 40)}px)`;
+        const p = Math.max(0, (t - t0) / [3000, 3600, 4400][TD.goi]), H = san.clientHeight;
+        roi.style.transform = `translate(-50%,${-110 + p * (H - 15)}px)`;
         if (p >= 1) {
           dang = 0; const [, w, dungLoai, vi] = ds[i], trung = lr === lan, ok = trung === !!dungLoai;
           ok ? (k.dung(), AM.dung()) : (k.sai(), AM.sai(), rung(gau)); noi(w);
           hien.innerHTML = `<b class="zh">${w}</b> ${vi}`; hien.className = 'hien ' + (ok ? 'tot' : 'te'); void hien.offsetWidth; hien.classList.add('bay');
-          roi.style.transform = 'translate(-50%,-90px)'; setTimeout(keTiep, 700);
+          roi.style.transform = 'translate(-50%,-130px)'; setTimeout(keTiep, 700);
         }
       }
       requestAnimationFrame(khung);
@@ -420,12 +528,12 @@ const CHOI = {
       ['我不吃鱼。来两个土豆、一个辣椒。', { tu: 2, la: 1 }, 'Tôi không ăn cá. Cho 2 củ khoai tây, 1 quả ớt.'],
       ['来四片牛肉、一块豆腐，不要辣椒！', { niu: 4, dou: 1 }, 'Cho 4 lát thịt bò, 1 miếng đậu phụ, không lấy ớt!']
     ];
-    o.innerHTML = `<div class="de khach"><p class="de-zh zh"></p></div><div class="noi-lau"><div class="nuoc"></div></div>
-      <div class="ban">${Object.entries(DO_AN).map(([m, [zh, h]]) => `<button data-m="${m}"><svg viewBox="0 0 48 48">${h}</svg><span class="zh">${zh}</span></button>`).join('')}</div>
+    o.innerHTML = `<div class="de khach"><p class="de-zh"></p></div><div class="noi-lau"><div class="nuoc"></div></div>
+      <div class="ban">${Object.entries(DO_AN).map(([m, [zh, h]]) => `<button data-m="${m}"><svg viewBox="0 0 48 48">${h}</svg>${chuTu(zh)}</button>`).join('')}</div>
       <div class="hai"><button class="nut phu bo">Đổ ra làm lại</button><button class="nut bung">Bưng cho khách</button></div>`;
     let i = 0, noiL = {}, loi = 0, khoa = false; const nuoc = $c(o, '.nuoc');
     const veNoi = () => { const a = Object.entries(noiL).flatMap(([m, n]) => Array(n).fill(m)); nuoc.innerHTML = a.map((m, j) => `<svg viewBox="0 0 48 48" style="left:${18 + (j % 4) * 21}%;top:${a.length > 4 ? (j < 4 ? 34 : 66) : 50}%">${DO_AN[m][1]}</svg>`).join(''); };
-    const ve = () => { k.buoc(i, don.length); khoa = false; noiL = {}; loi = 0; veNoi(); $c(o, '.de-zh').textContent = don[i][0]; };
+    const ve = () => { k.buoc(i, don.length); khoa = false; noiL = {}; loi = 0; veNoi(); deZh(o, don[i][0]); };
     $c(o, '.ban').onclick = e => { const b = e.target.closest('button'); if (!b || khoa) return; const s = Object.values(noiL).reduce((x, y) => x + y, 0); if (s >= 8) return; noiL[b.dataset.m] = (noiL[b.dataset.m] || 0) + 1; AM.nuoc(); veNoi(); };
     $c(o, '.bo').onclick = () => { if (!khoa) { noiL = {}; veNoi(); AM.bam(); } };
     $c(o, '.bung').onclick = () => {
@@ -433,7 +541,7 @@ const CHOI = {
       const ok = [...m].every(x => (can[x] || 0) === (noiL[x] || 0));
       if (!ok && !loi++) { AM.sai(); rung($c(o, '.noi-lau')); bao('Chưa đúng món hoặc số lượng. Em đọc lại rồi sửa nhé!'); return; }
       khoa = true; ok && loi < 1 ? k.dung() : k.sai(); if (!ok) { noiL = { ...can }; veNoi(); }
-      k.phan(ok, `<b class="zh">${cau}</b> ${vi}`, () => { ++i < don.length ? ve() : k.xong(); }, cau);
+      k.phan(ok, `${chuCau(cau)}<span class="vi">${vi}</span>`, () => { ++i < don.length ? ve() : k.xong(); }, cau);
     };
     ve();
   },
@@ -445,18 +553,18 @@ const CHOI = {
       ['小朋友喝淡茶：七十五度的水，一克茶叶，一分钟就好。', [75, 1, 1], 'Trẻ em uống trà loãng: nước 75 độ, 1 gam trà, 1 phút là được.'],
       ['跟第一杯一样，可是多放一克茶叶，多等一分钟。', [80, 4, 3], 'Giống chén đầu tiên (80 độ, 3 gam, 2 phút) nhưng thêm 1 gam và thêm 1 phút.']
     ];
-    const N = [['水', '度', 60, 100, 5], ['茶叶', '克', 1, 6, 1], ['时间', '分钟', 1, 6, 1]];
-    o.innerHTML = `<div class="de"><p class="de-zh zh"></p></div><div class="pha"><svg viewBox="0 0 200 150" class="chen"><g class="khoi"><path d="M80 44q-9-12 0-24M100 40q-9-12 0-26M120 44q-9-12 0-24"/></g><path fill="#fff" d="M38 58h124c0 42-22 72-62 72s-62-30-62-72z"/><path class="tra" d="M46 64h108c-1 32-20 56-54 56S47 96 46 64z"/><path fill="none" stroke="#fff" stroke-width="10" d="M160 70c26-4 26 34-12 34"/><ellipse cx="100" cy="138" rx="66" ry="7" fill="#cfe9e3"/></svg>
-      <div class="num">${N.map((n, j) => `<div><span class="zh">${n[0]}</span><div><button data-j="${j}" data-d="-1" aria-label="Giảm ${n[0]}">−</button><output id="pha${j}"></output><button data-j="${j}" data-d="1" aria-label="Tăng ${n[0]}">+</button></div><small class="zh">${n[1]}</small></div>`).join('')}</div></div><div class="hai"><button class="nut mời">Mời khách uống</button></div>`;
+    const N = [['水', '度', 60, 100, 5, 'độ'], ['茶叶', '克', 1, 6, 1, 'gam'], ['时间', '分钟', 1, 6, 1, 'phút']];
+    o.innerHTML = `<div class="de"><p class="de-zh"></p></div><div class="pha"><svg viewBox="0 0 200 150" class="chen"><g class="khoi"><path d="M80 44q-9-12 0-24M100 40q-9-12 0-26M120 44q-9-12 0-24"/></g><path fill="#fff" d="M38 58h124c0 42-22 72-62 72s-62-30-62-72z"/><path class="tra" d="M46 64h108c-1 32-20 56-54 56S47 96 46 64z"/><path fill="none" stroke="#fff" stroke-width="10" d="M160 70c26-4 26 34-12 34"/><ellipse cx="100" cy="138" rx="66" ry="7" fill="#cfe9e3"/></svg>
+      <div class="num">${N.map((n, j) => `<div>${chuTu(n[0])}<div><button data-j="${j}" data-d="-1" aria-label="Giảm ${n[0]}">−</button><output id="pha${j}"></output><button data-j="${j}" data-d="1" aria-label="Tăng ${n[0]}">+</button></div><small class="don">${n[3 + 2]}</small></div>`).join('')}</div></div><p class="nho nhac-hz" hidden>Nhắc lại chén thứ nhất: nước 80 độ, 3 gam trà, đợi 2 phút.</p><div class="hai"><button class="nut">Mời khách uống</button></div>`;
     let i = 0, v = [90, 2, 4], khoa = false, loi = 0;
     const veV = () => { v.forEach((x, j) => $c(o, '#pha' + j).textContent = x); const d = Math.min(1, v[1] * (v[2] + 2) / 34); $c(o, '.tra').style.fill = `hsl(${78 - d * 34} ${50 + d * 26}% ${80 - d * 36}%)`; $c(o, '.khoi').style.opacity = (v[0] - 50) / 50; };
-    const ve = () => { k.buoc(i, ct.length); khoa = false; loi = 0; v = [90, 2, 4]; veV(); $c(o, '.de-zh').textContent = ct[i][0]; };
+    const ve = () => { k.buoc(i, ct.length); khoa = false; loi = 0; v = [90, 2, 4]; veV(); deZh(o, ct[i][0]); $c(o, '.nhac-hz').hidden = i !== 2; };
     $c(o, '.num').onclick = e => { const b = e.target.closest('button'); if (!b || khoa) return; const j = +b.dataset.j, n = N[j]; v[j] = Math.max(n[2], Math.min(n[3], v[j] + b.dataset.d * n[4])); AM.bam(); veV(); };
     $c(o, '.hai button').onclick = () => {
       if (khoa) return; const [cau, d, vi] = ct[i], sai = d.map((x, j) => x !== v[j]);
       if (sai.some(Boolean) && !loi++) { AM.sai(); rung($c(o, '.pha')); bao('Có số chưa đúng. Em đọc lại công thức nhé!'); return; }
       khoa = true; const ok = !sai.some(Boolean); ok && !loi ? k.dung() : k.sai(); v = d.slice(); veV();
-      k.phan(ok, `<b class="zh">${cau}</b> ${vi}`, () => { ++i < ct.length ? ve() : k.xong(); }, cau);
+      k.phan(ok, `${chuCau(cau)}<span class="vi">${vi}</span>`, () => { ++i < ct.length ? ve() : k.xong(); }, cau);
     };
     ve();
   },
@@ -468,21 +576,21 @@ const CHOI = {
       ['左边有石头，往右走！', 'R', 'Bên trái có đá, đi sang phải!'], ['右边和前面都有石头！', 'L', 'Bên phải và phía trước đều có đá!'],
       ['左边和右边都有石头！', 'U', 'Bên trái và bên phải đều có đá!'], ['左边和前面都有石头！', 'R', 'Bên trái và phía trước đều có đá!'], ['水牛在过河，等一下！', 'S', 'Trâu đang qua sông, đợi một chút!']
     ]);
-    o.innerHTML = `<div class="de bien"><p class="de-zh zh"></p><div class="gio"><i></i></div></div>
+    o.innerHTML = `<div class="de bien"><p class="de-zh"></p><div class="gio"><i></i></div></div>
       <div class="song"><svg viewBox="0 0 600 250" preserveAspectRatio="xMidYMid slice"><path fill="#bfe8ee" d="M0 0h600v250H0z"/><path fill="#7fb9a5" d="M0 120c20-70 40-90 60-90s36 40 50 80c12-50 30-84 54-84s40 50 56 90c20-30 34-44 50-44s30 20 44 44c16-60 34-94 60-94s42 50 56 92c14-40 26-60 46-60s40 40 60 66h64v30H0z"/><path fill="#3e8d74" d="M0 130c30-50 50-62 70-62s34 30 48 62zM430 130c18-60 42-84 66-84s50 34 70 84zM240 130c10-24 24-34 38-34s30 12 40 34z"/><path fill="#55aebf" d="M0 126h600v124H0z"/><path class="song-nuoc" stroke="#d6f3f6" stroke-width="3" stroke-linecap="round" d="M40 160h70M220 150h50M430 165h80M120 205h90M340 215h110M30 235h60M520 232h60M270 185h50"/>
       <g class="be"><path fill="#b9853c" d="M-62 18h124l10 10H-72z"/><path stroke="#7a5320" stroke-width="2" d="M-64 23H64"/><path fill="#2f6f8f" d="M-12-8h24l5 27h-34z"/><circle cx="0" cy="-18" r="10" fill="#f3c9a0"/><path fill="#e7c66f" d="M-24-20 0-38l24 18z"/><path stroke="#6b4a1c" stroke-width="4" stroke-linecap="round" d="M14-4 46 34"/></g></svg></div>
-      <div class="lai4"><button data-h="L" aria-label="Sang trái">◀</button><button data-h="U" aria-label="Đi thẳng">▲</button><button data-h="S" aria-label="Dừng" class="dung-lai">■</button><button data-h="R" aria-label="Sang phải">▶</button></div>`;
+      <div class="lai4"><button data-h="L" aria-label="Sang trái">◀${phimVi('左', 'zuǒ', 'trái')}</button><button data-h="U" aria-label="Đi thẳng">▲${phimVi('前', 'qián', 'thẳng')}</button><button data-h="S" aria-label="Dừng" class="dung-lai">■${phimVi('停', 'tíng', 'dừng')}</button><button data-h="R" aria-label="Sang phải">▶${phimVi('右', 'yòu', 'phải')}</button></div>`;
     const be = $c(o, '.be'), gio = $c(o, '.gio i'); let i = 0, khoa = true, het = 0;
     const dich = { L: 'translate(120px,188px)', R: 'translate(480px,188px)', U: 'translate(300px,142px) scale(.7)', S: 'translate(300px,196px)' };
     const ve = () => {
-      k.buoc(i, bien.length); khoa = false; be.style.transform = 'translate(300px,196px)'; $c(o, '.de-zh').textContent = bien[i][0];
-      gio.style.transition = 'none'; gio.style.width = '100%'; void gio.offsetWidth; const s = i < 3 ? 12 : 9; gio.style.transition = `width ${s}s linear`; gio.style.width = '0';
+      k.buoc(i, bien.length); khoa = false; be.style.transform = 'translate(300px,196px)'; deZh(o, bien[i][0]);
+      gio.style.transition = 'none'; gio.style.width = '100%'; void gio.offsetWidth; const s = [9, 14, 22][TD.goi] + (i < 3 ? 3 : 0); gio.style.transition = `width ${s}s linear`; gio.style.width = '0';
       clearTimeout(het); het = setTimeout(() => o.isConnected && chon(''), s * 1000);
     };
     const chon = h => {
       if (khoa) return; khoa = true; clearTimeout(het); gio.style.transition = 'none'; const [cau, d, vi] = bien[i], ok = h === d;
       be.style.transform = dich[d]; ok ? (k.dung(), AM.nuoc()) : k.sai();
-      k.phan(ok, `<b class="zh">${cau}</b> ${vi}${h ? '' : ' <i>(Hết giờ rồi!)</i>'}`, () => { ++i < bien.length ? ve() : k.xong(); }, cau);
+      k.phan(ok, `${chuCau(cau)}<span class="vi">${vi}</span>${h ? '' : ' <span class="vi">Hết giờ rồi, câu sau mình nhanh hơn nhé!</span>'}`, () => { ++i < bien.length ? ve() : k.xong(); }, cau);
     };
     $c(o, '.lai4').onclick = e => { const b = e.target.closest('button'); if (b) chon(b.dataset.h); };
     const phim = e => { if (!o.isConnected) return removeEventListener('keydown', phim); const h = { ArrowLeft: 'L', ArrowRight: 'R', ArrowUp: 'U', ArrowDown: 'S' }[e.key]; if (h) { e.preventDefault(); chon(h); } };
@@ -498,34 +606,34 @@ const CHOI = {
       ['一把玫瑰十五块，一朵白花六块，一共多少钱？', 21, 'Một bó hồng 15 tệ, một bông hoa trắng 6 tệ. 15 + 6 = 21', '#b9a6f0'],
       ['两把花五十块，今天便宜四块。', 46, 'Hai bó hoa 50 tệ, hôm nay rẻ hơn 4 tệ. 50 − 4 = 46', '#d6418f']
     ];
-    o.innerHTML = `<div class="de khach"><p class="de-zh zh"></p></div><div class="quay"><div class="gio-hoa"></div><div class="tra-tien"><span>Em đưa</span><b id="tongTien">0</b><span class="zh">块</span></div></div>
+    o.innerHTML = `<div class="de khach"><p class="de-zh"></p></div><div class="quay"><div class="gio-hoa"></div><div class="tra-tien"><span>Em đưa</span><b id="tongTien">0</b><span>tệ</span></div></div>
       <div class="tien">${[1, 5, 10, 20].map(n => `<button data-n="${n}" style="--m:${{ 1: '#6fa36f', 5: '#8d6cc0', 10: '#3f7fc0', 20: '#b8863b' }[n]}"><b>${n}</b><span class="zh">元</span></button>`).join('')}</div>
       <div class="hai"><button class="nut phu bo">Lấy lại tiền</button><button class="nut tra">Trả tiền</button></div>`;
     let i = 0, t = 0, loi = 0, khoa = false; const veT = () => $c(o, '#tongTien').textContent = t;
-    const ve = () => { k.buoc(i, mua.length); t = 0; loi = 0; khoa = false; veT(); $c(o, '.de-zh').textContent = mua[i][0]; $c(o, '.gio-hoa').innerHTML = [0, 1, 2, 3, 4].map(j => `<svg viewBox="0 0 48 60" style="--j:${j}"><path d="M24 30v28" stroke="#3d9a56" stroke-width="4"/>${hoa(i === 2 && j % 2 ? '#ffffff' : mua[i][3])}</svg>`).join(''); };
+    const ve = () => { k.buoc(i, mua.length); t = 0; loi = 0; khoa = false; veT(); deZh(o, mua[i][0]); $c(o, '.gio-hoa').innerHTML = [0, 1, 2, 3, 4].map(j => `<svg viewBox="0 0 48 60" style="--j:${j}"><path d="M24 30v28" stroke="#3d9a56" stroke-width="4"/>${hoa(i === 2 && j % 2 ? '#ffffff' : mua[i][3])}</svg>`).join(''); };
     $c(o, '.tien').onclick = e => { const b = e.target.closest('button'); if (!b || khoa || t + +b.dataset.n > 99) return; t += +b.dataset.n; AM.xu(); veT(); };
     $c(o, '.bo').onclick = () => { if (!khoa) { t = 0; veT(); AM.bam(); } };
     $c(o, '.tra').onclick = () => {
       if (khoa) return; const [cau, d, vi] = mua[i], ok = t === d;
       if (!ok && !loi++) { AM.sai(); rung($c(o, '.tra-tien')); bao(t < d ? 'Còn thiếu tiền. Em tính lại nhé!' : 'Đưa thừa rồi. Em tính lại nhé!'); return; }
       khoa = true; ok && !loi ? k.dung() : k.sai(); t = d; veT();
-      k.phan(ok, `<b class="zh">${cau}</b> ${vi}`, () => { ++i < mua.length ? ve() : k.xong(); }, cau);
+      k.phan(ok, `${chuCau(cau)}<span class="vi">${vi}</span>`, () => { ++i < mua.length ? ve() : k.xong(); }, cau);
     };
     ve();
   },
 
   // ---------- Cap Nhi Tan: tac chu bang ----------
   hb(o, k) {
-    const chu = tron([['冷', '冫', '令', 'lạnh', 0], ['河', '氵', '可', 'sông', 0], ['灯', '火', '丁', 'đèn', 0], ['城', '土', '成', 'thành phố', 0], ['雪', '雨', '彐', 'tuyết', 1], ['冰', '冫', '水', 'băng', 0], ['滑', '氵', '骨', 'trơn', 0]]);
+    const chu = tron([['冷', '冫', '令', 'lạnh', 0, 'Lạnh như băng.'], ['河', '氵', '可', 'sông', 0, 'Sông thì đầy nước.'], ['灯', '火', '丁', 'đèn', 0, 'Ngày xưa đèn thắp bằng lửa.'], ['城', '土', '成', 'thành phố', 0, 'Tường thành xưa đắp bằng đất.'], ['雪', '雨', '彐', 'tuyết', 1, 'Tuyết cũng từ trên trời rơi xuống như mưa.'], ['冰', '冫', '水', 'băng', 0, 'Nước gặp lạnh thì thành băng.'], ['滑', '氵', '骨', 'trơn', 0, 'Sàn có nước thì rất trơn.']]);
     const bo = [['冫', 'băng'], ['氵', 'nước'], ['火', 'lửa'], ['土', 'đất'], ['雨', 'mưa']];
     o.innerHTML = `<div class="de"><p class="de-vi"></p></div><div class="dem-tuyet"><div class="khoi-bang"></div></div><div class="duc">${bo.map(b => `<button data-b="${b[0]}"><span class="zh">${b[0]}</span><small>bộ ${b[1]}</small></button>`).join('')}</div>`;
     let i = 0, loi = 0, khoa = false; const kb = $c(o, '.khoi-bang');
-    const ve = () => { k.buoc(i, chu.length); khoa = false; loi = 0; const c = chu[i]; $c(o, '.de-vi').innerHTML = `Tạc chữ có nghĩa là <b>${c[3]}</b>`; kb.className = 'khoi-bang' + (c[4] ? ' doc' : ''); kb.innerHTML = `<span class="thieu">?</span><span class="zh">${c[2]}</span>`; o.querySelectorAll('.duc button').forEach(b => b.disabled = false); };
+    const ve = () => { k.buoc(i, chu.length); khoa = false; loi = 0; const c = chu[i]; $c(o, '.de-vi').innerHTML = `Tạc chữ <b>${c[3]}</b> <i class="py">${TU[c[0]][0]}</i><small class="ng goi-bo">${c[5]} Vậy chọn bộ nào?</small>`; kb.className = 'khoi-bang' + (c[4] ? ' doc' : ''); kb.innerHTML = `<span class="thieu">?</span><span class="zh">${c[2]}</span>`; o.querySelectorAll('.duc button').forEach(b => b.disabled = false); };
     $c(o, '.duc').onclick = e => {
       const b = e.target.closest('button'); if (!b || khoa || b.disabled) return; const c = chu[i];
       if (b.dataset.b !== c[1]) { loi++; b.disabled = true; AM.sai(); rung(kb); return; }
       khoa = true; loi ? k.sai() : k.dung(); AM.bang(); kb.className = 'khoi-bang sang'; kb.innerHTML = `<span class="zh">${c[0]}</span>`;
-      k.phan(!loi, `<b class="zh">${c[0]}</b> = ${c[1]} + ${c[2]}: ${c[3]}`, () => { ++i < chu.length ? ve() : k.xong(); }, c[0]);
+      k.phan(!loi, `${chuCau(c[0])}<span class="vi">${c[0]} = ${c[1]} + ${c[2]}. ${c[5]}</span>`, () => { ++i < chu.length ? ve() : k.xong(); }, c[0]);
     };
     ve();
   },
@@ -534,11 +642,11 @@ const CHOI = {
   gz(o, k) {
     const cap = [['虾饺', 'há cảo tôm'], ['烧卖', 'xíu mại'], ['叉烧包', 'bánh bao xá xíu'], ['肠粉', 'bánh cuốn'], ['蛋挞', 'tart trứng'], ['早茶', 'trà sáng']];
     const the = tron(cap.flatMap(([a, b], j) => [[j, a, 1], [j, b, 0]]));
-    o.innerHTML = `<p class="nho giua">Hai lồng là một cặp khi chữ Hán và nghĩa khớp nhau.</p><div class="long">${the.map((t, j) => `<button data-i="${j}" aria-label="Lồng hấp ${j + 1}"><span class="nap"></span><span class="ruot${t[2] ? ' zh' : ''}">${t[1]}</span></button>`).join('')}</div>`;
+    o.innerHTML = `<p class="nho giua" role="status">Mở hai lồng: một chữ Hán, một nghĩa tiếng Việt.</p><div class="long">${the.map((t, j) => `<button data-i="${j}" aria-label="Lồng hấp ${j + 1}"><span class="nap"></span><span class="ruot${t[2] ? ' han' : ''}" data-r="${t[1]}">${t[2] ? chuTu(t[1]) : t[1]}</span></button>`).join('')}</div>`;
     let mo = [], xong = 0, khoa = false; const thay = new Set(); k.buoc(0, cap.length);
     $c(o, '.long').onclick = e => {
       const b = e.target.closest('button'); if (!b || khoa || b.classList.contains('mo')) return;
-      b.classList.add('mo'); AM.bam(); const j = +b.dataset.i; if (the[j][2]) noi(the[j][1]); mo.push(j);
+      b.classList.add('mo'); AM.bam(); const j = +b.dataset.i; if (the[j][2]) { noi(the[j][1]); const t = TU[the[j][1]]; $c(o, '.giua').innerHTML = `<b class="zh">${the[j][1]}</b> <i class="py">${t[0]}</i><span class="ng">: tìm lồng “${cap[the[j][0]][1]}”</span>`; } mo.push(j);
       if (mo.length < 2) return;
       const [x, y] = mo, B = n => o.querySelector(`[data-i="${n}"]`);
       if (the[x][0] === the[y][0]) { AM.dung(); k.dung(); B(x).classList.add('khop'); B(y).classList.add('khop'); mo = []; k.buoc(++xong, cap.length); if (xong === cap.length) setTimeout(() => k.xong(), 900); }
@@ -557,9 +665,10 @@ const $ = s => document.querySelector(s);
 const KHOA_KHACH = 'ho-chieu-van-dam-v1', TK = (() => { try { const a = WEB && JSON.parse(localStorage.getItem('hyv_auth') || 'null'); return a && a.token && a.user && a.user.id ? a : null; } catch (e) { return null; } })();
 const KHOA = KHOA_KHACH + (TK ? ':' + TK.user.id : '');
 const main = $('main');
-let TD = { v: 1, den: {}, duong: [], nghe: {}, am: true, nhac: false, batDau: false };
+let TD = { v: 1, den: {}, duong: [], nghe: {}, am: true, nhac: false, batDau: false, goi: 2 };
 try { const c = JSON.parse(localStorage.getItem(KHOA)); if (c && c.v === 1) TD = { ...TD, ...c }; } catch (e) { /* trinh duyet chan luu: van choi duoc */ }
 // dot: so lan xoa hanh trinh cua tai khoan · cho: con dau chua gui duoc len tai khoan (mat mang)
+document.body.dataset.goi = TD.goi;
 const luu = () => { try { localStorage.setItem(KHOA, JSON.stringify(TD)); } catch (e) { /* bo qua */ } };
 const soDen = () => NOI.filter(n => TD.den[n.id]).length;
 const tongDam = () => NOI.reduce((s, n) => s + (TD.den[n.id]?.dam || 0), 0);
@@ -662,12 +771,12 @@ function moBanDo() {
   const path = dg.map((n, i) => { if (!i) return `M${n.x} ${n.y}`; const a = dg[i - 1], mx = (a.x + n.x) / 2 + (n.y - a.y) * .16, my = (a.y + n.y) / 2 - (n.x - a.x) * .16; return `Q${mx} ${my} ${n.x} ${n.y}`; }).join('');
   const o = man('banDo', `<div class="cuon"><svg viewBox="0 0 ${BAN_DO.W} ${BAN_DO.H}" role="group" aria-label="Bản đồ các tỉnh thành Trung Quốc">
     <g class="bong" transform="translate(5 9)">${BAN_DO.P.map(p => `<path d="${p[1]}"/>`).join('')}</g>
-    ${BAN_DO.P.map(p => `<path class="tinh${coTinh[p[0]] ? ' co' : ''}${daTinh.has(p[0]) ? ' da' : ''}" style="--m:${coTinh[p[0]]?.mau || ''}" data-t="${p[0]}" d="${p[1]}"/>`).join('')}
-    <path class="duong" d="${path}"/>
+    ${BAN_DO.P.map((p, i) => `<path class="tinh m${i % 4}${coTinh[p[0]] ? ' co' : ''}${daTinh.has(p[0]) ? ' da' : ''}" style="--m:${coTinh[p[0]]?.mau || ''}" data-t="${p[0]}" d="${p[1]}"/>`).join('')}
+    ${VE_BAN_DO}<path class="duong" d="${path}"/>
     ${NOI.map(n => `<path class="noi-day" d="M${n.x} ${n.y}L${n.nx} ${n.ny}"/><circle cx="${n.x}" cy="${n.y}" r="5" fill="${n.mau}" stroke="#fff" stroke-width="2"/>`).join('')}
-    ${NOI.map(n => `<g class="ghim ${TD.den[n.id] ? 'da' : 'moi'}" data-id="${n.id}" tabindex="0" role="button" aria-label="${n.vi}, ${TD.den[n.id] ? 'đã đi' : 'chưa đi'}"><circle class="vongsong" cx="${n.nx}" cy="${n.ny}" r="28"/><g class="than"><circle class="nen" cx="${n.nx}" cy="${n.ny}" r="28"/><svg x="${n.nx - 20}" y="${n.ny - 20}" width="40" height="40" viewBox="0 0 64 64">${HINH[n.id]}</svg>${TD.den[n.id] ? `<circle cx="${n.nx + 21}" cy="${n.ny - 21}" r="11" fill="#1f9d57" stroke="#fff" stroke-width="2.500"/><path d="M${n.nx + 16} ${n.ny - 21}l4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>` : ''}</g><text class="chu" x="${n.nx}" y="${n.ny + 50}">${n.zh}</text><text class="py" x="${n.nx}" y="${n.ny + 69}">${n.py}</text></g>`).join('')}
+    ${NOI.map(n => `<g class="ghim ${TD.den[n.id] ? 'da' : 'moi'}" style="--m:${n.mau}" data-id="${n.id}" tabindex="0" role="button" aria-label="${n.vi}, ${TD.den[n.id] ? 'đã đi' : 'chưa đi'}"><circle class="vongsong" cx="${n.nx}" cy="${n.ny}" r="28"/><g class="than"><circle class="nen" cx="${n.nx}" cy="${n.ny}" r="28"/><svg x="${n.nx - 20}" y="${n.ny - 20}" width="40" height="40" viewBox="0 0 64 64">${HINH[n.id]}</svg>${TD.den[n.id] ? `<circle cx="${n.nx + 21}" cy="${n.ny - 21}" r="11" fill="#1f9d57" stroke="#fff" stroke-width="2.500"/><path d="M${n.nx + 16} ${n.ny - 21}l4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>` : ''}</g>${nhanGhim(n)}</g>`).join('')}
     ${cuoi ? khach(cuoi.x, cuoi.y - 36, .55) : ''}</svg></div>
-    <div class="dai"><p>Đã đi <b>${soDen()}/${NOI.length}</b> nơi · ${hieu(tongDam())}</p><div class="ve-ds">${NOI.map(n => { const d = TD.den[n.id]; return `<button data-id="${n.id}" class="${d ? 'da' : ''}"><svg viewBox="0 0 64 64">${HINH[n.id]}</svg><span><b>${n.zh}</b><small class="py">${n.py}</small><small>${n.vi}</small><small>${d ? `Đã đi · ${'★'.repeat(d.sao)}` : 'Chưa đi'}</small></span></button>`; }).join('')}</div></div>`);
+    <div class="dai"><p>Đã đi <b>${soDen()}/${NOI.length}</b> nơi · ${hieu(tongDam())}</p><div class="ve-ds">${NOI.map(n => { const d = TD.den[n.id]; return `<button data-id="${n.id}" class="${d ? 'da' : ''}"><img src="${ANH[n.id].nho}" alt="" width="84" height="84" loading="lazy"><span><b>${n.zh}</b><small class="py">${n.py}</small><small>${n.vi}</small></span><em>${d ? '★'.repeat(d.sao) : 'Chưa đi'}</em></button>`; }).join('')}</div></div>`);
   const cuon = o.querySelector('.cuon'), svg = cuon.firstElementChild;
   const co = () => { if (!svg.isConnected) return removeEventListener('resize', co); const w = Math.max(720, Math.min(cuon.clientWidth, cuon.clientHeight * BAN_DO.W / BAN_DO.H)); svg.style.width = w + 'px'; svg.style.height = w * BAN_DO.H / BAN_DO.W + 'px'; };
   co(); addEventListener('resize', co);
@@ -679,16 +788,21 @@ function moBanDo() {
   };
   o.onkeydown = e => { const g = e.target.closest('.ghim'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); moVe(N[g.dataset.id]); } };
 }
+// Nhan ten duoi ghim: chu Han + pinyin tren mot the trang
+function nhanGhim(n) {
+  const w = Math.max(n.zh.length * 25, n.py.length * 9.4) + 20;
+  return `<rect class="nhan-ghim" x="${n.nx - w / 2}" y="${n.ny + 24}" width="${w}" height="51" rx="13"/><text class="chu" x="${n.nx}" y="${n.ny + 49}">${n.zh}</text><text class="py" x="${n.nx}" y="${n.ny + 67}">${n.py}</text>`;
+}
 function moVe(n) {
   const d = TD.den[n.id];
-  const l = lop(`<div class="hop" style="--m:${n.mau}">${anh(n.id, '', HINH[n.id])}<div class="trong"><div class="ten-noi"><span class="zh">${n.zh}</span><div><b>${n.vi}</b><span>${n.py}</span></div>${loa(n.zh)}</div><p>${n.nghia}</p>${d ? `<p><b>Đã đi ngày ${ngayVN(d.luc)}</b> · ${d.dam} dặm ${'★'.repeat(d.sao)}</p>` : ''}<div class="nut-hang"><button class="nut phu" data-x>Để sau</button><button class="nut" data-di>${d ? 'Đi lại lần nữa' : 'Lên tàu'}</button></div></div></div>`);
+  const l = lop(`<div class="hop" style="--m:${n.mau}">${anh(n.id, '', HINH[n.id])}<div class="trong"><div class="ten-noi"><span class="zh">${n.zh}</span><div><b>${n.vi}</b><span>${n.py}</span></div>${loa(n.zh)}</div><p>${chuRu(n.nghia)}</p>${d ? `<p><b>Đã đi ngày ${ngayVN(d.luc)}</b> · ${d.dam} dặm ${'★'.repeat(d.sao)}</p>` : ''}<div class="nut-hang"><button class="nut phu" data-x>Để sau</button><button class="nut" data-di>${d ? 'Đi lại lần nữa' : 'Lên tàu'}</button></div></div></div>`);
   noi(n.zh); l.querySelector('[data-di]').onclick = () => { l.remove(); diTau(n); };
 }
 
 // ---------- di tau ----------
 function diTau(n) {
   const tu = NOI.find(x => x.id === TD.duong[TD.duong.length - 1]);
-  const o = man('tau', canh(true, 160) + `<div class="ve-tau"><div><span class="zh">${tu && tu !== n ? tu.zh : '越南'}</span>${tu && tu !== n ? tu.vi : 'Việt Nam'}</div><i></i><div><span class="zh">${n.zh}</span>${n.vi}</div></div>`);
+  const o = man('tau', canh(true, 160) + `<div class="ve-tau"><div><span class="zh">${tu && tu !== n ? tu.zh : '越南'}</span><small>${tu && tu !== n ? tu.py : 'Yuènán'}</small>${tu && tu !== n ? tu.vi : 'Việt Nam'}</div><i></i><div><span class="zh">${n.zh}</span><small>${n.py}</small>${n.vi}</div></div>`);
   AM.tau(); let xong = false; const t = () => { if (!xong) { xong = true; moNoi(n, 0); } };
   o.onclick = t; setTimeout(() => o.isConnected && t(), it ? 900 : 2700);
 }
@@ -700,8 +814,8 @@ const MON_HINH = '<path fill="#fff" d="M6 30h52c0 16-10 26-26 26S6 46 6 30z"/><p
 function moNoi(n, b) {
   const [mz, mp, mv, mt] = n.mon;
   const trang = [
-    () => `<div class="trang">${anh(n.id, '', HINH[n.id])}<div class="chu"><div class="ten-noi"><span class="zh">${n.zh}</span><div><b>${n.vi}</b><span>${n.py}${n.tinhVi ? ' · ' + n.tinhVi : ''}</span></div>${loa(n.zh)}</div><p>${n.nghia}</p><div class="y">${n.biet.map(x => `<p><b>${x[0]}</b>${x[1]}</p>`).join('')}</div></div></div>`,
-    () => `<div class="trang">${anh('m_' + n.id, '', MON_HINH)}<div class="chu"><div class="ten-noi"><span class="zh">${mz}</span>${loa(mz)}<div><b>${mv}</b><span>${mp}</span></div></div><p>${mt}</p><div class="y"><p><b>Gọi món như người bản địa</b><span class="zh">服务员，我要${mz}！</span><br>Fúwùyuán, wǒ yào ${mp}!<br>Phục vụ ơi, cho mình món này!</p></div></div></div>`,
+    () => `<div class="trang">${anh(n.id, '', HINH[n.id])}<div class="chu"><div class="ten-noi"><span class="zh">${n.zh}</span><div><b>${n.vi}</b><span>${n.py}${n.tinhVi ? ' · ' + chuRu(n.tinhVi) : ''}</span></div>${loa(n.zh)}</div><p>${chuRu(n.nghia)}</p><div class="y">${n.biet.map(x => `<p><b>${chuRu(x[0])}</b>${chuRu(x[1])}</p>`).join('')}</div></div></div>`,
+    () => `<div class="trang">${anh('m_' + n.id, '', MON_HINH)}<div class="chu"><div class="ten-noi"><span class="zh">${mz}</span>${loa(mz)}<div><b>${mv}</b><span>${mp}</span></div></div><p>${chuRu(mt)}</p><div class="y"><p><b>Gọi món như người bản địa</b>${chuCau(`服务员，我要${mz}！`)}${loa(`服务员，我要${mz}！`)}</p></div></div></div>`,
     () => `<div class="trang tu-trang" style="display:block;padding:20px 16px"><h2>Hành lý từ vựng</h2><p style="margin:4px 0 14px">Chạm từng thẻ để nghe. Các từ này sẽ dùng ngay trong thử thách.</p><div class="tu-luoi">${n.tu.map(t => `<button data-tu="${t[0]}"><span class="zh">${t[0]}</span><i>${t[1]}</i><small>${t[2]}</small></button>`).join('')}</div></div>`
   ];
   const o = man('noi', `<div class="buoc"><button class="dong" aria-label="Về bản đồ">✕</button>${buocHtml(b)}</div><div class="than-noi">${trang[b]()}</div><div class="chan">${b ? '<button class="nut phu" data-l>Quay lại</button>' : ''}<button class="nut" data-t>${['Đi ăn thôi!', 'Học từ mới', 'Vào thử thách'][b]}</button></div>`);
@@ -714,7 +828,9 @@ function moNoi(n, b) {
 
 // ---------- thu thach + hoi nhanh ----------
 function khungChoi(n, b, ten, mo) {
-  const o = man('choi', `<div class="buoc"><button class="dong" aria-label="Rời thử thách">✕</button>${buocHtml(b)}</div><div class="buoc" style="padding-top:0"><div style="line-height:1.25"><b>${ten}</b><br><small>${mo}</small></div><div class="vach" style="max-width:260px;margin-left:auto"><i></i></div></div><div class="san"></div>`);
+  const o = man('choi', `<div class="dau-choi"><div class="buoc"><button class="dong" aria-label="Rời thử thách">✕</button>${buocHtml(b)}</div><div class="ten-choi"><div><b>${ten}</b><small>${mo}</small></div><button class="goi" title="Đổi mức gợi ý"></button></div></div><div class="vach"><i></i></div><div class="san-ngoai"><div class="canh-nen">${CANH_NOI(n.id)}</div><div class="san"></div></div>`);
+  const g = o.querySelector('.goi'), veG = () => { document.body.dataset.goi = TD.goi; g.innerHTML = `<span>Gợi ý</span><b>${['Chỉ chữ Hán', 'Có pinyin', 'Pinyin + nghĩa'][TD.goi]}</b>`; };
+  veG(); g.onclick = () => { TD.goi = (TD.goi + 2) % 3; luu(); AM.bam(); veG(); };
   o.style.setProperty('--m', n.mau); o.querySelector('.dong').onclick = () => roiGame(moBanDo); return o;
 }
 function moChoi(n) {
@@ -737,11 +853,11 @@ function moHoi(n, diemChoi) {
   const ve = () => {
     const [h, a, g] = n.hoi[i], zh = /^[^a-zà-ỹ]+$/i.test(h), ds = tron(a.map((x, j) => [x, j]));
     o.querySelector('.vach i').style.width = i / n.hoi.length * 100 + '%';
-    san.innerHTML = `${anh(h.includes(n.mon[0]) || a[0] === n.mon[0] ? 'm_' + n.id : n.id, 'hoi-anh', HINH[n.id])}<div class="de"><p class="${zh ? 'de-zh zh' : 'de-vi'}">${h}</p></div><div class="dap">${ds.map(([x, j]) => `<button data-j="${j}" class="${/[一-龥]/.test(x) ? 'zh' : ''}">${x}</button>`).join('')}</div>`;
+    san.innerHTML = `${anh(h.includes(n.mon[0]) || a[0] === n.mon[0] ? 'm_' + n.id : n.id, 'hoi-anh', HINH[n.id])}<div class="de"><p class="${zh ? 'de-zh' : 'de-vi'}">${zh ? chuCau(h) + loa(h) : chuRu(h)}</p></div><div class="dap">${ds.map(([x, j]) => `<button data-j="${j}" class="${LA_HAN.test(x) ? 'han' : ''}">${/^[一-龥]+$/.test(x) ? chuTu(x) : chuRu(x)}</button>`).join('')}</div>`;
     san.style.setProperty('--m', n.mau);
     san.onclick = e => {
       const b = e.target.closest('[data-j]'); if (!b) return; san.onclick = null; const ok = b.dataset.j === '0'; if (ok) d++; else b.classList.add('sai');
-      san.querySelector('[data-j="0"]').classList.add('dung'); phan(o, ok, ok ? g : `Đáp án: <b>${a[0]}</b>. ${g}`, () => { ++i < n.hoi.length ? ve() : ketThuc(n, diemChoi * .65 + d / n.hoi.length * .35); }, zh ? h : '');
+      san.querySelector('[data-j="0"]').classList.add('dung'); phan(o, ok, ok ? chuRu(g) : `Đáp án: <b>${chuRu(a[0])}</b>. ${chuRu(g)}`, () => { ++i < n.hoi.length ? ve() : ketThuc(n, diemChoi * .65 + d / n.hoi.length * .35); }, zh ? h : '');
     };
   };
   ve();

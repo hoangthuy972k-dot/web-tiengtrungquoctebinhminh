@@ -16,9 +16,9 @@
         "giai": "Những viên kẹo nhiều màu — 糖 táng (一块糖: một viên kẹo)."
       },
       {
-        "anh": "vong",
+        "anh": "/images/truc-quan/hsk4/bai-5/sofa.webp",
         "ten": "躺",
-        "giai": "Chiếc võng mắc giữa hai thân cây — chỗ lý tưởng để 躺 tǎng (nằm) nghỉ ngơi."
+        "giai": "Chiếc sô pha êm ái — chỗ lý tưởng để 躺 tǎng (nằm) nghỉ; 躺在沙发上看书: nằm trên sô pha đọc sách."
       },
       {
         "anh": "/images/truc-quan/hsk4/bai-2/tot-nghiep.webp",
@@ -105,8 +105,8 @@
       ],
       "anh": [
         {
-          "anh": "vong",
-          "chu": "躺一会儿"
+          "anh": "/images/truc-quan/hsk4/bai-5/sofa.webp",
+          "chu": "躺在沙发上"
         }
       ],
       "cum": {
@@ -491,6 +491,30 @@
     ]
   },
   "nguonAnh": [
+    {
+      "anh": "tay",
+      "tacPham": "STUDIO 2 in 1 pencil sharpener and eraser, eraser side emphasis",
+      "tacGia": "ShyAndroid",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=159600157"
+    },
+    {
+      "anh": "keo",
+      "tacPham": "Butterscotch-Candies",
+      "tacGia": "Evan-Amos",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=19229500"
+    },
+    {
+      "anh": "/images/truc-quan/hsk4/bai-5/sofa.webp",
+      "tacPham": "A brown sofa (2005-03-03)",
+      "tacGia": "Dan Kamminga from Haarlem, Netherlands",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=379211"
+    },
     {
       "anh": "/images/truc-quan/hsk4/bai-2/tot-nghiep.webp",
       "tacPham": "Graduation diploma, graduation cap and senior ring of Robert Paul Rowan (10009396)",

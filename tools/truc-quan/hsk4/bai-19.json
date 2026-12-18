@@ -545,14 +545,41 @@
       null,
       null,
       null,
-      "/images/hsk4v3/bai-17/anh/bong-ban.webp"
+      null
     ]
   },
   "nguonAnh": [
     {
       "anh": "sui-cao",
-      "tacGia": "",
-      "giayPhepUrl": ""
+      "tacPham": "Cuisine of China 0053.JPG",
+      "tacGia": "Brücke-Osteuropa",
+      "giayPhep": "Public domain",
+      "giayPhepUrl": "",
+      "nguon": "https://commons.wikimedia.org/wiki/File:Cuisine_of_China_0053.JPG"
+    },
+    {
+      "anh": "banh-bao",
+      "tacPham": "Empanadilles xineses (1)",
+      "tacGia": "Francesc Fort",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=85143825"
+    },
+    {
+      "anh": "cau-long",
+      "tacPham": "Shuttlecock - Nelson Art Gallery",
+      "tacGia": "Reddi",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=191832263"
+    },
+    {
+      "anh": "kinh",
+      "tacPham": "Eyeglasses MET CI44.8.61",
+      "tacGia": "The Metropolitan Museum of Art",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=59657910"
     },
     {
       "anh": "/images/hsk4v3/bai-2/anh/bep.webp",
@@ -563,12 +590,28 @@
       "nguon": "https://commons.wikimedia.org/wiki/File:Apartment_Kitchen_with_Sink_and_Oven.jpg"
     },
     {
+      "anh": "dao",
+      "tacPham": "Fennel hearts",
+      "tacGia": "Revital Salomon",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=112417615"
+    },
+    {
       "anh": "/images/hsk4v3/bai-17/anh/bong-ban.webp",
       "tacPham": "Fort Tryon Park td (2019-04-27) - Subway Terrace 29",
       "tacGia": "Tdorante10",
       "giayPhep": "CC BY-SA 4.0",
       "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "nguon": "https://commons.wikimedia.org/w/index.php?curid=112651171"
+    },
+    {
+      "anh": "photo",
+      "tacPham": "Sharp MX-7500 photocopier",
+      "tacGia": "Baron Maddock",
+      "giayPhep": "CC BY 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=127804823"
     },
     {
       "anh": "/images/hsk4v3/bai-15/anh/tiem-cat-toc.webp",

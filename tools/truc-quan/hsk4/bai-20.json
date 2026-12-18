@@ -537,6 +537,54 @@
   },
   "nguonAnh": [
     {
+      "anh": "vit-quay",
+      "tacPham": "Peking duck slices",
+      "tacGia": "Fumikas Sagisavas",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=154898485"
+    },
+    {
+      "anh": "cay-xang",
+      "tacPham": "Modern gas station column",
+      "tacGia": "Newspaper \"Number One\" (photographer Petr Sanzhiev)",
+      "giayPhep": "Public domain",
+      "giayPhepUrl": "",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=114926770"
+    },
+    {
+      "anh": "cao-toc",
+      "tacPham": "20260614 Henan S1 Expressway and G4 Expressway near Xinzheng Airport",
+      "tacGia": "Windmemories",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=201513824"
+    },
+    {
+      "anh": "chia-khoa",
+      "tacPham": "KEYS ",
+      "tacGia": "Kid Keen 47",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=87654675"
+    },
+    {
+      "anh": "the-len-may-bay",
+      "tacPham": "Saudia boarding pass",
+      "tacGia": "Saudia",
+      "giayPhep": "Public domain",
+      "giayPhepUrl": "",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=191159687"
+    },
+    {
+      "anh": "cung-ly",
+      "tacPham": "3 beer glasses toast",
+      "tacGia": "Benreis",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=150726873"
+    },
+    {
       "anh": "/images/hsk4v3/bai-18/anh/pho-an-vat.webp",
       "tacPham": "DZ6 0963 Nighttime entrance to a bustling open-air food market brightly lit with decorative archway and colorful mascots flanking rows of red plastic chairs and food stalls",
       "tacGia": "PattayaPatrol",
@@ -546,13 +594,19 @@
     },
     {
       "anh": "ot",
-      "tacGia": "",
-      "giayPhepUrl": ""
+      "tacPham": "Box of Chilis (Unsplash).jpg",
+      "tacGia": "Jonathan Niederhoffer",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://commons.wikimedia.org/wiki/File:Box_of_Chilis_(Unsplash).jpg"
     },
     {
       "anh": "canh-chua",
-      "tacGia": "",
-      "giayPhepUrl": ""
+      "tacPham": "酸汤牛肉.jpg",
+      "tacGia": "Leeinm",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/wiki/File:%E9%85%B8%E6%B1%A4%E7%89%9B%E8%82%89.jpg"
     }
   ]
 }

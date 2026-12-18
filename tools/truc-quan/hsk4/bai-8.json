@@ -487,7 +487,7 @@
     ],
     "anh": [
       null,
-      "/images/hsk4v3/bai-8/anh/phong-canh.webp",
+      null,
       null,
       null,
       null
@@ -529,7 +529,7 @@
     {
       "anh": "mam",
       "tacPham": "WIkibooks planting-chives sprout",
-      "tacGia": "Chive_seedlings_sprouting.jpg: Norman21 derivative work: Theornamentalist",
+      "tacGia": "Norman21; derivative work: Theornamentalist",
       "giayPhep": "CC BY-SA 3.0",
       "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "nguon": "https://commons.wikimedia.org/w/index.php?curid=18834673"

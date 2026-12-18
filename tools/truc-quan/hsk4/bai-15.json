@@ -46,7 +46,7 @@
         ],
         "棒": [
           "太棒了",
-          "你真棒"
+          "表演得真棒"
         ]
       },
       "vd": {
@@ -201,8 +201,8 @@
       ],
       "cum": {
         "孙子": [
-          "我孙子",
-          "两个孙子"
+          "两个孙子",
+          "带孙子"
         ],
         "寒假": [
           "放寒假",
@@ -227,8 +227,8 @@
       ],
       "cum": {
         "父亲": [
-          "我父亲",
-          "父亲和母亲"
+          "父亲和母亲",
+          "一位优秀的父亲"
         ],
         "儿童": [
           "七岁左右的儿童",
@@ -531,6 +531,14 @@
       "giayPhep": "CC BY-SA 4.0",
       "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "nguon": "https://commons.wikimedia.org/wiki/File:Vero_Cell_COVID-19_vaccine_vial,_cotton_swab_and_syringe.jpg"
+    },
+    {
+      "anh": "go-cua",
+      "tacPham": "Door knocker in Lecce 01",
+      "tacGia": "Bernard Gagnon",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=147635657"
     }
   ]
 }

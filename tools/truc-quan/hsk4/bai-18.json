@@ -545,12 +545,44 @@
   },
   "nguonAnh": [
     {
+      "anh": "cau",
+      "tacPham": "Pont de Ceps, Roquebrun, Hérault 01",
+      "tacGia": "Christian Ferrer",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=27861802"
+    },
+    {
+      "anh": "nuoc-khoang",
+      "tacPham": "Water Bottles Image",
+      "tacGia": "Thad Zajdowicz",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=110686901"
+    },
+    {
+      "anh": "phong-bi",
+      "tacPham": "Letter from Aubrey Hall to Margaret Hall, 1935-12-25, envelope back",
+      "tacGia": "H. Aubrey Hall",
+      "giayPhep": "Public domain",
+      "giayPhepUrl": "",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=93729388"
+    },
+    {
       "anh": "/images/hsk4v3/bai-3/anh/mat-khau.webp",
       "tacPham": "ATM pinpad in german.jpg",
       "tacGia": "Neitram at German Wikipedia",
       "giayPhep": "CC BY-SA 3.0",
       "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "nguon": "https://commons.wikimedia.org/wiki/File:ATM_pinpad_in_german.jpg"
+    },
+    {
+      "anh": "xe-canh-sat",
+      "tacPham": "Devon and Cornwall Police car, Ilfracombe, North Devon, England, 2005",
+      "tacGia": "Dodo",
+      "giayPhep": "Public domain",
+      "giayPhepUrl": "",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=422291"
     },
     {
       "anh": "/images/hsk4v3/bai-3/anh/ma-qr.webp",

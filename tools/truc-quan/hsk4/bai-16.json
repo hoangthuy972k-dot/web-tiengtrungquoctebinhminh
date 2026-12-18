@@ -23,7 +23,7 @@
       {
         "anh": "moc-ao",
         "ten": "挂",
-        "giai": "Áo khoác treo trên móc tường — 挂 guà (treo); 挂在墙上: treo trên tường."
+        "giai": "Hàng móc gắn trên tường để 挂 guà (treo) áo, mũ; 挂在墙上: treo trên tường."
       }
     ]
   },
@@ -529,6 +529,30 @@
       "giayPhep": "CC BY-SA 4.0",
       "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "nguon": "https://commons.wikimedia.org/wiki/File:UIUC_doctoral_regalia.jpg"
+    },
+    {
+      "anh": "fax",
+      "tacPham": "Samsung SF-370 fax machine with inkjet printing on normal paper (edited, no BG)",
+      "tacGia": "Pittigrilli",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=144795161"
+    },
+    {
+      "anh": "moc-ao",
+      "tacPham": "Coat hooks",
+      "tacGia": "Sevela.p",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=18881069"
+    },
+    {
+      "anh": "ngoai-o",
+      "tacPham": "Dülmen, Kirchspiel, Erdbeerfeld -- 2015 -- 6492-6",
+      "tacGia": "Dietmar Rabich",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=40710041"
     }
   ]
 }

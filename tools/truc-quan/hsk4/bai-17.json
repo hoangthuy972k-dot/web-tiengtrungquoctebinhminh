@@ -210,8 +210,8 @@
       ],
       "anh": [
         {
-          "anh": "long-cho",
-          "chu": "狗毛"
+          "anh": "/images/truc-quan/hsk1v3/bai-9/cho-con.webp",
+          "chu": "小狗的毛"
         }
       ],
       "cum": {
@@ -228,8 +228,8 @@
         "毛": [
           "这只猫的毛又白又长，摸起来很舒服。",
           [
-            "这只小猫的毛又白又干净。",
-            "Lông con mèo nhỏ này vừa trắng vừa sạch."
+            "这只小狗的毛又短又干净。",
+            "Lông con chó nhỏ này vừa ngắn vừa sạch."
           ]
         ],
         "抱": [
@@ -502,7 +502,7 @@
       null,
       null,
       null,
-      "/images/hsk4v3/bai-13/anh/rung.webp",
+      null,
       null
     ]
   },
@@ -516,12 +516,44 @@
       "nguon": "https://commons.wikimedia.org/w/index.php?curid=130406104"
     },
     {
+      "anh": "may",
+      "tacPham": "Cumulus clouds in Russia. img 085",
+      "tacGia": "Dmitry Makeev",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=85149086"
+    },
+    {
       "anh": "/images/hsk4v3/bai-13/anh/ho.webp",
       "tacPham": "Siberian Tiger (29250157550)",
       "tacGia": "Mathias Appel",
       "giayPhep": "CC0",
       "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
       "nguon": "https://commons.wikimedia.org/w/index.php?curid=53774197"
+    },
+    {
+      "anh": "dai-duong",
+      "tacPham": "Colorful life in the busy reef, Similan Island THAILAND",
+      "tacGia": "Supachaiv",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=194884241"
+    },
+    {
+      "anh": "nang-tien-ca",
+      "tacPham": "Expo 2010 Denmark Pavilion- Little Mermaid Statue from Copenhagen Harbor 07",
+      "tacGia": "Gary Lee Todd, Ph.D.",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=103849716"
+    },
+    {
+      "anh": "/images/truc-quan/hsk1v3/bai-9/cho-con.webp",
+      "tacPham": "Beagle puppy portrait",
+      "tacGia": "Tim Lloyd",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=2173356"
     },
     {
       "anh": "/images/truc-quan/hsk5/bai-1/micro-dai.webp",

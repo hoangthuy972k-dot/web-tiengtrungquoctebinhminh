@@ -21,9 +21,9 @@
         "giai": "Tờ bài thi có những chỗ trống cần điền — 填空 tiánkòng (填空题: bài điền vào chỗ trống)."
       },
       {
-        "anh": "doc-sach",
-        "ten": "页",
-        "giai": "Cuốn sách mở ra, từng trang giấy — 页 yè (trang). Bài khoá: 半个小时就可以读10页。"
+        "anh": "/images/truc-quan/hsk4/bai-6/tieu-thuyet.webp",
+        "ten": "阅读",
+        "giai": "Những chồng sách cao ngất — nhà người mê 阅读 yuèdú (đọc sách báo) thì 客厅 chỗ nào cũng là sách."
       }
     ]
   },
@@ -131,8 +131,8 @@
       ],
       "anh": [
         {
-          "anh": "doc-sach",
-          "chu": "一页书"
+          "anh": "/images/truc-quan/hsk4/bai-6/tieu-thuyet.webp",
+          "chu": "坚持阅读"
         }
       ],
       "cum": {
@@ -503,12 +503,36 @@
   },
   "nguonAnh": [
     {
+      "anh": "tap-chi",
+      "tacPham": "Komoro Station magazine rack ac",
+      "tacGia": "Asturio Cantabrio",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=61397101"
+    },
+    {
       "anh": "/images/hsk4v3/bai-2/anh/phong-khach.webp",
       "tacPham": "KseDan SmartStayRide Apartments - Living room interior and dining table at Silver Lake Serbia.png",
       "tacGia": "KseDanTravel",
       "giayPhep": "CC BY-SA 4.0",
       "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "nguon": "https://commons.wikimedia.org/wiki/File:KseDan_SmartStayRide_Apartments_-_Living_room_interior_and_dining_table_at_Silver_Lake_Serbia.png"
+    },
+    {
+      "anh": "bai-thi",
+      "tacPham": "Scantron form 815-E Half Testing Sheet",
+      "tacGia": "Lexilovescaffeine",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=194319592"
+    },
+    {
+      "anh": "/images/truc-quan/hsk4/bai-6/tieu-thuyet.webp",
+      "tacPham": "Stack of Books",
+      "tacGia": "Heffloaf",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=55181955"
     }
   ]
 }

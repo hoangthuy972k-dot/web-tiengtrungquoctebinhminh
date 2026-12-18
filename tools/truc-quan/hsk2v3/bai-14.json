@@ -1,0 +1,282 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Mắt em tinh thật đấy!",
+    "mon": [
+      {
+        "anh": "tui",
+        "ten": "包",
+        "giai": "Chiếc túi xách có hai quai — 包 bāo (一个包; 书包 là cặp sách)."
+      },
+      {
+        "anh": "mat",
+        "ten": "眼睛",
+        "giai": "Nhìn gần một con mắt với hàng mi — 眼睛 yǎnjing (大眼睛: mắt to)."
+      },
+      {
+        "anh": "mua",
+        "ten": "跳舞",
+        "giai": "Bộ váy xoè của vũ công ba lê — 跳舞 tiàowǔ là nhảy múa, khiêu vũ."
+      },
+      {
+        "anh": "nha",
+        "ten": "房子",
+        "giai": "Ngôi nhà có mái, cửa sổ, sân vườn — 房子 fángzi (住的房子: nhà đang ở)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "站",
+        "前面"
+      ],
+      "cum": {
+        "站": [
+          "站起来",
+          "站在门口"
+        ],
+        "前面": [
+          "学校前面",
+          "在前面"
+        ]
+      },
+      "vd": {
+        "站": [
+          "一听到老师叫他的名字，他就站起来了。"
+        ],
+        "前面": [
+          [
+            "你往前走，药店就在前面。",
+            "Bạn cứ đi thẳng, hiệu thuốc ở ngay phía trước."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "包",
+        "房子"
+      ],
+      "anh": [
+        {
+          "anh": "tui",
+          "chu": "包 — cái túi"
+        },
+        {
+          "anh": "nha",
+          "chu": "房子 — ngôi nhà"
+        }
+      ],
+      "cum": {
+        "包": [
+          "我的包",
+          "包里"
+        ],
+        "房子": [
+          "买房子",
+          "大房子"
+        ]
+      },
+      "vd": {
+        "包": [
+          "包里是什么东西？快拿出来吧。"
+        ],
+        "房子": [
+          "这个房子比我们以前住的大一些。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "小孩儿",
+        "女孩儿"
+      ],
+      "cum": {
+        "小孩儿": [
+          "一个小孩儿",
+          "很多小孩儿"
+        ],
+        "女孩儿": [
+          "一个女孩儿",
+          "漂亮的女孩儿"
+        ]
+      },
+      "vd": {
+        "小孩儿": [
+          "那个小孩儿跑得真快。"
+        ],
+        "女孩儿": [
+          "我记得你跟我说过，是个女孩儿，学得也很好。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "眼睛",
+        "跳舞"
+      ],
+      "anh": [
+        {
+          "anh": "mat",
+          "chu": "眼睛 — đôi mắt"
+        },
+        {
+          "anh": "mua",
+          "chu": "跳舞 — nhảy múa"
+        }
+      ],
+      "cum": {
+        "眼睛": [
+          "大眼睛",
+          "漂亮的眼睛"
+        ],
+        "跳舞": [
+          "喜欢跳舞",
+          "会跳舞"
+        ]
+      },
+      "vd": {
+        "眼睛": [
+          "他儿子的眼睛大大的，很漂亮。"
+        ],
+        "跳舞": [
+          "我从小就跟老师学跳舞，学了十多年了。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "过年",
+        "没意思"
+      ],
+      "anh": [
+        {
+          "anh": "/images/truc-quan/hsk2v3/bai-13/tet.webp",
+          "chu": "过年 — đón Tết"
+        }
+      ],
+      "cum": {
+        "过年": [
+          "回家过年",
+          "过年的时候"
+        ],
+        "没意思": [
+          "很没意思",
+          "觉得没意思"
+        ]
+      },
+      "vd": {
+        "过年": [
+          "他已经几年没回国了，今年想回国过年。"
+        ],
+        "没意思": [
+          "这个电影很没意思，我们看别的吧。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "位",
+        "姓"
+      ],
+      "cum": {
+        "位": [
+          "一位老师",
+          "几位客人"
+        ],
+        "姓": [
+          "姓王",
+          [
+            "姓什么",
+            "họ gì",
+            "xìng shénme"
+          ]
+        ]
+      },
+      "vd": {
+        "位": [
+          "这位是我们的王老师。"
+        ],
+        "姓": [
+          "我姓李，叫李明，是从上海来的。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "李文",
+        "王一飞"
+      ],
+      [
+        "李文",
+        "王一飞",
+        "杨同乐"
+      ],
+      [
+        "李文",
+        "王一飞",
+        "杨同乐"
+      ],
+      [
+        "王一飞"
+      ]
+    ],
+    "anh": [
+      null,
+      null,
+      null,
+      {
+        "anh": "mua",
+        "chu": "Đồng Lạc hát hay, nhảy cũng đẹp"
+      }
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "tui",
+      "tacPham": "Kate Spade handbag",
+      "tacGia": "Make Lemons from Cheverly",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=75122157"
+    },
+    {
+      "anh": "mat",
+      "tacPham": "Blue eye",
+      "tacGia": "Steve Jurvetson from Menlo Park, USA",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=745351"
+    },
+    {
+      "anh": "mua",
+      "tacPham": "Colourful ballet tutu",
+      "tacGia": "Photograph by northbaywanderer, background removed by Editor at Large",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=1943556"
+    },
+    {
+      "anh": "nha",
+      "tacPham": "Hecker House - Detroit Michigan",
+      "tacGia": "Andrew Jameson at en.wikipedia",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=4555944"
+    },
+    {
+      "anh": "/images/truc-quan/hsk2v3/bai-13/tet.webp",
+      "tacPham": "Red-lantern-1202514",
+      "tacGia": "Silentpilot",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=75924834"
+    }
+  ]
+}

@@ -1,0 +1,537 @@
+{
+  "khoiDong": {
+    "de": "Các nhân vật trong bài hẹn nhau ở nhiều nơi. Chạm một ảnh rồi chạm tên nơi đó.",
+    "goiY": "chọn tên nơi đúng cho mỗi ảnh",
+    "nhanTen": "Nơi",
+    "khen": "🎉 Đúng hết! Em biết hẹn nhau ở đâu rồi!",
+    "mon": [
+      {
+        "anh": "rap-phim",
+        "ten": "电影院",
+        "giai": "Ghế ngồi trước màn hình chiếu lớn — 电影院 diànyǐngyuàn: rạp chiếu phim, nơi 看电影."
+      },
+      {
+        "anh": "benh-vien",
+        "ten": "医院",
+        "giai": "Cổng bệnh viện — 医院 yīyuàn; Lưu Minh 八点去医院上班."
+      },
+      {
+        "anh": "cua-hang",
+        "ten": "店",
+        "giai": "Cửa tiệm nhỏ bên đường — 店 diàn: cửa hàng; ghé vào 买些菜."
+      },
+      {
+        "anh": "/images/truc-quan/hsk1v3/bai-4/ngoi-nha.webp",
+        "ten": "家",
+        "giai": "Ngôi nhà — 我在家里呢: tôi đang ở nhà (家 jiā)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "现在",
+        "点"
+      ],
+      "anh": [
+        {
+          "anh": "dong-ho",
+          "chu": "现在几点？— đồng hồ"
+        }
+      ],
+      "cum": {
+        "现在": [
+          "现在去"
+        ],
+        "点": [
+          "几点",
+          "八点"
+        ]
+      },
+      "vd": {
+        "现在": [
+          "现在几点？"
+        ],
+        "点": [
+          [
+            "你几点下班？——六点。",
+            "Mấy giờ bạn tan làm? — Sáu giờ."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "分",
+        "半"
+      ],
+      "cum": {
+        "分": [
+          "十分",
+          "八点十分"
+        ],
+        "半": [
+          "两点半",
+          "八点半"
+        ]
+      },
+      "vd": {
+        "分": [
+          "我上午十点十分有课。"
+        ],
+        "半": [
+          "四点半下课。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "分钟",
+        "后"
+      ],
+      "cum": {
+        "分钟": [
+          "十分钟",
+          "几分钟"
+        ],
+        "后": [
+          "下课后",
+          "上班后"
+        ]
+      },
+      "vd": {
+        "分钟": [
+          "我十分钟后去。"
+        ],
+        "后": [
+          [
+            "下班后你做什么？",
+            "Tan làm xong bạn làm gì?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "早上",
+        "晚上"
+      ],
+      "anh": [
+        {
+          "anh": "binh-minh",
+          "chu": "早上 — buổi sáng sớm"
+        },
+        {
+          "anh": "dem",
+          "chu": "晚上 — buổi tối"
+        }
+      ],
+      "cum": {
+        "早上": [
+          "今天早上",
+          "早上八点"
+        ],
+        "晚上": [
+          "明天晚上",
+          "晚上八点"
+        ]
+      },
+      "vd": {
+        "早上": [
+          [
+            "明天早上你去医院吗？",
+            "Sáng mai bạn có đến bệnh viện không?"
+          ]
+        ],
+        "晚上": [
+          "我晚上六点半下班。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "上午",
+        "下午"
+      ],
+      "cum": {
+        "上午": [
+          "今天上午",
+          "上午上课"
+        ],
+        "下午": [
+          "明天下午",
+          "下午两点"
+        ]
+      },
+      "vd": {
+        "上午": [
+          [
+            "星期六上午我休息。",
+            "Sáng thứ bảy tôi nghỉ."
+          ]
+        ],
+        "下午": [
+          "我们下午两点见吧。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "课",
+        "事"
+      ],
+      "cum": {
+        "课": [
+          "中文课"
+        ],
+        "事": [
+          "有事",
+          "什么事"
+        ]
+      },
+      "vd": {
+        "课": [
+          [
+            "今天上午我没有课。",
+            "Sáng nay tôi không có tiết học."
+          ]
+        ],
+        "事": [
+          "我不想去，下午还有事。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "上课",
+        "下课"
+      ],
+      "cum": {
+        "上课": [
+          "去上课",
+          "几点上课"
+        ],
+        "下课": [
+          "几点下课",
+          "下课休息"
+        ]
+      },
+      "vd": {
+        "上课": [
+          "我明天下午两点还上课呢。"
+        ],
+        "下课": [
+          [
+            "我四点下课，你呢？",
+            "Mình bốn giờ tan học, còn bạn?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "上班",
+        "医院"
+      ],
+      "anh": [
+        {
+          "anh": "benh-vien",
+          "chu": "医院 — bệnh viện"
+        }
+      ],
+      "cum": {
+        "上班": [
+          "去上班",
+          "在医院上班"
+        ],
+        "医院": [
+          "去医院",
+          "医院里"
+        ]
+      },
+      "vd": {
+        "上班": [
+          "我八点去医院上班。"
+        ],
+        "医院": [
+          [
+            "医院里人很多。",
+            "Trong bệnh viện rất đông người."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "电影院",
+        "电影"
+      ],
+      "anh": [
+        {
+          "anh": "rap-phim",
+          "chu": "电影院 — rạp chiếu phim"
+        }
+      ],
+      "cum": {
+        "电影院": [
+          "去电影院",
+          "在电影院"
+        ],
+        "电影": [
+          "看电影",
+          "中国电影"
+        ]
+      },
+      "vd": {
+        "电影院": [
+          "下午我想去电影院看电影。"
+        ],
+        "电影": [
+          [
+            "你喜欢中国电影吗？",
+            "Bạn có thích phim Trung Quốc không?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "看",
+        "见"
+      ],
+      "cum": {
+        "看": [
+          "看什么",
+          "想看"
+        ],
+        "见": [
+          "明天见",
+          "下午见"
+        ]
+      },
+      "vd": {
+        "看": [
+          [
+            "你看，这是我的新手机！",
+            "Cậu xem này, đây là điện thoại mới của mình!"
+          ]
+        ],
+        "见": [
+          [
+            "老师，明天见！",
+            "Chào cô, mai gặp lại ạ!"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "在",
+        "家"
+      ],
+      "anh": [
+        {
+          "anh": "/images/truc-quan/hsk1v3/bai-4/ngoi-nha.webp",
+          "chu": "在家 — ở nhà"
+        }
+      ],
+      "cum": {
+        "在": [
+          "在家",
+          "在电影院"
+        ],
+        "家": [
+          "我家",
+          "家里"
+        ]
+      },
+      "vd": {
+        "在": [
+          [
+            "你在哪儿呢？——我在医院。",
+            "Bạn đang ở đâu thế? — Mình ở bệnh viện."
+          ]
+        ],
+        "家": [
+          "我在家里呢。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "里",
+        "店"
+      ],
+      "anh": [
+        {
+          "anh": "cua-hang",
+          "chu": "店 — cửa tiệm"
+        }
+      ],
+      "cum": {
+        "里": [
+          "家里",
+          "店里"
+        ],
+        "店": [
+          "去店里",
+          "那边的店"
+        ]
+      },
+      "vd": {
+        "里": [
+          [
+            "店里有面条儿吗？",
+            "Trong tiệm có mì sợi không?"
+          ]
+        ],
+        "店": [
+          "你去店里买些菜吧。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "菜"
+      ],
+      "anh": [
+        {
+          "anh": "/images/truc-quan/hsk1v3/bai-5/nau-an.webp",
+          "chu": "做菜 — xào rau"
+        }
+      ],
+      "cum": {
+        "菜": [
+          "做菜",
+          "店里的菜"
+        ]
+      },
+      "vd": {
+        "菜": [
+          [
+            "这个菜真好吃！",
+            "Món này ngon thật!"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "吧",
+        "呢"
+      ],
+      "cum": {
+        "吧": [
+          "好吧",
+          "休息吧"
+        ],
+        "呢": [
+          "你呢",
+          "明天呢"
+        ]
+      },
+      "vd": {
+        "吧": [
+          [
+            "我们去看电影吧！",
+            "Chúng mình đi xem phim đi!"
+          ]
+        ],
+        "呢": [
+          [
+            "我的手机呢？",
+            "Điện thoại của tôi đâu rồi?"
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "白家月",
+        "安妮"
+      ],
+      [
+        "李文",
+        "白家月"
+      ],
+      [
+        "王一雪",
+        "刘明"
+      ]
+    ],
+    "anh": [
+      null,
+      null,
+      null
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "rap-phim",
+      "tacPham": "Dedicated home theater",
+      "tacGia": "Geoff Sloan",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=46904406"
+    },
+    {
+      "anh": "benh-vien",
+      "tacPham": "Gate 1 of China-Japan Friendship Hospital (20210914133906)",
+      "tacGia": "N509FZ",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=110043275"
+    },
+    {
+      "anh": "cua-hang",
+      "tacPham": "2023-06-03 Shizu convenience store, Residence 23, University of Nottingham Ningbo China 02",
+      "tacGia": "源義信",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=132727223"
+    },
+    {
+      "anh": "/images/truc-quan/hsk1v3/bai-4/ngoi-nha.webp",
+      "tacPham": "John Hobson House at dusk - Astoria, Oregon",
+      "tacGia": "Steve Morgan",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=20380591"
+    },
+    {
+      "anh": "dong-ho",
+      "tacPham": "Modern functual kept battery driven wall clock",
+      "tacGia": "Islander61",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=89255135"
+    },
+    {
+      "anh": "binh-minh",
+      "tacPham": "Sunrise near Mossaka (Congo)",
+      "tacGia": "Bsm15",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=7684332"
+    },
+    {
+      "anh": "dem",
+      "tacPham": "Pudong Shanghai Night Skyline Jan 2018",
+      "tacGia": "David Stanley from Nanaimo, Canada",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=71501706"
+    },
+    {
+      "anh": "/images/truc-quan/hsk1v3/bai-5/nau-an.webp",
+      "tacPham": "Ginger chicken (3168342551)",
+      "tacGia": "Ginny",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=8196053"
+    }
+  ]
+}

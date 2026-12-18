@@ -1,0 +1,227 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ hợp với ảnh đó.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Đúng hết! Gọi điện, ngủ, xem tivi, học bài — em giỏi lắm!",
+    "mon": [
+      {
+        "anh": "dadianhua",
+        "ten": "打电话",
+        "giai": "Áp điện thoại lên tai nói chuyện — đang 打电话 dǎ diànhuà: gọi điện thoại (nhấc máy nói 喂！)."
+      },
+      {
+        "anh": "shuijiao",
+        "ten": "睡觉",
+        "giai": "Chú mèo nhắm mắt ngủ say — 睡觉 shuì jiào: ngủ."
+      },
+      {
+        "anh": "dianshi",
+        "ten": "电视",
+        "giai": "Chiếc tivi kiểu xưa — 电视 diànshì: tivi (看电视: xem tivi)."
+      },
+      {
+        "anh": "xuexi",
+        "ten": "学习",
+        "giai": "Quyển sách mở trên bàn học dưới ánh đèn — 学习 xuéxí: học, học tập."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "喂",
+        "打电话"
+      ],
+      "anh": [
+        {
+          "anh": "dadianhua",
+          "chu": "喂，你好！"
+        }
+      ],
+      "cum": {
+        "打电话": [
+          "想打电话",
+          "几点打电话"
+        ]
+      },
+      "vd": {
+        "喂": [
+          "喂，李老师在吗？"
+        ],
+        "打电话": [
+          "明天给我打电话吧。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "给",
+        "吧"
+      ],
+      "cum": {
+        "给": [
+          "给我打电话",
+          "给老师"
+        ],
+        "吧": [
+          "好吧",
+          "回家吧"
+        ]
+      },
+      "vd": {
+        "给": [
+          "我给妈妈打电话。"
+        ],
+        "吧": [
+          "我们去看电影吧！"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "睡觉",
+        "上午"
+      ],
+      "anh": [
+        {
+          "anh": "shuijiao",
+          "chu": "睡觉"
+        }
+      ],
+      "cum": {
+        "睡觉": [
+          "睡觉前",
+          "去睡觉"
+        ],
+        "上午": [
+          "今天上午",
+          "上午十点"
+        ]
+      },
+      "vd": {
+        "睡觉": [
+          "我十点睡觉。"
+        ],
+        "上午": [
+          "我上午在家，下午去学校。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "电视",
+        "喜欢"
+      ],
+      "anh": [
+        {
+          "anh": "dianshi",
+          "chu": "电视"
+        }
+      ],
+      "cum": {
+        "电视": [
+          "看电视",
+          "电视里"
+        ],
+        "喜欢": [
+          "喜欢学习",
+          "很喜欢"
+        ]
+      },
+      "vd": {
+        "电视": [
+          "爸爸在看电视呢。"
+        ],
+        "喜欢": [
+          "我喜欢喝茶。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "学习",
+        "也"
+      ],
+      "anh": [
+        {
+          "anh": "xuexi",
+          "chu": "学习"
+        }
+      ],
+      "cum": {
+        "学习": [
+          "学习汉语",
+          "学习汉字"
+        ],
+        "也": [
+          "也是",
+          "也去"
+        ]
+      },
+      "vd": {
+        "学习": [
+          "你在哪儿学习汉语？"
+        ],
+        "也": [
+          "我也是学生。",
+          [
+            "我爸爸是医生，我妈妈也是医生。",
+            "Bố tôi là bác sĩ, mẹ tôi cũng là bác sĩ."
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "朋友",
+        "学生"
+      ],
+      [
+        "朋友",
+        "学生"
+      ],
+      [
+        "学生",
+        "老师"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "dadianhua",
+      "tacPham": "Guy Man",
+      "tacGia": "Freestocks.org",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://stocksnap.io/photo/guy-man-BS14HROXH6"
+    },
+    {
+      "anh": "shuijiao",
+      "tacPham": "Sleeping Cat",
+      "tacGia": "Travel Photographer",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://stocksnap.io/photo/sleeping-cat-CYUELCXZ74"
+    },
+    {
+      "anh": "dianshi",
+      "tacPham": "The last one of TTV television set 20220428",
+      "tacGia": "Solomon203",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=117994946"
+    },
+    {
+      "anh": "xuexi",
+      "tacPham": "Book Reading",
+      "tacGia": "Aaron Burden",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://stocksnap.io/photo/book-reading-MCC6WG6ZN5"
+    }
+  ]
+}

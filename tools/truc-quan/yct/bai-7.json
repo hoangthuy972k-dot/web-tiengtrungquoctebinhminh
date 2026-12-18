@@ -1,0 +1,231 @@
+{
+  "khoiDong": {
+    "de": "Meo meo, gâu gâu! Con nhìn từng con vật rồi chọn tên đúng nhé.",
+    "goiY": "chọn tên con vật",
+    "nhanTen": "Con vật",
+    "khen": "🎉 Giỏi quá! Con gọi đúng tên hết các con vật rồi!",
+    "mon": [
+      {
+        "anh": "meo",
+        "ten": "猫",
+        "giai": "Meo meo! Đây là con mèo — 猫 māo."
+      },
+      {
+        "anh": "cho",
+        "ten": "狗",
+        "giai": "Gâu gâu! Đây là con chó — 狗 gǒu."
+      },
+      {
+        "anh": "ca-vang",
+        "ten": "鱼",
+        "giai": "Chú cá vàng bơi trong nước — 鱼 yú là con cá."
+      },
+      {
+        "anh": "chim-se",
+        "ten": "鸟",
+        "giai": "Chú chim nhỏ đậu trên cành — 鸟 niǎo là con chim."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "这",
+        "那"
+      ],
+      "cum": {
+        "这": [
+          [
+            "这个",
+            "cái này"
+          ]
+        ],
+        "那": [
+          [
+            "那个",
+            "cái kia"
+          ]
+        ]
+      },
+      "vd": {
+        "这": [
+          "这是我的狗。"
+        ],
+        "那": [
+          "那是你的猫吗？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "看"
+      ],
+      "anh": [
+        {
+          "anh": "ong-nhom",
+          "chu": "看 — nhìn, xem"
+        }
+      ],
+      "cum": {
+        "看": [
+          [
+            "看看",
+            "xem nào"
+          ],
+          [
+            "看鸟",
+            "ngắm chim"
+          ]
+        ]
+      },
+      "vd": {
+        "看": [
+          "你看，我的狗真大！"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "这儿",
+        "那儿"
+      ],
+      "vd": {
+        "这儿": [
+          "这儿有猫。"
+        ],
+        "那儿": [
+          "那儿有狗吗？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "猫",
+        "狗"
+      ],
+      "anh": [
+        {
+          "anh": "meo",
+          "chu": "猫 — con mèo"
+        },
+        {
+          "anh": "cho",
+          "chu": "狗 — con chó"
+        }
+      ],
+      "cum": {
+        "猫": [
+          [
+            "我的猫",
+            "con mèo của tớ"
+          ]
+        ],
+        "狗": [
+          [
+            "大狗",
+            "chú chó to"
+          ]
+        ]
+      },
+      "vd": {
+        "猫": [
+          "我家有猫。"
+        ],
+        "狗": [
+          "你有狗吗？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "鱼",
+        "鸟"
+      ],
+      "anh": [
+        {
+          "anh": "ca-vang",
+          "chu": "鱼 — con cá"
+        },
+        {
+          "anh": "chim-se",
+          "chu": "鸟 — con chim"
+        }
+      ],
+      "cum": {
+        "鸟": [
+          [
+            "小鸟",
+            "chú chim nhỏ"
+          ]
+        ]
+      },
+      "vd": {
+        "鱼": [
+          "这儿有很多鱼。"
+        ],
+        "鸟": [
+          "鸟真小！"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "乐乐",
+        "明明"
+      ],
+      [
+        "明明",
+        "甜甜"
+      ],
+      [
+        "甜甜",
+        "乐乐"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "meo",
+      "tacPham": "Cat November 2010-1a",
+      "tacGia": "Alvesgaspar",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=12127693"
+    },
+    {
+      "anh": "cho",
+      "tacPham": "Border collie sitting on the grass",
+      "tacGia": "Joselodos",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=163673119"
+    },
+    {
+      "anh": "ca-vang",
+      "tacPham": "Carassius auratus auratus (goldfish) 1",
+      "tacGia": "James St. John",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=95119266"
+    },
+    {
+      "anh": "chim-se",
+      "tacPham": "Rufous-collared sparrow (Zonotrichia capensis costaricensis) 2",
+      "tacGia": "Charles J. Sharp",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=81613130"
+    },
+    {
+      "anh": "ong-nhom",
+      "tacPham": "2023 Lornetka Baigish 8x30 (1)",
+      "tacGia": "Jacek Halicki",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=131634172"
+    }
+  ]
+}

@@ -1,0 +1,488 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ hợp với ảnh đó.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Đúng hết! Em nhớ từ mới nhanh quá!",
+    "mon": [
+      {
+        "anh": "vo-lang",
+        "ten": "开车",
+        "giai": "Vô lăng và bảng đồng hồ trong ô tô — 开车 kāichē: lái xe (ô tô)."
+      },
+      {
+        "anh": "giuong",
+        "ten": "睡觉",
+        "giai": "Chiếc giường với gối và chăn — nơi để 睡觉 shuìjiào: ngủ."
+      },
+      {
+        "anh": "nha-hang",
+        "ten": "饭店",
+        "giai": "Bàn ghế bày sẵn trong nhà hàng — 饭店 fàndiàn, nơi cô Vương hẹn Lý Văn."
+      },
+      {
+        "anh": "dai-hoc",
+        "ten": "大学",
+        "giai": "Cổng một trường đại học — 大学 dàxué; sinh viên là 大学生."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "时候",
+        "昨天"
+      ],
+      "cum": {
+        "时候": [
+          "什么时候",
+          "吃饭的时候"
+        ],
+        "昨天": [
+          "昨天晚上",
+          "昨天上午"
+        ]
+      },
+      "vd": {
+        "时候": [
+          "喂，李文，你什么时候能到饭店？"
+        ],
+        "昨天": [
+          [
+            "你昨天几点睡觉？",
+            "Hôm qua mấy giờ bạn đi ngủ?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "饭店",
+        "找"
+      ],
+      "anh": [
+        {
+          "anh": "nha-hang",
+          "chu": "饭店 — nhà hàng"
+        }
+      ],
+      "cum": {
+        "饭店": [
+          "去饭店",
+          "饭店的菜"
+        ],
+        "找": [
+          "找朋友",
+          "找什么"
+        ]
+      },
+      "vd": {
+        "饭店": [
+          [
+            "我们在饭店吃晚饭吧。",
+            "Chúng mình ăn tối ở nhà hàng nhé."
+          ]
+        ],
+        "找": [
+          [
+            "你找谁？——我找王老师。",
+            "Bạn tìm ai? — Mình tìm cô Vương."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "知道",
+        "问"
+      ],
+      "cum": {
+        "知道": [
+          "不知道",
+          "知道他的名字"
+        ],
+        "问": [
+          "问老师",
+          "问朋友"
+        ]
+      },
+      "vd": {
+        "知道": [
+          [
+            "我不知道他叫什么名字。",
+            "Tôi không biết anh ấy tên là gì."
+          ]
+        ],
+        "问": [
+          "我昨天问他，他对我说，他不去。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "正在",
+        "在"
+      ],
+      "cum": {
+        "正在": [
+          "正在上课",
+          "正在吃饭"
+        ],
+        "在": [
+          "在读书"
+        ]
+      },
+      "vd": {
+        "正在": [
+          "还不知道，正在找呢。"
+        ],
+        "在": [
+          [
+            "妈妈在做饭呢。",
+            "Mẹ đang nấu cơm."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "开车",
+        "车"
+      ],
+      "anh": [
+        {
+          "anh": "vo-lang",
+          "chu": "开车 — lái xe"
+        }
+      ],
+      "cum": {
+        "开车": [
+          "会开车",
+          "开车去"
+        ],
+        "车": [
+          "坐车",
+          "车上"
+        ]
+      },
+      "vd": {
+        "开车": [
+          "你开车没开车？"
+        ],
+        "车": [
+          "我没开车，坐车呢。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "读",
+        "大学"
+      ],
+      "anh": [
+        {
+          "anh": "dai-hoc",
+          "chu": "大学 — trường đại học"
+        }
+      ],
+      "cum": {
+        "读": [
+          "读大学",
+          "读中文书"
+        ],
+        "大学": [
+          "大学的老师",
+          "中国大学"
+        ]
+      },
+      "vd": {
+        "读": [
+          "你还在读大学吗？"
+        ],
+        "大学": [
+          [
+            "我哥哥在中国读大学。",
+            "Anh trai tôi học đại học ở Trung Quốc."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "大学生",
+        "小朋友"
+      ],
+      "cum": {
+        "大学生": [
+          "中国大学生",
+          "很多大学生"
+        ],
+        "小朋友": [
+          "那个小朋友",
+          "小朋友们"
+        ]
+      },
+      "vd": {
+        "大学生": [
+          "对，我读大学呢，还是大学生。"
+        ],
+        "小朋友": [
+          "他今天要和小朋友玩。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "学",
+        "医"
+      ],
+      "anh": [
+        {
+          "anh": "/images/truc-quan/hsk1v3/bai-8/ong-nghe.webp",
+          "chu": "学医 — học ngành y"
+        }
+      ],
+      "cum": {
+        "学": [
+          "学中文",
+          "学开车"
+        ],
+        "医": [
+          "学医"
+        ]
+      },
+      "vd": {
+        "学": [
+          [
+            "我想学开车。",
+            "Tôi muốn học lái xe."
+          ]
+        ],
+        "医": [
+          "非常忙，我学医，我们的课很多。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "起床",
+        "睡觉"
+      ],
+      "anh": [
+        {
+          "anh": "bao-thuc",
+          "chu": "起床 — chuông báo thức reo"
+        },
+        {
+          "anh": "giuong",
+          "chu": "睡觉 — đi ngủ"
+        }
+      ],
+      "cum": {
+        "起床": [
+          "几点起床",
+          "早上起床"
+        ],
+        "睡觉": [
+          "几点睡觉",
+          "想睡觉"
+        ]
+      },
+      "vd": {
+        "起床": [
+          "弟弟起床没起床呢？"
+        ],
+        "睡觉": [
+          "没起床呢，还在睡觉。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "睡",
+        "弟弟"
+      ],
+      "cum": {
+        "睡": [
+          "想睡",
+          "不睡"
+        ],
+        "弟弟": [
+          "两个弟弟",
+          "弟弟的书"
+        ]
+      },
+      "vd": {
+        "睡": [
+          "还睡呢？他今天去不去那里？"
+        ],
+        "弟弟": [
+          [
+            "我弟弟今年八岁。",
+            "Em trai tôi năm nay tám tuổi."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "那里",
+        "哪里"
+      ],
+      "cum": {
+        "那里": [
+          "去那里",
+          "那里的饭店"
+        ],
+        "哪里": [
+          "去哪里",
+          "在哪里"
+        ]
+      },
+      "vd": {
+        "那里": [
+          [
+            "那里有很多饭店。",
+            "Ở đó có rất nhiều nhà hàng."
+          ]
+        ],
+        "哪里": [
+          [
+            "你的家在哪里？",
+            "Nhà bạn ở đâu?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "对",
+        "说"
+      ],
+      "cum": {
+        "对": [
+          [
+            "对我说",
+            "nói với tôi"
+          ],
+          [
+            "对老师说",
+            "nói với thầy cô"
+          ]
+        ],
+        "说": [
+          "说中文",
+          "说什么"
+        ]
+      },
+      "vd": {
+        "对": [
+          [
+            "老师对我们很好。",
+            "Cô giáo đối với chúng tôi rất tốt."
+          ]
+        ],
+        "说": [
+          [
+            "你会说中文吗？",
+            "Bạn biết nói tiếng Trung không?"
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "要"
+      ],
+      "cum": {
+        "要": [
+          "要什么",
+          "要去"
+        ]
+      },
+      "vd": {
+        "要": [
+          [
+            "明天我要去医院。",
+            "Ngày mai tôi phải đi bệnh viện."
+          ]
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "王老师",
+        "李文"
+      ],
+      [
+        "王老师",
+        "李文"
+      ],
+      [
+        "刘明",
+        "刘小雪"
+      ]
+    ],
+    "anh": [
+      {
+        "anh": "nha-hang",
+        "chu": "你什么时候能到饭店？"
+      },
+      null,
+      null
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "vo-lang",
+      "tacPham": "Mercedes-Benz E250 CGI 2010 cabriolet steering wheel",
+      "tacGia": "Richardcavell",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=11304138"
+    },
+    {
+      "anh": "giuong",
+      "tacPham": "Bed in Seattle hotel",
+      "tacGia": "Liz Lawley",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=2490323"
+    },
+    {
+      "anh": "nha-hang",
+      "tacPham": "HK SW 上環 Sheung Wan 星月樓 Sky Cuisine Restaurant interior tables n seats March 2023 Px3 04",
+      "tacGia": "Choihpmyouk 688",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=129690194"
+    },
+    {
+      "anh": "dai-hoc",
+      "tacPham": "West gate of Tsinghua University (May 2017)",
+      "tacGia": "Windmemories",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=71965486"
+    },
+    {
+      "anh": "/images/truc-quan/hsk1v3/bai-8/ong-nghe.webp",
+      "tacPham": "Doctors stethoscope 1",
+      "tacGia": "Stethoscopes",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=4540865"
+    },
+    {
+      "anh": "bao-thuc",
+      "tacPham": "Classic alarm clock 20180513",
+      "tacGia": "Santeri Viinamäki",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=69164863"
+    }
+  ]
+}

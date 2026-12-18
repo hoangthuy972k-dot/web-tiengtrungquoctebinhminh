@@ -1,0 +1,233 @@
+{
+  "khoiDong": {
+    "de": "Con nhìn từng ảnh rồi chọn từ đúng nhé: trường học, cửa hàng, đôi chân đang đi, hộp quà.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Giỏi quá! Con chọn đúng hết rồi!",
+    "mon": [
+      {
+        "anh": "truong-hoc",
+        "ten": "学校",
+        "giai": "Ngôi trường có nhiều lớp học — 学校 xuéxiào là trường học."
+      },
+      {
+        "anh": "cua-hang",
+        "ten": "商店",
+        "giai": "Cửa hàng hoa quả bày đầy dứa, dưa, đu đủ — 商店 shāngdiàn là cửa hàng."
+      },
+      {
+        "anh": "buoc-chan",
+        "ten": "去",
+        "giai": "Đôi chân đang bước đi — 去 qù là đi (đến một nơi)."
+      },
+      {
+        "anh": "/images/truc-quan/hsk1v3/bai-1/qua-tang.webp",
+        "ten": "谢谢",
+        "giai": "Được tặng quà thì con nói 谢谢 xièxie — cảm ơn!"
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "学校",
+        "商店"
+      ],
+      "anh": [
+        {
+          "anh": "truong-hoc",
+          "chu": "学校 — trường học"
+        },
+        {
+          "anh": "cua-hang",
+          "chu": "商店 — cửa hàng"
+        }
+      ],
+      "cum": {
+        "学校": [
+          [
+            "去学校",
+            "đến trường"
+          ]
+        ],
+        "商店": [
+          [
+            "大商店",
+            "cửa hàng lớn"
+          ]
+        ]
+      },
+      "vd": {
+        "学校": [
+          "我们的学校很大。"
+        ],
+        "商店": [
+          "商店在哪儿？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "在",
+        "哪儿"
+      ],
+      "cum": {
+        "在": [
+          [
+            "在家",
+            "ở nhà"
+          ]
+        ],
+        "哪儿": [
+          [
+            "在哪儿",
+            "ở đâu"
+          ]
+        ]
+      },
+      "vd": {
+        "在": [
+          "妈妈在家。",
+          [
+            "猫在这儿。",
+            "Con mèo ở đây."
+          ]
+        ],
+        "哪儿": [
+          "老师在哪儿？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "去"
+      ],
+      "anh": [
+        {
+          "anh": "buoc-chan",
+          "chu": "去 — đi"
+        }
+      ],
+      "cum": {
+        "去": [
+          [
+            "去哪儿",
+            "đi đâu"
+          ],
+          [
+            "去商店",
+            "đi cửa hàng"
+          ]
+        ]
+      },
+      "vd": {
+        "去": [
+          "你去商店吗？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "你们",
+        "我们"
+      ],
+      "cum": {
+        "你们": [
+          [
+            "你们好",
+            "chào các bạn"
+          ]
+        ],
+        "我们": [
+          [
+            "我们的学校",
+            "trường của chúng mình"
+          ]
+        ]
+      },
+      "vd": {
+        "你们": [
+          "你们去哪儿？"
+        ],
+        "我们": [
+          "我们是中国人。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "谢谢"
+      ],
+      "anh": [
+        {
+          "anh": "/images/truc-quan/hsk1v3/bai-1/qua-tang.webp",
+          "chu": "谢谢！— cảm ơn!"
+        }
+      ],
+      "cum": {
+        "谢谢": [
+          [
+            "谢谢妈妈",
+            "cảm ơn mẹ"
+          ]
+        ]
+      },
+      "vd": {
+        "谢谢": [
+          "谢谢老师！"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "乐乐",
+        "明明"
+      ],
+      [
+        "妈妈",
+        "甜甜"
+      ],
+      [
+        "明明",
+        "乐乐"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "truong-hoc",
+      "tacPham": "Elementary school in Sansac-de-Marmiesse (1)",
+      "tacGia": "Tournasol7",
+      "giayPhep": "CC BY 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=163698270"
+    },
+    {
+      "anh": "cua-hang",
+      "tacPham": "One in the Neighbourhood - Fruit shop in Playa del Carmen",
+      "tacGia": "Dennis Sylvester Hurd",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=99543641"
+    },
+    {
+      "anh": "buoc-chan",
+      "tacPham": "Walking away (31096929974)",
+      "tacGia": "Theo Crazzolara",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=54570879"
+    },
+    {
+      "anh": "/images/truc-quan/hsk1v3/bai-1/qua-tang.webp",
+      "tacPham": "Giving a gift",
+      "tacGia": "asenat29",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=34971379"
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Lần đầu tới nhà bạn Trung Quốc, em đã sẵn sàng!",
+    "mon": [
+      {
+        "anh": "qua",
+        "ten": "礼物",
+        "giai": "Hộp quà gói giấy, thắt nơ đỏ — 礼物 lǐwù là quà tặng (送礼物: tặng quà)."
+      },
+      {
+        "anh": "khach-san",
+        "ten": "酒店",
+        "giai": "Toà nhà cao nhiều phòng cho khách ở khi đi xa — 酒店 jiǔdiàn là khách sạn."
+      },
+      {
+        "anh": "tra-sua",
+        "ten": "奶茶",
+        "giai": "Cốc trà sữa có trân châu đen ở đáy — 奶茶 nǎichá."
+      },
+      {
+        "anh": "di-bo",
+        "ten": "走",
+        "giai": "Từng bước chân trên đường — 走 zǒu là đi, đi bộ (走回酒店: đi bộ về khách sạn)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "上来",
+        "下来"
+      ],
+      "cum": {
+        "上来": [
+          "上来吧",
+          "快上来"
+        ],
+        "下来": [
+          "下来吧",
+          "拿下来"
+        ]
+      },
+      "vd": {
+        "上来": [
+          "还有时间，你上来吧。"
+        ],
+        "下来": [
+          "你下来，我在楼下等你。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "上去",
+        "下去"
+      ],
+      "anh": [
+        {
+          "anh": "cau-thang",
+          "chu": "走上去 / 走下去 — đi lên / đi xuống"
+        }
+      ],
+      "cum": {
+        "上去": [
+          "走上去",
+          "上去看看"
+        ],
+        "下去": [
+          "走下去",
+          "下去看看"
+        ]
+      },
+      "vd": {
+        "上去": [
+          "电梯来了，我们上去吧。"
+        ],
+        "下去": [
+          "家月到下边了，你下去接她吧。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "下面",
+        "等"
+      ],
+      "cum": {
+        "下面": [
+          "桌子下面",
+          "在下面"
+        ],
+        "等": [
+          "等一下",
+          "在车站等"
+        ]
+      },
+      "vd": {
+        "下面": [
+          "书在桌子下面。"
+        ],
+        "等": [
+          "我们都在下面等你呢。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "一会儿",
+        "快"
+      ],
+      "cum": {
+        "一会儿": [
+          "等一会儿",
+          "一会儿见"
+        ],
+        "快": [
+          "快一点儿",
+          "快来"
+        ]
+      },
+      "vd": {
+        "一会儿": [
+          "我想休息一会儿。"
+        ],
+        "快": [
+          "你快点儿吧。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "进来",
+        "酒店"
+      ],
+      "anh": [
+        {
+          "anh": "khach-san",
+          "chu": "酒店 — khách sạn"
+        }
+      ],
+      "cum": {
+        "进来": [
+          "请进来",
+          "走进来"
+        ],
+        "酒店": [
+          "住酒店",
+          "这家酒店"
+        ]
+      },
+      "vd": {
+        "进来": [
+          "家月、安妮，快进来！"
+        ],
+        "酒店": [
+          "他住在那家酒店。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "跟",
+        "走"
+      ],
+      "anh": [
+        {
+          "anh": "di-bo",
+          "chu": "走路 — đi bộ"
+        }
+      ],
+      "cum": {
+        "跟": [
+          "跟我一起",
+          "跟朋友去"
+        ],
+        "走": [
+          "走过来",
+          "走吧"
+        ]
+      },
+      "vd": {
+        "跟": [
+          [
+            "你跟我一起去商场吧。",
+            "Bạn đi trung tâm thương mại cùng mình nhé."
+          ]
+        ],
+        "走": [
+          "我看见他走进书店了。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "爷爷",
+        "奶奶"
+      ],
+      "cum": {
+        "爷爷": [
+          "爷爷奶奶",
+          "给爷爷的礼物"
+        ],
+        "奶奶": [
+          "奶奶做的菜",
+          "给奶奶打电话"
+        ]
+      },
+      "vd": {
+        "爷爷": [
+          "奶茶是爷爷买的。"
+        ],
+        "奶奶": [
+          "奶奶做的菜很好吃。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "礼物",
+        "准备"
+      ],
+      "anh": [
+        {
+          "anh": "qua",
+          "chu": "礼物 — món quà"
+        }
+      ],
+      "cum": {
+        "礼物": [
+          "送礼物",
+          "生日礼物"
+        ],
+        "准备": [
+          "准备礼物",
+          "准备好了"
+        ]
+      },
+      "vd": {
+        "礼物": [
+          "这是送你们的礼物。"
+        ],
+        "准备": [
+          "这是给孩子们准备的礼物。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "奶茶"
+      ],
+      "anh": [
+        {
+          "anh": "tra-sua",
+          "chu": "一杯奶茶 — một cốc trà sữa"
+        }
+      ],
+      "cum": {
+        "奶茶": [
+          "喝奶茶",
+          "一杯奶茶"
+        ]
+      },
+      "vd": {
+        "奶茶": [
+          "我还没喝过这么好喝的奶茶。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "安妮",
+        "白家月"
+      ],
+      [
+        "王一雪",
+        "白家月",
+        "爷爷"
+      ],
+      [
+        "王一雪",
+        "白家月"
+      ],
+      [
+        "白家月"
+      ]
+    ],
+    "anh": [
+      {
+        "anh": "cau-thang",
+        "chu": "Annie đợi ở dưới, Gia Nguyệt còn ở trên lầu"
+      },
+      {
+        "anh": "qua",
+        "chu": "Quà mang đến nhà chị Nhất Tuyết"
+      }
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "qua",
+      "tacPham": "Brown gift box with red ribbon and bow",
+      "tacGia": "Shixart1985",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=194784498"
+    },
+    {
+      "anh": "khach-san",
+      "tacPham": "Pörtschach Werzerpromenade 8 Werzers Hotel Resort 22042015 2563",
+      "tacGia": "Johann Jaritz",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=39732268"
+    },
+    {
+      "anh": "tra-sua",
+      "tacPham": "2009-12-30 cups of bubble tea at a Chunshuitang in Taipei",
+      "tacGia": "takuma mori",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=116235397"
+    },
+    {
+      "anh": "di-bo",
+      "tacPham": "Pedestrians' Feet (Unsplash)",
+      "tacGia": "Tobias Zils herrzett",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=61669032"
+    },
+    {
+      "anh": "cau-thang",
+      "tacPham": "Wooden staircase steps in the forest of Hallasan Park Eorimok Trail at dusk on Jeju Island in South Korea",
+      "tacGia": "Basile Morin",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=155059716"
+    }
+  ]
+}

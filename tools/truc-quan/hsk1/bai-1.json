@@ -1,0 +1,160 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ hợp với ảnh đó.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Đúng hết! Em đã biết chào hỏi và xin lỗi bằng tiếng Trung rồi!",
+    "mon": [
+      {
+        "anh": "hao",
+        "ten": "好",
+        "giai": "Giơ ngón cái lên nghĩa là “tốt lắm!” — 好 hǎo: tốt, khỏe (你好: chào bạn)."
+      },
+      {
+        "anh": "nin",
+        "ten": "您",
+        "giai": "Bàn tay một bà cụ chống gậy — chào người lớn tuổi ta dùng 您 nín (ông, bà, ngài) cho lễ phép: 您好！"
+      },
+      {
+        "anh": "duibuqi",
+        "ten": "对不起",
+        "giai": "Lỡ tay làm đổ cà phê ra sàn nhà người khác — phải nói 对不起 duìbuqǐ: xin lỗi."
+      },
+      {
+        "anh": "meiguanxi",
+        "ten": "没关系",
+        "giai": "Bàn tay ra dấu “OK, ổn mà” — đáp lại lời xin lỗi bằng 没关系 méi guānxi: không sao đâu."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "你",
+        "你们"
+      ],
+      "cum": {
+        "你": [
+          "你好"
+        ],
+        "你们": [
+          "你们好"
+        ]
+      },
+      "vd": {
+        "你": [
+          "你好！"
+        ],
+        "你们": [
+          "你们好！"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "好",
+        "您"
+      ],
+      "anh": [
+        {
+          "anh": "hao",
+          "chu": "好！— tốt lắm"
+        },
+        {
+          "anh": "nin",
+          "chu": "您好！— chào người lớn tuổi"
+        }
+      ],
+      "cum": {
+        "您": [
+          "您好"
+        ]
+      },
+      "vd": {
+        "好": [
+          [
+            "您好！你们好！",
+            "Cháu chào bà ạ! Chào các bạn!"
+          ]
+        ],
+        "您": [
+          "您好！"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "对不起",
+        "没关系"
+      ],
+      "anh": [
+        {
+          "anh": "duibuqi",
+          "chu": "对不起！"
+        },
+        {
+          "anh": "meiguanxi",
+          "chu": "没关系！"
+        }
+      ],
+      "vd": {
+        "对不起": [
+          "对不起！"
+        ],
+        "没关系": [
+          "没关系，没关系！"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "学生",
+        "朋友"
+      ],
+      [
+        "同学们",
+        "老师"
+      ],
+      [
+        "朋友",
+        "学生"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "hao",
+      "tacPham": "Arm Hand",
+      "tacGia": "Donald Tong",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://stocksnap.io/photo/arm-hand-OTRFJWYO1C"
+    },
+    {
+      "anh": "nin",
+      "tacPham": "An elderly woman with a cane stands in a rustic setting, holding a freshly laid egg in her hand",
+      "tacGia": "nenadstojkovicart",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://www.flickr.com/photos/202846129@N03/54586377930"
+    },
+    {
+      "anh": "duibuqi",
+      "tacPham": "Spilled Coffee Beans 1 2021-08-27 (cropped)",
+      "tacGia": "FASTILY",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=141950122"
+    },
+    {
+      "anh": "meiguanxi",
+      "tacPham": "Free OK hand gesture image",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://www.rawpixel.com/image/5904302/photo-image-background-public-domain-hand"
+    }
+  ]
+}

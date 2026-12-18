@@ -1,0 +1,303 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ hợp với ảnh đó.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Đúng hết! Táo, xe, quần áo, đồ đạc — em nhớ hết rồi!",
+    "mon": [
+      {
+        "anh": "pingguo",
+        "ten": "苹果",
+        "giai": "Một quả táo đỏ — 苹果 píngguǒ: quả táo."
+      },
+      {
+        "anh": "che",
+        "ten": "车",
+        "giai": "Chiếc ô tô con đỗ bên đường — 车 chē: xe (开车: lái xe)."
+      },
+      {
+        "anh": "yifu",
+        "ten": "衣服",
+        "giai": "Quần áo treo trên giá trong cửa hàng — 衣服 yīfu: quần áo."
+      },
+      {
+        "anh": "dongxi",
+        "ten": "东西",
+        "giai": "Túi đầy đồ vừa mua — 东西 dōngxi: đồ, đồ đạc (买东西: mua đồ)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "苹果",
+        "一点儿"
+      ],
+      "anh": [
+        {
+          "anh": "pingguo",
+          "chu": "苹果"
+        }
+      ],
+      "cum": {
+        "苹果": [
+          "买苹果",
+          "一个苹果"
+        ],
+        "一点儿": [
+          "吃一点儿",
+          "一点儿水"
+        ]
+      },
+      "vd": {
+        "苹果": [
+          "这些苹果多少钱？"
+        ],
+        "一点儿": [
+          "我会说一点儿汉语。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "开",
+        "车"
+      ],
+      "anh": [
+        {
+          "anh": "che",
+          "chu": "车"
+        }
+      ],
+      "cum": {
+        "开": [
+          "开电脑",
+          "开电视"
+        ],
+        "车": [
+          "开车",
+          "坐车"
+        ]
+      },
+      "vd": {
+        "开": [
+          "你会开车吗？"
+        ],
+        "车": [
+          "这是我的车。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "衣服",
+        "漂亮"
+      ],
+      "anh": [
+        {
+          "anh": "yifu",
+          "chu": "衣服"
+        }
+      ],
+      "cum": {
+        "衣服": [
+          "买衣服",
+          "一些衣服"
+        ],
+        "漂亮": [
+          "很漂亮",
+          "漂亮的衣服"
+        ]
+      },
+      "vd": {
+        "衣服": [
+          "我去商店买衣服了。"
+        ],
+        "漂亮": [
+          "你的杯子很漂亮。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "东西",
+        "这些"
+      ],
+      "anh": [
+        {
+          "anh": "dongxi",
+          "chu": "买东西"
+        }
+      ],
+      "cum": {
+        "东西": [
+          "买东西",
+          "好东西"
+        ],
+        "这些": [
+          "这些衣服",
+          "这些人"
+        ]
+      },
+      "vd": {
+        "东西": [
+          "你想买什么东西？"
+        ],
+        "这些": [
+          "这些书是谁的？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "回来",
+        "分钟"
+      ],
+      "cum": {
+        "回来": [
+          "几点回来",
+          "明天回来"
+        ],
+        "分钟": [
+          "十分钟",
+          "几分钟"
+        ]
+      },
+      "vd": {
+        "回来": [
+          "妈妈什么时候回来？"
+        ],
+        "分钟": [
+          "他十分钟后来。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "后",
+        "都"
+      ],
+      "cum": {
+        "后": [
+          "吃饭后",
+          "十分钟后"
+        ],
+        "都": [
+          "都是",
+          "都去"
+        ]
+      },
+      "vd": {
+        "后": [
+          "吃饭后我们去看电影。"
+        ],
+        "都": [
+          "我们都是学生。",
+          [
+            "我们家的人都喜欢吃苹果。",
+            "Cả nhà tôi ai cũng thích ăn táo."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "看见",
+        "先生"
+      ],
+      "cum": {
+        "看见": [
+          "没看见",
+          "看见他"
+        ],
+        "先生": [
+          "王先生",
+          "先生的车"
+        ]
+      },
+      "vd": {
+        "看见": [
+          "我没看见你的书。"
+        ],
+        "先生": [
+          "张先生是医生。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "啊",
+        "少"
+      ],
+      "cum": {
+        "啊": [
+          "是啊",
+          "好啊"
+        ],
+        "少": [
+          "不少",
+          "很少"
+        ]
+      },
+      "vd": {
+        "啊": [
+          "是啊，今天太热了。"
+        ],
+        "少": [
+          "我们学校的学生不少。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "朋友",
+        "学生"
+      ],
+      [
+        "朋友",
+        "学生"
+      ],
+      [
+        "学生",
+        "朋友"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "pingguo",
+      "tacPham": "Red Apple",
+      "tacGia": "Abhijit Tembhekar from Mumbai, India",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=7823406"
+    },
+    {
+      "anh": "che",
+      "tacPham": "Hyundai Excel (US) (8038131673)",
+      "tacGia": "InSapphoWeTrust from Los Angeles, California, USA",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=24265480"
+    },
+    {
+      "anh": "yifu",
+      "tacPham": "Fashion Clothes",
+      "tacGia": "Hannah Morgan",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://stocksnap.io/photo/fashion-clothes-ZN97ZIF3ZU"
+    },
+    {
+      "anh": "dongxi",
+      "tacPham": "Groceries in Shopping Bag",
+      "tacGia": "Alabama Extension",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://www.flickr.com/photos/184594136@N08/52327379059"
+    }
+  ]
+}

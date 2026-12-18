@@ -1,0 +1,319 @@
+{
+  "khoiDong": {
+    "de": "Con nhìn các con vật: con vật nào khoe cái mũi, cái tai, đôi mắt, hay dáng cao? Chọn từ đúng nhé.",
+    "goiY": "chọn từ đúng cho mỗi ảnh",
+    "nhanTen": "Từ",
+    "khen": "🎉 Giỏi quá! Con chọn đúng hết rồi!",
+    "mon": [
+      {
+        "anh": "/images/truc-quan/yct/bai-5/voi.webp",
+        "ten": "鼻子",
+        "giai": "Cái vòi thật dài của voi chính là mũi của nó — 鼻子 bízi là mũi."
+      },
+      {
+        "anh": "tho",
+        "ten": "耳朵",
+        "giai": "Thỏ có đôi tai dài dựng đứng — 耳朵 ěrduo là tai."
+      },
+      {
+        "anh": "cu-meo",
+        "ten": "眼睛",
+        "giai": "Cú mèo mở đôi mắt tròn xoe — 眼睛 yǎnjing là mắt."
+      },
+      {
+        "anh": "huou-cao-co",
+        "ten": "高",
+        "giai": "Hươu cao cổ cao ơi là cao — 高 gāo là cao."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "头发",
+        "长"
+      ],
+      "anh": [
+        {
+          "anh": "toc-dai",
+          "chu": "长头发 — tóc dài"
+        }
+      ],
+      "cum": {
+        "头发": [
+          [
+            "长头发",
+            "tóc dài"
+          ]
+        ],
+        "长": [
+          [
+            "很长",
+            "rất dài"
+          ]
+        ]
+      },
+      "vd": {
+        "头发": [
+          "我的头发很长。"
+        ],
+        "长": [
+          "姐姐的头发很长。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "鼻子",
+        "耳朵"
+      ],
+      "anh": [
+        {
+          "anh": "/images/truc-quan/yct/bai-5/voi.webp",
+          "chu": "鼻子真长！— mũi dài thật!"
+        },
+        {
+          "anh": "tho",
+          "chu": "耳朵 — đôi tai"
+        }
+      ],
+      "cum": {
+        "鼻子": [
+          [
+            "小鼻子",
+            "cái mũi nhỏ"
+          ]
+        ],
+        "耳朵": [
+          [
+            "大耳朵",
+            "đôi tai to"
+          ]
+        ]
+      },
+      "vd": {
+        "鼻子": [
+          "我的鼻子很小。"
+        ],
+        "耳朵": [
+          "你的耳朵真大！"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "眼睛",
+        "真"
+      ],
+      "anh": [
+        {
+          "anh": "cu-meo",
+          "chu": "大眼睛 — mắt to"
+        }
+      ],
+      "cum": {
+        "眼睛": [
+          [
+            "大眼睛",
+            "đôi mắt to"
+          ]
+        ],
+        "真": [
+          [
+            "真好",
+            "thật tốt"
+          ]
+        ]
+      },
+      "vd": {
+        "眼睛": [
+          "她的眼睛很大。"
+        ],
+        "真": [
+          "老师真好！"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "小",
+        "大"
+      ],
+      "anh": [
+        {
+          "anh": "/images/truc-quan/yct/bai-1/hai-meo.webp",
+          "chu": "小 — mèo con nhỏ xíu"
+        }
+      ],
+      "cum": {
+        "小": [
+          [
+            "很小",
+            "rất nhỏ"
+          ]
+        ],
+        "大": [
+          [
+            "大手",
+            "bàn tay to"
+          ]
+        ]
+      },
+      "vd": {
+        "小": [
+          "我的手很小。"
+        ],
+        "大": [
+          "爸爸的手很大。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "手",
+        "的"
+      ],
+      "anh": [
+        {
+          "anh": "/images/truc-quan/yct/bai-1/nam-ngon-tay.webp",
+          "chu": "手 — bàn tay"
+        }
+      ],
+      "cum": {
+        "手": [
+          [
+            "小手",
+            "bàn tay nhỏ"
+          ]
+        ],
+        "的": [
+          [
+            "我的",
+            "của tớ"
+          ],
+          [
+            "老师的",
+            "của cô giáo"
+          ]
+        ]
+      },
+      "vd": {
+        "手": [
+          "你的手真小！"
+        ],
+        "的": [
+          "她是我的老师。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "个子",
+        "高"
+      ],
+      "anh": [
+        {
+          "anh": "huou-cao-co",
+          "chu": "个子真高！— cao thật!"
+        }
+      ],
+      "cum": {
+        "个子": [
+          [
+            "高个子",
+            "người dáng cao"
+          ]
+        ],
+        "高": [
+          [
+            "真高",
+            "cao thật"
+          ]
+        ]
+      },
+      "vd": {
+        "个子": [
+          "哥哥的个子很高。"
+        ],
+        "高": [
+          "爸爸真高！"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "乐乐",
+        "明明"
+      ],
+      [
+        "甜甜",
+        "乐乐"
+      ],
+      [
+        "明明",
+        "甜甜"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "/images/truc-quan/yct/bai-5/voi.webp",
+      "tacPham": "African elephant (Loxodonta africana) 3",
+      "tacGia": "Charles J. Sharp",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=106062156"
+    },
+    {
+      "anh": "tho",
+      "tacPham": "New Zealand white rabbit ears low",
+      "tacGia": "Elizabeth Chamberlain",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=183145724"
+    },
+    {
+      "anh": "cu-meo",
+      "tacPham": "Birds of Prey Centre - The intense eyes of a great horned owl - geograph.org.uk - 8067178",
+      "tacGia": "Chris Gorringe",
+      "giayPhep": "CC BY-SA 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=172772783"
+    },
+    {
+      "anh": "huou-cao-co",
+      "tacPham": "106 Angolan giraffe walking in the Kalahari Desert of Namibia Photo by Giles Laurent",
+      "tacGia": "Giles Laurent",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=180969436"
+    },
+    {
+      "anh": "toc-dai",
+      "tacPham": "Woman with long black hair from behind",
+      "tacGia": "Alex Neman",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=154828930"
+    },
+    {
+      "anh": "/images/truc-quan/yct/bai-1/hai-meo.webp",
+      "tacPham": "Two kittens",
+      "tacGia": "Revital Salomon",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=49303824"
+    },
+    {
+      "anh": "/images/truc-quan/yct/bai-1/nam-ngon-tay.webp",
+      "tacPham": "Right Hand Palm",
+      "tacGia": "Eyefive45",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=127044270"
+    }
+  ]
+}

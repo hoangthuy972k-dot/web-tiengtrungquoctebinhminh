@@ -1,0 +1,334 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Đi Đại học Bắc Kinh bằng gì em cũng nói được rồi!",
+    "mon": [
+      {
+        "anh": "ve",
+        "ten": "票",
+        "giai": "Những tấm vé xem phim xếp trên quầy bán vé — 票 piào là vé (电影票: vé xem phim)."
+      },
+      {
+        "anh": "lop-hoc",
+        "ten": "教室",
+        "giai": "Phòng có bàn ghế xếp hàng, cửa sổ lớn, quạt trần — đó là 教室 jiàoshì (phòng học)."
+      },
+      {
+        "anh": "taxi",
+        "ten": "打车",
+        "giai": "Chiếc taxi xanh vàng ở Bắc Kinh — vẫy taxi để đi là 打车 dǎchē."
+      },
+      {
+        "anh": "xe-buyt",
+        "ten": "公交车",
+        "giai": "Xe buýt thành phố chở nhiều người, chạy theo tuyến — 公交车 gōngjiāochē."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "公交车",
+        "车站"
+      ],
+      "anh": [
+        {
+          "anh": "xe-buyt",
+          "chu": "公交车 — xe buýt"
+        },
+        {
+          "anh": "ben-xe",
+          "chu": "公交车站 — bến xe buýt"
+        }
+      ],
+      "cum": {
+        "公交车": [
+          "坐公交车",
+          "等公交车"
+        ],
+        "车站": [
+          "公交车站",
+          "在车站等"
+        ]
+      },
+      "vd": {
+        "公交车": [
+          "我每天坐公交车上班。"
+        ],
+        "车站": [
+          "去北京大学的车站在哪儿？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "打车",
+        "远"
+      ],
+      "anh": [
+        {
+          "anh": "taxi",
+          "chu": "打车 — bắt taxi"
+        }
+      ],
+      "cum": {
+        "打车": [
+          "打车去",
+          "打车很快"
+        ],
+        "远": [
+          "不远",
+          "太远了"
+        ]
+      },
+      "vd": {
+        "打车": [
+          "这儿好打车吗？"
+        ],
+        "远": [
+          "就在前边，不远。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "但",
+        "还是"
+      ],
+      "cum": {
+        "但": [
+          "但不贵"
+        ],
+        "还是": [
+          "还是这个好"
+        ]
+      },
+      "vd": {
+        "但": [
+          "有，但车站有点儿远。"
+        ],
+        "还是": [
+          "明天有雨，我们还是今天去吧。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "间",
+        "教室"
+      ],
+      "anh": [
+        {
+          "anh": "lop-hoc",
+          "chu": "一间教室 — một phòng học"
+        }
+      ],
+      "cum": {
+        "间": [
+          "一间教室",
+          "这间教室"
+        ],
+        "教室": [
+          "在教室",
+          "去教室"
+        ]
+      },
+      "vd": {
+        "间": [
+          "那是一间大教室。"
+        ],
+        "教室": [
+          "教室里有二十多个学生。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "票",
+        "网上"
+      ],
+      "anh": [
+        {
+          "anh": "ve",
+          "chu": "电影票 — vé xem phim"
+        }
+      ],
+      "cum": {
+        "票": [
+          "买票",
+          "一张票"
+        ],
+        "网上": [
+          "网上买票",
+          "在网上"
+        ]
+      },
+      "vd": {
+        "票": [
+          "他们卖的电影票也很便宜。"
+        ],
+        "网上": [
+          "我喜欢在网上买东西。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "万",
+        "名"
+      ],
+      "cum": {
+        "万": [
+          "一万块钱",
+          "两万"
+        ],
+        "名": [
+          "一名学生",
+          "几名老师"
+        ]
+      },
+      "vd": {
+        "万": [
+          "这个体育馆能坐两万人。"
+        ],
+        "名": [
+          "他考试得了第一名。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "外国",
+        "北京大学"
+      ],
+      "cum": {
+        "外国": [
+          "外国人",
+          "外国学生"
+        ],
+        "北京大学": [
+          "去北京大学",
+          "北京大学的学生"
+        ]
+      },
+      "vd": {
+        "外国": [
+          "北京大学有很多外国学生。"
+        ],
+        "北京大学": [
+          "北京大学很大，也很漂亮。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "别",
+        "过来"
+      ],
+      "cum": {
+        "别": [
+          "别去",
+          "别忘了"
+        ],
+        "过来": [
+          "过来看",
+          "过来吧"
+        ]
+      },
+      "vd": {
+        "别": [
+          [
+            "别打车了，我们坐公交车去吧。",
+            "Đừng bắt taxi nữa, mình đi xe buýt đi."
+          ]
+        ],
+        "过来": [
+          "你家太远了，我们是打车过来的。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "啊"
+      ],
+      "cum": {
+        "啊": [
+          "好啊",
+          "是啊"
+        ]
+      },
+      "vd": {
+        "啊": [
+          "学校里人真多啊！"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "白家月",
+        "服务员",
+        "安妮"
+      ],
+      [
+        "白家月",
+        "服务员",
+        "安妮"
+      ],
+      [
+        "白家月",
+        "服务员",
+        "安妮"
+      ],
+      [
+        "白家月"
+      ]
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "ve",
+      "tacPham": "HK Hung Hom 寶石戲院 Lux Theatre historical exhibits - movie tickets n seating floorplan Mar-2013",
+      "tacGia": "Mandralimari",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=25075376"
+    },
+    {
+      "anh": "lop-hoc",
+      "tacPham": "Empty classroom views",
+      "tacGia": "Shanmughapriya200410",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=194273588"
+    },
+    {
+      "anh": "taxi",
+      "tacPham": "Xian China Morning Walk Taxi License Plate 陕",
+      "tacGia": "Xianxing",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=4429310"
+    },
+    {
+      "anh": "xe-buyt",
+      "tacPham": "Beijing bus transport route 966",
+      "tacGia": "CNHowey",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=144587680"
+    },
+    {
+      "anh": "ben-xe",
+      "tacPham": "Beijing bus Puhuangyu Station",
+      "tacGia": "Wcr1993",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=109072137"
+    }
+  ]
+}

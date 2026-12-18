@@ -1,0 +1,325 @@
+{
+  "khoiDong": {
+    "de": "Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.",
+    "goiY": "chọn từ mới đúng cho mỗi ảnh",
+    "nhanTen": "Từ mới",
+    "khen": "🎉 Đúng hết! Trái phải không nhầm nhé!",
+    "mon": [
+      {
+        "anh": "trai",
+        "ten": "左边",
+        "giai": "Mũi tên chỉ sang bên trái — 左边 zuǒbian (往左走: rẽ trái)."
+      },
+      {
+        "anh": "phai",
+        "ten": "右边",
+        "giai": "Mũi tên chỉ sang bên phải — 右边 yòubian (往右走: rẽ phải)."
+      },
+      {
+        "anh": "dong-ho",
+        "ten": "手表",
+        "giai": "Chiếc đồng hồ đeo tay dây da — 手表 shǒubiǎo (一块手表), món quà sinh nhật anh Lưu Minh tặng vợ."
+      },
+      {
+        "anh": "nha-hang",
+        "ten": "饭馆",
+        "giai": "Quán ăn có bàn ghế, khách tới gọi món — 饭馆 fànguǎn (去饭馆吃饭)."
+      }
+    ]
+  },
+  "capTu": [
+    {
+      "tu": [
+        "左边",
+        "右边"
+      ],
+      "anh": [
+        {
+          "anh": "trai",
+          "chu": "左边 — bên trái"
+        },
+        {
+          "anh": "phai",
+          "chu": "右边 — bên phải"
+        }
+      ],
+      "cum": {
+        "左边": [
+          "在左边",
+          "左边的房间"
+        ],
+        "右边": [
+          "在右边",
+          "右边有"
+        ]
+      },
+      "vd": {
+        "左边": [
+          "我喜欢左边这个。"
+        ],
+        "右边": [
+          "饭馆在商场的右边。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "左",
+        "右"
+      ],
+      "cum": {
+        "左": [
+          "往左走",
+          "左手"
+        ],
+        "右": [
+          "往右走",
+          "右手"
+        ]
+      },
+      "vd": {
+        "左": [
+          "往左走就到电影院了。"
+        ],
+        "右": [
+          "右边这块手表比左边的贵。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "手表",
+        "比"
+      ],
+      "anh": [
+        {
+          "anh": "dong-ho",
+          "chu": "一块手表 — một chiếc đồng hồ"
+        }
+      ],
+      "cum": {
+        "手表": [
+          "买手表",
+          "我的手表"
+        ],
+        "比": [
+          "比我高",
+          "比这个贵"
+        ]
+      },
+      "vd": {
+        "手表": [
+          "你看，这两块手表怎么样？"
+        ],
+        "比": [
+          [
+            "坐公交车比打车便宜。",
+            "Đi xe buýt rẻ hơn bắt taxi."
+          ]
+        ]
+      }
+    },
+    {
+      "tu": [
+        "妻子",
+        "丈夫"
+      ],
+      "cum": {
+        "妻子": [
+          "他的妻子",
+          "妻子和丈夫"
+        ],
+        "丈夫": [
+          "她的丈夫",
+          "丈夫的工作"
+        ]
+      },
+      "vd": {
+        "妻子": [
+          "妻子觉得今天很快乐。"
+        ],
+        "丈夫": [
+          "丈夫请妻子去饭馆吃饭。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "饭馆",
+        "点"
+      ],
+      "anh": [
+        {
+          "anh": "nha-hang",
+          "chu": "饭馆 — quán ăn"
+        }
+      ],
+      "cum": {
+        "饭馆": [
+          "这家饭馆",
+          "饭馆的菜"
+        ],
+        "点": [
+          "点菜",
+          "点什么"
+        ]
+      },
+      "vd": {
+        "饭馆": [
+          "我觉得你做的菜比饭馆的菜还好吃。"
+        ],
+        "点": [
+          "怎么点这么多菜？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "虽然",
+        "但是"
+      ],
+      "cum": {
+        "虽然": [
+          "虽然很贵",
+          "虽然……但是……"
+        ],
+        "但是": [
+          "但是很贵",
+          "但是没买"
+        ]
+      },
+      "vd": {
+        "虽然": [
+          "虽然你忘了，但是我记得。"
+        ],
+        "但是": [
+          "外边下雪了，但是不太冷。"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "记得",
+        "花"
+      ],
+      "cum": {
+        "记得": [
+          "不记得",
+          "记得带"
+        ],
+        "花": [
+          "花钱",
+          "花时间"
+        ]
+      },
+      "vd": {
+        "记得": [
+          "我记得你喜欢看爱情片。"
+        ],
+        "花": [
+          "今天花了不少钱吧？"
+        ]
+      }
+    },
+    {
+      "tu": [
+        "爱情片",
+        "有意思"
+      ],
+      "anh": [
+        {
+          "anh": "rap",
+          "chu": "看电影 — xem phim ở rạp"
+        }
+      ],
+      "cum": {
+        "爱情片": [
+          "看爱情片",
+          "喜欢爱情片"
+        ],
+        "有意思": [
+          "很有意思",
+          "有意思的书"
+        ]
+      },
+      "vd": {
+        "爱情片": [
+          "我们看那个爱情片，怎么样？"
+        ],
+        "有意思": [
+          "我昨天看的那个电影很有意思。"
+        ]
+      }
+    }
+  ],
+  "hoiThoai": {
+    "kieu": "chat",
+    "nguoi": [
+      [
+        "王一雪",
+        "刘明"
+      ],
+      [
+        "王一雪",
+        "刘明"
+      ],
+      [
+        "王一雪",
+        "刘明"
+      ],
+      [
+        "小语"
+      ]
+    ],
+    "anh": [
+      null,
+      null,
+      {
+        "anh": "nha-hang",
+        "chu": "Bữa tối sinh nhật ở quán ăn"
+      }
+    ]
+  },
+  "nguonAnh": [
+    {
+      "anh": "trai",
+      "tacPham": "White Right Arrow in Red 2023-12",
+      "tacGia": "運動会プロテインパワー",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=159180595"
+    },
+    {
+      "anh": "phai",
+      "tacPham": "White Right Arrow in Red 2023-12",
+      "tacGia": "運動会プロテインパワー",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=159180595"
+    },
+    {
+      "anh": "dong-ho",
+      "tacPham": "Citizen wristwatch",
+      "tacGia": "Petar Milošević",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=53949809"
+    },
+    {
+      "anh": "nha-hang",
+      "tacPham": "The Peninsula Paris' Chinese restaurant LiLi, 12 August 2014",
+      "tacGia": "PPR 19",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=47703724"
+    },
+    {
+      "anh": "rap",
+      "tacPham": "Cinema seating Cinema 1 - 105 seats",
+      "tacGia": "Iantroberts",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=127723720"
+    }
+  ]
+}

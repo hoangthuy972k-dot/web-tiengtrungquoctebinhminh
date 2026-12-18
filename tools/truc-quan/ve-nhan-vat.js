@@ -135,6 +135,7 @@ const NV = {
   // YCT
   mingming: { ten: '明明', nen: '#dff4ff', toc: '#1e1918', truoc: 'tre', ao: '#4aa3df', tre: true, mu: '#f5b041' },
   lele: { ten: '乐乐', nen: '#ffe6f0', toc: '#2a2022', bui2: true, truoc: 'bang', ao: '#ff8fb1', tre: true, mi: true, day: '#7fd1ae' },
+  tiantian: { ten: '甜甜', nen: '#fff4cc', toc: '#3a2a22', sau: 'dai', truoc: 'mai', ao: '#ffb347', tre: true, mi: true, no: '#e05d9a', matCuoi: true },
   // Vai chung (khi sách không đặt tên)
   'vai-me': { ten: '妈妈', nen: '#ffe6d9', toc: '#2a2022', buiDinh: true, truoc: 'benu', ao: '#e58a6a', co: 'blouse', mi: true, khuyen: '#f6c453' },
   'vai-bo': { ten: '爸爸', nen: '#dde8f3', toc: '#221c1a', truoc: 'gon', ao: '#3f6e9c', co: 'somi', bac: true },

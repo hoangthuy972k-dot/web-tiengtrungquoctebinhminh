@@ -2038,8 +2038,8 @@ if(typeof errorFixData!=='undefined')buildErrorFix();
   function nhanSau(i){
     var d=DUNG[i+1];
     if(!d) return 'Làm bài kiểm tra cuối bài →';
-    if(d.b===DUNG[i].b) return 'Tiếp theo: '+esc(BUOC[d.b].con[d.c].ten)+' →';
-    return '<span class="lt-dai">Tiếp theo: Bước '+(d.b+1)+' · '+esc(BUOC[d.b].ten)+' →</span><span class="lt-ngan">Tiếp: '+esc(BUOC[d.b].ngan)+' →</span>';
+    if(d.b===DUNG[i].b) return '<span class="lt-dai">Tiếp theo: '+esc(BUOC[d.b].con[d.c].ten)+'&nbsp;→</span><span class="lt-ngan">Tiếp: '+esc(BUOC[d.b].con[d.c].ten)+'&nbsp;→</span>';
+    return '<span class="lt-dai">Tiếp theo: Bước '+(d.b+1)+' · '+esc(BUOC[d.b].ten)+'&nbsp;→</span><span class="lt-ngan">Tiếp: '+esc(BUOC[d.b].ngan)+'&nbsp;→</span>';
   }
   function ve(){
     if(dang<0) return;

@@ -286,5 +286,38 @@
       ]
     ]
   },
-  "nguonAnh": []
+  "nguonAnh": [
+    {
+      "anh": "may-anh",
+      "tacPham": "Chinon CP 9 AF BW 1",
+      "tacGia": "Berthold Werner",
+      "giayPhep": "Public domain",
+      "giayPhepUrl": "",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=4628978"
+    },
+    {
+      "anh": "the",
+      "tacPham": "Bunch of credit cards (49860171753)",
+      "tacGia": "Yuri Samoilov",
+      "giayPhep": "CC BY 2.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by/2.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=97404626"
+    },
+    {
+      "anh": "bat",
+      "tacPham": "A bowl of rice",
+      "tacGia": "Douglas Perkins",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=43976882"
+    },
+    {
+      "anh": "la-ban",
+      "tacPham": "Plastic-compass",
+      "tacGia": "Evan-Amos",
+      "giayPhep": "Public domain",
+      "giayPhepUrl": "",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=11441568"
+    }
+  ]
 }

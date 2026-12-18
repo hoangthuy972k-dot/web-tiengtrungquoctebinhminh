@@ -318,5 +318,38 @@
       ]
     ]
   },
-  "nguonAnh": []
+  "nguonAnh": [
+    {
+      "anh": "tuyet",
+      "tacPham": "Tree and street lamp in winter",
+      "tacGia": "User:Editor at Large",
+      "giayPhep": "CC BY-SA 2.5",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=1415644"
+    },
+    {
+      "anh": "nha-ben",
+      "tacPham": "Juniata Terrace remarkably similar houses",
+      "tacGia": "Smallbones",
+      "giayPhep": "CC0",
+      "giayPhepUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=49167167"
+    },
+    {
+      "anh": "ghi-ta",
+      "tacPham": "00 Walden Acoustic Guitar D310e 01",
+      "tacGia": "Elmschrat",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=130775196"
+    },
+    {
+      "anh": "coc-nuoc",
+      "tacPham": "Glass-of-water",
+      "tacGia": "Derek Jensen (Tysto)",
+      "giayPhep": "Public domain",
+      "giayPhepUrl": "",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=454125"
+    }
+  ]
 }

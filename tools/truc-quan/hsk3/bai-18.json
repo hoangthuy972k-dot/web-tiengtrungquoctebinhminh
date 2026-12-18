@@ -316,5 +316,38 @@
       ]
     ]
   },
-  "nguonAnh": []
+  "nguonAnh": [
+    {
+      "anh": "dong-vat",
+      "tacPham": "Giraffe and Zebra enclosure at Perth Zoo, February 2021 03",
+      "tacGia": "Calistemon",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=100211511"
+    },
+    {
+      "anh": "co-cac-nuoc",
+      "tacPham": "Flags of Africa",
+      "tacGia": "Composite is my own work.",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=51114732"
+    },
+    {
+      "anh": "trai-cay",
+      "tacPham": "Outdoor market fruit stall Market Place Romford London 01",
+      "tacGia": "Acabashi",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=186790806"
+    },
+    {
+      "anh": "meo",
+      "tacPham": "Cat November 2010-1a",
+      "tacGia": "Alvesgaspar",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=12127693"
+    }
+  ]
 }

@@ -272,5 +272,38 @@
       ]
     ]
   },
-  "nguonAnh": []
+  "nguonAnh": [
+    {
+      "anh": "ngua",
+      "tacPham": "Horse grazing at a meadow in Churdhar WS, Himachal Pradesh, India",
+      "tacGia": "UnpetitproleX",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=168281793"
+    },
+    {
+      "anh": "thuyen",
+      "tacPham": "Boats on the Ros river near Khreshchatyk",
+      "tacGia": "Rbrechko",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=160794521"
+    },
+    {
+      "anh": "chim",
+      "tacPham": "Small Minivet in Saswad August 2025 by Tisha Mukherjee 01",
+      "tacGia": "Tisha Mukherjee",
+      "giayPhep": "CC BY-SA 4.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=174133261"
+    },
+    {
+      "anh": "mua-thu",
+      "tacPham": "Autumn leaves, Talcott Mountain State Park",
+      "tacGia": "Ragesoss",
+      "giayPhep": "CC BY-SA 3.0",
+      "giayPhepUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "nguon": "https://commons.wikimedia.org/w/index.php?curid=2955188"
+    }
+  ]
 }

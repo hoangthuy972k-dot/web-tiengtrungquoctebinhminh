@@ -48,6 +48,7 @@
     'the-chu': '<rect x="6" y="3" width="13" height="17" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h9"/><path d="M10 9h5M12.5 7v8M10 13l2.5 2 2.5-2"/>',
     'tu-hom-nay': '<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>',
     dau: '<path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="M5 14l4 4M7 17l-3 3M3 19l2 2"/>',
+    doctranh: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/>',
     'thu-thach-lop': '<path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8 21h8M9 17h6v4"/>',
     'giai-dau': '<circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/><path d="m12 6 1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 8.3l2-.3z"/>'
   };
@@ -59,6 +60,7 @@
     { k: 'moi-ngay', ten: 'Mỗi ngày một câu', url: '/moi-ngay', mau: '#ffd9c7', mo: '2 phút: nghe, nói, xếp, viết một câu từ bài em học.' },
     { k: 'giai-dau', ten: 'Giải đấu tuần', url: '/giai-dau', mau: '#ffe7a8', mo: 'Kiếm sao cả tuần để lên hạng Đồng, Bạc, Vàng, Ngọc.' },
     { k: 'game', ten: 'Sân chơi chữ Hán', url: '/game', mau: '#d6ecff', mo: 'Hàng chục trò chơi ôn từ và chữ Hán.' },
+    { k: 'doctranh', ten: 'Nhìn tranh đọc chữ', url: '/game?tro=doctranh', mau: '#ffe0b8', mo: 'Nghe mẫu rồi đọc lại, máy chấm phát âm tới 100 điểm.' },
     { k: 'tu-tien', ten: 'Tu tiên Hán ngữ', url: '/tu-tien', mau: '#e6dcff', mo: 'Mỗi bài là một công pháp, luyện để lên cảnh giới.' },
     { k: 'the-chu', ten: 'Thẻ chữ Hán', url: '/the-chu', mau: '#fff0b8', mo: 'Sưu tập thẻ chữ, nâng lên Bạc, Vàng, Kim cương.' },
     { k: 'truyen', ten: 'Truyện song ngữ', url: '/truyen', mau: '#d9f2d9', mo: 'Truyện ngắn theo cấp và truyện dài kỳ mỗi tuần.' },

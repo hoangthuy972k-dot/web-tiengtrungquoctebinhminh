@@ -110,6 +110,16 @@
      nen nap trong iframe an de khong lam ban bien cua trang nay va
      de bai sau khong de len bai truoc.                              */
   var kho = {};
+  // Anh cua phan Hoc truc quan: chi lay anh co nhan dung y tu do ("面条儿 — mì sợi"), khong lay anh minh hoa cum tu
+  function hinhCuaTu(t) {
+    var ra = {};
+    if (!t) return ra;
+    ((t.khoiDong || {}).mon || []).forEach(function (m) { if (m && m.ten && m.src) ra[m.ten] = m.src; });
+    (t.capTu || []).forEach(function (c) {
+      (c.anh || []).forEach(function (a) { var m = /^([㐀-鿿]+)\s*(?:—|–|-|:|$)/.exec(a && a.chu || ''); if (m && a.src && !ra[m[1]]) ra[m[1]] = a.src; });
+    });
+    return ra;
+  }
   function napBai(url) {
     if (kho[url]) return Promise.resolve(kho[url]);
     var src = url.replace('/lessons/', '/js/').replace('.html', '-data.js');
@@ -130,10 +140,12 @@
       sc.src = src;
       sc.onload = function () {
         var raw = (ifr.contentWindow && ifr.contentWindow.vocabData) || [];
+        var hinh = hinhCuaTu((ifr.contentWindow && ifr.contentWindow.trucQuanData) || null);
         tra(raw.filter(function (v) { return v && v.zh && v.vn; }).map(function (v) {
           return {
             zh: v.zh, py: v.py || '', vn: v.vn, hv: v.hv || '',
             url: url, // bai cua tu: nho-tu.js xep tu sai vao lich on
+            hinh: hinh[v.zh] || '', // anh that dung tu nay (tro Nhin tranh doc chu)
             em: v.em || '', pos: v.pos || '',     // pos: tro xep tu theo tu loai can
             hanzi: Array.isArray(v.hanzi) ? v.hanzi : [],
             // cau vi du cua tu: On bai cu (on-bai-cu.js) dung cho dang 'dien tu vao cau'
@@ -290,13 +302,14 @@
   // Nhom tro: moi tro nam trong 1 nhom; tro co nghe thi hien them khi loc "Nghe" (NGHE)
   var NHOM = [
     { id: 'mua', ten: 'Đang mùa lễ hội', ic: '🎉', ds: ['noel', 'noel-goi', 'noel-cay', 'noel-truot', 'tet-phao', 'tet-banh', 'tet-den', 'tet-loc'] },
+    { id: 'noi', ten: 'Luyện phát âm', ic: '🎤', ds: ['doctranh'] },
     { id: 'phanxa', ten: 'Nhanh tay nhanh mắt', ic: '⚡', ds: ['chemqua', 'zombie', 'chaydua', 'thienthach', 'keoco', 'doantau', 'tocdo'] },
     { id: 'suyluan', ten: 'Suy luận', ic: '🧠', ds: ['domin', 'manhghep'] },
     { id: 'ghep', ten: 'Ghép chữ, ghép câu', ic: '🧩', ds: ['bothu', 'keotha', 'tubay', 'noitoa'] },
     { id: 'on', ten: 'Ôn kỹ', ic: '📖', ds: ['onbaicu', 'thelat'] },
     { id: 'vandong', ten: 'Vận động với camera', ic: '🤸', ds: ['nghieng', 'vd_chem', 'vd_theduc', 'vd_ngoisao', 'vd_dam'] }
   ];
-  var NGHE = { chaydua: 1, 'noel-cay': 1, 'tet-den': 1, onbaicu: 1 };
+  var NGHE = { doctranh: 1, chaydua: 1, 'noel-cay': 1, 'tet-den': 1, onbaicu: 1 };
   function cacNhom() {
     var con = {}, kho = window.Arcade.danhSach();
     kho.forEach(function (g) { con[g.key] = g; });
@@ -344,6 +357,7 @@
     vd_chem: 1, vd_theduc: 1, vd_ngoisao: 1, vd_dam: 1, noel: 1 };
   TRANH['noel-goi'] = 1; // 🎁 Xưởng gói quà (tro-nha-noel-goi.js)
   var TRANH_V = '2';
+  TRANH.doctranh = 1; // Nhin tranh doc chu (tro-nha-doctranh.js)
   TRANH['noel-cay'] = 1; // 🎄 Trang tri cay thong theo loi (tro-nha-noel-cay.js)
   TRANH['noel-truot'] = 1; // Trượt tuyết qua cổng chữ (tro-nha-noel-truot.js)
   // 🧧 Bo tro mua Tet (tro-nha-tet*.js)
@@ -403,8 +417,8 @@
   }
 
   function veLoc(nhom) {
-    var ds = [{ id: '', ten: 'Tất cả', ic: '' }].concat(nhom.map(function (n) { return { id: n.id, ten: n.id === 'mua' ? 'Lễ hội' : n.id === 'phanxa' ? 'Phản xạ' : n.id === 'ghep' ? 'Ghép chữ' : n.id === 'vandong' ? 'Vận động' : n.ten, ic: n.ic }; }));
-    ds.splice(ds.length > 5 ? 5 : ds.length, 0, { id: 'nghe', ten: 'Nghe', ic: '👂' });
+    var ds = [{ id: '', ten: 'Tất cả', ic: '' }].concat(nhom.map(function (n) { return { id: n.id, ten: n.id === 'mua' ? 'Lễ hội' : n.id === 'noi' ? 'Phát âm' : n.id === 'phanxa' ? 'Phản xạ' : n.id === 'ghep' ? 'Ghép chữ' : n.id === 'vandong' ? 'Vận động' : n.ten, ic: n.ic }; }));
+    ds.splice(ds.length > 6 ? 6 : ds.length, 0, { id: 'nghe', ten: 'Nghe', ic: '👂' });
     if (!ds.some(function (x) { return x.id === state.loc; })) state.loc = '';
     var hop = $('#ghLoc');
     if (!hop.children.length) {

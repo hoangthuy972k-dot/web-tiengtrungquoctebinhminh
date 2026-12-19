@@ -309,7 +309,7 @@
     { id: 'on', ten: 'Ôn kỹ', ic: '📖', ds: ['onbaicu', 'thelat'] },
     { id: 'vandong', ten: 'Vận động với camera', ic: '🤸', ds: ['nghieng', 'vd_chem', 'vd_theduc', 'vd_ngoisao', 'vd_dam'] }
   ];
-  var NGHE = { doctranh: 1, chaydua: 1, 'noel-cay': 1, 'tet-den': 1, onbaicu: 1 };
+  var NGHE = { doctranh: 1, tocdo: 1, keoco: 1, doantau: 1, domin: 1, manhghep: 1, zombie: 1, chemqua: 1, chaydua: 1, 'noel-cay': 1, 'tet-den': 1, onbaicu: 1 };
   function cacNhom() {
     var con = {}, kho = window.Arcade.danhSach();
     kho.forEach(function (g) { con[g.key] = g; });

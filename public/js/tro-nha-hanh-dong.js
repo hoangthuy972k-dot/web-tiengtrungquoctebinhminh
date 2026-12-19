@@ -170,6 +170,8 @@
         if (!ung.length) { st.muc = null; sk.deBai(''); return; }
         var m = ung[Math.floor(Math.random() * ung.length)];
         m.muc = true;
+        // 1/3 so con hoi bang tieng: nghe doc roi tim chu (khong con nao khac tren san doc giong)
+        m.nghe = Math.random() < 0.34 && !st.ds.some(function (x) { return x !== m && T.cungAm(x.tu, m.tu); });
         // con o gan nha duoc di cham lai de em kip doc
         var minT = Math.max(2, 3.8 - (dot() - 1) * 0.4) * cham;
         m.vMuc = Math.min(tocDo(), Math.max(1, (m.x - nha) / minT));
@@ -180,9 +182,10 @@
       function veDe() {
         var m = st.muc;
         if (!m) return;
+        var nghia = (m.tu.em ? '<span class="tn-zb-goi" aria-hidden="true">' + T.esc(m.tu.em) + '</span>' : '') +
+          '<span class="tn-hoi-vn">' + T.esc(m.tu.vn) + '</span>';
         sk.deBai('<span class="tn-zb-nhan">Đợt ' + dot() + ' · ' + st.giet + '/' + THANG + '</span>' +
-          (m.tu.em ? '<span class="tn-zb-goi" aria-hidden="true">' + T.esc(m.tu.em) + '</span>' : '') +
-          '<span class="tn-hoi-vn">' + T.esc(m.tu.vn) + '</span>');
+          (m.nghe && T.coNghe() ? T.deNghe(m.tu, 'Chạm chữ em nghe', nghia) : nghia));
       }
 
       function boZ(z) {
@@ -524,15 +527,16 @@
         // het tu moi thi hoi luon mot qua dang bay
         if (!tu && tren.length) tu = tren[Math.floor(Math.random() * tren.length)];
         st.muc = tu;
+        st.ngheMuc = !!tu && Math.random() < 0.34;
         st.choMuc = 0.35;
         veDe();
       }
       function veDe() {
         var m = st.muc;
         if (!m) { sk.deBai(''); return; }
-        sk.deBai('<span class="tn-cq-nhan">Chém</span>' +
-          (m.em ? '<span class="tn-cq-goi" aria-hidden="true">' + T.esc(m.em) + '</span>' : '') +
-          '<span class="tn-hoi-vn">' + T.esc(m.vn) + '</span>');
+        var nghia = (m.em ? '<span class="tn-cq-goi" aria-hidden="true">' + T.esc(m.em) + '</span>' : '') +
+          '<span class="tn-hoi-vn">' + T.esc(m.vn) + '</span>';
+        sk.deBai('<span class="tn-cq-nhan">Chém</span>' + (st.ngheMuc && T.coNghe() ? T.deNghe(m, 'Chữ em nghe', nghia) : nghia));
       }
 
       /* ----- chem ----- */

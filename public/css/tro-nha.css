@@ -168,3 +168,28 @@
   .gh-san .tn-kt-vn { font-size: .95rem; line-height: 1.25; }
   .gh-san .tn-domin .tn-duoi, .gh-san .tn-manhghep .tn-duoi { padding-bottom: 4px; }
 }
+
+/* ---------- dang cau hoi moi: nghe, dien tu vao cau, nhin tranh (tro-nha.js cauHoi) ---------- */
+.tn-nghe { display: inline-flex; align-items: center; gap: 12px; }
+.tn-nghe-loa { flex: none; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; color: #fff; background: var(--color-red-600, #c0392b); box-shadow: 0 4px 0 var(--color-red-800, #8c241a); display: grid; place-items: center; }
+.tn-nghe-loa svg { width: 26px; height: 26px; }
+.tn-nghe-loa:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--color-red-800, #8c241a); }
+.tn-nghe-loa:focus-visible, .tn-nghe-tat:focus-visible { outline: 3px solid var(--color-gold-500); outline-offset: 2px; }
+.tn-nghe-chu { display: flex; flex-direction: column; align-items: flex-start; font-size: 1.05rem; font-weight: 800; line-height: 1.3; color: var(--fg-gray-900); text-align: left; }
+.tn-nghe-tat { min-height: 32px; padding: 4px 0; text-align: left; border: 0; background: none; cursor: pointer; font: inherit; font-size: .88rem; font-weight: 600; color: var(--fg-gray-800); text-decoration: underline; text-underline-offset: 3px; }
+.tn-hoi-cau { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.tn-hoi-cau > span { font-family: var(--font-hanzi); font-size: clamp(1.25rem, 4.6vw, 1.75rem); font-weight: 700; line-height: 1.35; color: var(--fg-gray-900); }
+.tn-hoi-cau small { font-size: .95rem; font-weight: 500; line-height: 1.35; color: var(--fg-gray-800); }
+.tn-trong { color: var(--fg-red-600); }
+.tn-trong.is-hien { border-bottom: 3px solid currentColor; }
+.tn-hoi-tranh { height: auto; max-height: 120px; width: auto; max-width: 168px; object-fit: contain; border-radius: 12px; align-self: center; }
+.tn-hoi-nhac { align-self: center; font-weight: 800; color: var(--fg-gray-900); }
+/* Hai tro chay nhanh: de bai giu nguyen chieu cao de san khong nhay len xuong khi doi dang cau */
+.tn-zombie .tn-de, .tn-chemqua .tn-de { min-height: 60px; align-items: center; align-content: center; }
+@media (max-width: 640px) {
+  .tn-zombie .tn-de { min-height: 104px; }
+  .tn-zombie .tn-nghe, .tn-chemqua .tn-nghe { gap: 8px; }
+  .tn-zombie .tn-nghe-loa, .tn-chemqua .tn-nghe-loa { width: 44px; height: 44px; }
+  .tn-zombie .tn-nghe-chu, .tn-chemqua .tn-nghe-chu { font-size: 1rem; }
+  .tn-zombie .tn-nghe-tat, .tn-chemqua .tn-nghe-tat { font-size: .82rem; min-height: 28px; white-space: nowrap; }
+}

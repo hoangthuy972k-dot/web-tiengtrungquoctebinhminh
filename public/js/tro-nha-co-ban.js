@@ -19,7 +19,7 @@
     mo: function (hop, o) {
       var SO_CAU = 20, GIAY = 7;
       var sk = T.khung(hop, this, { gio: true });
-      var lay = T.boCau(o.vocab);
+      var lay = T.boCau(o.vocab, 14);
       var dang = true, hen = null, dh = null, st;
 
       function moi() {
@@ -32,6 +32,7 @@
         if (st.i >= SO_CAU) { het(); return; }
         st.i++;
         var q = lay();
+        var GIO = q.kieu === 'cau' ? 12 : q.kieu === 'nghe' ? 9 : GIAY; // doc cau, nghe doc can lau hon
         var batDau = Date.now();
         sk.deBai('<span class="tn-td-so">Câu ' + st.i + '/' + SO_CAU + '</span>' + q.hoi);
         sk.san.innerHTML = '';
@@ -41,15 +42,15 @@
         sk.san.appendChild(thanh);
         var go = T.oDapAn(sk.san, q, function (dung) {
           if (dh) dh.dung();
-          traLoi(q, dung, (Date.now() - batDau) / 1000);
+          traLoi(q, dung, (Date.now() - batDau) / 1000 * GIAY / GIO);
         });
         // thanh thoi gian: cap nhat theo tung giay (khong dua vao CSS transition
         // vi may bat giam chuyen dong thi transition bi tat, thanh dung yen)
         var i = thanh.querySelector('i');
         if (dh) dh.dung();
-        dh = T.demNguoc(GIAY, function (con) {
+        dh = T.demNguoc(GIO, function (con) {
           sk.gio(con);
-          i.style.width = Math.max(0, con / GIAY * 100) + '%';
+          i.style.width = Math.max(0, con / GIO * 100) + '%';
           thanh.classList.toggle('thap', con <= 3);
         }, function () {
           go();
@@ -76,7 +77,7 @@
         sk.deBai('');
         T.ketQua(sk, 'tocdo', { diem: st.diem, dung: st.dung, tong: SO_CAU, chuoi: st.dai, saiDs: st.sai }, moi);
       }
-      T.manMoi(sk, { ic: T.anh('speed-stopwatch', 'tn-moi-hinh'), ten: 'Thử thách tốc độ', luat: '20 câu hỏi, mỗi câu chỉ <b>7 giây</b>. Trả lời đúng càng nhanh càng nhiều điểm, đúng liên tiếp được thưởng thêm 🔥.' }, moi);
+      T.manMoi(sk, { ic: T.anh('speed-stopwatch', 'tn-moi-hinh'), ten: 'Thử thách tốc độ', luat: '20 câu hỏi, mỗi câu chỉ <b>7 giây</b> (câu nghe và câu điền từ được thêm giờ). Trả lời đúng càng nhanh càng nhiều điểm, đúng liên tiếp được thưởng thêm 🔥.' }, moi);
       return { dung: function () { dang = false; clearTimeout(hen); if (dh) dh.dung(); } };
     }
   });

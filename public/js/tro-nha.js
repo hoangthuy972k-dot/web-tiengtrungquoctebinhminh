@@ -79,7 +79,10 @@
   /* ---------------- cau hoi trac nghiem tu tu vung ----------------
      kieu 'zh': hien chu Han (khong pinyin) -> chon nghia tieng Viet
      kieu 'vn': hien nghia tieng Viet -> chon chu Han
-     Mac dinh xen ke ngau nhien hai kieu. Dap an nhieu nhat 4 lua chon. */
+     kieu 'nghe': nghe doc tu -> chon chu Han hoac nghia (laZh cho biet)          (2026-12-19)
+     kieu 'cau':  cau vi du trong bai bi khoet tu + nghia ca cau -> chon chu Han
+     kieu 'tranh': anh that cua tu (v.hinh) -> chon chu Han
+     Khong truyen kieu = tron cac dang tu do lam duoc. Dap an nhieu nhat 4 lua chon. */
   /* Dap an nhieu "gan giong" dap an dung (de kho hon chon bua): uu tien tu
      co chung chu Han, cung so chu, nghia tieng Viet co chung tu; van tron
      ngau nhien mot chut de moi lan mot khac.                              */
@@ -99,21 +102,86 @@
     return vocab.filter(function (v) { return v.zh !== tu.zh && v.vn !== tu.vn; })
       .map(function (v) { return { v: v, d: giongNhau(tu, v) }; })
       .sort(function (a, b) { return b.d - a.d; })
-      .slice(0, n).map(function (x) { return x.v; });
+      .map(function (x) { return x.v; })
+      .filter(function (v, i, ds) { return !ds.slice(0, i).some(function (x) { return x.vn === v.vn || x.zh === v.zh; }); }) // 2 lua chon khong duoc trung chu
+      .slice(0, n);
   }
-  function cauHoi(vocab, tu, kieu, soLua) {
-    kieu = kieu || (Math.random() < 0.5 ? 'zh' : 'vn');
+  // Em bam "Khong nghe duoc?" thi bo het cau nghe cho toi khi dong tab
+  function coNghe() {
+    try { if (sessionStorage.getItem('hyv_tn_tat_nghe')) return false; } catch (e) { /* bo qua */ }
+    return !!window.speechSynthesis && (!window.DocZh || !window.DocZh.coTheNghe || window.DocZh.coTheNghe());
+  }
+  function amCua(v) { return String(v.pyGoc || v.py || '').toLowerCase().replace(/[\s'’·-]/g, ''); }
+  function cungAm(a, b) { return a.zh === b.zh || (!!amCua(a) && amCua(a) === amCua(b)); } // 他 / 她: nghe khong phan biet duoc
+  function chungNghia(a, b) { var w = tuNghia(b.vn); return tuNghia(a.vn).some(function (x) { return w.indexOf(x) !== -1; }); }
+  // De bai dang nghe: nut loa + nut thoat cho em khong bat tieng duoc (doi thanh de bai thay)
+  function deNghe(tu, nhac, thay) {
+    setTimeout(function () { // chi doc khi de bai con tren man hinh
+      var n = document.querySelector('[data-tn-nghe]');
+      if (n && n.getAttribute('data-tn-nghe') === tu.zh) doc(tu.zh);
+    }, 220);
+    return '<span class="tn-nghe"><button type="button" class="tn-nghe-loa" data-tn-nghe="' + esc(tu.zh) + '" aria-label="Nghe lại">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>' +
+      '<span class="tn-nghe-chu">' + nhac + '<button type="button" class="tn-nghe-tat" data-tn-thay="' + esc(thay) + '">Không nghe được?</button></span></span>';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-tn-nghe],[data-tn-thay]');
+    if (!b) return;
+    if (b.hasAttribute('data-tn-nghe')) { doc(b.getAttribute('data-tn-nghe')); return; }
+    try { sessionStorage.setItem('hyv_tn_tat_nghe', '1'); } catch (er) { /* bo qua */ }
+    var o = b.closest('.tn-nghe');
+    if (o) o.outerHTML = b.getAttribute('data-tn-thay');
+  });
+  // Anh hong -> hien nghia tieng Viet
+  document.addEventListener('error', function (e) {
+    var i = e.target;
+    if (i && i.classList && i.classList.contains('tn-hoi-tranh')) i.outerHTML = '<span class="tn-hoi-vn">' + esc(i.getAttribute('data-vn')) + '</span>';
+  }, true);
+  // Cau vi du khoet tu: tu phai co dung 1 lan, cau khong phai chinh tu do, khong qua dai
+  var DAU_CAU = /[\s，。！？、；：,.!?;:"'“”‘’（）()…—]/g;
+  function cauKhoet(tu, dai) {
+    var s = String(tu.ex_zh || ''), p = s.split(tu.zh);
+    if (p.length !== 2 || !tu.ex_vn || s.length > dai || s.replace(DAU_CAU, '').length < tu.zh.length + 2) return '';
+    return esc(p[0]) + '<b class="tn-trong" data-tn-dap="' + esc(tu.zh) + '">＿＿</b>' + esc(p[1]);
+  }
+  // Tu nhieu hop voi tung dang, de chi co 1 dap an dung
+  function khoHop(vocab, tu, kieu) {
+    return vocab.filter(function (v) {
+      if (v.zh === tu.zh || v.vn === tu.vn) return false;
+      if (kieu === 'nghe') return !cungAm(v, tu);
+      if (kieu === 'cau') return tu.ex_zh.indexOf(v.zh) < 0 && tu.zh.indexOf(v.zh) < 0 && v.zh.indexOf(tu.zh) < 0 && !chungNghia(v, tu);
+      if (kieu === 'tranh') return !chungNghia(v, tu) && (!v.em || v.em !== tu.em);
+      return true;
+    });
+  }
+  var kieuTruoc = '';
+  function chonKieu(vocab, tu, soLua, dai) {
+    var ung = ['zh', 'zh', 'vn', 'vn'];
+    function du(k) { return khoHop(vocab, tu, k).length >= soLua - 1; }
+    if (coNghe() && du('nghe')) ung.push('nghe', 'nghe');
+    if (cauKhoet(tu, dai) && du('cau')) ung.push('cau', 'cau');
+    if (tu.hinh && /^Danh từ/.test(tu.pos || '') && du('tranh')) ung.push('tranh', 'tranh');
+    var khac = ung.filter(function (k) { return k !== kieuTruoc; }); // khong hoi 2 cau lien cung dang
+    return khac[Math.floor(Math.random() * khac.length)];
+  }
+  function cauHoi(vocab, tu, kieu, soLua, dai) {
     soLua = Math.min(soLua || 4, vocab.length);
-    var khac = tron(nhieu(vocab, tu, soLua - 1));
+    kieu = kieu || chonKieu(vocab, tu, soLua, dai || 22);
+    kieuTruoc = kieu;
+    var laZh = kieu === 'nghe' ? Math.random() < 0.5 : kieu !== 'zh';   // lua chon la chu Han?
+    var khac = tron(nhieu(khoHop(vocab, tu, kieu), tu, soLua - 1));
     var lua = tron([tu].concat(khac));
+    var hoiZh = '<span class="tn-hoi-zh">' + esc(tu.zh) + '</span>', hoiVn = '<span class="tn-hoi-vn">' + esc(tu.vn) + '</span>'; /* tro choi khong hien pinyin (co giao 2026-12-01) */
     return {
       tu: tu,
       kieu: kieu,
-      hoi: kieu === 'zh'
-        ? '<span class="tn-hoi-zh">' + esc(tu.zh) + '</span>' /* tro choi khong hien pinyin (co giao 2026-12-01) */
-        : '<span class="tn-hoi-vn">' + esc(tu.vn) + '</span>',
-      lua: lua.map(function (v) { return kieu === 'zh' ? v.vn : v.zh; }),
-      laZh: kieu !== 'zh',            // lua chon la chu Han?
+      hoi: kieu === 'zh' ? hoiZh
+        : kieu === 'nghe' ? deNghe(tu, laZh ? 'Nghe rồi chọn chữ Hán' : 'Nghe rồi chọn nghĩa', laZh ? hoiVn : hoiZh)
+        : kieu === 'cau' ? '<span class="tn-hoi-cau"><span lang="zh-CN">' + cauKhoet(tu, 99) + '</span><small>' + esc(tu.ex_vn) + '</small></span>'
+        : kieu === 'tranh' ? '<img class="tn-hoi-tranh" src="' + esc(tu.hinh) + '" data-vn="' + esc(tu.vn) + '" alt="Tranh của từ cần tìm"><span class="tn-hoi-nhac">Tranh này là chữ nào?</span>'
+        : hoiVn,
+      lua: lua.map(function (v) { return laZh ? v.zh : v.vn; }),
+      laZh: laZh,
       dung: lua.indexOf(tu)
     };
   }
@@ -127,7 +195,8 @@
     if (!dung && boDang) boDang(tu);
   }
   // Bo cau xoay vong: het luot thi tron lai, khong lap mot tu hai lan lien. Tu lam sai quay lai sau 3 cau (toi da 2 lan / van).
-  function boCau(vocab) {
+  // dai: cau dien tu dai toi da may chu (tro tinh gio dung cau ngan)
+  function boCau(vocab, dai) {
     var hang = [], truoc = null, lai = {};
     function nap() { return xepTu(vocab).reverse(); } // lay tu cuoi hang
     boDang = function (tu) {
@@ -141,7 +210,7 @@
       var tu = hang.pop();
       if (truoc && tu.zh === truoc.zh && hang.length) { hang.unshift(tu); tu = hang.pop(); }
       truoc = tu;
-      return cauHoi(vocab, tu, kieu, soLua);
+      return cauHoi(vocab, tu, kieu, soLua, dai);
     };
   }
 
@@ -170,7 +239,10 @@
           });
         }
         if (dung) keuDung(); else { keuSai(); rung(120); }
-        if (q.kieu === 'vn' || dung) doc(q.tu.zh);
+        // cau dien tu: dien chu dung vao cho trong
+        var goc = hop.closest && hop.closest('.tn');
+        if (goc) Array.prototype.forEach.call(goc.querySelectorAll('.tn-trong'), function (x) { x.textContent = x.getAttribute('data-tn-dap'); x.classList.add('is-hien'); });
+        if (q.laZh || dung) doc(q.tu.zh);
         cb(dung, i);
       });
       luoi.appendChild(b);
@@ -341,7 +413,7 @@
     tao: tao, tron: tron, esc: esc, doc: doc, anh: anh, keu: keu, keuDung: function (khongSao, tu) { keuDung(); if (!khongSao) ghiSao(true); ghiTu(tu, true); },
     keuSai: function (tu) { keuSai(); ghiSao(false); ghiTu(tu, false); }, xepTu: xepTu, ghiTu: ghiTu, keuThang: keuThang, rung: rung,
     itChuyenDong: itChuyenDong,
-    cauHoi: cauHoi, boCau: boCau, nhieu: nhieu, oDapAn: oDapAn, khung: khung, demNguoc: demNguoc, ketQua: ketQua, manMoi: manMoi,
+    cauHoi: cauHoi, boCau: boCau, coNghe: coNghe, deNghe: deNghe, cungAm: cungAm, nhieu: nhieu, oDapAn: oDapAn, khung: khung, demNguoc: demNguoc, ketQua: ketQua, manMoi: manMoi,
     docKyLuc: docKyLuc, kyLuc: kyLuc, ghiNgayHoc: ghiNgayHoc, SO_CAU_NGAY_HOC: SO_CAU_NGAY_HOC,
     // g.dau: dua len dau danh sach (vd tro theo mua — Giao qua Noel)
     dangKy: function (g) { if (!KHO[g.key]) { if (g.dau) THU_TU.unshift(g.key); else THU_TU.push(g.key); } KHO[g.key] = g; }

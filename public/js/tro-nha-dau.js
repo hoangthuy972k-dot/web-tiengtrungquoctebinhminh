@@ -38,7 +38,7 @@
       var NAC = 5, BUOC = 7; // moi nac = 7% chieu ngang san keo
       var MUC = [{ ten: 'Dễ', giay: 6 }, { ten: 'Vừa', giay: 4.5 }, { ten: 'Khó', giay: 3.2 }];
       var sk = T.khung(hop, this, {});
-      var lay = T.boCau(o.vocab);
+      var lay = T.boCau(o.vocab, 14);
       var dang = true, chon = 1, henCau = null, henMay = null, henHet = null, henThanh = null, go = null, st, el;
 
       function dungHen() {
@@ -218,7 +218,7 @@
     mo: function (hop, o) {
       var GIAY = 45;
       var sk = T.khung(hop, this, { gio: true });
-      var lay = T.boCau(o.vocab);
+      var lay = T.boCau(o.vocab, 14);
       var dang = true, hen = null, henRoi = null, dh = null, go = null, st, el;
 
       function dungHen() {
@@ -488,7 +488,7 @@
         deBai(q.hoi);
         el.ben.innerHTML = '';
         el.ben.appendChild(T.tao('p', 'tn-mg-nhac', 'Mảnh số <b>' + (i + 1) + '</b> — ' +
-          (q.kieu === 'zh' ? 'chọn nghĩa đúng:' : 'chọn chữ Hán đúng:')));
+          (!q.laZh ? 'chọn nghĩa đúng:' : 'chọn chữ Hán đúng:')));
         go = T.oDapAn(el.ben, q, function (dung) {
           if (!dang || st.xong) return;
           st.khoa = true;

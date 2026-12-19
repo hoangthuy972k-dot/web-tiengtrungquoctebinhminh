@@ -202,6 +202,7 @@
       S.i = 0; S.diem = 0; S.dung = 0; S.chuoi = 0; S.chuoiMax = 0;
       if (PH) { S.diem = PH.diem0; S.dung = PH.dung0; } // tai lai trang giua van: lam tiep, giu diem da bao
       if (window.SaoGame) window.SaoGame.batDauVan();
+      if (window.NhoTu) window.NhoTu.batDauVan();
       $('nhSanh').hidden = true;
       $('nhKq').hidden = true;
       $('nhChoi').hidden = false;
@@ -350,6 +351,7 @@
     var dung = ben === c.dung;
     var conLai = Math.max(0, S.hetLuc - performance.now());
     if (window.SaoGame) { if (dung) window.SaoGame.dung(); else window.SaoGame.sai(); }
+    if (window.NhoTu && c.tu) window.NhoTu.ghi(c.tu, dung); // lich on (nho-tu.js)
     var cong = 0;
     if (dung) {
       S.dung++; S.chuoi++; S.chuoiMax = Math.max(S.chuoiMax, S.chuoi);

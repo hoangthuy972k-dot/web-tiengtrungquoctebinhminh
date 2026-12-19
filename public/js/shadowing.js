@@ -204,7 +204,7 @@
     var k = 'hyv_shadowing_sao', o = ls(k, {}), a = o[ma] || (o[ma] = []);
     if (!auth() || a.indexOf(li) >= 0) return;
     a.push(li); ghi(k, o);
-    fetch('/api/stars/game', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + auth() }, body: JSON.stringify({ n: 1 }) }).catch(function () { /* mat mang: bo qua */ });
+    fetch('/api/stars/game', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + auth() }, body: JSON.stringify({ n: 1, tro: location.pathname }) }).catch(function () { /* mat mang: bo qua */ });
   }
   // bam mic thi dung video truoc (khong thi micro nghe ca tieng video)
   $('shDoc').addEventListener('click', function (e) { if (e.target.closest('.dt-mic,[data-dt-lai]') && may) { motDoan = false; may.dung(); } }, true);

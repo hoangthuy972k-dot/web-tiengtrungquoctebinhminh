@@ -105,7 +105,7 @@
           var nhanh = st.con > st.gio * 0.5 ? 5 : 0;
           st.diem += 10 * nhan + nhanh;
           sk.diem(st.diem);
-          T.keuDung(); T.doc(q.tu.zh);
+          T.keuDung(false, q.tu); T.doc(q.tu.zh);
           d.classList.add('no');
           var p = G.tam(canh, d);
           G.bung(canh, p.x, p.y - 20, 18);

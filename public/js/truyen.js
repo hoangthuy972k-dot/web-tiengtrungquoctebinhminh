@@ -573,7 +573,7 @@
       var a = auth();
       if (!a) return ve(true);
       lan++;
-      goi('/api/stars/game', { method: 'POST', body: { n: Math.min(10, conLai) } }).then(function (d) {
+      goi('/api/stars/game', { method: 'POST', body: { n: Math.min(10, conLai), tro: location.pathname } }).then(function (d) {
         var duoc = d.gameAwarded || 0;
         nhan += duoc; conLai -= duoc;
         var tran = d.gameCap && d.gameToday >= d.gameCap;

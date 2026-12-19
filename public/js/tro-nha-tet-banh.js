@@ -152,7 +152,7 @@
           var nhan = Math.min(4, 1 + Math.floor(st.chuoi / 3)), them = 10 * nhan + (q.go ? 0 : 5);
           st.diem += them;
           sk.diem(st.diem);
-          T.keuDung(); T.doc(q.tu.zh);
+          T.keuDung(false, q.tu); T.doc(q.tu.zh);
           khuon.classList.add('goi');
           var p = G.tam(canh, khuon);
           G.bung(canh, p.x, p.y, 10, 'la');

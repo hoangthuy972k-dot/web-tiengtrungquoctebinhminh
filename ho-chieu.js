@@ -121,7 +121,10 @@ module.exports = function (app, d) {
       const kq = can ? await d.congSaoGame(uid, can) : { nhan: 0 };
       if (kq.nhan) r.thuong[id] = { tt: Math.min(99, Math.max(t ? t.tt : 0, Math.min(BANG[sao], (t ? t.tt : 0) + kq.nhan))), ng: homNay };
       await ghi(uid, r);
-      return { nhan: kq.nhan, hetTran: can > kq.nhan, tran: d.STAR_GAME_DAY_CAP, h: xem(r) };
+      // Nhiem vu vui hoc moi ngay (vui-hoc.js): moi lan dong dau = 1 luot
+      let nv = null;
+      if (d.vuiHoc) { try { nv = await d.vuiHoc.ghi(uid, 'ho-chieu', Math.max(1, kq.nhan)); } catch (e) { console.error('Ho chieu -> vui hoc:', e.message); } }
+      return Object.assign({ nhan: kq.nhan, hetTran: can > kq.nhan, tran: d.STAR_GAME_DAY_CAP, h: xem(r) }, nv ? { vuiHoc: nv } : {});
     }));
   }));
 

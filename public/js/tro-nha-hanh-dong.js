@@ -20,7 +20,7 @@
     var hang = [];
     return function (tranh) {
       for (var lan = 0; lan < 2; lan++) {
-        if (!hang.length) hang = T.tron(vocab);
+        if (!hang.length) hang = T.xepTu(vocab).reverse(); // lay tu cuoi hang; tu hay sai hoi truoc
         for (var i = hang.length - 1; i >= 0; i--) {
           if (!trungTu(hang[i], tranh)) return hang.splice(i, 1)[0];
         }
@@ -204,7 +204,7 @@
         st.diem += cong;
         sk.diem(st.diem);
         sk.bay('+' + cong + (st.chuoi >= 3 ? ' 🔥' + st.chuoi : ''));
-        T.keuDung();
+        T.keuDung(false, z.tu);
         T.doc(z.tu.zh);
         z.el.disabled = true;
         z.el.classList.add('tn-zb-poof');
@@ -230,7 +230,7 @@
         st.chuoi = 0;
         st.saiLan++;
         if (st.muc) ghiSai(st.muc.tu);
-        T.keuSai();
+        T.keuSai(st.muc && st.muc.tu);
         T.rung(120);
         sk.bay('-5', 'sai');
       }
@@ -244,7 +244,7 @@
         st.saiLan++;
         st.chuoi = 0;
         ghiSai(z.tu);
-        T.keuSai();
+        T.keuSai(z.tu);
         T.rung([80, 60, 140]);
         sk.bay('-1 ❤️', 'sai');
         nhaEl.classList.remove('tn-zb-rung');
@@ -552,12 +552,13 @@
           st.diem += cong;
           sk.diem(st.diem);
           sk.bay('+' + cong + (st.combo >= 2 ? ' Combo x' + st.combo : ''), st.combo >= 2 ? 'vang' : '');
-          T.keuDung();
+          T.keuDung(false, f.tu);
           T.doc(f.tu.zh);
           chonMuc();
         } else {
           st.saiLan++;
           ghiSai(st.muc);
+          T.ghiTu(st.muc, false);
           goiY(f, f.tu.zh + ' = ' + f.tu.vn);
           matTim('-1 ❤️');
         }

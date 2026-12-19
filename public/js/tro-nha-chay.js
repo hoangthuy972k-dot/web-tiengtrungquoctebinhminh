@@ -212,7 +212,7 @@
           st.diem += cong;
           sk.diem(st.diem);
           sk.bay('+' + cong + (st.chuoi > 1 ? ' · chuỗi ' + st.chuoi : ''), 'dung');
-          T.keuDung();
+          T.keuDung(false, q.tu);
           hatBung(W / 2 + (lan - 1) * W * 0.26, H * 0.62, '#ffd54f', 16);
           hatBung(W / 2 + (lan - 1) * W * 0.26, H * 0.62, '#7ee08a', 8);
         } else {
@@ -223,7 +223,7 @@
           st.saiDs.push(q.tu);
           st.rung = 0.35; st.vap = 0.6;
           sk.bay('Đáp án: ' + q.tu.zh + ' · ' + q.tu.vn, 'sai');
-          T.keuSai();
+          T.keuSai(q.tu);
           T.rung(120);
         }
         // nghe lai tu vua hoc (tru cau nghe da doc)

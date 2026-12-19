@@ -342,7 +342,7 @@
           st.diem += cong;
           sk.diem(st.diem);
           if (c) c.classList.add('dung');
-          T.keuDung();
+          T.keuDung(false, q.tu);
           T.doc(q.tu.zh);
           sk.bay('+' + cong + (nhan > 1 ? ' ×' + nhan : ''), 'dung');
           st.vui = 0.5; nguoi.classList.add('vui');
@@ -353,7 +353,7 @@
         } else {
           st.chuoi = 0; st.tim--;
           sk.tim(st.tim, TIM);
-          T.keuSai(); T.rung(120);
+          T.keuSai(q.tu); T.rung(120);
           T.doc(q.tu.zh);
           if (st.saiDs.every(function (v) { return v.zh !== q.tu.zh; })) st.saiDs.push(q.tu);
           if (c) c.classList.add('sai');

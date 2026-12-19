@@ -372,7 +372,7 @@
 
       // Chia tu thanh cac vong 5 tu, trong mot vong khong trung nghia
       function chiaVong() {
-        var thay = {}, kho = T.tron(o.vocab).filter(function (v) {
+        var thay = {}, kho = T.xepTu(o.vocab).filter(function (v) {
           if (thay[v.zh]) return false;
           thay[v.zh] = 1;
           return true;
@@ -569,7 +569,7 @@
           oN.setAttribute('aria-disabled', 'true');
           oN.setAttribute('aria-label', 'Nghĩa: ' + v.vn + ' — đã ghép ' + v.zh);
           oN.querySelector('.tn-kt-dich').innerHTML = T.esc(v.zh) + (v.py ? '<small>' + T.esc(v.py) + '</small>' : '');
-          T.keuDung();
+          T.keuDung(false, v);
           T.doc(v.zh);
           if (!st.daSai[v.zh]) st.dung++;
           st.chuoi++; st.dai = Math.max(st.dai, st.chuoi);
@@ -581,7 +581,7 @@
           if (!conThe) { hetVong(); return; }
           if (tuCham) { try { conThe.focus(); } catch (er) { /* */ } }
         } else {
-          T.keuSai();
+          T.keuSai(v);
           T.rung(120);
           st.chuoi = 0;
           if (!st.daSai[v.zh]) { st.daSai[v.zh] = 1; st.sai.push(v); }

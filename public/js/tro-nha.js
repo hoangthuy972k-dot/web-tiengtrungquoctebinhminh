@@ -117,11 +117,27 @@
       dung: lua.indexOf(tu)
     };
   }
-  // Bo cau xoay vong: het luot thi tron lai, khong lap mot tu hai lan lien.
+  /* Nho tu sai (nho-tu.js): dung / sai cua tung tu vao lich on; van sau hoi tu yeu truoc.
+     xepTu(ds): thu tu hoi (phan tu DAU hoi truoc). ghiTu(tu, dung): bao 1 lan tra loi. */
+  var boDang = null; // bo cau dang dung: tu sai quay lai sau 3-4 cau
+  function xepTu(ds) { return window.NhoTu ? window.NhoTu.xep(ds) : tron(ds); }
+  function ghiTu(tu, dung) {
+    if (!tu || !tu.zh) return;
+    if (window.NhoTu) window.NhoTu.ghi(tu, dung);
+    if (!dung && boDang) boDang(tu);
+  }
+  // Bo cau xoay vong: het luot thi tron lai, khong lap mot tu hai lan lien. Tu lam sai quay lai sau 3 cau (toi da 2 lan / van).
   function boCau(vocab) {
-    var hang = [], truoc = null;
+    var hang = [], truoc = null, lai = {};
+    function nap() { return xepTu(vocab).reverse(); } // lay tu cuoi hang
+    boDang = function (tu) {
+      if (vocab.length < 6 || vocab.indexOf(tu) < 0 || (lai[tu.zh] = (lai[tu.zh] || 0) + 1) > 2) return;
+      hang = hang.filter(function (v) { return v !== tu; });
+      if (hang.length < 3) hang = nap().filter(function (v) { return v !== tu; }).concat(hang);
+      hang.splice(hang.length - 3, 0, tu);
+    };
     return function (kieu, soLua) {
-      if (!hang.length) hang = tron(vocab);
+      if (!hang.length) hang = nap();
       var tu = hang.pop();
       if (truoc && tu.zh === truoc.zh && hang.length) { hang.unshift(tu); tu = hang.pop(); }
       truoc = tu;
@@ -146,6 +162,7 @@
         xong = true;
         var dung = i === q.dung;
         ghiSao(dung);
+        ghiTu(q.tu, dung);
         if (!tuy.khongToMau) {
           Array.prototype.forEach.call(luoi.children, function (x, k) {
             x.disabled = true;
@@ -282,12 +299,13 @@
         : '<div class="tn-kq-ngay is-chua">Làm từ ' + SO_CAU_NGAY_HOC + ' câu trở lên để tính 1 ngày học</div>');
     var nut = tao('button', 'tn-nut tn-nut-chinh', '↻ Chơi lại');
     nut.type = 'button';
-    nut.addEventListener('click', function () { nhac(); choiLai(); });
+    nut.addEventListener('click', function () { nhac(); if (window.NhoTu) window.NhoTu.batDauVan(); choiLai(); });
     b.appendChild(nut);
+    var soXep = window.NhoTu ? window.NhoTu.hetVan(kq.saiDs) : 0;
     if (kq.saiDs && kq.saiDs.length) {
       var on = tao('div', 'tn-kq-on', '<b>Ôn lại các từ em làm sai:</b>' + kq.saiDs.slice(0, 8).map(function (v) {
         return '<span><em>' + esc(v.zh) + '</em> · ' + esc(v.vn) + '</span>';
-      }).join(''));
+      }).join('') + (soXep ? '<p class="tn-kq-lich">📅 Đã xếp <b>' + soXep + ' từ</b> vào lịch ôn ngày mai. Ván sau em cũng sẽ gặp lại.</p>' : ''));
       b.appendChild(on);
     }
     if (window.SaoGame) {
@@ -320,8 +338,8 @@
   /* ---------------- dang ky ---------------- */
   var KHO = {}, THU_TU = [];
   window.TroNha = {
-    tao: tao, tron: tron, esc: esc, doc: doc, anh: anh, keu: keu, keuDung: function (khongSao) { keuDung(); if (!khongSao) ghiSao(true); },
-    keuSai: function () { keuSai(); ghiSao(false); }, keuThang: keuThang, rung: rung,
+    tao: tao, tron: tron, esc: esc, doc: doc, anh: anh, keu: keu, keuDung: function (khongSao, tu) { keuDung(); if (!khongSao) ghiSao(true); ghiTu(tu, true); },
+    keuSai: function (tu) { keuSai(); ghiSao(false); ghiTu(tu, false); }, xepTu: xepTu, ghiTu: ghiTu, keuThang: keuThang, rung: rung,
     itChuyenDong: itChuyenDong,
     cauHoi: cauHoi, boCau: boCau, nhieu: nhieu, oDapAn: oDapAn, khung: khung, demNguoc: demNguoc, ketQua: ketQua, manMoi: manMoi,
     docKyLuc: docKyLuc, kyLuc: kyLuc, ghiNgayHoc: ghiNgayHoc, SO_CAU_NGAY_HOC: SO_CAU_NGAY_HOC,
@@ -355,8 +373,10 @@
         return { dung: function () { } };
       }
       // Tro choi khong hien pinyin (co yeu cau hoc sinh doc chu Han) — bo py ngay tu dau vao
-      o.vocab = vocab.map(function (v) { var c = {}; for (var k in v) c[k] = v[k]; c.py = ''; return c; });
+      o.vocab = vocab.map(function (v) { var c = {}; for (var k in v) c[k] = v[k]; c.pyGoc = c.py; c.py = ''; return c; });
       if (window.SaoGame) window.SaoGame.batDauVan();
+      if (window.NhoTu) window.NhoTu.batDauVan();
+      boDang = null;
       nhac();
       return g.mo(hop, o);
     }

@@ -507,3 +507,96 @@ body.gh-dang-lop .gh-san { background: #fff; }
 @media (prefers-reduced-motion: reduce) { .gh-game-anh, .gh-game-choi { transition: none; } }
 .gh-game-kl { white-space: nowrap; }
 .gh-game-chan { flex-wrap: wrap; }
+
+/* ══════════════ 2026-12-19: chơi ngay · chọn bài thu gọn · chia nhóm ══════════════ */
+.gh-ngay {
+  display: flex; align-items: center; gap: clamp(14px, 3vw, 28px);
+  padding: clamp(12px, 2.4vw, 20px); border-radius: var(--radius-lg);
+  background: var(--color-surface, #fff); border: 2px solid #f0c36a;
+  box-shadow: 0 10px 26px rgba(104, 30, 22, 0.14);
+}
+.gh-ngay[hidden] { display: none; }
+.gh-ngay-tranh {
+  position: relative; flex: none; width: clamp(124px, 30vw, 280px); aspect-ratio: 5 / 3; overflow: hidden;
+  display: grid; place-items: center; border-radius: 16px; background: var(--nen, #f4ede0);
+}
+.gh-ngay-tranh .gh-game-chu { font-size: 5rem; }
+.gh-ngay-than { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.gh-ngay-chu { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.gh-ngay-nho { margin: 0; font-size: 0.9rem; font-weight: 700; color: var(--fg-red-600, #a82d24); }
+.gh-ngay h2 { margin: 0; font-size: clamp(1.25rem, 4.4vw, 1.8rem); font-weight: 800; line-height: 1.2; color: var(--fg-gray-900, var(--color-gray-900)); text-wrap: balance; }
+.gh-ngay-yeu { margin: 0; font-size: 0.95rem; line-height: 1.45; color: var(--fg-gray-700, var(--color-gray-700)); }
+.gh-ngay-nut { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px; }
+.gh-ngay-nut .gh-mini { min-height: 48px; font-size: 0.95rem; }
+.gh-choi-to {
+  font: inherit; font-size: 1.1rem; font-weight: 800; cursor: pointer; min-height: 52px; padding: 10px 26px;
+  border: none; border-radius: 16px; color: #fff; background: var(--color-red-600); box-shadow: 0 5px 0 var(--color-red-800);
+}
+.gh-choi-to:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 var(--color-red-800); }
+.gh-choi-to:focus-visible, .gh-loc:focus-visible, .gh-chon-dau:focus-visible { outline: 3px solid var(--color-gold-500); outline-offset: 2px; }
+.gh-choi-to:disabled { opacity: 0.45; cursor: default; }
+
+.gh-chon { padding: 0; }
+.gh-chon-dau {
+  width: 100%; min-height: 60px; padding: 10px clamp(14px, 3vw, 22px); display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  font: inherit; text-align: left; border: none; border-radius: var(--radius-lg); background: none; cursor: pointer; color: var(--fg-gray-900, var(--color-gray-900));
+}
+.gh-chon-chu { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.gh-chon-chu small { font-size: 0.85rem; color: var(--color-text-muted); }
+.gh-chon-chu b { font-size: 1.02rem; line-height: 1.35; }
+.gh-chon-doi { flex: none; font-weight: 700; font-size: 0.92rem; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--color-gray-300); background: var(--color-surface, #fff); color: var(--fg-red-600, #a82d24); }
+.gh-chon-than { padding: 4px clamp(14px, 3vw, 22px) clamp(14px, 3vw, 22px); }
+.gh-chon-than[hidden] { display: none; }
+.gh-chon .gh-mini, .gh-chon .gh-bai-o { min-height: 44px; }
+
+/* Chip loc: 1 hang, vuot ngang tren dien thoai */
+.gh-nhom-loc { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px; margin-bottom: -10px; scrollbar-width: none; }
+.gh-nhom-loc::-webkit-scrollbar { display: none; }
+.gh-loc {
+  flex: none; font: inherit; font-size: 0.95rem; font-weight: 700; min-height: 44px; padding: 8px 16px; cursor: pointer;
+  border-radius: 999px; border: 1px solid var(--color-gray-300); background: var(--color-surface, #fff); color: var(--fg-gray-800, var(--color-gray-700));
+}
+.gh-loc[aria-pressed="true"] { background: var(--color-red-600); border-color: var(--color-red-600); color: #fff; }
+#ghGames { display: flex; flex-direction: column; gap: clamp(22px, 3vw, 34px); }
+.gh-nhom-ten { margin: 0 0 12px; font-size: 1.2rem; font-weight: 800; color: var(--fg-gray-900, var(--color-gray-900)); }
+.gh-nhom-ten small { font-size: 0.85rem; font-weight: 600; color: var(--color-text-muted); margin-left: 4px; }
+.gh-back-ngan { display: none; }
+.tn-kq-lich { margin: 6px 0 0; font-size: 0.95rem; line-height: 1.5; color: var(--fg-gray-800, #4a3e3d); }
+
+@media (max-width: 640px) {
+  .gh-setup { padding-top: 10px; }
+  .gh-tam { gap: 14px; }
+  .gh-hero { padding: 12px 14px; gap: 12px; }
+  .gh-hero-dau { width: 48px; font-size: 1.05rem; border-radius: 12px; }
+  .gh-hero h1 { font-size: 1.35rem; }
+  .gh-ve { margin-bottom: -4px; }
+  .gh-ngay { gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+  .gh-ngay-than { display: contents; }
+  .gh-ngay-tranh { width: 112px; order: 1; }
+  .gh-ngay-chu { order: 2; flex: 1; }
+  .gh-ngay-nut { order: 3; width: 100%; margin: 0; flex-wrap: nowrap; }
+  .gh-ngay-nut .gh-choi-to { flex: 1; padding: 10px 8px; white-space: nowrap; }
+  .gh-ngay-nut .gh-mini { flex: none; }
+  /* 2 cot: chi tranh, ten, ky luc (luat choi da co o man mo dau cua tung tro) */
+  .gh-games { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .gh-game { border-radius: 16px; }
+  .gh-game-mo, .gh-game-choi { display: none; }
+  .gh-game-duoi { padding: 10px 12px 12px; gap: 6px; }
+  .gh-game-ten { font-size: 1rem; line-height: 1.3; }
+  .gh-game-chan { padding-top: 2px; }
+  .gh-game-tranh:not(.co-tranh) .gh-game-emoji { font-size: 2.8rem; }
+  /* man choi: bot phan dau de san choi vua 1 man hinh */
+  .gh-play { gap: 8px; padding: 8px; }
+  .gh-play-top { flex-wrap: nowrap; gap: 10px; }
+  .gh-back { flex: none; min-height: 44px; padding: 8px 14px; }
+  .gh-back-dai { display: none; }
+  .gh-back-ngan { display: inline; }
+  .gh-play-nhan { flex-wrap: nowrap; overflow: hidden; }
+  .gh-play-nhan b { font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gh-play-nhan span { display: none; }
+  /* nut nhac + so sao len goc tren phai, khong che san choi */
+  .gh-play-nhan { padding-right: 112px; }
+  .gh-body .nn-nut { left: auto !important; right: 10px !important; bottom: auto !important; top: 8px !important; }
+  .gh-body .sg-nhan:not(.is-khach) { left: auto; right: 60px; bottom: auto; top: 10px; padding: 7px 10px 7px 8px; gap: 4px; }
+  .gh-body .sg-nhan:not(.is-khach) > span:last-child { display: none; }
+}

@@ -289,13 +289,13 @@ function nhanVe(h) { TD.den = h.den; TD.duong = h.duong; TD.dot = h.dot; }
 let dangGui = Promise.resolve();
 function guiDau() {
   const chay = async () => {
-    let kq = null, nhan = 0;
+    let kq = null, nhan = 0, nv = null;
     while (TD.cho && TD.cho.length) {
       const x = TD.cho[0];
       try { kq = await goi('/dau', { ...x, dot: TD.dot || 0 }); } catch (e) { if (e.status !== 400) throw e; kq = null; }
-      TD.cho.shift(); if (kq) { nhan += kq.nhan; if (!TD.cho.length || kq.boQua) nhanVe(kq.h); if (kq.boQua) TD.cho = []; } luu();
+      TD.cho.shift(); if (kq) { nhan += kq.nhan; nv = kq.vuiHoc || nv; if (!TD.cho.length || kq.boQua) nhanVe(kq.h); if (kq.boQua) TD.cho = []; } luu();
     }
-    return kq && { ...kq, nhan };
+    return kq && { ...kq, nhan, vuiHoc: nv };
   };
   const p = dangGui.catch(() => {}).then(chay); dangGui = p.catch(() => {}); return p;
 }
@@ -306,6 +306,7 @@ async function baoSao(p) {
   try {
     const k = await guiDau(); if (!k) { p.remove(); return; }
     p.innerHTML = k.nhan ? `${SAO1}<b>+${k.nhan} sao học tập</b>` : k.hetTran ? `Hôm nay em đã nhận đủ ${k.tran} sao trò chơi. Con dấu vẫn được lưu nhé!` : 'Đã lưu. Hôm nay em đã nhận sao ở nơi này rồi.';
+    if (k.vuiHoc) p.innerHTML += `<br>🎯 Xong nhiệm vụ vui học (${k.vuiHoc.soXong}/${k.vuiHoc.tong})${k.vuiHoc.duRuong ? ' · <a href="/vui-hoc">mở rương quà</a>' : ''}`;
     p.classList.toggle('co', !!k.nhan); if (k.nhan) AM.xu();
   } catch (e) { p.innerHTML = e.status === 401 ? 'Phiên đăng nhập đã hết. <a href="/?ve=%2Fho-chieu#dang-nhap">Đăng nhập lại</a> để lưu con dấu.' : 'Chưa có mạng. Con dấu giữ trên máy này và sẽ tự lưu lần sau.'; }
 }

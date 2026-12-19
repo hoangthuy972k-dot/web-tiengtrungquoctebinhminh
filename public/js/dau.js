@@ -610,7 +610,7 @@
     S.saoDa[id] = 1;
     try { sessionStorage.setItem(khoa, '1'); } catch (e) { /* bo qua */ }
     $('kqSao').textContent = '⭐ Đang cộng sao…';
-    api('POST', '/api/stars/game', { n: n }).then(function (d) {
+    api('POST', '/api/stars/game', { n: n, tro: location.pathname }).then(function (d) {
       var g = d.gameAwarded || 0;
       $('kqSao').textContent = g ? '⭐ +' + g + ' sao' + (g < n ? ' (đã gần chạm hạn sao trò chơi hôm nay)' : '') : '⭐ Hôm nay em đã nhận đủ sao trò chơi rồi — mai đấu tiếp nhé!';
     }).catch(function () { $('kqSao').textContent = ''; });
@@ -838,7 +838,7 @@
     S.saoDa['th' + id] = 1;
     try { localStorage.setItem(khoa, '1'); } catch (e) { /* bo qua */ }
     $('thSao').textContent = '⭐ Đang cộng sao…';
-    api('POST', '/api/stars/game', { n: n }).then(function (x) {
+    api('POST', '/api/stars/game', { n: n, tro: location.pathname }).then(function (x) {
       var g = x.gameAwarded || 0;
       $('thSao').textContent = g ? '⭐ +' + g + ' sao' : '⭐ Hôm nay em đã nhận đủ sao trò chơi rồi — mai chơi tiếp nhé!';
     }).catch(function () { $('thSao').textContent = ''; });

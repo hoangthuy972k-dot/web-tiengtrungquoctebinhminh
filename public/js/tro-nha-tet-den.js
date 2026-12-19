@@ -144,7 +144,7 @@
           var nhan = Math.min(4, 1 + Math.floor(st.chuoi / 3)), them = 10 * nhan + (q.lai || q.nghia ? 0 : 5);
           st.diem += them;
           sk.diem(st.diem);
-          T.keuDung();
+          T.keuDung(false, q.tu);
           d.classList.add('sang');
           var p = G.tam(canh, d);
           G.bung(canh, p.x, p.y, 10, 'tron');

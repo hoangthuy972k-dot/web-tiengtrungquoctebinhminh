@@ -222,7 +222,7 @@
       c.doc = l === 'nghia' || l === 'viet' ? (q.tu ? q.tu.zh : '') : l === 'nghe' ? c.nghe : l === 'noi' ? '' : (q.doc || '');
       if ((l === 'nguphap' || l === 'dien') && dap.zh) c.day = dap.zh;
       if (l === 'viet') c.why = '';
-      if (l === 'nghia' || l === 'viet') c.tu = { zh: q.tu.zh, vn: q.tu.vn };
+      if (l === 'nghia' || l === 'viet') c.tu = { zh: q.tu.zh, vn: q.tu.vn, url: q.tu.url, on: q.tu.on };
       return c;
     }
     return null;
@@ -284,7 +284,7 @@
       if (da) return;
       da = true;
       S.phim = null;
-      if (dung) T.keuDung(); else { T.keuSai(); T.rung(120); }
+      if (dung) T.keuDung(false, c.tu); else { T.keuSai(c.tu); T.rung(120); }
       // cau sai -> kho "Cau em tung sai" (cau-sai.js) cho ke hoach "📅 Hom nay em on gi" o trang chu
       if (!dung && window.CauSai && c.k !== 'noi') { try { window.CauSai.ghi(c, { lv: (S.o && S.o.level) || '', src: 'obc', tl: typeof chon === 'number' && c.opts ? c.opts[chon] : '' }); } catch (e) { /* bo qua */ } }
       if (c.doc) sau(dung ? 280 : 450, function () { T.doc(c.doc); });
@@ -409,6 +409,7 @@
     S.nho.luot = {}; S.nho.loai = {};
     S.daHoi = {};
     if (window.SaoGame) window.SaoGame.batDauVan();
+    if (window.NhoTu) window.NhoTu.batDauVan();
     S.g = { mode: mode, ds: [], dung: 0, chuoi: 0, chuoiMax: 0 };
     return S.g;
   }

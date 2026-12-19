@@ -13,17 +13,20 @@
     return a;
   }
 
+  // Du cho nho-tu.js o trang camera ghi tu sai vao lich on
+  function tuGon(v) { return { zh: v.zh, vn: v.vn, py: v.pyGoc || '', hv: v.hv || '', url: v.url || '', on: v.on || 0 }; }
+
   // Xen ke hai kieu: nhin chu Han chon nghia / nhin nghia chon chu Han
   function boCau(vocab) {
-    return tron(vocab).slice(0, 15).map(function (v, i) {
+    return T.xepTu(vocab).slice(0, 15).map(function (v, i) {
       var khac = T.nhieu(vocab, v, 1)[0];
       if (!khac) return null;
       var dung = Math.random() < 0.5 ? 0 : 1;
       if (i % 2 === 0) {
-        return { hoi: v.zh, hoiZh: true, trai: dung === 0 ? v.vn : khac.vn, phai: dung === 0 ? khac.vn : v.vn,
+        return { tu: tuGon(v), hoi: v.zh, hoiZh: true, trai: dung === 0 ? v.vn : khac.vn, phai: dung === 0 ? khac.vn : v.vn,
           dung: dung, docTruoc: v.zh, why: v.zh + ' = ' + v.vn };
       }
-      return { hoi: v.vn, trai: dung === 0 ? v.zh : khac.zh, phai: dung === 0 ? khac.zh : v.zh, zhOpt: true,
+      return { tu: tuGon(v), hoi: v.vn, trai: dung === 0 ? v.zh : khac.zh, phai: dung === 0 ? khac.zh : v.zh, zhOpt: true,
         dung: dung, docSau: v.zh, why: v.vn + ' = ' + v.zh + '' };
     }).filter(Boolean);
   }
@@ -52,15 +55,15 @@
   /* Bon tro van dong truoc camera (trang /van-dong): cau 4 dap an tu tu vung,
      xen ke nhin chu Han chon nghia / nhin nghia chon chu Han. Ky luc: hyv_tn_kl_vd_<tro>. */
   function boCau4(vocab) {
-    return tron(vocab).slice(0, 15).map(function (v, i) {
+    return T.xepTu(vocab).slice(0, 15).map(function (v, i) {
       var khac = tron(T.nhieu(vocab, v, 3));
       if (khac.length < 1) return null;
       var ds = tron([v].concat(khac));
       if (i % 2 === 0) {
-        return { hoi: v.zh, hoiZh: true, opts: ds.map(function (x) { return x.vn; }), dung: ds.indexOf(v),
+        return { tu: tuGon(v), hoi: v.zh, hoiZh: true, opts: ds.map(function (x) { return x.vn; }), dung: ds.indexOf(v),
           docTruoc: v.zh, why: v.zh + ' = ' + v.vn };
       }
-      return { hoi: v.vn, opts: ds.map(function (x) { return x.zh; }), dung: ds.indexOf(v), zhOpt: true,
+      return { tu: tuGon(v), hoi: v.vn, opts: ds.map(function (x) { return x.zh; }), dung: ds.indexOf(v), zhOpt: true,
         docSau: v.zh, why: v.vn + ' = ' + v.zh + '' };
     }).filter(Boolean);
   }

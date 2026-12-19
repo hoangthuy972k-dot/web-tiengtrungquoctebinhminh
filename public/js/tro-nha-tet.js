@@ -41,7 +41,7 @@
   /* Hang tu cua 1 van: tron, bo tu trung chu Han, lay toi da n tu — KHONG lap tu trong van. */
   function hangTu(vocab, n, loc) {
     var thay = {}, ra = [];
-    T.tron(vocab).forEach(function (v) {
+    (T.xepTu || T.tron)(vocab).forEach(function (v) {
       if (!v || !v.zh || !v.vn || thay[v.zh]) return;
       if (loc && !loc(v)) return;
       thay[v.zh] = 1;

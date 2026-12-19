@@ -385,7 +385,7 @@
       function layCau() {
         var bi = st.bi;
         var khac = o.vocab.filter(function (v) { return v.zh !== bi.zh; });
-        if (!hang.length) hang = T.tron(khac);
+        if (!hang.length) hang = T.xepTu(khac).reverse();
         var tu = hang.pop();
         while (tu && tu.zh === bi.zh) { if (!hang.length) hang = T.tron(khac); tu = hang.pop(); }
         return T.cauHoi(khac, tu);

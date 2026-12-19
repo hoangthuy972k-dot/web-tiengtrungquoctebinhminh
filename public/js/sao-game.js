@@ -74,7 +74,7 @@
     fetch('/api/stars/game', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + a.token },
-      body: JSON.stringify({ n: n })
+      body: JSON.stringify({ n: n, tro: location.pathname }) // trang gui no-referrer nen phai tu bao tro nao (nhiem vu vui hoc)
     }).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'loi'); return d; }); })
       .then(function (d) {
         var duoc = d.gameAwarded || 0;

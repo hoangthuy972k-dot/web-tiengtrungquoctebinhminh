@@ -98,7 +98,7 @@
       var st;
 
       function moi() {
-        st = { chong: T.tron(o.vocab).slice(0, 30), tong: 0, ngay: 0, lan: {}, sai: [] };
+        st = { chong: T.xepTu(o.vocab).slice(0, 30), tong: 0, ngay: 0, lan: {}, sai: [] };
         st.tong = st.chong.length;
         sk.diem(0);
         ve();
@@ -135,7 +135,7 @@
         chua.type = roi.type = 'button';
         chua.addEventListener('click', function () {
           st.lan[v.zh] = (st.lan[v.zh] || 0) + 1;
-          if (st.lan[v.zh] === 1) st.sai.push(v);
+          if (st.lan[v.zh] === 1) { st.sai.push(v); T.ghiTu(v, false); }
           st.chong.push(st.chong.shift());
           ve();
         });

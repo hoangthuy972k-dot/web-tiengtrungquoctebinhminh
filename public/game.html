@@ -71,31 +71,50 @@
       <div class="gh-hero-dau" aria-hidden="true">喜汉</div>
       <div class="gh-hero-chu">
         <h1>Sân chơi chữ Hán</h1>
-        <p>Tự chơi ở nhà — chọn bài muốn ôn, trò chơi tự lấy từ vựng của đúng những bài đó</p>
+        <p>Trò chơi lấy đúng từ vựng của bài em đang học</p>
       </div>
     </header>
 
-    <section class="gh-buoc">
-      <h2><span class="gh-so">1</span> Lấy từ vựng của bài nào</h2>
-      <div class="gh-hang">
-        <label class="gh-sel">
-          <span>Cấp độ</span>
-          <select id="ghLevel"></select>
-        </label>
-        <div class="gh-tools">
-          <button type="button" class="gh-mini" id="ghAll">Chọn tất cả</button>
-          <button type="button" class="gh-mini" id="ghNone">Bỏ chọn</button>
-          <button type="button" class="gh-mini gh-mini-vui" id="ghRand">🎲 Ngẫu nhiên</button>
+    <!-- Choi ngay: 1 bam la vao tro (game-hub.js chon tro em choi gan nhat) + bai dang lay tu -->
+    <section class="gh-ngay" id="ghNgay" aria-label="Chơi ngay">
+      <div class="gh-ngay-tranh" id="ghNgayTranh" aria-hidden="true"></div>
+      <div class="gh-ngay-than">
+        <div class="gh-ngay-chu">
+        <p class="gh-ngay-nho" id="ghNgayNho">Chơi ngay</p>
+        <h2 id="ghNgayTen">&nbsp;</h2>
+        <p class="gh-ngay-yeu" id="ghNgayYeu" hidden></p>
+        </div>
+        <div class="gh-ngay-nut">
+          <button type="button" class="gh-choi-to" id="ghChoi">▶ Chơi ngay</button>
+          <button type="button" class="gh-mini gh-mini-vui" id="ghTroKhac">🎲 Trò khác</button>
         </div>
       </div>
-      <div id="ghLessons" class="gh-bai">Đang tải…</div>
-      <p class="gh-count" id="ghCount">Chưa chọn bài nào.</p>
     </section>
 
-    <section class="gh-buoc">
-      <h2><span class="gh-so">2</span> Chọn trò chơi</h2>
-      <div class="gh-games" id="ghGames"></div>
+    <section class="gh-buoc gh-chon" id="ghChon">
+      <button type="button" class="gh-chon-dau" id="ghChonNut" aria-expanded="false" aria-controls="ghChonThan">
+        <span class="gh-chon-chu"><small>Lấy từ vựng của</small><b id="ghChonTom">…</b></span>
+        <span class="gh-chon-doi" id="ghChonDoi">Đổi bài</span>
+      </button>
+      <div class="gh-chon-than" id="ghChonThan" hidden>
+        <div class="gh-hang">
+          <label class="gh-sel">
+            <span>Cấp độ</span>
+            <select id="ghLevel"></select>
+          </label>
+          <div class="gh-tools">
+            <button type="button" class="gh-mini" id="ghAll">Chọn tất cả</button>
+            <button type="button" class="gh-mini" id="ghNone">Bỏ chọn</button>
+            <button type="button" class="gh-mini gh-mini-vui" id="ghRand">🎲 Ngẫu nhiên</button>
+          </div>
+        </div>
+        <div id="ghLessons" class="gh-bai">Đang tải…</div>
+        <p class="gh-count" id="ghCount">Chưa chọn bài nào.</p>
+      </div>
     </section>
+
+    <div class="gh-nhom-loc" id="ghLoc" role="group" aria-label="Lọc theo kiểu trò"></div>
+    <div id="ghGames"></div>
 
     <p class="gh-meo">💡 Chọn nhiều bài cùng lúc để ôn tổng hợp. Kỷ lục từng trò được lưu trên máy của em — chơi lại để phá kỷ lục nhé!</p>
   </div>
@@ -105,7 +124,7 @@
 <div id="ghPlay" class="gh-play" hidden>
   <header class="gh-play-top">
     <button type="button" class="gh-back" id="ghBack">
-      <span aria-hidden="true">←</span> Đổi bài · đổi trò
+      <span aria-hidden="true">←</span> <span class="gh-back-dai">Đổi bài · đổi trò</span><span class="gh-back-ngan">Đổi trò</span>
     </button>
     <div class="gh-play-nhan">
       <b id="ghPlayTen"></b>
@@ -122,6 +141,7 @@
 <script src="/js/tro-nha.js"></script>
 <script src="/js/cau-dt.js"></script>
 <script src="/js/cau-sai.js"></script>
+<script src="/js/nho-tu.js"></script>
 <script src="/js/on-bai-cu.js"></script>
 <script src="/js/tro-nha-dau.js"></script>
 <script src="/js/tro-nha-tri.js"></script>

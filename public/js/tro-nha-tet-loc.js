@@ -153,7 +153,7 @@
           var nhan = Math.min(4, 1 + Math.floor(st.chuoi / 3)), them = 10 * nhan + (Date.now() - q.luc < 5000 ? 5 : 0);
           st.diem += them;
           sk.diem(st.diem);
-          T.keuDung();
+          T.keuDung(false, q.tu);
           T.doc(q.cau ? q.cau.du : q.tu.zh);
           b.classList.add('hai');
           var p = G.tam(canh, b);

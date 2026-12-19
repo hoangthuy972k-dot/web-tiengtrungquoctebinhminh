@@ -178,7 +178,7 @@
       if (g.hang && g.canLen) x.cho.push('Thêm ' + g.canLen + ' ⭐ là vào nhóm lên hạng ở Giải đấu tuần');
     } else if (k === 'ho-chieu') {
       // tai khoan (/api/ho-chieu) hoac ban tren may (mau-game/ho-chieu-van-dam/nguon/app.js: KHOA)
-      var hc = ls('ho-chieu-van-dam-v1' + (A && A.user && A.user.id ? ':' + A.user.id : ''), null), so10 = Math.max(hc && hc.den ? Object.keys(hc.den).length : 0, D.hc && D.hc.den ? Object.keys(D.hc.den).length : 0);
+      var so10 = soDau();
       x.dong = so10 ? 'Đã đóng ' + so10 + '/10 con dấu' : '';
       if (!so10) x.nhan = 'moi';
     } else if (k === 'game') {
@@ -217,15 +217,21 @@
   function soThe() { var m = (D.tc && D.tc.dem) || {}; return (m.thuong || 0) + (m.bac || 0) + (m.vang || 0) + (m.kc || 0); }
   function theVang() { var m = (D.tc && D.tc.dem) || {}; return (m.vang || 0) + (m.kc || 0); }
   function soDoc() { return D.tr ? (D.tr.ds || []).filter(function (t) { return t.daDoc; }).length : 0; }
+  // So con dau Ho Chieu: tai khoan hoac ban tren may nay
+  function soDau() {
+    var hc = ls('ho-chieu-van-dam-v1' + (A && A.user && A.user.id ? ':' + A.user.id : ''), null);
+    return Math.max(hc && hc.den ? Object.keys(hc.den).length : 0, D.hc && D.hc.den ? Object.keys(D.hc.den).length : 0);
+  }
   function g(o, k) { return (NV && NV[o] && NV[o][k]) || 0; }
   // [id, chu Han, ten, dieu kien, ham -> [co, can]]
   var HH = [
     ['ruong1', '宝', 'Rương đầu tiên', 'Mở rương quà nhiệm vụ lần đầu', function () { return [NV ? NV.soRuong : 0, 1]; }],
     ['ruong7', '箱', 'Thợ săn rương', 'Mở 7 rương quà', function () { return [NV ? NV.soRuong : 0, 7]; }],
     ['chuoi7', '恒', 'Bền bỉ 7 ngày', 'Mở rương 7 ngày liền', function () { return [NV ? NV.chuoiMax : 0, 7]; }],
-    ['thu-het', '全', 'Thử đủ mọi trò', 'Chơi đủ 8 trò có nhiệm vụ', function () {
-      var ks = ['game', 'the-chu', 'truyen', 'moi-ngay', 'dau', 'shadowing', 'tu-tien', 'tiem'];
-      return [ks.filter(function (k) { return g('tong', k) || g('lan', k); }).length, ks.length]; }],
+    ['thu-het', '全', 'Thử đủ mọi trò', 'Chơi 8 trò vui học khác nhau', function () {
+      // 9 tro, can 8: em da dat truoc khi co Ho Chieu thi khong bi mat huy hieu
+      var ks = ['game', 'the-chu', 'truyen', 'moi-ngay', 'dau', 'shadowing', 'tu-tien', 'tiem', 'ho-chieu'];
+      return [ks.filter(function (k) { return g('tong', k) || g('lan', k) || (k === 'ho-chieu' && soDau()); }).length, 8]; }],
     ['game100', '戏', 'Tay chơi chữ Hán', 'Đúng 100 câu ở Sân chơi', function () { return [g('tong', 'game'), 100]; }],
     ['game500', '赛', 'Cao thủ sân chơi', 'Đúng 500 câu ở Sân chơi', function () { return [g('tong', 'game'), 500]; }],
     ['the20', '卡', 'Nhà sưu tầm', 'Có 20 thẻ chữ Hán', function () { return [soThe(), 20]; }],
@@ -240,6 +246,8 @@
     ['tiem1', '店', 'Ông bà chủ tiệm', 'Nâng sạp lên Tiệm nhỏ', function () { return [D.tm && D.tm.d ? D.tm.d.bac || 0 : 0, 1]; }],
     ['tiem3', '市', 'Mở siêu thị', 'Nâng tiệm lên Siêu thị', function () { return [D.tm && D.tm.d ? D.tm.d.bac || 0 : 0, 3]; }],
     ['sh50', '声', 'Giọng đọc chăm chỉ', 'Shadowing đọc theo 50 câu', function () { return [g('tong', 'shadowing'), 50]; }],
+    ['hc1', '印', 'Con dấu đầu tiên', 'Đóng dấu nơi đầu tiên ở Hộ Chiếu Vạn Dặm', function () { return [soDau(), 1]; }],
+    ['hc10', '游', 'Đi khắp vạn dặm', 'Đóng đủ 10 con dấu ở Hộ Chiếu Vạn Dặm', function () { return [soDau(), 10]; }],
     ['dau10', '斗', 'Đấu sĩ chữ Hán', 'Đấu 10 trận', function () { return [g('lan', 'dau'), 10]; }]
   ];
   var KHOA_HH = 'hyv_vh_huyhieu', GON = 6, moHet = false;

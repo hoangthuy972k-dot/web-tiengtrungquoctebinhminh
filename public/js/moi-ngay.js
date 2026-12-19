@@ -592,7 +592,7 @@
     datSaoTt('⭐ Đang nhận sao…');
     function mot() {
       var n = Math.min(10, th.n - duoc);
-      return api('POST', '/api/stars/game', { n: n }).then(function (r) {
+      return api('POST', '/api/stars/game', { n: n, tro: location.pathname }).then(function (r) {
         duoc += r.gameAwarded || 0;
         lan++;
         if (r.gameCap && r.gameToday >= r.gameCap) het = true;

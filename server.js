@@ -1235,6 +1235,37 @@ app.get('/api/auth/me', requireAuth, asyncRoute(async (req, res) => {
   res.json({ user: publicUser(req.user), progress: await userProgress(req.user.id) });
 }));
 
+// Lich on tap ngat quang do client gui: { "<chu Han>": { url, box, due, at } } — loc lai truoc khi gop
+function docSrsGui(srsIn) {
+  const out = {};
+  if (!srsIn || typeof srsIn !== 'object' || Array.isArray(srsIn)) return out;
+  Object.keys(srsIn).slice(0, 5000).forEach((k) => {
+    const e = srsIn[k];
+    if (typeof k !== 'string' || k.length > 24 || !e || typeof e !== 'object') return;
+    const box = Math.max(0, Math.min(6, Math.round(Number(e.box) || 0)));
+    const due = typeof e.due === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(e.due) ? e.due : null;
+    const at = Math.round(Number(e.at) || 0);
+    if (!due || !at) return;
+    out[k] = { url: typeof e.url === 'string' ? e.url.slice(0, 80) : '', box, due, at };
+  });
+  return out;
+}
+// Tro choi (public/js/nho-tu.js): chi gop vai tu vua lam dung / sai vao lich on, khong dung toi diem.
+// Tai khoan chua co ban diem nao thi bo qua — trang chu gui ca kho o lan mo toi.
+app.post('/api/srs/gop', requireAuth, asyncRoute(async (req, res) => {
+  const moi = docSrsGui(req.body?.srs), ks = Object.keys(moi).slice(0, 200);
+  const n = ks.length ? await theoLuot('sc:' + req.user.id, async () => {
+    const r = await loadScoreOf(req.user.id);
+    if (!r) return 0;
+    const srs = Object.assign({}, r.srs || {});
+    let doi = 0;
+    ks.forEach((k) => { if (!srs[k] || (srs[k].at || 0) < moi[k].at) { srs[k] = moi[k]; doi++; } });
+    if (doi) await saveScoreOf(req.user.id, Object.assign({}, r, { name: req.user.name, level: req.user.level, srs }));
+    return doi;
+  }) : 0;
+  res.json({ ok: true, n });
+}));
+
 // Hoc sinh gui len tong diem THAT (tinh san o client tu du lieu that da
 // luu), server luu lai de xep hang VA de dong bo nguoc xuong bat ky
 // thiet bi nao khac dang nhap cung tai khoan. studyDays va lessonScores
@@ -1279,20 +1310,7 @@ app.post('/api/scores/sync', requireAuth, asyncRoute(async (req, res) => {
       incomingReviewWrongWords[key] = val.filter((w) => typeof w === 'string' && w.length <= 40).slice(0, 500);
     });
   }
-  // Lich on tap ngat quang: { "<chu Han>": { url, box, due, at } } — moi tu lay ban co "at" moi hon
-  const incomingSrs = {};
-  const srsIn = req.body?.srs;
-  if (srsIn && typeof srsIn === 'object' && !Array.isArray(srsIn)) {
-    Object.keys(srsIn).slice(0, 5000).forEach((k) => {
-      const e = srsIn[k];
-      if (typeof k !== 'string' || k.length > 24 || !e || typeof e !== 'object') return;
-      const box = Math.max(0, Math.min(6, Math.round(Number(e.box) || 0)));
-      const due = typeof e.due === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(e.due) ? e.due : null;
-      const at = Math.round(Number(e.at) || 0);
-      if (!due || !at) return;
-      incomingSrs[k] = { url: typeof e.url === 'string' ? e.url.slice(0, 80) : '', box, due, at };
-    });
-  }
+  const incomingSrs = docSrsGui(req.body?.srs);
   await theoLuot('sc:' + req.user.id, async () => {
   const truocDo = await loadScoreOf(req.user.id);
   const hadRecord = !!truocDo;

@@ -167,7 +167,7 @@
             st.diem += 10 * nhan + nhanh;
             sk.diem(st.diem);
             nha.classList.add('dung');
-            T.keuDung();
+            T.keuDung(false, q.tu);
             T.doc(q.tu.zh);
             sk.bay('+' + (10 * nhan + nhanh) + (nhan > 1 ? ' ×' + nhan : ''), 'dung');
             if (st.giao % 4 === 0) st.tg = Math.max(4, st.tg - 0.5); // xe bay nhanh dan
@@ -183,7 +183,7 @@
       function saiMot(q) {
         st.chuoi = 0; st.tim--;
         sk.tim(st.tim, TIM);
-        T.keuSai(); T.rung(120);
+        T.keuSai(q.tu); T.rung(120);
         if (st.saiDs.every(function (v) { return v.zh !== q.tu.zh; })) st.saiDs.push(q.tu);
         sk.bay(q.tu.zh + ' = ' + q.tu.vn, 'sai');
         if (st.tim <= 0) ketThuc(false);

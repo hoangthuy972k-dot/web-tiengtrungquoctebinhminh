@@ -20,6 +20,7 @@ const TRO = {
   shadowing: { ten: 'Shadowing video', url: '/shadowing', can: 5, don: 'sao', viec: 'Shadowing: đọc theo video 5 câu' },
   'tu-tien': { ten: 'Tu tiên Hán ngữ', url: '/tu-tien', can: 8, don: 'sao', viec: 'Tu luyện công pháp, đúng 8 câu' },
   tiem: { ten: 'Tiệm nhỏ bến sông', url: '/tiem', can: 6, don: 'sao', viec: 'Mở tiệm bán hàng, đúng 6 câu' },
+  'ho-chieu': { ten: 'Hộ Chiếu Vạn Dặm', url: '/ho-chieu', can: 1, don: 'lan', viec: 'Hộ Chiếu Vạn Dặm: ghé 1 nơi và đóng dấu' }, // ho-chieu.js goi ghi() khi dong dau
 };
 const DS_TRO = Object.keys(TRO);
 // Trang -> tro (khong tinh /choi, /dk: game choi tren lop)

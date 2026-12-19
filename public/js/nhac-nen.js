@@ -199,6 +199,7 @@
     if (!nut && document.body) {
       nut = document.createElement('button');
       nut.type = 'button';
+      nut.className = 'nn-nut';
       var s = nut.style;
       s.position = 'fixed'; s.left = '12px'; s.bottom = '12px'; s.zIndex = '2147483000';
       s.width = '44px'; s.height = '44px'; s.borderRadius = '50%'; s.border = '0';

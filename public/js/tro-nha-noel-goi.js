@@ -288,7 +288,7 @@
         var i;
         if (!goc) {
           for (var lan = 0; lan < 2 && !goc; lan++) {
-            if (!hang.length) hang = T.tron(vocab);
+            if (!hang.length) hang = T.xepTu(vocab).reverse();
             for (i = hang.length - 1; i >= 0; i--) {
               if (!st.daDung[hang[i].zh]) { goc = hang.splice(i, 1)[0]; break; }
             }
@@ -508,7 +508,7 @@
           st.diem += cong;
           st.ketDot[b.so] = b.sai ? 'lai' : 'dung';
           sk.diem(st.diem);
-          T.keuDung(!!b.sai);                       // thu lai moi dung thi khong tinh sao
+          T.keuDung(!!b.sai, b.sai ? null : b.tu);                       // thu lai moi dung thi khong tinh sao
           T.keu(1568, 0.09, 'triangle', 0.17); T.keu(2093, 0.14, 'triangle', 0.26); // leng keng
           T.doc(b.tu.zh);
           sk.bay('+' + cong + (nhan > 1 ? ' ×' + nhan : ''), 'dung');

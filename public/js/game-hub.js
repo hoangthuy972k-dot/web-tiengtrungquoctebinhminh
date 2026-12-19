@@ -20,14 +20,17 @@
     level: 'hsk1',
     lessons: [],      // [{url, ten, so}]
     picked: {},       // url -> 1
-    phien: null       // phien choi dang mo
+    phien: null,      // phien choi dang mo
+    tro: '',          // tro choi gan nhat (nut Choi ngay)
+    goiY: '',         // tro dang hien o the Choi ngay
+    loc: ''           // nhom dang loc ('' = tat ca)
   };
 
   /* ---------------- nho lua chon ---------------- */
   function luu() {
     try {
       localStorage.setItem('hyv_game', JSON.stringify({
-        cheDo: state.cheDo, level: state.level, picked: Object.keys(state.picked)
+        cheDo: state.cheDo, level: state.level, picked: Object.keys(state.picked), tro: state.tro
       }));
     } catch (e) { /* bo qua */ }
   }
@@ -36,6 +39,7 @@
     try {
       var d = JSON.parse(localStorage.getItem('hyv_game') || '{}');
       if (d.level) state.level = d.level;
+      if (typeof d.tro === 'string') state.tro = d.tro;
       if (Array.isArray(d.picked)) d.picked.forEach(function (u) { state.picked[u] = 1; });
       chuaTungChon = !d.level || !Array.isArray(d.picked) || !d.picked.length;
     } catch (e) { chuaTungChon = true; }
@@ -129,6 +133,7 @@
         tra(raw.filter(function (v) { return v && v.zh && v.vn; }).map(function (v) {
           return {
             zh: v.zh, py: v.py || '', vn: v.vn, hv: v.hv || '',
+            url: url, // bai cua tu: nho-tu.js xep tu sai vao lich on
             em: v.em || '', pos: v.pos || '',     // pos: tro xep tu theo tu loai can
             hanzi: Array.isArray(v.hanzi) ? v.hanzi : [],
             // cau vi du cua tu: On bai cu (on-bai-cu.js) dung cho dang 'dien tu vao cau'
@@ -172,15 +177,22 @@
     });
   }
 
+  // Tu sai cua bai nay co duoc THEM vao lich on khong: bai em da hoc, hoac thuoc cap em dang hoc.
+  // Choi thu bai cap khac (xem thu) thi khong day tu la vao lich on.
+  function baiVaoLichOn() {
+    var diem = docJSON('hyv_lesson_scores') || {}, mo = docJSON('hyv_visited_lessons') || {}, cap = capDangHoc();
+    return function (url) { return !!(mo[url] || diem[url] || !cap || cap === state.level); };
+  }
   function napDaChon() {
     var urls = state.lessons.filter(function (l) { return state.picked[l.url]; })
       .map(function (l) { return l.url; });
     return Promise.all(urls.map(napBai)).then(function (phan) {
-      var ra = [], thay = {};
+      var ra = [], thay = {}, duocThem = baiVaoLichOn();
       phan.forEach(function (ds) {
         ds.forEach(function (v) {
           if (thay[v.zh]) return;
           thay[v.zh] = 1;
+          v.on = duocThem(v.url) ? 1 : 0;
           ra.push(v);
         });
       });
@@ -238,14 +250,95 @@
     if (!ds.length) {
       p.innerHTML = 'Chưa chọn bài nào — bấm vào số bài ở trên.';
       p.classList.remove('on');
+      moChon(true); // chua co bai thi khong choi duoc: mo san phan chon bai
     } else {
       p.innerHTML = '✓ Đang chọn: <b>' + ds.map(function (l) { return 'Bài ' + l.so; }).join(' · ') + '</b>';
       p.classList.add('on');
     }
+    veTom(ds);
     veTro();
+    veNgay();
+  }
+
+  /* ---------------- phan chon bai (thu gon) ---------------- */
+  function moChon(mo) {
+    $('#ghChonThan').hidden = !mo;
+    $('#ghChonNut').setAttribute('aria-expanded', mo ? 'true' : 'false');
+    $('#ghChonDoi').textContent = mo ? 'Xong' : 'Đổi bài';
+  }
+  // "1–4, 7, 9"
+  function gonSo(ds) {
+    var so = ds.map(function (l) { return Number(l.so); });
+    if (so.some(isNaN)) return ds.map(function (l) { return l.so; }).join(', ');
+    so.sort(function (a, b) { return a - b; });
+    var ra = [];
+    for (var i = 0; i < so.length; i++) {
+      var j = i;
+      while (j + 1 < so.length && so[j + 1] === so[j] + 1) j++;
+      ra.push(j - i >= 2 ? so[i] + '–' + so[j] : so.slice(i, j + 1).join(', '));
+      i = j;
+    }
+    return ra.join(', ');
+  }
+  function veTom(ds) {
+    var cap = capDo().filter(function (l) { return l.id === state.level; })[0];
+    $('#ghChonTom').textContent = (cap ? cap.name : '') + ' · ' +
+      (!ds.length ? 'chưa chọn bài' : ds.length === state.lessons.length ? 'tất cả ' + ds.length + ' bài' : 'Bài ' + gonSo(ds));
   }
 
   /* ---------------- danh sach tro choi ---------------- */
+  // Nhom tro: moi tro nam trong 1 nhom; tro co nghe thi hien them khi loc "Nghe" (NGHE)
+  var NHOM = [
+    { id: 'mua', ten: 'Đang mùa lễ hội', ic: '🎉', ds: ['noel', 'noel-goi', 'noel-cay', 'noel-truot', 'tet-phao', 'tet-banh', 'tet-den', 'tet-loc'] },
+    { id: 'phanxa', ten: 'Nhanh tay nhanh mắt', ic: '⚡', ds: ['chemqua', 'zombie', 'chaydua', 'thienthach', 'keoco', 'doantau', 'tocdo'] },
+    { id: 'suyluan', ten: 'Suy luận', ic: '🧠', ds: ['domin', 'manhghep'] },
+    { id: 'ghep', ten: 'Ghép chữ, ghép câu', ic: '🧩', ds: ['bothu', 'keotha', 'tubay', 'noitoa'] },
+    { id: 'on', ten: 'Ôn kỹ', ic: '📖', ds: ['onbaicu', 'thelat'] },
+    { id: 'vandong', ten: 'Vận động với camera', ic: '🤸', ds: ['nghieng', 'vd_chem', 'vd_theduc', 'vd_ngoisao', 'vd_dam'] }
+  ];
+  var NGHE = { chaydua: 1, 'noel-cay': 1, 'tet-den': 1, onbaicu: 1 };
+  function cacNhom() {
+    var con = {}, kho = window.Arcade.danhSach();
+    kho.forEach(function (g) { con[g.key] = g; });
+    var ra = NHOM.map(function (n) {
+      return { id: n.id, ten: n.ten, ic: n.ic, ds: n.ds.filter(function (k) { return con[k]; }).map(function (k) { var g = con[k]; delete con[k]; return g; }) };
+    });
+    var le = kho.filter(function (g) { return con[g.key]; }); // tro moi chua xep nhom
+    if (le.length) ra.push({ id: 'khac', ten: 'Trò khác', ic: '🎮', ds: le });
+    return ra.filter(function (n) { return n.ds.length; });
+  }
+
+  /* ---------------- the "Choi ngay" ---------------- */
+  function hopGoiY(k) { // tro goi y: khong can camera, khong phai man chon rieng
+    return window.Arcade.kho[k] && !/^(vd_|nghieng$|onbaicu$|thelat$)/.test(k);
+  }
+  function veNgay() {
+    var k = state.goiY;
+    if (!hopGoiY(k)) k = state.goiY = hopGoiY(state.tro) ? state.tro : 'chemqua';
+    var g = window.Arcade.kho[k];
+    if (!g) { $('#ghNgay').hidden = true; return; }
+    var co = state.lessons.some(function (l) { return state.picked[l.url]; });
+    $('#ghNgayNho').textContent = k === state.tro ? 'Chơi tiếp' : 'Thử trò này nhé';
+    $('#ghNgayTen').textContent = g.ten;
+    $('#ghNgayTranh').innerHTML = tranhCua(g);
+    $('#ghNgayTranh').style.setProperty('--nen', g.nen || '');
+    $('#ghChoi').disabled = !co;
+    var yeu = 0;
+    if (co && window.NhoTu && !/^(bothu|tubay|noitoa)$/.test(k)) yeu = window.NhoTu.demYeu(state.picked);
+    $('#ghNgayYeu').hidden = !yeu;
+    if (yeu) $('#ghNgayYeu').innerHTML = '🎯 <b>' + yeu + ' từ</b> em từng làm sai sẽ được hỏi lại trước';
+  }
+  function troKhac() {
+    var ds = window.Arcade.danhSach().map(function (g) { return g.key; }).filter(function (k) { return hopGoiY(k) && k !== state.goiY; });
+    if (!ds.length) return;
+    state.goiY = ds[Math.floor(Math.random() * ds.length)];
+    veNgay();
+  }
+  function tranhCua(g) {
+    if (TRANH[g.key]) return '<img class="gh-game-anh" src="/images/tro-choi/' + g.key + '.svg?v=' + TRANH_V + '" alt="" decoding="async">';
+    return '<span class="gh-game-chu">' + (g.chu || '') + '</span><span class="gh-game-emoji">' + g.emoji + '</span>';
+  }
+
   // Tranh minh hoa ve rieng cho tung tro (public/images/tro-choi/<key>.svg); tro moi chua co tranh thi dung emoji
   var TRANH = { tocdo: 1, thelat: 1, keoco: 1, doantau: 1, manhghep: 1, zombie: 1, chemqua: 1, nghieng: 1, domin: 1, keotha: 1,
     vd_chem: 1, vd_theduc: 1, vd_ngoisao: 1, vd_dam: 1, noel: 1 };
@@ -258,7 +351,15 @@
   function veTro() {
     var wrap = $('#ghGames');
     var soBai = state.lessons.filter(function (l) { return state.picked[l.url]; }).length;
-    wrap.innerHTML = window.Arcade.danhSach().map(function (g) {
+    var nhom = cacNhom();
+    veLoc(nhom);
+    if (state.loc === 'nghe') nhom = [{ id: 'nghe', ten: 'Có luyện nghe', ic: '👂', ds: window.Arcade.danhSach().filter(function (g) { return NGHE[g.key]; }) }];
+    else if (state.loc) nhom = nhom.filter(function (n) { return n.id === state.loc; });
+    wrap.innerHTML = nhom.map(function (n) {
+      return '<section class="gh-nhom" aria-labelledby="ghN_' + n.id + '"><h2 class="gh-nhom-ten" id="ghN_' + n.id + '"><span aria-hidden="true">' + n.ic + '</span> ' + n.ten +
+        ' <small>' + n.ds.length + ' trò</small></h2><div class="gh-games">' + n.ds.map(theTro).join('') + '</div></section>';
+    }).join('');
+    function theTro(g) {
       var moTa = state.cheDo === 'lop' ? (g.moTaLop || g.moTa) : g.moTa;
       // Tro nao co tranh rieng thi dung tranh, khong thi dung emoji co lon.
       var coTranh = TRANH[g.key];
@@ -283,7 +384,7 @@
           '</span>' +
         '</span>' +
       '</button>';
-    }).join('');
+    }
     if (!soBai) {
       wrap.insertAdjacentHTML('afterbegin', '<p class="gh-nhac">Chọn ít nhất một bài ở trên rồi mới chơi được.</p>');
     }
@@ -301,14 +402,33 @@
     });
   }
 
+  function veLoc(nhom) {
+    var ds = [{ id: '', ten: 'Tất cả', ic: '' }].concat(nhom.map(function (n) { return { id: n.id, ten: n.id === 'mua' ? 'Lễ hội' : n.id === 'phanxa' ? 'Phản xạ' : n.id === 'ghep' ? 'Ghép chữ' : n.id === 'vandong' ? 'Vận động' : n.ten, ic: n.ic }; }));
+    ds.splice(ds.length > 5 ? 5 : ds.length, 0, { id: 'nghe', ten: 'Nghe', ic: '👂' });
+    if (!ds.some(function (x) { return x.id === state.loc; })) state.loc = '';
+    var hop = $('#ghLoc');
+    if (!hop.children.length) {
+      hop.innerHTML = ds.map(function (x) { return '<button type="button" class="gh-loc" data-loc="' + x.id + '">' + (x.ic ? '<span aria-hidden="true">' + x.ic + '</span> ' : '') + x.ten + '</button>'; }).join('');
+      $all('.gh-loc', hop).forEach(function (b) {
+        b.addEventListener('click', function () { state.loc = b.getAttribute('data-loc'); veTro(); });
+      });
+    }
+    $all('.gh-loc', hop).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-loc') === state.loc ? 'true' : 'false'); });
+  }
+
   /* ---------------- vao choi ---------------- */
+  var cuonCu = 0; // cho dang xem trong danh sach tro, de quay lai dung cho do
   function batDau(key) {
     var g = window.Arcade.kho[key];
     var ds = state.lessons.filter(function (l) { return state.picked[l.url]; });
+    state.tro = key; state.goiY = '';
+    luu();
+    cuonCu = window.pageYOffset || 0;
     $('#ghSetup').hidden = true;
     $('#ghPlay').hidden = false;
     $('#ghPlayTen').textContent = g.emoji + ' ' + g.ten;
-    $('#ghPlayBai').textContent = ds.map(function (l) { return 'Bài ' + l.so; }).join(' · ');
+    $('#ghPlayBai').textContent = 'Bài ' + gonSo(ds);
+    window.scrollTo(0, 0);
     $('#ghStage').innerHTML = '<p class="gh-dangtai">' + (g.canCau ? 'Đang lấy câu của bài…' : 'Đang lấy từ vựng…') + '</p>';
     document.body.classList.toggle('gh-dang-lop', state.cheDo === 'lop');
 
@@ -363,6 +483,8 @@
     $('#ghSetup').hidden = false;
     document.body.classList.remove('gh-dang-lop');
     veTro(); // ky luc vua lap hien ngay tren the tro choi
+    veNgay();
+    window.scrollTo(0, cuonCu);
   }
 
   /* ---------------- khoi dong ---------------- */
@@ -398,6 +520,9 @@
       veBai(); luu();
     });
     $('#ghBack').addEventListener('click', thoat);
+    $('#ghChoi').addEventListener('click', function () { batDau(state.goiY); });
+    $('#ghTroKhac').addEventListener('click', troKhac);
+    $('#ghChonNut').addEventListener('click', function () { moChon($('#ghChonThan').hidden); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !$('#ghPlay').hidden) thoat();
     });

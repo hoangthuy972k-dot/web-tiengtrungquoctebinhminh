@@ -58,7 +58,7 @@
       var sao = [];
 
       function layTu() {
-        if (!hangTu.length) hangTu = T.tron(dsTu());
+        if (!hangTu.length) hangTu = T.xepTu(dsTu()).reverse();
         // khong de 2 thien thach cung chu tren man
         for (var i = hangTu.length - 1; i >= 0; i--) {
           var v = hangTu[i];
@@ -201,7 +201,7 @@
         st.dung++; st.tong++; st.chuoi++; st.chuoiMax = Math.max(st.chuoiMax, st.chuoi);
         var cong = 10 * nhan();
         st.diem += cong; sk.diem(st.diem);
-        T.keuDung();
+        T.keuDung(false, x.tu);
         st.tia.push({ x: x.x, y: x.y, t: 0 });
         st.no.push({ x: x.x, y: x.y, r: x.r, t: 0, chu: x.tu.zh, py: pyCua(x.tu) });
         for (var i = 0; i < (T.itChuyenDong ? 10 : 22); i++) {
@@ -218,7 +218,7 @@
         st.tong++; st.chuoi = 0; st.tim--; st.rung = 0.4;
         sk.tim(st.tim, TIM);
         st.saiDs.push(x.tu);
-        T.keuSai(); T.rung(150);
+        T.keuSai(x.tu); T.rung(150);
         sk.bay(x.tu.zh + ' · ' + pyCua(x.tu) + ' · ' + x.tu.vn, 'sai');
         st.no.push({ x: x.x, y: H * 0.86, r: x.r * 1.4, t: 0, dat: true });
         T.doc(x.tu.zh);

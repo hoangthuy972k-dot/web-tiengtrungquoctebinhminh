@@ -1179,7 +1179,37 @@
     var h = now.getHours();
     var part = h < 11 ? 'Chào buổi sáng' : h < 14 ? 'Chào buổi trưa' : h < 18 ? 'Chào buổi chiều' : 'Chào buổi tối';
     var greet = $('#homeGreeting');
-    if (greet) greet.textContent = part + (name ? ', ' + name : '') + ' 👋';
+    var coDt = veDauTrang();
+    if (greet) greet.textContent = part + (name ? ', ' + name : '') + (coDt ? '!' : ' 👋');
+  }
+
+  // Dau trang chu cua em da hoc: canh pho + day den 7 ngay + "Đang chờ em" (dau-trang.js)
+  function veDauTrang() {
+    if (!window.DauTrang) return false;
+    var auth = readJSON(STORAGE_KEYS.auth, null), dn = !!(auth && auth.token);
+    var ngay = readJSON(STORAGE_KEYS.studyDays, []), info = thongTinChuoi(ngay);
+    var homNay = dateKey(new Date()), ds = Object.keys(info.set).sort(), cuoi = ds[ds.length - 1];
+    var sanSang = !dn || tienDoDaGop; // da gop tien do tu tai khoan ve may -> moi noi chuyen nghi lau / chua hoc bao gio
+    var best = chuoiDaiNhat(ngay), moc = null, mai = 0;
+    STREAK_MILESTONES.forEach(function (m) { if (moc === null && m > info.streak && m > best) moc = m; });
+    if (moc === null) moc = STREAK_MILESTONES.filter(function (m) { return m > info.streak; })[0] || null;
+    if (info.hocHomNay) {
+      var all = srsAll(), m1 = srsDayAfter(1);
+      mai = Object.keys(all).filter(function (k) { return all[k].due <= m1; }).length;
+    }
+    var coOn = srsStats().total >= 4 || !!getLastLesson(); // co gi de on nhanh khong
+    try {
+      return window.DauTrang.ve({ coOn: coOn,
+        hien: dn || !!cuoi, token: dn ? auth.token : '', uid: currentUserId() || '', gio: new Date().getHours(), homNay: homNay,
+        streak: info.streak, hocHomNay: info.hocHomNay, coNgay: !!cuoi, tongNgay: ds.length, sanSang: sanSang, moc: moc, maiOn: Math.min(mai, 10),
+        vang: cuoi && sanSang && !info.hocHomNay ? Math.round((ngayLui(new Date(), 0) - ngayTuKhoa(cuoi)) / 86400000) : 0,
+        tuan: currentWeekDates().map(function (d) {
+          var k = dateKey(d);
+          return { tt: info.set[k] ? 'xong' : info.nghi[k] ? 'nghi' : k < homNay ? 'lo' : 'sau', nay: k === homNay };
+        }),
+        onNhanh: function () { runTask(coOn ? 'review' : 'learn'); }
+      });
+    } catch (e) { return false; } // loi ve tranh thi van con loi chao
   }
 
   /* ---------------- Nhiem vu hom nay (the do tren trang chu) ----------------
@@ -11582,6 +11612,7 @@
 
     veNhacGiuChuoi(info);
     veChaoMungQuayLai(info);
+    veDauTrang();
   }
 
   // Sau 18:00 (gio VN) ma hom nay chua co ngay hoc: nhac nhe 1 bai on ngan de giu chuoi

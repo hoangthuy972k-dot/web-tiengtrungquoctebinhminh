@@ -35,6 +35,8 @@
   // Ban in (/thi?in=1&id=...&phan=listen,read&kem=de|phieu|dapan): de giay, phieu tra loi, dap an
   var IN = !XEM && !LOP && QS.get('in') === '1';
   var id = QS.get('id') || 'hsk2-test-1';
+  // Xem lai mot lan thi da nop (/exam/test/?id=...&lan=<ma>[&sai=1]) — bai-thi.js; khong dung toi bai dang lam do
+  var LAN = !XEM && !LOP && !IN ? (QS.get('lan') || '') : '';
   var STORE = LOP ? 'hyv_thilop_' + LOP : 'hyv_exam_' + id;
   // phong: trang thai phong tu may chu, lech: gio may chu - gio may em, tlMay: bai da luu tren may chu (doi may)
   var lop = { pid: '', tok: '', phong: null, lech: 0, daTai: false, poll: null, luu: null, tlMay: null, daHien: false, roi: false, cauNghe: -1 };
@@ -66,6 +68,8 @@
     $('#exTitle').textContent = data.title;
     indexQuestions();
     if (IN) { initIn(); return; }
+    if (LAN) { moLan(); return; }
+    if (!LOP) BaiThi.nhapCu();
     loadState();
     if (LOP) lopGopBai();
     var fresh = !state.startedAt;
@@ -241,7 +245,7 @@
     } catch (e) { /* ignore */ }
   }
   function saveState() {
-    if (IN) return;
+    if (IN || LAN) return;
     try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { /* ignore */ }
     if (LOP && !state.submitted) lopHenLuu();
   }
@@ -755,6 +759,8 @@
 
   function scrollToId(idStr) {
     var el = document.getElementById(idStr);
+    // dang loc "Cau sai" ma bam toi cau dung: mo lai tat ca
+    if (el && state.submitted && $('#exLoc') && el.closest('[hidden]')) locBai(false);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -853,7 +859,9 @@
       sumTick();
       if (r <= 0) { clearInterval(timerId); submit(true); }
     };
-    tick(); timerId = setInterval(tick, 1000);
+    tick();
+    // het gio ngay luc mo trang: tick() da nop bai, dung chay dong ho nua (truoc day bao loi moi giay)
+    if (!state.submitted) timerId = setInterval(tick, 1000);
   }
 
   // ---------- Modal ----------
@@ -883,6 +891,7 @@
     state.submitted = true; state.result = res; saveState();
     if (LOP) { lopNop(); return; }
     luuLichSu(res);
+    luuLan(res);
     showResult();
     sendRank(auto);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1002,9 +1011,70 @@
     });
   }
 
+  // ---------- Cac lan da lam (bai-thi.js): xem lai bao nhieu lan cung duoc, lam lai khong mat lan truoc ----------
+  function luuLan(res) {
+    if (state.lan || !Object.keys(state.answers).length) return;
+    state.lan = BaiThi.luu({ loai: 'exam', de: id, at: res.at, giay: res.usedSec, auto: res.auto, score: res.score, max: res.max, correct: res.correct, total: res.total, dat: res.pass, tl: state.answers });
+    saveState();
+  }
+  function moLan() {
+    $('#exMain').innerHTML = '<div class="ex-card"><p>Đang mở lại bài làm…</p></div>';
+    BaiThi.mot(LAN).then(function (x) {
+      if (x.de !== id) throw new Error('Bài làm này thuộc đề khác.');
+      state = { answers: x.tl || {}, startedAt: x.at - (x.giay || 0) * 1000, submitted: true, result: null, order: {}, lan: x.id };
+      state.result = tinhKetQua(x.auto, x.at);
+      // chi co chuoi dap an -> doan lai thu tu cac manh cua cau sap xep
+      allQuestions.forEach(function (it) { var t = xemThuTu(it.q, state.answers[it.q.n]); if (t) state.order[it.q.n] = t; });
+      render();
+      bindTop();
+      showResult();
+    }).catch(function (e) {
+      $('#exMain').innerHTML = '<div class="ex-card"><h3>Chưa mở được bài làm này</h3><p>' +
+        esc(e && e.message === 'chua-dang-nhap' ? 'Em đăng nhập tài khoản đã dùng khi thi rồi mở lại nhé.' : e && e.ma ? e.message : 'Em kiểm tra mạng rồi thử lại nhé.') +
+        '</p><p><a href="/exam/">← Về danh sách đề và bài đã làm</a></p></div>';
+      $('#exSide').innerHTML = '';
+      $('#exBack').addEventListener('click', function () { location.href = '/exam/'; });
+    });
+  }
+  // Thanh "Tat ca / Cau sai" o dau bai
+  function ganLoc() {
+    $all('#exMain [data-group]').forEach(function (g) { g.classList.remove('is-correct', 'is-wrong', 'is-skip'); });
+    var sai = 0;
+    allQuestions.forEach(function (it) {
+      var n = it.q.n, v = state.answers[n];
+      var k = v === undefined || v === '' ? 'trong' : isRight(n, v) ? 'dung' : 'sai';
+      if (k !== 'dung') sai++;
+      var el = xemO(n);
+      if (el) el.setAttribute('data-xl', k);
+      // cau sap xep bo trong / khong doan lai duoc thu tu: khong de dong "Bấm các từ…" trong bai da nop
+      var line = $('#exMain [data-line="' + n + '"]');
+      if (line && !arrangeOrder(n).length) line.innerHTML = v ? '<span class="hanzi ex-xem-viet">' + esc(v) + '</span>' : '<span class="ex-arrange-ph">Bỏ trống</span>';
+    });
+    document.body.classList.add('ex-ket');
+    var cu = $('#exLoc');
+    if (cu) cu.remove();
+    $('#exMain').insertAdjacentHTML('afterbegin', '<div class="bt-loc" id="exLoc" role="group" aria-label="Lọc câu hỏi"><button type="button" data-bt-loc="tat">Tất cả ' + allQuestions.length + ' câu</button>' +
+      '<button type="button" data-bt-loc="sai">Câu sai (' + sai + ')</button></div>');
+    $('#exLoc').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-bt-loc]');
+      if (b) locBai(b.getAttribute('data-bt-loc') === 'sai');
+    });
+    locBai(QS.get('sai') === '1');
+  }
+  function toiBai() { $('#exLoc').scrollIntoView({ behavior: 'auto', block: 'start' }); }
+  function locBai(chiSai) {
+    xemLoc(chiSai);
+    $all('#exLoc [data-bt-loc]').forEach(function (b) {
+      var on = (b.getAttribute('data-bt-loc') === 'sai') === chiSai;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+  }
+
   function showResult() {
     var res = state.result;
     danhDauBai();
+    ganLoc();
     // sidebar kết quả
     var pct = Math.round(res.score / res.max * 100);
     var C = 2 * Math.PI * 80;
@@ -1015,9 +1085,10 @@
       '<div class="ex-ring' + (res.pass ? ' pass' : '') + '"><svg viewBox="0 0 190 190"><circle class="track" cx="95" cy="95" r="80"/><circle class="bar" cx="95" cy="95" r="80" stroke-dasharray="' + C + '" stroke-dashoffset="' + (C * (1 - pct / 100)) + '"/></svg>' +
       '<div class="ex-ring-txt"><b>' + pct + '%</b><span>' + (res.pass ? 'Đạt' : 'Chưa đạt') + '</span></div></div>' +
       '<div class="ex-stats"><div><small>Chính xác</small><b>' + res.correct + '</b></div><div><small>Số điểm</small><b>' + res.score + '</b><small>/ ' + res.max + '</small></div><div><small>Câu hỏi</small><b>' + res.total + '</b></div></div>' +
+      (res.correct < res.total ? '<button type="button" class="bt-a is-sai bt-xem-sai" id="exXemSai">Xem câu sai (' + (res.total - res.correct) + ')</button>' : '') +
       (LOP ? '<div class="ex-result-actions"><a class="ex-btn-ghost" href="/">Về trang chủ</a></div></div>'
         : '<div class="ex-result-actions"><button type="button" class="ex-btn-primary" id="exRetry">Làm lại</button><a class="ex-btn-ghost" href="/exam/">Đề khác</a></div></div>');
-    h2 += '<div class="ex-rankbox" id="exRankBox"></div>';
+    h2 += (LAN ? '' : '<div class="ex-rankbox" id="exRankBox"></div>') + (LOP ? '' : '<section class="bt-hop" id="exCacLan" hidden></section>');
     h2 += '<div class="ex-breakdown">';
     res.sections.forEach(function (sr) {
       var sp = Math.round(sr.correct / sr.total * 100);
@@ -1043,12 +1114,24 @@
     });
     h2 += '</div>';
     $('#exSide').innerHTML = h2;
+    if ($('#exXemSai')) $('#exXemSai').addEventListener('click', function () { locBai(true); toiBai(); });
+    // dien thoai: bang diem nam tren, mo bang nut "Câu sai" thi dua thang toi cau sai
+    var dua = QS.get('sai') === '1' && window.innerWidth <= 960 ? BaiThi.duaToi($('#exLoc')) : null;
     if (LOP) return;
     renderRankBox();
+    BaiThi.ve($('#exCacLan'), id, { tieuDe: 'Các lần đã làm đề này', dangXem: state.lan, dau: 3, khiCo: dua });
     $('#exRetry').addEventListener('click', function () {
       var retryMsg = 'Kết quả hiện tại sẽ được giữ trong lịch sử, bài làm sẽ bắt đầu lại từ đầu với thời gian đầy đủ.' +
         (state.attemptId || authToken() ? ' Lượt làm lại chỉ để luyện tập, bảng xếp hạng chỉ tính lượt nộp đầu tiên.' : '');
       openModal('Làm lại đề này', retryMsg, 'Làm lại', function () {
+        if (LAN) {
+          // dang xem lan cu ma de nay con bai lam do: giu bai do, vao lam tiep
+          var dl = null;
+          try { dl = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { dl = null; }
+          if (!dl || dl.submitted) clearState();
+          location.href = '/exam/test/?id=' + encodeURIComponent(id);
+          return;
+        }
         clearState(); location.reload();
       });
     });
@@ -1126,6 +1209,7 @@
   function lopVeVao() {
     lopTheTrong('<p>Đang tải phòng thi…</p>');
     lopApi('GET', '/thong-tin').then(function (t) {
+      if (t.cuaToi && !lop.tuVao) { lop.tuVao = true; lopVao({ cuaToi: true }); return; }
       var h = '<div class="ex-lop-ma">Phòng thi ' + LOP + '</div><h2>' + esc(t.tieuDe) + '</h2>' + (t.tenLop ? '<p><b>' + esc(t.tenLop) + '</b></p>' : '');
       if (t.pha === 'xong') h += '<p class="ex-lop-err">Bài thi này đã thu bài. Nếu em đã làm trên máy khác, chọn tên mình để xem lại.</p>';
       if (t.ds) {
@@ -1159,6 +1243,7 @@
       lopPoll();
     }).catch(function (e) {
       var el = $('#exLopErr'); if (el) { el.textContent = e.message; el.hidden = false; }
+      else lopVeVao(); // tu vao lai khong duoc: hien o chon ten nhu thuong
     });
   }
   function lopPoll() {
@@ -1335,7 +1420,12 @@
     });
     clearInterval(lop.poll);
     var box = $('#exLopXong'); if (box) box.remove();
+    if (state.result && lop.phong.kq) state.result.auto = !!lop.phong.kq.auto; // vao xem lai tren may khac: may nay khong biet em tu nop hay het gio
     showResult();
+    if (lop.pid) {
+      var kl = state.result;
+      BaiThi.luu({ id: 'lop-' + LOP + '-' + lop.pid, loai: 'lop', de: LOP, ten: data.title, at: kl.at, giay: kl.usedSec, auto: kl.auto, score: kl.score, max: kl.max, correct: kl.correct, total: kl.total, dat: kl.pass, tl: {} });
+    }
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
   function lopThongBao(t) {

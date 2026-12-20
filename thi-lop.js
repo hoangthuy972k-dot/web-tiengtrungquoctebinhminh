@@ -314,6 +314,8 @@ module.exports = function ganThiLop(app, d) {
       ma: p.ma, tieuDe: p.tieuDe, pha: p.pha, tenLop: p.tenLop || '',
       ds: p.ds ? p.ds.map((r) => ({ id: r.id, ten: r.ten, da: !!daVao[r.id] })) : null,
       tk: u ? u.ten : '', goiY,
+      // da thu bai + tai khoan nay co bai trong phong: mo lai thang ket qua, khong hoi ten (bai-thi.js: "Xem lại")
+      cuaToi: !!(u && p.pha === 'xong' && [...p.hs.values()].some((x) => x.userId === u.id)),
     });
   }));
 
@@ -323,7 +325,10 @@ module.exports = function ganThiLop(app, d) {
     const b = req.body || {};
     const u = await nguoiDung(req);
     let h = null, ten = '', rosterId = '';
-    if (p.ds) {
+    if (b.cuaToi && u && p.pha === 'xong') {
+      h = [...p.hs.values()].find((x) => x.userId === u.id) || null;
+      if (!h) return res.status(404).json({ error: 'Không thấy bài của em trong phòng thi này.' });
+    } else if (p.ds) {
       const r = p.ds.find((x) => x.id === String(b.rosterId || ''));
       if (!r) return res.status(400).json({ error: 'Em chọn tên mình trong danh sách lớp nhé.' });
       rosterId = r.id; ten = r.ten;
@@ -340,7 +345,9 @@ module.exports = function ganThiLop(app, d) {
         return res.status(409).json({ error: (p.ds ? 'Bạn ' + ten + ' đã vào phòng thi trên một máy khác.' : 'Tên này đã có trong phòng thi.') +
           ' Nếu đúng là em vừa đổi máy, nhờ thầy cô bấm “Cho vào lại” cạnh tên em rồi vào lại.' });
       }
-      h.tok = token(); h.moLai = false; h.thay = Date.now();
+      // da thu bai thi chi con xem lai: giu ma cu de may kia khong bi day ra
+      if (p.pha !== 'xong' || !cungTk) h.tok = token();
+      h.moLai = false; h.thay = Date.now();
       if (u) h.userId = u.id;
       ban.add(p.ma);
       return res.json({ pid: h.pid, tok: h.tok, tl: h.tl || {}, sec: h.sec || 0, phong: trangThaiHs(p, h, true) });

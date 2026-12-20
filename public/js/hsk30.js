@@ -27,6 +27,7 @@
   var ID = PARAMS.get('id') || '';
   var KQ_KEY = 'hyv_hsk30_ketqua';        // ket qua gan nhat moi de (tren may)
   var LAM_KEY = 'hyv_hsk30_lam_' + ID;    // bai dang lam do (tai lai trang khong mat)
+  var LAN = PARAMS.get('lan') || '';      // xem lai mot lan da nop (bai-thi.js): /hsk30?id=...&lan=<ma>[&sai=1]
   var KIEU_VIET = { vietchu: 1, datcau: 1, vanngan: 1 };
 
   function $(s, r) { return (r || document).querySelector(s); }
@@ -139,6 +140,7 @@
           });
       }));
     }).then(function () {
+      if (LAN) return moLan();
       veBatDau();
     }).catch(function (e) {
       if (e && e.dangNhap) { veCanDangNhap('Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại ở trang chủ.'); return; }
@@ -172,6 +174,7 @@
           ? '<section class="t3-hop t3-dangdo"><p><b>Em đang làm dở bài ' + (dangDo.mode === 'that' ? 'Thi thật' : 'Luyện tập') + '</b> (' + Object.keys(dangDo.answers || {}).length + ' câu đã làm).</p>' +
             '<div class="t3-hang"><button type="button" class="t3-nut t3-nut-chinh" data-tiep>Làm tiếp</button><button type="button" class="t3-nut" data-bo>Bỏ, làm từ đầu</button></div></section>'
           : '') +
+        '<section class="bt-hop" id="cacLan" hidden></section>' +
         '<section class="t3-chedo">' +
           '<button type="button" class="t3-che" data-mode="that">' +
             '<span class="t3-che-ico">' + ICON.dong + '</span><b>Thi thật</b>' +
@@ -182,6 +185,7 @@
         '</section>' +
         '<p class="t3-ghi">Nên đeo tai nghe. Âm thanh phần Nghe đã tải xong, không cần mạng khi đang thi.</p>' +
       '</main>';
+    BaiThi.ve($('#cacLan'), ID, { tieuDe: 'Các lần đã làm đề này', ghi: 'Mở lại kết quả và câu sai bao nhiêu lần cũng được.', dau: 3 });
     $all('[data-mode]').forEach(function (b) { b.addEventListener('click', function () { xoa(LAM_KEY); batDau(b.getAttribute('data-mode'), null); }); });
     var tiep = $('[data-tiep]');
     if (tiep) tiep.addEventListener('click', function () { batDau(dangDo.mode, doc(LAM_KEY, dangDo)); });
@@ -699,30 +703,66 @@
     nopBai(false);
   }
 
-  function nopBai(hetGio) {
-    clearInterval(S.timer);
-    if (S.audio) { S.audio.pause(); S.audio.ontimeupdate = null; S.audio.onended = null; }
-    var diem = S.de.sections.map(function (sec, si) {
+  function tinhDiem() {
+    return S.de.sections.map(function (sec, si) {
       var ds = S.ds.filter(function (it) { return it.si === si; });
       var tong = ds.reduce(function (a, it) { return a + diemCau(it); }, 0);
       var dung = ds.filter(datCau).length;
       var tuDo = ds.some(function (it) { return it.part.kieu === 'datcau' || it.part.kieu === 'vanngan'; });
       return { ten: sec.ten, tenZh: sec.tenZh, dung: dung, tong: ds.length, diem: Math.round(tong / ds.length * 100), soBo: tuDo };
     });
-    var tong = diem.reduce(function (a, d) { return a + d.diem; }, 0);
+  }
+  function tongDiem(diem) { return diem.reduce(function (a, d) { return a + d.diem; }, 0); }
+  function mocDat(diem) { return S.de.diemDat || Math.round(diem.length * 100 * 0.6); }
+
+  // Mo lai mot lan da nop: cham lai tu bai lam da luu, khong dung toi bai dang lam do
+  function moLan() {
+    return BaiThi.mot(LAN).then(function (x) {
+      if (x.de !== ID) throw { ma: 404, message: 'Bài làm này thuộc đề khác.' };
+      S.mode = x.mode === 'luyen' ? 'luyen' : 'that';
+      S.answers = x.tl || {};
+      S.aiDiem = x.ai || {};
+      S.phase = 'xong';
+      S.lan = x.id;
+      S.lucNop = x.at;
+      if (S.nghe >= 0) { S.audio = new Audio(S.tep[S.de.sections[S.nghe].audio]); S.audio.preload = 'auto'; }
+      document.body.classList.toggle('an-py', !S.pinyin);
+      var diem = tinhDiem();
+      veKetQua(diem, tongDiem(diem), !!x.auto);
+    }).catch(function (e) {
+      if (e && e.ma === 401) throw { dangNhap: true };
+      app.innerHTML = khung(esc(S.de.ten)) + '<main class="t3-wrap"><section class="t3-hop"><h1>Chưa mở được bài làm này</h1><p>' +
+        esc(e && e.ma ? e.message : 'Em kiểm tra mạng rồi thử lại nhé.') + '</p><a class="t3-nut t3-nut-chinh" href="/hsk30?id=' + encodeURIComponent(ID) + '">Về trang đề</a></section></main>';
+    });
+  }
+
+  function nopBai(hetGio) {
+    clearInterval(S.timer);
+    if (S.audio) { S.audio.pause(); S.audio.ontimeupdate = null; S.audio.onended = null; }
+    var diem = tinhDiem();
+    var tong = tongDiem(diem);
     var kq = { mode: S.mode, tong: tong, toiDa: diem.length * 100, at: Date.now(), phan: diem.map(function (d) { return { ten: d.ten, diem: d.diem }; }) };
     // giu truong cu cho trang danh sach de
     kq.nghe = diem[0] ? diem[0].diem : 0; kq.doc = diem[1] ? diem[1].diem : 0;
     var all = doc(KQ_KEY, {}); all[ID] = kq; ghi(KQ_KEY, all);
     xoa(LAM_KEY);
     S.phase = 'xong';
+    S.lucNop = kq.at;
+    if (S.ds.some(function (it) { return daLam(it.q); })) {
+      S.lan = BaiThi.luu({
+        loai: 'hsk30', de: ID, at: kq.at, giay: S.batDauLuc ? Math.round((kq.at - S.batDauLuc) / 1000) : 0, auto: !!hetGio, mode: S.mode,
+        score: tong, max: kq.toiDa, correct: S.ds.filter(datCau).length, total: S.ds.length, dat: tong >= mocDat(diem), tl: S.answers, ai: S.aiDiem
+      });
+      // tai lai trang van thay ket qua nay
+      try { history.replaceState(null, '', '/hsk30?id=' + encodeURIComponent(ID) + '&lan=' + encodeURIComponent(S.lan)); } catch (e) { /* bo qua */ }
+    }
     veKetQua(diem, tong, hetGio);
   }
 
   function veKetQua(diem, tong, hetGio) {
     var de = S.de;
     var toiDa = diem.length * 100;
-    var moc = de.diemDat || Math.round(toiDa * 0.6);
+    var moc = mocDat(diem);
     var dat = tong >= moc;
     document.onkeydown = null;
     var soSai = S.ds.filter(function (it) { return !datCau(it); }).length;
@@ -730,7 +770,7 @@
       '<main class="t3-wrap">' +
         '<section class="t3-kq">' +
           (hetGio ? '<p class="t3-het-gio">Hết giờ — bài đã được nộp tự động.</p>' : '') +
-          '<p class="t3-eyebrow">' + (S.mode === 'that' ? 'Kết quả thi thật' : 'Kết quả luyện tập') + '</p>' +
+          '<p class="t3-eyebrow">' + (S.mode === 'that' ? 'Kết quả thi thật' : 'Kết quả luyện tập') + (S.lucNop ? ' · ' + new Date(S.lucNop).toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '') + '</p>' +
           '<div class="t3-kq-tong"><b>' + tong + '</b><span>/ ' + toiDa + ' điểm</span></div>' +
           '<p class="t3-kq-dat ' + (dat ? 'is-dat' : '') + '">' + (dat ? 'Đạt' : 'Chưa đạt') + ' <small>(mốc tham khảo ' + moc + '/' + toiDa + ')</small></p>' +
           '<div class="t3-kq-phan t3-kq-phan-' + diem.length + '">' + diem.map(function (d) {
@@ -742,7 +782,8 @@
             '<a class="t3-nut" href="/exam/">Về danh sách đề</a>' +
           '</div>' +
         '</section>' +
-        '<section class="t3-xemlai"><div class="t3-xemlai-dau"><h2>Xem lại bài</h2>' +
+        '<section class="bt-hop" id="cacLan" hidden></section>' +
+        '<section class="t3-xemlai" id="xemLai"><div class="t3-xemlai-dau"><h2>Xem lại bài</h2>' +
           '<div class="t3-loc" role="tablist"><button type="button" class="is-on" data-loc="tat">Tất cả</button><button type="button" data-loc="sai">Câu chưa đạt (' + soSai + ')</button></div></div>' +
           '<div id="dsXem"></div></section>' +
       '</main>';
@@ -781,14 +822,15 @@
         return '<span class="t3-xem-op' + cls + '"><b>' + x + '</b>' + (o.anh ? '<img src="' + S.tep[o.anh] + '" alt="Hình ' + x + '" />' : chuPy(o)) + '</span>';
       }).join('') + '</div>';
     }
-    veXem('tat');
-    $all('[data-loc]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        $all('[data-loc]').forEach(function (x) { x.classList.toggle('is-on', x === b); });
-        veXem(b.getAttribute('data-loc'));
-      });
-    });
+    function loc(l) {
+      $all('[data-loc]').forEach(function (x) { x.classList.toggle('is-on', x.getAttribute('data-loc') === l); });
+      veXem(l);
+    }
+    $all('[data-loc]').forEach(function (b) { b.addEventListener('click', function () { loc(b.getAttribute('data-loc')); }); });
+    var moSai = LAN && PARAMS.get('sai') === '1';
+    loc(moSai ? 'sai' : 'tat');
     window.scrollTo(0, 0);
+    BaiThi.ve($('#cacLan'), ID, { tieuDe: 'Các lần đã làm đề này', dangXem: S.lan, dau: 3, khiCo: moSai ? BaiThi.duaToi($('#xemLai')) : null });
   }
 
   // Roi trang giua chung: luu vi tri bang / dong ho

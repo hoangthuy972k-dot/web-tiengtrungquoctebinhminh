@@ -1,0 +1,54 @@
+/* Bai thi da nop: danh sach cac lan lam + thanh loc "Cau sai" (bai-thi.js) */
+.bt-hop { margin: 0 0 20px; padding: 18px 20px; border-radius: 20px; background: #fff; box-shadow: 0 8px 24px rgba(32, 30, 28, 0.08); color: #1f1a17; }
+.bt-hop[hidden] { display: none; }
+.bt-dau h2 { margin: 0; font-size: 1.15rem; line-height: 1.35; }
+.bt-dau p { margin: 4px 0 0; font-size: 0.9rem; color: #5f5952; }
+.bt-ds { list-style: none; margin: 8px 0 0; padding: 0; }
+.bt-lan { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 0; border-top: 1px solid #e6e2da; }
+.bt-lan:first-child { border-top: none; }
+.bt-diem { flex: none; min-width: 94px; padding: 7px 10px; border-radius: 12px; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bt-diem b { font-size: 1.2rem; }
+.bt-diem small { font-size: 0.8rem; }
+.bt-diem.is-dat { background: #e8f7ef; color: #17693a; }
+.bt-diem.is-chua { background: #fdefec; color: #a82d24; }
+.bt-t { flex: 1 1 170px; min-width: 0; display: flex; flex-direction: column; line-height: 1.45; font-size: 0.92rem; }
+.bt-t b { font-size: 1rem; }
+.bt-t small { font-size: 0.82rem; color: #5f5952; }
+.bt-nut { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bt-nut em { font-style: normal; font-weight: 700; font-size: 0.85rem; color: #2f3c7e; background: #e8ecf8; border-radius: 999px; padding: 6px 12px; }
+.bt-a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border: 1.5px solid #d9d3c8; border-radius: 999px; background: #fff; color: #1f1a17; font: inherit; font-size: 0.9rem; font-weight: 700; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.bt-a:hover { border-color: #1f1a17; }
+.bt-a.is-sai { background: #c8372d; border-color: #c8372d; color: #fff; }
+.bt-a.is-sai:hover { background: #a82d24; border-color: #a82d24; }
+.bt-a:focus-visible, .bt-them:focus-visible, .bt-loc button:focus-visible { outline: 3px solid #2f3c7e; outline-offset: 2px; }
+.bt-them { min-height: 44px; padding: 0 4px; border: none; background: none; color: #2f3c7e; font: inherit; font-weight: 700; cursor: pointer; }
+.bt-nhac { margin: 8px 0 0; font-size: 0.85rem; color: #5f5952; }
+
+/* Cot ket qua hep: nut xuong hang rieng */
+.ex-side .bt-hop { margin: 0; flex: none; padding: 14px 18px; }
+.ex-side .bt-nut { flex-basis: 100%; }
+.ex-side .bt-nut .bt-a { flex: 1; }
+
+.bt-xem-sai { width: 100%; margin: 14px 0 0; }
+
+/* Man ket qua: cot ben dai hon man hinh -> tu cuon rieng (truoc day bang cau bi ep con 36px) */
+@media (min-width: 961px) {
+  body.ex-ket .ex-side { overflow-y: auto; overscroll-behavior: contain; margin: 0 -12px; padding: 4px 12px 20px; }
+  body.ex-ket .ex-side > * { flex: none; }
+  body.ex-ket .ex-nav { overflow: visible; max-height: none; }
+}
+
+/* Xem lai: cac manh cua cau sap xep doc ro nhu thuong (luc lam bai manh da dung bi mo) */
+body.ex-ket .ex-chip.is-used { opacity: 1; }
+
+/* Thanh loc o dau bai */
+.bt-loc { display: flex; gap: 8px; margin: 0 0 14px; padding: 8px; border-radius: 999px; background: #fff; box-shadow: 0 8px 24px rgba(32, 30, 28, 0.08); scroll-margin-top: 76px; }
+.bt-loc button { flex: 1; min-height: 44px; border: none; border-radius: 999px; background: transparent; color: #1f1a17; font: inherit; font-weight: 700; cursor: pointer; }
+.bt-loc button.is-on { background: #1f1a17; color: #fff; }
+.bt-loc button[data-bt-loc="sai"].is-on { background: #c8372d; }
+@media (max-width: 480px) {
+  .bt-hop { padding: 14px; }
+  .bt-nut { flex-basis: 100%; }
+  .bt-nut .bt-a { flex: 1; }
+}
+#xemLai { scroll-margin-top: 84px; }

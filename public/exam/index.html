@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Noto+Serif+SC:wght@400..900&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/exam/exam.css" />
+<link rel="stylesheet" href="/css/bai-thi.css" />
 <script src="/js/khong-goi-y.js"></script>
 </head>
 <body>
@@ -25,6 +26,7 @@
         <p class="ex-intro">Đề thi theo cấu trúc chính thức của Hanban. Làm bài như thi thật: có đồng hồ đếm ngược, audio phần Nghe, nộp bài xong xem điểm và đáp án chi tiết từng câu.</p>
       </div>
     </div>
+    <section class="bt-hop" id="baiDaLam" aria-label="Bài thi đã làm" hidden></section>
     <h2 class="ex-nhom-de ex-h30">Đề HSK 3.0 <span class="tag">Cấu trúc mới 2026</span><span class="ex-can-dn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Cần đăng nhập</span></h2>
     <section class="ex-folders" aria-label="Đề HSK 3.0 theo cấp độ">
       <button type="button" class="ex-folder" data-folder="h30-1" aria-expanded="false" aria-controls="lv-h30-1">
@@ -519,6 +521,7 @@
     </section>
   </main>
 
+  <script src="/js/bai-thi.js"></script>
   <script src="/exam/index.js"></script>
 </body>
 </html>

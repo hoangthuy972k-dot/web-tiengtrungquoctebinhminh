@@ -2076,7 +2076,7 @@ const HOC_THEM_DEPS = {
   baiOnCua, tuVungBai, loadUserNames, loadClassState, loadStar, saveStar, rollStarDay, addStars,
   STAR_GAME_DAY_CAP, congSaoGame, // ho-chieu.js: sao khi dong dau, trong tran sao tro choi moi ngay
   loadAllStars, // giai-dau.js: giai dau tuan theo sao tuan
-  loadScoreOf, loadResume, loadPartDone, loadExamDef, // bao-cao-tuan.js (giu-chan.js dung loadPartDone)
+  loadScoreOf, loadResume, loadPartDone, loadExamDef, gradeExam, cleanExamAnswers, // bai-thi.js, bao-cao-tuan.js (giu-chan.js dung loadPartDone)
   findUserById, mucLucBai: () => MUC_LUC_BAI, // thong-bao.js: 3 tu vung moi ngay theo cap em dang hoc
   // diem-danh.js (diem danh QR /diem-danh, hoc sinh quet /dd): doc / ghi CHUNG kho diem danh theo ngay cua /lop
   docDiemDanh: (classId) => readAttendance(classId), ghiDiemDanhNgay: (classId, day, doi) => ghiDiemDanhNgay(classId, day, doi),
@@ -2087,7 +2087,7 @@ const HOC_THEM_DEPS = {
   dsTaiKhoanEmail: async () => (await loadUsers()).filter((u) => u && u.email).map((u) => ({ id: u.id, name: u.name, email: u.email })),
 };
 // thong-bao.js (Web Push tu dong: bai tap moi / bai da cham / nhac hoc buoi toi) tu gan HOC_THEM_DEPS.thongBao de khoa-hoc.js goi.
-const hocThem = ['truyen-doc', 'the-chu', 'moi-ngay', 'dau-mot', 'bao-cao-tuan', 'giu-chan', 'thu-thach-lop', 'thong-bao', 'khoa-hoc', 'tu-tien', 'tiem-ben-song', 'ho-chieu', 'shadowing', 'giai-dau', 'vui-hoc', 'so-tu', 'hoi-co', 'diem-danh', 'doc-am'].map((ten) => {
+const hocThem = ['truyen-doc', 'the-chu', 'moi-ngay', 'dau-mot', 'bao-cao-tuan', 'giu-chan', 'thu-thach-lop', 'thong-bao', 'khoa-hoc', 'tu-tien', 'tiem-ben-song', 'ho-chieu', 'shadowing', 'giai-dau', 'vui-hoc', 'so-tu', 'hoi-co', 'diem-danh', 'doc-am', 'bai-thi'].map((ten) => {
   try {
     const m = require('./' + ten)(app, HOC_THEM_DEPS);
     if (ten === 'vui-hoc') HOC_THEM_DEPS.vuiHoc = m; // POST /api/stars/game ghi nhiem vu vui hoc

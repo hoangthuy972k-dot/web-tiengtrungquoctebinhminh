@@ -21,6 +21,7 @@
     } catch (e) { /* ignore */ }
     return '';
   }
+  function veLan() {
   $all('[data-last]').forEach(function (el) {
     var id = el.getAttribute('data-last');
     var r = hist[id];
@@ -34,6 +35,7 @@
       '<small>' + r.correct + '/' + r.total + ' câu đúng · ' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + '</small>' +
       (doing ? '<span class="ex-st is-doing">Đang làm lại</span>' : '');
   });
+  }
   $all('[data-start]').forEach(function (a) {
     var s = dangLam(a.getAttribute('data-start'));
     if (s === 'doing') { a.textContent = 'Làm tiếp'; a.classList.add('is-doing'); }
@@ -43,6 +45,7 @@
   // ---------- Đề HSK 3.0: kết quả gần nhất + bài đang làm dở (lưu trên máy, trang /hsk30) ----------
   var kq30 = {};
   try { kq30 = JSON.parse(localStorage.getItem('hyv_hsk30_ketqua') || '{}'); } catch (e) { kq30 = {}; }
+  function veLan30() {
   $all('[data-last30]').forEach(function (el) {
     var id = el.getAttribute('data-last30'), r = kq30[id];
     var dangDo = null;
@@ -50,8 +53,9 @@
     if (r) {
       var d = new Date(r.at);
       el.innerHTML = '<span class="ex-st ' + (r.tong >= r.toiDa * 0.6 ? 'is-pass' : 'is-fail') + '">' + r.tong + '/' + r.toiDa + '</span>' +
-        '<small>Nghe ' + r.nghe + ' · Đọc ' + r.doc + ' · ' + (r.mode === 'that' ? 'Thi thật' : 'Luyện tập') + ' · ' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '</small>';
+        '<small>' + (r.nghe == null ? 'Đúng ' + r.dung + '/' + r.cau + ' câu' : 'Nghe ' + r.nghe + ' · Đọc ' + r.doc) + ' · ' + (r.mode === 'that' ? 'Thi thật' : 'Luyện tập') + ' · ' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '</small>';
     }
+    else el.innerHTML = '<span class="ex-st">Chưa thi</span>';
     if (dangDo && dangDo.phase !== 'xong') el.innerHTML += '<span class="ex-st is-doing">Đang làm dở</span>';
     var a = document.querySelector('[data-start30="' + id + '"]');
     if (a && dangDo) { a.textContent = 'Làm tiếp'; }
@@ -65,9 +69,12 @@
     el.querySelector('small').textContent = xong.length ? 'Đã thi ' + xong.length + '/' + ids.length + ' đề · cao nhất ' + best.tong + '/' + best.toiDa : 'Chưa thi đề nào';
   });
 
+  }
+
   // ---------- Thư mục cấp độ: bấm mới mở danh sách đề ----------
   var FOLDER_KEY = 'hyv_exam_folder';
   // Tiến độ trên từng thư mục: đã thi bao nhiêu đề, điểm cao nhất
+  function veTienDo() {
   $all('[data-prog]').forEach(function (el) {
     var lv = el.getAttribute('data-prog');
     var ids = $all('#lv-' + lv + ' [data-test]').map(function (t) { return t.getAttribute('data-test'); });
@@ -79,6 +86,19 @@
       ? 'Đã thi ' + xong.length + '/' + ids.length + ' đề · cao nhất ' + best.score + '/' + best.max
       : 'Chưa thi đề nào';
   });
+  }
+  // ---------- Bài thi đã làm (bai-thi.js): mở lại kết quả, câu sai bao nhiêu lần cũng được ----------
+  // Thi ở máy khác: bài lấy từ tài khoản cũng điền vào "kết quả gần nhất" + tiến độ thư mục
+  function gopBai(l) {
+    l.forEach(function (x) {
+      if (x.loai === 'exam' && (!hist[x.de] || hist[x.de].at < x.at)) hist[x.de] = { score: x.score, max: x.max, correct: x.correct, total: x.total, pass: x.dat, at: x.at };
+      if (x.loai === 'hsk30' && (!kq30[x.de] || kq30[x.de].at < x.at)) kq30[x.de] = { tong: x.score, toiDa: x.max, at: x.at, mode: x.mode, dung: x.correct, cau: x.total };
+    });
+    veLan(); veLan30(); veTienDo();
+  }
+  BaiThi.nhapCu();
+  BaiThi.ve($('#baiDaLam'), '', { tieuDe: 'Bài thi đã làm', ghi: 'Mở lại kết quả và câu sai bao nhiêu lần cũng được.', hienTen: true, luuDuoc: true, dau: window.innerWidth < 720 ? 1 : 3, khiCo: gopBai });
+
   function moThuMuc(lv, cuon) {
     $all('[data-folder]').forEach(function (b) {
       var on = b.getAttribute('data-folder') === lv;

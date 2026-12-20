@@ -407,6 +407,9 @@ function writeJsonFile(file, data) {
 // nen phan con lai cua server khong can biet dang dung backend nao.
 const USE_DB = !!process.env.DB_HOST;
 let dbPool = null;
+// tu-kiem.js (nut "Kiem tra may chu"): trong luc thu, cau lenh chay tren ket noi dang giao dich roi huy; binh thuong = dbPool
+const kiemDb = new (require('async_hooks').AsyncLocalStorage)();
+const dbNay = () => kiemDb.getStore() || dbPool;
 if (USE_DB) {
   const mysql = require('mysql2/promise');
   dbPool = mysql.createPool({
@@ -669,7 +672,7 @@ async function loadScores() {
 // kia de len (mat tien do), va cang nhieu hoc sinh cang cham.
 async function loadScoreOf(userId) {
   if (!USE_DB) return (readJsonFile(SCORES_FILE) || {})[userId] || null;
-  const [rows] = await dbPool.query('SELECT * FROM scores WHERE user_id = ? LIMIT 1', [userId]);
+  const [rows] = await dbNay().query('SELECT * FROM scores WHERE user_id = ? LIMIT 1', [userId]);
   return rows[0] ? scoreFromRow(rows[0]) : null;
 }
 async function saveScoreOf(userId, s) {
@@ -678,7 +681,7 @@ async function saveScoreOf(userId, s) {
     all[userId] = s;
     return writeJsonFile(SCORES_FILE, all);
   }
-  await dbPool.query(
+  await dbNay().query(
     'INSERT INTO scores (user_id,name,level,total_correct,total_questions,streak,lessons_done,study_days,lesson_scores,review_wrong_words,srs,peak_correct,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?) ' +
       'ON DUPLICATE KEY UPDATE name=VALUES(name), level=VALUES(level), total_correct=VALUES(total_correct), ' +
       'total_questions=VALUES(total_questions), streak=VALUES(streak), lessons_done=VALUES(lessons_done), ' +
@@ -2081,7 +2084,7 @@ const hocChoi = require('./hoc-choi')(app, {
 //   tiem-ben-song.js (/tiem: mo tiem ban hang, hoc 47 mon hang + luong tu + doc gia tien — tu moi duoc DAY truoc roi moi hoi).
 // Quy tac chung: cau hoi / tu / cau chi lay tu bai em DA HOC hoac duoc giao (baiOnCua -> tuVungBai).
 const HOC_THEM_DEPS = {
-  DATA_DIR, USE_DB, db: () => dbPool, readJsonFile, writeJsonFile, requireAuth, requireAdmin, asyncRoute, vnDayKey, vnWeekKey, VN_OFFSET_MS,
+  DATA_DIR, USE_DB, db: dbNay, kiemDb, readJsonFile, writeJsonFile, requireAuth, requireAdmin, asyncRoute, vnDayKey, vnWeekKey, VN_OFFSET_MS,
   baiOnCua, tuVungBai, loadUserNames, loadClassState, loadStar, saveStar, rollStarDay, addStars,
   STAR_GAME_DAY_CAP, congSaoGame, // ho-chieu.js: sao khi dong dau, trong tran sao tro choi moi ngay
   loadAllStars, // giai-dau.js: giai dau tuan theo sao tuan
@@ -2093,12 +2096,23 @@ const HOC_THEM_DEPS = {
   baiGiaoLop: (st, classId) => numberedAssignments(st, classId).map((a) => a.lessonUrl), // tu-tien.js: bai thay co da giao = cong phap mo
   // thong-bao.js: email "Hi Hán nhớ em" (em nghi 7–30 ngay) qua dich vu email da cau hinh cho quen mat khau
   guiEmail, coEmail: () => !!cauHinhEmail(),
+  // tu-kiem.js: ham ghi thu cua tung tinh nang (cac module tu them vao qua m.kiem)
+  kiem: {
+    'on-tap': async (uid) => {
+      const srs = { 你好: { at: 1, lv: 1 } };
+      await saveScoreOf(uid, { name: 'Thử', level: 'hsk1', totalCorrect: 0, totalQuestions: 0, streak: 0, lessonsDone: 0, updatedAt: new Date() });
+      await saveScoreOf(uid, Object.assign({}, await loadScoreOf(uid), { srs })); // giong POST /api/srs/gop
+      if (JSON.stringify((await loadScoreOf(uid)).srs) !== JSON.stringify(srs)) throw new Error('Đọc lại lịch ôn không giống lúc ghi');
+    },
+  },
+  examTestsDir: () => EXAM_TESTS_DIR, loadExamAttempts, // bai-thi-co.js
   dsTaiKhoanEmail: async () => (await loadUsers()).filter((u) => u && u.email).map((u) => ({ id: u.id, name: u.name, email: u.email })),
 };
 // thong-bao.js (Web Push tu dong: bai tap moi / bai da cham / nhac hoc buoi toi) tu gan HOC_THEM_DEPS.thongBao de khoa-hoc.js goi.
-const hocThem = ['truyen-doc', 'the-chu', 'moi-ngay', 'dau-mot', 'bao-cao-tuan', 'giu-chan', 'thu-thach-lop', 'thong-bao', 'khoa-hoc', 'tu-tien', 'tiem-ben-song', 'ho-chieu', 'shadowing', 'giai-dau', 'vui-hoc', 'so-tu', 'hoi-co', 'diem-danh', 'doc-am', 'bai-thi', 'man-choi', 'loi-may', 'sao-luu', 'lop-hoc'].map((ten) => {
+const hocThem = ['truyen-doc', 'the-chu', 'moi-ngay', 'dau-mot', 'bao-cao-tuan', 'giu-chan', 'thu-thach-lop', 'thong-bao', 'khoa-hoc', 'tu-tien', 'tiem-ben-song', 'ho-chieu', 'shadowing', 'giai-dau', 'vui-hoc', 'so-tu', 'hoi-co', 'diem-danh', 'doc-am', 'bai-thi', 'man-choi', 'loi-may', 'sao-luu', 'lop-hoc', 'tu-kiem', 'bai-thi-co'].map((ten) => {
   try {
     const m = require('./' + ten)(app, HOC_THEM_DEPS);
+    if (m && m.kiem) HOC_THEM_DEPS.kiem[ten] = m.kiem;
     if (ten === 'loi-may') loiMay = m; // ghi yeu cau /api tra 500
     if (ten === 'vui-hoc') HOC_THEM_DEPS.vuiHoc = m; // POST /api/stars/game ghi nhiem vu vui hoc
     return m;
@@ -2531,6 +2545,13 @@ async function finishExamAttempt(id, f) {
     [f.submittedMs, f.usedSec, f.correct, f.total, f.score, f.maxScore, f.rankPoints, f.timeBonus, f.isRanked ? 1 : 0, f.autoSubmit ? 1 : 0, id]
   );
   return r.affectedRows === 1;
+}
+
+// Moi luot da nop (ke ca thi lai khong xep hang) — tab "Thi thu" cua co giao (bai-thi-co.js)
+async function loadExamAttempts() {
+  if (!USE_DB) return (readJsonFile(EXAM_ATTEMPTS_FILE) || []).filter((a) => a.submittedMs != null);
+  const [r] = await dbPool.query('SELECT * FROM exam_attempts WHERE submitted_ms IS NOT NULL ORDER BY submitted_ms DESC LIMIT 5000');
+  return r.map(attemptFromRow);
 }
 
 async function listRankedExamAttempts(filter) {

@@ -138,5 +138,10 @@ module.exports = function (app, d) {
     }));
   }));
 
-  return { initTable, _thu: { NOI, tinhThuong, chuan } };
+  async function kiem(uid) { // tu-kiem.js
+    const x = chuan(null);
+    await ghi(uid, x); await ghi(uid, x);
+    require('./tu-kiem').giong(await doc(uid), x, 'hộ chiếu');
+  }
+  return { initTable, kiem, _thu: { NOI, tinhThuong, chuan } };
 };

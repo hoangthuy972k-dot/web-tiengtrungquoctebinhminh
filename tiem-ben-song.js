@@ -115,5 +115,10 @@ module.exports = function (app, d) {
     res.json({ coLop: true, tenLop: lop ? lop.name : '', ds: ds.map((x) => ({ ten: String(ten[x.k]), bac: x.bac, ngay: x.ngay, thuoc: x.thuoc, do: x.do, laEm: x.k === uid })) });
   }));
 
-  return { initTable, _thu: { loc, soThuoc } };
+  async function kiem(uid) { // tu-kiem.js
+    const r = loc({});
+    await ghi(uid, r); await ghi(uid, r);
+    require('./tu-kiem').giong(await doc(uid), r, 'tiệm');
+  }
+  return { initTable, kiem, _thu: { loc, soThuoc } };
 };

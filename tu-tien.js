@@ -632,5 +632,11 @@ module.exports = function (app, d) {
     const tuanHet = Date.parse(d.vnWeekKey() + 'T00:00:00Z') - d.VN_OFFSET_MS + 7 * 86400000;
     res.json({ pham, coLop: !!ids, tenLop, ds: top, hang, tvTuan: me.tvt, conMs: Math.max(0, tuanHet - Date.now()) });
   }));
-  return { initTable, _thu: { tienDo, taoLuyen, khoNP, tuBai, CANH_GIOI, soLoi } };
+  async function kiem(uid) { // tu-kiem.js
+    const r = await doc(uid);
+    r.tv = 5; r.tt = { w: d.vnWeekKey(), n: 5 };
+    await ghi(uid, r); await ghi(uid, r);
+    require('./tu-kiem').giong(await doc(uid), r, 'tu vi');
+  }
+  return { initTable, kiem, _thu: { tienDo, taoLuyen, khoNP, tuBai, CANH_GIOI, soLoi } };
 };

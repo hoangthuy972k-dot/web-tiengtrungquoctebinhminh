@@ -41,9 +41,22 @@
     return (TEN_LOAI[x.loai] || ['', x.loai])[1] + ': ' + x.nd + '\n  Chỗ lỗi: ' + (x.cho || '—') + '\n  Trang: ' + nhieu(x.trang).join(', ') + '\n  Máy: ' +
       nhieu(x.may).map(function (m) { return m + ' (' + x.may[m] + ')'; }).join(', ') + '\n  ' + x.n + ' lần, từ ' + ngayGio(x.dau) + ' tới ' + ngayGio(x.cuoi);
   }
+  // 🩺 Kiem tra may chu (tu-kiem.js): ghi thu bang hoc sinh gia roi huy
+  var KT = null;
+  function veKt() {
+    var h = '<div class="aw-kt"><b>🩺 Kiểm tra máy chủ</b><p class="tr-hint">Web ghi thử một học sinh giả vào từng phần rồi hủy ngay, để biết bài làm và điểm của học sinh có được lưu không. Không đụng tới dữ liệu thật.</p>' +
+      '<div class="aw-cong-cu"><button type="button" class="btn btn-primary" data-loi="kiem"' + (KT === 'dang' ? ' disabled' : '') + '>' + (KT === 'dang' ? 'Đang kiểm tra…' : KT ? 'Kiểm tra lại' : 'Kiểm tra ngay') + '</button>';
+    if (!KT || KT === 'dang') return h + '</div></div>';
+    if (KT.loi) return h + '<span role="status">⚠️ ' + esc(KT.loi) + '</span></div></div>';
+    if (!KT.db) return h + '<span role="status">Máy chủ này lưu bằng file, không cần kiểm tra.</span></div></div>';
+    var hong = KT.kq.filter(function (x) { return !x.ok; }).length;
+    return h + '<button type="button" class="btn btn-outline" data-loi="chep-kt">📋 Chép kết quả</button><span role="status" id="ktTb"><b>' + (hong ? '❌ ' + hong + ' phần bị lỗi' : '✅ Cả ' + KT.kq.length + ' phần đều lưu được') + '</b></span></div><ul>' +
+      KT.kq.map(function (x) { return '<li><span>' + (x.ok ? '✅' : '❌') + '</span><div>' + esc(x.nhan) + '<small>' + (x.ok ? '' : 'Lỗi: ' + esc(x.loi) + ' · ') + (x.n ? x.n + ' bạn đã có dữ liệu, gần nhất ' + esc(ngayGio(x.cuoi)) : 'chưa có bạn nào dùng') + '</small></div></li>'; }).join('') + '</ul>' +
+      (KT.sach ? '' : '<p>⚠️ Học sinh thử “Kiểm tra máy chủ” chưa được xóa hết, cô báo người sửa web.</p>') + '</div>';
+  }
   function veLoi(tb) {
     var h = $('#trLoi'), ds = LOI.ds;
-    h.innerHTML = '<section class="admin-section"><div class="admin-section-title">🛠 Lỗi học sinh gặp</div>' +
+    h.innerHTML = '<section class="admin-section"><div class="admin-section-title">🛠 Lỗi học sinh gặp</div>' + veKt() +
       '<p class="tr-hint">Web tự ghi lại khi máy học sinh không phát được tiếng, tải thiếu file hoặc trang bị lỗi. Không ghi tên em nào. Mỗi máy chỉ báo một lỗi một lần mỗi ngày, nên <b>số lần gần bằng số máy bị</b>. ' +
       'Dòng có nhiều lần thì cô bấm <b>Chép tất cả</b> rồi gửi cho người sửa web. Dòng chỉ 1–2 lần thường do mạng của em đó. Quá ' + (LOI.giuNgay || 45) + ' ngày không gặp lại thì tự xóa.</p>' +
       '<div class="aw-cong-cu"><button type="button" class="btn btn-outline" data-loi="moi">🔄 Làm mới</button>' +
@@ -68,7 +81,13 @@
     var b = e.target.closest && e.target.closest('[data-loi]');
     if (!b) return;
     var v = b.getAttribute('data-loi'), loi = function (er) { veLoi('⚠️ ' + er.message); };
-    if (v === 'moi') taiLoi().then(function () { veLoi('Đã cập nhật.'); }).catch(loi);
+    if (v === 'kiem') {
+      KT = 'dang'; veLoi();
+      goi('/api/admin/tu-kiem', {}).then(function (d) { KT = d; }).catch(function (er) { KT = { loi: er.message }; }).then(function () { veLoi(); });
+    } else if (v === 'chep-kt') {
+      chep('Kiểm tra máy chủ hihanchinese.online ' + ngayGio(KT.luc) + '\n' + KT.kq.map(function (x) { return (x.ok ? 'OK  ' : 'LỖI ') + x.nhan + (x.ok ? '' : ': ' + x.loi) + ' (' + x.n + ' bạn)'; }).join('\n'))
+        .then(function () { $('#ktTb').textContent = 'Đã chép.'; }).catch(function (er) { $('#ktTb').textContent = '⚠️ ' + er.message; });
+    } else if (v === 'moi') taiLoi().then(function () { veLoi('Đã cập nhật.'); }).catch(loi);
     else if (v === 'chep') chep('Lỗi học sinh gặp trên hihanchinese.online\n\n' + LOI.ds.map(chuLoi).join('\n\n')).then(function () { veLoi('Đã chép ' + LOI.ds.length + ' lỗi.'); }).catch(loi);
     else if (v === 'xoa' || (v === 'het' && confirm('Xóa hết ' + LOI.ds.length + ' dòng lỗi đã ghi? Lỗi còn xảy ra thì web sẽ ghi lại.')))
       goi('/api/admin/loi-may/xoa', v === 'het' ? { het: true } : { khoa: b.getAttribute('data-k') }).then(taiLoi).then(function () { veLoi('Đã xóa.'); }).catch(loi);

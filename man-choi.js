@@ -5,6 +5,7 @@
 //  - Sao man KHONG phai sao tich luy (khong cong xu, khong vao giai dau) nen nhan so tu may em; luc gop luon lay ban cao hon.
 //  - Xep hang lop: tong sao man; chi tra 5 ban dau + hang cua chinh em (cac ban diem thap khong bi neu ten).
 const path = require('path');
+const { giong } = require('./tu-kiem');
 
 const KHOA_TRO = /^[a-z0-9_-]{2,24}$/;
 const KHOA_MAN = /^([a-z0-9]{2,10}):(on)?(\d{1,3})$/;
@@ -127,5 +128,10 @@ module.exports = function (app, d) {
     });
   }));
 
-  return { initTable };
+  async function kiem(uid) { // tu-kiem.js
+    const x = { kl: { tocdo: 120 }, man: { tocdo: { 'hsk1v3:1': [3, 120] } } };
+    await ghi(uid, x); await ghi(uid, x);
+    giong((await docNhieu([uid]))[uid], x, 'sao màn');
+  }
+  return { initTable, kiem };
 };

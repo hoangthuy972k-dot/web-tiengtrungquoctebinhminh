@@ -217,6 +217,11 @@ module.exports = function (app, d) {
     res.json(x);
   }));
 
-  return { initTable, ghi, troTuTrang, _thu: { chonNv, chuan, TRO } };
+  async function kiem(uid) { // tu-kiem.js
+    const x = chuan({ d: d.vnDayKey() });
+    await ghiBan(uid, x); await ghiBan(uid, x);
+    require('./tu-kiem').giong(await doc(uid), x, 'nhiệm vụ');
+  }
+  return { initTable, kiem, ghi, troTuTrang, _thu: { chonNv, chuan, TRO } };
 };
 module.exports.troTuTrang = troTuTrang;

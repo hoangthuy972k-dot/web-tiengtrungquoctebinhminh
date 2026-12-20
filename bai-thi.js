@@ -8,6 +8,8 @@
 // id do may em dat (gui lai khong bi trung). Moi de giu TOI_DA_DE lan gan nhat.
 const fs = require('fs');
 const path = require('path');
+const { giong } = require('./tu-kiem');
+const jsonAscii = (x) => JSON.stringify(x).replace(/[\u007f-\uffff]/g, (c) => '\\u' + ('000' + c.charCodeAt(0).toString(16)).slice(-4));
 
 const TOI_DA_DE = 20;
 const TOI_DA_EM = 200;
@@ -58,7 +60,7 @@ module.exports = function (app, d) {
       await d.db().query(
         'INSERT INTO bai_thi_luu (user_id, id, loai, de, at_ms, tom_tat, data) VALUES (?,?,?,?,?,?,?) ' +
           'ON DUPLICATE KEY UPDATE at_ms = VALUES(at_ms), tom_tat = VALUES(tom_tat), data = VALUES(data)',
-        [uid, tom.id, tom.loai, tom.de, tom.at, JSON.stringify(tom), JSON.stringify(data)]
+        [uid, tom.id, tom.loai, tom.de, tom.at, jsonAscii(tom), jsonAscii(data)]
       );
     }
     // Don bai cu nhat khi qua nhieu
@@ -72,6 +74,7 @@ module.exports = function (app, d) {
     } else await d.db().query('DELETE FROM bai_thi_luu WHERE user_id = ? AND id IN (?)', [uid, bo]);
   }
 
+  // jsonAscii: hoc sinh go emoji / chu Han hiem vao bai viet van luu duoc du bang dung bo chu nao
   const coHsk30 = (de) => /^hsk30-[1-9]-\d{1,2}$/.test(de) && fs.existsSync(path.join(__dirname, 'protected', 'hsk30', de, 'de.json'));
 
   app.post(R, d.requireAuth, d.asyncRoute(async (req, res) => {
@@ -126,5 +129,13 @@ module.exports = function (app, d) {
     res.json(Object.assign({}, x.tom, { tl: x.data.tl || {}, ai: x.data.ai || {} }));
   }));
 
-  return { initTable };
+  // tu-kiem.js: ghi thu bang hoc sinh gia trong giao dich se huy
+  async function kiem(uid) {
+    const tom = { id: 'kiem-tra-1', loai: 'exam', de: 'hsk1-test-1', at: Date.now(), ten: 'Thử', score: 1, max: 2, correct: 1, total: 2, dat: false };
+    const data = { tl: { 1: '你好 thử 🙂', 2: true }, ai: {} };
+    await ghi(uid, tom, data); await ghi(uid, tom, data); // 2 lan: gui lai khong bi trung
+    giong(await mot(uid, tom.id), { tom, data }, 'bài làm');
+    giong(await ds(uid), [tom], 'danh sách');
+  }
+  return { initTable, kiem };
 };

@@ -33,3 +33,45 @@
 }
 /* 16 tab: may tinh xuong hang de thay het, khoi keo ngang (dien thoai van vuot ngang) */
 @media (min-width: 768px) { .tr-tabs { flex-wrap: wrap; overflow-x: visible; row-gap: 0; } }
+/* 📝 Thi thử (admin-thi-thu.js) */
+.tt-che { display: inline-flex; gap: 6px; }
+.tt-tim, .aw-cong-cu select { min-height: 44px; padding: 8px 12px; border: 1px solid var(--color-gray-300, #cfc6ba); border-radius: 10px; background: #fff; color: #2b2b2b; font: inherit; font-size: 16px; }
+.tt-em-the { border-radius: var(--radius-md); background: var(--color-white); box-shadow: var(--shadow-sm); padding: 4px 16px; }
+.tt-em-dau { display: flex; align-items: center; gap: 8px 16px; width: 100%; min-height: 56px; padding: 8px 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.tt-em-dau:focus-visible { outline: 2px solid var(--color-gold-500, #e9a23b); outline-offset: 2px; border-radius: 8px; }
+.tt-ten { flex: 1 1 0; min-width: 0; }
+.tt-em-the small { display: block; color: var(--color-gray-600, #6b5f55); font-size: .9rem; }
+.tt-moi { display: flex; align-items: center; gap: 12px; text-align: right; }
+.tt-diem { flex: none; min-width: 84px; padding: 6px 10px; border-radius: 10px; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tt-diem b { font-size: 1.15rem; }
+.tt-diem.is-dat { background: var(--color-green-50); color: #1d5c38; }
+.tt-diem.is-chua { background: var(--color-red-50); color: var(--color-red-700, #9b2c1d); }
+.tt-luot { list-style: none; margin: 0; padding: 0 0 8px; }
+.tt-luot > li { padding: 8px 0; border-top: 1px solid var(--color-gray-200); }
+.tt-luot-h { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 6px 0; }
+.tt-luot-h > span:not(.tt-diem):not(.tr-muted) { flex: 1 1 180px; min-width: 0; }
+.tt-luot-h .btn { min-height: 44px; }
+.tt-ds-cau { list-style: none; margin: 4px 0 12px; padding: 0; display: grid; gap: 8px; }
+.tt-cau { padding: 12px 14px; border-radius: 12px; background: var(--color-gray-50, #faf6ef); overflow-wrap: anywhere; }
+.tt-cau p { margin: 4px 0; line-height: 1.6; }
+.tt-cau-dau { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.tt-so { font-weight: 700; }
+.tt-sai { margin-left: auto; color: var(--color-red-700, #9b2c1d); }
+.tt-hoi { font-size: 1.1rem; }
+.tt-doan, .tt-nghia { color: var(--color-gray-600, #6b5f55); }
+.tt-chon { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.tt-chon .is-dung, .tt-dap { color: #1d5c38; }
+.tt-chon .is-sai, .tt-em { color: var(--color-red-700, #9b2c1d); }
+.tt-em { margin-left: 16px; }
+@media (max-width: 640px) {
+  .tt-em-dau { flex-wrap: wrap; }
+  .tt-ten { flex: 1 1 70%; }
+  .tt-moi { flex: 1 1 100%; order: 3; justify-content: space-between; text-align: left; }
+  .tt-em { display: block; margin-left: 0; }
+  .tt-tim { flex: 1 1 100%; }
+}
+/* 🩺 Kiem tra may chu (tab 🛠) */
+.aw-kt { margin: 0 0 16px; padding: 12px 16px; border-radius: var(--radius-md); background: var(--color-white); box-shadow: var(--shadow-sm); }
+.aw-kt ul { list-style: none; margin: 12px 0 0; padding: 0; }
+.aw-kt li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 4px 8px; padding: 8px 0; border-top: 1px solid var(--color-gray-200); line-height: 1.5; overflow-wrap: anywhere; }
+.aw-kt li small { display: block; color: var(--color-gray-600, #6b5f55); font-size: .9rem; }

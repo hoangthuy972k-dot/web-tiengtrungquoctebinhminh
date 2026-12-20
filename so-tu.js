@@ -78,5 +78,10 @@ module.exports = function (app, d) {
     res.json(x);
   }));
 
-  return { initTable };
+  async function kiem(uid) { // tu-kiem.js
+    const x = { tu: { 你好: { zh: '你好', vn: 'xin chào' } } };
+    await ghi(uid, x); await ghi(uid, x);
+    require('./tu-kiem').giong(await doc(uid), x, 'sổ từ');
+  }
+  return { initTable, kiem };
 };

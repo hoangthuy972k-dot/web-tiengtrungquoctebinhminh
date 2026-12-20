@@ -703,19 +703,6 @@
 
     // Muc "Cap do" luon mo san, hien du cac cap (co Thuy 2026-12-15: "cho hien ra khong can an di")
 
-    // "Vui học": 4 muc noi bat, cac muc con lai gap vao "Xem thêm" (nho lua chon cua em) — ra soat bo cuc 2026-12-08
-    var vuiMore = $('#vuiHocMore'), vuiThem = $('#vuiHocThem');
-    if (vuiMore && vuiThem) {
-      var datVui = function (mo) {
-        vuiThem.hidden = !mo;
-        vuiMore.classList.toggle('is-open', mo);
-        vuiMore.setAttribute('aria-expanded', String(mo));
-        var chu = $('#vuiHocMoreChu');
-        if (chu) chu.textContent = mo ? 'Thu gọn' : 'Xem thêm ' + vuiThem.querySelectorAll('.app-nav-item').length + ' mục';
-      };
-      datVui(!!readJSON('hyv_menu_vui_mo', false));
-      vuiMore.addEventListener('click', function () { var mo = vuiThem.hidden; writeJSON('hyv_menu_vui_mo', mo); datVui(mo); });
-    }
     initCaiDatTren();
   }
 
@@ -1042,6 +1029,21 @@
     box.hidden = !!(auth && auth.token) || studied || !!readJSON(WELCOME_KEY, false);
     var tryId = capBatDau();
     $('#welcomeTry').textContent = 'Học thử ' + (PRACTICE_LEVEL_LABEL[tryId] || tryId) + ' · bài 1';
+    if (!box.hidden) moiVaoLop();
+  }
+  // Khach: co dang mo lop (admin "🎓 Lớp của cô") thi dong Zalo doi thanh loi moi xem lich lop /lop-hoc
+  var daHoiLop = false;
+  function moiVaoLop() {
+    var a = $('#welcome .welcome-zalo');
+    if (daHoiLop || !a) return;
+    daHoiLop = true;
+    fetch('/api/lop-hoc').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      var l = d && d.lop && d.lop.filter(function (x) { return !x.daMo; })[0];
+      if (!l) return;
+      var p = l.khaiGiang ? l.khaiGiang.split('-') : null;
+      a.href = '/lop-hoc'; a.removeAttribute('target');
+      a.lastChild.textContent = ' Lớp cùng cô sắp mở: ' + l.ten + (p ? ', khai giảng ' + Number(p[2]) + '/' + Number(p[1]) : '') + '. Xem lịch lớp';
+    }).catch(function () { /* giu dong Zalo */ });
   }
   function initWelcome() {
     if (!$('#welcome')) return;
@@ -1198,19 +1200,47 @@
       mai = Object.keys(all).filter(function (k) { return all[k].due <= m1; }).length;
     }
     var coOn = srsStats().total >= 4 || !!getLastLesson(); // co gi de on nhanh khong
+    var vang = cuoi && sanSang && !info.hocHomNay ? Math.round((ngayLui(new Date(), 0) - ngayTuKhoa(cuoi)) / 86400000) : 0;
     try {
       return window.DauTrang.ve({ coOn: coOn,
         hien: dn || !!cuoi, token: dn ? auth.token : '', uid: currentUserId() || '', gio: new Date().getHours(), homNay: homNay,
         streak: info.streak, hocHomNay: info.hocHomNay, coNgay: !!cuoi, tongNgay: ds.length, sanSang: sanSang, moc: moc, maiOn: Math.min(mai, 10),
-        vang: cuoi && sanSang && !info.hocHomNay ? Math.round((ngayLui(new Date(), 0) - ngayTuKhoa(cuoi)) / 86400000) : 0,
+        vang: vang, viec: viecDauTrang(sanSang, vang, coOn, dn),
         tuan: currentWeekDates().map(function (d) {
           var k = dateKey(d);
           return { tt: info.set[k] ? 'xong' : info.nghi[k] ? 'nghi' : k < homNay ? 'lo' : 'sau', nay: k === homNay };
-        }),
-        onNhanh: function () { runTask(coOn ? 'review' : 'learn'); }
+        })
       });
     } catch (e) { return false; } // loi ve tranh thi van con loi chao
   }
+
+  // Nut lon trong canh pho (2026-12-20, co giao duyet "dua viec hoc len truoc"): 1 viec chinh + 1 loi re phu.
+  // Thu tu: nghi lau -> on nhanh 3 phut; con bai co giao -> lam bai co giao; con lai -> hoc tiep dung buoc dang do.
+  function viecDauTrang(sanSang, vang, coOn, dn) {
+    var t = nextLearnTarget(), hoc, chon = { chu: 'Chọn bài khác', dem: 'levels', chay: function () {
+      if (t) { practiceLevel = t.levelId; selectLevel(t.levelId); }
+    } };
+    if (t) {
+      var ps = pathStepsOf(t.lesson), xong = t.isNext ? 0 : ps.filter(function (s) { return pathStepDone(t.lesson, s); }).length;
+      hoc = {
+        nhan: (t.finished ? 'Ôn lại' : t.isNext ? 'Bài tiếp theo' : xong ? 'Học tiếp' : 'Bắt đầu học') + ' · ' + (PRACTICE_LEVEL_LABEL[t.levelId] || t.levelId.toUpperCase()),
+        ten: 'Bài ' + t.lesson.number + ': ' + (t.lesson.title || ''), zh: t.lesson.titleHanzi || '',
+        phu: t.finished ? 'Em đã học hết các bài của cấp này' : 'Bước ' + t.stepNo + ' trên ' + ps.length + ' · ' + t.step.title + ' · khoảng ' + t.step.min + ' phút',
+        pct: t.finished ? 0 : Math.round(xong / ps.length * 100), dem: 'go', chay: function () { runTask('learn'); }
+      };
+    } else if (sanSang) {
+      var cap = capBatDau(), b1 = ((APP_DATA.lessons && APP_DATA.lessons[cap]) || []).slice().sort(function (a, b) { return a.number - b.number; })[0];
+      hoc = { nhan: 'Bài đầu tiên · ' + (PRACTICE_LEVEL_LABEL[cap] || cap), ten: b1 ? 'Bài ' + b1.number + ': ' + (b1.title || '') : 'Bài 1', zh: b1 && b1.titleHanzi || '',
+        phu: 'Từng bước nhỏ, mỗi bước vài phút', pct: 0, dem: 'go', chay: function () { runTask('learn'); } };
+      chon = { chu: 'Chưa rõ cấp? Kiểm tra 5 phút', href: '/xep-trinh-do' };
+    } else hoc = { nhan: 'Học bài', ten: 'Vào học ngay', zh: '', phu: 'Đang lấy bài của em…', pct: 0, dem: 'go', chay: function () { runTask('learn'); } };
+    var nganHoc = { chu: t ? 'Hoặc học tiếp bài ' + t.lesson.number : 'Hoặc học bài mới', dem: 'go', chay: function () { runTask('learn'); } };
+    if (vang >= 3 && coOn) return [{ nhan: 'Khởi động lại nhẹ nhàng', ten: 'Ôn nhanh 3 phút', zh: '', phu: 'Nhớ lại từ của bài cũ', pct: 0, dem: 'on', chay: function () { runTask('review'); } }, nganHoc];
+    var k = dn && window.HyvKhh && window.HyvKhh.baiCo ? window.HyvKhh.baiCo() : null, x = k && k.ds.length ? k.ds[0] : null;
+    if (x) return [{ nhan: 'Bài cô giao' + (x.han ? ' · ' + x.han : ''), ten: x.ten, zh: '', phu: x.phan ? 'Tiếp theo: ' + x.phan : x.nut, pct: 0, dem: 'giao', href: x.link }, nganHoc];
+    return [hoc, chon];
+  }
+  document.addEventListener('khh:data', function () { if ($('#home') && !$('#home').hidden) veDauTrang(); });
 
   /* ---------------- Nhiem vu hom nay (the do tren trang chu) ----------------
      3 viec nho moi ngay: (1) on 10 tu cu, (2) hoc tiep phan dang do, (3) doc thanh
@@ -1346,6 +1376,7 @@
       practiceLevel = target.levelId;
       selectLevel(target.levelId);
     });
+    veDauTrang(); // nut lon trong canh pho noi cung mot bai
   }
 
   // Muc tieu sao moi ngay tren the "Hoc tiep" (so sao lay tu su kien hw:stars cua widgets.js)

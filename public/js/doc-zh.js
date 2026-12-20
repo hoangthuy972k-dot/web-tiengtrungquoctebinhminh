@@ -54,7 +54,7 @@
     try { all = SS.getVoices() || []; } catch (e) { /* bo qua */ }
     return all.length > 0 && !dsGiong().length;
   }
-  function danhDauKhong() { kgTam = true; try { localStorage.setItem(KG_KEY, String(Date.now())); } catch (e) { /* bo qua */ } }
+  function danhDauKhong() { if (!kgTam && window.BaoLoi) window.BaoLoi.ghi('tieng', 'Máy không đọc được tiếng Trung, chuyển sang file giọng đọc', 'giọng đọc'); kgTam = true; try { localStorage.setItem(KG_KEY, String(Date.now())); } catch (e) { /* bo qua */ } }
   /* ---------- file am thanh tao san (giong Edge, 2026-12-15) cho tu / cau trong bai ----------
      /audio/tts/<2 ky tu dau>/<ma>.mp3 — ma = cyrb53(chu bo dau cau & khoang trang), giong het tools/tts-tao (scratch tao.js).
      Dung khi may khong co giong Trung va may chu khong doc thay. File khong co (chu ngoai bai) -> bao "chua nghe duoc". */
@@ -115,6 +115,7 @@
   function baoKhongNghe() {
     if (daBao || bat() || !document.body) return;
     daBao = true;
+    if (window.BaoLoi) window.BaoLoi.ghi('tieng', 'Em thấy dòng “chưa nghe được tiếng Trung”', 'giọng đọc');
     kgCss();
     var b = document.createElement('div');
     b.className = 'kg-bao'; b.setAttribute('role', 'status');

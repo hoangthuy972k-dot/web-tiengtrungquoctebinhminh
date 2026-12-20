@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="/css/admin-khoa-hoc.css">
 <link rel="stylesheet" href="/css/admin-de-on.css">
 <link rel="stylesheet" href="/css/admin-hoi-dap.css">
+<link rel="stylesheet" href="/css/admin-web.css">
 </head>
 <body class="admin-body">
 
@@ -55,6 +56,8 @@
     </div>
   </header>
 
+  <p class="aw-nhac" id="awNhac" hidden></p>
+
   <nav class="tr-tabs" role="tablist" aria-label="Báo cáo">
     <button type="button" class="tr-tab active" data-tab="students" role="tab" aria-selected="true">👩‍🎓 Học sinh</button>
     <button type="button" class="tr-tab" data-tab="nhac" role="tab" aria-selected="false">📣 Cần nhắc học <span class="gy-dem" id="nhTabDem" hidden>0</span></button>
@@ -69,6 +72,9 @@
     <button type="button" class="tr-tab" data-tab="qmk" role="tab" aria-selected="false">🔑 Quên mật khẩu <span class="gy-dem" id="qmkTabDem" hidden>0</span></button>
     <button type="button" class="tr-tab" data-tab="ntin" role="tab" aria-selected="false">🌾 Tin nhắn nông trại <span class="gy-dem" id="ntinTabDem" hidden>0</span></button>
     <button type="button" class="tr-tab" data-tab="giong" role="tab" aria-selected="false">🔊 Giọng đọc</button>
+    <button type="button" class="tr-tab" data-tab="lopco" role="tab" aria-selected="false">🎓 Lớp của cô</button>
+    <button type="button" class="tr-tab" data-tab="loi" role="tab" aria-selected="false">🛠 Lỗi học sinh gặp <span class="gy-dem" id="loiTabDem" hidden>0</span></button>
+    <button type="button" class="tr-tab" data-tab="sluu" role="tab" aria-selected="false">💾 Sao lưu <span class="gy-dem" id="sluuTabDem" hidden>!</span></button>
   </nav>
 
   <!-- Danh sach lop -->
@@ -166,6 +172,11 @@
 
   <!-- Giong doc tieng Trung cua ca web: Google (cu) / Azure neural, nghe thu, han muc thang, bo nho dem -->
   <div id="trGiong" hidden></div>
+
+  <!-- 2026-12-20 (admin-web.js): lop sap mo cho trang /lop-hoc · loi tren may hoc sinh · sao luu du lieu -->
+  <div id="trLopCo" hidden></div>
+  <div id="trLoi" hidden></div>
+  <div id="trSaoLuu" hidden></div>
 </div>
 
 <script src="/js/data.js"></script>
@@ -185,5 +196,6 @@
 <script src="/js/admin-de-on.js"></script>
 <script src="/js/admin-hoi-dap.js"></script>
 <script src="/js/admin-khoa-hoc.js"></script>
+<script src="/js/admin-web.js"></script>
 </body>
 </html>

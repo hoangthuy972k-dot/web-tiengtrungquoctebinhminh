@@ -131,3 +131,7 @@ html[data-theme="dark"] .xtd-cap-to { color: #f08a6e; }
 @media (prefers-reduced-motion: reduce) {
   .xtd-nut, .xtd-ve { transition: none; }
 }
+
+/* mời học lớp cùng cô (/lop-hoc) */
+.xtd-lop { display: flex; flex-direction: column; gap: 2px; margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: var(--xtd-vang-nhat); color: var(--xtd-chu); text-decoration: none; }
+.xtd-lop span { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }

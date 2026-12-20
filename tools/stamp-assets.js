@@ -34,6 +34,7 @@ const SHARED = [
   'js/widgets.js',
   'js/hsk5-extra.js',
   'js/theme.js',
+  'js/bao-loi.js',      // ghi loi tren may hoc sinh (loi-may.js)
   'css/luyen-viet.css',
   'js/luyen-viet.js',
   'js/ke-lai.js',

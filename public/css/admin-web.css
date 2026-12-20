@@ -1,0 +1,35 @@
+/* 3 tab lo cho trang web o /admin (admin-web.js): 🎓 Lớp của cô · 🛠 Lỗi học sinh gặp · 💾 Sao lưu */
+.aw-nhac { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 12px; padding: 10px 14px; border-radius: var(--radius-md); background: var(--color-amber-50, #fdf4e3); font-weight: 600; }
+.aw-nhac[hidden] { display: none; }
+.aw-cong-cu { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 12px 0; }
+.aw-cong-cu .btn, .aw-nhac .btn, .aw-chan .btn { min-height: 44px; }
+.aw-ds { display: grid; gap: 10px; }
+.aw-loi { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 16px; border-radius: var(--radius-md); background: var(--color-white); box-shadow: var(--shadow-sm); }
+.aw-loi-so { display: flex; flex-direction: column; align-items: center; padding: 8px 4px; border-radius: 12px; background: var(--color-gray-100); line-height: 1.2; }
+.aw-loi-so b { font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+.aw-loi.is-nang .aw-loi-so { background: var(--color-red-50); color: var(--color-red-700, #9b2c1d); }
+.aw-loi h3 { margin: 0 0 2px; font-size: 1rem; }
+.aw-loi p { margin: 0; overflow-wrap: anywhere; line-height: 1.5; }
+.aw-sl-tt { margin: 8px 0; padding: 12px 14px; border-radius: var(--radius-md); background: var(--color-green-50); }
+.aw-sl-tt.is-can { background: var(--color-amber-50, #fdf4e3); }
+.aw-tich { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; cursor: pointer; }
+.aw-tich input { width: 20px; height: 20px; }
+.aw-ghi { margin: 12px 0 0; padding-left: 20px; line-height: 1.6; max-width: 70ch; }
+.aw-h3 { margin: 24px 0 8px; font-size: 1.1rem; }
+.aw-the { min-width: 0; margin: 0 0 12px; padding: 12px 16px; border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); background: var(--color-white); }
+.aw-the legend { padding: 0 8px; font-weight: 700; }
+.aw-luoi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px 16px; }
+.aw-o { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.aw-o.is-rong { grid-column: 1 / -1; }
+.aw-o > span { font-size: .9rem; font-weight: 600; color: var(--color-gray-700, #4a4038); }
+.aw-o input, .aw-o select, .aw-o textarea { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--color-gray-300, #cfc6ba); border-radius: 10px; background: #fff; color: #2b2b2b; font: inherit; font-size: 16px; }
+.aw-o textarea { resize: vertical; line-height: 1.5; }
+.aw-o :focus-visible { outline: 2px solid var(--color-gold-500, #e9a23b); outline-offset: 1px; }
+.aw-chan { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; }
+.aw-luu { margin: 24px 0 0; padding-top: 16px; border-top: 1px solid var(--color-gray-200); }
+@media (max-width: 640px) {
+  .aw-loi { grid-template-columns: 56px minmax(0, 1fr); }
+  .aw-loi .btn { grid-column: 1 / -1; }
+}
+/* 16 tab: may tinh xuong hang de thay het, khoi keo ngang (dien thoai van vuot ngang) */
+@media (min-width: 768px) { .tr-tabs { flex-wrap: wrap; overflow-x: visible; row-gap: 0; } }

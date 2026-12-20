@@ -11,7 +11,23 @@
 .home-head.dt #homeDate { margin: 0; color: inherit; font-size: .88rem; font-weight: 600; text-shadow: none; }
 .home-head.dt h1 { color: inherit; padding-right: 46px; font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 800; line-height: 1.25; text-shadow: none; text-wrap: balance; }
 .home-head.dt .dt-cau { margin: 4px 0 0; max-width: 34em; color: inherit; font-size: 1rem; line-height: 1.5; text-shadow: none; }
-.dt-nut { margin-top: 10px; min-height: 46px; }
+
+/* ---------- nút lớn: việc học quan trọng nhất lúc này ---------- */
+.dt-viec-khu { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; margin: 12px 0 4px; }
+.dt-viec {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 14px 12px 16px; text-align: left; text-decoration: none; cursor: pointer; font: inherit;
+  border: 3px solid #2b1d3a; border-radius: 18px; background: #b92f22; color: #fff; box-shadow: 0 5px 0 #2b1d3a; transition: transform .12s ease, box-shadow .12s ease;
+}
+.dt-viec:active { transform: translateY(4px); box-shadow: 0 1px 0 #2b1d3a; }
+.dt-viec:focus-visible, .dt-viec-phu:focus-visible { outline: 3px solid #ffc83d; outline-offset: 3px; }
+.dt-viec-chu { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.dt-viec small { font-size: .88rem; font-weight: 600; line-height: 1.4; color: #ffe9dc; }
+.dt-viec b { font-size: 1.15rem; font-weight: 800; line-height: 1.3; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.home-head.dt .dt-viec b .hanzi { color: inherit; font-weight: 700; white-space: nowrap; }
+.dt-viec-thanh { display: block; height: 6px; margin-top: 6px; border-radius: 99px; background: rgba(43, 29, 58, .45); overflow: hidden; }
+.dt-viec-thanh i { display: block; height: 100%; border-radius: inherit; background: #ffc83d; }
+.dt-viec-mui { flex: none; width: 38px; height: 38px; padding: 7px; border-radius: 50%; background: #ffc83d; fill: none; stroke: #2b1d3a; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.dt-viec-phu { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; font-size: .95rem; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 
 /* ---------- cảnh ---------- */
 .dt-nen { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
@@ -69,7 +85,8 @@
 .dt-gau { width: 86px; height: 86px; margin-bottom: 2px; }
 
 /* ---------- đang chờ em ---------- */
-.home-today > .dt-cho { order: 2; }
+.home-today > .dt-cho { order: 5; }
+#home.da-hoc .home-today > .dt-cho { order: 0; }
 .dt-cho h2 { margin: 4px 0 8px; font-size: 1.15rem; font-weight: 800; color: var(--fg-gray-900); }
 .dt-o-hang { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .dt-o-hang.so-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -90,6 +107,9 @@
 
 /* ---------- bớt chỗ trùng khi đã có đầu trang mới ---------- */
 #home.co-dt .dash-streak-main, #home.co-dt .dash-streak-days, #home.co-dt #streakNudge, #home.co-dt #comebackCard { display: none; }
+/* nút lớn trong cảnh phố đã nói đúng bài đang học → không lặp lại thẻ đỏ và mục "Học bài mới" */
+#home.co-dt #homeToday #homeResume.resume-top { display: none !important; }
+#home.co-dt .ohn-card.is-moi .ohn-blocks, #home.co-dt .ohn-card.is-moi .ohn-card-act { display: none; }
 /* bài cô giao đã nằm ngay trên, thẻ ôn không nhắc lại */
 #home.co-dt .home-today:has(> .assign-card.co-viec) .ohn-card:not(.is-moi) .ohn-giao { display: none; }
 /* mỗi thẻ một nút đỏ: "Làm bài" là chính, "Khóa học của tôi" viền đỏ */
@@ -100,6 +120,9 @@
   .home-head.dt { padding: 22px 28px 0; min-height: 236px; }
   .home-head.dt .dt-cau { font-size: 1.05rem; max-width: 46%; }
   .home-head.dt h1 { max-width: 46%; }
+  .dt-viec-khu { width: min(46%, 440px); margin: 12px 0 0; }
+  .dt-nha-trai { display: none; } /* chỗ này là nút học */
+  .dt-dat { min-height: 66px; }
   .dt-day { position: absolute; right: 0; top: 0; left: 48%; margin: 0; padding: 0 22px; }
   .dt-den { width: 46px; }
   .dt-den svg { width: 42px; height: 55px; }
@@ -115,7 +138,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .dt-den svg, .dt-den.is-nay svg, .dt-o-ve, .dt-o.is-cho .dt-o-ve { animation: none !important; }
-  .dt-o { transition: none; }
+  .dt-o, .dt-viec { transition: none; }
 }
 /* điện thoại: còn bài cô giao thì thẻ lớp đứng trên "Tiếp tục học" (luật cũ trong home-today.css bị style.css đè) */
 @media (max-width: 1023px) { #home .home-today > .assign-card.co-viec { order: -1; } }
@@ -130,3 +153,7 @@
 }
 /* khách lần đầu: thẻ giới thiệu lên trước, chưa cần kế hoạch ôn (chưa học gì để ôn) */
 #home:not(.co-dt):has(> .welcome:not([hidden])) > .home-today { display: none; }
+
+@media (min-width: 1024px) {
+  #home.co-dt .home-today > #ohnCard { grid-column: 1 / -1; grid-row: auto; }
+}

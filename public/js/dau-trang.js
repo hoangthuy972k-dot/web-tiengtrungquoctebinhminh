@@ -1,13 +1,14 @@
 /* Đầu trang chủ của học sinh đã học (2026-12-19, cô giáo: "thiết kế sao cho hấp dẫn, người học muốn quay lại học").
    1) Cảnh phố nhỏ đổi theo giờ (sáng / chiều / tối) + dây 7 đèn lồng = 7 ngày trong tuần: học ngày nào đèn ngày đó sáng.
       Câu dưới lời chào luôn nói đúng tình trạng của em: còn mấy ngày tới mốc, hôm nay xong rồi thì mai có gì, nghỉ lâu thì mời ôn 3 phút.
-   2) "Đang chờ em": rương quà, giải đấu tuần, truyện kỳ mới / câu hôm nay — số liệu thật từ máy chủ, chỉ khi đã đăng nhập.
+      Nút lớn trong cảnh (d.viec, 2026-12-20): việc học quan trọng nhất lúc này luôn thấy ngay khi mở web — thay thẻ đỏ "Tiếp tục học".
+   2) "Đang chờ em" (chưa học: nằm dưới các thẻ học; học rồi: lên ngay dưới cảnh phố): rương quà, giải đấu tuần, truyện kỳ mới / câu hôm nay — số liệu thật từ máy chủ, chỉ khi đã đăng nhập.
    Khách chưa học gì: giữ lời chào cũ + thẻ giới thiệu. app.js gọi DauTrang.ve(d) mỗi khi vẽ lại chuỗi ngày / lời chào. */
 (function () {
   'use strict';
   var KHOA_SANG = 'hyv_den_sang';           // ngày đã xem đèn hôm nay sáng lên (chỉ diễn 1 lần / ngày)
   var THU = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
-  var khoaCu = '', khoCho = null, luc = 0, dangTai = false, uidCho = '';
+  var khoaCu = '', khoCho = null, luc = 0, dangTai = false, uidCho = '', viecNay = null, daHocNay = false;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
@@ -27,7 +28,7 @@
     may(655, 58, .8) + may(330, 92, .8) +
     '<path class="dt-nui-xa" d="M0 190 Q90 130 190 172 T390 160 T590 170 T800 140 V260 H0Z"/>' +
     '<path class="dt-nui-gan" d="M0 214 Q130 178 280 206 T560 200 T800 196 V260 H0Z"/>' +
-    nha(392, 168, .58, '#f4d9b8', '#8a5a9a') + nha(308, 162, .66, '#fff3dc', '#3f7f78') + nha(622, 176, .58, '#fbe6c8', '#c8553a') +
+    '<g class="dt-nha-trai">' + nha(392, 168, .58, '#f4d9b8', '#8a5a9a') + nha(308, 162, .66, '#fff3dc', '#3f7f78') + '</g>' + nha(622, 176, .58, '#fbe6c8', '#c8553a') +
     '<path class="dt-duong" d="M0 226 Q200 216 400 224 T800 220 V260 H0Z" stroke="#2b1d3a" stroke-width="3"/></svg>';
 
   var TROI = '<svg class="dt-troi" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="23" stroke="#2b1d3a" stroke-width="3"/><g class="dt-ho"><circle cx="22" cy="24" r="4"/><circle cx="37" cy="36" r="5.5"/><circle cx="36" cy="18" r="2.5"/></g></svg>';
@@ -44,8 +45,7 @@
   /* ---------------- câu dẫn ---------------- */
   function cauDan(d) {
     var n = d.streak;
-    if (d.vang >= 3 && !d.coOn) return { t: 'Vui quá, em quay lại rồi! Mình học tiếp từng chút một nhé.', nut: 'Học tiếp' };
-    if (d.vang >= 3) return { t: 'Vui quá, em quay lại rồi! Ôn 3 phút là nhớ lại bài cũ ngay.', nut: 'Ôn nhanh 3 phút' };
+    if (d.vang >= 3) return { t: 'Vui quá, em quay lại rồi! ' + (d.coOn ? 'Ôn 3 phút là nhớ lại bài cũ ngay.' : 'Mình học tiếp từng chút một nhé.') };
     if (d.hocHomNay) {
       if (d.maiOn) return { t: 'Đèn hôm nay sáng rồi. Ngày mai có <b>' + d.maiOn + ' từ</b> chờ em ôn lại.' };
       return { t: 'Đèn hôm nay sáng rồi. Hẹn em ngày mai nhé!' };
@@ -54,6 +54,18 @@
     var dau = d.gio >= 18 ? 'Tối nay học' : 'Hôm nay học';
     if (d.moc && d.moc - n === 1) return { t: dau + ' là em tròn <b>' + d.moc + ' ngày</b> liền!' };
     return { t: dau + ' để thắp đèn <b>ngày thứ ' + (n + 1) + '</b>' + (d.moc ? ', còn ' + (d.moc - n) + ' ngày tới mốc ' + d.moc + '.' : '.') };
+  }
+
+  function htmlViec(ds) {
+    var v = ds && ds[0], p = ds && ds[1];
+    if (!v) return '';
+    var the = v.href ? 'a' : 'button', dem = function (x) { return x.dem === 'go' || x.dem === 'levels' ? ' data-resume="' + x.dem + '"' : x.dem === 'giao' ? ' data-viec-giao' : ''; };
+    return '<div data-dt class="dt-viec-khu">' +
+      '<' + the + ' class="dt-viec" data-viec="0"' + dem(v) + (v.href ? ' href="' + esc(v.href) + '"' : ' type="button"') + '>' +
+        '<span class="dt-viec-chu"><small>' + esc(v.nhan) + '</small><b>' + esc(v.ten) + (v.zh ? ' <span class="hanzi" lang="zh-CN">' + esc(v.zh) + '</span>' : '') + '</b><small>' + esc(v.phu) + '</small>' +
+          (v.pct ? '<span class="dt-viec-thanh" role="img" aria-label="Đã xong ' + v.pct + '% bài này"><i style="width:' + v.pct + '%"></i></span>' : '') + '</span>' +
+        '<svg class="dt-viec-mui" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></' + the + '>' +
+      (p ? (p.href ? '<a class="dt-viec-phu" href="' + esc(p.href) + '">' : '<button type="button" class="dt-viec-phu" data-viec="1"' + dem(p) + '>') + esc(p.chu) + (p.href ? '</a>' : '</button>') : '') + '</div>';
   }
 
   function ve(d) {
@@ -67,8 +79,10 @@
       return false;
     }
     document.getElementById('home').classList.add('co-dt');
+    document.getElementById('home').classList.toggle('da-hoc', !!d.hocHomNay);
+    viecNay = d.viec;
     var buoi = d.gio >= 5 && d.gio < 11 ? 'sang' : d.gio >= 11 && d.gio < 18 ? 'chieu' : 'toi';
-    var khoa = JSON.stringify([buoi, d.tuan, d.streak, d.hocHomNay, d.vang, d.coOn, d.maiOn, d.moc, d.coNgay, d.tongNgay, d.sanSang, d.gio >= 18]);
+    var khoa = JSON.stringify([buoi, d.tuan, d.streak, d.hocHomNay, d.vang, d.coOn, d.maiOn, d.moc, d.coNgay, d.tongNgay, d.sanSang, d.gio >= 18, (d.viec || []).map(function (x) { return [x.nhan, x.ten, x.phu, x.pct, x.chu, x.href]; })]);
     if (khoa !== khoaCu || !head.querySelector('[data-dt]')) {
       khoaCu = khoa;
       Array.prototype.forEach.call(head.querySelectorAll('[data-dt]'), function (e) { e.remove(); });
@@ -80,7 +94,7 @@
       head.insertAdjacentHTML('afterbegin', '<div data-dt class="dt-nen">' + CANH + TROI + '</div>');
       head.insertAdjacentHTML('beforeend',
         '<p data-dt class="dt-cau">' + c.t + '</p>' +
-        (c.nut ? '<button data-dt type="button" class="btn btn-primary dt-nut">' + c.nut + '</button>' : '') +
+        htmlViec(d.viec) +
         '<div data-dt class="dt-day" role="img" aria-label="Tuần này em đã học ' + soSang + ' ngày">' +
           '<svg class="dt-soi" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2Q50 26 100 2" vector-effect="non-scaling-stroke"/></svg>' +
           d.tuan.map(function (x, i) {
@@ -90,8 +104,9 @@
           (d.streak ? '<p class="dt-bang"><b>' + d.streak + '</b><span>ngày học<br>liên tiếp</span></p>'
             : d.tongNgay ? '<p class="dt-bang"><b>' + d.tongNgay + '</b><span>ngày em<br>đã học</span></p>' : '<span></span>') +
           '<img class="dt-gau" src="/images/farm/pet-gautruc-' + gau + '.svg" alt="" width="92" height="92" draggable="false"></div>');
-      var nut = head.querySelector('.dt-nut');
-      if (nut) nut.addEventListener('click', d.onNhanh);
+      Array.prototype.forEach.call(head.querySelectorAll('[data-viec]'), function (b) {
+        b.addEventListener('click', function () { var x = viecNay && viecNay[+b.getAttribute('data-viec')]; if (x && x.chay) x.chay(); });
+      });
     }
     veCho(d.token ? d : null);
     return true;
@@ -107,7 +122,7 @@
   function o(url, ve, ten, chu, cho) {
     return '<a class="dt-o' + (cho ? ' is-cho' : '') + '" href="' + url + '"><span class="dt-o-ve">' + VE[ve] + '</span><b>' + ten + '</b><small>' + chu + '</small></a>';
   }
-  function htmlCho(k) {
+  function htmlCho(k, daHoc) {
     var h = [], v = k.vh, g = k.gd, t = (k.ky && k.ky.moi) || [], m = k.mn;
     if (v && v.ruong) {
       var tong = (v.nv || []).length;
@@ -119,7 +134,7 @@
       : 'Hạng ' + g.hang + '/' + g.soNguoi + (g.canLen > 0 ? ', thêm ' + g.canLen + ' sao để lên' : ', đang giữ chỗ lên')));
     if (t.length) h.push(o('/truyen', 'truyen', 'Truyện mới', 'Kỳ ' + (Number(t[0].ky) || 1) + ' đã ra', true));
     else if (m && m.chuoi) h.push(o('/moi-ngay', 'cau', 'Câu mới', m.buoc === 'xong' ? 'Xong, mai có câu mới' : m.chuoi.hienTai ? 'Giữ chuỗi ' + m.chuoi.hienTai + ' ngày' : 'Nghe, nói, viết'));
-    return h.length > 1 ? '<h2 id="dtChoT">Đang chờ em</h2><div class="dt-o-hang so-' + h.length + '">' + h.join('') + '</div>' : '';
+    return h.length > 1 ? '<h2 id="dtChoT">' + (daHoc ? 'Học rồi, giờ chơi thôi!' : 'Học xong thì chơi') + '</h2><div class="dt-o-hang so-' + h.length + '">' + h.join('') + '</div>' : '';
   }
   function dat(html) {
     var box = document.getElementById('dtCho'), khu = document.getElementById('homeToday');
@@ -135,7 +150,8 @@
   function veCho(d) {
     if (!d) { uidCho = ''; khoCho = null; luc = 0; dat(''); return; }
     if (uidCho !== d.uid) { uidCho = d.uid; khoCho = null; luc = 0; dat(''); }
-    if (khoCho) dat(htmlCho(khoCho));
+    daHocNay = !!d.hocHomNay;
+    if (khoCho) dat(htmlCho(khoCho, daHocNay));
     var home = document.getElementById('home');
     if (dangTai || home.hidden || Date.now() - luc < 60000) return;
     dangTai = true;
@@ -147,7 +163,7 @@
       dangTai = false; luc = Date.now();
       if (cua !== uidCho) { luc = 0; return; }
       khoCho = { vh: r[0], gd: r[1], ky: r[2], mn: r[3] };
-      dat(htmlCho(khoCho));
+      dat(htmlCho(khoCho, daHocNay));
     });
   }
 

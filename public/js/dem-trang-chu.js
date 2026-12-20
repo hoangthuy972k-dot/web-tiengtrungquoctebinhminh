@@ -29,7 +29,7 @@
     ['[data-resume="levels"]', 'tc-chonbai'],
     ['[data-ohn="go"]', 'tc-on-batdau'],
     ['[data-ohn="moi"]', 'tc-on-moi'],
-    ['.assign-go, .khh-go', 'tc-baitap'],
+    ['.assign-go, .khh-go, [data-viec-giao]', 'tc-baitap'],
     ['#navHomNay', 'tc-nav-on'],
     ['#navKhoaHoc', 'tc-nav-kh'],
     ['#levelsSubmenu [data-cap]', 'tc-nav-capdo'],

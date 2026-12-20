@@ -198,9 +198,22 @@
         '<a class="xtd-nut" href="' + lienKetBai(goi.cap, goi.bai) + '">Bắt đầu học <span aria-hidden="true">▶</span></a>' +
         '<button type="button" class="xtd-phu" data-x="lam-lai">Làm lại</button>' +
         '<p class="xtd-chu-y">Đây chỉ là gợi ý nhanh dựa trên từ vựng. Em đang học trên lớp thì theo cấp cô giao nhé.</p>' +
+        '<div id="xtdLop"></div>' +
       '</div>';
+    moiLop(goi.cap);
     the.querySelector('.xtd-tieu').focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Goi y hoc lop cung co: co lop dung cap dang mo (admin "🎓 Lớp của cô") thi ghi ro lop do
+  function moiLop(cap) {
+    fetch('/api/lop-hoc').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      var o = document.getElementById('xtdLop');
+      if (!d || !o) return;
+      var mo = d.lop.filter(function (l) { return !l.daMo; }), l = mo.filter(function (x) { return x.cap === cap; })[0], p = l && l.khaiGiang ? l.khaiGiang.split('-') : null;
+      o.innerHTML = '<a class="xtd-lop" href="/lop-hoc?cap=' + esc(cap) + '"><b>' + (l ? 'Lớp đúng cấp của em sắp mở: ' + esc(l.ten) : 'Muốn học lớp cùng cô Hoàng Thùy?') + '</b><span>' +
+        (l ? (p ? 'Khai giảng ' + Number(p[2]) + '/' + Number(p[1]) + (l.lich ? ' · ' : '') : '') + esc(l.lich) : mo.length ? 'Xem các lớp sắp khai giảng' : 'Nhắn cô để được xếp lớp hợp trình độ') + ' →</span></a>';
+    }).catch(function () { /* khong co cung duoc */ });
   }
 
   the.addEventListener('click', function (e) {

@@ -1,0 +1,40 @@
+/* /lop-hoc — Lớp học cùng cô. Cùng kiểu thẻ viền đậm, giấy kem với /xep-trinh-do. */
+:root { --vien: #2b1d3a; --nen: #fbf3e4; --giay: #fffdf8; --chu: #2b1d3a; --phu: #6b5d6e; --do: #b92f22; --vang: #ffc83d; --o: #eadbc6; }
+html[data-theme="dark"] { --vien: #120d17; --nen: #1d1824; --giay: #2b2433; --chu: #f5ecdf; --phu: #c9bcae; --o: #4a403a; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+.lh { margin: 0; min-height: 100vh; padding: 14px 16px calc(96px + env(safe-area-inset-bottom)); background: var(--nen); color: var(--chu); font-family: 'Be Vietnam Pro', 'Noto Serif SC', sans-serif; line-height: 1.6; }
+.lh-khung, .lh-ve { max-width: 860px; }
+.lh-khung { margin: 14px auto 0; }
+.lh-ve { display: flex; align-items: center; gap: 6px; width: max-content; min-height: 44px; color: inherit; font-weight: 700; text-decoration: none; }
+@media (min-width: 892px) { .lh-ve { margin-left: calc((100vw - 860px) / 2 - 16px); } }
+.lh h1 { margin: 2px 0 6px; font-size: clamp(1.6rem, 5.4vw, 2.4rem); font-weight: 800; line-height: 1.2; text-wrap: balance; }
+.lh h2 { margin: 32px 0 12px; font-size: 1.35rem; font-weight: 800; }
+.lh-dau { padding: 22px 22px 24px; border: 3px solid var(--vien); border-radius: 24px; background: var(--do); color: #fff; box-shadow: 0 6px 0 var(--vien); }
+.lh-zh { margin: 0; font-family: 'Noto Serif SC', serif; font-size: 1.15rem; font-weight: 700; color: #ffe1a0; letter-spacing: .08em; }
+.lh-gioi, .lh-loi { margin: 0 0 8px; font-size: 1.04rem; max-width: 60ch; }
+.lh-loi, .lh-mota { white-space: pre-line; }
+.lh-nut-hang { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.lh-nut { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 8px 22px; border: 3px solid var(--vien); border-radius: 16px; background: var(--vang); color: #2b1d3a; font: inherit; font-weight: 800; text-decoration: none; cursor: pointer; box-shadow: 0 4px 0 var(--vien); }
+.lh-nut.is-phu { background: #fffdf8; }
+.lh-nut:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--vien); }
+.lh-nut:focus-visible, .lh-ve:focus-visible { outline: 3px solid #e9a23b; outline-offset: 3px; }
+#lhLop { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+.lh-the { display: flex; flex-direction: column; padding: 18px 20px 20px; border: 3px solid var(--vien); border-radius: 20px; background: var(--giay); }
+.lh-the.is-hop { box-shadow: 0 0 0 4px var(--vang); }
+.lh-nhan { align-self: flex-start; margin: 0 0 8px; padding: 2px 12px; border-radius: 99px; background: var(--vang); color: #2b1d3a; font-size: .88rem; font-weight: 700; }
+.lh-the h3 { margin: 0 0 10px; font-size: 1.25rem; font-weight: 800; line-height: 1.3; }
+.lh-the dl { margin: 0 0 12px; display: grid; gap: 6px; }
+.lh-the dl div { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 10px; }
+.lh-the dt { color: var(--phu); }
+.lh-the dd { margin: 0; font-weight: 700; }
+.lh-mota { margin: 0 0 14px; }
+.lh-the .lh-nut { margin-top: auto; }
+.lh-tb { margin: 10px 0 0; font-size: .95rem; color: var(--phu); }
+.lh-tb:empty { display: none; }
+.lh-cho { margin: 0; padding: 18px 20px; border: 2px dashed var(--o); border-radius: 18px; color: var(--phu); grid-column: 1 / -1; }
+.lh-cn { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+.lh-cn figure { margin: 0; padding: 18px 20px; border-radius: 18px; background: var(--giay); border: 2px solid var(--o); }
+.lh-cn blockquote { margin: 0 0 10px; white-space: pre-line; }
+.lh-cn figcaption { color: var(--phu); font-size: .95rem; }
+.lh-tu p { margin: 0 0 14px; max-width: 60ch; }

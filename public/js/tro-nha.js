@@ -356,6 +356,8 @@
     var pt = kq.tong ? kq.dung / kq.tong : 0;
     var sao = kq.thang === false ? (pt >= 0.6 ? 1 : 0) : pt >= 0.9 ? 3 : pt >= 0.7 ? 2 : pt >= 0.4 ? 1 : 0;
     if (kq.thang === true && sao < 2) sao = 2;
+    // tro tinh gio, lam duoc bao nhieu cau thi tinh bay nhieu: trung 1–2 cau roi het gio chua duoc 2–3 sao
+    if (/^(chemqua|doantau)$/.test(key) && kq.dung < SO_CAU_NGAY_HOC) sao = Math.min(sao, 1);
     var kl = kyLuc(key, kq.diem);
     var tinhNgay = ghiNgayHoc(kq);
     var b = tao('div', 'tn-ketqua');
@@ -375,6 +377,7 @@
     b.appendChild(nut);
     var soXep = window.NhoTu ? window.NhoTu.hetVan(kq.saiDs) : 0;
     if (kq.saiDs && kq.saiDs.length) {
+      kq.saiDs = kq.saiDs.filter(function (v, i, ds) { return ds.map(function (x) { return x.zh; }).indexOf(v.zh) === i; }); // 1 tu sai nhieu lan: ke 1 dong
       var on = tao('div', 'tn-kq-on', '<b>Ôn lại các từ em làm sai:</b>' + kq.saiDs.slice(0, 8).map(function (v) {
         return '<span><em>' + esc(v.zh) + '</em> · ' + esc(v.vn) + '</span>';
       }).join('') + (soXep ? '<p class="tn-kq-lich">📅 Đã xếp <b>' + soXep + ' từ</b> vào lịch ôn ngày mai. Ván sau em cũng sẽ gặp lại.</p>' : ''));
@@ -386,8 +389,10 @@
       window.SaoGame.batDauVan();
     }
     sk.san.appendChild(b);
+    // San choi /game: ghi sao man, nut man tiep theo, gui ky luc len tai khoan (game-hub.js)
+    if (window.TroNha.sauVan) window.TroNha.sauVan({ key: key, diem: kq.diem, sao: sao, hop: b, nut: nut });
     if (sao >= 2) keuThang();
-    setTimeout(function () { try { nut.focus(); } catch (e) { /* */ } }, 50);
+    setTimeout(function () { try { (b.querySelector('.tn-nut-chinh') || nut).focus(); } catch (e) { /* */ } }, 50);
   }
 
   /* ---------------- man gioi thieu truoc khi choi ----------------

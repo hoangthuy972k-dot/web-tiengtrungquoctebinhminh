@@ -327,7 +327,7 @@
   // Cac khoa luu tien do RIENG cua nguoi dang hoc — xoa khi dang xuat
   var KHOA_TIEN_DO = ['hyv_visited_lessons', 'hyv_study_days', 'hyv_lesson_scores', 'hyv_review_wrong_words', 'hyv_srs',
     'hyv_daily_tasks', 'hyv_day_sec', 'hyv_last_lesson', 'hyv_resume', 'hyv_quick_review', 'hyv_wb_answers', 'hyv_khoi_dong', 'hyv_level_pick',
-    'hyv_srs_gram', 'hyv_badges', 'hyv_comeback', 'hyv_ohn', 'hyv_cau_sai', 'hyv_so_tu', 'hyv_muc_tieu'];
+    'hyv_srs_gram', 'hyv_badges', 'hyv_comeback', 'hyv_ohn', 'hyv_cau_sai', 'hyv_so_tu', 'hyv_muc_tieu', 'hyv_tn_man'];
   function xoaTienDoTrenMay() {
     KHOA_TIEN_DO.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) { /* bo qua */ } });
     // Ky luc tung tro o San choi chu Han (/game): hyv_tn_kl_<tro>

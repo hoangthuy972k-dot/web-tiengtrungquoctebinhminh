@@ -1,0 +1,72 @@
+/* Man choi 3 sao + xep hang lop cua San choi (/game) — 2026-12-20 */
+.gh-game-nhan { display: flex; flex-wrap: wrap; gap: 6px; }
+.gh-game-sao { padding: 4px 10px; border-radius: 999px; background: var(--color-gray-100, #f3efe9); color: var(--color-text-muted); font-size: 0.85rem; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gh-game-sao.co { background: #fff3d6; color: var(--fg-gold-700, #8a5a0f); }
+
+/* ---------- sao ---------- */
+.gh-sao { display: inline-flex; gap: 1px; line-height: 1; }
+.gh-sao i { font-style: normal; color: #d8cfc4; }
+.gh-sao i.on { color: #e09a12; }
+
+/* ---------- ban do man ---------- */
+.gh-bd { width: 100%; max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.gh-bd-dau { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.gh-bd-tong { margin: 0; flex: 1 1 200px; font-size: 1rem; color: var(--fg-gray-700, var(--color-gray-700)); }
+.gh-bd-tong b { font-size: 1.3rem; color: var(--fg-gold-700, #8a5a0f); font-variant-numeric: tabular-nums; }
+.gh-bd-dau .gh-mini { min-height: 48px; }
+.gh-bd-luat, .gh-bd-chu { margin: 0; flex-basis: 100%; font-size: 0.92rem; line-height: 1.5; color: var(--color-text-muted); }
+.gh-bd-chu a { color: var(--fg-red-600, #a82d24); font-weight: 700; }
+.gh-bd-chu i.gh-man { display: inline-block; width: 20px; height: 20px; min-height: 0; padding: 0; border-radius: 6px; vertical-align: -4px; margin-right: 4px; }
+.gh-chang-ds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 14px; }
+.gh-chang { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; align-content: start; padding: 10px; border-radius: 18px; background: var(--color-gray-50, #fbf7f0); border: 1px solid var(--color-gray-200); }
+.gh-man {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 64px; padding: 8px 2px;
+  font: inherit; cursor: pointer; border: 2px solid #efd9a6; border-radius: 14px; background: #fff; color: var(--color-gray-900);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+.gh-man b { font-size: 1.25rem; font-weight: 800; line-height: 1; }
+.gh-man .gh-sao { font-size: 0.9rem; }
+button.gh-man:hover { transform: translateY(-2px); border-color: var(--color-gold-500); }
+.gh-man:focus-visible { outline: 3px solid var(--color-gold-500); outline-offset: 2px; }
+.gh-man.la { border: 2px dashed var(--color-gray-300); background: transparent; }
+.gh-man.la b { color: var(--fg-gray-700, var(--color-gray-600)); font-weight: 700; }
+.gh-man.du { background: #fff3d6; border: 2px solid #e6b44c; }
+.gh-man.tiep { border: 3px solid var(--color-red-600); background: #fff; }
+.gh-man-on { grid-column: 1 / -1; flex-direction: row; gap: 12px; min-height: 48px; }
+.gh-man-on b { font-size: 1rem; }
+
+/* ---------- xep hang lop ---------- */
+.gh-hang-lop[hidden] { display: none; }
+.gh-hang-lop details { border: 1px solid var(--color-gray-200); border-radius: 16px; background: rgba(255, 253, 249, 0.95); }
+.gh-hang-lop summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 8px 16px; cursor: pointer; list-style: none; font-size: 0.98rem; font-weight: 700; color: var(--fg-gray-800, var(--color-gray-700)); }
+.gh-hang-lop summary::-webkit-details-marker { display: none; }
+.gh-hang-lop summary b { flex: none; color: var(--fg-red-600, #a82d24); }
+.gh-hang-lop summary b::after { content: ' ▾'; }
+.gh-hang-lop details[open] summary b::after { content: ' ▴'; }
+.gh-hang-lop summary:focus-visible { outline: 3px solid var(--color-gold-500); outline-offset: 2px; border-radius: 16px; }
+.gh-hang-lop ol { list-style: none; margin: 0; padding: 0 10px 8px; display: flex; flex-direction: column; gap: 4px; }
+.gh-hang-lop li { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 4px 10px; border-radius: 10px; font-size: 1rem; }
+.gh-hang-lop li.la { background: #fff3d6; font-weight: 700; }
+.gh-hang-lop li.cach { margin-top: 8px; }
+.gh-hang-lop .h { flex: none; width: 28px; text-align: center; font-weight: 800; color: var(--fg-gold-700, #8a5a0f); }
+.gh-hang-lop .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gh-hang-lop .s { flex: none; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--fg-gold-700, #8a5a0f); }
+.gh-hang-lop p { margin: 0; padding: 0 20px 10px; font-size: 0.95rem; line-height: 1.5; }
+.gh-hang-lop p.nho { font-size: 0.86rem; color: var(--color-text-muted); }
+
+/* ---------- man ket qua ---------- */
+.gh-kq-man { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 6px; }
+.gh-kq-man p { margin: 0; font-weight: 700; text-align: center; color: var(--fg-gray-800, #4a3e3d); }
+.gh-kq-man p b { color: var(--fg-gold-700, #8a5a0f); }
+.gh-kq-man small { display: block; margin-top: 2px; font-size: 0.9rem; font-weight: 600; color: var(--color-text-muted); }
+.gh-kq-nut { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.gh-kq-nut .tn-nut { margin: 0; }
+
+@media (max-width: 640px) {
+  .gh-game-sao { font-size: 0.8rem; padding: 3px 8px; }
+  .gh-bd { gap: 12px; }
+  .gh-bd-dau .gh-choi-to { flex: 1; padding: 10px 12px; white-space: nowrap; }
+  .gh-bd-tong { flex-basis: 100%; }
+  .gh-chang { gap: 6px; padding: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .gh-man { transition: none; } }

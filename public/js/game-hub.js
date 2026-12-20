@@ -23,7 +23,9 @@
     phien: null,      // phien choi dang mo
     tro: '',          // tro choi gan nhat (nut Choi ngay)
     goiY: '',         // tro dang hien o the Choi ngay
-    loc: ''           // nhom dang loc ('' = tat ca)
+    loc: '',          // nhom dang loc ('' = tat ca)
+    man: null,        // man dang choi (null = choi tron)
+    banDo: false      // dang xem ban do man cua state.tro
   };
 
   /* ---------------- nho lua chon ---------------- */
@@ -196,8 +198,9 @@
     return function (url) { return !!(mo[url] || diem[url] || !cap || cap === state.level); };
   }
   function napDaChon() {
-    var urls = state.lessons.filter(function (l) { return state.picked[l.url]; })
-      .map(function (l) { return l.url; });
+    return napTuBai(state.lessons.filter(function (l) { return state.picked[l.url]; }).map(function (l) { return l.url; }));
+  }
+  function napTuBai(urls) {
     return Promise.all(urls.map(napBai)).then(function (phan) {
       var ra = [], thay = {}, duocThem = baiVaoLichOn();
       phan.forEach(function (ds) {
@@ -384,7 +387,8 @@
         : '<span class="gh-game-emoji">' + g.emoji + '</span>';
       // Ky luc ca nhan cua tro nay (tro-nha.js luu khi ket thuc van)
       var kl = window.TroNha && window.TroNha.docKyLuc ? window.TroNha.docKyLuc(g.key) : 0;
-      return '<button type="button" class="gh-game" data-game="' + g.key + '"' + (soBai ? '' : ' disabled') + '>' +
+      var man = coMan(g.key) && window.ManChoi ? { co: window.ManChoi.tong(g.key, state.level), max: cacMan().length * 3 } : null;
+      return '<button type="button" class="gh-game" data-game="' + g.key + '"' + (soBai || man ? '' : ' disabled') + '>' +
         '<span class="gh-game-tranh' + (coTranh ? ' co-tranh' : '') + '" style="--nen:' + (g.nen || '') + '">' +
           (coTranh ? '' : '<span class="gh-game-chu" aria-hidden="true">' + (g.chu || '') + '</span>') +
           hinh +
@@ -393,17 +397,18 @@
           '<span class="gh-game-ten">' + g.ten + '</span>' +
           '<span class="gh-game-mo">' + moTa + '</span>' +
           '<span class="gh-game-chan">' +
-            '<span class="gh-game-kl' + (kl > 0 ? ' has-kl' : '') + '">' + (kl > 0 ? '🏆 Kỷ lục <b>' + kl + '</b>' : '✨ Chưa chơi') + '</span>' +
-            '<span class="gh-game-choi" aria-hidden="true">Chơi ngay ▶</span>' +
+            '<span class="gh-game-nhan">' + (man ? '<span class="gh-game-sao' + (man.co ? ' co' : '') + '" aria-label="' + man.co + ' trên ' + man.max + ' sao màn">★ ' + man.co + '/' + man.max + '</span>' : '') +
+            (kl > 0 || !man ? '<span class="gh-game-kl' + (kl > 0 ? ' has-kl' : '') + '">' + (kl > 0 ? (man ? '<span aria-label="Kỷ lục">🏆</span> <b>' : '🏆 Kỷ lục <b>') + kl + '</b>' : '✨ Chưa chơi') + '</span>' : '') + '</span>' +
+            '<span class="gh-game-choi" aria-hidden="true">' + (man ? 'Chọn màn ▶' : 'Chơi ngay ▶') + '</span>' +
           '</span>' +
         '</span>' +
       '</button>';
     }
     if (!soBai) {
-      wrap.insertAdjacentHTML('afterbegin', '<p class="gh-nhac">Chọn ít nhất một bài ở trên rồi mới chơi được.</p>');
+      wrap.insertAdjacentHTML('afterbegin', '<p class="gh-nhac">Chưa chọn bài nào ở trên: em vẫn chơi được các trò có chia màn (★).</p>');
     }
     $all('.gh-game[data-game]', wrap).forEach(function (b) {
-      b.addEventListener('click', function () { batDau(b.getAttribute('data-game')); });
+      b.addEventListener('click', function () { cuonCu = window.pageYOffset || 0; vaoTro(b.getAttribute('data-game')); });
     });
     // Tranh loi tai (mang yeu) thi ve lai emoji tren nen mau
     $all('.gh-game-anh', wrap).forEach(function (img) {
@@ -432,17 +437,15 @@
 
   /* ---------------- vao choi ---------------- */
   var cuonCu = 0; // cho dang xem trong danh sach tro, de quay lai dung cho do
-  function batDau(key) {
-    var g = window.Arcade.kho[key];
+  var luotVao = 0; // bam man khac / thoat trong luc tu vung dang tai: bo luot cu
+  // man: phan tu cua cacMan() — choi 1 man; khong co: tron cac bai em dang chon
+  function batDau(key, man) {
+    var g = window.Arcade.kho[key], luot = ++luotVao;
     var ds = state.lessons.filter(function (l) { return state.picked[l.url]; });
-    state.tro = key; state.goiY = '';
+    if (state.phien) { state.phien.dung(); state.phien = null; }
+    state.tro = key; state.goiY = ''; state.man = man || null; state.banDo = false;
     luu();
-    cuonCu = window.pageYOffset || 0;
-    $('#ghSetup').hidden = true;
-    $('#ghPlay').hidden = false;
-    $('#ghPlayTen').textContent = g.emoji + ' ' + g.ten;
-    $('#ghPlayBai').textContent = 'Bài ' + gonSo(ds);
-    window.scrollTo(0, 0);
+    moManChoi(g, man ? man.ten : 'Bài ' + gonSo(ds), coMan(key) ? 'Các màn' : '');
     $('#ghStage').innerHTML = '<p class="gh-dangtai">' + (g.canCau ? 'Đang lấy câu của bài…' : 'Đang lấy từ vựng…') + '</p>';
     document.body.classList.toggle('gh-dang-lop', state.cheDo === 'lop');
 
@@ -450,7 +453,7 @@
     if (g.tuLay) {
       $('#ghStage').innerHTML = '<p class="gh-dangtai">Đang lấy từ vựng và câu của bài…</p>';
       Promise.all([napDaChon(), napCauDaChon('mcs'), napCauDaChon('sorts')]).then(function (r) {
-        if ($('#ghPlay').hidden) return; // da thoat trong luc tai
+        if (luot !== luotVao || $('#ghPlay').hidden) return; // da thoat trong luc tai
         if (state.phien) state.phien.dung();
         state.phien = g.mo($('#ghStage'), {
           vocab: r[0], mcs: r[1], sorts: r[2], level: state.level,
@@ -464,7 +467,7 @@
     // Tro dung cau (tro-nha-cau.js): lay cau sap xep / trac nghiem thay cho tu vung
     if (g.canCau) {
       napCauDaChon(g.canCau).then(function (cau) {
-        if ($('#ghPlay').hidden) return; // da thoat trong luc tai
+        if (luot !== luotVao || $('#ghPlay').hidden) return; // da thoat trong luc tai
         if (g.chuanCau) cau = g.chuanCau(cau);
         if (state.phien) state.phien.dung();
         state.phien = window.Arcade.mo($('#ghStage'), key, {
@@ -476,7 +479,8 @@
       return;
     }
 
-    napDaChon().then(function (vocab) {
+    (man ? napMan(man) : napDaChon()).then(function (vocab) {
+      if (luot !== luotVao || $('#ghPlay').hidden) return; // da thoat / doi man trong luc tai
       if (!vocab.length) {
         $('#ghStage').innerHTML = '<p class="ar-thieu">Những bài vừa chọn chưa có dữ liệu từ vựng. Chọn bài khác giúp mình nhé.</p>';
         return;
@@ -490,15 +494,168 @@
   }
 
   function thoat() {
+    luotVao++;
     if (window.NhacNen) window.NhacNen.tat();
     if (state.phien) { state.phien.dung(); state.phien = null; }
+    state.man = null; state.banDo = false;
+    document.body.classList.remove('gh-ban-do');
     $('#ghStage').innerHTML = '';
     $('#ghPlay').hidden = true;
     $('#ghSetup').hidden = false;
     document.body.classList.remove('gh-dang-lop');
     veTro(); // ky luc vua lap hien ngay tren the tro choi
     veNgay();
+    veHang($('#ghHang'), '');
     window.scrollTo(0, cuonCu);
+  }
+  // Nut quay lai: dang choi 1 tro co chia man thi ve ban do man, khong thi ve danh sach tro
+  function luiLai() {
+    if (!state.banDo && coMan(state.tro)) veBanDo(state.tro); else thoat();
+  }
+  function moManChoi(g, nhan, lui) {
+    $('#ghSetup').hidden = true;
+    $('#ghPlay').hidden = false;
+    document.body.classList.toggle('gh-ban-do', !!state.banDo);
+    $('#ghPlayTen').textContent = g.emoji + ' ' + g.ten;
+    $('#ghPlayBai').textContent = nhan;
+    $('.gh-back-dai').textContent = lui || 'Đổi bài · đổi trò';
+    $('.gh-back-ngan').textContent = lui || 'Đổi trò';
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------------- man choi 3 sao (2026-12-20) ----------------
+     Moi bai = 1 man; het moi chang 5 bai co 1 man on. Man it tu (duoi TU_IT) lay them tu bai truoc.
+     Khong khoa man nao: em hoc bai nao thi choi bai do, bai chua hoc chi ve nhat hon.
+     Chi nhung tro lay cau hoi thang tu tu vung cua bai va co man ket qua chung (TroNha.ketQua). */
+  var CO_MAN = { doctranh: 1, chemqua: 1, zombie: 1, chaydua: 1, thienthach: 1, keoco: 1, doantau: 1, tocdo: 1, domin: 1, manhghep: 1, keotha: 1 };
+  var CHANG = 5, TU_IT = 8;
+  function coMan(key) { return !!CO_MAN[key] && !!window.ManChoi && state.cheDo !== 'lop'; }
+  function cacMan() {
+    var ra = [], ds = state.lessons, dau = 0;
+    ds.forEach(function (l, i) {
+      ra.push({ id: state.level + ':' + (i + 1), so: String(l.so), ten: 'Bài ' + l.so, bai: [l], i: i, chang: Math.floor(i / CHANG) });
+      if ((i + 1) % CHANG && i + 1 < ds.length) return;
+      var nhom = ds.slice(dau, i + 1);
+      if (nhom.length > 1) ra.push({ id: state.level + ':on' + (i + 1), on: 1, ten: 'Ôn Bài ' + nhom[0].so + '–' + l.so, bai: nhom, i: i, chang: Math.floor(i / CHANG) });
+      dau = i + 1;
+    });
+    return ra;
+  }
+  function daHocUrl() { var ra = {}; baiDaHoc(state.level).forEach(function (l) { ra[l.url] = 1; }); return ra; }
+  function daHocMan(m, hoc) { return m.bai.every(function (l) { return hoc[l.url]; }); }
+  // Man nen choi tiep: man da hoc chua choi -> man da hoc chua du 3 sao -> man chua choi dau tien
+  function manTiep(key, sau) {
+    var ds = cacMan(), hoc = daHocUrl(), tu = 0;
+    if (sau) ds.forEach(function (m, i) { if (m.id === sau.id) tu = i + 1; });
+    function sao(m) { return window.ManChoi.o(key, m.id)[0]; }
+    function tim(dk) { return ds.slice(tu).filter(dk)[0] || ds.slice(0, tu).filter(function (m) { return (!sau || m.id !== sau.id) && dk(m); })[0]; }
+    return tim(function (m) { return daHocMan(m, hoc) && !sao(m); }) ||
+      tim(function (m) { return daHocMan(m, hoc) && sao(m) < 3; }) ||
+      tim(function (m) { return !sao(m); }) || (sau ? null : ds[0]);
+  }
+  function napMan(man) {
+    var bai = man.bai.slice(), k = state.lessons.indexOf(bai[0]);
+    function nap() {
+      return napTuBai(bai.map(function (l) { return l.url; })).then(function (ds) {
+        if (ds.length >= TU_IT || k <= 0) {
+          var hoc = daHocUrl(); // choi thu bai chua hoc: tu sai khong day vao lich on
+          ds.forEach(function (v) { v.on = hoc[v.url] ? 1 : 0; });
+          return ds;
+        }
+        bai.push(state.lessons[--k]);
+        return nap();
+      });
+    }
+    return nap();
+  }
+  function saoChu(n) { return '<span class="gh-sao" aria-hidden="true">' + [0, 1, 2].map(function (i) { return '<i' + (i < n ? ' class="on"' : '') + '>★</i>'; }).join('') + '</span>'; }
+
+  function vaoTro(key) { if (coMan(key)) veBanDo(key); else batDau(key); }
+  function veBanDo(key) {
+    var g = window.Arcade.kho[key], ds = cacMan(), hoc = daHocUrl(), M = window.ManChoi;
+    luotVao++;
+    if (window.NhacNen) window.NhacNen.tat();
+    if (state.phien) { state.phien.dung(); state.phien = null; }
+    state.tro = key; state.goiY = ''; state.man = null; state.banDo = true;
+    luu();
+    var cap = capDo().filter(function (l) { return l.id === state.level; })[0];
+    moManChoi(g, cap ? cap.name : '', '');
+    var tiep = manTiep(key), chon = state.lessons.filter(function (l) { return state.picked[l.url]; }), coLa = false;
+    var chang = [];
+    ds.forEach(function (m) { (chang[m.chang] = chang[m.chang] || []).push(m); });
+    function o(m) {
+      var s = M.o(key, m.id)[0], la = !daHocMan(m, hoc);
+      if (la) coLa = true;
+      return '<button type="button" class="gh-man' + (m.on ? ' gh-man-on' : '') + (la ? ' la' : '') + (s >= 3 ? ' du' : '') + (tiep && m.id === tiep.id ? ' tiep' : '') + '" data-man="' + m.id + '" aria-label="' +
+        m.ten + ', ' + s + ' sao' + (la ? ', chưa học' : '') + '"><b>' + (m.on ? m.ten : m.so) + '</b>' + saoChu(s) + '</button>';
+    }
+    $('#ghStage').innerHTML =
+      '<div class="gh-bd"><div class="gh-bd-dau">' +
+        '<p class="gh-bd-tong"><b>★ ' + M.tong(key, state.level) + '/' + ds.length * 3 + '</b> sao màn' + (cap ? ' · ' + cap.name : '') + '</p>' +
+        (tiep ? '<button type="button" class="gh-choi-to" data-man="' + tiep.id + '">▶ Chơi ' + tiep.ten + '</button>' : '') +
+        (chon.length > 1 ? '<button type="button" class="gh-mini gh-mini-vui" id="ghTron">🔀 Trộn Bài ' + gonSo(chon) + '</button>' : '') +
+        '<p class="gh-bd-luat">Đúng từ 90% là được 3 sao. Chơi lại chỉ có lên, không bị mất sao.</p>' +
+      '</div>' +
+      '<div class="gh-hang-lop" id="ghHangTro" hidden></div>' +
+      '<div class="gh-chang-ds">' + chang.map(function (c) { return '<div class="gh-chang">' + c.map(o).join('') + '</div>'; }).join('') + '</div>' +
+      (coLa ? '<p class="gh-bd-chu"><i class="gh-man la" aria-hidden="true"></i> Bài em chưa học — vẫn chơi thử được.</p>' : '') +
+      (M.daDangNhap() ? '' : '<p class="gh-bd-chu">Sao đang lưu trên máy này. <a href="/?ve=%2Fgame#dang-nhap">Đăng nhập</a> để đổi máy vẫn còn và có tên trong bảng xếp hạng lớp.</p>') +
+      '</div>';
+    $all('[data-man]', $('#ghStage')).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var m = ds.filter(function (x) { return x.id === b.getAttribute('data-man'); })[0];
+        if (m) batDau(key, m);
+      });
+    });
+    var t = $('#ghTron');
+    if (t) t.addEventListener('click', function () { batDau(key); });
+    veHang($('#ghHangTro'), key);
+  }
+
+  /* ---------------- xep hang trong lop: 5 ban dau + hang cua em ---------------- */
+  function chuThuong(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function veHang(hop, tro) {
+    if (!hop || !window.ManChoi || !window.ManChoi.daDangNhap()) return;
+    window.ManChoi.xepHang(tro).then(function (d) {
+      if (!hop.isConnected) return;
+      if (!d.lop || !d.top) { hop.hidden = true; return; }
+      var em = d.em, trongTop = d.top.some(function (x) { return x.la; });
+      function dong(x) { return '<li' + (x.la ? ' class="la"' : '') + '><span class="h">' + x.hang + '</span><span class="t">' + chuThuong(x.ten) + (x.la ? ' (em)' : '') + '</span><span class="s">★ ' + x.sao + '</span></li>'; }
+      var mo = hop.querySelector('details') ? hop.querySelector('details').open : false;
+      hop.innerHTML = '<details' + (mo ? ' open' : '') + '><summary><span>🏅 ' + (tro ? 'Xếp hạng trò này' : 'Xếp hạng sao màn') + ' · ' + chuThuong(d.lop) + '</span><b>' +
+        (em ? 'Em thứ ' + em.hang : d.top.length ? 'Em chưa có sao' : 'Chưa ai có sao') + '</b></summary>' +
+        (d.top.length ? '<ol>' + d.top.map(dong).join('') + (em && !trongTop ? dong({ hang: em.hang, ten: 'Em', sao: em.sao, la: false }).replace('<li>', '<li class="la cach">') : '') + '</ol>'
+          : '<p>Cả lớp chưa bạn nào có sao ở đây. Em chơi một màn là đứng đầu ngay!</p>') +
+        (em && em.canThem ? '<p>Thêm <b>' + em.canThem + ' ★</b> nữa là em bằng bạn ngay phía trên.</p>' : '') +
+        '<p class="nho">Chỉ hiện 5 bạn đứng đầu và thứ hạng của em.</p></details>';
+      hop.hidden = false;
+    }).catch(function () { /* mat mang / het phien dang nhap: khong hien */ });
+  }
+
+  /* ---------------- man ket qua (TroNha.ketQua goi) ---------------- */
+  function sauVan(kq) {
+    var man = state.man, key = state.tro;
+    // doctranh tu danh dau (may khong cham duoc): luu ky luc rieng, khong tinh sao man
+    if (man && kq.key === key) {
+      var r = window.ManChoi.ghi(key, man.id, kq.sao, kq.diem), tiep = manTiep(key, man);
+      var h = document.createElement('div');
+      h.className = 'gh-kq-man';
+      h.innerHTML = '<p>' + man.ten + (kq.sao > r.cu ? ' · <b>thêm ' + (kq.sao - r.cu) + ' ★</b>' : r.cao ? ' · cao nhất ' + r.cao + ' ★' : '') +
+        (r.cao < 3 ? '<small>Đúng từ 90% là được 3 sao</small>' : '') + '</p>' +
+        '<div class="gh-kq-nut"></div>';
+      kq.nut.parentNode.insertBefore(h, kq.nut);
+      var nut = h.querySelector('.gh-kq-nut');
+      if (tiep && kq.sao > 0) {
+        var la = !daHocMan(tiep, daHocUrl()); // man ke tiep la bai chua hoc: chi moi choi thu, nut chinh van la choi lai
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'tn-nut' + (la ? '' : ' tn-nut-chinh'); b.textContent = (la ? 'Thử ' : 'Chơi ') + tiep.ten + (la ? ' (chưa học)' : '') + ' ▶';
+        b.addEventListener('click', function () { batDau(key, tiep); });
+        nut.appendChild(b);
+        if (!la) kq.nut.classList.remove('tn-nut-chinh');
+      }
+      nut.appendChild(kq.nut);
+    }
+    if (window.ManChoi) window.ManChoi.dongBo();
   }
 
   /* ---------------- khoi dong ---------------- */
@@ -533,22 +690,29 @@
       state.picked[l.url] = 1;
       veBai(); luu();
     });
-    $('#ghBack').addEventListener('click', thoat);
-    $('#ghChoi').addEventListener('click', function () { batDau(state.goiY); });
+    $('#ghBack').addEventListener('click', luiLai);
+    $('#ghChoi').addEventListener('click', function () { cuonCu = window.pageYOffset || 0; batDau(state.goiY); });
     $('#ghTroKhac').addEventListener('click', troKhac);
     $('#ghChonNut').addEventListener('click', function () { moChon($('#ghChonThan').hidden); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !$('#ghPlay').hidden) thoat();
+      if (e.key === 'Escape' && !$('#ghPlay').hidden) luiLai();
     });
 
     veCapDo();
     veBai();
+    window.TroNha.sauVan = sauVan;
+    // lay ky luc + sao man tu tai khoan ve may nay, roi ve lai cac the
+    if (window.ManChoi) window.ManChoi.dongBo(function (doi) {
+      if (doi) { if (state.banDo) veBanDo(state.tro); else if (!$('#ghSetup').hidden) veTro(); }
+      veHang($('#ghHang'), '');
+    });
 
     // /game?tro=<khoa>: mo thang mot tro (vd. lien ket 'On bai cu' tu trang chu). Chua chon bai thi cuon toi the tro do.
     var tro = '';
     try { tro = new URLSearchParams(location.search).get('tro') || ''; } catch (e) { /* bo qua */ }
     if (tro && window.Arcade.kho[tro]) {
-      if (state.lessons.some(function (l) { return state.picked[l.url]; })) batDau(tro);
+      if (coMan(tro)) vaoTro(tro);
+      else if (state.lessons.some(function (l) { return state.picked[l.url]; })) batDau(tro);
       else {
         var the = $('.gh-game[data-game="' + tro + '"]');
         if (the) { the.classList.add('gh-game-goi'); try { the.scrollIntoView({ block: 'center' }); } catch (e) { /* bo qua */ } }

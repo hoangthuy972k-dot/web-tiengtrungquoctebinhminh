@@ -26,7 +26,7 @@
       dich.innerHTML = dat.length ? dat.map(the).join('') : '<span class="cdt-goi">Chạm hoặc kéo các từ vào đây</span>';
       kho.innerHTML = c.tu.map(function (_, i) { return dat.indexOf(i) < 0 ? the(i) : '<span class="cdt-the cdt-trong" aria-hidden="true">' + esc(c.tu[i]) + '</span>'; }).join('');
       nutGui.disabled = xong || dat.length !== c.tu.length;
-      dich.classList.toggle('du', dat.length === c.tu.length);
+      dich.classList.toggle('cdt-du', dat.length === c.tu.length);
     }
     // vi tri chen trong vung dich theo toa do ngon tay (doc theo dong, trai -> phai)
     function viTriChen(x, y) {
@@ -171,9 +171,15 @@
       if (c.k === 'noi') return (dap || []).map(function (j, i) { return c.trai[i] + ' → ' + c.phai[j]; }).join(' · ');
       return '';
     },
+    // nghia tieng Viet cua cau xep (bo vo "Sap xep: “…”" cua ngan hang cu)
+    nghia: function (c) {
+      var v = String((c && c.ctx) || '').trim();
+      var m = /^Sắp xếp:\s*[“"]([\s\S]*)[”"]\s*$/.exec(v);
+      return m ? m[1].trim() : v;
+    },
     // de bai: lenh + nghia / cau
     deBai: function (c) {
-      if (c.k === 'xep') return c.ctx ? '«' + c.ctx + '»' : '';
+      if (c.k === 'xep') { var v = this.nghia(c); return v ? '«' + v + '»' : ''; }
       if (c.k === 'noi') return '';
       return c.zh || '';
     }

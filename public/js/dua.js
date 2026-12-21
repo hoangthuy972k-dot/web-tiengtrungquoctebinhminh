@@ -166,7 +166,7 @@
     var o = $('opts');
     if (c.k && window.CauDT) {
       $('cauZh').textContent = window.CauDT.deBai(c);
-      $('cauZh').className = 'du-cau nho';
+      $('cauZh').className = c.k === 'xep' ? 'du-cau du-vn' : 'du-cau nho';
       $('cauCtx').textContent = '';
       window.CauDT.ve(o, c, function (tl) { gui(tl); });
     } else {

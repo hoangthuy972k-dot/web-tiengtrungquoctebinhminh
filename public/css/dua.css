@@ -129,3 +129,5 @@ body {
 .du-chan-bao[hidden] { display: none; }
 @keyframes du-hien { from { transform: translateY(6px); opacity: 0; } }
 #chanBuoc { flex: none; padding: 5px 12px; border: 2.5px solid var(--vien); border-radius: 999px; background: var(--vang); }
+/* Xep cau: nghia tieng Viet hien truoc, to va ro (co yeu cau 2026-12-21) */
+.du-cau.du-vn { font-size: clamp(1.15rem, 4.6vw, 1.35rem); color: var(--nau); background: #fffdf6; border: 2.5px dashed #e0c99f; border-radius: 16px; padding: 10px 14px; text-align: center; }

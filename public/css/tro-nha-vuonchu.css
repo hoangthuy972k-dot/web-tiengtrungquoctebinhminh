@@ -102,3 +102,46 @@
   .vc-khung .bt-o.vc-trong { animation: none; }
   .vc-m { transition: none; }
 }
+
+/* ── Cả lớp chơi qua mã QR (màn chiếu) ── */
+.vc-nut-lop { margin-top: 10px; }
+.tn-vuonchu.vc-dang-lop .tn-chip-tim, .tn-vuonchu.vc-dang-lop .tn-chip-diem { display: none; }
+.vc-sanh { display: flex; gap: clamp(14px, 3vw, 30px); align-items: stretch; justify-content: center; flex-wrap: wrap; width: 100%; }
+.vc-qr-the, .vc-ds-the { background: rgba(255, 250, 238, .97); border: 5px solid var(--vc-go); border-radius: 24px; box-shadow: 0 6px 0 var(--vc-go-dam), 0 12px 24px rgba(80, 40, 10, .2); padding: 16px 20px; }
+.vc-qr-the { text-align: center; }
+.vc-qr { width: clamp(190px, 26vw, 300px); aspect-ratio: 1; margin: 0 auto 8px; background: #fff; border-radius: 12px; padding: 6px; }
+.vc-qr svg { width: 100%; height: 100%; display: block; }
+.vc-qr-the p { margin: 0; color: #4a2a14; line-height: 1.5; }
+.vc-ma { font-size: 1.6rem; letter-spacing: .08em; font-variant-numeric: tabular-nums; color: #c2410c; }
+.vc-ds-the { display: flex; flex-direction: column; gap: 10px; width: min(100%, 440px); }
+.vc-ds-the h3 { margin: 0; color: #4a2a14; }
+.vc-ds { display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; min-height: 120px; max-height: 280px; overflow: auto; }
+.vc-ten { padding: 5px 12px; border-radius: 999px; background: #ffe9a8; border: 2px solid #e2a25c; font-weight: 700; color: #4a2a14; animation: btDat .3s ease-out; }
+.vc-cho { color: #8a6a4a; }
+.vc-luat { margin: 0; color: #6b5d6e; font-size: .92rem; }
+.vc-tl { font-weight: 700; color: #4a2a14; }
+.vc-tl b { font-size: 1.4rem; color: #c2410c; font-variant-numeric: tabular-nums; }
+.vc-m-lop { position: relative; cursor: default; color: #fff; border-color: rgba(0, 0, 0, .25); flex-direction: column; gap: 2px; text-shadow: 0 2px 0 rgba(0, 0, 0, .25); }
+.vc-m-lop.o0 { background: #d9432f; } .vc-m-lop.o1 { background: #2f74c9; } .vc-m-lop.o2 { background: #e0951c; } .vc-m-lop.o3 { background: #23874c; }
+.vc-m-lop i { position: absolute; top: 4px; left: 8px; font-style: normal; font-size: .9rem; font-family: system-ui, sans-serif; }
+.vc-m-lop small { position: absolute; bottom: 3px; left: 0; right: 0; text-align: center; font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: .78rem; font-weight: 800; }
+.vc-m-lop.is-mo { opacity: .38; filter: saturate(.4); }
+.vc-m-lop.is-dung { box-shadow: 0 0 0 5px #ffd84a, 0 5px 0 var(--vc-go-dam); transform: scale(1.08); background-image: none; }
+.vc-khay-lop .vc-m:hover { transform: none; }
+.vc-qr-nho { position: absolute; left: 12px; bottom: 12px; display: flex; flex-direction: column; align-items: center; gap: 2px; width: clamp(70px, 9vw, 110px); padding: 5px; background: #fff; border-radius: 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, .18); }
+.vc-qr-nho svg { width: 100%; height: auto; display: block; }
+.vc-qr-nho span { font-size: .72rem; font-weight: 800; color: #4a2a14; font-variant-numeric: tabular-nums; }
+.vc-bxh { grid-column: 1 / -1; margin: 6px 0 0; padding-left: 1.4em; display: grid; gap: 3px; font-size: .95rem; }
+.vc-bxh li span { font-weight: 700; color: #4a2a14; }
+.vc-bxh li b { float: right; color: #c2410c; font-variant-numeric: tabular-nums; }
+.vc-buc { display: flex; align-items: flex-end; justify-content: center; gap: 10px; margin-top: 10px; }
+.vc-buc-o { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; width: clamp(96px, 18vw, 150px); padding-top: 10px; border-radius: 16px 16px 0 0; border: 4px solid var(--vc-go-dam); background: var(--vc-giay); }
+.vc-buc-o.h1 { height: 190px; background: #ffe58a; } .vc-buc-o.h2 { height: 150px; background: #e8eef5; } .vc-buc-o.h3 { height: 120px; background: #f5d2b0; }
+.vc-buc-ten { font-weight: 800; color: #4a2a14; text-align: center; padding: 0 4px; word-break: break-word; }
+.vc-buc-o b { color: #c2410c; font-size: 1.2rem; }
+.vc-buc-o i { font-style: normal; font-size: 2rem; font-weight: 900; color: var(--vc-go-dam); }
+.vc-bxh-cuoi { background: rgba(255, 250, 238, .95); border-radius: 14px; padding: 10px 16px 10px 2.2em; width: min(100%, 360px); }
+@media (max-width: 640px) { .vc-qr-nho { display: none; } }
+.vc-khay-lop { margin-bottom: 18px; }
+.vc-m-lop small { bottom: -24px; color: #4a2a14; text-shadow: none; background: rgba(255, 250, 238, .95); border-radius: 999px; left: 8%; right: 8%; padding: 1px 0; }
+.vc-m-lop small:empty { display: none; }

@@ -204,7 +204,7 @@
     }
     $('cauZh').className = 'ch-cau';
     $('cauZh').textContent = (c.ctx ? '🗣️ ' + c.ctx + String.fromCharCode(10) : '') + (c.zh || '');
-    o.className = 'ch-opts n' + c.opts.length;
+    o.className = 'ch-opts n' + c.opts.length + (c.opts.every(function (t) { return Array.from(String(t)).length === 1; }) ? ' ch-1chu' : '');
     o.innerHTML = c.opts.map(function (t, i) {
       return '<button type="button" class="ch-opt o' + i + '" data-i="' + i + '">' +
         '<span class="ch-hinh" aria-hidden="true">' + kyHieu(i) + '</span>' +

@@ -585,7 +585,7 @@ module.exports = function gan(app, tuy) {
     const dung = Number(b.dung);
     p.qid++;
     p.pha = 'hoi';
-    p.cau = { zh: chuoi(b.zh, 300), opts, secs: Math.max(5, Math.min(300, Number(b.secs) || 30)), so: Number(b.so) || p.qid, tong: Number(b.tong) || 0, why: chuoi(b.why, 300) };
+    p.cau = { zh: chuoi(b.zh, 300), lenh: chuoi(b.lenh, 200), opts, secs: Math.max(5, Math.min(300, Number(b.secs) || 30)), so: Number(b.so) || p.qid, tong: Number(b.tong) || 0, why: chuoi(b.why, 300) };
     p.dung = Number.isInteger(dung) && dung >= 0 && dung < opts.length ? dung : -1;
     p.batDau = Date.now();
     for (const h of p.hs.values()) { h.tl = null; h.cong = 0; }
@@ -1267,7 +1267,7 @@ module.exports = function gan(app, tuy) {
     const daTL = h.tl && h.tl.qid === p.qid ? h.tl.chon : -1;
     const out = { pha: p.pha, qid: p.qid, ten: h.ten, diem: h.diem, soHs: p.hs.size, chon: daTL };
     if (p.cau && (p.pha === 'hoi' || p.pha === 'lat')) {
-      out.cau = { zh: p.cau.zh, opts: p.cau.opts, so: p.cau.so, tong: p.cau.tong };
+      out.cau = { zh: p.cau.zh, opts: p.cau.opts, so: p.cau.so, tong: p.cau.tong, lenh: p.cau.lenh || '' };
       if (p.pha === 'hoi') out.conLai = Math.max(0, p.cau.secs * 1000 - (Date.now() - p.batDau));
     }
     if (p.pha === 'lat' || p.pha === 'het') {

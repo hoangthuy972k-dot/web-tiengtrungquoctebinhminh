@@ -195,6 +195,9 @@
     sv.setAttribute('viewBox', x.toFixed(1) + ' ' + y.toFixed(1) + ' ' + w.toFixed(1) + ' ' + h.toFixed(1));
   }
 
+  // Dung chung voi tro "Vườn ghép chữ" (tro-nha-vuonchu.js): gom chu, manh nhieu, ve khung + ve manh vua o
+  window.BoThuCongCu = { gomChu: gomChu, manhNhieu: manhNhieu, veKhung: veKhung, veManh: veManh, khit: khit, TEN_BC: TEN_BC };
+
   T.dangKy({
     key: KEY,
     ten: 'Ghép bộ thủ 部首拼字',

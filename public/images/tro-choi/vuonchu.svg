@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" role="img" aria-label="Khung chữ 花: mảnh 艹 ở trên, ô trống nét đứt ở dưới, mảnh 化 đang bay vào; cành hoa đào và mái đình">
+  <defs>
+    <linearGradient id="vc-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fdcf7"/>
+      <stop offset="1" stop-color="#ffe9d1"/>
+    </linearGradient>
+    <g id="vc-hoa"><circle cx="0" cy="-6" r="5.5" fill="#ffc2d4"/><circle cx="5.7" cy="-1.9" r="5.5" fill="#ffc2d4"/><circle cx="3.5" cy="4.9" r="5.5" fill="#ffb3c8"/><circle cx="-3.5" cy="4.9" r="5.5" fill="#ffb3c8"/><circle cx="-5.7" cy="-1.9" r="5.5" fill="#ffc2d4"/><circle r="2.6" fill="#f0607e"/></g>
+  </defs>
+  <rect width="400" height="240" fill="url(#vc-bg)"/>
+  <path d="M0 170 L60 130 L120 160 L190 120 L260 155 L330 125 L400 150 L400 240 L0 240 Z" fill="#9ccbb0"/>
+  <rect y="196" width="400" height="44" fill="#6fb24a"/>
+  <g transform="translate(330 96)">
+    <rect x="0" y="40" width="8" height="50" fill="#c2453a"/><rect x="52" y="40" width="8" height="50" fill="#c2453a"/>
+    <path d="M-18 42 Q30 20 78 42 L70 32 Q30 6 -10 32 Z" fill="#2f8f8a"/>
+  </g>
+  <path d="M-10 20 C40 30 80 50 110 90" fill="none" stroke="#7a4a35" stroke-width="9" stroke-linecap="round"/>
+  <use href="#vc-hoa" transform="translate(40 26) scale(1.3)"/><use href="#vc-hoa" transform="translate(82 46) scale(1.1)"/><use href="#vc-hoa" transform="translate(108 86) scale(1.2)"/><use href="#vc-hoa" transform="translate(16 60)"/>
+  <g transform="translate(140 36)">
+    <rect width="120" height="150" rx="16" fill="#fff8ec" stroke="#c8641f" stroke-width="6"/>
+    <path d="M60 10v130M12 75h96" stroke="#f0b98a" stroke-width="2" stroke-dasharray="5 5"/>
+    <text x="60" y="66" font-family="'Noto Serif SC',serif" font-weight="700" font-size="54" text-anchor="middle" fill="#2b1d3a">艹</text>
+    <rect x="26" y="80" width="68" height="58" rx="10" fill="none" stroke="#c98a3a" stroke-width="3" stroke-dasharray="8 6"/>
+  </g>
+  <g transform="translate(300 176) rotate(-8)">
+    <rect x="-30" y="-30" width="60" height="60" rx="12" fill="#ffe9a8" stroke="#2b1d3a" stroke-width="4"/>
+    <text x="0" y="16" font-family="'Noto Serif SC',serif" font-weight="700" font-size="42" text-anchor="middle" fill="#2b1d3a">化</text>
+  </g>
+  <path d="M270 168 C250 158 236 150 226 142" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/>
+</svg>

@@ -47,3 +47,10 @@
 .deoa-cho button[aria-pressed="true"] { background: var(--color-gold-500); border-color: var(--color-gold-500); color: #2b1d3a; font-weight: 700; }
 .deoa-bang .deoa-cho small { display: inline; }
 @media (max-width: 640px) { .deoa-ten .kh-zh { display: block; font-size: .88rem; } .deoa-khoa button { width: 40px; } .deoa-cau { flex-direction: column; gap: 4px; } .deoa-on { margin-left: 0; } }
+
+/* bang diem ca lop + cach may cham (2026-12-21) */
+button.kh-a-sonut { min-height: 36px; border: 0; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+button.kh-a-sonut:hover { filter: brightness(.95); }
+.deoa-d { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.deoa-cach { margin: 4px 0 8px; padding: 0 12px; border: 1px solid var(--color-gray-200); border-radius: 10px; background: var(--color-gray-50); }
+.deoa-cach ul { margin: 0 0 10px; padding-left: 20px; font-size: .9rem; line-height: 1.65; }

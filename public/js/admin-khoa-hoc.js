@@ -156,7 +156,7 @@
         var dm = x.dem;
         var tom = [];
         if (dm.xong) tom.push('<span class="kh-a-so is-xong">✓ ' + dm.xong + ' xong</span>');
-        if (dm.cham) tom.push('<span class="kh-a-so is-xong">⭐ ' + dm.cham + ' đã chấm</span>');
+        if (dm.cham) tom.push(x.loai === 'de-on' ? '<button type="button" class="kh-a-so is-xong kh-a-sonut" data-diemlop="' + esc(x.id) + '">⭐ ' + dm.cham + ' đã nộp — xem điểm &amp; bài làm</button>' : '<span class="kh-a-so is-xong">⭐ ' + dm.cham + ' đã chấm</span>');
         if (dm.cho) tom.push('<span class="kh-a-so is-cho">⏳ ' + dm.cho + ' chờ chấm</span>');
         if (dm.lamLai) tom.push('<span class="kh-a-so is-lai">↺ ' + dm.lamLai + ' làm lại</span>');
         if (dm.dang) tom.push('<span class="kh-a-so is-cho">✏️ ' + dm.dang + ' đang làm</span>');
@@ -393,6 +393,29 @@
     (S.d.buoi || []).forEach(function (b) { b.bt.forEach(function (x) { if (x.id === bt) ten = x.ten; }); });
     window.HyvAdminDeOn.moBai(api, bt, hs, h ? h.ten : 'Học sinh', ten, tai);
   }
+  // Bang diem ca lop cua 1 de on: moi em 1 dong (diem, so cau dung, lan lam), bam "Xem bài" -> tung cau em viet + may cham the nao
+  function moDiemLop(bt) {
+    var it = null;
+    (S.d.buoi || []).forEach(function (b) { b.bt.forEach(function (x) { if (x.id === bt) it = x; }); });
+    if (!it) return;
+    var hs = (S.d.hs || []).filter(function (h) { return h.tk; });
+    var nop = hs.filter(function (h) { var m = it.m[h.id]; return m && m.tt === 'cham' && m.diem != null; });
+    var tb = nop.length ? Math.round(10 * nop.reduce(function (t, h) { return t + it.m[h.id].diem; }, 0) / nop.length) / 10 : null;
+    var dong = hs.map(function (h, i) {
+      var m = it.m[h.id] || { tt: 'chua' }, co = m.tt === 'cham' && m.diem != null;
+      var tt = co ? '<b class="deoa-d">' + diemDep(m.diem) + '</b><small>/10</small>'
+        : m.tt === 'lam-lai' ? '<span class="tr-muted">↺ đang làm lại</span>'
+        : m.nhap ? '<span class="tr-muted">✏️ đang làm ' + m.nhap.so + '/' + m.nhap.tong + '</span>'
+        : '<span class="tr-muted">' + (m.tt === 'qua-han' ? '✗ quá hạn, chưa làm' : '○ chưa làm') + '</span>';
+      return '<tr><td>' + (i + 1) + '</td><td>' + esc(h.ten) + '</td><td class="deoa-cho">' + tt + '</td><td>' + (co && m.tong ? m.dung + '/' + m.tong + ' câu' : '') + (co && m.lan > 1 ? '<small>làm ' + m.lan + ' lần, cao nhất ' + diemDep(m.cao) + '</small>' : '') + (m.muon ? '<small>nộp muộn</small>' : '') + '</td>' +
+        '<td>' + (co || m.tt === 'lam-lai' ? '<button type="button" class="btn btn-outline" data-xembai="' + esc(h.id) + '">Xem bài</button>' : '') + '</td></tr>';
+    }).join('');
+    var m = window.HyvAdminDeOn.cuaSo('<h3>Điểm cả lớp</h3><p class="tr-muted">' + esc(it.ten) + ' · ' + nop.length + '/' + hs.length + ' em đã nộp' + (tb != null ? ' · trung bình ' + diemDep(tb) : '') + '</p>' +
+      '<p class="kh-a-nho">Điểm là lần nộp đầu tiên; các lần sau em làm để luyện. Bấm <b>Xem bài</b> để xem từng câu em viết, đáp án mẫu và máy chấm thế nào — câu em viết đúng mà máy chưa nhận thì cô bấm lại điểm câu đó.</p>' +
+      '<div class="deoa-bang"><table><thead><tr><th>#</th><th>Học sinh</th><th>Điểm</th><th>Kết quả</th><th></th></tr></thead><tbody>' + dong + '</tbody></table></div>' +
+      '<div class="kh-a-luu"><button type="button" class="btn btn-outline" data-dong>Đóng</button></div>');
+    $all('[data-xembai]', m).forEach(function (b) { b.addEventListener('click', function () { moDe(bt, b.getAttribute('data-xembai')); }); });
+  }
   // cau lop da duoc giao trong cac de truoc (trinh soan uu tien cau chua dung)
   function cauDaGiao(it) {
     var co = {};
@@ -593,6 +616,7 @@
       b.addEventListener('click', function () { var p = b.getAttribute('data-mocham').split('|'); if (b.hasAttribute('data-de')) moDe(p[0], p[1]); else moChamTu(p[0], p[1]); });
     });
     $all('[data-mode]', h).forEach(function (b) { b.addEventListener('click', function () { var p = b.getAttribute('data-mode').split('|'); moDe(p[0], p[1]); }); });
+    $all('[data-diemlop]', h).forEach(function (b) { b.addEventListener('click', function () { moDiemLop(b.getAttribute('data-diemlop')); }); });
     $all('[data-thongke]', h).forEach(function (b) {
       b.addEventListener('click', function () { var id = b.getAttribute('data-thongke'), ten = ''; S.d.buoi.forEach(function (x) { x.bt.forEach(function (y) { if (y.id === id) ten = y.ten; }); }); window.HyvAdminDeOn.moThongKe(api, id, ten); });
     });

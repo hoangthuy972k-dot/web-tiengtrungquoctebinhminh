@@ -184,6 +184,13 @@
   function dong() { var m = $('#deoaModal'); if (m) m.remove(); }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') dong(); });
   var DONG = '<button type="button" class="btn btn-outline" data-dong>Đóng</button>';
+  var CACH_CHAM = '<details class="deoa-cach"><summary>Máy chấm thế nào?</summary><ul>' +
+    '<li><b>Chọn đáp án, đúng/sai, điền từ vào đoạn văn:</b> đúng hoặc sai.</li>' +
+    '<li><b>Gõ chữ Hán theo pinyin, xếp câu:</b> phải đúng chữ, đúng thứ tự (xếp câu có ghi sẵn các cách xếp khác cũng đúng).</li>' +
+    '<li><b>Sửa câu, viết lại câu, dịch:</b> đủ điểm khi giống một cách viết đúng đã soạn, hoặc chỉ khác ở: từ cùng nghĩa (中文/汉语, 非常/很, 您/你, 哪个国家的人/哪国人…), thêm/bớt 的, đổi chỗ từ chỉ thời gian trước/sau chủ ngữ. Không bị trừ vì dấu câu, khoảng trắng, số viết 5 hay 五. Giống câu đúng khoảng 80% trở lên (vd thiếu/thừa 了, thiếu chủ ngữ) được nửa điểm. Câu sửa sai mà lỗi nằm đúng ở 的 hay vị trí thời gian thì vẫn chấm chặt.</li>' +
+    '<li><b>Trả lời ngắn bài đọc:</b> đủ điểm khi câu em viết có chứa đáp án (viết cả câu cũng được).</li>' +
+    '<li><b>Trả lời tự viết:</b> chấm theo ý — có từ khóa nào được điểm phần đó.</li>' +
+    '<li><b>Đoạn văn:</b> theo số chữ và số từ gợi ý đã dùng, trừ khi có lỗi ngữ pháp/dấu câu máy soát được — cô nên đọc và chỉnh.</li></ul></details>';
 
   function moBai(api, bt, hs, ten, tenDe, xong) {
     api('GET', '/api/admin/khoa-hoc/de-on/bai?bt=' + bt + '&hs=' + encodeURIComponent(hs)).then(function (d) {
@@ -198,7 +205,8 @@
       var bang = function (ds) { return '<div class="deoa-bang"><table>' + dau(ds[0].loai === 'W') + '<tbody>' + ds.map(dongO).join('') + '</tbody></table></div>'; };
       var viet = d.o.filter(function (x) { return x.loai === 'W'; }), sai = d.o.filter(function (x) { return x.loai !== 'W' && x.r < 1; }), dung = d.o.filter(function (x) { return x.loai !== 'W' && x.r >= 1; });
       var m = cuaSo('<h3>' + esc(ten) + ' · ' + so(d.diem) + '/10</h3><p class="tr-muted">' + esc(tenDe) + ' · đúng ' + d.dung + '/' + d.tong + ' câu' + (d.lan > 1 ? ' · đã làm ' + d.lan + ' lần, cao nhất ' + so(d.cao) : '') + '</p>' +
-        '<p class="kh-a-nho">Câu tự viết: em viết đúng mà khác mẫu thì cô bấm điểm bên phải, máy tính lại tổng.</p>' +
+        (d.cuMay != null ? '<p class="kh-a-nho">🔁 Máy đã chấm lại theo cách mới (nhận câu cùng nghĩa): ' + so(d.cuMay) + ' → ' + so(d.diem) + ' điểm.</p>' : '') +
+        '<p class="kh-a-nho">Câu tự viết: em viết đúng mà khác mẫu thì cô bấm điểm bên phải, máy tính lại tổng.</p>' + CACH_CHAM +
         (viet.length ? '<h4>Đoạn văn (máy đã chấm, cô chỉnh nếu muốn)</h4>' + bang(viet) : '') + (sai.length ? '<h4>Câu chưa đúng (' + sai.length + ')</h4>' + bang(sai) : '') +
         (dung.length ? '<details><summary>Câu đúng (' + dung.length + ')</summary>' + bang(dung) + '</details>' : '') +
         '<textarea class="kh-a-nx" rows="2" maxlength="500" placeholder="Nhận xét cho em (em sẽ đọc được)">' + esc(d.nx) + '</textarea>' +
@@ -226,5 +234,5 @@
         }).join('') + '</tbody></table></div>') + '<div class="kh-a-luu">' + DONG + '</div>');
     }).catch(function (e) { alert(e.message); });
   }
-  window.HyvAdminDeOn = { moi: moi, ve: ve, gan: gan, moBai: moBai, moThongKe: moThongKe };
+  window.HyvAdminDeOn = { moi: moi, ve: ve, gan: gan, moBai: moBai, moThongKe: moThongKe, cuaSo: cuaSo };
 })();

@@ -176,7 +176,7 @@ function soHan(n) { n = Number(n); if (n > 99) return String(n); const c = Math.
 // So sanh "rong": bo dau cau, 儿, coi 他/她/它 · 都/也 trong "一点都不" · 星期日/星期天 · so A Rap/chu Han nhu nhau
 function chuan(s) {
   return String(s == null ? '' : s).normalize('NFKC').toLowerCase()
-    .replace(/[\s,。!?、;:"'“”‘’()….·~\-—《》<>]/g, '')
+    .replace(/[\s,。!?、;:"'“”‘’()….·~\-—《》<>「」『』【】\[\]]/g, '')
     .replace(/\d{1,2}(?!\d)/g, (x, i, t) => (/\d/.test(t[i - 1] || '') ? x : soHan(x)))
     .replace(/儿(?!子)/g, '').replace(/[她它]/g, '他').replace(/星期日/g, '星期天').replace(/(一点|一个人)都(?=[不没])/g, '$1也').replace(/哪里/g, '哪').replace(/这里/g, '这').replace(/那里/g, '那');
 }
@@ -186,20 +186,79 @@ function lcs(a, b) {
   return d[b.length];
 }
 const soChu = (s) => (String(s || '').match(/[㐀-鿿]/g) || []).length;
+/* ---- cau tra loi tuong duong (2026-12-21 co giao: "tra loi tuong duong cung tinh dung, khong can y het dap an") ----
+   Ngoai cac cach viet da ghi trong kho, may con nhan:
+   - tu dong nghia da hoc (中文 = 汉语, 非常 / 特别 = 很, 您 = 你, 哪个国家的人 = 哪国人…);
+   - them / bot 的, 啊, 呀, 啦 (了 thi khong: thieu / thua 了 la loi ngu phap, chi duoc nua diem);
+   - dua tu chi thoi gian len truoc / ra sau chu ngu (我今天… = 今天我…).
+   Cau "sua cau sai" ma loi nam dung o cac cho nay (vd sai vi tri thoi gian, thua 的) thi KHONG noi long — van so y het. */
+const TUONG_DUONG = [
+  ['哪个国家的人', '哪国人'], ['哪个国家', '哪国'], ['中文', '汉语'], ['母亲', '妈妈'], ['父亲', '爸爸'], ['您', '你'],
+  ['非常', '很'], ['特别', '很'], ['十分', '很'], ['经常', '常常'], ['立刻', '马上'], ['可是', '但是'], ['不过', '但是'],
+  ['计算机', '电脑'], ['认为', '觉得'], ['好多', '很多'], ['许多', '很多'], ['开心', '高兴'],
+  ['点钟', '点'], ['礼拜天', '星期天'], ['礼拜', '星期'], ['怎样', '怎么样'], ['喜爱', '喜欢'], ['跟', '和'], ['与', '和'],
+  ['周一', '星期一'], ['周二', '星期二'], ['周三', '星期三'], ['周四', '星期四'], ['周五', '星期五'], ['周六', '星期六'], ['周天', '星期天'],
+].sort((a, b) => b[0].length - a[0].length);
+function long(s) {
+  let t = chuan(s);
+  TUONG_DUONG.forEach(([a, b]) => { if (t.indexOf(a) >= 0) t = t.split(a).join(b); });
+  return t.replace(/[的啊呀啦]/g, '');
+}
+const SO_HAN = '零一二三四五六七八九十百千万两半';
+const THOI = new RegExp('^(?:(?:今天|明天|昨天|后天|前天|今年|明年|去年|现在|上午|下午|中午|晚上|早上|早晨|每天|周末|星期[一二三四五六天]|[这上下]个?(?:星期|月)|[' + SO_HAN + ']+点(?:半|[' + SO_HAN + ']+分|一刻|三刻)?|[' + SO_HAN + ']+月[' + SO_HAN + ']+[号日]))+');
+const CHU_NGU = /^(我们|你们|他们|咱们|大家|我|你|他)/;
+// Cac dang "long" cua mot cau dung: chinh no + dao tu thoi gian (chu ngu ngan <= 6 chu dung truoc thoi gian)
+function bienCau(a) {
+  const l = long(a), ra = [l];
+  for (let i = 1; i <= Math.min(6, l.length - 1); i++) {
+    const m = THOI.exec(l.slice(i));
+    if (m) { ra.push(m[0] + l.slice(0, i) + l.slice(i + m[0].length)); break; }
+  }
+  const m = THOI.exec(l), cn = m && CHU_NGU.exec(l.slice(m[0].length));
+  if (cn) ra.push(cn[0] + m[0] + l.slice(m[0].length + cn[0].length));
+  return ra;
+}
+const tapBien = (da) => { const t = new Set(); da.forEach((a) => bienCau(a).forEach((x) => t.add(x))); return t; };
+// Tu tieng Trung ghi trong yeu cau (vd "dùng 呢", "dùng 怎么") ma moi dap an deu co -> em phai dung dung tu do
+function tuBatBuoc(yc, da) {
+  return (String(yc || '').match(/[㐀-鿿]+/g) || []).filter((w) => da.every((a) => chuan(a).indexOf(chuan(w)) >= 0));
+}
+// So dap an ngan nam trong cau em viet (khong dinh vao chu so khac: 二 khong khop 十二)
+function coChua(n, a) {
+  if (!a) return false;
+  for (let i = n.indexOf(a); i >= 0; i = n.indexOf(a, i + 1)) {
+    if (SO_HAN.indexOf(n[i - 1]) < 0 && SO_HAN.indexOf(n[i + a.length]) < 0) return true;
+  }
+  return false;
+}
+const GHI_TD = 'Khác câu mẫu nhưng cùng nghĩa — máy vẫn tính đúng.';
+// kieu: 'tu' (go chu, xep cau: phai dung y het) · 'ngan' (tra loi ngan trong bai doc) · 'cau' (sua cau, viet lai, dich)
 // -> { r: 0 | 0.5 | 1 (ti le diem), ghi }
-function chamCau(da, v, kieu, hoi) {
+function chamCau(da, v, kieu, hoi, yc) {
   const n = chuan(v);
   if (!n) return { r: 0, ghi: '' };
   if (da.some((a) => chuan(a) === n)) return { r: 1, ghi: '' };
-  if (kieu !== 'cau' || (hoi && chuan(hoi) === n)) return { r: 0, ghi: '' };
-  const m = Math.max.apply(null, da.map((a) => { const c = chuan(a); return lcs(n, c) / Math.max(n.length, c.length); }));
-  return m >= 0.82 ? { r: 0.5, ghi: 'Gần đúng, được nửa điểm. Em so lại với câu mẫu nhé.' } : { r: 0, ghi: '' };
+  if (kieu === 'tu' || (hoi && chuan(hoi) === n)) return { r: 0, ghi: '' };
+  const bien = tapBien(da), ln = long(v);
+  if (kieu === 'cau' && hoi && bienCau(hoi).indexOf(ln) >= 0) return { r: 0, ghi: '' }; // chep lai cau de, chi them / bot 的…
+  const longDuoc = !hoi || !bienCau(hoi).some((x) => bien.has(x));
+  const du = tuBatBuoc(yc, da).every((w) => n.indexOf(chuan(w)) >= 0);
+  if (longDuoc && du && bien.has(ln)) return { r: 1, ghi: GHI_TD };
+  if (kieu === 'ngan') {
+    const dai = Math.max.apply(null, da.map((a) => chuan(a).length));
+    if (n.length <= dai * 3 + 12 && da.some((a) => coChua(n, chuan(a)) || coChua(ln, long(a)))) return { r: 1, ghi: 'Em viết thành câu dài hơn nhưng có đúng đáp án — máy vẫn tính đúng.' };
+    return { r: 0, ghi: '' };
+  }
+  const m = Math.max.apply(null, da.map((a) => { const c = chuan(a), lc = long(a); return Math.max(lcs(n, c) / Math.max(n.length, c.length), lc && ln ? lcs(ln, lc) / Math.max(ln.length, lc.length) : 0); }));
+  return m >= 0.82 && du ? { r: 0.5, ghi: 'Gần đúng, được nửa điểm. Em so lại với câu mẫu nhé.' } : { r: 0, ghi: '' };
 }
 function chamY(q, v) {
   const n = chuan(v);
   if (!n) return { r: 0, ghi: '' };
   if (q.da.some((a) => chuan(a) === n)) return { r: 1, ghi: '' };
-  const co = q.y.filter((g) => g.some((w) => n.indexOf(chuan(w)) >= 0)).length;
+  const ln = long(v);
+  if (tapBien(q.da).has(ln)) return { r: 1, ghi: '' };
+  const co = q.y.filter((g) => g.some((w) => n.indexOf(chuan(w)) >= 0 || (long(w) && ln.indexOf(long(w)) >= 0))).length;
   let r = co / q.y.length;
   const dai = Math.max.apply(null, q.da.map((a) => chuan(a).length));
   if (r > 0 && n.length > dai * 3 + 12) return { r: r / 2, ghi: 'Em chép dài quá, chỉ viết đúng ý cần trả lời thôi nhé.' };
@@ -282,10 +341,10 @@ function cham(ds, tl, sua) {
   oCua(ds).forEach((x) => {
     const v = tl[x.ma];
     let k;
-    if (x.q) k = x.q.k === 'chon' ? { r: v === x.q.dap ? 1 : 0, ghi: '' } : x.q.y ? chamY(x.q, v) : chamCau(x.q.da, v, 'tu');
-    else if (x.i != null) k = { r: v === x.c.da[x.i] ? 1 : 0, ghi: '' };
+    if (x.q) k = x.q.k === 'chon' ? { r: v === x.q.dap ? 1 : 0, ghi: '' } : x.q.y ? chamY(x.q, v) : chamCau(x.q.da, v, 'ngan', x.q.hoi);
+    else if (x.i != null) k = { r: v != null && chuan(v) === chuan(x.c.da[x.i]) ? 1 : 0, ghi: '' };
     else if (x.c.loai === 'W') k = chamDoan(x.c, v, baiDoc);
-    else k = chamCau(x.c.da, v, x.c.loai === 'G' || x.c.loai === 'X' ? 'tu' : 'cau', x.c.hoi);
+    else k = chamCau(x.c.da, v, x.c.loai === 'G' || x.c.loai === 'X' ? 'tu' : 'cau', x.c.hoi, x.c.loai === 'V' ? x.c.yc : '');
     k.r = Math.round(k.r * 100) / 100;
     if (sua[x.ma] != null) { k.may = k.r; k.r = sua[x.ma]; k.co = 1; if (k.ghi && k.r === 1 && x.c.loai !== 'W') k.ghi = ''; }
     ct[x.ma] = k;
@@ -546,4 +605,5 @@ function thongKe(ds, bai) {
 }
 const soCau = (ds) => ds.reduce((s, c) => s + (c.loai === 'C' ? c.da.length : c.loai === 'D' ? c.cau.length : 1), 0);
 
-module.exports = { CAP, CAP_DUOI, TEN_CAP, nguongCua, tienToBai, soatDoan, chiLoi, LOAI, TEN_LOAI, NGUONG_CHU, kho, docFile, layCau, choEm, dapAn, sachTl, sachNhap, cham, bangO, thongKe, oCua, mauCua, soCau, soChu, chuan, DIR };
+const BAN_CHAM = 2; // tang khi doi cach cham -> bai da nop duoc cham lai (chi nang diem, khong ha)
+module.exports = { BAN_CHAM, long, CAP, CAP_DUOI, TEN_CAP, nguongCua, tienToBai, soatDoan, chiLoi, LOAI, TEN_LOAI, NGUONG_CHU, kho, docFile, layCau, choEm, dapAn, sachTl, sachNhap, cham, bangO, thongKe, oCua, mauCua, soCau, soChu, chuan, DIR };

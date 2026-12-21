@@ -369,7 +369,34 @@ module.exports = function (app, o) {
   }
 
   // Bai nop: khoa 'bt|uid' -> { bt, uid, buoi, lop, tt, diem, nx, nopLuc, chamLuc, anhXoa, anh: [{id, luc}] }
+  // Doi cach cham de on (deOn.BAN_CHAM tang) -> cham lai bai da nop mot lan: diem chi NANG len (em lam dung ma may cu cham sai), khong bao gio ha.
+  // kq.bc = ban cach cham da dung; kq.cuMay = diem may cu (de co biet vi sao diem doi).
+  async function chamLaiDe(out) {
+    const can = Object.values(out).filter((n) => n.tt === 'cham' && n.kq && n.tl && !Array.isArray(n.kq.sai) && (n.kq.bc || 1) < deOn.BAN_CHAM);
+    if (!can.length) return;
+    const bt = {};
+    for (const n of can) {
+      try {
+        if (!(n.bt in bt)) bt[n.bt] = await timBt(n.bt);
+        const f = bt[n.bt];
+        if (!f || f.it.loai !== 'de-on') continue;
+        const kq = deOn.cham(cauDe(f.it), n.tl, n.kq.sua);
+        if (kq.diem > (n.diem || 0)) {
+          n.kq.cuMay = n.diem; n.diem = kq.diem;
+          Object.assign(n.kq, { dung: kq.dung, tong: kq.tong, diem: kq.diem });
+        }
+        n.kq.cao = Math.max(n.kq.cao == null ? 0 : n.kq.cao, n.diem || 0);
+        n.kq.bc = deOn.BAN_CHAM;
+        await ghiNop(n);
+      } catch (e) { console.error('khoa-hoc: cham lai de on loi', n.bt, e.message); }
+    }
+  }
   async function dsNop(loc) {
+    const out = await dsNop0(loc);
+    await chamLaiDe(out);
+    return out;
+  }
+  async function dsNop0(loc) {
     const out = {};
     if (!o.USE_DB) {
       const d = docFile();
@@ -823,7 +850,7 @@ const ketQuaDe = (ds, tl, kq, them, cap) => Object.assign({ tl, ct: kq.ct, phan:
     }
     await ghiNop({
       bt: f.it.id, uid, buoi: f.buoi.id, lop: f.buoi.lop, tt: 'cham', diem: kq.diem, nx: '', nopLuc: now, chamLuc: now, anhXoa: false, anh: [],
-      tl, kq: { dung: kq.dung, tong: kq.tong, diem: kq.diem, lan: 1, cao: kq.diem }, tuDong: false, // 2026-12-15 co giao: may cham het, tra ket qua ngay, khong cho co cham
+      tl, kq: { dung: kq.dung, tong: kq.tong, diem: kq.diem, lan: 1, cao: kq.diem, bc: deOn.BAN_CHAM }, tuDong: false, // 2026-12-15 co giao: may cham het, tra ket qua ngay, khong cho co cham
     });
     await xoaNhap(f.it.id, uid).catch(loiNhap);
     res.json(ketQuaDe(ds, tl, kq, { diem: kq.diem, lan: 1, cao: kq.diem, nx: '' }, f.it.cap));
@@ -893,6 +920,7 @@ const ketQuaDe = (ds, tl, kq, them, cap) => Object.assign({ tl, ct: kq.ct, phan:
           const s = kemNhap(ttBt(it, u, done, nop, now), it, u, nhap);
           m[u] = { tt: s.tt, diem: s.diem == null ? null : s.diem, soAnh: s.anh ? s.anh.length : 0, muon: !!s.muon };
           if (s.nhap && s.tt !== 'cham') m[u].nhap = s.nhap;
+          if (it.loai === 'de-on' && s.tong) Object.assign(m[u], { dung: s.dung, tong: s.tong, lan: s.lan, cao: s.cao });
           if (s.tt === 'cho') dem.cho++;
           else if (s.tt === 'cham') dem.cham++;
           else if (s.tt === 'lam-lai') dem.lamLai++;
@@ -998,7 +1026,7 @@ const ketQuaDe = (ds, tl, kq, them, cap) => Object.assign({ tl, ct: kq.ct, phan:
     const n = f && f.it.loai === 'de-on' ? await layNop(btId, String(req.query.hs || '')) : null;
     if (!n || !n.kq) return res.status(404).json({ error: 'Em này chưa nộp đề ôn.' });
     const ds = cauDe(f.it), kq = deOn.cham(ds, n.tl || {}, n.kq.sua);
-    res.json({ diem: n.diem, nx: n.nx || '', tt: n.tt, lan: n.kq.lan || 1, cao: n.kq.cao, dung: kq.dung, tong: kq.tong, o: deOn.bangO(ds, n.tl || {}, kq, tuDien(f.it.cap || 'hsk3')) });
+    res.json({ diem: n.diem, nx: n.nx || '', tt: n.tt, lan: n.kq.lan || 1, cao: n.kq.cao, cuMay: n.kq.cuMay == null ? null : n.kq.cuMay, dung: kq.dung, tong: kq.tong, o: deOn.bangO(ds, n.tl || {}, kq, tuDien(f.it.cap || 'hsk3')) });
   }));
   // Co sua diem tung cau (0 / nua / dung) + nhan xet -> tinh lai diem
   app.post('/api/admin/khoa-hoc/de-on/cham', o.requireAdmin, o.asyncRoute(async (req, res) => {

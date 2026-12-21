@@ -37,6 +37,10 @@
   var id = QS.get('id') || 'hsk2-test-1';
   // Xem lai mot lan thi da nop (/exam/test/?id=...&lan=<ma>[&sai=1]) — bai-thi.js; khong dung toi bai dang lam do
   var LAN = !XEM && !LOP && !IN ? (QS.get('lan') || '') : '';
+  // Lam lai cau sai cua mot lan da nop (&lamlai=1[&cau=3,7,12]): chi hien cau sai / bo trong, lam xong cham ngay.
+  // Khong luu, khong tinh diem / xep hang, khong dung toi bai dang lam do (saveState bo qua khi co LAN)
+  var LAI = !!LAN && QS.get('lamlai') === '1';
+  var lai = { ds: [], goc: null, mot: false, tatCa: 0, con: [] };
   var STORE = LOP ? 'hyv_thilop_' + LOP : 'hyv_exam_' + id;
   // phong: trang thai phong tu may chu, lech: gio may chu - gio may em, tlMay: bai da luu tren may chu (doi may)
   var lop = { pid: '', tok: '', phong: null, lech: 0, daTai: false, poll: null, luu: null, tlMay: null, daHien: false, roi: false, cauNghe: -1 };
@@ -258,7 +262,7 @@
       var total = countSection(sec);
       // Moi phan thi la mot "trang" rieng: dang thi chi hien phan dang lam (state.sec);
       // sang phan sau thi phan truoc bi khoa, khong xem lai duoc. Nop bai xong thi hien het de xem lai.
-      html += '<div class="ex-sec" data-sec="' + sec.id + '"' + (!IN && !state.submitted && si !== curSec() ? ' hidden' : '') + '>';
+      html += '<div class="ex-sec" data-sec="' + sec.id + '"' + (!IN && !LAI && !state.submitted && si !== curSec() ? ' hidden' : '') + '>';
       // Thi tren lop / ban in: khong co nut nghe — bai nghe phat qua loa cua thay co
       var coAudio = sec.audio && !LOP && !IN && !XEM;
       html += '<div class="ex-sec-head" id="sec-' + sec.id + '"><span class="ex-sec-icon">' + (ICONS[sec.icon] || '') + '</span>' +
@@ -277,10 +281,10 @@
         html += '<div class="ex-next ex-lop-cho-doc"><span class="ex-sec-icon">' + (ICONS[next.icon] || '') + '</span>' +
           '<span class="ex-next-t">' + esc(next.name) + ': (' + countSection(next) + ' câu)<small>Hết bài nghe, thầy cô sẽ mở phần ' + esc(next.name) + ' cho cả lớp — em không cần bấm gì.</small></span></div>';
       } else if (next) {
-        html += '<div class="ex-next"' + (state.submitted ? ' hidden' : '') + '><span class="ex-sec-icon">' + (ICONS[next.icon] || '') + '</span>' +
+        html += '<div class="ex-next"' + (state.submitted || LAI ? ' hidden' : '') + '><span class="ex-sec-icon">' + (ICONS[next.icon] || '') + '</span>' +
           '<span class="ex-next-t">' + esc(next.name) + ': (' + countSection(next) + ' câu)<small>Sang phần ' + esc(next.name) + ' thì không quay lại phần ' + esc(sec.name) + ' được nữa.</small></span>' +
           '<button type="button" data-next-sec="' + (si + 1) + '">Chuyển tới phần ' + esc(next.name) + ' ›</button></div>';
-      } else if (!next && !IN && !state.submitted) {
+      } else if (!next && !IN && !LAI && !state.submitted) {
         // Phan cuoi: nut Nop bai ngay cuoi trang (2026-12-02, co giao: lam xong khong phai cuon len tren tim nut Nop bai)
         html += '<div class="ex-next ex-nop-cuoi"><span class="ex-next-t">Em đã làm xong?<small>Kiểm tra lại các câu chưa làm ở bảng câu hỏi rồi nộp bài nhé.</small></span>' +
           '<button type="button" data-nop-cuoi>✅ Nộp bài</button></div>';
@@ -651,6 +655,7 @@
 
   // ---------- Sidebar ----------
   function renderSide() {
+    if (LAI) { laiSide(); return; }
     var h = '<div class="ex-timer-box"><span class="ex-timer" id="exTimer">' + ICONS.clock + '<span id="exTimerTxt">--:--:--</span></span>' +
       '<button type="button" class="ex-btn-primary" id="exSubmit">Nộp bài</button></div>' +
       '<div class="ex-rank-note" id="exRankNote">' + rankNoteHtml() + '</div>' +
@@ -820,6 +825,7 @@
 
   function bindTop() {
     $('#exBack').addEventListener('click', function () {
+      if (LAI) { location.href = linkLai(LAN); return; }
       if (LOP) {
         if (state.submitted) { location.href = '/'; return; }
         openModal('Rời phòng thi', 'Bài làm đã được lưu lên máy thầy cô. Em có thể vào lại bằng mã phòng ' + LOP + ' để làm tiếp, đồng hồ vẫn chạy.', 'Rời phòng', function () { lop.roi = true; location.href = '/'; });
@@ -837,7 +843,7 @@
     });
     $('#exPy').addEventListener('change', function () { document.body.classList.toggle('py-off', !this.checked); });
     window.addEventListener('beforeunload', function (e) {
-      if (state.submitted || lop.roi) return;
+      if (state.submitted || lop.roi || LAI) return;
       e.preventDefault(); e.returnValue = '';
     });
   }
@@ -878,6 +884,11 @@
 
   function confirmSubmit() {
     var left = allQuestions.filter(function (it) { return !hasAnswer(it.q.n); }).length;
+    if (LAI) {
+      left = lai.ds.filter(function (n) { return !hasAnswer(n); }).length;
+      openModal('Chấm bài', (left ? 'Em còn ' + left + ' câu chưa làm. ' : '') + 'Chấm các câu em vừa làm lại?', 'Chấm bài', function () { submit(false); });
+      return;
+    }
     var msg = left > 0 ? 'Em còn ' + left + ' câu chưa làm. Em có chắc chắn muốn nộp bài không?' : 'Em có chắc chắn muốn nộp bài không?';
     openModal('Nộp bài', msg, 'Đồng ý', function () { submit(false); });
   }
@@ -885,6 +896,7 @@
   // ---------- Chấm bài ----------
   function submit(auto) {
     if (state.submitted) return;
+    if (LAI) { laiCham(); return; }
     clearInterval(timerId);
     stopClip();
     var res = tinhKetQua(auto, Date.now());
@@ -1021,6 +1033,7 @@
     $('#exMain').innerHTML = '<div class="ex-card"><p>Đang mở lại bài làm…</p></div>';
     BaiThi.mot(LAN).then(function (x) {
       if (x.de !== id) throw new Error('Bài làm này thuộc đề khác.');
+      if (LAI) { laiVao(x); return; }
       state = { answers: x.tl || {}, startedAt: x.at - (x.giay || 0) * 1000, submitted: true, result: null, order: {}, lan: x.id };
       state.result = tinhKetQua(x.auto, x.at);
       // chi co chuoi dap an -> doan lai thu tu cac manh cua cau sap xep
@@ -1036,6 +1049,104 @@
       $('#exBack').addEventListener('click', function () { location.href = '/exam/'; });
     });
   }
+  // ---------- Lam lai cau sai (?lan=<ma>&lamlai=1) ----------
+  function linkLai(lanId, lamLai, ds) {
+    return '/exam/test/?id=' + encodeURIComponent(id) + '&lan=' + encodeURIComponent(lanId) + (lamLai ? '&lamlai=1' : '') + (ds && ds.length ? '&cau=' + ds.join(',') : '');
+  }
+  // cau sai / bo trong cua mot bai lam. Bo cau 缩写 HSK 6 (doc 10 phut roi an bai doc) — khong lam lai le duoc
+  function cauSai(tl) {
+    return allQuestions.filter(function (it) {
+      var v = tl[it.q.n];
+      return !it.sum && !(v !== undefined && v !== '' && isRight(it.q.n, v));
+    }).map(function (it) { return it.q.n; });
+  }
+  function laiVao(x) {
+    var tatCa = cauSai(x.tl || {});
+    // &cau=: lam lai cac cau con sai o lan lam lai truoc
+    var chon = (QS.get('cau') || '').split(',').map(function (s) { return parseInt(s, 10); }).filter(function (n) { return tatCa.indexOf(n) >= 0; });
+    lai.goc = x;
+    lai.tatCa = tatCa.length;
+    lai.mot = chon.length > 0 && chon.length < tatCa.length;
+    lai.ds = chon.length ? chon : tatCa;
+    state = { answers: {}, startedAt: Date.now(), submitted: false, result: null, order: {}, lan: x.id };
+    document.title = 'Làm lại câu sai — ' + data.title;
+    render();
+    bindTop();
+    laiAn();
+    window.scrollTo(0, 0);
+  }
+  // chi hien cac cau dang lam lai (dung chung bo loc cua trang xem lai). conSai: sau khi cham, chi hien cau van sai
+  function laiAn(conSai) {
+    allQuestions.forEach(function (it) {
+      var n = it.q.n, el = xemO(n);
+      var hien = lai.ds.indexOf(n) >= 0 && (!conSai || lai.con.indexOf(n) >= 0);
+      if (el) el.setAttribute('data-xl', hien ? 'sai' : 'dung');
+    });
+    xemLoc(true);
+    var tb = $('#exXemHet');
+    if (tb) tb.textContent = state.submitted ? 'Em làm đúng hết các câu này rồi.' : 'Lần đó em làm đúng hết, không có câu nào cần làm lại.';
+    if (!state.submitted && lai.ds.length && !$('#exLaiCuoi')) {
+      $('#exMain').insertAdjacentHTML('beforeend', '<div class="ex-next ex-nop-cuoi" id="exLaiCuoi"><span class="ex-next-t">Em làm xong ' + lai.ds.length + ' câu?<small>Bấm Chấm bài để xem câu nào đã đúng, câu nào chưa.</small></span>' +
+        '<button type="button" data-nop-cuoi>✅ Chấm bài</button></div>');
+    }
+  }
+  function laiSide() {
+    var ngay = lai.goc ? new Date(lai.goc.at).toLocaleDateString('vi-VN') : '';
+    var dung = lai.ds.length - lai.con.length;
+    var h = state.submitted
+      ? '<div class="ex-lai-hop is-xong"><p class="ex-lai-nhan">🔁 Làm lại câu sai</p><p class="ex-lai-so"><b>' + dung + '</b>/' + lai.ds.length + ' câu đúng</p>' +
+        '<p>' + (lai.con.length ? 'Còn ' + lai.con.length + ' câu chưa đúng. Em đọc đáp án và giải thích dưới mỗi câu rồi làm lại nhé.' : 'Em đã sửa đúng hết. Giỏi lắm!') + '</p>' +
+        '<div class="ex-lai-nut">' +
+        (lai.con.length ? '<a class="bt-a is-sai" href="' + esc(linkLai(LAN, true, lai.con)) + '">Làm lại ' + lai.con.length + ' câu còn sai</a>' : '') +
+        (lai.mot || !lai.con.length ? '<a class="bt-a" href="' + esc(linkLai(LAN, true)) + '">Làm lại cả ' + lai.tatCa + ' câu sai lúc đầu</a>' : '') +
+        '<a class="bt-a" href="' + esc(linkLai(LAN)) + '">← Về kết quả bài làm</a></div></div>'
+      : '<div class="ex-lai-hop"><p class="ex-lai-nhan">🔁 Làm lại câu sai</p>' +
+        '<p>' + (lai.mot ? lai.ds.length + ' câu em còn làm sai ở lần làm lại trước.' : lai.ds.length + ' câu em làm sai hoặc bỏ trống trong bài nộp ngày ' + ngay + '.') +
+        ' Lần này chỉ để luyện, không tính điểm và không lên bảng xếp hạng.</p>' +
+        '<div class="ex-lai-nut">' + (lai.ds.length ? '<button type="button" class="ex-btn-primary" id="exSubmit">Chấm bài</button>' : '') +
+        '<a class="bt-a" href="' + esc(linkLai(LAN)) + '">← Về kết quả bài làm</a></div></div>';
+    h += '<div class="ex-nav" id="exNav">';
+    data.sections.forEach(function (sec) {
+      var qs = sectionQs(sec).filter(function (q) { return lai.ds.indexOf(q.n) >= 0; });
+      if (!qs.length) return;
+      h += '<h3 data-sec-nav="' + sec.id + '">' + esc(sec.name) + '</h3><div class="ex-nav-grid">';
+      qs.forEach(function (q) {
+        var cls = state.submitted ? (lai.con.indexOf(q.n) >= 0 ? ' bad' : ' ok') : '';
+        h += '<button type="button" class="ex-dot' + cls + '" data-dot="' + q.n + '" data-goto="q-' + q.n + '">' + q.n + '</button>';
+      });
+      h += '</div>';
+    });
+    h += (state.submitted ? '' : '<div class="ex-nav-legend"><span>Chưa làm</span><span class="l-done">Đã làm</span></div>') + '</div>';
+    $('#exSide').innerHTML = h;
+    if ($('#exSubmit')) $('#exSubmit').addEventListener('click', confirmSubmit);
+  }
+  function laiCham() {
+    stopClip();
+    var a = $('#exAudio'); if (a) a.pause();
+    state.submitted = true;
+    lai.con = lai.ds.filter(function (n) { return !isRight(n, state.answers[n]); });
+    danhDauBai();
+    var cuoi = $('#exLaiCuoi'); if (cuoi) cuoi.remove();
+    document.body.classList.add('ex-ket');
+    $('#exMain').insertAdjacentHTML('afterbegin', '<div class="bt-loc" id="exLaiLoc" role="group" aria-label="Lọc câu hỏi"><button type="button" data-lai-loc="tat">Tất cả ' + lai.ds.length + ' câu</button>' +
+      '<button type="button" data-lai-loc="con">Còn sai (' + lai.con.length + ')</button></div>');
+    var loc = function (con) {
+      laiAn(con);
+      $all('#exLaiLoc [data-lai-loc]').forEach(function (b) {
+        var on = (b.getAttribute('data-lai-loc') === 'con') === con;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+    };
+    $('#exLaiLoc').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-lai-loc]');
+      if (b) loc(b.getAttribute('data-lai-loc') === 'con');
+    });
+    loc(false);
+    laiSide();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   // Thanh "Tat ca / Cau sai" o dau bai
   function ganLoc() {
     $all('#exMain [data-group]').forEach(function (g) { g.classList.remove('is-correct', 'is-wrong', 'is-skip'); });
@@ -1086,6 +1197,7 @@
       '<div class="ex-ring-txt"><b>' + pct + '%</b><span>' + (res.pass ? 'Đạt' : 'Chưa đạt') + '</span></div></div>' +
       '<div class="ex-stats"><div><small>Chính xác</small><b>' + res.correct + '</b></div><div><small>Số điểm</small><b>' + res.score + '</b><small>/ ' + res.max + '</small></div><div><small>Câu hỏi</small><b>' + res.total + '</b></div></div>' +
       (res.correct < res.total ? '<button type="button" class="bt-a is-sai bt-xem-sai" id="exXemSai">Xem câu sai (' + (res.total - res.correct) + ')</button>' : '') +
+      (!LOP && state.lan && cauSai(state.answers).length ? '<a class="bt-a bt-lam-sai" href="' + esc(linkLai(state.lan, true)) + '">🔁 Làm lại ' + cauSai(state.answers).length + ' câu sai</a>' : '') +
       (LOP ? '<div class="ex-result-actions"><a class="ex-btn-ghost" href="/">Về trang chủ</a></div></div>'
         : '<div class="ex-result-actions"><button type="button" class="ex-btn-primary" id="exRetry">Làm lại</button><a class="ex-btn-ghost" href="/exam/">Đề khác</a></div></div>');
     h2 += (LAN ? '' : '<div class="ex-rankbox" id="exRankBox"></div>') + (LOP ? '' : '<section class="bt-hop" id="exCacLan" hidden></section>');

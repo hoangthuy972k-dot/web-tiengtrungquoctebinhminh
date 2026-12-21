@@ -52,3 +52,16 @@ body.ex-ket .ex-chip.is-used { opacity: 1; }
   .bt-nut .bt-a { flex: 1; }
 }
 #xemLai { scroll-margin-top: 84px; }
+
+/* Lam lai cau sai (&lamlai=1): hop dau cot ben + nut tren man ket qua */
+.bt-lam-sai { width: 100%; margin: 10px 0 0; }
+.ex-lai-hop { flex: none; padding: 16px 18px; border-radius: 20px; background: #fff; box-shadow: 0 8px 24px rgba(32, 30, 28, 0.08); color: #1f1a17; }
+.ex-lai-hop p { margin: 6px 0 0; font-size: 0.92rem; line-height: 1.5; color: #5f5952; }
+.ex-lai-hop .ex-lai-nhan { margin: 0; font-size: 1rem; font-weight: 800; color: #1f1a17; }
+.ex-lai-so { font-variant-numeric: tabular-nums; }
+.ex-lai-so b { font-size: 2rem; color: #17693a; }
+.ex-lai-nut { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 0; }
+.ex-lai-nut .bt-a, .ex-lai-nut .ex-btn-primary { width: 100%; white-space: normal; text-align: center; }
+.bt-loc button[data-lai-loc="con"].is-on { background: #c8372d; }
+.ex-lai-hop + .ex-nav h3 { margin-bottom: 10px; }
+.ex-lai-hop + .ex-nav .ex-nav-grid + h3 { margin-top: 18px; }

@@ -28,6 +28,8 @@
   var KQ_KEY = 'hyv_hsk30_ketqua';        // ket qua gan nhat moi de (tren may)
   var LAM_KEY = 'hyv_hsk30_lam_' + ID;    // bai dang lam do (tai lai trang khong mat)
   var LAN = PARAMS.get('lan') || '';      // xem lai mot lan da nop (bai-thi.js): /hsk30?id=...&lan=<ma>[&sai=1]
+  // lam lai cau sai cua lan da nop: /hsk30?id=...&lan=<ma>&lamlai=1[&cau=3,7] — che do Luyen tap chi gom cau sai, khong luu, khong tinh diem
+  var LAI = !!LAN && PARAMS.get('lamlai') === '1';
   var KIEU_VIET = { vietchu: 1, datcau: 1, vanngan: 1 };
 
   function $(s, r) { return (r || document).querySelector(s); }
@@ -232,6 +234,7 @@
 
   var hanLuu = null;
   function luuTam() {
+    if (S.lai) return; // lam lai cau sai: khong de len bai dang lam do cua de nay
     ghi(LAM_KEY, {
       mode: S.mode, phase: S.phase, answers: S.answers, cur: S.cur, daKiem: S.daKiem, aiDiem: S.aiDiem,
       secHet: S.secHet, audioT: S.audio ? S.audio.currentTime : 0, luu: Date.now(),
@@ -245,7 +248,7 @@
     document.body.classList.toggle('an-py', !S.pinyin);
     app.innerHTML =
       '<header class="t3-top">' +
-        '<div class="t3-top-trai"><span class="t3-logo">HSK</span><span class="t3-top-ten"><b>' + CAP_ZH[de.capDo] + '级 · ' + (S.mode === 'that' ? 'Thi thật' : 'Luyện tập') + '</b><small id="phanTen"></small></span></div>' +
+        '<div class="t3-top-trai"><span class="t3-logo">HSK</span><span class="t3-top-ten"><b>' + CAP_ZH[de.capDo] + '级 · ' + (S.lai ? 'Làm lại câu sai' : S.mode === 'that' ? 'Thi thật' : 'Luyện tập') + '</b><small id="phanTen"></small></span></div>' +
         '<div class="t3-dongho" id="dongHo" aria-live="off">' + ICON.dong + '<span id="dongHoSo">--:--</span></div>' +
         '<div class="t3-top-phai">' +
           (de.pinyin ? '<button type="button" class="t3-py-nut" id="pyNut" aria-pressed="' + S.pinyin + '">Pinyin</button>' : '') +
@@ -270,6 +273,7 @@
 
   function veLuoiCau() {
     return S.de.sections.map(function (sec, si) {
+      if (!S.ds.some(function (it) { return it.si === si; })) return '';
       return '<div class="t3-nhom"><p class="t3-nhom-ten">' + iconPhan(sec) + esc(sec.ten) + ' <span class="t3-zh">' + esc(sec.tenZh) + '</span></p><div class="t3-luoi">' +
         S.ds.map(function (it, i) {
           if (it.si !== si) return '';
@@ -465,7 +469,7 @@
       (q.mau ? '<p class="t3-giai-lt"><span>' + (k === 'vanngan' ? 'Bài mẫu' : 'Câu mẫu') + '</span>' + esc(q.mau).replace(/\n/g, '<br>') + '</p>' : '') +
       (q.giai ? '<p class="t3-giai-nd">' + esc(q.giai) + '</p>' : '') +
       (tuDo ? '<div class="t3-ai-kq" id="aiKq" data-ai-n="' + q.n + '"><button type="button" class="t3-nut t3-nut-nho" data-ai-cham="' + q.n + '">Nhờ AI chấm câu này</button></div>' : '') +
-      (S.mode === 'luyen' ? '<button type="button" class="t3-nut t3-nut-nho" id="chonLai">' + (laViet(it) ? 'Làm lại câu này' : 'Chọn lại') + '</button>' : '') +
+      (S.mode === 'luyen' && !S.lai ? '<button type="button" class="t3-nut t3-nut-nho" id="chonLai">' + (laViet(it) ? 'Làm lại câu này' : 'Chọn lại') + '</button>' : '') +
     '</section>';
   }
 
@@ -719,6 +723,7 @@
   function moLan() {
     return BaiThi.mot(LAN).then(function (x) {
       if (x.de !== ID) throw { ma: 404, message: 'Bài làm này thuộc đề khác.' };
+      if (LAI) { laiVao(x); return; }
       S.mode = x.mode === 'luyen' ? 'luyen' : 'that';
       S.answers = x.tl || {};
       S.aiDiem = x.ai || {};
@@ -739,6 +744,12 @@
   function nopBai(hetGio) {
     clearInterval(S.timer);
     if (S.audio) { S.audio.pause(); S.audio.ontimeupdate = null; S.audio.onended = null; }
+    if (S.lai) {
+      S.phase = 'xong';
+      S.lai.con = S.ds.filter(function (it) { return !datCau(it); });
+      veKetQua(null, 0, false);
+      return;
+    }
     var diem = tinhDiem();
     var tong = tongDiem(diem);
     var kq = { mode: S.mode, tong: tong, toiDa: diem.length * 100, at: Date.now(), phan: diem.map(function (d) { return { ten: d.ten, diem: d.diem }; }) };
@@ -759,16 +770,51 @@
     veKetQua(diem, tong, hetGio);
   }
 
+  /* ---------- Lam lai cau sai ---------- */
+  function linkXem() { return '/hsk30?id=' + encodeURIComponent(ID) + '&lan=' + encodeURIComponent(S.lan); }
+  function linkLai(ds) { return linkXem() + '&lamlai=1' + (ds && ds.length ? '&cau=' + ds.map(function (it) { return it.q.n; }).join(',') : ''); }
+  function laiVao(x) {
+    S.lan = x.id;
+    S.lucNop = x.at;
+    S.answers = x.tl || {};
+    S.aiDiem = x.ai || {};
+    var tatCa = S.ds.filter(function (it) { return !datCau(it); });
+    var chon = (PARAMS.get('cau') || '').split(',');
+    var ds = tatCa.filter(function (it) { return chon.indexOf(String(it.q.n)) >= 0; });
+    S.lai = { tatCa: tatCa.length, mot: ds.length > 0 && ds.length < tatCa.length, con: [] };
+    S.ds = ds.length ? ds : tatCa;
+    if (!S.ds.length) {
+      app.innerHTML = khung(esc(S.de.ten)) + '<main class="t3-wrap"><section class="t3-hop"><h1>Không có câu nào cần làm lại</h1><p>Lần đó em làm đúng hết.</p>' +
+        '<a class="t3-nut t3-nut-chinh" href="' + esc(linkXem()) + '">Về kết quả bài làm</a></section></main>';
+      return;
+    }
+    document.title = 'Làm lại câu sai — ' + S.de.ten;
+    batDau('luyen', null);
+  }
+  function laiHop() {
+    var L = S.lai, dung = S.ds.length - L.con.length;
+    return '<section class="t3-kq">' +
+      '<p class="t3-eyebrow">Làm lại câu sai · ' + esc(S.de.ten) + '</p>' +
+      '<div class="t3-kq-tong"><b>' + dung + '</b><span>/ ' + S.ds.length + ' câu đúng</span></div>' +
+      '<p class="t3-kq-dat' + (L.con.length ? '' : ' is-dat') + '">' + (L.con.length ? 'Còn ' + L.con.length + ' câu chưa đúng. Em xem đáp án, lời thoại và giải thích bên dưới rồi làm lại nhé.' : 'Em đã sửa đúng hết. Giỏi lắm!') + '</p>' +
+      '<p class="t3-ghi">Lần làm lại chỉ để luyện, không tính điểm và không lên bảng xếp hạng.</p>' +
+      '<div class="t3-hang">' +
+        (L.con.length ? '<a class="t3-nut t3-nut-chinh" href="' + esc(linkLai(L.con)) + '">Làm lại ' + L.con.length + ' câu còn sai</a>' : '') +
+        (L.mot || !L.con.length ? '<a class="t3-nut" href="' + esc(linkLai()) + '">Làm lại cả ' + L.tatCa + ' câu sai lúc đầu</a>' : '') +
+        '<a class="t3-nut" href="' + esc(linkXem()) + '">← Về kết quả bài làm</a>' +
+      '</div></section>';
+  }
+
   function veKetQua(diem, tong, hetGio) {
     var de = S.de;
-    var toiDa = diem.length * 100;
-    var moc = mocDat(diem);
+    var toiDa = diem ? diem.length * 100 : 0;
+    var moc = diem ? mocDat(diem) : 0;
     var dat = tong >= moc;
     document.onkeydown = null;
     var soSai = S.ds.filter(function (it) { return !datCau(it); }).length;
     app.innerHTML = khung(esc(de.ten)) +
       '<main class="t3-wrap">' +
-        '<section class="t3-kq">' +
+        (S.lai ? laiHop() : '<section class="t3-kq">' +
           (hetGio ? '<p class="t3-het-gio">Hết giờ — bài đã được nộp tự động.</p>' : '') +
           '<p class="t3-eyebrow">' + (S.mode === 'that' ? 'Kết quả thi thật' : 'Kết quả luyện tập') + (S.lucNop ? ' · ' + new Date(S.lucNop).toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '') + '</p>' +
           '<div class="t3-kq-tong"><b>' + tong + '</b><span>/ ' + toiDa + ' điểm</span></div>' +
@@ -778,11 +824,12 @@
               '<div class="t3-kq-bar"><i style="width:' + d.diem + '%"></i></div></div>';
           }).join('') + '</div>' +
           '<div class="t3-hang">' +
-            '<a class="t3-nut t3-nut-chinh" href="/hsk30?id=' + encodeURIComponent(ID) + '">Làm lại</a>' +
+            (S.lan && soSai ? '<a class="t3-nut t3-nut-chinh" href="' + esc(linkLai()) + '">🔁 Làm lại ' + soSai + ' câu sai</a>' : '') +
+            '<a class="t3-nut' + (S.lan && soSai ? '' : ' t3-nut-chinh') + '" href="/hsk30?id=' + encodeURIComponent(ID) + '">Làm lại cả đề</a>' +
             '<a class="t3-nut" href="/exam/">Về danh sách đề</a>' +
           '</div>' +
-        '</section>' +
-        '<section class="bt-hop" id="cacLan" hidden></section>' +
+        '</section>') +
+        (S.lai ? '' : '<section class="bt-hop" id="cacLan" hidden></section>') +
         '<section class="t3-xemlai" id="xemLai"><div class="t3-xemlai-dau"><h2>Xem lại bài</h2>' +
           '<div class="t3-loc" role="tablist"><button type="button" class="is-on" data-loc="tat">Tất cả</button><button type="button" data-loc="sai">Câu chưa đạt (' + soSai + ')</button></div></div>' +
           '<div id="dsXem"></div></section>' +
@@ -830,6 +877,7 @@
     var moSai = LAN && PARAMS.get('sai') === '1';
     loc(moSai ? 'sai' : 'tat');
     window.scrollTo(0, 0);
+    if (S.lai) return;
     BaiThi.ve($('#cacLan'), ID, { tieuDe: 'Các lần đã làm đề này', dangXem: S.lan, dau: 3, khiCo: moSai ? BaiThi.duaToi($('#xemLai')) : null });
   }
 

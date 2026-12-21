@@ -5295,12 +5295,23 @@
     });
   }
 
+  // O bang: chi co chu Han ngan -> chu to (wb-td-han); cau dai -> canh trai (wb-td-dai)
+  function wbTdLop(cell) {
+    var t = String(cell == null ? '' : cell).replace(/<[^>]*>/g, '').trim();
+    if (t && t.length <= 4 && /^[\u3400-\u9fff\u2e80-\u2fdf\u31c0-\u31ef·、 ]+$/.test(t)) return ' class="wb-td-han"';
+    if (t.length > 14) return ' class="wb-td-dai"';
+    return '';
+  }
+
   function wbRenderTable(block) {
+    // cot nao co o dai thi ca cot canh trai cho thang hang
+    var cotDai = {};
+    block.rows.forEach(function (row) { row.forEach(function (cell, ci) { if (wbTdLop(cell) === ' class="wb-td-dai"') cotDai[ci] = 1; }); });
     var theadHtml = block.headers
-      ? '<thead><tr>' + block.headers.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead>'
+      ? '<thead><tr>' + block.headers.map(function (h, hi) { return '<th' + (cotDai[hi] ? ' class="wb-td-dai"' : '') + '>' + h + '</th>'; }).join('') + '</tr></thead>'
       : '';
     var rowsHtml = block.rows.map(function (row) {
-      return '<tr>' + row.map(function (cell) { return '<td>' + (cell === '' ? '—' : cell) + '</td>'; }).join('') + '</tr>';
+      return '<tr>' + row.map(function (cell, ci) { var lop = wbTdLop(cell); if (cotDai[ci] && lop !== ' class="wb-td-han"') lop = ' class="wb-td-dai"'; return '<td' + lop + '>' + (cell === '' ? '—' : cell) + '</td>'; }).join('') + '</tr>';
     }).join('');
     return '<div class="wb-block">' +
       (block.caption ? '<div class="wb-block-caption">' + block.caption + '</div>' : '') +
@@ -5397,7 +5408,9 @@
   function wbRenderBlankdrill(block, si, bi) {
     var blockId = 'wbdrill-' + (wbBlockSeq++);
     var dk = wbDrillThuTu(si, bi);
-    return '<div class="wb-block wb-drill-block" id="' + blockId + '">' +
+    // cau dai (dien tu vao cau) -> the rong, chu canh trai; am tiet ngan -> the nho nhu cu
+    var dai = block.items.some(function (it) { return (String(it.before || '') + String(it.after || '')).replace(/<[^>]*>/g, '').length > 6; });
+    return '<div class="wb-block wb-drill-block' + (dai ? ' wb-drill-cau' : '') + '" id="' + blockId + '">' +
       (block.caption ? '<div class="wb-block-caption">' + block.caption + '</div>' : '') +
       '<p class="wb-note">' + (block.hint || 'Nghe audio phía trên, điền trực tiếp vào ô trống rồi bấm "Xem đáp án" để đối chiếu.') + '</p>' +
       '<div class="wb-drill-chips">' +
@@ -5716,7 +5729,10 @@
         return '<div class="wb-dlgpic-card">' +
           '<div class="wb-dlgpic-num">' + (i + 1) + '</div>' +
           '<div class="wb-dlgpic-img"><img src="' + it.img + '" alt="" loading="lazy"></div>' +
-          '<div class="wb-dlgpic-lines">' + it.lines.map(function (l) { return '<div>' + l + '</div>'; }).join('') + '</div>' +
+          '<div class="wb-dlgpic-lines">' + it.lines.map(function (l) {
+            var m = /^\s*([A-ZＡ-Ｚ])\s*[:：]\s*([\s\S]*)$/.exec(l);
+            return m ? '<div class="wb-dlg-dong"><b class="wb-dlg-ai">' + m[1] + '</b><span>' + m[2] + '</span></div>' : '<div class="wb-dlg-dong"><span>' + l + '</span></div>';
+          }).join('') + '</div>' +
           '</div>';
       }).join('') +
       '</div></div>';

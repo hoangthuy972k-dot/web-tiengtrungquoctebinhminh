@@ -10588,3 +10588,77 @@ a.assign-part { text-decoration: none; }
 .mt-bank.mt-bank-cau { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 10px; padding: 14px; border-radius: 18px; background: color-mix(in srgb, var(--lop-o) 30%, transparent); }
 .mt-bank-cau .mt-bank-item { display: flex; align-items: flex-start; padding: 10px 14px; }
 .mt-bank-cau .mt-bank-item .hanzi { font-size: clamp(1.1rem, 1.8vw, 1.3rem); line-height: 1.45; }
+
+/* ===== Sach bai tap (moi cap, nhat la HSK 1 / HSK 2 3.0): bo cuc moi 2026-12-21 =====
+   cung ngon ngu voi de mo phong: tieu de co dau vuong, so cau la vong nau, the vien kem */
+#workbookPractice .wb-block { margin-bottom: var(--space-6); }
+#workbookPractice .wb-block-caption {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 1.08rem; font-weight: 800; color: var(--fg-gray-900); margin-bottom: 8px; line-height: 1.35;
+}
+#workbookPractice .wb-block-caption::before {
+  content: ''; flex: none; width: 12px; height: 12px; border-radius: 4px;
+  background: var(--lop-chon); transform: rotate(45deg);
+}
+#workbookPractice .wb-note { margin-top: 0; }
+/* Bang */
+#workbookPractice .wb-table-wrap { border: 2px solid var(--lop-o); border-radius: 18px; overflow-x: auto; background: var(--lop-giay); }
+#workbookPractice .wb-table { border: 0; border-radius: 0; width: 100%; }
+#workbookPractice .wb-table th {
+  background: color-mix(in srgb, var(--lop-o) 55%, var(--lop-giay)); color: var(--fg-gray-900);
+  font-size: 0.86rem; font-weight: 800; padding: 10px 14px;
+}
+#workbookPractice .wb-table td { font-size: 1.16rem; padding: 11px 14px; line-height: 1.5; }
+#workbookPractice .wb-table tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--lop-o) 16%, transparent); }
+#workbookPractice .wb-table td.wb-td-han { font-family: var(--font-hanzi); font-size: 1.45rem; color: var(--fg-gray-900); }
+#workbookPractice .wb-table td.wb-td-dai { text-align: left; }
+/* Tranh + chu */
+#workbookPractice .wb-photo-grid { grid-template-columns: repeat(auto-fill, minmax(min(44%, 150px), 1fr)); gap: 12px; }
+#workbookPractice .wb-photo-card { border: 2px solid var(--lop-o); border-radius: 16px; background: var(--lop-giay); box-shadow: 0 3px 0 var(--lop-mo); overflow: hidden; }
+#workbookPractice .wb-photo-py { font-size: 0.9rem; }
+#workbookPractice .wb-photo-hz { font-size: 1.45rem; padding-bottom: 6px; }
+/* So cau: vong nau chu vang (giong de mo phong) */
+#workbookPractice .wb-drill-no,
+#workbookPractice .wb-tonemc-no {
+  top: 10px; left: 10px; width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--lop-nhan); color: var(--lop-nhan-chu); font-size: 0.85rem; font-weight: 800;
+  font-family: var(--font-body, 'Be Vietnam Pro', sans-serif);
+}
+#workbookPractice .wb-drill-chip,
+#workbookPractice .wb-tonemc-item { border: 2px solid var(--lop-o); border-radius: 18px; background: var(--lop-giay); box-shadow: 0 3px 0 var(--lop-mo); }
+#workbookPractice .wb-drill-chip { padding-top: 44px; }
+#workbookPractice .wb-tonemc-item { padding-top: 12px; }
+#workbookPractice .wb-tonemc-prompt { padding: 0 36px; min-height: 32px; display: flex; align-items: center; justify-content: center; }
+#workbookPractice .wb-tonemc-prompt { font-size: 1.4rem; }
+/* Dien tu vao cau: the rong, cau chay mot dong, chu canh trai */
+#workbookPractice .wb-drill-cau .wb-drill-chips { grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); }
+#workbookPractice .wb-drill-cau .wb-drill-chip {
+  display: block; text-align: left; min-height: 0;
+  padding: 14px 16px 14px 52px; line-height: 2.1; font-size: clamp(1.15rem, 1.8vw, 1.3rem);
+}
+#workbookPractice .wb-drill-cau .wb-drill-no { top: 19px; left: 14px; }
+#workbookPractice .wb-drill-cau .wb-drill-input { display: inline-block; vertical-align: middle; margin: 0 4px; }
+#workbookPractice .wb-drill-cau.is-revealed .wb-drill-answer,
+#workbookPractice .wb-drill-cau.is-revealed .wb-drill-giai { display: block; line-height: 1.5; }
+/* Tranh hoi thoai: the rong hon, loi thoai canh trai, nhan A/B rieng */
+#workbookPractice .wb-dlgpic-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 14px; }
+#workbookPractice .wb-dlgpic-card { border: 2px solid var(--lop-o); border-radius: 18px; background: var(--lop-giay); box-shadow: 0 3px 0 var(--lop-mo); padding-bottom: 12px; }
+#workbookPractice .wb-dlgpic-num { width: 30px; height: 30px; top: 10px; left: 10px; background: var(--lop-nhan); color: var(--lop-nhan-chu); font-size: 0.9rem; font-weight: 800; }
+#workbookPractice .wb-dlgpic-lines { text-align: left; padding: 10px 14px 0; display: grid; gap: 6px; font-size: clamp(1.1rem, 1.6vw, 1.22rem); line-height: 1.5; }
+.wb-dlg-dong { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.wb-dlg-ai {
+  display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%;
+  background: color-mix(in srgb, var(--lop-chon) 25%, transparent); color: var(--fg-gray-900);
+  font-family: var(--font-body, 'Be Vietnam Pro', sans-serif); font-size: 0.8rem; font-weight: 800; transform: translateY(-2px);
+}
+/* Tu doc theo */
+#workbookPractice .wb-word-chip { border: 2px solid var(--lop-o); border-radius: 14px; background: var(--lop-giay); }
+#workbookPractice .wb-table th.wb-td-dai { text-align: left; }
+#workbookPractice .wb-drill-cau .wb-drill-answer { text-align: left; margin-top: 4px; }
+/* Dien thoai: tranh hoi thoai thanh the ngang (tranh trai, loi thoai phai) cho gon */
+@media (max-width: 560px) {
+  #workbookPractice .wb-dlgpic-card { display: grid; grid-template-columns: 42% minmax(0, 1fr); align-items: center; padding-bottom: 0; }
+  #workbookPractice .wb-dlgpic-img { height: 100%; aspect-ratio: auto; min-height: 120px; }
+  #workbookPractice .wb-dlgpic-lines { padding: 10px 12px; font-size: 1.05rem; }
+}

@@ -12,6 +12,9 @@
          node tools/build-lop.js hsk3v3     (mot cap)
    Chay lai moi khi them / sua bai. Xong chay: node tools/stamp-assets.js --that */
 const fs = require('fs');
+// Nghia tieng Viet cho cau xep (tools/xep-cau-vn/nghia.json) — cau chua co context thi lay o day
+const NGHIA_XEP = (() => { try { return JSON.parse(require('fs').readFileSync(require('path').join(__dirname, 'xep-cau-vn', 'nghia.json'), 'utf8')); } catch (e) { return {}; } })();
+const nghiaXep = (zh) => NGHIA_XEP[String(zh || '').replace(/[\s，。？！、；：,.?!;:"'“”‘’「」『』《》（）()…—\-·~～]/g, '')] || '';
 const path = require('path');
 const vm = require('vm');
 const W = path.join(__dirname, '..', 'public');
@@ -180,7 +183,7 @@ function dungCap(level) {
       if (ng) { m.post = m.post.slice(0, ng.index).trimEnd(); m.hint = (m.hint ? m.hint + ' — ' : '') + ng[1].trim(); }
       if (!m.hint) delete m.hint;
       const k = m.pre + '|' + m.options[m.answer] + '|' + m.post; if (seenM[k]) return; seenM[k] = 1; mcs.push(m); };
-    const themS = (s) => { if (seenS[s.answer] || !xepDuoc(s.words, s.answer)) return; seenS[s.answer] = 1; sorts.push(s); };
+    const themS = (s) => { if (seenS[s.answer] || !xepDuoc(s.words, s.answer)) return; seenS[s.answer] = 1; if (!String(s.context || '').trim()) s.context = nghiaXep(s.answer); sorts.push(s); };
 
     /* ---- 1) bai tap rieng cua bai ---- */
     const fills = (D.fill || []).filter((q) => q && q.ans);

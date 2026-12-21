@@ -32,6 +32,29 @@
   function coHan(s) { return /[㐀-鿿]/.test(str(s)); }
   // Bo dau cau, khoang trang -> khoa so khop cau Trung
   function khoaZh(s) { return str(s).replace(/[\s，。？！、；：,.?!;:"'“”‘’「」『』《》（）()…—\-·~～]/g, ''); }
+  // Cau "dien tu": khong lay tu dong nghia lam phuong an sai (汉语 / 中文 deu dien duoc vao 我的＿＿老师)
+  var NHOM_DN = [['汉语', '中文'], ['爸爸', '父亲'], ['妈妈', '母亲'], ['二', '两'], ['会', '能', '可以'], ['高兴', '快乐', '开心'],
+    ['漂亮', '好看', '美丽'], ['饭店', '饭馆'], ['商店', '店'], ['时候', '时间'], ['觉得', '认为'], ['已经', '早就'], ['刚', '刚才'],
+    ['一起', '一块儿'], ['还是', '或者'], ['非常', '很', '特别', '真'], ['想', '要'], ['电脑', '计算机'], ['再见', '拜拜'], ['谢谢', '感谢'],
+    ['房子', '房间'], ['马上', '立刻'], ['常常', '经常', '常'], ['一点儿', '有点儿'], ['朋友', '好朋友'], ['小姐', '女士'], ['先生', '男士']];
+  function cumNghia(vn) {
+    return str(vn).toLowerCase().replace(/\([^)]*\)|（[^）]*）/g, ',').split(/[,;/、]|\bhoặc\b/)
+      .map(function (p) { return p.replace(/[.…!?"“”«»]/g, '').replace(/\s+/g, ' ').trim(); }).filter(Boolean);
+  }
+  function dongNghia(a, b) {
+    var za = str(a.zh), zb = str(b.zh);
+    if (!za || !zb) return false;
+    if (za === zb || za.indexOf(zb) >= 0 || zb.indexOf(za) >= 0) return true;
+    for (var i = 0; i < NHOM_DN.length; i++) if (NHOM_DN[i].indexOf(za) >= 0 && NHOM_DN[i].indexOf(zb) >= 0) return true;
+    var ca = cumNghia(a.vn), cb = cumNghia(b.vn);
+    return ca.some(function (x) {
+      return cb.some(function (y) {
+        if (x === y) return true;
+        var ngan = x.length < y.length ? x : y, dai = ngan === x ? y : x;
+        return ngan.split(' ').length >= 2 && (' ' + dai + ' ').indexOf(' ' + ngan + ' ') >= 0;
+      });
+    });
+  }
   function tron(a) {
     a = a.slice();
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
@@ -452,7 +475,7 @@
       case 'dien':
         x = chonMuc([P.dien], loai, nho);
         if (x) {
-          var v2 = x.v, khac = tron(P.vocab.filter(function (w) { return w.zh !== v2.zh && x.pre.indexOf(w.zh) < 0 && x.post.indexOf(w.zh) < 0; }));
+          var v2 = x.v, khac = tron(P.vocab.filter(function (w) { return w.zh !== v2.zh && x.pre.indexOf(w.zh) < 0 && x.post.indexOf(w.zh) < 0 && !dongNghia(w, v2); }));
           // uu tien tu cung so chu de kho doan theo do dai
           khac.sort(function (a, b) { return Math.abs(a.zh.length - v2.zh.length) - Math.abs(b.zh.length - v2.zh.length); });
           var opts2 = tron([v2.zh].concat(khac.slice(0, 3).map(function (w) { return w.zh; })));
@@ -600,6 +623,7 @@
 
   var LOI = {
     _boCauDt: boCauDt,
+    _dongNghia: dongNghia,
     _soCauDt: soCauDt,
     _taoCau: function (opt, loai, nho) { return taoCauP(chuanHoa(opt), loai, nho); },
     _loaiCo: function (opt) { return loaiCo(chuanHoa(opt)); },

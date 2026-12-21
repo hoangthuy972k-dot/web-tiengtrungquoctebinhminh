@@ -2851,68 +2851,20 @@ var wbData = {
             {
               n: 4,
               part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng',
-              options: [
-                { key: 'A', text: '每天读历史书', py: 'měitiān dú lìshǐ shū' },
-                { key: 'B', text: '上课认真听课', py: 'shàngkè rènzhēn tīngkè' },
-                { key: 'C', text: '看同学的笔记', py: 'kàn tóngxué de bǐjì' }
-              ],
+              options: [{ key: 'A', text: '每天读历史书' }, { key: 'B', text: '上课认真听课' }, { key: 'C', text: '看同学的笔记' }],
               answer: 'B'
             },
-            {
-              n: 5,
-              options: [
-                { key: 'A', text: '老师没讲过', py: 'lǎoshī méi jiǎngguo' },
-                { key: 'B', text: '女的做对了', py: 'nǚ de zuò duì le' },
-                { key: 'C', text: '男的觉得不太难', py: 'nán de juéde bú tài nán' }
-              ],
-              answer: 'C'
-            },
-            {
-              n: 6,
-              options: [
-                { key: 'A', text: '考得不好', py: 'kǎo de bù hǎo' },
-                { key: 'B', text: '没准备考试', py: 'méi zhǔnbèi kǎoshì' },
-                { key: 'C', text: '每天都复习', py: 'měitiān dōu fùxí' }
-              ],
-              answer: 'C'
-            },
+            { n: 5, options: [{ key: 'A', text: '老师没讲过' }, { key: 'B', text: '女的做对了' }, { key: 'C', text: '男的觉得不太难' }], answer: 'C' },
+            { n: 6, options: [{ key: 'A', text: '考得不好' }, { key: 'B', text: '没准备考试' }, { key: 'C', text: '每天都复习' }], answer: 'C' },
             {
               n: 7,
               part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng',
-              options: [
-                { key: 'A', text: '学习很认真', py: 'xuéxí hěn rènzhēn' },
-                { key: 'B', text: '不常写作业', py: 'bù cháng xiě zuòyè' },
-                { key: 'C', text: '让妈妈检查作业', py: 'ràng māma jiǎnchá zuòyè' }
-              ],
+              options: [{ key: 'A', text: '学习很认真' }, { key: 'B', text: '不常写作业' }, { key: 'C', text: '让妈妈检查作业' }],
               answer: 'A'
             },
-            {
-              n: 8,
-              options: [
-                { key: 'A', text: '画画', py: 'huàhuà' },
-                { key: 'B', text: '中文歌', py: 'Zhōngwén gē' },
-                { key: 'C', text: '中国电影', py: 'Zhōngguó diànyǐng' }
-              ],
-              answer: 'B'
-            },
-            {
-              n: 9,
-              options: [
-                { key: 'A', text: '不爱看书', py: 'bú ài kànshū' },
-                { key: 'B', text: '学习认真', py: 'xuéxí rènzhēn' },
-                { key: 'C', text: '每天很早回家', py: 'měitiān hěn zǎo huíjiā' }
-              ],
-              answer: 'B'
-            },
-            {
-              n: 10,
-              options: [
-                { key: 'A', text: '快要考试了', py: 'kuàiyào kǎoshì le' },
-                { key: 'B', text: '姐姐影响了他', py: 'jiějie yǐngxiǎng le tā' },
-                { key: 'C', text: '考试成绩不好', py: 'kǎoshì chéngjì bù hǎo' }
-              ],
-              answer: 'B'
-            }
+            { n: 8, options: [{ key: 'A', text: '画画' }, { key: 'B', text: '中文歌' }, { key: 'C', text: '中国电影' }], answer: 'B' },
+            { n: 9, options: [{ key: 'A', text: '不爱看书' }, { key: 'B', text: '学习认真' }, { key: 'C', text: '每天很早回家' }], answer: 'B' },
+            { n: 10, options: [{ key: 'A', text: '快要考试了' }, { key: 'B', text: '姐姐影响了他' }, { key: 'C', text: '考试成绩不好' }], answer: 'B' }
           ],
           reading: [
             {

@@ -69,13 +69,13 @@ module.exports = {
           { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-10-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-10-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-10-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-10-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'A' },
           { n: 2, letters: ['A', 'B', 'C'], answer: 'B' },
           { n: 3, letters: ['A', 'B', 'C'], answer: 'C' },
-          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '每天读历史书', py: 'měitiān dú lìshǐ shū' }, { key: 'B', text: '上课认真听课' }, { key: 'C', text: '看同学的笔记' }], answer: 'B' },
-          { n: 5, options: [{ key: 'A', text: '老师没讲过', py: 'lǎoshī méi jiǎngguo' }, { key: 'B', text: '女的做对了' }, { key: 'C', text: '男的觉得不太难' }], answer: 'C' },
-          { n: 6, options: [{ key: 'A', text: '考得不好' }, { key: 'B', text: '没准备考试' }, { key: 'C', text: '每天都复习' }], answer: 'C' },
-          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '学习很认真' }, { key: 'B', text: '不常写作业' }, { key: 'C', text: '让妈妈检查作业' }], answer: 'A' },
-          { n: 8, options: [{ key: 'A', text: '画画' }, { key: 'B', text: '中文歌', py: 'Zhōngwén gē' }, { key: 'C', text: '中国电影', py: 'Zhōngguó diànyǐng' }], answer: 'B' },
-          { n: 9, options: [{ key: 'A', text: '不爱看书' }, { key: 'B', text: '学习认真' }, { key: 'C', text: '每天很早回家' }], answer: 'B' },
-          { n: 10, options: [{ key: 'A', text: '快要考试了' }, { key: 'B', text: '姐姐影响了他' }, { key: 'C', text: '考试成绩不好' }], answer: 'B' }
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '每天读历史书', py: false }, { key: 'B', text: '上课认真听课', py: false }, { key: 'C', text: '看同学的笔记', py: false }], answer: 'B' },
+          { n: 5, options: [{ key: 'A', text: '老师没讲过', py: false }, { key: 'B', text: '女的做对了', py: false }, { key: 'C', text: '男的觉得不太难', py: false }], answer: 'C' },
+          { n: 6, options: [{ key: 'A', text: '考得不好', py: false }, { key: 'B', text: '没准备考试', py: false }, { key: 'C', text: '每天都复习', py: false }], answer: 'C' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '学习很认真', py: false }, { key: 'B', text: '不常写作业', py: false }, { key: 'C', text: '让妈妈检查作业', py: false }], answer: 'A' },
+          { n: 8, options: [{ key: 'A', text: '画画', py: false }, { key: 'B', text: '中文歌', py: false }, { key: 'C', text: '中国电影', py: false }], answer: 'B' },
+          { n: 9, options: [{ key: 'A', text: '不爱看书', py: false }, { key: 'B', text: '学习认真', py: false }, { key: 'C', text: '每天很早回家', py: false }], answer: 'B' },
+          { n: 10, options: [{ key: 'A', text: '快要考试了', py: false }, { key: 'B', text: '姐姐影响了他', py: false }, { key: 'C', text: '考试成绩不好', py: false }], answer: 'B' }
         ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,

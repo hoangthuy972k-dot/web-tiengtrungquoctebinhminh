@@ -2675,64 +2675,20 @@ var wbData = {
             {
               n: 4,
               part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng',
-              options: [
-                { key: 'A', text: '球踢得不好', py: 'qiú tī de bù hǎo' },
-                { key: 'B', text: '没看完比赛', py: 'méi kànwán bǐsài' },
-                { key: 'C', text: '现在很着急', py: 'xiànzài hěn zháojí' }
-              ],
+              options: [{ key: 'A', text: '球踢得不好' }, { key: 'B', text: '没看完比赛' }, { key: 'C', text: '现在很着急' }],
               answer: 'B'
             },
-            {
-              n: 5,
-              options: [
-                { key: 'A', text: '去旅游了', py: 'qù lǚyóu le' },
-                { key: 'B', text: '在公司工作', py: 'zài gōngsī gōngzuò' },
-                { key: 'C', text: '出国比赛了', py: 'chūguó bǐsài le' }
-              ],
-              answer: 'C'
-            },
-            {
-              n: 6,
-              options: [
-                { key: 'A', text: '注意打球', py: 'zhùyì dǎqiú' },
-                { key: 'B', text: '别去比赛了', py: 'bié qù bǐsài le' },
-                { key: 'C', text: '现在多练习', py: 'xiànzài duō liànxí' }
-              ],
-              answer: 'A'
-            },
+            { n: 5, options: [{ key: 'A', text: '去旅游了' }, { key: 'B', text: '在公司工作' }, { key: 'C', text: '出国比赛了' }], answer: 'C' },
+            { n: 6, options: [{ key: 'A', text: '注意打球' }, { key: 'B', text: '别去比赛了' }, { key: 'C', text: '现在多练习' }], answer: 'A' },
             {
               n: 7,
               part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng',
-              options: [{ key: 'A', text: '跑步', py: 'pǎobù' }, { key: 'B', text: '参加比赛', py: 'cānjiā bǐsài' }, { key: 'C', text: '看奥运会', py: 'kàn Àoyùnhuì' }],
+              options: [{ key: 'A', text: '跑步' }, { key: 'B', text: '参加比赛' }, { key: 'C', text: '看奥运会' }],
               answer: 'C'
             },
-            {
-              n: 8,
-              options: [
-                { key: 'A', text: '练唱歌', py: 'liàn chànggē' },
-                { key: 'B', text: '打网球', py: 'dǎ wǎngqiú' },
-                { key: 'C', text: '参加唱歌比赛', py: 'cānjiā chànggē bǐsài' }
-              ],
-              answer: 'A'
-            },
-            {
-              n: 9,
-              options: [
-                { key: 'A', text: '运动', py: 'yùndòng' },
-                { key: 'B', text: '去商场', py: 'qù shāngchǎng' },
-                { key: 'C', text: '参加比赛', py: 'cānjiā bǐsài' }
-              ],
-              answer: 'A'
-            },
-            {
-              n: 10,
-              options: [
-                { key: 'A', text: '爱唱歌跳舞', py: 'ài chànggē tiàowǔ' },
-                { key: 'B', text: '不喜欢运动', py: 'bù xǐhuan yùndòng' },
-                { key: 'C', text: '喜欢参加比赛', py: 'xǐhuan cānjiā bǐsài' }
-              ],
-              answer: 'C'
-            }
+            { n: 8, options: [{ key: 'A', text: '练唱歌' }, { key: 'B', text: '打网球' }, { key: 'C', text: '参加唱歌比赛' }], answer: 'A' },
+            { n: 9, options: [{ key: 'A', text: '运动' }, { key: 'B', text: '去商场' }, { key: 'C', text: '参加比赛' }], answer: 'A' },
+            { n: 10, options: [{ key: 'A', text: '爱唱歌跳舞' }, { key: 'B', text: '不喜欢运动' }, { key: 'C', text: '喜欢参加比赛' }], answer: 'C' }
           ],
           reading: [
             {

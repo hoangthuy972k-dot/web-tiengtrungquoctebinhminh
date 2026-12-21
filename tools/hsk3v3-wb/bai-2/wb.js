@@ -68,13 +68,13 @@ module.exports = {
           { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-2-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-2-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-2-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-2-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'A' },
           { n: 2, letters: ['A', 'B', 'C'], answer: 'C' },
           { n: 3, letters: ['A', 'B', 'C'], answer: 'B' },
-          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '女的不会做饭' }, { key: 'B', text: '男的喜欢吃鸡肉' }, { key: 'C', text: '男的请女的去他家' }], answer: 'B' },
-          { n: 5, options: [{ key: 'A', text: '离家近' }, { key: 'B', text: '人不多' }, { key: 'C', text: '菜好吃还便宜' }], answer: 'C' },
-          { n: 6, options: [{ key: 'A', text: '她不太饿' }, { key: 'B', text: '她不会点外卖' }, { key: 'C', text: '她不喜欢吃外卖' }], answer: 'A' },
-          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '上午' }, { key: 'B', text: '中午' }, { key: 'C', text: '晚上' }], answer: 'C' },
-          { n: 8, options: [{ key: 'A', text: '很忙' }, { key: 'B', text: '很热情' }, { key: 'C', text: '很着急' }], answer: 'B' },
-          { n: 9, options: [{ key: 'A', text: '菜很好吃' }, { key: 'B', text: '朋友来了' }, { key: 'C', text: '什么都想尝尝' }], answer: 'C' },
-          { n: 10, options: [{ key: 'A', text: '两双筷子' }, { key: 'B', text: '两个包子' }, { key: 'C', text: '两碗面条儿' }], answer: 'A' }
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '女的不会做饭', py: false }, { key: 'B', text: '男的喜欢吃鸡肉', py: false }, { key: 'C', text: '男的请女的去他家', py: false }], answer: 'B' },
+          { n: 5, options: [{ key: 'A', text: '离家近', py: false }, { key: 'B', text: '人不多', py: false }, { key: 'C', text: '菜好吃还便宜', py: false }], answer: 'C' },
+          { n: 6, options: [{ key: 'A', text: '她不太饿', py: false }, { key: 'B', text: '她不会点外卖', py: false }, { key: 'C', text: '她不喜欢吃外卖', py: false }], answer: 'A' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '上午', py: false }, { key: 'B', text: '中午', py: false }, { key: 'C', text: '晚上', py: false }], answer: 'C' },
+          { n: 8, options: [{ key: 'A', text: '很忙', py: false }, { key: 'B', text: '很热情', py: false }, { key: 'C', text: '很着急', py: false }], answer: 'B' },
+          { n: 9, options: [{ key: 'A', text: '菜很好吃', py: false }, { key: 'B', text: '朋友来了', py: false }, { key: 'C', text: '什么都想尝尝', py: false }], answer: 'C' },
+          { n: 10, options: [{ key: 'A', text: '两双筷子', py: false }, { key: 'B', text: '两个包子', py: false }, { key: 'C', text: '两碗面条儿', py: false }], answer: 'A' }
         ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,

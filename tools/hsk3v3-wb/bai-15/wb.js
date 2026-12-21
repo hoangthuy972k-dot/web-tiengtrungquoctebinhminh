@@ -69,13 +69,13 @@ module.exports = {
           { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-15-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-15-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-15-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-15-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'A' },
           { n: 2, letters: ['A', 'B', 'C'], answer: 'B' },
           { n: 3, letters: ['A', 'B', 'C'], answer: 'C' },
-          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '鱼' }, { key: 'B', text: '鸡肉' }, { key: 'C', text: '鸡蛋面' }], answer: 'C' },
-          { n: 5, options: [{ key: 'A', text: '是南方人' }, { key: 'B', text: '来这儿很久了' }, { key: 'C', text: '在南方上的大学' }], answer: 'C' },
-          { n: 6, options: [{ key: 'A', text: '生病了' }, { key: 'B', text: '有点儿累' }, { key: 'C', text: '睡觉睡多了' }], answer: 'B' },
-          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '花茶' }, { key: 'B', text: '绿茶' }, { key: 'C', text: '红茶' }], answer: 'B' },
-          { n: 8, options: [{ key: 'A', text: '有高高的山' }, { key: 'B', text: '有蓝色的鱼' }, { key: 'C', text: '有很多游客' }], answer: 'C' },
-          { n: 9, options: [{ key: 'A', text: '很快乐' }, { key: 'B', text: '对学习好' }, { key: 'C', text: '对身体好' }], answer: 'A' },
-          { n: 10, options: [{ key: 'A', text: '看电视' }, { key: 'B', text: '在外面玩' }, { key: 'C', text: '玩电脑游戏' }], answer: 'B' }
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '鱼', py: false }, { key: 'B', text: '鸡肉', py: false }, { key: 'C', text: '鸡蛋面', py: false }], answer: 'C' },
+          { n: 5, options: [{ key: 'A', text: '是南方人', py: false }, { key: 'B', text: '来这儿很久了', py: false }, { key: 'C', text: '在南方上的大学', py: false }], answer: 'C' },
+          { n: 6, options: [{ key: 'A', text: '生病了', py: false }, { key: 'B', text: '有点儿累', py: false }, { key: 'C', text: '睡觉睡多了', py: false }], answer: 'B' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '花茶', py: false }, { key: 'B', text: '绿茶', py: false }, { key: 'C', text: '红茶', py: false }], answer: 'B' },
+          { n: 8, options: [{ key: 'A', text: '有高高的山', py: false }, { key: 'B', text: '有蓝色的鱼', py: false }, { key: 'C', text: '有很多游客', py: false }], answer: 'C' },
+          { n: 9, options: [{ key: 'A', text: '很快乐', py: false }, { key: 'B', text: '对学习好', py: false }, { key: 'C', text: '对身体好', py: false }], answer: 'A' },
+          { n: 10, options: [{ key: 'A', text: '看电视', py: false }, { key: 'B', text: '在外面玩', py: false }, { key: 'C', text: '玩电脑游戏', py: false }], answer: 'B' }
         ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,

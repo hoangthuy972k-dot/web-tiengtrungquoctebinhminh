@@ -2761,64 +2761,20 @@ var wbData = {
             {
               n: 4,
               part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng',
-              options: [
-                { key: 'A', text: '特别甜', py: 'tèbié tián' },
-                { key: 'B', text: '不太新鲜', py: 'bú tài xīnxiān' },
-                { key: 'C', text: '昨天买的', py: 'zuótiān mǎi de' }
-              ],
+              options: [{ key: 'A', text: '特别甜' }, { key: 'B', text: '不太新鲜' }, { key: 'C', text: '昨天买的' }],
               answer: 'A'
             },
-            {
-              n: 5,
-              options: [
-                { key: 'A', text: '不舒服', py: 'bù shūfu' },
-                { key: 'B', text: '颜色好看', py: 'yánsè hǎokàn' },
-                { key: 'C', text: '大小不合适', py: 'dàxiǎo bù héshì' }
-              ],
-              answer: 'A'
-            },
-            {
-              n: 6,
-              options: [
-                { key: 'A', text: '搬家', py: 'bānjiā' },
-                { key: 'B', text: '选空调', py: 'xuǎn kōngtiáo' },
-                { key: 'C', text: '办信用卡', py: 'bàn xìnyòngkǎ' }
-              ],
-              answer: 'B'
-            },
+            { n: 5, options: [{ key: 'A', text: '不舒服' }, { key: 'B', text: '颜色好看' }, { key: 'C', text: '大小不合适' }], answer: 'A' },
+            { n: 6, options: [{ key: 'A', text: '搬家' }, { key: 'B', text: '选空调' }, { key: 'C', text: '办信用卡' }], answer: 'B' },
             {
               n: 7,
               part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng',
-              options: [{ key: 'A', text: '很新鲜', py: 'hěn xīnxiān' }, { key: 'B', text: '不太甜', py: 'bú tài tián' }, { key: 'C', text: '不便宜', py: 'bú piányi' }],
+              options: [{ key: 'A', text: '很新鲜' }, { key: 'B', text: '不太甜' }, { key: 'C', text: '不便宜' }],
               answer: 'A'
             },
-            {
-              n: 8,
-              options: [
-                { key: 'A', text: '十块', py: 'shí kuài' },
-                { key: 'B', text: '二十五块七毛', py: 'èrshíwǔ kuài qī máo' },
-                { key: 'C', text: '三十五块七毛', py: 'sānshíwǔ kuài qī máo' }
-              ],
-              answer: 'C'
-            },
-            {
-              n: 9,
-              options: [
-                { key: 'A', text: '很小', py: 'hěn xiǎo' },
-                { key: 'B', text: '人很多', py: 'rén hěn duō' },
-                { key: 'C', text: '水果很多', py: 'shuǐguǒ hěn duō' }
-              ],
-              answer: 'B'
-            },
-            {
-              n: 10,
-              options: [
-                { key: 'A', text: '她看错人了', py: 'tā kàn cuò rén le' },
-                { key: 'B', text: '去找手机了', py: 'qù zhǎo shǒujī le' },
-                { key: 'C', text: '去买水果了', py: 'qù mǎi shuǐguǒ le' }
-              ],
-              answer: 'A'
-            }
+            { n: 8, options: [{ key: 'A', text: '十块' }, { key: 'B', text: '二十五块七毛' }, { key: 'C', text: '三十五块七毛' }], answer: 'C' },
+            { n: 9, options: [{ key: 'A', text: '很小' }, { key: 'B', text: '人很多' }, { key: 'C', text: '水果很多' }], answer: 'B' },
+            { n: 10, options: [{ key: 'A', text: '她看错人了' }, { key: 'B', text: '去找手机了' }, { key: 'C', text: '去买水果了' }], answer: 'A' }
           ],
           reading: [
             {

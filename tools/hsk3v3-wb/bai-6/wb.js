@@ -69,13 +69,13 @@ module.exports = {
           { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-6-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-6-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-6-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-6-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'A' },
           { n: 2, letters: ['A', 'B', 'C'], answer: 'B' },
           { n: 3, letters: ['A', 'B', 'C'], answer: 'C' },
-          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '找人' }, { key: 'B', text: '检票' }, { key: 'C', text: '买票', py: 'mǎi piào' }], answer: 'C' },
-          { n: 5, options: [{ key: 'A', text: '回家' }, { key: 'B', text: '去花园' }, { key: 'C', text: '再玩一会儿' }], answer: 'A' },
-          { n: 6, options: [{ key: 'A', text: '飞机票太贵了', py: 'fēijīpiào tài guì le' }, { key: 'B', text: '起飞时间太晚了' }, { key: 'C', text: '坐高铁比坐飞机快' }], answer: 'A' },
-          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '白楼的西边' }, { key: 'B', text: '路口的东边' }, { key: 'C', text: '路口的西边' }], answer: 'C' },
-          { n: 8, options: [{ key: 'A', text: '现在很难过' }, { key: 'B', text: '要出国上学了' }, { key: 'C', text: '是他初中时认识的' }], answer: 'B' },
-          { n: 9, options: [{ key: 'A', text: '一次' }, { key: 'B', text: '两次' }, { key: 'C', text: '三次' }], answer: 'C' },
-          { n: 10, options: [{ key: 'A', text: '走路' }, { key: 'B', text: '跑步' }, { key: 'C', text: '坐公交车' }], answer: 'C' }
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '找人', py: false }, { key: 'B', text: '检票', py: false }, { key: 'C', text: '买票', py: false }], answer: 'C' },
+          { n: 5, options: [{ key: 'A', text: '回家', py: false }, { key: 'B', text: '去花园', py: false }, { key: 'C', text: '再玩一会儿', py: false }], answer: 'A' },
+          { n: 6, options: [{ key: 'A', text: '飞机票太贵了', py: false }, { key: 'B', text: '起飞时间太晚了', py: false }, { key: 'C', text: '坐高铁比坐飞机快', py: false }], answer: 'A' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '白楼的西边', py: false }, { key: 'B', text: '路口的东边', py: false }, { key: 'C', text: '路口的西边', py: false }], answer: 'C' },
+          { n: 8, options: [{ key: 'A', text: '现在很难过', py: false }, { key: 'B', text: '要出国上学了', py: false }, { key: 'C', text: '是他初中时认识的', py: false }], answer: 'B' },
+          { n: 9, options: [{ key: 'A', text: '一次', py: false }, { key: 'B', text: '两次', py: false }, { key: 'C', text: '三次', py: false }], answer: 'C' },
+          { n: 10, options: [{ key: 'A', text: '走路', py: false }, { key: 'B', text: '跑步', py: false }, { key: 'C', text: '坐公交车', py: false }], answer: 'C' }
         ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,

@@ -69,13 +69,13 @@ module.exports = {
           { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-14-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-14-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-14-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-14-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'A' },
           { n: 2, letters: ['A', 'B', 'C'], answer: 'B' },
           { n: 3, letters: ['A', 'B', 'C'], answer: 'C' },
-          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '跳舞' }, { key: 'B', text: '唱外语歌' }, { key: 'C', text: '历史故事' }], answer: 'C' },
-          { n: 5, options: [{ key: 'A', text: '用手机听书' }, { key: 'B', text: '去书店买书' }, { key: 'C', text: '去图书馆借书' }], answer: 'A' },
-          { n: 6, options: [{ key: 'A', text: '用字典' }, { key: 'B', text: '选字典' }, { key: 'C', text: '参加考试' }], answer: 'A' },
-          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '看书' }, { key: 'B', text: '听外语故事' }, { key: 'C', text: '找人帮助她' }], answer: 'B' },
-          { n: 8, options: [{ key: 'A', text: '在老师那儿' }, { key: 'B', text: '在图书馆里' }, { key: 'C', text: '被别人借走了' }], answer: 'C' },
-          { n: 9, options: [{ key: 'A', text: '边走边学' }, { key: 'B', text: '在网上学习' }, { key: 'C', text: '在教室里学习' }], answer: 'B' },
-          { n: 10, options: [{ key: 'A', text: '很方便' }, { key: 'B', text: '没意思' }, { key: 'C', text: '让人不开心', py: 'ràng rén bù kāixīn' }], answer: 'A' }
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '跳舞', py: false }, { key: 'B', text: '唱外语歌', py: false }, { key: 'C', text: '历史故事', py: false }], answer: 'C' },
+          { n: 5, options: [{ key: 'A', text: '用手机听书', py: false }, { key: 'B', text: '去书店买书', py: false }, { key: 'C', text: '去图书馆借书', py: false }], answer: 'A' },
+          { n: 6, options: [{ key: 'A', text: '用字典', py: false }, { key: 'B', text: '选字典', py: false }, { key: 'C', text: '参加考试', py: false }], answer: 'A' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '看书', py: false }, { key: 'B', text: '听外语故事', py: false }, { key: 'C', text: '找人帮助她', py: false }], answer: 'B' },
+          { n: 8, options: [{ key: 'A', text: '在老师那儿', py: false }, { key: 'B', text: '在图书馆里', py: false }, { key: 'C', text: '被别人借走了', py: false }], answer: 'C' },
+          { n: 9, options: [{ key: 'A', text: '边走边学', py: false }, { key: 'B', text: '在网上学习', py: false }, { key: 'C', text: '在教室里学习', py: false }], answer: 'B' },
+          { n: 10, options: [{ key: 'A', text: '很方便', py: false }, { key: 'B', text: '没意思', py: false }, { key: 'C', text: '让人不开心', py: false }], answer: 'A' }
         ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,

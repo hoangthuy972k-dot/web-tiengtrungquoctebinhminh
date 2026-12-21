@@ -2754,68 +2754,20 @@ var wbData = {
             {
               n: 4,
               part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng',
-              options: [
-                { key: 'A', text: '参加比赛', py: 'cānjiā bǐsài' },
-                { key: 'B', text: '听音乐会', py: 'tīng yīnyuèhuì' },
-                { key: 'C', text: '问别人事情', py: 'wèn biérén shìqing' }
-              ],
+              options: [{ key: 'A', text: '参加比赛' }, { key: 'B', text: '听音乐会' }, { key: 'C', text: '问别人事情' }],
               answer: 'A'
             },
-            {
-              n: 5,
-              options: [
-                { key: 'A', text: '他生病了', py: 'tā shēngbìng le' },
-                { key: 'B', text: '他今天结婚', py: 'tā jīntiān jiéhūn' },
-                { key: 'C', text: '他姐姐结婚', py: 'tā jiějie jiéhūn' }
-              ],
-              answer: 'C'
-            },
-            {
-              n: 6,
-              options: [
-                { key: 'A', text: '换手机', py: 'huàn shǒujī' },
-                { key: 'B', text: '买电脑', py: 'mǎi diànnǎo' },
-                { key: 'C', text: '买手机', py: 'mǎi shǒujī' }
-              ],
-              answer: 'A'
-            },
+            { n: 5, options: [{ key: 'A', text: '他生病了' }, { key: 'B', text: '他今天结婚' }, { key: 'C', text: '他姐姐结婚' }], answer: 'C' },
+            { n: 6, options: [{ key: 'A', text: '换手机' }, { key: 'B', text: '买电脑' }, { key: 'C', text: '买手机' }], answer: 'A' },
             {
               n: 7,
               part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng',
-              options: [
-                { key: 'A', text: '还没结婚', py: 'hái méi jiéhūn' },
-                { key: 'B', text: '非常想结婚', py: 'fēicháng xiǎng jiéhūn' },
-                { key: 'C', text: '对自己不满意', py: 'duì zìjǐ bù mǎnyì' }
-              ],
+              options: [{ key: 'A', text: '还没结婚' }, { key: 'B', text: '非常想结婚' }, { key: 'C', text: '对自己不满意' }],
               answer: 'A'
             },
-            {
-              n: 8,
-              options: [
-                { key: 'A', text: '离开公司', py: 'líkāi gōngsī' },
-                { key: 'B', text: '参加会议', py: 'cānjiā huìyì' },
-                { key: 'C', text: '跟朋友喝茶', py: 'gēn péngyou hē chá' }
-              ],
-              answer: 'B'
-            },
-            {
-              n: 9,
-              options: [
-                { key: 'A', text: '睡前常看电影', py: 'shuì qián cháng kàn diànyǐng' },
-                { key: 'B', text: '每天很早睡觉', py: 'měitiān hěn zǎo shuìjiào' },
-                { key: 'C', text: '觉得上网挺累的', py: 'juéde shàngwǎng tǐng lèi de' }
-              ],
-              answer: 'A'
-            },
-            {
-              n: 10,
-              options: [
-                { key: 'A', text: '要请假', py: 'yào qǐngjià' },
-                { key: 'B', text: '要去医院', py: 'yào qù yīyuàn' },
-                { key: 'C', text: '想去看电影', py: 'xiǎng qù kàn diànyǐng' }
-              ],
-              answer: 'A'
-            }
+            { n: 8, options: [{ key: 'A', text: '离开公司' }, { key: 'B', text: '参加会议' }, { key: 'C', text: '跟朋友喝茶' }], answer: 'B' },
+            { n: 9, options: [{ key: 'A', text: '睡前常看电影' }, { key: 'B', text: '每天很早睡觉' }, { key: 'C', text: '觉得上网挺累的' }], answer: 'A' },
+            { n: 10, options: [{ key: 'A', text: '要请假' }, { key: 'B', text: '要去医院' }, { key: 'C', text: '想去看电影' }], answer: 'A' }
           ],
           reading: [
             {

@@ -2850,64 +2850,20 @@ var wbData = {
             {
               n: 4,
               part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng',
-              options: [{ key: 'A', text: '住院', py: 'zhùyuàn' }, { key: 'B', text: '出院', py: 'chūyuàn' }, { key: 'C', text: '看病', py: 'kànbìng' }],
+              options: [{ key: 'A', text: '住院' }, { key: 'B', text: '出院' }, { key: 'C', text: '看病' }],
               answer: 'B'
             },
-            {
-              n: 5,
-              options: [
-                { key: 'A', text: '还可以', py: 'hái kěyǐ' },
-                { key: 'B', text: '生病了', py: 'shēngbìng le' },
-                { key: 'C', text: '去医院了', py: 'qù yīyuàn le' }
-              ],
-              answer: 'A'
-            },
-            {
-              n: 6,
-              options: [
-                { key: 'A', text: '去看老师', py: 'qù kàn lǎoshī' },
-                { key: 'B', text: '给同学们写信', py: 'gěi tóngxuémen xiě xìn' },
-                { key: 'C', text: '在家休息一周', py: 'zài jiā xiūxi yì zhōu' }
-              ],
-              answer: 'C'
-            },
+            { n: 5, options: [{ key: 'A', text: '还可以' }, { key: 'B', text: '生病了' }, { key: 'C', text: '去医院了' }], answer: 'A' },
+            { n: 6, options: [{ key: 'A', text: '去看老师' }, { key: 'B', text: '给同学们写信' }, { key: 'C', text: '在家休息一周' }], answer: 'C' },
             {
               n: 7,
               part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng',
-              options: [
-                { key: 'A', text: '身体不好', py: 'shēntǐ bù hǎo' },
-                { key: 'B', text: '一直喜欢运动', py: 'yìzhí xǐhuan yùndòng' },
-                { key: 'C', text: '现在会跑步和游泳', py: 'xiànzài huì pǎobù hé yóuyǒng' }
-              ],
+              options: [{ key: 'A', text: '身体不好' }, { key: 'B', text: '一直喜欢运动' }, { key: 'C', text: '现在会跑步和游泳' }],
               answer: 'C'
             },
-            {
-              n: 8,
-              options: [
-                { key: 'A', text: '生病了', py: 'shēngbìng le' },
-                { key: 'B', text: '发高烧', py: 'fā gāoshāo' },
-                { key: 'C', text: '回学校了', py: 'huí xuéxiào le' }
-              ],
-              answer: 'C'
-            },
-            {
-              n: 9,
-              options: [
-                { key: 'A', text: '家里没药了', py: 'jiāli méi yào le' },
-                { key: 'B', text: '头也开始疼了', py: 'tóu yě kāishǐ téng le' },
-                { key: 'C', text: '晚上睡得不好', py: 'wǎnshang shuì de bù hǎo' }
-              ],
-              answer: 'B'
-            },
-            {
-              n: 10,
-              options: [
-                { key: 'A', text: '不用来医院', py: 'búyòng lái yīyuàn' },
-                { key: 'B', text: '不用做检查', py: 'búyòng zuò jiǎnchá' },
-                { key: 'C', text: '不要自己吃药', py: 'búyào zìjǐ chī yào' }
-              ],
-              answer: 'C'
-            }
+            { n: 8, options: [{ key: 'A', text: '生病了' }, { key: 'B', text: '发高烧' }, { key: 'C', text: '回学校了' }], answer: 'C' },
+            { n: 9, options: [{ key: 'A', text: '家里没药了' }, { key: 'B', text: '头也开始疼了' }, { key: 'C', text: '晚上睡得不好' }], answer: 'B' },
+            { n: 10, options: [{ key: 'A', text: '不用来医院' }, { key: 'B', text: '不用做检查' }, { key: 'C', text: '不要自己吃药' }], answer: 'C' }
           ],
           reading: [
             {

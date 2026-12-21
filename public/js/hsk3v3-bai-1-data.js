@@ -2768,52 +2768,20 @@ var wbData = {
             {
               n: 4,
               part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng',
-              options: [
-                { key: 'A', text: '买箱子', py: 'mǎi xiāngzi' },
-                { key: 'B', text: '找箱子', py: 'zhǎo xiāngzi' },
-                { key: 'C', text: '拿箱子', py: 'ná xiāngzi' }
-              ],
+              options: [{ key: 'A', text: '买箱子' }, { key: 'B', text: '找箱子' }, { key: 'C', text: '拿箱子' }],
               answer: 'C'
             },
-            {
-              n: 5,
-              options: [{ key: 'A', text: '男孩儿', py: 'nánháir' }, { key: 'B', text: '女孩儿', py: 'nǚháir' }, { key: 'C', text: '最高的人', py: 'zuì gāo de rén' }],
-              answer: 'B'
-            },
-            {
-              n: 6,
-              options: [{ key: 'A', text: '接人', py: 'jiē rén' }, { key: 'B', text: '画画', py: 'huàhuà' }, { key: 'C', text: '等行李', py: 'děng xíngli' }],
-              answer: 'A'
-            },
+            { n: 5, options: [{ key: 'A', text: '男孩儿' }, { key: 'B', text: '女孩儿' }, { key: 'C', text: '最高的人' }], answer: 'B' },
+            { n: 6, options: [{ key: 'A', text: '接人' }, { key: 'B', text: '画画' }, { key: 'C', text: '等行李' }], answer: 'A' },
             {
               n: 7,
               part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng',
-              options: [{ key: 'A', text: '去考试', py: 'qù kǎoshì' }, { key: 'B', text: '去国外', py: 'qù guówài' }, { key: 'C', text: '接朋友', py: 'jiē péngyou' }],
+              options: [{ key: 'A', text: '去考试' }, { key: 'B', text: '去国外' }, { key: 'C', text: '接朋友' }],
               answer: 'C'
             },
-            {
-              n: 8,
-              options: [{ key: 'A', text: '一个', py: 'yí gè' }, { key: 'B', text: '两个', py: 'liǎng gè' }, { key: 'C', text: '三个', py: 'sān gè' }],
-              answer: 'C'
-            },
-            {
-              n: 9,
-              options: [
-                { key: 'A', text: '看照片', py: 'kàn zhàopiàn' },
-                { key: 'B', text: '坐公交车', py: 'zuò gōngjiāochē' },
-                { key: 'C', text: '接新老师', py: 'jiē xīn lǎoshī' }
-              ],
-              answer: 'C'
-            },
-            {
-              n: 10,
-              options: [
-                { key: 'A', text: '比照片上瘦', py: 'bǐ zhàopiàn shàng shòu' },
-                { key: 'B', text: '比照片上年轻', py: 'bǐ zhàopiàn shàng niánqīng' },
-                { key: 'C', text: '头发比照片上短', py: 'tóufa bǐ zhàopiàn shàng duǎn' }
-              ],
-              answer: 'B'
-            }
+            { n: 8, options: [{ key: 'A', text: '一个' }, { key: 'B', text: '两个' }, { key: 'C', text: '三个' }], answer: 'C' },
+            { n: 9, options: [{ key: 'A', text: '看照片' }, { key: 'B', text: '坐公交车' }, { key: 'C', text: '接新老师' }], answer: 'C' },
+            { n: 10, options: [{ key: 'A', text: '比照片上瘦' }, { key: 'B', text: '比照片上年轻' }, { key: 'C', text: '头发比照片上短' }], answer: 'B' }
           ],
           reading: [
             {

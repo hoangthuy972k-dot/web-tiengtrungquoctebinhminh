@@ -2752,64 +2752,20 @@ var wbData = {
             {
               n: 4,
               part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng',
-              options: [
-                { key: 'A', text: '是最好的', py: 'shì zuì hǎo de' },
-                { key: 'B', text: '能解决问题', py: 'néng jiějué wèntí' },
-                { key: 'C', text: '客人不会满意', py: 'kèrén bú huì mǎnyì' }
-              ],
+              options: [{ key: 'A', text: '是最好的' }, { key: 'B', text: '能解决问题' }, { key: 'C', text: '客人不会满意' }],
               answer: 'C'
             },
-            {
-              n: 5,
-              options: [
-                { key: 'A', text: '非常重要', py: 'fēicháng zhòngyào' },
-                { key: 'B', text: '让女的很生气', py: 'ràng nǚ de hěn shēngqì' },
-                { key: 'C', text: '经理都同意了', py: 'jīnglǐ dōu tóngyì le' }
-              ],
-              answer: 'C'
-            },
-            {
-              n: 6,
-              options: [
-                { key: 'A', text: '牙疼', py: 'yá téng' },
-                { key: 'B', text: '生气了', py: 'shēngqì le' },
-                { key: 'C', text: '对工作不满意', py: 'duì gōngzuò bù mǎnyì' }
-              ],
-              answer: 'A'
-            },
+            { n: 5, options: [{ key: 'A', text: '非常重要' }, { key: 'B', text: '让女的很生气' }, { key: 'C', text: '经理都同意了' }], answer: 'C' },
+            { n: 6, options: [{ key: 'A', text: '牙疼' }, { key: 'B', text: '生气了' }, { key: 'C', text: '对工作不满意' }], answer: 'A' },
             {
               n: 7,
               part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng',
-              options: [
-                { key: 'A', text: '别害怕', py: 'bié hàipà' },
-                { key: 'B', text: '记得带笔', py: 'jìde dài bǐ' },
-                { key: 'C', text: '快点儿回答', py: 'kuài diǎnr huídá' }
-              ],
+              options: [{ key: 'A', text: '别害怕' }, { key: 'B', text: '记得带笔' }, { key: 'C', text: '快点儿回答' }],
               answer: 'A'
             },
-            {
-              n: 8,
-              options: [
-                { key: 'A', text: '早上上班时', py: 'zǎoshang shàngbān shí' },
-                { key: 'B', text: '想锻炼身体时', py: 'xiǎng duànliàn shēntǐ shí' },
-                { key: 'C', text: '拿很多东西时', py: 'ná hěn duō dōngxi shí' }
-              ],
-              answer: 'C'
-            },
-            {
-              n: 9,
-              options: [{ key: 'A', text: '床', py: 'chuáng' }, { key: 'B', text: '面包', py: 'miànbāo' }, { key: 'C', text: '饺子', py: 'jiǎozi' }],
-              answer: 'B'
-            },
-            {
-              n: 10,
-              options: [
-                { key: 'A', text: '每天都有比赛', py: 'měitiān dōu yǒu bǐsài' },
-                { key: 'B', text: '打累了可以吃冰激凌', py: 'dǎ lèi le kěyǐ chī bīngjīlíng' },
-                { key: 'C', text: '只有朋友才能一起玩', py: 'zhǐyǒu péngyou cái néng yìqǐ wán' }
-              ],
-              answer: 'B'
-            }
+            { n: 8, options: [{ key: 'A', text: '早上上班时' }, { key: 'B', text: '想锻炼身体时' }, { key: 'C', text: '拿很多东西时' }], answer: 'C' },
+            { n: 9, options: [{ key: 'A', text: '床' }, { key: 'B', text: '面包' }, { key: 'C', text: '饺子' }], answer: 'B' },
+            { n: 10, options: [{ key: 'A', text: '每天都有比赛' }, { key: 'B', text: '打累了可以吃冰激凌' }, { key: 'C', text: '只有朋友才能一起玩' }], answer: 'B' }
           ],
           reading: [
             {

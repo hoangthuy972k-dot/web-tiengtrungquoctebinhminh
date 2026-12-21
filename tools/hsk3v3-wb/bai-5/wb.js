@@ -67,13 +67,13 @@ module.exports = {
           { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-5-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-5-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-5-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-5-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'C' },
           { n: 2, letters: ['A', 'B', 'C'], answer: 'B' },
           { n: 3, letters: ['A', 'B', 'C'], answer: 'A' },
-          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '等人' }, { key: 'B', text: '拍照' }, { key: 'C', text: '比较个子' }], answer: 'A' },
-          { n: 5, options: [{ key: 'A', text: '工作' }, { key: 'B', text: '吃饭' }, { key: 'C', text: '看电影' }], answer: 'B' },
-          { n: 6, options: [{ key: 'A', text: '他喜欢出去玩' }, { key: 'B', text: '这是他的相机' }, { key: 'C', text: '他照相水平很高' }], answer: 'C' },
-          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '电脑坏了' }, { key: 'B', text: '没收到邮件', py: 'méi shōudào yóujiàn' }, { key: 'C', text: '没给她写邮件' }], answer: 'A' },
-          { n: 8, options: [{ key: 'A', text: '回家' }, { key: 'B', text: '爬山' }, { key: 'C', text: '买大衣' }], answer: 'B' },
-          { n: 9, options: [{ key: 'A', text: '女的不满意' }, { key: 'B', text: '张张都很好看' }, { key: 'C', text: '照片里的人太少' }], answer: 'A' },
-          { n: 10, options: [{ key: 'A', text: '多照几张照片' }, { key: 'B', text: '离自己远一点儿' }, { key: 'C', text: '先告诉自己一下' }], answer: 'C' }
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '等人', py: false }, { key: 'B', text: '拍照', py: false }, { key: 'C', text: '比较个子', py: false }], answer: 'A' },
+          { n: 5, options: [{ key: 'A', text: '工作', py: false }, { key: 'B', text: '吃饭', py: false }, { key: 'C', text: '看电影', py: false }], answer: 'B' },
+          { n: 6, options: [{ key: 'A', text: '他喜欢出去玩', py: false }, { key: 'B', text: '这是他的相机', py: false }, { key: 'C', text: '他照相水平很高', py: false }], answer: 'C' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '电脑坏了', py: false }, { key: 'B', text: '没收到邮件', py: false }, { key: 'C', text: '没给她写邮件', py: false }], answer: 'A' },
+          { n: 8, options: [{ key: 'A', text: '回家', py: false }, { key: 'B', text: '爬山', py: false }, { key: 'C', text: '买大衣', py: false }], answer: 'B' },
+          { n: 9, options: [{ key: 'A', text: '女的不满意', py: false }, { key: 'B', text: '张张都很好看', py: false }, { key: 'C', text: '照片里的人太少', py: false }], answer: 'A' },
+          { n: 10, options: [{ key: 'A', text: '多照几张照片', py: false }, { key: 'B', text: '离自己远一点儿', py: false }, { key: 'C', text: '先告诉自己一下', py: false }], answer: 'C' }
         ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,

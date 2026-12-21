@@ -69,13 +69,13 @@ module.exports = {
           { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-17-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-17-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-17-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-17-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'B' },
           { n: 2, letters: ['A', 'B', 'C'], answer: 'A' },
           { n: 3, letters: ['A', 'B', 'C'], answer: 'C' },
-          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '是最好的', py: 'shì zuì hǎo de' }, { key: 'B', text: '能解决问题' }, { key: 'C', text: '客人不会满意' }], answer: 'C' },
-          { n: 5, options: [{ key: 'A', text: '非常重要' }, { key: 'B', text: '让女的很生气' }, { key: 'C', text: '经理都同意了' }], answer: 'C' },
-          { n: 6, options: [{ key: 'A', text: '牙疼' }, { key: 'B', text: '生气了' }, { key: 'C', text: '对工作不满意' }], answer: 'A' },
-          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '别害怕' }, { key: 'B', text: '记得带笔' }, { key: 'C', text: '快点儿回答' }], answer: 'A' },
-          { n: 8, options: [{ key: 'A', text: '早上上班时' }, { key: 'B', text: '想锻炼身体时' }, { key: 'C', text: '拿很多东西时' }], answer: 'C' },
-          { n: 9, options: [{ key: 'A', text: '床' }, { key: 'B', text: '面包' }, { key: 'C', text: '饺子' }], answer: 'B' },
-          { n: 10, options: [{ key: 'A', text: '每天都有比赛' }, { key: 'B', text: '打累了可以吃冰激凌' }, { key: 'C', text: '只有朋友才能一起玩', py: 'zhǐyǒu péngyou cái néng yìqǐ wán' }], answer: 'B' }
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '是最好的', py: false }, { key: 'B', text: '能解决问题', py: false }, { key: 'C', text: '客人不会满意', py: false }], answer: 'C' },
+          { n: 5, options: [{ key: 'A', text: '非常重要', py: false }, { key: 'B', text: '让女的很生气', py: false }, { key: 'C', text: '经理都同意了', py: false }], answer: 'C' },
+          { n: 6, options: [{ key: 'A', text: '牙疼', py: false }, { key: 'B', text: '生气了', py: false }, { key: 'C', text: '对工作不满意', py: false }], answer: 'A' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '别害怕', py: false }, { key: 'B', text: '记得带笔', py: false }, { key: 'C', text: '快点儿回答', py: false }], answer: 'A' },
+          { n: 8, options: [{ key: 'A', text: '早上上班时', py: false }, { key: 'B', text: '想锻炼身体时', py: false }, { key: 'C', text: '拿很多东西时', py: false }], answer: 'C' },
+          { n: 9, options: [{ key: 'A', text: '床', py: false }, { key: 'B', text: '面包', py: false }, { key: 'C', text: '饺子', py: false }], answer: 'B' },
+          { n: 10, options: [{ key: 'A', text: '每天都有比赛', py: false }, { key: 'B', text: '打累了可以吃冰激凌', py: false }, { key: 'C', text: '只有朋友才能一起玩', py: false }], answer: 'B' }
         ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,

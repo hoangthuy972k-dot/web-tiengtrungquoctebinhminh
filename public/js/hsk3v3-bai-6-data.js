@@ -2682,52 +2682,20 @@ var wbData = {
             {
               n: 4,
               part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng',
-              options: [{ key: 'A', text: '找人', py: 'zhǎo rén' }, { key: 'B', text: '检票', py: 'jiǎnpiào' }, { key: 'C', text: '买票', py: 'mǎi piào' }],
+              options: [{ key: 'A', text: '找人' }, { key: 'B', text: '检票' }, { key: 'C', text: '买票' }],
               answer: 'C'
             },
-            {
-              n: 5,
-              options: [{ key: 'A', text: '回家', py: 'huíjiā' }, { key: 'B', text: '去花园', py: 'qù huāyuán' }, { key: 'C', text: '再玩一会儿', py: 'zài wán yíhuìr' }],
-              answer: 'A'
-            },
-            {
-              n: 6,
-              options: [
-                { key: 'A', text: '飞机票太贵了', py: 'fēijīpiào tài guì le' },
-                { key: 'B', text: '起飞时间太晚了', py: 'qǐfēi shíjiān tài wǎn le' },
-                { key: 'C', text: '坐高铁比坐飞机快', py: 'zuò gāotiě bǐ zuò fēijī kuài' }
-              ],
-              answer: 'A'
-            },
+            { n: 5, options: [{ key: 'A', text: '回家' }, { key: 'B', text: '去花园' }, { key: 'C', text: '再玩一会儿' }], answer: 'A' },
+            { n: 6, options: [{ key: 'A', text: '飞机票太贵了' }, { key: 'B', text: '起飞时间太晚了' }, { key: 'C', text: '坐高铁比坐飞机快' }], answer: 'A' },
             {
               n: 7,
               part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng',
-              options: [
-                { key: 'A', text: '白楼的西边', py: 'bái lóu de xībian' },
-                { key: 'B', text: '路口的东边', py: 'lùkǒu de dōngbian' },
-                { key: 'C', text: '路口的西边', py: 'lùkǒu de xībian' }
-              ],
+              options: [{ key: 'A', text: '白楼的西边' }, { key: 'B', text: '路口的东边' }, { key: 'C', text: '路口的西边' }],
               answer: 'C'
             },
-            {
-              n: 8,
-              options: [
-                { key: 'A', text: '现在很难过', py: 'xiànzài hěn nánguò' },
-                { key: 'B', text: '要出国上学了', py: 'yào chūguó shàngxué le' },
-                { key: 'C', text: '是他初中时认识的', py: 'shì tā chūzhōng shí rènshi de' }
-              ],
-              answer: 'B'
-            },
-            {
-              n: 9,
-              options: [{ key: 'A', text: '一次', py: 'yí cì' }, { key: 'B', text: '两次', py: 'liǎng cì' }, { key: 'C', text: '三次', py: 'sān cì' }],
-              answer: 'C'
-            },
-            {
-              n: 10,
-              options: [{ key: 'A', text: '走路', py: 'zǒulù' }, { key: 'B', text: '跑步', py: 'pǎobù' }, { key: 'C', text: '坐公交车', py: 'zuò gōngjiāochē' }],
-              answer: 'C'
-            }
+            { n: 8, options: [{ key: 'A', text: '现在很难过' }, { key: 'B', text: '要出国上学了' }, { key: 'C', text: '是他初中时认识的' }], answer: 'B' },
+            { n: 9, options: [{ key: 'A', text: '一次' }, { key: 'B', text: '两次' }, { key: 'C', text: '三次' }], answer: 'C' },
+            { n: 10, options: [{ key: 'A', text: '走路' }, { key: 'B', text: '跑步' }, { key: 'C', text: '坐公交车' }], answer: 'C' }
           ],
           reading: [
             {

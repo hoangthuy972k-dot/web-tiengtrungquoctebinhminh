@@ -66,13 +66,13 @@ module.exports = {
           { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-7-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-7-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-7-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-7-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'A' },
           { n: 2, letters: ['A', 'B', 'C'], answer: 'C' },
           { n: 3, letters: ['A', 'B', 'C'], answer: 'B' },
-          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '特别甜' }, { key: 'B', text: '不太新鲜' }, { key: 'C', text: '昨天买的' }], answer: 'A' },
-          { n: 5, options: [{ key: 'A', text: '不舒服' }, { key: 'B', text: '颜色好看' }, { key: 'C', text: '大小不合适' }], answer: 'A' },
-          { n: 6, options: [{ key: 'A', text: '搬家' }, { key: 'B', text: '选空调' }, { key: 'C', text: '办信用卡' }], answer: 'B' },
-          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '很新鲜' }, { key: 'B', text: '不太甜' }, { key: 'C', text: '不便宜' }], answer: 'A' },
-          { n: 8, options: [{ key: 'A', text: '十块' }, { key: 'B', text: '二十五块七毛', py: 'èrshíwǔ kuài qī máo' }, { key: 'C', text: '三十五块七毛', py: 'sānshíwǔ kuài qī máo' }], answer: 'C' },
-          { n: 9, options: [{ key: 'A', text: '很小' }, { key: 'B', text: '人很多' }, { key: 'C', text: '水果很多' }], answer: 'B' },
-          { n: 10, options: [{ key: 'A', text: '她看错人了' }, { key: 'B', text: '去找手机了' }, { key: 'C', text: '去买水果了' }], answer: 'A' }
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '特别甜', py: false }, { key: 'B', text: '不太新鲜', py: false }, { key: 'C', text: '昨天买的', py: false }], answer: 'A' },
+          { n: 5, options: [{ key: 'A', text: '不舒服', py: false }, { key: 'B', text: '颜色好看', py: false }, { key: 'C', text: '大小不合适', py: false }], answer: 'A' },
+          { n: 6, options: [{ key: 'A', text: '搬家', py: false }, { key: 'B', text: '选空调', py: false }, { key: 'C', text: '办信用卡', py: false }], answer: 'B' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '很新鲜', py: false }, { key: 'B', text: '不太甜', py: false }, { key: 'C', text: '不便宜', py: false }], answer: 'A' },
+          { n: 8, options: [{ key: 'A', text: '十块', py: false }, { key: 'B', text: '二十五块七毛', py: false }, { key: 'C', text: '三十五块七毛', py: false }], answer: 'C' },
+          { n: 9, options: [{ key: 'A', text: '很小', py: false }, { key: 'B', text: '人很多', py: false }, { key: 'C', text: '水果很多', py: false }], answer: 'B' },
+          { n: 10, options: [{ key: 'A', text: '她看错人了', py: false }, { key: 'B', text: '去找手机了', py: false }, { key: 'C', text: '去买水果了', py: false }], answer: 'A' }
         ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,

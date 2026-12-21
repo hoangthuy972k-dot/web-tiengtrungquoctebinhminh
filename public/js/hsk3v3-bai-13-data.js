@@ -2764,52 +2764,20 @@ var wbData = {
             {
               n: 4,
               part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng',
-              options: [
-                { key: 'A', text: '常骑车', py: 'cháng qíchē' },
-                { key: 'B', text: '不会骑车', py: 'bú huì qíchē' },
-                { key: 'C', text: '想买自行车', py: 'xiǎng mǎi zìxíngchē' }
-              ],
+              options: [{ key: 'A', text: '常骑车' }, { key: 'B', text: '不会骑车' }, { key: 'C', text: '想买自行车' }],
               answer: 'B'
             },
-            {
-              n: 5,
-              options: [{ key: 'A', text: '找书', py: 'zhǎo shū' }, { key: 'B', text: '看地图', py: 'kàn dìtú' }, { key: 'C', text: '找地图', py: 'zhǎo dìtú' }],
-              answer: 'C'
-            },
-            {
-              n: 6,
-              options: [
-                { key: 'A', text: '找工作', py: 'zhǎo gōngzuò' },
-                { key: 'B', text: '学习新东西', py: 'xuéxí xīn dōngxi' },
-                { key: 'C', text: '教东西方文化', py: 'jiāo dōng-xīfāng wénhuà' }
-              ],
-              answer: 'A'
-            },
+            { n: 5, options: [{ key: 'A', text: '找书' }, { key: 'B', text: '看地图' }, { key: 'C', text: '找地图' }], answer: 'C' },
+            { n: 6, options: [{ key: 'A', text: '找工作' }, { key: 'B', text: '学习新东西' }, { key: 'C', text: '教东西方文化' }], answer: 'A' },
             {
               n: 7,
               part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng',
-              options: [
-                { key: 'A', text: '她现在不骑了', py: 'tā xiànzài bù qí le' },
-                { key: 'B', text: '是她的生日礼物', py: 'shì tā de shēngrì lǐwù' },
-                { key: 'C', text: '是她送妈妈的礼物', py: 'shì tā sòng māma de lǐwù' }
-              ],
+              options: [{ key: 'A', text: '她现在不骑了' }, { key: 'B', text: '是她的生日礼物' }, { key: 'C', text: '是她送妈妈的礼物' }],
               answer: 'B'
             },
-            {
-              n: 8,
-              options: [{ key: 'A', text: '酒', py: 'jiǔ' }, { key: 'B', text: '花', py: 'huā' }, { key: 'C', text: '水果', py: 'shuǐguǒ' }],
-              answer: 'A'
-            },
-            {
-              n: 9,
-              options: [{ key: 'A', text: '两天', py: 'liǎng tiān' }, { key: 'B', text: '一周', py: 'yì zhōu' }, { key: 'C', text: '两个星期', py: 'liǎng gè xīngqī' }],
-              answer: 'C'
-            },
-            {
-              n: 10,
-              options: [{ key: 'A', text: '两个', py: 'liǎng gè' }, { key: 'B', text: '三个', py: 'sān gè' }, { key: 'C', text: '四个', py: 'sì gè' }],
-              answer: 'C'
-            }
+            { n: 8, options: [{ key: 'A', text: '酒' }, { key: 'B', text: '花' }, { key: 'C', text: '水果' }], answer: 'A' },
+            { n: 9, options: [{ key: 'A', text: '两天' }, { key: 'B', text: '一周' }, { key: 'C', text: '两个星期' }], answer: 'C' },
+            { n: 10, options: [{ key: 'A', text: '两个' }, { key: 'B', text: '三个' }, { key: 'C', text: '四个' }], answer: 'C' }
           ],
           reading: [
             {

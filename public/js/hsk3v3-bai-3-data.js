@@ -2664,64 +2664,20 @@ var wbData = {
             {
               n: 4,
               part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng',
-              options: [{ key: 'A', text: '关门', py: 'guānmén' }, { key: 'B', text: '买手机', py: 'mǎi shǒujī' }, { key: 'C', text: '办信用卡', py: 'bàn xìnyòngkǎ' }],
+              options: [{ key: 'A', text: '关门' }, { key: 'B', text: '买手机' }, { key: 'C', text: '办信用卡' }],
               answer: 'C'
             },
-            {
-              n: 5,
-              options: [
-                { key: 'A', text: '坏了', py: 'huài le' },
-                { key: 'B', text: '还能用', py: 'hái néng yòng' },
-                { key: 'C', text: '是新买的', py: 'shì xīn mǎi de' }
-              ],
-              answer: 'A'
-            },
-            {
-              n: 6,
-              options: [
-                { key: 'A', text: '带个花园', py: 'dài gè huāyuán' },
-                { key: 'B', text: '现在没人住', py: 'xiànzài méi rén zhù' },
-                { key: 'C', text: '能马上搬进去', py: 'néng mǎshàng bān jìnqu' }
-              ],
-              answer: 'A'
-            },
+            { n: 5, options: [{ key: 'A', text: '坏了' }, { key: 'B', text: '还能用' }, { key: 'C', text: '是新买的' }], answer: 'A' },
+            { n: 6, options: [{ key: 'A', text: '带个花园' }, { key: 'B', text: '现在没人住' }, { key: 'C', text: '能马上搬进去' }], answer: 'A' },
             {
               n: 7,
               part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng',
-              options: [
-                { key: 'A', text: '家离学校远', py: 'jiā lí xuéxiào yuǎn' },
-                { key: 'B', text: '孩子上高中了', py: 'háizi shàng gāozhōng le' },
-                { key: 'C', text: '家离商场太近', py: 'jiā lí shāngchǎng tài jìn' }
-              ],
+              options: [{ key: 'A', text: '家离学校远' }, { key: 'B', text: '孩子上高中了' }, { key: 'C', text: '家离商场太近' }],
               answer: 'A'
             },
-            {
-              n: 8,
-              options: [
-                { key: 'A', text: '搬家', py: 'bānjiā' },
-                { key: 'B', text: '休息', py: 'xiūxi' },
-                { key: 'C', text: '准备搬家的东西', py: 'zhǔnbèi bānjiā de dōngxi' }
-              ],
-              answer: 'B'
-            },
-            {
-              n: 9,
-              options: [
-                { key: 'A', text: '要还信用卡', py: 'yào huán xìnyòngkǎ' },
-                { key: 'B', text: '买东西能便宜点儿', py: 'mǎi dōngxi néng piányi diǎnr' },
-                { key: 'C', text: '想在手机上买东西', py: 'xiǎng zài shǒujī shàng mǎi dōngxi' }
-              ],
-              answer: 'C'
-            },
-            {
-              n: 10,
-              options: [
-                { key: 'A', text: '花了很多钱', py: 'huā le hěn duō qián' },
-                { key: 'B', text: '每个月都要还钱', py: 'měi gè yuè dōu yào huán qián' },
-                { key: 'C', text: '银行离家挺远的', py: 'yínháng lí jiā tǐng yuǎn de' }
-              ],
-              answer: 'A'
-            }
+            { n: 8, options: [{ key: 'A', text: '搬家' }, { key: 'B', text: '休息' }, { key: 'C', text: '准备搬家的东西' }], answer: 'B' },
+            { n: 9, options: [{ key: 'A', text: '要还信用卡' }, { key: 'B', text: '买东西能便宜点儿' }, { key: 'C', text: '想在手机上买东西' }], answer: 'C' },
+            { n: 10, options: [{ key: 'A', text: '花了很多钱' }, { key: 'B', text: '每个月都要还钱' }, { key: 'C', text: '银行离家挺远的' }], answer: 'A' }
           ],
           reading: [
             {

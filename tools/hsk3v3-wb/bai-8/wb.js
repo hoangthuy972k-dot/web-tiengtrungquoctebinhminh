@@ -68,13 +68,13 @@ module.exports = {
           { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-8-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-8-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-8-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-8-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'A' },
           { n: 2, letters: ['A', 'B', 'C'], answer: 'C' },
           { n: 3, letters: ['A', 'B', 'C'], answer: 'B' },
-          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '住院' }, { key: 'B', text: '出院' }, { key: 'C', text: '看病' }], answer: 'B' },
-          { n: 5, options: [{ key: 'A', text: '还可以' }, { key: 'B', text: '生病了' }, { key: 'C', text: '去医院了' }], answer: 'A' },
-          { n: 6, options: [{ key: 'A', text: '去看老师' }, { key: 'B', text: '给同学们写信' }, { key: 'C', text: '在家休息一周' }], answer: 'C' },
-          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '身体不好' }, { key: 'B', text: '一直喜欢运动' }, { key: 'C', text: '现在会跑步和游泳' }], answer: 'C' },
-          { n: 8, options: [{ key: 'A', text: '生病了' }, { key: 'B', text: '发高烧' }, { key: 'C', text: '回学校了' }], answer: 'C' },
-          { n: 9, options: [{ key: 'A', text: '家里没药了', py: 'jiāli méi yào le' }, { key: 'B', text: '头也开始疼了' }, { key: 'C', text: '晚上睡得不好' }], answer: 'B' },
-          { n: 10, options: [{ key: 'A', text: '不用来医院', py: 'búyòng lái yīyuàn' }, { key: 'B', text: '不用做检查' }, { key: 'C', text: '不要自己吃药' }], answer: 'C' }
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '住院', py: false }, { key: 'B', text: '出院', py: false }, { key: 'C', text: '看病', py: false }], answer: 'B' },
+          { n: 5, options: [{ key: 'A', text: '还可以', py: false }, { key: 'B', text: '生病了', py: false }, { key: 'C', text: '去医院了', py: false }], answer: 'A' },
+          { n: 6, options: [{ key: 'A', text: '去看老师', py: false }, { key: 'B', text: '给同学们写信', py: false }, { key: 'C', text: '在家休息一周', py: false }], answer: 'C' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '身体不好', py: false }, { key: 'B', text: '一直喜欢运动', py: false }, { key: 'C', text: '现在会跑步和游泳', py: false }], answer: 'C' },
+          { n: 8, options: [{ key: 'A', text: '生病了', py: false }, { key: 'B', text: '发高烧', py: false }, { key: 'C', text: '回学校了', py: false }], answer: 'C' },
+          { n: 9, options: [{ key: 'A', text: '家里没药了', py: false }, { key: 'B', text: '头也开始疼了', py: false }, { key: 'C', text: '晚上睡得不好', py: false }], answer: 'B' },
+          { n: 10, options: [{ key: 'A', text: '不用来医院', py: false }, { key: 'B', text: '不用做检查', py: false }, { key: 'C', text: '不要自己吃药', py: false }], answer: 'C' }
         ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,

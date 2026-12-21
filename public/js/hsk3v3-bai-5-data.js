@@ -2756,56 +2756,20 @@ var wbData = {
             {
               n: 4,
               part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng',
-              options: [{ key: 'A', text: '等人', py: 'děng rén' }, { key: 'B', text: '拍照', py: 'pāizhào' }, { key: 'C', text: '比较个子', py: 'bǐjiào gèzi' }],
+              options: [{ key: 'A', text: '等人' }, { key: 'B', text: '拍照' }, { key: 'C', text: '比较个子' }],
               answer: 'A'
             },
-            {
-              n: 5,
-              options: [{ key: 'A', text: '工作', py: 'gōngzuò' }, { key: 'B', text: '吃饭', py: 'chīfàn' }, { key: 'C', text: '看电影', py: 'kàn diànyǐng' }],
-              answer: 'B'
-            },
-            {
-              n: 6,
-              options: [
-                { key: 'A', text: '他喜欢出去玩', py: 'tā xǐhuan chūqu wán' },
-                { key: 'B', text: '这是他的相机', py: 'zhè shì tā de xiàngjī' },
-                { key: 'C', text: '他照相水平很高', py: 'tā zhàoxiàng shuǐpíng hěn gāo' }
-              ],
-              answer: 'C'
-            },
+            { n: 5, options: [{ key: 'A', text: '工作' }, { key: 'B', text: '吃饭' }, { key: 'C', text: '看电影' }], answer: 'B' },
+            { n: 6, options: [{ key: 'A', text: '他喜欢出去玩' }, { key: 'B', text: '这是他的相机' }, { key: 'C', text: '他照相水平很高' }], answer: 'C' },
             {
               n: 7,
               part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng',
-              options: [
-                { key: 'A', text: '电脑坏了', py: 'diànnǎo huài le' },
-                { key: 'B', text: '没收到邮件', py: 'méi shōudào yóujiàn' },
-                { key: 'C', text: '没给她写邮件', py: 'méi gěi tā xiě yóujiàn' }
-              ],
+              options: [{ key: 'A', text: '电脑坏了' }, { key: 'B', text: '没收到邮件' }, { key: 'C', text: '没给她写邮件' }],
               answer: 'A'
             },
-            {
-              n: 8,
-              options: [{ key: 'A', text: '回家', py: 'huíjiā' }, { key: 'B', text: '爬山', py: 'páshān' }, { key: 'C', text: '买大衣', py: 'mǎi dàyī' }],
-              answer: 'B'
-            },
-            {
-              n: 9,
-              options: [
-                { key: 'A', text: '女的不满意', py: 'nǚ de bù mǎnyì' },
-                { key: 'B', text: '张张都很好看', py: 'zhāngzhāng dōu hěn hǎokàn' },
-                { key: 'C', text: '照片里的人太少', py: 'zhàopiàn lǐ de rén tài shǎo' }
-              ],
-              answer: 'A'
-            },
-            {
-              n: 10,
-              options: [
-                { key: 'A', text: '多照几张照片', py: 'duō zhào jǐ zhāng zhàopiàn' },
-                { key: 'B', text: '离自己远一点儿', py: 'lí zìjǐ yuǎn yìdiǎnr' },
-                { key: 'C', text: '先告诉自己一下', py: 'xiān gàosu zìjǐ yíxià' }
-              ],
-              answer: 'C'
-            }
+            { n: 8, options: [{ key: 'A', text: '回家' }, { key: 'B', text: '爬山' }, { key: 'C', text: '买大衣' }], answer: 'B' },
+            { n: 9, options: [{ key: 'A', text: '女的不满意' }, { key: 'B', text: '张张都很好看' }, { key: 'C', text: '照片里的人太少' }], answer: 'A' },
+            { n: 10, options: [{ key: 'A', text: '多照几张照片' }, { key: 'B', text: '离自己远一点儿' }, { key: 'C', text: '先告诉自己一下' }], answer: 'C' }
           ],
           reading: [
             {

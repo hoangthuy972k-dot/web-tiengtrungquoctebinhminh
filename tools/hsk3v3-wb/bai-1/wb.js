@@ -69,13 +69,13 @@ module.exports = {
           { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-1-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-1-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-1-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-1-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'A' },
           { n: 2, letters: ['A', 'B', 'C'], answer: 'C' },
           { n: 3, letters: ['A', 'B', 'C'], answer: 'B' },
-          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '买箱子' }, { key: 'B', text: '找箱子' }, { key: 'C', text: '拿箱子' }], answer: 'C' },
-          { n: 5, options: [{ key: 'A', text: '男孩儿' }, { key: 'B', text: '女孩儿' }, { key: 'C', text: '最高的人' }], answer: 'B' },
-          { n: 6, options: [{ key: 'A', text: '接人' }, { key: 'B', text: '画画' }, { key: 'C', text: '等行李' }], answer: 'A' },
-          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '去考试' }, { key: 'B', text: '去国外' }, { key: 'C', text: '接朋友' }], answer: 'C' },
-          { n: 8, options: [{ key: 'A', text: '一个' }, { key: 'B', text: '两个' }, { key: 'C', text: '三个' }], answer: 'C' },
-          { n: 9, options: [{ key: 'A', text: '看照片' }, { key: 'B', text: '坐公交车' }, { key: 'C', text: '接新老师' }], answer: 'C' },
-          { n: 10, options: [{ key: 'A', text: '比照片上瘦' }, { key: 'B', text: '比照片上年轻' }, { key: 'C', text: '头发比照片上短' }], answer: 'B' }
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '买箱子', py: false }, { key: 'B', text: '找箱子', py: false }, { key: 'C', text: '拿箱子', py: false }], answer: 'C' },
+          { n: 5, options: [{ key: 'A', text: '男孩儿', py: false }, { key: 'B', text: '女孩儿', py: false }, { key: 'C', text: '最高的人', py: false }], answer: 'B' },
+          { n: 6, options: [{ key: 'A', text: '接人', py: false }, { key: 'B', text: '画画', py: false }, { key: 'C', text: '等行李', py: false }], answer: 'A' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '去考试', py: false }, { key: 'B', text: '去国外', py: false }, { key: 'C', text: '接朋友', py: false }], answer: 'C' },
+          { n: 8, options: [{ key: 'A', text: '一个', py: false }, { key: 'B', text: '两个', py: false }, { key: 'C', text: '三个', py: false }], answer: 'C' },
+          { n: 9, options: [{ key: 'A', text: '看照片', py: false }, { key: 'B', text: '坐公交车', py: false }, { key: 'C', text: '接新老师', py: false }], answer: 'C' },
+          { n: 10, options: [{ key: 'A', text: '比照片上瘦', py: false }, { key: 'B', text: '比照片上年轻', py: false }, { key: 'C', text: '头发比照片上短', py: false }], answer: 'B' }
         ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,

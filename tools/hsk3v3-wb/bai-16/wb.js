@@ -68,13 +68,13 @@ module.exports = {
           { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-16-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-16-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-16-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-16-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'C' },
           { n: 2, letters: ['A', 'B', 'C'], answer: 'B' },
           { n: 3, letters: ['A', 'B', 'C'], answer: 'A' },
-          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '初中' }, { key: 'B', text: '高中' }, { key: 'C', text: '大学' }], answer: 'C' },
-          { n: 5, options: [{ key: 'A', text: '不喜欢猫' }, { key: 'B', text: '没时间照顾它们' }, { key: 'C', text: '她在小猫咖啡馆工作' }], answer: 'B' },
-          { n: 6, options: [{ key: 'A', text: '不安全' }, { key: 'B', text: '天气不好' }, { key: 'C', text: '动物太少' }], answer: 'A' },
-          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '不喜欢小动物' }, { key: 'B', text: '对动物很了解' }, { key: 'C', text: '在动物园工作' }], answer: 'B' },
-          { n: 8, options: [{ key: 'A', text: '非常可爱', py: 'fēicháng kě\'ài' }, { key: 'B', text: '吃得很少' }, { key: 'C', text: '不喜欢爬树' }], answer: 'A' },
-          { n: 9, options: [{ key: 'A', text: '只能住在中国' }, { key: 'B', text: '去过很多地方', py: 'qùguo hěn duō dìfang' }, { key: 'C', text: '喜欢它的人不多' }], answer: 'B' },
-          { n: 10, options: [{ key: 'A', text: '一年多' }, { key: 'B', text: '十多年' }, { key: 'C', text: '二十年' }], answer: 'B' }
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '初中', py: false }, { key: 'B', text: '高中', py: false }, { key: 'C', text: '大学', py: false }], answer: 'C' },
+          { n: 5, options: [{ key: 'A', text: '不喜欢猫', py: false }, { key: 'B', text: '没时间照顾它们', py: false }, { key: 'C', text: '她在小猫咖啡馆工作', py: false }], answer: 'B' },
+          { n: 6, options: [{ key: 'A', text: '不安全', py: false }, { key: 'B', text: '天气不好', py: false }, { key: 'C', text: '动物太少', py: false }], answer: 'A' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '不喜欢小动物', py: false }, { key: 'B', text: '对动物很了解', py: false }, { key: 'C', text: '在动物园工作', py: false }], answer: 'B' },
+          { n: 8, options: [{ key: 'A', text: '非常可爱', py: false }, { key: 'B', text: '吃得很少', py: false }, { key: 'C', text: '不喜欢爬树', py: false }], answer: 'A' },
+          { n: 9, options: [{ key: 'A', text: '只能住在中国', py: false }, { key: 'B', text: '去过很多地方', py: false }, { key: 'C', text: '喜欢它的人不多', py: false }], answer: 'B' },
+          { n: 10, options: [{ key: 'A', text: '一年多', py: false }, { key: 'B', text: '十多年', py: false }, { key: 'C', text: '二十年', py: false }], answer: 'B' }
         ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,

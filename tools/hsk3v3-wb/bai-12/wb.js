@@ -68,13 +68,13 @@ module.exports = {
           { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-12-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-12-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-12-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-12-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'C' },
           { n: 2, letters: ['A', 'B', 'C'], answer: 'B' },
           { n: 3, letters: ['A', 'B', 'C'], answer: 'A' },
-          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '她想休息' }, { key: 'B', text: '她想工作日去' }, { key: 'C', text: '今天天气不好' }], answer: 'C' },
-          { n: 5, options: [{ key: 'A', text: '四季都不一样' }, { key: 'B', text: '每天都是夏天' }, { key: 'C', text: '一年有两个季节' }], answer: 'A' },
-          { n: 6, options: [{ key: 'A', text: '给她一把雨伞' }, { key: 'B', text: '让她早点儿回家' }, { key: 'C', text: '告诉她已经下雨了' }], answer: 'B' },
-          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '天气热' }, { key: 'B', text: '太阳很早下山' }, { key: 'C', text: '很多人出去吃饭' }], answer: 'A' },
-          { n: 8, options: [{ key: 'A', text: '下大雨' }, { key: 'B', text: '刮大风' }, { key: 'C', text: '一直阴天' }], answer: 'B' },
-          { n: 9, options: [{ key: 'A', text: '常常刮风' }, { key: 'B', text: '不冷也不热' }, { key: 'C', text: '每天都很冷' }], answer: 'B' },
-          { n: 10, options: [{ key: 'A', text: '一年都很冷' }, { key: 'B', text: '每天都很热' }, { key: 'C', text: '王老师还不习惯', py: 'Wáng lǎoshī hái bù xíguàn' }], answer: 'C' }
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '她想休息', py: false }, { key: 'B', text: '她想工作日去', py: false }, { key: 'C', text: '今天天气不好', py: false }], answer: 'C' },
+          { n: 5, options: [{ key: 'A', text: '四季都不一样', py: false }, { key: 'B', text: '每天都是夏天', py: false }, { key: 'C', text: '一年有两个季节', py: false }], answer: 'A' },
+          { n: 6, options: [{ key: 'A', text: '给她一把雨伞', py: false }, { key: 'B', text: '让她早点儿回家', py: false }, { key: 'C', text: '告诉她已经下雨了', py: false }], answer: 'B' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '天气热', py: false }, { key: 'B', text: '太阳很早下山', py: false }, { key: 'C', text: '很多人出去吃饭', py: false }], answer: 'A' },
+          { n: 8, options: [{ key: 'A', text: '下大雨', py: false }, { key: 'B', text: '刮大风', py: false }, { key: 'C', text: '一直阴天', py: false }], answer: 'B' },
+          { n: 9, options: [{ key: 'A', text: '常常刮风', py: false }, { key: 'B', text: '不冷也不热', py: false }, { key: 'C', text: '每天都很冷', py: false }], answer: 'B' },
+          { n: 10, options: [{ key: 'A', text: '一年都很冷', py: false }, { key: 'B', text: '每天都很热', py: false }, { key: 'C', text: '王老师还不习惯', py: false }], answer: 'C' }
         ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,

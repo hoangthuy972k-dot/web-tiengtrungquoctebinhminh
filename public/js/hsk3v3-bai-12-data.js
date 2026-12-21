@@ -2759,68 +2759,20 @@ var wbData = {
             {
               n: 4,
               part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng',
-              options: [
-                { key: 'A', text: '她想休息', py: 'tā xiǎng xiūxi' },
-                { key: 'B', text: '她想工作日去', py: 'tā xiǎng gōngzuòrì qù' },
-                { key: 'C', text: '今天天气不好', py: 'jīntiān tiānqì bù hǎo' }
-              ],
+              options: [{ key: 'A', text: '她想休息' }, { key: 'B', text: '她想工作日去' }, { key: 'C', text: '今天天气不好' }],
               answer: 'C'
             },
-            {
-              n: 5,
-              options: [
-                { key: 'A', text: '四季都不一样', py: 'sìjì dōu bù yíyàng' },
-                { key: 'B', text: '每天都是夏天', py: 'měitiān dōu shì xiàtiān' },
-                { key: 'C', text: '一年有两个季节', py: 'yì nián yǒu liǎng gè jìjié' }
-              ],
-              answer: 'A'
-            },
-            {
-              n: 6,
-              options: [
-                { key: 'A', text: '给她一把雨伞', py: 'gěi tā yì bǎ yǔsǎn' },
-                { key: 'B', text: '让她早点儿回家', py: 'ràng tā zǎodiǎnr huíjiā' },
-                { key: 'C', text: '告诉她已经下雨了', py: 'gàosu tā yǐjīng xiàyǔ le' }
-              ],
-              answer: 'B'
-            },
+            { n: 5, options: [{ key: 'A', text: '四季都不一样' }, { key: 'B', text: '每天都是夏天' }, { key: 'C', text: '一年有两个季节' }], answer: 'A' },
+            { n: 6, options: [{ key: 'A', text: '给她一把雨伞' }, { key: 'B', text: '让她早点儿回家' }, { key: 'C', text: '告诉她已经下雨了' }], answer: 'B' },
             {
               n: 7,
               part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng',
-              options: [
-                { key: 'A', text: '天气热', py: 'tiānqì rè' },
-                { key: 'B', text: '太阳很早下山', py: 'tàiyang hěn zǎo xiàshān' },
-                { key: 'C', text: '很多人出去吃饭', py: 'hěn duō rén chūqu chīfàn' }
-              ],
+              options: [{ key: 'A', text: '天气热' }, { key: 'B', text: '太阳很早下山' }, { key: 'C', text: '很多人出去吃饭' }],
               answer: 'A'
             },
-            {
-              n: 8,
-              options: [
-                { key: 'A', text: '下大雨', py: 'xià dàyǔ' },
-                { key: 'B', text: '刮大风', py: 'guā dàfēng' },
-                { key: 'C', text: '一直阴天', py: 'yìzhí yīntiān' }
-              ],
-              answer: 'B'
-            },
-            {
-              n: 9,
-              options: [
-                { key: 'A', text: '常常刮风', py: 'chángcháng guāfēng' },
-                { key: 'B', text: '不冷也不热', py: 'bù lěng yě bú rè' },
-                { key: 'C', text: '每天都很冷', py: 'měitiān dōu hěn lěng' }
-              ],
-              answer: 'B'
-            },
-            {
-              n: 10,
-              options: [
-                { key: 'A', text: '一年都很冷', py: 'yì nián dōu hěn lěng' },
-                { key: 'B', text: '每天都很热', py: 'měitiān dōu hěn rè' },
-                { key: 'C', text: '王老师还不习惯', py: 'Wáng lǎoshī hái bù xíguàn' }
-              ],
-              answer: 'C'
-            }
+            { n: 8, options: [{ key: 'A', text: '下大雨' }, { key: 'B', text: '刮大风' }, { key: 'C', text: '一直阴天' }], answer: 'B' },
+            { n: 9, options: [{ key: 'A', text: '常常刮风' }, { key: 'B', text: '不冷也不热' }, { key: 'C', text: '每天都很冷' }], answer: 'B' },
+            { n: 10, options: [{ key: 'A', text: '一年都很冷' }, { key: 'B', text: '每天都很热' }, { key: 'C', text: '王老师还不习惯' }], answer: 'C' }
           ],
           reading: [
             {

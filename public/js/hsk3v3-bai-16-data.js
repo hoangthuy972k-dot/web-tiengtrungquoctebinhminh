@@ -2671,64 +2671,20 @@ var wbData = {
             {
               n: 4,
               part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng',
-              options: [{ key: 'A', text: '初中', py: 'chūzhōng' }, { key: 'B', text: '高中', py: 'gāozhōng' }, { key: 'C', text: '大学', py: 'dàxué' }],
+              options: [{ key: 'A', text: '初中' }, { key: 'B', text: '高中' }, { key: 'C', text: '大学' }],
               answer: 'C'
             },
-            {
-              n: 5,
-              options: [
-                { key: 'A', text: '不喜欢猫', py: 'bù xǐhuan māo' },
-                { key: 'B', text: '没时间照顾它们', py: 'méi shíjiān zhàogu tāmen' },
-                { key: 'C', text: '她在小猫咖啡馆工作', py: 'tā zài xiǎomāo kāfēiguǎn gōngzuò' }
-              ],
-              answer: 'B'
-            },
-            {
-              n: 6,
-              options: [
-                { key: 'A', text: '不安全', py: 'bù ānquán' },
-                { key: 'B', text: '天气不好', py: 'tiānqì bù hǎo' },
-                { key: 'C', text: '动物太少', py: 'dòngwù tài shǎo' }
-              ],
-              answer: 'A'
-            },
+            { n: 5, options: [{ key: 'A', text: '不喜欢猫' }, { key: 'B', text: '没时间照顾它们' }, { key: 'C', text: '她在小猫咖啡馆工作' }], answer: 'B' },
+            { n: 6, options: [{ key: 'A', text: '不安全' }, { key: 'B', text: '天气不好' }, { key: 'C', text: '动物太少' }], answer: 'A' },
             {
               n: 7,
               part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng',
-              options: [
-                { key: 'A', text: '不喜欢小动物', py: 'bù xǐhuan xiǎo dòngwù' },
-                { key: 'B', text: '对动物很了解', py: 'duì dòngwù hěn liǎojiě' },
-                { key: 'C', text: '在动物园工作', py: 'zài dòngwùyuán gōngzuò' }
-              ],
+              options: [{ key: 'A', text: '不喜欢小动物' }, { key: 'B', text: '对动物很了解' }, { key: 'C', text: '在动物园工作' }],
               answer: 'B'
             },
-            {
-              n: 8,
-              options: [
-                { key: 'A', text: '非常可爱', py: 'fēicháng kě\'ài' },
-                { key: 'B', text: '吃得很少', py: 'chī de hěn shǎo' },
-                { key: 'C', text: '不喜欢爬树', py: 'bù xǐhuan pá shù' }
-              ],
-              answer: 'A'
-            },
-            {
-              n: 9,
-              options: [
-                { key: 'A', text: '只能住在中国', py: 'zhǐnéng zhù zài Zhōngguó' },
-                { key: 'B', text: '去过很多地方', py: 'qùguo hěn duō dìfang' },
-                { key: 'C', text: '喜欢它的人不多', py: 'xǐhuan tā de rén bù duō' }
-              ],
-              answer: 'B'
-            },
-            {
-              n: 10,
-              options: [
-                { key: 'A', text: '一年多', py: 'yì nián duō' },
-                { key: 'B', text: '十多年', py: 'shí duō nián' },
-                { key: 'C', text: '二十年', py: 'èrshí nián' }
-              ],
-              answer: 'B'
-            }
+            { n: 8, options: [{ key: 'A', text: '非常可爱' }, { key: 'B', text: '吃得很少' }, { key: 'C', text: '不喜欢爬树' }], answer: 'A' },
+            { n: 9, options: [{ key: 'A', text: '只能住在中国' }, { key: 'B', text: '去过很多地方' }, { key: 'C', text: '喜欢它的人不多' }], answer: 'B' },
+            { n: 10, options: [{ key: 'A', text: '一年多' }, { key: 'B', text: '十多年' }, { key: 'C', text: '二十年' }], answer: 'B' }
           ],
           reading: [
             {

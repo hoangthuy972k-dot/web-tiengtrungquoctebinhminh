@@ -69,13 +69,13 @@ module.exports = {
           { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-3-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-3-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-3-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-3-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'B' },
           { n: 2, letters: ['A', 'B', 'C'], answer: 'A' },
           { n: 3, letters: ['A', 'B', 'C'], answer: 'C' },
-          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '关门' }, { key: 'B', text: '买手机' }, { key: 'C', text: '办信用卡' }], answer: 'C' },
-          { n: 5, options: [{ key: 'A', text: '坏了' }, { key: 'B', text: '还能用' }, { key: 'C', text: '是新买的' }], answer: 'A' },
-          { n: 6, options: [{ key: 'A', text: '带个花园' }, { key: 'B', text: '现在没人住' }, { key: 'C', text: '能马上搬进去' }], answer: 'A' },
-          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '家离学校远' }, { key: 'B', text: '孩子上高中了' }, { key: 'C', text: '家离商场太近' }], answer: 'A' },
-          { n: 8, options: [{ key: 'A', text: '搬家' }, { key: 'B', text: '休息' }, { key: 'C', text: '准备搬家的东西' }], answer: 'B' },
-          { n: 9, options: [{ key: 'A', text: '要还信用卡', py: 'yào huán xìnyòngkǎ' }, { key: 'B', text: '买东西能便宜点儿' }, { key: 'C', text: '想在手机上买东西' }], answer: 'C' },
-          { n: 10, options: [{ key: 'A', text: '花了很多钱' }, { key: 'B', text: '每个月都要还钱' }, { key: 'C', text: '银行离家挺远的' }], answer: 'A' }
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '关门', py: false }, { key: 'B', text: '买手机', py: false }, { key: 'C', text: '办信用卡', py: false }], answer: 'C' },
+          { n: 5, options: [{ key: 'A', text: '坏了', py: false }, { key: 'B', text: '还能用', py: false }, { key: 'C', text: '是新买的', py: false }], answer: 'A' },
+          { n: 6, options: [{ key: 'A', text: '带个花园', py: false }, { key: 'B', text: '现在没人住', py: false }, { key: 'C', text: '能马上搬进去', py: false }], answer: 'A' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '家离学校远', py: false }, { key: 'B', text: '孩子上高中了', py: false }, { key: 'C', text: '家离商场太近', py: false }], answer: 'A' },
+          { n: 8, options: [{ key: 'A', text: '搬家', py: false }, { key: 'B', text: '休息', py: false }, { key: 'C', text: '准备搬家的东西', py: false }], answer: 'B' },
+          { n: 9, options: [{ key: 'A', text: '要还信用卡', py: false }, { key: 'B', text: '买东西能便宜点儿', py: false }, { key: 'C', text: '想在手机上买东西', py: false }], answer: 'C' },
+          { n: 10, options: [{ key: 'A', text: '花了很多钱', py: false }, { key: 'B', text: '每个月都要还钱', py: false }, { key: 'C', text: '银行离家挺远的', py: false }], answer: 'A' }
         ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,

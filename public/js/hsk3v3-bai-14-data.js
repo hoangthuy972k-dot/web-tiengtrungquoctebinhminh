@@ -2760,68 +2760,20 @@ var wbData = {
             {
               n: 4,
               part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng',
-              options: [
-                { key: 'A', text: '跳舞', py: 'tiàowǔ' },
-                { key: 'B', text: '唱外语歌', py: 'chàng wàiyǔ gē' },
-                { key: 'C', text: '历史故事', py: 'lìshǐ gùshi' }
-              ],
+              options: [{ key: 'A', text: '跳舞' }, { key: 'B', text: '唱外语歌' }, { key: 'C', text: '历史故事' }],
               answer: 'C'
             },
-            {
-              n: 5,
-              options: [
-                { key: 'A', text: '用手机听书', py: 'yòng shǒujī tīng shū' },
-                { key: 'B', text: '去书店买书', py: 'qù shūdiàn mǎi shū' },
-                { key: 'C', text: '去图书馆借书', py: 'qù túshūguǎn jiè shū' }
-              ],
-              answer: 'A'
-            },
-            {
-              n: 6,
-              options: [
-                { key: 'A', text: '用字典', py: 'yòng zìdiǎn' },
-                { key: 'B', text: '选字典', py: 'xuǎn zìdiǎn' },
-                { key: 'C', text: '参加考试', py: 'cānjiā kǎoshì' }
-              ],
-              answer: 'A'
-            },
+            { n: 5, options: [{ key: 'A', text: '用手机听书' }, { key: 'B', text: '去书店买书' }, { key: 'C', text: '去图书馆借书' }], answer: 'A' },
+            { n: 6, options: [{ key: 'A', text: '用字典' }, { key: 'B', text: '选字典' }, { key: 'C', text: '参加考试' }], answer: 'A' },
             {
               n: 7,
               part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng',
-              options: [
-                { key: 'A', text: '看书', py: 'kànshū' },
-                { key: 'B', text: '听外语故事', py: 'tīng wàiyǔ gùshi' },
-                { key: 'C', text: '找人帮助她', py: 'zhǎo rén bāngzhù tā' }
-              ],
+              options: [{ key: 'A', text: '看书' }, { key: 'B', text: '听外语故事' }, { key: 'C', text: '找人帮助她' }],
               answer: 'B'
             },
-            {
-              n: 8,
-              options: [
-                { key: 'A', text: '在老师那儿', py: 'zài lǎoshī nàr' },
-                { key: 'B', text: '在图书馆里', py: 'zài túshūguǎn lǐ' },
-                { key: 'C', text: '被别人借走了', py: 'bèi biérén jièzǒu le' }
-              ],
-              answer: 'C'
-            },
-            {
-              n: 9,
-              options: [
-                { key: 'A', text: '边走边学', py: 'biān zǒu biān xué' },
-                { key: 'B', text: '在网上学习', py: 'zài wǎngshang xuéxí' },
-                { key: 'C', text: '在教室里学习', py: 'zài jiàoshì lǐ xuéxí' }
-              ],
-              answer: 'B'
-            },
-            {
-              n: 10,
-              options: [
-                { key: 'A', text: '很方便', py: 'hěn fāngbiàn' },
-                { key: 'B', text: '没意思', py: 'méi yìsi' },
-                { key: 'C', text: '让人不开心', py: 'ràng rén bù kāixīn' }
-              ],
-              answer: 'A'
-            }
+            { n: 8, options: [{ key: 'A', text: '在老师那儿' }, { key: 'B', text: '在图书馆里' }, { key: 'C', text: '被别人借走了' }], answer: 'C' },
+            { n: 9, options: [{ key: 'A', text: '边走边学' }, { key: 'B', text: '在网上学习' }, { key: 'C', text: '在教室里学习' }], answer: 'B' },
+            { n: 10, options: [{ key: 'A', text: '很方便' }, { key: 'B', text: '没意思' }, { key: 'C', text: '让人不开心' }], answer: 'A' }
           ],
           reading: [
             {

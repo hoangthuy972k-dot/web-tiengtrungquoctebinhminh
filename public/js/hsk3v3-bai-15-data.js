@@ -2682,60 +2682,20 @@ var wbData = {
             {
               n: 4,
               part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng',
-              options: [{ key: 'A', text: '鱼', py: 'yú' }, { key: 'B', text: '鸡肉', py: 'jīròu' }, { key: 'C', text: '鸡蛋面', py: 'jīdàn miàn' }],
+              options: [{ key: 'A', text: '鱼' }, { key: 'B', text: '鸡肉' }, { key: 'C', text: '鸡蛋面' }],
               answer: 'C'
             },
-            {
-              n: 5,
-              options: [
-                { key: 'A', text: '是南方人', py: 'shì nánfāngrén' },
-                { key: 'B', text: '来这儿很久了', py: 'lái zhèr hěn jiǔ le' },
-                { key: 'C', text: '在南方上的大学', py: 'zài nánfāng shàng de dàxué' }
-              ],
-              answer: 'C'
-            },
-            {
-              n: 6,
-              options: [
-                { key: 'A', text: '生病了', py: 'shēngbìng le' },
-                { key: 'B', text: '有点儿累', py: 'yǒudiǎnr lèi' },
-                { key: 'C', text: '睡觉睡多了', py: 'shuìjiào shuì duō le' }
-              ],
-              answer: 'B'
-            },
+            { n: 5, options: [{ key: 'A', text: '是南方人' }, { key: 'B', text: '来这儿很久了' }, { key: 'C', text: '在南方上的大学' }], answer: 'C' },
+            { n: 6, options: [{ key: 'A', text: '生病了' }, { key: 'B', text: '有点儿累' }, { key: 'C', text: '睡觉睡多了' }], answer: 'B' },
             {
               n: 7,
               part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng',
-              options: [{ key: 'A', text: '花茶', py: 'huāchá' }, { key: 'B', text: '绿茶', py: 'lǜchá' }, { key: 'C', text: '红茶', py: 'hóngchá' }],
+              options: [{ key: 'A', text: '花茶' }, { key: 'B', text: '绿茶' }, { key: 'C', text: '红茶' }],
               answer: 'B'
             },
-            {
-              n: 8,
-              options: [
-                { key: 'A', text: '有高高的山', py: 'yǒu gāogāo de shān' },
-                { key: 'B', text: '有蓝色的鱼', py: 'yǒu lánsè de yú' },
-                { key: 'C', text: '有很多游客', py: 'yǒu hěn duō yóukè' }
-              ],
-              answer: 'C'
-            },
-            {
-              n: 9,
-              options: [
-                { key: 'A', text: '很快乐', py: 'hěn kuàilè' },
-                { key: 'B', text: '对学习好', py: 'duì xuéxí hǎo' },
-                { key: 'C', text: '对身体好', py: 'duì shēntǐ hǎo' }
-              ],
-              answer: 'A'
-            },
-            {
-              n: 10,
-              options: [
-                { key: 'A', text: '看电视', py: 'kàn diànshì' },
-                { key: 'B', text: '在外面玩', py: 'zài wàimian wán' },
-                { key: 'C', text: '玩电脑游戏', py: 'wán diànnǎo yóuxì' }
-              ],
-              answer: 'B'
-            }
+            { n: 8, options: [{ key: 'A', text: '有高高的山' }, { key: 'B', text: '有蓝色的鱼' }, { key: 'C', text: '有很多游客' }], answer: 'C' },
+            { n: 9, options: [{ key: 'A', text: '很快乐' }, { key: 'B', text: '对学习好' }, { key: 'C', text: '对身体好' }], answer: 'A' },
+            { n: 10, options: [{ key: 'A', text: '看电视' }, { key: 'B', text: '在外面玩' }, { key: 'C', text: '玩电脑游戏' }], answer: 'B' }
           ],
           reading: [
             {

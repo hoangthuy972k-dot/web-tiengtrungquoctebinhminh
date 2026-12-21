@@ -70,13 +70,13 @@ module.exports = {
           { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-11-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-11-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-11-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-11-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'C' },
           { n: 2, letters: ['A', 'B', 'C'], answer: 'B' },
           { n: 3, letters: ['A', 'B', 'C'], answer: 'A' },
-          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '参加比赛' }, { key: 'B', text: '听音乐会' }, { key: 'C', text: '问别人事情' }], answer: 'A' },
-          { n: 5, options: [{ key: 'A', text: '他生病了' }, { key: 'B', text: '他今天结婚' }, { key: 'C', text: '他姐姐结婚' }], answer: 'C' },
-          { n: 6, options: [{ key: 'A', text: '换手机' }, { key: 'B', text: '买电脑' }, { key: 'C', text: '买手机' }], answer: 'A' },
-          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '还没结婚' }, { key: 'B', text: '非常想结婚' }, { key: 'C', text: '对自己不满意' }], answer: 'A' },
-          { n: 8, options: [{ key: 'A', text: '离开公司' }, { key: 'B', text: '参加会议' }, { key: 'C', text: '跟朋友喝茶' }], answer: 'B' },
-          { n: 9, options: [{ key: 'A', text: '睡前常看电影' }, { key: 'B', text: '每天很早睡觉' }, { key: 'C', text: '觉得上网挺累的' }], answer: 'A' },
-          { n: 10, options: [{ key: 'A', text: '要请假' }, { key: 'B', text: '要去医院' }, { key: 'C', text: '想去看电影' }], answer: 'A' }
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '参加比赛', py: false }, { key: 'B', text: '听音乐会', py: false }, { key: 'C', text: '问别人事情', py: false }], answer: 'A' },
+          { n: 5, options: [{ key: 'A', text: '他生病了', py: false }, { key: 'B', text: '他今天结婚', py: false }, { key: 'C', text: '他姐姐结婚', py: false }], answer: 'C' },
+          { n: 6, options: [{ key: 'A', text: '换手机', py: false }, { key: 'B', text: '买电脑', py: false }, { key: 'C', text: '买手机', py: false }], answer: 'A' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '还没结婚', py: false }, { key: 'B', text: '非常想结婚', py: false }, { key: 'C', text: '对自己不满意', py: false }], answer: 'A' },
+          { n: 8, options: [{ key: 'A', text: '离开公司', py: false }, { key: 'B', text: '参加会议', py: false }, { key: 'C', text: '跟朋友喝茶', py: false }], answer: 'B' },
+          { n: 9, options: [{ key: 'A', text: '睡前常看电影', py: false }, { key: 'B', text: '每天很早睡觉', py: false }, { key: 'C', text: '觉得上网挺累的', py: false }], answer: 'A' },
+          { n: 10, options: [{ key: 'A', text: '要请假', py: false }, { key: 'B', text: '要去医院', py: false }, { key: 'C', text: '想去看电影', py: false }], answer: 'A' }
         ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,

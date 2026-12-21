@@ -2847,60 +2847,20 @@ var wbData = {
             {
               n: 4,
               part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng',
-              options: [
-                { key: 'A', text: '女的不会做饭', py: 'nǚ de bú huì zuòfàn' },
-                { key: 'B', text: '男的喜欢吃鸡肉', py: 'nán de xǐhuan chī jīròu' },
-                { key: 'C', text: '男的请女的去他家', py: 'nán de qǐng nǚ de qù tā jiā' }
-              ],
+              options: [{ key: 'A', text: '女的不会做饭' }, { key: 'B', text: '男的喜欢吃鸡肉' }, { key: 'C', text: '男的请女的去他家' }],
               answer: 'B'
             },
-            {
-              n: 5,
-              options: [
-                { key: 'A', text: '离家近', py: 'lí jiā jìn' },
-                { key: 'B', text: '人不多', py: 'rén bù duō' },
-                { key: 'C', text: '菜好吃还便宜', py: 'cài hǎochī hái piányi' }
-              ],
-              answer: 'C'
-            },
-            {
-              n: 6,
-              options: [
-                { key: 'A', text: '她不太饿', py: 'tā bú tài è' },
-                { key: 'B', text: '她不会点外卖', py: 'tā bú huì diǎn wàimài' },
-                { key: 'C', text: '她不喜欢吃外卖', py: 'tā bù xǐhuan chī wàimài' }
-              ],
-              answer: 'A'
-            },
+            { n: 5, options: [{ key: 'A', text: '离家近' }, { key: 'B', text: '人不多' }, { key: 'C', text: '菜好吃还便宜' }], answer: 'C' },
+            { n: 6, options: [{ key: 'A', text: '她不太饿' }, { key: 'B', text: '她不会点外卖' }, { key: 'C', text: '她不喜欢吃外卖' }], answer: 'A' },
             {
               n: 7,
               part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng',
-              options: [{ key: 'A', text: '上午', py: 'shàngwǔ' }, { key: 'B', text: '中午', py: 'zhōngwǔ' }, { key: 'C', text: '晚上', py: 'wǎnshang' }],
+              options: [{ key: 'A', text: '上午' }, { key: 'B', text: '中午' }, { key: 'C', text: '晚上' }],
               answer: 'C'
             },
-            {
-              n: 8,
-              options: [{ key: 'A', text: '很忙', py: 'hěn máng' }, { key: 'B', text: '很热情', py: 'hěn rèqíng' }, { key: 'C', text: '很着急', py: 'hěn zháojí' }],
-              answer: 'B'
-            },
-            {
-              n: 9,
-              options: [
-                { key: 'A', text: '菜很好吃', py: 'cài hěn hǎochī' },
-                { key: 'B', text: '朋友来了', py: 'péngyou lái le' },
-                { key: 'C', text: '什么都想尝尝', py: 'shénme dōu xiǎng chángchang' }
-              ],
-              answer: 'C'
-            },
-            {
-              n: 10,
-              options: [
-                { key: 'A', text: '两双筷子', py: 'liǎng shuāng kuàizi' },
-                { key: 'B', text: '两个包子', py: 'liǎng gè bāozi' },
-                { key: 'C', text: '两碗面条儿', py: 'liǎng wǎn miàntiáor' }
-              ],
-              answer: 'A'
-            }
+            { n: 8, options: [{ key: 'A', text: '很忙' }, { key: 'B', text: '很热情' }, { key: 'C', text: '很着急' }], answer: 'B' },
+            { n: 9, options: [{ key: 'A', text: '菜很好吃' }, { key: 'B', text: '朋友来了' }, { key: 'C', text: '什么都想尝尝' }], answer: 'C' },
+            { n: 10, options: [{ key: 'A', text: '两双筷子' }, { key: 'B', text: '两个包子' }, { key: 'C', text: '两碗面条儿' }], answer: 'A' }
           ],
           reading: [
             {

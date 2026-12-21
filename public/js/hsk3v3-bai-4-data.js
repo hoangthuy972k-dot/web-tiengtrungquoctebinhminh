@@ -2758,60 +2758,20 @@ var wbData = {
             {
               n: 4,
               part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng',
-              options: [{ key: 'A', text: '第一次', py: 'dì-yī cì' }, { key: 'B', text: '第二次', py: 'dì-èr cì' }, { key: 'C', text: '第三次', py: 'dì-sān cì' }],
+              options: [{ key: 'A', text: '第一次' }, { key: 'B', text: '第二次' }, { key: 'C', text: '第三次' }],
               answer: 'A'
             },
-            {
-              n: 5,
-              options: [{ key: 'A', text: '三点', py: 'sān diǎn' }, { key: 'B', text: '四点', py: 'sì diǎn' }, { key: 'C', text: '五点一刻', py: 'wǔ diǎn yí kè' }],
-              answer: 'C'
-            },
-            {
-              n: 6,
-              options: [
-                { key: 'A', text: '床很舒服', py: 'chuáng hěn shūfu' },
-                { key: 'B', text: '房间不大', py: 'fángjiān bú dà' },
-                { key: 'C', text: '不太干净', py: 'bú tài gānjìng' }
-              ],
-              answer: 'A'
-            },
+            { n: 5, options: [{ key: 'A', text: '三点' }, { key: 'B', text: '四点' }, { key: 'C', text: '五点一刻' }], answer: 'C' },
+            { n: 6, options: [{ key: 'A', text: '床很舒服' }, { key: 'B', text: '房间不大' }, { key: 'C', text: '不太干净' }], answer: 'A' },
             {
               n: 7,
               part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng',
-              options: [
-                { key: 'A', text: '吃羊肉', py: 'chī yángròu' },
-                { key: 'B', text: '去海边', py: 'qù hǎibiān' },
-                { key: 'C', text: '看月亮', py: 'kàn yuèliang' }
-              ],
+              options: [{ key: 'A', text: '吃羊肉' }, { key: 'B', text: '去海边' }, { key: 'C', text: '看月亮' }],
               answer: 'C'
             },
-            {
-              n: 8,
-              options: [
-                { key: 'A', text: '车坏了', py: 'chē huài le' },
-                { key: 'B', text: '走错路了', py: 'zǒucuò lù le' },
-                { key: 'C', text: '飞机晚点了', py: 'fēijī wǎndiǎn le' }
-              ],
-              answer: 'A'
-            },
-            {
-              n: 9,
-              options: [
-                { key: 'A', text: '看见草原了', py: 'kànjiàn cǎoyuán le' },
-                { key: 'B', text: '看见大海了', py: 'kànjiàn dàhǎi le' },
-                { key: 'C', text: '拍了很多照片', py: 'pāi le hěn duō zhàopiàn' }
-              ],
-              answer: 'B'
-            },
-            {
-              n: 10,
-              options: [
-                { key: 'A', text: '相机坏了', py: 'xiàngjī huài le' },
-                { key: 'B', text: '照片不好看', py: 'zhàopiàn bù hǎokàn' },
-                { key: 'C', text: '相机不见了', py: 'xiàngjī bújiàn le' }
-              ],
-              answer: 'C'
-            }
+            { n: 8, options: [{ key: 'A', text: '车坏了' }, { key: 'B', text: '走错路了' }, { key: 'C', text: '飞机晚点了' }], answer: 'A' },
+            { n: 9, options: [{ key: 'A', text: '看见草原了' }, { key: 'B', text: '看见大海了' }, { key: 'C', text: '拍了很多照片' }], answer: 'B' },
+            { n: 10, options: [{ key: 'A', text: '相机坏了' }, { key: 'B', text: '照片不好看' }, { key: 'C', text: '相机不见了' }], answer: 'C' }
           ],
           reading: [
             {

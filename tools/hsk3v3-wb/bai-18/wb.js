@@ -70,13 +70,13 @@ module.exports = {
           { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-18-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-18-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-18-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-18-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'B' },
           { n: 2, letters: ['A', 'B', 'C'], answer: 'C' },
           { n: 3, letters: ['A', 'B', 'C'], answer: 'A' },
-          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '很聪明' }, { key: 'B', text: '常看书' }, { key: 'C', text: '爱旅游' }], answer: 'B' },
-          { n: 5, options: [{ key: 'A', text: '飞机上' }, { key: 'B', text: '出租车上' }, { key: 'C', text: '国家图书馆' }], answer: 'B' },
-          { n: 6, options: [{ key: 'A', text: '经常跑步' }, { key: 'B', text: '昨天跑步了' }, { key: 'C', text: '昨天去爬山了' }], answer: 'B' },
-          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '去睡觉' }, { key: 'B', text: '看电视' }, { key: 'C', text: '去爬山' }], answer: 'A' },
-          { n: 8, options: [{ key: 'A', text: '银行经理' }, { key: 'B', text: '爱人的弟弟', py: 'àiren de dìdi' }, { key: 'C', text: '自己的男朋友' }], answer: 'B' },
-          { n: 9, options: [{ key: 'A', text: '看电影' }, { key: 'B', text: '出去旅游' }, { key: 'C', text: '在家里吃饭' }], answer: 'C' },
-          { n: 10, options: [{ key: 'A', text: '看电视' }, { key: 'B', text: '玩电脑游戏' }, { key: 'C', text: '去饭馆吃饭' }], answer: 'C' }
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '很聪明', py: false }, { key: 'B', text: '常看书', py: false }, { key: 'C', text: '爱旅游', py: false }], answer: 'B' },
+          { n: 5, options: [{ key: 'A', text: '飞机上', py: false }, { key: 'B', text: '出租车上', py: false }, { key: 'C', text: '国家图书馆', py: false }], answer: 'B' },
+          { n: 6, options: [{ key: 'A', text: '经常跑步', py: false }, { key: 'B', text: '昨天跑步了', py: false }, { key: 'C', text: '昨天去爬山了', py: false }], answer: 'B' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '去睡觉', py: false }, { key: 'B', text: '看电视', py: false }, { key: 'C', text: '去爬山', py: false }], answer: 'A' },
+          { n: 8, options: [{ key: 'A', text: '银行经理', py: false }, { key: 'B', text: '爱人的弟弟', py: false }, { key: 'C', text: '自己的男朋友', py: false }], answer: 'B' },
+          { n: 9, options: [{ key: 'A', text: '看电影', py: false }, { key: 'B', text: '出去旅游', py: false }, { key: 'C', text: '在家里吃饭', py: false }], answer: 'C' },
+          { n: 10, options: [{ key: 'A', text: '看电视', py: false }, { key: 'B', text: '玩电脑游戏', py: false }, { key: 'C', text: '去饭馆吃饭', py: false }], answer: 'C' }
         ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,

@@ -71,13 +71,13 @@ module.exports = {
           { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-9-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-9-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-9-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-9-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'C' },
           { n: 2, letters: ['A', 'B', 'C'], answer: 'A' },
           { n: 3, letters: ['A', 'B', 'C'], answer: 'B' },
-          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '球踢得不好' }, { key: 'B', text: '没看完比赛' }, { key: 'C', text: '现在很着急' }], answer: 'B' },
-          { n: 5, options: [{ key: 'A', text: '去旅游了' }, { key: 'B', text: '在公司工作' }, { key: 'C', text: '出国比赛了' }], answer: 'C' },
-          { n: 6, options: [{ key: 'A', text: '注意打球' }, { key: 'B', text: '别去比赛了' }, { key: 'C', text: '现在多练习' }], answer: 'A' },
-          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '跑步' }, { key: 'B', text: '参加比赛' }, { key: 'C', text: '看奥运会' }], answer: 'C' },
-          { n: 8, options: [{ key: 'A', text: '练唱歌' }, { key: 'B', text: '打网球' }, { key: 'C', text: '参加唱歌比赛' }], answer: 'A' },
-          { n: 9, options: [{ key: 'A', text: '运动' }, { key: 'B', text: '去商场' }, { key: 'C', text: '参加比赛' }], answer: 'A' },
-          { n: 10, options: [{ key: 'A', text: '爱唱歌跳舞' }, { key: 'B', text: '不喜欢运动' }, { key: 'C', text: '喜欢参加比赛' }], answer: 'C' }
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '球踢得不好', py: false }, { key: 'B', text: '没看完比赛', py: false }, { key: 'C', text: '现在很着急', py: false }], answer: 'B' },
+          { n: 5, options: [{ key: 'A', text: '去旅游了', py: false }, { key: 'B', text: '在公司工作', py: false }, { key: 'C', text: '出国比赛了', py: false }], answer: 'C' },
+          { n: 6, options: [{ key: 'A', text: '注意打球', py: false }, { key: 'B', text: '别去比赛了', py: false }, { key: 'C', text: '现在多练习', py: false }], answer: 'A' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '跑步', py: false }, { key: 'B', text: '参加比赛', py: false }, { key: 'C', text: '看奥运会', py: false }], answer: 'C' },
+          { n: 8, options: [{ key: 'A', text: '练唱歌', py: false }, { key: 'B', text: '打网球', py: false }, { key: 'C', text: '参加唱歌比赛', py: false }], answer: 'A' },
+          { n: 9, options: [{ key: 'A', text: '运动', py: false }, { key: 'B', text: '去商场', py: false }, { key: 'C', text: '参加比赛', py: false }], answer: 'A' },
+          { n: 10, options: [{ key: 'A', text: '爱唱歌跳舞', py: false }, { key: 'B', text: '不喜欢运动', py: false }, { key: 'C', text: '喜欢参加比赛', py: false }], answer: 'C' }
         ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,

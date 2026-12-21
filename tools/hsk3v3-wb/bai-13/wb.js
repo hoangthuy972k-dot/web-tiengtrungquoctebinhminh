@@ -67,13 +67,13 @@ module.exports = {
           { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-13-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-13-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-13-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-13-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'A' },
           { n: 2, letters: ['A', 'B', 'C'], answer: 'C' },
           { n: 3, letters: ['A', 'B', 'C'], answer: 'B' },
-          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '常骑车' }, { key: 'B', text: '不会骑车' }, { key: 'C', text: '想买自行车' }], answer: 'B' },
-          { n: 5, options: [{ key: 'A', text: '找书' }, { key: 'B', text: '看地图' }, { key: 'C', text: '找地图' }], answer: 'C' },
-          { n: 6, options: [{ key: 'A', text: '找工作' }, { key: 'B', text: '学习新东西' }, { key: 'C', text: '教东西方文化', py: 'jiāo dōng-xīfāng wénhuà' }], answer: 'A' },
-          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '她现在不骑了' }, { key: 'B', text: '是她的生日礼物' }, { key: 'C', text: '是她送妈妈的礼物' }], answer: 'B' },
-          { n: 8, options: [{ key: 'A', text: '酒' }, { key: 'B', text: '花' }, { key: 'C', text: '水果' }], answer: 'A' },
-          { n: 9, options: [{ key: 'A', text: '两天' }, { key: 'B', text: '一周' }, { key: 'C', text: '两个星期' }], answer: 'C' },
-          { n: 10, options: [{ key: 'A', text: '两个' }, { key: 'B', text: '三个' }, { key: 'C', text: '四个' }], answer: 'C' }
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '常骑车', py: false }, { key: 'B', text: '不会骑车', py: false }, { key: 'C', text: '想买自行车', py: false }], answer: 'B' },
+          { n: 5, options: [{ key: 'A', text: '找书', py: false }, { key: 'B', text: '看地图', py: false }, { key: 'C', text: '找地图', py: false }], answer: 'C' },
+          { n: 6, options: [{ key: 'A', text: '找工作', py: false }, { key: 'B', text: '学习新东西', py: false }, { key: 'C', text: '教东西方文化', py: false }], answer: 'A' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '她现在不骑了', py: false }, { key: 'B', text: '是她的生日礼物', py: false }, { key: 'C', text: '是她送妈妈的礼物', py: false }], answer: 'B' },
+          { n: 8, options: [{ key: 'A', text: '酒', py: false }, { key: 'B', text: '花', py: false }, { key: 'C', text: '水果', py: false }], answer: 'A' },
+          { n: 9, options: [{ key: 'A', text: '两天', py: false }, { key: 'B', text: '一周', py: false }, { key: 'C', text: '两个星期', py: false }], answer: 'C' },
+          { n: 10, options: [{ key: 'A', text: '两个', py: false }, { key: 'B', text: '三个', py: false }, { key: 'C', text: '四个', py: false }], answer: 'C' }
         ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,

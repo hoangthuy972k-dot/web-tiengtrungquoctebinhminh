@@ -2778,40 +2778,36 @@ var wbData = {
               n: 11,
               part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)',
               bank: [
-                { key: 'A', text: '我还在选宾馆呢，你先休息吧。', py: 'Wǒ hái zài xuǎn bīnguǎn ne, nǐ xiān xiūxi ba.' },
-                { key: 'B', text: '您好，不好意思，让您久等了。', py: 'Nín hǎo, bù hǎoyìsi, ràng nín jiǔ děng le.' },
-                { key: 'C', text: '别着急，过几个月，你就什么都会了。', py: 'Bié zháojí, guò jǐ gè yuè, nǐ jiù shénme dōu huì le.' },
-                { key: 'D', text: '我也特别喜欢这里，下次假期我还要来。', py: 'Wǒ yě tèbié xǐhuan zhèli, xià cì jiàqī wǒ hái yào lái.' },
-                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。', py: 'Dāngrán. Wǒmen xiān zuò gōngjiāochē, ránhòu huàn dìtiě.' },
-                { key: 'F', text: '我没带出来，一直在宾馆的房间里。', py: 'Wǒ méi dài chūlai, yìzhí zài bīnguǎn de fángjiān li.' }
+                { key: 'A', text: '我还在选宾馆呢，你先休息吧。' },
+                { key: 'B', text: '您好，不好意思，让您久等了。' },
+                { key: 'C', text: '别着急，过几个月，你就什么都会了。' },
+                { key: 'D', text: '我也特别喜欢这里，下次假期我还要来。' },
+                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。' },
+                { key: 'F', text: '我没带出来，一直在宾馆的房间里。' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '你的相机在哪儿？',
               answer: 'F',
-              vn: 'Máy ảnh của bạn đâu? — F: Tôi không mang ra, nó vẫn ở trong phòng khách sạn.',
-              promptPy: 'Nǐ de xiàngjī zài nǎr?'
+              vn: 'Máy ảnh của bạn đâu? — F: Tôi không mang ra, nó vẫn ở trong phòng khách sạn.'
             },
             {
               n: 12,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '你为什么还不睡觉？',
               answer: 'A',
-              vn: 'Sao bạn vẫn chưa ngủ? — A: Tôi vẫn đang chọn khách sạn, bạn nghỉ trước đi.',
-              promptPy: 'Nǐ wèishénme hái bú shuìjiào?'
+              vn: 'Sao bạn vẫn chưa ngủ? — A: Tôi vẫn đang chọn khách sạn, bạn nghỉ trước đi.'
             },
             {
               n: 13,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '欢迎您来北京，我是您的司机小王。',
               answer: 'B',
-              vn: 'Chào mừng anh đến Bắc Kinh, tôi là Tiểu Vương, tài xế của anh. — B: Chào anh, xin lỗi đã để anh phải chờ lâu.',
-              promptPy: 'Huānyíng nín lái Běijīng, wǒ shì nín de sījī Xiǎo Wáng.'
+              vn: 'Chào mừng anh đến Bắc Kinh, tôi là Tiểu Vương, tài xế của anh. — B: Chào anh, xin lỗi đã để anh phải chờ lâu.'
             },
             {
               n: 14,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '这里真是太好玩儿了。',
-              promptPy: 'Zhèli zhēn shì tài hǎowánr le.',
               answer: 'D',
               vn: 'Ở đây vui thật đấy. — D: Tôi cũng rất thích nơi này, kỳ nghỉ sau tôi còn muốn đến nữa.'
             },
@@ -2820,24 +2816,22 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '除了“谢谢”以外，别的我一点儿都不会说。',
               answer: 'C',
-              vn: 'Ngoài câu "cảm ơn" ra, những câu khác tôi không biết nói chút nào. — C: Đừng sốt ruột, vài tháng nữa là bạn biết hết thôi.',
-              promptPy: 'Chúle “xièxie” yǐwài, biéde wǒ yìdiǎnr dōu bú huì shuō.'
+              vn: 'Ngoài câu "cảm ơn" ra, những câu khác tôi không biết nói chút nào. — C: Đừng sốt ruột, vài tháng nữa là bạn biết hết thôi.'
             },
             {
               n: 16,
               part: 'Phần 2 · Chọn từ điền vào chỗ trống (ví dụ: 中间那双（E 鞋）是谁的？)',
               bank: [
-                { key: 'A', text: '别的', py: 'biéde' },
-                { key: 'B', text: '一样', py: 'yíyàng' },
-                { key: 'C', text: '一直', py: 'yìzhí' },
-                { key: 'D', text: '一定', py: 'yídìng' },
-                { key: 'E', text: '鞋', py: 'xié' },
-                { key: 'F', text: '特别', py: 'tèbié' }
+                { key: 'A', text: '别的' },
+                { key: 'B', text: '一样' },
+                { key: 'C', text: '一直' },
+                { key: 'D', text: '一定' },
+                { key: 'E', text: '鞋' },
+                { key: 'F', text: '特别' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '小丽想去草原看月亮、吃羊肉，但是（　）没有时间去。',
               answer: 'C',
-              promptPy: 'Xiǎo Lì xiǎng qù cǎoyuán kàn yuèliang, chī yángròu, dànshì (　) méiyǒu shíjiān qù.',
               vn: 'Tiểu Lệ muốn lên thảo nguyên ngắm trăng, ăn thịt cừu, nhưng mãi vẫn không có thời gian đi. — 一直: suốt, mãi.'
             },
             {
@@ -2845,55 +2839,41 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '我和姐姐都喜欢大海，但是妹妹跟我们不（　），她喜欢草原。',
               answer: 'B',
-              vn: 'Tôi và chị gái đều thích biển, nhưng em gái không giống chúng tôi, em ấy thích thảo nguyên. — 跟……不一样: không giống…',
-              promptPy: 'Wǒ hé jiějie dōu xǐhuan dàhǎi, dànshì mèimei gēn wǒmen bù (　), tā xǐhuan cǎoyuán.'
+              vn: 'Tôi và chị gái đều thích biển, nhưng em gái không giống chúng tôi, em ấy thích thảo nguyên. — 跟……不一样: không giống…'
             },
             {
               n: 18,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '我今天不舒服，不想吃这个，还有（　）吗？',
               answer: 'A',
-              vn: 'Hôm nay tôi không khoẻ, không muốn ăn món này, còn món nào khác không? — 别的: cái khác.',
-              promptPy: 'Wǒ jīntiān bù shūfu, bù xiǎng chī zhège, hái yǒu (　) ma?'
+              vn: 'Hôm nay tôi không khoẻ, không muốn ăn món này, còn món nào khác không? — 别的: cái khác.'
             },
             {
               n: 19,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：你要一个人开车去旅游吗？\nB：对，我一个人去，这次（　）没问题。',
               answer: 'D',
-              vn: 'A: Bạn định một mình lái xe đi du lịch à?\nB: Ừ, tôi đi một mình, lần này nhất định không có vấn đề gì. — 一定: nhất định, chắc chắn.',
-              promptPy: 'A: Nǐ yào yí gè rén kāichē qù lǚyóu ma?\nB: Duì, wǒ yí gè rén qù, zhè cì (　) méi wèntí.'
+              vn: 'A: Bạn định một mình lái xe đi du lịch à?\nB: Ừ, tôi đi một mình, lần này nhất định không có vấn đề gì. — 一定: nhất định, chắc chắn.'
             },
             {
               n: 20,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：昨天住的那家宾馆很（　），服务也很好，你觉得呢？\nB：我也觉得不错，房间又大又舒服。',
               answer: 'F',
-              vn: 'A: Khách sạn hôm qua ở rất đặc biệt, phục vụ cũng tốt, bạn thấy sao?\nB: Tôi cũng thấy được, phòng vừa rộng vừa thoải mái. — 很特别: rất đặc biệt.',
-              promptPy: 'A: Zuótiān zhù de nà jiā bīnguǎn hěn (　), fúwù yě hěn hǎo, nǐ juéde ne?\nB: Wǒ yě juéde búcuò, fángjiān yòu dà yòu shūfu.'
+              vn: 'A: Khách sạn hôm qua ở rất đặc biệt, phục vụ cũng tốt, bạn thấy sao?\nB: Tôi cũng thấy được, phòng vừa rộng vừa thoải mái. — 很特别: rất đặc biệt.'
             },
             {
               n: 21,
               part: 'Phần 3 · Đọc đoạn văn, chọn đáp án đúng',
               prompt: '小王要去国外旅游，但是飞机晚点了，他在机场等了六个小时，飞机才起飞。\n★关于小王，可以知道什么？',
-              promptPy: 'Xiǎo Wáng yào qù guówài lǚyóu, dànshì fēijī wǎndiǎn le, tā zài jīchǎng děngle liù gè xiǎoshí, fēijī cái qǐfēi.\nGuānyú Xiǎo Wáng, kěyǐ zhīdào shénme?',
-              options: [
-                { key: 'A', text: '要回中国', py: 'yào huí Zhōngguó' },
-                { key: 'B', text: '坐了六小时飞机', py: 'zuòle liù xiǎoshí fēijī' },
-                { key: 'C', text: '在机场等了六小时', py: 'zài jīchǎng děngle liù xiǎoshí' }
-              ],
+              options: [{ key: 'A', text: '要回中国' }, { key: 'B', text: '坐了六小时飞机' }, { key: 'C', text: '在机场等了六小时' }],
               answer: 'C',
               vn: 'Tiểu Vương muốn đi du lịch nước ngoài, nhưng máy bay trễ giờ, anh ấy chờ ở sân bay sáu tiếng máy bay mới cất cánh. — Chờ sáu tiếng ở sân bay → C, không phải ngồi máy bay sáu tiếng (B sai).'
             },
             {
               n: 22,
               prompt: '这个假期我们去中国旅游了，除了北京以外，还去了上海和西安。\n★他们假期：',
-              promptPy: 'Zhège jiàqī wǒmen qù Zhōngguó lǚyóu le, chúle Běijīng yǐwài, hái qùle Shànghǎi hé Xī\'ān.\nTāmen jiàqī:',
-              options: [
-                { key: 'A', text: '去了上海', py: 'qùle Shànghǎi' },
-                { key: 'B', text: '只去了北京', py: 'zhǐ qùle Běijīng' },
-                { key: 'C', text: '哪儿都没去', py: 'nǎr dōu méi qù' }
-              ],
+              options: [{ key: 'A', text: '去了上海' }, { key: 'B', text: '只去了北京' }, { key: 'C', text: '哪儿都没去' }],
               answer: 'A',
               vn: 'Kỳ nghỉ này chúng tôi đi du lịch Trung Quốc, ngoài Bắc Kinh ra còn đến Thượng Hải và Tây An. — 除了……以外，还…: ngoài… ra còn… → A.'
             },
@@ -2901,22 +2881,16 @@ var wbData = {
               n: 23,
               part: 'Câu 23–24 · Đọc đoạn văn, trả lời hai câu hỏi',
               prompt: '我们一家人一起旅游的时候，最大的问题就是选宾馆。我觉得住的宾馆一定要去哪儿都方便。我妻子希望房间和床都大一些，休息的时候舒服点儿。儿子和女儿说：“最重要的是宾馆的早饭要好吃。”怎么才能选到大家都满意的宾馆呢？\n★谁希望选一个房间大的宾馆？',
-              promptPy: 'Wǒmen yì jiā rén yìqǐ lǚyóu de shíhou, zuì dà de wèntí jiù shì xuǎn bīnguǎn. Wǒ juéde zhù de bīnguǎn yídìng yào qù nǎr dōu fāngbiàn. Wǒ qīzi xīwàng fángjiān hé chuáng dōu dà yìxiē, xiūxi de shíhou shūfu diǎnr. Érzi hé nǚ\'ér shuō: “Zuì zhòngyào de shì bīnguǎn de zǎofàn yào hǎochī.” Zěnme cái néng xuǎndào dàjiā dōu mǎnyì de bīnguǎn ne?\nShéi xīwàng xuǎn yí gè fángjiān dà de bīnguǎn?',
-              options: [{ key: 'A', text: '妻子', py: 'qīzi' }, { key: 'B', text: '女儿', py: 'nǚ\'ér' }, { key: 'C', text: '儿子', py: 'érzi' }],
+              options: [{ key: 'A', text: '妻子' }, { key: 'B', text: '女儿' }, { key: 'C', text: '儿子' }],
               answer: 'A',
               vn: 'Khi cả nhà tôi đi du lịch, vấn đề lớn nhất là chọn khách sạn. Tôi thấy khách sạn nhất định phải đi đâu cũng tiện. Vợ tôi muốn phòng và giường đều rộng một chút, nghỉ ngơi cho thoải mái. Con trai và con gái nói: "Quan trọng nhất là bữa sáng của khách sạn phải ngon." Làm sao mới chọn được khách sạn mà ai cũng hài lòng đây? — Người muốn phòng rộng là vợ → A.'
             },
             {
               n: 24,
               prompt: '★儿子和女儿觉得宾馆最重要的是什么？',
-              options: [
-                { key: 'A', text: '舒服的床', py: 'shūfu de chuáng' },
-                { key: 'B', text: '大的房间', py: 'dà de fángjiān' },
-                { key: 'C', text: '好吃的早饭', py: 'hǎochī de zǎofàn' }
-              ],
+              options: [{ key: 'A', text: '舒服的床' }, { key: 'B', text: '大的房间' }, { key: 'C', text: '好吃的早饭' }],
               answer: 'C',
-              vn: '"最重要的是宾馆的早饭要好吃" → C. Giường thoải mái, phòng rộng là mong muốn của người vợ (A, B sai).',
-              promptPy: 'Érzi hé nǚ\'ér juéde bīnguǎn zuì zhòngyào de shì shénme?'
+              vn: '"最重要的是宾馆的早饭要好吃" → C. Giường thoải mái, phòng rộng là mong muốn của người vợ (A, B sai).'
             }
           ],
           writing: [

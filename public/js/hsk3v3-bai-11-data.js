@@ -2774,70 +2774,60 @@ var wbData = {
               n: 11,
               part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)',
               bank: [
-                { key: 'A', text: '对我来说，开心最重要。', py: 'Duì wǒ láishuō, kāixīn zuì zhòngyào.' },
-                { key: 'B', text: '我想我会把他们接到我这儿。', py: 'Wǒ xiǎng wǒ huì bǎ tāmen jiēdào wǒ zhèr.' },
-                { key: 'C', text: '啊，不好意思，那应该在哪儿开会？', py: 'À, bù hǎoyìsi, nà yīnggāi zài nǎr kāihuì?' },
-                { key: 'D', text: '是的，生活很方便，环境也不错，我很满意。', py: 'Shì de, shēnghuó hěn fāngbiàn, huánjìng yě búcuò, wǒ hěn mǎnyì.' },
-                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。', py: 'Dāngrán. Wǒmen xiān zuò gōngjiāochē, ránhòu huàn dìtiě.' },
-                {
-                  key: 'F',
-                  text: '901室或902室都行，现在里面都有我的同事。',
-                  py: 'Jiǔ líng yāo shì huò jiǔ líng èr shì dōu xíng, xiànzài lǐmiàn dōu yǒu wǒ de tóngshì.'
-                }
+                { key: 'A', text: '对我来说，开心最重要。' },
+                { key: 'B', text: '我想我会把他们接到我这儿。' },
+                { key: 'C', text: '啊，不好意思，那应该在哪儿开会？' },
+                { key: 'D', text: '是的，生活很方便，环境也不错，我很满意。' },
+                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。' },
+                { key: 'F', text: '901室或902室都行，现在里面都有我的同事。' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '小王，你把会议地点写错了。',
               answer: 'C',
-              vn: 'Tiểu Vương, cậu ghi nhầm địa điểm họp rồi. — C: À, xin lỗi, vậy phải họp ở đâu ạ?',
-              promptPy: 'Xiǎo Wáng, nǐ bǎ huìyì dìdiǎn xiěcuò le.'
+              vn: 'Tiểu Vương, cậu ghi nhầm địa điểm họp rồi. — C: À, xin lỗi, vậy phải họp ở đâu ạ?'
             },
             {
               n: 12,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '看来你很喜欢这个小区。',
               answer: 'D',
-              vn: 'Xem ra bạn rất thích khu nhà này. — D: Đúng vậy, sống rất tiện, môi trường cũng tốt, tôi rất hài lòng.',
-              promptPy: 'Kànlái nǐ hěn xǐhuan zhège xiǎoqū.'
+              vn: 'Xem ra bạn rất thích khu nhà này. — D: Đúng vậy, sống rất tiện, môi trường cũng tốt, tôi rất hài lòng.'
             },
             {
               n: 13,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '请问，我把笔记本送到哪儿？',
               answer: 'F',
-              vn: 'Cho hỏi, tôi mang máy tính xách tay đến đâu ạ? — F: Phòng 901 hoặc 902 đều được, giờ trong đó đều có đồng nghiệp của tôi.',
-              promptPy: 'Qǐngwèn, wǒ bǎ bǐjìběn sòngdào nǎr?'
+              vn: 'Cho hỏi, tôi mang máy tính xách tay đến đâu ạ? — F: Phòng 901 hoặc 902 đều được, giờ trong đó đều có đồng nghiệp của tôi.'
             },
             {
               n: 14,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '你找工作的时候，最关心什么？',
               answer: 'A',
-              vn: 'Khi tìm việc, bạn quan tâm nhất điều gì? — A: Với tôi, vui vẻ là quan trọng nhất.',
-              promptPy: 'Nǐ zhǎo gōngzuò de shíhou, zuì guānxīn shénme?'
+              vn: 'Khi tìm việc, bạn quan tâm nhất điều gì? — A: Với tôi, vui vẻ là quan trọng nhất.'
             },
             {
               n: 15,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '你会为家人离开这里，回到他们住的城市吗？',
               answer: 'B',
-              vn: 'Bạn có vì gia đình mà rời khỏi đây, về thành phố họ đang sống không? — B: Tôi nghĩ tôi sẽ đón họ đến chỗ tôi.',
-              promptPy: 'Nǐ huì wèi jiārén líkāi zhèli, huídào tāmen zhù de chéngshì ma?'
+              vn: 'Bạn có vì gia đình mà rời khỏi đây, về thành phố họ đang sống không? — B: Tôi nghĩ tôi sẽ đón họ đến chỗ tôi.'
             },
             {
               n: 16,
               part: 'Phần 2 · Chọn từ điền vào chỗ trống (ví dụ: 中间那双（E 鞋）是谁的？)',
               bank: [
-                { key: 'A', text: '城市', py: 'chéngshì' },
-                { key: 'B', text: '邮箱', py: 'yóuxiāng' },
-                { key: 'C', text: '机会', py: 'jīhuì' },
-                { key: 'D', text: '办法', py: 'bànfǎ' },
-                { key: 'E', text: '鞋', py: 'xié' },
-                { key: 'F', text: '后天', py: 'hòutiān' }
+                { key: 'A', text: '城市' },
+                { key: 'B', text: '邮箱' },
+                { key: 'C', text: '机会' },
+                { key: 'D', text: '办法' },
+                { key: 'E', text: '鞋' },
+                { key: 'F', text: '后天' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '我今天得到了一个去上海工作的（　），特别开心。',
               answer: 'C',
-              promptPy: 'Wǒ jīntiān dédàole yí gè qù Shànghǎi gōngzuò de (　), tèbié kāixīn.',
               vn: 'Hôm nay tôi có được một cơ hội đi Thượng Hải làm việc, vui lắm. — 得到机会: có được cơ hội.'
             },
             {
@@ -2845,14 +2835,12 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '我（　）就休假了，这两天做不完这个工作，您还是让别人做吧。',
               answer: 'F',
-              vn: 'Ngày kia tôi nghỉ phép rồi, hai hôm nay làm không xong việc này, anh vẫn nên để người khác làm thì hơn. — 后天: ngày kia.',
-              promptPy: 'Wǒ (　) jiù xiūjià le, zhè liǎng tiān zuò bu wán zhège gōngzuò, nín háishi ràng biérén zuò ba.'
+              vn: 'Ngày kia tôi nghỉ phép rồi, hai hôm nay làm không xong việc này, anh vẫn nên để người khác làm thì hơn. — 后天: ngày kia.'
             },
             {
               n: 18,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '他们都收到公司发的邮件了，我的（　）里怎么没有？',
-              promptPy: 'Tāmen dōu shōudào gōngsī fā de yóujiàn le, wǒ de (　) li zěnme méiyǒu?',
               answer: 'B',
               vn: 'Mọi người đều nhận được email công ty gửi rồi, sao hộp thư của tôi lại không có? — 邮箱: hộp thư điện tử.'
             },
@@ -2861,7 +2849,6 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：你去过哪些（　）？\nB：我才来中国三个星期，除了北京，哪儿都没去过。',
               answer: 'A',
-              promptPy: 'A: Nǐ qùguo nǎxiē (　)?\nB: Wǒ cái lái Zhōngguó sān gè xīngqī, chúle Běijīng, nǎr dōu méi qùguo.',
               vn: 'A: Bạn đã đến những thành phố nào rồi?\nB: Tôi mới sang Trung Quốc ba tuần, ngoài Bắc Kinh ra chưa đi đâu cả. — 哪些城市: những thành phố nào.'
             },
             {
@@ -2869,31 +2856,20 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：会议室的电脑坏了，你有什么（　）吗？\nB：我去拿办公室的笔记本电脑吧，看看能不能接上。',
               answer: 'D',
-              promptPy: 'A: Huìyìshì de diànnǎo huài le, nǐ yǒu shénme (　) ma?\nB: Wǒ qù ná bàngōngshì de bǐjìběn diànnǎo ba, kànkan néng bu néng jiēshang.',
               vn: 'A: Máy tính phòng họp hỏng rồi, bạn có cách gì không?\nB: Để tôi đi lấy máy tính xách tay ở văn phòng, xem có kết nối được không. — 有什么办法: có cách gì.'
             },
             {
               n: 21,
               part: 'Phần 3 · Đọc đoạn văn, chọn đáp án đúng',
               prompt: '我最愿意教小学生，因为孩子的世界很简单，跟他们在一起，我觉得自己年轻了很多。\n★他为什么喜欢教小孩子？',
-              promptPy: 'Wǒ zuì yuànyì jiāo xiǎoxuéshēng, yīnwèi háizi de shìjiè hěn jiǎndān, gēn tāmen zài yìqǐ, wǒ juéde zìjǐ niánqīngle hěn duō.\nTā wèishénme xǐhuan jiāo xiǎoháizi?',
-              options: [
-                { key: 'A', text: '他现在很年轻', py: 'tā xiànzài hěn niánqīng' },
-                { key: 'B', text: '教的东西很简单', py: 'jiāo de dōngxi hěn jiǎndān' },
-                { key: 'C', text: '孩子的世界很简单', py: 'háizi de shìjiè hěn jiǎndān' }
-              ],
+              options: [{ key: 'A', text: '他现在很年轻' }, { key: 'B', text: '教的东西很简单' }, { key: 'C', text: '孩子的世界很简单' }],
               answer: 'C',
               vn: 'Tôi thích dạy học sinh tiểu học nhất, vì thế giới của trẻ con rất đơn giản, ở bên các em tôi thấy mình trẻ ra nhiều. — "因为孩子的世界很简单" → C. Anh ấy "thấy mình trẻ ra" chứ không nói bây giờ còn trẻ (A sai); không nói gì về nội dung dạy (B sai).'
             },
             {
               n: 22,
               prompt: '今天会议上经理说的那两个办法，虽然同事们都觉得第一个好，但我觉得第二个更好，因为它能更快地解决问题。\n★关于第二个办法，可以知道什么？',
-              promptPy: 'Jīntiān huìyì shang jīnglǐ shuō de nà liǎng gè bànfǎ, suīrán tóngshìmen dōu juéde dì-yī gè hǎo, dàn wǒ juéde dì-èr gè gèng hǎo, yīnwèi tā néng gèng kuài de jiějué wèntí.\nGuānyú dì-èr gè bànfǎ, kěyǐ zhīdao shénme?',
-              options: [
-                { key: 'A', text: '同事们觉得好', py: 'tóngshìmen juéde hǎo' },
-                { key: 'B', text: '不能解决问题', py: 'bù néng jiějué wèntí' },
-                { key: 'C', text: '能更快解决问题', py: 'néng gèng kuài jiějué wèntí' }
-              ],
+              options: [{ key: 'A', text: '同事们觉得好' }, { key: 'B', text: '不能解决问题' }, { key: 'C', text: '能更快解决问题' }],
               answer: 'C',
               vn: 'Hai cách giám đốc nói trong cuộc họp hôm nay, tuy các đồng nghiệp đều thấy cách thứ nhất hay, nhưng tôi thấy cách thứ hai tốt hơn, vì nó giải quyết vấn đề nhanh hơn. — C. Đồng nghiệp thích cách thứ nhất (A sai).'
             },
@@ -2901,26 +2877,16 @@ var wbData = {
               n: 23,
               part: 'Câu 23–24 · Đọc đoạn văn, trả lời hai câu hỏi',
               prompt: '请大家安静一下，听我说。我们明天早上七点在宾馆门口见，一起坐汽车去高铁站。大家今晚就把行李准备好，明早离开前一定要再认真检查一下，别忘了自己的东西。我会为大家准备好早饭，明天六点带过来。大家可以在宾馆里吃，或者到了高铁站再吃，但是不能在汽车上吃。\n★大家应该什么时候把行李准备好？',
-              promptPy: 'Qǐng dàjiā ānjìng yíxià, tīng wǒ shuō. Wǒmen míngtiān zǎoshang qī diǎn zài bīnguǎn ménkǒu jiàn, yìqǐ zuò qìchē qù gāotiězhàn. Dàjiā jīnwǎn jiù bǎ xíngli zhǔnbèi hǎo, míngzǎo líkāi qián yídìng yào zài rènzhēn jiǎnchá yíxià, bié wàngle zìjǐ de dōngxi. Wǒ huì wèi dàjiā zhǔnbèi hǎo zǎofàn, míngtiān liù diǎn dài guòlai. Dàjiā kěyǐ zài bīnguǎn li chī, huòzhě dàole gāotiězhàn zài chī, dànshì bù néng zài qìchē shang chī.\nDàjiā yīnggāi shénme shíhou bǎ xíngli zhǔnbèi hǎo?',
-              options: [
-                { key: 'A', text: '今天晚上', py: 'jīntiān wǎnshang' },
-                { key: 'B', text: '明早6:00', py: 'míngzǎo 6:00' },
-                { key: 'C', text: '明早7:00', py: 'míngzǎo 7:00' }
-              ],
+              options: [{ key: 'A', text: '今天晚上' }, { key: 'B', text: '明早6:00' }, { key: 'C', text: '明早7:00' }],
               answer: 'A',
               vn: 'Mọi người trật tự một chút, nghe tôi nói. Bảy giờ sáng mai chúng ta gặp nhau ở cổng khách sạn, cùng đi ô tô ra ga tàu cao tốc. Tối nay mọi người chuẩn bị xong hành lý luôn, sáng mai trước khi đi nhất định phải kiểm tra kỹ lại một lần, đừng quên đồ của mình. Tôi sẽ chuẩn bị bữa sáng cho mọi người, sáu giờ mai mang đến. Mọi người có thể ăn ở khách sạn, hoặc đến ga tàu cao tốc rồi ăn, nhưng không được ăn trên ô tô. — "大家今晚就把行李准备好" → A.'
             },
             {
               n: 24,
               prompt: '★大家不能在哪儿吃早饭？',
-              options: [
-                { key: 'A', text: '宾馆里', py: 'bīnguǎn li' },
-                { key: 'B', text: '汽车上', py: 'qìchē shang' },
-                { key: 'C', text: '高铁站里', py: 'gāotiězhàn li' }
-              ],
+              options: [{ key: 'A', text: '宾馆里' }, { key: 'B', text: '汽车上' }, { key: 'C', text: '高铁站里' }],
               answer: 'B',
-              vn: '"但是不能在汽车上吃" — không được ăn trên ô tô → B. Ăn ở khách sạn hoặc ga tàu đều được (A, C sai).',
-              promptPy: 'Dàjiā bù néng zài nǎr chī zǎofàn?'
+              vn: '"但是不能在汽车上吃" — không được ăn trên ô tô → B. Ăn ở khách sạn hoặc ga tàu đều được (A, C sai).'
             }
           ],
           writing: [

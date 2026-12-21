@@ -89,6 +89,18 @@ wb.sections.forEach(function (sec, si) {
   });
 });
 
+// Co yeu cau (2026-12-21): phan Nghe va Doc cua de mo phong KHONG hien pinyin (de bai, phuong an, ngan tu).
+// Phan Viet giu nguyen (go chu Han theo pinyin — pinyin nam ngay trong de).
+wb.sections.forEach(function (sec) {
+  (sec.blocks || []).forEach(function (b) {
+    if (b.type !== 'mocktest') return;
+    b.listening.concat(b.reading).forEach(function (q) {
+      delete q.promptPy;
+      (q.options || []).concat(q.bank || []).forEach(function (o) { delete o.py; });
+    });
+  });
+});
+
 // ---------- ghi ra JS (dang object literal, nhay don, giong cac file HSK 2) ----------
 function chuoi(s) { return "'" + String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n') + "'"; }
 function ser(v, ind) {

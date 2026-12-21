@@ -2873,65 +2873,59 @@ var wbData = {
               n: 11,
               part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)',
               bank: [
-                { key: 'A', text: '希望你这次能坚持下去。', py: 'Xīwàng nǐ zhè cì néng jiānchí xiàqu.' },
-                { key: 'B', text: '谢谢你想着我，那我就收下了。', py: 'Xièxie nǐ xiǎngzhe wǒ, nà wǒ jiù shōuxià le.' },
-                { key: 'C', text: '是的，她变得比以前更懂得关心别人了。', py: 'Shì de, tā biànde bǐ yǐqián gèng dǒngde guānxīn biérén le.' },
-                { key: 'D', text: '这个星期我都有时间，可以带你到处看看。', py: 'Zhège xīngqī wǒ dōu yǒu shíjiān, kěyǐ dài nǐ dàochù kànkan.' },
-                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。', py: 'Dāngrán. Wǒmen xiān zuò gōngjiāochē, ránhòu huàn dìtiě.' },
-                { key: 'F', text: '我的笔记本电脑坏了，里面有很重要的东西。', py: 'Wǒ de bǐjìběn diànnǎo huài le, lǐmian yǒu hěn zhòngyào de dōngxi.' }
+                { key: 'A', text: '希望你这次能坚持下去。' },
+                { key: 'B', text: '谢谢你想着我，那我就收下了。' },
+                { key: 'C', text: '是的，她变得比以前更懂得关心别人了。' },
+                { key: 'D', text: '这个星期我都有时间，可以带你到处看看。' },
+                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。' },
+                { key: 'F', text: '我的笔记本电脑坏了，里面有很重要的东西。' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '从明天起，我要每天出去跑步。',
               answer: 'A',
-              vn: 'Từ ngày mai, tôi sẽ ra ngoài chạy bộ mỗi ngày. — A: Mong là lần này bạn kiên trì được.',
-              promptPy: 'Cóng míngtiān qǐ, wǒ yào měitiān chūqu pǎobù.'
+              vn: 'Từ ngày mai, tôi sẽ ra ngoài chạy bộ mỗi ngày. — A: Mong là lần này bạn kiên trì được.'
             },
             {
               n: 12,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '你看起来很难过，发生什么事了？',
               answer: 'F',
-              vn: 'Trông bạn buồn quá, có chuyện gì vậy? — F: Máy tính xách tay của tôi hỏng rồi, bên trong có đồ rất quan trọng.',
-              promptPy: 'Nǐ kànqǐlai hěn nánguò, fāshēng shénme shì le?'
+              vn: 'Trông bạn buồn quá, có chuyện gì vậy? — F: Máy tính xách tay của tôi hỏng rồi, bên trong có đồ rất quan trọng.'
             },
             {
               n: 13,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '新年快乐，这是我给你准备的礼物。',
               answer: 'B',
-              vn: 'Chúc mừng năm mới, đây là quà mình chuẩn bị cho bạn. — B: Cảm ơn bạn đã nghĩ đến mình, vậy mình xin nhận nhé.',
-              promptPy: 'Xīnnián kuàilè, zhè shì wǒ gěi nǐ zhǔnbèi de lǐwù.'
+              vn: 'Chúc mừng năm mới, đây là quà mình chuẩn bị cho bạn. — B: Cảm ơn bạn đã nghĩ đến mình, vậy mình xin nhận nhé.'
             },
             {
               n: 14,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '女儿上学后，老师和同学对她的影响很大。',
               answer: 'C',
-              vn: 'Từ khi con gái đi học, thầy cô và bạn bè ảnh hưởng đến cháu rất nhiều. — C: Đúng vậy, cháu trở nên biết quan tâm đến người khác hơn trước.',
-              promptPy: 'Nǚ\'ér shàngxué hòu, lǎoshī hé tóngxué duì tā de yǐngxiǎng hěn dà.'
+              vn: 'Từ khi con gái đi học, thầy cô và bạn bè ảnh hưởng đến cháu rất nhiều. — C: Đúng vậy, cháu trở nên biết quan tâm đến người khác hơn trước.'
             },
             {
               n: 15,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '我刚来留学不久，对这里的环境还不太了解。',
               answer: 'D',
-              vn: 'Tôi mới sang du học chưa lâu, còn chưa hiểu lắm về môi trường ở đây. — D: Tuần này tôi đều rảnh, có thể dẫn bạn đi xem khắp nơi.',
-              promptPy: 'Wǒ gāng lái liúxué bùjiǔ, duì zhèli de huánjìng hái bú tài liǎojiě.'
+              vn: 'Tôi mới sang du học chưa lâu, còn chưa hiểu lắm về môi trường ở đây. — D: Tuần này tôi đều rảnh, có thể dẫn bạn đi xem khắp nơi.'
             },
             {
               n: 16,
               part: 'Phần 2 · Chọn từ điền vào chỗ trống (ví dụ: 中间那双（E 鞋）是谁的？)',
               bank: [
-                { key: 'A', text: '学期', py: 'xuéqī' },
-                { key: 'B', text: '阿姨', py: 'āyí' },
-                { key: 'C', text: '完成', py: 'wánchéng' },
-                { key: 'D', text: '节日', py: 'jiérì' },
-                { key: 'E', text: '鞋', py: 'xié' },
-                { key: 'F', text: '大概', py: 'dàgài' }
+                { key: 'A', text: '学期' },
+                { key: 'B', text: '阿姨' },
+                { key: 'C', text: '完成' },
+                { key: 'D', text: '节日' },
+                { key: 'E', text: '鞋' },
+                { key: 'F', text: '大概' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '黄叔叔和李（　）已经结婚15年了。',
-              promptPy: 'Huáng shūshu hé Lǐ (　) yǐjīng jiéhūn 15 nián le.',
               answer: 'B',
               vn: 'Chú Hoàng và cô Lý đã kết hôn được 15 năm rồi. — 阿姨: cô, dì (gọi người phụ nữ lớn tuổi hơn).'
             },
@@ -2940,23 +2934,20 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '经理说我们这个月的工作（　）得特别好。',
               answer: 'C',
-              vn: 'Giám đốc nói công việc tháng này chúng ta hoàn thành đặc biệt tốt. — 完成得特别好: hoàn thành rất tốt.',
-              promptPy: 'Jīnglǐ shuō wǒmen zhège yuè de gōngzuò (　) de tèbié hǎo.'
+              vn: 'Giám đốc nói công việc tháng này chúng ta hoàn thành đặc biệt tốt. — 完成得特别好: hoàn thành rất tốt.'
             },
             {
               n: 18,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '今天是这个（　）的最后一天，明天就放假了。',
               answer: 'A',
-              vn: 'Hôm nay là ngày cuối cùng của học kỳ này, mai là được nghỉ rồi. — 学期: học kỳ.',
-              promptPy: 'Jīntiān shì zhège (　) de zuìhòu yì tiān, míngtiān jiù fàngjià le.'
+              vn: 'Hôm nay là ngày cuối cùng của học kỳ này, mai là được nghỉ rồi. — 学期: học kỳ.'
             },
             {
               n: 19,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：你汉语说得真好，学了多长时间了？\nB：（　）有三年了吧。',
               answer: 'F',
-              promptPy: 'A: Nǐ Hànyǔ shuō de zhēn hǎo, xuéle duō cháng shíjiān le?\nB: (　) yǒu sān nián le ba.',
               vn: 'A: Bạn nói tiếng Trung giỏi thật, học bao lâu rồi?\nB: Khoảng ba năm rồi. — 大概: khoảng, chừng.'
             },
             {
@@ -2964,31 +2955,20 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：老师，（　）快乐！这是我们班同学送您的礼物。\nB：谢谢大家，我非常喜欢这个礼物。',
               answer: 'D',
-              vn: 'A: Thưa thầy (cô), chúc thầy ngày lễ vui vẻ! Đây là quà các bạn lớp em tặng thầy.\nB: Cảm ơn các em, thầy rất thích món quà này. — 节日快乐: chúc ngày lễ vui vẻ.',
-              promptPy: 'A: Lǎoshī, (　) kuàilè! Zhè shì wǒmen bān tóngxué sòng nín de lǐwù.\nB: Xièxie dàjiā, wǒ fēicháng xǐhuan zhège lǐwù.'
+              vn: 'A: Thưa thầy (cô), chúc thầy ngày lễ vui vẻ! Đây là quà các bạn lớp em tặng thầy.\nB: Cảm ơn các em, thầy rất thích món quà này. — 节日快乐: chúc ngày lễ vui vẻ.'
             },
             {
               n: 21,
               part: 'Phần 3 · Đọc đoạn văn, chọn đáp án đúng',
               prompt: '西瓜是夏天最常见的水果，这个季节的西瓜又大又甜，而且很便宜，一斤才一两块钱。\n问：一斤西瓜多少钱？',
-              options: [
-                { key: 'A', text: '十块钱', py: 'shí kuài qián' },
-                { key: 'B', text: '一两块钱', py: 'yì liǎng kuài qián' },
-                { key: 'C', text: '十几块钱', py: 'shíjǐ kuài qián' }
-              ],
+              options: [{ key: 'A', text: '十块钱' }, { key: 'B', text: '一两块钱' }, { key: 'C', text: '十几块钱' }],
               answer: 'B',
-              vn: 'Dưa hấu là loại quả thường gặp nhất vào mùa hè, dưa mùa này vừa to vừa ngọt, lại rất rẻ, một cân chỉ một hai đồng. — "一斤才一两块钱" → B. (斤: cân Trung Quốc = 0,5 kg.)',
-              promptPy: 'Xīguā shì xiàtiān zuì chángjiàn de shuǐguǒ, zhège jìjié de xīguā yòu dà yòu tián, érqiě hěn piányi, yì jīn cái yì liǎng kuài qián.\nWèn: Yì jīn xīguā duōshao qián?'
+              vn: 'Dưa hấu là loại quả thường gặp nhất vào mùa hè, dưa mùa này vừa to vừa ngọt, lại rất rẻ, một cân chỉ một hai đồng. — "一斤才一两块钱" → B. (斤: cân Trung Quốc = 0,5 kg.)'
             },
             {
               n: 22,
               prompt: '我女儿是去年冬天出生的，到今年12月9日就一岁了。到时候，我会请孩子的爷爷奶奶来家里吃饭，给她过第一个生日。\n★关于他女儿，可以知道什么？',
-              promptPy: 'Wǒ nǚ\'ér shì qùnián dōngtiān chūshēng de, dào jīnnián 12 yuè 9 rì jiù yí suì le. Dào shíhou, wǒ huì qǐng háizi de yéye nǎinai lái jiāli chīfàn, gěi tā guò dì-yī gè shēngrì.\nGuānyú tā nǚ\'ér, kěyǐ zhīdao shénme?',
-              options: [
-                { key: 'A', text: '已经一岁了', py: 'yǐjīng yí suì le' },
-                { key: 'B', text: '今天过生日', py: 'jīntiān guò shēngrì' },
-                { key: 'C', text: '是12月出生的', py: 'shì 12 yuè chūshēng de' }
-              ],
+              options: [{ key: 'A', text: '已经一岁了' }, { key: 'B', text: '今天过生日' }, { key: 'C', text: '是12月出生的' }],
               answer: 'C',
               vn: 'Con gái tôi sinh vào mùa đông năm ngoái, đến ngày 9 tháng 12 năm nay là tròn một tuổi. Đến lúc đó, tôi sẽ mời ông bà nội của cháu đến nhà ăn cơm, tổ chức sinh nhật đầu tiên cho cháu. — Đến 12/9 năm nay mới tròn một tuổi → cháu sinh tháng 12 (C); bây giờ chưa đủ một tuổi (A sai).'
             },
@@ -2996,20 +2976,14 @@ var wbData = {
               n: 23,
               part: 'Câu 23–24 · Đọc đoạn văn, trả lời hai câu hỏi',
               prompt: '张叔叔，我刚才给您打电话，您没接，是不是已经出发了？真不好意思，经理刚刚告诉我，公司要开一个重要的会议，我们都得参加，所以我会晚到一会儿。您到了的话，就先点杯饮料，等我一会儿。我一开完会就去找您。\n★他为什么现在不跟张叔叔见面？',
-              promptPy: 'Zhāng shūshu, wǒ gāngcái gěi nín dǎ diànhuà, nín méi jiē, shì bu shì yǐjīng chūfā le? Zhēn bù hǎoyìsi, jīnglǐ gānggāng gàosu wǒ, gōngsī yào kāi yí gè zhòngyào de huìyì, wǒmen dōu děi cānjiā, suǒyǐ wǒ huì wǎn dào yíhuìr. Nín dàole de huà, jiù xiān diǎn bēi yǐnliào, děng wǒ yíhuìr. Wǒ yì kāiwán huì jiù qù zhǎo nín.\nTā wèishénme xiànzài bù gēn Zhāng shūshu jiànmiàn?',
-              options: [
-                { key: 'A', text: '不想去', py: 'bù xiǎng qù' },
-                { key: 'B', text: '要开会', py: 'yào kāihuì' },
-                { key: 'C', text: '想喝饮料', py: 'xiǎng hē yǐnliào' }
-              ],
+              options: [{ key: 'A', text: '不想去' }, { key: 'B', text: '要开会' }, { key: 'C', text: '想喝饮料' }],
               answer: 'B',
               vn: 'Chú Trương ơi, vừa nãy cháu gọi điện cho chú mà chú không nghe máy, có phải chú đã đi rồi không ạ? Thật ngại quá, giám đốc vừa báo công ty có một cuộc họp quan trọng, tất cả đều phải dự, nên cháu sẽ đến muộn một chút. Nếu chú đến rồi thì cứ gọi cốc nước uống trước, đợi cháu một lát. Họp xong là cháu đến tìm chú ngay. — Phải dự cuộc họp quan trọng → B.'
             },
             {
               n: 24,
               prompt: '★他让张叔叔做什么？',
-              promptPy: 'Tā ràng Zhāng shūshu zuò shénme?',
-              options: [{ key: 'A', text: '回家', py: 'huíjiā' }, { key: 'B', text: '等等他', py: 'děngdeng tā' }, { key: 'C', text: '参加会议', py: 'cānjiā huìyì' }],
+              options: [{ key: 'A', text: '回家' }, { key: 'B', text: '等等他' }, { key: 'C', text: '参加会议' }],
               answer: 'B',
               vn: '"就先点杯饮料，等我一会儿" — gọi đồ uống, đợi anh ấy một lát → B. Người đi họp là anh ấy, không phải chú Trương (C sai).'
             }

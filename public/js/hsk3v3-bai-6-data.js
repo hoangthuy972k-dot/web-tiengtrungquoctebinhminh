@@ -2702,73 +2702,66 @@ var wbData = {
               n: 11,
               part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)',
               bank: [
-                { key: 'A', text: '好的，我会慢慢开的。', py: 'Hǎo de, wǒ huì mànmàn kāi de.' },
-                { key: 'B', text: '妈妈说她要带我去海边。', py: 'Māma shuō tā yào dài wǒ qù hǎibiān.' },
-                { key: 'C', text: '不会，从这儿走过去只要十分钟。', py: 'Bú huì, cóng zhèr zǒu guòqu zhǐyào shí fēnzhōng.' },
-                { key: 'D', text: '爸爸让我晚上九点以前必须回家。', py: 'Bàba ràng wǒ wǎnshang jiǔ diǎn yǐqián bìxū huíjiā.' },
-                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。', py: 'Dāngrán. Wǒmen xiān zuò gōngjiāochē, ránhòu huàn dìtiě.' },
-                { key: 'F', text: '从这儿往前走，到了第一个路口，往右走就是。', py: 'Cóng zhèr wǎng qián zǒu, dàole dì-yī gè lùkǒu, wǎng yòu zǒu jiù shì.' }
+                { key: 'A', text: '好的，我会慢慢开的。' },
+                { key: 'B', text: '妈妈说她要带我去海边。' },
+                { key: 'C', text: '不会，从这儿走过去只要十分钟。' },
+                { key: 'D', text: '爸爸让我晚上九点以前必须回家。' },
+                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。' },
+                { key: 'F', text: '从这儿往前走，到了第一个路口，往右走就是。' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '就要放假了，你打算做什么？',
               answer: 'B',
-              vn: 'Sắp được nghỉ rồi, bạn định làm gì? — B: Mẹ nói sẽ đưa tôi đi biển.',
-              promptPy: 'Jiù yào fàngjià le, nǐ dǎsuàn zuò shénme?'
+              vn: 'Sắp được nghỉ rồi, bạn định làm gì? — B: Mẹ nói sẽ đưa tôi đi biển.'
             },
             {
               n: 12,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '下雪了，你路上一定要小心。',
               answer: 'A',
-              vn: 'Tuyết rơi rồi, đi đường nhất định phải cẩn thận nhé. — A: Vâng, tôi sẽ lái thật chậm.',
-              promptPy: 'Xià xuě le, nǐ lùshang yídìng yào xiǎoxīn.'
+              vn: 'Tuyết rơi rồi, đi đường nhất định phải cẩn thận nhé. — A: Vâng, tôi sẽ lái thật chậm.'
             },
             {
               n: 13,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '不好意思，请问地铁站怎么走？',
               answer: 'F',
-              vn: 'Xin lỗi, cho hỏi đến ga tàu điện ngầm đi thế nào? — F: Từ đây đi thẳng, đến ngã tư đầu tiên rẽ phải là tới.',
-              promptPy: 'Bù hǎoyìsi, qǐngwèn dìtiězhàn zěnme zǒu?'
+              vn: 'Xin lỗi, cho hỏi đến ga tàu điện ngầm đi thế nào? — F: Từ đây đi thẳng, đến ngã tư đầu tiên rẽ phải là tới.'
             },
             {
               n: 14,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '你一直看手表，有什么急事吗？',
               answer: 'D',
-              vn: 'Bạn cứ nhìn đồng hồ mãi, có việc gì gấp à? — D: Bố bắt tôi phải về nhà trước 9 giờ tối.',
-              promptPy: 'Nǐ yìzhí kàn shǒubiǎo, yǒu shénme jíshì ma?'
+              vn: 'Bạn cứ nhìn đồng hồ mãi, có việc gì gấp à? — D: Bố bắt tôi phải về nhà trước 9 giờ tối.'
             },
             {
               n: 15,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '还有30分钟电影就开始了，咱们会迟到吗？',
               answer: 'C',
-              vn: 'Còn 30 phút nữa là phim bắt đầu, chúng ta có bị muộn không? — C: Không đâu, từ đây đi bộ qua chỉ mất mười phút.',
-              promptPy: 'Hái yǒu 30 fēnzhōng diànyǐng jiù kāishǐ le, zánmen huì chídào ma?'
+              vn: 'Còn 30 phút nữa là phim bắt đầu, chúng ta có bị muộn không? — C: Không đâu, từ đây đi bộ qua chỉ mất mười phút.'
             },
             {
               n: 16,
               part: 'Phần 2 · Chọn từ điền vào chỗ trống (ví dụ: 中间那双（E 鞋）是谁的？)',
               bank: [
-                { key: 'A', text: '选择', py: 'xuǎnzé' },
-                { key: 'B', text: '高铁', py: 'gāotiě' },
-                { key: 'C', text: '小心', py: 'xiǎoxīn' },
-                { key: 'D', text: '电梯', py: 'diàntī' },
-                { key: 'E', text: '鞋', py: 'xié' },
-                { key: 'F', text: '检票', py: 'jiǎnpiào' }
+                { key: 'A', text: '选择' },
+                { key: 'B', text: '高铁' },
+                { key: 'C', text: '小心' },
+                { key: 'D', text: '电梯' },
+                { key: 'E', text: '鞋' },
+                { key: 'F', text: '检票' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '该（　）了。拿好票，我们现在就过去吧。',
               answer: 'F',
-              vn: 'Đến giờ soát vé rồi. Cầm vé cẩn thận, chúng ta qua đó ngay thôi. — 该检票了: đến lúc soát vé rồi.',
-              promptPy: 'Gāi (　) le. Náhǎo piào, wǒmen xiànzài jiù guòqu ba.'
+              vn: 'Đến giờ soát vé rồi. Cầm vé cẩn thận, chúng ta qua đó ngay thôi. — 该检票了: đến lúc soát vé rồi.'
             },
             {
               n: 17,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '路上（　）点儿，到了那儿就给我打电话。',
-              promptPy: 'Lùshang (　) diǎnr, dàole nàr jiù gěi wǒ dǎ diànhuà.',
               answer: 'C',
               vn: 'Đi đường cẩn thận nhé, đến nơi thì gọi điện cho tôi. — 小心点儿: cẩn thận một chút.'
             },
@@ -2777,43 +2770,34 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '你可以（　）这家宾馆，就在火车站旁边，方便得很。',
               answer: 'A',
-              vn: 'Bạn có thể chọn khách sạn này, ngay cạnh ga tàu hỏa, tiện lắm. — 选择: chọn, lựa chọn.',
-              promptPy: 'Nǐ kěyǐ (　) zhè jiā bīnguǎn, jiù zài huǒchēzhàn pángbiān, fāngbiàn de hěn.'
+              vn: 'Bạn có thể chọn khách sạn này, ngay cạnh ga tàu hỏa, tiện lắm. — 选择: chọn, lựa chọn.'
             },
             {
               n: 19,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：你怎么还没到？大家都在等你。\nB：不好意思，我已经到楼下了，马上就坐（　）上去。',
               answer: 'D',
-              vn: 'A: Sao bạn vẫn chưa đến? Mọi người đều đang đợi bạn.\nB: Xin lỗi, tôi đến dưới tòa nhà rồi, đi thang máy lên ngay đây. — 坐电梯: đi thang máy.',
-              promptPy: 'A: Nǐ zěnme hái méi dào? Dàjiā dōu zài děng nǐ.\nB: Bù hǎoyìsi, wǒ yǐjīng dào lóuxià le, mǎshàng jiù zuò (　) shàngqu.'
+              vn: 'A: Sao bạn vẫn chưa đến? Mọi người đều đang đợi bạn.\nB: Xin lỗi, tôi đến dưới tòa nhà rồi, đi thang máy lên ngay đây. — 坐电梯: đi thang máy.'
             },
             {
               n: 20,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：我们这次旅游还坐（　），怎么样？\nB：行，又快又舒服，也比坐飞机方便。',
               answer: 'B',
-              vn: 'A: Chuyến du lịch lần này chúng ta vẫn đi tàu cao tốc nhé, thế nào?\nB: Được, vừa nhanh vừa thoải mái, lại tiện hơn đi máy bay. — 坐高铁: đi tàu cao tốc.',
-              promptPy: 'A: Wǒmen zhè cì lǚyóu hái zuò (　), zěnmeyàng?\nB: Xíng, yòu kuài yòu shūfu, yě bǐ zuò fēijī fāngbiàn.'
+              vn: 'A: Chuyến du lịch lần này chúng ta vẫn đi tàu cao tốc nhé, thế nào?\nB: Được, vừa nhanh vừa thoải mái, lại tiện hơn đi máy bay. — 坐高铁: đi tàu cao tốc.'
             },
             {
               n: 21,
               part: 'Phần 3 · Đọc đoạn văn, chọn đáp án đúng',
               prompt: '我爱人对现在住的房子比较满意。房子虽然不大，但很干净，也很安静，住着很舒服。\n★他现在的房子怎么样？',
-              promptPy: 'Wǒ àiren duì xiànzài zhù de fángzi bǐjiào mǎnyì. Fángzi suīrán bú dà, dàn hěn gānjìng, yě hěn ānjìng, zhùzhe hěn shūfu.\nTā xiànzài de fángzi zěnmeyàng?',
-              options: [{ key: 'A', text: '很大', py: 'hěn dà' }, { key: 'B', text: '很舒服', py: 'hěn shūfu' }, { key: 'C', text: '不太安静', py: 'bú tài ānjìng' }],
+              options: [{ key: 'A', text: '很大' }, { key: 'B', text: '很舒服' }, { key: 'C', text: '不太安静' }],
               answer: 'B',
               vn: 'Vợ (chồng) tôi khá hài lòng với căn nhà đang ở. Nhà tuy không rộng nhưng rất sạch, cũng rất yên tĩnh, ở rất thoải mái. — "住着很舒服" → B. Nhà không rộng (A sai), rất yên tĩnh (C sai).'
             },
             {
               n: 22,
               prompt: '乐乐，你从酒店出来后往西走，到第一个红绿灯再往北走，就能看到咖啡馆了，我就在那儿等你。\n★他在哪儿等乐乐？',
-              promptPy: 'Lèle, nǐ cóng jiǔdiàn chūlai hòu wǎng xī zǒu, dào dì-yī gè hónglǜdēng zài wǎng běi zǒu, jiù néng kàndào kāfēiguǎn le, wǒ jiù zài nàr děng nǐ.\nTā zài nǎr děng Lèle?',
-              options: [
-                { key: 'A', text: '酒店', py: 'jiǔdiàn' },
-                { key: 'B', text: '咖啡馆', py: 'kāfēiguǎn' },
-                { key: 'C', text: '红绿灯路口', py: 'hónglǜdēng lùkǒu' }
-              ],
+              options: [{ key: 'A', text: '酒店' }, { key: 'B', text: '咖啡馆' }, { key: 'C', text: '红绿灯路口' }],
               answer: 'B',
               vn: 'Lạc Lạc, con ra khỏi khách sạn thì đi về phía tây, đến cột đèn giao thông đầu tiên thì rẽ về phía bắc là thấy quán cà phê, bố (mẹ) đợi con ở đó. — "我就在那儿等你": "那儿" là quán cà phê → B.'
             },
@@ -2821,26 +2805,16 @@ var wbData = {
               n: 23,
               part: 'Câu 23–24 · Đọc đoạn văn, trả lời hai câu hỏi',
               prompt: '明天我是这么打算的：如果天气好，咱们就去爬山，在外面拍拍照、吃吃东西。这几天天气越来越热了，咱们早点儿去，下午就回来。如果明天下雨，咱们就在家里看电影吧。\n★如果明天不下雨，他打算做什么？',
-              promptPy: 'Míngtiān wǒ shì zhème dǎsuàn de: rúguǒ tiānqì hǎo, zánmen jiù qù páshān, zài wàimian pāipai zhào, chīchi dōngxi. Zhè jǐ tiān tiānqì yuèláiyuè rè le, zánmen zǎo diǎnr qù, xiàwǔ jiù huílai. Rúguǒ míngtiān xiàyǔ, zánmen jiù zài jiāli kàn diànyǐng ba.\nRúguǒ míngtiān bú xiàyǔ, tā dǎsuàn zuò shénme?',
-              options: [
-                { key: 'A', text: '去外面爬山', py: 'qù wàimian páshān' },
-                { key: 'B', text: '在家看电影', py: 'zài jiā kàn diànyǐng' },
-                { key: 'C', text: '去超市买东西', py: 'qù chāoshì mǎi dōngxi' }
-              ],
+              options: [{ key: 'A', text: '去外面爬山' }, { key: 'B', text: '在家看电影' }, { key: 'C', text: '去超市买东西' }],
               answer: 'A',
               vn: 'Ngày mai tôi định thế này: nếu trời đẹp thì chúng ta đi leo núi, chụp ảnh, ăn uống ở ngoài. Mấy hôm nay trời càng ngày càng nóng, chúng ta đi sớm một chút, buổi chiều thì về. Nếu mai trời mưa thì chúng ta ở nhà xem phim nhé. — Trời không mưa (trời đẹp) → đi leo núi → A. Xem phim ở nhà là khi trời mưa (B sai).'
             },
             {
               n: 24,
               prompt: '★他为什么想下午回来？',
-              options: [
-                { key: 'A', text: '天气热', py: 'tiānqì rè' },
-                { key: 'B', text: '下午会下雨', py: 'xiàwǔ huì xiàyǔ' },
-                { key: 'C', text: '想看个电影', py: 'xiǎng kàn gè diànyǐng' }
-              ],
+              options: [{ key: 'A', text: '天气热' }, { key: 'B', text: '下午会下雨' }, { key: 'C', text: '想看个电影' }],
               answer: 'A',
-              vn: '"这几天天气越来越热了，咱们早点儿去，下午就回来" — vì trời nóng nên đi sớm về sớm → A.',
-              promptPy: 'Tā wèishénme xiǎng xiàwǔ huílai?'
+              vn: '"这几天天气越来越热了，咱们早点儿去，下午就回来" — vì trời nóng nên đi sớm về sớm → A.'
             }
           ],
           writing: [

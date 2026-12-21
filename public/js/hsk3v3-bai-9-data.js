@@ -2695,40 +2695,36 @@ var wbData = {
               n: 11,
               part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)',
               bank: [
-                { key: 'A', text: '我有点儿不舒服，就先回来了。', py: 'Wǒ yǒudiǎnr bù shūfu, jiù xiān huílai le.' },
-                { key: 'B', text: '晚上还要开车呢，来杯饮料吧。', py: 'Wǎnshang hái yào kāichē ne, lái bēi yǐnliào ba.' },
-                { key: 'C', text: '他搬家了，现在住的地方离公司很远。', py: 'Tā bānjiā le, xiànzài zhù de dìfang lí gōngsī hěn yuǎn.' },
-                { key: 'D', text: '真的吗？那我多做一些练习，希望能考好。', py: 'Zhēn de ma? Nà wǒ duō zuò yìxiē liànxí, xīwàng néng kǎohǎo.' },
-                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。', py: 'Dāngrán. Wǒmen xiān zuò gōngjiāochē, ránhòu huàn dìtiě.' },
-                { key: 'F', text: '是啊，从南边走到北边要一个小时呢。', py: 'Shì a, cóng nánbian zǒudào běibian yào yí gè xiǎoshí ne.' }
+                { key: 'A', text: '我有点儿不舒服，就先回来了。' },
+                { key: 'B', text: '晚上还要开车呢，来杯饮料吧。' },
+                { key: 'C', text: '他搬家了，现在住的地方离公司很远。' },
+                { key: 'D', text: '真的吗？那我多做一些练习，希望能考好。' },
+                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。' },
+                { key: 'F', text: '是啊，从南边走到北边要一个小时呢。' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '你们的校园真大啊！',
               answer: 'F',
-              vn: 'Khuôn viên trường các bạn rộng thật đấy! — F: Đúng vậy, đi từ phía nam sang phía bắc mất cả tiếng đồng hồ đấy.',
-              promptPy: 'Nǐmen de xiàoyuán zhēn dà a!'
+              vn: 'Khuôn viên trường các bạn rộng thật đấy! — F: Đúng vậy, đi từ phía nam sang phía bắc mất cả tiếng đồng hồ đấy.'
             },
             {
               n: 12,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '大家都去上体育课了，你怎么没去？',
               answer: 'A',
-              vn: 'Mọi người đều đi học thể dục rồi, sao bạn không đi? — A: Tôi hơi mệt nên về trước.',
-              promptPy: 'Dàjiā dōu qù shàng tǐyùkè le, nǐ zěnme méi qù?'
+              vn: 'Mọi người đều đi học thể dục rồi, sao bạn không đi? — A: Tôi hơi mệt nên về trước.'
             },
             {
               n: 13,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '小李最近经常迟到，你知道怎么回事吗？',
               answer: 'C',
-              vn: 'Dạo này Tiểu Lý hay đi muộn, bạn có biết là chuyện gì không? — C: Anh ấy chuyển nhà rồi, chỗ ở bây giờ cách công ty rất xa.',
-              promptPy: 'Xiǎo Lǐ zuìjìn jīngcháng chídào, nǐ zhīdao zěnme huí shì ma?'
+              vn: 'Dạo này Tiểu Lý hay đi muộn, bạn có biết là chuyện gì không? — C: Anh ấy chuyển nhà rồi, chỗ ở bây giờ cách công ty rất xa.'
             },
             {
               n: 14,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '菜点好了，你想喝点儿什么？来瓶啤酒？',
-              promptPy: 'Cài diǎnhǎo le, nǐ xiǎng hē diǎnr shénme? Lái píng píjiǔ?',
               answer: 'B',
               vn: 'Gọi món xong rồi, bạn muốn uống gì? Một chai bia nhé? — B: Tối còn phải lái xe, cho cốc nước ngọt thôi.'
             },
@@ -2737,23 +2733,21 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '如果你这次考试能得到好成绩，我就送你一个相机。',
               answer: 'D',
-              vn: 'Nếu kỳ thi này con đạt điểm tốt, bố (mẹ) sẽ tặng con một chiếc máy ảnh. — D: Thật ạ? Vậy con làm thêm bài tập, mong là thi tốt.',
-              promptPy: 'Rúguǒ nǐ zhè cì kǎoshì néng dédào hǎo chéngjì, wǒ jiù sòng nǐ yí gè xiàngjī.'
+              vn: 'Nếu kỳ thi này con đạt điểm tốt, bố (mẹ) sẽ tặng con một chiếc máy ảnh. — D: Thật ạ? Vậy con làm thêm bài tập, mong là thi tốt.'
             },
             {
               n: 16,
               part: 'Phần 2 · Chọn từ điền vào chỗ trống (ví dụ: 中间那双（E 鞋）是谁的？)',
               bank: [
-                { key: 'A', text: '卡', py: 'kǎ' },
-                { key: 'B', text: '只是', py: 'zhǐshì' },
-                { key: 'C', text: '网球', py: 'wǎngqiú' },
-                { key: 'D', text: '练习', py: 'liànxí' },
-                { key: 'E', text: '鞋', py: 'xié' },
-                { key: 'F', text: '运动会', py: 'yùndònghuì' }
+                { key: 'A', text: '卡' },
+                { key: 'B', text: '只是' },
+                { key: 'C', text: '网球' },
+                { key: 'D', text: '练习' },
+                { key: 'E', text: '鞋' },
+                { key: 'F', text: '运动会' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '老师让我们参加完（　）回教室。',
-              promptPy: 'Lǎoshī ràng wǒmen cānjiāwán (　) huí jiàoshì.',
               answer: 'F',
               vn: 'Thầy bảo chúng tôi tham gia hội thao xong thì về lớp. — 参加运动会: tham gia hội thao.'
             },
@@ -2761,7 +2755,6 @@ var wbData = {
               n: 17,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '我听得懂中国人说话，（　）看不懂汉字。',
-              promptPy: 'Wǒ tīngdedǒng Zhōngguórén shuōhuà, (　) kànbudǒng Hànzì.',
               answer: 'B',
               vn: 'Tôi nghe hiểu người Trung Quốc nói, chỉ là đọc không hiểu chữ Hán. — 只是: chỉ là (nêu điểm hạn chế).'
             },
@@ -2770,70 +2763,51 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '很多事情都是这样：（　）得越多，得到的成绩就会越好。',
               answer: 'D',
-              vn: 'Nhiều việc đều như vậy: luyện tập càng nhiều thì thành tích đạt được càng tốt. — 练习: luyện tập.',
-              promptPy: 'Hěn duō shìqing dōu shì zhèyàng: (　) de yuè duō, dédào de chéngjì jiù huì yuè hǎo.'
+              vn: 'Nhiều việc đều như vậy: luyện tập càng nhiều thì thành tích đạt được càng tốt. — 练习: luyện tập.'
             },
             {
               n: 19,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：你会打（　）吗？\nB：我不会打，但是我经常去看比赛。',
               answer: 'C',
-              vn: 'A: Bạn có biết chơi quần vợt không?\nB: Tôi không biết chơi, nhưng tôi hay đi xem thi đấu. — 打网球: chơi quần vợt.',
-              promptPy: 'A: Nǐ huì dǎ (　) ma?\nB: Wǒ bú huì dǎ, dànshì wǒ jīngcháng qù kàn bǐsài.'
+              vn: 'A: Bạn có biết chơi quần vợt không?\nB: Tôi không biết chơi, nhưng tôi hay đi xem thi đấu. — 打网球: chơi quần vợt.'
             },
             {
               n: 20,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：张老师，还您公交（　），谢谢您。\nB：别客气。我有两张，如果以后忘带了，就告诉我。',
               answer: 'A',
-              vn: 'A: Thầy Trương, em trả thầy thẻ xe buýt, cảm ơn thầy.\nB: Không có gì. Thầy có hai thẻ, sau này nếu quên mang thì cứ nói với thầy. — 公交卡: thẻ xe buýt.',
-              promptPy: 'A: Zhāng lǎoshī, hái nín gōngjiāo (　), xièxie nín.\nB: Bié kèqi. Wǒ yǒu liǎng zhāng, rúguǒ yǐhòu wàng dài le, jiù gàosu wǒ.'
+              vn: 'A: Thầy Trương, em trả thầy thẻ xe buýt, cảm ơn thầy.\nB: Không có gì. Thầy có hai thẻ, sau này nếu quên mang thì cứ nói với thầy. — 公交卡: thẻ xe buýt.'
             },
             {
               n: 21,
               part: 'Phần 3 · Đọc đoạn văn, chọn đáp án đúng',
               prompt: '儿子最近天天上网看电影，影响了学习成绩，我和妻子都很着急。\n★关于儿子，可以知道什么？',
-              promptPy: 'Érzi zuìjìn tiāntiān shàngwǎng kàn diànyǐng, yǐngxiǎngle xuéxí chéngjì, wǒ hé qīzi dōu hěn zháojí.\nGuānyú érzi, kěyǐ zhīdao shénme?',
-              options: [
-                { key: 'A', text: '很着急', py: 'hěn zháojí' },
-                { key: 'B', text: '不喜欢看电影', py: 'bù xǐhuan kàn diànyǐng' },
-                { key: 'C', text: '最近总是上网', py: 'zuìjìn zǒngshì shàngwǎng' }
-              ],
+              options: [{ key: 'A', text: '很着急' }, { key: 'B', text: '不喜欢看电影' }, { key: 'C', text: '最近总是上网' }],
               answer: 'C',
               vn: 'Dạo này ngày nào con trai cũng lên mạng xem phim, ảnh hưởng đến kết quả học tập, tôi và vợ đều rất sốt ruột. — "天天上网" → C. Người sốt ruột là bố mẹ (A sai).'
             },
             {
               n: 22,
               prompt: '大家注意，山路越来越难走，都小心一点儿。大家可以穿上大衣，因为越高越冷，别感冒了。\n★他们在做什么？',
-              options: [{ key: 'A', text: '爬山', py: 'páshān' }, { key: 'B', text: '看病', py: 'kànbìng' }, { key: 'C', text: '买大衣', py: 'mǎi dàyī' }],
+              options: [{ key: 'A', text: '爬山' }, { key: 'B', text: '看病' }, { key: 'C', text: '买大衣' }],
               answer: 'A',
-              vn: 'Mọi người chú ý, đường núi ngày càng khó đi, cẩn thận một chút nhé. Mọi người có thể mặc áo khoác vào, vì càng lên cao càng lạnh, đừng để bị cảm. — Đường núi, càng lên cao càng lạnh → đang leo núi → A.',
-              promptPy: 'Dàjiā zhùyì, shānlù yuèláiyuè nán zǒu, dōu xiǎoxīn yìdiǎnr. Dàjiā kěyǐ chuānshang dàyī, yīnwèi yuè gāo yuè lěng, bié gǎnmào le.\nTāmen zài zuò shénme?'
+              vn: 'Mọi người chú ý, đường núi ngày càng khó đi, cẩn thận một chút nhé. Mọi người có thể mặc áo khoác vào, vì càng lên cao càng lạnh, đừng để bị cảm. — Đường núi, càng lên cao càng lạnh → đang leo núi → A.'
             },
             {
               n: 23,
               part: 'Câu 23–24 · Đọc đoạn văn, trả lời hai câu hỏi',
               prompt: '为了参加唱歌比赛，妹妹准备了一个多月，每天晚饭后都给我们唱一个小时，我们觉得她唱得好极了。比赛那天，妹妹穿上漂亮的衣服，高高兴兴地去了。晚上我下课回到家，发现妹妹难过得很，我以为她没有得到好成绩，没想到她告诉我，她记错时间了，她到的时候，比赛早就结束了。\n★关于妹妹，可以知道什么？',
-              promptPy: 'Wèile cānjiā chànggē bǐsài, mèimei zhǔnbèile yí gè duō yuè, měitiān wǎnfàn hòu dōu gěi wǒmen chàng yí gè xiǎoshí, wǒmen juéde tā chàng de hǎo jí le. Bǐsài nà tiān, mèimei chuānshang piàoliang de yīfu, gāogāoxìngxìng de qù le. Wǎnshang wǒ xiàkè huídào jiā, fāxiàn mèimei nánguò de hěn, wǒ yǐwéi tā méiyǒu dédào hǎo chéngjì, méi xiǎngdào tā gàosu wǒ, tā jìcuò shíjiān le, tā dào de shíhou, bǐsài zǎojiù jiéshù le.\nGuānyú mèimei, kěyǐ zhīdao shénme?',
-              options: [
-                { key: 'A', text: '没有漂亮的衣服', py: 'méiyǒu piàoliang de yīfu' },
-                { key: 'B', text: '没时间准备比赛', py: 'méi shíjiān zhǔnbèi bǐsài' },
-                { key: 'C', text: '每天在家练习唱歌', py: 'měitiān zài jiā liànxí chànggē' }
-              ],
+              options: [{ key: 'A', text: '没有漂亮的衣服' }, { key: 'B', text: '没时间准备比赛' }, { key: 'C', text: '每天在家练习唱歌' }],
               answer: 'C',
               vn: 'Để tham gia cuộc thi hát, em gái chuẩn bị hơn một tháng, tối nào ăn cơm xong cũng hát cho cả nhà nghe một tiếng, chúng tôi thấy em hát hay vô cùng. Hôm thi, em mặc bộ quần áo đẹp, vui vẻ đi. Tối tôi tan học về nhà thấy em buồn lắm, tôi tưởng em không đạt thành tích tốt, không ngờ em bảo em nhớ nhầm giờ, lúc em đến thì cuộc thi đã kết thúc từ lâu. — Tối nào cũng hát ở nhà → C.'
             },
             {
               n: 24,
               prompt: '★妹妹为什么很难过？',
-              options: [
-                { key: 'A', text: '她唱错了', py: 'tā chàng cuò le' },
-                { key: 'B', text: '比赛迟到了', py: 'bǐsài chídào le' },
-                { key: 'C', text: '比赛成绩不好', py: 'bǐsài chéngjì bù hǎo' }
-              ],
+              options: [{ key: 'A', text: '她唱错了' }, { key: 'B', text: '比赛迟到了' }, { key: 'C', text: '比赛成绩不好' }],
               answer: 'B',
-              vn: '"她记错时间了，她到的时候，比赛早就结束了" — nhớ nhầm giờ, đến muộn → B. "Không đạt thành tích tốt" chỉ là anh (chị) tưởng vậy (C sai).',
-              promptPy: 'Mèimei wèishénme hěn nánguò?'
+              vn: '"她记错时间了，她到的时候，比赛早就结束了" — nhớ nhầm giờ, đến muộn → B. "Không đạt thành tích tốt" chỉ là anh (chị) tưởng vậy (C sai).'
             }
           ],
           writing: [

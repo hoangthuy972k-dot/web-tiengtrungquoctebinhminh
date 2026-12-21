@@ -2691,66 +2691,60 @@ var wbData = {
               n: 11,
               part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)',
               bank: [
-                { key: 'A', text: '一般来说，它吃饱了的话就睡觉了。', py: 'Yìbān láishuō, tā chībǎo le de huà jiù shuìjiào le.' },
-                { key: 'B', text: '医院就在前面那条街上，带它去看看吧。', py: 'Yīyuàn jiù zài qiánmian nà tiáo jiē shang, dài tā qù kànkan ba.' },
-                { key: 'C', text: '不是，这是我去中国西南看大熊猫的时候照的。', py: 'Bú shì, zhè shì wǒ qù Zhōngguó xīnán kàn dàxióngmāo de shíhou zhào de.' },
-                { key: 'D', text: '它一边动一边听，它能听见我们听不见的声音。', py: 'Tā yìbiān dòng yìbiān tīng, tā néng tīngjiàn wǒmen tīng bujiàn de shēngyīn.' },
-                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。', py: 'Dāngrán. Wǒmen xiān zuò gōngjiāochē, ránhòu huàn dìtiě.' },
-                { key: 'F', text: '公园和动物园我都想去。', py: 'Gōngyuán hé dòngwùyuán wǒ dōu xiǎng qù.' }
+                { key: 'A', text: '一般来说，它吃饱了的话就睡觉了。' },
+                { key: 'B', text: '医院就在前面那条街上，带它去看看吧。' },
+                { key: 'C', text: '不是，这是我去中国西南看大熊猫的时候照的。' },
+                { key: 'D', text: '它一边动一边听，它能听见我们听不见的声音。' },
+                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。' },
+                { key: 'F', text: '公园和动物园我都想去。' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '这张照片是在北京动物园照的吗？',
               answer: 'C',
-              vn: 'Bức ảnh này chụp ở vườn thú Bắc Kinh à? — C: Không phải, đây là ảnh tôi chụp khi đi miền Tây Nam Trung Quốc xem gấu trúc.',
-              promptPy: 'Zhè zhāng zhàopiàn shì zài Běijīng dòngwùyuán zhào de ma?'
+              vn: 'Bức ảnh này chụp ở vườn thú Bắc Kinh à? — C: Không phải, đây là ảnh tôi chụp khi đi miền Tây Nam Trung Quốc xem gấu trúc.'
             },
             {
               n: 12,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '你怎么知道它还想吃东西？',
               answer: 'A',
-              vn: 'Sao bạn biết nó vẫn còn muốn ăn? — A: Thường thì nó ăn no rồi là đi ngủ.',
-              promptPy: 'Nǐ zěnme zhīdao tā hái xiǎng chī dōngxi?'
+              vn: 'Sao bạn biết nó vẫn còn muốn ăn? — A: Thường thì nó ăn no rồi là đi ngủ.'
             },
             {
               n: 13,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '它看上去有点儿奇怪，半天没动了。',
               answer: 'B',
-              vn: 'Trông nó hơi lạ, cả buổi không nhúc nhích. — B: Bệnh viện ở ngay con phố phía trước, đưa nó đi khám xem.',
-              promptPy: 'Tā kàn shàngqu yǒudiǎnr qíguài, bàntiān méi dòng le.'
+              vn: 'Trông nó hơi lạ, cả buổi không nhúc nhích. — B: Bệnh viện ở ngay con phố phía trước, đưa nó đi khám xem.'
             },
             {
               n: 14,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '这个周末你想去哪儿玩？',
               answer: 'F',
-              vn: 'Cuối tuần này bạn muốn đi đâu chơi? — F: Công viên và vườn thú tôi đều muốn đi.',
-              promptPy: 'Zhège zhōumò nǐ xiǎng qù nǎr wán?'
+              vn: 'Cuối tuần này bạn muốn đi đâu chơi? — F: Công viên và vườn thú tôi đều muốn đi.'
             },
             {
               n: 15,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '这只小狗真可爱，它的耳朵为什么一直动？',
               answer: 'D',
-              vn: 'Chú chó con này dễ thương quá, sao tai nó cứ động đậy mãi thế? — D: Nó vừa động tai vừa nghe, nó nghe được những âm thanh mà chúng ta không nghe thấy.',
-              promptPy: 'Zhè zhī xiǎogǒu zhēn kě\'ài, tā de ěrduo wèishénme yìzhí dòng?'
+              vn: 'Chú chó con này dễ thương quá, sao tai nó cứ động đậy mãi thế? — D: Nó vừa động tai vừa nghe, nó nghe được những âm thanh mà chúng ta không nghe thấy.'
             },
             {
               n: 16,
               part: 'Phần 2 · Chọn từ điền vào chỗ trống (ví dụ: 中间那双（E 鞋）是谁的？)',
               bank: [
-                { key: 'A', text: '其实', py: 'qíshí' },
-                { key: 'B', text: '好像', py: 'hǎoxiàng' },
-                { key: 'C', text: '关于', py: 'guānyú' },
-                { key: 'D', text: '认得', py: 'rènde' },
-                { key: 'E', text: '鞋', py: 'xié' },
-                { key: 'F', text: '身边', py: 'shēnbiān' }
+                { key: 'A', text: '其实' },
+                { key: 'B', text: '好像' },
+                { key: 'C', text: '关于' },
+                { key: 'D', text: '认得' },
+                { key: 'E', text: '鞋' },
+                { key: 'F', text: '身边' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '大家都以为他的工作不累，（　）他每天早上五点多就起床，去照顾这些小动物。',
               answer: 'A',
-              promptPy: 'Dàjiā dōu yǐwéi tā de gōngzuò bú lèi, (　) tā měitiān zǎoshang wǔ diǎn duō jiù qǐchuáng, qù zhàogù zhèxiē xiǎo dòngwù.',
               vn: 'Mọi người đều tưởng công việc của anh ấy không mệt, thật ra mỗi sáng hơn năm giờ anh ấy đã dậy đi chăm sóc những con vật nhỏ này. — 以为…，其实…: cứ tưởng…, thật ra…'
             },
             {
@@ -2758,7 +2752,6 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '我看了一个（　）大熊猫的节目，现在非常想去动物园看大熊猫。',
               answer: 'C',
-              promptPy: 'Wǒ kànle yí gè (　) dàxióngmāo de jiémù, xiànzài fēicháng xiǎng qù dòngwùyuán kàn dàxióngmāo.',
               vn: 'Tôi đã xem một chương trình về gấu trúc, giờ rất muốn đến vườn thú xem gấu trúc. — 关于大熊猫的节目: chương trình về gấu trúc.'
             },
             {
@@ -2766,47 +2759,34 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '虽然我不能每天在它（　），但是一有时间我就回家看它。',
               answer: 'F',
-              vn: 'Tuy tôi không thể ngày nào cũng ở bên nó, nhưng hễ có thời gian là tôi về nhà thăm nó. — 在它身边: ở bên cạnh nó.',
-              promptPy: 'Suīrán wǒ bù néng měitiān zài tā (　), dànshì yì yǒu shíjiān wǒ jiù huíjiā kàn tā.'
+              vn: 'Tuy tôi không thể ngày nào cũng ở bên nó, nhưng hễ có thời gian là tôi về nhà thăm nó. — 在它身边: ở bên cạnh nó.'
             },
             {
               n: 19,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：前面那只猫（　）你家的猫。\nB：不是，那是我邻居的猫。',
               answer: 'B',
-              vn: 'A: Con mèo phía trước hình như là mèo nhà bạn.\nB: Không phải, đó là mèo nhà hàng xóm tôi. — 好像: hình như.',
-              promptPy: 'A: Qiánmian nà zhī māo (　) nǐ jiā de māo.\nB: Bú shì, nà shì wǒ línjū de māo.'
+              vn: 'A: Con mèo phía trước hình như là mèo nhà bạn.\nB: Không phải, đó là mèo nhà hàng xóm tôi. — 好像: hình như.'
             },
             {
               n: 20,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：你家的狗看见你以后为什么一直叫？\nB：我离开家时间太久了，它已经不（　）我了。',
               answer: 'D',
-              vn: 'A: Sao chó nhà bạn thấy bạn lại cứ sủa mãi vậy?\nB: Tôi xa nhà lâu quá, nó không còn nhận ra tôi nữa. — 认得: nhận ra, quen biết.',
-              promptPy: 'A: Nǐ jiā de gǒu kànjiàn nǐ yǐhòu wèishénme yìzhí jiào?\nB: Wǒ líkāi jiā shíjiān tài jiǔ le, tā yǐjīng bù (　) wǒ le.'
+              vn: 'A: Sao chó nhà bạn thấy bạn lại cứ sủa mãi vậy?\nB: Tôi xa nhà lâu quá, nó không còn nhận ra tôi nữa. — 认得: nhận ra, quen biết.'
             },
             {
               n: 21,
               part: 'Phần 3 · Đọc đoạn văn, chọn đáp án đúng',
               prompt: '这几只小鸟现在什么都不会做，只会张着嘴等吃的，差不多一个星期以后才能用眼睛看这个世界。\n★小鸟现在怎么样？',
-              promptPy: 'Zhè jǐ zhī xiǎoniǎo xiànzài shénme dōu bú huì zuò, zhǐ huì zhāngzhe zuǐ děng chī de, chàbuduō yí gè xīngqī yǐhòu cái néng yòng yǎnjing kàn zhège shìjiè.\nXiǎoniǎo xiànzài zěnmeyàng?',
-              options: [
-                { key: 'A', text: '会自己找吃的', py: 'huì zìjǐ zhǎo chī de' },
-                { key: 'B', text: '能看清楚东西', py: 'néng kàn qīngchu dōngxi' },
-                { key: 'C', text: '只会等着吃东西', py: 'zhǐ huì děngzhe chī dōngxi' }
-              ],
+              options: [{ key: 'A', text: '会自己找吃的' }, { key: 'B', text: '能看清楚东西' }, { key: 'C', text: '只会等着吃东西' }],
               answer: 'C',
               vn: 'Mấy chú chim non này bây giờ chưa biết làm gì cả, chỉ biết há miệng chờ ăn, khoảng một tuần nữa mới mở mắt nhìn thế giới này được. — "只会张着嘴等吃的" → C. Một tuần sau mới nhìn được (B sai).'
             },
             {
               n: 22,
               prompt: '这种鱼很奇怪，嘴像鸟一样，长长的，还有两只大大的眼睛，它在水里游的时候，一会儿快一会儿慢，好像在做游戏。\n★这种鱼：',
-              promptPy: 'Zhè zhǒng yú hěn qíguài, zuǐ xiàng niǎo yíyàng, chángcháng de, hái yǒu liǎng zhī dàdà de yǎnjing, tā zài shuǐ li yóu de shíhou, yíhuìr kuài yíhuìr màn, hǎoxiàng zài zuò yóuxì.\nZhè zhǒng yú:',
-              options: [
-                { key: 'A', text: '喜欢做游戏', py: 'xǐhuan zuò yóuxì' },
-                { key: 'B', text: '游得一直很快', py: 'yóu de yìzhí hěn kuài' },
-                { key: 'C', text: '看起来很奇怪', py: 'kànqǐlai hěn qíguài' }
-              ],
+              options: [{ key: 'A', text: '喜欢做游戏' }, { key: 'B', text: '游得一直很快' }, { key: 'C', text: '看起来很奇怪' }],
               answer: 'C',
               vn: 'Loài cá này rất lạ, miệng dài giống như mỏ chim, còn có hai con mắt to, khi bơi dưới nước lúc nhanh lúc chậm, giống như đang chơi trò chơi. — "这种鱼很奇怪" → C. "好像在做游戏" chỉ là so sánh (A sai), lúc nhanh lúc chậm (B sai).'
             },
@@ -2814,24 +2794,14 @@ var wbData = {
               n: 23,
               part: 'Câu 23–24 · Đọc đoạn văn, trả lời hai câu hỏi',
               prompt: '丽丽发现她的小猫好像生病了，它一直在沙发上，不吃东西也不愿意动。丽丽很担心，决定带它去家附近的动物医院看看。到了医院门口，她才知道医院冬天比夏天早关门一个小时，现在医生都下班了。丽丽只能先把小猫带回家照顾，明天早上再带它去看医生。\n★丽丽带小猫去医院时，发现：',
-              promptPy: 'Lìlì fāxiàn tā de xiǎomāo hǎoxiàng shēngbìng le, tā yìzhí zài shāfā shang, bù chī dōngxi yě bú yuànyì dòng. Lìlì hěn dānxīn, juédìng dài tā qù jiā fùjìn de dòngwù yīyuàn kànkan. Dàole yīyuàn ménkǒu, tā cái zhīdao yīyuàn dōngtiān bǐ xiàtiān zǎo guānmén yí gè xiǎoshí, xiànzài yīshēng dōu xiàbān le. Lìlì zhǐ néng xiān bǎ xiǎomāo dài huí jiā zhàogù, míngtiān zǎoshang zài dài tā qù kàn yīshēng.\nLìlì dài xiǎomāo qù yīyuàn shí, fāxiàn:',
-              options: [
-                { key: 'A', text: '医生很忙', py: 'yīshēng hěn máng' },
-                { key: 'B', text: '小猫病好了', py: 'xiǎomāo bìng hǎo le' },
-                { key: 'C', text: '医院关门了', py: 'yīyuàn guānmén le' }
-              ],
+              options: [{ key: 'A', text: '医生很忙' }, { key: 'B', text: '小猫病好了' }, { key: 'C', text: '医院关门了' }],
               answer: 'C',
               vn: 'Lệ Lệ phát hiện mèo con của mình hình như bị ốm, nó cứ nằm trên ghế sô-pha, không ăn cũng không chịu động đậy. Lệ Lệ rất lo, quyết định đưa nó đến bệnh viện thú y gần nhà. Đến cổng bệnh viện cô mới biết mùa đông bệnh viện đóng cửa sớm hơn mùa hè một tiếng, giờ bác sĩ đều tan làm rồi. Lệ Lệ đành đưa mèo về nhà chăm sóc trước, sáng mai lại đưa nó đi khám. — Bệnh viện đã đóng cửa, bác sĩ tan làm → C.'
             },
             {
               n: 24,
               prompt: '★丽丽什么时候再带小猫去医院？',
-              promptPy: 'Lìlì shénme shíhou zài dài xiǎomāo qù yīyuàn?',
-              options: [
-                { key: 'A', text: '今天晚上', py: 'jīntiān wǎnshang' },
-                { key: 'B', text: '明天早上', py: 'míngtiān zǎoshang' },
-                { key: 'C', text: '明天中午', py: 'míngtiān zhōngwǔ' }
-              ],
+              options: [{ key: 'A', text: '今天晚上' }, { key: 'B', text: '明天早上' }, { key: 'C', text: '明天中午' }],
               answer: 'B',
               vn: '"明天早上再带它去看医生" — sáng mai lại đưa nó đi khám → B.'
             }

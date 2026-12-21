@@ -2702,24 +2702,22 @@ var wbData = {
               n: 11,
               part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)',
               bank: [
-                { key: 'A', text: '对，我去过中国十个以上的城市。', py: 'Duì, wǒ qùguo Zhōngguó shí gè yǐshàng de chéngshì.' },
-                { key: 'B', text: '我不太了解他，只跟他见过几次。', py: 'Wǒ bú tài liǎojiě tā, zhǐ gēn tā jiànguo jǐ cì.' },
-                { key: 'C', text: '我知道有一位老人很了解那里。', py: 'Wǒ zhīdào yǒu yí wèi lǎorén hěn liǎojiě nàli.' },
-                { key: 'D', text: '不是的，昨晚看足球比赛，睡得太晚了。', py: 'Bú shì de, zuówǎn kàn zúqiú bǐsài, shuì de tài wǎn le.' },
-                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。', py: 'Dāngrán. Wǒmen xiān zuò gōngjiāochē, ránhòu huàn dìtiě.' },
-                { key: 'F', text: '我明天要去南京旅游，把它放到朋友家了。', py: 'Wǒ míngtiān yào qù Nánjīng lǚyóu, bǎ tā fàngdào péngyou jiā le.' }
+                { key: 'A', text: '对，我去过中国十个以上的城市。' },
+                { key: 'B', text: '我不太了解他，只跟他见过几次。' },
+                { key: 'C', text: '我知道有一位老人很了解那里。' },
+                { key: 'D', text: '不是的，昨晚看足球比赛，睡得太晚了。' },
+                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。' },
+                { key: 'F', text: '我明天要去南京旅游，把它放到朋友家了。' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '你和小王的关系怎么样？',
               answer: 'B',
-              vn: 'Bạn với Tiểu Vương quan hệ thế nào? — B: Tôi không hiểu rõ anh ấy lắm, mới gặp anh ấy vài lần.',
-              promptPy: 'Nǐ hé Xiǎo Wáng de guānxi zěnmeyàng?'
+              vn: 'Bạn với Tiểu Vương quan hệ thế nào? — B: Tôi không hiểu rõ anh ấy lắm, mới gặp anh ấy vài lần.'
             },
             {
               n: 12,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '你平时也是十点多才起床吗？',
-              promptPy: 'Nǐ píngshí yě shì shí diǎn duō cái qǐchuáng ma?',
               answer: 'D',
               vn: 'Bình thường bạn cũng hơn mười giờ mới dậy à? — D: Không phải, tối qua xem bóng đá nên ngủ muộn quá.'
             },
@@ -2727,7 +2725,6 @@ var wbData = {
               n: 13,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '听说你对中国文化特别感兴趣？',
-              promptPy: 'Tīngshuō nǐ duì Zhōngguó wénhuà tèbié gǎn xìngqù?',
               answer: 'A',
               vn: 'Nghe nói bạn đặc biệt hứng thú với văn hóa Trung Quốc? — A: Đúng vậy, tôi đã đến hơn mười thành phố của Trung Quốc.'
             },
@@ -2735,7 +2732,6 @@ var wbData = {
               n: 14,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '我记得你养了一条狗，怎么不见了？',
-              promptPy: 'Wǒ jìde nǐ yǎngle yì tiáo gǒu, zěnme bú jiàn le?',
               answer: 'F',
               vn: 'Tôi nhớ bạn có nuôi một con chó, sao không thấy đâu? — F: Mai tôi đi du lịch Nam Kinh nên gửi nó ở nhà bạn rồi.'
             },
@@ -2743,7 +2739,6 @@ var wbData = {
               n: 15,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '我想找个人给我讲讲那个城市的历史。',
-              promptPy: 'Wǒ xiǎng zhǎo ge rén gěi wǒ jiǎngjiang nàge chéngshì de lìshǐ.',
               answer: 'C',
               vn: 'Tôi muốn tìm một người kể cho tôi nghe về lịch sử thành phố đó. — C: Tôi biết có một cụ già rất hiểu về nơi đó.'
             },
@@ -2751,33 +2746,30 @@ var wbData = {
               n: 16,
               part: 'Phần 2 · Chọn từ điền vào chỗ trống (ví dụ: 中间那双（E 鞋）是谁的？)',
               bank: [
-                { key: 'A', text: '了解', py: 'liǎojiě' },
-                { key: 'B', text: '游客', py: 'yóukè' },
-                { key: 'C', text: '根据', py: 'gēnjù' },
-                { key: 'D', text: '遇见', py: 'yùjiàn' },
-                { key: 'E', text: '鞋', py: 'xié' },
-                { key: 'F', text: '附近', py: 'fùjìn' }
+                { key: 'A', text: '了解' },
+                { key: 'B', text: '游客' },
+                { key: 'C', text: '根据' },
+                { key: 'D', text: '遇见' },
+                { key: 'E', text: '鞋' },
+                { key: 'F', text: '附近' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '大家可以（　）自己的需要选择要买的东西。',
               answer: 'C',
-              vn: 'Mọi người có thể dựa vào nhu cầu của mình để chọn đồ cần mua. — 根据……需要: dựa vào nhu cầu.',
-              promptPy: 'Dàjiā kěyǐ (　) zìjǐ de xūyào xuǎnzé yào mǎi de dōngxi.'
+              vn: 'Mọi người có thể dựa vào nhu cầu của mình để chọn đồ cần mua. — 根据……需要: dựa vào nhu cầu.'
             },
             {
               n: 17,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '这些（　）不一会儿就把要送人的礼物买好了。',
               answer: 'B',
-              vn: 'Những du khách này loáng một cái đã mua xong quà để tặng người khác. — 这些游客: những du khách này.',
-              promptPy: 'Zhèxiē (　) bù yíhuìr jiù bǎ yào sòng rén de lǐwù mǎihǎo le.'
+              vn: 'Những du khách này loáng một cái đã mua xong quà để tặng người khác. — 这些游客: những du khách này.'
             },
             {
               n: 18,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '我家（　）有个公园，我经常去公园的草地上看书。',
               answer: 'F',
-              promptPy: 'Wǒ jiā (　) yǒu gè gōngyuán, wǒ jīngcháng qù gōngyuán de cǎodì shang kàn shū.',
               vn: 'Gần nhà tôi có một công viên, tôi thường ra bãi cỏ trong công viên đọc sách. — 我家附近: gần nhà tôi.'
             },
             {
@@ -2785,7 +2777,6 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：你（　）黄河的历史吗？\nB：当然，我们上课的时候学过。',
               answer: 'A',
-              promptPy: 'A: Nǐ (　) Huáng Hé de lìshǐ ma?\nB: Dāngrán, wǒmen shàngkè de shíhou xuéguo.',
               vn: 'A: Bạn có biết về lịch sử sông Hoàng Hà không?\nB: Tất nhiên, chúng tôi học trên lớp rồi. — 了解历史: hiểu biết về lịch sử.'
             },
             {
@@ -2793,54 +2784,37 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：你今天怎么回来这么晚？\nB：我在路上（　）了一个老朋友，跟他聊了好久。',
               answer: 'D',
-              promptPy: 'A: Nǐ jīntiān zěnme huílai zhème wǎn?\nB: Wǒ zài lùshang (　) le yí gè lǎo péngyou, gēn tā liáole hǎo jiǔ.',
               vn: 'A: Sao hôm nay bạn về muộn thế?\nB: Trên đường tôi gặp một người bạn cũ, nói chuyện với anh ấy lâu lắm. — 遇见: tình cờ gặp.'
             },
             {
               n: 21,
               part: 'Phần 3 · Đọc đoạn văn, chọn đáp án đúng',
               prompt: '你看课文的时候别着急，一段一段地看，一个词一个词地看，一定能看懂的。\n★看课文的时候应该怎么做？',
-              promptPy: 'Nǐ kàn kèwén de shíhou bié zháojí, yí duàn yí duàn de kàn, yí gè cí yí gè cí de kàn, yídìng néng kàndǒng de.\nKàn kèwén de shíhou yīnggāi zěnme zuò?',
-              options: [
-                { key: 'A', text: '慢慢看', py: 'mànmàn kàn' },
-                { key: 'B', text: '越看越快', py: 'yuè kàn yuè kuài' },
-                { key: 'C', text: '边写边看', py: 'biān xiě biān kàn' }
-              ],
+              options: [{ key: 'A', text: '慢慢看' }, { key: 'B', text: '越看越快' }, { key: 'C', text: '边写边看' }],
               answer: 'A',
               vn: 'Khi đọc bài khóa bạn đừng vội, đọc từng đoạn một, từng từ một, nhất định sẽ đọc hiểu được. — "别着急，一段一段地看" → đọc chậm thôi → A.'
             },
             {
               n: 22,
               prompt: '他爸爸是音乐学校的校长，妈妈是有名的音乐老师，可是他对音乐没什么兴趣。他想以后做个医生，帮助那些生病的人。\n★他以后想做什么工作？',
-              options: [{ key: 'A', text: '校长', py: 'xiàozhǎng' }, { key: 'B', text: '医生', py: 'yīshēng' }, { key: 'C', text: '音乐老师', py: 'yīnyuè lǎoshī' }],
+              options: [{ key: 'A', text: '校长' }, { key: 'B', text: '医生' }, { key: 'C', text: '音乐老师' }],
               answer: 'B',
-              vn: 'Bố cậu ấy là hiệu trưởng trường âm nhạc, mẹ là giáo viên âm nhạc nổi tiếng, nhưng cậu ấy không mấy hứng thú với âm nhạc. Cậu ấy muốn sau này làm bác sĩ, giúp đỡ những người bị bệnh. — B. Hiệu trưởng là bố, giáo viên âm nhạc là mẹ (A, C sai).',
-              promptPy: 'Tā bàba shì yīnyuè xuéxiào de xiàozhǎng, māma shì yǒumíng de yīnyuè lǎoshī, kěshì tā duì yīnyuè méi shénme xìngqù. Tā xiǎng yǐhòu zuò gè yīshēng, bāngzhù nàxiē shēngbìng de rén.\nTā yǐhòu xiǎng zuò shénme gōngzuò?'
+              vn: 'Bố cậu ấy là hiệu trưởng trường âm nhạc, mẹ là giáo viên âm nhạc nổi tiếng, nhưng cậu ấy không mấy hứng thú với âm nhạc. Cậu ấy muốn sau này làm bác sĩ, giúp đỡ những người bị bệnh. — B. Hiệu trưởng là bố, giáo viên âm nhạc là mẹ (A, C sai).'
             },
             {
               n: 23,
               part: 'Câu 23–24 · Đọc đoạn văn, trả lời hai câu hỏi',
               prompt: '我每天都刷牙，而且每次都刷三分钟以上，可是没想到还是牙疼。可能是因为最近一段时间，我吃了太多甜的东西。以后我应该少吃点儿甜的，有时间还要再去医院检查一下。\n★他为什么会牙疼？',
-              promptPy: 'Wǒ měitiān dōu shuāyá, érqiě měi cì dōu shuā sān fēnzhōng yǐshàng, kěshì méi xiǎngdào háishi yá téng. Kěnéng shì yīnwèi zuìjìn yí duàn shíjiān, wǒ chīle tài duō tián de dōngxi. Yǐhòu wǒ yīnggāi shǎo chī diǎnr tián de, yǒu shíjiān hái yào zài qù yīyuàn jiǎnchá yíxià.\nTā wèishénme huì yá téng?',
-              options: [
-                { key: 'A', text: '不是每天刷牙', py: 'bú shì měitiān shuāyá' },
-                { key: 'B', text: '吃了太多甜的', py: 'chīle tài duō tián de' },
-                { key: 'C', text: '刷牙时间太短了', py: 'shuāyá shíjiān tài duǎn le' }
-              ],
+              options: [{ key: 'A', text: '不是每天刷牙' }, { key: 'B', text: '吃了太多甜的' }, { key: 'C', text: '刷牙时间太短了' }],
               answer: 'B',
               vn: 'Ngày nào tôi cũng đánh răng, mà lần nào cũng đánh hơn ba phút, không ngờ vẫn bị đau răng. Có lẽ vì dạo gần đây tôi ăn quá nhiều đồ ngọt. Sau này tôi nên ăn ít đồ ngọt thôi, có thời gian còn phải đi bệnh viện kiểm tra lại. — B. Ngày nào cũng đánh răng (A sai), mỗi lần hơn ba phút (C sai).'
             },
             {
               n: 24,
               prompt: '★他要做什么？',
-              options: [
-                { key: 'A', text: '多刷牙', py: 'duō shuāyá' },
-                { key: 'B', text: '少吃东西', py: 'shǎo chī dōngxi' },
-                { key: 'C', text: '去医院检查', py: 'qù yīyuàn jiǎnchá' }
-              ],
+              options: [{ key: 'A', text: '多刷牙' }, { key: 'B', text: '少吃东西' }, { key: 'C', text: '去医院检查' }],
               answer: 'C',
-              vn: '"有时间还要再去医院检查一下" → C. Anh ấy định ăn ít đồ ngọt, không phải ăn ít đi nói chung (B sai).',
-              promptPy: 'Tā yào zuò shénme?'
+              vn: '"有时间还要再去医院检查一下" → C. Anh ấy định ăn ít đồ ngọt, không phải ăn ít đi nói chung (B sai).'
             }
           ],
           writing: [

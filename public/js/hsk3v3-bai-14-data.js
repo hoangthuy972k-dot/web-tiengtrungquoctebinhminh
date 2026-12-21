@@ -2780,74 +2780,67 @@ var wbData = {
               n: 11,
               part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)',
               bank: [
-                { key: 'A', text: '我有一个，不常用，我借给你吧。', py: 'Wǒ yǒu yí gè, bù cháng yòng, wǒ jiè gěi nǐ ba.' },
-                { key: 'B', text: '我也不知道，我有事很早就离开了。', py: 'Wǒ yě bù zhīdào, wǒ yǒu shì hěn zǎo jiù líkāi le.' },
-                { key: 'C', text: '我的电脑打不开那个视频，怎么办？', py: 'Wǒ de diànnǎo dǎ bu kāi nàge shìpín, zěnme bàn?' },
-                { key: 'D', text: '我昨天去找了，这几本书都被别人借走了。', py: 'Wǒ zuótiān qù zhǎo le, zhè jǐ běn shū dōu bèi biérén jièzǒu le.' },
-                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。', py: 'Dāngrán. Wǒmen xiān zuò gōngjiāochē, ránhòu huàn dìtiě.' },
-                { key: 'F', text: '一本介绍中国历史和文化的电子书。', py: 'Yì běn jièshào Zhōngguó lìshǐ hé wénhuà de diànzǐshū.' }
+                { key: 'A', text: '我有一个，不常用，我借给你吧。' },
+                { key: 'B', text: '我也不知道，我有事很早就离开了。' },
+                { key: 'C', text: '我的电脑打不开那个视频，怎么办？' },
+                { key: 'D', text: '我昨天去找了，这几本书都被别人借走了。' },
+                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。' },
+                { key: 'F', text: '一本介绍中国历史和文化的电子书。' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '你在看什么呢？',
               answer: 'F',
-              vn: 'Bạn đang xem gì thế? — F: Một cuốn sách điện tử giới thiệu lịch sử và văn hóa Trung Quốc.',
-              promptPy: 'Nǐ zài kàn shénme ne?'
+              vn: 'Bạn đang xem gì thế? — F: Một cuốn sách điện tử giới thiệu lịch sử và văn hóa Trung Quốc.'
             },
             {
               n: 12,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '这本词典太旧了，我想买个电子词典。',
               answer: 'A',
-              vn: 'Cuốn từ điển này cũ quá rồi, tôi muốn mua một cái từ điển điện tử. — A: Tôi có một cái, ít dùng, tôi cho bạn mượn nhé.',
-              promptPy: 'Zhè běn cídiǎn tài jiù le, wǒ xiǎng mǎi gè diànzǐ cídiǎn.'
+              vn: 'Cuốn từ điển này cũ quá rồi, tôi muốn mua một cái từ điển điện tử. — A: Tôi có một cái, ít dùng, tôi cho bạn mượn nhé.'
             },
             {
               n: 13,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '昨天的新年晚会是几点结束的？',
               answer: 'B',
-              vn: 'Tiệc mừng năm mới hôm qua kết thúc lúc mấy giờ? — B: Tôi cũng không biết, tôi có việc nên về từ sớm.',
-              promptPy: 'Zuótiān de xīnnián wǎnhuì shì jǐ diǎn jiéshù de?'
+              vn: 'Tiệc mừng năm mới hôm qua kết thúc lúc mấy giờ? — B: Tôi cũng không biết, tôi có việc nên về từ sớm.'
             },
             {
               n: 14,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '老师说先看视频，再开始写作业。',
               answer: 'C',
-              vn: 'Cô giáo bảo xem video trước rồi mới bắt đầu làm bài tập. — C: Máy tính của tôi không mở được video đó, làm thế nào bây giờ?',
-              promptPy: 'Lǎoshī shuō xiān kàn shìpín, zài kāishǐ xiě zuòyè.'
+              vn: 'Cô giáo bảo xem video trước rồi mới bắt đầu làm bài tập. — C: Máy tính của tôi không mở được video đó, làm thế nào bây giờ?'
             },
             {
               n: 15,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '你不用去书店，图书馆有这些书。',
               answer: 'D',
-              vn: 'Bạn không cần ra hiệu sách đâu, thư viện có những cuốn này. — D: Hôm qua tôi đi tìm rồi, mấy cuốn này đều bị người khác mượn mất rồi.',
-              promptPy: 'Nǐ búyòng qù shūdiàn, túshūguǎn yǒu zhèxiē shū.'
+              vn: 'Bạn không cần ra hiệu sách đâu, thư viện có những cuốn này. — D: Hôm qua tôi đi tìm rồi, mấy cuốn này đều bị người khác mượn mất rồi.'
             },
             {
               n: 16,
               part: 'Phần 2 · Chọn từ điền vào chỗ trống (ví dụ: 中间那双（E 鞋）是谁的？)',
               bank: [
-                { key: 'A', text: '最好', py: 'zuìhǎo' },
-                { key: 'B', text: '忘记', py: 'wàngjì' },
-                { key: 'C', text: '怎么办', py: 'zěnme bàn' },
-                { key: 'D', text: '面前', py: 'miànqián' },
-                { key: 'E', text: '鞋', py: 'xié' },
-                { key: 'F', text: '有些', py: 'yǒuxiē' }
+                { key: 'A', text: '最好' },
+                { key: 'B', text: '忘记' },
+                { key: 'C', text: '怎么办' },
+                { key: 'D', text: '面前' },
+                { key: 'E', text: '鞋' },
+                { key: 'F', text: '有些' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '昨天的作业我（　）写了，老师会不会不高兴？',
               answer: 'B',
-              vn: 'Bài tập hôm qua tôi quên làm, cô giáo có không vui không nhỉ? — 忘记写了: quên làm (viết).',
-              promptPy: 'Zuótiān de zuòyè wǒ (　) xiě le, lǎoshī huì bu huì bù gāoxìng?'
+              vn: 'Bài tập hôm qua tôi quên làm, cô giáo có không vui không nhỉ? — 忘记写了: quên làm (viết).'
             },
             {
               n: 17,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '来看我们表演节目的人太多了，我们都（　）紧张。',
               answer: 'F',
-              promptPy: 'Lái kàn wǒmen biǎoyǎn jiémù de rén tài duō le, wǒmen dōu (　) jǐnzhāng.',
               vn: 'Người đến xem chúng tôi biểu diễn đông quá, chúng tôi đều hơi căng thẳng. — 有些紧张: hơi căng thẳng.'
             },
             {
@@ -2855,7 +2848,6 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '昨天的晚会上，我第一次在同学们（　）跳了一个舞。',
               answer: 'D',
-              promptPy: 'Zuótiān de wǎnhuì shang, wǒ dì-yī cì zài tóngxuémen (　) tiàole yí gè wǔ.',
               vn: 'Ở buổi tiệc hôm qua, lần đầu tiên tôi nhảy một điệu trước mặt các bạn học. — 在同学们面前: trước mặt các bạn.'
             },
             {
@@ -2863,7 +2855,6 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：我借的那本书不见了，（　）？\nB：我刚才还看见了，我跟你一块儿去教室里找找。',
               answer: 'C',
-              promptPy: 'A: Wǒ jiè de nà běn shū bú jiàn le, (　)?\nB: Wǒ gāngcái hái kànjiàn le, wǒ gēn nǐ yíkuàir qù jiàoshì li zhǎozhao.',
               vn: 'A: Cuốn sách tôi mượn không thấy đâu nữa, làm thế nào bây giờ?\nB: Lúc nãy tôi vẫn còn thấy mà, tôi cùng bạn vào lớp tìm thử. — 怎么办: làm thế nào.'
             },
             {
@@ -2871,31 +2862,20 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：我想学好中文，你有什么好办法？\nB：你（　）每天读一会儿中文书，或者看一些中文视频。',
               answer: 'A',
-              vn: 'A: Tôi muốn học giỏi tiếng Trung, bạn có cách gì hay không?\nB: Tốt nhất là mỗi ngày bạn đọc sách tiếng Trung một lúc, hoặc xem video tiếng Trung. — 最好: tốt nhất là (khuyên).',
-              promptPy: 'A: Wǒ xiǎng xuéhǎo Zhōngwén, nǐ yǒu shénme hǎo bànfǎ?\nB: Nǐ (　) měitiān dú yíhuìr Zhōngwén shū, huòzhě kàn yìxiē Zhōngwén shìpín.'
+              vn: 'A: Tôi muốn học giỏi tiếng Trung, bạn có cách gì hay không?\nB: Tốt nhất là mỗi ngày bạn đọc sách tiếng Trung một lúc, hoặc xem video tiếng Trung. — 最好: tốt nhất là (khuyên).'
             },
             {
               n: 21,
               part: 'Phần 3 · Đọc đoạn văn, chọn đáp án đúng',
               prompt: '我们班的新年晚会很有意思，有很多节目。除了同学们表演了节目，老师们也一起跳了一个舞。\n★关于新年晚会，可以知道什么？',
-              promptPy: 'Wǒmen bān de xīnnián wǎnhuì hěn yǒu yìsi, yǒu hěn duō jiémù. Chúle tóngxuémen biǎoyǎnle jiémù, lǎoshīmen yě yìqǐ tiàole yí gè wǔ.\nGuānyú xīnnián wǎnhuì, kěyǐ zhīdào shénme?',
-              options: [
-                { key: 'A', text: '节目不多', py: 'jiémù bù duō' },
-                { key: 'B', text: '老师唱歌了', py: 'lǎoshī chànggē le' },
-                { key: 'C', text: '晚会有意思', py: 'wǎnhuì yǒu yìsi' }
-              ],
+              options: [{ key: 'A', text: '节目不多' }, { key: 'B', text: '老师唱歌了' }, { key: 'C', text: '晚会有意思' }],
               answer: 'C',
               vn: 'Tiệc mừng năm mới của lớp chúng tôi rất thú vị, có nhiều tiết mục. Ngoài các bạn biểu diễn, các thầy cô cũng cùng nhảy một điệu. — "很有意思" → C. Có nhiều tiết mục (A sai), thầy cô nhảy chứ không hát (B sai).'
             },
             {
               n: 22,
               prompt: '我的汉语词典被弟弟拿走了，老师让我们用词典学汉字，我现在不知道怎么办。\n★他遇到什么问题了？',
-              promptPy: 'Wǒ de Hànyǔ cídiǎn bèi dìdi názǒu le, lǎoshī ràng wǒmen yòng cídiǎn xué Hànzì, wǒ xiànzài bù zhīdào zěnme bàn.\nTā yùdào shénme wèntí le?',
-              options: [
-                { key: 'A', text: '他不想写作业', py: 'tā bù xiǎng xiě zuòyè' },
-                { key: 'B', text: '老师不让用词典', py: 'lǎoshī bú ràng yòng cídiǎn' },
-                { key: 'C', text: '词典被弟弟拿走了', py: 'cídiǎn bèi dìdi názǒu le' }
-              ],
+              options: [{ key: 'A', text: '他不想写作业' }, { key: 'B', text: '老师不让用词典' }, { key: 'C', text: '词典被弟弟拿走了' }],
               answer: 'C',
               vn: 'Từ điển tiếng Trung của tôi bị em trai lấy mất, cô giáo bảo chúng tôi dùng từ điển học chữ Hán, giờ tôi không biết làm thế nào. — Từ điển bị em trai lấy → C. Cô giáo bảo dùng từ điển (B sai).'
             },
@@ -2903,26 +2883,16 @@ var wbData = {
               n: 23,
               part: 'Câu 23–24 · Đọc đoạn văn, trả lời hai câu hỏi',
               prompt: '我们学校的图书馆很大，有很多种语言的书，中文书是最多的。有的书我们可以借回家看，有的书只能在图书馆里看。现在越来越多的学生喜欢看电子书，所以图书馆的网站上也准备了很多电子书。学生不用来图书馆，在家里打开电脑或者手机就可以借到自己想看的书。\n★关于图书馆，可以知道：',
-              promptPy: 'Wǒmen xuéxiào de túshūguǎn hěn dà, yǒu hěn duō zhǒng yǔyán de shū, Zhōngwén shū shì zuì duō de. Yǒude shū wǒmen kěyǐ jiè huí jiā kàn, yǒude shū zhǐ néng zài túshūguǎn li kàn. Xiànzài yuèláiyuè duō de xuésheng xǐhuan kàn diànzǐshū, suǒyǐ túshūguǎn de wǎngzhàn shang yě zhǔnbèile hěn duō diànzǐshū. Xuésheng búyòng lái túshūguǎn, zài jiā li dǎkāi diànnǎo huòzhě shǒujī jiù kěyǐ jièdào zìjǐ xiǎng kàn de shū.\nGuānyú túshūguǎn, kěyǐ zhīdào:',
-              options: [
-                { key: 'A', text: '比较小', py: 'bǐjiào xiǎo' },
-                { key: 'B', text: '有不少中文书', py: 'yǒu bùshǎo Zhōngwén shū' },
-                { key: 'C', text: '书都可以借回家', py: 'shū dōu kěyǐ jiè huí jiā' }
-              ],
+              options: [{ key: 'A', text: '比较小' }, { key: 'B', text: '有不少中文书' }, { key: 'C', text: '书都可以借回家' }],
               answer: 'B',
               vn: 'Thư viện trường tôi rất lớn, có sách bằng nhiều thứ tiếng, sách tiếng Trung là nhiều nhất. Có sách được mượn về nhà, có sách chỉ được đọc trong thư viện. Bây giờ ngày càng nhiều học sinh thích đọc sách điện tử, nên trên trang web của thư viện cũng chuẩn bị nhiều sách điện tử. Học sinh không cần đến thư viện, ở nhà mở máy tính hoặc điện thoại là mượn được sách mình muốn đọc. — Sách tiếng Trung nhiều nhất → B. Thư viện lớn (A sai); có sách chỉ đọc tại chỗ (C sai).'
             },
             {
               n: 24,
               prompt: '★学生可以怎么借电子书？',
-              options: [
-                { key: 'A', text: '去书店借', py: 'qù shūdiàn jiè' },
-                { key: 'B', text: '去图书馆借', py: 'qù túshūguǎn jiè' },
-                { key: 'C', text: '自己在网站上借', py: 'zìjǐ zài wǎngzhàn shang jiè' }
-              ],
+              options: [{ key: 'A', text: '去书店借' }, { key: 'B', text: '去图书馆借' }, { key: 'C', text: '自己在网站上借' }],
               answer: 'C',
-              vn: 'Sách điện tử có trên trang web, ở nhà mở máy tính hoặc điện thoại là mượn được → C.',
-              promptPy: 'Xuésheng kěyǐ zěnme jiè diànzǐshū?'
+              vn: 'Sách điện tử có trên trang web, ở nhà mở máy tính hoặc điện thoại là mượn được → C.'
             }
           ],
           writing: [

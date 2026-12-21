@@ -2684,65 +2684,59 @@ var wbData = {
               n: 11,
               part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)',
               bank: [
-                { key: 'A', text: '我很喜欢这里的环境。', py: 'Wǒ hěn xǐhuan zhèli de huánjìng.' },
-                { key: 'B', text: '好，我马上让小王去买。', py: 'Hǎo, wǒ mǎshàng ràng Xiǎo Wáng qù mǎi.' },
-                { key: 'C', text: '那我去外面再看一会儿书。', py: 'Nà wǒ qù wàimian zài kàn yíhuìr shū.' },
-                { key: 'D', text: '对，我看电视看到两点多才休息。', py: 'Duì, wǒ kàn diànshì kàndào liǎng diǎn duō cái xiūxi.' },
-                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。', py: 'Dāngrán. Wǒmen xiān zuò gōngjiāochē, ránhòu huàn dìtiě.' },
-                { key: 'F', text: '周五到下周一不上班，可以休息休息。', py: 'Zhōuwǔ dào xià zhōuyī bú shàngbān, kěyǐ xiūxi xiūxi.' }
+                { key: 'A', text: '我很喜欢这里的环境。' },
+                { key: 'B', text: '好，我马上让小王去买。' },
+                { key: 'C', text: '那我去外面再看一会儿书。' },
+                { key: 'D', text: '对，我看电视看到两点多才休息。' },
+                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。' },
+                { key: 'F', text: '周五到下周一不上班，可以休息休息。' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '公司里没有白纸了。',
               answer: 'B',
-              vn: 'Công ty hết giấy trắng rồi. — B: Được, tôi bảo Tiểu Vương đi mua ngay.',
-              promptPy: 'Gōngsī lǐ méiyǒu báizhǐ le.'
+              vn: 'Công ty hết giấy trắng rồi. — B: Được, tôi bảo Tiểu Vương đi mua ngay.'
             },
             {
               n: 12,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '这几天大家都忙坏了。',
               answer: 'F',
-              vn: 'Mấy hôm nay mọi người đều bận tối mắt. — F: Từ thứ Sáu đến thứ Hai tuần sau không đi làm, có thể nghỉ ngơi một chút.',
-              promptPy: 'Zhè jǐ tiān dàjiā dōu mánghuài le.'
+              vn: 'Mấy hôm nay mọi người đều bận tối mắt. — F: Từ thứ Sáu đến thứ Hai tuần sau không đi làm, có thể nghỉ ngơi một chút.'
             },
             {
               n: 13,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '我要睡觉了，你关一下灯吧。',
               answer: 'C',
-              vn: 'Tôi đi ngủ đây, bạn tắt đèn giúp nhé. — C: Vậy tôi ra ngoài đọc sách thêm một lúc.',
-              promptPy: 'Wǒ yào shuìjiào le, nǐ guān yíxià dēng ba.'
+              vn: 'Tôi đi ngủ đây, bạn tắt đèn giúp nhé. — C: Vậy tôi ra ngoài đọc sách thêm một lúc.'
             },
             {
               n: 14,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '你觉得咱们搬到这个小区怎么样？',
               answer: 'A',
-              vn: 'Bạn thấy chúng mình chuyển đến khu này thế nào? — A: Tôi rất thích môi trường ở đây.',
-              promptPy: 'Nǐ juéde zánmen bāndào zhège xiǎoqū zěnmeyàng?'
+              vn: 'Bạn thấy chúng mình chuyển đến khu này thế nào? — A: Tôi rất thích môi trường ở đây.'
             },
             {
               n: 15,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '你看起来有点儿累，是不是昨天睡得很晚？',
               answer: 'D',
-              vn: 'Trông bạn hơi mệt, có phải hôm qua ngủ muộn không? — D: Đúng vậy, tôi xem tivi đến hơn hai giờ mới đi nghỉ.',
-              promptPy: 'Nǐ kànqǐlai yǒudiǎnr lèi, shì bu shì zuótiān shuì de hěn wǎn?'
+              vn: 'Trông bạn hơi mệt, có phải hôm qua ngủ muộn không? — D: Đúng vậy, tôi xem tivi đến hơn hai giờ mới đi nghỉ.'
             },
             {
               n: 16,
               part: 'Phần 2 · Chọn từ điền vào chỗ trống (ví dụ: 中间那双（E 鞋）是谁的？)',
               bank: [
-                { key: 'A', text: '需要', py: 'xūyào' },
-                { key: 'B', text: '冰箱', py: 'bīngxiāng' },
-                { key: 'C', text: '听说', py: 'tīngshuō' },
-                { key: 'D', text: '花园', py: 'huāyuán' },
-                { key: 'E', text: '鞋', py: 'xié' },
-                { key: 'F', text: '卫生间', py: 'wèishēngjiān' }
+                { key: 'A', text: '需要' },
+                { key: 'B', text: '冰箱' },
+                { key: 'C', text: '听说' },
+                { key: 'D', text: '花园' },
+                { key: 'E', text: '鞋' },
+                { key: 'F', text: '卫生间' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '（　）你护照丢了，找到了吗？',
-              promptPy: '(　) nǐ hùzhào diū le, zhǎodàole ma?',
               answer: 'C',
               vn: 'Nghe nói bạn mất hộ chiếu, tìm thấy chưa? — 听说: nghe nói.'
             },
@@ -2751,23 +2745,20 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '那边有一个（　），咱们去走走吧。',
               answer: 'D',
-              vn: 'Bên kia có một vườn hoa, chúng mình qua đó đi dạo nhé. — 花园: vườn hoa.',
-              promptPy: 'Nàbiān yǒu yí gè (　), zánmen qù zǒuzou ba.'
+              vn: 'Bên kia có một vườn hoa, chúng mình qua đó đi dạo nhé. — 花园: vườn hoa.'
             },
             {
               n: 18,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '我家离公司太远了，我（　）换个近点儿的小区。',
               answer: 'A',
-              vn: 'Nhà tôi cách công ty xa quá, tôi cần đổi sang khu nào gần hơn. — 需要 + động từ: cần làm gì.',
-              promptPy: 'Wǒ jiā lí gōngsī tài yuǎn le, wǒ (　) huàn gè jìn diǎnr de xiǎoqū.'
+              vn: 'Nhà tôi cách công ty xa quá, tôi cần đổi sang khu nào gần hơn. — 需要 + động từ: cần làm gì.'
             },
             {
               n: 19,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：（　）在哪儿？你知道吗？\nB：知道，在二层，你从这儿上去就能看到。',
               answer: 'F',
-              promptPy: 'A: (　) zài nǎr? Nǐ zhīdào ma?\nB: Zhīdào, zài èr céng, nǐ cóng zhèr shàngqu jiù néng kàndào.',
               vn: 'A: Nhà vệ sinh ở đâu? Bạn biết không?\nB: Biết, ở tầng hai, bạn từ đây đi lên là thấy ngay. — 卫生间: nhà vệ sinh.'
             },
             {
@@ -2775,27 +2766,20 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：妈妈，我回来了，现在又热又渴。\nB：我买了冰激凌，在（　）里，你自己去拿。',
               answer: 'B',
-              promptPy: 'A: Māma, wǒ huílai le, xiànzài yòu rè yòu kě.\nB: Wǒ mǎile bīngjīlíng, zài (　) li, nǐ zìjǐ qù ná.',
               vn: 'A: Mẹ ơi, con về rồi, giờ con vừa nóng vừa khát.\nB: Mẹ mua kem rồi, ở trong tủ lạnh, con tự đi lấy nhé. — 冰箱: tủ lạnh.'
             },
             {
               n: 21,
               part: 'Phần 3 · Đọc đoạn văn, chọn đáp án đúng',
               prompt: '我们小区的环境挺好的，里面还有一个花园，很多人吃完晚饭后都会去那里走一走，休息休息。\n★那个小区：',
-              options: [
-                { key: 'A', text: '不能休息', py: 'bù néng xiūxi' },
-                { key: 'B', text: '环境不错', py: 'huánjìng búcuò' },
-                { key: 'C', text: '旁边有个花园', py: 'pángbiān yǒu gè huāyuán' }
-              ],
+              options: [{ key: 'A', text: '不能休息' }, { key: 'B', text: '环境不错' }, { key: 'C', text: '旁边有个花园' }],
               answer: 'B',
-              vn: 'Môi trường khu chúng tôi khá tốt, bên trong còn có một vườn hoa, nhiều người ăn tối xong đều ra đó đi dạo, nghỉ ngơi. — "环境挺好的" → B. Vườn hoa ở bên trong chứ không phải bên cạnh (C sai).',
-              promptPy: 'Wǒmen xiǎoqū de huánjìng tǐng hǎo de, lǐmian hái yǒu yí gè huāyuán, hěn duō rén chīwán wǎnfàn hòu dōu huì qù nàli zǒu yi zǒu, xiūxi xiūxi.\nNàge xiǎoqū:'
+              vn: 'Môi trường khu chúng tôi khá tốt, bên trong còn có một vườn hoa, nhiều người ăn tối xong đều ra đó đi dạo, nghỉ ngơi. — "环境挺好的" → B. Vườn hoa ở bên trong chứ không phải bên cạnh (C sai).'
             },
             {
               n: 22,
               prompt: '下周就要搬新家了，咱们明天去打扫一下吧。还要再买几个纸箱，你看，这些东西都需要放在箱子里。\n★他们明天要做什么？',
-              promptPy: 'Xià zhōu jiù yào bān xīn jiā le, zánmen míngtiān qù dǎsǎo yíxià ba. Hái yào zài mǎi jǐ gè zhǐxiāng, nǐ kàn, zhèxiē dōngxi dōu xūyào fàng zài xiāngzi li.\nTāmen míngtiān yào zuò shénme?',
-              options: [{ key: 'A', text: '搬家', py: 'bānjiā' }, { key: 'B', text: '拿箱子', py: 'ná xiāngzi' }, { key: 'C', text: '打扫新家', py: 'dǎsǎo xīn jiā' }],
+              options: [{ key: 'A', text: '搬家' }, { key: 'B', text: '拿箱子' }, { key: 'C', text: '打扫新家' }],
               answer: 'C',
               vn: 'Tuần sau là chuyển nhà mới rồi, mai chúng mình đi dọn dẹp một chút nhé. Còn phải mua thêm mấy thùng giấy, bạn xem, chỗ đồ này đều cần cho vào thùng. — Mai đi dọn nhà mới → C. Tuần sau mới chuyển (A sai).'
             },
@@ -2803,22 +2787,16 @@ var wbData = {
               n: 23,
               part: 'Câu 23–24 · Đọc đoạn văn, trả lời hai câu hỏi',
               prompt: '下个星期我就要搬家了，我今天给搬家公司打了一个电话，没想到搬家那么贵。我现在住在四层，新家在十层，搬一个箱子要50块钱。看着我那30多个箱子，我想今天晚上我就在家给朋友们打电话吧。\n★他的新家在几层？',
-              promptPy: 'Xià ge xīngqī wǒ jiù yào bānjiā le, wǒ jīntiān gěi bānjiā gōngsī dǎle yí gè diànhuà, méi xiǎngdào bānjiā nàme guì. Wǒ xiànzài zhù zài sì céng, xīn jiā zài shí céng, bān yí gè xiāngzi yào 50 kuài qián. Kànzhe wǒ nà 30 duō gè xiāngzi, wǒ xiǎng jīntiān wǎnshang wǒ jiù zài jiā gěi péngyoumen dǎ diànhuà ba.\nTā de xīn jiā zài jǐ céng?',
-              options: [{ key: 'A', text: '一层', py: 'yì céng' }, { key: 'B', text: '四层', py: 'sì céng' }, { key: 'C', text: '十层', py: 'shí céng' }],
+              options: [{ key: 'A', text: '一层' }, { key: 'B', text: '四层' }, { key: 'C', text: '十层' }],
               answer: 'C',
               vn: 'Tuần sau tôi chuyển nhà, hôm nay tôi gọi điện cho công ty chuyển nhà, không ngờ chuyển nhà đắt thế. Tôi đang ở tầng bốn, nhà mới ở tầng mười, chuyển một thùng mất 50 tệ. Nhìn hơn 30 thùng đồ của mình, tôi nghĩ tối nay ở nhà gọi điện cho bạn bè thôi. — "新家在十层" → C. Tầng bốn là nhà hiện tại (B sai).'
             },
             {
               n: 24,
               prompt: '★他可能会怎么搬家？',
-              options: [
-                { key: 'A', text: '自己搬家', py: 'zìjǐ bānjiā' },
-                { key: 'B', text: '请朋友帮忙', py: 'qǐng péngyou bāngmáng' },
-                { key: 'C', text: '找搬家公司', py: 'zhǎo bānjiā gōngsī' }
-              ],
+              options: [{ key: 'A', text: '自己搬家' }, { key: 'B', text: '请朋友帮忙' }, { key: 'C', text: '找搬家公司' }],
               answer: 'B',
-              vn: 'Công ty chuyển nhà quá đắt nên anh ấy định "给朋友们打电话" — nhờ bạn bè giúp → B.',
-              promptPy: 'Tā kěnéng huì zěnme bānjiā?'
+              vn: 'Công ty chuyển nhà quá đắt nên anh ấy định "给朋友们打电话" — nhờ bạn bè giúp → B.'
             }
           ],
           writing: [

@@ -2871,40 +2871,36 @@ var wbData = {
               n: 11,
               part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)',
               bank: [
-                { key: 'A', text: '我想在出国前提高我的水平。', py: 'Wǒ xiǎng zài chūguó qián tígāo wǒ de shuǐpíng.' },
-                { key: 'B', text: '好主意。在数学上我帮你，历史上你多帮帮我。', py: 'Hǎo zhǔyi. Zài shùxué shang wǒ bāng nǐ, lìshǐ shang nǐ duō bāngbang wǒ.' },
-                { key: 'C', text: '你把它写在本子上，每天写几遍就记住了。', py: 'Nǐ bǎ tā xiě zài běnzi shang, měitiān xiě jǐ biàn jiù jìzhù le.' },
-                { key: 'D', text: '他现在就在办公室，咱们一起去吧。', py: 'Tā xiànzài jiù zài bàngōngshì, zánmen yìqǐ qù ba.' },
-                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。', py: 'Dāngrán. Wǒmen xiān zuò gōngjiāochē, ránhòu huàn dìtiě.' },
-                { key: 'F', text: '对。我读三年级，她读二年级。', py: 'Duì. Wǒ dú sān niánjí, tā dú èr niánjí.' }
+                { key: 'A', text: '我想在出国前提高我的水平。' },
+                { key: 'B', text: '好主意。在数学上我帮你，历史上你多帮帮我。' },
+                { key: 'C', text: '你把它写在本子上，每天写几遍就记住了。' },
+                { key: 'D', text: '他现在就在办公室，咱们一起去吧。' },
+                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。' },
+                { key: 'F', text: '对。我读三年级，她读二年级。' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '我有几个问题想问李老师，不知道什么时间合适。',
               answer: 'D',
-              vn: 'Tôi có mấy câu hỏi muốn hỏi thầy Lý, không biết lúc nào thì tiện. — D: Bây giờ thầy đang ở văn phòng, chúng mình cùng đi nhé.',
-              promptPy: 'Wǒ yǒu jǐ gè wèntí xiǎng wèn Lǐ lǎoshī, bù zhīdao shénme shíjiān héshì.'
+              vn: 'Tôi có mấy câu hỏi muốn hỏi thầy Lý, không biết lúc nào thì tiện. — D: Bây giờ thầy đang ở văn phòng, chúng mình cùng đi nhé.'
             },
             {
               n: 12,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '你为什么每天用这么多时间学外语？',
               answer: 'A',
-              vn: 'Sao ngày nào bạn cũng dành nhiều thời gian học ngoại ngữ thế? — A: Tôi muốn nâng cao trình độ trước khi ra nước ngoài.',
-              promptPy: 'Nǐ wèishénme měitiān yòng zhème duō shíjiān xué wàiyǔ?'
+              vn: 'Sao ngày nào bạn cũng dành nhiều thời gian học ngoại ngữ thế? — A: Tôi muốn nâng cao trình độ trước khi ra nước ngoài.'
             },
             {
               n: 13,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '你和妹妹在一个学校读书吗？',
               answer: 'F',
-              vn: 'Bạn và em gái học cùng một trường à? — F: Đúng. Tôi học lớp ba, em ấy học lớp hai.',
-              promptPy: 'Nǐ hé mèimei zài yí gè xuéxiào dúshū ma?'
+              vn: 'Bạn và em gái học cùng một trường à? — F: Đúng. Tôi học lớp ba, em ấy học lớp hai.'
             },
             {
               n: 14,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '我总是忘了这个字怎么写。',
-              promptPy: 'Wǒ zǒngshì wàngle zhège zì zěnme xiě.',
               answer: 'C',
               vn: 'Tôi cứ quên mất chữ này viết thế nào. — C: Bạn viết nó vào vở, mỗi ngày viết vài lượt là nhớ thôi.'
             },
@@ -2913,39 +2909,35 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '马上就要考试了，咱们一起复习吧。',
               answer: 'B',
-              vn: 'Sắp thi rồi, chúng mình cùng ôn bài nhé. — B: Ý hay đấy. Môn toán tớ giúp cậu, môn lịch sử cậu giúp tớ nhé.',
-              promptPy: 'Mǎshàng jiù yào kǎoshì le, zánmen yìqǐ fùxí ba.'
+              vn: 'Sắp thi rồi, chúng mình cùng ôn bài nhé. — B: Ý hay đấy. Môn toán tớ giúp cậu, môn lịch sử cậu giúp tớ nhé.'
             },
             {
               n: 16,
               part: 'Phần 2 · Chọn từ điền vào chỗ trống (ví dụ: 中间那双（E 鞋）是谁的？)',
               bank: [
-                { key: 'A', text: '差', py: 'chà' },
-                { key: 'B', text: '要求', py: 'yāoqiú' },
-                { key: 'C', text: '当然', py: 'dāngrán' },
-                { key: 'D', text: '遇到', py: 'yùdào' },
-                { key: 'E', text: '鞋', py: 'xié' },
-                { key: 'F', text: '清楚', py: 'qīngchu' }
+                { key: 'A', text: '差' },
+                { key: 'B', text: '要求' },
+                { key: 'C', text: '当然' },
+                { key: 'D', text: '遇到' },
+                { key: 'E', text: '鞋' },
+                { key: 'F', text: '清楚' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '我昨天在学校门口（　）了以前的体育老师。',
               answer: 'D',
-              vn: 'Hôm qua ở cổng trường tôi gặp thầy dạy thể dục cũ. — 遇到: tình cờ gặp.',
-              promptPy: 'Wǒ zuótiān zài xuéxiào ménkǒu (　) le yǐqián de tǐyù lǎoshī.'
+              vn: 'Hôm qua ở cổng trường tôi gặp thầy dạy thể dục cũ. — 遇到: tình cờ gặp.'
             },
             {
               n: 17,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '他这次考试考得很（　），因为没认真复习。',
               answer: 'A',
-              vn: 'Lần này anh ấy thi rất kém vì không ôn tập nghiêm túc. — 考得很差: thi rất kém.',
-              promptPy: 'Tā zhè cì kǎoshì kǎo de hěn (　), yīnwèi méi rènzhēn fùxí.'
+              vn: 'Lần này anh ấy thi rất kém vì không ôn tập nghiêm túc. — 考得很差: thi rất kém.'
             },
             {
               n: 18,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '我在教室外面，听不（　）老师说什么。',
-              promptPy: 'Wǒ zài jiàoshì wàimian, tīng bu (　) lǎoshī shuō shénme.',
               answer: 'F',
               vn: 'Tôi ở ngoài lớp nên nghe không rõ thầy nói gì. — 听不清楚: nghe không rõ.'
             },
@@ -2954,7 +2946,6 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：你能帮我把这本书还给李老师吗？\nB：（　）可以。',
               answer: 'C',
-              promptPy: 'A: Nǐ néng bāng wǒ bǎ zhè běn shū huán gěi Lǐ lǎoshī ma?\nB: (　) kěyǐ.',
               vn: 'A: Bạn có thể giúp tôi trả cuốn sách này cho thầy Lý không?\nB: Tất nhiên là được. — 当然: đương nhiên.'
             },
             {
@@ -2962,31 +2953,20 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：老师（　）我们明天把错题本拿给他。\nB：我的错题太多了，今天晚上一定写不完。',
               answer: 'B',
-              promptPy: 'A: Lǎoshī (　) wǒmen míngtiān bǎ cuòtíběn ná gěi tā.\nB: Wǒ de cuòtí tài duō le, jīntiān wǎnshang yídìng xiě bu wán.',
               vn: 'A: Thầy yêu cầu ngày mai chúng ta nộp vở chữa lỗi sai cho thầy.\nB: Bài sai của tớ nhiều quá, tối nay chắc chắn viết không xong. — 要求 + người + làm gì: yêu cầu ai làm gì.'
             },
             {
               n: 21,
               part: 'Phần 3 · Đọc đoạn văn, chọn đáp án đúng',
               prompt: '张老师教我们外语。他上课讲得很清楚，还常在休息的时候让我们听音乐，同学们都很喜欢他。\n★关于张老师，可以知道什么？',
-              promptPy: 'Zhāng lǎoshī jiāo wǒmen wàiyǔ. Tā shàngkè jiǎng de hěn qīngchu, hái cháng zài xiūxi de shíhou ràng wǒmen tīng yīnyuè, tóngxuémen dōu hěn xǐhuan tā.\nGuānyú Zhāng lǎoshī, kěyǐ zhīdao shénme?',
-              options: [
-                { key: 'A', text: '他教音乐', py: 'tā jiāo yīnyuè' },
-                { key: 'B', text: '他上课听音乐', py: 'tā shàngkè tīng yīnyuè' },
-                { key: 'C', text: '学生都很喜欢他', py: 'xuésheng dōu hěn xǐhuan tā' }
-              ],
+              options: [{ key: 'A', text: '他教音乐' }, { key: 'B', text: '他上课听音乐' }, { key: 'C', text: '学生都很喜欢他' }],
               answer: 'C',
               vn: 'Thầy Trương dạy chúng tôi ngoại ngữ. Thầy giảng bài rất rõ ràng, giờ nghỉ còn hay cho chúng tôi nghe nhạc, các bạn đều rất thích thầy. — "同学们都很喜欢他" → C. Thầy dạy ngoại ngữ chứ không dạy nhạc (A sai); nghe nhạc vào giờ nghỉ, không phải trong giờ học (B sai).'
             },
             {
               n: 22,
               prompt: '今天有历史课，但是我忘了带历史课本。上课时，我和同学一起看书、做练习，有点儿不方便。下次我一定会记得带。\n★他今天怎么了？',
-              promptPy: 'Jīntiān yǒu lìshǐ kè, dànshì wǒ wàngle dài lìshǐ kèběn. Shàngkè shí, wǒ hé tóngxué yìqǐ kàn shū, zuò liànxí, yǒudiǎnr bù fāngbiàn. Xià cì wǒ yídìng huì jìde dài.\nTā jīntiān zěnme le?',
-              options: [
-                { key: 'A', text: '没带课本', py: 'méi dài kèběn' },
-                { key: 'B', text: '没做练习', py: 'méi zuò liànxí' },
-                { key: 'C', text: '没上历史课', py: 'méi shàng lìshǐ kè' }
-              ],
+              options: [{ key: 'A', text: '没带课本' }, { key: 'B', text: '没做练习' }, { key: 'C', text: '没上历史课' }],
               answer: 'A',
               vn: 'Hôm nay có giờ lịch sử nhưng tôi quên mang sách giáo khoa. Trong giờ học, tôi xem chung sách và làm bài luyện tập với bạn, hơi bất tiện. Lần sau tôi nhất định sẽ nhớ mang. — Quên mang sách → A. Vẫn làm bài và vẫn học giờ lịch sử (B, C sai).'
             },
@@ -2994,26 +2974,16 @@ var wbData = {
               n: 23,
               part: 'Câu 23–24 · Đọc đoạn văn, trả lời hai câu hỏi',
               prompt: '昨天作业里的几个错题我不太明白，想问问李老师。进办公室的时候，李老师正在给别的同学讲题，我站在旁边听了一会儿，发现我想问的句子跟这几个同学一样。李老师讲得很清楚，听完我们都明白了。我把作业本放进书包里，高高兴兴地走出了办公室。\n★他为什么去找李老师？',
-              promptPy: 'Zuótiān zuòyè li de jǐ gè cuòtí wǒ bú tài míngbai, xiǎng wènwen Lǐ lǎoshī. Jìn bàngōngshì de shíhou, Lǐ lǎoshī zhèngzài gěi biéde tóngxué jiǎng tí, wǒ zhàn zài pángbiān tīngle yíhuìr, fāxiàn wǒ xiǎng wèn de jùzi gēn zhè jǐ gè tóngxué yíyàng. Lǐ lǎoshī jiǎng de hěn qīngchu, tīngwán wǒmen dōu míngbai le. Wǒ bǎ zuòyèběn fàngjìn shūbāo li, gāogāoxìngxìng de zǒuchūle bàngōngshì.\nTā wèishénme qù zhǎo Lǐ lǎoshī?',
-              options: [
-                { key: 'A', text: '他想找作业本', py: 'tā xiǎng zhǎo zuòyèběn' },
-                { key: 'B', text: '他有不明白的题', py: 'tā yǒu bù míngbai de tí' },
-                { key: 'C', text: '李老师要给他讲题', py: 'Lǐ lǎoshī yào gěi tā jiǎng tí' }
-              ],
+              options: [{ key: 'A', text: '他想找作业本' }, { key: 'B', text: '他有不明白的题' }, { key: 'C', text: '李老师要给他讲题' }],
               answer: 'B',
               vn: 'Mấy câu làm sai trong bài tập hôm qua tôi không hiểu lắm, muốn hỏi thầy Lý. Lúc vào văn phòng, thầy Lý đang giảng bài cho mấy bạn khác, tôi đứng bên cạnh nghe một lúc thì thấy câu tôi muốn hỏi cũng giống của mấy bạn ấy. Thầy giảng rất rõ, nghe xong chúng tôi đều hiểu. Tôi cất vở bài tập vào cặp, vui vẻ ra khỏi văn phòng. — Có câu không hiểu → B.'
             },
             {
               n: 24,
               prompt: '★关于李老师，可以知道什么？',
-              options: [
-                { key: 'A', text: '在上课', py: 'zài shàngkè' },
-                { key: 'B', text: '在教室里等他', py: 'zài jiàoshì li děng tā' },
-                { key: 'C', text: '在给学生讲题', py: 'zài gěi xuésheng jiǎng tí' }
-              ],
+              options: [{ key: 'A', text: '在上课' }, { key: 'B', text: '在教室里等他' }, { key: 'C', text: '在给学生讲题' }],
               answer: 'C',
-              vn: '"李老师正在给别的同学讲题" — thầy đang giảng bài cho học sinh khác → C. Thầy ở văn phòng, không phải đang lên lớp hay đợi trong lớp (A, B sai).',
-              promptPy: 'Guānyú Lǐ lǎoshī, kěyǐ zhīdao shénme?'
+              vn: '"李老师正在给别的同学讲题" — thầy đang giảng bài cho học sinh khác → C. Thầy ở văn phòng, không phải đang lên lớp hay đợi trong lớp (A, B sai).'
             }
           ],
           writing: [

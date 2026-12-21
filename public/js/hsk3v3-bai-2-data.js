@@ -2867,28 +2867,22 @@ var wbData = {
               n: 11,
               part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)',
               bank: [
-                { key: 'A', text: '别着急，现在是午饭时间，所以有点儿慢。', py: 'Bié zháojí, xiànzài shì wǔfàn shíjiān, suǒyǐ yǒudiǎnr màn.' },
-                {
-                  key: 'B',
-                  text: '没有，但是每个菜都有一张照片，您可以看照片点菜。',
-                  py: 'Méiyǒu, dànshì měi gè cài dōu yǒu yì zhāng zhàopiàn, nín kěyǐ kàn zhàopiàn diǎn cài.'
-                },
-                { key: 'C', text: '没问题，我什么都会做。', py: 'Méi wèntí, wǒ shénme dōu huì zuò.' },
-                { key: 'D', text: '我妈妈做的鸡肉面，谁吃了都说好吃。', py: 'Wǒ māma zuò de jīròu miàn, shéi chīle dōu shuō hǎochī.' },
-                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。', py: 'Dāngrán. Wǒmen xiān zuò gōngjiāochē, ránhòu huàn dìtiě.' },
-                { key: 'F', text: '我家只有筷子，用筷子吃吧。', py: 'Wǒ jiā zhǐyǒu kuàizi, yòng kuàizi chī ba.' }
+                { key: 'A', text: '别着急，现在是午饭时间，所以有点儿慢。' },
+                { key: 'B', text: '没有，但是每个菜都有一张照片，您可以看照片点菜。' },
+                { key: 'C', text: '没问题，我什么都会做。' },
+                { key: 'D', text: '我妈妈做的鸡肉面，谁吃了都说好吃。' },
+                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。' },
+                { key: 'F', text: '我家只有筷子，用筷子吃吧。' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '我们用什么吃蛋糕？',
               answer: 'F',
-              vn: 'Chúng ta ăn bánh bằng gì? — F: Nhà tôi chỉ có đũa, ăn bằng đũa nhé.',
-              promptPy: 'Wǒmen yòng shénme chī dàngāo?'
+              vn: 'Chúng ta ăn bánh bằng gì? — F: Nhà tôi chỉ có đũa, ăn bằng đũa nhé.'
             },
             {
               n: 12,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '你吃过的最好吃的菜是什么？',
-              promptPy: 'Nǐ chīguo de zuì hǎochī de cài shì shénme?',
               answer: 'D',
               vn: 'Món ngon nhất bạn từng ăn là món gì? — D: Mì gà mẹ tôi nấu, ai ăn cũng khen ngon.'
             },
@@ -2897,14 +2891,12 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '外卖怎么还没送到？',
               answer: 'A',
-              vn: 'Sao đồ ăn đặt vẫn chưa giao tới? — A: Đừng sốt ruột, bây giờ là giờ ăn trưa nên hơi chậm.',
-              promptPy: 'Wàimài zěnme hái méi sòngdào?'
+              vn: 'Sao đồ ăn đặt vẫn chưa giao tới? — A: Đừng sốt ruột, bây giờ là giờ ăn trưa nên hơi chậm.'
             },
             {
               n: 14,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '你可以教我做中国菜吗？',
-              promptPy: 'Nǐ kěyǐ jiāo wǒ zuò Zhōngguó cài ma?',
               answer: 'C',
               vn: 'Bạn dạy tôi nấu món Trung Quốc được không? — C: Không vấn đề gì, món gì tôi cũng biết nấu.'
             },
@@ -2912,7 +2904,6 @@ var wbData = {
               n: 15,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '服务员，请问有英文（Yīngwén, English）菜单吗？',
-              promptPy: 'Fúwùyuán, qǐngwèn yǒu Yīngwén càidān ma?',
               answer: 'B',
               vn: 'Anh ơi, cho hỏi có thực đơn tiếng Anh không? — B: Không có, nhưng món nào cũng có ảnh, anh có thể xem ảnh để gọi món.'
             },
@@ -2920,32 +2911,29 @@ var wbData = {
               n: 16,
               part: 'Phần 2 · Chọn từ điền vào chỗ trống (ví dụ: 中间那双（E 鞋）是谁的？)',
               bank: [
-                { key: 'A', text: '好久', py: 'hǎojiǔ' },
-                { key: 'B', text: '尝', py: 'cháng' },
-                { key: 'C', text: '记', py: 'jì' },
-                { key: 'D', text: '马上', py: 'mǎshàng' },
-                { key: 'E', text: '鞋', py: 'xié' },
-                { key: 'F', text: '简单', py: 'jiǎndān' }
+                { key: 'A', text: '好久' },
+                { key: 'B', text: '尝' },
+                { key: 'C', text: '记' },
+                { key: 'D', text: '马上' },
+                { key: 'E', text: '鞋' },
+                { key: 'F', text: '简单' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '蛋糕已经卖完了，您可以（　）一下我们的面包。',
               answer: 'B',
-              vn: 'Bánh kem đã bán hết rồi, anh có thể nếm thử bánh mì của chúng tôi. — 尝一下: nếm thử.',
-              promptPy: 'Dàngāo yǐjīng màiwán le, nín kěyǐ (　) yíxià wǒmen de miànbāo.'
+              vn: 'Bánh kem đã bán hết rồi, anh có thể nếm thử bánh mì của chúng tôi. — 尝一下: nếm thử.'
             },
             {
               n: 17,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '今天的服务员很热情，但是我没（　）住她的名字。',
               answer: 'C',
-              vn: 'Cô phục vụ hôm nay rất nhiệt tình, nhưng tôi không nhớ được tên cô ấy. — 记住: nhớ được, nhớ kỹ.',
-              promptPy: 'Jīntiān de fúwùyuán hěn rèqíng, dànshì wǒ méi (　) zhù tā de míngzi.'
+              vn: 'Cô phục vụ hôm nay rất nhiệt tình, nhưng tôi không nhớ được tên cô ấy. — 记住: nhớ được, nhớ kỹ.'
             },
             {
               n: 18,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '用筷子吃面条儿很（　），我来教你吧。',
-              promptPy: 'Yòng kuàizi chī miàntiáor hěn (　), wǒ lái jiāo nǐ ba.',
               answer: 'F',
               vn: 'Ăn mì bằng đũa rất đơn giản, để tôi dạy bạn. — 很简单: rất đơn giản.'
             },
@@ -2954,35 +2942,27 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：我们（　）没一起吃饭了，明天你有时间吗？\nB：好啊，明天中午怎么样？',
               answer: 'A',
-              vn: 'A: Lâu lắm rồi chúng mình chưa ăn cơm cùng nhau, mai bạn có rảnh không?\nB: Được đấy, trưa mai nhé? — 好久没…了: lâu lắm rồi không…',
-              promptPy: 'A: Wǒmen (　) méi yìqǐ chīfàn le, míngtiān nǐ yǒu shíjiān ma?\nB: Hǎo a, míngtiān zhōngwǔ zěnmeyàng?'
+              vn: 'A: Lâu lắm rồi chúng mình chưa ăn cơm cùng nhau, mai bạn có rảnh không?\nB: Được đấy, trưa mai nhé? — 好久没…了: lâu lắm rồi không…'
             },
             {
               n: 20,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：你饿不饿？我（　）去给你做晚饭。\nB：不用做，我吃完晚饭了。',
               answer: 'D',
-              vn: 'A: Con có đói không? Mẹ đi nấu cơm tối cho con ngay.\nB: Không cần nấu đâu, con ăn tối rồi. — 马上: ngay lập tức.',
-              promptPy: 'A: Nǐ è bu è? Wǒ (　) qù gěi nǐ zuò wǎnfàn.\nB: Búyòng zuò, wǒ chīwán wǎnfàn le.'
+              vn: 'A: Con có đói không? Mẹ đi nấu cơm tối cho con ngay.\nB: Không cần nấu đâu, con ăn tối rồi. — 马上: ngay lập tức.'
             },
             {
               n: 21,
               part: 'Phần 3 · Đọc đoạn văn, chọn đáp án đúng',
               prompt: '学校门口新开了一家饭馆，同学们说那里的菜又好吃又便宜，我明天中午想去尝一尝。\n★他想什么时候去那家饭馆？',
-              promptPy: 'Xuéxiào ménkǒu xīn kāile yì jiā fànguǎn, tóngxuémen shuō nàli de cài yòu hǎochī yòu piányi, wǒ míngtiān zhōngwǔ xiǎng qù cháng yi cháng.\nTā xiǎng shénme shíhou qù nà jiā fànguǎn?',
-              options: [{ key: 'A', text: '马上', py: 'mǎshàng' }, { key: 'B', text: '今天', py: 'jīntiān' }, { key: 'C', text: '明天中午', py: 'míngtiān zhōngwǔ' }],
+              options: [{ key: 'A', text: '马上' }, { key: 'B', text: '今天' }, { key: 'C', text: '明天中午' }],
               answer: 'C',
               vn: 'Trước cổng trường mới mở một quán ăn, các bạn nói món ở đó vừa ngon vừa rẻ, trưa mai tôi muốn đến ăn thử. — "我明天中午想去尝一尝" → C.'
             },
             {
               n: 22,
               prompt: '我爱吃中国菜，但是我不会用筷子。李老师让我下课后去他家吃饭，他要教我用筷子，我太高兴了。\n★他高兴是因为：',
-              promptPy: 'Wǒ ài chī Zhōngguó cài, dànshì wǒ bú huì yòng kuàizi. Lǐ lǎoshī ràng wǒ xià kè hòu qù tā jiā chīfàn, tā yào jiāo wǒ yòng kuàizi, wǒ tài gāoxìng le.\nTā gāoxìng shì yīnwèi:',
-              options: [
-                { key: 'A', text: '学做中国菜', py: 'xué zuò Zhōngguó cài' },
-                { key: 'B', text: '去饭馆吃饭', py: 'qù fànguǎn chīfàn' },
-                { key: 'C', text: '老师教他用筷子', py: 'lǎoshī jiào tā yòng kuàizi' }
-              ],
+              options: [{ key: 'A', text: '学做中国菜' }, { key: 'B', text: '去饭馆吃饭' }, { key: 'C', text: '老师教他用筷子' }],
               answer: 'C',
               vn: 'Tôi thích ăn món Trung Quốc nhưng không biết dùng đũa. Thầy Lý bảo tan học đến nhà thầy ăn cơm, thầy sẽ dạy tôi dùng đũa, tôi vui quá. — Vui vì thầy dạy dùng đũa → C. Đến nhà thầy chứ không phải quán ăn (B sai).'
             },
@@ -2990,26 +2970,16 @@ var wbData = {
               n: 23,
               part: 'Câu 23–24 · Đọc đoạn văn, trả lời hai câu hỏi',
               prompt: '今天天气非常热，我和小王又渴又累，看到一家冰激凌店就走进去了。服务员介绍了几个卖得很好的冰激凌，我买了水果冰激凌，但是小王不知道选什么。服务员对他说：“您尝一尝绿茶冰激凌，谁吃了都说好吃。”\n★小王：',
-              promptPy: 'Jīntiān tiānqì fēicháng rè, wǒ hé Xiǎo Wáng yòu kě yòu lèi, kàndào yì jiā bīngjīlíng diàn jiù zǒu jìnqu le. Fúwùyuán jièshàole jǐ gè mài de hěn hǎo de bīngjīlíng, wǒ mǎile shuǐguǒ bīngjīlíng, dànshì Xiǎo Wáng bù zhīdào xuǎn shénme. Fúwùyuán duì tā shuō: “Nín cháng yi cháng lǜchá bīngjīlíng, shéi chīle dōu shuō hǎochī.”\nXiǎo Wáng:',
-              options: [
-                { key: 'A', text: '想吃水果', py: 'xiǎng chī shuǐguǒ' },
-                { key: 'B', text: '不知道选什么', py: 'bù zhīdao xuǎn shénme' },
-                { key: 'C', text: '想吃绿茶冰激凌', py: 'xiǎng chī lǜchá bīngjīlíng' }
-              ],
+              options: [{ key: 'A', text: '想吃水果' }, { key: 'B', text: '不知道选什么' }, { key: 'C', text: '想吃绿茶冰激凌' }],
               answer: 'B',
               vn: 'Hôm nay trời rất nóng, tôi và Tiểu Vương vừa khát vừa mệt, thấy một tiệm kem liền đi vào. Nhân viên giới thiệu mấy loại kem bán chạy, tôi mua kem hoa quả, nhưng Tiểu Vương không biết chọn gì. Nhân viên nói với cậu ấy: "Anh ăn thử kem trà xanh đi, ai ăn cũng khen ngon." — "小王不知道选什么" → B.'
             },
             {
               n: 24,
               prompt: '★服务员为什么让小王尝尝绿茶冰激凌？',
-              options: [
-                { key: 'A', text: '只有这个', py: 'zhǐyǒu zhège' },
-                { key: 'B', text: '很多人都说好吃', py: 'hěn duō rén dōu shuō hǎochī' },
-                { key: 'C', text: '小王不爱吃水果', py: 'Xiǎo Wáng bú ài chī shuǐguǒ' }
-              ],
+              options: [{ key: 'A', text: '只有这个' }, { key: 'B', text: '很多人都说好吃' }, { key: 'C', text: '小王不爱吃水果' }],
               answer: 'B',
-              vn: '"谁吃了都说好吃" — ai ăn cũng khen ngon → B. Tiệm có nhiều loại kem (A sai).',
-              promptPy: 'Fúwùyuán wèishénme ràng Xiǎo Wáng chángchang lǜchá bīngjīlíng?'
+              vn: '"谁吃了都说好吃" — ai ăn cũng khen ngon → B. Tiệm có nhiều loại kem (A sai).'
             }
           ],
           writing: [

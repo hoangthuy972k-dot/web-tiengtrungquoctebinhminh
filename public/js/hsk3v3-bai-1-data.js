@@ -2788,16 +2788,15 @@ var wbData = {
               n: 11,
               part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)',
               bank: [
-                { key: 'A', text: '我们身高都是一米七，但是她比我瘦。', py: 'Wǒmen shēngāo dōu shì yì mǐ qī, dànshì tā bǐ wǒ shòu.' },
-                { key: 'B', text: '别着急，我去服务台问问，会找到的。', py: 'Bié zháojí, wǒ qù fúwùtái wènwen, huì zhǎodào de.' },
-                { key: 'C', text: '左边第二个。他跟我长得不像。', py: 'Zuǒbian dì-èr gè. Tā gēn wǒ zhǎng de bú xiàng.' },
-                { key: 'D', text: '那是我妹妹，我带她来的。', py: 'Nà shì wǒ mèimei, wǒ dài tā lái de.' },
-                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。', py: 'Dāngrán. Wǒmen xiān zuò gōngjiāochē, ránhòu huàn dìtiě.' },
-                { key: 'F', text: '不客气，我可以看一下您的护照吗？', py: 'Bú kèqi, wǒ kěyǐ kàn yíxià nín de hùzhào ma?' }
+                { key: 'A', text: '我们身高都是一米七，但是她比我瘦。' },
+                { key: 'B', text: '别着急，我去服务台问问，会找到的。' },
+                { key: 'C', text: '左边第二个。他跟我长得不像。' },
+                { key: 'D', text: '那是我妹妹，我带她来的。' },
+                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。' },
+                { key: 'F', text: '不客气，我可以看一下您的护照吗？' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '那是谁？我怎么没有见过她？',
-              promptPy: 'Nà shì shéi? Wǒ zěnme méiyǒu jiànguo tā?',
               answer: 'D',
               vn: 'Đó là ai vậy? Sao tôi chưa gặp cô ấy bao giờ? — D: Đó là em gái tôi, tôi dẫn em ấy đến.'
             },
@@ -2805,7 +2804,6 @@ var wbData = {
               n: 12,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '照片上哪个是你哥哥？我没找到。',
-              promptPy: 'Zhàopiàn shang nǎge shì nǐ gēge? Wǒ méi zhǎodào.',
               answer: 'C',
               vn: 'Trên ảnh người nào là anh trai bạn? Tôi không tìm thấy. — C: Người thứ hai bên trái. Anh ấy trông không giống tôi.'
             },
@@ -2813,7 +2811,6 @@ var wbData = {
               n: 13,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '谢谢您，这就是我的箱子。',
-              promptPy: 'Xièxie nín, zhè jiù shì wǒ de xiāngzi.',
               answer: 'F',
               vn: 'Cảm ơn anh, đây chính là vali của tôi. — F: Không có gì, tôi có thể xem hộ chiếu của chị một chút không?'
             },
@@ -2822,14 +2819,12 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '她看起来好像比你高一些。',
               answer: 'A',
-              vn: 'Trông cô ấy hình như cao hơn bạn một chút. — A: Chúng tôi đều cao 1 mét 70, nhưng cô ấy gầy hơn tôi.',
-              promptPy: 'Tā kànqǐlai hǎoxiàng bǐ nǐ gāo yìxiē.'
+              vn: 'Trông cô ấy hình như cao hơn bạn một chút. — A: Chúng tôi đều cao 1 mét 70, nhưng cô ấy gầy hơn tôi.'
             },
             {
               n: 15,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '我的箱子不见了，里面有很多重要的东西。',
-              promptPy: 'Wǒ de xiāngzi bú jiàn le, lǐmiàn yǒu hěn duō zhòngyào de dōngxi.',
               answer: 'B',
               vn: 'Vali của tôi không thấy đâu nữa, bên trong có nhiều đồ quan trọng. — B: Đừng lo, tôi ra quầy dịch vụ hỏi thử, sẽ tìm được thôi.'
             },
@@ -2837,24 +2832,22 @@ var wbData = {
               n: 16,
               part: 'Phần 2 · Chọn từ điền vào chỗ trống (ví dụ: 中间那双（E 鞋）是谁的？)',
               bank: [
-                { key: 'A', text: '像', py: 'xiàng' },
-                { key: 'B', text: '以为', py: 'yǐwéi' },
-                { key: 'C', text: '重要', py: 'zhòngyào' },
-                { key: 'D', text: '帮助', py: 'bāngzhù' },
-                { key: 'E', text: '鞋', py: 'xié' },
-                { key: 'F', text: '应该', py: 'yīnggāi' }
+                { key: 'A', text: '像' },
+                { key: 'B', text: '以为' },
+                { key: 'C', text: '重要' },
+                { key: 'D', text: '帮助' },
+                { key: 'E', text: '鞋' },
+                { key: 'F', text: '应该' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '我的手机在国外不能用，你有（　）的事情可以给我妈妈打电话。',
               answer: 'C',
-              promptPy: 'Wǒ de shǒujī zài guówài bù néng yòng, nǐ yǒu (　) de shìqing kěyǐ gěi wǒ māma dǎ diànhuà.',
               vn: 'Điện thoại của tôi ở nước ngoài không dùng được, có việc quan trọng thì bạn gọi cho mẹ tôi nhé. — 重要的事情: việc quan trọng.'
             },
             {
               n: 17,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '箱子就放在这里吧，谢谢你们的（　）。',
-              promptPy: 'Xiāngzi jiù fàng zài zhèlǐ ba, xièxie nǐmen de (　).',
               answer: 'D',
               vn: 'Cứ để vali ở đây nhé, cảm ơn các bạn đã giúp đỡ. — 谢谢你们的帮助: cảm ơn sự giúp đỡ của các bạn.'
             },
@@ -2863,15 +2856,13 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '别着急，你的箱子（　）可以找到。',
               answer: 'F',
-              vn: 'Đừng lo, vali của bạn chắc là tìm được thôi. — 应该: chắc là, hẳn là (đoán).',
-              promptPy: 'Bié zháojí, nǐ de xiāngzi (　) kěyǐ zhǎodào.'
+              vn: 'Đừng lo, vali của bạn chắc là tìm được thôi. — 应该: chắc là, hẳn là (đoán).'
             },
             {
               n: 19,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：这是我爱人的弟弟，叫刘东，在电脑公司工作。\nB：他们长得很（　）。',
               answer: 'A',
-              promptPy: 'A: Zhè shì wǒ àiren de dìdi, jiào Liú Dōng, zài diànnǎo gōngsī gōngzuò.\nB: Tāmen zhǎng de hěn (　).',
               vn: 'A: Đây là em trai của vợ tôi, tên là Lưu Đông, làm ở công ty máy tính.\nB: Hai người trông rất giống nhau. — 长得很像: trông rất giống.'
             },
             {
@@ -2879,31 +2870,20 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：你怎么这么高兴？\nB：我（　）钱包丢了，但是在书包里找到了。',
               answer: 'B',
-              promptPy: 'A: Nǐ zěnme zhème gāoxìng?\nB: Wǒ (　) qiánbāo diū le, dànshì zài shūbāo li zhǎodào le.',
               vn: 'A: Sao bạn vui thế?\nB: Tôi cứ tưởng mất ví rồi, nhưng lại tìm thấy trong cặp sách. — 以为: cứ tưởng (mà thật ra không phải).'
             },
             {
               n: 21,
               part: 'Phần 3 · Đọc đoạn văn, chọn đáp án đúng',
               prompt: '照片上的人个子不高，穿着一件红色的上衣，头发很长也很黑。我好像在哪儿见过她。\n★照片上的人：',
-              promptPy: 'Zhàopiàn shang de rén gèzi bù gāo, chuānzhe yí jiàn hóngsè de shàngyī, tóufa hěn cháng yě hěn hēi. Wǒ hǎoxiàng zài nǎr jiànguo tā.\nZhàopiàn shang de rén:',
-              options: [
-                { key: 'A', text: '个子很高', py: 'gèzi hěn gāo' },
-                { key: 'B', text: '长得很黑', py: 'zhǎng de hěn hēi' },
-                { key: 'C', text: '他好像见过', py: 'tā hǎoxiàng jiànguo' }
-              ],
+              options: [{ key: 'A', text: '个子很高' }, { key: 'B', text: '长得很黑' }, { key: 'C', text: '他好像见过' }],
               answer: 'C',
               vn: 'Người trong ảnh không cao, mặc một chiếc áo đỏ, tóc dài và đen. Hình như tôi đã gặp cô ấy ở đâu rồi. — "我好像在哪儿见过她" → C. Tóc đen chứ không phải da đen (B sai), người không cao (A sai).'
             },
             {
               n: 22,
               prompt: '李先生以为护照不见了，着急地找了很长时间。没想到妻子一回家就帮他找到了，他忘了护照在箱子里了。\n★关于李先生，可以知道什么？',
-              promptPy: 'Lǐ xiānsheng yǐwéi hùzhào bú jiàn le, zháojí de zhǎole hěn cháng shíjiān. Méi xiǎngdào qīzi yì huí jiā jiù bāng tā zhǎodào le, tā wàngle hùzhào zài xiāngzi li le.\nGuānyú Lǐ xiānsheng, kěyǐ zhīdào shénme?',
-              options: [
-                { key: 'A', text: '护照在妻子那儿', py: 'hùzhào zài qīzi nàr' },
-                { key: 'B', text: '他的东西找到了', py: 'tā de dōngxi zhǎodào le' },
-                { key: 'C', text: '他的行李箱丢了', py: 'tā de xínglixiāng diū le' }
-              ],
+              options: [{ key: 'A', text: '护照在妻子那儿' }, { key: 'B', text: '他的东西找到了' }, { key: 'C', text: '他的行李箱丢了' }],
               answer: 'B',
               vn: 'Ông Lý tưởng hộ chiếu bị mất, cuống quýt tìm rất lâu. Không ngờ vợ vừa về nhà đã tìm giúp được, ông quên là hộ chiếu ở trong vali. — Hộ chiếu đã tìm thấy → B.'
             },
@@ -2911,24 +2891,14 @@ var wbData = {
               n: 23,
               part: 'Câu 23–24 · Đọc đoạn văn, trả lời hai câu hỏi',
               prompt: '你们看，照片里那个短头发的男孩儿就是我，我站在中间。我左边是一个头发很长的年轻女孩儿，她穿着黑色的上衣、红色的裤子，正在看书；我右边是一个个子很高的男孩儿，他穿着白色的上衣，手里拿着一个大包，看起来有点儿不高兴。\n★关于照片，可以知道什么？',
-              promptPy: 'Nǐmen kàn, zhàopiàn li nàge duǎn tóufa de nánháir jiù shì wǒ, wǒ zhàn zài zhōngjiān. Wǒ zuǒbian shì yí gè tóufa hěn cháng de niánqīng nǚháir, tā chuānzhe hēisè de shàngyī, hóngsè de kùzi, zhèngzài kàn shū; wǒ yòubian shì yí gè gèzi hěn gāo de nánháir, tā chuānzhe báisè de shàngyī, shǒu li názhe yí gè dà bāo, kàn qǐlai yǒudiǎnr bù gāoxìng.\nGuānyú zhàopiàn, kěyǐ zhīdào shénme?',
-              options: [
-                { key: 'A', text: '照片里有四个人', py: 'zhàopiàn li yǒu sì gè rén' },
-                { key: 'B', text: '女孩儿穿着红裤子', py: 'nǚháir chuānzhe hóng kùzi' },
-                { key: 'C', text: '男孩儿的个子不高', py: 'nánháir de gèzi bù gāo' }
-              ],
+              options: [{ key: 'A', text: '照片里有四个人' }, { key: 'B', text: '女孩儿穿着红裤子' }, { key: 'C', text: '男孩儿的个子不高' }],
               answer: 'B',
               vn: 'Các bạn xem, cậu bé tóc ngắn trong ảnh chính là tôi, tôi đứng ở giữa. Bên trái tôi là một cô gái trẻ tóc rất dài, mặc áo đen, quần đỏ, đang đọc sách; bên phải tôi là một cậu con trai rất cao, mặc áo trắng, tay cầm một chiếc túi to, trông hơi không vui. — Cô gái mặc quần đỏ → B. Trong ảnh có ba người (A sai).'
             },
             {
               n: 24,
               prompt: '★关于他右边的男孩儿，可以知道什么？',
-              promptPy: 'Guānyú tā yòubian de nánháir, kěyǐ zhīdào shénme?',
-              options: [
-                { key: 'A', text: '头发很短', py: 'tóufa hěn duǎn' },
-                { key: 'B', text: '站在中间', py: 'zhàn zài zhōngjiān' },
-                { key: 'C', text: '拿着一个大包', py: 'názhe yí gè dà bāo' }
-              ],
+              options: [{ key: 'A', text: '头发很短' }, { key: 'B', text: '站在中间' }, { key: 'C', text: '拿着一个大包' }],
               answer: 'C',
               vn: 'Cậu con trai bên phải "手里拿着一个大包" — tay cầm một chiếc túi to → C. Tóc ngắn và đứng giữa là người kể (A, B sai).'
             }

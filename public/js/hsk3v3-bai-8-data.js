@@ -2870,32 +2870,29 @@ var wbData = {
               n: 11,
               part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)',
               bank: [
-                { key: 'A', text: '我知道，咱们两点半以前走就行。', py: 'Wǒ zhīdao, zánmen liǎng diǎn bàn yǐqián zǒu jiù xíng.' },
-                { key: 'B', text: '好的，我少吃一点儿。', py: 'Hǎo de, wǒ shǎo chī yìdiǎnr.' },
-                { key: 'C', text: '她们都喜欢这么说，因为关心我们。', py: 'Tāmen dōu xǐhuan zhème shuō, yīnwèi guānxīn wǒmen.' },
-                { key: 'D', text: '我记住了，我一定不会吃错的。', py: 'Wǒ jìzhù le, wǒ yídìng bú huì chī cuò de.' },
-                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。', py: 'Dāngrán. Wǒmen xiān zuò gōngjiāochē, ránhòu huàn dìtiě.' },
-                { key: 'F', text: '有个好的习惯，身体一定会越来越好的。', py: 'Yǒu gè hǎo de xíguàn, shēntǐ yídìng huì yuèláiyuè hǎo de.' }
+                { key: 'A', text: '我知道，咱们两点半以前走就行。' },
+                { key: 'B', text: '好的，我少吃一点儿。' },
+                { key: 'C', text: '她们都喜欢这么说，因为关心我们。' },
+                { key: 'D', text: '我记住了，我一定不会吃错的。' },
+                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。' },
+                { key: 'F', text: '有个好的习惯，身体一定会越来越好的。' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '你不能再吃冰激凌了，吃多了会不舒服。',
               answer: 'B',
-              vn: 'Con không được ăn kem nữa, ăn nhiều sẽ khó chịu đấy. — B: Vâng, con ăn ít thôi.',
-              promptPy: 'Nǐ bù néng zài chī bīngjīlíng le, chī duō le huì bù shūfu.'
+              vn: 'Con không được ăn kem nữa, ăn nhiều sẽ khó chịu đấy. — B: Vâng, con ăn ít thôi.'
             },
             {
               n: 12,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '明天下午三点要去医院做检查。',
               answer: 'A',
-              vn: '3 giờ chiều mai phải đến bệnh viện kiểm tra. — A: Tôi biết, chúng ta đi trước 2 giờ rưỡi là được.',
-              promptPy: 'Míngtiān xiàwǔ sān diǎn yào qù yīyuàn zuò jiǎnchá.'
+              vn: '3 giờ chiều mai phải đến bệnh viện kiểm tra. — A: Tôi biết, chúng ta đi trước 2 giờ rưỡi là được.'
             },
             {
               n: 13,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '我差不多运动了半年，现在健康多了。',
-              promptPy: 'Wǒ chàbuduō yùndòngle bàn nián, xiànzài jiànkāng duō le.',
               answer: 'F',
               vn: 'Tôi tập thể dục được gần nửa năm, giờ khỏe hơn nhiều rồi. — F: Có thói quen tốt thì sức khỏe nhất định sẽ ngày càng tốt.'
             },
@@ -2904,14 +2901,12 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '这种药饭前吃，那种药饭后吃。',
               answer: 'D',
-              vn: 'Thuốc này uống trước bữa ăn, thuốc kia uống sau bữa ăn. — D: Tôi nhớ rồi, nhất định tôi sẽ không uống nhầm.',
-              promptPy: 'Zhè zhǒng yào fàn qián chī, nà zhǒng yào fàn hòu chī.'
+              vn: 'Thuốc này uống trước bữa ăn, thuốc kia uống sau bữa ăn. — D: Tôi nhớ rồi, nhất định tôi sẽ không uống nhầm.'
             },
             {
               n: 15,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '我妈妈常说，多吃饭身体才能健康。',
-              promptPy: 'Wǒ māma cháng shuō, duō chī fàn shēntǐ cái néng jiànkāng.',
               answer: 'C',
               vn: 'Mẹ tôi hay nói, ăn nhiều thì mới khỏe được. — C: Các mẹ đều thích nói vậy, vì quan tâm đến chúng ta.'
             },
@@ -2919,73 +2914,58 @@ var wbData = {
               n: 16,
               part: 'Phần 2 · Chọn từ điền vào chỗ trống (ví dụ: 中间那双（E 鞋）是谁的？)',
               bank: [
-                { key: 'A', text: '其他', py: 'qítā' },
-                { key: 'B', text: '常', py: 'cháng' },
-                { key: 'C', text: '注意', py: 'zhùyì' },
-                { key: 'D', text: '心里', py: 'xīnli' },
-                { key: 'E', text: '鞋', py: 'xié' },
-                { key: 'F', text: '担心', py: 'dānxīn' }
+                { key: 'A', text: '其他' },
+                { key: 'B', text: '常' },
+                { key: 'C', text: '注意' },
+                { key: 'D', text: '心里' },
+                { key: 'E', text: '鞋' },
+                { key: 'F', text: '担心' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '医生说吃药的时候要（　）时间和方法。',
               answer: 'C',
-              vn: 'Bác sĩ nói khi uống thuốc phải chú ý thời gian và cách uống. — 注意: chú ý.',
-              promptPy: 'Yīshēng shuō chī yào de shíhou yào (　) shíjiān hé fāngfǎ.'
+              vn: 'Bác sĩ nói khi uống thuốc phải chú ý thời gian và cách uống. — 注意: chú ý.'
             },
             {
               n: 17,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '你别（　），我没事，睡一觉就好了。',
               answer: 'F',
-              vn: 'Bạn đừng lo, tôi không sao, ngủ một giấc là khỏe thôi. — 别担心: đừng lo.',
-              promptPy: 'Nǐ bié (　), wǒ méishì, shuì yì jiào jiù hǎo le.'
+              vn: 'Bạn đừng lo, tôi không sao, ngủ một giấc là khỏe thôi. — 别担心: đừng lo.'
             },
             {
               n: 18,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '虽然她没说，但我知道她（　）一定很难过。',
               answer: 'D',
-              vn: 'Tuy cô ấy không nói, nhưng tôi biết trong lòng cô ấy chắc chắn rất buồn. — 心里: trong lòng.',
-              promptPy: 'Suīrán tā méi shuō, dàn wǒ zhīdao tā (　) yídìng hěn nánguò.'
+              vn: 'Tuy cô ấy không nói, nhưng tôi biết trong lòng cô ấy chắc chắn rất buồn. — 心里: trong lòng.'
             },
             {
               n: 19,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：我发现你（　）来体育馆跑步。\nB：对，我每天下课以后都来跑一个小时步。',
               answer: 'B',
-              vn: 'A: Tôi thấy bạn hay đến nhà thi đấu chạy bộ.\nB: Đúng, ngày nào tan học tôi cũng đến chạy một tiếng. — 常: thường, hay.',
-              promptPy: 'A: Wǒ fāxiàn nǐ (　) lái tǐyùguǎn pǎobù.\nB: Duì, wǒ měitiān xiàkè yǐhòu dōu lái pǎo yí gè xiǎoshí bù.'
+              vn: 'A: Tôi thấy bạn hay đến nhà thi đấu chạy bộ.\nB: Đúng, ngày nào tan học tôi cũng đến chạy một tiếng. — 常: thường, hay.'
             },
             {
               n: 20,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：除了羽毛球以外，你还喜欢（　）运动吗？\nB：我什么运动都喜欢。',
               answer: 'A',
-              vn: 'A: Ngoài cầu lông ra, bạn còn thích môn thể thao nào khác không?\nB: Môn nào tôi cũng thích. — 其他: khác.',
-              promptPy: 'A: Chúle yǔmáoqiú yǐwài, nǐ hái xǐhuan (　) yùndòng ma?\nB: Wǒ shénme yùndòng dōu xǐhuan.'
+              vn: 'A: Ngoài cầu lông ra, bạn còn thích môn thể thao nào khác không?\nB: Môn nào tôi cũng thích. — 其他: khác.'
             },
             {
               n: 21,
               part: 'Phần 3 · Đọc đoạn văn, chọn đáp án đúng',
               prompt: '前几天妈妈发烧了，这几天她头疼，也没睡好。今天早上妈妈去医院了，医生给她开了药，让她多休息。\n★妈妈为什么去医院？',
-              promptPy: 'Qián jǐ tiān māma fāshāo le, zhè jǐ tiān tā tóuténg, yě méi shuìhǎo. Jīntiān zǎoshang māma qù yīyuàn le, yīshēng gěi tā kāile yào, ràng tā duō xiūxi.\nMāma wèishénme qù yīyuàn?',
-              options: [
-                { key: 'A', text: '一直不舒服', py: 'yìzhí bù shūfu' },
-                { key: 'B', text: '孩子生病了', py: 'háizi shēngbìng le' },
-                { key: 'C', text: '今天发烧了', py: 'jīntiān fāshāo le' }
-              ],
+              options: [{ key: 'A', text: '一直不舒服' }, { key: 'B', text: '孩子生病了' }, { key: 'C', text: '今天发烧了' }],
               answer: 'A',
               vn: 'Mấy hôm trước mẹ bị sốt, mấy hôm nay mẹ đau đầu, ngủ cũng không ngon. Sáng nay mẹ đi bệnh viện, bác sĩ kê thuốc cho mẹ, dặn mẹ nghỉ ngơi nhiều. — Mấy ngày liền không khỏe → A. Mẹ sốt từ mấy hôm trước chứ không phải hôm nay (C sai).'
             },
             {
               n: 22,
               prompt: '张先生感冒以后没有去医院，他吃了两天药，今天觉得身体好多了。他准备明天去上班。\n★关于张先生，可以知道什么？',
-              promptPy: 'Zhāng xiānsheng gǎnmào yǐhòu méiyǒu qù yīyuàn, tā chīle liǎng tiān yào, jīntiān juéde shēntǐ hǎo duō le. Tā zhǔnbèi míngtiān qù shàngbān.\nGuānyú Zhāng xiānsheng, kěyǐ zhīdao shénme?',
-              options: [
-                { key: 'A', text: '感冒了', py: 'gǎnmào le' },
-                { key: 'B', text: '去医院了', py: 'qù yīyuàn le' },
-                { key: 'C', text: '明天不上班', py: 'míngtiān bú shàngbān' }
-              ],
+              options: [{ key: 'A', text: '感冒了' }, { key: 'B', text: '去医院了' }, { key: 'C', text: '明天不上班' }],
               answer: 'A',
               vn: 'Ông Trương bị cảm nhưng không đi bệnh viện, ông uống thuốc hai ngày, hôm nay thấy khỏe hơn nhiều rồi. Ông định mai đi làm. — A. Không đi viện (B sai), mai đi làm (C sai).'
             },
@@ -2993,26 +2973,16 @@ var wbData = {
               n: 23,
               part: 'Câu 23–24 · Đọc đoạn văn, trả lời hai câu hỏi',
               prompt: '我爸爸以前不太喜欢运动，喜欢吃肉、喝饮料，今年他突然胖了不少。检查身体的时候医生告诉他，如果再胖下去，就会生病。最近他开始每天早上跑步，晚上也不吃太多。他现在不但自己运动，而且还常告诉我们要注意健康。\n★爸爸为什么开始跑步？',
-              promptPy: 'Wǒ bàba yǐqián bú tài xǐhuan yùndòng, xǐhuan chī ròu, hē yǐnliào, jīnnián tā tūrán pàngle bù shǎo. Jiǎnchá shēntǐ de shíhou yīshēng gàosu tā, rúguǒ zài pàng xiàqu, jiù huì shēngbìng. Zuìjìn tā kāishǐ měitiān zǎoshang pǎobù, wǎnshang yě bù chī tài duō. Tā xiànzài búdàn zìjǐ yùndòng, érqiě hái cháng gàosu wǒmen yào zhùyì jiànkāng.\nBàba wèishénme kāishǐ pǎobù?',
-              options: [
-                { key: 'A', text: '他喜欢运动', py: 'tā xǐhuan yùndòng' },
-                { key: 'B', text: '他不想生病', py: 'tā bù xiǎng shēngbìng' },
-                { key: 'C', text: '家人让他跑步', py: 'jiārén ràng tā pǎobù' }
-              ],
+              options: [{ key: 'A', text: '他喜欢运动' }, { key: 'B', text: '他不想生病' }, { key: 'C', text: '家人让他跑步' }],
               answer: 'B',
               vn: 'Bố tôi trước đây không thích vận động lắm, thích ăn thịt, uống nước ngọt, năm nay bố bỗng béo lên khá nhiều. Lúc khám sức khỏe bác sĩ bảo bố nếu cứ béo thêm nữa thì sẽ sinh bệnh. Gần đây bố bắt đầu sáng nào cũng chạy bộ, buổi tối cũng không ăn nhiều. Bây giờ bố không những tự tập mà còn hay nhắc chúng tôi chú ý sức khỏe. — Bác sĩ nói béo nữa sẽ ốm → bố không muốn ốm → B. Trước đây bố không thích vận động (A sai).'
             },
             {
               n: 24,
               prompt: '★关于爸爸，可以知道什么？',
-              options: [
-                { key: 'A', text: '生病了', py: 'shēngbìng le' },
-                { key: 'B', text: '不吃肉了', py: 'bù chī ròu le' },
-                { key: 'C', text: '开始注意健康了', py: 'kāishǐ zhùyì jiànkāng le' }
-              ],
+              options: [{ key: 'A', text: '生病了' }, { key: 'B', text: '不吃肉了' }, { key: 'C', text: '开始注意健康了' }],
               answer: 'C',
-              vn: 'Bố bắt đầu chạy bộ, ăn ít, còn nhắc cả nhà chú ý sức khỏe → C. Bố chưa ốm (A sai); bài chỉ nói tối không ăn nhiều, không nói bỏ thịt (B sai).',
-              promptPy: 'Guānyú bàba, kěyǐ zhīdao shénme?'
+              vn: 'Bố bắt đầu chạy bộ, ăn ít, còn nhắc cả nhà chú ý sức khỏe → C. Bố chưa ốm (A sai); bài chỉ nói tối không ăn nhiều, không nói bỏ thịt (B sai).'
             }
           ],
           writing: [

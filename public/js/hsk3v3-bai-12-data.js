@@ -2779,48 +2779,43 @@ var wbData = {
               n: 11,
               part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)',
               bank: [
-                { key: 'A', text: '是啊，每天都热得不想出门，还是房间里凉快。', py: 'Shì a, měitiān dōu rè de bù xiǎng chūmén, háishi fángjiān li liángkuai.' },
-                { key: 'B', text: '李老师把雨伞借给我了，咱们一起走吧。', py: 'Lǐ lǎoshī bǎ yǔsǎn jiègěi wǒ le, zánmen yìqǐ zǒu ba.' },
-                { key: 'C', text: '希望越来越多的人关注这个问题。', py: 'Xīwàng yuèláiyuè duō de rén guānzhù zhège wèntí.' },
-                { key: 'D', text: '不一定，去年一次也没下。', py: 'Bù yídìng, qùnián yí cì yě méi xià.' },
-                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。', py: 'Dāngrán. Wǒmen xiān zuò gōngjiāochē, ránhòu huàn dìtiě.' },
-                { key: 'F', text: '医生也这么说，但是我已经习惯了。', py: 'Yīshēng yě zhème shuō, dànshì wǒ yǐjīng xíguàn le.' }
+                { key: 'A', text: '是啊，每天都热得不想出门，还是房间里凉快。' },
+                { key: 'B', text: '李老师把雨伞借给我了，咱们一起走吧。' },
+                { key: 'C', text: '希望越来越多的人关注这个问题。' },
+                { key: 'D', text: '不一定，去年一次也没下。' },
+                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。' },
+                { key: 'F', text: '医生也这么说，但是我已经习惯了。' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '这里冬天常下雪吗？',
               answer: 'D',
-              vn: 'Ở đây mùa đông có hay có tuyết không? — D: Không chắc đâu, năm ngoái chẳng có lần nào.',
-              promptPy: 'Zhèli dōngtiān cháng xià xuě ma?'
+              vn: 'Ở đây mùa đông có hay có tuyết không? — D: Không chắc đâu, năm ngoái chẳng có lần nào.'
             },
             {
               n: 12,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '雨越下越大，一会儿怎么回家？',
               answer: 'B',
-              vn: 'Mưa càng lúc càng to, lát nữa về nhà kiểu gì đây? — B: Thầy Lý cho tôi mượn ô rồi, chúng mình cùng về nhé.',
-              promptPy: 'Yǔ yuè xià yuè dà, yíhuìr zěnme huíjiā?'
+              vn: 'Mưa càng lúc càng to, lát nữa về nhà kiểu gì đây? — B: Thầy Lý cho tôi mượn ô rồi, chúng mình cùng về nhé.'
             },
             {
               n: 13,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '最近天气太热，空调都快要卖完了。',
               answer: 'A',
-              vn: 'Dạo này trời nóng quá, điều hòa sắp bán hết cả rồi. — A: Đúng thế, ngày nào cũng nóng đến mức chẳng muốn ra khỏi nhà, ở trong phòng mát hơn.',
-              promptPy: 'Zuìjìn tiānqì tài rè, kōngtiáo dōu kuàiyào màiwán le.'
+              vn: 'Dạo này trời nóng quá, điều hòa sắp bán hết cả rồi. — A: Đúng thế, ngày nào cũng nóng đến mức chẳng muốn ra khỏi nhà, ở trong phòng mát hơn.'
             },
             {
               n: 14,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '环境越来越差，我们得想想办法。',
               answer: 'C',
-              vn: 'Môi trường ngày càng tệ, chúng ta phải nghĩ cách thôi. — C: Mong là ngày càng nhiều người quan tâm đến vấn đề này.',
-              promptPy: 'Huánjìng yuèláiyuè chà, wǒmen děi xiǎngxiang bànfǎ.'
+              vn: 'Môi trường ngày càng tệ, chúng ta phải nghĩ cách thôi. — C: Mong là ngày càng nhiều người quan tâm đến vấn đề này.'
             },
             {
               n: 15,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '虽然夏天运动完很热，但是你也不应该马上喝很多冰水。',
-              promptPy: 'Suīrán xiàtiān yùndòngwán hěn rè, dànshì nǐ yě bù yīnggāi mǎshàng hē hěn duō bīngshuǐ.',
               answer: 'F',
               vn: 'Tuy mùa hè tập thể thao xong rất nóng, nhưng bạn cũng không nên uống ngay nhiều nước đá. — F: Bác sĩ cũng nói vậy, nhưng tôi quen rồi.'
             },
@@ -2828,24 +2823,22 @@ var wbData = {
               n: 16,
               part: 'Phần 2 · Chọn từ điền vào chỗ trống (ví dụ: 中间那双（E 鞋）是谁的？)',
               bank: [
-                { key: 'A', text: '变成', py: 'biànchéng' },
-                { key: 'B', text: '刚才', py: 'gāngcái' },
-                { key: 'C', text: '常常', py: 'chángcháng' },
-                { key: 'D', text: '关注', py: 'guānzhù' },
-                { key: 'E', text: '鞋', py: 'xié' },
-                { key: 'F', text: '地方', py: 'dìfang' }
+                { key: 'A', text: '变成' },
+                { key: 'B', text: '刚才' },
+                { key: 'C', text: '常常' },
+                { key: 'D', text: '关注' },
+                { key: 'E', text: '鞋' },
+                { key: 'F', text: '地方' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '这个花园很安静，我吃完早饭（　）一个人来这里走走。',
               answer: 'C',
-              vn: 'Khu vườn này rất yên tĩnh, ăn sáng xong tôi thường một mình đến đây đi dạo. — 常常: thường thường.',
-              promptPy: 'Zhège huāyuán hěn ānjìng, wǒ chīwán zǎofàn (　) yí gè rén lái zhèli zǒuzou.'
+              vn: 'Khu vườn này rất yên tĩnh, ăn sáng xong tôi thường một mình đến đây đi dạo. — 常常: thường thường.'
             },
             {
               n: 17,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '（　）还晴天呢，怎么突然就下起雨来了？',
-              promptPy: '(　) hái qíngtiān ne, zěnme tūrán jiù xiàqǐ yǔ lai le?',
               answer: 'B',
               vn: 'Vừa nãy trời còn nắng mà, sao tự nhiên lại đổ mưa thế? — 刚才: vừa nãy.'
             },
@@ -2854,15 +2847,13 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '他每天早上都看新闻，非常（　）天气的变化。',
               answer: 'D',
-              vn: 'Sáng nào ông ấy cũng xem tin tức, rất quan tâm đến sự thay đổi của thời tiết. — 关注: quan tâm, theo dõi.',
-              promptPy: 'Tā měitiān zǎoshang dōu kàn xīnwén, fēicháng (　) tiānqì de biànhuà.'
+              vn: 'Sáng nào ông ấy cũng xem tin tức, rất quan tâm đến sự thay đổi của thời tiết. — 关注: quan tâm, theo dõi.'
             },
             {
               n: 19,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：你在这儿住了好几年了，早就习惯了吧？\nB：是的。这里已经（　）我的第二个家了，我会一直住下去。',
               answer: 'A',
-              promptPy: 'A: Nǐ zài zhèr zhùle hǎojǐ nián le, zǎojiù xíguàn le ba?\nB: Shì de. Zhèli yǐjīng (　) wǒ de dì-èr gè jiā le, wǒ huì yìzhí zhù xiàqu.',
               vn: 'A: Bạn sống ở đây mấy năm rồi, chắc quen từ lâu rồi nhỉ?\nB: Đúng vậy. Nơi này đã trở thành ngôi nhà thứ hai của tôi, tôi sẽ sống ở đây mãi. — 变成: trở thành.'
             },
             {
@@ -2870,31 +2861,20 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：咱们找个（　）休息一会儿吧，雨可能要下起来了。\nB：好。前面有一家咖啡店，马上就到了。',
               answer: 'F',
-              vn: 'A: Chúng mình tìm chỗ nào nghỉ một lát đi, trời sắp mưa rồi.\nB: Được. Phía trước có một quán cà phê, sắp đến rồi. — 找个地方: tìm một chỗ.',
-              promptPy: 'A: Zánmen zhǎo gè (　) xiūxi yíhuìr ba, yǔ kěnéng yào xià qǐlai le.\nB: Hǎo. Qiánmian yǒu yì jiā kāfēidiàn, mǎshàng jiù dào le.'
+              vn: 'A: Chúng mình tìm chỗ nào nghỉ một lát đi, trời sắp mưa rồi.\nB: Được. Phía trước có một quán cà phê, sắp đến rồi. — 找个地方: tìm một chỗ.'
             },
             {
               n: 21,
               part: 'Phần 3 · Đọc đoạn văn, chọn đáp án đúng',
               prompt: '今天早上一出门，我就发现比昨天冷得多。走了一会儿天突然黑了，我马上决定回家去拿雨伞了。\n★今天早上的天气怎么样？',
-              promptPy: 'Jīntiān zǎoshang yì chūmén, wǒ jiù fāxiàn bǐ zuótiān lěng de duō. Zǒule yíhuìr tiān tūrán hēi le, wǒ mǎshàng juédìng huíjiā qù ná yǔsǎn le.\nJīntiān zǎoshang de tiānqì zěnmeyàng?',
-              options: [
-                { key: 'A', text: '下雨了', py: 'xiàyǔ le' },
-                { key: 'B', text: '一直阴天', py: 'yìzhí yīntiān' },
-                { key: 'C', text: '比昨天冷多了', py: 'bǐ zuótiān lěng duō le' }
-              ],
+              options: [{ key: 'A', text: '下雨了' }, { key: 'B', text: '一直阴天' }, { key: 'C', text: '比昨天冷多了' }],
               answer: 'C',
               vn: 'Sáng nay vừa ra khỏi nhà, tôi đã thấy lạnh hơn hôm qua nhiều. Đi một lúc thì trời bỗng tối sầm, tôi lập tức quyết định về nhà lấy ô. — "比昨天冷得多" → C. Trời tối lại nhưng chưa mưa (A sai); lúc đầu chưa âm u (B sai).'
             },
             {
               n: 22,
               prompt: '下了好几天的雨，今天下午终于出太阳了，天气很舒服。我和朋友一起去公园走了走，公园里的花都开了，来看花的人挺多的。\n★他为什么和朋友一起去公园？',
-              promptPy: 'Xiàle hǎojǐ tiān de yǔ, jīntiān xiàwǔ zhōngyú chū tàiyang le, tiānqì hěn shūfu. Wǒ hé péngyou yìqǐ qù gōngyuán zǒu le zǒu, gōngyuán li de huā dōu kāi le, lái kàn huā de rén tǐng duō de.\nTā wèishénme hé péngyou yìqǐ qù gōngyuán?',
-              options: [
-                { key: 'A', text: '天气很舒服', py: 'tiānqì hěn shūfu' },
-                { key: 'B', text: '公园里人不多', py: 'gōngyuán li rén bù duō' },
-                { key: 'C', text: '想找凉快的地方', py: 'xiǎng zhǎo liángkuai de dìfang' }
-              ],
+              options: [{ key: 'A', text: '天气很舒服' }, { key: 'B', text: '公园里人不多' }, { key: 'C', text: '想找凉快的地方' }],
               answer: 'A',
               vn: 'Mưa mấy ngày liền, chiều nay cuối cùng cũng có nắng, thời tiết rất dễ chịu. Tôi và bạn cùng đi dạo công viên, hoa trong công viên đều nở cả, người đến ngắm hoa khá đông. — Trời dễ chịu nên đi dạo → A. Người ngắm hoa khá đông (B sai).'
             },
@@ -2902,26 +2882,16 @@ var wbData = {
               n: 23,
               part: 'Câu 23–24 · Đọc đoạn văn, trả lời hai câu hỏi',
               prompt: '这张照片很有意思，是我跟同学们爬山的时候照的。那天我们爬完山就住在山上了。虽然是夏天，但太阳下山以后天气特别冷，风也很大。别的同学或者带了长裤，或者带了大衣，我只穿了一条短裤和一件衬衫。因为太冷了，同学们把雨衣都借给我了。你看，照片上就我一个人穿着好几件雨衣。\n★那天山上的天气怎么样？',
-              promptPy: 'Zhè zhāng zhàopiàn hěn yǒu yìsi, shì wǒ gēn tóngxuémen páshān de shíhou zhào de. Nàtiān wǒmen páwán shān jiù zhù zài shān shang le. Suīrán shì xiàtiān, dàn tàiyang xiàshān yǐhòu tiānqì tèbié lěng, fēng yě hěn dà. Biéde tóngxué huòzhě dàile chángkù, huòzhě dàile dàyī, wǒ zhǐ chuānle yì tiáo duǎnkù hé yí jiàn chènshān. Yīnwèi tài lěng le, tóngxuémen bǎ yǔyī dōu jiègěi wǒ le. Nǐ kàn, zhàopiàn shang jiù wǒ yí gè rén chuānzhe hǎojǐ jiàn yǔyī.\nNàtiān shān shang de tiānqì zěnmeyàng?',
-              options: [
-                { key: 'A', text: '很热', py: 'hěn rè' },
-                { key: 'B', text: '下雨了', py: 'xiàyǔ le' },
-                { key: 'C', text: '太阳下山后很冷', py: 'tàiyang xiàshān hòu hěn lěng' }
-              ],
+              options: [{ key: 'A', text: '很热' }, { key: 'B', text: '下雨了' }, { key: 'C', text: '太阳下山后很冷' }],
               answer: 'C',
               vn: 'Bức ảnh này rất thú vị, chụp lúc tôi đi leo núi với các bạn cùng lớp. Hôm đó leo núi xong chúng tôi ngủ lại trên núi. Tuy là mùa hè nhưng sau khi mặt trời lặn trời rất lạnh, gió cũng to. Các bạn khác người thì mang quần dài, người thì mang áo khoác, còn tôi chỉ mặc một chiếc quần soóc và một chiếc áo sơ mi. Vì lạnh quá nên các bạn cho tôi mượn hết áo mưa. Bạn xem, trong ảnh chỉ có mình tôi mặc mấy lớp áo mưa. — "太阳下山以后天气特别冷" → C. Áo mưa dùng để giữ ấm chứ trời không mưa (B sai).'
             },
             {
               n: 24,
               prompt: '★同学们为什么把雨衣借给他？',
-              options: [
-                { key: 'A', text: '因为拍照有意思', py: 'yīnwèi pāizhào yǒu yìsi' },
-                { key: 'B', text: '因为他没带大衣', py: 'yīnwèi tā méi dài dàyī' },
-                { key: 'C', text: '因为他雨衣丢了', py: 'yīnwèi tā yǔyī diū le' }
-              ],
+              options: [{ key: 'A', text: '因为拍照有意思' }, { key: 'B', text: '因为他没带大衣' }, { key: 'C', text: '因为他雨衣丢了' }],
               answer: 'B',
-              vn: 'Anh ấy chỉ mặc quần soóc và áo sơ mi, không mang quần dài hay áo khoác nên bị lạnh → B.',
-              promptPy: 'Tóngxuémen wèishénme bǎ yǔyī jiègěi tā?'
+              vn: 'Anh ấy chỉ mặc quần soóc và áo sơ mi, không mang quần dài hay áo khoác nên bị lạnh → B.'
             }
           ],
           writing: [

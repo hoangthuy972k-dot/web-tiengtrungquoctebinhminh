@@ -2784,16 +2784,15 @@ var wbData = {
               n: 11,
               part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)',
               bank: [
-                { key: 'A', text: '这些都是我去过的地方。', py: 'Zhèxiē dōu shì wǒ qùguo de dìfang.' },
-                { key: 'B', text: '谢谢，我很喜欢这位画家。', py: 'Xièxie, wǒ hěn xǐhuan zhè wèi huàjiā.' },
-                { key: 'C', text: '不好意思，可能是糖放多了。', py: 'Bù hǎoyìsi, kěnéng shì táng fàng duō le.' },
-                { key: 'D', text: '好的，没想到天气越来越冷了。', py: 'Hǎo de, méi xiǎngdào tiānqì yuèláiyuè lěng le.' },
-                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。', py: 'Dāngrán. Wǒmen xiān zuò gōngjiāochē, ránhòu huàn dìtiě.' },
-                { key: 'F', text: '那是张先生和王女士，他们是夫妻。', py: 'Nà shì Zhāng xiānsheng hé Wáng nǚshì, tāmen shì fūqī.' }
+                { key: 'A', text: '这些都是我去过的地方。' },
+                { key: 'B', text: '谢谢，我很喜欢这位画家。' },
+                { key: 'C', text: '不好意思，可能是糖放多了。' },
+                { key: 'D', text: '好的，没想到天气越来越冷了。' },
+                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。' },
+                { key: 'F', text: '那是张先生和王女士，他们是夫妻。' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '那边的两个人是谁？',
-              promptPy: 'Nàbiān de liǎng gè rén shì shéi?',
               answer: 'F',
               vn: 'Hai người đằng kia là ai vậy? — F: Đó là ông Trương và bà Vương, họ là vợ chồng.'
             },
@@ -2802,14 +2801,12 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '你把蛋糕做得太甜了。',
               answer: 'C',
-              vn: 'Bạn làm bánh ngọt quá rồi. — C: Xin lỗi, có lẽ cho nhiều đường quá.',
-              promptPy: 'Nǐ bǎ dàngāo zuò de tài tián le.'
+              vn: 'Bạn làm bánh ngọt quá rồi. — C: Xin lỗi, có lẽ cho nhiều đường quá.'
             },
             {
               n: 13,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '你的地图上怎么有这么多红点？',
-              promptPy: 'Nǐ de dìtú shang zěnme yǒu zhème duō hóng diǎn?',
               answer: 'A',
               vn: 'Sao trên bản đồ của bạn lại có nhiều chấm đỏ thế? — A: Đây đều là những nơi tôi đã từng đến.'
             },
@@ -2818,32 +2815,29 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '我觉得你们家的这些画太漂亮了。',
               answer: 'B',
-              vn: 'Tôi thấy mấy bức tranh nhà bạn đẹp quá. — B: Cảm ơn, tôi rất thích vị họa sĩ này.',
-              promptPy: 'Wǒ juéde nǐmen jiā de zhèxiē huà tài piàoliang le.'
+              vn: 'Tôi thấy mấy bức tranh nhà bạn đẹp quá. — B: Cảm ơn, tôi rất thích vị họa sĩ này.'
             },
             {
               n: 15,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '明天有雪，出去的话，就再加一件衣服吧。',
               answer: 'D',
-              vn: 'Mai có tuyết, nếu ra ngoài thì mặc thêm một chiếc áo nhé. — D: Vâng, không ngờ trời ngày càng lạnh.',
-              promptPy: 'Míngtiān yǒu xuě, chūqu de huà, jiù zài jiā yí jiàn yīfu ba.'
+              vn: 'Mai có tuyết, nếu ra ngoài thì mặc thêm một chiếc áo nhé. — D: Vâng, không ngờ trời ngày càng lạnh.'
             },
             {
               n: 16,
               part: 'Phần 2 · Chọn từ điền vào chỗ trống (ví dụ: 中间那双（E 鞋）是谁的？)',
               bank: [
-                { key: 'A', text: '请客', py: 'qǐngkè' },
-                { key: 'B', text: '感到', py: 'gǎndào' },
-                { key: 'C', text: '不同', py: 'bùtóng' },
-                { key: 'D', text: '放心', py: 'fàngxīn' },
-                { key: 'E', text: '鞋', py: 'xié' },
-                { key: 'F', text: '来自', py: 'láizì' }
+                { key: 'A', text: '请客' },
+                { key: 'B', text: '感到' },
+                { key: 'C', text: '不同' },
+                { key: 'D', text: '放心' },
+                { key: 'E', text: '鞋' },
+                { key: 'F', text: '来自' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '我在比赛中得到了好成绩，（　）特别快乐。',
               answer: 'B',
-              promptPy: 'Wǒ zài bǐsài zhōng dédàole hǎo chéngjì, (　) tèbié kuàilè.',
               vn: 'Tôi đạt thành tích tốt trong cuộc thi, cảm thấy đặc biệt vui. — 感到快乐: cảm thấy vui.'
             },
             {
@@ -2851,55 +2845,41 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '老师，我有一个问题：这两个词有什么（　）？',
               answer: 'C',
-              vn: 'Thưa cô, em có một câu hỏi: hai từ này có gì khác nhau ạ? — 有什么不同: có gì khác nhau.',
-              promptPy: 'Lǎoshī, wǒ yǒu yí gè wèntí: zhè liǎng gè cí yǒu shénme (　)?'
+              vn: 'Thưa cô, em có một câu hỏi: hai từ này có gì khác nhau ạ? — 有什么不同: có gì khác nhau.'
             },
             {
               n: 18,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '大家好，我（　）英国，欢迎你们有时间去旅游。',
               answer: 'F',
-              vn: 'Chào mọi người, tôi đến từ nước Anh, mời các bạn khi nào có thời gian thì đến du lịch. — 来自英国: đến từ nước Anh.',
-              promptPy: 'Dàjiā hǎo, wǒ (　) Yīngguó, huānyíng nǐmen yǒu shíjiān qù lǚyóu.'
+              vn: 'Chào mọi người, tôi đến từ nước Anh, mời các bạn khi nào có thời gian thì đến du lịch. — 来自英国: đến từ nước Anh.'
             },
             {
               n: 19,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：今天我（　），您想吃什么就点什么。\nB：您太客气了，我吃什么都可以。',
               answer: 'A',
-              vn: 'A: Hôm nay tôi mời, anh muốn ăn gì cứ gọi.\nB: Anh khách sáo quá, tôi ăn gì cũng được. — 请客: mời, đãi (trả tiền).',
-              promptPy: 'A: Jīntiān wǒ (　), nín xiǎng chī shénme jiù diǎn shénme.\nB: Nín tài kèqi le, wǒ chī shénme dōu kěyǐ.'
+              vn: 'A: Hôm nay tôi mời, anh muốn ăn gì cứ gọi.\nB: Anh khách sáo quá, tôi ăn gì cũng được. — 请客: mời, đãi (trả tiền).'
             },
             {
               n: 20,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：下课后，别忘了把这些书放回办公室去。\nB：好的，李老师，您（　）吧。',
               answer: 'D',
-              promptPy: 'A: Xià kè hòu, bié wàngle bǎ zhèxiē shū fànghuí bàngōngshì qù.\nB: Hǎo de, Lǐ lǎoshī, nín (　) ba.',
               vn: 'A: Tan học đừng quên mang mấy quyển sách này về văn phòng nhé.\nB: Vâng, thầy Lý cứ yên tâm ạ. — 您放心吧: thầy cứ yên tâm.'
             },
             {
               n: 21,
               part: 'Phần 3 · Đọc đoạn văn, chọn đáp án đúng',
               prompt: '喂，我才看见您的电话，刚才我去楼下接几位客人，没带手机。您找我有什么事？\n★他正在做什么？',
-              options: [
-                { key: 'A', text: '打电话', py: 'dǎ diànhuà' },
-                { key: 'B', text: '接客人', py: 'jiē kèrén' },
-                { key: 'C', text: '往楼下走', py: 'wǎng lóuxià zǒu' }
-              ],
+              options: [{ key: 'A', text: '打电话' }, { key: 'B', text: '接客人' }, { key: 'C', text: '往楼下走' }],
               answer: 'A',
-              vn: 'A lô, tôi vừa mới thấy cuộc gọi của anh, lúc nãy tôi xuống tầng dưới đón mấy vị khách, không mang điện thoại. Anh tìm tôi có việc gì? — Bây giờ anh ấy đang gọi điện lại → A. Đón khách là việc lúc nãy (B sai).',
-              promptPy: 'Wèi, wǒ cái kànjiàn nín de diànhuà, gāngcái wǒ qù lóuxià jiē jǐ wèi kèrén, méi dài shǒujī. Nín zhǎo wǒ yǒu shénme shì?\nTā zhèngzài zuò shénme?'
+              vn: 'A lô, tôi vừa mới thấy cuộc gọi của anh, lúc nãy tôi xuống tầng dưới đón mấy vị khách, không mang điện thoại. Anh tìm tôi có việc gì? — Bây giờ anh ấy đang gọi điện lại → A. Đón khách là việc lúc nãy (B sai).'
             },
             {
               n: 22,
               prompt: '你写作业以前先复习笔记吗？小安跟你不同，她是遇到不会做的题再看笔记。\n★小安是怎么做的？',
-              promptPy: 'Nǐ xiě zuòyè yǐqián xiān fùxí bǐjì ma? Xiǎo Ān gēn nǐ bùtóng, tā shì yùdào bú huì zuò de tí zài kàn bǐjì.\nXiǎo Ān shì zěnme zuò de?',
-              options: [
-                { key: 'A', text: '先复习', py: 'xiān fùxí' },
-                { key: 'B', text: '先写作业', py: 'xiān xiě zuòyè' },
-                { key: 'C', text: '边看笔记边写作业', py: 'biān kàn bǐjì biān xiě zuòyè' }
-              ],
+              options: [{ key: 'A', text: '先复习' }, { key: 'B', text: '先写作业' }, { key: 'C', text: '边看笔记边写作业' }],
               answer: 'B',
               vn: 'Bạn có ôn lại vở ghi trước khi làm bài tập không? Tiểu An khác bạn, gặp bài không biết làm cô ấy mới xem vở ghi. — Tiểu An làm bài tập trước → B.'
             },
@@ -2907,24 +2887,14 @@ var wbData = {
               n: 23,
               part: 'Câu 23–24 · Đọc đoạn văn, trả lời hai câu hỏi',
               prompt: '明天晚上公司有一个晚会，小丽很想参加，但是她找不到合适的衣服，需要买一条新裙子。小丽希望同事明天有时间的话，能和她一起去买，但是同事明天白天要去开会，没有时间去商场，只能和小丽在晚会上见了。\n★小丽明天做什么？',
-              promptPy: 'Míngtiān wǎnshang gōngsī yǒu yí gè wǎnhuì, Xiǎo Lì hěn xiǎng cānjiā, dànshì tā zhǎo bu dào héshì de yīfu, xūyào mǎi yì tiáo xīn qúnzi. Xiǎo Lì xīwàng tóngshì míngtiān yǒu shíjiān de huà, néng hé tā yìqǐ qù mǎi, dànshì tóngshì míngtiān báitiān yào qù kāihuì, méiyǒu shíjiān qù shāngchǎng, zhǐ néng hé Xiǎo Lì zài wǎnhuì shang jiàn le.\nXiǎo Lì míngtiān zuò shénme?',
-              options: [
-                { key: 'A', text: '买衣服', py: 'mǎi yīfu' },
-                { key: 'B', text: '去开会', py: 'qù kāihuì' },
-                { key: 'C', text: '和朋友吃饭', py: 'hé péngyou chīfàn' }
-              ],
+              options: [{ key: 'A', text: '买衣服' }, { key: 'B', text: '去开会' }, { key: 'C', text: '和朋友吃饭' }],
               answer: 'A',
               vn: 'Tối mai công ty có một buổi tiệc, Tiểu Lệ rất muốn tham gia nhưng không tìm được bộ quần áo phù hợp, cần mua một chiếc váy mới. Tiểu Lệ mong mai đồng nghiệp có thời gian thì đi mua cùng, nhưng ban ngày mai đồng nghiệp phải đi họp, không có thời gian đi trung tâm thương mại, chỉ có thể gặp Tiểu Lệ ở buổi tiệc. — Tiểu Lệ đi mua váy → A. Đi họp là đồng nghiệp (B sai).'
             },
             {
               n: 24,
               prompt: '★关于同事，可以知道什么？',
-              promptPy: 'Guānyú tóngshì, kěyǐ zhīdào shénme?',
-              options: [
-                { key: 'A', text: '要去参加晚会', py: 'yào qù cānjiā wǎnhuì' },
-                { key: 'B', text: '没有合适的衣服', py: 'méiyǒu héshì de yīfu' },
-                { key: 'C', text: '要跟小丽去买裙子', py: 'yào gēn Xiǎo Lì qù mǎi qúnzi' }
-              ],
+              options: [{ key: 'A', text: '要去参加晚会' }, { key: 'B', text: '没有合适的衣服' }, { key: 'C', text: '要跟小丽去买裙子' }],
               answer: 'A',
               vn: '"只能和小丽在晚会上见了" — đồng nghiệp cũng sẽ đi dự tiệc → A. Không có quần áo hợp là Tiểu Lệ (B sai); đồng nghiệp không đi mua cùng được (C sai).'
             }

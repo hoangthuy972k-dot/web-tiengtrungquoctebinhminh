@@ -2772,32 +2772,29 @@ var wbData = {
               n: 11,
               part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)',
               bank: [
-                { key: 'A', text: '是的，大家都很喜欢她。', py: 'Shì de, dàjiā dōu hěn xǐhuan tā.' },
-                { key: 'B', text: '公司遇到的难题终于被我解决了。', py: 'Gōngsī yùdào de nántí zhōngyú bèi wǒ jiějué le.' },
-                { key: 'C', text: '对，前面过马路，马路西边就是。', py: 'Duì, qiánmian guò mǎlù, mǎlù xībian jiù shì.' },
-                { key: 'D', text: '不好意思，我查对了，可写错了。', py: 'Bù hǎoyìsi, wǒ chá duì le, kě xiěcuò le.' },
-                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。', py: 'Dāngrán. Wǒmen xiān zuò gōngjiāochē, ránhòu huàn dìtiě.' },
-                { key: 'F', text: '我同意。只有这样，才能把事情做好。', py: 'Wǒ tóngyì. Zhǐyǒu zhèyàng, cái néng bǎ shìqing zuòhǎo.' }
+                { key: 'A', text: '是的，大家都很喜欢她。' },
+                { key: 'B', text: '公司遇到的难题终于被我解决了。' },
+                { key: 'C', text: '对，前面过马路，马路西边就是。' },
+                { key: 'D', text: '不好意思，我查对了，可写错了。' },
+                { key: 'E', text: '当然。我们先坐公交车，然后换地铁。' },
+                { key: 'F', text: '我同意。只有这样，才能把事情做好。' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '你今天怎么这么高兴？',
               answer: 'B',
-              vn: 'Hôm nay sao bạn vui thế? — B: Vấn đề khó công ty gặp phải cuối cùng đã được tôi giải quyết.',
-              promptPy: 'Nǐ jīntiān zěnme zhème gāoxìng?'
+              vn: 'Hôm nay sao bạn vui thế? — B: Vấn đề khó công ty gặp phải cuối cùng đã được tôi giải quyết.'
             },
             {
               n: 12,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '张先生做事很认真，我认为我们要向他学习。',
               answer: 'F',
-              vn: 'Ông Trương làm việc rất nghiêm túc, tôi cho rằng chúng ta nên học hỏi ông ấy. — F: Tôi đồng ý. Chỉ có như vậy mới làm tốt mọi việc được.',
-              promptPy: 'Zhāng xiānsheng zuòshì hěn rènzhēn, wǒ rènwéi wǒmen yào xiàng tā xuéxí.'
+              vn: 'Ông Trương làm việc rất nghiêm túc, tôi cho rằng chúng ta nên học hỏi ông ấy. — F: Tôi đồng ý. Chỉ có như vậy mới làm tốt mọi việc được.'
             },
             {
               n: 13,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '那个小女孩儿真是又聪明又可爱！',
-              promptPy: 'Nàge xiǎo nǚháir zhēn shì yòu cōngming yòu kě\'ài!',
               answer: 'A',
               vn: 'Cô bé ấy thật vừa thông minh vừa đáng yêu! — A: Đúng vậy, mọi người đều rất thích cô bé.'
             },
@@ -2806,56 +2803,50 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '你不是查词典了吗？怎么还写错了？',
               answer: 'D',
-              vn: 'Chẳng phải bạn đã tra từ điển rồi sao? Sao vẫn viết sai? — D: Xin lỗi, tôi tra đúng rồi nhưng lại viết sai.',
-              promptPy: 'Nǐ bú shì chá cídiǎn le ma? Zěnme hái xiěcuò le?'
+              vn: 'Chẳng phải bạn đã tra từ điển rồi sao? Sao vẫn viết sai? — D: Xin lỗi, tôi tra đúng rồi nhưng lại viết sai.'
             },
             {
               n: 15,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '您好，请问去动物园是往这个方向走吗？',
               answer: 'C',
-              vn: 'Chào anh, xin hỏi đi vườn thú là đi theo hướng này phải không? — C: Đúng, phía trước qua đường, bên tây con đường là tới.',
-              promptPy: 'Nín hǎo, qǐngwèn qù dòngwùyuán shì wǎng zhège fāngxiàng zǒu ma?'
+              vn: 'Chào anh, xin hỏi đi vườn thú là đi theo hướng này phải không? — C: Đúng, phía trước qua đường, bên tây con đường là tới.'
             },
             {
               n: 16,
               part: 'Phần 2 · Chọn từ điền vào chỗ trống (ví dụ: 中间那双（E 鞋）是谁的？)',
               bank: [
-                { key: 'A', text: '前天', py: 'qiántiān' },
-                { key: 'B', text: '有关', py: 'yǒuguān' },
-                { key: 'C', text: '常见', py: 'chángjiàn' },
-                { key: 'D', text: '国家', py: 'guójiā' },
-                { key: 'E', text: '鞋', py: 'xié' },
-                { key: 'F', text: '可', py: 'kě' }
+                { key: 'A', text: '前天' },
+                { key: 'B', text: '有关' },
+                { key: 'C', text: '常见' },
+                { key: 'D', text: '国家' },
+                { key: 'E', text: '鞋' },
+                { key: 'F', text: '可' }
               ],
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '这件衬衫大小合适，（　）颜色我不喜欢。',
               answer: 'F',
-              vn: 'Chiếc áo sơ mi này vừa cỡ, nhưng màu thì tôi không thích. — 可 = 可是: nhưng.',
-              promptPy: 'Zhè jiàn chènshān dàxiǎo héshì, (　) yánsè wǒ bù xǐhuan.'
+              vn: 'Chiếc áo sơ mi này vừa cỡ, nhưng màu thì tôi không thích. — 可 = 可是: nhưng.'
             },
             {
               n: 17,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '虽然这些花很（　），但是我不知道它们的名字。',
               answer: 'C',
-              vn: 'Tuy những bông hoa này rất thường gặp, nhưng tôi không biết tên chúng. — 常见: thường gặp, phổ biến.',
-              promptPy: 'Suīrán zhèxiē huā hěn (　), dànshì wǒ bù zhīdao tāmen de míngzi.'
+              vn: 'Tuy những bông hoa này rất thường gặp, nhưng tôi không biết tên chúng. — 常见: thường gặp, phổ biến.'
             },
             {
               n: 18,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: '现在很多人不常做饭了，这可能和人们工作越来越忙（　）。',
               answer: 'B',
-              vn: 'Bây giờ nhiều người không hay nấu cơm nữa, điều này có lẽ liên quan đến việc công việc ngày càng bận. — 和……有关: có liên quan đến…',
-              promptPy: 'Xiànzài hěn duō rén bù cháng zuòfàn le, zhè kěnéng hé rénmen gōngzuò yuèláiyuè máng (　).'
+              vn: 'Bây giờ nhiều người không hay nấu cơm nữa, điều này có lẽ liên quan đến việc công việc ngày càng bận. — 和……有关: có liên quan đến…'
             },
             {
               n: 19,
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：你是来自哪个（　）的留学生？\nB：我是法国人，很高兴能来中国留学。',
               answer: 'D',
-              promptPy: 'A: Nǐ shì láizì nǎge (　) de liúxuéshēng?\nB: Wǒ shì Fǎguórén, hěn gāoxìng néng lái Zhōngguó liúxué.',
               vn: 'A: Bạn là du học sinh đến từ nước nào?\nB: Tôi là người Pháp, rất vui được sang Trung Quốc du học. — 哪个国家: nước nào.'
             },
             {
@@ -2863,50 +2854,37 @@ var wbData = {
               letters: ['A', 'B', 'C', 'D', 'F'],
               prompt: 'A：不好意思，（　）借了你的伞，昨天忘记还给你了。\nB：没关系，你把伞放在我桌子上就行了。',
               answer: 'A',
-              promptPy: 'A: Bù hǎoyìsi, (　) jièle nǐ de sǎn, zuótiān wàngjì huán gěi nǐ le.\nB: Méi guānxi, nǐ bǎ sǎn fàng zài wǒ zhuōzi shang jiù xíng le.',
               vn: 'A: Xin lỗi, hôm kia mượn ô của bạn, hôm qua quên trả.\nB: Không sao, bạn để ô lên bàn tôi là được. — 前天: hôm kia (trước 昨天).'
             },
             {
               n: 21,
               part: 'Phần 3 · Đọc đoạn văn, chọn đáp án đúng',
               prompt: '我认为，一个人做事的时候，虽然聪明和认真都很重要，但是只有相信自己，才能真正把事情做好。\n★他认为要想把事情做好，什么最重要？',
-              promptPy: 'Wǒ rènwéi, yí gè rén zuòshì de shíhou, suīrán cōngming hé rènzhēn dōu hěn zhòngyào, dànshì zhǐyǒu xiāngxìn zìjǐ, cái néng zhēnzhèng bǎ shìqing zuòhǎo.\nTā rènwéi yào xiǎng bǎ shìqing zuòhǎo, shénme zuì zhòngyào?',
-              options: [{ key: 'A', text: '聪明', py: 'cōngming' }, { key: 'B', text: '认真', py: 'rènzhēn' }, { key: 'C', text: '相信自己', py: 'xiāngxìn zìjǐ' }],
+              options: [{ key: 'A', text: '聪明' }, { key: 'B', text: '认真' }, { key: 'C', text: '相信自己' }],
               answer: 'C',
               vn: 'Tôi cho rằng khi một người làm việc, tuy thông minh và chăm chỉ đều quan trọng, nhưng chỉ có tin vào bản thân mới thật sự làm tốt mọi việc được. — "只有相信自己，才能…" → C.'
             },
             {
               n: 22,
               prompt: '王老师告诉我一个学习汉语、了解中国的好办法，就是读中文报纸，这样能学到有用的句子，更能知道很多中国的新闻。\n★王老师介绍的方法是什么？',
-              options: [
-                { key: 'A', text: '去中国旅游', py: 'qù Zhōngguó lǚyóu' },
-                { key: 'B', text: '读中文报纸', py: 'dú Zhōngwén bàozhǐ' },
-                { key: 'C', text: '多写课本上的句子', py: 'duō xiě kèběn shang de jùzi' }
-              ],
+              options: [{ key: 'A', text: '去中国旅游' }, { key: 'B', text: '读中文报纸' }, { key: 'C', text: '多写课本上的句子' }],
               answer: 'B',
-              vn: 'Thầy Vương chỉ cho tôi một cách hay để học tiếng Trung và hiểu Trung Quốc, đó là đọc báo tiếng Trung; như vậy vừa học được những câu có ích, lại biết được nhiều tin tức Trung Quốc. — "就是读中文报纸" → B.',
-              promptPy: 'Wáng lǎoshī gàosu wǒ yí gè xuéxí Hànyǔ, liǎojiě Zhōngguó de hǎo bànfǎ, jiùshì dú Zhōngwén bàozhǐ, zhèyàng néng xuédào yǒuyòng de jùzi, gèng néng zhīdao hěn duō Zhōngguó de xīnwén.\nWáng lǎoshī jièshào de fāngfǎ shì shénme?'
+              vn: 'Thầy Vương chỉ cho tôi một cách hay để học tiếng Trung và hiểu Trung Quốc, đó là đọc báo tiếng Trung; như vậy vừa học được những câu có ích, lại biết được nhiều tin tức Trung Quốc. — "就是读中文报纸" → B.'
             },
             {
               n: 23,
               part: 'Câu 23–24 · Đọc đoạn văn, trả lời hai câu hỏi',
               prompt: '妈妈让我和弟弟学游泳。弟弟一个星期就能自己游了，可我一个月还没学会。我觉得很奇怪，妈妈告诉我：弟弟总是在水里玩，所以学得快；我因为害怕，只在旁边听别人讲、看别人游，那是学不会的。只有到水里多练习，才能真正学会游泳。\n★谁学会游泳了？',
-              promptPy: 'Māma ràng wǒ hé dìdi xué yóuyǒng. Dìdi yí gè xīngqī jiù néng zìjǐ yóu le, kě wǒ yí gè yuè hái méi xuéhuì. Wǒ juéde hěn qíguài, māma gàosu wǒ: dìdi zǒngshì zài shuǐ li wán, suǒyǐ xué de kuài; wǒ yīnwèi hàipà, zhǐ zài pángbiān tīng biérén jiǎng, kàn biérén yóu, nà shì xué bu huì de. Zhǐyǒu dào shuǐ li duō liànxí, cái néng zhēnzhèng xuéhuì yóuyǒng.\nShéi xuéhuì yóuyǒng le?',
-              options: [{ key: 'A', text: '我', py: 'wǒ' }, { key: 'B', text: '妈妈', py: 'māma' }, { key: 'C', text: '弟弟', py: 'dìdi' }],
+              options: [{ key: 'A', text: '我' }, { key: 'B', text: '妈妈' }, { key: 'C', text: '弟弟' }],
               answer: 'C',
               vn: 'Mẹ cho tôi và em trai đi học bơi. Em trai một tuần đã tự bơi được, còn tôi một tháng vẫn chưa biết bơi. Tôi thấy rất lạ, mẹ bảo: em trai lúc nào cũng chơi dưới nước nên học nhanh; còn tôi vì sợ, chỉ đứng bên cạnh nghe người ta giảng, xem người ta bơi, như thế thì không học được. Chỉ có xuống nước luyện tập nhiều mới thật sự biết bơi. — Em trai một tuần đã tự bơi được → C.'
             },
             {
               n: 24,
               prompt: '★妈妈认为学游泳什么最重要？',
-              options: [
-                { key: 'A', text: '多练习', py: 'duō liànxí' },
-                { key: 'B', text: '认真听别人讲', py: 'rènzhēn tīng biérén jiǎng' },
-                { key: 'C', text: '多看别人怎么游', py: 'duō kàn biérén zěnme yóu' }
-              ],
+              options: [{ key: 'A', text: '多练习' }, { key: 'B', text: '认真听别人讲' }, { key: 'C', text: '多看别人怎么游' }],
               answer: 'A',
-              vn: '"只有到水里多练习，才能真正学会游泳" → A. Chỉ nghe giảng, xem người khác bơi thì "学不会" (B, C sai).',
-              promptPy: 'Māma rènwéi xué yóuyǒng shénme zuì zhòngyào?'
+              vn: '"只有到水里多练习，才能真正学会游泳" → A. Chỉ nghe giảng, xem người khác bơi thì "学不会" (B, C sai).'
             }
           ],
           writing: [

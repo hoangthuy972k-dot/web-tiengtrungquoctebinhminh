@@ -5544,10 +5544,16 @@
     var bankHtml = !bank.length ? ''
       : pics.length === bank.length
         ? '<div class="mt-bank mt-bank-pic">' + bank.map(function (b) { return '<div class="mt-bank-pic-item"><img src="' + b.img + '" alt="" loading="lazy"><span class="mt-opt-key">' + b.key + '</span></div>'; }).join('') + '</div>'
-        : '<div class="mt-bank">' + bank.map(function (b) {
+        : '<div class="mt-bank' + (bank.some(function (b) { return String(b.text || '').length > 6; }) ? ' mt-bank-cau' : '') + '">' + bank.map(function (b) {
             return '<div class="mt-bank-item"><b>' + b.key + '</b><span>' + (b.py ? '<span class="mt-opt-py">' + b.py + '</span>' : '') + '<span class="hanzi">' + b.text + '</span></span></div>';
           }).join('') + '</div>';
-    return '<div class="mt-part-sub">' + (q.part ? '<div class="mt-part-sub-title">' + q.part + '</div>' : '') + bankHtml + '</div>';
+    // 'Phan 1 · Nghe ...' -> nhan 'Phan 1' rieng + loi dan, de mat tim nhanh tung phan
+    var tieu = '';
+    if (q.part) {
+      var m = /^(Phần\s*\d+)\s*·\s*([\s\S]*)$/.exec(q.part);
+      tieu = '<div class="mt-part-sub-title">' + (m ? '<span class="mt-part-so">' + m[1] + '</span><span>' + m[2] + '</span>' : '<span>' + q.part + '</span>') + '</div>';
+    }
+    return '<div class="mt-part-sub">' + tieu + bankHtml + '</div>';
   }
 
   function mtQuestionHtml(q, qKey) {
@@ -5563,13 +5569,15 @@
       ? '<textarea class="mt-input mt-input-free hanzi" data-mt-q="' + qKey + '" rows="2" maxlength="' + (q.maxlength || 60) + '" autocomplete="off" spellcheck="false" lang="zh" placeholder="' + (q.placeholder || 'Viết câu bằng chữ Hán…') + '"></textarea>'
       : q.input
       ? '<input type="text" class="mt-input hanzi" data-mt-q="' + qKey + '" maxlength="' + (q.maxlength || 4) + '" autocomplete="off" spellcheck="false" lang="zh" placeholder="Gõ chữ Hán…">'
-      : '<div class="mt-q-opts' + (q.letters ? ' mt-q-letters' : '') + '">' + (q.letters ? q.letters.map(function (k) { return { key: k, text: '' }; }) : q.options).map(function (o) {
+      : '<div class="mt-q-opts' + (q.letters ? ' mt-q-letters' : (q.options || []).every(function (o) { return !o.img; }) ? ' mt-q-opts-chu' : '') + '">' + (q.letters ? q.letters.map(function (k) { return { key: k, text: '' }; }) : q.options).map(function (o) {
           return q.letters
             ? '<button type="button" class="mt-opt mt-opt-letter" data-mt-q="' + qKey + '" data-mt-key="' + o.key + '">' + o.key + '</button>'
             : mtOptHtml(qKey, o);
         }).join('') + '</div>';
     var explainHtml = '<div class="mt-giai" hidden></div>';
-    return mtPartHtml(q) + '<div class="mt-q" data-mt-qkey="' + qKey + '">' +
+    // cau chi co nut A B C (tranh/tu o ngan chung phia tren): the gon, 3 cau mot hang
+    var gon = q.letters && !q.prompt && !q.img;
+    return mtPartHtml(q) + '<div class="mt-q' + (gon ? ' mt-q-gon' : '') + '" data-mt-qkey="' + qKey + '">' +
       '<div class="mt-q-num">' + q.n + '</div>' +
       '<div class="mt-q-body">' + imgHtml + promptHtml + optsHtml +
       pendingTag + explainHtml +

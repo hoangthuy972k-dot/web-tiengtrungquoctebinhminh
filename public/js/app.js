@@ -4966,6 +4966,7 @@
 
     rsHideNotice('#wbContent');
     wbBindResume();
+    wbGiaiTai(lesson);
     loadLessonWorkbook(lesson).then(function (data) {
       wbSections = (data && data.sections) || [];
       wbActiveIdx = 0;
@@ -5116,9 +5117,9 @@
     var left = st.total - st.done;
     var daNop = !!(currentHubLesson && (getLessonScores(currentHubLesson) || {}).workbook);
     o.innerHTML =
-      '<div class="wb-cuoi-tk"><b>Đã làm ' + st.done + '/' + st.total + ' câu</b>' + (st.done ? ' · <span class="wb-prog-correct">✓ đúng ' + st.correct + '</span>' : '') +
+      '<div class="wb-cuoi-tk"><span class="wb-cuoi-dong"><b>Đã làm ' + st.done + '/' + st.total + ' câu</b>' + (st.done ? '<span class="wb-prog-correct">✓ đúng ' + st.correct + '</span>' : '') + '</span>' +
         (left ? '<small>Còn ' + left + ' câu chưa làm' + ' — <button type="button" class="wb-cuoi-link" id="wbCuoiCon">làm tiếp câu chưa làm ↑</button></small>' : '<small>🎉 Em đã làm hết các câu</small>') + '</div>' +
-      '<button type="button" class="btn btn-primary wb-cuoi-nop" id="wbCuoiNop">✅ ' + (daNop ? 'Nộp lại bài' : 'Nộp bài') + '</button>';
+      '<div class="wb-cuoi-nut"><button type="button" class="btn btn-primary wb-cuoi-nop" id="wbCuoiNop">✅ ' + (daNop ? 'Nộp lại bài' : 'Nộp bài') + '</button><small>Nộp xong sẽ hiện đáp án và lời giải từng câu</small></div>';
     $('#wbCuoiCon', o) && $('#wbCuoiCon', o).addEventListener('click', wbGoNextUnanswered);
     $('#wbCuoiNop', o).addEventListener('click', wbNopBai);
   }
@@ -5129,12 +5130,32 @@
     // nop giay trang thi bai tap ve nha (Khoa hoc) se hien 'da lam' -> phai lam it nhat mot nua
     if (st.done < Math.ceil(st.total / 2)) { alert('Em mới làm ' + st.done + '/' + st.total + ' câu — làm ít nhất một nửa số câu rồi nộp nhé!'); wbGoNextUnanswered(); return; }
     if (left && !confirm('Em còn ' + left + ' câu chưa làm — câu chưa làm tính là sai. Vẫn nộp bài?')) return;
+    wbDaNopPhien = true;
+    wbMoDapAn(true);
+    st = wbStats();
     var prev = (getLessonScores(currentHubLesson) || {}).workbook;
     // giu ket qua tot nhat (nop lai ma it dung hon thi khong ghi de)
     if (!prev || prev.total !== st.total || st.correct > prev.correct) recordLessonScore(currentHubLesson, 'workbook', { correct: st.correct, total: st.total });
     var pt = Math.round(100 * st.correct / st.total);
     showToast('📨 Đã nộp sách bài tập: đúng ' + st.correct + '/' + st.total + ' câu (' + pt + '%)' + (pt >= 80 ? ' — giỏi lắm! 🎉' : ''));
     wbRenderProgress();
+  }
+
+  // Sau khi nop ca sach: phan dang xem hien dap an + loi giai (bang dien mo san, de thi cham luon)
+  function wbMoDapAn(cuon) {
+    var wrap = $('#wbContent');
+    if (!wrap) return;
+    $all('.wb-drill-block', wrap).forEach(function (b) {
+      if (b.classList.contains('is-revealed')) return;
+      b.classList.add('is-revealed');
+      var nut = $('.wb-reveal-btn[data-reveal-target="' + b.id + '"]', wrap);
+      if (nut) nut.textContent = '🙈 Ẩn đáp án';
+    });
+    var nop = $('#mtSubmitBtn', wrap);
+    if (nop && !mtSubmitted) nop.click();
+    wbGiaiDien();
+    var dau = cuon && ($('#mtResultBar:not([hidden])', wrap) || $('.wb-drill-block', wrap));
+    if (dau) setTimeout(function () { dau.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
   }
 
   // Nhay toi cau chua lam dau tien (doi tab neu cau do o phan khac)
@@ -5177,6 +5198,7 @@
         wbPersist();
         renderWbTabs();
         renderWbContent();
+        if (wbDaNopPhien) wbMoDapAn(false);
       });
     });
   }
@@ -5318,9 +5340,64 @@
   }
 
   var wbBlockSeq = 0;
+
+  // ---- Loi giai sach bai tap: public/js/sbt-giai/<bai>.json { 'L1': { why, dich }, 'D0.2': { why } }
+  // (soan bang tools/sbt-giai; khoa giong mtKey / thu tu bang dien trong bai). Tai rieng de khong lam nang file bai.
+  var wbGiai = null;
+  var wbGiaiBai = '';
+  var wbDaNopPhien = false;
+  function wbGiaiTai(lesson) {
+    var bai = String((lesson && lesson.fullPageUrl) || '').split('/').pop().replace(/\.html.*$/, '');
+    wbGiai = null; wbGiaiBai = bai; wbDaNopPhien = false;
+    if (!bai || !window.fetch) return;
+    fetch('/js/sbt-giai/' + bai + '.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (g) { if (g && wbGiaiBai === bai) { wbGiai = g; wbGiaiDien(); } })
+      .catch(function () {});
+  }
+  // chi cho phep <b> va <br> trong loi giai
+  function wbGiaiChu(t) {
+    return String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/&lt;(\/?)b&gt;/g, '<$1b>').replace(/&lt;br\s*\/?&gt;/g, '<br>').replace(/\n/g, '<br>');
+  }
+  function wbGiaiLay(k) { return wbGiai && wbGiai[k] ? wbGiai[k] : null; }
+  // dien loi giai vao cac cho da ve san (khi file loi giai ve sau khi da nop / da xem dap an)
+  function wbGiaiDien() {
+    var wrap = $('#wbContent');
+    if (!wrap) return;
+    $all('[data-giai-key]', wrap).forEach(function (el) {
+      var g = wbGiaiLay(el.getAttribute('data-giai-key'));
+      if (!g) return;
+      if (g.why && !el.getAttribute('data-co')) {
+        el.setAttribute('data-co', '1');
+        el.innerHTML = '<span class="mt-giai-tieu">💡 Vì sao?</span><div class="mt-giai-noi">' + wbGiaiChu(g.why) + '</div>';
+        el.hidden = false;
+      }
+    });
+    $all('[data-giai-dich]', wrap).forEach(function (el) {
+      var g = wbGiaiLay(el.getAttribute('data-giai-dich'));
+      if (!g || !g.dich || el.getAttribute('data-co')) return;
+      el.setAttribute('data-co', '1');
+      el.innerHTML = '<span class="mt-giai-tieu">Dịch</span><div class="mt-giai-noi">' + wbGiaiChu(g.dich) + '</div>';
+      el.hidden = false;
+    });
+  }
+  // thu tu bang dien (blankdrill) tinh tren ca bai — khop khoa 'D<k>.<o>' cua file loi giai
+  function wbDrillThuTu(si, bi) {
+    var k = 0;
+    for (var i = 0; i < wbSections.length; i++) {
+      var bl = wbSections[i].blocks || [];
+      for (var j = 0; j < bl.length; j++) {
+        if (i === si && j === bi) return k;
+        if (bl[j].type === 'blankdrill') k++;
+      }
+    }
+    return k;
+  }
   function wbRenderBlankdrill(block, si, bi) {
     var blockId = 'wbdrill-' + (wbBlockSeq++);
-    return '<div class="wb-block" id="' + blockId + '">' +
+    var dk = wbDrillThuTu(si, bi);
+    return '<div class="wb-block wb-drill-block" id="' + blockId + '">' +
       (block.caption ? '<div class="wb-block-caption">' + block.caption + '</div>' : '') +
       '<p class="wb-note">' + (block.hint || 'Nghe audio phía trên, điền trực tiếp vào ô trống rồi bấm "Xem đáp án" để đối chiếu.') + '</p>' +
       '<div class="wb-drill-chips">' +
@@ -5330,10 +5407,11 @@
           it.before +
           '<input type="text" class="wb-drill-input" maxlength="' + (block.maxlength || 6) + '" autocomplete="off" spellcheck="false" data-wbq="' + wbQid(si, bi, ii) + '" data-wbans="' + String(it.answer).replace(/"/g, '&quot;') + '"' + (it.accept && it.accept.length ? ' data-wbacc="' + it.accept.join('|').replace(/"/g, '&quot;') + '"' : '') + '>' +
           it.after +
-          '<span class="wb-drill-answer">→ ' + it.answer + '</span></span>';
+          '<span class="wb-drill-answer">→ ' + it.answer + (it.accept && it.accept.length ? ' <small>(hoặc ' + it.accept.join(', ') + ')</small>' : '') + '</span>' +
+          '<span class="wb-drill-giai mt-giai-dong mt-giai-vi" data-giai-key="D' + dk + '.' + ii + '" hidden></span></span>';
       }).join('') +
       '</div>' +
-      '<button type="button" class="wb-reveal-btn" data-reveal-target="' + blockId + '">👁️ Xem đáp án</button>' +
+      '<button type="button" class="wb-reveal-btn" data-reveal-target="' + blockId + '">👁️ Xem đáp án & lời giải</button>' +
       '</div>';
   }
 
@@ -5490,9 +5568,7 @@
             ? '<button type="button" class="mt-opt mt-opt-letter" data-mt-q="' + qKey + '" data-mt-key="' + o.key + '">' + o.key + '</button>'
             : mtOptHtml(qKey, o);
         }).join('') + '</div>';
-    var explainHtml = q.script || q.vn
-      ? '<div class="mt-q-explain" hidden>' + (q.free ? '<div class="mt-q-vn">Câu tham khảo (tự đối chiếu):</div>' : '') + (q.script ? '<div class="hanzi">' + q.script.replace(/\n/g, '<br>') + '</div>' : '') + (q.vn ? '<div class="mt-q-vn">' + q.vn.replace(/\n/g, '<br>') + '</div>' : '') + '</div>'
-      : '';
+    var explainHtml = '<div class="mt-giai" hidden></div>';
     return mtPartHtml(q) + '<div class="mt-q" data-mt-qkey="' + qKey + '">' +
       '<div class="mt-q-num">' + q.n + '</div>' +
       '<div class="mt-q-body">' + imgHtml + promptHtml + optsHtml +
@@ -5507,6 +5583,7 @@
     var writingHtml = writing.map(function (q) { return mtQuestionHtml(q, 'W' + q.n); }).join('');
     var hasPending = mtAll(block).some(function (q) { return !q.answer && !q.free; });
     return '<div class="wb-block mt-wrap" data-wbq-base="' + wbQid(si, bi, '') + '">' +
+      '<div id="mtResultBar" class="mt-result-bar" hidden></div>' +
       (block.listening.length ? '<div class="mt-part-title">🎧 Nghe (câu ' + mtRange(block.listening) + ')</div>' : '') +
       (hasPending ? '<p class="wb-note">Phần này chưa có đáp án chính thức từ sách, tạm thời chưa chấm điểm — vẫn có thể chọn để luyện tập.</p>' : '') +
       (block.note ? '<p class="wb-note">' + block.note + '</p>' : '') +
@@ -5514,8 +5591,7 @@
       '<div class="mt-part-title">📖 Đọc (câu ' + mtRange(block.reading) + ')</div>' +
       '<div class="mt-q-list">' + readingHtml + '</div>' +
       (writing.length ? '<div class="mt-part-title">✍️ Viết (câu ' + mtRange(writing) + ')</div><div class="mt-q-list">' + writingHtml + '</div>' : '') +
-      '<div id="mtResultBar" class="mt-result-bar" hidden></div>' +
-      '<button type="button" id="mtSubmitBtn" class="wb-reveal-btn">✅ Nộp bài</button>' +
+      '<button type="button" id="mtSubmitBtn" class="wb-reveal-btn mt-nop">✅ Nộp bài</button>' +
       '</div>';
   }
 
@@ -5525,31 +5601,68 @@
     return !!v && [q.answer].concat(q.accept || []).some(function (a) { return wbNorm(a) === v; });
   }
 
+  // Hien mot phuong an trong the loi giai: chu cai + chu Han + pinyin, hoac tranh nho
+  function mtPaHtml(q, key) {
+    var o = (q.options || []).filter(function (x) { return x.key === key; })[0] ||
+      (q.bank || mtBankCua(q) || []).filter(function (x) { return x.key === key; })[0];
+    if (!o) return '<b class="mt-giai-chu">' + key + '</b>';
+    if (o.img) return '<b class="mt-giai-chu">' + key + '</b><img class="mt-giai-anh" src="' + o.img + '" alt="">';
+    return '<b class="mt-giai-chu">' + key + '</b><span class="hanzi">' + (o.text || '') + '</span>' + (o.py ? '<span class="mt-giai-py">' + o.py + '</span>' : '');
+  }
+  // ngan dung chung cua nhom cau (q.bank nam o cau dau nhom)
+  var mtBankHienTai = null;
+  function mtBankCua(q) { return q.bank || (q.letters ? mtBankHienTai : null); }
+  function mtGiaiHtml(q, qKey, picked, tt) {
+    var dau;
+    if (tt === 'tu') {
+      var used = q.must ? String(picked || '').indexOf(q.must) > -1 : !!picked;
+      dau = '<span class="mt-giai-nhan ' + (used ? 'is-dung' : 'is-trong') + '">' + (used ? '✓ Đã viết' : '✎ Tự viết') + '</span>' +
+        (q.must ? '<span class="mt-giai-ghi">' + (used ? 'Câu của em có dùng từ ' : picked ? 'Câu của em chưa dùng từ ' : 'Em chưa viết câu với từ ') + '<span class="hanzi">' + q.must + '</span> · tự đối chiếu với câu tham khảo</span>' : '<span class="mt-giai-ghi">Tự đối chiếu với câu tham khảo</span>');
+    } else if (tt === 'cho') {
+      dau = '<span class="mt-giai-nhan is-trong">Chưa có đáp án</span>';
+    } else {
+      var daHtml = q.input ? '<b class="mt-giai-chu hanzi">' + q.answer + '</b>' : mtPaHtml(q, q.answer);
+      dau = '<span class="mt-giai-nhan ' + (tt === 'dung' ? 'is-dung">✓ Đúng' : tt === 'sai' ? 'is-sai">✗ Chưa đúng' : 'is-trong">○ Chưa làm') + '</span>' +
+        (tt === 'sai' ? '<span class="mt-giai-em">Em chọn ' + (q.input ? '<b class="hanzi">' + picked + '</b>' : mtPaHtml(q, picked)) + '</span>' : '') +
+        '<span class="mt-giai-da">Đáp án ' + daHtml + '</span>';
+    }
+    var g = wbGiaiLay(qKey);
+    var dich = q.vn || (g && g.dich);
+    return '<div class="mt-giai-dau">' + dau + '</div>' +
+      (q.script ? '<div class="mt-giai-dong"><span class="mt-giai-tieu">' + (q.free ? 'Câu tham khảo' : q.prompt ? 'Câu mẫu' : '🎧 Lời nghe') + '</span><div class="mt-giai-noi hanzi">' + q.script.replace(/\n/g, '<br>') + '</div></div>' : '') +
+      (dich ? '<div class="mt-giai-dong" data-co="1"><span class="mt-giai-tieu">Dịch</span><div class="mt-giai-noi">' + (q.vn ? q.vn.replace(/\n/g, '<br>') : wbGiaiChu(dich)) + '</div></div>'
+        : '<div class="mt-giai-dong" data-giai-dich="' + qKey + '" hidden></div>') +
+      (g && g.why ? '<div class="mt-giai-dong mt-giai-vi" data-co="1" data-giai-key="' + qKey + '"><span class="mt-giai-tieu">💡 Vì sao?</span><div class="mt-giai-noi">' + wbGiaiChu(g.why) + '</div></div>'
+        : '<div class="mt-giai-dong mt-giai-vi" data-giai-key="' + qKey + '" hidden></div>');
+  }
+
   function mtGrade(block) {
     var all = mtAll(block);
     var correctCount = 0;
     var gradableCount = 0;
+    var oSo = [];
+    mtBankHienTai = null;
     all.forEach(function (q) {
       var qKey = mtKey(block, q);
       var picked = mtAnswers[qKey];
       var qEl = document.querySelector('.mt-q[data-mt-qkey="' + qKey + '"]');
-      if (qEl) {
-        var ex = $('.mt-q-explain', qEl);
-        if (ex) ex.hidden = false;
+      if (q.bank) mtBankHienTai = q.bank;
+      else if (q.part) mtBankHienTai = null;
+      var tt = !q.answer ? (q.free ? 'tu' : 'cho') : mtRight(q, picked) ? 'dung' : (picked == null || picked === '') ? 'trong' : 'sai';
+      var giaiEl = qEl && $('.mt-giai', qEl);
+      if (giaiEl) {
+        giaiEl.className = 'mt-giai is-' + tt;
+        giaiEl.innerHTML = mtGiaiHtml(q, qKey, picked, tt);
+        giaiEl.hidden = false;
       }
+      if (qEl) { qEl.classList.remove('is-dung', 'is-sai', 'is-trong'); if (tt === 'dung' || tt === 'sai' || tt === 'trong') qEl.classList.add('is-' + tt); }
+      if (q.answer) oSo.push({ n: q.n, k: qKey, tt: tt });
       if (!q.answer) {
         if (qEl) $all('.mt-opt, .mt-input', qEl).forEach(function (btn) { btn.disabled = true; });
-        // cau tu viet (q.free): chi nhac neu chua dung tu de bai cho (q.must), khong tinh diem
-        var ex2 = q.free && q.must && qEl && $('.mt-q-explain', qEl);
-        if (ex2) {
-          var used = String(picked || '').indexOf(q.must) > -1;
-          ex2.insertAdjacentHTML('afterbegin', '<div class="mt-q-vn" style="font-weight:700;color:var(' + (used ? '--color-green-600' : '--color-red-600') + ');">' +
-            (used ? '✓ Câu của em có dùng từ <span class="hanzi">' + q.must + '</span>.' : (picked ? '✗ Câu của em chưa dùng từ ' : '✗ Em chưa viết câu với từ ') + '<span class="hanzi">' + q.must + '</span>.') + '</div>');
-        }
         return;
       }
       gradableCount++;
-      var isCorrect = mtRight(q, picked);
+      var isCorrect = tt === 'dung';
       if (isCorrect) correctCount++;
       if (!qEl) return;
       var inp = $('.mt-input', qEl);
@@ -5566,7 +5679,25 @@
         else if (key === picked) btn.classList.add('is-wrong');
       });
     });
-    return { correct: correctCount, total: gradableCount };
+    return { correct: correctCount, total: gradableCount, o: oSo };
+  }
+
+  // Bang ket qua sau khi nop: diem to + o so cau (xanh dung / do sai / xam chua lam) bam de nhay toi cau, loc chi cau sai
+  function mtKetQuaHtml(result) {
+    var sai = result.o.filter(function (x) { return x.tt === 'sai'; }).length;
+    var trong = result.o.filter(function (x) { return x.tt === 'trong'; }).length;
+    var pt = result.total ? Math.round(100 * result.correct / result.total) : 0;
+    var loi = pt >= 90 ? 'Xuất sắc! 🎉' : pt >= 70 ? 'Làm tốt lắm! 👏' : pt >= 50 ? 'Khá rồi — xem lời giải các câu sai nhé.' : 'Đọc kỹ lời giải từng câu rồi làm lại nhé, em sẽ tiến bộ!';
+    return '<div class="mt-kq-dau">' +
+        '<div class="mt-kq-diem" style="--pt:' + pt + '"><b>' + result.correct + '</b><span>/' + result.total + '</span></div>' +
+        '<div class="mt-kq-chu"><b>' + loi + '</b>' +
+          '<span class="mt-kq-dem"><i class="is-dung"></i>' + result.correct + ' đúng <i class="is-sai"></i>' + sai + ' sai' + (trong ? ' <i class="is-trong"></i>' + trong + ' chưa làm' : '') + '</span>' +
+          '<small>Đáp án và lời giải hiện ngay dưới từng câu. Bấm số câu để nhảy tới.</small></div>' +
+      '</div>' +
+      '<div class="mt-kq-o">' + result.o.map(function (x) {
+        return '<button type="button" class="mt-kq-so is-' + x.tt + '" data-mt-toi="' + x.k + '" aria-label="Câu ' + x.n + (x.tt === 'dung' ? ' đúng' : x.tt === 'sai' ? ' sai' : ' chưa làm') + '">' + x.n + '</button>';
+      }).join('') + '</div>' +
+      (sai + trong ? '<label class="mt-kq-loc"><input type="checkbox" id="mtChiSai"> Chỉ xem câu sai / chưa làm</label>' : '');
   }
 
   function wbRenderDialoguePics(block) {
@@ -5645,7 +5776,7 @@
       });
       var submitBtn = $('#mtSubmitBtn');
       if (submitBtn) {
-        submitBtn.addEventListener('click', function () {
+        submitBtn.addEventListener('click', function (ev) {
           if (mtSubmitted) {
             // "Lam lai" de kiem tra: bo phan bai kiem tra da luu, giu cac phan khac
             if (wbSaved.secs[wbActiveIdx]) wbSaved.secs[wbActiveIdx].mt = null;
@@ -5659,7 +5790,21 @@
           var result = mtGrade(mockTestBlock);
           var bar = $('#mtResultBar');
           bar.hidden = false;
-          bar.innerHTML = '🎯 Em làm đúng <strong>' + result.correct + '/' + result.total + '</strong> câu.';
+          bar.innerHTML = mtKetQuaHtml(result);
+          $('.mt-wrap', wrap).classList.add('da-nop');
+          $all('[data-mt-toi]', bar).forEach(function (b) {
+            b.addEventListener('click', function () {
+              var el = $('.mt-q[data-mt-qkey="' + b.getAttribute('data-mt-toi') + '"]', wrap);
+              if (!el) return;
+              el.hidden = false;
+              el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              el.classList.add('wb-hl');
+              setTimeout(function () { el.classList.remove('wb-hl'); }, 1800);
+            });
+          });
+          var loc = $('#mtChiSai', bar);
+          if (loc) loc.addEventListener('change', function () { $('.mt-wrap', wrap).classList.toggle('chi-sai', loc.checked); });
+          if (ev && ev.isTrusted) setTimeout(function () { bar.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
           recordLessonScore(currentHubLesson, 'workbook-mocktest', { correct: result.correct, total: result.total });
           // ghi tung cau vao tien do chung cua sach bai tap (+ sao cho cau dung)
           var mtBase = $('.mt-wrap', wrap) ? $('.mt-wrap', wrap).getAttribute('data-wbq-base') : null;
@@ -5693,7 +5838,8 @@
         var target = document.getElementById(btn.getAttribute('data-reveal-target'));
         if (!target) return;
         var revealed = target.classList.toggle('is-revealed');
-        btn.textContent = revealed ? '🙈 Ẩn đáp án' : '👁️ Xem đáp án';
+        btn.textContent = revealed ? '🙈 Ẩn đáp án' : '👁️ Xem đáp án & lời giải';
+        if (revealed) wbGiaiDien();
       });
     });
     // gan qid cho tung cau de thi thu (theo thu tu cac cau co dap an)

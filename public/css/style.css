@@ -10395,3 +10395,125 @@ a.assign-part { text-decoration: none; }
 .qr-khong-nghe { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: calc(-1 * var(--space-2)) 0 var(--space-4); text-align: center; }
 .qr-khong-nghe button { min-height: 44px; padding: 0 14px; border: 0; background: none; color: var(--fg-gray-600, #65564e); font: inherit; font-size: .95rem; text-decoration: underline; cursor: pointer; }
 .qr-khong-nghe .py-inline { font-size: 1.3rem; font-weight: 700; color: var(--fg-blue-600); }
+
+/* =====================================================================
+   Sach bai tap — dap an & loi giai sau khi nop bai (moi cap).
+   Bang ket qua o dau de: vong diem + o so cau (xanh dung / do sai / xam chua lam).
+   Moi cau: the loi giai ngay duoi phuong an — nhan dung/sai, em chon, dap an,
+   loi nghe, dich, "Vi sao?" (tu public/js/sbt-giai/<bai>.json).
+   ===================================================================== */
+.mt-giai[hidden], .mt-giai-dong[hidden] { display: none !important; }
+.mt-result-bar {
+  margin: 0 0 var(--space-5);
+  padding: clamp(14px, 2.4vw, 20px);
+  text-align: left;
+  background: var(--lop-giay);
+  border: 2px solid var(--lop-vien);
+  border-radius: 20px;
+  box-shadow: 0 4px 0 var(--lop-mo);
+  scroll-margin-top: 80px;
+}
+.mt-kq-dau { display: flex; align-items: center; gap: clamp(12px, 2.4vw, 20px); }
+.mt-kq-diem {
+  --pt: 0;
+  flex: 0 0 auto;
+  width: 88px; height: 88px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background:
+    radial-gradient(closest-side, var(--lop-giay) 77%, transparent 79% 100%),
+    conic-gradient(var(--lop-dung) calc(var(--pt) * 1%), var(--lop-o) 0);
+  font-variant-numeric: tabular-nums;
+}
+.mt-kq-diem b { font-size: 1.75rem; line-height: 1; color: var(--fg-gray-900); }
+.mt-kq-diem span { font-size: 1rem; line-height: 1; color: var(--fg-text-muted); font-weight: 700; }
+.mt-kq-chu { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.mt-kq-chu > b { font-size: 1.08rem; color: var(--fg-gray-900); text-wrap: balance; }
+.mt-kq-chu small { color: var(--fg-text-muted); font-size: 0.85rem; line-height: 1.45; }
+.mt-kq-dem { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 0.92rem; font-weight: 600; color: var(--fg-gray-800); }
+.mt-kq-dem i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-left: 6px; }
+.mt-kq-dem i:first-child { margin-left: 0; }
+.mt-kq-dem i.is-dung, .mt-kq-so.is-dung { background: var(--lop-dung); }
+.mt-kq-dem i.is-sai, .mt-kq-so.is-sai { background: var(--lop-sai); }
+.mt-kq-dem i.is-trong { background: var(--lop-o); }
+.mt-kq-o { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.mt-kq-so {
+  min-width: 38px; height: 38px; padding: 0 6px;
+  border: 0; border-radius: 11px;
+  color: #fff; font: inherit; font-weight: 800; font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--lop-mo);
+  transition: transform 0.12s ease;
+}
+.mt-kq-so.is-trong { background: transparent; color: var(--fg-gray-700); border: 2px dashed var(--lop-o); box-shadow: none; }
+.mt-kq-so:hover { transform: translateY(-2px); }
+.mt-kq-so:focus-visible { outline: 3px solid var(--lop-chon); outline-offset: 2px; }
+.mt-kq-loc { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; min-height: 40px; font-size: 0.92rem; font-weight: 600; color: var(--fg-gray-800); cursor: pointer; }
+.mt-kq-loc input { width: 18px; height: 18px; accent-color: var(--lop-sai); }
+.mt-wrap.chi-sai .mt-q.is-dung { display: none; }
+.mt-nop { display: block; width: 100%; max-width: 360px; margin: var(--space-5) auto 0; min-height: 48px; font-size: 1rem; }
+
+/* So cau doi mau theo ket qua */
+.mt-q { scroll-margin-top: 80px; }
+.mt-q.is-dung .mt-q-num { background: var(--lop-dung); color: #fff; }
+.mt-q.is-sai .mt-q-num { background: var(--lop-sai); color: #fff; }
+.mt-q.is-trong .mt-q-num { background: transparent; border: 2px dashed var(--lop-o); }
+.mt-q.is-sai { border-color: color-mix(in srgb, var(--lop-sai) 55%, var(--lop-vien)); }
+
+/* The loi giai */
+.mt-giai {
+  margin-top: var(--space-3);
+  padding: 12px clamp(12px, 2vw, 16px) 6px;
+  border-radius: 16px;
+  background: var(--color-gray-50);
+  border: 1.5px solid var(--lop-o);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--fg-gray-800);
+}
+.mt-giai.is-dung { background: var(--color-green-50); border-color: color-mix(in srgb, var(--lop-dung) 35%, transparent); }
+.mt-giai.is-sai { background: var(--color-red-50); border-color: color-mix(in srgb, var(--lop-sai) 35%, transparent); }
+.mt-giai-dau { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding-bottom: 8px; }
+.mt-giai-nhan { display: inline-flex; align-items: center; padding: 3px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 800; color: #fff; background: var(--fg-gray-600, #65564e); }
+.mt-giai-nhan.is-dung { background: var(--lop-dung); }
+.mt-giai-nhan.is-sai { background: var(--lop-sai); }
+.mt-giai-nhan.is-trong { background: transparent; color: var(--fg-gray-700); border: 1.5px dashed currentColor; }
+.mt-giai-em, .mt-giai-da { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.92rem; color: var(--fg-gray-700); }
+.mt-giai-em .hanzi, .mt-giai-da .hanzi { font-size: 1.05rem; font-weight: 700; color: var(--fg-gray-900); }
+.mt-giai-chu { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 999px; font-size: 0.85rem; font-weight: 800; color: #fff; background: var(--lop-dung); }
+.mt-giai-em .mt-giai-chu { background: var(--lop-sai); }
+.mt-giai-chu.hanzi { font-size: 1rem; padding: 0 10px; }
+.mt-giai-py { font-size: 0.8rem; color: var(--fg-text-muted); }
+.mt-giai-anh { height: 46px; width: auto; border-radius: 8px; border: 1px solid var(--lop-o); background: #fff; }
+.mt-giai-dong { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 12px; padding: 9px 0; border-top: 1px dashed var(--lop-o); }
+.mt-giai-tieu { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.02em; color: var(--fg-text-muted); padding-top: 3px; }
+.mt-giai-noi { min-width: 0; overflow-wrap: anywhere; }
+.mt-giai-noi.hanzi { font-size: 1.05rem; line-height: 1.75; color: var(--fg-gray-900); }
+.mt-giai-vi .mt-giai-tieu { color: var(--color-amber-600, #b45309); }
+.mt-giai-vi .mt-giai-noi { color: var(--fg-gray-900); }
+.mt-giai-noi b { color: var(--fg-gray-900); }
+@media (max-width: 560px) {
+  .mt-giai-dong { grid-template-columns: 1fr; padding: 8px 0; }
+  .mt-kq-diem { width: 74px; height: 74px; }
+  .mt-kq-diem b { font-size: 1.45rem; }
+}
+
+/* Bang dien: xem dap an thi moi o hien them loi giai, luoi gian rong de doc */
+.wb-drill-block.is-revealed .wb-drill-chips { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.wb-drill-giai { flex-basis: 100%; display: block; margin-top: 6px; padding: 8px 2px 0; text-align: left; font-family: var(--font-body, 'Be Vietnam Pro', sans-serif); font-size: 0.88rem; line-height: 1.55; font-weight: 400; color: var(--fg-gray-800); }
+.wb-drill-giai .mt-giai-tieu { display: block; padding: 0 0 2px; }
+.wb-drill-block:not(.is-revealed) .wb-drill-giai { display: none !important; }
+.wb-drill-answer small { font-weight: 500; color: var(--fg-text-muted); }
+/* Da nop: moi cau mot hang de doc loi giai thoai mai; nhan "Vi sao?" nam tren noi dung */
+.mt-wrap.da-nop .mt-q-list { grid-template-columns: minmax(0, 1fr); }
+.mt-giai-dong { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.mt-giai-tieu { padding-top: 0; }
+@media (min-width: 720px) {
+  .mt-wrap.da-nop .mt-giai-dong { grid-template-columns: 104px minmax(0, 1fr); gap: 4px 14px; }
+  .mt-wrap.da-nop .mt-giai-tieu { padding-top: 3px; }
+}
+.wb-cuoi-dong { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.wb-cuoi-nut { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.wb-cuoi-nut small { font-size: 0.8rem; color: var(--fg-text-muted); text-align: center; }
+@media (max-width: 560px) { .wb-cuoi-nut { width: 100%; } }

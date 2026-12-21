@@ -2652,11 +2652,88 @@ var wbData = {
     },
     {
       title: 'Mô phỏng đề thi',
+      audio: '/audio/hsk3v3-bai-9/wb-mocktest.mp3',
       blocks: [
         {
           type: 'mocktest',
-          note: 'Sách chưa có file nghe nên phần Nghe (câu 1–10) tạm chưa đưa lên. Làm phần Đọc và Viết rồi bấm "Nộp bài".',
-          listening: [],
+          note: 'Phần Nghe: bấm nút phát ở đầu mục, nghe hết bài rồi chọn đáp án — mỗi câu được đọc hai lần, có câu ví dụ trước mỗi phần.',
+          listening: [
+            {
+              n: 1,
+              part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)',
+              bank: [
+                { key: 'A', img: '/images/hsk3v3-bai-9-wb/la.webp' },
+                { key: 'B', img: '/images/hsk3v3-bai-9-wb/lb.webp' },
+                { key: 'C', img: '/images/hsk3v3-bai-9-wb/lc.webp' },
+                { key: 'D', img: '/images/hsk3v3-bai-9-wb/ld.webp' }
+              ],
+              letters: ['A', 'B', 'C'],
+              answer: 'C'
+            },
+            { n: 2, letters: ['A', 'B', 'C'], answer: 'A' },
+            { n: 3, letters: ['A', 'B', 'C'], answer: 'B' },
+            {
+              n: 4,
+              part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng',
+              options: [
+                { key: 'A', text: '球踢得不好', py: 'qiú tī de bù hǎo' },
+                { key: 'B', text: '没看完比赛', py: 'méi kànwán bǐsài' },
+                { key: 'C', text: '现在很着急', py: 'xiànzài hěn zháojí' }
+              ],
+              answer: 'B'
+            },
+            {
+              n: 5,
+              options: [
+                { key: 'A', text: '去旅游了', py: 'qù lǚyóu le' },
+                { key: 'B', text: '在公司工作', py: 'zài gōngsī gōngzuò' },
+                { key: 'C', text: '出国比赛了', py: 'chūguó bǐsài le' }
+              ],
+              answer: 'C'
+            },
+            {
+              n: 6,
+              options: [
+                { key: 'A', text: '注意打球', py: 'zhùyì dǎqiú' },
+                { key: 'B', text: '别去比赛了', py: 'bié qù bǐsài le' },
+                { key: 'C', text: '现在多练习', py: 'xiànzài duō liànxí' }
+              ],
+              answer: 'A'
+            },
+            {
+              n: 7,
+              part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng',
+              options: [{ key: 'A', text: '跑步', py: 'pǎobù' }, { key: 'B', text: '参加比赛', py: 'cānjiā bǐsài' }, { key: 'C', text: '看奥运会', py: 'kàn Àoyùnhuì' }],
+              answer: 'C'
+            },
+            {
+              n: 8,
+              options: [
+                { key: 'A', text: '练唱歌', py: 'liàn chànggē' },
+                { key: 'B', text: '打网球', py: 'dǎ wǎngqiú' },
+                { key: 'C', text: '参加唱歌比赛', py: 'cānjiā chànggē bǐsài' }
+              ],
+              answer: 'A'
+            },
+            {
+              n: 9,
+              options: [
+                { key: 'A', text: '运动', py: 'yùndòng' },
+                { key: 'B', text: '去商场', py: 'qù shāngchǎng' },
+                { key: 'C', text: '参加比赛', py: 'cānjiā bǐsài' }
+              ],
+              answer: 'A'
+            },
+            {
+              n: 10,
+              options: [
+                { key: 'A', text: '爱唱歌跳舞', py: 'ài chànggē tiàowǔ' },
+                { key: 'B', text: '不喜欢运动', py: 'bù xǐhuan yùndòng' },
+                { key: 'C', text: '喜欢参加比赛', py: 'xǐhuan cānjiā bǐsài' }
+              ],
+              answer: 'C'
+            }
+          ],
           reading: [
             {
               n: 11,
@@ -2875,7 +2952,3 @@ var wbData = {
     }
   ]
 };
-
-// ==== trucQuanData — tools/truc-quan/gan.js từ tools/truc-quan/hsk3v3/bai-9.json (đừng sửa tay) ====
-var trucQuanData = {"khoiDong":{"de":"Bài 9 nói về thể thao: luyện tập, thi đấu, xem bóng đá. Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.","goiY":"chọn từ mới đúng cho mỗi ảnh","nhanTen":"Từ mới","khen":"🎉 Đúng hết! Em ghi điểm rồi!","mon":[{"src":"/images/truc-quan/hsk3v3/bai-9/wang-qiu.webp","w":720,"h":540,"chu":"","ten":"网球","py":"wǎngqiú","vn":"quần vợt, tennis","giai":"Quả bóng xanh vàng có lớp lông nỉ mắc trên lưới — 网球 wǎngqiú (quần vợt). Gia Nguyệt: 我想参加网球比赛。"},{"src":"/images/truc-quan/hsk3v3/bai-9/qiu-chang.webp","w":600,"h":450,"chu":"","ten":"球场","py":"qiúchǎng","vn":"sân bóng","giai":"Sân cỏ xanh với khán đài xung quanh — 球场 qiúchǎng (sân bóng). Lý Văn: 我正在球场打球呢。"},{"src":"/images/truc-quan/hsk3v3/bai-9/de-fen.webp","w":720,"h":540,"chu":"","ten":"得分","py":"défēn","vn":"ghi điểm, ghi bàn; điểm số, tỉ số","giai":"Bảng điện tử hiện 32 : 23 — tỉ số, điểm của hai đội: 得分 défēn. Thiên Trung: 你们告诉我得分吧。"},{"src":"/images/truc-quan/hsk3v3/bai-9/pi-jiu.webp","w":720,"h":540,"chu":"","ten":"啤酒","py":"píjiǔ","vn":"bia","giai":"Hai cốc bia, một sẫm một vàng — 啤酒 píjiǔ. Lý Văn: 冰箱里有啤酒和饮料。"}]},"capTu":[{"anh":[],"tu":[{"i":0,"zh":"校园","py":"xiàoyuán","pos":"Danh từ","vn":"khuôn viên trường; (thuộc) trường học","hv":"hiệu viên","cum":[{"zh":"在校园里","py":"zài xiàoyuán li","vn":"trong khuôn viên trường"},{"zh":"大学校园","py":"dàxué xiàoyuán","vn":"khuôn viên đại học"}],"vd":[{"zh":"我们的校园很大，也很漂亮。","py":"Wǒmen de xiàoyuán hěn dà, yě hěn piàoliang.","vn":"Khuôn viên trường chúng tôi rất rộng, cũng rất đẹp."}]},{"i":1,"zh":"卡","py":"kǎ","pos":"Danh từ","vn":"thẻ","hv":"ca","cum":[{"zh":"银行卡","py":"yínhángkǎ","vn":"thẻ ngân hàng"},{"zh":"一张卡","py":"yì zhāng kǎ","vn":"một tấm thẻ"}],"vd":[{"zh":"我用信用卡买了一个新手机。","py":"Wǒ yòng xìnyòngkǎ mǎile yí ge xīn shǒujī.","vn":"Tôi dùng thẻ tín dụng mua một chiếc điện thoại mới."},{"zh":"我的校园卡不见了，你看见了吗？","py":"Wǒ de xiàoyuánkǎ bújiàn le, nǐ kànjiàn le ma?","vn":"Thẻ sinh viên của mình không thấy đâu, bạn có thấy không?"}]}]},{"anh":[{"src":"/images/truc-quan/hsk3v3/bai-9/qiu-chang.webp","w":600,"h":450,"chu":"足球场"},{"src":"/images/truc-quan/hsk3v3/bai-9/de-fen.webp","w":720,"h":540,"chu":"得分 32 : 23"}],"tu":[{"i":2,"zh":"球场","py":"qiúchǎng","pos":"Danh từ","vn":"sân bóng","hv":"cầu trường","cum":[{"zh":"篮球场","py":"lánqiúchǎng","vn":"sân bóng rổ"},{"zh":"去球场","py":"qù qiúchǎng","vn":"ra sân bóng"}],"vd":[{"zh":"下了课我们就去球场打篮球吧。","py":"Xiàle kè wǒmen jiù qù qiúchǎng dǎ lánqiú ba.","vn":"Tan học xong chúng mình ra sân chơi bóng rổ nhé."}]},{"i":20,"zh":"得分","py":"défēn","pos":"Động từ / Danh từ","vn":"ghi điểm, ghi bàn; điểm số, tỉ số","hv":"đắc phân","cum":[{"zh":"得了三分","py":"déle sān fēn","vn":"ghi được ba điểm"},{"zh":"得分很高","py":"défēn hěn gāo","vn":"điểm số rất cao"}],"vd":[{"zh":"比赛还没完，现在的得分是三比二。","py":"Bǐsài hái méi wán, xiànzài de défēn shì sān bǐ èr.","vn":"Trận đấu chưa xong, tỉ số bây giờ là 3–2."}]}]},{"anh":[{"src":"/images/truc-quan/hsk3v3/bai-9/wang-qiu.webp","w":720,"h":540,"chu":"网球"}],"tu":[{"i":8,"zh":"网球","py":"wǎngqiú","pos":"Danh từ","vn":"quần vợt, tennis","hv":"võng cầu","cum":[{"zh":"打网球","py":"dǎ wǎngqiú","vn":"chơi quần vợt"},{"zh":"网球场","py":"wǎngqiúchǎng","vn":"sân quần vợt"}],"vd":[{"zh":"我哥哥网球打得非常好。","py":"Wǒ gēge wǎngqiú dǎ de fēicháng hǎo.","vn":"Anh trai tôi chơi quần vợt rất giỏi."},{"zh":"下午我们去网球场吧，我教你打网球。","py":"Xiàwǔ wǒmen qù wǎngqiúchǎng ba, wǒ jiào nǐ dǎ wǎngqiú.","vn":"Chiều nay chúng mình ra sân quần vợt nhé, mình dạy bạn chơi."}]},{"i":9,"zh":"比赛","py":"bǐsài","pos":"Danh từ / Động từ","vn":"trận đấu, cuộc thi; thi đấu","hv":"tỉ tái","cum":[{"zh":"看比赛","py":"kàn bǐsài","vn":"xem thi đấu"},{"zh":"足球比赛","py":"zúqiú bǐsài","vn":"trận bóng đá"}],"vd":[{"zh":"我最喜欢看篮球比赛。","py":"Wǒ zuì xǐhuan kàn lánqiú bǐsài.","vn":"Tôi thích xem thi đấu bóng rổ nhất."}]}]},{"anh":[],"tu":[{"i":4,"zh":"运动会","py":"yùndònghuì","pos":"Danh từ","vn":"đại hội thể dục thể thao","hv":"vận động hội","cum":[{"zh":"开运动会","py":"kāi yùndònghuì","vn":"tổ chức đại hội thể thao"},{"zh":"学校运动会","py":"xuéxiào yùndònghuì","vn":"đại hội thể thao của trường"}],"vd":[{"zh":"我们学校每年十月开运动会。","py":"Wǒmen xuéxiào měi nián shíyuè kāi yùndònghuì.","vn":"Tháng Mười hằng năm trường chúng tôi tổ chức đại hội thể thao."}]},{"i":7,"zh":"参加","py":"cānjiā","pos":"Động từ","vn":"tham gia","hv":"tham gia","cum":[{"zh":"参加比赛","py":"cānjiā bǐsài","vn":"tham gia thi đấu"},{"zh":"参加考试","py":"cānjiā kǎoshì","vn":"dự thi"}],"vd":[{"zh":"这次比赛有二十个学生参加。","py":"Zhè cì bǐsài yǒu èrshí ge xuésheng cānjiā.","vn":"Cuộc thi lần này có hai mươi học sinh tham gia."},{"zh":"明天的生日会你参加吗？","py":"Míngtiān de shēngrìhuì nǐ cānjiā ma?","vn":"Bữa tiệc sinh nhật ngày mai bạn có tham gia không?"}]}]},{"anh":[],"tu":[{"i":6,"zh":"练","py":"liàn","pos":"Động từ","vn":"luyện, tập","hv":"luyện","cum":[{"zh":"练球","py":"liàn qiú","vn":"tập bóng"},{"zh":"练汉字","py":"liàn Hànzì","vn":"tập viết chữ Hán"}],"vd":[{"zh":"你每天练多长时间？","py":"Nǐ měi tiān liàn duō cháng shíjiān?","vn":"Mỗi ngày bạn tập bao lâu?"}]},{"i":10,"zh":"练习","py":"liànxí","pos":"Động từ / Danh từ","vn":"luyện tập; bài tập","hv":"luyện tập","cum":[{"zh":"做练习","py":"zuò liànxí","vn":"làm bài tập"},{"zh":"多练习","py":"duō liànxí","vn":"luyện tập nhiều"}],"vd":[{"zh":"这些练习题很简单，我十分钟就做完了。","py":"Zhèxiē liànxítí hěn jiǎndān, wǒ shí fēnzhōng jiù zuòwán le.","vn":"Mấy bài tập này rất dễ, mười phút là tôi làm xong rồi."}]}]},{"anh":[],"tu":[{"i":21,"zh":"体育","py":"tǐyù","pos":"Danh từ","vn":"thể dục, thể thao","hv":"thể dục","cum":[{"zh":"体育课","py":"tǐyùkè","vn":"giờ thể dục"},{"zh":"体育老师","py":"tǐyù lǎoshī","vn":"giáo viên thể dục"}],"vd":[{"zh":"我对体育很感兴趣，几乎每天都锻炼。","py":"Wǒ duì tǐyù hěn gǎn xìngqù, jīhū měi tiān dōu duànliàn.","vn":"Tôi rất hứng thú với thể thao, gần như ngày nào cũng tập luyện."}]},{"i":23,"zh":"运动员","py":"yùndòngyuán","pos":"Danh từ","vn":"vận động viên","hv":"vận động viên","cum":[{"zh":"足球运动员","py":"zúqiú yùndòngyuán","vn":"cầu thủ bóng đá"},{"zh":"中国运动员","py":"Zhōngguó yùndòngyuán","vn":"vận động viên Trung Quốc"}],"vd":[{"zh":"这位运动员跑得非常快。","py":"Zhè wèi yùndòngyuán pǎo de fēicháng kuài.","vn":"Vận động viên này chạy rất nhanh."}]}]},{"anh":[],"tu":[{"i":3,"zh":"为了","py":"wèile","pos":"Giới từ","vn":"vì, để (chỉ mục đích)","hv":"vị liễu","cum":[{"zh":"为了比赛","py":"wèile bǐsài","vn":"để thi đấu"},{"zh":"为了学好汉语","py":"wèile xuéhǎo Hànyǔ","vn":"để học tốt tiếng Trung"}],"vd":[{"zh":"为了锻炼身体，我每天早上都去跑步。","py":"Wèile duànliàn shēntǐ, wǒ měi tiān zǎoshang dōu qù pǎobù.","vn":"Để rèn luyện sức khoẻ, sáng nào tôi cũng đi chạy bộ."}]},{"i":13,"zh":"只是","py":"zhǐshì","pos":"Phó từ / Liên từ","vn":"chỉ là; nhưng (mà)","hv":"chỉ thị","cum":[{"zh":"只是看看","py":"zhǐshì kànkan","vn":"chỉ xem thôi"},{"zh":"只是有点儿贵","py":"zhǐshì yǒudiǎnr guì","vn":"chỉ là hơi đắt"}],"vd":[{"zh":"这件衣服很漂亮，只是有点儿贵。","py":"Zhè jiàn yīfu hěn piàoliang, zhǐshì yǒudiǎnr guì.","vn":"Chiếc áo này rất đẹp, chỉ là hơi đắt."}]}]},{"anh":[],"tu":[{"i":11,"zh":"好多","py":"hǎoduō","pos":"Số từ","vn":"khá nhiều, rất nhiều","hv":"hảo đa","cum":[{"zh":"好多人","py":"hǎoduō rén","vn":"rất nhiều người"},{"zh":"好多年","py":"hǎoduō nián","vn":"nhiều năm"}],"vd":[{"zh":"超市里有好多人。","py":"Chāoshì li yǒu hǎoduō rén.","vn":"Trong siêu thị có rất nhiều người."}]},{"i":12,"zh":"几乎","py":"jīhū","pos":"Phó từ","vn":"hầu như, gần như","hv":"cơ hồ","cum":[{"zh":"几乎每天","py":"jīhū měi tiān","vn":"gần như ngày nào"},{"zh":"几乎没有","py":"jīhū méiyǒu","vn":"hầu như không có"}],"vd":[{"zh":"我几乎每天都去游泳。","py":"Wǒ jīhū měi tiān dōu qù yóuyǒng.","vn":"Gần như ngày nào tôi cũng đi bơi."}]}]},{"anh":[],"tu":[{"i":18,"zh":"受到","py":"shòudào","pos":"Động từ","vn":"bị, chịu, nhận; nhận được","hv":"thụ đáo","cum":[{"zh":"受到欢迎","py":"shòudào huānyíng","vn":"được hoan nghênh"},{"zh":"受到帮助","py":"shòudào bāngzhù","vn":"nhận được sự giúp đỡ"}],"vd":[{"zh":"我受到了很多人的帮助。","py":"Wǒ shòudàole hěn duō rén de bāngzhù.","vn":"Tôi đã nhận được sự giúp đỡ của rất nhiều người."}]},{"i":19,"zh":"影响","py":"yǐngxiǎng","pos":"Danh từ / Động từ","vn":"sự ảnh hưởng; ảnh hưởng","hv":"ảnh hưởng","cum":[{"zh":"影响学习","py":"yǐngxiǎng xuéxí","vn":"ảnh hưởng việc học"},{"zh":"影响很大","py":"yǐngxiǎng hěn dà","vn":"ảnh hưởng rất lớn"}],"vd":[{"zh":"晚上玩儿手机会影响睡觉。","py":"Wǎnshang wánr shǒujī huì yǐngxiǎng shuìjiào.","vn":"Buổi tối chơi điện thoại sẽ ảnh hưởng đến giấc ngủ."}]}]},{"anh":[{"src":"/images/truc-quan/hsk3v3/bai-9/jiang-pai.webp","w":720,"h":540,"chu":"得到好成绩"}],"tu":[{"i":24,"zh":"得到","py":"dédào","pos":"Động từ","vn":"đạt được, nhận được","hv":"đắc đáo","cum":[{"zh":"得到第一名","py":"dédào dì-yī míng","vn":"giành hạng nhất"},{"zh":"得到帮助","py":"dédào bāngzhù","vn":"nhận được giúp đỡ"}],"vd":[{"zh":"这次考试他得到了第一名。","py":"Zhè cì kǎoshì tā dédàole dì-yī míng.","vn":"Kỳ thi lần này anh ấy đạt hạng nhất."}]},{"i":25,"zh":"成绩","py":"chéngjì","pos":"Danh từ","vn":"thành tích, kết quả","hv":"thành tích","cum":[{"zh":"考试成绩","py":"kǎoshì chéngjì","vn":"kết quả thi"},{"zh":"好成绩","py":"hǎo chéngjì","vn":"thành tích tốt"}],"vd":[{"zh":"为了比赛有好成绩，运动员们每天都在练习。","py":"Wèile bǐsài yǒu hǎo chéngjì, yùndòngyuánmen měitiān dōu zài liànxí.","vn":"Để thi đấu đạt thành tích tốt, các vận động viên ngày nào cũng luyện tập."}]}]},{"anh":[],"tu":[{"i":17,"zh":"主要","py":"zhǔyào","pos":"Tính từ","vn":"chủ yếu, chính","hv":"chủ yếu","cum":[{"zh":"主要是","py":"zhǔyào shì","vn":"chủ yếu là"},{"zh":"主要的问题","py":"zhǔyào de wèntí","vn":"vấn đề chính"}],"vd":[{"zh":"我来北京主要是为了学习汉语。","py":"Wǒ lái Běijīng zhǔyào shì wèile xuéxí Hànyǔ.","vn":"Tôi đến Bắc Kinh chủ yếu là để học tiếng Trung."}]},{"i":16,"zh":"紧张","py":"jǐnzhāng","pos":"Tính từ","vn":"căng thẳng, hồi hộp","hv":"khẩn trương","cum":[{"zh":"别紧张","py":"bié jǐnzhāng","vn":"đừng căng thẳng"},{"zh":"有点儿紧张","py":"yǒudiǎnr jǐnzhāng","vn":"hơi hồi hộp"}],"vd":[{"zh":"明天考试，我有点儿紧张。","py":"Míngtiān kǎoshì, wǒ yǒudiǎnr jǐnzhāng.","vn":"Mai thi rồi, tôi hơi hồi hộp."}]}]},{"anh":[],"tu":[{"i":5,"zh":"男生","py":"nánshēng","pos":"Danh từ","vn":"nam sinh, bạn nam; nam giới","hv":"nam sinh","cum":[{"zh":"男生和女生","py":"nánshēng hé nǚshēng","vn":"bạn nam và bạn nữ"},{"zh":"那个男生","py":"nàge nánshēng","vn":"bạn nam kia"}],"vd":[{"zh":"我们班男生比女生多。","py":"Wǒmen bān nánshēng bǐ nǚshēng duō.","vn":"Lớp chúng tôi bạn nam nhiều hơn bạn nữ."}]}]},{"anh":[{"src":"/images/truc-quan/hsk3v3/bai-9/pi-jiu.webp","w":720,"h":540,"chu":"两杯啤酒"}],"tu":[{"i":14,"zh":"啤酒","py":"píjiǔ","pos":"Danh từ","vn":"bia","hv":"bi tửu","cum":[{"zh":"喝啤酒","py":"hē píjiǔ","vn":"uống bia"},{"zh":"冰啤酒","py":"bīng píjiǔ","vn":"bia lạnh"}],"vd":[{"zh":"我不喝啤酒，给我一杯茶吧。","py":"Wǒ bù hē píjiǔ, gěi wǒ yì bēi chá ba.","vn":"Tôi không uống bia, cho tôi một cốc trà nhé."}]}]},{"anh":[],"tu":[{"i":15,"zh":"回","py":"huí","pos":"Lượng từ","vn":"vụ, lần, chuyện","hv":"hồi","cum":[{"zh":"怎么回事","py":"zěnme huí shì","vn":"chuyện gì vậy"},{"zh":"两回","py":"liǎng huí","vn":"hai lần"}],"vd":[{"zh":"我去过两回北京。","py":"Wǒ qùguo liǎng huí Běijīng.","vn":"Tôi đã đến Bắc Kinh hai lần."}]}]},{"anh":[],"tu":[{"i":22,"zh":"世界","py":"shìjiè","pos":"Danh từ","vn":"thế giới","hv":"thế giới","cum":[{"zh":"世界上","py":"shìjiè shang","vn":"trên thế giới"},{"zh":"世界第一","py":"shìjiè dì-yī","vn":"số một thế giới"}],"vd":[{"zh":"这是世界上最高的山。","py":"Zhè shì shìjiè shang zuì gāo de shān.","vn":"Đây là ngọn núi cao nhất thế giới."}]}]}],"hoiThoai":{"kieu":"chat","nguoi":[[{"ten":"李文","anh":"/images/nhan-vat/liwen.svg"},{"ten":"白家月","anh":"/images/nhan-vat/bai.svg"}],[{"ten":"李文","anh":"/images/nhan-vat/liwen.svg"},{"ten":"白家月","anh":"/images/nhan-vat/bai.svg"}],[{"ten":"陈天中","anh":"/images/nhan-vat/chen.svg"},{"ten":"李文","anh":"/images/nhan-vat/liwen.svg"},{"ten":"白家月","anh":"/images/nhan-vat/bai.svg"}],[{"ten":"李文","anh":"/images/nhan-vat/liwen.svg"}]]},"nguonAnh":[{"anh":"/images/truc-quan/hsk3v3/bai-9/pi-jiu.webp","tacPham":"Beer glass microbrewery Heimatliebe in Duderstadt, Lower Saxony, Germany","tacGia":"Nemracc","giayPhep":"CC BY-SA 4.0","giayPhepUrl":"https://creativecommons.org/licenses/by-sa/4.0","nguon":"https://commons.wikimedia.org/w/index.php?curid=92649141"},{"anh":"/images/truc-quan/hsk3v3/bai-9/de-fen.webp","tacPham":"Wheelchair rugby scoreboard (22228)","tacGia":"Lee Vilenski","giayPhep":"CC BY-SA 4.0","giayPhepUrl":"https://creativecommons.org/licenses/by-sa/4.0","nguon":"https://commons.wikimedia.org/w/index.php?curid=177512861"},{"anh":"/images/truc-quan/hsk3v3/bai-9/wang-qiu.webp","tacPham":"Tennis ball at Highgate Cricket Club, Crouch End, London","tacGia":"Acabashi","giayPhep":"CC BY-SA 4.0","giayPhepUrl":"https://creativecommons.org/licenses/by-sa/4.0","nguon":"https://commons.wikimedia.org/w/index.php?curid=81032524"},{"anh":"/images/truc-quan/hsk3v3/bai-9/jiang-pai.webp","tacPham":"Medalla de Oro Londres 2012","tacGia":"Actualité2016","giayPhep":"CC BY-SA 4.0","giayPhepUrl":"https://creativecommons.org/licenses/by-sa/4.0","nguon":"https://commons.wikimedia.org/w/index.php?curid=69578358"},{"anh":"/images/truc-quan/hsk3v3/bai-9/qiu-chang.webp","tacPham":"Santiagobernabeupanoramav45","tacGia":"لا روسا","giayPhep":"CC BY-SA 3.0","giayPhepUrl":"https://creativecommons.org/licenses/by-sa/3.0","nguon":"https://commons.wikimedia.org/w/index.php?curid=28736091"}]};
-// ==== hết trucQuanData ====

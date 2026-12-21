@@ -1,7 +1,7 @@
 // Bai 12 — 这个季节天气变化很快. Sach bai tap trang 103–111 = PDF trang 108–116.
 // Dap an: HSK3--学练手册(习题答案).pdf trang 12 (chi co phan 模拟测练: 1–30).
 // Phan 小语讲堂 (trang 103–104) khong co dap an trong file -> tu giai (xem ghi chu "TU GIAI").
-// Nghe 1–10: sach khong co file nghe, khong co loi ghi am -> chua dua len (dap an sach: 1C 2B 3A 4C 5A 6B 7A 8B 9B 10C).
+// Nghe 1–10: file nghe co giao gui 2026-12-21 (hsk-3-workbook/lesson-NN/NN-1.mp3), khong co loi ghi am; tranh cau 1–3 cat tu trang sach (dap an sach: 1C 2B 3A 4C 5A 6B 7A 8B 9B 10C).
 const IMG = '/images/hsk3v3-bai-12-wb/';
 const B_GHEP = [
   { key: 'A', text: '是啊，每天都热得不想出门，还是房间里凉快。', py: 'Shì a, měitiān dōu rè de bù xiǎng chūmén, háishi fángjiān li liángkuai.' },
@@ -61,10 +61,21 @@ module.exports = {
           { before: '听说那个', after: '环境特别好，旁边还有一个大花园。', answer: '地方' }
         ] }
     ] },
-    { title: 'Mô phỏng đề thi', blocks: [
+    { title: 'Mô phỏng đề thi', audio: '/audio/hsk3v3-bai-12/wb-mocktest.mp3', blocks: [
       { type: 'mocktest',
-        note: 'Sách chưa có file nghe nên phần Nghe (câu 1–10) tạm chưa đưa lên. Làm phần Đọc và Viết rồi bấm "Nộp bài".',
-        listening: [],
+        note: 'Phần Nghe: bấm nút phát ở đầu mục, nghe hết bài rồi chọn đáp án — mỗi câu được đọc hai lần, có câu ví dụ trước mỗi phần.',
+        listening: [
+          { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-12-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-12-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-12-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-12-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'C' },
+          { n: 2, letters: ['A', 'B', 'C'], answer: 'B' },
+          { n: 3, letters: ['A', 'B', 'C'], answer: 'A' },
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '她想休息' }, { key: 'B', text: '她想工作日去' }, { key: 'C', text: '今天天气不好' }], answer: 'C' },
+          { n: 5, options: [{ key: 'A', text: '四季都不一样' }, { key: 'B', text: '每天都是夏天' }, { key: 'C', text: '一年有两个季节' }], answer: 'A' },
+          { n: 6, options: [{ key: 'A', text: '给她一把雨伞' }, { key: 'B', text: '让她早点儿回家' }, { key: 'C', text: '告诉她已经下雨了' }], answer: 'B' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '天气热' }, { key: 'B', text: '太阳很早下山' }, { key: 'C', text: '很多人出去吃饭' }], answer: 'A' },
+          { n: 8, options: [{ key: 'A', text: '下大雨' }, { key: 'B', text: '刮大风' }, { key: 'C', text: '一直阴天' }], answer: 'B' },
+          { n: 9, options: [{ key: 'A', text: '常常刮风' }, { key: 'B', text: '不冷也不热' }, { key: 'C', text: '每天都很冷' }], answer: 'B' },
+          { n: 10, options: [{ key: 'A', text: '一年都很冷' }, { key: 'B', text: '每天都很热' }, { key: 'C', text: '王老师还不习惯', py: 'Wáng lǎoshī hái bù xíguàn' }], answer: 'C' }
+        ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,
             prompt: '这里冬天常下雪吗？', answer: 'D',

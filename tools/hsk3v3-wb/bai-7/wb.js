@@ -1,7 +1,7 @@
 // Bai 7 — 那条裙子比短裤更好看. Sach bai tap trang 057–065 = PDF trang 62–70.
 // Dap an: HSK3--学练手册(习题答案).pdf trang 7 (chi co phan 模拟测练: 1–30).
 // Phan 小语讲堂 (trang 057–058) khong co dap an trong file -> tu giai (xem ghi chu "TU GIAI").
-// Nghe 1–10: sach khong co file nghe, khong co loi ghi am -> chua dua len (dap an sach: 1A 2C 3B 4A 5A 6B 7A 8C 9B 10A).
+// Nghe 1–10: file nghe co giao gui 2026-12-21 (hsk-3-workbook/lesson-NN/NN-1.mp3), khong co loi ghi am; tranh cau 1–3 cat tu trang sach (dap an sach: 1A 2C 3B 4A 5A 6B 7A 8C 9B 10A).
 const IMG = '/images/hsk3v3-bai-7-wb/';
 const B_GHEP = [
   { key: 'A', text: '咱们下午去看看吧。' },
@@ -59,10 +59,21 @@ module.exports = {
           { before: '这些', after: '书你还要吗？我想送给旁边学校的孩子。', answer: '旧' }
         ] }
     ] },
-    { title: 'Mô phỏng đề thi', blocks: [
+    { title: 'Mô phỏng đề thi', audio: '/audio/hsk3v3-bai-7/wb-mocktest.mp3', blocks: [
       { type: 'mocktest',
-        note: 'Sách chưa có file nghe nên phần Nghe (câu 1–10) tạm chưa đưa lên. Làm phần Đọc và Viết rồi bấm "Nộp bài".',
-        listening: [],
+        note: 'Phần Nghe: bấm nút phát ở đầu mục, nghe hết bài rồi chọn đáp án — mỗi câu được đọc hai lần, có câu ví dụ trước mỗi phần.',
+        listening: [
+          { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-7-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-7-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-7-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-7-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'A' },
+          { n: 2, letters: ['A', 'B', 'C'], answer: 'C' },
+          { n: 3, letters: ['A', 'B', 'C'], answer: 'B' },
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '特别甜' }, { key: 'B', text: '不太新鲜' }, { key: 'C', text: '昨天买的' }], answer: 'A' },
+          { n: 5, options: [{ key: 'A', text: '不舒服' }, { key: 'B', text: '颜色好看' }, { key: 'C', text: '大小不合适' }], answer: 'A' },
+          { n: 6, options: [{ key: 'A', text: '搬家' }, { key: 'B', text: '选空调' }, { key: 'C', text: '办信用卡' }], answer: 'B' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '很新鲜' }, { key: 'B', text: '不太甜' }, { key: 'C', text: '不便宜' }], answer: 'A' },
+          { n: 8, options: [{ key: 'A', text: '十块' }, { key: 'B', text: '二十五块七毛', py: 'èrshíwǔ kuài qī máo' }, { key: 'C', text: '三十五块七毛', py: 'sānshíwǔ kuài qī máo' }], answer: 'C' },
+          { n: 9, options: [{ key: 'A', text: '很小' }, { key: 'B', text: '人很多' }, { key: 'C', text: '水果很多' }], answer: 'B' },
+          { n: 10, options: [{ key: 'A', text: '她看错人了' }, { key: 'B', text: '去找手机了' }, { key: 'C', text: '去买水果了' }], answer: 'A' }
+        ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,
             prompt: '你走的时候叫我一声。', answer: 'B',

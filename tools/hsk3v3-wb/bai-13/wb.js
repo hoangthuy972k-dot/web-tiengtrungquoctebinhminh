@@ -1,7 +1,7 @@
 // Bai 13 — 我的新邻居来自英国. Sach bai tap trang 112–120 = PDF trang 117–125.
 // Dap an: HSK3--学练手册(习题答案).pdf trang 13 (chi co phan 模拟测练: 1–30).
 // Phan 小语讲堂 (trang 112–113) khong co dap an trong file -> tu giai (xem ghi chu "TU GIAI").
-// Nghe 1–10: sach khong co file nghe, khong co loi ghi am -> chua dua len (dap an sach: 1A 2C 3B 4B 5C 6A 7B 8A 9C 10C).
+// Nghe 1–10: file nghe co giao gui 2026-12-21 (hsk-3-workbook/lesson-NN/NN-1.mp3), khong co loi ghi am; tranh cau 1–3 cat tu trang sach (dap an sach: 1A 2C 3B 4B 5C 6A 7B 8A 9C 10C).
 const IMG = '/images/hsk3v3-bai-13-wb/';
 const B_GHEP = [
   { key: 'A', text: '这些都是我去过的地方。', py: 'Zhèxiē dōu shì wǒ qùguo de dìfang.' },
@@ -60,10 +60,21 @@ module.exports = {
           { before: '今天我', after: '，大家多点点儿、多吃点儿，别客气。', answer: '请客' }
         ] }
     ] },
-    { title: 'Mô phỏng đề thi', blocks: [
+    { title: 'Mô phỏng đề thi', audio: '/audio/hsk3v3-bai-13/wb-mocktest.mp3', blocks: [
       { type: 'mocktest',
-        note: 'Sách chưa có file nghe nên phần Nghe (câu 1–10) tạm chưa đưa lên. Làm phần Đọc và Viết rồi bấm "Nộp bài".',
-        listening: [],
+        note: 'Phần Nghe: bấm nút phát ở đầu mục, nghe hết bài rồi chọn đáp án — mỗi câu được đọc hai lần, có câu ví dụ trước mỗi phần.',
+        listening: [
+          { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-13-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-13-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-13-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-13-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'A' },
+          { n: 2, letters: ['A', 'B', 'C'], answer: 'C' },
+          { n: 3, letters: ['A', 'B', 'C'], answer: 'B' },
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '常骑车' }, { key: 'B', text: '不会骑车' }, { key: 'C', text: '想买自行车' }], answer: 'B' },
+          { n: 5, options: [{ key: 'A', text: '找书' }, { key: 'B', text: '看地图' }, { key: 'C', text: '找地图' }], answer: 'C' },
+          { n: 6, options: [{ key: 'A', text: '找工作' }, { key: 'B', text: '学习新东西' }, { key: 'C', text: '教东西方文化', py: 'jiāo dōng-xīfāng wénhuà' }], answer: 'A' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '她现在不骑了' }, { key: 'B', text: '是她的生日礼物' }, { key: 'C', text: '是她送妈妈的礼物' }], answer: 'B' },
+          { n: 8, options: [{ key: 'A', text: '酒' }, { key: 'B', text: '花' }, { key: 'C', text: '水果' }], answer: 'A' },
+          { n: 9, options: [{ key: 'A', text: '两天' }, { key: 'B', text: '一周' }, { key: 'C', text: '两个星期' }], answer: 'C' },
+          { n: 10, options: [{ key: 'A', text: '两个' }, { key: 'B', text: '三个' }, { key: 'C', text: '四个' }], answer: 'C' }
+        ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,
             prompt: '那边的两个人是谁？', promptPy: 'Nàbiān de liǎng gè rén shì shéi?', answer: 'F',

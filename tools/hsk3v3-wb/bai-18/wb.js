@@ -1,7 +1,7 @@
 // Bai 18 — 我学会了包饺子. Sach bai tap trang 157–165 = PDF trang 162–170.
 // Dap an: HSK3--学练手册(习题答案).pdf trang 18 (chi co phan 模拟测练: 1–30).
 // Phan 小语讲堂 (trang 157–158) khong co dap an trong file -> tu giai (xem ghi chu "TU GIAI").
-// Nghe 1–10: sach khong co file nghe, khong co loi ghi am -> chua dua len (dap an sach: 1B 2C 3A 4B 5B 6B 7A 8B 9C 10C).
+// Nghe 1–10: file nghe co giao gui 2026-12-21 (hsk-3-workbook/lesson-NN/NN-1.mp3), khong co loi ghi am; tranh cau 1–3 cat tu trang sach (dap an sach: 1B 2C 3A 4B 5B 6B 7A 8B 9C 10C).
 const IMG = '/images/hsk3v3-bai-18-wb/';
 const B_GHEP = [
   { key: 'A', text: '希望你这次能坚持下去。' },
@@ -63,10 +63,21 @@ module.exports = {
           { before: '去年我去朋友家做客，那是我第一次跟他的家人', after: '。', answer: '见面' }
         ] }
     ] },
-    { title: 'Mô phỏng đề thi', blocks: [
+    { title: 'Mô phỏng đề thi', audio: '/audio/hsk3v3-bai-18/wb-mocktest.mp3', blocks: [
       { type: 'mocktest',
-        note: 'Sách chưa có file nghe nên phần Nghe (câu 1–10) tạm chưa đưa lên. Làm phần Đọc và Viết rồi bấm "Nộp bài".',
-        listening: [],
+        note: 'Phần Nghe: bấm nút phát ở đầu mục, nghe hết bài rồi chọn đáp án — mỗi câu được đọc hai lần, có câu ví dụ trước mỗi phần.',
+        listening: [
+          { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-18-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-18-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-18-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-18-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'B' },
+          { n: 2, letters: ['A', 'B', 'C'], answer: 'C' },
+          { n: 3, letters: ['A', 'B', 'C'], answer: 'A' },
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '很聪明' }, { key: 'B', text: '常看书' }, { key: 'C', text: '爱旅游' }], answer: 'B' },
+          { n: 5, options: [{ key: 'A', text: '飞机上' }, { key: 'B', text: '出租车上' }, { key: 'C', text: '国家图书馆' }], answer: 'B' },
+          { n: 6, options: [{ key: 'A', text: '经常跑步' }, { key: 'B', text: '昨天跑步了' }, { key: 'C', text: '昨天去爬山了' }], answer: 'B' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '去睡觉' }, { key: 'B', text: '看电视' }, { key: 'C', text: '去爬山' }], answer: 'A' },
+          { n: 8, options: [{ key: 'A', text: '银行经理' }, { key: 'B', text: '爱人的弟弟', py: 'àiren de dìdi' }, { key: 'C', text: '自己的男朋友' }], answer: 'B' },
+          { n: 9, options: [{ key: 'A', text: '看电影' }, { key: 'B', text: '出去旅游' }, { key: 'C', text: '在家里吃饭' }], answer: 'C' },
+          { n: 10, options: [{ key: 'A', text: '看电视' }, { key: 'B', text: '玩电脑游戏' }, { key: 'C', text: '去饭馆吃饭' }], answer: 'C' }
+        ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,
             prompt: '从明天起，我要每天出去跑步。', answer: 'A',

@@ -6,7 +6,7 @@ từ sách 新HSK教程3 学练手册 (New HSK Course 3 Workbook). Chỉ chạy 
 Nguồn (máy cô giáo, chỉ đọc):
 - Sách scan: `C:\Users\Admin\Desktop\HSK1 3.0\New HSK Course Workbook 3 (HSK3.0).pdf` — 187 trang, mỗi trang là 1 ảnh JPEG, không có lớp chữ.
 - Đáp án: `C:\Users\Admin\Desktop\HSK1 3.0\HSK3--学练手册(习题答案).pdf` — có lớp chữ. Trang K = đáp án bài K (chỉ phần 模拟测练, câu 1–30); trang 19–20 = đề mô phỏng cuối sách.
-- Không có file nghe sách bài tập và không có lời ghi âm (听力材料) trong cả hai file → phần Nghe (câu 1–10) chưa đưa lên.
+- File nghe sách bài tập (cô gửi 2026-12-21: `hsk-3-workbook/lesson-NN/NN-1.mp3`) → `public/audio/hsk3v3-bai-N/wb-mocktest.mp3` (không vào git, tải lên site amthanh bằng zip). Không có lời ghi âm (听力材料).
 
 ## Cài một lần
 
@@ -55,7 +55,7 @@ Bố cục một bài (bài 1): 小语讲堂 — 一、汉字 (形近字 + 多�
 ## Quy ước
 
 - Định dạng wbData giống HSK 2 (3.0); tab "Sách bài tập" của hsk3v3 đã có sẵn trong app.js (LEVEL_HUB_TABS), có wbData là hiện nội dung.
-- Không có file nghe: `listening: []`, ghi `note` cho học sinh; đáp án nghe của sách để trong chú thích đầu wb.js (khi nào có audio thì thêm).
+- Phần Nghe (câu 1–10): mục "Mô phỏng đề thi" có `audio:` chung; câu 1–3 chọn tranh (`bank` la–ld.webp cắt từ trang sách, D là tranh câu ví dụ nên `letters` chỉ A–C), câu 4–10 phương án chữ. Đáp án lấy từ chú thích đầu wb.js.
 - Câu 28–30 (nhìn tranh, dùng từ đặt câu): `free: true, must: '<từ>', img, script: '<câu trong file đáp án>'`.
   Engine hiện ô viết cả câu, không chấm điểm; nộp bài thì báo câu có dùng từ đó chưa và hiện câu tham khảo.
 - Phần 小语讲堂 không có trong file đáp án → tự giải, ghi chú `TU GIAI` ngay trong wb.js.

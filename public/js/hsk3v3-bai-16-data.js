@@ -2648,11 +2648,88 @@ var wbData = {
     },
     {
       title: 'Mô phỏng đề thi',
+      audio: '/audio/hsk3v3-bai-16/wb-mocktest.mp3',
       blocks: [
         {
           type: 'mocktest',
-          note: 'Sách chưa có file nghe nên phần Nghe (câu 1–10) tạm chưa đưa lên. Làm phần Đọc và Viết rồi bấm "Nộp bài".',
-          listening: [],
+          note: 'Phần Nghe: bấm nút phát ở đầu mục, nghe hết bài rồi chọn đáp án — mỗi câu được đọc hai lần, có câu ví dụ trước mỗi phần.',
+          listening: [
+            {
+              n: 1,
+              part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)',
+              bank: [
+                { key: 'A', img: '/images/hsk3v3-bai-16-wb/la.webp' },
+                { key: 'B', img: '/images/hsk3v3-bai-16-wb/lb.webp' },
+                { key: 'C', img: '/images/hsk3v3-bai-16-wb/lc.webp' },
+                { key: 'D', img: '/images/hsk3v3-bai-16-wb/ld.webp' }
+              ],
+              letters: ['A', 'B', 'C'],
+              answer: 'C'
+            },
+            { n: 2, letters: ['A', 'B', 'C'], answer: 'B' },
+            { n: 3, letters: ['A', 'B', 'C'], answer: 'A' },
+            {
+              n: 4,
+              part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng',
+              options: [{ key: 'A', text: '初中', py: 'chūzhōng' }, { key: 'B', text: '高中', py: 'gāozhōng' }, { key: 'C', text: '大学', py: 'dàxué' }],
+              answer: 'C'
+            },
+            {
+              n: 5,
+              options: [
+                { key: 'A', text: '不喜欢猫', py: 'bù xǐhuan māo' },
+                { key: 'B', text: '没时间照顾它们', py: 'méi shíjiān zhàogu tāmen' },
+                { key: 'C', text: '她在小猫咖啡馆工作', py: 'tā zài xiǎomāo kāfēiguǎn gōngzuò' }
+              ],
+              answer: 'B'
+            },
+            {
+              n: 6,
+              options: [
+                { key: 'A', text: '不安全', py: 'bù ānquán' },
+                { key: 'B', text: '天气不好', py: 'tiānqì bù hǎo' },
+                { key: 'C', text: '动物太少', py: 'dòngwù tài shǎo' }
+              ],
+              answer: 'A'
+            },
+            {
+              n: 7,
+              part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng',
+              options: [
+                { key: 'A', text: '不喜欢小动物', py: 'bù xǐhuan xiǎo dòngwù' },
+                { key: 'B', text: '对动物很了解', py: 'duì dòngwù hěn liǎojiě' },
+                { key: 'C', text: '在动物园工作', py: 'zài dòngwùyuán gōngzuò' }
+              ],
+              answer: 'B'
+            },
+            {
+              n: 8,
+              options: [
+                { key: 'A', text: '非常可爱', py: 'fēicháng kě\'ài' },
+                { key: 'B', text: '吃得很少', py: 'chī de hěn shǎo' },
+                { key: 'C', text: '不喜欢爬树', py: 'bù xǐhuan pá shù' }
+              ],
+              answer: 'A'
+            },
+            {
+              n: 9,
+              options: [
+                { key: 'A', text: '只能住在中国', py: 'zhǐnéng zhù zài Zhōngguó' },
+                { key: 'B', text: '去过很多地方', py: 'qùguo hěn duō dìfang' },
+                { key: 'C', text: '喜欢它的人不多', py: 'xǐhuan tā de rén bù duō' }
+              ],
+              answer: 'B'
+            },
+            {
+              n: 10,
+              options: [
+                { key: 'A', text: '一年多', py: 'yì nián duō' },
+                { key: 'B', text: '十多年', py: 'shí duō nián' },
+                { key: 'C', text: '二十年', py: 'èrshí nián' }
+              ],
+              answer: 'B'
+            }
+          ],
           reading: [
             {
               n: 11,
@@ -2872,7 +2949,3 @@ var wbData = {
     }
   ]
 };
-
-// ==== trucQuanData — tools/truc-quan/gan.js từ tools/truc-quan/hsk3v3/bai-16.json (đừng sửa tay) ====
-var trucQuanData = {"khoiDong":{"de":"Bài 16 kể chuyện đi vườn thú xem gấu trúc. Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.","goiY":"chọn từ mới đúng cho mỗi ảnh","nhanTen":"Từ mới","khen":"🎉 Đúng hết! Mình cùng vào 熊猫馆 thôi.","mon":[{"src":"/images/truc-quan/hsk3v3/bai-16/xiong-mao.webp","w":600,"h":450,"chu":"","ten":"大熊猫","py":"dàxióngmāo","vn":"gấu trúc (gấu mèo lớn)","giai":"Con gấu lông trắng, tai và quanh mắt đen — 大熊猫 dàxióngmāo (gấu trúc), 中国的国宝."},{"src":"/images/truc-quan/hsk3v3/bai-16/zhu-zi.webp","w":480,"h":360,"chu":"","ten":"竹子","py":"zhúzi","vn":"cây tre, cây trúc","giai":"Rừng cây thân thẳng, có đốt — 竹子 zhúzi (tre, trúc), món ăn chính của gấu trúc: 大熊猫只吃竹子。"},{"src":"/images/truc-quan/hsk3v3/bai-16/zhang-zui.webp","w":720,"h":540,"chu":"","ten":"嘴","py":"zuǐ","vn":"miệng, mồm","giai":"Chú mèo đang há to miệng — 嘴 zuǐ (miệng); há miệng là 张嘴 zhāng zuǐ."},{"src":"/images/truc-quan/hsk3v3/bai-16/zang-xie.webp","w":600,"h":450,"chu":"","ten":"脏","py":"zāng","vn":"bẩn, dơ","giai":"Đôi giày dính đầy bùn đất — 脏 zāng (bẩn). 你的鞋太脏了，快去洗洗吧。"}]},"capTu":[{"anh":[{"src":"/images/truc-quan/hsk3v3/bai-16/xiong-mao.webp","w":600,"h":450,"chu":"中国的国宝"}],"tu":[{"i":10,"zh":"大熊猫","py":"dàxióngmāo","pos":"Danh từ","vn":"gấu trúc (gấu mèo lớn)","hv":"đại hùng miêu","cum":[{"zh":"一只大熊猫","py":"yì zhī dàxióngmāo","vn":"một con gấu trúc"},{"zh":"可爱的大熊猫","py":"kě'ài de dàxióngmāo","vn":"chú gấu trúc dễ thương"}],"vd":[{"zh":"大熊猫身上只有黑色和白色。","py":"Dàxióngmāo shēn shang zhǐyǒu hēisè hé báisè.","vn":"Trên người gấu trúc chỉ có màu đen và màu trắng."},{"zh":"我第一次在动物园看见大熊猫，它们可爱极了。","py":"Wǒ dì yí cì zài dòngwùyuán kànjiàn dàxióngmāo, tāmen kě'ài jí le.","vn":"Lần đầu tiên tôi thấy gấu trúc ở vườn thú, chúng đáng yêu cực kỳ."}]},{"i":14,"zh":"国宝","py":"guóbǎo","pos":"Danh từ","vn":"quốc bảo, báu vật quốc gia","hv":"quốc bảo","cum":[{"zh":"中国的国宝","py":"Zhōngguó de guóbǎo","vn":"quốc bảo của Trung Quốc"},{"zh":"国宝大熊猫","py":"guóbǎo dàxióngmāo","vn":"quốc bảo gấu trúc"}],"vd":[{"zh":"这些画儿都是国宝，有一千多年的历史了。","py":"Zhèxiē huàr dōu shì guóbǎo, yǒu yìqiān duō nián de lìshǐ le.","vn":"Những bức tranh này đều là quốc bảo, đã có lịch sử hơn một nghìn năm."}]}]},{"anh":[{"src":"/images/truc-quan/hsk3v3/bai-16/zhu-zi.webp","w":480,"h":360,"chu":"很多竹子"}],"tu":[{"i":13,"zh":"竹子","py":"zhúzi","pos":"Danh từ","vn":"cây tre, cây trúc","hv":"trúc tử","cum":[{"zh":"吃竹子","py":"chī zhúzi","vn":"ăn tre"},{"zh":"很多竹子","py":"hěn duō zhúzi","vn":"nhiều tre"}],"vd":[{"zh":"我家后面有很多竹子，夏天在那里很凉快。","py":"Wǒ jiā hòumiàn yǒu hěn duō zhúzi, xiàtiān zài nàlǐ hěn liángkuai.","vn":"Sau nhà tôi có rất nhiều tre, mùa hè ở đó rất mát."}]},{"i":16,"zh":"野生","py":"yěshēng","pos":"Tính từ","vn":"hoang dã","hv":"dã sinh","cum":[{"zh":"野生动物","py":"yěshēng dòngwù","vn":"động vật hoang dã"},{"zh":"野生大熊猫","py":"yěshēng dàxióngmāo","vn":"gấu trúc hoang dã"}],"vd":[{"zh":"这些野生动物生活在大山里。","py":"Zhèxiē yěshēng dòngwù shēnghuó zài dà shān li.","vn":"Những động vật hoang dã này sống trong núi sâu."}]}]},{"anh":[],"tu":[{"i":8,"zh":"动物园","py":"dòngwùyuán","pos":"Danh từ","vn":"vườn bách thú, sở thú","hv":"động vật viên","cum":[{"zh":"去动物园","py":"qù dòngwùyuán","vn":"đi sở thú"},{"zh":"动物园门口","py":"dòngwùyuán ménkǒu","vn":"cổng sở thú"}],"vd":[{"zh":"动物园离我家不远，走路十分钟就到了。","py":"Dòngwùyuán lí wǒ jiā bù yuǎn, zǒulù shí fēnzhōng jiù dào le.","vn":"Sở thú cách nhà tôi không xa, đi bộ mười phút là tới."}]},{"i":9,"zh":"动物","py":"dòngwù","pos":"Danh từ","vn":"động vật, con vật","hv":"động vật","cum":[{"zh":"小动物","py":"xiǎo dòngwù","vn":"con vật nhỏ"},{"zh":"喜欢动物","py":"xǐhuan dòngwù","vn":"thích động vật"}],"vd":[{"zh":"你最喜欢什么动物？","py":"Nǐ zuì xǐhuan shénme dòngwù?","vn":"Bạn thích con vật nào nhất?"}]}]},{"anh":[{"src":"/images/truc-quan/hsk3v3/bai-16/zhang-zui.webp","w":720,"h":540,"chu":"张着嘴"}],"tu":[{"i":19,"zh":"张","py":"zhāng","pos":"Động từ","vn":"mở (miệng), há","hv":"trương","cum":[{"zh":"张嘴","py":"zhāng zuǐ","vn":"há miệng"},{"zh":"张开手","py":"zhāngkāi shǒu","vn":"xoè tay"}],"vd":[{"zh":"医生说：“请张开嘴，我看一下。”","py":"Yīshēng shuō: “Qǐng zhāngkāi zuǐ, wǒ kàn yíxià.”","vn":"Bác sĩ nói: “Há miệng ra, tôi xem một chút.”"}]},{"i":20,"zh":"嘴","py":"zuǐ","pos":"Danh từ","vn":"miệng, mồm","hv":"chuỷ","cum":[{"zh":"嘴里","py":"zuǐ li","vn":"trong miệng"},{"zh":"小嘴","py":"xiǎo zuǐ","vn":"cái miệng nhỏ"}],"vd":[{"zh":"他嘴里一直说“没事”，其实心里很难过。","py":"Tā zuǐ li yìzhí shuō “méi shì”, qíshí xīn li hěn nánguò.","vn":"Miệng anh ấy cứ nói “không sao”, thực ra trong lòng rất buồn."}]}]},{"anh":[],"tu":[{"i":3,"zh":"脚","py":"jiǎo","pos":"Danh từ","vn":"chân, bàn chân","hv":"cước","cum":[{"zh":"脚边","py":"jiǎo biān","vn":"cạnh chân"},{"zh":"洗脚","py":"xǐ jiǎo","vn":"rửa chân"}],"vd":[{"zh":"走了一天路，我的脚疼极了。","py":"Zǒule yì tiān lù, wǒ de jiǎo téng jí le.","vn":"Đi bộ cả ngày, chân tôi đau kinh khủng."}]},{"i":23,"zh":"脸","py":"liǎn","pos":"Danh từ","vn":"mặt, khuôn mặt","hv":"kiểm","cum":[{"zh":"洗脸","py":"xǐ liǎn","vn":"rửa mặt"},{"zh":"小脸","py":"xiǎo liǎn","vn":"khuôn mặt nhỏ"}],"vd":[{"zh":"他每天早上起床后先洗脸，然后吃早饭。","py":"Tā měitiān zǎoshang qǐchuáng hòu xiān xǐ liǎn, ránhòu chī zǎofàn.","vn":"Sáng nào dậy anh ấy cũng rửa mặt trước, sau đó ăn sáng."}]}]},{"anh":[{"src":"/images/truc-quan/hsk3v3/bai-16/zang-xie.webp","w":600,"h":450,"chu":"脏鞋"}],"tu":[{"i":0,"zh":"脏","py":"zāng","pos":"Tính từ","vn":"bẩn, dơ","hv":"tảng","cum":[{"zh":"脏衣服","py":"zāng yīfu","vn":"quần áo bẩn"},{"zh":"又脏又小","py":"yòu zāng yòu xiǎo","vn":"vừa bẩn vừa nhỏ"}],"vd":[{"zh":"你的鞋太脏了，快去洗洗吧。","py":"Nǐ de xié tài zāng le, kuài qù xǐxi ba.","vn":"Giày của con bẩn quá, mau đi rửa đi."}]},{"i":1,"zh":"可爱","py":"kě'ài","pos":"Tính từ","vn":"đáng yêu, dễ thương","hv":"khả ái","cum":[{"zh":"可爱的小猫","py":"kě'ài de xiǎo māo","vn":"chú mèo con dễ thương"},{"zh":"可爱极了","py":"kě'ài jí le","vn":"đáng yêu cực kỳ"}],"vd":[{"zh":"你妹妹的女儿长得真可爱。","py":"Nǐ mèimei de nǚ'ér zhǎng de zhēn kě'ài.","vn":"Con gái của em gái bạn trông dễ thương thật."},{"zh":"奶奶养的小猫特别可爱，大家都喜欢它。","py":"Nǎinai yǎng de xiǎomāo tèbié kě'ài, dàjiā dōu xǐhuan tā.","vn":"Con mèo nhỏ bà nuôi đáng yêu lắm, ai cũng thích nó."}]}]},{"anh":[],"tu":[{"i":4,"zh":"照顾","py":"zhàogù","pos":"Động từ","vn":"chăm sóc, trông nom","hv":"chiếu cố","cum":[{"zh":"照顾老人","py":"zhàogù lǎorén","vn":"chăm sóc người già"},{"zh":"照顾好自己","py":"zhàogù hǎo zìjǐ","vn":"chăm sóc tốt bản thân"}],"vd":[{"zh":"妈妈生病了，我得在家照顾她。","py":"Māma shēngbìng le, wǒ děi zài jiā zhàogù tā.","vn":"Mẹ bị ốm rồi, tôi phải ở nhà chăm sóc mẹ."}]},{"i":21,"zh":"身边","py":"shēnbiān","pos":"Danh từ","vn":"bên cạnh, bên mình","hv":"thân biên","cum":[{"zh":"在身边","py":"zài shēnbiān","vn":"ở bên cạnh"},{"zh":"身边的人","py":"shēnbiān de rén","vn":"người bên cạnh"}],"vd":[{"zh":"我的手机不在身边，晚一点儿给你打电话。","py":"Wǒ de shǒujī bú zài shēnbiān, wǎn yìdiǎnr gěi nǐ dǎ diànhuà.","vn":"Điện thoại không ở bên người, lát nữa mình gọi lại cho bạn."}]}]},{"anh":[],"tu":[{"i":5,"zh":"好像","py":"hǎoxiàng","pos":"Động từ","vn":"giống như, dường như","hv":"hảo tượng","cum":[{"zh":"好像……一样","py":"hǎoxiàng…yíyàng","vn":"giống như…"},{"zh":"好像我们的孩子","py":"hǎoxiàng wǒmen de háizi","vn":"giống như con của chúng tôi"}],"vd":[{"zh":"这里的冬天好像春天一样，一点儿也不冷。","py":"Zhèlǐ de dōngtiān hǎoxiàng chūntiān yíyàng, yìdiǎnr yě bù lěng.","vn":"Mùa đông ở đây giống như mùa xuân vậy, chẳng lạnh chút nào."}]},{"i":6,"zh":"认得","py":"rènde","pos":"Động từ","vn":"nhận ra, biết (mặt người, chữ, đường)","hv":"nhận đắc","cum":[{"zh":"认得路","py":"rènde lù","vn":"biết đường"},{"zh":"认得这个字","py":"rènde zhège zì","vn":"biết chữ này"}],"vd":[{"zh":"我很久没回去了，那里的路我已经不认得了。","py":"Wǒ hěn jiǔ méi huíqu le, nàlǐ de lù wǒ yǐjīng bú rènde le.","vn":"Lâu lắm rồi tôi không về đó, đường ở đó tôi không còn nhận ra nữa."}]}]},{"anh":[],"tu":[{"i":2,"zh":"一会儿","py":"yíhuìr","pos":"Phó từ","vn":"một lúc, một lát; (一会儿……一会儿……) lúc thì… lúc thì…","hv":"nhất hội nhi","cum":[{"zh":"等一会儿","py":"děng yíhuìr","vn":"chờ một lát"},{"zh":"一会儿……一会儿……","py":"yíhuìr…yíhuìr…","vn":"lúc thì… lúc thì…"}],"vd":[{"zh":"你等我一会儿，我马上就来。","py":"Nǐ děng wǒ yíhuìr, wǒ mǎshàng jiù lái.","vn":"Bạn đợi mình một lát, mình đến ngay."},{"zh":"弟弟一会儿看书，一会儿玩游戏，作业还没写完。","py":"Dìdi yíhuìr kànshū, yíhuìr wán yóuxì, zuòyè hái méi xiěwán.","vn":"Em trai lúc thì đọc sách, lúc thì chơi game, bài tập vẫn chưa làm xong."}]},{"i":22,"zh":"半天","py":"bàntiān","pos":"Số lượng từ","vn":"nửa ngày; một lúc lâu, mãi","hv":"bán thiên","cum":[{"zh":"等了半天","py":"děngle bàntiān","vn":"chờ cả buổi"},{"zh":"找了半天","py":"zhǎole bàntiān","vn":"tìm mãi"}],"vd":[{"zh":"我在门口等了你半天，你怎么才来？","py":"Wǒ zài ménkǒu děngle nǐ bàntiān, nǐ zěnme cái lái?","vn":"Mình đợi bạn ở cổng cả buổi, sao giờ bạn mới đến?"}]}]},{"anh":[],"tu":[{"i":11,"zh":"奇怪","py":"qíguài","pos":"Tính từ","vn":"kỳ lạ, kỳ quái, lạ","hv":"kỳ quái","cum":[{"zh":"真奇怪","py":"zhēn qíguài","vn":"lạ thật"},{"zh":"奇怪的名字","py":"qíguài de míngzi","vn":"cái tên kỳ lạ"}],"vd":[{"zh":"真奇怪，我的手机刚才还在桌子上，现在不见了。","py":"Zhēn qíguài, wǒ de shǒujī gāngcái hái zài zhuōzi shang, xiànzài bú jiàn le.","vn":"Lạ thật, điện thoại của tôi vừa nãy còn ở trên bàn, giờ không thấy đâu nữa."}]},{"i":12,"zh":"其实","py":"qíshí","pos":"Phó từ","vn":"thực ra, kỳ thực","hv":"kỳ thực","cum":[{"zh":"其实不难","py":"qíshí bù nán","vn":"thực ra không khó"},{"zh":"其实应该","py":"qíshí yīnggāi","vn":"thật ra nên"}],"vd":[{"zh":"他看起来很年轻，其实已经五十多岁了。","py":"Tā kàn qǐlai hěn niánqīng, qíshí yǐjīng wǔshí duō suì le.","vn":"Ông ấy trông rất trẻ, thực ra đã hơn năm mươi tuổi rồi."}]}]},{"anh":[],"tu":[{"i":24,"zh":"大人","py":"dàren","pos":"Danh từ","vn":"người lớn","hv":"đại nhân","cum":[{"zh":"大人和孩子","py":"dàren hé háizi","vn":"người lớn và trẻ em"},{"zh":"跟大人一起","py":"gēn dàren yìqǐ","vn":"cùng với người lớn"}],"vd":[{"zh":"这个电影大人和孩子都可以看。","py":"Zhège diànyǐng dàren hé háizi dōu kěyǐ kàn.","vn":"Bộ phim này người lớn và trẻ em đều có thể xem."}]},{"i":25,"zh":"喜爱","py":"xǐ'ài","pos":"Động từ","vn":"yêu thích","hv":"hỉ ái","cum":[{"zh":"最喜爱","py":"zuì xǐ'ài","vn":"yêu thích nhất"},{"zh":"大家喜爱的","py":"dàjiā xǐ'ài de","vn":"được mọi người yêu thích"}],"vd":[{"zh":"这本书受到了很多孩子的喜爱。","py":"Zhè běn shū shòudàole hěn duō háizi de xǐ'ài.","vn":"Cuốn sách này được rất nhiều trẻ em yêu thích."}]}]},{"anh":[],"tu":[{"i":7,"zh":"周末","py":"zhōumò","pos":"Danh từ","vn":"cuối tuần","hv":"chu mạt","cum":[{"zh":"这个周末","py":"zhège zhōumò","vn":"cuối tuần này"},{"zh":"每个周末","py":"měi ge zhōumò","vn":"cuối tuần nào cũng"}],"vd":[{"zh":"这个周末你打算做什么？","py":"Zhège zhōumò nǐ dǎsuàn zuò shénme?","vn":"Cuối tuần này bạn định làm gì?"},{"zh":"上个周末，我们全家去河边玩了。","py":"Shàng gè zhōumò, wǒmen quánjiā qù hébiān wán le.","vn":"Cuối tuần trước cả nhà tôi ra bờ sông chơi."}]},{"i":15,"zh":"全","py":"quán","pos":"Tính từ","vn":"toàn bộ, toàn, cả","hv":"toàn","cum":[{"zh":"全世界","py":"quán shìjiè","vn":"toàn thế giới"},{"zh":"全家","py":"quán jiā","vn":"cả nhà"}],"vd":[{"zh":"这件事全班同学都知道了。","py":"Zhè jiàn shì quán bān tóngxué dōu zhīdào le.","vn":"Chuyện này cả lớp đều biết rồi."}]}]},{"anh":[],"tu":[{"i":17,"zh":"关于","py":"guānyú","pos":"Giới từ","vn":"về, liên quan đến","hv":"quan vu","cum":[{"zh":"关于这个问题","py":"guānyú zhège wèntí","vn":"về vấn đề này"},{"zh":"关于大熊猫的书","py":"guānyú dàxióngmāo de shū","vn":"sách về gấu trúc"}],"vd":[{"zh":"我想看一本关于中国历史的书。","py":"Wǒ xiǎng kàn yì běn guānyú Zhōngguó lìshǐ de shū.","vn":"Tôi muốn đọc một cuốn sách về lịch sử Trung Quốc."}]}]},{"anh":[],"tu":[{"i":18,"zh":"饱","py":"bǎo","pos":"Tính từ","vn":"no","hv":"bão","cum":[{"zh":"吃饱了","py":"chībǎo le","vn":"no rồi"},{"zh":"没吃饱","py":"méi chībǎo","vn":"chưa no"}],"vd":[{"zh":"我吃饱了，你们慢慢吃。","py":"Wǒ chībǎo le, nǐmen mànmàn chī.","vn":"Mình no rồi, mọi người cứ ăn từ từ nhé."},{"zh":"早上没吃饱，现在我有点儿饿。","py":"Zǎoshang méi chībǎo, xiànzài wǒ yǒudiǎnr è.","vn":"Sáng nay ăn chưa no, giờ tôi hơi đói."}]}]}],"hoiThoai":{"kieu":"chat","nguoi":[[{"ten":"刘小雪","anh":"/images/nhan-vat/xiaoxue.svg"},{"ten":"工作人员","anh":"/images/nhan-vat/vai-ban-hang.svg"},{"ten":"王一雪","anh":"/images/nhan-vat/yixue.svg"}],[{"ten":"刘小明","anh":"/images/nhan-vat/xiaoming.svg"},{"ten":"王一雪","anh":"/images/nhan-vat/yixue.svg"},{"ten":"刘小雪","anh":"/images/nhan-vat/xiaoxue.svg"}],[{"ten":"刘小雪","anh":"/images/nhan-vat/xiaoxue.svg"},{"ten":"王一雪","anh":"/images/nhan-vat/yixue.svg"},{"ten":"刘小明","anh":"/images/nhan-vat/xiaoming.svg"}],[{"ten":"王一雪","anh":"/images/nhan-vat/yixue.svg"}]],"anh":[null,null,null,{"src":"/images/truc-quan/hsk3v3/bai-1/ri-ji.webp","w":720,"h":540,"chu":"王一雪 viết nhật ký về chuyến đi vườn thú"}]},"nguonAnh":[{"anh":"/images/truc-quan/hsk3v3/bai-16/xiong-mao.webp","tacPham":"Panda géant (Ailuropoda melanoleuca) (1)","tacGia":"Gzen92","giayPhep":"CC BY-SA 4.0","giayPhepUrl":"https://creativecommons.org/licenses/by-sa/4.0","nguon":"https://commons.wikimedia.org/w/index.php?curid=81579500"},{"anh":"/images/truc-quan/hsk3v3/bai-16/zhu-zi.webp","tacPham":"Bamboo Grove, Arashiyama, Kyoto, Japan","tacGia":"Basile Morin","giayPhep":"CC BY-SA 4.0","giayPhepUrl":"https://creativecommons.org/licenses/by-sa/4.0","nguon":"https://commons.wikimedia.org/w/index.php?curid=82606736"},{"anh":"/images/truc-quan/hsk3v3/bai-16/zhang-zui.webp","tacPham":"Cat Yawning 2","tacGia":"Akira 001","giayPhep":"CC BY-SA 4.0","giayPhepUrl":"https://creativecommons.org/licenses/by-sa/4.0","nguon":"https://commons.wikimedia.org/w/index.php?curid=132463048"},{"anh":"/images/truc-quan/hsk3v3/bai-16/zang-xie.webp","tacPham":"Mine arbeidssko fra Kloppen","tacGia":"Øyvind Holmstad","giayPhep":"CC BY-SA 4.0","giayPhepUrl":"https://creativecommons.org/licenses/by-sa/4.0","nguon":"https://commons.wikimedia.org/w/index.php?curid=73848325"},{"anh":"/images/truc-quan/hsk3v3/bai-1/ri-ji.webp","tacPham":"Person writing in notebook while using laptop at a modern workspace","tacGia":"Shixart1985","giayPhep":"CC BY 2.0","giayPhepUrl":"https://creativecommons.org/licenses/by/2.0","nguon":"https://commons.wikimedia.org/w/index.php?curid=186624327"}]};
-// ==== hết trucQuanData ====

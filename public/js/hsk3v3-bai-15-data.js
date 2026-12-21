@@ -2659,11 +2659,84 @@ var wbData = {
     },
     {
       title: 'Mô phỏng đề thi',
+      audio: '/audio/hsk3v3-bai-15/wb-mocktest.mp3',
       blocks: [
         {
           type: 'mocktest',
-          note: 'Sách chưa có file nghe nên phần Nghe (câu 1–10) tạm chưa đưa lên. Làm phần Đọc và Viết rồi bấm "Nộp bài".',
-          listening: [],
+          note: 'Phần Nghe: bấm nút phát ở đầu mục, nghe hết bài rồi chọn đáp án — mỗi câu được đọc hai lần, có câu ví dụ trước mỗi phần.',
+          listening: [
+            {
+              n: 1,
+              part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)',
+              bank: [
+                { key: 'A', img: '/images/hsk3v3-bai-15-wb/la.webp' },
+                { key: 'B', img: '/images/hsk3v3-bai-15-wb/lb.webp' },
+                { key: 'C', img: '/images/hsk3v3-bai-15-wb/lc.webp' },
+                { key: 'D', img: '/images/hsk3v3-bai-15-wb/ld.webp' }
+              ],
+              letters: ['A', 'B', 'C'],
+              answer: 'A'
+            },
+            { n: 2, letters: ['A', 'B', 'C'], answer: 'B' },
+            { n: 3, letters: ['A', 'B', 'C'], answer: 'C' },
+            {
+              n: 4,
+              part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng',
+              options: [{ key: 'A', text: '鱼', py: 'yú' }, { key: 'B', text: '鸡肉', py: 'jīròu' }, { key: 'C', text: '鸡蛋面', py: 'jīdàn miàn' }],
+              answer: 'C'
+            },
+            {
+              n: 5,
+              options: [
+                { key: 'A', text: '是南方人', py: 'shì nánfāngrén' },
+                { key: 'B', text: '来这儿很久了', py: 'lái zhèr hěn jiǔ le' },
+                { key: 'C', text: '在南方上的大学', py: 'zài nánfāng shàng de dàxué' }
+              ],
+              answer: 'C'
+            },
+            {
+              n: 6,
+              options: [
+                { key: 'A', text: '生病了', py: 'shēngbìng le' },
+                { key: 'B', text: '有点儿累', py: 'yǒudiǎnr lèi' },
+                { key: 'C', text: '睡觉睡多了', py: 'shuìjiào shuì duō le' }
+              ],
+              answer: 'B'
+            },
+            {
+              n: 7,
+              part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng',
+              options: [{ key: 'A', text: '花茶', py: 'huāchá' }, { key: 'B', text: '绿茶', py: 'lǜchá' }, { key: 'C', text: '红茶', py: 'hóngchá' }],
+              answer: 'B'
+            },
+            {
+              n: 8,
+              options: [
+                { key: 'A', text: '有高高的山', py: 'yǒu gāogāo de shān' },
+                { key: 'B', text: '有蓝色的鱼', py: 'yǒu lánsè de yú' },
+                { key: 'C', text: '有很多游客', py: 'yǒu hěn duō yóukè' }
+              ],
+              answer: 'C'
+            },
+            {
+              n: 9,
+              options: [
+                { key: 'A', text: '很快乐', py: 'hěn kuàilè' },
+                { key: 'B', text: '对学习好', py: 'duì xuéxí hǎo' },
+                { key: 'C', text: '对身体好', py: 'duì shēntǐ hǎo' }
+              ],
+              answer: 'A'
+            },
+            {
+              n: 10,
+              options: [
+                { key: 'A', text: '看电视', py: 'kàn diànshì' },
+                { key: 'B', text: '在外面玩', py: 'zài wàimian wán' },
+                { key: 'C', text: '玩电脑游戏', py: 'wán diànnǎo yóuxì' }
+              ],
+              answer: 'B'
+            }
+          ],
           reading: [
             {
               n: 11,
@@ -2879,7 +2952,3 @@ var wbData = {
     }
   ]
 };
-
-// ==== trucQuanData — tools/truc-quan/gan.js từ tools/truc-quan/hsk3v3/bai-15.json (đừng sửa tay) ====
-var trucQuanData = {"khoiDong":{"de":"Bài 15 nói về khu nhà mình ở và con sông nơi mình lớn lên. Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.","goiY":"chọn từ mới đúng cho mỗi ảnh","nhanTen":"Từ mới","khen":"🎉 Đúng hết! Em nhớ từ về nơi mình sống rồi đấy.","mon":[{"src":"/images/truc-quan/hsk3v3/bai-15/he.webp","w":480,"h":360,"chu":"","ten":"河","py":"hé","vn":"sông","giai":"Dòng nước chảy giữa hai bờ cỏ — 河 hé (sông). Nhất Tuyết lớn lên bên bờ sông: 我家就住在河边。"},{"src":"/images/truc-quan/hsk3v3/bai-15/cao-di.webp","w":600,"h":450,"chu":"","ten":"草地","py":"cǎodì","vn":"thảm cỏ, bãi cỏ, đồng cỏ","giai":"Thảm cỏ xanh mướt — 草地 cǎodì. Bài khoá: 那里有高高的大树和绿绿的草地。"},{"src":"/images/truc-quan/hsk3v3/bai-15/ma-lu.webp","w":720,"h":540,"chu":"","ten":"马路","py":"mǎlù","vn":"đường chính, đường cái","giai":"Vạch kẻ cho người đi bộ qua đường — 过马路 guò mǎlù (băng qua đường). 过马路就是超市。"},{"src":"/images/truc-quan/hsk3v3/bai-15/you-xi.webp","w":480,"h":360,"chu":"","ten":"游戏","py":"yóuxì","vn":"trò chơi","giai":"Ô nhảy lò cò vẽ phấn trên sân — một trò chơi, 游戏 yóuxì; trẻ con tan học thì 做游戏."}]},"capTu":[{"anh":[{"src":"/images/truc-quan/hsk3v3/bai-15/lan-tian.webp","w":600,"h":450,"chu":"蓝天"},{"src":"/images/truc-quan/hsk3v3/bai-15/cao-di.webp","w":600,"h":450,"chu":"绿绿的草地"}],"tu":[{"i":0,"zh":"蓝","py":"lán","pos":"Tính từ","vn":"màu xanh lam, xanh dương","hv":"lam","cum":[{"zh":"蓝天","py":"lántiān","vn":"trời xanh"},{"zh":"蓝色","py":"lánsè","vn":"màu xanh lam"}],"vd":[{"zh":"今天的天特别蓝，咱们去爬山吧。","py":"Jīntiān de tiān tèbié lán, zánmen qù pá shān ba.","vn":"Hôm nay trời xanh quá, chúng mình đi leo núi đi."}]},{"i":24,"zh":"草地","py":"cǎodì","pos":"Danh từ","vn":"thảm cỏ, bãi cỏ, đồng cỏ","hv":"thảo địa","cum":[{"zh":"绿绿的草地","py":"lǜlǜ de cǎodì","vn":"thảm cỏ xanh mướt"},{"zh":"坐在草地上","py":"zuò zài cǎodì shang","vn":"ngồi trên bãi cỏ"}],"vd":[{"zh":"请大家不要在草地上踢足球。","py":"Qǐng dàjiā búyào zài cǎodì shang tī zúqiú.","vn":"Mọi người vui lòng không đá bóng trên bãi cỏ."}]}]},{"anh":[{"src":"/images/truc-quan/hsk3v3/bai-15/ma-lu.webp","w":720,"h":540,"chu":"过马路"}],"tu":[{"i":2,"zh":"附近","py":"fùjìn","pos":"Danh từ","vn":"gần đó, lân cận, vùng phụ cận","hv":"phụ cận","cum":[{"zh":"学校附近","py":"xuéxiào fùjìn","vn":"gần trường"},{"zh":"附近的超市","py":"fùjìn de chāoshì","vn":"siêu thị gần đó"}],"vd":[{"zh":"请问，这附近有银行吗？","py":"Qǐngwèn, zhè fùjìn yǒu yínháng ma?","vn":"Xin hỏi, gần đây có ngân hàng không?"},{"zh":"我家附近新开了一家咖啡馆。","py":"Wǒ jiā fùjìn xīn kāi le yì jiā kāfēiguǎn.","vn":"Gần nhà tôi mới mở một quán cà phê."}]},{"i":3,"zh":"马路","py":"mǎlù","pos":"Danh từ","vn":"đường chính, đường cái","hv":"mã lộ","cum":[{"zh":"过马路","py":"guò mǎlù","vn":"qua đường"},{"zh":"马路边","py":"mǎlù biān","vn":"lề đường"}],"vd":[{"zh":"过马路的时候要看红绿灯。","py":"Guò mǎlù de shíhou yào kàn hónglǜdēng.","vn":"Khi qua đường phải nhìn đèn giao thông."}]}]},{"anh":[{"src":"/images/truc-quan/hsk3v3/bai-15/you-xi.webp","w":480,"h":360,"chu":"做游戏"}],"tu":[{"i":5,"zh":"放学","py":"fàngxué","pos":"Động từ","vn":"tan học","hv":"phóng học","cum":[{"zh":"放学后","py":"fàngxué hòu","vn":"sau giờ tan học"},{"zh":"放学回家","py":"fàngxué huí jiā","vn":"tan học về nhà"}],"vd":[{"zh":"弟弟每天下午四点放学，妈妈去学校接他。","py":"Dìdi měitiān xiàwǔ sì diǎn fàngxué, māma qù xuéxiào jiē tā.","vn":"Em trai ngày nào cũng tan học lúc 4 giờ chiều, mẹ đến trường đón em."}]},{"i":6,"zh":"游戏","py":"yóuxì","pos":"Danh từ","vn":"trò chơi","hv":"du hí","cum":[{"zh":"做游戏","py":"zuò yóuxì","vn":"chơi trò chơi"},{"zh":"玩游戏","py":"wán yóuxì","vn":"chơi game"}],"vd":[{"zh":"你别玩游戏了，该写作业了。","py":"Nǐ bié wán yóuxì le, gāi xiě zuòyè le.","vn":"Con đừng chơi game nữa, đến lúc làm bài tập rồi."}]}]},{"anh":[],"tu":[{"i":1,"zh":"段","py":"duàn","pos":"Lượng từ","vn":"đoạn, quãng (thời gian, không gian)","hv":"đoạn","cum":[{"zh":"一段时间","py":"yí duàn shíjiān","vn":"một thời gian"},{"zh":"一段路","py":"yí duàn lù","vn":"một quãng đường"}],"vd":[{"zh":"从我家到学校有一段路，我每天骑自行车去。","py":"Cóng wǒ jiā dào xuéxiào yǒu yí duàn lù, wǒ měitiān qí zìxíngchē qù.","vn":"Từ nhà mình đến trường có một quãng đường, ngày nào mình cũng đạp xe đi."}]},{"i":23,"zh":"经过","py":"jīngguò","pos":"Động từ / Danh từ","vn":"đi qua, trải qua; quá trình, trải nghiệm","hv":"kinh qua","cum":[{"zh":"经过学校","py":"jīngguò xuéxiào","vn":"đi qua trường"},{"zh":"从这儿经过","py":"cóng zhèr jīngguò","vn":"đi ngang qua đây"}],"vd":[{"zh":"我每天上班都要经过这家超市。","py":"Wǒ měitiān shàngbān dōu yào jīngguò zhè jiā chāoshì.","vn":"Ngày nào đi làm tôi cũng đi ngang qua siêu thị này."}]}]},{"anh":[],"tu":[{"i":4,"zh":"平时","py":"píngshí","pos":"Danh từ","vn":"thường ngày, lúc bình thường","hv":"bình thời","cum":[{"zh":"跟平时一样","py":"gēn píngshí yíyàng","vn":"giống như mọi ngày"},{"zh":"比平时早","py":"bǐ píngshí zǎo","vn":"sớm hơn mọi ngày"}],"vd":[{"zh":"我平时七点起床，星期天起得比较晚。","py":"Wǒ píngshí qī diǎn qǐchuáng, xīngqītiān qǐ de bǐjiào wǎn.","vn":"Thường ngày tôi dậy lúc 7 giờ, chủ nhật thì dậy muộn hơn."}]},{"i":16,"zh":"聊","py":"liáo","pos":"Động từ","vn":"trò chuyện, nói chuyện","hv":"liêu","cum":[{"zh":"聊天儿","py":"liáotiānr","vn":"tán gẫu, trò chuyện"},{"zh":"边吃边聊","py":"biān chī biān liáo","vn":"vừa ăn vừa trò chuyện"}],"vd":[{"zh":"我们聊了一个多小时，还没聊完。","py":"Wǒmen liáole yí ge duō xiǎoshí, hái méi liáowán.","vn":"Chúng tôi trò chuyện hơn một tiếng rồi mà vẫn chưa nói hết."},{"zh":"晚上我常常跟朋友在网上聊天儿。","py":"Wǎnshang wǒ chángcháng gēn péngyou zài wǎngshang liáotiānr.","vn":"Buổi tối tôi hay trò chuyện với bạn bè trên mạng."}]}]},{"anh":[{"src":"/images/truc-quan/hsk3v3/bai-15/yang-hua.webp","w":480,"h":360,"chu":"养花"}],"tu":[{"i":7,"zh":"老人","py":"lǎorén","pos":"Danh từ","vn":"người già, người lớn tuổi","hv":"lão nhân","cum":[{"zh":"一位老人","py":"yí wèi lǎorén","vn":"một cụ già"},{"zh":"老人和孩子","py":"lǎorén hé háizi","vn":"người già và trẻ em"}],"vd":[{"zh":"我爷爷奶奶都是老人了，可是身体很健康。","py":"Wǒ yéye nǎinai dōu shì lǎorén le, kěshì shēntǐ hěn jiànkāng.","vn":"Ông bà tôi đều là người già rồi, nhưng sức khỏe rất tốt."}]},{"i":20,"zh":"养","py":"yǎng","pos":"Động từ","vn":"nuôi, nuôi dưỡng; trồng (hoa)","hv":"dưỡng","cum":[{"zh":"养花","py":"yǎng huā","vn":"trồng hoa"},{"zh":"养猫","py":"yǎng māo","vn":"nuôi mèo"}],"vd":[{"zh":"奶奶在家养了两只猫和很多花。","py":"Nǎinai zài jiā yǎngle liǎng zhī māo hé hěn duō huā.","vn":"Bà nuôi hai con mèo và trồng rất nhiều hoa ở nhà."}]}]},{"anh":[],"tu":[{"i":9,"zh":"了解","py":"liǎojiě","pos":"Động từ","vn":"hiểu, hiểu rõ, tìm hiểu","hv":"liễu giải","cum":[{"zh":"不太了解","py":"bú tài liǎojiě","vn":"không hiểu lắm"},{"zh":"了解一下","py":"liǎojiě yíxià","vn":"tìm hiểu một chút"}],"vd":[{"zh":"我们认识很久了，我很了解他。","py":"Wǒmen rènshi hěn jiǔ le, wǒ hěn liǎojiě tā.","vn":"Chúng tôi quen nhau lâu rồi, tôi rất hiểu anh ấy."}]},{"i":19,"zh":"关系","py":"guānxì","pos":"Danh từ","vn":"quan hệ, liên quan","hv":"quan hệ","cum":[{"zh":"跟……有关系","py":"gēn…yǒu guānxì","vn":"có liên quan đến…"},{"zh":"没关系","py":"méi guānxi","vn":"không sao"}],"vd":[{"zh":"我和同学们的关系都很好。","py":"Wǒ hé tóngxuémen de guānxì dōu hěn hǎo.","vn":"Quan hệ giữa tôi và các bạn học đều rất tốt."},{"zh":"这件事跟你没有关系，别着急。","py":"Zhè jiàn shì gēn nǐ méiyǒu guānxi, bié zháojí.","vn":"Chuyện này không liên quan đến bạn, đừng lo."}]}]},{"anh":[],"tu":[{"i":8,"zh":"根据","py":"gēnjù","pos":"Giới từ / Động từ","vn":"căn cứ vào, dựa vào, theo","hv":"căn cứ","cum":[{"zh":"根据需要","py":"gēnjù xūyào","vn":"theo nhu cầu"},{"zh":"根据天气","py":"gēnjù tiānqì","vn":"tùy theo thời tiết"}],"vd":[{"zh":"我们根据大家的兴趣，选择了去海边旅游。","py":"Wǒmen gēnjù dàjiā de xìngqù, xuǎnzéle qù hǎi biān lǚyóu.","vn":"Chúng tôi dựa vào sở thích của mọi người, đã chọn đi du lịch biển."}]},{"i":11,"zh":"以上","py":"yǐshàng","pos":"Danh từ","vn":"trở lên, trên (một mức nào đó)","hv":"dĩ thượng","cum":[{"zh":"两千年以上","py":"liǎngqiān nián yǐshàng","vn":"hơn hai nghìn năm"},{"zh":"十八岁以上","py":"shíbā suì yǐshàng","vn":"từ 18 tuổi trở lên"}],"vd":[{"zh":"这次考试，八十分以上的同学有十个。","py":"Zhè cì kǎoshì, bāshí fēn yǐshàng de tóngxué yǒu shí ge.","vn":"Kỳ thi lần này có mười bạn được từ 80 điểm trở lên."}]}]},{"anh":[],"tu":[{"i":12,"zh":"有名","py":"yǒumíng","pos":"Tính từ","vn":"nổi tiếng, có tiếng","hv":"hữu danh","cum":[{"zh":"很有名","py":"hěn yǒumíng","vn":"rất nổi tiếng"},{"zh":"有名的饭馆","py":"yǒumíng de fànguǎn","vn":"quán ăn nổi tiếng"}],"vd":[{"zh":"北京烤鸭非常有名，你一定要尝尝。","py":"Běijīng kǎoyā fēicháng yǒumíng, nǐ yídìng yào chángchang.","vn":"Vịt quay Bắc Kinh rất nổi tiếng, bạn nhất định phải nếm thử."}]},{"i":13,"zh":"景点","py":"jǐngdiǎn","pos":"Danh từ","vn":"cảnh điểm, điểm du lịch","hv":"cảnh điểm","cum":[{"zh":"旅游景点","py":"lǚyóu jǐngdiǎn","vn":"điểm du lịch"},{"zh":"景点的门票","py":"jǐngdiǎn de ménpiào","vn":"vé vào cửa điểm tham quan"}],"vd":[{"zh":"这个景点人太多了，咱们换一个地方吧。","py":"Zhège jǐngdiǎn rén tài duō le, zánmen huàn yí ge dìfang ba.","vn":"Điểm du lịch này đông người quá, chúng mình đổi chỗ khác đi."}]}]},{"anh":[],"tu":[{"i":14,"zh":"游客","py":"yóukè","pos":"Danh từ","vn":"du khách","hv":"du khách","cum":[{"zh":"很多游客","py":"hěn duō yóukè","vn":"rất nhiều du khách"},{"zh":"外国游客","py":"wàiguó yóukè","vn":"du khách nước ngoài"}],"vd":[{"zh":"假期的时候，这里的游客特别多。","py":"Jiàqī de shíhou, zhèlǐ de yóukè tèbié duō.","vn":"Vào kỳ nghỉ, du khách ở đây đặc biệt đông."}]},{"i":15,"zh":"外地","py":"wàidì","pos":"Danh từ","vn":"nơi khác, vùng khác, địa phương khác","hv":"ngoại địa","cum":[{"zh":"外地人","py":"wàidì rén","vn":"người nơi khác"},{"zh":"去外地","py":"qù wàidì","vn":"đi nơi khác"}],"vd":[{"zh":"我在外地工作，过年的时候才回家。","py":"Wǒ zài wàidì gōngzuò, guònián de shíhou cái huí jiā.","vn":"Tôi làm việc ở nơi khác, đến Tết mới về nhà."}]}]},{"anh":[{"src":"/images/truc-quan/hsk3v3/bai-15/he.webp","w":480,"h":360,"chu":"一条河"}],"tu":[{"i":18,"zh":"河","py":"hé","pos":"Danh từ","vn":"sông","hv":"hà","cum":[{"zh":"一条河","py":"yì tiáo hé","vn":"một con sông"},{"zh":"河边","py":"hé biān","vn":"bờ sông"}],"vd":[{"zh":"吃完晚饭，我们去河边走走吧。","py":"Chīwán wǎnfàn, wǒmen qù hébiān zǒuzou ba.","vn":"Ăn tối xong, mình ra bờ sông đi dạo nhé."}]},{"i":22,"zh":"西北","py":"xīběi","pos":"Danh từ","vn":"tây bắc","hv":"tây bắc","cum":[{"zh":"中国西北","py":"Zhōngguó xīběi","vn":"tây bắc Trung Quốc"},{"zh":"东南西北","py":"dōng nán xī běi","vn":"đông nam tây bắc"}],"vd":[{"zh":"西安在中国的西北，有很多有名的景点。","py":"Xī'ān zài Zhōngguó de xīběi, yǒu hěn duō yǒumíng de jǐngdiǎn.","vn":"Tây An ở vùng tây bắc Trung Quốc, có rất nhiều điểm du lịch nổi tiếng."}]}]},{"anh":[],"tu":[{"i":10,"zh":"可是","py":"kěshì","pos":"Liên từ","vn":"nhưng, tuy nhiên","hv":"khả thị","cum":[{"zh":"虽然……可是……","py":"suīrán…kěshì…","vn":"tuy… nhưng…"},{"zh":"可是没时间","py":"kěshì méi shíjiān","vn":"nhưng không có thời gian"}],"vd":[{"zh":"这件衣服很漂亮，可是有点儿贵。","py":"Zhè jiàn yīfu hěn piàoliang, kěshì yǒudiǎnr guì.","vn":"Chiếc áo này rất đẹp, nhưng hơi đắt."}]}]},{"anh":[],"tu":[{"i":25,"zh":"遇见","py":"yùjiàn","pos":"Động từ","vn":"gặp, tình cờ gặp","hv":"ngộ kiến","cum":[{"zh":"遇见朋友","py":"yùjiàn péngyou","vn":"gặp bạn"},{"zh":"在路上遇见","py":"zài lù shang yùjiàn","vn":"gặp trên đường"}],"vd":[{"zh":"我在机场遇见了我的中学老师。","py":"Wǒ zài jīchǎng yùjiànle wǒ de zhōngxué lǎoshī.","vn":"Tôi tình cờ gặp thầy giáo thời trung học ở sân bay."}]}]}],"hoiThoai":{"kieu":"chat","nguoi":[[{"ten":"杨同乐","anh":"/images/nhan-vat/tongle.svg"},{"ten":"王一雪","anh":"/images/nhan-vat/yixue.svg"}],[{"ten":"王一雪","anh":"/images/nhan-vat/yixue.svg"},{"ten":"杨同乐","anh":"/images/nhan-vat/tongle.svg"}],[{"ten":"王一雪","anh":"/images/nhan-vat/yixue.svg"},{"ten":"刘小明","anh":"/images/nhan-vat/xiaoming.svg"}],[{"ten":"王一雪","anh":"/images/nhan-vat/yixue.svg"}]],"anh":[null,null,null,{"src":"/images/truc-quan/hsk3v3/bai-1/ri-ji.webp","w":720,"h":540,"chu":"王一雪 viết nhật ký về nơi mình lớn lên"}]},"nguonAnh":[{"anh":"/images/truc-quan/hsk3v3/bai-15/he.webp","tacPham":"Mumbannar (AU), Glenelg River -- 2019 -- 0752","tacGia":"Dietmar Rabich","giayPhep":"CC BY-SA 4.0","giayPhepUrl":"https://creativecommons.org/licenses/by-sa/4.0","nguon":"https://commons.wikimedia.org/w/index.php?curid=84301320"},{"anh":"/images/truc-quan/hsk3v3/bai-15/cao-di.webp","tacPham":"Lawn of grass","tacGia":"ProtoKiwi","giayPhep":"CC BY 4.0","giayPhepUrl":"https://creativecommons.org/licenses/by/4.0","nguon":"https://commons.wikimedia.org/w/index.php?curid=176720950"},{"anh":"/images/truc-quan/hsk3v3/bai-15/you-xi.webp","tacPham":"Hopscotch","tacGia":"FranHogan","giayPhep":"CC BY-SA 4.0","giayPhepUrl":"https://creativecommons.org/licenses/by-sa/4.0","nguon":"https://commons.wikimedia.org/w/index.php?curid=92753941"},{"anh":"/images/truc-quan/hsk3v3/bai-15/lan-tian.webp","tacPham":"Large cloud over Mexican landscape","tacGia":"Tomascastelazo","giayPhep":"CC BY-SA 4.0","giayPhepUrl":"https://creativecommons.org/licenses/by-sa/4.0","nguon":"https://commons.wikimedia.org/w/index.php?curid=73462291"},{"anh":"/images/truc-quan/hsk3v3/bai-15/yang-hua.webp","tacPham":"Balcony garden in Vibble Gotland Sweden","tacGia":"W.carter","giayPhep":"CC BY-SA 4.0","giayPhepUrl":"https://creativecommons.org/licenses/by-sa/4.0","nguon":"https://commons.wikimedia.org/w/index.php?curid=97821914"},{"anh":"/images/truc-quan/hsk3v3/bai-15/ma-lu.webp","tacPham":"Pier Zebra Crossing - geograph.org.uk - 4207850","tacGia":"Gerald England","giayPhep":"CC BY-SA 2.0","giayPhepUrl":"https://creativecommons.org/licenses/by-sa/2.0","nguon":"https://commons.wikimedia.org/w/index.php?curid=127148688"},{"anh":"/images/truc-quan/hsk3v3/bai-1/ri-ji.webp","tacPham":"Person writing in notebook while using laptop at a modern workspace","tacGia":"Shixart1985","giayPhep":"CC BY 2.0","giayPhepUrl":"https://creativecommons.org/licenses/by/2.0","nguon":"https://commons.wikimedia.org/w/index.php?curid=186624327"}]};
-// ==== hết trucQuanData ====

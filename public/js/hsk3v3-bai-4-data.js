@@ -2735,11 +2735,84 @@ var wbData = {
     },
     {
       title: 'Mô phỏng đề thi',
+      audio: '/audio/hsk3v3-bai-4/wb-mocktest.mp3',
       blocks: [
         {
           type: 'mocktest',
-          note: 'Sách chưa có file nghe nên phần Nghe (câu 1–10) tạm chưa đưa lên. Làm phần Đọc và Viết rồi bấm "Nộp bài".',
-          listening: [],
+          note: 'Phần Nghe: bấm nút phát ở đầu mục, nghe hết bài rồi chọn đáp án — mỗi câu được đọc hai lần, có câu ví dụ trước mỗi phần.',
+          listening: [
+            {
+              n: 1,
+              part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)',
+              bank: [
+                { key: 'A', img: '/images/hsk3v3-bai-4-wb/la.webp' },
+                { key: 'B', img: '/images/hsk3v3-bai-4-wb/lb.webp' },
+                { key: 'C', img: '/images/hsk3v3-bai-4-wb/lc.webp' },
+                { key: 'D', img: '/images/hsk3v3-bai-4-wb/ld.webp' }
+              ],
+              letters: ['A', 'B', 'C'],
+              answer: 'C'
+            },
+            { n: 2, letters: ['A', 'B', 'C'], answer: 'B' },
+            { n: 3, letters: ['A', 'B', 'C'], answer: 'A' },
+            {
+              n: 4,
+              part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng',
+              options: [{ key: 'A', text: '第一次', py: 'dì-yī cì' }, { key: 'B', text: '第二次', py: 'dì-èr cì' }, { key: 'C', text: '第三次', py: 'dì-sān cì' }],
+              answer: 'A'
+            },
+            {
+              n: 5,
+              options: [{ key: 'A', text: '三点', py: 'sān diǎn' }, { key: 'B', text: '四点', py: 'sì diǎn' }, { key: 'C', text: '五点一刻', py: 'wǔ diǎn yí kè' }],
+              answer: 'C'
+            },
+            {
+              n: 6,
+              options: [
+                { key: 'A', text: '床很舒服', py: 'chuáng hěn shūfu' },
+                { key: 'B', text: '房间不大', py: 'fángjiān bú dà' },
+                { key: 'C', text: '不太干净', py: 'bú tài gānjìng' }
+              ],
+              answer: 'A'
+            },
+            {
+              n: 7,
+              part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng',
+              options: [
+                { key: 'A', text: '吃羊肉', py: 'chī yángròu' },
+                { key: 'B', text: '去海边', py: 'qù hǎibiān' },
+                { key: 'C', text: '看月亮', py: 'kàn yuèliang' }
+              ],
+              answer: 'C'
+            },
+            {
+              n: 8,
+              options: [
+                { key: 'A', text: '车坏了', py: 'chē huài le' },
+                { key: 'B', text: '走错路了', py: 'zǒucuò lù le' },
+                { key: 'C', text: '飞机晚点了', py: 'fēijī wǎndiǎn le' }
+              ],
+              answer: 'A'
+            },
+            {
+              n: 9,
+              options: [
+                { key: 'A', text: '看见草原了', py: 'kànjiàn cǎoyuán le' },
+                { key: 'B', text: '看见大海了', py: 'kànjiàn dàhǎi le' },
+                { key: 'C', text: '拍了很多照片', py: 'pāi le hěn duō zhàopiàn' }
+              ],
+              answer: 'B'
+            },
+            {
+              n: 10,
+              options: [
+                { key: 'A', text: '相机坏了', py: 'xiàngjī huài le' },
+                { key: 'B', text: '照片不好看', py: 'zhàopiàn bù hǎokàn' },
+                { key: 'C', text: '相机不见了', py: 'xiàngjī bújiàn le' }
+              ],
+              answer: 'C'
+            }
+          ],
           reading: [
             {
               n: 11,
@@ -2955,7 +3028,3 @@ var wbData = {
     }
   ]
 };
-
-// ==== trucQuanData — tools/truc-quan/gan.js từ tools/truc-quan/hsk3v3/bai-4.json (đừng sửa tay) ====
-var trucQuanData = {"khoiDong":{"de":"Bài 4: Đồng Lạc và Nhất Phi chọn nơi đi nghỉ — ra biển hay lên thảo nguyên? Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.","goiY":"chọn từ mới đúng cho mỗi ảnh","nhanTen":"Từ mới","khen":"🎉 Đúng hết! Hành lý đi nghỉ của em sẵn sàng rồi.","mon":[{"src":"/images/truc-quan/hsk3v3/bai-4/hai.webp","w":720,"h":540,"chu":"","ten":"海","py":"hǎi","vn":"biển","giai":"Bãi cát trắng, nước xanh và sóng vỗ — 海 hǎi (biển); bờ biển là 海边."},{"src":"/images/truc-quan/hsk3v3/bai-4/cao-yuan.webp","w":720,"h":540,"chu":"","ten":"草原","py":"cǎoyuán","vn":"thảo nguyên, đồng cỏ","giai":"Đồng cỏ xanh trải tới chân trời ở Nội Mông — 草原 cǎoyuán (thảo nguyên)."},{"src":"/images/truc-quan/hsk3v3/bai-4/yue-liang.webp","w":720,"h":540,"chu":"","ten":"月亮","py":"yuèliang","vn":"mặt trăng","giai":"Vầng trăng tròn trong đêm — 月亮 yuèliang. Ở thảo nguyên có thể 看月亮."},{"src":"/images/truc-quan/hsk3v3/bai-4/xiang-ji.webp","w":720,"h":540,"chu":"","ten":"相机","py":"xiàngjī","vn":"máy ảnh","giai":"Chiếc máy ảnh có dây đeo — 相机 xiàngjī. Bài khoá: 别忘了拿上新买的相机。"}]},"capTu":[{"anh":[],"tu":[{"i":0,"zh":"假期","py":"jiàqī","pos":"Danh từ","vn":"kỳ nghỉ","hv":"giả kỳ","cum":[{"zh":"这个假期","py":"zhège jiàqī","vn":"kỳ nghỉ này"},{"zh":"假期旅游","py":"jiàqī lǚyóu","vn":"du lịch dịp nghỉ"}],"vd":[{"zh":"下个假期我想去西安旅游。","py":"Xià ge jiàqī wǒ xiǎng qù Xī'ān lǚyóu.","vn":"Kỳ nghỉ tới tôi muốn đi Tây An du lịch."},{"zh":"假期里，我每天都去游泳。","py":"Jiàqī lǐ, wǒ měitiān dōu qù yóuyǒng.","vn":"Trong kỳ nghỉ, ngày nào tôi cũng đi bơi."}]},{"i":3,"zh":"主意","py":"zhǔyi","pos":"Danh từ","vn":"ý tưởng, chủ ý","hv":"chủ ý","cum":[{"zh":"好主意","py":"hǎo zhǔyi","vn":"ý hay"},{"zh":"这个主意","py":"zhège zhǔyi","vn":"ý tưởng này"}],"vd":[{"zh":"你有什么好主意吗？","py":"Nǐ yǒu shénme hǎo zhǔyi ma?","vn":"Bạn có ý tưởng gì hay không?"}]}]},{"anh":[{"src":"/images/truc-quan/hsk3v3/bai-4/hai.webp","w":720,"h":540,"chu":"海边"},{"src":"/images/truc-quan/hsk3v3/bai-4/cao-yuan.webp","w":720,"h":540,"chu":"大草原"}],"tu":[{"i":1,"zh":"海","py":"hǎi","pos":"Danh từ","vn":"biển","hv":"hải","cum":[{"zh":"海边","py":"hǎibiān","vn":"bờ biển, vùng biển"},{"zh":"看海","py":"kàn hǎi","vn":"ngắm biển"}],"vd":[{"zh":"我家离海很近，走路十分钟就到了。","py":"Wǒ jiā lí hǎi hěn jìn, zǒulù shí fēnzhōng jiù dào le.","vn":"Nhà tôi rất gần biển, đi bộ mười phút là tới."}]},{"i":2,"zh":"草原","py":"cǎoyuán","pos":"Danh từ","vn":"thảo nguyên, đồng cỏ","hv":"thảo nguyên","cum":[{"zh":"大草原","py":"dà cǎoyuán","vn":"thảo nguyên rộng lớn"},{"zh":"草原上","py":"cǎoyuán shang","vn":"trên thảo nguyên"}],"vd":[{"zh":"我想去草原看看。","py":"Wǒ xiǎng qù cǎoyuán kànkan.","vn":"Tôi muốn đi thảo nguyên xem thử."},{"zh":"草原上有很多牛和羊。","py":"Cǎoyuán shàng yǒu hěn duō niú hé yáng.","vn":"Trên thảo nguyên có rất nhiều bò và cừu."}]}]},{"anh":[{"src":"/images/truc-quan/hsk3v3/bai-4/ma.webp","w":600,"h":450,"chu":"草原上的马"}],"tu":[{"i":4,"zh":"骑","py":"qí","pos":"Động từ","vn":"cưỡi; đi (xe đạp, xe máy)","hv":"kỵ","cum":[{"zh":"骑车","py":"qí chē","vn":"đi xe đạp / xe máy"},{"zh":"骑得很快","py":"qí de hěn kuài","vn":"đi (xe) rất nhanh"}],"vd":[{"zh":"我每天骑车去学校。","py":"Wǒ měi tiān qí chē qù xuéxiào.","vn":"Ngày nào tôi cũng đi xe đạp đến trường."}]},{"i":5,"zh":"马","py":"mǎ","pos":"Danh từ","vn":"ngựa","hv":"mã","cum":[{"zh":"骑马","py":"qí mǎ","vn":"cưỡi ngựa"},{"zh":"白马","py":"bái mǎ","vn":"ngựa trắng"}],"vd":[{"zh":"在草原上，马跑得很快。","py":"Zài cǎoyuán shang, mǎ pǎo de hěn kuài.","vn":"Trên thảo nguyên, ngựa chạy rất nhanh."}]}]},{"anh":[{"src":"/images/truc-quan/hsk3v3/bai-4/yang.webp","w":600,"h":450,"chu":"很多羊"}],"tu":[{"i":6,"zh":"羊","py":"yáng","pos":"Danh từ","vn":"cừu, dê","hv":"dương","cum":[{"zh":"很多羊","py":"hěn duō yáng","vn":"rất nhiều cừu"},{"zh":"羊肉","py":"yángròu","vn":"thịt cừu / thịt dê"}],"vd":[{"zh":"你吃过羊肉吗？","py":"Nǐ chīguo yángròu ma?","vn":"Bạn đã ăn thịt cừu bao giờ chưa?"}]},{"i":15,"zh":"牛","py":"niú","pos":"Danh từ","vn":"bò, trâu","hv":"ngưu","cum":[{"zh":"牛和羊","py":"niú hé yáng","vn":"bò và cừu"},{"zh":"牛肉","py":"niúròu","vn":"thịt bò"}],"vd":[{"zh":"我早上喝了一杯牛奶。","py":"Wǒ zǎoshang hēle yì bēi niúnǎi.","vn":"Sáng nay tôi đã uống một cốc sữa bò."}]}]},{"anh":[{"src":"/images/truc-quan/hsk3v3/bai-4/yue-liang.webp","w":720,"h":540,"chu":"月亮"}],"tu":[{"i":7,"zh":"月亮","py":"yuèliang","pos":"Danh từ","vn":"mặt trăng","hv":"nguyệt lượng","cum":[{"zh":"看月亮","py":"kàn yuèliang","vn":"ngắm trăng"},{"zh":"天上的月亮","py":"tiān shang de yuèliang","vn":"mặt trăng trên trời"}],"vd":[{"zh":"今天晚上的月亮又大又漂亮。","py":"Jīntiān wǎnshang de yuèliang yòu dà yòu piàoliang.","vn":"Mặt trăng tối nay vừa to vừa đẹp."},{"zh":"你看，月亮出来了！","py":"Nǐ kàn, yuèliang chūlai le!","vn":"Nhìn kìa, trăng lên rồi!"}]}]},{"anh":[{"src":"/images/truc-quan/hsk3v3/bai-4/qi-fei.webp","w":720,"h":540,"chu":"飞机起飞"}],"tu":[{"i":9,"zh":"刻","py":"kè","pos":"Lượng từ","vn":"khắc (15 phút)","hv":"khắc","cum":[{"zh":"八点一刻","py":"bā diǎn yí kè","vn":"8 giờ 15"},{"zh":"三刻","py":"sān kè","vn":"45 phút"}],"vd":[{"zh":"我们七点三刻在学校门口见吧。","py":"Wǒmen qī diǎn sān kè zài xuéxiào ménkǒu jiàn ba.","vn":"Chúng ta gặp nhau ở cổng trường lúc 7 giờ 45 nhé."}]},{"i":10,"zh":"起飞","py":"qǐfēi","pos":"Động từ","vn":"cất cánh","hv":"khởi phi","cum":[{"zh":"几点起飞","py":"jǐ diǎn qǐfēi","vn":"mấy giờ cất cánh"},{"zh":"快要起飞了","py":"kuàiyào qǐfēi le","vn":"sắp cất cánh"}],"vd":[{"zh":"飞机快要起飞了，我们快上飞机吧。","py":"Fēijī kuàiyào qǐfēi le, wǒmen kuài shàng fēijī ba.","vn":"Máy bay sắp cất cánh rồi, chúng ta mau lên máy bay thôi."}]}]},{"anh":[{"src":"/images/truc-quan/hsk3v3/bai-4/bin-guan.webp","w":720,"h":540,"chu":"宾馆房间"}],"tu":[{"i":11,"zh":"宾馆","py":"bīnguǎn","pos":"Danh từ","vn":"khách sạn, nhà khách","hv":"tân quán","cum":[{"zh":"住宾馆","py":"zhù bīnguǎn","vn":"ở khách sạn"},{"zh":"宾馆房间","py":"bīnguǎn fángjiān","vn":"phòng khách sạn"}],"vd":[{"zh":"我们住的宾馆离机场不远。","py":"Wǒmen zhù de bīnguǎn lí jīchǎng bù yuǎn.","vn":"Khách sạn chúng tôi ở cách sân bay không xa."}]},{"i":25,"zh":"干净","py":"gānjìng","pos":"Tính từ","vn":"sạch, sạch sẽ","hv":"can tịnh","cum":[{"zh":"洗干净","py":"xǐ gānjìng","vn":"giặt / rửa sạch"},{"zh":"干净的衣服","py":"gānjìng de yīfu","vn":"quần áo sạch"}],"vd":[{"zh":"你的房间真干净！","py":"Nǐ de fángjiān zhēn gānjìng!","vn":"Phòng của bạn sạch thật!"},{"zh":"桌子我已经打扫干净了。","py":"Zhuōzi wǒ yǐjīng dǎsǎo gānjìng le.","vn":"Cái bàn tôi đã lau sạch rồi."}]}]},{"anh":[],"tu":[{"i":13,"zh":"别的","py":"biéde","pos":"Đại từ","vn":"khác, cái khác","hv":"biệt đích","cum":[{"zh":"别的东西","py":"biéde dōngxi","vn":"đồ khác"},{"zh":"看看别的","py":"kànkan biéde","vn":"xem cái khác"}],"vd":[{"zh":"这件衣服太贵了，我们看看别的吧。","py":"Zhè jiàn yīfu tài guì le, wǒmen kànkan biéde ba.","vn":"Cái áo này đắt quá, mình xem cái khác đi."}]},{"i":14,"zh":"一样","py":"yíyàng","pos":"Tính từ","vn":"giống nhau, như nhau","hv":"nhất dạng","cum":[{"zh":"不一样","py":"bù yíyàng","vn":"không giống nhau"},{"zh":"一样大","py":"yíyàng dà","vn":"to bằng nhau"}],"vd":[{"zh":"我和姐姐一样高。","py":"Wǒ hé jiějie yíyàng gāo.","vn":"Tôi cao bằng chị gái."}]}]},{"anh":[],"tu":[{"i":12,"zh":"特别","py":"tèbié","pos":"Tính từ / Phó từ","vn":"đặc biệt; rất, vô cùng","hv":"đặc biệt","cum":[{"zh":"特别好","py":"tèbié hǎo","vn":"cực kỳ tốt"},{"zh":"特别的礼物","py":"tèbié de lǐwù","vn":"món quà đặc biệt"}],"vd":[{"zh":"今天特别冷，多穿点儿衣服吧。","py":"Jīntiān tèbié lěng, duō chuān diǎnr yīfu ba.","vn":"Hôm nay lạnh lắm, mặc thêm áo vào nhé."}]},{"i":26,"zh":"满意","py":"mǎnyì","pos":"Động từ","vn":"hài lòng","hv":"mãn ý","cum":[{"zh":"非常满意","py":"fēicháng mǎnyì","vn":"vô cùng hài lòng"},{"zh":"不太满意","py":"bú tài mǎnyì","vn":"không hài lòng lắm"}],"vd":[{"zh":"你对这个房间满意吗？","py":"Nǐ duì zhège fángjiān mǎnyì ma?","vn":"Bạn có hài lòng với căn phòng này không?"},{"zh":"服务员很热情，我们对这家饭馆特别满意。","py":"Fúwùyuán hěn rèqíng, wǒmen duì zhè jiā fànguǎn tèbié mǎnyì.","vn":"Phục vụ rất nhiệt tình, chúng tôi rất hài lòng với nhà hàng này."}]}]},{"anh":[{"src":"/images/truc-quan/hsk3v3/bai-4/xiang-ji.webp","w":720,"h":540,"chu":"新相机"}],"tu":[{"i":16,"zh":"相机","py":"xiàngjī","pos":"Danh từ","vn":"máy ảnh","hv":"tướng cơ","cum":[{"zh":"新相机","py":"xīn xiàngjī","vn":"máy ảnh mới"},{"zh":"带相机","py":"dài xiàngjī","vn":"mang máy ảnh"}],"vd":[{"zh":"这个相机是我爸爸送给我的生日礼物。","py":"Zhège xiàngjī shì wǒ bàba sòng gěi wǒ de shēngrì lǐwù.","vn":"Chiếc máy ảnh này là quà sinh nhật bố tặng tôi."},{"zh":"出去玩儿的时候，我喜欢带上相机。","py":"Chūqu wánr de shíhou, wǒ xǐhuan dàishàng xiàngjī.","vn":"Khi đi chơi, tôi thích mang theo máy ảnh."}]},{"i":8,"zh":"一定","py":"yídìng","pos":"Phó từ","vn":"nhất định, chắc chắn","hv":"nhất định","cum":[{"zh":"一定来","py":"yídìng lái","vn":"nhất định đến"},{"zh":"不一定","py":"bù yídìng","vn":"chưa chắc"}],"vd":[{"zh":"明天的考试你一定没问题。","py":"Míngtiān de kǎoshì nǐ yídìng méi wèntí.","vn":"Bài thi ngày mai chắc chắn bạn không có vấn đề gì."}]}]},{"anh":[],"tu":[{"i":17,"zh":"欢迎","py":"huānyíng","pos":"Động từ","vn":"chào đón, hoan nghênh","hv":"hoan nghênh","cum":[{"zh":"欢迎来北京","py":"huānyíng lái Běijīng","vn":"chào mừng đến Bắc Kinh"},{"zh":"欢迎再来","py":"huānyíng zài lái","vn":"mong lần sau lại đến"}],"vd":[{"zh":"欢迎你来我们家玩儿。","py":"Huānyíng nǐ lái wǒmen jiā wánr.","vn":"Rất hoan nghênh bạn đến nhà chúng tôi chơi."}]},{"i":18,"zh":"司机","py":"sījī","pos":"Danh từ","vn":"tài xế, lái xe","hv":"tư cơ","cum":[{"zh":"出租车司机","py":"chūzūchē sījī","vn":"tài xế taxi"},{"zh":"公交车司机","py":"gōngjiāochē sījī","vn":"tài xế xe buýt"}],"vd":[{"zh":"出租车司机告诉我，宾馆就在前面。","py":"Chūzūchē sījī gàosu wǒ, bīnguǎn jiù zài qiánmiàn.","vn":"Tài xế taxi bảo tôi khách sạn ở ngay phía trước."}]}]},{"anh":[],"tu":[{"i":19,"zh":"晚点","py":"wǎndiǎn","pos":"Động từ","vn":"muộn, trễ giờ (tàu, xe, máy bay)","hv":"vãn điểm","cum":[{"zh":"飞机晚点","py":"fēijī wǎndiǎn","vn":"máy bay trễ chuyến"},{"zh":"晚点两个小时","py":"wǎndiǎn liǎng ge xiǎoshí","vn":"trễ hai tiếng"}],"vd":[{"zh":"火车晚点了一个小时。","py":"Huǒchē wǎndiǎnle yí ge xiǎoshí.","vn":"Tàu hoả bị trễ một tiếng."}]},{"i":20,"zh":"久","py":"jiǔ","pos":"Tính từ","vn":"lâu","hv":"cửu","cum":[{"zh":"很久","py":"hěn jiǔ","vn":"rất lâu"},{"zh":"多久","py":"duō jiǔ","vn":"bao lâu"}],"vd":[{"zh":"你等了多久了？","py":"Nǐ děngle duō jiǔ le?","vn":"Bạn đợi bao lâu rồi?"},{"zh":"因为下雨，飞机晚点了，我们在机场等了很久。","py":"Yīnwèi xiàyǔ, fēijī wǎndiǎn le, wǒmen zài jīchǎng děng le hěn jiǔ.","vn":"Vì trời mưa, máy bay bị trễ, chúng tôi chờ ở sân bay rất lâu."}]}]},{"anh":[],"tu":[{"i":21,"zh":"除了","py":"chúle","pos":"Giới từ","vn":"ngoài… (ra), trừ… (ra)","hv":"trừ liễu","cum":[{"zh":"除了星期天","py":"chúle xīngqītiān","vn":"trừ Chủ nhật"},{"zh":"除了我","py":"chúle wǒ","vn":"trừ tôi ra"}],"vd":[{"zh":"除了星期天，我每天都上班。","py":"Chúle xīngqītiān, wǒ měi tiān dōu shàngbān.","vn":"Trừ Chủ nhật ra, ngày nào tôi cũng đi làm."}]},{"i":22,"zh":"以外","py":"yǐwài","pos":"Danh từ","vn":"(ngoài…) ra","hv":"dĩ ngoại","cum":[{"zh":"除了你以外","py":"chúle nǐ yǐwài","vn":"ngoài bạn ra"},{"zh":"除了上课以外","py":"chúle shàngkè yǐwài","vn":"ngoài giờ lên lớp ra"}],"vd":[{"zh":"除了茶以外，妈妈也喜欢喝咖啡。","py":"Chúle chá yǐwài, māma yě xǐhuan hē kāfēi.","vn":"Ngoài trà ra, mẹ cũng thích uống cà phê."}]}]},{"anh":[],"tu":[{"i":23,"zh":"先","py":"xiān","pos":"Phó từ","vn":"trước, trước tiên","hv":"tiên","cum":[{"zh":"先走","py":"xiān zǒu","vn":"đi trước"},{"zh":"先吃饭","py":"xiān chī fàn","vn":"ăn cơm trước"}],"vd":[{"zh":"你先走吧，我等一会儿再走。","py":"Nǐ xiān zǒu ba, wǒ děng yíhuìr zài zǒu.","vn":"Bạn đi trước đi, tôi đợi một lát rồi đi."},{"zh":"咱们先去宾馆放行李，再出去吃饭。","py":"Zánmen xiān qù bīnguǎn fàng xíngli, zài chūqu chīfàn.","vn":"Mình về khách sạn để hành lý trước, rồi hẵng ra ngoài ăn."}]},{"i":24,"zh":"一直","py":"yīzhí","pos":"Phó từ","vn":"luôn luôn, suốt; (đi) thẳng","hv":"nhất trực","cum":[{"zh":"一直往前走","py":"yìzhí wǎng qián zǒu","vn":"đi thẳng về phía trước"},{"zh":"一直下雨","py":"yìzhí xià yǔ","vn":"mưa suốt"}],"vd":[{"zh":"从这儿一直往前走，就到宾馆了。","py":"Cóng zhèr yìzhí wǎng qián zǒu, jiù dào bīnguǎn le.","vn":"Từ đây cứ đi thẳng về phía trước là đến khách sạn."}]}]}],"hoiThoai":{"kieu":"chat","nguoi":[[{"ten":"杨同乐","anh":"/images/nhan-vat/tongle.svg"},{"ten":"王一飞","anh":"/images/nhan-vat/yifei.svg"}],[{"ten":"杨同乐","anh":"/images/nhan-vat/tongle.svg"},{"ten":"王一飞","anh":"/images/nhan-vat/yifei.svg"}],[{"ten":"小李","anh":"/images/nhan-vat/vai-ban-nam.svg"},{"ten":"杨同乐","anh":"/images/nhan-vat/tongle.svg"}],[{"ten":"王一飞","anh":"/images/nhan-vat/yifei.svg"}]],"anh":[null,null,null,{"src":"/images/truc-quan/hsk3v3/bai-4/bin-guan.webp","w":720,"h":540,"chu":"宾馆的房间"}]},"nguonAnh":[{"anh":"/images/truc-quan/hsk3v3/bai-4/hai.webp","tacPham":"Long White Sand Beach Uncrowded In The Caribbean (188395989)","tacGia":"Kijan Ay","giayPhep":"CC BY 3.0","giayPhepUrl":"https://creativecommons.org/licenses/by/3.0","nguon":"https://commons.wikimedia.org/w/index.php?curid=71591034"},{"anh":"/images/truc-quan/hsk3v3/bai-4/cao-yuan.webp","tacPham":"Grasslands-menggu","tacGia":"Shizhao (zh.wikipedia)","giayPhep":"CC BY-SA 3.0","giayPhepUrl":"http://creativecommons.org/licenses/by-sa/3.0/","nguon":"https://commons.wikimedia.org/w/index.php?curid=804538"},{"anh":"/images/truc-quan/hsk3v3/bai-4/ma.webp","tacPham":"Hulunbuir Grasslands, Inner Mongolia - 9758870183","tacGia":"Sergio Tittarini","giayPhep":"CC BY 2.0","giayPhepUrl":"https://creativecommons.org/licenses/by/2.0","nguon":"https://commons.wikimedia.org/w/index.php?curid=94703308"},{"anh":"/images/truc-quan/hsk3v3/bai-4/yang.webp","tacPham":"Flock of Sheep - geograph.org.uk - 4329664","tacGia":"Matthew Chadwick","giayPhep":"CC BY-SA 2.0","giayPhepUrl":"https://creativecommons.org/licenses/by-sa/2.0","nguon":"https://commons.wikimedia.org/w/index.php?curid=128096176"},{"anh":"/images/truc-quan/hsk3v3/bai-4/yue-liang.webp","tacPham":"2014-08-10, full Moon near perigee","tacGia":"Sneeuwschaap","giayPhep":"CC BY-SA 4.0","giayPhepUrl":"https://creativecommons.org/licenses/by-sa/4.0","nguon":"https://commons.wikimedia.org/w/index.php?curid=38290267"},{"anh":"/images/truc-quan/hsk3v3/bai-4/qi-fei.webp","tacPham":"ANA Cargo, Frankfurt am Main (P1090462)","tacGia":"Matti Blume","giayPhep":"CC BY-SA 4.0","giayPhepUrl":"https://creativecommons.org/licenses/by-sa/4.0/deed.en","nguon":"https://commons.wikimedia.org/w/index.php?curid=123628310"},{"anh":"/images/truc-quan/hsk3v3/bai-4/bin-guan.webp","tacPham":"Hotel Room Interior 2026-10-13 2","tacGia":"Yelderberry","giayPhep":"CC BY-SA 4.0","giayPhepUrl":"https://creativecommons.org/licenses/by-sa/4.0","nguon":"https://commons.wikimedia.org/w/index.php?curid=202146178"},{"anh":"/images/truc-quan/hsk3v3/bai-4/xiang-ji.webp","tacPham":"GE Digital Camera X5","tacGia":"Mr.ちゅらさん","giayPhep":"CC BY-SA 4.0","giayPhepUrl":"https://creativecommons.org/licenses/by-sa/4.0","nguon":"https://commons.wikimedia.org/w/index.php?curid=139240763"}]};
-// ==== hết trucQuanData ====

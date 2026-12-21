@@ -1,7 +1,7 @@
 // Bai 9 — 打不好没关系. Sach bai tap trang 075–084 = PDF trang 80–89.
 // Dap an: HSK3--学练手册(习题答案).pdf trang 9 (chi co phan 模拟测练: 1–30).
 // Phan 小语讲堂 (trang 075–077) khong co dap an trong file -> tu giai (xem ghi chu "TU GIAI").
-// Nghe 1–10: sach khong co file nghe, khong co loi ghi am -> chua dua len (dap an sach: 1C 2A 3B 4B 5C 6A 7C 8A 9A 10C).
+// Nghe 1–10: file nghe co giao gui 2026-12-21 (hsk-3-workbook/lesson-NN/NN-1.mp3), khong co loi ghi am; tranh cau 1–3 cat tu trang sach (dap an sach: 1C 2A 3B 4B 5C 6A 7C 8A 9A 10C).
 // 25–27: file dap an ghi ca tu (主要 / 参加 / 世界), o trong chi thieu 1 chu -> answer la 1 chu, accept ca tu.
 const IMG = '/images/hsk3v3-bai-9-wb/';
 const B_GHEP = [
@@ -64,10 +64,21 @@ module.exports = {
           { before: '我最喜欢看网球比赛，你喜欢看什么', after: '比赛？', answer: '体育', accept: ['运动'] }
         ] }
     ] },
-    { title: 'Mô phỏng đề thi', blocks: [
+    { title: 'Mô phỏng đề thi', audio: '/audio/hsk3v3-bai-9/wb-mocktest.mp3', blocks: [
       { type: 'mocktest',
-        note: 'Sách chưa có file nghe nên phần Nghe (câu 1–10) tạm chưa đưa lên. Làm phần Đọc và Viết rồi bấm "Nộp bài".',
-        listening: [],
+        note: 'Phần Nghe: bấm nút phát ở đầu mục, nghe hết bài rồi chọn đáp án — mỗi câu được đọc hai lần, có câu ví dụ trước mỗi phần.',
+        listening: [
+          { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-9-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-9-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-9-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-9-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'C' },
+          { n: 2, letters: ['A', 'B', 'C'], answer: 'A' },
+          { n: 3, letters: ['A', 'B', 'C'], answer: 'B' },
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '球踢得不好' }, { key: 'B', text: '没看完比赛' }, { key: 'C', text: '现在很着急' }], answer: 'B' },
+          { n: 5, options: [{ key: 'A', text: '去旅游了' }, { key: 'B', text: '在公司工作' }, { key: 'C', text: '出国比赛了' }], answer: 'C' },
+          { n: 6, options: [{ key: 'A', text: '注意打球' }, { key: 'B', text: '别去比赛了' }, { key: 'C', text: '现在多练习' }], answer: 'A' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '跑步' }, { key: 'B', text: '参加比赛' }, { key: 'C', text: '看奥运会' }], answer: 'C' },
+          { n: 8, options: [{ key: 'A', text: '练唱歌' }, { key: 'B', text: '打网球' }, { key: 'C', text: '参加唱歌比赛' }], answer: 'A' },
+          { n: 9, options: [{ key: 'A', text: '运动' }, { key: 'B', text: '去商场' }, { key: 'C', text: '参加比赛' }], answer: 'A' },
+          { n: 10, options: [{ key: 'A', text: '爱唱歌跳舞' }, { key: 'B', text: '不喜欢运动' }, { key: 'C', text: '喜欢参加比赛' }], answer: 'C' }
+        ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,
             prompt: '你们的校园真大啊！', answer: 'F',

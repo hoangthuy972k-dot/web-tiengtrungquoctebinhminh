@@ -1,7 +1,7 @@
 // Bai 5 — 这样的照片才好看. Sach bai tap trang 038–046 = PDF trang 43–51.
 // Dap an: HSK3--学练手册(习题答案).pdf trang 5 (chi co phan 模拟测练: 1–30).
 // Phan 小语讲堂 (trang 038–039) khong co dap an trong file -> tu giai (xem ghi chu "TU GIAI").
-// Nghe 1–10: sach khong co file nghe, khong co loi ghi am -> chua dua len (dap an sach: 1C 2B 3A 4A 5B 6C 7A 8B 9A 10C).
+// Nghe 1–10: file nghe co giao gui 2026-12-21 (hsk-3-workbook/lesson-NN/NN-1.mp3), khong co loi ghi am; tranh cau 1–3 cat tu trang sach (dap an sach: 1C 2B 3A 4A 5B 6C 7A 8B 9A 10C).
 const IMG = '/images/hsk3v3-bai-5-wb/';
 const B_GHEP = [
   { key: 'A', text: '不好意思，我的没电了。' },
@@ -60,10 +60,21 @@ module.exports = {
           { before: '我收到了两', after: '邮件——公司的和银行的。', answer: '封' }
         ] }
     ] },
-    { title: 'Mô phỏng đề thi', blocks: [
+    { title: 'Mô phỏng đề thi', audio: '/audio/hsk3v3-bai-5/wb-mocktest.mp3', blocks: [
       { type: 'mocktest',
-        note: 'Sách chưa có file nghe nên phần Nghe (câu 1–10) tạm chưa đưa lên. Làm phần Đọc và Viết rồi bấm "Nộp bài".',
-        listening: [],
+        note: 'Phần Nghe: bấm nút phát ở đầu mục, nghe hết bài rồi chọn đáp án — mỗi câu được đọc hai lần, có câu ví dụ trước mỗi phần.',
+        listening: [
+          { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-5-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-5-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-5-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-5-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'C' },
+          { n: 2, letters: ['A', 'B', 'C'], answer: 'B' },
+          { n: 3, letters: ['A', 'B', 'C'], answer: 'A' },
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '等人' }, { key: 'B', text: '拍照' }, { key: 'C', text: '比较个子' }], answer: 'A' },
+          { n: 5, options: [{ key: 'A', text: '工作' }, { key: 'B', text: '吃饭' }, { key: 'C', text: '看电影' }], answer: 'B' },
+          { n: 6, options: [{ key: 'A', text: '他喜欢出去玩' }, { key: 'B', text: '这是他的相机' }, { key: 'C', text: '他照相水平很高' }], answer: 'C' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '电脑坏了' }, { key: 'B', text: '没收到邮件', py: 'méi shōudào yóujiàn' }, { key: 'C', text: '没给她写邮件' }], answer: 'A' },
+          { n: 8, options: [{ key: 'A', text: '回家' }, { key: 'B', text: '爬山' }, { key: 'C', text: '买大衣' }], answer: 'B' },
+          { n: 9, options: [{ key: 'A', text: '女的不满意' }, { key: 'B', text: '张张都很好看' }, { key: 'C', text: '照片里的人太少' }], answer: 'A' },
+          { n: 10, options: [{ key: 'A', text: '多照几张照片' }, { key: 'B', text: '离自己远一点儿' }, { key: 'C', text: '先告诉自己一下' }], answer: 'C' }
+        ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,
             prompt: '你对什么运动感兴趣？', answer: 'F',

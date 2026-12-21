@@ -1,7 +1,7 @@
 // Bai 2 — 你们想吃什么就点什么. Sach bai tap trang 011–019 = PDF trang 16–24.
 // Dap an: HSK3--学练手册(习题答案).pdf trang 2 (chi co phan 模拟测练: 1–30).
 // Phan 小语讲堂 (trang 011–012) khong co dap an trong file -> tu giai (xem ghi chu "TU GIAI").
-// Nghe 1–10: sach khong co file nghe, khong co loi ghi am -> chua dua len (dap an sach: 1A 2C 3B 4B 5C 6A 7C 8B 9C 10A).
+// Nghe 1–10: file nghe co giao gui 2026-12-21 (hsk-3-workbook/lesson-NN/NN-1.mp3), khong co loi ghi am; tranh cau 1–3 cat tu trang sach (dap an sach: 1A 2C 3B 4B 5C 6A 7C 8B 9C 10A).
 const IMG = '/images/hsk3v3-bai-2-wb/';
 const B_GHEP = [
   { key: 'A', text: '别着急，现在是午饭时间，所以有点儿慢。' },
@@ -61,10 +61,21 @@ module.exports = {
           { before: '服务员说在手机上可以看', after: '，也可以点菜。', answer: '菜单' }
         ] }
     ] },
-    { title: 'Mô phỏng đề thi', blocks: [
+    { title: 'Mô phỏng đề thi', audio: '/audio/hsk3v3-bai-2/wb-mocktest.mp3', blocks: [
       { type: 'mocktest',
-        note: 'Sách chưa có file nghe nên phần Nghe (câu 1–10) tạm chưa đưa lên. Làm phần Đọc và Viết rồi bấm "Nộp bài".',
-        listening: [],
+        note: 'Phần Nghe: bấm nút phát ở đầu mục, nghe hết bài rồi chọn đáp án — mỗi câu được đọc hai lần, có câu ví dụ trước mỗi phần.',
+        listening: [
+          { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-2-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-2-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-2-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-2-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'A' },
+          { n: 2, letters: ['A', 'B', 'C'], answer: 'C' },
+          { n: 3, letters: ['A', 'B', 'C'], answer: 'B' },
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '女的不会做饭' }, { key: 'B', text: '男的喜欢吃鸡肉' }, { key: 'C', text: '男的请女的去他家' }], answer: 'B' },
+          { n: 5, options: [{ key: 'A', text: '离家近' }, { key: 'B', text: '人不多' }, { key: 'C', text: '菜好吃还便宜' }], answer: 'C' },
+          { n: 6, options: [{ key: 'A', text: '她不太饿' }, { key: 'B', text: '她不会点外卖' }, { key: 'C', text: '她不喜欢吃外卖' }], answer: 'A' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '上午' }, { key: 'B', text: '中午' }, { key: 'C', text: '晚上' }], answer: 'C' },
+          { n: 8, options: [{ key: 'A', text: '很忙' }, { key: 'B', text: '很热情' }, { key: 'C', text: '很着急' }], answer: 'B' },
+          { n: 9, options: [{ key: 'A', text: '菜很好吃' }, { key: 'B', text: '朋友来了' }, { key: 'C', text: '什么都想尝尝' }], answer: 'C' },
+          { n: 10, options: [{ key: 'A', text: '两双筷子' }, { key: 'B', text: '两个包子' }, { key: 'C', text: '两碗面条儿' }], answer: 'A' }
+        ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,
             prompt: '我们用什么吃蛋糕？', answer: 'F',

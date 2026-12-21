@@ -1,7 +1,7 @@
 // Bai 4 — 这家宾馆跟别的都不一样. Sach bai tap trang 029–037 = PDF trang 34–42.
 // Dap an: HSK3--学练手册(习题答案).pdf trang 4 (chi co phan 模拟测练: 1–30).
 // Phan 小语讲堂 (trang 029–030) khong co dap an trong file -> tu giai (xem ghi chu "TU GIAI").
-// Nghe 1–10: sach khong co file nghe, khong co loi ghi am -> chua dua len (dap an sach: 1C 2B 3A 4A 5C 6A 7C 8A 9B 10C).
+// Nghe 1–10: file nghe co giao gui 2026-12-21 (hsk-3-workbook/lesson-NN/NN-1.mp3), khong co loi ghi am; tranh cau 1–3 cat tu trang sach (dap an sach: 1C 2B 3A 4A 5C 6A 7C 8A 9B 10C).
 const IMG = '/images/hsk3v3-bai-4-wb/';
 const B_GHEP = [
   { key: 'A', text: '我还在选宾馆呢，你先休息吧。' },
@@ -61,10 +61,21 @@ module.exports = {
           { before: '你觉得这家', after: '怎么样？', answer: '宾馆' }
         ] }
     ] },
-    { title: 'Mô phỏng đề thi', blocks: [
+    { title: 'Mô phỏng đề thi', audio: '/audio/hsk3v3-bai-4/wb-mocktest.mp3', blocks: [
       { type: 'mocktest',
-        note: 'Sách chưa có file nghe nên phần Nghe (câu 1–10) tạm chưa đưa lên. Làm phần Đọc và Viết rồi bấm "Nộp bài".',
-        listening: [],
+        note: 'Phần Nghe: bấm nút phát ở đầu mục, nghe hết bài rồi chọn đáp án — mỗi câu được đọc hai lần, có câu ví dụ trước mỗi phần.',
+        listening: [
+          { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-4-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-4-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-4-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-4-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'C' },
+          { n: 2, letters: ['A', 'B', 'C'], answer: 'B' },
+          { n: 3, letters: ['A', 'B', 'C'], answer: 'A' },
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '第一次', py: 'dì-yī cì' }, { key: 'B', text: '第二次', py: 'dì-èr cì' }, { key: 'C', text: '第三次', py: 'dì-sān cì' }], answer: 'A' },
+          { n: 5, options: [{ key: 'A', text: '三点' }, { key: 'B', text: '四点' }, { key: 'C', text: '五点一刻' }], answer: 'C' },
+          { n: 6, options: [{ key: 'A', text: '床很舒服' }, { key: 'B', text: '房间不大' }, { key: 'C', text: '不太干净' }], answer: 'A' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '吃羊肉' }, { key: 'B', text: '去海边' }, { key: 'C', text: '看月亮' }], answer: 'C' },
+          { n: 8, options: [{ key: 'A', text: '车坏了' }, { key: 'B', text: '走错路了' }, { key: 'C', text: '飞机晚点了' }], answer: 'A' },
+          { n: 9, options: [{ key: 'A', text: '看见草原了' }, { key: 'B', text: '看见大海了' }, { key: 'C', text: '拍了很多照片' }], answer: 'B' },
+          { n: 10, options: [{ key: 'A', text: '相机坏了' }, { key: 'B', text: '照片不好看' }, { key: 'C', text: '相机不见了' }], answer: 'C' }
+        ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,
             prompt: '你的相机在哪儿？', answer: 'F',

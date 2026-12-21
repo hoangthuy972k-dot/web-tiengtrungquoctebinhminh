@@ -1,7 +1,7 @@
 // Bai 15 — 我是半个南京人. Sach bai tap trang 130–138 = PDF trang 135–143.
 // Dap an: HSK3--学练手册(习题答案).pdf trang 15 (chi co phan 模拟测练: 1–30).
 // Phan 小语讲堂 (trang 130–131) khong co dap an trong file -> tu giai (xem ghi chu "TU GIAI").
-// Nghe 1–10: sach khong co file nghe, khong co loi ghi am -> chua dua len (dap an sach: 1A 2B 3C 4C 5C 6B 7B 8C 9A 10B).
+// Nghe 1–10: file nghe co giao gui 2026-12-21 (hsk-3-workbook/lesson-NN/NN-1.mp3), khong co loi ghi am; tranh cau 1–3 cat tu trang sach (dap an sach: 1A 2B 3C 4C 5C 6B 7B 8C 9A 10B).
 // Bang tap viet 形近字 trong sach ghi 不怕 va 拍照 moi tu hai lan — o day chi ghi mot lan.
 const IMG = '/images/hsk3v3-bai-15-wb/';
 const B_GHEP = [
@@ -62,10 +62,21 @@ module.exports = {
           { before: '我住的小区', after: '有好几家超市，买东西方便极了。', answer: '附近' }
         ] }
     ] },
-    { title: 'Mô phỏng đề thi', blocks: [
+    { title: 'Mô phỏng đề thi', audio: '/audio/hsk3v3-bai-15/wb-mocktest.mp3', blocks: [
       { type: 'mocktest',
-        note: 'Sách chưa có file nghe nên phần Nghe (câu 1–10) tạm chưa đưa lên. Làm phần Đọc và Viết rồi bấm "Nộp bài".',
-        listening: [],
+        note: 'Phần Nghe: bấm nút phát ở đầu mục, nghe hết bài rồi chọn đáp án — mỗi câu được đọc hai lần, có câu ví dụ trước mỗi phần.',
+        listening: [
+          { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-15-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-15-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-15-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-15-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'A' },
+          { n: 2, letters: ['A', 'B', 'C'], answer: 'B' },
+          { n: 3, letters: ['A', 'B', 'C'], answer: 'C' },
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '鱼' }, { key: 'B', text: '鸡肉' }, { key: 'C', text: '鸡蛋面' }], answer: 'C' },
+          { n: 5, options: [{ key: 'A', text: '是南方人' }, { key: 'B', text: '来这儿很久了' }, { key: 'C', text: '在南方上的大学' }], answer: 'C' },
+          { n: 6, options: [{ key: 'A', text: '生病了' }, { key: 'B', text: '有点儿累' }, { key: 'C', text: '睡觉睡多了' }], answer: 'B' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '花茶' }, { key: 'B', text: '绿茶' }, { key: 'C', text: '红茶' }], answer: 'B' },
+          { n: 8, options: [{ key: 'A', text: '有高高的山' }, { key: 'B', text: '有蓝色的鱼' }, { key: 'C', text: '有很多游客' }], answer: 'C' },
+          { n: 9, options: [{ key: 'A', text: '很快乐' }, { key: 'B', text: '对学习好' }, { key: 'C', text: '对身体好' }], answer: 'A' },
+          { n: 10, options: [{ key: 'A', text: '看电视' }, { key: 'B', text: '在外面玩' }, { key: 'C', text: '玩电脑游戏' }], answer: 'B' }
+        ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,
             prompt: '你和小王的关系怎么样？', answer: 'B',

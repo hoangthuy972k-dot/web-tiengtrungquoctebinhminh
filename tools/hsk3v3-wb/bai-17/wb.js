@@ -1,7 +1,7 @@
 // Bai 17 — 我要多向认真的人学习. Sach bai tap trang 148–156 = PDF trang 153–161.
 // Dap an: HSK3--学练手册(习题答案).pdf trang 17 (chi co phan 模拟测练: 1–30).
 // Phan 小语讲堂 (trang 148–149) khong co dap an trong file -> tu giai (xem ghi chu "TU GIAI").
-// Nghe 1–10: sach khong co file nghe, khong co loi ghi am -> chua dua len (dap an sach: 1B 2A 3C 4C 5C 6A 7A 8C 9B 10B).
+// Nghe 1–10: file nghe co giao gui 2026-12-21 (hsk-3-workbook/lesson-NN/NN-1.mp3), khong co loi ghi am; tranh cau 1–3 cat tu trang sach (dap an sach: 1B 2A 3C 4C 5C 6A 7A 8C 9B 10B).
 const IMG = '/images/hsk3v3-bai-17-wb/';
 const B_GHEP = [
   { key: 'A', text: '是的，大家都很喜欢她。' },
@@ -62,10 +62,21 @@ module.exports = {
           { before: '他把我的词典拿走了，也没有告诉我一声，真让人', after: '。', answer: '生气' }
         ] }
     ] },
-    { title: 'Mô phỏng đề thi', blocks: [
+    { title: 'Mô phỏng đề thi', audio: '/audio/hsk3v3-bai-17/wb-mocktest.mp3', blocks: [
       { type: 'mocktest',
-        note: 'Sách chưa có file nghe nên phần Nghe (câu 1–10) tạm chưa đưa lên. Làm phần Đọc và Viết rồi bấm "Nộp bài".',
-        listening: [],
+        note: 'Phần Nghe: bấm nút phát ở đầu mục, nghe hết bài rồi chọn đáp án — mỗi câu được đọc hai lần, có câu ví dụ trước mỗi phần.',
+        listening: [
+          { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-17-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-17-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-17-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-17-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'B' },
+          { n: 2, letters: ['A', 'B', 'C'], answer: 'A' },
+          { n: 3, letters: ['A', 'B', 'C'], answer: 'C' },
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '是最好的', py: 'shì zuì hǎo de' }, { key: 'B', text: '能解决问题' }, { key: 'C', text: '客人不会满意' }], answer: 'C' },
+          { n: 5, options: [{ key: 'A', text: '非常重要' }, { key: 'B', text: '让女的很生气' }, { key: 'C', text: '经理都同意了' }], answer: 'C' },
+          { n: 6, options: [{ key: 'A', text: '牙疼' }, { key: 'B', text: '生气了' }, { key: 'C', text: '对工作不满意' }], answer: 'A' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '别害怕' }, { key: 'B', text: '记得带笔' }, { key: 'C', text: '快点儿回答' }], answer: 'A' },
+          { n: 8, options: [{ key: 'A', text: '早上上班时' }, { key: 'B', text: '想锻炼身体时' }, { key: 'C', text: '拿很多东西时' }], answer: 'C' },
+          { n: 9, options: [{ key: 'A', text: '床' }, { key: 'B', text: '面包' }, { key: 'C', text: '饺子' }], answer: 'B' },
+          { n: 10, options: [{ key: 'A', text: '每天都有比赛' }, { key: 'B', text: '打累了可以吃冰激凌' }, { key: 'C', text: '只有朋友才能一起玩', py: 'zhǐyǒu péngyou cái néng yìqǐ wán' }], answer: 'B' }
+        ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,
             prompt: '你今天怎么这么高兴？', answer: 'B',

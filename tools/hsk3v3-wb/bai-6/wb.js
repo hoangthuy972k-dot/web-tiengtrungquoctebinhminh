@@ -1,7 +1,7 @@
 // Bai 6 — 高铁上还可以点外卖. Sach bai tap trang 047–056 = PDF trang 52–61.
 // Dap an: HSK3--学练手册(习题答案).pdf trang 6 (chi co phan 模拟测练: 1–30).
 // Phan 小语讲堂 (trang 047–049) khong co dap an trong file -> tu giai (xem ghi chu "TU GIAI").
-// Nghe 1–10: sach khong co file nghe, khong co loi ghi am -> chua dua len (dap an sach: 1A 2B 3C 4C 5A 6A 7C 8B 9C 10C).
+// Nghe 1–10: file nghe co giao gui 2026-12-21 (hsk-3-workbook/lesson-NN/NN-1.mp3), khong co loi ghi am; tranh cau 1–3 cat tu trang sach (dap an sach: 1A 2B 3C 4C 5A 6A 7C 8B 9C 10C).
 const IMG = '/images/hsk3v3-bai-6-wb/';
 const B_GHEP = [
   { key: 'A', text: '好的，我会慢慢开的。' },
@@ -62,10 +62,21 @@ module.exports = {
           { before: '请您往前开，我们在路口等', after: '，马上就能过去了。', answer: '红绿灯' }
         ] }
     ] },
-    { title: 'Mô phỏng đề thi', blocks: [
+    { title: 'Mô phỏng đề thi', audio: '/audio/hsk3v3-bai-6/wb-mocktest.mp3', blocks: [
       { type: 'mocktest',
-        note: 'Sách chưa có file nghe nên phần Nghe (câu 1–10) tạm chưa đưa lên. Làm phần Đọc và Viết rồi bấm "Nộp bài".',
-        listening: [],
+        note: 'Phần Nghe: bấm nút phát ở đầu mục, nghe hết bài rồi chọn đáp án — mỗi câu được đọc hai lần, có câu ví dụ trước mỗi phần.',
+        listening: [
+          { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-6-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-6-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-6-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-6-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'A' },
+          { n: 2, letters: ['A', 'B', 'C'], answer: 'B' },
+          { n: 3, letters: ['A', 'B', 'C'], answer: 'C' },
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '找人' }, { key: 'B', text: '检票' }, { key: 'C', text: '买票', py: 'mǎi piào' }], answer: 'C' },
+          { n: 5, options: [{ key: 'A', text: '回家' }, { key: 'B', text: '去花园' }, { key: 'C', text: '再玩一会儿' }], answer: 'A' },
+          { n: 6, options: [{ key: 'A', text: '飞机票太贵了', py: 'fēijīpiào tài guì le' }, { key: 'B', text: '起飞时间太晚了' }, { key: 'C', text: '坐高铁比坐飞机快' }], answer: 'A' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '白楼的西边' }, { key: 'B', text: '路口的东边' }, { key: 'C', text: '路口的西边' }], answer: 'C' },
+          { n: 8, options: [{ key: 'A', text: '现在很难过' }, { key: 'B', text: '要出国上学了' }, { key: 'C', text: '是他初中时认识的' }], answer: 'B' },
+          { n: 9, options: [{ key: 'A', text: '一次' }, { key: 'B', text: '两次' }, { key: 'C', text: '三次' }], answer: 'C' },
+          { n: 10, options: [{ key: 'A', text: '走路' }, { key: 'B', text: '跑步' }, { key: 'C', text: '坐公交车' }], answer: 'C' }
+        ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,
             prompt: '就要放假了，你打算做什么？', answer: 'B',

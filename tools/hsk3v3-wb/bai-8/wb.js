@@ -1,7 +1,7 @@
 // Bai 8 — 今天我出院了. Sach bai tap trang 066–074 = PDF trang 71–79.
 // Dap an: HSK3--学练手册(习题答案).pdf trang 8 (chi co phan 模拟测练: 1–30).
 // Phan 小语讲堂 (trang 066–067) khong co dap an trong file -> tu giai (xem ghi chu "TU GIAI").
-// Nghe 1–10: sach khong co file nghe, khong co loi ghi am -> chua dua len (dap an sach: 1A 2C 3B 4B 5A 6C 7C 8C 9B 10C).
+// Nghe 1–10: file nghe co giao gui 2026-12-21 (hsk-3-workbook/lesson-NN/NN-1.mp3), khong co loi ghi am; tranh cau 1–3 cat tu trang sach (dap an sach: 1A 2C 3B 4B 5A 6C 7C 8C 9B 10C).
 const IMG = '/images/hsk3v3-bai-8-wb/';
 const B_GHEP = [
   { key: 'A', text: '我知道，咱们两点半以前走就行。' },
@@ -61,10 +61,21 @@ module.exports = {
           { before: '最近天气热，我每天上班以前都要', after: '。', answer: '洗澡' }
         ] }
     ] },
-    { title: 'Mô phỏng đề thi', blocks: [
+    { title: 'Mô phỏng đề thi', audio: '/audio/hsk3v3-bai-8/wb-mocktest.mp3', blocks: [
       { type: 'mocktest',
-        note: 'Sách chưa có file nghe nên phần Nghe (câu 1–10) tạm chưa đưa lên. Làm phần Đọc và Viết rồi bấm "Nộp bài".',
-        listening: [],
+        note: 'Phần Nghe: bấm nút phát ở đầu mục, nghe hết bài rồi chọn đáp án — mỗi câu được đọc hai lần, có câu ví dụ trước mỗi phần.',
+        listening: [
+          { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-8-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-8-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-8-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-8-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'A' },
+          { n: 2, letters: ['A', 'B', 'C'], answer: 'C' },
+          { n: 3, letters: ['A', 'B', 'C'], answer: 'B' },
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '住院' }, { key: 'B', text: '出院' }, { key: 'C', text: '看病' }], answer: 'B' },
+          { n: 5, options: [{ key: 'A', text: '还可以' }, { key: 'B', text: '生病了' }, { key: 'C', text: '去医院了' }], answer: 'A' },
+          { n: 6, options: [{ key: 'A', text: '去看老师' }, { key: 'B', text: '给同学们写信' }, { key: 'C', text: '在家休息一周' }], answer: 'C' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '身体不好' }, { key: 'B', text: '一直喜欢运动' }, { key: 'C', text: '现在会跑步和游泳' }], answer: 'C' },
+          { n: 8, options: [{ key: 'A', text: '生病了' }, { key: 'B', text: '发高烧' }, { key: 'C', text: '回学校了' }], answer: 'C' },
+          { n: 9, options: [{ key: 'A', text: '家里没药了', py: 'jiāli méi yào le' }, { key: 'B', text: '头也开始疼了' }, { key: 'C', text: '晚上睡得不好' }], answer: 'B' },
+          { n: 10, options: [{ key: 'A', text: '不用来医院', py: 'búyòng lái yīyuàn' }, { key: 'B', text: '不用做检查' }, { key: 'C', text: '不要自己吃药' }], answer: 'C' }
+        ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,
             prompt: '你不能再吃冰激凌了，吃多了会不舒服。', answer: 'B',

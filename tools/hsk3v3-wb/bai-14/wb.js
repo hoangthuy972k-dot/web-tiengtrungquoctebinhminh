@@ -1,7 +1,7 @@
 // Bai 14 — 这本书被别人借走了. Sach bai tap trang 121–129 = PDF trang 126–134.
 // Dap an: HSK3--学练手册(习题答案).pdf trang 14 (chi co phan 模拟测练: 1–30).
 // Phan 小语讲堂 (trang 121–122) khong co dap an trong file -> tu giai (xem ghi chu "TU GIAI").
-// Nghe 1–10: sach khong co file nghe, khong co loi ghi am -> chua dua len (dap an sach: 1A 2B 3C 4C 5A 6A 7B 8C 9B 10A).
+// Nghe 1–10: file nghe co giao gui 2026-12-21 (hsk-3-workbook/lesson-NN/NN-1.mp3), khong co loi ghi am; tranh cau 1–3 cat tu trang sach (dap an sach: 1A 2B 3C 4C 5A 6A 7B 8C 9B 10A).
 // Bang tap viet 形近字 trong sach ghi 告诉 hai lan (o thu 5 va 6) — o day chi ghi mot lan.
 const IMG = '/images/hsk3v3-bai-14-wb/';
 const B_GHEP = [
@@ -62,10 +62,21 @@ module.exports = {
           { before: '这个节目介绍了一位中国的', after: '，几乎每个中国人都认识他。', answer: '名人' }
         ] }
     ] },
-    { title: 'Mô phỏng đề thi', blocks: [
+    { title: 'Mô phỏng đề thi', audio: '/audio/hsk3v3-bai-14/wb-mocktest.mp3', blocks: [
       { type: 'mocktest',
-        note: 'Sách chưa có file nghe nên phần Nghe (câu 1–10) tạm chưa đưa lên. Làm phần Đọc và Viết rồi bấm "Nộp bài".',
-        listening: [],
+        note: 'Phần Nghe: bấm nút phát ở đầu mục, nghe hết bài rồi chọn đáp án — mỗi câu được đọc hai lần, có câu ví dụ trước mỗi phần.',
+        listening: [
+          { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-14-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-14-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-14-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-14-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'A' },
+          { n: 2, letters: ['A', 'B', 'C'], answer: 'B' },
+          { n: 3, letters: ['A', 'B', 'C'], answer: 'C' },
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '跳舞' }, { key: 'B', text: '唱外语歌' }, { key: 'C', text: '历史故事' }], answer: 'C' },
+          { n: 5, options: [{ key: 'A', text: '用手机听书' }, { key: 'B', text: '去书店买书' }, { key: 'C', text: '去图书馆借书' }], answer: 'A' },
+          { n: 6, options: [{ key: 'A', text: '用字典' }, { key: 'B', text: '选字典' }, { key: 'C', text: '参加考试' }], answer: 'A' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '看书' }, { key: 'B', text: '听外语故事' }, { key: 'C', text: '找人帮助她' }], answer: 'B' },
+          { n: 8, options: [{ key: 'A', text: '在老师那儿' }, { key: 'B', text: '在图书馆里' }, { key: 'C', text: '被别人借走了' }], answer: 'C' },
+          { n: 9, options: [{ key: 'A', text: '边走边学' }, { key: 'B', text: '在网上学习' }, { key: 'C', text: '在教室里学习' }], answer: 'B' },
+          { n: 10, options: [{ key: 'A', text: '很方便' }, { key: 'B', text: '没意思' }, { key: 'C', text: '让人不开心', py: 'ràng rén bù kāixīn' }], answer: 'A' }
+        ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,
             prompt: '你在看什么呢？', answer: 'F',

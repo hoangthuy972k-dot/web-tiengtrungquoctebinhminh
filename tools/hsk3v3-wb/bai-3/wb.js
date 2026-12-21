@@ -1,7 +1,7 @@
 // Bai 3 — 这个小区挺好的. Sach bai tap trang 020–028 = PDF trang 25–33.
 // Dap an: HSK3--学练手册(习题答案).pdf trang 3 (chi co phan 模拟测练: 1–30).
 // Phan 小语讲堂 (trang 020–021) khong co dap an trong file -> tu giai (xem ghi chu "TU GIAI").
-// Nghe 1–10: sach khong co file nghe, khong co loi ghi am -> chua dua len (dap an sach: 1B 2A 3C 4C 5A 6A 7A 8B 9C 10A).
+// Nghe 1–10: file nghe co giao gui 2026-12-21 (hsk-3-workbook/lesson-NN/NN-1.mp3), khong co loi ghi am; tranh cau 1–3 cat tu trang sach (dap an sach: 1B 2A 3C 4C 5A 6A 7A 8B 9C 10A).
 const IMG = '/images/hsk3v3-bai-3-wb/';
 const B_GHEP = [
   { key: 'A', text: '我很喜欢这里的环境。' },
@@ -62,10 +62,21 @@ module.exports = {
           { before: '我在那个', after: '住了五年，我非常喜欢那里的环境。', answer: '小区' }
         ] }
     ] },
-    { title: 'Mô phỏng đề thi', blocks: [
+    { title: 'Mô phỏng đề thi', audio: '/audio/hsk3v3-bai-3/wb-mocktest.mp3', blocks: [
       { type: 'mocktest',
-        note: 'Sách chưa có file nghe nên phần Nghe (câu 1–10) tạm chưa đưa lên. Làm phần Đọc và Viết rồi bấm "Nộp bài".',
-        listening: [],
+        note: 'Phần Nghe: bấm nút phát ở đầu mục, nghe hết bài rồi chọn đáp án — mỗi câu được đọc hai lần, có câu ví dụ trước mỗi phần.',
+        listening: [
+          { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-3-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-3-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-3-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-3-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'B' },
+          { n: 2, letters: ['A', 'B', 'C'], answer: 'A' },
+          { n: 3, letters: ['A', 'B', 'C'], answer: 'C' },
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '关门' }, { key: 'B', text: '买手机' }, { key: 'C', text: '办信用卡' }], answer: 'C' },
+          { n: 5, options: [{ key: 'A', text: '坏了' }, { key: 'B', text: '还能用' }, { key: 'C', text: '是新买的' }], answer: 'A' },
+          { n: 6, options: [{ key: 'A', text: '带个花园' }, { key: 'B', text: '现在没人住' }, { key: 'C', text: '能马上搬进去' }], answer: 'A' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '家离学校远' }, { key: 'B', text: '孩子上高中了' }, { key: 'C', text: '家离商场太近' }], answer: 'A' },
+          { n: 8, options: [{ key: 'A', text: '搬家' }, { key: 'B', text: '休息' }, { key: 'C', text: '准备搬家的东西' }], answer: 'B' },
+          { n: 9, options: [{ key: 'A', text: '要还信用卡', py: 'yào huán xìnyòngkǎ' }, { key: 'B', text: '买东西能便宜点儿' }, { key: 'C', text: '想在手机上买东西' }], answer: 'C' },
+          { n: 10, options: [{ key: 'A', text: '花了很多钱' }, { key: 'B', text: '每个月都要还钱' }, { key: 'C', text: '银行离家挺远的' }], answer: 'A' }
+        ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,
             prompt: '公司里没有白纸了。', answer: 'B',

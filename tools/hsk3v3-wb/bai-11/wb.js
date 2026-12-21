@@ -1,7 +1,7 @@
 // Bai 11 — 看来我没办法解决这个问题. Sach bai tap trang 094–102 = PDF trang 99–107.
 // Dap an: HSK3--学练手册(习题答案).pdf trang 11 (chi co phan 模拟测练: 1–30).
 // Phan 小语讲堂 (trang 094–095) khong co dap an trong file -> tu giai (xem ghi chu "TU GIAI").
-// Nghe 1–10: sach khong co file nghe, khong co loi ghi am -> chua dua len (dap an sach: 1C 2B 3A 4A 5C 6A 7A 8B 9A 10A).
+// Nghe 1–10: file nghe co giao gui 2026-12-21 (hsk-3-workbook/lesson-NN/NN-1.mp3), khong co loi ghi am; tranh cau 1–3 cat tu trang sach (dap an sach: 1C 2B 3A 4A 5C 6A 7A 8B 9A 10A).
 const IMG = '/images/hsk3v3-bai-11-wb/';
 const B_GHEP = [
   { key: 'A', text: '对我来说，开心最重要。' },
@@ -63,10 +63,21 @@ module.exports = {
           { before: '请大家到第一会议室，我们十点', after: '。', answer: '开会' }
         ] }
     ] },
-    { title: 'Mô phỏng đề thi', blocks: [
+    { title: 'Mô phỏng đề thi', audio: '/audio/hsk3v3-bai-11/wb-mocktest.mp3', blocks: [
       { type: 'mocktest',
-        note: 'Sách chưa có file nghe nên phần Nghe (câu 1–10) tạm chưa đưa lên. Làm phần Đọc và Viết rồi bấm "Nộp bài".',
-        listening: [],
+        note: 'Phần Nghe: bấm nút phát ở đầu mục, nghe hết bài rồi chọn đáp án — mỗi câu được đọc hai lần, có câu ví dụ trước mỗi phần.',
+        listening: [
+          { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-11-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-11-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-11-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-11-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'C' },
+          { n: 2, letters: ['A', 'B', 'C'], answer: 'B' },
+          { n: 3, letters: ['A', 'B', 'C'], answer: 'A' },
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '参加比赛' }, { key: 'B', text: '听音乐会' }, { key: 'C', text: '问别人事情' }], answer: 'A' },
+          { n: 5, options: [{ key: 'A', text: '他生病了' }, { key: 'B', text: '他今天结婚' }, { key: 'C', text: '他姐姐结婚' }], answer: 'C' },
+          { n: 6, options: [{ key: 'A', text: '换手机' }, { key: 'B', text: '买电脑' }, { key: 'C', text: '买手机' }], answer: 'A' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '还没结婚' }, { key: 'B', text: '非常想结婚' }, { key: 'C', text: '对自己不满意' }], answer: 'A' },
+          { n: 8, options: [{ key: 'A', text: '离开公司' }, { key: 'B', text: '参加会议' }, { key: 'C', text: '跟朋友喝茶' }], answer: 'B' },
+          { n: 9, options: [{ key: 'A', text: '睡前常看电影' }, { key: 'B', text: '每天很早睡觉' }, { key: 'C', text: '觉得上网挺累的' }], answer: 'A' },
+          { n: 10, options: [{ key: 'A', text: '要请假' }, { key: 'B', text: '要去医院' }, { key: 'C', text: '想去看电影' }], answer: 'A' }
+        ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,
             prompt: '小王，你把会议地点写错了。', answer: 'C',

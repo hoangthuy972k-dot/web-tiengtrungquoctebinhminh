@@ -1,7 +1,7 @@
 // Bai 1 — 我们去机场接你们. Sach bai tap trang 001–010 = PDF trang 6–15.
 // Dap an: HSK3--学练手册(习题答案).pdf trang 1 (chi co phan 模拟测练: 1–30).
 // Phan 小语讲堂 (trang 001–003) khong co dap an trong file -> tu giai (xem ghi chu "TU GIAI").
-// Nghe 1–10: sach khong co file nghe, khong co loi ghi am -> chua dua len (dap an sach: 1A 2C 3B 4C 5B 6A 7C 8C 9C 10B).
+// Nghe 1–10: file nghe co giao gui 2026-12-21 (hsk-3-workbook/lesson-NN/NN-1.mp3), khong co loi ghi am; tranh cau 1–3 cat tu trang sach (dap an sach: 1A 2C 3B 4C 5B 6A 7C 8C 9C 10B).
 const IMG = '/images/hsk3v3-bai-1-wb/';
 const B_GHEP = [
   { key: 'A', text: '我们身高都是一米七，但是她比我瘦。', py: 'Wǒmen shēngāo dōu shì yì mǐ qī, dànshì tā bǐ wǒ shòu.' },
@@ -62,10 +62,21 @@ module.exports = {
           { before: '我的箱子里有很多', after: '的东西。', answer: '重要' }
         ] }
     ] },
-    { title: 'Mô phỏng đề thi', blocks: [
+    { title: 'Mô phỏng đề thi', audio: '/audio/hsk3v3-bai-1/wb-mocktest.mp3', blocks: [
       { type: 'mocktest',
-        note: 'Sách chưa có file nghe nên phần Nghe (câu 1–10) tạm chưa đưa lên. Làm phần Đọc và Viết rồi bấm "Nộp bài".',
-        listening: [],
+        note: 'Phần Nghe: bấm nút phát ở đầu mục, nghe hết bài rồi chọn đáp án — mỗi câu được đọc hai lần, có câu ví dụ trước mỗi phần.',
+        listening: [
+          { n: 1, part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)', bank: [{ key: 'A', img: '/images/hsk3v3-bai-1-wb/la.webp' }, { key: 'B', img: '/images/hsk3v3-bai-1-wb/lb.webp' }, { key: 'C', img: '/images/hsk3v3-bai-1-wb/lc.webp' }, { key: 'D', img: '/images/hsk3v3-bai-1-wb/ld.webp' }], letters: ['A', 'B', 'C'], answer: 'A' },
+          { n: 2, letters: ['A', 'B', 'C'], answer: 'C' },
+          { n: 3, letters: ['A', 'B', 'C'], answer: 'B' },
+          { n: 4, part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '买箱子' }, { key: 'B', text: '找箱子' }, { key: 'C', text: '拿箱子' }], answer: 'C' },
+          { n: 5, options: [{ key: 'A', text: '男孩儿' }, { key: 'B', text: '女孩儿' }, { key: 'C', text: '最高的人' }], answer: 'B' },
+          { n: 6, options: [{ key: 'A', text: '接人' }, { key: 'B', text: '画画' }, { key: 'C', text: '等行李' }], answer: 'A' },
+          { n: 7, part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng', options: [{ key: 'A', text: '去考试' }, { key: 'B', text: '去国外' }, { key: 'C', text: '接朋友' }], answer: 'C' },
+          { n: 8, options: [{ key: 'A', text: '一个' }, { key: 'B', text: '两个' }, { key: 'C', text: '三个' }], answer: 'C' },
+          { n: 9, options: [{ key: 'A', text: '看照片' }, { key: 'B', text: '坐公交车' }, { key: 'C', text: '接新老师' }], answer: 'C' },
+          { n: 10, options: [{ key: 'A', text: '比照片上瘦' }, { key: 'B', text: '比照片上年轻' }, { key: 'C', text: '头发比照片上短' }], answer: 'B' }
+        ],
         reading: [
           { n: 11, part: 'Phần 1 · Chọn câu đáp phù hợp (ví dụ: 你知道怎么去国家图书馆吗？→ E)', bank: B_GHEP, letters: L5,
             prompt: '那是谁？我怎么没有见过她？', promptPy: 'Nà shì shéi? Wǒ zěnme méiyǒu jiànguo tā?', answer: 'D',

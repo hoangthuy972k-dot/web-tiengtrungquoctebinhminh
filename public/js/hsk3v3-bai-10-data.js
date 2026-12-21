@@ -2828,11 +2828,92 @@ var wbData = {
     },
     {
       title: 'Mô phỏng đề thi',
+      audio: '/audio/hsk3v3-bai-10/wb-mocktest.mp3',
       blocks: [
         {
           type: 'mocktest',
-          note: 'Sách chưa có file nghe nên phần Nghe (câu 1–10) tạm chưa đưa lên. Làm phần Đọc và Viết rồi bấm "Nộp bài".',
-          listening: [],
+          note: 'Phần Nghe: bấm nút phát ở đầu mục, nghe hết bài rồi chọn đáp án — mỗi câu được đọc hai lần, có câu ví dụ trước mỗi phần.',
+          listening: [
+            {
+              n: 1,
+              part: 'Phần 1 · Nghe hội thoại, chọn tranh phù hợp (tranh D dùng cho câu ví dụ)',
+              bank: [
+                { key: 'A', img: '/images/hsk3v3-bai-10-wb/la.webp' },
+                { key: 'B', img: '/images/hsk3v3-bai-10-wb/lb.webp' },
+                { key: 'C', img: '/images/hsk3v3-bai-10-wb/lc.webp' },
+                { key: 'D', img: '/images/hsk3v3-bai-10-wb/ld.webp' }
+              ],
+              letters: ['A', 'B', 'C'],
+              answer: 'A'
+            },
+            { n: 2, letters: ['A', 'B', 'C'], answer: 'B' },
+            { n: 3, letters: ['A', 'B', 'C'], answer: 'C' },
+            {
+              n: 4,
+              part: 'Phần 2 · Nghe hội thoại và câu hỏi, chọn đáp án đúng',
+              options: [
+                { key: 'A', text: '每天读历史书', py: 'měitiān dú lìshǐ shū' },
+                { key: 'B', text: '上课认真听课', py: 'shàngkè rènzhēn tīngkè' },
+                { key: 'C', text: '看同学的笔记', py: 'kàn tóngxué de bǐjì' }
+              ],
+              answer: 'B'
+            },
+            {
+              n: 5,
+              options: [
+                { key: 'A', text: '老师没讲过', py: 'lǎoshī méi jiǎngguo' },
+                { key: 'B', text: '女的做对了', py: 'nǚ de zuò duì le' },
+                { key: 'C', text: '男的觉得不太难', py: 'nán de juéde bú tài nán' }
+              ],
+              answer: 'C'
+            },
+            {
+              n: 6,
+              options: [
+                { key: 'A', text: '考得不好', py: 'kǎo de bù hǎo' },
+                { key: 'B', text: '没准备考试', py: 'méi zhǔnbèi kǎoshì' },
+                { key: 'C', text: '每天都复习', py: 'měitiān dōu fùxí' }
+              ],
+              answer: 'C'
+            },
+            {
+              n: 7,
+              part: 'Phần 3 · Nghe một đoạn văn và câu hỏi, chọn đáp án đúng',
+              options: [
+                { key: 'A', text: '学习很认真', py: 'xuéxí hěn rènzhēn' },
+                { key: 'B', text: '不常写作业', py: 'bù cháng xiě zuòyè' },
+                { key: 'C', text: '让妈妈检查作业', py: 'ràng māma jiǎnchá zuòyè' }
+              ],
+              answer: 'A'
+            },
+            {
+              n: 8,
+              options: [
+                { key: 'A', text: '画画', py: 'huàhuà' },
+                { key: 'B', text: '中文歌', py: 'Zhōngwén gē' },
+                { key: 'C', text: '中国电影', py: 'Zhōngguó diànyǐng' }
+              ],
+              answer: 'B'
+            },
+            {
+              n: 9,
+              options: [
+                { key: 'A', text: '不爱看书', py: 'bú ài kànshū' },
+                { key: 'B', text: '学习认真', py: 'xuéxí rènzhēn' },
+                { key: 'C', text: '每天很早回家', py: 'měitiān hěn zǎo huíjiā' }
+              ],
+              answer: 'B'
+            },
+            {
+              n: 10,
+              options: [
+                { key: 'A', text: '快要考试了', py: 'kuàiyào kǎoshì le' },
+                { key: 'B', text: '姐姐影响了他', py: 'jiějie yǐngxiǎng le tā' },
+                { key: 'C', text: '考试成绩不好', py: 'kǎoshì chéngjì bù hǎo' }
+              ],
+              answer: 'B'
+            }
+          ],
           reading: [
             {
               n: 11,
@@ -3052,7 +3133,3 @@ var wbData = {
     }
   ]
 };
-
-// ==== trucQuanData — tools/truc-quan/gan.js từ tools/truc-quan/hsk3v3/bai-10.json (đừng sửa tay) ====
-var trucQuanData = {"khoiDong":{"de":"Bài 10 nói về chuyện học ở trường: ghi chép, làm bài, hỏi thầy cô. Nhìn ảnh, chạm một ảnh rồi chạm từ mới hợp với ảnh đó.","goiY":"chọn từ mới đúng cho mỗi ảnh","nhanTen":"Từ mới","khen":"🎉 Đúng hết! Em đã sẵn sàng vào lớp rồi.","mon":[{"src":"/images/truc-quan/hsk1v3/bai-1/bang-den.webp","w":720,"h":540,"chu":"","ten":"黑板","py":"hēibǎn","vn":"bảng đen","giai":"Tấm bảng đen viết đầy chữ phấn — 黑板 hēibǎn. Tiểu Tuyết nói: 老师写在黑板上的题都很重要。"},{"src":"/images/truc-quan/hsk3v3/bai-10/bi-ji.webp","w":600,"h":450,"chu":"","ten":"笔记","py":"bǐjì","vn":"ghi chép, vở ghi","giai":"Những trang vở ghi chép chi chít chữ — 笔记 bǐjì. Muốn học tốt thì 认真听课，认真记笔记。"},{"src":"/images/truc-quan/hsk3v3/bai-10/shu-xue.webp","w":720,"h":540,"chu":"","ten":"数学","py":"shùxué","vn":"môn Toán, toán học","giai":"Bút chì, giấy kẻ ô và máy tính bỏ túi — đồ dùng học môn Toán, 数学 shùxué."},{"src":"/images/truc-quan/hsk3v3/bai-10/ban-gong-shi.webp","w":720,"h":540,"chu":"","ten":"办公室","py":"bàngōngshì","vn":"văn phòng, phòng làm việc","giai":"Căn phòng có bàn làm việc, ghế xoay — 办公室 bàngōngshì. Không hiểu bài thì 去办公室问问李老师。"}]},"capTu":[{"anh":[{"src":"/images/truc-quan/hsk3v3/bai-10/shu-xue.webp","w":720,"h":540,"chu":"做数学题"}],"tu":[{"i":0,"zh":"数学","py":"shùxué","pos":"Danh từ","vn":"môn Toán, toán học","hv":"số học","cum":[{"zh":"数学课","py":"shùxué kè","vn":"giờ Toán"},{"zh":"数学老师","py":"shùxué lǎoshī","vn":"thầy/cô dạy Toán"}],"vd":[{"zh":"我弟弟从小就喜欢数学。","py":"Wǒ dìdi cóngxiǎo jiù xǐhuan shùxué.","vn":"Em trai tôi từ nhỏ đã thích môn Toán."}]},{"i":9,"zh":"历史","py":"lìshǐ","pos":"Danh từ","vn":"môn Lịch sử, lịch sử","hv":"lịch sử","cum":[{"zh":"中国历史","py":"Zhōngguó lìshǐ","vn":"lịch sử Trung Quốc"},{"zh":"历史课","py":"lìshǐ kè","vn":"giờ Lịch sử"}],"vd":[{"zh":"西安的历史很长。","py":"Xī'ān de lìshǐ hěn cháng.","vn":"Tây An có lịch sử rất lâu đời."},{"zh":"我很喜欢上历史课，历史老师讲得很有意思。","py":"Wǒ hěn xǐhuan shàng lìshǐ kè, lìshǐ lǎoshī jiǎng de hěn yǒu yìsi.","vn":"Tôi rất thích giờ Lịch sử, thầy dạy Sử giảng rất thú vị."}]}]},{"anh":[],"tu":[{"i":1,"zh":"认真","py":"rènzhēn","pos":"Tính từ","vn":"chăm chỉ, nghiêm túc, cẩn thận","hv":"nhận chân","cum":[{"zh":"认真学习","py":"rènzhēn xuéxí","vn":"học nghiêm túc"},{"zh":"认真听","py":"rènzhēn tīng","vn":"chăm chú nghe"}],"vd":[{"zh":"他学习非常认真。","py":"Tā xuéxí fēicháng rènzhēn.","vn":"Cậu ấy học hành rất nghiêm túc."}]},{"i":27,"zh":"努力","py":"nǔlì","pos":"Tính từ / Động từ","vn":"chăm chỉ, nỗ lực, cố gắng","hv":"nỗ lực","cum":[{"zh":"努力学习","py":"nǔlì xuéxí","vn":"chăm chỉ học tập"},{"zh":"更努力","py":"gèng nǔlì","vn":"chăm chỉ hơn"}],"vd":[{"zh":"你这么努力，成绩一定会提高的。","py":"Nǐ zhème nǔlì, chéngjì yídìng huì tígāo de.","vn":"Bạn chăm chỉ như vậy, thành tích nhất định sẽ tiến bộ."},{"zh":"为了考上好大学，哥哥每天都很努力。","py":"Wèile kǎoshàng hǎo dàxué, gēge měitiān dōu hěn nǔlì.","vn":"Để thi đỗ trường đại học tốt, ngày nào anh trai tôi cũng rất cố gắng."}]}]},{"anh":[{"src":"/images/truc-quan/hsk3v3/bai-10/bi-ji.webp","w":600,"h":450,"chu":"上课的笔记"}],"tu":[{"i":2,"zh":"笔记","py":"bǐjì","pos":"Danh từ","vn":"ghi chép, vở ghi","hv":"bút ký","cum":[{"zh":"记笔记","py":"jì bǐjì","vn":"ghi chép"},{"zh":"笔记本","py":"bǐjìběn","vn":"quyển vở ghi chép"}],"vd":[{"zh":"你的笔记能给我看看吗？","py":"Nǐ de bǐjì néng gěi wǒ kànkan ma?","vn":"Vở ghi của bạn cho mình xem một chút được không?"},{"zh":"我把笔记放在桌子上了，你自己去拿吧。","py":"Wǒ bǎ bǐjì fàngzài zhuōzi shàng le, nǐ zìjǐ qù ná ba.","vn":"Mình để vở ghi trên bàn rồi, cậu tự ra lấy nhé."}]},{"i":3,"zh":"清楚","py":"qīngchu","pos":"Tính từ / Động từ","vn":"rõ ràng; hiểu rõ, biết rõ","hv":"thanh sở","cum":[{"zh":"看清楚","py":"kàn qīngchu","vn":"nhìn rõ"},{"zh":"写得很清楚","py":"xiě de hěn qīngchu","vn":"viết rất rõ ràng"}],"vd":[{"zh":"老师说的话我没听清楚，你能再说一遍吗？","py":"Lǎoshī shuō de huà wǒ méi tīng qīngchu, nǐ néng zài shuō yí biàn ma?","vn":"Lời cô nói mình nghe không rõ, bạn nói lại một lần nữa được không?"}]}]},{"anh":[{"src":"/images/truc-quan/hsk1v3/bai-1/bang-den.webp","w":720,"h":540,"chu":"写在黑板上"}],"tu":[{"i":4,"zh":"黑板","py":"hēibǎn","pos":"Danh từ","vn":"bảng đen","hv":"hắc bản","cum":[{"zh":"写在黑板上","py":"xiě zài hēibǎn shang","vn":"viết lên bảng"},{"zh":"看黑板","py":"kàn hēibǎn","vn":"nhìn bảng"}],"vd":[{"zh":"请大家看黑板。","py":"Qǐng dàjiā kàn hēibǎn.","vn":"Mời cả lớp nhìn lên bảng."},{"zh":"黑板上的字太小了，我看不清楚。","py":"Hēibǎn shàng de zì tài xiǎo le, wǒ kànbuqīngchu.","vn":"Chữ trên bảng nhỏ quá, tôi nhìn không rõ."}]},{"i":21,"zh":"讲","py":"jiǎng","pos":"Động từ","vn":"giảng, giải thích","hv":"giảng","cum":[{"zh":"讲课","py":"jiǎngkè","vn":"giảng bài"},{"zh":"给学生讲","py":"gěi xuésheng jiǎng","vn":"giảng cho học sinh"}],"vd":[{"zh":"李老师讲课讲得很清楚。","py":"Lǐ lǎoshī jiǎngkè jiǎng de hěn qīngchu.","vn":"Cô Lý giảng bài rất rõ ràng."}]}]},{"anh":[{"src":"/images/truc-quan/hsk3v3/bai-10/fu-xi.webp","w":720,"h":540,"chu":"复习"}],"tu":[{"i":6,"zh":"作业","py":"zuòyè","pos":"Danh từ","vn":"bài tập về nhà","hv":"tác nghiệp","cum":[{"zh":"写作业","py":"xiě zuòyè","vn":"làm bài tập"},{"zh":"数学作业","py":"shùxué zuòyè","vn":"bài tập Toán"}],"vd":[{"zh":"今天的作业不多，我已经写完了。","py":"Jīntiān de zuòyè bù duō, wǒ yǐjīng xiěwán le.","vn":"Bài tập hôm nay không nhiều, mình làm xong rồi."},{"zh":"做完作业以后，我们一起去打篮球吧。","py":"Zuòwán zuòyè yǐhòu, wǒmen yìqǐ qù dǎ lánqiú ba.","vn":"Làm xong bài tập rồi, chúng mình cùng đi chơi bóng rổ nhé."}]},{"i":13,"zh":"复习","py":"fùxí","pos":"Động từ","vn":"ôn tập","hv":"phục tập","cum":[{"zh":"好好复习","py":"hǎohǎo fùxí","vn":"ôn tập cho tốt"},{"zh":"复习一下","py":"fùxí yíxià","vn":"ôn lại một chút"}],"vd":[{"zh":"明天有考试，今天晚上我要好好复习。","py":"Míngtiān yǒu kǎoshì, jīntiān wǎnshang wǒ yào hǎohǎo fùxí.","vn":"Mai có bài thi, tối nay tôi phải ôn tập thật kỹ."}]}]},{"anh":[],"tu":[{"i":8,"zh":"提高","py":"tígāo","pos":"Động từ","vn":"nâng cao","hv":"đề cao","cum":[{"zh":"提高成绩","py":"tígāo chéngjì","vn":"nâng cao thành tích"},{"zh":"提高水平","py":"tígāo shuǐpíng","vn":"nâng cao trình độ"}],"vd":[{"zh":"多听多说能提高汉语水平。","py":"Duō tīng duō shuō néng tígāo Hànyǔ shuǐpíng.","vn":"Nghe nhiều nói nhiều có thể nâng cao trình độ tiếng Trung."}]},{"i":12,"zh":"差","py":"chà","pos":"Tính từ / Động từ","vn":"kém; thiếu","hv":"sai","cum":[{"zh":"考得很差","py":"kǎo de hěn chà","vn":"thi rất kém"},{"zh":"差五分八点","py":"chà wǔ fēn bā diǎn","vn":"8 giờ kém 5"}],"vd":[{"zh":"现在差五分八点。","py":"Xiànzài chà wǔ fēn bā diǎn.","vn":"Bây giờ là tám giờ kém năm phút."},{"zh":"这次考得很差，下次我要更认真。","py":"Zhè cì kǎo de hěn chà, xià cì wǒ yào gèng rènzhēn.","vn":"Lần này thi kém quá, lần sau mình phải nghiêm túc hơn."}]}]},{"anh":[],"tu":[{"i":11,"zh":"要求","py":"yāoqiú","pos":"Danh từ / Động từ","vn":"yêu cầu, đòi hỏi","hv":"yêu cầu","cum":[{"zh":"考试要求","py":"kǎoshì yāoqiú","vn":"yêu cầu của bài thi"},{"zh":"老师的要求","py":"lǎoshī de yāoqiú","vn":"yêu cầu của thầy cô"}],"vd":[{"zh":"老师要求我们每天写一百个汉字。","py":"Lǎoshī yāoqiú wǒmen měitiān xiě yìbǎi ge Hànzì.","vn":"Cô giáo yêu cầu chúng tôi mỗi ngày viết một trăm chữ Hán."}]},{"i":10,"zh":"难","py":"nán","pos":"Tính từ","vn":"khó, khó khăn","hv":"nan","cum":[{"zh":"很难","py":"hěn nán","vn":"rất khó"},{"zh":"难写","py":"nán xiě","vn":"khó viết"}],"vd":[{"zh":"汉字难写吗？——不太难。","py":"Hànzì nán xiě ma? — Bú tài nán.","vn":"Chữ Hán có khó viết không? — Không khó lắm."},{"zh":"这个题太难了，我想了很长时间也不会做。","py":"Zhège tí tài nán le, wǒ xiǎng le hěn chángshíjiān yě bú huì zuò.","vn":"Bài này khó quá, tôi nghĩ rất lâu mà vẫn không làm được."}]}]},{"anh":[],"tu":[{"i":14,"zh":"外语","py":"wàiyǔ","pos":"Danh từ","vn":"ngoại ngữ","hv":"ngoại ngữ","cum":[{"zh":"学外语","py":"xué wàiyǔ","vn":"học ngoại ngữ"},{"zh":"两门外语","py":"liǎng mén wàiyǔ","vn":"hai ngoại ngữ"}],"vd":[{"zh":"他会说三门外语。","py":"Tā huì shuō sān mén wàiyǔ.","vn":"Anh ấy biết nói ba ngoại ngữ."},{"zh":"我姐姐的外语水平很高。","py":"Wǒ jiějie de wàiyǔ shuǐpíng hěn gāo.","vn":"Trình độ ngoại ngữ của chị tôi rất cao."}]},{"i":19,"zh":"对话","py":"duìhuà","pos":"Động từ / Danh từ","vn":"đối thoại, hội thoại, trò chuyện","hv":"đối thoại","cum":[{"zh":"用中文对话","py":"yòng Zhōngwén duìhuà","vn":"hội thoại bằng tiếng Trung"},{"zh":"听对话","py":"tīng duìhuà","vn":"nghe hội thoại"}],"vd":[{"zh":"你们两个人用中文对话吧。","py":"Nǐmen liǎng ge rén yòng Zhōngwén duìhuà ba.","vn":"Hai em hãy dùng tiếng Trung để hội thoại nhé."}]}]},{"anh":[],"tu":[{"i":22,"zh":"句","py":"jù","pos":"Lượng từ","vn":"câu (nói, văn)","hv":"cú","cum":[{"zh":"一句话","py":"yí jù huà","vn":"một câu nói"},{"zh":"几句话","py":"jǐ jù huà","vn":"mấy câu"}],"vd":[{"zh":"我想跟你说几句话。","py":"Wǒ xiǎng gēn nǐ shuō jǐ jù huà.","vn":"Tôi muốn nói với bạn vài câu."}]},{"i":23,"zh":"句子","py":"jùzi","pos":"Danh từ","vn":"câu","hv":"cú tử","cum":[{"zh":"写句子","py":"xiě jùzi","vn":"viết câu"},{"zh":"很长的句子","py":"hěn cháng de jùzi","vn":"câu rất dài"}],"vd":[{"zh":"请用这个词说一个句子。","py":"Qǐng yòng zhège cí shuō yí ge jùzi.","vn":"Hãy dùng từ này nói một câu."},{"zh":"这个句子太长了，我读了好几遍。","py":"Zhège jùzi tài cháng le, wǒ dú le hǎojǐ biàn.","vn":"Câu này dài quá, tôi đọc mấy lượt liền."}]}]},{"anh":[],"tu":[{"i":18,"zh":"页","py":"yè","pos":"Lượng từ","vn":"trang (giấy, sách)","hv":"hiệt","cum":[{"zh":"第五页","py":"dì-wǔ yè","vn":"trang 5"},{"zh":"几页","py":"jǐ yè","vn":"mấy trang"}],"vd":[{"zh":"请大家打开书，看第十页。","py":"Qǐng dàjiā dǎkāi shū, kàn dì-shí yè.","vn":"Mời cả lớp mở sách, xem trang 10."}]},{"i":7,"zh":"遍","py":"biàn","pos":"Lượng từ","vn":"lượt, lần (từ đầu đến cuối)","hv":"biến","cum":[{"zh":"再说一遍","py":"zài shuō yí biàn","vn":"nói lại một lần nữa"},{"zh":"听两遍","py":"tīng liǎng biàn","vn":"nghe hai lượt"}],"vd":[{"zh":"这个电影很好看，我看了三遍。","py":"Zhège diànyǐng hěn hǎokàn, wǒ kànle sān biàn.","vn":"Bộ phim này rất hay, tôi đã xem ba lần."}]}]},{"anh":[],"tu":[{"i":16,"zh":"遇到","py":"yùdào","pos":"Động từ","vn":"gặp, gặp phải","hv":"ngộ đáo","cum":[{"zh":"遇到问题","py":"yùdào wèntí","vn":"gặp vấn đề"},{"zh":"遇到朋友","py":"yùdào péngyou","vn":"gặp bạn"}],"vd":[{"zh":"我在路上遇到了以前的同学。","py":"Wǒ zài lùshang yùdàole yǐqián de tóngxué.","vn":"Trên đường tôi gặp lại bạn học cũ."},{"zh":"遇到不会的题，你可以去办公室问老师。","py":"Yùdào bú huì de tí, nǐ kěyǐ qù bàngōngshì wèn lǎoshī.","vn":"Gặp bài không biết làm, em có thể lên văn phòng hỏi thầy cô."}]},{"i":20,"zh":"明白","py":"míngbai","pos":"Động từ / Tính từ","vn":"hiểu; rõ ràng","hv":"minh bạch","cum":[{"zh":"听明白","py":"tīng míngbai","vn":"nghe hiểu"},{"zh":"不明白","py":"bù míngbai","vn":"không hiểu"}],"vd":[{"zh":"老师讲得很明白，我都听懂了。","py":"Lǎoshī jiǎng de hěn míngbai, wǒ dōu tīngdǒng le.","vn":"Cô giảng rất rõ ràng, tôi hiểu hết rồi."}]}]},{"anh":[{"src":"/images/truc-quan/hsk3v3/bai-10/ban-gong-shi.webp","w":720,"h":540,"chu":"办公室"}],"tu":[{"i":17,"zh":"办公室","py":"bàngōngshì","pos":"Danh từ","vn":"văn phòng, phòng làm việc","hv":"biện công thất","cum":[{"zh":"老师办公室","py":"lǎoshī bàngōngshì","vn":"phòng giáo viên"},{"zh":"去办公室","py":"qù bàngōngshì","vn":"đến văn phòng"}],"vd":[{"zh":"王老师在办公室吗？","py":"Wáng lǎoshī zài bàngōngshì ma?","vn":"Thầy Vương có ở văn phòng không?"},{"zh":"老师的办公室在三楼，旁边是教室。","py":"Lǎoshī de bàngōngshì zài sān lóu, pángbiān shì jiàoshì.","vn":"Văn phòng giáo viên ở tầng ba, bên cạnh là phòng học."}]}]},{"anh":[],"tu":[{"i":24,"zh":"年级","py":"niánjí","pos":"Danh từ","vn":"khối lớp, lớp (năm học)","hv":"niên cấp","cum":[{"zh":"几年级","py":"jǐ niánjí","vn":"lớp mấy"},{"zh":"大学三年级","py":"dàxué sān niánjí","vn":"năm ba đại học"}],"vd":[{"zh":"你弟弟上几年级了？","py":"Nǐ dìdi shàng jǐ niánjí le?","vn":"Em trai bạn học lớp mấy rồi?"},{"zh":"我妹妹今年上小学一年级。","py":"Wǒ mèimei jīnnián shàng xiǎoxué yì niánjí.","vn":"Em gái tôi năm nay vào lớp một."}]},{"i":25,"zh":"后年","py":"hòunián","pos":"Danh từ","vn":"năm sau nữa (sau năm sau)","hv":"hậu niên","cum":[{"zh":"后年九月","py":"hòunián jiǔ yuè","vn":"tháng 9 năm sau nữa"},{"zh":"明年和后年","py":"míngnián hé hòunián","vn":"năm sau và năm sau nữa"}],"vd":[{"zh":"我后年想去中国学习。","py":"Wǒ hòunián xiǎng qù Zhōngguó xuéxí.","vn":"Năm sau nữa tôi muốn sang Trung Quốc học."}]}]},{"anh":[],"tu":[{"i":15,"zh":"当然","py":"dāngrán","pos":"Phó từ","vn":"đương nhiên, dĩ nhiên","hv":"đương nhiên","cum":[{"zh":"当然可以","py":"dāngrán kěyǐ","vn":"đương nhiên là được"},{"zh":"当然知道","py":"dāngrán zhīdào","vn":"đương nhiên biết"}],"vd":[{"zh":"你能来，我当然很高兴。","py":"Nǐ néng lái, wǒ dāngrán hěn gāoxìng.","vn":"Bạn đến được thì tất nhiên tôi rất vui."}]},{"i":26,"zh":"一般","py":"yìbān","pos":"Tính từ","vn":"bình thường, phổ biến; thường thường","hv":"nhất ban","cum":[{"zh":"一般都","py":"yìbān dōu","vn":"thường đều"},{"zh":"很一般","py":"hěn yìbān","vn":"rất bình thường"}],"vd":[{"zh":"我一般晚上十一点睡觉。","py":"Wǒ yìbān wǎnshang shíyī diǎn shuìjiào.","vn":"Tôi thường đi ngủ lúc mười một giờ tối."},{"zh":"星期天我一般在家看书，有时候去公园。","py":"Xīngqītiān wǒ yìbān zài jiā kànshū, yǒushíhou qù gōngyuán.","vn":"Chủ nhật tôi thường ở nhà đọc sách, thỉnh thoảng đi công viên."}]}]},{"anh":[],"tu":[{"i":5,"zh":"把","py":"bǎ","pos":"Giới từ","vn":"đem, lấy (đưa tân ngữ của động từ lên trước động từ)","hv":"bả","cum":[{"zh":"把书还给我","py":"bǎ shū huán gěi wǒ","vn":"trả sách cho tôi"},{"zh":"把名字写在这儿","py":"bǎ míngzi xiě zài zhèr","vn":"viết tên vào đây"}],"vd":[{"zh":"请把书放在桌子上。","py":"Qǐng bǎ shū fàng zài zhuōzi shang.","vn":"Hãy đặt sách lên bàn."},{"zh":"出国的时候别忘了把护照带上。","py":"Chūguó de shíhou bié wàng le bǎ hùzhào dàishàng.","vn":"Lúc ra nước ngoài đừng quên mang theo hộ chiếu."}]}]}],"hoiThoai":{"kieu":"chat","nguoi":[[{"ten":"同学","anh":"/images/nhan-vat/vai-hoc-sinh.svg"},{"ten":"刘小雪","anh":"/images/nhan-vat/xiaoxue.svg"}],[{"ten":"同学","anh":"/images/nhan-vat/vai-hoc-sinh.svg"},{"ten":"刘小雪","anh":"/images/nhan-vat/xiaoxue.svg"}],[{"ten":"同学","anh":"/images/nhan-vat/vai-hoc-sinh.svg"},{"ten":"李老师","anh":"/images/nhan-vat/vai-co-giao.svg"},{"ten":"刘小雪","anh":"/images/nhan-vat/xiaoxue.svg"}],[{"ten":"刘小雪","anh":"/images/nhan-vat/xiaoxue.svg"}]],"anh":[{"src":"/images/truc-quan/hsk1v3/bai-1/lop-trong.webp","w":720,"h":540,"chu":"在教室里"},null,{"src":"/images/truc-quan/hsk3v3/bai-10/ban-gong-shi.webp","w":720,"h":540,"chu":"在李老师的办公室"},{"src":"/images/truc-quan/hsk3v3/bai-10/dian-nao.webp","w":720,"h":540,"chu":"Tiểu Tuyết viết email cho chị Gia Nguyệt"}]},"nguonAnh":[{"anh":"/images/truc-quan/hsk3v3/bai-10/bi-ji.webp","tacPham":"Mathematics, Math, Lecture notes, Rostov-on-Don, Russia","tacGia":"Vyacheslav Argenberg","giayPhep":"CC BY 4.0","giayPhepUrl":"https://creativecommons.org/licenses/by/4.0","nguon":"https://commons.wikimedia.org/w/index.php?curid=130344487"},{"anh":"/images/truc-quan/hsk3v3/bai-10/shu-xue.webp","tacPham":"Math answers with a pen and calculator","tacGia":"Smorgasbord","giayPhep":"CC BY-SA 3.0","giayPhepUrl":"https://creativecommons.org/licenses/by-sa/3.0","nguon":"https://commons.wikimedia.org/w/index.php?curid=16983735"},{"anh":"/images/truc-quan/hsk3v3/bai-10/fu-xi.webp","tacPham":"Révision Bac","tacGia":"Turki Samia","giayPhep":"CC BY-SA 4.0","giayPhepUrl":"https://creativecommons.org/licenses/by-sa/4.0","nguon":"https://commons.wikimedia.org/w/index.php?curid=45174693"},{"anh":"/images/truc-quan/hsk3v3/bai-10/ban-gong-shi.webp","tacPham":"Michał Frąckowiak - Wikidot Offices","tacGia":"Michał Frąckowiak","giayPhep":"CC BY-SA 2.0","giayPhepUrl":"https://creativecommons.org/licenses/by-sa/2.0","nguon":"https://commons.wikimedia.org/w/index.php?curid=115668062"},{"anh":"/images/truc-quan/hsk3v3/bai-10/dian-nao.webp","tacPham":"Desktop after work (Unsplash)","tacGia":"Luca Bravo lucabravo","giayPhep":"CC0","giayPhepUrl":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","nguon":"https://commons.wikimedia.org/w/index.php?curid=61361252"},{"anh":"/images/truc-quan/hsk1v3/bai-1/bang-den.webp","tacPham":"Mathematics (cryptography) on a blackboard","tacGia":"David Malone","giayPhep":"CC BY 4.0","giayPhepUrl":"https://creativecommons.org/licenses/by/4.0/","nguon":"https://commons.wikimedia.org/w/index.php?curid=74912011"},{"anh":"/images/truc-quan/hsk1v3/bai-1/lop-trong.webp","tacPham":"Empty classroom views","tacGia":"Shanmughapriya200410","giayPhep":"CC BY-SA 4.0","giayPhepUrl":"https://creativecommons.org/licenses/by-sa/4.0/","nguon":"https://commons.wikimedia.org/w/index.php?curid=194273588"}]};
-// ==== hết trucQuanData ====

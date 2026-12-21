@@ -143,3 +143,14 @@ p.deo-hoi:not([lang]) { font-size: 1.08rem; line-height: 1.6; }
 .deo-s-loi p { margin: 6px 0 0; color: var(--kh-xanh); font-weight: 600; }
 .deo-s-loi, .deo-s-qt { font-size: .95rem; }
 .deo-s-qt { color: var(--kh-tim); }
+/* Xem lại các lần làm (2026-12-21) */
+.deo-lan { margin-top: 12px; }
+.deo-lan h2 { margin: 0 0 4px; font-size: 1.1rem; }
+.deo-lan-ds { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.deo-lan-ds button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 64px; padding: 10px 12px; border: 2px solid var(--kh-ray); border-radius: 14px; background: var(--kh-giay); color: var(--kh-chu); font: inherit; text-align: left; cursor: pointer; }
+.deo-lan-ds button:hover { border-color: var(--kh-tim); }
+.deo-lan-ds button:focus-visible { outline: 3px solid var(--kh-tim); outline-offset: 2px; }
+.deo-lan-ds button[aria-pressed="true"] { border-color: var(--kh-vien); background: var(--kh-vang-nhat); box-shadow: 0 3px 0 var(--kh-vien); cursor: default; }
+.deo-lan-ds button span { font-size: .92rem; }
+.deo-lan-ds button small { color: var(--kh-phu); font-size: .8rem; }
+.deo-lan-ghi { margin: 10px 0 0; color: var(--kh-phu); font-size: .92rem; text-align: center; }

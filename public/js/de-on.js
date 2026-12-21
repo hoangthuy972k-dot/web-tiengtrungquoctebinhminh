@@ -319,7 +319,26 @@
       (k.luyen ? '. Điểm cô nhận vẫn là lần nộp đầu: ' + so(k.diemCo) : k.lan > 1 ? '. Em đã làm ' + k.lan + ' lần, cao nhất ' + so(k.cao) : '') + '.</p>' +
       (k.nx ? '<p class="deo-dan"><b>Cô nhận xét:</b> ' + e(k.nx) + '</p>' : '') +
       '<ul>' + loai.map(function (l) { var p = k.phan[l], t = Math.round((100 * p.d) / p.t); return '<li><span>' + e(d.tenLoai[l]) + '</span><i><b style="width:' + t + '%"></b></i><em>' + t + '%</em></li>'; }).join('') + '</ul>' +
-      (k.dung < k.tong ? '<button type="button" class="kh-nut" data-de-sai aria-pressed="' + X.sai + '">' + (X.sai ? 'Xem cả bài' : 'Chỉ xem câu sai') + '</button>' : '') + '<!--luyen--></section>';
+      (k.dung < k.tong ? '<button type="button" class="kh-nut" data-de-sai aria-pressed="' + X.sai + '">' + (X.sai ? 'Xem cả bài' : 'Chỉ xem câu sai') + '</button>' : '') + '<!--luyen--></section>' + veLan();
+  }
+  // Xem lại bài các lần làm (lần nộp tính điểm + các lần luyện): mở lại lúc nào cũng xem được đáp án
+  function ngayGio(ms) { if (!ms) return ''; var d = new Date(ms), h = function (x) { return (x < 10 ? '0' : '') + x; }; return h(d.getHours()) + ':' + h(d.getMinutes()) + ' ' + d.getDate() + '/' + (d.getMonth() + 1); }
+  function veLan() {
+    var ds = X.kq.cacLan || [], xem = X.kq.xem || 0;
+    if (ds.length < 2) return '<p class="deo-lan-ghi">Em mở lại đề này lúc nào cũng xem được bài làm và đáp án.</p>';
+    return '<section class="kh-the deo-lan"><h2>Xem lại các lần làm</h2><p class="deo-phu">Bấm vào một lần để xem lại bài em đã làm lần đó cùng đáp án.</p><div class="deo-lan-ds">' +
+      ds.map(function (l) {
+        return '<button type="button" data-de-lan="' + l.k + '" aria-pressed="' + (l.k === xem) + '"><b>Lần ' + l.so + '</b><span>' + (l.chinh ? 'tính điểm' : 'luyện') + ' · ' + so(l.diem) + '/10</span><small>' + ngayGio(l.luc) + '</small></button>';
+      }).join('') + '</div></section>';
+  }
+  function xemLan(k, nut) {
+    var cua = X;
+    nut.disabled = true;
+    X.goi('GET', '/api/khoa-hoc/de-on/' + X.bt + '?lan=' + k).then(function (d) {
+      if (X !== cua || !d.nop) return;
+      X.kq = d.nop; X.tl = d.nop.tl || {}; X.sai = false;
+      ve(); var h = $('.deo-lan', X.khung); if (h) h.scrollIntoView({ block: 'start' });
+    }).catch(function (e) { nut.disabled = false; alert(e.message); });
   }
 
   /* ───── đếm câu, thao tác ───── */
@@ -360,6 +379,7 @@
       if (dich) { dich.scrollIntoView({ behavior: 'smooth', block: 'center' }); dich.classList.add('is-nhay'); setTimeout(function () { dich.classList.remove('is-nhay'); }, 1600); }
       return;
     }
+    if (b.hasAttribute('data-de-lan')) { if (b.getAttribute('aria-pressed') !== 'true') xemLan(Number(b.getAttribute('data-de-lan')), b); return; }
     if (b.hasAttribute('data-de-sai')) { X.sai = !X.sai; b.setAttribute('aria-pressed', X.sai); b.textContent = X.sai ? 'Xem cả bài' : 'Chỉ xem câu sai'; dem(); return; }
     if (b.hasAttribute('data-de-lai') || b.hasAttribute('data-de-tiep')) {
       var cu = X.nhapLuyen;

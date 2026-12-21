@@ -54,7 +54,7 @@ T Xin lỗi, chuyện này tôi cũng đành bất lực. => 对不起，这件�
 T Chuyện này chúng ta tạm thời chưa bàn đến. => 这件事我们姑且不{谈|说|讨论}。 / 我们姑且不{谈|说|讨论}这件事。 # "Tạm thời (cứ … đã)" dùng 姑且, đặt trước 不 + động từ.
 T Phản ứng của con chó này rất chậm chạp. => 这只狗的反应{很|非常|特别}迟钝。 # Phản ứng chậm chạp, không nhạy: 反应迟钝.
 T Hệ thống này quá đồ sộ, một người không quản lý nổi. => 这个系统太庞大了，一个人管理不了。 / 这个系统太庞大了，一个人管不了。 / 这个系统太庞大了，一个人管理不过来。 # "Đồ sộ" là 庞大; "không quản lý nổi" dùng bổ ngữ khả năng 管理不了.
-T Văn hóa Trung Hoa uyên thâm, học cả đời cũng không hết. => 中国文化博大精深，{学|}一辈子也学不完。 / 中华文化博大精深，{学|}一辈子也学不完。 # "Uyên thâm, rộng lớn sâu sắc" là thành ngữ 博大精深; "học không hết" là 学不完.
+T Thư pháp Trung Quốc uyên thâm, học cả đời cũng không hết. => 中国书法博大精深，{学|}一辈子也学不完。 # "Uyên thâm, rộng lớn sâu sắc" là thành ngữ 博大精深; "học không hết" là 学不完.
 T Món ăn ở quán này vừa ngon vừa rẻ, rất thiết thực. => 这家{饭馆|饭店|店}的菜又好吃又便宜，{很|非常|特别}实惠。 # "Thiết thực, có lợi thực tế (đáng tiền)" là 实惠; "vừa … vừa …" là 又……又…….
 W Kể về một con vật em từng quan sát (mèo, chó, chim bồ câu…): nó phản ứng nhanh hay chậm thế nào, có điều gì khiến em lấy làm lạ và em lý giải ra sao. :: 纳闷儿,东张西望,迟钝,视线,瞄准,确切
 W Em có đồng ý rằng "nhỏ bé thì yếu" không? Hãy nêu quan điểm và lấy ví dụ một con vật hoặc một con người nhỏ bé nhưng có sức mạnh riêng. :: 渺小,个体,势必,攻击,无能为力,感慨

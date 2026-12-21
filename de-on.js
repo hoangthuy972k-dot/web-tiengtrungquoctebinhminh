@@ -603,7 +603,47 @@ function thongKe(ds, bai) {
   }).filter((x) => x.sai).sort((a, b) => b.sai - a.sai).slice(0, 15);
   return { n, tb: n ? Math.round((10 * bai.reduce((s, b) => s + (b.diem || 0), 0)) / n) / 10 : null, cau };
 }
+/* ---------- cau trung noi dung (2026-12-21) ----------
+   Co: "khong cho lap lai noi dung". Moi cau trong kho co vai cau Trung chinh (dap an, cau de, cau trong doan / bai doc).
+   Hai cau "trung" khi co 1 cau giong het, cau nay nam tron trong cau kia, hoac >= 80% cap chu (bigram) giong nhau.
+   Trinh soan dung trungCua(cap)[ma] de khong rut 2 cau trung vao cung 1 de (vd. cau xep 我上楼去给你拿一把伞 + cau dich co dap an y het). */
+function dauCau(c) {
+  const v = [];
+  const t = (s) => { s = chuan(String(s || '')); if (s.length >= 6 && v.indexOf(s) < 0) v.push(s); };
+  const tach = (s) => String(s || '').split(/[。！？!?；;]/).forEach(t);
+  if (c.loai === 'G') tach(c.truoc + c.da[0] + c.sau);
+  if (c.loai === 'X' || c.loai === 'T') tach(c.da[0]);
+  if (c.loai === 'S' || c.loai === 'V') { tach(c.hoi); tach(c.da[0]); }
+  if (c.loai === 'C') tach(c.manh.map((m, i) => m + (c.da[i] || '')).join(''));
+  if (c.loai === 'D') tach(c.doan.join(''));
+  return v;
+}
+const TRUNG = {};
+function trungCua(cap) {
+  if (TRUNG[cap]) return TRUNG[cap];
+  const k = kho()[cap], ra = {};
+  if (!k) return ra;
+  const cs = [], chiSo = new Map(); // bigram -> [so thu tu cau]
+  for (const c of k.cau.values()) cs.push({ ma: c.ma, loai: c.loai, ds: dauCau(c) });
+  cs.forEach((x, i) => {
+    x.bg = x.ds.map((s) => { const b = new Set(); for (let j = 0; j < s.length - 1; j++) b.add(s.slice(j, j + 2)); return b; });
+    const tat = new Set(); x.bg.forEach((b) => b.forEach((g) => tat.add(g)));
+    tat.forEach((g) => { if (!chiSo.has(g)) chiSo.set(g, []); chiSo.get(g).push(i); });
+  });
+  const giong = (a, A, b, B) => { if (a === b || a.indexOf(b) >= 0 || b.indexOf(a) >= 0) return true; let n = 0; A.forEach((g) => { if (B.has(g)) n++; }); return n / Math.min(A.size, B.size) >= 0.8; };
+  cs.forEach((x, i) => {
+    const dem = new Map();
+    x.bg.forEach((b) => b.forEach((g) => (chiSo.get(g) || []).forEach((j) => { if (j > i) dem.set(j, (dem.get(j) || 0) + 1); })));
+    dem.forEach((n, j) => {
+      const y = cs[j];
+      if (n < 3 || (x.loai === 'D' && y.loai === 'D')) return;
+      if (x.ds.some((s, p) => y.ds.some((u, q) => giong(s, x.bg[p], u, y.bg[q])))) { (ra[x.ma] = ra[x.ma] || []).push(y.ma); (ra[y.ma] = ra[y.ma] || []).push(x.ma); }
+    });
+  });
+  TRUNG[cap] = ra;
+  return ra;
+}
 const soCau = (ds) => ds.reduce((s, c) => s + (c.loai === 'C' ? c.da.length : c.loai === 'D' ? c.cau.length : 1), 0);
 
 const BAN_CHAM = 2; // tang khi doi cach cham -> bai da nop duoc cham lai (chi nang diem, khong ha)
-module.exports = { BAN_CHAM, long, CAP, CAP_DUOI, TEN_CAP, nguongCua, tienToBai, soatDoan, chiLoi, LOAI, TEN_LOAI, NGUONG_CHU, kho, docFile, layCau, choEm, dapAn, sachTl, sachNhap, cham, bangO, thongKe, oCua, mauCua, soCau, soChu, chuan, DIR };
+module.exports = { trungCua, dauCau, BAN_CHAM, long, CAP, CAP_DUOI, TEN_CAP, nguongCua, tienToBai, soatDoan, chiLoi, LOAI, TEN_LOAI, NGUONG_CHU, kho, docFile, layCau, choEm, dapAn, sachTl, sachNhap, cham, bangO, thongKe, oCua, mauCua, soCau, soChu, chuan, DIR };

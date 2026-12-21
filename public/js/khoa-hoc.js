@@ -188,7 +188,7 @@
       var daCham = bt.tt === 'cham';
       h += '<p class="kh-bt-ghi">' + (daCham ? 'Đúng ' + bt.dung + '/' + bt.tong + ' câu' + (bt.lan > 1 ? ' · đã làm ' + bt.lan + ' lần, cao nhất ' + diemDep(bt.cao) : '') + (bt.nhap ? ' · đang luyện dở ' + bt.nhap.so + '/' + bt.nhap.tong + ' câu' : '') + (bt.nx ? '<br><b>Cô nhận xét:</b> ' + esc(bt.nx) : '')
         : (bt.tt === 'lam-lai' && bt.nx ? '<b>Cô nhắn:</b> ' + esc(bt.nx) + '<br>' : '') + bt.soCau + ' câu · khoảng ' + bt.phut + ' phút · nộp xong có điểm ngay') + '</p>' +
-        '<div class="kh-bt-hanh"><a class="kh-nut ' + (daCham ? '' : 'is-chinh') + '" href="#de-' + esc(bt.id) + '">' + (daCham ? (bt.nhap ? 'Xem bài, luyện tiếp' : 'Xem bài, làm lại để luyện') : bt.nhap ? 'Làm tiếp →' : 'Làm bài →') + '</a></div>';
+        '<div class="kh-bt-hanh"><a class="kh-nut ' + (daCham ? '' : 'is-chinh') + '" href="#de-' + esc(bt.id) + '">' + (daCham ? (bt.nhap ? 'Xem lại bài & đáp án, luyện tiếp' : 'Xem lại bài & đáp án') : bt.nhap ? 'Làm tiếp →' : 'Làm bài →') + '</a></div>';
       return h + '</li>';
     }
     if (bt.loai === 'chep-chu') {

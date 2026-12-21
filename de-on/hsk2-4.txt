@@ -33,7 +33,7 @@ T Sinh nhật của con gái bạn là ngày mấy tháng mấy? => 你女儿的
 W Kể về một lần sinh nhật đáng nhớ: sinh nhật của ai, ai đến, ai tặng gì, quà mua ở đâu. :: 生日,快乐,给,送,买,的
 
 #4.2
-G 下午三点，我去学校[接|jiē]女儿。
+G 下午四点，妈妈去学校[接|jiē]儿子。
 G 今天[晚上|wǎnshang]我们去看电影吧。
 G 这个字怎么读？你去[问|wèn]一下老师吧。
 G 妈妈打电话的时候，是我[接|jiē]的。

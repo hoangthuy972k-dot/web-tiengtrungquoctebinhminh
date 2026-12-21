@@ -127,6 +127,6 @@ V Dùng 虽然……但是…… :: 今天下雨。我们去打篮球了。 => �
 V Dùng 比 với bổ ngữ 得 :: 王方写汉字写得很漂亮，大卫写得不太漂亮。 => 王方写汉字写得比大卫漂亮。 / 王方写汉字比大卫写得漂亮。 / 王方汉字写得比大卫漂亮。 / 王方写得比大卫漂亮。 # 比大卫 đứng sau 得 hoặc trước động từ thứ hai.
 T Bạn học tiếng Trung được bao lâu rồi? => 你学习汉语多长时间了？ / 你学习汉语学习了多长时间了？ / 你学习了多长时间汉语了？ # Hỏi thời lượng: 多长时间; 了 cuối câu chỉ việc vẫn đang tiếp tục.
 T Tuy tôi rất bận nhưng ngày nào tôi cũng viết chữ Hán. => 虽然我很忙，但是我每天都写汉字。 / 我虽然很忙，但是每天都写汉字。 / 虽然我很忙，但是每天都写汉字。 # “Ngày nào cũng” là 每天都.
-T Mỗi ngày tôi học tiếng Trung hai tiếng. => 我每天学习两个小时汉语。 / 我每天学习汉语两个小时。 # Thời lượng 两个小时 đứng sau động từ 学习.
+T Mỗi ngày bạn tôi học tiếng Trung một tiếng. => {我|}朋友每天学习一个小时汉语。 / {我|}朋友每天学习汉语一个小时。 # Thời lượng 两个小时 đứng sau động từ 学习.
 T Chữ Hán này tôi chưa từng viết. => 这个汉字我没{有|}写过。 / 我没{有|}写过这个汉字。 # Phủ định của 过 dùng 没.
 W Kể về việc học tiếng Trung của em: học được bao lâu rồi, mỗi ngày học mấy tiếng, thấy chữ Hán thế nào (ít nhất 30 chữ). :: 学习,小时,汉字,虽然,但是,有意思

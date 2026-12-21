@@ -50,7 +50,7 @@ S 我上当了他。 => 我上了他的当。 / 我上他的当了。 # 上当 l
 V Dùng Động từ + 不过 :: 我跑步没有他快。 => 我{跑步|}跑不过他。 # Động từ + 不过 + người: không bằng, không hơn được ai.
 V Dùng 迟早 :: 只要你一直努力，总有一天会成功的。 => 只要你一直努力，{你|}迟早会成功{的|}。 # 迟早 + 会: sớm muộn gì cũng; thay cho 总有一天.
 V Dùng 再三 :: 他一次又一次地请我去他家吃饭。 => 他再三{邀请|请}我去他家吃饭。 # 再三 = 一次又一次, đứng trước động từ có tân ngữ.
-T Đừng tin những tin đồn trên mạng. => {不要|别}{相信|信}网上的谣言。 # "Tin đồn (nhảm)" là 谣言.
+T Bạn đừng tin những tin đồn đó. => {你|}{不要|别}{相信|信}那些谣言。 # "Tin đồn (nhảm)" là 谣言.
 T Lãnh đạo ra lệnh cho chúng tôi phải làm xong trước thứ Sáu. => 领导命令我们{必须|一定要|要}在星期五{以前|之前}{做完|完成}。 / 领导命令我们星期五{以前|之前}{必须|一定要|要}{做完|完成}。 # "Ra lệnh" là 命令 + người + làm gì.
 T Anh ấy còn trẻ quá, chưa đủ tư cách làm quản lý. => 他太年轻了，还没有当经理的资格。 / 他太年轻了，还没有资格当经理。 # "Tư cách, đủ điều kiện" là 资格: 有/没有资格 + động từ.
 T Tôi thật hồ đồ, lại quên mất sinh nhật của mẹ. => 我真糊涂，{竟然|居然|}把妈妈的生日忘了。 / 我真糊涂，{竟然|居然|}忘了妈妈的生日。 # "Hồ đồ, đãng trí" là 糊涂; "lại (ngoài dự đoán)" là 竟然 / 居然.

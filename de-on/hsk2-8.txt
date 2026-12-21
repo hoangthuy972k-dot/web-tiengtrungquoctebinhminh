@@ -100,7 +100,7 @@ W Viết về một lần ở khách sạn hoặc nhà hàng em cần nhờ ph�
 
 #8.4
 G 我喜欢那件[白|bái]的。
-G 我的自行车是[黑|hēi]的。
+G 这是爸爸的自行车，是[黑|hēi]的。
 G 北京的羊肉[贵|guì]吗？
 G 这个杯子[有点儿|yǒudiǎnr]小，我要大的。
 G 这个手表的[颜色|yánsè]很漂亮。

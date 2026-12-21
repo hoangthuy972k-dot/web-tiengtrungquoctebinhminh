@@ -4,7 +4,7 @@
    moBai: xem bài làm 1 em, sửa điểm từng câu. moThongKe: câu cả lớp hay sai. */
 (function () {
   'use strict';
-  var KHO = null, CAU = {}, dangTai = false; // CAU: 'hsk3|3.1' -> [câu]
+  var KHO = null, CAU = {}, dangTai = false, DD = null; // CAU: 'hsk3|3.1' -> [câu] · DD: hàm daDung(it) của trình soạn buổi
   var MUC = { ngan: ['Ngắn', { G: 4, C: 1, X: 2, D: 1, S: 2, V: 1, T: 2, W: 0 }], vua: ['Vừa', { G: 6, C: 1, X: 4, D: 1, S: 3, V: 2, T: 4, W: 1 }], dai: ['Dài', { G: 10, C: 2, X: 6, D: 2, S: 5, V: 3, T: 6, W: 1 }] };
   var MOI = { C: 5, D: 6 }; // 1 đoạn điền = 5 câu, 1 bài đọc = 6 câu
   function $(s, r) { return (r || document).querySelector(s); }
@@ -32,33 +32,43 @@
   }
 
   /* ───── rút câu ───── */
-  // Chia đều các bài khóa trong nhóm; câu lớp đã làm (daDung) xếp sau cùng
+  // 2026-12-21 cô: "không cho lặp lại nội dung". Mỗi câu có c.trung = các câu khác trong kho cùng nội dung
+  // (cùng một câu Trung ở dạng khác, vd. câu xếp 我上楼去给你拿一把伞 và câu dịch có đáp án y hệt) — máy chủ de-on.js trungCua.
+  // Trong 1 đề: không bao giờ rút 2 câu trùng nhau (thà ít câu hơn). Giữa các đề: câu lớp đã làm, hoặc trùng nội dung câu đã làm, xếp sau cùng.
+  function cu(daDung, c) { return daDung[c.ma] || (c.trung || []).some(function (m) { return daDung[m]; }) ? 1 : 0; }
+  function chiem(co, c) { co[c.ma] = 1; (c.trung || []).forEach(function (m) { co[m] = 1; }); }
+  // Chia đều các bài khóa trong nhóm; câu lớp đã làm (daDung) xếp sau cùng; bỏ câu trong boQua (đã rút hoặc trùng câu đã rút)
   function rut(ds, n, daDung, boQua) {
     var nhom = {}, ra = [];
-    xao(ds).filter(function (c) { return !boQua[c.ma]; }).sort(function (a, b) { return (daDung[a.ma] ? 1 : 0) - (daDung[b.ma] ? 1 : 0); }).forEach(function (c) { (nhom[c.khoa] = nhom[c.khoa] || []).push(c); });
+    xao(ds).filter(function (c) { return !boQua[c.ma]; }).sort(function (a, b) { return cu(daDung, a) - cu(daDung, b); }).forEach(function (c) { (nhom[c.khoa] = nhom[c.khoa] || []).push(c); });
     var k = xao(Object.keys(nhom));
-    while (ra.length < n && k.length) k = k.filter(function (x) { if (ra.length < n) ra.push(nhom[x].shift()); return nhom[x].length; });
+    while (ra.length < n && k.length) k = k.filter(function (x) {
+      while (ra.length < n && nhom[x].length) { var c = nhom[x].shift(); if (boQua[c.ma]) continue; ra.push(c); chiem(boQua, c); break; }
+      return nhom[x].length;
+    });
     return ra;
   }
   function soan(it, daDung) {
-    var lon = String(baiLon(it)), ra = [], co = {};
-    KHO.loai.forEach(function (l) {
+    var lon = String(baiLon(it)), theo = {}, co = {};
+    // Bài đọc, đoạn điền, đoạn viết rút trước (ít lựa chọn, chứa nhiều câu) — câu lẻ rút sau sẽ tránh trùng với chúng
+    ['D', 'C', 'W'].concat(KHO.loai.filter(function (l) { return 'DCW'.indexOf(l) < 0; })).forEach(function (l) {
       var n = it.so[l] || 0, ds = kho(it).filter(function (c) { return c.loai === l; });
-      var m = ds.filter(function (c) { return c.khoa.split('.')[0] === lon; }), cu = ds.filter(function (c) { return c.khoa.split('.')[0] !== lon; });
-      var nCu = cu.length ? (n === 1 ? 0 : Math.round(n * it.on / 100)) : 0;
-      // Bài đọc, đoạn điền, đoạn viết mà chỉ lấy 1: ưu tiên bài khóa mới nhất (dùng được nhiều từ nhất)
-      var a = n === 1 && (l === 'D' || l === 'C' || l === 'W') ? m.slice().sort(function (x, y) { return ((daDung[x.ma] ? 1 : 0) - (daDung[y.ma] ? 1 : 0)) || (x.khoa < y.khoa ? 1 : -1); }).slice(0, 1) : rut(m, n - nCu, daDung, co);
-      a = a.concat(rut(cu, n - a.length, daDung, co));
-      a.forEach(function (c) { co[c.ma] = 1; });
-      if (a.length < n) a = a.concat(rut(m, n - a.length, daDung, co));
-      a.forEach(function (c) { co[c.ma] = 1; });
-      ra = ra.concat(a);
+      var m = ds.filter(function (c) { return c.khoa.split('.')[0] === lon; }), cuu = ds.filter(function (c) { return c.khoa.split('.')[0] !== lon; });
+      var nCu = cuu.length ? (n === 1 ? 0 : Math.round(n * it.on / 100)) : 0, a;
+      // ...mà chỉ lấy 1: ưu tiên bài khóa mới nhất (dùng được nhiều từ nhất)
+      if (n === 1 && (l === 'D' || l === 'C' || l === 'W')) { a = m.filter(function (c) { return !co[c.ma]; }).sort(function (x, y) { return (cu(daDung, x) - cu(daDung, y)) || (x.khoa < y.khoa ? 1 : -1); }).slice(0, 1); a.forEach(function (c) { chiem(co, c); }); }
+      else a = rut(m, n - nCu, daDung, co);
+      a = a.concat(rut(cuu, n - a.length, daDung, co));
+      if (a.length < n) a = a.concat(rut(m.concat(cuu), n - a.length, daDung, co));
+      theo[l] = a;
     });
-    it.cau = ra.map(function (c) { return c.ma; });
+    it.cau = [];
+    KHO.loai.forEach(function (l) { (theo[l] || []).forEach(function (c) { it.cau.push(c.ma); }); });
   }
   function doi(it, ma, daDung) {
     var c = cauCua(it, ma), co = {};
-    it.cau.forEach(function (m) { co[m] = 1; });
+    it.cau.forEach(function (m) { if (m === ma) return; var x = cauCua(it, m); if (x) chiem(co, x); else co[m] = 1; });
+    co[ma] = 1;
     it.boQua = it.boQua || {}; it.boQua[ma] = 1;
     var ds = kho(it).filter(function (x) { return x.loai === c.loai && !co[x.ma]; });
     var moiHon = ds.filter(function (x) { return !it.boQua[x.ma]; });
@@ -99,8 +109,8 @@
         return '<button type="button" class="kh-a-chip' + (on ? ' is-chon' : '') + '" data-muc="' + k + '" aria-pressed="' + on + '">' + MUC[k][0] + '</button>';
       }).join('') + (tc.length ? '<label class="deoa-on">Phần ôn bài cũ <select data-on>' + [20, 40, 60].map(function (p) { return '<option value="' + p + '"' + (it.on === p ? ' selected' : '') + '>' + p + '%</option>'; }).join('') + '</select></label>' : '') + '</div>' +
         '<div class="deoa-so">' + KHO.loai.map(function (l) {
-          var n = it.so[l] || 0, max = pool[l] || 0;
-          return '<div><span>' + esc(KHO.tenLoai[l]) + '<small>' + (MOI[l] ? (l === 'D' ? 'bài, mỗi bài 6 câu hỏi' : 'đoạn, mỗi đoạn 5 chỗ trống') : 'câu') + ' · kho có ' + max + '</small></span>' +
+          var n = it.so[l] || 0, max = pool[l] || 0, dd = DD ? DD(it) : {}, moiCon = kho(it).filter(function (c) { return c.loai === l && !cu(dd, c); }).length;
+          return '<div><span>' + esc(KHO.tenLoai[l]) + '<small>' + (MOI[l] ? (l === 'D' ? 'bài, mỗi bài 6 câu hỏi' : 'đoạn, mỗi đoạn 5 chỗ trống') : 'câu') + ' · kho có ' + max + (max && moiCon < max ? ', còn ' + moiCon + ' chưa giao' : '') + '</small></span>' +
             '<button type="button" data-tru="' + l + '" aria-label="Bớt ' + esc(KHO.tenLoai[l]) + '"' + (n ? '' : ' disabled') + '>−</button><b>' + Math.min(n, max || n) + '</b><button type="button" data-cong="' + l + '" aria-label="Thêm ' + esc(KHO.tenLoai[l]) + '"' + (n < max ? '' : ' disabled') + '>+</button></div>';
         }).join('') + '</div>' +
         '<button type="button" class="btn ' + (it.cau.length ? 'btn-outline' : 'btn-primary') + '" data-soan' + (tong ? '' : ' disabled') + '>' + (it.cau.length ? '↻ Soạn lại đề khác' : 'Soạn đề ' + tong + ' câu') + '</button>';
@@ -128,6 +138,7 @@
   // khung: fieldset của bài tập · o = { api, veLai, daDung(it) } — veLai(): đọc lại các ô rồi vẽ lại trình soạn
   function gan(fs, it, o) {
     var loi = function (e) { alert(e.message); };
+    DD = o.daDung;
     if (!KHO) {
       if (dangTai) return;
       dangTai = true;

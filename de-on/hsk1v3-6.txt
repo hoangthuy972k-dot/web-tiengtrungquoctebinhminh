@@ -29,7 +29,7 @@ V Dùng 也 viết gộp câu thứ hai :: 我有手机。安妮有手机。 => 
 T Số điện thoại di động của mẹ bạn là bao nhiêu? => 你妈妈的手机号是多少？ / 你{的|}妈妈的手机号是多少？ # “Số điện thoại di động” là 手机号; hỏi số dùng 是多少.
 T Em gái tôi không có điện thoại di động. => 我{的|}妹妹没有手机。 # “Không có” là 没有, không nói 不有.
 T Đây là điện thoại mới của tôi, nó rất đẹp. => 这是我的新手机，它{很|真}好看。 # “Điện thoại mới của tôi” là 我的新手机; “nó” chỉ đồ vật là 它.
-T Số điện thoại bàn nhà bạn là bao nhiêu? => 你家{的|}电话号是多少？ # Điện thoại bàn là 电话 (điện thoại di động là 手机); hỏi số dùng 多少.
+T Số điện thoại bàn nhà thầy Vương là bao nhiêu? => 王老师家{的|}电话号是多少？ # Điện thoại bàn là 电话 (điện thoại di động là 手机); hỏi số dùng 多少.
 W Em mới quen một bạn: hỏi bạn có điện thoại không, xin số điện thoại của bạn, rồi đọc số của em và hỏi nhà bạn có điện thoại bàn không. :: 手机,电话,号,多少,有,没有
 
 #6.2

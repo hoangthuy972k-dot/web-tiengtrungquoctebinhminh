@@ -39,7 +39,9 @@ const MAX_NGAY = 3;              // tin / em / ngay
 const MAX_MAY = 8;               // may / em
 const YEN_TU = 21 * 60 + 30;     // 21:30
 const YEN_DEN = 6 * 60 + 30;     // 06:30
-const HOAN_MAX_MS = 20 * 3600e3; // tin hoan qua 20 tieng chua gui duoc thi bo
+// tin hoan qua 25 tieng chua gui duoc thi bo. Phai > 24h: tin bai moi / da cham hoan tu sang (de danh luot cho
+// tin giu chuoi 🔥) chi gui duoc 06:30 sang hom sau — 20h cu se bo mat tin tao truoc 10:30.
+const HOAN_MAX_MS = 25 * 3600e3;
 const GIU_LOG_NGAY = 60;
 const LOAI = ['bai', 'cham', 'nhac', 'tu'];
 // Giu chan (2026-12-15): 'quay' = nhac em nghi lau (thay nhac buoi toi), 'tuan' = tong ket tuan sang thu Hai,

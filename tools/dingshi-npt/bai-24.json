@@ -1,0 +1,2960 @@
+[
+ {
+  "so": "1",
+  "ten": "「……谓之……」",
+  "tenVn": "gọi là, được gọi là (văn viết)",
+  "cauTruc": [
+   "A（描述 / 条件）, 谓之 B — Như A thì gọi là B (định nghĩa, văn viết)",
+   "……者谓之…… — cái gì … thì gọi là … (văn ngôn)"
+  ],
+  "giaiThich": "谓之 (wèi zhī) = 叫作、称作，多用于书面语: “gọi là, được gọi là”. Đây là cấu trúc văn ngôn còn sống trong văn viết hiện đại: 谓 = gọi, nói; 之 = nó (đại từ thay cho điều vừa nói). Cách dùng: NÊU ĐẶC ĐIỂM / ĐIỀU KIỆN trước, rồi “谓之 + tên gọi” ở cuối — giống một câu định nghĩa: 寿终正寝，无疾而终，谓之善终 = sống trọn tuổi trời, chết yên ổn tại nhà, không bệnh tật mà mất — như thế gọi là “thiện chung” (ra đi trọn vẹn). Lưu ý: (1) 谓之 chỉ hợp văn viết trang trọng, câu định nghĩa, câu đối, châm ngôn; nói chuyện thường ngày dùng 叫（作）/ 叫做 / 称为. (2) Trật tự ngược với tiếng Việt: tiếng Việt hay nói “X là …”, còn 谓之 đặt tên gọi Ở SAU. (3) Phân biệt với 所谓 (顶石 Bài 14: “cái gọi là”, đứng TRƯỚC danh từ) và 可谓 (顶石 Bài 3: “có thể nói là”, đánh giá). Ví dụ (2) của sách là câu nổi tiếng trong 《周易》: cái vô hình ở tầng trên gọi là “đạo”, cái hữu hình ở tầng dưới gọi là “khí” (đồ vật). Ví dụ (3) là “bốn niềm vui lớn của đời người”.",
+  "viDu": [
+   {
+    "zh": "寿终正寝，无疾而终，谓之善终。",
+    "vn": "Sống trọn tuổi trời mà mất yên ổn tại nhà, không bệnh tật mà ra đi — như thế gọi là “thiện chung”, ra đi trọn vẹn.",
+    "py": "Shòuzhōng-zhèngqǐn, wújí-érzhōng, wèi zhī shànzhōng."
+   },
+   {
+    "zh": "形而上者谓之道，形而下者谓之器。",
+    "vn": "Cái ở trên hình thể (vô hình) gọi là “đạo”, cái ở dưới hình thể (hữu hình) gọi là “khí” — tức đồ vật cụ thể. (Câu trong 《周易》)",
+    "py": "Xíng ér shàng zhě wèi zhī dào, xíng ér xià zhě wèi zhī qì."
+   },
+   {
+    "zh": "久旱逢甘霖，他乡遇故知，洞房花烛夜，金榜题名时，谓之人生四大乐事。",
+    "vn": "Hạn lâu gặp mưa rào, nơi đất khách gặp bạn cũ, đêm động phòng hoa chúc, lúc tên đề bảng vàng — đó gọi là bốn niềm vui lớn của đời người.",
+    "py": "Jiǔ hàn féng gānlín, tāxiāng yù gùzhī, dòngfáng huāzhú yè, jīnbǎng tímíng shí, wèi zhī rénshēng sì dà lèshì."
+   },
+   {
+    "zh": "为人处世，张弛有度谓之智，量力而行谓之明。",
+    "vn": "Trong đối nhân xử thế, biết lúc căng lúc chùng có chừng mực gọi là trí, biết lượng sức mà làm gọi là sáng suốt. (Ôn 张弛有度 — 顶石 Bài 16; 量力而行 — 顶石 Bài 4)",
+    "py": "Wéirén-chǔshì, zhāngchí-yǒudù wèi zhī zhì, liànglì-érxíng wèi zhī míng."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "谓之善终是寿终正寝，无疾而终。",
+    "why": "谓之 đặt tên gọi Ở SAU phần mô tả; không mở đầu câu bằng 谓之 rồi mới giải thích.",
+    "dung": "寿终正寝，无疾而终，谓之善终。"
+   },
+   {
+    "sai": "妈妈，我同学都谓之我“小胖”。",
+    "why": "谓之 là văn viết trang trọng, không dùng khi nói chuyện thường ngày, và không chen chủ ngữ “ai gọi ai” kiểu 叫. Khẩu ngữ dùng 叫.",
+    "dung": "妈妈，我同学都叫我“小胖”。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "知错能改，",
+       "勇。"
+      ],
+      "dap": [
+       [
+        "谓之"
+       ]
+      ],
+      "chon": [
+       "谓之",
+       "所谓",
+       "可谓"
+      ],
+      "goiY": "“Biết sai mà sửa, đó gọi là dũng.”",
+      "giai": "Mô tả trước, tên gọi sau → 谓之 + 勇. 所谓 đứng trước danh từ; 可谓 là đánh giá “có thể nói là”."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "言而无信，",
+       "失信。"
+      ],
+      "dap": [
+       [
+        "谓之"
+       ]
+      ],
+      "chon": [
+       "谓之",
+       "视为",
+       "作为"
+      ],
+      "goiY": "“Nói mà không giữ lời, gọi là thất tín.”",
+      "giai": "Câu định nghĩa kiểu văn ngôn: 言而无信，谓之失信. 视为 cần tân ngữ trước (把……视为)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "身在异乡而心系故土，古人",
+       "“乡愁”。"
+      ],
+      "dap": [
+       [
+        "谓之"
+       ]
+      ],
+      "chon": [
+       "谓之",
+       "叫作了",
+       "称作是"
+      ],
+      "goiY": "“Thân ở xứ người mà lòng hướng về quê cũ, người xưa gọi đó là “hương sầu”.”",
+      "giai": "古人谓之…… = người xưa gọi là … (谓之 không thêm 了 / 是)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "帮助别人而不求回报，",
+       "善良。"
+      ],
+      "dap": [
+       [
+        "谓之"
+       ]
+      ],
+      "chon": [
+       "谓之",
+       "巴不得",
+       "整整"
+      ],
+      "goiY": "“Giúp người mà không mong báo đáp, như thế gọi là lương thiện.”",
+      "giai": "Mô tả + 谓之 + phẩm chất."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "学而不思",
+       "谓之",
+       "读死书"
+      ],
+      "dap": [
+       "学而不思谓之读死书。"
+      ],
+      "goiY": "Học mà không nghĩ thì gọi là học vẹt.",
+      "giai": "Mô tả (学而不思) + 谓之 + tên gọi."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "不忘初心，",
+       "谓之",
+       "坚守"
+      ],
+      "dap": [
+       "不忘初心，谓之坚守。"
+      ],
+      "goiY": "Không quên tâm nguyện ban đầu, đó gọi là kiên định.",
+      "giai": "Dấu phẩy sau phần mô tả, 谓之 đứng đầu vế sau."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "临终前不受痛苦，在亲人陪伴下平静离世，古人谓之“善终”。",
+      "dung": true,
+      "giai": "Mô tả trước, “古人谓之 + tên gọi” sau — đúng và hợp văn viết."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "你谓之他什么名字？",
+      "dung": false,
+      "sua": "你管他叫什么名字？",
+      "giai": "Hỏi chuyện thường ngày dùng 叫 / 管……叫; 谓之 không dùng trong câu hỏi khẩu ngữ."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "＿＿＿，谓之孝。",
+      "goiY": "Mô tả một việc làm thể hiện lòng hiếu thảo",
+      "mau": "尊重父母的意愿，让他们安心度过晚年，谓之孝。",
+      "can": [
+       [
+        "谓之"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "＿＿＿，谓之＿＿＿。",
+      "goiY": "Tự đặt một câu định nghĩa kiểu châm ngôn về sự sống hoặc cái chết",
+      "mau": "活着时尽力而为，离开时了无遗憾，谓之无悔。",
+      "can": [
+       [
+        "谓之"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Biết mà không nói, gọi là giấu giếm; không biết mà nói bừa, gọi là thiếu trách nhiệm.",
+      "dap": [
+       "知而不言，谓之隐瞒；不知而乱说，谓之不负责任。",
+       "知道却不说，谓之隐瞒；不知道却乱说，谓之不负责任。",
+       "知而不言谓之隐瞒，不知而乱言谓之不负责任。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 谓之 hai lần.",
+      "giai": "Hai vế song song, mỗi vế “mô tả + 谓之 + tên gọi”; 隐瞒 = giấu giếm, 不负责任 = thiếu trách nhiệm.",
+      "py": "Zhī ér bù yán, wèi zhī yǐnmán; bù zhī ér luàn shuō, wèi zhī bú fù zérèn."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "2",
+  "ten": "「视……为」",
+  "tenVn": "coi … là, xem … như",
+  "cauTruc": [
+   "A + 视 + B + 为 + C — A coi B là C (văn viết)",
+   "被视为 / 把……视为…… — được coi là / coi … là … (顶石 Bài 7)"
+  ],
+  "giaiThich": "视……为…… (shì … wéi …) = 将 / 把……看作: “coi … là, xem … như”. 视 = nhìn, coi; 为 đọc wéi (làm, là) — KHÔNG đọc wèi. Đây là dạng văn viết gọn của “把 B 看作 C”: 家属视抢救生命为“孝道” = người nhà coi việc cấp cứu đến cùng là “đạo hiếu”; 医生视救死扶伤为天职 = bác sĩ coi cứu người là thiên chức. Ở 顶石 Bài 7 em đã học khung 把……视为…… (把 + B + 视为 + C, 视为 dính liền); Bài này là khung tách đôi 视 + B + 为 + C, nghĩa như nhau nhưng 视……为 cô đọng, trang trọng hơn, rất hay gặp trong văn nghị luận, báo chí, và đặc biệt trong cặp câu đối xứng: 你视我为挚友，我亦视你为知己. Bị động: B 被视为 C. Phân biệt: 视……为 là cách NHÌN NHẬN, đánh giá (chủ quan); 作为 (Bài 6 nhóm 把……作为首选) là đặt vào vị trí / vai trò; 当作 là khẩu ngữ. Học sinh Việt hay sai: quên 为 (视抢救生命孝道 ✗), đặt C trước 为, hoặc đọc wèi.",
+  "viDu": [
+   {
+    "zh": "家属视抢救生命为“孝道”，医生视救死扶伤为天职。",
+    "vn": "Người nhà coi việc cấp cứu giữ lấy sự sống là “đạo hiếu”, bác sĩ coi cứu người chết, chữa người bị thương là thiên chức.",
+    "py": "Jiāshǔ shì qiǎngjiù shēngmìng wéi “xiàodào”, yīshēng shì jiùsǐ-fúshāng wéi tiānzhí."
+   },
+   {
+    "zh": "人与人之间的关系总是相互的，你视我为挚友，我亦视你为知己。",
+    "vn": "Quan hệ giữa người với người bao giờ cũng là hai chiều: anh coi tôi là bạn thân, tôi cũng coi anh là tri kỷ.",
+    "py": "Rén yǔ rén zhījiān de guānxi zǒngshì xiānghù de, nǐ shì wǒ wéi zhìyǒu, wǒ yì shì nǐ wéi zhījǐ."
+   },
+   {
+    "zh": "作为一名教师，他视教书育人为自己的终生事业。",
+    "vn": "Là một nhà giáo, anh ấy coi dạy chữ dạy người là sự nghiệp cả đời mình.",
+    "py": "Zuòwéi yì míng jiàoshī, tā shì jiāoshū-yùrén wéi zìjǐ de zhōngshēng shìyè."
+   },
+   {
+    "zh": "殊不知，许多老人视“不拖累子女”为晚年最大的心愿。",
+    "vn": "Ít ai biết rằng nhiều người già coi “không làm khổ con cái” là tâm nguyện lớn nhất lúc tuổi già. (Ôn 殊不知 — 顶石 Bài 10)",
+    "py": "Shūbùzhī, xǔduō lǎorén shì “bù tuōlěi zǐnǚ” wéi wǎnnián zuì dà de xīnyuàn."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "很多人视健康最重要的财富。",
+    "why": "Thiếu 为: khung bắt buộc là 视 + B + 为 + C.",
+    "dung": "很多人视健康为最重要的财富。"
+   },
+   {
+    "sai": "他视为工作自己的生命。",
+    "why": "Đặt sai vị trí: đối tượng (工作) phải đứng giữa 视 và 为. Muốn dùng 视为 liền nhau thì đổi sang 把……视为.",
+    "dung": "他视工作为自己的生命。 / 他把工作视为自己的生命。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "这位老医生",
+       "病人的痛苦",
+       "自己的痛苦。"
+      ],
+      "dap": [
+       [
+        "视"
+       ],
+       [
+        "为"
+       ]
+      ],
+      "chon": [
+       "视",
+       "为",
+       "谓之"
+      ],
+      "goiY": "“Vị bác sĩ già này coi nỗi đau của người bệnh như nỗi đau của chính mình.”",
+      "giai": "视 + 病人的痛苦 + 为 + 自己的痛苦. 为 đọc wéi."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "在一些文化中，谈论死亡被",
+       "不吉利的事。"
+      ],
+      "dap": [
+       [
+        "视为"
+       ]
+      ],
+      "chon": [
+       "视为",
+       "谓之",
+       "作为"
+      ],
+      "goiY": "“Ở một số nền văn hoá, nói về cái chết bị coi là điều không may.”",
+      "giai": "Bị động: 被视为 + C."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "她一直",
+       "这份工作",
+       "实现梦想的起点。"
+      ],
+      "dap": [
+       [
+        "视"
+       ],
+       [
+        "为"
+       ]
+      ],
+      "chon": [
+       "视",
+       "为",
+       "把"
+      ],
+      "goiY": "“Cô ấy luôn coi công việc này là điểm khởi đầu để thực hiện ước mơ.”",
+      "giai": "Khung tách 视……为; nếu dùng 把 thì phải là 把这份工作视为."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "老人把能在家中安然离世",
+       "最大的福气。"
+      ],
+      "dap": [
+       [
+        "视为"
+       ]
+      ],
+      "chon": [
+       "视为",
+       "视",
+       "巴不得"
+      ],
+      "goiY": "“Người già coi việc được ra đi thanh thản tại nhà là phúc lớn nhất.”",
+      "giai": "把 + B + 视为 + C (khung 顶石 Bài 7) — 视为 liền nhau."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "他",
+       "视",
+       "诚信",
+       "为",
+       "做人的根本"
+      ],
+      "dap": [
+       "他视诚信为做人的根本。"
+      ],
+      "goiY": "Anh ấy coi chữ tín là gốc rễ của làm người.",
+      "giai": "Chủ ngữ + 视 + B + 为 + C."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "这家医院",
+       "视",
+       "病人的尊严",
+       "为",
+       "第一原则"
+      ],
+      "dap": [
+       "这家医院视病人的尊严为第一原则。"
+      ],
+      "goiY": "Bệnh viện này coi phẩm giá của người bệnh là nguyên tắc số một.",
+      "giai": "Tân ngữ dài (病人的尊严) vẫn đặt giữa 视 và 为."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "我们不应视放弃过度抢救为不孝。",
+      "dung": true,
+      "giai": "Phó từ phủ định 不应 đứng trước 视 — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他视她是最好的朋友。",
+      "dung": false,
+      "sua": "他视她为最好的朋友。",
+      "giai": "Khung là 视……为, không dùng 是 thay cho 为."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "在很多家庭里，子女视＿＿＿为＿＿＿。",
+      "goiY": "Nói về một quan niệm hiếu thảo phổ biến",
+      "mau": "在很多家庭里，子女视照顾年迈的父母为自己的责任。",
+      "can": [
+       [
+        "视",
+        "为"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "＿＿＿被视为＿＿＿。",
+      "goiY": "Dùng bị động 被视为 nói về một nghề hoặc một hành động",
+      "mau": "在战争年代，救死扶伤的医护人员被视为最可爱的人。",
+      "can": [
+       [
+        "被视为"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Đừng coi lời góp ý của người khác là sự công kích.",
+      "dap": [
+       "不要视别人的意见为攻击。",
+       "别视别人的建议为攻击。",
+       "不要把别人的意见视为攻击。"
+      ],
+      "py": "Búyào shì biérén de yìjiàn wéi gōngjī.",
+      "goiY": "Dịch sang tiếng Trung, dùng 视……为.",
+      "giai": "Phủ định đặt trước 视: 不要视 B 为 C. Cũng có thể dùng 把……视为 (Bài 7)."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "3",
+  "ten": "「整整……」",
+  "tenVn": "tròn, đủ, suốt (nhấn số lượng lớn)",
+  "cauTruc": [
+   "整整 + số từ + lượng từ / danh từ thời gian — tròn …, suốt …",
+   "V + 了 + 整整 + số lượng — đã … suốt / trọn …"
+  ],
+  "giaiThich": "整整 (zhěngzhěng) = 达到一个整数的；往往表示主观感觉时间长、数量大: “tròn, đủ, suốt, ròng rã”. Hai ý: (1) về con số: vừa đủ một số tròn (整整一个月, 整整6年); (2) về cảm xúc: người nói thấy con số ấy là NHIỀU, LÂU — 在病床上熬了整整6年 = nằm giày vò trên giường bệnh ròng rã suốt 6 năm. Vị trí: đứng ngay trước cụm số lượng (整整 + số + lượng từ), thường sau “V + 了”. Điểm tinh tế trong ví dụ (2) của sách: 他整整迟到了五分钟 — 5 phút là ngắn, nhưng với một cuộc họp quan trọng thì người nói vẫn thấy là quá lâu → 整整 thể hiện thái độ chủ quan. Phân biệt: 整个 = cả, toàn bộ (整个夏天 — không nhấn con số); 足足 gần nghĩa 整整 nhưng thiên về “có thừa, không dưới”; 满满 = đầy ắp (đồ vật). Không dùng 整整 với con số lẻ, ước lượng (整整三四天 ✗) hay để nói số ít mang nghĩa “chỉ” (整整一块钱 khi muốn chê ít ✗ → 才 / 只).",
+  "viDu": [
+   {
+    "zh": "著名文学家巴金曾插着呼吸机，在病床上熬了整整6年。",
+    "vn": "Nhà văn nổi tiếng Ba Kim từng phải thở máy, nằm giày vò trên giường bệnh ròng rã suốt 6 năm.",
+    "py": "Zhùmíng wénxuéjiā Bā Jīn céng chā zhe hūxījī, zài bìngchuáng shàng áo le zhěngzhěng 6 nián."
+   },
+   {
+    "zh": "这么重要一个会，他整整迟到了五分钟。",
+    "vn": "Một cuộc họp quan trọng như thế mà anh ta đến muộn tận năm phút.",
+    "py": "Zhème zhòngyào yí gè huì, tā zhěngzhěng chídào le wǔ fēnzhōng."
+   },
+   {
+    "zh": "去年冬天买的这件大衣花了我整整一个月的工资。",
+    "vn": "Chiếc áo khoác mua mùa đông năm ngoái ngốn của tôi trọn một tháng lương.",
+    "py": "Qùnián dōngtiān mǎi de zhè jiàn dàyī huā le wǒ zhěngzhěng yí gè yuè de gōngzī."
+   },
+   {
+    "zh": "医生一连做了整整十个小时的手术，走出手术室时已经站不稳了。",
+    "vn": "Bác sĩ mổ liền một mạch suốt mười tiếng, lúc bước ra khỏi phòng mổ đã đứng không vững. (Ôn 一连 — 顶石 Bài 19)",
+    "py": "Yīshēng yìlián zuò le zhěngzhěng shí gè xiǎoshí de shǒushù, zǒuchū shǒushù shì shí yǐjīng zhàn bù wěn le."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "我们整整等了三四个小时。",
+    "why": "整整 nhấn một con số TRÒN, chính xác; không đi với số ước lượng như 三四个.",
+    "dung": "我们整整等了四个小时。 / 我们足足等了三四个小时。"
+   },
+   {
+    "sai": "这本书只要整整十块钱，太便宜了。",
+    "why": "整整 nhấn “nhiều, lâu”; muốn nói “chỉ có, rẻ” thì dùng 才 / 只.",
+    "dung": "这本书才十块钱，太便宜了。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "为了写这篇论文，他在图书馆泡了",
+       "一个寒假。"
+      ],
+      "dap": [
+       [
+        "整整"
+       ]
+      ],
+      "chon": [
+       "整整",
+       "整个",
+       "满满"
+      ],
+      "goiY": "“Để viết luận văn này, anh ấy ngồi lì ở thư viện trọn cả kỳ nghỉ đông.”",
+      "giai": "Có số lượng 一个 → 整整 + 一个寒假. 整个寒假 không cần 一个."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "从病发到确诊，她辗转了",
+       "三家医院。"
+      ],
+      "dap": [
+       [
+        "整整"
+       ]
+      ],
+      "chon": [
+       "整整",
+       "大约",
+       "几乎"
+      ],
+      "goiY": "“Từ lúc phát bệnh đến khi có chẩn đoán, chị ấy lặn lội qua đủ ba bệnh viện.”",
+      "giai": "Số tròn + cảm giác nhiều → 整整三家."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "他在乡下的外婆家度过了",
+       "夏天。"
+      ],
+      "dap": [
+       [
+        "整个"
+       ]
+      ],
+      "chon": [
+       "整个",
+       "整整",
+       "满满"
+      ],
+      "goiY": "“Cậu ấy đã ở nhà bà ngoại dưới quê suốt cả mùa hè.”",
+      "giai": "Sau ô trống KHÔNG có số từ → 整个 + 夏天 (cả mùa hè). 整整 phải đi với con số: 整整一个夏天. Câu bẫy để phân biệt 整整 / 整个."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "父亲住院期间，母亲在病床边守了",
+       "二十天。"
+      ],
+      "dap": [
+       [
+        "整整"
+       ]
+      ],
+      "chon": [
+       "整整",
+       "整个",
+       "完整"
+      ],
+      "goiY": "“Thời gian bố nằm viện, mẹ đã túc trực bên giường bệnh tròn hai mươi ngày.”",
+      "giai": "V + 了 + 整整 + số lượng."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "这场",
+       "雪",
+       "下了",
+       "整整",
+       "一夜"
+      ],
+      "dap": [
+       "这场雪下了整整一夜。"
+      ],
+      "goiY": "Trận tuyết này rơi ròng rã suốt một đêm.",
+      "giai": "V + 了 + 整整 + 一夜."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "为了",
+       "照顾病人，",
+       "她",
+       "请了",
+       "整整",
+       "两个月的假"
+      ],
+      "dap": [
+       "为了照顾病人，她请了整整两个月的假。"
+      ],
+      "goiY": "Để chăm người bệnh, cô ấy xin nghỉ trọn hai tháng.",
+      "giai": "整整 đứng trước cụm số lượng 两个月."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "这封信，他整整读了三遍。",
+      "dung": true,
+      "giai": "整整 + V + 了 + số lần cũng được: nhấn đủ ba lần."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他整整很累。",
+      "dung": false,
+      "sua": "他整整累了一天。",
+      "giai": "整整 phải đi với con số / lượng; không bổ nghĩa trực tiếp cho tính từ."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "为了这次比赛，＿＿＿。",
+      "goiY": "Dùng 整整 nói về thời gian chuẩn bị",
+      "mau": "为了这次比赛，队员们整整练了半年。",
+      "can": [
+       [
+        "整整"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "＿＿＿整整＿＿＿，可是＿＿＿。",
+      "goiY": "Kể một việc tốn nhiều thời gian / tiền bạc mà kết quả không như ý",
+      "mau": "我们整整排了三个小时的队，可是票还是卖完了。",
+      "can": [
+       [
+        "整整"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Ông cụ hôn mê suốt ba ngày ròng mới tỉnh lại.",
+      "dap": [
+       "老人整整昏迷了三天才醒过来。",
+       "老人昏迷了整整三天才醒过来。",
+       "老爷爷整整昏迷了三天才醒来。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 整整.",
+      "giai": "整整 + V + 了 + 三天 hoặc V + 了 + 整整三天; “mới” → 才 (nhấn lâu).",
+      "py": "Lǎorén zhěngzhěng hūnmí le sān tiāncái xǐng guòlai."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "4",
+  "ten": "「巴不得……」",
+  "tenVn": "chỉ mong, mong sao cho, ước gì",
+  "cauTruc": [
+   "巴不得 + động từ / cụm động từ — chỉ mong được …",
+   "巴不得 + câu nhỏ (chủ ngữ + vị ngữ) — mong sao (ai đó) …"
+  ],
+  "giaiThich": "巴不得 (bābude; sách in bā•bù•dé — hai âm sau thường đọc nhẹ) = 迫切盼望。可带动词、小句作宾语: “chỉ mong, mong sao, ước gì, mong mỏi”. Động từ khẩu ngữ, sắc thái mong mỏi tha thiết, sốt ruột. Tân ngữ có thể là động từ (巴不得放弃这种治疗) hoặc cả một câu nhỏ (巴不得你去给他帮忙). Hay đi với 正 / 早就 / 恨不得 nhấn mạnh: 他正巴不得…… = anh ấy đang mong lắm. Trong bài: 巴金巴不得放弃这种生不如死的治疗 = Ba Kim chỉ mong được buông bỏ thứ điều trị sống không bằng chết ấy — nhưng ông “không có quyền lựa chọn”. Phân biệt: 恨不得 (hènbude) = hận không thể, thường là điều KHÔNG LÀM ĐƯỢC, phóng đại (恨不得马上飞回家); 巴不得 là mong điều có thể xảy ra. Bộ “……不得” trong đề trắc nghiệm: 舍不得 = không nỡ; 顾不得 = không màng tới được; 怪不得 = thảo nào; 巴不得 = chỉ mong. Lưu ý: 巴不得 không dùng với 很 / 非常 phía trước, và không phủ định trực tiếp (不巴不得 ✗).",
+  "viDu": [
+   {
+    "zh": "巴金巴不得放弃这种生不如死的治疗，可是他没有选择的权利。",
+    "vn": "Ba Kim chỉ mong được từ bỏ thứ điều trị sống không bằng chết ấy, nhưng ông không có quyền lựa chọn.",
+    "py": "Bā Jīn bābude fàngqì zhè zhǒng shēngbùrúsǐ de zhìliáo, kěshì tā méiyǒu xuǎnzé de quánlì."
+   },
+   {
+    "zh": "他正巴不得你去给他帮忙呢，你怎么不愿意呢？",
+    "vn": "Anh ấy đang mong mỏi cậu đến giúp đấy, sao cậu lại không chịu?",
+    "py": "Tā zhèng bābude nǐ qù gěi tā bāngmáng ne, nǐ zěnme bú yuànyì ne?"
+   },
+   {
+    "zh": "夏天到来之前，他坚持去健身，巴不得瘦个十来斤。",
+    "vn": "Trước khi mùa hè tới, anh ấy kiên trì đi tập, chỉ mong giảm được chừng mười cân (năm ký).",
+    "py": "Xiàtiān dàolái zhīqián, tā jiānchí qù jiànshēn, bābude shòu gè shí lái jīn."
+   },
+   {
+    "zh": "眼看着雨越下越大，他巴不得马上回到家，却也无可奈何。",
+    "vn": "Nhìn mưa mỗi lúc một to, anh ấy chỉ mong về ngay đến nhà mà cũng đành bất lực. (Ôn 无可奈何 — 顶石 Bài 18)",
+    "py": "Yǎn kànzhe yǔ yuè xià yuè dà, tā bābude mǎshàng huídào jiā, què yě wúkě-nàihé."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "我很巴不得明天就放假。",
+    "why": "巴不得 tự nó đã mang mức độ mạnh (mong tha thiết), không thêm 很 / 非常 phía trước.",
+    "dung": "我巴不得明天就放假。"
+   },
+   {
+    "sai": "她巴不得离开家乡，所以哭了一整夜。",
+    "why": "Nhầm 巴不得 (mong được) với 舍不得 (không nỡ). Khóc vì phải xa quê → 舍不得.",
+    "dung": "她舍不得离开家乡，所以哭了一整夜。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "孩子在外地上学，母亲",
+       "他天天打电话回家。"
+      ],
+      "dap": [
+       [
+        "巴不得"
+       ]
+      ],
+      "chon": [
+       "巴不得",
+       "舍不得",
+       "怪不得"
+      ],
+      "goiY": "“Con đi học ở nơi khác, người mẹ chỉ mong ngày nào nó cũng gọi điện về nhà.”",
+      "giai": "巴不得 + câu nhỏ (他天天打电话回家)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "工作太忙了，他",
+       "一天有四十八个小时。"
+      ],
+      "dap": [
+       [
+        "巴不得"
+       ]
+      ],
+      "chon": [
+       "巴不得",
+       "顾不得",
+       "整整"
+      ],
+      "goiY": "“Công việc bận quá, anh ấy chỉ ước một ngày có bốn mươi tám tiếng.”",
+      "giai": "Mong mỏi (phóng đại) → 巴不得; cũng có thể nói 恨不得, nhưng không có trong lựa chọn."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "你愿意替我去？我正",
+       "呢！"
+      ],
+      "dap": [
+       [
+        "巴不得"
+       ]
+      ],
+      "chon": [
+       "巴不得",
+       "舍不得",
+       "谓之"
+      ],
+      "goiY": "“Cậu chịu đi thay mình à? Mình đang mong thế lắm đây!”",
+      "giai": "正巴不得呢 = đang mong lắm (khẩu ngữ)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "病了这么久，老人",
+       "早日出院，回到自己熟悉的家。"
+      ],
+      "dap": [
+       [
+        "巴不得"
+       ]
+      ],
+      "chon": [
+       "巴不得",
+       "怪不得",
+       "舍不得"
+      ],
+      "goiY": "“Ốm lâu như vậy, ông cụ chỉ mong sớm ra viện, về lại ngôi nhà quen thuộc.”",
+      "giai": "巴不得 + 早日出院 (cụm động từ)."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "孩子们",
+       "巴不得",
+       "天天",
+       "过年"
+      ],
+      "dap": [
+       "孩子们巴不得天天过年。"
+      ],
+      "goiY": "Bọn trẻ chỉ mong ngày nào cũng là Tết.",
+      "giai": "Chủ ngữ + 巴不得 + câu nhỏ / cụm động từ."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "我",
+       "早就",
+       "巴不得",
+       "离开",
+       "这个",
+       "吵闹的地方了"
+      ],
+      "dap": [
+       "我早就巴不得离开这个吵闹的地方了。"
+      ],
+      "goiY": "Tôi đã mong rời khỏi chỗ ồn ào này từ lâu rồi.",
+      "giai": "早就 đứng trước 巴不得; câu kết bằng 了."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "听说要考试，学生们巴不得老师生病。",
+      "dung": true,
+      "giai": "巴不得 + câu nhỏ (老师生病) — đúng ngữ pháp (ý đùa của học trò)."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他非常巴不得见到你。",
+      "dung": false,
+      "sua": "他巴不得马上见到你。",
+      "giai": "Không thêm 非常 trước 巴不得."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "快毕业了，＿＿＿巴不得＿＿＿。",
+      "goiY": "Nói về mong mỏi của một sinh viên năm cuối",
+      "mau": "快毕业了，小王巴不得早点儿找到一份稳定的工作。",
+      "can": [
+       [
+        "巴不得"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "＿＿＿巴不得＿＿＿，可是＿＿＿。",
+      "goiY": "Một mong mỏi nhưng hoàn cảnh không cho phép",
+      "mau": "住在养老院的奶奶巴不得天天见到孙子，可是孩子们工作都太忙了。",
+      "can": [
+       [
+        "巴不得"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Nghe nói được nghỉ một tuần, ai cũng chỉ mong lập tức về quê.",
+      "dap": [
+       "听说要放一个星期的假，大家都巴不得马上回老家。",
+       "听说放一周假，每个人都巴不得立刻回老家。",
+       "听说能休息一个星期，谁都巴不得马上回家乡。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 巴不得.",
+      "giai": "“Ai cũng” → 大家都 / 谁都; 巴不得 + 马上 + V.",
+      "py": "Tīngshuō yào fàng yí gè xīngqī de jiǎ, dàjiā dōu bābude mǎshàng huí lǎojiā."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "5",
+  "ten": "「我的……我做主」",
+  "tenVn": "… của tôi, tôi tự quyết",
+  "cauTruc": [
+   "我的 + N, 我做主 — … của tôi do tôi quyết định",
+   "……的事，自己做主 / 由……做主 — việc của ai người ấy quyết"
+  ],
+  "giaiThich": "我的……我做主 = 强调对自己的行为有掌控权: “… của tôi, tôi làm chủ / tôi tự quyết”. 做主 (zuòzhǔ) = tự quyết định, làm chủ. Đây là một kiểu khẩu hiệu ngắn gọn, nhịp mạnh, đối xứng (“我的 N” — “我做主”), rất phổ biến trong quảng cáo, tên phim, khẩu hiệu xã hội: 我的地盘我做主 (địa bàn của tôi, tôi làm chủ — câu quảng cáo gói cước di động 动感地带 năm 2003), 《我的青春我做主》 (tên một bộ phim truyền hình đô thị), và trong bài: 我的死亡我做主 = cái chết của tôi, tôi tự quyết — khẩu hiệu của phong trào “chết có phẩm giá” (尊严死) và “di chúc y tế” (生前预嘱). Ý nhấn: quyền tự chủ cá nhân trước người khác (gia đình, bác sĩ, xã hội). Khi dùng trong văn viết thường đặt trong ngoặc kép như một khẩu hiệu: 提倡“我的死亡我做主”. Chú ý: 做主 không mang tân ngữ trực tiếp (做主我的生活 ✗); muốn nói “quyết định việc gì” dùng 为……做主 / ……由我做主 / 决定…….",
+  "viDu": [
+   {
+    "zh": "近年来，不少医学界人士致力于推广“生前预嘱”，鼓励“尊严死”，提倡“我的死亡我做主”。",
+    "vn": "Những năm gần đây, không ít người trong giới y học dốc sức phổ biến “di chúc y tế lập khi còn sống”, khuyến khích “chết có phẩm giá”, đề xướng “cái chết của tôi, tôi tự quyết”.",
+    "py": "Jìnnián lái, bùshǎo yīxuéjiè rénshì zhìlì yú tuīguǎng “shēngqián yùzhǔ”, gǔlì “zūnyánsǐ”, tíchàng “wǒ de sǐwáng wǒ zuòzhǔ”."
+   },
+   {
+    "zh": "提到2003年移动电信推出的手机套餐“动感地带”的广告词，几乎当时所有的年轻人都会脱口而出：“我的地盘我做主”。",
+    "vn": "Nhắc đến câu quảng cáo của gói cước di động “Động Cảm Địa Đới” (M-Zone) ra mắt năm 2003, hầu như mọi người trẻ thời đó đều buột miệng nói ngay: “Địa bàn của tôi, tôi làm chủ”.",
+    "py": "Tídào 2003 nián yídòng diànxìn tuīchū de shǒujī tào cān “Dònggǎn Dìdài” de guǎnggàocí, jīhū dāngshí suǒyǒu de niánqīngrén dōu huì tuōkǒu-érchū: “wǒ de dìpán wǒ zuòzhǔ”."
+   },
+   {
+    "zh": "《我的青春我做主》是一部当代都市题材电视剧，引起了很多年轻人的共鸣。",
+    "vn": "《Tuổi trẻ của tôi, tôi làm chủ》 là một bộ phim truyền hình đề tài đô thị đương đại, đã tạo được sự đồng cảm của rất nhiều người trẻ.",
+    "py": "《Wǒ de qīngchūn wǒ zuòzhǔ》 shì yí bù dāngdài dūshì tícái diànshìjù, yǐnqǐ le hěn duō niánqīngrén de gòngmíng."
+   },
+   {
+    "zh": "换言之，“我的人生我做主”并非意味着可以不顾他人的感受。",
+    "vn": "Nói cách khác, “đời tôi tôi tự quyết” không có nghĩa là được phép bất chấp cảm nhận của người khác. (Ôn 换言之 — 顶石 Bài 19; 并非 — 顶石 Bài 8)",
+    "py": "Huànyánzhī, “wǒ de rénshēng wǒ zuòzhǔ” bìngfēi yìwèizhe kěyǐ búgù tārén de gǎnshòu."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "我要做主我的婚姻。",
+    "why": "做主 không mang tân ngữ trực tiếp. Dùng khung “我的婚姻我做主” hoặc “我的婚姻由我做主”.",
+    "dung": "我的婚姻我做主。"
+   },
+   {
+    "sai": "我的作业你做主。",
+    "why": "Khung này nhấn quyền TỰ quyết của chính người nói: “我的……” phải đi với “我做主”; đổi chủ thể thì mất ý nghĩa khẩu hiệu.",
+    "dung": "我的作业我做主，你别替我写。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "父母再着急也没用，我的婚事",
+       "。"
+      ],
+      "dap": [
+       [
+        "我做主"
+       ]
+      ],
+      "chon": [
+       "我做主",
+       "做我主",
+       "由做主"
+      ],
+      "goiY": "“Bố mẹ có sốt ruột mấy cũng vô ích, chuyện cưới xin của tôi, tôi tự quyết.”",
+      "giai": "Khung 我的 + N + 我做主."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这家店的口号是“我的口味",
+       "”，顾客可以自己搭配菜品。"
+      ],
+      "dap": [
+       [
+        "我做主"
+       ]
+      ],
+      "chon": [
+       "我做主",
+       "我谓之",
+       "我视为"
+      ],
+      "goiY": "“Khẩu hiệu của quán này là “Khẩu vị của tôi, tôi làm chủ”, khách có thể tự phối món.”",
+      "giai": "Khẩu hiệu quảng cáo theo khung 我的……我做主."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "退休以后怎么过，老人想自己",
+       "。"
+      ],
+      "dap": [
+       [
+        "做主"
+       ]
+      ],
+      "chon": [
+       "做主",
+       "主张",
+       "主动"
+      ],
+      "goiY": "“Nghỉ hưu rồi sống thế nào, ông bà muốn tự mình quyết định.”",
+      "giai": "自己做主 = tự quyết. 主张 = chủ trương (cần tân ngữ); 主动 = chủ động."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "治疗方案最终应该由病人本人",
+       "。"
+      ],
+      "dap": [
+       [
+        "做主"
+       ]
+      ],
+      "chon": [
+       "做主",
+       "作为",
+       "首选"
+      ],
+      "goiY": "“Phương án điều trị cuối cùng nên do chính người bệnh quyết định.”",
+      "giai": "由 + người + 做主."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "我的",
+       "假期",
+       "我",
+       "做主"
+      ],
+      "dap": [
+       "我的假期我做主。"
+      ],
+      "goiY": "Kỳ nghỉ của tôi, tôi tự quyết.",
+      "giai": "我的 + N + 我做主."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "提倡",
+       "“我的死亡我做主”",
+       "的人",
+       "越来越多了"
+      ],
+      "dap": [
+       "提倡“我的死亡我做主”的人越来越多了。"
+      ],
+      "goiY": "Người đề xướng “cái chết của tôi, tôi tự quyết” ngày càng nhiều.",
+      "giai": "Khẩu hiệu trong ngoặc kép làm tân ngữ của 提倡, cả cụm làm định ngữ cho 人."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "“我的青春我做主”这句话说出了很多年轻人的心声。",
+      "dung": true,
+      "giai": "Khẩu hiệu đặt trong ngoặc kép làm chủ ngữ — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "我想做主我自己的未来。",
+      "dung": false,
+      "sua": "我的未来我做主。",
+      "giai": "做主 không mang tân ngữ trực tiếp."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "选专业的时候，＿＿＿。",
+      "goiY": "Dùng 我的……我做主 nói lên mong muốn tự chọn ngành học",
+      "mau": "选专业的时候，我对父母说：“我的兴趣我做主，请你们相信我。”",
+      "can": [
+       [
+        "我做主"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "“我的＿＿＿我做主”，但是＿＿＿。",
+      "goiY": "Nêu một khẩu hiệu rồi chỉ ra giới hạn của nó",
+      "mau": "“我的生活我做主”，但是做决定之前，也应该听听家人的意见。",
+      "can": [
+       [
+        "我做主"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Ngày càng nhiều người trẻ tin rằng: sức khoẻ của tôi, tôi tự quyết.",
+      "dap": [
+       "越来越多的年轻人相信：我的健康我做主。",
+       "越来越多的年轻人认为：“我的健康我做主”。",
+       "越来越多年轻人相信“我的健康我做主”。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 我的……我做主.",
+      "giai": "越来越多的 + N đứng đầu câu; khẩu hiệu đặt sau dấu hai chấm hoặc trong ngoặc kép.",
+      "py": "Yuèláiyuè duō de niánqīngrén xiāngxìn: wǒ de jiànkāng wǒ zuòzhǔ."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "6",
+  "ten": "「把……作为首选」",
+  "tenVn": "lấy … làm lựa chọn hàng đầu",
+  "cauTruc": [
+   "把 + A + 作为首选 — chọn A trước tiên, ưu tiên A",
+   "把 + A + 作为首选 + N（治疗手段 / 目标…）; 不把……作为首选，而是将……作为…… — không ưu tiên A mà lấy B làm …"
+  ],
+  "giaiThich": "把……作为首选 = 首先选中，优先选择: “lấy … làm lựa chọn hàng đầu, ưu tiên chọn …”. 首选 (shǒuxuǎn) = lựa chọn đầu tiên; 作为 (zuòwéi) = coi là, làm. Khung 把 + A + 作为首选 rất hay gặp khi nói về kế hoạch, phương án điều trị, nơi du lịch, ngành học… Có thể thêm danh từ sau 首选: 把手术作为首选治疗手段. Trong bài có câu đối lập rất đáng học: “尊严死”不把挽救生命作为首选，而是将无痛、无惧、无憾地离世作为目标 — 不把 A 作为首选，而是将 B 作为目标 = không lấy A làm ưu tiên, mà lấy B làm mục tiêu (将 là dạng văn viết của 把; 而是 lặp lại khung 并非……而是 của 顶石 Bài 8). Dạng khác cùng nghĩa: A 是……的首选 (三亚是冬季旅游的首选), 首选 + N (首选方案). Phân biệt với 视……为 (điểm 2): 视……为 là nhìn nhận, đánh giá; 作为首选 là SẮP THỨ TỰ ƯU TIÊN khi chọn. Lỗi hay gặp: quên 把 / 将 (作为首选考研 ✗) hoặc nói 作为第一首选 (首 đã là “đầu tiên”, thừa 第一).",
+  "viDu": [
+   {
+    "zh": "“尊严死”不把挽救生命作为首选，而是将无痛、无惧、无憾地离世作为目标。",
+    "vn": "“Chết có phẩm giá” không đặt việc níu giữ sự sống lên hàng đầu, mà lấy việc ra đi không đau đớn, không sợ hãi, không hối tiếc làm mục tiêu.",
+    "py": "“Zūnyánsǐ” bù bǎ wǎnjiù shēngmìng zuòwéi shǒuxuǎn, érshì jiāng wú tòng, wú jù, wú hàn de líshì zuòwéi mùbiāo."
+   },
+   {
+    "zh": "谈到毕业后的打算，他把考研究生作为首选，暂时不考虑就业。",
+    "vn": "Nói về dự định sau khi tốt nghiệp, cậu ấy ưu tiên thi cao học, tạm thời chưa tính chuyện đi làm.",
+    "py": "Tándào bìyè hòu de dǎsuàn, tā bǎ kǎo yánjiūshēng zuòwéi shǒuxuǎn, zànshí bù kǎolǜ jiùyè."
+   },
+   {
+    "zh": "医生认为应该把手术作为首选治疗手段。",
+    "vn": "Bác sĩ cho rằng nên lấy phẫu thuật làm phương pháp điều trị hàng đầu.",
+    "py": "Yīshēng rènwéi yīnggāi bǎ shǒushù zuòwéi shǒuxuǎn zhìliáo shǒuduàn."
+   },
+   {
+    "zh": "鉴于病人年事已高，医生没有把手术作为首选，而是建议保守治疗。",
+    "vn": "Xét thấy người bệnh tuổi đã cao, bác sĩ không chọn phẫu thuật làm ưu tiên mà đề nghị điều trị bảo tồn. (Ôn 鉴于 — 顶石 Bài 5)",
+    "py": "Jiànyú bìngrén niánshì yǐ gāo, yīshēng méiyǒu bǎ shǒushù zuòwéi shǒuxuǎn, érshì jiànyì bǎoshǒu zhìliáo."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "很多游客作为首选海边城市。",
+    "why": "Thiếu 把 / 将 đưa tân ngữ lên trước: khung là 把 + A + 作为首选.",
+    "dung": "很多游客把海边城市作为首选。"
+   },
+   {
+    "sai": "我把这所大学作为第一首选。",
+    "why": "首选 đã có nghĩa “lựa chọn đầu tiên”, thêm 第一 là thừa.",
+    "dung": "我把这所大学作为首选。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "周末带孩子出去玩，很多家长把博物馆作为",
+       "。"
+      ],
+      "dap": [
+       [
+        "首选"
+       ]
+      ],
+      "chon": [
+       "首选",
+       "选择了",
+       "首先"
+      ],
+      "goiY": "“Cuối tuần đưa con đi chơi, nhiều phụ huynh chọn bảo tàng là nơi ưu tiên.”",
+      "giai": "把……作为首选. 首先 là phó từ “trước hết”, không làm tân ngữ."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "",
+       "安全作为首选，是旅行社一贯的原则。"
+      ],
+      "dap": [
+       [
+        "把"
+       ]
+      ],
+      "chon": [
+       "把",
+       "被",
+       "为"
+      ],
+      "goiY": "“Đặt an toàn lên hàng đầu là nguyên tắc nhất quán của công ty lữ hành.”",
+      "giai": "把 + 安全 + 作为首选 (cụm làm chủ ngữ)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "对晚期患者来说，减轻痛苦往往比延长生命更应该被",
+       "首选。"
+      ],
+      "dap": [
+       [
+        "作为"
+       ]
+      ],
+      "chon": [
+       "作为",
+       "视",
+       "谓之"
+      ],
+      "goiY": "“Với bệnh nhân giai đoạn cuối, giảm đau thường đáng được ưu tiên hơn kéo dài sự sống.”",
+      "giai": "Bị động: 被作为首选."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "我们不把价格作为首选，",
+       "将质量作为最重要的标准。"
+      ],
+      "dap": [
+       [
+        "而是"
+       ]
+      ],
+      "chon": [
+       "而是",
+       "而且",
+       "于是"
+      ],
+      "goiY": "“Chúng tôi không đặt giá cả lên hàng đầu, mà coi chất lượng là tiêu chuẩn quan trọng nhất.”",
+      "giai": "不把 A 作为首选，而是将 B…… (như câu bài khoá)."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "她",
+       "把",
+       "离家近的医院",
+       "作为",
+       "首选"
+      ],
+      "dap": [
+       "她把离家近的医院作为首选。"
+      ],
+      "goiY": "Chị ấy ưu tiên chọn bệnh viện gần nhà.",
+      "giai": "把 + A + 作为 + 首选."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "不少年轻人",
+       "把",
+       "自由职业",
+       "作为",
+       "首选的",
+       "工作方式"
+      ],
+      "dap": [
+       "不少年轻人把自由职业作为首选的工作方式。"
+      ],
+      "goiY": "Không ít người trẻ chọn nghề tự do làm hình thức làm việc ưu tiên.",
+      "giai": "首选 làm định ngữ: 首选的 + N."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "对这种病，医生一般把药物治疗作为首选。",
+      "dung": true,
+      "giai": "把 + 药物治疗 + 作为首选 — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他首选把出国留学作为。",
+      "dung": false,
+      "sua": "他把出国留学作为首选。",
+      "giai": "Trật tự đúng: 把 + A + 作为首选."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "如果有一天你病重了，＿＿＿？",
+      "goiY": "Đặt câu hỏi: em sẽ ưu tiên điều gì (kéo dài sự sống hay chất lượng sống)",
+      "mau": "如果有一天你病重了，你会把延长生命作为首选，还是把生活质量作为首选？",
+      "can": [
+       [
+        "作为首选"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "我们公司不把＿＿＿作为首选，而是＿＿＿。",
+      "goiY": "Nêu một ưu tiên khác thường của công ty",
+      "mau": "我们公司不把学历作为首选，而是更看重应聘者的实际能力。",
+      "can": [
+       [
+        "作为首选"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Nhiều người cao tuổi chọn ở nhà làm nơi ưu tiên để trải qua những ngày cuối đời.",
+      "dap": [
+       "很多老年人把家作为度过人生最后时光的首选。",
+       "许多老人把在家里度过人生的最后阶段作为首选。",
+       "不少老年人把家作为度过最后日子的首选地点。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 把……作为首选.",
+      "giai": "A = 家; “nơi trải qua những ngày cuối đời” làm định ngữ cho 首选: 度过人生最后时光的首选.",
+      "py": "Hěn duō lǎoniánrén bǎ jiā zuòwéi dùguò rénshēng zuìhòu shíguāng de shǒuxuǎn."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "7",
+  "ten": "「与……共存」",
+  "tenVn": "cùng tồn tại với …, sống chung với …",
+  "cauTruc": [
+   "A + 与 / 和 + B + 共存 — A cùng tồn tại với B",
+   "与……和谐共存 / 长期共存 — chung sống hài hoà / lâu dài với …"
+  ],
+  "giaiThich": "与……共存 = 某事物与其他事物共同存在: “cùng tồn tại với …, sống chung với …”. 共存 (gòngcún, từ mở rộng của bài) = cùng tồn tại; 与 là giới từ văn viết (= 和 / 跟). Thường gặp ba nghĩa: (1) chung sống hoà bình giữa hai bên (人与自然和谐共存, 和平共存); (2) chấp nhận “sống chung” với một điều không loại bỏ được — bệnh tật, virus, rủi ro (与疾病共存, 与病毒共存); (3) hai thứ trái ngược cùng có mặt (机遇与挑战共存, 希望与困难共存). Trong bài: 死亡也许只是一个短暂的瞬间，但与疾病共存则是一个长期的过程 = cái chết có lẽ chỉ là một khoảnh khắc ngắn ngủi, còn sống chung với bệnh tật lại là một quá trình dài — vì thế chất lượng những ngày “sống chung” ấy mới cần được tôn trọng. Hay thêm trạng ngữ trước 共存: 和谐 / 长期 / 和平 / 相互依存. Lỗi: dùng 共存 với tân ngữ trực tiếp (共存疾病 ✗) — đối tượng phải đi qua giới từ 与 / 和; hoặc nhầm với 共处 (cùng ở, chung sống — thiên về quan hệ giữa người với người: 和睦共处).",
+  "viDu": [
+   {
+    "zh": "死亡也许只是一个短暂的瞬间，但与疾病共存则是一个长期的过程。",
+    "vn": "Cái chết có lẽ chỉ là một khoảnh khắc ngắn ngủi, còn sống chung với bệnh tật thì lại là một quá trình dài.",
+    "py": "Sǐwáng yěxǔ zhǐshì yí gè duǎnzàn de shùnjiān, dàn yǔ jíbìng gòngcún zé shì yí gè chángqī de guòchéng."
+   },
+   {
+    "zh": "维持清零还是与病毒共存，每个人有不同的见解。",
+    "vn": "Tiếp tục duy trì “zero COVID” hay chấp nhận sống chung với virus — mỗi người có một cách nhìn khác nhau.",
+    "py": "Wéichí qīnglíng háishi yǔ bìngdú gòngcún, měi gè rén yǒu bùtóng de jiànjiě."
+   },
+   {
+    "zh": "保护环境，善待自然，人类应该与万物和谐共存。",
+    "vn": "Bảo vệ môi trường, đối xử tử tế với thiên nhiên, loài người nên chung sống hài hoà với vạn vật.",
+    "py": "Bǎohù huánjìng, shàndài zìrán, rénlèi yīnggāi yǔ wànwù héxié gòngcún."
+   },
+   {
+    "zh": "随着医疗技术的进步，不少慢性病患者学会了与疾病长期共存，病情也趋于稳定。",
+    "vn": "Cùng với tiến bộ của y học, không ít người mắc bệnh mạn tính đã học được cách sống chung lâu dài với bệnh, bệnh tình cũng dần ổn định. (Ôn 趋于 — 顶石 Bài 19)",
+    "py": "Suízhe yīliáo jìshù de jìnbù, bùshǎo mànxìngbìng huànzhě xuéhuì le yǔ jíbìng chángqī gòngcún, bìngqíng yě qūyú wěndìng."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "很多老人不得不共存慢性病。",
+    "why": "共存 không mang tân ngữ trực tiếp; đối tượng phải đi qua 与 / 和.",
+    "dung": "很多老人不得不与慢性病共存。"
+   },
+   {
+    "sai": "邻居之间应该和睦共存。",
+    "why": "Quan hệ giữa người với người (hàng xóm, đồng nghiệp) thường dùng 和睦相处 / 和睦共处; 共存 thiên về sự tồn tại song song của sự vật, sinh vật.",
+    "dung": "邻居之间应该和睦相处。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "在这片湿地里，人类与野生鸟类和谐",
+       "。"
+      ],
+      "dap": [
+       [
+        "共存"
+       ]
+      ],
+      "chon": [
+       "共存",
+       "共处",
+       "共同"
+      ],
+      "goiY": "“Ở vùng đất ngập nước này, con người và chim hoang dã chung sống hài hoà.”",
+      "giai": "Người – động vật: 和谐共存."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "机遇",
+       "挑战共存，关键看我们怎样把握。"
+      ],
+      "dap": [
+       [
+        "与"
+       ]
+      ],
+      "chon": [
+       "与",
+       "把",
+       "被"
+      ],
+      "goiY": "“Cơ hội song hành với thách thức, mấu chốt là ta nắm bắt thế nào.”",
+      "giai": "A + 与 + B + 共存 (hai thứ đối lập cùng có mặt)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "确诊糖尿病以后，他慢慢学会了与疾病",
+       "。"
+      ],
+      "dap": [
+       [
+        "共存"
+       ]
+      ],
+      "chon": [
+       "共存",
+       "告别",
+       "挽救"
+      ],
+      "goiY": "“Sau khi được chẩn đoán tiểu đường, ông ấy dần học được cách sống chung với bệnh.”",
+      "giai": "与疾病共存 = sống chung với bệnh."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "传统文化与现代生活并不矛盾，二者完全可以",
+       "。"
+      ],
+      "dap": [
+       [
+        "共存"
+       ]
+      ],
+      "chon": [
+       "共存",
+       "共鸣",
+       "首选"
+      ],
+      "goiY": "“Văn hoá truyền thống và cuộc sống hiện đại không hề mâu thuẫn, hai thứ hoàn toàn có thể cùng tồn tại.”",
+      "giai": "二者可以共存 — chủ ngữ số nhiều, không cần 与."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "人类",
+       "应该",
+       "与",
+       "自然",
+       "和谐共存"
+      ],
+      "dap": [
+       "人类应该与自然和谐共存。"
+      ],
+      "goiY": "Loài người nên chung sống hài hoà với tự nhiên.",
+      "giai": "Trợ động từ 应该 đứng trước 与."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "希望",
+       "与",
+       "困难",
+       "总是",
+       "共存的"
+      ],
+      "dap": [
+       "希望与困难总是共存的。"
+      ],
+      "goiY": "Hy vọng và khó khăn bao giờ cũng song hành.",
+      "giai": "是……的 bị lược 是: 总是共存的."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "如何与慢性疼痛共存，是很多老人每天面对的问题。",
+      "dung": true,
+      "giai": "与 + 慢性疼痛 + 共存 làm chủ ngữ cho cả câu — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "这座城市里，新旧建筑共存在一起。",
+      "dung": false,
+      "sua": "这座城市里，新旧建筑并存。",
+      "giai": "共存 đã có nghĩa “cùng tồn tại”, không thêm 在一起; với sự vật đặt cạnh nhau dùng 并存 / 共存 đều được nhưng bỏ 在一起."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "既然这种病无法彻底治愈，＿＿＿。",
+      "goiY": "Khuyên người bệnh chấp nhận sống chung với bệnh",
+      "mau": "既然这种病无法彻底治愈，不如学会与它共存，好好安排每一天。",
+      "can": [
+       [
+        "共存"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "在城市发展中，＿＿＿与＿＿＿共存。",
+      "goiY": "Nói về hai thứ cùng tồn tại trong thành phố",
+      "mau": "在城市发展中，高楼大厦与百年老街共存，构成了这座城市独特的风景。",
+      "can": [
+       [
+        "共存"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Học cách sống chung với áp lực có lẽ quan trọng hơn trốn tránh áp lực.",
+      "dap": [
+       "学会与压力共存，也许比逃避压力更重要。",
+       "学会和压力共存，或许比逃避压力更重要。",
+       "学会与压力共存可能比逃避压力更重要。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 与……共存.",
+      "giai": "Cụm 学会与压力共存 làm chủ ngữ; so sánh 比……更重要.",
+      "py": "Xuéhuì yǔ yālì gòngcún, yěxǔ bǐ táobì yālì gèng zhòngyào."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "8",
+  "ten": "「寿终正寝」",
+  "tenVn": "Qua đời thanh thản tại nhà khi tuổi già · (nghĩa bóng) sự vật kết thúc tự nhiên",
+  "cauTruc": [
+   "（人）+ 于 + thời gian + （在家中）+ 寿终正寝，享年…… — (người cao tuổi) qua đời thanh thản, thọ … tuổi",
+   "（事物）+ 早已 / 终于 / 正式 + 寿终正寝 — (tổ chức, sản phẩm, chế độ) kết thúc, biến mất tự nhiên"
+  ],
+  "giaiThich": "Thành ngữ (shòuzhōng-zhèngqǐn), Hán Việt “thọ chung chính tẩm”: 寿终 = hết tuổi trời, 正寝 = gian phòng chính trong nhà. Người xưa coi việc người già mất ở gian chính của nhà mình, giữa con cháu, là “chết đúng lẽ”, là phúc lớn. Sách giải thích: 指人年老时在家安然而死 (người cao tuổi qua đời thanh thản tại nhà); 比喻事物自然地消失或灭亡 (ví von sự vật tự nhiên biến mất, diệt vong). Như vậy có HAI nghĩa: (1) nghĩa đen về người — trang trọng, hay gặp trong cáo phó, tin buồn: ……于……寿终正寝，享年……岁; tiếng Việt tương ứng “thọ chung”, “mất tại gia”, “ra đi thanh thản”; (2) nghĩa bóng về sự vật — một tổ chức giải thể, một sản phẩm, một chế độ lỗi thời “hết đời”, thường mang chút sắc thái hóm hỉnh, có khi châm biếm: 传呼机早已寿终正寝. Trong bài khoá, câu mở đầu 寿终正寝，无疾而终，谓之善终 dùng nghĩa đen để định nghĩa 善终 (ra đi trọn vẹn, thanh thản). Phân biệt: 寿终正寝 nhấn TUỔI CAO + TẠI NHÀ + THANH THẢN; 无疾而终 nhấn KHÔNG BỆNH TẬT; 善终 (từ mới bài này) là khái niệm chung “chết lành”; trái nghĩa là 英年早逝 (mất khi đang tuổi xuân — 顶石 Bài 16). Lỗi hay gặp của học sinh Việt: dùng cho người trẻ, hoặc cho cái chết do tai nạn, bệnh hiểm nghèo cấp tính (đều không phải “chết già tự nhiên”); dùng nghĩa bóng một cách bông đùa khi nói về người thật đã khuất — với con người, chỉ dùng nghĩa đen một cách trân trọng. Không mang tân ngữ.",
+  "viDu": [
+   {
+    "zh": "寿终正寝，无疾而终，谓之善终。",
+    "vn": "Sống trọn tuổi trời, ra đi tại nhà, không bệnh tật mà mất — như thế gọi là “thiện chung” (ra đi trọn vẹn).",
+    "py": "Shòuzhōng-zhèngqǐn, wújí-érzhōng, wèi zhī shànzhōng."
+   },
+   {
+    "zh": "吴老先生于昨日寿终正寝，享年八十五岁。",
+    "vn": "Cụ Ngô đã thanh thản qua đời tại nhà vào ngày hôm qua, hưởng thọ tám mươi lăm tuổi.",
+    "py": "Wú lǎoxiānsheng yú zuórì shòuzhōng-zhèngqǐn, xiǎngnián bāshíwǔ suì."
+   },
+   {
+    "zh": "国际组织西欧联盟2010年3月31日宣布完成历史使命，正式解散，寿终正寝。",
+    "vn": "Ngày 31 tháng 3 năm 2010, tổ chức quốc tế Liên minh Tây Âu tuyên bố hoàn thành sứ mệnh lịch sử, chính thức giải thể, khép lại “cuộc đời” của mình. (nghĩa bóng)",
+    "py": "Guójì zǔzhī Xī Ōu Liánméng 2010 nián 3 yuè 31 rì xuānbù wánchéng lìshǐ shǐmìng, zhèngshì jiěsàn, shòuzhōng-zhèngqǐn."
+   },
+   {
+    "zh": "在老一辈人看来，能像祖父那样在家中寿终正寝，可谓是人生最大的福气。",
+    "vn": "Theo cách nghĩ của thế hệ trước, được như ông nội — sống trọn tuổi trời rồi ra đi tại nhà — có thể nói là phúc lớn nhất của đời người. (Ôn 可谓是 — 顶石 Bài 3)",
+    "py": "Zài lǎo yíbèi rén kànlái, néng xiàng zǔfù nàyàng zài jiā zhōng shòuzhōng-zhèngqǐn, kěwèi shì rénshēng zuìdà de fúqi."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他年纪轻轻就寿终正寝了。",
+    "why": "寿终正寝 chỉ người CAO TUỔI mất tự nhiên; người trẻ qua đời dùng 英年早逝 (顶石 Bài 16) hoặc nói giản dị 去世.",
+    "dung": "他年纪轻轻就因病去世，真是英年早逝。"
+   },
+   {
+    "sai": "老人在车祸中寿终正寝。",
+    "why": "Chết vì tai nạn không phải “hết tuổi trời, ra đi thanh thản tại nhà”; dùng 遇难 / 不幸去世.",
+    "dung": "老人在车祸中不幸遇难。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "爷爷九十六岁那年在家中",
+       "，走得十分安详。"
+      ],
+      "dap": [
+       [
+        "寿终正寝"
+       ]
+      ],
+      "chon": [
+       "寿终正寝",
+       "痛不欲生",
+       "救死扶伤"
+      ],
+      "goiY": "“Năm chín mươi sáu tuổi, ông nội qua đời tại nhà, ra đi rất an lành.”",
+      "giai": "Tuổi cao + tại nhà + an lành → 寿终正寝 (nghĩa đen)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这家开了六十多年的老字号，因为后继无人，终于",
+       "了。"
+      ],
+      "dap": [
+       [
+        "寿终正寝"
+       ]
+      ],
+      "chon": [
+       "寿终正寝",
+       "求生不得，求死不能",
+       "救死扶伤"
+      ],
+      "goiY": "“Cửa hiệu lâu đời mở hơn sáu mươi năm này vì không có người nối nghiệp nên rốt cuộc đã khép lại.”",
+      "giai": "Nghĩa bóng: sự vật đã đi hết “vòng đời” rồi tự nhiên chấm dứt → 寿终正寝."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "能够",
+       "，是许多老人心中最朴素的愿望。"
+      ],
+      "dap": [
+       [
+        "寿终正寝"
+       ]
+      ],
+      "chon": [
+       "寿终正寝",
+       "英年早逝",
+       "痛不欲生"
+      ],
+      "goiY": "“Được sống trọn tuổi trời rồi ra đi tại nhà là mong ước giản dị nhất của nhiều người già.”",
+      "giai": "Mong ước = sống thọ, mất tại nhà → 寿终正寝. 英年早逝 (Bài 16) nghĩa ngược lại: mất khi còn trẻ."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "随着数码技术的普及，老式胶卷相机基本上已经",
+       "了。"
+      ],
+      "dap": [
+       [
+        "寿终正寝"
+       ]
+      ],
+      "chon": [
+       "寿终正寝",
+       "生不如死",
+       "当务之急"
+      ],
+      "goiY": "“Cùng với sự phổ biến của công nghệ số, máy ảnh phim kiểu cũ về cơ bản đã “hết đời”.”",
+      "giai": "Nghĩa bóng: sản phẩm lỗi thời tự biến mất → 已经寿终正寝了."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "老人",
+       "于昨晚",
+       "在家中",
+       "寿终正寝"
+      ],
+      "dap": [
+       "老人于昨晚在家中寿终正寝。"
+      ],
+      "goiY": "Cụ đã thanh thản qua đời tại nhà vào tối qua.",
+      "giai": "Chủ ngữ + 于 + thời gian + 在 + nơi chốn + 寿终正寝 — đúng lối văn tin buồn."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "那份",
+       "办了三十年的",
+       "杂志",
+       "也终于",
+       "寿终正寝了"
+      ],
+      "dap": [
+       "那份办了三十年的杂志也终于寿终正寝了。"
+      ],
+      "goiY": "Tờ tạp chí ra được ba mươi năm ấy rốt cuộc cũng đình bản.",
+      "giai": "Định ngữ dài 办了三十年的 đứng trước 杂志; 也终于 trước vị ngữ thành ngữ."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "这位老教授活到九十八岁，最后在家里寿终正寝。",
+      "dung": true,
+      "giai": "Tuổi rất cao, mất tại nhà — đúng nghĩa đen."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "那位年轻的消防员在救火时寿终正寝。",
+      "dung": false,
+      "sua": "那位年轻的消防员在救火时英勇牺牲。",
+      "giai": "Người trẻ hy sinh khi làm nhiệm vụ không phải “chết già tự nhiên”; dùng 牺牲 (hy sinh) — vừa đúng nghĩa vừa trân trọng."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "奶奶一生勤劳善良，＿＿＿。",
+      "goiY": "Dùng 寿终正寝 kể sự ra đi thanh thản của bà",
+      "mau": "奶奶一生勤劳善良，九十岁那年在睡梦中寿终正寝。",
+      "can": [
+       [
+        "寿终正寝"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "随着智能手机的普及，＿＿＿。",
+      "goiY": "Dùng 寿终正寝 (nghĩa bóng) nói về một thiết bị cũ",
+      "mau": "随着智能手机的普及，传呼机早已寿终正寝。",
+      "can": [
+       [
+        "寿终正寝"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Ông ngoại sống đến chín mươi lăm tuổi rồi thanh thản qua đời tại nhà; cả nhà tuy buồn nhưng cũng thấy an lòng.",
+      "dap": [
+       "外公活到九十五岁，在家中寿终正寝，全家人虽然难过，但也感到欣慰。",
+       "外公享年九十五岁，在家里寿终正寝，家人虽然伤心，却也感到欣慰。",
+       "外公九十五岁时在家中寿终正寝，一家人虽然悲伤，但也觉得欣慰。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 寿终正寝.",
+      "giai": "Cao tuổi + qua đời thanh thản tại nhà → 寿终正寝; “thấy an lòng” = 感到欣慰 (không dịch 安心 — 安心 là yên tâm).",
+      "py": "Wàigōng huó dào jiǔshíwǔ suì, zài jiā zhōng shòuzhōng-zhèngqǐn, quánjiārén suīrán nánguò, dàn yě gǎndào xīnwèi."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "9",
+  "ten": "「无疾而终」",
+  "tenVn": "Không bệnh mà mất (chết già tự nhiên) · (nghĩa bóng) tự lụi tàn, chìm xuồng",
+  "cauTruc": [
+   "（人）+ ……岁 / 享年……，无疾而终 — (người già) ra đi tự nhiên, không bệnh tật",
+   "（计划 / 感情 / 项目）+ （也就 / 最后）+ 无疾而终 — (kế hoạch, mối tình, dự án) tự lụi tàn, không đi đến đâu"
+  ],
+  "giaiThich": "Thành ngữ (wújí-érzhōng), Hán Việt “vô tật nhi chung”: 疾 = bệnh tật (như 疾病), 终 = kết thúc, ở đây là qua đời. Sách giải thích: 指人因衰老而自然死亡 (người vì già yếu mà mất tự nhiên, không do bệnh); 比喻事物未受外力干扰就自行消灭 (ví von sự việc không bị tác động gì từ bên ngoài mà tự tiêu tan). Nghĩa đen nay ít dùng hơn, thường đi cùng 寿终正寝 như câu mở đầu bài khoá. Nghĩa bóng lại RẤT phổ biến trong đời sống: một kế hoạch bàn mãi rồi thôi, một mối tình nhạt dần rồi chấm dứt, một dự án không ai thúc đẩy nên tự tắt — tiếng Việt nói “chìm xuồng”, “tự lụi tàn”, “đi vào im lặng”, “không đi đến đâu”. Điểm cốt lõi của nghĩa bóng: KHÔNG có ai ngăn cản, không có biến cố lớn — nó tự chết vì thiếu động lực. Hay đi với 也就, 最后, 就这样; thường có 了 cuối câu. Phân biệt: 不了了之 (việc chưa xong mà bỏ lửng cho qua — nhấn sự buông xuôi của người làm); 夭折 (chết yểu; dự án “chết non” — thường do trở ngại); 寿终正寝 nghĩa bóng dùng cho sự vật đã tồn tại đủ lâu, đi hết vòng đời. Lỗi hay gặp: dùng cho người MẮC BỆNH mà mất (mâu thuẫn với 无疾); dùng với 被 (被……无疾而终 ✗) — đã có tác nhân bên ngoài thì không còn là 无疾而终.",
+  "viDu": [
+   {
+    "zh": "寿终正寝，无疾而终，谓之善终。",
+    "vn": "Sống trọn tuổi trời, ra đi tại nhà, không bệnh tật mà mất — như thế gọi là “thiện chung”.",
+    "py": "Shòuzhōng-zhèngqǐn, wújí-érzhōng, wèi zhī shànzhōng."
+   },
+   {
+    "zh": "王将军战争后卖剑买牛，种豆南山，无疾而终。",
+    "vn": "Sau chiến tranh, tướng quân Vương bán gươm mua trâu, về trồng đậu dưới núi Nam, cuối đời không bệnh tật mà mất.",
+    "py": "Wáng jiāngjūn zhànzhēng hòu mài jiàn mǎi niú, zhòng dòu nánshān, wújí-érzhōng."
+   },
+   {
+    "zh": "毕业以后，大家各奔东西，我们乐队出唱片的计划也就无疾而终。",
+    "vn": "Tốt nghiệp xong mỗi người một ngả, kế hoạch ra đĩa nhạc của ban nhạc chúng tôi cũng cứ thế chìm xuồng. (nghĩa bóng)",
+    "py": "Bìyè yǐhòu, dàjiā gèbèn-dōngxī, wǒmen yuèduì chū chàngpiàn de jìhuà yě jiù wújí-érzhōng."
+   },
+   {
+    "zh": "起初大家热情很高，后来却谁也不再提起，这项计划就这样无疾而终了。",
+    "vn": "Ban đầu ai cũng hăng hái, về sau chẳng ai nhắc tới nữa, thế là kế hoạch này cứ vậy lặng lẽ lụi tàn. (Ôn 起初 — 顶石 Bài 12)",
+    "py": "Qǐchū dàjiā rèqíng hěn gāo, hòulái què shéi yě bú zài tíqǐ, zhè xiàng jìhuà jiù zhèyàng wújí-érzhōng le."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他得了重病，经过抢救无效，无疾而终。",
+    "why": "无疾 = không bệnh; người mắc bệnh nặng mà mất thì mâu thuẫn. Nói giản dị 经抢救无效去世.",
+    "dung": "他得了重病，经抢救无效去世。"
+   },
+   {
+    "sai": "这个计划被领导无疾而终了。",
+    "why": "无疾而终 là nội động, không dùng với 被; và nghĩa bóng nhấn “không có tác động bên ngoài”. Bị cấp trên cho dừng → 被叫停.",
+    "dung": "这个计划被领导叫停了。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "老人一生没生过什么大病，九十多岁时",
+       "，家人都说这是他修来的福气。"
+      ],
+      "dap": [
+       [
+        "无疾而终"
+       ]
+      ],
+      "chon": [
+       "无疾而终",
+       "痛不欲生",
+       "救死扶伤"
+      ],
+      "goiY": "“Cả đời cụ chưa mắc bệnh gì nặng, ngoài chín mươi tuổi thì ra đi tự nhiên, người nhà đều bảo đó là phúc cụ tu được.”",
+      "giai": "Không bệnh nặng + tuổi cao + mất tự nhiên → 无疾而终 (nghĩa đen)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "两人约好毕业后一起去西部支教，可后来各自忙于工作，这个约定也就",
+       "了。"
+      ],
+      "dap": [
+       [
+        "无疾而终"
+       ]
+      ],
+      "chon": [
+       "无疾而终",
+       "寿终正寝",
+       "生不如死"
+      ],
+      "goiY": "“Hai người hẹn tốt nghiệp xong cùng lên miền Tây dạy học tình nguyện, nhưng sau đó ai cũng bận việc, lời hẹn ấy cứ thế chìm vào quên lãng.”",
+      "giai": "Lời hẹn chưa thành hình đã tự tắt, không ai ngăn cản → 也就无疾而终了. 寿终正寝 (nghĩa bóng) hợp với sự vật đã tồn tại hết “vòng đời”."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "那段感情没有争吵，也没有误会，只是渐渐淡了，最后",
+       "。"
+      ],
+      "dap": [
+       [
+        "无疾而终"
+       ]
+      ],
+      "chon": [
+       "无疾而终",
+       "一蹴而就",
+       "痛不欲生"
+      ],
+      "goiY": "“Mối tình ấy không cãi vã, cũng chẳng hiểu lầm, chỉ nhạt dần rồi cuối cùng tự kết thúc.”",
+      "giai": "Không có biến cố bên ngoài (没有争吵，也没有误会) → 无疾而终 — cách nói rất thường gặp về tình cảm."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "由于没有人愿意牵头，成立读书会的提议很快就",
+       "了。"
+      ],
+      "dap": [
+       [
+        "无疾而终"
+       ]
+      ],
+      "chon": [
+       "无疾而终",
+       "救死扶伤",
+       "层出不穷"
+      ],
+      "goiY": "“Vì không ai chịu đứng ra dẫn dắt, đề xuất lập câu lạc bộ đọc sách chẳng mấy chốc đã chìm xuồng.”",
+      "giai": "Thiếu người thúc đẩy → tự lụi → 很快就无疾而终了."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "大家",
+       "热烈讨论过的",
+       "那个方案",
+       "后来",
+       "无疾而终了"
+      ],
+      "dap": [
+       "大家热烈讨论过的那个方案后来无疾而终了。"
+      ],
+      "goiY": "Phương án mà mọi người từng bàn bạc sôi nổi ấy về sau lặng lẽ chìm xuồng.",
+      "giai": "Định ngữ 大家热烈讨论过的 + 那个方案; trạng ngữ thời gian 后来 trước vị ngữ."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "老人",
+       "享年九十二岁",
+       "无疾而终"
+      ],
+      "dap": [
+       "老人享年九十二岁，无疾而终。"
+      ],
+      "goiY": "Cụ hưởng thọ chín mươi hai tuổi, ra đi tự nhiên không bệnh tật.",
+      "giai": "Lối văn tin buồn: 享年……岁，无疾而终."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他身体一向硬朗，九十五岁那年无疾而终。",
+      "dung": true,
+      "giai": "一向硬朗 (xưa nay khoẻ mạnh) + tuổi cao → 无疾而终 đúng nghĩa đen."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "她患癌症多年，最后无疾而终。",
+      "dung": false,
+      "sua": "她患癌症多年，最后因病去世。",
+      "giai": "Đã mắc ung thư nhiều năm thì không thể “không bệnh mà mất”."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "我们曾计划＿＿＿，可是＿＿＿，这个计划也就无疾而终了。",
+      "goiY": "Kể một kế hoạch tự lụi tàn vì thiếu người theo đuổi",
+      "mau": "我们曾计划每年组织一次同学聚会，可是联系的人越来越少，这个计划也就无疾而终了。",
+      "can": [
+       [
+        "无疾而终"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "＿＿＿，无疾而终，＿＿＿。",
+      "goiY": "Nói về sự ra đi tự nhiên của một người cao tuổi",
+      "mau": "太爷爷活到一百零一岁，无疾而终，走的时候一点儿痛苦也没有。",
+      "can": [
+       [
+        "无疾而终"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Rất nhiều ý tưởng hay chưa kịp thực hiện đã tự chìm xuồng, nguyên nhân thường là không ai chịu bắt tay vào làm.",
+      "dap": [
+       "很多好主意还没来得及实施就无疾而终了，原因往往是没有人愿意动手去做。",
+       "许多好想法还没来得及落实就无疾而终了，原因往往在于没人肯动手。",
+       "不少好点子还没来得及实行就无疾而终，原因常常是没有人愿意着手去做。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 无疾而终.",
+      "giai": "“tự chìm xuồng” → 无疾而终 (nghĩa bóng); “chưa kịp” = 还没来得及; “bắt tay vào làm” = 动手 / 着手 (zhuóshǒu).",
+      "py": "Hěn duō hǎo zhǔyi hái méi láidejí shíshī jiù wújí-érzhōng le, yuányīn wǎngwǎng shì méiyǒu rén yuànyì dòngshǒu qù zuò."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "10",
+  "ten": "「求生不得，求死不能」",
+  "tenVn": "Sống không được, chết không xong — sống dở chết dở",
+  "cauTruc": [
+   "让 / 使 + 人 + （变成 / 陷入）+ “求生不得，求死不能”的 + 境地 / 困境 / 卧床老人",
+   "（主语）+ 被……折磨得 + 求生不得，求死不能 — bị … hành hạ đến mức sống dở chết dở"
+  ],
+  "giaiThich": "Thành ngữ hai vế (qiúshēng bùdé, qiúsǐ bùnéng): 求生 = muốn sống, 求死 = muốn chết; 不得 / 不能 = không được, không thể. Sách giải thích: 想死死不了，想活活不了，形容处境十分艰难 (muốn chết chết không được, muốn sống sống không nổi — tả hoàn cảnh cực kỳ khốn khổ). Tiếng Việt có cách nói tương ứng rất sát: “sống dở chết dở”, “sống không được mà chết cũng chẳng xong”. Dùng cho: người bệnh nặng kéo dài trong đau đớn (như trong thư của Quỳnh Dao: không muốn thành ông bà già nằm liệt giường “求生不得，求死不能”); người lâm vào cảnh tuyệt vọng; và nghĩa mở rộng cho doanh nghiệp, tổ chức kẹt trong thế bế tắc (ví dụ 3 của sách). Vị trí: làm vị ngữ (我求生不得，求死不能), làm định ngữ — thường đặt trong ngoặc kép — trước 境地 / 困境 / 状态, làm bổ ngữ sau 折磨得. Thứ tự hai vế cố định: 求生 đi với 不得, 求死 đi với 不能. Phân biệt với các thành ngữ cùng bài: 生不如死 = sống còn khổ hơn chết (một nhận định so sánh); 痛不欲生 = đau đớn/đau buồn đến mức không muốn sống (thiên về cảm xúc); 求生不得，求死不能 nhấn sự BẾ TẮC, không lối thoát theo cả hai hướng. Nhẹ hơn một bậc là 苦不堪言 (khổ không kể xiết — 顶石 Bài 23). Lỗi hay gặp: dùng cường điệu cho chuyện vặt (bài tập nhiều, kẹt xe) — với chủ đề sinh tử như bài này, nói vậy vừa sai sắc thái vừa thiếu tế nhị.",
+  "viDu": [
+   {
+    "zh": "你们无论多么不舍，不论面对什么压力，都不能勉强留住我的躯壳，让我变成“求生不得，求死不能”的卧床老人！",
+    "vn": "Các con dù có lưu luyến đến đâu, dù đối mặt với áp lực gì, cũng không được cố níu giữ cái thân xác của mẹ, để mẹ biến thành bà già nằm liệt giường “sống dở chết dở”!",
+    "py": "Nǐmen wúlùn duōme bù shě, búlùn miànduì shénme yālì, dōu bù néng miǎnqiǎng liúzhù wǒ de qūqiào, ràng wǒ biànchéng “qiúshēng bùdé, qiúsǐ bùnéng” de wòchuáng lǎorén!"
+   },
+   {
+    "zh": "黑暗将我吞噬，只剩下无尽的恐惧，我求生不得，求死不能。",
+    "vn": "Bóng tối nuốt chửng lấy tôi, chỉ còn lại nỗi sợ hãi vô tận; tôi sống không được mà chết cũng chẳng xong.",
+    "py": "Hēi'àn jiāng wǒ tūnshì, zhǐ shèng xià wújìn de kǒngjù, wǒ qiúshēng bùdé, qiúsǐ bùnéng."
+   },
+   {
+    "zh": "公司资金链断了，又欠了一屁股债，处于“求生不得，求死不能”的困境。",
+    "vn": "Dòng vốn của công ty bị đứt, lại nợ nần chồng chất, rơi vào thế khó “sống dở chết dở”. (nghĩa mở rộng)",
+    "py": "Gōngsī zījīnliàn duàn le, yòu qiàn le yí pìgu zhài, chǔyú “qiúshēng bùdé, qiúsǐ bùnéng” de kùnjìng."
+   },
+   {
+    "zh": "如果一味地延长痛苦的治疗，长此以往，病人只会陷入求生不得，求死不能的境地。",
+    "vn": "Nếu cứ một mực kéo dài những đợt điều trị đau đớn, lâu dần người bệnh chỉ rơi vào cảnh sống dở chết dở. (Ôn 长此以往 — 顶石 Bài 18)",
+    "py": "Rúguǒ yíwèi de yáncháng tòngkǔ de zhìliáo, chángcǐ-yǐwǎng, bìngrén zhǐ huì xiànrù qiúshēng bùdé, qiúsǐ bùnéng de jìngdì."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "今天的作业太多了，我真是求生不得，求死不能。",
+    "why": "Thành ngữ rất nặng, nói về hoàn cảnh sinh tử, bế tắc thật sự; chuyện vặt mà dùng là cường điệu, thiếu tế nhị. Bận rối lên → 忙得焦头烂额 (顶石 Bài 18).",
+    "dung": "今天的作业太多了，我忙得焦头烂额。"
+   },
+   {
+    "sai": "他躺在病床上，求生不能，求死不得。",
+    "why": "Đảo thứ tự hai vế. Thành ngữ cố định: 求生不得，求死不能.",
+    "dung": "他躺在病床上，求生不得，求死不能。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "病到最后，他全身插满管子，说不出话，也动弹不得，真是",
+       "。"
+      ],
+      "dap": [
+       [
+        "求生不得，求死不能"
+       ]
+      ],
+      "chon": [
+       "求生不得，求死不能",
+       "寿终正寝",
+       "救死扶伤"
+      ],
+      "goiY": "“Bệnh đến giai đoạn cuối, ông ấy cắm ống khắp người, không nói được, cũng không cử động được, đúng là sống dở chết dở.”",
+      "giai": "Hoàn cảnh bế tắc cả hai hướng → 求生不得，求死不能 (vị ngữ sau 真是)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "被困在废墟下的那三天，他饥寒交迫，几乎陷入了",
+       "的绝境。"
+      ],
+      "dap": [
+       [
+        "求生不得，求死不能"
+       ]
+      ],
+      "chon": [
+       "求生不得，求死不能",
+       "无疾而终",
+       "事半功倍"
+      ],
+      "goiY": "“Ba ngày bị kẹt dưới đống đổ nát, anh ấy vừa đói vừa rét, gần như rơi vào tuyệt cảnh sống dở chết dở.”",
+      "giai": "陷入 + ……的绝境: thành ngữ làm định ngữ cho 绝境."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "长期失眠加上剧烈的头痛，把他折磨得",
+       "。"
+      ],
+      "dap": [
+       [
+        "求生不得，求死不能"
+       ]
+      ],
+      "chon": [
+       "求生不得，求死不能",
+       "寿终正寝",
+       "一蹴而就"
+      ],
+      "goiY": "“Mất ngủ kéo dài cộng với những cơn đau đầu dữ dội đã hành hạ anh ấy đến mức sống dở chết dở.”",
+      "giai": "把……折磨得 + thành ngữ làm bổ ngữ trình độ."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "小店的房租一涨再涨，生意却越来越差，老板觉得自己",
+       "。"
+      ],
+      "dap": [
+       [
+        "求生不得，求死不能"
+       ]
+      ],
+      "chon": [
+       "求生不得，求死不能",
+       "救死扶伤",
+       "无疾而终"
+      ],
+      "goiY": "“Tiền thuê cửa hàng tăng mãi, buôn bán lại ngày càng ế, ông chủ thấy mình tiến thoái đều không xong.”",
+      "giai": "Nghĩa mở rộng (như ví dụ 3 của sách): kinh doanh kẹt trong thế bế tắc."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "疾病",
+       "让他",
+       "陷入了",
+       "求生不得，求死不能的",
+       "境地"
+      ],
+      "dap": [
+       "疾病让他陷入了求生不得，求死不能的境地。"
+      ],
+      "goiY": "Bệnh tật đã đẩy ông ấy vào cảnh sống dở chết dở.",
+      "giai": "让 + người + 陷入 + ……的境地."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "谁也",
+       "不愿意",
+       "看到亲人",
+       "求生不得，求死不能"
+      ],
+      "dap": [
+       "谁也不愿意看到亲人求生不得，求死不能。"
+      ],
+      "goiY": "Chẳng ai muốn nhìn thấy người thân mình sống dở chết dở.",
+      "giai": "谁也 + 不 + V: không ai …; thành ngữ làm vị ngữ trong tân ngữ là cụm chủ–vị."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "病痛把她折磨得求生不得，求死不能。",
+      "dung": true,
+      "giai": "把……折磨得 + thành ngữ — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "周末没人陪我逛街，我真是求生不得，求死不能。",
+      "dung": false,
+      "sua": "周末没人陪我逛街，我觉得有点儿无聊。",
+      "giai": "Chuyện vặt (không ai đi dạo cùng) không thể dùng thành ngữ nặng nề về sinh tử."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "＿＿＿，让病人求生不得，求死不能，这样的治疗还有意义吗？",
+      "goiY": "Tả một kiểu điều trị chỉ kéo dài đau đớn",
+      "mau": "一次又一次徒劳的抢救，让病人求生不得，求死不能，这样的治疗还有意义吗？",
+      "can": [
+       [
+        "求生不得，求死不能"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "＿＿＿，他一度陷入求生不得，求死不能的境地。",
+      "goiY": "Kể một biến cố lớn trong đời (bệnh tật, tai nạn); ôn 一度 (顶石 Bài 5)",
+      "mau": "那场车祸之后，他全身瘫痪，一度陷入求生不得，求死不能的境地。",
+      "can": [
+       [
+        "求生不得，求死不能"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Chúng ta không nên để người thân lúc cuối đời rơi vào cảnh sống không được mà chết cũng chẳng xong.",
+      "dap": [
+       "我们不应该让临终的亲人陷入求生不得，求死不能的境地。",
+       "我们不该让临终亲人陷入求生不得，求死不能的境地。",
+       "我们不应让走到生命尽头的亲人求生不得，求死不能。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 求生不得，求死不能.",
+      "giai": "“người thân lúc cuối đời” = 临终的亲人 (临终 — từ mới); “rơi vào cảnh” = 陷入……的境地.",
+      "py": "Wǒmen bú yīnggāi ràng línzhōng de qīnrén xiànrù qiúshēng bùdé, qiúsǐ bùnéng de jìngdì."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "11",
+  "ten": "「痛不欲生」",
+  "tenVn": "Đau đớn tột cùng, đau đến mức không muốn sống",
+  "cauTruc": [
+   "（主语）+ 痛不欲生 — (ai đó) đau đớn / đau buồn tột độ",
+   "V / 被……折磨 + 得 + 痛不欲生 · 痛不欲生的 + 感觉 / 日子"
+  ],
+  "giaiThich": "Thành ngữ (tòngbùyùshēng), Hán Việt “thống bất dục sinh”: 痛 = đau, 欲 = muốn (như 欲望), 生 = sống → đau đến mức không muốn sống nữa. Sách giải thích: 悲痛得不想活下去，形容悲伤到极点 (đau buồn đến mức không muốn sống, tả nỗi đau thương lên đến tột cùng). Trong thực tế, thành ngữ dùng cho cả nỗi đau TINH THẦN (mất người thân, thất tình — ví dụ 3) lẫn nỗi đau THỂ XÁC dữ dội (ví dụ 2: đau họng ba tháng; bài khoá: 有的病人痛不欲生 — người bệnh đau đớn tột cùng). Tiếng Việt không dùng “thống bất dục sinh”; dịch “đau đớn tột cùng”, “đau không muốn sống”, “đau đứt ruột” (với nỗi mất mát). Vị trí: vị ngữ (他痛不欲生), bổ ngữ sau 得 (疼得痛不欲生, 折磨得痛不欲生), định ngữ (痛不欲生的感觉). Vì đã là mức cực điểm nên KHÔNG thêm 很 / 非常 / 十分. Phân biệt: 悲痛欲绝 = đau buồn muốn đứt hơi (chỉ dùng cho tang thương, tinh thần); 生不如死 = sống còn khổ hơn chết (đánh giá hoàn cảnh, thường kéo dài); 求生不得，求死不能 = bế tắc cả hai đường. Lỗi hay gặp của học sinh Việt: dùng với niềm vui (vì nhầm 痛 với “thống khoái” 痛快!) — 痛快 = sảng khoái, còn 痛不欲生 hoàn toàn là đau khổ.",
+  "viDu": [
+   {
+    "zh": "有的病人痛不欲生，希望早日回家，但家属坚持抢救到底。",
+    "vn": "Có người bệnh đau đớn tột cùng, mong được sớm về nhà, nhưng người nhà vẫn khăng khăng cấp cứu đến cùng.",
+    "py": "Yǒude bìngrén tòngbùyùshēng, xīwàng zǎorì huíjiā, dàn jiāshǔ jiānchí qiǎngjiù dàodǐ."
+   },
+   {
+    "zh": "本人曾喉疼达三月之久，痛不欲生，后经名医诊断，吃了些药，才慢慢恢复了。",
+    "vn": "Bản thân tôi từng bị đau họng suốt ba tháng trời, đau đến không muốn sống, sau được danh y chẩn đoán, uống ít thuốc mới dần dần khỏi.",
+    "py": "Běnrén céng hóuténg dá sān yuè zhī jiǔ, tòngbùyùshēng, hòu jīng míngyī zhěnduàn, chī le xiē yào, cái mànmàn huīfù le."
+   },
+   {
+    "zh": "那些曾经失恋后痛不欲生的人，后来怎样了？",
+    "vn": "Những người từng đau khổ đến không thiết sống sau khi thất tình, về sau ra sao rồi?",
+    "py": "Nàxiē céngjīng shīliàn hòu tòngbùyùshēng de rén, hòulái zěnyàng le?"
+   },
+   {
+    "zh": "得知母亲病逝的消息，他一时间痛不欲生，好几天吃不下一口饭。",
+    "vn": "Nhận tin mẹ mất vì bệnh, trong phút chốc anh ấy đau đớn tột cùng, mấy ngày liền không nuốt nổi một miếng cơm. (Ôn 一时间 — 顶石 Bài 15)",
+    "py": "Dézhī mǔqīn bìngshì de xiāoxi, tā yìshíjiān tòngbùyùshēng, hǎojǐ tiān chī bu xià yì kǒu fàn."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "听到被录取的好消息，她痛不欲生。",
+    "why": "痛不欲生 chỉ nỗi đau tột cùng; tin vui phải dùng 喜出望外 (mừng quá đỗi). Đừng nhầm với 痛快 (sảng khoái).",
+    "dung": "听到被录取的好消息，她喜出望外。"
+   },
+   {
+    "sai": "亲人去世后，他非常痛不欲生。",
+    "why": "Thành ngữ đã ở mức cực điểm, không thêm phó từ mức độ 非常 / 很.",
+    "dung": "亲人去世后，他痛不欲生，整夜无法入睡。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "唯一的儿子在地震中遇难，这位母亲",
+       "。"
+      ],
+      "dap": [
+       [
+        "痛不欲生"
+       ]
+      ],
+      "chon": [
+       "痛不欲生",
+       "寿终正寝",
+       "无疾而终"
+      ],
+      "goiY": "“Đứa con trai duy nhất gặp nạn trong trận động đất, người mẹ ấy đau đớn tột cùng.”",
+      "giai": "Mất con — nỗi đau tinh thần tột độ → 痛不欲生."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "术后伤口感染，剧烈的疼痛让他",
+       "。"
+      ],
+      "dap": [
+       [
+        "痛不欲生"
+       ]
+      ],
+      "chon": [
+       "痛不欲生",
+       "救死扶伤",
+       "自食其力"
+      ],
+      "goiY": "“Sau phẫu thuật vết mổ bị nhiễm trùng, cơn đau dữ dội khiến anh ấy đau không muốn sống.”",
+      "giai": "Nỗi đau thể xác dữ dội cũng dùng 痛不欲生 (như ví dụ 2 của sách)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "失去相伴五十年的老伴后，爷爷一度",
+       "，整天不说一句话。"
+      ],
+      "dap": [
+       [
+        "痛不欲生"
+       ]
+      ],
+      "chon": [
+       "痛不欲生",
+       "理直气壮",
+       "心安理得"
+      ],
+      "goiY": "“Mất người bạn đời gắn bó năm mươi năm, có thời gian ông đau buồn tột độ, cả ngày không nói một câu.”",
+      "giai": "一度 (có một thời gian — Bài 5) + 痛不欲生. 理直气壮 (Bài 13), 心安理得 (Bài 14) đều không hợp nghĩa."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "朋友们轮流陪着她，生怕她在",
+       "的时候想不开。"
+      ],
+      "dap": [
+       [
+        "痛不欲生"
+       ]
+      ],
+      "chon": [
+       "痛不欲生",
+       "无疾而终",
+       "门当户对"
+      ],
+      "goiY": "“Bạn bè thay phiên ở bên cô ấy, chỉ sợ lúc đau đớn tột cùng cô ấy nghĩ quẩn.”",
+      "giai": "在……的时候: 痛不欲生 làm định ngữ cho 时候. 想不开 = nghĩ quẩn."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "得知",
+       "好友",
+       "病逝的消息",
+       "他",
+       "痛不欲生"
+      ],
+      "dap": [
+       "得知好友病逝的消息，他痛不欲生。"
+      ],
+      "goiY": "Hay tin người bạn thân qua đời vì bệnh, anh ấy đau đớn tột cùng.",
+      "giai": "Vế phụ 得知……的消息 đứng trước, chủ ngữ 他 + 痛不欲生."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "那种",
+       "痛不欲生的",
+       "感觉",
+       "至今",
+       "难以忘记"
+      ],
+      "dap": [
+       "那种痛不欲生的感觉至今难以忘记。"
+      ],
+      "goiY": "Cảm giác đau đớn tột cùng ấy đến nay vẫn khó quên.",
+      "giai": "Thành ngữ làm định ngữ: 痛不欲生的 + 感觉."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "亲人离世后，他痛不欲生，很长时间都走不出来。",
+      "dung": true,
+      "giai": "Mất người thân → đau buồn tột độ — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "比赛赢了，队员们痛不欲生地拥抱在一起。",
+      "dung": false,
+      "sua": "比赛赢了，队员们欣喜若狂地拥抱在一起。",
+      "giai": "Thắng trận là niềm vui → 欣喜若狂 (mừng như điên); 痛不欲生 chỉ nỗi đau."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "＿＿＿，她痛不欲生，＿＿＿。",
+      "goiY": "Kể nỗi đau mất người thân và cách người ấy dần vượt qua",
+      "mau": "母亲去世的那段日子，她痛不欲生，后来在朋友的陪伴下才慢慢走了出来。",
+      "can": [
+       [
+        "痛不欲生"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "即便＿＿＿，也要＿＿＿。",
+      "goiY": "Dùng 即便……也…… (顶石 Bài 12) và 痛不欲生 để an ủi người đang đau buồn",
+      "mau": "即便现在痛不欲生，也要按时吃饭、好好睡觉，你妈妈一定也希望你好好地活下去。",
+      "can": [
+       [
+        "痛不欲生"
+       ],
+       [
+        "即便"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Bị bệnh tật hành hạ đến mức đau không muốn sống, bà cụ khẩn cầu bác sĩ cho mình được về nhà.",
+      "dap": [
+       "被病痛折磨得痛不欲生，老太太恳求医生让她回家。",
+       "老奶奶被病痛折磨得痛不欲生，恳请医生让自己回家。",
+       "病痛把老太太折磨得痛不欲生，她恳求医生让她回家。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 痛不欲生.",
+      "giai": "Bị … hành hạ đến mức … = 被……折磨得 + thành ngữ; “khẩn cầu” = 恳求 / 恳请 (恳请 — từ mới bài này).",
+      "py": "Bèi bìngtòng zhémó de tòngbùyùshēng, lǎotàitai kěnqiú yīshēng ràng tā huíjiā."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "12",
+  "ten": "「救死扶伤」",
+  "tenVn": "Cứu người nguy kịch, chăm sóc người bị thương (cứu tử phù thương)",
+  "cauTruc": [
+   "视 / 以 + 救死扶伤 + 为 + 天职 / 己任 — coi việc cứu người là thiên chức / trách nhiệm của mình",
+   "救死扶伤的 + 精神 / 天职 / 使命 / 誓言 · （在……）救死扶伤"
+  ],
+  "giaiThich": "Thành ngữ (jiùsǐ-fúshāng), Hán Việt “cứu tử phù thương” — tiếng Việt cũng dùng y nguyên cụm này khi nói về ngành y (“tinh thần cứu tử phù thương”, “lương y cứu tử phù thương”), nên rất dễ nhớ. Sách giải thích: 扶：扶助，照料 (扶 = giúp đỡ, chăm sóc). 抢救生命垂危的人，照顾受伤的人 (cấp cứu người đang nguy kịch, chăm sóc người bị thương). 现形容医务工作者全心全意为人民服务的精神 (nay dùng để ca ngợi tinh thần hết lòng phục vụ nhân dân của nhân viên y tế). Sắc thái trang trọng, tích cực, gần như chỉ dùng cho ngành y, quân y, cứu hộ. Kết hợp hay gặp: 视救死扶伤为天职 (bài khoá — ôn 视……为 của bài này và 把……视为, 顶石 Bài 7), 以救死扶伤为己任, 救死扶伤的精神 / 使命, 践行救死扶伤的誓言. Thành ngữ KHÔNG mang tân ngữ (救死扶伤了很多病人 ✗ → 救治了很多病人). Phân biệt: 治病救人 = chữa bệnh cứu người (cũng nói ngành y, khẩu ngữ hơn; trong văn chính luận còn có nghĩa bóng “giúp người sửa sai”). Trong bài khoá, tác giả đặt 救死扶伤 cạnh 孝道 để chỉ ra: cả bác sĩ lẫn con cái đều có lý do chính đáng để cứu chữa đến cùng, nhưng cả hai “đều đã xem nhẹ quyền tự quyết của người bệnh” — một cách lập luận công bằng, không phủ nhận thiên chức của bác sĩ.",
+  "viDu": [
+   {
+    "zh": "子女视抢救生命为“孝道”，医生视救死扶伤为天职。",
+    "py": "Zǐnǚ shì qiǎngjiù shēngmìng wéi “xiàodào”, yīshēng shì jiùsǐ-fúshāng wéi tiānzhí.",
+    "vn": "Con cái coi việc cấp cứu giữ lấy sự sống là “đạo hiếu”, bác sĩ coi cứu tử phù thương là thiên chức."
+   },
+   {
+    "zh": "医生，被人们誉为“白衣天使”，他们的职业是救死扶伤、治病救人。",
+    "vn": "Bác sĩ được người ta ca ngợi là “thiên thần áo trắng”, nghề của họ là cứu người nguy kịch, chữa bệnh cứu người.",
+    "py": "Yīshēng, bèi rénmen yùwéi “báiyī tiānshǐ”, tāmen de zhíyè shì jiùsǐ-fúshāng, zhìbìng jiùrén."
+   },
+   {
+    "zh": "1941年毛泽东在延安为中国医科大学的毕业生题词：“救死扶伤，实行革命的人道主义。”",
+    "vn": "Năm 1941, tại Diên An, Mao Trạch Đông đề từ tặng sinh viên tốt nghiệp Đại học Y khoa Trung Quốc: “Cứu tử phù thương, thực hành chủ nghĩa nhân đạo cách mạng.”",
+    "py": "1941 nián Máo Zédōng zài Yán'ān wèi Zhōngguó Yīkē Dàxué de bìyèshēng tící: “jiùsǐ-fúshāng, shíxíng gémìng de réndào zhǔyì.”"
+   },
+   {
+    "zh": "疫情期间，无数医护人员夜以继日地坚守岗位，用行动诠释了救死扶伤的精神。",
+    "vn": "Trong thời gian dịch bệnh, vô số y bác sĩ ngày đêm bám trụ vị trí, dùng hành động để thể hiện tinh thần cứu tử phù thương. (Ôn 夜以继日 — 顶石 Bài 16)",
+    "py": "Yìqíng qījiān, wúshù yīhù rényuán yèyǐjìrì de jiānshǒu gǎngwèi, yòng xíngdòng quánshì le jiùsǐ-fúshāng de jīngshén."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他当了一辈子老师，一直在救死扶伤。",
+    "why": "救死扶伤 gần như chỉ dùng cho ngành y, cứu hộ. Nghề giáo → 教书育人.",
+    "dung": "他当了一辈子老师，一直在教书育人。"
+   },
+   {
+    "sai": "这位医生救死扶伤了一个车祸伤员。",
+    "why": "Thành ngữ không mang tân ngữ, không thêm 了 + tân ngữ. Cứu một người cụ thể → 抢救 / 救治.",
+    "dung": "这位医生抢救了一个车祸伤员。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "作为一名医生，",
+       "是他义不容辞的责任。"
+      ],
+      "dap": [
+       [
+        "救死扶伤"
+       ]
+      ],
+      "chon": [
+       "救死扶伤",
+       "寿终正寝",
+       "痛不欲生"
+      ],
+      "goiY": "“Là một bác sĩ, cứu tử phù thương là trách nhiệm không thể chối từ của anh ấy.”",
+      "giai": "Thiên chức nghề y → 救死扶伤 (làm chủ ngữ)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "地震发生后，医疗队第一时间赶到灾区，",
+       "。"
+      ],
+      "dap": [
+       [
+        "救死扶伤"
+       ]
+      ],
+      "chon": [
+       "救死扶伤",
+       "无疾而终",
+       "生不如死"
+      ],
+      "goiY": "“Động đất xảy ra, đội y tế lập tức có mặt ở vùng thiên tai, cứu chữa người bị nạn.”",
+      "giai": "Đội y tế ở vùng thiên tai → 救死扶伤 (vị ngữ, không mang tân ngữ)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这所医学院的校训强调",
+       "、甘于奉献的精神。"
+      ],
+      "dap": [
+       [
+        "救死扶伤"
+       ]
+      ],
+      "chon": [
+       "救死扶伤",
+       "投机取巧",
+       "急功近利"
+      ],
+      "goiY": "“Phương châm của trường y này đề cao tinh thần cứu người, sẵn lòng cống hiến.”",
+      "giai": "救死扶伤、甘于奉献 cùng làm định ngữ cho 精神. 投机取巧 (Bài 3), 急功近利 (Bài 15) mang nghĩa xấu."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "在",
+       "的同时，医生也应尊重病人对治疗方式的选择。"
+      ],
+      "dap": [
+       [
+        "救死扶伤"
+       ]
+      ],
+      "chon": [
+       "救死扶伤",
+       "天经地义",
+       "一厢情愿"
+      ],
+      "goiY": "“Cùng với việc cứu người, bác sĩ cũng nên tôn trọng sự lựa chọn phương pháp điều trị của người bệnh.”",
+      "giai": "Khung 在……的同时 (顶石 Bài 6); ý chính của bài khoá: cứu người và tôn trọng quyền tự quyết phải song hành."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "医护人员",
+       "以",
+       "救死扶伤",
+       "为己任"
+      ],
+      "dap": [
+       "医护人员以救死扶伤为己任。"
+      ],
+      "goiY": "Nhân viên y tế lấy việc cứu tử phù thương làm trách nhiệm của mình.",
+      "giai": "Khung văn viết 以 A 为己任."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "他",
+       "在急诊科",
+       "救死扶伤",
+       "三十年"
+      ],
+      "dap": [
+       "他在急诊科救死扶伤三十年。"
+      ],
+      "goiY": "Ông ấy đã cứu người ở khoa cấp cứu suốt ba mươi năm.",
+      "giai": "Nơi chốn 在急诊科 trước động từ; thời lượng 三十年 sau."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "护士们日夜守在病房里，践行着救死扶伤的誓言。",
+      "dung": true,
+      "giai": "救死扶伤的誓言 = lời thề cứu người (lời thề Hippocrates của ngành y) — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "消防员救死扶伤了十几个被困的居民。",
+      "dung": false,
+      "sua": "消防员救出了十几个被困的居民。",
+      "giai": "救死扶伤 không mang tân ngữ; cứu ra những người cụ thể → 救出 / 救援."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "救死扶伤固然是医生的天职，但＿＿＿。",
+      "goiY": "Dùng 固然……但 (顶石 Bài 4, 16) nói về giới hạn của y học",
+      "mau": "救死扶伤固然是医生的天职，但当病人已无法治愈时，减轻痛苦、尊重意愿同样重要。",
+      "can": [
+       [
+        "救死扶伤"
+       ],
+       [
+        "固然"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "为了＿＿＿，＿＿＿。",
+      "goiY": "Dùng 救死扶伤 kể về một nhân viên y tế",
+      "mau": "为了救死扶伤，急诊科医生常常连续工作十几个小时。",
+      "can": [
+       [
+        "救死扶伤"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Đội y tế ấy đã cứu chữa người bị nạn ở vùng thiên tai suốt ba tháng, tinh thần cứu tử phù thương của họ khiến ai nấy đều cảm động.",
+      "dap": [
+       "那支医疗队在灾区救死扶伤整整三个月，他们的精神让每个人都深受感动。",
+       "那支医疗队在灾区整整救死扶伤了三个月，他们救死扶伤的精神感动了每一个人。",
+       "这支医疗队在灾区救死扶伤三个月，他们的精神令人人感动。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 救死扶伤; “suốt ba tháng” thử dùng 整整 (bài này).",
+      "giai": "“suốt ba tháng” nhấn thời gian dài → 整整三个月 (ôn 整整 của bài này); “ai nấy đều cảm động” = 让每个人都深受感动.",
+      "py": "Nà zhī yīliáoduì zài zāiqū jiùsǐ-fúshāng zhěngzhěng sān gè yuè, tāmen de jīngshén ràng měi gè rén dōu shēnshòu gǎndòng."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "13",
+  "ten": "「生不如死」",
+  "tenVn": "Sống không bằng chết, sống còn khổ hơn chết",
+  "cauTruc": [
+   "生不如死的 + 折磨 / 治疗 / 日子 / 痛苦 — nỗi … sống không bằng chết",
+   "（觉得 / 感到）+ 这样活着 + 生不如死 · 被……折磨得 + 生不如死"
+  ],
+  "giaiThich": "Thành ngữ (shēngbùrúsǐ), Hán Việt “sinh bất như tử”: 生 = sống, 不如 = không bằng, 死 = chết. Sách giải thích: 活着还不如死去。指人的处境十分恶劣 (sống còn không bằng chết — chỉ hoàn cảnh cực kỳ tồi tệ, khổ sở). Tiếng Việt có câu tương ứng y hệt: “sống không bằng chết”. Đây là một NHẬN ĐỊNH so sánh về chất lượng sự sống, thường dùng cho bệnh tật kéo dài, cảnh tù đày, nợ nần, chiến tranh. Vị trí: định ngữ (生不如死的治疗 — bài khoá về Ba Kim; 生不如死的折磨), vị ngữ / tân ngữ của 觉得 (他觉得这样活着，生不如死), bổ ngữ sau 折磨得. Không thêm 很 / 非常. Bài khoá dùng câu này để nói về Ba Kim: sáu năm thở máy trên giường bệnh, “sống lâu với tôi là một sự hành hạ” — đó chính là kiểu “điều trị sống không bằng chết” mà tác giả phản đối. Phân biệt: 痛不欲生 thiên về cảm xúc đau đớn tột độ (thường nhất thời); 求生不得，求死不能 nhấn sự bế tắc; 生不如死 là đánh giá cả một hoàn cảnh sống. BẪY cho người Việt: đừng nhầm với “thà chết còn hơn” — ý chí thà chết chứ không khuất phục là 宁死不屈, còn 生不如死 nói về nỗi khổ, không nói về khí phách.",
+  "viDu": [
+   {
+    "zh": "巴金想放弃这种生不如死的治疗，可是他没有选择的权利。",
+    "vn": "Ba Kim muốn từ bỏ kiểu điều trị sống không bằng chết này, nhưng ông không có quyền lựa chọn.",
+    "py": "Bā Jīn xiǎng fàngqì zhè zhǒng shēngbùrúsǐ de zhìliáo, kěshì tā méiyǒu xuǎnzé de quánlì."
+   },
+   {
+    "zh": "人可以无奈地接受死亡，但很难承受生不如死的折磨！",
+    "vn": "Con người có thể bất lực mà chấp nhận cái chết, nhưng rất khó chịu đựng sự hành hạ sống không bằng chết!",
+    "py": "Rén kěyǐ wúnài de jiēshòu sǐwáng, dàn hěn nán chéngshòu shēngbùrúsǐ de zhémó!"
+   },
+   {
+    "zh": "公司破产后，面对高额的债务，他觉得这样活着，生不如死。",
+    "vn": "Sau khi công ty phá sản, đối mặt với khoản nợ khổng lồ, anh ta thấy sống thế này chẳng khác gì sống không bằng chết.",
+    "py": "Gōngsī pòchǎn hòu, miànduì gāo'é de zhàiwù, tā juéde zhèyàng huó zhe, shēngbùrúsǐ."
+   },
+   {
+    "zh": "有些家属以为坚持抢救就是孝顺，殊不知这可能让病人承受生不如死的痛苦。",
+    "vn": "Có những người nhà tưởng rằng cứ cấp cứu đến cùng là hiếu thảo, nào ngờ điều đó có thể khiến người bệnh chịu nỗi đau sống không bằng chết. (Ôn 殊不知 — 顶石 Bài 10)",
+    "py": "Yǒuxiē jiāshǔ yǐwéi jiānchí qiǎngjiù jiùshì xiàoshùn, shūbùzhī zhè kěnéng ràng bìngrén chéngshòu shēngbùrúsǐ de tòngkǔ."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "那段日子，他觉得非常生不如死。",
+    "why": "Thành ngữ đã ở mức cực điểm, không thêm 非常 / 很.",
+    "dung": "那段日子，他觉得自己生不如死。"
+   },
+   {
+    "sai": "战士们生不如死，绝不投降。",
+    "why": "Bẫy Hán Việt: “thà chết chứ không đầu hàng” là 宁死不屈; 生不如死 nói nỗi khổ “sống không bằng chết”, không nói khí phách.",
+    "dung": "战士们宁死不屈，绝不投降。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "长期的病痛让他觉得",
+       "，可家人仍然希望他坚持下去。"
+      ],
+      "dap": [
+       [
+        "生不如死"
+       ]
+      ],
+      "chon": [
+       "生不如死",
+       "寿终正寝",
+       "宁死不屈"
+      ],
+      "goiY": "“Bệnh tật dai dẳng khiến ông thấy sống không bằng chết, vậy mà người nhà vẫn mong ông gắng gượng.”",
+      "giai": "觉得 + 生不如死 (đánh giá hoàn cảnh). 宁死不屈 = thà chết không khuất phục — không hợp."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "靠机器维持却毫无意识的生命，在一些人看来是一种",
+       "的煎熬。"
+      ],
+      "dap": [
+       [
+        "生不如死"
+       ]
+      ],
+      "chon": [
+       "生不如死",
+       "无疾而终",
+       "事半功倍"
+      ],
+      "goiY": "“Sự sống duy trì bằng máy móc mà không còn chút ý thức nào, theo một số người, là một sự giày vò sống không bằng chết.”",
+      "giai": "生不如死的 + 煎熬 (định ngữ)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "战争中失去所有亲人的老人说，那几年的日子",
+       "。"
+      ],
+      "dap": [
+       [
+        "生不如死"
+       ]
+      ],
+      "chon": [
+       "生不如死",
+       "理所当然",
+       "欣欣向荣"
+      ],
+      "goiY": "“Cụ già mất hết người thân trong chiến tranh kể rằng, những năm tháng ấy sống không bằng chết.”",
+      "giai": "生不如死 làm vị ngữ cho 日子."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "与其让病人在",
+       "的痛苦中延续生命，不如让他平静地离开——这是一部分医生的观点。"
+      ],
+      "dap": [
+       [
+        "生不如死"
+       ]
+      ],
+      "chon": [
+       "生不如死",
+       "救死扶伤",
+       "一厢情愿"
+      ],
+      "goiY": "“Thay vì để người bệnh kéo dài sự sống trong nỗi đau sống không bằng chết, chi bằng để họ ra đi thanh thản — đó là quan điểm của một bộ phận bác sĩ.”",
+      "giai": "与其……不如…… (顶石 Bài 23); 生不如死的痛苦 làm định ngữ."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "那段",
+       "生不如死的",
+       "日子",
+       "终于",
+       "过去了"
+      ],
+      "dap": [
+       "那段生不如死的日子终于过去了。"
+      ],
+      "goiY": "Quãng thời gian sống không bằng chết ấy cuối cùng cũng qua.",
+      "giai": "那段 + 定语 + 日子; 终于 trước 过去了."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "他",
+       "被病痛",
+       "折磨得",
+       "生不如死"
+      ],
+      "dap": [
+       "他被病痛折磨得生不如死。"
+      ],
+      "goiY": "Ông ấy bị bệnh tật hành hạ đến mức sống không bằng chết.",
+      "giai": "被 + tác nhân + 折磨得 + bổ ngữ."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "那场大病让她体会到了什么叫生不如死。",
+      "dung": true,
+      "giai": "体会到什么叫…… = hiểu thế nào là … — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他宁愿生不如死，也不向敌人低头。",
+      "dung": false,
+      "sua": "他宁死不屈，绝不向敌人低头。",
+      "giai": "Ý “thà chết chứ không cúi đầu” → 宁死不屈. 生不如死 không mang nghĩa ý chí, khí phách."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "对＿＿＿来说，＿＿＿是一种生不如死的折磨。",
+      "goiY": "Nói về một hoàn cảnh cực khổ với một kiểu người cụ thể",
+      "mau": "对热爱自由的人来说，常年卧床、动弹不得是一种生不如死的折磨。",
+      "can": [
+       [
+        "生不如死"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "与其＿＿＿，不如＿＿＿。",
+      "goiY": "Dùng 与其……不如 (顶石 Bài 23) và 生不如死 để bày tỏ một ý nguyện cuối đời",
+      "mau": "与其插满管子生不如死地活着，不如在家人的陪伴下平静地走完最后一程。",
+      "can": [
+       [
+        "生不如死"
+       ],
+       [
+        "与其"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Ông nói với các con rằng nằm liệt giường mà sống như thế này thì sống không bằng chết, ông chỉ mong được ra đi thanh thản.",
+      "dap": [
+       "他对子女说，这样卧床活着生不如死，他只希望能平静地离开。",
+       "他告诉儿女，像这样躺在床上活着真是生不如死，他只盼着能安详地离开。",
+       "他跟孩子们说，像这样卧床不起地活着，生不如死，他只想平静地走。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 生不如死.",
+      "giai": "“nằm liệt giường” = 卧床 / 卧床不起; “ra đi thanh thản” = 平静地离开 / 安详地离开.",
+      "py": "Tā duì zǐnǚ shuō, zhèyàng wòchuáng huó zhe shēngbùrúsǐ, tā zhǐ xīwàng néng píngjìng de líkāi."
+     }
+    ]
+   }
+  ]
+ }
+]

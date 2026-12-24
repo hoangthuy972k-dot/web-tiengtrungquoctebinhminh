@@ -1,0 +1,517 @@
+{
+ "zh": "善终也是一种权利",
+ "py": "Shànzhōng yě shì yì zhǒng quánlì",
+ "vn": "Được ra đi thanh thản cũng là một quyền",
+ "topic": "第8单元 法律篇 · Pháp luật",
+ "vocabCount": 44,
+ "synonymCount": 3,
+ "grammar": [
+  {
+   "point": "……谓之……",
+   "explain": "谓之 (wèi zhī) = 叫作、称作，多用于书面语: “gọi là, được gọi là”. Đây là cấu trúc văn ngôn còn sống trong văn viết hiện đại: 谓 = gọi, nói; 之 = nó (đại từ thay cho điều vừa nói). Cách dùng: NÊU ĐẶC ĐIỂM / ĐIỀU KIỆN trước, rồi “谓之 + tên gọi” ở cuối — giống một câu định nghĩa: 寿终正寝，无疾而终，谓之善终 = sống trọn tuổi trời, chết yên ổn tại nhà, không bệnh tật mà mất — như thế gọi là “thiện chung” (ra đi trọn vẹn). Lưu ý: (1) 谓之 chỉ hợp văn viết trang trọng, câu định nghĩa, câu đối, châm ngôn; nói chuyện thường ngày dùng 叫（作）/ 叫做 / 称为. (2) Trật tự ngược với tiếng Việt: tiếng Việt hay nói “X là …”, còn 谓之 đặt tên gọi Ở SAU. (3) Phân biệt với 所谓 (顶石 Bài 14: “cái gọi là”, đứng TRƯỚC danh từ) và 可谓 (顶石 Bài 3: “có thể nói là”, đánh giá). Ví dụ (2) của sách là câu nổi tiếng trong 《周易》: cái vô hình ở tầng trên gọi là “đạo”, cái hữu hình ở tầng dưới gọi là “khí” (đồ vật). Ví dụ (3) là “bốn niềm vui lớn của đời người”.",
+   "rule": "Đặc điểm / điều kiện，<strong style=\"color:var(--sky-d)\">谓之</strong> + tên gọi · ……者<strong style=\"color:var(--sky-d)\">谓之</strong>……",
+   "examples": [
+    {
+     "zh": "寿终正寝，无疾而终，谓之善终。",
+     "vn": "Sống trọn tuổi trời mà mất yên ổn tại nhà, không bệnh tật mà ra đi — như thế gọi là “thiện chung”, ra đi trọn vẹn.",
+     "py": "Shòuzhōng-zhèngqǐn, wújí-érzhōng, wèi zhī shànzhōng."
+    },
+    {
+     "zh": "形而上者谓之道，形而下者谓之器。",
+     "vn": "Cái ở trên hình thể (vô hình) gọi là “đạo”, cái ở dưới hình thể (hữu hình) gọi là “khí” — tức đồ vật cụ thể. (Câu trong 《周易》)",
+     "py": "Xíng ér shàng zhě wèi zhī dào, xíng ér xià zhě wèi zhī qì."
+    },
+    {
+     "zh": "久旱逢甘霖，他乡遇故知，洞房花烛夜，金榜题名时，谓之人生四大乐事。",
+     "vn": "Hạn lâu gặp mưa rào, nơi đất khách gặp bạn cũ, đêm động phòng hoa chúc, lúc tên đề bảng vàng — đó gọi là bốn niềm vui lớn của đời người.",
+     "py": "Jiǔ hàn féng gānlín, tāxiāng yù gùzhī, dòngfáng huāzhú yè, jīnbǎng tímíng shí, wèi zhī rénshēng sì dà lèshì."
+    },
+    {
+     "zh": "为人处世，张弛有度谓之智，量力而行谓之明。",
+     "vn": "Trong đối nhân xử thế, biết lúc căng lúc chùng có chừng mực gọi là trí, biết lượng sức mà làm gọi là sáng suốt. (Ôn 张弛有度 — 顶石 Bài 16; 量力而行 — 顶石 Bài 4)",
+     "py": "Wéirén-chǔshì, zhāngchí-yǒudù wèi zhī zhì, liànglì-érxíng wèi zhī míng."
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "谓之善终是寿终正寝，无疾而终。",
+     "why": "谓之 đặt tên gọi Ở SAU phần mô tả; không mở đầu câu bằng 谓之 rồi mới giải thích.",
+     "right": "寿终正寝，无疾而终，谓之善终。"
+    },
+    {
+     "wrong": "妈妈，我同学都谓之我“小胖”。",
+     "why": "谓之 là văn viết trang trọng, không dùng khi nói chuyện thường ngày, và không chen chủ ngữ “ai gọi ai” kiểu 叫. Khẩu ngữ dùng 叫.",
+     "right": "妈妈，我同学都叫我“小胖”。"
+    }
+   ]
+  },
+  {
+   "point": "视……为",
+   "explain": "视……为…… (shì … wéi …) = 将 / 把……看作: “coi … là, xem … như”. 视 = nhìn, coi; 为 đọc wéi (làm, là) — KHÔNG đọc wèi. Đây là dạng văn viết gọn của “把 B 看作 C”: 家属视抢救生命为“孝道” = người nhà coi việc cấp cứu đến cùng là “đạo hiếu”; 医生视救死扶伤为天职 = bác sĩ coi cứu người là thiên chức. Ở 顶石 Bài 7 em đã học khung 把……视为…… (把 + B + 视为 + C, 视为 dính liền); Bài này là khung tách đôi 视 + B + 为 + C, nghĩa như nhau nhưng 视……为 cô đọng, trang trọng hơn, rất hay gặp trong văn nghị luận, báo chí, và đặc biệt trong cặp câu đối xứng: 你视我为挚友，我亦视你为知己. Bị động: B 被视为 C. Phân biệt: 视……为 là cách NHÌN NHẬN, đánh giá (chủ quan); 作为 (Bài 6 nhóm 把……作为首选) là đặt vào vị trí / vai trò; 当作 là khẩu ngữ. Học sinh Việt hay sai: quên 为 (视抢救生命孝道 ✗), đặt C trước 为, hoặc đọc wèi.",
+   "rule": "<strong style=\"color:var(--sky-d)\">视</strong> + đối tượng + <strong style=\"color:var(--sky-d)\">为</strong> + cách nhìn nhận · <strong style=\"color:var(--sky-d)\">被视为</strong> + C · 把……<strong style=\"color:var(--sky-d)\">视为</strong>……",
+   "examples": [
+    {
+     "zh": "家属视抢救生命为“孝道”，医生视救死扶伤为天职。",
+     "vn": "Người nhà coi việc cấp cứu giữ lấy sự sống là “đạo hiếu”, bác sĩ coi cứu người chết, chữa người bị thương là thiên chức.",
+     "py": "Jiāshǔ shì qiǎngjiù shēngmìng wéi “xiàodào”, yīshēng shì jiùsǐ-fúshāng wéi tiānzhí."
+    },
+    {
+     "zh": "人与人之间的关系总是相互的，你视我为挚友，我亦视你为知己。",
+     "vn": "Quan hệ giữa người với người bao giờ cũng là hai chiều: anh coi tôi là bạn thân, tôi cũng coi anh là tri kỷ.",
+     "py": "Rén yǔ rén zhījiān de guānxi zǒngshì xiānghù de, nǐ shì wǒ wéi zhìyǒu, wǒ yì shì nǐ wéi zhījǐ."
+    },
+    {
+     "zh": "作为一名教师，他视教书育人为自己的终生事业。",
+     "vn": "Là một nhà giáo, anh ấy coi dạy chữ dạy người là sự nghiệp cả đời mình.",
+     "py": "Zuòwéi yì míng jiàoshī, tā shì jiāoshū-yùrén wéi zìjǐ de zhōngshēng shìyè."
+    },
+    {
+     "zh": "殊不知，许多老人视“不拖累子女”为晚年最大的心愿。",
+     "vn": "Ít ai biết rằng nhiều người già coi “không làm khổ con cái” là tâm nguyện lớn nhất lúc tuổi già. (Ôn 殊不知 — 顶石 Bài 10)",
+     "py": "Shūbùzhī, xǔduō lǎorén shì “bù tuōlěi zǐnǚ” wéi wǎnnián zuì dà de xīnyuàn."
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "很多人视健康最重要的财富。",
+     "why": "Thiếu 为: khung bắt buộc là 视 + B + 为 + C.",
+     "right": "很多人视健康为最重要的财富。"
+    },
+    {
+     "wrong": "他视为工作自己的生命。",
+     "why": "Đặt sai vị trí: đối tượng (工作) phải đứng giữa 视 và 为. Muốn dùng 视为 liền nhau thì đổi sang 把……视为.",
+     "right": "他视工作为自己的生命。 / 他把工作视为自己的生命。"
+    }
+   ]
+  },
+  {
+   "point": "整整……",
+   "explain": "整整 (zhěngzhěng) = 达到一个整数的；往往表示主观感觉时间长、数量大: “tròn, đủ, suốt, ròng rã”. Hai ý: (1) về con số: vừa đủ một số tròn (整整一个月, 整整6年); (2) về cảm xúc: người nói thấy con số ấy là NHIỀU, LÂU — 在病床上熬了整整6年 = nằm giày vò trên giường bệnh ròng rã suốt 6 năm. Vị trí: đứng ngay trước cụm số lượng (整整 + số + lượng từ), thường sau “V + 了”. Điểm tinh tế trong ví dụ (2) của sách: 他整整迟到了五分钟 — 5 phút là ngắn, nhưng với một cuộc họp quan trọng thì người nói vẫn thấy là quá lâu → 整整 thể hiện thái độ chủ quan. Phân biệt: 整个 = cả, toàn bộ (整个夏天 — không nhấn con số); 足足 gần nghĩa 整整 nhưng thiên về “có thừa, không dưới”; 满满 = đầy ắp (đồ vật). Không dùng 整整 với con số lẻ, ước lượng (整整三四天 ✗) hay để nói số ít mang nghĩa “chỉ” (整整一块钱 khi muốn chê ít ✗ → 才 / 只).",
+   "rule": "<strong style=\"color:var(--sky-d)\">整整</strong> + số từ + lượng từ · V + 了 + <strong style=\"color:var(--sky-d)\">整整</strong> + số lượng",
+   "examples": [
+    {
+     "zh": "著名文学家巴金曾插着呼吸机，在病床上熬了整整6年。",
+     "vn": "Nhà văn nổi tiếng Ba Kim từng phải thở máy, nằm giày vò trên giường bệnh ròng rã suốt 6 năm.",
+     "py": "Zhùmíng wénxuéjiā Bā Jīn céng chā zhe hūxījī, zài bìngchuáng shàng áo le zhěngzhěng 6 nián."
+    },
+    {
+     "zh": "这么重要一个会，他整整迟到了五分钟。",
+     "vn": "Một cuộc họp quan trọng như thế mà anh ta đến muộn tận năm phút.",
+     "py": "Zhème zhòngyào yí gè huì, tā zhěngzhěng chídào le wǔ fēnzhōng."
+    },
+    {
+     "zh": "去年冬天买的这件大衣花了我整整一个月的工资。",
+     "vn": "Chiếc áo khoác mua mùa đông năm ngoái ngốn của tôi trọn một tháng lương.",
+     "py": "Qùnián dōngtiān mǎi de zhè jiàn dàyī huā le wǒ zhěngzhěng yí gè yuè de gōngzī."
+    },
+    {
+     "zh": "医生一连做了整整十个小时的手术，走出手术室时已经站不稳了。",
+     "vn": "Bác sĩ mổ liền một mạch suốt mười tiếng, lúc bước ra khỏi phòng mổ đã đứng không vững. (Ôn 一连 — 顶石 Bài 19)",
+     "py": "Yīshēng yìlián zuò le zhěngzhěng shí gè xiǎoshí de shǒushù, zǒuchū shǒushù shì shí yǐjīng zhàn bù wěn le."
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我们整整等了三四个小时。",
+     "why": "整整 nhấn một con số TRÒN, chính xác; không đi với số ước lượng như 三四个.",
+     "right": "我们整整等了四个小时。 / 我们足足等了三四个小时。"
+    },
+    {
+     "wrong": "这本书只要整整十块钱，太便宜了。",
+     "why": "整整 nhấn “nhiều, lâu”; muốn nói “chỉ có, rẻ” thì dùng 才 / 只.",
+     "right": "这本书才十块钱，太便宜了。"
+    }
+   ]
+  },
+  {
+   "point": "巴不得……",
+   "explain": "巴不得 (bābude; sách in bā•bù•dé — hai âm sau thường đọc nhẹ) = 迫切盼望。可带动词、小句作宾语: “chỉ mong, mong sao, ước gì, mong mỏi”. Động từ khẩu ngữ, sắc thái mong mỏi tha thiết, sốt ruột. Tân ngữ có thể là động từ (巴不得放弃这种治疗) hoặc cả một câu nhỏ (巴不得你去给他帮忙). Hay đi với 正 / 早就 / 恨不得 nhấn mạnh: 他正巴不得…… = anh ấy đang mong lắm. Trong bài: 巴金巴不得放弃这种生不如死的治疗 = Ba Kim chỉ mong được buông bỏ thứ điều trị sống không bằng chết ấy — nhưng ông “không có quyền lựa chọn”. Phân biệt: 恨不得 (hènbude) = hận không thể, thường là điều KHÔNG LÀM ĐƯỢC, phóng đại (恨不得马上飞回家); 巴不得 là mong điều có thể xảy ra. Bộ “……不得” trong đề trắc nghiệm: 舍不得 = không nỡ; 顾不得 = không màng tới được; 怪不得 = thảo nào; 巴不得 = chỉ mong. Lưu ý: 巴不得 không dùng với 很 / 非常 phía trước, và không phủ định trực tiếp (不巴不得 ✗).",
+   "rule": "<strong style=\"color:var(--sky-d)\">巴不得</strong> + V / câu nhỏ · 正 / 早就 + <strong style=\"color:var(--sky-d)\">巴不得</strong>……",
+   "examples": [
+    {
+     "zh": "巴金巴不得放弃这种生不如死的治疗，可是他没有选择的权利。",
+     "vn": "Ba Kim chỉ mong được từ bỏ thứ điều trị sống không bằng chết ấy, nhưng ông không có quyền lựa chọn.",
+     "py": "Bā Jīn bābude fàngqì zhè zhǒng shēngbùrúsǐ de zhìliáo, kěshì tā méiyǒu xuǎnzé de quánlì."
+    },
+    {
+     "zh": "他正巴不得你去给他帮忙呢，你怎么不愿意呢？",
+     "vn": "Anh ấy đang mong mỏi cậu đến giúp đấy, sao cậu lại không chịu?",
+     "py": "Tā zhèng bābude nǐ qù gěi tā bāngmáng ne, nǐ zěnme bú yuànyì ne?"
+    },
+    {
+     "zh": "夏天到来之前，他坚持去健身，巴不得瘦个十来斤。",
+     "vn": "Trước khi mùa hè tới, anh ấy kiên trì đi tập, chỉ mong giảm được chừng mười cân (năm ký).",
+     "py": "Xiàtiān dàolái zhīqián, tā jiānchí qù jiànshēn, bābude shòu gè shí lái jīn."
+    },
+    {
+     "zh": "眼看着雨越下越大，他巴不得马上回到家，却也无可奈何。",
+     "vn": "Nhìn mưa mỗi lúc một to, anh ấy chỉ mong về ngay đến nhà mà cũng đành bất lực. (Ôn 无可奈何 — 顶石 Bài 18)",
+     "py": "Yǎn kànzhe yǔ yuè xià yuè dà, tā bābude mǎshàng huídào jiā, què yě wúkě-nàihé."
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我很巴不得明天就放假。",
+     "why": "巴不得 tự nó đã mang mức độ mạnh (mong tha thiết), không thêm 很 / 非常 phía trước.",
+     "right": "我巴不得明天就放假。"
+    },
+    {
+     "wrong": "她巴不得离开家乡，所以哭了一整夜。",
+     "why": "Nhầm 巴不得 (mong được) với 舍不得 (không nỡ). Khóc vì phải xa quê → 舍不得.",
+     "right": "她舍不得离开家乡，所以哭了一整夜。"
+    }
+   ]
+  },
+  {
+   "point": "我的……我做主",
+   "explain": "我的……我做主 = 强调对自己的行为有掌控权: “… của tôi, tôi làm chủ / tôi tự quyết”. 做主 (zuòzhǔ) = tự quyết định, làm chủ. Đây là một kiểu khẩu hiệu ngắn gọn, nhịp mạnh, đối xứng (“我的 N” — “我做主”), rất phổ biến trong quảng cáo, tên phim, khẩu hiệu xã hội: 我的地盘我做主 (địa bàn của tôi, tôi làm chủ — câu quảng cáo gói cước di động 动感地带 năm 2003), 《我的青春我做主》 (tên một bộ phim truyền hình đô thị), và trong bài: 我的死亡我做主 = cái chết của tôi, tôi tự quyết — khẩu hiệu của phong trào “chết có phẩm giá” (尊严死) và “di chúc y tế” (生前预嘱). Ý nhấn: quyền tự chủ cá nhân trước người khác (gia đình, bác sĩ, xã hội). Khi dùng trong văn viết thường đặt trong ngoặc kép như một khẩu hiệu: 提倡“我的死亡我做主”. Chú ý: 做主 không mang tân ngữ trực tiếp (做主我的生活 ✗); muốn nói “quyết định việc gì” dùng 为……做主 / ……由我做主 / 决定…….",
+   "rule": "“<strong style=\"color:var(--sky-d)\">我的</strong> + N + <strong style=\"color:var(--sky-d)\">我做主</strong>” · ……由 + người + <strong style=\"color:var(--sky-d)\">做主</strong>",
+   "examples": [
+    {
+     "zh": "近年来，不少医学界人士致力于推广“生前预嘱”，鼓励“尊严死”，提倡“我的死亡我做主”。",
+     "vn": "Những năm gần đây, không ít người trong giới y học dốc sức phổ biến “di chúc y tế lập khi còn sống”, khuyến khích “chết có phẩm giá”, đề xướng “cái chết của tôi, tôi tự quyết”.",
+     "py": "Jìnnián lái, bùshǎo yīxuéjiè rénshì zhìlì yú tuīguǎng “shēngqián yùzhǔ”, gǔlì “zūnyánsǐ”, tíchàng “wǒ de sǐwáng wǒ zuòzhǔ”."
+    },
+    {
+     "zh": "提到2003年移动电信推出的手机套餐“动感地带”的广告词，几乎当时所有的年轻人都会脱口而出：“我的地盘我做主”。",
+     "vn": "Nhắc đến câu quảng cáo của gói cước di động “Động Cảm Địa Đới” (M-Zone) ra mắt năm 2003, hầu như mọi người trẻ thời đó đều buột miệng nói ngay: “Địa bàn của tôi, tôi làm chủ”.",
+     "py": "Tídào 2003 nián yídòng diànxìn tuīchū de shǒujī tào cān “Dònggǎn Dìdài” de guǎnggàocí, jīhū dāngshí suǒyǒu de niánqīngrén dōu huì tuōkǒu-érchū: “wǒ de dìpán wǒ zuòzhǔ”."
+    },
+    {
+     "zh": "《我的青春我做主》是一部当代都市题材电视剧，引起了很多年轻人的共鸣。",
+     "vn": "《Tuổi trẻ của tôi, tôi làm chủ》 là một bộ phim truyền hình đề tài đô thị đương đại, đã tạo được sự đồng cảm của rất nhiều người trẻ.",
+     "py": "《Wǒ de qīngchūn wǒ zuòzhǔ》 shì yí bù dāngdài dūshì tícái diànshìjù, yǐnqǐ le hěn duō niánqīngrén de gòngmíng."
+    },
+    {
+     "zh": "换言之，“我的人生我做主”并非意味着可以不顾他人的感受。",
+     "vn": "Nói cách khác, “đời tôi tôi tự quyết” không có nghĩa là được phép bất chấp cảm nhận của người khác. (Ôn 换言之 — 顶石 Bài 19; 并非 — 顶石 Bài 8)",
+     "py": "Huànyánzhī, “wǒ de rénshēng wǒ zuòzhǔ” bìngfēi yìwèizhe kěyǐ búgù tārén de gǎnshòu."
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我要做主我的婚姻。",
+     "why": "做主 không mang tân ngữ trực tiếp. Dùng khung “我的婚姻我做主” hoặc “我的婚姻由我做主”.",
+     "right": "我的婚姻我做主。"
+    },
+    {
+     "wrong": "我的作业你做主。",
+     "why": "Khung này nhấn quyền TỰ quyết của chính người nói: “我的……” phải đi với “我做主”; đổi chủ thể thì mất ý nghĩa khẩu hiệu.",
+     "right": "我的作业我做主，你别替我写。"
+    }
+   ]
+  },
+  {
+   "point": "把……作为首选",
+   "explain": "把……作为首选 = 首先选中，优先选择: “lấy … làm lựa chọn hàng đầu, ưu tiên chọn …”. 首选 (shǒuxuǎn) = lựa chọn đầu tiên; 作为 (zuòwéi) = coi là, làm. Khung 把 + A + 作为首选 rất hay gặp khi nói về kế hoạch, phương án điều trị, nơi du lịch, ngành học… Có thể thêm danh từ sau 首选: 把手术作为首选治疗手段. Trong bài có câu đối lập rất đáng học: “尊严死”不把挽救生命作为首选，而是将无痛、无惧、无憾地离世作为目标 — 不把 A 作为首选，而是将 B 作为目标 = không lấy A làm ưu tiên, mà lấy B làm mục tiêu (将 là dạng văn viết của 把; 而是 lặp lại khung 并非……而是 của 顶石 Bài 8). Dạng khác cùng nghĩa: A 是……的首选 (三亚是冬季旅游的首选), 首选 + N (首选方案). Phân biệt với 视……为 (điểm 2): 视……为 là nhìn nhận, đánh giá; 作为首选 là SẮP THỨ TỰ ƯU TIÊN khi chọn. Lỗi hay gặp: quên 把 / 将 (作为首选考研 ✗) hoặc nói 作为第一首选 (首 đã là “đầu tiên”, thừa 第一).",
+   "rule": "<strong style=\"color:var(--sky-d)\">把</strong> / <strong style=\"color:var(--sky-d)\">将</strong> + A + <strong style=\"color:var(--sky-d)\">作为首选</strong>（+ N）· 不把 A 作为首选，而是将 B 作为……",
+   "examples": [
+    {
+     "zh": "“尊严死”不把挽救生命作为首选，而是将无痛、无惧、无憾地离世作为目标。",
+     "vn": "“Chết có phẩm giá” không đặt việc níu giữ sự sống lên hàng đầu, mà lấy việc ra đi không đau đớn, không sợ hãi, không hối tiếc làm mục tiêu.",
+     "py": "“Zūnyánsǐ” bù bǎ wǎnjiù shēngmìng zuòwéi shǒuxuǎn, érshì jiāng wú tòng, wú jù, wú hàn de líshì zuòwéi mùbiāo."
+    },
+    {
+     "zh": "谈到毕业后的打算，他把考研究生作为首选，暂时不考虑就业。",
+     "vn": "Nói về dự định sau khi tốt nghiệp, cậu ấy ưu tiên thi cao học, tạm thời chưa tính chuyện đi làm.",
+     "py": "Tándào bìyè hòu de dǎsuàn, tā bǎ kǎo yánjiūshēng zuòwéi shǒuxuǎn, zànshí bù kǎolǜ jiùyè."
+    },
+    {
+     "zh": "医生认为应该把手术作为首选治疗手段。",
+     "vn": "Bác sĩ cho rằng nên lấy phẫu thuật làm phương pháp điều trị hàng đầu.",
+     "py": "Yīshēng rènwéi yīnggāi bǎ shǒushù zuòwéi shǒuxuǎn zhìliáo shǒuduàn."
+    },
+    {
+     "zh": "鉴于病人年事已高，医生没有把手术作为首选，而是建议保守治疗。",
+     "vn": "Xét thấy người bệnh tuổi đã cao, bác sĩ không chọn phẫu thuật làm ưu tiên mà đề nghị điều trị bảo tồn. (Ôn 鉴于 — 顶石 Bài 5)",
+     "py": "Jiànyú bìngrén niánshì yǐ gāo, yīshēng méiyǒu bǎ shǒushù zuòwéi shǒuxuǎn, érshì jiànyì bǎoshǒu zhìliáo."
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "很多游客作为首选海边城市。",
+     "why": "Thiếu 把 / 将 đưa tân ngữ lên trước: khung là 把 + A + 作为首选.",
+     "right": "很多游客把海边城市作为首选。"
+    },
+    {
+     "wrong": "我把这所大学作为第一首选。",
+     "why": "首选 đã có nghĩa “lựa chọn đầu tiên”, thêm 第一 là thừa.",
+     "right": "我把这所大学作为首选。"
+    }
+   ]
+  },
+  {
+   "point": "与……共存",
+   "explain": "与……共存 = 某事物与其他事物共同存在: “cùng tồn tại với …, sống chung với …”. 共存 (gòngcún, từ mở rộng của bài) = cùng tồn tại; 与 là giới từ văn viết (= 和 / 跟). Thường gặp ba nghĩa: (1) chung sống hoà bình giữa hai bên (人与自然和谐共存, 和平共存); (2) chấp nhận “sống chung” với một điều không loại bỏ được — bệnh tật, virus, rủi ro (与疾病共存, 与病毒共存); (3) hai thứ trái ngược cùng có mặt (机遇与挑战共存, 希望与困难共存). Trong bài: 死亡也许只是一个短暂的瞬间，但与疾病共存则是一个长期的过程 = cái chết có lẽ chỉ là một khoảnh khắc ngắn ngủi, còn sống chung với bệnh tật lại là một quá trình dài — vì thế chất lượng những ngày “sống chung” ấy mới cần được tôn trọng. Hay thêm trạng ngữ trước 共存: 和谐 / 长期 / 和平 / 相互依存. Lỗi: dùng 共存 với tân ngữ trực tiếp (共存疾病 ✗) — đối tượng phải đi qua giới từ 与 / 和; hoặc nhầm với 共处 (cùng ở, chung sống — thiên về quan hệ giữa người với người: 和睦共处).",
+   "rule": "A + <strong style=\"color:var(--sky-d)\">与</strong> / 和 + B +（和谐 / 长期）<strong style=\"color:var(--sky-d)\">共存</strong>",
+   "examples": [
+    {
+     "zh": "死亡也许只是一个短暂的瞬间，但与疾病共存则是一个长期的过程。",
+     "vn": "Cái chết có lẽ chỉ là một khoảnh khắc ngắn ngủi, còn sống chung với bệnh tật thì lại là một quá trình dài.",
+     "py": "Sǐwáng yěxǔ zhǐshì yí gè duǎnzàn de shùnjiān, dàn yǔ jíbìng gòngcún zé shì yí gè chángqī de guòchéng."
+    },
+    {
+     "zh": "维持清零还是与病毒共存，每个人有不同的见解。",
+     "vn": "Tiếp tục duy trì “zero COVID” hay chấp nhận sống chung với virus — mỗi người có một cách nhìn khác nhau.",
+     "py": "Wéichí qīnglíng háishi yǔ bìngdú gòngcún, měi gè rén yǒu bùtóng de jiànjiě."
+    },
+    {
+     "zh": "保护环境，善待自然，人类应该与万物和谐共存。",
+     "vn": "Bảo vệ môi trường, đối xử tử tế với thiên nhiên, loài người nên chung sống hài hoà với vạn vật.",
+     "py": "Bǎohù huánjìng, shàndài zìrán, rénlèi yīnggāi yǔ wànwù héxié gòngcún."
+    },
+    {
+     "zh": "随着医疗技术的进步，不少慢性病患者学会了与疾病长期共存，病情也趋于稳定。",
+     "vn": "Cùng với tiến bộ của y học, không ít người mắc bệnh mạn tính đã học được cách sống chung lâu dài với bệnh, bệnh tình cũng dần ổn định. (Ôn 趋于 — 顶石 Bài 19)",
+     "py": "Suízhe yīliáo jìshù de jìnbù, bùshǎo mànxìngbìng huànzhě xuéhuì le yǔ jíbìng chángqī gòngcún, bìngqíng yě qūyú wěndìng."
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "很多老人不得不共存慢性病。",
+     "why": "共存 không mang tân ngữ trực tiếp; đối tượng phải đi qua 与 / 和.",
+     "right": "很多老人不得不与慢性病共存。"
+    },
+    {
+     "wrong": "邻居之间应该和睦共存。",
+     "why": "Quan hệ giữa người với người (hàng xóm, đồng nghiệp) thường dùng 和睦相处 / 和睦共处; 共存 thiên về sự tồn tại song song của sự vật, sinh vật.",
+     "right": "邻居之间应该和睦相处。"
+    }
+   ]
+  },
+  {
+   "point": "寿终正寝",
+   "explain": "Thành ngữ (shòuzhōng-zhèngqǐn), Hán Việt “thọ chung chính tẩm”: 寿终 = hết tuổi trời, 正寝 = gian phòng chính trong nhà. Người xưa coi việc người già mất ở gian chính của nhà mình, giữa con cháu, là “chết đúng lẽ”, là phúc lớn. Sách giải thích: 指人年老时在家安然而死 (người cao tuổi qua đời thanh thản tại nhà); 比喻事物自然地消失或灭亡 (ví von sự vật tự nhiên biến mất, diệt vong). Như vậy có HAI nghĩa: (1) nghĩa đen về người — trang trọng, hay gặp trong cáo phó, tin buồn: ……于……寿终正寝，享年……岁; tiếng Việt tương ứng “thọ chung”, “mất tại gia”, “ra đi thanh thản”; (2) nghĩa bóng về sự vật — một tổ chức giải thể, một sản phẩm, một chế độ lỗi thời “hết đời”, thường mang chút sắc thái hóm hỉnh, có khi châm biếm: 传呼机早已寿终正寝. Trong bài khoá, câu mở đầu 寿终正寝，无疾而终，谓之善终 dùng nghĩa đen để định nghĩa 善终 (ra đi trọn vẹn, thanh thản). Phân biệt: 寿终正寝 nhấn TUỔI CAO + TẠI NHÀ + THANH THẢN; 无疾而终 nhấn KHÔNG BỆNH TẬT; 善终 (từ mới bài này) là khái niệm chung “chết lành”; trái nghĩa là 英年早逝 (mất khi đang tuổi xuân — 顶石 Bài 16). Lỗi hay gặp của học sinh Việt: dùng cho người trẻ, hoặc cho cái chết do tai nạn, bệnh hiểm nghèo cấp tính (đều không phải “chết già tự nhiên”); dùng nghĩa bóng một cách bông đùa khi nói về người thật đã khuất — với con người, chỉ dùng nghĩa đen một cách trân trọng. Không mang tân ngữ.",
+   "rule": "<strong style=\"color:var(--sky-d)\">寿终正寝</strong> · （人）于……在家中<strong style=\"color:var(--sky-d)\">寿终正寝</strong>，享年……岁 · （事物）早已／正式<strong style=\"color:var(--sky-d)\">寿终正寝</strong>",
+   "examples": [
+    {
+     "zh": "寿终正寝，无疾而终，谓之善终。",
+     "vn": "Sống trọn tuổi trời, ra đi tại nhà, không bệnh tật mà mất — như thế gọi là “thiện chung” (ra đi trọn vẹn).",
+     "py": "Shòuzhōng-zhèngqǐn, wújí-érzhōng, wèi zhī shànzhōng."
+    },
+    {
+     "zh": "吴老先生于昨日寿终正寝，享年八十五岁。",
+     "vn": "Cụ Ngô đã thanh thản qua đời tại nhà vào ngày hôm qua, hưởng thọ tám mươi lăm tuổi.",
+     "py": "Wú lǎoxiānsheng yú zuórì shòuzhōng-zhèngqǐn, xiǎngnián bāshíwǔ suì."
+    },
+    {
+     "zh": "国际组织西欧联盟2010年3月31日宣布完成历史使命，正式解散，寿终正寝。",
+     "vn": "Ngày 31 tháng 3 năm 2010, tổ chức quốc tế Liên minh Tây Âu tuyên bố hoàn thành sứ mệnh lịch sử, chính thức giải thể, khép lại “cuộc đời” của mình. (nghĩa bóng)",
+     "py": "Guójì zǔzhī Xī Ōu Liánméng 2010 nián 3 yuè 31 rì xuānbù wánchéng lìshǐ shǐmìng, zhèngshì jiěsàn, shòuzhōng-zhèngqǐn."
+    },
+    {
+     "zh": "在老一辈人看来，能像祖父那样在家中寿终正寝，可谓是人生最大的福气。",
+     "vn": "Theo cách nghĩ của thế hệ trước, được như ông nội — sống trọn tuổi trời rồi ra đi tại nhà — có thể nói là phúc lớn nhất của đời người. (Ôn 可谓是 — 顶石 Bài 3)",
+     "py": "Zài lǎo yíbèi rén kànlái, néng xiàng zǔfù nàyàng zài jiā zhōng shòuzhōng-zhèngqǐn, kěwèi shì rénshēng zuìdà de fúqi."
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他年纪轻轻就寿终正寝了。",
+     "why": "寿终正寝 chỉ người CAO TUỔI mất tự nhiên; người trẻ qua đời dùng 英年早逝 (顶石 Bài 16) hoặc nói giản dị 去世.",
+     "right": "他年纪轻轻就因病去世，真是英年早逝。"
+    },
+    {
+     "wrong": "老人在车祸中寿终正寝。",
+     "why": "Chết vì tai nạn không phải “hết tuổi trời, ra đi thanh thản tại nhà”; dùng 遇难 / 不幸去世.",
+     "right": "老人在车祸中不幸遇难。"
+    }
+   ]
+  },
+  {
+   "point": "无疾而终",
+   "explain": "Thành ngữ (wújí-érzhōng), Hán Việt “vô tật nhi chung”: 疾 = bệnh tật (như 疾病), 终 = kết thúc, ở đây là qua đời. Sách giải thích: 指人因衰老而自然死亡 (người vì già yếu mà mất tự nhiên, không do bệnh); 比喻事物未受外力干扰就自行消灭 (ví von sự việc không bị tác động gì từ bên ngoài mà tự tiêu tan). Nghĩa đen nay ít dùng hơn, thường đi cùng 寿终正寝 như câu mở đầu bài khoá. Nghĩa bóng lại RẤT phổ biến trong đời sống: một kế hoạch bàn mãi rồi thôi, một mối tình nhạt dần rồi chấm dứt, một dự án không ai thúc đẩy nên tự tắt — tiếng Việt nói “chìm xuồng”, “tự lụi tàn”, “đi vào im lặng”, “không đi đến đâu”. Điểm cốt lõi của nghĩa bóng: KHÔNG có ai ngăn cản, không có biến cố lớn — nó tự chết vì thiếu động lực. Hay đi với 也就, 最后, 就这样; thường có 了 cuối câu. Phân biệt: 不了了之 (việc chưa xong mà bỏ lửng cho qua — nhấn sự buông xuôi của người làm); 夭折 (chết yểu; dự án “chết non” — thường do trở ngại); 寿终正寝 nghĩa bóng dùng cho sự vật đã tồn tại đủ lâu, đi hết vòng đời. Lỗi hay gặp: dùng cho người MẮC BỆNH mà mất (mâu thuẫn với 无疾); dùng với 被 (被……无疾而终 ✗) — đã có tác nhân bên ngoài thì không còn là 无疾而终.",
+   "rule": "（人）……，<strong style=\"color:var(--sky-d)\">无疾而终</strong> · （计划 / 感情）+ 也就 / 最后 + <strong style=\"color:var(--sky-d)\">无疾而终</strong>（了）",
+   "examples": [
+    {
+     "zh": "寿终正寝，无疾而终，谓之善终。",
+     "vn": "Sống trọn tuổi trời, ra đi tại nhà, không bệnh tật mà mất — như thế gọi là “thiện chung”.",
+     "py": "Shòuzhōng-zhèngqǐn, wújí-érzhōng, wèi zhī shànzhōng."
+    },
+    {
+     "zh": "王将军战争后卖剑买牛，种豆南山，无疾而终。",
+     "vn": "Sau chiến tranh, tướng quân Vương bán gươm mua trâu, về trồng đậu dưới núi Nam, cuối đời không bệnh tật mà mất.",
+     "py": "Wáng jiāngjūn zhànzhēng hòu mài jiàn mǎi niú, zhòng dòu nánshān, wújí-érzhōng."
+    },
+    {
+     "zh": "毕业以后，大家各奔东西，我们乐队出唱片的计划也就无疾而终。",
+     "vn": "Tốt nghiệp xong mỗi người một ngả, kế hoạch ra đĩa nhạc của ban nhạc chúng tôi cũng cứ thế chìm xuồng. (nghĩa bóng)",
+     "py": "Bìyè yǐhòu, dàjiā gèbèn-dōngxī, wǒmen yuèduì chū chàngpiàn de jìhuà yě jiù wújí-érzhōng."
+    },
+    {
+     "zh": "起初大家热情很高，后来却谁也不再提起，这项计划就这样无疾而终了。",
+     "vn": "Ban đầu ai cũng hăng hái, về sau chẳng ai nhắc tới nữa, thế là kế hoạch này cứ vậy lặng lẽ lụi tàn. (Ôn 起初 — 顶石 Bài 12)",
+     "py": "Qǐchū dàjiā rèqíng hěn gāo, hòulái què shéi yě bú zài tíqǐ, zhè xiàng jìhuà jiù zhèyàng wújí-érzhōng le."
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他得了重病，经过抢救无效，无疾而终。",
+     "why": "无疾 = không bệnh; người mắc bệnh nặng mà mất thì mâu thuẫn. Nói giản dị 经抢救无效去世.",
+     "right": "他得了重病，经抢救无效去世。"
+    },
+    {
+     "wrong": "这个计划被领导无疾而终了。",
+     "why": "无疾而终 là nội động, không dùng với 被; và nghĩa bóng nhấn “không có tác động bên ngoài”. Bị cấp trên cho dừng → 被叫停.",
+     "right": "这个计划被领导叫停了。"
+    }
+   ]
+  },
+  {
+   "point": "求生不得，求死不能",
+   "explain": "Thành ngữ hai vế (qiúshēng bùdé, qiúsǐ bùnéng): 求生 = muốn sống, 求死 = muốn chết; 不得 / 不能 = không được, không thể. Sách giải thích: 想死死不了，想活活不了，形容处境十分艰难 (muốn chết chết không được, muốn sống sống không nổi — tả hoàn cảnh cực kỳ khốn khổ). Tiếng Việt có cách nói tương ứng rất sát: “sống dở chết dở”, “sống không được mà chết cũng chẳng xong”. Dùng cho: người bệnh nặng kéo dài trong đau đớn (như trong thư của Quỳnh Dao: không muốn thành ông bà già nằm liệt giường “求生不得，求死不能”); người lâm vào cảnh tuyệt vọng; và nghĩa mở rộng cho doanh nghiệp, tổ chức kẹt trong thế bế tắc (ví dụ 3 của sách). Vị trí: làm vị ngữ (我求生不得，求死不能), làm định ngữ — thường đặt trong ngoặc kép — trước 境地 / 困境 / 状态, làm bổ ngữ sau 折磨得. Thứ tự hai vế cố định: 求生 đi với 不得, 求死 đi với 不能. Phân biệt với các thành ngữ cùng bài: 生不如死 = sống còn khổ hơn chết (một nhận định so sánh); 痛不欲生 = đau đớn/đau buồn đến mức không muốn sống (thiên về cảm xúc); 求生不得，求死不能 nhấn sự BẾ TẮC, không lối thoát theo cả hai hướng. Nhẹ hơn một bậc là 苦不堪言 (khổ không kể xiết — 顶石 Bài 23). Lỗi hay gặp: dùng cường điệu cho chuyện vặt (bài tập nhiều, kẹt xe) — với chủ đề sinh tử như bài này, nói vậy vừa sai sắc thái vừa thiếu tế nhị.",
+   "rule": "“<strong style=\"color:var(--sky-d)\">求生不得，求死不能</strong>”的 + 境地 / 困境 · 被……折磨得<strong style=\"color:var(--sky-d)\">求生不得，求死不能</strong>",
+   "examples": [
+    {
+     "zh": "你们无论多么不舍，不论面对什么压力，都不能勉强留住我的躯壳，让我变成“求生不得，求死不能”的卧床老人！",
+     "vn": "Các con dù có lưu luyến đến đâu, dù đối mặt với áp lực gì, cũng không được cố níu giữ cái thân xác của mẹ, để mẹ biến thành bà già nằm liệt giường “sống dở chết dở”!",
+     "py": "Nǐmen wúlùn duōme bù shě, búlùn miànduì shénme yālì, dōu bù néng miǎnqiǎng liúzhù wǒ de qūqiào, ràng wǒ biànchéng “qiúshēng bùdé, qiúsǐ bùnéng” de wòchuáng lǎorén!"
+    },
+    {
+     "zh": "黑暗将我吞噬，只剩下无尽的恐惧，我求生不得，求死不能。",
+     "vn": "Bóng tối nuốt chửng lấy tôi, chỉ còn lại nỗi sợ hãi vô tận; tôi sống không được mà chết cũng chẳng xong.",
+     "py": "Hēi'àn jiāng wǒ tūnshì, zhǐ shèng xià wújìn de kǒngjù, wǒ qiúshēng bùdé, qiúsǐ bùnéng."
+    },
+    {
+     "zh": "公司资金链断了，又欠了一屁股债，处于“求生不得，求死不能”的困境。",
+     "vn": "Dòng vốn của công ty bị đứt, lại nợ nần chồng chất, rơi vào thế khó “sống dở chết dở”. (nghĩa mở rộng)",
+     "py": "Gōngsī zījīnliàn duàn le, yòu qiàn le yí pìgu zhài, chǔyú “qiúshēng bùdé, qiúsǐ bùnéng” de kùnjìng."
+    },
+    {
+     "zh": "如果一味地延长痛苦的治疗，长此以往，病人只会陷入求生不得，求死不能的境地。",
+     "vn": "Nếu cứ một mực kéo dài những đợt điều trị đau đớn, lâu dần người bệnh chỉ rơi vào cảnh sống dở chết dở. (Ôn 长此以往 — 顶石 Bài 18)",
+     "py": "Rúguǒ yíwèi de yáncháng tòngkǔ de zhìliáo, chángcǐ-yǐwǎng, bìngrén zhǐ huì xiànrù qiúshēng bùdé, qiúsǐ bùnéng de jìngdì."
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "今天的作业太多了，我真是求生不得，求死不能。",
+     "why": "Thành ngữ rất nặng, nói về hoàn cảnh sinh tử, bế tắc thật sự; chuyện vặt mà dùng là cường điệu, thiếu tế nhị. Bận rối lên → 忙得焦头烂额 (顶石 Bài 18).",
+     "right": "今天的作业太多了，我忙得焦头烂额。"
+    },
+    {
+     "wrong": "他躺在病床上，求生不能，求死不得。",
+     "why": "Đảo thứ tự hai vế. Thành ngữ cố định: 求生不得，求死不能.",
+     "right": "他躺在病床上，求生不得，求死不能。"
+    }
+   ]
+  },
+  {
+   "point": "痛不欲生",
+   "explain": "Thành ngữ (tòngbùyùshēng), Hán Việt “thống bất dục sinh”: 痛 = đau, 欲 = muốn (như 欲望), 生 = sống → đau đến mức không muốn sống nữa. Sách giải thích: 悲痛得不想活下去，形容悲伤到极点 (đau buồn đến mức không muốn sống, tả nỗi đau thương lên đến tột cùng). Trong thực tế, thành ngữ dùng cho cả nỗi đau TINH THẦN (mất người thân, thất tình — ví dụ 3) lẫn nỗi đau THỂ XÁC dữ dội (ví dụ 2: đau họng ba tháng; bài khoá: 有的病人痛不欲生 — người bệnh đau đớn tột cùng). Tiếng Việt không dùng “thống bất dục sinh”; dịch “đau đớn tột cùng”, “đau không muốn sống”, “đau đứt ruột” (với nỗi mất mát). Vị trí: vị ngữ (他痛不欲生), bổ ngữ sau 得 (疼得痛不欲生, 折磨得痛不欲生), định ngữ (痛不欲生的感觉). Vì đã là mức cực điểm nên KHÔNG thêm 很 / 非常 / 十分. Phân biệt: 悲痛欲绝 = đau buồn muốn đứt hơi (chỉ dùng cho tang thương, tinh thần); 生不如死 = sống còn khổ hơn chết (đánh giá hoàn cảnh, thường kéo dài); 求生不得，求死不能 = bế tắc cả hai đường. Lỗi hay gặp của học sinh Việt: dùng với niềm vui (vì nhầm 痛 với “thống khoái” 痛快!) — 痛快 = sảng khoái, còn 痛不欲生 hoàn toàn là đau khổ.",
+   "rule": "（人）+ <strong style=\"color:var(--sky-d)\">痛不欲生</strong> · V得 / 折磨得 + <strong style=\"color:var(--sky-d)\">痛不欲生</strong> · <strong style=\"color:var(--sky-d)\">痛不欲生</strong>的 + N",
+   "examples": [
+    {
+     "zh": "有的病人痛不欲生，希望早日回家，但家属坚持抢救到底。",
+     "vn": "Có người bệnh đau đớn tột cùng, mong được sớm về nhà, nhưng người nhà vẫn khăng khăng cấp cứu đến cùng.",
+     "py": "Yǒude bìngrén tòngbùyùshēng, xīwàng zǎorì huíjiā, dàn jiāshǔ jiānchí qiǎngjiù dàodǐ."
+    },
+    {
+     "zh": "本人曾喉疼达三月之久，痛不欲生，后经名医诊断，吃了些药，才慢慢恢复了。",
+     "vn": "Bản thân tôi từng bị đau họng suốt ba tháng trời, đau đến không muốn sống, sau được danh y chẩn đoán, uống ít thuốc mới dần dần khỏi.",
+     "py": "Běnrén céng hóuténg dá sān yuè zhī jiǔ, tòngbùyùshēng, hòu jīng míngyī zhěnduàn, chī le xiē yào, cái mànmàn huīfù le."
+    },
+    {
+     "zh": "那些曾经失恋后痛不欲生的人，后来怎样了？",
+     "vn": "Những người từng đau khổ đến không thiết sống sau khi thất tình, về sau ra sao rồi?",
+     "py": "Nàxiē céngjīng shīliàn hòu tòngbùyùshēng de rén, hòulái zěnyàng le?"
+    },
+    {
+     "zh": "得知母亲病逝的消息，他一时间痛不欲生，好几天吃不下一口饭。",
+     "vn": "Nhận tin mẹ mất vì bệnh, trong phút chốc anh ấy đau đớn tột cùng, mấy ngày liền không nuốt nổi một miếng cơm. (Ôn 一时间 — 顶石 Bài 15)",
+     "py": "Dézhī mǔqīn bìngshì de xiāoxi, tā yìshíjiān tòngbùyùshēng, hǎojǐ tiān chī bu xià yì kǒu fàn."
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "听到被录取的好消息，她痛不欲生。",
+     "why": "痛不欲生 chỉ nỗi đau tột cùng; tin vui phải dùng 喜出望外 (mừng quá đỗi). Đừng nhầm với 痛快 (sảng khoái).",
+     "right": "听到被录取的好消息，她喜出望外。"
+    },
+    {
+     "wrong": "亲人去世后，他非常痛不欲生。",
+     "why": "Thành ngữ đã ở mức cực điểm, không thêm phó từ mức độ 非常 / 很.",
+     "right": "亲人去世后，他痛不欲生，整夜无法入睡。"
+    }
+   ]
+  },
+  {
+   "point": "救死扶伤",
+   "explain": "Thành ngữ (jiùsǐ-fúshāng), Hán Việt “cứu tử phù thương” — tiếng Việt cũng dùng y nguyên cụm này khi nói về ngành y (“tinh thần cứu tử phù thương”, “lương y cứu tử phù thương”), nên rất dễ nhớ. Sách giải thích: 扶：扶助，照料 (扶 = giúp đỡ, chăm sóc). 抢救生命垂危的人，照顾受伤的人 (cấp cứu người đang nguy kịch, chăm sóc người bị thương). 现形容医务工作者全心全意为人民服务的精神 (nay dùng để ca ngợi tinh thần hết lòng phục vụ nhân dân của nhân viên y tế). Sắc thái trang trọng, tích cực, gần như chỉ dùng cho ngành y, quân y, cứu hộ. Kết hợp hay gặp: 视救死扶伤为天职 (bài khoá — ôn 视……为 của bài này và 把……视为, 顶石 Bài 7), 以救死扶伤为己任, 救死扶伤的精神 / 使命, 践行救死扶伤的誓言. Thành ngữ KHÔNG mang tân ngữ (救死扶伤了很多病人 ✗ → 救治了很多病人). Phân biệt: 治病救人 = chữa bệnh cứu người (cũng nói ngành y, khẩu ngữ hơn; trong văn chính luận còn có nghĩa bóng “giúp người sửa sai”). Trong bài khoá, tác giả đặt 救死扶伤 cạnh 孝道 để chỉ ra: cả bác sĩ lẫn con cái đều có lý do chính đáng để cứu chữa đến cùng, nhưng cả hai “đều đã xem nhẹ quyền tự quyết của người bệnh” — một cách lập luận công bằng, không phủ nhận thiên chức của bác sĩ.",
+   "rule": "视 / 以 + <strong style=\"color:var(--sky-d)\">救死扶伤</strong> + 为天职 / 为己任 · <strong style=\"color:var(--sky-d)\">救死扶伤</strong>的 + 精神 / 使命",
+   "examples": [
+    {
+     "zh": "子女视抢救生命为“孝道”，医生视救死扶伤为天职。",
+     "py": "Zǐnǚ shì qiǎngjiù shēngmìng wéi “xiàodào”, yīshēng shì jiùsǐ-fúshāng wéi tiānzhí.",
+     "vn": "Con cái coi việc cấp cứu giữ lấy sự sống là “đạo hiếu”, bác sĩ coi cứu tử phù thương là thiên chức."
+    },
+    {
+     "zh": "医生，被人们誉为“白衣天使”，他们的职业是救死扶伤、治病救人。",
+     "vn": "Bác sĩ được người ta ca ngợi là “thiên thần áo trắng”, nghề của họ là cứu người nguy kịch, chữa bệnh cứu người.",
+     "py": "Yīshēng, bèi rénmen yùwéi “báiyī tiānshǐ”, tāmen de zhíyè shì jiùsǐ-fúshāng, zhìbìng jiùrén."
+    },
+    {
+     "zh": "1941年毛泽东在延安为中国医科大学的毕业生题词：“救死扶伤，实行革命的人道主义。”",
+     "vn": "Năm 1941, tại Diên An, Mao Trạch Đông đề từ tặng sinh viên tốt nghiệp Đại học Y khoa Trung Quốc: “Cứu tử phù thương, thực hành chủ nghĩa nhân đạo cách mạng.”",
+     "py": "1941 nián Máo Zédōng zài Yán'ān wèi Zhōngguó Yīkē Dàxué de bìyèshēng tící: “jiùsǐ-fúshāng, shíxíng gémìng de réndào zhǔyì.”"
+    },
+    {
+     "zh": "疫情期间，无数医护人员夜以继日地坚守岗位，用行动诠释了救死扶伤的精神。",
+     "vn": "Trong thời gian dịch bệnh, vô số y bác sĩ ngày đêm bám trụ vị trí, dùng hành động để thể hiện tinh thần cứu tử phù thương. (Ôn 夜以继日 — 顶石 Bài 16)",
+     "py": "Yìqíng qījiān, wúshù yīhù rényuán yèyǐjìrì de jiānshǒu gǎngwèi, yòng xíngdòng quánshì le jiùsǐ-fúshāng de jīngshén."
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他当了一辈子老师，一直在救死扶伤。",
+     "why": "救死扶伤 gần như chỉ dùng cho ngành y, cứu hộ. Nghề giáo → 教书育人.",
+     "right": "他当了一辈子老师，一直在教书育人。"
+    },
+    {
+     "wrong": "这位医生救死扶伤了一个车祸伤员。",
+     "why": "Thành ngữ không mang tân ngữ, không thêm 了 + tân ngữ. Cứu một người cụ thể → 抢救 / 救治.",
+     "right": "这位医生抢救了一个车祸伤员。"
+    }
+   ]
+  },
+  {
+   "point": "生不如死",
+   "explain": "Thành ngữ (shēngbùrúsǐ), Hán Việt “sinh bất như tử”: 生 = sống, 不如 = không bằng, 死 = chết. Sách giải thích: 活着还不如死去。指人的处境十分恶劣 (sống còn không bằng chết — chỉ hoàn cảnh cực kỳ tồi tệ, khổ sở). Tiếng Việt có câu tương ứng y hệt: “sống không bằng chết”. Đây là một NHẬN ĐỊNH so sánh về chất lượng sự sống, thường dùng cho bệnh tật kéo dài, cảnh tù đày, nợ nần, chiến tranh. Vị trí: định ngữ (生不如死的治疗 — bài khoá về Ba Kim; 生不如死的折磨), vị ngữ / tân ngữ của 觉得 (他觉得这样活着，生不如死), bổ ngữ sau 折磨得. Không thêm 很 / 非常. Bài khoá dùng câu này để nói về Ba Kim: sáu năm thở máy trên giường bệnh, “sống lâu với tôi là một sự hành hạ” — đó chính là kiểu “điều trị sống không bằng chết” mà tác giả phản đối. Phân biệt: 痛不欲生 thiên về cảm xúc đau đớn tột độ (thường nhất thời); 求生不得，求死不能 nhấn sự bế tắc; 生不如死 là đánh giá cả một hoàn cảnh sống. BẪY cho người Việt: đừng nhầm với “thà chết còn hơn” — ý chí thà chết chứ không khuất phục là 宁死不屈, còn 生不如死 nói về nỗi khổ, không nói về khí phách.",
+   "rule": "<strong style=\"color:var(--sky-d)\">生不如死</strong>的 + 折磨 / 日子 · 觉得（这样活着）<strong style=\"color:var(--sky-d)\">生不如死</strong> · 被……折磨得<strong style=\"color:var(--sky-d)\">生不如死</strong>",
+   "examples": [
+    {
+     "zh": "巴金想放弃这种生不如死的治疗，可是他没有选择的权利。",
+     "vn": "Ba Kim muốn từ bỏ kiểu điều trị sống không bằng chết này, nhưng ông không có quyền lựa chọn.",
+     "py": "Bā Jīn xiǎng fàngqì zhè zhǒng shēngbùrúsǐ de zhìliáo, kěshì tā méiyǒu xuǎnzé de quánlì."
+    },
+    {
+     "zh": "人可以无奈地接受死亡，但很难承受生不如死的折磨！",
+     "vn": "Con người có thể bất lực mà chấp nhận cái chết, nhưng rất khó chịu đựng sự hành hạ sống không bằng chết!",
+     "py": "Rén kěyǐ wúnài de jiēshòu sǐwáng, dàn hěn nán chéngshòu shēngbùrúsǐ de zhémó!"
+    },
+    {
+     "zh": "公司破产后，面对高额的债务，他觉得这样活着，生不如死。",
+     "vn": "Sau khi công ty phá sản, đối mặt với khoản nợ khổng lồ, anh ta thấy sống thế này chẳng khác gì sống không bằng chết.",
+     "py": "Gōngsī pòchǎn hòu, miànduì gāo'é de zhàiwù, tā juéde zhèyàng huó zhe, shēngbùrúsǐ."
+    },
+    {
+     "zh": "有些家属以为坚持抢救就是孝顺，殊不知这可能让病人承受生不如死的痛苦。",
+     "vn": "Có những người nhà tưởng rằng cứ cấp cứu đến cùng là hiếu thảo, nào ngờ điều đó có thể khiến người bệnh chịu nỗi đau sống không bằng chết. (Ôn 殊不知 — 顶石 Bài 10)",
+     "py": "Yǒuxiē jiāshǔ yǐwéi jiānchí qiǎngjiù jiùshì xiàoshùn, shūbùzhī zhè kěnéng ràng bìngrén chéngshòu shēngbùrúsǐ de tòngkǔ."
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "那段日子，他觉得非常生不如死。",
+     "why": "Thành ngữ đã ở mức cực điểm, không thêm 非常 / 很.",
+     "right": "那段日子，他觉得自己生不如死。"
+    },
+    {
+     "wrong": "战士们生不如死，绝不投降。",
+     "why": "Bẫy Hán Việt: “thà chết chứ không đầu hàng” là 宁死不屈; 生不如死 nói nỗi khổ “sống không bằng chết”, không nói khí phách.",
+     "right": "战士们宁死不屈，绝不投降。"
+    }
+   ]
+  }
+ ]
+}

@@ -102,9 +102,9 @@ const APP_DATA = {
       id: 'dingshi',
       name: '顶石中文 · Cao cấp',
       subtitle: 'Capstone Chinese · 高级汉语综合教程',
-      description: 'Giáo trình cao cấp 顶石中文 (ĐH Nam Kinh): 8 chủ đề giáo dục, xã hội, môi trường, công nghệ, gia đình, công sở, kinh tế, pháp luật · 24 bài đọc dạng báo chí, nghị luận.',
+      description: 'Giáo trình cao cấp 顶石中文 (ĐH Nam Kinh): 8 chủ đề giáo dục, thời đại, bảo vệ môi trường, công nghệ, gia đình, công sở, kinh tế, pháp luật · 24 bài đọc dạng báo chí, nghị luận.',
       totalLessons: 24,
-      totalVocab: 1000,
+      totalVocab: 1079,
       color: 'purple'
     },
     {
@@ -3029,6 +3029,42 @@ const APP_DATA = {
         dialogueCount: 1,
         grammarCount: 19,
         fullPageUrl: '/lessons/dingshi-bai-21.html'
+      },
+      {
+        id: 'dingshi-l22',
+        number: 22,
+        title: '“Ông lớn Tin nóng” ra toà với “chú Quẩy nhỏ”',
+        titleHanzi: '“大头条”对簿“小油条”',
+        titlePinyin: '“Dà tóutiáo” duìbù “xiǎo yóutiáo”',
+        topic: '第8单元 法律篇 · Pháp luật',
+        vocabCount: 50,
+        dialogueCount: 1,
+        grammarCount: 23,
+        fullPageUrl: '/lessons/dingshi-bai-22.html'
+      },
+      {
+        id: 'dingshi-l23',
+        number: 23,
+        title: 'Qualcomm: “giang sơn” giành được nhờ kiện tụng',
+        titleHanzi: '高通：打官司打出的“江山”',
+        titlePinyin: 'Gāotōng: dǎguānsī dǎ chū de “jiāngshān”',
+        topic: '第8单元 法律篇 · Pháp luật',
+        vocabCount: 50,
+        dialogueCount: 1,
+        grammarCount: 27,
+        fullPageUrl: '/lessons/dingshi-bai-23.html'
+      },
+      {
+        id: 'dingshi-l24',
+        number: 24,
+        title: 'Được ra đi thanh thản cũng là một quyền',
+        titleHanzi: '善终也是一种权利',
+        titlePinyin: 'Shànzhōng yě shì yì zhǒng quánlì',
+        topic: '第8单元 法律篇 · Pháp luật',
+        vocabCount: 44,
+        dialogueCount: 1,
+        grammarCount: 13,
+        fullPageUrl: '/lessons/dingshi-bai-24.html'
       }
     ],
     yct: [

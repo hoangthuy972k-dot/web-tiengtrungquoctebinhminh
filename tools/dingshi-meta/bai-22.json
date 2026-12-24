@@ -1,0 +1,907 @@
+{
+ "zh": "“大头条”对簿“小油条”",
+ "py": "“Dà tóutiáo” duìbù “xiǎo yóutiáo”",
+ "vn": "“Ông lớn Tin nóng” ra toà với “chú Quẩy nhỏ”",
+ "topic": "第8单元 法律篇 · Pháp luật",
+ "vocabCount": 50,
+ "synonymCount": 3,
+ "grammar": [
+  {
+   "point": "……酷似……",
+   "explain": "Sách: 非常像 — rất giống. 酷似 là động từ văn viết: 酷 = 极 (cực kỳ — nghĩa cổ, như 酷爱, 酷热), 似 = 像. Cấu trúc: A + 酷似 + B — tân ngữ đứng ngay sau, KHÔNG cần 和 / 跟 / 于. Thường nói về ngoại hình, hình dạng, phong cách: 外形酷似, 长相酷似, 形状酷似 (ví dụ 2 của sách: nhà triển lãm Trung Quốc ở Expo Thượng Hải 2010 có hình dạng giống hệt một chiếc mũ cổ nên được đặt tên “东方之冠” — Vương miện phương Đông). Khi nói hai bên giống nhau, có thể đặt cả hai làm chủ ngữ: 这对双胞胎长相酷似. Vì 酷 đã mang nghĩa “cực kỳ”, KHÔNG thêm 很 / 非常 phía trước (×很酷似); muốn nhấn mạnh thì đổi sang khẩu ngữ: 像极了, 一模一样. Gần nghĩa: 神似 (giống về thần thái — ví dụ 3 dùng cả hai: ngoại hình 酷似, thần thái 神似), 类似 (tương tự — mức độ yếu hơn nhiều, thường nói sự việc: 类似的问题). Tiếng Việt: “giống hệt”, “giống y đúc”, “giống như đúc”. Lưu ý người Việt: 酷 ở đây không phải “ngầu” (酷 = cool trong khẩu ngữ hiện đại).",
+   "rule": "A + <strong style=\"color:var(--sky-d)\">酷似</strong> + B　|　外形 / 长相 / 形状 + <strong style=\"color:var(--sky-d)\">酷似</strong> + N　|　（không dùng ×很酷似）",
+   "examples": [
+    {
+     "zh": "“今日油条”早餐店的火爆，起因是这家店从商标到海报，都酷似手机资讯软件“《今日头条》”。",
+     "py": "“Jīnrì Yóutiáo” zǎocān diàn de huǒbào, qǐyīn shì zhè jiā diàn cóng shāngbiāo dào hǎibào, dōu kùsì shǒujī zīxùn ruǎnjiàn “«Jīnrì Tóutiáo»”.",
+     "vn": "Tiệm ăn sáng “今日油条” nổi rần rần là vì từ nhãn hiệu đến áp phích đều giống hệt ứng dụng tin tức “《今日头条》”."
+    },
+    {
+     "zh": "在2010上海世博会中，各国展馆精彩亮相，中国馆的主题是“城市发展中的中华智慧”，由于形状酷似一顶古帽，因此被命名为“东方之冠”。",
+     "py": "Zài 2010 Shànghǎi Shìbóhuì zhōng, gèguó zhǎnguǎn jīngcǎi liàngxiàng, Zhōngguó guǎn de zhǔtí shì “chéngshì fāzhǎn zhōng de Zhōnghuá zhìhuì”, yóuyú xíngzhuàng kùsì yì dǐng gǔ mào, yīncǐ bèi mìngmíng wéi “Dōngfāng zhī Guān”.",
+     "vn": "Tại Expo Thượng Hải 2010, nhà triển lãm các nước lần lượt ra mắt ấn tượng; chủ đề của nhà triển lãm Trung Quốc là “Trí tuệ Trung Hoa trong phát triển đô thị”, vì hình dạng giống hệt một chiếc mũ cổ nên được đặt tên là “Vương miện phương Đông”."
+    },
+    {
+     "zh": "刘钊，外形酷似香港著名演员周润发，加上神态举止也有几分神似，圈里人都称他为“发哥”。",
+     "py": "Liú Zhāo, wàixíng kùsì Xiānggǎng zhùmíng yǎnyuán Zhōu Rùnfā, jiāshang shéntài jǔzhǐ yě yǒu jǐ fēn shénsì, quānlǐ rén dōu chēng tā wéi “Fā gē”.",
+     "vn": "Lưu Chiêu có ngoại hình giống y đúc nam diễn viên nổi tiếng Hồng Kông Châu Nhuận Phát, cộng thêm thần thái cử chỉ cũng có mấy phần giống, nên người trong giới đều gọi anh là “anh Phát”."
+    },
+    {
+     "zh": "这对双胞胎长相酷似，连他们的父母偶尔也会认错，更不用说老师了。",
+     "py": "Zhè duì shuāngbāotāi zhǎngxiàng kùsì, lián tāmen de fùmǔ ǒu'ěr yě huì rèncuò, gèng búyòng shuō lǎoshī le.",
+     "vn": "Cặp song sinh này giống nhau như đúc, đến bố mẹ chúng thỉnh thoảng còn nhận nhầm, huống chi là thầy cô. (Ôn 连……也……，更不用说…… — 顶石 Bài 5)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "这两个商标很酷似。",
+     "why": "酷 đã mang nghĩa “cực kỳ”, không thêm 很; và 酷似 cần tân ngữ hoặc chủ ngữ kép kèm 长相 / 外形.",
+     "right": "这个商标酷似那个商标。 / 这两个商标像极了。"
+    },
+    {
+     "wrong": "他的声音酷似和他哥哥。",
+     "why": "酷似 nhận tân ngữ trực tiếp, không cần 和 / 跟.",
+     "right": "他的声音酷似他哥哥。"
+    }
+   ]
+  },
+  {
+   "point": "直呼……",
+   "explain": "Sách: 直接地说出来 — nói thẳng ra (bật ra thành lời). 直 = thẳng, ngay; 呼 = kêu, hô. 直呼 + nội dung lời nói (thường là lời cảm thán, đặt sau dấu hai chấm hoặc trong ngoặc kép) diễn tả phản ứng tự phát, tức thì trước một điều gây ấn tượng mạnh: 直呼过瘾 (kêu đã quá), 直呼“太难了”, 直呼：完了完了！ Rất hay gặp trong tin tức mạng với chủ ngữ 网友 / 观众 / 游客 và trong khung 让人 / 令人 + 直呼: 这扑面而来的熟悉感让人直呼：…… (khiến người ta phải thốt lên). Khác 直说 (nói thẳng, nói thật — nhấn sự thẳng thắn): 直呼 nhấn sự “buột miệng”, cảm xúc. Nghĩa cũ khác: 直呼其名 = gọi thẳng tên (với người trên là thiếu lễ phép). Tiếng Việt: “thốt lên”, “kêu trời”, “buột miệng”, “phải kêu lên rằng”. Lưu ý: bảng từ của sách ghi 直呼 là 形, nhưng cả lời giải nghĩa lẫn ví dụ đều là cách dùng động từ — học sinh cứ dùng như động từ.",
+   "rule": "S（网友 / 观众）+ <strong style=\"color:var(--sky-d)\">直呼</strong> + “lời cảm thán”　|　让人 / 令人 + <strong style=\"color:var(--sky-d)\">直呼</strong>：……　|　<strong style=\"color:var(--sky-d)\">直呼</strong>过瘾",
+   "examples": [
+    {
+     "zh": "这扑面而来的熟悉感让人直呼：不管口号还是菜单设计都有一股浓浓的“头条味儿”。",
+     "py": "Zhè pūmiàn'érlái de shúxīgǎn ràng rén zhíhū: bùguǎn kǒuhào háishi càidān shèjì dōu yǒu yì gǔ nóngnóng de “tóutiáo wèir”.",
+     "vn": "Cảm giác quen thuộc ập thẳng vào mặt ấy khiến người ta phải thốt lên: từ khẩu hiệu đến thiết kế thực đơn đều nồng nặc “mùi Toutiao”."
+    },
+    {
+     "zh": "看完这电影，他直呼过瘾，还想再看一遍。",
+     "py": "Kànwán zhè diànyǐng, tā zhíhū guòyǐn, hái xiǎng zài kàn yí biàn.",
+     "vn": "Xem xong bộ phim, anh ấy kêu đã quá, còn muốn xem thêm lần nữa."
+    },
+    {
+     "zh": "他走出考场，直呼：“完了完了，今天的考试难死了，鬼才能过呢！”",
+     "py": "Tā zǒuchū kǎochǎng, zhíhū: “wán le wán le, jīntiān de kǎoshì nán sǐ le, guǐ cái néng guò ne!”",
+     "vn": "Bước ra khỏi phòng thi, cậu ấy kêu lên: “Toi rồi toi rồi, đề hôm nay khó chết đi được, ma mới qua nổi!”"
+    },
+    {
+     "zh": "看到账单上的数字，不少游客直呼“被宰了”，可这家店的价格早已明码标价。",
+     "py": "Kàndào zhàngdān shàng de shùzì, bùshǎo yóukè zhíhū “bèi zǎi le”, kě zhè jiā diàn de jiàgé zǎoyǐ míngmǎ-biāojià.",
+     "vn": "Thấy con số trên hoá đơn, không ít du khách kêu lên “bị chặt chém rồi”, nhưng giá của quán này vốn đã niêm yết rõ ràng. (Ôn 明码标价 — 顶石 Bài 15)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他直呼了一个很长的故事。",
+     "why": "直呼 dùng cho lời cảm thán ngắn, bật ra tức thì; kể chuyện dài dùng 讲 / 说.",
+     "right": "他讲了一个很长的故事，听完大家直呼精彩。"
+    },
+    {
+     "wrong": "网友们直呼对这个结果很不满意的。",
+     "why": "Sau 直呼 là lời nói trực tiếp (thường trong ngoặc kép / sau dấu hai chấm), không phải mệnh đề trần thuật kèm 的.",
+     "right": "网友们直呼：“这个结果太让人失望了！”"
+    }
+   ]
+  },
+  {
+   "point": "任……也",
+   "explain": "Sách: 表示条件不同，但结果相同 — điều kiện khác nhau nhưng kết quả như nhau. 任 ở đây là liên từ = 不论 / 无论 (bảng từ: 任 — 不论；无论). Khung: 任 + đại từ nghi vấn (谁 / 什么 / 怎么 / 多么…) hoặc 任 + chủ ngữ + 怎么 / 再…… + 也 / 都 + kết quả (thường là phủ định hoặc khẳng định dứt khoát). Ba dạng hay gặp: (1) 任谁也……: bất kể ai cũng … (任谁也不会这么明目张胆 — ai cũng không dám trắng trợn đến thế); (2) 任 + 你 / 他 + 怎么 + V + 也……: dù anh có … thế nào cũng … (任你们怎么说，我也不会改变); (3) 任 + S + 再 + Adj + 也……: dù … đến đâu cũng … So sánh với 无论……都 (顶石 Bài 1: 无论如何……都): nghĩa gần như nhau, nhưng 任……也 ngắn gọn, giọng mạnh, quả quyết hơn, mang chút khẩu ngữ; 无论 trang trọng và dùng được với cặp lựa chọn (无论A还是B) — 任 thì không (×任大还是小). Đừng nhầm với động từ 任 (mặc cho): 任人宰割 (顶石 Bài 10), 任其发展 — ở đó 任 + người + động từ, không có 也. Tiếng Việt: “bất kể ai cũng…”, “ai … cũng …”, “dù … cũng …”.",
+   "rule": "<strong style=\"color:var(--sky-d)\">任</strong> + 谁 / 什么 / 怎么 + <strong style=\"color:var(--sky-d)\">也</strong> / 都 + V　|　<strong style=\"color:var(--sky-d)\">任</strong> + S + 怎么 / 再…… + <strong style=\"color:var(--sky-d)\">也</strong> + V",
+   "examples": [
+    {
+     "zh": "《今日头条》早已声名在外，任谁也不会这么明目张胆地模仿和盗版。",
+     "py": "«Jīnrì Tóutiáo» zǎoyǐ shēngmíng-zàiwài, rèn shéi yě bú huì zhème míngmù-zhāngdǎn de mófǎng hé dàobǎn.",
+     "vn": "《今日头条》 đã nổi tiếng từ lâu, bất kể là ai cũng không dám nhái và sao chép trắng trợn đến thế."
+    },
+    {
+     "zh": "这是不可抗力的天灾，任谁也无可奈何啊！",
+     "py": "Zhè shì bùkěkànglì de tiānzāi, rèn shéi yě wúkěnàihé a!",
+     "vn": "Đây là thiên tai bất khả kháng, ai cũng đành bó tay thôi!"
+    },
+    {
+     "zh": "任你们怎么说，我也不会改变自己的想法。",
+     "py": "Rèn nǐmen zěnme shuō, wǒ yě bú huì gǎibiàn zìjǐ de xiǎngfǎ.",
+     "vn": "Dù các người nói thế nào, tôi cũng sẽ không thay đổi suy nghĩ của mình."
+    },
+    {
+     "zh": "这份合同写得清清楚楚，任对方再会狡辩，也逃不掉违约的责任。",
+     "py": "Zhè fèn hétong xiě de qīngqīng-chǔchǔ, rèn duìfāng zài huì jiǎobiàn, yě táo bu diào wéiyuē de zérèn.",
+     "vn": "Hợp đồng này viết rõ rành rành, dù bên kia có giỏi nguỵ biện đến đâu cũng không thoát được trách nhiệm vi phạm hợp đồng. (Ôn 有案可稽 — 顶石 Bài 19: chứng cứ có sẵn)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "任大还是小，我都要。",
+     "why": "任 không dùng với cặp lựa chọn “A还是B”; dạng này dùng 无论 / 不管.",
+     "right": "无论大还是小，我都要。"
+    },
+    {
+     "wrong": "任谁不会相信这种话。",
+     "why": "Sau 任谁 phải có 也 / 都 hô ứng.",
+     "right": "任谁也不会相信这种话。"
+    }
+   ]
+  },
+  {
+   "point": "揣着明白装糊涂",
+   "explain": "Sách: 指心里明白，表面上装糊涂 — trong lòng hiểu rõ mà ngoài mặt giả vờ hồ đồ. Đây là một quán ngữ khẩu ngữ (惯用语) cấu tạo theo lối “ôm cái hiểu trong bụng” (揣 chuāi = giấu trong người, nhét trong áo — 揣在怀里) mà “đóng vai kẻ hồ đồ” (装 = giả vờ, 糊涂 hútu = lơ mơ, hồ đồ). Thường làm vị ngữ, chủ ngữ là người né tránh trách nhiệm, né câu hỏi khó; mang nghĩa chê. Trong bài: người phụ trách 今日油条 biết rõ tên mình nhái Toutiao mà vẫn “ngây thơ” nói không biết chữ nào không được dùng. Dạng phủ định khuyên răn: 别 / 不要揣着明白装糊涂. Đối lập (ít gặp, đùa): 揣着糊涂装明白 — không hiểu mà làm như hiểu. Gần nghĩa: 装聋作哑 (顶石 Bài 13 — giả câm giả điếc, nhấn việc làm ngơ), 明知故问 (biết rồi còn hỏi), 一问三不知 (hỏi gì cũng nói không biết — ví dụ 2 của sách dùng kèm). Tiếng Việt: “biết mà làm như không biết”, “giả ngây giả ngô”, “giả nai”. Lưu ý phát âm: 揣 đọc chuāi (không đọc chuǎi — chuǎi là “đoán” trong 揣测, 揣摩).",
+   "rule": "S + <strong style=\"color:var(--sky-d)\">揣着明白装糊涂</strong>　|　别 / 不要 + <strong style=\"color:var(--sky-d)\">揣着明白装糊涂</strong>",
+   "examples": [
+    {
+     "zh": "网友对于这种“抱大腿”行为也发出质疑，对此今日油条相关负责人揣着明白装糊涂，直言自己不知道哪个字不能用。",
+     "py": "Wǎngyǒu duìyú zhè zhǒng “bào dàtuǐ” xíngwéi yě fāchū zhìyí, duì cǐ Jīnrì Yóutiáo xiāngguān fùzérén chuāizhe míngbai zhuāng hútu, zhíyán zìjǐ bù zhīdao nǎge zì bù néng yòng.",
+     "vn": "Cư dân mạng cũng đặt dấu hỏi về hành vi “bám đùi” này; người phụ trách của 今日油条 thì biết mà giả vờ ngây ngô, nói thẳng rằng mình không biết chữ nào không được dùng."
+    },
+    {
+     "zh": "他什么事都知道，却揣着明白装糊涂，一问三不知。",
+     "py": "Tā shénme shì dōu zhīdao, què chuāizhe míngbai zhuāng hútu, yí wèn sān bù zhī.",
+     "vn": "Chuyện gì anh ta cũng biết, vậy mà giả ngây giả ngô, hỏi gì cũng bảo không biết."
+    },
+    {
+     "zh": "公司出了这个问题，你应该负主要责任，不要揣着明白装糊涂。",
+     "py": "Gōngsī chū le zhège wèntí, nǐ yīnggāi fù zhǔyào zérèn, búyào chuāizhe míngbai zhuāng hútu.",
+     "vn": "Công ty xảy ra vấn đề này, anh phải chịu trách nhiệm chính, đừng có biết mà làm như không biết."
+    },
+    {
+     "zh": "明知孩子在网上跟陌生人聊天，家长却揣着明白装糊涂，直到出了事才后悔莫及。",
+     "py": "Míng zhī háizi zài wǎngshang gēn mòshēngrén liáotiān, jiāzhǎng què chuāizhe míngbai zhuāng hútu, zhídào chū le shì cái hòuhuǐ-mòjí.",
+     "vn": "Biết rõ con chat với người lạ trên mạng mà bố mẹ vẫn giả vờ không biết, đến lúc xảy ra chuyện mới hối không kịp. (Ôn 熟视无睹 / 装聋作哑 — 顶石 Bài 13: thái độ làm ngơ)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他不知道这件事，所以揣着明白装糊涂。",
+     "why": "揣着明白 = trong lòng BIẾT rõ; người thật sự không biết thì không dùng thành ngữ này.",
+     "right": "他明明知道这件事，却揣着明白装糊涂。"
+    },
+    {
+     "wrong": "你别揣着糊涂装明白了，快说实话！",
+     "why": "Muốn trách người “biết mà giả không biết” thì phải là 揣着明白装糊涂 (thứ tự 明白 → 糊涂).",
+     "right": "你别揣着明白装糊涂了，快说实话！"
+    }
+   ]
+  },
+  {
+   "point": "令……不解",
+   "explain": "Sách: 让……无法理解 — khiến … không thể hiểu được. 令 = 让 / 使 (văn viết), 不解 = 不明白 (từ 20). Khung: [sự việc / hiện tượng] + 令 + người + 不解. Người ở giữa có thể là 人 (令人不解 — chung chung, rất hay gặp), 他 / 大家 / 网友 cụ thể. Có thể chèn phó từ mức độ: 实在令人不解, 简直令人不解, 更令他不解的是…… (điều khiến anh ta khó hiểu hơn nữa là … — dùng để mở ra điểm bất thường tiếp theo). Phần đứng trước thường là một chuyện mâu thuẫn, trái lẽ thường: lương cao mà đi xe cũ nát (ví dụ 2), nói lung tung mà sau đó chẳng có chuyện gì (ví dụ 3). So sánh: 令人费解 (khó lý giải — trang trọng hơn), 百思不得其解 (nghĩ mãi không ra), 莫名其妙 (không hiểu ra sao — 顶石 Bài 1, ví dụ 3 của sách dùng kèm). Cùng họ với các khung 令…… của các bài trước: 令人瞠目结舌 (顶石 Bài 10), 令……听来不免…… (顶石 Bài 14). Tiếng Việt: “khiến … không hiểu nổi”, “thật khó hiểu”.",
+   "rule": "sự việc + <strong style=\"color:var(--sky-d)\">令</strong> + 人 / 某人 + <strong style=\"color:var(--sky-d)\">不解</strong>　|　更<strong style=\"color:var(--sky-d)\">令</strong>人<strong style=\"color:var(--sky-d)\">不解</strong>的是，……",
+   "examples": [
+    {
+     "zh": "大公司《今日头条》起诉卖油条的小公司今日油条，这也令他不解。",
+     "py": "Dà gōngsī «Jīnrì Tóutiáo» qǐsù mài yóutiáo de xiǎo gōngsī Jīnrì Yóutiáo, zhè yě lìng tā bùjiě.",
+     "vn": "Một công ty lớn như 《今日头条》 lại đi kiện một công ty nhỏ bán quẩy như 今日油条, điều này cũng khiến anh ta không hiểu nổi."
+    },
+    {
+     "zh": "他拿着那么高的工资，开着这么破的车，实在是令人不解。",
+     "py": "Tā ná zhe nàme gāo de gōngzī, kāi zhe zhème pò de chē, shízai shì lìng rén bùjiě.",
+     "vn": "Anh ta lĩnh lương cao như vậy mà lại đi chiếc xe cũ nát thế này, thật là khó hiểu."
+    },
+    {
+     "zh": "昨天的会上，他说了很多莫名其妙的话，事后什么事情都没有，简直令人不解。",
+     "py": "Zuótiān de huì shàng, tā shuō le hěn duō mòmíngqímiào de huà, shìhòu shénme shìqing dōu méiyǒu, jiǎnzhí lìng rén bùjiě.",
+     "vn": "Trong cuộc họp hôm qua anh ta nói rất nhiều câu chẳng đâu vào đâu, vậy mà sau đó lại chẳng có chuyện gì, thật không hiểu nổi."
+    },
+    {
+     "zh": "这家店的东西又贵又难吃，却天天排长队，更令人不解的是，排队的大多是年轻人。",
+     "py": "Zhè jiā diàn de dōngxi yòu guì yòu nán chī, què tiāntiān pái chángduì, gèng lìng rén bùjiě de shì, páiduì de dàduō shì niánqīngrén.",
+     "vn": "Đồ ở quán này vừa đắt vừa dở mà ngày nào cũng xếp hàng dài; điều khó hiểu hơn nữa là người xếp hàng phần lớn lại là thanh niên. (Ôn 又……又……; ……却…… chuyển ý)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我令不解他为什么辞职。",
+     "why": "令 là động từ sai khiến: “sự việc + 令 + người + 不解”, người không đứng trước 令.",
+     "right": "他为什么辞职，令我很不解。"
+    },
+    {
+     "wrong": "这个问题很令人不解的。",
+     "why": "Bỏ 的 thừa ở cuối; nếu muốn nhấn mạnh dùng 实在 / 十分.",
+     "right": "这个问题实在令人不解。"
+    }
+   ]
+  },
+  {
+   "point": "……乍听起来……",
+   "explain": "Sách: 突然听起来 — thoạt nghe. 乍 (zhà) = vừa mới, thoạt (乍暖还寒 — vừa ấm lại lạnh); 听起来 = nghe thì. 乍听起来 đặt đầu câu hoặc sau chủ ngữ, nêu ẤN TƯỢNG BAN ĐẦU khi mới nghe một lời nói, một cái tên, một ý tưởng; vế sau thường lật lại bằng 实则 / 实际上 / 然而 / 可是 / 其实 (ấn tượng đầu ≠ sự thật). Cả ba ví dụ của sách đều có cấu trúc lật ngược này: 乍听起来……着实让人佩服。然而…… (bài khoá), 乍听起来好像很厉害，实则经不起仔细推敲, 乍听起来……充满吸引力，实际上只是花言巧语罢了. Đây là “anh em” của 乍一看 (顶石 Bài 15 — thoạt nhìn): 乍一看 dùng cho thứ NHÌN thấy, 乍听起来 cho thứ NGHE thấy (lời nói, tên gọi, kế hoạch, lý do). Cũng gặp 乍听之下 (văn viết). Kết hợp rất tự nhiên với 看似……实则…… (顶石 Bài 15) và 罢了 / 而已 (顶石 Bài 16). Tiếng Việt: “mới nghe qua thì…”, “thoạt nghe thì…”, “nghe thì có vẻ… nhưng…”.",
+   "rule": "<strong style=\"color:var(--sky-d)\">乍听起来</strong>，A（ấn tượng đầu），实则 / 实际上 / 然而 + B（sự thật）",
+   "examples": [
+    {
+     "zh": "乍听起来，“今日油条”抖得一手好机灵，起名者的创意和脑洞也着实让人佩服。",
+     "py": "Zhà tīng qǐlai, “Jīnrì Yóutiáo” dǒu de yìshǒu hǎo jīling, qǐmíngzhě de chuàngyì hé nǎodòng yě zhuóshí ràng rén pèifú.",
+     "vn": "Mới nghe qua thì “今日油条” đúng là khéo “làm trò lanh”, sự sáng tạo và trí tưởng tượng của người đặt tên cũng thật khiến người ta phục."
+    },
+    {
+     "zh": "他说的话乍听起来好像很厉害，实则经不起仔细推敲。",
+     "py": "Tā shuō de huà zhà tīng qǐlai hǎoxiàng hěn lìhai, shízé jīng bu qǐ zǐxì tuīqiāo.",
+     "vn": "Lời anh ta nói mới nghe thì có vẻ ghê gớm lắm, thực ra không chịu nổi sự cân nhắc kỹ."
+    },
+    {
+     "zh": "乍听起来，他这样的推销语言充满吸引力，实际上只是花言巧语罢了。",
+     "py": "Zhà tīng qǐlai, tā zhèyàng de tuīxiāo yǔyán chōngmǎn xīyǐnlì, shíjìshang zhǐshì huāyán-qiǎoyǔ bàle.",
+     "vn": "Thoạt nghe thì lời chào hàng như thế của anh ta đầy sức hút, thực tế chỉ là lời đường mật mà thôi."
+    },
+    {
+     "zh": "“零首付买房”乍听起来很诱人，殊不知背后的利息高得吓人。",
+     "py": "“Líng shǒufù mǎi fáng” zhà tīng qǐlai hěn yòurén, shūbùzhī bèihòu de lìxī gāo de xià rén.",
+     "vn": "“Mua nhà không cần trả trước” mới nghe thì rất hấp dẫn, đâu ngờ đằng sau lãi suất cao đến phát sợ. (Ôn 殊不知 — 顶石 Bài 10)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "乍听起来这幅画很漂亮。",
+     "why": "乍听起来 dùng cho thứ NGHE (lời nói, tên, ý tưởng); tranh là thứ NHÌN → 乍一看.",
+     "right": "乍一看，这幅画很漂亮，仔细一看才发现是印刷品。"
+    },
+    {
+     "wrong": "乍听起来他的建议很好，所以我们采用了。",
+     "why": "乍听起来 báo hiệu ấn tượng đầu sẽ bị lật lại; câu kết luận “nên đã dùng” làm mất ý tương phản.",
+     "right": "乍听起来他的建议很好，可仔细一想，问题还不少。"
+    }
+   ]
+  },
+  {
+   "point": "明摆着……",
+   "explain": "Sách: 明显地摆在眼前，容易看得清楚 — bày ra rõ ràng trước mắt, dễ nhìn thấy. 明 = rõ, 摆 = bày ra, 着 = trạng thái kéo dài. Có hai vị trí: (1) đứng đầu vị ngữ như một phó từ: 明摆着 + 是 / 有 / V…… (明摆着是两种行业; 他明摆着没兴趣); (2) làm vị ngữ ở cuối câu, thường trong câu hỏi tu từ: ……不是明摆着的吗？ / 事实明摆着 (sự thật sờ sờ ra đó). Giọng khẩu ngữ, mạnh, thường kèm cảm xúc (bực, mỉa, thuyết phục người khác): ý là “ai cũng thấy, khỏi cãi”. Vế sau hay là câu hỏi tu từ hoặc lời khuyên: 怎么可能……呢？ / 你就不要……了！ So sánh: 明明 (rõ ràng là … vậy mà … — nhấn MÂU THUẪN giữa sự thật và hành động: 他明明知道，却……); 显然 (rõ ràng — văn viết, trung tính, nêu suy luận); 显而易见 (顶石 Bài 3, 19 — văn viết). Tiếng Việt: “rõ rành rành”, “rõ như ban ngày”, “sờ sờ ra đó”, “ai mà chẳng thấy”.",
+   "rule": "S + <strong style=\"color:var(--sky-d)\">明摆着</strong> + 是 / 有 / V……　|　……不是<strong style=\"color:var(--sky-d)\">明摆着</strong>的吗？",
+   "examples": [
+    {
+     "zh": "明摆着是两种行业，消费者怎么可能混淆呢？",
+     "py": "Míngbǎizhe shì liǎng zhǒng hángyè, xiāofèizhě zěnme kěnéng hùnxiáo ne?",
+     "vn": "Rõ rành rành là hai ngành khác nhau, người tiêu dùng sao mà nhầm được?"
+    },
+    {
+     "zh": "你们真无聊！谁对谁错不是明摆着的吗？有什么好争的！",
+     "py": "Nǐmen zhēn wúliáo! Shéi duì shéi cuò bú shì míngbǎizhe de ma? Yǒu shénme hǎo zhēng de!",
+     "vn": "Các cậu thật vô vị! Ai đúng ai sai chẳng phải rõ rành rành rồi sao? Có gì mà phải cãi!"
+    },
+    {
+     "zh": "他明摆着没兴趣，你就不要硬拉他入伙了！",
+     "py": "Tā míngbǎizhe méi xìngqù, nǐ jiù búyào yìng lā tā rùhuǒ le!",
+     "vn": "Rõ ràng là anh ấy không có hứng thú, cậu đừng cố kéo anh ấy nhập hội nữa!"
+    },
+    {
+     "zh": "这家店的商标明摆着是在模仿大牌，可老板偏偏说是巧合。",
+     "py": "Zhè jiā diàn de shāngbiāo míngbǎizhe shì zài mófǎng dàpái, kě lǎobǎn piānpiān shuō shì qiǎohé.",
+     "vn": "Nhãn hiệu của tiệm này rõ rành rành là đang nhái thương hiệu lớn, vậy mà ông chủ cứ khăng khăng nói là trùng hợp. (Ôn 偏偏 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "这个问题很明摆着。",
+     "why": "明摆着 không nhận phó từ mức độ 很; nói ……是明摆着的 hoặc 很明显.",
+     "right": "这个问题是明摆着的。 / 这个问题很明显。"
+    },
+    {
+     "wrong": "他明摆着知道，却假装不知道。",
+     "why": "Muốn nhấn mâu thuẫn “biết rõ mà lại giả vờ” thì dùng 明明……，却……; 明摆着 nhấn “ai cũng thấy”.",
+     "right": "他明明知道，却假装不知道。"
+    }
+   ]
+  },
+  {
+   "point": "就……而言",
+   "explain": "Sách: 对……来说 — đối với … mà nói. Khung văn viết: 就 + N / đại từ / cụm từ + 而言, đặt đầu câu (hoặc sau chủ ngữ), giới hạn PHẠM VI hoặc GÓC ĐỘ của nhận định phía sau: 就此事而言 (riêng việc này mà nói), 就我而言 (đối với tôi mà nói), 就这件事而言, 就目前的情况而言, 就质量而言 (xét về chất lượng). Hai nghĩa nhỏ: (1) giới hạn đối tượng — “riêng về …” (就此事而言, 是否构成侵权确需……); (2) góc nhìn của người nói — “đối với tôi” (就我而言，主要考虑的是……). Phân biệt: 对……来说 (khẩu ngữ hơn, nghiêng về “đối với người nào đó”), 对于……而言 (= 对……来说, văn viết), 就……来说 / 来看 (gần như 就……而言). Lưu ý: 而言 không đứng một mình, phải có 就 / 对 / 对于 phía trước; và phần giữa phải là danh từ / cụm danh từ hoặc đại từ (×就他喜欢而言). Ví dụ 1 của sách viết 就此事儿而言 (có 儿 khẩu ngữ) và 遭受质疑 — bài khoá viết 就此事而言 … 受到质疑; cả hai đều đúng. Ôn: 换言之 (顶石 Bài 19), 毋庸讳言 (顶石 Bài 12) — cùng là “văn viết lập luận”. Tiếng Việt: “xét về …”, “riêng về … mà nói”, “đối với … thì”.",
+   "rule": "<strong style=\"color:var(--sky-d)\">就</strong> + N / đại từ + <strong style=\"color:var(--sky-d)\">而言</strong>，……　|　<strong style=\"color:var(--sky-d)\">就</strong>我<strong style=\"color:var(--sky-d)\">而言</strong> — đối với tôi",
+   "examples": [
+    {
+     "zh": "就此事儿而言，今日油条是否构成侵权，确需法律层面的定性，可名字近乎“高仿”，商标标志跟字体也高度相似，这很难不遭受质疑。",
+     "py": "Jiù cǐ shìr ér yán, Jīnrì Yóutiáo shìfǒu gòuchéng qīnquán, què xū fǎlǜ céngmiàn de dìngxìng, kě míngzi jìnhū “gāofǎng”, shāngbiāo biāozhì gēn zìtǐ yě gāodù xiāngsì, zhè hěn nán bù zāoshòu zhìyí.",
+     "vn": "Riêng về việc này, 今日油条 có cấu thành xâm phạm quyền hay không thì quả thật cần pháp luật kết luận; nhưng cái tên gần như “hàng nhái loại một”, logo và kiểu chữ cũng giống nhau đến mức cao, thì khó mà không bị nghi vấn."
+    },
+    {
+     "zh": "就这件事而言，他做得不无道理。",
+     "py": "Jiù zhè jiàn shì éryán, tā zuò de bù wú dàolǐ.",
+     "vn": "Riêng về việc này mà nói, anh ấy làm cũng không phải không có lý."
+    },
+    {
+     "zh": "小赵说：“选择去一线城市工作，就我而言，主要考虑的是城市未来的发展前景。”",
+     "py": "Xiǎo Zhào shuō: “xuǎnzé qù yīxiàn chéngshì gōngzuò, jiù wǒ éryán, zhǔyào kǎolǜ de shì chéngshì wèilái de fāzhǎn qiánjǐng.”",
+     "vn": "Tiểu Triệu nói: “Chọn lên thành phố hạng nhất làm việc, đối với tôi mà nói, điều chủ yếu cân nhắc là triển vọng phát triển tương lai của thành phố.”"
+    },
+    {
+     "zh": "就目前的情况而言，这种新药的效果尚属理想，但还需要更多的临床数据。",
+     "py": "Jiù mùqián de qíngkuàng éryán, zhè zhǒng xīnyào de xiàoguǒ shàngshǔ lǐxiǎng, dàn hái xūyào gèng duō de línchuáng shùjù.",
+     "vn": "Xét tình hình hiện nay, hiệu quả của loại thuốc mới này vẫn còn ở mức lý tưởng, nhưng vẫn cần thêm dữ liệu lâm sàng. (Ôn 尚属 — 顶石 Bài 19)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "就我来而言，这份工作太累了。",
+     "why": "Khung là 就……而言 hoặc 就……来说, không ghép lẫn 来 và 而言.",
+     "right": "就我而言，这份工作太累了。 / 就我来说，这份工作太累了。"
+    },
+    {
+     "wrong": "而言质量，这家店比那家好。",
+     "why": "而言 phải đi sau, trước có 就 / 对于: 就质量而言.",
+     "right": "就质量而言，这家店比那家好。"
+    }
+   ]
+  },
+  {
+   "point": "近乎……",
+   "explain": "Sách: 接近于 — gần với. 近乎 là động từ văn viết; 乎 = 于 (giới từ văn ngôn), nên 近乎 = 近于 = 接近于 — cùng cấu tạo với 超乎 (vượt quá — 顶石 Bài 19), 合乎 (phù hợp với), 在乎. Sau 近乎 là trạng thái / mức độ, thường là CỰC ĐOAN hoặc ở ngưỡng: 近乎疯狂 (gần như điên cuồng), 近乎绝望, 近乎完美, 近乎苛刻, 近乎零, 近乎“高仿”. Vị trí: làm vị ngữ (刷得近乎疯狂 — bổ ngữ sau 得), làm định ngữ trong 在近乎……的情况下 (ví dụ 3 của sách: 在近乎绝望的情况下). So sánh: 几乎 (phó từ, khẩu ngữ – văn viết đều dùng, đứng trước động từ / tính từ: 几乎没有人知道); 近乎 thiên về văn viết, thường đứng trước danh từ / tính từ chỉ trạng thái, không đứng trước động từ hành động (×近乎跑完了). Lưu ý: ví dụ 1 của sách in “拿这事而言” — đó là lỗi in (lẫn giữa 拿……来说 và 就……而言); bài khoá viết 就此事而言, ở đây sửa theo bài khoá. Tiếng Việt: “gần như”, “hầu như”, “gần đến mức”.",
+   "rule": "S + <strong style=\"color:var(--sky-d)\">近乎</strong> + Adj / N（mức độ cực đoan）　|　V + 得 + <strong style=\"color:var(--sky-d)\">近乎</strong> + Adj　|　在<strong style=\"color:var(--sky-d)\">近乎</strong>……的情况下",
+   "examples": [
+    {
+     "zh": "就此事而言，今日油条是否构成侵权，确需法律层面的定性，可名字近乎“高仿”，商标标志跟字体也高度相似，这很难不遭受质疑。",
+     "py": "Jiù cǐ shì ér yán, Jīnrì Yóutiáo shìfǒu gòuchéng qīnquán, què xū fǎlǜ céngmiàn de dìngxìng, kě míngzi jìnhū “gāofǎng”, shāngbiāo biāozhì gēn zìtǐ yě gāodù xiāngsì, zhè hěn nán bù zāoshòu zhìyí.",
+     "vn": "Riêng về việc này, 今日油条 có cấu thành xâm phạm quyền hay không thì quả thật cần pháp luật kết luận; nhưng cái tên gần như “hàng nhái loại một”, logo và kiểu chữ cũng giống nhau đến mức cao, thì khó mà không bị nghi vấn. (Sách in “拿这事而言” — lỗi in, sửa theo bài khoá)"
+    },
+    {
+     "zh": "最近他刷抖音刷得近乎疯狂。",
+     "py": "Zuìjìn tā shuā Dǒuyīn shuā de jìnhū fēngkuáng.",
+     "vn": "Dạo này cậu ấy lướt Douyin đến mức gần như điên cuồng."
+    },
+    {
+     "zh": "那次意外被困于井下，他在近乎绝望的情况下，还是凭着顽强的毅力挺了过来。",
+     "py": "Nà cì yìwài bèi kùn yú jǐng xià, tā zài jìnhū juéwàng de qíngkuàng xià, háishi píng zhe wánqiáng de yìlì tǐng le guòlai.",
+     "vn": "Lần đó gặp nạn bị kẹt dưới giếng mỏ, trong tình cảnh gần như tuyệt vọng, anh ấy vẫn dựa vào nghị lực ngoan cường mà vượt qua."
+    },
+    {
+     "zh": "这款山寨包的做工近乎以假乱真，难怪不少消费者上了当。",
+     "py": "Zhè kuǎn shānzhài bāo de zuògōng jìnhū yǐjiǎ-luànzhēn, nánguài bùshǎo xiāofèizhě shàng le dàng.",
+     "vn": "Đường may của chiếc túi nhái này gần như đến mức “lấy giả loạn thật”, thảo nào không ít người tiêu dùng mắc lừa."
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他近乎跑完了全程。",
+     "why": "近乎 không đứng trước động từ hành động; dùng 几乎.",
+     "right": "他几乎跑完了全程。"
+    },
+    {
+     "wrong": "这个价格近乎很便宜。",
+     "why": "近乎 đã là động từ mức độ, không thêm 很 phía sau; đi với tính từ chỉ mức độ cực đoan.",
+     "right": "这个价格便宜得近乎白送。"
+    }
+   ]
+  },
+  {
+   "point": "说到底……",
+   "explain": "Sách: 直到尽头 — (nói) đến tận cùng. 说到底 là cụm chêm, đặt đầu câu hoặc sau chủ ngữ (人生说到底是……), dẫn ra BẢN CHẤT, KẾT LUẬN cốt lõi sau khi đã phân tích nhiều mặt: 说到底，只有……才…… (nói cho cùng, chỉ có … mới …). Thường đứng cuối đoạn / cuối bài để chốt ý — đúng vị trí trong bài khoá (đoạn kết). Điểm này ĐÃ HỌC ở 顶石 Bài 6 (说到底, cùng với 说白了) và gặp lại ở 顶石 Bài 16; bài này ôn và mở rộng: (1) hay đi với 只有……才…… (bài khoá), 就是…… (说到底，就是写人物), 是……的问题; (2) phân biệt với các cụm gần nghĩa — 说白了 (nói trắng ra: diễn đạt lại cho dễ hiểu, giọng thẳng, khẩu ngữ), 归根到底 / 归根结底 (xét đến cùng: văn viết, trang trọng, nhấn nguyên nhân gốc — sẽ gặp ở 顶石 Bài 21), 总之 (tóm lại: tổng kết, không nhất thiết là bản chất). Tiếng Việt: “nói cho cùng”, “suy cho cùng”, “rốt cuộc thì”.",
+   "rule": "<strong style=\"color:var(--sky-d)\">说到底</strong>，…… (bản chất / kết luận)　|　S + <strong style=\"color:var(--sky-d)\">说到底</strong> + 是……　|　<strong style=\"color:var(--sky-d)\">说到底</strong>，只有……才……",
+   "examples": [
+    {
+     "zh": "说到底，只有对恶意抢注行为果断说“不”，不纵容商标恶意抢注，正常的营商环境才会更有保障，也才能将知识产权的保护更好地落到实处。",
+     "py": "Shuō dào dǐ, zhǐyǒu duì èyì qiǎngzhù xíngwéi guǒduàn shuō “bù”, bú zòngróng shāngbiāo èyì qiǎngzhù, zhèngcháng de yíngshāng huánjìng cái huì gèng yǒu bǎozhàng, yě cáinéng jiāng zhīshi chǎnquán de bǎohù gèng hǎo de luòdào shíchù.",
+     "vn": "Nói cho cùng, chỉ khi dứt khoát nói “không” với hành vi ác ý đăng ký chặn, không dung túng việc ác ý chiếm trước nhãn hiệu, môi trường kinh doanh bình thường mới được bảo đảm hơn, và việc bảo vệ sở hữu trí tuệ mới thật sự đi vào thực chất."
+    },
+    {
+     "zh": "人生说到底是自己的选择，自己的路在自己的脚下。",
+     "py": "Rénshēng shuō dào dǐ shì zìjǐ de xuǎnzé, zìjǐ de lù zài zìjǐ de jiǎoxià.",
+     "vn": "Đời người suy cho cùng là lựa chọn của chính mình, con đường của mình nằm dưới chân mình."
+    },
+    {
+     "zh": "写小说，说到底，就是写人物。小说艺术的精髓就是塑造人物。",
+     "py": "Xiě xiǎoshuō, shuō dào dǐ, jiùshì xiě rénwù. Xiǎoshuō yìshù de jīngsuǐ jiùshì sùzào rénwù.",
+     "vn": "Viết tiểu thuyết, nói cho cùng, là viết về nhân vật. Tinh tuý của nghệ thuật tiểu thuyết chính là xây dựng nhân vật."
+    },
+    {
+     "zh": "山寨货能卖得动，说到底还是因为有人贪便宜；要是没人买，也就没人做了。",
+     "py": "Shānzhàihuò néng mài de dòng, shuō dào dǐ háishi yīnwèi yǒurén tān piányi; yàoshi méi rén mǎi, yě jiù méi rén zuò le.",
+     "vn": "Hàng nhái bán được, suy cho cùng vẫn là vì có người ham rẻ; nếu không ai mua thì cũng chẳng ai làm. (Ôn 说到底 — 顶石 Bài 6, 16)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "说到底，我们先讨论第一个问题。",
+     "why": "说到底 dẫn ra kết luận / bản chất sau khi phân tích, không dùng để mở đầu trình tự công việc.",
+     "right": "首先，我们讨论第一个问题。"
+    },
+    {
+     "wrong": "他说到底了这个问题。",
+     "why": "说到底 là cụm chêm cố định, không phải “nói đến đáy (vấn đề)” có tân ngữ.",
+     "right": "这个问题，说到底是他的责任。"
+    }
+   ]
+  },
+  {
+   "point": "将（把）……落到实处",
+   "explain": "Sách: 指计划、措施、政策等得以实现 — chỉ kế hoạch, biện pháp, chính sách… được thực hiện (trên thực tế). 落 = rơi xuống, đáp xuống; 实处 = chỗ thực. Hình ảnh: chính sách không “lơ lửng trên giấy” mà “đáp xuống đất”. Khung: 将 / 把 + [chính sách, biện pháp, trách nhiệm, tôn chỉ, sự bảo vệ…] + 落到实处 — dùng câu chữ 把 (将 là bản văn viết của 把). Cũng gặp dạng không có 把: ……要落到实处, ……没有落到实处 (chưa đi vào thực chất). Đây là ngôn ngữ văn bản chính sách, báo chí, phát biểu rất điển hình (ví dụ 2, 3 của sách); có phó từ chen vào: 更好地 / 真正 / 切实 + 落到实处. Gần nghĩa: 落实 (động từ: 落实政策 — triển khai thực hiện chính sách), 落地 (khẩu ngữ hiện đại: 方案落地 — đưa vào áp dụng). Đối lập: 流于形式 (chỉ là hình thức), 停留在纸面上 (dừng ở trên giấy). Tiếng Việt: “đưa … vào thực tế”, “thực hiện thực chất”, “đi vào cuộc sống”, “không chỉ nằm trên giấy”.",
+   "rule": "<strong style=\"color:var(--sky-d)\">将</strong> / <strong style=\"color:var(--sky-d)\">把</strong> + N（政策 / 措施 / 责任 / 保护）+ （更好地 / 真正）+ <strong style=\"color:var(--sky-d)\">落到实处</strong>",
+   "examples": [
+    {
+     "zh": "说到底，只有对恶意抢注行为果断说“不”，不纵容商标恶意抢注，正常的营商环境才会更有保障，也才能将知识产权的保护更好地落到实处。",
+     "py": "Shuō dào dǐ, zhǐyǒu duì èyì qiǎngzhù xíngwéi guǒduàn shuō “bù”, bú zòngróng shāngbiāo èyì qiǎngzhù, zhèngcháng de yíngshāng huánjìng cái huì gèng yǒu bǎozhàng, yě cáinéng jiāng zhīshi chǎnquán de bǎohù gèng hǎo de luòdào shíchù.",
+     "vn": "Nói cho cùng, chỉ khi dứt khoát nói “không” với hành vi ác ý đăng ký chặn, không dung túng việc ác ý chiếm trước nhãn hiệu, môi trường kinh doanh bình thường mới được bảo đảm hơn, và việc bảo vệ sở hữu trí tuệ mới thật sự đi vào thực chất."
+    },
+    {
+     "zh": "只要我们不失时机，尽一切可能将政策落到实处，就一定能够实现全年经济增长目标。",
+     "py": "Zhǐyào wǒmen bùshī-shíjī, jìn yíqiè kěnéng jiāng zhèngcè luòdào shíchù, jiù yídìng nénggòu shíxiàn quánnián jīngjì zēngzhǎng mùbiāo.",
+     "vn": "Chỉ cần chúng ta nắm bắt thời cơ, dốc mọi khả năng đưa chính sách vào thực tế, nhất định sẽ đạt được mục tiêu tăng trưởng kinh tế cả năm."
+    },
+    {
+     "zh": "我们要把为人民服务的宗旨落到实处，全心全意地为老百姓谋福利。",
+     "py": "Wǒmen yào bǎ wèi rénmín fúwù de zōngzhǐ luòdào shíchù, quánxīn-quányì de wèi lǎobǎixìng móu fúlì.",
+     "vn": "Chúng ta phải đưa tôn chỉ phục vụ nhân dân vào thực tế, toàn tâm toàn ý mưu cầu phúc lợi cho người dân."
+    },
+    {
+     "zh": "“双减”政策要真正落到实处，光靠学校还不够，家长也得转变观念。",
+     "py": "“Shuāng jiǎn” zhèngcè yào zhēnzhèng luòdào shíchù, guāng kào xuéxiào hái bú gòu, jiāzhǎng yě děi zhuǎnbiàn guānniàn.",
+     "vn": "Chính sách “giảm kép” muốn thật sự đi vào thực chất thì chỉ dựa vào nhà trường là chưa đủ, phụ huynh cũng phải thay đổi quan niệm. (Ôn 光靠……还不够)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我们要落到实处这个计划。",
+     "why": "落到实处 không mang tân ngữ phía sau; đối tượng đưa lên trước bằng 把 / 将.",
+     "right": "我们要把这个计划落到实处。"
+    },
+    {
+     "wrong": "他把作业落到实处了。",
+     "why": "落到实处 dùng cho chính sách, biện pháp, trách nhiệm… (những thứ dễ “nằm trên giấy”); làm xong bài tập nói 完成.",
+     "right": "他按时完成了作业。"
+    }
+   ]
+  },
+  {
+   "point": "亦庄亦谐",
+   "explain": "成语 亦庄亦谐 (yìzhuāng-yìxié). Sách: 表示既严肃又风趣 — vừa nghiêm túc vừa hài hước. Chiết tự: 亦 = cũng (văn ngôn, như 也), 庄 = trang nghiêm (庄重, 庄严), 谐 = hài hước (诙谐). Cấu trúc 亦A亦B = vừa A vừa B (cùng khuôn: 亦师亦友 — vừa là thầy vừa là bạn, 亦真亦假). Dùng để KHEN phong cách nói, viết, diễn xuất, tác phẩm có cả chiều sâu nghiêm túc lẫn sự dí dỏm: 他的演讲亦庄亦谐. Trong bài, tác giả dùng hơi đùa: vừa lướt “Tin nóng hôm nay” (nghiêm túc) vừa ăn “Quẩy hôm nay” (buồn cười). Chức năng: vị ngữ (这篇文章亦庄亦谐), định ngữ (亦庄亦谐的风格), có thể đứng riêng làm lời bình như trong bài khoá. Không nhận 很. Tiếng Việt: “vừa nghiêm vừa hài”, “vừa trang trọng vừa dí dỏm”, “nghiêm mà không khô, vui mà không nhảm”.",
+   "rule": "S（文章 / 演讲 / 角色 / 风格）+ <strong style=\"color:var(--sky-d)\">亦庄亦谐</strong>　|　<strong style=\"color:var(--sky-d)\">亦庄亦谐</strong>的 + N",
+   "examples": [
+    {
+     "zh": "有网友调侃，上班早高峰一边刷着“《今日头条》”，一边吃着“今日油条”。亦庄亦谐，颇为搞笑。",
+     "py": "Yǒu wǎngyǒu tiáokǎn, shàngbān zǎo gāofēng yìbiān shuā zhe “«Jīnrì Tóutiáo»”, yìbiān chī zhe “Jīnrì Yóutiáo”. Yìzhuāng-yìxié, pōwéi gǎoxiào.",
+     "vn": "Có cư dân mạng trêu: giờ cao điểm sáng đi làm, tay lướt “《今日头条》”, miệng ăn “今日油条”. Vừa nghiêm vừa hài, buồn cười hết sức."
+    },
+    {
+     "zh": "他扮演的这个角色，亦庄亦谐，让人十分喜欢。",
+     "py": "Tā bànyǎn de zhège juésè, yìzhuāng-yìxié, ràng rén shífēn xǐhuan.",
+     "vn": "Vai diễn anh ấy đảm nhận vừa nghiêm túc vừa dí dỏm, khiến người ta rất thích."
+    },
+    {
+     "zh": "他翻译的这篇文章亦庄亦谐，完全体现了原作的风格。",
+     "py": "Tā fānyì de zhè piān wénzhāng yìzhuāng-yìxié, wánquán tǐxiàn le yuánzuò de fēnggé.",
+     "vn": "Bài văn anh ấy dịch vừa trang trọng vừa hóm hỉnh, thể hiện trọn vẹn phong cách của nguyên tác."
+    },
+    {
+     "zh": "这位教授讲课亦庄亦谐，再枯燥的法律条文，经他一讲也变得生动起来。",
+     "py": "Zhè wèi jiàoshòu jiǎngkè yìzhuāng-yìxié, zài kūzào de fǎlǜ tiáowén, jīng tā yì jiǎng yě biànde shēngdòng qǐlai.",
+     "vn": "Vị giáo sư này giảng bài vừa nghiêm vừa hài, điều luật khô khan đến đâu qua lời ông giảng cũng trở nên sinh động. (Ôn 再……也…… — 顶石 Bài 12 即便……也…… cùng logic)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他亦庄亦谐地哭了起来。",
+     "why": "亦庄亦谐 tả phong cách nói / viết / diễn có cả nghiêm lẫn hài, không tả hành động mang cảm xúc một chiều như khóc.",
+     "right": "他的发言亦庄亦谐，大家听得津津有味。"
+    },
+    {
+     "wrong": "这部电影很亦庄亦谐。",
+     "why": "Thành ngữ không nhận 很.",
+     "right": "这部电影亦庄亦谐，老少皆宜。"
+    }
+   ]
+  },
+  {
+   "point": "微乎其微",
+   "explain": "成语 微乎其微 (wēihūqíwēi). Sách: 形容非常少或非常小 — rất ít hoặc rất nhỏ. Chiết tự: 微 = nhỏ bé; cấu trúc 「A乎其A」 là lối nói văn ngôn nhấn mạnh (cùng khuôn: 神乎其神 — thần kỳ hết mức, 玄乎其玄). Rất hay đi với các danh từ chỉ KHẢ NĂNG, HY VỌNG, ẢNH HƯỞNG, TÁC DỤNG: 可能性 / 概率 / 希望 / 影响 / 作用 + 微乎其微 — đúng như ba ví dụ của sách (概率, 可能性, 希望). Hay có 可以说是 / 简直 phía trước. Chức năng: vị ngữ (chủ yếu), định ngữ (微乎其微的作用). Không nhận 很 / 非常. Phân biệt: 微不足道 (顶石 Bài 5 — nhỏ bé không đáng nhắc, nhấn GIÁ TRỊ thấp: 微不足道的小事); 微乎其微 nhấn SỐ LƯỢNG / XÁC SUẤT gần bằng không. Tiếng Việt: “cực kỳ mong manh”, “gần như bằng không”, “nhỏ như hạt cát”. Câu 趁热打铁 一.4 dùng chính cụm này.",
+   "rule": "可能性 / 概率 / 希望 / 影响 + （可以说是）<strong style=\"color:var(--sky-d)\">微乎其微</strong>",
+   "examples": [
+    {
+     "zh": "“《今日头条》”的母公司字节跳动作为中国第一梯队的互联网大厂，这种事情发生的概率可以说是微乎其微。",
+     "py": "“«Jīnrì Tóutiáo»” de mǔgōngsī Zìjié Tiàodòng zuòwéi Zhōngguó dì yì tīduì de hùliánwǎng dàchǎng, zhè zhǒng shìqing fāshēng de gàilǜ kěyǐ shuō shì wēihūqíwēi.",
+     "vn": "Công ty mẹ của “《今日头条》” là ByteDance — ông lớn Internet thuộc tốp đầu Trung Quốc — chuyện như thế này xảy ra với họ có thể nói là gần như bằng không."
+    },
+    {
+     "zh": "今年的研究生考试，竞争特别激烈，他考上的可能性微乎其微。",
+     "py": "Jīnnián de yánjiūshēng kǎoshì, jìngzhēng tèbié jīliè, tā kǎoshàng de kěnéngxìng wēihūqíwēi.",
+     "vn": "Kỳ thi cao học năm nay cạnh tranh đặc biệt khốc liệt, khả năng cậu ấy đỗ cực kỳ mong manh."
+    },
+    {
+     "zh": "这种病目前还无药可救，康复的希望微乎其微。",
+     "py": "Zhè zhǒng bìng mùqián hái wúyào-kějiù, kāngfù de xīwàng wēihūqíwēi.",
+     "vn": "Bệnh này hiện vẫn chưa có thuốc chữa, hy vọng hồi phục vô cùng mong manh. (无药可救 — 顶石 Bài 11)"
+    },
+    {
+     "zh": "一个人少用一个塑料袋，作用看似微乎其微，可十几亿人加起来就是一个惊人的数字。",
+     "py": "Yí ge rén shǎo yòng yí ge sùliàodài, zuòyòng kànsì wēihūqíwēi, kě shíjǐ yì rén jiā qǐlai jiùshì yí ge jīngrén de shùzì.",
+     "vn": "Một người bớt dùng một chiếc túi ni-lông, tác dụng trông thì nhỏ không đáng kể, nhưng hơn một tỷ người cộng lại là một con số kinh người. (Ôn 看似 — 顶石 Bài 12)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他的进步很微乎其微。",
+     "why": "Thành ngữ không nhận 很.",
+     "right": "他的进步微乎其微。"
+    },
+    {
+     "wrong": "这是一件微乎其微的小事，你别放在心上。",
+     "why": "Nói việc nhỏ không đáng để tâm (giá trị thấp) dùng 微不足道; 微乎其微 nói số lượng / khả năng.",
+     "right": "这是一件微不足道的小事，你别放在心上。"
+    }
+   ]
+  },
+  {
+   "point": "声名在外",
+   "explain": "成语 声名在外 (shēngmíng-zàiwài). Sách: 形容在外面名气很大 — tiếng tăm ở bên ngoài rất lớn. 声名 = danh tiếng (声 = tiếng tăm, 名 = tên tuổi), 在外 = ở bên ngoài (vượt ra khỏi phạm vi của mình). Thường làm vị ngữ, hay đi với 早已 / 早就 (早已声名在外 — đã nổi tiếng từ lâu), và hay xuất hiện trong thế đối lập: nổi tiếng bên ngoài nhưng ở chỗ mình lại bình thường (ví dụ 2: 尽管他已经声名在外了，但是在本单位他还是个小讲师), hoặc đặt cạnh 远近皆知 / 远近闻名 (ví dụ 3). Sắc thái trung tính, thiên văn viết; có thể nói tiếng tốt hay tiếng xấu (cái nghèo 远近皆知, cái giàu 声名在外). Gần nghĩa: 远近闻名, 闻名遐迩, 名声在外 (cách nói khác). Tiếng Việt: “tiếng tăm lừng lẫy”, “nổi danh khắp nơi”, “tiếng thơm đồn xa”.",
+   "rule": "S + （早已 / 早就）+ <strong style=\"color:var(--sky-d)\">声名在外</strong>　|　尽管……<strong style=\"color:var(--sky-d)\">声名在外</strong>，但是……",
+   "examples": [
+    {
+     "zh": "《今日头条》早已声名在外，任谁也不会这么明目张胆地模仿和盗版。",
+     "py": "«Jīnrì Tóutiáo» zǎoyǐ shēngmíng-zàiwài, rèn shéi yě bú huì zhème míngmù-zhāngdǎn de mófǎng hé dàobǎn.",
+     "vn": "《今日头条》 đã nổi tiếng khắp nơi từ lâu, bất kể là ai cũng không dám nhái và sao chép trắng trợn đến thế."
+    },
+    {
+     "zh": "尽管他已经声名在外了，但是在本单位他还是个小讲师。",
+     "py": "Jǐnguǎn tā yǐjīng shēngmíng-zàiwài le, dànshì zài běn dānwèi tā háishi gè xiǎo jiǎngshī.",
+     "vn": "Dù tiếng tăm đã vang xa, nhưng ở cơ quan mình anh ấy vẫn chỉ là một giảng viên nhỏ."
+    },
+    {
+     "zh": "这两个相邻的地区，一个穷得远近皆知，一个富得声名在外。",
+     "py": "Zhè liǎng ge xiānglín de dìqū, yí ge qióng de yuǎnjìn-jiēzhī, yí ge fù de shēngmíng-zàiwài.",
+     "vn": "Hai vùng sát cạnh nhau này, một vùng nghèo đến mức gần xa đều biết, một vùng giàu đến mức nổi tiếng khắp nơi."
+    },
+    {
+     "zh": "这家老字号的点心早已声名在外，难怪门口天天排着长队，可谓是“酒香也怕巷子深”的反例。",
+     "py": "Zhè jiā lǎozìhao de diǎnxin zǎoyǐ shēngmíng-zàiwài, nánguài ménkǒu tiāntiān pái zhe cháng duì, kěwèi shì “jiǔ xiāng yě pà xiàngzi shēn” de fǎnlì.",
+     "vn": "Bánh của tiệm lâu đời này đã nổi tiếng từ lâu, thảo nào cửa tiệm ngày nào cũng xếp hàng dài — có thể nói là phản ví dụ của câu “rượu thơm cũng sợ ngõ sâu”. (Ôn 可谓 — 顶石 Bài 3)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他声名在外地唱了一首歌。",
+     "why": "声名在外 là trạng thái (đã nổi tiếng), không làm trạng ngữ cho hành động.",
+     "right": "这位声名在外的歌手唱了一首新歌。"
+    },
+    {
+     "wrong": "这家餐厅非常声名在外。",
+     "why": "Thành ngữ không nhận 非常.",
+     "right": "这家餐厅早已声名在外。"
+    }
+   ]
+  },
+  {
+   "point": "明目张胆",
+   "explain": "成语 明目张胆 (míngmù-zhāngdǎn). Sách: 指无所畏忌 — không sợ hãi, không kiêng nể gì. Chiết tự: 明目 = mở to mắt, 张胆 = phồng gan lên. Nghĩa gốc là khen (dám nghĩ dám làm, can đảm công khai), nhưng hiện đại GẦN NHƯ CHỈ DÙNG NGHĨA CHÊ: công khai, trắng trợn làm việc xấu, coi thường pháp luật và dư luận. Thường làm trạng ngữ với 地: 明目张胆地 + V (行窃, 作弊, 抄袭, 盗版); hay đi với 这么 / 竟然 / 居然 (bày tỏ phẫn nộ, bất ngờ). Cũng làm vị ngữ (任谁也不会这么明目张胆 — ví dụ 1 của sách). Gần nghĩa: 肆无忌惮 (顶石 Bài 16 — không kiêng nể gì, nhấn sự buông thả), 堂而皇之 (顶石 Bài 10 — ngang nhiên đường hoàng, nhấn vẻ “như thể hợp lệ”), 光明正大 (quang minh chính đại — nghĩa KHEN, đừng nhầm). Tiếng Việt: “trắng trợn”, “ngang nhiên”, “công khai không chút e dè”.",
+   "rule": "（这么 / 竟然）+ <strong style=\"color:var(--sky-d)\">明目张胆</strong>地 + V（hành vi xấu）　|　S + 这么<strong style=\"color:var(--sky-d)\">明目张胆</strong>",
+   "examples": [
+    {
+     "zh": "《今日头条》早已声名在外，哪怕是模仿和盗版，任谁也不会这么明目张胆。",
+     "py": "«Jīnrì Tóutiáo» zǎoyǐ shēngmíng-zàiwài, nǎpà shì mófǎng hé dàobǎn, rèn shéi yě bú huì zhème míngmù-zhāngdǎn.",
+     "vn": "《今日头条》 đã nổi tiếng từ lâu, dù có bắt chước hay sao chép thì cũng chẳng ai dám trắng trợn đến thế."
+    },
+    {
+     "zh": "小偷在公共汽车上明目张胆地行窃，许多人明哲保身，只有小李勇敢地站了出来。",
+     "py": "Xiǎotōu zài gōnggòngqìchē shàng míngmù-zhāngdǎn de xíngqiè, xǔduō rén míngzhé-bǎoshēn, zhǐyǒu Xiǎo Lǐ yǒnggǎn de zhàn le chūlai.",
+     "vn": "Kẻ trộm ngang nhiên móc túi trên xe buýt, nhiều người chỉ lo giữ thân, chỉ có Tiểu Lý dũng cảm đứng ra."
+    },
+    {
+     "zh": "考试时，他居然明目张胆地作弊，一点羞耻心都没有。",
+     "py": "Kǎoshì shí, tā jūrán míngmù-zhāngdǎn de zuòbì, yìdiǎn xiūchǐxīn dōu méiyǒu.",
+     "vn": "Trong giờ thi, cậu ta lại trắng trợn gian lận, chẳng có chút liêm sỉ nào."
+    },
+    {
+     "zh": "有些网店明目张胆地卖高仿名牌，还标着“正品保证”，真是防不胜防。",
+     "py": "Yǒuxiē wǎngdiàn míngmù-zhāngdǎn de mài gāofǎng míngpái, hái biāo zhe “zhèngpǐn bǎozhèng”, zhēnshì fángbúshèngfáng.",
+     "vn": "Có những cửa hàng online ngang nhiên bán hàng nhái hàng hiệu, còn ghi “cam kết chính hãng”, đúng là phòng không xuể. (Ôn 防不胜防 — 顶石 Bài 10)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他明目张胆地帮助了那位老人。",
+     "why": "明目张胆 hiện đại mang nghĩa chê, không dùng cho việc tốt; việc tốt làm công khai dùng 光明正大.",
+     "right": "他光明正大地站出来帮助了那位老人。"
+    },
+    {
+     "wrong": "那个人很明目张胆。",
+     "why": "Thường làm trạng ngữ cho hành vi cụ thể; câu thiếu nội dung và không nhận 很.",
+     "right": "那个人明目张胆地插队。"
+    }
+   ]
+  },
+  {
+   "point": "措手不及",
+   "explain": "成语 措手不及 (cuòshǒu-bùjí). Sách: 临时来不及应付 — việc ập đến bất ngờ, không kịp đối phó. Chiết tự: 措手 = ra tay xử lý (措 = sắp đặt, xử trí — như 措施), 不及 = không kịp. Ba khung hay gặp: (1) 被打了个措手不及 / 打得……措手不及 (bị đánh cho trở tay không kịp — bài khoá dùng: 《今日头条》也是被打了个措手不及); (2) 让 / 使 / 搞得 + 某人 + 措手不及 (khiến ai trở tay không kịp — câu 趁热打铁 一.3: 搞得我们措手不及); (3) 以免……措手不及 (để khỏi bị động — lời khuyên chuẩn bị trước, ví dụ 2 của sách). Tiếng Việt khớp gần như hoàn toàn: “trở tay không kịp”. Gần nghĩa: 猝不及防 (bất ngờ không kịp phòng — văn viết), 手忙脚乱 (cuống cuồng — nhấn cảnh lộn xộn khi xử lý). Lưu ý: 措 không phải 错 (sai) — học sinh hay viết nhầm ×错手不及.",
+   "rule": "被（打了个）<strong style=\"color:var(--sky-d)\">措手不及</strong>　|　让 / 搞得 + 某人 + <strong style=\"color:var(--sky-d)\">措手不及</strong>　|　以免……<strong style=\"color:var(--sky-d)\">措手不及</strong>",
+   "examples": [
+    {
+     "zh": "这样的跨行业模仿，《今日头条》也是被打了个措手不及，一家餐饮连锁店“碰瓷营销”怎么会找一个互联网企业呢？",
+     "py": "Zhèyàng de kuà hángyè mófǎng, «Jīnrì Tóutiáo» yě shì bèi dǎ le gè cuòshǒu-bùjí, yì jiā cānyǐn liánsuǒdiàn “pèngcí yíngxiāo” zěnme huì zhǎo yí ge hùliánwǎng qǐyè ne?",
+     "vn": "Kiểu bắt chước xuyên ngành như thế khiến 《今日头条》 trở tay không kịp — một chuỗi cửa hàng ăn uống “ăn vạ để tiếp thị” sao lại nhắm vào một doanh nghiệp Internet chứ?"
+    },
+    {
+     "zh": "必须做好防洪抗灾准备工作，以免汛期到来时措手不及。",
+     "py": "Bìxū zuòhǎo fánghóng kàngzāi zhǔnbèi gōngzuò, yǐmiǎn xùnqī dàolái shí cuòshǒu-bùjí.",
+     "vn": "Phải chuẩn bị tốt công tác phòng chống lũ lụt, để khi mùa lũ đến khỏi bị trở tay không kịp."
+    },
+    {
+     "zh": "他突然把孩子扔给我们照顾，可是我们一点准备都没有，这让我们措手不及啊！",
+     "py": "Tā tūrán bǎ háizi rēng gěi wǒmen zhàogu, kěshì wǒmen yìdiǎn zhǔnbèi dōu méiyǒu, zhè ràng wǒmen cuòshǒu-bùjí a!",
+     "vn": "Anh ta đột nhiên giao con cho chúng tôi trông, mà chúng tôi chẳng chuẩn bị gì cả, thật khiến chúng tôi trở tay không kịp!"
+    },
+    {
+     "zh": "疫情来得太突然，许多小店被打了个措手不及，只能暂时关门。",
+     "py": "Yìqíng lái de tài tūrán, xǔduō xiǎodiàn bèi dǎ le gè cuòshǒu-bùjí, zhǐnéng zànshí guānmén.",
+     "vn": "Dịch bệnh ập đến quá đột ngột, nhiều cửa hàng nhỏ trở tay không kịp, đành tạm đóng cửa. (Ôn ……，以致…… — 顶石 Bài 5 có thể nối: 以致只能暂时关门)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他做事很措手不及。",
+     "why": "措手不及 là trạng thái do việc BẤT NGỜ gây ra, không phải tính cách; không nhận 很.",
+     "right": "事情来得太突然，他一时措手不及。"
+    },
+    {
+     "wrong": "老师突然考试，我们错手不及。",
+     "why": "Viết đúng là 措 (xử trí), không phải 错 (sai).",
+     "right": "老师突然考试，搞得我们措手不及。"
+    }
+   ]
+  },
+  {
+   "point": "抱大腿",
+   "explain": "惯用语 抱大腿 (bào dàtuǐ). Sách: 网络流行词，指借助其他人的优势来获得收益的行为，也有朋友间相互调侃自嘲等含义 — từ thịnh hành trên mạng, chỉ hành vi dựa vào ưu thế của người khác để thu lợi; cũng dùng khi bạn bè trêu nhau, tự giễu. Hình ảnh: ôm chặt lấy đùi người to khoẻ để được che chở, kéo theo. Hai sắc thái: (1) CHÊ — bám người có quyền, có tiếng để trục lợi (bài khoá: “抱大腿”行为 — tiệm quẩy bám vào tên tuổi Toutiao; ví dụ 2: 怀着抱大腿的心理, 不劳而获); (2) ĐÙA, thân mật — “cho em bám đùi với” (nhờ bạn giỏi kèm, nhờ người có kinh nghiệm dẫn dắt; ví dụ 3: 能抱上大腿总比一个人瞎闯要好). Là cụm động – tân, có thể tách: 抱上大腿, 抱紧大腿, 抱谁的大腿. Trong nhan đề nhỏ của bài: “油条”抱“头条”大腿？ — chen tân ngữ vào giữa: 抱 + 某人 + 大腿. Gần nghĩa: 傍大款 / 傍大牌 (từ 22), 攀高枝 (trèo cành cao). Tiếng Việt: “bám đùi”, “ôm chân”, “dựa hơi”.",
+   "rule": "<strong style=\"color:var(--sky-d)\">抱</strong> + （某人的）<strong style=\"color:var(--sky-d)\">大腿</strong>　|　<strong style=\"color:var(--sky-d)\">抱</strong>上 / 紧 + <strong style=\"color:var(--sky-d)\">大腿</strong>　|　“<strong style=\"color:var(--sky-d)\">抱大腿</strong>”行为 / 心理",
+   "examples": [
+    {
+     "zh": "网友对于这种“抱大腿”行为也发出质疑，对此今日油条相关负责人揣着明白装糊涂，直言自己不知道哪个字不能用。",
+     "py": "Wǎngyǒu duìyú zhè zhǒng “bào dàtuǐ” xíngwéi yě fāchū zhìyí, duì cǐ Jīnrì Yóutiáo xiāngguān fùzérén chuāizhe míngbai zhuāng hútu, zhíyán zìjǐ bù zhīdao nǎge zì bù néng yòng.",
+     "vn": "Cư dân mạng cũng đặt dấu hỏi về hành vi “bám đùi” này; người phụ trách của 今日油条 thì biết mà giả vờ ngây ngô, nói thẳng rằng mình không biết chữ nào không được dùng."
+    },
+    {
+     "zh": "如果怀着抱大腿的心理，想要在职场上不劳而获，那么你永远也不会进步。",
+     "py": "Rúguǒ huái zhe bào dàtuǐ de xīnlǐ, xiǎngyào zài zhíchǎng shàng bùláo'érhuò, nàme nǐ yǒngyuǎn yě bú huì jìnbù.",
+     "vn": "Nếu mang tâm lý bám đùi, muốn chốn công sở không làm mà hưởng, thì bạn mãi mãi cũng không tiến bộ được."
+    },
+    {
+     "zh": "自己在这儿也是人生地不熟，能抱上大腿总比一个人瞎闯要好得多。",
+     "py": "Zìjǐ zài zhèr yě shì rénshēng dì bù shú, néng bào shàng dàtuǐ zǒng bǐ yí ge rén xiā chuǎng yào hǎo de duō.",
+     "vn": "Mình ở đây cũng lạ nước lạ cái, bám được một chỗ dựa vẫn hơn nhiều so với một mình mò mẫm."
+    },
+    {
+     "zh": "考试前，学渣们纷纷抱学霸的大腿，求他划重点。",
+     "py": "Kǎoshì qián, xuézhā men fēnfēn bào xuébà de dàtuǐ, qiú tā huà zhòngdiǎn.",
+     "vn": "Trước kỳ thi, đám “học dốt” lần lượt bám đùi “học bá”, xin cậu ấy khoanh vùng trọng tâm. (dùng đùa, thân mật)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他抱大腿了他的老板。",
+     "why": "抱大腿 là động – tân, người được bám chen vào giữa: 抱 + 某人 + 的 + 大腿.",
+     "right": "他抱紧了老板的大腿。"
+    },
+    {
+     "wrong": "他非常抱大腿。",
+     "why": "Cụm động – tân không nhận 非常; muốn nói “hay dựa hơi” dùng 总想 / 喜欢 + 抱大腿.",
+     "right": "他总想抱别人的大腿，自己却不努力。"
+    }
+   ]
+  },
+  {
+   "point": "抖机灵",
+   "explain": "惯用语 抖机灵 (dǒu jīling). Sách: 北方方言，一般是指显示自己，特指轻浮表现，耍小聪明，含贬义 — phương ngữ miền Bắc, thường chỉ việc phô trương bản thân, đặc biệt là biểu hiện hời hợt, giở khôn vặt; mang nghĩa chê. (Sách phiên dǒujīlíng; khẩu ngữ thường đọc jīling với ling nhẹ.) 抖 = giũ ra, phô ra (như 抖威风 — ra oai); 机灵 = lanh lợi. Là cụm động – tân nên tách được: 抖了个机灵 (giở một trò lanh — ví dụ 3), 抖得一手好机灵 (bài khoá: “giở trò lanh” rất giỏi — 一手 = một ngón nghề, giọng mỉa khen). Dùng nói về câu nói đùa, cách đặt tên, trả lời láu lỉnh để gây cười / thu hút chú ý nhưng thiếu chiều sâu. Gần nghĩa: 耍小聪明 (giở khôn vặt), 卖弄 (khoe mẽ). Đối lập trong ví dụ 2: 善良 / 真诚 “được lòng người” hơn 抖机灵. Tiếng Việt: “khoe khôn”, “làm trò lanh”, “bắt trend nói đùa”, “láu cá”.",
+   "rule": "<strong style=\"color:var(--sky-d)\">抖</strong>（了个 / 得一手好）<strong style=\"color:var(--sky-d)\">机灵</strong>　|　S + 爱 / 喜欢 + <strong style=\"color:var(--sky-d)\">抖机灵</strong>",
+   "examples": [
+    {
+     "zh": "乍听起来，“今日油条”抖得一手好机灵，起名者脑洞大开，着实让人佩服。",
+     "py": "Zhà tīng qǐlai, “Jīnrì Yóutiáo” dǒu de yìshǒu hǎo jīling, qǐmíngzhě nǎodòng dàkāi, zhuóshí ràng rén pèifú.",
+     "vn": "Mới nghe qua thì “今日油条” đúng là khéo “làm trò lanh”, người đặt tên trí tưởng tượng bay xa, thật khiến người ta phục."
+    },
+    {
+     "zh": "善良对于一个情感节目主持人而言是非常重要的，它比抖机灵更能赢得人心。",
+     "py": "Shànliáng duìyú yí ge qínggǎn jiémù zhǔchírén éryán shì fēicháng zhòngyào de, tā bǐ dǒu jīling gèng néng yíngdé rénxīn.",
+     "vn": "Lòng tốt đối với một người dẫn chương trình tình cảm là vô cùng quan trọng, nó còn chiếm được lòng người hơn những trò khôn vặt."
+    },
+    {
+     "zh": "泡吧的时候没想到碰到了老师，我立马抖了个机灵，端起盘子假装在兼职上班。",
+     "py": "Pàobā de shíhou méi xiǎngdào pèngdào le lǎoshī, wǒ lìmǎ dǒu le gè jīling, duānqǐ pánzi jiǎzhuāng zài jiānzhí shàngbān.",
+     "vn": "Đang đi bar thì không ngờ gặp thầy giáo, tôi lập tức giở một trò lanh: bưng cái khay lên giả vờ đang làm thêm."
+    },
+    {
+     "zh": "面试时别总想着抖机灵，考官更看重的是你实实在在的能力。",
+     "py": "Miànshì shí bié zǒng xiǎng zhe dǒu jīling, kǎoguān gèng kànzhòng de shì nǐ shíshí-zàizài de nénglì.",
+     "vn": "Lúc phỏng vấn đừng cứ nghĩ đến chuyện khoe khôn, giám khảo coi trọng hơn là năng lực thực chất của bạn. (Ôn 比起……更…… — 顶石 Bài 6)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他抖机灵地解决了这个复杂的技术问题。",
+     "why": "抖机灵 mang nghĩa chê, chỉ khôn vặt bề ngoài; giải quyết vấn đề phức tạp nhờ thông minh thật thì dùng 机智地 / 巧妙地.",
+     "right": "他巧妙地解决了这个复杂的技术问题。"
+    },
+    {
+     "wrong": "他抖机灵了一个。",
+     "why": "Lượng từ chen giữa: 抖了个机灵.",
+     "right": "他抖了个机灵，把大家都逗笑了。"
+    }
+   ]
+  },
+  {
+   "point": "脑洞大开",
+   "explain": "惯用语 / thành ngữ mạng 脑洞大开 (nǎodòng dàkāi). Sách: 想象天马行空，联想极其丰富、奇特，甚至到了令人吃惊的地步 — tưởng tượng phóng khoáng như ngựa trời bay giữa không trung, liên tưởng cực kỳ phong phú, kỳ lạ, thậm chí đến mức khiến người ta kinh ngạc. Cấu tạo: 脑洞 (từ 26 — “lỗ hổng” trong não, tức trí tưởng tượng) + 大开 (mở toang). Dùng cho người (起名者脑洞大开), tác phẩm, ý tưởng (让人脑洞大开的电影 — bộ phim khiến người xem như được mở mang trí tưởng tượng). Hai khung: (1) S + 脑洞大开 (ai đó tưởng tượng bay bổng); (2) 让 / 令人 + 脑洞大开 (khiến người khác bùng nổ ý tưởng). Sắc thái: thường là khen hoặc trêu vui; trong bài khoá mang chút mỉa (khen cái tên “sáng tạo” nhưng thực ra là nhái). Gần nghĩa: 天马行空 (lời giải nghĩa của sách), 异想天开 (nghĩ chuyện viển vông — nghĩa chê). Tiếng Việt: “não bay xa”, “trí tưởng tượng bùng nổ”, “ý tưởng bá đạo”.",
+   "rule": "S + <strong style=\"color:var(--sky-d)\">脑洞大开</strong>　|　让 / 令人 + <strong style=\"color:var(--sky-d)\">脑洞大开</strong> + 的 + N",
+   "examples": [
+    {
+     "zh": "乍听起来，“今日油条”抖得一手好机灵，起名者脑洞大开，着实让人佩服。",
+     "py": "Zhà tīng qǐlai, “Jīnrì Yóutiáo” dǒu de yìshǒu hǎo jīling, qǐmíngzhě nǎodòng dàkāi, zhuóshí ràng rén pèifú.",
+     "vn": "Mới nghe qua thì “今日油条” đúng là khéo “làm trò lanh”, người đặt tên trí tưởng tượng bay xa, thật khiến người ta phục."
+    },
+    {
+     "zh": "这部让人脑洞大开的电影，绝对会给你带来前所未有的体验。",
+     "py": "Zhè bù ràng rén nǎodòng dàkāi de diànyǐng, juéduì huì gěi nǐ dàilái qiánsuǒwèiyǒu de tǐyàn.",
+     "vn": "Bộ phim khiến người xem bùng nổ trí tưởng tượng này chắc chắn sẽ đem lại cho bạn trải nghiệm chưa từng có."
+    },
+    {
+     "zh": "在老师的启发下，同学们脑洞大开，造出了很多精彩的句子。",
+     "py": "Zài lǎoshī de qǐfā xià, tóngxuémen nǎodòng dàkāi, zào chū le hěn duō jīngcǎi de jùzi.",
+     "vn": "Được thầy cô gợi mở, các bạn học sinh nảy ra đủ ý tưởng, đặt được rất nhiều câu hay."
+    },
+    {
+     "zh": "这位设计师脑洞大开，把废旧轮胎改造成了漂亮的沙发，可谓变废为宝。",
+     "py": "Zhè wèi shèjìshī nǎodòng dàkāi, bǎ fèijiù lúntāi gǎizào chéng le piàoliang de shāfā, kěwèi biàn fèi wéi bǎo.",
+     "vn": "Nhà thiết kế này nghĩ ra ý tưởng bá đạo: biến lốp xe cũ thành chiếc sofa xinh đẹp, có thể nói là biến phế thải thành báu vật. (Ôn 可谓 — 顶石 Bài 3)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他脑洞大开地睡着了。",
+     "why": "脑洞大开 nói về sự tưởng tượng, sáng tạo; không làm trạng ngữ cho hành động không liên quan.",
+     "right": "他躺在床上脑洞大开，想出了一个新故事。"
+    },
+    {
+     "wrong": "这个想法很脑洞大开。",
+     "why": "Không thêm 很; nói 这个想法脑洞很大 hoặc 让人脑洞大开.",
+     "right": "这个想法真让人脑洞大开。"
+    }
+   ]
+  },
+  {
+   "point": "蹭IP（热度）",
+   "explain": "惯用语 蹭IP（热度）(cèng IP / cèng rèdù). Sách: 借助广为人知的品牌形象来让自己进入大众视野，借助热点事物，增加自己的关注度 — dựa vào hình ảnh thương hiệu ai cũng biết để đưa mình vào tầm mắt công chúng; dựa vào sự kiện nóng để tăng độ chú ý cho mình. IP (intellectual property — sở hữu trí tuệ) trong tiếng Trung mạng chỉ một “thương hiệu văn hoá” nổi tiếng: nhân vật, bộ phim, tên ứng dụng (IP《今日头条》). 蹭 (từ 28) = ké, dùng chùa. Hai cụm: 蹭IP (ké một thương hiệu / tác phẩm nổi tiếng) và 蹭热度 (ké độ hot của một sự kiện, người nổi tiếng đang được bàn tán). Là động – tân nên chen được: 蹭个热度 (bài khoá: 跨界蹭个热度而已), 蹭了一波热度. Sắc thái: chê hoặc trung tính (marketing). Liên quan: 碰瓷营销 (từ 17), 抱大腿 (điểm 17), 傍大牌 (từ 22) — cả bài khoá xoay quanh nhóm từ “ăn theo” này. Tiếng Việt mạng: “ké fame”, “ăn theo trend”, “đu trend”.",
+   "rule": "<strong style=\"color:var(--sky-d)\">蹭</strong> + IP / <strong style=\"color:var(--sky-d)\">热度</strong>　|　<strong style=\"color:var(--sky-d)\">蹭</strong>个 / 一波 + <strong style=\"color:var(--sky-d)\">热度</strong>　|　“<strong style=\"color:var(--sky-d)\">蹭IP</strong>”的行为",
+   "examples": [
+    {
+     "zh": "然而，很多“蹭IP”的行为可不是“好玩”就能说得过去的，还得经受法律的审视。",
+     "py": "Rán'ér, hěn duō “cèng IP” de xíngwéi kě bú shì “hǎowán” jiù néng shuō de guòqù de, hái děi jīngshòu fǎlǜ de shěnshì.",
+     "vn": "Thế nhưng, nhiều hành vi “ké IP” đâu phải cứ bảo “cho vui” là xong; chúng còn phải chịu sự xem xét của pháp luật."
+    },
+    {
+     "zh": "这位网红通过蹭IP，赚了许多关注度。",
+     "py": "Zhè wèi wǎnghóng tōngguò cèng IP, zhuàn le xǔduō guānzhùdù.",
+     "vn": "Người nổi tiếng mạng này nhờ ké IP mà kiếm được rất nhiều sự chú ý."
+    },
+    {
+     "zh": "商家为了搏人们的眼球、蹭IP，设计的广告词往往夸大或扭曲了客观事实。",
+     "py": "Shāngjiā wèile bó rénmen de yǎnqiú, cèng IP, shèjì de guǎnggàocí wǎngwǎng kuādà huò niǔqū le kèguān shìshí.",
+     "vn": "Để giành sự chú ý của mọi người và ké IP, câu quảng cáo người bán thiết kế ra thường phóng đại hoặc bóp méo sự thật khách quan."
+    },
+    {
+     "zh": "某明星刚宣布结婚，就有商家推出“同款婚纱”蹭热度，这种做法未免太功利了。",
+     "py": "Mǒu míngxīng gāng xuānbù jiéhūn, jiù yǒu shāngjiā tuīchū “tóngkuǎn hūnshā” cèng rèdù, zhè zhǒng zuòfǎ wèimiǎn tài gōnglì le.",
+     "vn": "Một ngôi sao vừa công bố kết hôn, đã có người bán tung ra “váy cưới cùng mẫu” để ké độ hot; cách làm này không khỏi quá vụ lợi. (Ôn 未免 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他很蹭热度。",
+     "why": "蹭热度 là động – tân, không nhận 很; nói 爱蹭热度 / 总蹭热度.",
+     "right": "他总爱蹭热度。"
+    },
+    {
+     "wrong": "这家店蹭热度了《今日头条》。",
+     "why": "热度 đã là tân ngữ, không thêm tân ngữ nữa; nói 蹭……的热度.",
+     "right": "这家店蹭了《今日头条》的热度。"
+    }
+   ]
+  },
+  {
+   "point": "井水不犯河水",
+   "explain": "俗语 井水不犯河水 (jǐngshuǐ bú fàn héshuǐ). Sách: 井水在井里，河水在河里，两处的水不会相遇，比喻互不干扰，彼此间没有矛盾冲突 — nước giếng ở trong giếng, nước sông ở trong sông, hai nơi không gặp nhau; ví hai bên không can thiệp vào nhau, không có mâu thuẫn xung đột. 犯 = xâm phạm (như 侵犯). Tiếng Việt có câu tương ứng gần như nguyên văn: “nước giếng không phạm nước sông”, hoặc “đường ai nấy đi”, “việc ai nấy làm”. Chức năng: vị ngữ (咱们井水不犯河水 — thường kèm 你干你的，我干我的), định ngữ (井水不犯河水的关系 — bài khoá), có khi đặt trong ngoặc kép (ví dụ 3). Sắc thái trung tính, đôi khi lạnh lùng (tuyên bố không dính dáng). Trong bài: nếu 《今日头条》 không được công nhận là nhãn hiệu nổi tiếng thì hai bên khác ngành, “nước giếng không phạm nước sông” — tức không xâm phạm nhau về mặt pháp lý. Lưu ý đọc: 不 trước 犯 (thanh 4) biến thành bú.",
+   "rule": "A和B + <strong style=\"color:var(--sky-d)\">井水不犯河水</strong>　|　<strong style=\"color:var(--sky-d)\">井水不犯河水</strong>的 + 关系　|　你……你的，我……我的，<strong style=\"color:var(--sky-d)\">井水不犯河水</strong>",
+   "examples": [
+    {
+     "zh": "还得看《今日头条》能否被判定为中国驰名商标，可以的话他就能顺利追究模仿企业的责任。否则两者只能是井水不犯河水的关系。",
+     "py": "Hái děi kàn «Jīnrì Tóutiáo» néngfǒu bèi pàndìng wéi Zhōngguó chímíng shāngbiāo, kěyǐ de huà tā jiù néng shùnlì zhuījiū mófǎng qǐyè de zérèn. Fǒuzé liǎngzhě zhǐnéng shì jǐngshuǐ bú fàn héshuǐ de guānxi.",
+     "vn": "Còn phải xem 《今日头条》 có được công nhận là nhãn hiệu nổi tiếng của Trung Quốc hay không; nếu được thì họ có thể thuận lợi truy cứu trách nhiệm của doanh nghiệp bắt chước. Nếu không thì hai bên chỉ có thể là quan hệ nước giếng không phạm nước sông."
+    },
+    {
+     "zh": "你干你的，我干我的，咱们井水不犯河水。",
+     "py": "Nǐ gàn nǐ de, wǒ gàn wǒ de, zánmen jǐngshuǐ bú fàn héshuǐ.",
+     "vn": "Anh làm việc của anh, tôi làm việc của tôi, chúng ta nước giếng không phạm nước sông."
+    },
+    {
+     "zh": "有多少家银行就有多少张卡，各家银行的POS机也是你挨着我，我挨着你，彼此“井水不犯河水”。",
+     "py": "Yǒu duōshao jiā yínháng jiù yǒu duōshao zhāng kǎ, gè jiā yínháng de POS jī yě shì nǐ āizhe wǒ, wǒ āizhe nǐ, bǐcǐ “jǐngshuǐ bú fàn héshuǐ”.",
+     "vn": "Có bao nhiêu ngân hàng thì có bấy nhiêu loại thẻ, máy POS của các ngân hàng cũng cái này sát cái kia, nhưng “nước giếng không phạm nước sông”."
+    },
+    {
+     "zh": "邻居两家以前井水不犯河水，自从为停车位吵了一架，就成了冤家。",
+     "py": "Línjū liǎng jiā yǐqián jǐngshuǐ bú fàn héshuǐ, zìcóng wèi tíngchēwèi chǎo le yí jià, jiù chéng le yuānjia.",
+     "vn": "Hai nhà hàng xóm trước đây chẳng dính dáng gì nhau, từ khi cãi nhau một trận vì chỗ đỗ xe thì thành oan gia. (起因 — từ 8: nguồn cơn là chỗ đỗ xe)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我们井水不犯河水地合作了很多年。",
+     "why": "井水不犯河水 = KHÔNG liên quan, không can thiệp; mâu thuẫn với “hợp tác nhiều năm”.",
+     "right": "我们合作了很多年，一直相处得很好。 / 我们两家公司井水不犯河水，从来没有合作过。"
+    },
+    {
+     "wrong": "他们俩的关系很井水不犯河水。",
+     "why": "Không thêm 很; dùng làm định ngữ: 井水不犯河水的关系.",
+     "right": "他们俩是井水不犯河水的关系。"
+    }
+   ]
+  },
+  {
+   "point": "打擦边球",
+   "explain": "惯用语 打擦边球 (dǎ cābiānqiú). Sách: 打乒乓球时擦着球台边沿的球，后来把做在规定的界限边缘而不违反规定的事比喻为打擦边球 — trong bóng bàn, quả bóng sượt qua mép bàn (vẫn tính là hợp lệ, đối thủ rất khó đỡ); về sau ví việc làm ở sát mép giới hạn của quy định mà không vi phạm quy định là “đánh bóng chạm mép”. Hiện nay thường mang ý CHÊ: lợi dụng kẽ hở, làm những việc “gần như vi phạm” mà khó xử lý — gần với “lách luật” trong tiếng Việt. Khung: 打 + 擦边球 (động – tân): 打了个擦边球, 被打擦边球 (bị người khác lách luật nhằm vào mình — nhan đề nhỏ trong bài: 屡屡被打擦边球), 打擦边球的 + N (定语: 打擦边球的主播 / 广告 — ví dụ 3, ví dụ 2). Liên quan: 钻……的空子 (顶石 Bài 3 — lách kẽ hở của …), 投机取巧 (顶石 Bài 3). Tiếng Việt: “lách luật”, “đi đường biên”, “làm sát nút ranh giới”.",
+   "rule": "<strong style=\"color:var(--sky-d)\">打擦边球</strong>　|　<strong style=\"color:var(--sky-d)\">打</strong>了个<strong style=\"color:var(--sky-d)\">擦边球</strong>　|　（被）<strong style=\"color:var(--sky-d)\">打擦边球</strong>　|　<strong style=\"color:var(--sky-d)\">打擦边球</strong>的 + N（广告 / 主播 / 行为）",
+   "examples": [
+    {
+     "zh": "屡屡被打擦边球，企业应如何保护商标？",
+     "py": "Lǚlǚ bèi dǎ cābiānqiú, qǐyè yīng rúhé bǎohù shāngbiāo?",
+     "vn": "Liên tục bị “đánh bóng chạm mép”, doanh nghiệp nên bảo vệ nhãn hiệu thế nào?"
+    },
+    {
+     "zh": "有的企业通过打擦边球广告来吸引消费者的目光。",
+     "py": "Yǒude qǐyè tōngguò dǎ cābiānqiú guǎnggào lái xīyǐn xiāofèizhě de mùguāng.",
+     "vn": "Có doanh nghiệp dùng quảng cáo lách luật để thu hút ánh mắt người tiêu dùng."
+    },
+    {
+     "zh": "政府需要加大网络文化的监管力度，对打擦边球的主播和平台进行封号，对损害民众利益的行为要予以处罚。",
+     "py": "Zhèngfǔ xūyào jiādà wǎngluò wénhuà de jiānguǎn lìdù, duì dǎ cābiānqiú de zhǔbō hé píngtái jìnxíng fēnghào, duì sǔnhài mínzhòng lìyì de xíngwéi yào yǔyǐ chǔfá.",
+     "vn": "Chính phủ cần tăng cường giám sát văn hoá mạng, khoá tài khoản những người livestream và nền tảng lách luật, xử phạt các hành vi tổn hại lợi ích người dân."
+    },
+    {
+     "zh": "这家店把名字改成“今日油条”，正是钻了法律的空子，打了个擦边球。",
+     "py": "Zhè jiā diàn bǎ míngzi gǎichéng “Jīnrì Yóutiáo”, zhèng shì zuān le fǎlǜ de kòngzi, dǎ le gè cābiānqiú.",
+     "vn": "Cửa hàng này đổi tên thành “今日油条” chính là lách kẽ hở pháp luật, đánh một quả bóng chạm mép. (Ôn 钻……的空子 — 顶石 Bài 3)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他打擦边球地完成了任务。",
+     "why": "打擦边球 là cụm động – tân, không làm trạng ngữ với 地.",
+     "right": "他打了个擦边球，勉强完成了任务。"
+    },
+    {
+     "wrong": "这个广告很擦边球。",
+     "why": "擦边球 là danh từ, đi với 打; làm định ngữ: 打擦边球的广告.",
+     "right": "这是一个打擦边球的广告。"
+    }
+   ]
+  },
+  {
+   "point": "搭便车",
+   "explain": "惯用语 搭便车 (dā biànchē). Sách: 乘坐顺路可免费的车，引申为不付出而坐享他人劳动成果 — đi nhờ chiếc xe tiện đường, không mất tiền; nghĩa mở rộng: không bỏ công sức mà ngồi hưởng thành quả lao động của người khác. 搭 = đi nhờ, quá giang (搭车, 搭飞机); 便车 = xe tiện đường. Nghĩa đen dùng bình thường (搭朋友的便车回家). Nghĩa bóng (thường đặt trong ngoặc kép) là thuật ngữ kinh tế – pháp lý: “搭便车”行为 / 现象 — doanh nghiệp bám danh tiếng, uy tín của thương hiệu khác để bán hàng (bài khoá: 傍名牌搭便车行为). Trong kinh tế học còn có “vấn đề kẻ đi xe không trả tiền” (free rider — 搭便车问题). Gần nghĩa: 坐享其成 (ngồi không hưởng thành quả), 分一杯羹 (顶石 Bài 15 — ví dụ 2 của sách dùng kèm: 欲免费从“前人”身上分一杯“现成的”羹), 傍名牌. Tiếng Việt: “đi nhờ xe”, “ăn theo”, “hưởng ké”, “ngồi mát ăn bát vàng”.",
+   "rule": "<strong style=\"color:var(--sky-d)\">搭</strong> + （某人的）<strong style=\"color:var(--sky-d)\">便车</strong>　|　“<strong style=\"color:var(--sky-d)\">搭便车</strong>”行为 / 现象 / 商家",
+   "examples": [
+    {
+     "zh": "而恶意抢注商标、傍名牌搭便车行为，被法律“否决”则是理所当然的。",
+     "py": "Ér èyì qiǎngzhù shāngbiāo, bàng míngpái dā biànchē xíngwéi, bèi fǎlǜ “fǒujué” zé shì lǐsuǒdāngrán de.",
+     "vn": "Còn những hành vi ác ý đăng ký chặn trước nhãn hiệu, bám danh thương hiệu để “đi nhờ xe”, bị pháp luật “bác bỏ” là chuyện đương nhiên."
+    },
+    {
+     "zh": "各行各业都出现了大大小小的“精明”商家，欲免费从“前人”身上分一杯“现成的”羹，家居行业更是“搭便车”现象的高发区。",
+     "py": "Gè háng gè yè dōu chūxiàn le dàdà-xiǎoxiǎo de “jīngmíng” shāngjiā, yù miǎnfèi cóng “qiánrén” shēnshang fēn yì bēi “xiànchéng de” gēng, jiājū hángyè gèng shì “dā biànchē” xiànxiàng de gāofāqū.",
+     "vn": "Ngành nghề nào cũng xuất hiện những người bán “khôn lỏi” lớn nhỏ, muốn chia không một phần “ăn sẵn” từ “người đi trước”; ngành đồ gia dụng nội thất lại càng là vùng “ăn theo” xảy ra nhiều nhất."
+    },
+    {
+     "zh": "令人唏嘘的是，不少知名品牌面对“搭便车”商家的挑衅和伎俩，显得有些束手无策，甚至宁可退避三舍。",
+     "py": "Lìng rén xīxū de shì, bùshǎo zhīmíng pǐnpái miànduì “dā biànchē” shāngjiā de tiǎoxìn hé jìliǎng, xiǎnde yǒuxiē shùshǒu-wúcè, shènzhì nìngkě tuìbì-sānshè.",
+     "vn": "Điều khiến người ta ngậm ngùi là không ít thương hiệu nổi tiếng trước sự khiêu khích và mánh khoé của những người bán “ăn theo” lại tỏ ra bó tay, thậm chí thà lùi lại tránh xa."
+    },
+    {
+     "zh": "小组作业里总有人想搭便车，什么都不做，最后却和大家拿一样的分数。",
+     "py": "Xiǎozǔ zuòyè lǐ zǒng yǒurén xiǎng dā biànchē, shénme dōu bú zuò, zuìhòu què hé dàjiā ná yíyàng de fēnshù.",
+     "vn": "Trong bài tập nhóm lúc nào cũng có người muốn hưởng ké, chẳng làm gì cả mà cuối cùng lại được điểm như mọi người. (Ôn 白白 — 顶石 Bài 6: người khác làm không công cho họ)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他搭便车了很多人的成果。",
+     "why": "搭便车 là động – tân, không mang thêm tân ngữ; nói 坐享……的成果 hoặc 搭……的便车.",
+     "right": "他总想搭别人的便车，坐享其成。"
+    },
+    {
+     "wrong": "我们公司很搭便车。",
+     "why": "Không thêm 很; nói 存在“搭便车”现象 / 想搭便车.",
+     "right": "我们公司有些人总想搭便车。"
+    }
+   ]
+  }
+ ]
+}

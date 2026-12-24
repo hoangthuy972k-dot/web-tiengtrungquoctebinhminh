@@ -34,4 +34,21 @@
       $('lhCnKhu').hidden = false;
     }
   }).catch(function () { $('lhLop').innerHTML = '<p class="lh-cho">Chưa tải được lịch lớp. Em tải lại trang, hoặc nhắn Zalo cho cô.</p>'; });
+
+  // Bang vang HSK (bang-vang.js): moi thang 1 khoi; em da dang nhap thay ten day du, khach thay "Lan N."
+  var tok = '';
+  try { tok = (JSON.parse(localStorage.getItem('hyv_auth') || 'null') || {}).token || ''; } catch (e) { tok = ''; }
+  fetch('/api/bang-vang', tok ? { headers: { Authorization: 'Bearer ' + tok } } : {}).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+    var co = (d.thang || []).filter(function (t) { return t.ds.length; });
+    if (!co.length) return;
+    $('lhBv').innerHTML = co.map(function (t) {
+      return '<div class="lh-bv-thang"><h3>' + esc(t.nhan) + ' <span>' + t.ds.length + ' bạn</span></h3><ol class="lh-bv">' + t.ds.map(function (x) {
+        return '<li class="' + (x.loai === 'Thi HSK thật' ? 'is-that' : '') + '"><span class="lh-bv-huy" aria-hidden="true">' + (x.loai === 'Thi HSK thật' ? '🏆' : '🏅') + '</span>' +
+          '<span class="lh-bv-ten"><b>' + esc(x.ten) + '</b><small>' + esc(x.loai) + (x.ngay ? ' · ' + esc(x.ngay) : '') + (x.ghi ? ' · ' + esc(x.ghi) : '') + '</small></span>' +
+          '<span class="lh-bv-cap">' + esc(x.cap) + (x.diem ? '<small>' + esc(x.diem) + '</small>' : '') + '</span></li>';
+      }).join('') + '</ol></div>';
+    }).join('');
+    $('bang-vang').hidden = false;
+    if (location.hash === '#bang-vang') $('bang-vang').scrollIntoView();
+  }).catch(function () { /* khong co bang vang thi thoi */ });
 })();

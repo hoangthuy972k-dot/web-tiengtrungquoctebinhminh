@@ -107,12 +107,13 @@ module.exports = function (app, o) {
   async function tongHop() {
     const now = Date.now();
     const homNay = o.vnDayKey(now);
-    const [tks, ngayHoc, diemNgay, sao, partDone] = await Promise.all([
+    const [tks, ngayHoc, diemNgay, sao, partDone, lopSt] = await Promise.all([
       docTaiKhoan(),
       an(docNgayHoc),
       an(() => docDiemNgay(congNgay(homNay, -120))),
       an(docSao),
       an(() => o.loadPartDone()),
+      an(() => o.loadClassState()),
     ]);
     const coTk = new Map(tks.map((u) => [u.id, u]));
     const ngayCua = new Map(); // uid -> Set ngay
@@ -267,6 +268,71 @@ module.exports = function (app, o) {
       tuans: tuans.map((t) => nhomTuan[t]),
       trangThai,
       pheu: pheuDs,
+      bangDo: bangDo(tks, ngayCua, lopSt, homNay, now),
+    };
+  }
+
+  // ---------- Bang do giu chan (2026-12-24) ----------
+  // Cach tinh giong so lieu nganh (OneSignal 2024): "Ngay N" = em co hoc DUNG ngay thu N sau hom tao tai khoan.
+  // Moi so chia 2 nhom: hoc sinh lop (co trong 1 lop / danh sach lop cua co) va tu hoc. Khong tra ten / ma ai.
+  const SO_TUAN_DO = 10;
+  const MOC = [1, 7, 30];
+  function bangDo(tks, ngayCua, lopSt, homNay, now) {
+    const lop = new Set();
+    const st = lopSt || {};
+    Object.keys(st.members || {}).forEach((uid) => { if (st.members[uid]) lop.add(uid); });
+    (st.roster || []).forEach((r) => { if (r && r.userId) lop.add(r.userId); });
+    const nhomCua = (uid) => (lop.has(uid) ? 'lop' : 'tu');
+    const moiO = () => ({ lop: { co: 0, du: 0 }, tu: { co: 0, du: 0 } });
+
+    // 1) Theo tuan tao tai khoan: ngay 1 / 7 / 30
+    const tuanNay = o.vnWeekKey(now);
+    const tuans = [];
+    for (let i = 0; i < SO_TUAN_DO; i++) tuans.push(congNgay(tuanNay, -7 * i));
+    const theoTuan = {};
+    tuans.forEach((t) => { theoTuan[t] = { tuan: t, nhan: nhanTuan(t), moi: { lop: 0, tu: 0 }, moc: MOC.map(moiO) }; });
+    const cong = { moi: { lop: 0, tu: 0 }, moc: MOC.map(moiO) }; // cong ca SO_TUAN_DO tuan
+    tks.forEach((u) => {
+      if (!u.ngay) return;
+      const g = theoTuan[o.vnWeekKey(Date.parse(u.ngay + 'T12:00:00Z') - o.VN_OFFSET_MS)];
+      if (!g) return;
+      const n = nhomCua(u.id), s = ngayCua.get(u.id) || new Set();
+      g.moi[n]++; cong.moi[n]++;
+      MOC.forEach((m, i) => {
+        const k = congNgay(u.ngay, m);
+        if (k >= homNay) return; // ngay do chua troi qua het -> chua tinh
+        [g.moc[i][n], cong.moc[i][n]].forEach((x) => { x.du++; if (s.has(k)) x.co++; });
+      });
+    });
+
+    // 2) Kieu CURR theo tuan: em hoc ca 2 tuan truoc -> tuan nay con hoc khong
+    const tuanCua = (k) => o.vnWeekKey(Date.parse(k + 'T12:00:00Z') - o.VN_OFFSET_MS);
+    const tuanHoc = new Map(); // uid -> Set tuan
+    ngayCua.forEach((s, uid) => {
+      const w = new Set();
+      s.forEach((k) => w.add(tuanCua(k)));
+      tuanHoc.set(uid, w);
+    });
+    const curr = [];
+    for (let i = 0; i < 6; i++) {
+      const t = congNgay(tuanNay, -7 * i), t1 = congNgay(t, -7), t2 = congNgay(t, -14);
+      const x = { tuan: t, nhan: nhanTuan(t), dangDo: i === 0, lop: { co: 0, du: 0 }, tu: { co: 0, du: 0 } };
+      tuanHoc.forEach((w, uid) => {
+        if (!w.has(t1) || !w.has(t2)) return;
+        const n = x[nhomCua(uid)];
+        n.du++;
+        if (w.has(t)) n.co++;
+      });
+      curr.push(x);
+    }
+    return {
+      moc: MOC,
+      soLop: tks.filter((u) => lop.has(u.id)).length,
+      soTu: tks.filter((u) => !lop.has(u.id)).length,
+      tuans: tuans.map((t) => theoTuan[t]),
+      cong,
+      curr,
+      nganh: { nguon: 'OneSignal 2024 — ứng dụng giáo dục, trung bình', moc: [27.5, 17.8, 8] },
     };
   }
 

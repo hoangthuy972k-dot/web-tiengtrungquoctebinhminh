@@ -1169,10 +1169,26 @@
     if (!$('#welcome')) return;
     $('#welcomeClose').addEventListener('click', function () { writeJSON(WELCOME_KEY, true); renderWelcome(); });
     $('#welcomeTry').addEventListener('click', function () { startFirstLesson(capBatDau()); });
+    if ($('#welcomeMoi')) $('#welcomeMoi').addEventListener('click', batDauPhatAm);
     $('#levelQuizBtn').addEventListener('click', openLevelQuiz);
     renderWelcome();
   }
 
+  // Cua "Mới bắt đầu" cho khach lan dau (2026-12-24): mo thang buoc Khoi dong bai 1 HSK 1 (3.0) — 1 phut phat am
+  // (nghe chon thanh dieu, phan biet am de nham, co giai thich) + ghep tranh: xong buoc la co loi moi tao tai khoan (Để sau).
+  function batDauPhatAm() {
+    var cap = READY_LEVELS.hsk1v3 ? 'hsk1v3' : capBatDau();
+    var b1 = ((APP_DATA.lessons && APP_DATA.lessons[cap]) || []).slice().sort(function (a, b) { return a.number - b.number; })[0];
+    if (!b1) { selectLevel(cap); return; }
+    practiceLevel = cap;
+    currentLevelId = cap;
+    renderLevelSubmenu();
+    showLessonHub(cap, b1);
+    var i = -1;
+    pathStepsOf(b1).forEach(function (st, j) { if (i < 0 && st.key === 'warmup') i = j; });
+    if (i >= 0) openPathStep(cap, b1, i);
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
   // Mo thang lo trinh bai 1 cua cap do (hoc thu, khong can dang ky)
   // Em chua hoc bai nao thi bat dau o cap nao: cap em da ghim > cap bai kiem tra goi y > HSK 1 giao trinh moi
   function capBatDau() {
@@ -4113,7 +4129,7 @@
   var fqLan = 0;
   function fqDangLam() {
     var st = fqState, sec = document.getElementById('finalPractice');
-    return !!(st && !st.daChoRoi && sec && !sec.hidden && st.items && st.log.length > 0 && st.log.length < st.items.length);
+    return !!(st && !st.daChoRoi && !st.laiSai && sec && !sec.hidden && st.items && st.log.length > 0 && st.log.length < st.items.length);
   }
   // true = duoc roi man kiem tra (khong dang lam, hoac em dong y thoat)
   function fqChoRoi() {
@@ -4126,7 +4142,7 @@
   }
   function fqLuu() {
     var st = fqState;
-    if (!st || !st.lesson || !st.items) return;
+    if (!st || !st.lesson || !st.items || st.laiSai) return; // lam lai cau sai: chi de luyen, khong luu thanh "bai dang lam do"
     if (st.log.length >= st.items.length) return; // xong de -> fqFinish xoa
     var items = st.items.map(function (it) {
       var o = {};
@@ -4386,7 +4402,7 @@
       }).join('') + '</div>';
     }
     wrap.innerHTML = pgbHtml('fq', total) +
-      '<div class="vp-quiz-counter">Câu ' + (st.pos + 1) + '/' + total + ' · ' + it.kind + '</div>' +
+      '<div class="vp-quiz-counter">' + (st.laiSai ? 'Làm lại câu sai · ' : '') + 'Câu ' + (st.pos + 1) + '/' + total + ' · ' + it.kind + '</div>' +
       '<div class="vp-quiz-card"><div class="vp-quiz-prompt">' + it.prompt +
         (it.speak ? '<button type="button" class="vp-speak-btn" data-speak="' + it.speak + '" aria-label="Nghe đọc">' + uiIcon('loa') + '</button>' : '') + '</div>' +
         body +
@@ -4525,15 +4541,17 @@
     if (ok) st.score++;
     // Cau hoc sinh tu cham (khi AI loi) khong duoc cong sao — tranh tu cham "dung" lay sao
     var giuSao = window.hwStarAnswer;
-    if (opts.tuCham) window.hwStarAnswer = null;
+    // Lam lai cau sai: khong cong sao (sao chi cho lan dau), cung khong tru sao nao
+    var khongSao = opts.tuCham || st.laiSai;
+    if (khongSao) window.hwStarAnswer = null;
     pgbRecord('fq', st.pos, ok);
-    if (opts.tuCham) window.hwStarAnswer = giuSao;
+    if (khongSao) window.hwStarAnswer = giuSao;
     st.log.push({ n: st.pos + 1, it: it, ok: ok, given: given == null ? '' : String(given) });
     try { fqLuu(); } catch (e) { /* bo qua */ }
     $all('#fqContent .fq-py-an').forEach(function (e) { e.hidden = false; });
-    if (!ok && it.vocab) fqTuSai(st, it.vocab, it.lessonCu);
+    if (!ok && it.vocab && !st.laiSai) fqTuSai(st, it.vocab, it.lessonCu); // lan dau sai da dua vao lich on roi
     // Cau sai (khong phai cau tu vung — tu da vao lich on o tren; khong lay cau dich AI cham) -> "Cau em tung sai"
-    if (!ok && !it.vocab && it.type !== 'dich') {
+    if (!ok && !it.vocab && it.type !== 'dich' && !st.laiSai) {
       if (it.type === 'go') ghiCauSai({ k: 'go', html: it.prompt, dap: it.dap, why: it.exp, tl: given }, 'kt', it.lessonCu || st.lesson);
       else if (it.opts) ghiCauSai({ lenh: it.kind, html: it.prompt, opts: it.opts, dung: it.ans, why: it.exp, oz: it.zhOpts, speak: it.speak, tl: given }, 'kt', it.lessonCu || st.lesson);
     }
@@ -4615,7 +4633,7 @@
       .sort(function (a, b) { return a.dung / a.tong - b.dung / b.tong; })[0] || null;
     return { kq: kq, yeu: yeu };
   }
-  function fqKyNangHtml(kn) {
+  function fqKyNangHtml(kn, khongNut) { // khongNut: duoi 60% da co khung "Ôn lại" phia tren
     if (kn.kq.length < 2) return '';
     return '<div class="fq-kn"><h3>Kết quả theo kỹ năng</h3><ul class="fq-kn-list">' + kn.kq.map(function (r) {
       var p = Math.round(r.dung / r.tong * 100), muc = p >= 85 ? 'is-tot' : p >= 70 ? 'is-on' : 'is-yeu';
@@ -4624,13 +4642,94 @@
         '<span class="fq-kn-so">' + r.dung + '/' + r.tong + '</span></li>';
     }).join('') + '</ul>' +
     (kn.yeu
-      ? '<p class="fq-kn-goi">Phần cần ôn nhất: <b>' + kn.yeu.k.ten + '</b>.</p><button type="button" class="btn btn-primary fq-kn-nut" id="fqLuyenYeu">Luyện thêm phần yếu 5 phút: ' + kn.yeu.k.nut + '</button>'
+      ? '<p class="fq-kn-goi">Phần cần ôn nhất: <b>' + kn.yeu.k.ten + '</b>.</p>' + (khongNut ? '' : '<button type="button" class="btn btn-primary fq-kn-nut" id="fqLuyenYeu">Luyện thêm phần yếu 5 phút: ' + kn.yeu.k.nut + '</button>')
       : '<p class="fq-kn-goi">Kỹ năng nào cũng đạt từ 70% trở lên. Giỏi lắm!</p>') +
     '</div>';
   }
 
+  // Danh sach cau sai (dung cho ket qua kiem tra va ket qua "Lam lai cau sai")
+  function fqSaiDs(sai) {
+    return '<ol class="fq-wrong-list">' + sai.map(function (x) {
+      var it = x.it;
+      var ansText = it.ansText != null ? it.ansText : it.opts[it.ans];
+      var ansZh = it.ansZh != null ? it.ansZh : it.zhOpts;
+      return '<li class="fq-wrong-item">' +
+        '<div class="fq-wrong-head"><span class="fq-wrong-kind">' + rsEsc(it.kind) + '</span><span>Câu ' + x.n + '</span></div>' +
+        '<div class="fq-wrong-q">' + fqText(it.qText || it.prompt) + '</div>' +
+        '<div class="fq-wrong-row"><span>Em trả lời</span><b class="fq-wrong-bad' + (it.type || ansZh ? ' hanzi' : '') + '">' + (x.given ? fqText(x.given) : '(bỏ trống)') + '</b></div>' +
+        '<div class="fq-wrong-row"><span>Đáp án</span><b class="fq-wrong-good' + (ansZh ? ' hanzi' : '') + '">' + fqText(ansText) + '</b></div>' +
+        (it.exp ? '<div class="fq-wrong-exp">💡 ' + fqText(it.exp) + '</div>' : '') +
+      '</li>';
+    }).join('') + '</ol>';
+  }
+
+  // Duoi 60% (2026-12-24): dua thang toi buoc can on, chon theo loai cau em sai (cau on bai cu khong tinh — thuoc bai khac)
+  // Moi loai cau -> cac buoc co the on (lay buoc dau tien bai co; vd bai mo dau khong co Ngu phap thi on o Luyen tap)
+  var FQ_ON_BUOC = { 'Từ vựng': ['vocab'], 'Tự gõ chữ Hán': ['vocab'], 'Ngữ pháp': ['grammar', 'game'], 'Trắc nghiệm': ['grammar', 'game'], 'Điền từ': ['grammar', 'game'],
+    'Chọn từ': ['grammar', 'game'], 'Sửa lỗi sai': ['grammar', 'game'], 'Dịch câu': ['grammar', 'game'], 'Đọc hiểu': ['dialog'] };
+  function fqBuocCanOn(st, sai) {
+    var dem = {}, ps = pathStepsOf(st.lesson);
+    var co = function (k) { return ps.some(function (s) { return s.key === k && !pathStepSkipped(st.lesson, s); }); };
+    sai.forEach(function (x) {
+      var k = !x.it.lessonCu && (FQ_ON_BUOC[x.it.kind] || []).filter(co)[0];
+      if (k) dem[k] = (dem[k] || 0) + 1;
+    });
+    var ds = [];
+    ps.forEach(function (s, i) { if (dem[s.key] && !pathStepSkipped(st.lesson, s)) ds.push({ i: i, step: s, n: dem[s.key] }); });
+    return ds.sort(function (a, b) { return b.n - a.n || a.i - b.i; });
+  }
+
+  // Lam lai dung cac cau vua sai, ngay tai cho: khong ghi diem bai kiem tra, khong cong / tru sao, khong khoa gi
+  function fqLamLaiSai(st) {
+    var sai = st.log.filter(function (x) { return !x.ok; });
+    if (!sai.length) return;
+    fqLan++;
+    var items = shuffle(sai.map(function (x) {
+      var o = {};
+      Object.keys(x.it).forEach(function (k) { if (k !== '_xong') o[k] = x.it[k]; });
+      return o;
+    }));
+    fqState = { lesson: st.lesson, levelId: st.levelId, items: items, pos: 0, score: 0, log: [], waiting: false, tuSai: {}, laiSai: true };
+    rsHideNotice('#fqContent');
+    pgbInit('fq', items.length);
+    fqRender();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function fqXongLaiSai(st) {
+    var wrap = $('#fqContent'), total = st.items.length;
+    var con = st.log.filter(function (x) { return !x.ok; });
+    var canOn = con.length ? fqBuocCanOn(st, con) : [];
+    wrap.innerHTML =
+      '<div class="fq-result">' +
+        '<p class="fq-eyebrow">Làm lại câu sai</p>' +
+        '<div class="fq-score">' + st.score + '<span>/' + total + '</span></div>' +
+        '<p class="fq-msg">' + (!con.length ? 'Em đã sửa đúng hết các câu sai 🎉' : 'Đã sửa được ' + st.score + ' câu, còn ' + con.length + ' câu cần xem lại.') + '</p>' +
+        '<p class="fq-record">Phần này để luyện: điểm bài kiểm tra vẫn giữ kết quả tốt nhất của em, không trừ sao.' +
+          (con.length ? '' : ' Giờ làm lại cả bài để qua bài nhé!') + '</p>' +
+      '</div>' +
+      (canOn.length
+        ? '<div class="fq-on-lai"><h3>Xem lại bài rồi thử tiếp</h3><p>Những câu còn sai nằm ở các bước này:</p><div class="fq-on-lai-nut">' + canOn.map(function (x, j) {
+            return '<button type="button" class="btn ' + (j ? 'btn-outline' : 'btn-primary') + '" data-fq-on="' + x.i + '">' + uiIcon(x.step.key) + 'Ôn ' + rsEsc(x.step.title) + ' <small>· ' + x.n + ' câu sai</small></button>';
+          }).join('') + '</div></div>'
+        : '') +
+      '<div class="fq-actions">' +
+        (con.length ? '<button type="button" class="btn ' + (canOn.length ? 'btn-outline' : 'btn-primary') + '" data-fq-lai-sai>↻ Làm lại ' + con.length + ' câu còn sai</button>' : '') +
+        '<button type="button" class="btn ' + (con.length ? 'btn-ghost' : 'btn-primary') + '" id="fqRetry">↻ Làm lại cả bài kiểm tra</button>' +
+        '<button type="button" class="btn btn-ghost" id="fqDone">Xem kết quả cả bài</button>' +
+      '</div>' +
+      (con.length ? '<div class="fq-wrong"><h3>Câu còn sai (' + con.length + ')</h3>' + fqSaiDs(con) + '</div>' : '');
+    var lai = wrap.querySelector('[data-fq-lai-sai]');
+    if (lai) lai.addEventListener('click', function () { fqLamLaiSai(st); });
+    $all('[data-fq-on]', wrap).forEach(function (b) {
+      b.addEventListener('click', function () { openPathStep(st.levelId, st.lesson, Number(b.getAttribute('data-fq-on'))); });
+    });
+    $('#fqRetry').addEventListener('click', function () { showFinalPractice(st.levelId, st.lesson); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    $('#fqDone').addEventListener('click', function () { pathState = null; updatePathBar(); showResultsPractice(st.levelId, st.lesson); });
+  }
+
   function fqFinish() {
     var st = fqState, wrap = $('#fqContent');
+    if (st.laiSai) { fqXongLaiSai(st); return; }
     var total = st.items.length;
     rsClear('final', st.lesson);
     rsHideNotice('#fqContent');
@@ -4663,21 +4762,21 @@
     var kyNang = fqKyNang(st);
     var soTuOn = Object.keys(st.tuSai).length;
     var saiHtml = sai.length
-      ? '<div class="fq-wrong"><h3>Các câu làm sai (' + sai.length + ')</h3><ol class="fq-wrong-list">' + sai.map(function (x) {
-          var it = x.it;
-          var ansText = it.ansText != null ? it.ansText : it.opts[it.ans];
-          var ansZh = it.ansZh != null ? it.ansZh : it.zhOpts;
-          return '<li class="fq-wrong-item">' +
-            '<div class="fq-wrong-head"><span class="fq-wrong-kind">' + rsEsc(it.kind) + '</span><span>Câu ' + x.n + '</span></div>' +
-            '<div class="fq-wrong-q">' + fqText(it.qText || it.prompt) + '</div>' +
-            '<div class="fq-wrong-row"><span>Em trả lời</span><b class="fq-wrong-bad' + (it.type || ansZh ? ' hanzi' : '') + '">' + (x.given ? fqText(x.given) : '(bỏ trống)') + '</b></div>' +
-            '<div class="fq-wrong-row"><span>Đáp án</span><b class="fq-wrong-good' + (ansZh ? ' hanzi' : '') + '">' + fqText(ansText) + '</b></div>' +
-            (it.exp ? '<div class="fq-wrong-exp">💡 ' + fqText(it.exp) + '</div>' : '') +
-          '</li>';
-        }).join('') + '</ol>' +
+      ? '<div class="fq-wrong"><h3>Các câu làm sai (' + sai.length + ')</h3>' + fqSaiDs(sai) +
         (soTuOn ? '<p class="fq-wrong-srs">' + soTuOn + ' từ vựng làm sai đã được đưa vào <b>Ôn tập</b> ngày mai.</p>' : '') +
+        '<div class="fq-actions fq-lai-sai-cuoi"><button type="button" class="btn btn-outline" data-fq-lai-sai>↻ Làm lại ' + sai.length + ' câu sai ngay</button></div>' +
       '</div>'
       : '<div class="fq-wrong is-clean"><p>Không sai câu nào — tuyệt vời! 🎉</p></div>';
+    // Duoi 60%: on dung buoc em sai nhieu, roi lam lai cau sai (khong tru sao, khong khoa bai)
+    var duoi60 = pct < 60 && sai.length > 0, canOn = duoi60 ? fqBuocCanOn(st, sai) : [];
+    var onLaiHtml = duoi60
+      ? '<div class="fq-on-lai"><h3>Ôn lại phần em sai nhiều rồi làm tiếp</h3>' +
+        '<p>Em đúng ' + pct + '% — chưa tới 60%. Không sao cả: xem lại ' + (canOn.length ? 'các bước dưới đây' : 'các câu sai bên dưới') + ', rồi làm lại đúng những câu vừa sai. Không bị trừ sao, bài không bị khóa.</p>' +
+        '<div class="fq-on-lai-nut">' + canOn.map(function (x, j) {
+          return '<button type="button" class="btn ' + (j ? 'btn-outline' : 'btn-primary') + '" data-fq-on="' + x.i + '">' + uiIcon(x.step.key) + 'Ôn ' + rsEsc(x.step.title) + ' <small>· ' + x.n + ' câu sai</small></button>';
+        }).join('') +
+        '<button type="button" class="btn ' + (canOn.length ? 'btn-ghost' : 'btn-primary') + '" data-fq-lai-sai>↻ Làm lại ' + sai.length + ' câu sai</button></div></div>'
+      : '';
 
     var nutBaiSau = next ? '<button type="button" class="btn ' + (pass || datTruoc ? 'btn-primary' : 'btn-ghost') + '" id="fqNextLesson">Học bài ' + next.number + ' →</button>' : '';
     wrap.innerHTML =
@@ -4688,10 +4787,11 @@
         trangThai +
         '<p class="fq-stars">Mỗi câu đúng lần đầu được +1 ⭐</p>' +
       '</div>' +
-      fqKyNangHtml(kyNang) +
+      onLaiHtml +
+      fqKyNangHtml(kyNang, duoi60) +
       '<div class="fq-actions">' +
         (pass || datTruoc ? nutBaiSau : '') +
-        '<button type="button" class="btn ' + (pass || datTruoc ? 'btn-ghost' : 'btn-primary') + '" id="fqRetry">↻ Làm lại</button>' +
+        '<button type="button" class="btn ' + (pass || datTruoc || duoi60 ? 'btn-ghost' : 'btn-primary') + '" id="fqRetry">↻ Làm lại cả bài</button>' +
         (pass || datTruoc ? '' : nutBaiSau) +
         '<button type="button" class="btn btn-ghost" id="fqToList">Về danh sách bài</button>' +
       '</div>' +
@@ -4711,6 +4811,10 @@
         '<button type="button" class="btn btn-ghost" id="fqDone">Xem kết quả cả bài</button>' +
       '</div>';
     $('#fqRetry').addEventListener('click', function () { showFinalPractice(st.levelId, st.lesson); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    $all('[data-fq-lai-sai]', wrap).forEach(function (b) { b.addEventListener('click', function () { fqLamLaiSai(st); }); });
+    $all('[data-fq-on]', wrap).forEach(function (b) {
+      b.addEventListener('click', function () { openPathStep(st.levelId, st.lesson, Number(b.getAttribute('data-fq-on'))); });
+    });
     if (kyNang.yeu && $('#fqLuyenYeu')) $('#fqLuyenYeu').addEventListener('click', function () {
       var k = kyNang.yeu.k;
       if (k.mo) k.mo(st.levelId, st.lesson); else showSrsPractice();
@@ -13528,6 +13632,7 @@
         $('#authModalSub').textContent = 'Đổi mật khẩu hoặc đăng xuất.';
         $('#accountInfo').innerHTML = au && au.user ? '👤 <b>' + lbEsc(au.user.name || '') + '</b><br><span>' + lbEsc(au.user.email || '') + '</span>' : '';
         $('#changePwOk').hidden = true;
+        bvTaiKhoan();
       } else if (tab === 'lop') {
         $('#authModalTitle').textContent = 'Đăng nhập bằng mã lớp';
         $('#authModalSub').textContent = 'Không cần nhớ email: nhập mã lớp, bấm tên em, rồi nhập mật khẩu.';
@@ -13763,6 +13868,32 @@
           ok.textContent = '✅ Đã đổi mật khẩu. Các máy khác sẽ cần đăng nhập lại bằng mật khẩu mới.';
         })
         .catch(function () { setFormError(form, 'Không kết nối được máy chủ, thử lại sau.'); });
+    });
+    // ---- Tai khoan: cho phep hien ten tren Bang vang HSK (bang-vang.js) — mac dinh tat, doc lai tu may chu moi lan mo ----
+    var bvO = $('#accountBangVang'), bvTb = $('#accountBangVangTb');
+    function bvGoi(body) {
+      var au = readJSON(STORAGE_KEYS.auth, null);
+      if (!au || !au.token) return Promise.reject(new Error('Em cần đăng nhập.'));
+      return fetch('/api/bang-vang/toi', {
+        method: body ? 'POST' : 'GET',
+        headers: Object.assign({ 'Authorization': 'Bearer ' + au.token }, body ? { 'Content-Type': 'application/json' } : {}),
+        body: body ? JSON.stringify(body) : undefined
+      }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.error || 'Chưa lưu được, thử lại nhé.'); return d; }); });
+    }
+    function bvTaiKhoan() {
+      if (!bvO) return;
+      bvO.checked = false; bvO.disabled = true; bvTb.textContent = '';
+      bvGoi().then(function (d) { bvO.checked = !!d.dongY; }).catch(function () { bvTb.textContent = 'Chưa tải được, mở lại sau nhé.'; })
+        .then(function () { bvO.disabled = false; });
+    }
+    if (bvO) bvO.addEventListener('change', function () {
+      var on = bvO.checked;
+      bvO.disabled = true; bvTb.textContent = 'Đang lưu…';
+      bvGoi({ dongY: on }).then(function (d) {
+        bvO.checked = !!d.dongY;
+        bvTb.textContent = d.dongY ? '✅ Đã bật. Lần tới em đạt đề thi thử, tên em sẽ lên Bảng vàng.' : 'Đã tắt. Tên em không hiện trên Bảng vàng nữa.';
+      }).catch(function (er) { bvO.checked = !on; bvTb.textContent = '⚠️ ' + er.message; })
+        .then(function () { bvO.disabled = false; });
     });
     $('#accountLogout').addEventListener('click', function () {
       if (!window.confirm('Đăng xuất khỏi tài khoản?')) return;

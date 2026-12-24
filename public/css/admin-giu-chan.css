@@ -23,6 +23,18 @@
 .gc-buoc li.is-rot .gc-buoc-ten { color: var(--color-red-600); font-weight: 700; }
 .gc-buoc-so { white-space: nowrap; text-align: right; }
 
+/* Bang do giu chan (2026-12-24): ngay 1/7/30 + kieu CURR, moi o chia Hoc sinh lop / Tu hoc */
+.gc-nganh { margin: 4px 0 10px; padding: 8px 12px; border-radius: var(--radius-sm, 8px); background: var(--color-gray-50, #f7f5f2); color: var(--color-gray-600); font-size: .88rem; line-height: 1.5; }
+.gc-nganh span { color: var(--color-gray-500); }
+.gc-th-nganh { display: block; font-weight: 500; font-size: .76rem; color: var(--color-gray-500); }
+.gc-moi-tach { font-size: .78rem; font-weight: 400; }
+.gc-o2 { min-width: 150px; }
+.gc-dn { display: grid; grid-template-columns: 5.6em minmax(0, 1fr); align-items: center; gap: 0 6px; font-size: .86rem; }
+.gc-dn + .gc-dn { margin-top: 6px; }
+.gc-dn-ten { color: var(--color-gray-600); font-size: .8rem; }
+.gc-dn .gc-thanh { grid-column: 2; margin-top: 2px; }
+.gc-tr-cong td { background: var(--color-gray-50, #f7f5f2); }
+
 /* Dien thoai: bang tuan xep thanh tung the (khoi phai keo ngang moi thay 3 cot ti le) */
 @media (max-width: 640px) {
   .gc-table { min-width: 0; }
@@ -36,4 +48,6 @@
   .gc-table td[data-n] .gc-thanh { grid-column: 1 / -1; max-width: none; }
   .gc-table td.gc-trong { display: none; }
   .gc-table tr.gc-tr-trong td[data-n] { display: inline-grid; width: auto; }
+  .gc-table td.gc-o2[data-n] { display: block; }
+  .gc-table td.gc-o2[data-n]::before { display: block; margin-bottom: 2px; }
 }

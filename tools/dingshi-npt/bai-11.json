@@ -1,0 +1,3417 @@
+[
+ {
+  "so": "1",
+  "ten": "「甚为」",
+  "tenVn": "rất, hết sức, vô cùng — phó từ chỉ mức độ, văn viết",
+  "cauTruc": [
+   "让 / 令 + người + 甚为 + 惊叹 / 满意 — khiến ai vô cùng …",
+   "N + 甚为 + 复杂 / 缓慢 / 重要 — … hết sức … (văn báo chí, báo cáo)",
+   "对……甚为 + 不满 / 满意 — vô cùng bất mãn / hài lòng với …"
+  ],
+  "giaiThich": "Sách giải thích: 甚为 là cách diễn đạt của VĂN VIẾT (书面语表达), nghĩa là “rất”, biểu thị mức độ sâu (非常、表示程度深). 甚 = rất (như 甚至, 甚好 trong văn cổ), 为 đọc wéi. Vị trí: đứng ngay trước tính từ hoặc động từ tâm lý HAI ÂM TIẾT: 甚为惊叹 / 复杂 / 缓慢 / 满意 / 不满 / 重要. Không đứng trước tính từ một âm tiết (*甚为好, *甚为大) và không dùng trong khẩu ngữ thân mật — nói chuyện hằng ngày ta dùng 很 / 非常 / 特别. So sánh: 很 (trung tính, mọi ngữ cảnh) → 非常 (mạnh hơn, mọi ngữ cảnh) → 甚为 / 颇为 / 极为 (văn viết, báo chí, văn bản hành chính). Câu có 甚为 thường nghe như bản tin, báo cáo: 工程进展甚为缓慢 (tiến độ công trình hết sức chậm). Mẹo cho học sinh Việt: khi viết bài luận hay báo cáo, thay bớt 很 / 非常 bằng 甚为 để văn trang trọng hơn — nhưng đừng lạm dụng, mỗi đoạn một lần là đủ.",
+  "viDu": [
+   {
+    "zh": "其诊疗的速度与精准让一众医学权威甚为惊叹！",
+    "py": "Qí zhěnliáo de sùdù yǔ jīngzhǔn ràng yízhòng yīxué quánwēi shènwéi jīngtàn!",
+    "vn": "Tốc độ và độ chính xác trong chẩn trị của nó khiến hàng loạt chuyên gia đầu ngành y học vô cùng kinh ngạc thán phục!"
+   },
+   {
+    "zh": "最初的线上购票系统并不完善，整个过程甚为复杂，十分耗时。",
+    "py": "Zuìchū de xiànshàng gòupiào xìtǒng bìng bu wánshàn, zhěnggè guòchéng shènwéi fùzá, shífēn hàoshí.",
+    "vn": "Hệ thống mua vé trực tuyến lúc đầu chưa hoàn thiện, cả quy trình hết sức phức tạp, rất tốn thời gian."
+   },
+   {
+    "zh": "时逢雨季，工程进展甚为缓慢，房子很可能无法按期交付。",
+    "py": "Shí féng yǔjì, gōngchéng jìnzhǎn shènwéi huǎnmàn, fángzi hěn kěnéng wúfǎ ànqī jiāofù.",
+    "vn": "Gặp đúng mùa mưa, tiến độ công trình hết sức chậm, nhà rất có thể không bàn giao đúng hạn được."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "这个菜甚为好吃。",
+    "why": "甚为 là văn viết, không đi với từ khẩu ngữ thân mật như 好吃 trong câu chuyện ăn uống hằng ngày; nói chuyện thường dùng 很 / 特别.",
+    "dung": "这个菜特别好吃。"
+   },
+   {
+    "sai": "他的态度甚为好。",
+    "why": "甚为 không đứng trước tính từ một âm tiết; dùng tính từ hai âm tiết hoặc đổi phó từ.",
+    "dung": "他的态度甚为友好。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "老人家对医院的服务",
+       "满意，特意送来了一面锦旗。"
+      ],
+      "dap": [
+       [
+        "甚为"
+       ]
+      ],
+      "chon": [
+       "甚为",
+       "甚至",
+       "以为"
+      ],
+      "goiY": "“Cụ rất hài lòng với dịch vụ của bệnh viện, còn đặc biệt tặng một lá cờ thi đua.”",
+      "giai": "甚为 + 满意; 甚至 = thậm chí; 以为 = tưởng."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这一带交通",
+       "便利，所以房价一直很高。"
+      ],
+      "dap": [
+       [
+        "甚为"
+       ]
+      ],
+      "chon": [
+       "甚为",
+       "甚么",
+       "为甚"
+      ],
+      "goiY": "“Giao thông khu này hết sức thuận tiện, nên giá nhà luôn cao.”",
+      "giai": "甚为 + 便利 (tính từ hai âm tiết)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "两位专家的意见差别",
+       "明显，会议没有得出结论。"
+      ],
+      "dap": [
+       [
+        "甚为"
+       ]
+      ],
+      "chon": [
+       "甚为",
+       "顺便",
+       "愈发"
+      ],
+      "goiY": "“Ý kiến hai chuyên gia khác nhau rất rõ, cuộc họp không đi đến kết luận.”",
+      "giai": "Câu nói mức độ ở một thời điểm → 甚为; 愈发 cần có sự tăng dần theo thời gian / điều kiện."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这种做法在当地",
+       "，几乎家家户户都这样。"
+      ],
+      "dap": [
+       [
+        "甚为普遍"
+       ]
+      ],
+      "chon": [
+       "甚为普遍",
+       "甚为多",
+       "甚为好"
+      ],
+      "goiY": "“Cách làm này rất phổ biến ở địa phương, nhà nhà đều như vậy.”",
+      "giai": "甚为 + tính từ hai âm tiết; *甚为多 / *甚为好 sai."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "评委们",
+       "对",
+       "她的",
+       "表演",
+       "甚为",
+       "欣赏"
+      ],
+      "dap": [
+       "评委们对她的表演甚为欣赏。"
+      ],
+      "goiY": "Ban giám khảo vô cùng tán thưởng màn biểu diễn của cô ấy.",
+      "giai": "对 + đối tượng + 甚为 + động từ tâm lý."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "这次",
+       "改革",
+       "的",
+       "意义",
+       "甚为",
+       "重大"
+      ],
+      "dap": [
+       "这次改革的意义甚为重大。"
+      ],
+      "goiY": "Ý nghĩa của cuộc cải cách lần này hết sức to lớn.",
+      "giai": "Chủ ngữ dài + 甚为 + tính từ."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "今天的天气甚为热，我们别出去了。",
+      "dung": false,
+      "sua": "今天的天气很热，我们别出去了。",
+      "giai": "Khẩu ngữ hằng ngày + tính từ một âm tiết 热 → dùng 很, không dùng 甚为."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "该公司的财务状况甚为紧张，已经三个月没发工资了。",
+      "dung": true,
+      "giai": "Văn báo chí (该公司), 甚为 + 紧张 — đúng."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "考察团参观了这家工厂以后，＿＿＿。",
+      "goiY": "Dùng 甚为 + một động từ tâm lý để nói cảm nhận của đoàn.",
+      "mau": "考察团参观了这家工厂以后，对它的管理水平甚为赞赏。",
+      "can": [
+       [
+        "甚为"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "由于缺少资金，＿＿＿。",
+      "goiY": "Dùng 甚为 để mô tả tình trạng khó khăn (văn báo cáo).",
+      "mau": "由于缺少资金，这个研究项目的进展甚为缓慢。",
+      "can": [
+       [
+        "甚为"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Tình hình giao thông giờ cao điểm ở Hà Nội hết sức phức tạp.",
+      "dap": [
+       "河内高峰时段的交通状况甚为复杂。",
+       "河内上下班高峰期的交通情况甚为复杂。"
+      ],
+      "goiY": "Dịch sang văn viết, dùng 甚为.",
+      "giai": "Định ngữ dài (河内高峰时段的) + 交通状况 + 甚为复杂.",
+      "py": "Hénèi gāofēng shíduàn de jiāotōng zhuàngkuàng shènwéi fùzá."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "2",
+  "ten": "「顺便」",
+  "tenVn": "tiện thể, nhân tiện — làm thêm việc phụ nhờ thuận tiện của việc chính",
+  "cauTruc": [
+   "……的时候，顺便 + V — lúc … tiện thể …",
+   "V1 + O1，顺便 + V2 + O2 — làm việc chính, tiện làm việc phụ",
+   "顺便问一下 / 顺便说一句，…… — nhân tiện hỏi / nói thêm"
+  ],
+  "giaiThich": "Sách giải thích: 顺便 = nhân lúc làm một việc nào đó thuận tiện mà làm thêm việc khác (趁做某事的方便（做另一事）). 顺 = thuận theo, 便 = tiện. Là PHÓ TỪ, đứng trước động từ của việc phụ. Cấu trúc điển hình có hai vế: việc CHÍNH (thường là 去 / 回来 / 订 / 办……的时候) + 顺便 + việc PHỤ. Ví dụ trong bài: việc chính của Watson là “quay về bên bệnh nhân”, việc phụ là “dịch phác đồ sang tiếng Trung”. Hay dùng để nhờ vả nhẹ nhàng: ……的时候，顺便帮我…… 吧. Còn có 顺便问一下 / 顺便说一句 để chen một ý phụ vào câu chuyện. Bẫy Hán Việt: “thuận tiện” tiếng Việt là tính từ (= 方便), còn 顺便 là phó từ “tiện thể”, không làm vị ngữ: *这里很顺便 là sai (phải nói 这里很方便). Gần nghĩa: 顺手 (tiện tay — việc làm bằng tay), 顺路 (tiện đường — liên quan đến đường đi).",
+  "viDu": [
+   {
+    "zh": "在返回中国这位患者身边之前，它又顺便把自己的诊疗方案部分内容翻译成了中文。",
+    "py": "Zài fǎnhuí Zhōngguó zhè wèi huànzhě shēnbiān zhīqián, tā yòu shùnbiàn bǎ zìjǐ de zhěnliáo fāng'àn bùfen nèiróng fānyì chéng le Zhōngwén.",
+    "vn": "Trước khi quay về bên bệnh nhân Trung Quốc này, nó còn tiện tay dịch luôn một phần phác đồ điều trị của mình sang tiếng Trung."
+   },
+   {
+    "zh": "你回来的时候，顺便帮我把快递拿回来吧。",
+    "py": "Nǐ huílai de shíhou, shùnbiàn bāng wǒ bǎ kuàidì ná huílai ba.",
+    "vn": "Lúc về bạn tiện thể lấy giúp mình gói chuyển phát nhé."
+   },
+   {
+    "zh": "你订机票的时候，顺便给我也订一张往返机票吧，我想要经济舱。",
+    "py": "Nǐ dìng jīpiào de shíhou, shùnbiàn gěi wǒ yě dìng yì zhāng wǎngfǎn jīpiào ba, wǒ xiǎng yào jīngjìcāng.",
+    "vn": "Lúc bạn đặt vé máy bay thì tiện đặt giúp mình một vé khứ hồi luôn nhé, mình muốn hạng phổ thông. (Sách in 定机票 — lỗi chính tả, đúng là 订)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "这家超市离我家很顺便。",
+    "why": "顺便 là phó từ, không làm vị ngữ; “thuận tiện, tiện lợi” là 方便.",
+    "dung": "这家超市离我家很近，很方便。"
+   },
+   {
+    "sai": "我顺便去了邮局，因为我要寄信。",
+    "why": "顺便 dùng cho việc PHỤ làm kèm; ở đây gửi thư là việc chính nên không dùng 顺便.",
+    "dung": "我去邮局寄信，顺便买了几张邮票。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "你去超市的时候，",
+       "帮我买一瓶酱油吧。"
+      ],
+      "dap": [
+       [
+        "顺便"
+       ]
+      ],
+      "chon": [
+       "顺便",
+       "方便",
+       "随便"
+      ],
+      "goiY": "“Lúc đi siêu thị tiện mua giúp mình chai xì dầu nhé.”",
+      "giai": "顺便 + V (việc phụ). 方便 = tiện lợi (tính từ); 随便 = tuỳ ý."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "从这儿去机场很",
+       "，地铁直接就到。"
+      ],
+      "dap": [
+       [
+        "方便"
+       ]
+      ],
+      "chon": [
+       "方便",
+       "顺便",
+       "顺手"
+      ],
+      "goiY": "“Từ đây ra sân bay rất tiện, tàu điện đi thẳng tới.”",
+      "giai": "Làm vị ngữ (很……) → 方便; 顺便 là phó từ."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "出门倒垃圾的时候，他",
+       "把门口的鞋摆整齐了。"
+      ],
+      "dap": [
+       [
+        "顺手"
+       ]
+      ],
+      "chon": [
+       "顺手",
+       "顺路",
+       "顺利"
+      ],
+      "goiY": "“Lúc ra đổ rác, anh ấy tiện tay xếp lại giày ở cửa cho ngay ngắn.”",
+      "giai": "Việc làm bằng tay, rất nhỏ → 顺手 (gần nghĩa 顺便). 顺路 = tiện đường."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "我",
+       "问一下，这附近有没有药店？"
+      ],
+      "dap": [
+       [
+        "顺便"
+       ]
+      ],
+      "chon": [
+       "顺便",
+       "顺序",
+       "随时"
+      ],
+      "goiY": "“Cho tôi hỏi thêm chút, gần đây có hiệu thuốc không?”",
+      "giai": "顺便问一下 — chen ý phụ vào câu chuyện."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "你",
+       "去",
+       "图书馆",
+       "还书",
+       "的时候",
+       "顺便",
+       "帮我",
+       "借一本"
+      ],
+      "dap": [
+       "你去图书馆还书的时候，顺便帮我借一本。"
+      ],
+      "goiY": "Lúc đi thư viện trả sách cậu tiện mượn giúp mình một cuốn.",
+      "giai": "Việc chính (……的时候) + 顺便 + việc phụ."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "他",
+       "到",
+       "河内",
+       "开会",
+       "顺便",
+       "看望了",
+       "老同学"
+      ],
+      "dap": [
+       "他到河内开会，顺便看望了老同学。"
+      ],
+      "goiY": "Anh ấy ra Hà Nội họp, tiện thể thăm bạn học cũ.",
+      "giai": "V1 + O1，顺便 + V2 + O2."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "我是专门来看你的，顺便的。",
+      "dung": false,
+      "sua": "我是专门来看你的，不是顺便。",
+      "giai": "Câu mâu thuẫn: 专门 (chuyên để) ngược nghĩa với 顺便; muốn phủ định dùng 不是顺便."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "她出差去上海，顺便参观了世博会旧址。",
+      "dung": true,
+      "giai": "Việc chính: công tác; việc phụ: tham quan → đúng."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "你下班路过面包店，＿＿＿。",
+      "goiY": "Dùng 顺便 nhờ người kia làm một việc nhỏ.",
+      "mau": "你下班路过面包店，顺便帮我买个蛋糕吧。",
+      "can": [
+       [
+        "顺便"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "既然来胡志明市出差，＿＿＿。",
+      "goiY": "Dùng 顺便 nói một việc phụ có thể làm trong chuyến công tác.",
+      "mau": "既然来胡志明市出差，我打算顺便去看看在这里读书的表妹。",
+      "can": [
+       [
+        "顺便"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Lúc em về quê, tiện thể mang giúp chị ít bánh chưng lên nhé.",
+      "dap": [
+       "你回老家的时候，顺便帮我带点儿粽子上来吧。",
+       "你回老家时，顺便给我带些粽子回来吧。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 顺便.",
+      "giai": "……的时候 + 顺便 + 帮我 + V. “Bánh chưng” có thể dịch 粽子 (bánh chưng Việt Nam / 越南粽子).",
+      "py": "Nǐ huí lǎojiā de shíhou, shùnbiàn bāng wǒ dài diǎnr zòngzi shànglai ba."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "3",
+  "ten": "「与此同时……」",
+  "tenVn": "cùng lúc đó, đồng thời — nối hai sự việc diễn ra song song",
+  "cauTruc": [
+   "A……。与此同时，B 还 / 也…… — A …; cùng lúc đó B còn …",
+   "（khó khăn）……，与此同时，（cơ hội）…… — nói hai mặt của một tình hình"
+  ],
+  "giaiThich": "与此同时 = 与 (cùng) + 此 (cái này) + 同时 (cùng lúc): “cùng lúc với việc vừa nói”. Đứng ĐẦU vế sau (thường sau dấu chấm hoặc dấu phẩy), nối một sự việc / tình hình khác diễn ra song song với điều đã nói ở vế trước. Thường đi kèm 还 / 也 / 又 ở vế sau: 与此同时，沃森还列出了…… Sắc thái văn viết, trang trọng hơn 同时 / 一边……一边…… Tác dụng trong đoạn văn: bổ sung thông tin, mở rộng ý (như “Bên cạnh đó”, “Đồng thời” trong tiếng Việt). Hai vế có thể cùng tích cực (vừa học được vừa tiến bộ), cùng tiêu cực (mắt mỏi, thị lực giảm), hoặc tương phản (kinh tế phát triển, đồng thời ô nhiễm tăng). Chú ý: 与此同时 không thay được 一边……一边…… khi một chủ thể làm hai động tác tay chân cùng lúc (*他吃饭，与此同时看电视 nghe rất gượng).",
+  "viDu": [
+   {
+    "zh": "与此同时，沃森还列出了详细的用药、治疗建议、参考文献全文等。",
+    "py": "Yǔ cǐ tóngshí, Wòsēn hái lièchū le xiángxì de yòngyào, zhìliáo jiànyì, cānkǎo wénxiàn quánwén děng.",
+    "vn": "Cùng lúc đó, Watson còn liệt kê chi tiết cách dùng thuốc, đề xuất điều trị, toàn văn tài liệu tham khảo…"
+   },
+   {
+    "zh": "他乐于和中国朋友探讨问题，与此同时，也能提高自己的中文水平。",
+    "py": "Tā lèyú hé Zhōngguó péngyou tàntǎo wèntí, yǔ cǐ tóngshí, yě néng tígāo zìjǐ de Zhōngwén shuǐpíng.",
+    "vn": "Anh ấy thích trao đổi, bàn luận với bạn bè Trung Quốc, đồng thời cũng nâng cao được trình độ tiếng Trung của mình."
+   },
+   {
+    "zh": "上了两年的网课，他的眼睛时常有酸胀的感觉，与此同时他的视力也越来越差。",
+    "py": "Shàng le liǎng nián de wǎngkè, tā de yǎnjing shícháng yǒu suānzhàng de gǎnjué, yǔ cǐ tóngshí tā de shìlì yě yuèláiyuè chà.",
+    "vn": "Học online hai năm, mắt cậu ấy thường có cảm giác mỏi nhức, đồng thời thị lực cũng ngày càng kém."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他一边吃饭，与此同时看手机。",
+    "why": "Một người làm hai động tác cùng lúc → dùng 一边……一边……; 与此同时 nối hai sự việc / tình hình.",
+    "dung": "他一边吃饭，一边看手机。"
+   },
+   {
+    "sai": "与此同时，政府加大了投入。",
+    "why": "与此同时 phải có vế trước để “此” có chỗ quy chiếu; không đứng một mình mở đầu đoạn.",
+    "dung": "企业纷纷开始研发新技术。与此同时，政府也加大了投入。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "电商发展得很快，",
+       "，传统商店的生意越来越难做。"
+      ],
+      "dap": [
+       [
+        "与此同时"
+       ]
+      ],
+      "chon": [
+       "与此同时",
+       "一边",
+       "由此可见"
+      ],
+      "goiY": "“Thương mại điện tử phát triển rất nhanh, cùng lúc đó việc buôn bán của cửa hàng truyền thống ngày càng khó.”",
+      "giai": "Hai tình hình song song → 与此同时. 由此可见 = từ đó có thể thấy (rút kết luận)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "他白天上班，晚上读研究生，",
+       "还要照顾生病的母亲。"
+      ],
+      "dap": [
+       [
+        "与此同时"
+       ]
+      ],
+      "chon": [
+       "与此同时",
+       "也就是说",
+       "顺便"
+      ],
+      "goiY": "“Ban ngày anh ấy đi làm, tối học cao học, đồng thời còn phải chăm mẹ ốm.”",
+      "giai": "Bổ sung thêm một việc diễn ra song song → 与此同时 + 还."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "她",
+       "听音乐，一边做作业。"
+      ],
+      "dap": [
+       [
+        "一边"
+       ]
+      ],
+      "chon": [
+       "一边",
+       "与此同时",
+       "同时"
+      ],
+      "goiY": "“Cô ấy vừa nghe nhạc vừa làm bài tập.”",
+      "giai": "Một người, hai động tác cùng lúc → 一边……一边……."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "物价上涨了，与此同时，工资却",
+       "增加。"
+      ],
+      "dap": [
+       [
+        "没有"
+       ]
+      ],
+      "chon": [
+       "没有",
+       "也",
+       "都"
+      ],
+      "goiY": "“Giá cả tăng, cùng lúc đó lương lại không tăng.”",
+      "giai": "与此同时 nối hai mặt tương phản; 却 + 没有."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "政府",
+       "提高了",
+       "最低工资",
+       "与此同时",
+       "也",
+       "加强了",
+       "监督"
+      ],
+      "dap": [
+       "政府提高了最低工资，与此同时，也加强了监督。"
+      ],
+      "goiY": "Chính phủ tăng lương tối thiểu, đồng thời cũng tăng cường giám sát.",
+      "giai": "Vế 1，与此同时，也 + vế 2."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "人工智能",
+       "给",
+       "生活",
+       "带来了",
+       "便利",
+       "与此同时",
+       "也",
+       "带来了",
+       "新的问题"
+      ],
+      "dap": [
+       "人工智能给生活带来了便利，与此同时，也带来了新的问题。"
+      ],
+      "goiY": "AI mang lại tiện lợi cho cuộc sống, đồng thời cũng mang đến vấn đề mới.",
+      "giai": "Hai mặt của một sự việc."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "与此同时，学校开始使用新教材。",
+      "dung": false,
+      "sua": "今年学校换了新校长，与此同时，也开始使用新教材。",
+      "giai": "与此同时 cần vế trước làm điểm quy chiếu (“此” = việc vừa nói); không mở đầu một câu đơn độc."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "新校区正在建设，与此同时，老校区也在进行改造。",
+      "dung": true,
+      "giai": "Hai việc song song, có 也 ở vế sau → đúng."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "网络让人们的联系更加方便，＿＿＿。",
+      "goiY": "Dùng 与此同时 nêu mặt trái của mạng xã hội.",
+      "mau": "网络让人们的联系更加方便，与此同时，面对面交流的时间却越来越少了。",
+      "can": [
+       [
+        "与此同时"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "这家医院引进了人工智能诊断系统，＿＿＿。",
+      "goiY": "Dùng 与此同时 + 还 bổ sung một biện pháp khác.",
+      "mau": "这家医院引进了人工智能诊断系统，与此同时，还对医生进行了专门的培训。",
+      "can": [
+       [
+        "与此同时"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Kinh tế Việt Nam tăng trưởng nhanh, cùng lúc đó khoảng cách giàu nghèo cũng đang nới rộng.",
+      "dap": [
+       "越南经济增长很快，与此同时，贫富差距也在扩大。",
+       "越南的经济快速增长，与此同时，贫富差距也越来越大。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 与此同时.",
+      "giai": "Vế 1，与此同时，+ 也 + vế 2.",
+      "py": "Yuènán jīngjì zēngzhǎng hěn kuài, yǔ cǐ tóngshí, pínfù chājù yě zài kuòdà."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "4",
+  "ten": "「也就是说……」",
+  "tenVn": "nói cách khác, tức là — từ nối của câu phức giải thích",
+  "cauTruc": [
+   "A 为 + con số，也就是说，…… — A là …, tức là …",
+   "要……，也就是说，（不要）…… — lời khuyên chung → hành động cụ thể",
+   "“也就是说……？” — dùng để hỏi lại xác nhận ý người nói"
+  ],
+  "giaiThich": "Sách giải thích: 也就是说 là từ quan hệ của CÂU PHỨC GIẢI THÍCH (解说复句关联词). Vế trước nêu một thông tin (thường là con số, sự kiện, khái niệm khó hiểu); vế sau bắt đầu bằng 也就是说 để giải thích lại bằng lời dễ hiểu hơn, cụ thể hơn, hoặc rút ra hệ quả trực tiếp. Tiếng Việt: “nói cách khác”, “tức là”, “có nghĩa là”. Em đã gặp điểm này ở 顶石 Bài 7 (也就是说 sau một con số); bài này mở rộng thêm: sau một lời khuyên chung chung (要对风险保持警惕 → 也就是说，投资时不要过分冲动), 也就是说 đưa ra hành động cụ thể. Phân biệt: 也就是说 = giải thích CÙNG một ý bằng cách khác; 换句话说 cũng vậy nhưng khẩu ngữ hơn; 由此可见 (顶石 Bài 5) = rút KẾT LUẬN mới từ dẫn chứng; 简单一句话 (顶石 Bài 7) = tóm gọn. Sắc thái trung tính, dùng được cả nói lẫn viết.",
+  "viDu": [
+   {
+    "zh": "也就是说，针对这个患者的具体情况，如何服药，效果怎样，风险多高，沃森都已经进行了精准评估。",
+    "py": "Yě jiùshì shuō, zhēnduì zhège huànzhě de jùtǐ qíngkuàng, rúhé fúyào, xiàoguǒ zěnyàng, fēngxiǎn duō gāo, Wòsēn dōu yǐjīng jìnxíng le jīngzhǔn pínggū.",
+    "vn": "Nói cách khác, căn cứ vào tình trạng cụ thể của bệnh nhân này — uống thuốc thế nào, hiệu quả ra sao, rủi ro cao đến đâu — Watson đều đã đánh giá chính xác."
+   },
+   {
+    "zh": "蓝牙的有效传输距离为十米，也就是说，在十米范围内手机可以搜索到其他正在使用蓝牙功能的设备，并向其发送信息。",
+    "py": "Lányá de yǒuxiào chuánshū jùlí wéi shí mǐ, yě jiùshì shuō, zài shí mǐ fànwéi nèi shǒujī kěyǐ sōusuǒ dào qítā zhèngzài shǐyòng lányá gōngnéng de shèbèi, bìng xiàng qí fāsòng xìnxī.",
+    "vn": "Khoảng cách truyền hiệu quả của Bluetooth là mười mét, tức là trong phạm vi mười mét điện thoại có thể dò thấy các thiết bị khác đang bật Bluetooth và gửi thông tin cho chúng."
+   },
+   {
+    "zh": "我们要对市场上那些潜在的风险保持警惕，也就是说，投资时不要过分冲动。",
+    "py": "Wǒmen yào duì shìchǎng shàng nàxiē qiánzài de fēngxiǎn bǎochí jǐngtì, yě jiùshì shuō, tóuzī shí búyào guòfèn chōngdòng.",
+    "vn": "Chúng ta phải cảnh giác với những rủi ro tiềm ẩn trên thị trường, nói cách khác, khi đầu tư đừng quá bốc đồng."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他每天跑步十公里，也就是说，他身体很好，所以他考上了大学。",
+    "why": "Vế sau 也就是说 phải là lời giải thích trực tiếp của vế trước, không xâu thêm kết luận không liên quan.",
+    "dung": "他每天跑步十公里，也就是说，一个星期他要跑七十公里。"
+   },
+   {
+    "sai": "也就是说，今天下雨。",
+    "why": "也就是说 cần vế trước để giải thích lại; không dùng mở đầu một câu đơn độc.",
+    "dung": "天气预报说今天降水概率为百分之九十，也就是说，今天几乎肯定会下雨。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "这个手机的电池能连续用四十八小时，",
+       "，充一次电可以用两天。"
+      ],
+      "dap": [
+       [
+        "也就是说"
+       ]
+      ],
+      "chon": [
+       "也就是说",
+       "与此同时",
+       "何况"
+      ],
+      "goiY": "“Pin điện thoại này dùng liên tục được 48 giờ, tức là sạc một lần dùng được hai ngày.”",
+      "giai": "Giải thích con số → 也就是说."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "他三次申请都被拒绝了，",
+       "，这家公司的要求非常高。"
+      ],
+      "dap": [
+       [
+        "由此可见"
+       ]
+      ],
+      "chon": [
+       "由此可见",
+       "也就是说",
+       "顺便"
+      ],
+      "goiY": "“Anh ấy nộp đơn ba lần đều bị từ chối, từ đó có thể thấy công ty này yêu cầu rất cao.”",
+      "giai": "Rút KẾT LUẬN mới từ dẫn chứng → 由此可见 (顶石 Bài 5); 也就是说 chỉ diễn đạt lại."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "“你的意思是，",
+       "我们明天不用来了？”"
+      ],
+      "dap": [
+       [
+        "也就是说"
+       ]
+      ],
+      "chon": [
+       "也就是说",
+       "比方说",
+       "听说"
+      ],
+      "goiY": "“Ý anh là… nói cách khác, ngày mai chúng tôi không cần đến nữa à?”",
+      "giai": "Hỏi lại xác nhận ý người nói."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "机票是早上六点的，",
+       "，我们四点就得出门。"
+      ],
+      "dap": [
+       [
+        "也就是说"
+       ]
+      ],
+      "chon": [
+       "也就是说",
+       "甚为",
+       "愈发"
+      ],
+      "goiY": "“Vé máy bay lúc sáu giờ sáng, tức là bốn giờ chúng ta đã phải ra khỏi nhà.”",
+      "giai": "Từ thông tin suy ra hệ quả trực tiếp."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "这种病",
+       "的",
+       "治愈率",
+       "超过了",
+       "百分之九十",
+       "也就是说",
+       "十个人里",
+       "有九个",
+       "能治好"
+      ],
+      "dap": [
+       "这种病的治愈率超过了百分之九十，也就是说，十个人里有九个能治好。"
+      ],
+      "goiY": "Tỉ lệ chữa khỏi bệnh này hơn 90%, tức là mười người thì chín người chữa được.",
+      "giai": "Con số + 也就是说 + diễn giải đời thường."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "这份",
+       "合同",
+       "明年",
+       "到期",
+       "也就是说",
+       "我们",
+       "还有",
+       "一年",
+       "时间"
+      ],
+      "dap": [
+       "这份合同明年到期，也就是说，我们还有一年时间。"
+      ],
+      "goiY": "Hợp đồng này hết hạn năm sau, tức là chúng ta còn một năm.",
+      "giai": "Thông tin + 也就是说 + hệ quả."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "火车票全卖完了，也就是说，我们今天走不了了。",
+      "dung": true,
+      "giai": "Hệ quả trực tiếp → đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他是我妈妈的哥哥，也就是说，他是我叔叔。",
+      "dung": false,
+      "sua": "他是我妈妈的哥哥，也就是说，他是我舅舅。",
+      "giai": "Anh trai của mẹ là 舅舅 (cậu); 叔叔 là em trai bố — vế giải thích phải khớp nghĩa."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "这款智能手表可以连续监测心率，＿＿＿。",
+      "goiY": "Dùng 也就是说 giải thích lợi ích cụ thể.",
+      "mau": "这款智能手表可以连续监测心率，也就是说，心脏一有异常，它就能马上发出提醒。",
+      "can": [
+       [
+        "也就是说"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "这家医院每天的门诊量超过一万人次，＿＿＿。",
+      "goiY": "Dùng 也就是说 diễn giải con số.",
+      "mau": "这家医院每天的门诊量超过一万人次，也就是说，平均每个医生一天要看一百多个病人。",
+      "can": [
+       [
+        "也就是说"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Thuốc này mỗi ngày uống ba lần, tức là cứ tám tiếng uống một lần.",
+      "dap": [
+       "这种药每天吃三次，也就是说，每隔八个小时吃一次。",
+       "这种药一天服三次，也就是说，每八小时服一次。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 也就是说.",
+      "giai": "每隔 + thời gian + V một lần; 服 / 吃 (thuốc).",
+      "py": "Zhè zhǒng yào měitiān chī sān cì, yě jiùshì shuō, měi gé bā ge xiǎoshí chī yí cì."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "5",
+  "ten": "「短短……」",
+  "tenVn": "vỏn vẹn, chỉ trong (khoảng thời gian / quãng đường) rất ngắn",
+  "cauTruc": [
+   "短短 + thời gian，……就…… — chỉ trong … mà đã …",
+   "短短 + khoảng cách，……走了 / 用了…… — quãng ngắn thế mà mất …",
+   "短短的 + 一生 / 几年 — cả … ngắn ngủi"
+  ],
+  "giaiThich": "Sách giải thích: 短短 chỉ thời gian, khoảng cách… cực ngắn (指时间、距离等极短). Là dạng lặp của tính từ 短, đứng trước cụm SỐ LƯỢNG + đơn vị thời gian / khoảng cách: 短短两个小时, 短短几天, 短短一公里, 短短三年. Tác dụng tu từ: NHẤN MẠNH sự ngắn ngủi để làm nổi bật một kết quả bất ngờ — hoặc kết quả rất lớn trong thời gian ngắn (短短几天，活动就吸引了十几万人), hoặc sự chậm chạp đáng ngạc nhiên (短短一公里，他走了一个小时). Thường đứng đầu câu làm trạng ngữ, sau đó hay có 就 / 便 (nhấn nhanh) hoặc con số lớn. Tiếng Việt: “chỉ vỏn vẹn”, “chỉ trong”, “mới có … mà đã …”. Có thể nói 短短的 + N (短短的一生). Cùng kiểu: 小小的 + N (小小的一个错误), 大大 + V (大大提高 — có trong bài khoá).",
+  "viDu": [
+   {
+    "zh": "短短两个小时，在沃森医生的神助力下，20多位患有胃癌、肺癌、直肠癌、结肠癌、乳腺癌和宫颈癌的患者获得了诊疗方案。",
+    "py": "Duǎnduǎn liǎng ge xiǎoshí, zài Wòsēn yīshēng de shénzhùlì xià, 20 duō wèi huànyǒu wèi'ái, fèi'ái, zhícháng'ái, jiécháng'ái, rǔxiàn'ái hé gōngjǐng'ái de huànzhě huòdé le zhěnliáo fāng'àn.",
+    "vn": "Chỉ vỏn vẹn hai tiếng, nhờ “cú hỗ trợ thần sầu” của bác sĩ Watson, hơn 20 bệnh nhân mắc ung thư dạ dày, phổi, trực tràng, đại tràng, vú và cổ tử cung đã có phác đồ điều trị."
+   },
+   {
+    "zh": "短短几天，活动就吸引了十几万人参与。",
+    "py": "Duǎnduǎn jǐ tiān, huódòng jiù xīyǐn le shíjǐ wàn rén cānyù.",
+    "vn": "Chỉ trong vài ngày, sự kiện đã thu hút hơn chục vạn người tham gia."
+   },
+   {
+    "zh": "他的脚受伤了，短短一公里，他走了一个小时。",
+    "py": "Tā de jiǎo shòushāng le, duǎnduǎn yì gōnglǐ, tā zǒu le yí ge xiǎoshí.",
+    "vn": "Chân anh ấy bị thương, quãng đường vỏn vẹn một cây số mà anh ấy đi mất một tiếng."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "短短的时间很长，我们等了一整天。",
+    "why": "短短 nhấn mạnh sự NGẮN; không đi với 很长 / một khoảng dài.",
+    "dung": "我们等了一整天，时间过得太慢了。"
+   },
+   {
+    "sai": "短短三个月，他的汉语水平提高。",
+    "why": "Sau 短短 + thời gian cần nêu rõ KẾT QUẢ (thường có 就 / 了 / mức độ); câu thiếu trọn vẹn.",
+    "dung": "短短三个月，他的汉语水平就提高了很多。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "",
+       "半年，这家小公司的员工就从五个人增加到了一百多人。"
+      ],
+      "dap": [
+       [
+        "短短"
+       ]
+      ],
+      "chon": [
+       "短短",
+       "长长",
+       "慢慢"
+      ],
+      "goiY": "“Chỉ nửa năm, nhân viên của công ty nhỏ này đã tăng từ năm người lên hơn một trăm.”",
+      "giai": "短短 + thời gian + 就 + kết quả lớn."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "短短五分钟的路，堵车堵了",
+       "。"
+      ],
+      "dap": [
+       [
+        "一个多小时"
+       ]
+      ],
+      "chon": [
+       "一个多小时",
+       "五分钟",
+       "一会儿"
+      ],
+      "goiY": "“Quãng đường vỏn vẹn năm phút mà tắc đường mất hơn một tiếng.”",
+      "giai": "短短 + khoảng cách ngắn ↔ thời gian dài bất ngờ."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "人的一生",
+       "几十年，要珍惜每一天。"
+      ],
+      "dap": [
+       [
+        "短短"
+       ]
+      ],
+      "chon": [
+       "短短",
+       "长长",
+       "大大"
+      ],
+      "goiY": "“Đời người vỏn vẹn mấy chục năm, phải trân trọng từng ngày.”",
+      "giai": "短短 + số lượng thời gian."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "短短一个星期，这条视频的播放量",
+       "突破了一千万。"
+      ],
+      "dap": [
+       [
+        "就"
+       ]
+      ],
+      "chon": [
+       "就",
+       "才",
+       "还"
+      ],
+      "goiY": "“Chỉ trong một tuần, lượt xem video này đã vượt mười triệu.”",
+      "giai": "短短…… + 就 nhấn mạnh nhanh."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "短短",
+       "三年",
+       "他",
+       "就",
+       "还清了",
+       "所有",
+       "贷款"
+      ],
+      "dap": [
+       "短短三年，他就还清了所有贷款。"
+      ],
+      "goiY": "Chỉ ba năm, anh ấy đã trả hết mọi khoản vay.",
+      "giai": "短短 + thời gian，chủ ngữ + 就 + V."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "短短",
+       "几句话",
+       "让",
+       "在场的",
+       "人",
+       "都",
+       "感动",
+       "得",
+       "流下了眼泪"
+      ],
+      "dap": [
+       "短短几句话，让在场的人都感动得流下了眼泪。"
+      ],
+      "goiY": "Vỏn vẹn mấy câu nói đã khiến người có mặt cảm động rơi nước mắt.",
+      "giai": "短短 cũng đi với số lượng lời nói (几句话)."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "短短一年，他就从一个新手变成了公司的销售冠军。",
+      "dung": true,
+      "giai": "Nhấn mạnh thời gian ngắn + kết quả lớn → đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他在国外住了短短二十年，一直很想家。",
+      "dung": false,
+      "sua": "他在国外住了整整二十年，一直很想家。",
+      "giai": "Ý câu nhấn mạnh thời gian DÀI (nhớ nhà) → 整整 (tròn), không dùng 短短."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "＿＿＿，这款新游戏就有了一百万用户。",
+      "goiY": "Dùng 短短 + thời gian nhấn mạnh tốc độ.",
+      "mau": "短短一个月，这款新游戏就有了一百万用户。",
+      "can": [
+       [
+        "短短"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "机器人医生沃森＿＿＿。",
+      "goiY": "Dùng 短短 + thời gian kể lại thành tích trong bài khoá.",
+      "mau": "机器人医生沃森短短十秒钟就开出了一张详细的诊疗方案分析单。",
+      "can": [
+       [
+        "短短"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Chỉ trong hai ngày, video của cô ấy đã được chia sẻ hơn một trăm nghìn lần.",
+      "dap": [
+       "短短两天，她的视频就被转发了十多万次。",
+       "短短两天时间，她的视频就被分享了十几万次。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 短短……就…….",
+      "giai": "短短 + 两天，+ 就 + 被 + V + số lần.",
+      "py": "Duǎnduǎn liǎng tiān, tā de shìpín jiù bèi zhuǎnfā le shí duō wàn cì."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "6",
+  "ten": "「N + 之 + adj」",
+  "tenVn": "cái … của N (danh từ hoá một tính chất để làm chủ ngữ / tân ngữ)",
+  "cauTruc": [
+   "N + 之 + adj + 令人 + 惊叹 / 吃惊 — … đến mức khiến người ta …",
+   "N + 之 + adj + 远远超出（我们的）想象 — … vượt xa tưởng tượng",
+   "N + 之 + adj，可想而知 — … thế nào thì có thể hình dung được"
+  ],
+  "giaiThich": "Sách giải thích: 之 là trợ từ, tạo thành một CẤU TRÚC DANH TỪ, làm chủ ngữ hoặc tân ngữ của câu (之，助词，构成名词性结构，做句子的主语或宾语). N + 之 + adj = “sự / cái (adj) của N” — biến một tính chất thành “vật” để bình luận tiếp về nó. Ví dụ: 沃森的反应之快 = cái nhanh của phản ứng Watson → 令人惊叹 (khiến người ta trầm trồ). Chú ý cấu trúc này KHÔNG đứng một mình, phía sau BẮT BUỘC có vị ngữ đánh giá mức độ: 令人惊叹 / 远远超出想象 / 可想而知 / 前所未有 / 让人吃惊. Đây là dấu vết văn ngôn (之 = 的) nên sắc thái văn viết, trang trọng, giàu tính nhấn mạnh — thay cho câu khẩu ngữ “沃森的反应非常快，让人惊叹”. Thành ngữ quen thuộc dùng kiểu này: 世界之大，无奇不有 (thế giới rộng lớn, chuyện lạ gì cũng có). Tiếng Việt thường dịch đảo: “… nhanh đến mức …”, “sự khốc liệt của … vượt xa …”.",
+  "viDu": [
+   {
+    "zh": "与人类医生相比，沃森的反应之快令人惊叹。",
+    "py": "Yǔ rénlèi yīshēng xiāngbǐ, Wòsēn de fǎnyìng zhī kuài lìng rén jīngtàn.",
+    "vn": "So với bác sĩ là con người, tốc độ phản ứng của Watson nhanh đến mức khiến người ta trầm trồ."
+   },
+   {
+    "zh": "有些动物天生就具有器官再生能力，这种现象常让我们感叹“世界之大，无奇不有”。",
+    "py": "Yǒuxiē dòngwù tiānshēng jiù jùyǒu qìguān zàishēng nénglì, zhè zhǒng xiànxiàng cháng ràng wǒmen gǎntàn “shìjiè zhī dà, wúqí-bùyǒu”.",
+    "vn": "Có những loài động vật bẩm sinh đã có khả năng tái sinh nội tạng, hiện tượng này thường khiến chúng ta phải thốt lên: “Thế giới rộng lớn, chuyện lạ gì cũng có.”"
+   },
+   {
+    "zh": "“没有永远的朋友，只有永远的敌人。”现代商业竞争之激烈远远超出我们的想象。",
+    "py": "“Méiyǒu yǒngyuǎn de péngyou, zhǐyǒu yǒngyuǎn de dírén.” Xiàndài shāngyè jìngzhēng zhī jīliè yuǎnyuǎn chāochū wǒmen de xiǎngxiàng.",
+    "vn": "“Không có bạn vĩnh viễn, chỉ có kẻ thù vĩnh viễn.” Mức độ khốc liệt của cạnh tranh thương mại hiện đại vượt xa sức tưởng tượng của chúng ta."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他的汉语之好。",
+    "why": "N + 之 + adj là cụm danh từ, không tự đứng thành câu; phải có vị ngữ phía sau.",
+    "dung": "他的汉语之好，连中国人都感到吃惊。"
+   },
+   {
+    "sai": "这座城市之很美令人难忘。",
+    "why": "Giữa 之 và tính từ không chèn phó từ mức độ (很, 非常); bản thân cấu trúc đã nhấn mạnh mức độ.",
+    "dung": "这座城市之美令人难忘。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "这座大桥工程",
+       "大，在全国也是少有的。"
+      ],
+      "dap": [
+       [
+        "之"
+       ]
+      ],
+      "chon": [
+       "之",
+       "的",
+       "得"
+      ],
+      "goiY": "“Quy mô công trình cây cầu này lớn đến mức cả nước cũng hiếm có.”",
+      "giai": "N + 之 + adj làm chủ ngữ (văn viết)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "山区孩子上学之",
+       "，城里人很难想象。"
+      ],
+      "dap": [
+       [
+        "难"
+       ]
+      ],
+      "chon": [
+       "难",
+       "很难",
+       "难过"
+      ],
+      "goiY": "“Cái khó của trẻ vùng núi khi đi học, người thành phố khó mà hình dung.”",
+      "giai": "Sau 之 chỉ đặt tính từ trơn, không thêm 很."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这次考试题目之多，",
+       "。"
+      ],
+      "dap": [
+       [
+        "令人吃惊"
+       ]
+      ],
+      "chon": [
+       "令人吃惊",
+       "我们",
+       "非常"
+      ],
+      "goiY": "“Số câu hỏi bài thi lần này nhiều đến mức khiến người ta kinh ngạc.”",
+      "giai": "Sau cụm 之 + adj phải có vị ngữ đánh giá."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "世界",
+       "大，无奇不有。"
+      ],
+      "dap": [
+       [
+        "之"
+       ]
+      ],
+      "chon": [
+       "之",
+       "是",
+       "很"
+      ],
+      "goiY": "“Thế giới rộng lớn, chuyện lạ gì cũng có.”",
+      "giai": "Thành ngữ cố định — ví dụ của sách."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "人工智能",
+       "发展",
+       "之",
+       "快",
+       "远远",
+       "超出了",
+       "人们的",
+       "预料"
+      ],
+      "dap": [
+       "人工智能发展之快远远超出了人们的预料。"
+      ],
+      "goiY": "AI phát triển nhanh đến mức vượt xa dự đoán của mọi người.",
+      "giai": "N + 之 + adj + 远远超出……."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "这家",
+       "医院",
+       "设备",
+       "之",
+       "先进",
+       "在",
+       "全国",
+       "都",
+       "数一数二"
+      ],
+      "dap": [
+       "这家医院设备之先进在全国都数一数二。"
+      ],
+      "goiY": "Thiết bị của bệnh viện này hiện đại vào hàng nhất nhì cả nước.",
+      "giai": "Cụm 之 làm chủ ngữ cho vị ngữ 数一数二."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他工作之认真，让同事们都很佩服。",
+      "dung": true,
+      "giai": "N + 之 + adj + vị ngữ đánh giá → đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "这里的风景之非常漂亮。",
+      "dung": false,
+      "sua": "这里风景之美令人陶醉。",
+      "giai": "Không chèn 非常 sau 之, và phải có vị ngữ đánh giá phía sau."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "胡志明市的交通＿＿＿。",
+      "goiY": "Dùng N + 之 + adj + vị ngữ đánh giá.",
+      "mau": "胡志明市交通之繁忙，第一次去的外国人都会吃惊。",
+      "can": [
+       [
+        "之"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "这次比赛＿＿＿。",
+      "goiY": "Dùng 之 + 激烈 / 精彩 và một vị ngữ đánh giá.",
+      "mau": "这次比赛之激烈，远远超出了所有人的预料。",
+      "can": [
+       [
+        "之"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Tốc độ phát triển của Việt Nam nhanh đến mức nhiều chuyên gia nước ngoài phải thán phục.",
+      "dap": [
+       "越南发展速度之快，令不少外国专家惊叹。",
+       "越南发展之快，让许多外国专家甚为惊叹。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng N + 之 + adj.",
+      "giai": "发展速度之快 + 令……惊叹; có thể thêm 甚为 (điểm 1).",
+      "py": "Yuènán fāzhǎn sùdù zhī kuài, lìng bùshǎo wàiguó zhuānjiā jīngtàn."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "7",
+  "ten": "「比N还／更N」",
+  "tenVn": "còn “N” hơn cả N — danh từ dùng như tính từ để chỉ đặc trưng điển hình",
+  "cauTruc": [
+   "A 比 N 还 N — A còn “N” hơn cả N (cường điệu)",
+   "A 简直比 N 还 N！ — thêm 简直 để tăng giọng cảm thán",
+   "A 比 N 还 N，+ câu giải thích đặc trưng — nói rõ “N” ở điểm nào"
+  ],
+  "giaiThich": "Sách giải thích: N có một đặc trưng mà xã hội đều công nhận; A thể hiện đặc điểm ấy còn MẠNH HƠN cả N (N有某种社会公认的特征，A表现出比N更强的特点). Ở đây, danh từ thứ hai (đứng sau 还 / 更) không còn là danh từ nữa mà mang nghĩa TÍNH TỪ — chỉ tính chất điển hình của N: 医生 (giỏi chẩn đoán, chữa bệnh), 强盗 (ngang ngược, cướp đoạt), 和尚 (giản dị, thanh đạm, ít ham muốn). 它们比医生还医生 = chúng còn “ra dáng bác sĩ” hơn cả bác sĩ. Bắt buộc dùng CÙNG MỘT danh từ hai lần: 比 + N + 还 / 更 + N. Sắc thái khẩu ngữ, hài hước, cường điệu; có thể khen (比专家还专家) hoặc chê (比强盗还强盗). Tiếng Việt có lối nói gần giống: “còn ‘bác sĩ’ hơn cả bác sĩ”, “còn hơn cả kẻ cướp”, “sống còn ‘thầy tu’ hơn cả thầy tu”. Chỉ dùng với danh từ mà ai cũng biết đặc trưng — 比桌子还桌子 thì vô nghĩa.",
+  "viDu": [
+   {
+    "zh": "它们比医生还医生，有着人类大脑难以企及的学习与决策能力。",
+    "py": "Tāmen bǐ yīshēng hái yīshēng, yǒu zhe rénlèi dànǎo nányǐ qǐjí de xuéxí yǔ juécè nénglì.",
+    "vn": "Chúng còn “bác sĩ” hơn cả bác sĩ, có năng lực học hỏi và ra quyết định mà bộ óc con người khó lòng sánh kịp."
+   },
+   {
+    "zh": "他这种行为简直比强盗还强盗！",
+    "py": "Tā zhè zhǒng xíngwéi jiǎnzhí bǐ qiángdào hái qiángdào!",
+    "vn": "Hành vi này của hắn còn hơn cả kẻ cướp!"
+   },
+   {
+    "zh": "他的生活比和尚还和尚，非常简朴。",
+    "py": "Tā de shēnghuó bǐ héshang hái héshang, fēicháng jiǎnpǔ.",
+    "vn": "Cuộc sống của anh ấy còn “thầy tu” hơn cả thầy tu, vô cùng giản dị."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他比医生还专家。",
+    "why": "Phải lặp lại CÙNG một danh từ: 比 N 还 N.",
+    "dung": "他比医生还医生。 / 他比专家还专家。"
+   },
+   {
+    "sai": "这张桌子比椅子还桌子。",
+    "why": "Chỉ dùng với danh từ có đặc trưng xã hội ai cũng công nhận; 桌子 không gợi được tính chất gì.",
+    "dung": "这个老师比妈妈还妈妈，什么都替学生想到了。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "他每天读书写作到深夜，比学者",
+       "。"
+      ],
+      "dap": [
+       [
+        "还学者"
+       ]
+      ],
+      "chon": [
+       "还学者",
+       "更聪明",
+       "还老师"
+      ],
+      "goiY": "“Ngày nào anh ấy cũng đọc và viết đến khuya, còn ‘học giả’ hơn cả học giả.”",
+      "giai": "比 N 还 N — lặp đúng danh từ 学者."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这个保安对小区里每家每户都了如指掌，简直比警察",
+       "！"
+      ],
+      "dap": [
+       [
+        "还警察"
+       ]
+      ],
+      "chon": [
+       "还警察",
+       "还保安",
+       "很警察"
+      ],
+      "goiY": "“Anh bảo vệ này nắm rõ từng nhà trong khu như lòng bàn tay, còn ‘cảnh sát’ hơn cả cảnh sát!”",
+      "giai": "So với 警察 thì lặp 警察."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "奶奶做的越南菜比饭店的厨师",
+       "，每道菜都特别地道。"
+      ],
+      "dap": [
+       [
+        "还厨师"
+       ]
+      ],
+      "chon": [
+       "还厨师",
+       "更好吃",
+       "还饭店"
+      ],
+      "goiY": "“Bà nấu món Việt còn ‘đầu bếp’ hơn cả đầu bếp nhà hàng, món nào cũng chuẩn vị.”",
+      "giai": "N = 厨师."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "他天天在网上骂人、造谣，简直比流氓",
+       "。"
+      ],
+      "dap": [
+       [
+        "还流氓"
+       ]
+      ],
+      "chon": [
+       "还流氓",
+       "还坏人",
+       "更好"
+      ],
+      "goiY": "“Hắn ngày nào cũng lên mạng chửi bới, tung tin đồn, còn hơn cả lưu manh.”",
+      "giai": "Dùng để chê — lặp đúng 流氓."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "我们的",
+       "班主任",
+       "比",
+       "妈妈",
+       "还",
+       "妈妈"
+      ],
+      "dap": [
+       "我们的班主任比妈妈还妈妈。"
+      ],
+      "goiY": "Cô chủ nhiệm của chúng tôi còn “mẹ” hơn cả mẹ.",
+      "giai": "A + 比 N 还 N."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "这个",
+       "翻译软件",
+       "比",
+       "翻译",
+       "还",
+       "翻译"
+      ],
+      "dap": [
+       "这个翻译软件比翻译还翻译。"
+      ],
+      "goiY": "Phần mềm dịch này còn “phiên dịch” hơn cả phiên dịch viên.",
+      "giai": "Cách nói cường điệu, khen."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "这个机器人比医生还医生，诊断又快又准。",
+      "dung": true,
+      "giai": "Lặp đúng danh từ, có câu giải thích đặc trưng → đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "我弟弟比老师还学生，每天都学习到深夜。",
+      "dung": false,
+      "sua": "我弟弟比学生还学生，每天都学习到深夜。",
+      "giai": "Phải lặp cùng một danh từ; ý “chăm học như học sinh” → 比学生还学生."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "我的室友特别爱干净，＿＿＿。",
+      "goiY": "Dùng 比 N 还 N để khen tính ngăn nắp (gợi ý: 清洁工).",
+      "mau": "我的室友特别爱干净，房间收拾得比清洁工还清洁工。",
+      "can": [
+       [
+        "比",
+        "还"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "人工智能写的诗＿＿＿。",
+      "goiY": "Dùng 比 N 还 N nói về AI làm thơ (gợi ý: 诗人).",
+      "mau": "人工智能写的诗有时候比诗人还诗人，读者根本看不出是机器写的。",
+      "can": [
+       [
+        "比",
+        "还"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Ông ấy sống còn “nông dân” hơn cả nông dân, ngày nào cũng ra đồng từ sớm.",
+      "dap": [
+       "他比农民还农民，每天一大早就下地干活。",
+       "他的生活比农民还农民，每天很早就去田里干活。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 比 N 还 N.",
+      "giai": "比农民还农民 + câu giải thích đặc trưng.",
+      "py": "Tā bǐ nóngmín hái nóngmín, měitiān yí dàzǎo jiù xià dì gànhuó."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "8",
+  "ten": "「愈发」",
+  "tenVn": "càng thêm, càng ngày càng — mức độ tăng thêm một bước (văn viết)",
+  "cauTruc": [
+   "随着……，A + 愈发 + adj — theo đà …, A càng thêm …",
+   "经历了……，A + 愈发 + V (坚定 / 珍惜) — sau khi trải qua …, A càng …",
+   "看着 / 听着……，A + 愈发 + 想念 / 难过 — nhìn / nghe … mà càng …"
+  ],
+  "giaiThich": "Sách giải thích: 愈发 = 越发, 更加; biểu thị mức độ càng sâu thêm một bước (表示程度进一步加深). 愈 là chữ văn viết tương đương 越 (愈来愈 = 越来越). Em đã học 越发 ở 顶石 Bài 2 — 愈发 cùng nghĩa, cùng vị trí, chỉ trang trọng hơn, hay gặp trong văn báo chí, văn học. Đặc điểm dùng: (1) Đứng trước tính từ / động từ tâm lý / động từ chỉ thay đổi: 愈发强大, 愈发坚定, 愈发想念. (2) Câu thường có TIỀN ĐỀ làm mức độ tăng lên: điều kiện, thời gian, sự việc (随着科学技术的不断突破 / 经历了重重困难 / 看着那一轮明月) → so với trước thì “càng thêm”. (3) Không dùng để so sánh hai đối tượng (*他愈发比我高 sai — so sánh dùng 比……更). Phân biệt: 越来越 (khẩu ngữ, nhấn quá trình tăng dần đều), 愈发 / 越发 (nhấn kết quả: so với trước thì hơn hẳn), 更加 (so sánh chung, cả với đối tượng khác).",
+  "viDu": [
+   {
+    "zh": "随着科学技术的不断突破，沃森医生的“大脑”将愈发强大，有人担心人类医生最终会被他取而代之。",
+    "py": "Suízhe kēxué jìshù de búduàn tūpò, Wòsēn yīshēng de “dànǎo” jiāng yùfā qiángdà, yǒurén dānxīn rénlèi yīshēng zuìzhōng huì bèi tā qǔ'érdàizhī.",
+    "vn": "Cùng với những đột phá không ngừng của khoa học kỹ thuật, “bộ não” của bác sĩ Watson sẽ ngày càng mạnh, có người lo bác sĩ là con người rốt cuộc sẽ bị nó thay thế."
+   },
+   {
+    "zh": "经历了重重困难与考验，他愈发坚定了心中的信念。",
+    "py": "Jīnglì le chóngchóng kùnnan yǔ kǎoyàn, tā yùfā jiāndìng le xīnzhōng de xìnniàn.",
+    "vn": "Trải qua bao khó khăn thử thách, anh ấy càng thêm vững niềm tin trong lòng."
+   },
+   {
+    "zh": "看着那一轮明月，诗人愈发想念自己的家乡。",
+    "py": "Kànzhe nà yì lún míngyuè, shīrén yùfā xiǎngniàn zìjǐ de jiāxiāng.",
+    "vn": "Ngắm vầng trăng sáng ấy, nhà thơ càng thêm nhớ quê nhà."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "哥哥愈发比弟弟高。",
+    "why": "愈发 nói mức độ tăng so với chính mình trước đây, không dùng trong câu so sánh 比 hai đối tượng.",
+    "dung": "哥哥比弟弟更高。 / 哥哥长得愈发高了。"
+   },
+   {
+    "sai": "他愈发地很努力。",
+    "why": "Sau 愈发 không thêm phó từ mức độ 很.",
+    "dung": "他愈发努力了。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "雨越下越大，路上的情况",
+       "危险了。"
+      ],
+      "dap": [
+       [
+        "愈发"
+       ]
+      ],
+      "chon": [
+       "愈发",
+       "愈来",
+       "愈多"
+      ],
+      "goiY": "“Mưa càng lúc càng to, tình hình trên đường càng thêm nguy hiểm.”",
+      "giai": "愈发 + tính từ."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "哥哥",
+       "弟弟更会说话。"
+      ],
+      "dap": [
+       [
+        "比"
+       ]
+      ],
+      "chon": [
+       "比",
+       "愈发",
+       "越发"
+      ],
+      "goiY": "“Anh trai khéo ăn nói hơn em trai.”",
+      "giai": "So sánh hai đối tượng → 比……更, không dùng 愈发."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "离开家乡越久，他",
+       "怀念小时候的生活。"
+      ],
+      "dap": [
+       [
+        "愈发"
+       ]
+      ],
+      "chon": [
+       "愈发",
+       "甚为",
+       "顺便"
+      ],
+      "goiY": "“Rời quê càng lâu, anh ấy càng thêm nhớ cuộc sống thời thơ ấu.”",
+      "giai": "Có tiền đề thời gian (越久) → 愈发."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "经过这次失败，她",
+       "明白了团队合作的重要性。"
+      ],
+      "dap": [
+       [
+        "愈发"
+       ]
+      ],
+      "chon": [
+       "愈发",
+       "短短",
+       "也就是说"
+      ],
+      "goiY": "“Qua lần thất bại này, cô ấy càng hiểu rõ tầm quan trọng của làm việc nhóm.”",
+      "giai": "经过 + sự việc + 愈发 + V."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "随着",
+       "年龄的",
+       "增长",
+       "他",
+       "愈发",
+       "理解",
+       "父母的",
+       "辛苦"
+      ],
+      "dap": [
+       "随着年龄的增长，他愈发理解父母的辛苦。"
+      ],
+      "goiY": "Càng lớn tuổi, anh ấy càng thấu hiểu nỗi vất vả của cha mẹ.",
+      "giai": "随着…… + chủ ngữ + 愈发 + V."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "病人",
+       "的",
+       "情况",
+       "愈发",
+       "严重",
+       "了"
+      ],
+      "dap": [
+       "病人的情况愈发严重了。"
+      ],
+      "goiY": "Tình trạng bệnh nhân càng thêm nghiêm trọng.",
+      "giai": "愈发 + adj + 了 (biến đổi)."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "这家公司的产品愈发受欢迎，订单越来越多。",
+      "dung": true,
+      "giai": "愈发 + 受欢迎 (động từ tâm lý) → đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "这个城市愈发比那个城市漂亮。",
+      "dung": false,
+      "sua": "这个城市比那个城市更漂亮。",
+      "giai": "So sánh hai đối tượng dùng 比……更."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "自从用上了人工智能助手，＿＿＿。",
+      "goiY": "Dùng 愈发 nói một thay đổi trong công việc / cuộc sống.",
+      "mau": "自从用上了人工智能助手，他的工作效率愈发高了。",
+      "can": [
+       [
+        "愈发"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "听了奶奶讲的老故事，＿＿＿。",
+      "goiY": "Dùng 愈发 + động từ tâm lý.",
+      "mau": "听了奶奶讲的老故事，我愈发珍惜现在的生活了。",
+      "can": [
+       [
+        "愈发"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Càng tìm hiểu, tôi càng thấy trí tuệ nhân tạo vừa thú vị vừa đáng lo.",
+      "dap": [
+       "了解得越多，我愈发觉得人工智能既有趣又让人担心。",
+       "越了解，我愈发感到人工智能既有意思，又令人担忧。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 愈发.",
+      "giai": "Tiền đề (了解得越多) + 愈发 + 觉得…….",
+      "py": "Liǎojiě de yuè duō, wǒ yùfā juéde réngōng zhìnéng jì yǒuqù yòu ràng rén dānxīn."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "9",
+  "ten": "「造福（于）……」",
+  "tenVn": "mang lại phúc lợi, đem lại lợi ích cho (nhân dân, nhân loại, con cháu…)",
+  "cauTruc": [
+   "A + 造福 + 人民 / 人类 — A mang lại lợi ích cho …",
+   "A + 造福于 + N — dạng văn viết hơn",
+   "A 是一件造福 + N + 的 + 大事 / 好事 — A là việc lớn làm lợi cho …"
+  ],
+  "giaiThich": "Sách giải thích: 造福 = tạo ra hạnh phúc (cho con cháu hoặc nhân dân) (为（子孙或人民）创造幸福). Là động từ, tân ngữ là NGƯỜI hoặc TẬP THỂ được hưởng lợi: 人类, 人民, 社会, 子孙后代, 百姓, 一方, 患者. Có thể thêm giới từ 于 (văn viết hơn): 造福于人类 / 人民 — cả hai dạng đều đúng. Chủ ngữ thường là công trình, phát minh, chính sách, sự nghiệp lớn: 技术, 植树造林, 办教育, 修水利. Văn viết, trang trọng, tích cực; hay gặp trong bài diễn văn, xã luận, mục tiêu phát triển. Tiếng Việt: “mang lại lợi ích / phúc lợi cho …”, “tạo phúc cho …”, “làm lợi cho …”. Lỗi hay gặp: dùng cho cá nhân, việc vặt (*他造福了我一杯咖啡 — vô lý) hoặc đặt tân ngữ là vật (*造福城市的环境 — nên nói 改善城市的环境).",
+  "viDu": [
+   {
+    "zh": "但愿这只是“杞人忧天”，毕竟最先进的技术是由人类发明并造福于人类的。",
+    "py": "Dànyuàn zhè zhǐshì “qǐrén-yōutiān”, bìjìng zuì xiānjìn de jìshù shì yóu rénlèi fāmíng bìng zàofú yú rénlèi de.",
+    "vn": "Mong rằng đó chỉ là “lo bò trắng răng”, vì suy cho cùng công nghệ tiên tiến nhất vẫn do con người phát minh và để mang lại phúc lợi cho con người."
+   },
+   {
+    "zh": "植树造林是一件造福子孙后代的大事。",
+    "py": "Zhíshù zàolín shì yí jiàn zàofú zǐsūn hòudài de dàshì.",
+    "vn": "Trồng cây gây rừng là việc lớn mang lại lợi ích cho con cháu mai sau."
+   },
+   {
+    "zh": "一个办教育，一个修水利，都将造福于人民。",
+    "py": "Yí ge bàn jiàoyù, yí ge xiū shuǐlì, dōu jiāng zàofú yú rénmín.",
+    "vn": "Một bên làm giáo dục, một bên làm thuỷ lợi — cả hai đều sẽ mang lại phúc lợi cho nhân dân."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他造福了我很多帮助。",
+    "why": "造福 không mang hai tân ngữ và không dùng cho việc giúp đỡ cá nhân nhỏ; nói 给了我很多帮助.",
+    "dung": "他给了我很多帮助。"
+   },
+   {
+    "sai": "这条公路造福了城市的交通。",
+    "why": "Tân ngữ của 造福 là NGƯỜI được hưởng lợi, không phải sự vật như 交通.",
+    "dung": "这条公路造福了沿线的百姓。 / 这条公路改善了城市的交通。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "科学研究的最终目的是",
+       "人类。"
+      ],
+      "dap": [
+       [
+        "造福"
+       ]
+      ],
+      "chon": [
+       "造福",
+       "幸福",
+       "祝福"
+      ],
+      "goiY": "“Mục đích cuối cùng của nghiên cứu khoa học là mang lại lợi ích cho nhân loại.”",
+      "giai": "造福 + 人类. 幸福 = hạnh phúc (tính từ / danh từ); 祝福 = chúc phúc."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这项水利工程将造福",
+       "沿岸的农民。"
+      ],
+      "dap": [
+       [
+        "于"
+       ]
+      ],
+      "chon": [
+       "于",
+       "给",
+       "对"
+      ],
+      "goiY": "“Công trình thuỷ lợi này sẽ mang lại lợi ích cho nông dân ven sông.”",
+      "giai": "造福于 + N (văn viết)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "新年到了，我们向全国人民致以",
+       "。"
+      ],
+      "dap": [
+       [
+        "祝福"
+       ]
+      ],
+      "chon": [
+       "祝福",
+       "造福",
+       "幸福"
+      ],
+      "goiY": "“Năm mới đến, chúng tôi xin gửi lời chúc phúc tới toàn thể nhân dân.”",
+      "giai": "Lời chúc → 祝福."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "环境保护是一件",
+       "的事。"
+      ],
+      "dap": [
+       [
+        "造福子孙后代"
+       ]
+      ],
+      "chon": [
+       "造福子孙后代",
+       "造福我的家",
+       "造福空气"
+      ],
+      "goiY": "“Bảo vệ môi trường là việc mang lại lợi ích cho con cháu mai sau.”",
+      "giai": "Tân ngữ là người / tập thể (子孙后代), không phải vật."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "人工智能",
+       "应该",
+       "用来",
+       "造福",
+       "社会",
+       "而不是",
+       "伤害",
+       "人类"
+      ],
+      "dap": [
+       "人工智能应该用来造福社会，而不是伤害人类。"
+      ],
+      "goiY": "AI nên được dùng để làm lợi cho xã hội, chứ không phải gây hại cho con người.",
+      "giai": "造福 + 社会; 而不是 đối lập."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "这座",
+       "医院",
+       "的",
+       "建成",
+       "将",
+       "造福",
+       "山区的",
+       "百姓"
+      ],
+      "dap": [
+       "这座医院的建成将造福山区的百姓。"
+      ],
+      "goiY": "Việc xây xong bệnh viện này sẽ mang lại lợi ích cho bà con vùng núi.",
+      "giai": "Chủ ngữ là sự kiện / công trình."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "这种新药的研制成功造福了无数癌症患者。",
+      "dung": true,
+      "giai": "Chủ ngữ là phát minh, tân ngữ là người hưởng lợi → đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "妈妈每天给我做早饭，造福了我。",
+      "dung": false,
+      "sua": "妈妈每天给我做早饭，真是太辛苦了。",
+      "giai": "造福 không dùng cho việc chăm sóc cá nhân hằng ngày — sai sắc thái."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "越南修建的南北高速公路＿＿＿。",
+      "goiY": "Dùng 造福 nói lợi ích của công trình (lời lẽ thận trọng, khái quát).",
+      "mau": "越南修建的南北高速公路将造福沿线几千万百姓。",
+      "can": [
+       [
+        "造福"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "科学家们日夜研究，＿＿＿。",
+      "goiY": "Dùng 造福（于）nêu mục đích của nghiên cứu.",
+      "mau": "科学家们日夜研究，就是希望自己的成果能早日造福于患者。",
+      "can": [
+       [
+        "造福"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Chỉ khi được dùng đúng cách, công nghệ mới thật sự mang lại lợi ích cho con người.",
+      "dap": [
+       "技术只有被正确使用，才能真正造福人类。",
+       "只有用得正确，科技才能真正造福于人类。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 只有……才…… và 造福.",
+      "giai": "只有 + điều kiện，才能 + 造福人类.",
+      "py": "Jìshù zhǐyǒu bèi zhèngquè shǐyòng, cáinéng zhēnzhèng zàofú rénlèi."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "10",
+  "ten": "「无药可救」",
+  "tenVn": "hết thuốc chữa; (nghĩa bóng) không còn cứu vãn được",
+  "cauTruc": [
+   "已经 + 无药可救了 — đã hết thuốc chữa rồi",
+   "无药可救的 + 病人 / 局面 — người bệnh / cục diện hết cách cứu",
+   "adj + 得 + 无药可救 — … đến mức hết thuốc chữa (chê)"
+  ],
+  "giaiThich": "Sách giải thích: không có thuốc nào cứu chữa được; ví với việc đã đến mức không thể cứu vãn (没有药可以救治，比喻已经到了无法挽救的地步). Nghĩa đen dùng cho BỆNH TẬT (癌症晚期 đã hết thuốc chữa); nghĩa bóng dùng cho tình hình, con người, thói xấu đã hư hỏng đến cùng: 财政情况已经无药可救, 这孩子懒得无药可救. Tiếng Việt có cách nói trùng khít: “hết thuốc chữa” (cả nghĩa đen lẫn nghĩa bóng — “thằng này hết thuốc chữa rồi”). Cách dùng: làm định ngữ (无药可救的患者), vị ngữ (已经无药可救了), bổ ngữ mức độ (V/adj + 得 + 无药可救). Sắc thái: nghĩa bóng mang tính chê, phê phán mạnh; nói về người thân, người khác cần cẩn thận vì nghe rất nặng. Trong bài, Watson tìm ra phác đồ cho bệnh nhân “đã hết thuốc chữa” — tức là làm được điều con người đã bó tay. Gần nghĩa: 不可救药 (y hệt, văn viết hơn), 病入膏肓 (bệnh đã vào cao hoang — quá nặng).",
+  "viDu": [
+   {
+    "zh": "沃森医生出生于2015年，年仅2岁。是拥有更强大脑的癌症专家，在印度，它为一名已经无药可救的癌症晚期患者找到了诊疗方案。",
+    "py": "Wòsēn yīshēng chūshēng yú 2015 nián, nián jǐn 2 suì. Shì yōngyǒu gèng qiáng dànǎo de áizhèng zhuānjiā, zài Yìndù, tā wèi yì míng yǐjīng wúyào-kějiù de áizhèng wǎnqī huànzhě zhǎodào le zhěnliáo fāng'àn.",
+    "vn": "Bác sĩ Watson “chào đời” năm 2015, mới 2 tuổi, nhưng là chuyên gia ung thư có bộ óc mạnh hơn người: ở Ấn Độ, nó đã tìm ra phác đồ điều trị cho một bệnh nhân ung thư giai đoạn cuối tưởng đã hết thuốc chữa."
+   },
+   {
+    "zh": "这种病目前还无药可救，完全治愈，可以说希望渺茫。",
+    "py": "Zhè zhǒng bìng mùqián hái wúyào-kějiù, wánquán zhìyù, kěyǐ shuō xīwàng miǎománg.",
+    "vn": "Bệnh này hiện vẫn chưa có thuốc chữa, khỏi hẳn thì có thể nói hi vọng rất mong manh."
+   },
+   {
+    "zh": "2005年，政府赤字高达83万亿元，财政情况已经是无药可救了。",
+    "py": "2005 nián, zhèngfǔ chìzì gāo dá 83 wàn yì yuán, cáizhèng qíngkuàng yǐjīng shì wúyào-kějiù le.",
+    "vn": "Năm 2005, thâm hụt ngân sách lên tới 83 nghìn tỉ, tình hình tài chính đã hết đường cứu vãn. (Ví dụ của sách, không nêu tên nước)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他感冒了，无药可救。",
+    "why": "Cảm cúm là bệnh nhẹ, dùng 无药可救 phóng đại vô lý; thành ngữ chỉ dùng cho tình trạng đã tuyệt vọng.",
+    "dung": "他得了重病，医生说已经无药可救了。"
+   },
+   {
+    "sai": "这个问题很无药可救。",
+    "why": "Thành ngữ đã mang mức độ cực điểm, không thêm 很 phía trước.",
+    "dung": "这个问题已经无药可救了。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "医生说他的病已经",
+       "了，家人们都很伤心。"
+      ],
+      "dap": [
+       [
+        "无药可救"
+       ]
+      ],
+      "chon": [
+       "无药可救",
+       "不可思议",
+       "破天荒"
+      ],
+      "goiY": "“Bác sĩ nói bệnh của ông ấy đã hết thuốc chữa, người nhà ai cũng đau lòng.”",
+      "giai": "Nghĩa đen — bệnh tật."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这家公司连续亏损了十年，已经",
+       "，只能宣布破产。"
+      ],
+      "dap": [
+       [
+        "无药可救"
+       ]
+      ],
+      "chon": [
+       "无药可救",
+       "取而代之",
+       "英雄所见略同"
+      ],
+      "goiY": "“Công ty này lỗ liên tục mười năm, đã hết đường cứu vãn, chỉ có thể tuyên bố phá sản.”",
+      "giai": "Nghĩa bóng — tình hình doanh nghiệp."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "他赌博成瘾，家人都觉得他",
+       "了。"
+      ],
+      "dap": [
+       [
+        "无药可救"
+       ]
+      ],
+      "chon": [
+       "无药可救",
+       "杞人忧天",
+       "不可思议"
+      ],
+      "goiY": "“Hắn nghiện cờ bạc, người nhà đều thấy hắn hết thuốc chữa rồi.”",
+      "giai": "Nghĩa bóng — chê người có thói xấu."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "只要发现得早，这种癌症并不是",
+       "的。"
+      ],
+      "dap": [
+       [
+        "无药可救"
+       ]
+      ],
+      "chon": [
+       "无药可救",
+       "望尘莫及",
+       "难以企及"
+      ],
+      "goiY": "“Chỉ cần phát hiện sớm, loại ung thư này không phải là hết thuốc chữa.”",
+      "giai": "并不是 + 无药可救的."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "你",
+       "别",
+       "觉得",
+       "自己",
+       "无药可救",
+       "只要",
+       "努力",
+       "还来得及"
+      ],
+      "dap": [
+       "你别觉得自己无药可救，只要努力，还来得及。"
+      ],
+      "goiY": "Em đừng nghĩ mình hết thuốc chữa, chỉ cần cố gắng là vẫn kịp.",
+      "giai": "觉得 + 自己 + 无药可救."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "那片",
+       "森林",
+       "的",
+       "污染",
+       "已经",
+       "到了",
+       "无药可救",
+       "的",
+       "地步"
+      ],
+      "dap": [
+       "那片森林的污染已经到了无药可救的地步。"
+      ],
+      "goiY": "Ô nhiễm ở cánh rừng ấy đã đến mức hết đường cứu vãn.",
+      "giai": "到了……的地步 — đúng lời giải nghĩa của sách."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他只是迟到了一次，你就说他无药可救，未免太过分了。",
+      "dung": true,
+      "giai": "Dùng thành ngữ trong lời phê phán cường điệu, ôn 未免 (顶石 Bài 1) → đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "这道菜咸得很无药可救。",
+      "dung": false,
+      "sua": "这道菜咸得没法吃了。",
+      "giai": "Không thêm 很 trước thành ngữ; với món ăn dùng 没法吃 tự nhiên hơn."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "不少人以为癌症晚期就＿＿＿，其实……",
+      "goiY": "Dùng 无药可救 rồi phản bác bằng thông tin trong bài khoá.",
+      "mau": "不少人以为癌症晚期就无药可救了，其实沃森医生就为一位晚期患者找到了诊疗方案。",
+      "can": [
+       [
+        "无药可救"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "这个地区的环境问题虽然很严重，但＿＿＿。",
+      "goiY": "Dùng 并非 / 并不是 + 无药可救.",
+      "mau": "这个地区的环境问题虽然很严重，但并非无药可救，关键在于大家要马上行动。",
+      "can": [
+       [
+        "无药可救"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Đừng vội nói đứa trẻ này hết thuốc chữa, có lẽ chỉ là chưa tìm đúng cách dạy.",
+      "dap": [
+       "别急着说这个孩子无药可救，也许只是还没找到合适的教育方法。",
+       "先别说这孩子无药可救了，可能只是教育方法不对。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 无药可救.",
+      "giai": "别急着 + V; 无药可救 nghĩa bóng; 也许只是…….",
+      "py": "Bié jí zhe shuō zhège háizi wúyào-kějiù, yěxǔ zhǐshì hái méi zhǎodào héshì de jiàoyù fāngfǎ."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "11",
+  "ten": "「破天荒」",
+  "tenVn": "lần đầu tiên xảy ra, chuyện chưa từng có",
+  "cauTruc": [
+   "这是 / 在……中是 + 破天荒的 + 经历 / 事 — đây là … chưa từng có",
+   "从不……的 + 人 + 破天荒地 + V — người chưa bao giờ … nay lần đầu …",
+   "破天荒头一回 — lần đầu tiên (khẩu ngữ)"
+  ],
+  "giaiThich": "Sách giải thích: chỉ việc từ trước tới nay chưa từng xuất hiện, lần đầu tiên xuất hiện (指从来没有出现过的事，第一次出现的事). Điển tích: đời Đường, Kinh Châu (荆州) nhiều năm liền không có ai thi đỗ tiến sĩ, bị chê là “thiên hoang” (天荒 — đất hoang từ thuở trời đất). Đến khi Lưu Thuế (刘蜕) thi đỗ, người ta gọi là “phá thiên hoang” — phá được cái hoang vu ấy. Cách dùng: (1) Định ngữ: 破天荒的经历 / 事 / 第一次. (2) Trạng ngữ: 破天荒地 + V — rất hay dùng khi chủ ngữ là người VỐN KHÔNG BAO GIỜ làm việc đó (người keo kiệt quyên góp, người không uống rượu nâng ly), tạo sắc thái bất ngờ, hơi hài hước. Hay đi kèm 竟 / 竟然 (vậy mà). (3) Khẩu ngữ: 破天荒头一回 / 头一遭. Tiếng Việt: “lần đầu tiên trong đời”, “chuyện xưa nay chưa từng có”, “có một không hai”. Trong bài: robot cùng khám bệnh là trải nghiệm chưa từng có trong nghề y của các bác sĩ.",
+  "viDu": [
+   {
+    "zh": "这些人类医生分别来自肿瘤科、普外科、心胸外科等科室。这在他们的从医生涯中是破天荒的经历。",
+    "py": "Zhèxiē rénlèi yīshēng fēnbié láizì zhǒngliúkē, pǔwàikē, xīnxiōng wàikē děng kēshì. Zhè zài tāmen de cóngyī shēngyá zhōng shì pòtiānhuāng de jīnglì.",
+    "vn": "Các bác sĩ này lần lượt đến từ khoa Ung bướu, Ngoại tổng quát, Ngoại tim – lồng ngực… Đây là trải nghiệm chưa từng có trong cuộc đời làm nghề y của họ."
+   },
+   {
+    "zh": "他是个一毛不拔的吝啬鬼，这次捐款，他竟破天荒地捐了钱。",
+    "py": "Tā shì ge yìmáo-bùbá de lìnsèguǐ, zhè cì juānkuǎn, tā jìng pòtiānhuāng de juān le qián.",
+    "vn": "Hắn là một gã keo kiệt vắt cổ chày ra nước, vậy mà lần quyên góp này lại lần đầu tiên bỏ tiền ra."
+   },
+   {
+    "zh": "看到我的录取通知书，从不喝酒的父亲破天荒地喝了一杯。",
+    "py": "Kàndào wǒ de lùqǔ tōngzhīshū, cóng bù hējiǔ de fùqīn pòtiānhuāng de hē le yì bēi.",
+    "vn": "Thấy giấy báo trúng tuyển của tôi, bố tôi vốn chẳng bao giờ uống rượu, lần đầu tiên nâng một ly."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他每天都破天荒地早起。",
+    "why": "破天荒 = lần ĐẦU TIÊN, mâu thuẫn với 每天 (ngày nào cũng).",
+    "dung": "一向爱睡懒觉的他，今天破天荒地六点就起床了。"
+   },
+   {
+    "sai": "这是一个很破天荒的经历。",
+    "why": "破天荒 đã mang nghĩa tuyệt đối, không thêm 很.",
+    "dung": "这是一次破天荒的经历。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "一向沉默的爷爷",
+       "地讲起了自己年轻时的故事。"
+      ],
+      "dap": [
+       [
+        "破天荒"
+       ]
+      ],
+      "chon": [
+       "破天荒",
+       "无药可救",
+       "杞人忧天"
+      ],
+      "goiY": "“Ông nội vốn ít nói, lần đầu tiên kể lại chuyện thời trẻ của mình.”",
+      "giai": "破天荒地 + V; chủ ngữ là người vốn không làm việc đó."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这个村子出了第一个博士，这可是",
+       "的大事。"
+      ],
+      "dap": [
+       [
+        "破天荒"
+       ]
+      ],
+      "chon": [
+       "破天荒",
+       "不可思议",
+       "罕见病"
+      ],
+      "goiY": "“Làng này có tiến sĩ đầu tiên, đây đúng là chuyện lớn chưa từng có.”",
+      "giai": "Định ngữ: 破天荒的 + N — rất gần điển tích gốc."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "他从不看书，昨天",
+       "破天荒地借了三本小说。"
+      ],
+      "dap": [
+       [
+        "竟"
+       ]
+      ],
+      "chon": [
+       "竟",
+       "都",
+       "还是"
+      ],
+      "goiY": "“Cậu ấy chưa bao giờ đọc sách, vậy mà hôm qua lần đầu tiên mượn ba cuốn tiểu thuyết.”",
+      "giai": "竟 + 破天荒地 — nhấn sự bất ngờ."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "那位明星",
+       "头一回接受了网络直播采访。"
+      ],
+      "dap": [
+       [
+        "破天荒"
+       ]
+      ],
+      "chon": [
+       "破天荒",
+       "短短",
+       "顺便"
+      ],
+      "goiY": "“Ngôi sao ấy lần đầu tiên nhận lời phỏng vấn livestream.”",
+      "giai": "破天荒头一回 — khẩu ngữ."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "平时",
+       "最",
+       "节省",
+       "的",
+       "妈妈",
+       "破天荒地",
+       "给自己",
+       "买了",
+       "一条",
+       "裙子"
+      ],
+      "dap": [
+       "平时最节省的妈妈破天荒地给自己买了一条裙子。"
+      ],
+      "goiY": "Mẹ vốn tiết kiệm nhất, lần đầu tiên mua cho mình một chiếc váy.",
+      "giai": "Người vốn không làm + 破天荒地 + V."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "机器人",
+       "和",
+       "医生",
+       "一起",
+       "看病",
+       "是",
+       "破天荒",
+       "的",
+       "事"
+      ],
+      "dap": [
+       "机器人和医生一起看病是破天荒的事。"
+      ],
+      "goiY": "Robot cùng bác sĩ khám bệnh là chuyện chưa từng có.",
+      "giai": "破天荒的 + 事."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "这是一个非常破天荒的消息。",
+      "dung": false,
+      "sua": "这是一个破天荒的消息。",
+      "giai": "破天荒 đã mang nghĩa tuyệt đối (chưa từng có), không thêm 非常 / 很."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他破天荒地每个周末都去健身房。",
+      "dung": false,
+      "sua": "他破天荒地去了一次健身房。",
+      "giai": "破天荒 = lần đầu tiên, không đi với 每个周末 (thói quen lặp lại)."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "我爸爸从来不下厨，＿＿＿。",
+      "goiY": "Dùng 破天荒地 + V.",
+      "mau": "我爸爸从来不下厨，昨天妈妈生日，他破天荒地做了一桌菜。",
+      "can": [
+       [
+        "破天荒"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "对很多老年人来说，用手机视频看病＿＿＿。",
+      "goiY": "Dùng 破天荒的 + N.",
+      "mau": "对很多老年人来说，用手机视频看病是一次破天荒的经历。",
+      "can": [
+       [
+        "破天荒"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Thầy giáo vốn rất nghiêm khắc, hôm nay lần đầu tiên khen cả lớp.",
+      "dap": [
+       "一向很严格的老师今天破天荒地表扬了全班同学。",
+       "向来严厉的老师，今天竟破天荒地夸了我们全班。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 破天荒地.",
+      "giai": "一向 / 向来 + tính chất + 的 + chủ ngữ + 破天荒地 + V.",
+      "py": "Yíxiàng hěn yángé de lǎoshī jīntiān pòtiānhuāng de biǎoyáng le quán bān tóngxué."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "12",
+  "ten": "「不可思议」",
+  "tenVn": "không thể tưởng tượng nổi, khó tin, kỳ diệu khôn lường",
+  "cauTruc": [
+   "不可思议的 + N — … khó tin",
+   "……，真是不可思议 — …, thật không thể tưởng tượng nổi",
+   "至今仍让人觉得不可思议 — đến nay vẫn khiến người ta thấy khó hiểu"
+  ],
+  "giaiThich": "Sách giải thích: vốn là thuật ngữ Phật giáo, hàm ý thần bí, huyền diệu (không thể nghĩ bàn); về sau dùng để hình dung việc không thể tưởng tượng được, rất khó hiểu (原为佛教用语，含有神秘奥妙的意思。后来形容无法想象，很难理解). 思 = nghĩ, 议 = bàn: không thể nghĩ, không thể bàn. Tiếng Việt có dùng “bất khả tư nghị” (văn Phật giáo, văn chương) nhưng đời thường nói “khó tin”, “không thể tưởng tượng nổi”, “thật kỳ lạ”. Cách dùng: định ngữ (不可思议的10秒 / 奇迹), vị ngữ (真是不可思议 / 令人觉得不可思议), có thể đi với 真 / 简直 / 实在 / 太 (khác thành ngữ khác, 不可思议 chấp nhận 太…了 trong khẩu ngữ: 太不可思议了！). Sắc thái trung tính: có thể khen (kỳ diệu) hoặc chê (vô lý, khó hiểu).",
+  "viDu": [
+   {
+    "zh": "在这不可思议的10秒里，沃森都干了些什么呢？",
+    "py": "Zài zhè bùkě-sīyì de 10 miǎo lǐ, Wòsēn dōu gàn le xiē shénme ne?",
+    "vn": "Trong 10 giây khó tin ấy, Watson đã làm những gì?"
+   },
+   {
+    "zh": "古埃及人到底是用什么方法建筑起金字塔的，至今仍让人觉得不可思议。",
+    "py": "Gǔ Āijí rén dàodǐ shì yòng shénme fāngfǎ jiànzhù qǐ jīnzìtǎ de, zhìjīn réng ràng rén juéde bùkě-sīyì.",
+    "vn": "Người Ai Cập cổ đại rốt cuộc đã xây kim tự tháp bằng cách nào, đến nay vẫn khiến người ta thấy khó mà tưởng tượng nổi."
+   },
+   {
+    "zh": "他独自一人在原始森林中生活了十三年，真是不可思议。",
+    "py": "Tā dúzì yì rén zài yuánshǐ sēnlín zhōng shēnghuó le shísān nián, zhēnshì bùkě-sīyì.",
+    "vn": "Ông ấy sống một mình trong rừng nguyên sinh suốt mười ba năm, thật không thể tưởng tượng nổi."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他的想法很不可思想。",
+    "why": "Viết sai thành ngữ: là 思议 (nghĩ – bàn), không phải 思想.",
+    "dung": "他的想法真是不可思议。"
+   },
+   {
+    "sai": "这个问题不可思议地很简单。",
+    "why": "Thành ngữ hiếm khi làm trạng ngữ kiểu này, và mâu thuẫn nghĩa (khó tin ↔ đơn giản) gượng gạo.",
+    "dung": "这个问题简单得令人不可思议。 / 这么简单的问题他都不会，真是不可思议。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "一只猫从十楼掉下来却毫发无伤，真是",
+       "。"
+      ],
+      "dap": [
+       [
+        "不可思议"
+       ]
+      ],
+      "chon": [
+       "不可思议",
+       "无药可救",
+       "破天荒"
+      ],
+      "goiY": "“Một con mèo rơi từ tầng mười mà không hề hấn gì, thật không thể tin nổi.”",
+      "giai": "Vị ngữ: 真是不可思议."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "人工智能能在几秒内读完上万篇论文，这在过去是",
+       "的。"
+      ],
+      "dap": [
+       [
+        "不可思议"
+       ]
+      ],
+      "chon": [
+       "不可思议",
+       "杞人忧天",
+       "英雄所见略同"
+      ],
+      "goiY": "“AI đọc xong hàng vạn bài báo trong vài giây — điều này trước kia là không thể tưởng tượng.”",
+      "giai": "是……的 + 不可思议."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这个只有五岁的孩子能弹这么难的曲子，太",
+       "了！"
+      ],
+      "dap": [
+       [
+        "不可思议"
+       ]
+      ],
+      "chon": [
+       "不可思议",
+       "取而代之",
+       "无药可救"
+      ],
+      "goiY": "“Đứa bé mới năm tuổi đã chơi được bản nhạc khó thế này, thật khó tin!”",
+      "giai": "Khẩu ngữ: 太不可思议了."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "那个",
+       "的夜晚，我至今难忘。"
+      ],
+      "dap": [
+       [
+        "不可思议"
+       ]
+      ],
+      "chon": [
+       "不可思议",
+       "不可多得",
+       "不尽然"
+      ],
+      "goiY": "“Cái đêm kỳ diệu khó tin ấy, đến nay tôi vẫn không quên.”",
+      "giai": "Định ngữ: 不可思议的 + N."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "宇宙",
+       "的",
+       "大小",
+       "至今",
+       "仍",
+       "让",
+       "人",
+       "觉得",
+       "不可思议"
+      ],
+      "dap": [
+       "宇宙的大小至今仍让人觉得不可思议。"
+      ],
+      "goiY": "Độ lớn của vũ trụ đến nay vẫn khiến người ta thấy khó mà tưởng tượng.",
+      "giai": "让人觉得 + 不可思议."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "这",
+       "真是",
+       "一个",
+       "不可思议",
+       "的",
+       "巧合"
+      ],
+      "dap": [
+       "这真是一个不可思议的巧合。"
+      ],
+      "goiY": "Đây đúng là một sự trùng hợp khó tin.",
+      "giai": "不可思议的 + 巧合."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "短短一年，他就从不会说汉语到能当翻译，真是不可思议。",
+      "dung": true,
+      "giai": "Ôn 短短 (điểm 5) + 不可思议 làm vị ngữ → đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "这件事情非常不可思想。",
+      "dung": false,
+      "sua": "这件事情真是不可思议。",
+      "giai": "Sai chữ: 思议, không phải 思想."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "小时候我觉得飞机能在天上飞＿＿＿。",
+      "goiY": "Dùng 不可思议 kể một điều thời nhỏ thấy khó tin.",
+      "mau": "小时候我觉得飞机能在天上飞简直不可思议，现在却已经习以为常了。",
+      "can": [
+       [
+        "不可思议"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "沃森在10秒钟里＿＿＿。",
+      "goiY": "Dùng 不可思议 kể lại việc Watson làm trong bài.",
+      "mau": "沃森在10秒钟里翻阅了上千万页资料，速度之快真是不可思议。",
+      "can": [
+       [
+        "不可思议"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Một chiếc điện thoại nhỏ xíu mà chứa được cả một thư viện, nghĩ lại thật khó tin.",
+      "dap": [
+       "小小的一部手机能装下整个图书馆，想想真是不可思议。",
+       "一部小小的手机竟然能装下一个图书馆，想起来真不可思议。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 不可思议.",
+      "giai": "想想 / 想起来 + 真是不可思议.",
+      "py": "Xiǎoxiǎo de yí bù shǒujī néng zhuāng xià zhěnggè túshūguǎn, xiǎngxiang zhēnshì bùkě-sīyì."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "13",
+  "ten": "「英雄所见略同」",
+  "tenVn": "anh hùng nhìn nhận chẳng khác nhau là mấy — “tư tưởng lớn gặp nhau”",
+  "cauTruc": [
+   "……，这真是英雄所见略同！ — …, đúng là tư tưởng lớn gặp nhau!",
+   "……不谋而合，可见英雄所见略同 — … trùng hợp không hẹn, thấy rõ tư tưởng lớn gặp nhau",
+   "真是英雄所见略同，我也觉得…… — đúng là … , tôi cũng thấy …"
+  ],
+  "giaiThich": "Sách giải thích: tục ngữ, chỉ kiến giải của những bậc anh hùng về cơ bản giống nhau; thường dùng để KHEN NGỢI hai bên có cùng ý kiến (俗语，表示英雄人物的见解基本相同。常用来表达对意见相同双方的赞美). 所见 = điều nhìn thấy, kiến giải; 略同 = gần giống (略 = đại khái). Câu này hay được nói đùa, vui vẻ khi phát hiện người khác nghĩ giống mình — vừa khen người kia, vừa khéo khen chính mình. Tiếng Việt tương đương: “tư tưởng lớn gặp nhau” (bắt nguồn từ Great minds think alike). Cách dùng: đứng làm câu độc lập / vị ngữ với 真是 / 这真是 / 可见; hay đi cùng 不谋而合 (không hẹn mà gặp, trùng hợp), 想到一块儿去了. Sắc thái thân mật, hài hước; trong bài khoá dùng nhân hoá, coi Watson như một “anh hùng” có cùng kiến giải với bác sĩ Ngô.",
+  "viDu": [
+   {
+    "zh": "“这是沃森提供给医生参考的最佳诊疗方案，跟我的判断完全一致。”这真是“英雄所见略同”！",
+    "py": "“Zhè shì Wòsēn tígōng gěi yīshēng cānkǎo de zuìjiā zhěnliáo fāng'àn, gēn wǒ de pànduàn wánquán yízhì.” Zhè zhēnshì “yīngxióng suǒjiàn lüètóng”!",
+    "vn": "“Đây là phác đồ tốt nhất Watson đưa ra để bác sĩ tham khảo, hoàn toàn trùng với nhận định của tôi.” Đúng là “tư tưởng lớn gặp nhau”!"
+   },
+   {
+    "zh": "咱们俩对此的看法竟然不谋而合，可见英雄所见略同。",
+    "py": "Zánmen liǎ duì cǐ de kànfǎ jìngrán bùmóu'érhé, kějiàn yīngxióng suǒjiàn lüètóng.",
+    "vn": "Quan điểm của hai ta về chuyện này lại trùng khớp không hẹn mà gặp, đủ thấy tư tưởng lớn gặp nhau."
+   },
+   {
+    "zh": "真是英雄所见略同，我也觉得这两句话这么写不妥当。",
+    "py": "Zhēnshì yīngxióng suǒjiàn lüètóng, wǒ yě juéde zhè liǎng jù huà zhème xiě bù tuǒdang.",
+    "vn": "Đúng là tư tưởng lớn gặp nhau, tôi cũng thấy hai câu này viết như vậy không ổn."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他和我吵架了，真是英雄所见略同。",
+    "why": "Thành ngữ dùng khi hai bên CÙNG Ý KIẾN; cãi nhau là bất đồng → sai nghĩa.",
+    "dung": "我们俩的想法一模一样，真是英雄所见略同。"
+   },
+   {
+    "sai": "英雄所见略同的人很多。",
+    "why": "Thành ngữ là một nhận xét hoàn chỉnh, không làm định ngữ bổ nghĩa cho 人.",
+    "dung": "大家的意见都一样，真是英雄所见略同。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "“我觉得应该先做市场调查。”“我也是这么想的，真是",
+       "！”"
+      ],
+      "dap": [
+       [
+        "英雄所见略同"
+       ]
+      ],
+      "chon": [
+       "英雄所见略同",
+       "杞人忧天",
+       "取而代之"
+      ],
+      "goiY": "“Tôi nghĩ nên khảo sát thị trường trước.” “Tôi cũng nghĩ vậy, đúng là tư tưởng lớn gặp nhau!”",
+      "giai": "Hai người cùng ý → 英雄所见略同."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "两个人事先没商量，却选了同一个方案，可见",
+       "。"
+      ],
+      "dap": [
+       [
+        "英雄所见略同"
+       ]
+      ],
+      "chon": [
+       "英雄所见略同",
+       "无药可救",
+       "不可思议"
+      ],
+      "goiY": "“Hai người không bàn trước mà lại chọn cùng một phương án, đủ thấy tư tưởng lớn gặp nhau.”",
+      "giai": "可见 + 英雄所见略同."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "咱们俩的看法",
+       "，真是英雄所见略同啊！"
+      ],
+      "dap": [
+       [
+        "不谋而合"
+       ]
+      ],
+      "chon": [
+       "不谋而合",
+       "各不相同",
+       "无奇不有"
+      ],
+      "goiY": "“Quan điểm hai ta không hẹn mà gặp, đúng là tư tưởng lớn gặp nhau!”",
+      "giai": "不谋而合 hay đi cùng 英雄所见略同."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "机器和医生得出了相同的结论，这真是“",
+       "”！"
+      ],
+      "dap": [
+       [
+        "英雄所见略同"
+       ]
+      ],
+      "chon": [
+       "英雄所见略同",
+       "破天荒",
+       "比医生还医生"
+      ],
+      "goiY": "“Máy và bác sĩ đưa ra cùng một kết luận, đúng là tư tưởng lớn gặp nhau!”",
+      "giai": "Đúng ngữ cảnh bài khoá."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "真是",
+       "英雄所见略同",
+       "我",
+       "也",
+       "想",
+       "送",
+       "她",
+       "一本书"
+      ],
+      "dap": [
+       "真是英雄所见略同，我也想送她一本书。"
+      ],
+      "goiY": "Đúng là tư tưởng lớn gặp nhau, tớ cũng định tặng cô ấy một cuốn sách.",
+      "giai": "真是 + 英雄所见略同，+ 我也……."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "我们",
+       "的",
+       "想法",
+       "完全",
+       "一致",
+       "可见",
+       "英雄所见略同"
+      ],
+      "dap": [
+       "我们的想法完全一致，可见英雄所见略同。"
+      ],
+      "goiY": "Ý tưởng chúng ta hoàn toàn giống nhau, đủ thấy tư tưởng lớn gặp nhau.",
+      "giai": "Nêu sự trùng hợp trước, 可见 + thành ngữ sau."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "你也觉得这部电影的结尾太突然？英雄所见略同！",
+      "dung": true,
+      "giai": "Cùng ý kiến, giọng đùa vui → đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他反对我的意见，真是英雄所见略同。",
+      "dung": false,
+      "sua": "他也赞成我的意见，真是英雄所见略同。",
+      "giai": "反对 = bất đồng, mâu thuẫn với nghĩa thành ngữ."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "“我觉得周末去顺化玩最合适。”“＿＿＿”",
+      "goiY": "Đồng ý và dùng 英雄所见略同 một cách vui vẻ.",
+      "mau": "“英雄所见略同！我也正想约你去顺化呢。”",
+      "can": [
+       [
+        "英雄所见略同"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "老师和我都认为这篇作文的开头需要修改，＿＿＿。",
+      "goiY": "Dùng 可见 / 真是 + 英雄所见略同.",
+      "mau": "老师和我都认为这篇作文的开头需要修改，真是英雄所见略同。",
+      "can": [
+       [
+        "英雄所见略同"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Cậu cũng chọn đáp án C à? Đúng là tư tưởng lớn gặp nhau!",
+      "dap": [
+       "你也选了C吗？真是英雄所见略同！",
+       "你也选C？这真是英雄所见略同啊！"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 英雄所见略同.",
+      "giai": "Câu cảm thán khẩu ngữ, thân mật.",
+      "py": "Nǐ yě xuǎn le C ma? Zhēnshì yīngxióng suǒjiàn lüètóng!"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "14",
+  "ten": "「取而代之」",
+  "tenVn": "gạt bỏ cái cũ / người khác để thay vào vị trí đó",
+  "cauTruc": [
+   "A 会 / 将 + 被 B 取而代之 — A sẽ bị B thay thế",
+   "A 被淘汰了，取而代之的是 B — A bị loại bỏ, thay vào đó là B",
+   "希望 / 想 + 取而代之 — muốn lên thay (vị trí của ai)"
+  ],
+  "giaiThich": "Sách giải thích: loại bỏ người hoặc sự vật khác rồi thay thế vào vị trí của nó (排除别人或别的事物而代替其位置). 取 = lấy, chiếm; 之 = nó (đại từ văn ngôn). Hai cách dùng chính: (1) A 被 B 取而代之 — A bị B thay thế (bài khoá: 人类医生最终会被他取而代之). (2) ……被淘汰，取而代之的是 + B — cái cũ bị loại bỏ, thay vào đó là B (cấu trúc rất hay gặp trong văn viết, báo chí khi nói về đổi mới). Ngoài ra: 希望你能取而代之 = mong anh lên thay (người đang giữ vị trí). So với 取代 / 代替: 取代 là động từ thường, có tân ngữ (机器取代了人工); 取而代之 là thành ngữ, KHÔNG mang tân ngữ phía sau (*取而代之人类), vì 之 đã là tân ngữ. Tiếng Việt: “thế chỗ”, “thay vào đó”, “lên thay”.",
+  "viDu": [
+   {
+    "zh": "随着科学技术的不断突破，沃森医生的“大脑”将愈发强大，有人担心人类医生最终会被他取而代之。",
+    "py": "Suízhe kēxué jìshù de búduàn tūpò, Wòsēn yīshēng de “dànǎo” jiāng yùfā qiángdà, yǒurén dānxīn rénlèi yīshēng zuìzhōng huì bèi tā qǔ'érdàizhī.",
+    "vn": "Cùng với những đột phá không ngừng của khoa học kỹ thuật, “bộ não” của bác sĩ Watson sẽ ngày càng mạnh, có người lo rằng bác sĩ là con người rốt cuộc sẽ bị nó thay thế."
+   },
+   {
+    "zh": "这家工厂经过技术改造后，许多落后工艺被淘汰，取而代之的是先进的新工艺。",
+    "py": "Zhè jiā gōngchǎng jīngguò jìshù gǎizào hòu, xǔduō luòhòu gōngyì bèi táotài, qǔ'érdàizhī de shì xiānjìn de xīn gōngyì.",
+    "vn": "Sau khi cải tạo kỹ thuật, nhiều quy trình lạc hậu của nhà máy này bị loại bỏ, thay vào đó là quy trình mới tiên tiến."
+   },
+   {
+    "zh": "现在的头儿除了签字啥也不会干，大家都希望你能取而代之。",
+    "py": "Xiànzài de tóur chúle qiānzì shá yě bú huì gàn, dàjiā dōu xīwàng nǐ néng qǔ'érdàizhī.",
+    "vn": "Ông sếp hiện giờ ngoài ký tên ra chẳng biết làm gì, ai cũng mong anh lên thay."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "机器人将取而代之人类医生。",
+    "why": "取而代之 không mang tân ngữ phía sau (之 đã là tân ngữ); muốn có tân ngữ dùng 取代.",
+    "dung": "机器人将取代人类医生。 / 人类医生将被机器人取而代之。"
+   },
+   {
+    "sai": "取而代之的是，旧手机被淘汰了。",
+    "why": "Thứ tự ngược: phải nêu cái cũ bị loại trước, sau đó 取而代之的是 + cái mới.",
+    "dung": "旧手机被淘汰了，取而代之的是智能手机。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "传统的现金支付越来越少，",
+       "的是手机扫码支付。"
+      ],
+      "dap": [
+       [
+        "取而代之"
+       ]
+      ],
+      "chon": [
+       "取而代之",
+       "与此同时",
+       "也就是说"
+      ],
+      "goiY": "“Thanh toán tiền mặt truyền thống ngày càng ít, thay vào đó là quét mã bằng điện thoại.”",
+      "giai": "……，取而代之的是 + cái mới."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "自动售票机已经",
+       "了大部分人工售票窗口。"
+      ],
+      "dap": [
+       [
+        "取代"
+       ]
+      ],
+      "chon": [
+       "取代",
+       "取而代之",
+       "代之"
+      ],
+      "goiY": "“Máy bán vé tự động đã thay thế phần lớn quầy bán vé thủ công.”",
+      "giai": "Có tân ngữ (人工售票窗口) → 取代."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "老经理退休以后，他的副手",
+       "，当上了经理。"
+      ],
+      "dap": [
+       [
+        "取而代之"
+       ]
+      ],
+      "chon": [
+       "取而代之",
+       "取代",
+       "代替"
+      ],
+      "goiY": "“Giám đốc cũ nghỉ hưu, người phó của ông lên thay, trở thành giám đốc.”",
+      "giai": "Không có tân ngữ phía sau → 取而代之."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "有人担心，翻译这个职业会被人工智能",
+       "。"
+      ],
+      "dap": [
+       [
+        "取而代之"
+       ]
+      ],
+      "chon": [
+       "取而代之",
+       "取代了",
+       "代替了"
+      ],
+      "goiY": "“Có người lo nghề phiên dịch sẽ bị AI thay thế.”",
+      "giai": "被 + B + 取而代之 (cuối câu)."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "胶卷相机",
+       "被",
+       "淘汰",
+       "了",
+       "取而代之",
+       "的",
+       "是",
+       "数码相机"
+      ],
+      "dap": [
+       "胶卷相机被淘汰了，取而代之的是数码相机。"
+      ],
+      "goiY": "Máy ảnh phim bị loại bỏ, thay vào đó là máy ảnh số.",
+      "giai": "Cái cũ bị loại trước, cái mới sau."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "很多",
+       "重复性",
+       "的",
+       "工作",
+       "将",
+       "被",
+       "机器人",
+       "取而代之"
+      ],
+      "dap": [
+       "很多重复性的工作将被机器人取而代之。"
+      ],
+      "goiY": "Nhiều công việc lặp đi lặp lại sẽ bị robot thay thế.",
+      "giai": "A + 将被 B + 取而代之."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "人工智能会取而代之很多职业。",
+      "dung": false,
+      "sua": "很多职业会被人工智能取而代之。 / 人工智能会取代很多职业。",
+      "giai": "取而代之 không mang tân ngữ."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "老房子拆了，取而代之的是一座现代化的商场。",
+      "dung": true,
+      "giai": "Đúng trình tự cũ → mới."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "在越南的大城市，＿＿＿，取而代之的是＿＿＿。",
+      "goiY": "Nói về một thay đổi trong đời sống đô thị.",
+      "mau": "在越南的大城市，路边的小卖部越来越少，取而代之的是一家家便利店。",
+      "can": [
+       [
+        "取而代之"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "你认为老师这个职业会被人工智能取而代之吗？＿＿＿。",
+      "goiY": "Trả lời có lý do, dùng 取而代之.",
+      "mau": "我认为老师不会被人工智能取而代之，因为教育不只是传授知识，更是陪伴和引导。",
+      "can": [
+       [
+        "取而代之"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Thư tay gần như đã biến mất, thay vào đó là email và tin nhắn.",
+      "dap": [
+       "手写的信几乎消失了，取而代之的是电子邮件和短信。",
+       "亲笔信已经很少见了，取而代之的是邮件和各种短信。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 取而代之的是.",
+      "giai": "Cái cũ + 消失 / 被淘汰，取而代之的是 + cái mới.",
+      "py": "Shǒuxiě de xìn jīhū xiāoshī le, qǔ'érdàizhī de shì diànzǐ yóujiàn hé duǎnxìn."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "15",
+  "ten": "「杞人忧天」",
+  "tenVn": "người nước Kỷ lo trời sập — lo lắng thừa, vô căn cứ (“lo bò trắng răng”)",
+  "cauTruc": [
+   "你真是杞人忧天，…… — cậu đúng là lo bò trắng răng, … (giải thích vì sao không cần lo)",
+   "但愿这只是杞人忧天 — mong rằng đây chỉ là lo thừa",
+   "你犯不着 / 不必 + 杞人忧天 — cậu chẳng cần phải lo hão"
+  ],
+  "giaiThich": "Sách giải thích: một người nước Kỷ lo trời sắp sập xuống; ví với nỗi lo hoàn toàn không cần thiết hoặc không có căn cứ (一个杞国人担心天要塌下来。比喻完全不必要的或没有根据的忧虑). Điển tích từ sách 《列子》: người nước Kỷ (杞国) lo trời sập, đất lở đến mất ăn mất ngủ, người khác phải giải thích mãi mới yên tâm. Tiếng Việt có thành ngữ tương đương rất hay: “lo bò trắng răng”. Cách dùng: vị ngữ (你真是杞人忧天), tân ngữ (但愿这只是杞人忧天 / 犯不着杞人忧天), định ngữ (杞人忧天的想法). Sắc thái: thường dùng để AN ỦI hoặc PHẢN BÁC nhẹ nhàng nỗi lo của người khác; nói về mình thì khiêm tốn (也许是我杞人忧天). Trong bài, tác giả dùng 但愿这只是“杞人忧天” — vừa thừa nhận nỗi lo robot thay bác sĩ, vừa bày tỏ hi vọng nó không xảy ra. Chú ý chữ 杞 (bộ 木) — đừng viết thành 起 / 记.",
+  "viDu": [
+   {
+    "zh": "但愿这只是“杞人忧天”，毕竟最先进的技术是由人类发明并造福于人类的。",
+    "py": "Dànyuàn zhè zhǐshì “qǐrén-yōutiān”, bìjìng zuì xiānjìn de jìshù shì yóu rénlèi fāmíng bìng zàofú yú rénlèi de.",
+    "vn": "Mong rằng đó chỉ là “lo bò trắng răng”, bởi suy cho cùng công nghệ tiên tiến nhất vẫn do con người phát minh và để mang lại phúc lợi cho con người."
+   },
+   {
+    "zh": "你真是杞人忧天，我们这个地区地势高，即便下大雨，也绝不会被水淹。",
+    "py": "Nǐ zhēnshì qǐrén-yōutiān, wǒmen zhège dìqū dìshì gāo, jíbiàn xià dàyǔ, yě jué bú huì bèi shuǐ yān.",
+    "vn": "Cậu đúng là lo bò trắng răng, khu mình địa thế cao, dù mưa to cũng không bao giờ bị ngập."
+   },
+   {
+    "zh": "公司目前经营状况良好，老板都信心满满，你犯不着杞人忧天。",
+    "py": "Gōngsī mùqián jīngyíng zhuàngkuàng liánghǎo, lǎobǎn dōu xìnxīn mǎnmǎn, nǐ fànbuzháo qǐrén-yōutiān.",
+    "vn": "Công ty hiện kinh doanh tốt, ông chủ cũng đầy tự tin, cậu chẳng việc gì phải lo hão."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "明天有台风，你杞人忧天一下，准备点儿吃的吧。",
+    "why": "Khi nỗi lo CÓ căn cứ (có bão thật) thì không dùng 杞人忧天; thành ngữ chỉ nỗi lo vô căn cứ, và không dùng như động từ thường + 一下.",
+    "dung": "明天有台风，你还是提前准备点儿吃的吧。"
+   },
+   {
+    "sai": "他真是起人忧天。",
+    "why": "Viết sai chữ: 杞 (nước Kỷ, bộ 木), không phải 起.",
+    "dung": "他真是杞人忧天。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "“我怕明天的面试会迟到。”“你家离公司才两站路，别",
+       "了。”"
+      ],
+      "dap": [
+       [
+        "杞人忧天"
+       ]
+      ],
+      "chon": [
+       "杞人忧天",
+       "无药可救",
+       "英雄所见略同"
+      ],
+      "goiY": "“Mình sợ mai phỏng vấn bị muộn.” “Nhà cậu cách công ty có hai bến, đừng lo bò trắng răng nữa.”",
+      "giai": "An ủi, phản bác nhẹ → 杞人忧天."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "大家都说我",
+       "，可我还是放心不下。"
+      ],
+      "dap": [
+       [
+        "杞人忧天"
+       ]
+      ],
+      "chon": [
+       "杞人忧天",
+       "破天荒",
+       "不可思议"
+      ],
+      "goiY": "“Ai cũng bảo tôi lo hão, nhưng tôi vẫn không yên tâm.”",
+      "giai": "Làm vị ngữ."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "但愿这只是",
+       "，希望事情不会变得那么糟。"
+      ],
+      "dap": [
+       [
+        "杞人忧天"
+       ]
+      ],
+      "chon": [
+       "杞人忧天",
+       "取而代之",
+       "顺便"
+      ],
+      "goiY": "“Mong rằng đây chỉ là lo thừa, hi vọng mọi việc không tệ đến vậy.”",
+      "giai": "但愿这只是 + 杞人忧天 — khung bài khoá."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "有人担心机器人会统治人类，这是不是有点儿",
+       "？"
+      ],
+      "dap": [
+       [
+        "杞人忧天"
+       ]
+      ],
+      "chon": [
+       "杞人忧天",
+       "望尘莫及",
+       "难以企及"
+      ],
+      "goiY": "“Có người lo robot sẽ thống trị loài người, như vậy có phải hơi lo xa quá không?”",
+      "giai": "Câu hỏi phản bác nhẹ."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "你",
+       "犯不着",
+       "杞人忧天",
+       "考试",
+       "还",
+       "早着呢"
+      ],
+      "dap": [
+       "你犯不着杞人忧天，考试还早着呢。"
+      ],
+      "goiY": "Cậu chẳng việc gì phải lo hão, còn lâu mới thi.",
+      "giai": "犯不着 + 杞人忧天."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "也许",
+       "是",
+       "我",
+       "杞人忧天",
+       "但",
+       "还是",
+       "小心",
+       "一点儿",
+       "好"
+      ],
+      "dap": [
+       "也许是我杞人忧天，但还是小心一点儿好。"
+      ],
+      "goiY": "Có lẽ là tôi lo thừa, nhưng cẩn thận một chút vẫn hơn.",
+      "giai": "Nói về mình: khiêm tốn."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "天气预报说有强台风，大家赶快做好准备，别杞人忧天。",
+      "dung": false,
+      "sua": "天气预报说有强台风，大家赶快做好准备，千万别大意。",
+      "giai": "Nỗi lo có căn cứ (bão thật) → không phải 杞人忧天; dùng 别大意 (đừng chủ quan)."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他总担心飞机会掉下来，真是杞人忧天。",
+      "dung": true,
+      "giai": "Nỗi lo quá mức, ít căn cứ → đúng."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "妈妈总担心我一个人在国外吃不饱，＿＿＿。",
+      "goiY": "Dùng 杞人忧天 trấn an mẹ.",
+      "mau": "妈妈总担心我一个人在国外吃不饱，其实是杞人忧天，我每天都自己做饭。",
+      "can": [
+       [
+        "杞人忧天"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "有人担心人工智能会让所有人失业，＿＿＿。",
+      "goiY": "Bày tỏ quan điểm, dùng 杞人忧天 hoặc 但愿……杞人忧天.",
+      "mau": "有人担心人工智能会让所有人失业，我觉得这有点儿杞人忧天，新技术也会创造新的工作。",
+      "can": [
+       [
+        "杞人忧天"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Có người lo robot sẽ thay thế giáo viên, mong rằng đó chỉ là lo bò trắng răng.",
+      "dap": [
+       "有人担心机器人会取代老师，但愿这只是杞人忧天。",
+       "有人担心老师会被机器人取而代之，但愿这只是杞人忧天。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 但愿……杞人忧天.",
+      "giai": "Ôn 取而代之 (điểm 14) + 但愿这只是杞人忧天 (câu kết bài khoá).",
+      "py": "Yǒurén dānxīn jīqìrén huì qǔdài lǎoshī, dànyuàn zhè zhǐshì qǐrén-yōutiān."
+     }
+    ]
+   }
+  ]
+ }
+]

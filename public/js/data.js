@@ -2885,6 +2885,42 @@ const APP_DATA = {
         dialogueCount: 1,
         grammarCount: 20,
         fullPageUrl: '/lessons/dingshi-bai-9.html'
+      },
+      {
+        id: 'dingshi-l10',
+        number: 10,
+        title: 'Thật đấy, sự riêng tư của bạn chỉ đáng một xu!',
+        titleHanzi: '真的，你的隐私只值一分钱！',
+        titlePinyin: 'Zhēn de, nǐ de yǐnsī zhǐ zhí yì fēn qián!',
+        topic: '第4单元 科技篇 · Khoa học công nghệ',
+        vocabCount: 45,
+        dialogueCount: 1,
+        grammarCount: 23,
+        fullPageUrl: '/lessons/dingshi-bai-10.html'
+      },
+      {
+        id: 'dingshi-l11',
+        number: 11,
+        title: 'Bác sĩ robot — đúng là thần sầu!',
+        titleHanzi: '机器人医生，简直神了！',
+        titlePinyin: 'Jīqìrén yīshēng, jiǎnzhí shén le!',
+        topic: '第4单元 科技篇 · Khoa học công nghệ',
+        vocabCount: 44,
+        dialogueCount: 1,
+        grammarCount: 15,
+        fullPageUrl: '/lessons/dingshi-bai-11.html'
+      },
+      {
+        id: 'dingshi-l12',
+        number: 12,
+        title: 'Thời đại thuật toán: Ai là “gu” của bạn?',
+        titleHanzi: '算法时代：谁是你的菜？',
+        titlePinyin: 'Suànfǎ shídài: shuí shì nǐ de cài?',
+        topic: '第4单元 科技篇 · Khoa học công nghệ',
+        vocabCount: 47,
+        dialogueCount: 1,
+        grammarCount: 20,
+        fullPageUrl: '/lessons/dingshi-bai-12.html'
       }
     ],
     yct: [

@@ -1,0 +1,790 @@
+{
+ "zh": "算法时代：谁是你的菜？",
+ "py": "Suànfǎ shídài: shuí shì nǐ de cài?",
+ "vn": "Thời đại thuật toán: Ai là “gu” của bạn?",
+ "topic": "第4单元 科技篇 · Khoa học công nghệ",
+ "vocabCount": 47,
+ "synonymCount": 3,
+ "grammar": [
+  {
+   "point": "日趋",
+   "explain": "日趋 = 一天一天地走向；逐渐地: “ngày một …, ngày càng …”. Phó từ VĂN VIẾT, đứng trước tính từ / động từ (thường hai âm tiết) để chỉ xu hướng biến đổi dần dần theo thời gian: 日趋便利, 日趋成熟, 日趋严重, 日趋完善. 日 = mỗi ngày, 趋 = hướng tới. So sánh: 日益 (bài khoá cũng dùng: 日益进步) gần như đồng nghĩa, thay nhau được; 越来越 là khẩu ngữ, dùng rộng hơn (越来越喜欢, 越来越多). Lỗi hay gặp của học sinh Việt: thêm 很 / 非常 sau 日趋 (日趋很严重 ✗ — vì 日趋 đã mang nghĩa mức độ tăng dần), hoặc ghép với tính từ đơn âm (日趋好 ✗ → 日趋好转 / 越来越好).",
+   "rule": "<strong style=\"color:var(--sky-d)\">日趋</strong> + tính từ / động từ hai âm tiết (成熟、严重、完善、激烈、便利) · 在……<strong style=\"color:var(--sky-d)\">日趋</strong>……的今天",
+   "examples": [
+    {
+     "zh": "在科技日益进步，人际交往日趋便利的当今社会，无论是偶遇，还是刻意安排，甚至是微信上的“摇一摇”，都有可能开启一段感情。",
+     "py": "Zài kējì rìyì jìnbù, rénjì jiāowǎng rìqū biànlì de dāngjīn shèhuì, wúlùn shì ǒuyù, háishi kèyì ānpái, shènzhì shì Wēixìn shàng de “yáo yi yáo”, dōu yǒu kěnéng kāiqǐ yí duàn gǎnqíng.",
+     "vn": "Trong xã hội ngày nay, khi khoa học công nghệ ngày một tiến bộ, giao tiếp giữa người với người ngày càng thuận tiện, thì dù là tình cờ gặp gỡ hay có sắp đặt, thậm chí “lắc một cái” trên WeChat, đều có thể mở ra một mối tình."
+    },
+    {
+     "zh": "这篇作品是作者在创作上日趋成熟的标志。",
+     "py": "Zhè piān zuòpǐn shì zuòzhě zài chuàngzuò shàng rìqū chéngshú de biāozhì.",
+     "vn": "Tác phẩm này là dấu mốc cho thấy tác giả ngày càng chín muồi trong sáng tác."
+    },
+    {
+     "zh": "全球环境污染日趋严重，保护环境刻不容缓。",
+     "py": "Quánqiú huánjìng wūrǎn rìqū yánzhòng, bǎohù huánjìng kèbùrónghuǎn.",
+     "vn": "Ô nhiễm môi trường toàn cầu ngày càng nghiêm trọng, bảo vệ môi trường là việc không thể chậm trễ."
+    },
+    {
+     "zh": "说到底，就业竞争日趋激烈，最后靠的还是真本事。",
+     "py": "Shuō dàodǐ, jiùyè jìngzhēng rìqū jīliè, zuìhòu kào de háishi zhēn běnshi.",
+     "vn": "Nói cho cùng, cạnh tranh việc làm ngày càng gay gắt, rốt cuộc thứ phải dựa vào vẫn là thực lực. (Ôn 说到底 — 顶石 Bài 6)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "交通污染日趋很严重。",
+     "why": "日趋 đã mang nghĩa mức độ tăng dần, không thêm 很 / 非常 phía sau.",
+     "right": "交通污染日趋严重。"
+    },
+    {
+     "wrong": "他的汉语日趋好。",
+     "why": "日趋 thường đi với từ hai âm tiết; 好 đơn âm nghe cụt. Dùng 好转, hoặc đổi sang khẩu ngữ 越来越好.",
+     "right": "他的汉语越来越好了。"
+    }
+   ]
+  },
+  {
+   "point": "奔着",
+   "explain": "奔着 (bèn zhe) = 朝、向着某个方向，以……为目标: “nhắm tới, hướng tới …, lấy … làm mục tiêu”. Khung thường gặp: 奔着 + mục tiêu + 去 / 来 / 而去. Chú ý đọc bèn (thanh 4) — khác 奔 bēn (thanh 1) trong 奔跑, 奔波 (chạy, bôn ba). Sắc thái khẩu ngữ, sinh động; rất hay nằm trong khung nhấn mạnh 是……的: 很多人都是奔着大奖去的 (nhiều người là nhắm tới giải lớn mà đi). 奔着 cần có 去 / 来 / 而去 theo sau — không dùng 奔着 + danh từ rồi dừng. Tiếng Việt: “nhắm tới …, vì … mà đến, hướng thẳng tới …”.",
+   "rule": "<strong style=\"color:var(--sky-d)\">奔着</strong> + mục tiêu + 去 / 来 / 而去 · （是）<strong style=\"color:var(--sky-d)\">奔着</strong>……来 / 去的",
+   "examples": [
+    {
+     "zh": "这些交往的打开方式对于奔着婚姻目标去的双方来说，多多少少显得有些盲目。",
+     "py": "Zhèxiē jiāowǎng de dǎkāi fāngshì duìyú bèn zhe hūnyīn mùbiāo qù de shuāngfāng láishuō, duōduōshǎoshǎo xiǎnde yǒuxiē mángmù.",
+     "vn": "Những cách bắt đầu mối quan hệ này, đối với hai người đang nhắm tới mục tiêu hôn nhân, ít nhiều có vẻ hơi mù quáng."
+    },
+    {
+     "zh": "我一直知道自己要做什么，奔着目标而去，就不会受到周围的干扰。",
+     "py": "Wǒ yìzhí zhīdao zìjǐ yào zuò shénme, bèn zhe mùbiāo ér qù, jiù bú huì shòudào zhōuwéi de gānrǎo.",
+     "vn": "Tôi luôn biết mình cần làm gì; cứ nhắm mục tiêu mà đi thì sẽ không bị những thứ xung quanh làm nhiễu."
+    },
+    {
+     "zh": "很多买彩票的人都是奔着大奖去的，但却往往空手而归。",
+     "py": "Hěn duō mǎi cǎipiào de rén dōu shì bèn zhe dàjiǎng qù de, dàn què wǎngwǎng kōngshǒu ér guī.",
+     "vn": "Nhiều người mua xổ số đều nhắm tới giải lớn, nhưng thường lại tay trắng ra về."
+    },
+    {
+     "zh": "他来这家公司并非奔着高工资，而是奔着学技术来的。",
+     "py": "Tā lái zhè jiā gōngsī bìngfēi bèn zhe gāo gōngzī, érshì bèn zhe xué jìshù lái de.",
+     "vn": "Anh ấy đến công ty này không phải vì lương cao, mà là vì muốn học nghề. (Ôn 并非……而是…… — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他每天都奔着目标。",
+     "why": "奔着 cần động từ xu hướng phía sau (去 / 来 / 而去), không đứng một mình làm vị ngữ.",
+     "right": "他每天都奔着目标而去。"
+    },
+    {
+     "wrong": "她是奔着钱嫁给他。",
+     "why": "Khung nhấn mục đích 是……的 thiếu 的; 奔着 + tân ngữ + 才 / 来 + V.",
+     "right": "她是奔着钱才嫁给他的。"
+    }
+   ]
+  },
+  {
+   "point": "多多少少",
+   "explain": "多多少少 = 多少的重叠形式，稍微: dạng lặp của 多少, nghĩa “ít nhiều, phần nào”. Sách lưu ý: thường đi với 有点儿 (经常和“有点儿”搭配); cũng hay đi với 有些 / 会 / 都 / 一点儿. Sắc thái nói giảm, mềm mỏng: thừa nhận CÓ một mức độ nhất định nhưng không lớn — vì vậy KHÔNG đi với 很 / 非常 / 特别. So sánh: 或多或少 (từ mới số 7) văn viết hơn; 多少 (không lặp) cũng dùng được: 多少有点儿. Vị trí: sau chủ ngữ, trước động từ; khi có 都 thì nói 都多多少少 hay 多多少少都 đều được.",
+   "rule": "主语 + <strong style=\"color:var(--sky-d)\">多多少少</strong> + （都 / 会）+ 有点儿 / 有些 + tính từ · <strong style=\"color:var(--sky-d)\">多多少少</strong> + V + 一点儿",
+   "examples": [
+    {
+     "zh": "这些交往的打开方式对于奔着婚姻目标去的双方来说，多多少少显得有些盲目。",
+     "py": "Zhèxiē jiāowǎng de dǎkāi fāngshì duìyú bèn zhe hūnyīn mùbiāo qù de shuāngfāng láishuō, duōduōshǎoshǎo xiǎnde yǒuxiē mángmù.",
+     "vn": "Những cách bắt đầu mối quan hệ này, đối với hai người đang nhắm tới mục tiêu hôn nhân, ít nhiều có vẻ hơi mù quáng."
+    },
+    {
+     "zh": "每个人都多多少少会有点惰性，但是我们不能放纵自己，要随时保持自律。",
+     "py": "Měi gè rén dōu duōduōshǎoshǎo huì yǒudiǎn duòxìng, dànshì wǒmen bù néng fàngzòng zìjǐ, yào suíshí bǎochí zìlǜ.",
+     "vn": "Ai cũng ít nhiều có chút lười biếng, nhưng chúng ta không được buông thả bản thân, phải luôn giữ kỷ luật."
+    },
+    {
+     "zh": "每个人的性格多多少少都会受到本国文化潜移默化的影响。",
+     "py": "Měi gè rén de xìnggé duōduōshǎoshǎo dōu huì shòudào běnguó wénhuà qiányí-mòhuà de yǐngxiǎng.",
+     "vn": "Tính cách mỗi người ít nhiều đều chịu ảnh hưởng ngấm ngầm của văn hoá nước mình."
+    },
+    {
+     "zh": "这话未免有点儿夸张，不过多多少少也有些道理。",
+     "py": "Zhè huà wèimiǎn yǒudiǎnr kuāzhāng, búguò duōduōshǎoshǎo yě yǒuxiē dàolǐ.",
+     "vn": "Câu này hơi phóng đại quá, nhưng ít nhiều cũng có lý. (Ôn 未免 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他多多少少很生气。",
+     "why": "多多少少 = ít nhiều, phần nào — mâu thuẫn với 很 (rất). Dùng 有点儿 / 有些.",
+     "right": "他多多少少有点儿生气。"
+    },
+    {
+     "wrong": "这次考试我多多少少考得非常好。",
+     "why": "多多少少 chỉ mức độ nhỏ, không đi với lời khen mức độ cao như 非常好.",
+     "right": "这次考试我多多少少有点儿进步。"
+    }
+   ]
+  },
+  {
+   "point": "起初",
+   "explain": "起初 = 最开始的时候，一开始: “lúc đầu, ban đầu”. Danh từ thời gian, đứng đầu câu hoặc sau chủ ngữ; thường có vế sau chuyển ý với 后来 / 但 / 现在 để so sánh trước – sau (起初……，后来……). Có thể làm định ngữ với 的: 起初的原理, 起初的计划. Văn viết hơn 一开始 / 刚开始. Phân biệt: 起初 chỉ dùng cho chuyện ĐÃ QUA và luôn hàm ý “về sau đã khác”; 首先 là “trước hết” dùng để liệt kê thứ tự các bước (首先……然后……), không thay cho nhau được — học sinh Việt hay nhầm vì cùng dịch “đầu tiên”.",
+   "rule": "<strong style=\"color:var(--sky-d)\">起初</strong>……，后来 / 但 / 现在…… · <strong style=\"color:var(--sky-d)\">起初</strong>的 + N",
+   "examples": [
+    {
+     "zh": "借助AI的DNA相亲出现已有时日，起初的原理是确定双方组织相容性抗原的匹配度。",
+     "py": "Jièzhù AI de DNA xiāngqīn chūxiàn yǐ yǒu shírì, qǐchū de yuánlǐ shì quèdìng shuāngfāng zǔzhī xiāngróngxìng kàngyuán de pǐpèidù.",
+     "vn": "Hình thức xem mắt bằng DNA nhờ AI đã xuất hiện khá lâu; nguyên lý lúc đầu là xác định độ tương hợp kháng nguyên mô của hai bên."
+    },
+    {
+     "zh": "在这场比赛中，我们队起初连连丢球，但后来改变了战术，终于击败了对方。",
+     "py": "Zài zhè chǎng bǐsài zhōng, wǒmen duì qǐchū liánlián diū qiú, dàn hòulái gǎibiàn le zhànshù, zhōngyú jībài le duìfāng.",
+     "vn": "Trong trận này, đội chúng tôi lúc đầu liên tục để thủng lưới, nhưng sau đó thay đổi chiến thuật và cuối cùng đã đánh bại đối thủ."
+    },
+    {
+     "zh": "起初我还以为他性格腼腆，后来我才发觉他只是有点慢热。",
+     "py": "Qǐchū wǒ hái yǐwéi tā xìnggé miǎntiǎn, hòulái wǒ cái fājué tā zhǐshì yǒudiǎn mànrè.",
+     "vn": "Lúc đầu tôi còn tưởng anh ấy tính nhút nhát, về sau mới nhận ra anh ấy chỉ là hơi chậm làm quen."
+    },
+    {
+     "zh": "起初我对相亲有些抵触，话又说回来，不试试怎么知道合不合适呢？",
+     "py": "Qǐchū wǒ duì xiāngqīn yǒuxiē dǐchù, huà yòu shuō huílai, bú shìshi zěnme zhīdao hé bu héshì ne?",
+     "vn": "Lúc đầu tôi hơi bài xích chuyện xem mắt, nhưng nói đi cũng phải nói lại, không thử thì sao biết có hợp hay không? (Ôn 话又说回来 — 顶石 Bài 2)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我们首先是同事，起初成了好朋友。",
+     "why": "起初 = ban đầu, phải đặt ở vế nói tình huống BAN ĐẦU; vế sau (sự thay đổi) dùng 后来.",
+     "right": "我们起初是同事，后来成了好朋友。"
+    },
+    {
+     "wrong": "起初，请大家打开书，然后听录音。",
+     "why": "起初 chỉ thời điểm ban đầu của việc đã qua, không dùng để liệt kê các bước — dùng 首先.",
+     "right": "首先，请大家打开书，然后听录音。"
+    }
+   ]
+  },
+  {
+   "point": "反之",
+   "explain": "反之 = 连词，与……相反；反：反过来说或反过来做: “ngược lại”. Liên từ VĂN VIẾT, đứng đầu vế (câu) sau, nêu trường hợp đối lập với điều vừa nói ở vế trước; vế sau thường có 则 / 便 / 就. Khung điển hình: （如果 / 只要）A，（就）B；反之，（则）C. 之 thay cho “điều vừa nói”, nên sau 反之 không cần lặp lại điều kiện (反之则弱 = ngược lại thì yếu). Thành ngữ hoá: 反之亦然 (ngược lại cũng vậy). Phân biệt quan trọng: 反之 = “trường hợp ngược lại” (lô-gic hai chiều); 反而 / 反倒 (顶石 Bài 1) = “trái lại” — kết quả ngược với dự đoán (下了雨，反而更热了). Khẩu ngữ nói 反过来说 / 要不然.",
+   "rule": "A，（就）B；<strong style=\"color:var(--sky-d)\">反之</strong>，（则 / 便 / 就）C · ……，<strong style=\"color:var(--sky-d)\">反之</strong>亦然",
+   "examples": [
+    {
+     "zh": "借助AI的DNA相亲出现已有时日，起初的原理是确定双方组织相容性抗原的匹配度，如果这种抗原差异性大，两性之间吸引力就强，即所谓“有眼缘”；反之则弱，俗称“不来电”。",
+     "py": "Jièzhù AI de DNA xiāngqīn chūxiàn yǐ yǒu shírì, qǐchū de yuánlǐ shì quèdìng shuāngfāng zǔzhī xiāngróngxìng kàngyuán de pǐpèidù, rúguǒ zhè zhǒng kàngyuán chāyìxìng dà, liǎngxìng zhījiān xīyǐnlì jiù qiáng, jí suǒwèi “yǒu yǎnyuán”; fǎnzhī zé ruò, súchēng “bù láidiàn”.",
+     "vn": "Hình thức xem mắt bằng DNA nhờ AI đã xuất hiện khá lâu, nguyên lý lúc đầu là xác định độ tương hợp kháng nguyên mô của hai bên: nếu khác biệt kháng nguyên lớn thì sức hút giữa hai giới mạnh, tức cái gọi là “hợp nhãn”; ngược lại thì yếu, dân gian gọi là “không có điện”."
+    },
+    {
+     "zh": "对未来有规划，人就有前进动力；反之，便会觉得迷茫。",
+     "py": "Duì wèilái yǒu guīhuà, rén jiù yǒu qiánjìn dònglì; fǎnzhī, biàn huì juéde mímáng.",
+     "vn": "Có kế hoạch cho tương lai thì con người có động lực tiến lên; ngược lại thì sẽ thấy mơ hồ, lạc lối."
+    },
+    {
+     "zh": "市场经济中，货物稀少，价格就会上涨；反之，货源充足，价格则会下降。",
+     "py": "Shìchǎng jīngjì zhōng, huòwù xīshǎo, jiàgé jiù huì shàngzhǎng; fǎnzhī, huòyuán chōngzú, jiàgé zé huì xiàjiàng.",
+     "vn": "Trong kinh tế thị trường, hàng hoá khan hiếm thì giá sẽ tăng; ngược lại, nguồn hàng dồi dào thì giá sẽ giảm."
+    },
+    {
+     "zh": "孩子得到鼓励，就会越发自信；反之，则可能越来越胆小。",
+     "py": "Háizi dédào gǔlì, jiù huì yuèfā zìxìn; fǎnzhī, zé kěnéng yuèláiyuè dǎnxiǎo.",
+     "vn": "Trẻ được khích lệ thì sẽ ngày càng tự tin; ngược lại thì có thể ngày càng nhút nhát. (Ôn 越发 — 顶石 Bài 2)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他没复习，反之考得很好。",
+     "why": "Đây là kết quả trái với dự đoán → dùng 反而 / 却, không phải 反之 (反之 cần một cặp điều kiện – kết quả đối xứng).",
+     "right": "他没复习，反而考得很好。"
+    },
+    {
+     "wrong": "反之如果你努力，就能成功。",
+     "why": "反之 nêu trường hợp NGƯỢC với vế trước, nên phải có vế trước làm mốc, không mở đầu câu chuyện.",
+     "right": "如果你努力，就能成功；反之，就很难成功。"
+    }
+   ]
+  },
+  {
+   "point": "抑或",
+   "explain": "抑或 = 连词，书面语，用于疑问句，表示猜测，相当于“还是”“或者”: “hay là, hoặc là”. Liên từ VĂN VIẾT, nối các khả năng lựa chọn; thường đứng ở vế CUỐI của chuỗi: 不论 / 无论是A，还是B，抑或C，都……; hoặc trong câu hỏi lựa chọn, câu phỏng đoán: 说不清是A，还是B，抑或是C. Có thể nói 抑或是. Khẩu ngữ: câu hỏi dùng 还是, câu trần thuật dùng 或者 — nói chuyện thường ngày mà dùng 抑或 sẽ nghe rất “sách vở”. Hán Việt “ức hoặc” không dùng trong tiếng Việt; dịch “hay, hoặc, hay là”.",
+   "rule": "（无论 / 不论）是A，还是B，<strong style=\"color:var(--sky-d)\">抑或</strong>（是）C，都…… · A，<strong style=\"color:var(--sky-d)\">抑或</strong>（是）B？",
+   "examples": [
+    {
+     "zh": "不论是通过收入、职业等门槛进行筛选，还是根据人们在社交软件上的性格特征来进行匹配，抑或通过照片检测技术来精准定位兴趣爱好，AI婚恋软件能够提供的服务，或许会超出我们的想象，于是AI相亲便受到许多适婚人群的青睐。",
+     "py": "Búlùn shì tōngguò shōurù, zhíyè děng ménkǎn jìnxíng shāixuǎn, háishi gēnjù rénmen zài shèjiāo ruǎnjiàn shàng de xìnggé tèzhēng lái jìnxíng pǐpèi, yìhuò tōngguò zhàopiàn jiǎncè jìshù lái jīngzhǔn dìngwèi xìngqù àihào, AI hūnliàn ruǎnjiàn nénggòu tígōng de fúwù, huòxǔ huì chāochū wǒmen de xiǎngxiàng, yúshì AI xiāngqīn biàn shòudào xǔduō shìhūn rénqún de qīnglài.",
+     "vn": "Dù là sàng lọc qua những “ngưỡng” như thu nhập, nghề nghiệp, hay ghép đôi dựa trên đặc điểm tính cách của mọi người trên mạng xã hội, hoặc dùng công nghệ phân tích ảnh để xác định chính xác sở thích, thì những dịch vụ mà phần mềm hẹn hò AI có thể cung cấp có lẽ vượt quá sức tưởng tượng của chúng ta; vì vậy xem mắt bằng AI được rất nhiều người trong độ tuổi kết hôn ưa chuộng."
+    },
+    {
+     "zh": "无论是在法律层面抑或现实层面，个人信息安全已经成为亟待解决的社会问题。",
+     "py": "Wúlùn shì zài fǎlǜ céngmiàn yìhuò xiànshí céngmiàn, gèrén xìnxī ānquán yǐjīng chéngwéi jídài jiějué de shèhuì wèntí.",
+     "vn": "Dù ở góc độ pháp luật hay thực tế, an toàn thông tin cá nhân đã trở thành vấn đề xã hội cấp bách cần giải quyết."
+    },
+    {
+     "zh": "一时间，各种情感一齐涌上他的心头，说不清是震惊，还是喜悦，抑或是害怕。",
+     "py": "Yìshíjiān, gè zhǒng qínggǎn yìqí yǒngshàng tā de xīntóu, shuō bu qīng shì zhènjīng, háishi xǐyuè, yìhuò shì hàipà.",
+     "vn": "Trong phút chốc, đủ mọi cảm xúc cùng dâng lên trong lòng anh, không rõ là kinh ngạc, vui mừng hay sợ hãi."
+    },
+    {
+     "zh": "这究竟是技术的进步，抑或是隐私的倒退？这取决于我们怎么使用它。",
+     "py": "Zhè jiūjìng shì jìshù de jìnbù, yìhuò shì yǐnsī de dàotuì? Zhè qǔjué yú wǒmen zěnme shǐyòng tā.",
+     "vn": "Đây rốt cuộc là bước tiến của công nghệ hay bước lùi của quyền riêng tư? Điều đó phụ thuộc vào cách chúng ta sử dụng nó. (Ôn ……取决于…… — 顶石 Bài 7)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "妈妈，晚饭吃米饭抑或面条？",
+     "why": "抑或 là văn viết; hỏi chuyện thường ngày với mẹ dùng 还是.",
+     "right": "妈妈，晚饭吃米饭还是面条？"
+    },
+    {
+     "wrong": "不论是学生抑或，都要遵守规定。",
+     "why": "抑或 là liên từ, phải nối hai thành phần ngang hàng; câu thiếu vế sau 抑或.",
+     "right": "不论是学生抑或老师，都要遵守规定。"
+    }
+   ]
+  },
+  {
+   "point": "基于",
+   "explain": "基于 = 介词，由于、根据，有“在……基础上”的意思: “dựa trên, căn cứ vào, xuất phát từ”. Giới từ VĂN VIẾT, đi với danh từ trừu tượng (数据、事实、理由、现状、考虑、原则). Hai cách dùng chính: (1) đứng đầu câu nêu căn cứ / lý do: 基于以上理由，……; (2) làm định ngữ: 基于数据分析的“门当户对” (sự “môn đăng hộ đối” dựa trên phân tích dữ liệu). So sánh: 根据 dùng rộng, trung tính; 基于 trang trọng, hay gặp trong văn bản khoa học, chính sách; 由于 chỉ nguyên nhân (thường đi với 所以), không làm định ngữ kiểu 由于……的 + N. Lỗi hay gặp: dùng 基于 cho nguyên nhân cụ thể đời thường (基于下雨 ✗ → 由于下雨).",
+   "rule": "<strong style=\"color:var(--sky-d)\">基于</strong> + N（理由 / 现状 / 数据），…… · <strong style=\"color:var(--sky-d)\">基于</strong>……的 + N",
+   "examples": [
+    {
+     "zh": "基于数据分析的“门当户对”真的可以成就一段美满的姻缘吗？",
+     "py": "Jīyú shùjù fēnxī de “méndāng-hùduì” zhēn de kěyǐ chéngjiù yí duàn měimǎn de yīnyuán ma?",
+     "vn": "Sự “môn đăng hộ đối” dựa trên phân tích dữ liệu thật sự có thể thành tựu một mối nhân duyên hạnh phúc sao?"
+    },
+    {
+     "zh": "基于这些现状，我们制定了新的对策。",
+     "py": "Jīyú zhèxiē xiànzhuàng, wǒmen zhìdìng le xīn de duìcè.",
+     "vn": "Dựa trên những thực trạng này, chúng tôi đã đề ra đối sách mới."
+    },
+    {
+     "zh": "基于以上理由，我无法赞成你的决定。",
+     "py": "Jīyú yǐshàng lǐyóu, wǒ wúfǎ zànchéng nǐ de juédìng.",
+     "vn": "Dựa trên những lý do trên, tôi không thể tán thành quyết định của bạn."
+    },
+    {
+     "zh": "鉴于用户的投诉，平台决定调整基于位置的推荐功能。",
+     "py": "Jiànyú yònghù de tóusù, píngtái juédìng tiáozhěng jīyú wèizhi de tuījiàn gōngnéng.",
+     "vn": "Xét tới khiếu nại của người dùng, nền tảng quyết định điều chỉnh tính năng đề xuất dựa trên vị trí. (Ôn 鉴于 — 顶石 Bài 5)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "基于他生病了，所以没来上课。",
+     "why": "基于 không dùng cho nguyên nhân cụ thể đời thường đi với 所以; dùng 由于 / 因为.",
+     "right": "由于他生病了，所以没来上课。"
+    },
+    {
+     "wrong": "这个结论是基于。",
+     "why": "基于 là giới từ, phải có tân ngữ phía sau.",
+     "right": "这个结论是基于大量实验得出的。"
+    }
+   ]
+  },
+  {
+   "point": "即便……也……",
+   "explain": "即便……也…… = 让步假设，引出的情况是不可能实现的 — câu nhượng bộ giả thiết: “cho dù …, cũng …”. Vế 即便 nêu một giả thiết (thường là điều khó xảy ra, hoặc trường hợp cực đoan nhất); vế sau dùng 也 / 还 / 仍 khẳng định kết quả KHÔNG thay đổi. 即便 = 即使, sắc thái văn viết hơn một chút; khẩu ngữ hay nói 就算 / 哪怕. Hay gặp 即便是 + N + 也…… và khung tăng tiến 别说A了，即便是B，也…… (đừng nói A, ngay cả B cũng …). Vị trí: 即便 đứng trước hoặc sau chủ ngữ vế đầu; 也 bắt buộc đứng SAU chủ ngữ vế sau (我的决定也不会改 ✓, 也我的决定 ✗). Bài khoá viết 即便……，但也……，因此仍…… — thêm 但 để nhấn chuyển ý.",
+   "rule": "<strong style=\"color:var(--sky-d)\">即便</strong>（是）+ giả thiết，（主语）+ <strong style=\"color:var(--sky-d)\">也</strong> / 还 / 仍…… · 别说A了，<strong style=\"color:var(--sky-d)\">即便</strong>是B，<strong style=\"color:var(--sky-d)\">也</strong>……",
+   "examples": [
+    {
+     "zh": "即便现代男女自由恋爱的过程中长时间考察了对方，但也有可能不太了解对方的心灵深处，以及对方的原生家庭对其性格与行为的影响，因此仍有可能导致婚姻的失败。",
+     "py": "Jíbiàn xiàndài nánnǚ zìyóu liàn'ài de guòchéng zhōng cháng shíjiān kǎochá le duìfāng, dàn yě yǒu kěnéng bú tài liǎojiě duìfāng de xīnlíng shēnchù, yǐjí duìfāng de yuánshēng jiātíng duì qí xìnggé yǔ xíngwéi de yǐngxiǎng, yīncǐ réng yǒu kěnéng dǎozhì hūnyīn de shībài.",
+     "vn": "Cho dù trong quá trình tự do yêu đương, nam nữ thời nay đã tìm hiểu nhau rất lâu, thì vẫn có thể không thật sự hiểu tận đáy lòng đối phương, cũng như ảnh hưởng của gia đình gốc tới tính cách và hành vi của người kia; vì thế vẫn có thể dẫn tới hôn nhân đổ vỡ."
+    },
+    {
+     "zh": "别说中学生了，即便是生物老师，也说不出这种植物的名字。",
+     "py": "Biéshuō zhōngxuéshēng le, jíbiàn shì shēngwù lǎoshī, yě shuō bu chū zhè zhǒng zhíwù de míngzi.",
+     "vn": "Đừng nói học sinh trung học, ngay cả giáo viên sinh học cũng không nói ra được tên loài cây này."
+    },
+    {
+     "zh": "即便是富裕家庭，也经不住她这么花钱，更不用说工薪家庭了。",
+     "py": "Jíbiàn shì fùyù jiātíng, yě jīng bu zhù tā zhème huāqián, gèng búyòng shuō gōngxīn jiātíng le.",
+     "vn": "Cho dù là nhà giàu cũng không chịu nổi cô ta tiêu tiền kiểu này, huống gì gia đình làm công ăn lương."
+    },
+    {
+     "zh": "即便有了AI的帮助，找到合适的伴侣也谈何容易。",
+     "py": "Jíbiàn yǒu le AI de bāngzhù, zhǎodào héshì de bànlǚ yě tánhé róngyì.",
+     "vn": "Cho dù có AI giúp sức, tìm được người bạn đời phù hợp cũng đâu phải chuyện dễ. (Ôn 谈何容易 — 顶石 Bài 9)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "即便下大雨，我们就不去了。",
+     "why": "Vế sau của 即便 phải giữ nguyên kết quả BẤT CHẤP giả thiết và dùng 也; “mưa to thì không đi” là quan hệ điều kiện thông thường (如果……就……).",
+     "right": "即便下大雨，我们也要去。"
+    },
+    {
+     "wrong": "即便你不同意，我决定也不会改。",
+     "why": "也 phải đứng sau chủ ngữ của vế sau, trước động từ / phó từ.",
+     "right": "即便你不同意，我的决定也不会改。"
+    }
+   ]
+  },
+  {
+   "point": "何况",
+   "explain": "何况 = 连词，表示递进，多含反问意味: “huống hồ, huống chi, nói gì đến”. Liên từ TĂNG TIẾN, đứng đầu vế sau. Cách 1: vế trước nêu trường hợp dễ hơn / mức thấp hơn (thường có 都 / 连……都 / 尚且), rồi 何况 đẩy lên trường hợp mức cao hơn với giọng hỏi vặn, cuối câu hay có 呢: 学习本国的语言都不容易，何况同时学习几门外语呢？ Cách 2: 何况 / 更何况 bổ sung một lý do mạnh hơn để củng cố lập luận (= 况且): bài khoá dùng nghĩa này — 更何况冷冰冰的数据后面是一个个活生生的人. Phân biệt: 何况 dùng được trong câu hỏi vặn; 况且 (顶石 Bài 4) chỉ bổ sung lý do, không dùng trong câu hỏi vặn. Thứ tự lô-gic rất quan trọng: vế 何况 phải là trường hợp “càng hiển nhiên hơn”.",
+   "rule": "A 都 / 尚且……，<strong style=\"color:var(--sky-d)\">何况</strong> B（呢）？ · ……，（更）<strong style=\"color:var(--sky-d)\">何况</strong> + lý do bổ sung",
+   "examples": [
+    {
+     "zh": "更何况冷冰冰的数据后面是一个个活生生的人。",
+     "py": "Gèng hékuàng lěngbīngbīng de shùjù hòumian shì yí gègè huóshēngshēng de rén.",
+     "vn": "Huống hồ phía sau những con số lạnh lùng là từng con người bằng xương bằng thịt."
+    },
+    {
+     "zh": "学习本国的语言都不容易，何况同时学习几门外语呢？",
+     "py": "Xuéxí běnguó de yǔyán dōu bù róngyì, hékuàng tóngshí xuéxí jǐ mén wàiyǔ ne?",
+     "vn": "Học tiếng mẹ đẻ còn chẳng dễ, huống chi học cùng lúc mấy ngoại ngữ?"
+    },
+    {
+     "zh": "“人非圣贤，孰能无过”，何况他还年轻，犯点错是难免的。",
+     "py": "“Rén fēi shèngxián, shú néng wú guò”, hékuàng tā hái niánqīng, fàn diǎn cuò shì nánmiǎn de.",
+     "vn": "“Người đâu phải thánh hiền, ai mà không có lỗi”, huống hồ cậu ấy còn trẻ, mắc chút sai lầm là khó tránh."
+    },
+    {
+     "zh": "大人都不一定做得到，何况孩子呢？你又何必对他这么严格？",
+     "py": "Dàrén dōu bùyídìng zuò dédào, hékuàng háizi ne? Nǐ yòu hébì duì tā zhème yángé?",
+     "vn": "Người lớn còn chưa chắc làm được, huống chi trẻ con? Hà tất phải nghiêm khắc với cháu như vậy? (Ôn 何必 — 顶石 Bài 8)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我连自行车都不会骑，何况开汽车会。",
+     "why": "Vế 何况 thường rút gọn thành câu hỏi vặn: 何况 + N / V + 呢？, không thêm 会 vào cuối.",
+     "right": "我连自行车都不会骑，何况开汽车呢？"
+    },
+    {
+     "wrong": "何况他是专家，我们都不懂。",
+     "why": "Thứ tự lô-gic sai: vế trước nêu trường hợp mức cao (chuyên gia còn không hiểu), vế 何况 dẫn trường hợp hiển nhiên hơn (chúng ta).",
+     "right": "他是专家都不懂，何况我们呢？"
+    }
+   ]
+  },
+  {
+   "point": "看似",
+   "explain": "看似 = 动词，从表面看着好像: “trông có vẻ, nhìn bề ngoài thì như, tưởng như”. Động từ VĂN VIẾT, đứng trước tính từ / cụm từ (看似简单, 看似小事) hoặc tạo định ngữ với 的 (看似平常的问候, 看似事半功倍的“AI匹配相亲”). Vì nghĩa là “bề ngoài thì vậy”, vế sau thường CHUYỂN Ý bằng 其实 / 实际上 / 却 / 但 / 难免 để nói sự thật khác — đây là kiểu lập luận “lật ngược” rất hay gặp trong văn nghị luận. Khẩu ngữ: 看起来 / 看上去. 似 đọc sì (khác 似的 shìde). Lỗi hay gặp: vế sau không chuyển ý (看似难，其实也难 ✗).",
+   "rule": "<strong style=\"color:var(--sky-d)\">看似</strong> + A，其实 / 却 + B · <strong style=\"color:var(--sky-d)\">看似</strong> + A + 的 + N",
+   "examples": [
+    {
+     "zh": "看似事半功倍的“AI匹配相亲”，难免要接受线下相处的严峻考验。",
+     "py": "Kànsì shìbàn-gōngbèi de “AI pǐpèi xiāngqīn”, nánmiǎn yào jiēshòu xiànxià xiāngchǔ de yánjùn kǎoyàn.",
+     "vn": "“Xem mắt ghép đôi bằng AI” tưởng như làm ít được nhiều, nhưng khó tránh khỏi phải chịu thử thách khắc nghiệt khi gặp gỡ, chung sống ngoài đời thực."
+    },
+    {
+     "zh": "邻居之间的小矛盾看似小事，积累多了也会引发大问题。",
+     "py": "Línjū zhījiān de xiǎo máodùn kànsì xiǎoshì, jīlěi duō le yě huì yǐnfā dà wèntí.",
+     "vn": "Mâu thuẫn nhỏ giữa hàng xóm nhìn thì là chuyện vặt, nhưng tích tụ nhiều cũng sẽ gây ra chuyện lớn."
+    },
+    {
+     "zh": "在生活中，我们一句看似平常的问候，都可能会给别人带来温暖和感动。",
+     "py": "Zài shēnghuó zhōng, wǒmen yí jù kànsì píngcháng de wènhòu, dōu kěnéng huì gěi biérén dàilái wēnnuǎn hé gǎndòng.",
+     "vn": "Trong cuộc sống, một câu hỏi thăm tưởng như bình thường của chúng ta cũng có thể mang lại cho người khác sự ấm áp và cảm động."
+    },
+    {
+     "zh": "这些APP看似免费，殊不知我们是在用个人信息付费。",
+     "py": "Zhèxiē APP kànsì miǎnfèi, shūbùzhī wǒmen shì zài yòng gèrén xìnxī fùfèi.",
+     "vn": "Những ứng dụng này trông như miễn phí, nào ngờ chúng ta đang trả phí bằng thông tin cá nhân. (Ôn 殊不知 — 顶石 Bài 10)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "这个问题看似很难，其实也很难。",
+     "why": "看似 ngầm ý “bề ngoài vậy nhưng thực tế khác”; vế sau phải chuyển sang ý ngược lại.",
+     "right": "这个问题看似很难，其实很简单。"
+    },
+    {
+     "wrong": "他看似一个老师。",
+     "why": "Muốn nói “trông giống một người / nghề” dùng 看上去像 / 好像; 看似 thường đi với tính từ hoặc cụm miêu tả.",
+     "right": "他看上去像一个老师。"
+    }
+   ]
+  },
+  {
+   "point": "应运而生",
+   "explain": "Thành ngữ (yìngyùn ér shēng). 应 = thuận theo; 运 = vận (thời vận; xưa chỉ “thiên mệnh”); 生 = ra đời. Nghĩa gốc: thuận theo mệnh trời mà sinh ra (原指顺应天命而降生); nay chỉ chung: theo một tình thế, nhu cầu nào đó mà xuất hiện (后泛指随着某种形势而产生). Chủ ngữ thường là SỰ VẬT MỚI: sản phẩm, nghề nghiệp, dịch vụ, hiện tượng, tổ chức — không dùng cho hành động của một người cụ thể. Hay đi với 随着……，……应运而生 / 于是……便应运而生 (như bài khoá). Là nội động từ, không mang tân ngữ. Tiếng Việt: “ra đời để đáp ứng nhu cầu, thời thế sinh ra”. Chú ý 应 đọc yìng (thanh 4).",
+   "rule": "随着……，N + <strong style=\"color:var(--sky-d)\">应运而生</strong> · 于是……便<strong style=\"color:var(--sky-d)\">应运而生</strong>",
+   "examples": [
+    {
+     "zh": "由此导致浪漫的开始却无法带来理想的结局，于是AI（人工智能）的介入便应运而生。",
+     "py": "Yóucǐ dǎozhì làngmàn de kāishǐ què wúfǎ dàilái lǐxiǎng de jiéjú, yúshì AI (réngōng zhìnéng) de jièrù biàn yìngyùn ér shēng.",
+     "vn": "Vì thế, khởi đầu lãng mạn lại không đem đến một kết cục lý tưởng, và thế là sự can thiệp của AI (trí tuệ nhân tạo) ra đời đáp ứng nhu cầu ấy."
+    },
+    {
+     "zh": "眼下环境保护备受关注，不少环保的公益广告应运而生。",
+     "py": "Yǎnxià huánjìng bǎohù bèishòu guānzhù, bùshǎo huánbǎo de gōngyì guǎnggào yìngyùn ér shēng.",
+     "vn": "Hiện nay bảo vệ môi trường rất được quan tâm, không ít quảng cáo công ích về môi trường đã ra đời theo đó."
+    },
+    {
+     "zh": "随着互联网的普及，线上教育应运而生。",
+     "py": "Suízhe hùliánwǎng de pǔjí, xiànshàng jiàoyù yìngyùn ér shēng.",
+     "vn": "Cùng với sự phổ cập của Internet, giáo dục trực tuyến đã ra đời."
+    },
+    {
+     "zh": "随着老龄化日益严重，各种养老服务应运而生，乃至出现了专门陪老人聊天的职业。",
+     "py": "Suízhe lǎolínghuà rìyì yánzhòng, gè zhǒng yǎnglǎo fúwù yìngyùn ér shēng, nǎizhì chūxiàn le zhuānmén péi lǎorén liáotiān de zhíyè.",
+     "vn": "Khi già hoá dân số ngày càng nghiêm trọng, đủ loại dịch vụ dưỡng lão ra đời, thậm chí xuất hiện cả nghề chuyên trò chuyện cùng người già. (Ôn 乃至 — 顶石 Bài 2)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "随着外卖的流行，我应运而生当了外卖员。",
+     "why": "应运而生 dùng cho sự vật, nghề nghiệp, hiện tượng mới xuất hiện — không dùng cho hành động của một người cụ thể.",
+     "right": "随着外卖的流行，外卖员这个职业应运而生。"
+    },
+    {
+     "wrong": "公司应运而生了一种新产品。",
+     "why": "应运而生 là nội động từ, không mang tân ngữ; sự vật ra đời phải làm chủ ngữ.",
+     "right": "一种新产品应运而生。"
+    }
+   ]
+  },
+  {
+   "point": "门当户对",
+   "explain": "Thành ngữ (méndāng-hùduì). 门 / 户 = nhà, gia thế; 当 / 对 = tương xứng. Nghĩa: gia đình hai bên nam nữ tương đương về thân phận, địa vị và điều kiện kinh tế, kết hôn rất hợp (指男女双方家庭的身份地位和经济状况相当，结婚很合适). Tiếng Việt có sẵn “môn đăng hộ đối” — vay chính từ thành ngữ này, nên rất dễ nhớ. Dùng làm vị ngữ (两家门当户对), định ngữ (门当户对的婚姻), hoặc tân ngữ (讲究门当户对). Không mang tân ngữ (他门当户对她 ✗). Ngày nay nghĩa mở rộng: hai người hợp nhau về học vấn, tính cách, quan niệm (时下的门当户对……更包括了学历、性格等因素). Chỉ dùng cho hôn nhân, không dùng cho hai công ty, hai nước.",
+   "rule": "A 和 B（两家）<strong style=\"color:var(--sky-d)\">门当户对</strong> · 讲究<strong style=\"color:var(--sky-d)\">门当户对</strong> · <strong style=\"color:var(--sky-d)\">门当户对</strong>的 + 婚姻",
+   "examples": [
+    {
+     "zh": "基于数据分析的“门当户对”真的可以成就一段美满的姻缘吗？",
+     "py": "Jīyú shùjù fēnxī de “méndāng-hùduì” zhēn de kěyǐ chéngjiù yí duàn měimǎn de yīnyuán ma?",
+     "vn": "Sự “môn đăng hộ đối” dựa trên phân tích dữ liệu thật sự có thể thành tựu một mối nhân duyên hạnh phúc sao?"
+    },
+    {
+     "zh": "时下的门当户对不单指经济收入、社会阶层，更包括了学历、性格等因素。",
+     "py": "Shíxià de méndāng-hùduì bùdān zhǐ jīngjì shōurù, shèhuì jiēcéng, gèng bāokuò le xuélì, xìnggé děng yīnsù.",
+     "vn": "“Môn đăng hộ đối” thời nay không chỉ là thu nhập, tầng lớp xã hội, mà còn gồm cả học vấn, tính cách."
+    },
+    {
+     "zh": "这两家门当户对，他们两个人结婚再合适不过了。",
+     "py": "Zhè liǎng jiā méndāng-hùduì, tāmen liǎng gè rén jiéhūn zài héshì búguò le.",
+     "vn": "Hai nhà này môn đăng hộ đối, hai người họ kết hôn thì không gì hợp hơn."
+    },
+    {
+     "zh": "门当户对固然重要，可两个人合不合得来更重要。",
+     "py": "Méndāng-hùduì gùrán zhòngyào, kě liǎng gè rén hé bù hé de lái gèng zhòngyào.",
+     "vn": "Môn đăng hộ đối tất nhiên quan trọng, nhưng hai người có hợp nhau không mới quan trọng hơn. (Ôn 固然……可…… — 顶石 Bài 4)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他门当户对一个富家女。",
+     "why": "门当户对 không mang tân ngữ; nói về HAI bên: A和B门当户对.",
+     "right": "他和一个富家女门当户对。"
+    },
+    {
+     "wrong": "这两个国家门当户对，经常合作。",
+     "why": "门当户对 chỉ dùng cho hôn nhân, gia thế hai bên nam nữ; hai nước ngang tầm nói 实力相当.",
+     "right": "这两个国家实力相当，经常合作。"
+    }
+   ]
+  },
+  {
+   "point": "毋庸讳言",
+   "explain": "Thành ngữ văn viết (wúyōng-huìyán). 毋庸 = không cần (毋庸：不用); 讳言 = kiêng, nói tránh. Nghĩa: không cần giấu giếm, có thể nói thẳng (指用不着隐讳，可以直说的内容). Thường đứng ĐẦU CÂU như một lời rào đón trước khi nói ra một sự thật đáng bàn (nhiều khi là điều không dễ nghe, hoặc một hạn chế): 毋庸讳言，……; cũng làm vị ngữ: ……的重要性毋庸讳言. Rất hợp với văn nghị luận: thừa nhận một mặt (thường là mặt mạnh của phía bên kia) rồi chuyển ý. Tiếng Việt: “phải thẳng thắn mà nói, không thể phủ nhận, nói thẳng ra thì”. Cùng họ: 毋庸置疑 (không cần nghi ngờ). 毋 viết khác 母; 讳 đọc huì. Không mang tân ngữ.",
+   "rule": "<strong style=\"color:var(--sky-d)\">毋庸讳言</strong>，+ sự thật · ……（的重要性）<strong style=\"color:var(--sky-d)\">毋庸讳言</strong>",
+   "examples": [
+    {
+     "zh": "毋庸讳言，技术辅助手段的作用再大，也只能局限于“师傅领进门”，而后面的恋爱“修行还要全靠个人”。",
+     "py": "Wúyōng-huìyán, jìshù fǔzhù shǒuduàn de zuòyòng zài dà, yě zhǐ néng júxiàn yú “shīfu lǐng jìn mén”, ér hòumian de liàn'ài “xiūxíng hái yào quán kào gèrén”.",
+     "vn": "Phải thẳng thắn mà nói, tác dụng của phương tiện kỹ thuật hỗ trợ dù lớn đến đâu cũng chỉ giới hạn ở mức “thầy dẫn vào cửa”, còn chặng đường yêu đương phía sau thì “tu hành vẫn hoàn toàn do mình”."
+    },
+    {
+     "zh": "基层干部虽然官不大，但是重要性毋庸讳言。",
+     "py": "Jīcéng gànbù suīrán guān bú dà, dànshì zhòngyàoxìng wúyōng-huìyán.",
+     "vn": "Cán bộ cơ sở tuy chức không lớn, nhưng tầm quan trọng thì không cần phải nói tránh."
+    },
+    {
+     "zh": "毋庸讳言，家庭教育是学校教育和社会教育的基础。",
+     "py": "Wúyōng-huìyán, jiātíng jiàoyù shì xuéxiào jiàoyù hé shèhuì jiàoyù de jīchǔ.",
+     "vn": "Phải thẳng thắn mà nói, giáo dục gia đình là nền tảng của giáo dục nhà trường và giáo dục xã hội."
+    },
+    {
+     "zh": "毋庸讳言，我们的工作还存在不少问题，切勿因为一点成绩就骄傲。",
+     "py": "Wúyōng-huìyán, wǒmen de gōngzuò hái cúnzài bùshǎo wèntí, qièwù yīnwèi yìdiǎn chéngjì jiù jiāo'ào.",
+     "vn": "Phải thẳng thắn thừa nhận, công việc của chúng ta còn không ít vấn đề, tuyệt đối đừng vì chút thành tích mà kiêu ngạo. (Ôn 切勿 — 顶石 Bài 10)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "毋庸讳言，今天的午饭很好吃。",
+     "why": "毋庸讳言 dùng trước một sự thật đáng bàn, có phần nhạy cảm hoặc khó nói; chuyện vặt bình thường không cần “nói thẳng”.",
+     "right": "毋庸讳言，我们城市的交通问题越来越严重。"
+    },
+    {
+     "wrong": "我们毋庸讳言这个问题。",
+     "why": "毋庸讳言 không mang tân ngữ; muốn nói “không cần né tránh vấn đề này” dùng 不必回避.",
+     "right": "我们不必回避这个问题。"
+    }
+   ]
+  },
+  {
+   "point": "师傅领进门，修行靠个人",
+   "explain": "Tục ngữ (俗语). 师傅 (shīfu) = thầy dạy nghề; 领进门 = dẫn vào cửa; 修行 (xiūxíng) = tu luyện, rèn luyện. Nghĩa: thầy chỉ có tác dụng dẫn dắt, còn việc nghiên cứu, nâng cao học vấn hay tay nghề vẫn phải dựa vào nỗ lực của chính người học (指师傅或老师只起着引导作用，学业或技艺上的钻研与提高，还得靠学习者自身的努力). Tiếng Việt gần với “thầy dẫn vào cửa, tu hành do mình”, “thầy chỉ là người dẫn đường”. Có thể nói đủ cả câu (师傅领进门、修行靠个人), hoặc tách đôi rồi lồng vào câu như bài khoá: 只能局限于“师傅领进门”，而后面的……“修行还要全靠个人”. Dùng nhiều trong học tập, học nghề; bài khoá dùng ví von: AI chỉ dẫn hai người “vào cửa”, còn yêu nhau thế nào là việc của họ.",
+   "rule": "<strong style=\"color:var(--sky-d)\">师傅领进门，修行靠个人</strong> · ……只是“<strong style=\"color:var(--sky-d)\">师傅领进门</strong>”，……还要“<strong style=\"color:var(--sky-d)\">修行靠个人</strong>”",
+   "examples": [
+    {
+     "zh": "毋庸讳言，技术辅助手段的作用再大，也只能局限于“师傅领进门”，而后面的恋爱“修行还要全靠个人”。",
+     "py": "Wúyōng-huìyán, jìshù fǔzhù shǒuduàn de zuòyòng zài dà, yě zhǐ néng júxiàn yú “shīfu lǐng jìn mén”, ér hòumian de liàn'ài “xiūxíng hái yào quán kào gèrén”.",
+     "vn": "Phải thẳng thắn mà nói, tác dụng của phương tiện kỹ thuật hỗ trợ dù lớn đến đâu cũng chỉ giới hạn ở mức “thầy dẫn vào cửa”, còn chặng đường yêu đương phía sau thì “tu hành vẫn hoàn toàn do mình”."
+    },
+    {
+     "zh": "学生的未来如何，能否取得辉煌的成就，除了“师傅领进门”之外，更多的则是“修行靠个人”了。",
+     "py": "Xuésheng de wèilái rúhé, néngfǒu qǔdé huīhuáng de chéngjiù, chúle “shīfu lǐng jìn mén” zhīwài, gèng duō de zé shì “xiūxíng kào gèrén” le.",
+     "vn": "Tương lai của học sinh ra sao, có đạt được thành tựu rực rỡ hay không, ngoài việc “thầy dẫn vào cửa”, phần nhiều hơn là “tu hành do mình”."
+    },
+    {
+     "zh": "当然，师傅领进门、修行靠个人，老师的理论传授给你了，怎么运用就看你自己了。",
+     "py": "Dāngrán, shīfu lǐng jìn mén, xiūxíng kào gèrén, lǎoshī de lǐlùn chuánshòu gěi nǐ le, zěnme yùnyòng jiù kàn nǐ zìjǐ le.",
+     "vn": "Tất nhiên, thầy dẫn vào cửa, tu hành do mình — lý thuyết thầy đã truyền cho em rồi, vận dụng thế nào là tuỳ ở em."
+    },
+    {
+     "zh": "师傅领进门，修行靠个人。课上听懂了，课后你不妨多练几遍。",
+     "py": "Shīfu lǐng jìn mén, xiūxíng kào gèrén. Kè shàng tīngdǒng le, kèhòu nǐ bùfáng duō liàn jǐ biàn.",
+     "vn": "Thầy dẫn vào cửa, tu hành do mình. Trên lớp đã hiểu rồi, về nhà em cứ thử luyện thêm vài lượt. (Ôn 不妨 — 顶石 Bài 2)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "师傅领进门，修行靠师傅。",
+     "why": "Vế sau là 修行靠个人 — nhấn vai trò của NGƯỜI HỌC, không phải của thầy.",
+     "right": "师傅领进门，修行靠个人。"
+    },
+    {
+     "wrong": "他是我的师傅领进门。",
+     "why": "Đây là câu tục ngữ / cụm cố định, không dùng làm danh từ chỉ người.",
+     "right": "他是把我领进门的师傅。"
+    }
+   ]
+  },
+  {
+   "point": "栩栩如生",
+   "explain": "Thành ngữ (xǔxǔ-rúshēng). 栩栩 = sinh động, sống động; 如生 = như đang sống. Nghĩa: hình tượng nghệ thuật rất giống thật, như còn sống (指艺术形象非常逼真，如同活的一样). Dùng khen tranh vẽ, tượng, điêu khắc, nhân vật trong văn học, phim: 画得栩栩如生, 栩栩如生的雕像, 人物写得栩栩如生. Thường làm bổ ngữ sau 得, vị ngữ, hoặc định ngữ. KHÔNG dùng cho người / vật thật đang sống (只用于艺术形象). Tiếng Việt: “sống động như thật, có hồn”. Trong bài dùng ví von: AI chỉ vẽ ra đường nét đại khái, khó vẽ được con người “sống động như thật”. So sánh: 入木三分 khen độ SÂU SẮC (phân tích, khắc hoạ), 栩栩如生 khen độ GIỐNG THẬT.",
+   "rule": "V + 得 + <strong style=\"color:var(--sky-d)\">栩栩如生</strong> · <strong style=\"color:var(--sky-d)\">栩栩如生</strong>的 + N（雕像 / 人物）",
+   "examples": [
+    {
+     "zh": "更何况冷冰冰的数据后面是一个个活生生的人，“AI匹配相亲”试图给人们精准画像，终究也只能形似，难以神似；只能画出一个大致的轮廓，难以做到栩栩如生，入木三分。",
+     "py": "Gèng hékuàng lěngbīngbīng de shùjù hòumian shì yí gègè huóshēngshēng de rén, “AI pǐpèi xiāngqīn” shìtú gěi rénmen jīngzhǔn huàxiàng, zhōngjiū yě zhǐ néng xíngsì, nányǐ shénsì; zhǐ néng huàchū yí gè dàzhì de lúnkuò, nányǐ zuòdào xǔxǔ-rúshēng, rùmù-sānfēn.",
+     "vn": "Huống hồ phía sau những con số lạnh lùng là từng con người bằng xương bằng thịt; “xem mắt ghép đôi bằng AI” cố vẽ chân dung chính xác cho con người, rốt cuộc cũng chỉ giống được cái vỏ, khó giống được cái thần; chỉ phác ra một đường nét đại khái, khó mà sống động như thật, sâu sắc thấu đáo."
+    },
+    {
+     "zh": "他先用木头刻出小鸟的外形，然后再一步一步地补充细节，几刀下来就栩栩如生了。",
+     "py": "Tā xiān yòng mùtou kè chū xiǎoniǎo de wàixíng, ránhòu zài yí bù yí bù dì bǔchōng xìjié, jǐ dāo xiàlai jiù xǔxǔ-rúshēng le.",
+     "vn": "Ông ấy dùng gỗ khắc hình dáng con chim trước, rồi từng bước thêm chi tiết, chỉ vài nhát dao là con chim đã sống động như thật."
+    },
+    {
+     "zh": "齐白石画的小鱼小虾，生动活泼，栩栩如生。",
+     "py": "Qí Báishí huà de xiǎo yú xiǎo xiā, shēngdòng huópō, xǔxǔ-rúshēng.",
+     "vn": "Những chú cá, chú tôm nhỏ do Tề Bạch Thạch vẽ sinh động, tươi tắn, như đang sống."
+    },
+    {
+     "zh": "这家博物馆的蜡像栩栩如生，难怪被誉为“最像真人”的蜡像馆。",
+     "py": "Zhè jiā bówùguǎn de làxiàng xǔxǔ-rúshēng, nánguài bèi yùwéi “zuì xiàng zhēnrén” de làxiàngguǎn.",
+     "vn": "Tượng sáp ở bảo tàng này sống động như thật, chẳng trách được mệnh danh là bảo tàng tượng sáp “giống người thật nhất”. (Ôn 被誉为 — 顶石 Bài 9)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "这个老人栩栩如生地活着。",
+     "why": "栩栩如生 chỉ dùng cho hình tượng NGHỆ THUẬT (tranh, tượng, nhân vật văn học), không dùng cho người thật đang sống.",
+     "right": "这个老人被作家写得栩栩如生。"
+    },
+    {
+     "wrong": "他对问题的分析栩栩如生。",
+     "why": "Phân tích sâu sắc dùng 入木三分; 栩栩如生 khen độ giống thật của hình tượng.",
+     "right": "他对问题的分析入木三分。"
+    }
+   ]
+  },
+  {
+   "point": "入木三分",
+   "explain": "Thành ngữ (rùmù-sānfēn). Tích: thư pháp gia Vương Hy Chi (王羲之) viết chữ lên tấm gỗ, khi thợ khắc gọt thì thấy nét mực đã ngấm sâu vào gỗ tới ba phân. Nghĩa gốc: hình dung thư pháp có bút lực rất mạnh (形容书法极有笔力); nay phần nhiều ví việc phân tích vấn đề rất sâu sắc (现多比喻分析问题很深刻); cũng dùng khen diễn xuất, khắc hoạ nhân vật, bình luận thấu đáo. Tiếng Việt: “sâu sắc, thấu đáo, sắc sảo, thấm tận xương tuỷ”. Thường làm bổ ngữ / vị ngữ: 分析得入木三分, ……的分析入木三分, 刻画得入木三分. KHÔNG dùng cho tình cảm sâu đậm (友谊入木三分 ✗) hay hành động thể chất.",
+   "rule": "分析 / 刻画 / 演 + 得 + <strong style=\"color:var(--sky-d)\">入木三分</strong> · ……的分析<strong style=\"color:var(--sky-d)\">入木三分</strong>",
+   "examples": [
+    {
+     "zh": "更何况冷冰冰的数据后面是一个个活生生的人，“AI匹配相亲”试图给人们精准画像，终究也只能形似，难以神似；只能画出一个大致的轮廓，难以做到栩栩如生，入木三分。",
+     "py": "Gèng hékuàng lěngbīngbīng de shùjù hòumian shì yí gègè huóshēngshēng de rén, “AI pǐpèi xiāngqīn” shìtú gěi rénmen jīngzhǔn huàxiàng, zhōngjiū yě zhǐ néng xíngsì, nányǐ shénsì; zhǐ néng huàchū yí gè dàzhì de lúnkuò, nányǐ zuòdào xǔxǔ-rúshēng, rùmù-sānfēn.",
+     "vn": "Huống hồ phía sau những con số lạnh lùng là từng con người bằng xương bằng thịt; “xem mắt ghép đôi bằng AI” cố vẽ chân dung chính xác cho con người, rốt cuộc cũng chỉ giống được cái vỏ, khó giống được cái thần; chỉ phác ra một đường nét đại khái, khó mà sống động như thật, sâu sắc thấu đáo."
+    },
+    {
+     "zh": "这个演员把角色演得入木三分，给观众们留下了深刻的印象。",
+     "py": "Zhège yǎnyuán bǎ juésè yǎn de rùmù-sānfēn, gěi guānzhòngmen liúxià le shēnkè de yìnxiàng.",
+     "vn": "Diễn viên này diễn vai rất có chiều sâu, để lại ấn tượng sâu đậm cho khán giả."
+    },
+    {
+     "zh": "他虽然只说了短短几句话，但对当前形势的分析入木三分。",
+     "py": "Tā suīrán zhǐ shuō le duǎnduǎn jǐ jù huà, dàn duì dāngqián xíngshì de fēnxī rùmù-sānfēn.",
+     "vn": "Anh ấy tuy chỉ nói ngắn gọn vài câu, nhưng phân tích tình hình hiện tại rất sâu sắc."
+    },
+    {
+     "zh": "这篇评论把网络时代的“群体性孤独”分析得入木三分，令人深思。",
+     "py": "Zhè piān pínglùn bǎ wǎngluò shídài de “qúntǐxìng gūdú” fēnxī de rùmù-sānfēn, lìng rén shēnsī.",
+     "vn": "Bài bình luận này phân tích hiện tượng “cô đơn giữa đám đông” thời đại mạng rất thấu đáo, khiến người ta phải suy ngẫm. (Ôn chủ đề 顶石 Bài 6)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我们俩的友谊入木三分。",
+     "why": "入木三分 dùng cho phân tích, miêu tả, nét bút — không dùng cho tình cảm; tình cảm sâu đậm nói 很深厚.",
+     "right": "我们俩的友谊很深厚。"
+    },
+    {
+     "wrong": "他入木三分地跑完了全程。",
+     "why": "Hành động thể chất không dùng 入木三分.",
+     "right": "他咬着牙跑完了全程。"
+    }
+   ]
+  },
+  {
+   "point": "素不相识",
+   "explain": "Thành ngữ (sùbù-xiāngshí). 素 = xưa nay, bình thường (素：平时); 相识 = quen biết nhau (识：认识，了解). Nghĩa: xưa nay chưa từng quen biết (从来不认识). Tiếng Việt: “chưa từng quen biết, hoàn toàn xa lạ, bèo nước gặp nhau”. Làm vị ngữ (我和他素不相识 — chủ ngữ là hai bên), định ngữ (素不相识的人), hoặc nằm trong khung 从素不相识到…… (như bài khoá). Hay kèm vế sau chuyển ý với 却 / 可 / 但 để làm nổi bật điều bất ngờ (người lạ mà tốt bụng, mới gặp mà hợp). Không mang tân ngữ (我素不相识他 ✗), không đi với bổ ngữ thời lượng.",
+   "rule": "A 和 B <strong style=\"color:var(--sky-d)\">素不相识</strong>，却 / 但…… · <strong style=\"color:var(--sky-d)\">素不相识</strong>的 + 人 · 从<strong style=\"color:var(--sky-d)\">素不相识</strong>到……",
+   "examples": [
+    {
+     "zh": "两个人从素不相识，到逐渐相知相爱，最终进入婚姻，需要人们花费更多的心思，投入更多的精力。",
+     "py": "Liǎng gè rén cóng sùbù-xiāngshí, dào zhújiàn xiāngzhī xiāng'ài, zuìzhōng jìnrù hūnyīn, xūyào rénmen huāfèi gèng duō de xīnsi, tóurù gèng duō de jīnglì.",
+     "vn": "Hai người từ chỗ chẳng quen biết, dần dần hiểu nhau rồi yêu nhau, cuối cùng bước vào hôn nhân — điều đó đòi hỏi người ta bỏ ra nhiều tâm tư hơn, dồn nhiều sức lực hơn."
+    },
+    {
+     "zh": "虽然我俩素不相识，可谈起话来却很投机。",
+     "py": "Suīrán wǒ liǎ sùbù-xiāngshí, kě tánqǐ huà lái què hěn tóujī.",
+     "vn": "Tuy hai chúng tôi chưa từng quen biết, nhưng nói chuyện với nhau lại rất hợp."
+    },
+    {
+     "zh": "我和他素不相识，但在我摔伤后，他却立即把我送到医院治疗。",
+     "py": "Wǒ hé tā sùbù-xiāngshí, dàn zài wǒ shuāishāng hòu, tā què lìjí bǎ wǒ sòngdào yīyuàn zhìliáo.",
+     "vn": "Tôi và anh ấy vốn chẳng quen biết, nhưng khi tôi ngã bị thương, anh ấy lập tức đưa tôi đến bệnh viện."
+    },
+    {
+     "zh": "一位素不相识的路人帮我找回了钱包，我感激得不行。",
+     "py": "Yí wèi sùbù-xiāngshí de lùrén bāng wǒ zhǎohuí le qiánbāo, wǒ gǎnjī de bùxíng.",
+     "vn": "Một người qua đường không hề quen biết đã giúp tôi tìm lại chiếc ví, tôi biết ơn vô cùng. (Ôn ……得不行 — 顶石 Bài 5)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我素不相识他。",
+     "why": "素不相识 không mang tân ngữ; nói về hai bên: 我和他素不相识.",
+     "right": "我和他素不相识。"
+    },
+    {
+     "wrong": "我们素不相识了十年。",
+     "why": "素不相识 = xưa nay chưa từng quen, không đi với thời lượng.",
+     "right": "我们素不相识，第一次见面就聊了很久。"
+    }
+   ]
+  },
+  {
+   "point": "事半功倍",
+   "explain": "Thành ngữ (shìbàn-gōngbèi). 事半 = công sức bỏ ra chỉ một nửa; 功倍 = hiệu quả gấp đôi. Nghĩa: chỉ dùng một nửa sức mà thu được hiệu quả gấp bội; hình dung bỏ sức ít mà hiệu quả lớn (只用一半的力气，而收到加倍的功效。形容用力小而收效大). Trái nghĩa: 事倍功半 (công gấp đôi mà hiệu quả chỉ một nửa) — học sinh rất hay đảo nhầm hai chữ 半 / 倍. Tiếng Việt: “làm ít được nhiều, hiệu quả gấp bội”. Hay dùng: 收到 / 起到 / 达到事半功倍的效果, ……往往事半功倍, 是事半功倍的; bài khoá dùng làm định ngữ: 看似事半功倍的“AI匹配相亲”. Đã hàm mức độ — không thêm 很.",
+   "rule": "收到 / 起到<strong style=\"color:var(--sky-d)\">事半功倍</strong>的效果 · ……，往往<strong style=\"color:var(--sky-d)\">事半功倍</strong> · ↔ 事倍功半",
+   "examples": [
+    {
+     "zh": "看似事半功倍的“AI匹配相亲”，难免要接受线下相处的严峻考验。",
+     "py": "Kànsì shìbàn-gōngbèi de “AI pǐpèi xiāngqīn”, nánmiǎn yào jiēshòu xiànxià xiāngchǔ de yánjùn kǎoyàn.",
+     "vn": "“Xem mắt ghép đôi bằng AI” tưởng như làm ít được nhiều, nhưng khó tránh khỏi phải chịu thử thách khắc nghiệt khi gặp gỡ, chung sống ngoài đời thực."
+    },
+    {
+     "zh": "工作中，细节处理上多用些心，往往事半功倍。",
+     "py": "Gōngzuò zhōng, xìjié chǔlǐ shàng duō yòng xiē xīn, wǎngwǎng shìbàn-gōngbèi.",
+     "vn": "Trong công việc, để tâm hơn một chút vào khâu xử lý chi tiết thường sẽ làm ít mà hiệu quả nhiều."
+    },
+    {
+     "zh": "阅读、写作能力在小学阶段培养是事半功倍的，因为青少年更容易受到书中语言的影响。",
+     "py": "Yuèdú, xiězuò nénglì zài xiǎoxué jiēduàn péiyǎng shì shìbàn-gōngbèi de, yīnwèi qīngshàonián gèng róngyì shòudào shū zhōng yǔyán de yǐngxiǎng.",
+     "vn": "Bồi dưỡng năng lực đọc và viết ở bậc tiểu học thì hiệu quả gấp bội, vì trẻ nhỏ dễ chịu ảnh hưởng của ngôn ngữ trong sách hơn."
+    },
+    {
+     "zh": "得益于新的学习方法，他复习起来事半功倍。",
+     "py": "Déyì yú xīn de xuéxí fāngfǎ, tā fùxí qǐlai shìbàn-gōngbèi.",
+     "vn": "Nhờ phương pháp học mới, cậu ấy ôn tập làm ít mà hiệu quả nhiều. (Ôn 得益于 — 顶石 Bài 5)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他学习很努力，可是方法不对，结果事半功倍。",
+     "why": "Công nhiều mà hiệu quả ít là 事倍功半; 事半功倍 là ngược lại.",
+     "right": "他学习很努力，可是方法不对，结果事倍功半。"
+    },
+    {
+     "wrong": "这个办法很事半功倍。",
+     "why": "Thành ngữ đã hàm mức độ, không thêm 很; dùng 能收到……的效果.",
+     "right": "这个办法能收到事半功倍的效果。"
+    }
+   ]
+  },
+  {
+   "point": "打包票",
+   "explain": "Quán ngữ khẩu ngữ (dǎ bāopiào), cũng là từ mới số 43. 包票 = 保票, tên gọi cũ của phiếu bảo đảm (保票，保单的旧称). Nghĩa: khi ước tính sự việc chắc chắn tuyệt đối thì nói có thể 打包票 — tức “cam đoan, bảo đảm chắc chắn” (估计事有绝对的把握时，说可以打包票). Là cụm động – tân (离合词): 打了包票, 打不了包票, 敢打包票; đối tượng được bảo đảm dùng 给 / 为: 给你打包票, 为爱情婚姻打包票. Hay đi với 敢 / 不敢 / 可不能 / 谁也. Không mang tân ngữ trực tiếp (打包票他会来 ✗). Tiếng Việt: “dám cam đoan, vỗ ngực đảm bảo, dám chắc”. Bài khoá đặt trong ngoặc kép vì dùng nghĩa ví von: dữ liệu lớn không thể “cam đoan” cho tình yêu.",
+   "rule": "（我）敢<strong style=\"color:var(--sky-d)\">打包票</strong>，…… · 给 / 为 + đối tượng + <strong style=\"color:var(--sky-d)\">打包票</strong> · 打不了 / 可不能<strong style=\"color:var(--sky-d)\">打包票</strong>",
+   "examples": [
+    {
+     "zh": "大数据只是提供了一个机会，一种可能。无法为爱情婚姻“打包票”，开“质保卡”。",
+     "py": "Dà shùjù zhǐshì tígōng le yí gè jīhuì, yì zhǒng kěnéng. Wúfǎ wèi àiqíng hūnyīn “dǎ bāopiào”, kāi “zhìbǎokǎ”.",
+     "vn": "Dữ liệu lớn chỉ đem lại một cơ hội, một khả năng. Nó không thể “cam đoan” cho tình yêu, hôn nhân, cũng không thể “xuất phiếu bảo hành” cho chúng."
+    },
+    {
+     "zh": "他一定能按时完成任务，我敢打包票。",
+     "py": "Tā yídìng néng ànshí wánchéng rènwu, wǒ gǎn dǎ bāopiào.",
+     "vn": "Anh ấy nhất định sẽ hoàn thành nhiệm vụ đúng hạn, tôi dám cam đoan."
+    },
+    {
+     "zh": "谁也不知道你俩的婚事能不能成，这我可不能给你打包票。",
+     "py": "Shuí yě bù zhīdao nǐ liǎ de hūnshì néng bu néng chéng, zhè wǒ kě bù néng gěi nǐ dǎ bāopiào.",
+     "vn": "Chẳng ai biết chuyện cưới xin của hai đứa có thành hay không, việc này tôi không dám cam đoan với cậu đâu."
+    },
+    {
+     "zh": "这家中介对谁都打包票，无非是想多收点钱罢了。",
+     "py": "Zhè jiā zhōngjiè duì shuí dōu dǎ bāopiào, wúfēi shì xiǎng duō shōu diǎn qián bàle.",
+     "vn": "Công ty môi giới này với ai cũng vỗ ngực cam đoan, chẳng qua là muốn thu thêm chút tiền mà thôi. (Ôn 无非……罢了 — 顶石 Bài 3)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我打包票他明天会来。",
+     "why": "打包票 không mang mệnh đề làm tân ngữ trực tiếp; tách thành hai vế: 我敢打包票，…… .",
+     "right": "我敢打包票，他明天一定会来。"
+    },
+    {
+     "wrong": "这件事我打包票不了。",
+     "why": "Dạng khả năng phủ định của 离合词: chèn 不了 vào giữa — 打不了包票.",
+     "right": "这件事我打不了包票。"
+    }
+   ]
+  },
+  {
+   "point": "茫茫人海",
+   "explain": "Thành ngữ (mángmáng rénhǎi). 茫茫 = mênh mông, bao la; 人海 = biển người. Nghĩa: đám đông như biển cả, hình dung người rất nhiều (像大海一样的人群，形容人很多). Gần như luôn nằm trong khung 在茫茫人海中 / 之中 + V (找到, 遇到, 相遇, 失散), mang sắc thái TRỮ TÌNH: nhấn sự may mắn hiếm có khi gặp được nhau, hoặc sự khó khăn khi tìm một người giữa xã hội rộng lớn. Không dùng để tả một nơi cụ thể đông người (教室里茫茫人海 ✗ → 人山人海 / 挤满了人). Tiếng Việt: “giữa biển người mênh mông, giữa dòng đời tấp nập”.",
+   "rule": "在<strong style=\"color:var(--sky-d)\">茫茫人海</strong>（之）中 + 找到 / 遇到 / 相遇……",
+   "examples": [
+    {
+     "zh": "幸福的密码只有你自己可以设定，幸福号列车的方向盘永远由你掌握，愿你在茫茫人海中找到那个与你同行的人。",
+     "py": "Xìngfú de mìmǎ zhǐyǒu nǐ zìjǐ kěyǐ shèdìng, xìngfú hào lièchē de fāngxiàngpán yǒngyuǎn yóu nǐ zhǎngwò, yuàn nǐ zài mángmáng rénhǎi zhōng zhǎodào nàge yǔ nǐ tóngxíng de rén.",
+     "vn": "Mật mã của hạnh phúc chỉ mình bạn mới đặt được, vô lăng của chuyến tàu hạnh phúc mãi mãi do bạn nắm giữ; chúc bạn giữa biển người mênh mông tìm được người cùng mình đồng hành."
+    },
+    {
+     "zh": "茫茫人海之中，要找到一个不知姓名、地址的人无异于大海捞针。",
+     "py": "Mángmáng rénhǎi zhīzhōng, yào zhǎodào yí gè bù zhī xìngmíng, dìzhǐ de rén wúyì yú dàhǎi-lāozhēn.",
+     "vn": "Giữa biển người mênh mông, tìm một người không biết tên tuổi, địa chỉ chẳng khác gì mò kim đáy bể."
+    },
+    {
+     "zh": "我是如此的幸运，竟然能够在茫茫人海中遇到你。",
+     "py": "Wǒ shì rúcǐ de xìngyùn, jìngrán nénggòu zài mángmáng rénhǎi zhōng yùdào nǐ.",
+     "vn": "Anh thật may mắn biết bao, giữa biển người mênh mông lại có thể gặp được em."
+    },
+    {
+     "zh": "茫茫人海中能遇到一个懂你的人，可谓是人生一大幸事。",
+     "py": "Mángmáng rénhǎi zhōng néng yùdào yí gè dǒng nǐ de rén, kěwèi shì rénshēng yí dà xìngshì.",
+     "vn": "Giữa biển người mênh mông gặp được một người hiểu mình, có thể nói là một điều may mắn lớn của đời người. (Ôn 可谓是 — 顶石 Bài 3)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "今天的教室茫茫人海。",
+     "why": "茫茫人海 là hình ảnh trữ tình về “biển người” trong xã hội, không dùng tả một nơi cụ thể đông người.",
+     "right": "今天的教室里坐满了人。"
+    },
+    {
+     "wrong": "我在茫茫人海里认识他很多年了。",
+     "why": "茫茫人海 nhấn khoảnh khắc tìm thấy / gặp được nhau, không đi với thời lượng quen biết.",
+     "right": "我在茫茫人海中遇到了他，从此我们成了好朋友。"
+    }
+   ]
+  }
+ ]
+}

@@ -74,3 +74,10 @@
 /* /lop-hoc */
 .cn-khu { padding: 18px 20px 20px; border: 3px solid var(--vien, #2b1d3a); border-radius: 20px; background: var(--giay, #fffdf8); }
 @media (max-width: 420px) { .cn-moi p { font-size: .88rem; } .cn-hang { flex-direction: column; } }
+/* điện thoại: lời mời "Học cùng bạn" không bị bóp thành cột chữ hẹp — nút Ghép đôi xuống dòng dưới */
+@media (max-width: 420px) {
+  .cn-moi { flex-wrap: wrap; row-gap: 0; }
+  .cn-moi p { flex: 1 1 calc(100% - 100px); }
+  .cn-moi .cn-x { order: 2; width: 44px; height: 44px; }
+  .cn-moi .cn-link { order: 3; margin-left: 46px; }
+}

@@ -34,7 +34,7 @@
 .tb-loai.is-tat { opacity: .55; cursor: default; }
 .tb-hang { display: flex; flex-wrap: wrap; gap: 8px; }
 .tb-hang .tb-nut { flex: 1 1 140px; }
-.tb-gon summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 30px; cursor: pointer; list-style: none; }
+.tb-gon summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 44px; cursor: pointer; list-style: none; }
 .tb-gon summary::-webkit-details-marker { display: none; }
 .tb-gon summary::after { content: '▾'; margin-left: auto; font-size: .9rem; opacity: .6; }
 .tb-gon[open] summary::after { content: '▴'; }

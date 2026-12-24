@@ -2486,7 +2486,7 @@
       $all('button', form).forEach(function (b) { b.disabled = true; });
       input.classList.add(ok ? 'is-correct' : 'is-wrong');
       $('#srsFb').innerHTML = (ok ? '✓ Đúng rồi! ' :
-        '✗ ' + (val ? 'Chưa đúng (bạn gõ: <span class="hanzi">' + rsEsc(val) + '</span>). ' : '') + 'Đáp án: ') + srsInfoHtml(zh, w) +
+        '✗ ' + (val ? 'Chưa đúng (em gõ: <span class="hanzi">' + rsEsc(val) + '</span>). ' : '') + 'Đáp án: ') + srsInfoHtml(zh, w) +
         (kieu === 'cau' ? '<div class="srs-cau-day hanzi" lang="zh">' + rsEsc(cau.zh) + '</div>' : '');
       srsRecordWord(zh, w, ok, isRetry);
       vpSpeak(kieu === 'cau' ? cau.zh : zh);

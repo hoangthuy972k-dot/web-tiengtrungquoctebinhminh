@@ -714,7 +714,7 @@ body.co-lo-trinh .tab-nav,body.co-lo-trinh .h5-road{display:none;}
   .lt-ngan{display:inline;}
   .lt-dau-t{padding:10px 12px;gap:10px;}
   .lt-dau-so{width:32px;height:32px;}
-  .lt-con{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px -16px 0;padding:2px 16px 4px;}
+  .lt-con{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px -14px 0;padding:2px 14px 4px;} /* le trang bai 14px: -16px day trang rong 2px (cuon ngang) */
   .lt-con::-webkit-scrollbar{display:none;}
   .lt-tiep{margin-right:72px;bottom:14px;}
   .lt-truoc span{display:none;}

@@ -121,3 +121,5 @@
 .ct-het-to { margin: 4px 0; font-size: 1.5rem; font-weight: 900; }
 
 @media (prefers-reduced-motion: reduce) { .dc-o-tu { animation: none; } .dc-dong { transition: none; } }
+
+.dc-dinh { white-space: nowrap; }

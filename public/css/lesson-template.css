@@ -760,4 +760,4 @@ html.ho-tro-toi[data-theme="dark"] .dlg-dc .dc-dong.is-doc{background:#3a2e1a;}
 .dlg-dc-goi-y{font-size:0.8rem;color:var(--soft);}
 /* YCT che do Tung cau dang bat: an trinh doc (Tung cau da to tung cau) */
 .dlg-card.tc-bat .dlg-dc-hang,.dlg-card.tc-bat .dlg-dc{display:none;}
-@media (max-width:640px){.dlg-dc .dc-zh{font-size:1.25rem;}.dlg-dc .dc-dong{padding:6px 4px 6px 8px;}}
+@media (max-width:640px){.dlg-card.dc-bat{padding-left:12px;padding-right:12px;}.dlg-dc .dc-zh{font-size:1.15rem;}.dlg-dc .dc-dong{padding:6px 2px 6px 8px;gap:4px 4px;}}

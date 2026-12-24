@@ -433,6 +433,18 @@
       return '<button type="button" class="dc-tu' + (kho ? ' is-kho' : '') + '" data-z="' + esc(t.z) + '">' +
         (t.py ? '<ruby>' + esc(t.z) + '<rt>' + esc(t.py) + '</rt></ruby>' : esc(t.z)) + '</button>';
     }
+    // Dau cau dinh vao tu dung truoc (dau mo ngoac dinh vao tu sau) de dong moi khong bat dau bang dau phay
+    function ghepDau(ds) {
+      var nhom = [], cho = '';
+      ds.forEach(function (t) {
+        var h = tuHtml(t);
+        if (!t.han && /^[“‘（(《〈「『【]+$/.test(t.z)) { cho += h; return; }
+        if (!t.han && nhom.length && !cho) { nhom[nhom.length - 1].push(h); return; }
+        nhom.push([cho + h]); cho = '';
+      });
+      if (cho) nhom.push([cho]);
+      return nhom.map(function (g) { var s = g.join(''); return g.length > 1 || /^<span class="dc-dau">/.test(s) && s.indexOf('dc-tu') > 0 ? '<span class="dc-dinh">' + s + '</span>' : s; }).join('');
+    }
     function ve() {
       var py = cheDoPy();
       hop.innerHTML = '<div class="dc dc-' + che + ' dc-py-' + py + (vn || che === 'du' ? ' dc-co-vn' : '') + '">' +
@@ -442,7 +454,7 @@
           return '<div class="dc-dong' + (b && nhieuVai ? ' is-b' : '') + (d.khop ? '' : ' is-lech') + '" data-i="' + i + '">' +
             (nhieuVai ? '<span class="dc-vai">' + esc(o.tenVai(l.sp || 0)) + '</span>' : '') +
             '<div class="dc-noi">' +
-              '<p class="dc-zh hanzi" lang="zh">' + d.tu.map(tuHtml).join('') + '</p>' +
+              '<p class="dc-zh hanzi" lang="zh">' + ghepDau(d.tu) + '</p>' +
               (l.py ? '<p class="dc-pyca" lang="zh-Latn">' + esc(l.py) + '</p>' : '') +
               (l.vn ? '<p class="dc-vn">' + esc(l.vn) + '</p>' : '') +
               (che === 'nghe' ? '<button type="button" class="dc-mo-cau" data-dc-mo>Câu ' + (i + 1) + ' · chạm để xem chữ</button>' : '') +

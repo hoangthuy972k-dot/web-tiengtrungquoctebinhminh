@@ -1,0 +1,1141 @@
+{
+ "zh": "30岁的职场姐姐如何乘风破浪？",
+ "py": "30 suì de zhíchǎng jiějie rúhé chéngfēng-pòlàng?",
+ "vn": "Những “chị đẹp” công sở tuổi 30 “đạp gió rẽ sóng” thế nào?",
+ "topic": "第6单元 职场篇 · Phụ nữ công sở tuổi 30+",
+ "vocabCount": 44,
+ "synonymCount": 3,
+ "grammar": [
+  {
+   "point": "令人……的是；让人……的是",
+   "explain": "Sách: 中间多为动词 — ở giữa phần lớn là động từ (thực chất là động từ / tính từ chỉ tâm lý, cảm xúc: 无可奈何, 难忘, 遗憾, 惊讶, 欣慰, 难以接受…). Cả cụm 令人 / 让人 + [cảm xúc] + 的是 đứng ĐẦU câu, làm “chủ ngữ”, sau đó (thường có dấu phẩy) mới nêu sự việc gây ra cảm xúc ấy: “Điều khiến người ta … là …”. Đây là cách văn viết rất hay dùng để dẫn dắt, nhấn mạnh một thông tin đáng chú ý, nhất là khi muốn chuyển ý (但令人……的是 / 同样让人……的是 — đúng như bài khoá). 令人 trang trọng, văn viết hơn 让人. Tiếng Việt: “Điều đáng … là …”, “Điều khiến người ta … là …”. Ôn: 可 + Adj. + 的是 (可喜的是, 可惜的是 — 顶石 Bài 9) và 不免令人…… (顶石 Bài 14) cùng “họ” mẫu câu cảm xúc.",
+   "rule": "① <strong style=\"color:var(--sky-d)\">令人</strong> + V/Adj (tâm lý) + <strong style=\"color:var(--sky-d)\">的是</strong>，+ sự việc　② <strong style=\"color:var(--sky-d)\">让人</strong> + V/Adj + <strong style=\"color:var(--sky-d)\">的是</strong> + sự việc",
+   "examples": [
+    {
+     "zh": "但令人无可奈何的事实是，即便是功成名就、自认为正值“黄金年龄”的女演员、女歌手，也要面临“没有戏演”、需要转型的职场窘境。",
+     "py": "Dàn lìng rén wúkě nàihé de shìshí shì, jíbiàn shì gōngchéng míngjiù, zì rènwéi zhèng zhí “huángjīn niánlíng” de nǚ yǎnyuán, nǚ gēshǒu, yě yào miànlín “méiyǒu xì yǎn”, xūyào zhuǎnxíng de zhíchǎng jiǒngjìng.",
+     "vn": "Nhưng sự thật khiến người ta đành bất lực là: ngay cả những nữ diễn viên, nữ ca sĩ đã thành danh, tự cho mình đang ở “độ tuổi vàng”, cũng phải đối mặt với cảnh khốn đốn “không có vai để đóng”, buộc phải chuyển hướng."
+    },
+    {
+     "zh": "让人难忘的是毕业十周年的那次聚会。",
+     "py": "Ràng rén nánwàng de shì bìyè shí zhōunián de nà cì jùhuì.",
+     "vn": "Điều khiến người ta khó quên là buổi họp mặt kỷ niệm mười năm ra trường."
+    },
+    {
+     "zh": "令人遗憾的是，他虽然闯进了淘汰赛，但是因为两年前的旧伤复发而止步于四强。",
+     "py": "Lìng rén yíhàn de shì, tā suīrán chuǎngjìn le táotàisài, dànshì yīnwèi liǎng nián qián de jiùshāng fùfā ér zhǐbù yú sì qiáng.",
+     "vn": "Điều đáng tiếc là, tuy anh ấy đã lọt vào vòng loại trực tiếp, nhưng vì chấn thương cũ hai năm trước tái phát nên dừng bước ở bán kết."
+    },
+    {
+     "zh": "起初谁都不看好这家小店，令人意外的是，它开了不到一年就有了三家分店。",
+     "py": "Qǐchū shuí dōu bú kànhǎo zhè jiā xiǎodiàn, lìng rén yìwài de shì, tā kāi le bu dào yì nián jiù yǒu le sān jiā fēndiàn.",
+     "vn": "Ban đầu chẳng ai đánh giá cao cửa hàng nhỏ này; điều bất ngờ là chưa đầy một năm nó đã có ba chi nhánh. (Ôn 起初 — 顶石 Bài 12)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "令人高兴，他终于找到了工作。",
+     "why": "Thiếu 的是: 令人高兴 chỉ là cụm tính từ “đáng mừng”, không làm “chủ ngữ” dẫn câu được. Muốn dẫn ra sự việc phải nói 令人高兴的是.",
+     "right": "令人高兴的是，他终于找到了工作。"
+    },
+    {
+     "wrong": "让人难忘的是，那次旅行很难忘。",
+     "why": "Lặp ý: phần sau 的是 phải nêu SỰ VIỆC gây ra cảm xúc, không lặp lại cảm xúc.",
+     "right": "让人难忘的是，那次旅行我们一起看了日出。"
+    }
+   ]
+  },
+  {
+   "point": "即便是……也（不）要……",
+   "explain": "Sách: 用来加强语气，指即使、纵使。假设性的情况 — dùng để tăng ngữ khí, nghĩa là “dù cho, ngay cả khi”, nêu một tình huống giả định (thường là tình huống CỰC ĐOAN nhất). Đã học khung 即便……也…… ở 顶石 Bài 12 — bài này nhấn hai điểm mới: ① 即便是 + danh từ / cụm danh từ (即便是功成名就的女演员, 即便是一粒尘埃): “ngay cả là … cũng …”; ② vế sau hay dùng 也要 (vẫn phải / vẫn muốn) hoặc 也不要 (cũng đừng) — tạo câu khuyên nhủ, khẳng định ý chí. Văn viết tương đương 即使 / 纵然 (顶石 Bài 4); khẩu ngữ: 就算……也……, 哪怕……也…… (điểm 7 của bài).",
+   "rule": "① <strong style=\"color:var(--sky-d)\">即便是</strong> + N / tình huống cực đoan，<strong style=\"color:var(--sky-d)\">也要</strong> + V　② <strong style=\"color:var(--sky-d)\">即便是</strong> + V…，<strong style=\"color:var(--sky-d)\">也不要</strong> + V (khuyên)",
+   "examples": [
+    {
+     "zh": "即便是功成名就、自认为正值“黄金年龄”的女演员、女歌手，也要面临“没有戏演”、需要转型的职场窘境。",
+     "py": "Jíbiàn shì gōngchéng míngjiù, zì rènwéi zhèng zhí “huángjīn niánlíng” de nǚ yǎnyuán, nǚ gēshǒu, yě yào miànlín “méiyǒu xì yǎn”, xūyào zhuǎnxíng de zhíchǎng jiǒngjìng.",
+     "vn": "Ngay cả những nữ diễn viên, nữ ca sĩ đã thành danh, tự cho mình đang ở “độ tuổi vàng”, cũng phải đối mặt với cảnh khốn đốn “không có vai để đóng”, buộc phải chuyển hướng."
+    },
+    {
+     "zh": "努力奋斗吧！即便是遇到挫折也不要让生活失去色彩。",
+     "py": "Nǔlì fèndòu ba! Jíbiàn shì yùdào cuòzhé yě búyào ràng shēnghuó shīqù sècǎi.",
+     "vn": "Hãy nỗ lực phấn đấu! Dù có gặp thất bại cũng đừng để cuộc sống mất đi màu sắc."
+    },
+    {
+     "zh": "即便是一粒尘埃，也要发出自己的光芒。",
+     "py": "Jíbiàn shì yí lì chén'āi, yě yào fāchū zìjǐ de guāngmáng.",
+     "vn": "Dù chỉ là một hạt bụi, cũng phải toả ra ánh sáng của riêng mình."
+    },
+    {
+     "zh": "即便是休产假，她也要求自己每周读完一本专业书，殊不知身体最需要的是休息。",
+     "py": "Jíbiàn shì xiū chǎnjià, tā yě yāoqiú zìjǐ měi zhōu dúwán yì běn zhuānyè shū, shūbùzhī shēntǐ zuì xūyào de shì xiūxi.",
+     "vn": "Ngay cả khi nghỉ thai sản, cô ấy vẫn bắt mình mỗi tuần đọc xong một cuốn sách chuyên ngành, đâu biết rằng điều cơ thể cần nhất là nghỉ ngơi. (Ôn 殊不知 — 顶石 Bài 10)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "即便是下大雨，他还坚持去上班。",
+     "why": "Khung là 即便是……也……; vế sau phải có 也, không thay bằng 还 một mình.",
+     "right": "即便是下大雨，他也坚持去上班。"
+    },
+    {
+     "wrong": "即便是他很忙，所以没来。",
+     "why": "即便是 nêu GIẢ ĐỊNH nhượng bộ, không đi với 所以 (quan hệ nhân quả).",
+     "right": "他因为很忙，所以没来。"
+    }
+   ]
+  },
+  {
+   "point": "当着……",
+   "explain": "Sách: 当某人在场时，当着某人的面做某事 — khi có mặt người nào đó; làm việc gì ngay trước mặt ai. Cấu trúc đầy đủ: 当着 + người + 的面 + V; có thể lược 的面 khi tân ngữ là một nhóm người (当着众人, 当着大家, 当着全班同学). 当 đọc dāng (đối diện), 着 đọc zhe. Thường nhấn mạnh tính CÔNG KHAI của hành động — có thể gây xấu hổ (当着众人被问及是否婚育) hoặc thể hiện sự minh bạch (当着大家的面拆礼物). Tiếng Việt: “ngay trước mặt …, trước mặt mọi người”. Phân biệt: 当面 (trực tiếp, mặt đối mặt — không cần tân ngữ: 当面说清楚) và 背着 (sau lưng ai: 背着父母).",
+   "rule": "① <strong style=\"color:var(--sky-d)\">当着</strong> + người + <strong style=\"color:var(--sky-d)\">的面</strong> + V　② <strong style=\"color:var(--sky-d)\">当着</strong> + 众人 / 大家 + V",
+   "examples": [
+    {
+     "zh": "招聘时当着众人被问及是否婚育。",
+     "py": "Zhāopìn shí dāngzhe zhòngrén bèi wènjí shìfǒu hūnyù.",
+     "vn": "Khi tuyển dụng bị hỏi ngay trước mặt mọi người đã kết hôn, sinh con chưa."
+    },
+    {
+     "zh": "当着我的面，你有什么想说的就都说出来吧。",
+     "py": "Dāngzhe wǒ de miàn, nǐ yǒu shénme xiǎng shuō de jiù dōu shuō chūlai ba.",
+     "vn": "Có tôi ở đây rồi, cậu có gì muốn nói thì cứ nói hết ra đi."
+    },
+    {
+     "zh": "我当着大家的面把礼物拆开了。",
+     "py": "Wǒ dāngzhe dàjiā de miàn bǎ lǐwù chāikāi le.",
+     "vn": "Tôi mở quà ngay trước mặt mọi người."
+    },
+    {
+     "zh": "他当着全组同事的面向我道了歉，说白了，就是想挽回自己的面子。",
+     "py": "Tā dāngzhe quán zǔ tóngshì de miàn xiàng wǒ dào le qiàn, shuōbáile, jiùshì xiǎng wǎnhuí zìjǐ de miànzi.",
+     "vn": "Anh ta xin lỗi tôi trước mặt cả nhóm đồng nghiệp; nói trắng ra là muốn gỡ lại thể diện cho mình. (Ôn 说白了 — 顶石 Bài 6)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他当着我面说了很多好话。",
+     "why": "Thiếu 的: phải nói 当着我的面.",
+     "right": "他当着我的面说了很多好话。"
+    },
+    {
+     "wrong": "你有意见可以当着说。",
+     "why": "当着 là giới từ, phải có tân ngữ chỉ người. Muốn nói “nói trực tiếp” không có tân ngữ thì dùng 当面.",
+     "right": "你有意见可以当面说。"
+    }
+   ]
+  },
+  {
+   "point": "凡……",
+   "explain": "Sách: 所指范围内的一切，没有例外 — tất cả trong phạm vi được nói tới, không có ngoại lệ. 凡 (= 凡是, văn viết) đứng ĐẦU câu, trước một danh từ hoặc cụm danh từ / cụm động từ nêu phạm vi; vế sau thường có 都 / 均 / 一律 / 皆 để hô ứng: 凡……都……. Ba dạng hay gặp: ① 凡 + cụm từ + 都……: 凡年龄满十八岁的公民都有……; ② 凡事 (mọi việc): 凡事自己努力去做就好; ③ 凡此种种 (tất cả những điều kể trên) — dùng sau một chuỗi liệt kê để tổng kết, đúng như bài khoá. Tiếng Việt “phàm (là), hễ (là)” — giống hệt nghĩa và vị trí, nên người Việt học rất dễ; chỉ cần nhớ thêm 都 ở vế sau.",
+   "rule": "① <strong style=\"color:var(--sky-d)\">凡</strong> + phạm vi + <strong style=\"color:var(--sky-d)\">都</strong> / 一律 + V　② <strong style=\"color:var(--sky-d)\">凡事</strong> + V　③ ……，<strong style=\"color:var(--sky-d)\">凡此种种</strong>，都……",
+   "examples": [
+    {
+     "zh": "招聘时当着众人问是否婚育；婚后备孕先要“拿号”排队；生娃后被调离原岗位……凡此种种“不友好”都是在倒逼女性婚育后主动离职。",
+     "py": "Zhāopìn shí dāngzhe zhòngrén wèn shìfǒu hūnyù; hūn hòu bèiyùn xiān yào “ná hào” páiduì; shēng wá hòu bèi diàolí yuán gǎngwèi…… fán cǐ zhǒngzhǒng “bù yǒuhǎo” dōu shì zài dàobī nǚxìng hūnyù hòu zhǔdòng lízhí.",
+     "vn": "Đi tuyển dụng thì bị hỏi ngay trước mặt mọi người đã lập gia đình, sinh con chưa; cưới xong muốn chuẩn bị mang thai phải “lấy số” xếp hàng; sinh con xong bị điều khỏi vị trí cũ… Tất cả những điều “không thân thiện” ấy đều đang ép ngược phụ nữ tự xin nghỉ việc sau khi kết hôn, sinh con. (Sách in “生娃发现被调离” — sửa theo bài khoá thành 生娃后被调离.)"
+    },
+    {
+     "zh": "凡事自己努力去做就好。",
+     "py": "Fánshì zìjǐ nǔlì qù zuò jiù hǎo.",
+     "vn": "Việc gì cũng vậy, cứ tự mình cố gắng làm là được."
+    },
+    {
+     "zh": "凡年龄满十八岁的公民都有选举与被选举的权利。",
+     "py": "Fán niánlíng mǎn shíbā suì de gōngmín dōu yǒu xuǎnjǔ yǔ bèi xuǎnjǔ de quánlì.",
+     "vn": "Phàm là công dân đủ mười tám tuổi đều có quyền bầu cử và ứng cử."
+    },
+    {
+     "zh": "凡在本店消费满两百元的顾客，均可免费停车三小时，由此可见商家为了拉客户可谓用心良苦。",
+     "py": "Fán zài běn diàn xiāofèi mǎn liǎngbǎi yuán de gùkè, jūn kě miǎnfèi tíngchē sān xiǎoshí, yóucǐ kějiàn shāngjiā wèile lā kèhù kěwèi yòngxīn liángkǔ.",
+     "vn": "Phàm khách hàng mua sắm tại cửa hàng từ hai trăm tệ trở lên đều được đỗ xe miễn phí ba tiếng — từ đó có thể thấy để kéo khách, nhà buôn quả là dụng tâm. (Ôn 由此可见 — 顶石 Bài 5, 可谓 — 顶石 Bài 3)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "凡来参加活动的人，可以领一份小礼物。",
+     "why": "Thiếu từ hô ứng 都 (或 均 / 一律) ở vế sau — 凡 nhấn “không có ngoại lệ” nên phải có 都.",
+     "right": "凡来参加活动的人，都可以领一份小礼物。"
+    },
+    {
+     "wrong": "他凡周末都去图书馆。",
+     "why": "凡 đứng ĐẦU câu / đầu cụm chủ ngữ, không chen giữa chủ ngữ và vị ngữ. Muốn nói “cứ cuối tuần” dùng 每到 / 每逢.",
+     "right": "每到周末，他都去图书馆。"
+    }
+   ]
+  },
+  {
+   "point": "唯独……",
+   "explain": "Sách: 排除任何他人或他物的 — loại trừ mọi người, mọi vật khác (chỉ riêng một). Thường là thế “tất cả đều … — chỉ riêng … thì khác”: vế trước có 都 / 什么都 / 全, vế sau dùng 唯独 nêu NGOẠI LỆ duy nhất. 唯独 có thể đứng trước chủ ngữ (唯独他在睡觉) hoặc trước động từ / tân ngữ (他什么都不在乎，唯独受不了……; 唯独筛除女性的简历). Văn viết hơn 只有 / 就; mạnh hơn 只. So với 偏偏 (顶石 Bài 1): 偏偏 nhấn “trái ý muốn, cố tình”; 唯独 chỉ nhấn “ngoại lệ duy nhất”. Tiếng Việt: “chỉ riêng, duy chỉ có, chỉ mỗi”.",
+   "rule": "① ……都……，<strong style=\"color:var(--sky-d)\">唯独</strong> + A + ……　② <strong style=\"color:var(--sky-d)\">唯独</strong> + V + tân ngữ (chỉ riêng làm gì với …)",
+   "examples": [
+    {
+     "zh": "初审时同等优秀条件下唯独筛除女性的简历，连笔试和面试的机会都谈不上。",
+     "py": "Chūshěn shí tóngděng yōuxiù tiáojiàn xià wéidú shāichú nǚxìng de jiǎnlì, lián bǐshì hé miànshì de jīhuì dōu tán bu shàng.",
+     "vn": "Ở vòng lọc hồ sơ, trong điều kiện xuất sắc ngang nhau lại chỉ loại riêng hồ sơ của nữ — đến cơ hội thi viết, phỏng vấn cũng chẳng có mà nói."
+    },
+    {
+     "zh": "全班同学都在认真听讲，唯独他在睡觉。",
+     "py": "Quán bān tóngxué dōu zài rènzhēn tīngjiǎng, wéidú tā zài shuìjiào.",
+     "vn": "Cả lớp đều chăm chú nghe giảng, chỉ riêng cậu ta đang ngủ."
+    },
+    {
+     "zh": "他什么都不在乎，唯独受不了家人的误解。",
+     "py": "Tā shénme dōu bú zàihu, wéidú shòubuliǎo jiārén de wùjiě.",
+     "vn": "Anh ấy chẳng bận tâm chuyện gì, chỉ riêng không chịu nổi việc bị người nhà hiểu lầm."
+    },
+    {
+     "zh": "这个方案别的地方都无可挑剔，唯独成本偏高，况且时间也来不及。",
+     "py": "Zhège fāng'àn biéde dìfang dōu wúkě tiāotì, wéidú chéngběn piān gāo, kuàngqiě shíjiān yě láibují.",
+     "vn": "Phương án này chỗ nào cũng không chê vào đâu được, chỉ riêng chi phí hơi cao, huống hồ thời gian cũng không kịp. (Ôn 况且 — 顶石 Bài 4)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "大家都去了，他唯独没去。",
+     "why": "Khi nêu NGƯỜI ngoại lệ, 唯独 đứng trước người đó (trước chủ ngữ), không đặt sau.",
+     "right": "大家都去了，唯独他没去。"
+    },
+    {
+     "wrong": "唯独他也喜欢这部电影。",
+     "why": "唯独 nhấn sự KHÁC BIỆT duy nhất, mâu thuẫn với 也 (cũng). Câu không có ý ngoại lệ thì không dùng 唯独.",
+     "right": "大家都不喜欢这部电影，唯独他很喜欢。"
+    }
+   ]
+  },
+  {
+   "point": "谈不上……",
+   "explain": "Sách: 没有达到某种程度（如：没有那么高，那么好，那么深） — chưa đạt tới một mức độ nào đó (chưa cao, chưa tốt, chưa sâu đến thế). Về cấu tạo đây là bổ ngữ khả năng phủ định (谈得上 ↔ 谈不上): “không thể nói tới, chưa đáng để gọi là”. Ba cách dùng: ① 谈不上 + Adj / N: 谈不上感情深厚, 还谈不上是专业球迷 — hạ thấp mức độ, giọng khiêm tốn, khách quan; ② 连 A 都谈不上 (bài khoá) / 更谈不上 B — tăng tiến phủ định: “đến A còn không có, nói gì đến B”; ③ đứng một mình đáp lời khen: 谈不上，谈不上 (đâu có, chưa đến mức ấy). Hay đi với 还 / 根本 / 更 / 远远: 还谈不上, 根本谈不上, 远远谈不上.",
+   "rule": "① A + （还 / 根本）<strong style=\"color:var(--sky-d)\">谈不上</strong> + Adj / N　② 连 A 都<strong style=\"color:var(--sky-d)\">谈不上</strong>，更<strong style=\"color:var(--sky-d)\">谈不上</strong> B",
+   "examples": [
+    {
+     "zh": "同等优秀条件下故意筛除女性的简历，更谈不上拥有笔试和面试的机会。",
+     "py": "Tóngděng yōuxiù tiáojiàn xià gùyì shāichú nǚxìng de jiǎnlì, gèng tán bu shàng yōngyǒu bǐshì hé miànshì de jīhuì.",
+     "vn": "Trong điều kiện xuất sắc ngang nhau mà cố tình loại hồ sơ của nữ, thì lại càng chẳng nói tới chuyện có cơ hội thi viết và phỏng vấn."
+    },
+    {
+     "zh": "他只是一个普普通通的足球爱好者而已，还谈不上是专业球迷。",
+     "py": "Tā zhǐshì yí gè pǔpǔtōngtōng de zúqiú àihàozhě éryǐ, hái tán bu shàng shì zhuānyè qiúmí.",
+     "vn": "Anh ấy chỉ là một người yêu bóng đá bình thường thôi, chưa thể gọi là cổ động viên chuyên nghiệp."
+    },
+    {
+     "zh": "我和他只是萍水相逢，谈不上感情深厚。",
+     "py": "Wǒ hé tā zhǐshì píngshuǐ xiāngféng, tán bu shàng gǎnqíng shēnhòu.",
+     "vn": "Tôi với anh ấy chỉ là bèo nước gặp nhau, chưa thể nói là thân thiết."
+    },
+    {
+     "zh": "这里的工资固然不低，可是天天加班，生活质量根本谈不上。",
+     "py": "Zhèli de gōngzī gùrán bù dī, kěshì tiāntiān jiābān, shēnghuó zhìliàng gēnběn tán bu shàng.",
+     "vn": "Lương ở đây đúng là không thấp, nhưng ngày nào cũng tăng ca, chất lượng cuộc sống thì chẳng có gì để nói. (Ôn 固然……可是…… — 顶石 Bài 4)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他的汉语水平不谈上流利。",
+     "why": "Dạng phủ định của bổ ngữ khả năng: 谈不上 (不 chen giữa), không phải 不谈上.",
+     "right": "他的汉语水平还谈不上流利。"
+    },
+    {
+     "wrong": "这个问题谈不上很重要很重要。",
+     "why": "Sau 谈不上 dùng tính từ / danh từ gọn, không lặp từ mức độ; nếu muốn nhấn thì thêm 什么: 谈不上什么…….",
+     "right": "这个问题谈不上有多重要。"
+    }
+   ]
+  },
+  {
+   "point": "哪怕……也……",
+   "explain": "Sách: 表示让步的连词，相当于“即使”、“就算” — liên từ chỉ nhượng bộ, tương đương 即使 / 就算: “cho dù, dù cho, kể cả”. Vế 哪怕 nêu một điều kiện giả định (hoặc có thật) bất lợi, vế sau 也 / 都 khẳng định kết quả KHÔNG đổi. Hay kết hợp 再 + Adj (哪怕他有再大的本事), 也要 (ý chí), 也不 / 也……不了 (khả năng). 哪怕 khẩu ngữ hơn 即便 / 即使 (điểm 2), sắc thái tình cảm, quyết tâm rất mạnh. Ở 顶石 Bài 16 em đã gặp 哪怕是…… trong chuỗi 无论是……抑或是……哪怕是……都…… — bài này học 哪怕 đứng độc lập với 也. Tiếng Việt: “dù có … cũng …, kể cả … cũng …”.",
+   "rule": "① <strong style=\"color:var(--sky-d)\">哪怕</strong> + điều kiện bất lợi，（主语）+ <strong style=\"color:var(--sky-d)\">也</strong> + V　② <strong style=\"color:var(--sky-d)\">哪怕</strong> + 再 + Adj，<strong style=\"color:var(--sky-d)\">也</strong>……",
+   "examples": [
+    {
+     "zh": "哪怕成功入职，女性也被职场性骚扰等问题所困扰。",
+     "py": "Nǎpà chénggōng rùzhí, nǚxìng yě bèi zhíchǎng xìngsāorǎo děng wèntí suǒ kùnrǎo.",
+     "vn": "Dù có vào làm được, phụ nữ vẫn bị những vấn đề như quấy rối tình dục nơi công sở đeo bám."
+    },
+    {
+     "zh": "如果我下定决心，哪怕困难重重，也要坚持到底。",
+     "py": "Rúguǒ wǒ xiàdìng juéxīn, nǎpà kùnnan chóngchóng, yě yào jiānchí dàodǐ.",
+     "vn": "Nếu tôi đã quyết tâm, thì dù khó khăn chồng chất cũng phải kiên trì đến cùng."
+    },
+    {
+     "zh": "哪怕他有再大的本事，一个人也完成不了这个项目。",
+     "py": "Nǎpà tā yǒu zài dà de běnshi, yí gè rén yě wánchéng bu liǎo zhège xiàngmù.",
+     "vn": "Dù anh ấy có tài giỏi đến đâu, một mình cũng không thể hoàn thành dự án này."
+    },
+    {
+     "zh": "哪怕只能挣到区区几百块钱，他也愿意利用周末去做兼职。",
+     "py": "Nǎpà zhǐnéng zhèngdào qūqū jǐ bǎi kuài qián, tā yě yuànyì lìyòng zhōumò qù zuò jiānzhí.",
+     "vn": "Dù chỉ kiếm được vỏn vẹn vài trăm tệ, cậu ấy cũng sẵn lòng tận dụng cuối tuần đi làm thêm. (Ôn 区区 — 顶石 Bài 8)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "哪怕明天下雨，我们就去爬山。",
+     "why": "Vế sau của 哪怕 phải dùng 也 / 都 (kết quả không đổi), không dùng 就.",
+     "right": "哪怕明天下雨，我们也去爬山。"
+    },
+    {
+     "wrong": "哪怕他很努力，所以成绩提高了。",
+     "why": "哪怕 là nhượng bộ (dù … vẫn …), không đi với 所以 (nhân quả). Muốn nói nguyên nhân dùng 因为……所以…….",
+     "right": "因为他很努力，所以成绩提高了。"
+    }
+   ]
+  },
+  {
+   "point": "别的不说……",
+   "explain": "Sách: 排除其他事情，只说一件事 — gạt các chuyện khác sang một bên, chỉ nói một việc. Cụm khẩu ngữ đứng ĐẦU câu / đầu vế, sau đó nêu MỘT dẫn chứng tiêu biểu (thường bằng 光 / 单 / 就 + V…就……) để chứng minh cho nhận định đã nói hoặc sắp nói. Ý ngầm: chỉ riêng điều này đã đủ thấy, chưa kể những điều khác. Rất tiện trong nói và viết nghị luận để đưa ví dụ mạnh nhất: 别的不说，光……就……. Tiếng Việt: “Chưa nói gì khác, chỉ riêng … đã …”, “Không nói đâu xa, chỉ riêng …”.",
+   "rule": "① 观点，<strong style=\"color:var(--sky-d)\">别的不说</strong>，<strong style=\"color:var(--sky-d)\">光</strong> / 单 + V + <strong style=\"color:var(--sky-d)\">就</strong>……　② <strong style=\"color:var(--sky-d)\">别的不说</strong>，在……上，……",
+   "examples": [
+    {
+     "zh": "别的不说，在打扫做饭、陪伴孩子和接送孩子辅导学习这些项目上，女性投入了男性两倍或以上的时长。",
+     "py": "Bié de bù shuō, zài dǎsǎo zuòfàn, péibàn háizi hé jiēsòng háizi fǔdǎo xuéxí zhèxiē xiàngmù shàng, nǚxìng tóurù le nánxìng liǎng bèi huò yǐshàng de shícháng.",
+     "vn": "Chưa nói chuyện gì khác, chỉ riêng ở những việc như dọn dẹp nấu nướng, ở bên con, đưa đón và kèm con học, thời gian phụ nữ bỏ ra đã gấp đôi nam giới, thậm chí hơn."
+    },
+    {
+     "zh": "我在你们家干的活也太多了，别的不说，光买菜做饭就够忙一阵儿的了。",
+     "py": "Wǒ zài nǐmen jiā gàn de huó yě tài duō le, bié de bù shuō, guāng mǎi cài zuòfàn jiù gòu máng yízhènr de le.",
+     "vn": "Việc tôi làm ở nhà các anh chị cũng nhiều quá rồi, chưa nói gì khác, chỉ riêng đi chợ nấu cơm thôi đã đủ bận một hồi."
+    },
+    {
+     "zh": "他准是一位资深厨师，别的不说，光看他切菜的熟练程度就知道了。",
+     "py": "Tā zhǔn shì yí wèi zīshēn chúshī, bié de bù shuō, guāng kàn tā qiè cài de shúliàn chéngdù jiù zhīdao le.",
+     "vn": "Anh ấy chắc chắn là một đầu bếp lâu năm, chưa nói gì khác, chỉ cần nhìn độ thuần thục khi thái rau là biết."
+    },
+    {
+     "zh": "这家公司对员工确实不错，别的不说，光是带薪年假就有十五天，难怪别的公司招不到人，它反倒有不少人排队应聘。",
+     "py": "Zhè jiā gōngsī duì yuángōng quèshí búcuò, bié de bù shuō, guāng shì dàixīn niánjià jiù yǒu shíwǔ tiān, nánguài biéde gōngsī zhāo bu dào rén, tā fǎndào yǒu bùshǎo rén páiduì yìngpìn.",
+     "vn": "Công ty này đối xử với nhân viên quả thật tốt, chưa nói gì khác, chỉ riêng phép năm có lương đã mười lăm ngày; chẳng trách công ty khác tuyển không ra người, còn nó thì trái lại có cả hàng người xếp hàng ứng tuyển. (Ôn 反倒 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "别的不说，他是个好人。",
+     "why": "Sau 别的不说 cần một DẪN CHỨNG cụ thể (光……就……) để chứng minh, không chỉ lặp lại nhận định chung.",
+     "right": "他是个好人，别的不说，光是每周去养老院做义工，就坚持了五年。"
+    },
+    {
+     "wrong": "别的说不，光价格就太贵了。",
+     "why": "Trật tự cố định là 别的不说 (phủ định 不 đứng trước 说).",
+     "right": "别的不说，光价格就太贵了。"
+    }
+   ]
+  },
+  {
+   "point": "风口浪尖",
+   "explain": "Thành ngữ (fēngkǒu-làngjiān), từ mở rộng *. 风口 = chỗ gió thổi mạnh nhất; 浪尖 = đỉnh ngọn sóng. Sách bài này giải nghĩa: 比喻激烈尖锐的社会斗争前哨 — ví tuyến đầu của cuộc đấu tranh xã hội gay gắt; nghĩa dùng ngày nay: nơi, lúc tình thế căng thẳng nhất, chịu nhiều sự chú ý, bàn tán nhất. Đã gặp ở 顶石 Bài 15 (……又被推上风口浪尖) — bài này ôn lại và mở rộng. Hay đi với: 被推到 / 推上 + 风口浪尖, 站在 / 处在 + 风口浪尖, 舆论的风口浪尖. Tiếng Việt có thành ngữ tương đương gần như y hệt: “đầu sóng ngọn gió”. Lưu ý sắc thái: thường là bị động, chịu áp lực dư luận; không dùng cho chuyện vui vẻ bình thường.",
+   "rule": "① （被）推到 / 推上 + <strong style=\"color:var(--sky-d)\">风口浪尖</strong>　② 处在 / 站在 + （舆论的）<strong style=\"color:var(--sky-d)\">风口浪尖</strong> + 上",
+   "examples": [
+    {
+     "zh": "综艺节目《乘风破浪的姐姐》让一群年龄“30+”的姐姐们重回大众聚焦的风口浪尖。",
+     "py": "Zōngyì jiémù 《chéngfēng pòlàng de jiějie》 ràng yì qún niánlíng “30+” de jiějiemen chónghuí dàzhòng jùjiāo de fēngkǒu làngjiān.",
+     "vn": "Chương trình giải trí 《Tỷ tỷ đạp gió rẽ sóng》 đã đưa một nhóm “chị đẹp” tuổi “30+” trở lại đầu sóng ngọn gió, nơi công chúng đổ dồn ánh nhìn."
+    },
+    {
+     "zh": "他在舆论的风口浪尖上能够如此镇定，让人十分钦佩。",
+     "py": "Tā zài yúlùn de fēngkǒu làngjiān shàng nénggòu rúcǐ zhèndìng, ràng rén shífēn qīnpèi.",
+     "vn": "Đứng giữa đầu sóng ngọn gió dư luận mà anh ấy vẫn bình tĩnh như vậy, khiến người ta rất khâm phục. (Sách in thừa một chữ: “他在在” — đã sửa.)"
+    },
+    {
+     "zh": "当“烈日下又一位新生晕倒”的新闻在网上热传时，近来屡受争议的军训又被推到了风口浪尖。",
+     "py": "Dāng “lièrì xià yòu yí wèi xīnshēng yūndǎo” de xīnwén zài wǎngshang rèchuán shí, jìnlái lǚ shòu zhēngyì de jūnxùn yòu bèi tuīdào le fēngkǒu làngjiān.",
+     "vn": "Khi tin “lại một tân sinh viên ngất dưới nắng gắt” lan truyền chóng mặt trên mạng, đợt huấn luyện quân sự vốn gần đây liên tục gây tranh cãi lại bị đẩy lên đầu sóng ngọn gió."
+    },
+    {
+     "zh": "一张照片让这家餐厅一时间被推上了风口浪尖，老板不得不出面道歉。",
+     "py": "Yì zhāng zhàopiàn ràng zhè jiā cāntīng yìshíjiān bèi tuīshang le fēngkǒu làngjiān, lǎobǎn bùdébù chūmiàn dàoqiàn.",
+     "vn": "Một bức ảnh khiến nhà hàng này trong chốc lát bị đẩy lên đầu sóng ngọn gió, ông chủ đành phải ra mặt xin lỗi. (Ôn 一时间 — 顶石 Bài 17)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "今天是我的生日，我站在风口浪尖上，非常开心。",
+     "why": "风口浪尖 chỉ tình thế căng thẳng, chịu áp lực dư luận — không dùng cho chuyện vui là “tâm điểm” của bữa tiệc.",
+     "right": "今天是我的生日，我成了大家关注的焦点，非常开心。"
+    },
+    {
+     "wrong": "这件事把他推到风口浪尖了上。",
+     "why": "Vị trí từ sai: 推到风口浪尖上了 hoặc 推到了风口浪尖 — 了 không chen giữa 风口浪尖 và 上.",
+     "right": "这件事把他推到了风口浪尖。"
+    }
+   ]
+  },
+  {
+   "point": "无可奈何",
+   "explain": "Thành ngữ (wúkě-nàihé). 奈何 = làm thế nào (cổ); 无可奈何 = không có cách nào làm gì được. Sách: 指感到没有办法，只有这样了 — cảm thấy hết cách, đành chịu như vậy. Dùng được nhiều vị trí: làm định ngữ (令人无可奈何的事实), trạng ngữ (无可奈何地 + V — đành …), vị ngữ (我们也是无可奈何). Gần nghĩa: 无奈 (gọn hơn, rất hay dùng), 束手无策 (bó tay hết cách — nhấn không nghĩ ra cách), 一筹莫展 (顶石 Bài 5). Tiếng Việt: “đành chịu, đành bất lực, biết làm sao được”. Chú ý: 无可奈何 thường KHÔNG mang tân ngữ trực tiếp; muốn nói “không làm gì được ai” dùng 对……无可奈何 / 拿……没办法.",
+   "rule": "① <strong style=\"color:var(--sky-d)\">无可奈何</strong>地 + V (đành …)　② 对 + N + <strong style=\"color:var(--sky-d)\">无可奈何</strong>　③ 令人<strong style=\"color:var(--sky-d)\">无可奈何</strong>的 + N",
+   "examples": [
+    {
+     "zh": "但令人无可奈何的事实是，即便是功成名就、自认为正值“黄金年龄”的女演员、女歌手，也要面临“没有戏演”、需要转型的职场窘境。",
+     "py": "Dàn lìng rén wúkě nàihé de shìshí shì, jíbiàn shì gōngchéng míngjiù, zì rènwéi zhèng zhí “huángjīn niánlíng” de nǚ yǎnyuán, nǚ gēshǒu, yě yào miànlín “méiyǒu xì yǎn”, xūyào zhuǎnxíng de zhíchǎng jiǒngjìng.",
+     "vn": "Nhưng sự thật khiến người ta đành bất lực là: ngay cả những nữ diễn viên, nữ ca sĩ đã thành danh, tự cho mình đang ở “độ tuổi vàng”, cũng phải đối mặt với cảnh khốn đốn “không có vai để đóng”, buộc phải chuyển hướng."
+    },
+    {
+     "zh": "她争执一番后，无可奈何地缴纳了罚金。",
+     "py": "Tā zhēngzhí yì fān hòu, wúkě nàihé de jiǎonà le fájīn.",
+     "vn": "Sau một hồi tranh cãi, cô ấy đành ngậm ngùi nộp tiền phạt."
+    },
+    {
+     "zh": "对于目前的现状，我们虽然非常惋惜，但也是无可奈何。",
+     "py": "Duìyú mùqián de xiànzhuàng, wǒmen suīrán fēicháng wǎnxī, dàn yě shì wúkě nàihé.",
+     "vn": "Trước thực trạng hiện nay, chúng tôi tuy rất tiếc nuối nhưng cũng đành chịu."
+    },
+    {
+     "zh": "孩子一放假就抱着手机不放，父母说了多少次也无济于事，只能无可奈何地叹气。",
+     "py": "Háizi yí fàngjià jiù bàozhe shǒujī bú fàng, fùmǔ shuō le duōshao cì yě wújì yúshì, zhǐnéng wúkě nàihé de tànqì.",
+     "vn": "Con vừa nghỉ là ôm khư khư điện thoại, bố mẹ nói bao nhiêu lần cũng vô ích, chỉ biết thở dài bất lực."
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我无可奈何他。",
+     "why": "无可奈何 không mang tân ngữ trực tiếp; dùng 对……无可奈何 hoặc 拿……没办法.",
+     "right": "我对他无可奈何。"
+    },
+    {
+     "wrong": "她很无可奈何地笑了。",
+     "why": "Thành ngữ đã đủ mức độ, không thêm 很.",
+     "right": "她无可奈何地笑了。"
+    }
+   ]
+  },
+  {
+   "point": "功成名就",
+   "explain": "Thành ngữ (gōngchéng-míngjiù), từ mở rộng *. Sách: 功：功业。就：达到。功绩取得了，名声也有了 — sự nghiệp đã thành, danh tiếng cũng có. Cấu tạo song song: 功 + 成, 名 + 就. Dùng làm vị ngữ (终于功成名就), định ngữ (功成名就的女演员), hoặc sau 可谓 (可谓功成名就). Tiếng Việt Hán Việt “công thành danh toại” — rất gần (danh toại = danh vọng toại nguyện). Sắc thái tích cực, trang trọng; khi dùng mỉa mai thì thường có “nhưng…” đi sau (như bài khoá: 即便是功成名就……也要面临……).",
+   "rule": "① A 终于<strong style=\"color:var(--sky-d)\">功成名就</strong>　② <strong style=\"color:var(--sky-d)\">功成名就</strong>的 + N　③ 可谓<strong style=\"color:var(--sky-d)\">功成名就</strong>",
+   "examples": [
+    {
+     "zh": "即便是功成名就、自认为正值“黄金年龄”的女演员、女歌手，也要面临“没有戏演”、需要转型的职场窘境。",
+     "py": "Jíbiàn shì gōngchéng míngjiù, zì rènwéi zhèng zhí “huángjīn niánlíng” de nǚ yǎnyuán, nǚ gēshǒu, yě yào miànlín “méiyǒu xì yǎn”, xūyào zhuǎnxíng de zhíchǎng jiǒngjìng.",
+     "vn": "Ngay cả những nữ diễn viên, nữ ca sĩ đã công thành danh toại, tự cho mình đang ở “độ tuổi vàng”, cũng phải đối mặt với cảnh khốn đốn “không có vai để đóng”, buộc phải chuyển hướng."
+    },
+    {
+     "zh": "他苦干了几十年，终于功成名就。",
+     "py": "Tā kǔgàn le jǐshí nián, zhōngyú gōngchéng míngjiù.",
+     "vn": "Anh ấy làm lụng vất vả mấy chục năm, cuối cùng cũng công thành danh toại."
+    },
+    {
+     "zh": "他是位出色的运动员，一举夺得世界冠军，可谓功成名就。",
+     "py": "Tā shì wèi chūsè de yùndòngyuán, yìjǔ duódé shìjiè guànjūn, kěwèi gōngchéng míngjiù.",
+     "vn": "Anh ấy là một vận động viên xuất sắc, một lần đã giành chức vô địch thế giới, có thể nói là công thành danh toại."
+    },
+    {
+     "zh": "功成名就之余，她仍然坚持每年回母校给学生上课。",
+     "py": "Gōngchéng míngjiù zhīyú, tā réngrán jiānchí měinián huí mǔxiào gěi xuésheng shàngkè.",
+     "vn": "Bên cạnh danh vọng sự nghiệp, chị ấy vẫn duy trì mỗi năm về trường cũ dạy học sinh. (Ôn 之余 — 顶石 Bài 9)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他很功成名就。",
+     "why": "Thành ngữ đã trọn nghĩa, không thêm 很.",
+     "right": "他已经功成名就了。"
+    },
+    {
+     "wrong": "他功成名就了一家公司。",
+     "why": "功成名就 là cụm nội động, không mang tân ngữ.",
+     "right": "他创办了一家公司，终于功成名就。"
+    }
+   ]
+  },
+  {
+   "point": "乘风破浪",
+   "explain": "Thành ngữ (chéngfēng-pòlàng), từ mở rộng *. Sách: 船只乘着风势破浪前进。比喻排除困难，奋勇前进 — thuyền thuận theo sức gió rẽ sóng tiến lên; ví vượt qua khó khăn, hăng hái tiến về phía trước. Nguồn từ 《宋书》 “愿乘长风破万里浪”. Hay dùng trong lời chúc (愿您……乘风破浪), làm vị ngữ, định ngữ (乘风破浪的勇气). Tên show 《乘风破浪的姐姐》 dùng chính thành ngữ này; tên bài đặt câu hỏi “如何乘风破浪？” và đoạn kết đối lập 乘风破浪 (thong dong tiến lên) với 披荆斩棘 (chật vật mở đường). Tiếng Việt: “cưỡi gió đạp sóng, đạp gió rẽ sóng, vượt sóng ra khơi”.",
+   "rule": "① 在……上 + <strong style=\"color:var(--sky-d)\">乘风破浪</strong>　② 愿 / 祝 + 您 + <strong style=\"color:var(--sky-d)\">乘风破浪</strong>　③ <strong style=\"color:var(--sky-d)\">乘风破浪</strong>的 + 勇气 / 精神",
+   "examples": [
+    {
+     "zh": "而这些“30+”姐姐们的遭遇，正是无数在职场拼搏的中国女性的缩影。女性想要在职场上乘风破浪，绝非轻而易举。",
+     "py": "Ér zhèxiē “30+” jiějiemen de zāoyù, zhèng shì wúshù zài zhíchǎng pīnbó de Zhōngguó nǚxìng de suōyǐng. Nǚxìng xiǎng yào zài zhíchǎng shàng chéngfēng pòlàng, juéfēi qīng'ér yìjǔ.",
+     "vn": "Mà những gì các “chị đẹp 30+” này gặp phải chính là hình ảnh thu nhỏ của vô số phụ nữ Trung Quốc dốc sức nơi công sở. Phụ nữ muốn “đạp gió rẽ sóng” trong công việc tuyệt nhiên không phải chuyện dễ dàng."
+    },
+    {
+     "zh": "愿您毕业后乘风破浪，干出一番事业，对社会有所贡献。",
+     "py": "Yuàn nín bìyè hòu chéngfēng pòlàng, gànchū yì fān shìyè, duì shèhuì yǒusuǒ gòngxiàn.",
+     "vn": "Chúc bạn sau khi tốt nghiệp sẽ đạp gió rẽ sóng, làm nên sự nghiệp, có đóng góp cho xã hội."
+    },
+    {
+     "zh": "只要拿出“乘风破浪”的勇气，梦想就一定会实现。",
+     "py": "Zhǐyào náchū “chéngfēng pòlàng” de yǒngqì, mèngxiǎng jiù yídìng huì shíxiàn.",
+     "vn": "Chỉ cần lấy ra dũng khí “cưỡi gió đạp sóng”, ước mơ nhất định sẽ thành hiện thực."
+    },
+    {
+     "zh": "乍一看她在职场上乘风破浪，实则每一步都走得小心翼翼。",
+     "py": "Zhà yí kàn tā zài zhíchǎng shàng chéngfēng pòlàng, shízé měi yí bù dōu zǒu de xiǎoxīnyìyì.",
+     "vn": "Mới nhìn thì chị ấy như đang đạp gió rẽ sóng trên đường sự nghiệp, thực ra bước nào cũng đi thận trọng từng li. (Ôn 乍一看……实则 — 顶石 Bài 15, 小心翼翼 — 顶石 Bài 10)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他很乘风破浪地完成了任务。",
+     "why": "Thành ngữ không thêm 很 và ít dùng làm trạng ngữ với 地 kiểu này; nói 顺利地 / 出色地 hoặc dùng làm vị ngữ.",
+     "right": "他在新岗位上乘风破浪，出色地完成了任务。"
+    },
+    {
+     "wrong": "我今天乘风破浪地睡了个懒觉。",
+     "why": "乘风破浪 chỉ khí thế vượt khó tiến lên, không hợp với việc thư giãn.",
+     "right": "我今天美美地睡了个懒觉。"
+    }
+   ]
+  },
+  {
+   "point": "轻而易举",
+   "explain": "Thành ngữ (qīng'ér-yìjǔ). 轻 = nhẹ; 易 = dễ; 举 = nhấc lên. Sách: 事情容易做，不费力气 — việc dễ làm, không tốn sức. Làm vị ngữ (这不是轻而易举的), định ngữ (轻而易举的事), trạng ngữ (轻而易举地 + V). Rất hay đi với phủ định nhấn mạnh: 绝非 / 绝不是 / 并不是 + 轻而易举 (的事) — đúng như bài khoá. Đã gặp ở 顶石 Bài 8 trong lời giải nghĩa 一蹴而就. Tiếng Việt: “dễ như trở bàn tay, dễ như bỡn, nhẹ như không”. Phân biệt 一蹴而就 (làm một lần là xong — nhấn thời gian ngắn) và 轻而易举 (nhấn không tốn sức).",
+   "rule": "① 绝非 / 并不是 + <strong style=\"color:var(--sky-d)\">轻而易举</strong>（的事）　② <strong style=\"color:var(--sky-d)\">轻而易举</strong>地 + V",
+   "examples": [
+    {
+     "zh": "女性想要在职场上乘风破浪，绝非轻而易举。",
+     "py": "Nǚxìng xiǎng yào zài zhíchǎng shàng chéngfēng pòlàng, juéfēi qīng'ér yìjǔ.",
+     "vn": "Phụ nữ muốn “đạp gió rẽ sóng” trong công việc tuyệt đối không phải chuyện dễ như trở bàn tay."
+    },
+    {
+     "zh": "自古以来，要想成就一番大事业，绝不是轻而易举的事。",
+     "py": "Zìgǔ yǐlái, yào xiǎng chéngjiù yì fān dà shìyè, jué bú shì qīng'ér yìjǔ de shì.",
+     "vn": "Từ xưa đến nay, muốn làm nên một sự nghiệp lớn tuyệt nhiên không phải chuyện dễ dàng."
+    },
+    {
+     "zh": "他真是个大力士，轻而易举地搬走了一块巨大的石头。",
+     "py": "Tā zhēnshì gè dàlìshì, qīng'ér yìjǔ de bānzǒu le yí kuài jùdà de shítou.",
+     "vn": "Anh ấy đúng là lực sĩ, nhẹ như không đã bê đi một tảng đá khổng lồ."
+    },
+    {
+     "zh": "语言学习终究不是轻而易举的事，只能循序渐进。",
+     "py": "Yǔyán xuéxí zhōngjiū bú shì qīng'ér yìjǔ de shì, zhǐnéng xúnxù jiànjìn.",
+     "vn": "Học ngoại ngữ suy cho cùng không phải việc dễ dàng, chỉ có thể tiến từng bước. (Ôn 终究 — 顶石 Bài 8, 循序渐进 — 顶石 Bài 8)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "这道题很轻而易举。",
+     "why": "Thành ngữ không thêm 很; dùng 是……的 hoặc làm trạng ngữ.",
+     "right": "这道题我轻而易举地就做出来了。"
+    },
+    {
+     "wrong": "他轻而易举地失败了。",
+     "why": "轻而易举 chỉ việc làm được dễ dàng (thành công), không đi với 失败.",
+     "right": "他轻而易举地赢了比赛。"
+    }
+   ]
+  },
+  {
+   "point": "腹背受敌",
+   "explain": "Thành ngữ (fùbèi-shòudí), từ mở rộng *. Sách: 腹：指前面；背：指后面。前后受到敌人的夹攻 — 腹 (bụng) chỉ phía trước, 背 (lưng) chỉ phía sau: bị kẻ thù đánh kẹp cả trước lẫn sau. Nghĩa bóng: bị sức ép, khó khăn dồn tới từ hai phía cùng lúc. Tiêu đề đoạn 1 của bài: 职场女性“腹背受敌” — phụ nữ bị kẹp giữa sức ép công việc và gia đình. Tiếng Việt có thành ngữ Hán Việt y hệt nghĩa: “lưỡng đầu thọ địch” (hoặc “trong đánh ra, ngoài đánh vào”). Thường làm vị ngữ: 已经腹背受敌, 陷入腹背受敌的境地.",
+   "rule": "① A + （已经 / 陷入）<strong style=\"color:var(--sky-d)\">腹背受敌</strong>（的境地）　② 前有……，后有……，<strong style=\"color:var(--sky-d)\">腹背受敌</strong>",
+   "examples": [
+    {
+     "zh": "中国女性“腹背受敌”。",
+     "py": "Zhōngguó nǚxìng “fùbèi shòudí”.",
+     "vn": "Phụ nữ Trung Quốc “lưỡng đầu thọ địch”. (Tiêu đề trong bài khoá là 职场女性“腹背受敌”.)"
+    },
+    {
+     "zh": "前有围堵，后有追兵，我们已经腹背受敌，该如何是好？",
+     "py": "Qián yǒu wéidǔ, hòu yǒu zhuībīng, wǒmen yǐjīng fùbèi shòudí, gāi rúhé shì hǎo?",
+     "vn": "Phía trước bị chặn, phía sau có truy binh, chúng ta đã lưỡng đầu thọ địch rồi, phải làm sao bây giờ?"
+    },
+    {
+     "zh": "他被人围攻，腹背受敌，难以脱身。",
+     "py": "Tā bèi rén wéigōng, fùbèi shòudí, nányǐ tuōshēn.",
+     "vn": "Anh ta bị vây đánh, trước sau đều có địch, khó lòng thoát thân."
+    },
+    {
+     "zh": "上有老、下有小，又赶上公司裁员，人到中年的他可谓腹背受敌。",
+     "py": "Shàng yǒu lǎo, xià yǒu xiǎo, yòu gǎnshang gōngsī cáiyuán, rén dào zhōngnián de tā kěwèi fùbèi shòudí.",
+     "vn": "Trên có già, dưới có trẻ, lại đúng lúc công ty cắt giảm nhân sự — anh ấy ở tuổi trung niên quả là lưỡng đầu thọ địch. (Ôn 可谓 — 顶石 Bài 3)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他腹背受敌了一个对手。",
+     "why": "Thành ngữ nội động, không mang tân ngữ.",
+     "right": "他被两个对手前后夹击，腹背受敌。"
+    },
+    {
+     "wrong": "我今天只有一门考试，真是腹背受敌。",
+     "why": "腹背受敌 phải có sức ép từ HAI phía trở lên; một kỳ thi thì không hợp.",
+     "right": "我今天上午考试，下午还要交论文，真是腹背受敌。"
+    }
+   ]
+  },
+  {
+   "point": "远近闻名",
+   "explain": "Thành ngữ (yuǎnjìn-wénmíng). Sách: 无论是远处还是近处都听过这个名字，形容很有名 — dù ở xa hay ở gần đều đã nghe tên, ý là rất nổi tiếng. 闻名 = nghe danh, nổi tiếng. Làm vị ngữ (……远近闻名), định ngữ (远近闻名的 + N), hay đi với 以……远近闻名 (nổi tiếng gần xa nhờ …). Tiếng Việt: “nổi tiếng gần xa, tiếng lành đồn xa”. Gần nghĩa: 闻名遐迩 (văn hơn), 家喻户晓 (nhà nhà đều biết — mức độ phổ biến rộng hơn). Thường dùng cho địa phương, sản vật, con người có tiếng (khen); có thể dùng trung tính (远近闻名的有钱人).",
+   "rule": "① A + <strong style=\"color:var(--sky-d)\">远近闻名</strong>　② <strong style=\"color:var(--sky-d)\">远近闻名</strong>的 + N　③ 以 + 特点 + <strong style=\"color:var(--sky-d)\">远近闻名</strong>",
+   "examples": [
+    {
+     "zh": "中国人的勤劳远近闻名，中国女性的劳动参与率在全球位居前列。",
+     "py": "Zhōngguórén de qínláo yuǎnjìn wénmíng, Zhōngguó nǚxìng de láodòng cānyùlǜ zài quánqiú wèijū qiánliè.",
+     "vn": "Sự cần cù của người Trung Quốc nổi tiếng gần xa; tỉ lệ tham gia lao động của phụ nữ Trung Quốc thuộc nhóm dẫn đầu thế giới."
+    },
+    {
+     "zh": "他买体彩中了头奖，一夜暴富，成了远近闻名的有钱人。",
+     "py": "Tā mǎi tǐcǎi zhōng le tóujiǎng, yíyè bàofù, chéng le yuǎnjìn wénmíng de yǒuqián rén.",
+     "vn": "Anh ta mua xổ số thể thao trúng giải đặc biệt, giàu lên sau một đêm, thành người giàu có tiếng khắp vùng."
+    },
+    {
+     "zh": "以前，我的家乡没通水、没通电，而如今已发展成远近闻名的富裕村了。",
+     "py": "Yǐqián, wǒ de jiāxiāng méi tōng shuǐ, méi tōng diàn, ér rújīn yǐ fāzhǎn chéng yuǎnjìn wénmíng de fùyù cūn le.",
+     "vn": "Trước đây quê tôi chưa có nước máy, chưa có điện, mà nay đã phát triển thành ngôi làng giàu có nổi tiếng gần xa."
+    },
+    {
+     "zh": "这家小面馆的牛肉面远近闻名，起初只是夫妻俩在路边摆的一个小摊。",
+     "py": "Zhè jiā xiǎo miànguǎn de niúròumiàn yuǎnjìn wénmíng, qǐchū zhǐshì fūqī liǎ zài lùbiān bǎi de yí gè xiǎo tān.",
+     "vn": "Món mì bò của quán nhỏ này nổi tiếng gần xa; ban đầu nó chỉ là một sạp nhỏ bên đường do hai vợ chồng bày ra. (Ôn 起初 — 顶石 Bài 12)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "这个地方很远近闻名。",
+     "why": "Không thêm 很 trước thành ngữ.",
+     "right": "这个地方远近闻名。"
+    },
+    {
+     "wrong": "他远近闻名了这个小镇。",
+     "why": "远近闻名 không mang tân ngữ; muốn nói “làm cho … nổi tiếng” dùng 让……远近闻名.",
+     "right": "他让这个小镇远近闻名。"
+    }
+   ]
+  },
+  {
+   "point": "位居前列",
+   "explain": "Thành ngữ / cụm cố định (wèijū-qiánliè), từ mở rộng *. Sách: 位次居于最前面一列，比喻处于带头或领先的地位 — vị trí ở hàng đầu tiên; ví ở địa vị dẫn đầu, đi trước. 位 = vị trí; 居 = ở; 前列 = hàng đầu. Văn báo chí, thống kê: 在全球 / 全国 / 同行业 + 位居前列. Gần nghĩa: 名列前茅 (đứng đầu danh sách — hay dùng cho thành tích học tập, thi đấu), 遥遥领先 (dẫn xa — mức độ mạnh hơn), 居……之首 (đứng đầu, số 1). Tiếng Việt: “đứng trong nhóm dẫn đầu, thuộc tốp đầu”.",
+   "rule": "A + 在 + phạm vi + <strong style=\"color:var(--sky-d)\">位居前列</strong> / 位居 + phạm vi + 前列",
+   "examples": [
+    {
+     "zh": "中国人的勤劳远近闻名，中国女性的劳动参与率在全球位居前列。",
+     "py": "Zhōngguórén de qínláo yuǎnjìn wénmíng, Zhōngguó nǚxìng de láodòng cānyùlǜ zài quánqiú wèijū qiánliè.",
+     "vn": "Sự cần cù của người Trung Quốc nổi tiếng gần xa; tỉ lệ tham gia lao động của phụ nữ Trung Quốc thuộc tốp đầu thế giới."
+    },
+    {
+     "zh": "本季度，该省份的GDP增速在全国范围内位居前列。",
+     "py": "Běn jìdù, gāi shěngfèn de GDP zēngsù zài quánguó fànwéi nèi wèijū qiánliè.",
+     "vn": "Quý này, tốc độ tăng trưởng GDP của tỉnh đó thuộc nhóm dẫn đầu cả nước."
+    },
+    {
+     "zh": "调查显示，芝加哥的巧克力和可乐消费量居各城市之首，其能量饮品及咖啡的消费量也位居全美前列。",
+     "py": "Diàochá xiǎnshì, Zhījiāgē de qiǎokèlì hé kělè xiāofèiliàng jū gè chéngshì zhī shǒu, qí néngliàng yǐnpǐn jí kāfēi de xiāofèiliàng yě wèijū quán Měi qiánliè.",
+     "vn": "Khảo sát cho thấy lượng tiêu thụ sô-cô-la và cô-ca của Chicago đứng đầu các thành phố, lượng tiêu thụ nước tăng lực và cà phê cũng thuộc tốp đầu nước Mỹ."
+    },
+    {
+     "zh": "近年来，越南的咖啡出口量在世界上一直位居前列，这得益于当地适宜的气候。",
+     "py": "Jìnnián lái, Yuènán de kāfēi chūkǒuliàng zài shìjiè shàng yìzhí wèijū qiánliè, zhè déyìyú dāngdì shìyí de qìhòu.",
+     "vn": "Những năm gần đây, sản lượng xuất khẩu cà phê của Việt Nam luôn thuộc tốp đầu thế giới, điều này nhờ vào khí hậu thích hợp của địa phương. (Ôn 得益于 — 顶石 Bài 5)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他的成绩很位居前列。",
+     "why": "Không thêm 很; 位居前列 tự đã là vị ngữ.",
+     "right": "他的成绩在全班位居前列。"
+    },
+    {
+     "wrong": "这家公司位居前列了第一名。",
+     "why": "位居前列 = thuộc nhóm dẫn đầu, không cụ thể thứ hạng; muốn nói hạng nhất dùng 位居第一 / 居……之首.",
+     "right": "这家公司位居全国第一。"
+    }
+   ]
+  },
+  {
+   "point": "遥遥领先",
+   "explain": "Thành ngữ (yáoyáo-lǐngxiān), từ mở rộng *. Sách: 远远地走在最前面 — đi trước rất xa. 遥遥 = xa xôi; 领先 = dẫn trước. Làm vị ngữ (依旧遥遥领先), hay có phạm vi đi trước (在世界范围内 / 在比赛中 / 一路). Mạnh hơn 位居前列 (chỉ “thuộc tốp đầu”) — 遥遥领先 là dẫn đầu và BỎ XA phía sau. Em đã gặp 遥遥领先 trong một câu 趁热打铁 của 顶石 Bài 3 (một lựa chọn trong bài chọn từ). Tiếng Việt: “dẫn trước rất xa, bỏ xa, vượt trội”. Có thể nói 在……方面遥遥领先 / 遥遥领先于 + đối thủ.",
+   "rule": "① A + （在……）<strong style=\"color:var(--sky-d)\">遥遥领先</strong>　② A + <strong style=\"color:var(--sky-d)\">遥遥领先</strong>于 + B",
+   "examples": [
+    {
+     "zh": "虽然中国女性的劳动参与率在不断下降，但在世界范围内依旧遥遥领先。",
+     "py": "Suīrán Zhōngguó nǚxìng de láodòng cānyùlǜ zài búduàn xiàjiàng, dàn zài shìjiè fànwéi nèi yījiù yáoyáo lǐngxiān.",
+     "vn": "Tuy tỉ lệ tham gia lao động của phụ nữ Trung Quốc không ngừng giảm, nhưng trên phạm vi thế giới vẫn bỏ xa phần lớn các nước."
+    },
+    {
+     "zh": "我们的队员在比赛中竭尽全力，一路遥遥领先，终于捧上了冠军的奖杯。",
+     "py": "Wǒmen de duìyuán zài bǐsài zhōng jiéjìn quánlì, yílù yáoyáo lǐngxiān, zhōngyú pěngshang le guànjūn de jiǎngbēi.",
+     "vn": "Các cầu thủ của chúng ta dốc hết sức trong trận đấu, dẫn xa suốt chặng, cuối cùng đã nâng cúp vô địch."
+    },
+    {
+     "zh": "他不愧是我们团队中最有能力的人，这个月的销售业绩遥遥领先。",
+     "py": "Tā búkuì shì wǒmen tuánduì zhōng zuì yǒu nénglì de rén, zhège yuè de xiāoshòu yèjì yáoyáo lǐngxiān.",
+     "vn": "Anh ấy không hổ là người giỏi nhất nhóm chúng tôi, doanh số tháng này bỏ xa mọi người."
+    },
+    {
+     "zh": "这家公司在技术上曾一度遥遥领先，后来因为不重视创新被对手超过了。",
+     "py": "Zhè jiā gōngsī zài jìshù shàng céng yídù yáoyáo lǐngxiān, hòulái yīnwèi bú zhòngshì chuàngxīn bèi duìshǒu chāoguò le.",
+     "vn": "Công ty này từng có một thời dẫn xa về công nghệ, về sau vì không coi trọng đổi mới mà bị đối thủ vượt mặt. (Ôn 一度 — 顶石 Bài 5)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他的成绩遥遥领先第一名。",
+     "why": "Muốn mang đối tượng bị bỏ xa phải dùng 遥遥领先于 + B; và không nói “dẫn xa hạng nhất” khi chính mình là hạng nhất.",
+     "right": "他的成绩遥遥领先于其他同学。"
+    },
+    {
+     "wrong": "两队比分是三比二，红队遥遥领先。",
+     "why": "Chỉ hơn 1 bàn thì không phải “dẫn rất xa”; dùng 暂时领先.",
+     "right": "两队比分是三比二，红队暂时领先。"
+    }
+   ]
+  },
+  {
+   "point": "分身乏术",
+   "explain": "Thành ngữ (fēnshēn-fáshù), từ mở rộng *. 分身 = phân thân (chia mình ra nhiều nơi); 乏术 = không có cách (乏 = thiếu; 术 = phép, cách). Sách: 表示很忙，不能同时去做不同的事 — rất bận, không thể cùng lúc làm nhiều việc khác nhau. Làm vị ngữ (让……分身乏术, 已是分身乏术) hoặc trạng thái (分身乏术，难以……). Tiếng Việt: “không thể phân thân, không có ba đầu sáu tay, lo không xuể”. Gần nghĩa: 忙不过来 (khẩu ngữ), 焦头烂额 (thành ngữ 17 — nhấn rối loạn, mệt mỏi), 力不从心 (顶石 Bài 5 — nhấn sức không theo kịp ý).",
+   "rule": "① ……让 + 人 + <strong style=\"color:var(--sky-d)\">分身乏术</strong>　② 人 + （已是 / 实在）<strong style=\"color:var(--sky-d)\">分身乏术</strong>",
+   "examples": [
+    {
+     "zh": "而家庭与工作这对难以调和的矛盾，着实让不少职场女性分身乏术。",
+     "py": "Ér jiātíng yǔ gōngzuò zhè duì nányǐ tiáohé de máodùn, zhuóshí ràng bùshǎo zhíchǎng nǚxìng fēnshēn fáshù.",
+     "vn": "Còn cặp mâu thuẫn khó dung hoà giữa gia đình và công việc thực sự khiến không ít phụ nữ đi làm không thể phân thân cho xuể."
+    },
+    {
+     "zh": "对于双职工家长来说，家里上小学的孩子下午放学时，他们还正在单位里忙活着，“分身乏术”难以接管孩子。",
+     "py": "Duìyú shuāngzhígōng jiāzhǎng láishuō, jiāli shàng xiǎoxué de háizi xiàwǔ fàngxué shí, tāmen hái zhèngzài dānwèi lǐ mánghuo zhe, “fēnshēn fáshù” nányǐ jiēguǎn háizi.",
+     "vn": "Với những phụ huynh cả hai vợ chồng cùng đi làm, khi đứa con học tiểu học tan trường buổi chiều thì họ vẫn đang bận bịu ở cơ quan, “không thể phân thân” nên khó mà đón con."
+    },
+    {
+     "zh": "为了能兼顾功课和社团活动，现在的我已是分身乏术了。",
+     "py": "Wèile néng jiāngù gōngkè hé shètuán huódòng, xiànzài de wǒ yǐ shì fēnshēn fáshù le.",
+     "vn": "Để vừa lo bài vở vừa lo hoạt động câu lạc bộ, giờ tôi đã chẳng thể phân thân nổi nữa."
+    },
+    {
+     "zh": "年底各种总结和报表一齐压过来，财务部的同事个个分身乏术，连午饭都顾不上吃，更谈不上休息了。",
+     "py": "Niándǐ gè zhǒng zǒngjié hé bàobiǎo yìqí yā guòlai, cáiwùbù de tóngshì gègè fēnshēn fáshù, lián wǔfàn dōu gù bu shàng chī, gèng tán bu shàng xiūxi le.",
+     "vn": "Cuối năm đủ loại báo cáo tổng kết dồn lại một lúc, đồng nghiệp phòng tài chính ai cũng không phân thân nổi, đến cơm trưa còn chẳng kịp ăn, nói gì đến nghỉ ngơi. (Kết hợp 谈不上 của bài)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我分身乏术这么多工作。",
+     "why": "Thành ngữ không mang tân ngữ; nguyên nhân đặt làm chủ ngữ với 让.",
+     "right": "这么多工作让我分身乏术。"
+    },
+    {
+     "wrong": "周末没什么事，我分身乏术。",
+     "why": "Mâu thuẫn nghĩa: rảnh rỗi thì không thể “không phân thân nổi”.",
+     "right": "周末没什么事，我很清闲。"
+    }
+   ]
+  },
+  {
+   "point": "家常便饭",
+   "explain": "Thành ngữ (jiācháng-biànfàn), từ mở rộng *. Nghĩa đen: cơm nhà thường ngày. Sách: 比喻经常发生的、极普通的事 — ví việc xảy ra thường xuyên, hết sức bình thường. Thường làm tân ngữ sau 是: ……是家常便饭; hay có ngoặc kép khi dùng hơi mỉa mai (受伤是武打演员的“家常便饭”). Tiếng Việt có cách nói gần y hệt: “chuyện cơm bữa”. Gần nghĩa: 司空见惯 (thành ngữ 14 — nhấn “quen mắt, chẳng ai thấy lạ”), 屡见不鲜. 家常便饭 nhấn TẦN SUẤT (rất thường xuyên) với chính người đó. Chú ý: 家常菜 = món ăn thường ngày (nghĩa đen), là bẫy trong 趁热打铁 二 (家常炒菜 là đáp án nhiễu).",
+   "rule": "A（对……来说）是 + （……的）<strong style=\"color:var(--sky-d)\">家常便饭</strong>",
+   "examples": [
+    {
+     "zh": "对许多职业女性来说，被追问到“如何平衡家庭和事业”这一问题是家常便饭。",
+     "py": "Duì xǔduō zhíyè nǚxìng láishuō, bèi zhuīwèn dào “rúhé pínghéng jiātíng hé shìyè” zhè yí wèntí shì jiācháng biànfàn.",
+     "vn": "Với nhiều phụ nữ đi làm, bị gặng hỏi câu “cân bằng gia đình và sự nghiệp thế nào” là chuyện cơm bữa."
+    },
+    {
+     "zh": "他工作太忙了，加班熬夜是家常便饭。",
+     "py": "Tā gōngzuò tài máng le, jiābān áoyè shì jiācháng biànfàn.",
+     "vn": "Anh ấy bận quá, tăng ca thức đêm là chuyện cơm bữa."
+    },
+    {
+     "zh": "受伤是武打演员的“家常便饭”。",
+     "py": "Shòushāng shì wǔdǎ yǎnyuán de “jiācháng biànfàn”.",
+     "vn": "Bị thương là “chuyện cơm bữa” của diễn viên võ thuật."
+    },
+    {
+     "zh": "对外卖小哥来说，风里来雨里去是家常便饭，何况还要随时应对顾客的催单。",
+     "py": "Duì wàimài xiǎogē láishuō, fēng lǐ lái yǔ lǐ qù shì jiācháng biànfàn, hékuàng hái yào suíshí yìngduì gùkè de cuīdān.",
+     "vn": "Với các anh giao đồ ăn, dầm mưa dãi gió là chuyện cơm bữa, huống hồ còn phải ứng phó với khách hối đơn bất cứ lúc nào. (Ôn 何况 — 顶石 Bài 12)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我们今天晚上吃家常便饭的牛排。",
+     "why": "Dùng nghĩa bóng sai chỗ; nghĩa đen “món ăn thường ngày” nói 家常菜.",
+     "right": "我们今天晚上就吃几个家常菜。"
+    },
+    {
+     "wrong": "他一年才出一次国，出国对他来说是家常便饭。",
+     "why": "Mâu thuẫn tần suất: một năm một lần thì không phải “chuyện cơm bữa”.",
+     "right": "他一个月要出好几次国，出国对他来说是家常便饭。"
+    }
+   ]
+  },
+  {
+   "point": "刨根问底",
+   "explain": "Thành ngữ (páogēn-wèndǐ), từ mở rộng *. 刨 (páo) = đào, bới; 根 = rễ; 底 = đáy. Sách: 追究底细 — truy cứu đến tận ngọn ngành. Dùng làm vị ngữ (我们一定要刨根问底), định ngữ (刨根问底的精神), và trong bài khoá dùng ở thể bị động: 被刨根问底 + nội dung bị hỏi. Sắc thái hai mặt: tích cực khi nói tinh thần học hỏi, nghiên cứu (刨根问底搞清楚); tiêu cực khi là tò mò soi mói chuyện riêng của người khác (như nhà tuyển dụng gặng hỏi chuyện yêu đương, kết hôn). Tiếng Việt: “hỏi cặn kẽ đến tận gốc, truy đến tận cùng, hỏi cho ra ngọn ngành”. Chú ý: 刨 ở đây đọc páo (đào, bới) — khác bào trong 刨子 (cái bào gỗ, đọc bào).",
+   "rule": "① 对……<strong style=\"color:var(--sky-d)\">刨根问底</strong>　② 被<strong style=\"color:var(--sky-d)\">刨根问底</strong> + nội dung bị hỏi　③ <strong style=\"color:var(--sky-d)\">刨根问底</strong> + 搞清楚",
+   "examples": [
+    {
+     "zh": "当职业发展撞上适婚年龄，是否生育就成了无法回避的问题，未婚的女性求职者也会被刨根问底“是否有男朋友”。",
+     "py": "Dāng zhíyè fāzhǎn zhuàngshang shìhūn niánlíng, shìfǒu shēngyù jiù chéng le wúfǎ huíbì de wèntí, wèihūn de nǚxìng qiúzhízhě yě huì bèi páogēn wèndǐ “shìfǒu yǒu nánpéngyou”.",
+     "vn": "Khi phát triển nghề nghiệp va phải tuổi lập gia đình, có sinh con hay không trở thành câu hỏi không thể né tránh; nữ ứng viên chưa kết hôn cũng bị gặng hỏi đến tận gốc “có bạn trai chưa”."
+    },
+    {
+     "zh": "对于不懂的问题，我们一定要刨根问底搞清楚。",
+     "py": "Duìyú bù dǒng de wèntí, wǒmen yídìng yào páogēn wèndǐ gǎo qīngchu.",
+     "vn": "Với những vấn đề chưa hiểu, chúng ta nhất định phải truy đến tận gốc cho rõ ràng."
+    },
+    {
+     "zh": "大自然的许多奥秘，刨根问底，恐怕谁也解释不清。",
+     "py": "Dàzìrán de xǔduō àomì, páogēn wèndǐ, kǒngpà shuí yě jiěshì bu qīng.",
+     "vn": "Rất nhiều bí ẩn của thiên nhiên, nếu truy đến cùng, e rằng chẳng ai giải thích nổi."
+    },
+    {
+     "zh": "孩子对什么都好奇，凡事都爱刨根问底，父母不妨耐心地陪他一起找答案。",
+     "py": "Háizi duì shénme dōu hàoqí, fánshì dōu ài páogēn wèndǐ, fùmǔ bùfáng nàixīn de péi tā yìqǐ zhǎo dá'àn.",
+     "vn": "Trẻ con cái gì cũng tò mò, việc gì cũng thích hỏi đến tận gốc, cha mẹ chẳng ngại gì mà không kiên nhẫn cùng con tìm câu trả lời. (Ôn 不妨 — 顶石 Bài 2; 凡事 — điểm 4)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他很刨根问底我的隐私。",
+     "why": "Không thêm 很; và thành ngữ không mang tân ngữ trực tiếp — dùng 对……刨根问底.",
+     "right": "他对我的隐私刨根问底。"
+    },
+    {
+     "wrong": "这个问题很简单，你就刨根问底地看一眼吧。",
+     "why": "Mâu thuẫn: “liếc qua một cái” trái với “truy đến tận gốc”.",
+     "right": "这个问题很复杂，我们得刨根问底，彻底搞清楚。"
+    }
+   ]
+  },
+  {
+   "point": "雪上加霜",
+   "explain": "Thành ngữ (xuěshàng-jiāshuāng). Nghĩa đen: trên tuyết lại thêm sương giá. Sách: 接连遭受灾难，损害愈加严重 — liên tiếp gặp tai hoạ, thiệt hại càng thêm nặng. Làm vị ngữ (……雪上加霜), tân ngữ (无疑是雪上加霜 / 无异于雪上加霜), hoặc kết quả sau 使 / 让 (使得……雪上加霜 — đúng như bài khoá). Tiếng Việt: “họa vô đơn chí”, “đã khó lại càng thêm khó”. Đừng nhầm với 火上浇油 (đổ thêm dầu vào lửa — làm mâu thuẫn căng thêm). Trái nghĩa: 雪中送炭 (giúp người lúc hoạn nạn), 锦上添花 (thêm hoa trên gấm — tốt lại thêm tốt).",
+   "rule": "① A 使 / 让 + B + <strong style=\"color:var(--sky-d)\">雪上加霜</strong>　② ……，无疑是 / 无异于 + <strong style=\"color:var(--sky-d)\">雪上加霜</strong>",
+   "examples": [
+    {
+     "zh": "除此之外，用人单位招聘时限制性别，使得女性在职场应聘中雪上加霜。",
+     "py": "Chú cǐ zhīwài, yòngrén dānwèi zhāopìn shí xiànzhì xìngbié, shǐde nǚxìng zài zhíchǎng yìngpìn zhōng xuěshàng jiāshuāng.",
+     "vn": "Ngoài ra, việc đơn vị tuyển dụng giới hạn giới tính khi tuyển người khiến phụ nữ đi ứng tuyển đã khó lại càng thêm khó."
+    },
+    {
+     "zh": "今年收成本来就不好，又遇到蝗灾，这无疑是雪上加霜。",
+     "py": "Jīnnián shōucheng běnlái jiù bù hǎo, yòu yùdào huángzāi, zhè wúyí shì xuěshàng jiāshuāng.",
+     "vn": "Năm nay mùa màng vốn đã kém, lại gặp nạn châu chấu, đúng là họa vô đơn chí."
+    },
+    {
+     "zh": "丈夫失业在家，加上庞大的医疗费负担，使这个家庭的经济雪上加霜，亟须外界伸出援手。",
+     "py": "Zhàngfu shīyè zài jiā, jiāshang pángdà de yīliáofèi fùdān, shǐ zhège jiātíng de jīngjì xuěshàng jiāshuāng, jíxū wàijiè shēnchū yuánshǒu.",
+     "vn": "Chồng thất nghiệp ở nhà, cộng thêm gánh nặng viện phí khổng lồ, khiến kinh tế gia đình này đã khó càng thêm khó, rất cần bên ngoài chìa tay giúp đỡ."
+    },
+    {
+     "zh": "公司本来就面临资金困难，偏偏这时候几位骨干又辞职了，真是雪上加霜。",
+     "py": "Gōngsī běnlái jiù miànlín zījīn kùnnan, piānpiān zhè shíhou jǐ wèi gǔgàn yòu cízhí le, zhēnshì xuěshàng jiāshuāng.",
+     "vn": "Công ty vốn đã gặp khó về vốn, vậy mà đúng lúc này mấy nhân viên chủ chốt lại nghỉ việc, đúng là họa vô đơn chí. (Ôn 偏偏 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他考上了大学，又中了奖，真是雪上加霜。",
+     "why": "雪上加霜 chỉ chuyện xấu chồng chuyện xấu; tốt lại thêm tốt phải dùng 锦上添花 / 双喜临门.",
+     "right": "他考上了大学，又中了奖，真是双喜临门。"
+    },
+    {
+     "wrong": "我雪上加霜了他的困难。",
+     "why": "Không mang tân ngữ; dùng 使……雪上加霜 hoặc 让……的处境雪上加霜.",
+     "right": "我的离开让他的处境雪上加霜。"
+    }
+   ]
+  },
+  {
+   "point": "司空见惯",
+   "explain": "Thành ngữ (sīkōng-jiànguàn). Sách: 司空：古代官名。指某事常见，不足为奇 — 司空 là tên một chức quan thời xưa; ý: việc gì đó thường thấy, chẳng có gì lạ. Điển cố đời Đường: một vị quan 司空 mời nhà thơ Lưu Vũ Tích (刘禹锡) dự tiệc có ca kỹ; nhà thơ viết câu ý rằng cảnh ấy với quan 司空 là chuyện quen mắt. Thường làm vị ngữ sau 已 / 已经 / 早已 / 已然 (这些问题已然“司空见惯” — bài khoá), hoặc định ngữ (司空见惯的事情). Tiếng Việt: “quen mắt, quá quen thuộc, chẳng ai lấy làm lạ”. Phân biệt với 家常便饭 (thành ngữ 11): 家常便饭 nhấn tần suất bản thân gặp; 司空见惯 nhấn “thấy nhiều nên chẳng còn thấy lạ” — ở bài khoá hàm ý phê phán: sự bất công bị coi là bình thường.",
+   "rule": "① A + 已（经）/ 早已 / 已然 + <strong style=\"color:var(--sky-d)\">司空见惯</strong>　② <strong style=\"color:var(--sky-d)\">司空见惯</strong>的 + 事 / 现象",
+   "examples": [
+    {
+     "zh": "同样让人难以忍受的是，她们在婚育阶段就被迫调岗减薪……这些问题已然“司空见惯”，直接造成晋升机会的不均等问题。",
+     "py": "Tóngyàng ràng rén nányǐ rěnshòu de shì, tāmen zài hūnyù jiēduàn jiù bèipò diàogǎng jiǎnxīn…… zhèxiē wèntí yǐrán “sīkōng jiànguàn”, zhíjiē zàochéng jìnshēng jīhuì de bù jūnděng wèntí.",
+     "vn": "Điều cũng khó chịu đựng không kém là, đến giai đoạn kết hôn, sinh con, họ đã bị buộc chuyển vị trí, giảm lương… Những chuyện ấy đã thành “quen mắt, chẳng ai thấy lạ”, trực tiếp dẫn tới việc cơ hội thăng tiến không đồng đều."
+    },
+    {
+     "zh": "对现在的年轻人，失恋分手已是司空见惯的事情。",
+     "py": "Duì xiànzài de niánqīngrén, shīliàn fēnshǒu yǐ shì sīkōng jiànguàn de shìqing.",
+     "vn": "Với giới trẻ bây giờ, thất tình chia tay đã là chuyện quá quen thuộc."
+    },
+    {
+     "zh": "他是公认的学霸，考试拿第一已经是司空见惯的事了。",
+     "py": "Tā shì gōngrèn de xuébà, kǎoshì ná dì yī yǐjīng shì sīkōng jiànguàn de shì le.",
+     "vn": "Cậu ấy là “học bá” được mọi người công nhận, thi đứng nhất đã là chuyện quen thuộc rồi."
+    },
+    {
+     "zh": "在大城市，深夜还亮着灯的写字楼早已司空见惯，殊不知灯下的人有多疲惫。",
+     "py": "Zài dà chéngshì, shēnyè hái liàng zhe dēng de xiězìlóu zǎoyǐ sīkōng jiànguàn, shūbùzhī dēng xià de rén yǒu duō píbèi.",
+     "vn": "Ở thành phố lớn, những toà văn phòng khuya vẫn sáng đèn từ lâu đã chẳng ai thấy lạ, đâu biết người dưới ánh đèn ấy mệt mỏi đến nhường nào. (Ôn 殊不知 — 顶石 Bài 10)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "这种现象很司空见惯。",
+     "why": "Không thêm 很; dùng 已经 / 早已 + 司空见惯.",
+     "right": "这种现象早已司空见惯。"
+    },
+    {
+     "wrong": "我司空见惯了这件新鲜事。",
+     "why": "司空见惯 không mang tân ngữ; và mâu thuẫn với “新鲜” (mới lạ).",
+     "right": "这种事我已经司空见惯了。"
+    }
+   ]
+  },
+  {
+   "point": "长此以往",
+   "explain": "Thành ngữ (chángcǐ-yǐwǎng), từ mở rộng *. Sách: 长期这样下去 — cứ kéo dài như thế này mãi. Đứng ĐẦU câu / đầu vế (thường sau dấu phẩy, sau khi đã nêu hiện tượng), tiếp sau là một hậu quả — phần lớn là hậu quả XẤU: 长此以往，……就只能……, ……必然……, ……非……不可. Là cụm chuyển ý rất mạnh trong văn nghị luận: nêu hiện tượng → 长此以往 → hậu quả → (cảnh báo / đề xuất). Văn viết; khẩu ngữ nói 这样下去. Kết quả TỐT nhờ kiên trì thì dùng 久而久之 / 日积月累. Tiếng Việt: “cứ đà này, cứ kéo dài mãi như thế”. Chú ý: 长 đọc cháng (dài), không phải zhǎng.",
+   "rule": "Hiện tượng，<strong style=\"color:var(--sky-d)\">长此以往</strong>，hậu quả (就 / 必然 / 将 / 非……不可)",
+   "examples": [
+    {
+     "zh": "这些问题已然“司空见惯”，直接造成晋升机会的不均等问题。长此以往，女性在职场就只能担任普通职位或辅助工作，进入管理层的比例也必然大大低于男性。",
+     "py": "Zhèxiē wèntí yǐrán “sīkōng jiànguàn”, zhíjiē zàochéng jìnshēng jīhuì de bù jūnděng wèntí. Chángcǐ yǐwǎng, nǚxìng zài zhíchǎng jiù zhǐnéng dānrèn pǔtōng zhíwèi huò fǔzhù gōngzuò, jìnrù guǎnlǐcéng de bǐlì yě bìrán dàdà dīyú nánxìng.",
+     "vn": "Những chuyện ấy đã thành “quen mắt”, trực tiếp dẫn tới việc cơ hội thăng tiến không đồng đều. Cứ kéo dài mãi như thế, phụ nữ nơi công sở chỉ có thể giữ vị trí bình thường hoặc làm công việc phụ trợ, tỉ lệ vào tầng quản lý tất nhiên cũng thấp hơn nam giới rất nhiều."
+    },
+    {
+     "zh": "有的孩子不吃早饭，长此以往，有损身体健康。",
+     "py": "Yǒude háizi bù chī zǎofàn, chángcǐ yǐwǎng, yǒusǔn shēntǐ jiànkāng.",
+     "vn": "Có những đứa trẻ không ăn sáng, cứ kéo dài như thế sẽ hại sức khoẻ."
+    },
+    {
+     "zh": "这样近距离地看书，长此以往，非成近视眼不可。",
+     "py": "Zhèyàng jìn jùlí de kànshū, chángcǐ yǐwǎng, fēi chéng jìnshìyǎn bù kě.",
+     "vn": "Đọc sách sát mắt như thế này, cứ đà này thế nào cũng bị cận thị."
+    },
+    {
+     "zh": "他总是拿工作忙当借口，一次次失约，长此以往，朋友们自然而然就疏远他了。",
+     "py": "Tā zǒngshì ná gōngzuò máng dāng jièkǒu, yícìcì shīyuē, chángcǐ yǐwǎng, péngyoumen zìrán'érrán jiù shūyuǎn tā le.",
+     "vn": "Anh ta toàn lấy cớ bận việc, hết lần này đến lần khác lỡ hẹn; cứ thế mãi, bạn bè tự nhiên dần xa anh ta. (Ôn 自然而然 — 顶石 Bài 2)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他每天坚持背单词，长此以往，成绩越来越好了。",
+     "why": "长此以往 thường dẫn tới hậu quả xấu hoặc cảnh báo; kết quả tốt do kiên trì nên dùng 久而久之 / 日积月累.",
+     "right": "他每天坚持背单词，久而久之，成绩越来越好了。"
+    },
+    {
+     "wrong": "他长此以往不吃早饭。",
+     "why": "长此以往 đứng đầu vế, sau khi nêu hiện tượng, không chen làm trạng ngữ trước động từ.",
+     "right": "他总是不吃早饭，长此以往，身体肯定会出问题。"
+    }
+   ]
+  },
+  {
+   "point": "毋庸置疑",
+   "explain": "Thành ngữ (wúyōng-zhìyí), từ mở rộng *. 毋 = không; 庸 = cần; 置疑 = đặt nghi vấn. Sách: 不值得怀疑 — không đáng / không cần nghi ngờ. Hai vị trí: ① đứng ĐẦU câu, tách bằng dấu phẩy: 毋庸置疑，…… (bài khoá); ② làm vị ngữ trong khung 这是毋庸置疑的 / ……是毋庸置疑的. Văn viết, trang trọng, giọng khẳng định chắc chắn — rất hợp văn nghị luận. Gần nghĩa: 无可置疑, 不容置疑, 显而易见 (顶石 Bài 3). Em đã gặp 毋庸讳言 ở 顶石 Bài 12 (không cần giấu giếm) — cùng “họ” 毋庸 + V. Tiếng Việt: “không còn nghi ngờ gì nữa, chắc chắn rằng”. Chú ý chữ 毋 (wú) khác 母 (mẹ).",
+   "rule": "① <strong style=\"color:var(--sky-d)\">毋庸置疑</strong>，+ nhận định　② A + 是<strong style=\"color:var(--sky-d)\">毋庸置疑</strong>的",
+   "examples": [
+    {
+     "zh": "毋庸置疑，女性在职场中遇到的一些问题仅仅因为她们是女性。",
+     "py": "Wúyōng zhìyí, nǚxìng zài zhíchǎng zhōng yùdào de yìxiē wèntí jǐnjǐn yīnwèi tāmen shì nǚxìng.",
+     "vn": "Không còn gì phải nghi ngờ: có những vấn đề phụ nữ gặp phải nơi công sở chỉ đơn giản vì họ là phụ nữ."
+    },
+    {
+     "zh": "毋庸置疑，抽烟喝酒有害健康。",
+     "py": "Wúyōng zhìyí, chōuyān hējiǔ yǒuhài jiànkāng.",
+     "vn": "Không còn nghi ngờ gì, hút thuốc uống rượu có hại cho sức khoẻ."
+    },
+    {
+     "zh": "想要学好一门语言，一定要勤学苦练，这是毋庸置疑的。",
+     "py": "Xiǎng yào xuéhǎo yì mén yǔyán, yídìng yào qínxué kǔliàn, zhè shì wúyōng zhìyí de.",
+     "vn": "Muốn học giỏi một ngoại ngữ thì nhất định phải chăm chỉ khổ luyện, điều này là không cần bàn cãi."
+    },
+    {
+     "zh": "毋庸置疑，网络给生活带来了便利，话又说回来，它也让人与人之间多了几分距离。",
+     "py": "Wúyōng zhìyí, wǎngluò gěi shēnghuó dàilái le biànlì, huà yòu shuō huílai, tā yě ràng rén yǔ rén zhījiān duō le jǐ fēn jùlí.",
+     "vn": "Không còn nghi ngờ gì, mạng internet mang lại tiện lợi cho cuộc sống; nhưng nói đi cũng phải nói lại, nó cũng khiến người với người thêm vài phần xa cách. (Ôn 话又说回来 — 顶石 Bài 2)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我毋庸置疑他的能力。",
+     "why": "毋庸置疑 không mang tân ngữ; muốn nói “không nghi ngờ năng lực anh ấy” → 他的能力是毋庸置疑的.",
+     "right": "他的能力是毋庸置疑的。"
+    },
+    {
+     "wrong": "毋庸置疑，明天可能会下雨吧。",
+     "why": "Mâu thuẫn: 毋庸置疑 khẳng định chắc chắn, không đi với 可能……吧 (phỏng đoán).",
+     "right": "天气预报说，明天可能会下雨。"
+    }
+   ]
+  },
+  {
+   "point": "焦头烂额",
+   "explain": "Thành ngữ (jiāotóu-làn'é), từ mở rộng *. Nghĩa đen: đầu cháy sém, trán bỏng nát (vốn chỉ người chữa cháy bị thương). Sách: 形容生活工作十分忙乱 — hình dung cuộc sống, công việc hết sức bận rộn, rối ren (thường kèm mệt mỏi, khốn đốn). Hay đi với: 忙得焦头烂额 (bổ ngữ trình độ), 让 / 弄得 + 人 + 焦头烂额; trong bài khoá danh từ hoá: 职场的焦头烂额 (cảnh tối mắt tối mũi nơi công sở), đối xứng với 家庭的鸡毛蒜皮. Tiếng Việt: “tối mắt tối mũi, bở hơi tai, rối như canh hẹ”. So với 分身乏术 (thành ngữ 10): 分身乏术 nhấn nhiều việc cùng lúc không làm xuể; 焦头烂额 nhấn trạng thái rối ren, khổ sở.",
+   "rule": "① 忙得 + <strong style=\"color:var(--sky-d)\">焦头烂额</strong>　② A 让 / 弄得 + 人 + <strong style=\"color:var(--sky-d)\">焦头烂额</strong>　③ ……的<strong style=\"color:var(--sky-d)\">焦头烂额</strong> (danh từ hoá)",
+   "examples": [
+    {
+     "zh": "在传统的家庭、社会男女分工影响下，男性更多地承担养家的责任，而女性则更多地承担顾家的责任。她们不仅要面临职场的焦头烂额，还要承担家庭的鸡毛蒜皮。",
+     "py": "Zài chuántǒng de jiātíng, shèhuì nánnǚ fēngōng yǐngxiǎng xià, nánxìng gèng duō de chéngdān yǎngjiā de zérèn, ér nǚxìng zé gèng duō de chéngdān gùjiā de zérèn. Tāmen bùjǐn yào miànlín zhíchǎng de jiāotóu làn'é, hái yào chéngdān jiātíng de jīmáo suànpí.",
+     "vn": "Dưới ảnh hưởng của cách phân công nam nữ truyền thống trong gia đình và xã hội, nam giới gánh nhiều hơn trách nhiệm kiếm tiền nuôi nhà, còn phụ nữ gánh nhiều hơn trách nhiệm chăm lo việc nhà. Họ không chỉ phải chật vật tối mắt tối mũi nơi công sở, mà còn phải gánh đủ chuyện vặt vãnh trong nhà."
+    },
+    {
+     "zh": "最近为了搬家的事，忙得我焦头烂额。",
+     "py": "Zuìjìn wèile bānjiā de shì, máng de wǒ jiāotóu làn'é.",
+     "vn": "Dạo này vì chuyện chuyển nhà mà tôi bận tối mắt tối mũi."
+    },
+    {
+     "zh": "接二连三的考试已经让我焦头烂额了，哪还有时间做别的。",
+     "py": "Jiē'èr liánsān de kǎoshì yǐjīng ràng wǒ jiāotóu làn'é le, nǎ hái yǒu shíjiān zuò biéde.",
+     "vn": "Hết kỳ thi này đến kỳ thi khác đã khiến tôi rối như canh hẹ rồi, còn thời gian đâu mà làm việc khác."
+    },
+    {
+     "zh": "年底各种检查一个接一个，把他弄得焦头烂额，以致连女儿的生日都忘了。",
+     "py": "Niándǐ gè zhǒng jiǎnchá yí gè jiē yí gè, bǎ tā nòng de jiāotóu làn'é, yǐzhì lián nǚ'ér de shēngrì dōu wàng le.",
+     "vn": "Cuối năm đủ loại kiểm tra nối nhau, khiến anh ấy tối mắt tối mũi, đến nỗi quên cả sinh nhật con gái. (Ôn 以致 — 顶石 Bài 5)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我很焦头烂额。",
+     "why": "Không thêm 很; dùng 忙得焦头烂额 hoặc 让我焦头烂额.",
+     "right": "这几天忙得我焦头烂额。"
+    },
+    {
+     "wrong": "周末在海边度假，我焦头烂额地晒太阳。",
+     "why": "Mâu thuẫn: đi nghỉ thư giãn không hợp với trạng thái “rối ren khổ sở”.",
+     "right": "周末在海边度假，我悠闲地晒太阳。"
+    }
+   ]
+  },
+  {
+   "point": "鸡毛蒜皮",
+   "explain": "Thành ngữ (jīmáo-suànpí), từ mở rộng *. Nghĩa đen: lông gà, vỏ tỏi — những thứ vụn vặt bỏ đi. Sách: 比喻无关紧要的琐碎事情 — ví những chuyện vụn vặt không quan trọng. Thường làm định ngữ: 鸡毛蒜皮的小事; trong bài khoá danh từ hoá: 家庭的鸡毛蒜皮 (đủ thứ chuyện vặt trong nhà). Tiếng Việt cũng có cách nói gần y hệt: “chuyện lông gà vỏ tỏi”, “chuyện vặt vãnh, cỏn con”. So với 琐事 (từ mới #39): 琐事 trung tính; 鸡毛蒜皮 hàm ý “không đáng để tâm” — vì thế khi nói việc nhà nên tế nhị: việc tuy nhỏ nhưng người làm vẫn mất thời gian, công sức (chính là điều bài khoá muốn nói).",
+   "rule": "① <strong style=\"color:var(--sky-d)\">鸡毛蒜皮</strong>的（小）事　② 为（了）<strong style=\"color:var(--sky-d)\">鸡毛蒜皮</strong>的小事 + 争吵 / 计较　③ ……的<strong style=\"color:var(--sky-d)\">鸡毛蒜皮</strong>",
+   "examples": [
+    {
+     "zh": "她们不仅要面临职场的焦头烂额，还要承担家庭的鸡毛蒜皮。",
+     "py": "Tāmen bùjǐn yào miànlín zhíchǎng de jiāotóu làn'é, hái yào chéngdān jiātíng de jīmáo suànpí.",
+     "vn": "Họ không chỉ phải chật vật tối mắt tối mũi nơi công sở, mà còn phải gánh đủ thứ chuyện lông gà vỏ tỏi trong nhà."
+    },
+    {
+     "zh": "他的检查不深刻，只谈一些鸡毛蒜皮的小事，对那些重要的问题避而不谈。",
+     "py": "Tā de jiǎnchá bù shēnkè, zhǐ tán yìxiē jīmáo suànpí de xiǎoshì, duì nàxiē zhòngyào de wèntí bì'ér bù tán.",
+     "vn": "Bản kiểm điểm của anh ta không sâu sắc, chỉ nói mấy chuyện lông gà vỏ tỏi, còn những vấn đề quan trọng thì né không nhắc tới."
+    },
+    {
+     "zh": "这种鸡毛蒜皮的小事，我们最好不要斤斤计较。",
+     "py": "Zhè zhǒng jīmáo suànpí de xiǎoshì, wǒmen zuìhǎo búyào jīnjīn jìjiào.",
+     "vn": "Những chuyện cỏn con như thế này, tốt nhất chúng ta đừng so đo tính toán."
+    },
+    {
+     "zh": "夫妻之间与其为鸡毛蒜皮的小事争个输赢，不如坐下来好好商量家务怎么分工。",
+     "py": "Fūqī zhījiān yǔqí wèi jīmáo suànpí de xiǎoshì zhēng gè shūyíng, bùrú zuò xiàlai hǎohǎo shāngliang jiāwù zěnme fēngōng.",
+     "vn": "Vợ chồng với nhau, thay vì tranh hơn thua vì chuyện lông gà vỏ tỏi, chi bằng ngồi lại bàn bạc tử tế xem việc nhà phân công thế nào. (Ôn 与其……不如……)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "这是一件很鸡毛蒜皮的事。",
+     "why": "Không thêm 很; nói 鸡毛蒜皮的小事.",
+     "right": "这是一件鸡毛蒜皮的小事。"
+    },
+    {
+     "wrong": "公司倒闭这种鸡毛蒜皮的小事，不用担心。",
+     "why": "Dùng sai mức độ: công ty phá sản là chuyện lớn, không phải “lông gà vỏ tỏi”.",
+     "right": "公司倒闭可不是小事，我们得认真对待。"
+    }
+   ]
+  },
+  {
+   "point": "里里外外一把手",
+   "explain": "Quán dụng ngữ (lǐlǐwàiwài yībǎshǒu), từ mở rộng *. 里里外外 = trong trong ngoài ngoài (việc nhà và việc bên ngoài); 一把手 = tay cừ, người đảm đang (xem từ mới #41 — nghĩa 2). Sách: 里里外外的事情都由一个人全权负责 — mọi việc trong ngoài đều do một người toàn quyền gánh vác. Dùng để khen người đảm đang, giỏi giang cả việc nhà lẫn việc ngoài: 是（个）里里外外一把手, 里里外外都是一把手. Trong bài khoá, cụm này đi với 被塑造成了……的“超人”妈妈 — hàm ý: lời khen ấy cũng là một áp lực xã hội đặt lên vai phụ nữ. Lời khen này dùng được cho cả nam lẫn nữ. Tiếng Việt: “trong ngoài đều một tay lo liệu”, “giỏi việc nước, đảm việc nhà”. Đọc: 一 biến điệu yì trước 把 (thanh 3).",
+   "rule": "A + 是（个）<strong style=\"color:var(--sky-d)\">里里外外一把手</strong> / A + 里里外外都是<strong style=\"color:var(--sky-d)\">一把手</strong>",
+   "examples": [
+    {
+     "zh": "可见不少女性努力地平衡着事业和家庭，两手都要抓，被塑造成了里里外外一把手的“超人”妈妈。",
+     "py": "Kějiàn bùshǎo nǚxìng nǔlì de pínghéng zhe shìyè hé jiātíng, liǎng shǒu dōu yào zhuā, bèi sùzào chéng le lǐlǐwàiwài yìbǎshǒu de “chāorén” māma.",
+     "vn": "Có thể thấy không ít phụ nữ đang gắng sức cân bằng sự nghiệp và gia đình, việc nào cũng phải nắm, và bị khắc hoạ thành những bà mẹ “siêu nhân” trong ngoài đều một tay cáng đáng."
+    },
+    {
+     "zh": "二嫂生意做得好，又把生病多年的母亲照顾得很周到，真是里里外外一把手。",
+     "py": "Èrsǎo shēngyi zuò de hǎo, yòu bǎ shēngbìng duō nián de mǔqīn zhàogu de hěn zhōudào, zhēnshì lǐlǐwàiwài yìbǎshǒu.",
+     "vn": "Chị dâu thứ hai làm ăn giỏi, lại chăm sóc người mẹ ốm nhiều năm rất chu đáo, đúng là trong ngoài đều đảm đang."
+    },
+    {
+     "zh": "日前，陈小艺在接受媒体访问时，自夸自己在生活中是个大女人，里里外外都是一把手。",
+     "py": "Rìqián, Chén Xiǎoyì zài jiēshòu méitǐ fǎngwèn shí, zìkuā zìjǐ zài shēnghuó zhōng shì gè dà nǚrén, lǐlǐwàiwài dōu shì yìbǎshǒu.",
+     "vn": "Mới đây, khi trả lời phỏng vấn báo chí, diễn viên Trần Tiểu Nghệ tự khen mình ngoài đời là một “người phụ nữ bản lĩnh”, trong ngoài đều là tay cừ."
+    },
+    {
+     "zh": "他爸爸既能做一手好菜，又是公司的技术骨干，在我们眼里，他才是里里外外一把手。",
+     "py": "Tā bàba jì néng zuò yì shǒu hǎo cài, yòu shì gōngsī de jìshù gǔgàn, zài wǒmen yǎn li, tā cái shì lǐlǐwàiwài yìbǎshǒu.",
+     "vn": "Bố cậu ấy vừa nấu ăn ngon, vừa là nòng cốt kỹ thuật của công ty; trong mắt chúng tôi, ông mới đúng là người trong ngoài đều giỏi. (Lời khen này không chỉ dành cho phụ nữ)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "她是里里外外第一把手。",
+     "why": "Cụm cố định là 一把手, không thêm 第.",
+     "right": "她是里里外外一把手。"
+    },
+    {
+     "wrong": "他里里外外一把手了家务。",
+     "why": "Cụm danh từ, không làm động từ mang tân ngữ; dùng 是……一把手.",
+     "right": "他是个里里外外一把手，家务也做得很好。"
+    }
+   ]
+  },
+  {
+   "point": "相夫教子",
+   "explain": "Thành ngữ (xiàngfū-jiàozǐ), từ mở rộng *. 相 đọc xiàng = phò tá, giúp đỡ (như 宰相 — tể tướng); 夫 = chồng; 教子 = dạy con. Sách: 辅助丈夫，教育孩子 — giúp đỡ chồng, giáo dục con cái. Thành ngữ cũ phản ánh quan niệm truyền thống về vai trò người vợ; ngày nay dùng để chỉ người phụ nữ ở nhà lo cho chồng con (在家相夫教子), sắc thái trung tính hoặc hơi cổ. Trong bài khoá đặt trong ngoặc kép (“相夫教子”) để giữ khoảng cách phê phán: dù đi làm, phụ nữ vẫn bị kỳ vọng gánh trọn vai trò cũ. Khi dùng nên tôn trọng mọi lựa chọn: ở nhà hay đi làm đều đáng trân trọng. Tiếng Việt: “giúp chồng dạy con, lo cho chồng con”. Chú ý đọc xiàng, không đọc xiāng.",
+   "rule": "（在家）+ <strong style=\"color:var(--sky-d)\">相夫教子</strong>　/ <strong style=\"color:var(--sky-d)\">相夫教子</strong>的 + 生活 / 角色",
+   "examples": [
+    {
+     "zh": "在外，她们面临险峻的职场环境。在家，她们仍需要“相夫教子”做家务。",
+     "py": "Zài wài, tāmen miànlín xiǎnjùn de zhíchǎng huánjìng. Zài jiā, tāmen réng xūyào “xiàngfū jiàozǐ” zuò jiāwù.",
+     "vn": "Ở ngoài, họ đối mặt môi trường công sở đầy hiểm trở. Ở nhà, họ vẫn phải “giúp chồng dạy con”, làm việc nhà."
+    },
+    {
+     "zh": "她在家相夫教子多年，烧得一手好菜。",
+     "py": "Tā zài jiā xiàngfū jiàozǐ duō nián, shāo de yì shǒu hǎo cài.",
+     "vn": "Bà ấy ở nhà lo cho chồng con nhiều năm, nấu ăn rất giỏi."
+    },
+    {
+     "zh": "多年在家相夫教子的全职妈妈要重返职场不是一件容易的事儿。",
+     "py": "Duō nián zài jiā xiàngfū jiàozǐ de quánzhí māma yào chóngfǎn zhíchǎng bú shì yí jiàn róngyì de shìr.",
+     "vn": "Những bà mẹ nội trợ toàn thời gian nhiều năm ở nhà lo cho chồng con, muốn quay lại công sở không phải chuyện dễ."
+    },
+    {
+     "zh": "有人选择在家相夫教子，有人选择在职场打拼，在我看来，两者并非对立，关键在于是不是自己的选择。",
+     "py": "Yǒurén xuǎnzé zài jiā xiàngfū jiàozǐ, yǒurén xuǎnzé zài zhíchǎng dǎpīn, zài wǒ kànlái, liǎngzhě bìngfēi duìlì, guānjiàn zàiyú shì bu shì zìjǐ de xuǎnzé.",
+     "vn": "Có người chọn ở nhà lo cho chồng con, có người chọn bươn chải nơi công sở; theo tôi, hai điều đó không hề đối lập, mấu chốt nằm ở chỗ đó có phải là lựa chọn của chính mình không. (Ôn 并非 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "她每天相夫教子她的丈夫和孩子。",
+     "why": "Thành ngữ đã chứa tân ngữ (夫, 子), không thêm tân ngữ nữa.",
+     "right": "她每天在家相夫教子。"
+    },
+    {
+     "wrong": "他在家相夫教子，照顾妻子。",
+     "why": "Lỗi logic: 相夫 = giúp chồng; nói về người chồng ở nhà chăm con phải đổi cách diễn đạt.",
+     "right": "他在家照顾妻子和孩子，当起了“家庭煮夫”。"
+    }
+   ]
+  },
+  {
+   "point": "披荆斩棘",
+   "explain": "Thành ngữ (pījīng-zhǎnjí), từ mở rộng *. 披 = rẽ, vạch ra; 荆 = cây gai; 斩 = chém; 棘 = bụi gai. Sách: 比喻在创业过程中或前进道路上清除障碍，克服重重困难 — ví việc dọn sạch chướng ngại, vượt qua muôn vàn khó khăn trong quá trình lập nghiệp hay trên đường tiến lên. Làm vị ngữ (在……上披荆斩棘), hay đi với 一路 / 勇往直前 / 白手起家. Câu kết bài khoá đặt cạnh 乘风破浪: 乘风破浪 = thuận gió, thong dong tiến lên; 披荆斩棘 = tự phát quang từng bụi gai mà đi, gian nan hơn nhiều — tác giả dùng phép đối lập này để kết luận về cuộc sống phụ nữ công sở. Tiếng Việt: “phát gai mở lối, vượt mọi chông gai”.",
+   "rule": "① 在 + 道路 / 领域 + 上 + <strong style=\"color:var(--sky-d)\">披荆斩棘</strong>　② 一路<strong style=\"color:var(--sky-d)\">披荆斩棘</strong>，（终于）……",
+   "examples": [
+    {
+     "zh": "总之，女性在家庭和职场的夹缝中生存，她们的生活，远远称不上“乘风破浪”，而更像是“披荆斩棘”。",
+     "py": "Zǒngzhī, nǚxìng zài jiātíng hé zhíchǎng de jiāfèng zhōng shēngcún, tāmen de shēnghuó, yuǎnyuǎn chēng bu shàng “chéngfēng pòlàng”, ér gèng xiàng shì “pījīng zhǎnjí”.",
+     "vn": "Tóm lại, phụ nữ sống trong khe hẹp giữa gia đình và công sở; cuộc sống của họ còn xa mới gọi được là “đạp gió rẽ sóng”, mà giống “phát gai mở lối” hơn. (Câu ví dụ của sách viết hơi khác bài khoá: bài khoá là 远不能洒脱地……倒蛮像是艰难地……)"
+    },
+    {
+     "zh": "他白手起家，多年来在商场上披荆斩棘，终于有了今日的成就。",
+     "py": "Tā báishǒu qǐjiā, duō nián lái zài shāngchǎng shàng pījīng zhǎnjí, zhōngyú yǒu le jīnrì de chéngjiù.",
+     "vn": "Anh ấy tay trắng lập nghiệp, nhiều năm vượt mọi chông gai trên thương trường, cuối cùng có được thành tựu hôm nay."
+    },
+    {
+     "zh": "我们不要被困难吓倒，要在前进的道路上披荆斩棘，勇往直前。",
+     "py": "Wǒmen búyào bèi kùnnan xiàdǎo, yào zài qiánjìn de dàolù shang pījīng zhǎnjí, yǒngwǎng zhíqián.",
+     "vn": "Chúng ta đừng để khó khăn doạ ngã, phải mở đường qua chông gai trên con đường phía trước, dũng cảm tiến lên."
+    },
+    {
+     "zh": "在那个女性很少能读大学的年代，她一路披荆斩棘，成为当地第一位女工程师，实在了不起。",
+     "py": "Zài nàge nǚxìng hěn shǎo néng dú dàxué de niándài, tā yílù pījīng zhǎnjí, chéngwéi dāngdì dì yī wèi nǚ gōngchéngshī, shízai liǎobuqǐ.",
+     "vn": "Vào thời mà phụ nữ hiếm khi được học đại học, bà một đường vượt chông gai, trở thành nữ kỹ sư đầu tiên của địa phương — thật đáng nể."
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他披荆斩棘地吃了一顿饭。",
+     "why": "Mức độ không hợp: ăn một bữa cơm không phải “vượt muôn vàn khó khăn”.",
+     "right": "他披荆斩棘，终于完成了这个艰难的项目。"
+    },
+    {
+     "wrong": "他一路乘风破浪，克服了重重困难，吃尽了苦头。",
+     "why": "Lẫn sắc thái: 乘风破浪 là thong dong, thuận lợi; “chịu đủ cay đắng, vượt muôn vàn khó khăn” thì dùng 披荆斩棘.",
+     "right": "他一路披荆斩棘，克服了重重困难，吃尽了苦头。"
+    }
+   ]
+  }
+ ]
+}

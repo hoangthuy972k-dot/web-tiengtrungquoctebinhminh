@@ -2957,6 +2957,42 @@ const APP_DATA = {
         dialogueCount: 1,
         grammarCount: 24,
         fullPageUrl: '/lessons/dingshi-bai-15.html'
+      },
+      {
+        id: 'dingshi-l16',
+        number: 16,
+        title: '“996” nơi công sở',
+        titleHanzi: '职场996',
+        titlePinyin: 'Zhíchǎng 996',
+        topic: '第6单元 职场篇 · Công sở & nghề nghiệp',
+        vocabCount: 45,
+        dialogueCount: 1,
+        grammarCount: 25,
+        fullPageUrl: '/lessons/dingshi-bai-16.html'
+      },
+      {
+        id: 'dingshi-l17',
+        number: 17,
+        title: 'Ai sẽ đón đầu “làn gió” nghề mới?',
+        titleHanzi: '谁能站在新职业风口？',
+        titlePinyin: 'Shéi néng zhàn zài xīn zhíyè fēngkǒu?',
+        topic: '第6单元 职场篇 · Công sở & nghề nghiệp',
+        vocabCount: 49,
+        dialogueCount: 1,
+        grammarCount: 17,
+        fullPageUrl: '/lessons/dingshi-bai-17.html'
+      },
+      {
+        id: 'dingshi-l18',
+        number: 18,
+        title: 'Những “chị đẹp” công sở tuổi 30 “đạp gió rẽ sóng” thế nào?',
+        titleHanzi: '30岁的职场姐姐如何乘风破浪？',
+        titlePinyin: '30 suì de zhíchǎng jiějie rúhé chéngfēng-pòlàng?',
+        topic: '第6单元 职场篇 · Phụ nữ công sở tuổi 30+',
+        vocabCount: 44,
+        dialogueCount: 1,
+        grammarCount: 29,
+        fullPageUrl: '/lessons/dingshi-bai-18.html'
       }
     ],
     yct: [

@@ -38,3 +38,16 @@ html { -webkit-text-size-adjust: 100%; }
 .lh-cn blockquote { margin: 0 0 10px; white-space: pre-line; }
 .lh-cn figcaption { color: var(--phu); font-size: .95rem; }
 .lh-tu p { margin: 0 0 14px; max-width: 60ch; }
+
+/* Bang vang HSK (2026-12-24) */
+.lh-bv-gioi { margin: 0 0 14px; color: var(--phu); max-width: 60ch; }
+.lh-bv-thang + .lh-bv-thang { margin-top: 18px; }
+.lh-bv-thang h3 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 800; }
+.lh-bv-thang h3 span { font-weight: 600; font-size: .9rem; color: var(--phu); }
+.lh-bv { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 10px; }
+.lh-bv li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px 14px; border: 2px solid var(--o); border-radius: 16px; background: var(--giay); }
+.lh-bv li.is-that { border-color: var(--vang); box-shadow: 0 0 0 2px var(--vang) inset; }
+.lh-bv-huy { font-size: 1.5rem; line-height: 1; }
+.lh-bv-ten b { display: block; overflow-wrap: anywhere; }
+.lh-bv-ten small, .lh-bv-cap small { display: block; color: var(--phu); font-size: .84rem; }
+.lh-bv-cap { text-align: right; font-weight: 800; white-space: nowrap; }

@@ -230,10 +230,23 @@
           <p class="welcome-eyebrow">Học tiếng Trung cùng cô Hoàng Thùy</p>
           <h2 id="welcomeTitle">Học tiếng Trung mỗi ngày 15 phút, nhớ lâu nhờ âm Hán Việt</h2>
           <p class="welcome-sub">Hi Hán là trang học tiếng Trung của <b>cô Hoàng Thùy</b> — Thạc sĩ chuyên ngành Giáo dục Hán ngữ Quốc tế tại Trung Quốc — dành cho người Việt. Học thử miễn phí, không cần đăng ký.</p>
-          <div class="welcome-actions">
-            <a class="btn btn-primary" id="welcomeQuiz" href="/xep-trinh-do">Kiểm tra trình độ · 5 phút</a>
-            <button type="button" class="btn btn-ghost" id="welcomeTry">Học thử HSK 1 · bài 1</button>
+          <!-- Hai cua cho khach lan dau (2026-12-24): moi bat dau -> phat am + thanh dieu (buoc Khoi dong bai 1); da biet -> xep trinh do -->
+          <div class="welcome-cua" role="group" aria-labelledby="welcomeCuaHoi">
+            <p class="welcome-cua-hoi" id="welcomeCuaHoi">Em bắt đầu từ đâu?</p>
+            <button type="button" class="welcome-cua-the is-chinh" id="welcomeMoi">
+              <span class="wc-nhan">Mới bắt đầu</span>
+              <b>Học pinyin &amp; 4 thanh điệu</b>
+              <small>Nghe, chọn thanh điệu, phân biệt âm dễ nhầm. Khoảng 3 phút, không cần đăng ký.</small>
+              <span class="wc-di">Bắt đầu ngay <span aria-hidden="true">→</span></span>
+            </button>
+            <a class="welcome-cua-the" id="welcomeQuiz" href="/xep-trinh-do">
+              <span class="wc-nhan">Đã biết chút ít</span>
+              <b>Xếp trình độ · 5 phút</b>
+              <small>Làm vài câu từ vựng thật, web gợi ý cấp và bài hợp với em.</small>
+              <span class="wc-di">Làm bài xếp trình độ <span aria-hidden="true">→</span></span>
+            </a>
           </div>
+          <p class="welcome-phu">Muốn xem cách đọc trước? <a href="/shadowing?loc=phat-am#pa-bon-thanh">Video 4 thanh điệu</a> · <button type="button" class="welcome-link" id="welcomeTry">Học thử HSK 1 · bài 1</button></p>
         </div>
         <ul class="welcome-points">
           <li><span class="wp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg></span><b>Âm Hán Việt cho từng từ</b><small>Hơn 1.900 từ có âm Hán Việt — cách nhớ chữ Hán nhanh nhất cho người Việt.</small></li>
@@ -849,6 +862,11 @@
       <!-- Tai khoan (dang dang nhap): doi mat khau + dang xuat -->
       <div class="auth-panel" id="accountPanel" data-auth-panel="account">
         <p class="qmk-tk" id="accountInfo"></p>
+        <!-- Bang vang HSK (bang-vang.js): mac dinh TAT, em tu bat -->
+        <label class="bv-tich" for="accountBangVang">
+          <input type="checkbox" id="accountBangVang" />
+          <span><b>Cho phép hiện tên em trên Bảng vàng</b><small>Khi em đạt đề thi thử HSK trên web, tên em được hiện ở <a href="/lop-hoc#bang-vang" target="_blank" rel="noopener">Bảng vàng HSK</a> của tháng. Người chưa đăng nhập chỉ thấy tên gọi và chữ cái đầu của họ.</small><small class="bv-tich-tb" id="accountBangVangTb" role="status"></small></span>
+        </label>
         <form id="changePwForm" class="qmk-form">
           <div class="form-field">
             <label for="changePwOld">Mật khẩu hiện tại</label>

@@ -74,6 +74,7 @@
     <button type="button" class="tr-tab" data-tab="ntin" role="tab" aria-selected="false">🌾 Tin nhắn nông trại <span class="gy-dem" id="ntinTabDem" hidden>0</span></button>
     <button type="button" class="tr-tab" data-tab="giong" role="tab" aria-selected="false">🔊 Giọng đọc</button>
     <button type="button" class="tr-tab" data-tab="lopco" role="tab" aria-selected="false">🎓 Lớp của cô</button>
+    <button type="button" class="tr-tab" data-tab="bvang" role="tab" aria-selected="false">🏅 Bảng vàng &amp; Zalo</button>
     <button type="button" class="tr-tab" data-tab="loi" role="tab" aria-selected="false">🛠 Lỗi học sinh gặp <span class="gy-dem" id="loiTabDem" hidden>0</span></button>
     <button type="button" class="tr-tab" data-tab="sluu" role="tab" aria-selected="false">💾 Sao lưu <span class="gy-dem" id="sluuTabDem" hidden>!</span></button>
   </nav>
@@ -178,6 +179,8 @@
   <!-- De HSK hoc sinh tu lam o nha: diem, cau sai, cau hay sai theo de (admin-thi-thu.js, may chu bai-thi-co.js) -->
   <div id="trThiThu" hidden></div>
   <div id="trLopCo" hidden></div>
+  <!-- 2026-12-24 (admin-bang-vang.js): Bang vang HSK (bang-vang.js) + link Zalo cho nut noi "Hỏi cô qua Zalo" (lien-he.js) -->
+  <div id="trBangVang" hidden></div>
   <div id="trLoi" hidden></div>
   <div id="trSaoLuu" hidden></div>
 </div>
@@ -202,5 +205,6 @@
 <script src="/js/admin-khoa-hoc.js"></script>
 <script src="/js/admin-web.js"></script>
 <script src="/js/admin-thi-thu.js"></script>
+<script src="/js/admin-bang-vang.js"></script>
 </body>
 </html>

@@ -252,7 +252,8 @@ setImmediate(() => {
 // Hai nut noi (Tro ly AI + Tin nhan) duoc gan vao MOI trang HTML ngay tai may chu,
 // nen khong phai sua tung file bai hoc. Bo qua phong thi HSK (/exam/test/) de hoc
 // sinh khong hoi AI trong luc thi, va bo qua trang quan tri.
-const WIDGET_TAGS = '<link rel="stylesheet" href="/css/widgets.css" />\n<script src="/js/widgets.js" defer></script>\n';
+// zalo-noi.js: nut "Hỏi cô qua Zalo" vao cot nut noi (chi hien khi co da dien link o /admin).
+const WIDGET_TAGS = '<link rel="stylesheet" href="/css/widgets.css" />\n<script src="/js/widgets.js" defer></script>\n<script src="/js/zalo-noi.js" defer></script>\n';
 // Trang lop.html la man hinh chieu len lop — khong gan nut noi cho do roi mat.
 const WIDGET_EXCLUDE_RE = /[\\/](exam[\\/]test[\\/]index\.html|admin\.html|lop\.html|choi\.html|quet\.html|nghieng\.html|van-dong\.html|dk\.html|dua\.html|hsk30\.html|thi-lop\.html|tiem\.html|ho-chieu\.html|diem-danh\.html|dd\.html)$/;
 // Bao loi tren may hoc sinh (public/js/bao-loi.js -> loi-may.js): chen som trong <head> moi trang, tru trang quan tri
@@ -2106,10 +2107,11 @@ const HOC_THEM_DEPS = {
     },
   },
   examTestsDir: () => EXAM_TESTS_DIR, loadExamAttempts, // bai-thi-co.js
+  optionalUserId, tenCongKhai, // bang-vang.js: bang vang cong khai, khach chi thay ten goi + chu cai dau cua ho
   dsTaiKhoanEmail: async () => (await loadUsers()).filter((u) => u && u.email).map((u) => ({ id: u.id, name: u.name, email: u.email })),
 };
 // thong-bao.js (Web Push tu dong: bai tap moi / bai da cham / nhac hoc buoi toi) tu gan HOC_THEM_DEPS.thongBao de khoa-hoc.js goi.
-const hocThem = ['truyen-doc', 'the-chu', 'moi-ngay', 'dau-mot', 'bao-cao-tuan', 'giu-chan', 'thu-thach-lop', 'thong-bao', 'khoa-hoc', 'tu-tien', 'tiem-ben-song', 'ho-chieu', 'shadowing', 'giai-dau', 'vui-hoc', 'so-tu', 'hoi-co', 'diem-danh', 'doc-am', 'bai-thi', 'man-choi', 'loi-may', 'sao-luu', 'lop-hoc', 'tu-kiem', 'bai-thi-co'].map((ten) => {
+const hocThem = ['truyen-doc', 'the-chu', 'moi-ngay', 'dau-mot', 'bao-cao-tuan', 'giu-chan', 'thu-thach-lop', 'thong-bao', 'khoa-hoc', 'tu-tien', 'tiem-ben-song', 'ho-chieu', 'shadowing', 'giai-dau', 'vui-hoc', 'so-tu', 'hoi-co', 'diem-danh', 'doc-am', 'bai-thi', 'man-choi', 'loi-may', 'sao-luu', 'lop-hoc', 'tu-kiem', 'bai-thi-co', 'bang-vang', 'lien-he'].map((ten) => {
   try {
     const m = require('./' + ten)(app, HOC_THEM_DEPS);
     if (m && m.kiem) HOC_THEM_DEPS.kiem[ten] = m.kiem;

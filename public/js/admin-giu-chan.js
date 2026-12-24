@@ -44,7 +44,7 @@
 
   function veTuan(d) {
     var co = d.tuans.some(function (t) { return t.moi; });
-    var h = '<h3 class="gc-h3">2. Tài khoản mới có quay lại không?</h3>' +
+    var h = '<h3 class="gc-h3">3. Tài khoản mới có quay lại không?</h3>' +
       '<p class="tr-hint">Mỗi dòng là những em tạo tài khoản trong tuần đó. <b>Hôm sau</b> = ngày ngay sau hôm tạo tài khoản em có học. ' +
       '<b>Tuần thứ hai</b> = em có học ít nhất 1 ngày trong khoảng 7–13 ngày sau khi tạo tài khoản. Tuần mới quá thì ghi “chưa đủ ngày”.</p>';
     if (!co) return h + '<p class="admin-empty">8 tuần qua chưa có tài khoản mới.</p>';
@@ -56,6 +56,56 @@
           (t.moi ? oTiLe(t.hocNgay, t.moi, 'Học ngay hôm đầu') + oTiLe(t.d1, t.d1Du, 'Quay lại hôm sau') + oTiLe(t.d7, t.d7Du, 'Còn học tuần thứ hai') : '<td class="gc-so tr-muted gc-trong">—</td><td class="gc-so tr-muted gc-trong">—</td><td class="gc-so tr-muted gc-trong">—</td>') +
           '</tr>';
       }).join('') + '</tbody></table></div>';
+  }
+
+  // ---- Bang do giu chan: ngay 1 / 7 / 30 theo tuan tao tai khoan + kieu CURR theo tuan, chia Hoc sinh lop / Tu hoc ----
+  var NHOM_DO = [['lop', 'Học sinh lớp'], ['tu', 'Tự học']];
+  function dongNhom(x, nhan, moc, soMoi) { // 1 dong nho trong o: nhom · % (co/du) · thanh
+    if (!soMoi) return '<div class="gc-dn"><span class="gc-dn-ten">' + nhan + '</span><span class="tr-muted">—</span></div>';
+    if (!x || !x.du) return '<div class="gc-dn"><span class="gc-dn-ten">' + nhan + '</span><span class="tr-muted">' + (moc ? 'chưa đủ ngày' : '—') + '</span></div>';
+    var p = pt(x.co, x.du);
+    return '<div class="gc-dn"><span class="gc-dn-ten">' + nhan + '</span><span class="gc-gt"><b>' + p + '%</b> <span class="tr-muted">(' + x.co + '/' + x.du + ')</span></span>' + thanh(p) + '</div>';
+  }
+  function oHaiNhom(o, nhan, moc, moi) {
+    return '<td class="gc-so gc-o2" data-n="' + nhan + '">' + NHOM_DO.map(function (n) { return dongNhom(o[n[0]], n[1], moc, moi[n[0]]); }).join('') + '</td>';
+  }
+  function veBangDo(d) {
+    var b = d.bangDo;
+    if (!b) return '';
+    var nganh = b.nganh || { moc: [] };
+    var h = '<h3 class="gc-h3">2. Bảng đo giữ chân: em có quay lại ngày 1, ngày 7, ngày 30?</h3>' +
+      '<p class="tr-hint">Mỗi dòng là những em tạo tài khoản trong tuần đó. <b>Ngày 1 / 7 / 30</b> = em có học <b>đúng</b> ngày thứ 1 / 7 / 30 sau hôm tạo tài khoản (cách tính giống số liệu ngành). ' +
+      'Mỗi ô chia hai nhóm: <b>Học sinh lớp</b> (' + so(b.soLop) + ' tài khoản có trong lớp hoặc danh sách lớp của cô) và <b>Tự học</b> (' + so(b.soTu) + ' tài khoản còn lại). Ngày chưa trôi qua hết thì ghi “chưa đủ ngày”.</p>' +
+      '<p class="gc-nganh">Tham khảo: ứng dụng giáo dục trung bình giữ được <b>' + nganh.moc.map(function (x) { return String(x).replace('.', ','); }).join('% / ') + '%</b> người dùng ở ngày ' + b.moc.join(' / ') +
+      ' <span>(' + esc(nganh.nguon || '') + '). Web của cô nhỏ, mỗi nhóm ít em nên số nhảy mạnh — xem dòng <b>Cộng ' + b.tuans.length + ' tuần</b> là chắc nhất.</span></p>';
+    var dong = function (nhanTuan, moi, moc, cls) {
+      var tong = (moi.lop || 0) + (moi.tu || 0);
+      return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td class="gc-tuan">' + nhanTuan + '</td>' +
+        '<td class="gc-so" data-n="Tài khoản mới"><b>' + so(tong) + '</b><div class="tr-muted gc-moi-tach">lớp ' + so(moi.lop) + ' · tự học ' + so(moi.tu) + '</div></td>' +
+        (tong ? moc.map(function (o, i) { return oHaiNhom(o, 'Ngày ' + b.moc[i] + ' (ngành ' + String(nganh.moc[i]).replace('.', ',') + '%)', true, moi); }).join('')
+          : b.moc.map(function () { return '<td class="gc-so tr-muted gc-trong">—</td>'; }).join('')) + '</tr>';
+    };
+    h += '<div class="admin-table-wrap"><table class="admin-table gc-table gc-table-do"><thead><tr><th>Tuần tạo tài khoản</th><th>Tài khoản mới</th>' +
+      b.moc.map(function (m, i) { return '<th>Ngày ' + m + ' <span class="gc-th-nganh">ngành ' + String(nganh.moc[i]).replace('.', ',') + '%</span></th>'; }).join('') + '</tr></thead><tbody>' +
+      dong('<b>Cộng ' + b.tuans.length + ' tuần</b>', b.cong.moi, b.cong.moc, 'gc-tr-cong') +
+      b.tuans.map(function (t, i) {
+        var tong = t.moi.lop + t.moi.tu;
+        return dong((i === 0 ? 'Tuần này' : i === 1 ? 'Tuần trước' : i + ' tuần trước') + ' <span class="tr-muted">(' + esc(t.nhan) + ')</span>', t.moi, t.moc, tong ? '' : 'gc-tr-trong');
+      }).join('') + '</tbody></table></div>';
+
+    h += '<h3 class="gc-h3">Em học đều có còn học tiếp không? (theo tuần)</h3>' +
+      '<p class="tr-hint">Lấy những em <b>có học trong cả hai tuần liền trước</b>, xem bao nhiêu em <b>còn học trong tuần đó</b> (giống chỉ số CURR của Duolingo). Số càng gần 100% thì các em đang học đều càng ít bỏ ngang. Tuần này chưa hết nên số còn tăng. Dấu — là không có em nào học đều hai tuần trước đó.</p>' +
+      '<div class="admin-table-wrap"><table class="admin-table gc-table gc-table-curr"><thead><tr><th>Tuần</th><th>Học sinh lớp</th><th>Tự học</th></tr></thead><tbody>' +
+      b.curr.map(function (x, i) {
+        return '<tr><td class="gc-tuan">' + (i === 0 ? 'Tuần này' : i === 1 ? 'Tuần trước' : i + ' tuần trước') + ' <span class="tr-muted">(' + esc(x.nhan) + ')</span>' + (x.dangDo ? ' <span class="tr-chip">chưa hết tuần</span>' : '') + '</td>' +
+          NHOM_DO.map(function (n) {
+            var o = x[n[0]];
+            if (!o.du) return '<td class="gc-so" data-n="' + n[1] + '"><span class="tr-muted" title="Không có em nào học cả hai tuần liền trước">—</span></td>';
+            var p = pt(o.co, o.du);
+            return '<td class="gc-so" data-n="' + n[1] + '"><span class="gc-gt"><b>' + p + '%</b> <span class="tr-muted">(' + o.co + '/' + o.du + ' em)</span></span>' + thanh(p) + '</td>';
+          }).join('') + '</tr>';
+      }).join('') + '</tbody></table></div>';
+    return h;
   }
 
   function veTrangThai(d) {
@@ -78,7 +128,7 @@
   }
 
   function vePheu(d) {
-    var h = '<h3 class="gc-h3">3. Trong một bài, các em hay dừng ở bước nào?</h3>' +
+    var h = '<h3 class="gc-h3">4. Trong một bài, các em hay dừng ở bước nào?</h3>' +
       '<p class="tr-hint">Mỗi “lượt học bài” là một tài khoản đã làm ít nhất một bước của một bài. Cột bên phải: trong các lượt đó, bao nhiêu lượt đã làm tới bước này. ' +
       'Bước mà bài không có (ví dụ bài mở đầu không có Ngữ pháp) thì không tính cho bài đó. Bước Luyện viết / Kể lại (HSK 4 3.0, HSK 5 – 6) chưa được máy chủ ghi lại nên chưa có ở đây.</p>';
     if (!d.pheu.length) return h + '<p class="admin-empty">Chưa có tài khoản nào làm bài trên lộ trình.</p>';
@@ -115,7 +165,7 @@
       h.innerHTML = dau + '<p class="admin-empty">' + (S.loi ? '⚠️ ' + esc(S.loi) : S.dang ? 'Đang tải…' : 'Đăng nhập trang quản trị để xem.') + '</p></section>';
       return;
     }
-    h.innerHTML = dau + veTrangThai(d) + veTuan(d) + vePheu(d) + '</section>';
+    h.innerHTML = dau + veTrangThai(d) + veBangDo(d) + veTuan(d) + vePheu(d) + '</section>';
   }
 
   document.addEventListener('click', function (e) {

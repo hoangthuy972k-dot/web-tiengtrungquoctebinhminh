@@ -1,0 +1,717 @@
+{
+ "zh": "信息化社会：“一个都不能少”",
+ "py": "Xìnxīhuà shèhuì: “Yí ge dōu bù néng shǎo”",
+ "vn": "Xã hội thông tin hoá: “Không để một ai bị bỏ lại”",
+ "topic": "第2单元 时代篇 · Thời đại",
+ "vocabCount": 43,
+ "synonymCount": 3,
+ "grammar": [
+  {
+   "point": "……得不行",
+   "explain": "……得不行 biểu thị MỨC ĐỘ RẤT CAO (表示程度很高). Cấu trúc bổ ngữ trình độ: tính từ / động từ tâm lý + 得 + 不行, nghĩa đen “… đến mức không chịu nổi”. Tiếng Việt: “… vô cùng”, “… hết sức”, “… muốn chết”, “… không chịu được”. Đứng trước 得 thường là tính từ (复杂, 累, 热, 忙, 兴奋) hoặc động từ tâm lý (讨厌, 喜欢, 想, 后悔). Sắc thái KHẨU NGỮ, sinh động; cùng nhóm với 得要命, 得要死, 得很, 极了 (得要命 / 得要死 mạnh và suồng sã hơn; 得很 nhẹ hơn). Lưu ý: (1) trước tính từ không thêm 很 (sai: *很复杂得不行); (2) sau 不行 không thêm tân ngữ; (3) đừng nhầm với 不行 đứng một mình = “không được”. Trong văn viết trang trọng dùng 极其, 十分 thay thế.",
+   "rule": "Tính từ / động từ tâm lý + <strong style='color:var(--sky-d)'>得不行</strong>　(复杂得不行 · 兴奋得不行 · 讨厌得不行)",
+   "examples": [
+    {
+     "zh": "在社交软件上，年轻人信手拈来的操作，对家里的老年人来说可能会复杂得不行。",
+     "py": "Zài shèjiāo ruǎnjiàn shàng, niánqīngrén xìnshǒu-niānlái de cāozuò, duì jiāli de lǎoniánrén láishuō kěnéng huì fùzá de bùxíng.",
+     "vn": "Những thao tác trên mạng xã hội mà người trẻ làm dễ như trở bàn tay, với người già trong nhà có khi lại phức tạp vô cùng."
+    },
+    {
+     "zh": "一家人终于要去旅游了，儿子兴奋得不行。",
+     "py": "Yì jiā rén zhōngyú yào qù lǚyóu le, érzi xīngfèn de bùxíng.",
+     "vn": "Cả nhà cuối cùng cũng sắp đi du lịch, con trai phấn khích hết sức."
+    },
+    {
+     "zh": "和很多孩子一样，上学时我对写作文讨厌得不行。",
+     "py": "Hé hěn duō háizi yíyàng, shàngxué shí wǒ duì xiě zuòwén tǎoyàn de bùxíng.",
+     "vn": "Cũng như nhiều đứa trẻ khác, hồi đi học tôi ghét viết văn kinh khủng."
+    },
+    {
+     "zh": "按说退休以后应该很清闲，可爷爷每天接送孙子，忙得不行。",
+     "py": "Ànshuō tuìxiū yǐhòu yīnggāi hěn qīngxián, kě yéye měitiān jiēsòng sūnzi, máng de bùxíng.",
+     "vn": "Theo lẽ thường nghỉ hưu rồi phải nhàn nhã lắm, vậy mà ông ngày nào cũng đưa đón cháu, bận tối mắt. (Ôn 按说 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "第一次用手机挂号，奶奶觉得很复杂得不行。",
+     "why": "得不行 đã chỉ mức độ cao, phía trước không thêm 很.",
+     "right": "第一次用手机挂号，奶奶觉得复杂得不行。"
+    },
+    {
+     "wrong": "他得不行喜欢这部电影。",
+     "why": "得不行 là bổ ngữ, phải đứng SAU động từ / tính từ.",
+     "right": "他喜欢这部电影喜欢得不行。"
+    }
+   ]
+  },
+  {
+   "point": "得益于……",
+   "explain": "得益于…… làm động từ, nghĩa là “nhận được điều tốt, lợi ích từ phương diện …” (作动词，在……方面得到好处、益处). Nói đơn giản: “nhờ có …”, “nhờ vào … mà”. 得益于 + N (nguyên nhân TÍCH CỰC). Có hai vị trí: (1) đặt ĐẦU câu làm trạng ngữ nguyên nhân: 得益于……，(kết quả tốt); (2) làm vị ngữ ở cuối: 结果 + (主要 / 正是) + 得益于 + N (ví dụ 2, 3 của sách). Có thể lặp để nêu nhiều nguyên nhân: 得益于A，也得益于B. Văn viết, báo chí; khẩu ngữ dùng 多亏 (多亏了你). Khác 由于 / 因为 (trung tính, nguyên nhân tốt xấu đều được): 得益于 CHỈ dùng khi kết quả là điều tốt. Khác 受益于 (hưởng lợi từ): gần nghĩa, nhưng 受益于 nhấn “người nhận lợi ích”.",
+   "rule": "<strong style='color:var(--sky-d)'>得益于</strong> + N（nguyên nhân tốt），+ kết quả tốt　|　Kết quả tốt + (主要 / 正是) + <strong style='color:var(--sky-d)'>得益于</strong> + N",
+   "examples": [
+    {
+     "zh": "如今，得益于数字化、信息化的发展，智能生活加速推进，为人们带来的便利那真是没得说。",
+     "py": "Rújīn, déyì yú shùzìhuà, xìnxīhuà de fāzhǎn, zhìnéng shēnghuó jiāsù tuījìn, wèi rénmen dàilái de biànlì nà zhēnshì méideshuō.",
+     "vn": "Ngày nay, nhờ sự phát triển của số hoá, tin học hoá, cuộc sống thông minh được đẩy nhanh, những tiện lợi nó mang lại thì khỏi phải bàn."
+    },
+    {
+     "zh": "据销售人员介绍，本月汽车销量大涨主要得益于多款新车的上市以及购车税费的减免政策。",
+     "py": "Jù xiāoshòu rényuán jièshào, běn yuè qìchē xiāoliàng dà zhǎng zhǔyào déyì yú duō kuǎn xīn chē de shàngshì yǐjí gòuchē shuìfèi de jiǎnmiǎn zhèngcè.",
+     "vn": "Theo nhân viên bán hàng, doanh số ô tô tháng này tăng mạnh chủ yếu là nhờ nhiều mẫu xe mới ra mắt cùng chính sách miễn giảm thuế phí mua xe."
+    },
+    {
+     "zh": "这里的环境非常优美，得益于政府的环境保护措施，也得益于公众自觉的环保意识。",
+     "py": "Zhèli de huánjìng fēicháng yōuměi, déyì yú zhèngfǔ de huánjìng bǎohù cuòshī, yě déyì yú gōngzhòng zìjué de huánbǎo yìshí.",
+     "vn": "Môi trường ở đây rất đẹp, là nhờ các biện pháp bảo vệ môi trường của chính quyền, cũng nhờ ý thức bảo vệ môi trường tự giác của người dân."
+    },
+    {
+     "zh": "这所乡村小学的教学质量越发好了，这得益于城里老师的定期轮换。",
+     "py": "Zhè suǒ xiāngcūn xiǎoxué de jiàoxué zhìliàng yuèfā hǎo le, zhè déyì yú chéng lǐ lǎoshī de dìngqī lúnhuàn.",
+     "vn": "Chất lượng dạy học của trường tiểu học nông thôn này ngày càng tốt, đó là nhờ giáo viên thành phố được luân chuyển định kỳ. (Ôn 越发, 轮换 — 顶石 Bài 2)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "得益于连续下了一个星期的大雨，运动会被取消了。",
+     "why": "得益于 chỉ dùng cho nguyên nhân dẫn đến kết quả TỐT; kết quả xấu dùng 由于 / 因为.",
+     "right": "由于连续下了一个星期的大雨，运动会被取消了。"
+    },
+    {
+     "wrong": "他的汉语进步很快，得益了每天和中国朋友聊天。",
+     "why": "Cấu trúc cố định là 得益于 + N, không dùng 得益了.",
+     "right": "他的汉语进步很快，得益于每天和中国朋友聊天。"
+    }
+   ]
+  },
+  {
+   "point": "不知……好",
+   "explain": "不知……好 diễn tả sự lúng túng, bối rối: KHÔNG BIẾT nên làm gì / làm thế nào cho phải. 不知 = 不知道 (văn viết, gọn hơn). Giữa 不知 và 好 là cụm từ nghi vấn: 如何 / 怎么 / 怎样 + V, 说什么 / 做什么, 哪个. Dạng cố định nhất: 不知如何是好 (không biết làm sao cho phải — câu 1 trong bài). Có thể thêm 才 trước 好 để nhấn mạnh: 不知如何解决才好 (ví dụ 2). Hay đi với 让 / 使 + người + 不知……好 (khiến ai đó bối rối), 一时 (nhất thời). Tiếng Việt: “chẳng biết xoay xở thế nào”, “không biết nói gì cho phải”. Gần nghĩa thành ngữ 无所适从, 一筹莫展 (cùng bài) nhưng 不知……好 linh hoạt hơn vì có thể chèn động từ cụ thể. Lưu ý: không bỏ từ nghi vấn (sai: *我不知好).",
+   "rule": "<strong style='color:var(--sky-d)'>不知</strong> + 如何 / 怎么 / 什么 + (V) + (才) + <strong style='color:var(--sky-d)'>好</strong>　|　<strong style='color:var(--sky-d)'>不知如何是好</strong>",
+   "examples": [
+    {
+     "zh": "在火车站，电子客票的推广极大地节省了旅客的出行时间，却也让需要出行却不会网上购票的老人不知如何是好。",
+     "py": "Zài huǒchēzhàn, diànzǐ kèpiào de tuīguǎng jídà de jiéshěng le lǚkè de chūxíng shíjiān, què yě ràng xūyào chūxíng què bú huì wǎngshang gòu piào de lǎorén bù zhī rúhé shì hǎo.",
+     "vn": "Ở nhà ga, việc phổ biến vé điện tử tiết kiệm rất nhiều thời gian đi lại cho hành khách, nhưng cũng khiến các cụ cần đi xa mà không biết mua vé qua mạng chẳng biết xoay xở thế nào."
+    },
+    {
+     "zh": "这件事很复杂，涉及到许多人的切身利益，我不知如何解决才好。",
+     "py": "Zhè jiàn shì hěn fùzá, shèjí dào xǔduō rén de qièshēn lìyì, wǒ bù zhī rúhé jiějué cái hǎo.",
+     "vn": "Việc này rất phức tạp, liên quan đến lợi ích thiết thân của nhiều người, tôi không biết giải quyết thế nào mới phải."
+    },
+    {
+     "zh": "看他紧张得手心都是汗，我也不知说什么好。",
+     "py": "Kàn tā jǐnzhāng de shǒuxīn dōu shì hàn, wǒ yě bù zhī shuō shénme hǎo.",
+     "vn": "Nhìn anh ấy căng thẳng đến mức lòng bàn tay toát mồ hôi, tôi cũng chẳng biết nói gì cho phải."
+    },
+    {
+     "zh": "高考成绩远低于平时的水平，他一时不知如何向父母开口才好。",
+     "py": "Gāokǎo chéngjì yuǎn dīyú píngshí de shuǐpíng, tā yìshí bù zhī rúhé xiàng fùmǔ kāikǒu cái hǎo.",
+     "vn": "Điểm thi đại học thấp hơn hẳn trình độ bình thường, cậu ấy nhất thời không biết mở lời với bố mẹ thế nào. (Ôn 远高于 / 远低于 — 顶石 Bài 3)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "手机突然黑屏了，奶奶急得不知好。",
+     "why": "Giữa 不知 và 好 phải có cụm nghi vấn (如何是 / 怎么办才…).",
+     "right": "手机突然黑屏了，奶奶急得不知如何是好。"
+    },
+    {
+     "wrong": "他问的问题太突然，我不知说什么不好。",
+     "why": "Cấu trúc là 不知……好, không có 不 trước 好.",
+     "right": "他问的问题太突然，我不知说什么好。"
+    }
+   ]
+  },
+  {
+   "point": "连……也……，更不用说……",
+   "explain": "Cấu trúc LUẬN BẬC TIẾN qua hai tầng. Vế 1: 连 + X + 也 / 都 + V — nêu trường hợp CỰC ĐOAN, dễ nhất / khó ngờ nhất (ngay cả X cũng …). Vế 2: 更不用说 + Y (+ 了) — suy ra trường hợp Y hiển nhiên hơn nhiều nên “khỏi phải nói”. Tiếng Việt: “ngay cả … cũng …, huống chi / nói gì đến …”. Quy luật logic: câu PHỦ ĐỊNH thì X là cái DỄ hơn, Y khó hơn (连中国人也不会唱，更不用说外国人了); câu KHẲNG ĐỊNH thì X là cái khó, Y dễ (连 chi tiết nhỏ cũng gây bất tiện, càng không cần nói đến thời dịch). 更不用说 có thể mở đầu một câu MỚI như trong bài, sắc thái văn viết. Gần nghĩa: 更别说 (khẩu ngữ), 何况 (huống hồ), 别说……连……也 (đảo vị trí). Lỗi hay gặp: đặt sai thứ tự dễ – khó làm câu vô lý; quên 也 / 都 sau 连.",
+   "rule": "<strong style='color:var(--sky-d)'>连</strong> + X + <strong style='color:var(--sky-d)'>也 / 都</strong> + V，<strong style='color:var(--sky-d)'>更不用说</strong> + Y + (了)　(X là trường hợp cực đoan; Y hiển nhiên hơn)",
+   "examples": [
+    {
+     "zh": "对上了年纪的人来说，连看似微不足道的生活细节，也有可能构成一道数字鸿沟，造成日常生活的不便。更不用说新冠肺炎疫情防控期间，由于老年人没有健康码以致无法乘坐公交、甚至无法出入小区的情况屡屡发生。",
+     "py": "Duì shàng le niánjì de rén láishuō, lián kànsì wēibùzúdào de shēnghuó xìjié, yě yǒu kěnéng gòuchéng yí dào shùzì hónggōu, zàochéng rìcháng shēnghuó de búbiàn. Gèng búyòng shuō xīnguān fèiyán yìqíng fángkòng qījiān, yóuyú lǎoniánrén méiyǒu jiànkāngmǎ yǐzhì wúfǎ chéngzuò gōngjiāo, shènzhì wúfǎ chūrù xiǎoqū de qíngkuàng lǚlǚ fāshēng.",
+     "vn": "Với người có tuổi, ngay cả những chi tiết đời thường tưởng chừng nhỏ nhặt cũng có thể trở thành một hố sâu số, gây bất tiện cho sinh hoạt. Chưa kể trong thời gian phòng chống dịch COVID-19, chuyện người già không có mã sức khoẻ nên không đi xe buýt được, thậm chí không ra vào được khu dân cư xảy ra liên tục."
+    },
+    {
+     "zh": "很多传统戏曲连中国人也不会唱，更不用说外国人了。",
+     "py": "Hěn duō chuántǒng xìqǔ lián Zhōngguórén yě bú huì chàng, gèng búyòng shuō wàiguórén le.",
+     "vn": "Nhiều loại hí khúc truyền thống ngay cả người Trung Quốc cũng không biết hát, huống chi người nước ngoài."
+    },
+    {
+     "zh": "他连那里的语言也不会说，更不用说融入当地社会了。",
+     "py": "Tā lián nàli de yǔyán yě bú huì shuō, gèng búyòng shuō róngrù dāngdì shèhuì le.",
+     "vn": "Anh ấy ngay cả tiếng ở đó cũng không biết nói, nói gì đến chuyện hoà nhập xã hội địa phương."
+    },
+    {
+     "zh": "这种老年机连上网也不行，更不用说扫码支付了，无非就是能打打电话而已。",
+     "py": "Zhè zhǒng lǎoniánjī lián shàngwǎng yě bùxíng, gèng búyòng shuō sǎomǎ zhīfù le, wúfēi jiùshì néng dǎda diànhuà éryǐ.",
+     "vn": "Loại điện thoại cho người già này ngay cả lên mạng cũng không được, nói gì đến quét mã thanh toán, chẳng qua chỉ gọi điện được thôi. (Ôn 无非 — 顶石 Bài 3)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他连复杂的菜都会做，更不用说简单的菜不会做了。",
+     "why": "Khẳng định → vế 更不用说 cũng khẳng định (càng biết làm). Logic: cái khó còn làm được thì cái dễ càng được.",
+     "right": "他连复杂的菜都会做，更不用说简单的菜了。"
+    },
+    {
+     "wrong": "奶奶连开机不会，更不用说发微信了。",
+     "why": "Sau 连 + X phải có 也 / 都.",
+     "right": "奶奶连开机也不会，更不用说发微信了。"
+    }
+   ]
+  },
+  {
+   "point": "……，以致……",
+   "explain": "以致 là liên từ đứng đầu VẾ SAU, dẫn ra KẾT QUẢ (thường là kết quả KHÔNG MONG MUỐN, nghiêm trọng) do tình hình ở vế trước gây ra. Tiếng Việt: “đến nỗi”, “dẫn đến”, “khiến cho”. Hay đi với 由于 ở vế trước: 由于……，以致…… (ví dụ 1, 3). Văn viết. Phân biệt: (1) 以致 ≠ 以至: 以至(于) chủ yếu chỉ mức độ “đến mức” (trung tính) và còn nghĩa “cho đến” (从古代以至现代); 以致 gần như luôn dẫn kết quả xấu. (2) 以致 ≠ 以便 (để tiện, chỉ mục đích tốt). (3) 以致 ≠ 导致: 导致 là động từ (A导致B), 以致 là liên từ nối hai vế. Lỗi hay gặp: dùng 以致 cho kết quả tốt.",
+   "rule": "(由于) + nguyên nhân，<strong style='color:var(--sky-d)'>以致</strong> + kết quả (xấu, nghiêm trọng)",
+   "examples": [
+    {
+     "zh": "由于老年人没有健康码以致无法乘坐公交、甚至无法出入小区的情况屡屡发生。",
+     "py": "Yóuyú lǎoniánrén méiyǒu jiànkāngmǎ yǐzhì wúfǎ chéngzuò gōngjiāo, shènzhì wúfǎ chūrù xiǎoqū de qíngkuàng lǚlǚ fāshēng.",
+     "vn": "Chuyện người già vì không có mã sức khoẻ đến nỗi không đi được xe buýt, thậm chí không ra vào được khu dân cư xảy ra liên tục."
+    },
+    {
+     "zh": "他最近经常熬夜加班，以致身体出现了亚健康状况。",
+     "py": "Tā zuìjìn jīngcháng áoyè jiābān, yǐzhì shēntǐ chūxiàn le yàjiànkāng zhuàngkuàng.",
+     "vn": "Dạo này anh ấy thường thức khuya tăng ca, đến nỗi cơ thể rơi vào tình trạng “cận bệnh” (sức khoẻ suy giảm)."
+    },
+    {
+     "zh": "由于资金迟迟不能到位，以致这个项目一直停留在图纸上。",
+     "py": "Yóuyú zījīn chíchí bù néng dàowèi, yǐzhì zhège xiàngmù yìzhí tíngliú zài túzhǐ shàng.",
+     "vn": "Do vốn mãi không về kịp, dự án này đến nay vẫn chỉ nằm trên bản vẽ."
+    },
+    {
+     "zh": "有人专钻政策的空子，以致真正需要帮助的老人反倒没拿到补贴。",
+     "py": "Yǒurén zhuān zuàn zhèngcè de kòngzi, yǐzhì zhēnzhèng xūyào bāngzhù de lǎorén fǎndào méi nádào bǔtiē.",
+     "vn": "Có kẻ chuyên lách kẽ hở chính sách, đến nỗi những cụ già thật sự cần giúp đỡ lại không nhận được trợ cấp. (Ôn 钻空子 — 顶石 Bài 3, 反倒 — Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他每天坚持练习口语，以致在比赛中得了第一名。",
+     "why": "以致 dẫn ra kết quả KHÔNG MONG MUỐN; kết quả tốt dùng 所以 / 因此 / 从而.",
+     "right": "他每天坚持练习口语，因此在比赛中得了第一名。"
+    },
+    {
+     "wrong": "以致他没带手机，他找不到回家的路了。",
+     "why": "以致 đứng đầu VẾ SAU (kết quả), không đứng ở vế nguyên nhân.",
+     "right": "他没带手机，以致找不到回家的路了。"
+    }
+   ]
+  },
+  {
+   "point": "一度……",
+   "explain": "一度 là phó từ, nghĩa: đã có MỘT LẦN hoặc MỘT KHOẢNG THỜI GIAN như vậy (有过一次或一段时间). Đứng trước động từ / tính từ / cụm vị ngữ: 一度引起社会关注 (từng có lúc gây chú ý), 一度心灰意冷 (đã có lúc nản lòng), 一度大厦林立 (từng có thời nhà cao tầng san sát). Thường hàm ý: giai đoạn đó đã QUA, hiện tại khác đi — nên hay đi kèm vế đối lập 如今却……, 后来……. So với 曾经: 曾经 chỉ nói “đã từng xảy ra” (có thể nhiều lần, không nhấn giai đoạn), 一度 nhấn “có một độ / một thời gian”. Sắc thái văn viết, báo chí. Chú ý: 一度 phó từ đọc yídù; còn trong 一年一度 thì 一度 = “một lần” (số từ + lượng từ).",
+   "rule": "Chủ ngữ + <strong style='color:var(--sky-d)'>一度</strong> + V / Adj，(如今 / 后来 + ……)",
+   "examples": [
+    {
+     "zh": "更不用说新冠肺炎疫情防控期间，由于老年人没有健康码以致无法乘坐公交、甚至无法出入小区的情况屡屡发生，一度引起社会关注。",
+     "py": "Gèng búyòng shuō xīnguān fèiyán yìqíng fángkòng qījiān, yóuyú lǎoniánrén méiyǒu jiànkāngmǎ yǐzhì wúfǎ chéngzuò gōngjiāo, shènzhì wúfǎ chūrù xiǎoqū de qíngkuàng lǚlǚ fāshēng, yídù yǐnqǐ shèhuì guānzhù.",
+     "vn": "Chưa kể trong thời gian phòng chống dịch, chuyện người già không có mã sức khoẻ nên không đi xe buýt, không vào được khu dân cư xảy ra liên tục, từng có lúc khiến cả xã hội quan tâm."
+    },
+    {
+     "zh": "他考研失败后，一度心灰意冷，对生活失去了信心。",
+     "py": "Tā kǎoyán shībài hòu, yídù xīnhuī-yìlěng, duì shēnghuó shīqù le xìnxīn.",
+     "vn": "Sau khi thi cao học trượt, anh ấy đã có lúc nản lòng thoái chí, mất niềm tin vào cuộc sống."
+    },
+    {
+     "zh": "这里一度大厦林立、车水马龙，如今却是一片荒芜。",
+     "py": "Zhèli yídù dàshà línlì, chēshuǐ-mǎlóng, rújīn què shì yí piàn huāngwú.",
+     "vn": "Nơi đây từng có thời nhà cao tầng san sát, xe cộ tấp nập, nay lại hoang tàn."
+    },
+    {
+     "zh": "毛坦厂中学一度被称为“高考工厂”，可换一个角度来看，它也给了很多寒门学子希望。",
+     "py": "Máotǎnchǎng zhōngxué yídù bèi chēngwéi “gāokǎo gōngchǎng”, kě huàn yí ge jiǎodù lái kàn, tā yě gěi le hěn duō hánmén xuézǐ xīwàng.",
+     "vn": "Trường trung học Mao Thản Xưởng từng có thời bị gọi là “nhà máy luyện thi đại học”, nhưng nhìn từ góc độ khác, nó cũng đem lại hy vọng cho nhiều học trò nhà nghèo. (Ôn 换一个角度（来看）— 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他明天一度要去北京开会。",
+     "why": "一度 chỉ một giai đoạn ĐÃ QUA, không dùng cho việc tương lai.",
+     "right": "他明天要去北京开会。"
+    },
+    {
+     "wrong": "这首歌在九十年代流行一度。",
+     "why": "一度 là phó từ, đứng TRƯỚC động từ.",
+     "right": "这首歌在九十年代一度十分流行。"
+    }
+   ]
+  },
+  {
+   "point": "鉴于……，……",
+   "explain": "鉴于 là giới từ, nghĩa: lấy một tình hình nào đó làm TIỀN ĐỀ để cân nhắc (以某种情况为前提加以考虑). Cấu trúc: 鉴于 + tình hình / sự thật，(chủ ngữ) + quyết định / đề nghị / cần làm gì. Tiếng Việt: “xét thấy”, “căn cứ vào”, “trước tình hình …”. Vế sau thường là HÀNH ĐỘNG có chủ đích của con người: 需要……, 决定……, 呼吁……, 建议……, 开始推测……. Hay dùng 鉴于此 / 鉴于这种情况 (xét thấy vậy). Văn viết rất trang trọng: văn bản, thông báo, báo chí, luận văn. Phân biệt với 由于: 由于 nêu nguyên nhân khách quan → kết quả tự nhiên (由于下雨，路很滑); 鉴于 nêu căn cứ → quyết định có ý thức (鉴于路很滑，学校决定停课). Câu kiểu *鉴于下雨，路很滑 là sai vì vế sau không phải quyết định.",
+   "rule": "<strong style='color:var(--sky-d)'>鉴于</strong> + tình hình / sự thật，(主语) + 需要 / 决定 / 呼吁 / 建议 + ……",
+   "examples": [
+    {
+     "zh": "鉴于老年人所面对的“数字困境”，这就需要年轻人来帮助父母和祖父母辈，进行“文化反哺”。",
+     "py": "Jiànyú lǎoniánrén suǒ miànduì de “shùzì kùnjìng”, zhè jiù xūyào niánqīngrén lái bāngzhù fùmǔ hé zǔfùmǔ bèi, jìnxíng “wénhuà fǎnbǔ”.",
+     "vn": "Xét đến “thế khó kỹ thuật số” mà người già đang gặp phải, cần người trẻ giúp đỡ thế hệ cha mẹ và ông bà, thực hiện “văn hoá phản bộ”."
+    },
+    {
+     "zh": "鉴于目前全球金融危机尚无转危为安的迹象，许多人开始推测经济迟滞将带来何种政治影响。",
+     "py": "Jiànyú mùqián quánqiú jīnróng wēijī shàng wú zhuǎnwēi-wéi'ān de jìxiàng, xǔduō rén kāishǐ tuīcè jīngjì chízhì jiāng dàilái hézhǒng zhèngzhì yǐngxiǎng.",
+     "vn": "Xét thấy khủng hoảng tài chính toàn cầu hiện vẫn chưa có dấu hiệu chuyển nguy thành an, nhiều người bắt đầu phỏng đoán kinh tế trì trệ sẽ mang lại ảnh hưởng chính trị gì."
+    },
+    {
+     "zh": "鉴于气候变化带来的不确定性，该国农业部长呼吁本国消费者减少肉类的购买。",
+     "py": "Jiànyú qìhòu biànhuà dàilái de bú quèdìngxìng, gāi guó nóngyè bùzhǎng hūyù běnguó xiāofèizhě jiǎnshǎo ròulèi de gòumǎi.",
+     "vn": "Trước những bất định do biến đổi khí hậu mang lại, bộ trưởng nông nghiệp nước này kêu gọi người tiêu dùng trong nước giảm mua thịt."
+    },
+    {
+     "zh": "鉴于学区房的价格水涨船高，政府不妨通过教师轮换让各校的师资相差无几。",
+     "py": "Jiànyú xuéqūfáng de jiàgé shuǐzhǎng-chuángāo, zhèngfǔ bùfáng tōngguò jiàoshī lúnhuàn ràng gè xiào de shīzī xiāngchà wújǐ.",
+     "vn": "Xét thấy giá nhà khu trường điểm cứ “nước lên thuyền lên”, nhà nước có thể thử dùng chế độ luân chuyển giáo viên để đội ngũ giáo viên các trường không chênh lệch nhau. (Ôn 水涨船高, 不妨, 相差无几 — 顶石 Bài 2)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "鉴于今天下大雨，路上很滑。",
+     "why": "Vế sau của 鉴于 phải là quyết định / hành động có chủ đích; nêu nguyên nhân – kết quả tự nhiên dùng 由于.",
+     "right": "由于今天下大雨，路上很滑。"
+    },
+    {
+     "wrong": "学校决定推迟考试，鉴于很多学生生病了。",
+     "why": "鉴于 + căn cứ thường đặt ĐẦU câu, quyết định ở sau.",
+     "right": "鉴于很多学生生病了，学校决定推迟考试。"
+    }
+   ]
+  },
+  {
+   "point": "……并举",
+   "explain": "并举 là động từ: đồng thời thực hiện (同时实施). Đứng SAU các việc được làm song song, làm vị ngữ: A 与 / 和 B 并举 (ví dụ 2: “引资”与“引智”并举), hoặc ghép bốn chữ cố định: 多措并举 (nhiều biện pháp cùng lúc — câu trong bài), 租售并举 (vừa cho thuê vừa bán), 防治并举, 教学科研并举. Có thể làm định ngữ: 租售并举的消费观念. Hay đi với 坚持 (kiên trì làm song song). Văn viết, văn kiện, khẩu hiệu chính sách. Không mang tân ngữ phía sau (sai: *并举A和B). Gần nghĩa thành ngữ 双管齐下 / 多管齐下. Học sinh Việt hay dịch “song song” rồi đặt 并举 lên trước — nhớ: 并举 luôn ở CUỐI.",
+   "rule": "A + 与 / 和 + B + <strong style='color:var(--sky-d)'>并举</strong>　|　<strong style='color:var(--sky-d)'>多措并举</strong>，+ V　|　坚持 + A 与 B + 并举",
+   "examples": [
+    {
+     "zh": "不少地方多措并举，帮助老年人融入移动互联网世界。",
+     "py": "Bùshǎo dìfang duōcuò-bìngjǔ, bāngzhù lǎoniánrén róngrù yídòng hùliánwǎng shìjiè.",
+     "vn": "Nhiều địa phương áp dụng đồng thời nhiều biện pháp, giúp người già hoà nhập thế giới Internet di động."
+    },
+    {
+     "zh": "坚持“引资”与“引智”并举，积极引进先进技术、管理经验和高素质人才。",
+     "py": "Jiānchí “yǐnzī” yǔ “yǐnzhì” bìngjǔ, jījí yǐnjìn xiānjìn jìshù, guǎnlǐ jīngyàn hé gāo sùzhì réncái.",
+     "vn": "Kiên trì song song “thu hút vốn” và “thu hút chất xám”, tích cực đưa vào công nghệ tiên tiến, kinh nghiệm quản lý và nhân tài chất lượng cao."
+    },
+    {
+     "zh": "租售并举的消费观念已经为许多市民所接受。",
+     "py": "Zūshòu bìngjǔ de xiāofèi guānniàn yǐjīng wéi xǔduō shìmín suǒ jiēshòu.",
+     "vn": "Quan niệm tiêu dùng “vừa thuê vừa mua” đã được nhiều người dân chấp nhận."
+    },
+    {
+     "zh": "要缩小城乡差距，固然要加大资金投入，但更要“输血”与“造血”并举。",
+     "py": "Yào suōxiǎo chéngxiāng chājù, gùrán yào jiādà zījīn tóurù, dàn gèng yào “shūxuè” yǔ “zàoxuè” bìngjǔ.",
+     "vn": "Muốn thu hẹp khoảng cách thành thị – nông thôn, tăng vốn đầu tư dĩ nhiên là cần, nhưng càng cần “truyền máu” và “tạo máu” song song. (Ôn 固然……但…… — 顶石 Bài 4)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "学校并举教学和科研。",
+     "why": "并举 không mang tân ngữ; các việc song song đứng TRƯỚC 并举.",
+     "right": "学校坚持教学和科研并举。"
+    },
+    {
+     "wrong": "为了治理污染，政府措施多并举。",
+     "why": "Cụm cố định là 多措并举, không tách ra.",
+     "right": "为了治理污染，政府多措并举。"
+    }
+   ]
+  },
+  {
+   "point": "致力（于）……",
+   "explain": "致力 = dồn sức lực vào một phương diện nào đó (把力量用在某个方面). Dạng phổ biến nhất: 致力于 + N / V (于 = vào). Sách ghi 致力（于）: 于 có thể lược khi tân ngữ ngắn, gọn (致力环保), nhưng dùng 于 thì an toàn hơn. Tân ngữ là SỰ NGHIỆP, MỤC TIÊU LÂU DÀI, có ý nghĩa: 致力于教育事业, 致力于优化环境, 致力于改进技术. Hay đi với 一生 / 多年来 / 始终 / 正 (đang). Văn viết, trang trọng: giới thiệu doanh nghiệp (本公司致力于……), tiểu sử, báo chí. Không dùng cho việc vặt hằng ngày (sai: 致力于打扫房间). Gần nghĩa: 投身 (lao vào), 专注于 (chuyên chú vào), 献身 (hiến thân).",
+   "rule": "Chủ ngữ + (一生 / 多年来 / 正) + <strong style='color:var(--sky-d)'>致力（于）</strong> + N / V (mục tiêu, sự nghiệp)",
+   "examples": [
+    {
+     "zh": "有医院调大门诊标识、诊间字体，改善在线预约系统布局，致力于优化老年就医环境。",
+     "py": "Yǒu yīyuàn tiáodà ménzhěn biāoshí, zhěnjiān zìtǐ, gǎishàn zàixiàn yùyuē xìtǒng bùjú, zhìlì yú yōuhuà lǎonián jiùyī huánjìng.",
+     "vn": "Có bệnh viện phóng to biển chỉ dẫn, cỡ chữ phòng khám, cải tiến bố cục hệ thống đặt lịch trực tuyến, dốc sức tối ưu môi trường khám chữa bệnh cho người già."
+    },
+    {
+     "zh": "医生们正致力于不断改进这项技术，并对其长期疗效进行研究。",
+     "py": "Yīshēngmen zhèng zhìlì yú búduàn gǎijìn zhè xiàng jìshù, bìng duì qí chángqī liáoxiào jìnxíng yánjiū.",
+     "vn": "Các bác sĩ đang dốc sức không ngừng cải tiến kỹ thuật này, đồng thời nghiên cứu hiệu quả điều trị lâu dài của nó."
+    },
+    {
+     "zh": "李老师用尽毕生的心血投身教学，致力于祖国的教育事业。",
+     "py": "Lǐ lǎoshī yòngjìn bìshēng de xīnxuè tóushēn jiàoxué, zhìlì yú zǔguó de jiàoyù shìyè.",
+     "vn": "Thầy Lý dồn hết tâm huyết cả đời cho việc dạy học, tận tâm với sự nghiệp giáo dục của đất nước."
+    },
+    {
+     "zh": "这位校长历来致力于推动教育公平，让寒门学子也有机会上好学校。",
+     "py": "Zhè wèi xiàozhǎng lìlái zhìlì yú tuīdòng jiàoyù gōngpíng, ràng hánmén xuézǐ yě yǒu jīhuì shàng hǎo xuéxiào.",
+     "vn": "Vị hiệu trưởng này xưa nay luôn dốc sức thúc đẩy công bằng giáo dục, để học trò nhà nghèo cũng có cơ hội vào trường tốt. (Ôn 历来 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我今天下午致力于洗衣服。",
+     "why": "致力于 dùng cho sự nghiệp, mục tiêu lâu dài có ý nghĩa, không dùng cho việc vặt.",
+     "right": "我今天下午一直在洗衣服。"
+    },
+    {
+     "wrong": "这家公司致力开发于新能源汽车。",
+     "why": "于 đi liền sau 致力: 致力于 + V + O.",
+     "right": "这家公司致力于开发新能源汽车。"
+    }
+   ]
+  },
+  {
+   "point": "由此可见，……／……由此可见（一斑）",
+   "explain": "由此可见 = “từ đây có thể thấy”: rút ra KẾT LUẬN từ sự thật, số liệu, ví dụ nêu ở trước. 由此 = từ cái này; 可见 = có thể thấy. Hai vị trí: (1) đầu câu / đầu vế kết luận: ……，由此可见，+ kết luận (ví dụ 1, 3); hoặc 由此可见 + N (ví dụ 2: 由此可见他们对这次考试的重视). (2) Đặt CUỐI câu, sau chủ đề được kết luận: N + 由此可见一斑 = qua đó thấy được phần nào N (一斑 = một vệt đốm trên da báo, từ thành ngữ 管中窥豹，可见一斑 — nhìn qua ống tre chỉ thấy một đốm báo, nhưng cũng đoán được cả con). Văn viết, rất hay dùng ở đoạn KẾT của văn nghị luận — chính là cách bài khoá kết thúc. Gần nghĩa: 可见, 由此看来, 这说明. Lưu ý: phần trước phải có dẫn chứng; không dùng 由此可见 khi chưa nêu căn cứ.",
+   "rule": "Dẫn chứng，<strong style='color:var(--sky-d)'>由此可见</strong>，+ kết luận　|　Dẫn chứng，<strong style='color:var(--sky-d)'>由此可见</strong> + N　|　Dẫn chứng，N + <strong style='color:var(--sky-d)'>由此可见一斑</strong>",
+   "examples": [
+    {
+     "zh": "由此可见，给老年人在风驰电掣的“快时代”留个“慢选项”，能填补代际间的数字沟壑，让老年人也享受到数字时代的馈赠。",
+     "py": "Yóucǐ kějiàn, gěi lǎoniánrén zài fēngchí-diànchè de “kuài shídài” liú ge “màn xuǎnxiàng”, néng tiánbǔ dàijì jiān de shùzì gōuhè, ràng lǎoniánrén yě xiǎngshòu dào shùzì shídài de kuìzèng.",
+     "vn": "Từ đó có thể thấy, chừa cho người già một “lựa chọn chậm” giữa “thời đại nhanh” vun vút có thể lấp đi khe sâu số giữa các thế hệ, để người già cũng được hưởng món quà của thời đại số."
+    },
+    {
+     "zh": "最近，教育主管部门频频查问学生的复习情况，由此可见他们对这次考试的重视。",
+     "py": "Zuìjìn, jiàoyù zhǔguǎn bùmén pínpín cháwèn xuésheng de fùxí qíngkuàng, yóucǐ kějiàn tāmen duì zhè cì kǎoshì de zhòngshì.",
+     "vn": "Gần đây cơ quan quản lý giáo dục liên tục hỏi han tình hình ôn tập của học sinh, qua đó có thể thấy họ coi trọng kỳ thi này thế nào."
+    },
+    {
+     "zh": "龟兔赛跑中的兔子在睡梦中被乌龟赶超，由此可见，一时领先不代表一世领先。",
+     "py": "Guītù sàipǎo zhōng de tùzi zài shuìmèng zhōng bèi wūguī gǎnchāo, yóucǐ kějiàn, yìshí lǐngxiān bú dàibiǎo yíshì lǐngxiān.",
+     "vn": "Trong cuộc chạy thi giữa rùa và thỏ, thỏ bị rùa vượt mặt khi đang ngủ, từ đó có thể thấy, dẫn trước nhất thời không có nghĩa là dẫn trước mãi mãi."
+    },
+    {
+     "zh": "过去“黄沙弥漫”的荒漠如今被改造成“国家生态公园”，政府对环保工作的重视由此可见一斑。",
+     "py": "Guòqu “huángshā mímàn” de huāngmò rújīn bèi gǎizào chéng “guójiā shēngtài gōngyuán”, zhèngfǔ duì huánbǎo gōngzuò de zhòngshì yóucǐ kějiàn yìbān.",
+     "vn": "Hoang mạc từng “cát vàng mù mịt” nay được cải tạo thành “công viên sinh thái quốc gia”, qua đó thấy được phần nào sự coi trọng của chính quyền đối với công tác bảo vệ môi trường."
+    },
+    {
+     "zh": "新生代农民工向往城市，却不被城市所接纳，由此可见，融入城市并非易事。",
+     "py": "Xīnshēngdài nóngmíngōng xiàngwǎng chéngshì, què bú bèi chéngshì suǒ jiēnà, yóucǐ kějiàn, róngrù chéngshì bìngfēi yìshì.",
+     "vn": "Lao động nhập cư thế hệ mới khao khát thành phố nhưng lại không được thành phố đón nhận, từ đó có thể thấy, hoà nhập thành phố không phải chuyện dễ. (Ôn 被……所……, 并非 — 顶石 Bài 4, Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "由此可见，我明天要去图书馆。",
+     "why": "由此可见 phải rút ra kết luận từ dẫn chứng ở trước; không dùng để nêu kế hoạch.",
+     "right": "我明天要去图书馆。"
+    },
+    {
+     "wrong": "他每天都练习书法，由此可见一斑他的毅力。",
+     "why": "由此可见一斑 đứng CUỐI, sau danh từ được kết luận.",
+     "right": "他每天都练习书法，他的毅力由此可见一斑。"
+    }
+   ]
+  },
+  {
+   "point": "信手拈来",
+   "explain": "成语 信手拈来 (xìnshǒu-niānlái): 信手 = tiện tay, tuỳ tay; 拈 = nhón, nhặt bằng đầu ngón tay. Nghĩa đen “tiện tay nhặt lấy” (随手拿来). Thường chỉ việc viết văn có thể tự do, thuần thục chọn từ ngữ, dùng điển cố mà chẳng cần nghĩ ngợi nhiều (多指写文章时能自由纯熟地选用词语或应用典故，用不着怎么思考). Nghĩa rộng: làm việc gì đó cực kỳ thành thạo, dễ dàng — như trong bài: 年轻人信手拈来的操作 (thao tác người trẻ làm dễ như bỡn). Làm định ngữ (信手拈来的操作), vị ngữ (写文章信手拈来), hoặc dạng 将 / 把 + N + 信手拈来. Sắc thái KHEN. Tiếng Việt: “dễ như trở bàn tay”, “thuộc như lòng bàn tay”, “tiện tay là có”. Chú ý chữ 拈 (niān), đừng viết nhầm 粘 / 沾.",
+   "rule": "(把 / 将 + N) + <strong style='color:var(--sky-d)'>信手拈来</strong>　|　<strong style='color:var(--sky-d)'>信手拈来</strong>的 + N",
+   "examples": [
+    {
+     "zh": "在社交软件上，年轻人信手拈来的操作，对家里的老年人来说可能会复杂得不行。",
+     "py": "Zài shèjiāo ruǎnjiàn shàng, niánqīngrén xìnshǒu-niānlái de cāozuò, duì jiāli de lǎoniánrén láishuō kěnéng huì fùzá de bùxíng.",
+     "vn": "Những thao tác trên mạng xã hội mà người trẻ làm dễ như trở bàn tay, với người già trong nhà có khi lại phức tạp vô cùng."
+    },
+    {
+     "zh": "由于他平时喜欢在写作上下功夫，所以不管写什么文章都可以信手拈来。",
+     "py": "Yóuyú tā píngshí xǐhuan zài xiězuò shang xià gōngfu, suǒyǐ bùguǎn xiě shénme wénzhāng dōu kěyǐ xìnshǒu-niānlái.",
+     "vn": "Vì ngày thường anh ấy chịu khó trau dồi việc viết, nên viết bài gì cũng thành văn dễ dàng."
+    },
+    {
+     "zh": "王教授知识渊博，讲起课时总是能将各种典故信手拈来，十分生动有趣。",
+     "py": "Wáng jiàoshòu zhīshi yuānbó, jiǎngqǐ kè shí zǒngshì néng jiāng gè zhǒng diǎngù xìnshǒu-niānlái, shífēn shēngdòng yǒuqù.",
+     "vn": "Giáo sư Vương học rộng hiểu sâu, khi giảng bài luôn dẫn đủ loại điển cố một cách thuần thục, vô cùng sinh động thú vị."
+    },
+    {
+     "zh": "她对唐诗宋词十分熟悉，写作文时名句信手拈来，乃至老师都自愧不如。",
+     "py": "Tā duì Tángshī Sòngcí shífēn shúxi, xiě zuòwén shí míngjù xìnshǒu-niānlái, nǎizhì lǎoshī dōu zìkuì-bùrú.",
+     "vn": "Cô ấy thuộc thơ Đường từ Tống rất kỹ, viết văn cứ tiện tay là dẫn được câu hay, thậm chí thầy giáo cũng tự thấy không bằng. (Ôn 乃至 — 顶石 Bài 2)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他信手拈来地完成了作业。",
+     "why": "信手拈来 hiếm khi làm trạng ngữ với 地 cho hành động chung chung; dùng làm vị ngữ / định ngữ, hoặc nói 轻轻松松地.",
+     "right": "作业对他来说是信手拈来的事。"
+    },
+    {
+     "wrong": "这些典故他信手粘来。",
+     "why": "Chữ đúng là 拈 (niān, nhón bằng ngón tay), không phải 粘 (dính).",
+     "right": "这些典故他信手拈来。"
+    }
+   ]
+  },
+  {
+   "point": "图文并茂",
+   "explain": "成语 图文并茂 (túwén-bìngmào): 图 = hình ảnh, 文 = chữ, 并 = cùng, 茂 = tươi tốt, phong phú. Chỉ một bài viết / cuốn sách có hình ảnh và chữ viết đều phong phú, đặc sắc, bổ trợ cho nhau làm nổi bật nhau (指在一篇文章里，图片和文字都很丰富多彩，相得益彰). Dùng cho sách, báo, bài viết, tài liệu, báo cáo, áp phích, bài đăng mạng. Làm vị ngữ (内容详细、图文并茂) hoặc định ngữ (图文并茂的报道). Sắc thái KHEN. Tiếng Việt: “hình ảnh minh hoạ phong phú”, “có hình có chữ, sinh động”. Cấu trúc 并茂 giống 声情并茂 (giọng và tình cảm đều hay — khi đọc diễn cảm).",
+   "rule": "N（书 / 文章 / 报道 / 说明书）+ <strong style='color:var(--sky-d)'>图文并茂</strong>　|　<strong style='color:var(--sky-d)'>图文并茂</strong>的 + N",
+   "examples": [
+    {
+     "zh": "浙江杭州一个女孩为外婆手绘了一份“微信使用说明书”，字迹工整、内容详细、图文并茂。",
+     "py": "Zhèjiāng Hángzhōu yí ge nǚhái wèi wàipó shǒuhuì le yí fèn “Wēixìn shǐyòng shuōmíngshū”, zìjì gōngzhěng, nèiróng xiángxì, túwén-bìngmào.",
+     "vn": "Một cô gái ở Hàng Châu, Chiết Giang tự tay vẽ cho bà ngoại bản “hướng dẫn sử dụng WeChat”, chữ ngay ngắn, nội dung chi tiết, có hình có chữ sinh động."
+    },
+    {
+     "zh": "今天凤凰网的头版新闻图文并茂，读者们纷纷点赞。",
+     "py": "Jīntiān Fènghuáng Wǎng de tóubǎn xīnwén túwén-bìngmào, dúzhěmen fēnfēn diǎnzàn.",
+     "vn": "Tin trang nhất hôm nay của Phượng Hoàng Võng hình ảnh và chữ đều phong phú, độc giả đua nhau thả tim."
+    },
+    {
+     "zh": "文化节的盛况空前，来自各地的记者在现场向世界发出了图文并茂的报道。",
+     "py": "Wénhuàjié de shèngkuàng kōngqián, láizì gèdì de jìzhě zài xiànchǎng xiàng shìjiè fāchū le túwén-bìngmào de bàodào.",
+     "vn": "Lễ hội văn hoá đông vui chưa từng có, phóng viên khắp nơi tại hiện trường gửi tới thế giới những bài phóng sự đầy đủ hình ảnh và chữ."
+    },
+    {
+     "zh": "这本教材图文并茂，可谓是初学者的最佳选择。",
+     "py": "Zhè běn jiàocái túwén-bìngmào, kěwèi shì chūxuézhě de zuìjiā xuǎnzé.",
+     "vn": "Cuốn giáo trình này có hình có chữ sinh động, có thể nói là lựa chọn tốt nhất cho người mới học. (Ôn 可谓是 — 顶石 Bài 3)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他说话图文并茂，大家都爱听。",
+     "why": "图文并茂 chỉ dùng cho tài liệu có HÌNH và CHỮ; lời nói không có hình → dùng 生动有趣 / 声情并茂.",
+     "right": "他说话生动有趣，大家都爱听。"
+    },
+    {
+     "wrong": "这份报告很图文并茂。",
+     "why": "Thành ngữ đã mang mức độ, không thêm 很.",
+     "right": "这份报告图文并茂。"
+    }
+   ]
+  },
+  {
+   "point": "力不从心",
+   "explain": "成语 力不从心 (lìbùcóngxīn): trong lòng muốn làm nhưng sức lực hoặc năng lực không làm nổi (指心里想做，但力量或能力办不到). Tiếng Việt có đúng thành ngữ Hán Việt “lực bất tòng tâm” — nghĩa trùng khít. Hay đi với: 感到 / 觉得 + 力不从心 (ví dụ 1, 2), 越来越力不从心 (ví dụ 3), 有些 / 常常 + 力不从心. Chủ ngữ thường là người già yếu, người quá tải công việc, người thiếu năng lực trước yêu cầu mới. Có thể dùng 对 + N + 感到力不从心 (đối với … thấy lực bất tòng tâm). Lưu ý trật tự chữ: 力 / 不 / 从 / 心 — sức không theo kịp lòng; đừng viết 心不从力.",
+   "rule": "(对 + N) + 感到 / 觉得 / 越来越 + <strong style='color:var(--sky-d)'>力不从心</strong>",
+   "examples": [
+    {
+     "zh": "然而，一些老年人对此却感到力不从心。",
+     "py": "Rán'ér, yìxiē lǎoniánrén duì cǐ què gǎndào lìbùcóngxīn.",
+     "vn": "Thế nhưng, một số người cao tuổi lại cảm thấy lực bất tòng tâm trước điều này."
+    },
+    {
+     "zh": "我年纪渐大，但要做的事还很多，所以常感到力不从心。",
+     "py": "Wǒ niánjì jiàn dà, dàn yào zuò de shì hái hěn duō, suǒyǐ cháng gǎndào lìbùcóngxīn.",
+     "vn": "Tuổi tôi ngày một cao, nhưng việc phải làm vẫn còn nhiều, nên thường thấy lực bất tòng tâm."
+    },
+    {
+     "zh": "学语文如果只局限于教材，不关注阅读，那么学生进入中学后就会越来越力不从心。",
+     "py": "Xué yǔwén rúguǒ zhǐ júxiàn yú jiàocái, bù guānzhù yuèdú, nàme xuésheng jìnrù zhōngxué hòu jiù huì yuèláiyuè lìbùcóngxīn.",
+     "vn": "Học ngữ văn nếu chỉ bó hẹp trong sách giáo khoa, không chú ý đọc thêm, thì học sinh lên cấp hai sẽ ngày càng đuối sức."
+    },
+    {
+     "zh": "纵然他很想把照顾爷爷的事都包下来，可工作一忙，难免感到力不从心。",
+     "py": "Zòngrán tā hěn xiǎng bǎ zhàogu yéye de shì dōu bāo xiàlai, kě gōngzuò yì máng, nánmiǎn gǎndào lìbùcóngxīn.",
+     "vn": "Cho dù anh ấy rất muốn gánh hết việc chăm sóc ông, nhưng công việc bận lên thì khó tránh khỏi lực bất tòng tâm. (Ôn 纵然……也／可…… — 顶石 Bài 4)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他力不从心地完成了任务。",
+     "why": "力不从心 = làm KHÔNG NỔI; nói “đã hoàn thành” là mâu thuẫn. Muốn nói “gắng gượng hoàn thành” dùng 勉强.",
+     "right": "他勉强完成了任务，觉得有些力不从心。"
+    },
+    {
+     "wrong": "这个工作太力不从心了。",
+     "why": "Chủ ngữ của 力不从心 là NGƯỜI (cảm thấy), không phải công việc; cũng không thêm 太.",
+     "right": "做这个工作，我感到力不从心。"
+    }
+   ]
+  },
+  {
+   "point": "秩序井然",
+   "explain": "成语 秩序井然 (zhìxù-jǐngrán): 秩序 = trật tự; 井然 = ngay ngắn, có thứ lớp (như các ô ruộng 井). Nghĩa: quản lý nề nếp, có trật tự, không hỗn loạn (管理规范，有条理、不混乱). Dùng cho nơi đông người, sự kiện, hoạt động: 现场 / 考场 / 会场 + 秩序井然, 就医问诊秩序井然. Làm vị ngữ (现场秩序井然), trạng ngữ với 地 (秩序井然地排队), định ngữ. Sắc thái văn viết, báo chí, KHEN. Trái nghĩa: 乱七八糟, 一片混乱, 杂乱无章. Gần nghĩa: 井井有条 (đâu ra đấy — thường nói về công việc, đồ đạc, cách sắp xếp).",
+   "rule": "N（现场 / 考场 / 交通）+ <strong style='color:var(--sky-d)'>秩序井然</strong>　|　<strong style='color:var(--sky-d)'>秩序井然</strong>地 + V（排队 / 退场）",
+   "examples": [
+    {
+     "zh": "预约挂号使得就医问诊秩序井然。",
+     "py": "Yùyuē guàhào shǐde jiùyī wènzhěn zhìxù-jǐngrán.",
+     "vn": "Đặt lịch khám trước khiến việc khám chữa bệnh đâu ra đấy."
+    },
+    {
+     "zh": "在各班老师的带领下，学生们秩序井然地排队走进了博物馆。",
+     "py": "Zài gè bān lǎoshī de dàilǐng xià, xuéshengmen zhìxù-jǐngrán de páiduì zǒujìn le bówùguǎn.",
+     "vn": "Dưới sự dẫn dắt của giáo viên các lớp, học sinh xếp hàng trật tự đi vào bảo tàng."
+    },
+    {
+     "zh": "比赛结束，观众们依次退场，没有争先恐后，没有拥挤堵塞，现场秩序井然。",
+     "py": "Bǐsài jiéshù, guānzhòngmen yīcì tuìchǎng, méiyǒu zhēngxiān-kǒnghòu, méiyǒu yōngjǐ dǔsè, xiànchǎng zhìxù-jǐngrán.",
+     "vn": "Trận đấu kết thúc, khán giả lần lượt ra về, không chen lấn, không ùn tắc, hiện trường trật tự ngay ngắn."
+    },
+    {
+     "zh": "食堂引进了扫码取餐系统，原本拥挤的窗口前反倒变得秩序井然了。",
+     "py": "Shítáng yǐnjìn le sǎomǎ qǔcān xìtǒng, yuánběn yōngjǐ de chuāngkǒu qián fǎndào biànde zhìxù-jǐngrán le.",
+     "vn": "Nhà ăn đưa vào hệ thống quét mã lấy suất ăn, trước các ô cửa vốn đông nghịt lại hoá ra trật tự đâu vào đấy. (Ôn 反倒 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他的书桌秩序井然。",
+     "why": "秩序井然 dùng cho nơi đông người, hoạt động có trật tự; đồ đạc gọn gàng dùng 井井有条 / 整整齐齐.",
+     "right": "他的书桌收拾得井井有条。"
+    },
+    {
+     "wrong": "考场非常秩序井然。",
+     "why": "Thành ngữ không thêm 非常 / 很.",
+     "right": "考场秩序井然。"
+    }
+   ]
+  },
+  {
+   "point": "一筹莫展",
+   "explain": "成语 一筹莫展 (yìchóu-mòzhǎn): 筹 = thẻ tre để tính toán → kế sách; 莫 = không; 展 = triển khai, thi thố. Nghĩa đen “một kế cũng không thi thố được”: gặp việc không đưa ra được chút cách nào, không có tiến triển gì (形容遇事拿不出一点办法，没有任何进展). Tiếng Việt: “bó tay”, “hết đường xoay xở”, “bế tắc”. Làm vị ngữ (让人一筹莫展, 警方一筹莫展), định ngữ (一筹莫展的老人). Hay đi với 让 / 令 + người + 一筹莫展, 对 + N + 一筹莫展. So với 无所适从 (không biết theo bên nào / làm thế nào — do có QUÁ NHIỀU lựa chọn, chỉ dẫn mâu thuẫn), 一筹莫展 là KHÔNG CÓ cách nào cả. Sắc thái văn viết.",
+   "rule": "(对 + N) + <strong style='color:var(--sky-d)'>一筹莫展</strong>　|　让 / 令 + 人 + <strong style='color:var(--sky-d)'>一筹莫展</strong>　|　<strong style='color:var(--sky-d)'>一筹莫展</strong>的 + N",
+   "examples": [
+    {
+     "zh": "一筹莫展的老人不得不站在挂号机前寻求导医的帮助。",
+     "py": "Yìchóu-mòzhǎn de lǎorén bùdébù zhàn zài guàhàojī qián xúnqiú dǎoyī de bāngzhù.",
+     "vn": "Các cụ già bó tay chẳng biết làm sao đành phải đứng trước máy lấy số nhờ nhân viên hướng dẫn giúp."
+    },
+    {
+     "zh": "汽车在高速公路上突然熄火，手机又没了电，如此窘境，让人一筹莫展。",
+     "py": "Qìchē zài gāosùgōnglù shàng tūrán xīhuǒ, shǒujī yòu méi le diàn, rúcǐ jiǒngjìng, ràng rén yìchóu-mòzhǎn.",
+     "vn": "Ô tô đột nhiên chết máy trên cao tốc, điện thoại lại hết pin, tình cảnh khốn đốn như thế khiến người ta hết đường xoay xở."
+    },
+    {
+     "zh": "由于案情离奇曲折，几乎没有留下任何线索，当地警方一筹莫展。",
+     "py": "Yóuyú ànqíng líqí qūzhé, jīhū méiyǒu liúxià rènhé xiànsuǒ, dāngdì jǐngfāng yìchóu-mòzhǎn.",
+     "vn": "Vì vụ án ly kỳ phức tạp, gần như không để lại manh mối nào, cảnh sát địa phương đành bó tay."
+    },
+    {
+     "zh": "眼看截止日期就要到了，论文却毫无进展，他偏偏又病倒了，真是一筹莫展。",
+     "py": "Yǎnkàn jiézhǐ rìqī jiù yào dào le, lùnwén què háowú jìnzhǎn, tā piānpiān yòu bìngdǎo le, zhēnshì yìchóu-mòzhǎn.",
+     "vn": "Mắt thấy hạn chót sắp đến mà luận văn chẳng tiến triển gì, cậu ấy lại cứ nhằm lúc ấy mà đổ bệnh, đúng là bế tắc. (Ôn 偏偏 — 顶石 Bài 1, 截止 — bài này)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他一筹莫展地想出了一个好办法。",
+     "why": "一筹莫展 = KHÔNG nghĩ ra cách nào; không thể đi với “nghĩ ra cách hay”.",
+     "right": "他苦思冥想，终于想出了一个好办法。"
+    },
+    {
+     "wrong": "这个问题很一筹莫展。",
+     "why": "Chủ ngữ của 一筹莫展 là người (bó tay), không phải vấn đề; không thêm 很.",
+     "right": "这个问题让大家一筹莫展。"
+    }
+   ]
+  },
+  {
+   "point": "无所适从",
+   "explain": "成语 无所适从 (wúsuǒshìcóng): 适 = đi đến; 从 = nghe theo. Nghĩa: không biết nên nghe theo cái nào / không biết làm thế nào mới phải (指不知听从哪一个好或不知怎么办才好). Nguyên nhân thường là: có quá nhiều lựa chọn, chỉ dẫn mâu thuẫn, quy định thay đổi liên tục, hoặc môi trường hoàn toàn mới lạ. Hay dùng: 让 / 使 / 弄得 + người + 无所适从 (ví dụ 2, 3), 感到无所适从, 一时（间）无所适从. Tiếng Việt: “lúng túng không biết theo đường nào”, “chẳng biết đâu mà lần”. Phân biệt: 一筹莫展 = không có cách nào; 力不从心 = có ý muốn nhưng không đủ sức; 无所适从 = không biết theo cách nào. Sắc thái văn viết.",
+   "rule": "让 / 使 / 弄得 + 人 + (一时) + <strong style='color:var(--sky-d)'>无所适从</strong>　|　感到 + <strong style='color:var(--sky-d)'>无所适从</strong>",
+   "examples": [
+    {
+     "zh": "在餐厅，扫码点餐、移动支付方便又卫生，而还在使用老年机的人就会无所适从。",
+     "py": "Zài cāntīng, sǎomǎ diǎncān, yídòng zhīfù fāngbiàn yòu wèishēng, ér hái zài shǐyòng lǎoniánjī de rén jiù huì wúsuǒshìcóng.",
+     "vn": "Ở nhà hàng, quét mã gọi món, thanh toán di động vừa tiện vừa vệ sinh, còn người vẫn dùng điện thoại cho người già thì sẽ lúng túng chẳng biết làm sao."
+    },
+    {
+     "zh": "太多人对他提出建议，弄得他一时间无所适从。",
+     "py": "Tài duō rén duì tā tíchū jiànyì, nòng de tā yìshíjiān wúsuǒshìcóng.",
+     "vn": "Quá nhiều người góp ý cho anh ấy, khiến anh nhất thời không biết nghe theo ai."
+    },
+    {
+     "zh": "如果政府政策摇摆，缺乏连续性，便会让民众无所适从，从而失去公信力。",
+     "py": "Rúguǒ zhèngfǔ zhèngcè yáobǎi, quēfá liánxùxìng, biàn huì ràng mínzhòng wúsuǒshìcóng, cóng'ér shīqù gōngxìnlì.",
+     "vn": "Nếu chính sách của chính quyền dao động, thiếu tính liên tục, sẽ khiến người dân không biết đường nào mà theo, từ đó đánh mất uy tín."
+    },
+    {
+     "zh": "各种育儿理论层出不穷，年轻父母反倒更加无所适从了。",
+     "py": "Gè zhǒng yù'ér lǐlùn céngchū-bùqióng, niánqīng fùmǔ fǎndào gèngjiā wúsuǒshìcóng le.",
+     "vn": "Đủ loại lý thuyết nuôi dạy con liên tục xuất hiện, các bậc cha mẹ trẻ lại càng thêm lúng túng không biết theo cái nào. (Ôn 层出不穷 — 顶石 Bài 2, 反倒 — Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他无所适从地选好了专业。",
+     "why": "无所适从 = không biết chọn thế nào; mâu thuẫn với “đã chọn xong”.",
+     "right": "面对那么多专业，他一时无所适从，不知道选哪个好。"
+    },
+    {
+     "wrong": "这些规定无所适从了大家。",
+     "why": "无所适从 không mang tân ngữ; dùng 让 / 使 + người + 无所适从.",
+     "right": "这些规定让大家无所适从。"
+    }
+   ]
+  },
+  {
+   "point": "微不足道",
+   "explain": "成语 微不足道 (wēibùzúdào): 微 = nhỏ bé; 不足 = không đáng; 道 = nói. Nghĩa: ý nghĩa, giá trị… nhỏ đến mức không đáng nhắc tới (指意义、价值等小得不值得一提). Làm định ngữ (微不足道的小事 / 细节 / 作用), vị ngữ (个人的作用是微不足道的). Hay đi với 看似 (tưởng chừng): 看似微不足道 — như trong bài, nhấn mạnh “tưởng nhỏ mà hoá ra lớn”. Cũng dùng KHIÊM TỐN khi nói về đóng góp của mình: 我只做了一点微不足道的工作. Tiếng Việt: “nhỏ nhặt”, “không đáng kể”, “chẳng đáng nhắc tới”. Gần nghĩa: 不值一提, 九牛一毛 (rất nhỏ trong tổng thể lớn).",
+   "rule": "<strong style='color:var(--sky-d)'>微不足道</strong>的 + N（小事 / 细节 / 作用）　|　N + 是 + <strong style='color:var(--sky-d)'>微不足道</strong>的　|　看似 + <strong style='color:var(--sky-d)'>微不足道</strong>",
+   "examples": [
+    {
+     "zh": "对上了年纪的人来说，连看似微不足道的生活细节，也有可能构成一道数字鸿沟。",
+     "py": "Duì shàng le niánjì de rén láishuō, lián kànsì wēibùzúdào de shēnghuó xìjié, yě yǒu kěnéng gòuchéng yí dào shùzì hónggōu.",
+     "vn": "Với người có tuổi, ngay cả những chi tiết đời thường tưởng chừng nhỏ nhặt cũng có thể trở thành một hố sâu số."
+    },
+    {
+     "zh": "个人的作用是微不足道的，集体的力量才是成功的关键。",
+     "py": "Gèrén de zuòyòng shì wēibùzúdào de, jítǐ de lìliang cái shì chénggōng de guānjiàn.",
+     "vn": "Vai trò của cá nhân là nhỏ bé, sức mạnh tập thể mới là chìa khoá thành công."
+    },
+    {
+     "zh": "我们不要把精力全放在微不足道的小事上，要学会抓大放小。",
+     "py": "Wǒmen búyào bǎ jīnglì quán fàngzài wēibùzúdào de xiǎoshì shàng, yào xuéhuì zhuā dà fàng xiǎo.",
+     "vn": "Chúng ta đừng dồn hết sức vào những chuyện vặt không đáng kể, phải biết nắm việc lớn, buông việc nhỏ."
+    },
+    {
+     "zh": "这笔钱对富二代来说固然微不足道，但对山区的孩子来说却意义重大。",
+     "py": "Zhè bǐ qián duì fù'èrdài láishuō gùrán wēibùzúdào, dàn duì shānqū de háizi láishuō què yìyì zhòngdà.",
+     "vn": "Khoản tiền này với con nhà giàu dĩ nhiên chẳng đáng là bao, nhưng với trẻ em vùng núi lại có ý nghĩa rất lớn. (Ôn 固然……但…… — 顶石 Bài 4; 富二代 — Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "这件事很微不足道。",
+     "why": "Thành ngữ đã chứa mức độ, không thêm 很.",
+     "right": "这件事微不足道。"
+    },
+    {
+     "wrong": "他的贡献是微不足道，大家都很感谢他。",
+     "why": "Mâu thuẫn ý: đã “không đáng kể” mà mọi người lại rất biết ơn. Nếu muốn khen, đổi thành câu khiêm tốn của chính người đó.",
+     "right": "他说自己的贡献微不足道，可大家都很感谢他。"
+    }
+   ]
+  },
+  {
+   "point": "风驰电掣",
+   "explain": "成语 风驰电掣 (fēngchí-diànchè): 驰 = phóng nhanh; 掣 = loé, vụt qua (chớp loé). Nghĩa: cực kỳ nhanh, như gió thổi, như chớp loé (形容非常迅速，像风吹闪电一样). Dùng cho xe cộ, người chạy, và nghĩa bóng cho nhịp sống, thời đại: 风驰电掣的“快时代” (trong bài). Làm định ngữ (风驰电掣的快时代), trạng ngữ với 般 / 一般 (风驰电掣般冲向终点 — ví dụ 2), bổ ngữ (开得风驰电掣一般 — ví dụ 3). Tiếng Việt: “nhanh như gió”, “nhanh như chớp”, “vun vút”. Gần nghĩa: 飞快, 一闪而过. Sắc thái văn viết, miêu tả sinh động. Chú ý chữ 掣 (chè) đọc dễ sai.",
+   "rule": "<strong style='color:var(--sky-d)'>风驰电掣</strong>的 + N　|　<strong style='color:var(--sky-d)'>风驰电掣</strong>般 + V　|　V得 + <strong style='color:var(--sky-d)'>风驰电掣</strong>一般",
+   "examples": [
+    {
+     "zh": "给老年人在风驰电掣的“快时代”留个“慢选项”。",
+     "py": "Gěi lǎoniánrén zài fēngchí-diànchè de “kuài shídài” liú ge “màn xuǎnxiàng”.",
+     "vn": "Chừa cho người già một “lựa chọn chậm” giữa “thời đại nhanh” vun vút như gió cuốn chớp giật."
+    },
+    {
+     "zh": "在百米赛中，运动员们一个个风驰电掣般冲向终点。",
+     "py": "Zài bǎi mǐ sài zhōng, yùndòngyuánmen yígègè fēngchí-diànchè bān chōngxiàng zhōngdiǎn.",
+     "vn": "Trong cuộc thi chạy 100 mét, các vận động viên lần lượt lao về đích nhanh như gió."
+    },
+    {
+     "zh": "他把车开得风驰电掣一般，我坐在车上紧张不已。",
+     "py": "Tā bǎ chē kāi de fēngchí-diànchè yìbān, wǒ zuò zài chē shàng jǐnzhāng bùyǐ.",
+     "vn": "Anh ta lái xe nhanh như chớp, tôi ngồi trên xe căng thẳng không thôi."
+    },
+    {
+     "zh": "过年回家的人们匆匆坐上风驰电掣的高铁，只为早一点见到家人。",
+     "py": "Guònián huíjiā de rénmen cōngcong zuòshang fēngchí-diànchè de gāotiě, zhǐ wèi zǎo yìdiǎn jiàndào jiārén.",
+     "vn": "Những người về quê ăn Tết vội vã lên chuyến tàu cao tốc vun vút, chỉ mong sớm gặp người thân. (Ôn 匆匆 — 顶石 Bài 4)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "这只蜗牛爬得风驰电掣。",
+     "why": "风驰电掣 tả tốc độ RẤT NHANH; ốc sên bò chậm → mâu thuẫn.",
+     "right": "这只蜗牛爬得慢吞吞的。"
+    },
+    {
+     "wrong": "他风驰电掣地慢慢走了过来。",
+     "why": "风驰电掣 (cực nhanh) mâu thuẫn với 慢慢.",
+     "right": "他风驰电掣般地冲了过来。"
+    }
+   ]
+  }
+ ]
+}

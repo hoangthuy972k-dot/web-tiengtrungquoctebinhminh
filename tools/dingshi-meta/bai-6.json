@@ -1,0 +1,561 @@
+{
+ "zh": "群体性孤独：网络社交正在扼杀深度关系",
+ "py": "Qúntǐxìng gūdú: wǎngluò shèjiāo zhèngzài èshā shēndù guānxì",
+ "vn": "Cô đơn giữa đám đông: giao tiếp trên mạng đang bóp chết những mối quan hệ sâu sắc",
+ "topic": "第2单元 时代篇 · Thời đại",
+ "vocabCount": 41,
+ "synonymCount": 3,
+ "grammar": [
+  {
+   "point": "与……形成对比的是……",
+   "explain": "Khung câu dùng để ĐỐI CHIẾU hai sự việc trái ngược nhau, làm nổi bật vế sau. Cấu trúc: 与 + A + 形成（鲜明 / 强烈的）对比的是 + B. A là sự việc vừa nêu (hay thay bằng 此 = điều này: 与此形成对比的是……), B là sự việc trái ngược. B có thể là danh từ (另一组数据, 弟弟的莽撞) hoặc cả một mệnh đề (我还在原地踏步). Thêm 鲜明 / 强烈 để nhấn sự tương phản. Hai vế phải cùng loại để so được: tính cách ↔ tính cách, số liệu ↔ số liệu. Sắc thái văn viết, rất hay gặp trong báo chí, báo cáo số liệu. Tiếng Việt: “trái ngược với … là …”, “đối lập với điều đó là …”. Khẩu ngữ có thể nói: 相比之下……, 可是…….",
+   "rule": "<strong style='color:var(--sky-d)'>与 + A（/ 此）+ 形成（鲜明的）对比的是</strong> + B（N / mệnh đề）",
+   "examples": [
+    {
+     "zh": "报告显示：微信月活跃用户已突破11亿，与此形成对比的是另一组数据：有超过一亿人设置了“朋友圈三天可见”。",
+     "py": "Bàogào xiǎnshì: Wēixìn yuè huóyuè yònghù yǐ tūpò 11 yì, yǔ cǐ xíngchéng duìbǐ de shì lìng yì zǔ shùjù: yǒu chāoguò yí yì rén shèzhì le “péngyǒuquān sān tiān kějiàn”.",
+     "vn": "Báo cáo cho thấy: người dùng hoạt động hằng tháng của WeChat đã vượt 1,1 tỷ; trái ngược với điều đó là một bộ số liệu khác: có hơn một trăm triệu người cài đặt “vòng bạn bè hiển thị ba ngày”."
+    },
+    {
+     "zh": "他仅用三年的时间就升任总经理助理，与他的成功形成鲜明对比的是我还在原地踏步。",
+     "py": "Tā jǐn yòng sān nián de shíjiān jiù shēngrèn zǒngjīnglǐ zhùlǐ, yǔ tā de chénggōng xíngchéng xiānmíng duìbǐ de shì wǒ hái zài yuándì tàbù.",
+     "vn": "Anh ấy chỉ mất ba năm đã được thăng làm trợ lý tổng giám đốc; đối lập rõ rệt với thành công của anh ấy là tôi vẫn còn giậm chân tại chỗ."
+    },
+    {
+     "zh": "双胞胎的性格也可能差异很大，与哥哥沉稳的性格形成对比的是弟弟的莽撞。",
+     "py": "Shuāngbāotāi de xìnggé yě kěnéng chāyì hěn dà, yǔ gēge chénwěn de xìnggé xíngchéng duìbǐ de shì dìdi de mǎngzhuàng.",
+     "vn": "Tính cách của anh em sinh đôi cũng có thể khác nhau rất xa: trái ngược với sự điềm đạm của người anh là sự lỗ mãng của người em."
+    },
+    {
+     "zh": "城里的孩子课外班一个接一个，与此形成鲜明对比的是，山区的孩子连一本课外书也没有，更不用说上兴趣班了。",
+     "py": "Chéng lǐ de háizi kèwài bān yí ge jiē yí ge, yǔ cǐ xíngchéng xiānmíng duìbǐ de shì, shānqū de háizi lián yì běn kèwài shū yě méiyǒu, gèng búyòng shuō shàng xìngqù bān le.",
+     "vn": "Trẻ ở thành phố học hết lớp ngoại khoá này đến lớp khác; đối lập rõ rệt với điều đó, trẻ vùng núi đến một cuốn sách đọc thêm cũng không có, nói gì đến học lớp năng khiếu. (Ôn 连……也……，更不用说…… — 顶石 Bài 5)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "与哥哥的外向形成对比是弟弟的内向。",
+     "why": "Thiếu 的: cụm 与……形成对比 phải làm định ngữ cho 的是 (“cái đối lập với… là…”).",
+     "right": "与哥哥的外向形成对比的是弟弟的内向。"
+    },
+    {
+     "wrong": "与城市的热闹形成对比的是农村。",
+     "why": "Hai vế không cùng loại: “sự náo nhiệt của thành phố” phải đối với “sự yên tĩnh của nông thôn”, không đối với “nông thôn”.",
+     "right": "与城市的热闹形成对比的是农村的安静。"
+    }
+   ]
+  },
+  {
+   "point": "说／讲白了",
+   "explain": "Sách giải thích: 用浅显易懂的话，对刚提过的事作进一步或更透彻的说明 — dùng lời lẽ dễ hiểu để nói rõ hơn, thấu đáo hơn về điều VỪA nhắc tới. Vế trước thường là cách nói dài dòng, “sang trọng”, khó hiểu; sau 说白了 là bản chất được nói thẳng, ngắn gọn, nhiều khi hơi “phũ”. Hay đi với 就是 / 都是 / 其实就是 / 无非是. Vị trí: đầu vế sau, sau dấu phẩy, hoặc chen giữa chủ ngữ và vị ngữ (说白了，都是为了……). 说白了 = 讲白了, khẩu ngữ, nhưng cũng hay dùng trong văn nghị luận để “lật mặt” vấn đề. Phân biệt với 说到底 (điểm 3): 说白了 nhấn “nói cho DỄ HIỂU”, 说到底 nhấn “xét đến CÙNG, tận gốc”. Tiếng Việt: “nói trắng ra”, “nói thẳng ra”, “nói nôm na là”.",
+   "rule": "……（cách nói phức tạp），<strong style='color:var(--sky-d)'>说白了 / 讲白了</strong>，（就 / 其实 / 都）是 + bản chất",
+   "examples": [
+    {
+     "zh": "至于朋友圈三天可见、一个月可见、半年可见，乃至屏蔽朋友圈等功能，说白了，都是为了满足人们的社交心理：想保持一种不冷不热的礼貌。",
+     "py": "Zhìyú péngyǒuquān sān tiān kějiàn, yí ge yuè kějiàn, bàn nián kějiàn, nǎizhì píngbì péngyǒuquān děng gōngnéng, shuō bái le, dōu shì wèile mǎnzú rénmen de shèjiāo xīnlǐ: xiǎng bǎochí yì zhǒng bùlěng-búrè de lǐmào.",
+     "vn": "Còn những tính năng như vòng bạn bè hiển thị ba ngày, một tháng, nửa năm, thậm chí ẩn hẳn vòng bạn bè, nói trắng ra đều là để thoả mãn tâm lý giao tiếp của con người: muốn giữ một kiểu lịch sự không nóng không lạnh."
+    },
+    {
+     "zh": "我一直想过一种自由自在的生活，不受约束，说白了就是没人管。",
+     "py": "Wǒ yìzhí xiǎng guò yì zhǒng zìyóu-zìzài de shēnghuó, bú shòu yuēshù, shuō bái le jiùshì méi rén guǎn.",
+     "vn": "Tôi luôn muốn sống một cuộc sống tự do tự tại, không bị gò bó, nói trắng ra là không có ai quản."
+    },
+    {
+     "zh": "依我所见，所谓美满的婚姻，说白了其实就是彼此包容。",
+     "py": "Yī wǒ suǒ jiàn, suǒwèi měimǎn de hūnyīn, shuō bái le qíshí jiùshì bǐcǐ bāoróng.",
+     "vn": "Theo tôi thấy, cái gọi là hôn nhân viên mãn, nói nôm na thật ra chính là bao dung cho nhau."
+    },
+    {
+     "zh": "很多家长砸锅卖铁买学区房，说白了，无非是想让孩子赢在起跑线上。",
+     "py": "Hěn duō jiāzhǎng zá guō mài tiě mǎi xuéqū fáng, shuō bái le, wúfēi shì xiǎng ràng háizi yíng zài qǐpǎo xiànshàng.",
+     "vn": "Nhiều phụ huynh dốc hết gia tài mua nhà khu trường điểm, nói trắng ra chẳng qua là muốn con thắng ngay từ vạch xuất phát. (Ôn 砸锅卖铁 — 顶石 Bài 2, 无非 — 顶石 Bài 3)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "说白，他就是不想去。",
+     "why": "说白了 là cụm cố định, phải có 了.",
+     "right": "说白了，他就是不想去。"
+    },
+    {
+     "wrong": "这件事很简单，说白了，涉及历史、文化、经济等很多复杂的因素。",
+     "why": "说白了 dùng để nói lại cho ĐƠN GIẢN, dễ hiểu hơn; vế sau ở đây lại phức tạp hơn vế trước nên mâu thuẫn.",
+     "right": "这件事看起来很复杂，说白了，就是钱的问题。"
+    }
+   ]
+  },
+  {
+   "point": "说到底",
+   "explain": "说到底 = 归根结底 (quy về gốc rễ): sau khi đã nói nhiều mặt, rút ra BẢN CHẤT hoặc NGUYÊN NHÂN GỐC của vấn đề. Là thành phần chêm (插入语), đứng đầu câu / đầu vế, hoặc chen sau chủ ngữ (人生说到底是……), thường tách bằng dấu phẩy; vế sau hay dùng 是 / 就是 / 还是. Sắc thái: tổng kết, chốt lại, giọng chắc chắn. So với 说白了: 说白了 = nói cho dễ hiểu (đổi cách diễn đạt); 说到底 = xét đến tận cùng (đào tới gốc). Nhiều câu dùng được cả hai, nhưng khi nêu bản chất triết lý, quy luật (人生说到底是自己的选择) thì 说到底 tự nhiên hơn. Đừng nhầm với 到底 dùng để hỏi dồn (你到底去不去？). Tiếng Việt: “xét cho cùng”, “suy cho cùng”, “nói cho cùng”.",
+   "rule": "（S）+ <strong style='color:var(--sky-d)'>说到底</strong>，（就）是 / 还是 + bản chất / nguyên nhân gốc",
+   "examples": [
+    {
+     "zh": "这种快餐式的虚拟关系，说到底，是把每个人简化成实用的客体，美好和有趣的一面被放大，而真实的缺点却被隐匿了。",
+     "py": "Zhè zhǒng kuàicānshì de xūnǐ guānxi, shuō dào dǐ, shì bǎ měi ge rén jiǎnhuà chéng shíyòng de kètǐ, měihǎo hé yǒuqù de yí miàn bèi fàngdà, ér zhēnshí de quēdiǎn què bèi yǐnnì le.",
+     "vn": "Kiểu quan hệ ảo “thức ăn nhanh” này, xét cho cùng, là biến mỗi người thành một khách thể có ích: mặt tốt đẹp, thú vị bị phóng to, còn khuyết điểm thật thì bị giấu đi."
+    },
+    {
+     "zh": "人生说到底是自己的选择，自己的路在自己的脚下。",
+     "py": "Rénshēng shuō dào dǐ shì zìjǐ de xuǎnzé, zìjǐ de lù zài zìjǐ de jiǎoxià.",
+     "vn": "Đời người suy cho cùng là lựa chọn của chính mình, con đường của mình nằm dưới chân mình."
+    },
+    {
+     "zh": "你现在对我不冷不热，说到底，就是没把我放在眼里。",
+     "py": "Nǐ xiànzài duì wǒ bùlěng-búrè, shuō dào dǐ, jiùshì méi bǎ wǒ fàng zài yǎn li.",
+     "vn": "Bây giờ anh đối với tôi lúc nóng lúc lạnh, nói cho cùng là chẳng coi tôi ra gì."
+    },
+    {
+     "zh": "高考固然有很多问题，但说到底，它仍然是目前最公平的选拔方式。",
+     "py": "Gāokǎo gùrán yǒu hěn duō wèntí, dàn shuō dào dǐ, tā réngrán shì mùqián zuì gōngpíng de xuǎnbá fāngshì.",
+     "vn": "Kỳ thi đại học dĩ nhiên có nhiều vấn đề, nhưng xét cho cùng, nó vẫn là cách tuyển chọn công bằng nhất hiện nay. (Ôn 固然……但…… — 顶石 Bài 4)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "说到底你去不去？",
+     "why": "Hỏi dồn “rốt cuộc có đi không” dùng 到底, không dùng 说到底 (说到底 dùng để kết luận bản chất).",
+     "right": "你到底去不去？"
+    },
+    {
+     "wrong": "说到底的原因是他不够努力。",
+     "why": "说到底 là thành phần chêm, không làm định ngữ cho danh từ.",
+     "right": "说到底，原因还是他不够努力。"
+    }
+   ]
+  },
+  {
+   "point": "比起……，……更……",
+   "explain": "Khung so sánh văn viết: 比起 + A（đối tượng làm mốc），B + 更 + Adj / V tâm lý (B hơn A). Khác với câu 比 thông thường (B 比 A 更……), ở đây đối tượng làm mốc A được đưa lên ĐẦU câu, tách bằng dấu phẩy; vế sau mới là chủ ngữ “thắng” và kết luận. Vế sau thường có 更 / 更加 / 愈加 / 明显 / 反而, KHÔNG dùng 很 (vì đang so sánh) và KHÔNG lặp lại 比. A có thể là danh từ (比起外表) hoặc cụm động từ / sự việc (比起收获的善意, 比起去年). Ví dụ (2) của sách cho thấy vế sau có thể là xu hướng ngược: 比起去年，我的口语水平明显退步了 (kém đi). Phân biệt với 与其 A，不如 B: 与其……不如 là chọn lựa (thà B còn hơn A), còn 比起……更…… là so sánh mức độ. Tiếng Việt: “so với A, B càng / hơn…”.",
+   "rule": "<strong style='color:var(--sky-d)'>比起</strong> + A，B + <strong style='color:var(--sky-d)'>更 / 更加 / 明显</strong> + Adj / V（tâm lý）",
+   "examples": [
+    {
+     "zh": "比起收获的善意，他人直白的恶意，更让人难以接受。",
+     "py": "Bǐqǐ shōuhuò de shànyì, tārén zhíbái de èyì, gèng ràng rén nányǐ jiēshòu.",
+     "vn": "So với thiện ý nhận được, ác ý trắng trợn của người khác càng khiến người ta khó chấp nhận hơn."
+    },
+    {
+     "zh": "由于长时间不练习英文，比起去年，我的口语水平明显退步了。",
+     "py": "Yóuyú chángshíjiān bú liànxí Yīngwén, bǐqǐ qùnián, wǒ de kǒuyǔ shuǐpíng míngxiǎn tuìbù le.",
+     "vn": "Vì lâu ngày không luyện tiếng Anh, so với năm ngoái, khả năng khẩu ngữ của tôi rõ ràng đã sút kém."
+    },
+    {
+     "zh": "比起外表，她丰富的精神世界更让我着迷。",
+     "py": "Bǐqǐ wàibiǎo, tā fēngfù de jīngshén shìjiè gèng ràng wǒ zháomí.",
+     "vn": "So với vẻ bề ngoài, thế giới tinh thần phong phú của cô ấy càng khiến tôi say mê hơn."
+    },
+    {
+     "zh": "比起砸锅卖铁买学区房，父母多花时间陪伴孩子或许更重要。",
+     "py": "Bǐqǐ zá guō mài tiě mǎi xuéqū fáng, fùmǔ duō huā shíjiān péibàn háizi huòxǔ gèng zhòngyào.",
+     "vn": "So với việc bán cả gia tài mua nhà khu trường điểm, việc cha mẹ dành nhiều thời gian bên con có lẽ quan trọng hơn. (Ôn 砸锅卖铁 — 顶石 Bài 2)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "比起他，我很喜欢你。",
+     "why": "Đang so sánh nên vế sau phải dùng 更, không dùng 很.",
+     "right": "比起他，我更喜欢你。"
+    },
+    {
+     "wrong": "比起去年，今年比去年更热。",
+     "why": "Đã có 比起去年 làm mốc thì vế sau không lặp lại 比去年.",
+     "right": "比起去年，今年更热。"
+    }
+   ]
+  },
+  {
+   "point": "半A不B",
+   "explain": "Khung bốn chữ: 半 + A + 不 + B, trong đó A và B là hai từ đơn âm TRÁI NGHĨA (hoặc gần nghĩa với nhau theo kiểu đối). Nghĩa: ở trạng thái lưng chừng — không hẳn A cũng không hẳn B; thường mang ý KHÔNG HÀI LÒNG, dở dang. Các cụm hay gặp (ví dụ của sách): 半生不熟 (nửa sống nửa chín; nghĩa bóng: nửa quen nửa lạ — như trong bài: 朋友圈这种半生不熟的社交环境), 半新不旧 (chẳng mới chẳng cũ), 半大不小 (lỡ cỡ, chẳng lớn chẳng bé — tuổi mới lớn). Thêm: 半死不活 (dở sống dở chết, uể oải), 半懂不懂 (hiểu lơ mơ), 半通不通. Làm định ngữ (+ 的 + N), vị ngữ (thường + 的), không thêm 很. Thứ tự A — B cố định theo thói quen, không đảo. Phân biệt với 半A半B (半信半疑, 半真半假): một nửa A một nửa B, cả hai cùng có. Tiếng Việt tương đương: “nửa nạc nửa mỡ”, “dở dở ương ương”, “lưng chừng”.",
+   "rule": "<strong style='color:var(--sky-d)'>半 + A + 不 + B</strong>（A, B trái nghĩa）＋ 的 + N ／ S + 半A不B + 的",
+   "examples": [
+    {
+     "zh": "哪怕是在朋友圈这种半生不熟的社交环境里，一言不合就拉黑的情况也不在少数。",
+     "py": "Nǎpà shì zài péngyǒuquān zhè zhǒng bànshēng-bùshú de shèjiāo huánjìng lǐ, yìyán bùhé jiù lāhēi de qíngkuàng yě bú zài shǎoshù.",
+     "vn": "Ngay cả trong môi trường giao tiếp nửa quen nửa lạ như vòng bạn bè, chuyện nói một câu không hợp là block luôn cũng không hiếm."
+    },
+    {
+     "zh": "她看这个男人头上戴着一顶浅灰色的帽子，穿了件半新不旧的大衣。",
+     "py": "Tā kàn zhège nánrén tóu shàng dài zhe yì dǐng qiǎnhuīsè de màozi, chuān le jiàn bànxīn-bújiù de dàyī.",
+     "vn": "Cô nhìn người đàn ông ấy: đầu đội một chiếc mũ màu xám nhạt, mặc chiếc áo khoác chẳng mới chẳng cũ."
+    },
+    {
+     "zh": "他就爱吃半生不熟的牛排。",
+     "py": "Tā jiù ài chī bànshēng-bùshú de niúpái.",
+     "vn": "Anh ấy chỉ thích ăn bít tết tái (nửa sống nửa chín)."
+    },
+    {
+     "zh": "她女儿已经上大学了，家里还有个半大不小的老二。",
+     "py": "Tā nǚ'ér yǐjīng shàng dàxué le, jiāli hái yǒu gè bàndà-bùxiǎo de lǎo'èr.",
+     "vn": "Con gái lớn của chị ấy đã vào đại học, ở nhà còn đứa thứ hai đang tuổi lỡ cỡ."
+    },
+    {
+     "zh": "他的汉语半懂不懂，看中文新闻未免有些吃力。",
+     "py": "Tā de Hànyǔ bàndǒng-bùdǒng, kàn Zhōngwén xīnwén wèimiǎn yǒuxiē chīlì.",
+     "vn": "Tiếng Trung của anh ấy hiểu lơ mơ, đọc tin tức tiếng Trung khó tránh khỏi hơi vất vả. (Ôn 未免 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我们俩的关系半熟不生。",
+     "why": "Thứ tự trong cụm cố định là 半生不熟, không đảo A và B.",
+     "right": "我们俩的关系半生不熟。"
+    },
+    {
+     "wrong": "这块肉很半生不熟。",
+     "why": "Thành ngữ bốn chữ đã chỉ mức độ, không thêm 很; làm vị ngữ thường thêm 的.",
+     "right": "这块肉半生不熟的。"
+    }
+   ]
+  },
+  {
+   "point": "……不在少数",
+   "explain": "Cách nói giảm – nói tránh (phủ định của 少数) để khẳng định SỐ LƯỢNG NHIỀU: 不在少数 = 很多, 不少, nhưng trang trọng, khách quan hơn, hay dùng trong văn viết, báo chí, phân tích xã hội. Làm VỊ NGỮ ở cuối câu, chủ ngữ là một cụm danh từ dài có định ngữ: ……的人 / 情况 / 现象 / 家庭 + 不在少数; thường thêm 也 (……也不在少数) với nghĩa “cũng chẳng hiếm”. Không làm định ngữ (không nói *不在少数的人), không thêm 很. Từ gần nghĩa: 大有人在 (có rất nhiều người như vậy — chỉ dùng cho người), 比比皆是 (đâu đâu cũng có). Tiếng Việt: “không phải là ít”, “không hiếm”, “khá nhiều”.",
+   "rule": "……的 + 人 / 情况 / 现象 + （也）<strong style='color:var(--sky-d)'>不在少数</strong>",
+   "examples": [
+    {
+     "zh": "哪怕是在朋友圈这种半生不熟的社交环境里，一言不合就拉黑的情况也不在少数。",
+     "py": "Nǎpà shì zài péngyǒuquān zhè zhǒng bànshēng-bùshú de shèjiāo huánjìng lǐ, yìyán bùhé jiù lāhēi de qíngkuàng yě bú zài shǎoshù.",
+     "vn": "Ngay cả trong môi trường giao tiếp nửa quen nửa lạ như vòng bạn bè, chuyện nói một câu không hợp là block luôn cũng không hiếm."
+    },
+    {
+     "zh": "在经济危机的冲击下，对国内经济前景持怀疑态度的人不在少数。",
+     "py": "Zài jīngjì wēijī de chōngjī xià, duì guónèi jīngjì qiánjǐng chí huáiyí tàidu de rén bú zài shǎoshù.",
+     "vn": "Dưới tác động của khủng hoảng kinh tế, số người hoài nghi về triển vọng kinh tế trong nước không phải là ít."
+    },
+    {
+     "zh": "近年来，选择自驾回家过年的人不在少数。",
+     "py": "Jìnnián lái, xuǎnzé zìjià huíjiā guònián de rén bú zài shǎoshù.",
+     "vn": "Mấy năm gần đây, người chọn tự lái xe về quê ăn Tết khá nhiều."
+    },
+    {
+     "zh": "像他这样纵然名校毕业也找不到满意工作的年轻人不在少数。",
+     "py": "Xiàng tā zhèyàng zòngrán míngxiào bìyè yě zhǎobudào mǎnyì gōngzuò de niánqīngrén bú zài shǎoshù.",
+     "vn": "Những người trẻ như anh ấy, dù tốt nghiệp trường danh tiếng vẫn không tìm được việc ưng ý, không phải là ít. (Ôn 纵然……也…… — 顶石 Bài 4)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "不在少数的人选择网购。",
+     "why": "不在少数 chỉ làm vị ngữ ở cuối câu, không làm định ngữ trước danh từ.",
+     "right": "选择网购的人不在少数。"
+    },
+    {
+     "wrong": "参加这次活动的人很不在少数。",
+     "why": "Không thêm phó từ mức độ 很 trước 不在少数.",
+     "right": "参加这次活动的人不在少数。"
+    }
+   ]
+  },
+  {
+   "point": "白白 + VP",
+   "explain": "Phó từ 白白 (sách: 没有效果，徒然) đứng trước cụm động từ, nhấn mạnh hành động đã làm / đã mất mà KHÔNG được gì, uổng phí — người nói thường tiếc nuối, trách móc. Động từ sau 白白 hay là: 浪费, 错过, 损失, 牺牲, 花（钱）, 等, 剥夺, 跑（一趟）. Động từ thường mang 了 hoặc bổ ngữ (错过了, 浪费掉, 等了半天). Có thể kết hợp 被: 被白白浪费了. 白白 không đứng trước tính từ (không nói *白白努力的). Một chữ 白 cũng mang nghĩa này trong khẩu ngữ: 白跑一趟, 白忙了, 白说了. Tiếng Việt: “uổng”, “phí hoài”, “mất không”, “công cốc”.",
+   "rule": "<strong style='color:var(--sky-d)'>白白</strong> + V（浪费 / 错过 / 损失 / 剥夺 / 花）+ 了 + O",
+   "examples": [
+    {
+     "zh": "在互联网快节奏的流量中，大量持续的沟通，白白剥夺了我们原本用于独立思考的时间，也大大降低了我们对回复质量的期待。",
+     "py": "Zài hùliánwǎng kuài jiézòu de liúliàng zhōng, dàliàng chíxù de gōutōng, báibái bōduó le wǒmen yuánběn yòngyú dúlì sīkǎo de shíjiān, yě dàdà jiàngdī le wǒmen duì huífù zhìliàng de qīdài.",
+     "vn": "Trong dòng thông tin nhịp độ nhanh của Internet, sự giao tiếp liên tục với khối lượng lớn đã tước đi một cách vô ích khoảng thời gian vốn dành cho suy nghĩ độc lập của chúng ta, cũng làm giảm mạnh kỳ vọng của chúng ta về chất lượng hồi đáp."
+    },
+    {
+     "zh": "我们不能白白浪费青春年华，青春就是用来奋斗的。",
+     "py": "Wǒmen bù néng báibái làngfèi qīngchūn niánhuá, qīngchūn jiùshì yònglái fèndòu de.",
+     "vn": "Chúng ta không thể phí hoài tuổi thanh xuân, tuổi trẻ là để phấn đấu."
+    },
+    {
+     "zh": "有好几次机会他都白白错过了，真是后悔莫及。",
+     "py": "Yǒu hǎojǐ cì jīhuì tā dōu báibái cuòguò le, zhēnshì hòuhuǐ mòjí.",
+     "vn": "Mấy lần cơ hội anh ấy đều bỏ lỡ một cách uổng phí, thật hối hận không kịp."
+    },
+    {
+     "zh": "按说这次准备得很充分，没想到因为迟到被取消了资格，几个月的准备白白浪费了。",
+     "py": "Ànshuō zhè cì zhǔnbèi de hěn chōngfèn, méi xiǎngdào yīnwèi chídào bèi qǔxiāo le zīgé, jǐ ge yuè de zhǔnbèi báibái làngfèi le.",
+     "vn": "Theo lẽ thì lần này chuẩn bị rất kỹ, không ngờ vì đến muộn mà bị huỷ tư cách dự thi, mấy tháng chuẩn bị thành công cốc. (Ôn 按说 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他白白很努力。",
+     "why": "白白 đứng trước động từ chỉ hành động bị uổng phí, không đứng trước 很 + tính từ.",
+     "right": "他白白努力了一场。"
+    },
+    {
+     "wrong": "这些钱都白白了。",
+     "why": "白白 là phó từ, phải có động từ theo sau.",
+     "right": "这些钱都白白花了。"
+    }
+   ]
+  },
+  {
+   "point": "把A与B划等号",
+   "explain": "划等号 nghĩa đen là “vẽ dấu bằng (=)”; nghĩa bóng: coi hai thứ là MỘT, đánh đồng chúng với nhau. Cấu trúc: 把 + A + 与 / 和 / 跟 + B + 划等号; hoặc không dùng 把: A + 与 + B + （不能）划等号 / A 和 B 之间不能划等号. Rất hay dùng ở dạng PHỦ ĐỊNH hoặc phê phán: 不能把……与……划等号, 简单地把……划等号, 如果你还把……划等号. Văn viết, hay gặp trong văn nghị luận khi bác bỏ một quan niệm sai. Đồng nghĩa: 等同于, 混为一谈 (lẫn lộn làm một). Lỗi hay gặp của học sinh Việt: nói *把A等于B — 等于 không đi với 把. Tiếng Việt: “đánh đồng A với B”, “coi A là B”, “vơ đũa cả nắm”.",
+   "rule": "<strong style='color:var(--sky-d)'>把</strong> + A + <strong style='color:var(--sky-d)'>与 / 和</strong> + B + <strong style='color:var(--sky-d)'>划等号</strong> ／ A + 与 + B + 不能划等号",
+   "examples": [
+    {
+     "zh": "如果你还把一个人的朋友圈与他全部的真实生活划等号，那只能说明身处互联网时代的你还不够成熟。",
+     "py": "Rúguǒ nǐ hái bǎ yí ge rén de péngyǒuquān yǔ tā quánbù de zhēnshí shēnghuó huà děnghào, nà zhǐ néng shuōmíng shēnchǔ hùliánwǎng shídài de nǐ hái bú gòu chéngshú.",
+     "vn": "Nếu bạn vẫn còn đánh đồng vòng bạn bè của một người với toàn bộ cuộc sống thật của họ, thì điều đó chỉ cho thấy bạn — người đang sống trong thời đại Internet — vẫn chưa đủ chín chắn."
+    },
+    {
+     "zh": "简单地把财富和幸福划等号，对此我不敢苟同。",
+     "py": "Jiǎndān de bǎ cáifù hé xìngfú huà děnghào, duì cǐ wǒ bùgǎn gǒutóng.",
+     "vn": "Đơn giản đánh đồng giàu có với hạnh phúc — về điều này tôi không dám đồng tình."
+    },
+    {
+     "zh": "虽然传统儒学不能与传统制度划等号，但它们确实有着紧密的联系。",
+     "py": "Suīrán chuántǒng rúxué bù néng yǔ chuántǒng zhìdù huà děnghào, dàn tāmen quèshí yǒu zhe jǐn mì de liánxì.",
+     "vn": "Tuy Nho học truyền thống không thể đánh đồng với chế độ truyền thống, nhưng giữa chúng quả thực có mối liên hệ chặt chẽ."
+    },
+    {
+     "zh": "学历高并不意味着能力强，我们不能把学历与能力划等号。",
+     "py": "Xuélì gāo bìng bú yìwèizhe nénglì qiáng, wǒmen bù néng bǎ xuélì yǔ nénglì huà děnghào.",
+     "vn": "Học vị cao không có nghĩa là năng lực mạnh, chúng ta không thể đánh đồng học vị với năng lực. (Ôn 意味着 — 顶石 Bài 3)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他把朋友圈等于真实生活。",
+     "why": "等于 không đi với 把; muốn dùng 把 thì phải là 把 A 与 B 划等号.",
+     "right": "他把朋友圈与真实生活划等号。"
+    },
+    {
+     "wrong": "很多人把价格划等号质量。",
+     "why": "划等号 không mang tân ngữ phía sau; hai vế A, B phải nối bằng 与 / 和 và đứng trước 划等号.",
+     "right": "很多人把价格与质量划等号。"
+    }
+   ]
+  },
+  {
+   "point": "在……的同时，更要……",
+   "explain": "Khung câu nêu hai việc song song nhưng NHẤN MẠNH việc thứ hai. Vế 1 (在 + V / sự việc + 的同时) là việc đang làm, đương nhiên phải làm hoặc đang được hưởng; vế 2 (更要 + V) là việc QUAN TRỌNG HƠN, không được quên. Thường dùng để khuyên nhủ, kêu gọi, đặt yêu cầu: hay gặp trong lời khuyên, phát biểu, kết bài văn nghị luận (đúng như câu kết của bài khoá). Phân biệt: 在……的同时，也…… chỉ là bổ sung ngang hàng (đồng thời cũng); 在……的同时，更要…… thì vế sau nặng ký hơn. Lưu ý: bắt buộc có 的 trước 同时; không nói *在……时候同时. Tiếng Việt: “cùng với việc …, càng phải …”, “bên cạnh việc …, quan trọng hơn là phải …”.",
+   "rule": "<strong style='color:var(--sky-d)'>在</strong> + V / sự việc + <strong style='color:var(--sky-d)'>的同时</strong>，（S）+ <strong style='color:var(--sky-d)'>更要</strong> + V（việc quan trọng hơn）",
+   "examples": [
+    {
+     "zh": "在享受网络社交带来便利的同时，更要时刻保持警惕，守护内心的那一份纯粹，那一份真诚。",
+     "py": "Zài xiǎngshòu wǎngluò shèjiāo dàilái biànlì de tóngshí, gèng yào shíkè bǎochí jǐngtì, shǒuhù nèixīn de nà yí fèn chúncuì, nà yí fèn zhēnchéng.",
+     "vn": "Cùng với việc tận hưởng sự tiện lợi mà mạng xã hội đem lại, càng phải luôn giữ cảnh giác, gìn giữ sự trong trẻo và chân thành trong lòng."
+    },
+    {
+     "zh": "我希望你在倾听的同时，更要打破缄默，多发表自己的看法。",
+     "py": "Wǒ xīwàng nǐ zài qīngtīng de tóngshí, gèng yào dǎpò jiānmò, duō fābiǎo zìjǐ de kànfǎ.",
+     "vn": "Tôi mong bạn bên cạnh việc lắng nghe, càng phải phá vỡ sự im lặng, phát biểu ý kiến của mình nhiều hơn."
+    },
+    {
+     "zh": "在传授知识的同时，更要注重学生实际应用能力的培养。",
+     "py": "Zài chuánshòu zhīshi de tóngshí, gèng yào zhùzhòng xuésheng shíjì yìngyòng nénglì de péiyǎng.",
+     "vn": "Bên cạnh việc truyền thụ kiến thức, càng phải chú trọng bồi dưỡng năng lực vận dụng thực tế của học sinh."
+    },
+    {
+     "zh": "企业在致力于发展经济的同时，更要承担起保护环境的责任。",
+     "py": "Qǐyè zài zhìlì yú fāzhǎn jīngjì de tóngshí, gèng yào chéngdān qǐ bǎohù huánjìng de zérèn.",
+     "vn": "Doanh nghiệp bên cạnh việc dốc sức phát triển kinh tế, càng phải gánh vác trách nhiệm bảo vệ môi trường. (Ôn 致力于 — 顶石 Bài 5)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "在学习的时候同时，更要锻炼身体。",
+     "why": "Thừa 时候: khung cố định là 在……的同时.",
+     "right": "在学习的同时，更要注意锻炼身体。"
+    },
+    {
+     "wrong": "在享受便利同时，更要保持警惕。",
+     "why": "Thiếu 的 trước 同时.",
+     "right": "在享受便利的同时，更要保持警惕。"
+    }
+   ]
+  },
+  {
+   "point": "不冷不热",
+   "explain": "Thành ngữ (sách đánh dấu *), đọc bùlěng-búrè. Sách giải thích: 指温度不高不低，冷热适中。亦比喻对人态度一般 — nghĩa đen: nhiệt độ không cao không thấp, vừa phải; nghĩa bóng (thường gặp hơn): thái độ đối với người khác bình thường, nhạt nhẽo, không thân cũng không ghét. Nghĩa đen mang ý TỐT (天气不冷不热，很舒服), nghĩa bóng thường mang ý KHÔNG VUI, lạnh nhạt (他对我不冷不热). Hay đi với 对 + người + 不冷不热, làm định ngữ (不冷不热的态度 / 礼貌), trạng ngữ (不冷不热地说). Cùng khuôn với 不A不B khác: 不即不离 (không gần không xa — có trong ví dụ của sách), 不慌不忙, 不多不少. Tiếng Việt: “hờ hững”, “nhạt nhạt”, “lúc nóng lúc lạnh” (nghĩa bóng); “mát mẻ, dễ chịu” (nghĩa đen).",
+   "rule": "对 + người + <strong style='color:var(--sky-d)'>不冷不热</strong> ／ <strong style='color:var(--sky-d)'>不冷不热</strong> + 的 + 态度 / 礼貌",
+   "examples": [
+    {
+     "zh": "至于朋友圈三天可见、一个月可见、半年可见，以及屏蔽朋友圈等功能，说白了，都是为了满足人们的社交心理：想保持一种不冷不热的礼貌。",
+     "py": "Zhìyú péngyǒuquān sān tiān kějiàn, yí ge yuè kějiàn, bàn nián kějiàn, yǐjí píngbì péngyǒuquān děng gōngnéng, shuō bái le, dōu shì wèile mǎnzú rénmen de shèjiāo xīnlǐ: xiǎng bǎochí yì zhǒng bùlěng-búrè de lǐmào.",
+     "vn": "Còn những tính năng như vòng bạn bè hiển thị ba ngày, một tháng, nửa năm và ẩn vòng bạn bè, nói trắng ra đều là để thoả mãn tâm lý giao tiếp: muốn giữ một kiểu lịch sự không nóng không lạnh."
+    },
+    {
+     "zh": "他俩就是这样不即不离，不冷不热，让人捉摸不透。",
+     "py": "Tā liǎ jiùshì zhèyàng bùjí-bùlí, bùlěng-búrè, ràng rén zhuōmō bú tòu.",
+     "vn": "Hai người họ cứ thế, không gần không xa, không nóng không lạnh, khiến người ta không đoán nổi."
+    },
+    {
+     "zh": "由于我人缘不错，身边的人都对我很热情，但他却对我不冷不热。",
+     "py": "Yóuyú wǒ rényuán búcuò, shēnbiān de rén dōu duì wǒ hěn rèqíng, dàn tā què duì wǒ bùlěng-búrè.",
+     "vn": "Vì tôi được lòng mọi người nên người xung quanh đều rất nhiệt tình với tôi, nhưng anh ta thì lại hờ hững với tôi."
+    },
+    {
+     "zh": "这里一年四季不冷不热，可谓是养老的好地方。",
+     "py": "Zhèli yì nián sìjì bùlěng-búrè, kěwèi shì yǎnglǎo de hǎo dìfang.",
+     "vn": "Ở đây bốn mùa không nóng không lạnh, có thể nói là nơi tuyệt vời để dưỡng già. (Ôn 可谓是 — 顶石 Bài 3)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他对我很不冷不热。",
+     "why": "Thành ngữ đã hàm mức độ, không thêm 很.",
+     "right": "他对我不冷不热。"
+    },
+    {
+     "wrong": "他不冷不热对我。",
+     "why": "Cụm giới từ 对我 phải đứng trước 不冷不热 (đối tượng nêu trước, thái độ nêu sau).",
+     "right": "他对我不冷不热。"
+    }
+   ]
+  },
+  {
+   "point": "恰恰相反",
+   "explain": "Sách giải thích: 刚好相反 — vừa đúng là ngược lại. 恰恰 (đúng, vừa vặn) nhấn mạnh 相反: kết quả / sự thật TRÁI HẲN với điều người ta mong đợi hoặc vừa nói. Hai cách dùng: (1) làm VỊ NGỮ: 效果 / 事实 / 结果 + 恰恰相反 (ví dụ 1, 3 của sách); (2) làm thành phần chêm độc lập đứng giữa hai vế, tách bằng dấu phẩy: 我不想和你争吵，恰恰相反，我想…… (ví dụ 2) — vế trước thường là câu phủ định, vế sau nêu điều ngược lại. Không đứng trực tiếp trước động từ làm trạng ngữ (khi đó dùng 反而 / 反倒 — ôn 顶石 Bài 1). Mạnh hơn 相反; trang trọng, hay dùng trong lập luận. Tiếng Việt: “hoàn toàn ngược lại”, “trái lại”, “sự thật thì ngược hẳn”.",
+   "rule": "（效果 / 事实 / 结果）+ <strong style='color:var(--sky-d)'>恰恰相反</strong> ／ 不是 / 没有……，<strong style='color:var(--sky-d)'>恰恰相反</strong>，……",
+   "examples": [
+    {
+     "zh": "很多人选择在社交平台上表达自我、分享隐私，来排解孤独，希望获得陌生人的关注和认同，但起到的效果可能恰恰相反。",
+     "py": "Hěn duō rén xuǎnzé zài shèjiāo píngtái shàng biǎodá zìwǒ, fēnxiǎng yǐnsī, lái páijiě gūdú, xīwàng huòdé mòshēngrén de guānzhù hé rèntóng, dàn qǐdào de xiàoguǒ kěnéng qiàqià xiāngfǎn.",
+     "vn": "Nhiều người chọn bày tỏ bản thân, chia sẻ chuyện riêng tư trên mạng xã hội để giải toả cô đơn, mong được người lạ chú ý và công nhận, nhưng hiệu quả đạt được có thể hoàn toàn ngược lại."
+    },
+    {
+     "zh": "我根本不想和你争吵，恰恰相反，我想与你和好如初。",
+     "py": "Wǒ gēnběn bù xiǎng hé nǐ zhēngchǎo, qiàqià xiāngfǎn, wǒ xiǎng yǔ nǐ héhǎo rúchū.",
+     "vn": "Tôi hoàn toàn không muốn cãi nhau với anh, trái lại, tôi muốn làm lành với anh như lúc ban đầu."
+    },
+    {
+     "zh": "我本以为对这次比赛感兴趣的同学寥寥无几，但事实恰恰相反，很多人踊跃报名。",
+     "py": "Wǒ běn yǐwéi duì zhè cì bǐsài gǎnxīngqù de tóngxué liáoliáo-wújǐ, dàn shìshí qiàqià xiāngfǎn, hěn duō rén yǒngyuè bàomíng.",
+     "vn": "Tôi vốn tưởng bạn học quan tâm đến cuộc thi này chẳng được mấy người, nhưng sự thật hoàn toàn ngược lại: rất nhiều người hăng hái đăng ký."
+    },
+    {
+     "zh": "按说多刷题成绩应该更好，结果却恰恰相反，他越刷越没兴趣，成绩反倒下降了。",
+     "py": "Ànshuō duō shuā tí chéngjì yīnggāi gèng hǎo, jiéguǒ què qiàqià xiāngfǎn, tā yuè shuā yuè méi xìngqù, chéngjì fǎndào xiàjiàng le.",
+     "vn": "Theo lẽ thì luyện nhiều đề điểm phải tốt hơn, nhưng kết quả lại ngược hẳn: cậu ấy càng luyện càng chán, điểm ngược lại còn giảm. (Ôn 按说, 反倒 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我以为他会生气，他恰恰相反笑了。",
+     "why": "恰恰相反 không làm trạng ngữ đứng ngay trước động từ; dùng làm vị ngữ / thành phần chêm, hoặc đổi sang 反倒.",
+     "right": "我以为他会生气，事实恰恰相反，他笑了。"
+    },
+    {
+     "wrong": "结果和我们预想的恰恰相反了。",
+     "why": "相反 tả một trạng thái, không thêm 了 sau 恰恰相反.",
+     "right": "结果和我们预想的恰恰相反。"
+    }
+   ]
+  },
+  {
+   "point": "一言不合",
+   "explain": "Thành ngữ (sách đánh dấu *), đọc yìyán bùhé. Sách giải thích: 一句话说得不投机 — chỉ một câu nói không hợp ý nhau. Gần như luôn dùng trong khung 一言不合就 + V (吵架 / 动手 / 打起来 / 拉黑 / 离开): chỉ vì một chút bất đồng nhỏ mà lập tức có phản ứng mạnh — hàm ý chê trách sự nóng nảy, bốc đồng. Trên mạng, “一言不合就……” còn thành câu đùa hài hước: 一言不合就唱歌 (động một tí là hát). Làm trạng ngữ cho vế sau, không tách 一言不合 thành câu riêng kèm 了. Tiếng Việt: “động một tí là…”, “nói một câu không vừa ý là…”.",
+   "rule": "（S）+ <strong style='color:var(--sky-d)'>一言不合就</strong> + V（吵 / 动手 / 拉黑 / 走人）",
+   "examples": [
+    {
+     "zh": "哪怕是在朋友圈这种半生不熟的社交环境里，一言不合就拉黑的情况也不在少数。",
+     "py": "Nǎpà shì zài péngyǒuquān zhè zhǒng bànshēng-bùshú de shèjiāo huánjìng lǐ, yìyán bùhé jiù lāhēi de qíngkuàng yě bú zài shǎoshù.",
+     "vn": "Ngay cả trong môi trường giao tiếp nửa quen nửa lạ như vòng bạn bè, chuyện nói một câu không hợp là block luôn cũng không hiếm."
+    },
+    {
+     "zh": "他们两人只因一言不合就吵得面红耳赤，看得大家都傻了眼。",
+     "py": "Tāmen liǎng rén zhǐ yīn yìyán bùhé jiù chǎo de miànhóng-ěrchì, kàn de dàjiā dōu shǎ le yǎn.",
+     "vn": "Hai người họ chỉ vì một câu không hợp mà cãi nhau đỏ mặt tía tai, khiến mọi người nhìn mà sững sờ."
+    },
+    {
+     "zh": "这对夫妻由于性格差异太大，经常一言不合就动手。",
+     "py": "Zhè duì fūqī yóuyú xìnggé chāyì tài dà, jīngcháng yìyán bùhé jiù dòngshǒu.",
+     "vn": "Cặp vợ chồng này vì tính cách quá khác nhau nên thường hễ nói một câu không hợp là động tay động chân."
+    },
+    {
+     "zh": "现在有的年轻人一言不合就辞职，未免太冲动了。",
+     "py": "Xiànzài yǒude niánqīngrén yìyán bùhé jiù cízhí, wèimiǎn tài chōngdòng le.",
+     "vn": "Bây giờ có những người trẻ hễ không vừa ý một câu là nghỉ việc, thật là hơi bốc đồng. (Ôn 未免 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他们一言不合了，就吵起来。",
+     "why": "一言不合 là thành ngữ làm trạng ngữ, không thêm 了; viết liền 一言不合就 + V.",
+     "right": "他们一言不合就吵了起来。"
+    },
+    {
+     "wrong": "我们俩一言不合，所以成了好朋友。",
+     "why": "一言不合 = bất đồng, hàm ý xung đột; không thể dẫn tới kết quả “thành bạn thân”.",
+     "right": "我们俩一见如故，很快就成了好朋友。"
+    }
+   ]
+  },
+  {
+   "point": "有意无意",
+   "explain": "Thành ngữ (sách đánh dấu *), đọc yǒuyì-wúyì. Sách giải thích: 又像是有意的，又像是无意的；看似无意的，实际上是有意的 — vừa như cố ý vừa như vô tình; trông như vô tình nhưng thực ra là cố ý. Hai sắc thái: (1) trung tính — không rõ cố ý hay không, cả hai đều có thể (被有意无意地忽略了 = bị bỏ qua, có khi cố ý, có khi vô tình); (2) ngầm chỉ CỐ Ý một cách khéo léo, kín đáo (他有意无意地提起……). Thường làm TRẠNG NGỮ: 有意无意（地）+ V (sách ví dụ 1 bỏ 地, ví dụ 2, 3 có 地 — cả hai đều được, có 地 phổ biến hơn). Tiếng Việt: “cố ý hay vô tình”, “như vô tình”, “bóng gió”.",
+   "rule": "S + <strong style='color:var(--sky-d)'>有意无意（地）</strong> + V（提起 / 忽略 / 美化 / 透露）",
+   "examples": [
+    {
+     "zh": "秒回成了微信社交的第一美德，而其中的敷衍却被有意无意忽略了。",
+     "py": "Miǎohuí chéng le Wēixìn shèjiāo de dì yī měidé, ér qízhōng de fūyǎn què bèi yǒuyì-wúyì hūlüè le.",
+     "vn": "“Trả lời ngay tức thì” trở thành phẩm chất hàng đầu khi giao tiếp trên WeChat, còn sự qua loa trong đó thì lại bị cố ý hay vô tình bỏ qua."
+    },
+    {
+     "zh": "当我们回忆过去的时候，总是有意无意地将其美化。",
+     "py": "Dāng wǒmen huíyì guòqu de shíhou, zǒngshì yǒuyì-wúyì de jiāng qí měi huà.",
+     "vn": "Khi hồi tưởng quá khứ, chúng ta luôn vô tình hay cố ý tô đẹp nó."
+    },
+    {
+     "zh": "为了影响竞争对手的判断，他们公司有意无意地释放一些虚假信息。",
+     "py": "Wèile yǐngxiǎng jìngzhēng duìshǒu de pànduàn, tāmen gōngsī yǒuyì-wúyì de shìfàng yìxiē xūjiǎ xìnxī.",
+     "vn": "Để ảnh hưởng đến phán đoán của đối thủ cạnh tranh, công ty họ như vô tình mà tung ra một số thông tin giả."
+    },
+    {
+     "zh": "妈妈常常有意无意地提起邻居家的孩子，无非是想让我多向人家学习。",
+     "py": "Māma chángcháng yǒuyì-wúyì de tíqǐ línjū jiā de háizi, wúfēi shì xiǎng ràng wǒ duō xiàng rénjiā xuéxí.",
+     "vn": "Mẹ thường như vô tình nhắc đến con nhà hàng xóm, chẳng qua là muốn tôi học hỏi người ta nhiều hơn. (Ôn 无非 — 顶石 Bài 3)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他有意无意的看了我一眼。",
+     "why": "Làm trạng ngữ trước động từ phải dùng 地, không dùng 的.",
+     "right": "他有意无意地看了我一眼。"
+    },
+    {
+     "wrong": "他的话很有意无意。",
+     "why": "有意无意 chủ yếu làm trạng ngữ cho động từ, không làm vị ngữ kèm 很.",
+     "right": "他的话似乎是有意无意地说给我听的。"
+    }
+   ]
+  },
+  {
+   "point": "心照不宣",
+   "explain": "Thành ngữ (sách đánh dấu *), đọc xīnzhào-bùxuān. Sách giải thích: 彼此心里都明白，不用明说 — trong lòng hai bên đều hiểu, không cần nói rõ ra. 照 = soi, hiểu thấu; 宣 = nói ra, công bố. Chủ ngữ phải là NHIỀU NGƯỜI / hai bên (我们, 大家, 双方), không dùng cho một người. Cách dùng: làm vị ngữ (大家都心照不宣), định ngữ (心照不宣的事实 / 秘密 / 默契), trạng ngữ (心照不宣地笑了笑). Thường dùng với những chuyện tế nhị, “nhạy cảm”, không tiện nói thẳng. Đối lập: 一语道破 (nói toạc ra một câu — có trong ví dụ 2 của sách). Tiếng Việt: “ngầm hiểu”, “ai cũng biết nhưng không ai nói”, “bí mật công khai”.",
+   "rule": "（大家 / 双方 / 我们）+ <strong style='color:var(--sky-d)'>心照不宣</strong> ／ <strong style='color:var(--sky-d)'>心照不宣</strong> + 的 + 事实 / 秘密",
+   "examples": [
+    {
+     "zh": "虚拟社交扼杀深度关系的建立已成为心照不宣的事实。",
+     "py": "Xūnǐ shèjiāo èshā shēndù guānxi de jiànlì yǐ chéngwéi xīnzhào-bùxuān de shìshí.",
+     "vn": "Việc giao tiếp ảo bóp chết sự hình thành các mối quan hệ sâu sắc đã trở thành một sự thật ai cũng ngầm hiểu."
+    },
+    {
+     "zh": "这件事情我们心照不宣就好了，何必一语道破呢？",
+     "py": "Zhè jiàn shìqing wǒmen xīnzhào-bùxuān jiù hǎo le, hébì yìyǔ-dàopò ne?",
+     "vn": "Chuyện này chúng ta ngầm hiểu với nhau là được rồi, cần gì phải nói toạc ra?"
+    },
+    {
+     "zh": "他是如何被招进单位的，大家都心照不宣。",
+     "py": "Tā shì rúhé bèi zhāojìn dānwèi de, dàjiā dōu xīnzhào-bùxuān.",
+     "vn": "Anh ta được nhận vào cơ quan bằng cách nào, mọi người đều ngầm hiểu cả."
+    },
+    {
+     "zh": "他们俩在谈恋爱，这在办公室里早就是心照不宣的秘密了，何苦还要瞒着大家呢？",
+     "py": "Tāmen liǎ zài tán liàn'ài, zhè zài bàngōngshì lǐ zǎojiù shì xīnzhào-bùxuān de mìmì le, hékǔ hái yào mán zhe dàjiā ne?",
+     "vn": "Hai người họ đang hẹn hò, chuyện đó ở văn phòng từ lâu đã là bí mật ai cũng biết, cần gì còn phải giấu mọi người? (Ôn 何苦……呢 — 顶石 Bài 3)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我们心照不宣地把答案大声说了出来。",
+     "why": "心照不宣 = hiểu mà KHÔNG nói ra, mâu thuẫn với “nói to ra”.",
+     "right": "我们心照不宣地相视一笑。"
+    },
+    {
+     "wrong": "他对这件事心照不宣。",
+     "why": "Phải là hai bên / nhiều người cùng ngầm hiểu; một người thì dùng 心知肚明 (trong lòng biết rõ).",
+     "right": "我们俩对这件事心照不宣。"
+    }
+   ]
+  }
+ ]
+}

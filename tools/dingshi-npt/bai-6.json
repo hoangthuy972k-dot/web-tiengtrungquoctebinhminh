@@ -1,0 +1,3126 @@
+[
+ {
+  "so": "1",
+  "ten": "「与……形成对比的是……」",
+  "tenVn": "trái ngược với … là …; đối lập với … là …",
+  "cauTruc": [
+   "……，与此形成对比的是 + B — trái ngược với điều đó là B",
+   "与 + A 的 + N + 形成鲜明对比的是 + B 的 + N — đối lập rõ rệt với … của A là … của B"
+  ],
+  "giaiThich": "Khung câu dùng để ĐỐI CHIẾU hai sự việc trái ngược nhau, làm nổi bật vế sau. Cấu trúc: 与 + A + 形成（鲜明 / 强烈的）对比的是 + B. A là sự việc vừa nêu (hay thay bằng 此 = điều này: 与此形成对比的是……), B là sự việc trái ngược. B có thể là danh từ (另一组数据, 弟弟的莽撞) hoặc cả một mệnh đề (我还在原地踏步). Thêm 鲜明 / 强烈 để nhấn sự tương phản. Hai vế phải cùng loại để so được: tính cách ↔ tính cách, số liệu ↔ số liệu. Sắc thái văn viết, rất hay gặp trong báo chí, báo cáo số liệu. Tiếng Việt: “trái ngược với … là …”, “đối lập với điều đó là …”. Khẩu ngữ có thể nói: 相比之下……, 可是…….",
+  "viDu": [
+   {
+    "zh": "报告显示：微信月活跃用户已突破11亿，与此形成对比的是另一组数据：有超过一亿人设置了“朋友圈三天可见”。",
+    "py": "Bàogào xiǎnshì: Wēixìn yuè huóyuè yònghù yǐ tūpò 11 yì, yǔ cǐ xíngchéng duìbǐ de shì lìng yì zǔ shùjù: yǒu chāoguò yí yì rén shèzhì le “péngyǒuquān sān tiān kějiàn”.",
+    "vn": "Báo cáo cho thấy: người dùng hoạt động hằng tháng của WeChat đã vượt 1,1 tỷ; trái ngược với điều đó là một bộ số liệu khác: có hơn một trăm triệu người cài đặt “vòng bạn bè hiển thị ba ngày”."
+   },
+   {
+    "zh": "他仅用三年的时间就升任总经理助理，与他的成功形成鲜明对比的是我还在原地踏步。",
+    "py": "Tā jǐn yòng sān nián de shíjiān jiù shēngrèn zǒngjīnglǐ zhùlǐ, yǔ tā de chénggōng xíngchéng xiānmíng duìbǐ de shì wǒ hái zài yuándì tàbù.",
+    "vn": "Anh ấy chỉ mất ba năm đã được thăng làm trợ lý tổng giám đốc; đối lập rõ rệt với thành công của anh ấy là tôi vẫn còn giậm chân tại chỗ."
+   },
+   {
+    "zh": "双胞胎的性格也可能差异很大，与哥哥沉稳的性格形成对比的是弟弟的莽撞。",
+    "py": "Shuāngbāotāi de xìnggé yě kěnéng chāyì hěn dà, yǔ gēge chénwěn de xìnggé xíngchéng duìbǐ de shì dìdi de mǎngzhuàng.",
+    "vn": "Tính cách của anh em sinh đôi cũng có thể khác nhau rất xa: trái ngược với sự điềm đạm của người anh là sự lỗ mãng của người em."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "与哥哥的外向形成对比是弟弟的内向。",
+    "why": "Thiếu 的: cụm 与……形成对比 phải làm định ngữ cho 的是 (“cái đối lập với… là…”).",
+    "dung": "与哥哥的外向形成对比的是弟弟的内向。"
+   },
+   {
+    "sai": "与城市的热闹形成对比的是农村。",
+    "why": "Hai vế không cùng loại: “sự náo nhiệt của thành phố” phải đối với “sự yên tĩnh của nông thôn”, không đối với “nông thôn”.",
+    "dung": "与城市的热闹形成对比的是农村的安静。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "网购越来越方便，与此",
+       "，很多实体店不得不关门。"
+      ],
+      "dap": [
+       [
+        "形成对比的是"
+       ]
+      ],
+      "chon": [
+       "形成对比的是",
+       "相比较的是",
+       "不同的是"
+      ],
+      "goiY": "“Mua sắm trực tuyến ngày càng tiện, trái ngược với điều đó là nhiều cửa hàng thực thể buộc phải đóng cửa.”",
+      "giai": "Khung cố định 与此 + 形成对比的是."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "",
+       "父母的节俭形成对比的是儿子的大手大脚。"
+      ],
+      "dap": [
+       [
+        "与"
+       ]
+      ],
+      "chon": [
+       "与",
+       "把",
+       "被"
+      ],
+      "goiY": "“Trái ngược với sự tằn tiện của cha mẹ là sự tiêu xài hoang phí của cậu con trai.”",
+      "giai": "Mở đầu khung bằng giới từ 与 (= 和)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "与他的热情形成",
+       "对比的是她的冷淡。"
+      ],
+      "dap": [
+       [
+        "鲜明"
+       ]
+      ],
+      "chon": [
+       "鲜明",
+       "新鲜",
+       "明白"
+      ],
+      "goiY": "“Đối lập rõ rệt với sự nhiệt tình của anh là sự lạnh nhạt của cô.”",
+      "giai": "形成鲜明对比 — cụm cố định; 新鲜 = tươi mới; 明白 = hiểu rõ."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "上半年公司业绩大涨，与此形成对比的是",
+       "。"
+      ],
+      "dap": [
+       [
+        "下半年的业绩大幅下滑"
+       ]
+      ],
+      "chon": [
+       "下半年的业绩大幅下滑",
+       "上半年的业绩很好",
+       "大家都很高兴"
+      ],
+      "goiY": "“Nửa đầu năm kết quả kinh doanh tăng mạnh, trái ngược là nửa cuối năm sụt giảm mạnh.”",
+      "giai": "Vế B phải trái ngược với vế A và cùng loại (kết quả kinh doanh ↔ kết quả kinh doanh)."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "与此",
+       "形成对比的是",
+       "另一组数据",
+       "。"
+      ],
+      "dap": [
+       "与此形成对比的是另一组数据。"
+      ],
+      "goiY": "Trái ngược với điều đó là một bộ số liệu khác.",
+      "giai": "与此 + 形成对比的是 + B."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "与",
+       "姐姐的活泼",
+       "形成对比的是",
+       "妹妹的安静",
+       "。"
+      ],
+      "dap": [
+       "与姐姐的活泼形成对比的是妹妹的安静。"
+      ],
+      "goiY": "Trái ngược với sự hoạt bát của chị là sự trầm lặng của em.",
+      "giai": "Hai vế cùng loại: tính cách ↔ tính cách."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "与南方的潮湿形成对比的是北方的干燥。",
+      "dung": true,
+      "giai": "Hai vế cùng loại (khí hậu), có 的是 — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "与他形成对比的是我很穷。",
+      "dung": false,
+      "sua": "与他的富有形成对比的是我的贫穷。",
+      "giai": "Vế A chỉ có “anh ấy” chung chung, không nêu đặc điểm để đối chiếu; phải nêu rõ cái gì đối lập với cái gì."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "很多年轻人一天到晚离不开手机，＿＿＿。",
+      "goiY": "Viết tiếp bằng 与此形成对比的是…….",
+      "mau": "很多年轻人一天到晚离不开手机，与此形成对比的是，不少老年人连智能手机都不会用。",
+      "can": [
+       [
+        "与此形成对比的是"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "这家公司员工的工资越来越高，＿＿＿。",
+      "goiY": "Dùng 与……形成鲜明对比的是 nêu một mặt trái ngược.",
+      "mau": "这家公司员工的工资越来越高，与此形成鲜明对比的是员工的满意度却越来越低。",
+      "can": [
+       [
+        "形成鲜明对比的是"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Thành phố ngày càng đông đúc; trái ngược với điều đó là nhiều ngôi làng ở nông thôn ngày càng vắng vẻ.",
+      "dap": [
+       "城市越来越拥挤，与此形成对比的是，很多农村越来越冷清。",
+       "城市越来越拥挤，与此形成对比的是许多乡村越来越冷清。",
+       "城市越发拥挤，与此形成鲜明对比的是，不少农村越来越冷清。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 与此形成对比的是.",
+      "giai": "与此 thay cho vế trước; 冷清 = vắng vẻ, hiu quạnh.",
+      "py": "Chéngshì yuèláiyuè yōngjǐ, yǔ cǐ xíngchéng duìbǐ de shì, hěn duō nóngcūn yuèláiyuè lěngqing."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "2",
+  "ten": "「说／讲白了」",
+  "tenVn": "nói trắng ra, nói toạc ra",
+  "cauTruc": [
+   "A……，说白了，就是 B — A…, nói trắng ra chính là B",
+   "所谓 A，说白了其实就是 B — cái gọi là A, nói nôm na thật ra là B"
+  ],
+  "giaiThich": "Sách giải thích: 用浅显易懂的话，对刚提过的事作进一步或更透彻的说明 — dùng lời lẽ dễ hiểu để nói rõ hơn, thấu đáo hơn về điều VỪA nhắc tới. Vế trước thường là cách nói dài dòng, “sang trọng”, khó hiểu; sau 说白了 là bản chất được nói thẳng, ngắn gọn, nhiều khi hơi “phũ”. Hay đi với 就是 / 都是 / 其实就是 / 无非是. Vị trí: đầu vế sau, sau dấu phẩy, hoặc chen giữa chủ ngữ và vị ngữ (说白了，都是为了……). 说白了 = 讲白了, khẩu ngữ, nhưng cũng hay dùng trong văn nghị luận để “lật mặt” vấn đề. Phân biệt với 说到底 (điểm 3): 说白了 nhấn “nói cho DỄ HIỂU”, 说到底 nhấn “xét đến CÙNG, tận gốc”. Tiếng Việt: “nói trắng ra”, “nói thẳng ra”, “nói nôm na là”.",
+  "viDu": [
+   {
+    "zh": "至于朋友圈三天可见、一个月可见、半年可见，乃至屏蔽朋友圈等功能，说白了，都是为了满足人们的社交心理：想保持一种不冷不热的礼貌。",
+    "py": "Zhìyú péngyǒuquān sān tiān kějiàn, yí ge yuè kějiàn, bàn nián kějiàn, nǎizhì píngbì péngyǒuquān děng gōngnéng, shuō bái le, dōu shì wèile mǎnzú rénmen de shèjiāo xīnlǐ: xiǎng bǎochí yì zhǒng bùlěng-búrè de lǐmào.",
+    "vn": "Còn những tính năng như vòng bạn bè hiển thị ba ngày, một tháng, nửa năm, thậm chí ẩn hẳn vòng bạn bè, nói trắng ra đều là để thoả mãn tâm lý giao tiếp của con người: muốn giữ một kiểu lịch sự không nóng không lạnh."
+   },
+   {
+    "zh": "我一直想过一种自由自在的生活，不受约束，说白了就是没人管。",
+    "py": "Wǒ yìzhí xiǎng guò yì zhǒng zìyóu-zìzài de shēnghuó, bú shòu yuēshù, shuō bái le jiùshì méi rén guǎn.",
+    "vn": "Tôi luôn muốn sống một cuộc sống tự do tự tại, không bị gò bó, nói trắng ra là không có ai quản."
+   },
+   {
+    "zh": "依我所见，所谓美满的婚姻，说白了其实就是彼此包容。",
+    "py": "Yī wǒ suǒ jiàn, suǒwèi měimǎn de hūnyīn, shuō bái le qíshí jiùshì bǐcǐ bāoróng.",
+    "vn": "Theo tôi thấy, cái gọi là hôn nhân viên mãn, nói nôm na thật ra chính là bao dung cho nhau."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "说白，他就是不想去。",
+    "why": "说白了 là cụm cố định, phải có 了.",
+    "dung": "说白了，他就是不想去。"
+   },
+   {
+    "sai": "这件事很简单，说白了，涉及历史、文化、经济等很多复杂的因素。",
+    "why": "说白了 dùng để nói lại cho ĐƠN GIẢN, dễ hiểu hơn; vế sau ở đây lại phức tạp hơn vế trước nên mâu thuẫn.",
+    "dung": "这件事看起来很复杂，说白了，就是钱的问题。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "他说了半天“战略调整”“优化结构”，",
+       "就是要裁员。"
+      ],
+      "dap": [
+       [
+        "说白了"
+       ]
+      ],
+      "chon": [
+       "说白了",
+       "白说了",
+       "说明了"
+      ],
+      "goiY": "“Anh ta nói cả buổi “điều chỉnh chiến lược”, “tối ưu cơ cấu”, nói trắng ra là muốn cắt giảm nhân sự.”",
+      "giai": "说白了 = nói trắng ra; 白说了 = nói uổng công (白 = uổng); 说明了 = đã cho thấy."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "所谓“佛系”，说白了",
+       "什么都无所谓。"
+      ],
+      "dap": [
+       [
+        "就是"
+       ]
+      ],
+      "chon": [
+       "就是",
+       "可是",
+       "还是"
+      ],
+      "goiY": "“Cái gọi là “Phật hệ”, nói trắng ra chính là cái gì cũng chẳng sao cả.”",
+      "giai": "说白了 + 就是 + bản chất."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "",
+       "，你就是怕麻烦，不想帮忙。"
+      ],
+      "dap": [
+       [
+        "讲白了"
+       ]
+      ],
+      "chon": [
+       "讲白了",
+       "讲到了",
+       "讲完了"
+      ],
+      "goiY": "“Nói thẳng ra, cậu chỉ là ngại phiền, không muốn giúp.”",
+      "giai": "讲白了 = 说白了."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "各种名牌包，说白了，也",
+       "装东西的袋子。"
+      ],
+      "dap": [
+       [
+        "不过是"
+       ]
+      ],
+      "chon": [
+       "不过是",
+       "不只是",
+       "不在于"
+      ],
+      "goiY": "“Đủ loại túi hàng hiệu, nói trắng ra cũng chỉ là cái túi đựng đồ.”",
+      "giai": "Vế sau 说白了 hay “hạ thấp” sự vật: 不过是 / 无非是 = chẳng qua là. 不只是 = không chỉ là (ngược ý)."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "说白了",
+       "就是",
+       "不想加班",
+       "他",
+       "。"
+      ],
+      "dap": [
+       "他说白了就是不想加班。"
+      ],
+      "goiY": "Anh ấy nói trắng ra là không muốn tăng ca.",
+      "giai": "说白了 có thể chen giữa chủ ngữ và vị ngữ."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "所谓成熟",
+       "说白了",
+       "学会了",
+       "就是",
+       "控制情绪",
+       "。"
+      ],
+      "dap": [
+       "所谓成熟，说白了就是学会了控制情绪。"
+      ],
+      "goiY": "Cái gọi là trưởng thành, nói trắng ra là đã học được cách kiểm soát cảm xúc.",
+      "giai": "所谓 A，说白了就是 B."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "这么多规定，说白了，都是为了大家的安全。",
+      "dung": true,
+      "giai": "Vế trước “nhiều quy định”, sau 说白了 nói gọn bản chất — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "说白了，我们明天去爬山吧。",
+      "dung": false,
+      "sua": "我们明天去爬山吧。",
+      "giai": "说白了 phải đi sau một điều cần giải thích lại; câu rủ rê không có gì để “nói trắng ra” nên bỏ đi."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "很多人每天都发朋友圈，＿＿＿。",
+      "goiY": "Dùng 说白了 nói thẳng mục đích thật của họ.",
+      "mau": "很多人每天都发朋友圈，说白了，就是希望得到别人的关注和点赞。",
+      "can": [
+       [
+        "说白了"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "有人说“学历只是一张纸”，＿＿＿。",
+      "goiY": "Dùng 讲白了 / 说白了 nêu ý kiến của em về câu nói này.",
+      "mau": "有人说“学历只是一张纸”，说白了，就是能力比文凭更重要。",
+      "can": [
+       [
+        "说白了"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Cái gọi là “tự do tài chính”, nói trắng ra là không cần đi làm vì tiền nữa.",
+      "dap": [
+       "所谓“财务自由”，说白了就是不用再为了钱去工作。",
+       "所谓“财务自由”，说白了，就是不必再为钱工作了。",
+       "所谓的“财务自由”，讲白了就是不用再为了钱而上班。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 所谓……，说白了就是…….",
+      "giai": "Khung 所谓 A，说白了就是 B (như ví dụ 3 của sách).",
+      "py": "Suǒwèi “cáiwù zìyóu”, shuō bái le jiùshì búyòng zài wèile qián qù gōngzuò."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "3",
+  "ten": "「说到底」",
+  "tenVn": "xét cho cùng, nói đến cùng, rốt cuộc",
+  "cauTruc": [
+   "A，说到底，是 B — A, xét cho cùng, là B",
+   "S + 说到底 + 是 + N — S suy cho cùng là …"
+  ],
+  "giaiThich": "说到底 = 归根结底 (quy về gốc rễ): sau khi đã nói nhiều mặt, rút ra BẢN CHẤT hoặc NGUYÊN NHÂN GỐC của vấn đề. Là thành phần chêm (插入语), đứng đầu câu / đầu vế, hoặc chen sau chủ ngữ (人生说到底是……), thường tách bằng dấu phẩy; vế sau hay dùng 是 / 就是 / 还是. Sắc thái: tổng kết, chốt lại, giọng chắc chắn. So với 说白了: 说白了 = nói cho dễ hiểu (đổi cách diễn đạt); 说到底 = xét đến tận cùng (đào tới gốc). Nhiều câu dùng được cả hai, nhưng khi nêu bản chất triết lý, quy luật (人生说到底是自己的选择) thì 说到底 tự nhiên hơn. Đừng nhầm với 到底 dùng để hỏi dồn (你到底去不去？). Tiếng Việt: “xét cho cùng”, “suy cho cùng”, “nói cho cùng”.",
+  "viDu": [
+   {
+    "zh": "这种快餐式的虚拟关系，说到底，是把每个人简化成实用的客体，美好和有趣的一面被放大，而真实的缺点却被隐匿了。",
+    "py": "Zhè zhǒng kuàicānshì de xūnǐ guānxi, shuō dào dǐ, shì bǎ měi ge rén jiǎnhuà chéng shíyòng de kètǐ, měihǎo hé yǒuqù de yí miàn bèi fàngdà, ér zhēnshí de quēdiǎn què bèi yǐnnì le.",
+    "vn": "Kiểu quan hệ ảo “thức ăn nhanh” này, xét cho cùng, là biến mỗi người thành một khách thể có ích: mặt tốt đẹp, thú vị bị phóng to, còn khuyết điểm thật thì bị giấu đi."
+   },
+   {
+    "zh": "人生说到底是自己的选择，自己的路在自己的脚下。",
+    "py": "Rénshēng shuō dào dǐ shì zìjǐ de xuǎnzé, zìjǐ de lù zài zìjǐ de jiǎoxià.",
+    "vn": "Đời người suy cho cùng là lựa chọn của chính mình, con đường của mình nằm dưới chân mình."
+   },
+   {
+    "zh": "你现在对我不冷不热，说到底，就是没把我放在眼里。",
+    "py": "Nǐ xiànzài duì wǒ bùlěng-búrè, shuō dào dǐ, jiùshì méi bǎ wǒ fàng zài yǎn li.",
+    "vn": "Bây giờ anh đối với tôi lúc nóng lúc lạnh, nói cho cùng là chẳng coi tôi ra gì."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "说到底你去不去？",
+    "why": "Hỏi dồn “rốt cuộc có đi không” dùng 到底, không dùng 说到底 (说到底 dùng để kết luận bản chất).",
+    "dung": "你到底去不去？"
+   },
+   {
+    "sai": "说到底的原因是他不够努力。",
+    "why": "说到底 là thành phần chêm, không làm định ngữ cho danh từ.",
+    "dung": "说到底，原因还是他不够努力。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "学外语没有什么捷径，",
+       "还是要多听多说。"
+      ],
+      "dap": [
+       [
+        "说到底"
+       ]
+      ],
+      "chon": [
+       "说到底",
+       "说下去",
+       "说起来"
+      ],
+      "goiY": "“Học ngoại ngữ không có đường tắt, xét cho cùng vẫn phải nghe nhiều nói nhiều.”",
+      "giai": "Chốt lại bản chất → 说到底. 说下去 = nói tiếp; 说起来 = nhắc mới nhớ / nói ra thì…."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "教育说到底",
+       "人影响人的事业。"
+      ],
+      "dap": [
+       [
+        "是"
+       ]
+      ],
+      "chon": [
+       "是",
+       "在",
+       "把"
+      ],
+      "goiY": "“Giáo dục suy cho cùng là sự nghiệp con người ảnh hưởng đến con người.”",
+      "giai": "S + 说到底 + 是 + N."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "你们俩吵来吵去，说到底",
+       "为了钱。"
+      ],
+      "dap": [
+       [
+        "还是"
+       ]
+      ],
+      "chon": [
+       "还是",
+       "还有",
+       "还要"
+      ],
+      "goiY": "“Hai người cãi qua cãi lại, xét cho cùng vẫn là vì tiền.”",
+      "giai": "说到底 + 还是 = rốt cuộc vẫn là."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "你",
+       "想不想跟我们一起去？"
+      ],
+      "dap": [
+       [
+        "到底"
+       ]
+      ],
+      "chon": [
+       "到底",
+       "说到底",
+       "说白了"
+      ],
+      "goiY": "“Rốt cuộc cậu có muốn đi cùng bọn tớ không?”",
+      "giai": "Câu hỏi dồn → 到底; 说到底 / 说白了 không dùng để hỏi."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "说到底",
+       "是",
+       "幸福",
+       "一种感觉",
+       "。"
+      ],
+      "dap": [
+       "幸福说到底是一种感觉。"
+      ],
+      "goiY": "Hạnh phúc suy cho cùng là một cảm giác.",
+      "giai": "Chủ ngữ + 说到底 + 是 + N."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "公司的竞争",
+       "人才的竞争",
+       "说到底",
+       "是",
+       "。"
+      ],
+      "dap": [
+       "公司的竞争说到底是人才的竞争。"
+      ],
+      "goiY": "Cạnh tranh giữa các công ty xét cho cùng là cạnh tranh nhân tài.",
+      "giai": "A 说到底是 B."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "孩子不爱学习，说到底，是没有找到学习的乐趣。",
+      "dung": true,
+      "giai": "Nêu nguyên nhân gốc sau 说到底 — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "你说到底今天晚上吃什么？",
+      "dung": false,
+      "sua": "你说，今天晚上到底吃什么？",
+      "giai": "Hỏi dồn dùng 到底 đặt trước từ để hỏi; 说到底 không dùng trong câu hỏi."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "人们一边抱怨朋友圈太累，一边又离不开它，＿＿＿。",
+      "goiY": "Dùng 说到底 chỉ ra nguyên nhân gốc rễ.",
+      "mau": "人们一边抱怨朋友圈太累，一边又离不开它，说到底，还是因为害怕孤独。",
+      "can": [
+       [
+        "说到底"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "成功的人不一定最聪明，＿＿＿。",
+      "goiY": "Dùng 说到底 nói điều quyết định thành công.",
+      "mau": "成功的人不一定最聪明，说到底，靠的是坚持和努力。",
+      "can": [
+       [
+        "说到底"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Chúng ta cãi nhau nhiều như vậy, xét cho cùng là vì thiếu giao tiếp.",
+      "dap": [
+       "我们吵了这么多次，说到底是因为缺少沟通。",
+       "我们之所以吵了那么多次，说到底，是缺乏沟通。",
+       "我们吵了这么多架，说到底还是因为沟通太少。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 说到底.",
+      "giai": "说到底 + 是因为 / 还是因为 + nguyên nhân gốc.",
+      "py": "Wǒmen chǎo le zhème duō cì, shuō dào dǐ shì yīnwèi quēshǎo gōutōng."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "4",
+  "ten": "「比起……，……更……」",
+  "tenVn": "so với …, … càng / hơn …",
+  "cauTruc": [
+   "比起 A，B 更 + Adj — so với A, B … hơn",
+   "比起 A，S + 更 + V tâm lý（在乎 / 喜欢 / 让人……）— so với A, S càng … hơn"
+  ],
+  "giaiThich": "Khung so sánh văn viết: 比起 + A（đối tượng làm mốc），B + 更 + Adj / V tâm lý (B hơn A). Khác với câu 比 thông thường (B 比 A 更……), ở đây đối tượng làm mốc A được đưa lên ĐẦU câu, tách bằng dấu phẩy; vế sau mới là chủ ngữ “thắng” và kết luận. Vế sau thường có 更 / 更加 / 愈加 / 明显 / 反而, KHÔNG dùng 很 (vì đang so sánh) và KHÔNG lặp lại 比. A có thể là danh từ (比起外表) hoặc cụm động từ / sự việc (比起收获的善意, 比起去年). Ví dụ (2) của sách cho thấy vế sau có thể là xu hướng ngược: 比起去年，我的口语水平明显退步了 (kém đi). Phân biệt với 与其 A，不如 B: 与其……不如 là chọn lựa (thà B còn hơn A), còn 比起……更…… là so sánh mức độ. Tiếng Việt: “so với A, B càng / hơn…”.",
+  "viDu": [
+   {
+    "zh": "比起收获的善意，他人直白的恶意，更让人难以接受。",
+    "py": "Bǐqǐ shōuhuò de shànyì, tārén zhíbái de èyì, gèng ràng rén nányǐ jiēshòu.",
+    "vn": "So với thiện ý nhận được, ác ý trắng trợn của người khác càng khiến người ta khó chấp nhận hơn."
+   },
+   {
+    "zh": "由于长时间不练习英文，比起去年，我的口语水平明显退步了。",
+    "py": "Yóuyú chángshíjiān bú liànxí Yīngwén, bǐqǐ qùnián, wǒ de kǒuyǔ shuǐpíng míngxiǎn tuìbù le.",
+    "vn": "Vì lâu ngày không luyện tiếng Anh, so với năm ngoái, khả năng khẩu ngữ của tôi rõ ràng đã sút kém."
+   },
+   {
+    "zh": "比起外表，她丰富的精神世界更让我着迷。",
+    "py": "Bǐqǐ wàibiǎo, tā fēngfù de jīngshén shìjiè gèng ràng wǒ zháomí.",
+    "vn": "So với vẻ bề ngoài, thế giới tinh thần phong phú của cô ấy càng khiến tôi say mê hơn."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "比起他，我很喜欢你。",
+    "why": "Đang so sánh nên vế sau phải dùng 更, không dùng 很.",
+    "dung": "比起他，我更喜欢你。"
+   },
+   {
+    "sai": "比起去年，今年比去年更热。",
+    "why": "Đã có 比起去年 làm mốc thì vế sau không lặp lại 比去年.",
+    "dung": "比起去年，今年更热。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "比起工资，年轻人",
+       "看重工作的发展空间。"
+      ],
+      "dap": [
+       [
+        "更"
+       ]
+      ],
+      "chon": [
+       "更",
+       "很",
+       "太"
+      ],
+      "goiY": "“So với tiền lương, người trẻ coi trọng không gian phát triển của công việc hơn.”",
+      "giai": "Câu so sánh → 更; 很 / 太 không mang nghĩa so sánh."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "",
+       "面对面聊天，他更习惯在网上打字。"
+      ],
+      "dap": [
+       [
+        "比起"
+       ]
+      ],
+      "chon": [
+       "比起",
+       "比如",
+       "比较"
+      ],
+      "goiY": "“So với nói chuyện trực tiếp, anh ấy quen gõ chữ trên mạng hơn.”",
+      "giai": "比起 + A đứng đầu câu làm mốc so sánh. 比如 = ví dụ; 比较 = khá, tương đối."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "比起十年前，这座城市的交通",
+       "。"
+      ],
+      "dap": [
+       [
+        "方便多了"
+       ]
+      ],
+      "chon": [
+       "方便多了",
+       "很方便",
+       "非常方便"
+      ],
+      "goiY": "“So với mười năm trước, giao thông thành phố này tiện hơn nhiều.”",
+      "giai": "Vế sau có thể dùng Adj + 多了 / 得多 để chỉ mức chênh lệch; không dùng 很, 非常."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "比起批评，孩子",
+       "的是鼓励。"
+      ],
+      "dap": [
+       [
+        "更需要"
+       ]
+      ],
+      "chon": [
+       "更需要",
+       "很需要",
+       "比需要"
+      ],
+      "goiY": "“So với phê bình, cái trẻ cần hơn là sự khích lệ.”",
+      "giai": "更 + V tâm lý / 需要."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "比起",
+       "更",
+       "我",
+       "看电影",
+       "喜欢看书",
+       "，",
+       "。"
+      ],
+      "dap": [
+       "比起看电影，我更喜欢看书。"
+      ],
+      "goiY": "So với xem phim, tôi thích đọc sách hơn.",
+      "giai": "比起 + A，S + 更 + V."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "比起",
+       "健康",
+       "更重要",
+       "赚钱",
+       "，",
+       "。"
+      ],
+      "dap": [
+       "比起赚钱，健康更重要。"
+      ],
+      "goiY": "So với kiếm tiền, sức khoẻ quan trọng hơn.",
+      "giai": "A (赚钱) là mốc đặt sau 比起; B (健康) là chủ ngữ vế sau."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "比起坐飞机，坐高铁更让我安心。",
+      "dung": true,
+      "giai": "比起 A，B 更让人 + tâm lý — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "比起上个月，这个月的电费很贵。",
+      "dung": false,
+      "sua": "比起上个月，这个月的电费更贵。",
+      "giai": "Có mốc so sánh 比起上个月 nên phải dùng 更 thay cho 很."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "比起面对面交流，＿＿＿。",
+      "goiY": "Viết tiếp: em thấy nhắn tin trên mạng có gì hơn hoặc kém?",
+      "mau": "比起面对面交流，在网上聊天更轻松，但也更容易产生误会。",
+      "can": [
+       [
+        "更"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "比起住在大城市，＿＿＿。",
+      "goiY": "Dùng 更 nói điều em thích hơn hoặc thấy hợp hơn.",
+      "mau": "比起住在大城市，我更愿意住在安静的小城，生活节奏慢一些。",
+      "can": [
+       [
+        "更"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "So với số lượt thích, tôi càng để ý xem ai đã thật sự đọc bài viết của tôi.",
+      "dap": [
+       "比起点赞的数量，我更在乎谁真正读了我的文章。",
+       "比起点赞数，我更在意谁真的看了我写的东西。",
+       "比起有多少人点赞，我更在乎谁真正读过我的文章。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 比起……，……更…….",
+      "giai": "Mốc so sánh 点赞的数量 lên đầu câu; vế sau 我更在乎 (ôn 在乎 trong bài khoá).",
+      "py": "Bǐqǐ diǎnzàn de shùliàng, wǒ gèng zàihu shuí zhēnzhèng dú le wǒ de wénzhāng."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "5",
+  "ten": "「半A不B」",
+  "tenVn": "nửa A nửa không B — lửng lơ, dở dang",
+  "cauTruc": [
+   "半生不熟的 + N — … nửa sống nửa chín / nửa quen nửa lạ",
+   "S + 半A不B + 的 — S lưng chừng, dở dang"
+  ],
+  "giaiThich": "Khung bốn chữ: 半 + A + 不 + B, trong đó A và B là hai từ đơn âm TRÁI NGHĨA (hoặc gần nghĩa với nhau theo kiểu đối). Nghĩa: ở trạng thái lưng chừng — không hẳn A cũng không hẳn B; thường mang ý KHÔNG HÀI LÒNG, dở dang. Các cụm hay gặp (ví dụ của sách): 半生不熟 (nửa sống nửa chín; nghĩa bóng: nửa quen nửa lạ — như trong bài: 朋友圈这种半生不熟的社交环境), 半新不旧 (chẳng mới chẳng cũ), 半大不小 (lỡ cỡ, chẳng lớn chẳng bé — tuổi mới lớn). Thêm: 半死不活 (dở sống dở chết, uể oải), 半懂不懂 (hiểu lơ mơ), 半通不通. Làm định ngữ (+ 的 + N), vị ngữ (thường + 的), không thêm 很. Thứ tự A — B cố định theo thói quen, không đảo. Phân biệt với 半A半B (半信半疑, 半真半假): một nửa A một nửa B, cả hai cùng có. Tiếng Việt tương đương: “nửa nạc nửa mỡ”, “dở dở ương ương”, “lưng chừng”.",
+  "viDu": [
+   {
+    "zh": "哪怕是在朋友圈这种半生不熟的社交环境里，一言不合就拉黑的情况也不在少数。",
+    "py": "Nǎpà shì zài péngyǒuquān zhè zhǒng bànshēng-bùshú de shèjiāo huánjìng lǐ, yìyán bùhé jiù lāhēi de qíngkuàng yě bú zài shǎoshù.",
+    "vn": "Ngay cả trong môi trường giao tiếp nửa quen nửa lạ như vòng bạn bè, chuyện nói một câu không hợp là block luôn cũng không hiếm."
+   },
+   {
+    "zh": "她看这个男人头上戴着一顶浅灰色的帽子，穿了件半新不旧的大衣。",
+    "py": "Tā kàn zhège nánrén tóu shàng dài zhe yì dǐng qiǎnhuīsè de màozi, chuān le jiàn bànxīn-bújiù de dàyī.",
+    "vn": "Cô nhìn người đàn ông ấy: đầu đội một chiếc mũ màu xám nhạt, mặc chiếc áo khoác chẳng mới chẳng cũ."
+   },
+   {
+    "zh": "他就爱吃半生不熟的牛排。",
+    "py": "Tā jiù ài chī bànshēng-bùshú de niúpái.",
+    "vn": "Anh ấy chỉ thích ăn bít tết tái (nửa sống nửa chín)."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "我们俩的关系半熟不生。",
+    "why": "Thứ tự trong cụm cố định là 半生不熟, không đảo A và B.",
+    "dung": "我们俩的关系半生不熟。"
+   },
+   {
+    "sai": "这块肉很半生不熟。",
+    "why": "Thành ngữ bốn chữ đã chỉ mức độ, không thêm 很; làm vị ngữ thường thêm 的.",
+    "dung": "这块肉半生不熟的。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "这件衣服",
+       "的，扔了可惜，穿又不好看。"
+      ],
+      "dap": [
+       [
+        "半新不旧"
+       ]
+      ],
+      "chon": [
+       "半新不旧",
+       "半生不熟",
+       "半大不小"
+      ],
+      "goiY": "“Cái áo này chẳng mới chẳng cũ, vứt thì tiếc, mặc thì không đẹp.”",
+      "giai": "Nói đồ vật cũ mới → 半新不旧."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "十三四岁的孩子",
+       "，最不好管。"
+      ],
+      "dap": [
+       [
+        "半大不小"
+       ]
+      ],
+      "chon": [
+       "半大不小",
+       "半新不旧",
+       "半生不熟"
+      ],
+      "goiY": "“Trẻ mười ba mười bốn tuổi đang tuổi lỡ cỡ, khó dạy nhất.”",
+      "giai": "Tuổi mới lớn → 半大不小."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "米饭还",
+       "，再煮五分钟吧。"
+      ],
+      "dap": [
+       [
+        "半生不熟"
+       ]
+      ],
+      "chon": [
+       "半生不熟",
+       "半新不旧",
+       "半大不小"
+      ],
+      "goiY": "“Cơm vẫn còn sượng, nấu thêm năm phút nữa đi.”",
+      "giai": "Thức ăn chưa chín hẳn → 半生不熟."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "他学了一年钢琴，到现在还弹得",
+       "的。"
+      ],
+      "dap": [
+       [
+        "半通不通"
+       ]
+      ],
+      "chon": [
+       "半通不通",
+       "半信半疑",
+       "半真半假"
+      ],
+      "goiY": "“Cậu ấy học piano một năm, đến giờ vẫn đánh lõm bõm.”",
+      "giai": "半A不B chỉ trình độ lưng chừng; 半信半疑 = bán tín bán nghi; 半真半假 = nửa thật nửa đùa."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "一件",
+       "他",
+       "半新不旧的",
+       "穿着",
+       "外套",
+       "。"
+      ],
+      "dap": [
+       "他穿着一件半新不旧的外套。"
+      ],
+      "goiY": "Anh ấy mặc một chiếc áo khoác chẳng mới chẳng cũ.",
+      "giai": "半A不B + 的 + N làm định ngữ."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "和他",
+       "我",
+       "半生不熟",
+       "只是",
+       "的关系",
+       "。"
+      ],
+      "dap": [
+       "我和他只是半生不熟的关系。"
+      ],
+      "goiY": "Tôi với anh ấy chỉ là quan hệ nửa quen nửa lạ.",
+      "giai": "Nghĩa bóng của 半生不熟: quen sơ sơ."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "这个工作做得半死不活的，老板很不满意。",
+      "dung": true,
+      "giai": "半死不活 = uể oải, dở sống dở chết — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他对这件事半信不疑。",
+      "dung": false,
+      "sua": "他对这件事半信半疑。",
+      "giai": "Cụm cố định là 半信半疑 (bán tín bán nghi), kiểu 半A半B, không phải 半A不B."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "我和隔壁的邻居见面只是点点头，＿＿＿。",
+      "goiY": "Dùng 半生不熟 (nghĩa bóng) nói về quan hệ hai người.",
+      "mau": "我和隔壁的邻居见面只是点点头，关系半生不熟的，连他姓什么都不知道。",
+      "can": [
+       [
+        "半生不熟"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "这家店的牛排＿＿＿。",
+      "goiY": "Dùng 半生不熟 nói về món ăn, kèm nhận xét.",
+      "mau": "这家店的牛排总是半生不熟的，我实在吃不惯。",
+      "can": [
+       [
+        "半生不熟"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Trong nhóm chat công ty toàn là những người nửa quen nửa lạ, tôi chẳng bao giờ phát biểu.",
+      "dap": [
+       "公司群里都是些半生不熟的人，我从来不发言。",
+       "公司的群里全是半生不熟的人，我从不说话。",
+       "公司群里的人大多半生不熟的，我从来不在里面发言。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 半生不熟.",
+      "giai": "半生不熟 nghĩa bóng = quen sơ sơ, như trong bài khoá.",
+      "py": "Gōngsī qún lǐ dōu shì xiē bànshēng-bùshú de rén, wǒ cónglái bù fāyán."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "6",
+  "ten": "「……不在少数」",
+  "tenVn": "… không phải là ít, khá nhiều",
+  "cauTruc": [
+   "……的人不在少数 — người … không phải là ít",
+   "……的情况也不在少数 — trường hợp … cũng không hiếm"
+  ],
+  "giaiThich": "Cách nói giảm – nói tránh (phủ định của 少数) để khẳng định SỐ LƯỢNG NHIỀU: 不在少数 = 很多, 不少, nhưng trang trọng, khách quan hơn, hay dùng trong văn viết, báo chí, phân tích xã hội. Làm VỊ NGỮ ở cuối câu, chủ ngữ là một cụm danh từ dài có định ngữ: ……的人 / 情况 / 现象 / 家庭 + 不在少数; thường thêm 也 (……也不在少数) với nghĩa “cũng chẳng hiếm”. Không làm định ngữ (không nói *不在少数的人), không thêm 很. Từ gần nghĩa: 大有人在 (có rất nhiều người như vậy — chỉ dùng cho người), 比比皆是 (đâu đâu cũng có). Tiếng Việt: “không phải là ít”, “không hiếm”, “khá nhiều”.",
+  "viDu": [
+   {
+    "zh": "哪怕是在朋友圈这种半生不熟的社交环境里，一言不合就拉黑的情况也不在少数。",
+    "py": "Nǎpà shì zài péngyǒuquān zhè zhǒng bànshēng-bùshú de shèjiāo huánjìng lǐ, yìyán bùhé jiù lāhēi de qíngkuàng yě bú zài shǎoshù.",
+    "vn": "Ngay cả trong môi trường giao tiếp nửa quen nửa lạ như vòng bạn bè, chuyện nói một câu không hợp là block luôn cũng không hiếm."
+   },
+   {
+    "zh": "在经济危机的冲击下，对国内经济前景持怀疑态度的人不在少数。",
+    "py": "Zài jīngjì wēijī de chōngjī xià, duì guónèi jīngjì qiánjǐng chí huáiyí tàidu de rén bú zài shǎoshù.",
+    "vn": "Dưới tác động của khủng hoảng kinh tế, số người hoài nghi về triển vọng kinh tế trong nước không phải là ít."
+   },
+   {
+    "zh": "近年来，选择自驾回家过年的人不在少数。",
+    "py": "Jìnnián lái, xuǎnzé zìjià huíjiā guònián de rén bú zài shǎoshù.",
+    "vn": "Mấy năm gần đây, người chọn tự lái xe về quê ăn Tết khá nhiều."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "不在少数的人选择网购。",
+    "why": "不在少数 chỉ làm vị ngữ ở cuối câu, không làm định ngữ trước danh từ.",
+    "dung": "选择网购的人不在少数。"
+   },
+   {
+    "sai": "参加这次活动的人很不在少数。",
+    "why": "Không thêm phó từ mức độ 很 trước 不在少数.",
+    "dung": "参加这次活动的人不在少数。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "大学毕业后选择回老家工作的人",
+       "。"
+      ],
+      "dap": [
+       [
+        "不在少数"
+       ]
+      ],
+      "chon": [
+       "不在少数",
+       "少数不在",
+       "不少数"
+      ],
+      "goiY": "“Người chọn về quê làm việc sau khi tốt nghiệp đại học không phải là ít.”",
+      "giai": "Cụm cố định 不在少数, đứng cuối câu."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "因为沉迷手机而影响学习的学生",
+       "不在少数。"
+      ],
+      "dap": [
+       [
+        "也"
+       ]
+      ],
+      "chon": [
+       "也",
+       "都",
+       "才"
+      ],
+      "goiY": "“Học sinh vì nghiện điện thoại mà ảnh hưởng việc học cũng không hiếm.”",
+      "giai": "也不在少数 = cũng chẳng ít."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "",
+       "不在少数。"
+      ],
+      "dap": [
+       [
+        "为了买房而背上巨额贷款的家庭"
+       ]
+      ],
+      "chon": [
+       "为了买房而背上巨额贷款的家庭",
+       "不在少数的家庭",
+       "很多家庭"
+      ],
+      "goiY": "“Gia đình vì mua nhà mà gánh khoản vay khổng lồ không phải ít.”",
+      "giai": "Chủ ngữ là cụm danh từ dài có định ngữ; 很多家庭 + 不在少数 thừa ý."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "在网上被骗的老人",
+       "，子女们应该多提醒父母。"
+      ],
+      "dap": [
+       [
+        "不在少数"
+       ]
+      ],
+      "chon": [
+       "不在少数",
+       "少之又少",
+       "寥寥无几"
+      ],
+      "goiY": "“Người già bị lừa trên mạng không ít, con cái nên nhắc nhở bố mẹ nhiều hơn.”",
+      "giai": "Vế sau “nên nhắc nhở” → ý nhiều; 少之又少 / 寥寥无几 = rất ít (ngược nghĩa)."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "的人",
+       "不在少数",
+       "这样想",
+       "。"
+      ],
+      "dap": [
+       "这样想的人不在少数。"
+      ],
+      "goiY": "Người nghĩ như vậy không phải là ít.",
+      "giai": "……的人 + 不在少数."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "的年轻人",
+       "不在少数",
+       "月月花光工资",
+       "。"
+      ],
+      "dap": [
+       "月月花光工资的年轻人不在少数。"
+      ],
+      "goiY": "Người trẻ tháng nào cũng tiêu sạch lương không phải là ít.",
+      "giai": "Định ngữ dài + 的年轻人 + 不在少数."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "毕业后出国留学的学生不在少数。",
+      "dung": true,
+      "giai": "Chủ ngữ có định ngữ, 不在少数 cuối câu — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "今天来上课的只有三个人，真是不在少数。",
+      "dung": false,
+      "sua": "今天来上课的只有三个人，真是少得可怜。",
+      "giai": "Chỉ có ba người là ÍT, mâu thuẫn với nghĩa “không ít” của 不在少数."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "现在，＿＿＿不在少数。",
+      "goiY": "Nêu một hiện tượng xã hội mà nhiều người làm.",
+      "mau": "现在，下班后还要回复工作消息的人不在少数。",
+      "can": [
+       [
+        "不在少数"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "在我们班，＿＿＿也不在少数。",
+      "goiY": "Dùng 也不在少数 nói về bạn bè trong lớp em.",
+      "mau": "在我们班，每天花三个小时以上刷手机的同学也不在少数。",
+      "can": [
+       [
+        "不在少数"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Người vì một câu nói không hợp mà chặn bạn bè trên mạng không phải là ít.",
+      "dap": [
+       "因为一句话不合就在网上把朋友拉黑的人不在少数。",
+       "一言不合就在网上拉黑朋友的人不在少数。",
+       "因为一句话说得不投机就把朋友拉黑的人不在少数。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 不在少数.",
+      "giai": "Cụm danh từ dài làm chủ ngữ + 不在少数; có thể kết hợp 一言不合 (thành ngữ của bài).",
+      "py": "Yīnwèi yí jù huà bù hé jiù zài wǎngshang bǎ péngyou lāhēi de rén bú zài shǎoshù."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "7",
+  "ten": "「白白 + VP」",
+  "tenVn": "uổng công, phí hoài, mất không",
+  "cauTruc": [
+   "白白 + V + 了 + O — V … một cách uổng phí",
+   "O + 被 + 白白 + V + 了 — … bị phí hoài mất"
+  ],
+  "giaiThich": "Phó từ 白白 (sách: 没有效果，徒然) đứng trước cụm động từ, nhấn mạnh hành động đã làm / đã mất mà KHÔNG được gì, uổng phí — người nói thường tiếc nuối, trách móc. Động từ sau 白白 hay là: 浪费, 错过, 损失, 牺牲, 花（钱）, 等, 剥夺, 跑（一趟）. Động từ thường mang 了 hoặc bổ ngữ (错过了, 浪费掉, 等了半天). Có thể kết hợp 被: 被白白浪费了. 白白 không đứng trước tính từ (không nói *白白努力的). Một chữ 白 cũng mang nghĩa này trong khẩu ngữ: 白跑一趟, 白忙了, 白说了. Tiếng Việt: “uổng”, “phí hoài”, “mất không”, “công cốc”.",
+  "viDu": [
+   {
+    "zh": "在互联网快节奏的流量中，大量持续的沟通，白白剥夺了我们原本用于独立思考的时间，也大大降低了我们对回复质量的期待。",
+    "py": "Zài hùliánwǎng kuài jiézòu de liúliàng zhōng, dàliàng chíxù de gōutōng, báibái bōduó le wǒmen yuánběn yòngyú dúlì sīkǎo de shíjiān, yě dàdà jiàngdī le wǒmen duì huífù zhìliàng de qīdài.",
+    "vn": "Trong dòng thông tin nhịp độ nhanh của Internet, sự giao tiếp liên tục với khối lượng lớn đã tước đi một cách vô ích khoảng thời gian vốn dành cho suy nghĩ độc lập của chúng ta, cũng làm giảm mạnh kỳ vọng của chúng ta về chất lượng hồi đáp."
+   },
+   {
+    "zh": "我们不能白白浪费青春年华，青春就是用来奋斗的。",
+    "py": "Wǒmen bù néng báibái làngfèi qīngchūn niánhuá, qīngchūn jiùshì yònglái fèndòu de.",
+    "vn": "Chúng ta không thể phí hoài tuổi thanh xuân, tuổi trẻ là để phấn đấu."
+   },
+   {
+    "zh": "有好几次机会他都白白错过了，真是后悔莫及。",
+    "py": "Yǒu hǎojǐ cì jīhuì tā dōu báibái cuòguò le, zhēnshì hòuhuǐ mòjí.",
+    "vn": "Mấy lần cơ hội anh ấy đều bỏ lỡ một cách uổng phí, thật hối hận không kịp."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他白白很努力。",
+    "why": "白白 đứng trước động từ chỉ hành động bị uổng phí, không đứng trước 很 + tính từ.",
+    "dung": "他白白努力了一场。"
+   },
+   {
+    "sai": "这些钱都白白了。",
+    "why": "白白 là phó từ, phải có động từ theo sau.",
+    "dung": "这些钱都白白花了。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "你不提前告诉我，害我",
+       "跑了一趟。"
+      ],
+      "dap": [
+       [
+        "白白"
+       ]
+      ],
+      "chon": [
+       "白白",
+       "明明",
+       "偏偏"
+      ],
+      "goiY": "“Cậu không báo trước, làm tớ đi uổng một chuyến.”",
+      "giai": "白白 + 跑了一趟 = đi công cốc. 明明 = rõ ràng; 偏偏 = lại cứ (ôn 顶石 Bài 1)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这么好的天气待在家里刷手机，真是白白",
+       "了一个周末。"
+      ],
+      "dap": [
+       [
+        "浪费"
+       ]
+      ],
+      "chon": [
+       "浪费",
+       "节约",
+       "珍惜"
+      ],
+      "goiY": "“Thời tiết đẹp thế này mà ở nhà lướt điện thoại, đúng là phí hoài một ngày cuối tuần.”",
+      "giai": "Ý uổng phí → 浪费; 节约 / 珍惜 ngược nghĩa."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "因为没看清规则，他白白",
+       "五分。"
+      ],
+      "dap": [
+       [
+        "丢了"
+       ]
+      ],
+      "chon": [
+       "丢了",
+       "得了",
+       "加了"
+      ],
+      "goiY": "“Vì không đọc kỹ quy định, cậu ấy mất oan năm điểm.”",
+      "giai": "白白 đi với kết quả mất mát (丢了, 损失了)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "我等了他两个小时，结果他没来，我",
+       "等了。"
+      ],
+      "dap": [
+       [
+        "白白"
+       ]
+      ],
+      "chon": [
+       "白白",
+       "白天",
+       "明白"
+      ],
+      "goiY": "“Tôi đợi anh ta hai tiếng, kết quả anh ta không đến, tôi đợi uổng công.”",
+      "giai": "白白 + 等了. 白天 = ban ngày; 明白 = hiểu."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "了",
+       "白白",
+       "他",
+       "这次机会",
+       "错过",
+       "。"
+      ],
+      "dap": [
+       "他白白错过了这次机会。"
+      ],
+      "goiY": "Anh ấy bỏ lỡ cơ hội này một cách uổng phí.",
+      "giai": "S + 白白 + V + 了 + O."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "被",
+       "白白",
+       "大量的时间",
+       "浪费了",
+       "。"
+      ],
+      "dap": [
+       "大量的时间被白白浪费了。"
+      ],
+      "goiY": "Rất nhiều thời gian đã bị phí hoài.",
+      "giai": "O + 被 + 白白 + V + 了."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "你别白白为他操心了，他根本不领情。",
+      "dung": true,
+      "giai": "白白 + 为他操心 = lo uổng công — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "这次比赛我们赢了，白白努力了半年。",
+      "dung": false,
+      "sua": "这次比赛我们输了，白白努力了半年。",
+      "giai": "Thắng rồi thì không thể nói “nỗ lực uổng công”; 白白 phải đi với kết quả không như ý."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "如果每天花五个小时刷短视频，＿＿＿。",
+      "goiY": "Dùng 白白 + VP nói hậu quả.",
+      "mau": "如果每天花五个小时刷短视频，就会白白浪费很多可以用来学习的时间。",
+      "can": [
+       [
+        "白白"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "他买了健身卡却一次都没去过，＿＿＿。",
+      "goiY": "Dùng 白白 nhận xét.",
+      "mau": "他买了健身卡却一次都没去过，三千块钱就这样白白花掉了。",
+      "can": [
+       [
+        "白白"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Đừng để những cuộc họp vô nghĩa lấy mất thời gian của nhân viên một cách uổng phí.",
+      "dap": [
+       "不要让没有意义的会议白白占用员工的时间。",
+       "别让毫无意义的会议白白浪费员工的时间。",
+       "不要让无意义的会议白白剥夺员工的时间。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 白白 + VP.",
+      "giai": "白白 + 占用 / 浪费 / 剥夺 + 时间.",
+      "py": "Búyào ràng méiyǒu yìyì de huìyì báibái zhànyòng yuángōng de shíjiān."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "8",
+  "ten": "「把A与B划等号」",
+  "tenVn": "đánh đồng A với B, coi A là B",
+  "cauTruc": [
+   "不能（简单地）把 A 与 B 划等号 — không thể (đơn giản) đánh đồng A với B",
+   "A 不能与 B 划等号 — A không thể coi là B"
+  ],
+  "giaiThich": "划等号 nghĩa đen là “vẽ dấu bằng (=)”; nghĩa bóng: coi hai thứ là MỘT, đánh đồng chúng với nhau. Cấu trúc: 把 + A + 与 / 和 / 跟 + B + 划等号; hoặc không dùng 把: A + 与 + B + （不能）划等号 / A 和 B 之间不能划等号. Rất hay dùng ở dạng PHỦ ĐỊNH hoặc phê phán: 不能把……与……划等号, 简单地把……划等号, 如果你还把……划等号. Văn viết, hay gặp trong văn nghị luận khi bác bỏ một quan niệm sai. Đồng nghĩa: 等同于, 混为一谈 (lẫn lộn làm một). Lỗi hay gặp của học sinh Việt: nói *把A等于B — 等于 không đi với 把. Tiếng Việt: “đánh đồng A với B”, “coi A là B”, “vơ đũa cả nắm”.",
+  "viDu": [
+   {
+    "zh": "如果你还把一个人的朋友圈与他全部的真实生活划等号，那只能说明身处互联网时代的你还不够成熟。",
+    "py": "Rúguǒ nǐ hái bǎ yí ge rén de péngyǒuquān yǔ tā quánbù de zhēnshí shēnghuó huà děnghào, nà zhǐ néng shuōmíng shēnchǔ hùliánwǎng shídài de nǐ hái bú gòu chéngshú.",
+    "vn": "Nếu bạn vẫn còn đánh đồng vòng bạn bè của một người với toàn bộ cuộc sống thật của họ, thì điều đó chỉ cho thấy bạn — người đang sống trong thời đại Internet — vẫn chưa đủ chín chắn."
+   },
+   {
+    "zh": "简单地把财富和幸福划等号，对此我不敢苟同。",
+    "py": "Jiǎndān de bǎ cáifù hé xìngfú huà děnghào, duì cǐ wǒ bùgǎn gǒutóng.",
+    "vn": "Đơn giản đánh đồng giàu có với hạnh phúc — về điều này tôi không dám đồng tình."
+   },
+   {
+    "zh": "虽然传统儒学不能与传统制度划等号，但它们确实有着紧密的联系。",
+    "py": "Suīrán chuántǒng rúxué bù néng yǔ chuántǒng zhìdù huà děnghào, dàn tāmen quèshí yǒu zhe jǐn mì de liánxì.",
+    "vn": "Tuy Nho học truyền thống không thể đánh đồng với chế độ truyền thống, nhưng giữa chúng quả thực có mối liên hệ chặt chẽ."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他把朋友圈等于真实生活。",
+    "why": "等于 không đi với 把; muốn dùng 把 thì phải là 把 A 与 B 划等号.",
+    "dung": "他把朋友圈与真实生活划等号。"
+   },
+   {
+    "sai": "很多人把价格划等号质量。",
+    "why": "划等号 không mang tân ngữ phía sau; hai vế A, B phải nối bằng 与 / 和 và đứng trước 划等号.",
+    "dung": "很多人把价格与质量划等号。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "不能把成绩好",
+       "会做人划等号。"
+      ],
+      "dap": [
+       [
+        "与"
+       ]
+      ],
+      "chon": [
+       "与",
+       "对",
+       "向"
+      ],
+      "goiY": "“Không thể đánh đồng học giỏi với biết cách đối nhân xử thế.”",
+      "giai": "把 A 与 B 划等号."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "很多人把“贵”和“好”",
+       "，其实不尽然。"
+      ],
+      "dap": [
+       [
+        "划等号"
+       ]
+      ],
+      "chon": [
+       "划等号",
+       "等于号",
+       "相等"
+      ],
+      "goiY": "“Nhiều người đánh đồng “đắt” với “tốt”, thật ra không hẳn vậy.” (Ôn 不尽然 — 顶石 Bài 2)",
+      "giai": "Động từ cố định: 划等号."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "网上的样子",
+       "与一个人的真实性格划等号。"
+      ],
+      "dap": [
+       [
+        "不能"
+       ]
+      ],
+      "chon": [
+       "不能",
+       "不用",
+       "不比"
+      ],
+      "goiY": "“Hình ảnh trên mạng không thể đánh đồng với tính cách thật của một người.”",
+      "giai": "Dạng phủ định A 不能与 B 划等号."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "你",
+       "他的沉默与同意划了等号，这是误会。"
+      ],
+      "dap": [
+       [
+        "把"
+       ]
+      ],
+      "chon": [
+       "把",
+       "被",
+       "给"
+      ],
+      "goiY": "“Cậu coi sự im lặng của anh ấy là đồng ý, đó là hiểu lầm.”",
+      "giai": "把 A 与 B 划（了）等号."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "不能",
+       "把",
+       "与",
+       "划等号",
+       "我们",
+       "金钱",
+       "幸福",
+       "。"
+      ],
+      "dap": [
+       "我们不能把金钱与幸福划等号。"
+      ],
+      "goiY": "Chúng ta không thể đánh đồng tiền bạc với hạnh phúc.",
+      "giai": "S + 不能 + 把 A 与 B + 划等号."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "划等号",
+       "和",
+       "粉丝多",
+       "不能",
+       "影响力大",
+       "。"
+      ],
+      "dap": [
+       "粉丝多和影响力大不能划等号。"
+      ],
+      "goiY": "Nhiều người theo dõi không thể đánh đồng với có sức ảnh hưởng lớn.",
+      "giai": "A 和 B 不能划等号 (không dùng 把)."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "不少家长把上名校与成功划等号。",
+      "dung": true,
+      "giai": "把 A 与 B 划等号 — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他把工作努力划等号加班。",
+      "dung": false,
+      "sua": "他把工作努力与加班划等号。",
+      "giai": "Hai vế A, B phải nối bằng 与 / 和, đứng trước 划等号."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "有人觉得朋友圈里天天晒旅游的人一定很幸福，＿＿＿。",
+      "goiY": "Phản bác bằng 不能把……与……划等号.",
+      "mau": "有人觉得朋友圈里天天晒旅游的人一定很幸福，但我们不能把晒出来的生活与真实的幸福划等号。",
+      "can": [
+       [
+        "划等号"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "考试分数高的学生一定很聪明吗？＿＿＿。",
+      "goiY": "Trả lời, dùng 把……和……划等号.",
+      "mau": "不一定，我们不应该简单地把考试分数和聪明划等号，有些学生只是很会考试。",
+      "can": [
+       [
+        "划等号"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Đừng đánh đồng sự trả lời ngay tức thì với sự quan tâm thật lòng.",
+      "dap": [
+       "不要把秒回与真正的关心划等号。",
+       "别把秒回和真心的关心划等号。",
+       "不能把秒回跟真正的关心划等号。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 把……与……划等号.",
+      "giai": "秒回 (từ mới bài này) = trả lời ngay; 真正的关心 = sự quan tâm thật lòng.",
+      "py": "Búyào bǎ miǎohuí yǔ zhēnzhèng de guānxīn huà děnghào."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "9",
+  "ten": "「在……的同时，更要……」",
+  "tenVn": "đồng thời với việc …, càng phải …",
+  "cauTruc": [
+   "在 + V1 + 的同时，更要 + V2 — bên cạnh V1, càng phải V2",
+   "在……的同时，也…… — đồng thời cũng … (ngang hàng, so sánh)"
+  ],
+  "giaiThich": "Khung câu nêu hai việc song song nhưng NHẤN MẠNH việc thứ hai. Vế 1 (在 + V / sự việc + 的同时) là việc đang làm, đương nhiên phải làm hoặc đang được hưởng; vế 2 (更要 + V) là việc QUAN TRỌNG HƠN, không được quên. Thường dùng để khuyên nhủ, kêu gọi, đặt yêu cầu: hay gặp trong lời khuyên, phát biểu, kết bài văn nghị luận (đúng như câu kết của bài khoá). Phân biệt: 在……的同时，也…… chỉ là bổ sung ngang hàng (đồng thời cũng); 在……的同时，更要…… thì vế sau nặng ký hơn. Lưu ý: bắt buộc có 的 trước 同时; không nói *在……时候同时. Tiếng Việt: “cùng với việc …, càng phải …”, “bên cạnh việc …, quan trọng hơn là phải …”.",
+  "viDu": [
+   {
+    "zh": "在享受网络社交带来便利的同时，更要时刻保持警惕，守护内心的那一份纯粹，那一份真诚。",
+    "py": "Zài xiǎngshòu wǎngluò shèjiāo dàilái biànlì de tóngshí, gèng yào shíkè bǎochí jǐngtì, shǒuhù nèixīn de nà yí fèn chúncuì, nà yí fèn zhēnchéng.",
+    "vn": "Cùng với việc tận hưởng sự tiện lợi mà mạng xã hội đem lại, càng phải luôn giữ cảnh giác, gìn giữ sự trong trẻo và chân thành trong lòng."
+   },
+   {
+    "zh": "我希望你在倾听的同时，更要打破缄默，多发表自己的看法。",
+    "py": "Wǒ xīwàng nǐ zài qīngtīng de tóngshí, gèng yào dǎpò jiānmò, duō fābiǎo zìjǐ de kànfǎ.",
+    "vn": "Tôi mong bạn bên cạnh việc lắng nghe, càng phải phá vỡ sự im lặng, phát biểu ý kiến của mình nhiều hơn."
+   },
+   {
+    "zh": "在传授知识的同时，更要注重学生实际应用能力的培养。",
+    "py": "Zài chuánshòu zhīshi de tóngshí, gèng yào zhùzhòng xuésheng shíjì yìngyòng nénglì de péiyǎng.",
+    "vn": "Bên cạnh việc truyền thụ kiến thức, càng phải chú trọng bồi dưỡng năng lực vận dụng thực tế của học sinh."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "在学习的时候同时，更要锻炼身体。",
+    "why": "Thừa 时候: khung cố định là 在……的同时.",
+    "dung": "在学习的同时，更要注意锻炼身体。"
+   },
+   {
+    "sai": "在享受便利同时，更要保持警惕。",
+    "why": "Thiếu 的 trước 同时.",
+    "dung": "在享受便利的同时，更要保持警惕。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "在追求速度的",
+       "，更要保证质量。"
+      ],
+      "dap": [
+       [
+        "同时"
+       ]
+      ],
+      "chon": [
+       "同时",
+       "时间",
+       "时候"
+      ],
+      "goiY": "“Bên cạnh việc chạy theo tốc độ, càng phải bảo đảm chất lượng.”",
+      "giai": "Khung 在……的同时."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "在批评孩子的同时，",
+       "告诉他该怎么做。"
+      ],
+      "dap": [
+       [
+        "更要"
+       ]
+      ],
+      "chon": [
+       "更要",
+       "更是",
+       "更加"
+      ],
+      "goiY": "“Bên cạnh việc phê bình con, càng phải bảo con nên làm thế nào.”",
+      "giai": "更要 + V = càng phải làm…; 更是 / 更加 không mang nghĩa “phải”."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "",
+       "使用人工智能的同时，更要培养自己独立思考的能力。"
+      ],
+      "dap": [
+       [
+        "在"
+       ]
+      ],
+      "chon": [
+       "在",
+       "再",
+       "从"
+      ],
+      "goiY": "“Bên cạnh việc sử dụng trí tuệ nhân tạo, càng phải rèn năng lực suy nghĩ độc lập của bản thân.”",
+      "giai": "Mở đầu khung bằng giới từ 在 (đừng nhầm 再 = lại)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "在发展经济的同时，",
+       "要保护环境，两者同样重要。"
+      ],
+      "dap": [
+       [
+        "也"
+       ]
+      ],
+      "chon": [
+       "也",
+       "更",
+       "才"
+      ],
+      "goiY": "“Phát triển kinh tế, đồng thời cũng phải bảo vệ môi trường, hai việc quan trọng như nhau.”",
+      "giai": "Vế sau nói “quan trọng như nhau” → ngang hàng → 也要; 更要 là khi vế sau quan trọng hơn."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "在",
+       "享受便利",
+       "的同时",
+       "更要",
+       "保护隐私",
+       "，",
+       "。"
+      ],
+      "dap": [
+       "在享受便利的同时，更要保护隐私。"
+      ],
+      "goiY": "Bên cạnh việc tận hưởng sự tiện lợi, càng phải bảo vệ quyền riêng tư.",
+      "giai": "在 + V1 + 的同时，更要 + V2."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "在",
+       "的同时",
+       "照顾好自己",
+       "更要",
+       "照顾家人",
+       "，",
+       "。"
+      ],
+      "dap": [
+       "在照顾家人的同时，更要照顾好自己。"
+      ],
+      "goiY": "Bên cạnh việc chăm sóc người nhà, càng phải chăm sóc tốt cho chính mình.",
+      "giai": "Việc quan trọng hơn đặt sau 更要."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "在提高成绩的同时，更要关注孩子的心理健康。",
+      "dung": true,
+      "giai": "Đủ 在……的同时 + 更要 — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "在上网的时同时，更要注意休息。",
+      "dung": false,
+      "sua": "在上网的同时，更要注意休息。",
+      "giai": "Thừa 时; khung là 在……的同时."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "在享受网购带来的方便的同时，＿＿＿。",
+      "goiY": "Viết vế sau bằng 更要 + việc quan trọng hơn.",
+      "mau": "在享受网购带来的方便的同时，更要注意保护个人信息，防止上当受骗。",
+      "can": [
+       [
+        "更要"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "大学生在学好专业知识的同时，＿＿＿。",
+      "goiY": "Dùng 更要 nói điều sinh viên cần coi trọng hơn.",
+      "mau": "大学生在学好专业知识的同时，更要多参加社会实践，积累经验。",
+      "can": [
+       [
+        "更要"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Bên cạnh việc kết bạn trên mạng, càng phải trân trọng những người bạn ở ngoài đời thực.",
+      "dap": [
+       "在网上交朋友的同时，更要珍惜现实生活中的朋友。",
+       "在网络上结交朋友的同时，更要珍惜身边真实的朋友。",
+       "在线上交友的同时，更要珍惜现实中的朋友。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 在……的同时，更要…….",
+      "giai": "Vế 1: 在网上交朋友; vế 2 quan trọng hơn: 更要珍惜…….",
+      "py": "Zài wǎngshang jiāo péngyou de tóngshí, gèng yào zhēnxī xiànshí shēnghuó zhōng de péngyou."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "10",
+  "ten": "「不冷不热」",
+  "tenVn": "không nóng không lạnh; (thái độ) nhạt nhẽo, hờ hững",
+  "cauTruc": [
+   "A 对 B 不冷不热 — A hờ hững với B",
+   "不冷不热的 + N（礼貌 / 态度 / 天气）— … không nóng không lạnh"
+  ],
+  "giaiThich": "Thành ngữ (sách đánh dấu *), đọc bùlěng-búrè. Sách giải thích: 指温度不高不低，冷热适中。亦比喻对人态度一般 — nghĩa đen: nhiệt độ không cao không thấp, vừa phải; nghĩa bóng (thường gặp hơn): thái độ đối với người khác bình thường, nhạt nhẽo, không thân cũng không ghét. Nghĩa đen mang ý TỐT (天气不冷不热，很舒服), nghĩa bóng thường mang ý KHÔNG VUI, lạnh nhạt (他对我不冷不热). Hay đi với 对 + người + 不冷不热, làm định ngữ (不冷不热的态度 / 礼貌), trạng ngữ (不冷不热地说). Cùng khuôn với 不A不B khác: 不即不离 (không gần không xa — có trong ví dụ của sách), 不慌不忙, 不多不少. Tiếng Việt: “hờ hững”, “nhạt nhạt”, “lúc nóng lúc lạnh” (nghĩa bóng); “mát mẻ, dễ chịu” (nghĩa đen).",
+  "viDu": [
+   {
+    "zh": "至于朋友圈三天可见、一个月可见、半年可见，以及屏蔽朋友圈等功能，说白了，都是为了满足人们的社交心理：想保持一种不冷不热的礼貌。",
+    "py": "Zhìyú péngyǒuquān sān tiān kějiàn, yí ge yuè kějiàn, bàn nián kějiàn, yǐjí píngbì péngyǒuquān děng gōngnéng, shuō bái le, dōu shì wèile mǎnzú rénmen de shèjiāo xīnlǐ: xiǎng bǎochí yì zhǒng bùlěng-búrè de lǐmào.",
+    "vn": "Còn những tính năng như vòng bạn bè hiển thị ba ngày, một tháng, nửa năm và ẩn vòng bạn bè, nói trắng ra đều là để thoả mãn tâm lý giao tiếp: muốn giữ một kiểu lịch sự không nóng không lạnh."
+   },
+   {
+    "zh": "他俩就是这样不即不离，不冷不热，让人捉摸不透。",
+    "py": "Tā liǎ jiùshì zhèyàng bùjí-bùlí, bùlěng-búrè, ràng rén zhuōmō bú tòu.",
+    "vn": "Hai người họ cứ thế, không gần không xa, không nóng không lạnh, khiến người ta không đoán nổi."
+   },
+   {
+    "zh": "由于我人缘不错，身边的人都对我很热情，但他却对我不冷不热。",
+    "py": "Yóuyú wǒ rényuán búcuò, shēnbiān de rén dōu duì wǒ hěn rèqíng, dàn tā què duì wǒ bùlěng-búrè.",
+    "vn": "Vì tôi được lòng mọi người nên người xung quanh đều rất nhiệt tình với tôi, nhưng anh ta thì lại hờ hững với tôi."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他对我很不冷不热。",
+    "why": "Thành ngữ đã hàm mức độ, không thêm 很.",
+    "dung": "他对我不冷不热。"
+   },
+   {
+    "sai": "他不冷不热对我。",
+    "why": "Cụm giới từ 对我 phải đứng trước 不冷不热 (đối tượng nêu trước, thái độ nêu sau).",
+    "dung": "他对我不冷不热。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "自从吵架以后，她对我一直",
+       "的。"
+      ],
+      "dap": [
+       [
+        "不冷不热"
+       ]
+      ],
+      "chon": [
+       "不冷不热",
+       "不慌不忙",
+       "不多不少"
+      ],
+      "goiY": "“Từ sau khi cãi nhau, cô ấy cứ hờ hững với tôi.”",
+      "giai": "Thái độ nhạt nhẽo với người khác → 不冷不热."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "春天的上海",
+       "，最适合出去走走。"
+      ],
+      "dap": [
+       [
+        "不冷不热"
+       ]
+      ],
+      "chon": [
+       "不冷不热",
+       "冷冷清清",
+       "半生不熟"
+      ],
+      "goiY": "“Thượng Hải mùa xuân không nóng không lạnh, thích hợp nhất để đi dạo.”",
+      "giai": "Nghĩa đen về nhiệt độ, mang ý tốt."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "同事们之间只保持着一种不冷不热的",
+       "。"
+      ],
+      "dap": [
+       [
+        "礼貌"
+       ]
+      ],
+      "chon": [
+       "礼貌",
+       "礼物",
+       "礼拜"
+      ],
+      "goiY": "“Giữa đồng nghiệp chỉ duy trì một kiểu lịch sự không nóng không lạnh.”",
+      "giai": "不冷不热的礼貌 — cụm của bài khoá."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "面对他的热情邀请，她只是",
+       "地说了一句“再说吧”。"
+      ],
+      "dap": [
+       [
+        "不冷不热"
+       ]
+      ],
+      "chon": [
+       "不冷不热",
+       "一言不合",
+       "心照不宣"
+      ],
+      "goiY": "“Trước lời mời nhiệt tình của anh ấy, cô ấy chỉ hờ hững nói một câu “để sau hẵng hay”.”",
+      "giai": "不冷不热 + 地 + 说: làm trạng ngữ chỉ thái độ."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "对",
+       "新来的同事",
+       "他",
+       "不冷不热",
+       "。"
+      ],
+      "dap": [
+       "他对新来的同事不冷不热。"
+      ],
+      "goiY": "Anh ấy hờ hững với đồng nghiệp mới đến.",
+      "giai": "A + 对 + B + 不冷不热."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "保持着",
+       "他们俩",
+       "不冷不热的",
+       "关系",
+       "一种",
+       "。"
+      ],
+      "dap": [
+       "他们俩保持着一种不冷不热的关系。"
+      ],
+      "goiY": "Hai người họ duy trì một mối quan hệ chẳng nóng chẳng lạnh.",
+      "giai": "不冷不热的 + N làm định ngữ."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "这杯茶不冷不热，正好喝。",
+      "dung": true,
+      "giai": "Nghĩa đen: nhiệt độ vừa phải — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他对朋友很热情，总是不冷不热。",
+      "dung": false,
+      "sua": "他对朋友很热情，从来不会不冷不热。",
+      "giai": "“Rất nhiệt tình” mâu thuẫn với “luôn hờ hững”; phải phủ định 不冷不热."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "你刚到新公司时，同事们对你的态度怎么样？＿＿＿。",
+      "goiY": "Trả lời, dùng 不冷不热.",
+      "mau": "刚到新公司时，同事们对我不冷不热的，过了一个多月才慢慢熟起来。",
+      "can": [
+       [
+        "不冷不热"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "河内的秋天＿＿＿。",
+      "goiY": "Dùng 不冷不热 (nghĩa đen) giới thiệu thời tiết.",
+      "mau": "河内的秋天不冷不热，风也很温柔，是一年中最舒服的季节。",
+      "can": [
+       [
+        "不冷不热"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Từ khi tôi được thăng chức, cậu ấy bỗng nhiên trở nên hờ hững với tôi.",
+      "dap": [
+       "自从我升职以后，他突然对我不冷不热了。",
+       "自从我被提拔以后，他忽然对我变得不冷不热。",
+       "我升职以后，他突然对我不冷不热起来。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 不冷不热.",
+      "giai": "对我 đứng trước 不冷不热; 升职 = thăng chức.",
+      "py": "Zìcóng wǒ shēngzhí yǐhòu, tā tūrán duì wǒ bùlěng-búrè le."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "11",
+  "ten": "「恰恰相反」",
+  "tenVn": "hoàn toàn ngược lại, trái lại hẳn",
+  "cauTruc": [
+   "……，但事实 / 效果恰恰相反 — …, nhưng sự thật / hiệu quả hoàn toàn ngược lại",
+   "A 不……，恰恰相反，A…… — A không…, trái lại, A…"
+  ],
+  "giaiThich": "Sách giải thích: 刚好相反 — vừa đúng là ngược lại. 恰恰 (đúng, vừa vặn) nhấn mạnh 相反: kết quả / sự thật TRÁI HẲN với điều người ta mong đợi hoặc vừa nói. Hai cách dùng: (1) làm VỊ NGỮ: 效果 / 事实 / 结果 + 恰恰相反 (ví dụ 1, 3 của sách); (2) làm thành phần chêm độc lập đứng giữa hai vế, tách bằng dấu phẩy: 我不想和你争吵，恰恰相反，我想…… (ví dụ 2) — vế trước thường là câu phủ định, vế sau nêu điều ngược lại. Không đứng trực tiếp trước động từ làm trạng ngữ (khi đó dùng 反而 / 反倒 — ôn 顶石 Bài 1). Mạnh hơn 相反; trang trọng, hay dùng trong lập luận. Tiếng Việt: “hoàn toàn ngược lại”, “trái lại”, “sự thật thì ngược hẳn”.",
+  "viDu": [
+   {
+    "zh": "很多人选择在社交平台上表达自我、分享隐私，来排解孤独，希望获得陌生人的关注和认同，但起到的效果可能恰恰相反。",
+    "py": "Hěn duō rén xuǎnzé zài shèjiāo píngtái shàng biǎodá zìwǒ, fēnxiǎng yǐnsī, lái páijiě gūdú, xīwàng huòdé mòshēngrén de guānzhù hé rèntóng, dàn qǐdào de xiàoguǒ kěnéng qiàqià xiāngfǎn.",
+    "vn": "Nhiều người chọn bày tỏ bản thân, chia sẻ chuyện riêng tư trên mạng xã hội để giải toả cô đơn, mong được người lạ chú ý và công nhận, nhưng hiệu quả đạt được có thể hoàn toàn ngược lại."
+   },
+   {
+    "zh": "我根本不想和你争吵，恰恰相反，我想与你和好如初。",
+    "py": "Wǒ gēnběn bù xiǎng hé nǐ zhēngchǎo, qiàqià xiāngfǎn, wǒ xiǎng yǔ nǐ héhǎo rúchū.",
+    "vn": "Tôi hoàn toàn không muốn cãi nhau với anh, trái lại, tôi muốn làm lành với anh như lúc ban đầu."
+   },
+   {
+    "zh": "我本以为对这次比赛感兴趣的同学寥寥无几，但事实恰恰相反，很多人踊跃报名。",
+    "py": "Wǒ běn yǐwéi duì zhè cì bǐsài gǎnxīngqù de tóngxué liáoliáo-wújǐ, dàn shìshí qiàqià xiāngfǎn, hěn duō rén yǒngyuè bàomíng.",
+    "vn": "Tôi vốn tưởng bạn học quan tâm đến cuộc thi này chẳng được mấy người, nhưng sự thật hoàn toàn ngược lại: rất nhiều người hăng hái đăng ký."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "我以为他会生气，他恰恰相反笑了。",
+    "why": "恰恰相反 không làm trạng ngữ đứng ngay trước động từ; dùng làm vị ngữ / thành phần chêm, hoặc đổi sang 反倒.",
+    "dung": "我以为他会生气，事实恰恰相反，他笑了。"
+   },
+   {
+    "sai": "结果和我们预想的恰恰相反了。",
+    "why": "相反 tả một trạng thái, không thêm 了 sau 恰恰相反.",
+    "dung": "结果和我们预想的恰恰相反。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "大家以为他会放弃，事实",
+       "，他比以前更努力了。"
+      ],
+      "dap": [
+       [
+        "恰恰相反"
+       ]
+      ],
+      "chon": [
+       "恰恰相反",
+       "恰到好处",
+       "恰如其分"
+      ],
+      "goiY": "“Mọi người tưởng anh ấy sẽ bỏ cuộc, sự thật hoàn toàn ngược lại, anh ấy còn cố gắng hơn trước.”",
+      "giai": "事实 + 恰恰相反. 恰到好处 / 恰如其分 = vừa đúng mức (không mang nghĩa trái ngược)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "我不是不关心你，",
+       "，我是太在乎你了。"
+      ],
+      "dap": [
+       [
+        "恰恰相反"
+       ]
+      ],
+      "chon": [
+       "恰恰相反",
+       "恰恰相同",
+       "恰好如此"
+      ],
+      "goiY": "“Không phải anh không quan tâm em, trái lại, anh quá để tâm đến em.”",
+      "giai": "Vế trước phủ định + 恰恰相反 + vế sau khẳng định điều ngược lại."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这种药本来是用来止痛的，可在他身上起到的作用",
+       "相反。"
+      ],
+      "dap": [
+       [
+        "恰恰"
+       ]
+      ],
+      "chon": [
+       "恰恰",
+       "渐渐",
+       "常常"
+      ],
+      "goiY": "“Loại thuốc này vốn để giảm đau, nhưng trên người anh ta tác dụng lại ngược hẳn.”",
+      "giai": "恰恰 + 相反."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "我以为他会生气，没想到他",
+       "笑了。"
+      ],
+      "dap": [
+       [
+        "反倒"
+       ]
+      ],
+      "chon": [
+       "反倒",
+       "恰恰相反",
+       "相反的"
+      ],
+      "goiY": "“Tôi tưởng anh ấy sẽ giận, không ngờ anh ấy ngược lại còn cười.”",
+      "giai": "Đứng ngay trước động từ làm trạng ngữ → 反倒 (顶石 Bài 1); 恰恰相反 không đứng ở vị trí này."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "但",
+       "恰恰相反",
+       "结果",
+       "。"
+      ],
+      "dap": [
+       "但结果恰恰相反。"
+      ],
+      "goiY": "Nhưng kết quả hoàn toàn ngược lại.",
+      "giai": "Chủ ngữ 结果 + 恰恰相反."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "他不是懒",
+       "恰恰相反",
+       "他太累了",
+       "，",
+       "，",
+       "。"
+      ],
+      "dap": [
+       "他不是懒，恰恰相反，他太累了。"
+      ],
+      "goiY": "Cậu ấy không phải lười, trái lại, cậu ấy quá mệt.",
+      "giai": "Thành phần chêm 恰恰相反 giữa hai vế."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "人们以为网上朋友越多越不孤独，事实却恰恰相反。",
+      "dung": true,
+      "giai": "Làm vị ngữ sau 事实 — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他恰恰相反地同意了我的看法。",
+      "dung": false,
+      "sua": "我以为他会反对，事实恰恰相反，他同意了我的看法。",
+      "giai": "恰恰相反 không làm trạng ngữ với 地; phải nêu điều mình tưởng rồi mới nói 恰恰相反."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "很多人以为发朋友圈能让自己不那么孤独，＿＿＿。",
+      "goiY": "Dùng 恰恰相反 nêu sự thật ngược lại.",
+      "mau": "很多人以为发朋友圈能让自己不那么孤独，但事实恰恰相反，越在乎点赞的人往往越孤独。",
+      "can": [
+       [
+        "恰恰相反"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "我并不讨厌这份工作，＿＿＿。",
+      "goiY": "Dùng 恰恰相反 làm thành phần chêm.",
+      "mau": "我并不讨厌这份工作，恰恰相反，我觉得它很有意义，只是最近太累了。",
+      "can": [
+       [
+        "恰恰相反"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Bố mẹ tưởng cấm điện thoại sẽ giúp con học tốt hơn, nhưng hiệu quả lại hoàn toàn ngược lại.",
+      "dap": [
+       "父母以为不让孩子用手机能让他学得更好，但效果却恰恰相反。",
+       "父母本以为禁止孩子玩手机会让他学习更好，可效果恰恰相反。",
+       "爸妈以为不许孩子碰手机会提高他的成绩，结果却恰恰相反。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 恰恰相反.",
+      "giai": "效果 / 结果 + 恰恰相反 làm vị ngữ ở cuối câu.",
+      "py": "Fùmǔ yǐwéi bú ràng háizi yòng shǒujī néng ràng tā xué de gèng hǎo, dàn xiàoguǒ què qiàqià xiāngfǎn."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "12",
+  "ten": "「一言不合」",
+  "tenVn": "nói một câu không hợp ý (là …)",
+  "cauTruc": [
+   "S + 一言不合就 + V — S hễ nói một câu không hợp là V",
+   "只因一言不合 + 就 + V — chỉ vì một câu không hợp mà V"
+  ],
+  "giaiThich": "Thành ngữ (sách đánh dấu *), đọc yìyán bùhé. Sách giải thích: 一句话说得不投机 — chỉ một câu nói không hợp ý nhau. Gần như luôn dùng trong khung 一言不合就 + V (吵架 / 动手 / 打起来 / 拉黑 / 离开): chỉ vì một chút bất đồng nhỏ mà lập tức có phản ứng mạnh — hàm ý chê trách sự nóng nảy, bốc đồng. Trên mạng, “一言不合就……” còn thành câu đùa hài hước: 一言不合就唱歌 (động một tí là hát). Làm trạng ngữ cho vế sau, không tách 一言不合 thành câu riêng kèm 了. Tiếng Việt: “động một tí là…”, “nói một câu không vừa ý là…”.",
+  "viDu": [
+   {
+    "zh": "哪怕是在朋友圈这种半生不熟的社交环境里，一言不合就拉黑的情况也不在少数。",
+    "py": "Nǎpà shì zài péngyǒuquān zhè zhǒng bànshēng-bùshú de shèjiāo huánjìng lǐ, yìyán bùhé jiù lāhēi de qíngkuàng yě bú zài shǎoshù.",
+    "vn": "Ngay cả trong môi trường giao tiếp nửa quen nửa lạ như vòng bạn bè, chuyện nói một câu không hợp là block luôn cũng không hiếm."
+   },
+   {
+    "zh": "他们两人只因一言不合就吵得面红耳赤，看得大家都傻了眼。",
+    "py": "Tāmen liǎng rén zhǐ yīn yìyán bùhé jiù chǎo de miànhóng-ěrchì, kàn de dàjiā dōu shǎ le yǎn.",
+    "vn": "Hai người họ chỉ vì một câu không hợp mà cãi nhau đỏ mặt tía tai, khiến mọi người nhìn mà sững sờ."
+   },
+   {
+    "zh": "这对夫妻由于性格差异太大，经常一言不合就动手。",
+    "py": "Zhè duì fūqī yóuyú xìnggé chāyì tài dà, jīngcháng yìyán bùhé jiù dòngshǒu.",
+    "vn": "Cặp vợ chồng này vì tính cách quá khác nhau nên thường hễ nói một câu không hợp là động tay động chân."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他们一言不合了，就吵起来。",
+    "why": "一言不合 là thành ngữ làm trạng ngữ, không thêm 了; viết liền 一言不合就 + V.",
+    "dung": "他们一言不合就吵了起来。"
+   },
+   {
+    "sai": "我们俩一言不合，所以成了好朋友。",
+    "why": "一言不合 = bất đồng, hàm ý xung đột; không thể dẫn tới kết quả “thành bạn thân”.",
+    "dung": "我们俩一见如故，很快就成了好朋友。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "他脾气太大，跟客户",
+       "就挂电话。"
+      ],
+      "dap": [
+       [
+        "一言不合"
+       ]
+      ],
+      "chon": [
+       "一言不合",
+       "一言为定",
+       "一言难尽"
+      ],
+      "goiY": "“Anh ta nóng tính quá, nói với khách hàng một câu không hợp là cúp máy.”",
+      "giai": "一言不合就 + V. 一言为定 = nói là làm (hứa chắc); 一言难尽 = khó nói hết bằng một lời."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "两个司机一言不合",
+       "在马路上打了起来。"
+      ],
+      "dap": [
+       [
+        "就"
+       ]
+      ],
+      "chon": [
+       "就",
+       "才",
+       "再"
+      ],
+      "goiY": "“Hai tài xế nói một câu không hợp là đánh nhau ngay giữa đường.”",
+      "giai": "Khung cố định 一言不合就."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "网上",
+       "就互相骂的现象越来越多。"
+      ],
+      "dap": [
+       [
+        "一言不合"
+       ]
+      ],
+      "chon": [
+       "一言不合",
+       "心照不宣",
+       "有意无意"
+      ],
+      "goiY": "“Hiện tượng trên mạng nói một câu không hợp là chửi nhau ngày càng nhiều.”",
+      "giai": "Phản ứng gay gắt vì bất đồng nhỏ → 一言不合."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这件事",
+       "，以后有机会再慢慢告诉你。"
+      ],
+      "dap": [
+       [
+        "一言难尽"
+       ]
+      ],
+      "chon": [
+       "一言难尽",
+       "一言不合",
+       "一言为定"
+      ],
+      "goiY": "“Chuyện này nói mãi không hết, sau này có dịp tôi kể dần cho cậu.”",
+      "giai": "Phân biệt các thành ngữ cùng có 一言: chuyện dài khó kể → 一言难尽."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "一言不合",
+       "就",
+       "他",
+       "离开了",
+       "会议室",
+       "。"
+      ],
+      "dap": [
+       "他一言不合就离开了会议室。"
+      ],
+      "goiY": "Anh ấy nói một câu không hợp là bỏ ra khỏi phòng họp.",
+      "giai": "S + 一言不合就 + V."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "只因",
+       "一言不合",
+       "就",
+       "分手了",
+       "他们",
+       "。"
+      ],
+      "dap": [
+       "他们只因一言不合就分手了。"
+      ],
+      "goiY": "Họ chỉ vì một câu không hợp mà chia tay.",
+      "giai": "只因一言不合就 + V."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "现在有些人一言不合就在网上把别人拉黑。",
+      "dung": true,
+      "giai": "一言不合就 + 拉黑 — đúng (như bài khoá)."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "我们俩一言不合，聊得非常愉快。",
+      "dung": false,
+      "sua": "我们俩一见如故，聊得非常愉快。",
+      "giai": "一言不合 = không hợp ý, mâu thuẫn với “trò chuyện rất vui vẻ”."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "现在网络上，＿＿＿。",
+      "goiY": "Dùng 一言不合就 tả một hiện tượng trên mạng.",
+      "mau": "现在网络上，一言不合就骂人、拉黑的人越来越多了。",
+      "can": [
+       [
+        "一言不合就"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "我的邻居脾气很坏，＿＿＿。",
+      "goiY": "Dùng 一言不合就 kể chuyện người hàng xóm.",
+      "mau": "我的邻居脾气很坏，一言不合就跟人大吵大闹，大家都不敢惹他。",
+      "can": [
+       [
+        "一言不合就"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Hai đứa trẻ chỉ vì một câu không hợp mà đánh nhau, giáo viên phải mất rất lâu mới can ra được.",
+      "dap": [
+       "两个孩子只因一言不合就打了起来，老师花了很长时间才把他们拉开。",
+       "两个孩子只因为一言不合就打起来了，老师好不容易才把他们拉开。",
+       "两个孩子一言不合就动起手来，老师费了好大劲才把他们分开。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 一言不合就.",
+      "giai": "只因一言不合就 + 打了起来; 拉开 = can ra.",
+      "py": "Liǎng ge háizi zhǐ yīn yìyán bùhé jiù dǎ le qǐlai, lǎoshī huā le hěn chángshíjiān cái bǎ tāmen lākāi."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "13",
+  "ten": "「有意无意」",
+  "tenVn": "vô tình hay cố ý, như vô tình mà cố ý",
+  "cauTruc": [
+   "有意无意地 + V — (như) vô tình mà V",
+   "被有意无意地 + V — bị V (lúc cố ý, lúc vô tình)"
+  ],
+  "giaiThich": "Thành ngữ (sách đánh dấu *), đọc yǒuyì-wúyì. Sách giải thích: 又像是有意的，又像是无意的；看似无意的，实际上是有意的 — vừa như cố ý vừa như vô tình; trông như vô tình nhưng thực ra là cố ý. Hai sắc thái: (1) trung tính — không rõ cố ý hay không, cả hai đều có thể (被有意无意地忽略了 = bị bỏ qua, có khi cố ý, có khi vô tình); (2) ngầm chỉ CỐ Ý một cách khéo léo, kín đáo (他有意无意地提起……). Thường làm TRẠNG NGỮ: 有意无意（地）+ V (sách ví dụ 1 bỏ 地, ví dụ 2, 3 có 地 — cả hai đều được, có 地 phổ biến hơn). Tiếng Việt: “cố ý hay vô tình”, “như vô tình”, “bóng gió”.",
+  "viDu": [
+   {
+    "zh": "秒回成了微信社交的第一美德，而其中的敷衍却被有意无意忽略了。",
+    "py": "Miǎohuí chéng le Wēixìn shèjiāo de dì yī měidé, ér qízhōng de fūyǎn què bèi yǒuyì-wúyì hūlüè le.",
+    "vn": "“Trả lời ngay tức thì” trở thành phẩm chất hàng đầu khi giao tiếp trên WeChat, còn sự qua loa trong đó thì lại bị cố ý hay vô tình bỏ qua."
+   },
+   {
+    "zh": "当我们回忆过去的时候，总是有意无意地将其美化。",
+    "py": "Dāng wǒmen huíyì guòqu de shíhou, zǒngshì yǒuyì-wúyì de jiāng qí měi huà.",
+    "vn": "Khi hồi tưởng quá khứ, chúng ta luôn vô tình hay cố ý tô đẹp nó."
+   },
+   {
+    "zh": "为了影响竞争对手的判断，他们公司有意无意地释放一些虚假信息。",
+    "py": "Wèile yǐngxiǎng jìngzhēng duìshǒu de pànduàn, tāmen gōngsī yǒuyì-wúyì de shìfàng yìxiē xūjiǎ xìnxī.",
+    "vn": "Để ảnh hưởng đến phán đoán của đối thủ cạnh tranh, công ty họ như vô tình mà tung ra một số thông tin giả."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他有意无意的看了我一眼。",
+    "why": "Làm trạng ngữ trước động từ phải dùng 地, không dùng 的.",
+    "dung": "他有意无意地看了我一眼。"
+   },
+   {
+    "sai": "他的话很有意无意。",
+    "why": "有意无意 chủ yếu làm trạng ngữ cho động từ, không làm vị ngữ kèm 很.",
+    "dung": "他的话似乎是有意无意地说给我听的。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "聊天的时候，他总是",
+       "地提到自己的新车。"
+      ],
+      "dap": [
+       [
+        "有意无意"
+       ]
+      ],
+      "chon": [
+       "有意无意",
+       "心照不宣",
+       "一言不合"
+      ],
+      "goiY": "“Lúc nói chuyện, anh ta luôn như vô tình nhắc đến chiếc xe mới của mình.”",
+      "giai": "Ngầm khoe một cách kín đáo → 有意无意地 + V."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "她有意无意",
+       "把话题转到了工资上。"
+      ],
+      "dap": [
+       [
+        "地"
+       ]
+      ],
+      "chon": [
+       "地",
+       "的",
+       "得"
+      ],
+      "goiY": "“Cô ấy như vô tình chuyển chủ đề sang chuyện lương.”",
+      "giai": "Trạng ngữ + 地 + động từ."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "父母的缺点，孩子常常会",
+       "地模仿。"
+      ],
+      "dap": [
+       [
+        "有意无意"
+       ]
+      ],
+      "chon": [
+       "有意无意",
+       "不冷不热",
+       "半生不熟"
+      ],
+      "goiY": "“Khuyết điểm của cha mẹ, con cái thường vô tình hay cố ý bắt chước theo.”",
+      "giai": "Không rõ cố ý hay vô tình → 有意无意."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这些问题一直被",
+       "地忽视了。"
+      ],
+      "dap": [
+       [
+        "有意无意"
+       ]
+      ],
+      "chon": [
+       "有意无意",
+       "恰恰相反",
+       "不在少数"
+      ],
+      "goiY": "“Những vấn đề này luôn bị cố ý hay vô tình làm ngơ.”",
+      "giai": "被 + 有意无意地 + V (như bài khoá)."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "有意无意地",
+       "她",
+       "看了看",
+       "手表",
+       "。"
+      ],
+      "dap": [
+       "她有意无意地看了看手表。"
+      ],
+      "goiY": "Cô ấy như vô tình liếc nhìn đồng hồ.",
+      "giai": "S + 有意无意地 + V."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "被",
+       "有意无意地",
+       "这个细节",
+       "忽略了",
+       "。"
+      ],
+      "dap": [
+       "这个细节被有意无意地忽略了。"
+      ],
+      "goiY": "Chi tiết này bị vô tình hay cố ý bỏ qua.",
+      "giai": "Câu bị động với 有意无意地."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他有意无意地透露了公司明年的计划。",
+      "dung": true,
+      "giai": "有意无意地 + V — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "我有意无意地打碎了杯子，真对不起！",
+      "dung": false,
+      "sua": "我不小心打碎了杯子，真对不起！",
+      "giai": "Xin lỗi vì lỡ tay thì phải là 不小心 (vô ý); 有意无意 hàm ý có thể cố ý, không hợp với lời xin lỗi."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "每次家庭聚会，＿＿＿。",
+      "goiY": "Dùng 有意无意地 kể chuyện người lớn nhắc khéo điều gì.",
+      "mau": "每次家庭聚会，奶奶都会有意无意地问我什么时候结婚。",
+      "can": [
+       [
+        "有意无意地"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "在发朋友圈的时候，很多人会＿＿＿。",
+      "goiY": "Dùng 有意无意地 nói về cách khoe khéo trên mạng.",
+      "mau": "在发朋友圈的时候，很多人会有意无意地让名牌包出现在照片的角落里。",
+      "can": [
+       [
+        "有意无意地"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Trong lúc nói chuyện, cô ấy như vô tình nhắc đến việc mình sắp sinh nhật.",
+      "dap": [
+       "聊天的时候，她有意无意地提到自己快过生日了。",
+       "聊天时，她有意无意地说起自己的生日快到了。",
+       "在聊天中，她有意无意地提起自己马上要过生日了。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 有意无意地.",
+      "giai": "有意无意地 + 提到 / 提起 — nhắc khéo.",
+      "py": "Liáotiān de shíhou, tā yǒuyì-wúyì de tídào zìjǐ kuài guò shēngrì le."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "14",
+  "ten": "「心照不宣」",
+  "tenVn": "ngầm hiểu với nhau, ai cũng biết mà không nói ra",
+  "cauTruc": [
+   "大家（都）心照不宣 — mọi người đều ngầm hiểu",
+   "心照不宣的 + 事实 / 秘密 — sự thật / bí mật ai cũng ngầm hiểu"
+  ],
+  "giaiThich": "Thành ngữ (sách đánh dấu *), đọc xīnzhào-bùxuān. Sách giải thích: 彼此心里都明白，不用明说 — trong lòng hai bên đều hiểu, không cần nói rõ ra. 照 = soi, hiểu thấu; 宣 = nói ra, công bố. Chủ ngữ phải là NHIỀU NGƯỜI / hai bên (我们, 大家, 双方), không dùng cho một người. Cách dùng: làm vị ngữ (大家都心照不宣), định ngữ (心照不宣的事实 / 秘密 / 默契), trạng ngữ (心照不宣地笑了笑). Thường dùng với những chuyện tế nhị, “nhạy cảm”, không tiện nói thẳng. Đối lập: 一语道破 (nói toạc ra một câu — có trong ví dụ 2 của sách). Tiếng Việt: “ngầm hiểu”, “ai cũng biết nhưng không ai nói”, “bí mật công khai”.",
+  "viDu": [
+   {
+    "zh": "虚拟社交扼杀深度关系的建立已成为心照不宣的事实。",
+    "py": "Xūnǐ shèjiāo èshā shēndù guānxi de jiànlì yǐ chéngwéi xīnzhào-bùxuān de shìshí.",
+    "vn": "Việc giao tiếp ảo bóp chết sự hình thành các mối quan hệ sâu sắc đã trở thành một sự thật ai cũng ngầm hiểu."
+   },
+   {
+    "zh": "这件事情我们心照不宣就好了，何必一语道破呢？",
+    "py": "Zhè jiàn shìqing wǒmen xīnzhào-bùxuān jiù hǎo le, hébì yìyǔ-dàopò ne?",
+    "vn": "Chuyện này chúng ta ngầm hiểu với nhau là được rồi, cần gì phải nói toạc ra?"
+   },
+   {
+    "zh": "他是如何被招进单位的，大家都心照不宣。",
+    "py": "Tā shì rúhé bèi zhāojìn dānwèi de, dàjiā dōu xīnzhào-bùxuān.",
+    "vn": "Anh ta được nhận vào cơ quan bằng cách nào, mọi người đều ngầm hiểu cả."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "我们心照不宣地把答案大声说了出来。",
+    "why": "心照不宣 = hiểu mà KHÔNG nói ra, mâu thuẫn với “nói to ra”.",
+    "dung": "我们心照不宣地相视一笑。"
+   },
+   {
+    "sai": "他对这件事心照不宣。",
+    "why": "Phải là hai bên / nhiều người cùng ngầm hiểu; một người thì dùng 心知肚明 (trong lòng biết rõ).",
+    "dung": "我们俩对这件事心照不宣。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "谁也没有说破，但大家都",
+       "。"
+      ],
+      "dap": [
+       [
+        "心照不宣"
+       ]
+      ],
+      "chon": [
+       "心照不宣",
+       "一言不合",
+       "不冷不热"
+      ],
+      "goiY": "“Không ai nói toạc ra, nhưng mọi người đều ngầm hiểu.”",
+      "giai": "Hiểu mà không nói ra → 心照不宣."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "两个人",
+       "地笑了笑，谁也没再提那件事。"
+      ],
+      "dap": [
+       [
+        "心照不宣"
+       ]
+      ],
+      "chon": [
+       "心照不宣",
+       "有意无意",
+       "恰恰相反"
+      ],
+      "goiY": "“Hai người ngầm hiểu cười với nhau, không ai nhắc lại chuyện đó nữa.”",
+      "giai": "Làm trạng ngữ: 心照不宣地 + V."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "价格里包含了“好处费”，这在行业里早已是心照不宣的",
+       "。"
+      ],
+      "dap": [
+       [
+        "秘密"
+       ]
+      ],
+      "chon": [
+       "秘密",
+       "秘书",
+       "神秘"
+      ],
+      "goiY": "“Giá có bao gồm “phí bôi trơn”, chuyện này trong ngành từ lâu đã là bí mật ai cũng biết.”",
+      "giai": "心照不宣的秘密 = bí mật công khai."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这件事你知我知就行了，何必",
+       "呢？"
+      ],
+      "dap": [
+       [
+        "一语道破"
+       ]
+      ],
+      "chon": [
+       "一语道破",
+       "心照不宣",
+       "一言不合"
+      ],
+      "goiY": "“Chuyện này anh biết tôi biết là được, cần gì phải nói toạc ra?”",
+      "giai": "Đối lập với 心照不宣: nói thẳng ra một câu → 一语道破 (như ví dụ của sách)."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "心照不宣",
+       "大家",
+       "都",
+       "对此",
+       "。"
+      ],
+      "dap": [
+       "大家对此都心照不宣。"
+      ],
+      "goiY": "Mọi người đều ngầm hiểu về chuyện này.",
+      "giai": "Chủ ngữ số nhiều + 对此 + 都 + 心照不宣."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "事实",
+       "已经成了",
+       "这",
+       "心照不宣的",
+       "一个",
+       "。"
+      ],
+      "dap": [
+       "这已经成了一个心照不宣的事实。"
+      ],
+      "goiY": "Điều này đã trở thành một sự thật ai cũng ngầm hiểu.",
+      "giai": "心照不宣的 + 事实 làm định ngữ."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "双方心照不宣，谁都没有提起合同里的问题。",
+      "dung": true,
+      "giai": "Hai bên cùng ngầm hiểu — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他心照不宣地把秘密告诉了所有人。",
+      "dung": false,
+      "sua": "他把秘密告诉了所有人。",
+      "giai": "心照不宣 nghĩa là không nói ra, không thể đi với “kể cho mọi người”."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "同事们都知道经理快要退休了，＿＿＿。",
+      "goiY": "Dùng 心照不宣 tả thái độ của mọi người.",
+      "mau": "同事们都知道经理快要退休了，但大家心照不宣，谁也不在他面前提这件事。",
+      "can": [
+       [
+        "心照不宣"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "朋友圈里的照片很多都修过图，＿＿＿。",
+      "goiY": "Dùng 心照不宣的 + N nhận xét.",
+      "mau": "朋友圈里的照片很多都修过图，这几乎已经是一个心照不宣的事实了。",
+      "can": [
+       [
+        "心照不宣"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Ai cũng biết anh ta vào được công ty nhờ quan hệ, chỉ là mọi người đều ngầm hiểu không nói ra thôi.",
+      "dap": [
+       "谁都知道他是靠关系进的公司，只是大家都心照不宣罢了。",
+       "大家都知道他是靠关系进公司的，只不过都心照不宣而已。",
+       "人人都知道他进公司靠的是关系，只是大家心照不宣罢了。"
+      ],
+      "goiY": "Dịch sang tiếng Trung, dùng 心照不宣.",
+      "giai": "Chủ ngữ 大家 + 都 + 心照不宣; 罢了 / 而已 = thôi.",
+      "py": "Shuí dōu zhīdao tā shì kào guānxi jìn de gōngsī, zhǐshì dàjiā dōu xīnzhào-bùxuān bàle."
+     }
+    ]
+   }
+  ]
+ }
+]

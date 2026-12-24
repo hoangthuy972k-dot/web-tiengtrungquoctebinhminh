@@ -2813,6 +2813,42 @@ const APP_DATA = {
         dialogueCount: 1,
         grammarCount: 22,
         fullPageUrl: '/lessons/dingshi-bai-3.html'
+      },
+      {
+        id: 'dingshi-l4',
+        number: 4,
+        title: 'Thành phố không hoà nhập được, nông thôn không trở về được',
+        titleHanzi: '融不进的城市，回不去的农村',
+        titlePinyin: 'Róng bu jìn de chéngshì, huí bu qù de nóngcūn',
+        topic: '第2单元 时代篇 · Thời đại',
+        vocabCount: 49,
+        dialogueCount: 1,
+        grammarCount: 17,
+        fullPageUrl: '/lessons/dingshi-bai-4.html'
+      },
+      {
+        id: 'dingshi-l5',
+        number: 5,
+        title: 'Xã hội thông tin hoá: “Không để một ai bị bỏ lại”',
+        titleHanzi: '信息化社会：“一个都不能少”',
+        titlePinyin: 'Xìnxīhuà shèhuì: “Yí ge dōu bù néng shǎo”',
+        topic: '第2单元 时代篇 · Thời đại',
+        vocabCount: 43,
+        dialogueCount: 1,
+        grammarCount: 18,
+        fullPageUrl: '/lessons/dingshi-bai-5.html'
+      },
+      {
+        id: 'dingshi-l6',
+        number: 6,
+        title: 'Cô đơn giữa đám đông: giao tiếp trên mạng đang bóp chết những mối quan hệ sâu sắc',
+        titleHanzi: '群体性孤独：网络社交正在扼杀深度关系',
+        titlePinyin: 'Qúntǐxìng gūdú: wǎngluò shèjiāo zhèngzài èshā shēndù guānxì',
+        topic: '第2单元 时代篇 · Thời đại',
+        vocabCount: 41,
+        dialogueCount: 1,
+        grammarCount: 14,
+        fullPageUrl: '/lessons/dingshi-bai-6.html'
       }
     ],
     yct: [

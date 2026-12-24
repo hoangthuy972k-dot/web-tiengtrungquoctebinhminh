@@ -1,0 +1,673 @@
+{
+ "zh": "融不进的城市，回不去的农村",
+ "py": "Róng bu jìn de chéngshì, huí bu qù de nóngcūn",
+ "vn": "Thành phố không hoà nhập được, nông thôn không trở về được",
+ "topic": "第2单元 时代篇 · Thời đại",
+ "vocabCount": 49,
+ "synonymCount": 3,
+ "grammar": [
+  {
+   "point": "（以）……居多",
+   "explain": "居多 = chiếm số đông, chiếm phần nhiều (占多数). Dùng khi đã nêu một tập hợp (人数, 城市, 人群, 游客…) rồi cho biết NHÓM NÀO chiếm đa số trong đó. Hai cách nói: ① Nhóm + 居多: 80后、90后的新生代农民工居多; ② 以 + nhóm + 居多 (văn viết hơn): 以港口城市、经济发达城市居多. 居多 đứng CUỐI câu / cuối phân câu, không mang tân ngữ, không nhận 很. Câu thường có phần nêu phạm vi phía trước: 在这当中, ……中, 从……来看. Tiếng Việt: “chủ yếu là…”, “đa phần là…”, “… chiếm đa số”.",
+   "rule": "Phạm vi（……中 / 在这当中），<strong style='color:var(--sky-d)'>（以）+ nhóm + 居多</strong>",
+   "examples": [
+    {
+     "zh": "目前，外出打工的人数约有2.7亿，在这当中，80后、90后的新生代农民工居多，大约有1个亿。",
+     "py": "Mùqián, wàichū dǎgōng de rénshù yuē yǒu 2.7 yì, zài zhè dāngzhōng, 80 hòu, 90 hòu de xīnshēngdài nóngmíngōng jūduō, dàyuē yǒu 1 gè yì.",
+     "vn": "Hiện nay số người rời quê đi làm thuê khoảng 270 triệu, trong đó lao động nhập cư thế hệ mới sinh sau năm 1980, 1990 chiếm đa số, vào khoảng 100 triệu."
+    },
+    {
+     "zh": "从地域来看，排名靠前的城市多位于中国东部沿海地区，以港口城市、经济发达城市居多。",
+     "py": "Cóng dìyù lái kàn, páimíng kàoqián de chéngshì duō wèiyú Zhōngguó dōngbù yánhǎi dìqū, yǐ gǎngkǒu chéngshì, jīngjì fādá chéngshì jūduō.",
+     "vn": "Xét về địa lý, các thành phố xếp hạng cao phần nhiều nằm ở vùng duyên hải phía đông Trung Quốc, chủ yếu là thành phố cảng và thành phố kinh tế phát triển."
+    },
+    {
+     "zh": "根据智能手机使用频度的调查研究，智能手机成瘾人群中以生活富足的、受过良好教育的男性居多。",
+     "py": "Gēnjù zhìnéng shǒujī shǐyòng píndù de diàochá yánjiū, zhìnéng shǒujī chéngyǐn rénqún zhōng yǐ shēnghuó fùzú de, shòu guò liánghǎo jiàoyù de nánxìng jūduō.",
+     "vn": "Theo khảo sát về tần suất dùng điện thoại thông minh, trong nhóm nghiện điện thoại, nam giới có đời sống sung túc, được học hành tử tế chiếm đa số."
+    },
+    {
+     "zh": "我们班报名参加汉语角的同学中，以越南学生居多，稍稍出乎老师的意料。",
+     "py": "Wǒmen bān bàomíng cānjiā Hànyǔ jiǎo de tóngxué zhōng, yǐ Yuènán xuésheng jūduō, shāoshāo chūhū lǎoshī de yìliào.",
+     "vn": "Trong số các bạn lớp tôi đăng ký tham gia góc tiếng Trung, sinh viên Việt Nam chiếm đa số, hơi nằm ngoài dự đoán của cô giáo. (Ôn 稍稍 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "来这家书店的顾客很居多年轻人。",
+     "why": "居多 không nhận 很, không mang tân ngữ; nhóm chiếm đa số phải đứng TRƯỚC 居多 (hoặc sau 以).",
+     "right": "来这家书店的顾客以年轻人居多。"
+    },
+    {
+     "wrong": "参加比赛的选手居多大学生。",
+     "why": "Thứ tự sai: “nhóm + 居多” hoặc “以 + nhóm + 居多”, không nói 居多 + nhóm.",
+     "right": "参加比赛的选手以大学生居多。"
+    }
+   ]
+  },
+  {
+   "point": "纵然……，也……",
+   "explain": "纵然 = 即使 (dù cho), liên từ văn viết. Vế trước nêu một GIẢ THIẾT nhượng bộ (thường là điều kiện cực đoan: 使出浑身解数, 困难重重, 相隔千里), vế sau dùng 也 / 都 / 还 / 仍然 để khẳng định kết quả KHÔNG thay đổi. Hay đi cùng 再 (纵然再忙也……), 有 (纵然有千般理由也……). Khác 虽然: 虽然 nói sự thật đã xảy ra + 但是; 纵然 chủ yếu là giả thiết + 也. Trong khẩu ngữ thay bằng 就算……也…… / 即使……也…….",
+   "rule": "<strong style='color:var(--sky-d)'>纵然</strong> + giả thiết（cực đoan），chủ ngữ + <strong style='color:var(--sky-d)'>也 / 都 / 还</strong> + kết quả không đổi",
+   "examples": [
+    {
+     "zh": "作为一个外乡人，纵然使出浑身解数，在繁华都市的边缘，也难免感到诸多无奈与彷徨。",
+     "py": "Zuòwéi yí gè wàixiāngrén, zòngrán shǐ chū húnshēn-xièshù, zài fánhuá dūshì de biānyuán, yě nánmiǎn gǎndào zhūduō wúnài yǔ pánghuáng.",
+     "vn": "Là một người nơi khác đến, dù có dốc hết bản lĩnh, ở rìa đô thị phồn hoa vẫn khó tránh khỏi biết bao bất lực và chơi vơi."
+    },
+    {
+     "zh": "纵然未来困难重重，我们也要勇往直前。",
+     "py": "Zòngrán wèilái kùnnan chóngchóng, wǒmen yě yào yǒngwǎng-zhíqián.",
+     "vn": "Dù tương lai khó khăn chồng chất, chúng ta cũng phải dũng cảm tiến lên."
+    },
+    {
+     "zh": "互联网大大缩短了人和人之间的距离，纵然两人相隔千里，消息也可以瞬间送达。",
+     "py": "Hùliánwǎng dàdà suōduǎn le rén hé rén zhījiān de jùlí, zòngrán liǎng rén xiānggé qiānlǐ, xiāoxi yě kěyǐ shùnjiān sòngdá.",
+     "vn": "Internet rút ngắn rất nhiều khoảng cách giữa người với người, dù hai người cách nhau nghìn dặm, tin nhắn cũng có thể tới nơi trong chớp mắt."
+    },
+    {
+     "zh": "纵然你有一百个理由，迟到也是不对的，何苦找那么多借口呢？",
+     "py": "Zòngrán nǐ yǒu yìbǎi gè lǐyóu, chídào yě shì bú duì de, hékǔ zhǎo nàme duō jièkǒu ne?",
+     "vn": "Dù em có trăm lý do thì đi muộn vẫn là sai, hà tất phải tìm lắm cớ thế? (Ôn 何苦 — 顶石 Bài 3)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "纵然他很努力，但是考试没及格。",
+     "why": "Sự thật đã xảy ra + 但是 → dùng 虽然; 纵然 đi với 也 ở vế sau.",
+     "right": "虽然他很努力，但是考试没及格。 / 纵然他再努力，也不一定能及格。"
+    },
+    {
+     "wrong": "纵然下大雨，比赛照常进行。",
+     "why": "Vế sau thiếu 也: 纵然 phải có 也 / 都 / 还 hô ứng, đặt sau chủ ngữ, trước động từ.",
+     "right": "纵然下大雨，比赛也照常进行。"
+    }
+   ]
+  },
+  {
+   "point": "……固然……，可（是）/（但）是……",
+   "explain": "固然 thừa nhận một sự thật / một ưu điểm của A, rồi vế sau dùng 可（是）/ 但（是）/ 却 / 然而 chuyển sang ý quan trọng hơn (thường là mặt trái, hoặc mặt khác của vấn đề). Trọng tâm câu nằm ở vế SAU. 固然 thường đứng sau chủ ngữ (理想固然很丰满). Khác 虽然: 虽然 chỉ nhượng bộ; 固然 nhấn “tôi công nhận điều đó, nhưng…”, giọng lý lẽ, hay dùng trong văn nghị luận. Ngoài ra còn kiểu 固然……，……也…… (thừa nhận A, cũng không phủ nhận B).",
+   "rule": "A + <strong style='color:var(--sky-d)'>固然</strong> + Adj / V，<strong style='color:var(--sky-d)'>可（是）/ 但（是）/ 却</strong> + B（ý chính）",
+   "examples": [
+    {
+     "zh": "理想固然很丰满，可现实却很骨感。",
+     "py": "Lǐxiǎng gùrán hěn fēngmǎn, kě xiànshí què hěn gǔgǎn.",
+     "vn": "Lý tưởng thì quả là “đầy đặn”, nhưng hiện thực lại “gầy guộc”."
+    },
+    {
+     "zh": "大城市固然机遇良多，可小城市的慢节奏也让不少年轻人感到安心踏实。",
+     "py": "Dà chéngshì gùrán jīyù liángduō, kě xiǎo chéngshì de màn jiézòu yě ràng bùshǎo niánqīngrén gǎndào ānxīn tāshi.",
+     "vn": "Thành phố lớn quả là nhiều cơ hội, nhưng nhịp sống chậm ở thành phố nhỏ cũng khiến không ít người trẻ thấy yên tâm, vững dạ."
+    },
+    {
+     "zh": "这种“一刀切”的做法固然省事，但从长期来看对我们的事业发展不利。",
+     "py": "Zhè zhǒng “yìdāoqiē” de zuòfǎ gùrán shěngshì, dàn cóng chángqī lái kàn duì wǒmen de shìyè fāzhǎn bú lì.",
+     "vn": "Cách làm “cào bằng” này quả là đỡ việc, nhưng về lâu dài lại bất lợi cho sự nghiệp của chúng ta."
+    },
+    {
+     "zh": "名牌大学的文凭固然重要，但并非找到好工作的唯一条件。",
+     "py": "Míngpái dàxué de wénpíng gùrán zhòngyào, dàn bìngfēi zhǎodào hǎo gōngzuò de wéiyī tiáojiàn.",
+     "vn": "Bằng của trường đại học danh tiếng quả là quan trọng, nhưng không phải điều kiện duy nhất để tìm được việc tốt. (Ôn 并非 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "固然他很聪明，但是不够努力。",
+     "why": "固然 thường đứng SAU chủ ngữ (khác 虽然 có thể đứng đầu câu).",
+     "right": "他固然很聪明，但是不够努力。"
+    },
+    {
+     "wrong": "这个办法固然好，所以我们就这么办吧。",
+     "why": "固然 dẫn tới ý CHUYỂN NGOẶT (可 / 但), không đi với 所以.",
+     "right": "这个办法固然好，可成本太高了。"
+    }
+   ]
+  },
+  {
+   "point": "……不复……",
+   "explain": "不复 = 不再 (không còn nữa), từ văn ngôn, dùng trong văn viết trang trọng. Đứng trước động từ (thường hai âm tiết): 不复存在 (không còn tồn tại), 不复相见 (không còn gặp lại), 不复往日 (không còn như ngày xưa), 一去不复返 (một đi không trở lại). Hàm ý: một trạng thái trước đây đã có, nay mất đi. Hay gặp nhất: 不复存在. Không dùng 不复 với động từ khẩu ngữ đơn âm kiểu *不复吃, *不复去 — khi đó nói 不再吃, 不再去.",
+   "rule": "Chủ ngữ + <strong style='color:var(--sky-d)'>不复</strong> + V（存在 / 相见 / 往日 / 返）",
+   "examples": [
+    {
+     "zh": "当年玩耍的小河堆满垃圾，农村“田园牧歌式”的生活不复存在。",
+     "py": "Dāngnián wánshuǎ de xiǎohé duī mǎn lājī, nóngcūn “tiányuán mùgē shì” de shēnghuó bú fù cúnzài.",
+     "vn": "Con sông nhỏ năm xưa từng nô đùa nay chất đầy rác, cuộc sống thôn quê êm đềm như khúc mục ca đã không còn."
+    },
+    {
+     "zh": "如果太阳不复存在，那么地球上所有的生命都无法存活下去。",
+     "py": "Rúguǒ tàiyang bú fù cúnzài, nàme dìqiú shàng suǒyǒu de shēngmìng dōu wúfǎ cúnhuó xiàqu.",
+     "vn": "Nếu mặt trời không còn tồn tại, mọi sự sống trên Trái Đất đều không thể tiếp tục sống."
+    },
+    {
+     "zh": "虽然今后同学们可能不复相见，但大家的情谊永远会被铭记于心。",
+     "py": "Suīrán jīnhòu tóngxuémen kěnéng bú fù xiāngjiàn, dàn dàjiā de qíngyì yǒngyuǎn huì bèi míngjì yú xīn.",
+     "vn": "Dù sau này các bạn có thể không còn gặp lại nhau, tình bạn của mọi người sẽ mãi được khắc ghi trong lòng."
+    },
+    {
+     "zh": "老街拆迁以后，那家开了三十年的小面馆也不复存在，老街坊们无论如何都找不回当年的味道了。",
+     "py": "Lǎojiē chāiqiān yǐhòu, nà jiā kāi le sānshí nián de xiǎo miànguǎn yě bú fù cúnzài, lǎo jiēfangmen wúlùn rúhé dōu zhǎo bu huí dāngnián de wèidào le.",
+     "vn": "Sau khi phố cổ bị giải toả, quán mì nhỏ mở ba mươi năm cũng không còn nữa, hàng xóm cũ có làm cách nào cũng chẳng tìm lại được hương vị năm xưa. (Ôn 无论如何……都 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我以后不复吃辣的了。",
+     "why": "不复 là văn viết, không đi với động từ khẩu ngữ đơn âm; dùng 不再.",
+     "right": "我以后不再吃辣的了。"
+    },
+    {
+     "wrong": "那种生活已经不复存在了没有。",
+     "why": "Thừa phủ định: 不复存在 đã là “không còn”, không thêm 没有.",
+     "right": "那种生活已经不复存在了。"
+    }
+   ]
+  },
+  {
+   "point": "况且……",
+   "explain": "况且 nối phân câu sau, BỔ SUNG thêm một lý do / một tình huống cùng chiều để củng cố kết luận đã hoặc sẽ nêu. Câu thường có dạng: lý do 1，况且 + lý do 2（，kết luận）. Sau 况且 hay dùng 也 / 又 / 还. Gần nghĩa 而且, 再说 (khẩu ngữ), 何况. Phân biệt: 何况 dùng được trong câu phản vấn so sánh “A còn…, huống chi B” (连大人都搬不动，何况孩子？); 况且 KHÔNG dùng như vậy. 况且 có thể đứng đầu câu mới, sau nó có dấu phẩy.",
+   "rule": "Lý do 1，<strong style='color:var(--sky-d)'>况且</strong>（+ S + 也 / 又 / 还）+ lý do 2（，kết luận）",
+   "examples": [
+    {
+     "zh": "农村的基础设施相对落后，教育、医疗等公共性服务相对薄弱，况且农业生产高投入、低回报，效益不彰，这都是不争的事实。",
+     "py": "Nóngcūn de jīchǔ shèshī xiāngduì luòhòu, jiàoyù, yīliáo děng gōnggòngxìng fúwù xiāngduì bóruò, kuàngqiě nóngyè shēngchǎn gāo tóurù, dī huíbào, xiàoyì bù zhāng, zhè dōu shì bùzhēng de shìshí.",
+     "vn": "Cơ sở hạ tầng nông thôn tương đối lạc hậu, dịch vụ công như giáo dục, y tế khá yếu kém, hơn nữa sản xuất nông nghiệp đầu tư cao mà lợi nhuận thấp, hiệu quả mờ nhạt — đó đều là những sự thật không thể chối cãi."
+    },
+    {
+     "zh": "他已经29岁，对于一个想成为电影工作者的人来说年龄的确偏大，况且他也没有任何跟电影相关的工作经验。",
+     "py": "Tā yǐjīng 29 suì, duìyú yí gè xiǎng chéngwéi diànyǐng gōngzuòzhě de rén láishuō niánlíng díquè piān dà, kuàngqiě tā yě méiyǒu rènhé gēn diànyǐng xiāngguān de gōngzuò jīngyàn.",
+     "vn": "Anh ấy đã 29 tuổi, với một người muốn làm điện ảnh thì tuổi quả là hơi lớn, hơn nữa anh cũng chẳng có kinh nghiệm làm việc gì liên quan đến điện ảnh."
+    },
+    {
+     "zh": "在中国，大学生打工的工资并不高，况且，我也怕耽误学习，所以只能在假期偶尔做兼职。",
+     "py": "Zài Zhōngguó, dàxuéshēng dǎgōng de gōngzī bìng bù gāo, kuàngqiě, wǒ yě pà dānwù xuéxí, suǒyǐ zhǐnéng zài jiàqī ǒu'ěr zuò jiānzhí.",
+     "vn": "Ở Trung Quốc, lương làm thêm của sinh viên không cao, vả lại tôi cũng sợ lỡ việc học, nên chỉ thỉnh thoảng làm bán thời gian vào kỳ nghỉ."
+    },
+    {
+     "zh": "这部手机按说已经够用了，况且你上个月刚换过，何苦又花钱买新的？",
+     "py": "Zhè bù shǒujī ànshuō yǐjīng gòu yòng le, kuàngqiě nǐ shàng gè yuè gāng huàn guò, hékǔ yòu huāqián mǎi xīn de?",
+     "vn": "Theo lý thì chiếc điện thoại này đã đủ dùng, vả lại tháng trước em vừa đổi, hà tất lại tốn tiền mua cái mới? (Ôn 按说 — 顶石 Bài 1; 何苦 — 顶石 Bài 3)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "连老师都不会做这道题，况且学生呢？",
+     "why": "Câu phản vấn “A còn…, huống chi B” phải dùng 何况, không dùng 况且.",
+     "right": "连老师都不会做这道题，何况学生呢？"
+    },
+    {
+     "wrong": "我喜欢苹果况且香蕉。",
+     "why": "况且 nối hai phân câu (hai lý do), không nối hai danh từ.",
+     "right": "我喜欢苹果和香蕉。"
+    }
+   ]
+  },
+  {
+   "point": "被 / 为……所",
+   "explain": "Kết cấu bị động văn viết: 被 / 为 + tác nhân + 所 + động từ. 所 không có nghĩa từ vựng, chỉ làm câu trang trọng, cân đối. Động từ sau 所 thường hai âm tiết (接纳, 干扰, 感染, 吸引, 打动, 取代). Với 被……所 có thể bỏ 所 (被城市接纳); với 为……所 thì 所 bắt buộc. 为 ở đây đọc wéi (thanh 2), không đọc wèi. Sau động từ thường KHÔNG thêm 了 / 着 / bổ ngữ phức tạp: nói 被他所感动, không nói *被他所感动了一下.",
+   "rule": "Chủ ngữ (người / vật chịu tác động) + <strong style='color:var(--sky-d)'>被 / 为</strong> + tác nhân + <strong style='color:var(--sky-d)'>所</strong> + V hai âm tiết",
+   "examples": [
+    {
+     "zh": "对于新生代农民工来说，他们向往城市，却不被城市所接纳。",
+     "py": "Duìyú xīnshēngdài nóngmíngōng láishuō, tāmen xiàngwǎng chéngshì, què bú bèi chéngshì suǒ jiēnà.",
+     "vn": "Còn với lao động nhập cư thế hệ mới, họ khao khát thành phố nhưng không được thành phố đón nhận."
+    },
+    {
+     "zh": "看问题不要只停留在表面，或被外部因素所干扰，应该看到其实质。",
+     "py": "Kàn wèntí búyào zhǐ tíngliú zài biǎomiàn, huò bèi wàibù yīnsù suǒ gānrǎo, yīnggāi kàndào qí shízhì.",
+     "vn": "Nhìn vấn đề đừng chỉ dừng ở bề mặt, hay để yếu tố bên ngoài làm nhiễu, mà phải thấy được bản chất của nó."
+    },
+    {
+     "zh": "在新年音乐会上，观众们不由自主地为那独具艺术魅力的音乐所感染。",
+     "py": "Zài xīnnián yīnyuèhuì shàng, guānzhòngmen bùyóu-zìzhǔ de wéi nà dújù yìshù mèilì de yīnyuè suǒ gǎnrǎn.",
+     "vn": "Tại buổi hoà nhạc năm mới, khán giả bất giác bị cuốn theo thứ âm nhạc đầy sức hút nghệ thuật ấy."
+    },
+    {
+     "zh": "这位老人的故事为无数网友所感动，可谓是今年最温暖的新闻。",
+     "py": "Zhè wèi lǎorén de gùshi wéi wúshù wǎngyǒu suǒ gǎndòng, kěwèi shì jīnnián zuì wēnnuǎn de xīnwén.",
+     "vn": "Câu chuyện của cụ già khiến vô số cư dân mạng xúc động, có thể nói là tin tức ấm áp nhất năm nay. (Ôn 可谓 — 顶石 Bài 3)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他的话为大家感动了。",
+     "why": "Dùng 为 thì phải có 所; chủ ngữ phải là bên CHỊU tác động (大家), sau động từ không thêm 了.",
+     "right": "大家为他的话所感动。"
+    },
+    {
+     "wrong": "我们不应该被眼前的利益所迷惑住了。",
+     "why": "Kết cấu 被……所 + V: sau động từ không thêm bổ ngữ, 了.",
+     "right": "我们不应该被眼前的利益所迷惑。"
+    }
+   ]
+  },
+  {
+   "point": "V. + 准",
+   "explain": "准 làm bổ ngữ kết quả sau động từ, nghĩa là hành động đạt tới mức CHÍNH XÁC, đúng mục tiêu: 选准 (chọn trúng), 看准 (nhìn trúng, nhắm đúng), 找准 (tìm đúng), 瞄准 (nhắm chuẩn), 抓准 (nắm trúng), 拿准 (nắm chắc), 说准 / 猜准 (nói / đoán trúng). Phủ định dùng 没（有）: 没看准; dạng khả năng: 看得准 / 看不准, 说不准 (khó nói, chưa chắc). Tân ngữ đứng sau: 选准方向, 找准病因.",
+   "rule": "V（选 / 看 / 找 / 抓 / 瞄）+ <strong style='color:var(--sky-d)'>准</strong> + tân ngữ　·　V 得准 / V 不准",
+   "examples": [
+    {
+     "zh": "此外，新生代农民工自己也要量力而行，选准适宜发展的地方安居乐业。",
+     "py": "Cǐwài, xīnshēngdài nóngmíngōng zìjǐ yě yào liànglì-érxíng, xuǎn zhǔn shìyí fāzhǎn de dìfang ānjū-lèyè.",
+     "vn": "Ngoài ra, bản thân lao động nhập cư thế hệ mới cũng phải liệu sức mà làm, chọn đúng nơi thích hợp để phát triển mà an cư lạc nghiệp."
+    },
+    {
+     "zh": "这位老总看准了他的发展潜力，向他抛出了橄榄枝。",
+     "py": "Zhè wèi lǎozǒng kàn zhǔn le tā de fāzhǎn qiánlì, xiàng tā pāo chū le gǎnlǎnzhī.",
+     "vn": "Vị tổng giám đốc này nhìn trúng tiềm năng phát triển của anh, liền chìa cành ô liu mời anh về."
+    },
+    {
+     "zh": "要治愈教育乱收费这一顽疾，首先要找准“病因”，然后对症下药。",
+     "py": "Yào zhìyù jiàoyù luàn shōufèi zhè yì wánjí, shǒuxiān yào zhǎo zhǔn “bìngyīn”, ránhòu duìzhèng-xiàyào.",
+     "vn": "Muốn chữa căn bệnh dai dẳng thu phí tràn lan trong giáo dục, trước hết phải tìm đúng “bệnh căn”, rồi mới bốc thuốc đúng bệnh."
+    },
+    {
+     "zh": "创业不妨先从小生意做起，看准了市场再扩大规模。",
+     "py": "Chuàngyè bùfáng xiān cóng xiǎo shēngyi zuòqǐ, kàn zhǔn le shìchǎng zài kuòdà guīmó.",
+     "vn": "Khởi nghiệp chi bằng cứ bắt đầu từ việc buôn bán nhỏ, nhìn trúng thị trường rồi hãy mở rộng quy mô. (Ôn 不妨 — 顶石 Bài 2)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他准看了这个机会，马上辞职创业。",
+     "why": "准 là bổ ngữ, đứng SAU động từ: 看准.",
+     "right": "他看准了这个机会，马上辞职创业。"
+    },
+    {
+     "wrong": "这件事我也不说准。",
+     "why": "Dạng khả năng phủ định: V + 不 + 准 (说不准), không phải 不说准.",
+     "right": "这件事我也说不准。"
+    }
+   ]
+  },
+  {
+   "point": "……，这样一来，……",
+   "explain": "这样一来 = “làm như vậy thì, như thế là”: tóm lại điều vừa nói ở câu trước (một biện pháp, một thay đổi) rồi dẫn ra KẾT QUẢ của nó. Đứng đầu phân câu sau hoặc đầu câu mới, sau có dấu phẩy. Vế sau hay có 就 / 便 / 才 / 也. Gần nghĩa: 如此一来 (顶石 Bài 2, văn viết hơn), 这么一来 (khẩu ngữ). Lưu ý: phần trước phải là một hành động / sự việc cụ thể; kết quả có thể tốt (这样一来，生命便有了意义) hoặc xấu (这样一来，大家都迟到了).",
+   "rule": "Hành động / thay đổi，<strong style='color:var(--sky-d)'>这样一来</strong>，（S）+ 就 / 便 / 才 + kết quả",
+   "examples": [
+    {
+     "zh": "此外，新生代农民工自己也要量力而行，选准适宜发展的地方安居乐业。这样一来，他们才不会在偌大的城市中迷失自己。",
+     "py": "Cǐwài, xīnshēngdài nóngmíngōng zìjǐ yě yào liànglì-érxíng, xuǎn zhǔn shìyí fāzhǎn de dìfang ānjū-lèyè. Zhèyàng yì lái, tāmen cái bú huì zài ruòdà de chéngshì zhōng míshī zìjǐ.",
+     "vn": "Ngoài ra, bản thân lao động nhập cư thế hệ mới cũng phải liệu sức mà làm, chọn đúng nơi thích hợp để phát triển mà an cư lạc nghiệp. Như vậy, họ mới không lạc lối giữa thành phố rộng lớn."
+    },
+    {
+     "zh": "做一个有用的人，每天积极生活，力求有所作为，这样一来，生命便有了意义。",
+     "py": "Zuò yí gè yǒuyòng de rén, měitiān jījí shēnghuó, lìqiú yǒusuǒ-zuòwéi, zhèyàng yì lái, shēngmìng biàn yǒu le yìyì.",
+     "vn": "Làm một người có ích, mỗi ngày sống tích cực, cố gắng làm nên điều gì đó, như vậy cuộc đời sẽ có ý nghĩa."
+    },
+    {
+     "zh": "不要把工作的结果看得过重，多想其有趣之处，平心静气，这样一来，工作往往做得更好。",
+     "py": "Búyào bǎ gōngzuò de jiéguǒ kàn de guò zhòng, duō xiǎng qí yǒuqù zhī chù, píngxīn-jìngqì, zhèyàng yì lái, gōngzuò wǎngwǎng zuò de gèng hǎo.",
+     "vn": "Đừng quá coi nặng kết quả công việc, nghĩ nhiều hơn tới những điểm thú vị của nó, giữ lòng bình thản, như vậy công việc thường lại làm tốt hơn."
+    },
+    {
+     "zh": "他把每天的计划都写在本子上，这样一来，反倒很少忘事了。",
+     "py": "Tā bǎ měitiān de jìhuà dōu xiě zài běnzi shàng, zhèyàng yì lái, fǎndào hěn shǎo wàng shì le.",
+     "vn": "Anh ấy ghi kế hoạch mỗi ngày vào sổ, như thế là lại ít khi quên việc hẳn. (Ôn 反倒 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "这样一来他每天跑步，所以身体越来越好。",
+     "why": "这样一来 tóm lại hành động ĐÃ NÊU TRƯỚC rồi dẫn ra kết quả; không đặt trước hành động.",
+     "right": "他每天跑步，这样一来，身体越来越好。"
+    },
+    {
+     "wrong": "因为这样一来，我们就晚了。",
+     "why": "这样一来 đã mang nghĩa “vì thế mà…”, không thêm 因为; phía trước phải nêu sự việc.",
+     "right": "路上堵车了，这样一来，我们就晚了。"
+    }
+   ]
+  },
+  {
+   "point": "高楼大厦",
+   "explain": "成语 高楼大厦 (gāolóu-dàshà): 厦 = nhà lớn (大房子) → “những toà nhà cao lớn, đồ sộ”. Danh từ, làm chủ ngữ, tân ngữ hoặc định ngữ: 到处是高楼大厦, 在高楼大厦间, 高楼大厦林立 (cao ốc mọc san sát). Thường tượng trưng cho đô thị hiện đại, sự giàu có — đối lập với làng quê, nhà tranh. Chú ý chữ 厦 ở đây đọc shà (xià là trong địa danh 厦门).",
+   "rule": "<strong style='color:var(--sky-d)'>高楼大厦</strong> làm chủ ngữ / tân ngữ: 到处是～ / 在～间 / ～林立",
+   "examples": [
+    {
+     "zh": "当他们身为“农民工一代”的父辈渐渐退出城市舞台，他们陆续涌入大大小小的城市——在原本不属于他们的高楼大厦间寻梦。",
+     "py": "Dāng tāmen shēnwéi “nóngmíngōng yí dài” de fùbèi jiànjiàn tuìchū chéngshì wǔtái, tāmen lùxù yǒngrù dàdà-xiǎoxiǎo de chéngshì — zài yuánběn bù shǔyú tāmen de gāolóu-dàshà jiān xún mèng.",
+     "vn": "Khi thế hệ cha anh — “lao động nhập cư thế hệ thứ nhất” — dần rời sân khấu thành phố, họ lần lượt đổ về các thành phố lớn nhỏ, tìm giấc mơ giữa những toà cao ốc vốn không thuộc về họ."
+    },
+    {
+     "zh": "四十年过去了，深圳已由一个小渔村发展为到处是高楼大厦的国际化大都市。",
+     "py": "Sìshí nián guòqu le, Shēnzhèn yǐ yóu yí gè xiǎo yúcūn fāzhǎn wéi dàochù shì gāolóu-dàshà de guójìhuà dà dūshì.",
+     "vn": "Bốn mươi năm trôi qua, Thâm Quyến từ một làng chài nhỏ đã trở thành đô thị quốc tế đâu đâu cũng là cao ốc."
+    },
+    {
+     "zh": "现代化不仅意味着高楼大厦、立交桥、高架路等，更需要良好的生态环境和文明素养。",
+     "py": "Xiàndàihuà bùjǐn yìwèizhe gāolóu-dàshà, lìjiāoqiáo, gāojiàlù děng, gèng xūyào liánghǎo de shēngtài huánjìng hé wénmíng sùyǎng.",
+     "vn": "Hiện đại hoá không chỉ có nghĩa là cao ốc, cầu vượt, đường trên cao…, mà càng cần môi trường sinh thái tốt và ý thức văn minh."
+    },
+    {
+     "zh": "城市的发展并非只看有多少高楼大厦，更要看普通人过得好不好。",
+     "py": "Chéngshì de fāzhǎn bìngfēi zhǐ kàn yǒu duōshao gāolóu-dàshà, gèng yào kàn pǔtōngrén guò de hǎo bu hǎo.",
+     "vn": "Sự phát triển của một thành phố không phải chỉ nhìn có bao nhiêu cao ốc, mà càng phải nhìn người bình thường sống có tốt không. (Ôn 并非 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "这座城市很高楼大厦。",
+     "why": "高楼大厦 là danh từ, không làm vị ngữ sau 很.",
+     "right": "这座城市到处是高楼大厦。"
+    },
+    {
+     "wrong": "他家住在一个高楼大厦里。",
+     "why": "高楼大厦 chỉ chung cả quần thể nhà cao, không đi với lượng từ chỉ một toà.",
+     "right": "他家住在一栋高楼里。"
+    }
+   ]
+  },
+  {
+   "point": "浑身解数",
+   "explain": "成语 浑身解数 (húnshēn-xièshù): 浑身 = toàn thân, tức tất cả; 解数 = các thế võ, chiêu thức (那套数，指武艺) → “toàn bộ bản lĩnh, mọi mánh khoé, ngón nghề”. Gần như chỉ dùng trong khung 使出 / 用尽 + 浑身解数 (dốc hết bản lĩnh, giở hết ngón nghề). 解 ở đây đọc xiè (không đọc jiě) — lỗi đọc rất hay gặp. Tiếng Việt: “dốc hết vốn liếng”, “giở hết các ngón”, “trổ hết tài”.",
+   "rule": "<strong style='color:var(--sky-d)'>使出 / 用尽 + 浑身解数</strong>（，+ 也 / 才……）",
+   "examples": [
+    {
+     "zh": "作为一个外乡人，纵然使出浑身解数，在繁华都市的边缘，也难免感到诸多无奈与彷徨。",
+     "py": "Zuòwéi yí gè wàixiāngrén, zòngrán shǐ chū húnshēn-xièshù, zài fánhuá dūshì de biānyuán, yě nánmiǎn gǎndào zhūduō wúnài yǔ pánghuáng.",
+     "vn": "Là người nơi khác đến, dù dốc hết bản lĩnh thì ở rìa đô thị phồn hoa vẫn khó tránh khỏi biết bao bất lực và chơi vơi."
+    },
+    {
+     "zh": "不能抓住消费者的心理需求，广告商们就算使出浑身解数，也无法吸引顾客的目光。",
+     "py": "Bù néng zhuāzhù xiāofèizhě de xīnlǐ xūqiú, guǎnggàoshāngmen jiùsuàn shǐ chū húnshēn-xièshù, yě wúfǎ xīyǐn gùkè de mùguāng.",
+     "vn": "Không nắm được nhu cầu tâm lý của người tiêu dùng thì các nhà quảng cáo dù có giở hết ngón nghề cũng không thu hút được ánh mắt khách hàng."
+    },
+    {
+     "zh": "两队为了赢得这场重要的比赛，均使出了浑身解数。",
+     "py": "Liǎng duì wèile yíngdé zhè chǎng zhòngyào de bǐsài, jūn shǐ chū le húnshēn-xièshù.",
+     "vn": "Để thắng trận đấu quan trọng này, cả hai đội đều dốc hết bản lĩnh."
+    },
+    {
+     "zh": "为了让孩子多吃蔬菜，妈妈可谓使出了浑身解数，换了十几种做法。",
+     "py": "Wèile ràng háizi duō chī shūcài, māma kěwèi shǐ chū le húnshēn-xièshù, huàn le shíjǐ zhǒng zuòfǎ.",
+     "vn": "Để con ăn nhiều rau, mẹ có thể nói là đã giở hết ngón nghề, đổi tới mười mấy cách nấu. (Ôn 可谓 — 顶石 Bài 3)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他很浑身解数，什么都会做。",
+     "why": "浑身解数 là danh từ, không làm vị ngữ, không nhận 很; phải đi với 使出 / 用尽.",
+     "right": "他使出浑身解数，终于把事情办成了。"
+    },
+    {
+     "wrong": "为了这次比赛，他使出了浑身的解数了。",
+     "why": "Thành ngữ cố định, không chen 的; tránh hai chữ 了.",
+     "right": "为了这次比赛，他使出了浑身解数。"
+    }
+   ]
+  },
+  {
+   "point": "望尘莫及",
+   "explain": "成语 望尘莫及 (wàngchén-mòjí): chỉ nhìn thấy bụi người đi trước cuốn lên mà đuổi không kịp; 莫 = không, 及 = theo kịp → “tụt lại rất xa, không thể sánh kịp”. Thường dùng: ① A 让 / 令 B 望尘莫及 (A giỏi đến mức B không theo kịp); ② 是 + B + 望尘莫及的 (B không với tới được); ③ làm định ngữ: 望尘莫及的房价 (giá nhà ngoài tầm với — như trong bài). Nói về mình là khiêm tốn (我们望尘莫及), nói về người là khen. Tiếng Việt: “chạy theo không kịp”, “ngoài tầm với”.",
+   "rule": "A 让 / 令 B + <strong style='color:var(--sky-d)'>望尘莫及</strong>　·　（A）是 B + <strong style='color:var(--sky-d)'>望尘莫及</strong> + 的　·　望尘莫及的 + N",
+   "examples": [
+    {
+     "zh": "望尘莫及的房价、高昂的生活成本，没有稳定的工作也没有社会保障，自己买不起城里的房、孩子上不了城里的学校……不少人都在徘徊、困惑和迷茫。",
+     "py": "Wàngchén-mòjí de fángjià, gāo'áng de shēnghuó chéngběn, méiyǒu wěndìng de gōngzuò yě méiyǒu shèhuì bǎozhàng, zìjǐ mǎi bu qǐ chéng lǐ de fáng, háizi shàng bu le chéng lǐ de xuéxiào…… bùshǎo rén dōu zài páihuái, kùnhuò hé mímáng.",
+     "vn": "Giá nhà ngoài tầm với, chi phí sinh hoạt đắt đỏ, không việc làm ổn định cũng chẳng có an sinh xã hội, không mua nổi nhà, con cái không vào được trường thành phố… không ít người đang chần chừ, băn khoăn và mông lung."
+    },
+    {
+     "zh": "猎豹的短跑速度是陆地上任何动物都望尘莫及的。",
+     "py": "Lièbào de duǎnpǎo sùdù shì lùdì shang rènhé dòngwù dōu wàngchén-mòjí de.",
+     "vn": "Tốc độ chạy nước rút của báo săn là điều mà bất cứ loài vật nào trên cạn cũng không theo kịp."
+    },
+    {
+     "zh": "1985年麦当劳新增海外分店597家，相当于每15个小时诞生一家新店，让其竞争对手望尘莫及。",
+     "py": "1985 nián Màidāngláo xīnzēng hǎiwài fēndiàn 597 jiā, xiāngdāngyú měi 15 gè xiǎoshí dànshēng yì jiā xīn diàn, ràng qí jìngzhēng duìshǒu wàngchén-mòjí.",
+     "vn": "Năm 1985 McDonald’s mở thêm 597 chi nhánh ở nước ngoài, tương đương cứ 15 tiếng lại ra đời một cửa hàng mới, khiến đối thủ cạnh tranh chạy theo không kịp."
+    },
+    {
+     "zh": "她的汉字写得又快又漂亮，我们这些同学历来只有望尘莫及的份儿。",
+     "py": "Tā de hànzì xiě de yòu kuài yòu piàoliang, wǒmen zhèxiē tóngxué lìlái zhǐyǒu wàngchén-mòjí de fènr.",
+     "vn": "Chữ Hán cô ấy viết vừa nhanh vừa đẹp, đám bạn học chúng tôi xưa nay chỉ biết đứng nhìn mà không theo kịp. (Ôn 历来 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我望尘莫及他。",
+     "why": "望尘莫及 không mang tân ngữ; người bị bỏ xa làm chủ ngữ của câu 让 / 令.",
+     "right": "他让我望尘莫及。"
+    },
+    {
+     "wrong": "他的成绩比我很望尘莫及。",
+     "why": "Không dùng trong câu so sánh 比 và không nhận 很.",
+     "right": "他的成绩让我望尘莫及。"
+    }
+   ]
+  },
+  {
+   "point": "逢年过节",
+   "explain": "成语 逢年过节 (féngnián-guòjié): 逢 = gặp, đến dịp; 过 = ăn (Tết), trải qua (lễ) → “mỗi khi đến năm mới hoặc các ngày lễ”. Làm TRẠNG NGỮ chỉ thời gian, thường đứng đầu câu hoặc sau chủ ngữ, hay kèm 时 / 的时候 và đi với 都 / 总 / 才 phía sau: 逢年过节才回家, 逢年过节都会发奖金. Ý: việc lặp lại vào mọi dịp lễ Tết. Tiếng Việt: “lễ Tết”, “ngày lễ ngày Tết”.",
+   "rule": "（S）+ <strong style='color:var(--sky-d)'>逢年过节</strong>（时 / 的时候）+ 都 / 总 / 才 + V",
+   "examples": [
+    {
+     "zh": "在外务工的年轻人，很多都是逢年过节时才回家一趟。",
+     "py": "Zài wài wùgōng de niánqīngrén, hěn duō dōu shì féngnián-guòjié shí cái huíjiā yí tàng.",
+     "vn": "Những người trẻ đi làm ăn xa, nhiều người chỉ dịp lễ Tết mới về nhà một chuyến."
+    },
+    {
+     "zh": "这家公司的待遇很好，逢年过节都会发放礼品和奖金。",
+     "py": "Zhè jiā gōngsī de dàiyù hěn hǎo, féngnián-guòjié dōu huì fāfàng lǐpǐn hé jiǎngjīn.",
+     "vn": "Đãi ngộ của công ty này rất tốt, dịp lễ Tết nào cũng phát quà và tiền thưởng."
+    },
+    {
+     "zh": "高速公路逢年过节总会堵得像个停车场。",
+     "py": "Gāosùgōnglù féngnián-guòjié zǒng huì dǔ de xiàng gè tíngchēchǎng.",
+     "vn": "Đường cao tốc cứ đến lễ Tết là tắc như bãi đỗ xe."
+    },
+    {
+     "zh": "逢年过节，奶奶偏偏不肯去饭店，非要自己在家包饺子。",
+     "py": "Féngnián-guòjié, nǎinai piānpiān bù kěn qù fàndiàn, fēi yào zìjǐ zài jiā bāo jiǎozi.",
+     "vn": "Lễ Tết nào bà cũng nhất quyết không chịu ra nhà hàng, cứ phải tự gói sủi cảo ở nhà. (Ôn 偏偏 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我们去年逢年过节回老家了。",
+     "why": "逢年过节 chỉ việc LẶP LẠI vào mọi dịp lễ Tết, không dùng cho một lần cụ thể trong quá khứ.",
+     "right": "去年春节我们回老家了。 / 我们逢年过节都回老家。"
+    },
+    {
+     "wrong": "他逢过年节都给父母打电话。",
+     "why": "Thành ngữ cố định: 逢年过节, không đảo chữ.",
+     "right": "他逢年过节都给父母打电话。"
+    }
+   ]
+  },
+  {
+   "point": "一窍不通",
+   "explain": "成语 一窍不通 (yíqiào-bùtōng): 窍 = lỗ, chỉ “tâm khiếu” (trí hiểu biết) → không một khiếu nào thông, ví với “hoàn toàn không hiểu gì” về một lĩnh vực. Khung thường dùng: 对 + lĩnh vực + 一窍不通. Làm vị ngữ, không nhận 很, không mang tân ngữ trực tiếp. Hay đi với 可以说是, 简直, 完全. Tiếng Việt: “mù tịt”, “dốt đặc cán mai”, “không biết tí gì”. Đọc yíqiào (一 biến điệu trước thanh 4).",
+   "rule": "（S）+ 对 + lĩnh vực + <strong style='color:var(--sky-d)'>一窍不通</strong>",
+   "examples": [
+    {
+     "zh": "他们并非对务农一窍不通，但返乡后就是不愿呆在农村。",
+     "py": "Tāmen bìngfēi duì wùnóng yíqiào-bùtōng, dàn fǎnxiāng hòu jiùshì bú yuàn dāi zài nóngcūn.",
+     "vn": "Họ đâu phải mù tịt về chuyện đồng áng, nhưng về quê rồi thì nhất quyết không chịu ở lại nông thôn."
+    },
+    {
+     "zh": "大家本以为他对京剧一窍不通，哪知他竟是个资深票友。",
+     "py": "Dàjiā běn yǐwéi tā duì jīngjù yíqiào-bùtōng, nǎ zhī tā jìng shì gè zīshēn piàoyǒu.",
+     "vn": "Mọi người cứ tưởng anh ấy mù tịt về Kinh kịch, nào ngờ anh lại là một người mê kịch lâu năm."
+    },
+    {
+     "zh": "他只是个读书人，对经商可以说是一窍不通。",
+     "py": "Tā zhǐshì gè dúshūrén, duì jīngshāng kěyǐ shuō shì yíqiào-bùtōng.",
+     "vn": "Ông ấy chỉ là một người đọc sách, về chuyện buôn bán thì có thể nói là chẳng biết tí gì."
+    },
+    {
+     "zh": "我原本对编程一窍不通，自学了半年，反倒爱上了这门技术。",
+     "py": "Wǒ yuánběn duì biānchéng yíqiào-bùtōng, zìxué le bàn nián, fǎndào àishàng le zhè mén jìshù.",
+     "vn": "Vốn dĩ tôi mù tịt về lập trình, tự học nửa năm, lại đâm mê môn này. (Ôn 反倒 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我一窍不通电脑。",
+     "why": "一窍不通 không mang tân ngữ; lĩnh vực đặt sau 对.",
+     "right": "我对电脑一窍不通。"
+    },
+    {
+     "wrong": "他对法语很一窍不通。",
+     "why": "Thành ngữ đã ở mức tuyệt đối, không thêm 很.",
+     "right": "他对法语一窍不通。"
+    }
+   ]
+  },
+  {
+   "point": "落叶归根",
+   "explain": "成语 落叶归根 (luòyè-guīgēn), cũng nói 叶落归根: lá khô rơi xuống gốc cây → ví với mọi vật đều có chốn về; thường chỉ người sống xa quê cuối cùng trở về quê cũ (多指客居他乡的人，终要回到本乡). Dùng làm vị ngữ (退休后落叶归根), tân ngữ (想落叶归根), định ngữ (落叶归根的情结 / 愿望). Hoàn toàn trùng với câu “lá rụng về cội” của tiếng Việt — điểm dễ nhớ cho học sinh Việt.",
+   "rule": "S + （想 / 终于）+ <strong style='color:var(--sky-d)'>落叶归根</strong>　·　<strong style='color:var(--sky-d)'>落叶归根</strong> + 的 + 情结 / 愿望 / 想法",
+   "examples": [
+    {
+     "zh": "他们来自农村，归宿也在农村，想赚了钱后回农村“落叶归根”。",
+     "py": "Tāmen láizì nóngcūn, guīsù yě zài nóngcūn, xiǎng zhuàn le qián hòu huí nóngcūn “luòyè-guīgēn”.",
+     "vn": "Họ đến từ nông thôn, chốn về cũng ở nông thôn, muốn kiếm được tiền rồi về làng “lá rụng về cội”."
+    },
+    {
+     "zh": "他在外打拼多年，退休以后终于落叶归根，回到故乡。",
+     "py": "Tā zài wài dǎpīn duō nián, tuìxiū yǐhòu zhōngyú luòyè-guīgēn, huídào gùxiāng.",
+     "vn": "Ông bươn chải xa quê nhiều năm, nghỉ hưu rồi cuối cùng lá rụng về cội, trở về cố hương."
+    },
+    {
+     "zh": "很多定居国外的华侨都有落叶归根的情结。",
+     "py": "Hěn duō dìngjū guówài de huáqiáo dōu yǒu luòyè-guīgēn de qíngjié.",
+     "vn": "Nhiều Hoa kiều định cư ở nước ngoài đều mang nỗi niềm lá rụng về cội."
+    },
+    {
+     "zh": "不少老人到了晚年越发想落叶归根，可子女们早已在城里定居了。",
+     "py": "Bùshǎo lǎorén dào le wǎnnián yuèfā xiǎng luòyè-guīgēn, kě zǐnǚmen zǎoyǐ zài chéng lǐ dìngjū le.",
+     "vn": "Không ít người già đến tuổi xế chiều càng muốn lá rụng về cội, nhưng con cái thì đã định cư ở thành phố từ lâu. (Ôn 越发 — 顶石 Bài 2)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他想落叶归根到北京。",
+     "why": "落叶归根 nghĩa là về QUÊ; không mang bổ ngữ nơi chốn 到…….",
+     "right": "他想落叶归根，回到老家。"
+    },
+    {
+     "wrong": "年轻人都很落叶归根。",
+     "why": "Thành ngữ không làm vị ngữ kiểu tính từ với 很; và thường nói về người xa quê lúc về già.",
+     "right": "很多老人都有落叶归根的想法。"
+    }
+   ]
+  },
+  {
+   "point": "进退两难",
+   "explain": "成语 进退两难 (jìntuì-liǎngnán): tiến lên cũng khó, lùi lại cũng khó → ví với việc không thể quyết, rơi vào thế khó xử. Làm vị ngữ (他们进退两难), định ngữ (进退两难的处境 / 境地 / 窘境), tân ngữ của 陷入 / 处于 (陷入进退两难的境地). Không nhận 很. Tiếng Việt có sẵn “tiến thoái lưỡng nan” (Hán Việt) — nghĩa giống hệt.",
+   "rule": "S + （一时）+ <strong style='color:var(--sky-d)'>进退两难</strong>　·　陷入 / 处于 + <strong style='color:var(--sky-d)'>进退两难</strong> + 的 + 境地 / 处境",
+   "examples": [
+    {
+     "zh": "他们进退两难，不知道自己的未来在哪里！",
+     "py": "Tāmen jìntuì-liǎngnán, bù zhīdao zìjǐ de wèilái zài nǎlǐ!",
+     "vn": "Họ tiến thoái lưỡng nan, không biết tương lai của mình ở đâu!"
+    },
+    {
+     "zh": "面对股市动荡，他一时间进退两难。",
+     "py": "Miànduì gǔshì dòngdàng, tā yìshíjiān jìntuì-liǎngnán.",
+     "vn": "Trước thị trường chứng khoán biến động, anh ta nhất thời tiến thoái lưỡng nan."
+    },
+    {
+     "zh": "处于进退两难的复杂处境，她只能求助于父母。",
+     "py": "Chǔyú jìntuì-liǎngnán de fùzá chǔjìng, tā zhǐnéng qiúzhù yú fùmǔ.",
+     "vn": "Rơi vào tình cảnh phức tạp tiến thoái lưỡng nan, cô chỉ còn cách cầu cứu bố mẹ."
+    },
+    {
+     "zh": "读研还是工作？毕业前夕他陷入了进退两难的境地，无论如何都拿不定主意。",
+     "py": "Dú yán háishi gōngzuò? Bìyè qiánxī tā xiànrù le jìntuì-liǎngnán de jìngdì, wúlùn rúhé dōu ná bu dìng zhǔyi.",
+     "vn": "Học cao học hay đi làm? Trước khi tốt nghiệp cậu rơi vào thế tiến thoái lưỡng nan, thế nào cũng không quyết được. (Ôn 无论如何……都 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "这件事让我很进退两难。",
+     "why": "Thành ngữ không nhận 很.",
+     "right": "这件事让我进退两难。"
+    },
+    {
+     "wrong": "他进退两难地离开了公司。",
+     "why": "Đã “tiến thoái lưỡng nan” thì chưa hành động được; không làm trạng ngữ cho một hành động dứt khoát.",
+     "right": "他犹豫了很久，最后还是离开了公司。"
+    }
+   ]
+  },
+  {
+   "point": "量力而行",
+   "explain": "成语 量力而行 (liànglì-érxíng): 量 (liàng) = cân nhắc, đo lường; 力 = sức; 而 = mà; 行 = làm → “tuỳ sức mình lớn nhỏ mà làm, đừng gắng quá sức”. Làm vị ngữ (要量力而行, 应该量力而行), hay đi với 要 / 应该 / 一定要 / 也要, mang giọng khuyên nhủ. Phần tiếp theo thường nói rõ việc gì (选准适宜的地方, 不强求自己). Tiếng Việt: “liệu sức mà làm”, “liệu cơm gắp mắm”, “lượng sức mình”. 量 đọc liàng (thanh 4), không đọc liáng.",
+   "rule": "（S）+ 要 / 应该 / 也要 + <strong style='color:var(--sky-d)'>量力而行</strong>（，……）",
+   "examples": [
+    {
+     "zh": "此外，新生代农民工自己也要量力而行，选准适宜发展的地方安居乐业。",
+     "py": "Cǐwài, xīnshēngdài nóngmíngōng zìjǐ yě yào liànglì-érxíng, xuǎn zhǔn shìyí fāzhǎn de dìfang ānjū-lèyè.",
+     "vn": "Ngoài ra, bản thân lao động nhập cư thế hệ mới cũng phải liệu sức mà làm, chọn đúng nơi thích hợp để phát triển mà an cư lạc nghiệp."
+    },
+    {
+     "zh": "做任何事情之前都要客观评估自己的水平，量力而行才是。",
+     "py": "Zuò rènhé shìqing zhīqián dōu yào kèguān pínggū zìjǐ de shuǐpíng, liànglì-érxíng cái shì.",
+     "vn": "Làm bất cứ việc gì cũng phải đánh giá khách quan trình độ của mình, liệu sức mà làm mới phải."
+    },
+    {
+     "zh": "人们常说“生命在于运动”，但我认为，生命在于平衡，运动也要量力而行。",
+     "py": "Rénmen cháng shuō “shēngmìng zàiyú yùndòng”, dàn wǒ rènwéi, shēngmìng zàiyú pínghéng, yùndòng yě yào liànglì-érxíng.",
+     "vn": "Người ta thường nói “sống là phải vận động”, nhưng tôi cho rằng sống là ở sự cân bằng, vận động cũng phải liệu sức."
+    },
+    {
+     "zh": "买房是大事，不妨量力而行，别为了面子背上一身债。",
+     "py": "Mǎi fáng shì dàshì, bùfáng liànglì-érxíng, bié wèile miànzi bēishang yì shēn zhài.",
+     "vn": "Mua nhà là việc lớn, chi bằng cứ liệu sức mà làm, đừng vì sĩ diện mà gánh một thân nợ. (Ôn 不妨 — 顶石 Bài 2)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "你要量力而行这件事。",
+     "why": "量力而行 không mang tân ngữ.",
+     "right": "做这件事，你要量力而行。"
+    },
+    {
+     "wrong": "他很量力而行，从来不借钱。",
+     "why": "Thành ngữ không nhận 很; dùng 一向 / 总是 + 量力而行.",
+     "right": "他做事一向量力而行，从来不借钱。"
+    }
+   ]
+  },
+  {
+   "point": "安居乐业",
+   "explain": "成语 安居乐业 (ānjū-lèyè): 安 = yên ổn; 居 = chỗ ở; 乐 (lè) = vui, yêu thích; 业 = nghề nghiệp → “sống yên ổn, vui vẻ với công việc của mình”. Thường làm vị ngữ (人民安居乐业), tân ngữ của 让 / 使 / 能够 (让人民安居乐业), hoặc nói 在 + nơi + 安居乐业. Chủ ngữ thường là 人民, 百姓, 群众, 居民 — văn phong trang trọng, chính luận. Tiếng Việt có sẵn “an cư lạc nghiệp”. Chú ý: 乐 đọc lè, không đọc yuè.",
+   "rule": "S（人民 / 百姓）+ <strong style='color:var(--sky-d)'>安居乐业</strong>　·　让 / 使 + S + <strong style='color:var(--sky-d)'>安居乐业</strong>　·　在 + nơi + 安居乐业",
+   "examples": [
+    {
+     "zh": "此外，新生代农民工自己也要量力而行，选准适宜发展的地方安居乐业。",
+     "py": "Cǐwài, xīnshēngdài nóngmíngōng zìjǐ yě yào liànglì-érxíng, xuǎn zhǔn shìyí fāzhǎn de dìfang ānjū-lèyè.",
+     "vn": "Ngoài ra, bản thân lao động nhập cư thế hệ mới cũng phải liệu sức mà làm, chọn đúng nơi thích hợp để phát triển mà an cư lạc nghiệp."
+    },
+    {
+     "zh": "群众能够安居乐业，过上自由自在的生活，靠的是改革开放的政策和自己辛勤的劳动。",
+     "py": "Qúnzhòng nénggòu ānjū-lèyè, guòshang zìyóu-zìzài de shēnghuó, kào de shì gǎigé kāifàng de zhèngcè hé zìjǐ xīnqín de láodòng.",
+     "vn": "Quần chúng có thể an cư lạc nghiệp, sống cuộc đời tự do tự tại là nhờ chính sách cải cách mở cửa và sức lao động cần cù của chính mình."
+    },
+    {
+     "zh": "无论何时，让人民安居乐业都是政府的职责所在。",
+     "py": "Wúlùn hé shí, ràng rénmín ānjū-lèyè dōu shì zhèngfǔ de zhízé suǒzài.",
+     "vn": "Bất kể lúc nào, giúp nhân dân an cư lạc nghiệp đều là trách nhiệm của chính phủ."
+    },
+    {
+     "zh": "这座小城生活成本低，环境又好，可谓年轻人安居乐业的理想之地。",
+     "py": "Zhè zuò xiǎochéng shēnghuó chéngběn dī, huánjìng yòu hǎo, kěwèi niánqīngrén ānjū-lèyè de lǐxiǎng zhī dì.",
+     "vn": "Thành phố nhỏ này chi phí sinh hoạt thấp, môi trường lại tốt, có thể nói là nơi lý tưởng để người trẻ an cư lạc nghiệp. (Ôn 可谓 — 顶石 Bài 3)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "政府要安居乐业人民。",
+     "why": "安居乐业 không mang tân ngữ; dùng 让 / 使 + 人民 + 安居乐业.",
+     "right": "政府要让人民安居乐业。"
+    },
+    {
+     "wrong": "他在这个城市安居乐业了一个房子。",
+     "why": "Thành ngữ không mang tân ngữ; muốn nói mua nhà thì dùng câu khác.",
+     "right": "他在这个城市买了房子，安居乐业。"
+    }
+   ]
+  }
+ ]
+}

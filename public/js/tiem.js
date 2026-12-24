@@ -97,6 +97,9 @@
       if (!S.daNho[khoa]) { S.daNho[khoa] = 1; t[0] = Math.min(T.KMAX, t[0] + 1); }
       if (G.ca && G.ca.dung.indexOf(ma) < 0) G.ca.dung.push(ma);
     } else { t[0] = Math.max(0, t[0] - 1); t[2]++; if (G.ca && G.ca.sai.indexOf(ma) < 0) G.ca.sai.push(ma); }
+    // Lich on cua trang chu (nho-tu.js): tu nay da co trong lich on thi sai lui hop / dung len hop nhu cac tro khac
+    var h = T.THEO[ma];
+    if (h && window.NhoTu) { try { NhoTu.ghi({ zh: h.zh, py: h.py, vn: h.vn }, !!dung); } catch (e) { /* bo qua */ } }
   }
   function khoaMay() { var a = auth(); return 'hyv_tiem' + (a ? '_' + ((a.user && a.user.id) || 'tk') : ''); }
   function luuMay() { ghi1(khoaMay(), JSON.stringify({ d: G, lan: S.lan, ban: S.ban })); }
@@ -195,6 +198,7 @@
   function daGap() { return T.H.filter(function (h) { return G.tu[h.ma]; }); }
   function sang() {
     gio('sang'); G.pha = 'sang';
+    if (window.NhoTu) NhoTu.batDauVan();
     if (!G.ca) G.ca = caMoi();
     var n = (Object.keys(G.tu).length ? [0, 3, 4, 6] : [0, 4, 5, 6])[G.cap];
     var dsMoi = choMo().slice(0, n);

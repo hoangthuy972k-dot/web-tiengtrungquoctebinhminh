@@ -31,6 +31,7 @@ body.tt {
   -webkit-tap-highlight-color: transparent;
 }
 body.tt-mo { overflow: hidden; }
+body.tt-mo .hw-fab-stack { display: none; } /* dang tu luyen / do kiep: nut Tro giup + Len dau trang khong de len nut Cau tiep */
 [lang="zh"] { font-family: 'Noto Serif SC', 'Be Vietnam Pro', serif; }
 button { font: inherit; color: inherit; cursor: pointer; }
 button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid #1e88e5; outline-offset: 2px; }
@@ -121,6 +122,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visib
 .tt-buoc li { margin-bottom: 6px; }
 
 /* ---------- tang kinh cac: sach cong phap ---------- */
+.tt-cap { max-width: 100%; } /* nhan la phan tu flex: khong cho rong theo chu dai nhat cua o chon (320px tran ra ngoai the) */
 .tt-cap select {
   font: inherit; font-weight: 700; font-size: 15px; color: var(--chu); min-height: 44px; max-width: 100%;
   padding: 8px 12px; background: #fff; border: 3px solid var(--vien); border-radius: 14px; box-shadow: var(--bong-nho);

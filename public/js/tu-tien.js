@@ -390,6 +390,7 @@
       S.dang = false;
       S.lt = { id: l.id, u: u, cau: l.cau, i: 0, dung: 0, on: l.on, cp: l.cp, tangDau: l.cp.tang, vmDau: l.cp.vm, vienMan: false, chuoi: 0 };
       if (window.SaoGame) window.SaoGame.batDauVan();
+      if (window.NhoTu) window.NhoTu.batDauVan();
       $('#ttLuyenTen').innerHTML = 'Quyển ' + esc(l.cp.so) + ' · <span lang="zh">' + esc(l.cp.zh || l.cp.ten) + '</span>';
       capNhatCp(l.cp);
       $('#ttLuyen').hidden = false;
@@ -405,6 +406,8 @@
       goi('/api/tu-tien/tra-loi', Object.assign({ id: lt.id, i: lt.i }, b)).then(function (kq) {
         if (kq.dung) { lt.dung++; lt.chuoi++; tieng('dung', { chuoi: lt.chuoi }); if (window.SaoGame) window.SaoGame.dung(); }
         else { lt.chuoi = 0; tieng('sai'); if (window.SaoGame) window.SaoGame.sai(); }
+        // tu vung sai -> lich on cua trang chu (nho-tu.js); cong phap = bai em da hoc nen duoc them tu moi vao lich
+        if (kq.tu && window.NhoTu) { try { window.NhoTu.ghi({ zh: kq.tu.zh, py: kq.tu.py || '', vn: kq.tu.nghia, url: lt.u, on: 1 }, !!kq.dung); } catch (e) { /* bo qua */ } }
         lt.cp = kq.cp || lt.cp;
         Object.assign(S.du, { cg: kq.cg, vm: kq.vm, tiemNang: kq.tiemNang, tuVi: kq.tuVi, sau: kq.sau, duocKiep: kq.duocKiep, duDiem: kq.duDiem, nghi: kq.nghi });
         capNhatCp(lt.cp);
@@ -487,6 +490,7 @@
         S.dang = false;
         S.kp = { id: k.id, cau: k.cau, i: 0, sai: 0, mang: k.mang, den: k.den, hen: null, xong: false };
         S.du.nghi = true; S.du.duocKiep = false;
+        if (window.NhoTu) window.NhoTu.batDauVan();
         tieng('kiepbd');
         if (S.tieng && window.TTAm) window.TTAm.gioBat();
         veMang();
@@ -512,6 +516,7 @@
       dungGio();
       goi('/api/tu-tien/kiep/tra-loi', Object.assign({ id: kp.id, i: kp.i }, b)).then(function (kq) {
         kp.sai = kq.sai;
+        if (kq.tu && window.NhoTu) { try { window.NhoTu.ghi({ zh: kq.tu.zh, py: kq.tu.py || '', vn: kq.tu.nghia }, !!kq.dung); } catch (e) { /* bo qua */ } }
         void canh.offsetWidth;
         canh.classList.add(kq.dung ? 'is-chan' : 'is-trung');
         tieng('set');

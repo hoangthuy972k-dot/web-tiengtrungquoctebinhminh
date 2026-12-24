@@ -115,7 +115,7 @@ module.exports = function (app, d) {
       const zh = String(v.zh || '').trim(), nghia = ngan(v.vn);
       if (!zh || !nghia || co[zh]) return;
       co[zh] = 1;
-      ds.push({ zh, nghia, pos: v.pos || '' });
+      ds.push({ zh, nghia, py: v.py || '', pos: v.pos || '' });
     });
     tuCache.set(url, ds);
     return ds;
@@ -123,6 +123,11 @@ module.exports = function (app, d) {
 
   /* ---------------- kho cau ngu phap 1 bai (public/js/lop-<cap>.js, giu toi da 4 cap trong bo nho) ---------------- */
   const khoCap = new Map(); // lv -> Map(url -> [{ h, c, p, goi, co }])
+  // Bo pinyin khoi de bai (giong /game — tro-nha-cau.js): cau co dap an / chu Han kem pinyin thi bo ca cau,
+  // ngu canh / goi y con pinyin thi xoa phan pinyin. Loi giai (why) hien sau khi tra loi nen giu nguyen.
+  const PY_RIENG = /[āǎēěīǐōǒūǔǖǘǚǜĀǍĒĚĪǏŌǑŪǓ]/;
+  const TU_PY = /[A-Za-zÀ-ỹāǎēěīǐōǒūǔǖǘǚǜü']*[āǎēěīǐōǒūǔǖǘǚǜĀǍĒĚĪǏŌǑŪǓ][A-Za-zÀ-ỹāǎēěīǐōǒūǔǖǘǚǜü']*/g;
+  const boPy = (s) => (!s || !PY_RIENG.test(s) ? String(s || '') : String(s).replace(TU_PY, '').replace(/[（(]\s*[,·\-–—\s]*[)）]/g, '').replace(/\s{2,}/g, ' ').trim());
   function doiBai(bai) {
     const out = [], daCo = {};
     const them = (h, c, p, goi, coDinh) => {
@@ -135,25 +140,27 @@ module.exports = function (app, d) {
       const opts = (Array.isArray(q.options) ? q.options : []).map((o) => String(o));
       const dung = Number(q.answer);
       if (opts.length < 2 || !opts[dung]) return;
+      if (PY_RIENG.test(opts.join(' ') + ' ' + (q.pre || '') + ' ' + (q.post || ''))) return;
       const zh = q.noBlank ? String(q.pre || '') : String(q.pre || '') + '____' + String(q.post || '');
       // ngu canh chi nhac lai lenh ("Chọn từ đúng điền vào chỗ trống.") thi bo
-      let ctx = String(q.context || q.hint || '');
-      if (/^Chọn (từ|đáp án|câu)/i.test(ctx)) ctx = String(q.context && q.hint ? q.hint : '');
+      let ctx = boPy(q.context || q.hint || '');
+      if (/^Chọn (từ|đáp án|câu)/i.test(ctx)) ctx = boPy(q.context && q.hint ? q.hint : '');
       them(bam('m|' + zh + '|' + opts[dung]),
         CauHoi.chuan({ lenh: q.noBlank ? 'Chọn đáp án đúng' : 'Chọn từ điền vào chỗ trống', zh, ctx, why: gonLoi(q.why), opts, dung }),
-        q.point, q.context && q.hint && ctx !== String(q.hint) ? String(q.hint).slice(0, 140) : '');
+        q.point, q.context && q.hint && ctx !== boPy(q.hint) ? boPy(q.hint).slice(0, 140) : '');
     });
     (bai.sorts || []).forEach((q) => {
       if (!q || !Array.isArray(q.words) || !q.answer) return;
-      const c = CauHoi.chuan({ k: 'xep', lenh: 'Xếp các từ thành câu đúng', ctx: q.context, why: gonLoi(q.why), tu: q.words, dap: q.answer });
+      if (PY_RIENG.test(q.words.join('') + q.answer)) return;
+      const c = CauHoi.chuan({ k: 'xep', lenh: 'Xếp các từ thành câu đúng', ctx: boPy(q.context), why: gonLoi(q.why), tu: q.words, dap: q.answer });
       if (!c || c.tu.length < 3) return;
       them(bam('x|' + q.answer), c, q.point, '');
     });
     (bai.judges || []).forEach((q) => {
-      if (!q || !q.sentence) return;
+      if (!q || !q.sentence || PY_RIENG.test(q.sentence)) return;
       const why = gonLoi((q.isCorrect ? '' : (q.fix ? 'Câu đúng: ' + q.fix + ' — ' : '')) + String(q.why || ''));
       them(bam('j|' + q.sentence),
-        CauHoi.chuan({ lenh: 'Câu này đúng hay sai ngữ pháp?', zh: q.sentence, ctx: q.note, why, opts: ['Đúng', 'Sai'], dung: q.isCorrect ? 0 : 1 }),
+        CauHoi.chuan({ lenh: 'Câu này đúng hay sai ngữ pháp?', zh: q.sentence, ctx: boPy(q.note), why, opts: ['Đúng', 'Sai'], dung: q.isCorrect ? 0 : 1 }),
         q.point, '', true);
     });
     return out;
@@ -324,7 +331,7 @@ module.exports = function (app, d) {
       lenh: huong ? 'Chữ Hán nào có nghĩa này?' : 'Từ này nghĩa là gì?',
       zh: huong ? '' : v.zh, ctx: huong ? v.nghia : '', opts, dung: opts.indexOf(dapAn),
     });
-    return c ? { loai: 'tu', hg: huong, zh: v.zh, nghia: v.nghia, u: url, c } : null;
+    return c ? { loai: 'tu', hg: huong, zh: v.zh, nghia: v.nghia, py: v.py || '', u: url, c } : null;
   }
   // 1 ban cua cau ngu phap: tron dap an / tron tu (khong trung thu tu dung)
   function cauNP(q, url) {
@@ -470,7 +477,7 @@ module.exports = function (app, d) {
     });
     res.json(Object.assign({
       dung: kq.dung, dap: CauHoi.dapAn(q.c), why: q.c.why || '',
-      tu: q.loai === 'tu' ? { zh: q.zh, nghia: q.nghia } : null, xong: het,
+      tu: q.loai === 'tu' ? { zh: q.zh, nghia: q.nghia, py: q.py || '' } : null, xong: het,
     }, out));
   }));
 
@@ -533,7 +540,7 @@ module.exports = function (app, d) {
     let ket = '';
     if (p.sai >= MANG_KIEP) ket = 'bai';
     else if (p.vt >= p.cau.length) ket = 'qua';
-    const out = { dung, quaGio: !dung && (quaGio || !!req.body?.het), dap: CauHoi.dapAn(q.c), why: q.c.why || '', tu: q.loai === 'tu' ? { zh: q.zh, nghia: q.nghia } : null, sai: p.sai, con: MANG_KIEP - p.sai, ket };
+    const out = { dung, quaGio: !dung && (quaGio || !!req.body?.het), dap: CauHoi.dapAn(q.c), why: q.c.why || '', tu: q.loai === 'tu' ? { zh: q.zh, nghia: q.nghia, py: q.py || '' } : null, sai: p.sai, con: MANG_KIEP - p.sai, ket };
     if (ket) {
       phien.delete(uid);
       const them = await tuanTu(uid, async () => {

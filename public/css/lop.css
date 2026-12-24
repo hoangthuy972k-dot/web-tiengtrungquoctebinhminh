@@ -2572,3 +2572,9 @@ a.lop-test-card { text-decoration: none; }
 @media (max-height: 740px) and (min-width: 900px) {
   .lop-stage { zoom: .8; }
 }
+
+/* Dang choi tro tren bang: o nho Dong ho / Rong (goc duoi) khong de len bang diem to o day man;
+   khi ca hai cung mo thi Rong sang goc trai, khong chong len Dong ho va nut Cau tiep */
+body.lop-playing .dh-mini { bottom: 96px; }
+body.lop-playing .rg.is-nho.is-goc-br, body.lop-playing .rg.is-nho.is-goc-bl { bottom: 96px; }
+body.lop-playing:has(> .dh-mini:not([hidden])) .rg.is-nho.is-goc-br { right: auto; left: 12px; }

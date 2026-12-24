@@ -595,7 +595,8 @@
       }
 
       if (ai && ai.baiSua) {
-        h += '<div class="lv-card"><div class="lv-label">Bài của em sau khi sửa <span class="lv-legend"><del>bỏ</del> <ins>thêm</ins></span></div>' +
+        h += '<div class="lv-card"><div class="lv-label">✍️ Bản sửa giữ ý của em <span class="lv-legend"><del>bỏ</del> <ins>thêm</ins></span></div>' +
+          '<p class="lv-sua-y">Giữ nguyên ý và cách nói của em, chỉ sửa chỗ sai — em so từng chỗ đỏ / xanh rồi chép lại bản sạch một lần nhé.</p>' +
           '<div class="lv-bai lv-zh lv-diff">' + soSanh(kq.bai, ai.baiSua) + '</div>' +
           '<details class="lv-sub"><summary>Xem bản sạch</summary><div class="lv-bai lv-zh">' + esc(ai.baiSua) + '</div></details></div>';
       }

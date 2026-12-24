@@ -3,6 +3,7 @@
      lời dặn, bài tập: học trên web · SBT online (máy chấm) · SBT giấy + phiếu đáp án (máy chấm theo wbData, cô xem ảnh)
      · chép chữ Hán (cô chấm ảnh) · nộp ảnh khác (cô chấm) · đề ôn theo bài khóa (admin-de-on.js, máy soạn và chấm).
    - "Chấm bài": hàng chờ chấm của lớp — xem ảnh (bấm phóng to, xoay), điểm 0–10, nhận xét nhanh, yêu cầu làm lại.
+     Nút "📚 Nhận xét mẫu" (admin-mau-nx.js): chèn mẫu lỗi điển hình (vì sao sai · cách sửa · ví dụ đúng), cô thêm / sửa mẫu riêng.
    - Bảng theo dõi từng buổi: học sinh × bài tập.
    admin.js không biết tab này: theo dõi class "active" của nút tab data-tab="kh" (giống admin-bao-cao-tuan.js). */
 (function () {
@@ -444,8 +445,9 @@
         '<div class="kh-a-diem"><span>Điểm:</span>' + [10, 9, 8, 7, 6, 5].map(function (n) {
           return '<button type="button" class="kh-a-dnut' + (Number(diem) === n ? ' is-chon' : '') + '" data-d="' + n + '">' + n + '</button>';
         }).join('') + '<input type="number" min="0" max="10" step="0.5" class="kh-a-dso" value="' + esc(diem) + '" aria-label="Điểm 0–10"></div>' +
-        '<div class="kh-a-nhanh">' + NHAN_XET.map(function (t) { return '<button type="button" class="kh-a-chip" data-nx="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div>' +
-        '<textarea class="kh-a-nx" rows="2" maxlength="500" placeholder="Nhận xét cho em (em sẽ đọc được)">' + esc(nx) + '</textarea>' +
+        '<div class="kh-a-nhanh"><button type="button" class="kh-a-chip kh-a-maunut" data-maunx title="Mẫu lỗi điển hình: vì sao sai, cách sửa, ví dụ đúng">📚 Nhận xét mẫu</button>' +
+          NHAN_XET.map(function (t) { return '<button type="button" class="kh-a-chip" data-nx="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div>' +
+        '<textarea class="kh-a-nx" rows="' + (nx.length > 160 ? 6 : 2) + '" maxlength="1500" placeholder="Nhận xét cho em (em sẽ đọc được)">' + esc(nx) + '</textarea>' +
         '<div class="kh-a-luu"><button type="button" class="btn btn-primary" data-luucham="' + esc(k) + '">' + (x.tuDong ? '✓ Xác nhận / sửa điểm' : '✓ Lưu điểm') + '</button>' +
         '<button type="button" class="btn btn-outline" data-lamlai="' + esc(k) + '">↺ Yêu cầu làm lại</button>' +
         (trongModal ? '<button type="button" class="btn btn-outline" data-dongmodal="1">Đóng</button>' : '') +

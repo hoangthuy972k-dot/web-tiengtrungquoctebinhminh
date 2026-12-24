@@ -136,3 +136,30 @@ button.kh-a-chip:hover { border-color: var(--color-red-500); }
 .tb-a-bang th, .tb-a-bang td { padding: 6px 12px; border-bottom: 1px solid rgba(0, 0, 0, .1); text-align: left; }
 .tb-a-thu { padding: 8px 12px; border-radius: 10px; background: rgba(46, 125, 50, .1); max-width: 720px; }
 .tb-a-nutthu { padding: 4px 10px; font-size: .85rem; }
+
+/* ─── 📚 Nhận xét mẫu (admin-mau-nx.js, 2026-12-24) ─── */
+.kh-a-chip.kh-a-maunut { background: var(--color-gold-50); border-color: var(--color-gold-500); font-weight: 600; }
+.mnx-modal { position: fixed; inset: 0; z-index: 80; background: rgba(20, 16, 28, .5); display: flex; align-items: flex-start; justify-content: center; padding: 24px 12px; overflow: auto; }
+.mnx-hop { width: min(760px, 100%); background: var(--bg-primary, #fff); border-radius: 16px; padding: 16px 18px 20px; box-shadow: 0 18px 50px rgba(0, 0, 0, .25); }
+.mnx-tieu { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mnx-tieu h3 { margin: 0; font-size: 1.15rem; }
+.mnx-dachen { margin: 6px 0 10px; font-size: .88rem; }
+.mnx-cong { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.mnx-cong input[type="search"] { flex: 1 1 220px; min-height: 40px; padding: 6px 12px; border: 1px solid var(--color-gray-200); border-radius: 10px; font: inherit; }
+.mnx-nhom { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.mnx-ds { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.mnx-muc { border: 1px solid var(--color-gray-200); border-radius: 12px; padding: 10px 12px; background: var(--color-gray-50); }
+.mnx-muc.is-chen { border-color: var(--color-gold-500); background: var(--color-gold-50); }
+.mnx-dau { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.mnx-nhan { font-size: .78rem; color: var(--fg-gray-600); }
+.mnx-nd { margin: 6px 0 8px; font-size: .9rem; line-height: 1.55; white-space: pre-wrap; }
+.mnx-nut-hang { display: flex; flex-wrap: wrap; gap: 6px; }
+.mnx-nut-hang .btn { min-height: 36px; padding: 4px 12px; font-size: .88rem; }
+.mnx-form { display: grid; gap: 10px; }
+.mnx-form h4 { margin: 4px 0 0; }
+.mnx-form label { display: grid; gap: 4px; font-weight: 600; font-size: .9rem; }
+.mnx-form small { font-weight: 400; color: var(--fg-gray-600); }
+.mnx-form input, .mnx-form select, .mnx-form textarea { font: inherit; font-weight: 400; padding: 6px 10px; border: 1px solid var(--color-gray-200); border-radius: 10px; width: 100%; }
+.mnx-loi { color: var(--color-red-500); font-weight: 600; margin: 0 0 8px; }
+.mnx-an { margin: 10px 0 0; }
+.mnx-trong { margin: 12px 0; }

@@ -417,3 +417,6 @@ html.ho-tro-toi[data-theme="dark"] {
 
 /* Bai tap SGK: tranh cua sach (看图，用词语造句) */
 .sk-anh { display: block; width: 100%; max-width: 320px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; margin: 4px 0 8px; box-shadow: 0 2px 8px rgba(43, 29, 58, 0.15); }
+
+/* Bản sửa giữ ý (2026-12-24) */
+.lv-sua-y { margin: -2px 0 10px; font-size: .86rem; color: var(--lv-mid); }

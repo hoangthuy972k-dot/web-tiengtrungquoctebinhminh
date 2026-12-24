@@ -1,0 +1,5079 @@
+[
+ {
+  "so": "1",
+  "ten": "「乍一看……」",
+  "tenVn": "",
+  "cauTruc": [
+   "乍一看，A，（但／其实／仔细一看）B — thoạt nhìn thì A, (nhưng thực ra) B",
+   "S 乍一看 + 像……／简直无异于…… — S thoạt nhìn giống hệt …"
+  ],
+  "giaiThich": "Sách giảng: 第一眼看上去，猛然一看，没有“仔细观察”的意思 — “nhìn thoáng qua lần đầu, bất chợt nhìn qua”, KHÔNG có nghĩa “quan sát kỹ”. 乍 (zhà) = vừa mới, thoạt đầu. 乍一看 nêu ẤN TƯỢNG BAN ĐẦU, và rất thường được nối tiếp bằng một vế đảo ngược: 但／可／其实／仔细一看／实际上…… (thoạt nhìn thì thế này, nhưng thực ra thế kia). Có thể đứng đầu câu (乍一看，……) hoặc sau chủ ngữ (他乍一看……). Cùng họ: 乍一听 (thoạt nghe), 乍看之下 (văn viết). Tiếng Việt: “thoạt nhìn”, “mới nhìn qua”, “nhìn qua thì”. Phân biệt: 一看 (hễ nhìn là…, không nhấn “lần đầu”), 仔细一看 (nhìn kỹ lại thì — thường là vế đối lập với 乍一看).",
+  "viDu": [
+   {
+    "zh": "一字排开的大爷大妈，坐在小板凳上，每人面前的空地上摆一张纸片，整整齐齐，井然有序，乍一看简直无异于一场大型的展销会。",
+    "py": "Yízì páikāi de dàye dàmā, zuò zài xiǎo bǎndèng shàng, měi rén miànqián de kòng dì shang bǎi yì zhāng zhǐpiàn, zhěngzhěng-qíqí, jǐngrán yǒuxù, zhà yí kàn jiǎnzhí wúyìyú yì chǎng dàxíng de zhǎnxiāohuì.",
+    "vn": "Các ông các bà ngồi thành một hàng dài trên những chiếc ghế đẩu nhỏ, trên khoảng đất trống trước mặt mỗi người đặt một tờ giấy, ngay ngắn chỉnh tề, trật tự đâu ra đấy — thoạt nhìn chẳng khác gì một hội chợ triển lãm bán hàng quy mô lớn."
+   },
+   {
+    "zh": "他戴着一副银丝边圆眼镜，乍一看有一种儒雅的风度。",
+    "py": "Tā dài zhe yí fù yínsībiān yuán yǎnjìng, zhà yí kàn yǒu yì zhǒng rúyǎ de fēngdù.",
+    "vn": "Anh ấy đeo một cặp kính tròn gọng bạc, thoạt nhìn có phong thái nho nhã."
+   },
+   {
+    "zh": "乍一看，异国恋和跨国婚姻像童话般美好，但它们往往根植于浪漫的想象。",
+    "py": "Zhà yí kàn, yìguóliàn hé kuàguó hūnyīn xiàng tónghuà bān měihǎo, dàn tāmen wǎngwǎng gēnzhí yú làngmàn de xiǎngxiàng.",
+    "vn": "Thoạt nhìn, yêu xa khác quốc gia và hôn nhân xuyên quốc gia đẹp như cổ tích, nhưng chúng thường bắt rễ từ những tưởng tượng lãng mạn."
+   },
+   {
+    "zh": "这道题乍一看并不难，可越往下做越觉得复杂。",
+    "py": "Zhè dào tí zhà yí kàn bìng bù nán, kě yuè wǎng xià zuò yuè juéde fùzá.",
+    "vn": "Bài này thoạt nhìn chẳng khó gì, nhưng càng làm càng thấy phức tạp. (Ôn 并不 — 顶石 Bài 1 并非 / phủ định nhấn mạnh)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "我乍一看了这本书，觉得写得很仔细。",
+    "why": "乍一看 chỉ là cái nhìn thoáng qua, không đi với 了 sau 看 và mâu thuẫn với đánh giá “rất tỉ mỉ” cần đọc kỹ.",
+    "dung": "我仔细看了这本书，觉得写得很仔细。"
+   },
+   {
+    "sai": "乍一看，我研究了三个月才发现问题。",
+    "why": "“Nghiên cứu ba tháng” là quan sát kỹ — trái hẳn nghĩa của 乍一看 (nhìn thoáng qua).",
+    "dung": "仔细研究了三个月，我才发现问题。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "这两张照片",
+       "一模一样，仔细对比才发现有三处不同。"
+      ],
+      "dap": [
+       [
+        "乍一看"
+       ]
+      ],
+      "chon": [
+       "乍一看",
+       "索性",
+       "一时间"
+      ],
+      "goiY": "Hai tấm ảnh này thoạt nhìn giống hệt nhau, so kỹ mới thấy có ba chỗ khác.",
+      "giai": "乍一看……，仔细……才发现…… — cái nhìn đầu tiên đối lập với quan sát kỹ."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "",
+       "，这家小饭馆很不起眼，可菜的味道却是一流的。"
+      ],
+      "dap": [
+       [
+        "乍一看"
+       ]
+      ],
+      "chon": [
+       "乍一看",
+       "眼见着",
+       "无非"
+      ],
+      "goiY": "Thoạt nhìn, quán cơm nhỏ này chẳng có gì nổi bật, nhưng món ăn thì hạng nhất.",
+      "giai": "乍一看 đứng đầu câu, vế sau dùng 可……却…… để lật ngược."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这个计划",
+       "很完美，其实有不少漏洞。"
+      ],
+      "dap": [
+       [
+        "乍一听",
+        "乍一看"
+       ]
+      ],
+      "chon": [
+       "乍一听",
+       "不由得",
+       "索性"
+      ],
+      "goiY": "Kế hoạch này thoạt nghe rất hoàn hảo, thật ra có không ít lỗ hổng.",
+      "giai": "Kế hoạch được “nghe” trình bày → 乍一听 hay nhất; 乍一看 cũng chấp nhận được."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "他",
+       "有些严肃，相处久了才知道他其实很幽默。"
+      ],
+      "dap": [
+       [
+        "乍一看"
+       ]
+      ],
+      "chon": [
+       "乍一看",
+       "一时间",
+       "实属"
+      ],
+      "goiY": "Anh ấy thoạt nhìn hơi nghiêm, tiếp xúc lâu mới biết thật ra rất hài hước.",
+      "giai": "Chủ ngữ + 乍一看 + nhận xét; vế sau 相处久了才知道 đối lập."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "乍一看",
+       "这件衣服",
+       "很普通",
+       "质量却非常好"
+      ],
+      "dap": [
+       "这件衣服乍一看很普通，质量却非常好。"
+      ],
+      "goiY": "Chiếc áo này thoạt nhìn rất bình thường, nhưng chất lượng lại rất tốt.",
+      "giai": "Chủ ngữ + 乍一看 + ấn tượng ban đầu, vế sau dùng 却 lật ngược."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "我乍一看了半天，终于看明白了这张图。",
+      "dung": false,
+      "sua": "我仔细看了半天，终于看明白了这张图。",
+      "giai": "“Xem cả buổi” là xem kỹ, không phải 乍一看 (thoáng qua); 乍一看 cũng không chen 了 vào."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "乍一看，这只是一个普通的小镇，但它有一千多年的历史。",
+      "dung": true,
+      "giai": "Ấn tượng ban đầu (普通) đối lập với sự thật (一千多年的历史) — dùng đúng."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "＿＿＿，其实他是一位非常有名的画家。",
+      "goiY": "Dùng 乍一看 tả vẻ bề ngoài bình thường",
+      "mau": "乍一看，这位穿着旧外套的老人跟普通的退休工人没什么两样，其实他是一位非常有名的画家。",
+      "can": [
+       [
+        "乍一看"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "这个城市乍一看＿＿＿，可是住久了你就会爱上它。",
+      "goiY": "Nêu ấn tượng ban đầu không tốt",
+      "mau": "这个城市乍一看又吵又乱，可是住久了你就会爱上它。",
+      "can": [
+       [
+        "乍一看"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Nhìn qua thì bài văn này viết rất hay, nhưng đọc kỹ sẽ thấy nhiều đoạn chép trên mạng.",
+      "dap": [
+       "这篇文章乍一看写得很好，但仔细一读就会发现很多段落是从网上抄的。",
+       "乍一看，这篇文章写得很好，可仔细一读就会发现很多段落是从网上抄来的。"
+      ],
+      "py": "Zhè piān wénzhāng zhà yí kàn xiě de hěn hǎo, dàn zǐxì yì dú jiù huì fāxiàn hěn duō duànluò shì cóng wǎng shang chāo de.",
+      "goiY": "Dịch sang tiếng Trung, dùng 乍一看 ……，但仔细…….",
+      "giai": "“Nhìn qua thì” = 乍一看; “đọc kỹ sẽ thấy” = 仔细一读就会发现 — đúng cặp đối lập 乍一看 / 仔细."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "2",
+  "ten": "「无非（是）……」",
+  "tenVn": "",
+  "cauTruc": [
+   "……无非 + VP（罢了／而已）— … chẳng qua chỉ … (mà thôi)",
+   "……无非是 + N／mệnh đề — … không ngoài …, chỉ là …"
+  ],
+  "giaiThich": "Phó từ, sách giảng: 只；不过；不外乎 — “chỉ, chẳng qua là, không ngoài”. ĐÃ HỌC ở 顶石 Bài 3 (无非是想利用各地的分数差……); bài này giữ đúng thứ tự sách để ôn lại và mở rộng. Điểm cốt lõi: 无非 giới hạn phạm vi và làm NHẸ sự việc đi — “chẳng có gì khác ngoài…, chỉ đến thế thôi”, thường kèm sắc thái coi nhẹ hoặc nhìn thấu. Vị trí: trước động từ / cụm động từ (无非列了几行个人介绍, 无非想要明白些道理) hoặc 无非是 + danh từ / mệnh đề. Hay đi kèm 罢了／而已 ở cuối câu để nhấn “chỉ vậy thôi”. Khác 只: 只 trung tính; 无非 mang giọng nhận xét, tổng kết, văn viết hơn. Bài này dùng 无非 để chế giễu: hồ sơ tìm bạn đời chẳng qua chỉ vài dòng giới thiệu, cái được tô đậm là hộ khẩu, thu nhập, nhà cửa.",
+  "viDu": [
+   {
+    "zh": "那地上一字排开的纸片便是征婚简历，无非列了几行个人介绍。",
+    "py": "Nà dì shang yízì páikāi de zhǐpiàn biàn shì zhēnghūn jiǎnlì, wúfēi liè le jǐ háng gèrén jièshào.",
+    "vn": "Những tờ giấy xếp thành hàng dưới đất chính là hồ sơ tìm bạn đời, chẳng qua chỉ ghi vài dòng giới thiệu bản thân."
+   },
+   {
+    "zh": "我们活在世上，无非想要明白些道理，遇到些有趣的事。",
+    "py": "Wǒmen huó zài shì shàng, wúfēi xiǎng yào míngbai xiē dàolǐ, yùdào xiē yǒuqù de shì.",
+    "vn": "Chúng ta sống trên đời, chẳng qua là muốn hiểu được đôi điều, gặp được vài chuyện thú vị."
+   },
+   {
+    "zh": "人生在世无非是让别人笑笑，偶尔笑笑别人。",
+    "py": "Rénshēng zài shì wúfēi shì ràng biérén xiàoxiao, ǒu'ěr xiàoxiao biérén.",
+    "vn": "Đời người chẳng qua là để người khác cười mình một chút, thỉnh thoảng mình cười người khác một chút."
+   },
+   {
+    "zh": "父母催婚，无非是担心我们老了没人照顾罢了。",
+    "py": "Fùmǔ cuīhūn, wúfēi shì dānxīn wǒmen lǎo le méi rén zhàogu bàle.",
+    "vn": "Bố mẹ giục cưới, chẳng qua là lo chúng ta về già không có ai chăm sóc mà thôi. (Ôn 无非 — 顶石 Bài 3)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他无非是一个很伟大的科学家。",
+    "why": "无非 làm nhẹ, coi thường; không đi với lời khen trọng như 伟大. Muốn khen dùng 可谓是 (顶石 Bài 3).",
+    "dung": "他可谓是一位很伟大的科学家。"
+   },
+   {
+    "sai": "无非他想多赚点儿钱。",
+    "why": "无非 là phó từ, đứng SAU chủ ngữ, không đứng trước chủ ngữ.",
+    "dung": "他无非是想多赚点儿钱。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "他天天加班，",
+       "是想早点儿把房贷还清。"
+      ],
+      "dap": [
+       [
+        "无非"
+       ]
+      ],
+      "chon": [
+       "无非",
+       "乍一看",
+       "一时间"
+      ],
+      "goiY": "Anh ấy ngày nào cũng tăng ca, chẳng qua là muốn sớm trả hết tiền vay mua nhà.",
+      "giai": "无非 + 是想…… = chẳng qua là muốn …."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "所谓“成功学”，",
+       "是换个说法让你买课罢了。"
+      ],
+      "dap": [
+       [
+        "无非"
+       ]
+      ],
+      "chon": [
+       "无非",
+       "索性",
+       "不由得"
+      ],
+      "goiY": "Cái gọi là “thành công học”, chẳng qua là đổi cách nói để bạn mua khoá học mà thôi.",
+      "giai": "无非……罢了 — hô ứng làm nhẹ."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "周末在家",
+       "就是看看书、做做饭，没什么特别的。"
+      ],
+      "dap": [
+       [
+        "无非",
+        "也"
+       ]
+      ],
+      "chon": [
+       "无非",
+       "实则",
+       "一时间"
+      ],
+      "goiY": "Cuối tuần ở nhà chẳng qua là đọc sách, nấu cơm, chẳng có gì đặc biệt.",
+      "giai": "无非就是 + liệt kê những việc bình thường."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "他说这些好听的话，",
+       "想让你帮他个忙。"
+      ],
+      "dap": [
+       [
+        "无非"
+       ]
+      ],
+      "chon": [
+       "无非",
+       "眼见",
+       "乍一看"
+      ],
+      "goiY": "Anh ta nói mấy lời ngọt ngào đó chẳng qua là muốn bạn giúp anh ta một việc.",
+      "giai": "无非 + 想 = chẳng qua là muốn (nhìn thấu ý đồ)."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "无非是",
+       "他们",
+       "争吵",
+       "为了钱"
+      ],
+      "dap": [
+       "他们争吵无非是为了钱。"
+      ],
+      "goiY": "Họ cãi nhau chẳng qua cũng chỉ vì tiền.",
+      "giai": "Chủ ngữ + V + 无非是 + 为了……."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "而已",
+       "我",
+       "提个建议",
+       "无非是"
+      ],
+      "dap": [
+       "我无非是提个建议而已。"
+      ],
+      "goiY": "Tôi chỉ là góp một ý kiến mà thôi.",
+      "giai": "无非是……而已: hô ứng đầu – cuối."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "她这次考了全国第一，无非是一个了不起的成绩。",
+      "dung": false,
+      "sua": "她这次考了全国第一，可谓是一个了不起的成绩。",
+      "giai": "无非 làm nhẹ sự việc, mâu thuẫn với lời khen 了不起."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "网上那些“三天学会汉语”的广告，＿＿＿。",
+      "goiY": "Dùng 无非（是）……罢了 nhìn thấu mục đích quảng cáo",
+      "mau": "网上那些“三天学会汉语”的广告，无非是想吸引人花钱报班罢了。",
+      "can": [
+       [
+        "无非"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "有人觉得旅行很复杂，其实＿＿＿。",
+      "goiY": "Dùng 无非 liệt kê vài việc đơn giản",
+      "mau": "有人觉得旅行很复杂，其实无非是订好车票、找好住处、带上一颗好奇心。",
+      "can": [
+       [
+        "无非"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Bố mẹ sắp xếp cho con đi xem mắt, chẳng qua là mong con sớm có một mái ấm mà thôi.",
+      "dap": [
+       "父母给孩子安排相亲，无非是希望孩子早点儿有个家罢了。",
+       "父母为孩子安排相亲，无非是希望孩子早日成家而已。"
+      ],
+      "py": "Fùmǔ gěi háizi ānpái xiāngqīn, wúfēi shì xīwàng háizi zǎodiǎnr yǒu gè jiā bàle.",
+      "goiY": "Dịch sang tiếng Trung, dùng 无非是……罢了／而已.",
+      "giai": "“Chẳng qua là … mà thôi” = 无非是……罢了／而已; “có một mái ấm” = 有个家 / 成家."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "3",
+  "ten": "「不由得……」",
+  "tenVn": "",
+  "cauTruc": [
+   "（tác nhân），S 不由得 + V／VP — (thấy…) S bất giác …",
+   "不由得 + 想起／感叹／笑了／落泪／紧张起来"
+  ],
+  "giaiThich": "Phó từ, sách giảng: 忍不住，不能自制（往往是下意识的）— “không kìm được, không tự chủ được, thường là phản ứng vô thức”. Tiếng Việt: “bất giác”, “bỗng”, “không khỏi”. Sau 不由得 là động từ / cụm động từ chỉ PHẢN ỨNG tự nhiên về cảm xúc, cơ thể: 笑, 一乐, 落泪, 想起, 紧张, 产生……热爱, 怦然心动. Thường có vế trước nêu tác nhân (看着……／听到……／想到……), vế sau là phản ứng. 不由得 có thể đứng trước chủ ngữ (不由得他不信 = khiến anh ta không thể không tin) nhưng cách này ít gặp; bài học tập trung dạng S + 不由得 + V. Gần nghĩa: 不禁 (văn viết hơn), 忍不住 (khẩu ngữ, có thể đứng trước 了: 忍不住了). Không dùng cho hành động có chủ ý, có kế hoạch (不由得去买房 sai).",
+  "viDu": [
+   {
+    "zh": "我不由得冲旁边的大爷一乐，这一乐可不要紧，大爷来了精神：“姑娘，怎么样，我儿子条件还可以吧？”",
+    "py": "Wǒ bùyóude chòng pángbiān de dàye yí lè, zhè yí lè kě bú yàojǐn, dàye lái le jīngshen: “gūniang, zěnmeyàng, wǒ érzi tiáojiàn hái kěyǐ ba?”",
+    "vn": "Tôi bất giác bật cười với ông cụ bên cạnh — cười một cái thôi mà thành chuyện, ông cụ phấn chấn hẳn lên: “Cô gái, thế nào, điều kiện con trai tôi cũng được đấy chứ?”"
+   },
+   {
+    "zh": "沐浴在春风里，我们感受着万物复苏的清新气息，心中不由得产生了对生命至诚的热爱。",
+    "py": "Mùyù zài chūnfēng lǐ, wǒmen gǎnshòu zhe wànwù fùsū de qīngxīn qìxī, xīnzhōng bùyóude chǎnshēng le duì shēngmìng zhìchéng de rè'ài.",
+    "vn": "Đắm mình trong gió xuân, cảm nhận hơi thở trong lành của vạn vật hồi sinh, trong lòng chúng tôi bất giác dâng lên tình yêu chân thành nhất với sự sống."
+   },
+   {
+    "zh": "看着他认真的眼睛里闪烁着智慧的光芒，她不由得怦然心动。",
+    "py": "Kànzhe tā rènzhēn de yǎnjing lǐ shǎnshuò zhe zhìhuì de guāngmáng, tā bùyóude pēngrán xīndòng.",
+    "vn": "Nhìn ánh sáng trí tuệ lấp lánh trong đôi mắt chăm chú của anh, cô bất giác rung động."
+   },
+   {
+    "zh": "看到女儿穿上婚纱的那一刻，父亲不由得红了眼圈，说话的声音也越发低了。",
+    "py": "Kàndào nǚ'ér chuānshang hūnshā de nà yí kè, fùqīn bùyóude hóng le yǎnquān, shuōhuà de shēngyīn yě yuèfā dī le.",
+    "vn": "Khoảnh khắc thấy con gái khoác lên chiếc váy cưới, người cha bất giác đỏ hoe mắt, giọng nói cũng càng lúc càng nhỏ. (Ôn 越发 — 顶石 Bài 2)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "为了买房，他不由得每天加班。",
+    "why": "Tăng ca để mua nhà là hành động có chủ đích, không phải phản ứng vô thức → không dùng 不由得.",
+    "dung": "为了买房，他不得不每天加班。"
+   },
+   {
+    "sai": "他不由得了笑。",
+    "why": "了 đặt sau động từ, không đặt sau 不由得.",
+    "dung": "他不由得笑了。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "听到这个好消息，大家",
+       "欢呼起来。"
+      ],
+      "dap": [
+       [
+        "不由得",
+        "不禁"
+       ]
+      ],
+      "chon": [
+       "不由得",
+       "索性",
+       "无非"
+      ],
+      "goiY": "Nghe tin vui này, mọi người bất giác reo hò.",
+      "giai": "Phản ứng tự nhiên trước tin vui → 不由得 + V + 起来."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "走在老家的小路上，我",
+       "想起了小时候的伙伴。"
+      ],
+      "dap": [
+       [
+        "不由得"
+       ]
+      ],
+      "chon": [
+       "不由得",
+       "乍一看",
+       "实属"
+      ],
+      "goiY": "Đi trên con đường nhỏ ở quê, tôi bất giác nhớ tới những người bạn thuở nhỏ.",
+      "giai": "不由得想起 = bất giác nhớ tới."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "看着窗外的大雨，他",
+       "为还在路上的儿子担心起来。"
+      ],
+      "dap": [
+       [
+        "不由得"
+       ]
+      ],
+      "chon": [
+       "不由得",
+       "无非",
+       "一时间"
+      ],
+      "goiY": "Nhìn cơn mưa lớn ngoài cửa sổ, ông bất giác lo cho cậu con trai còn đang trên đường.",
+      "giai": "不由得 + 为……担心起来."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "老人讲到伤心处，",
+       "流下了眼泪。"
+      ],
+      "dap": [
+       [
+        "不由得"
+       ]
+      ],
+      "chon": [
+       "不由得",
+       "索性",
+       "看似"
+      ],
+      "goiY": "Kể đến chỗ đau lòng, cụ bất giác rơi nước mắt.",
+      "giai": "不由得 + 流下眼泪 (phản ứng vô thức)."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "不由得",
+       "看到",
+       "这一幕",
+       "我",
+       "笑了"
+      ],
+      "dap": [
+       "看到这一幕，我不由得笑了。",
+       "我看到这一幕，不由得笑了。"
+      ],
+      "goiY": "Thấy cảnh này, tôi bất giác bật cười.",
+      "giai": "Tác nhân (看到这一幕) + 主语 + 不由得 + V + 了."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "想到明天就要上台演讲，她不由得紧张起来。",
+      "dung": true,
+      "giai": "Căng thẳng là phản ứng tự nhiên → dùng 不由得 đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他不由得报名参加了这次马拉松比赛。",
+      "dung": false,
+      "sua": "他毫不犹豫地报名参加了这次马拉松比赛。",
+      "giai": "Đăng ký thi là hành động có suy tính, không phải phản ứng vô thức."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "读到信的最后一句，＿＿＿。",
+      "goiY": "Dùng 不由得 tả phản ứng cảm xúc",
+      "mau": "读到信的最后一句，我不由得鼻子一酸，眼泪掉了下来。",
+      "can": [
+       [
+        "不由得"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "看到这么多年轻人在公园里帮老人打扫卫生，＿＿＿。",
+      "goiY": "Dùng 不由得 + 感叹／敬佩",
+      "mau": "看到这么多年轻人在公园里帮老人打扫卫生，我心里不由得生出几分敬佩。",
+      "can": [
+       [
+        "不由得"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Nghe bà kể chuyện ngày xưa đi xem mắt, cả nhà bất giác cười phá lên.",
+      "dap": [
+       "听奶奶讲以前相亲的故事，全家人不由得哈哈大笑起来。",
+       "听奶奶讲过去相亲的事，一家人都不由得大笑起来。"
+      ],
+      "py": "Tīng nǎinai jiǎng yǐqián xiāngqīn de gùshi, quánjiārén bùyóude hāhā dà xiào qǐlai.",
+      "goiY": "Dịch sang tiếng Trung, dùng 不由得.",
+      "giai": "“Bất giác cười phá lên” = 不由得哈哈大笑起来; tác nhân 听奶奶讲…… đặt trước."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "4",
+  "ten": "「看似……，实则……」",
+  "tenVn": "",
+  "cauTruc": [
+   "看似 A，实则 B — trông thì A, thực ra B",
+   "看似 A、实则 B 的 + N — (cái N) tưởng là A nhưng thực chất là B"
+  ],
+  "giaiThich": "Sách giảng: 看起来的情况和实际的情况不是一回事 — “cái nhìn thấy bên ngoài và thực tế không phải là một”. 看似 = trông có vẻ, nhìn qua tưởng như (động từ, đã gặp ở 顶石 Bài 12: 看似 = 从表面看着好像); 实则 = 实际上, thực ra (văn viết, 则 nhấn mạnh sự đối lập). Cặp 看似……，实则…… là khung câu đối lập điển hình của văn báo chí – nghị luận: nêu BỀ NGOÀI trước, rồi vạch ra BẢN CHẤT. Có thể dùng ngắn gọn như cụm định ngữ: 看似闲聊、实则互相摸底的方式. Biến thể: 看似……，其实／实际上／却……. Khẩu ngữ nói 看着像……，其实…….",
+  "viDu": [
+   {
+    "zh": "大爷大妈们通过浏览相亲材料，以及看似闲聊、实则互相摸底的方式，就想为子女找到另一半。",
+    "py": "Dàye dàmā men tōngguò liúlǎn xiāngqīn cáiliào, yǐjí kànsì xiánliáo, shízé hùxiāng mōdǐ de fāngshì, jiù xiǎng wèi zǐnǚ zhǎodào lìng yíbàn.",
+    "vn": "Các ông các bà chỉ bằng cách lướt qua hồ sơ xem mắt, cộng với kiểu trò chuyện tưởng như tán gẫu nhưng thực ra là dò hỏi lẫn nhau, đã muốn tìm được nửa kia cho con."
+   },
+   {
+    "zh": "人生如海，有时看似风平浪静，实则暗流涌动。",
+    "py": "Rénshēng rú hǎi, yǒushí kànsì fēngpíng làngjìng, shízé ànliú yǒngdòng.",
+    "vn": "Đời người như biển cả, có lúc trông yên ả sóng lặng, thực ra bên dưới dòng chảy ngầm đang cuộn trào."
+   },
+   {
+    "zh": "这则看似令人震惊的新闻，对于任何一位稍稍知悉中国科研管理实际状况的人士而言，实则不过是意料中事。",
+    "py": "Zhè zé kànsì lìng rén zhènjīng de xīnwén, duìyú rènhé yí wèi shāoshāo zhīxī Zhōngguó kēyán guǎnlǐ shíjì zhuàngkuàng de rénshì ér yán, shízé búguò shì yìliào zhōng shì.",
+    "vn": "Bản tin tưởng như gây chấn động này, đối với bất kỳ ai hơi hiểu biết về tình hình thực tế của quản lý nghiên cứu khoa học ở Trung Quốc, thực ra chẳng qua là chuyện trong dự liệu. (稍稍 — 顶石 Bài 1)"
+   },
+   {
+    "zh": "“免费试听”看似对家长有利，实则是培训机构招生的手段，说白了就是广告。",
+    "py": "“Miǎnfèi shìtīng” kànsì duì jiāzhǎng yǒulì, shízé shì péixùn jīgòu zhāoshēng de shǒuduàn, shuōbái le jiùshì guǎnggào.",
+    "vn": "“Học thử miễn phí” trông thì có lợi cho phụ huynh, thực ra là chiêu tuyển sinh của trung tâm, nói trắng ra chính là quảng cáo. (Ôn 说白了 — 顶石 Bài 6)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "这件事实则简单，看似复杂。",
+    "why": "Thứ tự cố định: bề ngoài (看似) đi TRƯỚC, thực chất (实则) đi SAU.",
+    "dung": "这件事看似简单，实则复杂。"
+   },
+   {
+    "sai": "他看似很累，实则也很累。",
+    "why": "Hai vế phải ĐỐI LẬP; “trông mệt — thực ra cũng mệt” không có gì đảo ngược.",
+    "dung": "他看似很轻松，实则已经累得不行了。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "这道菜",
+       "简单，",
+       "对火候的要求非常高。"
+      ],
+      "dap": [
+       [
+        "看似"
+       ],
+       [
+        "实则"
+       ]
+      ],
+      "chon": [
+       "看似",
+       "实则",
+       "索性"
+      ],
+      "goiY": "Món này trông thì đơn giản, thực ra đòi hỏi về lửa rất cao.",
+      "giai": "看似 + bề ngoài, 实则 + thực chất."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "他的话",
+       "是在关心你，实则是想打听你的收入。"
+      ],
+      "dap": [
+       [
+        "看似"
+       ]
+      ],
+      "chon": [
+       "看似",
+       "不由得",
+       "一时间"
+      ],
+      "goiY": "Lời anh ta tưởng như quan tâm bạn, thực ra là muốn dò hỏi thu nhập của bạn.",
+      "giai": "Vế sau đã có 实则 → vế trước điền 看似."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这次降价看似让利于顾客，",
+       "是在清理库存。"
+      ],
+      "dap": [
+       [
+        "实则"
+       ]
+      ],
+      "chon": [
+       "实则",
+       "无非",
+       "乍"
+      ],
+      "goiY": "Đợt giảm giá này trông như nhường lợi cho khách, thực ra là đang xả hàng tồn.",
+      "giai": "Đã có 看似 → vế sau điền 实则."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "",
+       "平静的湖面下，其实藏着很深的漩涡。"
+      ],
+      "dap": [
+       [
+        "看似"
+       ]
+      ],
+      "chon": [
+       "看似",
+       "眼见",
+       "索性"
+      ],
+      "goiY": "Dưới mặt hồ trông có vẻ phẳng lặng thực ra ẩn giấu những xoáy nước rất sâu.",
+      "giai": "看似 + tính từ làm định ngữ (看似平静的湖面)."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "实则",
+       "看似",
+       "这场比赛",
+       "轻松",
+       "非常艰难"
+      ],
+      "dap": [
+       "这场比赛看似轻松，实则非常艰难。"
+      ],
+      "goiY": "Trận đấu này trông thì nhẹ nhàng, thực ra vô cùng gian nan.",
+      "giai": "Chủ ngữ + 看似 A，实则 B."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "这个方法看似麻烦，实则能节省很多时间。",
+      "dung": true,
+      "giai": "Bề ngoài (麻烦) đối lập với thực chất (节省时间) — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "这家店看似便宜，实则也很便宜。",
+      "dung": false,
+      "sua": "这家店看似便宜，实则加上各种服务费并不便宜。",
+      "giai": "Hai vế phải đối lập; “trông rẻ — thực ra cũng rẻ” là sai logic của khung câu."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "代子相亲看似是父母在帮孩子，＿＿＿。",
+      "goiY": "Dùng 实则 vạch ra bản chất",
+      "mau": "代子相亲看似是父母在帮孩子，实则是父母在替孩子做人生的决定。",
+      "can": [
+       [
+        "实则"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "＿＿＿，实则是在浪费年轻人的时间。",
+      "goiY": "Dùng 看似 nêu bề ngoài của một hiện tượng",
+      "mau": "有些单位天天开会，看似很重视工作，实则是在浪费年轻人的时间。",
+      "can": [
+       [
+        "看似"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Mạng xã hội trông như kéo con người lại gần nhau, thực ra lại khiến chúng ta ngày càng cô đơn.",
+      "dap": [
+       "社交网络看似拉近了人与人之间的距离，实则让我们越来越孤独。",
+       "社交媒体看似拉近了人们的距离，实则让我们越来越孤单。"
+      ],
+      "py": "Shèjiāo wǎngluò kànsì lājìn le rén yǔ rén zhījiān de jùlí, shízé ràng wǒmen yuèláiyuè gūdú.",
+      "goiY": "Dịch sang tiếng Trung, dùng 看似……，实则…….",
+      "giai": "“Trông như” = 看似; “thực ra lại” = 实则; “ngày càng” = 越来越."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "5",
+  "ten": "「眼见（着）……」",
+  "tenVn": "",
+  "cauTruc": [
+   "眼见（着）A，（S）B — tận mắt thấy A, (nên) B",
+   "眼见（着）……就要……了 — mắt thấy … sắp …"
+  ],
+  "giaiThich": "Sách giảng: 常用来强调亲眼看见某事的发生，或说明事情发生得很快 — dùng để NHẤN MẠNH tận mắt chứng kiến một việc đang xảy ra, hoặc cho thấy sự việc diễn ra rất nhanh. 眼见（着）đứng đầu một vế, sau là một sự việc / quá trình (thường bất lợi, đáng lo): 眼见着子女们忙于事业……, 眼见儿孙不成器, 眼见事迹败露. Vế sau là PHẢN ỨNG hoặc kết quả: 心急火燎, 已无能为力, 只好俯首认罪. Tiếng Việt: “tận mắt thấy”, “trơ mắt nhìn”, “mắt thấy”, hoặc “thấy … sắp …” (眼见天就要黑了 = mắt thấy trời sắp tối). Khác 看见 (chỉ là nhìn thấy, trung tính): 眼见 mang cảm giác bất lực / sốt ruột vì sự việc diễn ra ngay trước mắt. 着 có thể bỏ.",
+  "viDu": [
+   {
+    "zh": "身为父母，眼见着子女们忙于事业，时间和精力在城市的快节奏中消失殆尽，又确实难有与异性相处的机会，担心他们错过适婚年龄，心急火燎，索性亲自出马也实属无奈。",
+    "py": "Shēnwéi fùmǔ, yǎnjiànzhe zǐnǚmen mángyú shìyè, shíjiān hé jīnglì zài chéngshì de kuài jiézòu zhōng xiāoshī dàijìn, yòu quèshí nán yǒu yǔ yìxìng xiāngchǔ de jīhuì, dānxīn tāmen cuòguò shìhūn niánlíng, xīnjí huǒliǎo, suǒxìng qīnzì chūmǎ yě shíshǔ wúnài.",
+    "vn": "Là cha mẹ, tận mắt thấy con cái mải mê sự nghiệp, thời gian và sức lực bị nhịp sống hối hả của thành phố bào mòn gần hết, lại thật sự khó có dịp tiếp xúc với người khác giới, lo con lỡ mất tuổi lập gia đình, nóng ruột như lửa đốt, thế là dứt khoát tự mình ra trận — điều đó cũng thật là bất đắc dĩ."
+   },
+   {
+    "zh": "老爷子已到了风烛残年，眼见儿孙不成器，已无能为力了。",
+    "py": "Lǎoyézi yǐ dào le fēngzhú cánnián, yǎnjiàn érsūn bù chéngqì, yǐ wúnéngwéilì le.",
+    "vn": "Ông cụ đã đến tuổi gần đất xa trời, trơ mắt nhìn con cháu chẳng nên người mà đành bất lực."
+   },
+   {
+    "zh": "他眼见事迹败露，已经无法掩人耳目，只好俯首认罪。",
+    "py": "Tā yǎnjiàn shìjì bàilù, yǐjīng wúfǎ yǎnrén ěrmù, zhǐhǎo fǔshǒu rènzuì.",
+    "vn": "Hắn thấy sự việc đã bại lộ, không thể che mắt thiên hạ được nữa, đành cúi đầu nhận tội."
+   },
+   {
+    "zh": "眼见着交论文的日子越来越近，他索性把手机关了，一心一意写论文。",
+    "py": "Yǎnjiànzhe jiāo lùnwén de rìzi yuèláiyuè jìn, tā suǒxìng bǎ shǒujī guān le, yì xīn yí yì xiě lùnwén.",
+    "vn": "Mắt thấy hạn nộp luận văn ngày càng gần, cậu ấy dứt khoát tắt điện thoại, một lòng một dạ viết bài. (Ôn 索性 — bài này)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "我昨天眼见着一部电影。",
+    "why": "眼见 không dùng cho hành động “xem phim” bình thường; nó nhấn mạnh tận mắt chứng kiến một sự việc đang xảy ra / diễn biến nhanh.",
+    "dung": "我昨天看了一部电影。"
+   },
+   {
+    "sai": "眼见着孩子一天天长大，可是她很高兴。",
+    "why": "Vế sau là phản ứng tự nhiên, không cần 可是 (không có quan hệ đối lập).",
+    "dung": "眼见着孩子一天天长大，她心里很高兴。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "",
+       "天就要黑了，我们赶紧下山吧。"
+      ],
+      "dap": [
+       [
+        "眼见",
+        "眼见着"
+       ]
+      ],
+      "chon": [
+       "眼见",
+       "乍一看",
+       "无非"
+      ],
+      "goiY": "Mắt thấy trời sắp tối rồi, chúng ta mau xuống núi thôi.",
+      "giai": "眼见 + ……就要……了 = mắt thấy sắp …."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "",
+       "公司一天天衰落，老板却拿不出任何办法。"
+      ],
+      "dap": [
+       [
+        "眼见着",
+        "眼见"
+       ]
+      ],
+      "chon": [
+       "眼见着",
+       "索性",
+       "实属"
+      ],
+      "goiY": "Trơ mắt nhìn công ty ngày một sa sút, ông chủ lại chẳng đưa ra được cách nào.",
+      "giai": "眼见着 + quá trình bất lợi + vế bất lực."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "他",
+       "比赛只剩最后一分钟，急得满头大汗。"
+      ],
+      "dap": [
+       [
+        "眼见"
+       ]
+      ],
+      "chon": [
+       "眼见",
+       "看似",
+       "一时间"
+      ],
+      "goiY": "Anh ấy thấy trận đấu chỉ còn một phút cuối, sốt ruột đến toát mồ hôi.",
+      "giai": "Chủ ngữ + 眼见 + sự việc → phản ứng 急得……."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "",
+       "女儿一年比一年瘦，妈妈心疼得不得了。"
+      ],
+      "dap": [
+       [
+        "眼见着",
+        "眼见"
+       ]
+      ],
+      "chon": [
+       "眼见着",
+       "不由得",
+       "无非"
+      ],
+      "goiY": "Tận mắt thấy con gái mỗi năm một gầy, mẹ xót xa vô cùng.",
+      "giai": "眼见着 + diễn biến → cảm xúc của người chứng kiến."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "眼见着",
+       "就要关门了",
+       "商店",
+       "他",
+       "跑了起来"
+      ],
+      "dap": [
+       "眼见着商店就要关门了，他跑了起来。"
+      ],
+      "goiY": "Thấy cửa hàng sắp đóng cửa, anh ấy chạy vội lên.",
+      "giai": "眼见着 + sự việc sắp xảy ra + phản ứng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "眼见着火越烧越大，村民们一时间都慌了。",
+      "dung": true,
+      "giai": "Tận mắt thấy đám cháy lan nhanh → phản ứng hoảng hốt; ôn 一时间."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "我眼见着他是一个好人。",
+      "dung": false,
+      "sua": "我看得出来，他是一个好人。",
+      "giai": "眼见 không dùng để nêu nhận định; nó nói về việc tận mắt thấy sự việc diễn ra."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "眼见着身边的朋友一个个都结了婚，＿＿＿。",
+      "goiY": "Dùng 眼见着 + phản ứng của bố mẹ / bản thân",
+      "mau": "眼见着身边的朋友一个个都结了婚，她心里也不由得着急起来。",
+      "can": [
+       [
+        "眼见"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "＿＿＿，他只好放弃了这次机会。",
+      "goiY": "Dùng 眼见 nêu tình huống bất lợi",
+      "mau": "眼见报名时间已经过了，他只好放弃了这次机会。",
+      "can": [
+       [
+        "眼见"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Mắt thấy giá nhà mỗi năm một tăng, nhiều người trẻ dứt khoát từ bỏ ý định mua nhà.",
+      "dap": [
+       "眼见着房价一年比一年高，很多年轻人索性放弃了买房的打算。",
+       "眼见房价一年年上涨，不少年轻人索性放弃了买房的念头。"
+      ],
+      "py": "Yǎnjiànzhe fángjià yì nián bǐ yì nián gāo, hěn duō niánqīngrén suǒxìng fàngqì le mǎi fáng de dǎsuàn.",
+      "goiY": "Dịch sang tiếng Trung, dùng 眼见着 (+ 索性).",
+      "giai": "“Mắt thấy” = 眼见着; “mỗi năm một tăng” = 一年比一年高; “dứt khoát” = 索性."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "6",
+  "ten": "「索性」",
+  "tenVn": "",
+  "cauTruc": [
+   "既然／反正……，（S）索性 + V — đã / đằng nào … thì … luôn",
+   "S 索性 + V + 好了／吧 — thôi thì … vậy"
+  ],
+  "giaiThich": "Phó từ, sách giảng: 表示直截了当；干脆 — biểu thị làm thẳng một mạch, dứt khoát. Ngữ cảnh điển hình: tình hình đã đến mức nào đó (đã muộn, đã bắt đầu, không còn cách nào khác…), người nói bèn chọn một cách làm triệt để hơn: “thôi thì … luôn”, “đằng nào cũng … thì … luôn”. Hay đi với 既然 / 反正 / 已经 ở vế trước; cuối câu hay có 吧 / 好了. Gần nghĩa 干脆: 干脆 còn là TÍNH TỪ (他说话很干脆 — nói năng dứt khoát) và khẩu ngữ hơn; 索性 chỉ là phó từ, văn viết hơn một chút (xem cặp 索性 — 干脆). Tiếng Việt: “thôi thì”, “dứt khoát”, “bèn … luôn”.",
+  "viDu": [
+   {
+    "zh": "身为父母，眼见着子女们忙于事业，时间和精力在城市的快节奏中消失殆尽，又确实难有与异性相处的机会，担心他们错过适婚年龄，心急火燎，索性亲自出马也实属无奈。",
+    "py": "Shēnwéi fùmǔ, yǎnjiànzhe zǐnǚmen mángyú shìyè, shíjiān hé jīnglì zài chéngshì de kuài jiézòu zhōng xiāoshī dàijìn, yòu quèshí nán yǒu yǔ yìxìng xiāngchǔ de jīhuì, dānxīn tāmen cuòguò shìhūn niánlíng, xīnjí huǒliǎo, suǒxìng qīnzì chūmǎ yě shíshǔ wúnài.",
+    "vn": "Là cha mẹ, tận mắt thấy con cái mải mê sự nghiệp, thời gian và sức lực bị nhịp sống hối hả của thành phố bào mòn gần hết, lại thật sự khó có dịp tiếp xúc với người khác giới, lo con lỡ mất tuổi lập gia đình, nóng ruột như lửa đốt, thế là dứt khoát tự mình ra trận — điều đó cũng thật là bất đắc dĩ."
+   },
+   {
+    "zh": "现在已经很晚了，我索性在外面吃完饭再回家好了。",
+    "py": "Xiànzài yǐjīng hěn wǎn le, wǒ suǒxìng zài wàimian chīwán fàn zài huíjiā hǎo le.",
+    "vn": "Giờ đã muộn lắm rồi, thôi tôi ăn cơm ở ngoài xong rồi hãy về nhà vậy."
+   },
+   {
+    "zh": "既然已经开始做了，索性就把它做完吧。",
+    "py": "Jìrán yǐjīng kāishǐ zuò le, suǒxìng jiù bǎ tā zuòwán ba.",
+    "vn": "Đã bắt đầu làm rồi thì làm cho xong luôn đi."
+   },
+   {
+    "zh": "话已说到这个份上，我索性把心里话都说出来，免得以后再有隔阂。",
+    "py": "Huà yǐ shuōdào zhège fèn shàng, wǒ suǒxìng bǎ xīnlǐhuà dōu shuō chūlai, miǎnde yǐhòu zài yǒu géhé.",
+    "vn": "Chuyện đã nói tới mức này, tôi nói hết những điều trong lòng ra luôn, để sau này khỏi còn khoảng cách. (Ôn 隔阂 — từ mới bài này)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "这个人说话很索性。",
+    "why": "索性 chỉ là phó từ, không làm vị ngữ tính từ; muốn nói “nói năng dứt khoát” dùng 干脆.",
+    "dung": "这个人说话很干脆。"
+   },
+   {
+    "sai": "他索性地辞职了。",
+    "why": "索性 là phó từ, đứng thẳng trước động từ, không thêm 地.",
+    "dung": "他索性辞职了。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "反正明天也不上班，我们",
+       "多玩儿一会儿吧。"
+      ],
+      "dap": [
+       [
+        "索性",
+        "干脆"
+       ]
+      ],
+      "chon": [
+       "索性",
+       "看似",
+       "不由得"
+      ],
+      "goiY": "Đằng nào mai cũng không đi làm, thôi chúng ta chơi thêm một lúc nữa đi.",
+      "giai": "反正……，索性…… — hô ứng điển hình."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "电脑修了三次还是坏，他",
+       "买了一台新的。"
+      ],
+      "dap": [
+       [
+        "索性"
+       ]
+      ],
+      "chon": [
+       "索性",
+       "实则",
+       "乍一看"
+      ],
+      "goiY": "Máy tính sửa ba lần vẫn hỏng, anh ấy dứt khoát mua luôn cái mới.",
+      "giai": "Tình hình đã đến mức ấy → chọn cách làm triệt để: 索性."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "既然大家都不同意，我",
+       "不说了。"
+      ],
+      "dap": [
+       [
+        "索性",
+        "就"
+       ]
+      ],
+      "chon": [
+       "索性",
+       "一时间",
+       "无非"
+      ],
+      "goiY": "Đã mọi người đều không đồng ý thì thôi tôi không nói nữa.",
+      "giai": "既然……，索性……."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "睡不着，她",
+       "起来看起了书。"
+      ],
+      "dap": [
+       [
+        "索性"
+       ]
+      ],
+      "chon": [
+       "索性",
+       "眼见",
+       "看似"
+      ],
+      "goiY": "Không ngủ được, cô ấy bèn dậy đọc sách luôn.",
+      "giai": "索性 + V: thôi thì làm việc khác luôn."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "索性",
+       "雨太大了",
+       "我们",
+       "明天再走吧"
+      ],
+      "dap": [
+       "雨太大了，我们索性明天再走吧。"
+      ],
+      "goiY": "Mưa to quá, thôi chúng ta mai hãy đi.",
+      "giai": "Lý do + 主语 + 索性 + V + 吧."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他做事很索性，从不拖拖拉拉。",
+      "dung": false,
+      "sua": "他做事很干脆，从不拖拖拉拉。",
+      "giai": "Làm vị ngữ tính từ phải dùng 干脆; 索性 chỉ là phó từ."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "等了一个小时公交车还没来，我索性走回家了。",
+      "dung": true,
+      "giai": "Tình huống bế tắc → quyết định dứt khoát: dùng đúng."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "既然已经迟到了，＿＿＿。",
+      "goiY": "Dùng 索性 + quyết định triệt để",
+      "mau": "既然已经迟到了，索性慢慢走，别在路上跑出危险来。",
+      "can": [
+       [
+        "索性"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "父母天天催他相亲，＿＿＿。",
+      "goiY": "Dùng 索性 nêu phản ứng dứt khoát của người con",
+      "mau": "父母天天催他相亲，他索性搬出去住，图个清静。",
+      "can": [
+       [
+        "索性"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Đằng nào cũng đã lỡ chuyến tàu cuối, thôi chúng ta tìm một khách sạn ở lại một đêm.",
+      "dap": [
+       "反正已经错过了最后一班车，我们索性找家酒店住一晚吧。",
+       "反正最后一班火车已经错过了，我们索性找个旅馆住一晚吧。"
+      ],
+      "py": "Fǎnzhèng yǐjīng cuòguò le zuìhòu yì bān chē, wǒmen suǒxìng zhǎo jiā jiǔdiàn zhù yì wǎn ba.",
+      "goiY": "Dịch sang tiếng Trung, dùng 反正……，索性…….",
+      "giai": "“Đằng nào cũng” = 反正; “thôi … luôn” = 索性 + V + 吧."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "7",
+  "ten": "「不只是……更在于……」",
+  "tenVn": "",
+  "cauTruc": [
+   "X 不只是 A，更在于 B — X không chỉ là A, mà cốt ở B",
+   "So sánh: 不只是……，更是…… (顶石 Bài 1) — không chỉ là …, mà còn là …"
+  ],
+  "giaiThich": "Sách giảng: 递进结构 — kết cấu TĂNG TIẾN. 不只是 A，更在于 B: (vấn đề / giá trị) không chỉ là A, mà quan trọng hơn còn NẰM Ở B. 在于 = nằm ở, cốt ở (chỉ ra chỗ mấu chốt), nên B thường là điều sâu xa, bản chất hơn A. Chủ ngữ thường là một khái niệm / vấn đề (人们质疑最多的, 培养阳刚之气, 感恩). So sánh với 不只是……，更是…… đã học ở 顶石 Bài 1: 更是 + danh từ (khẳng định thêm một tư cách: 不只是……，更是一代人鲜活的人生 — chính câu cuối bài này!), còn 更在于 + điểm mấu chốt (chỉ ra cái cốt lõi). Văn viết, nghị luận.",
+  "viDu": [
+   {
+    "zh": "不过人们质疑最多的，不只是父母这种为子女相亲的方式，更在于他们眼中的择偶标准。",
+    "py": "Búguò rénmen zhìyí zuì duō de, bù zhǐshì fùmǔ zhè zhǒng wèi zǐnǚ xiāngqīn de fāngshì, gèng zàiyú tāmen yǎnzhōng de zé'ǒu biāozhǔn.",
+    "vn": "Có điều, cái mà người ta đặt dấu hỏi nhiều nhất không chỉ là cách cha mẹ đi xem mắt thay con, mà còn nằm ở tiêu chuẩn chọn bạn đời trong mắt họ."
+   },
+   {
+    "zh": "培养“阳刚之气”不只是体魄，更在于精神。",
+    "py": "Péiyǎng “yánggāng zhī qì” bù zhǐshì tǐpò, gèng zàiyú jīngshén.",
+    "vn": "Rèn “khí chất nam nhi” không chỉ là rèn thể chất, mà cốt ở tinh thần."
+   },
+   {
+    "zh": "感恩不只是言谢，更在于铭记于心，落实于行。",
+    "py": "Gǎn'ēn bù zhǐshì yán xiè, gèng zàiyú míngjì yú xīn, luòshí yú xíng.",
+    "vn": "Biết ơn không chỉ là nói lời cảm ơn, mà cốt ở chỗ ghi nhớ trong lòng, thể hiện bằng hành động."
+   },
+   {
+    "zh": "学好一门外语，不只是多背单词，更在于敢开口、肯坚持，这一点众所周知。",
+    "py": "Xuéhǎo yì mén wàiyǔ, bù zhǐshì duō bèi dāncí, gèng zàiyú gǎn kāikǒu, kěn jiānchí, zhè yìdiǎn zhòngsuǒzhōuzhī.",
+    "vn": "Học tốt một ngoại ngữ không chỉ là học thuộc nhiều từ, mà cốt ở chỗ dám mở miệng, chịu kiên trì — điều này ai cũng biết. (Ôn 众所周知 — 顶石 Bài 2)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "幸福不只是有钱，更在于是家人。",
+    "why": "在于 + điểm mấu chốt (cụm động từ / danh từ), không thêm 是 ngay sau 在于.",
+    "dung": "幸福不只是有钱，更在于家人平安、和睦。"
+   },
+   {
+    "sai": "他不只是我的老师，更在于我的朋友。",
+    "why": "Muốn khẳng định thêm một tư cách (danh từ chỉ người) thì dùng 更是 (顶石 Bài 1), không dùng 更在于.",
+    "dung": "他不只是我的老师，更是我的朋友。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "教育的目的不只是传授知识，",
+       "培养独立思考的能力。"
+      ],
+      "dap": [
+       [
+        "更在于"
+       ]
+      ],
+      "chon": [
+       "更在于",
+       "更是",
+       "无非"
+      ],
+      "goiY": "Mục đích của giáo dục không chỉ là truyền thụ kiến thức, mà cốt ở việc bồi dưỡng năng lực tư duy độc lập.",
+      "giai": "Chỉ ra điểm cốt lõi (năng lực) → 更在于."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "他",
+       "一位好医生，更是一位好父亲。"
+      ],
+      "dap": [
+       [
+        "不只是"
+       ]
+      ],
+      "chon": [
+       "不只是",
+       "看似",
+       "索性"
+      ],
+      "goiY": "Anh ấy không chỉ là một bác sĩ giỏi mà còn là một người cha tốt.",
+      "giai": "Vế sau 更是 + danh từ (Bài 1); vế trước 不只是."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "一个城市的魅力不只是高楼大厦，",
+       "它的文化和人情味。"
+      ],
+      "dap": [
+       [
+        "更在于"
+       ]
+      ],
+      "chon": [
+       "更在于",
+       "实则",
+       "一时间"
+      ],
+      "goiY": "Sức hút của một thành phố không chỉ là nhà cao tầng, mà cốt ở văn hoá và tình người của nó.",
+      "giai": "更在于 + điểm cốt lõi. (Ôn 高楼大厦 — 顶石 Bài 4)"
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "婚姻的幸福不只是物质条件，更",
+       "两个人是否真心相爱。"
+      ],
+      "dap": [
+       [
+        "在于"
+       ]
+      ],
+      "chon": [
+       "在于",
+       "是",
+       "于是"
+      ],
+      "goiY": "Hạnh phúc hôn nhân không chỉ là điều kiện vật chất, mà cốt ở việc hai người có thật lòng yêu nhau không.",
+      "giai": "更在于 + mệnh đề 是否……."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "更在于",
+       "不只是",
+       "读书的乐趣",
+       "考高分",
+       "发现新世界"
+      ],
+      "dap": [
+       "读书的乐趣不只是考高分，更在于发现新世界。"
+      ],
+      "goiY": "Niềm vui đọc sách không chỉ là thi điểm cao, mà cốt ở việc khám phá thế giới mới.",
+      "giai": "Chủ ngữ + 不只是 A，更在于 B."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "这次失败的原因不只是运气不好，更在于准备不充分。",
+      "dung": true,
+      "giai": "Nguyên nhân sâu xa (准备不充分) đặt sau 更在于 — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "她不只是一名演员，更在于一名歌手。",
+      "dung": false,
+      "sua": "她不只是一名演员，更是一名歌手。",
+      "giai": "Khẳng định thêm tư cách (danh từ chỉ người) → 更是."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "父母和子女之间的问题，不只是＿＿＿，更在于＿＿＿。",
+      "goiY": "Hoàn thành câu bằng 不只是……更在于…… (đề tài gia đình)",
+      "mau": "父母和子女之间的问题，不只是见面的时间太少，更在于彼此不愿意倾听对方。",
+      "can": [
+       [
+        "不只是"
+       ],
+       [
+        "更在于"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "一个人是否成功，＿＿＿。",
+      "goiY": "Dùng 不只是……更在于…… nêu quan điểm",
+      "mau": "一个人是否成功，不只是看他赚了多少钱，更在于他是否活成了自己想要的样子。",
+      "can": [
+       [
+        "不只是"
+       ],
+       [
+        "更在于"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Vấn đề của việc xem mắt kiểu này không chỉ là phương thức, mà cốt ở chỗ nó coi con người như hàng hoá.",
+      "dap": [
+       "这种相亲的问题不只是方式，更在于它把人当成了商品。",
+       "这种相亲的问题，不只是方式问题，更在于把人当作商品。"
+      ],
+      "py": "Zhè zhǒng xiāngqīn de wèntí bù zhǐshì fāngshì, gèng zàiyú tā bǎ rén dàngchéng le shāngpǐn.",
+      "goiY": "Dịch sang tiếng Trung, dùng 不只是……更在于…….",
+      "giai": "“Không chỉ là … mà cốt ở chỗ …” = 不只是……，更在于……; “coi … như …” = 把……当成……."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "8",
+  "ten": "「一时间……」",
+  "tenVn": "",
+  "cauTruc": [
+   "（sự kiện），一时间 + S + V — (…), trong thoáng chốc S …",
+   "S + 一时间 + 不知如何是好／说不出话来 — S nhất thời không biết làm sao"
+  ],
+  "giaiThich": "Sách giảng: 一下子，形容极短的时间 — “trong chốc lát, nhất thời”, tả khoảng thời gian cực ngắn. 一时间 thường đứng ĐẦU vế câu, sau một sự kiện gây phản ứng, để nói phản ứng ấy xảy ra ngay lập tức, đồng loạt, thường ồn ào hoặc bối rối: 一时间双方争吵来争吵去, 一时间成为大家最真实的渴望, 一时间不知如何是好. Văn viết – báo chí. Khác 一时: 一时 là “nhất thời, tạm thời” (一时想不起来, 一时冲动), làm trạng ngữ ngay trước động từ; 一时间 nhấn “ngay lúc đó, trong thoáng chốc mọi thứ đã …”. Tiếng Việt: “nhất thời”, “trong thoáng chốc”, “lập tức”, “chỉ trong chốc lát”.",
+  "viDu": [
+   {
+    "zh": "微博的评论里几乎一边倒地指责北京人“总有一种莫名其妙的优越感”，而北京人则委屈地辩解“确实和外地人生活习惯不同”，一时间双方争吵来争吵去，谁也不服谁。",
+    "py": "Wēibó de pínglùn lǐ jīhū yìbiāndǎo de zhǐzé Běijīngrén “zǒng yǒu yì zhǒng mòmíng qímiào de yōuyuègǎn”, ér Běijīngrén zé wěiqu de biànjiě “quèshí hé wàidìrén shēnghuó xíguàn bùtóng”, yìshíjiān shuāngfāng zhēngchǎo lái zhēngchǎo qù, shuí yě bùfú shuí.",
+    "vn": "Bình luận trên Weibo gần như đồng loạt chỉ trích người Bắc Kinh “lúc nào cũng có cái cảm giác hơn người khó hiểu”, còn người Bắc Kinh thì ấm ức thanh minh “đúng là thói quen sinh hoạt khác với người nơi khác”; nhất thời hai bên cãi qua cãi lại, chẳng ai chịu ai."
+   },
+   {
+    "zh": "一场突如其来的大灾难让人们意识到生命的脆弱，“平安活着”一时间成为大家最真实的渴望。",
+    "py": "Yì chǎng tūrúqílái de dà zāinàn ràng rénmen yìshí dào shēngmìng de cuìruò, “píng'ān huó zhe” yìshíjiān chéngwéi dàjiā zuì zhēnshí de kěwàng.",
+    "vn": "Một thảm hoạ bất ngờ khiến người ta nhận ra sự mong manh của sinh mệnh, “sống bình an” trong thoáng chốc đã trở thành khát khao chân thật nhất của mọi người."
+   },
+   {
+    "zh": "面对这封没有署名的求助信，大家一时间不知如何是好。",
+    "py": "Miànduì zhè fēng méiyǒu shǔmíng de qiúzhù xìn, dàjiā yìshíjiān bù zhī rúhé shì hǎo.",
+    "vn": "Trước lá thư cầu cứu không ký tên này, mọi người nhất thời không biết phải làm sao."
+   },
+   {
+    "zh": "那条“相亲价目表”一发到网上，一时间评论层出不穷，转发量破了百万。",
+    "py": "Nà tiáo “xiāngqīn jiàmùbiǎo” yì fādào wǎng shang, yìshíjiān pínglùn céngchūbùqióng, zhuǎnfāliàng pò le bǎi wàn.",
+    "vn": "Cái “bảng giá xem mắt” ấy vừa đăng lên mạng, chỉ trong chốc lát bình luận đã nhiều không đếm xuể, lượt chia sẻ vượt một triệu. (Ôn 层出不穷 — 顶石 Bài 2)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "我一时间想不起他的名字来了，你等我一下。",
+    "why": "Nói “tạm thời / nhất thời quên” trong khẩu ngữ hằng ngày dùng 一时 đứng ngay trước động từ; 一时间 thiên về tả phản ứng tức thời của sự kiện (văn báo chí).",
+    "dung": "我一时想不起他的名字来了，你等我一下。"
+   },
+   {
+    "sai": "他一时间学了三年汉语。",
+    "why": "一时间 chỉ khoảng thời gian cực ngắn, mâu thuẫn với “ba năm”.",
+    "dung": "他一口气学了三年汉语。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "消息传开后，",
+       "全城的人都在议论这件事。"
+      ],
+      "dap": [
+       [
+        "一时间"
+       ]
+      ],
+      "chon": [
+       "一时间",
+       "索性",
+       "看似"
+      ],
+      "goiY": "Tin vừa lan ra, chỉ trong chốc lát cả thành phố đều bàn tán chuyện này.",
+      "giai": "Sự kiện + 一时间 + phản ứng đồng loạt."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "突然停电了，教室里",
+       "一片漆黑，大家都愣住了。"
+      ],
+      "dap": [
+       [
+        "一时间"
+       ]
+      ],
+      "chon": [
+       "一时间",
+       "无非",
+       "眼见"
+      ],
+      "goiY": "Đột nhiên mất điện, lớp học trong thoáng chốc tối om, mọi người đều sững lại.",
+      "giai": "一时间 tả sự thay đổi tức khắc."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "被问到这个问题，他",
+       "不知道该怎么回答。"
+      ],
+      "dap": [
+       [
+        "一时间",
+        "一时"
+       ]
+      ],
+      "chon": [
+       "一时间",
+       "乍一看",
+       "索性"
+      ],
+      "goiY": "Bị hỏi câu này, anh ấy nhất thời không biết nên trả lời thế nào.",
+      "giai": "一时间 + 不知道…… = nhất thời không biết."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这首歌在网上一播出，",
+       "成了大街小巷都在唱的流行歌。"
+      ],
+      "dap": [
+       [
+        "一时间"
+       ]
+      ],
+      "chon": [
+       "一时间",
+       "实则",
+       "不由得"
+      ],
+      "goiY": "Bài hát này vừa phát trên mạng, chỉ trong chốc lát đã thành bài hát ngõ nào cũng hát.",
+      "giai": "一时间 + 成了……."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "一时间",
+       "大家",
+       "说不出话来",
+       "都"
+      ],
+      "dap": [
+       "大家一时间都说不出话来。",
+       "一时间大家都说不出话来。"
+      ],
+      "goiY": "Mọi người nhất thời đều không nói nên lời.",
+      "giai": "一时间 đứng trước hoặc sau chủ ngữ, trước 都 + V."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "新政策一公布，一时间各种议论纷纷而来。",
+      "dung": true,
+      "giai": "Sự kiện (政策公布) → phản ứng tức thời (议论纷纷而来) — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "我们一时间认识了十年，感情一直很好。",
+      "dung": false,
+      "sua": "我们已经认识了十年，感情一直很好。",
+      "giai": "一时间 chỉ khoảnh khắc ngắn, không đi với “mười năm”."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "那位明星宣布退出娱乐圈，＿＿＿。",
+      "goiY": "Dùng 一时间 tả phản ứng của dư luận",
+      "mau": "那位明星宣布退出娱乐圈，一时间网上的粉丝们都炸开了锅。",
+      "can": [
+       [
+        "一时间"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "听到自己被录取的消息，＿＿＿。",
+      "goiY": "Dùng 一时间 tả cảm xúc bất ngờ",
+      "mau": "听到自己被录取的消息，她一时间激动得说不出话来。",
+      "can": [
+       [
+        "一时间"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Bài viết “chuỗi khinh miệt xem mắt” vừa đăng, trong thoáng chốc đã khiến dư luận xôn xao.",
+      "dap": [
+       "“相亲鄙视链”的文章一发出来，一时间引起了舆论的热议。",
+       "那篇“相亲鄙视链”的文章刚一发布，一时间舆论哗然。"
+      ],
+      "py": "“Xiāngqīn bǐshìliàn” de wénzhāng yì fā chūlai, yìshíjiān yǐnqǐ le yúlùn de rèyì.",
+      "goiY": "Dịch sang tiếng Trung, dùng 一时间.",
+      "giai": "“Trong thoáng chốc” = 一时间, đặt đầu vế sau; “dư luận xôn xao” = 引起舆论热议 / 舆论哗然."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "9",
+  "ten": "「实属 + 无奈／不易／罕见／难得」",
+  "tenVn": "",
+  "cauTruc": [
+   "……，（也）实属无奈 — …, cũng thật là bất đắc dĩ",
+   "……，实属不易／罕见／难得 — …, thật không dễ / hiếm thấy / đáng quý"
+  ],
+  "giaiThich": "Mục 词语搭配 của sách: 实属～无奈 | ～不易 | ～罕见 | ～难得. 实属 (shíshǔ) = 实在是, 确实是: “thật là, quả thật là” — văn viết trang trọng, dùng để đưa ra một ĐÁNH GIÁ dứt khoát ở cuối câu. Tân ngữ của 实属 thường là tính từ / cụm hai chữ mang tính đánh giá: 无奈 (bất đắc dĩ), 不易 (không dễ), 罕见 (hiếm thấy), 难得 (hiếm có, đáng quý), 正常 (bình thường), 意外 (bất ngờ). Cấu trúc hay gặp: [mô tả sự việc]，（也）实属 + đánh giá. 也 trước 实属 (也实属无奈) làm giọng cảm thông, “cũng thật là …”. Không dùng 实属 trong lời nói tầm thường (实属好吃 nghe rất gượng). Gần nghĩa: 实在是 (khẩu ngữ), 可谓 (顶石 Bài 3 — thiên về khen, tổng kết).",
+  "viDu": [
+   {
+    "zh": "身为父母，眼见着子女们忙于事业，时间和精力在城市的快节奏中消失殆尽，又确实难有与异性相处的机会，担心他们错过适婚年龄，心急火燎，索性亲自出马也实属无奈。",
+    "py": "Shēnwéi fùmǔ, yǎnjiànzhe zǐnǚmen mángyú shìyè, shíjiān hé jīnglì zài chéngshì de kuài jiézòu zhōng xiāoshī dàijìn, yòu quèshí nán yǒu yǔ yìxìng xiāngchǔ de jīhuì, dānxīn tāmen cuòguò shìhūn niánlíng, xīnjí huǒliǎo, suǒxìng qīnzì chūmǎ yě shíshǔ wúnài.",
+    "vn": "Là cha mẹ, tận mắt thấy con cái mải mê sự nghiệp, thời gian và sức lực bị nhịp sống hối hả của thành phố bào mòn gần hết, lại thật sự khó có dịp tiếp xúc với người khác giới, lo con lỡ mất tuổi lập gia đình, nóng ruột như lửa đốt, thế là dứt khoát tự mình ra trận — điều đó cũng thật là bất đắc dĩ."
+   },
+   {
+    "zh": "仅凭一纸限令就想遏制群租现象，实属不易。",
+    "py": "Jǐn píng yì zhǐ xiànlìng jiù xiǎng èzhì qúnzū xiànxiàng, shíshǔ bú yì.",
+    "vn": "Chỉ dựa vào một tờ lệnh hạn chế mà muốn ngăn chặn hiện tượng ở ghép đông người thì thật không dễ."
+   },
+   {
+    "zh": "这个地瓜真是硕大无比，实属罕见。",
+    "py": "Zhège dìguā zhēnshì shuòdà wúbǐ, shíshǔ hǎnjiàn.",
+    "vn": "Củ khoai lang này to chưa từng thấy, quả thật hiếm có."
+   },
+   {
+    "zh": "一个农村孩子靠自学考上了名校的研究生，实属难得，难怪大家都对他刮目相看。",
+    "py": "Yí gè nóngcūn háizi kào zìxué kǎoshàng le míngxiào de yánjiūshēng, shíshǔ nándé, nánguài dàjiā dōu duì tā guāmù xiāngkàn.",
+    "vn": "Một đứa trẻ nông thôn nhờ tự học mà thi đỗ cao học trường danh tiếng, thật đáng quý, chẳng trách mọi người đều nhìn cậu bằng con mắt khác. (Ôn 难怪 — HSK 5)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "这家的饺子实属好吃，你也尝尝。",
+    "why": "实属 văn viết trang trọng, dùng cho đánh giá có trọng lượng; khen món ăn hằng ngày dùng 真 / 特别.",
+    "dung": "这家的饺子真好吃，你也尝尝。"
+   },
+   {
+    "sai": "他实属无奈地离开了家乡。",
+    "why": "实属 + tính từ đánh giá đứng ở cuối câu làm vị ngữ, không làm trạng ngữ với 地.",
+    "dung": "他离开家乡，实属无奈。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "一个人带着三个孩子还能坚持读完大学，",
+       "不易。"
+      ],
+      "dap": [
+       [
+        "实属"
+       ]
+      ],
+      "chon": [
+       "实属",
+       "索性",
+       "一时间"
+      ],
+      "goiY": "Một mình nuôi ba đứa con mà vẫn kiên trì học hết đại học, thật không dễ.",
+      "giai": "实属不易 (搭配 của sách)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "十二月下这么大的雨，在北方",
+       "罕见。"
+      ],
+      "dap": [
+       [
+        "实属"
+       ]
+      ],
+      "chon": [
+       "实属",
+       "无非",
+       "看似"
+      ],
+      "goiY": "Tháng mười hai mà mưa lớn như vậy, ở miền Bắc thật hiếm thấy.",
+      "giai": "实属罕见."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "公司裁员也是为了活下去，",
+       "无奈。"
+      ],
+      "dap": [
+       [
+        "实属"
+       ]
+      ],
+      "chon": [
+       "实属",
+       "乍",
+       "眼见"
+      ],
+      "goiY": "Công ty cắt giảm nhân sự cũng là để sống sót, thật bất đắc dĩ.",
+      "giai": "实属无奈."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "年纪轻轻就能有这样的眼光，",
+       "难得。"
+      ],
+      "dap": [
+       [
+        "实属"
+       ]
+      ],
+      "chon": [
+       "实属",
+       "不由得",
+       "一时间"
+      ],
+      "goiY": "Tuổi còn trẻ mà đã có con mắt nhìn xa như vậy, thật đáng quý.",
+      "giai": "实属难得."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "实属",
+       "这样的好天气",
+       "冬天",
+       "在",
+       "难得"
+      ],
+      "dap": [
+       "在冬天，这样的好天气实属难得。",
+       "这样的好天气在冬天实属难得。"
+      ],
+      "goiY": "Vào mùa đông, thời tiết đẹp như thế này thật hiếm có.",
+      "giai": "Chủ ngữ + (在冬天) + 实属 + 难得."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他放弃比赛，是因为受了伤，实属无奈。",
+      "dung": true,
+      "giai": "Mô tả sự việc rồi đánh giá bằng 实属无奈 ở cuối — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "今天的天气实属不错，我们去公园吧。",
+      "dung": false,
+      "sua": "今天的天气真不错，我们去公园吧。",
+      "giai": "Lời rủ rê hằng ngày dùng khẩu ngữ 真; 实属 quá trang trọng."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "一位八十岁的老人还在坚持跑马拉松，＿＿＿。",
+      "goiY": "Dùng 实属 + đánh giá",
+      "mau": "一位八十岁的老人还在坚持跑马拉松，实属罕见。",
+      "can": [
+       [
+        "实属"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "为了照顾生病的母亲，他推掉了出国留学的机会，＿＿＿。",
+      "goiY": "Dùng 也实属…… thể hiện sự cảm thông",
+      "mau": "为了照顾生病的母亲，他推掉了出国留学的机会，也实属无奈。",
+      "can": [
+       [
+        "实属"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Ở thành phố lớn, người trẻ vừa lo sự nghiệp vừa tìm được người bạn đời hợp ý, thật không dễ.",
+      "dap": [
+       "在大城市，年轻人一边忙事业一边找到合适的另一半，实属不易。",
+       "在大城市里，年轻人既要忙事业，又要找到合心意的伴侣，实属不易。"
+      ],
+      "py": "Zài dà chéngshì, niánqīngrén yìbiān máng shìyè yìbiān zhǎodào héshì de lìng yíbàn, shíshǔ bú yì.",
+      "goiY": "Dịch sang tiếng Trung, dùng 实属不易.",
+      "giai": "“Thật không dễ” ở cuối câu văn viết = 实属不易; “người bạn đời hợp ý” = 合适的另一半."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "10",
+  "ten": "「惨不忍睹」",
+  "tenVn": "",
+  "cauTruc": [
+   "A 被 V 得惨不忍睹 — A bị … thảm không nỡ nhìn",
+   "……（实在）惨不忍睹 / 惨不忍睹的 + N"
+  ],
+  "giaiThich": "Thành ngữ (cǎnbùrěndǔ). Sách giảng từng chữ: 惨 = 凄惨 (thê thảm); 忍 = 忍心 (nỡ lòng); 睹 = 看 (nhìn). Nghĩa: thê thảm đến mức người ta không nỡ nhìn (形容悲惨得让人不忍心看). Tiếng Việt: “thảm không nỡ nhìn”, “thảm hại”. Dùng cho cảnh tượng tai nạn, thiên tai, chiến tranh; trên mạng còn dùng cường điệu, hài hước: 成绩惨不忍睹 (điểm thảm hại), 爱情被黑得惨不忍睹 (tên bài). Rất hay làm BỔ NGỮ TRÌNH ĐỘ sau 得: V/Adj + 得 + 惨不忍睹; cũng làm vị ngữ (实在是惨不忍睹) hoặc định ngữ (惨不忍睹的景象). Gần nghĩa: 目不忍睹. Lưu ý: 睹 (dǔ, bộ mục) dễ viết nhầm thành 赌 (đánh bạc).",
+  "viDu": [
+   {
+    "zh": "相亲鄙视链将爱情黑得惨不忍睹。",
+    "py": "Xiāngqīn bǐshìliàn jiāng àiqíng hēi de cǎnbùrěndǔ.",
+    "vn": "Chuỗi khinh miệt trong xem mắt đã bôi đen tình yêu đến mức thảm không nỡ nhìn."
+   },
+   {
+    "zh": "台风暴雨所造成的水灾，把市区淹得惨不忍睹。",
+    "py": "Táifēng bàoyǔ suǒ zàochéng de shuǐ zāi, bǎ shìqū yān de cǎnbùrěndǔ.",
+    "vn": "Trận lụt do bão và mưa lớn gây ra đã nhấn chìm nội thành đến mức thảm không nỡ nhìn."
+   },
+   {
+    "zh": "战争所带来的种种残酷景象，到处哀鸿遍野，实在是惨不忍睹。",
+    "py": "Zhànzhēng suǒ dàilái de zhǒngzhǒng cánkù jǐngxiàng, dàochù āihóng biànyě, shízai shì cǎnbùrěndǔ.",
+    "vn": "Những cảnh tượng tàn khốc mà chiến tranh mang lại, khắp nơi tiếng kêu than thảm thiết, thật thảm không nỡ nhìn."
+   },
+   {
+    "zh": "期末考试我数学只考了三十分，成绩单简直惨不忍睹，回家也不敢给爸妈看。",
+    "py": "Qīmò kǎoshì wǒ shùxué zhǐ kǎo le sān shífēn, chéngjìdān jiǎnzhí cǎnbùrěndǔ, huíjiā yě bù gǎn gěi bàmā kàn.",
+    "vn": "Thi cuối kỳ môn toán tôi chỉ được ba mươi điểm, bảng điểm đúng là thảm hại, về nhà cũng không dám đưa bố mẹ xem."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "这部电影惨不忍睹，我看了三遍。",
+    "why": "Đã “thảm không nỡ nhìn” thì không thể xem tới ba lần với ý thích — mâu thuẫn ý nghĩa.",
+    "dung": "这部电影拍得惨不忍睹，我看了十分钟就关了。"
+   },
+   {
+    "sai": "车祸现场很惨不忍睹。",
+    "why": "Thành ngữ đã mang mức độ cực cao, không thêm 很 phía trước.",
+    "dung": "车祸现场惨不忍睹。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "地震过后，整个小镇被破坏得",
+       "。"
+      ],
+      "dap": [
+       [
+        "惨不忍睹"
+       ]
+      ],
+      "chon": [
+       "惨不忍睹",
+       "井然有序",
+       "有血有肉"
+      ],
+      "goiY": "Sau động đất, cả thị trấn bị phá huỷ thảm không nỡ nhìn.",
+      "giai": "V + 得 + 惨不忍睹 (bổ ngữ trình độ)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这次比赛我们输了十个球，结果",
+       "。"
+      ],
+      "dap": [
+       [
+        "惨不忍睹"
+       ]
+      ],
+      "chon": [
+       "惨不忍睹",
+       "不约而同",
+       "坚持不懈"
+      ],
+      "goiY": "Trận này chúng tôi thua mười bàn, kết quả thảm hại.",
+      "giai": "Cách dùng cường điệu, hài hước."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "新闻里那些",
+       "的画面，让很多观众流下了眼泪。"
+      ],
+      "dap": [
+       [
+        "惨不忍睹"
+       ]
+      ],
+      "chon": [
+       "惨不忍睹",
+       "明码标价",
+       "心急火燎"
+      ],
+      "goiY": "Những hình ảnh thảm không nỡ nhìn trên bản tin khiến nhiều khán giả rơi nước mắt.",
+      "giai": "惨不忍睹的 + 画面 (định ngữ)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "他第一次做蛋糕，蛋糕烤得",
+       "，全家人却都说好吃。"
+      ],
+      "dap": [
+       [
+        "惨不忍睹"
+       ]
+      ],
+      "chon": [
+       "惨不忍睹",
+       "忧心忡忡",
+       "评头论足"
+      ],
+      "goiY": "Lần đầu anh ấy làm bánh, bánh nướng ra thảm hại, vậy mà cả nhà đều khen ngon.",
+      "giai": "烤得惨不忍睹 — bổ ngữ trình độ."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "惨不忍睹",
+       "被",
+       "这片森林",
+       "烧得"
+      ],
+      "dap": [
+       "这片森林被烧得惨不忍睹。"
+      ],
+      "goiY": "Khu rừng này bị thiêu rụi thảm không nỡ nhìn.",
+      "giai": "A 被 V 得 惨不忍睹."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "事故现场非常惨不忍睹。",
+      "dung": false,
+      "sua": "事故现场惨不忍睹。",
+      "giai": "Không thêm 非常 trước thành ngữ đã mang mức độ cực cao."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他的字写得惨不忍睹，老师根本看不清。",
+      "dung": true,
+      "giai": "Cường điệu: chữ xấu thảm hại — đúng."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "那场洪水过后，＿＿＿。",
+      "goiY": "Dùng V + 得 + 惨不忍睹",
+      "mau": "那场洪水过后，村子里的房子被冲得惨不忍睹。",
+      "can": [
+       [
+        "惨不忍睹"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "第一次自己剪头发，＿＿＿。",
+      "goiY": "Dùng 惨不忍睹 với giọng hài hước",
+      "mau": "第一次自己剪头发，结果剪得惨不忍睹，只好戴着帽子出门。",
+      "can": [
+       [
+        "惨不忍睹"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Sau cơn bão, vườn cây ăn quả của chú tôi bị tàn phá thảm không nỡ nhìn.",
+      "dap": [
+       "台风过后，我叔叔的果园被破坏得惨不忍睹。",
+       "台风过后，叔叔家的果园被毁得惨不忍睹。"
+      ],
+      "py": "Táifēng guòhòu, wǒ shūshu de guǒyuán bèi pòhuài de cǎnbùrěndǔ.",
+      "goiY": "Dịch sang tiếng Trung, dùng 惨不忍睹.",
+      "giai": "“Bị tàn phá thảm không nỡ nhìn” = 被破坏得惨不忍睹 (bị động + bổ ngữ trình độ)."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "11",
+  "ten": "「井然有序」",
+  "tenVn": "",
+  "cauTruc": [
+   "A（摆／安排）得井然有序 — A được sắp xếp ngay ngắn đâu ra đấy",
+   "S 井然有序地 + V — S … một cách trật tự"
+  ],
+  "giaiThich": "Thành ngữ (jǐngrán-yǒuxù). Sách giảng: 有条理，有次序，整齐不乱 — có trật tự, có thứ lớp, ngay ngắn không lộn xộn; 井然 = dáng ngay ngắn chỉnh tề, 序 = 次序 (thứ tự). Dùng cho cách sắp xếp đồ vật, hàng lối người, công việc, tổ chức: 摆得井然有序, 井然有序地进入, 一切井然有序. Gần nghĩa: 秩序井然 (đã gặp ở 顶石 Bài 5 — nghiêng về “trật tự chung”), 有条不紊 (làm việc đâu ra đấy). Trái nghĩa: 乱七八糟, 杂乱无章. Trong bài, tác giả mỉa mai: các ông bà ngồi “trật tự đâu ra đấy” như ở hội chợ.",
+  "viDu": [
+   {
+    "zh": "一字排开的大爷大妈，坐在小板凳上，每人面前的空地上摆一张纸片，整整齐齐，井然有序，乍一看简直无异于一场大型的展销会。",
+    "py": "Yízì páikāi de dàye dàmā, zuò zài xiǎo bǎndèng shàng, měi rén miànqián de kòng dì shang bǎi yì zhāng zhǐpiàn, zhěngzhěng-qíqí, jǐngrán yǒuxù, zhà yí kàn jiǎnzhí wúyìyú yì chǎng dàxíng de zhǎnxiāohuì.",
+    "vn": "Các ông các bà ngồi thành một hàng dài trên những chiếc ghế đẩu nhỏ, trên khoảng đất trống trước mặt mỗi người đặt một tờ giấy, ngay ngắn chỉnh tề, trật tự đâu ra đấy — thoạt nhìn chẳng khác gì một hội chợ triển lãm bán hàng quy mô lớn."
+   },
+   {
+    "zh": "同学们井然有序地进入操场。",
+    "py": "Tóngxuémen jǐngrán yǒuxù de jìnrù cāochǎng.",
+    "vn": "Các bạn học sinh trật tự tiến vào sân trường."
+   },
+   {
+    "zh": "走进客厅，只见各样家具摆得井然有序，且窗明几净，看了真让人舒心。",
+    "py": "Zǒujìn kètīng, zhǐ jiàn gèyàng jiājù bǎi de jǐngrán yǒuxù, qiě chuāngmíng jījìng, kàn le zhēn ràng rén shū xīn.",
+    "vn": "Bước vào phòng khách, chỉ thấy đồ đạc bày biện ngăn nắp, lại thêm cửa sáng bàn sạch, nhìn thật dễ chịu."
+   },
+   {
+    "zh": "虽然排队的人多达上千，但在志愿者的引导下，现场依然井然有序，与以往形成了鲜明的对比。",
+    "py": "Suīrán páiduì de rén duō dá shàng qiān, dàn zài zhìyuànzhě de yǐndǎo xià, xiànchǎng yīrán jǐngrán yǒuxù, yǔ yǐwǎng xíngchéng le xiānmíng de duìbǐ.",
+    "vn": "Dù người xếp hàng lên tới cả nghìn, nhưng nhờ tình nguyện viên hướng dẫn, hiện trường vẫn trật tự đâu ra đấy, khác hẳn trước đây. (Ôn 秩序井然 — 顶石 Bài 5: hai thành ngữ cùng nghĩa)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他的房间井然有序地乱。",
+    "why": "Hai ý mâu thuẫn: 井然有序 là gọn gàng, không đi với 乱.",
+    "dung": "他的房间乱七八糟。"
+   },
+   {
+    "sai": "会议井然有序得进行。",
+    "why": "Làm trạng ngữ trước động từ phải dùng 地, không dùng 得.",
+    "dung": "会议井然有序地进行。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "图书馆里的书按类别摆得",
+       "。"
+      ],
+      "dap": [
+       [
+        "井然有序"
+       ]
+      ],
+      "chon": [
+       "井然有序",
+       "惨不忍睹",
+       "心急火燎"
+      ],
+      "goiY": "Sách trong thư viện được xếp theo loại ngay ngắn đâu ra đấy.",
+      "giai": "V + 得 + 井然有序."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "乘客们",
+       "地上了车，没有一个人插队。"
+      ],
+      "dap": [
+       [
+        "井然有序"
+       ]
+      ],
+      "chon": [
+       "井然有序",
+       "不约而同",
+       "忧心忡忡"
+      ],
+      "goiY": "Hành khách lên xe một cách trật tự, không ai chen ngang.",
+      "giai": "井然有序地 + V."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "新经理来了以后，公司的工作变得",
+       "。"
+      ],
+      "dap": [
+       [
+        "井然有序"
+       ]
+      ],
+      "chon": [
+       "井然有序",
+       "哭笑不得",
+       "急功近利"
+      ],
+      "goiY": "Từ khi giám đốc mới đến, công việc của công ty trở nên đâu ra đấy.",
+      "giai": "变得 + 井然有序."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "考场里一切",
+       "，考生们安静地等待开考。"
+      ],
+      "dap": [
+       [
+        "井然有序"
+       ]
+      ],
+      "chon": [
+       "井然有序",
+       "评头论足",
+       "有血有肉"
+      ],
+      "goiY": "Trong phòng thi mọi thứ trật tự, thí sinh lặng lẽ chờ giờ thi.",
+      "giai": "一切 + 井然有序 (vị ngữ)."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "井然有序",
+       "厨房里",
+       "各种调料",
+       "摆放得"
+      ],
+      "dap": [
+       "厨房里各种调料摆放得井然有序。"
+      ],
+      "goiY": "Trong bếp, các loại gia vị được bày ngăn nắp.",
+      "giai": "Nơi chốn + chủ ngữ + V 得 + 井然有序."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "虽然人很多，但是现场井然有序。",
+      "dung": true,
+      "giai": "Đối lập 人多 — 井然有序: đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他的桌子上书本乱放，井然有序。",
+      "dung": false,
+      "sua": "他的桌子上书本乱放，乱七八糟。",
+      "giai": "乱放 mâu thuẫn với 井然有序."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "国庆节的时候，地铁站里虽然人山人海，＿＿＿。",
+      "goiY": "Dùng 井然有序 làm vế đối lập",
+      "mau": "国庆节的时候，地铁站里虽然人山人海，但大家排着队上下车，井然有序。",
+      "can": [
+       [
+        "井然有序"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "妈妈是一个很会持家的人，＿＿＿。",
+      "goiY": "Dùng V + 得 + 井然有序",
+      "mau": "妈妈是一个很会持家的人，家里的大事小事都被她安排得井然有序。",
+      "can": [
+       [
+        "井然有序"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Lễ khai giảng tuy có hai nghìn học sinh tham gia nhưng được tổ chức rất trật tự.",
+      "dap": [
+       "开学典礼虽然有两千名学生参加，但组织得井然有序。",
+       "虽然有两千多名学生参加开学典礼，但整个典礼井然有序。"
+      ],
+      "py": "Kāixué diǎnlǐ suīrán yǒu liǎngqiān míng xuésheng cānjiā, dàn zǔzhī de jǐngrán yǒuxù.",
+      "goiY": "Dịch sang tiếng Trung, dùng 井然有序.",
+      "giai": "“Được tổ chức rất trật tự” = 组织得井然有序 (không thêm 很)."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "12",
+  "ten": "「有血有肉」",
+  "tenVn": "",
+  "cauTruc": [
+   "有血有肉的 + N — N sống động, bằng xương bằng thịt",
+   "（人物／文章）写得有血有肉 — viết sống động, có hồn"
+  ],
+  "giaiThich": "Thành ngữ (yǒuxuè-yǒuròu). Sách giảng: 比喻富有生命的活力和内容。多用来形容文艺作品中人物形象生动 — ví điều gì đó giàu sức sống và nội dung; phần nhiều dùng để khen hình tượng nhân vật trong tác phẩm văn nghệ sinh động. Tiếng Việt có sẵn “bằng xương bằng thịt” (khi nói con người thật) và “sống động, có hồn” (khi khen nhân vật, bài viết). Trong bài: 一个个有血有肉、有思想有灵魂的男孩女孩 — nhấn mạnh họ là những con người thật, sống động, bị “ép dẹt” thành tờ giấy A4. Thường làm định ngữ: 有血有肉的人物／人／形象; hoặc bổ ngữ: 写得有血有肉. Trái nghĩa: 干巴巴, 空洞.",
+  "viDu": [
+   {
+    "zh": "此刻，一个个有血有肉、有思想有灵魂的男孩女孩，一律被压扁成一张张A4纸，被抽出一条条硬性条件，躺在被太阳烤热的水泥地上，供众人评头论足。",
+    "py": "Cǐkè, yígègè yǒuxuè yǒuròu, yǒu sīxiǎng yǒu línghún de nánhái nǚhái, yílǜ bèi yābiǎn chéng yì zhāngzhāng A4 zhǐ, bèi chōuchū yì tiáotiáo yìngxìng tiáojiàn, tǎng zài bèi tàiyang kǎo rè de shuǐní dì shang, gōng zhòngrén píngtóu lùnzú.",
+    "vn": "Lúc này, từng chàng trai, cô gái bằng xương bằng thịt, có suy nghĩ, có tâm hồn, đều bị ép dẹt thành từng tờ giấy A4, bị rút ra thành từng điều kiện cứng nhắc, nằm trên nền xi măng bị nắng nung nóng, mặc cho thiên hạ bình phẩm, soi mói."
+   },
+   {
+    "zh": "这部小说塑造了一个有血有肉、个性鲜明的人物形象，读后让人久久难忘。",
+    "py": "Zhè bù xiǎoshuō sùzào le yí gè yǒuxuè yǒuròu, gèxìng xiānmíng de rénwù xíngxiàng, dú hòu ràng rén jiǔjiǔ nánwàng.",
+    "vn": "Cuốn tiểu thuyết này khắc hoạ một hình tượng nhân vật sống động, cá tính rõ nét, đọc xong khiến người ta nhớ mãi."
+   },
+   {
+    "zh": "任何一个有血有肉的人看到这个场景都会不由得落泪。",
+    "py": "Rènhé yí gè yǒuxuè yǒuròu de rén kàndào zhège chǎngjǐng dōu huì bùyóude luòlèi.",
+    "vn": "Bất kỳ người nào có máu thịt, có trái tim nhìn thấy cảnh này cũng sẽ bất giác rơi lệ."
+   },
+   {
+    "zh": "他的作文没有空话套话，写的都是身边的小事，反倒显得有血有肉。",
+    "py": "Tā de zuòwén méiyǒu kōnghuà tào huà, xiě de dōu shì shēnbiān de xiǎoshì, fǎndào xiǎnde yǒuxuè yǒuròu.",
+    "vn": "Bài văn của cậu ấy không có lời sáo rỗng, viết toàn chuyện nhỏ quanh mình, vậy mà lại rất có hồn. (Ôn 反倒 — 顶石 Bài 1)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "这块牛排有血有肉，很好吃。",
+    "why": "有血有肉 là nghĩa bóng (sống động, con người thật), không dùng tả món ăn.",
+    "dung": "这块牛排很嫩，很好吃。"
+   },
+   {
+    "sai": "这个人物写得很有血有肉。",
+    "why": "Thành ngữ thường không thêm 很.",
+    "dung": "这个人物写得有血有肉。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "作者把每个普通人都写得",
+       "，读起来非常感人。"
+      ],
+      "dap": [
+       [
+        "有血有肉"
+       ]
+      ],
+      "chon": [
+       "有血有肉",
+       "惨不忍睹",
+       "井然有序"
+      ],
+      "goiY": "Tác giả viết mỗi người bình thường đều sống động, đọc rất cảm động.",
+      "giai": "V + 得 + 有血有肉."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "历史书里的人物不只是名字，他们也是一个个",
+       "的人。"
+      ],
+      "dap": [
+       [
+        "有血有肉"
+       ]
+      ],
+      "chon": [
+       "有血有肉",
+       "明码标价",
+       "急功近利"
+      ],
+      "goiY": "Nhân vật trong sách sử không chỉ là cái tên, họ cũng là từng con người bằng xương bằng thịt.",
+      "giai": "有血有肉的 + 人."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这篇报道用真实的故事代替了干巴巴的数字，显得",
+       "。"
+      ],
+      "dap": [
+       [
+        "有血有肉"
+       ]
+      ],
+      "chon": [
+       "有血有肉",
+       "哭笑不得",
+       "忧心忡忡"
+      ],
+      "goiY": "Bài phóng sự dùng câu chuyện thật thay cho những con số khô khan, nên rất có hồn.",
+      "giai": "Đối lập 干巴巴 ↔ 有血有肉."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "演员只有真正理解角色，才能把角色演得",
+       "。"
+      ],
+      "dap": [
+       [
+        "有血有肉"
+       ]
+      ],
+      "chon": [
+       "有血有肉",
+       "不约而同",
+       "坚持不懈"
+      ],
+      "goiY": "Diễn viên chỉ khi thật sự hiểu vai diễn mới diễn được vai sống động.",
+      "giai": "Khen diễn xuất / nhân vật."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "有血有肉的",
+       "人物形象",
+       "一个",
+       "他塑造了"
+      ],
+      "dap": [
+       "他塑造了一个有血有肉的人物形象。"
+      ],
+      "goiY": "Ông ấy đã khắc hoạ một hình tượng nhân vật sống động.",
+      "giai": "塑造 + 一个 + 有血有肉的 + 人物形象."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "我们不是机器，而是有血有肉的人。",
+      "dung": true,
+      "giai": "Nhấn mạnh con người thật có cảm xúc — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "这道菜有血有肉，营养丰富。",
+      "dung": false,
+      "sua": "这道菜有荤有素，营养丰富。",
+      "giai": "Tả món ăn có cả thịt lẫn rau dùng 有荤有素; 有血有肉 là nghĩa bóng."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "好的小说不在于故事多离奇，＿＿＿。",
+      "goiY": "Dùng 有血有肉 (ôn 不在于……而在于……)",
+      "mau": "好的小说不在于故事多离奇，而在于人物是否有血有肉。",
+      "can": [
+       [
+        "有血有肉"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "相亲简历上只有房子、车子和收入，＿＿＿。",
+      "goiY": "Dùng 有血有肉 phê phán cách nhìn người như “điều kiện”",
+      "mau": "相亲简历上只有房子、车子和收入，却看不到一个有血有肉、有喜怒哀乐的人。",
+      "can": [
+       [
+        "有血有肉"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Nhân vật trong phim này rất sống động, như thể là những người hàng xóm quanh ta.",
+      "dap": [
+       "这部电影里的人物有血有肉，就像是我们身边的邻居。",
+       "这部电影的人物塑造得有血有肉，仿佛就是我们身边的邻居。"
+      ],
+      "py": "Zhè bù diànyǐng lǐ de rénwù yǒuxuè yǒuròu, jiù xiàng shì wǒmen shēnbiān de línjū.",
+      "goiY": "Dịch sang tiếng Trung, dùng 有血有肉.",
+      "giai": "“Rất sống động” khen nhân vật = 有血有肉 (không thêm 很); “như thể” = 就像 / 仿佛."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "13",
+  "ten": "「评头论足」",
+  "tenVn": "",
+  "cauTruc": [
+   "对 A 评头论足 — bình phẩm, soi mói A",
+   "供人／任人评头论足 — mặc cho người ta soi mói"
+  ],
+  "giaiThich": "Thành ngữ (píngtóu-lùnzú). Sách giảng: 泛指对人对事随意发表评论，多方挑剔 — nói chung là tuỳ tiện bình phẩm người hay việc, bới móc đủ đường. Gốc: “bình đầu luận chân” — xét từ đầu đến chân dung mạo phụ nữ (ý chê). Luôn mang nghĩa XẤU: soi mói, bắt bẻ. Cấu trúc thường gặp: 对……评头论足 (bình phẩm ai / cái gì), 供／任人评头论足 (mặc cho thiên hạ soi mói), 别人的评头论足 (dùng như danh từ). Tiếng Việt: “bình phẩm soi mói”, “chê bai từ đầu đến chân”, “xăm soi”. Gần nghĩa: 说三道四, 指手画脚.",
+  "viDu": [
+   {
+    "zh": "此刻，一个个有血有肉、有思想有灵魂的男孩女孩，一律被压扁成一张张A4纸，被抽出一条条硬性条件，躺在被太阳烤热的水泥地上，供众人评头论足。",
+    "py": "Cǐkè, yígègè yǒuxuè yǒuròu, yǒu sīxiǎng yǒu línghún de nánhái nǚhái, yílǜ bèi yābiǎn chéng yì zhāngzhāng A4 zhǐ, bèi chōuchū yì tiáotiáo yìngxìng tiáojiàn, tǎng zài bèi tàiyang kǎo rè de shuǐní dì shang, gōng zhòngrén píngtóu lùnzú.",
+    "vn": "Lúc này, từng chàng trai, cô gái bằng xương bằng thịt, có suy nghĩ, có tâm hồn, đều bị ép dẹt thành từng tờ giấy A4, bị rút ra thành từng điều kiện cứng nhắc, nằm trên nền xi măng bị nắng nung nóng, mặc cho thiên hạ bình phẩm, soi mói."
+   },
+   {
+    "zh": "随便对别人的容貌评头论足是非常没有教养的行为。",
+    "py": "Suíbiàn duì biérén de róngmào píngtóu lùnzú shì fēicháng méiyǒu jiàoyǎng de xíngwéi.",
+    "vn": "Tuỳ tiện bình phẩm dung mạo người khác là hành vi rất thiếu giáo dục."
+   },
+   {
+    "zh": "他是一个自信的人，根本不在乎别人的评头论足。",
+    "py": "Tā shì yí gè zìxìn de rén, gēnběn bú zàihu biérén de píngtóu lùnzú.",
+    "vn": "Anh ấy là người tự tin, hoàn toàn không để tâm tới những lời soi mói của người khác."
+   },
+   {
+    "zh": "逢年过节回到老家，亲戚们总爱对年轻人的工作和婚事评头论足。",
+    "py": "Féngnián guòjié huídào lǎojiā, qīnqi men zǒng ài duì niánqīngrén de gōngzuò hé hūnshì píngtóu lùnzú.",
+    "vn": "Mỗi dịp lễ Tết về quê, họ hàng lúc nào cũng thích bình phẩm chuyện công việc và chuyện cưới xin của người trẻ. (Ôn 逢年过节 — 顶石 Bài 4)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "老师对我的作文评头论足，给了很多有用的建议。",
+    "why": "评头论足 mang nghĩa xấu (soi mói, bới móc); góp ý xây dựng thì nói 认真点评 / 提出建议.",
+    "dung": "老师认真点评了我的作文，给了很多有用的建议。"
+   },
+   {
+    "sai": "大家评头论足他的新发型。",
+    "why": "Thành ngữ không mang tân ngữ trực tiếp; dùng 对……评头论足.",
+    "dung": "大家对他的新发型评头论足。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "明星的一举一动都会被网友",
+       "。"
+      ],
+      "dap": [
+       [
+        "评头论足"
+       ]
+      ],
+      "chon": [
+       "评头论足",
+       "井然有序",
+       "有血有肉"
+      ],
+      "goiY": "Mỗi cử chỉ của ngôi sao đều bị cư dân mạng bình phẩm soi mói.",
+      "giai": "被 + 人 + 评头论足."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "自己不做事，却总爱对别人的工作",
+       "，这样的人最让人讨厌。"
+      ],
+      "dap": [
+       [
+        "评头论足"
+       ]
+      ],
+      "chon": [
+       "评头论足",
+       "坚持不懈",
+       "心急火燎"
+      ],
+      "goiY": "Bản thân chẳng làm gì, lại cứ thích soi mói công việc của người khác — người như vậy đáng ghét nhất.",
+      "giai": "对……评头论足."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "她穿什么是她的自由，用不着我们",
+       "。"
+      ],
+      "dap": [
+       [
+        "评头论足"
+       ]
+      ],
+      "chon": [
+       "评头论足",
+       "不约而同",
+       "惨不忍睹"
+      ],
+      "goiY": "Cô ấy mặc gì là quyền của cô ấy, chẳng cần chúng ta bình phẩm.",
+      "giai": "Phê phán việc soi mói người khác."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "做好自己的事，别太在意旁人的",
+       "。"
+      ],
+      "dap": [
+       [
+        "评头论足"
+       ]
+      ],
+      "chon": [
+       "评头论足",
+       "明码标价",
+       "忧心忡忡"
+      ],
+      "goiY": "Làm tốt việc của mình, đừng quá để tâm lời soi mói của người ngoài.",
+      "giai": "旁人的 + 评头论足 (dùng như danh từ)."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "评头论足",
+       "对",
+       "别人的长相",
+       "不要"
+      ],
+      "dap": [
+       "不要对别人的长相评头论足。"
+      ],
+      "goiY": "Đừng bình phẩm ngoại hình của người khác.",
+      "giai": "不要 + 对 + N + 评头论足."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "奶奶对新来的邻居评头论足，说了半天。",
+      "dung": true,
+      "giai": "Dùng với 对……, nghĩa soi mói — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "专家们评头论足了这个方案，给出了很多专业意见。",
+      "dung": false,
+      "sua": "专家们认真讨论了这个方案，给出了很多专业意见。",
+      "giai": "Góp ý chuyên môn tích cực không dùng 评头论足 (nghĩa xấu), và thành ngữ không mang 了 + tân ngữ."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "在相亲公园里，一张张简历被摆在地上，＿＿＿。",
+      "goiY": "Dùng 供／任人评头论足",
+      "mau": "在相亲公园里，一张张简历被摆在地上，任人评头论足。",
+      "can": [
+       [
+        "评头论足"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "一个真正有修养的人，＿＿＿。",
+      "goiY": "Dùng 不会对……评头论足",
+      "mau": "一个真正有修养的人，从来不会对别人的外貌和家境评头论足。",
+      "can": [
+       [
+        "评头论足"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Mạng xã hội khiến ai cũng có thể bình phẩm soi mói đời tư của người khác.",
+      "dap": [
+       "社交网络让每个人都可以对别人的私生活评头论足。",
+       "社交媒体使人人都能对他人的私生活评头论足。"
+      ],
+      "py": "Shèjiāo wǎngluò ràng měi gè rén dōu kěyǐ duì biérén de sīshēnghuó píngtóu lùnzú.",
+      "goiY": "Dịch sang tiếng Trung, dùng 对……评头论足.",
+      "giai": "“Bình phẩm soi mói đời tư” = 对……私生活评头论足."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "14",
+  "ten": "「待价而沽」",
+  "tenVn": "",
+  "cauTruc": [
+   "（物／人）正（在）待价而沽 — đang chờ giá cao / chờ điều kiện tốt",
+   "待价而沽的 + N — (kiểu) … chờ giá cao mới bán"
+  ],
+  "giaiThich": "Thành ngữ (dàijià'érgū). Sách giảng: 指等待有高价钱才出售 — chờ có giá cao mới bán (沽 = bán). Gốc 《论语》: Khổng Tử ví mình như viên ngọc đẹp chờ người trả giá xứng đáng — tức chờ thời cơ ra làm quan (原比喻等待时机出来做官). Về sau phần nhiều ví việc chờ người biết trọng tài năng mình, hoặc chờ đãi ngộ, điều kiện tốt mới chịu nhận việc. Sắc thái: trung tính khi nói người tài, hàng quý (正待价而沽); mang giọng mỉa mai khi nói con người bị biến thành hàng hoá như trong bài: 这种待价而沽的商品式相亲. Tiếng Việt: “chờ giá cao mới bán”, “làm cao chờ giá”.",
+  "viDu": [
+   {
+    "zh": "这种待价而沽的商品式相亲被网友们开玩笑地称为“人口贩卖市场”。",
+    "py": "Zhè zhǒng dàijià ér gū de shāngpǐn shì xiāngqīn bèi wǎngyǒumen kāiwánxiào de chēngwéi “rénkǒu fànmài shìchǎng”.",
+    "vn": "Kiểu xem mắt như hàng hoá chờ giá cao mới bán này bị cư dân mạng đùa gọi là “chợ buôn người”."
+   },
+   {
+    "zh": "他刚离职，就被猎头公司盯上了，正待价而沽。",
+    "py": "Tā gāng lízhí, jiù bèi liètóu gōngsī dīng shàng le, zhèng dàijià ér gū.",
+    "vn": "Anh ấy vừa nghỉ việc đã bị các công ty săn đầu người để mắt tới, giờ đang chờ chỗ trả giá cao."
+   },
+   {
+    "zh": "这幅新发现的毕加索画作正在拍卖会上待价而沽，相信会拍出高价。",
+    "py": "Zhè fú xīn fāxiàn de Bìjiāsuǒ huàzuò zhèngzài pāimàihuì shàng dàijià ér gū, xiāngxìn huì pāichū gāo jià.",
+    "vn": "Bức tranh Picasso mới được phát hiện này đang chờ giá tại buổi đấu giá, tin rằng sẽ được bán với giá cao."
+   },
+   {
+    "zh": "房价一涨，有的房东索性不急着出租，把房子空着待价而沽。",
+    "py": "Fángjià yì zhǎng, yǒude fángdōng suǒxìng bù jí zhe chūzū, bǎ fángzi kòngzhe dàijià ér gū.",
+    "vn": "Giá nhà vừa tăng, có chủ nhà bèn không vội cho thuê, để nhà trống chờ giá cao. (Ôn 索性 — bài này)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "这件衣服在打折，待价而沽，快去买吧。",
+    "why": "Đang giảm giá là bán rẻ, trái hẳn với “chờ giá cao mới bán”.",
+    "dung": "这件衣服在打折，价格很便宜，快去买吧。"
+   },
+   {
+    "sai": "他把房子待价而沽了。",
+    "why": "Thành ngữ không mang tân ngữ, không dùng trong câu 把.",
+    "dung": "他的房子正待价而沽。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "这位优秀的教练合同到期后，正",
+       "，好几家俱乐部都在找他。"
+      ],
+      "dap": [
+       [
+        "待价而沽"
+       ]
+      ],
+      "chon": [
+       "待价而沽",
+       "评头论足",
+       "井然有序"
+      ],
+      "goiY": "Vị huấn luyện viên giỏi này hết hợp đồng, đang chờ đãi ngộ tốt, mấy câu lạc bộ đều đang tìm ông.",
+      "giai": "正 + 待价而沽 (người tài chờ điều kiện tốt)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这批古董被收藏家留在手里",
+       "，迟迟不肯出手。"
+      ],
+      "dap": [
+       [
+        "待价而沽"
+       ]
+      ],
+      "chon": [
+       "待价而沽",
+       "有血有肉",
+       "惨不忍睹"
+      ],
+      "goiY": "Lô đồ cổ này được nhà sưu tầm giữ trong tay chờ giá cao, mãi không chịu bán.",
+      "giai": "待价而沽 + 迟迟不肯出手."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "把孩子的学历、收入写在纸上",
+       "，这样的相亲让年轻人很反感。"
+      ],
+      "dap": [
+       [
+        "待价而沽"
+       ]
+      ],
+      "chon": [
+       "待价而沽",
+       "不约而同",
+       "急功近利"
+      ],
+      "goiY": "Viết học vấn, thu nhập của con lên giấy chờ “giá cao”, kiểu xem mắt này khiến người trẻ rất phản cảm.",
+      "giai": "Sắc thái mỉa mai: người bị coi như hàng hoá."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "有的毕业生手里有好几个工作机会，还在",
+       "。"
+      ],
+      "dap": [
+       [
+        "待价而沽"
+       ]
+      ],
+      "chon": [
+       "待价而沽",
+       "心急火燎",
+       "忧心忡忡"
+      ],
+      "goiY": "Có sinh viên tốt nghiệp trong tay có mấy cơ hội việc làm mà vẫn đang làm cao chờ chỗ tốt hơn.",
+      "giai": "还在 + 待价而沽."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "待价而沽",
+       "这块地",
+       "开发商",
+       "正"
+      ],
+      "dap": [
+       "这块地开发商正待价而沽。"
+      ],
+      "goiY": "Khu đất này chủ đầu tư đang giữ chờ giá cao.",
+      "giai": "Chủ đề + chủ ngữ + 正 + 待价而沽."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "这位球星合同即将到期，正待价而沽。",
+      "dung": true,
+      "giai": "Người tài chờ điều kiện tốt — đúng nghĩa mở rộng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "商店为了清库存，把衣服待价而沽。",
+      "dung": false,
+      "sua": "商店为了清库存，把衣服打折甩卖。",
+      "giai": "Xả hàng tồn là bán rẻ; 待价而沽 không mang tân ngữ."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "这个年轻的设计师作品很受欢迎，＿＿＿。",
+      "goiY": "Dùng 正待价而沽",
+      "mau": "这个年轻的设计师作品很受欢迎，几家大公司都向他发出了邀请，他正待价而沽。",
+      "can": [
+       [
+        "待价而沽"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "婚姻不是买卖，＿＿＿。",
+      "goiY": "Dùng 待价而沽 phê phán kiểu xem mắt coi người như hàng",
+      "mau": "婚姻不是买卖，把子女当成商品待价而沽，最后伤害的是孩子的幸福。",
+      "can": [
+       [
+        "待价而沽"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Căn nhà cổ này chủ nhà giữ đã mấy năm, chờ giá cao mới bán.",
+      "dap": [
+       "这座老房子房主留了好几年，待价而沽。",
+       "这套老房子房主已经留了好几年，一直待价而沽。"
+      ],
+      "py": "Zhè zuò lǎo fángzi fángzhǔ liú le hǎojǐ nián, dàijià ér gū.",
+      "goiY": "Dịch sang tiếng Trung, dùng 待价而沽.",
+      "giai": "“Chờ giá cao mới bán” gói gọn trong 待价而沽."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "15",
+  "ten": "「揠苗助长」",
+  "tenVn": "",
+  "cauTruc": [
+   "……，（这）无异于揠苗助长 — … chẳng khác gì nhổ mạ cho lúa mau lớn",
+   "不能揠苗助长，要循序渐进 — không được nóng vội, phải từng bước"
+  ],
+  "giaiThich": "Thành ngữ (yàmiáo-zhùzhǎng). Sách giảng: 意思是把苗拔起来，帮助其成长。比喻违反事物的发展规律，急于求成，最后事与愿违 — nhổ mạ lên để “giúp” nó mau lớn; ví việc đi ngược quy luật phát triển, nóng vội muốn thành công, cuối cùng hỏng việc. Điển tích 《孟子》: người nước Tống chê lúa mọc chậm, bèn nhổ từng cây lên một chút, về khoe “giúp lúa lớn”, con trai ra ruộng thì lúa đã héo hết. Còn viết 拔苗助长. 揠 (yà) = nhổ lên; 长 đọc zhǎng (lớn lên). Tiếng Việt: “nhổ mạ cho lúa mau lớn”, “dục tốc bất đạt”. Hay dùng trong giáo dục: 不要揠苗助长. Gần nghĩa: 急于求成, 急功近利. Trái nghĩa: 循序渐进 (từng bước một).",
+  "viDu": [
+   {
+    "zh": "大爷大妈们通过浏览相亲材料，以及看似闲聊、实则互相摸底的方式，就想为子女找到另一半。心情如此迫切，简直有些揠苗助长、急功近利的意味了。",
+    "py": "Dàye dàmā men tōngguò liúlǎn xiāngqīn cáiliào, yǐjí kànsì xiánliáo, shízé hùxiāng mōdǐ de fāngshì, jiù xiǎng wèi zǐnǚ zhǎodào lìng yíbàn. Xīnqíng rúcǐ pòqiè, jiǎnzhí yǒuxiē yàmiáo zhùzhǎng, jígōng jìnlì de yìwèi le.",
+    "vn": "Các ông các bà chỉ bằng cách lướt qua hồ sơ xem mắt, cộng với những cuộc trò chuyện tưởng như tán gẫu nhưng thực ra là dò hỏi “gốc gác” lẫn nhau, đã muốn tìm được nửa kia cho con. Nóng lòng đến mức ấy thì quả thật có phần “nhổ mạ cho lúa mau lớn”, nôn nóng cầu lợi trước mắt."
+   },
+   {
+    "zh": "因势利导能使事情获得成功；揠苗助长反而会导致事情的失败。",
+    "py": "Yīnshì lìdǎo néng shǐ shìqing huòdé chénggōng; yàmiáo zhùzhǎng fǎn'ér huì dǎozhì shìqing de shībài.",
+    "vn": "Thuận thế mà dẫn dắt thì việc sẽ thành; nhổ mạ cho lúa mau lớn ngược lại sẽ dẫn đến thất bại."
+   },
+   {
+    "zh": "学习要循序渐进，若是急于求成，最后只能落得个揠苗助长的后果，得不偿失。",
+    "py": "Xuéxí yào xúnxù jiànjìn, ruòshì jíyú qiúchéng, zuìhòu zhǐ néng luò de gè yàmiáo zhùzhǎng de hòuguǒ, débùchángshī.",
+    "vn": "Học phải từng bước một; nếu nóng vội muốn thành, cuối cùng chỉ chuốc lấy hậu quả “nhổ mạ cho lúa mau lớn”, được chẳng bù mất. (Sách in 循序渐近 — lỗi in, đúng là 循序渐进)"
+   },
+   {
+    "zh": "让三岁的孩子每天背一百个英语单词，无异于揠苗助长。",
+    "py": "Ràng sān suì de háizi měitiān bèi yìbǎi gè Yīngyǔ dāncí, wúyìyú yàmiáo zhùzhǎng.",
+    "vn": "Bắt đứa trẻ ba tuổi mỗi ngày học thuộc một trăm từ tiếng Anh chẳng khác gì nhổ mạ cho lúa mau lớn. (Ôn 无异于 — 顶石 Bài 10)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他每天坚持锻炼，揠苗助长，身体越来越好。",
+    "why": "揠苗助长 là nóng vội làm hỏng việc (nghĩa xấu), không dùng cho việc kiên trì có kết quả tốt.",
+    "dung": "他每天坚持锻炼，循序渐进，身体越来越好。"
+   },
+   {
+    "sai": "家长揠苗助长了孩子。",
+    "why": "Thành ngữ không mang tân ngữ; nói 这样做是揠苗助长.",
+    "dung": "家长这样逼孩子，简直是揠苗助长。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "孩子还小，提前学太难的东西只会",
+       "。"
+      ],
+      "dap": [
+       [
+        "揠苗助长"
+       ]
+      ],
+      "chon": [
+       "揠苗助长",
+       "井然有序",
+       "待价而沽"
+      ],
+      "goiY": "Con còn nhỏ, học trước những thứ quá khó chỉ là nhổ mạ cho lúa mau lớn.",
+      "giai": "Ngữ cảnh giáo dục điển hình."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "培养人才要遵循规律，绝不能",
+       "。"
+      ],
+      "dap": [
+       [
+        "揠苗助长"
+       ]
+      ],
+      "chon": [
+       "揠苗助长",
+       "坚持不懈",
+       "有血有肉"
+      ],
+      "goiY": "Bồi dưỡng nhân tài phải tuân theo quy luật, tuyệt đối không được nóng vội.",
+      "giai": "不能 + 揠苗助长."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "一个月就想把汉语说得跟中国人一样，简直是",
+       "。"
+      ],
+      "dap": [
+       [
+        "揠苗助长"
+       ]
+      ],
+      "chon": [
+       "揠苗助长",
+       "评头论足",
+       "明码标价"
+      ],
+      "goiY": "Một tháng mà muốn nói tiếng Hán như người Trung Quốc, đúng là nhổ mạ cho lúa mau lớn.",
+      "giai": "简直是 + 揠苗助长."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "公司给新员工定的任务太重，结果",
+       "，好几个人都辞职了。"
+      ],
+      "dap": [
+       [
+        "揠苗助长"
+       ]
+      ],
+      "chon": [
+       "揠苗助长",
+       "哭笑不得",
+       "不约而同"
+      ],
+      "goiY": "Công ty giao cho nhân viên mới nhiệm vụ quá nặng, kết quả “dục tốc bất đạt”, mấy người đã xin nghỉ.",
+      "giai": "Hậu quả trái mong muốn."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "揠苗助长",
+       "这种做法",
+       "无异于",
+       "对孩子来说"
+      ],
+      "dap": [
+       "对孩子来说，这种做法无异于揠苗助长。",
+       "这种做法对孩子来说无异于揠苗助长。"
+      ],
+      "goiY": "Đối với trẻ, cách làm này chẳng khác gì nhổ mạ cho lúa mau lớn.",
+      "giai": "对……来说 + 无异于 + 揠苗助长."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "学钢琴要循序渐进，揠苗助长只会让孩子失去兴趣。",
+      "dung": true,
+      "giai": "Đối lập 循序渐进 / 揠苗助长 — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他揠苗助长地完成了任务，得到了老板的表扬。",
+      "dung": false,
+      "sua": "他按部就班地完成了任务，得到了老板的表扬。",
+      "giai": "Nghĩa xấu, hỏng việc — không đi với được khen; cũng không làm trạng ngữ với 地."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "有的家长给孩子报了七八个辅导班，＿＿＿。",
+      "goiY": "Dùng 揠苗助长 nêu đánh giá",
+      "mau": "有的家长给孩子报了七八个辅导班，这样做看似为孩子好，实则是揠苗助长。",
+      "can": [
+       [
+        "揠苗助长"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "感情需要慢慢培养，＿＿＿。",
+      "goiY": "Dùng 揠苗助长 nói về chuyện xem mắt",
+      "mau": "感情需要慢慢培养，见一次面就逼着两个人定下婚事，无异于揠苗助长。",
+      "can": [
+       [
+        "揠苗助长"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Học ngoại ngữ không thể nóng vội; ép mình học thuộc năm trăm từ mỗi ngày chỉ là nhổ mạ cho lúa mau lớn.",
+      "dap": [
+       "学外语不能急于求成，逼自己每天背五百个单词只会揠苗助长。",
+       "学外语急不得，逼着自己每天背五百个单词，无异于揠苗助长。"
+      ],
+      "py": "Xué wàiyǔ bù néng jíyú qiúchéng, bī zìjǐ měitiān bèi wǔbǎi gè dāncí zhǐ huì yàmiáo zhùzhǎng.",
+      "goiY": "Dịch sang tiếng Trung, dùng 揠苗助长.",
+      "giai": "“Nóng vội” = 急于求成 / 急不得; “nhổ mạ cho lúa mau lớn” = 揠苗助长."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "16",
+  "ten": "「急功近利」",
+  "tenVn": "",
+  "cauTruc": [
+   "A 急功近利，（结果）…… — A nôn nóng cầu lợi, (kết quả) …",
+   "急功近利的 + 心态／做法／思想"
+  ],
+  "giaiThich": "Thành ngữ (jígōng-jìnlì). Sách giảng: 指急于在短时间里获得成效和利益 — nóng vội muốn có thành quả và lợi ích trong thời gian ngắn. 急 = vội; 功 = công lao, thành quả; 近利 = lợi trước mắt. Luôn mang nghĩa CHÊ: thiển cận, ăn xổi. Làm vị ngữ (急功近利是不行的), định ngữ (急功近利的心态／做法), hoặc chủ ngữ. Tiếng Việt: “nôn nóng cầu lợi”, “ăn xổi ở thì”, “chỉ thấy lợi trước mắt”. Gần nghĩa: 急于求成 (nóng vội muốn thành — không nhất thiết vì lợi), 揠苗助长. Trái nghĩa: 脚踏实地, 从长计议. Trong bài hai thành ngữ đi liền: 揠苗助长、急功近利.",
+  "viDu": [
+   {
+    "zh": "大爷大妈们通过浏览相亲材料，以及看似闲聊、实则互相摸底的方式，就想为子女找到另一半。心情如此迫切，简直有些揠苗助长、急功近利的意味了。",
+    "py": "Dàye dàmā men tōngguò liúlǎn xiāngqīn cáiliào, yǐjí kànsì xiánliáo, shízé hùxiāng mōdǐ de fāngshì, jiù xiǎng wèi zǐnǚ zhǎodào lìng yíbàn. Xīnqíng rúcǐ pòqiè, jiǎnzhí yǒuxiē yàmiáo zhùzhǎng, jígōng jìnlì de yìwèi le.",
+    "vn": "Các ông các bà chỉ bằng cách lướt qua hồ sơ xem mắt, cộng với những cuộc trò chuyện tưởng như tán gẫu nhưng thực ra là dò hỏi “gốc gác” lẫn nhau, đã muốn tìm được nửa kia cho con. Nóng lòng đến mức ấy thì quả thật có phần “nhổ mạ cho lúa mau lớn”, nôn nóng cầu lợi trước mắt."
+   },
+   {
+    "zh": "做学术研究需要刻苦钻研和长期的努力，急功近利肯定是不行的。",
+    "py": "Zuò xuéshù yánjiū xūyào kèkǔ zuānyán hé chángqī de nǔlì, jígōng jìnlì kěndìng shì bùxíng de.",
+    "vn": "Nghiên cứu học thuật cần khổ công đào sâu và nỗ lực lâu dài, nôn nóng cầu lợi chắc chắn là không được."
+   },
+   {
+    "zh": "这个人眼光短浅，急功近利，成不了大事。",
+    "py": "Zhè ge rén yǎnguāng duǎnqiǎn, jígōng jìnlì, chéng bu liǎo dàshì.",
+    "vn": "Người này tầm nhìn hạn hẹp, chỉ thấy lợi trước mắt, chẳng làm nên việc lớn."
+   },
+   {
+    "zh": "有些地方急功近利，砍光了树林建工厂，结果水土流失越发严重。",
+    "py": "Yǒuxiē dìfang jígōng jìnlì, kǎnguāng le shùlín jiàn gōngchǎng, jiéguǒ shuǐtǔ liúshī yuèfā yánzhòng.",
+    "vn": "Có nơi nôn nóng cầu lợi, chặt trụi rừng để xây nhà máy, kết quả xói mòn đất ngày càng nghiêm trọng. (Ôn 越发 — 顶石 Bài 2)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他工作急功近利，一年就当上了经理，大家都很佩服他。",
+    "why": "急功近利 là nghĩa chê, không dùng để khen thăng tiến nhanh.",
+    "dung": "他工作非常努力，一年就当上了经理，大家都很佩服他。"
+   },
+   {
+    "sai": "我们急功近利了这个机会。",
+    "why": "Thành ngữ không mang tân ngữ.",
+    "dung": "我们不能为了眼前的机会而急功近利。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "企业要想长期发展，就不能",
+       "，只看眼前的利润。"
+      ],
+      "dap": [
+       [
+        "急功近利"
+       ]
+      ],
+      "chon": [
+       "急功近利",
+       "有血有肉",
+       "井然有序"
+      ],
+      "goiY": "Doanh nghiệp muốn phát triển lâu dài thì không được nôn nóng cầu lợi, chỉ nhìn lợi nhuận trước mắt.",
+      "giai": "不能 + 急功近利 + 只看眼前."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "在",
+       "的心态下，很多人只想一夜暴富。"
+      ],
+      "dap": [
+       [
+        "急功近利"
+       ]
+      ],
+      "chon": [
+       "急功近利",
+       "评头论足",
+       "惨不忍睹"
+      ],
+      "goiY": "Với tâm lý ăn xổi, nhiều người chỉ mong giàu lên sau một đêm.",
+      "giai": "急功近利的 + 心态."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "教育是百年大计，",
+       "只会害了孩子。"
+      ],
+      "dap": [
+       [
+        "急功近利"
+       ]
+      ],
+      "chon": [
+       "急功近利",
+       "不约而同",
+       "坚持不懈"
+      ],
+      "goiY": "Giáo dục là kế lâu dài trăm năm, nôn nóng cầu lợi chỉ hại con trẻ.",
+      "giai": "Thành ngữ làm chủ ngữ."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这位导演从不",
+       "，一部电影常常要拍好几年。"
+      ],
+      "dap": [
+       [
+        "急功近利"
+       ]
+      ],
+      "chon": [
+       "急功近利",
+       "心急火燎",
+       "待价而沽"
+      ],
+      "goiY": "Vị đạo diễn này chưa bao giờ ăn xổi, một bộ phim thường quay mấy năm.",
+      "giai": "从不 + 急功近利."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "急功近利",
+       "做事",
+       "不能",
+       "太"
+      ],
+      "dap": [
+       "做事不能太急功近利。"
+      ],
+      "goiY": "Làm việc không thể quá nôn nóng cầu lợi.",
+      "giai": "不能 + 太 + 急功近利 (dạng phủ định khuyên răn có thể thêm 太)."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "急功近利的做法也许能带来一时的好处，却会损害长远的发展。",
+      "dung": true,
+      "giai": "Đúng nghĩa chê, định ngữ cho 做法."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他学习非常急功近利，所以成绩一直很稳定。",
+      "dung": false,
+      "sua": "他学习非常踏实，所以成绩一直很稳定。",
+      "giai": "急功近利 là chê; thành tích ổn định nhờ 踏实 (chắc chắn)."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "有些年轻人刚工作半年就想当经理，＿＿＿。",
+      "goiY": "Dùng 急功近利 khuyên nhủ",
+      "mau": "有些年轻人刚工作半年就想当经理，这种急功近利的想法是很危险的。",
+      "can": [
+       [
+        "急功近利"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "父母挑女婿只看房子和存款，＿＿＿。",
+      "goiY": "Dùng 急功近利 phê phán (ôn 未免 — Bài 1)",
+      "mau": "父母挑女婿只看房子和存款，未免太急功近利了。",
+      "can": [
+       [
+        "急功近利"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Nếu chỉ vì muốn có thành tích nhanh mà bỏ qua bảo vệ môi trường, thì đó là cách làm ăn xổi, thiển cận.",
+      "dap": [
+       "如果只为了快出成绩而不顾环境保护，那就是一种急功近利的做法。",
+       "如果只为了尽快出成绩而忽视环保，那就是急功近利。"
+      ],
+      "py": "Rúguǒ zhǐ wèile kuài chū chéngjì ér búgù huánjìng bǎohù, nà jiùshì yì zhǒng jígōng jìnlì de zuòfǎ.",
+      "goiY": "Dịch sang tiếng Trung, dùng 急功近利.",
+      "giai": "“Cách làm ăn xổi, thiển cận” = 急功近利的做法; “bỏ qua” = 不顾 / 忽视."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "17",
+  "ten": "「心急火燎」",
+  "tenVn": "",
+  "cauTruc": [
+   "S 心急火燎地 + V — S sốt ruột như lửa đốt mà …",
+   "（lý do），S 心急火燎 — (vì …) S nóng ruột như lửa đốt"
+  ],
+  "giaiThich": "Thành ngữ (xīnjí-huǒliǎo). Sách giảng: 形容心里非常焦急，像火烧一样 — trong lòng cực kỳ sốt ruột, như có lửa đốt. 燎 (liǎo) = lửa sém. Rất sinh động; làm vị ngữ (心急火燎) hoặc trạng ngữ với 地 (心急火燎地赶回家). Tiếng Việt có sẵn: “nóng ruột như lửa đốt”, “sốt ruột như ngồi trên đống lửa”. Gần nghĩa: 心急如焚 (văn viết hơn), 火急火燎. Trái nghĩa: 不慌不忙, 从容不迫. Tục ngữ liên quan sách dẫn: 心急吃不了热豆腐 = nóng vội thì chẳng ăn được đậu phụ nóng (dục tốc bất đạt).",
+  "viDu": [
+   {
+    "zh": "身为父母，眼见着子女们忙于事业，时间和精力在城市的快节奏中消失殆尽，又确实难有与异性相处的机会，担心他们错过适婚年龄，心急火燎，索性亲自出马也实属无奈。",
+    "py": "Shēnwéi fùmǔ, yǎnjiànzhe zǐnǚmen mángyú shìyè, shíjiān hé jīnglì zài chéngshì de kuài jiézòu zhōng xiāoshī dàijìn, yòu quèshí nán yǒu yǔ yìxìng xiāngchǔ de jīhuì, dānxīn tāmen cuòguò shìhūn niánlíng, xīnjí huǒliǎo, suǒxìng qīnzì chūmǎ yě shíshǔ wúnài.",
+    "vn": "Là cha mẹ, tận mắt thấy con cái mải mê sự nghiệp, thời gian và sức lực bị nhịp sống hối hả của thành phố bào mòn gần hết, lại thật sự khó có dịp tiếp xúc với người khác giới, lo con lỡ mất tuổi lập gia đình, nóng ruột như lửa đốt, thế là dứt khoát tự mình ra trận — điều đó cũng thật là bất đắc dĩ."
+   },
+   {
+    "zh": "当收到奶奶病危的消息时，我们都放下手头上的工作，心急火燎地赶回家。",
+    "py": "Dāng shōudào nǎinai bìngwēi de xiāoxi shí, wǒmen dōu fàngxià shǒutóu shang de gōngzuò, xīnjí huǒliǎo de gǎn huíjiā.",
+    "vn": "Khi nhận tin bà ốm nguy kịch, chúng tôi đều gác lại công việc trong tay, sốt ruột như lửa đốt vội vã về nhà."
+   },
+   {
+    "zh": "所谓的“心急吃不了热豆腐”，意思就是做事情心急火燎往往达不到目的。",
+    "py": "Suǒwèi de “xīn jí chī bu liǎo rè dòufu”, yìsi jiùshì zuò shìqing xīnjí huǒliǎo wǎngwǎng dá bu dào mùdì.",
+    "vn": "Câu “nóng vội thì chẳng ăn được đậu phụ nóng” có nghĩa là làm việc mà nóng ruột hấp tấp thì thường không đạt được mục đích. (所谓 — 顶石 Bài 14)"
+   },
+   {
+    "zh": "眼见飞机就要起飞了，他还堵在路上，心急火燎地一遍遍看手表。",
+    "py": "Yǎnjiàn fēijī jiù yào qǐfēi le, tā hái dǔ zài lùshang, xīnjí huǒliǎo de yíbiànbiàn kàn shǒubiǎo.",
+    "vn": "Mắt thấy máy bay sắp cất cánh mà anh ấy vẫn còn kẹt xe, sốt ruột như lửa đốt, nhìn đồng hồ hết lần này đến lần khác. (Ôn 眼见 — bài này)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他心急火燎地慢慢吃完了早饭。",
+    "why": "心急火燎 (rất vội) mâu thuẫn với 慢慢.",
+    "dung": "他心急火燎地扒了几口饭就出门了。"
+   },
+   {
+    "sai": "我心急火燎得到了医院。",
+    "why": "Làm trạng ngữ dùng 地, không dùng 得.",
+    "dung": "我心急火燎地赶到了医院。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "孩子放学两个小时还没回家，妈妈",
+       "地到处打电话。"
+      ],
+      "dap": [
+       [
+        "心急火燎"
+       ]
+      ],
+      "chon": [
+       "心急火燎",
+       "井然有序",
+       "评头论足"
+      ],
+      "goiY": "Con tan học hai tiếng vẫn chưa về, mẹ sốt ruột như lửa đốt gọi điện khắp nơi.",
+      "giai": "心急火燎地 + V."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "火车马上就要开了，他还在排队，心里",
+       "的。"
+      ],
+      "dap": [
+       [
+        "心急火燎"
+       ]
+      ],
+      "chon": [
+       "心急火燎",
+       "有血有肉",
+       "待价而沽"
+      ],
+      "goiY": "Tàu sắp chạy rồi mà anh ấy vẫn đang xếp hàng, trong lòng nóng như lửa đốt.",
+      "giai": "心里 + 心急火燎的."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "别",
+       "的，先把情况弄清楚再说。"
+      ],
+      "dap": [
+       [
+        "心急火燎"
+       ]
+      ],
+      "chon": [
+       "心急火燎",
+       "急功近利",
+       "揠苗助长"
+      ],
+      "goiY": "Đừng cuống cuồng lên thế, làm rõ tình hình trước đã rồi hãy tính.",
+      "giai": "别 + 心急火燎的 (khuyên bình tĩnh)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "听说公司出了事，老板",
+       "地从外地飞了回来。"
+      ],
+      "dap": [
+       [
+        "心急火燎"
+       ]
+      ],
+      "chon": [
+       "心急火燎",
+       "不约而同",
+       "惨不忍睹"
+      ],
+      "goiY": "Nghe tin công ty gặp chuyện, ông chủ sốt ruột như lửa đốt bay vội từ tỉnh ngoài về.",
+      "giai": "心急火燎地 + V."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "心急火燎地",
+       "他",
+       "跑进",
+       "考场"
+      ],
+      "dap": [
+       "他心急火燎地跑进考场。"
+      ],
+      "goiY": "Anh ấy cuống cuồng chạy vào phòng thi.",
+      "giai": "S + 心急火燎地 + V + nơi chốn."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "找不到护照，她心急火燎地把行李翻了个遍。",
+      "dung": true,
+      "giai": "Tình huống gấp → hành động vội vã — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他心急火燎地躺在沙发上看电视。",
+      "dung": false,
+      "sua": "他悠闲地躺在沙发上看电视。",
+      "giai": "Nằm xem tivi là thư thả, mâu thuẫn với 心急火燎."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "快到三十岁了还没结婚，＿＿＿。",
+      "goiY": "Dùng 心急火燎 tả tâm trạng bố mẹ",
+      "mau": "快到三十岁了还没结婚，她自己倒不着急，父母却心急火燎，天天托人介绍对象。",
+      "can": [
+       [
+        "心急火燎"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "接到朋友出车祸的电话，＿＿＿。",
+      "goiY": "Dùng 心急火燎地 + V",
+      "mau": "接到朋友出车祸的电话，我心急火燎地打车赶到了医院。",
+      "can": [
+       [
+        "心急火燎"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Thấy con trai mãi chưa có bạn gái, bà mẹ sốt ruột như lửa đốt.",
+      "dap": [
+       "眼见儿子一直没有女朋友，妈妈心急火燎。",
+       "眼看着儿子迟迟找不到女朋友，妈妈心急火燎的。"
+      ],
+      "py": "Yǎnjiàn érzi yìzhí méiyǒu nǚpéngyou, māma xīnjí huǒliǎo.",
+      "goiY": "Dịch sang tiếng Trung, dùng 心急火燎.",
+      "giai": "“Sốt ruột như lửa đốt” = 心急火燎; “thấy … mãi chưa …” = 眼见……一直没有……."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "18",
+  "ten": "「风口浪尖」",
+  "tenVn": "",
+  "cauTruc": [
+   "A 被推上（了）风口浪尖 — A bị đẩy lên đầu sóng ngọn gió",
+   "在舆论的风口浪尖上，S…… — đứng giữa tâm bão dư luận, S …"
+  ],
+  "giaiThich": "Thành ngữ (fēngkǒu-làngjiān). Sách giảng: 风浪最大的地方。比喻形势最紧张激烈的地方 — chỗ sóng gió lớn nhất; ví nơi tình thế căng thẳng, gay gắt nhất. Tiếng Việt có sẵn: “đầu sóng ngọn gió”. Cụm cố định: 被推上风口浪尖 (bị đẩy lên đầu sóng ngọn gió — trở thành tâm điểm tranh cãi), 处在／站在风口浪尖上, 在舆论的风口浪尖上. Hay dùng trong báo chí khi một người / vấn đề trở thành tâm điểm dư luận.",
+  "viDu": [
+   {
+    "zh": "北京人与外地人的隔阂、地域歧视等问题又被推上风口浪尖。",
+    "py": "Běijīngrén yǔ wàidìrén de géhé, dìyù qíshì děng wèntí yòu bèi tuī shàng fēngkǒu làngjiān.",
+    "vn": "Những vấn đề như sự ngăn cách giữa người Bắc Kinh với người nơi khác, nạn phân biệt vùng miền… lại một lần nữa bị đẩy lên đầu sóng ngọn gió."
+   },
+   {
+    "zh": "在舆论的风口浪尖上，他相信清者自清，因此选择了沉默到底。",
+    "py": "Zài yúlùn de fēngkǒu làngjiān shàng, tā xiāngxìn qīngzhě zì qīng, yīncǐ xuǎnzé le chénmò dàodǐ.",
+    "vn": "Đứng giữa tâm bão dư luận, anh tin rằng trong sạch thì tự khắc sáng tỏ, vì thế chọn im lặng đến cùng."
+   },
+   {
+    "zh": "疫苗问世后不久，关于疫苗安全性的问题马上被推上了风口浪尖。",
+    "py": "Yìmiáo wènshì hòu bùjiǔ, guānyú yìmiáo ānquánxìng de wèntí mǎshàng bèi tuī shàng le fēngkǒu làngjiān.",
+    "vn": "Vắc-xin ra đời chưa được bao lâu, vấn đề an toàn của vắc-xin lập tức bị đẩy lên đầu sóng ngọn gió."
+   },
+   {
+    "zh": "话又说回来，被推上风口浪尖也未必是坏事，至少能让更多人关注这个问题。",
+    "py": "Huà yòu shuō huílai, bèi tuī shàng fēngkǒu làngjiān yě wèibì shì huàishì, zhìshǎo néng ràng gèng duō rén guānzhù zhège wèntí.",
+    "vn": "Nói đi cũng phải nói lại, bị đẩy lên đầu sóng ngọn gió chưa chắc đã là chuyện xấu, ít ra cũng khiến nhiều người quan tâm vấn đề này hơn. (Ôn 话又说回来 — 顶石 Bài 2)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "今天海边风口浪尖，不能游泳。",
+    "why": "Nói gió to sóng lớn thật thì dùng 风大浪高; 风口浪尖 thường là nghĩa bóng (tâm điểm tranh cãi).",
+    "dung": "今天海边风大浪高，不能游泳。"
+   },
+   {
+    "sai": "这件事被推到风口浪尖下。",
+    "why": "Cụm cố định là 推上风口浪尖 / 在风口浪尖上, không dùng 下.",
+    "dung": "这件事被推上了风口浪尖。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "因为一句不当的发言，这位官员被推上了",
+       "。"
+      ],
+      "dap": [
+       [
+        "风口浪尖"
+       ]
+      ],
+      "chon": [
+       "风口浪尖",
+       "井然有序",
+       "心急火燎"
+      ],
+      "goiY": "Vì một phát ngôn không phù hợp, vị quan chức này bị đẩy lên đầu sóng ngọn gió.",
+      "giai": "被推上 + 风口浪尖."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "食品安全问题再次被推上",
+       "，引起了全社会的关注。"
+      ],
+      "dap": [
+       [
+        "风口浪尖"
+       ]
+      ],
+      "chon": [
+       "风口浪尖",
+       "惨不忍睹",
+       "评头论足"
+      ],
+      "goiY": "Vấn đề an toàn thực phẩm lại bị đẩy lên đầu sóng ngọn gió, gây sự chú ý của toàn xã hội.",
+      "giai": "Cụm cố định."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "站在",
+       "上的公司，一举一动都备受关注。"
+      ],
+      "dap": [
+       [
+        "风口浪尖"
+       ]
+      ],
+      "chon": [
+       "风口浪尖",
+       "有血有肉",
+       "急功近利"
+      ],
+      "goiY": "Công ty đang đứng ở đầu sóng ngọn gió, mỗi động thái đều bị theo dõi sát sao.",
+      "giai": "站在 + 风口浪尖 + 上."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "那段视频让这家小饭馆一夜之间站到了",
+       "上。"
+      ],
+      "dap": [
+       [
+        "风口浪尖"
+       ]
+      ],
+      "chon": [
+       "风口浪尖",
+       "不约而同",
+       "坚持不懈"
+      ],
+      "goiY": "Đoạn video ấy khiến quán ăn nhỏ này chỉ sau một đêm đứng ngay đầu sóng ngọn gió.",
+      "giai": "站到 + 风口浪尖 + 上."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "被推上了",
+       "这个话题",
+       "又",
+       "风口浪尖"
+      ],
+      "dap": [
+       "这个话题又被推上了风口浪尖。"
+      ],
+      "goiY": "Chủ đề này lại bị đẩy lên đầu sóng ngọn gió.",
+      "giai": "Chủ ngữ + 又 + 被推上了 + 风口浪尖."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "在舆论的风口浪尖上，公司选择了公开道歉。",
+      "dung": true,
+      "giai": "在……风口浪尖上 làm trạng ngữ — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他喜欢一个人坐在风口浪尖上安静地看书。",
+      "dung": false,
+      "sua": "他喜欢一个人坐在海边安静地看书。",
+      "giai": "Nghĩa bóng “tâm bão tranh cãi”, không dùng tả nơi ngồi đọc sách yên tĩnh."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "“相亲价目表”在网上一出现，＿＿＿。",
+      "goiY": "Dùng 被推上风口浪尖",
+      "mau": "“相亲价目表”在网上一出现，父母代子相亲的问题就又一次被推上了风口浪尖。",
+      "can": [
+       [
+        "风口浪尖"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "＿＿＿，他依然坚持说出真相。",
+      "goiY": "Dùng 即使 + 风口浪尖",
+      "mau": "即使被推上了风口浪尖，他依然坚持说出真相。",
+      "can": [
+       [
+        "风口浪尖"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Câu nói ấy đã đẩy vị ngôi sao lên đầu sóng ngọn gió.",
+      "dap": [
+       "那句话把这位明星推上了风口浪尖。",
+       "那句话让这位明星被推上了风口浪尖。"
+      ],
+      "py": "Nà jù huà bǎ zhè wèi míngxīng tuī shàng le fēngkǒu làngjiān.",
+      "goiY": "Dịch sang tiếng Trung, dùng 风口浪尖.",
+      "giai": "Câu 把: 把 + người + 推上风口浪尖; hoặc bị động 被推上."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "19",
+  "ten": "「哭笑不得」",
+  "tenVn": "",
+  "cauTruc": [
+   "A 令（人）哭笑不得 — A khiến (người ta) dở khóc dở cười",
+   "令人哭笑不得的 + N — … khiến người ta dở khóc dở cười"
+  ],
+  "giaiThich": "Thành ngữ (kūxiào-bùdé). Sách giảng: 哭也不是，笑也不是，形容处境尴尬，不知如何是好 — khóc cũng không được, cười cũng không xong; tả tình cảnh khó xử, không biết làm sao. Tiếng Việt có sẵn: “dở khóc dở cười”. Cấu trúc điển hình: 令人／让人哭笑不得, 弄得……哭笑不得, 令人哭笑不得的 + N (恶作剧, 事). 得 đọc dé (được), không đọc de.",
+  "viDu": [
+   {
+    "zh": "“十羊九不全”，大爷大妈们的迷信心理令网友们哭笑不得：“属羊的吃你家草了？！”",
+    "py": "“Shí yáng jiǔ bù quán”, dàye dàmā men de míxìn xīnlǐ lìng wǎngyǒumen kūxiào bùdé: “shǔ yáng de chī nǐ jiā cǎo le?!”",
+    "vn": "“Mười người tuổi Mùi thì chín người không trọn vẹn” — tâm lý mê tín ấy của các ông các bà khiến cư dân mạng dở khóc dở cười: “Người tuổi Mùi ăn mất cỏ nhà các người à?!”"
+   },
+   {
+    "zh": "我小时候特别调皮，搞过很多令人哭笑不得的恶作剧。",
+    "py": "Wǒ xiǎoshíhou tèbié tiáopí, gǎo guò hěn duō lìng rén kūxiào bùdé de èzuòjù.",
+    "vn": "Hồi nhỏ tôi nghịch lắm, bày ra không biết bao trò đùa tai quái khiến người lớn dở khóc dở cười."
+   },
+   {
+    "zh": "他这番外行话，把在场的人弄得哭笑不得，不知怎样回答才好。",
+    "py": "Tā zhè fān wàihánghuà, bǎ zàichǎng de rén nòng de kūxiào bùdé, bù zhī zěnyàng huídá cái hǎo.",
+    "vn": "Mấy câu nói ngoại đạo của anh ta khiến những người có mặt dở khóc dở cười, không biết trả lời thế nào cho phải."
+   },
+   {
+    "zh": "相亲时对方第一句话就问我工资多少，真让人哭笑不得，说白了，这跟买东西问价有什么区别？",
+    "py": "Xiāngqīn shí duìfāng dì yí jù huà jiù wèn wǒ gōngzī duōshao, zhēn ràng rén kūxiào bùdé, shuōbái le, zhè gēn mǎi dōngxi wèn jià yǒu shénme qūbié?",
+    "vn": "Lúc xem mắt, câu đầu tiên đối phương hỏi là lương tôi bao nhiêu, thật dở khóc dở cười — nói trắng ra, thế thì khác gì đi mua hàng hỏi giá? (Ôn 说白了 — 顶石 Bài 6)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "听到这个好消息，他高兴得哭笑不得。",
+    "why": "哭笑不得 là khó xử, lúng túng — không dùng để tả vui mừng.",
+    "dung": "听到这个好消息，他高兴得跳了起来。"
+   },
+   {
+    "sai": "这件事很哭笑不得。",
+    "why": "Thường dùng 让人／令人哭笑不得, không dùng 很 trực tiếp.",
+    "dung": "这件事真让人哭笑不得。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "弟弟把妈妈的口红当成画笔，在墙上画满了画，令人",
+       "。"
+      ],
+      "dap": [
+       [
+        "哭笑不得"
+       ]
+      ],
+      "chon": [
+       "哭笑不得",
+       "惨不忍睹",
+       "心急火燎"
+      ],
+      "goiY": "Em trai lấy son của mẹ làm bút vẽ, vẽ kín cả bức tường, khiến người ta dở khóc dở cười.",
+      "giai": "令人 + 哭笑不得."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "导航把我们带进了一条死胡同，大家都",
+       "。"
+      ],
+      "dap": [
+       [
+        "哭笑不得"
+       ]
+      ],
+      "chon": [
+       "哭笑不得",
+       "不约而同",
+       "井然有序"
+      ],
+      "goiY": "Chỉ đường đưa chúng tôi vào một ngõ cụt, ai nấy dở khóc dở cười.",
+      "giai": "Tình cảnh khó xử."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这种让人",
+       "的规定，到底是谁想出来的？"
+      ],
+      "dap": [
+       [
+        "哭笑不得"
+       ]
+      ],
+      "chon": [
+       "哭笑不得",
+       "有血有肉",
+       "急功近利"
+      ],
+      "goiY": "Cái quy định khiến người ta dở khóc dở cười này rốt cuộc là ai nghĩ ra vậy?",
+      "giai": "让人哭笑不得的 + 规定."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "他的回答把老师弄得",
+       "。"
+      ],
+      "dap": [
+       [
+        "哭笑不得"
+       ]
+      ],
+      "chon": [
+       "哭笑不得",
+       "评头论足",
+       "待价而沽"
+      ],
+      "goiY": "Câu trả lời của cậu ta khiến thầy giáo dở khóc dở cười.",
+      "giai": "把……弄得哭笑不得."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "哭笑不得",
+       "令人",
+       "他的解释",
+       "真是"
+      ],
+      "dap": [
+       "他的解释真是令人哭笑不得。"
+      ],
+      "goiY": "Lời giải thích của anh ta thật khiến người ta dở khóc dở cười.",
+      "giai": "Chủ ngữ + 真是 + 令人哭笑不得."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "收到一份写错了名字的生日礼物，我真是哭笑不得。",
+      "dung": true,
+      "giai": "Tình huống khó xử, vừa buồn cười vừa bực — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "考上了大学，全家人哭笑不得地庆祝了一番。",
+      "dung": false,
+      "sua": "考上了大学，全家人高高兴兴地庆祝了一番。",
+      "giai": "Vui mừng không dùng 哭笑不得."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "有的父母为了给孩子相亲，＿＿＿。",
+      "goiY": "Dùng 令人哭笑不得 kể một chuyện",
+      "mau": "有的父母为了给孩子相亲，竟然把孩子的照片和存款证明一起贴在了公园里，令人哭笑不得。",
+      "can": [
+       [
+        "哭笑不得"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "第一次去中国朋友家做客，＿＿＿。",
+      "goiY": "Kể một tình huống dở khóc dở cười do khác biệt văn hoá",
+      "mau": "第一次去中国朋友家做客，我把碗里的饭全吃光了，结果阿姨又给我盛了一大碗，弄得我哭笑不得。",
+      "can": [
+       [
+        "哭笑不得"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Cô ấy chỉ vì tuổi Mùi mà bị nhà trai từ chối, thật khiến người ta dở khóc dở cười.",
+      "dap": [
+       "她仅仅因为属羊就被男方家拒绝了，真是令人哭笑不得。",
+       "她只因为属羊就被男方家里拒绝了，实在让人哭笑不得。"
+      ],
+      "py": "Tā jǐnjǐn yīnwèi shǔ yáng jiù bèi nánfāng jiā jùjué le, zhēnshì lìng rén kūxiào bùdé.",
+      "goiY": "Dịch sang tiếng Trung, dùng 令人哭笑不得.",
+      "giai": "“Chỉ vì tuổi Mùi” = 仅仅因为属羊; “dở khóc dở cười” = 哭笑不得."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "20",
+  "ten": "「不约而同」",
+  "tenVn": "",
+  "cauTruc": [
+   "S（nhiều người）不约而同地 + V — S không hẹn mà cùng …",
+   "不约而同地 + 想到／选择／笑了起来"
+  ],
+  "giaiThich": "Thành ngữ (bùyuē'értóng). Sách giảng: 事先没有约定，彼此的意见、行动却完全一致 — trước đó không hẹn nhau, vậy mà ý kiến, hành động lại hoàn toàn giống nhau. Tiếng Việt: “không hẹn mà cùng”, “đồng loạt”. Chủ ngữ phải là NHIỀU người (大家, 他们, 几个年轻人); làm trạng ngữ với 地: 不约而同地 + V (站起来, 鼓掌, 选择……). Khác 一起 (cùng nhau — có thể đã hẹn trước); 不约而同 nhấn sự trùng hợp tự phát. Trong bài, tác giả dùng với giọng mỉa: các ông bà không hẹn mà cùng “niêm yết giá” cho con.",
+  "viDu": [
+   {
+    "zh": "他们不约而同地列出子女具备的各种优势，“明码标价”，坚持不懈地寻找高于自身价码，或者至少价码相等的另一半。",
+    "py": "Tāmen bùyuē értóng de liè chū zǐnǚ jùbèi de gèzhǒng yōushì, “míngmǎ biāojià”, jiānchí búxiè de xúnzhǎo gāo yú zìshēn jiàmǎ, huòzhě zhìshǎo jiàmǎ xiāngděng de lìng yíbàn.",
+    "vn": "Họ không hẹn mà cùng liệt kê đủ mọi ưu thế của con mình, “niêm yết giá rõ ràng”, kiên trì không mệt mỏi đi tìm một nửa có “giá” cao hơn, hoặc ít nhất cũng ngang “giá” với con mình."
+   },
+   {
+    "zh": "大家对于他新颖的设计赞叹不已，不约而同地站起来为他鼓掌。",
+    "py": "Dàjiā duìyú tā xīnyǐng de shèjì zàntàn bùyǐ, bùyuē értóng de zhàn qǐlai wèi tā gǔzhǎng.",
+    "vn": "Mọi người không ngớt trầm trồ trước thiết kế mới lạ của anh, không hẹn mà cùng đứng dậy vỗ tay."
+   },
+   {
+    "zh": "在公交上，只见几个年轻人不约而同地站了起来，为的是给抱小孩的阿姨让座。",
+    "py": "Zài gōngjiāo shàng, zhǐ jiàn jǐ gè niánqīngrén bùyuē értóng de zhàn le qǐlai, wèi de shì gěi bào xiǎohái de āyí ràngzuò.",
+    "vn": "Trên xe buýt, chỉ thấy mấy người trẻ không hẹn mà cùng đứng dậy, để nhường chỗ cho cô bế em bé."
+   },
+   {
+    "zh": "毕业十年再聚会，大家不约而同地聊起了买房和孩子上学的事，越发觉得青春一去不复返了。",
+    "py": "Bìyè shí nián zài jùhuì, dàjiā bùyuē értóng de liáo qǐ le mǎi fáng hé háizi shàngxué de shì, yuèfā juéde qīngchūn yí qù bú fù fǎn le.",
+    "vn": "Mười năm sau tốt nghiệp gặp lại, mọi người không hẹn mà cùng bàn chuyện mua nhà và chuyện con đi học, càng thấy thanh xuân đã một đi không trở lại. (Ôn 越发 — 顶石 Bài 2)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "我不约而同地想到了一个好办法。",
+    "why": "Chủ ngữ phải từ hai người trở lên; một mình “tôi” thì không thể “không hẹn mà cùng”.",
+    "dung": "我们俩不约而同地想到了同一个办法。"
+   },
+   {
+    "sai": "我们约好了，不约而同地在门口见面。",
+    "why": "Đã hẹn trước (约好了) thì mâu thuẫn với 不约而同.",
+    "dung": "我们约好了，在门口见面。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "听到这个笑话，全班同学",
+       "地笑了起来。"
+      ],
+      "dap": [
+       [
+        "不约而同"
+       ]
+      ],
+      "chon": [
+       "不约而同",
+       "心急火燎",
+       "井然有序"
+      ],
+      "goiY": "Nghe câu chuyện cười này, cả lớp không hẹn mà cùng bật cười.",
+      "giai": "不约而同地 + V + 起来."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "今年春节，很多年轻人",
+       "地选择了旅行过年。"
+      ],
+      "dap": [
+       [
+        "不约而同"
+       ]
+      ],
+      "chon": [
+       "不约而同",
+       "急功近利",
+       "待价而沽"
+      ],
+      "goiY": "Tết năm nay, nhiều người trẻ không hẹn mà cùng chọn đi du lịch đón Tết.",
+      "giai": "Chủ ngữ số nhiều + 不约而同地 + 选择."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "问到最难忘的人，几位老人",
+       "地提到了自己的老师。"
+      ],
+      "dap": [
+       [
+        "不约而同"
+       ]
+      ],
+      "chon": [
+       "不约而同",
+       "哭笑不得",
+       "揠苗助长"
+      ],
+      "goiY": "Hỏi về người khó quên nhất, mấy cụ không hẹn mà cùng nhắc tới thầy giáo của mình.",
+      "giai": "Sự trùng hợp tự phát."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "比赛结束的哨声一响，双方球员",
+       "地倒在了草地上。"
+      ],
+      "dap": [
+       [
+        "不约而同"
+       ]
+      ],
+      "chon": [
+       "不约而同",
+       "评头论足",
+       "有血有肉"
+      ],
+      "goiY": "Tiếng còi kết thúc trận vang lên, cầu thủ hai đội không hẹn mà cùng nằm vật ra sân cỏ.",
+      "giai": "Hành động đồng loạt."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "不约而同地",
+       "我们",
+       "抬起头",
+       "都"
+      ],
+      "dap": [
+       "我们都不约而同地抬起头。",
+       "我们不约而同地都抬起头。"
+      ],
+      "goiY": "Chúng tôi đều không hẹn mà cùng ngẩng đầu lên.",
+      "giai": "S + 都 + 不约而同地 + V."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "两个人不约而同地说出了同一个答案。",
+      "dung": true,
+      "giai": "Hai người, không hẹn mà cùng — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他不约而同地回家了。",
+      "dung": false,
+      "sua": "他们不约而同地回家了。",
+      "giai": "Một người không thể “không hẹn mà cùng”."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "老师问大家最想去哪个国家旅行，＿＿＿。",
+      "goiY": "Dùng 不约而同地 + V",
+      "mau": "老师问大家最想去哪个国家旅行，好几个同学不约而同地说出了“越南”。",
+      "can": [
+       [
+        "不约而同"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "在相亲角，＿＿＿。",
+      "goiY": "Dùng 不约而同 tả các bậc phụ huynh",
+      "mau": "在相亲角，大爷大妈们不约而同地把子女的收入和房产写得最大最醒目。",
+      "can": [
+       [
+        "不约而同"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Khi được hỏi “tình yêu hay bánh mì quan trọng hơn”, mấy bạn trẻ không hẹn mà cùng chọn tình yêu.",
+      "dap": [
+       "当被问到“爱情和面包哪个更重要”时，几个年轻人不约而同地选择了爱情。",
+       "被问到“爱情和面包哪个更重要”的时候，几位年轻人不约而同地选了爱情。"
+      ],
+      "py": "Dāng bèi wèndào “àiqíng hé miànbāo nǎge gèng zhòngyào” shí, jǐ gè niánqīngrén bùyuē értóng de xuǎnzé le àiqíng.",
+      "goiY": "Dịch sang tiếng Trung, dùng 不约而同地.",
+      "giai": "“Không hẹn mà cùng chọn” = 不约而同地选择; câu hỏi trích 明察暗访 của sách: 爱情和面包哪个更重要."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "21",
+  "ten": "「明码标价」",
+  "tenVn": "",
+  "cauTruc": [
+   "（商品／服务）一律明码标价 — (hàng hoá / dịch vụ) đều niêm yết giá rõ ràng",
+   "把……“明码标价” — “niêm yết giá” cho … (mỉa mai)"
+  ],
+  "giaiThich": "Thành ngữ (míngmǎ-biāojià). Sách giảng: 公开标明商品价格或收费标准的方式 — cách công khai ghi rõ giá hàng hoá hoặc mức thu phí. 明码 = con số rõ ràng; 标价 = ghi giá. Nghĩa gốc trung tính, tích cực (quy định thương mại: 商品一律明码标价). Nghĩa bóng mỉa mai như trong bài (có ngoặc kép): coi con người, tình cảm như món hàng có giá niêm yết. Tiếng Việt: “niêm yết giá rõ ràng”, “ghi giá công khai”. Làm vị ngữ hoặc định ngữ; thường đi với 一律, 必须, 实行.",
+  "viDu": [
+   {
+    "zh": "他们不约而同地列出子女具备的各种优势，“明码标价”，坚持不懈地寻找高于自身价码，或者至少价码相等的另一半。",
+    "py": "Tāmen bùyuē értóng de liè chū zǐnǚ jùbèi de gèzhǒng yōushì, “míngmǎ biāojià”, jiānchí búxiè de xúnzhǎo gāo yú zìshēn jiàmǎ, huòzhě zhìshǎo jiàmǎ xiāngděng de lìng yíbàn.",
+    "vn": "Họ không hẹn mà cùng liệt kê đủ mọi ưu thế của con mình, “niêm yết giá rõ ràng”, kiên trì không mệt mỏi đi tìm một nửa có “giá” cao hơn, hoặc ít nhất cũng ngang “giá” với con mình."
+   },
+   {
+    "zh": "当地新出台的政策规定，商品一律明码标价，广告必须实事求是。",
+    "py": "Dāngdì xīn chūtái de zhèngcè guīdìng, shāngpǐn yílǜ míngmǎ biāojià, guǎnggào bìxū shíshìqiúshì.",
+    "vn": "Chính sách mới ban hành ở địa phương quy định: mọi hàng hoá đều phải niêm yết giá rõ ràng, quảng cáo phải đúng sự thật."
+   },
+   {
+    "zh": "很多街边小店的橱窗里摆放着菜肴并且明码标价，客人可以很方便地点菜并且不用担心被宰。",
+    "py": "Hěn duō jiē biān xiǎodiàn de chúchuāng lǐ bǎifàng zhe càiyáo bìngqiě míngmǎ biāojià, kèrén kěyǐ hěn fāngbiàn de diǎn cài bìngqiě búyòng dānxīn bèi zǎi.",
+    "vn": "Nhiều quán nhỏ ven đường bày món ăn trong tủ kính và ghi giá rõ ràng, khách có thể gọi món rất tiện mà không lo bị “chặt chém”."
+   },
+   {
+    "zh": "在一些旅游景点，小摊也开始明码标价，游客就不必担心被多收钱了。",
+    "py": "Zài yìxiē lǚyóu jǐngdiǎn, xiǎo tān yě kāishǐ míngmǎ biāojià, yóukè jiù búbì dānxīn bèi duō shōu qián le.",
+    "vn": "Ở một số điểm du lịch, các sạp hàng nhỏ cũng bắt đầu niêm yết giá, du khách khỏi phải lo bị thu thêm tiền."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "这家店的东西很明码标价。",
+    "why": "Thành ngữ chỉ một cách làm, không thêm 很.",
+    "dung": "这家店的东西都明码标价。"
+   },
+   {
+    "sai": "老板明码标价了每件衣服。",
+    "why": "Không mang tân ngữ trực tiếp; chủ ngữ phải là hàng hoá, hoặc nói 给……标价.",
+    "dung": "老板给每件衣服都标了价，明码标价。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "超市里的商品都",
+       "，顾客一看就知道价格。"
+      ],
+      "dap": [
+       [
+        "明码标价"
+       ]
+      ],
+      "chon": [
+       "明码标价",
+       "待价而沽",
+       "评头论足"
+      ],
+      "goiY": "Hàng trong siêu thị đều niêm yết giá rõ ràng, khách nhìn là biết giá.",
+      "giai": "Chủ ngữ là hàng hoá + 明码标价."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "景区内的所有服务项目必须",
+       "，不得乱收费。"
+      ],
+      "dap": [
+       [
+        "明码标价"
+       ]
+      ],
+      "chon": [
+       "明码标价",
+       "井然有序",
+       "心急火燎"
+      ],
+      "goiY": "Mọi dịch vụ trong khu du lịch phải niêm yết giá, không được thu phí tuỳ tiện.",
+      "giai": "必须 + 明码标价."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "把感情“",
+       "”，这样的婚姻怎么可能幸福？"
+      ],
+      "dap": [
+       [
+        "明码标价"
+       ]
+      ],
+      "chon": [
+       "明码标价",
+       "有血有肉",
+       "不约而同"
+      ],
+      "goiY": "Đem tình cảm ra “niêm yết giá”, cuộc hôn nhân như thế sao có thể hạnh phúc?",
+      "giai": "Nghĩa bóng mỉa mai, có ngoặc kép."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "实行",
+       "以后，顾客的投诉少了很多。"
+      ],
+      "dap": [
+       [
+        "明码标价"
+       ]
+      ],
+      "chon": [
+       "明码标价",
+       "急功近利",
+       "惨不忍睹"
+      ],
+      "goiY": "Sau khi thực hiện niêm yết giá, khiếu nại của khách giảm hẳn.",
+      "giai": "实行 + 明码标价."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "明码标价",
+       "一律",
+       "店里的菜"
+      ],
+      "dap": [
+       "店里的菜一律明码标价。"
+      ],
+      "goiY": "Món ăn trong quán đều niêm yết giá rõ ràng.",
+      "giai": "Chủ ngữ + 一律 + 明码标价."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "这家理发店明码标价，从来不乱收费。",
+      "dung": true,
+      "giai": "Đúng nghĩa gốc."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他很明码标价地告诉我他的工资。",
+      "dung": false,
+      "sua": "他很直接地告诉了我他的工资。",
+      "giai": "Nói thẳng con số thì dùng 直接 / 坦白; 明码标价 không làm trạng ngữ kiểu này."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "为了保护消费者的权益，＿＿＿。",
+      "goiY": "Dùng 明码标价 (nghĩa gốc)",
+      "mau": "为了保护消费者的权益，市场管理部门要求所有摊位明码标价。",
+      "can": [
+       [
+        "明码标价"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "在某些相亲网站上，＿＿＿。",
+      "goiY": "Dùng “明码标价” nghĩa bóng phê phán",
+      "mau": "在某些相亲网站上，身高、学历、收入都被“明码标价”，人好像变成了货架上的商品。",
+      "can": [
+       [
+        "明码标价"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Giá phòng của khách sạn này niêm yết rõ ràng, khách không cần mặc cả.",
+      "dap": [
+       "这家酒店的房价明码标价，客人不用讨价还价。",
+       "这家宾馆的房间都明码标价，客人不必讨价还价。"
+      ],
+      "py": "Zhè jiā jiǔdiàn de fángjià míngmǎ biāojià, kèrén búyòng tǎojià huánjià.",
+      "goiY": "Dịch sang tiếng Trung, dùng 明码标价.",
+      "giai": "“Niêm yết rõ ràng” = 明码标价; “mặc cả” = 讨价还价."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "22",
+  "ten": "「坚持不懈」",
+  "tenVn": "",
+  "cauTruc": [
+   "S 坚持不懈地 + V — S kiên trì không mệt mỏi …",
+   "经过／通过坚持不懈的努力，S 终于…… — nhờ nỗ lực bền bỉ, S cuối cùng …"
+  ],
+  "giaiThich": "Thành ngữ (jiānchí-bùxiè). Sách giảng: 指做事情有恒心，有毅力 — làm việc có lòng bền bỉ, có nghị lực. 懈 (xiè) = lơi lỏng, chểnh mảng. Nghĩa KHEN, rất hay dùng: 坚持不懈地 + V (努力, 跑, 寻找), 坚持不懈的努力. Tiếng Việt: “kiên trì không mệt mỏi”, “bền bỉ”. Gần nghĩa: 持之以恒, 锲而不舍. Trái nghĩa: 半途而废 (bỏ dở giữa chừng), 三天打鱼，两天晒网. Lưu ý: trong bài, tác giả dùng với giọng châm biếm (cha mẹ kiên trì đi tìm người có “giá” cao) — từ khen nhưng đặt vào ngữ cảnh chê.",
+  "viDu": [
+   {
+    "zh": "他们不约而同地列出子女具备的各种优势，“明码标价”，坚持不懈地寻找高于自身价码，或者至少价码相等的另一半。",
+    "py": "Tāmen bùyuē értóng de liè chū zǐnǚ jùbèi de gèzhǒng yōushì, “míngmǎ biāojià”, jiānchí búxiè de xúnzhǎo gāo yú zìshēn jiàmǎ, huòzhě zhìshǎo jiàmǎ xiāngděng de lìng yíbàn.",
+    "vn": "Họ không hẹn mà cùng liệt kê đủ mọi ưu thế của con mình, “niêm yết giá rõ ràng”, kiên trì không mệt mỏi đi tìm một nửa có “giá” cao hơn, hoặc ít nhất cũng ngang “giá” với con mình."
+   },
+   {
+    "zh": "在马拉松比赛中，尽管是最后一名，但他坚持不懈地跑到了终点。",
+    "py": "Zài mǎlāsōng bǐsài zhōng, jǐnguǎn shì zuìhòu yì míng, dàn tā jiānchí búxiè de pǎodào le zhōngdiǎn.",
+    "vn": "Trong cuộc thi marathon, dù về cuối cùng, anh ấy vẫn bền bỉ chạy tới đích."
+   },
+   {
+    "zh": "在科研人员坚持不懈地努力下，这项实验终于成功了。",
+    "py": "Zài kēyán rényuán jiānchí búxiè de nǔlì xià, zhè xiàng shíyàn zhōngyú chénggōng le.",
+    "vn": "Nhờ sự nỗ lực không mệt mỏi của các nhà nghiên cứu, thí nghiệm này cuối cùng đã thành công."
+   },
+   {
+    "zh": "学汉语没有捷径，唯有坚持不懈，一朝一夕是学不好的。",
+    "py": "Xué Hànyǔ méiyǒu jiéjìng, wéiyǒu jiānchí búxiè, yìzhāo yìxī shì xué bù hǎo de.",
+    "vn": "Học tiếng Hán không có đường tắt, chỉ có kiên trì bền bỉ; một sớm một chiều thì không học giỏi được. (Ôn 一朝一夕 — 顶石 Bài 9)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他坚持不懈地玩了一晚上游戏。",
+    "why": "坚持不懈 là lời khen cho sự bền bỉ với mục tiêu tốt; chơi game cả đêm dùng 一口气 / 不停地.",
+    "dung": "他不停地玩了一晚上游戏。"
+   },
+   {
+    "sai": "他坚持不懈了三年。",
+    "why": "Thành ngữ không mang bổ ngữ thời lượng trực tiếp; nói 三年来坚持不懈.",
+    "dung": "三年来，他一直坚持不懈地练习书法。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "通过",
+       "的努力，他终于考上了理想的大学。"
+      ],
+      "dap": [
+       [
+        "坚持不懈"
+       ]
+      ],
+      "chon": [
+       "坚持不懈",
+       "急功近利",
+       "揠苗助长"
+      ],
+      "goiY": "Nhờ nỗ lực bền bỉ, cậu ấy cuối cùng đã đỗ trường đại học mơ ước.",
+      "giai": "坚持不懈的 + 努力."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "十年来，她",
+       "地照顾瘫痪在床的婆婆。"
+      ],
+      "dap": [
+       [
+        "坚持不懈"
+       ]
+      ],
+      "chon": [
+       "坚持不懈",
+       "心急火燎",
+       "哭笑不得"
+      ],
+      "goiY": "Mười năm nay, chị ấy bền bỉ chăm sóc mẹ chồng bị liệt nằm một chỗ.",
+      "giai": "坚持不懈地 + V."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "学外语最重要的是",
+       "，三天打鱼两天晒网是学不好的。"
+      ],
+      "dap": [
+       [
+        "坚持不懈"
+       ]
+      ],
+      "chon": [
+       "坚持不懈",
+       "不约而同",
+       "待价而沽"
+      ],
+      "goiY": "Học ngoại ngữ quan trọng nhất là kiên trì, “ba ngày đánh cá hai ngày phơi lưới” thì không học giỏi được.",
+      "giai": "Đối lập 坚持不懈 ↔ 三天打鱼两天晒网."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "在医生和家人",
+       "地努力下，他终于重新站了起来。"
+      ],
+      "dap": [
+       [
+        "坚持不懈"
+       ]
+      ],
+      "chon": [
+       "坚持不懈",
+       "评头论足",
+       "井然有序"
+      ],
+      "goiY": "Nhờ bác sĩ và gia đình nỗ lực không ngừng, anh ấy cuối cùng đã đứng dậy được.",
+      "giai": "在……坚持不懈地努力下."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "坚持不懈地",
+       "他",
+       "练习书法",
+       "每天"
+      ],
+      "dap": [
+       "他每天坚持不懈地练习书法。"
+      ],
+      "goiY": "Anh ấy ngày nào cũng bền bỉ luyện thư pháp.",
+      "giai": "S + 每天 + 坚持不懈地 + V."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "只要坚持不懈，就一定能看到进步。",
+      "dung": true,
+      "giai": "只要……就…… + 坚持不懈 làm vị ngữ — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他坚持不懈地放弃了比赛。",
+      "dung": false,
+      "sua": "他最终无奈地放弃了比赛。",
+      "giai": "“Bền bỉ” mâu thuẫn với “bỏ cuộc”."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "那位老人每天在公园捡垃圾，＿＿＿。",
+      "goiY": "Dùng 坚持不懈 khen",
+      "mau": "那位老人每天在公园捡垃圾，二十年来坚持不懈，感动了很多人。",
+      "can": [
+       [
+        "坚持不懈"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "虽然失败了很多次，＿＿＿。",
+      "goiY": "Dùng 坚持不懈地 + V",
+      "mau": "虽然失败了很多次，但他依然坚持不懈地尝试，最后终于成功了。",
+      "can": [
+       [
+        "坚持不懈"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Nhờ bền bỉ luyện nói mỗi ngày, sau một năm cô ấy đã có thể giao tiếp trôi chảy bằng tiếng Trung.",
+      "dap": [
+       "通过每天坚持不懈地练习口语，一年以后她已经能用汉语流利地交流了。",
+       "由于每天坚持不懈地练口语，一年后她就能用中文流利地交流了。"
+      ],
+      "py": "Tōngguò měitiān jiānchí búxiè de liànxí kǒuyǔ, yì nián yǐhòu tā yǐjīng néng yòng Hànyǔ liúlì de jiāoliú le.",
+      "goiY": "Dịch sang tiếng Trung, dùng 坚持不懈地.",
+      "giai": "“Bền bỉ luyện nói” = 坚持不懈地练习口语; “trôi chảy” = 流利地."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "23",
+  "ten": "「忧心忡忡」",
+  "tenVn": "",
+  "cauTruc": [
+   "S 忧心忡忡（，担心……）— S lo ngay ngáy (, sợ …)",
+   "（总是）一副忧心忡忡的样子 — lúc nào cũng mang vẻ lo âu"
+  ],
+  "giaiThich": "Thành ngữ (yōuxīn-chōngchōng). Sách giảng: 形容忧愁不安的样子 — dáng vẻ lo âu bất an. 忡忡 (chōngchōng) = lo lắng không yên. Tiếng Việt: “lo ngay ngáy”, “lo âu canh cánh”, “bồn chồn lo lắng”. Làm vị ngữ (他忧心忡忡), định ngữ (一副忧心忡忡的样子 — cụm rất hay gặp), sau 感到／显得. Văn viết hơn 很担心. Trong bài đi thành cặp đối: 一方面急功近利……；一方面忧心忡忡…… — vừa nôn nóng cầu lợi vừa lo ngay ngáy. Chú ý viết đúng 忡 (bộ tâm + 中), không nhầm 仲.",
+  "viDu": [
+   {
+    "zh": "一方面急功近利，希望攀上高枝；一方面忧心忡忡，担心被别人分走一杯羹。",
+    "py": "Yìfāngmiàn jígōng jìnlì, xīwàng pānshàng gāozhī; yìfāngmiàn yōuxīn chōngchōng, dānxīn bèi biérén fēn zǒu yì bēi gēng.",
+    "vn": "Một mặt thì nôn nóng cầu lợi, mong con “trèo được cành cao”; mặt khác lại lo ngay ngáy, sợ bị người khác chia mất phần."
+   },
+   {
+    "zh": "住在隔壁的奶奶担心在外打拼的儿子，总是一副忧心忡忡的样子。",
+    "py": "Zhù zài gébì de nǎinai dānxīn zài wài dǎpīn de érzi, zǒngshì yí fù yōuxīn chōngchōng de yàngzi.",
+    "vn": "Bà cụ ở nhà bên lo cho cậu con trai đang lăn lộn kiếm sống nơi xa, lúc nào cũng mang vẻ lo âu."
+   },
+   {
+    "zh": "面对这项几乎不可能完成的任务，他感到忧心忡忡。",
+    "py": "Miànduì zhè xiàng jīhū bù kěnéng wánchéng de rènwu, tā gǎndào yōuxīn chōngchōng.",
+    "vn": "Trước nhiệm vụ gần như không thể hoàn thành này, anh ấy thấy lo lắng bồn chồn."
+   },
+   {
+    "zh": "眼看女儿三十岁了还没对象，老两口天天忧心忡忡，生怕她错过了适婚年龄。",
+    "py": "Yǎnkàn nǚ'ér sānshí suì le hái méi duìxiàng, lǎo liǎng kǒu tiāntiān yōuxīn chōngchōng, shēngpà tā cuòguò le shìhūn niánlíng.",
+    "vn": "Thấy con gái ba mươi tuổi rồi mà chưa có người yêu, hai ông bà ngày nào cũng lo ngay ngáy, chỉ sợ con lỡ mất tuổi lấy chồng. (Ôn 适婚 — từ mới bài này)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他忧心忡忡地笑着说：“太好了！”",
+    "why": "Lo âu mâu thuẫn với vui mừng “太好了”.",
+    "dung": "他高高兴兴地笑着说：“太好了！”"
+   },
+   {
+    "sai": "她很忧心忡忡。",
+    "why": "Thành ngữ đã chỉ mức độ cao, không thêm 很.",
+    "dung": "她显得忧心忡忡。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "听说公司要裁员，大家都",
+       "。"
+      ],
+      "dap": [
+       [
+        "忧心忡忡"
+       ]
+      ],
+      "chon": [
+       "忧心忡忡",
+       "哭笑不得",
+       "井然有序"
+      ],
+      "goiY": "Nghe nói công ty sắp cắt giảm nhân sự, ai cũng lo ngay ngáy.",
+      "giai": "都 + 忧心忡忡 (vị ngữ)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "病人家属在手术室外",
+       "地等待着。"
+      ],
+      "dap": [
+       [
+        "忧心忡忡"
+       ]
+      ],
+      "chon": [
+       "忧心忡忡",
+       "不约而同",
+       "明码标价"
+      ],
+      "goiY": "Người nhà bệnh nhân lo âu chờ đợi bên ngoài phòng mổ.",
+      "giai": "忧心忡忡地 + V."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "看他一副",
+       "的样子，一定是遇到什么难事了。"
+      ],
+      "dap": [
+       [
+        "忧心忡忡"
+       ]
+      ],
+      "chon": [
+       "忧心忡忡",
+       "有血有肉",
+       "评头论足"
+      ],
+      "goiY": "Nhìn anh ấy mang vẻ lo âu như vậy, chắc là gặp chuyện gì khó rồi.",
+      "giai": "一副……的样子."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "今年雨水太少，农民们为庄稼的收成",
+       "。"
+      ],
+      "dap": [
+       [
+        "忧心忡忡"
+       ]
+      ],
+      "chon": [
+       "忧心忡忡",
+       "坚持不懈",
+       "待价而沽"
+      ],
+      "goiY": "Năm nay mưa quá ít, nông dân lo ngay ngáy cho mùa màng.",
+      "giai": "为……忧心忡忡."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "忧心忡忡",
+       "他",
+       "一副",
+       "总是",
+       "的样子"
+      ],
+      "dap": [
+       "他总是一副忧心忡忡的样子。"
+      ],
+      "goiY": "Anh ấy lúc nào cũng mang vẻ lo âu.",
+      "giai": "S + 总是 + 一副 + 忧心忡忡的样子."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "想到孩子一个人在国外，妈妈不由得忧心忡忡起来。",
+      "dung": true,
+      "giai": "Ôn 不由得 + 忧心忡忡 + 起来 — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "考试考了满分，他忧心忡忡地回家告诉了妈妈。",
+      "dung": false,
+      "sua": "考试考了满分，他兴高采烈地回家告诉了妈妈。",
+      "giai": "Tin vui không đi với 忧心忡忡."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "经济不景气，＿＿＿。",
+      "goiY": "Dùng 忧心忡忡 tả tâm trạng người trẻ",
+      "mau": "经济不景气，很多应届毕业生对自己的前途忧心忡忡。",
+      "can": [
+       [
+        "忧心忡忡"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "一方面希望女儿嫁个好人家，＿＿＿。",
+      "goiY": "Dùng 一方面……一方面…… + 忧心忡忡 (bắt chước câu bài khoá)",
+      "mau": "一方面希望女儿嫁个好人家，一方面又忧心忡忡，怕女儿嫁得太远受委屈。",
+      "can": [
+       [
+        "忧心忡忡"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Nhiều phụ huynh lo ngay ngáy về việc con mình nghiện điện thoại.",
+      "dap": [
+       "很多家长对孩子沉迷手机的问题忧心忡忡。",
+       "不少家长为孩子沉迷手机而忧心忡忡。"
+      ],
+      "py": "Hěn duō jiāzhǎng duì háizi chénmí shǒujī de wèntí yōuxīn chōngchōng.",
+      "goiY": "Dịch sang tiếng Trung, dùng 忧心忡忡.",
+      "giai": "“Lo ngay ngáy về …” = 对……忧心忡忡 / 为……而忧心忡忡; “nghiện điện thoại” = 沉迷手机."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "24",
+  "ten": "「分一杯羹」",
+  "tenVn": "",
+  "cauTruc": [
+   "A 试图／想（从 B 中）分一杯羹 — A định (từ B) chia một phần lợi",
+   "A 担心被别人分走一杯羹 — A sợ bị người khác chia mất phần"
+  ],
+  "giaiThich": "Quán ngữ (fēn yì bēi gēng; sách ghi fēnyìbēigēng). Sách giảng: 借指分享利益 — mượn ý “chia một bát canh” để chỉ việc chia phần lợi ích. 羹 (gēng) = canh đặc, súp. Gốc: điển tích Lưu Bang trong 《史记》. Ngày nay rất hay dùng trong báo chí kinh tế: nhiều công ty đổ xô vào một thị trường béo bở để giành phần: 试图分一杯羹, 想从中分一杯羹, 被别人分走一杯羹. Tiếng Việt: “chia phần”, “xẻ miếng bánh”, “kiếm chác một phần”. Sắc thái trung tính đến hơi chê (giành giật lợi ích).",
+  "viDu": [
+   {
+    "zh": "一方面急功近利，希望攀上高枝；一方面忧心忡忡，担心被别人分走一杯羹。",
+    "py": "Yìfāngmiàn jígōng jìnlì, xīwàng pānshàng gāozhī; yìfāngmiàn yōuxīn chōngchōng, dānxīn bèi biérén fēn zǒu yì bēi gēng.",
+    "vn": "Một mặt thì nôn nóng cầu lợi, mong con “trèo được cành cao”; mặt khác lại lo ngay ngáy, sợ bị người khác chia mất phần."
+   },
+   {
+    "zh": "鲜花速递使得网上订花成为可能，几家电商也纷纷加入七夕鲜花市场试图分一杯羹。",
+    "py": "Xiānhuā sù dì shǐde wǎng shang dìng huā chéngwéi kěnéng, jǐ jiā diànshāng yě fēnfēn jiārù Qīxī xiānhuā shìchǎng shìtú fēn yì bēi gēng.",
+    "vn": "Dịch vụ giao hoa nhanh khiến việc đặt hoa trên mạng trở nên khả thi, mấy sàn thương mại điện tử cũng lần lượt nhảy vào thị trường hoa tươi dịp Thất Tịch để giành phần."
+   },
+   {
+    "zh": "虽然数家整形机构已经将青岛市场瓜分殆尽，但仍有同类机构源源不断地进驻青岛，试图分一杯羹。",
+    "py": "Suīrán shù jiā zhěngxíng jīgòu yǐjīng jiāng Qīngdǎo shìchǎng guāfēn dàijìn, dàn réng yǒu tóng lèi jīgòu yuányuán búduàn de jìnzhù Qīngdǎo, shìtú fēn yì bēi gēng.",
+    "vn": "Dù mấy cơ sở thẩm mỹ đã chia nhau gần hết thị trường Thanh Đảo, vẫn có các cơ sở cùng loại liên tục đổ về Thanh Đảo, mong chia được một phần."
+   },
+   {
+    "zh": "外卖市场越来越大，不少新公司都想从中分一杯羹，可惜大多数撑不过一年。",
+    "py": "Wàimài shìchǎng yuèláiyuè dà, bùshǎo xīn gōngsī dōu xiǎng cóngzhōng fēn yì bēi gēng, kěxī dàduōshù chēng búguò yì nián.",
+    "vn": "Thị trường giao đồ ăn ngày càng lớn, nhiều công ty mới đều muốn xẻ một phần, tiếc là phần lớn không trụ nổi một năm."
+   }
+  ],
+  "loi": [
+   {
+    "sai": "妈妈煮了汤，我们每人分一杯羹。",
+    "why": "Thành ngữ dùng nghĩa bóng (chia lợi ích), không dùng cho việc chia canh thật trong bữa ăn.",
+    "dung": "妈妈煮了汤，我们每人盛了一碗。"
+   },
+   {
+    "sai": "很多公司想分一杯羹这个市场。",
+    "why": "分一杯羹 không mang tân ngữ phía sau; dùng 从……中分一杯羹.",
+    "dung": "很多公司想从这个市场中分一杯羹。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "看到短视频这么赚钱，很多公司都想从中",
+       "。"
+      ],
+      "dap": [
+       [
+        "分一杯羹"
+       ]
+      ],
+      "chon": [
+       "分一杯羹",
+       "明码标价",
+       "待价而沽"
+      ],
+      "goiY": "Thấy video ngắn kiếm tiền như vậy, nhiều công ty đều muốn chen vào chia phần.",
+      "giai": "从中 + 分一杯羹."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "新能源汽车市场竞争激烈，外国品牌也纷纷进入，试图",
+       "。"
+      ],
+      "dap": [
+       [
+        "分一杯羹"
+       ]
+      ],
+      "chon": [
+       "分一杯羹",
+       "坚持不懈",
+       "急功近利"
+      ],
+      "goiY": "Thị trường ô tô năng lượng mới cạnh tranh gay gắt, các hãng nước ngoài cũng lần lượt nhảy vào mong giành phần.",
+      "giai": "试图 + 分一杯羹."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "老店担心被新开的店分走",
+       "，开始大搞促销。"
+      ],
+      "dap": [
+       [
+        "一杯羹"
+       ]
+      ],
+      "chon": [
+       "一杯羹",
+       "一时间",
+       "一边倒"
+      ],
+      "goiY": "Quán cũ sợ bị quán mới mở chia mất phần, bắt đầu khuyến mãi rầm rộ.",
+      "giai": "被……分走 + 一杯羹."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这个项目利润很高，谁都想",
+       "。"
+      ],
+      "dap": [
+       [
+        "分一杯羹"
+       ]
+      ],
+      "chon": [
+       "分一杯羹",
+       "惨不忍睹",
+       "心急火燎"
+      ],
+      "goiY": "Dự án này lợi nhuận rất cao, ai cũng muốn kiếm một phần.",
+      "giai": "想 + 分一杯羹."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "分一杯羹",
+       "从中",
+       "想",
+       "不少人"
+      ],
+      "dap": [
+       "不少人想从中分一杯羹。"
+      ],
+      "goiY": "Không ít người muốn từ đó kiếm chác một phần.",
+      "giai": "S + 想 + 从中 + 分一杯羹."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "旅游业发展起来以后，当地农民也开起了民宿，想分一杯羹。",
+      "dung": true,
+      "giai": "Muốn chia phần lợi ích từ du lịch — đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "我们几个朋友在饭店里分一杯羹，吃得很开心。",
+      "dung": false,
+      "sua": "我们几个朋友在饭店里一起喝汤，吃得很开心。",
+      "giai": "Nghĩa bóng (lợi ích), không dùng cho việc ăn uống thật."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "春节前的年货市场生意火爆，＿＿＿。",
+      "goiY": "Dùng 分一杯羹",
+      "mau": "春节前的年货市场生意火爆，连很多卖服装的小店也开始卖年货，想分一杯羹。",
+      "can": [
+       [
+        "分一杯羹"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "相亲网站越来越多，＿＿＿。",
+      "goiY": "Dùng 分一杯羹 nói về thị trường xem mắt",
+      "mau": "相亲网站越来越多，不少婚恋公司都瞄准了这个市场，希望分一杯羹。",
+      "can": [
+       [
+        "分一杯羹"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Thấy trà sữa bán chạy, các quán cà phê cũng bắt đầu bán trà sữa để giành một phần thị trường.",
+      "dap": [
+       "看到奶茶卖得好，咖啡馆也开始卖奶茶，想分一杯羹。",
+       "眼见奶茶生意火爆，不少咖啡店也卖起了奶茶，试图从中分一杯羹。"
+      ],
+      "py": "Kàndào nǎichá mài de hǎo, kāfēiguǎn yě kāishǐ mài nǎichá, xiǎng fēn yì bēi gēng.",
+      "goiY": "Dịch sang tiếng Trung, dùng 分一杯羹.",
+      "giai": "“Giành một phần thị trường” = (从中)分一杯羹; “bắt đầu bán” = 卖起了."
+     }
+    ]
+   }
+  ]
+ }
+]

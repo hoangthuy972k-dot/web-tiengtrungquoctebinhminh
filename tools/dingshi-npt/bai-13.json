@@ -1,0 +1,4087 @@
+[
+ {
+  "so": "1",
+  "ten": "「该」",
+  "tenVn": "",
+  "cauTruc": [
+   "该 + N（该博主 / 该地 / 该公司 / 该同学）— N này, N nói trên (văn bản)",
+   "（Câu trước nêu A），该 + A — thay cho A đã nêu, tránh lặp",
+   "Không dùng: 该 + 量词 + N（✗ 该个人 / ✗ 该位老师）"
+  ],
+  "giaiThich": "该 ở đây là ĐẠI TỪ CHỈ THỊ (指示代词), sách giải thích: 指上文说过的人或事物，相当于“这个”，多用于公文 — chỉ người hoặc sự vật vừa nói ở phía trước, tương đương “这个”, dùng nhiều trong văn bản hành chính. Tiếng Việt: “… này”, “… nói trên”, “… đó”. Cách dùng: lần đầu nêu đầy đủ (一名博主 / 南京 / 李梅), lần sau thay bằng 该 + danh từ (该博主 / 该地 / 该同学) để câu văn gọn, khách quan, không lặp tên. 该 đứng NGAY trước danh từ, KHÔNG thêm lượng từ (không nói 该个博主, 该位老师); danh từ sau 该 có thể là một chữ (该地, 该校, 该厂, 该案, 该法) hoặc hai chữ trở lên (该公司, 该地区). Phân biệt với 该 ĐỘNG TỪ NĂNG NGUYỆN “nên, phải” (你该休息了) và 该 trong 应该. Sắc thái: văn bản, báo chí, nhận xét chính thức (评语); nói chuyện hằng ngày dùng 这个 / 那个 / 他 — nói 该同学 với bạn bè nghe rất “công văn”.",
+  "viDu": [
+   {
+    "zh": "在联合国确立的“国际消除家庭暴力日”当天，一名博主发布的一段视频登上了热搜榜。视频中，该博主讲述了自己恋爱一年来五次被家暴的经历。",
+    "py": "Zài Liánhéguó quèlì de “guójì xiāochú jiātíng bàolì rì” dàngtiān, yì míng bózhǔ fābù de yí duàn shìpín dēngshàng le rèsōubǎng. Shìpín zhōng, gāi bózhǔ jiǎngshù le zìjǐ liàn'ài yì nián lái wǔ cì bèi jiābào de jīnglì.",
+    "vn": "Đúng vào “Ngày Quốc tế xoá bỏ bạo lực gia đình” do Liên Hợp Quốc xác lập, một đoạn video do một blogger đăng tải đã lọt vào bảng tìm kiếm nóng. Trong video, blogger này kể lại việc mình năm lần bị bạo hành trong một năm yêu đương."
+   },
+   {
+    "zh": "南京是一座美丽的城市，该地风景优美、交通便利。",
+    "py": "Nánjīng shì yí zuò měilì de chéngshì, gāi dì fēngjǐng yōuměi, jiāotōng biànlì.",
+    "vn": "Nam Kinh là một thành phố xinh đẹp, nơi đây phong cảnh đẹp, giao thông thuận tiện."
+   },
+   {
+    "zh": "李梅是南京大学的学生，结课时，老师给她写的评语是“该同学学习成绩优异，为人诚恳谦虚，乐观向上，乐于助人，是一位品学兼优的学生。”",
+    "py": "Lǐ Méi shì Nánjīng dàxué de xuésheng, jiékè shí, lǎoshī gěi tā xiě de píngyǔ shì “gāi tóngxué xuéxí chéngjì yōuyì, wéirén chéngkěn qiānxū, lèguān xiàngshàng, lèyú zhùrén, shì yí wèi pǐnxué jiānyōu de xuésheng.”",
+    "vn": "Lý Mai là sinh viên Đại học Nam Kinh. Khi kết thúc môn học, lời nhận xét thầy cô viết cho cô ấy là: “Sinh viên này thành tích học tập xuất sắc, sống chân thành khiêm tốn, lạc quan cầu tiến, vui vẻ giúp đỡ người khác, là một sinh viên học giỏi đức tốt.”"
+   },
+   {
+    "zh": "一家餐厅被曝使用过期食材，该店随即被责令停业整顿，这一处理可谓及时。",
+    "py": "Yì jiā cāntīng bèi bào shǐyòng guòqī shícái, gāi diàn suíjí bèi zélìng tíngyè zhěngdùn, zhè yí chǔlǐ kěwèi jíshí.",
+    "vn": "Một nhà hàng bị phanh phui dùng nguyên liệu hết hạn; cửa hàng này lập tức bị buộc đóng cửa chấn chỉnh — cách xử lý ấy có thể nói là kịp thời. (Ôn 可谓 — 顶石 Bài 3)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "该个博主发布了一段视频。",
+    "why": "该 là đại từ chỉ thị đứng thẳng trước danh từ, không thêm lượng từ 个.",
+    "dung": "该博主发布了一段视频。"
+   },
+   {
+    "sai": "我跟该朋友一起去吃饭了。",
+    "why": "Câu nói chuyện thường ngày, lại chưa nêu người bạn trước đó → dùng 该 nghe như công văn, không tự nhiên. Dùng 这个 / 那个 / 我的朋友.",
+    "dung": "我跟我的一个朋友一起去吃饭了。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "这家企业去年出口额增长了三成，",
+       "企业负责人表示，明年还将扩大生产。"
+      ],
+      "dap": [
+       [
+        "该"
+       ]
+      ],
+      "chon": [
+       "该",
+       "这个",
+       "每"
+      ],
+      "goiY": "“Doanh nghiệp này năm ngoái kim ngạch xuất khẩu tăng 30%, người phụ trách doanh nghiệp cho biết năm sau sẽ còn mở rộng sản xuất.”",
+      "giai": "Lần sau nhắc lại doanh nghiệp vừa nêu, văn tin tức → 该企业."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "一名男子因醉酒驾车被查，",
+       "男子被处以罚款并暂扣驾驶证。"
+      ],
+      "dap": [
+       [
+        "该"
+       ]
+      ],
+      "chon": [
+       "该",
+       "应该",
+       "某"
+      ],
+      "goiY": "“Một người đàn ông bị kiểm tra vì say rượu lái xe; người đàn ông này bị phạt tiền và tạm giữ bằng lái.”",
+      "giai": "该男子 = người đàn ông nói trên; 某 dùng khi lần đầu nêu người không rõ tên."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "《反家庭暴力法》于2016年施行，",
+       "法明确规定了人身安全保护令制度。"
+      ],
+      "dap": [
+       [
+        "该"
+       ]
+      ],
+      "chon": [
+       "该",
+       "这条",
+       "此时"
+      ],
+      "goiY": "“Luật Phòng chống bạo lực gia đình có hiệu lực năm 2016, luật này quy định rõ chế độ lệnh bảo vệ an toàn thân thể.”",
+      "giai": "该 + danh từ một chữ: 该法 (luật này) — văn pháp luật."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "请各位注意：",
+       "航班因天气原因推迟起飞。"
+      ],
+      "dap": [
+       [
+        "该"
+       ]
+      ],
+      "chon": [
+       "该",
+       "那个",
+       "每个"
+      ],
+      "goiY": "“Xin quý khách lưu ý: chuyến bay này hoãn cất cánh vì lý do thời tiết.”",
+      "giai": "Thông báo chính thức ở sân bay → 该航班."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "该校",
+       "位于",
+       "市中心",
+       "交通",
+       "十分便利",
+       "，"
+      ],
+      "dap": [
+       "该校位于市中心，交通十分便利。"
+      ],
+      "goiY": "Trường này nằm ở trung tâm thành phố, giao thông rất thuận tiện.",
+      "giai": "该校 làm chủ ngữ; 位于 + nơi chốn (văn viết)."
+     },
+     {
+      "kieu": "xep",
+      "manh": [
+       "已经",
+       "该博主",
+       "删除了",
+       "那段视频"
+      ],
+      "dap": [
+       "该博主已经删除了那段视频。"
+      ],
+      "goiY": "Blogger nói trên đã xoá đoạn video đó.",
+      "giai": "该 + N làm chủ ngữ, đứng đầu câu."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "我们班新来了一位同学，该个同学来自越南。",
+      "dung": false,
+      "sua": "我们班新来了一位同学，该同学来自越南。",
+      "giai": "Không có lượng từ sau 该."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "一家工厂向河里排放污水，该厂已被责令停产。",
+      "dung": true,
+      "giai": "Đúng: nêu 一家工厂 trước, sau đó dùng 该厂."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "河内有一座文庙，＿＿＿。",
+      "goiY": "Dùng 该 + danh từ để giới thiệu tiếp",
+      "mau": "河内有一座文庙，该庙建于1070年，是越南第一所大学的所在地。",
+      "can": [
+       [
+        "该"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "昨天一名女子拨打热线求助，＿＿＿。",
+      "goiY": "Dùng 该女子 viết tiếp như một bản tin",
+      "mau": "昨天一名女子拨打热线求助，该女子称自己长期遭受丈夫的殴打。",
+      "can": [
+       [
+        "该女子",
+        "该"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Một bệnh viện ở Hà Nội đã mở phòng khám tâm lý cho trẻ em; bệnh viện này mỗi tháng tiếp nhận hơn hai trăm em.",
+      "dap": [
+       "河内的一家医院开设了儿童心理门诊，该院每个月接待两百多名儿童。",
+       "河内一家医院开设了儿童心理门诊，该医院每月接待两百多个孩子。"
+      ],
+      "py": "Hénèi de yì jiā yīyuàn kāishè le értóng xīnlǐ ménzhěn, gāi yuàn měi ge yuè jiēdài liǎngbǎi duō míng értóng.",
+      "goiY": "Dịch sang tiếng Trung, dùng 该 + N ở vế sau.",
+      "giai": "Lần đầu: 一家医院; lần sau: 该院 / 该医院. “Hơn hai trăm” = 两百多."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "2",
+  "ten": "「……，相比之下，……」",
+  "tenVn": "",
+  "cauTruc": [
+   "A……。相比之下，B 则 / 却 / 更……— So ra thì B lại …",
+   "A……，相比之下，B + 比较句（更有优势 / 更高）",
+   "= 与 A 相比，B…… (nêu rõ A ngay trong câu)"
+  ],
+  "giaiThich": "相比之下 = “so ra thì, đem so với nhau thì, đặt cạnh nhau thì”. Nó thường đứng ở ĐẦU VẾ SAU (hoặc đầu câu sau), sau khi câu trước đã nêu một đối tượng A; vế có 相比之下 nói về đối tượng B để làm nổi bật sự KHÁC BIỆT giữa A và B. Trong bài: câu trước kể blogger nổi tiếng được dư luận quan tâm, cảnh sát xử lý, toà ra lệnh bảo vệ; 相比之下 → những nạn nhân vô danh, không thu nhập thì khó khăn hơn nhiều. Vế sau thường có từ đánh dấu tương phản / so sánh: 则 (thì), 更, 却, 比……更……, 依然 (ví dụ sách 3: 相比之下，中国女队则年长三岁). Khác 与……相比 (cần nêu rõ hai vế ngay trong câu: 与去年相比，今年……): 相比之下 đã ngầm chứa đối tượng ở câu trước, nên KHÔNG thêm 跟 A 相比之下. Văn viết và nói trang trọng đều dùng được; khẩu ngữ hay nói 比较起来 / 这么一比.",
+  "viDu": [
+   {
+    "zh": "相比之下，对那些没有关注度甚至没有收入的家暴受害者来说，如何摆脱施暴者的毒手，走出家庭暴力的阴影，依然是不得不正视的社会问题。",
+    "py": "Xiāngbǐ zhī xià, duì nàxiē méiyǒu guānzhùdù shènzhì méiyǒu shōurù de jiābào shòuhàizhě láishuō, rúhé bǎituō shībàozhě de dúshǒu, zǒuchū jiātíng bàolì de yīnyǐng, yīrán shì bùdébù zhèngshì de shèhuì wèntí.",
+    "vn": "So ra thì, với những nạn nhân bạo lực gia đình không được ai chú ý, thậm chí không có thu nhập, làm sao thoát khỏi bàn tay độc ác của kẻ bạo hành, bước ra khỏi bóng tối bạo lực gia đình vẫn là vấn đề xã hội buộc phải nhìn thẳng vào."
+   },
+   {
+    "zh": "相比之下，硕士学历比本科学历在找工作的时候更有优势，基础工资水平也会更高。",
+    "py": "Xiāngbǐ zhī xià, shuòshì xuélì bǐ běnkē xuélì zài zhǎo gōngzuò de shíhou gèng yǒu yōushì, jīchǔ gōngzī shuǐpíng yě huì gèng gāo.",
+    "vn": "So ra thì, bằng thạc sĩ khi đi tìm việc có lợi thế hơn bằng cử nhân, mức lương cơ bản cũng sẽ cao hơn."
+   },
+   {
+    "zh": "韩国女队平均年龄只有18.6岁，相比之下，中国女队则年长三岁。",
+    "py": "Hánguó nǚ duì píngjūn niánlíng zhǐyǒu 18.6 suì, xiāngbǐ zhī xià, Zhōngguó nǚ duì zé niánzhǎng sān suì.",
+    "vn": "Đội nữ Hàn Quốc tuổi trung bình chỉ 18,6; so ra thì đội nữ Trung Quốc lớn hơn ba tuổi."
+   },
+   {
+    "zh": "城里孩子遇到问题可以找心理老师，相比之下，农村孩子能得到的帮助极为有限，更不用说专业的心理疏导了。",
+    "py": "Chéng lǐ háizi yùdào wèntí kěyǐ zhǎo xīnlǐ lǎoshī, xiāngbǐ zhī xià, nóngcūn háizi néng dédào de bāngzhù jíwéi yǒuxiàn, gèng búyòng shuō zhuānyè de xīnlǐ shūdǎo le.",
+    "vn": "Trẻ thành phố gặp chuyện có thể tìm thầy cô tâm lý; so ra thì sự giúp đỡ mà trẻ nông thôn nhận được vô cùng hạn chế, càng không cần nói đến hỗ trợ tâm lý chuyên nghiệp. (Ôn 连……也……，更不用说…… — 顶石 Bài 5)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "跟去年相比之下，今年的游客多了很多。",
+    "why": "相比之下 đã ngầm chứa vế so sánh; khi nêu rõ “so với năm ngoái” phải dùng 跟 / 与……相比.",
+    "dung": "跟去年相比，今年的游客多了很多。（或：去年游客不多，相比之下，今年多了很多。）"
+   },
+   {
+    "sai": "他学习很努力，相比之下，他每天都学到很晚。",
+    "why": "Vế sau phải nói một đối tượng KHÁC để so sánh, không chỉ lặp lại ý vế trước về cùng một người.",
+    "dung": "他学习很努力，相比之下，他弟弟就有点儿懒了。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "北方的冬天又冷又干，",
+       "，南方就湿润多了。"
+      ],
+      "dap": [
+       [
+        "相比之下"
+       ]
+      ],
+      "chon": [
+       "相比之下",
+       "总而言之",
+       "由此可见"
+      ],
+      "goiY": "“Mùa đông miền Bắc vừa lạnh vừa khô, so ra thì miền Nam ẩm hơn nhiều.”",
+      "giai": "Hai đối tượng đặt cạnh nhau, nêu khác biệt → 相比之下. 总而言之 = tóm lại; 由此可见 = qua đó thấy được."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "名人遇到家暴还能得到舆论的关注，相比之下，普通人",
+       "往往求助无门。"
+      ],
+      "dap": [
+       [
+        "则"
+       ]
+      ],
+      "chon": [
+       "则",
+       "就是",
+       "所以"
+      ],
+      "goiY": "“Người nổi tiếng gặp bạo hành còn được dư luận quan tâm, so ra thì người bình thường lại thường cầu cứu không có cửa.”",
+      "giai": "Vế sau của 相比之下 hay có 则 (thì, lại) để nhấn tương phản."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "网上买东西方便又便宜，相比之下，实体店的价格",
+       "高一些。"
+      ],
+      "dap": [
+       [
+        "更"
+       ]
+      ],
+      "chon": [
+       "更",
+       "最",
+       "太"
+      ],
+      "goiY": "“Mua hàng trên mạng tiện mà rẻ, so ra thì giá ở cửa hàng truyền thống cao hơn một chút.”",
+      "giai": "相比之下 + so sánh hơn: 更 + adj."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这款手机的拍照功能很强，",
+       "，它的电池就显得不够用了。"
+      ],
+      "dap": [
+       [
+        "相比之下"
+       ]
+      ],
+      "chon": [
+       "相比之下",
+       "不仅如此",
+       "与此同时"
+      ],
+      "goiY": "“Chức năng chụp ảnh của điện thoại này rất mạnh; so ra thì pin của nó lại có vẻ không đủ dùng.”",
+      "giai": "So hai mặt của cùng một sản phẩm, mặt sau kém hơn → 相比之下. 不仅如此 = không chỉ vậy (tăng tiến cùng chiều)."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "相比之下",
+       "，",
+       "哥哥",
+       "则",
+       "安静得多"
+      ],
+      "dap": [
+       "相比之下，哥哥则安静得多。"
+      ],
+      "goiY": "So ra thì anh trai lại trầm hơn nhiều.",
+      "giai": "相比之下 + chủ ngữ + 则 + vị ngữ."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "与城市相比之下，农村的空气更新鲜。",
+      "dung": false,
+      "sua": "与城市相比，农村的空气更新鲜。",
+      "giai": "Đã có 与……相比 thì bỏ 之下."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "姐姐每天都锻炼身体，相比之下，妹妹却很少运动。",
+      "dung": true,
+      "giai": "Đúng: hai đối tượng khác nhau, vế sau có 却 tương phản."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "坐飞机虽然快，但是很贵，＿＿＿。",
+      "goiY": "Dùng 相比之下 so với tàu hoả",
+      "mau": "坐飞机虽然快，但是很贵，相比之下，坐火车就便宜多了。",
+      "can": [
+       [
+        "相比之下"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "有的父母天天陪孩子写作业，＿＿＿。",
+      "goiY": "Dùng 相比之下……则……",
+      "mau": "有的父母天天陪孩子写作业，相比之下，有的父母则连孩子在哪个班都不知道。",
+      "can": [
+       [
+        "相比之下"
+       ],
+       [
+        "则"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Người thành phố gặp chuyện có thể gọi đường dây nóng; so ra thì người già ở nông thôn thường không biết nên cầu cứu ai.",
+      "dap": [
+       "城里人遇到事情可以打热线，相比之下，农村老人往往不知道该向谁求助。",
+       "城市居民遇到问题可以拨打热线，相比之下，农村的老人则往往不知道该找谁求助。"
+      ],
+      "py": "Chéng lǐ rén yùdào shìqing kěyǐ dǎ rèxiàn, xiāngbǐ zhī xià, nóngcūn lǎorén wǎngwǎng bù zhīdao gāi xiàng shuí qiúzhù.",
+      "goiY": "Dịch sang tiếng Trung, dùng 相比之下.",
+      "giai": "“So ra thì” = 相比之下 ở đầu vế sau; “thường” = 往往; “cầu cứu ai” = 向谁求助."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "3",
+  "ten": "「进而」",
+  "tenVn": "",
+  "cauTruc": [
+   "A，进而 B — làm A, rồi từ đó tiến tới B",
+   "先 A，进而 B — trước A, rồi tiến tới B",
+   "首先 A，然后 B，进而 C — từng bước tăng dần"
+  ],
+  "giaiThich": "进而 là LIÊN TỪ, sách giải thích: 表示在已有的基础上进一步 — trên cơ sở đã có, tiến thêm một bước. Nó nối hai hành động / hai bước theo trình tự TĂNG TIẾN: bước trước (A) là nền, bước sau (B) cao hơn, sâu hơn, rộng hơn. Vị trí: đầu vế sau, trước động từ: A，进而 + V…. Hay đi với 先……，进而…… / 首先……，然后……，进而……. Chủ ngữ hai vế thường là một (cùng một người, một văn bản làm tiếp bước sau). Phân biệt: 从而 (do đó, nhờ vậy — nêu KẾT QUẢ, mục đích: 改进技术，从而提高效率), 而且 (mà còn — chỉ thêm ý cùng cấp), 然后 (sau đó — chỉ thứ tự thời gian, không có ý “tiến thêm một bậc”). Văn viết, chính luận. Tiếng Việt: “rồi từ đó”, “và tiến thêm một bước”, “rồi tiến tới”.",
+  "viDu": [
+   {
+    "zh": "强调了对家暴“零容忍”的原则，进而向社会阐明：家庭暴力不是个人私事而是社会公害。",
+    "py": "Qiángdiào le duì jiābào “líng róngrěn” de yuánzé, jìn'ér xiàng shèhuì chǎnmíng: jiātíng bàolì bú shì gèrén sīshì érshì shèhuì gōnghài.",
+    "vn": "…nhấn mạnh nguyên tắc “không khoan nhượng” với bạo lực gia đình, và từ đó nói rõ với toàn xã hội: bạo lực gia đình không phải chuyện riêng của cá nhân mà là mối hại chung của xã hội."
+   },
+   {
+    "zh": "先调查研究，进而提出改革方案。",
+    "py": "Xiān diàochá yánjiū, jìn'ér tíchū gǎigé fāng'àn.",
+    "vn": "Trước hết điều tra nghiên cứu, rồi từ đó đưa ra phương án cải cách."
+   },
+   {
+    "zh": "这就是为什么我说首先要在自己身上下功夫，然后推向你的家庭，进而再达到之外的世界。",
+    "py": "Zhè jiùshì wèishénme wǒ shuō shǒuxiān yào zài zìjǐ shēnshang xià gōngfu, ránhòu tuī xiàng nǐ de jiātíng, jìn'ér zài dádào zhīwài de shìjiè.",
+    "vn": "Đó là lý do tôi nói trước hết phải bỏ công sức nơi bản thân, sau đó lan ra gia đình, rồi tiến xa hơn tới thế giới bên ngoài."
+   },
+   {
+    "zh": "法律先要保护受害者的人身安全，进而帮助他们走出阴影，重新开始生活，这可谓“治标”又“治本”。",
+    "py": "Fǎlǜ xiān yào bǎohù shòuhàizhě de rénshēn ānquán, jìn'ér bāngzhù tāmen zǒuchū yīnyǐng, chóngxīn kāishǐ shēnghuó, zhè kěwèi “zhì biāo” yòu “zhì běn”.",
+    "vn": "Pháp luật trước hết phải bảo vệ an toàn thân thể của nạn nhân, rồi tiến thêm một bước giúp họ ra khỏi bóng tối, làm lại cuộc đời — có thể nói là vừa “trị ngọn” vừa “trị gốc”. (Ôn 可谓, 治标不治本 — 顶石 Bài 3)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他先学了英语，进而吃了晚饭。",
+    "why": "进而 nối hai bước có quan hệ TĂNG TIẾN (bước sau sâu hơn trên nền bước trước); hai việc chỉ nối tiếp về thời gian thì dùng 然后.",
+    "dung": "他先学了英语，然后吃了晚饭。"
+   },
+   {
+    "sai": "我们改进了技术，进而产量提高了。",
+    "why": "Vế sau là KẾT QUẢ tự nhiên (sản lượng tăng) → dùng 从而; 进而 phải đi với hành động tiếp theo mà chủ thể chủ động làm.",
+    "dung": "我们改进了技术，从而提高了产量。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "先学会听懂别人，",
+       "学会让别人听懂自己。"
+      ],
+      "dap": [
+       [
+        "进而"
+       ]
+      ],
+      "chon": [
+       "进而",
+       "从而",
+       "而且"
+      ],
+      "goiY": "“Trước học cách hiểu người khác, rồi tiến tới học cách để người khác hiểu mình.”",
+      "giai": "Hai bước, bước sau cao hơn, cùng một chủ thể chủ động làm → 进而."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这项研究先在动物身上做实验，",
+       "在少数病人身上试用。"
+      ],
+      "dap": [
+       [
+        "进而"
+       ]
+      ],
+      "chon": [
+       "进而",
+       "反而",
+       "然而"
+      ],
+      "goiY": "“Nghiên cứu này trước thử nghiệm trên động vật, rồi tiến tới thử trên một số ít bệnh nhân.”",
+      "giai": "进而 = tiến thêm một bước; 反而 = trái lại; 然而 = thế nhưng."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "她先在网上公开了自己的经历，进而",
+       "法院申请了人身安全保护令。"
+      ],
+      "dap": [
+       [
+        "向"
+       ]
+      ],
+      "chon": [
+       "向",
+       "对",
+       "给"
+      ],
+      "goiY": "“Cô ấy trước công khai trải nghiệm của mình trên mạng, rồi tiến thêm một bước làm đơn xin toà lệnh bảo vệ an toàn thân thể.”",
+      "giai": "向 + cơ quan + 申请 (làm đơn xin với ai)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "企业应当了解顾客的需求，",
+       "开发出更受欢迎的产品。"
+      ],
+      "dap": [
+       [
+        "进而"
+       ]
+      ],
+      "chon": [
+       "进而",
+       "所以",
+       "可是"
+      ],
+      "goiY": "“Doanh nghiệp nên tìm hiểu nhu cầu khách hàng, rồi từ đó phát triển sản phẩm được ưa chuộng hơn.”",
+      "giai": "Tìm hiểu → (tiến thêm) phát triển sản phẩm: quan hệ tăng tiến → 进而."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "进而",
+       "了解",
+       "他的想法",
+       "先",
+       "倾听孩子的心声"
+      ],
+      "dap": [
+       "先倾听孩子的心声，进而了解他的想法。"
+      ],
+      "goiY": "Trước lắng nghe tiếng lòng của con, rồi từ đó hiểu được suy nghĩ của con.",
+      "giai": "先 A，进而 B."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他先感冒了，进而发烧了。",
+      "dung": false,
+      "sua": "他先是感冒，后来又发烧了。",
+      "giai": "进而 dùng cho bước đi chủ động, có tính tăng tiến trong lập luận / kế hoạch; bệnh nặng thêm thì nói 后来又 / 接着."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "我们要先发现问题，进而分析问题，最后解决问题。",
+      "dung": true,
+      "giai": "Đúng: ba bước tăng dần, cùng chủ thể."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "学外语要先多听多读，＿＿＿。",
+      "goiY": "Dùng 进而 nói bước tiếp theo cao hơn",
+      "mau": "学外语要先多听多读，进而试着用外语表达自己的想法。",
+      "can": [
+       [
+        "进而"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "社区先帮受害者找到临时住处，＿＿＿。",
+      "goiY": "Dùng 进而 nêu bước giúp đỡ sâu hơn",
+      "mau": "社区先帮受害者找到临时住处，进而为她提供法律援助和心理疏导。",
+      "can": [
+       [
+        "进而"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Trước hết phải để nạn nhân biết luật pháp bảo vệ họ, rồi từ đó khuyến khích họ dũng cảm lên tiếng.",
+      "dap": [
+       "首先要让受害者知道法律会保护他们，进而鼓励他们勇敢地发声。",
+       "先要让受害者明白法律能保护自己，进而鼓励他们勇敢地站出来说话。"
+      ],
+      "py": "Shǒuxiān yào ràng shòuhàizhě zhīdao fǎlǜ huì bǎohù tāmen, jìn'ér gǔlì tāmen yǒnggǎn de fāshēng.",
+      "goiY": "Dịch sang tiếng Trung, dùng 进而.",
+      "giai": "“Rồi từ đó” = 进而; “lên tiếng” = 发声 / 站出来说话."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "4",
+  "ten": "「宁愿……，也……」",
+  "tenVn": "",
+  "cauTruc": [
+   "S + 宁愿 A，也不 / 也不会 / 也不要 B — thà A chứ không B",
+   "S + 宁愿 A，也要 B — thà chịu A cũng phải B",
+   "与其 B，（还）不如 A ≈ 宁愿 A，也不 B（vị trí A, B đảo ngược!）"
+  ],
+  "giaiThich": "Câu phức LỰA CHỌN (选择复句), sách giải thích: 形容在不很满意的情况下，衡量利害而做的选择 — diễn tả sự lựa chọn sau khi cân nhắc lợi hại trong một tình huống không mấy vừa ý. Cả hai phương án đều không hay; người nói chấp nhận phương án A (cũng chẳng dễ chịu gì) để tránh B (tệ hơn) hoặc để đạt B (điều mình quyết giữ). Hai dạng: ① 宁愿 A，也不 / 也不会 / 也不要 B — thà A chứ không B (ví dụ sách 1, 2: 宁愿忍气吞声，也不会公之于众); ② 宁愿 A，也要 B — thà chịu A cũng phải B (ví dụ sách 3: 宁愿今晚不看电视，也要把这道题攻下来). 宁愿 = 宁可 (宁可 hơi văn viết hơn); đọc nìngyuàn. Đứng sau chủ ngữ. Tiếng Việt: “thà … chứ không …”, “thà … cũng phải …”. So với 与其 A，不如 B (thay vì A chi bằng B — A là phương án BỊ BỎ): trong 宁愿 A，也不 B thì A là phương án ĐƯỢC CHỌN. Lỗi hay gặp của người Việt: đặt phương án được chọn sau 也不 → nghĩa bị ngược.",
+  "viDu": [
+   {
+    "zh": "她们宁愿忍气吞声，也不会公之于众。",
+    "py": "Tāmen nìngyuàn rěnqì tūnshēng, yě bú huì gōngzhī yúzhòng.",
+    "vn": "Họ thà nuốt giận làm thinh chứ không chịu công khai cho mọi người biết."
+   },
+   {
+    "zh": "我宁愿待在家里，也不要雨天出门逛街。",
+    "py": "Wǒ nìngyuàn dāi zài jiāli, yě búyào yǔ tiān chūmén guàngjiē.",
+    "vn": "Tôi thà ở nhà chứ không muốn ra đường dạo phố ngày mưa."
+   },
+   {
+    "zh": "我宁愿今晚不看电视，也要把这道题攻下来。",
+    "py": "Wǒ nìngyuàn jīnwǎn bú kàn diànshì, yě yào bǎ zhè dào tí gōng xiàlai.",
+    "vn": "Tối nay tôi thà không xem ti vi cũng phải giải cho bằng được bài này."
+   },
+   {
+    "zh": "有些父母宁愿自己省吃俭用，也要供孩子出国留学，乃至卖掉了家里唯一的房子。",
+    "py": "Yǒuxiē fùmǔ nìngyuàn zìjǐ shěngchī jiǎnyòng, yě yào gòng háizi chūguó liúxué, nǎizhì màidiào le jiāli wéiyī de fángzi.",
+    "vn": "Có những bậc cha mẹ thà tự mình ăn tiêu dè sẻn cũng phải lo cho con đi du học, thậm chí bán cả căn nhà duy nhất. (Ôn 乃至 — 顶石 Bài 2)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "我宁愿不去，也要在家休息。",
+    "why": "Ý là “ở nhà nghỉ” (được chọn), “không đi” (bỏ) → đặt phương án được chọn sau 宁愿: 宁愿在家休息，也不去.",
+    "dung": "我宁愿在家休息，也不去。"
+   },
+   {
+    "sai": "宁愿我走路，也不坐他的车。",
+    "why": "宁愿 là phó từ, đứng SAU chủ ngữ.",
+    "dung": "我宁愿走路，也不坐他的车。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "他",
+       "多花点儿钱，也不愿意买质量不好的东西。"
+      ],
+      "dap": [
+       [
+        "宁愿"
+       ]
+      ],
+      "chon": [
+       "宁愿",
+       "与其",
+       "即使"
+      ],
+      "goiY": "“Anh ấy thà tốn thêm chút tiền chứ không muốn mua đồ kém chất lượng.”",
+      "giai": "宁愿 A，也不 B. 与其 đi với 不如; 即使 đi với 也 nhưng là giả thiết."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "我宁愿晚一点儿到，",
+       "在雨天开快车。"
+      ],
+      "dap": [
+       [
+        "也不"
+       ]
+      ],
+      "chon": [
+       "也不",
+       "也要",
+       "还是"
+      ],
+      "goiY": "“Tôi thà đến muộn một chút chứ không lái nhanh trong trời mưa.”",
+      "giai": "Phương án bị bỏ (lái nhanh) → 也不."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "为了赶上明天的考试，她宁愿今晚不睡觉，",
+       "把这几课复习完。"
+      ],
+      "dap": [
+       [
+        "也要"
+       ]
+      ],
+      "chon": [
+       "也要",
+       "也不",
+       "就要"
+      ],
+      "goiY": "“Để kịp kỳ thi ngày mai, tối nay cô ấy thà không ngủ cũng phải ôn xong mấy bài này.”",
+      "giai": "Điều quyết đạt (ôn xong) → 也要."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "很多受害者宁愿默默忍受，也不",
+       "把家里的事告诉别人。"
+      ],
+      "dap": [
+       [
+        "愿意"
+       ]
+      ],
+      "chon": [
+       "愿意",
+       "应该",
+       "可能"
+      ],
+      "goiY": "“Nhiều nạn nhân thà lặng lẽ chịu đựng chứ không muốn kể chuyện nhà cho người khác.”",
+      "giai": "也不愿意 = cũng không muốn — dạng rất hay đi với 宁愿."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "我",
+       "宁愿",
+       "一个人生活",
+       "，",
+       "也不",
+       "和不尊重我的人结婚"
+      ],
+      "dap": [
+       "我宁愿一个人生活，也不和不尊重我的人结婚。"
+      ],
+      "goiY": "Tôi thà sống một mình chứ không kết hôn với người không tôn trọng mình.",
+      "giai": "S + 宁愿 A，也不 B."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "我宁愿饿着肚子，也不吃这么难吃的饭。",
+      "dung": true,
+      "giai": "Đúng: chọn chịu đói, bỏ việc ăn món dở."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "宁愿他辞职，也不跟老板道歉。",
+      "dung": false,
+      "sua": "他宁愿辞职，也不跟老板道歉。",
+      "giai": "宁愿 đứng sau chủ ngữ 他."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "她宁愿离婚，＿＿＿。",
+      "goiY": "Dùng 也不 nêu điều cô ấy không chấp nhận nữa",
+      "mau": "她宁愿离婚，也不再忍受丈夫的打骂了。",
+      "can": [
+       [
+        "也不"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "＿＿＿，也要把真相告诉大家。",
+      "goiY": "Dùng 宁愿 nêu cái giá phải trả",
+      "mau": "我宁愿丢掉这份工作，也要把真相告诉大家。",
+      "can": [
+       [
+        "宁愿",
+        "宁可"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Bà ấy thà ăn tiêu dè sẻn cũng phải để dành tiền cho cháu đi học.",
+      "dap": [
+       "她宁愿省吃俭用，也要给孙子攒钱上学。",
+       "她宁可自己节省一点儿，也要为孙子存钱读书。"
+      ],
+      "py": "Tā nìngyuàn shěngchī jiǎnyòng, yě yào gěi sūnzi zǎn qián shàngxué.",
+      "goiY": "Dịch sang tiếng Trung, dùng 宁愿……，也要…….",
+      "giai": "“Thà … cũng phải …” = 宁愿……，也要……; “ăn tiêu dè sẻn” = 省吃俭用; “để dành tiền” = 攒钱 / 存钱."
+     },
+     {
+      "kieu": "dich",
+      "vn": "Nhiều người thà nhịn chứ không muốn để hàng xóm biết chuyện nhà mình.",
+      "dap": [
+       "很多人宁愿忍着，也不愿意让邻居知道自己家里的事。",
+       "许多人宁愿忍气吞声，也不想让邻居知道家里的事。"
+      ],
+      "py": "Hěn duō rén nìngyuàn rěn zhe, yě bú yuànyì ràng línjū zhīdao zìjǐ jiāli de shì.",
+      "goiY": "Dịch sang tiếng Trung, dùng 宁愿……，也不…….",
+      "giai": "Phương án được chọn (nhịn) đứng sau 宁愿; phương án bị bỏ sau 也不愿意 / 也不想."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "5",
+  "ten": "「附（上）+n.」",
+  "tenVn": "",
+  "cauTruc": [
+   "……，并附上（了）+ N — …, đồng thời kèm theo N",
+   "随信 / 随邮件附上 + N — gửi kèm theo thư / email",
+   "附上 + N + 数量（附上近照一张）— cách viết thư trang trọng"
+  ],
+  "giaiThich": "Mục 词语搭配 của sách. 附 / 附上 = “kèm theo, đính kèm” (từ mới 10). Cách kết hợp sách cho: 附上 + ……的明细 (bảng kê chi tiết …), 附上资料 (tài liệu), 附上祝福 (lời chúc). Thường xuất hiện trong thư từ, email, hồ sơ, bài đăng: nội dung chính trước, vật kèm sau — nên hay có 并 (đồng thời) đứng trước: 讲述了……，并附上了…… (kể lại …, đồng thời kèm theo …). Các dạng khác: 随信附上 (gửi kèm theo thư), 附有 + N (có kèm), 附 + 动词 + 数量 (附寄照片一张 — văn thư cổ điển: lượng từ đặt SAU danh từ như ví dụ sách 3 附上近照一张). Tiếng Việt: “kèm theo”, “đính kèm”, “gửi kèm”. Đừng nhầm 附 (phụ, kèm) với 付 (trả tiền: 付款) — hai chữ cùng âm fù.",
+  "viDu": [
+   {
+    "zh": "视频中，该博主讲述了自己恋爱一年来五次被家暴的经历，并附上了在电梯间里面遭到殴打的影像记录。",
+    "py": "Shìpín zhōng, gāi bózhǔ jiǎngshù le zìjǐ liàn'ài yì nián lái wǔ cì bèi jiābào de jīnglì, bìng fùshang le zài diàntījiān lǐmian zāodào ōudǎ de yǐngxiàng jìlù.",
+    "vn": "Trong video, blogger này kể lại việc mình năm lần bị bạo hành trong một năm yêu đương, đồng thời kèm theo đoạn ghi hình cảnh bị đánh trong thang máy."
+   },
+   {
+    "zh": "请你在给我发邮件的时候附上本次消费的明细，谢谢！",
+    "py": "Qǐng nǐ zài gěi wǒ fā yóujiàn de shíhou fùshang běn cì xiāofèi de míngxì, xièxie!",
+    "vn": "Khi gửi email cho tôi, phiền bạn đính kèm bảng kê chi tiết lần chi tiêu này, cảm ơn!"
+   },
+   {
+    "zh": "他在给女方的信中介绍了自己的家庭和工作情况，并附上近照一张。",
+    "py": "Tā zài gěi nǚfāng de xìn zhōng jièshào le zìjǐ de jiātíng hé gōngzuò qíngkuàng, bìng fùshang jìnzhào yì zhāng.",
+    "vn": "Trong thư gửi nhà gái, anh ấy giới thiệu hoàn cảnh gia đình và công việc của mình, đồng thời gửi kèm một tấm ảnh gần đây."
+   },
+   {
+    "zh": "她在申请书里写明了自己的遭遇，并附上了医院的诊断证明，鉴于情况紧急，法院当天就发出了保护令。",
+    "py": "Tā zài shēnqǐngshū lǐ xiěmíng le zìjǐ de zāoyù, bìng fùshang le yīyuàn de zhěnduàn zhèngmíng, jiànyú qíngkuàng jǐnjí, fǎyuàn dàngtiān jiù fāchū le bǎohùlìng.",
+    "vn": "Trong đơn, cô ấy viết rõ những gì mình gặp phải và đính kèm giấy chẩn đoán của bệnh viện; xét thấy tình hình khẩn cấp, toà án ban hành lệnh bảo vệ ngay trong ngày. (Ôn 鉴于 — 顶石 Bài 5)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "我给你发了邮件，附了上简历。",
+    "why": "上 là bổ ngữ đi liền sau 附: 附上了, không tách 附了上.",
+    "dung": "我给你发了邮件，附上了简历。"
+   },
+   {
+    "sai": "请在申请表后付上两张照片。",
+    "why": "“Kèm theo” là 附 (phụ), không phải 付 (trả tiền).",
+    "dung": "请在申请表后附上两张照片。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "投稿时请在文章后面",
+       "作者的联系方式。"
+      ],
+      "dap": [
+       [
+        "附上"
+       ]
+      ],
+      "chon": [
+       "附上",
+       "付出",
+       "加入"
+      ],
+      "goiY": "“Khi gửi bài, vui lòng kèm thông tin liên lạc của tác giả phía sau bài viết.”",
+      "giai": "Kèm thông tin vào bài → 附上. 付出 = bỏ ra (công sức)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "她在生日卡片上写了几句话，",
+       "附上了自己的祝福。"
+      ],
+      "dap": [
+       [
+        "并"
+       ]
+      ],
+      "chon": [
+       "并",
+       "却",
+       "才"
+      ],
+      "goiY": "“Cô ấy viết mấy câu lên thiệp sinh nhật, đồng thời gửi kèm lời chúc của mình.”",
+      "giai": "……，并附上…… = đồng thời kèm theo (cấu trúc của bài khoá)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "随信",
+       "照片两张，请查收。"
+      ],
+      "dap": [
+       [
+        "附上"
+       ]
+      ],
+      "chon": [
+       "附上",
+       "付款",
+       "附近"
+      ],
+      "goiY": "“Gửi kèm theo thư hai tấm ảnh, xin vui lòng kiểm tra.”",
+      "giai": "随信附上 + vật + số lượng — cách viết thư trang trọng."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这份说明书后面还",
+       "常见问题的解答。"
+      ],
+      "dap": [
+       [
+        "附有"
+       ]
+      ],
+      "chon": [
+       "附有",
+       "附近",
+       "交付"
+      ],
+      "goiY": "“Phía sau bản hướng dẫn này còn kèm phần giải đáp các câu hỏi thường gặp.”",
+      "giai": "N + 附有 + N = có kèm."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "附上了",
+       "她在帖子里",
+       "并",
+       "讲述了自己的经历",
+       "，",
+       "聊天记录的截图"
+      ],
+      "dap": [
+       "她在帖子里讲述了自己的经历，并附上了聊天记录的截图。"
+      ],
+      "goiY": "Trong bài đăng, cô ấy kể lại trải nghiệm của mình, đồng thời kèm ảnh chụp màn hình tin nhắn.",
+      "giai": "Nội dung chính trước, 并附上 + vật kèm sau."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "报名的同学请附上一张身份证复印件。",
+      "dung": true,
+      "giai": "Đúng: 附上 + 数量 + N."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "我在邮件后面付上了合同。",
+      "dung": false,
+      "sua": "我在邮件后面附上了合同。",
+      "giai": "Kèm theo = 附, không phải 付."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "申请奖学金时，除了填写申请表，＿＿＿。",
+      "goiY": "Dùng 还要附上 + giấy tờ",
+      "mau": "申请奖学金时，除了填写申请表，还要附上成绩单和两封推荐信。",
+      "can": [
+       [
+        "附上"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "他在朋友圈里分享了这次旅行的感受，＿＿＿。",
+      "goiY": "Dùng 并附上",
+      "mau": "他在朋友圈里分享了这次旅行的感受，并附上了九张风景照片。",
+      "can": [
+       [
+        "附上"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Tôi đã gửi email cho thầy, kèm theo bài luận và danh sách tài liệu tham khảo.",
+      "dap": [
+       "我已经给老师发了邮件，并附上了论文和参考文献目录。",
+       "我给老师发了邮件，附上了论文和参考资料的目录。"
+      ],
+      "py": "Wǒ yǐjīng gěi lǎoshī fā le yóujiàn, bìng fùshang le lùnwén hé cānkǎo wénxiàn mùlù.",
+      "goiY": "Dịch sang tiếng Trung, dùng 附上.",
+      "giai": "“Kèm theo” trong email = 附上; “tài liệu tham khảo” = 参考文献 / 参考资料."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "6",
+  "ten": "「摆脱」",
+  "tenVn": "",
+  "cauTruc": [
+   "摆脱 + N（困境 / 束缚 / 阴影 / 贫困 / 控制）— thoát khỏi N",
+   "摆脱不了 / 摆脱不掉 + N — không thoát được N",
+   "帮助 / 让 + 人 + 摆脱 + N — giúp ai thoát khỏi N"
+  ],
+  "giaiThich": "Mục 词语搭配 của sách. 摆脱 = “thoát khỏi, vứt bỏ được” (điều trói buộc, đeo bám, bất lợi). Tân ngữ sách cho: 摆脱毒手 (thoát khỏi bàn tay độc ác), 摆脱困境 (thoát khỏi cảnh khốn khó), 摆脱束缚 (thoát khỏi sự trói buộc), 摆脱阴影 (thoát khỏi bóng đen), 摆脱危险 (thoát khỏi nguy hiểm); còn hay gặp: 摆脱贫困 (thoát nghèo), 摆脱依赖, 摆脱控制, 摆脱……的纠缠. Tân ngữ luôn là điều TIÊU CỰC, trừu tượng; không dùng cho nơi chốn cụ thể (rời khỏi phòng = 离开房间, không nói 摆脱房间). Có thể thêm bổ ngữ: 摆脱不了 / 摆脱不掉 (không thoát được), 终于摆脱了. Phân biệt: 脱离 (tách khỏi, rời khỏi — trung tính: 脱离危险 / 脱离父母), 逃离 (chạy trốn khỏi nơi nào). Tiếng Việt: “thoát khỏi”, “rũ bỏ”, “thoát ra”.",
+  "viDu": [
+   {
+    "zh": "相比之下，对那些没有关注度甚至没有收入的家暴受害者来说，如何摆脱施暴者的毒手，走出家庭暴力的阴影，依然是不得不正视的社会问题。",
+    "py": "Xiāngbǐ zhī xià, duì nàxiē méiyǒu guānzhùdù shènzhì méiyǒu shōurù de jiābào shòuhàizhě láishuō, rúhé bǎituō shībàozhě de dúshǒu, zǒuchū jiātíng bàolì de yīnyǐng, yīrán shì bùdébù zhèngshì de shèhuì wèntí.",
+    "vn": "So ra thì, với những nạn nhân bạo lực gia đình không được ai chú ý, thậm chí không có thu nhập, làm sao thoát khỏi bàn tay độc ác của kẻ bạo hành, bước ra khỏi bóng tối bạo lực gia đình vẫn là vấn đề xã hội buộc phải nhìn thẳng vào."
+   },
+   {
+    "zh": "与其这样坐以待毙，还不如积极行动摆脱困境。",
+    "py": "Yǔqí zhèyàng zuòyǐdàibì, hái bùrú jījí xíngdòng bǎituō kùnjìng.",
+    "vn": "Thay vì ngồi chờ chết như thế, chi bằng tích cực hành động để thoát khỏi cảnh khốn khó."
+   },
+   {
+    "zh": "叛逆伴随人的一生，人的成长过程就是摆脱束缚的叛逆过程。",
+    "py": "Pànnì bànsuí rén de yìshēng, rén de chéngzhǎng guòchéng jiùshì bǎituō shùfù de pànnì guòchéng.",
+    "vn": "Sự nổi loạn đi theo con người cả đời; quá trình trưởng thành của con người chính là quá trình nổi loạn để thoát khỏi sự trói buộc."
+   },
+   {
+    "zh": "经济上不能独立，是很多受害者无法摆脱施暴者控制的根本原因，可见帮助她们找到工作同样是当务之急。",
+    "py": "Jīngjì shàng bù néng dúlì, shì hěn duō shòuhàizhě wúfǎ bǎituō shībàozhě kòngzhì de gēnběn yuányīn, kějiàn bāngzhù tāmen zhǎodào gōngzuò tóngyàng shì dāngwùzhījí.",
+    "vn": "Không tự chủ được về kinh tế là nguyên nhân gốc rễ khiến nhiều nạn nhân không thoát được sự kiểm soát của kẻ bạo hành; có thể thấy giúp họ tìm việc làm cũng là việc cấp bách. (Ôn 当务之急 — 顶石 Bài 3)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "下课以后，他很快摆脱了教室。",
+    "why": "摆脱 + điều tiêu cực trừu tượng; rời khỏi một nơi cụ thể dùng 离开.",
+    "dung": "下课以后，他很快离开了教室。"
+   },
+   {
+    "sai": "这家工厂终于摆脱了成功。",
+    "why": "Tân ngữ của 摆脱 phải là điều bất lợi (困境, 亏损…), không phải điều tốt.",
+    "dung": "这家工厂终于摆脱了亏损。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "这个村子靠发展旅游业，终于",
+       "了贫困。"
+      ],
+      "dap": [
+       [
+        "摆脱"
+       ]
+      ],
+      "chon": [
+       "摆脱",
+       "脱落",
+       "摆放"
+      ],
+      "goiY": "“Ngôi làng này nhờ phát triển du lịch mà cuối cùng đã thoát nghèo.”",
+      "giai": "摆脱贫困 = thoát nghèo."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "小时候的那段经历，他一直",
+       "不了心理上的阴影。"
+      ],
+      "dap": [
+       [
+        "摆脱"
+       ]
+      ],
+      "chon": [
+       "摆脱",
+       "解决",
+       "打破"
+      ],
+      "goiY": "“Trải nghiệm hồi nhỏ ấy, anh ấy mãi không thoát khỏi bóng đen tâm lý.”",
+      "giai": "摆脱不了 + 阴影."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "戒烟最难的是摆脱对香烟的",
+       "。"
+      ],
+      "dap": [
+       [
+        "依赖"
+       ]
+      ],
+      "chon": [
+       "依赖",
+       "依靠",
+       "信赖"
+      ],
+      "goiY": "“Bỏ thuốc lá khó nhất là thoát khỏi sự phụ thuộc vào thuốc lá.”",
+      "giai": "摆脱依赖 = thoát khỏi sự lệ thuộc. 信赖 = tin cậy (nghĩa tốt)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "她带着孩子搬到另一个城市，才真正",
+       "了前夫的纠缠。"
+      ],
+      "dap": [
+       [
+        "摆脱"
+       ]
+      ],
+      "chon": [
+       "摆脱",
+       "离开",
+       "逃避"
+      ],
+      "goiY": "“Chị ấy đưa con chuyển đến thành phố khác mới thật sự thoát khỏi sự đeo bám của chồng cũ.”",
+      "giai": "摆脱……的纠缠 là cụm cố định; 离开 + nơi chốn / người, không đi với 纠缠."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "摆脱",
+       "帮助",
+       "受害者",
+       "施暴者的控制",
+       "社工"
+      ],
+      "dap": [
+       "社工帮助受害者摆脱施暴者的控制。"
+      ],
+      "goiY": "Nhân viên công tác xã hội giúp nạn nhân thoát khỏi sự kiểm soát của kẻ bạo hành.",
+      "giai": "帮助 + 人 + 摆脱 + N."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他想尽办法摆脱了那些不好的习惯。",
+      "dung": true,
+      "giai": "Đúng: 摆脱 + thói quen xấu."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "飞机起飞后，我们很快摆脱了北京。",
+      "dung": false,
+      "sua": "飞机起飞后，我们很快离开了北京。",
+      "giai": "Rời một địa điểm cụ thể dùng 离开."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "＿＿＿，他决定换一份工作。",
+      "goiY": "Dùng 为了摆脱 + điều tiêu cực",
+      "mau": "为了摆脱每天加班的压力，他决定换一份工作。",
+      "can": [
+       [
+        "摆脱"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "心理医生的陪伴帮助她＿＿＿。",
+      "goiY": "Dùng 摆脱 + 阴影 / 噩梦",
+      "mau": "心理医生的陪伴帮助她慢慢摆脱了那段噩梦般的阴影。",
+      "can": [
+       [
+        "摆脱"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Muốn thoát khỏi khó khăn, chỉ dựa vào người khác giúp là không đủ.",
+      "dap": [
+       "要想摆脱困境，光靠别人帮忙是不够的。",
+       "想要摆脱困境，只靠别人的帮助是不够的。"
+      ],
+      "py": "Yào xiǎng bǎituō kùnjìng, guāng kào biérén bāngmáng shì bú gòu de.",
+      "goiY": "Dịch sang tiếng Trung, dùng 摆脱.",
+      "giai": "“Thoát khỏi khó khăn” = 摆脱困境; “chỉ dựa vào” = 光靠 / 只靠."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "7",
+  "ten": "「零」",
+  "tenVn": "",
+  "cauTruc": [
+   "对 + N + 零容忍 — không khoan nhượng với N",
+   "做到 / 实现 / 力求 + 零 + X（零误差 / 零排放）— đạt mức X bằng không",
+   "零 + X 作定语：零容忍的原则 / 零排放技术"
+  ],
+  "giaiThich": "Mục 词语搭配 của sách. 零 (số không) đứng trước một động từ / danh từ hai âm tiết, tạo thành cụm cố định nghĩa “hoàn toàn không có …, mức … bằng không”. Đây là cách tạo từ mới rất năng sản trong báo chí hiện đại (dịch từ tiếng Anh zero-…): 零容忍 (không khoan nhượng — zero tolerance), 零排放 (phát thải bằng không), 零误差 (sai số bằng không), và còn: 零距离 (khoảng cách bằng không, gần gũi trực tiếp), 零风险, 零投诉 (không có khiếu nại nào), 零基础 (chưa biết gì — học từ đầu), 零事故, 零首付 (không trả trước). Cụm 零 + X dùng như danh từ hoặc vị ngữ: 对家暴零容忍 / 坚持零容忍的原则 / 做到零误差 / 实现零排放. Khung hay gặp: 对 + N + 零容忍 = không khoan nhượng với N. Tiếng Việt có lúc dịch sát (“phát thải bằng không”, “không sai số”), có lúc phải dịch ý (零容忍 = không khoan nhượng; 零基础 = chưa biết gì).",
+  "viDu": [
+   {
+    "zh": "2016年3月1日，我国《反家庭暴力法》正式施行，打通了公权力干预家庭暴力的渠道，强调了对家暴“零容忍”的原则。",
+    "py": "2016 nián 3 yuè 1 rì, wǒguó «Fǎn Jiātíng Bàolì Fǎ» zhèngshì shīxíng, dǎtōng le gōng quánlì gānyù jiātíng bàolì de qúdào, qiángdiào le duì jiābào “líng róngrěn” de yuánzé.",
+    "vn": "Ngày 1 tháng 3 năm 2016, Luật Phòng chống bạo lực gia đình chính thức có hiệu lực, khai thông con đường để quyền lực công can thiệp vào bạo lực gia đình, nhấn mạnh nguyên tắc “không khoan nhượng” với bạo lực gia đình."
+   },
+   {
+    "zh": "该公司的工业废水零排放技术先进，处于国内领先位置，在全国同行业具有推广价值。",
+    "py": "Gāi gōngsī de gōngyè fèishuǐ líng páifàng jìshù xiānjìn, chǔyú guónèi lǐngxiān wèizhì, zài quánguó tóng hángyè jùyǒu tuīguǎng jiàzhí.",
+    "vn": "Công nghệ không xả thải nước thải công nghiệp của công ty này rất tiên tiến, đứng hàng đầu trong nước, có giá trị nhân rộng trong toàn ngành."
+   },
+   {
+    "zh": "航空航天领域的火箭轨道运行运算应力求做到零误差。",
+    "py": "Hángkōng hángtiān lǐngyù de huǒjiàn guǐdào yùnxíng yùnsuàn yīng lìqiú zuòdào líng wùchā.",
+    "vn": "Trong lĩnh vực hàng không vũ trụ, việc tính toán quỹ đạo vận hành của tên lửa phải cố gắng đạt mức sai số bằng không."
+   },
+   {
+    "zh": "学校对校园欺凌实行零容忍，一经发现，绝不姑息，这一做法深入人心。",
+    "py": "Xuéxiào duì xiàoyuán qīlíng shíxíng líng róngrěn, yìjīng fāxiàn, jué bù gūxī, zhè yí zuòfǎ shēnrù rénxīn.",
+    "vn": "Nhà trường áp dụng nguyên tắc không khoan nhượng với bắt nạt học đường, hễ phát hiện là tuyệt đối không bỏ qua — cách làm này đã đi vào lòng người. (Ôn 深入人心 — 顶石 Bài 9)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "我们对迟到要零的容忍。",
+    "why": "零容忍 là cụm cố định, không chen 的; và cần động từ: 实行 / 坚持零容忍 hoặc 对……零容忍.",
+    "dung": "我们对迟到实行零容忍。"
+   },
+   {
+    "sai": "这个工厂排放零。",
+    "why": "Nói “phát thải bằng không” phải là 零排放 (零 đứng trước), làm tân ngữ của 实现 / 做到.",
+    "dung": "这个工厂实现了零排放。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "我们公司对贪污腐败",
+       "，一经发现，立即开除。"
+      ],
+      "dap": [
+       [
+        "零容忍"
+       ]
+      ],
+      "chon": [
+       "零容忍",
+       "零距离",
+       "零基础"
+      ],
+      "goiY": "“Công ty chúng tôi không khoan nhượng với tham nhũng, hễ phát hiện là đuổi việc ngay.”",
+      "giai": "Thái độ với hành vi sai trái → 零容忍."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这个汉语班专门为",
+       "的学生开设，从拼音开始教。"
+      ],
+      "dap": [
+       [
+        "零基础"
+       ]
+      ],
+      "chon": [
+       "零基础",
+       "零误差",
+       "零排放"
+      ],
+      "goiY": "“Lớp tiếng Trung này mở riêng cho học viên chưa biết gì, dạy từ phiên âm.”",
+      "giai": "零基础 = chưa có nền tảng, học từ con số 0."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这项新技术能让汽车尾气实现",
+       "。"
+      ],
+      "dap": [
+       [
+        "零排放"
+       ]
+      ],
+      "chon": [
+       "零排放",
+       "零容忍",
+       "零风险"
+      ],
+      "goiY": "“Công nghệ mới này có thể giúp khí thải ô tô đạt mức phát thải bằng không.”",
+      "giai": "实现零排放."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "手术需要做到",
+       "，医生一点儿都不能马虎。"
+      ],
+      "dap": [
+       [
+        "零误差"
+       ]
+      ],
+      "chon": [
+       "零误差",
+       "零投诉",
+       "零距离"
+      ],
+      "goiY": "“Phẫu thuật cần đạt sai số bằng không, bác sĩ không được cẩu thả chút nào.”",
+      "giai": "做到零误差."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这场音乐会让观众和歌手有了一次",
+       "的接触。"
+      ],
+      "dap": [
+       [
+        "零距离"
+       ]
+      ],
+      "chon": [
+       "零距离",
+       "零基础",
+       "零排放"
+      ],
+      "goiY": "“Buổi hoà nhạc giúp khán giả và ca sĩ có một lần tiếp xúc gần gũi trực tiếp.”",
+      "giai": "零距离的接触 = tiếp xúc không khoảng cách."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "零容忍",
+       "对",
+       "酒后驾车",
+       "交警部门",
+       "坚持"
+      ],
+      "dap": [
+       "交警部门坚持对酒后驾车零容忍。"
+      ],
+      "goiY": "Cảnh sát giao thông kiên trì không khoan nhượng với lái xe sau khi uống rượu.",
+      "giai": "Chủ ngữ + 坚持 + 对 + N + 零容忍."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "这家酒店去年做到了零投诉。",
+      "dung": true,
+      "giai": "Đúng: 做到 + 零投诉 (không có khiếu nại nào)."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "对家暴，我们应该容忍零。",
+      "dung": false,
+      "sua": "对家暴，我们应该零容忍。",
+      "giai": "零 đứng TRƯỚC động từ: 零容忍."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "对于考试作弊，＿＿＿。",
+      "goiY": "Dùng 零容忍 nêu thái độ của nhà trường",
+      "mau": "对于考试作弊，学校一向坚持零容忍的态度。",
+      "can": [
+       [
+        "零容忍"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "这家工厂改进了技术，＿＿＿。",
+      "goiY": "Dùng 实现 / 做到 + 零……",
+      "mau": "这家工厂改进了技术，终于实现了废水零排放。",
+      "can": [
+       [
+        "零排放",
+        "零误差",
+        "零"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Xã hội phải không khoan nhượng với bạo lực gia đình, dù chỉ là một cái tát cũng không thể bỏ qua.",
+      "dap": [
+       "社会必须对家暴零容忍，哪怕只是一个耳光也不能放过。",
+       "全社会都要对家庭暴力零容忍，即使只是一记耳光也不能视而不见。"
+      ],
+      "py": "Shèhuì bìxū duì jiābào líng róngrěn, nǎpà zhǐshì yí ge ěrguāng yě bù néng fàngguò.",
+      "goiY": "Dịch sang tiếng Trung, dùng 对……零容忍.",
+      "giai": "“Không khoan nhượng với” = 对……零容忍; “dù chỉ là … cũng” = 哪怕 / 即使只是……也……."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "8",
+  "ten": "「起」",
+  "tenVn": "",
+  "cauTruc": [
+   "一 / 这 / 那 / 几 / 多 + 起 + 事故 / 案件 / 事件 — vụ tai nạn / vụ án / vụ việc",
+   "发生了一起 + N — xảy ra một vụ N",
+   "这起 + N + 说明 / 引起…… — vụ N này cho thấy / gây ra …"
+  ],
+  "giaiThich": "Mục 词语搭配 của sách: 起 là LƯỢNG TỪ (từ mới 37, sách giải nghĩa: 件；次) dùng cho SỰ VIỆC xảy ra bất ngờ, phần lớn là chuyện không hay: 一起事故 (một vụ tai nạn), 一起案件 (một vụ án), 一起事件 (một vụ việc); còn: 一起车祸, 一起火灾, 一起纠纷, 一起诈骗案. Tiếng Việt tương đương “vụ”. Kết hợp: số từ / 这 / 那 / 几 / 多 + 起 + N: 这起事件, 三起事故, 多起案件. Văn báo chí, tin tức; khẩu ngữ có thể dùng 件 / 次 (一件事, 一次事故). Không dùng 起 cho việc thường ngày, chuyện vui (không nói 一起婚礼, 一起作业). Bẫy đọc: 一起事故 đọc yì qǐ shìgù, nghĩa “một vụ tai nạn” — khác hẳn 一起 (cùng nhau): 我们一起去. Khi đọc báo, nếu sau 一起 là danh từ sự kiện (事故, 案件) thì đó là lượng từ.",
+  "viDu": [
+   {
+    "zh": "在这起事件中令人感动的是，施暴者的两位前妻、两位朋友和一位学生也为受害者发了声。",
+    "py": "Zài zhè qǐ shìjiàn zhōng lìng rén gǎndòng de shì, shībàozhě de liǎng wèi qiánqī, liǎng wèi péngyou hé yí wèi xuésheng yě wèi shòuhàizhě fā le shēng.",
+    "vn": "Điều cảm động trong vụ việc này là hai người vợ cũ, hai người bạn và một học trò của kẻ bạo hành cũng đã lên tiếng vì nạn nhân."
+   },
+   {
+    "zh": "这是一起蓄谋已久的诈骗案件，经过数月追查，终于成功破案。",
+    "py": "Zhè shì yì qǐ xùmóu yǐ jiǔ de zhàpiàn ànjiàn, jīngguò shù yuè zhuīchá, zhōngyú chénggōng pò'àn.",
+    "vn": "Đây là một vụ lừa đảo được mưu tính từ lâu; trải qua mấy tháng truy tra, cuối cùng đã phá án thành công."
+   },
+   {
+    "zh": "今天中午发生了一起严重交通事故，至少造成交通拥堵三个小时。",
+    "py": "Jīntiān zhōngwǔ fāshēng le yì qǐ yánzhòng jiāotōng shìgù, zhìshǎo zàochéng jiāotōng yōngdǔ sān ge xiǎoshí.",
+    "vn": "Trưa nay xảy ra một vụ tai nạn giao thông nghiêm trọng, gây ùn tắc ít nhất ba tiếng đồng hồ."
+   },
+   {
+    "zh": "这几起案件看似互不相关，实则都和同一个诈骗团伙有关，警方由此判断这是一起有组织的犯罪。",
+    "py": "Zhè jǐ qǐ ànjiàn kànsì hù bù xiāngguān, shízé dōu hé tóng yí ge zhàpiàn tuánhuǒ yǒuguān, jǐngfāng yóucǐ pànduàn zhè shì yì qǐ yǒu zǔzhī de fànzuì.",
+    "vn": "Mấy vụ án này tưởng như không liên quan đến nhau, thực ra đều dính đến cùng một băng lừa đảo; từ đó cảnh sát nhận định đây là một vụ phạm tội có tổ chức. (Ôn 看似 — 顶石 Bài 12)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "我们班下周有一起晚会。",
+    "why": "起 dùng cho sự việc bất ngờ, phần lớn là chuyện xấu (tai nạn, vụ án); buổi liên hoan dùng 场 / 个.",
+    "dung": "我们班下周有一场晚会。"
+   },
+   {
+    "sai": "昨天这里发生了一个起交通事故。",
+    "why": "起 đã là lượng từ, không thêm 个.",
+    "dung": "昨天这里发生了一起交通事故。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "昨晚市中心发生了一",
+       "火灾，幸好没有人员伤亡。"
+      ],
+      "dap": [
+       [
+        "起"
+       ]
+      ],
+      "chon": [
+       "起",
+       "场",
+       "个"
+      ],
+      "goiY": "“Tối qua ở trung tâm thành phố xảy ra một vụ hoả hoạn, may mà không có thương vong.”",
+      "giai": "Báo chí nói vụ hoả hoạn: 一起火灾 (一场火灾 cũng gặp, nhưng bài đang luyện 起)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "警方正在调查这",
+       "抢劫案。"
+      ],
+      "dap": [
+       [
+        "起"
+       ]
+      ],
+      "chon": [
+       "起",
+       "件",
+       "次"
+      ],
+      "goiY": "“Cảnh sát đang điều tra vụ cướp này.”",
+      "giai": "这起 + 案 — văn tin tức."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "今年以来，该地区已经发生了五",
+       "类似的事件。"
+      ],
+      "dap": [
+       [
+        "起"
+       ]
+      ],
+      "chon": [
+       "起",
+       "个",
+       "场"
+      ],
+      "goiY": "“Từ đầu năm đến nay, khu vực này đã xảy ra năm vụ việc tương tự.”",
+      "giai": "Số từ + 起 + 事件."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这起事故",
+       "，安全教育一刻也不能放松。"
+      ],
+      "dap": [
+       [
+        "说明"
+       ]
+      ],
+      "chon": [
+       "说明",
+       "说话",
+       "说服"
+      ],
+      "goiY": "“Vụ tai nạn này cho thấy, giáo dục an toàn không được lơi là một phút nào.”",
+      "giai": "这起 + N + 说明…… = vụ … này cho thấy …."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "一起",
+       "发生了",
+       "这个路口",
+       "昨天",
+       "交通事故"
+      ],
+      "dap": [
+       "昨天这个路口发生了一起交通事故。",
+       "这个路口昨天发生了一起交通事故。"
+      ],
+      "goiY": "Hôm qua ở ngã tư này xảy ra một vụ tai nạn giao thông.",
+      "giai": "Thời gian / nơi chốn + 发生了 + 一起 + N."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "我们一起去图书馆吧。",
+      "dung": true,
+      "giai": "Đúng — nhưng ở đây 一起 là “cùng nhau”, không phải lượng từ. Phân biệt theo từ đứng sau."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "她昨天参加了一起婚礼。",
+      "dung": false,
+      "sua": "她昨天参加了一场婚礼。",
+      "giai": "Đám cưới (chuyện vui, có tổ chức) dùng 场, không dùng 起."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "＿＿＿，引起了全社会对校园欺凌的关注。",
+      "goiY": "Dùng 这起 + 事件",
+      "mau": "这起发生在中学里的事件，引起了全社会对校园欺凌的关注。",
+      "can": [
+       [
+        "这起",
+        "起"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "据报道，上个月这条高速公路上＿＿＿。",
+      "goiY": "Dùng 数词 + 起 + 事故",
+      "mau": "据报道，上个月这条高速公路上一共发生了三起追尾事故。",
+      "can": [
+       [
+        "起"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Vụ việc này nhắc nhở chúng ta rằng bạo lực gia đình có thể xảy ra ở bất kỳ gia đình nào.",
+      "dap": [
+       "这起事件提醒我们，家庭暴力可能发生在任何一个家庭。",
+       "这起事件提醒我们：家暴有可能发生在任何家庭里。"
+      ],
+      "py": "Zhè qǐ shìjiàn tíxǐng wǒmen, jiātíng bàolì kěnéng fāshēng zài rènhé yí ge jiātíng.",
+      "goiY": "Dịch sang tiếng Trung, dùng 这起事件.",
+      "giai": "“Vụ việc này” = 这起事件; “bất kỳ gia đình nào” = 任何（一个）家庭."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "9",
+  "ten": "「直起腰杆」",
+  "tenVn": "",
+  "cauTruc": [
+   "A 终于直起腰杆 — A cuối cùng đã cứng cỏi lên",
+   "难以直起腰杆 — khó mà ngẩng cao đầu",
+   "直起腰杆做人 / 说话 — sống / nói năng cứng cỏi, đàng hoàng"
+  ],
+  "giaiThich": "Quán dụng ngữ (zhíqǐ yāogǎn), sách giải thích: 挺起腰部，比喻有底气，硬气 — ưỡn thẳng lưng lên; ví với việc có chỗ dựa, có khí thế, cứng cỏi, không phải cúi đầu nhún nhường ai. Ngược lại là 低头做人 / 低声下气 (cúi đầu sống, nhũn nhặn hạ mình). Tiếng Việt rất gần: “đứng thẳng lưng”, “ngẩng cao đầu”, “cứng cỏi lên”. Trong bài: nạn nhân phụ thuộc kinh tế vào kẻ bạo hành nên 难以直起腰杆 — khó mà cứng cỏi để đòi quyền lợi. Hay đi với: 终于 / 难以 / 能够 + 直起腰杆; 直起腰杆 + 做人 / 说话. Tục ngữ gần: 弯下腰来做事，直起腰杆做人 (làm việc thì cúi lưng chăm chỉ, làm người thì đứng thẳng lưng — câu 9 bài tập 趁热打铁 一). Văn nói và viết đều dùng, sắc thái tích cực.",
+  "viDu": [
+   {
+    "zh": "在这些情况下，受害者往往难以“直起腰杆”，理直气壮地寻求法律的保护，维护自己的合法权益。",
+    "py": "Zài zhèxiē qíngkuàng xià, shòuhàizhě wǎngwǎng nányǐ “zhíqǐ yāogǎn”, lǐzhí qìzhuàng de xúnqiú fǎlǜ de bǎohù, wéihù zìjǐ de héfǎ quányì.",
+    "vn": "Trong những hoàn cảnh đó, nạn nhân thường khó mà “đứng thẳng lưng”, đường hoàng tìm đến sự bảo vệ của pháp luật để bảo vệ quyền lợi hợp pháp của mình."
+   },
+   {
+    "zh": "清贫与富有本身都不值得赞美，值得赞美的是在清贫和富有面前都能直起腰杆、保持尊严。",
+    "py": "Qīngpín yǔ fùyǒu běnshēn dōu bù zhíde zànměi, zhíde zànměi de shì zài qīngpín hé fùyǒu miànqián dōu néng zhíqǐ yāogǎn, bǎochí zūnyán.",
+    "vn": "Nghèo hay giàu tự thân đều không đáng ca ngợi; điều đáng ca ngợi là đứng trước cảnh nghèo hay giàu đều có thể ngẩng cao đầu, giữ được phẩm giá."
+   },
+   {
+    "zh": "吃不饱肚子常年低头做人的他，终于第一次直起腰杆，说出掷地有声的公道话。",
+    "py": "Chī bu bǎo dùzi chángnián dītóu zuòrén de tā, zhōngyú dì yí cì zhíqǐ yāogǎn, shuōchū zhìdì yǒushēng de gōngdao huà.",
+    "vn": "Người bao năm ăn không đủ no, quanh năm cúi đầu sống ấy, cuối cùng lần đầu tiên đã đứng thẳng lưng, nói ra những lời công bằng đanh thép."
+   },
+   {
+    "zh": "自从有了一份稳定的收入，她才敢在家里直起腰杆说话，不再事事看丈夫的脸色，由此可见经济独立有多重要。",
+    "py": "Zìcóng yǒu le yí fèn wěndìng de shōurù, tā cái gǎn zài jiāli zhíqǐ yāogǎn shuōhuà, bú zài shìshì kàn zhàngfu de liǎnsè, yóucǐ kějiàn jīngjì dúlì yǒu duō zhòngyào.",
+    "vn": "Từ khi có thu nhập ổn định, chị ấy mới dám đứng thẳng lưng nói chuyện trong nhà, không còn việc gì cũng phải nhìn sắc mặt chồng — qua đó có thể thấy độc lập kinh tế quan trọng biết bao. (Ôn 由此可见 — 顶石 Bài 5)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他直起腰杆了这个问题。",
+    "why": "直起腰杆 là cụm nội động, không mang tân ngữ; muốn nói “cứng cỏi đối mặt vấn đề” thì thêm động từ khác.",
+    "dung": "他直起腰杆，正视了这个问题。"
+   },
+   {
+    "sai": "做错了事，他还直起腰杆不认错。",
+    "why": "直起腰杆 mang nghĩa tích cực (cứng cỏi vì có lý / có tự trọng); ngang bướng không nhận lỗi thì dùng 死不认错 / 嘴硬.",
+    "dung": "做错了事，他还嘴硬，死不认错。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "有了法律的保护，受害者才能真正",
+       "。"
+      ],
+      "dap": [
+       [
+        "直起腰杆"
+       ]
+      ],
+      "chon": [
+       "直起腰杆",
+       "低声下气",
+       "忍气吞声"
+      ],
+      "goiY": "“Có pháp luật bảo vệ, nạn nhân mới thật sự có thể đứng thẳng lưng.”",
+      "giai": "Có chỗ dựa → cứng cỏi lên → 直起腰杆."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "靠自己的双手挣钱，他终于可以",
+       "做人了。"
+      ],
+      "dap": [
+       [
+        "直起腰杆"
+       ]
+      ],
+      "chon": [
+       "直起腰杆",
+       "装聋作哑",
+       "熟视无睹"
+      ],
+      "goiY": "“Kiếm tiền bằng đôi tay mình, anh ấy cuối cùng có thể ngẩng cao đầu mà sống.”",
+      "giai": "直起腰杆做人 — cụm quen thuộc."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "被人瞧不起了这么多年，",
+       "他终于直起腰杆说了一句“不”。"
+      ],
+      "dap": [
+       [
+        "今天"
+       ]
+      ],
+      "chon": [
+       "今天",
+       "以后",
+       "将来"
+      ],
+      "goiY": "“Bị người ta coi thường bao nhiêu năm, hôm nay cuối cùng anh ấy đã đứng thẳng lưng nói một tiếng “không”.”",
+      "giai": "终于 + 直起腰杆 kể sự việc đã xảy ra → mốc 今天."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "有了一技之长，她在婆家终于能",
+       "了。"
+      ],
+      "dap": [
+       [
+        "直起腰杆"
+       ]
+      ],
+      "chon": [
+       "直起腰杆",
+       "理直气壮",
+       "力所能及"
+      ],
+      "goiY": "“Có một nghề trong tay, ở nhà chồng cuối cùng chị ấy cũng có thể ngẩng cao đầu.”",
+      "giai": "Có chỗ dựa (nghề nghiệp, thu nhập) → 直起腰杆; 理直气壮 cần 地 + động từ."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "直起腰杆",
+       "终于",
+       "在老板面前",
+       "她",
+       "说出了自己的想法"
+      ],
+      "dap": [
+       "她终于在老板面前直起腰杆，说出了自己的想法。"
+      ],
+      "goiY": "Cuối cùng cô ấy đã đứng thẳng lưng trước mặt sếp, nói ra suy nghĩ của mình.",
+      "giai": "终于 + nơi chốn + 直起腰杆，+ hành động."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "经济上不独立的人，往往很难在家里直起腰杆。",
+      "dung": true,
+      "giai": "Đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他天天迟到，还直起腰杆骂别人。",
+      "dung": false,
+      "sua": "他天天迟到，还理直气壮地批评别人迟到。",
+      "giai": "Hành vi sai mà còn tỏ vẻ có lý → dùng mỉa mai 理直气壮 hợp hơn; 直起腰杆 là nghĩa tích cực."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "学了一门技术以后，＿＿＿。",
+      "goiY": "Dùng 直起腰杆",
+      "mau": "学了一门技术以后，他不再靠别人养活，终于能直起腰杆生活了。",
+      "can": [
+       [
+        "直起腰杆"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "＿＿＿，受害者才能直起腰杆。",
+      "goiY": "Nêu điều kiện bằng 只有……才……",
+      "mau": "只有让受害者在经济上独立，受害者才能直起腰杆。",
+      "can": [
+       [
+        "直起腰杆"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Một quốc gia muốn ngẩng cao đầu trên thế giới, trước hết phải tự mình mạnh lên.",
+      "dap": [
+       "一个国家要想在世界上直起腰杆，首先得让自己强大起来。",
+       "一个国家想要在世界上直起腰杆，首先要自己变得强大。"
+      ],
+      "py": "Yí ge guójiā yào xiǎng zài shìjiè shàng zhíqǐ yāogǎn, shǒuxiān děi ràng zìjǐ qiángdà qǐlai.",
+      "goiY": "Dịch sang tiếng Trung, dùng 直起腰杆.",
+      "giai": "“Ngẩng cao đầu” = 直起腰杆; “mạnh lên” = 强大起来."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "10",
+  "ten": "「理直气壮」",
+  "tenVn": "",
+  "cauTruc": [
+   "理直气壮地 + V — đường hoàng, đanh thép mà làm V",
+   "一副理直气壮的样子 — bộ dạng như mình có lý lắm",
+   "有权理直气壮地…… — có quyền đường hoàng …"
+  ],
+  "giaiThich": "Thành ngữ (lǐzhí-qìzhuàng; Hán Việt: lý trực khí tráng), sách giải thích: 理由充分，因而说话做事有气势或心里无愧，无所畏惧 — lý lẽ đầy đủ, vì thế nói năng làm việc có khí thế, lòng không hổ thẹn, không sợ hãi gì. Tiếng Việt: “lý lẽ đanh thép”, “đường hoàng, thẳng thắn”, “có lý nên nói mạnh”. Thường làm TRẠNG NGỮ với 地: 理直气壮地说 / 回答 / 要求 / 拒绝; hoặc định ngữ: 一副理直气壮的样子 (bộ dạng như mình có lý lắm — ví dụ sách 2). CHÚ Ý sắc thái: phần lớn là tích cực (có lý thật), nhưng trong ngữ cảnh phê phán lại mang nghĩa MỈA MAI: kẻ sai mà vẫn làm như mình đúng (他做错了事还理直气壮). Đọc theo ngữ cảnh. Phân biệt 直起腰杆 (có chỗ dựa nên cứng cỏi) và 理直气壮 (có lý nên mạnh miệng).",
+  "viDu": [
+   {
+    "zh": "在这些情况下，受害者往往难以“直起腰杆”，理直气壮地寻求法律的保护，维护自己的合法权益。",
+    "py": "Zài zhèxiē qíngkuàng xià, shòuhàizhě wǎngwǎng nányǐ “zhíqǐ yāogǎn”, lǐzhí qìzhuàng de xúnqiú fǎlǜ de bǎohù, wéihù zìjǐ de héfǎ quányì.",
+    "vn": "Trong những hoàn cảnh đó, nạn nhân thường khó mà “đứng thẳng lưng”, đường hoàng tìm đến sự bảo vệ của pháp luật để bảo vệ quyền lợi hợp pháp của mình."
+   },
+   {
+    "zh": "他做什么事情都是一副理直气壮的样子。",
+    "py": "Tā zuò shénme shìqing dōu shì yí fù lǐzhí qìzhuàng de yàngzi.",
+    "vn": "Anh ta làm việc gì cũng ra cái vẻ mình có lý lắm."
+   },
+   {
+    "zh": "当我们的权益受到侵害，我们有权理直气壮地讨回公道。",
+    "py": "Dāng wǒmen de quányì shòudào qīnhài, wǒmen yǒu quán lǐzhí qìzhuàng de tǎohuí gōngdao.",
+    "vn": "Khi quyền lợi của chúng ta bị xâm hại, chúng ta có quyền đường hoàng đòi lại công bằng."
+   },
+   {
+    "zh": "说白了，受害者没有任何错，该感到羞耻的是施暴者，所以她完全可以理直气壮地说出真相。",
+    "py": "Shuōbái le, shòuhàizhě méiyǒu rènhé cuò, gāi gǎndào xiūchǐ de shì shībàozhě, suǒyǐ tā wánquán kěyǐ lǐzhí qìzhuàng de shuōchū zhēnxiàng.",
+    "vn": "Nói trắng ra, nạn nhân chẳng có lỗi gì, người phải thấy xấu hổ là kẻ bạo hành, nên cô ấy hoàn toàn có thể đường hoàng nói ra sự thật. (Ôn 说白了 — 顶石 Bài 6)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他很理直气壮。",
+    "why": "Thành ngữ này thường làm trạng ngữ (理直气壮地 + V) hoặc định ngữ; đứng trơ trọi sau 很 nghe cụt, thiếu nghĩa.",
+    "dung": "他理直气壮地拒绝了对方的无理要求。"
+   },
+   {
+    "sai": "她理直气壮地哭了。",
+    "why": "理直气壮 nói thái độ khi NÓI / ĐÒI / TỪ CHỐI vì có lý; không kết hợp với hành động cảm xúc như 哭.",
+    "dung": "她理直气壮地说：“这不是我的错！”"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "这件事我没有做错，所以我可以",
+       "地说出来。"
+      ],
+      "dap": [
+       [
+        "理直气壮"
+       ]
+      ],
+      "chon": [
+       "理直气壮",
+       "忍气吞声",
+       "装聋作哑"
+      ],
+      "goiY": "“Chuyện này tôi không làm sai, nên tôi có thể đường hoàng nói ra.”",
+      "giai": "Có lý → nói mạnh → 理直气壮地说."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "明明是他撞了别人的车，却一副理直气壮的",
+       "。"
+      ],
+      "dap": [
+       [
+        "样子"
+       ]
+      ],
+      "chon": [
+       "样子",
+       "样品",
+       "模型"
+      ],
+      "goiY": "“Rõ ràng là anh ta đâm vào xe người khác, vậy mà lại ra cái vẻ mình có lý lắm.”",
+      "giai": "一副……的样子; dùng mỉa mai. Ôn 明明 (顶石 Bài 1)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "顾客买到假货，有权理直气壮",
+       "要求退款。"
+      ],
+      "dap": [
+       [
+        "地"
+       ]
+      ],
+      "chon": [
+       "地",
+       "的",
+       "得"
+      ],
+      "goiY": "“Khách hàng mua phải hàng giả có quyền đường hoàng yêu cầu hoàn tiền.”",
+      "giai": "Thành ngữ làm trạng ngữ trước động từ → 地."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "面对无理的要求，你应该理直气壮地",
+       "。"
+      ],
+      "dap": [
+       [
+        "拒绝"
+       ]
+      ],
+      "chon": [
+       "拒绝",
+       "接受",
+       "答应"
+      ],
+      "goiY": "“Trước yêu cầu vô lý, bạn nên đường hoàng từ chối.”",
+      "giai": "Yêu cầu vô lý → từ chối."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "理直气壮地",
+       "她",
+       "向法院",
+       "提出了",
+       "离婚申请"
+      ],
+      "dap": [
+       "她理直气壮地向法院提出了离婚申请。"
+      ],
+      "goiY": "Cô ấy đường hoàng nộp đơn xin ly hôn lên toà án.",
+      "giai": "Chủ ngữ + 理直气壮地 + 向 + cơ quan + 提出 + N."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他理直气壮地告诉经理，这个错误不是他造成的。",
+      "dung": true,
+      "giai": "Đúng: 理直气壮地 + 告诉."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "听到这个坏消息，她理直气壮地哭了起来。",
+      "dung": false,
+      "sua": "听到这个坏消息，她伤心地哭了起来。",
+      "giai": "理直气壮 không đi với hành động khóc; cảm xúc buồn → 伤心地."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "既然证据都在我们手里，＿＿＿。",
+      "goiY": "Dùng 理直气壮地",
+      "mau": "既然证据都在我们手里，我们就可以理直气壮地去跟他们谈。",
+      "can": [
+       [
+        "理直气壮"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "他明明迟到了半个小时，＿＿＿。",
+      "goiY": "Dùng 理直气壮 với sắc thái mỉa mai",
+      "mau": "他明明迟到了半个小时，却理直气壮地说是路上堵车。",
+      "can": [
+       [
+        "理直气壮"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Bị chủ nợ lương, người lao động hoàn toàn có thể đường hoàng dùng pháp luật đòi lại công bằng.",
+      "dap": [
+       "被老板拖欠工资，劳动者完全可以理直气壮地用法律讨回公道。",
+       "老板拖欠工资，工人们完全可以理直气壮地依法讨回公道。"
+      ],
+      "py": "Bèi lǎobǎn tuōqiàn gōngzī, láodòngzhě wánquán kěyǐ lǐzhí qìzhuàng de yòng fǎlǜ tǎohuí gōngdao.",
+      "goiY": "Dịch sang tiếng Trung, dùng 理直气壮地.",
+      "giai": "“Nợ lương” = 拖欠工资; “đòi lại công bằng” = 讨回公道."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "11",
+  "ten": "「后患无穷」",
+  "tenVn": "",
+  "cauTruc": [
+   "如果……，（将）后患无穷 — nếu …, (sẽ) hậu hoạ khôn lường",
+   "……，否则后患无穷 — …, nếu không thì hậu hoạ khôn lường",
+   "A 对 B 来说后患无穷 — A để lại hậu hoạ lâu dài cho B"
+  ],
+  "giaiThich": "Thành ngữ (hòuhuàn-wúqióng; Hán Việt: hậu hoạn vô cùng), sách giải thích: 以后的祸害及忧患没有穷尽 — tai hoạ, mối lo về sau không bao giờ hết. Tiếng Việt: “hậu hoạ khôn lường”, “để lại hậu quả không lường hết”. Làm VỊ NGỮ ở cuối câu, thường đứng sau một điều kiện / hành động sai: 如果 / 若 …… ，（将）后患无穷; ……，否则后患无穷. Hay đi với 将 / 必将 / 会. Sắc thái cảnh báo, văn viết và nói trang trọng. Gần nghĩa: 遗患无穷, 养虎为患 (nuôi hổ gây hoạ); câu bài tập: 放虎归山，后患无穷 (thả hổ về rừng, hậu hoạ khôn lường).",
+  "viDu": [
+   {
+    "zh": "数字背后是一个个生活在暴力阴影下的受害者，和一个个令人唏嘘的家庭悲剧，而如此恶劣的原生家庭对下一代来说更是后患无穷。",
+    "py": "Shùzì bèihòu shì yígègè shēnghuó zài bàolì yīnyǐng xià de shòuhàizhě, hé yígègè lìng rén xīxū de jiātíng bēijù, ér rúcǐ èliè de yuánshēng jiātíng duì xià yí dài láishuō gèng shì hòuhuàn wúqióng.",
+    "vn": "Đằng sau những con số là từng nạn nhân sống dưới bóng đen bạo lực, là từng bi kịch gia đình khiến người ta phải thở dài; mà một gia đình gốc tồi tệ như vậy lại càng để lại hậu hoạ khôn lường cho thế hệ sau."
+   },
+   {
+    "zh": "千万不能跟敌人妥协，否则后患无穷！",
+    "py": "Qiānwàn bù néng gēn dírén tuǒxié, fǒuzé hòuhuàn wúqióng!",
+    "vn": "Tuyệt đối không được thoả hiệp với kẻ thù, nếu không hậu hoạ khôn lường!"
+   },
+   {
+    "zh": "如果继续纵容破坏生态的行为，将后患无穷。",
+    "py": "Rúguǒ jìxù zòngróng pòhuài shēngtài de xíngwéi, jiāng hòuhuàn wúqióng.",
+    "vn": "Nếu tiếp tục dung túng các hành vi phá hoại sinh thái, hậu hoạ sẽ khôn lường."
+   },
+   {
+    "zh": "只治标不治本，表面上问题解决了，实际上却后患无穷，与其这样，还不如从源头入手。",
+    "py": "Zhǐ zhìbiāo bú zhìběn, biǎomiàn shàng wèntí jiějué le, shíjìshang què hòuhuàn wúqióng, yǔqí zhèyàng, hái bùrú cóng yuántóu rùshǒu.",
+    "vn": "Chỉ trị ngọn không trị gốc thì bề ngoài vấn đề đã xong, thực ra lại để hậu hoạ khôn lường; thay vì vậy, chi bằng bắt tay từ tận nguồn. (Ôn 治标不治本 — 顶石 Bài 3; 从……入手 — Bài 9)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "这样做后患无穷了很多问题。",
+    "why": "后患无穷 là vị ngữ tự đủ nghĩa, không mang tân ngữ.",
+    "dung": "这样做会带来很多问题，后患无穷。"
+   },
+   {
+    "sai": "他认真学习，后患无穷。",
+    "why": "后患无穷 chỉ dùng cho hậu quả XẤU của việc làm sai; việc tốt thì nói 受益无穷 (hưởng lợi vô cùng).",
+    "dung": "他认真学习，将来一定受益无穷。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "食品安全问题如果不及时解决，将",
+       "。"
+      ],
+      "dap": [
+       [
+        "后患无穷"
+       ]
+      ],
+      "chon": [
+       "后患无穷",
+       "根深蒂固",
+       "力所能及"
+      ],
+      "goiY": "“Vấn đề an toàn thực phẩm nếu không kịp thời giải quyết sẽ để lại hậu hoạ khôn lường.”",
+      "giai": "Cảnh báo hậu quả lâu dài → 后患无穷."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这种病一定要彻底治好，",
+       "后患无穷。"
+      ],
+      "dap": [
+       [
+        "否则"
+       ]
+      ],
+      "chon": [
+       "否则",
+       "因此",
+       "何况"
+      ],
+      "goiY": "“Bệnh này nhất định phải chữa dứt điểm, nếu không sẽ hậu hoạ khôn lường.”",
+      "giai": "……，否则后患无穷."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "孩子从小目睹家暴，对他的成长来说",
+       "。"
+      ],
+      "dap": [
+       [
+        "后患无穷"
+       ]
+      ],
+      "chon": [
+       "后患无穷",
+       "熟视无睹",
+       "公之于众"
+      ],
+      "goiY": "“Trẻ từ nhỏ đã chứng kiến bạo lực gia đình, với sự trưởng thành của nó là hậu hoạ khôn lường.”",
+      "giai": "A 对 B 来说后患无穷."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "为了眼前的小利益破坏环境，",
+       "后患无穷。"
+      ],
+      "dap": [
+       [
+        "必将"
+       ]
+      ],
+      "chon": [
+       "必将",
+       "必须",
+       "不必"
+      ],
+      "goiY": "“Vì lợi nhỏ trước mắt mà phá hoại môi trường, tất sẽ để lại hậu hoạ khôn lường.”",
+      "giai": "必将 = tất sẽ (văn viết), đứng trước vị ngữ."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "后患无穷",
+       "这个问题",
+       "不解决",
+       "如果",
+       "将"
+      ],
+      "dap": [
+       "如果不解决这个问题，将后患无穷。",
+       "这个问题如果不解决，将后患无穷。"
+      ],
+      "goiY": "Nếu không giải quyết vấn đề này thì sẽ hậu hoạ khôn lường.",
+      "giai": "如果 + 条件，将后患无穷."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "坚持锻炼身体，对健康后患无穷。",
+      "dung": false,
+      "sua": "坚持锻炼身体，对健康大有好处。",
+      "giai": "Việc tốt không dùng 后患无穷."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "对校园欺凌视而不见，后患无穷。",
+      "dung": true,
+      "giai": "Đúng: hành vi sai → hậu hoạ."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "＿＿＿，否则后患无穷。",
+      "goiY": "Nêu một việc phải làm ngay (sửa cầu, chữa bệnh…)",
+      "mau": "这座桥出现了裂缝，必须马上维修，否则后患无穷。",
+      "can": [
+       [
+        "后患无穷"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "对家暴一味忍让，＿＿＿。",
+      "goiY": "Dùng 后患无穷 nêu hậu quả",
+      "mau": "对家暴一味忍让，只会让施暴者变本加厉，后患无穷。",
+      "can": [
+       [
+        "后患无穷"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Nếu bây giờ dung túng con nói dối, sau này hậu hoạ khôn lường.",
+      "dap": [
+       "如果现在纵容孩子说谎，以后将后患无穷。",
+       "现在要是纵容孩子撒谎，将来必然后患无穷。"
+      ],
+      "py": "Rúguǒ xiànzài zòngróng háizi shuōhuǎng, yǐhòu jiāng hòuhuàn wúqióng.",
+      "goiY": "Dịch sang tiếng Trung, dùng 后患无穷.",
+      "giai": "“Dung túng” = 纵容 (từ mới 35); “nói dối” = 说谎 / 撒谎."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "12",
+  "ten": "「家丑不可外扬」",
+  "tenVn": "",
+  "cauTruc": [
+   "俗话说，家丑不可外扬 — tục ngữ có câu …",
+   "抱着“家丑不可外扬”的态度 — mang tâm lý “chuyện xấu không được vạch ra ngoài”",
+   "把家丑外扬 / 家丑外扬 — đem chuyện xấu trong nhà nói ra ngoài"
+  ],
+  "giaiThich": "Tục ngữ (jiāchǒu bù kě wàiyáng; Hán Việt: gia xú bất khả ngoại dương). Sách giải thích: 丑：羞耻；扬：宣扬，传播 — 丑 = điều xấu hổ; 扬 = tuyên truyền, lan truyền. Nghĩa: 家庭内部发生的问题需要自己或内部解决，给外人说了会遭到算计或耻笑 — chuyện trong nhà phải tự giải quyết với nhau, nói cho người ngoài sẽ bị tính kế hoặc chê cười. Tiếng Việt có những câu gần: “đóng cửa bảo nhau”, “tốt đẹp phô ra, xấu xa đậy lại”, “xấu chàng hổ ai”. Bài khoá dùng câu này để PHÊ PHÁN: chính quan niệm 家丑不可外扬 khiến nạn nhân bạo lực gia đình không dám lên tiếng — bạo lực là phạm pháp, không phải “chuyện xấu trong nhà” cần che giấu. Trong câu thường đứng một mình như lời trích, hay đi với 俗话说 / 在……的意识中 / 抱着……的态度; mở rộng: 家丑 làm danh từ (把家丑说出去).",
+  "viDu": [
+   {
+    "zh": "调查显示，女性被家暴35次之后，才会选择报警，报警率不到10%，这是因为在很多人的意识中“家丑不可外扬”，她们宁愿忍气吞声，也不会公之于众。",
+    "py": "Diàochá xiǎnshì, nǚxìng bèi jiābào 35 cì zhīhòu, cái huì xuǎnzé bàojǐng, bàojǐnglǜ bú dào 10%, zhè shì yīnwèi zài hěn duō rén de yìshí zhōng “jiāchǒu bù kě wàiyáng”, tāmen nìngyuàn rěnqì tūnshēng, yě bú huì gōngzhī yúzhòng.",
+    "vn": "Điều tra cho thấy, phụ nữ phải bị bạo hành đến 35 lần mới chọn báo cảnh sát, tỷ lệ báo cảnh sát chưa tới 10%; đó là vì trong ý thức của nhiều người, “chuyện xấu trong nhà không được vạch ra ngoài”, họ thà nuốt giận làm thinh chứ không chịu công khai cho mọi người biết."
+   },
+   {
+    "zh": "你为什么要把那些家里的事情告诉外人，你要知道，家丑不可外扬。",
+    "py": "Nǐ wèishénme yào bǎ nàxiē jiāli de shìqing gàosu wàirén, nǐ yào zhīdao, jiāchǒu bù kě wàiyáng.",
+    "vn": "Sao con lại đem chuyện trong nhà kể cho người ngoài? Con phải biết là chuyện xấu trong nhà không được nói ra ngoài."
+   },
+   {
+    "zh": "俗话说“家丑不可外扬”，它明确地提醒我们不应在公众场合讨论家务事，特别是那些不光彩的事。",
+    "py": "Súhuà shuō “jiāchǒu bù kě wàiyáng”, tā míngquè de tíxǐng wǒmen bù yīng zài gōngzhòng chǎnghé tǎolùn jiāwùshì, tèbié shì nàxiē bù guāngcǎi de shì.",
+    "vn": "Tục ngữ có câu “chuyện xấu trong nhà không được vạch ra ngoài”, nó nhắc rõ chúng ta không nên bàn chuyện nhà ở chốn đông người, nhất là những chuyện chẳng vẻ vang gì."
+   },
+   {
+    "zh": "与其抱着“家丑不可外扬”的想法一味忍耐，不如及时求助，毕竟家暴并非家丑，而是违法行为。",
+    "py": "Yǔqí bào zhe “jiāchǒu bù kě wàiyáng” de xiǎngfǎ yíwèi rěnnài, bùrú jíshí qiúzhù, bìjìng jiābào bìngfēi jiāchǒu, érshì wéifǎ xíngwéi.",
+    "vn": "Thay vì ôm suy nghĩ “chuyện xấu không được vạch ra ngoài” mà nhẫn nhịn mãi, chi bằng sớm cầu cứu, bởi bạo lực gia đình không phải chuyện xấu trong nhà mà là hành vi phạm pháp. (Ôn 并非……，而是…… — 顶石 Bài 1)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他家丑不可外扬了所有的事情。",
+    "why": "Đây là câu tục ngữ trọn vẹn, không dùng như động từ mang tân ngữ.",
+    "dung": "他觉得家丑不可外扬，所以什么都没有说。"
+   },
+   {
+    "sai": "我们公司业绩很好，家丑不可外扬。",
+    "why": "家丑 = chuyện XẤU, đáng hổ thẹn trong nhà; chuyện tốt không dùng.",
+    "dung": "我们公司内部出了点儿问题，可大家都觉得家丑不可外扬，谁也不愿意说。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "她总觉得",
+       "，所以被打了也从来不跟别人说。"
+      ],
+      "dap": [
+       [
+        "家丑不可外扬"
+       ]
+      ],
+      "chon": [
+       "家丑不可外扬",
+       "清官难断家务事",
+       "力所能及"
+      ],
+      "goiY": "“Chị ấy luôn cho rằng chuyện xấu trong nhà không được nói ra ngoài, nên bị đánh cũng chưa bao giờ kể với ai.”",
+      "giai": "Lý do giấu chuyện → 家丑不可外扬."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "俗话",
+       "“家丑不可外扬”，可家暴不是家丑。"
+      ],
+      "dap": [
+       [
+        "说"
+       ]
+      ],
+      "chon": [
+       "说",
+       "讲话",
+       "告诉"
+      ],
+      "goiY": "“Tục ngữ nói “chuyện xấu trong nhà không được vạch ra ngoài”, nhưng bạo lực gia đình đâu phải chuyện xấu trong nhà.”",
+      "giai": "俗话说 + câu tục ngữ."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "抱着“家丑不可外扬”的",
+       "，很多受害者错过了求助的最好时机。"
+      ],
+      "dap": [
+       [
+        "态度"
+       ]
+      ],
+      "chon": [
+       "态度",
+       "样子",
+       "方向"
+      ],
+      "goiY": "“Mang tâm lý “chuyện xấu không được vạch ra ngoài”, nhiều nạn nhân đã bỏ lỡ thời điểm cầu cứu tốt nhất.”",
+      "giai": "抱着……的态度 / 想法."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "在很多人的意识",
+       "，“家丑不可外扬”是天经地义的。"
+      ],
+      "dap": [
+       [
+        "中"
+       ]
+      ],
+      "chon": [
+       "中",
+       "上",
+       "内部"
+      ],
+      "goiY": "“Trong ý thức của nhiều người, “chuyện xấu không được vạch ra ngoài” là lẽ đương nhiên.”",
+      "giai": "在……的意识中 (như bài khoá)."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "家丑不可外扬",
+       "她",
+       "认为",
+       "，",
+       "一直",
+       "不肯报警"
+      ],
+      "dap": [
+       "她认为家丑不可外扬，一直不肯报警。"
+      ],
+      "goiY": "Chị ấy cho rằng chuyện xấu trong nhà không được nói ra ngoài, nên mãi không chịu báo cảnh sát.",
+      "giai": "认为 + câu tục ngữ，+ hành động."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "老人常说家丑不可外扬，所以家里有矛盾都关起门来自己解决。",
+      "dung": true,
+      "giai": "Đúng: 关起门来 = đóng cửa bảo nhau."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "我们班考试得了第一名，真是家丑不可外扬！",
+      "dung": false,
+      "sua": "我们班考试得了第一名，真让人高兴！",
+      "giai": "Chuyện tốt không phải 家丑."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "＿＿＿，可是家暴是违法犯罪，必须报警。",
+      "goiY": "Dùng 虽然……家丑不可外扬",
+      "mau": "虽然人们常说家丑不可外扬，可是家暴是违法犯罪，必须报警。",
+      "can": [
+       [
+        "家丑不可外扬"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "妈妈不让我把家里的事告诉同学，＿＿＿。",
+      "goiY": "Dùng 家丑不可外扬 nói lý do của mẹ",
+      "mau": "妈妈不让我把家里的事告诉同学，她说家丑不可外扬。",
+      "can": [
+       [
+        "家丑不可外扬"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Đừng vì “chuyện xấu trong nhà không được nói ra ngoài” mà nhẫn nhịn bạo lực.",
+      "dap": [
+       "不要因为“家丑不可外扬”就忍受暴力。",
+       "别因为“家丑不可外扬”而容忍暴力。"
+      ],
+      "py": "Búyào yīnwèi “jiāchǒu bù kě wàiyáng” jiù rěnshòu bàolì.",
+      "goiY": "Dịch sang tiếng Trung, dùng 家丑不可外扬.",
+      "giai": "“Đừng vì … mà …” = 不要因为……就 / 而……."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "13",
+  "ten": "「忍气吞声」",
+  "tenVn": "",
+  "cauTruc": [
+   "只好 / 只能 / 不得不 + 忍气吞声 — đành nuốt giận làm thinh",
+   "宁愿忍气吞声，也不…… — thà ngậm đắng nuốt cay chứ không …",
+   "不再忍气吞声 — không cam chịu nữa"
+  ],
+  "giaiThich": "Thành ngữ (rěnqì-tūnshēng; Hán Việt: nhẫn khí thôn thanh), sách giải thích: 受了气只能强忍住，不敢说出来。吞声：有话不敢说出来 — bị ức hiếp chỉ đành cố nén, không dám nói ra; 吞声 = có lời mà không dám nói (nuốt tiếng vào). Tiếng Việt: “nuốt giận làm thinh”, “ngậm đắng nuốt cay”, “cắn răng chịu đựng”. Làm VỊ NGỮ: 只好 / 只能 / 只有 / 不得不 + 忍气吞声; làm định ngữ: 忍气吞声的日子. Sắc thái: thương cảm với người yếu thế, đồng thời ngầm phê phán sự cam chịu. Hay đi cùng các thành ngữ gần nghĩa: 委曲求全 (chịu thiệt để giữ yên), 低声下气 (nhũn nhặn hạ mình) — như ví dụ sách 2, 3. Đối lập: 理直气壮, 直起腰杆.",
+  "viDu": [
+   {
+    "zh": "她们宁愿忍气吞声，也不会公之于众。",
+    "py": "Tāmen nìngyuàn rěnqì tūnshēng, yě bú huì gōngzhī yúzhòng.",
+    "vn": "Họ thà nuốt giận làm thinh chứ không chịu công khai cho mọi người biết."
+   },
+   {
+    "zh": "面对继父的打骂，他只有忍气吞声，委曲求全。",
+    "py": "Miànduì jìfù de dǎmà, tā zhǐyǒu rěnqì tūnshēng, wěiqū qiúquán.",
+    "vn": "Trước những trận đánh chửi của cha dượng, cậu ấy chỉ biết nuốt giận làm thinh, chịu thiệt để giữ yên."
+   },
+   {
+    "zh": "为了保住这份高薪职业，以养活全家老小，他不得不低声下气，忍气吞声。",
+    "py": "Wèile bǎozhù zhè fèn gāoxīn zhíyè, yǐ yǎnghuo quánjiā lǎo xiǎo, tā bùdébù dīshēng xiàqì, rěnqì tūnshēng.",
+    "vn": "Để giữ được công việc lương cao này, nuôi cả nhà già trẻ, anh ấy đành phải nhũn nhặn hạ mình, ngậm đắng nuốt cay."
+   },
+   {
+    "zh": "一味忍气吞声并不能换来和平，反倒会让施暴者越发肆无忌惮。",
+    "py": "Yíwèi rěnqì tūnshēng bìng bù néng huànlái hépíng, fǎndào huì ràng shībàozhě yuèfā sìwújìdàn.",
+    "vn": "Cứ một mực nuốt giận làm thinh không đổi lại được bình yên, trái lại còn khiến kẻ bạo hành ngày càng không kiêng nể gì. (Ôn 反倒 — 顶石 Bài 1; 越发 — Bài 2)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "她忍气吞声了老板。",
+    "why": "忍气吞声 không mang tân ngữ; muốn nêu đối tượng thì dùng 面对 / 对……只能忍气吞声.",
+    "dung": "面对老板，她只能忍气吞声。"
+   },
+   {
+    "sai": "比赛赢了，大家都忍气吞声地庆祝。",
+    "why": "忍气吞声 nói việc nén chịu khi bị ức hiếp, không dùng cho tình huống vui.",
+    "dung": "比赛赢了，大家都兴高采烈地庆祝。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "在那个家里，她总是",
+       "，从来不敢说一个“不”字。"
+      ],
+      "dap": [
+       [
+        "忍气吞声"
+       ]
+      ],
+      "chon": [
+       "忍气吞声",
+       "理直气壮",
+       "公之于众"
+      ],
+      "goiY": "“Ở cái nhà ấy, chị ấy luôn nuốt giận làm thinh, chưa bao giờ dám nói một chữ “không”.”",
+      "giai": "Không dám nói → 忍气吞声."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "为了孩子，她",
+       "忍气吞声。"
+      ],
+      "dap": [
+       [
+        "只好"
+       ]
+      ],
+      "chon": [
+       "只好",
+       "只要",
+       "只是"
+      ],
+      "goiY": "“Vì con, chị ấy đành nuốt giận làm thinh.”",
+      "giai": "只好 + 忍气吞声 = đành phải."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "被同事冤枉了，他不想再忍气吞声，",
+       "去找经理说明情况。"
+      ],
+      "dap": [
+       [
+        "于是"
+       ]
+      ],
+      "chon": [
+       "于是",
+       "可是",
+       "即使"
+      ],
+      "goiY": "“Bị đồng nghiệp đổ oan, anh ấy không muốn nhịn nữa, thế là đi gặp giám đốc trình bày.”",
+      "giai": "于是 = thế là — nối hành động tiếp theo."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "忍气吞声",
+       [
+        "忍气吞声",
+        "后患无穷",
+        "根深蒂固"
+       ]
+      ],
+      "dap": [
+       [
+        "的日子她已经过了十年。"
+       ]
+      ],
+      "chon": "“Những ngày ngậm đắng nuốt cay, chị ấy đã sống qua mười năm.”",
+      "goiY": "Thành ngữ làm định ngữ: 忍气吞声的日子."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "忍气吞声",
+       "不能",
+       "一味地",
+       "面对不公平的待遇",
+       "，",
+       "我们"
+      ],
+      "dap": [
+       "面对不公平的待遇，我们不能一味地忍气吞声。"
+      ],
+      "goiY": "Trước sự đối xử bất công, chúng ta không thể cứ một mực nuốt giận làm thinh.",
+      "giai": "面对……，S + 不能 + 一味地 + 忍气吞声."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "面对施暴者的威胁，她终于不再忍气吞声，选择了报警。",
+      "dung": true,
+      "giai": "Đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他忍气吞声了那个人很多年。",
+      "dung": false,
+      "sua": "面对那个人，他忍气吞声了很多年。",
+      "giai": "忍气吞声 không mang tân ngữ người."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "刚到公司的时候，＿＿＿。",
+      "goiY": "Dùng 只能忍气吞声",
+      "mau": "刚到公司的时候，被老员工欺负，他只能忍气吞声。",
+      "can": [
+       [
+        "忍气吞声"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "＿＿＿，于是拿起法律武器保护自己。",
+      "goiY": "Dùng 不再忍气吞声",
+      "mau": "她决定不再忍气吞声，于是拿起法律武器保护自己。",
+      "can": [
+       [
+        "忍气吞声"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Bị hàng xóm bắt nạt bao năm, ông ấy luôn nuốt giận làm thinh, cho đến khi con trai về nhà.",
+      "dap": [
+       "被邻居欺负了这么多年，他一直忍气吞声，直到儿子回家。",
+       "他被邻居欺负了好多年，一直忍气吞声，直到儿子回来以后才不一样。"
+      ],
+      "py": "Bèi línjū qīfu le zhème duō nián, tā yìzhí rěnqì tūnshēng, zhídào érzi huíjiā.",
+      "goiY": "Dịch sang tiếng Trung, dùng 忍气吞声.",
+      "giai": "“Luôn nuốt giận làm thinh” = 一直忍气吞声; “cho đến khi” = 直到."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "14",
+  "ten": "「公之于众」",
+  "tenVn": "",
+  "cauTruc": [
+   "把 / 将 + N + 公之于众 — công khai N cho mọi người",
+   "N + 被公之于众 — N bị đưa ra công khai",
+   "（不）应该公之于众 — (không) nên công khai"
+  ],
+  "giaiThich": "Thành ngữ (gōngzhī-yúzhòng; Hán Việt: công chi ư chúng). Sách tách nghĩa từng chữ: 公：公开；之：代指事物的内容；于：向；众：大众 — 公 = công khai; 之 = đại từ thay cho nội dung sự việc; 于 = hướng tới; 众 = mọi người. Nghĩa: 把事情真相向大家公布 — công bố sự thật cho mọi người biết. Tiếng Việt: “công khai cho mọi người biết”, “đưa ra ánh sáng”. Vì 之 đã là tân ngữ bên trong, thành ngữ KHÔNG mang tân ngữ phía sau; muốn nêu cái được công khai thì dùng 把 / 将: 将 + N + 公之于众 (ví dụ sách 2), hoặc N làm chủ ngữ bị động: N + 被公之于众 (câu 4 bài tập 趁热打铁 一). Văn viết, trang trọng. Gần nghĩa: 公开, 曝光 (phanh phui — thường là chuyện xấu).",
+  "viDu": [
+   {
+    "zh": "她们宁愿忍气吞声，也不会公之于众。",
+    "py": "Tāmen nìngyuàn rěnqì tūnshēng, yě bú huì gōngzhī yúzhòng.",
+    "vn": "Họ thà nuốt giận làm thinh chứ không chịu công khai cho mọi người biết."
+   },
+   {
+    "zh": "建议政府部门将减税方案公之于众，广泛听取人民的意见，进一步完善该方案。",
+    "py": "Jiànyì zhèngfǔ bùmén jiāng jiǎn shuì fāng'àn gōngzhī yúzhòng, guǎngfàn tīngqǔ rénmín de yìjiàn, jìnyíbù wánshàn gāi fāng'àn.",
+    "vn": "Đề nghị các cơ quan chính phủ công khai phương án giảm thuế cho toàn dân, rộng rãi lắng nghe ý kiến nhân dân, hoàn thiện thêm phương án này."
+   },
+   {
+    "zh": "分数属于个人隐私，完全不应该公之于众。",
+    "py": "Fēnshù shǔyú gèrén yǐnsī, wánquán bú yīnggāi gōngzhī yúzhòng.",
+    "vn": "Điểm số thuộc về quyền riêng tư cá nhân, hoàn toàn không nên công khai cho mọi người."
+   },
+   {
+    "zh": "调查结果迟迟没有公之于众，殊不知越是遮遮掩掩，越会让人怀疑。",
+    "py": "Diàochá jiéguǒ chíchí méiyǒu gōngzhī yúzhòng, shūbùzhī yuè shì zhēzhe yǎnyan, yuè huì ràng rén huáiyí.",
+    "vn": "Kết quả điều tra mãi chưa được công bố; người ta không biết rằng càng che giấu thì càng khiến người khác nghi ngờ. (Ôn 殊不知 — 顶石 Bài 10)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他公之于众了这件事。",
+    "why": "之 đã là tân ngữ bên trong; muốn nêu sự việc phải dùng 把 / 将.",
+    "dung": "他把这件事公之于众了。"
+   },
+   {
+    "sai": "我想把我的生日公之于众。",
+    "why": "公之于众 dùng cho sự thật, thông tin quan trọng cần công bố; chuyện vặt dùng 告诉大家.",
+    "dung": "我想把我的生日告诉大家。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "记者把调查到的真相",
+       "，引起了社会的强烈反响。"
+      ],
+      "dap": [
+       [
+        "公之于众"
+       ]
+      ],
+      "chon": [
+       "公之于众",
+       "熟视无睹",
+       "忍气吞声"
+      ],
+      "goiY": "“Phóng viên công khai sự thật điều tra được, gây tiếng vang mạnh mẽ trong xã hội.”",
+      "giai": "把 + 真相 + 公之于众."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "比赛的评分标准应该提前",
+       "。"
+      ],
+      "dap": [
+       [
+        "公之于众"
+       ]
+      ],
+      "chon": [
+       "公之于众",
+       "家丑不可外扬",
+       "力所能及"
+      ],
+      "goiY": "“Tiêu chí chấm điểm cuộc thi nên được công khai trước cho mọi người.”",
+      "giai": "Thông tin cần minh bạch → 公之于众."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这份名单一旦",
+       "公之于众，后果不堪设想。"
+      ],
+      "dap": [
+       [
+        "被"
+       ]
+      ],
+      "chon": [
+       "被",
+       "把",
+       "对"
+      ],
+      "goiY": "“Danh sách này một khi bị đưa ra công khai, hậu quả không dám tưởng tượng.”",
+      "giai": "N + 被公之于众 (bị động)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "学校",
+       "考试成绩公之于众的做法引起了家长的不满。"
+      ],
+      "dap": [
+       [
+        "将"
+       ]
+      ],
+      "chon": [
+       "将",
+       "被",
+       "使"
+      ],
+      "goiY": "“Việc nhà trường công khai điểm thi khiến phụ huynh bất mãn.”",
+      "giai": "将 = 把 (văn viết): 将 + N + 公之于众."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "公之于众",
+       "把",
+       "他",
+       "自己的遭遇",
+       "勇敢地"
+      ],
+      "dap": [
+       "他勇敢地把自己的遭遇公之于众。"
+      ],
+      "goiY": "Anh ấy dũng cảm công khai những gì mình phải chịu đựng.",
+      "giai": "S + trạng ngữ + 把 + N + 公之于众."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他公之于众了公司的问题。",
+      "dung": false,
+      "sua": "他把公司的问题公之于众了。",
+      "giai": "Dùng 把 đưa tân ngữ lên trước."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "调查报告将于下周公之于众。",
+      "dung": true,
+      "giai": "Đúng: 将于 + thời gian + 公之于众."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "＿＿＿，这样大家才能监督。",
+      "goiY": "Dùng 把 / 将……公之于众",
+      "mau": "政府应该把每一笔救灾款的去向公之于众，这样大家才能监督。",
+      "can": [
+       [
+        "公之于众"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "网上有人把她的住址和电话＿＿＿。",
+      "goiY": "Dùng 公之于众 nói việc làm sai",
+      "mau": "网上有人把她的住址和电话公之于众，严重侵犯了她的隐私。",
+      "can": [
+       [
+        "公之于众"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Nhiều nạn nhân lo rằng một khi chuyện của mình bị công khai, sẽ bị người khác bàn tán.",
+      "dap": [
+       "很多受害者担心自己的事一旦被公之于众，就会被别人议论。",
+       "许多受害者担心，自己的遭遇一旦公之于众，就会遭到别人的议论。"
+      ],
+      "py": "Hěn duō shòuhàizhě dānxīn zìjǐ de shì yídàn bèi gōngzhī yúzhòng, jiù huì bèi biérén yìlùn.",
+      "goiY": "Dịch sang tiếng Trung, dùng 公之于众.",
+      "giai": "“Một khi … sẽ …” = 一旦……就……; “bàn tán” = 议论."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "15",
+  "ten": "「清官难断家务事」",
+  "tenVn": "",
+  "cauTruc": [
+   "俗话说，清官难断家务事 — tục ngữ có câu …",
+   "“清官难断家务事”的传统观念 — quan niệm truyền thống “quan cũng khó xử việc nhà”",
+   "清官难断家务事，外人…… — việc nhà khó phân xử, người ngoài …"
+  ],
+  "giaiThich": "Tục ngữ (qīngguān nán duàn jiāwùshì; Hán Việt: thanh quan nan đoán gia vụ sự), sách giải thích: 再公正的官吏也很难论断家庭纠纷的是非曲直。指家庭内部的事，外人很难搞清楚 — vị quan dù công minh đến đâu cũng khó phân xử đúng sai trong tranh chấp gia đình; ý nói chuyện nội bộ trong nhà, người ngoài khó mà hiểu rõ. 清官 = quan thanh liêm; 断 = phân xử (như 判断); 家务事 = việc nhà. Tiếng Việt gần: “việc nhà ai nấy biết”, “chuyện nhà người ta, người ngoài khó nói”. Bài khoá nêu câu này như một QUAN NIỆM TRUYỀN THỐNG cần thay đổi: vì tin rằng “quan cũng khó xử việc nhà”, người xung quanh và cả cơ quan chức năng hay đứng ngoài, khiến nạn nhân bạo lực bị bỏ mặc. Cách dùng: trích như lời tục ngữ — 俗话说 / ……的传统观念 / ……嘛 (khẩu ngữ, ngụ ý “thôi đừng xen vào”).",
+  "viDu": [
+   {
+    "zh": "当然，不少地方“清官难断家务事”的传统观念根深蒂固。",
+    "py": "Dāngrán, bùshǎo dìfang “qīngguān nán duàn jiāwùshì” de chuántǒng guānniàn gēnshēn dìgù.",
+    "vn": "Dĩ nhiên, ở không ít nơi, quan niệm truyền thống “quan thanh liêm cũng khó xử việc nhà” vẫn ăn sâu bén rễ."
+   },
+   {
+    "zh": "最近，家中出了很多事情，有些事情不知道怎么开口说才好，反正是很难说清的事情，俗话说清官难断家务事，我很郁闷。",
+    "py": "Zuìjìn, jiā zhōng chū le hěn duō shìqing, yǒuxiē shìqing bù zhīdao zěnme kāikǒu shuō cái hǎo, fǎnzhèng shì hěn nán shuō qīng de shìqing, súhuà shuō qīngguān nán duàn jiāwùshì, wǒ hěn yùmèn.",
+    "vn": "Dạo này trong nhà xảy ra nhiều chuyện, có chuyện không biết mở lời thế nào cho phải, nói chung là những chuyện khó nói cho rõ; tục ngữ có câu “quan thanh liêm cũng khó xử việc nhà”, tôi bức bối lắm."
+   },
+   {
+    "zh": "其他人见状便都散去了，清官难断家务事，这其中的是非曲直，外人能说什么？",
+    "py": "Qítā rén jiànzhuàng biàn dōu sànqu le, qīngguān nán duàn jiāwùshì, zhè qízhōng de shìfēi qūzhí, wàirén néng shuō shénme?",
+    "vn": "Thấy vậy, những người khác liền tản đi cả; quan thanh liêm cũng khó xử việc nhà, trong đó ai đúng ai sai, người ngoài thì nói được gì?"
+   },
+   {
+    "zh": "清官难断家务事固然有一定的道理，可一旦涉及暴力，就不再是家务事，而是法律问题了。",
+    "py": "Qīngguān nán duàn jiāwùshì gùrán yǒu yídìng de dàolǐ, kě yídàn shèjí bàolì, jiù bú zài shì jiāwùshì, érshì fǎlǜ wèntí le.",
+    "vn": "Câu “quan thanh liêm cũng khó xử việc nhà” tuy có phần đúng, nhưng một khi dính đến bạo lực thì không còn là việc nhà nữa, mà là vấn đề pháp luật. (Ôn 固然……，可…… — 顶石 Bài 4)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "这个清官难断家务事很难。",
+    "why": "Đây là tục ngữ trọn vẹn, không dùng làm chủ ngữ + vị ngữ khác như một danh từ.",
+    "dung": "俗话说，清官难断家务事，这件事很难判断谁对谁错。"
+   },
+   {
+    "sai": "清官难断家务事，所以警察不应该管家暴。",
+    "why": "Tục ngữ chỉ nói chuyện cãi vã trong nhà khó phân xử; bạo lực gia đình là phạm pháp, không thể lấy câu này làm lý do đứng ngoài (đúng như ý bài khoá).",
+    "dung": "虽说清官难断家务事，可家暴是违法行为，警察必须管。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "邻居们都说",
+       "，谁也不愿意去管。"
+      ],
+      "dap": [
+       [
+        "清官难断家务事"
+       ]
+      ],
+      "chon": [
+       "清官难断家务事",
+       "后患无穷",
+       "理直气壮"
+      ],
+      "goiY": "“Hàng xóm đều bảo “quan thanh liêm cũng khó xử việc nhà”, chẳng ai muốn can thiệp.”",
+      "giai": "Lý do không xen vào chuyện nhà người khác → 清官难断家务事."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "俗话说清官难断家务事，他们夫妻俩谁对谁错，我们",
+       "很难说清楚。"
+      ],
+      "dap": [
+       [
+        "外人"
+       ]
+      ],
+      "chon": [
+       "外人",
+       "大人",
+       "别的"
+      ],
+      "goiY": "“Tục ngữ có câu quan thanh liêm cũng khó xử việc nhà, vợ chồng họ ai đúng ai sai, người ngoài như chúng ta khó nói rõ.”",
+      "giai": "外人 = người ngoài (đối với gia đình)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "“清官难断家务事”的",
+       "让很多家暴受害者得不到及时的帮助。"
+      ],
+      "dap": [
+       [
+        "观念"
+       ]
+      ],
+      "chon": [
+       "观念",
+       "概念",
+       "意念"
+      ],
+      "goiY": "“Quan niệm “quan thanh liêm cũng khó xử việc nhà” khiến nhiều nạn nhân không nhận được sự giúp đỡ kịp thời.”",
+      "giai": "……的（传统）观念."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "清官难断家务事，这其中的是非",
+       "，只有他们自己知道。"
+      ],
+      "dap": [
+       [
+        "曲直"
+       ]
+      ],
+      "chon": [
+       "曲直",
+       "长短",
+       "高低"
+      ],
+      "goiY": "“Quan thanh liêm cũng khó xử việc nhà, đúng sai phải trái trong đó chỉ họ tự biết.”",
+      "giai": "是非曲直 = đúng sai phải trái (cụm cố định)."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "清官难断家务事",
+       "，",
+       "不过",
+       "家暴",
+       "不是家务事"
+      ],
+      "dap": [
+       "清官难断家务事，不过家暴不是家务事。"
+      ],
+      "goiY": "Quan thanh liêm cũng khó xử việc nhà, có điều bạo lực gia đình không phải việc nhà.",
+      "giai": "Trích tục ngữ trước, chuyển ý bằng 不过."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "婆媳之间的矛盾，真是清官难断家务事。",
+      "dung": true,
+      "giai": "Đúng: mâu thuẫn mẹ chồng nàng dâu là việc nhà khó phân xử."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "这道数学题太难了，清官难断家务事。",
+      "dung": false,
+      "sua": "这道数学题太难了，我怎么也做不出来。",
+      "giai": "Tục ngữ chỉ dùng cho chuyện trong gia đình."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "＿＿＿，但如果看到有人在家里挨打，就一定要报警。",
+      "goiY": "Dùng 虽说清官难断家务事",
+      "mau": "虽说清官难断家务事，但如果看到有人在家里挨打，就一定要报警。",
+      "can": [
+       [
+        "清官难断家务事"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "兄弟俩为分房子的事吵了起来，＿＿＿。",
+      "goiY": "Dùng 清官难断家务事 nói thái độ của họ hàng",
+      "mau": "兄弟俩为分房子的事吵了起来，亲戚们都觉得清官难断家务事，谁也不好插嘴。",
+      "can": [
+       [
+        "清官难断家务事"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Đừng để câu “quan thanh liêm cũng khó xử việc nhà” trở thành cái cớ để đứng ngoài.",
+      "dap": [
+       "不要让“清官难断家务事”成为袖手旁观的借口。",
+       "别把“清官难断家务事”当作袖手旁观的理由。"
+      ],
+      "py": "Búyào ràng “qīngguān nán duàn jiāwùshì” chéngwéi xiùshǒu pángguān de jièkǒu.",
+      "goiY": "Dịch sang tiếng Trung, dùng 清官难断家务事.",
+      "giai": "“Cái cớ” = 借口; “đứng ngoài, khoanh tay đứng nhìn” = 袖手旁观."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "16",
+  "ten": "「根深蒂固」",
+  "tenVn": "",
+  "cauTruc": [
+   "N（观念 / 思想 / 习惯）+ 根深蒂固 — N ăn sâu bén rễ",
+   "根深蒂固的 + 偏见 / 观念 — định kiến / quan niệm thâm căn cố đế",
+   "要改变根深蒂固的……，并非易事 — thay đổi … không dễ"
+  ],
+  "giaiThich": "Thành ngữ (gēnshēn-dìgù; Hán Việt: căn thâm đế cố), sách giải thích: 比喻基础稳固，不容易动摇 — ví với nền móng vững chắc, khó lay chuyển. 根 = rễ; 蒂 = cuống (quả, hoa) → rễ sâu, cuống chắc. Tiếng Việt: “ăn sâu bén rễ”, “thâm căn cố đế” (chính là âm Hán Việt quen thuộc!). Chủ ngữ thường là QUAN NIỆM, TƯ TƯỞNG, THÓI QUEN, THẾ LỰC: 观念 / 思想 / 偏见 / 习惯 / 势力 + 根深蒂固. Làm vị ngữ (观念根深蒂固 — ví dụ sách 1) hoặc định ngữ (根深蒂固的偏见). Sắc thái: thường chê — điều cũ kỹ, sai lệch khó thay đổi; nhưng có lúc trung tính (根深蒂固的文化传统). Phân biệt 深入人心 (顶石 Bài 9 — được người ta hiểu và tin phục, sắc thái tốt).",
+  "viDu": [
+   {
+    "zh": "当然，不少地方“清官难断家务事”的传统观念根深蒂固。",
+    "py": "Dāngrán, bùshǎo dìfang “qīngguān nán duàn jiāwùshì” de chuántǒng guānniàn gēnshēn dìgù.",
+    "vn": "Dĩ nhiên, ở không ít nơi, quan niệm truyền thống “quan thanh liêm cũng khó xử việc nhà” vẫn ăn sâu bén rễ."
+   },
+   {
+    "zh": "这个帮派的势力已是根深蒂固，想要铲除得花一番功夫。",
+    "py": "Zhège bāngpài de shìlì yǐ shì gēnshēn dìgù, xiǎngyào chǎnchú děi huā yìfān gōngfu.",
+    "vn": "Thế lực của băng nhóm này đã thâm căn cố đế, muốn diệt trừ phải tốn không ít công sức."
+   },
+   {
+    "zh": "几千年来，迷信思想流传，尤其在这文化不发达的山区，更是根深蒂固。",
+    "py": "Jǐ qiānnián lái, míxìn sīxiǎng liúchuán, yóuqí zài zhè wénhuà bù fādá de shānqū, gèng shì gēnshēn dìgù.",
+    "vn": "Mấy nghìn năm nay, tư tưởng mê tín lưu truyền, nhất là ở vùng núi văn hoá chưa phát triển này, lại càng ăn sâu bén rễ."
+   },
+   {
+    "zh": "“男主外，女主内”的观念在一些地方依然根深蒂固，要改变它谈何容易。",
+    "py": "“Nán zhǔ wài, nǚ zhǔ nèi” de guānniàn zài yìxiē dìfang yīrán gēnshēn dìgù, yào gǎibiàn tā tánhé róngyì.",
+    "vn": "Quan niệm “đàn ông lo việc ngoài, đàn bà lo việc trong” ở một số nơi vẫn ăn sâu bén rễ, muốn thay đổi nó nói dễ vậy sao. (Ôn 谈何容易 — 顶石 Bài 9)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他的身体很根深蒂固。",
+    "why": "根深蒂固 nói quan niệm, tư tưởng, thế lực khó lay chuyển, không nói sức khoẻ.",
+    "dung": "他的身体很结实。"
+   },
+   {
+    "sai": "这种看法根深蒂固了很多人。",
+    "why": "Không mang tân ngữ; muốn nói “ở trong đầu nhiều người” thì dùng 在……心中根深蒂固.",
+    "dung": "这种看法在很多人心中根深蒂固。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "重男轻女的思想在一些农村地区仍然",
+       "。"
+      ],
+      "dap": [
+       [
+        "根深蒂固"
+       ]
+      ],
+      "chon": [
+       "根深蒂固",
+       "深入人心",
+       "后患无穷"
+      ],
+      "goiY": "“Tư tưởng trọng nam khinh nữ ở một số vùng nông thôn vẫn ăn sâu bén rễ.”",
+      "giai": "Tư tưởng cũ khó thay đổi (sắc thái chê) → 根深蒂固; 深入人心 sắc thái tốt."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "要改变这种根深蒂固的",
+       "，需要几代人的努力。"
+      ],
+      "dap": [
+       [
+        "偏见"
+       ]
+      ],
+      "chon": [
+       "偏见",
+       "偏偏",
+       "片面"
+      ],
+      "goiY": "“Muốn thay đổi định kiến thâm căn cố đế này cần nỗ lực của mấy thế hệ.”",
+      "giai": "根深蒂固的 + 偏见."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "这种坏习惯在他身上已经根深蒂固，不是",
+       "能改掉的。"
+      ],
+      "dap": [
+       [
+        "一朝一夕"
+       ]
+      ],
+      "chon": [
+       "一朝一夕",
+       "一时半刻",
+       "一心一意"
+      ],
+      "goiY": "“Thói xấu này ở anh ấy đã ăn sâu bén rễ, không phải một sớm một chiều mà bỏ được.” (Ôn 一朝一夕 — 顶石 Bài 9)",
+      "giai": "不是一朝一夕能…… = không phải chuyện một sớm một chiều."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "“家丑不可外扬”的想法在老一辈人",
+       "根深蒂固。"
+      ],
+      "dap": [
+       [
+        "心中"
+       ]
+      ],
+      "chon": [
+       "心中",
+       "心情",
+       "心意"
+      ],
+      "goiY": "“Suy nghĩ “chuyện xấu không được vạch ra ngoài” ăn sâu bén rễ trong lòng thế hệ trước.”",
+      "giai": "在……心中根深蒂固."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "根深蒂固",
+       "在他的脑子里",
+       "“读书无用”的观念"
+      ],
+      "dap": [
+       "“读书无用”的观念在他的脑子里根深蒂固。"
+      ],
+      "goiY": "Quan niệm “học hành vô ích” đã ăn sâu bén rễ trong đầu anh ta.",
+      "giai": "N + 在……里 + 根深蒂固."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "这些传统观念根深蒂固，很难在短时间内改变。",
+      "dung": true,
+      "giai": "Đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "这棵树长得根深蒂固，叶子很漂亮。",
+      "dung": false,
+      "sua": "这棵树根扎得很深，叶子很漂亮。",
+      "giai": "根深蒂固 dùng nghĩa bóng (quan niệm, thế lực), không tả cây thật."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "在一些地方，“孩子不打不成器”的观念＿＿＿。",
+      "goiY": "Dùng 根深蒂固",
+      "mau": "在一些地方，“孩子不打不成器”的观念仍然根深蒂固，很多父母把打骂当成教育。",
+      "can": [
+       [
+        "根深蒂固"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "＿＿＿，并非一朝一夕的事。",
+      "goiY": "Dùng 改变根深蒂固的……",
+      "mau": "改变人们心中根深蒂固的偏见，并非一朝一夕的事。",
+      "can": [
+       [
+        "根深蒂固"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Quan niệm “bạo lực gia đình là chuyện riêng” vẫn ăn sâu bén rễ ở nhiều nơi.",
+      "dap": [
+       "“家暴是私事”的观念在很多地方依然根深蒂固。",
+       "“家暴是个人私事”这种观念在不少地方仍然根深蒂固。"
+      ],
+      "py": "“Jiābào shì sīshì” de guānniàn zài hěn duō dìfang yīrán gēnshēn dìgù.",
+      "goiY": "Dịch sang tiếng Trung, dùng 根深蒂固.",
+      "giai": "“Vẫn” = 依然 / 仍然; chủ ngữ là quan niệm."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "17",
+  "ten": "「装聋作哑」",
+  "tenVn": "",
+  "cauTruc": [
+   "对 + 问题 / 现象 + 装聋作哑 — giả câm giả điếc trước …",
+   "不能再装聋作哑 — không thể làm ngơ được nữa",
+   "装聋作哑，不闻不问 — làm ngơ, chẳng hỏi han"
+  ],
+  "giaiThich": "Thành ngữ (zhuānglóng-zuòyǎ; Hán Việt: trang lung tác á), sách giải thích: 假装聋哑，形容故意不理睬，装作什么都不知道 — giả câm giả điếc; tả việc cố ý không đếm xỉa, làm như không biết gì. 装 / 作 = giả vờ; 聋 = điếc; 哑 = câm. Tiếng Việt rất khớp: “giả câm giả điếc”, “làm ngơ”, “giả vờ không biết”. Làm vị ngữ: 对…… + 装聋作哑; hay đi với 不能 / 不该 / 再也不能 / 一直. Sắc thái chê: né tránh trách nhiệm. Phân biệt 熟视无睹 (điểm sau): 装聋作哑 nhấn CỐ Ý giả vờ không biết, không lên tiếng; 熟视无睹 nhấn thấy NHIỀU quá nên thành thờ ơ, không còn để ý. Gần nghĩa: 不闻不问 (không nghe không hỏi — đi kèm trong ví dụ sách 2), 视而不见.",
+  "viDu": [
+   {
+    "zh": "我不能再装聋作哑……受害者保持沉默，周围的人熟视无睹，就是助长了这种人的暴行，受害者及时报警才是正确的应对。",
+    "py": "Wǒ bù néng zài zhuānglóng zuòyǎ…… shòuhàizhě bǎochí chénmò, zhōuwéi de rén shúshì wúdǔ, jiùshì zhùzhǎng le zhè zhǒng rén de bàoxíng, shòuhàizhě jíshí bàojǐng cái shì zhèngquè de yìngduì.",
+    "vn": "Tôi không thể tiếp tục giả câm giả điếc được nữa… Nạn nhân giữ im lặng, người xung quanh thấy mà làm ngơ, chính là tiếp tay cho hành vi bạo lực của loại người này; nạn nhân kịp thời báo cảnh sát mới là cách ứng phó đúng đắn."
+   },
+   {
+    "zh": "对于社会的不良风气，不能装聋作哑，不闻不问。",
+    "py": "Duìyú shèhuì de bùliáng fēngqì, bù néng zhuānglóng zuòyǎ, bùwén búwèn.",
+    "vn": "Trước những thói xấu của xã hội, không thể giả câm giả điếc, chẳng hỏi chẳng han."
+   },
+   {
+    "zh": "遇事要有一个明确的态度，装聋作哑，回避矛盾是不行的。",
+    "py": "Yù shì yào yǒu yí ge míngquè de tàidu, zhuānglóng zuòyǎ, huíbì máodùn shì bùxíng de.",
+    "vn": "Gặp chuyện phải có thái độ rõ ràng; giả câm giả điếc, né tránh mâu thuẫn là không được."
+   },
+   {
+    "zh": "邻居们明明都听到了哭喊声，却个个装聋作哑，难怪这起悲剧拖了这么久才被发现。",
+    "py": "Línjūmen míngmíng dōu tīngdào le kūhǎnshēng, què gègè zhuānglóng zuòyǎ, nánguài zhè qǐ bēijù tuō le zhème jiǔ cái bèi fāxiàn.",
+    "vn": "Hàng xóm rõ ràng đều nghe tiếng khóc la, vậy mà ai nấy đều giả câm giả điếc — thảo nào bi kịch này kéo dài lâu đến thế mới bị phát hiện. (Ôn 明明 — 顶石 Bài 1)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "他装聋作哑了我的问题。",
+    "why": "装聋作哑 không mang tân ngữ; nêu đối tượng bằng 对.",
+    "dung": "他对我的问题装聋作哑。"
+   },
+   {
+    "sai": "我耳朵不好，所以装聋作哑。",
+    "why": "装聋作哑 là CỐ Ý giả vờ, không dùng cho người thật sự nghe kém.",
+    "dung": "我耳朵不好，所以常常听不清别人的话。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "老师问是谁打破了窗户，他却",
+       "，一句话也不说。"
+      ],
+      "dap": [
+       [
+        "装聋作哑"
+       ]
+      ],
+      "chon": [
+       "装聋作哑",
+       "理直气壮",
+       "直起腰杆"
+      ],
+      "goiY": "“Thầy hỏi ai làm vỡ cửa sổ, cậu ta lại giả câm giả điếc, không nói một lời.”",
+      "giai": "Cố ý làm như không biết → 装聋作哑."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "对孩子在学校被欺负的事，家长",
+       "装聋作哑。"
+      ],
+      "dap": [
+       [
+        "不能"
+       ]
+      ],
+      "chon": [
+       "不能",
+       "不会",
+       "不要紧"
+      ],
+      "goiY": "“Chuyện con bị bắt nạt ở trường, phụ huynh không thể làm ngơ.”",
+      "giai": "不能 + 装聋作哑."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "面对员工的投诉，公司一直",
+       "，最后被媒体曝光了。"
+      ],
+      "dap": [
+       [
+        "装聋作哑"
+       ]
+      ],
+      "chon": [
+       "装聋作哑",
+       "公之于众",
+       "力所能及"
+      ],
+      "goiY": "“Trước khiếu nại của nhân viên, công ty mãi giả câm giả điếc, cuối cùng bị báo chí phanh phui.”",
+      "giai": "一直 + 装聋作哑."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "对",
+       [
+        "对",
+        "把",
+        "被"
+       ]
+      ],
+      "dap": [
+       [
+        "这种违法行为，我们绝不能装聋作哑。"
+       ]
+      ],
+      "chon": "“Với hành vi phạm pháp này, chúng ta tuyệt đối không thể làm ngơ.”",
+      "goiY": "对 + N + 装聋作哑."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "装聋作哑",
+       "再也",
+       "我",
+       "不能",
+       "了"
+      ],
+      "dap": [
+       "我再也不能装聋作哑了。"
+      ],
+      "goiY": "Tôi không thể giả câm giả điếc thêm nữa.",
+      "giai": "再也不能 + V + 了."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "对于邻居家的哭喊声，大家都装聋作哑，没有一个人去问。",
+      "dung": true,
+      "giai": "Đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "他装聋作哑了这件事。",
+      "dung": false,
+      "sua": "他对这件事装聋作哑。",
+      "giai": "Dùng 对 dẫn đối tượng."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "明明看见同事在工作中作假，＿＿＿？",
+      "goiY": "Dùng 装聋作哑 trong câu hỏi vặn",
+      "mau": "明明看见同事在工作中作假，我怎么能装聋作哑呢？",
+      "can": [
+       [
+        "装聋作哑"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "＿＿＿，问题只会越来越严重。",
+      "goiY": "Dùng 如果……装聋作哑",
+      "mau": "如果大家都对校园欺凌装聋作哑，问题只会越来越严重。",
+      "can": [
+       [
+        "装聋作哑"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Biết rõ bạn mình đang bị bạo hành, tôi không thể giả câm giả điếc.",
+      "dap": [
+       "明知道朋友正在遭受家暴，我不能装聋作哑。",
+       "明明知道朋友在被家暴，我怎么能装聋作哑？"
+      ],
+      "py": "Míng zhīdao péngyou zhèngzài zāoshòu jiābào, wǒ bù néng zhuānglóng zuòyǎ.",
+      "goiY": "Dịch sang tiếng Trung, dùng 装聋作哑.",
+      "giai": "“Biết rõ” = 明知道 / 明明知道; “đang bị bạo hành” = 正在遭受家暴."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "18",
+  "ten": "「熟视无睹」",
+  "tenVn": "",
+  "cauTruc": [
+   "对 + 现象 / 问题 + 熟视无睹 — thờ ơ, làm ngơ trước …",
+   "久而久之，对……熟视无睹 — lâu dần thành thờ ơ với …",
+   "决不能 / 不该 + 熟视无睹 — tuyệt đối không được làm ngơ"
+  ],
+  "giaiThich": "Thành ngữ (shúshì-wúdǔ; Hán Việt: thục thị vô đổ), sách giải thích: 虽然经常看见，还跟没看见一样，指对应该关心的事物漠不关心 — tuy thường xuyên nhìn thấy mà vẫn như không thấy; chỉ sự thờ ơ với điều đáng quan tâm. 熟视 = nhìn quen (chú ý đọc shú — khẩu ngữ shóu không dùng trong thành ngữ); 睹 = thấy. Tiếng Việt: “thấy mà làm ngơ”, “nhìn quen thành nhờn”, “thờ ơ”, “nhắm mắt làm ngơ”. Làm vị ngữ: 对 + N + 熟视无睹; hay đi với 不能 / 决不能 / 竟 / 渐渐. Sắc thái chê. So với 装聋作哑: 熟视无睹 nhấn sự THỜ Ơ do quá quen mắt (ví dụ sách 3: sống trong môi trường ấy lâu ngày, 久而久之 thành thờ ơ); 装聋作哑 nhấn việc CỐ Ý giả vờ không biết để né trách nhiệm. Gần nghĩa: 视而不见, 漠不关心.",
+  "viDu": [
+   {
+    "zh": "受害者保持沉默，周围的人熟视无睹，就是助长了这种人的暴行，受害者及时报警才是正确的应对。",
+    "py": "Shòuhàizhě bǎochí chénmò, zhōuwéi de rén shúshì wúdǔ, jiùshì zhùzhǎng le zhè zhǒng rén de bàoxíng, shòuhàizhě jíshí bàojǐng cái shì zhèngquè de yìngduì.",
+    "vn": "Nạn nhân giữ im lặng, người xung quanh thấy mà làm ngơ, chính là tiếp tay cho hành vi bạo lực của loại người này; nạn nhân kịp thời báo cảnh sát mới là cách ứng phó đúng đắn."
+   },
+   {
+    "zh": "对于损坏公物的现象，我们决不能熟视无睹。",
+    "py": "Duìyú sǔnhuài gōngwù de xiànxiàng, wǒmen jué bù néng shúshì wúdǔ.",
+    "vn": "Trước hiện tượng phá hoại của công, chúng ta tuyệt đối không được làm ngơ."
+   },
+   {
+    "zh": "他生活在那样的环境中，久而久之，对一些不良现象竟是熟视无睹。",
+    "py": "Tā shēnghuó zài nàyàng de huánjìng zhōng, jiǔ'érjiǔzhī, duì yìxiē bùliáng xiànxiàng jìng shì shúshì wúdǔ.",
+    "vn": "Anh ấy sống trong môi trường như thế, lâu dần, với một số hiện tượng xấu lại trở nên thờ ơ như không thấy."
+   },
+   {
+    "zh": "很多人对身边的冷暴力熟视无睹，以致受害者长期得不到任何帮助。",
+    "py": "Hěn duō rén duì shēnbiān de lěng bàolì shúshì wúdǔ, yǐzhì shòuhàizhě chángqī débudào rènhé bāngzhù.",
+    "vn": "Nhiều người thờ ơ với bạo lực lạnh ngay bên cạnh mình, đến nỗi nạn nhân suốt thời gian dài không nhận được bất kỳ sự giúp đỡ nào. (Ôn 以致 — 顶石 Bài 5)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "我熟视无睹那个人。",
+    "why": "Không mang tân ngữ trực tiếp; dùng 对……熟视无睹.",
+    "dung": "我对那个人的行为熟视无睹。（Tốt hơn: 我不能对那个人的行为熟视无睹。）"
+   },
+   {
+    "sai": "我第一次来北京，对故宫熟视无睹。",
+    "why": "熟视 = nhìn QUEN, thấy thường xuyên; lần đầu nhìn thấy thì không dùng.",
+    "dung": "我第一次来北京，对故宫印象特别深。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "对路边的垃圾，很多人已经",
+       "了。"
+      ],
+      "dap": [
+       [
+        "熟视无睹"
+       ]
+      ],
+      "chon": [
+       "熟视无睹",
+       "公之于众",
+       "后患无穷"
+      ],
+      "goiY": "“Với rác bên đường, nhiều người đã quen mắt mà làm ngơ.”",
+      "giai": "Thấy hoài thành thờ ơ → 熟视无睹."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "住在景区附近的人，对美丽的风景反而",
+       "。"
+      ],
+      "dap": [
+       [
+        "熟视无睹"
+       ]
+      ],
+      "chon": [
+       "熟视无睹",
+       "理直气壮",
+       "直起腰杆"
+      ],
+      "goiY": "“Người sống gần khu danh thắng lại thấy cảnh đẹp quen mắt đến mức chẳng để ý.”",
+      "giai": "Ngày nào cũng thấy → quen mắt thành thờ ơ → 熟视无睹."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "对孩子身上的伤痕，老师怎么能",
+       "呢？"
+      ],
+      "dap": [
+       [
+        "熟视无睹"
+       ]
+      ],
+      "chon": [
+       "熟视无睹",
+       "力所能及",
+       "根深蒂固"
+      ],
+      "goiY": "“Trước vết thương trên người học sinh, thầy cô sao có thể làm ngơ?”",
+      "giai": "Câu hỏi vặn 怎么能……呢."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "在那个小区住久了，他对邻居家的争吵",
+       "熟视无睹了。"
+      ],
+      "dap": [
+       [
+        "渐渐"
+       ]
+      ],
+      "chon": [
+       "渐渐",
+       "突然",
+       "马上"
+      ],
+      "goiY": "“Sống ở khu đó lâu ngày, anh ấy dần dần thờ ơ với những trận cãi vã nhà hàng xóm.”",
+      "giai": "熟视无睹 là kết quả của thời gian → 渐渐."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "熟视无睹",
+       "决不能",
+       "对",
+       "我们",
+       "交通安全隐患"
+      ],
+      "dap": [
+       "我们决不能对交通安全隐患熟视无睹。",
+       "对交通安全隐患，我们决不能熟视无睹。"
+      ],
+      "goiY": "Chúng ta tuyệt đối không được làm ngơ trước nguy cơ mất an toàn giao thông.",
+      "giai": "S + 决不能 + 对 + N + 熟视无睹."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "对同学之间的欺凌行为，老师不能熟视无睹。",
+      "dung": true,
+      "giai": "Đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "这本书我是第一次看，我对它熟视无睹。",
+      "dung": false,
+      "sua": "这本书我是第一次看，觉得很新鲜。",
+      "giai": "熟视 = nhìn quen; lần đầu thấy không dùng."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "＿＿＿，这种现象才会一直存在。",
+      "goiY": "Dùng 正因为……熟视无睹",
+      "mau": "正因为大家对浪费粮食的行为熟视无睹，这种现象才会一直存在。",
+      "can": [
+       [
+        "熟视无睹"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "看到有人在公共场所打孩子，＿＿＿。",
+      "goiY": "Dùng 不能熟视无睹 + nêu cách làm",
+      "mau": "看到有人在公共场所打孩子，我们不能熟视无睹，至少可以上前劝阻或者报警。",
+      "can": [
+       [
+        "熟视无睹"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Người xung quanh thấy mà làm ngơ, kẻ bạo hành sẽ càng không kiêng nể gì.",
+      "dap": [
+       "周围的人熟视无睹，施暴者就会更加肆无忌惮。",
+       "如果周围的人都熟视无睹，施暴者只会越发肆无忌惮。"
+      ],
+      "py": "Zhōuwéi de rén shúshì wúdǔ, shībàozhě jiù huì gèngjiā sìwújìdàn.",
+      "goiY": "Dịch sang tiếng Trung, dùng 熟视无睹.",
+      "giai": "“Không kiêng nể gì” = 肆无忌惮; “càng” = 更加 / 越发 (ôn 越发 — 顶石 Bài 2)."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "so": "19",
+  "ten": "「力所能及」",
+  "tenVn": "",
+  "cauTruc": [
+   "做一些力所能及的事 — làm những việc vừa sức",
+   "给予 / 提供 + 力所能及的帮助 — giúp đỡ trong khả năng",
+   "在力所能及的范围内 — trong phạm vi khả năng"
+  ],
+  "giaiThich": "Thành ngữ (lìsuǒnéngjí; Hán Việt: lực sở năng cập), sách giải thích: 力：体力、能力。及：达到。以自己的能力所能够达到或办到的 — 力 = sức lực, năng lực; 及 = đạt tới; nghĩa là việc mà sức mình có thể làm được, đạt được. Tiếng Việt: “trong khả năng của mình”, “vừa sức”, “trong phạm vi sức mình”. Hầu như luôn làm ĐỊNH NGỮ với 的: 力所能及的 + 事 / 帮助 / 家务 / 劝阻 / 工作; động từ đi trước thường là 做 / 给予 / 提供 / 进行. Sắc thái tích cực, thực tế: làm điều mình làm được, không quá sức, không liều. Trong bài: người chứng kiến bạo lực nên 进行力所能及的劝阻 — can ngăn trong khả năng, không nhất thiết phải tự lao vào nguy hiểm; nếu không được thì 及时报案. Trái nghĩa: 力不从心 (lực bất tòng tâm — 顶石 Bài 5).",
+  "viDu": [
+   {
+    "zh": "首先家暴目击者进行力所能及的劝阻或者及时报案，帮助受害者打破沉默，形成对家暴“零容忍”的社会氛围。",
+    "py": "Shǒuxiān jiābào mùjīzhě jìnxíng lìsuǒnéngjí de quànzǔ huòzhě jíshí bào'àn, bāngzhù shòuhàizhě dǎpò chénmò, xíngchéng duì jiābào “líng róngrěn” de shèhuì fēnwéi.",
+    "vn": "Trước hết, người chứng kiến bạo lực gia đình cần can ngăn trong khả năng của mình hoặc kịp thời trình báo, giúp nạn nhân phá vỡ sự im lặng, tạo nên bầu không khí xã hội “không khoan nhượng” với bạo lực gia đình."
+   },
+   {
+    "zh": "我们平常可以做一些力所能及的家务活来减轻父母的负担。",
+    "py": "Wǒmen píngcháng kěyǐ zuò yìxiē lìsuǒnéngjí de jiāwùhuó lái jiǎnqīng fùmǔ de fùdān.",
+    "vn": "Ngày thường chúng ta có thể làm một số việc nhà vừa sức để giảm bớt gánh nặng cho bố mẹ."
+   },
+   {
+    "zh": "当你发现有人需要救助时，除了报告警察外，自己也要给予力所能及的帮助。",
+    "py": "Dāng nǐ fāxiàn yǒu rén xūyào jiùzhù shí, chúle bàogào jǐngchá wài, zìjǐ yě yào jǐyǔ lìsuǒnéngjí de bāngzhù.",
+    "vn": "Khi phát hiện có người cần cứu giúp, ngoài việc báo cảnh sát, bản thân cũng nên giúp đỡ trong khả năng của mình."
+   },
+   {
+    "zh": "退休以后，爷爷依然在社区里做些力所能及的事，用他自己的话说，这样“老有所为”，不妨一试。",
+    "py": "Tuìxiū yǐhòu, yéye yīrán zài shèqū lǐ zuò xiē lìsuǒnéngjí de shì, yòng tā zìjǐ de huà shuō, zhèyàng “lǎo yǒu suǒ wéi”, bùfáng yí shì.",
+    "vn": "Nghỉ hưu rồi, ông nội vẫn làm vài việc vừa sức ở khu dân cư; theo lời ông, như thế là “già vẫn còn làm được việc có ích”, ai cũng nên thử một lần. (Ôn 不妨 — 顶石 Bài 2)"
+   }
+  ],
+  "loi": [
+   {
+    "sai": "这件事对我来说很力所能及。",
+    "why": "力所能及 không dùng với 很; nói “vừa sức tôi” thì dùng 在我的能力范围之内 hoặc 是我力所能及的.",
+    "dung": "这件事是我力所能及的。"
+   },
+   {
+    "sai": "他力所能及了这次比赛。",
+    "why": "Thành ngữ không mang tân ngữ; dùng làm định ngữ hoặc vị ngữ có 是……的.",
+    "dung": "他在这次比赛中尽了自己最大的努力。"
+   }
+  ],
+  "bt": [
+   {
+    "so": 1,
+    "tieuDe": "Chọn / điền từ thích hợp",
+    "cap": "Cơ học",
+    "cau": [
+     {
+      "kieu": "dien",
+      "phan": [
+       "孩子五岁了，可以让他做些",
+       "的家务，比如收拾玩具。"
+      ],
+      "dap": [
+       [
+        "力所能及"
+       ]
+      ],
+      "chon": [
+       "力所能及",
+       "力不从心",
+       "理直气壮"
+      ],
+      "goiY": "“Con đã năm tuổi, có thể cho con làm vài việc nhà vừa sức, chẳng hạn dọn đồ chơi.”",
+      "giai": "力所能及的家务; 力不从心 = lực bất tòng tâm (ôn 顶石 Bài 5)."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "灾区人民需要帮助，大家都在尽自己所能，给予",
+       "的支持。"
+      ],
+      "dap": [
+       [
+        "力所能及"
+       ]
+      ],
+      "chon": [
+       "力所能及",
+       "熟视无睹",
+       "根深蒂固"
+      ],
+      "goiY": "“Người dân vùng thiên tai cần giúp đỡ, mọi người đều đang dốc sức mình, ủng hộ trong khả năng.”",
+      "giai": "给予力所能及的支持."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "在力所能及的",
+       "内，我愿意帮助有困难的同学。"
+      ],
+      "dap": [
+       [
+        "范围"
+       ]
+      ],
+      "chon": [
+       "范围",
+       "方面",
+       "地方"
+      ],
+      "goiY": "“Trong phạm vi khả năng, tôi sẵn lòng giúp đỡ bạn học gặp khó khăn.”",
+      "giai": "在力所能及的范围内 — cụm cố định."
+     },
+     {
+      "kieu": "dien",
+      "phan": [
+       "老人身体不好，只能做一些",
+       "的小事。"
+      ],
+      "dap": [
+       [
+        "力所能及"
+       ]
+      ],
+      "chon": [
+       "力所能及",
+       "公之于众",
+       "忍气吞声"
+      ],
+      "goiY": "“Ông cụ sức khoẻ yếu, chỉ có thể làm vài việc nhỏ vừa sức.”",
+      "giai": "Việc vừa sức → 力所能及."
+     }
+    ]
+   },
+   {
+    "so": 2,
+    "tieuDe": "Sắp xếp câu · Câu đúng hay sai",
+    "cap": "Bán giao tiếp",
+    "cau": [
+     {
+      "kieu": "xep",
+      "manh": [
+       "力所能及的",
+       "帮助",
+       "尽量",
+       "提供",
+       "我们会",
+       "给受害者"
+      ],
+      "dap": [
+       "我们会尽量给受害者提供力所能及的帮助。"
+      ],
+      "goiY": "Chúng tôi sẽ cố gắng hỗ trợ nạn nhân trong khả năng của mình.",
+      "giai": "S + 尽量 + 给 + 人 + 提供 + 力所能及的 + N."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "我们应该做一些力所能及的公益活动。",
+      "dung": true,
+      "giai": "Đúng."
+     },
+     {
+      "kieu": "dungsai",
+      "cau": "这么重的箱子，我一个人很力所能及。",
+      "dung": false,
+      "sua": "这么重的箱子，我一个人搬不动。",
+      "giai": "力所能及 không đi với 很; hơn nữa ý câu là quá sức."
+     }
+    ]
+   },
+   {
+    "so": 3,
+    "tieuDe": "Dùng điểm ngữ pháp để hoàn thành câu",
+    "cap": "Vận dụng",
+    "cau": [
+     {
+      "kieu": "vandung",
+      "de": "看到邻居家发生家暴，＿＿＿。",
+      "goiY": "Dùng 力所能及 nêu việc mình có thể làm",
+      "mau": "看到邻居家发生家暴，我们可以进行力所能及的劝阻，或者马上报警。",
+      "can": [
+       [
+        "力所能及"
+       ]
+      ]
+     },
+     {
+      "kieu": "vandung",
+      "de": "虽然我们只是学生，＿＿＿。",
+      "goiY": "Dùng 力所能及 nói về việc bảo vệ môi trường",
+      "mau": "虽然我们只是学生，但也可以为保护环境做一些力所能及的事情。",
+      "can": [
+       [
+        "力所能及"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "so": 4,
+    "tieuDe": "Dịch Việt – Trung",
+    "cap": "Giao tiếp",
+    "cau": [
+     {
+      "kieu": "dich",
+      "vn": "Mỗi người hãy làm những việc trong khả năng của mình để giúp đỡ người yếu thế.",
+      "dap": [
+       "每个人都可以做一些力所能及的事来帮助弱势群体。",
+       "让我们每个人都为帮助弱势群体做一些力所能及的事吧。"
+      ],
+      "py": "Měi ge rén dōu kěyǐ zuò yìxiē lìsuǒnéngjí de shì lái bāngzhù ruòshì qúntǐ.",
+      "goiY": "Dịch sang tiếng Trung, dùng 力所能及的.",
+      "giai": "“Người yếu thế” = 弱势群体; “trong khả năng” = 力所能及的."
+     }
+    ]
+   }
+  ]
+ }
+]

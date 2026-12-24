@@ -3262,9 +3262,9 @@ const CHAM_SGK_SYS = [
 const CHAM_NL_SYS = CHAM_SGK_SYS
   .replace('luyện thi HSK 6 cho học sinh Việt Nam (cấp 3).', 'dạy tiếng Trung cao cấp (sau HSK 6) cho học sinh Việt Nam.')
   .split('\n').map(function (d) {
-    if (/^Học sinh làm đề/.test(d)) return 'Học sinh làm đề 写作 của giáo trình cao cấp 《顶石中文》: bài NGHỊ LUẬN / so sánh / phản bác theo đúng đề và hướng dẫn kỹ năng viết của sách, khoảng SỐ CHỮ YÊU CẦU. Nguyên văn bài khoá (nếu có) chỉ để biết chủ đề — học sinh KHÔNG phải tóm tắt bài khoá.';
-    if (/^- noiDung/.test(d)) return '- noiDung (0–25): đúng đề, có luận điểm rõ, luận cứ/ví dụ cụ thể và hợp lý, làm đúng yêu cầu kỹ năng của đề (so sánh, phản bác, nêu ý kiến…), có kết luận; không lạc đề, không chép nguyên bài khoá.';
-    if (/^- boCuc/.test(d)) return '- boCuc (0–20): mở bài nêu vấn đề/luận điểm → thân bài triển khai từng ý → kết bài; từ nối lập luận (首先/其次/此外/然而/由此可见/总而言之…); độ dài gần số chữ yêu cầu (dưới 70% hoặc trên 150% thì trừ nhiều).';
+    if (/^Học sinh làm đề/.test(d)) return 'Học sinh làm đề 写作 của giáo trình cao cấp 《顶石中文》 theo đúng đề và hướng dẫn kỹ năng viết của sách, khoảng SỐ CHỮ YÊU CẦU. Thể loại do ĐỀ quyết định: thường là NGHỊ LUẬN (so sánh, phản bác, nêu ý kiến), nhưng có đề là viết thư, thư kêu gọi (倡议书), báo cáo khảo sát, hay viết tiếp câu chuyện (续写) — hãy chấm theo đúng thể loại đó. Nguyên văn bài khoá (nếu có) chỉ để biết chủ đề — học sinh KHÔNG phải tóm tắt bài khoá.';
+    if (/^- noiDung/.test(d)) return '- noiDung (0–25): đúng đề và đúng thể loại; bài nghị luận: luận điểm rõ, luận cứ/ví dụ cụ thể, làm đúng yêu cầu kỹ năng (so sánh, phản bác…), có kết luận; thư/thư kêu gọi: đúng đối tượng, mục đích, lời lẽ phù hợp; báo cáo: có số liệu, phân tích, kết luận; viết tiếp truyện: nối mạch với phần sách cho, nhân vật nhất quán, có chủ đề rõ. Không lạc đề, không chép nguyên bài khoá.';
+    if (/^- boCuc/.test(d)) return '- boCuc (0–20): bố cục đúng thể loại (nghị luận: mở bài → thân bài từng ý → kết bài, có từ nối lập luận 首先/其次/然而/由此可见…; thư: xưng hô, lời chào, thân thư, ký tên; truyện: mạch kể rõ ràng, có cao trào và kết); độ dài gần số chữ yêu cầu (dưới 70% hoặc trên 150% thì trừ nhiều).';
     return d;
   }).join('\n');
 

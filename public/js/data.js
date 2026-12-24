@@ -2921,6 +2921,42 @@ const APP_DATA = {
         dialogueCount: 1,
         grammarCount: 20,
         fullPageUrl: '/lessons/dingshi-bai-12.html'
+      },
+      {
+        id: 'dingshi-l13',
+        number: 13,
+        title: 'Với bạo lực gia đình phải “không khoan nhượng”',
+        titleHanzi: '对家暴必须“零容忍”',
+        titlePinyin: 'Duì jiābào bìxū “líng róngrěn”',
+        topic: '第5单元 家庭篇 · Gia đình',
+        vocabCount: 43,
+        dialogueCount: 1,
+        grammarCount: 19,
+        fullPageUrl: '/lessons/dingshi-bai-13.html'
+      },
+      {
+        id: 'dingshi-l14',
+        number: 14,
+        title: '“Nuôi con phòng già” hay “nuôi con để con ăn bám”?',
+        titleHanzi: '“养儿防老”变“养子啃老”？',
+        titlePinyin: '“Yǎng\'ér fánglǎo” biàn “yǎng zǐ kěn lǎo”?',
+        topic: '第5单元 家庭篇 · Gia đình',
+        vocabCount: 43,
+        dialogueCount: 1,
+        grammarCount: 15,
+        fullPageUrl: '/lessons/dingshi-bai-14.html'
+      },
+      {
+        id: 'dingshi-l15',
+        number: 15,
+        title: 'Chuỗi khinh miệt trong xem mắt: tình yêu bị bôi đen thảm hại',
+        titleHanzi: '相亲鄙视链：爱情被黑得惨不忍睹',
+        titlePinyin: 'Xiāngqīn bǐshìliàn: àiqíng bèi hēi de cǎnbùrěndǔ',
+        topic: '第5单元 家庭篇 · Gia đình',
+        vocabCount: 49,
+        dialogueCount: 1,
+        grammarCount: 24,
+        fullPageUrl: '/lessons/dingshi-bai-15.html'
       }
     ],
     yct: [

@@ -2173,7 +2173,7 @@ if(typeof errorFixData!=='undefined')buildErrorFix();
     var xongDs=BUOC.map(function(x){return buocXong(x,s);});
     var soXong=xongDs.filter(Boolean).length;
     var goiY=xongDs.indexOf(false);
-    bar.querySelector('.lt-lo-dang').innerHTML='Em đang ở bước <b>'+(d.b+1)+'/'+BUOC.length+'</b> · '+esc(b.ten);
+    bar.querySelector('.lt-lo-dang').innerHTML='<span class="lt-dai">Em đang ở bước</span><span class="lt-ngan">Bước</span> <b>'+(d.b+1)+'/'+BUOC.length+'</b> · '+esc(b.ten);
     bar.querySelector('.lt-lo-xong').textContent=soXong===BUOC.length?'Đã xong cả bài 🎉':'Đã xong '+soXong+'/'+BUOC.length+' bước';
     // Vạch xanh chạy tới bước cuối của chuỗi bước đã xong liên tiếp từ đầu
     var ol=bar.querySelector('.lt-lo-ds'),lien=0;

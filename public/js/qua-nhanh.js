@@ -289,7 +289,7 @@
       the.innerHTML =
         '<div class="qn-moi">' +
           '<span class="qn-ic" aria-hidden="true">⚡</span>' +
-          '<div class="qn-moi-chu"><b>Em đã biết phần này? Làm ' + SO_CAU + ' câu để qua nhanh</b>' +
+          '<div class="qn-moi-chu"><b><span class="qn-dai">Em đã biết phần này?</span><span class="qn-ngan">Đã biết?</span> Làm ' + SO_CAU + ' câu để qua nhanh</b>' +
           '<small>Đúng từ ' + CAN_DAT + '/' + SO_CAU + ' câu là bước “' + TEN_BUOC[buoc] + '” được tính xong. Mỗi ngày thử 1 lần.</small></div>' +
           '<button type="button" class="btn btn-ghost qn-nut" data-qn-bat>Thử ' + SO_CAU + ' câu</button>' +
         '</div><div class="qn-lam" data-qn-lam hidden></div>';

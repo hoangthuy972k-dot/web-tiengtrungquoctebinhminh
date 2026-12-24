@@ -99,3 +99,10 @@
 .qn-the.qn-gon:not(.is-lam) .qn-moi-chu b { font-size: 0.86rem; font-weight: 600; }
 .qn-the.qn-gon:not(.is-lam) .qn-moi-chu small { display: none; }
 .qn-the.qn-gon:not(.is-lam) .qn-moi > .btn { width: auto; flex: none; min-height: 40px; padding: 0 12px; font-size: 0.86rem; }
+.qn-ngan { display: none; }
+@media (max-width: 380px) { /* dien thoai nho: cau moi gon 2 dong */
+  .qn-the.qn-gon:not(.is-lam) .qn-dai { display: none; }
+  .qn-the.qn-gon:not(.is-lam) .qn-ngan { display: inline; }
+  .qn-the.qn-gon:not(.is-lam) .qn-moi > .btn { padding: 0 10px; }
+  .qn-the.qn-gon:not(.is-lam) .qn-ic { display: none; }
+}

@@ -721,6 +721,10 @@ body.co-lo-trinh .tab-nav,body.co-lo-trinh .h5-road{display:none;}
   .lt-kt{flex-wrap:wrap;}
   .lt-kt-nut{width:100%;text-align:center;}
 }
+@media (max-width:380px){ /* dien thoai 320-375px: nut "Tiếp: …" khong gay 2 dong */
+  .lt-tiep{margin-right:62px;gap:6px;padding:6px;}
+  .lt-sau{padding:10px 10px;font-size:0.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+}
 @media (prefers-reduced-motion:reduce){
   .lt-b,.lt-b-so,.lt-c,.lt-sau,.lt-truoc,.lt-kt-nut,.lt-lo-ds::after{transition:none;}
   .lt-b.is-dang .lt-b-so{animation:none;}

@@ -129,8 +129,16 @@
       if (e.status === 404) {
         return fetch('/api/thi-lop/' + ma + '/thong-tin').then(function (r) {
           if (r.ok) { location.href = '/thi?ma=' + ma; return; }
-          $('loiVao').textContent = e.message;
-        }, function () { $('loiVao').textContent = e.message; });
+          // Ma cua phong Doi khang 1–1 (/dk): phong co that thi tra 403 (chua vao), khong co thi 404
+          return fetch('/api/dk/' + ma + '/hs', { cache: 'no-store' }).then(function (r2) {
+            if (r2.status !== 404 && r2.status < 500) {
+              try { localStorage.setItem('hyv_choi_ten', ten); } catch (er) { /* bo qua */ }
+              location.href = '/dk?ma=' + ma;
+              return;
+            }
+            $('loiVao').textContent = e.message;
+          });
+        }).catch(function () { $('loiVao').textContent = e.message; });
       }
       $('loiVao').textContent = e.message;
     }).then(function () { $('nutVao').disabled = false; });

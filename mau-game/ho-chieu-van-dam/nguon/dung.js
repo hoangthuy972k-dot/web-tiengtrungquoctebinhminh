@@ -50,6 +50,8 @@ ${seo}<meta name="description" content="${MO}">
 <body>
 ${THAN}
 <script src="/js/doc-zh.js"></script>
+<script src="/js/cau-sai.js"></script>
+<script src="/js/nho-tu.js"></script>
 <script src="/js/ho-chieu.js"></script>
 </body>
 </html>

@@ -147,7 +147,7 @@ main{flex:1;position:relative;overflow:hidden}
 .tt .py{font-size:max(.56em,13px);white-space:nowrap}
 .tt .ng{font:500 max(.5em,12.5px)/1.25 "Be Vietnam Pro",system-ui,sans-serif;color:var(--nhat);white-space:nowrap}
 .cau .tt{cursor:pointer;border-radius:8px;padding:1px 2px}.cau .tt:hover{background:#fff0c4}
-body[data-goi="1"] .san .ng,body[data-goi="0"] .san .ng,body[data-goi="0"] .san .py,body[data-goi="0"] .san rt{display:none}
+body[data-goi="1"] .san .ng,body[data-goi="0"] .san .ng,body[data-goi="0"] .san .py,body[data-goi="0"] .san rt,body[data-goi="0"] .ban-toa .py{display:none}
 ruby rt{font:600 .62em/1.2 "Be Vietnam Pro",system-ui,sans-serif;color:var(--py)}
 .y p,.trang .chu>p{line-height:1.75}
 .de-vi{font-size:1.2rem;font-weight:600}

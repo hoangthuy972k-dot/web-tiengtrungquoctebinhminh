@@ -3802,30 +3802,9 @@
     $('#hubProgressFill').style.width = pct + '%';
     $('#hubProgressPct').textContent = pct + '%';
 
-    // Bai khong co ngu phap: danh dau bo qua roi ve lai (chi kiem tra 1 lan / bai)
-    var gKey = lesson.fullPageUrl + '|grammar';
-    if (!(gKey in pathSkipped)) {
-      pathSkipped[gKey] = false;
-      ensureGrammarFile(levelId).then(function () { return loadLessonGrammar(lesson); }).then(function (points) {
-        if (points && points.length) return;
-        pathSkipped[gKey] = true;
-        if (!$('#lessonHub').hidden && currentHubLesson === lesson) renderLessonPath(levelId, lesson);
-      }).catch(function () { /* ignore */ });
-    }
-
-    // HSK 5–6: bai chua co phan luyen viet / ke lai thi bo qua buoc do (chi kiem tra 1 lan / bai)
-    if (laLoTrinhCaoCap(ps)) {
-      var vKey = lesson.fullPageUrl + '|writing', kKey = lesson.fullPageUrl + '|retell';
-      if (!(kKey in pathSkipped)) {
-        pathSkipped[vKey] = false;
-        pathSkipped[kKey] = false;
-        loadLessonRawData(lesson).then(function (data) {
-          pathSkipped[vKey] = !data.writingData;
-          pathSkipped[kKey] = !data.retellData;
-          if ((pathSkipped[vKey] || pathSkipped[kKey]) && !$('#lessonHub').hidden && currentHubLesson === lesson) renderLessonPath(levelId, lesson);
-        }).catch(function () { /* ignore */ });
-      }
-    }
+    kiemBuocBoQua(levelId, lesson, function () {
+      if (!$('#lessonHub').hidden && currentHubLesson === lesson) renderLessonPath(levelId, lesson);
+    });
 
     var list = $('#lessonPath');
     list.hidden = false;
@@ -4026,6 +4005,33 @@
         : '<p class="nv-khi"><b>Xong bước khi:</b> ' + lbEsc(lai || nvXongKhi(lesson, step)) + '</p>');
   }
 
+  // Danh dau buoc bai khong co noi dung (ngu phap / viet / ke lai) — goi ca tu lo trinh lan thanh buoc (mo thang bang link)
+  function kiemBuocBoQua(levelId, lesson, xong) {
+    // Bai khong co ngu phap: danh dau bo qua roi ve lai (chi kiem tra 1 lan / bai)
+    var gKey = lesson.fullPageUrl + '|grammar';
+    if (!(gKey in pathSkipped)) {
+      pathSkipped[gKey] = false;
+      ensureGrammarFile(levelId).then(function () { return loadLessonGrammar(lesson); }).then(function (points) {
+        if (points && points.length) return;
+        pathSkipped[gKey] = true;
+        xong();
+      }).catch(function () { /* ignore */ });
+    }
+
+    // HSK 5–6: bai chua co phan luyen viet / ke lai thi bo qua buoc do (chi kiem tra 1 lan / bai)
+    if (laLoTrinhCaoCap(pathStepsOf(lesson))) {
+      var vKey = lesson.fullPageUrl + '|writing', kKey = lesson.fullPageUrl + '|retell';
+      if (!(kKey in pathSkipped)) {
+        pathSkipped[vKey] = false;
+        pathSkipped[kKey] = false;
+        loadLessonRawData(lesson).then(function (data) {
+          pathSkipped[vKey] = !data.writingData;
+          pathSkipped[kKey] = !data.retellData;
+          if (pathSkipped[vKey] || pathSkipped[kKey]) xong();
+        }).catch(function () { /* ignore */ });
+      }
+    }
+  }
   // Thanh duoi man hinh: "Buoc 3/7 · Hoi thoai" + nut "Tiep tuc →"
   function updatePathBar() {
     var bar = $('#pathBar');
@@ -4047,6 +4053,8 @@
       }
       moiDangKySauBuoc(pathState.levelId, step);
     }
+    var pbLesson = pathState.lesson;
+    kiemBuocBoQua(pathState.levelId, pbLesson, function () { if (pathState && pathState.lesson === pbLesson) updatePathBar(); });
     var last = pathState.idx === ps.length - 1;
     // Bo qua buoc bai khong co noi dung
     var hien = ps.filter(function (s) { return !pathStepSkipped(pathState.lesson, s); });

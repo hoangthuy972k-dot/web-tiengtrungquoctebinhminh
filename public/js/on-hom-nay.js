@@ -185,6 +185,7 @@
 
   /* ---------------- nguon tung khoi ---------------- */
   function tuDenHan(tap) {
+    if (A().srsCanBang) A().srsCanBang(); // tran tu moi / ngay + tam dung khi qua tai (app.js)
     var all = A().srsAll(), today = homNay();
     return Object.keys(all).filter(function (k) {
       var e = all[k];
@@ -313,11 +314,12 @@
       var items = [];
       var all = A().srsAll();
       var pool = Object.keys(all).filter(function (k) { return all[k] && all[k].vn; });
-      // 1) Tu den han: hop 0-2 nhan dien (xen ke Trung→Viet / Viet→Trung), hop 3+ nho lai (go chu / nghe → chu Han)
+      // 1) Tu den han: uu tien NHO LAI (go chu / nghe → chu Han) tu hop 1 (2026-12-24, giong On tap ngat quang);
+      //    lan dau gap (hop 0) nhan dien (xen ke Trung→Viet / Viet→Trung); cap nho HSK 1 / YCT giu nhan dien toi hop 2
       var nNho = 0, nNhan = 0;
       dueKeys.filter(function (k) { return all[k] && all[k].vn; }).forEach(function (zh) {
         var e = all[zh], kind;
-        if ((e.box || 0) >= 3) kind = nNho++ % 2 === 0 ? 'go' : 'nghe';
+        if ((e.box || 0) >= (laHsk1(lvCua(e.url)) ? 3 : 1)) kind = nNho++ % 2 === 0 ? 'go' : 'nghe';
         else kind = nNhan++ % 2 === 0 ? 'zv' : 'vz';
         if (kind !== 'go' && pool.length < 4) kind = 'go';
         themMuc(items, 'srs', { t: 'tu', zh: zh, kind: kind }, lvCua(e.url));
@@ -638,7 +640,18 @@
         '<div class="ohn-card-act"><button type="button" class="ohn-go" data-ohn="go">' + (dangLam ? 'Làm tiếp' : 'Bắt đầu') + ' →</button>' +
           '<span class="ohn-hint">Xong cả kế hoạch: ' + (auth() ? '<b>+5 ⭐</b>' : 'đăng nhập để nhận <b>+5 ⭐</b>') + ' rồi ra Sân chơi chữ Hán / Nông trại</span></div>';
     }
-    box.innerHTML = '<div class="ohn-card-in">' + html + htmlCap() + '</div>';
+    box.innerHTML = '<div class="ohn-card-in">' + html + htmlDuBao() + htmlCap() + '</div>';
+  }
+  // Du bao lich on (chong don on): "Ngày mai: N từ · khoảng M phút" + tam dung tu moi + loi vao Tu kho / On nhanh
+  function htmlDuBao() {
+    if (!A().srsDuBao || !A().srsStats) return '';
+    var st = A().srsStats();
+    if (st.total < 4) return '';
+    var mai = A().srsDuBao(1), nut = [];
+    if (st.due > A().SRS_NHANH) nut.push('<button type="button" class="ohn-link" data-ohn-on="nhanh">⚡ Ôn nhanh 3–5 phút</button>');
+    if (st.kho) nut.push('<button type="button" class="ohn-link" data-ohn-on="kho">🧱 Từ khó (' + st.kho + ')</button>');
+    return '<div class="ohn-dubao"><span>📅 Ngày mai: ' + (mai.tu ? '<b>' + mai.tu + ' từ</b> · khoảng ' + mai.phut + ' phút' : 'chưa có từ đến hạn') + '</span>' +
+      (st.dung ? '<span class="ohn-dubao-dung">⏸ Nhiều từ đến hạn — tạm dừng thêm từ mới</span>' : '') + nut.join('') + '</div>';
   }
   // Dong nho cuoi the: cap ma ke hoach dang lay bai + nut doi (hoc sinh to mo xem cap khac van on dung cap minh)
   function htmlCap() {
@@ -688,6 +701,8 @@
   }
 
   document.addEventListener('click', function (e) {
+    var on = e.target.closest && e.target.closest('[data-ohn-on]');
+    if (on && on.closest('#ohnCard') && A().moOnTap) { A().moOnTap(on.getAttribute('data-ohn-on')); return; }
     var t = e.target.closest && e.target.closest('[data-ohn]');
     if (t && t.closest('#ohnCard')) {
       var hd = t.getAttribute('data-ohn');

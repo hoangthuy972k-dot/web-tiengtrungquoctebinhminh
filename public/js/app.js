@@ -1432,7 +1432,7 @@
   // Hai muc gap o cuoi trang chu (Thong ke / Bang vang): nho hoc sinh da mo hay dong
   function initHomeFolds() {
     var saved = readJSON('hyv_home_folds', {});
-    ['statsFold', 'boardsFold'].forEach(function (id) {
+    ['statsFold', 'boardsFold', 'hskMapFold'].forEach(function (id) {
       var el = $('#' + id);
       if (!el) return;
       if (typeof saved[id] === 'boolean') el.open = saved[id];
@@ -1474,8 +1474,8 @@
 
     var srs = srsStats();
     var reviewItem = srs.total >= 4
-      ? { key: 'review', ico: 'review', title: srs.due ? 'Ôn ' + Math.min(srs.due, 15) + ' từ đến hạn hôm nay' : 'Ôn nhanh 10 từ', time: '3 phút',
-          sub: srs.due ? 'Ôn đúng lúc sắp quên để nhớ lâu · ' + srs.known + '/' + srs.total + ' từ đã thuộc' : 'Hôm nay không có từ đến hạn · ' + srs.known + '/' + srs.total + ' từ đã thuộc' }
+      ? { key: 'review', ico: 'review', title: srs.due > SRS_NHANH ? 'Ôn nhanh 3–5 phút · ' + SRS_NHANH + ' từ gấp nhất' : srs.due ? 'Ôn ' + srs.due + ' từ đến hạn hôm nay' : 'Luyện tự do 10 từ', time: srs.due > SRS_NHANH ? '3–5 phút' : '3 phút',
+          sub: srs.due > SRS_NHANH ? 'Hôm nay có ' + srs.due + ' từ đến hạn — không cần ôn hết một lần' : srs.due ? 'Ôn đúng lúc sắp quên để nhớ lâu · ' + srs.known + '/' + srs.total + ' từ đã thuộc' : 'Hôm nay không có từ đến hạn · ' + srs.known + '/' + srs.total + ' từ đã thuộc' }
       : { key: 'review', ico: 'review', title: 'Ôn 10 từ cũ', time: '2 phút',
           sub: last ? 'Từ vựng ' + levelName + ' em đã học' : 'Học bài đầu tiên trước, rồi ôn từ ở đây' };
     var items = [
@@ -1574,16 +1574,101 @@
   var SRS_INTERVALS = [1, 1, 2, 4, 7, 15, 30]; // theo hop 0..6 (ngay)
   var SRS_SESSION = 10;
 
+  /* ---- Chong don on (2026-12-24, bao cao "Thiet ke giu chan" muc 2) ----
+     · Tu MOI (hop 0, chua on lan nao) vao lich toi da SRS_MOI_NGAY tu / ngay: du thi xep hang sang ngay sau
+       (ghi san ngay den han khi vao lich — srsXepNgayMoi; tu sai o bai / tro choi da o hop 1 nen khong tinh).
+     · So tu cu den han > SRS_NGUONG_DUNG: tam dung tu moi (srsCanBang day tu moi den han sang cac ngay sau).
+     · Phien mac dinh = "On nhanh 3–5 phut": SRS_NHANH tu gap nhat (qua han lau, hay sai, hop thap) chu khong bat on het.
+     · e.sai = so lan sai (toi da 1 lan/ngay, e.sn = ngay sai cuoi, chi tren may); sai >= SRS_KHO va chua thuoc = "Tu kho".
+     · e.n = so lan da on (dong bo) -> "chu da on" (Ban do HSK, chi tang). Tu cu chua co n: tam tinh = hop. */
+  var SRS_MOI_NGAY = 8;
+  var SRS_NGUONG_DUNG = 60;
+  var SRS_NHANH = 15;
+  var SRS_KHO = 5;
+  var SRS_GIAY_TU = 15; // uoc luong giay cho 1 the tu (du bao "khoang M phut")
+  var SRS_NHO = { hsk1: 1, hsk1v3: 1, yct: 1 }; // cap nho: hop 0-2 van chon dap an, hop 3+ moi go / nghe
+
   function srsAll() { return readJSON(SRS_KEY, {}); }
   function srsDayAfter(n) { return dateKey(new Date(Date.now() + n * 86400000)); }
 
+  // So tu moi (hop 0) da xep vao tung ngay den han
+  function srsDemMoiTheoNgay(all) {
+    var m = {};
+    Object.keys(all).forEach(function (k) { var e = all[k]; if (e && !(e.box || 0) && e.due) m[e.due] = (m[e.due] || 0) + 1; });
+    return m;
+  }
+  // Ngay som nhat (tu `tu` ngay nua) con cho cho 1 tu moi
+  function srsXepNgayMoi(dem, tu) {
+    for (var i = tu; i < 400; i++) {
+      var d = srsDayAfter(i);
+      if ((dem[d] || 0) < SRS_MOI_NGAY) { dem[d] = (dem[d] || 0) + 1; return d; }
+    }
+    return srsDayAfter(tu);
+  }
+  function srsLaKho(e) { return !!e && (e.sai || 0) >= SRS_KHO && (e.box || 0) < 4; }
+  function srsTuKho(all) {
+    all = all || srsAll();
+    return Object.keys(all).filter(function (k) { return srsLaKho(all[k]); })
+      .sort(function (a, b) { return (all[b].sai || 0) - (all[a].sai || 0) || (all[a].box || 0) - (all[b].box || 0); });
+  }
+  // Ghi 1 lan tra loi vao the (khong ghi file): dem lan on, lan sai (1 lan/ngay)
+  function srsDemLan(e, ok, today) {
+    e.n = (e.n != null ? e.n : (e.box || 0)) + 1;
+    if (!ok && e.sn !== today) { e.sai = (e.sai || 0) + 1; e.sn = today; }
+  }
+
+  // Can bang lich moi ngay (goi tu srsStats / truoc phien on): giu toi da SRS_MOI_NGAY tu moi den han hom nay
+  // (0 tu neu dang qua tai), con lai day sang ngay sau. Doi ngay thi at + 1 ms de may chu nhan ban moi
+  // ma van thua moi lan on that o may khac (at = luc on, lon hon nhieu).
+  // Tra ve { dung: dang tam dung tu moi, cu: so tu cu den han, cho: so tu moi xep hang sau ngay mai }
+  function srsCanBang() {
+    var today = dateKey(new Date()), mai = srsDayAfter(1), all = srsAll(), keys = Object.keys(all);
+    var cu = 0, moi = [], cho = 0;
+    keys.forEach(function (k) {
+      var e = all[k];
+      if (!e || !e.due) return;
+      if (e.due > today) { if (!(e.box || 0) && e.due > mai) cho++; return; }
+      if (e.box || 0) cu++; else moi.push(k);
+    });
+    var dung = cu > SRS_NGUONG_DUNG, giu = dung ? 0 : SRS_MOI_NGAY;
+    if (moi.length > giu) {
+      var soTu = window.SoTu ? window.SoTu.co : function () { return false; };
+      moi.sort(function (a, b) {
+        return (soTu(b) ? 1 : 0) - (soTu(a) ? 1 : 0) || (all[a].due < all[b].due ? -1 : all[a].due > all[b].due ? 1 : (all[a].at || 0) - (all[b].at || 0));
+      });
+      var dem = srsDemMoiTheoNgay(all);
+      moi.slice(giu).forEach(function (k) {
+        var e = all[k];
+        dem[e.due] = (dem[e.due] || 1) - 1;
+        e.due = srsXepNgayMoi(dem, 1);
+        e.at = (e.at || 0) + 1;
+        if (e.due > mai) cho++;
+      });
+      writeJSON(SRS_KEY, all);
+      syncProgressToServer();
+    }
+    return { dung: dung, cu: cu, cho: cho };
+  }
+
+  // Du bao: so tu den han (toi ngay +n) va so phut uoc luong
+  function srsDuBao(n) {
+    var all = srsAll(), d = srsDayAfter(n);
+    var so = Object.keys(all).filter(function (k) { return all[k] && all[k].due <= d; }).length;
+    return { tu: so, phut: so ? Math.max(1, Math.round(so * SRS_GIAY_TU / 60)) : 0 };
+  }
+
   function srsEnroll(lesson, vocab) {
     if (!lesson || !vocab || !vocab.length) return;
-    var all = srsAll(), changed = false;
+    var all = srsAll(), changed = false, dem = null;
     vocab.forEach(function (v) {
       if (!v.zh || v.zh.length > 12) return;
       var e = all[v.zh];
-      if (!e) { all[v.zh] = { url: lesson.fullPageUrl, box: 0, due: srsDayAfter(1), at: Date.now(), py: v.py, vn: v.vn, hv: v.hv || '' }; changed = true; }
+      if (!e) {
+        // tu moi xep hang: moi ngay toi da SRS_MOI_NGAY tu bat dau on
+        if (!dem) dem = srsDemMoiTheoNgay(all);
+        all[v.zh] = { url: lesson.fullPageUrl, box: 0, due: srsXepNgayMoi(dem, 1), at: Date.now(), py: v.py, vn: v.vn, hv: v.hv || '' };
+        changed = true;
+      }
       else if (!e.vn) { e.py = v.py; e.vn = v.vn; e.hv = v.hv || ''; changed = true; }
     });
     if (changed) { writeJSON(SRS_KEY, all); syncProgressToServer(); if (!$('#home').hidden) renderTaskCard(); }
@@ -1596,6 +1681,7 @@
     var all = srsAll(), e = all[zh];
     if (!e) return;
     if (!ok && window.CauSai && window.CauSai.tuSai) window.CauSai.tuSai(zh); // bao cao giao vien "Câu lớp hay sai"
+    srsDemLan(e, ok, dateKey(new Date()));
     e.box = ok ? Math.min(6, (e.box || 0) + 1) : 1;
     e.due = srsDayAfter(SRS_INTERVALS[e.box]);
     e.at = Date.now();
@@ -1607,7 +1693,7 @@
   /* Tin hieu tu cac phan hoc khac (flashcard, quiz tu vung, on tap bai, game trong bai):
      - sai -> rot hop y nhu trong phien on (srsAnswer(zh, false));
      - dung -> moi tu chi duoc len 1 hop moi ngay, va chi len toi hop SRS_SIGNAL_MAX_BOX:
-       muon vao "da thuoc" (hop 4+) phai qua phien on, noi tu hop 3 tro len la cau nho lai
+       muon vao "da thuoc" (hop 4+) phai qua phien on, noi tu hop 1 tro len la cau nho lai (cap nho: hop 3+)
        (go chu/pinyin hoac nghe chon nghia) chu khong phai nhan dien 4 lua chon.
      Bo qua khi dang dung lai bai lam do (rsQuiet) de khong cham diem 2 lan. */
   var SRS_SIGNAL_MAX_BOX = 3;
@@ -1621,6 +1707,7 @@
       if (window.CauSai && window.CauSai.tuSai) window.CauSai.tuSai(key); // bao cao giao vien "Câu lớp hay sai"
       // Sai trong bai tap / tro choi (ngoai buoi on): chi lui 1 hop, hen on lai ngay mai.
       // Bam "Chua nho" o the lat va sai o bai kiem tra cuoi bai van ve hop dau (srsAnswer).
+      srsDemLan(e, false, today);
       e.box = Math.max(1, (e.box || 0) - 1);
       e.due = srsDayAfter(SRS_INTERVALS[e.box]);
       e.at = Date.now();
@@ -1630,6 +1717,7 @@
       return;
     }
     if (e.up === today || (e.box || 0) >= SRS_SIGNAL_MAX_BOX) return;
+    srsDemLan(e, true, today);
     e.box = (e.box || 0) + 1;
     e.due = srsDayAfter(SRS_INTERVALS[e.box]);
     e.at = Date.now();
@@ -1655,15 +1743,21 @@
   }
 
   function srsStats() {
+    var cb = srsCanBang(); // tu moi qua tran / dang qua tai -> xep sang ngay sau truoc khi dem
     var all = srsAll(), today = dateKey(new Date());
     var keys = Object.keys(all);
     var due = keys.filter(function (k) { return all[k].due <= today; });
-    return { total: keys.length, due: due.length, known: keys.filter(function (k) { return all[k].box >= 4; }).length };
+    return { total: keys.length, due: due.length, known: keys.filter(function (k) { return all[k].box >= 4; }).length,
+      kho: keys.filter(function (k) { return srsLaKho(all[k]); }).length, dung: cb.dung, cho: cb.cho };
   }
 
   function srsForSync() {
     var all = srsAll(), out = {};
-    Object.keys(all).forEach(function (k) { var e = all[k]; out[k] = { url: e.url, box: e.box, due: e.due, at: e.at }; });
+    Object.keys(all).forEach(function (k) {
+      var e = all[k], o = out[k] = { url: e.url, box: e.box, due: e.due, at: e.at };
+      if (e.sai) o.sai = e.sai;
+      if (e.n) o.n = e.n;
+    });
     return out;
   }
 
@@ -1673,7 +1767,11 @@
     Object.keys(remote).forEach(function (k) {
       var r = remote[k], l = all[k];
       if (!l || (l.at || 0) < (r.at || 0)) {
-        all[k] = { url: r.url, box: r.box, due: r.due, at: r.at, py: l && l.py, vn: l && l.vn, hv: l && l.hv, up: l && l.up };
+        all[k] = { url: r.url, box: r.box, due: r.due, at: r.at, py: l && l.py, vn: l && l.vn, hv: l && l.hv, up: l && l.up, sn: l && l.sn };
+        // so lan sai / so lan on: lay so lon nhat (khong bao gio giam)
+        var sai = Math.max((l && l.sai) || 0, r.sai || 0), n = Math.max((l && l.n) || 0, r.n || 0);
+        if (sai) all[k].sai = sai;
+        if (n) all[k].n = n;
         changed = true;
       }
     });
@@ -1811,31 +1909,123 @@
   }
 
   var srsState = null;
-  function showSrsPractice() {
+  // Luyen tu do: tu em hay quen (hay sai, hop thap, den han), tranh tu vua on hom nay. Tu den han van cham bang srsAnswer.
+  // Khong lay tu moi dang xep hang (hop 0) tru khi khong con tu nao khac — de tran tu moi / ngay van giu.
+  function srsTuDo(keys, all, today, pick, n) {
+    var co = {};
+    pick.forEach(function (k) { co[k] = 1; });
+    var ds = keys.filter(function (k) { return !co[k] && (all[k].box || 0) > 0; });
+    if (!ds.length && !pick.length) ds = keys.filter(function (k) { return !co[k]; });
+    ds.map(function (k) { var e = all[k]; return { k: k, d: (e.sai || 0) * 2 + (6 - (e.box || 0)) + (e.up === today ? -4 : 0) + (e.due <= today ? 2 : 0) + Math.random() * 3 }; })
+      .sort(function (a, b) { return b.d - a.d; })
+      .slice(0, Math.max(0, n - pick.length)).forEach(function (x) { pick.push(x.k); });
+    return pick;
+  }
+
+  // Tu kho: cau vi du cua chinh bai hoc (vocabData.exList / ex_zh, thieu thi cau hoi thoai co tu do) -> { zh: { zh, vn } }
+  function srsNapCau(keys) {
+    var all = srsAll(), theoBai = {}, ra = {};
+    keys.forEach(function (k) { var u = all[k] && all[k].url; if (u) (theoBai[u] = theoBai[u] || []).push(k); });
+    return Promise.all(Object.keys(theoBai).map(function (u) {
+      var info = lessonByUrl(u);
+      if (!info) return null;
+      return loadLessonRawData(info.lesson).then(function (d) {
+        theoBai[u].forEach(function (zh) {
+          var ds = [];
+          (d.vocabData || []).forEach(function (v) {
+            if (!v || String(v.zh || '').trim() !== zh) return;
+            (v.exList || []).concat(v.ex_zh ? [{ zh: v.ex_zh, vn: v.ex_vn }] : []).forEach(function (x) {
+              if (x && x.zh && x.zh.indexOf(zh) >= 0 && !ds.some(function (y) { return y.zh === x.zh; })) ds.push({ zh: String(x.zh), vn: String(x.vn || '') });
+            });
+          });
+          if (!ds.length) {
+            (d.dialogData || []).forEach(function (h) {
+              ((h && h.lines) || []).forEach(function (l) { if (l && l.zh && l.zh.indexOf(zh) >= 0 && l.zh.length <= 40) ds.push({ zh: String(l.zh), vn: String(l.vn || '') }); });
+            });
+          }
+          if (ds.length) ra[zh] = ds[Math.floor(Math.random() * ds.length)];
+        });
+      }).catch(function () { /* bo qua bai loi */ });
+    })).then(function () { return ra; });
+  }
+
+  // Dong du bao + cac nut doi che do tren dau man On tap ngat quang
+  function srsVeDuBao(che, x) {
+    var box = document.getElementById('srsDuBao');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'srsDuBao';
+      box.className = 'srs-db';
+      var c = $('#srsContent');
+      c.parentNode.insertBefore(box, c);
+    }
+    box.hidden = false;
+    var mai = srsDuBao(1);
+    var dau = che === 'kho'
+      ? '🧱 <b>Luyện Từ khó</b> · ' + x.phien + ' từ em sai từ ' + SRS_KHO + ' lần trở lên — nghe câu rồi điền từ, nghe rồi viết lại'
+      : che === 'tudo'
+        ? (x.due ? '🔓 <b>Luyện tự do</b> · ' + x.phien + ' từ em hay quên' : '🎉 <b>Hôm nay em đã ôn hết từ đến hạn.</b> Luyện tự do ' + x.phien + ' từ em hay quên, lịch ôn vẫn giữ nguyên')
+        : '⚡ <b>Ôn nhanh 3–5 phút</b> · ' + x.phien + ' từ gấp nhất' + (x.due > x.phien ? ' <span class="srs-db-phu">(hôm nay có ' + x.due + ' từ đến hạn — không cần ôn hết một lần)</span>' : '');
+    var nut = '';
+    if (che !== 'nhanh' && x.due) nut += '<button type="button" class="srs-db-nut is-chinh" data-srs-che="nhanh">⚡ Ôn nhanh 3–5 phút</button>';
+    if (che !== 'kho' && x.kho) nut += '<button type="button" class="srs-db-nut is-kho" data-srs-che="kho">🧱 Từ khó (' + x.kho + ')</button>';
+    if (che !== 'tudo') nut += '<button type="button" class="srs-db-nut" data-srs-che="tudo">🔓 Luyện tự do</button>';
+    box.innerHTML = '<p class="srs-db-dau">' + dau + '</p>' +
+      '<p class="srs-db-mai">📅 Ngày mai: ' + (mai.tu ? '<b>' + mai.tu + ' từ</b> · khoảng ' + mai.phut + ' phút' : 'chưa có từ đến hạn') + '</p>' +
+      (x.cb.dung ? '<p class="srs-db-note is-dung">⏸ Có ' + x.cb.cu + ' từ cũ đến hạn nên tạm dừng thêm từ mới — mỗi ngày ôn một lượt ngắn là đủ, từ mới sẽ tự quay lại.</p>'
+        : x.cb.cho ? '<p class="srs-db-note">📥 ' + x.cb.cho + ' từ mới đang xếp hàng — mỗi ngày chỉ thêm tối đa ' + SRS_MOI_NGAY + ' từ mới để lịch ôn không bị dồn.</p>' : '') +
+      (nut ? '<div class="srs-db-nuts">' + nut + '</div>' : '');
+    box.onclick = function (e) {
+      var b = e.target.closest('[data-srs-che]');
+      if (b) showSrsPractice(b.getAttribute('data-srs-che'));
+    };
+  }
+
+  // che: 'nhanh' = On nhanh 3–5 phut (tu den han gap nhat, mac dinh khi co tu den han) · 'tudo' = luyen tu do
+  // (khong con tu den han) · 'kho' = Tu kho. Tu DEN HAN cham bang srsAnswer (doi lich), tu khac bang srsSignal (nhe).
+  function showSrsPractice(che) {
+    if (typeof che !== 'string') che = '';
     $all('#main > .dash-section').forEach(function (s) { s.hidden = s.id !== 'srsPractice'; });
     var wrap = $('#srsContent');
     wrap.innerHTML = '<p style="color:var(--color-gray-500);">Đang chuẩn bị từ cần ôn…</p>';
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    var cb = srsCanBang();
     var all = srsAll(), today = dateKey(new Date());
     var tatCaKeys = Object.keys(all);
     var baiCo = srsBaiCo(all), chon = srsChonHieuLuc(baiCo);
     srsVeChon(baiCo, chon);
     // chi lay tu cua cac bai da chon (tu cu khong ghi bai chi on khi chon tat ca)
     var keys = chon.map ? tatCaKeys.filter(function (k) { return all[k] && chon.map[all[k].url]; }) : tatCaKeys;
-    // Tu den han truoc (cu nhat, hop thap nhat), thieu thi bu tu hop thap nhat cho du 10
-    // Tu em tu danh dau trong So tu duoc on truoc
+    var trong = {};
+    keys.forEach(function (k) { trong[k] = 1; });
+    // Do gap: qua han lau + hay sai + hop thap + tu em danh dau trong So tu; tu moi (hop 0) xep sau tu cu
     var soTu = window.SoTu ? window.SoTu.co : function () { return false; };
-    var due = keys.filter(function (k) { return all[k].due <= today; })
-      .sort(function (a, b) { return (soTu(b) ? 1 : 0) - (soTu(a) ? 1 : 0) || (all[a].due < all[b].due ? -1 : all[a].due > all[b].due ? 1 : all[a].box - all[b].box); });
-    var pick = due.slice(0, 15);
-    if (pick.length < SRS_SESSION) {
-      keys.filter(function (k) { return pick.indexOf(k) === -1; })
-        .sort(function (a, b) { return all[a].box - all[b].box || (all[a].due < all[b].due ? -1 : 1); })
-        .slice(0, SRS_SESSION - pick.length).forEach(function (k) { pick.push(k); });
+    var msNay = Date.parse(today);
+    function doGap(k) {
+      var e = all[k], tre = Math.max(0, (msNay - Date.parse(e.due)) / 864e5) || 0;
+      return tre + (e.sai || 0) * 1.5 + (6 - (e.box || 0)) * 0.5 + (soTu(k) ? 3 : 0) - ((e.box || 0) ? 0 : 2);
     }
-    Promise.all([srsFillDetails(tatCaKeys), srgPickCards(chon.map).catch(function () { return []; })]).then(function (res) {
-      var a = srsAll();
-      var items = shuffle(pick.filter(function (k) { return a[k] && a[k].vn; })).map(function (k) { return { zh: k }; });
+    var due = keys.filter(function (k) { return all[k].due <= today; }).sort(function (a, b) { return doGap(b) - doGap(a); });
+    var kho = srsTuKho(all).filter(function (k) { return trong[k]; });
+    if (che === 'kho' && !kho.length) che = '';
+    if (che === 'nhanh' && !due.length) che = '';
+    if (!che) che = due.length ? 'nhanh' : 'tudo';
+    var pick;
+    if (che === 'kho') pick = kho.slice(0, SRS_SESSION);
+    else if (che === 'nhanh') {
+      pick = due.slice(0, SRS_NHANH);
+      if (pick.length < 6) srsTuDo(keys, all, today, pick, SRS_SESSION); // it tu den han: bu tu luyen tu do
+    } else pick = srsTuDo(keys, all, today, [], SRS_SESSION);
+    var denHan = {};
+    pick.forEach(function (k) { if (all[k].due <= today) denHan[k] = 1; });
+    srsVeDuBao(che, { phien: pick.length, due: due.length, kho: kho.length, cb: cb });
+    Promise.all([
+      srsFillDetails(tatCaKeys),
+      che === 'nhanh' ? srgPickCards(chon.map).catch(function () { return []; }) : Promise.resolve([]),
+      che === 'kho' ? srsNapCau(pick).catch(function () { return {}; }) : Promise.resolve({})
+    ]).then(function (res) {
+      var a = srsAll(), cau = res[2] || {};
+      var items = shuffle(pick.filter(function (k) { return a[k] && a[k].vn; })).map(function (k) { return { zh: k, kho: che === 'kho', cau: cau[k] || null }; });
       // dap an nhieu: lay tu cung cap voi cac bai da chon (de du 4 lua chon ca khi chi chon 1 bai it tu);
       // khong du 4 tu cung cap thi lay ca kho tu
       var pool = tatCaKeys.filter(function (k) { return a[k] && a[k].vn; });
@@ -1857,7 +2047,8 @@
       gcards.forEach(function (c, i) {
         items.splice(Math.floor((i + 1) * nWords / (gcards.length + 1)) + i + 1, 0, { g: c });
       });
-      srsState = { items: items, baseLen: items.length, pool: pool, pos: 0, score: 0, dueCount: Math.min(due.length, 15), up: 0, retry: [], today: today, recallN: 0, gram: gcards.length, gramOk: 0 };
+      srsState = { items: items, baseLen: items.length, pool: pool, pos: 0, score: 0, dueCount: Math.min(due.length, SRS_NHANH), up: 0, retry: [], today: today,
+        recallN: 0, gram: gcards.length, gramOk: 0, che: che, denHan: denHan };
       srsRender();
     });
   }
@@ -1888,10 +2079,11 @@
 
   // Dung neu go dung chu Han, hoac dung pinyin (khong dau, dau thanh, hay so thanh deu duoc;
   // da go thanh dieu thi thanh phai dung). Chap nhan ca tu khac co CUNG nghia trong lich on.
-  function srsRecallMatch(input, zh) {
+  // chiTuNay: chi nhan dung tu nay (nghe chep — tu khac cung nghia nhung khac am thi khong tinh)
+  function srsRecallMatch(input, zh, chiTuNay) {
     var a = srsAll(), w = a[zh];
     var cands = [zh];
-    if (w && w.vn) Object.keys(a).forEach(function (k) { if (k !== zh && a[k].vn === w.vn) cands.push(k); });
+    if (w && w.vn && !chiTuNay) Object.keys(a).forEach(function (k) { if (k !== zh && a[k].vn === w.vn) cands.push(k); });
     var raw = String(input == null ? '' : input).trim();
     if (!raw) return false;
     if (/[\u3400-\u9fff]/.test(raw)) {
@@ -2024,10 +2216,11 @@
     if (typeof sfxQueue === 'function') sfxQueue(ok ? 'correct' : 'wrong');
     if (isRetry) return;
     var before = w.box || 0;
-    srsAnswer(zh, ok);
+    // tu den han: doi lich that; luyen tu do / tu kho chua den han: tin hieu nhe (srsSignal)
+    if (st.denHan && !st.denHan[zh]) srsSignal(zh, ok); else srsAnswer(zh, ok);
     if (ok) {
       st.score++;
-      if (before < 6) st.up++;
+      if (((srsAll()[zh] || {}).box || 0) > before) st.up++;
       // moi lan on dung 1 tu den han = +1 sao (khoa theo ngay den han)
       if (window.hwStarAnswer) window.hwStarAnswer('/srs|' + zh + '|' + st.today);
     } else if (st.retry.indexOf(zh) === -1) { st.retry.push(zh); st.items.push({ zh: zh }); }
@@ -2066,13 +2259,17 @@
     var zh = it.zh, w = a[zh];
     if (!w || !w.vn) { st.pos++; srsRender(); return; }
     var box = w.box || 0;
-    // Hop 0-2: nhan dien 4 lua chon nhu cu. Hop 3+ (luot dau): cau NHO LAI, xen ke
-    // go chu Han/pinyin va nghe (khong thay chu) roi chon nghia.
+    // Uu tien NHO LAI (2026-12-24, muc 11): lan dau gap (hop 0) va luot lam lai cau sai = chon 4 dap an;
+    // tu hop 1 tro len = go chu Han/pinyin xen ke nghe (khong thay chu) roi chon nghia.
+    // Cap nho (HSK 1, YCT): giu chon dap an toi hop 2 nhu cu. Tu kho: nghe cau dien tu / nghe chep.
     if (!it.kind) {
-      if (!isRetry && box >= 3) it.kind = (st.recallN++ % 2 === 0 || !window.speechSynthesis || (window.DocZh && DocZh.coTheNghe && !DocZh.coTheNghe())) ? 'type' : 'audio';
+      var coNghe = !!window.speechSynthesis && !(window.DocZh && DocZh.coTheNghe && !DocZh.coTheNghe());
+      var lvW = w.url ? (lessonByUrl(w.url) || {}).levelId : '';
+      if (it.kho && !isRetry) it.kind = it.cau && coNghe ? 'cau' : coNghe ? 'chep' : 'type';
+      else if (!isRetry && box >= (SRS_NHO[lvW] ? 3 : 1)) it.kind = (st.recallN++ % 2 === 0 || !coNghe) ? 'type' : 'audio';
       else it.kind = 'pick';
     }
-    if (it.kind === 'type') { srsRenderType(zh, w, isRetry); return; }
+    if (it.kind === 'type' || it.kind === 'cau' || it.kind === 'chep') { srsRenderType(zh, w, isRetry, it); return; }
     var audio = it.kind === 'audio';
     var reverse = !audio && st.pos % 2 === 1; // xen ke: Trung → Viet, Viet → Trung
     var opts = shuffle([zh].concat(srsDistractors(st, a, zh, audio)));
@@ -2110,12 +2307,30 @@
     });
   }
 
-  function srsRenderType(zh, w, isRetry) {
+  // Cau go: 'type' = nghia -> go chu Han/pinyin; 'cau' (Tu kho) = nghe cau vi du cua bai, go tu con thieu;
+  // 'chep' (Tu kho) = nghe tu roi go lai (khong thay nghia, bam "Xem nghĩa" neu can)
+  function srsRenderType(zh, w, isRetry, it) {
     var st = srsState, wrap = $('#srsContent');
-    wrap.innerHTML = srsHeadHtml(st, 'Hộp nhớ ' + (w.box || 0) + '/6') +
-      '<div class="vp-quiz-card"><div class="vp-quiz-prompt">' +
-        '<div class="srs-recall-tag">Nhớ lại</div>' +
-        '<div class="fq-q">Gõ chữ Hán hoặc pinyin của từ: <b>' + w.vn + '</b></div>' +
+    var kieu = (it && it.kind) || 'type', cau = it && it.cau, nghe = kieu === 'type' ? '' : kieu === 'cau' ? cau.zh : zh;
+    var prompt;
+    if (kieu === 'cau') {
+      var trong = rsEsc(cau.zh).split(rsEsc(zh)).join('<span class="srs-o-trong" aria-label="chỗ trống">＿＿</span>');
+      prompt = '<div class="srs-recall-tag is-kho">Từ khó · Nghe câu, điền từ</div>' +
+        '<button type="button" class="vp-quiz-play-btn" data-speak="' + rsEsc(cau.zh) + '">' + uiIcon('loa') + 'Nghe câu</button>' +
+        '<div class="srs-cau hanzi" lang="zh">' + trong + '</div>' +
+        (cau.vn ? '<div class="srs-cau-vn">' + rsEsc(cau.vn) + '</div>' : '') +
+        '<div class="fq-q">Gõ từ còn thiếu</div>';
+    } else if (kieu === 'chep') {
+      prompt = '<div class="srs-recall-tag is-kho">Từ khó · Nghe và viết lại</div>' +
+        '<button type="button" class="vp-quiz-play-btn" data-speak="' + rsEsc(zh) + '">' + uiIcon('loa') + 'Nghe lại</button>' +
+        '<div class="fq-q">Gõ lại từ em vừa nghe</div>' +
+        '<button type="button" class="srs-goi-y" id="srsGoiY">Xem nghĩa</button><div class="srs-goi-y-nd" id="srsGoiYNd" hidden>' + w.vn + '</div>';
+    } else {
+      prompt = '<div class="srs-recall-tag">Nhớ lại</div>' +
+        '<div class="fq-q">Gõ chữ Hán hoặc pinyin của từ: <b>' + w.vn + '</b></div>';
+    }
+    wrap.innerHTML = srsHeadHtml(st, (it && it.kho ? 'Sai ' + (w.sai || 0) + ' lần · ' : '') + 'Hộp nhớ ' + (w.box || 0) + '/6') +
+      '<div class="vp-quiz-card"><div class="vp-quiz-prompt">' + prompt +
         '<div class="srs-type-hint">Pinyin gõ không dấu, có dấu hay số thanh (vd: ma1) đều được</div>' +
       '</div>' +
       '<form class="srs-type" id="srsTypeForm" autocomplete="off">' +
@@ -2130,17 +2345,22 @@
     function finish(val) {
       if (done) return;
       done = true;
-      var ok = val !== null && srsRecallMatch(val, zh);
+      var ok = val !== null && srsRecallMatch(val, zh, kieu === 'chep');
       input.disabled = true;
       $all('button', form).forEach(function (b) { b.disabled = true; });
       input.classList.add(ok ? 'is-correct' : 'is-wrong');
       $('#srsFb').innerHTML = (ok ? '✓ Đúng rồi! ' :
-        '✗ ' + (val ? 'Chưa đúng (bạn gõ: <span class="hanzi">' + rsEsc(val) + '</span>). ' : '') + 'Đáp án: ') + srsInfoHtml(zh, w);
+        '✗ ' + (val ? 'Chưa đúng (bạn gõ: <span class="hanzi">' + rsEsc(val) + '</span>). ' : '') + 'Đáp án: ') + srsInfoHtml(zh, w) +
+        (kieu === 'cau' ? '<div class="srs-cau-day hanzi" lang="zh">' + rsEsc(cau.zh) + '</div>' : '');
       srsRecordWord(zh, w, ok, isRetry);
-      vpSpeak(zh);
-      if (ok) srsNext(1200);
+      vpSpeak(kieu === 'cau' ? cau.zh : zh);
+      if (ok) srsNext(kieu === 'cau' ? 2200 : 1200);
       else srsContinueBtn();
     }
+    $all('[data-speak]', wrap).forEach(function (b) { b.addEventListener('click', function () { vpSpeak(b.getAttribute('data-speak')); }); });
+    var goiY = $('#srsGoiY');
+    if (goiY) goiY.addEventListener('click', function () { $('#srsGoiYNd').hidden = false; goiY.hidden = true; });
+    if (nghe) setTimeout(function () { vpSpeak(nghe); }, 250);
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var v = input.value.trim();
@@ -2190,9 +2410,11 @@
     markStudyDay(); // xong 1 luot on tap = 1 ngay hoc
     henKiemHuyHieu(); // co the vua du "Thuoc 50 tu"
     taskMark('review');
-    var s = srsStats();
-    var tomorrow = srsDayAfter(1), a = srsAll();
-    var dueTomorrow = Object.keys(a).filter(function (k) { return a[k].due <= tomorrow; }).length;
+    var s = srsStats(), mai = srsDuBao(1), dueTomorrow = mai.tu;
+    // On tiep / Tu kho: khong bat on het 1 lan, em chon lam them 1 luot ngan
+    var tiep = (st.che === 'nhanh' && s.due ? '<button type="button" class="btn btn-outline" data-srs-tiep="nhanh">Ôn thêm 1 lượt ngắn (còn ' + s.due + ' từ đến hạn)</button>' : '') +
+      (st.che !== 'kho' && s.kho ? '<button type="button" class="btn btn-outline" data-srs-tiep="kho">🧱 Luyện Từ khó (' + s.kho + ')</button>' : '') +
+      (!s.due && st.che !== 'nhanh' ? '<button type="button" class="btn btn-outline" data-srs-tiep="tudo">Luyện tự do thêm 1 lượt</button>' : '');
     wrap.innerHTML =
       '<div class="fq-result">' +
         '<div class="fq-score">' + st.score + '<span>/' + st.baseLen + '</span></div>' +
@@ -2203,10 +2425,13 @@
       '<div class="srs-summary">' +
         '<div><b>' + s.total + '</b><span>từ trong lịch ôn</span></div>' +
         '<div><b>' + s.known + '</b><span>từ đã thuộc (hộp 4+)</span></div>' +
-        '<div><b>' + dueTomorrow + '</b><span>từ cần ôn ngày mai</span></div>' +
+        '<div><b>' + dueTomorrow + '</b><span>từ cần ôn ngày mai' + (dueTomorrow ? ' · khoảng ' + mai.phut + ' phút' : '') + '</span></div>' +
       '</div>' +
-      '<div class="fq-actions"><button type="button" class="btn btn-primary" id="srsHome">Về trang chủ</button></div>';
+      '<div class="fq-actions">' + tiep + '<button type="button" class="btn btn-primary" id="srsHome">Về trang chủ</button></div>';
     $('#srsHome').addEventListener('click', function () { showDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    $all('[data-srs-tiep]', wrap).forEach(function (b) { b.addEventListener('click', function () { showSrsPractice(b.getAttribute('data-srs-tiep')); }); });
+    var db = document.getElementById('srsDuBao');
+    if (db) db.hidden = true; // ket qua da co du bao ngay mai
   }
 
   // On 10 tu cu: lay tu cua bai gan nhat va 2 bai truoc no, uu tien tu da tra loi sai
@@ -2480,6 +2705,7 @@
     renderStarLeaderboard(); // vua hoc xong quay ve: bang sao cap nhat ngay
     renderWelcome();
     loadAssignments();
+    if (window.BanDoHsk) { try { var bdh = $('#hskMapFold'); if (bdh && bdh.open) window.BanDoHsk.veThe(); else window.BanDoHsk.veTom(); } catch (e) { /* bo qua */ } }
   }
 
   function showLevelDetail(id) {
@@ -2947,6 +3173,7 @@
             (lesson.vocabCount ? '<span>📚 ' + lesson.vocabCount + ' từ mới</span>' : '') +
             (lesson.dialogueCount ? '<span>💬 ' + lesson.dialogueCount + ' hội thoại</span>' : '') +
             (lesson.grammarCount ? '<span>📐 ' + lesson.grammarCount + ' điểm ngữ pháp</span>' : '') +
+            '<span class="bdh-o" data-bdh-url="' + rsEsc(lesson.fullPageUrl) + '"></span>' + // Ban do HSK: "Em biết 92% từ" (ban-do-hsk.js)
           '</div>' +
         '</div>' +
         '<span class="lesson-card-progress' + (isDone ? ' is-done' : dangMo ? ' is-dang' : '') + '">' + (isDone ? '✓ Đã học' : dangMo ? 'Đang học' : 'Chưa học') + '</span>' +
@@ -2980,6 +3207,7 @@
         wrap.appendChild(rcard);
       });
     });
+    if (window.BanDoHsk) { try { window.BanDoHsk.ganNhan(wrap); } catch (e) { /* bo qua */ } }
   }
 
   /* ---------------- Lesson hub (danh mục dạng bài bên trong 1 bài học) ---------------- */
@@ -14036,8 +14264,18 @@
     });
     initHistoryNav();
     openLessonFromQuery();
+    moOnTuQuery();
     moVaoLopTuHash();
     window.addEventListener('hashchange', moVaoLopTuHash);
+  }
+
+  // /?on=kho (trang So tu: nut "Luyện Từ khó"), /?on=nhanh, /?on=tudo -> mo thang On tap ngat quang o che do do
+  function moOnTuQuery() {
+    var m = /[?&]on=(kho|nhanh|tudo)(?:&|$)/.exec(location.search || '');
+    if (!m) return;
+    try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* bo qua */ }
+    if (srsStats().total < 4) return;
+    setTimeout(function () { showSrsPractice(m[1]); }, 0);
   }
 
   // /#vao-lop (trang Khóa học / Thử thách cả lớp khi em chưa vào lớp): ve trang chu, cuon toi o
@@ -14253,7 +14491,8 @@
   window.HyvDangNhap = function () { openAuthModal('login'); }; // hoi-co.js: khach bam "Hoi co"
   window.HyvHomNay = {
     srsAll: srsAll, srsAnswer: srsAnswer, srsFillDetails: srsFillDetails, srsRecallMatch: srsRecallMatch,
-    srsPyParse: srsPyParse, srsStats: srsStats,
+    srsPyParse: srsPyParse, srsStats: srsStats, srsCanBang: srsCanBang, srsDuBao: srsDuBao, srsTuKho: srsTuKho, moOnTap: showSrsPractice,
+    SRS_NHANH: SRS_NHANH, SRS_MOI_NGAY: SRS_MOI_NGAY,
     srgPickCards: srgPickCards, srgAnswer: srgAnswer, srgBox: srgBox, SRG_KEY: SRG_KEY,
     loadLessonRawData: loadLessonRawData, lessonByUrl: lessonByUrl, lessonHasAnyProgress: lessonHasAnyProgress,
     getLastLesson: getLastLesson, nextLearnTarget: nextLearnTarget, capBatDau: capBatDau, baiDaHoc: baiDaHoc, getLessonScores: getLessonScores,

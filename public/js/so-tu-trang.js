@@ -120,6 +120,26 @@
   $('stLat').addEventListener('click', function () { batDauOn('lat'); });
   $('stNghe').addEventListener('click', function () { batDauOn('nghe'); });
 
+  /* ---------------- Tu kho: sai tu 5 lan tro len va chua thuoc lai (cung quy uoc srsLaKho — app.js) ---------------- */
+  function veKho() {
+    var box = $('stKho'), all = {};
+    try { all = JSON.parse(localStorage.getItem('hyv_srs') || '{}') || {}; } catch (e) { all = {}; }
+    var ds = Object.keys(all).filter(function (k) { var e = all[k]; return e && (e.sai || 0) >= 5 && (e.box || 0) < 4; })
+      .sort(function (a, b) { return (all[b].sai || 0) - (all[a].sai || 0); });
+    box.hidden = !ds.length;
+    if (!ds.length) return;
+    box.innerHTML = '<div class="st-dau"><div><h2>🧱 Từ khó · ' + ds.length + ' từ</h2>' +
+      '<p class="st-phu">Những từ em đã sai từ 5 lần trở lên. Luyện theo cách khác: nghe câu trong bài rồi điền từ, nghe rồi viết lại. Ôn đúng đến khi thuộc (hộp nhớ 4) là từ rời danh sách.</p></div></div>' +
+      '<div class="st-che-do"><a class="st-nut st-nut-chinh" href="/?on=kho">Luyện Từ khó</a></div>' +
+      '<ul class="st-ds st-ds-kho">' + ds.slice(0, 40).map(function (zh) {
+        var e = all[zh];
+        return '<li class="st-tu"><button type="button" class="st-loa" data-noi="' + esc(zh) + '" aria-label="Nghe ' + esc(zh) + '">' + LOA + '</button>' +
+          '<span class="st-tu-than"><b lang="zh">' + esc(zh) + '</b> <span class="st-py">' + esc(e.py || '') + '</span>' +
+          '<small>' + (e.vn ? esc(e.vn) + ' · ' : '') + 'sai ' + (e.sai || 0) + ' lần' + (tenBai(e.url) ? ' · ' + tenBai(e.url) : '') + '</small></span></li>';
+      }).join('') + '</ul>';
+  }
+  $('stKho').addEventListener('click', function (e) { var n = e.target.closest('[data-noi]'); if (n) noi(n.getAttribute('data-noi')); });
+  veKho();
   SoTu.nghe(function () { if (!O) ve(); });
   ve();
   SoTu.dongBo().then(ve);

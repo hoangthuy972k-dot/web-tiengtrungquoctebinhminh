@@ -54,7 +54,8 @@ body::before {
 }
 @keyframes vd-co-bay { 50% { transform: scaleY(1.14); } }
 [hidden] { display: none !important; }
-.vd { position: relative; z-index: 1; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-x: hidden; }
+.vd { position: relative; z-index: 1; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-x: hidden; overflow-x: clip; }
+/* clip (khong tao khung cuon) de nut Bat dau o sanh dinh day man duoc (position: sticky) */
 .vd.is-choi { height: 100vh; height: 100dvh; overflow: hidden; }
 /* dang choi: day co va thanh tren gon lai de cau hoi + san camera co them cho */
 body:has(> .vd.is-choi)::before { height: 14px; background-size: 54px 14px; }
@@ -191,6 +192,8 @@ body:has(> .vd.is-choi)::before { height: 14px; background-size: 54px 14px; }
 .vd-moiban { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 12px 0 0; font-weight: 700; cursor: pointer; }
 .vd-moiban input { width: 22px; height: 22px; accent-color: var(--vd-do-gach); }
 .vd-sanh .vd-go { margin-top: 18px; }
+/* man chieu 1366x768 / 1280x720: the sanh cao hon man -> nut Bat dau dinh day man, khong phai cuon moi thay */
+.vd-sanh #vdBatDau { position: sticky; bottom: 14px; z-index: 2; }
 .vd-loi { color: #b3321f; font-weight: 700; min-height: 1.3em; margin: 12px 0 0; line-height: 1.5; }
 .vd-loi a { color: inherit; }
 
@@ -583,11 +586,11 @@ button.vd-the { cursor: pointer; }
   .vd-nguoi.is-giu .vd-nguoi-nhan { font-size: clamp(1.2rem, 2.6vw, 2rem); }
 }
 
-/* Chem hoa qua: qua bay trong khung camera -> chu cau hoi / o dap an to nhung gioi han theo chieu cao man
+/* Chem hoa qua (+ cuoc dua ngoi sao, Vo si): qua bay trong khung camera -> chu cau hoi / o dap an to nhung gioi han theo chieu cao man
    de khung camera con du cho de chem (man may chieu thap ~700-800px) */
-#vd[data-tro="chem"] .vd-hoi-chu, #vd[data-tro="dam"] .vd-hoi-chu { font-size: clamp(1.6rem, min(5vw, 7.4vh), 4.6rem); line-height: 1.15; }
-#vd[data-tro="chem"] .vd-hoi-chu.is-zh, #vd[data-tro="dam"] .vd-hoi-chu.is-zh { font-size: clamp(2.4rem, min(9vw, 11vh), 8.5rem); line-height: 1.05; }
-#vd[data-tro="chem"] .vd-ctx, #vd[data-tro="dam"] .vd-ctx { font-size: clamp(1rem, min(2.6vw, 3.6vh), 2.2rem); }
+#vd[data-tro="chem"] .vd-hoi-chu, #vd[data-tro="dam"] .vd-hoi-chu, #vd[data-tro="ngoisao"] .vd-hoi-chu { font-size: clamp(1.6rem, min(5vw, 7.4vh), 4.6rem); line-height: 1.15; }
+#vd[data-tro="chem"] .vd-hoi-chu.is-zh, #vd[data-tro="dam"] .vd-hoi-chu.is-zh, #vd[data-tro="ngoisao"] .vd-hoi-chu.is-zh { font-size: clamp(2.4rem, min(9vw, 11vh), 8.5rem); line-height: 1.05; }
+#vd[data-tro="chem"] .vd-ctx, #vd[data-tro="dam"] .vd-ctx, #vd[data-tro="ngoisao"] .vd-ctx { font-size: clamp(1rem, min(2.6vw, 3.6vh), 2.2rem); }
 #vd[data-tro="chem"] .vd-the-chu span { font-size: clamp(1.4rem, min(3.6vw, 6vh), 3.8rem); }
 #vd[data-tro="chem"] .vd-the-chu span.is-zh { font-size: clamp(1.8rem, min(5vw, 7.4vh), 5.6rem); }
 

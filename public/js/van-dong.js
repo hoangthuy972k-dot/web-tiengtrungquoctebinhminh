@@ -387,7 +387,7 @@
       ds.push(buoc('❤️', 'Nhầm thì được thử lại', 'Câu có từ 3 đáp án: chọn nhầm một lần vẫn được thử tiếp (ít điểm hơn). Dùng chuột kéo qua cũng chơi được.'));
     } else if (S.tro === 'dam') {
       ds.push(buoc('🧍', 'Đứng cách màn hình một sải tay, xung quanh không có đồ vật', 'Lùi lại cho camera thấy cả hai tay; không đứng sát bàn ghế, bảng hay bạn khác.'));
-      ds.push(buoc('🥊', 'Hai nắm tay là hai chiếc găng đỏ', 'Giơ nắm tay lên trước camera — găng sẽ đi theo tay bạn. Lúc đang nghĩ thì để găng phía dưới các thẻ.'));
+      ds.push(buoc('🥊', 'Hai nắm tay là hai chiếc găng đỏ', 'Giơ nắm tay lên trước camera — găng sẽ đi theo tay em. Lúc đang nghĩ thì để găng phía dưới các thẻ.'));
       ds.push(buoc('💥', 'Đấm trúng thẻ mang đáp án đúng', 'Đưa găng tới thẻ rồi đấm nhanh về phía màn hình. Chưa quen thì giữ găng yên trên thẻ một chút (vòng tròn đầy) cũng chọn được. Bấm chuột vào thẻ hoặc phím 1 · 2 · 3 cũng được.'));
       ds.push(buoc('🔥', 'Đúng liên tiếp là có combo', 'Mỗi cú đấm đúng làm ' + TEN_DICH + ' tụt năng lượng; combo x3, x5, x10 đấm mạnh hơn. Đấm sai thì mình tụt thể lực' + (lop ? ' (trên lớp không ai bị loại, chỉ ít sao hơn).' : '.')));
     } else if (S.tro === 'theduc') {
@@ -685,6 +685,8 @@
         : e && e.name === 'NotReadableError' ? 'Camera đang được ứng dụng khác dùng. Tắt ứng dụng đó rồi thử lại.'
         : 'Chưa mở được trò chơi: ' + (e && e.message ? e.message : 'lỗi không rõ') + '. Kiểm tra mạng rồi thử lại.';
       $('vdLoi').textContent = m;
+      // loi nam duoi nut Bat dau (cuoi the sanh) — cuon toi cho co thay ngay
+      try { $('vdLoi').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e2) { /* bo qua */ }
     });
   }
 
@@ -1134,7 +1136,7 @@
     var lm = kq && kq.landmarks && kq.landmarks[0], c = S.cau[S.i], ben = -1;
     S.nguoi = lm || null;
     if (lm) ben = phanLoaiTuThe(lm, c ? c.opts.length : 4, tyLe());
-    if (!lm && (S.pha === 'hoi' || S.pha === 'dem')) tb('Không thấy bạn — lùi lại cho camera thấy từ đầu đến bụng nhé');
+    if (!lm && (S.pha === 'hoi' || S.pha === 'dem')) tb('Không thấy em — lùi lại cho camera thấy từ đầu đến bụng nhé');
     else tb('');
     if (ben !== S.benHien) {
       S.benHien = ben;
@@ -1597,6 +1599,20 @@
     var d = $('vdDap');
     d.innerHTML = h;
     d.setAttribute('data-n', c.opts.length);
+    vuaDap();
+  }
+  // Dap an dai (vd. cau dich ca cau) tren man chieu thap 1280x720: chu to qua lam hang the cao vuot day man,
+  // khung camera bi ep. Thu nho chu cac the (cung mot co) toi khi hang the khong cao qua ~30% man.
+  function vuaDap() {
+    var d = $('vdDap'), ds = d.querySelectorAll('.vd-the-chu > span'), co, lan = 0, tran = Math.max(120, innerHeight * 0.3);
+    if (!ds.length) return;
+    Array.prototype.forEach.call(ds, function (x) { x.style.fontSize = ''; });
+    if (!d.offsetHeight) return; // the duc man rong: the nam hai ben khung camera (display: contents)
+    co = parseFloat(getComputedStyle(ds[0]).fontSize) || 32;
+    while (lan++ < 14 && co > 15 && d.offsetHeight > tran) {
+      co *= 0.9;
+      Array.prototype.forEach.call(ds, function (x) { x.style.fontSize = co.toFixed(1) + 'px'; });
+    }
   }
   function danhDau(i, lop2) { var el = $('vdDap').children[i]; if (el) el.classList.add(lop2); }
   function gan(i, chu, k) { // nhan nho ten nguoi choi tren the

@@ -2849,6 +2849,42 @@ const APP_DATA = {
         dialogueCount: 1,
         grammarCount: 14,
         fullPageUrl: '/lessons/dingshi-bai-6.html'
+      },
+      {
+        id: 'dingshi-l7',
+        number: 7,
+        title: 'Chia “chiếc bánh” phát thải carbon thế nào?',
+        titleHanzi: '碳排放的“蛋糕”怎么切？',
+        titlePinyin: 'Tànpáifàng de “dàngāo” zěnme qiē?',
+        topic: '第3单元 环保篇 · Bảo vệ môi trường',
+        vocabCount: 35,
+        dialogueCount: 1,
+        grammarCount: 13,
+        fullPageUrl: '/lessons/dingshi-bai-7.html'
+      },
+      {
+        id: 'dingshi-l8',
+        number: 8,
+        title: '“Tiện tay vứt” hay “tiện tay phân loại” — bạn có “phân biệt rõ” không?',
+        titleHanzi: '“随手扔”还是“随手分”，你“拎得清”吗？',
+        titlePinyin: '“Suíshǒu rēng” háishi “suíshǒu fēn”, nǐ “līn de qīng” ma?',
+        topic: '第3单元 环保篇 · Bảo vệ môi trường',
+        vocabCount: 54,
+        dialogueCount: 1,
+        grammarCount: 16,
+        fullPageUrl: '/lessons/dingshi-bai-8.html'
+      },
+      {
+        id: 'dingshi-l9',
+        number: 9,
+        title: '“Cuộc chiến với nhựa” liệu có thể đánh nhanh thắng nhanh?',
+        titleHanzi: '“塑战”能否速决？',
+        titlePinyin: '“Sù zhàn” néngfǒu sùjué?',
+        topic: '第3单元 环保篇 · Bảo vệ môi trường',
+        vocabCount: 40,
+        dialogueCount: 1,
+        grammarCount: 20,
+        fullPageUrl: '/lessons/dingshi-bai-9.html'
       }
     ],
     yct: [

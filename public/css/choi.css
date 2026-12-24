@@ -264,6 +264,8 @@ img { -webkit-user-drag: none; user-select: none; }
 }
 .ch-why:empty { display: none; }
 .ch-nut-tiep { min-width: 220px; }
+/* Man ket qua dai hon dien thoai nho (320px): nut "Câu tiếp" dinh ngay tren thanh diem, khong bi che nua */
+.ch-kq .ch-nut-tiep { position: sticky; bottom: calc(70px + env(safe-area-inset-bottom)); z-index: 21; }
 
 /* ---- Vi tri tren nui (thi dua tren dien thoai) ---- */
 .ch-vt { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 8px; align-items: stretch; }

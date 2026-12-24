@@ -8161,6 +8161,7 @@
     }
     body.innerHTML = quizHtml + linesHtml;
     if (state.revealed) rpMount(body, scene, dpIndex);
+    if (laBaiKhoaDp && state.revealed) dpDocCapBaiKhoa(body, scene, host);
     var ndHop = $('#dpNgheDien', body);
     if (ndHop && window.NgheDien) {
       var ndData = lessonDataCache[currentHubLesson.fullPageUrl] || {};
@@ -8213,10 +8214,10 @@
       if (e.target.closest && e.target.closest('[data-speak], .hth-phat, .dt-mic, .ht-chon, .rp-btn')) dpGhiLam();
     });
   }
-  function dpHoi(hop, scene, state, tiep, nutTiep, nutBo) {
+  function dpHoi(hop, scene, state, tiep, nutTiep, nutBo, sau) {
     var idx = dpIndex;
     window.HoiThoai.hoi(hop, {
-      quiz: scene.preQuiz, tra: state.answers, tiep: tiep, bo: tiep, nutTiep: nutTiep, nutBo: nutBo,
+      quiz: scene.preQuiz, tra: state.answers, tiep: tiep, bo: tiep, nutTiep: nutTiep, nutBo: nutBo, sau: sau,
       ghi: function (qi, oi, dung) { state.answers[qi] = oi; pgbRecord('dpq', dpFlatOffsets[idx] + qi, dung); dpSave(); }
     });
   }
@@ -8276,9 +8277,11 @@
     if (tcBat) {
       dpTcGan(than, body, scene, state, cac);
     } else if (buoc === 1) {
-      if (scene.preQuiz && scene.preQuiz.length) dpHoi(than, scene, state, sang2, 'Xem các bạn ấy nói gì');
+      // Xong phan nghe hieu / bat tu: nghe 3 luot giam ho tro ngay ben duoi (hoi-thoai.js baLuot + doc-cap.js)
+      var baLuot = function (hop) { dpBaLuot(hop, scene, state, sang2, host); };
+      if (scene.preQuiz && scene.preQuiz.length) dpHoi(than, scene, state, sang2, 'Xem các bạn ấy nói gì', undefined, baLuot);
       else window.HoiThoai.batTu(than, {
-        scene: scene, tu: (lessonDataCache[currentHubLesson.fullPageUrl] || {}).vocabData || [], tiep: sang2, nutTiep: 'Xem các bạn ấy nói gì',
+        scene: scene, tu: (lessonDataCache[currentHubLesson.fullPageUrl] || {}).vocabData || [], tiep: sang2, nutTiep: 'Xem các bạn ấy nói gì', sau: baLuot,
         tieng: function (dung) { sfxQueue(dung ? 'correct' : 'wrong'); }
       });
     } else if (buoc === 2) {
@@ -8392,6 +8395,86 @@
       });
     });
   }
+  /* ---------------- Doc theo cap (doc-cap.js) + Luyen cap thanh (cap-thanh.js) — 2026-12-24 ----------------
+     · Hoi thoai buoc Nghe: xong cau hoi nghe -> "Nghe 3 lượt" (chu + pinyin + nghia → chi chu Han → chi nghe),
+       moi luot to cau dang doc, toc do 0,5–1,5×, cham tu xem nghia / + Sổ từ, the "gặp N từ mới".
+     · Bai khoa HSK 5–6 (doc lien): "Xem toàn văn bài khoá" mo trinh doc cung kieu.
+     · Luyen tap: the them "Luyện cặp thanh" (khong tinh vao dieu kien qua buoc). */
+  var dcNap = null, ctNap = null;
+  function napJs(duong) {
+    return new Promise(function (xong) {
+      var el = document.createElement('script');
+      el.src = window.__assetUrl(duong);
+      el.onload = function () { xong(true); };
+      el.onerror = function () { xong(false); };
+      document.head.appendChild(el);
+    });
+  }
+  function napDocCap() {
+    if (!dcNap) dcNap = window.DocCap ? Promise.resolve() : napJs('/js/doc-cap.js').then(function (ok) { if (!ok) dcNap = null; });
+    return dcNap;
+  }
+  function napCapThanh() {
+    if (!ctNap) ctNap = napDocCap().then(function () { return window.CapThanh ? true : napJs('/js/cap-thanh.js'); }).then(function (ok) { if (ok === false) ctNap = null; });
+    return ctNap;
+  }
+  // Tu dien cho trinh doc: tu vung bai dang hoc + cac bai da nap trong phien (On tap / Sổ từ do doc-cap.js tu them)
+  function dcTuDien(data) {
+    var ds = ((data && data.vocabData) || []).slice();
+    Object.keys(lessonDataCache).forEach(function (k) {
+      var d = lessonDataCache[k];
+      if (d && d !== data && d.vocabData) ds = ds.concat(d.vocabData);
+    });
+    return ds;
+  }
+  function dpBaLuot(hop, scene, state, tiep, host) {
+    var bai = currentHubLesson, idx = dpIndex;
+    var hopL = document.createElement('div');
+    hopL.className = 'hth-3l-hop';
+    hopL.innerHTML = '<p class="ht-phu">Đang mở phần nghe 3 lượt…</p>';
+    hop.appendChild(hopL);
+    napDocCap().then(function () {
+      if (!document.body.contains(hopL) || dpIndex !== idx) return;
+      if (!window.DocCap || !window.HoiThoai.baLuot) {
+        hopL.innerHTML = '<p class="hth-3l-di"><button type="button" class="ht-nut">Xem các bạn ấy nói gì <span aria-hidden="true">▶</span></button></p>';
+        $('button', hopL).addEventListener('click', tiep);
+        return;
+      }
+      var data = lessonDataCache[bai.fullPageUrl] || {};
+      window.HoiThoai.baLuot(hopL, {
+        tt: state, luu: dpSave, dong: scene.lines, cap: bai.fullPageUrl, url: bai.fullPageUrl,
+        tu: dcTuDien(data), tuBai: (data.vocabData || []).map(function (v) { return v.zh; }),
+        audio: function () { return host && !host.hasAttribute('data-may-doc') ? host.querySelector('.hth-may audio') : null; },
+        tenVai: function (sp) { return vaiTen(scene, sp); },
+        tiep: tiep, onLam: dpGhiLam
+      });
+    });
+  }
+  // Bai khoa HSK 5–6: mo "Xem toàn văn bài khoá" thi thay danh sach cau bang trinh doc (giu ban cu neu khong nap duoc)
+  function dpDocCapBaiKhoa(body, scene, host) {
+    var det = $('.dp-fulltext', body), bai = currentHubLesson;
+    if (!det || !bai) return;
+    function mo() {
+      if (det._dc) return;
+      det._dc = true;
+      napDocCap().then(function () {
+        if (!window.DocCap || !document.body.contains(det)) { det._dc = false; return; }
+        var data = lessonDataCache[bai.fullPageUrl] || {}, hopR = document.createElement('div');
+        hopR.className = 'dp-doc-cap';
+        det.appendChild(hopR);
+        $all('.dp-content-head, .dp-vn-hint, .dp-lines', det).forEach(function (el) { el.hidden = true; });
+        window.DocCap.ke(hopR, {
+          dong: scene.lines, cap: bai.fullPageUrl, url: bai.fullPageUrl, che: 'doc', cuoi: true,
+          tu: dcTuDien(data), tuBai: (data.vocabData || []).map(function (v) { return v.zh; }),
+          audio: host ? $('.dp-audio-box audio', host) : null,
+          onPhat: dpGhiLam
+        });
+      });
+    }
+    det.addEventListener('toggle', function () { if (det.open) mo(); });
+    if (det.open) mo();
+  }
+
   // Buoc Doc theo: luyen doc to co cham tung cau (public/js/doc-to.js, chi nap khi mo buoc nay)
   var dtNap = null;
   // Nap doc-to.js mot lan (dung chung: buoc Doc theo + Luyen noi cham tung chu)
@@ -10216,8 +10299,49 @@
 
   function renderGameScreen() {
     if (gpMode === null) renderGamePicker();
+    else if (gpMode === 'capthanh') renderCapThanh();
     else renderGameByType(gpMode);
   }
+
+  // Luyen cap thanh (cap-thanh.js): bai them, khong ghi diem Luyen tap (khong tinh vao dieu kien qua buoc)
+  function renderCapThanh() {
+    var wrap = $('#gpContent'), bai = currentHubLesson;
+    wrap.innerHTML =
+      '<button type="button" class="level-detail-back" id="gpBackToPicker">' +
+        '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>' +
+        'Chọn trò chơi khác' +
+      '</button>' +
+      '<div class="game-type-header"><span class="game-type-icon">' + CT_ICON + '</span><h2>Luyện cặp thanh</h2></div>' +
+      '<div id="gpGameArea"><p style="color:var(--color-gray-500);">Đang tải...</p></div>';
+    var ve = function () { gpMode = null; if (window.speechSynthesis) window.speechSynthesis.cancel(); renderGameScreen(); };
+    $('#gpBackToPicker').addEventListener('click', ve);
+    napCapThanh().then(function () {
+      var area = $('#gpGameArea');
+      if (!area || gpMode !== 'capthanh' || currentHubLesson !== bai) return;
+      if (!window.CapThanh) { area.innerHTML = '<p style="color:var(--color-gray-500);">Chưa mở được bài luyện, em tải lại trang thử nhé.</p>'; return; }
+      var srs = srsAll();
+      window.CapThanh.mount(area, {
+        tu: ((lessonDataCache[bai.fullPageUrl] || {}).vocabData) || [],
+        them: Object.keys(srs).map(function (zh) { return { zh: zh, py: srs[zh].py, vn: srs[zh].vn }; }),
+        url: bai.fullPageUrl, thoat: ve, nutThoat: 'Quay lại Luyện tập',
+        tieng: function (ok) { sfxQueue(ok ? 'correct' : 'wrong'); }
+      });
+    });
+  }
+  function ctTheHtml() {
+    var bai = currentHubLesson, luu = readJSON('hyv_cap_thanh', {}) || {}, best = bai && luu.best ? luu.best[bai.fullPageUrl] : null;
+    return '<p class="gp-hoac">Thêm (không bắt buộc, không tính vào bước này):</p>' +
+      '<div class="game-picker-grid"><button type="button" class="game-picker-card" data-cap-thanh>' +
+        '<div class="game-picker-icon">' + CT_ICON + '</div>' +
+        '<div class="game-picker-body"><div class="game-picker-title">Luyện cặp thanh</div>' +
+          '<div class="game-picker-desc">Nghe từ hai âm tiết của bài, chọn cặp thanh điệu (như 3-4, 2-1)</div>' +
+          '<div class="game-picker-tags"><span class="game-picker-so">Mức ' + (Math.min(2, luu.muc || 0) + 1) + '/3</span>' +
+            (best != null ? '<span class="game-picker-best' + (best >= 80 ? ' is-ok' : '') + '">Tốt nhất ' + best + '%</span>' : '<span class="game-picker-moi">Chưa làm</span>') +
+          '</div></div>' +
+        '<span class="game-picker-go" aria-hidden="true">›</span></button></div>';
+  }
+  var CT_ICON = '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M3 8c2-3 4-3 5 0s3 3 5 0"/><path d="M13 17l3-6 3 2 2-4"/><path d="M3 16h6"/></svg>';
 
   // Cac dang trong man Luyen tap: dang cua cap do + "Ôn bài cũ" khi bai co cau on tu bai truoc
   function gpCacDang() {
@@ -10275,7 +10399,7 @@
         '</div>' +
         '<span class="game-picker-go" aria-hidden="true">›</span>' +
       '</button>';
-    }).join('') + '</div>';
+    }).join('') + '</div>' + ctTheHtml();
 
     $all('.game-picker-card[data-game-type], .gp-goiy[data-game-type]', wrap).forEach(function (card) {
       card.addEventListener('click', function () {
@@ -10284,6 +10408,8 @@
         renderGameScreen();
       });
     });
+    var ctThe = $('[data-cap-thanh]', wrap);
+    if (ctThe) ctThe.addEventListener('click', function () { gpMode = 'capthanh'; renderGameScreen(); });
   }
 
   function renderGameByType(type) {

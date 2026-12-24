@@ -76,10 +76,6 @@
     <div class="tr-thanh">
       <button type="button" class="tr-ve" id="trVeDs"><span aria-hidden="true">←</span> Danh sách</button>
       <div class="top-toggles tr-bat-tat">
-        <button type="button" class="pinyin-toggle" id="trBatPy" aria-pressed="true">
-          <span class="tt-label">Pinyin</span>
-          <span class="pinyin-toggle-switch" aria-hidden="true"><span class="pinyin-toggle-knob"></span></span>
-        </button>
         <button type="button" class="pinyin-toggle" id="trBatVn" aria-pressed="false">
           <span class="tt-label">Dịch</span>
           <span class="pinyin-toggle-switch" aria-hidden="true"><span class="pinyin-toggle-knob"></span></span>
@@ -102,7 +98,10 @@
         <button type="button" class="tr-nut tr-nut-chinh" id="trNgheCa"><span aria-hidden="true">🔊</span> <span class="tr-nghe-ca-chu">Nghe cả truyện</span></button>
         <p class="tr-meo">Bấm vào một từ để xem pinyin, nghĩa và nghe đọc.</p>
       </div>
+      <!-- Toc do doc + pinyin 3 kieu (Luôn hiện / Chỉ từ khó / Ẩn) — doc-cap.js -->
+      <div class="tr-thanh-doc" id="trThanhDoc"></div>
       <ol class="tr-cau" id="trCau"></ol>
+      <div id="trCuoi"></div>
     </article>
 
     <section class="tr-hoi" id="trHoi" aria-labelledby="trHoiTen">
@@ -123,14 +122,20 @@
     <div class="tr-o-tu-zh" id="trOTuZh" lang="zh"></div>
     <div class="tr-o-tu-py" id="trOTuPy"></div>
     <div class="tr-o-tu-vn" id="trOTuVn"></div>
+    <div class="tr-o-tu-hv" id="trOTuHv" hidden></div>
+    <div class="tr-o-tu-lan" id="trOTuLan" hidden></div>
   </div>
   <div class="tr-o-tu-nut">
     <button type="button" class="tr-nut tr-nut-chinh" id="trOTuNghe"><span aria-hidden="true">🔊</span> Nghe</button>
+    <button type="button" class="tr-nut" id="trOTuSo" hidden>+ Sổ từ</button>
     <button type="button" class="tr-nut" id="trOTuDong">Đóng</button>
   </div>
 </div>
 
 <script src="/js/doc-zh.js"></script>
+<script src="/js/pinyin-che-do.js"></script>
+<script src="/js/so-tu.js"></script>
+<script src="/js/doc-cap.js"></script>
 <script src="/js/truyen-hinh.js"></script>
 <script src="/js/truyen-data.js"></script>
 <script src="/js/truyen.js"></script>

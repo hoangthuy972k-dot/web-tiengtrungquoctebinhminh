@@ -3790,6 +3790,11 @@
     var sh = state.show, badge = $('#lopRound'), nx = $('#lopNextRound');
     if (!badge || !nx) return;
     badge.hidden = !sh; nx.hidden = !sh;
+    // Gameshow: thanh tren them huy hieu vong + nut Vong tiep -> tran ngang man chieu 1280/1366.
+    // Quay to / Trao giai chi con bieu tuong; vong cuoi nut Vong tiep da la "Trao giai" -> an nut trung
+    document.body.classList.toggle('lop-show-on', !!sh);
+    var aw = $('#lopAward');
+    if (aw) aw.hidden = !!sh && sh.idx >= sh.plan.length - 1;
     if (sh) {
       var r = sh.plan[sh.idx];
       badge.textContent = (sh.idx + 1) + '/' + sh.plan.length + (r.mul > 1 ? ' · ×2' : '');

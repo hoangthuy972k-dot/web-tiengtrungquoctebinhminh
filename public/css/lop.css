@@ -2538,6 +2538,8 @@ a.lop-test-card { text-decoration: none; }
    san khau thu nho deu (zoom) va tu cuon ben trong, hang nut dinh day san khau, bang diem 1 hang luon hien. */
 @media (max-width: 1500px) {
   .lop-bar-lb { display: none; }
+  /* dang Gameshow 3 vong: them huy hieu vong + nut Vong tiep, Quay to / Trao giai chi con bieu tuong */
+  body.lop-show-on .lop-bar-lb2 { display: none; }
 }
 @media (max-height: 820px) and (min-width: 900px) {
   .lop-play { height: 100vh; min-height: 0; }

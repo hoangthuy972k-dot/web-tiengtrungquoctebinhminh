@@ -73,6 +73,7 @@ function kiem(n) {
     if (!x.viDu || x.viDu.length < 3) L('npt ' + (i + 1) + ' viDu < 3');
   });
   if (meta.synonymCount !== (c.synonymData || []).length) L('meta.synonymCount != synonymData.length');
+  (c.synonymData || []).forEach((p, i) => (p.quiz || []).forEach((q, j) => { if (!Number.isInteger(q.answer) || !q.options || q.answer < 0 || q.answer >= q.options.length) L('synonymData[' + i + '].quiz[' + j + '].answer phai la so thu tu trong options'); }));
 
   (c.sgkData || []).forEach((p, i) => {
     const t = 'sgk ' + (i + 1) + ' (' + p.kieu + '): ';

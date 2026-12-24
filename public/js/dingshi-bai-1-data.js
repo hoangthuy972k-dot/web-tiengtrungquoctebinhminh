@@ -3923,7 +3923,7 @@ var synonymData = [
           "偏偏",
           "明明"
         ],
-        "answer": "偏偏",
+        "answer": 0,
         "why": "Cố tình làm ngược lời khuyên → 偏偏."
       },
       {
@@ -3932,7 +3932,7 @@ var synonymData = [
           "偏偏",
           "明明"
         ],
-        "answer": "明明",
+        "answer": 1,
         "why": "Nhấn sự thật rành rành để trách → 明明."
       },
       {
@@ -3941,7 +3941,7 @@ var synonymData = [
           "偏偏",
           "明明"
         ],
-        "answer": "偏偏",
+        "answer": 0,
         "why": "Sự việc trái mong muốn (khổ nỗi) → 偏偏."
       },
       {
@@ -3950,7 +3950,7 @@ var synonymData = [
           "偏偏",
           "明明"
         ],
-        "answer": "明明",
+        "answer": 1,
         "why": "Vế trước nêu sự thật rõ ràng, vế sau có 却 → 明明."
       }
     ]
@@ -4007,7 +4007,7 @@ var synonymData = [
           "反倒",
           "反而"
         ],
-        "answer": "反而",
+        "answer": 1,
         "both": true,
         "why": "Cả hai đều đúng; trong văn viết nghiêng về 反而, lời nói thường dùng 反倒 cũng được."
       },
@@ -4017,7 +4017,7 @@ var synonymData = [
           "反倒",
           "反而"
         ],
-        "answer": "反而",
+        "answer": 1,
         "why": "Văn bản học thuật, trang trọng → 反而 tự nhiên hơn."
       },
       {
@@ -4026,7 +4026,7 @@ var synonymData = [
           "反倒",
           "反而"
         ],
-        "answer": "反倒",
+        "answer": 0,
         "both": true,
         "why": "Lời nói thân mật: cả hai đều được, 反倒 nghe khẩu ngữ, tự nhiên hơn."
       },
@@ -4036,7 +4036,7 @@ var synonymData = [
           "反倒",
           "反而"
         ],
-        "answer": "反倒",
+        "answer": 0,
         "both": true,
         "why": "Khung 不但不……，反倒／反而……: cả hai đều đúng."
       }
@@ -4094,7 +4094,7 @@ var synonymData = [
           "历来",
           "从来"
         ],
-        "answer": "从来",
+        "answer": 1,
         "why": "Trải nghiệm cá nhân + 没……过 → 从来."
       },
       {
@@ -4103,7 +4103,7 @@ var synonymData = [
           "历来",
           "从来"
         ],
-        "answer": "历来",
+        "answer": 0,
         "why": "Đặc điểm lâu dài của một vùng, câu khẳng định, văn viết → 历来."
       },
       {
@@ -4112,7 +4112,7 @@ var synonymData = [
           "历来",
           "从来"
         ],
-        "answer": "历来",
+        "answer": 0,
         "both": true,
         "why": "Câu khẳng định nói nguyên tắc của tập thể: cả hai được, 历来 trang trọng hơn."
       },
@@ -4122,7 +4122,7 @@ var synonymData = [
           "历来",
           "从来"
         ],
-        "answer": "从来",
+        "answer": 1,
         "why": "Phủ định 不 + thói quen cá nhân → 从来."
       }
     ]

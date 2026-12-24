@@ -99,6 +99,15 @@ const APP_DATA = {
       color: 'red'
     },
     {
+      id: 'dingshi',
+      name: '顶石中文 · Cao cấp',
+      subtitle: 'Capstone Chinese · 高级汉语综合教程',
+      description: 'Giáo trình cao cấp 顶石中文 (ĐH Nam Kinh): 8 chủ đề giáo dục, xã hội, môi trường, công nghệ, gia đình, công sở, kinh tế, pháp luật · 24 bài đọc dạng báo chí, nghị luận.',
+      totalLessons: 24,
+      totalVocab: 1000,
+      color: 'purple'
+    },
+    {
       id: 'yct',
       name: 'YCT - Thiếu nhi',
       subtitle: 'Dành cho trẻ em',
@@ -2766,6 +2775,44 @@ const APP_DATA = {
         dialogueCount: 1,
         grammarCount: 2,
         fullPageUrl: '/lessons/hsk6-bai-40.html'
+      }
+    ],
+    dingshi: [
+      {
+        id: 'dingshi-l1',
+        number: 1,
+        title: 'Không có thi đại học, bạn làm sao đọ nổi với “phú nhị đại”?',
+        titleHanzi: '没有高考，你怎么拼得过富二代？',
+        titlePinyin: 'Méiyǒu gāokǎo, nǐ zěnme pīn de guò fù\'èrdài?',
+        topic: '第1单元 教育篇 · Giáo dục',
+        vocabCount: 41,
+        dialogueCount: 1,
+        grammarCount: 14,
+        fullPageUrl: '/lessons/dingshi-bai-1.html'
+      },
+      {
+        id: 'dingshi-l2',
+        number: 2,
+        title: 'Làm sao gỡ được “cơn sốt” nhà khu trường điểm?',
+        titleHanzi: '学区房情结怎么破？',
+        titlePinyin: 'Xuéqūfáng qíngjié zěnme pò?',
+        topic: '第1单元 教育篇 · Giáo dục',
+        vocabCount: 40,
+        dialogueCount: 1,
+        grammarCount: 18,
+        fullPageUrl: '/lessons/dingshi-bai-2.html'
+      },
+      {
+        id: 'dingshi-l3',
+        number: 3,
+        title: 'Dân “di cư thi đại học” đã đụng tới miếng bánh của ai?',
+        titleHanzi: '“高考移民”动了谁的奶酪？',
+        titlePinyin: '“Gāokǎo yímín” dòng le shuí de nǎilào?',
+        topic: '第1单元 教育篇 · Giáo dục',
+        vocabCount: 45,
+        dialogueCount: 1,
+        grammarCount: 22,
+        fullPageUrl: '/lessons/dingshi-bai-3.html'
       }
     ],
     yct: [

@@ -777,7 +777,7 @@ const KNOWN_LEVELS = (() => {
     );
     if (Array.isArray(ids) && ids.length) return new Set(ids.map(String));
   } catch (err) { console.error('Khong doc duoc danh sach cap do tu data.js:', err.message); }
-  return new Set(['hsk1', 'hsk1v3', 'hsk2v3', 'hsk3v3', 'hsk4v3', 'hsk2', 'hsk3', 'hsk4', 'hsk5', 'hsk6', 'yct']);
+  return new Set(['hsk1', 'hsk1v3', 'hsk2v3', 'hsk3v3', 'hsk4v3', 'hsk2', 'hsk3', 'hsk4', 'hsk5', 'hsk6', 'dingshi', 'yct']);
 })();
 
 function publicUser(user) {
@@ -3258,6 +3258,16 @@ const CHAM_SGK_SYS = [
   '{"diem": 0-100, "tieuChi": {"noiDung": 0-25, "tuVung": 0-25, "nguPhap": 0-30, "boCuc": 0-20}, "loi": [{"sai": "...", "sua": "...", "loai": "...", "giai": "..."}], "goiY": [{"cauTruc": "...", "viDu": "...", "giai": "..."}], "baiSua": "...", "nhanXet": "..."}',
 ].join('\n');
 
+// Bai nghi luan (顶石中文 · cao cap): de 写作 cua sach la bai luan / so sanh / phan bac, KHONG phai 缩写
+const CHAM_NL_SYS = CHAM_SGK_SYS
+  .replace('luyện thi HSK 6 cho học sinh Việt Nam (cấp 3).', 'dạy tiếng Trung cao cấp (sau HSK 6) cho học sinh Việt Nam.')
+  .split('\n').map(function (d) {
+    if (/^Học sinh làm đề/.test(d)) return 'Học sinh làm đề 写作 của giáo trình cao cấp 《顶石中文》: bài NGHỊ LUẬN / so sánh / phản bác theo đúng đề và hướng dẫn kỹ năng viết của sách, khoảng SỐ CHỮ YÊU CẦU. Nguyên văn bài khoá (nếu có) chỉ để biết chủ đề — học sinh KHÔNG phải tóm tắt bài khoá.';
+    if (/^- noiDung/.test(d)) return '- noiDung (0–25): đúng đề, có luận điểm rõ, luận cứ/ví dụ cụ thể và hợp lý, làm đúng yêu cầu kỹ năng của đề (so sánh, phản bác, nêu ý kiến…), có kết luận; không lạc đề, không chép nguyên bài khoá.';
+    if (/^- boCuc/.test(d)) return '- boCuc (0–20): mở bài nêu vấn đề/luận điểm → thân bài triển khai từng ý → kết bài; từ nối lập luận (首先/其次/此外/然而/由此可见/总而言之…); độ dài gần số chữ yêu cầu (dưới 70% hoặc trên 150% thì trừ nhiều).';
+    return d;
+  }).join('\n');
+
 function docKetQuaChamDoan(text, dai) {
   const t = String(text || '');
   const a = t.indexOf('{'), b = t.lastIndexOf('}');
@@ -3334,7 +3344,7 @@ app.post('/api/ai/cham-doan', asyncRoute(async (req, res) => {
     const timer = setTimeout(() => ctl.abort(), laSgk ? 90000 : 45000);
     try {
       let text = '';
-      for await (const t of p.stream(messages, ctl.signal, { sys: laSgk ? CHAM_SGK_SYS : CHAM_DOAN_SYS, temperature: 0.2 })) text += t;
+      for await (const t of p.stream(messages, ctl.signal, { sys: laSgk ? (b.theLoai === 'nghi-luan' ? CHAM_NL_SYS : CHAM_SGK_SYS) : CHAM_DOAN_SYS, temperature: 0.2 })) text += t;
       clearTimeout(timer);
       const kq = docKetQuaChamDoan(text, laSgk ? 1800 : 600);
       if (kq) return res.json(Object.assign(kq, { nguon: p.name }));

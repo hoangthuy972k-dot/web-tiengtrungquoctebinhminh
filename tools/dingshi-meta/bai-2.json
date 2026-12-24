@@ -1,0 +1,712 @@
+{
+ "zh": "学区房情结怎么破？",
+ "py": "Xuéqūfáng qíngjié zěnme pò?",
+ "vn": "Làm sao gỡ được “cơn sốt” nhà khu trường điểm?",
+ "topic": "第1单元 教育篇 · Giáo dục",
+ "vocabCount": 40,
+ "synonymCount": 3,
+ "grammar": [
+  {
+   "point": "不尽然",
+   "explain": "不尽然 nghĩa là “không nhất định là như thế; không hoàn toàn như vậy” (不一定是这样；不完全如此). Dùng để PHẢN BÁC NHẸ một nhận định được nhiều người tin: trước tiên nêu nhận định (都说……, 人们常说……, ……是不是……呢？), sau đó nói 其实不尽然 / 也不尽然 / 但也不尽然, rồi thường đưa thêm lý do hoặc phản ví dụ. 不尽然 làm VỊ NGỮ cho cả nhận định trước đó, không đứng trước động từ: không nói *他不尽然来 (phải nói 他不一定来). So với 不一定 / 未必: nghĩa gần nhau nhưng 不尽然 trang nhã, văn viết hơn và chỉ dùng để đánh giá một ý kiến. Tiếng Việt: “không hẳn vậy”, “chưa chắc đã đúng hoàn toàn”.",
+   "rule": "……（说法 / 看法），<strong style='color:var(--sky-d)'>其实 / 也 / 但也 + 不尽然</strong>（，+ lý do / phản ví dụ）",
+   "examples": [
+    {
+     "zh": "学区房到底是不是中国特色呢？其实不尽然。",
+     "py": "Xuéqūfáng dàodǐ shì bu shì Zhōngguó tèsè ne? Qíshí bú jìnrán.",
+     "vn": "Nhà khu trường điểm rốt cuộc có phải “đặc sản” của Trung Quốc không? Thật ra không hẳn vậy."
+    },
+    {
+     "zh": "人们都说“江山易改，本性难移”，但也不尽然！受环境影响，人的性格也会有变化。",
+     "py": "Rénmen dōu shuō “jiāngshān yì gǎi, běnxìng nán yí”, dàn yě bú jìnrán! Shòu huánjìng yǐngxiǎng, rén de xìnggé yě huì yǒu biànhuà.",
+     "vn": "Người ta hay nói “giang sơn dễ đổi, bản tính khó dời”, nhưng cũng không hẳn vậy! Do ảnh hưởng của môi trường, tính cách con người cũng có thể thay đổi."
+    },
+    {
+     "zh": "都说做生意能赚钱，也不尽然，亏本的也大有人在。",
+     "py": "Dōu shuō zuò shēngyi néng zhuànqián, yě bú jìnrán, kuī běn de yě dà yǒu rén zài.",
+     "vn": "Ai cũng nói làm ăn buôn bán thì kiếm được tiền, cũng không hẳn đâu, người lỗ vốn cũng nhiều vô kể."
+    },
+    {
+     "zh": "按说名校毕业的学生找工作更容易，可事实也不尽然，关键还要看个人能力。",
+     "py": "Ànshuō míngxiào bìyè de xuésheng zhǎo gōngzuò gèng róngyì, kě shìshí yě bú jìnrán, guānjiàn hái yào kàn gèrén nénglì.",
+     "vn": "Theo lý thì sinh viên trường danh tiếng dễ tìm việc hơn, nhưng thực tế cũng không hẳn vậy, quan trọng còn ở năng lực mỗi người. (Ôn 按说 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "明天的会他不尽然参加。",
+     "why": "不尽然 không đứng trước động từ; nói về khả năng xảy ra của một hành động phải dùng 不一定.",
+     "right": "明天的会他不一定参加。"
+    },
+    {
+     "wrong": "有人说贵的东西质量一定好，其实很不尽然。",
+     "why": "不尽然 không nhận phó từ mức độ 很 phía trước; dùng 其实不尽然 hoặc 其实并不尽然.",
+     "right": "有人说贵的东西质量一定好，其实不尽然。"
+    }
+   ]
+  },
+  {
+   "point": "何",
+   "explain": "何 là ĐẠI TỪ NGHI VẤN, nghĩa như 什么 (gì). Đây là cách nói văn ngôn còn sống trong văn viết hiện đại, nên câu có 何 trang trọng, gọn hơn: 有何差别 = 有什么差别, 何时 = 什么时候, 有何疑问 = 有什么疑问. Thường đứng trước DANH TỪ hoặc trong các cụm cố định: 何时 (khi nào), 何地 (ở đâu), 何人 (ai), 何事 (việc gì), 有何 (có gì), 为何 (vì sao), 如何 (thế nào), 何在 (ở đâu: 差异何在). 何 KHÔNG đứng một mình làm tân ngữ cuối câu như 什么: không nói *你要何？ Cũng hay gặp trong các từ đã học: 何必 (cần gì), 何况 (huống hồ), 何以见得 (điểm 5). Khi nói chuyện hằng ngày dùng 什么 cho tự nhiên.",
+   "rule": "<strong style='color:var(--sky-d)'>有何</strong> + N（差别 / 疑问 / 意见）· <strong style='color:var(--sky-d)'>何时 / 何地 / 何人 / 为何 / 如何</strong> · N + <strong style='color:var(--sky-d)'>何在</strong>　(= 什么, văn viết)",
+   "examples": [
+    {
+     "zh": "中国的学区房和外国的学区房到底有何差别呢？",
+     "py": "Zhōngguó de xuéqūfáng hé wàiguó de xuéqūfáng dàodǐ yǒu hé chābié ne?",
+     "vn": "Nhà khu trường điểm của Trung Quốc và của nước ngoài rốt cuộc khác nhau ở chỗ nào?"
+    },
+    {
+     "zh": "我这样日复一日躺在病床上，到底何时是尽头啊！",
+     "py": "Wǒ zhèyàng rìfùyírì tǎng zài bìng chuáng shàng, dàodǐ héshí shì jìntóu a!",
+     "vn": "Ngày này qua ngày khác tôi cứ nằm trên giường bệnh thế này, rốt cuộc đến bao giờ mới hết đây!"
+    },
+    {
+     "zh": "不管你有何疑问，都可以到办公室找我。",
+     "py": "Bùguǎn nǐ yǒu hé yíwèn, dōu kěyǐ dào bàngōngshì zhǎo wǒ.",
+     "vn": "Dù bạn có thắc mắc gì đều có thể đến văn phòng tìm tôi."
+    },
+    {
+     "zh": "同样是学区房，为何价格相差这么多？这未免太不合理了。",
+     "py": "Tóngyàng shì xuéqūfáng, wèihé jiàgé xiāngchà zhème duō? Zhè wèimiǎn tài bù hélǐ le.",
+     "vn": "Cùng là nhà khu trường điểm, vì sao giá chênh nhau nhiều thế? Thế thì quả là quá vô lý. (Ôn 未免 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "你周末想吃何？",
+     "why": "何 không đứng một mình làm tân ngữ cuối câu như 什么; lại là lời nói thường ngày nên dùng 什么.",
+     "right": "你周末想吃什么？"
+    },
+    {
+     "wrong": "请问会议何时间开始？",
+     "why": "何 đã mang nghĩa “gì”; “khi nào” là cụm cố định 何时 (không thêm 间), hoặc dùng 什么时间.",
+     "right": "请问会议何时开始？"
+    }
+   ]
+  },
+  {
+   "point": "……，乃至（于）……",
+   "explain": "Đây là CÂU PHỨC TĂNG TIẾN (递进复句). 乃至 là liên từ biểu thị “tiến thêm một tầng”, nghĩa là 甚至 (thậm chí). Cách dùng: liệt kê A、B… rồi đặt 乃至 trước thành phần CUỐI CÙNG có mức độ / phạm vi / thời gian CAO NHẤT: 十几年前乃至一百年前, 全国乃至全世界. Có thể nói 乃至于. 乃至 nối danh từ, cụm động từ, cả mệnh đề; thường có 都 / 也 ở sau để tổng kết. So với 甚至: 甚至 còn là phó từ đứng ngay trước động từ (他甚至连饭都没吃), còn 乃至 chủ yếu nối các thành phần song song và mang màu sắc văn viết, trang trọng. Thứ tự phải tăng dần: không nói *全世界乃至全国.",
+   "rule": "A（、B），<strong style='color:var(--sky-d)'>乃至（于）</strong> C（C có mức độ cao nhất）（，都……）",
+   "examples": [
+    {
+     "zh": "国内有省重点、市重点、区重点，这些学校可能十几年前乃至一百年前就有了。",
+     "py": "Guónèi yǒu shěng zhòngdiǎn, shì zhòngdiǎn, qū zhòngdiǎn, zhèxiē xuéxiào kěnéng shíjǐ nián qián nǎizhì yìbǎi nián qián jiù yǒu le.",
+     "vn": "Trong nước có trường trọng điểm cấp tỉnh, thành phố, quận; những trường này có thể đã có từ hơn chục năm, thậm chí cả trăm năm trước."
+    },
+    {
+     "zh": "他的一举一动，乃至脸色、眼神，都被别人看得清清楚楚。",
+     "py": "Tā de yì jǔ yí dòng, nǎizhì liǎnsè, yǎnshén, dōu bèi biérén kàn de qīngqīng-chǔchǔ.",
+     "vn": "Mỗi cử chỉ của anh ta, thậm chí cả sắc mặt, ánh mắt, đều bị người khác nhìn rõ mồn một."
+    },
+    {
+     "zh": "达·芬奇擅长绘画、雕刻，精通数学、生物学、物理学，乃至天文学等学科，是人类历史上少见的全才。",
+     "py": "Dá·Fēnqí shàncháng huìhuà, diāokè, jīngtōng shùxué, shēngwùxué, wùlǐxué, nǎizhì tiānwénxué děng xuékē, shì rénlèi lìshǐ shàng shǎojiàn de quáncái.",
+     "vn": "Leonardo da Vinci giỏi hội hoạ, điêu khắc, tinh thông toán học, sinh học, vật lý, thậm chí cả thiên văn học, là bậc toàn tài hiếm có trong lịch sử nhân loại."
+    },
+    {
+     "zh": "这件事不只是一个家庭的烦恼，更影响到一个城市乃至整个社会的教育公平。",
+     "py": "Zhè jiàn shì bù zhǐshì yí ge jiātíng de fánnǎo, gèng yǐngxiǎng dào yí ge chéngshì nǎizhì zhěnggè shèhuì de jiàoyù gōngpíng.",
+     "vn": "Chuyện này không chỉ là nỗi phiền của một gia đình, mà còn ảnh hưởng đến công bằng giáo dục của một thành phố, thậm chí cả xã hội. (Ôn 不只是……，更是…… — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "这首歌在全世界乃至全国都很流行。",
+     "why": "Thứ tự phải tăng dần: thành phần sau 乃至 phải lớn hơn (全国 → 全世界).",
+     "right": "这首歌在全国乃至全世界都很流行。"
+    },
+    {
+     "wrong": "他忙得乃至连饭都没吃。",
+     "why": "乃至 là liên từ nối thành phần song song, không dùng như phó từ trước động từ; ở đây phải dùng 甚至.",
+     "right": "他忙得甚至连饭都没吃。"
+    }
+   ]
+  },
+  {
+   "point": "越发",
+   "explain": "越发 là PHÓ TỪ CHỈ MỨC ĐỘ, nghĩa là 更加 (càng thêm), biểu thị so với trước kia thì mức độ sâu hơn. Tác dụng giống khung 越……越……, nhưng 越发 chỉ cần MỘT vế: nguyên nhân / mốc thời gian nêu trước, rồi Chủ ngữ + 越发 + tính từ / động từ tâm lý (越发吃香, 越发有干劲, 越发感到焦虑). Có thể kết hợp: 越……，越发…… Sau 越发 không thêm 很 / 非常. So với 越来越: 越来越 tả sự biến đổi liên tục theo thời gian (天气越来越冷), còn 越发 nhấn mạnh “sau khi có sự việc A thì càng…”, văn viết hơn. Đừng đọc theo Hán Việt “việt phát”.",
+   "rule": "（nguyên nhân / thời điểm），Chủ ngữ + <strong style='color:var(--sky-d)'>越发</strong> + Adj / V tâm lý（+ 了）　|　越 + A，<strong style='color:var(--sky-d)'>越发</strong> + B",
+   "examples": [
+    {
+     "zh": "一开始这些学校旁边是没有那么多房子的，就因为师资力量雄厚，使周边的房子越发吃香。",
+     "py": "Yì kāishǐ zhèxiē xuéxiào pángbiān shì méiyǒu nàme duō fángzi de, jiù yīnwèi shīzī lìliang xiónghòu, shǐ zhōubiān de fángzi yuèfā chīxiāng.",
+     "vn": "Lúc đầu cạnh những trường này không có nhiều nhà như vậy, chỉ vì đội ngũ giáo viên hùng hậu mà nhà cửa xung quanh ngày càng đắt khách."
+    },
+    {
+     "zh": "听到这一激动人心的消息，同学们越发有干劲了。",
+     "py": "Tīngdào zhè yì jīdòng rénxīn de xiāoxi, tóngxuémen yuèfā yǒu gànjìn le.",
+     "vn": "Nghe được tin vui phấn khởi này, các bạn trong lớp càng thêm hăng hái."
+    },
+    {
+     "zh": "当今社会，职场竞争越来越激烈，这也让人们越发感到焦虑不安。",
+     "py": "Dāngjīn shèhuì, zhíchǎng jìngzhēng yuèláiyuè jīliè, zhè yě ràng rénmen yuèfā gǎndào jiāolǜ bù'ān.",
+     "vn": "Xã hội ngày nay, cạnh tranh nơi công sở ngày càng gay gắt, điều đó cũng khiến người ta càng thấy lo âu bất an."
+    },
+    {
+     "zh": "父母越是逼他补课，他反倒越发讨厌学习了。",
+     "py": "Fùmǔ yuè shì bī tā bǔkè, tā fǎndào yuèfā tǎoyàn xuéxí le.",
+     "vn": "Bố mẹ càng ép cậu ấy học thêm, cậu ấy ngược lại càng ghét học. (Ôn 反倒 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "退休以后，爷爷越发很健康了。",
+     "why": "越发 đã chỉ mức độ, không thêm 很 phía sau.",
+     "right": "退休以后，爷爷越发健康了。"
+    },
+    {
+     "wrong": "天气越发越冷了。",
+     "why": "Không ghép 越发 với 越; dùng 越来越 hoặc chỉ 越发.",
+     "right": "天气越来越冷了。"
+    }
+   ]
+  },
+  {
+   "point": "何以见得",
+   "explain": "何以见得 = 如何知道, 如何看得出来 (làm sao biết, làm sao thấy được). Dùng giọng HỎI VẶN (反问), hỏi “dựa vào cái gì mà dám khẳng định như vậy”. 何以 = 凭什么 / 怎么 (văn ngôn), 见得 = thấy được. Có hai cách dùng: ① tự thành một câu hỏi ngắn: 何以见得？ / 何以见得呢？ — để chất vấn người khác (例2) hoặc để TỰ ĐẶT CÂU HỎI rồi giải thích, một thủ pháp rất hay trong văn nghị luận (bài khoá: nêu luận điểm → 何以见得呢？ → đưa dẫn chứng); ② đứng trước mệnh đề: 何以见得这件事就是他做的呢？ Sắc thái văn viết, hơi kiểu cách. Khẩu ngữ nói 你怎么知道……？/ 凭什么这么说？",
+   "rule": "Luận điểm。<strong style='color:var(--sky-d)'>何以见得（呢）</strong>？+ dẫn chứng　|　<strong style='color:var(--sky-d)'>何以见得</strong> + mệnh đề（呢）？",
+   "examples": [
+    {
+     "zh": "中国的学区房是好学区带动了高房价，而外国的学区房是高房价带动了好学区。何以见得呢？",
+     "py": "Zhōngguó de xuéqūfáng shì hǎo xuéqū dàidòng le gāo fángjià, ér wàiguó de xuéqūfáng shì gāo fángjià dàidòng le hǎo xuéqū. Héyǐ jiàn de ne?",
+     "vn": "Nhà khu trường điểm ở Trung Quốc là do khu trường tốt kéo giá nhà lên, còn ở nước ngoài là giá nhà cao kéo theo khu trường tốt. Dựa vào đâu mà nói vậy?"
+    },
+    {
+     "zh": "你说你把我当真正的朋友，但何以见得？你骗了我不止一次啊！",
+     "py": "Nǐ shuō nǐ bǎ wǒ dāng zhēnzhèng de péngyou, dàn héyǐ jiàn de? Nǐ piàn le wǒ bùzhǐ yí cì a!",
+     "vn": "Cậu nói coi tớ là bạn thật lòng, nhưng lấy gì chứng minh? Cậu lừa tớ không chỉ một lần rồi đấy!"
+    },
+    {
+     "zh": "你为什么那么怀疑他，何以见得这件事就是他做的呢？",
+     "py": "Nǐ wèishénme nàme huáiyí tā, héyǐ jiàn de zhè jiàn shì jiùshì tā zuò de ne?",
+     "vn": "Sao cậu nghi ngờ anh ấy đến thế, dựa vào đâu mà nói việc này là anh ấy làm?"
+    },
+    {
+     "zh": "有人说网课的效果反倒比面授好，何以见得？我们来看几组数据。",
+     "py": "Yǒurén shuō wǎngkè de xiàoguǒ fǎndào bǐ miàn shòu hǎo, héyǐ jiàn de? Wǒmen lái kàn jǐ zǔ shùjù.",
+     "vn": "Có người nói học trực tuyến hiệu quả ngược lại còn tốt hơn học trực tiếp, dựa vào đâu? Chúng ta xem vài số liệu. (Ôn 反倒 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "何以见得他不来了吗？",
+     "why": "何以见得 đã là câu hỏi, cuối câu không dùng 吗; có thể dùng 呢 hoặc không.",
+     "right": "何以见得他不来了呢？"
+    },
+    {
+     "wrong": "妈妈，何以见得今天要下雨？",
+     "why": "Nói chuyện thân mật với mẹ mà dùng 何以见得 (văn viết, giọng chất vấn) nghe rất kỳ; khẩu ngữ dùng 你怎么知道.",
+     "right": "妈妈，你怎么知道今天要下雨？"
+    }
+   ]
+  },
+  {
+   "point": "不妨",
+   "explain": "不妨 là PHÓ TỪ NGỮ KHÍ, biểu thị “có thể thử làm, sai cũng không sao” (表示可以试试去做，错了也不要紧). Dùng để đưa ra LỜI GỢI Ý nhẹ nhàng, lịch sự: 你不妨试一试, 我们不妨来看看. Vị trí: sau chủ ngữ, trước động từ; động từ sau 不妨 thường ở dạng nhẹ: V一V, V一下, V看, 先…… Trong văn nghị luận, 我们不妨来看看…… là câu chuyển ý rất hay để dẫn vào phần phân tích (như bài khoá). Phân biệt: 何必 = “cần gì phải” (khuyên ĐỪNG làm); 未免 = “khó tránh khỏi hơi…” (chê nhẹ); 不如 = “chi bằng” (so sánh hai cách). Không có dạng khẳng định *妨.",
+   "rule": "Chủ ngữ + <strong style='color:var(--sky-d)'>不妨</strong> + V 一 V / V 一下 / V 看 / 先 + V",
+   "examples": [
+    {
+     "zh": "我们不妨来看看这些学区房的来历，众所周知现在太多人想让孩子赢在起跑线上，把孩子送进这些学校读书，于是不停地在所属学区买买买，房价便自然水涨船高了。",
+     "py": "Wǒmen bùfáng lái kànkan zhèxiē xuéqūfáng de láilì, zhòngsuǒzhōuzhī xiànzài tài duō rén xiǎng ràng háizi yíng zài qǐpǎoxiàn shàng, bǎ háizi sòngjìn zhèxiē xuéxiào dúshū, yúshì bù tíng de zài suǒshǔ xuéqū mǎi mǎi mǎi, fángjià biàn zìrán shuǐzhǎng-chuángāo le.",
+     "vn": "Chúng ta cứ thử xem qua lai lịch của những căn nhà khu trường điểm này: ai cũng biết bây giờ quá nhiều người muốn con mình “thắng ngay từ vạch xuất phát”, gửi con vào học những trường ấy, thế là cứ mua, mua, mua không ngừng trong khu tuyển sinh, giá nhà đương nhiên “nước lên thuyền lên”."
+    },
+    {
+     "zh": "据说这个药效果很好，你不妨试一试。",
+     "py": "Jùshuō zhège yào xiàoguǒ hěn hǎo, nǐ bùfáng shì yi shì.",
+     "vn": "Nghe nói thuốc này hiệu quả lắm, bạn cứ thử xem."
+    },
+    {
+     "zh": "同学之间有什么意见不妨当面提出来，不要在背后议论。",
+     "py": "Tóngxué zhījiān yǒu shénme yìjiàn bùfáng dāngmiàn tíchū lái, búyào zài bèihòu yìlùn.",
+     "vn": "Giữa bạn học với nhau có ý kiến gì thì cứ nói thẳng ra trước mặt, đừng bàn tán sau lưng."
+    },
+    {
+     "zh": "换一个角度来看，孩子没考上名校也不一定是坏事，你不妨跟他好好谈谈。",
+     "py": "Huàn yí ge jiǎodù lái kàn, háizi méi kǎoshàng míngxiào yě bùyídìng shì huàishì, nǐ bùfáng gēn tā hǎohāo tántan.",
+     "vn": "Nhìn từ một góc độ khác, con không đỗ trường danh tiếng cũng chưa chắc là chuyện xấu, anh cứ thử nói chuyện đàng hoàng với cháu xem. (Ôn 换一个角度来看 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "这件事你不妨不要告诉他。",
+     "why": "不妨 dùng để khuyên NÊN thử làm; muốn khuyên đừng làm dùng 最好别 / 还是别.",
+     "right": "这件事你最好别告诉他。"
+    },
+    {
+     "wrong": "他不妨了去医院检查一下。",
+     "why": "不妨 là lời gợi ý cho việc chưa làm, sau 不妨 không thêm 了.",
+     "right": "他不妨去医院检查一下。"
+    }
+   ]
+  },
+  {
+   "point": "（不过／但／可是）话又说回来，……",
+   "explain": "Đây là khuôn KHẨU NGỮ (口语格式) biểu thị CHUYỂN Ý hoặc QUÁ ĐỘ: sau khi đã nói một mặt của vấn đề, người nói quay lại xét từ GÓC ĐỘ, LẬP TRƯỜNG NGƯỢC LẠI (从相反的角度、立场来思考问题). Trước 话又说回来 thường có 不过 / 但(是) / 可是 để nhấn mạnh sự chuyển ý; có dấu phẩy sau. Tiếng Việt tương đương rất sát: “nói đi cũng phải nói lại”, “nhưng mặt khác”. Trong bài khoá, câu này dùng để chuyển sang một nguyên nhân khác (không có hộ khẩu nên chỉ cần thuê nhà). Dù là khẩu ngữ, nó vẫn hay xuất hiện trong văn chính luận mang giọng trò chuyện. Gần nghĩa: 换一个角度（来看） (顶石 Bài 1).",
+   "rule": "Ý thứ nhất，<strong style='color:var(--sky-d)'>（不过 / 但 / 可是）话又说回来</strong>，ý từ góc độ ngược lại",
+   "examples": [
+    {
+     "zh": "话又说回来，因为国外是没有户口户籍这个概念的，所以很多人不用在那里买房。",
+     "py": "Huà yòu shuō huilai, yīnwèi guówài shì méiyǒu hùkǒu hùjí zhège gàiniàn de, suǒyǐ hěn duō rén búyòng zài nàli mǎi fáng.",
+     "vn": "Nhưng nói đi cũng phải nói lại, vì ở nước ngoài không có khái niệm hộ khẩu, hộ tịch nên nhiều người không cần mua nhà ở đó."
+    },
+    {
+     "zh": "虽然你不在乎别人在背后说什么，但是话又说回来，人言可畏，你还是小心为好。",
+     "py": "Suīrán nǐ bú zàihu biérén zài bèihòu shuō shénme, dànshì huà yòu shuō huilai, rényán-kěwèi, nǐ háishi xiǎoxīn wèi hǎo.",
+     "vn": "Tuy bạn không để tâm người khác nói gì sau lưng, nhưng nói đi cũng phải nói lại, miệng lưỡi thế gian đáng sợ lắm, bạn vẫn nên cẩn thận thì hơn."
+    },
+    {
+     "zh": "独身主义者现在越来越多，他们享受自由，可是话又说回来，一个人生活会不会孤独呢？",
+     "py": "Dúshēn zhǔyìzhě xiànzài yuèláiyuè duō, tāmen xiǎngshòu zìyóu, kěshì huà yòu shuō huilai, yí ge rén shēnghuó huì bu huì gūdú ne?",
+     "vn": "Người theo chủ nghĩa độc thân bây giờ ngày càng nhiều, họ tận hưởng tự do, nhưng nói đi cũng phải nói lại, sống một mình liệu có cô đơn không?"
+    },
+    {
+     "zh": "名校的教学质量确实好，不过话又说回来，孩子能不能成才，归根到底还要靠自己。",
+     "py": "Míngxiào de jiàoxué zhìliàng quèshí hǎo, búguò huà yòu shuō huilai, háizi néng bu néng chéng cái, guīgēndàodǐ hái yào kào zìjǐ.",
+     "vn": "Chất lượng giảng dạy của trường danh tiếng quả thật tốt, nhưng nói đi cũng phải nói lại, con có thành tài hay không suy cho cùng vẫn phải dựa vào bản thân."
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他学习很努力，话又说回来，他每次都考第一。",
+     "why": "话又说回来 phải dẫn ra ý từ góc độ NGƯỢC lại; “luôn đứng đầu” cùng chiều với “học chăm” nên dùng 所以 / 难怪.",
+     "right": "他学习很努力，难怪每次都考第一。"
+    },
+    {
+     "wrong": "这件衣服很贵，话又说回来质量很好。",
+     "why": "Sau 话又说回来 cần dấu phẩy; nên thêm 不过 / 但 cho rõ sự chuyển ý.",
+     "right": "这件衣服很贵，不过话又说回来，质量很好。"
+    }
+   ]
+  },
+  {
+   "point": "区别在于 + N／句子",
+   "explain": "在于 là động từ (văn viết) nghĩa là “nằm ở, là ở” — chỉ ra bản chất, mấu chốt. 区别在于 + DANH TỪ hoặc cả MỆNH ĐỀ = “chỗ khác nhau nằm ở…”. Cấu trúc đầy đủ: A 和 B 的区别在于…… hoặc hỏi: 区别在哪儿？/ 区别何在？ Cùng khuôn này còn có: 关键在于, 问题在于, 原因在于, 核心在于 (bài khoá: 核心在于生源). Đây là khung câu cốt lõi của bài văn SO SÁNH (写作二 如何进行比较). Chú ý: sau 在于 không thêm 是 (*区别在于是……), và 在于 không dùng ở dạng phủ định thông thường.",
+   "rule": "A 和 B 的 <strong style='color:var(--sky-d)'>区别在于</strong> + N / mệnh đề　·　（第一个 / 第二个）<strong style='color:var(--sky-d)'>区别在于</strong>……　·　关键 / 问题 / 核心 + <strong style='color:var(--sky-d)'>在于</strong>……",
+   "examples": [
+    {
+     "zh": "那第二个区别在哪儿呢？第二个区别在于私立学校。",
+     "py": "Nà dì-èr ge qūbié zài nǎr ne? Dì-èr ge qūbié zàiyú sīlì xuéxiào.",
+     "vn": "Vậy điểm khác thứ hai nằm ở đâu? Điểm khác thứ hai nằm ở trường tư thục."
+    },
+    {
+     "zh": "人和动物的重要区别在于人能够制造和使用劳动工具。",
+     "py": "Rén hé dòngwù de zhòngyào qūbié zàiyú rén nénggòu zhìzào hé shǐyòng láodòng gōngjù.",
+     "vn": "Điểm khác biệt quan trọng giữa người và động vật là con người biết chế tạo và sử dụng công cụ lao động."
+    },
+    {
+     "zh": "私立学校和公立学校的区别在于资金来源不同。",
+     "py": "Sīlì xuéxiào hé gōnglì xuéxiào de qūbié zàiyú zījīn láiyuán bùtóng.",
+     "vn": "Trường tư và trường công khác nhau ở nguồn vốn."
+    },
+    {
+     "zh": "这两所大学的区别并非在于师资，而在于生源。",
+     "py": "Zhè liǎng suǒ dàxué de qūbié bìngfēi zàiyú shīzī, ér zàiyú shēngyuán.",
+     "vn": "Chỗ khác nhau của hai trường đại học này không phải ở đội ngũ giáo viên mà là ở nguồn sinh viên. (Ôn 并非 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "中国菜和越南菜的区别在于是调料不同。",
+     "why": "Sau 在于 không thêm 是.",
+     "right": "中国菜和越南菜的区别在于调料不同。"
+    },
+    {
+     "wrong": "我和姐姐的区别是在于性格。",
+     "why": "Đã dùng 在于 thì bỏ 是 (hoặc chỉ dùng 是, không dùng cả hai).",
+     "right": "我和姐姐的区别在于性格。"
+    }
+   ]
+  },
+  {
+   "point": "脱胎于 + N",
+   "explain": "脱胎于 + N là cách nói VÍ VON (比喻): một sự vật được “thai nghén”, biến đổi từ một sự vật khác mà sinh ra (一事物由另一事物孕育变化而产生). 于 = 从 (từ). Cấu trúc: A 脱胎于 B (A ra đời từ B), thường thêm 是……的 để nhấn mạnh: A 是脱胎于 B 的. Tiếng Việt có cách nói y hệt “thoát thai từ”. Dùng cho chế độ, nghệ thuật, kỹ thuật, tác phẩm… (không dùng cho người sinh ra theo nghĩa đen). Gần nghĩa: 来源于, 起源于, 发源于 (điểm 发源 trong từ mới), nhưng 脱胎于 nhấn mạnh có sự BIẾN ĐỔI thành cái mới. Văn viết.",
+   "rule": "A（是）<strong style='color:var(--sky-d)'>脱胎于</strong> B（的）　— A thoát thai, biến đổi từ B",
+   "examples": [
+    {
+     "zh": "而私立学校呢，又是脱胎于贵族学校的。",
+     "py": "Ér sīlì xuéxiào ne, yòu shì tuōtāi yú guìzú xuéxiào de.",
+     "vn": "Còn trường tư thục thì lại thoát thai từ trường quý tộc."
+    },
+    {
+     "zh": "我们现今能看到的京剧剧目，有很多都脱胎于昆曲。",
+     "py": "Wǒmen xiàn jīn néng kàndào de jīngjù jùmù, yǒu hěn duō dōu tuōtāi yú kūnqǔ.",
+     "vn": "Nhiều vở Kinh kịch mà ngày nay ta xem được đều thoát thai từ Côn khúc."
+    },
+    {
+     "zh": "这种技术脱胎于专业相机，让人们用手机也可以随手抓拍。",
+     "py": "Zhè zhǒng jìshù tuōtāi yú zhuānyè xiàngjī, ràng rénmen yòng shǒujī yě kěyǐ suíshǒu zhuāpāi.",
+     "vn": "Công nghệ này thoát thai từ máy ảnh chuyên nghiệp, giúp người ta dùng điện thoại cũng có thể chụp nhanh tiện tay."
+    },
+    {
+     "zh": "很多现代节日历来都有自己的传说，比如端午节就脱胎于古代的驱邪习俗。",
+     "py": "Hěn duō xiàndài jiérì lìlái dōu yǒu zìjǐ de chuánshuō, bǐrú Duānwǔ Jié jiù tuōtāi yú gǔdài de qū xié xísú.",
+     "vn": "Nhiều ngày lễ xưa nay đều có truyền thuyết riêng, chẳng hạn Tết Đoan Ngọ thoát thai từ tục trừ tà thời cổ. (Ôn 历来 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "这部电影脱胎了一本小说。",
+     "why": "脱胎 phải đi với 于 khi có nguồn gốc phía sau: 脱胎于 + N.",
+     "right": "这部电影脱胎于一本小说。"
+    },
+    {
+     "wrong": "这个品牌是脱胎于一家小工厂。",
+     "why": "Đã dùng 是 để nhấn mạnh thì cuối câu cần 的 (是……的), hoặc bỏ 是.",
+     "right": "这个品牌是脱胎于一家小工厂的。"
+    }
+   ]
+  },
+  {
+   "point": "一则……，二则……",
+   "explain": "Khung 一则……，二则…… dùng để LIỆT KÊ NGUYÊN NHÂN (列举原因), tương đương “một là…, hai là…” trong tiếng Việt. Có thể kéo dài 三则……; có thể thêm 是 / 因为: 一则是因为……，二则是…… (như bài khoá). Mỗi vế là một mệnh đề, câu thường mở đầu bằng một kết luận rồi mới liệt kê lý do. So với 一来……，二来……: nghĩa như nhau nhưng 一则 văn viết hơn; 一方面……另一方面……: nói hai mặt của sự việc, không nhất thiết là nguyên nhân; 首先……其次……: trình tự lập luận dài. Trong văn so sánh, nghị luận, 一则……二则…… giúp nêu lý do gọn, mạch lạc.",
+   "rule": "Kết luận，<strong style='color:var(--sky-d)'>一则</strong>（是因为）……，<strong style='color:var(--sky-d)'>二则</strong>（是）……（，三则……）",
+   "examples": [
+    {
+     "zh": "一则是因为优质的大学，往往会吸引更多的优秀学生，然而这些大学没有那么多宿舍，所以很多大学生可能大二就出去租房子了，二则是这些享有盛誉的大学，会吸引更多的企业去周边设立分支机构。",
+     "py": "Yìzé shì yīnwèi yōuzhì de dàxué, wǎngwǎng huì xīyǐn gèng duō de yōuxiù xuésheng, rán'ér zhèxiē dàxué méiyǒu nàme duō sùshè, suǒyǐ hěn duō dàxuéshēng kěnéng dà'èr jiù chūqu zū fáng zi le, èrzé shì zhèxiē xiǎngyǒu shèngyù de dàxué, huì xīyǐn gèng duō de qǐyè qù zhōubiān shèlì fēnzhī jīgòu.",
+     "vn": "Một là vì trường đại học chất lượng thường thu hút nhiều sinh viên giỏi hơn, nhưng các trường này lại không có nhiều ký túc xá, nên nhiều sinh viên có khi lên năm hai đã ra ngoài thuê nhà; hai là những trường lừng danh ấy sẽ thu hút thêm nhiều doanh nghiệp đến xung quanh đặt chi nhánh."
+    },
+    {
+     "zh": "乡村学校办学条件相对较差，一则专业教师人数不足，二则教学设备比较落后。",
+     "py": "Xiāngcūn xuéxiào bànxué tiáojiàn xiāngduì jiào chà, yìzé zhuānyè jiàoshī rénshù bùzú, èrzé jiàoxué shèbèi bǐjiào luòhòu.",
+     "vn": "Điều kiện dạy học ở trường nông thôn tương đối kém, một là thiếu giáo viên chuyên môn, hai là thiết bị dạy học khá lạc hậu."
+    },
+    {
+     "zh": "夏天空调温度设置26度，一则不容易得空调病，二则节约能源。",
+     "py": "Xiàtiān kōngtiáo wēndù shèzhì 26 dù, yìzé bù róngyì dé kōngtiáobìng, èrzé jiéyuē néngyuán.",
+     "vn": "Mùa hè để điều hoà 26 độ, một là không dễ bị “bệnh điều hoà”, hai là tiết kiệm năng lượng."
+    },
+    {
+     "zh": "我没去那所名校，一则学费未免太贵，二则离家太远，三则我更喜欢现在这所学校的专业。",
+     "py": "Wǒ méi qù nà suǒ míngxiào, yìzé xuéfèi wèimiǎn tài guì, èrzé lí jiā tài yuǎn, sānzé wǒ gèng xǐhuan xiànzài zhè suǒ xuéxiào de zhuānyè.",
+     "vn": "Tôi không vào trường danh tiếng ấy, một là học phí quả là quá đắt, hai là xa nhà quá, ba là tôi thích chuyên ngành của trường hiện tại hơn. (Ôn 未免 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我不想去，一则太远，二来太贵。",
+     "why": "Hai vế phải cùng một khung: 一则……二则…… hoặc 一来……二来……, không trộn.",
+     "right": "我不想去，一则太远，二则太贵。"
+    },
+    {
+     "wrong": "一则他很聪明，二则他考上了名牌大学。",
+     "why": "一则……二则…… liệt kê NGUYÊN NHÂN song song; “đỗ trường danh tiếng” là kết quả của “thông minh” chứ không phải nguyên nhân thứ hai.",
+     "right": "他之所以考上了名牌大学，一则很聪明，二则很努力。"
+    }
+   ]
+  },
+  {
+   "point": "如此一来 + ……",
+   "explain": "如此一来 = 这样一来 (như vậy thì, làm như thế thì). Đứng đầu vế sau, sau một tình huống / biện pháp đã nêu, để dẫn ra KẾT QUẢ tất yếu của nó. Sách ghi “一般用于假设”: thường dùng khi nêu kết quả của một giả định / một biện pháp (nếu làm như vậy thì sẽ…), nên vế sau hay có 就 / 会 / 便 / 可以 / 也就. 如此 = 这样 (văn ngôn), nên 如此一来 trang trọng hơn 这样一来 — rất hợp văn nghị luận, báo chí. Sau 如此一来 thường có dấu phẩy.",
+   "rule": "Tình huống / biện pháp，<strong style='color:var(--sky-d)'>如此一来</strong>，kết quả（就 / 会 / 便 / 也就……）",
+   "examples": [
+    {
+     "zh": "如此一来，工作机会也就增加了。",
+     "py": "Rúcǐ yì lái, gōngzuò jīhuì yě jiù zēngjiā le.",
+     "vn": "Như vậy, cơ hội việc làm cũng tăng lên."
+    },
+    {
+     "zh": "城市规划有助于缓解交通压力，如此一来，人们的出行会更加便利。",
+     "py": "Chéngshì guīhuà yǒuzhù yú huǎnjiě jiāotōng yālì, rúcǐ yì lái, rénmen de chūxíng huì gèngjiā biànlì.",
+     "vn": "Quy hoạch đô thị giúp giảm áp lực giao thông, như vậy việc đi lại của người dân sẽ thuận tiện hơn."
+    },
+    {
+     "zh": "现在很多数据都可以上传到网络，如此一来，可以保证数据的安全。",
+     "py": "Xiànzài hěn duō shùjù dōu kěyǐ shàng chuándào wǎngluò, rúcǐ yì lái, kěyǐ bǎozhèng shùjù de ānquán.",
+     "vn": "Giờ nhiều dữ liệu có thể tải lên mạng, như thế có thể đảm bảo an toàn dữ liệu."
+    },
+    {
+     "zh": "学生改为就近入学，如此一来，家长就不必费尽心机去买学区房了。",
+     "py": "Xuésheng gǎiwéi jiùjìn rùxué, rúcǐ yì lái, jiāzhǎng jiù búbì fèijìn-xīnjī qù mǎi xuéqūfáng le.",
+     "vn": "Học sinh chuyển sang học gần nhà, như vậy phụ huynh không cần vắt óc đi mua nhà khu trường điểm nữa. (Ôn 费尽心机 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "如此一来他昨天去了北京。",
+     "why": "如此一来 dẫn ra kết quả của một tình huống đã nêu ở trước, không mở đầu câu một cách “trơ trọi”; vế trước phải có nguyên nhân / biện pháp.",
+     "right": "他的工作调到了北京，如此一来，他昨天就去了北京。"
+    },
+    {
+     "wrong": "你每天早睡早起，如此一来你身体好起来。",
+     "why": "Kết quả của giả định cần 会 / 就 để nối, câu mới tự nhiên.",
+     "right": "你每天早睡早起，如此一来，身体就会好起来。"
+    }
+   ]
+  },
+  {
+   "point": "茶余饭后",
+   "explain": "成语 茶余饭后 (cháyú-fànhòu): “sau bữa cơm, lúc uống trà” → chỉ chung lúc nghỉ ngơi, rảnh rỗi (泛指休息或空闲的时候). Thường làm ĐỊNH NGỮ: 茶余饭后的谈资 / 话题 / 消遣, hoặc TRẠNG NGỮ chỉ thời gian: 茶余饭后，大家喜欢聊…… Tiếng Việt có thành ngữ rất gần là “trà dư tửu hậu” — nhưng chú ý chữ: tiếng Trung là 饭 (cơm), không phải 酒 (rượu). Trung tính, hay dùng khi nói chuyện thiên hạ bàn tán, giải trí.",
+   "rule": "<strong style='color:var(--sky-d)'>茶余饭后</strong>的 + 谈资 / 话题 / 娱乐　|　<strong style='color:var(--sky-d)'>茶余饭后</strong>，……（trạng ngữ thời gian）",
+   "examples": [
+    {
+     "zh": "一到开学季，学区房这三个字就变成了人们茶余饭后的谈资。",
+     "py": "Yí dào kāixuéjì, xuéqūfáng zhè sān ge zì jiù biànchéng le rénmen cháyú-fànhòu de tánzī.",
+     "vn": "Cứ đến mùa tựu trường, ba chữ “nhà khu trường điểm” lại thành đề tài bàn tán lúc trà dư tửu hậu."
+    },
+    {
+     "zh": "这几年，教育改革成了市民茶余饭后的热门话题。",
+     "py": "Zhè jǐ nián, jiàoyù gǎigé chéng le shìmín cháyú-fànhòu de rèmén huàtí.",
+     "vn": "Mấy năm nay, cải cách giáo dục trở thành đề tài nóng của người dân lúc rảnh rỗi."
+    },
+    {
+     "zh": "跳广场舞是城市居民茶余饭后娱乐的一种选择。",
+     "py": "Tiào guǎngchǎngwǔ shì chéngshì jūmín cháyú-fànhòu yúlè de yì zhǒng xuǎnzé.",
+     "vn": "Nhảy múa ở quảng trường là một lựa chọn giải trí lúc rảnh rỗi của cư dân thành phố."
+    },
+    {
+     "zh": "茶余饭后，爷爷历来喜欢给我们讲他年轻时候的故事。",
+     "py": "Cháyú-fànhòu, yéye lìlái xǐhuan gěi wǒmen jiǎng tā niánqīng shíhou de gùshi.",
+     "vn": "Lúc trà dư tửu hậu, ông nội xưa nay vẫn thích kể chuyện thời trẻ cho chúng tôi nghe. (Ôn 历来 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我茶余饭后了，我们出去走走吧。",
+     "why": "茶余饭后 là thành ngữ chỉ thời gian rảnh, không làm vị ngữ kèm 了; muốn nói “ăn xong rồi” dùng 吃完饭了.",
+     "right": "我吃完饭了，我们出去走走吧。"
+    },
+    {
+     "wrong": "他们的离婚成了邻居们茶余酒后的谈资。",
+     "why": "Thành ngữ tiếng Trung là 茶余饭后 (饭), không phải 酒 như “trà dư tửu hậu” tiếng Việt.",
+     "right": "他们的离婚成了邻居们茶余饭后的谈资。"
+    }
+   ]
+  },
+  {
+   "point": "层出不穷",
+   "explain": "成语 层出不穷 (céngchū-bùqióng): 层 = lặp lại, tầng tầng lớp lớp (重复); 穷 = hết (尽) → “liên tiếp không ngừng xuất hiện, không bao giờ hết” (接连不断地出现，没有穷尽). Làm VỊ NGỮ, chủ ngữ là SỰ VẬT xuất hiện nhiều: 新闻, 问题, 案件, 新产品, 新创意. Không mang tân ngữ (không nói *层出不穷新问题), không thêm 很 phía trước. Dùng được cả nghĩa tốt (新创意层出不穷) lẫn xấu (诈骗案层出不穷). Hay đi với 不仅……而且……, 越发.",
+   "rule": "Chủ ngữ (sự vật) + <strong style='color:var(--sky-d)'>层出不穷</strong>　— N 新 / 各种…… + 层出不穷",
+   "examples": [
+    {
+     "zh": "关于学区房的新闻也层出不穷。",
+     "py": "Guānyú xuéqūfáng de xīnwén yě céngchū-bùqióng.",
+     "vn": "Tin tức về nhà khu trường điểm cũng xuất hiện liên tục."
+    },
+    {
+     "zh": "经济诈骗案不仅层出不穷，而且手法越发高明。",
+     "py": "Jīngjì zhàpiàn àn bùjǐn céngchū-bùqióng, érqiě shǒufǎ yuèfā gāomíng.",
+     "vn": "Các vụ lừa đảo kinh tế không chỉ liên tiếp xảy ra mà thủ đoạn ngày càng tinh vi."
+    },
+    {
+     "zh": "在改革发展新时期，新情况、新问题层出不穷。",
+     "py": "Zài gǎigé fāzhǎn xīn shíqī, xīn qíngkuàng, xīn wèntí céngchū-bùqióng.",
+     "vn": "Trong thời kỳ mới của cải cách và phát triển, tình hình mới, vấn đề mới liên tục nảy sinh."
+    },
+    {
+     "zh": "网上的学习方法层出不穷，可并非每一种都适合自己。",
+     "py": "Wǎngshang de xuéxí fāngfǎ céngchū-bùqióng, kě bìngfēi měi yì zhǒng dōu shìhé zìjǐ.",
+     "vn": "Phương pháp học trên mạng nhiều vô kể, nhưng không phải cách nào cũng hợp với mình. (Ôn 并非 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "最近市场上层出不穷新产品。",
+     "why": "层出不穷 không mang tân ngữ; sự vật phải làm chủ ngữ.",
+     "right": "最近市场上新产品层出不穷。"
+    },
+    {
+     "wrong": "这样的问题很层出不穷。",
+     "why": "Thành ngữ đã chỉ mức độ, không thêm 很.",
+     "right": "这样的问题层出不穷。"
+    }
+   ]
+  },
+  {
+   "point": "众所周知",
+   "explain": "成语 众所周知 (zhòngsuǒzhōuzhī): 众 = mọi người, 周 = khắp → “điều mà mọi người đều biết” (大家普遍知道的). Hai cách dùng: ① đứng ĐẦU CÂU làm thành phần chêm (thường có dấu phẩy): 众所周知，…… = như mọi người đều biết; ② làm ĐỊNH NGỮ: 众所周知的事实 / 原因. Văn viết, hay dùng mở đầu lập luận để nêu một tiền đề không cần chứng minh. Lỗi hay gặp: dùng cùng 大家都知道 (lặp nghĩa), hoặc làm vị ngữ với tân ngữ (*我们众所周知……).",
+   "rule": "<strong style='color:var(--sky-d)'>众所周知</strong>，+ mệnh đề（tiền đề ai cũng biết）　|　<strong style='color:var(--sky-d)'>众所周知</strong>的 + 事实 / 原因",
+   "examples": [
+    {
+     "zh": "众所周知现在太多人想让孩子赢在起跑线上，把孩子送进这些学校读书，于是不停地在所属学区买买买，房价便自然水涨船高了。",
+     "py": "Zhòngsuǒzhōuzhī xiànzài tài duō rén xiǎng ràng háizi yíng zài qǐpǎoxiàn shàng, bǎ háizi sòngjìn zhèxiē xuéxiào dúshū, yúshì bù tíng de zài suǒshǔ xuéqū mǎi mǎi mǎi, fángjià biàn zìrán shuǐzhǎng-chuángāo le.",
+     "vn": "Ai cũng biết bây giờ quá nhiều người muốn con “thắng ngay từ vạch xuất phát”, gửi con vào học những trường ấy, thế là cứ mua, mua, mua không ngừng trong khu tuyển sinh, giá nhà đương nhiên “nước lên thuyền lên”."
+    },
+    {
+     "zh": "众所周知，文化是没有国界的，许多外国朋友慕名来学习中国功夫。",
+     "py": "Zhòngsuǒzhōuzhī, wénhuà shì méiyǒu guó jiè de, xǔduō wàiguó péngyou mùmíng lái xuéxí Zhōngguó gōngfu.",
+     "vn": "Như mọi người đều biết, văn hoá không có biên giới, nhiều bạn bè nước ngoài nghe danh mà đến học võ thuật Trung Quốc."
+    },
+    {
+     "zh": "众所周知，2022年北京冬奥会为北京的发展带来了崭新的机遇。",
+     "py": "Zhòngsuǒzhōuzhī, 2022 nián Běijīng Dōng'àohuì wèi Běijīng de fāzhǎn dàilái le zhǎnxīn de jīyù.",
+     "vn": "Như ai cũng biết, Thế vận hội mùa đông Bắc Kinh 2022 đã mang lại cơ hội hoàn toàn mới cho sự phát triển của Bắc Kinh."
+    },
+    {
+     "zh": "众所周知，河内的老城区历来是游客最爱去的地方。",
+     "py": "Zhòngsuǒzhōuzhī, Hénèi de lǎo chéng qū lìlái shì yóukè zuì ài qù de dìfang.",
+     "vn": "Ai cũng biết, khu phố cổ Hà Nội xưa nay là nơi du khách thích đến nhất. (Ôn 历来 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "众所周知，大家都知道抽烟有害健康。",
+     "why": "众所周知 đã có nghĩa “mọi người đều biết”, thêm 大家都知道 là lặp nghĩa.",
+     "right": "众所周知，抽烟有害健康。"
+    },
+    {
+     "wrong": "我们众所周知他是个好老师。",
+     "why": "众所周知 không làm vị ngữ mang tân ngữ sau chủ ngữ; đặt đầu câu hoặc làm định ngữ.",
+     "right": "众所周知，他是个好老师。"
+    }
+   ]
+  },
+  {
+   "point": "水涨船高",
+   "explain": "成语 水涨船高 (shuǐzhǎng-chuángāo): mực nước dâng thì thân thuyền cũng nổi theo (水位升高，船身也随之浮起); ví von: sự vật tăng lên theo sự nâng cao của nền tảng mà nó dựa vào (比喻事物随着它所凭借的基础的提高而增长提高). Làm VỊ NGỮ, hay đi với 随着…… (theo đà…): 随着A……，B也水涨船高. Thường có 也 / 便 / 自然 phía trước. Tiếng Việt có câu y hệt “nước lên thuyền lên”. Chú ý: B phải tăng THEO A (có quan hệ phụ thuộc), không dùng cho việc tăng một mình. 涨 đọc zhǎng.",
+   "rule": "随着 A + tăng，B（也 / 便 / 自然）+ <strong style='color:var(--sky-d)'>水涨船高</strong>（了）",
+   "examples": [
+    {
+     "zh": "众所周知现在太多人想让孩子赢在起跑线上，把孩子送进这些学校读书，于是不停地在所属学区买买买，房价便自然水涨船高了。",
+     "py": "Zhòngsuǒzhōuzhī xiànzài tài duō rén xiǎng ràng háizi yíng zài qǐpǎoxiàn shàng, bǎ háizi sòngjìn zhèxiē xuéxiào dúshū, yúshì bù tíng de zài suǒshǔ xuéqū mǎi mǎi mǎi, fángjià biàn zìrán shuǐzhǎng-chuángāo le.",
+     "vn": "Ai cũng biết bây giờ quá nhiều người muốn con “thắng ngay từ vạch xuất phát”, gửi con vào những trường ấy, thế là mua, mua, mua không ngừng trong khu tuyển sinh, giá nhà đương nhiên “nước lên thuyền lên”."
+    },
+    {
+     "zh": "随着原材料涨价，我们的产品价格也水涨船高。",
+     "py": "Suízhe yuán cáiliào zhǎngjià, wǒmen de chǎnpǐn jiàgé yě shuǐzhǎng-chuángāo.",
+     "vn": "Theo đà nguyên liệu tăng giá, giá sản phẩm của chúng tôi cũng tăng theo."
+    },
+    {
+     "zh": "随着全国经济形势好转，人民的生活水平也就水涨船高了。",
+     "py": "Suízhe quánguó jīngjì xíngshì hǎozhuǎn, rénmín de shēnghuó shuǐpíng yě jiù shuǐzhǎng-chuángāo le.",
+     "vn": "Theo đà tình hình kinh tế cả nước khởi sắc, mức sống của người dân cũng được nâng lên theo."
+    },
+    {
+     "zh": "这位歌手一夜走红，演出费用反倒没有水涨船高，因为他历来不看重钱。",
+     "py": "Zhè wèi gēshǒu yí yè zǒuhóng, yǎnchū fèiyong fǎndào méiyǒu shuǐzhǎng-chuángāo, yīnwèi tā lìlái bú kànzhòng qián.",
+     "vn": "Ca sĩ này nổi tiếng sau một đêm, cát-xê ngược lại không tăng theo, vì xưa nay anh ấy không coi trọng tiền. (Ôn 反倒, 历来 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "今天天气很好，我的心情水涨船高。",
+     "why": "水涨船高 cần quan hệ “tăng THEO một nền tảng”; tâm trạng vui vì trời đẹp không phải kiểu này — dùng 也很好 / 格外好.",
+     "right": "今天天气很好，我的心情也格外好。"
+    },
+    {
+     "wrong": "随着油价上涨，打车费也水涨船高得很快。",
+     "why": "Thành ngữ làm vị ngữ hoàn chỉnh, không mang bổ ngữ 得很快 phía sau.",
+     "right": "随着油价上涨，打车费也水涨船高。"
+    }
+   ]
+  },
+  {
+   "point": "相差无几",
+   "explain": "成语 相差无几 (xiāngchà wújǐ): 彼此没有多大差别 (giữa hai bên không có khác biệt gì lớn). 无几 = 没有多少, 不多 (không bao nhiêu). Làm VỊ NGỮ: A 和 / 与 B 相差无几, hoặc chủ ngữ số nhiều + 相差无几 (三组学生的年龄相差无几). Không thêm 很 / 非常 phía trước. Phân biệt với nhóm trái nghĩa trong 趁热打铁 二: 天差地别, 天壤之别 (khác một trời một vực); và với 一模一样 (giống hệt — mức độ mạnh hơn: không có chút khác nào). Đây cũng là khung câu “相同点” trong 写作二: A与B并无区别 / 相差无几 / 并无二致.",
+   "rule": "A 和 / 与 B <strong style='color:var(--sky-d)'>相差无几</strong>　|　（几个）N + 的 + 年龄 / 价格 / 水平…… + <strong style='color:var(--sky-d)'>相差无几</strong>",
+   "examples": [
+    {
+     "zh": "至于师资力量，因为有教师轮换制度，所以相差无几。",
+     "py": "Zhìyú shīzī lìliang, yīnwèi yǒu jiàoshī lúnhuàn zhìdù, suǒyǐ xiāngchà wújǐ.",
+     "vn": "Còn về đội ngũ giáo viên, vì có chế độ luân chuyển giáo viên nên chênh lệch không đáng kể."
+    },
+    {
+     "zh": "这两种酒的味道相差无几，我喝不出区别。",
+     "py": "Zhè liǎng zhǒng jiǔ de wèidào xiāngchà wújǐ, wǒ hē bu chū qūbié.",
+     "vn": "Vị của hai loại rượu này xêm xêm nhau, tôi uống không phân biệt được."
+    },
+    {
+     "zh": "三组学生开始学琴的年龄相差无几，都是五岁左右。",
+     "py": "Sān zǔ xuésheng kāishǐ xué qín de niánlíng xiāngchà wújǐ, dōu shì wǔ suì zuǒyòu.",
+     "vn": "Tuổi bắt đầu học đàn của ba nhóm học sinh chênh nhau không đáng kể, đều khoảng năm tuổi."
+    },
+    {
+     "zh": "按说两家店的东西相差无几，可这家的价格未免贵得太多了。",
+     "py": "Ànshuō liǎng jiā diàn de dōngxi xiāngchà wújǐ, kě zhè jiā de jiàgé wèimiǎn guì de tài duō le.",
+     "vn": "Theo lý thì đồ của hai cửa hàng xêm xêm nhau, vậy mà giá ở cửa hàng này quả là đắt hơn quá nhiều. (Ôn 按说, 未免 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "这两个城市的气温很相差无几。",
+     "why": "Thành ngữ đã chỉ mức độ, không thêm 很.",
+     "right": "这两个城市的气温相差无几。"
+    },
+    {
+     "wrong": "他们俩长得相差无几，连妈妈都分不清。",
+     "why": "“Mẹ cũng không phân biệt nổi” cho thấy giống HỆT nhau → dùng 一模一样 mới đúng mức độ.",
+     "right": "他们俩长得一模一样，连妈妈都分不清。"
+    }
+   ]
+  },
+  {
+   "point": "自然而然",
+   "explain": "成语 自然而然 (zìrán'érrán): 自由发展，必然这样 — sự việc cứ thế phát triển mà tất yếu thành ra như vậy, không cần ai can thiệp, ép buộc. Làm TRẠNG NGỮ: 自然而然就…… / 自然而然地 + V (thường có 就 / 会 đi theo). Hay đứng ở vế KẾT QUẢ của một chuỗi điều kiện: 只要……，再加上……，就自然而然…… Không nói về “thiên nhiên”. So với 自然: 自然 cũng làm trạng ngữ “đương nhiên” (房价便自然水涨船高了), nhưng 自然而然 nhấn mạnh quá trình diễn ra tự nhiên, từ từ.",
+   "rule": "（Điều kiện / quá trình），A <strong style='color:var(--sky-d)'>自然而然（地）</strong> + 就 / 会 + V",
+   "examples": [
+    {
+     "zh": "富人多，学校生源就好，这个学校自然而然就成了好学校了，这就是国外高房价带动了好学区的逻辑。",
+     "py": "Fùrén duō, xuéxiào shēngyuán jiù hǎo, zhège xuéxiào zìrán'érrán jiù chéng le hǎo xuéxiào le, zhè jiùshì guówài gāo fángjià dàidòng le hǎo xuéqū de luóji.",
+     "vn": "Người giàu nhiều thì nguồn học sinh của trường tốt, ngôi trường ấy tự nhiên trở thành trường tốt. Đó chính là logic “giá nhà cao kéo theo khu trường tốt” ở nước ngoài."
+    },
+    {
+     "zh": "写毛笔字没有什么捷径可言，经过一段时间苦练，字自然而然就能写好了。",
+     "py": "Xiě máobǐzì méiyǒu shénme jiéjìng kě yán, jīngguò yí duàn shíjiān kǔliàn, zì zìrán'érrán jiù néng xiěhǎo le.",
+     "vn": "Viết chữ bút lông chẳng có đường tắt nào, khổ luyện một thời gian thì chữ tự nhiên sẽ đẹp."
+    },
+    {
+     "zh": "只要情绪乐观，再加上适当锻炼，你这点小病，会自然而然地好起来的。",
+     "py": "Zhǐyào qíngxù lèguān, zài jiāshang shìdàng duànliàn, nǐ zhè diǎn xiǎo bìng, huì zìrán'érrán de hǎoqǐlai de.",
+     "vn": "Chỉ cần tinh thần lạc quan, thêm vào đó tập luyện hợp lý, bệnh vặt này của anh sẽ tự nhiên khỏi thôi."
+    },
+    {
+     "zh": "父母历来爱看书，孩子在这样的家庭里长大，自然而然也爱上了读书。",
+     "py": "Fùmǔ lìlái ài kànshū, háizi zài zhèyàng de jiātíng lǐ zhǎngdà, zìrán'érrán yě àishàng le dúshū.",
+     "vn": "Bố mẹ xưa nay mê đọc sách, đứa trẻ lớn lên trong gia đình như vậy tự nhiên cũng yêu đọc sách. (Ôn 历来 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "这里的自然而然很美。",
+     "why": "自然而然 không phải “thiên nhiên”; nói về phong cảnh thiên nhiên dùng 自然风光.",
+     "right": "这里的自然风光很美。"
+    },
+    {
+     "wrong": "我自然而然地去买了学区房，因为我花了三年时间计划。",
+     "why": "自然而然 là “tự diễn ra, không cố ý”; mua nhà sau 3 năm lên kế hoạch là việc cố ý — dùng 终于.",
+     "right": "我花了三年时间计划，终于买了学区房。"
+    }
+   ]
+  },
+  {
+   "point": "砸锅卖铁",
+   "explain": "成语 砸锅卖铁 (záguō-màitiě): đập nồi đi bán sắt vụn (砸了锅去卖废铁) — nghèo đến cùng cực nên không chừa đường lui (表示穷到极点，故而不留后路); cũng ví với việc đem hết tất cả những gì mình có ra (也比喻把所有的都拿出来了). Hay dùng trong câu NHƯỢNG BỘ để thể hiện quyết tâm: 就是 / 即使 / 哪怕 + 砸锅卖铁 + 也 + 要 / 会……; hoặc làm định ngữ: 砸锅卖铁要去买房子的故事. Khẩu ngữ, cường điệu. Tiếng Việt gần với “bán nhà bán cửa”, “dốc hết gia tài”, “bán cả nồi niêu”.",
+   "rule": "<strong style='color:var(--sky-d)'>就是 / 即使 / 哪怕 + 砸锅卖铁</strong>，也 + 要 / 会 + V　|　<strong style='color:var(--sky-d)'>砸锅卖铁</strong> + (也要) + V（买房 / 供孩子上学）",
+   "examples": [
+    {
+     "zh": "所以国外就没有那么多砸锅卖铁要去买房子的故事了。",
+     "py": "Suǒyǐ guówài jiù méiyǒu nàme duō záguō-màitiě yào qù mǎi fáng zi de gùshi le.",
+     "vn": "Vì vậy ở nước ngoài không có nhiều chuyện “đập nồi bán sắt” để mua nhà như thế."
+    },
+    {
+     "zh": "中国人相信知识改变命运，就是砸锅卖铁也会供孩子上学。",
+     "py": "Zhōngguórén xiāngxìn zhīshi gǎibiàn mìngyùn, jiùshì záguō-màitiě yě huì gōng háizi shàngxué.",
+     "vn": "Người Trung Quốc tin tri thức thay đổi số phận, dù có phải bán hết gia tài cũng sẽ nuôi con ăn học."
+    },
+    {
+     "zh": "欠你的账，即使砸锅卖铁我也一定会还上的。",
+     "py": "Qiàn nǐ de zhàng, jíshǐ záguō-màitiě wǒ yě yídìng huì huánshang de.",
+     "vn": "Món nợ tôi nợ anh, dù có phải bán cả nồi niêu tôi cũng nhất định trả đủ."
+    },
+    {
+     "zh": "无论如何都要让女儿上大学，就是砸锅卖铁我们也愿意。",
+     "py": "Wúlùn rúhé dōu yào ràng nǚ'ér shàng dàxué, jiùshì záguō-màitiě wǒmen yě yuànyì.",
+     "vn": "Bằng mọi giá cũng phải cho con gái học đại học, dù có phải dốc hết gia tài chúng tôi cũng cam lòng. (Ôn 无论如何……都 — 顶石 Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他很砸锅卖铁，为了买房子。",
+     "why": "砸锅卖铁 không nhận 很; dùng trong câu nhượng bộ hoặc làm cụm động từ.",
+     "right": "为了买房子，他不惜砸锅卖铁。"
+    },
+    {
+     "wrong": "我们就是砸锅卖铁，所以要供你读书。",
+     "why": "Câu nhượng bộ 就是……也……, không dùng 所以.",
+     "right": "我们就是砸锅卖铁，也要供你读书。"
+    }
+   ]
+  }
+ ]
+}

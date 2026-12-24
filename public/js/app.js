@@ -768,15 +768,15 @@
 
   /* ---------------- Level cards ---------------- */
 
-  var DASHBOARD_LEVEL_IDS = ['hsk1', 'hsk1v3', 'hsk2v3', 'hsk3v3', 'hsk4v3', 'hsk2', 'hsk3', 'hsk4', 'hsk5', 'hsk6', 'yct'];
+  var DASHBOARD_LEVEL_IDS = ['hsk1', 'hsk1v3', 'hsk2v3', 'hsk3v3', 'hsk4v3', 'hsk2', 'hsk3', 'hsk4', 'hsk5', 'hsk6', 'dingshi', 'yct'];
   // Moi cap do cung mot mau nhan (do) — phan biet bang ten, khong bang mau
-  var LEVEL_COLOR = { hsk1v3: 'red', hsk2v3: 'green', hsk3v3: 'gold', hsk4v3: 'teal', hsk1: 'purple', hsk2: 'blue', hsk3: 'teal', hsk4: 'orange', hsk5: 'red', hsk6: 'green', yct: 'blue' };
+  var LEVEL_COLOR = { hsk1v3: 'red', hsk2v3: 'green', hsk3v3: 'gold', hsk4v3: 'teal', hsk1: 'purple', hsk2: 'blue', hsk3: 'teal', hsk4: 'orange', hsk5: 'red', hsk6: 'green', dingshi: 'purple', yct: 'blue' };
   // Chu Han lon in mo o goc the cap do
-  var LEVEL_ZH = { hsk1: '一', hsk1v3: '一', hsk2v3: '二', hsk3v3: '三', hsk4v3: '四', hsk2: '二', hsk3: '三', hsk4: '四', hsk5: '五', hsk6: '六', yct: '童' };
+  var LEVEL_ZH = { hsk1: '一', hsk1v3: '一', hsk2v3: '二', hsk3v3: '三', hsk4v3: '四', hsk2: '二', hsk3: '三', hsk4: '四', hsk5: '五', hsk6: '六', dingshi: '顶', yct: '童' };
   // Nhan hien trong o vuong mau cua the cap do: [dong nho, so lon]
-  var LEVEL_MARK = { hsk1: ['HSK', '1'], hsk1v3: ['HSK 3.0', '1'], hsk2v3: ['HSK 3.0', '2'], hsk3v3: ['HSK 3.0', '3'], hsk4v3: ['HSK 3.0', '4'], hsk2: ['HSK', '2'], hsk3: ['HSK', '3'], hsk4: ['HSK', '4'], hsk5: ['HSK', '5'], hsk6: ['HSK', '6'], yct: ['YCT', '1'] };
-  var LEVEL_CARD_NAME = { hsk1: 'HSK 1', hsk1v3: 'HSK 1 · 3.0', hsk2v3: 'HSK 2 · 3.0', hsk3v3: 'HSK 3 · 3.0', hsk4v3: 'HSK 4 · 3.0', hsk2: 'HSK 2', hsk3: 'HSK 3', hsk4: 'HSK 4', hsk5: 'HSK 5', hsk6: 'HSK 6', yct: 'YCT Thiếu nhi' };
-  var READY_LEVELS = { hsk1: true, hsk1v3: true, hsk2v3: true, hsk3v3: true, hsk4v3: true, hsk2: true, hsk3: true, hsk4: true, hsk5: true, hsk6: true, yct: true };
+  var LEVEL_MARK = { hsk1: ['HSK', '1'], hsk1v3: ['HSK 3.0', '1'], hsk2v3: ['HSK 3.0', '2'], hsk3v3: ['HSK 3.0', '3'], hsk4v3: ['HSK 3.0', '4'], hsk2: ['HSK', '2'], hsk3: ['HSK', '3'], hsk4: ['HSK', '4'], hsk5: ['HSK', '5'], hsk6: ['HSK', '6'], dingshi: ['Cao cấp', '顶石'], yct: ['YCT', '1'] };
+  var LEVEL_CARD_NAME = { hsk1: 'HSK 1', hsk1v3: 'HSK 1 · 3.0', hsk2v3: 'HSK 2 · 3.0', hsk3v3: 'HSK 3 · 3.0', hsk4v3: 'HSK 4 · 3.0', hsk2: 'HSK 2', hsk3: 'HSK 3', hsk4: 'HSK 4', hsk5: 'HSK 5', hsk6: 'HSK 6', dingshi: '顶石中文 · Cao cấp', yct: 'YCT Thiếu nhi' };
+  var READY_LEVELS = { hsk1: true, hsk1v3: true, hsk2v3: true, hsk3v3: true, hsk4v3: true, hsk2: true, hsk3: true, hsk4: true, hsk5: true, hsk6: true, dingshi: true, yct: true };
   // Cap dang hoc: chua hoc bai nao thi de trong (khong mac dinh to dam cap nao, hoc sinh tu chon)
   var practiceLevel = null;
 
@@ -799,7 +799,8 @@
     hsk3: 'Đã xong HSK 2 · giao tiếp hằng ngày',
     hsk4: 'Đã xong HSK 3 · giao tiếp khá, đọc hiểu',
     hsk5: 'Đã xong HSK 4 · trình độ cao cấp',
-    hsk6: 'Đã xong HSK 5 · đọc hiểu, tóm tắt văn bản dài'
+    hsk6: 'Đã xong HSK 5 · đọc hiểu, tóm tắt văn bản dài',
+    dingshi: 'Đã xong HSK 6 · đọc bài báo, nghị luận, thảo luận xã hội'
   };
   /* Trang bai hoc co duoi .html nen CDN phuc vu thang, khong qua Node va
      KHONG co header cache — trinh duyet giu ban cu hang ngay troi. Gan them
@@ -823,7 +824,7 @@
   // Trang chu chia cap do thanh nhom de khong chon nham giao trinh moi / cu
   var NHOM_CAP = [
     { key: 'v3', ten: 'HSK 3.0 — giáo trình mới', phu: 'Thi theo chuẩn mới từ 07/2026 · nên chọn nếu em mới bắt đầu', ids: ['hsk1v3', 'hsk2v3', 'hsk3v3', 'hsk4v3'], menu: 'Giáo trình mới' },
-    { key: 'cao', ten: 'HSK 4 – 6 · nâng cao', phu: 'Học tiếp sau HSK 3', ids: ['hsk4', 'hsk5', 'hsk6'], gon: true, menu: 'HSK 4 – 6 nâng cao' },
+    { key: 'cao', ten: 'HSK 4 – 6 · nâng cao + 顶石中文', phu: 'Học tiếp sau HSK 3 · 顶石中文 dành cho người đã xong HSK 6', ids: ['hsk4', 'hsk5', 'hsk6', 'dingshi'], gon: true, menu: 'HSK 4 – 6 · 顶石' },
     { key: 'cu', ten: 'HSK 1 – 3 · giáo trình cũ (2.0)', phu: 'Dành cho lớp đang học giáo trình HSK cũ', ids: ['hsk1', 'hsk2', 'hsk3'], gon: true, menu: 'Giáo trình cũ' },
     { key: 'yct', ten: 'Thiếu nhi', phu: 'Trẻ em 6–12 tuổi', ids: ['yct'], menu: 'Thiếu nhi' }
   ];
@@ -914,7 +915,7 @@
       card.innerHTML =
         (to ? '<span class="level-tag level-tag-dang">Đang học</span>'
           : id === pickId ? '<span class="level-tag level-tag-pick">✓ Gợi ý cho em</span>'
-          : (id === 'hsk1v3' || id === 'hsk2v3' || id === 'hsk3v3' || id === 'hsk4v3' ? '<span class="level-tag">Mới</span>' : '')) +
+          : (id === 'hsk1v3' || id === 'hsk2v3' || id === 'hsk3v3' || id === 'hsk4v3' || id === 'dingshi' ? '<span class="level-tag">Mới</span>' : '')) +
         '<span class="level-zh" aria-hidden="true">' + (LEVEL_ZH[id] || '') + '</span>' +
         '<span class="level-mark" aria-hidden="true"><span class="level-mark-top">' + mark[0] + '</span><span class="level-mark-num">' + mark[1] + '</span></span>' +
         '<span class="level-card-body">' +
@@ -2434,7 +2435,7 @@
     if (bnMenu) bnMenu.addEventListener('click', function () { $('#sidebarToggle').click(); });
   }
 
-  var PRACTICE_LEVEL_LABEL = { hsk1: 'HSK 1', hsk1v3: 'HSK 1 (3.0 Mới)', hsk2v3: 'HSK 2 (3.0 Mới)', hsk3v3: 'HSK 3 (3.0 Mới)', hsk4v3: 'HSK 4 (3.0 Mới)', hsk2: 'HSK 2', hsk3: 'HSK 3', hsk4: 'HSK 4', hsk5: 'HSK 5', hsk6: 'HSK 6', yct: 'YCT 1' };
+  var PRACTICE_LEVEL_LABEL = { hsk1: 'HSK 1', hsk1v3: 'HSK 1 (3.0 Mới)', hsk2v3: 'HSK 2 (3.0 Mới)', hsk3v3: 'HSK 3 (3.0 Mới)', hsk4v3: 'HSK 4 (3.0 Mới)', hsk2: 'HSK 2', hsk3: 'HSK 3', hsk4: 'HSK 4', hsk5: 'HSK 5', hsk6: 'HSK 6', dingshi: '顶石中文', yct: 'YCT 1' };
 
   function selectLevel(id) {
     if (!fqChoRoi()) return;
@@ -3018,6 +3019,7 @@
     hsk4: ['match', 'fill', 'sort', 'errfix'],
     hsk5: ['match', 'fill', 'sort', 'errfix', 'sgk'],
     hsk6: ['match', 'fill', 'sort', 'errfix', 'sgk'],
+    dingshi: ['match', 'fill', 'sort', 'errfix', 'sgk'],
     hsk4v3: ['match', 'fill', 'sort', 'sgk'],
     yct: ['match', 'fill', 'sort', 'mc']
   };
@@ -3041,7 +3043,8 @@
     hsk4: ['vocab', 'flash', 'grammar', 'dialog', 'game', 'listen', 'speak', 'translate', 'hanviet'],
     yct: ['vocab', 'flash', 'grammar', 'dialog', 'listen', 'game', 'speak', 'translate', 'hanviet'],
     hsk5: ['vocab', 'flash', 'grammar', 'dialog', 'game', 'speak', 'translate', 'hanviet', 'synonym', 'writing'],
-    hsk6: ['vocab', 'flash', 'grammar', 'dialog', 'game', 'speak', 'translate', 'hanviet', 'synonym', 'writing']
+    hsk6: ['vocab', 'flash', 'grammar', 'dialog', 'game', 'speak', 'translate', 'hanviet', 'synonym', 'writing'],
+    dingshi: ['vocab', 'flash', 'grammar', 'dialog', 'game', 'speak', 'translate', 'hanviet', 'synonym', 'writing']
   };
 
   var currentHubLevelId = null;
@@ -3302,7 +3305,7 @@
       open: function (l, s2) { showWritingPractice(l, s2); } });
   });
   function laLoTrinhCaoCap(ps) { return ps === PATH_STEPS_HSK5 || ps === PATH_STEPS_HSK6; }
-  function pathStepsOfLevel(levelId) { return levelId === 'hsk6' ? PATH_STEPS_HSK6 : levelId === 'hsk5' ? PATH_STEPS_HSK5 : levelId === 'hsk4v3' ? PATH_STEPS_HSK4V3 : PATH_STEPS; }
+  function pathStepsOfLevel(levelId) { return (levelId === 'hsk6' || levelId === 'dingshi') ? PATH_STEPS_HSK6 : levelId === 'hsk5' ? PATH_STEPS_HSK5 : levelId === 'hsk4v3' ? PATH_STEPS_HSK4V3 : PATH_STEPS; }
   // Bai khong co phan Khoi dong (wuData rong) thi bo han buoc do khoi lo trinh.
   // Ket qua kiem tra luu theo phien ban web (hyv_khoi_dong) de the "Tiep tuc hoc"
   // o trang chu dung ngay; web cap nhat (co the bai vua duoc them Khoi dong) thi kiem lai.
@@ -3315,7 +3318,7 @@
   var buocBoKd = {};
   function pathStepsOf(lesson) {
     var url = (lesson && lesson.fullPageUrl) || '';
-    var goc = /\/lessons\/hsk6-bai-\d+\.html$/.test(url) ? PATH_STEPS_HSK6 : /\/lessons\/hsk5-bai-\d+\.html$/.test(url) ? PATH_STEPS_HSK5 :
+    var goc = /\/lessons\/(hsk6|dingshi)-bai-\d+\.html$/.test(url) ? PATH_STEPS_HSK6 : /\/lessons\/hsk5-bai-\d+\.html$/.test(url) ? PATH_STEPS_HSK5 :
       /\/lessons\/hsk4v3-bai-\d+\.html$/.test(url) ? PATH_STEPS_HSK4V3 : PATH_STEPS;
     if (kdMap()[url] !== false) return goc;
     var k = goc === PATH_STEPS_HSK6 ? 'hsk6' : goc === PATH_STEPS_HSK5 ? 'hsk5' : goc === PATH_STEPS_HSK4V3 ? 'hsk4v3' : 'chung';
@@ -6109,7 +6112,7 @@
   // Thang toi ten mien am thanh (dung URL ma /audio/* cua may chu chuyen huong toi), bot 1 vong qua Node
   var AUDIO_HOST = 'https://amthanh.hihanchinese.online/audio/audio';
   function audioBaseFor(lesson) {
-    var m = lesson.fullPageUrl.match(/\/lessons\/(hsk1-|hsk1v3-|hsk2v3-|hsk3v3-|hsk4v3-|hsk2-|hsk3-|hsk4-|hsk5-|hsk6-)?bai-(\d+)\.html/);
+    var m = lesson.fullPageUrl.match(/\/lessons\/(hsk1-|hsk1v3-|hsk2v3-|hsk3v3-|hsk4v3-|hsk2-|hsk3-|hsk4-|hsk5-|hsk6-|dingshi-)?bai-(\d+)\.html/);
     if (!m) return null;
     return AUDIO_HOST + (m[1] ? '/' + m[1] + 'bai-' + m[2] : '/bai-' + m[2]);
   }
@@ -7480,7 +7483,7 @@
   var NPT_FILES = {
     hsk1: '/js/ngu-phap-tab-hsk1.js', hsk1v3: '/js/ngu-phap-tab-hsk1v3.js',
     hsk2: '/js/ngu-phap-tab-hsk2.js', hsk2v3: '/js/ngu-phap-tab-hsk2v3.js', hsk3v3: '/js/ngu-phap-tab-hsk3v3.js', hsk4v3: '/js/ngu-phap-tab-hsk4v3.js',
-    hsk3: '/js/ngu-phap-tab-hsk3.js', hsk4: '/js/ngu-phap-tab-hsk4.js', hsk5: '/js/ngu-phap-tab-hsk5.js', hsk6: '/js/ngu-phap-tab-hsk6.js'
+    hsk3: '/js/ngu-phap-tab-hsk3.js', hsk4: '/js/ngu-phap-tab-hsk4.js', hsk5: '/js/ngu-phap-tab-hsk5.js', hsk6: '/js/ngu-phap-tab-hsk6.js', dingshi: '/js/ngu-phap-tab-dingshi.js'
   };
   var nptState = {};
   function napScript(src) {
@@ -10027,7 +10030,7 @@
   function errfixDef() {
     var isWordChoice = gpGameData && gpGameData.errorFixMode === 'wordchoice';
     // HSK 5 da co tro "Bai tap SGK" rieng — cau chon tu o day la bai soan them, khong phai bai goc
-    if (isWordChoice && (currentHubLevelId === 'hsk5' || currentHubLevelId === 'hsk6')) return { label: 'Chọn từ phù hợp', desc: 'Đọc câu, chọn từ đúng nghĩa và đúng cách dùng để điền vào chỗ trống' };
+    if (isWordChoice && (currentHubLevelId === 'hsk5' || currentHubLevelId === 'hsk6' || currentHubLevelId === 'dingshi')) return { label: 'Chọn từ phù hợp', desc: 'Đọc câu, chọn từ đúng nghĩa và đúng cách dùng để điền vào chỗ trống' };
     return isWordChoice ? GAME_TYPE_DEFS.errfixWord : GAME_TYPE_DEFS.errfix;
   }
 

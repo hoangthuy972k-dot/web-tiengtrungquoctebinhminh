@@ -1872,8 +1872,8 @@ if(typeof errorFixData!=='undefined')buildErrorFix();
   var m=location.pathname.match(/\/(?:([a-z0-9]+)-)?bai-(\d+)\.html/);
   if(!nav||!main||!m) return;
   var cap=m[1]||'hsk2', slug=(m[1]?m[1]+'-':'')+'bai-'+m[2];
-  var caoCap=cap==='hsk5'||cap==='hsk6';
-  var CO_SGK={hsk4v3:1,hsk5:1,hsk6:1}; // = cap co 'sgk' trong LEVEL_GAME_TYPES (app.js)
+  var caoCap=cap==='hsk5'||cap==='hsk6'||cap==='dingshi';
+  var CO_SGK={hsk4v3:1,hsk5:1,hsk6:1,dingshi:1}; // = cap co 'sgk' trong LEVEL_GAME_TYPES (app.js)
   var APP='/?hoc='+slug;
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 
@@ -1886,7 +1886,7 @@ if(typeof errorFixData!=='undefined')buildErrorFix();
     {key:'game',ten:'Luyện tập',tabs:['match','listen','fill','sort','errfix','mc','situation'],mo:'Làm ít nhất 2 dạng, đúng từ 70% để được ✓'}
   ];
   if(caoCap){
-    DN.push({key:'writing',ten:'Luyện viết',tabs:['writing'],mo:cap==='hsk6'?'Viết theo đề 写一写 của sách → chấm điểm và sửa lỗi chi tiết':'Xếp câu, viết đoạn 80 chữ → chấm điểm và sửa lỗi chi tiết'});
+    DN.push({key:'writing',ten:'Luyện viết',tabs:['writing'],mo:cap==='dingshi'?'Viết theo đề 写作 của sách → chấm điểm và sửa lỗi chi tiết':cap==='hsk6'?'Viết theo đề 写一写 của sách → chấm điểm và sửa lỗi chi tiết':'Xếp câu, viết đoạn 80 chữ → chấm điểm và sửa lỗi chi tiết'});
     DN.push({key:'retell',ten:'Kể lại bài đọc',ngan:'Kể lại',tabs:['retell','speak'],mo:'Ghi âm kể lại bằng lời của em → máy chấm đủ ý, từ mới'});
   } else {
     DN.push({key:'speak',ten:'Luyện nói',tabs:['speak'],mo:'Trả lời câu hỏi thật về bản thân'});

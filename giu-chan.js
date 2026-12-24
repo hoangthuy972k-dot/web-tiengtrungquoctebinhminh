@@ -25,7 +25,7 @@ module.exports = function (app, o) {
   const BUOC_CAO = ['warmup', 'vocab', 'dialog', 'grammar', 'game', 'final'];
   const NHOM = [
     { k: 'v3', ten: 'HSK 3.0 (giáo trình mới)', cap: ['hsk1v3', 'hsk2v3', 'hsk3v3', 'hsk4v3'] },
-    { k: 'cao', ten: 'HSK 4 – 6 nâng cao', cap: ['hsk4', 'hsk5', 'hsk6'] },
+    { k: 'cao', ten: 'HSK 4 – 6 nâng cao', cap: ['hsk4', 'hsk5', 'hsk6', 'dingshi'] },
     { k: 'cu', ten: 'Giáo trình cũ (HSK 1 – 3)', cap: ['hsk1', 'hsk2', 'hsk3'] },
     { k: 'yct', ten: 'YCT thiếu nhi', cap: ['yct'] },
   ];
@@ -46,7 +46,7 @@ module.exports = function (app, o) {
     } catch (err) { console.error('Giu chan: khong doc duoc muc luc bai —', err.message); }
     return theoUrl;
   })();
-  const buocCuaCap = (cap) => (cap === 'hsk5' || cap === 'hsk6' ? BUOC_CAO : BUOC_CHUNG);
+  const buocCuaCap = (cap) => (cap === 'hsk5' || cap === 'hsk6' || cap === 'dingshi' ? BUOC_CAO : BUOC_CHUNG);
 
   const LA_NGAY = /^\d{4}-\d{2}-\d{2}$/;
   const congNgay = (k, n) => new Date(Date.parse(k + 'T00:00:00Z') + n * NGAY).toISOString().slice(0, 10);

@@ -425,7 +425,7 @@
             return '<span class="lv-word" data-w="' + esc(w) + '">' + esc(w) + '</span>';
           }).join('') + '</div>' : '') +
         '</div>' +
-        ((d.dan || []).length ? '<details class="lv-card lv-fold"' + (st.kq ? '' : ' open') + '><summary>Dàn ý theo gợi ý của sách (bài tập 5)</summary>' +
+        ((d.dan || []).length ? '<details class="lv-card lv-fold"' + (st.kq ? '' : ' open') + '><summary>' + esc(d.nhanDan || 'Dàn ý theo gợi ý của sách (bài tập 5)') + '</summary>' +
           '<div class="lv-dan">' + d.dan.map(function (x, i) {
             return '<div class="lv-dan-r"><div class="lv-dan-h lv-zh"><span class="lv-num">' + (i + 1) + '</span>' + esc(x.hoi) + '</div>' +
               '<div class="lv-dan-g lv-zh">' + esc(x.goiY) + '</div></div>';
@@ -513,7 +513,8 @@
           cauTruc: (d.cauTruc || []).map(function (c) { return c.ten; }),
           kieu: laSgk ? 'sgk' : undefined, soChu: laSgk ? T : undefined,
           dan: laSgk ? (d.dan || []).map(function (x) { return x.hoi + ' — ' + x.goiY; }) : undefined,
-          tuNen: laSgk ? d.tuNen : undefined, goc: laSgk ? opts.goc : undefined
+          tuNen: laSgk ? d.tuNen : undefined, goc: laSgk ? opts.goc : undefined,
+          theLoai: laSgk && d.theLoai === 'nghi-luan' ? 'nghi-luan' : undefined
         })
       }).then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; });

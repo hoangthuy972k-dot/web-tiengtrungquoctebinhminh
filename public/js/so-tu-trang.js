@@ -16,7 +16,7 @@
   function tenBai(u) {
     var m = /\/lessons\/(?:([a-z]+\d*(?:v3)?)-)?bai-(\d+)\.html/.exec(u || '');
     if (!m) return '';
-    var cap = { hsk1: 'HSK 1', hsk2: 'HSK 2', hsk3: 'HSK 3', hsk4: 'HSK 4', hsk5: 'HSK 5', hsk6: 'HSK 6', hsk1v3: 'HSK 1 (3.0)', hsk2v3: 'HSK 2 (3.0)', hsk3v3: 'HSK 3 (3.0)', hsk4v3: 'HSK 4 (3.0)', yct: 'YCT' }[m[1] || 'hsk2'] || (m[1] || '').toUpperCase();
+    var cap = { hsk1: 'HSK 1', hsk2: 'HSK 2', hsk3: 'HSK 3', hsk4: 'HSK 4', hsk5: 'HSK 5', hsk6: 'HSK 6', dingshi: '顶石中文', hsk1v3: 'HSK 1 (3.0)', hsk2v3: 'HSK 2 (3.0)', hsk3v3: 'HSK 3 (3.0)', hsk4v3: 'HSK 4 (3.0)', yct: 'YCT' }[m[1] || 'hsk2'] || (m[1] || '').toUpperCase();
     return cap + ' · Bài ' + m[2];
   }
 

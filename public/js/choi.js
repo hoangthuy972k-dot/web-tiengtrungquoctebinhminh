@@ -318,7 +318,7 @@
     return '<div class="ch-chang"><div class="ch-chang-tit">' + tieuDe + '</div>' + vt.nhom.map(function (r, k) {
       var cach = k && r.hang - vt.nhom[k - 1].hang > 1 ? '<div class="ch-chang-cach">⋯</div>' : '';
       return cach + '<div class="ch-chang-hang' + (r.la ? ' la' : '') + '"><span>' + (r.hang <= 3 ? huyChuong(r.hang - 1) : r.hang) + '</span>' +
-        '<b>' + esc(r.ten) + (r.la ? ' (bạn)' : '') + '</b><i>' + r.dungSo + ' câu</i></div>';
+        '<b>' + esc(r.ten) + (r.la ? ' (em)' : '') + '</b><i>' + r.dungSo + ' câu</i></div>';
     }).join('') + '</div>';
   }
   function viTriHtml(vt, r) {
@@ -333,7 +333,7 @@
         : 'Đang ngang <b>' + esc(vt.truoc.ten) + '</b> — đúng tiếp và nhanh hơn để vượt!') + '</div>';
     } else if (vt.sau) {
       var hon = vt.dungSo - vt.sau.dungSo;
-      h += '<div class="ch-vt-duoi">' + (hon > 0 ? 'Bạn hơn <b>' + esc(vt.sau.ten) + '</b> ' + hon + ' câu — giữ vững nhé!' : '<b>' + esc(vt.sau.ten) + '</b> đang bám sát ngay sau bạn!') + '</div>';
+      h += '<div class="ch-vt-duoi">' + (hon > 0 ? 'Em hơn <b>' + esc(vt.sau.ten) + '</b> ' + hon + ' câu — giữ vững nhé!' : '<b>' + esc(vt.sau.ten) + '</b> đang bám sát ngay sau em!') + '</div>';
     }
     h += nuiHtml(vt);
     // cu 3 cau dung: dung lai xem bang chang
@@ -367,7 +367,7 @@
     if (d.tong) s.tong = d.tong;
     // ban khac vua vuot minh -> bao ngay
     (d.tin || []).forEach(function (t) {
-      if (t.loai === 'biVuot') { baoNhanh('⚠️ ' + t.ten + ' vừa vượt bạn — cố lên! 加油！'); rung([60, 40, 60]); }
+      if (t.loai === 'biVuot') { baoNhanh('⚠️ ' + t.ten + ' vừa vượt em — cố lên! 加油！'); rung([60, 40, 60]); }
     });
     // Phong ban be tu mo (On bai cu tren /game — live.js p.hsChu): khong co co giao, chu phong bam Bat dau / Choi lai
     if (d.hsChu && !s.hsChu) {

@@ -1347,8 +1347,8 @@ const wuData = [
 var dialogData = [
   {scene:'在学校 · Ở trường học',
    preQuiz:[
-     {q:'小王来学校了吗？',opts:['来了','没来','不知道'],ans:0},
-     {q:'女的怎么知道小王来了？',opts:['看见他自行车了','他打电话了','老师说的'],ans:0},
+     {q:'小王来学校了吗？',opts:['来了','没来','不知道'],ans:0,py:'Xiǎo Wáng lái xuéxiào le ma?',vn:'Tiểu Vương đã đến trường chưa?',optsPy:['Lái le','Méi lái','Bù zhīdao'],optsVn:['đến rồi','chưa đến','không biết']},
+     {q:'女的怎么知道小王来了？',opts:['看见他自行车了','他打电话了','老师说的'],ans:0,py:'Nǚ de zěnme zhīdao Xiǎo Wáng lái le?',vn:'Sao người nữ biết Tiểu Vương đã đến?',optsPy:['Kànjiàn tā zìxíngchē le','Tā dǎ diànhuà le','Lǎoshī shuō de'],optsVn:['thấy xe đạp của cậu ấy','cậu ấy gọi điện','cô giáo nói']},
    ],
    lines:[
      {sp:0,zh:'你知道小王今天什么时候来学校吗？',py:'Nǐ zhīdào Xiǎo Wáng jīntiān shénme shíhou lái xuéxiào ma?',vn:'Bạn có biết hôm nay khi nào Tiểu Vương đến trường không?'},
@@ -1358,8 +1358,8 @@ var dialogData = [
    ]},
   {scene:'在饭馆 · Trong nhà hàng',
    preQuiz:[
-     {q:'男的为什么不想吃羊肉了？',opts:['这周天天吃羊肉','羊肉不好吃','羊肉太贵'],ans:0},
-     {q:'男的接下来想吃什么？',opts:['面条','米饭','饺子'],ans:0},
+     {q:'男的为什么不想吃羊肉了？',opts:['这周天天吃羊肉','羊肉不好吃','羊肉太贵'],ans:0,py:'Nán de wèi shénme bù xiǎng chī yángròu le?',vn:'Vì sao người nam không muốn ăn thịt dê nữa?',optsPy:['Zhè zhōu tiāntiān chī yángròu','Yángròu bù hǎochī','Yángròu tài guì'],optsVn:['tuần này ngày nào cũng ăn thịt dê','thịt dê không ngon','thịt dê đắt quá']},
+     {q:'男的接下来想吃什么？',opts:['面条','米饭','饺子'],ans:0,py:'Nán de jiēxiàlai xiǎng chī shénme?',vn:'Tiếp theo người nam muốn ăn gì?',optsPy:['Miàntiáo','Mǐfàn','Jiǎozi'],optsVn:['mì sợi','cơm','sủi cảo']},
    ],
    lines:[
      {sp:0,zh:'今天的羊肉很好吃，你怎么不吃了？',py:'Jīntiān de yángròu hěn hǎochī, nǐ zěnme bù chī le?',vn:'Thịt dê hôm nay ngon thế, sao bạn không ăn nữa?'},
@@ -1369,9 +1369,9 @@ var dialogData = [
    ]},
   {scene:'在健身房 · Trong phòng tập thể hình',
    preQuiz:[
-     {q:'昨天为什么没去打篮球？',opts:['下雨','没时间','生病了'],ans:0},
-     {q:'男的昨天做了什么运动？',opts:['游泳','跑步','打篮球'],ans:0},
-     {q:'男的现在多少公斤？',opts:['60公斤','70公斤','80公斤'],ans:1},
+     {q:'昨天为什么没去打篮球？',opts:['下雨','没时间','生病了'],ans:0,py:'Zuótiān wèi shénme méi qù dǎ lánqiú?',vn:'Vì sao hôm qua không đi chơi bóng rổ?',optsPy:['Xiàyǔ','Méi shíjiān','Shēngbìng le'],optsVn:['trời mưa','không có thời gian','bị ốm']},
+     {q:'男的昨天做了什么运动？',opts:['游泳','跑步','打篮球'],ans:0,py:'Nán de zuótiān zuò le shénme yùndòng?',vn:'Hôm qua người nam chơi môn thể thao gì?',optsPy:['Yóuyǒng','Pǎobù','Dǎ lánqiú'],optsVn:['bơi','chạy bộ','bóng rổ']},
+     {q:'男的现在多少公斤？',opts:['60公斤','70公斤','80公斤'],ans:1,py:'Nán de xiànzài duōshao gōngjīn?',vn:'Bây giờ người nam nặng bao nhiêu cân?',optsPy:['60 gōngjīn','70 gōngjīn','80 gōngjīn'],optsVn:['60 kg','70 kg','80 kg']},
    ],
    lines:[
      {sp:0,zh:'昨天你们怎么都没去打篮球？',py:'Zuótiān nǐmen zěnme dōu méi qù dǎ lánqiú?',vn:'Hôm qua sao các bạn đều không đi chơi bóng rổ thế?'},
@@ -1381,8 +1381,8 @@ var dialogData = [
    ]},
   {scene:'在办公室 · Trong văn phòng',
    preQuiz:[
-     {q:'小张去哪儿了？',opts:['北京','上海','广州'],ans:0},
-     {q:'小张是去旅游吗？',opts:['是','不是，去看姐姐','不知道'],ans:1},
+     {q:'小张去哪儿了？',opts:['北京','上海','广州'],ans:0,py:'Xiǎo Zhāng qù nǎr le?',vn:'Tiểu Trương đi đâu rồi?',optsPy:['Běijīng','Shànghǎi','Guǎngzhōu'],optsVn:['Bắc Kinh','Thượng Hải','Quảng Châu']},
+     {q:'小张是去旅游吗？',opts:['是','不是，去看姐姐','不知道'],ans:1,py:'Xiǎo Zhāng shì qù lǚyóu ma?',vn:'Tiểu Trương đi du lịch phải không?',optsPy:['Shì','Bú shì, qù kàn jiějie','Bù zhīdao'],optsVn:['phải','không phải, đi thăm chị gái','không biết']},
    ],
    lines:[
      {sp:0,zh:'这两天怎么没看见小张？',py:'Zhè liǎng tiān zěnme méi kànjiàn Xiǎo Zhāng?',vn:'Hai ngày nay sao không thấy Tiểu Trương nhỉ?'},

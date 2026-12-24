@@ -1219,8 +1219,8 @@ var dialogData = [
   {
     scene: '在回家路上 · Trên đường về nhà',
     preQuiz: [
-      { q: '李文看见哪儿有一个人？', opts: ['教室外面', '王一飞车里', '王一飞家楼下'], ans: 2 },
-      { q: '那个人手里拿着什么？', opts: ['黑色的包', '黑色的裤子', '黑色的本子'], ans: 0 }
+      { q: '李文看见哪儿有一个人？', opts: ['教室外面', '王一飞车里', '王一飞家楼下'], ans: 2, py: 'Lǐ Wén kànjiàn nǎr yǒu yí gè rén?', vn: 'Lý Văn thấy có một người ở đâu?', optsPy: ['Jiàoshì wàimian', 'Wáng Yīfēi chē lǐ', 'Wáng Yīfēi jiā lóuxià'], optsVn: ['ngoài lớp học', 'trong xe của Vương Nhất Phi', 'dưới tòa nhà của Vương Nhất Phi'] },
+      { q: '那个人手里拿着什么？', opts: ['黑色的包', '黑色的裤子', '黑色的本子'], ans: 0, py: 'Nàge rén shǒu lǐ názhe shénme?', vn: 'Người đó cầm gì trên tay?', optsPy: ['Hēisè de bāo', 'Hēisè de kùzi', 'Hēisè de běnzi'], optsVn: ['cái túi màu đen', 'quần màu đen', 'quyển vở màu đen'] }
     ],
     lines: [
       { sp: 0, zh: '王老师，你家楼下站着一个人。', py: 'Wáng lǎoshī, nǐ jiā lóu xià zhànzhe yí ge rén.', vn: 'Cô Vương ơi, ở dưới tầng nhà cô có một người đang đứng kìa.' },
@@ -1233,8 +1233,8 @@ var dialogData = [
   {
     scene: '在楼下 · Dưới toà nhà (gặp Dương Đồng Lạc)',
     preQuiz: [
-      { q: '杨同乐为什么来找王一飞？', opts: ['跟她一起过年', '来见她的朋友', '送给她新年礼物'], ans: 0 },
-      { q: '李文住在哪儿？', opts: ['这个楼', '前面那个楼', '旁边那个楼'], ans: 1 }
+      { q: '杨同乐为什么来找王一飞？', opts: ['跟她一起过年', '来见她的朋友', '送给她新年礼物'], ans: 0, py: 'Yáng Tónglè wèi shénme lái zhǎo Wáng Yīfēi?', vn: 'Vì sao Dương Đồng Lạc đến tìm Vương Nhất Phi?', optsPy: ['Gēn tā yìqǐ guònián', 'Lái jiàn tā de péngyou', 'Sònggěi tā xīnnián lǐwù'], optsVn: ['cùng cô ấy đón năm mới', 'đến gặp bạn của cô ấy', 'tặng quà năm mới cho cô ấy'] },
+      { q: '李文住在哪儿？', opts: ['这个楼', '前面那个楼', '旁边那个楼'], ans: 1, py: 'Lǐ Wén zhù zài nǎr?', vn: 'Lý Văn sống ở đâu?', optsPy: ['Zhège lóu', 'Qiánmian nàge lóu', 'Pángbiān nàge lóu'], optsVn: ['tòa nhà này', 'tòa nhà phía trước', 'tòa nhà bên cạnh'] }
     ],
     lines: [
       { sp: 1, zh: '同乐，真是你啊！上次打电话，你说有时间过来看我，没想到这么快就来了！', py: 'Tónglè, zhēn shì nǐ a! Shàng cì dǎ diànhuà, nǐ shuō yǒu shíjiān guòlái kàn wǒ, méi xiǎngdào zhème kuài jiù lái le!', vn: 'Đồng Lạc, đúng là anh rồi! Lần trước gọi điện, anh nói lúc nào rảnh sẽ đến thăm em, không ngờ anh lại đến nhanh thế này!' },
@@ -1249,8 +1249,8 @@ var dialogData = [
   {
     scene: '在王一飞家里 · Trong nhà Vương Nhất Phi',
     preQuiz: [
-      { q: '王一飞的房子怎么样？', opts: ['很不错', '不太大', '离学校不近'], ans: 0 },
-      { q: '王一飞教楼下的小孩儿做什么？', opts: ['打篮球', '学中文', '做中国菜'], ans: 1 }
+      { q: '王一飞的房子怎么样？', opts: ['很不错', '不太大', '离学校不近'], ans: 0, py: 'Wáng Yīfēi de fángzi zěnmeyàng?', vn: 'Nhà của Vương Nhất Phi thế nào?', optsPy: ['Hěn búcuò', 'Bú tài dà', 'Lí xuéxiào bú jìn'], optsVn: ['rất được', 'không to lắm', 'không gần trường'] },
+      { q: '王一飞教楼下的小孩儿做什么？', opts: ['打篮球', '学中文', '做中国菜'], ans: 1, py: 'Wáng Yīfēi jiào lóuxià de xiǎoháir zuò shénme?', vn: 'Vương Nhất Phi dạy bọn trẻ dưới tòa nhà làm gì?', optsPy: ['Dǎ lánqiú', 'Xué Zhōngwén', 'Zuò Zhōngguó cài'], optsVn: ['chơi bóng rổ', 'học tiếng Trung', 'nấu món Trung Quốc'] }
     ],
     lines: [
       { sp: 2, zh: '一飞，你住的房子真不错，很大，离学校也不远。', py: 'Yīfēi, nǐ zhù de fángzi zhēn búcuò, hěn dà, lí xuéxiào yě bù yuǎn.', vn: 'Nhất Phi, căn hộ em ở thật đẹp, rộng rãi, lại không xa trường học.' },
@@ -1265,8 +1265,8 @@ var dialogData = [
   {
     scene: '在房间 · Trong phòng (Vương Nhất Phi viết nhật ký)',
     preQuiz: [
-      { q: '杨同乐跟谁一起工作？', opts: ['王一飞', '王一飞的姐姐', '王一飞的朋友'], ans: 1 },
-      { q: '是谁介绍王一飞和杨同乐认识的？', opts: ['他们的朋友', '王一飞的姐姐', '杨同乐的姐姐'], ans: 1 }
+      { q: '杨同乐跟谁一起工作？', opts: ['王一飞', '王一飞的姐姐', '王一飞的朋友'], ans: 1, py: 'Yáng Tónglè gēn shéi yìqǐ gōngzuò?', vn: 'Dương Đồng Lạc làm việc cùng ai?', optsPy: ['Wáng Yīfēi', 'Wáng Yīfēi de jiějie', 'Wáng Yīfēi de péngyou'], optsVn: ['Vương Nhất Phi', 'chị gái Vương Nhất Phi', 'bạn của Vương Nhất Phi'] },
+      { q: '是谁介绍王一飞和杨同乐认识的？', opts: ['他们的朋友', '王一飞的姐姐', '杨同乐的姐姐'], ans: 1, py: 'Shì shéi jièshào Wáng Yīfēi hé Yáng Tónglè rènshi de?', vn: 'Ai đã giới thiệu Vương Nhất Phi và Dương Đồng Lạc quen nhau?', optsPy: ['Tāmen de péngyou', 'Wáng Yīfēi de jiějie', 'Yáng Tónglè de jiějie'], optsVn: ['bạn của họ', 'chị gái Vương Nhất Phi', 'chị gái Dương Đồng Lạc'] }
     ],
     lines: [
       { sp: 0, zh: '我男朋友姓杨，叫杨同乐。他高个子、大眼睛，唱歌唱得很好，跳舞跳得也不错。', py: 'Wǒ nánpéngyou xìng Yáng, jiào Yáng Tónglè. Tā gāo gèzi, dà yǎnjing, chànggē chàng de hěn hǎo, tiàowǔ tiào de yě búcuò.', vn: 'Bạn trai tôi họ Dương, tên là Dương Đồng Lạc. Anh ấy có dáng người cao, mắt to, hát rất hay và nhảy cũng rất đẹp.' },

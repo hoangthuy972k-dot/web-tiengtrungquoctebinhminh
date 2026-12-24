@@ -1675,8 +1675,8 @@ var dialogData = [
   {
     scene: '在宾馆前台 · Ở quầy lễ tân khách sạn',
     preQuiz: [
-      { q: '白家月和安妮想去哪儿？', opts: ['饭店', '车站', '北京大学'], ans: 2 },
-      { q: '白家月和安妮怎么去那儿？', opts: ['开车', '坐出租车', '坐公交车'], ans: 1 }
+      { q: '白家月和安妮想去哪儿？', opts: ['饭店', '车站', '北京大学'], ans: 2, py: 'Bái Jiāyuè hé Ānní xiǎng qù nǎr?', vn: 'Bạch Gia Nguyệt và Annie muốn đi đâu?', optsPy: ['Fàndiàn', 'Chēzhàn', 'Běijīng Dàxué'], optsVn: ['nhà hàng', 'bến xe', 'Đại học Bắc Kinh'] },
+      { q: '白家月和安妮怎么去那儿？', opts: ['开车', '坐出租车', '坐公交车'], ans: 1, py: 'Bái Jiāyuè hé Ānní zěnme qù nàr?', vn: 'Bạch Gia Nguyệt và Annie đến đó bằng gì?', optsPy: ['Kāichē', 'Zuò chūzūchē', 'Zuò gōngjiāochē'], optsVn: ['lái xe', 'đi taxi', 'đi xe buýt'] }
     ],
     lines: [
       { sp: 0, zh: '请问，这儿有到北京大学的公交车吗？', py: 'Qǐngwèn, zhèr yǒu dào Běijīng Dàxué de gōngjiāochē ma?', vn: 'Xin hỏi, ở đây có xe buýt đi đến Đại học Bắc Kinh không?' },
@@ -1690,8 +1690,8 @@ var dialogData = [
   {
     scene: '在北京大学 · Tham quan khuôn viên Đại học Bắc Kinh',
     preQuiz: [
-      { q: '北京大学有多少学生？', opts: ['三千多', '四万多', '十万多'], ans: 1 },
-      { q: '白家月想在北京大学做什么？', opts: ['玩', '学习', '找教室'], ans: 1 }
+      { q: '北京大学有多少学生？', opts: ['三千多', '四万多', '十万多'], ans: 1, py: 'Běijīng Dàxué yǒu duōshao xuésheng?', vn: 'Đại học Bắc Kinh có bao nhiêu sinh viên?', optsPy: ['Sānqiān duō', 'Sìwàn duō', 'Shíwàn duō'], optsVn: ['hơn 3 nghìn', 'hơn 4 vạn (40 nghìn)', 'hơn 10 vạn (100 nghìn)'] },
+      { q: '白家月想在北京大学做什么？', opts: ['玩', '学习', '找教室'], ans: 1, py: 'Bái Jiāyuè xiǎng zài Běijīng Dàxué zuò shénme?', vn: 'Bạch Gia Nguyệt muốn làm gì ở Đại học Bắc Kinh?', optsPy: ['Wán', 'Xuéxí', 'Zhǎo jiàoshì'], optsVn: ['đi chơi', 'học', 'tìm phòng học'] }
     ],
     lines: [
       { sp: 0, zh: '学校里人真多啊！', py: 'Xuéxiào li rén zhēn duō a!', vn: 'Trường học đông người quá!' },
@@ -1705,8 +1705,8 @@ var dialogData = [
   {
     scene: '在校园里 · Trong khuôn viên trường (rạp chiếu phim)',
     preQuiz: [
-      { q: '安妮说北京大学里有什么？', opts: ['银行', '电影院', '公交车站'], ans: 1 },
-      { q: '有的电影票还不到多少钱？', opts: ['十块钱', '二十块钱', '三十块钱'], ans: 1 }
+      { q: '安妮说北京大学里有什么？', opts: ['银行', '电影院', '公交车站'], ans: 1, py: 'Ānní shuō Běijīng Dàxué lǐ yǒu shénme?', vn: 'Annie nói trong Đại học Bắc Kinh có gì?', optsPy: ['Yínháng', 'Diànyǐngyuàn', 'Gōngjiāo chēzhàn'], optsVn: ['ngân hàng', 'rạp chiếu phim', 'bến xe buýt'] },
+      { q: '有的电影票还不到多少钱？', opts: ['十块钱', '二十块钱', '三十块钱'], ans: 1, py: 'Yǒude diànyǐngpiào hái bú dào duōshao qián?', vn: 'Có loại vé xem phim chưa đến bao nhiêu tiền?', optsPy: ['Shí kuài qián', 'Èrshí kuài qián', 'Sānshí kuài qián'], optsVn: ['10 tệ', '20 tệ', '30 tệ'] }
     ],
     lines: [
       { sp: 2, zh: '家月，你看，学校里有家电影院！', py: 'Jiāyuè, nǐ kàn, xuéxiào li yǒu jiā diànyǐngyuàn!', vn: 'Gia Nguyệt, bạn nhìn kìa, trong trường có rạp chiếu phim đấy.' },
@@ -1720,8 +1720,8 @@ var dialogData = [
   {
     scene: '在北京大学门口 · Trước cổng trường (nhắn tin cho Trần Thiên Trung)',
     preQuiz: [
-      { q: '北京大学怎么样？', opts: ['人不多', '很漂亮', '东西很贵'], ans: 1 },
-      { q: '白家月和安妮有时间还想再来北京大学做什么？', opts: ['看学生', '学中文', '看电影'], ans: 2 }
+      { q: '北京大学怎么样？', opts: ['人不多', '很漂亮', '东西很贵'], ans: 1, py: 'Běijīng Dàxué zěnmeyàng?', vn: 'Đại học Bắc Kinh thế nào?', optsPy: ['Rén bù duō', 'Hěn piàoliang', 'Dōngxi hěn guì'], optsVn: ['không đông người', 'rất đẹp', 'đồ đạc rất đắt'] },
+      { q: '白家月和安妮有时间还想再来北京大学做什么？', opts: ['看学生', '学中文', '看电影'], ans: 2, py: 'Bái Jiāyuè hé Ānní yǒu shíjiān hái xiǎng zài lái Běijīng Dàxué zuò shénme?', vn: 'Khi có thời gian, Bạch Gia Nguyệt và Annie còn muốn đến Đại học Bắc Kinh làm gì?', optsPy: ['Kàn xuésheng', 'Xué Zhōngwén', 'Kàn diànyǐng'], optsVn: ['ngắm sinh viên', 'học tiếng Trung', 'xem phim'] }
     ],
     lines: [
       { sp: 0, zh: '北京大学很大，有四万多名学生。', py: 'Běijīng Dàxué hěn dà, yǒu sìwàn duō míng xuésheng.', vn: 'Đại học Bắc Kinh rất lớn, có hơn 40 000 sinh viên.' },

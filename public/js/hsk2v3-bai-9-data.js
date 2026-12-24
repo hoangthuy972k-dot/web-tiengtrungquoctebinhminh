@@ -1284,8 +1284,8 @@ var dialogData = [
   {
     scene: '在商店 · Trong cửa hàng (xem quần cho con trai)',
     preQuiz: [
-      { q: '王一雪为什么想给儿子买裤子？', opts: ['儿子的裤子坏了', '儿子喜欢新裤子', '儿子明天过生日'], ans: 0 },
-      { q: '刘明觉得哪条裤子好看？', opts: ['黑色的裤子', '白色的裤子', '上次买的裤子'], ans: 2 }
+      { q: '王一雪为什么想给儿子买裤子？', opts: ['儿子的裤子坏了', '儿子喜欢新裤子', '儿子明天过生日'], ans: 0, py: 'Wáng Yīxuě wèi shénme xiǎng gěi érzi mǎi kùzi?', vn: 'Vì sao Vương Nhất Tuyết muốn mua quần cho con trai?', optsPy: ['Érzi de kùzi huài le', 'Érzi xǐhuan xīn kùzi', 'Érzi míngtiān guò shēngrì'], optsVn: ['quần của con bị rách', 'con thích quần mới', 'mai là sinh nhật con'] },
+      { q: '刘明觉得哪条裤子好看？', opts: ['黑色的裤子', '白色的裤子', '上次买的裤子'], ans: 2, py: 'Liú Míng juéde nǎ tiáo kùzi hǎokàn?', vn: 'Lưu Minh thấy chiếc quần nào đẹp?', optsPy: ['Hēisè de kùzi', 'Báisè de kùzi', 'Shàng cì mǎi de kùzi'], optsVn: ['quần màu đen', 'quần màu trắng', 'chiếc quần mua lần trước'] }
     ],
     lines: [
       { sp: 0, zh: '儿子的裤子坏了，我们给他买条新的吧。', py: 'Érzi de kùzi huài le, wǒmen gěi tā mǎi tiáo xīn de ba.', vn: 'Quần của con trai bị rách rồi, chúng ta mua cho con một chiếc mới đi.' },
@@ -1300,8 +1300,8 @@ var dialogData = [
   {
     scene: '在商店门口 · Trước cửa hàng (chọn quán nước)',
     preQuiz: [
-      { q: '王一雪想喝什么？', opts: ['牛奶', '奶茶', '咖啡'], ans: 1 },
-      { q: '刘明现在想去哪儿？', opts: ['家里', '奶茶店', '咖啡店'], ans: 2 }
+      { q: '王一雪想喝什么？', opts: ['牛奶', '奶茶', '咖啡'], ans: 1, py: 'Wáng Yīxuě xiǎng hē shénme?', vn: 'Vương Nhất Tuyết muốn uống gì?', optsPy: ['Niúnǎi', 'Nǎichá', 'Kāfēi'], optsVn: ['sữa', 'trà sữa', 'cà phê'] },
+      { q: '刘明现在想去哪儿？', opts: ['家里', '奶茶店', '咖啡店'], ans: 2, py: 'Liú Míng xiànzài xiǎng qù nǎr?', vn: 'Bây giờ Lưu Minh muốn đi đâu?', optsPy: ['Jiāli', 'Nǎichádiàn', 'Kāfēidiàn'], optsVn: ['về nhà', 'quán trà sữa', 'quán cà phê'] }
     ],
     lines: [
       { sp: 0, zh: '门口有家奶茶店。你想喝杯奶茶吗？', py: 'Ménkǒu yǒu jiā nǎichádiàn. Nǐ xiǎng hē bēi nǎichá ma?', vn: 'Trước cửa có quán trà sữa. Anh có muốn uống trà sữa không?' },
@@ -1316,8 +1316,8 @@ var dialogData = [
   {
     scene: '在咖啡店门口 · Trước cửa quán cà phê (bàn cách về nhà)',
     preQuiz: [
-      { q: '刘明想怎么回家？', opts: ['打车', '走路', '跑步'], ans: 0 },
-      { q: '走路回家要多长时间？', opts: ['半个多小时', '一个多小时', '一个半小时'], ans: 0 }
+      { q: '刘明想怎么回家？', opts: ['打车', '走路', '跑步'], ans: 0, py: 'Liú Míng xiǎng zěnme huíjiā?', vn: 'Lưu Minh muốn về nhà bằng cách nào?', optsPy: ['Dǎchē', 'Zǒulù', 'Pǎobù'], optsVn: ['đi taxi', 'đi bộ', 'chạy bộ'] },
+      { q: '走路回家要多长时间？', opts: ['半个多小时', '一个多小时', '一个半小时'], ans: 0, py: 'Zǒulù huíjiā yào duō cháng shíjiān?', vn: 'Đi bộ về nhà mất bao lâu?', optsPy: ['Bàn gè duō xiǎoshí', 'Yí gè duō xiǎoshí', 'Yí gè bàn xiǎoshí'], optsVn: ['hơn nửa tiếng', 'hơn 1 tiếng', '1 tiếng rưỡi'] }
     ],
     lines: [
       { sp: 1, zh: '我们打车回去吧。', py: 'Wǒmen dǎchē huíqù ba.', vn: 'Chúng ta bắt taxi về nhé.' },
@@ -1330,8 +1330,8 @@ var dialogData = [
   {
     scene: '在房间 · Trong phòng (Vương Nhất Tuyết viết nhật ký)',
     preQuiz: [
-      { q: '王一雪和刘明买到衣服了吗？', opts: ['买了几件', '没有买到', '买了一件'], ans: 1 },
-      { q: '他们去哪儿坐了坐？', opts: ['商店', '商场', '咖啡店'], ans: 2 }
+      { q: '王一雪和刘明买到衣服了吗？', opts: ['买了几件', '没有买到', '买了一件'], ans: 1, py: 'Wáng Yīxuě hé Liú Míng mǎidào yīfu le ma?', vn: 'Vương Nhất Tuyết và Lưu Minh có mua được quần áo không?', optsPy: ['Mǎi le jǐ jiàn', 'Méiyǒu mǎidào', 'Mǎi le yí jiàn'], optsVn: ['mua mấy bộ', 'không mua được', 'mua một bộ'] },
+      { q: '他们去哪儿坐了坐？', opts: ['商店', '商场', '咖啡店'], ans: 2, py: 'Tāmen qù nǎr zuò le zuò?', vn: 'Họ đã ghé đâu ngồi một lát?', optsPy: ['Shāngdiàn', 'Shāngchǎng', 'Kāfēidiàn'], optsVn: ['cửa hàng', 'trung tâm thương mại', 'quán cà phê'] }
     ],
     lines: [
       { sp: 0, zh: '这周刘明休息，我下班后跟他去了一家商店。', py: 'Zhè zhōu Liú Míng xiūxi, wǒ xiàbān hòu gēn tā qùle yì jiā shāngdiàn.', vn: 'Tuần này Lưu Minh được nghỉ, sau giờ làm tôi đã đi cùng anh ấy đến một cửa hàng.' },

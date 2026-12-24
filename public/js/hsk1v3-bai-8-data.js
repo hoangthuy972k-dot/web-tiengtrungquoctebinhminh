@@ -2237,8 +2237,8 @@ var wbData = {
 var dialogData = [
   {scene:'白家月和陈天中在王一飞家做客 · Con mèo nhỏ',
    preQuiz:[
-     {q:'房间外有一只什么？',opts:['小狗','小猫','小鸟'],ans:1},
-     {q:'小猫在哪儿？',opts:['桌子上','桌子下','房间里'],ans:1},
+     {q:'房间外有一只什么？',opts:['小狗','小猫','小鸟'],ans:1,py:'Fángjiān wài yǒu yì zhī shénme?',vn:'Ngoài phòng có một con gì?',optsPy:['Xiǎogǒu','Xiǎomāo','Xiǎoniǎo'],optsVn:['chó con','mèo con','chim nhỏ']},
+     {q:'小猫在哪儿？',opts:['桌子上','桌子下','房间里'],ans:1,py:'Xiǎomāo zài nǎr?',vn:'Mèo con ở đâu?',optsPy:['Zhuōzi shàng','Zhuōzi xià','Fángjiān lǐ'],optsVn:['trên bàn','dưới bàn','trong phòng']},
    ],
    lines:[
      {sp:0,zh:'房间外有一只小猫。',py:'Fángjiān wài yǒu yì zhī xiǎo māo.',vn:'Ngoài phòng có một con mèo nhỏ.'},
@@ -2248,8 +2248,8 @@ var dialogData = [
    ]},
   {scene:'白家月给李文打电话 · Hẹn gặp ở hiệu sách',
    preQuiz:[
-     {q:'白家月和李文在（　）见。',opts:['家里','书店里','书店前'],ans:2},
-     {q:'李文下午（　）能到。',opts:['两点','两点半','三点后'],ans:0},
+     {q:'白家月和李文在（　）见。',opts:['家里','书店里','书店前'],ans:2,py:'Bái Jiāyuè hé Lǐ Wén zài (  ) jiàn.',vn:'Bạch Gia Nguyệt và Lý Văn gặp nhau ở (...).',optsPy:['Jiāli','Shūdiàn lǐ','Shūdiàn qián'],optsVn:['ở nhà','trong hiệu sách','trước hiệu sách']},
+     {q:'李文下午（　）能到。',opts:['两点','两点半','三点后'],ans:0,py:'Lǐ Wén xiàwǔ (  ) néng dào.',vn:'Buổi chiều Lý Văn (...) mới đến được.',optsPy:['Liǎng diǎn','Liǎng diǎn bàn','Sān diǎn hòu'],optsVn:['2 giờ','2 giờ rưỡi','sau 3 giờ']},
    ],
    lines:[
      {sp:0,zh:'我们在哪儿见呢？',py:'Wǒmen zài nǎr jiàn ne?',vn:'Chúng mình gặp nhau ở đâu nhỉ?'},
@@ -2259,8 +2259,8 @@ var dialogData = [
    ]},
   {scene:'刘明和胡医生在医院聊天儿 · Bố cũng là bác sĩ',
    preQuiz:[
-     {q:'大医院里（　）。',opts:['人很少','病人多','医生不忙'],ans:1},
-     {q:'胡医生家有（　）医生。',opts:['一个','两个','三个'],ans:1},
+     {q:'大医院里（　）。',opts:['人很少','病人多','医生不忙'],ans:1,py:'Dà yīyuàn lǐ (  ).',vn:'Trong bệnh viện lớn (...).',optsPy:['Rén hěn shǎo','Bìngrén duō','Yīshēng bù máng'],optsVn:['rất ít người','nhiều bệnh nhân','bác sĩ không bận']},
+     {q:'胡医生家有（　）医生。',opts:['一个','两个','三个'],ans:1,py:'Hú yīshēng jiā yǒu (  ) yīshēng.',vn:'Nhà bác sĩ Hồ có (...) bác sĩ.',optsPy:['Yí gè','Liǎng gè','Sān gè'],optsVn:['1 người','2 người','3 người']},
    ],
    lines:[
      {sp:0,zh:'小胡，还没吃饭呢？',py:'Xiǎo Hú, hái méi chī fàn ne?',vn:'Tiểu Hồ, em vẫn chưa ăn cơm à?'},

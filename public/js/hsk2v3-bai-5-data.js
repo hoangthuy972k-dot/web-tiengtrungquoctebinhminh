@@ -1680,8 +1680,8 @@ var dialogData = [
   {
     scene: '在宾馆楼下 · Dưới sảnh khách sạn (Annie gọi cho Bạch Gia Nguyệt)',
     preQuiz: [
-      { q: '白家月要去哪儿？', opts: ['安妮家', '男朋友家', '中国朋友家'], ans: 2 },
-      { q: '王一雪让她们什么时候到？', opts: ['1点前', '10点前', '11点前'], ans: 2 }
+      { q: '白家月要去哪儿？', opts: ['安妮家', '男朋友家', '中国朋友家'], ans: 2, py: 'Bái Jiāyuè yào qù nǎr?', vn: 'Bạch Gia Nguyệt định đi đâu?', optsPy: ['Ānní jiā', 'Nánpéngyou jiā', 'Zhōngguó péngyou jiā'], optsVn: ['nhà Annie', 'nhà bạn trai', 'nhà một người bạn Trung Quốc'] },
+      { q: '王一雪让她们什么时候到？', opts: ['1点前', '10点前', '11点前'], ans: 2, py: 'Wáng Yīxuě ràng tāmen shénme shíhou dào?', vn: 'Vương Nhất Tuyết dặn hai bạn đến trước mấy giờ?', optsPy: ['1 diǎn qián', '10 diǎn qián', '11 diǎn qián'], optsVn: ['trước 1 giờ', 'trước 10 giờ', 'trước 11 giờ'] }
     ],
     lines: [
       { sp: 0, zh: '家月，快下来吧，第一次去中国朋友家，别晚了。', py: 'Jiāyuè, kuài xiàlái ba, dì-yī cì qù Zhōngguó péngyou jiā, bié wǎn le.', vn: 'Gia Nguyệt, mau xuống nhé, lần đầu đến thăm nhà bạn người Trung Quốc, đừng đến muộn nhé.' },
@@ -1695,8 +1695,8 @@ var dialogData = [
   {
     scene: '在王一雪家 · Đến chơi nhà Vương Nhất Tuyết',
     preQuiz: [
-      { q: '王一雪给白家月和安妮介绍谁了？', opts: ['她的孩子们', '孩子们的爸爸', '孩子们的爷爷和奶奶'], ans: 2 },
-      { q: '王一雪觉得白家月和安妮怎么样？', opts: ['很漂亮', '很客气', '很不好意思'], ans: 1 }
+      { q: '王一雪给白家月和安妮介绍谁了？', opts: ['她的孩子们', '孩子们的爸爸', '孩子们的爷爷和奶奶'], ans: 2, py: 'Wáng Yīxuě gěi Bái Jiāyuè hé Ānní jièshào shéi le?', vn: 'Vương Nhất Tuyết giới thiệu ai với Bạch Gia Nguyệt và Annie?', optsPy: ['Tā de háizimen', 'Háizimen de bàba', 'Háizimen de yéye hé nǎinai'], optsVn: ['các con của cô ấy', 'bố của bọn trẻ', 'ông bà nội của bọn trẻ'] },
+      { q: '王一雪觉得白家月和安妮怎么样？', opts: ['很漂亮', '很客气', '很不好意思'], ans: 1, py: 'Wáng Yīxuě juéde Bái Jiāyuè hé Ānní zěnmeyàng?', vn: 'Vương Nhất Tuyết thấy Bạch Gia Nguyệt và Annie thế nào?', optsPy: ['Hěn piàoliang', 'Hěn kèqi', 'Hěn bù hǎoyìsi'], optsVn: ['rất xinh', 'rất khách sáo', 'rất ngại'] }
     ],
     lines: [
       { sp: 0, zh: '家月、安妮，快进来！我给你们介绍一下，这是孩子们的爷爷、奶奶。', py: 'Jiāyuè, Ānnī, kuài jìnlái! Wǒ gěi nǐmen jièshào yíxià, zhè shì háizimen de yéye, nǎinai.', vn: 'Gia Nguyệt, Annie, mau vào đi! Để chị giới thiệu một chút nhé, đây là ông nội và bà nội của các con chị.' },
@@ -1712,8 +1712,8 @@ var dialogData = [
   {
     scene: '在王一雪家 · Bữa cơm ở nhà Vương Nhất Tuyết',
     preQuiz: [
-      { q: '今天的菜是谁做的？', opts: ['爷爷', '奶奶', '王一雪'], ans: 2 },
-      { q: '爷爷买什么了？', opts: ['奶茶', '绿茶', '牛奶'], ans: 0 }
+      { q: '今天的菜是谁做的？', opts: ['爷爷', '奶奶', '王一雪'], ans: 2, py: 'Jīntiān de cài shì shéi zuò de?', vn: 'Món ăn hôm nay do ai nấu?', optsPy: ['Yéye', 'Nǎinai', 'Wáng Yīxuě'], optsVn: ['ông', 'bà', 'Vương Nhất Tuyết'] },
+      { q: '爷爷买什么了？', opts: ['奶茶', '绿茶', '牛奶'], ans: 0, py: 'Yéye mǎi shénme le?', vn: 'Ông đã mua gì?', optsPy: ['Nǎichá', 'Lǜchá', 'Niúnǎi'], optsVn: ['trà sữa', 'trà xanh', 'sữa'] }
     ],
     lines: [
       { sp: 0, zh: '都12点了，我们吃饭吧。', py: 'Dōu shí’èr diǎn le, wǒmen chīfàn ba.', vn: 'Đã 12 giờ rồi, chúng ta ăn cơm thôi.' },
@@ -1728,8 +1728,8 @@ var dialogData = [
   {
     scene: '在宾馆 · Ở khách sạn (Bạch Gia Nguyệt nhắn tin cho Lý Văn)',
     preQuiz: [
-      { q: '他们到王一雪家的时候，饭菜怎么样了？', opts: ['还没做', '都做好了', '在饭店吃'], ans: 1 },
-      { q: '吃完饭他们是怎么回酒店的？', opts: ['打车', '走回去', '坐公交车'], ans: 1 }
+      { q: '他们到王一雪家的时候，饭菜怎么样了？', opts: ['还没做', '都做好了', '在饭店吃'], ans: 1, py: 'Tāmen dào Wáng Yīxuě jiā de shíhou, fàncài zěnmeyàng le?', vn: 'Lúc họ đến nhà Vương Nhất Tuyết, cơm nước thế nào rồi?', optsPy: ['Hái méi zuò', 'Dōu zuòhǎo le', 'Zài fàndiàn chī'], optsVn: ['chưa nấu', 'đã nấu xong hết', 'ăn ở nhà hàng'] },
+      { q: '吃完饭他们是怎么回酒店的？', opts: ['打车', '走回去', '坐公交车'], ans: 1, py: 'Chīwán fàn tāmen shì zěnme huí jiǔdiàn de?', vn: 'Ăn xong họ về khách sạn bằng gì?', optsPy: ['Dǎchē', 'Zǒu huíqu', 'Zuò gōngjiāochē'], optsVn: ['đi taxi', 'đi bộ về', 'đi xe buýt'] }
     ],
     lines: [
       { sp: 0, zh: '回国前一天，我们去一雪姐家了。到她家的时候，饭菜都做好了。', py: 'Huí guó qián yì tiān, wǒmen qù Yīxuě jiě jiā le. Dào tā jiā de shíhou, fàncài dōu zuòhǎo le.', vn: 'Một ngày trước khi về nước, chúng tôi đã đi thăm nhà chị Nhất Tuyết. Khi chúng tôi đến nơi, đồ ăn đã sẵn sàng.' },

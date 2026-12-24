@@ -91,3 +91,11 @@
   .qn-ket .qn-hang { width: 100%; }
   .qn-ket .qn-hang .btn { flex: 1; justify-content: center; }
 }
+
+/* 2026-12-24: o qua nhanh gon 1 dong (khong chiem dau buoc nhu viec chinh) */
+.qn-the.qn-gon:not(.is-lam) { padding: 8px 12px; border-width: 1px; border-radius: 12px; }
+.qn-the.qn-gon:not(.is-lam) .qn-ic { width: 30px; height: 30px; border-radius: 9px; font-size: 0.95rem; }
+.qn-the.qn-gon:not(.is-lam) .qn-moi { gap: 8px; flex-wrap: nowrap; }
+.qn-the.qn-gon:not(.is-lam) .qn-moi-chu b { font-size: 0.86rem; font-weight: 600; }
+.qn-the.qn-gon:not(.is-lam) .qn-moi-chu small { display: none; }
+.qn-the.qn-gon:not(.is-lam) .qn-moi > .btn { width: auto; flex: none; min-height: 40px; padding: 0 12px; font-size: 0.86rem; }

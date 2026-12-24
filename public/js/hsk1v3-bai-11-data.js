@@ -2440,8 +2440,8 @@ var wbData = {
 var dialogData = [
   {scene:'王一飞给正在找饭店的李文打电话 · Tìm nhà hàng',
    preQuiz:[
-     {q:'李文知道饭店在哪儿吗？',opts:['知道','还不知道','已经到了'],ans:1},
-     {q:'李文开车了吗？',opts:['开车了','没开车，坐车','走路去的'],ans:1},
+     {q:'李文知道饭店在哪儿吗？',opts:['知道','还不知道','已经到了'],ans:1,py:'Lǐ Wén zhīdao fàndiàn zài nǎr ma?',vn:'Lý Văn có biết nhà hàng ở đâu không?',optsPy:['Zhīdao','Hái bù zhīdao','Yǐjīng dào le'],optsVn:['biết','vẫn chưa biết','đến nơi rồi']},
+     {q:'李文开车了吗？',opts:['开车了','没开车，坐车','走路去的'],ans:1,py:'Lǐ Wén kāichē le ma?',vn:'Lý Văn có lái xe không?',optsPy:['Kāichē le','Méi kāichē, zuòchē','Zǒulù qù de'],optsVn:['có lái xe','không lái, đi xe','đi bộ đến']},
    ],
    lines:[
      {sp:0,zh:'喂，李文，你什么时候能到饭店？',py:'Wèi, Lǐ Wén, nǐ shénme shíhou néng dào fàndiàn?',vn:'A lô, Lý Văn à, khi nào em có thể đến nhà hàng?'},
@@ -2451,8 +2451,8 @@ var dialogData = [
    ]},
   {scene:'王一飞和李文在饭店见面后聊天儿 · Đang học đại học',
    preQuiz:[
-     {q:'李文（　）读大学。',opts:['不','没','在'],ans:2},
-     {q:'李文很忙，有很多（　）。',opts:['课','书','椅子'],ans:0},
+     {q:'李文（　）读大学。',opts:['不','没','在'],ans:2,py:'Lǐ Wén (  ) dú dàxué.',vn:'Lý Văn (...) học đại học.',optsPy:['Bù','Méi','Zài'],optsVn:['không','chưa','đang']},
+     {q:'李文很忙，有很多（　）。',opts:['课','书','椅子'],ans:0,py:'Lǐ Wén hěn máng, yǒu hěn duō (  ).',vn:'Lý Văn rất bận, có rất nhiều (...).',optsPy:['Kè','Shū','Yǐzi'],optsVn:['tiết học','sách','ghế']},
    ],
    lines:[
      {sp:0,zh:'你还在读大学吗？',py:'Nǐ hái zài dú dàxué ma?',vn:'Em vẫn đang học đại học à?'},
@@ -2462,8 +2462,8 @@ var dialogData = [
    ]},
   {scene:'刘明出门前和女儿刘小雪对话 · Em trai định làm gì',
    preQuiz:[
-     {q:'弟弟正在（　）。',opts:['玩','起床','睡觉'],ans:2},
-     {q:'爸爸问姐姐，弟弟（　）超市。',opts:['在','去','去不去'],ans:2},
+     {q:'弟弟正在（　）。',opts:['玩','起床','睡觉'],ans:2,py:'Dìdi zhèngzài (  ).',vn:'Em trai đang (...).',optsPy:['Wán','Qǐchuáng','Shuìjiào'],optsVn:['chơi','ngủ dậy','ngủ']},
+     {q:'爸爸问姐姐，弟弟（　）超市。',opts:['在','去','去不去'],ans:2,py:'Bàba wèn jiějie, dìdi (  ) chāoshì.',vn:'Bố hỏi chị gái, em trai (...) siêu thị.',optsPy:['Zài','Qù','Qù bu qù'],optsVn:['ở','đi','có đi không']},
    ],
    lines:[
      {sp:0,zh:'弟弟起床没起床呢？',py:'Dìdi qǐchuáng méi qǐchuáng ne?',vn:'Em trai đã thức dậy chưa?'},

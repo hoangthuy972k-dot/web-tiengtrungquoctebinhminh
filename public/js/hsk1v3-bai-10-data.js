@@ -2281,8 +2281,8 @@ var wbData = {
 var dialogData = [
   {scene:'王一雪在一家小店买杯子 · Mua cốc',
    preQuiz:[
-     {q:'王一雪想买什么？',opts:['杯子','衣服','水果'],ans:0},
-     {q:'王一雪最后买了哪种杯子？',opts:['五块钱的','十块钱的','都没买'],ans:0},
+     {q:'王一雪想买什么？',opts:['杯子','衣服','水果'],ans:0,py:'Wáng Yīxuě xiǎng mǎi shénme?',vn:'Vương Nhất Tuyết muốn mua gì?',optsPy:['Bēizi','Yīfu','Shuǐguǒ'],optsVn:['cốc','quần áo','hoa quả']},
+     {q:'王一雪最后买了哪种杯子？',opts:['五块钱的','十块钱的','都没买'],ans:0,py:'Wáng Yīxuě zuìhòu mǎi le nǎ zhǒng bēizi?',vn:'Cuối cùng Vương Nhất Tuyết mua loại cốc nào?',optsPy:['Wǔ kuài qián de','Shí kuài qián de','Dōu méi mǎi'],optsVn:['loại 5 tệ','loại 10 tệ','không mua cái nào']},
    ],
    lines:[
      {sp:0,zh:'请问，有杯子吗？',py:'Qǐngwèn, yǒu bēizi ma?',vn:'Xin hỏi, ở đây có bán cốc không?'},
@@ -2293,8 +2293,8 @@ var dialogData = [
    ]},
   {scene:'王一雪在菜市场买水果 · Mua táo',
    preQuiz:[
-     {q:'这儿的水果（　）。',opts:['很少','真不少','真不多'],ans:1},
-     {q:'苹果（　）一斤。',opts:['三块','三块五','七块二'],ans:1},
+     {q:'这儿的水果（　）。',opts:['很少','真不少','真不多'],ans:1,py:'Zhèr de shuǐguǒ (  ).',vn:'Hoa quả ở đây (...).',optsPy:['Hěn shǎo','Zhēn bù shǎo','Zhēn bù duō'],optsVn:['rất ít','nhiều thật','ít thật']},
+     {q:'苹果（　）一斤。',opts:['三块','三块五','七块二'],ans:1,py:'Píngguǒ (  ) yì jīn.',vn:'Táo (...) một cân.',optsPy:['Sān kuài','Sān kuài wǔ','Qī kuài èr'],optsVn:['3 tệ','3 tệ rưỡi','7 tệ 2']},
    ],
    lines:[
      {sp:0,zh:'这儿的水果真不少！',py:'Zhèr de shuǐguǒ zhēn bù shǎo!',vn:'Hoa quả ở đây nhiều nhỉ!'},
@@ -2305,8 +2305,8 @@ var dialogData = [
    ]},
   {scene:'刘明和王一雪在商场给孩子买衣服 · Mua quần áo cho con',
    preQuiz:[
-     {q:'这件衣服（　）。',opts:['二十元','一百元','一百一十元'],ans:1},
-     {q:'这件衣服（　）。',opts:['太贵','很贵','不贵'],ans:2},
+     {q:'这件衣服（　）。',opts:['二十元','一百元','一百一十元'],ans:1,py:'Zhè jiàn yīfu (  ).',vn:'Bộ quần áo này (...).',optsPy:['Èrshí yuán','Yìbǎi yuán','Yìbǎi yīshí yuán'],optsVn:['20 tệ','100 tệ','110 tệ']},
+     {q:'这件衣服（　）。',opts:['太贵','很贵','不贵'],ans:2,py:'Zhè jiàn yīfu (  ).',vn:'Bộ quần áo này (...).',optsPy:['Tài guì','Hěn guì','Bú guì'],optsVn:['đắt quá','rất đắt','không đắt']},
    ],
    lines:[
      {sp:0,zh:'这家商店衣服真多！这件一百元，怎么样？',py:'Zhè jiā shāngdiàn yīfu zhēn duō! Zhè jiàn yìbǎi yuán, zěnmeyàng?',vn:'Cửa hàng này nhiều quần áo thật đấy! Chiếc này 100 đồng, anh thấy thế nào?'},

@@ -1271,7 +1271,7 @@ var wbData = {
 var dialogData = [
   {scene:'王一飞与AI小语打招呼 · Chào hỏi trợ giảng AI',
    preQuiz:[
-     {q:'王老师对AI小语说了什么？',opts:['你好','再见','谢谢'],ans:0},
+     {q:'王老师对AI小语说了什么？',opts:['你好','再见','谢谢'],ans:0,py:'Wáng lǎoshī duì AI Xiǎoyǔ shuō le shénme?',vn:'Cô Vương nói gì với AI Tiểu Ngữ?',optsPy:['Nǐ hǎo','Zàijiàn','Xièxie'],optsVn:['xin chào','tạm biệt','cảm ơn']},
    ],
    lines:[
      {sp:0,zh:'AI小语，你好！',py:'AI Xiǎoyǔ, nǐ hǎo!',vn:'Chào cậu, AI Tiểu Ngữ!'},
@@ -1279,8 +1279,8 @@ var dialogData = [
    ]},
   {scene:'Chào cả lớp trong giờ học',
    preQuiz:[
-     {q:'老师怎么和全班打招呼？',opts:['大家好','你们好','同学们好'],ans:0},
-     {q:'学生怎么恭敬地向老师问好？',opts:['您好','你好','嗨'],ans:0},
+     {q:'老师怎么和全班打招呼？',opts:['大家好','你们好','同学们好'],ans:0,py:'Lǎoshī zěnme hé quán bān dǎ zhāohu?',vn:'Cô giáo chào cả lớp thế nào?',optsPy:['Dàjiā hǎo','Nǐmen hǎo','Tóngxuémen hǎo'],optsVn:['chào mọi người','chào các bạn','chào các bạn học sinh']},
+     {q:'学生怎么恭敬地向老师问好？',opts:['您好','你好','嗨'],ans:0,py:'Xuésheng zěnme gōngjìng de xiàng lǎoshī wènhǎo?',vn:'Học sinh chào cô giáo lễ phép thế nào?',optsPy:['Nín hǎo','Nǐ hǎo','Hāi'],optsVn:['xin chào (lễ phép)','xin chào','hi']},
    ],
    lines:[
      {sp:0,zh:'大家好！',py:'Dàjiā hǎo!',vn:'Chào mọi người!'},
@@ -1290,9 +1290,9 @@ var dialogData = [
    ]},
   {scene:'Cảm ơn và tạm biệt cuối giờ',
    preQuiz:[
-     {q:'别人帮忙后，应该说什么？',opts:['谢谢','你好','再见'],ans:0},
-     {q:'怎么回答别人说的"谢谢"？',opts:['不客气','再见','你好'],ans:0},
-     {q:'老师最后怎么和大家说再见？',opts:['同学们，再见','大家再见','明天见'],ans:0},
+     {q:'别人帮忙后，应该说什么？',opts:['谢谢','你好','再见'],ans:0,py:'Biérén bāngmáng hòu, yīnggāi shuō shénme?',vn:'Được người khác giúp, em nên nói gì?',optsPy:['Xièxie','Nǐ hǎo','Zàijiàn'],optsVn:['cảm ơn','xin chào','tạm biệt']},
+     {q:'怎么回答别人说的"谢谢"？',opts:['不客气','再见','你好'],ans:0,py:'Zěnme huídá biérén shuō de “xièxie”?',vn:'Người khác nói “cảm ơn”, em đáp lại thế nào?',optsPy:['Bú kèqi','Zàijiàn','Nǐ hǎo'],optsVn:['không có gì','tạm biệt','xin chào']},
+     {q:'老师最后怎么和大家说再见？',opts:['同学们，再见','大家再见','明天见'],ans:0,py:'Lǎoshī zuìhòu zěnme hé dàjiā shuō zàijiàn?',vn:'Cuối giờ cô giáo chào tạm biệt mọi người thế nào?',optsPy:['Tóngxuémen, zàijiàn','Dàjiā zàijiàn','Míngtiān jiàn'],optsVn:['tạm biệt các em','tạm biệt mọi người','mai gặp lại']},
    ],
    lines:[
      {sp:1,zh:'谢谢！',py:'Xièxie!',vn:'Cảm ơn!'},

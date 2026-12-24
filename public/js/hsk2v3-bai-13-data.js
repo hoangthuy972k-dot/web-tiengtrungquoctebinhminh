@@ -1295,8 +1295,8 @@ var dialogData = [
   {
     scene: '在教室 · Trong lớp học (bàn chuyện quà năm mới tặng cô)',
     preQuiz: [
-      { q: '同学们想送给王老师什么？', opts: ['花', '衣服', '中文书'], ans: 0 },
-      { q: '同学们今天要去哪儿看看？', opts: ['教室', '花店', '商店'], ans: 1 }
+      { q: '同学们想送给王老师什么？', opts: ['花', '衣服', '中文书'], ans: 0, py: 'Tóngxuémen xiǎng sònggěi Wáng lǎoshī shénme?', vn: 'Các bạn muốn tặng cô Vương gì?', optsPy: ['Huā', 'Yīfu', 'Zhōngwén shū'], optsVn: ['hoa', 'quần áo', 'sách tiếng Trung'] },
+      { q: '同学们今天要去哪儿看看？', opts: ['教室', '花店', '商店'], ans: 1, py: 'Tóngxuémen jīntiān yào qù nǎr kànkan?', vn: 'Hôm nay các bạn định đi đâu xem?', optsPy: ['Jiàoshì', 'Huādiàn', 'Shāngdiàn'], optsVn: ['lớp học', 'tiệm hoa', 'cửa hàng'] }
     ],
     lines: [
       { sp: 0, zh: '时间过得真快啊！新年就要到了。', py: 'Shíjiān guò de zhēn kuài a! Xīnnián jiù yào dào le.', vn: 'Thời gian trôi nhanh thật đấy! Sắp đến năm mới rồi.' },
@@ -1310,8 +1310,8 @@ var dialogData = [
   {
     scene: '在教室 · Trong lớp học (cô Vương giảng bài)',
     preQuiz: [
-      { q: '今天的词比昨天多多少？', opts: ['四个', '七个', '十个'], ans: 2 },
-      { q: '同学们写错了哪个字？', opts: ['口', '日', '间'], ans: 2 }
+      { q: '今天的词比昨天多多少？', opts: ['四个', '七个', '十个'], ans: 2, py: 'Jīntiān de cí bǐ zuótiān duō duōshao?', vn: 'Từ mới hôm nay nhiều hơn hôm qua bao nhiêu?', optsPy: ['Sì gè', 'Qī gè', 'Shí gè'], optsVn: ['4 từ', '7 từ', '10 từ'] },
+      { q: '同学们写错了哪个字？', opts: ['口', '日', '间'], ans: 2, py: 'Tóngxuémen xiěcuò le nǎge zì?', vn: 'Các bạn viết sai chữ nào?', optsPy: ['Kǒu', 'Rì', 'Jiān'], optsVn: ['口 (miệng)', '日 (mặt trời, ngày)', '间 (gian, khoảng)'] }
     ],
     lines: [
       { sp: 0, zh: '王老师，今天的词比昨天多了十个。', py: 'Wáng lǎoshī, jīntiān de cí bǐ zuótiān duōle shí ge.', vn: 'Cô Vương ơi, từ mới của ngày hôm nay nhiều hơn hôm qua mười từ ạ.' },
@@ -1326,8 +1326,8 @@ var dialogData = [
   {
     scene: '在教室 · Trong lớp học (Annie tặng vở)',
     preQuiz: [
-      { q: '这个本子是在哪儿买的？', opts: ['商店', '超市', '网上'], ans: 2 },
-      { q: '安妮让白家月送给她什么礼物？', opts: ['本子', '咖啡', '咖啡杯'], ans: 2 }
+      { q: '这个本子是在哪儿买的？', opts: ['商店', '超市', '网上'], ans: 2, py: 'Zhège běnzi shì zài nǎr mǎi de?', vn: 'Quyển vở này mua ở đâu?', optsPy: ['Shāngdiàn', 'Chāoshì', 'Wǎngshang'], optsVn: ['cửa hàng', 'siêu thị', 'trên mạng'] },
+      { q: '安妮让白家月送给她什么礼物？', opts: ['本子', '咖啡', '咖啡杯'], ans: 2, py: 'Ānní ràng Bái Jiāyuè sònggěi tā shénme lǐwù?', vn: 'Annie bảo Bạch Gia Nguyệt tặng mình quà gì?', optsPy: ['Běnzi', 'Kāfēi', 'Kāfēibēi'], optsVn: ['vở', 'cà phê', 'cốc cà phê'] }
     ],
     lines: [
       { sp: 3, zh: '家月，你觉得这个本子怎么样？', py: 'Jiāyuè, nǐ juéde zhège běnzi zěnmeyàng?', vn: 'Gia Nguyệt, bạn thấy cuốn vở này thế nào?' },
@@ -1343,8 +1343,8 @@ var dialogData = [
   {
     scene: '在房间 · Trong phòng (Bạch Gia Nguyệt viết nhật ký)',
     preQuiz: [
-      { q: '这个新本子贵不贵？', opts: ['没有白家月的本子贵', '比白家月的本子贵多了', '比白家月的本子贵一点儿'], ans: 2 },
-      { q: '同学们为什么送王老师花？', opts: ['她很漂亮', '她要回国了', '新年就要到了'], ans: 2 }
+      { q: '这个新本子贵不贵？', opts: ['没有白家月的本子贵', '比白家月的本子贵多了', '比白家月的本子贵一点儿'], ans: 2, py: 'Zhège xīn běnzi guì bu guì?', vn: 'Quyển vở mới này có đắt không?', optsPy: ['Méiyǒu Bái Jiāyuè de běnzi guì', 'Bǐ Bái Jiāyuè de běnzi guì duō le', 'Bǐ Bái Jiāyuè de běnzi guì yìdiǎnr'], optsVn: ['không đắt bằng vở của Bạch Gia Nguyệt', 'đắt hơn vở của Bạch Gia Nguyệt nhiều', 'đắt hơn vở của Bạch Gia Nguyệt một chút'] },
+      { q: '同学们为什么送王老师花？', opts: ['她很漂亮', '她要回国了', '新年就要到了'], ans: 2, py: 'Tóngxuémen wèi shénme sòng Wáng lǎoshī huā?', vn: 'Vì sao các bạn tặng hoa cho cô Vương?', optsPy: ['Tā hěn piàoliang', 'Tā yào huíguó le', 'Xīnnián jiù yào dào le'], optsVn: ['cô ấy rất xinh', 'cô ấy sắp về nước', 'sắp đến năm mới'] }
     ],
     lines: [
       { sp: 0, zh: '新年就要到了，安妮送给我一个新本子。', py: 'Xīnnián jiù yào dào le, Ānnī sòng gěi wǒ yí ge xīn běnzi.', vn: 'Sắp sang năm mới rồi, Annie tặng tôi một cuốn vở mới.' },

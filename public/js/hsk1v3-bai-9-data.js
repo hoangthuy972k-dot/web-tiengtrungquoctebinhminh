@@ -2215,8 +2215,8 @@ var wbData = {
 var dialogData = [
   {scene:'李文和白家月在校园里聊天儿 · Hẹn xem phim',
    preQuiz:[
-     {q:'学校前边有什么？',opts:['一家超市','一家电影院','一个书店'],ans:1},
-     {q:'他们几点在电影院外边见面？',opts:['六点','七点','八点'],ans:1},
+     {q:'学校前边有什么？',opts:['一家超市','一家电影院','一个书店'],ans:1,py:'Xuéxiào qiánbian yǒu shénme?',vn:'Trước cổng trường có gì?',optsPy:['Yì jiā chāoshì','Yì jiā diànyǐngyuàn','Yí gè shūdiàn'],optsVn:['một siêu thị','một rạp chiếu phim','một hiệu sách']},
+     {q:'他们几点在电影院外边见面？',opts:['六点','七点','八点'],ans:1,py:'Tāmen jǐ diǎn zài diànyǐngyuàn wàibian jiànmiàn?',vn:'Mấy giờ họ gặp nhau ở ngoài rạp chiếu phim?',optsPy:['Liù diǎn','Qī diǎn','Bā diǎn'],optsVn:['6 giờ','7 giờ','8 giờ']},
    ],
    lines:[
      {sp:0,zh:'学校前边有一家电影院。',py:'Xuéxiào qiánbian yǒu yì jiā diànyǐngyuàn.',vn:'Phía trước trường học có một rạp chiếu phim.'},
@@ -2226,8 +2226,8 @@ var dialogData = [
    ]},
   {scene:'白家月和陈天中在教室里对话 · Sách của ai',
    preQuiz:[
-     {q:'椅子上有（　）。',opts:['一本书','一只猫','一个手机'],ans:0},
-     {q:'这是陈天中的（　）中文书。',opts:['第一本','第二本','第三本'],ans:1},
+     {q:'椅子上有（　）。',opts:['一本书','一只猫','一个手机'],ans:0,py:'Yǐzi shàng yǒu (  ).',vn:'Trên ghế có (...).',optsPy:['Yì běn shū','Yì zhī māo','Yí gè shǒujī'],optsVn:['một quyển sách','một con mèo','một chiếc điện thoại']},
+     {q:'这是陈天中的（　）中文书。',opts:['第一本','第二本','第三本'],ans:1,py:'Zhè shì Chén Tiānzhōng de (  ) Zhōngwén shū.',vn:'Đây là quyển sách tiếng Trung (...) của Trần Thiên Trung.',optsPy:['Dì-yī běn','Dì-èr běn','Dì-sān běn'],optsVn:['thứ nhất','thứ hai','thứ ba']},
    ],
    lines:[
      {sp:0,zh:'椅子上有一本中文书，那是谁的书？',py:'Yǐzi shang yǒu yì běn Zhōngwén shū, nà shì shéi de shū?',vn:'Trên ghế có một quyển sách tiếng Trung, đó là sách của ai?'},
@@ -2237,8 +2237,8 @@ var dialogData = [
    ]},
   {scene:'王一雪和杨同乐在办公室谈论周末生活 · Cuối tuần làm gì',
    preQuiz:[
-     {q:'杨同乐唱歌（　）。',opts:['不太好','不好听','很好听'],ans:2},
-     {q:'王一雪家有一只（　）。',opts:['小猫','小狗','大狗'],ans:1},
+     {q:'杨同乐唱歌（　）。',opts:['不太好','不好听','很好听'],ans:2,py:'Yáng Tónglè chànggē (  ).',vn:'Dương Đồng Lạc hát (...).',optsPy:['Bú tài hǎo','Bù hǎotīng','Hěn hǎotīng'],optsVn:['không hay lắm','không hay','rất hay']},
+     {q:'王一雪家有一只（　）。',opts:['小猫','小狗','大狗'],ans:1,py:'Wáng Yīxuě jiā yǒu yì zhī (  ).',vn:'Nhà Vương Nhất Tuyết có một con (...).',optsPy:['Xiǎomāo','Xiǎogǒu','Dà gǒu'],optsVn:['mèo con','chó con','chó to']},
    ],
    lines:[
      {sp:0,zh:'明天星期六，你做什么？',py:'Míngtiān xīngqīliù, nǐ zuò shénme?',vn:'Mai là thứ Bảy rồi, em định làm gì?'},

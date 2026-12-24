@@ -916,8 +916,8 @@ const wuData = [
 var dialogData = [
   {scene:'在家里 · Xem tivi hay học bài',
    preQuiz:[
-     {q:'女的觉得看电视对什么有帮助？',opts:['学汉语','工作','睡觉'],ans:0},
-     {q:'明天的课女的准备好了吗？',opts:['准备好了','还没准备','不知道'],ans:0},
+     {q:'女的觉得看电视对什么有帮助？',opts:['学汉语','工作','睡觉'],ans:0,py:'Nǚ de juéde kàn diànshì duì shénme yǒu bāngzhù?',vn:'Người nữ thấy xem tivi giúp ích cho việc gì?',optsPy:['Xué Hànyǔ','Gōngzuò','Shuìjiào'],optsVn:['học tiếng Trung','công việc','ngủ']},
+     {q:'明天的课女的准备好了吗？',opts:['准备好了','还没准备','不知道'],ans:0,py:'Míngtiān de kè nǚ de zhǔnbèi hǎo le ma?',vn:'Bài ngày mai người nữ đã chuẩn bị xong chưa?',optsPy:['Zhǔnbèi hǎo le','Hái méi zhǔnbèi','Bù zhīdao'],optsVn:['chuẩn bị xong rồi','chưa chuẩn bị','không biết']},
    ],
    lines:[
      {sp:0,zh:'不要看电视了，明天上午还有汉语课呢。',py:'Bú yào kàn diànshì le, míngtiān shàngwǔ hái yǒu Hànyǔ kè ne.',vn:'Đừng xem tivi nữa, sáng mai còn có tiết học tiếng Trung đấy.'},
@@ -927,8 +927,8 @@ var dialogData = [
    ]},
   {scene:'在医院 · Trong bệnh viện',
    preQuiz:[
-     {q:'男的为什么让女的别看报纸？',opts:['医生说要多休息','太晚了','没有报纸'],ans:0},
-     {q:'吃药后多长时间不能喝茶？',opts:['一个小时','两个小时','三个小时'],ans:1},
+     {q:'男的为什么让女的别看报纸？',opts:['医生说要多休息','太晚了','没有报纸'],ans:0,py:'Nán de wèi shénme ràng nǚ de bié kàn bàozhǐ?',vn:'Vì sao người nam bảo người nữ đừng đọc báo?',optsPy:['Yīshēng shuō yào duō xiūxi','Tài wǎn le','Méiyǒu bàozhǐ'],optsVn:['bác sĩ dặn nghỉ ngơi nhiều','muộn quá rồi','không có báo']},
+     {q:'吃药后多长时间不能喝茶？',opts:['一个小时','两个小时','三个小时'],ans:1,py:'Chī yào hòu duō cháng shíjiān bù néng hē chá?',vn:'Uống thuốc xong bao lâu thì không được uống trà?',optsPy:['Yí gè xiǎoshí','Liǎng gè xiǎoshí','Sān gè xiǎoshí'],optsVn:['1 tiếng','2 tiếng','3 tiếng']},
    ],
    lines:[
      {sp:0,zh:'别看报纸了，医生说你要多休息。',py:'Bié kàn bàozhǐ le, yīshēng shuō nǐ yào duō xiūxi.',vn:'Đừng đọc báo nữa, bác sĩ bảo bạn cần nghỉ ngơi nhiều đấy.'},
@@ -938,9 +938,9 @@ var dialogData = [
    ]},
   {scene:'在家里 · Đi chợ về',
    preQuiz:[
-     {q:'女的买这么多东西是为了什么？',opts:['哥哥中午回来吃饭','过节','招待客人'],ans:0},
-     {q:'女的买了哪些东西？',opts:['羊肉、鸡蛋、面条、西瓜','只有水果','只有肉'],ans:0},
-     {q:'妈妈在做什么？',opts:['正在准备午饭','在睡觉','出去了'],ans:0},
+     {q:'女的买这么多东西是为了什么？',opts:['哥哥中午回来吃饭','过节','招待客人'],ans:0,py:'Nǚ de mǎi zhème duō dōngxi shì wèile shénme?',vn:'Người nữ mua nhiều đồ thế để làm gì?',optsPy:['Gēge zhōngwǔ huílai chīfàn','Guòjié','Zhāodài kèrén'],optsVn:['anh trai trưa về ăn cơm','ăn Tết','tiếp khách']},
+     {q:'女的买了哪些东西？',opts:['羊肉、鸡蛋、面条、西瓜','只有水果','只有肉'],ans:0,py:'Nǚ de mǎi le nǎxiē dōngxi?',vn:'Người nữ đã mua những gì?',optsPy:['Yángròu, jīdàn, miàntiáo, xīguā','Zhǐyǒu shuǐguǒ','Zhǐyǒu ròu'],optsVn:['thịt dê, trứng gà, mì sợi, dưa hấu','chỉ có hoa quả','chỉ có thịt']},
+     {q:'妈妈在做什么？',opts:['正在准备午饭','在睡觉','出去了'],ans:0,py:'Māma zài zuò shénme?',vn:'Mẹ đang làm gì?',optsPy:['Zhèngzài zhǔnbèi wǔfàn','Zài shuìjiào','Chūqu le'],optsVn:['đang chuẩn bị bữa trưa','đang ngủ','ra ngoài rồi']},
    ],
    lines:[
      {sp:0,zh:'你怎么买了这么多东西呀？',py:'Nǐ zěnme mǎile zhème duō dōngxi ya?',vn:'Sao bạn mua nhiều đồ thế này?'},
@@ -950,9 +950,9 @@ var dialogData = [
    ]},
   {scene:'在家里 · Tìm điện thoại',
    preQuiz:[
-     {q:'女的在找什么？',opts:['手机','钱包','钥匙'],ans:0},
-     {q:'手机是什么颜色的？',opts:['白色','黑色','红色'],ans:0},
-     {q:'手机在哪儿？',opts:['桌子上，电脑旁边','床上','包里'],ans:0},
+     {q:'女的在找什么？',opts:['手机','钱包','钥匙'],ans:0,py:'Nǚ de zài zhǎo shénme?',vn:'Người nữ đang tìm gì?',optsPy:['Shǒujī','Qiánbāo','Yàoshi'],optsVn:['điện thoại','ví tiền','chìa khóa']},
+     {q:'手机是什么颜色的？',opts:['白色','黑色','红色'],ans:0,py:'Shǒujī shì shénme yánsè de?',vn:'Điện thoại màu gì?',optsPy:['Báisè','Hēisè','Hóngsè'],optsVn:['màu trắng','màu đen','màu đỏ']},
+     {q:'手机在哪儿？',opts:['桌子上，电脑旁边','床上','包里'],ans:0,py:'Shǒujī zài nǎr?',vn:'Điện thoại ở đâu?',optsPy:['Zhuōzi shàng, diànnǎo pángbiān','Chuáng shàng','Bāo lǐ'],optsVn:['trên bàn, cạnh máy tính','trên giường','trong túi']},
    ],
    lines:[
      {sp:0,zh:'你在找什么？',py:'Nǐ zài zhǎo shénme?',vn:'Bạn đang tìm gì thế?'},

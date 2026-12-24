@@ -1289,8 +1289,8 @@ const wuData = [
 var dialogData = [
   {scene:'在家里 · Ở nhà',
    preQuiz:[
-     {q:'大卫回来了吗？',opts:['回来了','没回来','不知道'],ans:1},
-     {q:'大卫为什么还在学习？',opts:['明天有考试','喜欢学习','老师让他留下'],ans:0},
+     {q:'大卫回来了吗？',opts:['回来了','没回来','不知道'],ans:1,py:'Dàwèi huílai le ma?',vn:'David đã về chưa?',optsPy:['Huílai le','Méi huílai','Bù zhīdao'],optsVn:['về rồi','chưa về','không biết']},
+     {q:'大卫为什么还在学习？',opts:['明天有考试','喜欢学习','老师让他留下'],ans:0,py:'Dàwèi wèi shénme hái zài xuéxí?',vn:'Vì sao David vẫn còn đang học?',optsPy:['Míngtiān yǒu kǎoshì','Xǐhuan xuéxí','Lǎoshī ràng tā liúxià'],optsVn:['mai có bài thi','thích học','cô giáo bắt ở lại']},
    ],
    lines:[
      {sp:0,zh:'大卫回来了吗？',py:'Dàwèi huílái le ma?',vn:'David đã về chưa?'},
@@ -1300,9 +1300,9 @@ var dialogData = [
    ]},
   {scene:'去机场的路上 · Trên đường đi sân bay',
    preQuiz:[
-     {q:'女的现在在哪儿？',opts:['在去机场的路上','已经到机场了','在飞机上'],ans:0},
-     {q:'男的下飞机了吗？',opts:['下了','还没下','不知道'],ans:0},
-     {q:'女的还要多久才到？',opts:['10分钟','20分钟','30分钟'],ans:1},
+     {q:'女的现在在哪儿？',opts:['在去机场的路上','已经到机场了','在飞机上'],ans:0,py:'Nǚ de xiànzài zài nǎr?',vn:'Bây giờ người nữ đang ở đâu?',optsPy:['Zài qù jīchǎng de lùshang','Yǐjīng dào jīchǎng le','Zài fēijī shàng'],optsVn:['trên đường ra sân bay','đã đến sân bay','trên máy bay']},
+     {q:'男的下飞机了吗？',opts:['下了','还没下','不知道'],ans:0,py:'Nán de xià fēijī le ma?',vn:'Người nam đã xuống máy bay chưa?',optsPy:['Xià le','Hái méi xià','Bù zhīdao'],optsVn:['xuống rồi','chưa xuống','không biết']},
+     {q:'女的还要多久才到？',opts:['10分钟','20分钟','30分钟'],ans:1,py:'Nǚ de hái yào duōjiǔ cái dào?',vn:'Người nữ còn bao lâu nữa mới đến?',optsPy:['10 fēnzhōng','20 fēnzhōng','30 fēnzhōng'],optsVn:['10 phút','20 phút','30 phút']},
    ],
    lines:[
      {sp:0,zh:'你现在在哪儿呢？',py:'Nǐ xiànzài zài nǎr ne?',vn:'Bây giờ bạn đang ở đâu thế?'},
@@ -1312,9 +1312,9 @@ var dialogData = [
    ]},
   {scene:'在健身房 · Trong phòng tập thể dục',
    preQuiz:[
-     {q:'女的家离公司远吗？',opts:['很远','不远','不知道'],ans:0},
-     {q:'坐公共汽车要多长时间？',opts:['半个小时','一个多小时','两个小时'],ans:1},
-     {q:'女的为什么不开车？',opts:['路上车太多','没有车','不会开车'],ans:0},
+     {q:'女的家离公司远吗？',opts:['很远','不远','不知道'],ans:0,py:'Nǚ de jiā lí gōngsī yuǎn ma?',vn:'Nhà người nữ có xa công ty không?',optsPy:['Hěn yuǎn','Bù yuǎn','Bù zhīdao'],optsVn:['rất xa','không xa','không biết']},
+     {q:'坐公共汽车要多长时间？',opts:['半个小时','一个多小时','两个小时'],ans:1,py:'Zuò gōnggòng qìchē yào duō cháng shíjiān?',vn:'Đi xe buýt mất bao lâu?',optsPy:['Bàn gè xiǎoshí','Yí gè duō xiǎoshí','Liǎng gè xiǎoshí'],optsVn:['nửa tiếng','hơn 1 tiếng','2 tiếng']},
+     {q:'女的为什么不开车？',opts:['路上车太多','没有车','不会开车'],ans:0,py:'Nǚ de wèi shénme bù kāichē?',vn:'Vì sao người nữ không lái xe?',optsPy:['Lùshang chē tài duō','Méiyǒu chē','Bú huì kāichē'],optsVn:['đường đông xe quá','không có xe','không biết lái xe']},
    ],
    lines:[
      {sp:0,zh:'你家离公司远吗？',py:'Nǐ jiā lí gōngsī yuǎn ma?',vn:'Nhà bạn cách công ty có xa không?'},
@@ -1324,9 +1324,9 @@ var dialogData = [
    ]},
   {scene:'在路上 · Trên đường đi',
    preQuiz:[
-     {q:'女的的生日还有多久到？',opts:['一个多星期','两天','已经过了'],ans:0},
-     {q:'男的为什么今天要给她过生日？',opts:['下星期要去北京','忘了具体日期','女的要求'],ans:0},
-     {q:'他们打算去哪儿吃饭？',opts:['附近的中国饭馆','女的家里','机场餐厅'],ans:0},
+     {q:'女的的生日还有多久到？',opts:['一个多星期','两天','已经过了'],ans:0,py:'Nǚ de de shēngrì hái yǒu duōjiǔ dào?',vn:'Còn bao lâu nữa đến sinh nhật người nữ?',optsPy:['Yí gè duō xīngqī','Liǎng tiān','Yǐjīng guò le'],optsVn:['hơn 1 tuần','2 ngày','qua rồi']},
+     {q:'男的为什么今天要给她过生日？',opts:['下星期要去北京','忘了具体日期','女的要求'],ans:0,py:'Nán de wèi shénme jīntiān yào gěi tā guò shēngrì?',vn:'Vì sao hôm nay người nam muốn tổ chức sinh nhật cho cô ấy?',optsPy:['Xià xīngqī yào qù Běijīng','Wàng le jùtǐ rìqī','Nǚ de yāoqiú'],optsVn:['tuần sau phải đi Bắc Kinh','quên ngày cụ thể','người nữ yêu cầu']},
+     {q:'他们打算去哪儿吃饭？',opts:['附近的中国饭馆','女的家里','机场餐厅'],ans:0,py:'Tāmen dǎsuàn qù nǎr chīfàn?',vn:'Họ định đi đâu ăn cơm?',optsPy:['Fùjìn de Zhōngguó fànguǎn','Nǚ de jiāli','Jīchǎng cāntīng'],optsVn:['quán ăn Trung Quốc gần đây','nhà người nữ','nhà hàng ở sân bay']},
    ],
    lines:[
      {sp:0,zh:'今天晚上我们一起吃饭吧，给你过生日。',py:'Jīntiān wǎnshang wǒmen yìqǐ chīfàn ba, gěi nǐ guò shēngrì.',vn:'Tối nay chúng ta cùng đi ăn cơm đi, để chúc mừng sinh nhật bạn.'},

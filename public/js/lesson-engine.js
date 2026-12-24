@@ -1892,7 +1892,7 @@ if(typeof errorFixData!=='undefined')buildErrorFix();
     DN.push({key:'speak',ten:'Luyện nói',tabs:['speak'],mo:'Trả lời câu hỏi thật về bản thân'});
     if(cap==='hsk4v3') DN.push({key:'writing',ten:'Luyện viết',tabs:[],mo:'Viết theo đề 写作 của sách (ít nhất 120 chữ) → chấm điểm và sửa lỗi chi tiết'});
   }
-  DN.push({key:'final',ten:'Kiểm tra cuối bài',ngan:'Kiểm tra',tabs:['tongket'],mo:'Khoảng 30 câu trộn cả bài, đúng từ 70% là qua bài → sao và chứng nhận'});
+  DN.push({key:'final',ten:'Kiểm tra cuối bài',ngan:'Kiểm tra',tabs:['tongket'],mo:'20–30 câu trộn cả bài (bài ít từ thì đề ngắn hơn), đúng từ 70% là qua bài → sao và chứng nhận'});
 
   function tabBtn(id){return nav.querySelector('.tab-btn[data-tab="'+id+'"]');}
   function nhanTab(id){
@@ -1943,6 +1943,16 @@ if(typeof errorFixData!=='undefined')buildErrorFix();
         '<span>Đề viết của sách, nộp bài là được chấm điểm và sửa lỗi chi tiết.</span><span class="lt-kt-tt" data-lt-tt="writing"></span></div>'+
         '<a class="lt-kt-nut" href="'+APP+'&buoc=writing">Mở Luyện viết →</a></div>');
       con=[{id:'luyenviet',ten:d.ten}];
+    }
+    // Bài tập của sách (趁热打铁 / 练习) chỉ làm trong app mà lại bắt buộc để xong Luyện tập -> mục đầu tiên của bước,
+    // có nút mở thẳng dạng này (trước đây trang không chỉ chỗ, em làm mãi không được ✓)
+    if(d.key==='game'&&CO_SGK[cap]&&typeof sgkData!=='undefined'&&sgkData&&sgkData.length){
+      var tenSach=cap==='dingshi'?'趁热打铁':'Bài tập SGK';
+      taoMuc('baitapsach','Bài tập của sách','Bắt buộc · làm trong app',
+        '<div class="lt-kt"><div class="lt-kt-ico" aria-hidden="true">📘</div><div class="lt-kt-txt"><b>'+esc(tenSach)+' — '+sgkData.length+' phần</b>'+
+        '<span>Làm trước các dạng khác: đây là phần bắt buộc để xong bước Luyện tập. Làm xong có đáp án và giải thích.</span><span class="lt-kt-tt" data-lt-tt="sgk"></span></div>'+
+        '<a class="lt-kt-nut" href="'+APP+'&buoc=game&dang=sgk">Làm bài tập sách →</a></div>');
+      con.unshift({id:'baitapsach',ten:'Bài tập sách'});
     }
     if(!con.length) return; // vd bài không có Khởi động (app cũng bỏ bước này)
     BUOC.push({key:d.key,ten:d.ten,ngan:d.ngan||d.ten,mo:d.key==='final'?'Làm bài kiểm tra cuối bài trong app, rồi xem điểm tổng kết các phần ngay dưới đây':d.mo,con:con});
@@ -2079,6 +2089,7 @@ if(typeof errorFixData!=='undefined')buildErrorFix();
       var k=el.getAttribute('data-lt-tt'),v=s[k];
       if(k==='final'&&v&&v.total>0){var p=Math.round((Number(v.correct)||0)/v.total*100);el.textContent=dat(v)?'✓ Đã qua bài ('+p+'%)':'Chưa đạt ('+p+'%) — làm lại để qua bài';el.classList.toggle('is-ok',dat(v));}
       else if(k==='writing'&&xong(v)){el.textContent='✓ Đã nộp bài viết';el.classList.add('is-ok');}
+      else if(k==='sgk'&&s.game&&s.game.sgk&&s.game.sgk.total>0){var g=s.game.sgk,pp=Math.round((Number(g.correct)||0)/g.total*100);el.textContent='✓ Đã làm ('+pp+'%)';el.classList.add('is-ok');}
       else el.textContent='';
     });
     var truoc=chan.querySelector('.lt-truoc'),sau=chan.querySelector('.lt-sau');
@@ -2214,7 +2225,51 @@ document.addEventListener('DOMContentLoaded',function(){
   cards[0].parentNode.insertBefore(box,cards[0]);
   cards.forEach(function(c){c.remove();});
   window.hwGrammarDiscover.render(box,points,{key:location.pathname,speak:function(t){if(typeof speakZh==='function')speakZh(t);}});
+  gdTungDiem(box,sec);
 });
+
+// Ngữ pháp TỪNG ĐIỂM (2026-12-24): bài nhiều điểm (HSK5/6/顶石 có tới 18 điểm ~ 28 màn điện thoại) không đổ
+// hết một lượt — mỗi lần một điểm, có 'Điểm x/N', dải số để nhảy, nút điểm sau; vẫn có 'Xem tất cả' để ôn.
+function gdTungDiem(box,sec){
+  var pts=[].slice.call(box.querySelectorAll(':scope > .gd-point'));
+  if(pts.length<4) return;
+  var KHOA='hyv_gd_diem:'+location.pathname, dang=0, tatCa=false;
+  try{dang=Math.min(pts.length-1,Math.max(0,Number(sessionStorage.getItem(KHOA))||0));}catch(e){}
+  function ten(p){var t=p.querySelector('.gd-title span:last-child');return t?t.textContent.trim():'';}
+  var thanh=document.createElement('div');
+  thanh.className='gd-trang';
+  thanh.innerHTML='<div class="gd-trang-dau"><span class="gd-trang-so"></span><button type="button" class="gd-trang-het">Xem tất cả</button></div>'+
+    '<div class="gd-trang-dai" role="tablist" aria-label="Chọn điểm ngữ pháp">'+pts.map(function(p,i){return '<button type="button" role="tab" data-gd-i="'+i+'" title="'+ten(p).replace(/"/g,'&quot;')+'">'+(i+1)+'</button>';}).join('')+'</div>';
+  box.insertBefore(thanh,pts[0]);
+  var xem={};
+  pts.forEach(function(p,i){
+    var c=document.createElement('div');
+    c.className='gd-trang-chan';
+    c.innerHTML=(i>0?'<button type="button" class="gd-truoc">← Điểm '+i+'</button>':'<span></span>')+
+      (i<pts.length-1?'<button type="button" class="gd-sau">Điểm sau: '+ten(pts[i+1]).replace(/</g,'&lt;')+' →</button>':'<span class="gd-het">Đã xem hết '+pts.length+' điểm ✓</span>');
+    p.appendChild(c);
+    var t=c.querySelector('.gd-truoc'),n=c.querySelector('.gd-sau');
+    if(t) t.addEventListener('click',function(){den(i-1,true);});
+    if(n) n.addEventListener('click',function(){den(i+1,true);});
+  });
+  function den(i,cuon){
+    dang=i;xem[i]=1;
+    try{sessionStorage.setItem(KHOA,String(i));}catch(e){}
+    pts.forEach(function(p,k){p.hidden=!tatCa&&k!==i;p.querySelector('.gd-trang-chan').hidden=tatCa;});
+    thanh.querySelector('.gd-trang-so').innerHTML=tatCa?'Đang xem cả <b>'+pts.length+'</b> điểm':'Điểm <b>'+(i+1)+'</b>/'+pts.length;
+    thanh.querySelector('.gd-trang-het').textContent=tatCa?'Học từng điểm':'Xem tất cả';
+    [].forEach.call(thanh.querySelectorAll('[data-gd-i]'),function(b,k){b.classList.toggle('is-dang',!tatCa&&k===i);b.classList.toggle('da-xem',!!xem[k]);b.setAttribute('aria-selected',!tatCa&&k===i?'true':'false');});
+    var nut=thanh.querySelector('[data-gd-i="'+i+'"]'),dai=thanh.querySelector('.gd-trang-dai');
+    if(nut&&dai.scrollWidth>dai.clientWidth) dai.scrollLeft=nut.offsetLeft-dai.clientWidth/2+nut.offsetWidth/2;
+    if(cuon){var cao=parseInt(getComputedStyle(document.body).getPropertyValue('--lt-cao'),10)||0,y=thanh.getBoundingClientRect().top+window.pageYOffset-cao-70;window.scrollTo({top:Math.max(0,y),behavior:'smooth'});}
+  }
+  thanh.addEventListener('click',function(e){
+    var b=e.target.closest('[data-gd-i]');
+    if(b){tatCa=false;den(Number(b.getAttribute('data-gd-i')),false);return;}
+    if(e.target.closest('.gd-trang-het')){tatCa=!tatCa;den(dang,false);}
+  });
+  den(dang,false);
+}
 
 // ══════════════════════════════════════════
 // BIỂU TƯỢNG: thay emoji ở tiêu đề mục / chip đầu trang bằng icon nét của thanh tab

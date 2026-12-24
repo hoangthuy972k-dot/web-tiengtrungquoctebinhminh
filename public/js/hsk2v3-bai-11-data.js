@@ -1223,8 +1223,8 @@ var dialogData = [
   {
     scene: '在教室 · Trong lớp học (Bạch Gia Nguyệt bị đau đầu)',
     preQuiz: [
-      { q: '白家月现在在哪儿？', opts: ['医院', '家里', '教室'], ans: 2 },
-      { q: '王一飞现在去做什么？', opts: ['开车', '回家', '找医生'], ans: 0 }
+      { q: '白家月现在在哪儿？', opts: ['医院', '家里', '教室'], ans: 2, py: 'Bái Jiāyuè xiànzài zài nǎr?', vn: 'Bây giờ Bạch Gia Nguyệt đang ở đâu?', optsPy: ['Yīyuàn', 'Jiāli', 'Jiàoshì'], optsVn: ['bệnh viện', 'ở nhà', 'lớp học'] },
+      { q: '王一飞现在去做什么？', opts: ['开车', '回家', '找医生'], ans: 0, py: 'Wáng Yīfēi xiànzài qù zuò shénme?', vn: 'Bây giờ Vương Nhất Phi đi làm gì?', optsPy: ['Kāichē', 'Huíjiā', 'Zhǎo yīshēng'], optsVn: ['lái xe', 'về nhà', 'tìm bác sĩ'] }
     ],
     lines: [
       { sp: 0, zh: '家月，都下课了，你怎么还不回家？', py: 'Jiāyuè, dōu xiàkè le, nǐ zěnme hái bù huí jiā?', vn: 'Gia Nguyệt, đã tan học rồi, sao em vẫn chưa về nhà?' },
@@ -1238,8 +1238,8 @@ var dialogData = [
   {
     scene: '在车里 · Trong xe (Lý Văn gọi điện đến)',
     preQuiz: [
-      { q: '王一飞在做什么？', opts: ['开车', '看病', '接电话'], ans: 0 },
-      { q: '今天天气怎么样？', opts: ['很好', '下雨', '下雪'], ans: 2 }
+      { q: '王一飞在做什么？', opts: ['开车', '看病', '接电话'], ans: 0, py: 'Wáng Yīfēi zài zuò shénme?', vn: 'Vương Nhất Phi đang làm gì?', optsPy: ['Kāichē', 'Kànbìng', 'Jiē diànhuà'], optsVn: ['lái xe', 'khám bệnh', 'nghe điện thoại'] },
+      { q: '今天天气怎么样？', opts: ['很好', '下雨', '下雪'], ans: 2, py: 'Jīntiān tiānqì zěnmeyàng?', vn: 'Thời tiết hôm nay thế nào?', optsPy: ['Hěn hǎo', 'Xiàyǔ', 'Xià xuě'], optsVn: ['rất đẹp', 'trời mưa', 'có tuyết'] }
     ],
     lines: [
       { sp: 0, zh: '现在路上车多，还下着雪，我开慢一点儿。', py: 'Xiànzài lùshang chē duō, hái xiàzhe xuě, wǒ kāi màn yìdiǎnr.', vn: 'Bây giờ rất nhiều xe cộ trên đường, lại còn đang có tuyết rơi nên cô lái chậm một chút.' },
@@ -1254,8 +1254,8 @@ var dialogData = [
   {
     scene: '在房间 · Trong phòng (Lý Văn đến thăm)',
     preQuiz: [
-      { q: '白家月现在怎么样了？', opts: ['不想吃饭', '身体不舒服', '头不那么疼了'], ans: 2 },
-      { q: '王一飞现在要做什么？', opts: ['去买药', '找医生', '去做菜'], ans: 2 }
+      { q: '白家月现在怎么样了？', opts: ['不想吃饭', '身体不舒服', '头不那么疼了'], ans: 2, py: 'Bái Jiāyuè xiànzài zěnmeyàng le?', vn: 'Bây giờ Bạch Gia Nguyệt thế nào rồi?', optsPy: ['Bù xiǎng chīfàn', 'Shēntǐ bù shūfu', 'Tóu bú nàme téng le'], optsVn: ['không muốn ăn cơm', 'trong người không khỏe', 'đầu không đau lắm nữa'] },
+      { q: '王一飞现在要做什么？', opts: ['去买药', '找医生', '去做菜'], ans: 2, py: 'Wáng Yīfēi xiànzài yào zuò shénme?', vn: 'Bây giờ Vương Nhất Phi định làm gì?', optsPy: ['Qù mǎi yào', 'Zhǎo yīshēng', 'Qù zuò cài'], optsVn: ['đi mua thuốc', 'tìm bác sĩ', 'đi nấu ăn'] }
     ],
     lines: [
       { sp: 1, zh: '李文，快请进！', py: 'Lǐ Wén, kuài qǐng jìn!', vn: 'Lý Văn, mau vào đi!' },
@@ -1272,8 +1272,8 @@ var dialogData = [
   {
     scene: '在房间 · Trong phòng (Bạch Gia Nguyệt viết nhật ký)',
     preQuiz: [
-      { q: '白家月今天自己去医院了吗？', opts: ['是的，自己去的', '没有，王老师送她去的', '没去医院'], ans: 1 },
-      { q: '这几天她从哪儿买的药？', opts: ['药店', '医院', '商场'], ans: 0 }
+      { q: '白家月今天自己去医院了吗？', opts: ['是的，自己去的', '没有，王老师送她去的', '没去医院'], ans: 1, py: 'Bái Jiāyuè jīntiān zìjǐ qù yīyuàn le ma?', vn: 'Hôm nay Bạch Gia Nguyệt tự đi bệnh viện à?', optsPy: ['Shì de, zìjǐ qù de', 'Méiyǒu, Wáng lǎoshī sòng tā qù de', 'Méi qù yīyuàn'], optsVn: ['đúng, tự đi', 'không, cô Vương đưa đi', 'không đi bệnh viện'] },
+      { q: '这几天她从哪儿买的药？', opts: ['药店', '医院', '商场'], ans: 0, py: 'Zhè jǐ tiān tā cóng nǎr mǎi de yào?', vn: 'Mấy hôm nay cô ấy mua thuốc ở đâu?', optsPy: ['Yàodiàn', 'Yīyuàn', 'Shāngchǎng'], optsVn: ['hiệu thuốc', 'bệnh viện', 'trung tâm thương mại'] }
     ],
     lines: [
       { sp: 0, zh: '我这几天经常头疼，从药店买了点儿药，没去医院。', py: 'Wǒ zhè jǐ tiān jīngcháng tóu téng, cóng yàodiàn mǎile diǎnr yào, méi qù yīyuàn.', vn: 'Mấy ngày nay tôi thường xuyên bị đau đầu, đã mua một ít thuốc từ hiệu thuốc về mà không đi bệnh viện.' },

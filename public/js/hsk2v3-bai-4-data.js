@@ -1584,8 +1584,8 @@ var dialogData = [
   {
     scene: '在商场门口 · Trước cửa trung tâm thương mại',
     preQuiz: [
-      { q: '王一雪和刘小雪要去哪儿看看？', opts: ['商场', '超市', '学校'], ans: 0 },
-      { q: '刘小雪为什么要进去看看？', opts: ['想买条裤子', '妈妈让她进去', '想给妈妈买衣服'], ans: 0 }
+      { q: '王一雪和刘小雪要去哪儿看看？', opts: ['商场', '超市', '学校'], ans: 0, py: 'Wáng Yīxuě hé Liú Xiǎoxuě yào qù nǎr kànkan?', vn: 'Vương Nhất Tuyết và Lưu Tiểu Tuyết muốn đi đâu xem?', optsPy: ['Shāngchǎng', 'Chāoshì', 'Xuéxiào'], optsVn: ['trung tâm thương mại', 'siêu thị', 'trường học'] },
+      { q: '刘小雪为什么要进去看看？', opts: ['想买条裤子', '妈妈让她进去', '想给妈妈买衣服'], ans: 0, py: 'Liú Xiǎoxuě wèi shénme yào jìnqu kànkan?', vn: 'Vì sao Lưu Tiểu Tuyết muốn vào xem?', optsPy: ['Xiǎng mǎi tiáo kùzi', 'Māma ràng tā jìnqu', 'Xiǎng gěi māma mǎi yīfu'], optsVn: ['muốn mua một chiếc quần', 'mẹ bảo cô bé vào', 'muốn mua quần áo cho mẹ'] }
     ],
     lines: [
       { sp: 0, zh: '妈妈，我们来过这家商场吗？', py: 'Māma, wǒmen láiguo zhè jiā shāngchǎng ma?', vn: 'Mẹ ơi, chúng ta đã từng đến trung tâm mua sắm này chưa ạ?' },
@@ -1599,8 +1599,8 @@ var dialogData = [
   {
     scene: '在商场 · Xem quần áo trong trung tâm thương mại',
     preQuiz: [
-      { q: '刘小雪想买什么？', opts: ['白色的衣服', '红色的衣服', '白色的裤子'], ans: 2 },
-      { q: '王一雪让刘小雪试试什么？', opts: ['白色的衣服', '红色的衣服', '红色的裤子'], ans: 2 }
+      { q: '刘小雪想买什么？', opts: ['白色的衣服', '红色的衣服', '白色的裤子'], ans: 2, py: 'Liú Xiǎoxuě xiǎng mǎi shénme?', vn: 'Lưu Tiểu Tuyết muốn mua gì?', optsPy: ['Báisè de yīfu', 'Hóngsè de yīfu', 'Báisè de kùzi'], optsVn: ['áo màu trắng', 'áo màu đỏ', 'quần màu trắng'] },
+      { q: '王一雪让刘小雪试试什么？', opts: ['白色的衣服', '红色的衣服', '红色的裤子'], ans: 2, py: 'Wáng Yīxuě ràng Liú Xiǎoxuě shìshi shénme?', vn: 'Vương Nhất Tuyết bảo Lưu Tiểu Tuyết thử gì?', optsPy: ['Báisè de yīfu', 'Hóngsè de yīfu', 'Hóngsè de kùzi'], optsVn: ['áo màu trắng', 'áo màu đỏ', 'quần màu đỏ'] }
     ],
     lines: [
       { sp: 0, zh: '妈妈，我想买这条白色的裤子。', py: 'Māma, wǒ xiǎng mǎi zhè tiáo báisè de kùzi.', vn: 'Mẹ ơi, con muốn mua chiếc quần màu trắng này.' },
@@ -1614,8 +1614,8 @@ var dialogData = [
   {
     scene: '在商场 · Chọn cặp sách',
     preQuiz: [
-      { q: '刘小雪想买什么？', opts: ['新书', '书包', '衣服'], ans: 1 },
-      { q: '王一雪和刘小雪觉得哪个好看？', opts: ['红色的', '绿色的', '黑色的'], ans: 1 }
+      { q: '刘小雪想买什么？', opts: ['新书', '书包', '衣服'], ans: 1, py: 'Liú Xiǎoxuě xiǎng mǎi shénme?', vn: 'Lưu Tiểu Tuyết muốn mua gì?', optsPy: ['Xīnshū', 'Shūbāo', 'Yīfu'], optsVn: ['sách mới', 'cặp sách', 'quần áo'] },
+      { q: '王一雪和刘小雪觉得哪个好看？', opts: ['红色的', '绿色的', '黑色的'], ans: 1, py: 'Wáng Yīxuě hé Liú Xiǎoxuě juéde nǎge hǎokàn?', vn: 'Vương Nhất Tuyết và Lưu Tiểu Tuyết thấy cái nào đẹp?', optsPy: ['Hóngsè de', 'Lǜsè de', 'Hēisè de'], optsVn: ['cái màu đỏ', 'cái màu xanh lá', 'cái màu đen'] }
     ],
     lines: [
       { sp: 0, zh: '妈妈，我想买个新书包。', py: 'Māma, wǒ xiǎng mǎi ge xīn shūbāo.', vn: 'Mẹ ơi, con muốn mua cặp sách mới ạ.' },
@@ -1629,8 +1629,8 @@ var dialogData = [
   {
     scene: '在房间 · Trong phòng (Lưu Tiểu Tuyết viết nhật ký)',
     preQuiz: [
-      { q: '刘小雪和妈妈去了哪里？', opts: ['商场', '超市', '饭店'], ans: 0 },
-      { q: '商场里衣服的颜色怎么样？', opts: ['很少', '很多', '不漂亮'], ans: 1 }
+      { q: '刘小雪和妈妈去了哪里？', opts: ['商场', '超市', '饭店'], ans: 0, py: 'Liú Xiǎoxuě hé māma qù le nǎlǐ?', vn: 'Lưu Tiểu Tuyết và mẹ đã đi đâu?', optsPy: ['Shāngchǎng', 'Chāoshì', 'Fàndiàn'], optsVn: ['trung tâm thương mại', 'siêu thị', 'nhà hàng'] },
+      { q: '商场里衣服的颜色怎么样？', opts: ['很少', '很多', '不漂亮'], ans: 1, py: 'Shāngchǎng lǐ yīfu de yánsè zěnmeyàng?', vn: 'Màu sắc quần áo trong trung tâm thương mại thế nào?', optsPy: ['Hěn shǎo', 'Hěn duō', 'Bù piàoliang'], optsVn: ['rất ít', 'rất nhiều', 'không đẹp'] }
     ],
     lines: [
       { sp: 0, zh: '我和妈妈去了一家商场。因为是新开的，所以这几天东西很便宜。', py: 'Wǒ hé māma qùle yì jiā shāngchǎng. Yīnwèi shì xīn kāi de, suǒyǐ zhè jǐ tiān dōngxi hěn piányi.', vn: 'Mình đã đi đến một trung tâm thương mại với mẹ. Vì trung tâm thương mại vừa mới khai trương, nên mấy hôm nay đồ rất rẻ.' },

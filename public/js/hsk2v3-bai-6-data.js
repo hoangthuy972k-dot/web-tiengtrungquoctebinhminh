@@ -1340,8 +1340,8 @@ var dialogData = [
   {
     scene: '在家里 · Ở nhà (bàn chuyện quà sinh nhật)',
     preQuiz: [
-      { q: '王一雪和刘明要准备什么礼物？', opts: ['画', '衣服', '画笔'], ans: 2 },
-      { q: '王一雪什么时候去买礼物？', opts: ['明天早上', '明天上午', '明天晚上'], ans: 1 }
+      { q: '王一雪和刘明要准备什么礼物？', opts: ['画', '衣服', '画笔'], ans: 2, py: 'Wáng Yīxuě hé Liú Míng yào zhǔnbèi shénme lǐwù?', vn: 'Vương Nhất Tuyết và Lưu Minh định chuẩn bị quà gì?', optsPy: ['Huà', 'Yīfu', 'Huàbǐ'], optsVn: ['tranh', 'quần áo', 'bút vẽ'] },
+      { q: '王一雪什么时候去买礼物？', opts: ['明天早上', '明天上午', '明天晚上'], ans: 1, py: 'Wáng Yīxuě shénme shíhou qù mǎi lǐwù?', vn: 'Khi nào Vương Nhất Tuyết đi mua quà?', optsPy: ['Míngtiān zǎoshang', 'Míngtiān shàngwǔ', 'Míngtiān wǎnshang'], optsVn: ['sáng sớm mai', 'sáng mai', 'tối mai'] }
     ],
     lines: [
       { sp: 0, zh: '明天就是女儿的生日了。', py: 'Míngtiān jiù shì nǚ’ér de shēngrì le.', vn: 'Ngày mai là sinh nhật con gái rồi.' },
@@ -1355,8 +1355,8 @@ var dialogData = [
   {
     scene: '在客厅 · Trong phòng khách (mở quà sinh nhật)',
     preQuiz: [
-      { q: '刘小雪想画什么？', opts: ['黑色的狗', '黑色的猫', '白色的衣服'], ans: 0 },
-      { q: '刘小明想画什么？', opts: ['爸爸', '妈妈', '姐姐'], ans: 2 }
+      { q: '刘小雪想画什么？', opts: ['黑色的狗', '黑色的猫', '白色的衣服'], ans: 0, py: 'Liú Xiǎoxuě xiǎng huà shénme?', vn: 'Lưu Tiểu Tuyết muốn vẽ gì?', optsPy: ['Hēisè de gǒu', 'Hēisè de māo', 'Báisè de yīfu'], optsVn: ['con chó màu đen', 'con mèo màu đen', 'áo màu trắng'] },
+      { q: '刘小明想画什么？', opts: ['爸爸', '妈妈', '姐姐'], ans: 2, py: 'Liú Xiǎomíng xiǎng huà shénme?', vn: 'Lưu Tiểu Minh muốn vẽ gì?', optsPy: ['Bàba', 'Māma', 'Jiějie'], optsVn: ['bố', 'mẹ', 'chị gái'] }
     ],
     lines: [
       { sp: 1, zh: '小雪，生日快乐！', py: 'Xiǎoxuě, shēngrì kuàilè!', vn: 'Chúc mừng sinh nhật Tiểu Tuyết!' },
@@ -1372,8 +1372,8 @@ var dialogData = [
   {
     scene: '在客厅 · Bữa tiệc sinh nhật',
     preQuiz: [
-      { q: '今天的东西都是谁爱吃的？', opts: ['爸爸', '妈妈', '小雪'], ans: 2 },
-      { q: '他们吃完饭要做什么？', opts: ['休息', '买蛋糕', '出去玩'], ans: 2 }
+      { q: '今天的东西都是谁爱吃的？', opts: ['爸爸', '妈妈', '小雪'], ans: 2, py: 'Jīntiān de dōngxi dōu shì shéi ài chī de?', vn: 'Đồ ăn hôm nay toàn là món ai thích?', optsPy: ['Bàba', 'Māma', 'Xiǎoxuě'], optsVn: ['bố', 'mẹ', 'Tiểu Tuyết'] },
+      { q: '他们吃完饭要做什么？', opts: ['休息', '买蛋糕', '出去玩'], ans: 2, py: 'Tāmen chīwán fàn yào zuò shénme?', vn: 'Ăn cơm xong họ định làm gì?', optsPy: ['Xiūxi', 'Mǎi dàngāo', 'Chūqu wán'], optsVn: ['nghỉ ngơi', 'mua bánh gatô', 'ra ngoài chơi'] }
     ],
     lines: [
       { sp: 1, zh: '小雪，看看今天有什么好吃的。', py: 'Xiǎoxuě, kànkan jīntiān yǒu shénme hǎochī de.', vn: 'Tiểu Tuyết, con nhìn xem hôm nay có những món gì ngon nào.' },
@@ -1388,8 +1388,8 @@ var dialogData = [
   {
     scene: '在房间 · Trong phòng (Vương Nhất Tuyết viết nhật ký)',
     preQuiz: [
-      { q: '女儿学会做面条儿了吗？', opts: ['学会了', '没有，是家人做的', '不知道'], ans: 1 },
-      { q: '孩子们为什么早早地上床了？', opts: ['明天不上学，想舒服地睡一觉', '生病了', '不喜欢玩'], ans: 0 }
+      { q: '女儿学会做面条儿了吗？', opts: ['学会了', '没有，是家人做的', '不知道'], ans: 1, py: 'Nǚ’ér xuéhuì zuò miàntiáor le ma?', vn: 'Con gái đã học được cách nấu mì chưa?', optsPy: ['Xuéhuì le', 'Méiyǒu, shì jiārén zuò de', 'Bù zhīdao'], optsVn: ['học được rồi', 'chưa, là người nhà nấu', 'không biết'] },
+      { q: '孩子们为什么早早地上床了？', opts: ['明天不上学，想舒服地睡一觉', '生病了', '不喜欢玩'], ans: 0, py: 'Háizimen wèi shénme zǎozǎo de shàng chuáng le?', vn: 'Vì sao bọn trẻ đi ngủ sớm thế?', optsPy: ['Míngtiān bú shàngxué, xiǎng shūfu de shuì yì jiào', 'Shēngbìng le', 'Bù xǐhuan wán'], optsVn: ['mai không đi học, muốn ngủ một giấc thật thoải mái', 'bị ốm', 'không thích chơi'] }
     ],
     lines: [
       { sp: 0, zh: '今天是女儿的生日。我们买了蛋糕，做了面条儿，还做了鱼啊肉啊什么的。', py: 'Jīntiān shì nǚ’ér de shēngrì. Wǒmen mǎile dàngāo, zuòle miàntiáor, hái zuòle yú a ròu a shénmede.', vn: 'Hôm nay là sinh nhật con gái. Chúng tôi đã mua một chiếc bánh ga tô, nấu mì sợi, còn làm các món như cá, thịt…' },

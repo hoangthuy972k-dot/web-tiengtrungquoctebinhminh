@@ -1312,8 +1312,8 @@ const wuData = [
 var dialogData = [
   {scene:'在教室 · Trong lớp học',
    preQuiz:[
-     {q:'那份生日礼物是什么？',opts:['一本书','一件衣服','一支笔'],ans:0},
-     {q:'那本书是谁写的？',opts:['送礼物的人自己写的','是买的','是借的'],ans:0},
+     {q:'那份生日礼物是什么？',opts:['一本书','一件衣服','一支笔'],ans:0,py:'Nà fèn shēngrì lǐwù shì shénme?',vn:'Món quà sinh nhật đó là gì?',optsPy:['Yì běn shū','Yí jiàn yīfu','Yì zhī bǐ'],optsVn:['một quyển sách','một bộ quần áo','một cây bút']},
+     {q:'那本书是谁写的？',opts:['送礼物的人自己写的','是买的','是借的'],ans:0,py:'Nà běn shū shì shéi xiě de?',vn:'Quyển sách đó do ai viết?',optsPy:['Sòng lǐwù de rén zìjǐ xiě de','Shì mǎi de','Shì jiè de'],optsVn:['chính người tặng quà viết','là sách mua','là sách mượn']},
    ],
    lines:[
      {sp:0,zh:'生日快乐！这是送给你的。',py:'Shēngrì kuàilè! Zhè shì sòng gěi nǐ de.',vn:'Sinh nhật vui vẻ! Đây là quà tặng bạn.'},
@@ -1323,8 +1323,8 @@ var dialogData = [
    ]},
   {scene:'在家里 · Ở nhà',
    preQuiz:[
-     {q:'早上的电话是谁接的？',opts:['儿子','女儿','说话人自己'],ans:0},
-     {q:'女的打算什么时候问儿子？',opts:['现在','晚上','明天'],ans:1},
+     {q:'早上的电话是谁接的？',opts:['儿子','女儿','说话人自己'],ans:0,py:'Zǎoshang de diànhuà shì shéi jiē de?',vn:'Ai nghe cuộc điện thoại buổi sáng?',optsPy:['Érzi','Nǚ’ér','Shuōhuà rén zìjǐ'],optsVn:['con trai','con gái','chính người nói']},
+     {q:'女的打算什么时候问儿子？',opts:['现在','晚上','明天'],ans:1,py:'Nǚ de dǎsuàn shénme shíhou wèn érzi?',vn:'Người nữ định khi nào hỏi con trai?',optsPy:['Xiànzài','Wǎnshang','Míngtiān'],optsVn:['bây giờ','buổi tối','ngày mai']},
    ],
    lines:[
      {sp:0,zh:'早上有你一个电话。',py:'Zǎoshang yǒu nǐ yí ge diànhuà.',vn:'Buổi sáng có một cuộc điện thoại gọi cho bạn đấy.'},
@@ -1334,8 +1334,8 @@ var dialogData = [
    ]},
   {scene:'在运动场 · Trên sân vận động',
    preQuiz:[
-     {q:'男的几岁开始踢足球？',opts:['10岁','11岁','12岁'],ans:1},
-     {q:'他已经踢了多少年足球？',opts:['五年','十年','十五年'],ans:1},
+     {q:'男的几岁开始踢足球？',opts:['10岁','11岁','12岁'],ans:1,py:'Nán de jǐ suì kāishǐ tī zúqiú?',vn:'Người nam bắt đầu đá bóng từ mấy tuổi?',optsPy:['10 suì','11 suì','12 suì'],optsVn:['10 tuổi','11 tuổi','12 tuổi']},
+     {q:'他已经踢了多少年足球？',opts:['五年','十年','十五年'],ans:1,py:'Tā yǐjīng tī le duōshao nián zúqiú?',vn:'Anh ấy đã đá bóng được bao nhiêu năm?',optsPy:['Wǔ nián','Shí nián','Shíwǔ nián'],optsVn:['5 năm','10 năm','15 năm']},
    ],
    lines:[
      {sp:0,zh:'你喜欢踢足球吗？',py:'Nǐ xǐhuan tī zúqiú ma?',vn:'Bạn có thích đá bóng không?'},
@@ -1345,9 +1345,9 @@ var dialogData = [
    ]},
   {scene:'在公司 · Ở công ty',
    preQuiz:[
-     {q:'女的在这家公司工作多久了？',opts:['一年多','两年多','三年多'],ans:1},
-     {q:'女的是哪一年来的？',opts:['2010年','2011年','2012年'],ans:1},
-     {q:'这个工作是谁帮女的介绍的？',opts:['谢先生','张先生','她自己找的'],ans:0},
+     {q:'女的在这家公司工作多久了？',opts:['一年多','两年多','三年多'],ans:1,py:'Nǚ de zài zhè jiā gōngsī gōngzuò duōjiǔ le?',vn:'Người nữ làm ở công ty này bao lâu rồi?',optsPy:['Yì nián duō','Liǎng nián duō','Sān nián duō'],optsVn:['hơn 1 năm','hơn 2 năm','hơn 3 năm']},
+     {q:'女的是哪一年来的？',opts:['2010年','2011年','2012年'],ans:1,py:'Nǚ de shì nǎ yì nián lái de?',vn:'Người nữ đến đây vào năm nào?',optsPy:['2010 nián','2011 nián','2012 nián'],optsVn:['năm 2010','năm 2011','năm 2012']},
+     {q:'这个工作是谁帮女的介绍的？',opts:['谢先生','张先生','她自己找的'],ans:0,py:'Zhège gōngzuò shì shéi bāng nǚ de jièshào de?',vn:'Ai giới thiệu công việc này cho người nữ?',optsPy:['Xiè xiānsheng','Zhāng xiānsheng','Tā zìjǐ zhǎo de'],optsVn:['ông Tạ','ông Trương','cô ấy tự tìm']},
    ],
    lines:[
      {sp:0,zh:'你在这里工作多长时间了？',py:'Nǐ zài zhèlǐ gōngzuò duō cháng shíjiān le?',vn:'Bạn làm việc ở đây được bao lâu rồi?'},

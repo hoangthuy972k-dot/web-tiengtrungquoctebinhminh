@@ -2043,8 +2043,8 @@ var wbData = {
 var dialogData = [
   {scene:'李文邀请陈天中、白家月等朋友品尝中餐 · Mời ăn cơm',
    preQuiz:[
-     {q:'李文问大家（　）吃哪个菜。',opts:['好','爱','不爱'],ans:1},
-     {q:'李文说："大家（　）。"',opts:['吃点儿','少吃点儿','多吃点儿'],ans:2},
+     {q:'李文问大家（　）吃哪个菜。',opts:['好','爱','不爱'],ans:1,py:'Lǐ Wén wèn dàjiā (  ) chī nǎge cài.',vn:'Lý Văn hỏi mọi người (...) ăn món nào.',optsPy:['Hǎo','Ài','Bú ài'],optsVn:['ngon','thích','không thích']},
+     {q:'李文说："大家（　）。"',opts:['吃点儿','少吃点儿','多吃点儿'],ans:2,py:'Lǐ Wén shuō: “Dàjiā (  ).”',vn:'Lý Văn nói: “Mọi người (...).”',optsPy:['Chī diǎnr','Shǎo chī diǎnr','Duō chī diǎnr'],optsVn:['ăn một chút','ăn ít thôi','ăn nhiều vào']},
    ],
    lines:[
      {sp:0,zh:'你们爱吃哪个菜？',py:'Nǐmen ài chī nǎge cài?',vn:'Các bạn thích món ăn nào?'},
@@ -2054,8 +2054,8 @@ var dialogData = [
    ]},
   {scene:'大家边吃饭边谈论假期计划 · Kế hoạch du lịch',
    preQuiz:[
-     {q:'安妮和她男朋友去年去了（　）。',opts:['西安','北京','学校'],ans:0},
-     {q:'王老师和李文都是（　）。',opts:['西安人','北京人','哪里人'],ans:1},
+     {q:'安妮和她男朋友去年去了（　）。',opts:['西安','北京','学校'],ans:0,py:'Ānní hé tā nánpéngyou qùnián qù le (  ).',vn:'Năm ngoái Annie và bạn trai đã đi (...).',optsPy:['Xī’ān','Běijīng','Xuéxiào'],optsVn:['Tây An','Bắc Kinh','trường học']},
+     {q:'王老师和李文都是（　）。',opts:['西安人','北京人','哪里人'],ans:1,py:'Wáng lǎoshī hé Lǐ Wén dōu shì (  ).',vn:'Cô Vương và Lý Văn đều là (...).',optsPy:['Xī’ānrén','Běijīngrén','Nǎlǐ rén'],optsVn:['người Tây An','người Bắc Kinh','người ở đâu']},
    ],
    lines:[
      {sp:0,zh:'你们都想去哪儿？',py:'Nǐmen dōu xiǎng qù nǎr?',vn:'Các bạn đều muốn đi đâu vậy?'},
@@ -2065,8 +2065,8 @@ var dialogData = [
    ]},
   {scene:'白家月、安妮和王老师谈论去北京旅游的事 · Hẹn gặp ở sân bay',
    preQuiz:[
-     {q:'白家月和安妮坐（　）去北京。',opts:['火车','飞机','出租车'],ans:1},
-     {q:'王老师的（　）都在北京。',opts:['家人','朋友','学生'],ans:0},
+     {q:'白家月和安妮坐（　）去北京。',opts:['火车','飞机','出租车'],ans:1,py:'Bái Jiāyuè hé Ānní zuò (  ) qù Běijīng.',vn:'Bạch Gia Nguyệt và Annie đi Bắc Kinh bằng (...).',optsPy:['Huǒchē','Fēijī','Chūzūchē'],optsVn:['tàu hỏa','máy bay','taxi']},
+     {q:'王老师的（　）都在北京。',opts:['家人','朋友','学生'],ans:0,py:'Wáng lǎoshī de (  ) dōu zài Běijīng.',vn:'(...) của cô Vương đều ở Bắc Kinh.',optsPy:['Jiārén','Péngyou','Xuésheng'],optsVn:['người nhà','bạn bè','học sinh']},
    ],
    lines:[
      {sp:0,zh:'你们的飞机到北京要几个小时？',py:'Nǐmen de fēijī dào Běijīng yào jǐ gè xiǎoshí?',vn:'Chuyến bay của các em đến Bắc Kinh mất mấy tiếng?'},

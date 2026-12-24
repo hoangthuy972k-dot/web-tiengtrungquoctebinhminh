@@ -853,8 +853,8 @@ const wuData = [
 var dialogData = [
   {scene:'在教室 · Giờ giấc sinh hoạt',
    preQuiz:[
-     {q:'女的每天几点起床？',opts:['五点多','六点多','七点多'],ans:1},
-     {q:'女的每天晚上几点睡觉？',opts:['九点','十点','十一点'],ans:1},
+     {q:'女的每天几点起床？',opts:['五点多','六点多','七点多'],ans:1,py:'Nǚ de měitiān jǐ diǎn qǐchuáng?',vn:'Mỗi ngày người nữ dậy lúc mấy giờ?',optsPy:['Wǔ diǎn duō','Liù diǎn duō','Qī diǎn duō'],optsVn:['hơn 5 giờ','hơn 6 giờ','hơn 7 giờ']},
+     {q:'女的每天晚上几点睡觉？',opts:['九点','十点','十一点'],ans:1,py:'Nǚ de měitiān wǎnshang jǐ diǎn shuìjiào?',vn:'Mỗi tối người nữ đi ngủ lúc mấy giờ?',optsPy:['Jiǔ diǎn','Shí diǎn','Shíyī diǎn'],optsVn:['9 giờ','10 giờ','11 giờ']},
    ],
    lines:[
      {sp:0,zh:'你每天早上几点起床？',py:'Nǐ měitiān zǎoshang jǐ diǎn qǐchuáng?',vn:'Mỗi sáng bạn thức dậy lúc mấy giờ?'},
@@ -864,8 +864,8 @@ var dialogData = [
    ]},
   {scene:'在朋友家 · Mời khách ăn cơm',
    preQuiz:[
-     {q:'男的觉得女的吃得怎么样？',opts:['吃得太少','吃得刚好','吃得太多'],ans:0},
-     {q:'谁做饭做得更好？',opts:['男的','男的的妻子','两人一样'],ans:1},
+     {q:'男的觉得女的吃得怎么样？',opts:['吃得太少','吃得刚好','吃得太多'],ans:0,py:'Nán de juéde nǚ de chī de zěnmeyàng?',vn:'Người nam thấy người nữ ăn thế nào?',optsPy:['Chī de tài shǎo','Chī de gānghǎo','Chī de tài duō'],optsVn:['ăn ít quá','ăn vừa đủ','ăn nhiều quá']},
+     {q:'谁做饭做得更好？',opts:['男的','男的的妻子','两人一样'],ans:1,py:'Shéi zuòfàn zuò de gèng hǎo?',vn:'Ai nấu ăn ngon hơn?',optsPy:['Nán de','Nán de de qīzi','Liǎng rén yíyàng'],optsVn:['người nam','vợ của người nam','hai người như nhau']},
    ],
    lines:[
      {sp:0,zh:'再来点儿米饭吧，你吃得太少了。',py:'Zài lái diǎnr mǐfàn ba, nǐ chī de tài shǎo le.',vn:'Ăn thêm chút cơm nữa đi, bạn ăn ít quá.'},
@@ -875,9 +875,9 @@ var dialogData = [
    ]},
   {scene:'在家门口 · Trời tuyết lạnh',
    preQuiz:[
-     {q:'今天天气怎么样？',opts:['下雪，很冷','下雨','很热'],ans:0},
-     {q:'大概多少度？',opts:['零下十度','零度','十度'],ans:0},
-     {q:'他们决定怎么做？',opts:['进房间','继续在外面','去买衣服'],ans:0},
+     {q:'今天天气怎么样？',opts:['下雪，很冷','下雨','很热'],ans:0,py:'Jīntiān tiānqì zěnmeyàng?',vn:'Thời tiết hôm nay thế nào?',optsPy:['Xià xuě, hěn lěng','Xiàyǔ','Hěn rè'],optsVn:['có tuyết, rất lạnh','trời mưa','rất nóng']},
+     {q:'大概多少度？',opts:['零下十度','零度','十度'],ans:0,py:'Dàgài duōshao dù?',vn:'Khoảng bao nhiêu độ?',optsPy:['Língxià shí dù','Líng dù','Shí dù'],optsVn:['âm 10 độ','0 độ','10 độ']},
+     {q:'他们决定怎么做？',opts:['进房间','继续在外面','去买衣服'],ans:0,py:'Tāmen juédìng zěnme zuò?',vn:'Họ quyết định làm gì?',optsPy:['Jìn fángjiān','Jìxù zài wàimian','Qù mǎi yīfu'],optsVn:['vào phòng','tiếp tục ở ngoài','đi mua quần áo']},
    ],
    lines:[
      {sp:0,zh:'下雪了，今天真冷。',py:'Xià xuě le, jīntiān zhēn lěng.',vn:'Tuyết rơi rồi, hôm nay lạnh thật.'},
@@ -887,8 +887,8 @@ var dialogData = [
    ]},
   {scene:'在家里 · Nhờ tìm nhà',
    preQuiz:[
-     {q:'女的在忙什么？',opts:['帮弟弟找房子','找工作','做饭'],ans:0},
-     {q:'弟弟为什么想换房子？',opts:['家离公司太远','房子太小','房租太贵'],ans:0},
+     {q:'女的在忙什么？',opts:['帮弟弟找房子','找工作','做饭'],ans:0,py:'Nǚ de zài máng shénme?',vn:'Người nữ đang bận việc gì?',optsPy:['Bāng dìdi zhǎo fángzi','Zhǎo gōngzuò','Zuòfàn'],optsVn:['giúp em trai tìm nhà','tìm việc','nấu cơm']},
+     {q:'弟弟为什么想换房子？',opts:['家离公司太远','房子太小','房租太贵'],ans:0,py:'Dìdi wèi shénme xiǎng huàn fángzi?',vn:'Vì sao em trai muốn đổi nhà?',optsPy:['Jiā lí gōngsī tài yuǎn','Fángzi tài xiǎo','Fángzū tài guì'],optsVn:['nhà xa công ty quá','nhà nhỏ quá','tiền thuê đắt quá']},
    ],
    lines:[
      {sp:0,zh:'你在忙什么呢？',py:'Nǐ zài máng shénme ne?',vn:'Bạn đang bận gì thế?'},

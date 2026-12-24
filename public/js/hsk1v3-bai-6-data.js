@@ -2349,8 +2349,8 @@ var wbData = {
 var dialogData = [
   {scene:'李文向白家月要手机号 · Hỏi xin số điện thoại',
    preQuiz:[
-     {q:'白家月手机号前面的国家区号是多少？',opts:['+33','+86','+84'],ans:0},
-     {q:'李文手机号前面的国家区号是多少？',opts:['+33','+86','+84'],ans:1},
+     {q:'白家月手机号前面的国家区号是多少？',opts:['+33','+86','+84'],ans:0,py:'Bái Jiāyuè shǒujīhào qiánmian de guójiā qūhào shì duōshao?',vn:'Mã vùng quốc gia trước số điện thoại của Bạch Gia Nguyệt là bao nhiêu?',optsPy:['','',''],optsVn:['','','']},
+     {q:'李文手机号前面的国家区号是多少？',opts:['+33','+86','+84'],ans:1,py:'Lǐ Wén shǒujīhào qiánmian de guójiā qūhào shì duōshao?',vn:'Mã vùng quốc gia trước số điện thoại của Lý Văn là bao nhiêu?',optsPy:['','',''],optsVn:['','','']},
    ],
    lines:[
      {sp:0,zh:'家月，你的手机号是多少？',py:'Jiāyuè, nǐ de shǒujīhào shì duōshao?',vn:'Gia Nguyệt, số điện thoại di động của bạn là bao nhiêu?'},
@@ -2360,8 +2360,8 @@ var dialogData = [
    ]},
   {scene:'白家月和陈天中聊天 · Kế hoạch đi siêu thị',
    preQuiz:[
-     {q:'白家月明天想去哪儿？',opts:['超市','学校','饭店'],ans:0},
-     {q:'她想买什么？',opts:['牛奶','面包','水果'],ans:0},
+     {q:'白家月明天想去哪儿？',opts:['超市','学校','饭店'],ans:0,py:'Bái Jiāyuè míngtiān xiǎng qù nǎr?',vn:'Ngày mai Bạch Gia Nguyệt muốn đi đâu?',optsPy:['Chāoshì','Xuéxiào','Fàndiàn'],optsVn:['siêu thị','trường học','nhà hàng']},
+     {q:'她想买什么？',opts:['牛奶','面包','水果'],ans:0,py:'Tā xiǎng mǎi shénme?',vn:'Cô ấy muốn mua gì?',optsPy:['Niúnǎi','Miànbāo','Shuǐguǒ'],optsVn:['sữa','bánh mì','hoa quả']},
    ],
    lines:[
      {sp:0,zh:'家月，明天你去哪儿？',py:'Jiāyuè, míngtiān nǐ qù nǎr?',vn:'Gia Nguyệt, ngày mai bạn đi đâu?'},
@@ -2371,9 +2371,9 @@ var dialogData = [
    ]},
   {scene:'王一雪一家讨论bữa tối cuối tuần · Kế hoạch ăn tối',
    preQuiz:[
-     {q:'星期天他们打算去哪儿吃饭？',opts:['西安饭店','家里','超市'],ans:0},
-     {q:'孩子最后说自己想吃什么？',opts:['米饭','包子','面条'],ans:0},
-     {q:'他们怎么去饭店？',opts:['坐出租车','走路','坐公交车'],ans:0},
+     {q:'星期天他们打算去哪儿吃饭？',opts:['西安饭店','家里','超市'],ans:0,py:'Xīngqītiān tāmen dǎsuàn qù nǎr chīfàn?',vn:'Chủ nhật họ định đi đâu ăn cơm?',optsPy:['Xī’ān Fàndiàn','Jiāli','Chāoshì'],optsVn:['nhà hàng Tây An','ở nhà','siêu thị']},
+     {q:'孩子最后说自己想吃什么？',opts:['米饭','包子','面条'],ans:0,py:'Háizi zuìhòu shuō zìjǐ xiǎng chī shénme?',vn:'Cuối cùng em bé nói mình muốn ăn gì?',optsPy:['Mǐfàn','Bāozi','Miàntiáo'],optsVn:['cơm','bánh bao','mì sợi']},
+     {q:'他们怎么去饭店？',opts:['坐出租车','走路','坐公交车'],ans:0,py:'Tāmen zěnme qù fàndiàn?',vn:'Họ đến nhà hàng bằng gì?',optsPy:['Zuò chūzūchē','Zǒulù','Zuò gōngjiāochē'],optsVn:['đi taxi','đi bộ','đi xe buýt']},
    ],
    lines:[
      {sp:0,zh:'星期天我们去哪儿吃晚饭？',py:'Xīngqītiān wǒmen qù nǎr chī wǎnfàn?',vn:'Chủ nhật này nhà mình đi đâu ăn tối nhỉ?'},

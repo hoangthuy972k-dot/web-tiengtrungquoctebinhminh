@@ -1323,8 +1323,8 @@ const wuData = [
 var dialogData = [
   {scene:'在家里 · Ở nhà',
    preQuiz:[
-     {q:'女的想在哪儿吃饭？',opts:['饭馆','家里','公司'],ans:1},
-     {q:'女的准备做什么菜？',opts:['鱼','面条','米饭'],ans:0},
+     {q:'女的想在哪儿吃饭？',opts:['饭馆','家里','公司'],ans:1,py:'Nǚ de xiǎng zài nǎr chīfàn?',vn:'Người nữ muốn ăn cơm ở đâu?',optsPy:['Fànguǎn','Jiāli','Gōngsī'],optsVn:['nhà hàng','ở nhà','công ty']},
+     {q:'女的准备做什么菜？',opts:['鱼','面条','米饭'],ans:0,py:'Nǚ de zhǔnbèi zuò shénme cài?',vn:'Người nữ định nấu món gì?',optsPy:['Yú','Miàntiáo','Mǐfàn'],optsVn:['cá','mì sợi','cơm']},
    ],
    lines:[
      {sp:0,zh:'晚上我们去饭馆吃饭怎么样？',py:'Wǎnshang wǒmen qù fànguǎn chīfàn zěnmeyàng?',vn:'Tối nay chúng ta ra nhà hàng ăn cơm nhé?'},
@@ -1334,8 +1334,8 @@ var dialogData = [
    ]},
   {scene:'在商店 · Trong cửa hàng',
    preQuiz:[
-     {q:'第一件衣服有什么问题？',opts:['颜色不好','有点儿大','太贵'],ans:1},
-     {q:'最后买了哪件衣服？',opts:['大的','小的','都没买'],ans:1},
+     {q:'第一件衣服有什么问题？',opts:['颜色不好','有点儿大','太贵'],ans:1,py:'Dì-yī jiàn yīfu yǒu shénme wèntí?',vn:'Chiếc áo thứ nhất có vấn đề gì?',optsPy:['Yánsè bù hǎo','Yǒudiǎnr dà','Tài guì'],optsVn:['màu không đẹp','hơi rộng','đắt quá']},
+     {q:'最后买了哪件衣服？',opts:['大的','小的','都没买'],ans:1,py:'Zuìhòu mǎi le nǎ jiàn yīfu?',vn:'Cuối cùng đã mua chiếc áo nào?',optsPy:['Dà de','Xiǎo de','Dōu méi mǎi'],optsVn:['chiếc to','chiếc nhỏ','không mua chiếc nào']},
    ],
    lines:[
      {sp:0,zh:'帮我看一下这件衣服怎么样？',py:'Bāng wǒ kàn yíxià zhè jiàn yīfu zěnmeyàng?',vn:'Xem giúp tôi chiếc áo này thế nào?'},
@@ -1345,9 +1345,9 @@ var dialogData = [
    ]},
   {scene:'在教室 · Trong lớp học',
    preQuiz:[
-     {q:'男的今天为什么不去打球？',opts:['有点儿累','下雨','没时间'],ans:0},
-     {q:'男的觉得自己哪方面不好？',opts:['听和说','读和写','都不好'],ans:1},
-     {q:'男的在想什么事？',opts:['昨天的考试','明天的比赛','晚饭吃什么'],ans:0},
+     {q:'男的今天为什么不去打球？',opts:['有点儿累','下雨','没时间'],ans:0,py:'Nán de jīntiān wèi shénme bú qù dǎqiú?',vn:'Vì sao hôm nay người nam không đi chơi bóng?',optsPy:['Yǒudiǎnr lèi','Xiàyǔ','Méi shíjiān'],optsVn:['hơi mệt','trời mưa','không có thời gian']},
+     {q:'男的觉得自己哪方面不好？',opts:['听和说','读和写','都不好'],ans:1,py:'Nán de juéde zìjǐ nǎ fāngmiàn bù hǎo?',vn:'Người nam thấy mình kém ở phần nào?',optsPy:['Tīng hé shuō','Dú hé xiě','Dōu bù hǎo'],optsVn:['nghe và nói','đọc và viết','phần nào cũng kém']},
+     {q:'男的在想什么事？',opts:['昨天的考试','明天的比赛','晚饭吃什么'],ans:0,py:'Nán de zài xiǎng shénme shì?',vn:'Người nam đang nghĩ về chuyện gì?',optsPy:['Zuótiān de kǎoshì','Míngtiān de bǐsài','Wǎnfàn chī shénme'],optsVn:['bài thi hôm qua','trận đấu ngày mai','tối nay ăn gì']},
    ],
    lines:[
      {sp:0,zh:'今天去不去打球？',py:'Jīntiān qù bú qù dǎqiú?',vn:'Hôm nay có đi chơi bóng không?'},
@@ -1357,8 +1357,8 @@ var dialogData = [
    ]},
   {scene:'在公司 · Ở công ty',
    preQuiz:[
-     {q:'男的已经喝了几杯咖啡？',opts:['一杯','两杯','三杯'],ans:1},
-     {q:'以后男的打算每天喝几杯咖啡？',opts:['一杯','两杯','不喝了'],ans:0},
+     {q:'男的已经喝了几杯咖啡？',opts:['一杯','两杯','三杯'],ans:1,py:'Nán de yǐjīng hē le jǐ bēi kāfēi?',vn:'Người nam đã uống mấy ly cà phê rồi?',optsPy:['Yì bēi','Liǎng bēi','Sān bēi'],optsVn:['1 ly','2 ly','3 ly']},
+     {q:'以后男的打算每天喝几杯咖啡？',opts:['一杯','两杯','不喝了'],ans:0,py:'Yǐhòu nán de dǎsuàn měitiān hē jǐ bēi kāfēi?',vn:'Sau này mỗi ngày người nam định uống mấy ly cà phê?',optsPy:['Yì bēi','Liǎng bēi','Bù hē le'],optsVn:['1 ly','2 ly','không uống nữa']},
    ],
    lines:[
      {sp:0,zh:'休息一下吧，喝咖啡吗？',py:'Xiūxi yíxià ba, hē kāfēi ma?',vn:'Nghỉ tay chút đi, bạn uống cà phê không?'},

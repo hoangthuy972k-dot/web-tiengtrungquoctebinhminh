@@ -891,8 +891,8 @@ const wuData = [
 var dialogData = [
   {scene:'在教室 · Trong lớp học',
    preQuiz:[
-     {q:'他们今天下午去看电影了吗？',opts:['去了','没去，改明天','取消了'],ans:1},
-     {q:'女的想看什么电影，她怎么回答？',opts:['马上告诉他','让他想想再告诉他','不想看'],ans:1},
+     {q:'他们今天下午去看电影了吗？',opts:['去了','没去，改明天','取消了'],ans:1,py:'Tāmen jīntiān xiàwǔ qù kàn diànyǐng le ma?',vn:'Chiều nay họ có đi xem phim không?',optsPy:['Qù le','Méi qù, gǎi míngtiān','Qǔxiāo le'],optsVn:['đi rồi','không đi, đổi sang ngày mai','hủy rồi']},
+     {q:'女的想看什么电影，她怎么回答？',opts:['马上告诉他','让他想想再告诉他','不想看'],ans:1,py:'Nǚ de xiǎng kàn shénme diànyǐng, tā zěnme huídá?',vn:'Người nữ muốn xem phim gì, cô ấy trả lời thế nào?',optsPy:['Mǎshàng gàosu tā','Ràng tā xiǎngxiang zài gàosu tā','Bù xiǎng kàn'],optsVn:['nói ngay cho anh ấy','để cô ấy nghĩ rồi nói sau','không muốn xem']},
    ],
    lines:[
      {sp:0,zh:'我们下午去看电影好吗？',py:'Wǒmen xiàwǔ qù kàn diànyǐng hǎoma?',vn:'Chiều nay chúng ta cùng đi xem phim được không?'},
@@ -902,9 +902,9 @@ var dialogData = [
    ]},
   {scene:'在宿舍 · Trong phòng ký túc xá',
    preQuiz:[
-     {q:'女的要给谁打电话？',opts:['大卫','老师','家人'],ans:0},
-     {q:'为什么要打这个电话？',opts:['老师让她打的','大卫叫她打的','随便打的'],ans:0},
-     {q:'大卫怎么了？',opts:['生病了','搬家了','考试没过'],ans:0},
+     {q:'女的要给谁打电话？',opts:['大卫','老师','家人'],ans:0,py:'Nǚ de yào gěi shéi dǎ diànhuà?',vn:'Người nữ định gọi điện cho ai?',optsPy:['Dàwèi','Lǎoshī','Jiārén'],optsVn:['David','cô giáo','người nhà']},
+     {q:'为什么要打这个电话？',opts:['老师让她打的','大卫叫她打的','随便打的'],ans:0,py:'Wèi shénme yào dǎ zhège diànhuà?',vn:'Vì sao phải gọi cuộc điện thoại này?',optsPy:['Lǎoshī ràng tā dǎ de','Dàwèi jiào tā dǎ de','Suíbiàn dǎ de'],optsVn:['cô giáo bảo cô ấy gọi','David bảo cô ấy gọi','gọi bừa thôi']},
+     {q:'大卫怎么了？',opts:['生病了','搬家了','考试没过'],ans:0,py:'Dàwèi zěnme le?',vn:'David bị làm sao?',optsPy:['Shēngbìng le','Bānjiā le','Kǎoshì méi guò'],optsVn:['bị ốm rồi','chuyển nhà rồi','thi trượt']},
    ],
    lines:[
      {sp:0,zh:'外面天气很好，我们出去运动运动吧。',py:'Wàimiàn tiānqì hěn hǎo, wǒmen chūqu yùndòng yùndòng ba.',vn:'Bên ngoài thời tiết đẹp lắm, chúng ta ra ngoài vận động chút đi.'},
@@ -914,9 +914,9 @@ var dialogData = [
    ]},
   {scene:'在宾馆的前台 · Tại quầy lễ tân khách sạn',
    preQuiz:[
-     {q:'房间的门怎么了？',opts:['打不开','坏了没锁上','钥匙丢了'],ans:0},
-     {q:'客人住在哪个房间？',opts:['317','713','371'],ans:0},
-     {q:'服务员打算怎么处理？',opts:['叫人去看看','给他换房间','让他自己修'],ans:0},
+     {q:'房间的门怎么了？',opts:['打不开','坏了没锁上','钥匙丢了'],ans:0,py:'Fángjiān de mén zěnme le?',vn:'Cửa phòng bị làm sao?',optsPy:['Dǎ bu kāi','Huài le méi suǒshàng','Yàoshi diū le'],optsVn:['không mở được','hỏng, không khóa được','mất chìa khóa']},
+     {q:'客人住在哪个房间？',opts:['317','713','371'],ans:0,py:'Kèrén zhù zài nǎge fángjiān?',vn:'Khách ở phòng số mấy?',optsPy:['','',''],optsVn:['','','']},
+     {q:'服务员打算怎么处理？',opts:['叫人去看看','给他换房间','让他自己修'],ans:0,py:'Fúwùyuán dǎsuàn zěnme chǔlǐ?',vn:'Nhân viên phục vụ định xử lý thế nào?',optsPy:['Jiào rén qù kànkan','Gěi tā huàn fángjiān','Ràng tā zìjǐ xiū'],optsVn:['gọi người đến xem','đổi phòng cho anh ấy','để anh ấy tự sửa']},
    ],
    lines:[
      {sp:0,zh:'服务员，我房间的门打不开了。',py:'Fúwùyuán, wǒ fángjiān de mén dǎ bù kāi le.',vn:'Lễ tân ơi, cửa phòng của tôi không mở được rồi.'},
@@ -926,9 +926,9 @@ var dialogData = [
    ]},
   {scene:'在商店 · Trong cửa hàng',
    preQuiz:[
-     {q:'白色的衣服有什么问题？',opts:['有点儿长','有点儿贵','颜色不好'],ans:0},
-     {q:'黑色的衣服有什么问题？',opts:['有点儿长','有点儿贵','不好看'],ans:1},
-     {q:'红色的衣服是什么时候到的？',opts:['今天','昨天','上星期'],ans:0},
+     {q:'白色的衣服有什么问题？',opts:['有点儿长','有点儿贵','颜色不好'],ans:0,py:'Báisè de yīfu yǒu shénme wèntí?',vn:'Chiếc áo màu trắng có vấn đề gì?',optsPy:['Yǒudiǎnr cháng','Yǒudiǎnr guì','Yánsè bù hǎo'],optsVn:['hơi dài','hơi đắt','màu không đẹp']},
+     {q:'黑色的衣服有什么问题？',opts:['有点儿长','有点儿贵','不好看'],ans:1,py:'Hēisè de yīfu yǒu shénme wèntí?',vn:'Chiếc áo màu đen có vấn đề gì?',optsPy:['Yǒudiǎnr cháng','Yǒudiǎnr guì','Bù hǎokàn'],optsVn:['hơi dài','hơi đắt','không đẹp']},
+     {q:'红色的衣服是什么时候到的？',opts:['今天','昨天','上星期'],ans:0,py:'Hóngsè de yīfu shì shénme shíhou dào de?',vn:'Chiếc áo màu đỏ về hàng khi nào?',optsPy:['Jīntiān','Zuótiān','Shàng xīngqī'],optsVn:['hôm nay','hôm qua','tuần trước']},
    ],
    lines:[
      {sp:0,zh:'你看看这几件衣服怎么样？',py:'Nǐ kànkan zhè jǐ jiàn yīfu zěnmeyàng?',vn:'Bạn xem giúp tôi mấy chiếc áo này thế nào?'},

@@ -827,3 +827,21 @@ body:has(#ghPlay:not([hidden])) .hw-fab-stack { display: none; }
   .hw-fab-stack.is-lui { transform: translateX(calc(100% + 16px)); opacity: 0; pointer-events: none; }
 }
 @media (prefers-reduced-motion: reduce) { .hw-fab-stack { transition: none; } }
+
+/* Ngữ pháp từng điểm (lesson-engine.js · gdTungDiem) */
+.gd-trang{margin:0 0 14px;padding:10px 12px;background:var(--color-surface,#fff);border:1px solid var(--color-gray-200,#e6e2da);border-radius:14px;box-shadow:0 2px 8px rgba(43,29,58,.08);}
+.gd-trang-dau{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:.92rem;}
+.gd-trang-so b{color:var(--color-red-700,#a82d24);font-size:1.05rem;}
+.gd-trang-het{border:1px solid var(--color-gray-300,#d3cec4);background:transparent;border-radius:999px;padding:6px 12px;min-height:36px;font:inherit;font-size:.82rem;cursor:pointer;color:var(--color-gray-700,#48423c);}
+.gd-trang-dai{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px;}
+.gd-trang-dai::-webkit-scrollbar{display:none;}
+.gd-trang-dai button{flex:none;min-width:38px;height:38px;border-radius:10px;border:1px solid var(--color-gray-200,#e6e2da);background:var(--color-gray-50,#fafaf7);font:inherit;font-weight:700;font-size:.88rem;color:var(--color-gray-700,#48423c);cursor:pointer;}
+.gd-trang-dai button.da-xem{background:var(--color-green-50,#e9f6ee);border-color:var(--color-green-500,#26a35b);color:var(--color-green-600,#1a7d44);}
+.gd-trang-dai button.is-dang{background:var(--color-red-600,#c8372d);border-color:var(--color-red-600,#c8372d);color:#fff;}
+.gd-trang-dai button:focus-visible,.gd-trang-het:focus-visible,.gd-trang-chan button:focus-visible{outline:3px solid var(--color-red-100,#f8d7d2);outline-offset:2px;}
+.gd-trang-chan{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:12px;border-top:1px dashed var(--color-gray-200,#e6e2da);}
+.gd-trang-chan button{min-height:44px;border-radius:12px;font:inherit;font-size:.9rem;cursor:pointer;padding:8px 14px;}
+.gd-truoc{flex:none;border:1px solid var(--color-gray-300,#d3cec4);background:transparent;color:var(--color-gray-700,#48423c);}
+.gd-sau{flex:1;min-width:0;border:1.5px solid var(--color-red-500,#dc4b3e);background:transparent;color:var(--color-red-700,#a82d24);font-weight:700;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.gd-sau:hover{background:var(--color-red-50,#fdefec);}
+.gd-het{color:var(--color-green-600,#1a7d44);font-weight:700;font-size:.9rem;}

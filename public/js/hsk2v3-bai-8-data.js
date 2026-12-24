@@ -1602,8 +1602,8 @@ var dialogData = [
   {
     scene: '在商场 · Trong trung tâm thương mại (chọn đồng hồ)',
     preQuiz: [
-      { q: '王一雪和刘明在看什么？', opts: ['钱', '手表', '裤子'], ans: 1 },
-      { q: '王一雪和刘明看的东西多少钱？', opts: ['5800元', '6800元', '8800元'], ans: 2 }
+      { q: '王一雪和刘明在看什么？', opts: ['钱', '手表', '裤子'], ans: 1, py: 'Wáng Yīxuě hé Liú Míng zài kàn shénme?', vn: 'Vương Nhất Tuyết và Lưu Minh đang xem gì?', optsPy: ['Qián', 'Shǒubiǎo', 'Kùzi'], optsVn: ['tiền', 'đồng hồ đeo tay', 'quần'] },
+      { q: '王一雪和刘明看的东西多少钱？', opts: ['5800元', '6800元', '8800元'], ans: 2, py: 'Wáng Yīxuě hé Liú Míng kàn de dōngxi duōshao qián?', vn: 'Món đồ Vương Nhất Tuyết và Lưu Minh xem giá bao nhiêu?', optsPy: ['5800 yuán', '6800 yuán', '8800 yuán'], optsVn: ['5800 tệ', '6800 tệ', '8800 tệ'] }
     ],
     lines: [
       { sp: 0, zh: '你看，这两块手表怎么样？', py: 'Nǐ kàn, zhè liǎng kuài shǒubiǎo zěnmeyàng?', vn: 'Anh nhìn này, hai chiếc đồng hồ này thế nào?' },
@@ -1617,8 +1617,8 @@ var dialogData = [
   {
     scene: '在电影院外面 · Bên ngoài rạp chiếu phim',
     preQuiz: [
-      { q: '王一雪和刘明要去做什么？', opts: ['去吃饭', '看电影', '买东西'], ans: 1 },
-      { q: '王一雪要在哪儿买票？', opts: ['网上', '电影院', '商场里'], ans: 0 }
+      { q: '王一雪和刘明要去做什么？', opts: ['去吃饭', '看电影', '买东西'], ans: 1, py: 'Wáng Yīxuě hé Liú Míng yào qù zuò shénme?', vn: 'Vương Nhất Tuyết và Lưu Minh định đi làm gì?', optsPy: ['Qù chīfàn', 'Kàn diànyǐng', 'Mǎi dōngxi'], optsVn: ['đi ăn cơm', 'xem phim', 'mua đồ'] },
+      { q: '王一雪要在哪儿买票？', opts: ['网上', '电影院', '商场里'], ans: 0, py: 'Wáng Yīxuě yào zài nǎr mǎipiào?', vn: 'Vương Nhất Tuyết định mua vé ở đâu?', optsPy: ['Wǎngshang', 'Diànyǐngyuàn', 'Shāngchǎng lǐ'], optsVn: ['trên mạng', 'ở rạp chiếu phim', 'trong trung tâm thương mại'] }
     ],
     lines: [
       { sp: 1, zh: '今天有不少电影，我们看个电影吧。', py: 'Jīntiān yǒu bù shǎo diànyǐng, wǒmen kàn ge diànyǐng ba.', vn: 'Hôm nay có rất nhiều phim, chúng ta đi xem phim nhé.' },
@@ -1632,8 +1632,8 @@ var dialogData = [
   {
     scene: '在饭馆 · Trong nhà hàng (gọi món)',
     preQuiz: [
-      { q: '今天是几月几号？', opts: ['1月21号', '1月27号', '8月27号'], ans: 2 },
-      { q: '刘明给王一雪买了什么礼物？', opts: ['手表', '电影票', '好吃的'], ans: 0 }
+      { q: '今天是几月几号？', opts: ['1月21号', '1月27号', '8月27号'], ans: 2, py: 'Jīntiān shì jǐ yuè jǐ hào?', vn: 'Hôm nay là ngày mấy tháng mấy?', optsPy: ['1 yuè 21 hào', '1 yuè 27 hào', '8 yuè 27 hào'], optsVn: ['ngày 21 tháng 1', 'ngày 27 tháng 1', 'ngày 27 tháng 8'] },
+      { q: '刘明给王一雪买了什么礼物？', opts: ['手表', '电影票', '好吃的'], ans: 0, py: 'Liú Míng gěi Wáng Yīxuě mǎi le shénme lǐwù?', vn: 'Lưu Minh mua quà gì cho Vương Nhất Tuyết?', optsPy: ['Shǒubiǎo', 'Diànyǐngpiào', 'Hǎochī de'], optsVn: ['đồng hồ đeo tay', 'vé xem phim', 'đồ ăn ngon'] }
     ],
     lines: [
       { sp: 1, zh: '您好！就要这几个菜吧，谢谢！', py: 'Nín hǎo! Jiù yào zhè jǐ ge cài ba, xièxie!', vn: 'Chào chị! Chúng tôi sẽ gọi những món này nhé, cảm ơn!' },
@@ -1648,8 +1648,8 @@ var dialogData = [
   {
     scene: '小语讲述 · Tiểu Ngữ thuật lại một ngày của hai vợ chồng',
     preQuiz: [
-      { q: '丈夫忘了妻子的生日吗？', opts: ['忘了', '没忘，他记得', '不知道'], ans: 1 },
-      { q: '丈夫给妻子买了什么？', opts: ['一块手表', '一个蛋糕', '一件衣服'], ans: 0 }
+      { q: '丈夫忘了妻子的生日吗？', opts: ['忘了', '没忘，他记得', '不知道'], ans: 1, py: 'Zhàngfu wàng le qīzi de shēngrì ma?', vn: 'Người chồng có quên sinh nhật vợ không?', optsPy: ['Wàng le', 'Méi wàng, tā jìde', 'Bù zhīdao'], optsVn: ['quên rồi', 'không quên, anh ấy nhớ', 'không biết'] },
+      { q: '丈夫给妻子买了什么？', opts: ['一块手表', '一个蛋糕', '一件衣服'], ans: 0, py: 'Zhàngfu gěi qīzi mǎi le shénme?', vn: 'Người chồng mua gì cho vợ?', optsPy: ['Yí kuài shǒubiǎo', 'Yí gè dàngāo', 'Yí jiàn yīfu'], optsVn: ['một chiếc đồng hồ', 'một cái bánh gatô', 'một bộ quần áo'] }
     ],
     lines: [
       { sp: 0, zh: '虽然妻子忘了今天是自己的生日，但是丈夫记得。', py: 'Suīrán qīzi wàngle jīntiān shì zìjǐ de shēngrì, dànshì zhàngfu jìde.', vn: 'Mặc dù người vợ quên mất hôm nay là sinh nhật của mình, nhưng người chồng vẫn nhớ.' },

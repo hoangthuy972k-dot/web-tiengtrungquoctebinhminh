@@ -2229,9 +2229,9 @@ var wbData = {
 var dialogData = [
   {scene:'刘明和王一雪聊天 · Hỏi ngày tháng',
    preQuiz:[
-     {q:'今天几月几号？',opts:['9月8号','8月9号','9月18号'],ans:0},
-     {q:'今天星期几？',opts:['星期一','星期日','星期六'],ans:1},
-     {q:'今天男的要做什么？',opts:['休息','上班','做饭'],ans:0},
+     {q:'今天几月几号？',opts:['9月8号','8月9号','9月18号'],ans:0,py:'Jīntiān jǐ yuè jǐ hào?',vn:'Hôm nay là ngày mấy tháng mấy?',optsPy:['9 yuè 8 hào','8 yuè 9 hào','9 yuè 18 hào'],optsVn:['ngày 8 tháng 9','ngày 9 tháng 8','ngày 18 tháng 9']},
+     {q:'今天星期几？',opts:['星期一','星期日','星期六'],ans:1,py:'Jīntiān xīngqī jǐ?',vn:'Hôm nay là thứ mấy?',optsPy:['Xīngqīyī','Xīngqīrì','Xīngqīliù'],optsVn:['thứ Hai','Chủ nhật','thứ Bảy']},
+     {q:'今天男的要做什么？',opts:['休息','上班','做饭'],ans:0,py:'Jīntiān nán de yào zuò shénme?',vn:'Hôm nay người nam phải làm gì?',optsPy:['Xiūxi','Shàngbān','Zuòfàn'],optsVn:['nghỉ ngơi','đi làm','nấu cơm']},
    ],
    lines:[
      {sp:1,zh:'今天几号？',py:'Jīntiān jǐ hào?',vn:'Hôm nay ngày mấy anh nhỉ?'},
@@ -2241,8 +2241,8 @@ var dialogData = [
    ]},
   {scene:'王一雪和杨同乐聊天 · Hỏi chuyện nấu ăn',
    preQuiz:[
-     {q:'杨同乐会做饭吗？',opts:['会','不会','不知道'],ans:0},
-     {q:'杨同乐会做什么菜？',opts:['面条儿、饺子','米饭、汤','水果沙拉'],ans:0},
+     {q:'杨同乐会做饭吗？',opts:['会','不会','不知道'],ans:0,py:'Yáng Tónglè huì zuòfàn ma?',vn:'Dương Đồng Lạc có biết nấu ăn không?',optsPy:['Huì','Bú huì','Bù zhīdao'],optsVn:['biết','không biết','không rõ']},
+     {q:'杨同乐会做什么菜？',opts:['面条儿、饺子','米饭、汤','水果沙拉'],ans:0,py:'Yáng Tónglè huì zuò shénme cài?',vn:'Dương Đồng Lạc biết nấu món gì?',optsPy:['Miàntiáor, jiǎozi','Mǐfàn, tāng','Shuǐguǒ shālā'],optsVn:['mì sợi, sủi cảo','cơm, canh','salad hoa quả']},
    ],
    lines:[
      {sp:0,zh:'你会做饭吗？',py:'Nǐ huì zuò fàn ma?',vn:'Em có biết nấu ăn không?'},
@@ -2252,8 +2252,8 @@ var dialogData = [
    ]},
   {scene:'王一雪和杨同乐下班聊天 · Khen máy tính mới',
    preQuiz:[
-     {q:'这台新电脑是谁的？',opts:['杨同乐的','王一雪的','别人的'],ans:0},
-     {q:'王一雪觉得这台电脑怎么样？',opts:['真好看','不好看','太贵了'],ans:0},
+     {q:'这台新电脑是谁的？',opts:['杨同乐的','王一雪的','别人的'],ans:0,py:'Zhè tái xīn diànnǎo shì shéi de?',vn:'Chiếc máy tính mới này là của ai?',optsPy:['Yáng Tónglè de','Wáng Yīxuě de','Biérén de'],optsVn:['của Dương Đồng Lạc','của Vương Nhất Tuyết','của người khác']},
+     {q:'王一雪觉得这台电脑怎么样？',opts:['真好看','不好看','太贵了'],ans:0,py:'Wáng Yīxuě juéde zhè tái diànnǎo zěnmeyàng?',vn:'Vương Nhất Tuyết thấy chiếc máy tính này thế nào?',optsPy:['Zhēn hǎokàn','Bù hǎokàn','Tài guì le'],optsVn:['đẹp thật','không đẹp','đắt quá']},
    ],
    lines:[
      {sp:0,zh:'同乐，下班吗？',py:'Tónglè, xiàbān ma?',vn:'Đồng Lạc, em tan làm chưa?'},

@@ -1981,8 +1981,8 @@ var wbData = {
 var dialogData = [
   {scene:'李文和白家月聊国籍 · Nói về quốc tịch',
    preQuiz:[
-     {q:'李文是哪国人？',opts:['中国人','法国人','泰国人'],ans:0},
-     {q:'白家月的中文老师是哪国人？',opts:['中国人','法国人','泰国人'],ans:0},
+     {q:'李文是哪国人？',opts:['中国人','法国人','泰国人'],ans:0,py:'Lǐ Wén shì nǎ guó rén?',vn:'Lý Văn là người nước nào?',optsPy:['Zhōngguórén','Fǎguórén','Tàiguórén'],optsVn:['người Trung Quốc','người Pháp','người Thái Lan']},
+     {q:'白家月的中文老师是哪国人？',opts:['中国人','法国人','泰国人'],ans:0,py:'Bái Jiāyuè de Zhōngwén lǎoshī shì nǎ guó rén?',vn:'Cô giáo tiếng Trung của Bạch Gia Nguyệt là người nước nào?',optsPy:['Zhōngguórén','Fǎguórén','Tàiguórén'],optsVn:['người Trung Quốc','người Pháp','người Thái Lan']},
    ],
    lines:[
      {sp:0,zh:'我是中国人。',py:'Wǒ shì Zhōngguó rén.',vn:'Mình là người Trung Quốc.'},
@@ -1990,8 +1990,8 @@ var dialogData = [
    ]},
   {scene:'安妮看陈天中的照片 · Xem ảnh trong điện thoại',
    preQuiz:[
-     {q:'陈天中手机里照片中的人是谁？',opts:['他女朋友','他姐姐','他同学'],ans:0},
-     {q:'陈天中的女朋友是哪国人？',opts:['中国人','法国人','泰国人'],ans:2},
+     {q:'陈天中手机里照片中的人是谁？',opts:['他女朋友','他姐姐','他同学'],ans:0,py:'Chén Tiānzhōng shǒujī lǐ zhàopiàn zhōng de rén shì shéi?',vn:'Người trong ảnh ở điện thoại của Trần Thiên Trung là ai?',optsPy:['Tā nǚpéngyou','Tā jiějie','Tā tóngxué'],optsVn:['bạn gái cậu ấy','chị gái cậu ấy','bạn học cậu ấy']},
+     {q:'陈天中的女朋友是哪国人？',opts:['中国人','法国人','泰国人'],ans:2,py:'Chén Tiānzhōng de nǚpéngyou shì nǎ guó rén?',vn:'Bạn gái của Trần Thiên Trung là người nước nào?',optsPy:['Zhōngguórén','Fǎguórén','Tàiguórén'],optsVn:['người Trung Quốc','người Pháp','người Thái Lan']},
    ],
    lines:[
      {sp:0,zh:'这是谁？',py:'Zhè shì shéi?',vn:'Đây là ai vậy?'},
@@ -2001,9 +2001,9 @@ var dialogData = [
    ]},
   {scene:'王一雪打视频电话给王一飞 · Gọi video cho em trai',
    preQuiz:[
-     {q:'王一飞工作还忙吗？',opts:['很忙','不忙','不知道'],ans:0},
-     {q:'王一雪工作忙吗？',opts:['不太忙','很忙','不知道'],ans:0},
-     {q:'王一雪打电话最后对王一飞说了什么？',opts:['我们很想你','你好','再见'],ans:0},
+     {q:'王一飞工作还忙吗？',opts:['很忙','不忙','不知道'],ans:0,py:'Wáng Yīfēi gōngzuò hái máng ma?',vn:'Công việc của Vương Nhất Phi còn bận không?',optsPy:['Hěn máng','Bù máng','Bù zhīdao'],optsVn:['rất bận','không bận','không biết']},
+     {q:'王一雪工作忙吗？',opts:['不太忙','很忙','不知道'],ans:0,py:'Wáng Yīxuě gōngzuò máng ma?',vn:'Công việc của Vương Nhất Tuyết có bận không?',optsPy:['Bú tài máng','Hěn máng','Bù zhīdao'],optsVn:['không bận lắm','rất bận','không biết']},
+     {q:'王一雪打电话最后对王一飞说了什么？',opts:['我们很想你','你好','再见'],ans:0,py:'Wáng Yīxuě dǎ diànhuà zuìhòu duì Wáng Yīfēi shuō le shénme?',vn:'Cuối cuộc gọi, Vương Nhất Tuyết nói gì với Vương Nhất Phi?',optsPy:['Wǒmen hěn xiǎng nǐ','Nǐ hǎo','Zàijiàn'],optsVn:['chúng chị rất nhớ em','xin chào','tạm biệt']},
    ],
    lines:[
      {sp:0,zh:'喂，一飞！',py:'Wèi, Yīfēi!',vn:'A lô, Nhất Phi à!'},

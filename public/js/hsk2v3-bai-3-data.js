@@ -1556,8 +1556,8 @@ var dialogData = [
   {
     scene: '在家门口 · Ở cửa nhà (Lưu Minh đi làm về muộn)',
     preQuiz: [
-      { q: '刘明为什么回来晚了？', opts: ['没做完工作', '去外边吃饭', '在公司休息'], ans: 0 },
-      { q: '刘明现在要做什么？', opts: ['吃饭', '喝水', '工作'], ans: 1 }
+      { q: '刘明为什么回来晚了？', opts: ['没做完工作', '去外边吃饭', '在公司休息'], ans: 0, py: 'Liú Míng wèi shénme huílai wǎn le?', vn: 'Vì sao Lưu Minh về muộn?', optsPy: ['Méi zuòwán gōngzuò', 'Qù wàibian chīfàn', 'Zài gōngsī xiūxi'], optsVn: ['chưa làm xong việc', 'đi ăn ở ngoài', 'nghỉ ở công ty'] },
+      { q: '刘明现在要做什么？', opts: ['吃饭', '喝水', '工作'], ans: 1, py: 'Liú Míng xiànzài yào zuò shénme?', vn: 'Bây giờ Lưu Minh muốn làm gì?', optsPy: ['Chīfàn', 'Hē shuǐ', 'Gōngzuò'], optsVn: ['ăn cơm', 'uống nước', 'làm việc'] }
     ],
     lines: [
       { sp: 0, zh: '今天回来这么晚啊！', py: 'Jīntiān huílái zhème wǎn a!', vn: 'Hôm nay anh về muộn thế!' },
@@ -1570,8 +1570,8 @@ var dialogData = [
   {
     scene: '在客厅 · Trong phòng khách (bàn chuyện đi du lịch)',
     preQuiz: [
-      { q: '刘明想找时间做什么？', opts: ['去吃饭', '去旅游', '买东西'], ans: 1 },
-      { q: '刘明让王一雪做什么？', opts: ['去买票', '看一下时间', '想想去哪儿玩'], ans: 2 }
+      { q: '刘明想找时间做什么？', opts: ['去吃饭', '去旅游', '买东西'], ans: 1, py: 'Liú Míng xiǎng zhǎo shíjiān zuò shénme?', vn: 'Lưu Minh muốn tìm thời gian để làm gì?', optsPy: ['Qù chīfàn', 'Qù lǚyóu', 'Mǎi dōngxi'], optsVn: ['đi ăn cơm', 'đi du lịch', 'mua đồ'] },
+      { q: '刘明让王一雪做什么？', opts: ['去买票', '看一下时间', '想想去哪儿玩'], ans: 2, py: 'Liú Míng ràng Wáng Yīxuě zuò shénme?', vn: 'Lưu Minh bảo Vương Nhất Tuyết làm gì?', optsPy: ['Qù mǎipiào', 'Kàn yíxià shíjiān', 'Xiǎngxiang qù nǎr wán'], optsVn: ['đi mua vé', 'xem thời gian một chút', 'nghĩ xem đi đâu chơi'] }
     ],
     lines: [
       { sp: 1, zh: '我们找个时间去旅游，怎么样？', py: 'Wǒmen zhǎo ge shíjiān qù lǚyóu, zěnmeyàng?', vn: 'Chúng ta sắp xếp thời gian đi du lịch, em thấy thế nào?' },
@@ -1584,8 +1584,8 @@ var dialogData = [
   {
     scene: '在客厅 · Trong phòng khách (ăn táo và chọn điểm đến)',
     preQuiz: [
-      { q: '刘明让王一雪做什么？', opts: ['洗手', '洗苹果', '吃苹果'], ans: 2 },
-      { q: '王一雪想去哪儿旅游？', opts: ['西安', '北京', '上海'], ans: 0 }
+      { q: '刘明让王一雪做什么？', opts: ['洗手', '洗苹果', '吃苹果'], ans: 2, py: 'Liú Míng ràng Wáng Yīxuě zuò shénme?', vn: 'Lưu Minh bảo Vương Nhất Tuyết làm gì?', optsPy: ['Xǐshǒu', 'Xǐ píngguǒ', 'Chī píngguǒ'], optsVn: ['rửa tay', 'rửa táo', 'ăn táo'] },
+      { q: '王一雪想去哪儿旅游？', opts: ['西安', '北京', '上海'], ans: 0, py: 'Wáng Yīxuě xiǎng qù nǎr lǚyóu?', vn: 'Vương Nhất Tuyết muốn đi du lịch ở đâu?', optsPy: ['Xī’ān', 'Běijīng', 'Shànghǎi'], optsVn: ['Tây An', 'Bắc Kinh', 'Thượng Hải'] }
     ],
     lines: [
       { sp: 1, zh: '吃个苹果吧，我都洗好了。', py: 'Chī ge píngguǒ ba, wǒ dōu xǐhǎo le.', vn: 'Ăn quả táo đi, anh đã rửa sạch rồi.' },
@@ -1599,8 +1599,8 @@ var dialogData = [
   {
     scene: '在家里 · Ở nhà (Vương Nhất Tuyết gọi điện cho bạn thân)',
     preQuiz: [
-      { q: '刘明是怎么送的孩子？', opts: ['打车', '开车', '坐公交车'], ans: 1 },
-      { q: '医院来电话有什么事？', opts: ['让刘明休息', '让刘明去上班', '让刘明去开车'], ans: 1 }
+      { q: '刘明是怎么送的孩子？', opts: ['打车', '开车', '坐公交车'], ans: 1, py: 'Liú Míng shì zěnme sòng de háizi?', vn: 'Lưu Minh đưa con đi bằng cách nào?', optsPy: ['Dǎchē', 'Kāichē', 'Zuò gōngjiāochē'], optsVn: ['đi taxi', 'lái xe', 'đi xe buýt'] },
+      { q: '医院来电话有什么事？', opts: ['让刘明休息', '让刘明去上班', '让刘明去开车'], ans: 1, py: 'Yīyuàn lái diànhuà yǒu shénme shì?', vn: 'Bệnh viện gọi điện có việc gì?', optsPy: ['Ràng Liú Míng xiūxi', 'Ràng Liú Míng qù shàngbān', 'Ràng Liú Míng qù kāichē'], optsVn: ['bảo Lưu Minh nghỉ ngơi', 'bảo Lưu Minh đi làm', 'bảo Lưu Minh đi lái xe'] }
     ],
     lines: [
       { sp: 0, zh: '早上，刘明开车送孩子去学校，送完孩子回家后，医院就来电话了，让他回去上班。', py: 'Zǎoshang, Liú Míng kāichē sòng háizi qù xuéxiào, sòngwán háizi huí jiā hòu, yīyuàn jiù lái diànhuà le, ràng tā huíqù shàngbān.', vn: 'Buổi sáng, Lưu Minh lái xe đưa con đi đến trường, sau khi đưa con xong quay về nhà thì bệnh viện gọi điện đến, yêu cầu anh ấy quay về bệnh viện làm việc.' },

@@ -2584,9 +2584,9 @@ var wbData = {
 var dialogData = [
   {scene:'白家月和安妮打电话 · Hỏi giờ, hẹn gặp',
    preQuiz:[
-     {q:'现在几点？',opts:['早上七点','早上八点四十','上午十点'],ans:1},
-     {q:'白家月上午几点有课？',opts:['九点','十点十分','十一点'],ans:1},
-     {q:'她们约几点见面？',opts:['下午两点','下午三点','晚上八点'],ans:0},
+     {q:'现在几点？',opts:['早上七点','早上八点四十','上午十点'],ans:1,py:'Xiànzài jǐ diǎn?',vn:'Bây giờ là mấy giờ?',optsPy:['Zǎoshang qī diǎn','Zǎoshang bā diǎn sìshí','Shàngwǔ shí diǎn'],optsVn:['7 giờ sáng','8 giờ 40 sáng','10 giờ sáng']},
+     {q:'白家月上午几点有课？',opts:['九点','十点十分','十一点'],ans:1,py:'Bái Jiāyuè shàngwǔ jǐ diǎn yǒu kè?',vn:'Buổi sáng Bạch Gia Nguyệt có tiết học lúc mấy giờ?',optsPy:['Jiǔ diǎn','Shí diǎn shí fēn','Shíyī diǎn'],optsVn:['9 giờ','10 giờ 10 phút','11 giờ']},
+     {q:'她们约几点见面？',opts:['下午两点','下午三点','晚上八点'],ans:0,py:'Tāmen yuē jǐ diǎn jiànmiàn?',vn:'Hai bạn hẹn gặp nhau lúc mấy giờ?',optsPy:['Xiàwǔ liǎng diǎn','Xiàwǔ sān diǎn','Wǎnshang bā diǎn'],optsVn:['2 giờ chiều','3 giờ chiều','8 giờ tối']},
    ],
    lines:[
      {sp:0,zh:'现在几点？',py:'Xiànzài jǐ diǎn?',vn:'Bây giờ mấy giờ rồi?'},
@@ -2596,8 +2596,8 @@ var dialogData = [
    ]},
   {scene:'李文约白家月xem phim · Rủ đi xem phim',
    preQuiz:[
-     {q:'李文下午想去（　）。',opts:['超市','看电影','西安饭店'],ans:1},
-     {q:'白家月明天下午还（　）。',opts:['上课','有事','去超市'],ans:0},
+     {q:'李文下午想去（　）。',opts:['超市','看电影','西安饭店'],ans:1,py:'Lǐ Wén xiàwǔ xiǎng qù (  ).',vn:'Buổi chiều Lý Văn muốn đi (...).',optsPy:['Chāoshì','Kàn diànyǐng','Xī’ān Fàndiàn'],optsVn:['siêu thị','xem phim','nhà hàng Tây An']},
+     {q:'白家月明天下午还（　）。',opts:['上课','有事','去超市'],ans:0,py:'Bái Jiāyuè míngtiān xiàwǔ hái (  ).',vn:'Chiều mai Bạch Gia Nguyệt còn (...).',optsPy:['Shàngkè','Yǒu shì','Qù chāoshì'],optsVn:['đi học','có việc','đi siêu thị']},
    ],
    lines:[
      {sp:0,zh:'下午我想去电影院看电影，你去吗？',py:'Xiàwǔ wǒ xiǎng qù diànyǐngyuàn kàn diànyǐng, nǐ qù ma?',vn:'Chiều nay mình muốn đi xem phim ở rạp chiếu phim. Bạn có đi không?'},
@@ -2607,8 +2607,8 @@ var dialogData = [
    ]},
   {scene:'王一雪打电话给刘明 · Hẹn giờ tan làm',
    preQuiz:[
-     {q:'刘明（　）呢。',opts:['上班','买菜','在家里'],ans:2},
-     {q:'王一雪（　）下班。',opts:['五点','六点','六点半'],ans:2},
+     {q:'刘明（　）呢。',opts:['上班','买菜','在家里'],ans:2,py:'Liú Míng (  ) ne.',vn:'Lưu Minh đang (...).',optsPy:['Shàngbān','Mǎi cài','Zài jiāli'],optsVn:['đi làm','mua thức ăn','ở nhà']},
+     {q:'王一雪（　）下班。',opts:['五点','六点','六点半'],ans:2,py:'Wáng Yīxuě (  ) xiàbān.',vn:'Vương Nhất Tuyết tan làm lúc (...).',optsPy:['Wǔ diǎn','Liù diǎn','Liù diǎn bàn'],optsVn:['5 giờ','6 giờ','6 giờ rưỡi']},
    ],
    lines:[
      {sp:0,zh:'喂，你在哪儿呢？',py:'Wèi, nǐ zài nǎr ne?',vn:'A lô, anh đang ở đâu thế?'},

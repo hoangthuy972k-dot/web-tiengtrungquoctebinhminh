@@ -2764,8 +2764,8 @@ var wbData = {
 var dialogData = [
   {scene:'白家月和陈天中谈论上次课外旅行 · Trên chuyến tàu',
    preQuiz:[
-     {q:'陈天中（　）王老师。',opts:['正在看','没看见','看见了'],ans:1},
-     {q:'陈天中在火车上（　）。',opts:['读书','找王老师','看了一个电影'],ans:2},
+     {q:'陈天中（　）王老师。',opts:['正在看','没看见','看见了'],ans:1,py:'Chén Tiānzhōng (  ) Wáng lǎoshī.',vn:'Trần Thiên Trung (...) cô Vương.',optsPy:['Zhèngzài kàn','Méi kànjiàn','Kànjiàn le'],optsVn:['đang nhìn','không nhìn thấy','nhìn thấy rồi']},
+     {q:'陈天中在火车上（　）。',opts:['读书','找王老师','看了一个电影'],ans:2,py:'Chén Tiānzhōng zài huǒchē shàng (  ).',vn:'Trên tàu hỏa Trần Thiên Trung (...).',optsPy:['Dúshū','Zhǎo Wáng lǎoshī','Kàn le yí gè diànyǐng'],optsVn:['đọc sách','tìm cô Vương','xem một bộ phim']},
    ],
    lines:[
      {sp:0,zh:'你们上火车后看见王老师了吗？',py:'Nǐmen shàng huǒchē hòu kànjiàn Wáng lǎoshī le ma?',vn:'Sau khi lên tàu các bạn có nhìn thấy cô Vương không?'},
@@ -2775,8 +2775,8 @@ var dialogData = [
    ]},
   {scene:'王一飞询问学生们的学习情况 · Hỏi bài trên lớp',
    preQuiz:[
-     {q:'同学们（　）汉语了。',opts:['想说','不会说','都会说'],ans:2},
-     {q:'陈天中（　）王老师在说什么。',opts:['听见了','没听见','不想听'],ans:1},
+     {q:'同学们（　）汉语了。',opts:['想说','不会说','都会说'],ans:2,py:'Tóngxuémen (  ) Hànyǔ le.',vn:'Các bạn (...) tiếng Trung rồi.',optsPy:['Xiǎng shuō','Bú huì shuō','Dōu huì shuō'],optsVn:['muốn nói','không biết nói','đều biết nói']},
+     {q:'陈天中（　）王老师在说什么。',opts:['听见了','没听见','不想听'],ans:1,py:'Chén Tiānzhōng (  ) Wáng lǎoshī zài shuō shénme.',vn:'Trần Thiên Trung (...) cô Vương đang nói gì.',optsPy:['Tīngjiàn le','Méi tīngjiàn','Bù xiǎng tīng'],optsVn:['nghe thấy rồi','không nghe thấy','không muốn nghe']},
    ],
    lines:[
      {sp:0,zh:'你们会说汉语了，也会写汉字了吗？',py:'Nǐmen huì shuō Hànyǔ le, yě huì xiě Hànzì le ma?',vn:'Các em đã biết nói tiếng Trung Quốc rồi, cũng đã biết viết chữ Hán rồi phải không?'},
@@ -2787,8 +2787,8 @@ var dialogData = [
    ]},
   {scene:'刘明和王一雪谈论孩子的升学情况 · Con lên lớp mới',
    preQuiz:[
-     {q:'明年刘明和王一雪的女儿（　）。',opts:['上小学','上中学','上大学'],ans:1},
-     {q:'（　）孩子们都忙了。',opts:['上学','上学前','上学后'],ans:2},
+     {q:'明年刘明和王一雪的女儿（　）。',opts:['上小学','上中学','上大学'],ans:1,py:'Míngnián Liú Míng hé Wáng Yīxuě de nǚ’ér (  ).',vn:'Năm sau con gái của Lưu Minh và Vương Nhất Tuyết (...).',optsPy:['Shàng xiǎoxué','Shàng zhōngxué','Shàng dàxué'],optsVn:['vào tiểu học','vào trung học','vào đại học']},
+     {q:'（　）孩子们都忙了。',opts:['上学','上学前','上学后'],ans:2,py:'(  ) Háizimen dōu máng le.',vn:'(...) bọn trẻ đều bận rồi.',optsPy:['Shàngxué','Shàngxué qián','Shàngxué hòu'],optsVn:['đi học','trước khi đi học','sau khi đi học']},
    ],
    lines:[
      {sp:0,zh:'明年女儿上中学。',py:'Míngnián nǚ’ér shàng zhōngxué.',vn:'Sang năm con gái lên trung học.'},

@@ -1099,8 +1099,8 @@ const wuData = [
 var dialogData = [
   {scene:'打电话 · Gọi điện thoại',
    preQuiz:[
-     {q:'男的要找谁？',opts:['张欢','张老师','李欢'],ans:0},
-     {q:'结果怎么样？',opts:['打错电话了','张欢不在','张欢生病了'],ans:0},
+     {q:'男的要找谁？',opts:['张欢','张老师','李欢'],ans:0,py:'Nán de yào zhǎo shéi?',vn:'Người nam muốn tìm ai?',optsPy:['Zhāng Huān','Zhāng lǎoshī','Lǐ Huān'],optsVn:['Trương Hoan','thầy Trương','Lý Hoan']},
+     {q:'结果怎么样？',opts:['打错电话了','张欢不在','张欢生病了'],ans:0,py:'Jiéguǒ zěnmeyàng?',vn:'Kết quả thế nào?',optsPy:['Dǎ cuò diànhuà le','Zhāng Huān bú zài','Zhāng Huān shēngbìng le'],optsVn:['gọi nhầm số','Trương Hoan không có ở đó','Trương Hoan bị ốm']},
    ],
    lines:[
      {sp:0,zh:'你好，请问张欢在吗？',py:'Nǐ hǎo, qǐngwèn Zhāng Huān zài ma?',vn:'Xin chào, cho hỏi có Trương Hoan ở đó không ạ?'},
@@ -1109,9 +1109,9 @@ var dialogData = [
    ]},
   {scene:'在学校 · Ở trường học',
    preQuiz:[
-     {q:'女老师第一次跳舞是几岁？',opts:['五岁','七岁','九岁'],ans:1},
-     {q:'男的想让谁跟老师学跳舞？',opts:['自己','女儿','儿子'],ans:1},
-     {q:'老师同意教吗？',opts:['同意','不同意','要考虑'],ans:0},
+     {q:'女老师第一次跳舞是几岁？',opts:['五岁','七岁','九岁'],ans:1,py:'Nǚ lǎoshī dì-yī cì tiàowǔ shì jǐ suì?',vn:'Cô giáo múa lần đầu năm mấy tuổi?',optsPy:['Wǔ suì','Qī suì','Jiǔ suì'],optsVn:['5 tuổi','7 tuổi','9 tuổi']},
+     {q:'男的想让谁跟老师学跳舞？',opts:['自己','女儿','儿子'],ans:1,py:'Nán de xiǎng ràng shéi gēn lǎoshī xué tiàowǔ?',vn:'Người nam muốn ai học múa với cô giáo?',optsPy:['Zìjǐ','Nǚ’ér','Érzi'],optsVn:['chính mình','con gái','con trai']},
+     {q:'老师同意教吗？',opts:['同意','不同意','要考虑'],ans:0,py:'Lǎoshī tóngyì jiào ma?',vn:'Cô giáo có đồng ý dạy không?',optsPy:['Tóngyì','Bù tóngyì','Yào kǎolǜ'],optsVn:['đồng ý','không đồng ý','cần suy nghĩ']},
    ],
    lines:[
      {sp:0,zh:'您从几岁开始学习跳舞？',py:'Nín cóng jǐ suì kāishǐ xuéxí tiàowǔ?',vn:'Cô bắt đầu học khiêu vũ/múa từ năm mấy tuổi vậy ạ?'},
@@ -1121,9 +1121,9 @@ var dialogData = [
    ]},
   {scene:'在家里 · Ở nhà',
    preQuiz:[
-     {q:'大卫怎么了？',opts:['找到工作了','生病了','要搬家了'],ans:0},
-     {q:'大卫什么时候开始上班？',opts:['明天','下星期一','下个月'],ans:1},
-     {q:'这是大卫第几个工作？',opts:['第一个','第二个','第三个'],ans:0},
+     {q:'大卫怎么了？',opts:['找到工作了','生病了','要搬家了'],ans:0,py:'Dàwèi zěnme le?',vn:'David có chuyện gì?',optsPy:['Zhǎodào gōngzuò le','Shēngbìng le','Yào bānjiā le'],optsVn:['tìm được việc rồi','bị ốm rồi','sắp chuyển nhà']},
+     {q:'大卫什么时候开始上班？',opts:['明天','下星期一','下个月'],ans:1,py:'Dàwèi shénme shíhou kāishǐ shàngbān?',vn:'Khi nào David bắt đầu đi làm?',optsPy:['Míngtiān','Xià xīngqīyī','Xià gè yuè'],optsVn:['ngày mai','thứ Hai tuần sau','tháng sau']},
+     {q:'这是大卫第几个工作？',opts:['第一个','第二个','第三个'],ans:0,py:'Zhè shì Dàwèi dì jǐ gè gōngzuò?',vn:'Đây là công việc thứ mấy của David?',optsPy:['Dì-yī gè','Dì-èr gè','Dì-sān gè'],optsVn:['thứ nhất','thứ hai','thứ ba']},
    ],
    lines:[
      {sp:0,zh:'你知道吗？大卫找到工作了。',py:'Nǐ zhīdào ma? Dàwèi zhǎodào gōngzuò le.',vn:'Bạn biết tin gì chưa? David tìm được việc làm rồi đấy.'},
@@ -1132,8 +1132,8 @@ var dialogData = [
    ]},
   {scene:'在教室 · Trong lớp học',
    preQuiz:[
-     {q:'女的昨天的考试听懂了吗？',opts:['听懂了','没听懂','听懂一半'],ans:0},
-     {q:'女的题都做完了吗？',opts:['做完了','没做完，题太多','忘了做'],ans:1},
+     {q:'女的昨天的考试听懂了吗？',opts:['听懂了','没听懂','听懂一半'],ans:0,py:'Nǚ de zuótiān de kǎoshì tīngdǒng le ma?',vn:'Bài thi hôm qua người nữ có nghe hiểu không?',optsPy:['Tīngdǒng le','Méi tīngdǒng','Tīngdǒng yíbàn'],optsVn:['hiểu rồi','không hiểu','hiểu một nửa']},
+     {q:'女的题都做完了吗？',opts:['做完了','没做完，题太多','忘了做'],ans:1,py:'Nǚ de tí dōu zuòwán le ma?',vn:'Người nữ đã làm hết các câu chưa?',optsPy:['Zuòwán le','Méi zuòwán, tí tài duō','Wàng le zuò'],optsVn:['làm xong rồi','chưa xong, nhiều câu quá','quên làm']},
    ],
    lines:[
      {sp:0,zh:'昨天的考试怎么样？你都听懂了吗？',py:'Zuótiān de kǎoshì zěnmeyàng? Nǐ dōu tīng dǒng le ma?',vn:'Bài thi hôm qua thế nào? Bạn nghe có hiểu hết không?'},

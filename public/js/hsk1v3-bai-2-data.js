@@ -1415,7 +1415,7 @@ var wbData = {
 var dialogData = [
   {scene:'王一飞认识学生 · Làm quen tên trong lớp',
    preQuiz:[
-     {q:'学生叫什么名字？',opts:['陈天中','王一飞','李文'],ans:0},
+     {q:'学生叫什么名字？',opts:['陈天中','王一飞','李文'],ans:0,py:'Xuésheng jiào shénme míngzi?',vn:'Bạn học sinh tên là gì?',optsPy:['Chén Tiānzhōng','Wáng Yīfēi','Lǐ Wén'],optsVn:['Trần Thiên Trung','Vương Nhất Phi','Lý Văn']},
    ],
    lines:[
      {sp:0,zh:'请问，你叫什么名字？',py:'Qǐngwèn, nǐ jiào shénme míngzi?',vn:'Xin hỏi, em tên là gì?'},
@@ -1423,8 +1423,8 @@ var dialogData = [
    ]},
   {scene:'陈天中认错了人 · Chào nhầm người',
    preQuiz:[
-     {q:'陈天中一开始把对方认成了谁？',opts:['安妮','白家月','李文'],ans:0},
-     {q:'对方其实是谁？',opts:['白家月','安妮','陈天中的朋友'],ans:0},
+     {q:'陈天中一开始把对方认成了谁？',opts:['安妮','白家月','李文'],ans:0,py:'Chén Tiānzhōng yì kāishǐ bǎ duìfāng rèn chéng le shéi?',vn:'Lúc đầu Trần Thiên Trung tưởng người đó là ai?',optsPy:['Ānní','Bái Jiāyuè','Lǐ Wén'],optsVn:['Annie','Bạch Gia Nguyệt','Lý Văn']},
+     {q:'对方其实是谁？',opts:['白家月','安妮','陈天中的朋友'],ans:0,py:'Duìfāng qíshí shì shéi?',vn:'Thật ra người đó là ai?',optsPy:['Bái Jiāyuè','Ānní','Chén Tiānzhōng de péngyou'],optsVn:['Bạch Gia Nguyệt','Annie','bạn của Trần Thiên Trung']},
    ],
    lines:[
      {sp:0,zh:'你好，安妮！',py:'Nǐ hǎo, Ānnī!',vn:'Chào Annie!'},
@@ -1434,8 +1434,8 @@ var dialogData = [
    ]},
   {scene:'李文和白家月第一次相遇 · Lần đầu gặp gỡ',
    preQuiz:[
-     {q:'男的叫什么名字？',opts:['李文','王文','陈文'],ans:0},
-     {q:'两人认识后心情怎么样？',opts:['很高兴','不高兴','没有说'],ans:0},
+     {q:'男的叫什么名字？',opts:['李文','王文','陈文'],ans:0,py:'Nán de jiào shénme míngzi?',vn:'Bạn nam tên là gì?',optsPy:['Lǐ Wén','Wáng Wén','Chén Wén'],optsVn:['Lý Văn','Vương Văn','Trần Văn']},
+     {q:'两人认识后心情怎么样？',opts:['很高兴','不高兴','没有说'],ans:0,py:'Liǎng rén rènshi hòu xīnqíng zěnmeyàng?',vn:'Làm quen xong, hai người thấy thế nào?',optsPy:['Hěn gāoxìng','Bù gāoxìng','Méiyǒu shuō'],optsVn:['rất vui','không vui','không nói']},
    ],
    lines:[
      {sp:0,zh:'你好！我叫李文。',py:'Nǐ hǎo! Wǒ jiào Lǐ Wén.',vn:'Chào bạn! Mình tên là Lý Văn.'},

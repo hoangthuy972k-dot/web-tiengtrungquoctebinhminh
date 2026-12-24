@@ -3271,7 +3271,7 @@
       open: function (l, s) { showGamePractice(l, s); } },
     { key: 'speak', title: 'Luyện nói', stage: '用', desc: 'Trả lời câu hỏi thật về bản thân', min: 3, icon: '🗣️', section: 'speakPractice',
       open: function (l, s) { showSpeakPractice(l, s); } },
-    { key: 'final', title: 'Kiểm tra cuối bài', stage: '验', desc: 'Khoảng 30 câu trộn cả bài, đúng từ 70% là qua bài → sao và chứng nhận', min: 12, icon: '🎓', section: 'finalPractice',
+    { key: 'final', title: 'Kiểm tra cuối bài', stage: '验', desc: '20–30 câu trộn cả bài (bài ít từ thì đề ngắn hơn), đúng từ 70% là qua bài → sao và chứng nhận', min: 12, icon: '🎓', section: 'finalPractice',
       open: function (l, s) { showFinalPractice(l, s); } }
   ];
   // HSK 5: buoc 6 la Luyen viet (书写 — xep cau + viet doan 80 chu, cham diem va sua loi),
@@ -3297,6 +3297,12 @@
     if (s.key === 'retell') return Object.assign({}, s, { desc: 'Nhìn gợi ý của sách (bài tập 5), ghi âm kể lại nội dung chính → máy chấm đủ ý' });
     return s;
   });
+  // 顶石中文: cung lo trinh HSK 6 nhung de viet la 写作 / 学以致用 cua sach (nghi luan, thu, bao cao...), khong phai tom tat
+  var PATH_STEPS_DINGSHI = PATH_STEPS_HSK6.map(function (s) {
+    if (s.key === 'writing') return Object.assign({}, s, { desc: 'Viết theo đề 写作 của sách (nghị luận, thư, báo cáo…) → chấm điểm và sửa lỗi chi tiết' });
+    if (s.key === 'retell') return Object.assign({}, s, { desc: 'Nhìn dàn ý, ghi âm kể lại nội dung chính bằng lời của em → máy chấm đủ ý' });
+    return s;
+  });
   // HSK 4 (3.0 moi): giu 7 buoc chung, them buoc Luyen viet (de 写作 cua sach, >= 120 chu) ngay sau buoc Noi
   var PATH_STEPS_HSK4V3 = [];
   PATH_STEPS.forEach(function (s) {
@@ -3304,8 +3310,8 @@
     if (s.key === 'speak') PATH_STEPS_HSK4V3.push({ key: 'writing', title: 'Luyện viết', stage: '用', desc: 'Viết theo đề 写作 của sách (ít nhất 120 chữ) → chấm điểm và sửa lỗi chi tiết', min: 15, icon: '✍️', section: 'writingPractice',
       open: function (l, s2) { showWritingPractice(l, s2); } });
   });
-  function laLoTrinhCaoCap(ps) { return ps === PATH_STEPS_HSK5 || ps === PATH_STEPS_HSK6; }
-  function pathStepsOfLevel(levelId) { return (levelId === 'hsk6' || levelId === 'dingshi') ? PATH_STEPS_HSK6 : levelId === 'hsk5' ? PATH_STEPS_HSK5 : levelId === 'hsk4v3' ? PATH_STEPS_HSK4V3 : PATH_STEPS; }
+  function laLoTrinhCaoCap(ps) { return ps === PATH_STEPS_HSK5 || ps === PATH_STEPS_HSK6 || ps === PATH_STEPS_DINGSHI; }
+  function pathStepsOfLevel(levelId) { return levelId === 'dingshi' ? PATH_STEPS_DINGSHI : levelId === 'hsk6' ? PATH_STEPS_HSK6 : levelId === 'hsk5' ? PATH_STEPS_HSK5 : levelId === 'hsk4v3' ? PATH_STEPS_HSK4V3 : PATH_STEPS; }
   // Bai khong co phan Khoi dong (wuData rong) thi bo han buoc do khoi lo trinh.
   // Ket qua kiem tra luu theo phien ban web (hyv_khoi_dong) de the "Tiep tuc hoc"
   // o trang chu dung ngay; web cap nhat (co the bai vua duoc them Khoi dong) thi kiem lai.
@@ -3318,10 +3324,10 @@
   var buocBoKd = {};
   function pathStepsOf(lesson) {
     var url = (lesson && lesson.fullPageUrl) || '';
-    var goc = /\/lessons\/(hsk6|dingshi)-bai-\d+\.html$/.test(url) ? PATH_STEPS_HSK6 : /\/lessons\/hsk5-bai-\d+\.html$/.test(url) ? PATH_STEPS_HSK5 :
+    var goc = /\/lessons\/dingshi-bai-\d+\.html$/.test(url) ? PATH_STEPS_DINGSHI : /\/lessons\/hsk6-bai-\d+\.html$/.test(url) ? PATH_STEPS_HSK6 : /\/lessons\/hsk5-bai-\d+\.html$/.test(url) ? PATH_STEPS_HSK5 :
       /\/lessons\/hsk4v3-bai-\d+\.html$/.test(url) ? PATH_STEPS_HSK4V3 : PATH_STEPS;
     if (kdMap()[url] !== false) return goc;
-    var k = goc === PATH_STEPS_HSK6 ? 'hsk6' : goc === PATH_STEPS_HSK5 ? 'hsk5' : goc === PATH_STEPS_HSK4V3 ? 'hsk4v3' : 'chung';
+    var k = goc === PATH_STEPS_DINGSHI ? 'dingshi' : goc === PATH_STEPS_HSK6 ? 'hsk6' : goc === PATH_STEPS_HSK5 ? 'hsk5' : goc === PATH_STEPS_HSK4V3 ? 'hsk4v3' : 'chung';
     return buocBoKd[k] || (buocBoKd[k] = goc.filter(function (s) { return s.key !== 'warmup'; }));
   }
   function kiemKhoiDong(lesson) {
@@ -3610,15 +3616,60 @@
     });
   }
 
+  // The "Viec can lam" o dau moi buoc (2026-12-24): em mo buoc ra la biet ngay can lam gi, lam den dau
+  // thi xong, dang o buoc may — truoc day dieu kien xong chi nam o thanh duoi, tren dien thoai bi an.
+  var NV_XONG_KHI = {
+    warmup: 'làm hết các câu khởi động (sai không sao)',
+    vocab: 'học hết các chặng từ — mỗi chặng xem thẻ rồi đố nhanh',
+    dialog: 'nghe ít nhất một nửa số đoạn và làm câu hỏi của 1 đoạn',
+    grammar: 'xem ví dụ và làm phần luyện của các điểm ngữ pháp',
+    speak: 'nói xong 3 câu (chạm 🎙️ rồi nói to)',
+    writing: 'nộp 1 bài viết để được chấm và sửa lỗi',
+    retell: 'ghi âm kể lại bài 1 lần',
+    final: 'làm hết đề, đúng từ 70% là qua bài'
+  };
+  function nvXongKhi(lesson, step) {
+    if (step.key === 'game') {
+      var g = gameStepStatus(lesson);
+      return 'làm ít nhất ' + g.can + ' dạng bài' + (g.canSgk ? ' (có Bài tập SGK)' : '') + ', tổng đúng từ 70%';
+    }
+    return NV_XONG_KHI[step.key] || 'làm hết phần này';
+  }
+  function boNhiemVu() { $all('.nv-buoc').forEach(function (x) { x.remove(); }); }
+  function veNhiemVu(step, hien, done, sec) {
+    if (!sec || !pathState) return;
+    var the = sec.querySelector(':scope > .nv-buoc');
+    $all('.nv-buoc').forEach(function (x) { if (x !== the) x.remove(); });
+    if (!the) {
+      the = document.createElement('div');
+      the.className = 'nv-buoc';
+      the.setAttribute('role', 'note');
+      var dau = sec.querySelector(':scope > .vp-header');
+      if (dau) dau.insertAdjacentElement('afterend', the); else sec.insertBefore(the, sec.firstChild);
+    }
+    var lesson = pathState.lesson, i = hien.indexOf(step), lai = pathStepRetry(lesson, step);
+    the.classList.toggle('is-xong', !!done);
+    the.innerHTML =
+      '<div class="nv-dong1"><span class="nv-so">Bước ' + (i + 1) + '/' + hien.length + '</span>' +
+        '<span class="nv-cham" aria-hidden="true">' + hien.map(function (s) {
+          return '<i class="' + (pathStepDone(lesson, s) ? 'is-done' : '') + (s === step ? ' is-here' : '') + '"></i>';
+        }).join('') + '</span>' +
+        (step.min ? '<span class="nv-phut">~' + step.min + ' phút</span>' : '') + '</div>' +
+      '<p class="nv-viec"><b>Việc cần làm:</b> ' + lbEsc(String(step.desc || '').replace(/\s*[—,]\s*(làm ít nhất|đúng từ).*$/, '')) + '</p>' +
+      (done
+        ? '<p class="nv-xong">✓ Em đã xong bước này — bấm <b>Tiếp tục</b> ở dưới để sang bước sau.</p>'
+        : '<p class="nv-khi"><b>Xong bước khi:</b> ' + lbEsc(lai || nvXongKhi(lesson, step)) + '</p>');
+  }
+
   // Thanh duoi man hinh: "Buoc 3/7 · Hoi thoai" + nut "Tiep tuc →"
   function updatePathBar() {
     var bar = $('#pathBar');
     if (!bar) return;
-    if (!pathState) { bar.hidden = true; document.body.classList.remove('has-path-bar'); return; }
+    if (!pathState) { bar.hidden = true; document.body.classList.remove('has-path-bar'); boNhiemVu(); return; }
     var ps = pathStepsOf(pathState.lesson);
     var step = ps[pathState.idx];
     var sec = document.getElementById(step.section);
-    if (!sec || sec.hidden) { bar.hidden = true; document.body.classList.remove('has-path-bar'); return; }
+    if (!sec || sec.hidden) { bar.hidden = true; document.body.classList.remove('has-path-bar'); boNhiemVu(); return; }
     var done = pathStepDone(pathState.lesson, step);
     // Em VUA lam xong buoc nay (luc mo ra chua xong) -> khach thi moi tao tai khoan
     var khoaBuoc = pathState.lesson.fullPageUrl + '|' + step.key;
@@ -3639,8 +3690,8 @@
     bar.classList.toggle('chua-xong', !done); // dang lam do: thanh thu nho, khong tranh cho voi nut cua bai
     bar.innerHTML =
       '<div class="pb-info">' +
-        '<span class="pb-step"><span class="pb-dem">Bước ' + (pathState.idx + 1) + '/' + ps.length + ' · </span>' + step.title + (done ? ' <em>✓ đã xong</em>' : '') + '</span>' +
-        '<span class="pb-track">' + ps.map(function (s) {
+        '<span class="pb-step"><span class="pb-dem">Bước ' + (hien.indexOf(step) + 1) + '/' + hien.length + ' · </span>' + step.title + (done ? ' <em>✓ đã xong</em>' : '') + '</span>' +
+        '<span class="pb-track">' + hien.map(function (s) {
           return '<i class="' + (pathStepDone(pathState.lesson, s) ? 'is-done' : '') + (s === step ? ' is-here' : '') + '"></i>';
         }).join('') + '</span>' +
         (done ? '' : '<span class="pb-hint">' + (pathStepRetry(pathState.lesson, step) ||
@@ -3650,11 +3701,12 @@
         (window.HoiCo ? '<button type="button" class="pb-hoi" id="pbHoi" aria-label="Hỏi cô về bước này"><svg viewBox="0 0 24 24" aria-hidden="true" class="hc-ic"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.4"/><path d="M12 16.5h.01"/></svg><span class="pb-long">Hỏi cô</span></button>' : '') +
         '<button type="button" class="pb-map" id="pbMap">Lộ trình</button>' +
         '<button type="button" class="pb-next" id="pbNext">' + (next
-          ? '<span class="pb-long">Tiếp tục: ' + next.title + ' →</span><span class="pb-short">' + (done ? 'Tiếp tục →' : 'Bỏ qua') + '</span>'
+          ? '<span class="pb-long">Tiếp tục: ' + next.title + ' →</span><span class="pb-short">' + (done ? 'Tiếp tục →' : 'Để sau ›') + '</span>'
           : 'Xem kết quả →') + '</button>' +
       '</div>';
     bar.hidden = false;
     document.body.classList.add('has-path-bar');
+    veNhiemVu(step, hien, done, sec);
     $('#pbNext').addEventListener('click', function () {
       var st = pathState;
       if (!st) return;
@@ -3856,6 +3908,8 @@
   function fqBuild(data, gramItems, cuItems) {
     var cu = (cuItems || []).slice(0, 3); // cau "Ôn bài cũ" (ôn xoáy ốc) — luôn giữ trong đề
     var vocab = (data.vocabData || []).filter(function (v) { return v.zh && v.vn; });
+    // Do dai de theo co bai (2026-12-24): bai 13 tu khong can 30 cau / 12 phut — bai nho 20 cau, vua 25, lon 30
+    var toiDa = vocab.length <= 16 ? Math.min(FQ_TOI_DA, 20) : vocab.length <= 26 ? Math.min(FQ_TOI_DA, 25) : FQ_TOI_DA;
     var tuTheoZh = {};
     vocab.forEach(function (v) { if (!tuTheoZh[v.zh]) tuTheoZh[v.zh] = v; });
     var nhom = [];
@@ -3894,7 +3948,8 @@
     var docHieu = [];
     (data.dialogData || []).forEach(function (sc) { (sc.preQuiz || []).forEach(function (q) { if (q.opts && typeof q.ans === 'number') docHieu.push(q); }); });
     nhom.push(shuffle(docHieu).slice(0, 4).map(function (q) {
-      return { kind: 'Đọc hiểu', prompt: '<div class="fq-q hanzi">' + q.q + '</div>', opts: q.opts.slice(), ans: q.ans, zhOpts: true,
+      var soCap = /^(hsk1|hsk1v3|hsk2|hsk2v3|yct)$/.test(currentHubLevelId || '');
+      return { kind: 'Đọc hiểu', prompt: '<div class="fq-q hanzi">' + q.q + '</div>' + (soCap && q.vn ? '<div class="fq-q-note">' + rsEsc(q.vn) + '</div>' : ''), opts: q.opts.slice(), ans: q.ans, zhOpts: true,
         qText: q.q, exp: giaiThichCua(q) };
     }));
 
@@ -3927,7 +3982,7 @@
 
     var khac = nhom.reduce(function (n, g) { return n + g.length; }, 0) + cu.length;
     // Tu vung lap phan con lai (it nhat 6, toi da 16 tu), nua Trung -> Viet, nua Viet -> Trung
-    var soTu = Math.min(vocab.length, 16, Math.max(6, FQ_TOI_DA - goTay.length - khac));
+    var soTu = Math.min(vocab.length, 16, Math.max(6, toiDa - goTay.length - khac));
     // Pinyin giam dan: kiem tra cuoi bai chi cho xem pinyin o 5 bai dau HSK1/YCT — cac bai sau doc mat chu, tra loi xong moi hien
     var lv = currentHubLevelId, ls = currentHubLesson;
     var anPy = !(/^(hsk1|hsk1v3|yct)$/.test(lv || '') && ls && Number(ls.number) <= 5);
@@ -3943,7 +3998,7 @@
     });
     var items = tv.concat.apply(tv, nhom);
     // Giu tong do dai nhu cu (~30 cau): phan trac nghiem nhuong cho cac cau tu go va cau on bai cu
-    var chinh = shuffle(items).slice(0, Math.max(FQ_TOI_DA - goTay.length - cu.length, 10));
+    var chinh = shuffle(items).slice(0, Math.max(toiDa - goTay.length - cu.length, 10));
     cu.forEach(function (c) { chinh.splice(Math.floor(Math.random() * (chinh.length + 1)), 0, c); });
     return chinh.concat(goTay);
   }
@@ -5969,8 +6024,12 @@
         h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0;
         var j = h % (i + 1), t = thuTu[i]; thuTu[i] = thuTu[j]; thuTu[j] = t;
       }
-      var cu = q[opts].slice();
-      q[opts] = thuTu.map(function (k) { return cu[k]; });
+      // mang song song (pinyin / nghia cua tung phuong an) xao cung thu tu
+      [opts, opts + 'Py', opts + 'Vn'].forEach(function (ten) {
+        if (!Array.isArray(q[ten]) || q[ten].length !== thuTu.length) return;
+        var cu = q[ten].slice();
+        q[ten] = thuTu.map(function (k) { return cu[k]; });
+      });
       q[ans] = thuTu.indexOf(q[ans]);
     }
     (data.errorFixData || []).forEach(function (q) { dao(q, 'opts', 'ans', q.wrong || ''); });
@@ -10173,12 +10232,25 @@
     // Dieu kien qua buoc Luyen tap + ket qua tot nhat tung dang
     var gs = currentHubLesson ? gameStepStatus(currentHubLesson) : null;
     var gRaw = currentHubLesson ? (getLessonScores(currentHubLesson).game || {}) : {};
-    var rule = !gs ? '' : gs.done
+    // Chua lam dang nao: dieu kien da nam o the 'Viec can lam' dau buoc — khong nhac lai
+    var rule = !gs || (!gs.done && !gs.tried && pathState) ? '' : gs.done
       ? '<p class="gp-rule is-done">✓ Đã qua bước Luyện tập (' + gs.loai + ' dạng bài · đúng ' + gs.pct + '%).</p>'
       : '<p class="gp-rule">Chỉ cần làm <b>' + gs.can + ' dạng bài</b>' +
           (gs.canSgk ? ', trong đó <b>bắt buộc có Bài tập SGK</b>' + (gs.daSgk ? ' (✓ đã làm)' : '') : '') + ', đúng từ <b>70%</b> là xong bước này.' +
           (gs.tried ? ' Hiện tại: ' + gs.loai + ' dạng · đúng ' + gs.pct + '%.' : '') + '</p>';
-    wrap.innerHTML = rule + '<div class="game-picker-grid">' + types.map(function (type) {
+    // Goi y lam tiep (2026-12-24): khong bat em tu chon trong 5–6 dang — dan lan luot, Bai tap SGK truoc
+    var diemDang = function (t) { var r = gRaw[t]; if (!r || !(r.total > 0)) return null; var b = (Number(r.correct) || 0) / r.total; if (r.bt > 0) b = Math.max(b, (Number(r.bc) || 0) / r.bt); return b; };
+    var coNd = types.filter(function (t) { return t === 'onxoay' ? oxTongCau(gpGameData.onxoay) > 0 : (gpGameData && gpGameData[t] || []).length; });
+    var thuTu = coNd.filter(function (t) { return t === 'sgk'; }).concat(coNd.filter(function (t) { return t !== 'sgk' && t !== 'onxoay'; }));
+    var goiY = thuTu.filter(function (t) { return diemDang(t) === null; })[0] || thuTu.filter(function (t) { return diemDang(t) < 0.7; })[0] || null;
+    var daLam = thuTu.filter(function (t) { return diemDang(t) !== null; }).length;
+    var gyDef = goiY ? (goiY === 'errfix' ? errfixDef() : GAME_TYPE_DEFS[goiY]) : null;
+    var nutGoiY = gyDef && !(gs && gs.done) ? '<button type="button" class="gp-goiy" data-game-type="' + goiY + '">' +
+        '<span class="gp-goiy-ic">' + uiIcon(goiY) + '</span>' +
+        '<span class="gp-goiy-chu"><small>' + (daLam ? 'Làm tiếp — dạng ' + (daLam + 1) : 'Bắt đầu từ đây') + '</small><b>' + gyDef.label + '</b></span>' +
+        '<span class="gp-goiy-go" aria-hidden="true">▶</span></button>' +
+        '<p class="gp-hoac">Hoặc tự chọn dạng khác:</p>' : '';
+    wrap.innerHTML = rule + nutGoiY + '<div class="game-picker-grid">' + types.map(function (type) {
       var def = type === 'errfix' ? errfixDef() : GAME_TYPE_DEFS[type];
       var count = (gpGameData && gpGameData[type] || []).length;
       if (type === 'onxoay') count = Math.min(OX_SO_CAU, oxTongCau(gpGameData.onxoay));
@@ -10205,7 +10277,7 @@
       '</button>';
     }).join('') + '</div>';
 
-    $all('.game-picker-card[data-game-type]', wrap).forEach(function (card) {
+    $all('.game-picker-card[data-game-type], .gp-goiy[data-game-type]', wrap).forEach(function (card) {
       card.addEventListener('click', function () {
         gpMode = card.getAttribute('data-game-type');
         rsSet('game:mode', gpMode);
@@ -14124,6 +14196,7 @@
     var buoc = (/[?&]buoc=([\w-]{1,20})(?:&|$)/.exec(location.search || '') || [])[1] || '';
     var goi = (/[?&]goi=([\w-]{1,60})(?:&|$)/.exec(location.search || '') || [])[1] || ''; // doc truoc khi xoa ?… khoi dia chi
     var mo = (/[?&]mo=([\w-]{1,20})(?:&|$)/.exec(location.search || '') || [])[1] || ''; // &mo=workbook… (trang /khoa-hoc)
+    var dang = (/[?&]dang=([\w-]{1,20})(?:&|$)/.exec(location.search || '') || [])[1] || ''; // &buoc=game&dang=sgk: mo thang 1 dang luyen tap
     try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* ignore */ }
     // /?hoc=tiep (nut "Học kiếm sao" o nong trai): may tu chon bai — bai dang hoc chua xong thi hoc tiep bai do,
     // bai da luyen du thi len bai sau. &goi=<bai> = bai gan nhat may chu biet (may moi chua co lich su hoc).
@@ -14155,7 +14228,10 @@
         var ps = pathStepsOf(info.lesson), idx = -1;
         ps.forEach(function (s, i) { if (s.key === buoc) idx = i; });
         if (idx < 0 && /^\d+$/.test(buoc)) idx = Number(buoc) - 1;
-        if (idx >= 0 && idx < ps.length) openPathStep(info.levelId, info.lesson, idx);
+        if (idx >= 0 && idx < ps.length) {
+          if (dang && ps[idx].key === 'game') rsSet('game:mode', dang); // showGamePractice mo luon dang nay neu bai co
+          openPathStep(info.levelId, info.lesson, idx);
+        }
       });
     }
     if (!currentUserId()) setTimeout(function () { showToast('Nhớ đăng nhập để bài học được lưu vào tài khoản của em nhé!'); }, 900);

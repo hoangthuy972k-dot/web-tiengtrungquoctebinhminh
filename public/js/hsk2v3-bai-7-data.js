@@ -1440,8 +1440,8 @@ var dialogData = [
   {
     scene: '在教室 · Trong lớp học (Annie và Trần Thiên Trung trò chuyện)',
     preQuiz: [
-      { q: '安妮是什么时候回来的？', opts: ['昨天早上', '昨天上午', '昨天下午'], ans: 2 },
-      { q: '安妮想跟陈天中去做什么？', opts: ['去教室', '打篮球', '去北京'], ans: 1 }
+      { q: '安妮是什么时候回来的？', opts: ['昨天早上', '昨天上午', '昨天下午'], ans: 2, py: 'Ānní shì shénme shíhou huílai de?', vn: 'Annie về lúc nào?', optsPy: ['Zuótiān zǎoshang', 'Zuótiān shàngwǔ', 'Zuótiān xiàwǔ'], optsVn: ['sáng sớm hôm qua', 'sáng hôm qua', 'chiều hôm qua'] },
+      { q: '安妮想跟陈天中去做什么？', opts: ['去教室', '打篮球', '去北京'], ans: 1, py: 'Ānní xiǎng gēn Chén Tiānzhōng qù zuò shénme?', vn: 'Annie muốn cùng Trần Thiên Trung đi làm gì?', optsPy: ['Qù jiàoshì', 'Dǎ lánqiú', 'Qù Běijīng'], optsVn: ['đến lớp học', 'chơi bóng rổ', 'đi Bắc Kinh'] }
     ],
     lines: [
       { sp: 0, zh: '安妮，你是什么时候从北京回来的？', py: 'Ānnī, nǐ shì shénme shíhou cóng Běijīng huílái de?', vn: 'Annie, bạn từ Bắc Kinh về khi nào vậy?' },
@@ -1454,8 +1454,8 @@ var dialogData = [
   {
     scene: '在校园 · Trong khuôn viên trường (vừa đi vừa trò chuyện)',
     preQuiz: [
-      { q: '星期天陈天中做什么？', opts: ['学中文', '踢足球', '打篮球'], ans: 1 },
-      { q: '星期天陈天中跟谁去玩？', opts: ['李文', '同学们', '朋友们'], ans: 2 }
+      { q: '星期天陈天中做什么？', opts: ['学中文', '踢足球', '打篮球'], ans: 1, py: 'Xīngqītiān Chén Tiānzhōng zuò shénme?', vn: 'Chủ nhật Trần Thiên Trung làm gì?', optsPy: ['Xué Zhōngwén', 'Tī zúqiú', 'Dǎ lánqiú'], optsVn: ['học tiếng Trung', 'đá bóng', 'chơi bóng rổ'] },
+      { q: '星期天陈天中跟谁去玩？', opts: ['李文', '同学们', '朋友们'], ans: 2, py: 'Xīngqītiān Chén Tiānzhōng gēn shéi qù wán?', vn: 'Chủ nhật Trần Thiên Trung đi chơi với ai?', optsPy: ['Lǐ Wén', 'Tóngxuémen', 'Péngyoumen'], optsVn: ['Lý Văn', 'các bạn cùng lớp', 'bạn bè'] }
     ],
     lines: [
       { sp: 1, zh: '天中，你是不是很喜欢打篮球？', py: 'Tiānzhōng, nǐ shì bu shì hěn xǐhuan dǎ lánqiú?', vn: 'Thiên Trung, có phải bạn rất thích chơi bóng rổ không?' },
@@ -1469,8 +1469,8 @@ var dialogData = [
   {
     scene: '在校园 · Trong khuôn viên trường (nói về các môn thể thao)',
     preQuiz: [
-      { q: '安妮打篮球打得怎么样？', opts: ['很好', '不好', '还可以'], ans: 2 },
-      { q: '安妮喜欢做什么？', opts: ['游泳', '跑步', '踢球'], ans: 0 }
+      { q: '安妮打篮球打得怎么样？', opts: ['很好', '不好', '还可以'], ans: 2, py: 'Ānní dǎ lánqiú dǎ de zěnmeyàng?', vn: 'Annie chơi bóng rổ thế nào?', optsPy: ['Hěn hǎo', 'Bù hǎo', 'Hái kěyǐ'], optsVn: ['rất giỏi', 'không giỏi', 'cũng được'] },
+      { q: '安妮喜欢做什么？', opts: ['游泳', '跑步', '踢球'], ans: 0, py: 'Ānní xǐhuan zuò shénme?', vn: 'Annie thích làm gì?', optsPy: ['Yóuyǒng', 'Pǎobù', 'Tī qiú'], optsVn: ['bơi', 'chạy bộ', 'đá bóng'] }
     ],
     lines: [
       { sp: 0, zh: '你篮球打得怎么样？', py: 'Nǐ lánqiú dǎ de zěnmeyàng?', vn: 'Bạn chơi bóng rổ thế nào?' },
@@ -1484,8 +1484,8 @@ var dialogData = [
   {
     scene: '在房间 · Trong phòng (Trần Thiên Trung viết nhật ký)',
     preQuiz: [
-      { q: '陈天中非常喜欢运动，对吗？', opts: ['对', '不对', '没说'], ans: 0 },
-      { q: '陈天中一有时间就做什么？', opts: ['运动', '休息', '跟爸爸出去'], ans: 0 }
+      { q: '陈天中非常喜欢运动，对吗？', opts: ['对', '不对', '没说'], ans: 0, py: 'Chén Tiānzhōng fēicháng xǐhuan yùndòng, duì ma?', vn: 'Trần Thiên Trung rất thích thể thao, đúng không?', optsPy: ['Duì', 'Bú duì', 'Méi shuō'], optsVn: ['đúng', 'không đúng', 'không nói'] },
+      { q: '陈天中一有时间就做什么？', opts: ['运动', '休息', '跟爸爸出去'], ans: 0, py: 'Chén Tiānzhōng yì yǒu shíjiān jiù zuò shénme?', vn: 'Hễ có thời gian là Trần Thiên Trung làm gì?', optsPy: ['Yùndòng', 'Xiūxi', 'Gēn bàba chūqu'], optsVn: ['chơi thể thao', 'nghỉ ngơi', 'đi chơi với bố'] }
     ],
     lines: [
       { sp: 0, zh: '我的爱好是运动。从上小学开始，我每天都跟爸爸去运动。', py: 'Wǒ de àihào shì yùndòng. Cóng shàng xiǎoxué kāishǐ, wǒ měi tiān dōu gēn bàba qù yùndòng.', vn: 'Sở thích của tôi là thể thao. Bắt đầu từ khi học tiểu học, ngày nào tôi cũng tập thể thao cùng bố.' },

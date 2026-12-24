@@ -785,8 +785,8 @@ const wuData = [
 var dialogData = [
   {scene:'议看电影 · Rủ nhau xem phim',
    preQuiz:[
-     {q:'女的看过那个电影吗？',opts:['看过','没看过','忘了'],ans:0},
-     {q:'除了他们俩，还有谁想一起去看？',opts:['女的的女朋友','男的的女朋友','没有别人'],ans:1},
+     {q:'女的看过那个电影吗？',opts:['看过','没看过','忘了'],ans:0,py:'Nǚ de kànguo nàge diànyǐng ma?',vn:'Người nữ đã xem bộ phim đó chưa?',optsPy:['Kàn guò','Méi kànguo','Wàng le'],optsVn:['xem rồi','chưa xem','quên rồi']},
+     {q:'除了他们俩，还有谁想一起去看？',opts:['女的的女朋友','男的的女朋友','没有别人'],ans:1,py:'Chúle tāmen liǎ, hái yǒu shéi xiǎng yìqǐ qù kàn?',vn:'Ngoài hai người họ, còn ai muốn đi xem cùng?',optsPy:['Nǚ de de nǚpéngyou','Nán de de nǚpéngyou','Méiyǒu biérén'],optsVn:['bạn gái của người nữ','bạn gái của người nam','không còn ai khác']},
    ],
    lines:[
      {sp:0,zh:'你看过那个电影吗？',py:'Nǐ kànguo nàge diànyǐng ma?',vn:'Bạn đã từng xem bộ phim đó chưa?'},
@@ -796,9 +796,9 @@ var dialogData = [
    ]},
   {scene:'谈论中国旅行 · Nói về chuyến đi Trung Quốc',
    preQuiz:[
-     {q:'女的去过中国吗？',opts:['去过一次','没去过','去过很多次'],ans:0},
-     {q:'女的去过北京吗？',opts:['去过','还没去过','不知道'],ans:1},
-     {q:'男的建议她怎么做？',opts:['一定要去北京看看','不用去北京','等以后再说'],ans:0},
+     {q:'女的去过中国吗？',opts:['去过一次','没去过','去过很多次'],ans:0,py:'Nǚ de qùguo Zhōngguó ma?',vn:'Người nữ đã đến Trung Quốc chưa?',optsPy:['Qù guò yí cì','Méi qùguo','Qù guò hěn duō cì'],optsVn:['đến 1 lần rồi','chưa đến','đến nhiều lần rồi']},
+     {q:'女的去过北京吗？',opts:['去过','还没去过','不知道'],ans:1,py:'Nǚ de qùguo Běijīng ma?',vn:'Người nữ đã đến Bắc Kinh chưa?',optsPy:['Qù guò','Hái méi qùguo','Bù zhīdao'],optsVn:['đến rồi','vẫn chưa đến','không biết']},
+     {q:'男的建议她怎么做？',opts:['一定要去北京看看','不用去北京','等以后再说'],ans:0,py:'Nán de jiànyì tā zěnme zuò?',vn:'Người nam khuyên cô ấy làm gì?',optsPy:['Yídìng yào qù Běijīng kànkan','Búyòng qù Běijīng','Děng yǐhòu zàishuō'],optsVn:['nhất định phải đi Bắc Kinh xem','không cần đi Bắc Kinh','để sau hẵng tính']},
    ],
    lines:[
      {sp:0,zh:'听说你去过中国，还想再去吗？',py:'Tīngshuō nǐ qùguo Zhōngguó, hái xiǎng zài qù ma?',vn:'Nghe nói bạn đã từng đến Trung Quốc, vẫn muốn đi nữa không?'},
@@ -808,8 +808,8 @@ var dialogData = [
    ]},
   {scene:'周末计划 · Kế hoạch cuối tuần',
    preQuiz:[
-     {q:'女的周末想做什么？',opts:['去公园玩儿','在家休息','去上班'],ans:0},
-     {q:'男的会一起去吗？',opts:['会一起去','不去，还有事','也想去但没空'],ans:1},
+     {q:'女的周末想做什么？',opts:['去公园玩儿','在家休息','去上班'],ans:0,py:'Nǚ de zhōumò xiǎng zuò shénme?',vn:'Cuối tuần người nữ muốn làm gì?',optsPy:['Qù gōngyuán wánr','Zài jiā xiūxi','Qù shàngbān'],optsVn:['đi chơi công viên','ở nhà nghỉ ngơi','đi làm']},
+     {q:'男的会一起去吗？',opts:['会一起去','不去，还有事','也想去但没空'],ans:1,py:'Nán de huì yìqǐ qù ma?',vn:'Người nam có đi cùng không?',optsPy:['Huì yìqǐ qù','Bú qù, hái yǒu shì','Yě xiǎng qù dàn méi kòng'],optsVn:['có đi cùng','không đi, còn có việc','cũng muốn đi nhưng không rảnh']},
    ],
    lines:[
      {sp:0,zh:'周末你想做什么？',py:'Zhōumò nǐ xiǎng zuò shénme?',vn:'Cuối tuần bạn muốn làm gì?'},
@@ -819,8 +819,8 @@ var dialogData = [
    ]},
   {scene:'学中文经验 · Kinh nghiệm học tiếng Trung',
    preQuiz:[
-     {q:'女的学了大概多长时间的汉语？',opts:['十个小时','一百个小时','一千个小时'],ans:1},
-     {q:'男的觉得汉字怎么样？',opts:['难，但很喜欢写','简单','不喜欢'],ans:0},
+     {q:'女的学了大概多长时间的汉语？',opts:['十个小时','一百个小时','一千个小时'],ans:1,py:'Nǚ de xué le dàgài duō cháng shíjiān de Hànyǔ?',vn:'Người nữ đã học tiếng Trung khoảng bao lâu?',optsPy:['Shí gè xiǎoshí','Yìbǎi gè xiǎoshí','Yìqiān gè xiǎoshí'],optsVn:['10 tiếng','100 tiếng','1000 tiếng']},
+     {q:'男的觉得汉字怎么样？',opts:['难，但很喜欢写','简单','不喜欢'],ans:0,py:'Nán de juéde hànzì zěnmeyàng?',vn:'Người nam thấy chữ Hán thế nào?',optsPy:['Nán, dàn hěn xǐhuan xiě','Jiǎndān','Bù xǐhuan'],optsVn:['khó, nhưng rất thích viết','dễ','không thích']},
    ],
    lines:[
      {sp:0,zh:'你学了几年汉语了？',py:'Nǐ xuéle jǐ nián Hànyǔ le?',vn:'Bạn đã học tiếng Trung được mấy năm rồi?'},

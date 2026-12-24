@@ -810,8 +810,8 @@ const wuData = [
 var dialogData = [
   {scene:'谈论新年 · Nói về năm mới',
    preQuiz:[
-     {q:'女的新年打算做什么？',opts:['回家过年','去旅游','在家休息'],ans:0},
-     {q:'火车站人多吗？',opts:['人很多','人不多','不知道'],ans:0},
+     {q:'女的新年打算做什么？',opts:['回家过年','去旅游','在家休息'],ans:0,py:'Nǚ de xīnnián dǎsuàn zuò shénme?',vn:'Năm mới người nữ định làm gì?',optsPy:['Huíjiā guònián','Qù lǚyóu','Zài jiā xiūxi'],optsVn:['về nhà ăn Tết','đi du lịch','ở nhà nghỉ ngơi']},
+     {q:'火车站人多吗？',opts:['人很多','人不多','不知道'],ans:0,py:'Huǒchēzhàn rén duō ma?',vn:'Ga tàu có đông người không?',optsPy:['Rén hěn duō','Rén bù duō','Bù zhīdao'],optsVn:['rất đông','không đông','không biết']},
    ],
    lines:[
      {sp:0,zh:'新年就要到了，你有什么计划？',py:'Xīnnián jiùyào dào le, nǐ yǒu shénme jìhuà?',vn:'Năm mới sắp đến rồi, bạn có kế hoạch gì không?'},
@@ -821,8 +821,8 @@ var dialogData = [
    ]},
   {scene:'谈论天气 · Nói về sự thay đổi thời tiết',
    preQuiz:[
-     {q:'今天天气怎么样？',opts:['阴，比昨天更冷','晴，很暖和','下雨'],ans:0},
-     {q:'天气预报说明天会怎么样？',opts:['下雪','下雨','晴天'],ans:0},
+     {q:'今天天气怎么样？',opts:['阴，比昨天更冷','晴，很暖和','下雨'],ans:0,py:'Jīntiān tiānqì zěnmeyàng?',vn:'Thời tiết hôm nay thế nào?',optsPy:['Yīn, bǐ zuótiān gèng lěng','Qíng, hěn nuǎnhuo','Xiàyǔ'],optsVn:['âm u, lạnh hơn hôm qua','nắng, rất ấm','trời mưa']},
+     {q:'天气预报说明天会怎么样？',opts:['下雪','下雨','晴天'],ans:0,py:'Tiānqì yùbào shuō míngtiān huì zěnmeyàng?',vn:'Dự báo thời tiết nói ngày mai thế nào?',optsPy:['Xià xuě','Xiàyǔ','Qíngtiān'],optsVn:['có tuyết','có mưa','trời nắng']},
    ],
    lines:[
      {sp:0,zh:'今天天气怎么样？',py:'Jīntiān tiānqì zěnmeyàng?',vn:'Hôm nay thời tiết thế nào?'},
@@ -832,9 +832,9 @@ var dialogData = [
    ]},
   {scene:'妹妹的事情 · Chuyện của em gái',
    preQuiz:[
-     {q:'妹妹去哪儿了？',opts:['去火车站接朋友','去买东西','去上班'],ans:0},
-     {q:'妹妹怎么去的？',opts:['坐公共汽车','走路','骑自行车'],ans:0},
-     {q:'妹妹快回来了吗？',opts:['快回来了','还早','不回来了'],ans:0},
+     {q:'妹妹去哪儿了？',opts:['去火车站接朋友','去买东西','去上班'],ans:0,py:'Mèimei qù nǎr le?',vn:'Em gái đi đâu rồi?',optsPy:['Qù huǒchēzhàn jiē péngyou','Qù mǎi dōngxi','Qù shàngbān'],optsVn:['ra ga tàu đón bạn','đi mua đồ','đi làm']},
+     {q:'妹妹怎么去的？',opts:['坐公共汽车','走路','骑自行车'],ans:0,py:'Mèimei zěnme qù de?',vn:'Em gái đi bằng gì?',optsPy:['Zuò gōnggòng qìchē','Zǒulù','Qí zìxíngchē'],optsVn:['đi xe buýt','đi bộ','đi xe đạp']},
+     {q:'妹妹快回来了吗？',opts:['快回来了','还早','不回来了'],ans:0,py:'Mèimei kuài huílai le ma?',vn:'Em gái sắp về chưa?',optsPy:['Kuài huílai le','Hái zǎo','Bù huílai le'],optsVn:['sắp về rồi','còn sớm','không về nữa']},
    ],
    lines:[
      {sp:0,zh:'你妹妹呢？',py:'Nǐ mèimei ne?',vn:'Em gái bạn đâu rồi?'},
@@ -844,8 +844,8 @@ var dialogData = [
    ]},
   {scene:'准备过年 · Chuẩn bị đón năm mới',
    preQuiz:[
-     {q:'女的新年准备得怎么样了？',opts:['差不多了，衣服买好了','还没开始','都准备好了'],ans:0},
-     {q:'男的觉得今年和去年比怎么样？',opts:['今年更热闹','去年更热闹','差不多'],ans:0},
+     {q:'女的新年准备得怎么样了？',opts:['差不多了，衣服买好了','还没开始','都准备好了'],ans:0,py:'Nǚ de xīnnián zhǔnbèi de zěnmeyàng le?',vn:'Người nữ chuẩn bị đón năm mới đến đâu rồi?',optsPy:['Chàbuduō le, yīfu mǎihǎo le','Hái méi kāishǐ','Dōu zhǔnbèi hǎo le'],optsVn:['gần xong, mua quần áo rồi','chưa bắt đầu','chuẩn bị xong hết rồi']},
+     {q:'男的觉得今年和去年比怎么样？',opts:['今年更热闹','去年更热闹','差不多'],ans:0,py:'Nán de juéde jīnnián hé qùnián bǐ zěnmeyàng?',vn:'Người nam thấy năm nay so với năm ngoái thế nào?',optsPy:['Jīnnián gèng rènao','Qùnián gèng rènao','Chàbuduō'],optsVn:['năm nay vui hơn','năm ngoái vui hơn','gần như nhau']},
    ],
    lines:[
      {sp:0,zh:'新年快到了，你准备好了吗？',py:'Xīnnián kuài dào le, nǐ zhǔnbèi hǎo le ma?',vn:'Năm mới sắp đến rồi, bạn chuẩn bị xong chưa?'},

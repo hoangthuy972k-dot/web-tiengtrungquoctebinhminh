@@ -1090,8 +1090,8 @@ const wuData = [
 var dialogData = [
   {scene:'在办公室 · Tìm người trong văn phòng',
    preQuiz:[
-     {q:'张先生在办公室吗？',opts:['在','不在，出去了','生病请假'],ans:1},
-     {q:'什么时候可以再来？',opts:['明天','下午','晚上'],ans:1},
+     {q:'张先生在办公室吗？',opts:['在','不在，出去了','生病请假'],ans:1,py:'Zhāng xiānsheng zài bàngōngshì ma?',vn:'Ông Trương có ở văn phòng không?',optsPy:['Zài','Bú zài, chūqu le','Shēngbìng qǐngjià'],optsVn:['có','không, ra ngoài rồi','ốm, xin nghỉ']},
+     {q:'什么时候可以再来？',opts:['明天','下午','晚上'],ans:1,py:'Shénme shíhou kěyǐ zài lái?',vn:'Khi nào có thể quay lại?',optsPy:['Míngtiān','Xiàwǔ','Wǎnshang'],optsVn:['ngày mai','buổi chiều','buổi tối']},
    ],
    lines:[
      {sp:0,zh:'门开着呢，请进。',py:'Mén kāizhe ne, qǐng jìn.',vn:'Cửa đang mở đấy, mời vào.'},
@@ -1101,9 +1101,9 @@ var dialogData = [
    ]},
   {scene:'在办公室 · Hỏi thăm về đồng nghiệp',
    preQuiz:[
-     {q:'那个正在说话的女孩子姓什么？',opts:['杨','王','李'],ans:0},
-     {q:'女的怎么认识杨笑笑的？',opts:['她姐姐是女的的同学','自己是同学','是邻居'],ans:0},
-     {q:'男的认识拿铅笔的那个人吗？',opts:['认识','不认识','不确定'],ans:1},
+     {q:'那个正在说话的女孩子姓什么？',opts:['杨','王','李'],ans:0,py:'Nàge zhèngzài shuōhuà de nǚháizi xìng shénme?',vn:'Cô gái đang nói chuyện kia họ gì?',optsPy:['Yáng','Wáng','Lǐ'],optsVn:['Dương','Vương','Lý']},
+     {q:'女的怎么认识杨笑笑的？',opts:['她姐姐是女的的同学','自己是同学','是邻居'],ans:0,py:'Nǚ de zěnme rènshi Yáng Xiàoxiao de?',vn:'Người nữ quen Dương Tiếu Tiếu như thế nào?',optsPy:['Tā jiějie shì nǚ de de tóngxué','Zìjǐ shì tóngxué','Shì línjū'],optsVn:['chị gái cô ấy là bạn học của người nữ','hai người là bạn học','là hàng xóm']},
+     {q:'男的认识拿铅笔的那个人吗？',opts:['认识','不认识','不确定'],ans:1,py:'Nán de rènshi ná qiānbǐ de nàge rén ma?',vn:'Người nam có quen người đang cầm bút chì kia không?',optsPy:['Rènshi','Bú rènshi','Bú quèdìng'],optsVn:['quen','không quen','không chắc']},
    ],
    lines:[
      {sp:0,zh:'那个正在说话的女孩子是谁？',py:'Nàge zhèngzài shuōhuà de nǚháizi shì shéi?',vn:'Cô gái đang nói chuyện đằng kia là ai thế?'},
@@ -1113,8 +1113,8 @@ var dialogData = [
    ]},
   {scene:'在运动场 · Hỏi thăm chuyện tình cảm',
    preQuiz:[
-     {q:'男的的女朋友是什么样子的？',opts:['长着两个大眼睛，非常爱笑','很矮很瘦','戴眼镜'],ans:0},
-     {q:'那个女孩子以前的男朋友现在怎么样了？',opts:['已经是前男友','还在一起','不知道'],ans:0},
+     {q:'男的的女朋友是什么样子的？',opts:['长着两个大眼睛，非常爱笑','很矮很瘦','戴眼镜'],ans:0,py:'Nán de de nǚpéngyou shì shénme yàngzi de?',vn:'Bạn gái của người nam trông thế nào?',optsPy:['Zhǎngzhe liǎng gè dà yǎnjing, fēicháng ài xiào','Hěn ǎi hěn shòu','Dài yǎnjìng'],optsVn:['có đôi mắt to, rất hay cười','rất thấp và gầy','đeo kính']},
+     {q:'那个女孩子以前的男朋友现在怎么样了？',opts:['已经是前男友','还在一起','不知道'],ans:0,py:'Nàge nǚháizi yǐqián de nánpéngyou xiànzài zěnmeyàng le?',vn:'Bạn trai cũ của cô gái kia bây giờ thế nào rồi?',optsPy:['Yǐjīng shì qián nányǒu','Hái zài yìqǐ','Bù zhīdao'],optsVn:['đã là bạn trai cũ','vẫn đang ở bên nhau','không biết']},
    ],
    lines:[
      {sp:0,zh:'听说你有女朋友了？我认识她吗？',py:'Tīngshuō nǐ yǒu nǚpéngyou le? Wǒ rènshi tā ma?',vn:'Nghe nói bạn có bạn gái rồi à? Tớ có quen cô ấy không?'},
@@ -1124,8 +1124,8 @@ var dialogData = [
    ]},
   {scene:'在路上 · Hỏi đường',
    preQuiz:[
-     {q:'离新宾馆远吗？',opts:['不远，走路20分钟','很远，要坐车','就在旁边'],ans:0},
-     {q:'怎么走？',opts:['一直往前走，到路口往右走','往左走','坐公交车'],ans:0},
+     {q:'离新宾馆远吗？',opts:['不远，走路20分钟','很远，要坐车','就在旁边'],ans:0,py:'Lí xīn bīnguǎn yuǎn ma?',vn:'Đến khách sạn mới có xa không?',optsPy:['Bù yuǎn, zǒulù 20 fēnzhōng','Hěn yuǎn, yào zuòchē','Jiù zài pángbiān'],optsVn:['không xa, đi bộ 20 phút','rất xa, phải đi xe','ở ngay bên cạnh']},
+     {q:'怎么走？',opts:['一直往前走，到路口往右走','往左走','坐公交车'],ans:0,py:'Zěnme zǒu?',vn:'Đi thế nào?',optsPy:['Yìzhí wǎng qián zǒu, dào lùkǒu wǎng yòu zǒu','Wǎng zuǒ zǒu','Zuò gōngjiāochē'],optsVn:['cứ đi thẳng, đến ngã tư thì rẽ phải','rẽ trái','đi xe buýt']},
    ],
    lines:[
      {sp:0,zh:'请问这离新宾馆远吗？',py:'Qǐngwèn zhè lí xīn bīnguǎn yuǎn ma?',vn:'Xin hỏi ở đây cách khách sạn mới có xa không?'},

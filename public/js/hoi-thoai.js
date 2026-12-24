@@ -102,7 +102,9 @@
       var q = o.quiz[qi], zh = HAN.test(q.opts.join('')), dai = zh && Math.max.apply(null, q.opts.map(function (x) { return x.length; })) > 7;
       hop.innerHTML = '<div class="ht-the hth-hoi"><p class="ht-hoi">Nghe rồi chọn · câu ' + (qi + 1) + '/' + o.quiz.length + '</p>' +
         '<div class="hth-cauhoi' + (HAN.test(q.q) ? ' hanzi' : '') + '">' + q.q + '</div>' +
-        '<div class="ht-pa' + (dai || !zh ? ' la-vn' : q.opts.length === 3 ? (Math.max.apply(null, q.opts.map(function (x) { return x.length; })) < 5 ? ' hth-bat' : ' la-vn') : '') + '">' + q.opts.map(function (x) { return '<button type="button" class="ht-chon' + (zh ? ' hanzi' : '') + (dai ? ' is-dai' : '') + '">' + x + '</button>'; }).join('') + '</div></div>' +
+        // HSK 1–2: cau hoi co pinyin + nghia (nguoi moi chua doc duoc chu Han)
+        (q.py ? '<div class="hth-py">' + q.py + '</div>' : '') + (q.vn ? '<div class="hth-vn">' + q.vn + '</div>' : '') +
+        '<div class="ht-pa' + (dai || !zh ? ' la-vn' : q.opts.length === 3 ? (Math.max.apply(null, q.opts.map(function (x) { return x.length; })) < 5 ? ' hth-bat' : ' la-vn') : '') + '">' + q.opts.map(function (x, i) { return '<button type="button" class="ht-chon' + (zh ? ' hanzi' : '') + (dai ? ' is-dai' : '') + '">' + x + (q.optsPy && q.optsPy[i] ? '<small class="hth-opy">' + q.optsPy[i] + '</small>' : '') + '</button>'; }).join('') + '</div></div>' +
         '<div class="ht-kq" aria-live="polite"><button type="button" class="ht-lui" data-hth-bo>' + (o.nutBo || 'Bỏ qua, xem luôn hội thoại') + '</button></div>';
       var nut = hop.querySelectorAll('.ht-chon'), kq = hop.querySelector('.ht-kq');
       hop.querySelector('[data-hth-bo]').addEventListener('click', o.bo);
@@ -115,7 +117,7 @@
             kq.innerHTML = '<p class="ht-ok">Tai thính quá!</p>';
             setTimeout(function () { if (hop.contains(b)) cau(); }, 900);
           } else {
-            kq.innerHTML = '<p class="ht-no">Chưa đúng, đáp án là <b' + (zh ? ' class="hanzi"' : '') + '>' + q.opts[q.ans] + '</b>.</p><button type="button" class="ht-nut">Tiếp' + MUI + '</button>';
+            kq.innerHTML = '<p class="ht-no">Chưa đúng, đáp án là <b' + (zh ? ' class="hanzi"' : '') + '>' + q.opts[q.ans] + '</b>' + (q.optsVn && q.optsVn[q.ans] ? ' (' + q.optsVn[q.ans] + ')' : '') + '.</p><button type="button" class="ht-nut">Tiếp' + MUI + '</button>';
             kq.querySelector('button').addEventListener('click', cau);
           }
         });

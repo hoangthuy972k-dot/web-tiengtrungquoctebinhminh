@@ -1497,8 +1497,8 @@ var dialogData = [
   {
     scene: '在机场 · Ở sân bay (Vương Nhất Tuyết đón Bạch Gia Nguyệt và Annie)',
     preQuiz: [
-      { q: '谁来接白家月了？', opts: ['王一飞', '王一雪', '她的姐姐'], ans: 1 },
-      { q: '王一飞给谁打电话了？', opts: ['安妮', '白家月', '王一雪'], ans: 2 }
+      { q: '谁来接白家月了？', opts: ['王一飞', '王一雪', '她的姐姐'], ans: 1, py: 'Shéi lái jiē Bái Jiāyuè le?', vn: 'Ai đến đón Bạch Gia Nguyệt?', optsPy: ['Wáng Yīfēi', 'Wáng Yīxuě', 'Tā de jiějie'], optsVn: ['Vương Nhất Phi', 'Vương Nhất Tuyết', 'chị gái cô ấy'] },
+      { q: '王一飞给谁打电话了？', opts: ['安妮', '白家月', '王一雪'], ans: 2, py: 'Wáng Yīfēi gěi shéi dǎ diànhuà le?', vn: 'Vương Nhất Phi đã gọi điện cho ai?', optsPy: ['Ānní', 'Bái Jiāyuè', 'Wáng Yīxuě'], optsVn: ['Annie', 'Bạch Gia Nguyệt', 'Vương Nhất Tuyết'] }
     ],
     lines: [
       { sp: 0, zh: '请问，您是王一飞老师的姐姐吗？', py: 'Qǐngwèn, nín shì Wáng Yīfēi lǎoshī de jiějie ma?', vn: 'Xin hỏi, chị là chị gái của cô Vương Nhất Phi phải không ạ?' },
@@ -1512,8 +1512,8 @@ var dialogData = [
   {
     scene: '在车里 · Trong xe (nói chuyện trên đường về)',
     preQuiz: [
-      { q: '白家月是第几次来北京？', opts: ['第一次', '第四次', '第七次'], ans: 0 },
-      { q: '白家月和安妮是来北京做什么的？', opts: ['旅游', '学中文', '找王一雪'], ans: 0 }
+      { q: '白家月是第几次来北京？', opts: ['第一次', '第四次', '第七次'], ans: 0, py: 'Bái Jiāyuè shì dì jǐ cì lái Běijīng?', vn: 'Đây là lần thứ mấy Bạch Gia Nguyệt đến Bắc Kinh?', optsPy: ['Dì-yī cì', 'Dì-sì cì', 'Dì-qī cì'], optsVn: ['lần thứ nhất', 'lần thứ tư', 'lần thứ bảy'] },
+      { q: '白家月和安妮是来北京做什么的？', opts: ['旅游', '学中文', '找王一雪'], ans: 0, py: 'Bái Jiāyuè hé Ānní shì lái Běijīng zuò shénme de?', vn: 'Bạch Gia Nguyệt và Annie đến Bắc Kinh để làm gì?', optsPy: ['Lǚyóu', 'Xué Zhōngwén', 'Zhǎo Wáng Yīxuě'], optsVn: ['du lịch', 'học tiếng Trung', 'tìm Vương Nhất Tuyết'] }
     ],
     lines: [
       { sp: 1, zh: '你们是第一次来北京吗？', py: 'Nǐmen shì dì-yī cì lái Běijīng ma?', vn: 'Đây là lần đầu các em đến Bắc Kinh phải không?' },
@@ -1527,8 +1527,8 @@ var dialogData = [
   {
     scene: '接电话 · Nghe điện thoại (Trần Thiên Trung gọi cho Bạch Gia Nguyệt)',
     preQuiz: [
-      { q: '陈天中为什么给白家月打电话？', opts: ['找她帮忙', '请她吃饭', '让她接个朋友'], ans: 0 },
-      { q: '白家月是什么时候到北京的？', opts: ['昨天中午', '昨天晚上', '今天早上'], ans: 2 }
+      { q: '陈天中为什么给白家月打电话？', opts: ['找她帮忙', '请她吃饭', '让她接个朋友'], ans: 0, py: 'Chén Tiānzhōng wèi shénme gěi Bái Jiāyuè dǎ diànhuà?', vn: 'Vì sao Trần Thiên Trung gọi điện cho Bạch Gia Nguyệt?', optsPy: ['Zhǎo tā bāngmáng', 'Qǐng tā chīfàn', 'Ràng tā jiē gè péngyou'], optsVn: ['nhờ cô ấy giúp', 'mời cô ấy ăn cơm', 'nhờ cô ấy đón một người bạn'] },
+      { q: '白家月是什么时候到北京的？', opts: ['昨天中午', '昨天晚上', '今天早上'], ans: 2, py: 'Bái Jiāyuè shì shénme shíhou dào Běijīng de?', vn: 'Bạch Gia Nguyệt đến Bắc Kinh lúc nào?', optsPy: ['Zuótiān zhōngwǔ', 'Zuótiān wǎnshang', 'Jīntiān zǎoshang'], optsVn: ['trưa hôm qua', 'tối hôm qua', 'sáng nay'] }
     ],
     lines: [
       { sp: 1, zh: '喂，家月，你明天有时间吗？我想请你帮个忙。', py: 'Wèi, Jiāyuè, nǐ míngtiān yǒu shíjiān ma? Wǒ xiǎng qǐng nǐ bāng ge máng.', vn: 'A lô, Gia Nguyệt à, mai bạn có thời gian không? Mình muốn nhờ bạn giúp một việc.' },
@@ -1542,8 +1542,8 @@ var dialogData = [
   {
     scene: '在酒店 · Ở khách sạn (Bạch Gia Nguyệt nhắn tin cho cô Vương Nhất Phi)',
     preQuiz: [
-      { q: '王老师的姐姐请白家月吃什么了？', opts: ['面包', '饺子', '北京烤鸭'], ans: 2 },
-      { q: '白家月为什么不懂王老师姐姐的意思？', opts: ['她不会中文', '她的中文不太好', '没有王老师帮忙'], ans: 1 }
+      { q: '王老师的姐姐请白家月吃什么了？', opts: ['面包', '饺子', '北京烤鸭'], ans: 2, py: 'Wáng lǎoshī de jiějie qǐng Bái Jiāyuè chī shénme le?', vn: 'Chị gái cô Vương mời Bạch Gia Nguyệt ăn gì?', optsPy: ['Miànbāo', 'Jiǎozi', 'Běijīng kǎoyā'], optsVn: ['bánh mì', 'sủi cảo', 'vịt quay Bắc Kinh'] },
+      { q: '白家月为什么不懂王老师姐姐的意思？', opts: ['她不会中文', '她的中文不太好', '没有王老师帮忙'], ans: 1, py: 'Bái Jiāyuè wèi shénme bù dǒng Wáng lǎoshī jiějie de yìsi?', vn: 'Vì sao Bạch Gia Nguyệt không hiểu ý chị gái cô Vương?', optsPy: ['Tā bú huì Zhōngwén', 'Tā de Zhōngwén bú tài hǎo', 'Méiyǒu Wáng lǎoshī bāngmáng'], optsVn: ['cô ấy không biết tiếng Trung', 'tiếng Trung của cô ấy chưa tốt lắm', 'không có cô Vương giúp'] }
     ],
     lines: [
       { sp: 0, zh: '王老师，我们已经到北京了，是您姐姐来接的我们。', py: 'Wáng lǎoshī, wǒmen yǐjīng dào Běijīng le, shì nín jiějie lái jiē de wǒmen.', vn: 'Thưa cô Vương, chúng em đã tới Bắc Kinh rồi, chị gái của cô đã tới đón chúng em.' },

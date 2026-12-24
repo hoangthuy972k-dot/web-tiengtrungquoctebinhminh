@@ -1537,8 +1537,8 @@ const wuData = [
 var dialogData = [
   {scene:'在房间 · Trong phòng',
    preQuiz:[
-     {q:'那块手表是谁的？',opts:['说话人自己的','他爸爸的','他妈妈的'],ans:1},
-     {q:'手表花了多少钱？',opts:['300多块','3000多块','30块'],ans:1},
+     {q:'那块手表是谁的？',opts:['说话人自己的','他爸爸的','他妈妈的'],ans:1,py:'Nà kuài shǒubiǎo shì shéi de?',vn:'Chiếc đồng hồ đó là của ai?',optsPy:['Shuōhuà rén zìjǐ de','Tā bàba de','Tā māma de'],optsVn:['của chính người nói','của bố anh ấy','của mẹ anh ấy']},
+     {q:'手表花了多少钱？',opts:['300多块','3000多块','30块'],ans:1,py:'Shǒubiǎo huā le duōshao qián?',vn:'Chiếc đồng hồ mua hết bao nhiêu tiền?',optsPy:['300 duō kuài','3000 duō kuài','30 kuài'],optsVn:['hơn 300 tệ','hơn 3000 tệ','30 tệ']},
    ],
    lines:[
      {sp:0,zh:'这块手表是你的吗？',py:'Zhè kuài shǒubiǎo shì nǐ de ma?',vn:'Chiếc đồng hồ đeo tay này có phải của bạn không?'},
@@ -1548,8 +1548,8 @@ var dialogData = [
    ]},
   {scene:'在家里 · Ở nhà',
    preQuiz:[
-     {q:'那份报纸是今天的还是昨天的？',opts:['今天的','昨天的','前天的'],ans:1},
-     {q:'来敲门的是谁？',opts:['送报纸的','送牛奶的','邻居'],ans:1},
+     {q:'那份报纸是今天的还是昨天的？',opts:['今天的','昨天的','前天的'],ans:1,py:'Nà fèn bàozhǐ shì jīntiān de háishi zuótiān de?',vn:'Tờ báo đó là của hôm nay hay hôm qua?',optsPy:['Jīntiān de','Zuótiān de','Qiántiān de'],optsVn:['của hôm nay','của hôm qua','của hôm kia']},
+     {q:'来敲门的是谁？',opts:['送报纸的','送牛奶的','邻居'],ans:1,py:'Lái qiāo mén de shì shéi?',vn:'Ai đến gõ cửa?',optsPy:['Sòng bàozhǐ de','Sòng niúnǎi de','Línjū'],optsVn:['người đưa báo','người giao sữa','hàng xóm']},
    ],
    lines:[
      {sp:0,zh:'这是今天早上的报纸吗？',py:'Zhè shì jīntiān zǎoshang de bàozhǐ ma?',vn:'Đây là tờ báo sáng nay phải không?'},
@@ -1559,9 +1559,9 @@ var dialogData = [
    ]},
   {scene:'在家里 · Ở nhà',
    preQuiz:[
-     {q:'旁边那间小房间是谁的？',opts:['女儿的','儿子的','客人的'],ans:0},
-     {q:'女儿的房间是什么颜色的？',opts:['粉色','白色','蓝色'],ans:0},
-     {q:'为什么女儿的房间都是粉色的？',opts:['因为那是她最喜欢的颜色','因为便宜','因为妈妈喜欢'],ans:0},
+     {q:'旁边那间小房间是谁的？',opts:['女儿的','儿子的','客人的'],ans:0,py:'Pángbiān nà jiān xiǎo fángjiān shì shéi de?',vn:'Căn phòng nhỏ bên cạnh là của ai?',optsPy:['Nǚ’ér de','Érzi de','Kèrén de'],optsVn:['của con gái','của con trai','của khách']},
+     {q:'女儿的房间是什么颜色的？',opts:['粉色','白色','蓝色'],ans:0,py:'Nǚ’ér de fángjiān shì shénme yánsè de?',vn:'Phòng của con gái màu gì?',optsPy:['Fěnsè','Báisè','Lánsè'],optsVn:['màu hồng','màu trắng','màu xanh lam']},
+     {q:'为什么女儿的房间都是粉色的？',opts:['因为那是她最喜欢的颜色','因为便宜','因为妈妈喜欢'],ans:0,py:'Wèi shénme nǚ’ér de fángjiān dōu shì fěnsè de?',vn:'Vì sao phòng con gái toàn màu hồng?',optsPy:['Yīnwèi nà shì tā zuì xǐhuan de yánsè','Yīnwèi piányi','Yīnwèi māma xǐhuan'],optsVn:['vì đó là màu cô bé thích nhất','vì rẻ','vì mẹ thích']},
    ],
    lines:[
      {sp:0,zh:'这是谁的房间？',py:'Zhè shì shéi de fángjiān?',vn:'Đây là phòng của ai vậy?'},

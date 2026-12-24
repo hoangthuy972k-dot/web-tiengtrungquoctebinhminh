@@ -1340,8 +1340,8 @@ var dialogData = [
   {
     scene: '在房间 · Trong phòng (chuẩn bị đồ đi học)',
     preQuiz: [
-      { q: '书包在哪儿？', opts: ['床上', '桌子上', '门后面'], ans: 2 },
-      { q: '笔在哪儿？', opts: ['床上', '桌子上', '门后面'], ans: 1 }
+      { q: '书包在哪儿？', opts: ['床上', '桌子上', '门后面'], ans: 2, py: 'Shūbāo zài nǎr?', vn: 'Cặp sách ở đâu?', optsPy: ['Chuáng shàng', 'Zhuōzi shàng', 'Mén hòumian'], optsVn: ['trên giường', 'trên bàn', 'sau cánh cửa'] },
+      { q: '笔在哪儿？', opts: ['床上', '桌子上', '门后面'], ans: 1, py: 'Bǐ zài nǎr?', vn: 'Bút ở đâu?', optsPy: ['Chuáng shàng', 'Zhuōzi shàng', 'Mén hòumian'], optsVn: ['trên giường', 'trên bàn', 'sau cánh cửa'] }
     ],
     lines: [
       { sp: 0, zh: '小明，你们明天开学，你准备好了吗？', py: 'Xiǎomíng, nǐmen míngtiān kāixué, nǐ zhǔnbèi hǎo le ma?', vn: 'Tiểu Minh, ngày mai khai giảng rồi, con đã chuẩn bị xong chưa?' },
@@ -1357,8 +1357,8 @@ var dialogData = [
   {
     scene: '在房间 · Trong phòng (ôn bài trước kỳ thi)',
     preQuiz: [
-      { q: '刘小雪在做什么？', opts: ['看书', '考试', '找本子'], ans: 0 },
-      { q: '做错的题在哪儿？', opts: ['书上', '本子上', '书包里'], ans: 1 }
+      { q: '刘小雪在做什么？', opts: ['看书', '考试', '找本子'], ans: 0, py: 'Liú Xiǎoxuě zài zuò shénme?', vn: 'Lưu Tiểu Tuyết đang làm gì?', optsPy: ['Kànshū', 'Kǎoshì', 'Zhǎo běnzi'], optsVn: ['đọc sách', 'làm bài thi', 'tìm vở'] },
+      { q: '做错的题在哪儿？', opts: ['书上', '本子上', '书包里'], ans: 1, py: 'Zuòcuò de tí zài nǎr?', vn: 'Những câu làm sai ở đâu?', optsPy: ['Shū shàng', 'Běnzi shàng', 'Shūbāo lǐ'], optsVn: ['trong sách', 'trong vở', 'trong cặp sách'] }
     ],
     lines: [
       { sp: 0, zh: '小雪，你在做什么呢？', py: 'Xiǎoxuě, nǐ zài zuò shénme ne?', vn: 'Tiểu Tuyết, con đang làm gì vậy?' },
@@ -1372,8 +1372,8 @@ var dialogData = [
   {
     scene: '在客厅 · Trong phòng khách (sau khi thi về)',
     preQuiz: [
-      { q: '刘小雪考试考得怎么样？', opts: ['很不好', '没上次好', '比上次好'], ans: 2 },
-      { q: '王一雪正在做什么？', opts: ['考试', '做菜', '洗手'], ans: 1 }
+      { q: '刘小雪考试考得怎么样？', opts: ['很不好', '没上次好', '比上次好'], ans: 2, py: 'Liú Xiǎoxuě kǎoshì kǎo de zěnmeyàng?', vn: 'Lưu Tiểu Tuyết thi thế nào?', optsPy: ['Hěn bù hǎo', 'Méi shàng cì hǎo', 'Bǐ shàng cì hǎo'], optsVn: ['rất tệ', 'không tốt bằng lần trước', 'tốt hơn lần trước'] },
+      { q: '王一雪正在做什么？', opts: ['考试', '做菜', '洗手'], ans: 1, py: 'Wáng Yīxuě zhèngzài zuò shénme?', vn: 'Vương Nhất Tuyết đang làm gì?', optsPy: ['Kǎoshì', 'Zuò cài', 'Xǐshǒu'], optsVn: ['làm bài thi', 'nấu ăn', 'rửa tay'] }
     ],
     lines: [
       { sp: 1, zh: '妈妈，我回来了！', py: 'Māma, wǒ huílái le!', vn: 'Mẹ ơi, con về rồi!' },
@@ -1389,8 +1389,8 @@ var dialogData = [
   {
     scene: '在房间 · Trong phòng (Lưu Tiểu Tuyết viết nhật ký)',
     preQuiz: [
-      { q: '爸爸为什么帮弟弟准备书包、本子和笔？', opts: ['快要上课了', '快要开学了', '快要考试了'], ans: 1 },
-      { q: '爸爸、妈妈为什么笑了？', opts: ['孩子们去上学了', '孩子们考得很好', '孩子上学，他们比孩子还忙'], ans: 2 }
+      { q: '爸爸为什么帮弟弟准备书包、本子和笔？', opts: ['快要上课了', '快要开学了', '快要考试了'], ans: 1, py: 'Bàba wèi shénme bāng dìdi zhǔnbèi shūbāo, běnzi hé bǐ?', vn: 'Vì sao bố giúp em trai chuẩn bị cặp sách, vở và bút?', optsPy: ['Kuàiyào shàngkè le', 'Kuàiyào kāixué le', 'Kuàiyào kǎoshì le'], optsVn: ['sắp vào giờ học', 'sắp khai giảng', 'sắp thi'] },
+      { q: '爸爸、妈妈为什么笑了？', opts: ['孩子们去上学了', '孩子们考得很好', '孩子上学，他们比孩子还忙'], ans: 2, py: 'Bàba, māma wèi shénme xiào le?', vn: 'Vì sao bố mẹ cười?', optsPy: ['Háizimen qù shàngxué le', 'Háizimen kǎo de hěn hǎo', 'Háizi shàngxué, tāmen bǐ háizi hái máng'], optsVn: ['bọn trẻ đi học rồi', 'bọn trẻ thi rất tốt', 'con đi học mà bố mẹ còn bận hơn con'] }
     ],
     lines: [
       { sp: 0, zh: '快要开学了，爸爸帮弟弟准备书包、本子和笔。', py: 'Kuàiyào kāixué le, bàba bāng dìdi zhǔnbèi shūbāo, běnzi hé bǐ.', vn: 'Sắp khai giảng rồi, bố giúp em trai chuẩn bị cặp sách, vở và bút.' },

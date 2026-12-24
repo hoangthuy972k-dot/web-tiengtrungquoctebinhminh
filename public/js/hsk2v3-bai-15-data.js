@@ -1095,8 +1095,8 @@ var dialogData = [
   {
     scene: '在教室 · Trong lớp học (giờ thi)',
     preQuiz: [
-      { q: '同学们要开始做什么？', opts: ['学习', '考试', '跑步'], ans: 1 },
-      { q: '白家月去过几次中国？', opts: ['一次', '两次', '七次'], ans: 0 }
+      { q: '同学们要开始做什么？', opts: ['学习', '考试', '跑步'], ans: 1, py: 'Tóngxuémen yào kāishǐ zuò shénme?', vn: 'Các bạn sắp bắt đầu làm gì?', optsPy: ['Xuéxí', 'Kǎoshì', 'Pǎobù'], optsVn: ['học bài', 'làm bài thi', 'chạy bộ'] },
+      { q: '白家月去过几次中国？', opts: ['一次', '两次', '七次'], ans: 0, py: 'Bái Jiāyuè qùguo jǐ cì Zhōngguó?', vn: 'Bạch Gia Nguyệt đã đến Trung Quốc mấy lần?', optsPy: ['Yí cì', 'Liǎng cì', 'Qī cì'], optsVn: ['1 lần', '2 lần', '7 lần'] }
     ],
     lines: [
       { sp: 0, zh: '考试就要开始了，请大家写上姓名，写好后就可以做题了。', py: 'Kǎoshì jiù yào kāishǐ le, qǐng dàjiā xiě shàng xìngmíng, xiěhǎo hòu jiù kěyǐ zuò tí le.', vn: 'Sắp bắt đầu vào giờ thi rồi, mời các em viết họ tên mình vào, viết xong là có thể làm bài.' },
@@ -1110,8 +1110,8 @@ var dialogData = [
   {
     scene: '在咖啡店 · Trong quán cà phê (bàn chuyện du lịch)',
     preQuiz: [
-      { q: '白家月要去哪儿？', opts: ['北京', '学校', '同学家'], ans: 0 },
-      { q: '李文的高中同学在哪儿工作？', opts: ['饭店', '电影院', '颐和园'], ans: 2 }
+      { q: '白家月要去哪儿？', opts: ['北京', '学校', '同学家'], ans: 0, py: 'Bái Jiāyuè yào qù nǎr?', vn: 'Bạch Gia Nguyệt định đi đâu?', optsPy: ['Běijīng', 'Xuéxiào', 'Tóngxué jiā'], optsVn: ['Bắc Kinh', 'trường học', 'nhà bạn học'] },
+      { q: '李文的高中同学在哪儿工作？', opts: ['饭店', '电影院', '颐和园'], ans: 2, py: 'Lǐ Wén de gāozhōng tóngxué zài nǎr gōngzuò?', vn: 'Bạn học cấp ba của Lý Văn làm việc ở đâu?', optsPy: ['Fàndiàn', 'Diànyǐngyuàn', 'Yíhéyuán'], optsVn: ['nhà hàng', 'rạp chiếu phim', 'Di Hòa Viên'] }
     ],
     lines: [
       { sp: 1, zh: '考完试了，我现在可以出国旅游了。', py: 'Kǎowán shì le, wǒ xiànzài kěyǐ chūguó lǚyóu le.', vn: 'Thi xong rồi, bây giờ mình có thể đi du lịch nước ngoài được rồi.' },
@@ -1128,8 +1128,8 @@ var dialogData = [
   {
     scene: '在咖啡店 · Trong quán cà phê (nhắc lại chuyến bay lần trước)',
     preQuiz: [
-      { q: '李文多长时间没回国了？', opts: ['一年', '六个月', '不到一年'], ans: 2 },
-      { q: '白家月这次买的机票怎么样？', opts: ['很贵', '很便宜', '有点儿贵'], ans: 2 }
+      { q: '李文多长时间没回国了？', opts: ['一年', '六个月', '不到一年'], ans: 2, py: 'Lǐ Wén duō cháng shíjiān méi huíguó le?', vn: 'Lý Văn bao lâu rồi chưa về nước?', optsPy: ['Yì nián', 'Liù gè yuè', 'Bú dào yì nián'], optsVn: ['1 năm', '6 tháng', 'chưa đến 1 năm'] },
+      { q: '白家月这次买的机票怎么样？', opts: ['很贵', '很便宜', '有点儿贵'], ans: 2, py: 'Bái Jiāyuè zhè cì mǎi de jīpiào zěnmeyàng?', vn: 'Vé máy bay lần này Bạch Gia Nguyệt mua thế nào?', optsPy: ['Hěn guì', 'Hěn piányi', 'Yǒudiǎnr guì'], optsVn: ['rất đắt', 'rất rẻ', 'hơi đắt'] }
     ],
     lines: [
       { sp: 1, zh: '李文，你有一年没回国了吧？', py: 'Lǐ Wén, nǐ yǒu yì nián méi huíguó le ba?', vn: 'Lý Văn, bạn cũng cả năm rồi chưa về nước lần nào nhỉ?' },
@@ -1144,8 +1144,8 @@ var dialogData = [
   {
     scene: '在房间 · Trong phòng (Lý Văn viết nhật ký)',
     preQuiz: [
-      { q: '李文坐什么时候的飞机？', opts: ['星期五', '星期六', '星期天'], ans: 0 },
-      { q: '白家月要做什么？', opts: ['回国', '去北京', '去朋友家'], ans: 1 }
+      { q: '李文坐什么时候的飞机？', opts: ['星期五', '星期六', '星期天'], ans: 0, py: 'Lǐ Wén zuò shénme shíhou de fēijī?', vn: 'Lý Văn đi chuyến bay ngày nào?', optsPy: ['Xīngqīwǔ', 'Xīngqīliù', 'Xīngqītiān'], optsVn: ['thứ Sáu', 'thứ Bảy', 'Chủ nhật'] },
+      { q: '白家月要做什么？', opts: ['回国', '去北京', '去朋友家'], ans: 1, py: 'Bái Jiāyuè yào zuò shénme?', vn: 'Bạch Gia Nguyệt định làm gì?', optsPy: ['Huíguó', 'Qù Běijīng', 'Qù péngyou jiā'], optsVn: ['về nước', 'đi Bắc Kinh', 'đến nhà bạn'] }
     ],
     lines: [
       { sp: 0, zh: '我六月的时候回过一次北京，现在有半年多没回去了，我有点儿想家。', py: 'Wǒ liùyuè de shíhou huíguo yí cì Běijīng, xiànzài yǒu bàn nián duō méi huíqù le, wǒ yǒudiǎnr xiǎng jiā.', vn: 'Hồi tháng Sáu tôi từng về Bắc Kinh một lần, đến nay đã hơn nửa năm chưa về rồi, tôi thấy hơi nhớ nhà.' },

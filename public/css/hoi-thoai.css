@@ -119,3 +119,8 @@
 @media (prefers-reduced-motion: reduce) {
   .hth-song i, .hth-mat, .dp-line.hth-moi, .hth-nho, .hth-go i { animation: none !important; }
 }
+
+/* HSK 1–2: pinyin + nghia cua cau hoi nghe (2026-12-24) */
+.hth-py { margin-top: 4px; font-size: 0.9rem; color: var(--color-gray-600); }
+.hth-vn { margin-top: 2px; font-size: 0.88rem; color: var(--color-gray-700); font-style: italic; }
+.ht-chon .hth-opy { display: block; margin-top: 2px; font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 0.72rem; font-weight: 400; opacity: 0.75; }

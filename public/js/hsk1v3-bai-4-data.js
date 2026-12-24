@@ -2077,8 +2077,8 @@ var wbData = {
 var dialogData = [
   {scene:'刘明和王一雪聊天 · Hỏi thăm công việc',
    preQuiz:[
-     {q:'一飞忙不忙？',opts:['很忙','不忙','不知道'],ans:0},
-     {q:'她有多少个学生？',opts:['十个','二十个','三十个'],ans:1},
+     {q:'一飞忙不忙？',opts:['很忙','不忙','不知道'],ans:0,py:'Yīfēi máng bu máng?',vn:'Nhất Phi có bận không?',optsPy:['Hěn máng','Bù máng','Bù zhīdao'],optsVn:['rất bận','không bận','không biết']},
+     {q:'她有多少个学生？',opts:['十个','二十个','三十个'],ans:1,py:'Tā yǒu duōshao gè xuésheng?',vn:'Cô ấy có bao nhiêu học sinh?',optsPy:['Shí gè','Èrshí gè','Sānshí gè'],optsVn:['10 em','20 em','30 em']},
    ],
    lines:[
      {sp:0,zh:'一飞忙吗？',py:'Yīfēi máng ma?',vn:'Nhất Phi có bận không?'},
@@ -2088,8 +2088,8 @@ var dialogData = [
    ]},
   {scene:'王一雪和杨同乐聊家庭 · Hỏi thăm gia đình',
    preQuiz:[
-     {q:'杨同乐有哥哥吗？',opts:['没有哥哥','有一个哥哥','有两个哥哥'],ans:0},
-     {q:'杨同乐家有几口人？',opts:['三口人','四口人','五口人'],ans:1},
+     {q:'杨同乐有哥哥吗？',opts:['没有哥哥','有一个哥哥','有两个哥哥'],ans:0,py:'Yáng Tónglè yǒu gēge ma?',vn:'Dương Đồng Lạc có anh trai không?',optsPy:['Méiyǒu gēge','Yǒu yí gè gēge','Yǒu liǎng gè gēge'],optsVn:['không có anh trai','có 1 anh trai','có 2 anh trai']},
+     {q:'杨同乐家有几口人？',opts:['三口人','四口人','五口人'],ans:1,py:'Yáng Tónglè jiā yǒu jǐ kǒu rén?',vn:'Nhà Dương Đồng Lạc có mấy người?',optsPy:['Sān kǒu rén','Sì kǒu rén','Wǔ kǒu rén'],optsVn:['3 người','4 người','5 người']},
    ],
    lines:[
      {sp:0,zh:'我有两个哥哥，你呢？',py:'Wǒ yǒu liǎng gè gēge, nǐ ne?',vn:'Chị có hai anh trai. Em thì sao?'},
@@ -2099,9 +2099,9 @@ var dialogData = [
    ]},
   {scene:'杨同乐遇见王一雪母子 · Hỏi thăm con cái',
    preQuiz:[
-     {q:'王一雪有几个孩子？',opts:['一个','两个','三个'],ans:1},
-     {q:'她儿子今年几岁？',opts:['三岁','五岁','七岁'],ans:1},
-     {q:'她女儿今年多大？',opts:['十岁','十二岁','十五岁'],ans:1},
+     {q:'王一雪有几个孩子？',opts:['一个','两个','三个'],ans:1,py:'Wáng Yīxuě yǒu jǐ gè háizi?',vn:'Vương Nhất Tuyết có mấy đứa con?',optsPy:['Yí gè','Liǎng gè','Sān gè'],optsVn:['1 đứa','2 đứa','3 đứa']},
+     {q:'她儿子今年几岁？',opts:['三岁','五岁','七岁'],ans:1,py:'Tā érzi jīnnián jǐ suì?',vn:'Con trai cô ấy năm nay mấy tuổi?',optsPy:['Sān suì','Wǔ suì','Qī suì'],optsVn:['3 tuổi','5 tuổi','7 tuổi']},
+     {q:'她女儿今年多大？',opts:['十岁','十二岁','十五岁'],ans:1,py:'Tā nǚ’ér jīnnián duō dà?',vn:'Con gái cô ấy năm nay bao nhiêu tuổi?',optsPy:['Shí suì','Shí’èr suì','Shíwǔ suì'],optsVn:['10 tuổi','12 tuổi','15 tuổi']},
    ],
    lines:[
      {sp:1,zh:'这是您儿子吗？',py:'Zhè shì nín érzi ma?',vn:'Đây là con trai chị phải không?'},

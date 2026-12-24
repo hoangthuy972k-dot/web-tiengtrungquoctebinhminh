@@ -2303,8 +2303,8 @@ var wbData = {
 var dialogData = [
   {scene:'王一雪打电话给王一飞询问天气 · Hỏi thăm thời tiết',
    preQuiz:[
-     {q:'王一飞那儿的天气（　）。',opts:['很好','很不好','不太好'],ans:2},
-     {q:'王一飞觉得（　）。',opts:['不冷','很冷','有点儿冷'],ans:1},
+     {q:'王一飞那儿的天气（　）。',opts:['很好','很不好','不太好'],ans:2,py:'Wáng Yīfēi nàr de tiānqì (  ).',vn:'Thời tiết chỗ Vương Nhất Phi (...).',optsPy:['Hěn hǎo','Hěn bù hǎo','Bú tài hǎo'],optsVn:['rất đẹp','rất xấu','không đẹp lắm']},
+     {q:'王一飞觉得（　）。',opts:['不冷','很冷','有点儿冷'],ans:1,py:'Wáng Yīfēi juéde (  ).',vn:'Vương Nhất Phi thấy (...).',optsPy:['Bù lěng','Hěn lěng','Yǒudiǎnr lěng'],optsVn:['không lạnh','rất lạnh','hơi lạnh']},
    ],
    lines:[
      {sp:0,zh:'今天天气怎么样？',py:'Jīntiān tiānqì zěnmeyàng?',vn:'Hôm nay thời tiết thế nào?'},
@@ -2314,8 +2314,8 @@ var dialogData = [
    ]},
   {scene:'王一雪和杨同乐在公司电梯里聊天儿 · Hôm qua bị ốm',
    preQuiz:[
-     {q:'杨同乐昨天（　）了。',opts:['生病','上班','去公司'],ans:0},
-     {q:'杨同乐今天（　）了。',opts:['在家里','去医院','来公司'],ans:2},
+     {q:'杨同乐昨天（　）了。',opts:['生病','上班','去公司'],ans:0,py:'Yáng Tónglè zuótiān (  ) le.',vn:'Hôm qua Dương Đồng Lạc (...).',optsPy:['Shēngbìng','Shàngbān','Qù gōngsī'],optsVn:['bị ốm','đi làm','đến công ty']},
+     {q:'杨同乐今天（　）了。',opts:['在家里','去医院','来公司'],ans:2,py:'Yáng Tónglè jīntiān (  ) le.',vn:'Hôm nay Dương Đồng Lạc (...).',optsPy:['Zài jiāli','Qù yīyuàn','Lái gōngsī'],optsVn:['ở nhà','đi bệnh viện','đến công ty']},
    ],
    lines:[
      {sp:0,zh:'昨天下雪了。',py:'Zuótiān xià xuě le.',vn:'Hôm qua tuyết rơi rồi.'},
@@ -2325,8 +2325,8 @@ var dialogData = [
    ]},
   {scene:'医生给杨同乐看病 · Khám bệnh',
    preQuiz:[
-     {q:'杨同乐觉得（　）。',opts:['很热','很冷','有点儿冷'],ans:1},
-     {q:'医生对杨同乐说："今天（　）吧。"',opts:['上班','下班','休息半天'],ans:2},
+     {q:'杨同乐觉得（　）。',opts:['很热','很冷','有点儿冷'],ans:1,py:'Yáng Tónglè juéde (  ).',vn:'Dương Đồng Lạc thấy (...).',optsPy:['Hěn rè','Hěn lěng','Yǒudiǎnr lěng'],optsVn:['rất nóng','rất lạnh','hơi lạnh']},
+     {q:'医生对杨同乐说："今天（　）吧。"',opts:['上班','下班','休息半天'],ans:2,py:'Yīshēng duì Yáng Tónglè shuō: “Jīntiān (  ) ba.”',vn:'Bác sĩ nói với Dương Đồng Lạc: “Hôm nay (...) nhé.”',optsPy:['Shàngbān','Xiàbān','Xiūxi bàntiān'],optsVn:['đi làm','tan làm','nghỉ nửa ngày']},
    ],
    lines:[
      {sp:0,zh:'医生，我病了。',py:'Yīshēng, wǒ bìng le.',vn:'Thưa bác sĩ, tôi bị ốm rồi.'},

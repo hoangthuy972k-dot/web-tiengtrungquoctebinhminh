@@ -1522,9 +1522,9 @@ const wuData = [
 var dialogData = [
   {scene:'在运动场 · Trên sân vận động',
    preQuiz:[
-     {q:'男的每天早上做什么？',opts:['出去跑步','在家看书','去上班'],ans:0},
-     {q:'男的每天几点起床？',opts:['5点','6点','7点'],ans:1},
-     {q:'女的为什么问他这些？',opts:['因为他很少生病','因为他生病了','因为他不运动'],ans:0},
+     {q:'男的每天早上做什么？',opts:['出去跑步','在家看书','去上班'],ans:0,py:'Nán de měitiān zǎoshang zuò shénme?',vn:'Mỗi sáng người nam làm gì?',optsPy:['Chūqu pǎobù','Zài jiā kànshū','Qù shàngbān'],optsVn:['ra ngoài chạy bộ','ở nhà đọc sách','đi làm']},
+     {q:'男的每天几点起床？',opts:['5点','6点','7点'],ans:1,py:'Nán de měitiān jǐ diǎn qǐchuáng?',vn:'Mỗi ngày người nam dậy lúc mấy giờ?',optsPy:['5 diǎn','6 diǎn','7 diǎn'],optsVn:['5 giờ','6 giờ','7 giờ']},
+     {q:'女的为什么问他这些？',opts:['因为他很少生病','因为他生病了','因为他不运动'],ans:0,py:'Nǚ de wèi shénme wèn tā zhèxiē?',vn:'Vì sao người nữ hỏi anh ấy những điều này?',optsPy:['Yīnwèi tā hěn shǎo shēngbìng','Yīnwèi tā shēngbìng le','Yīnwèi tā bú yùndòng'],optsVn:['vì anh ấy rất ít bị ốm','vì anh ấy bị ốm rồi','vì anh ấy không tập thể thao']},
    ],
    lines:[
      {sp:0,zh:'你很少生病，是不是喜欢运动？',py:'Nǐ hěn shǎo shēngbìng, shìbushì xǐhuan yùndòng?',vn:'Bạn rất ít khi bị bệnh, có phải là vì thích vận động không?'},
@@ -1534,9 +1534,9 @@ var dialogData = [
    ]},
   {scene:'在医院 · Trong bệnh viện',
    preQuiz:[
-     {q:'病人吃药了吗？',opts:['吃了','没吃','忘了'],ans:0},
-     {q:'病人现在身体怎么样？',opts:['好多了','更不好了','一样'],ans:0},
-     {q:'医生说什么时候能出院？',opts:['明天','下个星期','不知道'],ans:1},
+     {q:'病人吃药了吗？',opts:['吃了','没吃','忘了'],ans:0,py:'Bìngrén chī yào le ma?',vn:'Người bệnh đã uống thuốc chưa?',optsPy:['Chī le','Méi chī','Wàng le'],optsVn:['uống rồi','chưa uống','quên rồi']},
+     {q:'病人现在身体怎么样？',opts:['好多了','更不好了','一样'],ans:0,py:'Bìngrén xiànzài shēntǐ zěnmeyàng?',vn:'Bây giờ sức khỏe người bệnh thế nào?',optsPy:['Hǎo duō le','Gèng bù hǎo le','Yíyàng'],optsVn:['đỡ nhiều rồi','tệ hơn rồi','vẫn như cũ']},
+     {q:'医生说什么时候能出院？',opts:['明天','下个星期','不知道'],ans:1,py:'Yīshēng shuō shénme shíhou néng chūyuàn?',vn:'Bác sĩ nói khi nào được ra viện?',optsPy:['Míngtiān','Xià gè xīngqī','Bù zhīdao'],optsVn:['ngày mai','tuần sau','không biết']},
    ],
    lines:[
      {sp:0,zh:'吃药了吗？现在身体怎么样？',py:'Chī yào le ma? Xiànzài shēntǐ zěnmeyàng?',vn:'Bạn uống thuốc chưa? Bây giờ sức khỏe thế nào rồi?'},
@@ -1546,9 +1546,9 @@ var dialogData = [
    ]},
   {scene:'在操场 · Trên sân tập',
    preQuiz:[
-     {q:'大卫今年多大？',opts:['20多岁','30多岁','十几岁'],ans:0},
-     {q:'大卫多高？',opts:['一米7几','一米8几','一米9几'],ans:1},
-     {q:'女的怎么知道大卫这么多事情？',opts:['是他同学','是他老师','是他邻居'],ans:0},
+     {q:'大卫今年多大？',opts:['20多岁','30多岁','十几岁'],ans:0,py:'Dàwèi jīnnián duō dà?',vn:'Năm nay David bao nhiêu tuổi?',optsPy:['20 duō suì','30 duō suì','Shí jǐ suì'],optsVn:['hơn 20 tuổi','hơn 30 tuổi','mười mấy tuổi']},
+     {q:'大卫多高？',opts:['一米7几','一米8几','一米9几'],ans:1,py:'Dàwèi duō gāo?',vn:'David cao bao nhiêu?',optsPy:['Yì mǐ 7 jǐ','Yì mǐ 8 jǐ','Yì mǐ 9 jǐ'],optsVn:['1 mét 7 mấy','1 mét 8 mấy','1 mét 9 mấy']},
+     {q:'女的怎么知道大卫这么多事情？',opts:['是他同学','是他老师','是他邻居'],ans:0,py:'Nǚ de zěnme zhīdao Dàwèi zhème duō shìqing?',vn:'Sao người nữ biết nhiều chuyện về David thế?',optsPy:['Shì tā tóngxué','Shì tā lǎoshī','Shì tā línjū'],optsVn:['là bạn học của anh ấy','là cô giáo của anh ấy','là hàng xóm của anh ấy']},
    ],
    lines:[
      {sp:0,zh:'大卫今年多大？',py:'Dàwèi jīnnián duō dà?',vn:'David năm nay bao nhiêu tuổi?'},
@@ -1560,9 +1560,9 @@ var dialogData = [
    ]},
   {scene:'在房间 · Trong phòng',
    preQuiz:[
-     {q:'张老师星期六休息吗？',opts:['休息','不休息','不知道'],ans:1},
-     {q:'张老师为什么没时间休息？',opts:['很忙','生病了','去旅游了'],ans:0},
-     {q:'张老师每天回来感觉怎么样？',opts:['很累','很高兴','没事'],ans:0},
+     {q:'张老师星期六休息吗？',opts:['休息','不休息','不知道'],ans:1,py:'Zhāng lǎoshī xīngqīliù xiūxi ma?',vn:'Thứ Bảy thầy Trương có nghỉ không?',optsPy:['Xiūxi','Bù xiūxi','Bù zhīdao'],optsVn:['nghỉ','không nghỉ','không biết']},
+     {q:'张老师为什么没时间休息？',opts:['很忙','生病了','去旅游了'],ans:0,py:'Zhāng lǎoshī wèi shénme méi shíjiān xiūxi?',vn:'Vì sao thầy Trương không có thời gian nghỉ?',optsPy:['Hěn máng','Shēngbìng le','Qù lǚyóu le'],optsVn:['rất bận','bị ốm rồi','đi du lịch rồi']},
+     {q:'张老师每天回来感觉怎么样？',opts:['很累','很高兴','没事'],ans:0,py:'Zhāng lǎoshī měitiān huílai gǎnjué zěnmeyàng?',vn:'Mỗi ngày về nhà thầy Trương thấy thế nào?',optsPy:['Hěn lèi','Hěn gāoxìng','Méishì'],optsVn:['rất mệt','rất vui','không sao']},
    ],
    lines:[
      {sp:0,zh:'张老师星期六也不休息啊。',py:'Zhāng lǎoshī xīngqīliù yě bù xiūxi a.',vn:'Thầy Trương thứ Bảy cũng không nghỉ ngơi à.'},

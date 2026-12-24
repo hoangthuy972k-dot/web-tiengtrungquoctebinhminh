@@ -2108,8 +2108,8 @@ var wbData = {
 var dialogData = [
   {scene:'白家月下课后问王老师问题 · Hỏi thêm một câu',
    preQuiz:[
-     {q:'白家月想再问王老师（　）。',opts:['一个问题','两个问题','这个问题'],ans:0},
-     {q:'王老师（　）那里卖不卖手机。',opts:['知道','不知道','也想知道'],ans:1},
+     {q:'白家月想再问王老师（　）。',opts:['一个问题','两个问题','这个问题'],ans:0,py:'Bái Jiāyuè xiǎng zài wèn Wáng lǎoshī (  ).',vn:'Bạch Gia Nguyệt muốn hỏi cô Vương thêm (...).',optsPy:['Yí gè wèntí','Liǎng gè wèntí','Zhège wèntí'],optsVn:['một câu hỏi','hai câu hỏi','câu hỏi này']},
+     {q:'王老师（　）那里卖不卖手机。',opts:['知道','不知道','也想知道'],ans:1,py:'Wáng lǎoshī (  ) nàli mài bu mài shǒujī.',vn:'Cô Vương (...) chỗ đó có bán điện thoại không.',optsPy:['Zhīdao','Bù zhīdao','Yě xiǎng zhīdao'],optsVn:['biết','không biết','cũng muốn biết']},
    ],
    lines:[
      {sp:0,zh:'王老师，我可以再问您一个问题吗？',py:'Wáng lǎoshī, wǒ kěyǐ zài wèn nín yí gè wèntí ma?',vn:'Thưa cô Vương, em có thể hỏi thêm cô một câu nữa không ạ?'},
@@ -2119,8 +2119,8 @@ var dialogData = [
    ]},
   {scene:'王一雪在咖啡馆里点早餐 · Gọi đồ uống',
    preQuiz:[
-     {q:'王一雪要喝（　）。',opts:['水','茶','牛奶'],ans:2},
-     {q:'王一雪还想吃（　）。',opts:['包子','面条儿','面包和鸡蛋'],ans:2},
+     {q:'王一雪要喝（　）。',opts:['水','茶','牛奶'],ans:2,py:'Wáng Yīxuě yào hē (  ).',vn:'Vương Nhất Tuyết muốn uống (...).',optsPy:['Shuǐ','Chá','Niúnǎi'],optsVn:['nước','trà','sữa']},
+     {q:'王一雪还想吃（　）。',opts:['包子','面条儿','面包和鸡蛋'],ans:2,py:'Wáng Yīxuě hái xiǎng chī (  ).',vn:'Vương Nhất Tuyết còn muốn ăn (...).',optsPy:['Bāozi','Miàntiáor','Miànbāo hé jīdàn'],optsVn:['bánh bao','mì sợi','bánh mì và trứng gà']},
    ],
    lines:[
      {sp:0,zh:'女士，请坐！您喝什么？',py:'Nǚshì, qǐng zuò! Nín hē shénme?',vn:'Mời cô ngồi! Cô uống gì ạ?'},
@@ -2130,8 +2130,8 @@ var dialogData = [
    ]},
   {scene:'刘明在餐馆点餐 · Gọi sủi cảo',
    preQuiz:[
-     {q:'刘明想吃（　）。',opts:['米饭','饺子','米饭和饺子'],ans:1},
-     {q:'刘明想喝（　）。',opts:['水','茶','牛奶'],ans:1},
+     {q:'刘明想吃（　）。',opts:['米饭','饺子','米饭和饺子'],ans:1,py:'Liú Míng xiǎng chī (  ).',vn:'Lưu Minh muốn ăn (...).',optsPy:['Mǐfàn','Jiǎozi','Mǐfàn hé jiǎozi'],optsVn:['cơm','sủi cảo','cơm và sủi cảo']},
+     {q:'刘明想喝（　）。',opts:['水','茶','牛奶'],ans:1,py:'Liú Míng xiǎng hē (  ).',vn:'Lưu Minh muốn uống (...).',optsPy:['Shuǐ','Chá','Niúnǎi'],optsVn:['nước','trà','sữa']},
    ],
    lines:[
      {sp:0,zh:'先生，请坐！您要什么？',py:'Xiānsheng, qǐng zuò! Nín yào shénme?',vn:'Mời anh ngồi! Anh cần gì ạ?'},

@@ -289,11 +289,13 @@
       the.innerHTML =
         '<div class="qn-moi">' +
           '<span class="qn-ic" aria-hidden="true">⚡</span>' +
-          '<div class="qn-moi-chu"><b>Em biết rồi? Làm ' + SO_CAU + ' câu để qua nhanh</b>' +
+          '<div class="qn-moi-chu"><b>Em đã biết phần này? Làm ' + SO_CAU + ' câu để qua nhanh</b>' +
           '<small>Đúng từ ' + CAN_DAT + '/' + SO_CAU + ' câu là bước “' + TEN_BUOC[buoc] + '” được tính xong. Mỗi ngày thử 1 lần.</small></div>' +
-          '<button type="button" class="btn btn-primary qn-nut" data-qn-bat>Làm ' + SO_CAU + ' câu</button>' +
+          '<button type="button" class="btn btn-ghost qn-nut" data-qn-bat>Thử ' + SO_CAU + ' câu</button>' +
         '</div><div class="qn-lam" data-qn-lam hidden></div>';
-      var dau = sec.querySelector('.vp-header');
+      // Nam duoi the 'Viec can lam' (app.js · veNhiemVu), gon 1 dong — viec chinh cua buoc van la hoc
+      the.classList.add('qn-gon');
+      var dau = sec.querySelector(':scope > .nv-buoc') || sec.querySelector('.vp-header');
       if (dau && dau.nextSibling) dau.parentNode.insertBefore(the, dau.nextSibling); else sec.appendChild(the);
       the.querySelector('[data-qn-bat]').addEventListener('click', function () {
         var l = docLs(KHOA_QN); l[khoaBuoc(lesson, buoc)] = homNay(); ghiLs(KHOA_QN, l);

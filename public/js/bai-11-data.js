@@ -1123,8 +1123,8 @@ const wuData = [
 var dialogData = [
   {scene:'在歌厅 · Trong phòng hát Karaoke',
    preQuiz:[
-     {q:'昨天和王方一起唱歌的人是谁？',opts:['男朋友','一个朋友，同学介绍的','她哥哥'],ans:1},
-     {q:'她认识这个朋友多久了？',opts:['很久了','昨天才第一次见','一个月'],ans:1},
+     {q:'昨天和王方一起唱歌的人是谁？',opts:['男朋友','一个朋友，同学介绍的','她哥哥'],ans:1,py:'Zuótiān hé Wáng Fāng yìqǐ chànggē de rén shì shéi?',vn:'Hôm qua ai đi hát cùng Vương Phương?',optsPy:['Nánpéngyou','Yí gè péngyou, tóngxué jièshào de','Tā gēge'],optsVn:['bạn trai','một người bạn do bạn học giới thiệu','anh trai cô ấy']},
+     {q:'她认识这个朋友多久了？',opts:['很久了','昨天才第一次见','一个月'],ans:1,py:'Tā rènshi zhège péngyou duōjiǔ le?',vn:'Cô ấy quen người bạn này bao lâu rồi?',optsPy:['Hěn jiǔ le','Zuótiān cái dì-yī cì jiàn','Yí gè yuè'],optsVn:['lâu rồi','hôm qua mới gặp lần đầu','1 tháng']},
    ],
    lines:[
      {sp:0,zh:'王方，昨天和你一起唱歌的人是谁？',py:'Wáng Fāng, zuótiān hé nǐ yìqǐ chàng gē de rén shì shéi?',vn:'Vương Phương, người hôm qua cùng hát karaoke với bạn là ai thế?'},
@@ -1134,9 +1134,9 @@ var dialogData = [
    ]},
   {scene:'在宿舍 · Trong phòng ký túc xá',
    preQuiz:[
-     {q:'看报纸的女孩子是谁？',opts:['姐姐','妹妹','同学'],ans:0},
-     {q:'写字的人是谁？',opts:['哥哥','弟弟','朋友'],ans:0},
-     {q:'哥哥比女的大几岁？',opts:['两岁','三岁','四岁'],ans:1},
+     {q:'看报纸的女孩子是谁？',opts:['姐姐','妹妹','同学'],ans:0,py:'Kàn bàozhǐ de nǚháizi shì shéi?',vn:'Cô gái đang đọc báo là ai?',optsPy:['Jiějie','Mèimei','Tóngxué'],optsVn:['chị gái','em gái','bạn học']},
+     {q:'写字的人是谁？',opts:['哥哥','弟弟','朋友'],ans:0,py:'Xiězì de rén shì shéi?',vn:'Người đang viết chữ là ai?',optsPy:['Gēge','Dìdi','Péngyou'],optsVn:['anh trai','em trai','bạn bè']},
+     {q:'哥哥比女的大几岁？',opts:['两岁','三岁','四岁'],ans:1,py:'Gēge bǐ nǚ de dà jǐ suì?',vn:'Anh trai hơn người nữ mấy tuổi?',optsPy:['Liǎng suì','Sān suì','Sì suì'],optsVn:['2 tuổi','3 tuổi','4 tuổi']},
    ],
    lines:[
      {sp:0,zh:'左边这个看报纸的女孩子是你姐姐吗？',py:'Zuǒbiān zhège kàn bàozhǐ de nǚháizi shì nǐ jiějie ma?',vn:'Cô gái xem báo ở bên trái có phải chị gái bạn không?'},
@@ -1146,8 +1146,8 @@ var dialogData = [
    ]},
   {scene:'在商店 · Ở cửa hàng',
    preQuiz:[
-     {q:'今天的西瓜多少钱一斤？',opts:['两块五','三块五','四块五'],ans:1},
-     {q:'今天的西瓜和昨天比怎么样？',opts:['比昨天便宜','比昨天贵','一样'],ans:0},
+     {q:'今天的西瓜多少钱一斤？',opts:['两块五','三块五','四块五'],ans:1,py:'Jīntiān de xīguā duōshao qián yì jīn?',vn:'Dưa hấu hôm nay bao nhiêu tiền một cân?',optsPy:['Liǎng kuài wǔ','Sān kuài wǔ','Sì kuài wǔ'],optsVn:['2 tệ rưỡi','3 tệ rưỡi','4 tệ rưỡi']},
+     {q:'今天的西瓜和昨天比怎么样？',opts:['比昨天便宜','比昨天贵','一样'],ans:0,py:'Jīntiān de xīguā hé zuótiān bǐ zěnmeyàng?',vn:'Dưa hấu hôm nay so với hôm qua thế nào?',optsPy:['Bǐ zuótiān piányi','Bǐ zuótiān guì','Yíyàng'],optsVn:['rẻ hơn hôm qua','đắt hơn hôm qua','như nhau']},
    ],
    lines:[
      {sp:0,zh:'今天的西瓜怎么卖？',py:'Jīntiān de xīguā zěnme mài?',vn:'Dưa hấu hôm nay bán thế nào vậy?'},
@@ -1156,9 +1156,9 @@ var dialogData = [
    ]},
   {scene:'在学校 · Ở trường học',
    preQuiz:[
-     {q:'前面说话的人是谁？',opts:['汉语老师','校长','同学'],ans:0},
-     {q:'这位老师是什么时候来的？',opts:['今年','去年','前年'],ans:1},
-     {q:'这位老师比女的的老师大还是小？',opts:['大两岁','小两岁','一样大'],ans:1},
+     {q:'前面说话的人是谁？',opts:['汉语老师','校长','同学'],ans:0,py:'Qiánmian shuōhuà de rén shì shéi?',vn:'Người đang nói chuyện ở phía trước là ai?',optsPy:['Hànyǔ lǎoshī','Xiàozhǎng','Tóngxué'],optsVn:['thầy giáo tiếng Trung','hiệu trưởng','bạn học']},
+     {q:'这位老师是什么时候来的？',opts:['今年','去年','前年'],ans:1,py:'Zhè wèi lǎoshī shì shénme shíhou lái de?',vn:'Thầy giáo này đến từ khi nào?',optsPy:['Jīnnián','Qùnián','Qiánnián'],optsVn:['năm nay','năm ngoái','năm kia']},
+     {q:'这位老师比女的的老师大还是小？',opts:['大两岁','小两岁','一样大'],ans:1,py:'Zhè wèi lǎoshī bǐ nǚ de de lǎoshī dà háishi xiǎo?',vn:'Thầy giáo này lớn hơn hay nhỏ hơn thầy giáo của người nữ?',optsPy:['Dà liǎng suì','Xiǎo liǎng suì','Yíyàng dà'],optsVn:['lớn hơn 2 tuổi','nhỏ hơn 2 tuổi','bằng tuổi']},
    ],
    lines:[
      {sp:0,zh:'前面说话的那个人就是我的汉语老师，你可能不认识他。',py:'Qiánmiàn shuōhuà de nàge rén jiùshì wǒ de Hànyǔ lǎoshī, nǐ kěnéng bú rènshi tā.',vn:'Người nói chuyện phía trước chính là giáo viên tiếng Trung của chúng tớ, có thể bạn không quen thầy ấy đâu.'},

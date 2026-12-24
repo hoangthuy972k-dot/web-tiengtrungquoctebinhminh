@@ -1371,9 +1371,9 @@ const wuData = [
 var dialogData = [
   {scene:'在学校 · Bàn chuyện đi du lịch',
    preQuiz:[
-     {q:'男的要去哪儿旅游？',opts:['北京','上海','广州'],ans:0},
-     {q:'女的觉得几月去最好？',opts:['八月','九月','十月'],ans:1},
-     {q:'为什么九月最好？',opts:['东西便宜','天气不冷也不热','人不多'],ans:1},
+     {q:'男的要去哪儿旅游？',opts:['北京','上海','广州'],ans:0,py:'Nán de yào qù nǎr lǚyóu?',vn:'Người nam muốn đi du lịch ở đâu?',optsPy:['Běijīng','Shànghǎi','Guǎngzhōu'],optsVn:['Bắc Kinh','Thượng Hải','Quảng Châu']},
+     {q:'女的觉得几月去最好？',opts:['八月','九月','十月'],ans:1,py:'Nǚ de juéde jǐ yuè qù zuì hǎo?',vn:'Người nữ thấy đi vào tháng mấy là tốt nhất?',optsPy:['Bāyuè','Jiǔyuè','Shíyuè'],optsVn:['tháng 8','tháng 9','tháng 10']},
+     {q:'为什么九月最好？',opts:['东西便宜','天气不冷也不热','人不多'],ans:1,py:'Wèi shénme jiǔyuè zuì hǎo?',vn:'Vì sao tháng 9 là tốt nhất?',optsPy:['Dōngxi piányi','Tiānqì bù lěng yě bú rè','Rén bù duō'],optsVn:['đồ đạc rẻ','thời tiết không lạnh cũng không nóng','không đông người']},
    ],
    lines:[
      {sp:0,zh:'我要去北京旅游，你觉得什么时候去最好？',py:'Wǒ yào qù Běijīng lǚyóu, nǐ juéde shénme shíhou qù zuì hǎo?',vn:'Tôi muốn đi Bắc Kinh du lịch, bạn nghĩ đi vào thời gian nào là tốt nhất?'},
@@ -1383,9 +1383,9 @@ var dialogData = [
    ]},
   {scene:'看照片 · Rủ nhau đi đá bóng',
    preQuiz:[
-     {q:'男的最喜欢什么运动？',opts:['踢足球','游泳','打篮球'],ans:0},
-     {q:'他们打算什么时候去踢足球？',opts:['早上','下午','晚上'],ans:1},
-     {q:'女的同意一起去吗？',opts:['同意','不同意','没有回答'],ans:0},
+     {q:'男的最喜欢什么运动？',opts:['踢足球','游泳','打篮球'],ans:0,py:'Nán de zuì xǐhuan shénme yùndòng?',vn:'Người nam thích môn thể thao nào nhất?',optsPy:['Tī zúqiú','Yóuyǒng','Dǎ lánqiú'],optsVn:['đá bóng','bơi','chơi bóng rổ']},
+     {q:'他们打算什么时候去踢足球？',opts:['早上','下午','晚上'],ans:1,py:'Tāmen dǎsuàn shénme shíhou qù tī zúqiú?',vn:'Họ định khi nào đi đá bóng?',optsPy:['Zǎoshang','Xiàwǔ','Wǎnshang'],optsVn:['buổi sáng','buổi chiều','buổi tối']},
+     {q:'女的同意一起去吗？',opts:['同意','不同意','没有回答'],ans:0,py:'Nǚ de tóngyì yìqǐ qù ma?',vn:'Người nữ có đồng ý đi cùng không?',optsPy:['Tóngyì','Bù tóngyì','Méiyǒu huídá'],optsVn:['đồng ý','không đồng ý','không trả lời']},
    ],
    lines:[
      {sp:0,zh:'你喜欢什么运动？',py:'Nǐ xǐhuan shénme yùndòng?',vn:'Bạn thích môn thể thao nào?'},
@@ -1395,9 +1395,9 @@ var dialogData = [
    ]},
   {scene:'在家里 · Bàn chuyện mua ghế mới',
    preQuiz:[
-     {q:'他们打算买什么？',opts:['椅子','桌子','杯子'],ans:0},
-     {q:'他们打算什么时候去买？',opts:['今天晚上','明天下午','后天早上'],ans:1},
-     {q:'女的明天几点能回来？',opts:['两点多','三点多','四点多'],ans:1},
+     {q:'他们打算买什么？',opts:['椅子','桌子','杯子'],ans:0,py:'Tāmen dǎsuàn mǎi shénme?',vn:'Họ định mua gì?',optsPy:['Yǐzi','Zhuōzi','Bēizi'],optsVn:['ghế','bàn','cốc']},
+     {q:'他们打算什么时候去买？',opts:['今天晚上','明天下午','后天早上'],ans:1,py:'Tāmen dǎsuàn shénme shíhou qù mǎi?',vn:'Họ định khi nào đi mua?',optsPy:['Jīntiān wǎnshang','Míngtiān xiàwǔ','Hòutiān zǎoshang'],optsVn:['tối nay','chiều mai','sáng ngày kia']},
+     {q:'女的明天几点能回来？',opts:['两点多','三点多','四点多'],ans:1,py:'Nǚ de míngtiān jǐ diǎn néng huílai?',vn:'Ngày mai mấy giờ người nữ về được?',optsPy:['Liǎng diǎn duō','Sān diǎn duō','Sì diǎn duō'],optsVn:['hơn 2 giờ','hơn 3 giờ','hơn 4 giờ']},
    ],
    lines:[
      {sp:0,zh:'我们要不要买几个新的椅子？',py:'Wǒmen yào bu yào mǎi jǐ ge xīn de yǐzi?',vn:'Chúng ta có cần mua vài chiếc ghế mới không?'},
@@ -1407,9 +1407,9 @@ var dialogData = [
    ]},
   {scene:'在家里 · Nói chuyện về con mèo',
    preQuiz:[
-     {q:'那只猫叫什么名字？',opts:['花花','毛毛','球球'],ans:0},
-     {q:'男的觉得猫的什么最漂亮？',opts:['眼睛','耳朵','尾巴'],ans:0},
-     {q:'那只猫多大了？',opts:['三个多月','六个多月','一年多'],ans:1},
+     {q:'那只猫叫什么名字？',opts:['花花','毛毛','球球'],ans:0,py:'Nà zhī māo jiào shénme míngzi?',vn:'Con mèo đó tên là gì?',optsPy:['Huāhua','Máomao','Qiúqiu'],optsVn:['Hoa Hoa','Mao Mao','Cầu Cầu']},
+     {q:'男的觉得猫的什么最漂亮？',opts:['眼睛','耳朵','尾巴'],ans:0,py:'Nán de juéde māo de shénme zuì piàoliang?',vn:'Người nam thấy cái gì của con mèo đẹp nhất?',optsPy:['Yǎnjing','Ěrduo','Wěiba'],optsVn:['đôi mắt','cái tai','cái đuôi']},
+     {q:'那只猫多大了？',opts:['三个多月','六个多月','一年多'],ans:1,py:'Nà zhī māo duō dà le?',vn:'Con mèo đó bao nhiêu tuổi rồi?',optsPy:['Sān gè duō yuè','Liù gè duō yuè','Yì nián duō'],optsVn:['hơn 3 tháng','hơn 6 tháng','hơn 1 năm']},
    ],
    lines:[
      {sp:0,zh:'桌子下面有个猫。',py:'Zhuōzi xiàmiàn yǒu ge māo.',vn:'Dưới gầm bàn có một con mèo kìa.'},

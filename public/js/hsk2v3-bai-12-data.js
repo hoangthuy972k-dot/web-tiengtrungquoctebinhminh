@@ -1070,8 +1070,8 @@ var dialogData = [
   {
     scene: '在房间 · Trong phòng (nhận điện thoại của Gia Nguyệt)',
     preQuiz: [
-      { q: '白家月今天什么时候有课？', opts: ['上午', '下午', '晚上'], ans: 1 },
-      { q: '北京天气怎么样？', opts: ['不是晴天', '正下着雪', '有点儿冷'], ans: 2 }
+      { q: '白家月今天什么时候有课？', opts: ['上午', '下午', '晚上'], ans: 1, py: 'Bái Jiāyuè jīntiān shénme shíhou yǒu kè?', vn: 'Hôm nay Bạch Gia Nguyệt có tiết học lúc nào?', optsPy: ['Shàngwǔ', 'Xiàwǔ', 'Wǎnshang'], optsVn: ['buổi sáng', 'buổi chiều', 'buổi tối'] },
+      { q: '北京天气怎么样？', opts: ['不是晴天', '正下着雪', '有点儿冷'], ans: 2, py: 'Běijīng tiānqì zěnmeyàng?', vn: 'Thời tiết Bắc Kinh thế nào?', optsPy: ['Bú shì qíngtiān', 'Zhèng xiàzhe xuě', 'Yǒudiǎnr lěng'], optsVn: ['không phải trời nắng', 'đang có tuyết rơi', 'hơi lạnh'] }
     ],
     lines: [
       { sp: 0, zh: '喂，家月，是你啊！有什么事情吗？', py: 'Wèi, Jiāyuè, shì nǐ a! Yǒu shénme shìqing ma?', vn: 'A lô, Gia Nguyệt, là em à! Có việc gì không?' },
@@ -1085,8 +1085,8 @@ var dialogData = [
   {
     scene: '在客厅 · Trong phòng khách (gọi cho Vương Nhất Phi)',
     preQuiz: [
-      { q: '王一飞那里的天气怎么样？', opts: ['晴', '阴', '下雪'], ans: 2 },
-      { q: '王一飞现在要去做什么？', opts: ['上课', '穿衣服', '买吃的'], ans: 2 }
+      { q: '王一飞那里的天气怎么样？', opts: ['晴', '阴', '下雪'], ans: 2, py: 'Wáng Yīfēi nàli de tiānqì zěnmeyàng?', vn: 'Thời tiết chỗ Vương Nhất Phi thế nào?', optsPy: ['Qíng', 'Yīn', 'Xià xuě'], optsVn: ['nắng', 'âm u', 'có tuyết'] },
+      { q: '王一飞现在要去做什么？', opts: ['上课', '穿衣服', '买吃的'], ans: 2, py: 'Wáng Yīfēi xiànzài yào qù zuò shénme?', vn: 'Bây giờ Vương Nhất Phi định đi làm gì?', optsPy: ['Shàngkè', 'Chuān yīfu', 'Mǎi chī de'], optsVn: ['lên lớp', 'mặc quần áo', 'mua đồ ăn'] }
     ],
     lines: [
       { sp: 0, zh: '喂，一飞，听家月说你那边下雪了，下得大不大？', py: 'Wèi, Yīfēi, tīng Jiāyuè shuō nǐ nàbian xià xuě le, xià de dà bu dà?', vn: 'A lô, Nhất Phi à, nghe Gia Nguyệt nói chỗ em tuyết rơi rồi, tuyết to không em?' },
@@ -1101,8 +1101,8 @@ var dialogData = [
   {
     scene: '在房间 · Trong phòng (Lý Văn rủ chạy bộ)',
     preQuiz: [
-      { q: '李文找白家月做什么？', opts: ['一起去跑步', '一起坐地铁', '一起见朋友'], ans: 0 },
-      { q: '李文怎么去找白家月？', opts: ['跑步', '打车', '坐地铁'], ans: 2 }
+      { q: '李文找白家月做什么？', opts: ['一起去跑步', '一起坐地铁', '一起见朋友'], ans: 0, py: 'Lǐ Wén zhǎo Bái Jiāyuè zuò shénme?', vn: 'Lý Văn tìm Bạch Gia Nguyệt để làm gì?', optsPy: ['Yìqǐ qù pǎobù', 'Yìqǐ zuò dìtiě', 'Yìqǐ jiàn péngyou'], optsVn: ['cùng đi chạy bộ', 'cùng đi tàu điện ngầm', 'cùng đi gặp bạn'] },
+      { q: '李文怎么去找白家月？', opts: ['跑步', '打车', '坐地铁'], ans: 2, py: 'Lǐ Wén zěnme qù zhǎo Bái Jiāyuè?', vn: 'Lý Văn đến tìm Bạch Gia Nguyệt bằng cách nào?', optsPy: ['Pǎobù', 'Dǎchē', 'Zuò dìtiě'], optsVn: ['chạy bộ', 'đi taxi', 'đi tàu điện ngầm'] }
     ],
     lines: [
       { sp: 3, zh: '喂，家月，今天天气不错，我们去跑步吧！', py: 'Wèi, Jiāyuè, jīntiān tiānqì búcuò, wǒmen qù pǎobù ba!', vn: 'A lô, Gia Nguyệt à, hôm nay thời tiết khá đẹp, chúng ta đi chạy bộ nhé!' },
@@ -1117,8 +1117,8 @@ var dialogData = [
   {
     scene: '在房间 · Trong phòng (Bạch Gia Nguyệt viết nhật ký)',
     preQuiz: [
-      { q: '这几天白家月是怎么去学校的？', opts: ['跑步', '走路', '坐地铁'], ans: 2 },
-      { q: '李文让白家月跟他去做什么？', opts: ['跑步', '坐地铁', '等朋友'], ans: 0 }
+      { q: '这几天白家月是怎么去学校的？', opts: ['跑步', '走路', '坐地铁'], ans: 2, py: 'Zhè jǐ tiān Bái Jiāyuè shì zěnme qù xuéxiào de?', vn: 'Mấy hôm nay Bạch Gia Nguyệt đến trường bằng cách nào?', optsPy: ['Pǎobù', 'Zǒulù', 'Zuò dìtiě'], optsVn: ['chạy bộ', 'đi bộ', 'đi tàu điện ngầm'] },
+      { q: '李文让白家月跟他去做什么？', opts: ['跑步', '坐地铁', '等朋友'], ans: 0, py: 'Lǐ Wén ràng Bái Jiāyuè gēn tā qù zuò shénme?', vn: 'Lý Văn rủ Bạch Gia Nguyệt đi cùng để làm gì?', optsPy: ['Pǎobù', 'Zuò dìtiě', 'Děng péngyou'], optsVn: ['chạy bộ', 'đi tàu điện ngầm', 'đợi bạn'] }
     ],
     lines: [
       { sp: 0, zh: '前几天天气不好，我没走路，每天坐两站地铁去学校。', py: 'Qián jǐ tiān tiānqì bù hǎo, wǒ méi zǒulù, měi tiān zuò liǎng zhàn dìtiě qù xuéxiào.', vn: 'Mấy hôm trước thời tiết xấu, tôi không đi bộ mà mỗi ngày đều đi hai trạm tàu điện ngầm để đến trường.' },

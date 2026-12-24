@@ -574,11 +574,19 @@
     state.scores = [];
     for (var i = 0; i < state.teams; i++) state.scores.push(0);
   }
+  // Keo co chi hai to dau (chon o hai ben san): bang diem chi hien hai to do; tro khac hien lai du cac to
+  function toDangChoi(i) {
+    var t = state.tug;
+    return !(state.game === 'tug' && t && state.teams > 2) || i === t.L || i === t.R;
+  }
   function renderScorebar() {
-    var top = Math.max.apply(null, state.scores);
+    var top = Math.max.apply(null, state.scores.filter(function (s, i) { return toDangChoi(i); }));
+    // keo co: to ben trai san dung truoc, to ben phai dung sau (cung phia voi san)
+    var dangKeo = state.game === 'tug' && state.tug && state.teams > 2;
     $('#lopScorebar').innerHTML = state.scores.map(function (s, i) {
+      if (!toDangChoi(i)) return '';
       var x2 = fx.x2[i] ? ' on' : fx.used[i] ? ' used' : '';
-      return '<div class="lop-team' + (s > 0 && s === top ? ' lead' : '') + (fx.bump === i ? ' bump' : '') + '" style="--tc:' + teamColor(i) + '">' +
+      return '<div class="lop-team' + (s > 0 && s === top ? ' lead' : '') + (fx.bump === i ? ' bump' : '') + '" style="--tc:' + teamColor(i) + (dangKeo ? ';order:' + (i === state.tug.L ? 0 : 1) : '') + '">' +
         '<div class="lop-team-m">' + teamBadge(i) + (s > 0 && s === top ? '<img class="lop-crown" src="/images/game/lop-vuong-mien.svg" alt="" draggable="false">' : '') + '</div>' +
         '<div class="lop-team-info"><div class="lop-team-name">' + esc(teamName(i)) + '</div>' +
           '<div class="lop-team-meta">' +
@@ -591,7 +599,7 @@
           '<button type="button" data-team="' + i + '" data-d="-1">−</button>' +
         '</div></div>';
     }).join('') +
-    '<button type="button" class="lop-mini-btn" id="lopResetScore" style="align-self:center">Xoá điểm</button>';
+    '<button type="button" class="lop-mini-btn" id="lopResetScore" style="align-self:center;order:2">Xoá điểm</button>';
     fx.bump = -1; fx.float = null;
     $all('#lopScorebar [data-x2]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -1164,7 +1172,10 @@
   /* ---- Keo co: hai to, to nao tra loi dung truoc keo nut day ve phia minh 1 nac ---- */
   function dealTug() {
     mcDeal();
-    state.tug = { L: 0, R: Math.min(1, state.teams - 1), pos: 0, max: 5, xong: -1, da: false };
+    // Van moi giu hai to co dang chon (khong quay ve to 1 – to 2)
+    var cu = state.tug, L = 0, R = Math.min(1, state.teams - 1);
+    if (cu && cu.L < state.teams && cu.R < state.teams && cu.L !== cu.R) { L = cu.L; R = cu.R; }
+    state.tug = { L: L, R: R, pos: 0, max: 5, xong: -1, da: false };
   }
   function tugPct() { var t = state.tug; return 50 + t.pos * (42 / t.max); }
   function renderTug() {
@@ -1214,12 +1225,13 @@
         if (t[khac] === v) t[khac] = t[side]; // chon trung thi doi cho hai ben
         t[side] = v;
         renderTug();
+        renderScorebar();
       });
     });
     $all('#lopStage .lop-team-act').forEach(function (b) {
       b.addEventListener('click', function () { tugWin(b.getAttribute('data-side')); });
     });
-    if ($('#lopTugNew')) $('#lopTugNew').addEventListener('click', function () { dealTug(); renderTug(); resetTimer(); });
+    if ($('#lopTugNew')) $('#lopTugNew').addEventListener('click', function () { dealTug(); renderTug(); renderScorebar(); resetTimer(); });
     if ($('#lopMcReveal')) $('#lopMcReveal').addEventListener('click', mcReveal);
     if ($('#lopMcNext')) $('#lopMcNext').addEventListener('click', tugNext);
     if ($('#lopTugQr')) $('#lopTugQr').addEventListener('click', function () {
@@ -1853,10 +1865,13 @@
     renderBingo();
   }
 
+  function bingoCo() { return (state.bingoWords || []).length >= 9 ? 3 : 2; }
   function renderBingo() {
     if (state.bingoPhase === 'write') {
+      // bai it tu (HSK1 bai 1 chi 6 tu): luoi 2×2 chon 4 tu, thay cho 3×3 chon 9 tu khong du tu
+      var lw = bingoCo();
       $('#lopStage').innerHTML =
-        '<div class="lop-stage-head"><span>Bước 1 · Mỗi em kẻ lưới <b>3×3</b> trong vở rồi chọn <b>9</b> trong ' +
+        '<div class="lop-stage-head"><span>Bước 1 · Mỗi em kẻ lưới <b>' + lw + '×' + lw + '</b> trong vở rồi chọn <b>' + (lw * lw) + '</b> trong ' +
           state.bingoWords.length + ' từ dưới đây để điền vào</span>' +
           (state.bingoWords.length < 13
             ? '<span class="lop-point">⚠️ Ít từ quá — nên chọn thêm bài để có từ 15 từ trở lên</span>'
@@ -1881,7 +1896,7 @@
 
     var cur = state.bingoCalled[state.bingoCalled.length - 1];
     $('#lopStage').innerHTML =
-      '<div class="lop-stage-head"><span>Bước 2 · Nghe nghĩa, ai có từ đó thì gạch. Đủ 3 ô thẳng hàng thì hô <b>中了!</b></span>' +
+      '<div class="lop-stage-head"><span>Bước 2 · Nghe nghĩa, ai có từ đó thì gạch. Đủ ' + bingoCo() + ' ô thẳng hàng thì hô <b>中了!</b></span>' +
         '<span class="lop-point">Đã gọi ' + state.bingoCalled.length + '/' + state.bingoWords.length + '</span></div>' +
       (cur
         ? '<div class="lop-bingo-call">' +
@@ -3536,7 +3551,7 @@
     }
 
     if (game === 'abc') { dealAbc(); renderAbc(); }
-    else if (game === 'tug') { dealTug(); renderTug(); }
+    else if (game === 'tug') { dealTug(); renderTug(); renderScorebar(); }
     else if (game === 'mine') { dealMine(); renderMine(); }
     else if (game === 'train') { dealTrain(); renderTrain(); }
     else if (game === 'nhip') startNhip();

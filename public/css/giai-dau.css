@@ -160,6 +160,10 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px soli
 .gd-luat li { margin: 6px 0; }
 
 @media (max-width: 380px) {
+  /* 320px: "← Trang chủ" không bẻ 2 dòng cạnh ô đếm giờ */
+  .gd-top { gap: 8px; flex-wrap: wrap; }
+  .gd-ve { white-space: nowrap; padding: 0 12px; }
+  .gd-gio { padding: 0 10px; font-size: .84rem; }
   .gd-so3 b { font-size: 1.15rem; }
   .gd-bac { grid-template-columns: repeat(2, 1fr); }
 }

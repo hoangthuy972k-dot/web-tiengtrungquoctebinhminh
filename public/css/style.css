@@ -1569,7 +1569,7 @@ body.pinyin-hidden .vocab-table td.pinyin-cell {
 .wc-di { margin-top: auto; padding-top: 6px; font-weight: 800; color: var(--fg-red-600); }
 .welcome-phu { margin: 0 0 16px; font-size: .88rem; color: var(--fg-gray-600); }
 .welcome-phu a, .welcome-link { color: var(--xt-1f6f5c); font-weight: 700; }
-.welcome-link { padding: 0; border: 0; background: none; font: inherit; text-decoration: underline; cursor: pointer; }
+.welcome-link { padding: 10px 0; margin: -10px 0; border: 0; background: none; font: inherit; text-decoration: underline; cursor: pointer; } /* vung bam cao hon, dong chu giu nguyen */
 @media (max-width: 640px) { .welcome-cua { grid-template-columns: minmax(0, 1fr); } }
 .welcome-points { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
 .welcome-points li { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; padding: 12px; border-radius: var(--radius-md); background: var(--color-gray-50); }
@@ -1862,6 +1862,12 @@ body.pinyin-hidden .vocab-table td.pinyin-cell {
 .path-bar[hidden] { display: none; }
 @media (max-width: 1079px) {
   .path-bar { left: 12px; right: 92px; bottom: calc(var(--bottom-nav-h) + 12px); }
+  /* đang làm 1 bước: cột nút nổi (trợ giúp, Zalo) đã ẩn (widgets.css) -> thanh lộ trình dùng hết bề ngang,
+     tên bước "Hội thoại", "Kiểm tra cuối bài" không bị bẻ 2 dòng */
+  body:has(.dash-section[id$="Practice"]:not([hidden])) .path-bar,
+  body:has(#srsPractice:not([hidden])) .path-bar { right: 12px; }
+  /* chân trang cuối bài không nằm khuất dưới thanh lộ trình */
+  body.has-path-bar .app-main { padding-bottom: calc(var(--bottom-nav-h) + 140px + env(safe-area-inset-bottom)); }
 }
 body.has-path-bar .dash-section { padding-bottom: 96px; }
 .pb-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
@@ -9194,6 +9200,8 @@ html.ho-tro-toi .dash-cta-card .btn-white.btn-white {
 .level-card.is-teal { --lv: #0b746b; }
 .level-card.is-green { --lv: #23744f; }
 .bn-item { font-size: .8rem; }
+/* màn 320–360px: nhãn thanh dưới (Trang chủ, Xếp hạng…) giữ 1 dòng */
+@media (max-width: 360px) { .bn-item { font-size: .72rem; white-space: nowrap; letter-spacing: -.01em; } }
 /* ===== Kiem tra cuoi bai: phan hoi sau moi cau, cau tu go, danh sach cau sai (2026-10) ===== */
 .fq-fb { margin-top: var(--space-4); padding: 12px 14px; border-radius: var(--radius-md); border: 1.5px solid var(--color-gray-200); background: var(--color-surface); line-height: 1.55; }
 .fq-fb p { margin: 0 0 6px; }
@@ -9305,7 +9313,7 @@ html.ho-tro-toi .dash-cta-card .btn-white.btn-white {
 .streak-note { margin: 0 0 var(--space-3); }
 .streak-freeze { margin: 0 0 4px; font-size: 0.8rem; line-height: 1.45; color: var(--fg-gray-700); }
 .streak-rule { font-size: 0.78rem; color: var(--fg-text-muted); }
-.streak-rule summary { cursor: pointer; font-weight: 700; color: var(--fg-gray-600); width: max-content; max-width: 100%; }
+.streak-rule summary { cursor: pointer; font-weight: 700; color: var(--fg-gray-600); width: max-content; max-width: 100%; padding: 11px 0; margin: -8px 0; } /* vung bam ~44px ma khong day bo cuc */
 .streak-rule summary:focus-visible { outline: 2px solid var(--color-red-500); outline-offset: 2px; border-radius: 4px; }
 .streak-rule p { margin: 6px 0 0; line-height: 1.5; }
 

@@ -5,15 +5,15 @@
 (function () {
   'use strict';
   var KHOA = 'hyv_lien_he';
-  // Dien thoai: tron nho chu "Zalo"; may tinh: vien thuoc co chu day du
+  // Dien thoai: tron nho chu "Zalo" (thang cot voi nut len dau trang / tro giup); may tinh: vien thuoc co chu day du
   var CSS =
-    '.hw-zalo-fab{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:48px;height:48px;padding:0 6px;margin-right:4px;' +
+    '.hw-zalo-fab{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:48px;height:48px;padding:0 6px;' +
       'border-radius:999px;background:#0068ff;color:#fff;text-decoration:none;font-family:"Be Vietnam Pro",sans-serif;font-weight:800;font-size:13px;line-height:1;' +
       'box-shadow:0 0 0 2px #fff,0 6px 16px rgba(0,54,140,.28);transition:transform .18s ease}' +
     '.hw-zalo-fab:hover{transform:translateY(-2px)}' +
     '.hw-zalo-fab:focus-visible{outline:3px solid #f2bf6b;outline-offset:2px}' +
     '.hw-zalo-dai{display:none}' +
-    '@media (min-width:768px){.hw-zalo-fab{padding:0 16px 0 7px}' +
+    '@media (min-width:768px){.hw-zalo-fab{padding:0 16px 0 7px;margin-right:4px}' +
       '.hw-zalo-chu{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#0068ff;font-size:11px}' +
       '.hw-zalo-dai{display:inline;font-size:14px;font-weight:700}}' +
     '@media print{.hw-zalo-fab{display:none}}';
@@ -49,7 +49,11 @@
     a.innerHTML = '<span class="hw-zalo-chu" aria-hidden="true">Zalo</span><span class="hw-zalo-dai">Hỏi cô qua Zalo</span>';
     stack.insertBefore(a, document.getElementById('hwTopFab') || document.getElementById('hwHelpFab') || null);
   }
-  function chay() { lay().then(function (z) { if (z) gan(z, 0); }).catch(function () { /* khong co mang -> khong hien */ }); }
+  function chay() {
+    // /lop-hoc da co nut lon "Nhắn Zalo cho cô" ngay dau trang -> khong them nut noi thu hai
+    if (/^\/lop-hoc\/?$/.test(location.pathname)) return;
+    lay().then(function (z) { if (z) gan(z, 0); }).catch(function () { /* khong co mang -> khong hien */ });
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', chay);
   else chay();
 })();

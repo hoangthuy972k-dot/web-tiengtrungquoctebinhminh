@@ -1907,7 +1907,7 @@ var vocabData = [
   "em": "⚖️",
   "lesson": 1,
   "explain": [
-   "Việc này liên quan tới … (这件事关系到). Sách cho: 事关安全 | 事关责任 | 台湾问题事关中国的核心利益.",
+   "Việc này liên quan tới … (这件事关系到). Sách cho: 事关安全 | 事关责任. Câu ví dụ: 这个决定事关公司的长远利益 (quyết định này liên quan tới lợi ích lâu dài của công ty).",
    "Văn viết, gọn hơn 关系到 / 涉及; thường dùng cho chuyện quan trọng: 事关重大 (hệ trọng), 事关全局, 事关……的切身利益. Chủ ngữ là sự việc; tân ngữ thường là danh từ trừu tượng. Xem điểm ngữ pháp 4."
   ],
   "usage": "Theo sách: 事关安全, 事关责任. Thêm: 事关重大, 事关全局, 事关……的切身利益, 事关生死. (từ mở rộng *)",

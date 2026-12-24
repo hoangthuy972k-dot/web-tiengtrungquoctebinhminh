@@ -14,7 +14,7 @@
 
 /* tran dau */
 .lkq-tran { --k: clamp(110px, 21vh, 190px); display: flex; flex-direction: column; gap: 12px; max-width: 1300px; margin: 0 auto; }
-.lkq-dau { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }
+.lkq-dau:not(.ltr-sanh-lan) { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }
 .lkq-to {
   --c: #e0573f; display: flex; flex-direction: column; padding: 8px 16px; border: 3px solid #2b1d3a; border-radius: 18px;
   background: var(--c); color: #fff; box-shadow: 0 5px 0 #2b1d3a; text-shadow: 0 2px 0 rgba(0, 0, 0, .2);
@@ -87,7 +87,7 @@
 .lkq-thang b { color: var(--c); }
 .lkq-thang small { display: block; margin-top: 6px; font-size: 1rem; font-weight: 700; color: #5b4632; }
 @keyframes tc-nay { from { transform: scale(.6); opacity: 0; } }
-@media (max-width: 900px) { .lkq-dau { grid-template-columns: 1fr 1fr; } .lkq-gio-o { grid-column: 1 / -1; justify-self: center; order: -1; } }
+@media (max-width: 900px) { .lkq-dau:not(.ltr-sanh-lan) { grid-template-columns: 1fr 1fr; } .lkq-gio-o { grid-column: 1 / -1; justify-self: center; order: -1; } }
 
 /* nut chon cach choi tren man keo co cua lop.js (khong sua lop.css) */
 .lop-tug-cach { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; font-weight: 700; }

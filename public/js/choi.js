@@ -129,8 +129,16 @@
       if (e.status === 404) {
         return fetch('/api/thi-lop/' + ma + '/thong-tin').then(function (r) {
           if (r.ok) { location.href = '/thi?ma=' + ma; return; }
-          $('loiVao').textContent = e.message;
-        }, function () { $('loiVao').textContent = e.message; });
+          // Ma cua phong Doi khang 1–1 (/dk): phong co that thi tra 403 (chua vao), khong co thi 404
+          return fetch('/api/dk/' + ma + '/hs', { cache: 'no-store' }).then(function (r2) {
+            if (r2.status !== 404 && r2.status < 500) {
+              try { localStorage.setItem('hyv_choi_ten', ten); } catch (er) { /* bo qua */ }
+              location.href = '/dk?ma=' + ma;
+              return;
+            }
+            $('loiVao').textContent = e.message;
+          });
+        }).catch(function () { $('loiVao').textContent = e.message; });
       }
       $('loiVao').textContent = e.message;
     }).then(function () { $('nutVao').disabled = false; });
@@ -517,7 +525,7 @@
   }
   function veBangChuong(d) {
     var c = d.cau || {}, b = $('rcBang'), t, cls;
-    if (c.cuu) { t = '🛟 CÂU CỨU TRỢ — đúng và nhanh để trở lại sàn!'; cls = 'is-cuu'; }
+    if (c.cuu) { t = '🆘 CÂU CỨU TRỢ — đúng và nhanh để trở lại sàn!'; cls = 'is-cuu'; }
     else if (c.cuoi) { t = '🔔 CÂU CHUÔNG VÀNG' + (d.con ? '' : ' · luyện tập, không tính điểm'); cls = 'is-vang'; }
     else if (d.con) { t = '🟡 Em đang trên sàn — trả lời đúng để ở lại!'; cls = 'is-con'; }
     else { t = 'Em đã rời sàn — luyện tập, không tính điểm'; cls = 'is-luyen'; }

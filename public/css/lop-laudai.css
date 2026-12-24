@@ -83,7 +83,7 @@
 .ld-gio-ds img { width: 36px; height: 36px; }
 .ld-gio-ds span { font-weight: 600; color: #5b4632; }
 /* buc trao giai */
-.ld-buc { position: relative; width: min(clamp(130px, 14vw, 220px), 24vh); border-radius: 18px; border: 3px solid #2b1d3a; overflow: hidden; background: linear-gradient(180deg, #cfeeff, #eaf8ff); }
+.ld-buc { position: relative; width: min(clamp(130px, 14vw, 220px), 19vh); border-radius: 18px; border: 3px solid #2b1d3a; overflow: hidden; background: linear-gradient(180deg, #cfeeff, #eaf8ff); }
 .ld-svg-buc { width: 100%; height: auto; display: block; }
 .ld-buc .ld-xong { top: 4px; }
 @media (max-width: 900px) {

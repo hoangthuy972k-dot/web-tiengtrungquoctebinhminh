@@ -202,6 +202,11 @@ img { -webkit-user-drag: none; user-select: none; }
 .dk-opts { width: 100%; flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; min-height: 36vh; padding-bottom: 8px; }
 .dk-opts.n3 .dk-opt:nth-child(3) { grid-column: 1 / -1; }
 /* khoi keo-tha / noi tu: khong theo luoi dap an, la cot doc rong het */
+/* dap an dai (ca cau): mot cot, nut ngang thap — ca ba dap an nam trong man dien thoai */
+.dk-opts.dai { grid-template-columns: 1fr; min-height: 0; flex: none; gap: 10px; }
+.dk-opts.dai .dk-opt { flex-direction: row; justify-content: flex-start; text-align: left; min-height: 56px; padding: 8px 12px; gap: 10px; }
+.dk-opts.dai .dk-chu { flex: none; }
+.dk-opts.dai .dk-opt-t { font-size: clamp(1.1rem, 5.2vw, 1.5rem); }
 #opts.cdt, .dk-opts.cdt { display: flex; flex-direction: column; grid-template-columns: none; flex: none; width: 100%; min-height: 0; gap: 12px; padding-bottom: 8px; }
 .dk-opt {
   font: inherit; color: #fff; border: 3px solid var(--vien-dam); border-radius: 22px; cursor: pointer; padding: 10px;

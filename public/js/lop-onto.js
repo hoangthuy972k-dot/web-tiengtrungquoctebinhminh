@@ -519,6 +519,8 @@
     dongHoi(); dongHop();
     veVong('');
     tatNhac();
+    // thong bao cua luot cuoi (vd. "chua dung — cho luot sau") khong de len tieu de bang vang
+    Array.prototype.forEach.call(root.querySelectorAll('.ot-toast'), function (el) { el.remove(); });
     var ds = o.hang.slice().sort(function (a, b) { return b.diem - a.diem || (b.nho || 0) - (a.nho || 0) || a.i - b.i; });
     var hang = [], r = 0;
     ds.forEach(function (x, k) {

@@ -404,6 +404,8 @@ html.by-open, html.by-open body { overflow: hidden; }
   .by-choi { padding: 8px 10px 10px; }
   .by-khay-nut .by-btn kbd { display: none; }
   .by-khay-vot { display: none; }
+  /* dien thoai: chu buom cao ~37px — noi vung cham len tren/duoi cho de bam trung (khong doi kich thuoc chu) */
+  .by-tu::after { content: ""; position: absolute; left: 0; right: 0; top: -6px; bottom: -6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

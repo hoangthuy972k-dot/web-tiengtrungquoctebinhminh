@@ -198,9 +198,12 @@
       window.CauDT.ve(o, q, function (tl) { gui(tl); });
       return;
     }
-    $('cauZh').className = 'dk-cau';
+    // de bai toan tieng Viet (vd. «...» — dich sang tieng Trung la?): chu nho hon de dap an con nam trong man dien thoai
+    $('cauZh').className = 'dk-cau' + (/[\u3400-\u9fff]/.test(q.zh || '') ? '' : ' dk-cau-nho');
     $('cauZh').textContent = (q.ctx ? '🗣️ ' + q.ctx + '\n' : '') + (q.zh || '');
-    o.className = 'dk-opts n' + q.opts.length;
+    // dap an la ca cau (dai): moi dap an mot hang ngang, khong bop vao 2 cot
+    var dai = q.opts.some(function (t) { return String(t).length > 8; });
+    o.className = 'dk-opts n' + q.opts.length + (dai ? ' dai' : '');
     o.innerHTML = q.opts.map(function (t, k) {
       return '<button type="button" class="dk-opt o' + k + '" data-i="' + k + '">' +
         '<span class="dk-chu" aria-hidden="true">' + CHU[k] + '</span>' +

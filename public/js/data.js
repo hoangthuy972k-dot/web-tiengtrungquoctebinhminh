@@ -2993,6 +2993,42 @@ const APP_DATA = {
         dialogueCount: 1,
         grammarCount: 29,
         fullPageUrl: '/lessons/dingshi-bai-18.html'
+      },
+      {
+        id: 'dingshi-l19',
+        number: 19,
+        title: 'Kinh tế đồ để không mới là kinh tế chia sẻ thật sự',
+        titleHanzi: '闲置经济是真正的共享经济',
+        titlePinyin: 'Xiánzhì jīngjì shì zhēnzhèng de gòngxiǎng jīngjì',
+        topic: '第7单元 经济篇 · Kinh tế',
+        vocabCount: 47,
+        dialogueCount: 1,
+        grammarCount: 13,
+        fullPageUrl: '/lessons/dingshi-bai-19.html'
+      },
+      {
+        id: 'dingshi-l20',
+        number: 20,
+        title: 'Trên đời không có bữa trưa nào miễn phí mãi mãi',
+        titleHanzi: '天下没有永远免费的午餐',
+        titlePinyin: 'Tiānxià méiyǒu yǒngyuǎn miǎnfèi de wǔcān',
+        topic: '第7单元 经济篇 · Kinh tế',
+        vocabCount: 51,
+        dialogueCount: 1,
+        grammarCount: 15,
+        fullPageUrl: '/lessons/dingshi-bai-20.html'
+      },
+      {
+        id: 'dingshi-l21',
+        number: 21,
+        title: 'Con đường xoá đói giảm nghèo của Trung Quốc',
+        titleHanzi: '中国扶贫的道路选择',
+        titlePinyin: 'Zhōngguó fúpín de dàolù xuǎnzé',
+        topic: '第7单元 经济篇 · Kinh tế',
+        vocabCount: 40,
+        dialogueCount: 1,
+        grammarCount: 19,
+        fullPageUrl: '/lessons/dingshi-bai-21.html'
       }
     ],
     yct: [

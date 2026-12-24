@@ -1,0 +1,517 @@
+{
+ "zh": "闲置经济是真正的共享经济",
+ "py": "Xiánzhì jīngjì shì zhēnzhèng de gòngxiǎng jīngjì",
+ "vn": "Kinh tế đồ để không mới là kinh tế chia sẻ thật sự",
+ "topic": "第7单元 经济篇 · Kinh tế",
+ "vocabCount": 47,
+ "synonymCount": 3,
+ "grammar": [
+  {
+   "point": "尚属",
+   "explain": "Sách: 尚属 = 还属于 — vẫn còn thuộc về, vẫn còn là. 尚 là phó từ văn ngôn = 还 (còn), 属 = thuộc. Vì vậy 尚属 + DANH TỪ / cụm danh từ chỉ loại, mức độ, giai đoạn: 尚属首次 (vẫn còn là lần đầu), 尚属发展中国家 (vẫn còn là nước đang phát triển), 尚属少数 (vẫn còn là số ít), 尚属起步阶段 (vẫn còn ở giai đoạn khởi đầu). Cũng gặp 尚属 + tính từ hai âm tiết mang tính đánh giá: 尚属正常, 尚属满意 (vẫn còn tạm hài lòng). Cụm nổi tiếng nhất là 这在……（上 / 中）尚属首次 — “trong (lịch sử / ngành) …, đây vẫn còn là lần đầu tiên” — mẫu câu đưa tin quen thuộc của báo chí. Sắc thái: văn viết trang trọng; khẩu ngữ nói 还是 / 还算: 这还是第一次. Tiếng Việt: “vẫn còn là, vẫn thuộc, vẫn mới chỉ là”. Lưu ý người Việt: 尚 không phải “thượng” (cao thượng) mà là “còn” — như trong 尚未 (còn chưa), 尚可 (còn tạm được), 尚有 (vẫn còn có — chính bài khoá dùng: 尚有很大的挖掘空间).",
+   "rule": "这在 + phạm vi + <strong style=\"color:var(--sky-d)\">尚属</strong>首次 · S + <strong style=\"color:var(--sky-d)\">尚属</strong> + N（发展中国家 / 少数 / 起步阶段）",
+   "examples": [
+    {
+     "zh": "从旧手机里提炼真金做奖牌，这在奥运史上尚属首次。",
+     "py": "Cóng jiù shǒujī lǐ tíliàn zhēnjīn zuò jiǎngpái, zhè zài Àoyùn shǐ shàng shàngshǔ shǒucì.",
+     "vn": "Lấy vàng thật luyện từ điện thoại cũ làm huy chương — trong lịch sử Thế vận hội, đây vẫn còn là lần đầu tiên."
+    },
+    {
+     "zh": "我国尚属发展中国家，经济发展还不平衡。",
+     "py": "Wǒ guó shàngshǔ fāzhǎnzhōng guójiā, jīngjì fāzhǎn hái bù pínghéng.",
+     "vn": "Nước ta vẫn còn là nước đang phát triển, kinh tế phát triển vẫn chưa đồng đều."
+    },
+    {
+     "zh": "本周四，深圳航空公司成立了外籍飞行员分部，这在中国民航业中尚属首次。",
+     "py": "Běn zhōu sì, Shēnzhèn Hángkōng gōngsī chénglì le wàijí fēixíngyuán fēn bù, zhè zài Zhōngguó mínháng yè zhōng shàngshǔ shǒucì.",
+     "vn": "Thứ Năm tuần này, Hãng hàng không Thâm Quyến đã thành lập phân bộ phi công người nước ngoài — trong ngành hàng không dân dụng Trung Quốc, đây vẫn còn là lần đầu."
+    },
+    {
+     "zh": "用二手家具布置整间教室，这在我们学校尚属首次，可谓一次大胆的尝试。",
+     "py": "Yòng èrshǒu jiājù bùzhì zhěng jiān jiàoshì, zhè zài wǒmen xuéxiào shàngshǔ shǒucì, kěwèi yí cì dàdǎn de chángshì.",
+     "vn": "Dùng đồ nội thất cũ bài trí cả một phòng học — ở trường chúng tôi đây vẫn còn là lần đầu, có thể nói là một thử nghiệm táo bạo. (Ôn 可谓 — 顶石 Bài 3)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "这在我们公司尚属第一次的。",
+     "why": "尚属首次 là cụm cố định văn viết; không thêm 的 ở cuối, và trong khung trang trọng này dùng 首次 thay cho 第一次 nghe tự nhiên hơn.",
+     "right": "这在我们公司尚属首次。"
+    },
+    {
+     "wrong": "他尚属没有结婚。",
+     "why": "尚属 + danh từ / cụm danh từ (loại, giai đoạn), không đi với cụm động từ phủ định. “Vẫn chưa kết hôn” dùng 尚未.",
+     "right": "他尚未结婚。"
+    }
+   ]
+  },
+  {
+   "point": "趋于……",
+   "explain": "Sách: 趋于 = 趋向 — hướng về, nghiêng về. Cấu trúc: 趋于 + tính từ / danh từ hai âm tiết chỉ TRẠNG THÁI, diễn tả sự vật đang dần dần đi tới trạng thái đó: 趋于理性 (dần trở nên lý trí), 趋于稳定 (dần ổn định), 趋于平静 (dần lắng xuống), 趋于成熟 (dần chín muồi), 趋于一致 (dần thống nhất), 趋于缓和 (dần dịu đi), 趋于饱和 (dần bão hoà). Phía trước thường có 逐渐 / 渐渐 / 日益 / 已经 / 开始 nhấn quá trình. Tiếng Việt: “dần trở nên …, dần đi vào …, có xu hướng …”. Sắc thái văn viết (báo chí, kinh tế, khoa học). Lưu ý: 于 đã mang nghĩa “tới, về phía”, nên KHÔNG nói 趋于向稳定 hay 趋于到稳定. Phân biệt: 日趋 + tính từ (顶石 Bài 12) nhấn “ngày càng” — mức độ tăng dần (日趋激烈); 趋于 + trạng thái đích — “dần tới”; 趋势 là danh từ (xu thế); 趋向 vừa là động từ vừa danh từ (khẩu ngữ hơn).",
+   "rule": "S +（逐渐 / 已经）+ <strong style=\"color:var(--sky-d)\">趋于</strong> + 稳定 / 理性 / 平静 / 成熟 / 一致",
+   "examples": [
+    {
+     "zh": "在国内共享经济从涨潮、退潮再到趋于理性的过程中，全社会也在形成一种共识。",
+     "py": "Zài guónèi gòngxiǎng jīngjì cóng zhǎngcháo, tuìcháo zài dào qūyú lǐxìng de guòchéng zhōng, quán shèhuì yě zài xíngchéng yì zhǒng gòngshí.",
+     "vn": "Trong quá trình kinh tế chia sẻ trong nước đi từ lúc sốt nóng, hạ nhiệt đến chỗ dần lý trí, toàn xã hội cũng đang hình thành một nhận thức chung."
+    },
+    {
+     "zh": "时间，让一些东西更清晰，让一些感情更明白，让一切都趋于平静。",
+     "py": "Shíjiān, ràng yìxiē dōngxi gèng qīngxī, ràng yìxiē gǎnqíng gèng míngbai, ràng yíqiè dōu qūyú píngjìng.",
+     "vn": "Thời gian khiến có những điều rõ ràng hơn, có những tình cảm minh bạch hơn, và khiến mọi thứ dần lắng lại."
+    },
+    {
+     "zh": "自从来到了这个城市工作，他的生活便趋于稳定，日子过得波澜不惊。",
+     "py": "Zìcóng láidào le zhège chéngshì gōngzuò, tā de shēnghuó biàn qūyú wěndìng, rìzi guò de bōlán-bùjīng.",
+     "vn": "Từ khi đến thành phố này làm việc, cuộc sống của anh ấy dần ổn định, ngày tháng trôi qua êm đềm không gợn sóng."
+    },
+    {
+     "zh": "起初大家对盲盒很狂热，后来市场渐渐趋于饱和，价格也降了下来。",
+     "py": "Qǐchū dàjiā duì mánghé hěn kuáng rè, hòulái shìchǎng jiànjiàn qūyú bǎohé, jiàgé yě jiàng le xiàlai.",
+     "vn": "Lúc đầu mọi người rất cuồng hộp mù, về sau thị trường dần bão hoà, giá cũng hạ xuống. (Ôn 起初 — 顶石 Bài 12)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "经过调整，物价趋于向稳定。",
+     "why": "趋于 đã có nghĩa “hướng tới”, không thêm 向 / 到.",
+     "right": "经过调整，物价趋于稳定。"
+    },
+    {
+     "wrong": "他的汉语水平趋于很高了。",
+     "why": "趋于 + trạng thái (稳定 / 成熟), không đi với 很 + tính từ chỉ mức độ. Muốn nói “ngày càng cao” dùng 越来越 / 日益.",
+     "right": "他的汉语水平越来越高了。"
+    }
+   ]
+  },
+  {
+   "point": "向来",
+   "explain": "Sách: 向来 = 从来，一向 — từ trước tới nay (vẫn luôn như vậy). Phó từ chỉ thời gian, nói một thói quen, tính cách, quy luật KHÔNG ĐỔI từ trước đến hiện tại. Vị trí: sau chủ ngữ, trước vị ngữ: S + 向来 + V / Adj. Dùng tự nhiên cả khẳng định (他向来守时, 信任向来是……的命门) và phủ định (他向来不喝酒). Tiếng Việt: “xưa nay, trước giờ vẫn, vốn luôn”. So sánh: (1) 从来 — chủ yếu đi với phủ định (从来不 / 从来没 + V过); câu khẳng định dùng 从来 khá hạn chế (从来如此), còn 向来 khẳng định thoải mái. (2) 一向 — nghĩa gần như 向来, khẩu ngữ hơn, còn dùng hỏi thăm: 您一向可好？ (3) 历来 (顶石 Bài 1) — “xưa nay, lịch đại” với phạm vi thời gian lịch sử dài, chủ ngữ thường là quốc gia, tổ chức: 中国历来重视教育. Sắc thái: 向来 văn viết hơn 一向 một chút, dùng được cả nói và viết.",
+   "rule": "S + <strong style=\"color:var(--sky-d)\">向来</strong> + V / Adj（khẳng định）· S + <strong style=\"color:var(--sky-d)\">向来</strong> + 不 + V（phủ định）",
+   "examples": [
+    {
+     "zh": "当然，闲置交易并非没有门槛，信任，向来是闲置交易的命门。",
+     "py": "Dāngrán, xiánzhì jiāoyì bìngfēi méiyǒu ménkǎn, xìnrèn, xiànglái shì xiánzhì jiāoyì de mìngmén.",
+     "vn": "Tất nhiên, giao dịch đồ để không chẳng phải không có rào cản; niềm tin xưa nay vẫn là tử huyệt của giao dịch đồ để không."
+    },
+    {
+     "zh": "这位老师对学生向来一视同仁。",
+     "py": "Zhè wèi lǎoshī duì xuésheng xiànglái yíshì-tóngrén.",
+     "vn": "Thầy giáo này xưa nay vẫn đối xử với học sinh công bằng như nhau."
+    },
+    {
+     "zh": "老王处事向来坚毅、果敢，在原则问题上，他总是毫不含糊。",
+     "py": "Lǎo Wáng chǔshì xiànglái jiānyì, guǒgǎn, zài yuánzé wèntí shàng, tā zǒngshì háobù hánhu.",
+     "vn": "Ông Vương xưa nay xử sự kiên quyết, quả cảm; trong vấn đề nguyên tắc, ông ấy chưa bao giờ nhập nhằng."
+    },
+    {
+     "zh": "他向来反对浪费，与其说是节约，不如说是一种生活态度。",
+     "py": "Tā xiànglái fǎnduì làngfèi, yǔqí shuō shì jiéyuē, bùrú shuō shì yì zhǒng shēnghuó tàidu.",
+     "vn": "Anh ấy xưa nay vẫn phản đối lãng phí — nói là tiết kiệm, chi bằng nói đó là một thái độ sống. (Ôn 与其说……不如说 — HSK 6)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我昨天向来没去上课。",
+     "why": "向来 chỉ thói quen kéo dài từ trước tới nay, không đi với một thời điểm cụ thể như 昨天.",
+     "right": "我昨天没去上课。 / 我向来不逃课。"
+    },
+    {
+     "wrong": "他从来很守时。",
+     "why": "从来 chủ yếu dùng với phủ định; câu khẳng định nói về thói quen nên dùng 向来 / 一向.",
+     "right": "他向来很守时。"
+    }
+   ]
+  },
+  {
+   "point": "严把……关",
+   "explain": "Sách: 根据已定的标准，严格检查 — căn cứ tiêu chuẩn đã định mà kiểm tra nghiêm ngặt. Cấu trúc: 严把 + (danh từ chỉ khâu) + 关. 把关 vốn là “giữ cửa ải” (把 = canh giữ, 关 = cửa ải); nghĩa bóng: kiểm tra, sàng lọc ở một KHÂU then chốt để cái không đạt chuẩn không lọt qua. 严 = nghiêm. Các khâu thường gặp: 质量关 (khâu chất lượng), 客服关 (khâu chăm sóc khách hàng), 进货关 (khâu nhập hàng), 安全关, 招生关 (tuyển sinh), 入口关 (đầu vào), 审核关 (thẩm định). Tiếng Việt: “kiểm soát chặt / siết chặt khâu …, giữ nghiêm khâu …”. Biến thể: 把好……关 (giữ tốt khâu …), 层层把关 (kiểm soát từng lớp), 为……把关 (kiểm duyệt giúp …). Văn hành chính – báo chí, rất hay gặp trong khẩu hiệu quản lý chất lượng. Lưu ý: 严把 là động từ + 关 là tân ngữ → giữa chúng chỉ đặt DANH TỪ chỉ khâu, không đặt động từ.",
+   "rule": "<strong style=\"color:var(--sky-d)\">严把</strong> + 质量 / 安全 / 进货 + <strong style=\"color:var(--sky-d)\">关</strong> · 把好 + N + 关",
+   "examples": [
+    {
+     "zh": "“无忧购”是一套由服务商提供回收、鉴定服务，平台严把质量关、客服关的全方位服务体系。",
+     "py": "“Wúyōugòu” shì yí tào yóu fúwùshāng tígōng huíshōu, jiàndìng fúwù, píngtái yán bǎ zhìliàng guān, kèfú guān de quánfāngwèi fúwù tǐxì.",
+     "vn": "“Mua không lo” là một hệ thống dịch vụ toàn diện, nhà cung cấp lo thu hồi và giám định, nền tảng siết chặt khâu chất lượng và khâu chăm sóc khách hàng."
+    },
+    {
+     "zh": "这次选购材料一定要严把质量关，宁缺毋滥。",
+     "py": "Zhè cì xuǎngòu cáiliào yídìng yào yán bǎ zhìliàng guān, nìngquē-wúlàn.",
+     "vn": "Lần này chọn mua vật liệu nhất định phải kiểm soát chặt khâu chất lượng, thà thiếu chứ không lấy bừa."
+    },
+    {
+     "zh": "市场负责人说他们按照规定严把进货关，对于活禽和禽类产品严格实行进货查验制度。",
+     "py": "Shìchǎng fùzérén shuō tāmen ànzhào guīdìng yán bǎ jìnhuò guān, duìyú huóqín hé qínlèi chǎnpǐn yángé shíxíng jìnhuò cháyàn zhìdù.",
+     "vn": "Người phụ trách chợ cho biết họ theo quy định siết chặt khâu nhập hàng, áp dụng nghiêm chế độ kiểm tra khi nhập đối với gia cầm sống và sản phẩm gia cầm."
+    },
+    {
+     "zh": "学校食堂必须严把食品安全关，切勿让过期食材进入厨房。",
+     "py": "Xuéxiào shítáng bìxū yán bǎ shípǐn ānquán guān, qièwù ràng guòqī shícái jìnrù chúfáng.",
+     "vn": "Nhà ăn trường học phải kiểm soát chặt khâu an toàn thực phẩm, tuyệt đối không để nguyên liệu hết hạn vào bếp. (Ôn 切勿 — 顶石 Bài 10)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我们要严把检查质量关。",
+     "why": "Giữa 严把 và 关 chỉ đặt danh từ chỉ khâu (质量), không đặt thêm động từ 检查 — bản thân 严把……关 đã là “kiểm tra nghiêm”.",
+     "right": "我们要严把质量关。"
+    },
+    {
+     "wrong": "工厂严格把关质量。",
+     "why": "把关 là động từ li hợp (把 + 关), không mang tân ngữ phía sau. Phải đưa danh từ vào giữa: 把好质量关 / 严把质量关, hoặc dùng 对质量严格把关.",
+     "right": "工厂严把质量关。 / 工厂对质量严格把关。"
+    }
+   ]
+  },
+  {
+   "point": "换言之",
+   "explain": "Sách: 换言之 = 换句话说 — nói cách khác. Đây là cụm từ nối gốc văn ngôn: 换 (đổi) + 言 (lời) + 之 (nó) → “đổi lời mà nói điều ấy”. Chức năng: đứng ĐẦU câu / vế sau (sau dấu chấm hoặc dấu phẩy), diễn đạt lại ý của câu trước bằng cách khác — thường là đơn giản hoá, rút ra bản chất, hoặc nêu hệ quả tất yếu: A。换言之，B。 Trong bài: “无忧购”是……全方位服务体系。换言之，用户既要一个自由的市场，更要一个规范的市场 — tác giả dùng 换言之 để “dịch” một câu dài, thuật ngữ thành nhu cầu thực của người dùng. Tiếng Việt: “nói cách khác, tức là, nói một cách khác đi”. Sắc thái: văn viết trang trọng, rất hợp bài nghị luận, báo chí; khẩu ngữ dùng 换句话说 / 也就是说 (顶石 Bài 7, 11) / 就是说. So sánh: 也就是说 thiên về giải thích cụ thể hơn; 换言之 nhấn “đổi góc diễn đạt”; 总之 / 总而言之 là tổng kết, không phải diễn đạt lại.",
+   "rule": "A。<strong style=\"color:var(--sky-d)\">换言之</strong>，B（diễn đạt lại / rút ra bản chất của A）。",
+   "examples": [
+    {
+     "zh": "“无忧购”是一套由服务商提供回收、鉴定服务，平台严把质量关、客服关的全方位服务体系。换言之，用户既要一个自由的市场，更要一个规范的市场，不仅要平台来撮合交易，更要平台来担保交易。",
+     "py": "“Wúyōugòu” shì yí tào yóu fúwùshāng tígōng huíshōu, jiàndìng fúwù, píngtái yán bǎ zhìliàng guān, kèfú guān de quánfāngwèi fúwù tǐxì. Huànyánzhī, yònghù jì yào yí ge zìyóu de shìchǎng, gèng yào yí ge guīfàn de shìchǎng, bùjǐn yào píngtái lái cuōhe jiāoyì, gèng yào píngtái lái dānbǎo jiāoyì.",
+     "vn": "“Mua không lo” là một hệ thống dịch vụ toàn diện: nhà cung cấp lo thu hồi, giám định, nền tảng siết chặt khâu chất lượng và chăm sóc khách hàng. Nói cách khác, người dùng cần một thị trường tự do, nhưng càng cần một thị trường có quy củ; không chỉ cần nền tảng làm mối, mà càng cần nền tảng bảo đảm giao dịch."
+    },
+    {
+     "zh": "旅馆出售的是服务而不是产品，换言之，服务就是旅馆的产品。",
+     "py": "Lǚguǎn chūshòu de shì fúwù ér bú shì chǎnpǐn, huànyánzhī, fúwù jiùshì lǚguǎn de chǎnpǐn.",
+     "vn": "Thứ khách sạn bán là dịch vụ chứ không phải sản phẩm; nói cách khác, dịch vụ chính là sản phẩm của khách sạn."
+    },
+    {
+     "zh": "沉默是金，换言之，谨言慎行总是没错的。",
+     "py": "Chénmò shì jīn, huànyánzhī, jǐnyán-shènxíng zǒngshì méicuò de.",
+     "vn": "Im lặng là vàng; nói cách khác, cẩn trọng lời nói việc làm thì chẳng bao giờ sai."
+    },
+    {
+     "zh": "这家店的二手商品一律不退不换，换言之，买之前你得自己看仔细，出了问题只能自认倒霉。",
+     "py": "Zhè jiā diàn de èrshǒu shāngpǐn yílǜ bú tuì bú huàn, huànyánzhī, mǎi zhīqián nǐ děi zìjǐ kàn zǐxì, chū le wèntí zhǐnéng zìrèn dǎoméi.",
+     "vn": "Đồ cũ của cửa hàng này nhất loạt không đổi không trả; nói cách khác, trước khi mua bạn phải tự xem kỹ, có vấn đề thì chỉ đành chịu xui."
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他换言之说：“我不同意。”",
+     "why": "换言之 là cụm nối đứng đầu câu / vế, không làm động từ “nói” và không đi sau chủ ngữ như 说.",
+     "right": "他的意思是：“我不同意。” / 换言之，他不同意。"
+    },
+    {
+     "wrong": "我今天很累，换言之，明天我要去北京。",
+     "why": "Vế sau 换言之 phải diễn đạt LẠI cùng một ý với vế trước; ở đây hai vế không liên quan.",
+     "right": "我今天很累，换言之，我需要好好休息一下。"
+    }
+   ]
+  },
+  {
+   "point": "一连",
+   "explain": "Sách: 一连 — phó từ, biểu thị động tác liên tục không ngừng hoặc tình huống xảy ra liên tiếp, NHẤN MẠNH số lượng nhiều hoặc thời gian dài. Hai mẫu chính: (1) 一连 + V + 了 + số lượng (+ N): 一连出台了多项政策措施, 一连下了十几天的雨, 一连问了好几个问题; (2) 一连 + số lượng (thời gian / lần) + (都) + V: 一连三天都失眠, 一连几个晚上没睡好. Điều kiện: câu PHẢI có từ chỉ số lượng (三天, 好几次, 多项…); không nói 他一连学习 (thiếu số lượng). Tiếng Việt: “liền, liên tiếp, một mạch, liền một lèo”. So sánh: 连续 (liên tục — tính từ / động từ, dùng rộng hơn: 连续工作, 连续三年); 一直 (suốt, cứ mãi — không cần số lượng: 一直下雨); 不停 / 不断 (không ngừng — nhấn tính liên tục, không nhấn con số). Phát âm: 一 trước thanh 2 đọc yì: yìlián.",
+   "rule": "<strong style=\"color:var(--sky-d)\">一连</strong> + V + 了 + số lượng · <strong style=\"color:var(--sky-d)\">一连</strong> + số lượng + (都) + V",
+   "examples": [
+    {
+     "zh": "这几年来，国内循环经济发展，一连出台了多项政策措施。",
+     "py": "Zhè jǐ nián lái, guónèi xúnhuán jīngjì fāzhǎn, yìlián chūtái le duō xiàng zhèngcè cuòshī.",
+     "vn": "Mấy năm nay, để phát triển kinh tế tuần hoàn, trong nước đã liên tiếp ban hành nhiều chính sách, biện pháp."
+    },
+    {
+     "zh": "南京进入了梅雨季节，一连下了十几天的雨。",
+     "py": "Nánjīng jìnrù le méiyǔ jìjié, yìlián xià le shíjǐ tiān de yǔ.",
+     "vn": "Nam Kinh bước vào mùa mưa dầm, mưa liền mười mấy ngày."
+    },
+    {
+     "zh": "我最近课业压力特别大，一连三天都失眠。",
+     "py": "Wǒ zuìjìn kèyè yālì tèbié dà, yìlián sān tiān dōu shīmián.",
+     "vn": "Dạo này áp lực học hành của tôi rất lớn, mất ngủ liền ba đêm."
+    },
+    {
+     "zh": "比赛中她一连赢了五局，对手被打得毫无还手之力。",
+     "py": "Bǐsài zhōng tā yìlián yíng le wǔ jú, duìshǒu bèi dǎ de háowú huánshǒu zhī lì.",
+     "vn": "Trong trận đấu cô ấy thắng liền năm ván, đối thủ bị đánh đến không còn sức chống đỡ. (Ôn 毫无……可言 / 毫无 — 顶石 Bài 10)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他一连学习，很累。",
+     "why": "一连 phải đi với từ chỉ số lượng (thời gian, số lần); không có số lượng thì dùng 一直.",
+     "right": "他一连学习了五个小时，很累。 / 他一直在学习，很累。"
+    },
+    {
+     "wrong": "我们一连三年了在这里工作。",
+     "why": "Mẫu 一连 + số lượng + V: thời lượng đứng sau 一连, động từ theo sau; 了 đặt sau động từ hoặc cuối câu.",
+     "right": "我们一连三年都在这里工作。 / 我们在这里一连工作了三年。"
+    }
+   ]
+  },
+  {
+   "point": "超乎",
+   "explain": "Mục 词语搭配 của sách. 超乎 = 超出 (vượt ra ngoài); 乎 là từ văn ngôn = 于. Không có trong 生词表 nhưng sách cho 4 kết hợp cần thuộc: 超乎想象 (vượt ngoài sức tưởng tượng), 超乎寻常 (khác thường, hơn hẳn mức bình thường), 超乎预期 (vượt dự kiến), 超乎意料 (ngoài dự liệu). Cách dùng: (1) làm VỊ NGỮ: ……超乎想象 / 结果往往是超乎预期的; (2) làm ĐỊNH NGỮ với 的: 超乎寻常的亲近感 (sự gần gũi khác thường), 超乎想象的速度. Tân ngữ của 超乎 hầu như chỉ là các danh từ tâm lý – chuẩn mực này, nên học nguyên cụm. Tiếng Việt: “vượt ngoài sức tưởng tượng, ngoài dự kiến, khác thường”. Sắc thái: văn viết; khẩu ngữ hay nói 没想到, 比想象的还……. Gần nghĩa: 出乎意料 (ngoài dự liệu — rất hay gặp, dùng 出乎); 超出预期 / 超出想象 (超出 dùng rộng hơn, còn đi với 范围, 预算: 超出预算). Lưu ý người Việt: 超乎 không đi với con số cụ thể — không nói 超乎一百人, phải dùng 超过一百人.",
+   "rule": "N + <strong style=\"color:var(--sky-d)\">超乎</strong> + 想象 / 寻常 / 预期 / 意料 · <strong style=\"color:var(--sky-d)\">超乎</strong>寻常的 + N",
+   "examples": [
+    {
+     "zh": "经历了几十年经济的高增长，伴随物质财富的迅速积累，人们习惯了在消费上“追新”，造成国内闲置产品规模巨大，由此带来的浪费超乎想象。",
+     "py": "Jīnglì le jǐshí nián jīngjì de gāo zēngzhǎng, bànsuí wùzhì cáifù de xùnsù jīlěi, rénmen xíguàn le zài xiāofèi shàng “zhuīxīn”, zàochéng guónèi xiánzhì chǎnpǐn guīmó jùdà, yóucǐ dàilái de làngfèi chāohū xiǎngxiàng.",
+     "vn": "Trải qua mấy chục năm kinh tế tăng trưởng cao, của cải tích luỹ nhanh, người ta quen “chạy theo cái mới” trong tiêu dùng, khiến khối đồ để không trong nước khổng lồ, và sự lãng phí từ đó vượt xa sức tưởng tượng."
+    },
+    {
+     "zh": "他从小到大都在森林里待着，所以对大自然有着超乎寻常的亲近感。",
+     "py": "Tā cóng xiǎo dào dà dōu zài sēnlín lǐ dāi zhe, suǒyǐ duì dàzìrán yǒu zhe chāohū xúncháng de qīnjìngǎn.",
+     "vn": "Từ nhỏ đến lớn anh ấy đều sống trong rừng, nên có một sự gần gũi khác thường với thiên nhiên."
+    },
+    {
+     "zh": "不要把困难想象成不可战胜的猛兽，心态一定要平和，因为结果往往是超乎预期的。",
+     "py": "Búyào bǎ kùnnan xiǎngxiàng chéng bùkě zhànshèng de měngshòu, xīntài yídìng yào pínghé, yīnwèi jiéguǒ wǎngwǎng shì chāohū yùqī de.",
+     "vn": "Đừng tưởng tượng khó khăn là con mãnh thú không thể đánh bại; tâm thế nhất định phải bình thản, vì kết quả thường vượt ngoài dự kiến."
+    },
+    {
+     "zh": "区区一个旧相机，竟然在网上卖出了超乎意料的高价。",
+     "py": "Qūqū yí ge jiù xiàngjī, jìngrán zài wǎngshang màichū le chāohū yìliào de gāojià.",
+     "vn": "Chỉ là một chiếc máy ảnh cũ cỏn con, vậy mà bán trên mạng được giá cao ngoài dự liệu. (Ôn 区区 — 顶石 Bài 8)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "今天来参加活动的人超乎五百个。",
+     "why": "超乎 không đi với con số cụ thể; vượt quá một số lượng thì dùng 超过.",
+     "right": "今天来参加活动的人超过五百个。"
+    },
+    {
+     "wrong": "这次的结果很超乎意料。",
+     "why": "超乎意料 tự nó đã là mức độ cao, không thêm 很 phía trước.",
+     "right": "这次的结果超乎意料。"
+    }
+   ]
+  },
+  {
+   "point": "何去何从",
+   "explain": "Sách: 在重大问题上选择什么方向。比喻无法做决定 — trước vấn đề hệ trọng, nên chọn hướng nào; ví với tình thế khó quyết định. Phân tích: 何 = gì, nào (văn ngôn — đã học ở 顶石 Bài 2); 去 = rời bỏ; 从 = theo. 何去何从 = “bỏ cái nào, theo cái nào”. Tiếng Việt: “đi đâu về đâu, nên đi đường nào, lựa chọn ra sao”. Cách dùng: (1) làm CHỦ NGỮ / vị ngữ trong câu hỏi gián tiếp: 旧手机何去何从，是一个问题 (điện thoại cũ đi về đâu là cả một vấn đề); (2) đứng thành một vế độc lập sau khi nêu các lựa chọn: 是……还是……，何去何从，你要早作决定; (3) làm tân ngữ: 不知何去何从 (không biết nên đi đâu về đâu), 面临何去何从的选择. Sắc thái văn viết, trang trọng, hơi nặng nề — dùng cho quyết định LỚN (nghề nghiệp, vận mệnh, chính sách, xử lý vấn đề xã hội), không dùng cho chuyện vặt như chọn món ăn. Bài khoá dùng hài hước – nghiêm túc: số phận của 9,4 tỷ chiếc điện thoại cũ.",
+   "rule": "N + <strong style=\"color:var(--sky-d)\">何去何从</strong>，是一个问题 · 是A还是B，<strong style=\"color:var(--sky-d)\">何去何从</strong>，…… · 不知<strong style=\"color:var(--sky-d)\">何去何从</strong>",
+   "examples": [
+    {
+     "zh": "旧手机何去何从，是一个问题。有数据显示，2015年至2019年，中国总共生产了94亿部手机。",
+     "py": "Jiù shǒujī héqù-hécóng, shì yí ge wèntí. Yǒu shùjù xiǎnshì, 2015 nián zhì 2019 nián, Zhōngguó zǒnggòng shēngchǎn le 94 yì bù shǒujī.",
+     "vn": "Điện thoại cũ rồi sẽ đi về đâu — đó là cả một vấn đề. Số liệu cho thấy, từ năm 2015 đến 2019, Trung Quốc đã sản xuất tổng cộng 9,4 tỷ chiếc điện thoại."
+    },
+    {
+     "zh": "现在是人生的重要关头，何去何从，你要考虑清楚。",
+     "py": "Xiànzài shì rénshēng de zhòngyào guāntóu, héqù-hécóng, nǐ yào kǎolǜ qīngchu.",
+     "vn": "Bây giờ là bước ngoặt quan trọng của đời người, đi đường nào, em phải suy nghĩ cho kỹ."
+    },
+    {
+     "zh": "现在是关键时刻了，是冲上去战胜敌人，还是退下来保护自己，何去何从，你要早作决定。",
+     "py": "Xiànzài shì guānjiàn shíkè le, shì chōng shàngqu zhànshèng dírén, háishi tuì xiàlai bǎohù zìjǐ, héqù-hécóng, nǐ yào zǎo zuò juédìng.",
+     "vn": "Giờ đã là thời khắc then chốt: xông lên đánh bại kẻ địch, hay lui về bảo toàn bản thân — chọn đường nào, anh phải sớm quyết định."
+    },
+    {
+     "zh": "毕业以后是回老家还是留在大城市，很多年轻人一时间不知何去何从。",
+     "py": "Bìyè yǐhòu shì huí lǎojiā háishi liú zài dà chéngshì, hěn duō niánqīngrén yìshíjiān bù zhī héqù-hécóng.",
+     "vn": "Tốt nghiệp xong về quê hay ở lại thành phố lớn, nhiều người trẻ nhất thời chẳng biết nên đi đâu về đâu. (Ôn 一时间 — 顶石 Bài 15)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "中午吃面条还是吃饺子，何去何从，我想不好。",
+     "why": "何去何从 dành cho lựa chọn HỆ TRỌNG; chuyện vặt dùng nghĩa trang trọng thế này nghe buồn cười (trừ khi cố ý đùa).",
+     "right": "中午吃面条还是吃饺子，我还没想好。"
+    },
+    {
+     "wrong": "我何去何从了一个好大学。",
+     "why": "Thành ngữ không mang tân ngữ và không phải động từ “chọn”. Muốn nói “chọn một trường tốt” dùng 选择.",
+     "right": "我选择了一所好大学。"
+    }
+   ]
+  },
+  {
+   "point": "囊中羞涩",
+   "explain": "Sách: 口袋里没钱，让人感到难为情，是经济不宽裕的委婉说法 — trong túi không có tiền khiến người ta ngượng ngùng; là cách nói UYỂN CHUYỂN (nói tránh) của việc kinh tế không dư dả. Phân tích: 囊 = túi; 羞涩 = e thẹn, ngượng ngùng → “cái túi cũng thấy ngượng”. Tiếng Việt: “túi tiền eo hẹp, hẻo túi, rỗng túi, kẹt tiền”. Cách dùng: làm VỊ NGỮ (我最近囊中羞涩 — dạo này tôi hơi kẹt tiền) hoặc ĐỊNH NGỮ (囊中羞涩的人 / 学生). Thường dùng để nói về bản thân (tự nhận một cách tế nhị, hơi đùa) hoặc nói khéo về người khác; nghĩa là tình trạng TẠM THỜI thiếu tiền, không phải nghèo khổ triền miên (khác 一贫如洗, 穷困潦倒). Sắc thái văn chương, lịch sự. So với tiếng lóng 吃土 của bài: cùng ý “hết tiền” nhưng 吃土 là khẩu ngữ mạng phóng đại, còn 囊中羞涩 nhã nhặn, văn viết.",
+   "rule": "S + （有点儿 / 一时）<strong style=\"color:var(--sky-d)\">囊中羞涩</strong> · <strong style=\"color:var(--sky-d)\">囊中羞涩</strong>的 + N",
+   "examples": [
+    {
+     "zh": "十年前，宜家在瑞典推出共享模式的网络平台，允许客户在平台转卖用过的宜家产品。这给那些爱宜家但囊中羞涩的人一种新的选择。",
+     "py": "Shí nián qián, Yíjiā zài Ruìdiǎn tuīchū gòngxiǎng móshì de wǎngluò píngtái, yǔnxǔ kèhù zài píngtái zhuǎnmài yòng guò de Yíjiā chǎnpǐn. Zhè gěi nàxiē ài Yíjiā dàn nángzhōng-xiūsè de rén yì zhǒng xīn de xuǎnzé.",
+     "vn": "Mười năm trước, IKEA ra mắt ở Thuỵ Điển một nền tảng trực tuyến theo mô hình chia sẻ, cho phép khách bán lại sản phẩm IKEA đã dùng. Điều này mang đến một lựa chọn mới cho những người mê IKEA mà túi tiền eo hẹp."
+    },
+    {
+     "zh": "她看中了一件漂亮衣服，可是囊中羞涩，买不起。",
+     "py": "Tā kànzhòng le yí jiàn piàoliang yīfu, kěshì nángzhōng-xiūsè, mǎi bu qǐ.",
+     "vn": "Cô ấy ưng một bộ quần áo đẹp, nhưng túi tiền eo hẹp, mua không nổi."
+    },
+    {
+     "zh": "他买了一辆价格不菲的汽车，这让他接下来有很长一段时间都囊中羞涩。",
+     "py": "Tā mǎi le yí liàng jiàgé bùfěi de qìchē, zhè ràng tā jiēxiàlai yǒu hěn cháng yí duàn shíjiān dōu nángzhōng-xiūsè.",
+     "vn": "Anh ấy mua một chiếc ô tô giá không rẻ, khiến suốt một thời gian dài sau đó cứ hẻo túi mãi."
+    },
+    {
+     "zh": "刚工作那几年囊中羞涩，他的家具几乎都是在二手市场淘来的。",
+     "py": "Gāng gōngzuò nà jǐ nián nángzhōng-xiūsè, tā de jiājù jīhū dōu shì zài èrshǒu shìchǎng táolái de.",
+     "vn": "Mấy năm mới đi làm túi tiền eo hẹp, đồ đạc của anh ấy gần như đều săn được ở chợ đồ cũ."
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他家世世代代都囊中羞涩，穷得吃不上饭。",
+     "why": "囊中羞涩 là cách nói tế nhị về việc TẠM THỜI kẹt tiền, không dùng cho cảnh nghèo khổ triền miên; ở đây dùng 贫困 / 一贫如洗.",
+     "right": "他家世世代代都很贫困，穷得吃不上饭。"
+    },
+    {
+     "wrong": "我很囊中羞涩，你能借我点儿钱吗？",
+     "why": "Thành ngữ không có 很 phía trước; muốn giảm nhẹ thì dùng 有点儿 / 一时.",
+     "right": "我最近有点儿囊中羞涩，你能借我点儿钱吗？"
+    }
+   ]
+  },
+  {
+   "point": "显而易见",
+   "explain": "Sách: 事情或道理很明显，极容易看清 — sự việc hoặc đạo lý rất rõ ràng, cực dễ nhìn ra. ÔN TẬP: thành ngữ này đã là điểm ngữ pháp của 顶石 Bài 3 (xem lại ở đó: 显 = rõ, 易见 = dễ thấy; không thêm 很; đứng đầu câu dùng dấu phẩy, không dùng 地). Bài 19 nhắc lại với ngữ cảnh kinh tế: 公众消费理念的变迁显而易见. Ba vị trí cần nắm: (1) VỊ NGỮ: A 显而易见 / A 是显而易见的; (2) ĐỊNH NGỮ: 显而易见的变化 / 道理; (3) ĐẦU CÂU như trạng ngữ cả câu: 显而易见，…… (rõ ràng là …). Tiếng Việt: “rõ như ban ngày, quá rõ ràng, ai cũng thấy”. Sắc thái văn viết, khách quan — rất hợp để nêu luận điểm hoặc kết luận trong bài nghị luận (thay cho 很明显). Đính chính sách: ví dụ (3) của sách in thiếu dấu phẩy sau 显而易见 — khi đứng đầu câu cần ngắt: 显而易见，这件事情是你做错了.",
+   "rule": "A + <strong style=\"color:var(--sky-d)\">显而易见</strong> · <strong style=\"color:var(--sky-d)\">显而易见</strong>的 + N · <strong style=\"color:var(--sky-d)\">显而易见</strong>，+ câu",
+   "examples": [
+    {
+     "zh": "从改革开放四十多年的发展历程看，走出物资极度匮乏，公众消费理念的变迁显而易见。",
+     "py": "Cóng gǎigé kāifàng sìshí duō nián de fāzhǎn lìchéng kàn, zǒuchū wùzī jídù kuìfá, gōngzhòng xiāofèi lǐniàn de biànqiān xiǎn'éryìjiàn.",
+     "vn": "Nhìn từ chặng đường phát triển hơn bốn mươi năm cải cách mở cửa, thoát khỏi cảnh vật chất thiếu thốn cùng cực, sự đổi thay trong quan niệm tiêu dùng của công chúng là điều ai cũng thấy rõ."
+    },
+    {
+     "zh": "这道理显而易见，谁都能看明白。",
+     "py": "Zhè dàolǐ xiǎn'éryìjiàn, shuí dōu néng kàn míngbai.",
+     "vn": "Đạo lý này rõ như ban ngày, ai cũng hiểu được."
+    },
+    {
+     "zh": "显而易见，这件事情是你做错了，你不应该动手打人。",
+     "py": "Xiǎn'éryìjiàn, zhè jiàn shìqing shì nǐ zuòcuò le, nǐ bú yīnggāi dòngshǒu dǎ rén.",
+     "vn": "Rõ ràng là việc này cậu làm sai rồi, cậu không nên ra tay đánh người. (Sách in thiếu dấu phẩy sau 显而易见 — đã thêm.)"
+    },
+    {
+     "zh": "二手交易的好处显而易见：既能省钱，又能减少浪费，可谓一举两得。",
+     "py": "Èrshǒu jiāoyì de hǎochù xiǎn'éryìjiàn: jì néng shěng qián, yòu néng jiǎnshǎo làngfèi, kěwèi yìjǔliǎngdé.",
+     "vn": "Lợi ích của mua bán đồ cũ quá rõ ràng: vừa tiết kiệm tiền vừa giảm lãng phí, có thể nói là một công đôi việc. (Ôn 可谓 — 顶石 Bài 3)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "这个变化十分显而易见。",
+     "why": "Thành ngữ đã chứa ý “rất rõ”, không thêm 十分 / 很 (đã học ở 顶石 Bài 3).",
+     "right": "这个变化显而易见。"
+    },
+    {
+     "wrong": "他显而易见地喜欢那个女孩。",
+     "why": "显而易见 không dùng làm trạng ngữ với 地 trước động từ; đưa lên đầu câu có dấu phẩy, hoặc dùng 明显地.",
+     "right": "显而易见，他喜欢那个女孩。 / 他明显地喜欢那个女孩。"
+    }
+   ]
+  },
+  {
+   "point": "喜新厌旧",
+   "explain": "Sách: 喜欢新的，厌弃旧的 — thích cái mới, chán bỏ cái cũ. 喜 = thích; 厌 = chán ghét. Tiếng Việt có thành ngữ tương ứng gần như khít: “có mới nới cũ”. Cách dùng: làm VỊ NGỮ (有人喜新厌旧), ĐỊNH NGỮ (喜新厌旧的人 / 心理 / 消费习惯), hoặc đặt trong ngoặc kép như một khái niệm (“喜新厌旧”造就了……的庞大市场 — như bài khoá). Sắc thái: nghĩa gốc là CHÊ — hay nói về tình cảm không chung thuỷ (他喜新厌旧，抛弃了妻子) hoặc thói chạy theo cái mới; trong văn kinh tế như bài khoá, nó trung tính hơn, mô tả tâm lý tiêu dùng. Câu quen dùng để biện hộ cho thói này: 旧的不去，新的不来 (cái cũ không đi, cái mới không đến) — sách dẫn kèm 美其名曰 (gọi văn hoa là). Trái nghĩa: 念旧 (hoài cổ, nhớ cái cũ), 从一而终 (chung thuỷ trước sau).",
+   "rule": "S + <strong style=\"color:var(--sky-d)\">喜新厌旧</strong> · <strong style=\"color:var(--sky-d)\">喜新厌旧</strong>的 + 人 / 心理 / 习惯 · “<strong style=\"color:var(--sky-d)\">喜新厌旧</strong>”造就了……",
+   "examples": [
+    {
+     "zh": "而“喜新厌旧”造就了闲置物品的庞大市场，其本质是形成不同消费层次对物品各个生命阶段的共享。",
+     "py": "Ér “xǐxīn-yànjiù” zàojiù le xiánzhì wùpǐn de pángdà shìchǎng, qí běnzhì shì xíngchéng bùtóng xiāofèi céngcì duì wùpǐn gègè shēngmìng jiēduàn de gòngxiǎng.",
+     "vn": "Còn thói “có mới nới cũ” đã tạo nên thị trường đồ để không khổng lồ; bản chất của nó là sự chia sẻ giữa các tầng lớp tiêu dùng đối với từng giai đoạn trong vòng đời món đồ."
+    },
+    {
+     "zh": "我不是一个喜新厌旧的人，这件衣服我穿了整整10年，我的衣橱里还有它的一席之地。",
+     "py": "Wǒ bú shì yí ge xǐxīn-yànjiù de rén, zhè jiàn yīfu wǒ chuān le zhěngzhěng 10 nián, wǒ de yīchú lǐ hái yǒu tā de yìxí zhī dì.",
+     "vn": "Tôi không phải người có mới nới cũ, chiếc áo này tôi mặc tròn mười năm, trong tủ quần áo vẫn có chỗ cho nó."
+    },
+    {
+     "zh": "有人喜新厌旧，还美其名曰：旧的不去，新的不来。",
+     "py": "Yǒurén xǐxīn-yànjiù, hái měiqímíngyuē: jiù de bu qù, xīn de bu lái.",
+     "vn": "Có người có mới nới cũ mà còn nói cho văn hoa rằng: cái cũ không đi thì cái mới không đến."
+    },
+    {
+     "zh": "手机厂商每年都推出新款，说到底就是抓住了人们喜新厌旧的心理。",
+     "py": "Shǒujī chǎngshāng měinián dōu tuīchū xīnkuǎn, shuō dàodǐ jiùshì zhuāzhù le rénmen xǐxīn-yànjiù de xīnlǐ.",
+     "vn": "Hãng điện thoại năm nào cũng tung mẫu mới, nói cho cùng là nắm trúng tâm lý có mới nới cũ của con người. (Ôn 说到底 — 顶石 Bài 6)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他很喜新厌旧新手机。",
+     "why": "Thành ngữ là tổ hợp cố định, không mang tân ngữ và không thêm 很. Muốn nói đối tượng thì đổi cấu trúc.",
+     "right": "他买手机很喜新厌旧，一出新款就换。"
+    },
+    {
+     "wrong": "奶奶喜新厌旧，家里的老家具用了几十年都舍不得扔。",
+     "why": "Ngữ cảnh (dùng mấy chục năm không nỡ vứt) trái nghĩa với 喜新厌旧; phải dùng 念旧 (hoài cổ, quý đồ cũ).",
+     "right": "奶奶很念旧，家里的老家具用了几十年都舍不得扔。"
+    }
+   ]
+  },
+  {
+   "point": "铁了心……",
+   "explain": "Sách: 下了决心；决心不改变主意 — đã hạ quyết tâm, quyết không đổi ý. Đây là QUÁN DỤNG NGỮ khẩu ngữ: 铁 (sắt) dùng như động từ “làm cho cứng như sắt”, 了 là trợ từ, 心 là lòng → “lòng đã hoá sắt”. Tiếng Việt: “quyết tâm sắt đá, nhất quyết, một mực”. Mẫu chính: S + 铁了心 + (要) + V: 铁了心要治理平台问题, 她铁了心要跟丈夫离婚. Biến thể: 铁了心了 (đã quyết rồi), 是铁了心…… (nhấn mạnh — như bài khoá: 看来是铁了心要……), 吃了秤砣铁了心 (ăn quả cân rồi lòng hoá sắt — kiên quyết tuyệt đối, khẩu ngữ). Sắc thái: mạnh hơn 下决心 / 决定; có khi hàm ý người khác khuyên mấy cũng không lay chuyển. Lưu ý: không chen tân ngữ vào giữa 铁 và 心, không nói 很铁了心.",
+   "rule": "S +（是）<strong style=\"color:var(--sky-d)\">铁了心</strong> +（要）+ V · S + <strong style=\"color:var(--sky-d)\">铁了心</strong>了",
+   "examples": [
+    {
+     "zh": "今年，闲鱼展开专项治理行动，看来是铁了心要治理平台问题，说白了也是要防止交易中的信任坍塌。",
+     "py": "Jīnnián, Xiányú zhǎnkāi zhuānxiàng zhìlǐ xíngdòng, kànlái shì tiěle xīn yào zhìlǐ píngtái wèntí, shuōbái le yě shì yào fángzhǐ jiāoyì zhōng de xìnrèn tāntā.",
+     "vn": "Năm nay, Xianyu triển khai chiến dịch chấn chỉnh chuyên đề, xem ra đã quyết tâm sắt đá xử lý các vấn đề của nền tảng — nói trắng ra cũng là để ngăn niềm tin trong giao dịch sụp đổ."
+    },
+    {
+     "zh": "他铁了心要在中国发展，而这一切，源于他对中国经济发展前景的极大信心。",
+     "py": "Tā tiěle xīn yào zài Zhōngguó fāzhǎn, ér zhè yíqiè, yuányú tā duì Zhōngguó jīngjì fāzhǎn qiánjǐng de jídà xìnxīn.",
+     "vn": "Anh ấy nhất quyết phải phát triển sự nghiệp ở Trung Quốc, và tất cả bắt nguồn từ niềm tin rất lớn của anh vào triển vọng kinh tế Trung Quốc."
+    },
+    {
+     "zh": "日子实在过不下去了，她铁了心要跟自己的丈夫离婚。",
+     "py": "Rìzi shízai guò bu xiàqu le, tā tiěle xīn yào gēn zìjǐ de zhàngfu líhūn.",
+     "vn": "Cuộc sống thật sự không thể tiếp tục được nữa, cô ấy nhất quyết đòi ly hôn chồng."
+    },
+    {
+     "zh": "父母劝了他好几次，可他铁了心要辞职创业，宁愿吃苦也不肯回头。",
+     "py": "Fùmǔ quàn le tā hǎojǐ cì, kě tā tiěle xīn yào cízhí chuàngyè, nìngyuàn chīkǔ yě bù kěn huítóu.",
+     "vn": "Bố mẹ khuyên mấy lần, nhưng anh ấy đã quyết tâm sắt đá nghỉ việc khởi nghiệp, thà chịu khổ cũng không chịu quay đầu. (Ôn 宁愿……也…… — 顶石 Bài 13)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他很铁了心要出国。",
+     "why": "铁了心 đã là mức độ cực mạnh, không thêm 很.",
+     "right": "他铁了心要出国。"
+    },
+    {
+     "wrong": "她铁心了要减肥。",
+     "why": "Trật tự cố định là 铁 + 了 + 心 (铁了心), không nói 铁心了 trước động từ. (铁心 đứng riêng có nghĩa khác: lòng dạ sắt đá.)",
+     "right": "她铁了心要减肥。"
+    }
+   ]
+  },
+  {
+   "point": "有案可稽",
+   "explain": "Sách: 有文案可查。比喻证据确凿，难以否认 — có văn bản, hồ sơ để tra cứu; ví với chứng cứ xác thực, khó mà chối cãi. Phân tích: 案 = hồ sơ, văn án (档案, 案卷); 稽 (jī) = tra xét, khảo cứu (稽查, 稽考). Lưu ý đọc: 稽 đọc jī, KHÔNG đọc qǐ (qǐ chỉ trong 稽首). Tiếng Việt: “có hồ sơ lưu, có sổ sách để tra, giấy trắng mực đen, bằng chứng rành rành”. Cách dùng: làm VỊ NGỮ (……是有案可稽的), kết quả của hành động (做到有案可稽 — làm được đến mức mọi thứ đều tra được, như bài khoá: nhờ dữ liệu lớn, đồ vật truy xuất được nguồn gốc). Hay đi với 白纸黑字 (giấy trắng mực đen). Sắc thái văn viết, trang trọng, có màu pháp lý – hành chính. Gần nghĩa: 有据可查 (có căn cứ để tra — thông dụng hơn), 有凭有据. Trái nghĩa: 无据可查, 空口无凭 (nói miệng không bằng chứng).",
+   "rule": "N + 是<strong style=\"color:var(--sky-d)\">有案可稽</strong>的 · 做到<strong style=\"color:var(--sky-d)\">有案可稽</strong> · 白纸黑字，<strong style=\"color:var(--sky-d)\">有案可稽</strong>",
+   "examples": [
+    {
+     "zh": "从长远来看，信任提升，仰仗技术提升。随着大数据、人工智能等技术的落地，物品可追溯性大大提升，做到有案可稽。",
+     "py": "Cóng chángyuǎn lái kàn, xìnrèn tíshēng, yǎngzhàng jìshù tíshēng. Suízhe dàshùjù, réngōng zhìnéng děng jìshù de luòdì, wùpǐn kězhuīsùxìng dàdà tíshēng, zuòdào yǒu'àn-kějī.",
+     "vn": "Về lâu dài, nâng cao niềm tin phải trông vào nâng cao công nghệ. Cùng với việc dữ liệu lớn, trí tuệ nhân tạo được ứng dụng, khả năng truy xuất nguồn gốc của món đồ tăng lên rất nhiều, làm được đến mức mọi thứ đều có hồ sơ để tra."
+    },
+    {
+     "zh": "他的学历学位是有案可稽的，并非外界想的那样。",
+     "py": "Tā de xuélì xuéwèi shì yǒu'àn-kějī de, bìngfēi wàijiè xiǎng de nàyàng.",
+     "vn": "Học lực, học vị của anh ấy đều có hồ sơ để tra cứu, không phải như người ngoài vẫn nghĩ."
+    },
+    {
+     "zh": "白纸黑字，有案可稽，你怎么还能睁着眼睛说瞎话呢？",
+     "py": "Báizhǐ-hēizì, yǒu'àn-kějī, nǐ zěnme hái néng zhēngzhe yǎnjing shuō xiāhuà ne?",
+     "vn": "Giấy trắng mực đen, hồ sơ rành rành, sao anh còn có thể mở mắt nói điều sai trái thế?"
+    },
+    {
+     "zh": "每一笔捐款的去向都在网上公布，做到有案可稽，这样大家才放心捐钱。",
+     "py": "Měi yì bǐ juānkuǎn de qùxiàng dōu zài wǎngshang gōngbù, zuòdào yǒu'àn-kějī, zhèyàng dàjiā cái fàngxīn juān qián.",
+     "vn": "Đường đi của từng khoản quyên góp đều công bố trên mạng, làm được đến mức có sổ sách để tra, như vậy mọi người mới yên tâm góp tiền."
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "这件事我只是听说的，有案可稽。",
+     "why": "有案可稽 là có hồ sơ, bằng chứng; “chỉ nghe nói” là KHÔNG có căn cứ → mâu thuẫn. Dùng 无据可查 / 空口无凭.",
+     "right": "这件事我只是听说的，无据可查。"
+    },
+    {
+     "wrong": "他很有案可稽。",
+     "why": "Thành ngữ nói về SỰ VIỆC, giấy tờ (có hồ sơ tra được), không mô tả con người và không thêm 很.",
+     "right": "他说的每一件事都有案可稽。"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,751 @@
+{
+ "zh": "中国扶贫的道路选择",
+ "py": "Zhōngguó fúpín de dàolù xuǎnzé",
+ "vn": "Con đường xoá đói giảm nghèo của Trung Quốc",
+ "topic": "第7单元 经济篇 · Kinh tế",
+ "vocabCount": 40,
+ "synonymCount": 3,
+ "grammar": [
+  {
+   "point": "载入……（的）史册",
+   "explain": "载入……（的）史册 = 写入历史记录: “ghi vào sử sách”. Dùng để đánh giá một thành tựu, sự kiện có ý nghĩa lịch sử, đáng được đời sau ghi nhớ. Giữa 载入 và 史册 có thể chen phạm vi: 载入人类社会发展的史册, 载入中国电影史册, 载入奥运史册; khi phạm vi là cụm dài thì thêm 的. Đứng trước thường là 足以 (đủ để — bài khoá), 可以, 必将 (ắt sẽ — 顶石 Bài 17), 注定 (định sẵn). Chú ý đọc zǎirù (载 = ghi chép), không phải zài. Sắc thái rất trang trọng, hơi “to tát” — chỉ dùng cho việc thật sự lớn; nói chuyện nhỏ trong đời thường mà dùng sẽ thành nói đùa, phóng đại. Gần nghĩa: 名垂史册 (người lưu danh), 写进历史.",
+   "rule": "<strong style=\"color:var(--sky-d)\">载入</strong> + （phạm vi +）<strong style=\"color:var(--sky-d)\">（的）史册</strong> · 足以 / 必将 / 注定 + <strong style=\"color:var(--sky-d)\">载入史册</strong>",
+   "examples": [
+    {
+     "zh": "这一成就被称为奇迹当之无愧，足以载入人类社会发展的史册。",
+     "py": "Zhè yì chéngjiù bèi chēngwéi qíjì dāngzhī-wúkuì, zúyǐ zǎirù rénlèi shèhuì fāzhǎn de shǐcè.",
+     "vn": "Thành tựu này được gọi là kỳ tích hoàn toàn xứng đáng, đủ để ghi vào sử sách phát triển của xã hội loài người."
+    },
+    {
+     "zh": "《流浪地球》是一部非常优秀的国产硬科幻大作，可以载入中国电影史册。",
+     "py": "«Liúlàng Dìqiú» shì yí bù fēicháng yōuxiù de guóchǎn yìng kēhuàn dàzuò, kěyǐ zǎirù Zhōngguó diànyǐng shǐcè.",
+     "vn": "《Lưu lạc Địa Cầu》 là một bom tấn khoa học viễn tưởng “cứng” rất xuất sắc của Trung Quốc, có thể ghi vào sử sách điện ảnh Trung Quốc."
+    },
+    {
+     "zh": "2008年8月8日注定是载入史册的一天，这一天，第二十九届夏季奥运会在北京拉开帷幕。",
+     "py": "2008 nián 8 yuè 8 rì zhùdìng shì zǎirù shǐcè de yì tiān, zhè yì tiān, dì èr shíjiǔ jiè xiàjì Àoyùnhuì zài Běijīng lākāi wéimù.",
+     "vn": "Ngày 8/8/2008 định sẵn là một ngày đi vào sử sách: hôm đó, Thế vận hội Mùa hè lần thứ 29 khai mạc tại Bắc Kinh."
+    },
+    {
+     "zh": "人类第一次登上月球，这一壮举必将永远载入科学的史册。",
+     "py": "Rénlèi dì yī cì dēngshàng yuèqiú, zhè yī zhuàngjǔ bì jiāng yǒngyuǎn zǎirù kēxué de shǐcè.",
+     "vn": "Lần đầu tiên con người đặt chân lên Mặt Trăng — kỳ công ấy ắt sẽ mãi mãi được ghi vào sử sách khoa học. (Ôn 必将 — 顶石 Bài 17)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他昨天考了满分，足以载入史册。",
+     "why": "Việc quá nhỏ, dùng 载入史册 thành phóng đại (chỉ chấp nhận khi cố ý nói đùa). Văn nghiêm túc nên nói mức độ phù hợp.",
+     "right": "他昨天考了满分，这是他学习上的一次突破。"
+    },
+    {
+     "wrong": "这场比赛载入了史册里。",
+     "why": "载入 đã có nghĩa “ghi vào”, không thêm 里 sau 史册; 载入 + 史册 trực tiếp.",
+     "right": "这场比赛载入了史册。"
+    }
+   ]
+  },
+  {
+   "point": "归根到底……",
+   "explain": "归根到底 (cũng viết 归根结底) = “suy cho cùng, xét đến cùng, rốt cuộc”. Dùng khi người viết bóc tách các lớp hiện tượng để chỉ ra NGUYÊN NHÂN GỐC hoặc BẢN CHẤT sâu xa nhất. Vị trí: đứng sau chủ ngữ, trước vị ngữ (问题归根到底是……), hoặc đầu câu có dấu phẩy (归根到底，……). Hay đi với 是 / 是由于 / 在于 / 还是 / 都是. Sắc thái văn viết, lập luận; khẩu ngữ dùng 说到底 (顶石 Bài 6) — ví dụ (3) của sách dùng cả hai để tránh lặp. Gần nghĩa: 毕竟 (dù sao thì — nhấn sự thật không thay đổi, không bóc tách nguyên nhân), 终究 (rốt cuộc vẫn — 顶石 Bài 8, nhấn kết quả tất yếu). Lưu ý OCR / sách in ví dụ (1) bị cụt (……计划经济。) — đã sửa theo bài khoá: ……计划经济体制造成的.",
+   "rule": "A + <strong style=\"color:var(--sky-d)\">归根到底</strong> + 是（由于）/ 在于 + B · <strong style=\"color:var(--sky-d)\">归根到底</strong>，+ kết luận",
+   "examples": [
+    {
+     "zh": "贫困问题归根到底是由于不合理的计划经济体制造成的。",
+     "py": "Pínkùn wèntí guīgēn-dàodǐ shì yóuyú bù hélǐ de jìhuà jīngjì tǐzhì zàochéng de.",
+     "vn": "Vấn đề nghèo đói, xét cho cùng, là do thể chế kinh tế kế hoạch bất hợp lý gây ra."
+    },
+    {
+     "zh": "在这个机遇和挑战并存的时代，科学技术是第一生产力，而科学技术的进步需要大量的高端人才的共同努力，换言之，当今社会的所有竞争归根到底是人才的竞争。",
+     "py": "Zài zhège jīyù hé tiǎozhàn bìngcún de shídài, kēxué jìshù shì dì yī shēngchǎnlì, ér kēxué jìshù de jìnbù xūyào dàliàng de gāoduān réncái de gòngtóng nǔlì, huànyánzhī, dāngjīn shèhuì de suǒyǒu jìngzhēng guīgēn-dàodǐ shì réncái de jìngzhēng.",
+     "vn": "Trong thời đại cơ hội và thách thức cùng tồn tại này, khoa học kỹ thuật là lực lượng sản xuất hàng đầu, mà tiến bộ khoa học kỹ thuật cần sự nỗ lực chung của rất nhiều nhân tài cao cấp; nói cách khác, mọi cạnh tranh trong xã hội ngày nay suy cho cùng là cạnh tranh nhân tài."
+    },
+    {
+     "zh": "任何重大的成功，归根到底都是用人的成功。同理，任何重大的失败，说到底都是用人的失败。",
+     "py": "Rènhé zhòngdà de chénggōng, guīgēn-dàodǐ dōu shì yòng rén de chénggōng. Tónglǐ, rènhé zhòngdà de shībài, shuōdàodǐ dōu shì yòng rén de shībài.",
+     "vn": "Mọi thành công lớn, suy cho cùng đều là thành công trong việc dùng người. Cũng vậy, mọi thất bại lớn, nói cho cùng đều là thất bại trong việc dùng người."
+    },
+    {
+     "zh": "这家店之所以生意越来越差，归根到底是因为它的服务跟不上了。",
+     "py": "Zhè jiā diàn zhīsuǒyǐ shēngyi yuèláiyuè chà, guīgēn-dàodǐ shì yīnwèi tā de fúwù gēn bu shàng le.",
+     "vn": "Sở dĩ cửa hàng này làm ăn ngày càng kém, xét đến cùng là vì dịch vụ của nó không theo kịp nữa. (Ôn 之所以……是因为 — 顶石 Bài 14)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "归根到底，他迟到了。",
+     "why": "归根到底 dùng để nêu nguyên nhân / bản chất sâu xa, không dùng kể một sự việc đơn lẻ.",
+     "right": "他总是迟到，归根到底是因为没有时间观念。"
+    },
+    {
+     "wrong": "他们吵架归根到底因为钱。",
+     "why": "Sau 归根到底 cần 是 trước 因为 / 由于: 归根到底是（因为）…….",
+     "right": "他们吵架归根到底是因为钱。"
+    }
+   ]
+  },
+  {
+   "point": "（让人／令人）意想不到的是，……",
+   "explain": "意想不到 = 没有料想到: “không ngờ tới, ngoài dự liệu”, hình dung điều rất bất ngờ. Khung 意想不到的是，…… biến cả cụm thành chủ ngữ (“điều không ngờ là …”), đứng ĐẦU vế câu, sau là dấu phẩy rồi tới sự việc bất ngờ; vế sau hay có 却 / 居然 / 竟然 / 反而 để nhấn mạnh. Có thể thêm 让人 / 令人 phía trước để nói rõ “khiến người ta”. Đây là trường hợp cụ thể của khung 令人……的是 / 让人……的是 đã học ở 顶石 Bài 18 (令人无可奈何的是, 让人难忘的是) — ở bài này nhấn sắc thái BẤT NGỜ. So sánh: 没想到 (khẩu ngữ, dùng rộng, có thể có chủ ngữ: 我没想到……); 出乎意料的是 (văn viết, tương đương). Tiếng Việt: “Điều không ai ngờ là …”, “Thật bất ngờ, …”.",
+   "rule": "（<strong style=\"color:var(--sky-d)\">让人 / 令人</strong>）<strong style=\"color:var(--sky-d)\">意想不到的是</strong>，+ kết quả bất ngờ（却 / 居然 / 竟然……）",
+   "examples": [
+    {
+     "zh": "意想不到的是，“无心插柳柳成荫”，改革的成就却主要在农村凸显。",
+     "py": "Yìxiǎng bú dào de shì, “wúxīn chā liǔ liǔ chéng yīn”, gǎigé de chéngjiù què zhǔyào zài nóngcūn tūxiǎn.",
+     "vn": "Điều không ai ngờ tới là “vô tình cắm liễu, liễu lại xanh um” — thành quả cải cách lại chủ yếu hiện rõ ở nông thôn."
+    },
+    {
+     "zh": "让人意想不到的是，这支实力不错的球队居然大败而归。",
+     "py": "Ràng rén yìxiǎng bú dào de shì, zhè zhī shílì búcuò de qiúduì jūrán dàbài ér guī.",
+     "vn": "Điều khiến người ta không ngờ là đội bóng thực lực không tồi này lại thua đậm ra về."
+    },
+    {
+     "zh": "评奖结果终于公布，意想不到的是，今年这部低成本电影获得了评委们的一致好评。",
+     "py": "Píngjiǎng jiéguǒ zhōngyú gōngbù, yìxiǎng bú dào de shì, jīnnián zhè bù dī chéngběn diànyǐng huòdé le píngwěimen de yízhì hǎopíng.",
+     "vn": "Kết quả bình chọn cuối cùng cũng công bố; thật bất ngờ, bộ phim kinh phí thấp năm nay lại được ban giám khảo đồng loạt khen ngợi."
+    },
+    {
+     "zh": "他本想随便拍几条视频玩玩，令人意想不到的是，一时间竟有上百万人关注了他。",
+     "py": "Tā běn xiǎng suíbiàn pāi jǐ tiáo shìpín wánwan, lìng rén yìxiǎng bú dào de shì, yìshíjiān jìng yǒu shàng bǎiwàn rén guānzhù le tā.",
+     "vn": "Anh ấy vốn chỉ định quay vài video cho vui; điều không ai ngờ là trong một thời gian ngắn đã có cả triệu người theo dõi anh. (Ôn 一时间 — 顶石 Bài 15, 17)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "意想不到的是，天气预报说明天晴天。",
+     "why": "Khung này dùng cho sự việc trái dự đoán; một thông tin bình thường thì không có gì “bất ngờ”.",
+     "right": "天气预报说明天是晴天，意想不到的是，第二天却下了一整天的雨。"
+    },
+    {
+     "wrong": "我意想不到的是他来了。",
+     "why": "Viết đúng khung: 让我意想不到的是，…… (có 让 / 令), hoặc dùng khẩu ngữ 我没想到…….",
+     "right": "让我意想不到的是，他居然来了。"
+    }
+   ]
+  },
+  {
+   "point": "事关……",
+   "explain": "事关 = 这件事关系到: “(việc này) liên quan đến, dính dáng tới”. Là động từ văn viết, ngắn gọn hơn 关系到 / 涉及, luôn dùng cho việc QUAN TRỌNG, nên có sẵn sắc thái “hệ trọng, không thể xem nhẹ”. Tân ngữ thường là danh từ trừu tượng: 切身利益, 安全, 前途, 生死, 全局, 大众权益. Cụm cố định 事关重大 = hệ trọng (làm vị ngữ). Có thể đứng đầu câu không chủ ngữ: 事关大众权益，我们绝不能…… (vì việc liên quan đến …). So sánh: 关于 (giới từ “về”: 关于这件事), 有关 (có liên quan, làm định ngữ: 有关部门). Không nói 事关到 (thừa 到 vì 事关 đã = 关系到). 事关 cũng là từ mới số 21 của bài. Ví dụ (1) của sách viết “在农村带来了更多的连锁反应……最大的效果” — khác bài khoá; ở đây dùng đúng câu bài khoá (给农村带来了一系列连锁反应……最大的效应).",
+   "rule": "A + <strong style=\"color:var(--sky-d)\">事关</strong> + B（利益 / 安全 / 前途）· <strong style=\"color:var(--sky-d)\">事关重大</strong> · <strong style=\"color:var(--sky-d)\">事关</strong> + N，+ thái độ / hành động",
+   "examples": [
+    {
+     "zh": "家庭联产承包制度的推进事关农民的切身利益，给农村带来了一系列连锁反应，最大的效应就是刺激了乡镇企业的发展。",
+     "py": "Jiātíng liánchǎn chéngbāo zhìdù de tuījìn shìguān nóngmín de qièshēn lìyì, gěi nóngcūn dàilái le yíxìliè liánsuǒ fǎnyìng, zuìdà de xiàoyìng jiùshì cìjī le xiāngzhèn qǐyè de fāzhǎn.",
+     "vn": "Việc đẩy mạnh chế độ khoán hộ liên quan đến lợi ích thiết thân của nông dân, mang lại cho nông thôn một loạt phản ứng dây chuyền, mà hiệu ứng lớn nhất là thúc đẩy doanh nghiệp hương trấn phát triển."
+    },
+    {
+     "zh": "事关大众权益，我们绝不能冷眼旁观，袖手不管。",
+     "py": "Shìguān dàzhòng quányì, wǒmen jué bù néng lěngyǎn-pángguān, xiùshǒu bù guǎn.",
+     "vn": "Việc liên quan đến quyền lợi của đông đảo người dân, chúng ta tuyệt đối không thể lạnh lùng đứng ngoài, khoanh tay mặc kệ."
+    },
+    {
+     "zh": "在国际关系的现实世界中，主权问题事关重大，处理不当甚至会引发冲突。",
+     "py": "Zài guójì guānxi de xiànshí shìjiè zhōng, zhǔquán wèntí shìguān zhòngdà, chǔlǐ bù dāng shènzhì huì yǐnfā chōngtū.",
+     "vn": "Trong thế giới quan hệ quốc tế hiện thực, vấn đề chủ quyền là hệ trọng, xử lý không thoả đáng thậm chí có thể gây ra xung đột."
+    },
+    {
+     "zh": "此事事关全局，切勿草率作出决定。",
+     "py": "Cǐ shì shìguān quánjú, qièwù cǎoshuài zuòchū juédìng.",
+     "vn": "Việc này ảnh hưởng toàn cục, tuyệt đối đừng quyết định qua loa. (Ôn 切勿 — 顶石 Bài 10)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "这件事事关到大家的安全。",
+     "why": "事关 đã bao hàm “关系到”, không thêm 到.",
+     "right": "这件事事关大家的安全。"
+    },
+    {
+     "wrong": "今天的晚饭事关重大。",
+     "why": "事关 dùng cho việc hệ trọng; chuyện nhỏ thường ngày dùng là phóng đại (chỉ được khi đùa).",
+     "right": "这次签约事关重大，大家一定要认真准备。"
+    }
+   ]
+  },
+  {
+   "point": "继……之后",
+   "explain": "继……之后 = 在……的后面: “tiếp sau …, nối tiếp …”. 继 = tiếp nối (继续, 继承). Khung nhấn quan hệ NỐI TIẾP: một sự việc xảy ra / xuất hiện ngay sau một sự việc cùng loại, nên vế sau hay có 又, 再, 也, 陆续, 第二…… Chỉ khác 在……之后 ở chỗ: 在……之后 chỉ thời gian đơn thuần, còn 继……之后 hàm ý “cái sau nối tiếp cái trước, cùng một chuỗi” — sắc thái văn viết, báo chí. Ví dụ bài khoá: 成为继家庭联产承包责任制之后，农村减贫的第二大推动力 — cụm 继……之后 làm định ngữ, kết hợp với 第二. Lưu ý: không dùng 继 một mình với nghĩa “sau khi” trong khẩu ngữ (继吃饭之后 ✗ → 吃完饭以后).",
+   "rule": "<strong style=\"color:var(--sky-d)\">继</strong> + A + <strong style=\"color:var(--sky-d)\">之后</strong>，B + 又 / 也 / 陆续…… · 成为<strong style=\"color:var(--sky-d)\">继</strong> A <strong style=\"color:var(--sky-d)\">之后</strong>的第二……",
+   "examples": [
+    {
+     "zh": "乡镇企业的崛起，成为继家庭联产承包责任制之后，农村减贫的第二大推动力。",
+     "py": "Xiāngzhèn qǐyè de juéqǐ, chéngwéi jì jiātíng liánchǎn chéngbāo zérènzhì zhīhòu, nóngcūn jiǎnpín de dì èr dà tuīdònglì.",
+     "vn": "Sự trỗi dậy của doanh nghiệp hương trấn trở thành động lực giảm nghèo nông thôn lớn thứ hai, tiếp sau chế độ khoán sản phẩm đến hộ gia đình."
+    },
+    {
+     "zh": "继这起案件之后，国家又陆续出台了更详尽的法律法规。",
+     "py": "Jì zhè qǐ ànjiàn zhīhòu, guójiā yòu lùxù chūtái le gèng xiángjìn de fǎlǜ fǎguī.",
+     "vn": "Tiếp sau vụ án này, nhà nước lại lần lượt ban hành các luật và quy định chi tiết hơn."
+    },
+    {
+     "zh": "继那次火灾之后，邻居们的安全防范意识都有所增强。",
+     "py": "Jì nà cì huǒzāi zhīhòu, línjūmen de ānquán fángfàn yìshí dōu yǒusuǒ zēngqiáng.",
+     "vn": "Sau vụ hoả hoạn đó, ý thức phòng ngừa an toàn của hàng xóm đều được nâng lên phần nào."
+    },
+    {
+     "zh": "继北京之后，这座城市也开始实行垃圾分类，可谓是环保路上的又一步。",
+     "py": "Jì Běijīng zhīhòu, zhè zuò chéngshì yě kāishǐ shíxíng lājī fēnlèi, kěwèi shì huánbǎo lùshang de yòu yí bù.",
+     "vn": "Tiếp sau Bắc Kinh, thành phố này cũng bắt đầu thực hiện phân loại rác — có thể nói là thêm một bước trên con đường bảo vệ môi trường. (Ôn 可谓是 — 顶石 Bài 3)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "继下课之后，我去吃饭了。",
+     "why": "继……之后 là văn viết, chỉ sự nối tiếp cùng chuỗi; việc sinh hoạt thường ngày dùng ……以后 / ……完.",
+     "right": "下课以后，我去吃饭了。"
+    },
+    {
+     "wrong": "继第一部电影之后，他拍了第二部。",
+     "why": "Đúng về ngữ pháp nhưng thiếu 又 nghe chưa tự nhiên; thêm 又 để nhấn sự nối tiếp.",
+     "right": "继第一部电影之后，他又拍了第二部。"
+    }
+   ]
+  },
+  {
+   "point": "打破……（的）束缚",
+   "explain": "打破……（的）束缚 = 突破原有的约束、限制等: “phá vỡ sự trói buộc, gò bó của …”. 束缚 (shùfù) = trói buộc, kìm kẹp (đã học là từ mới ở 顶石 Bài 6: 不要被小事束缚住手脚). Giữa 打破 và 束缚 là thứ gây gò bó: 观念 (quan niệm), 体制 (thể chế), 传统, 思想, 规则, 命运. Khi cụm ở giữa dài thì thêm 的. Động từ thay thế: 摆脱 / 挣脱 / 冲破 + ……的束缚 (thoát ra, vùng ra khỏi — 摆脱 đã học ở 顶石 Bài 13). Sắc thái tích cực, mạnh mẽ, thường dùng khen tinh thần đổi mới, dũng cảm. Tiếng Việt: “phá bỏ rào cản”, “thoát khỏi xiềng xích của …”. Lưu ý đọc 束 shù (không phải sù), 缚 fù.",
+   "rule": "<strong style=\"color:var(--sky-d)\">打破</strong> + 观念 / 体制 / 传统 + <strong style=\"color:var(--sky-d)\">（的）束缚</strong> · 摆脱 / 挣脱 + ……的<strong style=\"color:var(--sky-d)\">束缚</strong>",
+   "examples": [
+    {
+     "zh": "当年中国有足够的勇气解放思想，打破不合理体制的束缚。",
+     "py": "Dāngnián Zhōngguó yǒu zúgòu de yǒngqì jiěfàng sīxiǎng, dǎpò bù hélǐ tǐzhì de shùfù.",
+     "vn": "Năm đó Trung Quốc có đủ dũng khí giải phóng tư tưởng, phá vỡ sự trói buộc của thể chế bất hợp lý."
+    },
+    {
+     "zh": "新型企业管理必须打破旧观念的束缚，建立一种全新的用人制度。",
+     "py": "Xīnxíng qǐyè guǎnlǐ bìxū dǎpò jiù guānniàn de shùfù, jiànlì yì zhǒng quánxīn de yòng rén zhìdù.",
+     "vn": "Quản trị doanh nghiệp kiểu mới phải phá bỏ sự trói buộc của quan niệm cũ, xây dựng một chế độ dùng người hoàn toàn mới."
+    },
+    {
+     "zh": "她们打破了传统观念的束缚，成为中国第一批飞上蓝天的女性。",
+     "py": "Tāmen dǎpò le chuántǒng guānniàn de shùfù, chéngwéi Zhōngguó dì yī pī fēi shàng lántiān de nǚxìng.",
+     "vn": "Họ đã phá vỡ sự trói buộc của quan niệm truyền thống, trở thành lớp phụ nữ đầu tiên của Trung Quốc bay lên bầu trời."
+    },
+    {
+     "zh": "与其抱怨命运，不如想方设法打破环境的束缚。",
+     "py": "Yǔqí bàoyuàn mìngyùn, bùrú xiǎngfāng-shèfǎ dǎpò huánjìng de shùfù.",
+     "vn": "Thay vì oán trách số phận, chi bằng tìm mọi cách phá bỏ sự gò bó của hoàn cảnh. (Ôn 想方设法 — 顶石 Bài 3)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他打破了旧观念。",
+     "why": "Không sai, nhưng nếu muốn nói “sự trói buộc” thì phải có 束缚; 打破 + 观念 nghe chưa trọn ý.",
+     "right": "他打破了旧观念的束缚。"
+    },
+    {
+     "wrong": "我们要打破束缚传统观念。",
+     "why": "Trật tự sai: thứ trói buộc phải đứng TRƯỚC 束缚, có 的.",
+     "right": "我们要打破传统观念的束缚。"
+    }
+   ]
+  },
+  {
+   "point": "当之无愧",
+   "explain": "当之无愧 (dāngzhī-wúkuì): 无愧 = 毫无愧色 (không chút hổ thẹn); cả câu = 当得起某种称号或荣誉，无须感到惭愧 — “nhận danh hiệu / vinh dự ấy mà không hổ thẹn”, tức “hoàn toàn xứng đáng”. 当 = đảm đương, nhận lấy (đọc dāng); 之 = cái danh hiệu ấy. Ba cách dùng: (1) làm vị ngữ sau một nhận định: 被称为奇迹当之无愧; (2) 是……当之无愧的; (3) làm định ngữ: 当之无愧的冠军 / 白衣天使. Luôn đi với một DANH HIỆU, VINH DỰ cụ thể. Sắc thái khen, trang trọng. Gần nghĩa 名副其实 (danh xứng với thực — nhấn tên gọi khớp thực tế); trái nghĩa 受之有愧 (nhận mà hổ thẹn — lời khiêm tốn khi được khen).",
+   "rule": "A + 被称为 B + <strong style=\"color:var(--sky-d)\">当之无愧</strong> · 是<strong style=\"color:var(--sky-d)\">当之无愧</strong>的 + N",
+   "examples": [
+    {
+     "zh": "这一成就被称为奇迹当之无愧，足以载入人类社会发展的史册，那么中国到底是如何在几十年时间里消除了绝对贫困的呢？",
+     "py": "Zhè yì chéngjiù bèi chēngwéi qíjì dāngzhī-wúkuì, zúyǐ zǎirù rénlèi shèhuì fāzhǎn de shǐcè, nàme Zhōngguó dàodǐ shì rúhé zài jǐshí nián shíjiān lǐ xiāochú le juéduì pínkùn de ne?",
+     "vn": "Thành tựu này được gọi là kỳ tích hoàn toàn xứng đáng, đủ để ghi vào sử sách phát triển xã hội loài người; vậy rốt cuộc Trung Quốc đã xoá nghèo tuyệt đối trong vài chục năm như thế nào?"
+    },
+    {
+     "zh": "波恩被称为“大学城”是当之无愧的，仅仅一所曾经培养过马克思和海涅的波恩大学已是闻名遐迩了。",
+     "py": "Bō'ēn bèi chēngwéi “dàxué chéng” shì dāngzhī-wúkuì de, jǐnjǐn yì suǒ céngjīng péiyǎng guò Mǎkèsī hé Hǎiniè de Bō'ēn dàxué yǐ shì wénmíng-xiá'ěr le.",
+     "vn": "Bonn được gọi là “thành phố đại học” là hoàn toàn xứng đáng: chỉ riêng Đại học Bonn — nơi từng đào tạo Marx và Heine — đã nổi tiếng gần xa. (Sách in nhầm 闻名遐尔, đúng là 闻名遐迩.)"
+    },
+    {
+     "zh": "感谢新冠疫情期间奋战在第一线的医护人员，他们是当之无愧的白衣天使。",
+     "py": "Gǎnxiè xīnguān yìqíng qījiān fènzhàn zài dì-yī xiàn de yīhù rényuán, tāmen shì dāngzhī-wúkuì de báiyī tiānshǐ.",
+     "vn": "Cảm ơn các y bác sĩ chiến đấu ở tuyến đầu trong đại dịch COVID-19 — họ là những thiên thần áo trắng hoàn toàn xứng đáng."
+    },
+    {
+     "zh": "他三十年如一日扎根山区教书，“最美乡村教师”的称号他当之无愧。",
+     "py": "Tā sānshí nián rú yí rì zhāgēn shānqū jiāoshū, “zuì měi xiāngcūn jiàoshī” de chēnghào tā dāngzhī-wúkuì.",
+     "vn": "Ông ba mươi năm như một bám trụ vùng núi dạy học; danh hiệu “thầy giáo vùng cao đẹp nhất” ông hoàn toàn xứng đáng."
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他当之无愧地吃完了一整个蛋糕。",
+     "why": "Không dùng cho hành động thường; 当之无愧 luôn gắn với danh hiệu, vinh dự.",
+     "right": "他是这次比赛当之无愧的冠军。"
+    },
+    {
+     "wrong": "谢谢大家的夸奖，我当之无愧。",
+     "why": "Tự nói mình 当之无愧 khi được khen là thiếu khiêm tốn; người Trung Quốc thường nói 受之有愧 / 愧不敢当.",
+     "right": "谢谢大家的夸奖，我真是受之有愧。"
+    }
+   ]
+  },
+  {
+   "point": "有心栽花花不开",
+   "explain": "有心栽花花不开 (yǒuxīn zāi huā huā bù kāi) = 用心栽花但花却总是不开: “cố công trồng hoa, hoa chẳng nở”. Ví với việc muốn làm một chuyện, bỏ ra rất nhiều tâm sức, nhưng kết quả vẫn không như ý (比喻想做一件事情，花了很大的精力，做了很多努力，但是结果并没能如愿). Là tục ngữ (惯用语), thường dùng làm một vế câu, đi trước 但 / 可是 / 没想到, hoặc trong cặp với 无心插柳柳成荫. Bài khoá: cải cách doanh nghiệp nhà nước được đặt trọng tâm (有心) nhưng 成效寥寥 (không “nở hoa”). Gần nghĩa: 事与愿违 (sự việc trái với mong muốn), 竹篮打水一场空. Tiếng Việt có thể nói “cố đấm ăn xôi mà xôi chẳng thấy”, “mất công vô ích”.",
+   "rule": "（但 / 可是）<strong style=\"color:var(--sky-d)\">有心栽花花不开</strong>，+ 结果不如意 · 常与「无心插柳柳成荫」对举",
+   "examples": [
+    {
+     "zh": "但“有心栽花花不开”，那一轮国企改革成效寥寥。",
+     "py": "Dàn “yǒuxīn zāi huā huā bù kāi”, nà yì lún guóqǐ gǎigé chéngxiào liáoliáo.",
+     "vn": "Nhưng đúng là “cố công trồng hoa hoa chẳng nở”, đợt cải cách doanh nghiệp nhà nước ấy hiệu quả chẳng được bao nhiêu."
+    },
+    {
+     "zh": "人人都愿美梦成真，但有心栽花花不开，很多时候总是事与愿违。",
+     "py": "Rénrén dōu yuàn měimèng chéngzhēn, dàn yǒuxīn zāi huā huā bù kāi, hěn duō shíhou zǒngshì shìyǔyuànwéi.",
+     "vn": "Ai cũng mong giấc mơ đẹp thành sự thật, nhưng cố công trồng hoa hoa chẳng nở, nhiều khi mọi chuyện cứ trái với mong muốn."
+    },
+    {
+     "zh": "这个产品的广告宣传可谓是费尽了人力和财力，可是没想到有心栽花花不开，最终仍旧收效甚微。",
+     "py": "Zhège chǎnpǐn de guǎnggào xuānchuán kěwèi shì fèijìn le rénlì hé cáilì, kěshì méi xiǎngdào yǒuxīn zāi huā huā bù kāi, zuìzhōng réngjiù shōuxiào shènwēi.",
+     "vn": "Quảng cáo cho sản phẩm này có thể nói là tốn hết nhân lực, tài lực, nhưng không ngờ cố công mà chẳng thành, cuối cùng vẫn thu được rất ít hiệu quả."
+    },
+    {
+     "zh": "他费尽心机想讨老板喜欢，可惜有心栽花花不开，老板反倒更信任那个话不多的同事。",
+     "py": "Tā fèijìn xīnjī xiǎng tǎo lǎobǎn xǐhuan, kěxī yǒuxīn zāi huā huā bù kāi, lǎobǎn fǎndào gèng xìnrèn nàge huà bù duō de tóngshì.",
+     "vn": "Anh ta tốn công tính toán để lấy lòng sếp, tiếc là cố công trồng hoa hoa chẳng nở, sếp lại tin tưởng anh đồng nghiệp ít nói kia hơn. (Ôn 费尽心机 — 顶石 Bài 1, 反倒 — Bài 1)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他有心栽花花不开，考上了理想的大学。",
+     "why": "Nghĩa là KHÔNG thành công; kết quả tốt thì mâu thuẫn.",
+     "right": "他复习得很辛苦，可惜有心栽花花不开，还是没考上理想的大学。"
+    },
+    {
+     "wrong": "有心栽花花不开地努力。",
+     "why": "Đây là tục ngữ cả câu, không làm trạng ngữ với 地.",
+     "right": "他很努力，可是有心栽花花不开，一直没有成功。"
+    }
+   ]
+  },
+  {
+   "point": "无心插柳柳成荫",
+   "explain": "无心插柳柳成荫 (wúxīn chā liǔ liǔ chéng yīn): nghĩa đen 折下来的一枝柳条随意插在地里，却成了郁郁葱葱的柳树 — “bẻ một cành liễu tiện tay cắm xuống đất, ai ngờ thành cây liễu xanh um”. Nghĩa bóng: hành động không chủ ý lại suôn sẻ đạt kết quả tốt (比喻不经意的行为反而很顺利地取得好结果). Sách ghi: thường đối ứng với 有心栽花花不开. Chú ý 荫 đọc yīn (bóng râm; 成荫 = thành bóng mát). Hay đi với 意想不到的是 / 没想到 / 真是 / 反而. Gần nghĩa 歪打正着 (đánh lệch mà trúng — khẩu ngữ). Tiếng Việt: “vô tình mà thành”, “ăn may mà trúng”. (Ví dụ 1 dùng đúng câu bài khoá vì ví dụ sách trùng với ví dụ điểm 3.)",
+   "rule": "（没想到 / 意想不到的是 / 真是）<strong style=\"color:var(--sky-d)\">无心插柳柳成荫</strong> · <strong style=\"color:var(--sky-d)\">有心栽花花不开</strong>，<strong style=\"color:var(--sky-d)\">无心插柳柳成荫</strong>",
+   "examples": [
+    {
+     "zh": "那一轮国企改革成效寥寥，意想不到的是，“无心插柳柳成荫”，改革的成就却最终在农村凸显出来。",
+     "py": "Nà yì lún guóqǐ gǎigé chéngxiào liáoliáo, yìxiǎng bú dào de shì, “wúxīn chā liǔ liǔ chéng yīn”, gǎigé de chéngjiù què zuìzhōng zài nóngcūn tūxiǎn chūlai.",
+     "vn": "Đợt cải cách doanh nghiệp nhà nước ấy hiệu quả chẳng bao nhiêu; điều không ngờ là “vô tình cắm liễu liễu lại xanh”, thành quả cải cách rốt cuộc lại hiện rõ ở nông thôn."
+    },
+    {
+     "zh": "想不到我举手之劳，竟使众人受惠，真是无心插柳柳成荫。",
+     "py": "Xiǎng bú dào wǒ jǔshǒuzhīláo, jìng shǐ zhòngrén shòuhuì, zhēnshì wúxīn chā liǔ liǔ chéng yīn.",
+     "vn": "Không ngờ việc nhỏ nhấc tay của tôi lại khiến bao người được lợi, đúng là vô tình cắm liễu liễu lại xanh."
+    },
+    {
+     "zh": "可能是天意弄人吧，无心插柳柳成荫，想要通过科举做官的他最终却成为了隐居乡野的著名诗人。",
+     "py": "Kěnéng shì tiānyì nòng rén ba, wúxīn chā liǔ liǔ chéng yīn, xiǎng yào tōngguò kējǔ zuòguān de tā zuìzhōng què chéngwéi le yǐnjū xiāngyě de zhùmíng shīrén.",
+     "vn": "Có lẽ là trời trêu ngươi: vô tình cắm liễu liễu lại xanh, người muốn làm quan qua khoa cử như ông rốt cuộc lại thành nhà thơ nổi tiếng ẩn cư nơi thôn dã."
+    },
+    {
+     "zh": "她只是把做菜的过程随手拍下来发到网上，殊不知无心插柳柳成荫，竟成了小有名气的美食博主。",
+     "py": "Tā zhǐshì bǎ zuò cài de guòchéng suíshǒu pāi xiàlai fādào wǎngshang, shūbùzhī wúxīn chā liǔ liǔ chéng yīn, jìng chéng le xiǎoyǒu míngqì de měishí bózhǔ.",
+     "vn": "Cô ấy chỉ tiện tay quay lại cảnh nấu ăn đăng lên mạng, nào ngờ vô tình mà thành, lại trở thành blogger ẩm thực có chút tiếng tăm. (Ôn 殊不知 — 顶石 Bài 10)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他准备了三年，终于无心插柳柳成荫，考上了研究生。",
+     "why": "Đã chuẩn bị ba năm là CÓ chủ ý, không phải “vô tâm”; mâu thuẫn với nghĩa tục ngữ.",
+     "right": "他准备了三年，终于考上了研究生，真是功夫不负有心人。"
+    },
+    {
+     "wrong": "无心插柳柳成阴。",
+     "why": "Viết đúng chữ 荫 (bóng cây) — dù 阴 cũng có trong một số văn bản, sách và từ điển hiện hành dùng 荫.",
+     "right": "无心插柳柳成荫。"
+    }
+   ]
+  },
+  {
+   "point": "说一千道一万",
+   "explain": "说一千道一万 (shuō yīqiān dào yīwàn), cũng nói 说千道万: nghĩa gốc chỉ đủ mọi kiểu nói (指各种各样的说法); sau dùng để tả nói rất nhiều (形容话说得很多 — sách in 说的, đúng là 说得). Hai cách dùng chính: (1) đứng đầu câu, chuyển sang ĐIỀU CỐT LÕI: 说一千、道一万，增加农民收入是关键 (“nói gì thì nói, tăng thu nhập cho nông dân mới là then chốt”) — tương tự 说到底 / 归根到底 nhưng đậm khẩu ngữ, có nhịp điệu; (2) chỉ việc nói nhiều mà vô ích: 就算你说一千道一万，他也…… Sau cụm thường là 是关键 / 才是…… / 还不如……. Tiếng Việt: “nói gì thì nói”, “nói trăm điều nghìn lẽ”. Chú ý 一 ở đây sách ghi thanh 1 (yī), không biến điệu.",
+   "rule": "<strong style=\"color:var(--sky-d)\">说一千（、）道一万</strong>，+ ……是关键 / 才是…… / 还不如…… · 就算<strong style=\"color:var(--sky-d)\">说一千道一万</strong>，也……",
+   "examples": [
+    {
+     "zh": "说一千、道一万，增加农民收入是关键。",
+     "py": "Shuō yīqiān, dào yīwàn, zēngjiā nóngmín shōurù shì guānjiàn.",
+     "vn": "Nói gì thì nói, tăng thu nhập cho nông dân mới là then chốt."
+    },
+    {
+     "zh": "他们一直坚信，实践才是硬道理，说一千道一万，还不如好好干一场。",
+     "py": "Tāmen yìzhí jiānxìn, shíjiàn cái shì yìng dàolǐ, shuō yīqiān dào yīwàn, hái bùrú hǎohǎo gàn yì chǎng.",
+     "vn": "Họ luôn tin rằng thực tiễn mới là chân lý; nói trăm điều nghìn lẽ cũng không bằng bắt tay làm cho đàng hoàng."
+    },
+    {
+     "zh": "对于一个固执己见的人来说，就算你说一千道一万，他也仍然坚信自己的判断。",
+     "py": "Duìyú yí gè gùzhí-jǐjiàn de rén láishuō, jiùsuàn nǐ shuō yīqiān dào yīwàn, tā yě réngrán jiānxìn zìjǐ de pànduàn.",
+     "vn": "Với một người cố chấp, dù bạn có nói trăm nghìn lời thì anh ta vẫn tin vào phán đoán của mình."
+    },
+    {
+     "zh": "说一千道一万，学外语没有捷径可走，无非是多听多说多练。",
+     "py": "Shuō yīqiān dào yīwàn, xué wàiyǔ méiyǒu jiéjìng kě zǒu, wúfēi shì duō tīng duō shuō duō liàn.",
+     "vn": "Nói gì thì nói, học ngoại ngữ không có đường tắt, chẳng qua là nghe nhiều, nói nhiều, luyện nhiều. (Ôn 无非 — 顶石 Bài 3, 15)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他说一千道一万地介绍了产品。",
+     "why": "Đây là cụm khẩu ngữ đứng riêng một vế, không làm trạng ngữ với 地.",
+     "right": "他介绍了半天产品，可说一千道一万，顾客还是不买。"
+    },
+    {
+     "wrong": "说一千道一万，今天天气很好。",
+     "why": "Sau cụm phải là điều THEN CHỐT / kết luận, không phải thông tin vụn vặt.",
+     "right": "说一千道一万，身体健康才是最重要的。"
+    }
+   ]
+  },
+  {
+   "point": "雨后春笋",
+   "explain": "雨后春笋 (yǔhòu-chūnsǔn): 指春天下雨后，竹笋一下子就长出来很多 — “măng mùa xuân sau mưa”, sau cơn mưa xuân măng tre mọc lên rất nhiều cùng lúc. Ví với sự vật mới xuất hiện nhanh và hàng loạt (比喻新事物迅速大量地涌现出来). Gần như luôn dùng trong khung so sánh 如 / 像 / 犹如 + 雨后春笋 + 般 / 一样 làm trạng ngữ trước 涌现, 冒出来, 发展起来, 拔地而起. Chủ ngữ là thứ xuất hiện hàng loạt (doanh nghiệp, cửa hàng, nhà cao tầng, ứng dụng…), không dùng cho một vật duy nhất. Tiếng Việt có hình ảnh tương ứng rất quen: “mọc lên như nấm sau mưa”.",
+   "rule": "N（số nhiều）+ 如 / 像 / 犹如 + <strong style=\"color:var(--sky-d)\">雨后春笋</strong> + 般 / 一样 + V",
+   "examples": [
+    {
+     "zh": "乡镇企业经济如雨后春笋般在农村发展起来，成为当时中国经济最有活力的部分，而且为中国后来的民营经济发展起到了很好的启蒙作用。",
+     "py": "Xiāngzhèn qǐyè jīngjì rú yǔhòu-chūnsǔn bān zài nóngcūn fāzhǎn qǐlai, chéngwéi dāngshí Zhōngguó jīngjì zuì yǒu huólì de bùfen, érqiě wèi Zhōngguó hòulái de mínyíng jīngjì fāzhǎn qǐdào le hěn hǎo de qǐméng zuòyòng.",
+     "vn": "Kinh tế doanh nghiệp hương trấn mọc lên như nấm sau mưa ở nông thôn, trở thành bộ phận năng động nhất của kinh tế Trung Quốc lúc bấy giờ, và có tác dụng khai sáng rất tốt cho sự phát triển kinh tế dân doanh về sau."
+    },
+    {
+     "zh": "深圳当年是个小渔村，在改革开放成为特区之后，高楼大厦如雨后春笋般拔地而起。",
+     "py": "Shēnzhèn dāngnián shì gè xiǎo yúcūn, zài gǎigé kāifàng chéngwéi tèqū zhīhòu, gāolóu dàshà rú yǔhòu-chūnsǔn bān bádì'érqǐ.",
+     "vn": "Thâm Quyến năm ấy là một làng chài nhỏ; sau khi trở thành đặc khu thời cải cách mở cửa, nhà cao tầng mọc lên như nấm sau mưa."
+    },
+    {
+     "zh": "改革开放以来，民营企业在我国如雨后春笋般兴旺起来，成为国民经济的一个重要增长点。",
+     "py": "Gǎigé kāifàng yǐlái, mínyíng qǐyè zài wǒ guó rú yǔhòu-chūnsǔn bān xīngwàng qǐlai, chéngwéi guómín jīngjì de yí gè zhòngyào zēngzhǎngdiǎn.",
+     "vn": "Từ khi cải cách mở cửa, doanh nghiệp tư nhân ở nước ta phát triển như nấm sau mưa, trở thành một điểm tăng trưởng quan trọng của nền kinh tế quốc dân."
+    },
+    {
+     "zh": "随着短视频的普及，各种直播带货平台犹如雨后春笋般涌现出来。",
+     "py": "Suízhe duǎn shìpín de pǔjí, gè zhǒng zhíbō dàihuò píngtái yóurú yǔhòu-chūnsǔn bān yǒngxiàn chūlai.",
+     "vn": "Cùng với sự phổ cập của video ngắn, đủ loại nền tảng livestream bán hàng mọc lên như nấm sau mưa. (Ôn 随着……的普及 — 顶石 Bài 20)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我的新手机如雨后春笋般出现了。",
+     "why": "Chỉ một vật → không dùng; 雨后春笋 chỉ cái mới xuất hiện HÀNG LOẠT.",
+     "right": "各种新款手机如雨后春笋般出现了。"
+    },
+    {
+     "wrong": "学校附近雨后春笋了很多奶茶店。",
+     "why": "雨后春笋 không làm động từ; cần khung 如……般 + V.",
+     "right": "学校附近的奶茶店如雨后春笋般开了起来。"
+    }
+   ]
+  },
+  {
+   "point": "轰轰烈烈",
+   "explain": "轰轰烈烈 (hōnghōng-lièliè): 轰轰 là từ tượng thanh, tả tiếng động lớn (象声词，形容巨大的声响); 烈烈 = dáng lửa cháy rực (火焰炽盛的样子). Nghĩa: tả sự nghiệp hưng thịnh, hoặc thanh thế lớn, khí phách hùng vĩ (形容事业的兴旺。也形容声势浩大，气魄宏伟). Làm định ngữ (轰轰烈烈的改革 / 运动 / 爱情) hoặc trạng ngữ (轰轰烈烈地干一番事业). Sắc thái mạnh, đầy nhiệt huyết; có thể khen hoặc hơi mỉa khi chỉ “ồn ào bề ngoài” (搞得轰轰烈烈，结果……). Tiếng Việt: “rầm rộ, sôi nổi, oanh liệt” (yêu nhau “nồng cháy”, sống một đời “oanh liệt”). Trái nghĩa: 平平淡淡, 冷冷清清.",
+   "rule": "<strong style=\"color:var(--sky-d)\">轰轰烈烈</strong>的 + N · <strong style=\"color:var(--sky-d)\">轰轰烈烈</strong>地 + V · 搞得<strong style=\"color:var(--sky-d)\">轰轰烈烈</strong>",
+   "examples": [
+    {
+     "zh": "当时农民收入的提高，除了轰轰烈烈的制度改革之外，国家政策扶持也起到了关键的作用。",
+     "py": "Dāngshí nóngmín shōurù de tígāo, chúle hōnghōng-lièliè de zhìdù gǎigé zhīwài, guójiā zhèngcè fúchí yě qǐdào le guānjiàn de zuòyòng.",
+     "vn": "Thu nhập nông dân thời đó tăng lên, ngoài cuộc cải cách chế độ rầm rộ ra, sự hỗ trợ bằng chính sách của nhà nước cũng giữ vai trò then chốt."
+    },
+    {
+     "zh": "得到了全家人的支持后，他准备去上海轰轰烈烈地干一番事业。",
+     "py": "Dédào le quánjiārén de zhīchí hòu, tā zhǔnbèi qù Shànghǎi hōnghōng-lièliè de gàn yì fān shìyè.",
+     "vn": "Được cả nhà ủng hộ, anh ấy chuẩn bị lên Thượng Hải làm nên một sự nghiệp oanh liệt."
+    },
+    {
+     "zh": "在这座城市，如果不谈一场轰轰烈烈的恋爱，就辜负了它浪漫的风情。",
+     "py": "Zài zhè zuò chéngshì, rúguǒ bù tán yì chǎng hōnghōng-lièliè de liàn'ài, jiù gūfù le tā làngmàn de fēngqíng.",
+     "vn": "Ở thành phố này, nếu không yêu một mối tình nồng cháy thì thật phụ cái lãng mạn của nó."
+    },
+    {
+     "zh": "这场活动搞得轰轰烈烈，可真正落到实处的却寥寥无几。",
+     "py": "Zhè chǎng huódòng gǎo de hōnghōng-lièliè, kě zhēnzhèng luòdào shíchù de què liáoliáo wújǐ.",
+     "vn": "Phong trào này làm rầm rộ lắm, nhưng những việc thực sự đi vào thực tế thì lèo tèo chẳng mấy. (Ôn 寥寥无几 — từ mới bài này)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他轰轰烈烈地喝了一杯水。",
+     "why": "Hành động nhỏ nhặt không dùng 轰轰烈烈; chỉ dùng cho sự nghiệp, phong trào, tình yêu… có quy mô, khí thế.",
+     "right": "他年轻时轰轰烈烈地干过一番事业。"
+    },
+    {
+     "wrong": "这场改革很轰轰烈烈。",
+     "why": "Thành ngữ AABB đã mang mức độ, không thêm 很.",
+     "right": "这是一场轰轰烈烈的改革。"
+    }
+   ]
+  },
+  {
+   "point": "至关重要",
+   "explain": "至关重要 (zhìguān-zhòngyào) = 极为重要: “hết sức quan trọng, then chốt”. 至 = cực, rất; 关 = liên quan (关系). Văn viết, trang trọng hơn 非常重要. Làm vị ngữ (这件事情至关重要) hoặc định ngữ (至关重要的作用 / 一步 / 因素); hay gặp khung 对……至关重要 (đối với … là then chốt), 起到了至关重要的作用 (giữ vai trò then chốt). Không thêm 很 / 非常 phía trước (đã là mức cao nhất). Tiếng Việt: “có ý nghĩa sống còn, hết sức hệ trọng, then chốt”. Đã gặp trong bài đọc 顶石 Bài 6, 9; nay là điểm ngữ pháp chính. Ví dụ (1) của sách khác câu bài khoá (bài khoá: 国家政策扶持也是至关重要的) — cả hai cách đều đúng.",
+   "rule": "A + <strong style=\"color:var(--sky-d)\">至关重要</strong> · 对……<strong style=\"color:var(--sky-d)\">至关重要</strong> · 起到<strong style=\"color:var(--sky-d)\">至关重要</strong>的作用",
+   "examples": [
+    {
+     "zh": "当时农民收入的提高，除了轰轰烈烈的制度改革之外，国家政策扶持也起到了至关重要的作用。",
+     "py": "Dāngshí nóngmín shōurù de tígāo, chúle hōnghōng-lièliè de zhìdù gǎigé zhīwài, guójiā zhèngcè fúchí yě qǐdào le zhìguān-zhòngyào de zuòyòng.",
+     "vn": "Thu nhập nông dân thời đó tăng lên, ngoài cuộc cải cách chế độ rầm rộ ra, sự hỗ trợ bằng chính sách của nhà nước cũng giữ vai trò hết sức quan trọng."
+    },
+    {
+     "zh": "这件事情至关重要，我们不能贸然作出决定。",
+     "py": "Zhè jiàn shìqing zhìguān-zhòngyào, wǒmen bù néng màorán zuòchū juédìng.",
+     "vn": "Việc này hết sức hệ trọng, chúng ta không thể quyết định một cách hấp tấp."
+    },
+    {
+     "zh": "他演讲中的这番话，起到了至关重要的作用，堪称画龙点睛之笔。",
+     "py": "Tā yǎnjiǎng zhōng de zhè fān huà, qǐdào le zhìguān-zhòngyào de zuòyòng, kānchēng huàlóng-diǎnjīng zhī bǐ.",
+     "vn": "Mấy câu này trong bài diễn thuyết của anh ấy giữ vai trò then chốt, có thể gọi là nét vẽ điểm mắt cho rồng."
+    },
+    {
+     "zh": "对于刚毕业的大学生来说，第一份工作至关重要，因为它在一定程度上决定了以后的方向。",
+     "py": "Duìyú gāng bìyè de dàxuéshēng láishuō, dì yī fèn gōngzuò zhìguān-zhòngyào, yīnwèi tā zài yídìng chéngdù shang juédìng le yǐhòu de fāngxiàng.",
+     "vn": "Đối với sinh viên mới ra trường, công việc đầu tiên hết sức quan trọng, vì ở mức độ nhất định nó quyết định hướng đi sau này. (Ôn 在一定程度上 — 顶石 Bài 19 学以致用)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "这个问题非常至关重要。",
+     "why": "至关重要 đã là mức cao nhất, không thêm 非常 / 很.",
+     "right": "这个问题至关重要。"
+    },
+    {
+     "wrong": "睡眠对健康是至关重要地。",
+     "why": "Làm vị ngữ / định ngữ dùng 的, không dùng 地.",
+     "right": "睡眠对健康是至关重要的。"
+    }
+   ]
+  },
+  {
+   "point": "立竿见影",
+   "explain": "立竿见影 (lìgān-jiànyǐng): dựng cây sào dưới nắng là thấy ngay bóng — ví với việc vừa làm đã thấy hiệu quả tức thì. LƯU Ý: sách in nhầm lời giải nghĩa của thành ngữ này thành “遇到该做的事情，主动去做，不推辞” (đó là nghĩa của 当仁不让, mục 9); nghĩa đúng: 在阳光下把竹竿竖起来，立刻就看到影子，比喻立即见到功效. Hay làm định ngữ: 立竿见影的效果 / 办法 / 作用; khung 收到 / 产生 + 立竿见影的效果; hoặc làm vị ngữ sau 可谓 (bài khoá). Thường nói về biện pháp, chính sách, thuốc, phương pháp. Tiếng Việt: “thấy hiệu quả ngay”, “hiệu quả tức thì”, “ăn ngay”. Trái nghĩa: 收效甚微 (hiệu quả rất ít), 一朝一夕 không đủ.",
+   "rule": "<strong style=\"color:var(--sky-d)\">立竿见影</strong>的 + 效果 / 办法 · 收到 / 产生 + <strong style=\"color:var(--sky-d)\">立竿见影</strong>的效果 · 可谓<strong style=\"color:var(--sky-d)\">立竿见影</strong>",
+   "examples": [
+    {
+     "zh": "改革开放之后，从1979年开始，政府大幅提高农产品的采购价格，农民收入随之提高，可谓“立竿见影”。",
+     "py": "Gǎigé kāifàng zhīhòu, cóng 1979 nián kāishǐ, zhèngfǔ dàfú tígāo nóngchǎnpǐn de cǎigòu jiàgé, nóngmín shōurù suízhī tígāo, kěwèi “lìgān-jiànyǐng”.",
+     "vn": "Sau cải cách mở cửa, từ năm 1979, chính phủ nâng mạnh giá thu mua nông sản, thu nhập nông dân theo đó tăng lên — có thể nói là “thấy hiệu quả ngay tức thì”."
+    },
+    {
+     "zh": "新厂长采取的新管理方法产生了立竿见影的效果。",
+     "py": "Xīn chǎngzhǎng cǎiqǔ de xīn guǎnlǐ fāngfǎ chǎnshēng le lìgān-jiànyǐng de xiàoguǒ.",
+     "vn": "Phương pháp quản lý mới mà ông giám đốc nhà máy mới áp dụng đã đem lại hiệu quả tức thì."
+    },
+    {
+     "zh": "一到夏天，她就对自己狠起来，恨不得找个立竿见影的减肥方法。",
+     "py": "Yí dào xiàtiān, tā jiù duì zìjǐ hěn qǐlai, hènbude zhǎo gè lìgān-jiànyǐng de jiǎnféi fāngfǎ.",
+     "vn": "Cứ đến mùa hè là cô ấy “mạnh tay” với bản thân, chỉ mong tìm được cách giảm cân thấy hiệu quả ngay."
+    },
+    {
+     "zh": "学语言哪有什么立竿见影的秘诀，无非是日积月累罢了。",
+     "py": "Xué yǔyán nǎ yǒu shénme lìgān-jiànyǐng de mìjué, wúfēi shì rìjī-yuèlěi bàle.",
+     "vn": "Học ngôn ngữ làm gì có bí quyết nào thấy kết quả ngay, chẳng qua là tích tiểu thành đại mà thôi. (Ôn 无非……罢了 — 顶石 Bài 15, 16)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他立竿见影地帮助了我。",
+     "why": "Thành ngữ nói về HIỆU QUẢ của biện pháp, không tả cách người ta giúp đỡ.",
+     "right": "他教我的办法很管用，效果立竿见影。"
+    },
+    {
+     "wrong": "这种药有立竿见影。",
+     "why": "立竿见影 không làm tân ngữ của 有; dùng 有立竿见影的效果.",
+     "right": "这种药有立竿见影的效果。"
+    }
+   ]
+  },
+  {
+   "point": "当仁不让",
+   "explain": "当仁不让 (dāngrén-bùràng) = 遇到该做的事情，主动去做，不推辞: “gặp việc nên làm thì chủ động làm, không đùn đẩy”. Gốc từ 《论语》“当仁，不让于师” (gặp việc nhân nghĩa thì không nhường cả thầy). 当 = gặp, đứng trước; 仁 = việc nghĩa; 让 = nhường. Thường đứng cuối câu làm vị ngữ (我当仁不让 / 致力于脱贫，当仁不让), hoặc làm định ngữ (当仁不让的责任). Sắc thái tích cực: dũng cảm nhận trách nhiệm, tự tin xông lên; dùng cho bản thân không bị coi là khoe khoang. Phân biệt: 当之无愧 (xứng đáng với danh hiệu — mục 7) — học sinh rất hay nhầm hai thành ngữ cùng chữ 当 này; 义不容辞 (nghĩa không thể chối từ — nhấn bổn phận). Ví dụ (1) của sách in 由此一来 — bài khoá viết 如此一来 (Ôn 如此一来 — 顶石 Bài 2), đã sửa theo bài khoá.",
+   "rule": "（对……）主语 + <strong style=\"color:var(--sky-d)\">当仁不让</strong> · 该……时，就要<strong style=\"color:var(--sky-d)\">当仁不让</strong>",
+   "examples": [
+    {
+     "zh": "如此一来，不需要政府给予太多的扶持，农民自己就会成为减贫的最大推动力，他们发挥主观能动性，致力于脱贫，当仁不让。",
+     "py": "Rúcǐ yì lái, bù xūyào zhèngfǔ jǐyǔ tài duō de fúchí, nóngmín zìjǐ jiù huì chéngwéi jiǎnpín de zuìdà tuīdònglì, tāmen fāhuī zhǔguān néngdòngxìng, zhìlì yú tuōpín, dāngrén-bùràng.",
+     "vn": "Như vậy, không cần chính phủ hỗ trợ quá nhiều, chính nông dân sẽ trở thành động lực giảm nghèo lớn nhất: họ phát huy tính năng động chủ quan, dốc sức thoát nghèo, việc của mình không nhường ai."
+    },
+    {
+     "zh": "社会各界发起的“希望工程”捐款活动，我当仁不让，把这个月的工资全部捐献了出去。",
+     "py": "Shèhuì gèjiè fāqǐ de “Xīwàng Gōngchéng” juānkuǎn huódòng, wǒ dāngrén-bùràng, bǎ zhège yuè de gōngzī quánbù juānxiàn le chūqu.",
+     "vn": "Phong trào quyên góp “Công trình Hy vọng” do các giới trong xã hội phát động, tôi không chút chần chừ, quyên toàn bộ lương tháng này."
+    },
+    {
+     "zh": "面试时讲谦虚，无疑不利于自己被成功录用；该需要毛遂自荐时，就要当仁不让。",
+     "py": "Miànshì shí jiǎng qiānxū, wúyí bú lì yú zìjǐ bèi chénggōng lùyòng; gāi xūyào Máo Suì zìjiàn shí, jiù yào dāngrén-bùràng.",
+     "vn": "Khi phỏng vấn mà cứ khiêm tốn thì chắc chắn bất lợi cho việc được tuyển; đến lúc cần tự tiến cử thì phải mạnh dạn, không nhường ai."
+    },
+    {
+     "zh": "作为班长，组织这次活动她当仁不让，一周之内就把一切安排得井然有序。",
+     "py": "Zuòwéi bānzhǎng, zǔzhī zhè cì huódòng tā dāngrén-bùràng, yì zhōu zhīnèi jiù bǎ yíqiè ānpái de jǐngrán-yǒuxù.",
+     "vn": "Là lớp trưởng, tổ chức hoạt động này cô ấy nhận ngay không đùn đẩy, trong một tuần đã sắp xếp mọi việc đâu ra đấy. (Ôn 井然有序 — 顶石 Bài 15)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "他是这次比赛当仁不让的冠军。",
+     "why": "Nói về danh hiệu xứng đáng phải dùng 当之无愧; 当仁不让 là chủ động nhận việc nên làm.",
+     "right": "他是这次比赛当之无愧的冠军。"
+    },
+    {
+     "wrong": "同学们都当仁不让地排队买饭。",
+     "why": "Việc bình thường (xếp hàng mua cơm) không phải “việc nghĩa / việc nên đứng ra”; dùng sai ngữ cảnh.",
+     "right": "需要志愿者的时候，同学们都当仁不让地报了名。"
+    }
+   ]
+  },
+  {
+   "point": "浩浩荡荡",
+   "explain": "浩浩荡荡 (hàohào-dàngdàng): ban đầu tả thế nước mênh mông (原形容水势广大的样子); sau tả sự vật rộng lớn hùng vĩ, hoặc dòng người tiến lên khí thế hùng hậu (后形容事物的广阔壮大，或前进的人流声势浩大). Ba nhóm chủ ngữ: nước (长江 / 江水), đoàn người (队伍 / 军队 / 车队), và nghĩa bóng phong trào lớn (浩浩荡荡的改革开放 — bài khoá). Làm trạng ngữ với 地 (浩浩荡荡地开进) hoặc định ngữ với 的. Phân biệt 轰轰烈烈 (nhấn KHÍ THẾ sôi sục, tiếng vang) với 浩浩荡荡 (nhấn QUY MÔ rộng lớn, đang tiến về phía trước). Tiếng Việt: “cuồn cuộn” (nước), “rầm rập, hùng hậu” (đoàn người), “rộng lớn, quy mô” (phong trào).",
+   "rule": "<strong style=\"color:var(--sky-d)\">浩浩荡荡</strong>地 + V（开进 / 行进 / 流去）· <strong style=\"color:var(--sky-d)\">浩浩荡荡</strong>的 + 队伍 / 江水 / 改革",
+   "examples": [
+    {
+     "zh": "当年中国有足够的勇气解放思想，打破不合理体制的束缚，推进浩浩荡荡的改革开放。",
+     "py": "Dāngnián Zhōngguó yǒu zúgòu de yǒngqì jiěfàng sīxiǎng, dǎpò bù hélǐ tǐzhì de shùfù, tuījìn hàohào-dàngdàng de gǎigé kāifàng.",
+     "vn": "Năm đó Trung Quốc có đủ dũng khí giải phóng tư tưởng, phá vỡ sự trói buộc của thể chế bất hợp lý, đẩy mạnh công cuộc cải cách mở cửa quy mô rộng lớn."
+    },
+    {
+     "zh": "军队浩浩荡荡地向远方行进着，场面十分壮观。",
+     "py": "Jūnduì hàohào-dàngdàng de xiàng yuǎnfāng xíngjìn zhe, chǎngmiàn shífēn zhuàngguān.",
+     "vn": "Đoàn quân rầm rập tiến về phía xa, cảnh tượng vô cùng hùng tráng."
+    },
+    {
+     "zh": "诗人站在楼上，望着长江的水浩浩荡荡地向东流去，感慨万千。",
+     "py": "Shīrén zhàn zài lóushàng, wàng zhe Cháng Jiāng de shuǐ hàohào-dàngdàng de xiàng dōng liúqù, gǎnkǎi wànqiān.",
+     "vn": "Nhà thơ đứng trên lầu, nhìn dòng nước Trường Giang cuồn cuộn chảy về đông, lòng ngổn ngang trăm mối."
+    },
+    {
+     "zh": "开学第一天，新生们拖着行李箱浩浩荡荡地涌进校门，校园里一下子热闹起来。",
+     "py": "Kāixué dì yī tiān, xīnshēngmen tuō zhe xínglixiāng hàohào-dàngdàng de yǒngjìn xiàomén, xiàoyuán lǐ yíxiàzi rènao qǐlai.",
+     "vn": "Ngày khai giảng đầu tiên, tân sinh viên kéo vali ùn ùn đổ vào cổng trường, khuôn viên bỗng chốc náo nhiệt hẳn lên."
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我一个人浩浩荡荡地去上学。",
+     "why": "Một người không thể “hùng hậu”; chủ ngữ phải là đoàn đông, dòng nước lớn hoặc phong trào lớn.",
+     "right": "我们全班浩浩荡荡地去参观博物馆。"
+    },
+    {
+     "wrong": "这条小溪浩浩荡荡。",
+     "why": "Suối nhỏ không “mênh mông cuồn cuộn”; dùng cho sông lớn.",
+     "right": "这条大江浩浩荡荡地流向大海。"
+    }
+   ]
+  },
+  {
+   "point": "天时地利人和",
+   "explain": "天时地利人和 (tiānshí-dìlì-rénhé): gốc chỉ khi tác chiến thì điều kiện khí hậu tự nhiên, môi trường địa lý và lòng người ủng hộ hay chống lại (指作战时的自然气候条件，地理环境和人心的向背 — sách in thiếu chữ 背: “人心的向”); trong bài chỉ tình thế cực kỳ thuận lợi (这里指十分有利的情况). Nguồn: 《孟子》“天时不如地利，地利不如人和”. Tiếng Việt mượn nguyên “thiên thời, địa lợi, nhân hoà” — người Việt đã rất quen! Cách dùng: làm tân ngữ (需要天时、地利、人和的配合; 占尽天时地利人和), định ngữ (天时地利人和的优势). Có thể tách riêng từng yếu tố như trong bài tập 四: 抓住……的“天时”，用好……的“地利”，培育……的“人和”.",
+   "rule": "需要 / 具备 / 占尽 + <strong style=\"color:var(--sky-d)\">天时、地利、人和</strong> · <strong style=\"color:var(--sky-d)\">天时地利人和</strong>的 + 优势 / 机遇",
+   "examples": [
+    {
+     "zh": "当年中国有足够的勇气解放思想，打破不合理体制的束缚，推进浩浩荡荡的改革开放，这样的改革开放需要“天时、地利、人和”的配合。",
+     "py": "Dāngnián Zhōngguó yǒu zúgòu de yǒngqì jiěfàng sīxiǎng, dǎpò bù hélǐ tǐzhì de shùfù, tuījìn hàohào-dàngdàng de gǎigé kāifàng, zhèyàng de gǎigé kāifàng xūyào “tiānshí, dìlì, rénhé” de pèihé.",
+     "vn": "Năm đó Trung Quốc có đủ dũng khí giải phóng tư tưởng, phá vỡ sự trói buộc của thể chế bất hợp lý, đẩy mạnh công cuộc cải cách mở cửa rộng lớn; mà cải cách mở cửa như thế cần sự phối hợp của “thiên thời, địa lợi, nhân hoà”."
+    },
+    {
+     "zh": "这支球队有着天时地利人和的主场优势，是夺冠的热门球队。",
+     "py": "Zhè zhī qiúduì yǒu zhe tiānshí-dìlì-rénhé de zhǔchǎng yōushì, shì duóguàn de rèmén qiúduì.",
+     "vn": "Đội bóng này có ưu thế sân nhà hội đủ thiên thời, địa lợi, nhân hoà, là ứng viên nặng ký cho chức vô địch."
+    },
+    {
+     "zh": "只要你好好利用天时地利人和的重要机遇，实现梦想绝非难事。",
+     "py": "Zhǐyào nǐ hǎohǎo lìyòng tiānshí-dìlì-rénhé de zhòngyào jīyù, shíxiàn mèngxiǎng juéfēi nánshì.",
+     "vn": "Chỉ cần em tận dụng tốt cơ hội quý có đủ thiên thời, địa lợi, nhân hoà, thực hiện ước mơ tuyệt không phải chuyện khó."
+    },
+    {
+     "zh": "这个项目之所以成功，并非靠运气，而是占尽了天时地利人和。",
+     "py": "Zhège xiàngmù zhīsuǒyǐ chénggōng, bìngfēi kào yùnqi, érshì zhànjìn le tiānshí-dìlì-rénhé.",
+     "vn": "Dự án này sở dĩ thành công không phải nhờ may mắn, mà là hội đủ thiên thời, địa lợi, nhân hoà. (Ôn 并非……而是…… — 顶石 Bài 8)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "这家饭馆很天时地利人和。",
+     "why": "Thành ngữ là danh ngữ, không làm vị ngữ tính từ với 很.",
+     "right": "这家饭馆占尽了天时地利人和，生意特别好。"
+    },
+    {
+     "wrong": "天时地利人们和。",
+     "why": "Viết đúng 人和 (lòng người hoà thuận), không phải 人们.",
+     "right": "天时地利人和。"
+    }
+   ]
+  },
+  {
+   "point": "抄作业",
+   "explain": "抄作业 (chāo zuòyè): nghĩa đen “chép bài tập (của bạn)”; là 网络用语 (từ ngữ mạng), chỉ hành vi rập khuôn y nguyên kinh nghiệm của người khác (指照搬他人经验的行为). Hay để trong ngoặc kép, và có thể tách: “抄”别人的“作业”, 抄发达国家的作业. Sắc thái tuỳ ngữ cảnh: trung tính – khen khi nói “học hỏi cách làm hay” (这个政策值得其他城市抄作业), chê khi nói “bắt chước máy móc, không hợp thực tế” (一味地抄作业). Bài khoá: với nhiều vùng nghèo, “抄作业” 并非易事 — vì điều kiện (thiên thời, địa lợi, nhân hoà) khác nhau. Gần nghĩa văn viết: 照搬, 生搬硬套 (rập khuôn máy móc), 借鉴 (tham khảo — tích cực). Tiếng Việt: “copy bài”, “bê nguyên xi”, “học lỏm”.",
+   "rule": "<strong style=\"color:var(--sky-d)\">抄</strong>（别人 / ……的）<strong style=\"color:var(--sky-d)\">作业</strong> · 一味地<strong style=\"color:var(--sky-d)\">“抄作业”</strong> · <strong style=\"color:var(--sky-d)\">“抄作业”</strong>并非易事",
+   "examples": [
+    {
+     "zh": "而对于全球多数长期难以摆脱贫困的地区而言，“抄作业”并非易事。",
+     "py": "Ér duìyú quánqiú duōshù chángqī nányǐ bǎituō pínkùn de dìqū ér yán, “chāo zuòyè” bìngfēi yìshì.",
+     "vn": "Còn đối với phần lớn những vùng lâu nay khó thoát nghèo trên thế giới, “chép bài” không phải là chuyện dễ."
+    },
+    {
+     "zh": "面试谈经验的时候，尽量避免“抄”别人的“作业”，谈谈自己的亲身经历才最为真实，才有更大几率获得面试官的青睐。",
+     "py": "Miànshì tán jīngyàn de shíhou, jǐnliàng bìmiǎn “chāo” biérén de “zuòyè”, tántan zìjǐ de qīnshēn jīnglì cái zuìwéi zhēnshí, cái yǒu gèng dà jīlǜ huòdé miànshìguān de qīnglài.",
+     "vn": "Khi phỏng vấn kể kinh nghiệm, cố tránh “chép bài” của người khác; kể trải nghiệm của chính mình mới chân thực nhất, mới có nhiều khả năng được nhà tuyển dụng để mắt."
+    },
+    {
+     "zh": "在培养孩子的过程中，家长不要一味地“抄作业”，应该根据孩子的实际情况来选择合适的教育方式。",
+     "py": "Zài péiyǎng háizi de guòchéng zhōng, jiāzhǎng búyào yíwèi de “chāo zuòyè”, yīnggāi gēnjù háizi de shíjì qíngkuàng lái xuǎnzé héshì de jiàoyù fāngshì.",
+     "vn": "Trong quá trình nuôi dạy con, cha mẹ đừng chỉ biết “chép bài”, mà nên dựa vào tình hình thực tế của con để chọn cách giáo dục phù hợp."
+    },
+    {
+     "zh": "别人家的成功经验固然值得借鉴，可是一味“抄作业”，难免水土不服。",
+     "py": "Biérén jiā de chénggōng jīngyàn gùrán zhíde jièjiàn, kěshì yíwèi “chāo zuòyè”, nánmiǎn shuǐtǔ bùfú.",
+     "vn": "Kinh nghiệm thành công của nhà người ta tất nhiên đáng tham khảo, nhưng cứ bê nguyên xi thì khó tránh “không hợp thổ nhưỡng”. (Ôn ……固然……，可是…… — 顶石 Bài 4, 16)"
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "我们应该抄作业别的国家。",
+     "why": "Không đặt tân ngữ sau 作业; đối tượng chép đứng giữa: 抄 + 别国的 + 作业.",
+     "right": "我们不能简单地抄别的国家的作业。"
+    },
+    {
+     "wrong": "这篇论文是他借鉴来的。（意思是全部照抄）",
+     "why": "Nếu là chép nguyên văn thì 借鉴 sai sắc thái (借鉴 = tham khảo có chọn lọc); dùng 抄 / 照搬.",
+     "right": "这篇论文是他从网上照抄来的。"
+    }
+   ]
+  },
+  {
+   "point": "日新月异",
+   "explain": "日新月异 (rìxīn-yuèyì) = 每天每月都有新的变化，形容进步、发展很快: “mỗi ngày mỗi mới, mỗi tháng mỗi khác”, tả sự tiến bộ, phát triển rất nhanh. Chủ ngữ thường là khoa học công nghệ, thành phố, quê hương, xã hội, kỹ thuật. Làm vị ngữ (科技发展日新月异) hoặc định ngữ (日新月异的时代 / 变化). Sắc thái tích cực, trang trọng, rất hay gặp trong văn nghị luận và phát biểu. Không thêm 很 / 越来越 (đã hàm mức độ cao, liên tục). Gần nghĩa 突飞猛进 (tiến vượt bậc), 瞬息万变 (biến đổi trong chớp mắt — có thể trung tính hoặc tiêu cực: 市场瞬息万变). Tiếng Việt: “thay đổi từng ngày”, “phát triển như vũ bão”. Ví dụ 1 lấy từ phần giới thiệu phim 《大江大河》 mà sách gợi ý.",
+   "rule": "N + <strong style=\"color:var(--sky-d)\">日新月异</strong> · 在<strong style=\"color:var(--sky-d)\">日新月异</strong>的 + 时代 / 今天",
+   "examples": [
+    {
+     "zh": "在日新月异的时代中，他手忙脚乱抓住过商机，也踩踏过陷阱，生意场上几经波折，最终拥有了自己的产业。",
+     "py": "Zài rìxīn-yuèyì de shídài zhōng, tā shǒumáng-jiǎoluàn zhuāzhù guò shāngjī, yě cǎità guò xiànjǐng, shēngyichǎng shàng jǐ jīng bōzhé, zuìzhōng yōngyǒu le zìjǐ de chǎnyè.",
+     "vn": "Trong thời đại thay đổi từng ngày, anh ta từng luống cuống chộp được cơ hội làm ăn, cũng từng giẫm phải bẫy; trải qua bao phen trắc trở trên thương trường, cuối cùng có được cơ nghiệp của riêng mình."
+    },
+    {
+     "zh": "微电子技术的发展日新月异，给我们的生活和工作带来了巨大的变化。",
+     "py": "Wēidiànzǐ jìshù de fāzhǎn rìxīn-yuèyì, gěi wǒmen de shēnghuó hé gōngzuò dàilái le jùdà de biànhuà.",
+     "vn": "Công nghệ vi điện tử phát triển từng ngày, mang lại thay đổi to lớn cho cuộc sống và công việc của chúng ta."
+    },
+    {
+     "zh": "现代社会瞬息万变，科技发展日新月异，我们要不断学习新知识，跟上时代的脚步。",
+     "py": "Xiàndài shèhuì shùnxī-wànbiàn, kējì fāzhǎn rìxīn-yuèyì, wǒmen yào búduàn xuéxí xīn zhīshi, gēnshang shídài de jiǎobù.",
+     "vn": "Xã hội hiện đại biến đổi trong chớp mắt, khoa học kỹ thuật phát triển từng ngày, chúng ta phải không ngừng học kiến thức mới để theo kịp bước chân thời đại."
+    },
+    {
+     "zh": "十年没回老家，家乡的变化日新月异，我差点儿连回家的路都认不出来了。",
+     "py": "Shí nián méi huí lǎojiā, jiāxiāng de biànhuà rìxīn-yuèyì, wǒ chàdiǎnr lián huíjiā de lù dōu rèn bu chūlai le.",
+     "vn": "Mười năm không về quê, quê hương đổi thay từng ngày, tôi suýt nữa nhận không ra đường về nhà."
+    }
+   ],
+   "errors": [
+    {
+     "wrong": "手机技术越来越日新月异。",
+     "why": "Thành ngữ đã hàm ý thay đổi liên tục, không thêm 越来越 / 很.",
+     "right": "手机技术日新月异。"
+    },
+    {
+     "wrong": "他的病情日新月异。",
+     "why": "Sắc thái tích cực (tiến bộ); bệnh tình xấu đi không dùng.",
+     "right": "他的病情一天比一天严重。"
+    }
+   ]
+  }
+ ]
+}

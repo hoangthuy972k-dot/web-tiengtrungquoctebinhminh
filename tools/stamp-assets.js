@@ -53,7 +53,11 @@ const SHARED = [
   'js/the-on-lai.js',   // lesson-engine.js tu nap (cung ?v=) — the on lai tai cho khi lam sai
   'css/the-on-lai.css',
   'js/truc-quan.js',    // lesson-engine.js tu nap (cung ?v=) khi bai co trucQuanData — hoc truc quan
-  'css/truc-quan.css'
+  'css/truc-quan.css',
+  'js/doc-cap.js',      // lesson-engine.js tu nap (cung ?v=) khi bat "Đọc theo câu" o Bai khoa; app.js cung dung
+  'css/doc-cap.css',
+  'js/so-tu.js',        // nap kem doc-cap.js tren trang bai (nut "+ Sổ từ"); app.js cung dung
+  'css/so-tu.css'
 ];
 
 // Git luu file voi LF, may Windows checkout ra CRLF (core.autocrlf), con may chu

@@ -218,6 +218,8 @@
         : e && e.name === 'NotFoundError' ? 'Không tìm thấy camera trên máy này.'
         : 'Chưa mở được trò chơi: ' + (e && e.message ? e.message : 'lỗi không rõ') + '. Kiểm tra mạng rồi thử lại.';
       $('nhLoi').textContent = m;
+      // loi nam duoi nut Bat dau (cuoi the sanh) — cuon toi cho co thay ngay
+      try { $('nhLoi').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e2) { /* bo qua */ }
     });
   }
 

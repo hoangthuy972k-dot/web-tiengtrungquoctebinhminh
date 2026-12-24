@@ -77,7 +77,10 @@
       var giu = [dung].concat(tron(opts.map(function (o, i) { return i; }).filter(function (i) { return i !== dung; })).slice(0, 3)).sort(function (a, b) { return a - b; });
       opts = giu.map(function (i) { return c.opts[i]; }); dung = giu.indexOf(c.dung);
     }
-    return { lenh: c.lenh || 'Chọn đáp án đúng', zh: c.zh || '', ctx: c.ctx || '', why: c.why || '', opts: opts, dung: dung };
+    // Cau dien cho trong (＿＿): cau tieng Viet lo dap an ("Bánh mì…" -> 面包) -> an luc hoi, hien sau khi lat dap an (co yeu cau 2026-12-24)
+    var trong = (c.zh || '').indexOf('＿＿') >= 0 && c.ctx;
+    return { lenh: c.lenh || 'Chọn đáp án đúng', zh: c.zh || '', ctx: trong ? '' : (c.ctx || ''),
+      why: trong ? [c.why, 'Nghĩa cả câu: ' + c.ctx].filter(Boolean).join(' · ') : (c.why || ''), opts: opts, dung: dung };
   }
   function lapKho(opt) {
     var out = [], thay = {};

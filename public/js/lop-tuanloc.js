@@ -476,7 +476,7 @@
     for (var i = 0; i < G.cfg.soTo; i++) {
       var t = G.to(i), q = qua(i);
       hang.push({ i: i, diem: q, nho: Math.round(T.s[i] * 2) * 1000 + T.dung[i],
-        phu: '<div class="tl-buc">' + svgXe(t.mau, t.hinh, false, 'tl-buc-svg') + '<span>' + (toi(i) ? '🎄 Tới làng Noel' : '🛷 Chặng ' + (Math.round(T.s[i] * 10) / 10) + '/' + T.H) + '</span></div>',
+        phu: '<div class="tl-buc">' + svgXe(t.mau, t.hinh, false, 'tl-buc-svg') + '<span>' + (toi(i) ? '🎄 Tới làng Noel' : '🛷 Chặng ' + String(Math.round(T.s[i] * 10) / 10).replace('.', ',') + '/' + T.H) + '</span></div>',
         ghi: T.dung[i] + ' câu đúng' });
     }
     G.ketThuc({ hang: hang, don: 'quà', tieuDe: 'Giao quà Noel 🎄', loi: '🎅 Hô hô hô! 圣诞快乐 Shèngdàn kuàilè! — ' + esc(loi) });

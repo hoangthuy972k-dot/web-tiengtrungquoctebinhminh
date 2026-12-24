@@ -121,8 +121,10 @@
 
       /* ----- thong so theo dot ----- */
       function dot() { return 1 + Math.floor(st.giet / 5); }
-      function tocDo() { return 85 / (Math.max(4.5, 12 - (dot() - 1) * 2) * cham); }   // % / giay
-      function khoangSinh() { return Math.max(0.9, 2.6 - (dot() - 1) * 0.45) * cham * (0.8 + Math.random() * 0.4); }
+      // em vua sai 2 lan lien (T.deHon): zombie moi di cham hon 30%, ra thua hon cho em kip doc
+      function chamDe() { return cham * (T.deHon() ? 1.3 : 1); }
+      function tocDo() { return 85 / (Math.max(4.5, 12 - (dot() - 1) * 2) * chamDe()); }   // % / giay
+      function khoangSinh() { return Math.max(0.9, 2.6 - (dot() - 1) * 0.45) * chamDe() * (0.8 + Math.random() * 0.4); }
       function toiDa() { return Math.min(o.vocab.length, L * 2, 3 + dot()); }
 
       function trongLan(l) {
@@ -466,7 +468,9 @@
       function chanMenu(e) { e.preventDefault(); }
 
       /* ----- qua ----- */
-      function trongLuc() { return 1.4 * cham * (1 + Math.min(0.3, st.t / GIAY * 0.3)); }   // don vi: H / giay^2
+      // em vua sai 2 lan lien (T.deHon): qua bay cham hon, tung thua hon
+      function chamDe() { return cham * (T.deHon() ? 0.8 : 1); }
+      function trongLuc() { return 1.4 * chamDe() * (1 + Math.min(0.3, st.t / GIAY * 0.3)); }   // don vi: H / giay^2
       function tuTren() {
         var a = st.ds.filter(function (f) { return f.tu; }).map(function (f) { return f.tu; });
         if (st.muc) a.push(st.muc);
@@ -694,7 +698,7 @@
         var co = coMuc();
         if (!co && st.muc && st.choMuc <= 0 && st.ds.length < TOI_DA) { taoQua(st.muc); co = true; }
         if (st.cho <= 0) {
-          st.cho = (Math.max(0.6, 1.3 - st.t / GIAY) + Math.random() * 0.4) / cham;
+          st.cho = (Math.max(0.6, 1.3 - st.t / GIAY) + Math.random() * 0.4) / chamDe();
           var toiDa = st.t < 10 ? 3 : st.t < 30 ? 4 : 5;
           if (!co) toiDa--;                       // chua cho cho qua dung
           if (st.ds.length < toiDa) {

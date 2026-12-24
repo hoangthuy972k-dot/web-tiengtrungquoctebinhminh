@@ -254,7 +254,8 @@
         if (!dang) return;
         sk.gio('—'); sk.deBai('');
         T.ketQua(sk, KEY, {
-          diem: st.diem, dung: st.dung, tong: st.bo.length, chuoi: st.dai, thang: thang,
+          // het tim giua chung: chi tinh so chu da gap (ngay hoc can lam that tu 5 cau)
+          diem: st.diem, dung: st.dung, tong: thang ? st.bo.length : Math.min(st.bo.length, st.i + 1), chuoi: st.dai, thang: thang,
           loi: thang ? (st.dung === st.bo.length ? 'Ghép đúng hết ngay lần đầu!' : 'Đi hết vườn chữ rồi!') : 'Hết tim rồi!',
           saiDs: st.sai
         }, batDau);

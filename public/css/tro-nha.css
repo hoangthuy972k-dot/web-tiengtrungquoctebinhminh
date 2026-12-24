@@ -193,3 +193,18 @@
   .tn-zombie .tn-nghe-chu, .tn-chemqua .tn-nghe-chu { font-size: 1rem; }
   .tn-zombie .tn-nghe-tat, .tn-chemqua .tn-nghe-tat { font-size: .82rem; min-height: 28px; white-space: nowrap; }
 }
+/* Nut "Không nghe được?" nho chu nhung vung cham du 44px (khong doi bo cuc) */
+.tn-nghe-tat { position: relative; }
+.tn-nghe-tat::after { content: ''; position: absolute; inset: -8px -6px; }
+
+/* ---------- On ngay cac tu sai sau van (tro-nha.js onNgay) + de dan theo suc em (2026-12-24) ---------- */
+.tn-kq-onngay { align-self: flex-start; margin-top: 8px; min-height: 44px; padding: 10px 18px; }
+.tn-onn { margin: auto; width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 12px; padding: 12px 0; }
+.tn-onn-dem { margin: 0; font-weight: 700; color: var(--fg-gray-700); text-align: center; }
+.tn-onn-hoi { display: flex; justify-content: center; text-align: center; min-height: 56px; align-items: center; }
+.tn-onn-lo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 10px; padding: 10px 14px; border-radius: 14px; background: var(--color-red-50, #fdecea); color: var(--fg-gray-900); }
+.tn-onn-lo.dung { background: var(--color-green-50, #e8f5e9); }
+.tn-onn-lo span { font-family: var(--font-hanzi); font-size: 1.5rem; font-weight: 700; }
+.tn-onn-lo i { font-style: normal; color: var(--fg-gray-700); }
+.tn-onn > .tn-nut { align-self: center; min-height: 44px; }
+.tn-de-hon { color: var(--fg-green-600, #2e7d32); font-weight: 800; }

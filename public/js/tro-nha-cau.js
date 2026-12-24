@@ -27,17 +27,51 @@
     return c;
   }
 
+  /* ---------------- cau em lam sai -> kho "Câu em từng sai" (cau-sai.js, 2026-12-24) ----------------
+     Giong On bai cu: moi cau sai cua van ghi 1 lan vao CauSai (src 'tro'), hien lai o "Hôm nay em ôn gì" tren trang chu
+     va trong tab "Câu lớp hay sai" cua co. kq.saiDs: tubay [{ g, b: [[da xep, tu cham nham], …] }], noitoa [{ g, t: dap an noi nham }];
+     g = so thu tu cau trong o.cau (_g gan o chuanCau). Tra ve so cau da ghi. */
+  function capCua(url) { var m = /\/lessons\/(.+?)-bai-/.exec(url || ''); return m ? m[1] : ''; }
+  function ghiCauSai(key, kq, ds) {
+    if (!window.CauSai || !kq || !Array.isArray(kq.saiDs)) return 0;
+    var thay = {}, n = 0;
+    kq.saiDs.forEach(function (x) {
+      var q = x && ds[x.g];
+      if (!q || thay[x.g]) return;
+      thay[x.g] = 1;
+      var c, tl = '';
+      if (key === 'tubay') {
+        if (!Array.isArray(q.words) || !q.answer) return;
+        c = { k: 'xep', lenh: 'Xếp các từ thành câu đúng', ctx: q.context || '', why: q.why || '', tu: q.words.slice(), dap: q.answer };
+        if (Array.isArray(x.b) && x.b[0]) tl = (x.b[0][0] ? x.b[0][0] + ' ' : '') + x.b[0][1];
+      } else {
+        if (!Array.isArray(q.options) || typeof q.answer !== 'number') return;
+        c = { lenh: 'Chọn từ đúng điền vào chỗ trống', zh: (q.pre || '') + (q.noBlank ? '' : '＿＿') + (q.post || ''), ctx: q.context || '', why: q.why || '', opts: q.options.slice(), dung: q.answer };
+        tl = x.t || '';
+      }
+      try { window.CauSai.ghi(c, { url: q._url || '', lv: capCua(q._url), src: 'tro', tl: tl }); n++; } catch (e) { /* bo qua */ }
+    });
+    return n;
+  }
+
   /* ---------------- man ket qua: ky luc, sao, ngay hoc ---------------- */
-  function phuKetQua(key, kq, o) {
+  function phuKetQua(key, kq, o, ds) {
     if (!o) return;
     var kl = T.kyLuc(key, kq.diem);
     var ngay = T.ghiNgayHoc({ tong: kq.tong });
+    var soSai = ghiCauSai(key, kq, ds || []);
+    // 3 sao theo ti le diem (giong man ket qua cac tro tu vung): tu 85% = 3 sao, 60% = 2, 30% = 1
+    var pt = kq.toiDa ? kq.diem / kq.toiDa : 0, sao = pt >= 0.85 ? 3 : pt >= 0.6 ? 2 : pt >= 0.3 ? 1 : 0;
     o.innerHTML =
+      '<div class="tn-kq-sao tc-sao" aria-label="' + sao + ' sao">' + [0, 1, 2].map(function (i) {
+        return '<span class="' + (i < sao ? 'on' : '') + '" style="animation-delay:' + (i * 0.18) + 's">' + T.anh(i < sao ? 'ui-star' : 'ui-star-empty', 'tn-kq-saoh') + '</span>';
+      }).join('') + '</div>' +
       '<div class="tc-dong' + (kl.moi ? ' is-moi' : '') + '">' +
         (kl.moi ? '🏆 Kỷ lục mới: <b>' + kq.diem + '</b> điểm!' : '🏆 Kỷ lục của em: <b>' + Math.max(kl.cu, kq.diem) + '</b> điểm') + '</div>' +
       (window.SaoGame ? window.SaoGame.tongKetHtml() : '') +
       (ngay ? '<div class="tc-dong">🔥 Đã tính 1 ngày học — giữ chuỗi ngày học của em</div>'
-        : '<div class="tc-dong is-nhe">Làm từ ' + T.SO_CAU_NGAY_HOC + ' câu trở lên để tính 1 ngày học</div>');
+        : '<div class="tc-dong is-nhe">Làm từ ' + T.SO_CAU_NGAY_HOC + ' câu trở lên để tính 1 ngày học</div>') +
+      (soSai ? '<div class="tc-dong tc-on">📌 Đã lưu <b>' + soSai + ' câu</b> em làm chưa đúng vào mục ôn <a href="/#hom-nay">“Hôm nay em ôn gì”</a> trên trang chủ.</div>' : '');
   }
 
   // Mo tro toan man hinh; trong san cua trang de nut mo lai (lo bam nham dong)
@@ -45,7 +79,7 @@
     function batTro() {
       var mot = {
         choiLai: true, nutVe: '← Đổi bài · đổi trò',
-        onXong: function (kq, phu) { phuKetQua(dinh.key, kq, phu); },
+        onXong: function (kq, phu) { phuKetQua(dinh.key, kq, phu, o.cau); },
         onDong: function () { if (o.thoat) o.thoat(); }
       };
       for (var k in tuy) mot[k] = tuy[k];
@@ -76,7 +110,7 @@
     thieu: 'Những bài em chọn chưa có câu sắp xếp từ thành câu.',
     chuanCau: function (ds) {
       return ds.filter(function (q) { return q && Array.isArray(q.words) && !PY_RIENG.test(q.answer || '') && !PY_RIENG.test(q.words.join('')); })
-        .map(sachGhiChu);
+        .map(function (q, i) { var c = sachGhiChu(q); c._g = i; return c; }); // _g: lop-bay.js bao cau nao em xep nham
     },
     mo: function (hop, o) {
       if (!window.LopBay) { hop.innerHTML = '<p class="tn-thieu">Chưa tải được trò chơi, em tải lại trang nhé.</p>'; return { dung: function () { } }; }
@@ -97,7 +131,7 @@
     chuanCau: function (ds) {
       return ds.filter(function (q) {
         return q && Array.isArray(q.options) && !PY_RIENG.test(q.options.join(' ') + ' ' + (q.pre || '') + ' ' + (q.post || ''));
-      }).map(sachGhiChu);
+      }).map(function (q, i) { var c = sachGhiChu(q); c._g = i; return c; }); // _g: lop-doantau.js bao cau nao em noi nham
     },
     mo: function (hop, o) {
       if (!window.LopDoanTau) { hop.innerHTML = '<p class="tn-thieu">Chưa tải được trò chơi, em tải lại trang nhé.</p>'; return { dung: function () { } }; }

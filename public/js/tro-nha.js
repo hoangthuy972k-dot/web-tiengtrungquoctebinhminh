@@ -188,6 +188,12 @@
   /* Nho tu sai (nho-tu.js): dung / sai cua tung tu vao lich on; van sau hoi tu yeu truoc.
      xepTu(ds): thu tu hoi (phan tu DAU hoi truoc). ghiTu(tu, dung): bao 1 lan tra loi. */
   var boDang = null; // bo cau dang dung: tu sai quay lai sau 3-4 cau
+  /* De dan theo suc em (2026-12-24): sai 2 cau lien -> cau sau chi con 3 lua chon (boCau), tro tinh gio
+     hoi T.deHon() de cho them giay; tra loi dung 1 cau la ve muc cu. */
+  var chuoiSai = 0;
+  var tuVan = null; // tu vung cua van dang choi (Arcade.mo)
+  function demChuoi(dung) { chuoiSai = dung ? 0 : chuoiSai + 1; }
+  function deHon() { return chuoiSai >= 2; }
   function xepTu(ds) { return window.NhoTu ? window.NhoTu.xep(ds) : tron(ds); }
   function ghiTu(tu, dung) {
     if (!tu || !tu.zh) return;
@@ -206,6 +212,7 @@
       hang.splice(hang.length - 3, 0, tu);
     };
     return function (kieu, soLua) {
+      if (!soLua && deHon() && vocab.length >= 4) soLua = 3; // vua sai 2 cau lien: bot 1 lua chon
       if (!hang.length) hang = nap();
       var tu = hang.pop();
       if (truoc && tu.zh === truoc.zh && hang.length) { hang.unshift(tu); tu = hang.pop(); }
@@ -230,8 +237,7 @@
         if (xong) return;
         xong = true;
         var dung = i === q.dung;
-        ghiSao(dung);
-        ghiTu(q.tu, dung);
+        if (!tuy.khongGhi) { ghiSao(dung); ghiTu(q.tu, dung); demChuoi(dung); } // khongGhi: on lai tu sai sau van (khong sao, khong lich on)
         if (!tuy.khongToMau) {
           Array.prototype.forEach.call(luoi.children, function (x, k) {
             x.disabled = true;
@@ -373,14 +379,21 @@
         : '<div class="tn-kq-ngay is-chua">Làm từ ' + SO_CAU_NGAY_HOC + ' câu trở lên để tính 1 ngày học</div>');
     var nut = tao('button', 'tn-nut tn-nut-chinh', '↻ Chơi lại');
     nut.type = 'button';
-    nut.addEventListener('click', function () { nhac(); if (window.NhoTu) window.NhoTu.batDauVan(); choiLai(); });
+    nut.addEventListener('click', function () { nhac(); if (window.NhoTu) window.NhoTu.batDauVan(); chuoiSai = 0; choiLai(); });
     b.appendChild(nut);
     var soXep = window.NhoTu ? window.NhoTu.hetVan(kq.saiDs) : 0;
     if (kq.saiDs && kq.saiDs.length) {
-      kq.saiDs = kq.saiDs.filter(function (v, i, ds) { return ds.map(function (x) { return x.zh; }).indexOf(v.zh) === i; }); // 1 tu sai nhieu lan: ke 1 dong
+      kq.saiDs = kq.saiDs.filter(function (v, i, ds) { return v && v.zh && ds.map(function (x) { return x && x.zh; }).indexOf(v.zh) === i; }); // 1 tu sai nhieu lan: ke 1 dong
       var on = tao('div', 'tn-kq-on', '<b>Ôn lại các từ em làm sai:</b>' + kq.saiDs.slice(0, 8).map(function (v) {
         return '<span><em>' + esc(v.zh) + '</em> · ' + esc(v.vn) + '</span>';
       }).join('') + (soXep ? '<p class="tn-kq-lich">📅 Đã xếp <b>' + soXep + ' từ</b> vào lịch ôn ngày mai. Ván sau em cũng sẽ gặp lại.</p>' : ''));
+      var dsOn = kq.saiDs.filter(function (v) { return v.vn; }).slice(0, 8);
+      if (dsOn.length && tuVan && tuVan.length >= 4) {
+        var nutOn = tao('button', 'tn-nut tn-nut-vang tn-kq-onngay', '🔁 Ôn ngay ' + dsOn.length + ' từ sai');
+        nutOn.type = 'button';
+        nutOn.addEventListener('click', function () { onNgay(sk, dsOn, tuVan, nut, choiLai); });
+        on.appendChild(nutOn);
+      }
       b.appendChild(on);
     }
     if (window.SaoGame) {
@@ -393,6 +406,51 @@
     if (window.TroNha.sauVan) window.TroNha.sauVan({ key: key, diem: kq.diem, sao: sao, hop: b, nut: nut });
     if (sao >= 2) keuThang();
     setTimeout(function () { try { (b.querySelector('.tn-nut-chinh') || nut).focus(); } catch (e) { /* */ } }, 50);
+  }
+
+  /* ---------------- on ngay cac tu sai (2026-12-24) ----------------
+     Bam "Ôn ngay N từ sai" o man ket qua: hoi lai tung tu sai (chu Han -> nghia hoac nguoc lai, KHONG pinyin
+     o de bai), dap an nhieu lay tu tu vung cua van. Sai thi tu quay lai cuoi hang (toi da 2 lan).
+     Khong cong sao, khong ghi lich on (van choi da ghi roi). Xong -> Choi lai. */
+  function onNgay(sk, ds, vocab, nutChoi, choiLai) {
+    var hang = ds.slice(), lan = {}, xong = 0, dau = 0, tong = ds.length;
+    sk.duoi.innerHTML = '';
+    function cau() {
+      sk.san.innerHTML = '';
+      if (!hang.length) { het(); return; }
+      var tu = hang.shift();
+      var q = cauHoi(vocab, tu, Math.random() < 0.5 ? 'zh' : 'vn', 4);
+      var hop = tao('div', 'tn-onn',
+        '<p class="tn-onn-dem">🔁 Ôn từ sai · còn <b>' + (hang.length + 1) + '</b> từ</p>' +
+        '<div class="tn-onn-hoi">' + q.hoi + '</div>');
+      sk.san.appendChild(hop);
+      oDapAn(hop, q, function (dung) {
+        if (dung) { xong++; if (!lan[tu.zh]) dau++; }
+        else if ((lan[tu.zh] = (lan[tu.zh] || 0) + 1) <= 2) hang.push(tu);
+        var py = tu.pyGoc || tu.py || '';
+        var lo = tao('div', 'tn-onn-lo' + (dung ? ' dung' : ''),
+          '<span lang="zh">' + esc(tu.zh) + '</span>' + (py ? '<i>' + esc(py) + '</i>' : '') + '<b>' + esc(tu.vn) + '</b>');
+        var tiep = tao('button', 'tn-nut tn-nut-chinh', hang.length ? 'Từ tiếp ▶' : 'Xong ▶');
+        tiep.type = 'button';
+        tiep.addEventListener('click', cau);
+        hop.appendChild(lo);
+        hop.appendChild(tiep);
+        setTimeout(function () { try { tiep.focus({ preventScroll: true }); } catch (e) { /* */ } }, 50);
+      }, { khongGhi: true });
+    }
+    function het() {
+      var b = tao('div', 'tn-ketqua tn-onn-het',
+        '<div class="tn-kq-tit">' + (dau === tong ? 'Nhớ hết rồi! 太棒了！' : 'Ôn xong ' + tong + ' từ!') + '</div>' +
+        '<div class="tn-kq-chi">Đúng ngay lần đầu ' + dau + '/' + tong + ' từ</div>');
+      var lai = tao('button', 'tn-nut tn-nut-chinh', '↻ Chơi lại');
+      lai.type = 'button';
+      lai.addEventListener('click', function () { nutChoi.click(); });
+      b.appendChild(lai);
+      sk.san.appendChild(b);
+      if (dau === tong) keuThang();
+      setTimeout(function () { try { lai.focus(); } catch (e) { /* */ } }, 50);
+    }
+    cau();
   }
 
   /* ---------------- man gioi thieu truoc khi choi ----------------
@@ -415,8 +473,9 @@
   /* ---------------- dang ky ---------------- */
   var KHO = {}, THU_TU = [];
   window.TroNha = {
-    tao: tao, tron: tron, esc: esc, doc: doc, anh: anh, keu: keu, keuDung: function (khongSao, tu) { keuDung(); if (!khongSao) ghiSao(true); ghiTu(tu, true); },
-    keuSai: function (tu) { keuSai(); ghiSao(false); ghiTu(tu, false); }, xepTu: xepTu, ghiTu: ghiTu, keuThang: keuThang, rung: rung,
+    tao: tao, tron: tron, esc: esc, doc: doc, anh: anh, keu: keu, keuDung: function (khongSao, tu) { keuDung(); if (!khongSao) ghiSao(true); ghiTu(tu, true); demChuoi(true); },
+    keuSai: function (tu) { keuSai(); ghiSao(false); ghiTu(tu, false); demChuoi(false); }, xepTu: xepTu, ghiTu: ghiTu, keuThang: keuThang, rung: rung,
+    deHon: deHon,
     itChuyenDong: itChuyenDong,
     cauHoi: cauHoi, boCau: boCau, coNghe: coNghe, deNghe: deNghe, cungAm: cungAm, nhieu: nhieu, oDapAn: oDapAn, khung: khung, demNguoc: demNguoc, ketQua: ketQua, manMoi: manMoi,
     docKyLuc: docKyLuc, kyLuc: kyLuc, ghiNgayHoc: ghiNgayHoc, SO_CAU_NGAY_HOC: SO_CAU_NGAY_HOC,
@@ -454,6 +513,8 @@
       if (window.SaoGame) window.SaoGame.batDauVan();
       if (window.NhoTu) window.NhoTu.batDauVan();
       boDang = null;
+      chuoiSai = 0;
+      tuVan = o.vocab; // man ket qua: nut "On ngay cac tu sai" lay dap an nhieu tu day
       nhac();
       return g.mo(hop, o);
     }

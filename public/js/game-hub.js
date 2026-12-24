@@ -185,7 +185,8 @@
         var b = null;
         for (var i = 0; i < list.length && !b; i++) if (list[i].url === l.url) b = list[i];
         for (i = 0; i < list.length && !b; i++) if (String(list[i].n) === String(l.so)) b = list[i];
-        if (b && Array.isArray(b[loai])) out = out.concat(b[loai]);
+        // _url: bai cua cau (tro cau ghi cau em lam sai vao kho "Câu em từng sai" — tro-nha-cau.js)
+        if (b && Array.isArray(b[loai])) out = out.concat(b[loai].map(function (q) { var c = {}; for (var k in q) c[k] = q[k]; c._url = l.url; return c; }));
       });
       return out;
     });

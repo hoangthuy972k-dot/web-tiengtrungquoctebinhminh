@@ -31,10 +31,11 @@
         if (!dang) return;
         if (st.i >= SO_CAU) { het(); return; }
         st.i++;
+        var de = T.deHon(); // vua sai 2 cau lien: them 3 giay (boCau da bot con 3 lua chon)
         var q = lay();
-        var GIO = q.kieu === 'cau' ? 12 : q.kieu === 'nghe' ? 9 : GIAY; // doc cau, nghe doc can lau hon
+        var GIO = (q.kieu === 'cau' ? 12 : q.kieu === 'nghe' ? 9 : GIAY) + (de ? 3 : 0); // doc cau, nghe doc can lau hon
         var batDau = Date.now();
-        sk.deBai('<span class="tn-td-so">Câu ' + st.i + '/' + SO_CAU + '</span>' + q.hoi);
+        sk.deBai('<span class="tn-td-so">Câu ' + st.i + '/' + SO_CAU + (de ? ' · <span class="tn-de-hon">+3 giây</span>' : '') + '</span>' + q.hoi);
         sk.san.innerHTML = '';
         // thanh thoi gian: dong ho ben trai, tia set chay o dau thanh
         var thanh = T.tao('div', 'tn-td-thanh',

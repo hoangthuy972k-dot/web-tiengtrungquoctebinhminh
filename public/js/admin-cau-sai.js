@@ -8,7 +8,7 @@
   var LOP_KEY = 'hyv_csai_lop';
   var ON_KEY = 'hyv_csai_on';
   var LOAI = { 'trac-nghiem': 'Trắc nghiệm', 'dien-tu': 'Điền từ', 'sap-xep': 'Sắp xếp câu', nghe: 'Nghe', 'tu-vung': 'Từ vựng' };
-  var NGUON = { luyen: 'Luyện tập trong bài', kt: 'Kiểm tra cuối bài', obc: 'Ôn bài cũ', ohn: 'Hôm nay em ôn gì' };
+  var NGUON = { luyen: 'Luyện tập trong bài', kt: 'Kiểm tra cuối bài', obc: 'Ôn bài cũ', ohn: 'Hôm nay em ôn gì', tro: 'Trò chơi (xếp câu / nối toa)' };
   var CHU = 'ABCDEF';
   var S = { d: null, lop: '', tuan: 0, dang: false, loi: '', chieu: null };
 

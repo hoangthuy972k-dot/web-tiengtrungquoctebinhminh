@@ -124,7 +124,7 @@
     return o;
   }
 
-  // Ghi 1 cau sai. meta = { url (bai), lv (cap), src: 'luyen' | 'kt' | 'obc' | 'ohn', tl: dap an em chon (khong bat buoc) }
+  // Ghi 1 cau sai. meta = { url (bai), lv (cap), src: 'luyen' | 'kt' | 'obc' | 'ohn' | 'tro' (tro-nha-cau.js), tl: dap an em chon (khong bat buoc) }
   // (c.tl cung duoc: dap an em chon sai — chi luu vao lich su, khong nam trong cau)
   function ghi(c, meta) {
     meta = meta || {};

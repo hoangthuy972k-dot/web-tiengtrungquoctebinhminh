@@ -94,7 +94,7 @@
 .tn-tl-vn { font-size: clamp(1.4rem, 5vw, 1.9rem); font-weight: 800; text-align: center; text-shadow: 0 2px 0 rgba(43, 29, 58, .25); }
 .tn-tl-hv { font-size: .95rem; font-weight: 700; color: #ffe2b8; }
 .tn-tl-zh2 { font-family: var(--font-hanzi); font-size: 1.05rem; opacity: .9; }
-.tn-tl-nghe { padding: 8px 16px; display: inline-flex; align-items: center; gap: 6px; }
+.tn-tl-nghe { min-height: 44px; padding: 8px 16px; display: inline-flex; align-items: center; gap: 6px; }
 .tn-tl-nghe .tn-ic { width: 1.5em; height: 1.5em; }
 @media (prefers-reduced-motion: reduce) {
   .tn-tl-mat { transition: none; }

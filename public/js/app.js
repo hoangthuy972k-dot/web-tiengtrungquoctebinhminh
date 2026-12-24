@@ -2100,7 +2100,7 @@
       ? '🧱 <b>Luyện Từ khó</b> · ' + x.phien + ' từ em sai từ ' + SRS_KHO + ' lần trở lên — nghe câu rồi điền từ, nghe rồi viết lại'
       : che === 'tudo'
         ? (x.due ? '🔓 <b>Luyện tự do</b> · ' + x.phien + ' từ em hay quên' : '🎉 <b>Hôm nay em đã ôn hết từ đến hạn.</b> Luyện tự do ' + x.phien + ' từ em hay quên, lịch ôn vẫn giữ nguyên')
-        : '⚡ <b>Ôn nhanh 3–5 phút</b> · ' + x.phien + ' từ gấp nhất' + (x.due > x.phien ? ' <span class="srs-db-phu">(hôm nay có ' + x.due + ' từ đến hạn — không cần ôn hết một lần)</span>' : '');
+        : '⚡ <b>Ôn nhanh 3–5 phút</b> · ' + x.phien + ' từ gấp nhất' + (x.gram ? ' + ' + x.gram + ' câu ngữ pháp' : '') + (x.due > x.phien ? ' <span class="srs-db-phu">(hôm nay có ' + x.due + ' từ đến hạn — không cần ôn hết một lần)</span>' : '');
     var nut = '';
     if (che !== 'nhanh' && x.due) nut += '<button type="button" class="srs-db-nut is-chinh" data-srs-che="nhanh">⚡ Ôn nhanh 3–5 phút</button>';
     if (che !== 'kho' && x.kho) nut += '<button type="button" class="srs-db-nut is-kho" data-srs-che="kho">🧱 Từ khó (' + x.kho + ')</button>';
@@ -2182,6 +2182,8 @@
       gcards.forEach(function (c, i) {
         items.splice(Math.floor((i + 1) * nWords / (gcards.length + 1)) + i + 1, 0, { g: c });
       });
+      // Ve lai dong dau voi so that: tu bo qua vi chua co nghia + so the ngu phap xen vao (dem khop "Câu x/N")
+      srsVeDuBao(che, { phien: nWords, gram: gcards.length, due: due.length, kho: kho.length, cb: cb });
       srsState = { items: items, baseLen: items.length, pool: pool, pos: 0, score: 0, dueCount: Math.min(due.length, SRS_NHANH), up: 0, retry: [], today: today,
         recallN: 0, gram: gcards.length, gramOk: 0, che: che, denHan: denHan };
       srsRender();

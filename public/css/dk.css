@@ -335,6 +335,8 @@ img { -webkit-user-drag: none; user-select: none; }
 }
 .dk-chan b img { width: 22px; height: 24px; display: block; }
 
+/* Man Ket thuc: bang xep hang ca lop dai -> nut "Vao phong khac" dinh ngay tren thanh ten o day man (khong bi thanh ten che, khong phai cuon) */
+#manHet .dk-nut { position: sticky; bottom: calc(68px + env(safe-area-inset-bottom)); z-index: 3; }
 @media (max-height: 640px) {
   .dk-hero { height: 78px; }
   .dk-hero-vs { height: 44px !important; margin-bottom: 18px; }
@@ -349,4 +351,48 @@ img { -webkit-user-drag: none; user-select: none; }
   .dk-opts { min-height: 30vh; }
   .dk-opt { min-height: 60px; }
   .dk-cau { font-size: clamp(1.3rem, 6vw, 1.8rem); }
+}
+/* Dien thoai thap (320×640, 360×640…): san keo co + cau hoi cao qua -> dap an B/C (hang thu hai) va nut Kiem tra cua
+   xep cau bi day xuong duoi thanh ten o day man, phai cuon. Thu gon san, dong lenh, o cau hoi va o dap an
+   de ca cac dap an nam tron trong man (khong doi hinh ve, chi nho lai). */
+@media (max-height: 700px) {
+  .dk { padding-top: 20px; }
+  .dk-man-dau { gap: 6px; }
+  .dk-dau-tren { font-size: .92rem; }
+  .dk-gio { font-size: 1rem; padding: 1px 10px; }
+  .dk-san { gap: 4px; }
+  .dk-av, .dk-day { height: 50px; }
+  .dk-san-tren { grid-template-columns: 44px 1fr 44px; padding: 4px 4px 1px; border-radius: 18px; }
+  .dk-day-flag { height: 18px; bottom: calc(43% + 9px); }
+  .dk-day-vach { top: calc(57% - 10px); height: 20px; }
+  .dk-day-co { width: 28px; height: 28px; }
+  .dk-nguoi { min-height: 30px; padding-top: 1px; padding-bottom: 1px; }
+  .dk-nguoi i { font-size: .95rem; }
+  .dk-san-vs { height: 22px; }
+  .dk-nac { font-size: .85rem; min-height: 1.2em; }
+  .dk-nac b { font-size: 1.05rem; }
+  .dk-hoi { gap: 6px; }
+  .dk-so { font-size: .82rem; padding: 1px 10px 1px 8px; }
+  .dk-lenh { padding: 5px 11px; font-size: .9rem; line-height: 1.3; border-radius: 12px; }
+  .dk-cau { font-size: clamp(1.15rem, 5.6vw, 1.5rem); line-height: 1.35; padding: 7px 12px 9px; border-top-width: 6px; border-radius: 16px; }
+  .dk-cau.dk-cau-nho { font-size: clamp(.98rem, 4.4vw, 1.15rem); padding: 6px 12px 8px; }
+  .dk-opts { min-height: 0; gap: 10px; }
+  .dk-opt { min-height: 58px; padding: 6px 8px; gap: 4px; border-radius: 18px; box-shadow: 0 5px 0 var(--sd, var(--dam)), 0 8px 14px rgba(58, 42, 36, .12); }
+  .dk-chu { width: 28px; height: 28px; font-size: .92rem; }
+  .dk-opt-t { font-size: clamp(1.2rem, 6vw, 1.6rem); line-height: 1.2; }
+  .dk-opts.dai .dk-opt { min-height: 48px; padding: 6px 10px; }
+  .dk-opts.dai .dk-opt-t { font-size: clamp(1rem, 4.8vw, 1.3rem); }
+  .dk-fx { min-height: 180px; }
+  .dk-fx-ic { width: 84px; height: 84px; }
+  /* xep cau / noi tu (cau-dt.css) gon hon trong /dk */
+  .dk .cdt { gap: 8px; }
+  .dk .cdt-dich { min-height: 62px; padding: 8px; gap: 6px; }
+  .dk .cdt-kho { min-height: 48px; gap: 6px; }
+  .dk .cdt-the { min-width: 44px; min-height: 44px; padding: 6px 11px; font-size: 1.3rem; }
+  .dk .cdt-nut button { min-height: 44px; padding: 8px 14px; }
+  .dk .cdt-noi, .dk .cdt-cot { gap: 8px; }
+  .dk .cdt-o { min-height: 46px; padding: 6px 10px; }
+  .dk-chan { min-height: 48px; padding-top: 6px; padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+  .dk { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+  #manHet .dk-nut { bottom: calc(58px + env(safe-area-inset-bottom)); }
 }

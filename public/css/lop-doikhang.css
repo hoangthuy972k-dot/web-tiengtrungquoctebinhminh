@@ -300,6 +300,8 @@ html.ldk-open, html.ldk-open body { overflow: hidden; }
 .ldk-bang-r:nth-child(2) { background: linear-gradient(180deg, #fff6d0, #ffe596); border-color: var(--ldk-dam); box-shadow: 0 4px 0 var(--ldk-dam); }
 .ldk-bang-dau { background: transparent; border-color: transparent; box-shadow: none; color: var(--ldk-nhat); font-weight: 700; font-size: .92rem; }
 .ldk-het-nut { padding-bottom: 10px; }
+/* Bang vang dai (ca lop 20–40 em): nut Xong dinh day man chieu, khong phai cuon het bang moi bam duoc */
+.ldk-het > .ldk-het-nut:last-child { position: sticky; bottom: 0; z-index: 2; align-self: stretch; display: flex; justify-content: center; padding: 14px 0 10px; background: linear-gradient(rgba(251, 245, 234, 0), var(--ldk-kem) 16px); }
 
 @keyframes ldkPop { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes ldkNay { 0% { transform: scale(.7); opacity: 0; } 55% { transform: scale(1.04); opacity: 1; } 80% { transform: scale(.99); } 100% { transform: none; } }

@@ -529,6 +529,7 @@
     d.w = el.offsetWidth;
     d.h = el.offsetHeight;
     var sp = TOC[S.toc] * heSo() * (0.8 + Math.random() * 0.4);
+    if (S.mot && S.c && S.c.chamLai) sp *= 0.6; // tu bay lai (hoan tac) cung cham nhu cac tu dang bay
     var g = Math.random() * Math.PI * 2;
     d.sp = sp;
     d.vx = Math.cos(g) * sp;
@@ -651,6 +652,7 @@
     var c = S.c, d = timBay(id);
     if (!d) return;
     if (!d.nhieu && hopLe(c, d.i)) {
+      c.loiLien = 0;
       datTok(c, d.i);
       c.tXong = Date.now();
       var ds = [d.i].concat(tuDongDau(c));
@@ -666,6 +668,12 @@
       }
     } else {
       c.loi++;
+      // che do mot nguoi: cham nham 2 lan lien -> cac tu cua cau nay bay cham lai (60%) cho em kip doc (2026-12-24)
+      c.loiLien = (c.loiLien || 0) + 1;
+      if (S.mot && c.loiLien >= 2 && !c.chamLai) {
+        c.chamLai = true;
+        S.bay.forEach(function (x) { x.vx *= 0.6; x.vy *= 0.6; x.sp *= 0.6; });
+      }
       // giu lai cach cham nham (phan da xep + tu cham sai) cho man "Cau lam sai" cua co giao
       if (c.nham.length < 4) c.nham.push([c.dat.map(function (x) { return c.tok[x].t; }).join(' '), d.t]);
       sndSai();

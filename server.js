@@ -1265,8 +1265,24 @@ function docSrsGui(srsIn) {
     const at = Math.round(Number(e.at) || 0);
     if (!due || !at) return;
     out[k] = { url: typeof e.url === 'string' ? e.url.slice(0, 80) : '', box, due, at };
+    // sai = so lan sai (toi da 1 lan/ngay; >= 5 la "Tu kho"); n = so lan da on (dem "chu da on") — chi tang
+    const sai = Math.max(0, Math.min(9999, Math.round(Number(e.sai) || 0)));
+    const n = Math.max(0, Math.min(99999, Math.round(Number(e.n) || 0)));
+    if (sai) out[k].sai = sai;
+    if (n) out[k].n = n;
   });
   return out;
+}
+// Gop 1 tu: ban moi hon (at) thang, rieng so lan sai / so lan on lay so lon nhat (khong bao gio giam).
+// Tra ve null neu ban dang co moi hon (giu nguyen).
+function gopTuSrs(cu, moi) {
+  if (cu && (cu.at || 0) >= moi.at) return null;
+  const ra = Object.assign({}, moi);
+  const sai = Math.max(Number(cu && cu.sai) || 0, Number(moi.sai) || 0);
+  const n = Math.max(Number(cu && cu.n) || 0, Number(moi.n) || 0);
+  if (sai) ra.sai = sai; else delete ra.sai;
+  if (n) ra.n = n; else delete ra.n;
+  return ra;
 }
 // Tro choi (public/js/nho-tu.js): chi gop vai tu vua lam dung / sai vao lich on, khong dung toi diem.
 // Tai khoan chua co ban diem nao thi bo qua — trang chu gui ca kho o lan mo toi.
@@ -1277,7 +1293,7 @@ app.post('/api/srs/gop', requireAuth, asyncRoute(async (req, res) => {
     if (!r) return 0;
     const srs = Object.assign({}, r.srs || {});
     let doi = 0;
-    ks.forEach((k) => { if (!srs[k] || (srs[k].at || 0) < moi[k].at) { srs[k] = moi[k]; doi++; } });
+    ks.forEach((k) => { const g = gopTuSrs(srs[k], moi[k]); if (g) { srs[k] = g; doi++; } });
     if (doi) await saveScoreOf(req.user.id, Object.assign({}, r, { name: req.user.name, level: req.user.level, srs }));
     return doi;
   }) : 0;
@@ -1334,7 +1350,7 @@ app.post('/api/scores/sync', requireAuth, asyncRoute(async (req, res) => {
   const hadRecord = !!truocDo;
   const existing = truocDo || {};
   const mergedSrs = Object.assign({}, existing.srs || {});
-  Object.keys(incomingSrs).forEach((k) => { if (!mergedSrs[k] || (mergedSrs[k].at || 0) < incomingSrs[k].at) mergedSrs[k] = incomingSrs[k]; });
+  Object.keys(incomingSrs).forEach((k) => { const g = gopTuSrs(mergedSrs[k], incomingSrs[k]); if (g) mergedSrs[k] = g; });
   // Diem "hom nay" = so cau dung vuot qua MUC CAO NHAT tung dat (peakCorrect),
   // nen lam lai 1 bai cho diem tut roi lam lai cho diem len khong duoc cong 2 lan.
   // Lan dong bo dau tien cua tai khoan chi lay moc (tien do cu tu truoc khi dang
@@ -2293,6 +2309,33 @@ function tuVungBai(url) {
   tuVungCache.set(url, ds);
   return ds;
 }
+
+// Ban do HSK (public/js/ban-do-hsk.js): danh sach tu cua tung bai theo cap — de tinh "em da biet X% tu"
+// cua moi cap / moi bai tu lich on tren may hoc sinh. Chi chu Han (khong pinyin/nghia); tinh 1 lan roi giu.
+let tuCapCache = null;
+function tuCapDuLieu() {
+  if (tuCapCache) return tuCapCache;
+  const cap = {};
+  Object.keys(MUC_LUC_BAI.theoCap).forEach((lv) => {
+    const bai = {};
+    MUC_LUC_BAI.theoCap[lv].forEach((x) => {
+      const ds = [];
+      tuVungBai(x.url).forEach((v) => { const zh = v.zh.trim(); if (zh && zh.length <= 12 && ds.indexOf(zh) < 0) ds.push(zh); });
+      if (ds.length) bai[x.url] = ds;
+    });
+    if (Object.keys(bai).length) cap[lv] = bai;
+  });
+  const body = JSON.stringify({ cap });
+  tuCapCache = { body, etag: '"tc-' + crypto.createHash('sha1').update(body).digest('hex').slice(0, 16) + '"' };
+  return tuCapCache;
+}
+app.get('/api/tu-cap', (req, res) => {
+  const d = tuCapDuLieu();
+  res.set('Cache-Control', 'public, max-age=3600');
+  res.set('ETag', d.etag);
+  if (req.headers['if-none-match'] === d.etag) return res.status(304).end();
+  res.type('application/json').send(d.body);
+});
 
 // Bang xep hang "nguoi cham chi nhat": tong sao, kem so sao hom nay.
 app.get('/api/leaderboard/stars', asyncRoute(async (req, res) => {

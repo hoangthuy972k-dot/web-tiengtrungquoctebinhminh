@@ -48,6 +48,7 @@
 <link rel="stylesheet" href="/css/hoi-co.css" />
 <link rel="stylesheet" href="/css/qua-nhanh.css" />
 <link rel="stylesheet" href="/css/muc-tieu-bai.css" />
+<link rel="stylesheet" href="/css/on-thong-minh.css" />
 </head>
 <body>
 <div class="scene" aria-hidden="true">
@@ -314,6 +315,14 @@
         <div class="home-fold-body">
           <div class="dash-stat-tiles" id="statTiles"></div>
           <div class="badge-row" id="badgeRow"></div>
+        </div>
+      </details>
+
+      <!-- Ban do HSK (ban-do-hsk.js): % tu da biet moi cap, so chu Han da biet, luot chu da on (chi tang) -->
+      <details class="home-fold" id="hskMapFold">
+        <summary><span class="home-fold-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="home-fold-t"><b>Bản đồ HSK của em</b><small id="hskMapTom">% từ đã biết mỗi cấp, số chữ Hán đã biết</small></span><svg class="home-fold-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="home-fold-body">
+          <div class="bdh" id="hskMap" aria-live="polite"></div>
         </div>
       </details>
 
@@ -937,6 +946,7 @@
 <script src="/js/muc-tieu-bai-ui.js"></script>
 <script src="/js/dau-trang.js"></script>
 <script src="/js/app.js"></script>
+<script src="/js/ban-do-hsk.js"></script>
 <script src="/js/cau-dt.js"></script>
 <script src="/js/on-hom-nay.js"></script>
 <script src="/js/khoa-hoc-home.js"></script>

@@ -36,17 +36,20 @@
         if (!tu.on || !tu.url || k.length > 12) return;
         e = all[k] = { url: tu.url, box: 0, py: tu.pyGoc || tu.py || '', vn: tu.vn || '', hv: tu.hv || '' };
       }
+      e.n = (e.n != null ? e.n : (e.box || 0)) + 1;
+      if (e.sn !== nay) { e.sai = (e.sai || 0) + 1; e.sn = nay; } // dem lan sai (1 lan/ngay) -> "Tu kho" (app.js srsLaKho)
       e.box = Math.max(1, (e.box || 0) - 1);
       daXep[k] = 1;
     } else {
       if (!e || e.up === nay || (e.box || 0) >= HOP_TOI_DA) return;
+      e.n = (e.n != null ? e.n : (e.box || 0)) + 1;
       e.box = (e.box || 0) + 1;
     }
     e.due = ngay(CACH[e.box]);
     e.at = Date.now();
     e.up = nay;
     try { localStorage.setItem(KHOA, JSON.stringify(all)); } catch (err) { return; }
-    cho[k] = { url: e.url, box: e.box, due: e.due, at: e.at };
+    cho[k] = { url: e.url, box: e.box, due: e.due, at: e.at, sai: e.sai || 0, n: e.n || 0 };
     clearTimeout(hen);
     hen = setTimeout(gui, 4000);
   }

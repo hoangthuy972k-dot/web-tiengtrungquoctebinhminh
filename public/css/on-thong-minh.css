@@ -1,0 +1,82 @@
+/* =====================================================================
+   On tap thong minh (2026-12-24): chong don on (On nhanh, du bao ngay mai, tam dung tu moi),
+   Tu kho (nghe cau dien tu / nghe chep), Ban do HSK (% tu da biet moi cap) + nhan % tu tren danh sach bai.
+   Mau lay tu token chung (style.css) nen tu doi theo che do toi.
+   ===================================================================== */
+
+/* ---- dong du bao tren dau man On tap ngat quang (app.js srsVeDuBao) ---- */
+.srs-db {
+  margin: 0 0 14px; padding: 10px 12px; border-radius: 14px;
+  background: var(--color-white); border: 1.5px solid var(--color-gray-200);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.srs-db p { margin: 0; line-height: 1.4; }
+.srs-db-dau { font-size: .93rem; color: var(--color-gray-900); }
+.srs-db-phu { color: var(--color-gray-500); font-size: .88rem; }
+.srs-db-mai { font-size: .86rem; color: var(--color-gray-700); }
+.srs-db-note { font-size: .82rem; color: var(--color-gray-700); padding: 4px 8px; border-radius: 8px; background: var(--color-gray-50); }
+.srs-db-note.is-dung { background: var(--color-gold-50); color: var(--color-gray-900); }
+.srs-db-nuts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.srs-db-nut {
+  font: inherit; font-weight: 700; font-size: .84rem; min-height: 38px; padding: 6px 12px; border-radius: 11px; cursor: pointer;
+  border: 1.5px solid var(--color-gray-300); background: var(--color-white); color: var(--color-gray-800, var(--color-gray-700));
+}
+.srs-db-nut.is-chinh { background: var(--color-red-600); border-color: var(--color-red-700, var(--color-red-600)); color: #fff; }
+.srs-db-nut.is-kho { border-color: var(--lop-sai, #b8432f); color: var(--lop-sai, #b8432f); }
+.srs-db-nut:focus-visible { outline: 2px solid var(--color-red-600); outline-offset: 2px; }
+
+/* ---- the Tu kho ---- */
+.srs-recall-tag.is-kho { background: var(--color-red-50); color: var(--lop-sai, #b8432f); }
+.srs-cau { margin: 12px 0 4px; font-size: clamp(1.25rem, 4.6vw, 1.7rem); line-height: 1.6; color: var(--color-gray-900); }
+.srs-o-trong {
+  display: inline-block; min-width: 2.2em; margin: 0 .1em; padding: 0 .2em; text-align: center;
+  border-bottom: 3px solid var(--lop-chon, #e9a23b); color: var(--lop-chon, #e9a23b); line-height: 1.2;
+}
+.srs-cau-vn { font-size: .9rem; color: var(--color-gray-500); font-style: italic; margin-bottom: 8px; }
+.srs-cau-day { margin-top: 6px; font-size: 1.1rem; }
+.srs-goi-y { font: inherit; font-size: .85rem; font-weight: 700; color: var(--color-red-600); background: none; border: 0; padding: 4px 2px; cursor: pointer; text-decoration: underline; }
+.srs-goi-y-nd { font-size: .95rem; color: var(--color-gray-700); margin-top: 2px; }
+
+/* ---- dong du bao tren the "Hom nay em on gi" (on-hom-nay.js) ---- */
+.ohn-dubao { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--color-gray-200); font-size: .88rem; color: var(--color-gray-700); }
+.ohn-dubao-dung { color: var(--color-gold-700); font-weight: 600; }
+html.ho-tro-toi[data-theme="dark"] .ohn-dubao-dung { color: var(--color-gold-400); }
+
+/* ---- Ban do HSK (ban-do-hsk.js) ---- */
+.bdh-so { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.bdh-so div { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 12px 8px; border-radius: 14px; background: var(--color-gray-50); border: 1px solid var(--color-gray-200); }
+.bdh-so b { font-size: 1.45rem; color: var(--color-gray-900); font-variant-numeric: tabular-nums; }
+.bdh-so span { font-size: .78rem; color: var(--color-gray-500); line-height: 1.3; }
+.bdh-so .is-tang b { color: var(--color-green-600); }
+.bdh-trong { margin: 0; color: var(--color-gray-500); font-size: .9rem; }
+.bdh-ds { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.bdh-cap-dau { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; font-size: .9rem; color: var(--color-gray-700); margin-bottom: 5px; }
+.bdh-cap-dau > b { color: var(--color-gray-900); }
+.bdh-cap-dau span b { color: var(--color-green-600); }
+.bdh-thanh { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: var(--color-gray-200); }
+.bdh-thanh i { display: block; height: 100%; }
+.bdh-thanh .is-thuoc, .bdh-chu .is-thuoc { background: var(--color-green-600); }
+.bdh-thanh .is-biet, .bdh-chu .is-biet { background: var(--color-gold-400); }
+.bdh-chu { margin: 10px 0 0; font-size: .78rem; color: var(--color-gray-500); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.bdh-chu i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-left: 6px; }
+@media (max-width: 480px) {
+  .bdh-so { grid-template-columns: 1fr 1fr; }
+  .bdh-so .is-tang { grid-column: 1 / -1; }
+}
+
+/* nhan "Em biết 92% từ" tren the bai */
+.bdh-o:empty { display: none; }
+.bdh-nhan { display: inline-block; padding: 1px 8px; border-radius: 999px; font-weight: 700; font-size: .76rem; border: 1px solid currentColor; }
+.bdh-nhan.is-de { color: var(--color-green-600); }
+.bdh-nhan.is-vua { color: var(--color-gold-700); }
+.bdh-nhan.is-moi { color: var(--color-gray-500); }
+html.ho-tro-toi[data-theme="dark"] .bdh-nhan.is-vua { color: var(--color-gold-400); }
+@media (prefers-color-scheme: dark) {
+  html.ho-tro-toi:not([data-theme="light"]) .bdh-nhan.is-vua, html.ho-tro-toi:not([data-theme="light"]) .ohn-dubao-dung { color: var(--color-gold-400); }
+}
+.bdh-het { margin-top: 8px; font: inherit; font-size: .85rem; font-weight: 700; color: var(--color-red-600); background: none; border: 0; padding: 4px 2px; cursor: pointer; text-decoration: underline; }
+.bdh-het:focus-visible { outline: 2px solid var(--color-red-600); outline-offset: 2px; }
+/* dien thoai: dong du bao da noi du — an doan giai thich dai duoi tieu de de the cau hoi len cao hon */
+@media (max-width: 600px) {
+  #srsPractice .vp-header p { display: none; }
+}

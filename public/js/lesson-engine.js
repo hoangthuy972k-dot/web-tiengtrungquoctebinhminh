@@ -2371,3 +2371,28 @@ function gdTungDiem(box,sec){
     el.classList.add('py-lo');
   },true);
 })();
+
+// Ban do HSK (2026-12-24): "Em đã biết X% từ của bài này" o dau trang — dem tu cua bai (vocabData) da o
+// hop nho 2+ trong lich on tren may (hyv_srs, cung quy uoc voi /js/ban-do-hsk.js). Chua biet tu nao thi khong hien.
+(function(){
+  try{
+    if(typeof vocabData==='undefined'||!vocabData||!vocabData.length) return;
+    var srs=JSON.parse(localStorage.getItem('hyv_srs')||'{}')||{};
+    var ds=[],biet=0;
+    vocabData.forEach(function(v){
+      var z=v&&String(v.zh||'').trim();
+      if(!z||ds.indexOf(z)>=0) return;
+      ds.push(z);
+      if(srs[z]&&(srs[z].box||0)>=2) biet++;
+    });
+    if(!ds.length||!biet) return;
+    var pct=Math.round(biet/ds.length*100);
+    var meta=document.querySelector('.site-header .header-meta');
+    if(!meta) return;
+    var s=document.createElement('span');
+    s.className='h-chip h-chip-biet';
+    s.title='Em đã biết '+biet+'/'+ds.length+' từ (từ đã ôn đúng qua ít nhất 2 ngày)';
+    s.textContent='🗺️ '+(pct>=100?'Em đã biết hết từ của bài này':'Em đã biết '+pct+'% từ của bài này');
+    meta.appendChild(s);
+  }catch(e){}
+})();

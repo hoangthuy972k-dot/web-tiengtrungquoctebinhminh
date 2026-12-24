@@ -4053,8 +4053,11 @@
       }
       moiDangKySauBuoc(pathState.levelId, step);
     }
-    var pbLesson = pathState.lesson;
-    kiemBuocBoQua(pathState.levelId, pbLesson, function () { if (pathState && pathState.lesson === pbLesson) updatePathBar(); });
+    var pbLesson = pathState.lesson, pbLevel = pathState.levelId;
+    kiemBuocBoQua(pathState.levelId, pbLesson, function () {
+      if (pathState && pathState.lesson === pbLesson) updatePathBar();
+      if (!$('#lessonHub').hidden && currentHubLesson === pbLesson) renderLessonPath(currentHubLevelId || pbLevel, pbLesson);
+    });
     var last = pathState.idx === ps.length - 1;
     // Bo qua buoc bai khong co noi dung
     var hien = ps.filter(function (s) { return !pathStepSkipped(pathState.lesson, s); });

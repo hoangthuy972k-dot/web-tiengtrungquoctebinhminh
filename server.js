@@ -2338,6 +2338,16 @@ app.get('/api/tu-cap', (req, res) => {
   if (req.headers['if-none-match'] === d.etag) return res.status(304).end();
   res.type('application/json').send(d.body);
 });
+// Doc san tu vung cac bai sau khi khoi dong, tung bai mot (nhuong vong lap su kien) — lan goi /api/tu-cap dau tien khong bi dung may
+setTimeout(() => {
+  const urls = [];
+  Object.keys(MUC_LUC_BAI.theoCap).forEach((lv) => MUC_LUC_BAI.theoCap[lv].forEach((x) => urls.push(x.url)));
+  (function buoc(i) {
+    if (i >= urls.length) { try { tuCapDuLieu(); } catch (e) { /* bo qua */ } return; }
+    try { tuVungBai(urls[i]); } catch (e) { /* bo qua */ }
+    setImmediate(() => buoc(i + 1));
+  })(0);
+}, 15000).unref();
 
 // Bang xep hang "nguoi cham chi nhat": tong sao, kem so sao hom nay.
 app.get('/api/leaderboard/stars', asyncRoute(async (req, res) => {

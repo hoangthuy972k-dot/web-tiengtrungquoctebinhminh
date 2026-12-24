@@ -2569,7 +2569,7 @@
 
   // --- Bang thiet ke nhan vat ---
   var nvSua = null;
-  var NV_TAB = [['gt', 'Bạn là'], ['toc', '头发 Tóc'], ['ao', '衣服 Áo'], ['duoi', '裤子 Quần váy'], ['mu', '帽子 Mũ'], ['kinh', '眼镜 Kính'], ['pk', '配饰 Phụ kiện'], ['mat', '表情 Biểu cảm'], ['da', 'Màu da']];
+  var NV_TAB = [['gt', 'Em là'], ['toc', '头发 Tóc'], ['ao', '衣服 Áo'], ['duoi', '裤子 Quần váy'], ['mu', '帽子 Mũ'], ['kinh', '眼镜 Kính'], ['pk', '配饰 Phụ kiện'], ['mat', '表情 Biểu cảm'], ['da', 'Màu da']];
   var NV_MAU_CUA = { toc: 'mt', ao: 'ma', duoi: 'md', mu: 'mm', pk: 'mp' };
   // mu / phu kien co mau co dinh (khong hien bang mau)
   var NV_KHONG_MAU = { mu: ['', 'nonla', 'vuong', 'tho', 'hoa', 'bep'], pk: ['', 'denlong', 'gau', 'bongda'] };
@@ -4510,7 +4510,12 @@
         try {
           var w = ifr.contentWindow || {};
           var cd = { xep: [], dich: [] };
-          (w.sortData || []).forEach(function (x) { if (x && Array.isArray(x.words) && x.ans && x.words.length >= 3 && x.words.length <= 12) cd.xep.push({ w: x.words.slice(), zh: x.ans }); });
+          (w.sortData || []).forEach(function (x) {
+            if (!(x && Array.isArray(x.words) && x.ans && x.words.length >= 3 && x.words.length <= 12)) return;
+            // bo dau cau ra (nong-trai-cau.js) con duoi 3 cum hoac cac cum giong nhau (vd 没关系，没关系！) thi khong con gi de xep
+            var cum = x.words.filter(function (t) { return !/^[，。？！、；：,.?!]+$/.test(t); });
+            if (cum.length >= 3 && cum.some(function (t) { return t !== cum[0]; })) cd.xep.push({ w: x.words.slice(), zh: x.ans });
+          });
           (w.translateData || []).concat(w.translateDataRev || []).forEach(function (x) { if (x && x.zh && x.vi && x.zh.length <= 40) cd.dich.push({ zh: x.zh, vn: x.vi, py: x.py || '' }); });
           raw.forEach(function (v) { if (v && v.ex_zh && v.ex_vn && v.ex_zh.length <= 30) cd.dich.push({ zh: v.ex_zh, vn: v.ex_vn, py: v.ex_py || '' }); });
           khoCau[url] = cd;
@@ -4519,7 +4524,7 @@
           // bo ten rieng (ten nhan vat trong bai): hoi "Ton Nguyet (ten nguoi)" khong giup on tu
           return v && v.zh && v.vn && !/riêng/i.test(v.pos || '') && !/\(tên|tên người|tên riêng/i.test(v.vn);
         }).map(function (v) {
-          return { zh: v.zh, py: v.py || '', vn: String(v.vn).split(/[;；]/)[0].trim(), pos: v.pos || '' };
+          return { zh: v.zh, py: v.py || '', vn: String(v.vn).split(/[;；]/)[0].trim(), pos: v.pos || '', url: url };
         }));
       };
       sc.onerror = function () { tra([]); };
@@ -4572,6 +4577,7 @@
   function moHoi(opt, xong) {
     dongNoi();
     hoi = { can: opt.so, dung: 0, xong: xong, khoa: false, daHoi: {}, soCau: Math.random() < 0.5 ? 0 : 1 };
+    if (window.NhoTu) NhoTu.batDauVan();
     $('#ntHoiAnh').src = anh(opt.anh);
     $('#ntHoiTit').textContent = opt.tit;
     $('#ntHoiPhu').textContent = opt.phu;
@@ -4652,6 +4658,8 @@
     if (!hoi || hoi.khoa) return;
     hoi.khoa = true;
     var v = hoi.chon[i], dung = v.zh === hoi.dap.zh;
+    // tu cua bai em da hoc / duoc giao -> lich on trang chu (nho-tu.js): sai lui hop, dung len hop (nhu cac tro choi khac)
+    if (window.NhoTu) { try { NhoTu.ghi({ zh: hoi.dap.zh, py: hoi.dap.py, vn: hoi.dap.vn, url: hoi.dap.url, on: 1 }, dung); } catch (e) { /* bo qua */ } }
     $all('#ntHoiChon button').forEach(function (b, j) {
       if (hoi.chon[j].zh === hoi.dap.zh) b.classList.add('dung');
     });

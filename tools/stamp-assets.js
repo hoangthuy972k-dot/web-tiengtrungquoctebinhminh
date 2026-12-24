@@ -57,7 +57,8 @@ const SHARED = [
   'js/doc-cap.js',      // lesson-engine.js tu nap (cung ?v=) khi bat "Đọc theo câu" o Bai khoa; app.js cung dung
   'css/doc-cap.css',
   'js/so-tu.js',        // nap kem doc-cap.js tren trang bai (nut "+ Sổ từ"); app.js cung dung
-  'css/so-tu.css'
+  'css/so-tu.css',
+  'js/zalo-noi.js'     // widgets.js tu nap (cung ?v=) tren trang bai tinh — nut "Hỏi cô qua Zalo"
 ];
 
 // Git luu file voi LF, may Windows checkout ra CRLF (core.autocrlf), con may chu

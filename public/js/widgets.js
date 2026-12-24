@@ -14,6 +14,19 @@
   if (window.__hwLoaded) return;
   window.__hwLoaded = true;
 
+  // Nut "Hỏi cô qua Zalo" (zalo-noi.js): trang qua Node da duoc may chu gan san; trang bai tinh
+  // (/lessons/*.html — CDN phuc vu thang, khong qua Node) thi nap o day, cung ?v= voi widgets.js
+  // (zalo-noi.js nam trong SHARED cua tools/stamp-assets.js nen dau chung doi khi file doi).
+  (function () {
+    if (document.querySelector('script[src*="/js/zalo-noi.js"]')) return;
+    var toi = document.querySelector('script[src*="/js/widgets.js"]');
+    var m = toi && /[?&]v=([\w-]+)/.exec(toi.getAttribute('src') || '');
+    var s = document.createElement('script');
+    s.src = '/js/zalo-noi.js' + (m ? '?v=' + m[1] : '');
+    s.defer = true;
+    document.head.appendChild(s);
+  })();
+
   // ---------- Tien ich ----------
   function $(sel, root) { return (root || document).querySelector(sel); }
   function esc(s) {

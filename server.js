@@ -273,10 +273,6 @@ function sendVersionedHtml(res, filePath) {
     if (!WIDGET_EXCLUDE_RE.test(filePath) && html.indexOf('/js/widgets.js') === -1 && html.lastIndexOf('</body>') !== -1) {
       const at = html.lastIndexOf('</body>');
       html = html.slice(0, at) + WIDGET_TAGS + html.slice(at);
-    } else if (!WIDGET_EXCLUDE_RE.test(filePath) && html.indexOf("/js/widgets.js") !== -1 && html.indexOf("/js/zalo-noi.js") === -1 && html.lastIndexOf("</body>") !== -1) {
-      // Trang bai tinh (public/lessons/*.html) da gan san widgets.js trong file -> chi them nut Zalo
-      const at = html.lastIndexOf("</body>");
-      html = html.slice(0, at) + '<script src="/js/zalo-noi.js" defer></script>\n' + html.slice(at);
     }
     if (!/[\\/](admin|offline)\.html$/.test(filePath) && html.indexOf('/js/bao-loi.js') === -1) html = html.replace(/<meta charset="[^"]*"\s*\/?>\r?\n?/i, (m) => m + BAO_LOI_TAG);
     html = html.replace(/<meta[^>]*\bdata-chi-tep\b[^>]*>\n?/g, ''); // the chi danh cho khi CDN phuc vu thang file .html (vd admin.html -> /bao-cao)

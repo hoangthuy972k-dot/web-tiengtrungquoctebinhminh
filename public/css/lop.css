@@ -2531,3 +2531,44 @@ a.lop-test-card { text-decoration: none; }
 .lop-chua-sai-tl { font-family: 'Noto Serif SC', 'Be Vietnam Pro', serif; font-size: clamp(1.05rem, 1.8vw, 1.4rem); font-weight: 600; flex: 1 1 auto; }
 .lop-chua-sai li b { color: #a52a22; white-space: nowrap; }
 .lop-chua-sai li small { flex-basis: 100%; color: #6b5d6e; font-size: 0.95rem; }
+
+/* ================= Man chieu thap (may chieu 1366x768, 1280x720) =================
+   Truoc day thanh tren xuong 2 hang + bang diem 2 hang -> nut "Lat dap an / Cau tiep" va bang diem
+   bi day xuong duoi man, phai cuon. Nay: thanh tren 1 hang (cong cu lop chi con bieu tuong, ten o title),
+   san khau thu nho deu (zoom) va tu cuon ben trong, hang nut dinh day san khau, bang diem 1 hang luon hien. */
+@media (max-width: 1500px) {
+  .lop-bar-lb { display: none; }
+}
+@media (max-height: 820px) and (min-width: 900px) {
+  .lop-play { height: 100vh; min-height: 0; }
+  .lop-bar { flex-wrap: nowrap; padding-top: 6px; padding-bottom: 6px; gap: 10px; }
+  .lop-bar-title, .lop-bar-sub { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .lop-bar-sub { flex-shrink: 2; }
+  .lop-bar-right { flex-wrap: nowrap; gap: 8px; flex: none; }
+  body.lop-playing .lop-bar-btn { padding: 6px 11px; font-size: 1rem; }
+  .lop-timer { font-size: 2.2rem; min-width: 0; }
+  .lop-stage { zoom: .86; min-height: 0; overflow-y: auto; justify-content: safe center; padding-top: 12px; padding-bottom: 0; gap: 12px; }
+  .lop-stage > .lop-stage-actions { position: sticky; bottom: 0; z-index: 3; margin-top: -8px; padding: 14px 0 12px; background: linear-gradient(rgba(251, 245, 234, 0), #fbf5ea 12px); }
+  .lop-scorebar { flex-wrap: nowrap; padding: 5px 14px 6px 74px; }
+  .lop-team { flex: 1 1 0; min-width: 0; padding: 4px 10px; gap: 8px; }
+  .lop-team-m { width: 40px; height: 40px; }
+  .lop-team-score { font-size: 2.2rem; min-width: 0; }
+  .lop-team-btns { gap: 3px; }
+  .lop-team-btns button { height: 24px; }
+  .lop-abc-context { padding: 6px 16px; }
+  .lop-mc { gap: 8px; }
+  .lop-mc .lop-abc-sentence { line-height: 1.25; padding: 10px 22px; }
+  body.lop-playing .lop-mc .lop-abc-opt { padding: 9px 16px; }
+  .lop-tug { --k: 104px; }
+  .lop-train-track { height: 50px; font-size: 1.8rem; }
+  .lop-rows { gap: 10px; }
+  .lop-row { padding: 8px 22px; }
+  .lop-match-cell { padding: 8px 16px; }
+  .lop-mine { grid-template-columns: minmax(260px, .62fr) 1.38fr; }
+}
+@media (max-height: 820px) and (min-width: 900px) and (max-width: 1500px) {
+  .lop-bar-sub { display: none; }
+}
+@media (max-height: 740px) and (min-width: 900px) {
+  .lop-stage { zoom: .8; }
+}

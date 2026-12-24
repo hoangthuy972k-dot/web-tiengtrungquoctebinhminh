@@ -187,6 +187,11 @@ function markPageStudyDay(){
     var key=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
     var days=JSON.parse(localStorage.getItem('hyv_study_days')||'[]');
     if(days.indexOf(key)===-1){days.push(key);localStorage.setItem('hyv_study_days',JSON.stringify(days));}
+    // Dem 1 viec hoc hom nay (app.js GIU_CHUOI: du 2 viec trong ngay thi sua duoc chuoi lo hom qua); cach nhau < 30 giay = cung 1 viec
+    var g=JSON.parse(localStorage.getItem('hyv_chuoi_giu')||'{}')||{},now=Date.now();
+    if(!g.hd||g.hd.d!==key) g.hd={d:key,n:0,t:0};
+    if(now-(Number(g.hd.t)||0)>30000) g.hd.n=(Number(g.hd.n)||0)+1;
+    g.hd.t=now;localStorage.setItem('hyv_chuoi_giu',JSON.stringify(g));
   }catch(e){/* localStorage unavailable */}
 }
 // +1 sao ngay khi tra loi dung 1 cau (widgets.js gui len may chu; moi cau chi

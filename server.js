@@ -810,7 +810,7 @@ app.post('/api/auth/cap-hoc', requireAuth, asyncRoute(async (req, res) => {
 async function userProgress(userId) {
   const sc = await loadScoreOf(userId);
   const resumeState = await loadResume(userId);
-  if (!sc) return { studyDays: [], lessonScores: {}, reviewWrongWords: {}, srs: {}, resumeState, streak: 0, totalCorrect: 0, totalQuestions: 0, lessonsDone: 0 };
+  if (!sc) return { studyDays: [], lessonScores: {}, reviewWrongWords: {}, srs: {}, resumeState, streak: 0, totalCorrect: 0, totalQuestions: 0, lessonsDone: 0, chuoiGiu: await chuoiGiuCua(userId) };
   return {
     resumeState,
     studyDays: sc.studyDays || [],
@@ -821,7 +821,13 @@ async function userProgress(userId) {
     totalCorrect: sc.totalCorrect || 0,
     totalQuestions: sc.totalQuestions || 0,
     lessonsDone: sc.lessonsDone || 0,
+    chuoiGiu: await chuoiGiuCua(userId),
   };
+}
+// The giu chuoi / ngay sua chuoi cua em (chuoi-giu.js) — null neu module chua chay
+async function chuoiGiuCua(userId) {
+  if (!HOC_THEM_DEPS.chuoiGiu) return null;
+  try { return await HOC_THEM_DEPS.chuoiGiu.cua(userId); } catch (e) { console.error('Chuoi giu:', e.message); return null; }
 }
 
 app.post('/api/auth/register', asyncRoute(async (req, res) => {
@@ -1361,6 +1367,10 @@ app.post('/api/scores/sync', requireAuth, asyncRoute(async (req, res) => {
   // chi ghi cac bai VUA gui len (truoc day ghi lai toan bo lich su moi lan dong bo)
   try { await recordPartsDone(req.user.id, incomingLessonScores); } catch (err) { console.error('recordLessonDone', err.message); }
   });
+  // Ngay em dung the giu chuoi / da sua chuoi (chuoi-giu.js kiem con the moi nhan)
+  if (HOC_THEM_DEPS.chuoiGiu && req.body?.chuoiGiu) {
+    try { await HOC_THEM_DEPS.chuoiGiu.gop(req.user.id, req.body.chuoiGiu); } catch (err) { console.error('Chuoi giu gop:', err.message); }
+  }
   res.json({ ok: true, progress: await userProgress(req.user.id) });
 }));
 
@@ -2109,7 +2119,7 @@ const HOC_THEM_DEPS = {
   dsTaiKhoanEmail: async () => (await loadUsers()).filter((u) => u && u.email).map((u) => ({ id: u.id, name: u.name, email: u.email })),
 };
 // thong-bao.js (Web Push tu dong: bai tap moi / bai da cham / nhac hoc buoi toi) tu gan HOC_THEM_DEPS.thongBao de khoa-hoc.js goi.
-const hocThem = ['truyen-doc', 'the-chu', 'moi-ngay', 'dau-mot', 'bao-cao-tuan', 'giu-chan', 'thu-thach-lop', 'thong-bao', 'khoa-hoc', 'tu-tien', 'tiem-ben-song', 'ho-chieu', 'shadowing', 'giai-dau', 'vui-hoc', 'so-tu', 'hoi-co', 'diem-danh', 'doc-am', 'bai-thi', 'man-choi', 'loi-may', 'sao-luu', 'lop-hoc', 'tu-kiem', 'bai-thi-co'].map((ten) => {
+const hocThem = ['truyen-doc', 'the-chu', 'moi-ngay', 'dau-mot', 'bao-cao-tuan', 'giu-chan', 'thu-thach-lop', 'thong-bao', 'khoa-hoc', 'tu-tien', 'tiem-ben-song', 'ho-chieu', 'shadowing', 'giai-dau', 'vui-hoc', 'so-tu', 'hoi-co', 'diem-danh', 'doc-am', 'bai-thi', 'man-choi', 'loi-may', 'sao-luu', 'lop-hoc', 'tu-kiem', 'bai-thi-co', 'chuoi-giu'].map((ten) => {
   try {
     const m = require('./' + ten)(app, HOC_THEM_DEPS);
     if (m && m.kiem) HOC_THEM_DEPS.kiem[ten] = m.kiem;
@@ -2128,7 +2138,10 @@ const nongTrai = require('./nong-trai')(app, {
   loadStar, vnDayKey, loadClassState, loadUserNames,
   loadAllStars, starsToday, vnWeekKey, secondsToVnWeekEnd, loadScoreOf, baiOnCua, tuVungBai, findUserById,
   suKien: suKienNt, requireAdmin, loadStarAnswerKeys,
+  // Vi sao dung chung: sao da doi the giu chuoi (chuoi-giu.js) cung tru vao so du nong trai
+  saoTieuNgoai: (uid) => (HOC_THEM_DEPS.chuoiGiu ? HOC_THEM_DEPS.chuoiGiu.saoDaTieu(uid) : 0),
 });
+HOC_THEM_DEPS.saoTieuNongTrai = nongTrai.saoTieuCua; // chuoi-giu.js: so du sao = tong - nong trai - the giu chuoi
 // Thi tren lop (/thi-lop giao vien, /thi hoc sinh): de lay tu kho thi thu HSK — xem thi-lop.js
 const thiLop = require('./thi-lop')(app, {
   DATA_DIR, USE_DB, db: () => dbPool, readJsonFile, writeJsonFile, requireAdmin, asyncRoute,

@@ -1328,9 +1328,13 @@ module.exports = function ganNongTrai(app, d) {
     return sau;
   }
 
+  // Sao da tieu ngoai nong trai (the giu chuoi — chuoi-giu.js): vi sao dung chung, so du tru ca phan nay
+  async function saoNgoai(userId) {
+    try { return d.saoTieuNgoai ? Math.max(0, Number(await d.saoTieuNgoai(userId)) || 0) : 0; } catch (e) { return 0; }
+  }
   async function saoCo(userId, f) {
     const s = await d.loadStar(userId);
-    return Math.max(0, (s.total || 0) - (f.saoTieu || 0));
+    return Math.max(0, (s.total || 0) - (f.saoTieu || 0) - (await saoNgoai(userId)));
   }
 
   // Nhat ky kem ten ban (ten lay tu tai khoan, khong luu vao du lieu nong trai)
@@ -1437,7 +1441,7 @@ module.exports = function ganNongTrai(app, d) {
     const sh = saoHoc(sv);
     return {
       now: Date.now(),
-      sao: Math.max(0, (sv.total || 0) - (f.saoTieu || 0)),
+      sao: Math.max(0, (sv.total || 0) - (f.saoTieu || 0) - (await saoNgoai(userId))),
       hoc: { homNay: sh.homNay, tuan: sh.tuan, ruong: ruongDaMo(f), tong: sv.total || 0 },
       vq: vongQuay(f, sh.homNay),
       nv: nhiemVu(f, sh.homNay, lv),
@@ -3308,7 +3312,8 @@ module.exports = function ganNongTrai(app, d) {
   async function initTatCa() { await initTable(); await chung.initTable(); }
 
   // _thuCau: chi de chay tools/thu-cau-nong-trai.js (kiem tra cau hoi chi thuoc bai em da hoc / duoc giao)
-  return { initTable: initTatCa, _thuCau: { deChuHanKt, deCaKt, ghiOn, DO_KHO, doKho, XP_LV, lvTuXp, traThuongCap, thuongCap, deVung: phieuLuu.deVung, VUNG: phieuLuu.VUNG, cauTruyen: phieuLuu.cauTruyen } };
+  // saoTieuCua: chuoi-giu.js tinh so du sao chung (tong - nong trai - the giu chuoi)
+  return { initTable: initTatCa, saoTieuCua: async (userId) => (await doc(userId)).saoTieu || 0, _thuCau: { deChuHanKt, deCaKt, ghiOn, DO_KHO, doKho, XP_LV, lvTuXp, traThuongCap, thuongCap, deVung: phieuLuu.deVung, VUNG: phieuLuu.VUNG, cauTruyen: phieuLuu.cauTruyen } };
 };
 
 // Cho cong cu thu (tools/thu-kinh-te-nong-trai.js): ham thuan cua vong quay

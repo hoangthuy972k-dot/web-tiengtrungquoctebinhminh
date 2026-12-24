@@ -16,6 +16,7 @@ const PHAN = [
   ['ho-chieu', 'Hộ Chiếu Vạn Dặm', 'ho_chieu', 'updated_ms'],
   ['tu-tien', 'Tu tiên Hán ngữ', 'tu_tien', 'updated_ms'],
   ['tiem-ben-song', 'Tiệm nhỏ bến sông', 'tiem_ben_song', 'updated_ms'],
+  ['chuoi-giu', 'Thẻ giữ chuỗi / sửa chuỗi', 'chuoi_giu', 'updated_ms'],
 ];
 
 module.exports = function (app, d) {

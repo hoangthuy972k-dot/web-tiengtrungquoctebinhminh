@@ -40,7 +40,8 @@
     visitorId: 'hyv_visitor_id',
     authPrompted: 'hyv_auth_prompted',
     reviewWrongWords: 'hyv_review_wrong_words',
-    sfxOn: 'hyv_sfx_on'
+    sfxOn: 'hyv_sfx_on',
+    chuoiGiu: 'hyv_chuoi_giu' // the giu chuoi + ngay sua chuoi + so viec hoc hom nay (xem GIU_CHUOI)
   };
 
   // Diem that theo tung phan cua tung bai hoc, ghi lai khi hoc sinh hoan thanh
@@ -220,6 +221,7 @@
     var studyDays = readJSON(STORAGE_KEYS.studyDays, []);
     var streak = computeStreak(studyDays);
     var reviewWrongWords = readJSON(STORAGE_KEYS.reviewWrongWords, {});
+    var giu = docGiu();
 
     return fetch('/api/scores/sync', {
       method: 'POST',
@@ -227,9 +229,13 @@
       body: JSON.stringify({
         totalCorrect: totalCorrect, totalQuestions: totalQuestions, streak: streak, lessonsDone: lessonsDone,
         studyDays: studyDays, lessonScores: allScores, reviewWrongWords: reviewWrongWords,
-        srs: srsForSync()
+        srs: srsForSync(),
+        // ngay da dung the giu chuoi / da sua chuoi (may chu chi nhan khi em con the)
+        chuoiGiu: { dung: giu.dung.slice(-20), sua: giu.sua.slice(-20) }
       })
-    }).catch(function () {});
+    }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && d.progress && d.progress.chuoiGiu) napGiuTuMay(d.progress.chuoiGiu); })
+      .catch(function () {});
   }
 
   // Gop tien do tu server (chuoi ngay hoc + diem tung bai) vao du lieu
@@ -259,6 +265,7 @@
 
     rsMergeFromServer(progress.resumeState);
     srsMergeFromServer(progress.srs);
+    if (progress.chuoiGiu) napGiuTuMay(progress.chuoiGiu, true);
 
     // Du lieu cu vua gop ve: huy hieu dat duoc tu lich su nay ghi lai im lang (khong chuc mung lai)
     tienDoDaGop = true;
@@ -327,7 +334,7 @@
   // Cac khoa luu tien do RIENG cua nguoi dang hoc — xoa khi dang xuat
   var KHOA_TIEN_DO = ['hyv_visited_lessons', 'hyv_study_days', 'hyv_lesson_scores', 'hyv_review_wrong_words', 'hyv_srs',
     'hyv_daily_tasks', 'hyv_day_sec', 'hyv_last_lesson', 'hyv_resume', 'hyv_quick_review', 'hyv_wb_answers', 'hyv_khoi_dong', 'hyv_level_pick',
-    'hyv_srs_gram', 'hyv_badges', 'hyv_comeback', 'hyv_ohn', 'hyv_cau_sai', 'hyv_so_tu', 'hyv_muc_tieu', 'hyv_tn_man'];
+    'hyv_srs_gram', 'hyv_badges', 'hyv_comeback', 'hyv_ohn', 'hyv_cau_sai', 'hyv_so_tu', 'hyv_muc_tieu', 'hyv_tn_man', 'hyv_chuoi_giu'];
   function xoaTienDoTrenMay() {
     KHOA_TIEN_DO.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) { /* bo qua */ } });
     // Ky luc tung tro o San choi chu Han (/game): hyv_tn_kl_<tro>
@@ -648,27 +655,139 @@
   // xong 1 luot on tap (srsFinish, rvQuizStep), HOAC 1 buoc lo trinh bai (recordLessonScore
   // / recordGameScore), HOAC lam tu 5 cau bai tap trong ngay (pgbRecord, tro choi /game,
   // bai tap tren trang bai hoc day du). Mo trang, bam lung tung hay doc thanh ngu KHONG tinh.
-  var QUY_TAC_NGAY_HOC = 'Một ngày học được tính khi em xong 1 lượt ôn tập, 1 bước trong lộ trình bài học, hoặc làm từ 5 câu bài tập (kể cả trò chơi ở Sân chơi chữ Hán).';
-  var QUY_TAC_NGHI_PHEP = 'Ngày nghỉ phép: mỗi tuần (thứ Hai – Chủ nhật) em được nghỉ 1 ngày mà chuỗi vẫn giữ, nếu tuần đó hoặc tuần trước em học từ 5 ngày trở lên. Nghỉ 2 ngày liền thì chuỗi bắt đầu lại.';
+  var QUY_TAC_NGAY_HOC = 'Chỉ cần 1 việc nhỏ là hôm nay được tính 1 ngày học: xong 1 bước trong lộ trình bài học, 1 lượt ôn tập, hoặc trả lời từ 5 câu (ôn tập, bài tập hay trò chơi ở Sân chơi chữ Hán đều được). Chỉ mở trang ra xem thì chưa tính nhé.';
+  var QUY_TAC_NGHI_PHEP = 'Ngày nghỉ phép: mỗi tuần (thứ Hai – Chủ nhật) em được nghỉ 1 ngày mà chuỗi vẫn giữ, nếu tuần đó hoặc tuần trước em học từ 5 ngày trở lên.';
+  var QUY_TAC_THE_GIU = 'Thẻ giữ chuỗi 🧊: em giữ được tối đa 2 thẻ, mỗi thẻ đổi bằng 50 ⭐ (sao chăm chỉ dùng chung với nông trại). Hôm nào em lỡ nghỉ mà không còn ngày nghỉ phép, thẻ tự giữ chuỗi cho em — không cần bấm gì.';
+  var QUY_TAC_SUA = 'Sửa chuỗi 🔧: nếu hôm qua em lỡ nghỉ mà không có thẻ, hôm nay em vẫn sửa được: học 1 việc như mọi ngày rồi làm thêm 1 việc nữa (1 bước bài học, 1 lượt ôn hoặc 5 câu) là chuỗi cũ được giữ lại. Ngày nghỉ phép, ngày dùng thẻ và ngày đã sửa giữ chuỗi nhưng không cộng thêm ngày.';
 
   function markStudyDay() {
     var days = readJSON(STORAGE_KEYS.studyDays, []);
     var key = dateKey(new Date());
+    ghiViecHoc();
     if (days.indexOf(key) === -1) {
       days.push(key);
       writeJSON(STORAGE_KEYS.studyDays, days);
       syncProgressToServer();
       henKiemHuyHieu();
     }
+    xetSuaChuoi(true);
   }
 
-  // Dem cau tra loi trong ngay (moi bai tap dung pgbRecord): du 5 cau = 1 ngay hoc
+  // Dem cau tra loi trong ngay (moi bai tap dung pgbRecord, cau on tap): moi 5 cau = 1 viec hoc
+  // (5 cau dau tien = 1 ngay hoc; 5 cau tiep theo = "lam them 1 viec" de sua chuoi)
   var SO_CAU_NGAY_HOC = 5;
   function demCauNgayHoc() {
     var t = taskLog();
     t.cau = (t.cau || 0) + 1;
     writeJSON(TASK_KEY, t);
-    if (t.cau >= SO_CAU_NGAY_HOC) markStudyDay();
+    if (t.cau % SO_CAU_NGAY_HOC === 0) markStudyDay();
+  }
+
+  /* ---------------- Streak biet tha thu (2026-12-24): the giu chuoi + sua chuoi ----------------
+     hyv_chuoi_giu = { the: so the dang giu (may chu quyet voi em da dang nhap), dung: [ngay da dung the],
+     sua: [ngay da sua], hd: { d: ngay, n: so viec hoc hom nay, t: ms }, vuaDung: { ngay, so }, vuaSua: { ngay, chuoi } }.
+     Ngay trong dung / sua giu chuoi nhung KHONG cong them vao so ngay (giong ngay nghi phep). May chu: chuoi-giu.js. */
+  var GIU_CHUOI = { toiDa: 2, gia: 50 };
+  var VIEC_GOP_MS = 30000; // 2 lan ghi cach nhau duoi 30 giay (vd cau thu 5 + xong buoc) = cung 1 viec
+  function docGiu() {
+    var g = readJSON(STORAGE_KEYS.chuoiGiu, null) || {};
+    var ds = function (a) { return Array.isArray(a) ? a.filter(function (k) { return typeof k === 'string' && k.length === 10; }) : []; };
+    return { the: Math.max(0, Math.min(GIU_CHUOI.toiDa, Number(g.the) || 0)), dung: ds(g.dung), sua: ds(g.sua),
+      hd: g.hd && typeof g.hd === 'object' ? g.hd : null, vuaDung: g.vuaDung || null, vuaSua: g.vuaSua || null };
+  }
+  function ghiGiu(g) { writeJSON(STORAGE_KEYS.chuoiGiu, g); }
+  function phuCua(g) {
+    var m = {};
+    g.dung.forEach(function (k) { m[k] = 'the'; });
+    g.sua.forEach(function (k) { m[k] = 'sua'; });
+    return m;
+  }
+  // So viec hoc hom nay (1 buoc bai, 1 luot on, moi 5 cau)
+  function ghiViecHoc() {
+    var g = docGiu(), hn = dateKey(new Date()), now = Date.now();
+    if (!g.hd || g.hd.d !== hn) g.hd = { d: hn, n: 0, t: 0 };
+    if (now - (Number(g.hd.t) || 0) > VIEC_GOP_MS) g.hd.n = (Number(g.hd.n) || 0) + 1;
+    g.hd.t = now;
+    ghiGiu(g);
+  }
+  function viecHomNay(g) { return g.hd && g.hd.d === dateKey(new Date()) ? Number(g.hd.n) || 0 : 0; }
+  // Trang thai may chu (the con lai = may chu quyet). luonGop: true khi gop tien do luc dang nhap / mo trang
+  function napGiuTuMay(x, luonGop) {
+    if (!x || typeof x !== 'object') return;
+    var g = docGiu(), truoc = JSON.stringify([g.the, g.dung, g.sua]);
+    var mayDung = Array.isArray(x.dung) ? x.dung : [], maySua = Array.isArray(x.sua) ? x.sua : [];
+    // ngay dung the tren may nay chua kip len may chu thi van tru vao so the
+    var choGui = g.dung.filter(function (k) { return mayDung.indexOf(k) < 0; }).length;
+    g.the = Math.max(0, Math.min(GIU_CHUOI.toiDa, (Number(x.the) || 0) - choGui));
+    g.dung = g.dung.concat(mayDung.filter(function (k) { return typeof k === 'string' && g.dung.indexOf(k) < 0; })).sort();
+    g.sua = g.sua.concat(maySua.filter(function (k) { return typeof k === 'string' && g.sua.indexOf(k) < 0; })).sort();
+    if (x.gia) GIU_CHUOI.gia = Number(x.gia) || GIU_CHUOI.gia;
+    ghiGiu(g);
+    if (!luonGop && truoc !== JSON.stringify([g.the, g.dung, g.sua]) && $('#home') && !$('#home').hidden) renderStreak();
+  }
+  // Tu dung the cho (nhung) ngay vua lo neu chuoi se dut va ngay nghi phep khong giu duoc.
+  // Chi chay khi tien do da gop tu may chu (tranh dung the vi du lieu thiet bi khac chua ve).
+  function xetGiuChuoi() {
+    if (!tienDoDaGop) return;
+    var g = docGiu();
+    if (!(g.the > 0)) return;
+    var set = boNgayHoc(readJSON(STORAGE_KEYS.studyDays, [])), phu = phuCua(g);
+    var homQua = ngayLui(new Date(), 1), cur = homQua, lo = [];
+    while (lo.length < 4 && !set[dateKey(cur)] && !phu[dateKey(cur)]) { lo.push(dateKey(cur)); cur = ngayLui(cur, 1); }
+    if (!lo.length || lo.length >= 4) return;                   // khong lo / nghi qua lau (2 the + 1 nghi phep la toi da)
+    if (chuoiKetThucTai(set, homQua, phu).streak > 0) return;    // ngay nghi phep da giu
+    if (!(chuoiKetThucTai(set, cur, phu).streak > 0)) return;    // truoc do khong co chuoi de giu
+    for (var n = 1; n <= Math.min(g.the, lo.length); n++) {
+      var thu = Object.assign({}, phu);
+      lo.slice(0, n).forEach(function (k) { thu[k] = 'the'; });
+      if (chuoiKetThucTai(set, homQua, thu).streak > 0) {
+        g.the -= n;
+        g.dung = g.dung.concat(lo.slice(0, n)).sort();
+        g.vuaDung = { ngay: dateKey(new Date()), so: n };
+        ghiGiu(g);
+        syncProgressToServer();
+        return;
+      }
+    }
+  }
+  // Hom qua lo va khong co gi giu: { ngay: hom qua, chuoi: so ngay se giu lai neu sua } — null neu khong can / khong sua duoc
+  function coTheSuaChuoi(set, phu) {
+    var homQua = ngayLui(new Date(), 1), k = dateKey(homQua);
+    if (set[k] || phu[k]) return null;
+    if (chuoiKetThucTai(set, homQua, phu).streak > 0) return null;
+    var thu = Object.assign({}, phu);
+    thu[k] = 'sua';
+    var n = chuoiKetThucTai(set, homQua, thu).streak;
+    return n >= 2 ? { ngay: k, chuoi: n } : null; // chuoi 1 ngay thi khoi sua, hom nay bat dau lai cung vay
+  }
+  // Du 2 viec hoc hom nay (1 viec cua hom nay + 1 viec them) -> giu lai ngay hom qua
+  function xetSuaChuoi(baoNgay) {
+    var g = docGiu();
+    if (viecHomNay(g) < 2) return false;
+    var sua = coTheSuaChuoi(boNgayHoc(readJSON(STORAGE_KEYS.studyDays, [])), phuCua(g));
+    if (!sua) return false;
+    g.sua = g.sua.concat([sua.ngay]).sort();
+    g.vuaSua = { ngay: dateKey(new Date()), chuoi: sua.chuoi };
+    ghiGiu(g);
+    syncProgressToServer();
+    if (baoNgay) showToast('🔧 Sửa chuỗi xong! Chuỗi ' + sua.chuoi + ' ngày của em được giữ lại.');
+    if ($('#home') && !$('#home').hidden) renderStreak();
+    return true;
+  }
+  // Doi sao lay 1 the giu chuoi (chi em da dang nhap — sao luu tren may chu)
+  function muaTheGiu(btn) {
+    var auth = readJSON(STORAGE_KEYS.auth, null);
+    if (!auth || !auth.token) { showToast('Đăng nhập để tích sao và đổi thẻ giữ chuỗi nhé.'); return; }
+    if (btn) btn.disabled = true;
+    fetch('/api/chuoi-giu/mua', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + auth.token }, body: '{}' })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (x) {
+        if (!x.ok) { showToast((x.d && x.d.error) || 'Chưa đổi được thẻ, em thử lại sau nhé.'); if (btn) btn.disabled = false; return; }
+        napGiuTuMay(x.d, true);
+        showToast('🧊 Đã đổi 1 thẻ giữ chuỗi (−' + (x.d.gia || GIU_CHUOI.gia) + ' ⭐). Em đang có ' + x.d.the + '/' + x.d.toiDa + ' thẻ.');
+        renderStreak();
+      })
+      .catch(function () { showToast('Mạng đang chập chờn, em thử lại sau nhé.'); if (btn) btn.disabled = false; });
   }
 
   /* ---------------- Sidebar nav ---------------- */
@@ -1209,7 +1328,7 @@
         vang: vang, viec: viecDauTrang(sanSang, vang, coOn, dn),
         tuan: currentWeekDates().map(function (d) {
           var k = dateKey(d);
-          return { tt: info.set[k] ? 'xong' : info.nghi[k] ? 'nghi' : k < homNay ? 'lo' : 'sau', nay: k === homNay };
+          return { tt: info.set[k] ? 'xong' : info.nghi[k] || info.giu[k] ? 'nghi' : k < homNay ? 'lo' : 'sau', nay: k === homNay };
         })
       });
     } catch (e) { return false; } // loi ve tranh thi van con loi chao
@@ -2023,6 +2142,7 @@
     var st = srsState;
     if (typeof sfxQueue === 'function') sfxQueue(ok ? 'correct' : 'wrong');
     if (isRetry) return;
+    demCauNgayHoc(); // 5 cau on = 1 ngay hoc (QUY_TAC_NGAY_HOC), khong can on het phien
     var before = w.box || 0;
     srsAnswer(zh, ok);
     if (ok) {
@@ -2176,6 +2296,7 @@
           (card.why ? '<div class="srs-gram-why">' + rsEsc(card.why) + '</div>' : '');
         if (typeof sfxQueue === 'function') sfxQueue(ok ? 'correct' : 'wrong');
         if (!isRetry) {
+          demCauNgayHoc();
           srgAnswer(card, ok);
           if (ok) { st.score++; st.gramOk++; } else st.items.push({ g: card });
         }
@@ -11759,19 +11880,22 @@
   }
   // Di lui tu ngay "den": dem ngay hoc, ngay nghi le (1 ngay, truoc no la ngay hoc) thi
   // dung ngay nghi phep cua tuan do neu con va du dieu kien; khong thi dung.
-  function chuoiKetThucTai(set, den) {
-    var streak = 0, nghi = {}, tuanDaDung = {};
+  // phu = ngay da dung the giu chuoi / da sua chuoi (GIU_CHUOI): giu chuoi, khong cong ngay.
+  function chuoiKetThucTai(set, den, phu) {
+    var streak = 0, nghi = {}, giu = {}, tuanDaDung = {};
+    phu = phu || {};
     var cur = ngayLui(den, 0);
     for (var gioiHan = 0; gioiHan < 4000; gioiHan++) {
       var k = dateKey(cur);
       if (set[k]) { streak++; cur = ngayLui(cur, 1); continue; }
+      if (phu[k]) { giu[k] = phu[k]; cur = ngayLui(cur, 1); continue; }
       var truoc = ngayLui(cur, 1), tuan = dateKey(thuHaiCua(cur));
       if (!set[dateKey(truoc)] || tuanDaDung[tuan] || !duocNghiPhep(set, cur)) break;
       tuanDaDung[tuan] = true;
       nghi[k] = true;
       cur = truoc;
     }
-    return { streak: streak, nghi: nghi };
+    return { streak: streak, nghi: nghi, giu: streak > 0 ? giu : {} };
   }
   function boNgayHoc(studyDays) {
     var set = {};
@@ -11780,11 +11904,12 @@
   }
   // Chuoi hien tai: hom nay chua hoc thi chua tinh la nghi (con ca ngay de hoc), tinh tu hom qua
   function thongTinChuoi(studyDays) {
-    var set = boNgayHoc(studyDays);
+    var set = boNgayHoc(studyDays), phu = phuCua(docGiu());
     var homNay = new Date();
     var hocHomNay = !!set[dateKey(homNay)];
-    var r = chuoiKetThucTai(set, hocHomNay ? homNay : ngayLui(homNay, 1));
+    var r = chuoiKetThucTai(set, hocHomNay ? homNay : ngayLui(homNay, 1), phu);
     r.set = set;
+    r.phu = phu;
     r.hocHomNay = hocHomNay;
     return r;
   }
@@ -11793,15 +11918,15 @@
   // Ky luc chuoi tu truoc toi nay (cung quy tac): xet moi "cuoi doan" ngay hoc lien nhau
   var kyLucChuoiNho = { khoa: '', gt: 0 };
   function chuoiDaiNhat(studyDays) {
-    var set = boNgayHoc(studyDays);
+    var set = boNgayHoc(studyDays), phu = phuCua(docGiu());
     var ds = Object.keys(set).sort();
-    var khoa = ds.length + '|' + (ds[ds.length - 1] || '') + '|' + dateKey(new Date());
+    var khoa = ds.length + '|' + (ds[ds.length - 1] || '') + '|' + dateKey(new Date()) + '|' + Object.keys(phu).length;
     if (kyLucChuoiNho.khoa === khoa) return kyLucChuoiNho.gt;
     var best = 0;
     ds.forEach(function (k) {
-      var d = ngayTuKhoa(k);
-      if (set[dateKey(ngayLui(d, -1))]) return; // chua phai ngay cuoi cua doan
-      var n = chuoiKetThucTai(set, d).streak;
+      var d = ngayTuKhoa(k), sau = dateKey(ngayLui(d, -1));
+      if (set[sau]) return; // chua phai ngay cuoi cua doan (qua ngay giu chuoi thi tinh lai tu doan sau, lay so lon nhat)
+      var n = chuoiKetThucTai(set, d, phu).streak;
       if (n > best) best = n;
     });
     best = Math.max(best, thongTinChuoi(studyDays).streak);
@@ -11828,9 +11953,12 @@
   }
 
   function renderStreak() {
+    xetGiuChuoi();          // the giu chuoi tu giu ngay vua lo (neu can)
+    xetSuaChuoi(false);     // du 2 viec hom nay (vd lam o trang bai hoc rieng) -> giu lai hom qua
     var studyDays = readJSON(STORAGE_KEYS.studyDays, []);
     var info = thongTinChuoi(studyDays);
     var streak = info.streak;
+    var giuSt = docGiu();
     $('#streakCount').textContent = streak + ' ngày';
 
     var todayKey = dateKey(new Date());
@@ -11845,12 +11973,15 @@
       var isToday = key === todayKey;
       var isNghi = !!info.nghi[key];
       if (isNghi) nghiTuanNay = WEEKDAY_LABELS[i];
+      // ngay dung the giu chuoi / da sua chuoi: cung cham bang (chuoi van giu), loi chu rieng
+      var giuLa = !isDone && !isNghi ? info.giu[key] : '';
+      var nhanGiu = isNghi ? 'ngày nghỉ phép' : giuLa === 'the' ? 'thẻ giữ chuỗi đã giữ ngày này' : giuLa === 'sua' ? 'đã sửa chuỗi' : '';
       var el = document.createElement('div');
       el.className = 'dash-streak-day';
       el.innerHTML =
         '<span>' + WEEKDAY_LABELS[i] + '</span>' +
-        '<span class="dash-streak-dot' + (isDone ? ' is-done' : '') + (isNghi ? ' is-frozen' : '') + (isToday ? ' is-today' : '') + '"' +
-          (isNghi ? ' title="Ngày nghỉ phép — chuỗi vẫn được giữ" role="img" aria-label="' + WEEKDAY_LABELS[i] + ': ngày nghỉ phép, chuỗi vẫn được giữ"' : '') +
+        '<span class="dash-streak-dot' + (isDone ? ' is-done' : '') + (nhanGiu ? ' is-frozen' : '') + (giuLa === 'sua' ? ' is-repaired' : '') + (isToday ? ' is-today' : '') + '"' +
+          (nhanGiu ? ' title="' + nhanGiu.charAt(0).toUpperCase() + nhanGiu.slice(1) + ' — chuỗi vẫn được giữ" role="img" aria-label="' + WEEKDAY_LABELS[i] + ': ' + nhanGiu + ', chuỗi vẫn được giữ"' : '') +
         '></span>';
       wrap.appendChild(el);
     });
@@ -11867,13 +11998,14 @@
     var conLai = next ? next - streak : 0;
     var html = '';
     if (reached) html += '<span class="streak-badge-pill">🏅 Đã đạt mốc ' + reached + ' ngày</span>';
-    if (best > streak && best >= 2) html += '<span class="streak-badge-next">Kỷ lục của em: ' + best + ' ngày liên tiếp</span>';
+    if (best > streak && best >= 2) html += '<span class="streak-badge-next">🏆 Kỷ lục của em: ' + best + ' ngày liên tiếp' + (streak === 0 && !info.hocHomNay ? ' — hôm nay học 1 bước là bắt đầu chuỗi mới' : '') + '</span>';
     if (next && streak > 0) html += '<span class="streak-badge-next">Còn ' + conLai + ' ngày nữa để đạt mốc ' + next + ' ngày</span>';
     else if (next && !reached) html += '<span class="streak-badge-next">Học ' + next + ' ngày liên tiếp để đạt mốc đầu tiên!</span>';
     badgeEl.innerHTML = html;
 
-    // Ngay nghi phep tuan nay + cach tinh chuoi
+    // Ngay nghi phep tuan nay + the giu chuoi + cach tinh chuoi
     var note = hopChuoi('streakNote', 'streak-note');
+    var sua = !info.hocHomNay || viecHomNay(giuSt) < 2 ? coTheSuaChuoi(info.set, info.phu) : null;
     if (note) {
       var trongTuan = soNgayHocTuan(info.set, thuHaiCua(new Date()));
       var dongNghi = nghiTuanNay
@@ -11881,21 +12013,50 @@
         : duocNghiPhep(info.set, new Date())
           ? '🛡️ Tuần này em có 1 ngày nghỉ phép: lỡ nghỉ 1 ngày, chuỗi vẫn giữ.'
           : '🛡️ Học đủ 5 ngày trong tuần để có 1 ngày nghỉ phép (tuần này: ' + Math.min(trongTuan, 5) + '/5).';
-      note.innerHTML = '<p class="streak-freeze" title="' + QUY_TAC_NGHI_PHEP + '">' + dongNghi + '</p>' +
+      var hn = dateKey(new Date());
+      var dongVua = giuSt.vuaDung && giuSt.vuaDung.ngay === hn
+        ? '<p class="streak-freeze streak-giu-vua">🧊 Em lỡ nghỉ ' + (giuSt.vuaDung.so > 1 ? giuSt.vuaDung.so + ' ngày' : 'hôm qua') + ' — thẻ giữ chuỗi đã giữ chuỗi cho em rồi. Học tiếp nhé!</p>'
+        : giuSt.vuaSua && giuSt.vuaSua.ngay === hn
+          ? '<p class="streak-freeze streak-giu-vua">🔧 Đã sửa chuỗi — chuỗi ' + giuSt.vuaSua.chuoi + ' ngày của em được giữ lại.</p>' : '';
+      var auth = readJSON(STORAGE_KEYS.auth, null), dn = !!(auth && auth.token);
+      var dongThe = '<div class="streak-the"><p class="streak-freeze">🧊 Thẻ giữ chuỗi: <b>' + giuSt.the + '/' + GIU_CHUOI.toiDa + '</b>' +
+          (dn ? '' : ' · đăng nhập để đổi sao lấy thẻ') + '</p>' +
+        (dn && giuSt.the < GIU_CHUOI.toiDa ? '<button type="button" class="btn btn-outline streak-the-mua" id="streakTheMua">Đổi ' + GIU_CHUOI.gia + ' ⭐ lấy 1 thẻ</button>' : '') +
+        '</div>';
+      note.innerHTML = dongVua + '<p class="streak-freeze" title="' + QUY_TAC_NGHI_PHEP + '">' + dongNghi + '</p>' + dongThe +
         '<details class="streak-rule"><summary>Cách tính chuỗi ngày học</summary>' +
-          '<p>' + QUY_TAC_NGAY_HOC + '</p><p>' + QUY_TAC_NGHI_PHEP + '</p></details>';
+          '<p>' + QUY_TAC_NGAY_HOC + '</p><p>' + QUY_TAC_NGHI_PHEP + '</p><p>' + QUY_TAC_THE_GIU + '</p><p>' + QUY_TAC_SUA + '</p>' +
+          '<p>Lỡ chuỗi cũng không sao: kỷ lục của em vẫn được giữ, và hôm nay học 1 bước là bắt đầu lại ngay.</p></details>';
+      var nutMua = document.getElementById('streakTheMua');
+      if (nutMua) nutMua.addEventListener('click', function () { muaTheGiu(nutMua); });
     }
 
-    veNhacGiuChuoi(info);
-    veChaoMungQuayLai(info);
+    veSuaChuoi(sua, giuSt);
+    veNhacGiuChuoi(info, !!sua);
+    veChaoMungQuayLai(info, !!sua);
     veDauTrang();
   }
 
+  // "Sua chuoi": hom qua lo, khong co the -> hom nay lam 2 viec hoc (1 viec hom nay + 1 viec them) la giu lai chuoi cu
+  function veSuaChuoi(sua, giuSt) {
+    var box = hopChuoi('streakRepair', 'streak-nudge streak-repair');
+    if (!box) return;
+    if (!sua) { box.hidden = true; box.innerHTML = ''; return; }
+    var n = Math.min(2, viecHomNay(giuSt)), coOnSua = srsStats().total >= 4 || !!getLastLesson();
+    box.hidden = false;
+    box.innerHTML = '<p><b>🔧 Sửa chuỗi:</b> ' + (n >= 1
+        ? 'làm thêm 1 bước để giữ lại chuỗi ' + sua.chuoi + ' ngày.'
+        : 'hôm nay học 1 bước, rồi làm thêm 1 bước nữa để giữ lại chuỗi ' + sua.chuoi + ' ngày.') +
+      ' <span class="streak-repair-dem">(' + n + '/2 việc · hết hạn cuối ngày hôm nay)</span></p>' +
+      '<button type="button" class="btn btn-primary" id="streakRepairGo">' + (coOnSua ? 'Ôn nhanh 3 phút' : 'Học 1 bước') + '</button>';
+    $('#streakRepairGo').addEventListener('click', function () { runTask(coOnSua ? 'review' : 'learn'); });
+  }
+
   // Sau 18:00 (gio VN) ma hom nay chua co ngay hoc: nhac nhe 1 bai on ngan de giu chuoi
-  function veNhacGiuChuoi(info) {
+  function veNhacGiuChuoi(info, dangSua) {
     var box = hopChuoi('streakNudge', 'streak-nudge');
     if (!box) return;
-    if (info.hocHomNay || info.streak < 1 || gioVietNam() < 18) { box.hidden = true; box.innerHTML = ''; return; }
+    if (dangSua || info.hocHomNay || info.streak < 1 || gioVietNam() < 18) { box.hidden = true; box.innerHTML = ''; return; }
     box.hidden = false;
     // Ke hoach "📅 Hom nay em on gi" (on-hom-nay.js) chua xong -> nut dua vao ke hoach do
     var ohn = window.OnHomNay && window.OnHomNay.trangThai ? window.OnHomNay.trangThai() : null;
@@ -11908,20 +12069,21 @@
     });
   }
 
-  /* "Chao mung quay lai": vang tu 3 ngay tro len, hien 1 lan cho moi lan vang
-     (luu ngay hoc cuoi da chao trong hyv_comeback). Khong trach moc, chi 1 nut on 3 phut. */
+  /* "Chao mung quay lai": chuoi da dut (khong con the / nghi phep / sua duoc) va em vang tu 2 ngay,
+     hien 1 lan cho moi lan vang (luu ngay hoc cuoi da chao trong hyv_comeback). KHONG noi "mat X ngay",
+     khong trach moc: chao that am + buoc tiep theo cu the + ky luc van giu. */
   var COMEBACK_KEY = 'hyv_comeback';
   var comebackDangHien = null;
-  function veChaoMungQuayLai(info) {
+  function veChaoMungQuayLai(info, dangSua) {
     var home = $('#home');
     var box = $('#comebackCard');
     var an = function () { if (box) { box.hidden = true; box.innerHTML = ''; } };
-    if (!home || !tienDoDaGop || info.hocHomNay) { an(); return; }
+    if (!home || !tienDoDaGop || info.hocHomNay || dangSua || info.streak > 0) { an(); return; }
     var ds = Object.keys(info.set).sort();
     var cuoi = ds[ds.length - 1];
     if (!cuoi) { an(); return; }
     var vang = Math.round((ngayLui(new Date(), 0) - ngayTuKhoa(cuoi)) / 86400000);
-    if (vang < 3) { an(); return; }
+    if (vang < 2) { an(); return; }
     if (comebackDangHien !== cuoi) {
       if (readJSON(COMEBACK_KEY, null) === cuoi) { an(); return; }
       comebackDangHien = cuoi;
@@ -11938,16 +12100,30 @@
     }
     var auth = readJSON(STORAGE_KEYS.auth, null);
     var ten = auth && auth.user && auth.user.name ? auth.user.name.trim().split(/\s+/).pop() : '';
+    // Buoc tiep theo cu the: buoc dang do cua bai dang hoc (lo trinh), khong co thi on nhanh
+    var t = nextLearnTarget();
+    var coOn = srsStats().total >= 4 || !!getLastLesson();
+    var buoc = t && t.step && !t.finished
+      ? 'Bài ' + t.lesson.number + ' · ' + t.step.title + (t.step.min ? ' (khoảng ' + t.step.min + ' phút)' : '')
+      : coOn ? 'ôn nhanh 3 phút những từ em đã học' : 'học 1 bước nhỏ của bài tiếp theo';
+    var best = chuoiDaiNhat(readJSON(STORAGE_KEYS.studyDays, []));
+    var hocTruoc = !!(t && t.step && !t.finished);
     box.hidden = false;
     box.innerHTML =
       '<span class="comeback-ic" aria-hidden="true">👋</span>' +
       '<div class="comeback-body">' +
-        '<h2 id="comebackTitle">Chào mừng quay lại' + (ten ? ', ' + rsEsc(ten) : '') + '!</h2>' +
-        '<p>Vui quá khi gặp lại em. Mình khởi động nhẹ nhàng bằng 3 phút ôn lại những từ đã học nhé.</p>' +
-        '<button type="button" class="btn btn-primary" id="comebackGo">Ôn nhanh 3 phút</button>' +
+        '<h2 id="comebackTitle">Chào em quay lại' + (ten ? ', ' + rsEsc(ten) : '') + '!</h2>' +
+        '<p>Vui quá khi gặp lại em. <b>Bước tiếp theo:</b> ' + rsEsc(buoc) + '. Chỉ 1 bước là hôm nay đã thành 1 ngày học rồi.' +
+          (best >= 2 ? '<br><span class="comeback-ky-luc">🏆 Kỷ lục của em vẫn ở đây: ' + best + ' ngày liên tiếp.</span>' : '') + '</p>' +
+        '<div class="comeback-nut">' +
+          '<button type="button" class="btn btn-primary" id="comebackGo">' + (hocTruoc ? 'Học tiếp' : coOn ? 'Ôn nhanh 3 phút' : 'Học bước đầu tiên') + '</button>' +
+          (hocTruoc && coOn ? '<button type="button" class="btn btn-outline" id="comebackOn">Ôn nhanh 3 phút</button>' : '') +
+        '</div>' +
       '</div>' +
       '<button type="button" class="comeback-close" id="comebackClose" aria-label="Ẩn lời chào">✕</button>';
-    $('#comebackGo').addEventListener('click', function () { comebackDangHien = ''; an(); runTask('review'); });
+    $('#comebackGo').addEventListener('click', function () { comebackDangHien = ''; an(); runTask(hocTruoc || !coOn ? 'learn' : 'review'); });
+    var nutOn = document.getElementById('comebackOn');
+    if (nutOn) nutOn.addEventListener('click', function () { comebackDangHien = ''; an(); runTask('review'); });
     $('#comebackClose').addEventListener('click', function () { comebackDangHien = ''; an(); });
   }
 

@@ -9326,6 +9326,17 @@ html.ho-tro-toi .dash-cta-card .btn-white.btn-white {
   .comeback-body .btn { width: 100%; }
 }
 
+/* Streak biet tha thu (2026-12-24): the giu chuoi, sua chuoi */
+.dash-streak-dot.is-repaired::after { content: '↺'; font-weight: 700; }
+.streak-the { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0 0 6px; }
+.streak-the .streak-freeze { margin: 0; }
+.streak-the-mua.btn { min-height: 36px; padding: 6px 12px; font-size: 0.8rem; box-shadow: none; }
+.streak-giu-vua { padding: 6px 10px; border-radius: var(--radius-md); background: var(--dl-ice-bg); color: var(--dl-ice-fg); font-weight: 600; }
+.streak-repair { border-color: var(--dl-line); background: var(--dl-ice-bg); }
+.streak-repair-dem { white-space: nowrap; color: var(--fg-gray-600); font-size: 0.8rem; }
+.comeback-nut { display: flex; flex-wrap: wrap; gap: 8px; }
+.comeback-ky-luc { display: inline-block; margin-top: 4px; font-size: 0.85rem; color: var(--dl-goal-fg); font-weight: 600; }
+
 /* Nhiem vu hom nay: dong quy tac giu chuoi */
 .task-streak-rule { display: block; margin-top: 4px; font-size: 0.8rem; line-height: 1.45; color: var(--fg-text-muted); }
 

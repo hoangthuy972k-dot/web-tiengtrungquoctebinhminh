@@ -140,6 +140,7 @@ html.oc-open, html.oc-open body { overflow: hidden; }
 .oc-gy.is-xong b { background: var(--oc-xanh); }
 .oc-dk { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; position: sticky; bottom: 0; background: linear-gradient(180deg, rgba(255, 236, 206, 0), #ffe8c8 30%); padding: 12px 0 10px; }
 .oc-to { display: flex; gap: 8px; flex-wrap: wrap; }
+.oc-phai > .oc-to:not(:empty) { position: sticky; top: 0; z-index: 2; padding: 4px 0 10px; background: linear-gradient(#ffe8c8 85%, rgba(255, 236, 206, 0)); }
 .oc-to-o {
   --c: var(--oc-do);
   flex: 1; min-width: 110px; display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px;

@@ -320,11 +320,12 @@
       '<div class="oc-choi' + (S.kieu === 'py' ? ' is-py' : '') + '">' +
         '<div class="oc-trai"><div class="oc-luoi" id="ocLuoi" style="grid-template-columns:repeat(' + l.w + ',var(--o));grid-template-rows:repeat(' + l.h + ',var(--o))">' + htmlO + '</div></div>' +
         '<aside class="oc-phai">' +
+          // bang diem to + luot dat dau cot (truoc nam duoi danh sach goi y — man 768 khong thay)
+          '<div class="oc-to" id="ocToDs"></div>' +
           '<h3>→ Hàng ngang</h3><div class="oc-ds">' + dsGoiY('ngang') + '</div>' +
           '<h3>↓ Hàng dọc</h3><div class="oc-ds">' + dsGoiY('doc') + '</div>' +
           '<div class="oc-dk"><button type="button" class="oc-go oc-go-sm" id="ocHien" disabled>✓ Hiện từ <kbd>Enter</kbd></button>' +
           '<button type="button" class="oc-btn oc-btn-sang" id="ocSai" disabled>✗ Sai <kbd>⌫</kbd></button></div>' +
-          '<div class="oc-to" id="ocToDs"></div>' +
         '</aside>' +
       '</div>';
     $all('.oc-gy').forEach(function (b) { b.addEventListener('click', function () { chonTu(+b.getAttribute('data-i')); }); });

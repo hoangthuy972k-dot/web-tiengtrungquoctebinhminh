@@ -25,7 +25,9 @@
   /* ══════════════ KEO CO ══════════════
      Em (ben trai) dau voi May (ben phai). Nut day o giua, moi ben 5 nac.
      Tra loi dung keo nut ve phia em, sai thi May keo. Ngoai ra May tu keo
-     mot nac sau moi N giay (nhanh dan) nen phai tra loi nhanh.          */
+     mot nac sau moi N giay (nhanh dan) nen phai tra loi nhanh.
+     Moi van toi da 90 giay (2026-12-24: dung ~70% thi hai ben giang co mai khong xong):
+     het gio thi ben dang nhinh hon thang, nut day o giua thi hoa.        */
   T.dangKy({
     key: 'keoco',
     ten: 'Kéo co',
@@ -36,13 +38,15 @@
     canToiThieu: 4,
     mo: function (hop, o) {
       var NAC = 5, BUOC = 7; // moi nac = 7% chieu ngang san keo
+      var GIAY_VAN = 90;     // het gio: ben nhinh hon thang, ngang nhau thi hoa
       var MUC = [{ ten: 'Dễ', giay: 6 }, { ten: 'Vừa', giay: 4.5 }, { ten: 'Khó', giay: 3.2 }];
-      var sk = T.khung(hop, this, {});
+      var sk = T.khung(hop, this, { gio: true });
       var lay = T.boCau(o.vocab, 14);
-      var dang = true, chon = 1, henCau = null, henMay = null, henHet = null, henThanh = null, go = null, st, el;
+      var dang = true, chon = 1, henCau = null, henMay = null, henHet = null, henThanh = null, go = null, dongHo = null, st, el;
 
       function dungHen() {
         clearTimeout(henCau); clearTimeout(henMay); clearTimeout(henHet); clearInterval(henThanh);
+        if (dongHo) { dongHo.dung(); dongHo = null; }
         if (go) { go(); go = null; }
       }
       function gioiThieu() {
@@ -51,7 +55,8 @@
           ic: '<span class="tn-kc-moi">' + hinh('tug-kid') + hinh('tug-robot') + '</span>',
           ten: 'Kéo co',
           luat: 'Em 🧒 kéo co với Máy 🤖. Trả lời <b>đúng</b> thì nút dây dịch về phía em, <b>sai</b> thì về phía Máy. ' +
-            'Máy cũng tự kéo sau mỗi vài giây — trả lời càng nhanh càng tốt! Kéo đủ <b>5 nấc</b> là thắng.',
+            'Máy cũng tự kéo sau mỗi vài giây — trả lời càng nhanh càng tốt! Kéo đủ <b>5 nấc</b> là thắng. ' +
+            'Hết <b>' + GIAY_VAN + ' giây</b> thì bên đang kéo nhỉnh hơn thắng.',
           nut: 'Bắt đầu kéo ▶'
         }, moi);
         var khung = sk.san.querySelector('.tn-moi');
@@ -78,6 +83,7 @@
         st = { vi: 0, diem: 0, dung: 0, tong: 0, chuoi: 0, dai: 0, sai: [], nhip: MUC[chon].giay * 1000, xong: false };
         sk.diem(0);
         veSan();
+        dongHo = T.demNguoc(GIAY_VAN, sk.gio, hetGio);
         henMayKeo();
         cau();
       }
@@ -177,26 +183,39 @@
           if (!st.xong) henCau = setTimeout(cau, dung ? 600 : 1300);
         });
       }
-      function ketThuc(thang) {
+      // Het gio: nut day lech ve phia em = em thang, ve phia May = May thang, o giua = hoa
+      function hetGio() {
+        dongHo = null;
+        if (!dang || st.xong) return;
+        ketThuc(st.vi < 0 ? true : st.vi > 0 ? false : null, true);
+      }
+      // thang: true / false / null (hoa — chi khi het gio)
+      function ketThuc(thang, hetGioRoi) {
         st.xong = true;
+        if (dongHo) { dongHo.dung(); dongHo = null; }
         clearTimeout(henMay); clearTimeout(henCau);
         if (go) { go(); go = null; }
         clearInterval(henThanh);
-        el.dau.classList.add(thang ? 'thang' : 'thua');
+        if (thang !== null) el.dau.classList.add(thang ? 'thang' : 'thua');
         sk.deBai('');
-        if (thang) {
-          st.diem += 50;
+        var thuong = hetGioRoi ? 20 : 50; // keo du 5 nac thuong nhieu hon thang vi het gio
+        var dauLoi = hetGioRoi ? 'Hết giờ! ' : '';
+        if (thang === null) {
+          sk.bay(dauLoi + 'Hòa 🤝', 'vang');
+        } else if (thang) {
+          st.diem += thuong;
           sk.diem(st.diem);
-          sk.bay('Thắng! +50', 'vang');
+          sk.bay(dauLoi + 'Thắng! +' + thuong, 'vang');
         } else {
           T.keuSai();
-          sk.bay('Máy thắng!', 'sai');
+          sk.bay(dauLoi + 'Máy thắng!', 'sai');
         }
         henHet = setTimeout(function () {
           if (!dang) return;
           T.ketQua(sk, 'keoco', {
-            diem: st.diem, dung: st.dung, tong: st.tong, chuoi: st.dai, thang: thang, saiDs: st.sai,
-            loi: thang ? 'Em kéo thắng Máy rồi!' : 'Máy thắng mất rồi!'
+            diem: st.diem, dung: st.dung, tong: st.tong, chuoi: st.dai, thang: thang === null ? undefined : thang, saiDs: st.sai,
+            loi: thang === null ? 'Hết giờ — hòa với Máy!' : thang ? (hetGioRoi ? 'Hết giờ — em kéo nhỉnh hơn Máy!' : 'Em kéo thắng Máy rồi!') :
+              (hetGioRoi ? 'Hết giờ — Máy kéo nhỉnh hơn!' : 'Máy thắng mất rồi!')
           }, gioiThieu);
         }, 1400);
       }

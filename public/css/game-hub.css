@@ -595,8 +595,51 @@ body.gh-dang-lop .gh-san { background: #fff; }
   .gh-play-nhan b { font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .gh-play-nhan span { display: none; }
   /* nut nhac + so sao len goc tren phai, khong che san choi */
-  .gh-play-nhan { padding-right: 112px; }
-  .gh-body .nn-nut { left: auto !important; right: 10px !important; bottom: auto !important; top: 8px !important; }
+  .gh-play-nhan { padding-right: 66px; } /* chua cho nhan sao (sg-nhan) — nut am thanh nam trong thanh tren */
   .gh-body .sg-nhan:not(.is-khach) { left: auto; right: 60px; bottom: auto; top: 10px; padding: 7px 10px 7px 8px; gap: 4px; }
   .gh-body .sg-nhan:not(.is-khach) > span:last-child { display: none; }
+}
+
+/* ═════════════ Nut am thanh man choi (am-game.js, 2026-12-24) ═════════════
+   Thay nut noi 🎵 cua nhac-nen.js: 1 nut mo bang 3 muc Nhac nen / Hieu ung / Doc tu */
+.gh-body .nn-nut { display: none !important; }
+.am-hop { position: relative; flex: none; margin-left: auto; }
+.am-nut {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: 44px; min-height: 44px; padding: 6px 14px;
+  font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+  border-radius: var(--radius-pill); border: 1px solid var(--color-gray-300);
+  background: rgba(255, 255, 255, 0.94); color: var(--color-gray-700);
+}
+.am-nut-ic { font-size: 1.15rem; line-height: 1; }
+.am-nut:hover, .am-nut[aria-expanded="true"] { border-color: var(--color-red-500); color: var(--color-red-600); }
+.am-nut:focus-visible, .am-muc:focus-visible { outline: 3px solid var(--color-red-500); outline-offset: 2px; }
+.am-bang {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 2147483001;
+  width: min(300px, calc(100vw - 20px)); padding: 6px;
+  display: grid; gap: 4px;
+  background: #fff; border: 1px solid var(--color-gray-200); border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(40, 24, 10, 0.22);
+}
+.am-bang[hidden] { display: none; }
+.am-muc {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px;
+  padding: 8px 10px; border: 0; border-radius: 12px; background: none;
+  font: inherit; color: var(--color-gray-800); text-align: left; cursor: pointer;
+}
+.am-muc:hover { background: var(--color-gray-50); }
+.am-ic { flex: none; width: 28px; font-size: 1.25rem; text-align: center; }
+.am-chu { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.am-chu b { font-weight: 700; font-size: 0.95rem; }
+.am-chu small { font-size: 0.78rem; line-height: 1.3; color: var(--color-gray-600); }
+.am-tt {
+  flex: none; min-width: 48px; padding: 5px 10px; border-radius: var(--radius-pill);
+  font-size: 0.8rem; font-weight: 700; text-align: center;
+  background: var(--color-gray-100); color: var(--color-gray-600);
+}
+.am-muc[aria-pressed="true"] .am-tt { background: var(--color-green-600); color: #fff; }
+.am-muc[aria-pressed="false"] .am-ic { opacity: 0.45; filter: grayscale(1); }
+@media (max-width: 640px) {
+  .am-nut { padding: 6px; }
+  .am-nut-chu { display: none; }
 }

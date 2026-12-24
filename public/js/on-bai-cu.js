@@ -116,6 +116,7 @@
     try { return (speechSynthesis.getVoices() || []).filter(function (v) { return /^zh|cmn/i.test(v.lang || ''); })[0] || null; } catch (e) { return null; }
   }
   function coGiong() {
+    if (window.AmGame && !AmGame.docTu()) return false; // em tat "Đọc từ" (am-game.js)
     if (!window.speechSynthesis) return false;
     if (window.DocZh && DocZh.bat()) return true; // giong may chu (Azure, doc-zh.js)
     if (!giongZh) giongZh = chonGiong();

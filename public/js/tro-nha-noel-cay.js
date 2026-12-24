@@ -320,6 +320,7 @@
   }
   // true = doc duoc · false = chac chan khong · null = chua biet (danh sach giong chua tai xong)
   function coGiong() {
+    if (window.AmGame && !AmGame.docTu()) return false; // em tat "Đọc từ" (am-game.js)
     if (window.DocZh && DocZh.bat && DocZh.bat()) return true; // giong may chu (doc-zh.js)
     if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return false;
     if (!giongZh) giongZh = chonGiong();
@@ -361,6 +362,7 @@
     try { if (window.DocZh && DocZh.dung) DocZh.dung(); else if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) { /* bo qua */ }
   }
   var GHI_KHONG_NOI = '📵 Máy này chưa đọc được tiếng Trung — em đọc chữ Hán để làm nhé (không bị trừ điểm).';
+  var GHI_TAT_DOC = '🔕 Em đang tắt Đọc từ — em đọc chữ Hán để làm nhé (không bị trừ điểm). Bật lại ở nút 🔊 góc trên.';
 
   /* ---------- bang "Tu can biet" o man gioi thieu (duoc hien pinyin) ---------- */
   function bangTu() {
@@ -389,7 +391,7 @@
     function baoMay(ok) {
       mayKhongNoi = !ok;
       ghi.hidden = !!ok;
-      if (!ok) ghi.textContent = '📵 Máy của em chưa đọc được tiếng Trung — khi chơi, câu sẽ hiện bằng chữ Hán để em đọc (không bị trừ điểm).';
+      if (!ok) ghi.textContent = (window.AmGame && !window.AmGame.docTu()) ? '🔕 Em đang tắt Đọc từ — khi chơi, câu sẽ hiện bằng chữ Hán để em đọc (không bị trừ điểm).' : '📵 Máy của em chưa đọc được tiếng Trung — khi chơi, câu sẽ hiện bằng chữ Hán để em đọc (không bị trừ điểm).';
     }
     if (coGiong() === false) baoMay(false);
     b.addEventListener('click', function (e) {
@@ -474,7 +476,7 @@
         if (q.het && !q.sai) ghi = '✓ Đúng rồi!';
         else if (q.het) ghi = st.tim > 0 ? 'Treo xong rồi — nhớ câu này nhé.' : 'Hết tim mất rồi — xem lại câu này nhé.';
         else if (q.sai) ghi = '✗ Chưa đúng — treo lại vào chỗ đang nhấp nháy nhé.';
-        else if (q.xem === 'may') ghi = GHI_KHONG_NOI;
+        else if (q.xem === 'may') ghi = (window.AmGame && !window.AmGame.docTu()) ? GHI_TAT_DOC : GHI_KHONG_NOI;
         else if (q.xem) ghi = '👀 Đã xem chữ — câu này bị trừ ' + PHAT_XEM + ' điểm.';
         else ghi = '<span class="tn-ct-song" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Nghe câu tiếng Trung → chọn món đồ → chạm vào chỗ treo trên cây.';
         loi.className = lop;

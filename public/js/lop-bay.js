@@ -63,6 +63,7 @@
   var ac = null;
   function ctx() {
     if (!S.sound) return null;
+    if (window.AmGame && !AmGame.hieuUng()) return null; // /game: em tat "Hiệu ứng" (am-game.js)
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     if (!ac) ac = new AC();
@@ -100,6 +101,7 @@
   }
   function docTrung(t) {
     if (!t || !window.speechSynthesis) return;
+    if (window.AmGame && !AmGame.docTu()) return; // /game: em tat "Đọc từ"
     window.speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(t);
     var g = giongTrung();

@@ -108,7 +108,7 @@
       function hienNghia(q) {
         if (q.nghia) return;
         q.nghia = true;
-        goiY.innerHTML = '<small>📵 Máy này chưa đọc được tiếng Trung — em làm theo nghĩa (không bị trừ điểm):</small><b>' + T.esc(q.tu.vn) + '</b>';
+        goiY.innerHTML = '<small>' + ((window.AmGame && !window.AmGame.docTu()) ? '🔕 Em đang tắt Đọc từ' : '📵 Máy này chưa đọc được tiếng Trung') + ' — em làm theo nghĩa (không bị trừ điểm):</small><b>' + T.esc(q.tu.vn) + '</b>';
         goiY.classList.add('hien');
       }
 

@@ -37,7 +37,9 @@
     });
   }
   // Doc chu Han bang giong may cua trinh duyet; khong ho tro thi im lang.
+  // Tieng doc + tieng bip di qua AmGame (am-game.js) de em tat rieng "Đọc từ" / "Hiệu ứng".
   function doc(zh) {
+    if (window.AmGame) { window.AmGame.doc(zh); return; }
     try {
       if (!window.speechSynthesis || !zh) return;
       speechSynthesis.cancel();
@@ -50,6 +52,7 @@
   // Tieng bip ngan bang WebAudio — khong can file am thanh.
   var actx = null;
   function keu(tanSo, dai, kieu, tre) {
+    if (window.AmGame) { window.AmGame.keu(tanSo, dai, kieu, tre); return; }
     try {
       if (!window.AudioContext && !window.webkitAudioContext) return;
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
@@ -106,8 +109,9 @@
       .filter(function (v, i, ds) { return !ds.slice(0, i).some(function (x) { return x.vn === v.vn || x.zh === v.zh; }); }) // 2 lua chon khong duoc trung chu
       .slice(0, n);
   }
-  // Em bam "Khong nghe duoc?" thi bo het cau nghe cho toi khi dong tab
+  // Em bam "Khong nghe duoc?" thi bo het cau nghe cho toi khi dong tab; tat "Đọc từ" (am-game.js) cung vay
   function coNghe() {
+    if (window.AmGame && !window.AmGame.docTu()) return false;
     try { if (sessionStorage.getItem('hyv_tn_tat_nghe')) return false; } catch (e) { /* bo qua */ }
     return !!window.speechSynthesis && (!window.DocZh || !window.DocZh.coTheNghe || window.DocZh.coTheNghe());
   }

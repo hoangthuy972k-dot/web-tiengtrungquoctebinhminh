@@ -76,6 +76,7 @@
   }
   // true = doc duoc · false = chac chan khong · null = chua biet
   function coGiong() {
+    if (window.AmGame && !AmGame.docTu()) return false; // em tat "Đọc từ" (am-game.js)
     if (window.DocZh && DocZh.bat && DocZh.bat()) return true;
     if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return false;
     if (!giongZh) giongZh = chonGiong();

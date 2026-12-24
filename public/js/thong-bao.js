@@ -12,7 +12,7 @@
   var LOAI = [
     ['bai', '📚 Bài tập mới', 'Khi cô giao bài tập về nhà.'],
     ['cham', '✅ Bài đã chấm', 'Khi cô chấm bài, nhắn làm lại hoặc trả lời câu em hỏi.'],
-    ['nhac', '🌙 Nhắc học buổi tối', 'Chỉ khi hôm đó em chưa học gì · sáng thứ Hai có tổng kết tuần.'],
+    ['nhac', '🌙 Nhắc học buổi tối', 'Chỉ khi hôm đó em chưa học gì (đang có chuỗi từ 3 ngày thì nhắc giữ chuỗi lúc 20:45) · sáng thứ Hai có tổng kết tuần.'],
     ['tu', '📖 3 từ vựng mỗi ngày', 'Từ trong các bài em đang học.']
   ];
   var dsO = []; // cac o dang hien the (trang khoa-hoc + hop o trang chu)

@@ -342,6 +342,12 @@
       var ds = JSON.parse(localStorage.getItem('hyv_study_days') || '[]');
       if (!Array.isArray(ds)) ds = [];
       if (ds.indexOf(k) === -1) { ds.push(k); localStorage.setItem('hyv_study_days', JSON.stringify(ds)); }
+      // 1 viec hoc hom nay (app.js GIU_CHUOI: 2 viec trong ngay = sua duoc chuoi lo hom qua)
+      var g = JSON.parse(localStorage.getItem('hyv_chuoi_giu') || '{}') || {}, now = Date.now();
+      if (!g.hd || g.hd.d !== k) g.hd = { d: k, n: 0, t: 0 };
+      if (now - (Number(g.hd.t) || 0) > 30000) g.hd.n = (Number(g.hd.n) || 0) + 1;
+      g.hd.t = now;
+      localStorage.setItem('hyv_chuoi_giu', JSON.stringify(g));
       return true;
     } catch (e) { return false; }
   }

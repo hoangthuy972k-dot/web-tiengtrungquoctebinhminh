@@ -12,6 +12,12 @@
 //            uu tien tu em hay sai, khong lap lai tu da gui (khoa 'tu:<chu>' — 60 ngay). Tin tu vung KHONG tinh vao gioi han 3 tin/ngay.
 // Gioi han: toi da 3 tin / em / ngay (gio VN, moi loai cong chung). Gio yen lang 21:30–06:30:
 //   nhac hoc bo qua; bai moi / da cham thi HOAN toi 06:30 (hang cho, qua 20 tieng chua gui duoc thi bo).
+// Loi nhac xoay vong (2026-12-24, bao cao "Thiết kế giữ chân người học" muc 4): moi loai nhac (toi / giu chuoi /
+//   nghi lau / email) co 12 mau cau than thien, KHONG trach moc; moi em khong bao gio nhan lai mau vua nhan
+//   (nho vai mau gan nhat theo tung em: cai_dat_web 'mau:<uid>').
+// 'chuoi' — 🔥 nhac giu chuoi buoi toi (GIO_CHUOI 20:45, truoc gio yen lang): em co chuoi tu 3 ngay, hom qua co hoc
+//   (hoac the giu chuoi / sua chuoi giu hom qua) ma hom nay chua hoc. Em nhu vay KHONG nhan nhac 19:30 (1 tin thay vi 2),
+//   va luon duoc DANH 1 trong 3 luot/ngay cho tin nay: tin bai moi / da cham thu 3 trong ngay se hoan sang sang mai.
 // Hoc sinh: bat o /khoa-hoc hoac muc "🔔 Bật thông báo" o thanh ben trang chu (public/js/thong-bao.js),
 //   tat tung loai hoac "Tắt hết". Moi em co the bat tren nhieu may (toi da 8).
 //
@@ -38,20 +44,32 @@ const GIU_LOG_NGAY = 60;
 const LOAI = ['bai', 'cham', 'nhac', 'tu'];
 // Giu chan (2026-12-15): 'quay' = nhac em nghi lau (thay nhac buoi toi), 'tuan' = tong ket tuan sang thu Hai,
 // 'mail' = email nhac quay lai (Brevo). Hoc sinh tat 'quay'/'tuan' bang chinh o "Nhắc học buổi tối" (PREF_CUA).
-const LOAI_CFG = LOAI.concat(['quay', 'tuan', 'mail']);
-const PREF_CUA = { quay: 'nhac', tuan: 'nhac' };
-const MAC_DINH_CFG = { bai: true, cham: true, nhac: true, tu: true, quay: true, tuan: true, mail: true, gioNhac: '19:30', gioTu: '07:00' };
+const LOAI_CFG = LOAI.concat(['quay', 'tuan', 'mail', 'chuoi']);
+const PREF_CUA = { quay: 'nhac', tuan: 'nhac', chuoi: 'nhac' };
+const MAC_DINH_CFG = { bai: true, cham: true, nhac: true, tu: true, quay: true, tuan: true, mail: true, chuoi: true, gioNhac: '19:30', gioTu: '07:00' };
+const GIO_CHUOI = 20 * 60 + 45;  // nhac giu chuoi: 20:45 (gio nhac toi muon hon thi theo gio do), truoc gio yen lang 21:30
+const CHUOI_TU = 3;              // chuoi tu 3 ngay moi nhac giu chuoi
+const NHO_MAU = 4;               // moi loai nho 4 mau gan nhat da gui cho em (khong lap lai)
 const MOC_NGHI = [3, 7, 14, 30]; // nghi tu 3 ngay: chi nhac o cac moc nay (khong nhac moi toi nua)
 const NGHI_MAX = 45;             // nghi qua 45 ngay: thoi nhac
 const GIO_TUAN = 8 * 60;         // tong ket tuan: thu Hai 08:00
 const GIO_MAIL = 10 * 60;        // email nhac quay lai: 10:00 moi ngay
 const MAIL_TU = 7, MAIL_DEN = 30, MAIL_MAX_NGAY = 50; // em nghi 7–30 ngay, 1 email / 1 lan nghi, toi da 50 email / ngay
-const QUAY = {
-  3: { title: '👋 Hi Hán nhớ em!', body: (n, b) => n + ' ngày rồi em chưa học' + (b ? ' — ' + b.ten + ' đang chờ em' : '') + '. 5 phút thôi nhé!' },
-  7: { title: '🌱 Một tuần rồi đó', body: (n, b) => 'Ôn lại một chút để không quên từ nhé' + (b ? ' — mở lại ' + b.ten : '') + '.' },
-  14: { title: '🏮 Quay lại học cùng Hi Hán nhé', body: (n, b) => 'Bắt đầu lại nhẹ nhàng với 1 phần nhỏ' + (b ? ' của ' + b.ten : '') + ' thôi.' },
-  30: { title: '💌 Lâu quá không gặp em', body: (n, b) => 'Hi Hán vẫn ở đây. Học lại 5 phút' + (b ? ' — ' + b.ten : '') + ' nhé!' },
-};
+// 👋 Em nghi lau (moc 3 / 7 / 14 / 30 ngay) — x: { b: bai dang hoc { ten } | null }
+const QUAY = [
+  { title: '👋 Hi Hán nhớ em!', body: (x) => (x.b ? x.b.ten + ' đang chờ em' : 'Bài học của em đang chờ') + '. 5 phút thôi nhé!' },
+  { title: '🌱 Quay lại nhẹ nhàng nhé', body: (x) => 'Bắt đầu bằng 1 phần nhỏ' + (x.b ? ' của ' + x.b.ten : '') + ' thôi.' },
+  { title: '🏮 Hi Hán vẫn ở đây', body: () => 'Khi nào rảnh, em vào ôn 5 phút nhé — từ cũ sẽ nhớ lại nhanh thôi.' },
+  { title: '💌 Gửi em một lời chào', body: (x) => '你好！Mở lại ' + (x.b ? x.b.ten : 'bài đang học') + ' một chút nhé.' },
+  { title: '🍵 Một tách trà, vài từ tiếng Trung', body: () => 'Học lại 5 phút thôi, không cần vội.' },
+  { title: '🌟 Mỗi lần quay lại đều đáng khen', body: (x) => 'Một bước nhỏ hôm nay là đủ' + (x.b ? ' — ' + x.b.ten : '') + '.' },
+  { title: '🐼 Gấu trúc đang đợi em', body: () => 'Ôn nhanh 3 phút cho những từ em đã học nhé.' },
+  { title: '📖 Trang sách vẫn mở', body: (x) => (x.b ? x.b.ten : 'Bài của em') + ' vẫn ở chỗ em dừng lại. Học tiếp 1 bước nhé!' },
+  { title: '✨ 欢迎回来 · Chào em quay lại', body: () => 'Khởi động bằng 5 câu ôn thôi, dễ lắm.' },
+  { title: '🎧 Nghe lại một câu nhé', body: () => 'Mở bài, nghe một câu tiếng Trung rồi đọc theo — 2 phút cũng được.' },
+  { title: '🌸 好久不见 · Lâu rồi không gặp', body: () => 'Hi Hán giữ nguyên tiến độ cho em, vào học tiếp lúc nào cũng được.' },
+  { title: '🧭 Bước tiếp theo đã sẵn sàng', body: (x) => (x.b ? x.b.ten : 'Bài tiếp theo') + ' — chỉ cần 5 phút.' },
+];
 const HAN1 = /[㐀-鿿]/;
 const tron = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const GIO_RE = /^([01]\d|2[0-3]):([0-5]\d)$/;
@@ -66,13 +84,50 @@ const cat = (s, n) => { s = String(s == null ? '' : s).replace(/\s+/g, ' ').trim
 const diemDep = (x) => String(x).replace('.', ',');
 const bam = (s) => crypto.createHash('sha256').update(String(s)).digest('hex');
 
-// Loi nhac buoi toi (xoay vong theo ngay) — co chut tieng Trung
+// Loi nhac buoi toi (xoay vong theo tung em, khong lap mau vua gui) — co chut tieng Trung. x: { b, n: chuoi }
 const NHAC = [
-  { title: '🌙 今天学习了吗？', body: 'Hôm nay em chưa học — 5 phút thôi nhé!' },
-  { title: '🌙 加油！Jiāyóu!', body: 'Ôn vài từ trước khi nghỉ nào, chỉ 5 phút thôi.' },
-  { title: '🌙 每天一点点 · Mỗi ngày một chút', body: 'Hôm nay em chưa mở bài — học một chút cho vững nhé!' },
-  { title: '🌙 你好！Nǐ hǎo!', body: 'Hi Hán nhớ em đó — vào ôn 5 phút rồi nghỉ nhé.' },
-  { title: '🌙 学习时间到了 · Đến giờ học rồi', body: 'Một bài ôn ngắn thôi, giữ chuỗi ngày học nhé!' },
+  { title: '🌙 今天学习了吗？', body: () => 'Hôm nay mình học một chút nhé — 5 phút là đủ!' },
+  { title: '🌙 加油！Jiāyóu!', body: () => 'Ôn vài từ trước khi nghỉ nào, chỉ 5 phút thôi.' },
+  { title: '🌙 每天一点点 · Mỗi ngày một chút', body: (x) => (x.b ? x.b.ten + ' đang chờ em — mở một phần nhỏ thôi nhé!' : 'Một phần nhỏ thôi là hôm nay đã có 1 ngày học.') },
+  { title: '🌙 你好！Nǐ hǎo!', body: () => 'Hi Hán nhớ em đó — vào ôn 5 phút rồi nghỉ nhé.' },
+  { title: '🌙 学习时间到了 · Đến giờ học rồi', body: () => 'Một lượt ôn ngắn thôi, em làm được mà!' },
+  { title: '📖 Một bước nhỏ thôi', body: (x) => (x.b ? 'Học tiếp ' + x.b.ten + ': chỉ 1 bước là xong việc hôm nay.' : 'Chỉ 1 bước bài học là xong việc hôm nay.') },
+  { title: '🍵 Pha ấm trà, ôn 5 từ', body: () => 'Vừa nghỉ ngơi vừa ôn 5 từ — nhẹ nhàng mà nhớ lâu.' },
+  { title: '🌟 慢慢来 · Từ từ mà chắc', body: () => 'Mỗi ngày vài phút, chữ Hán sẽ quen dần. Vào ôn chút nhé!' },
+  { title: '🎧 Nghe một câu tiếng Trung', body: () => 'Mở bài, nghe một câu và đọc theo — 3 phút thôi.' },
+  { title: '🏮 Tối nay học gì nhỉ?', body: (x) => (x.b ? 'Gợi ý: ' + x.b.ten + ', một phần ngắn thôi.' : 'Gợi ý: một lượt ôn từ ngắn, 3 phút thôi.') },
+  { title: '✨ 积少成多 · Góp gió thành bão', body: () => 'Góp từng chút, lâu dần thành nhiều. Vào ôn 5 phút nhé!' },
+  { title: '🐼 Gấu trúc nhắc nhẹ', body: () => 'Ôn 5 từ cùng Hi Hán trước khi đi ngủ nhé 🐼' },
+];
+// 🔥 Nhac giu chuoi buoi toi (em co chuoi tu 3 ngay, hom nay chua hoc). x: { b, n: so ngay chuoi }
+const CHUOI = [
+  { title: (x) => '🔥 Chuỗi ' + x.n + ' ngày', body: () => 'Một bước nhỏ tối nay là chuỗi của em đi tiếp. 加油！' },
+  { title: (x) => '🔥 ' + x.n + ' ngày liên tiếp rồi đó!', body: () => 'Giữ nhịp nhé: 1 lượt ôn 3 phút là đủ cho hôm nay.' },
+  { title: (x) => '🌙 Giữ chuỗi ' + x.n + ' ngày nhé', body: (x) => (x.b ? '1 bước của ' + x.b.ten + ' là xong việc hôm nay.' : '1 bước bài học hoặc 1 lượt ôn là xong việc hôm nay.') },
+  { title: () => '🏮 Đèn chuỗi vẫn sáng', body: (x) => 'Chuỗi ' + x.n + ' ngày đang chờ thêm 1 ngày nữa. Trả lời 5 câu thôi nhé!' },
+  { title: (x) => '⭐ ' + x.n + ' ngày chăm chỉ', body: () => 'Thật đáng khen! Thêm 1 bước nhỏ trước 21:30 nhé.' },
+  { title: () => '🔥 坚持就是胜利', body: (x) => 'Kiên trì là thắng — chuỗi ' + x.n + ' ngày chỉ cần 5 câu tối nay.' },
+  { title: (x) => '🌱 Ngày thứ ' + (x.n + 1) + ' đang đợi em', body: (x) => 'Trả lời 5 câu là hôm nay thành ngày thứ ' + (x.n + 1) + '.' },
+  { title: () => '🎯 Vẫn kịp giữ chuỗi', body: (x) => 'Một lượt ôn ngắn trước giờ nghỉ là chuỗi ' + x.n + ' ngày đi tiếp.' },
+  { title: () => '🔥 Chuỗi đẹp quá!', body: (x) => x.n + ' ngày liền rồi — mình làm thêm 1 bước nhỏ nhé.' },
+  { title: () => '🐉 一天一步 · Mỗi ngày một bước', body: (x) => 'Bước của hôm nay: ' + (x.b ? x.b.ten : 'ôn nhanh 3 phút') + '.' },
+  { title: () => '💪 Em làm được mà', body: (x) => 'Chuỗi ' + x.n + ' ngày là công sức của em — 3 phút tối nay để giữ tiếp nhé.' },
+  { title: () => '🌙 Trước khi ngủ', body: (x) => 'Ôn 5 từ để ngày thứ ' + (x.n + 1) + ' trọn vẹn nhé.' },
+];
+// ✉️ Email "Hi Hán nhớ em" (em nghi 7–30 ngay). x: { b }
+const MAIL = [
+  { tieuDe: 'Hi Hán nhớ em — học tiếp 5 phút nhé', dong1: (x) => (x.b ? x.b.ten + ' vẫn đang chờ em.' : 'Bài học của em vẫn đang chờ.'), dong2: () => 'Chỉ cần 5 phút mỗi ngày là từ vựng không bị quên — em mở lại một phần nhỏ thôi nhé!' },
+  { tieuDe: '你好！Hi Hán gửi em lời chào', dong1: () => 'Lâu rồi không gặp, Hi Hán vẫn giữ nguyên tiến độ của em.', dong2: () => 'Khi rảnh, em mở lại một phần nhỏ — vài phút thôi là nhớ lại ngay.' },
+  { tieuDe: 'Một bước nhỏ để quay lại tiếng Trung', dong1: (x) => (x.b ? 'Bước tiếp theo của em: ' + x.b.ten + '.' : 'Bước tiếp theo của em đã sẵn sàng.'), dong2: () => 'Không cần học nhiều — 1 bước nhỏ hôm nay là đủ.' },
+  { tieuDe: 'Ôn 5 phút cùng Hi Hán nhé', dong1: () => 'Từ cũ quay lại nhanh lắm nếu mình ôn một chút.', dong2: () => 'Một lượt ôn 3–5 phút là em đã bắt đầu lại rồi.' },
+  { tieuDe: 'Bài học của em vẫn ở đây', dong1: (x) => (x.b ? x.b.ten : 'Bài của em') + ' vẫn ở đúng chỗ em dừng lại.', dong2: () => 'Mở lại và làm tiếp 1 phần thôi nhé.' },
+  { tieuDe: '好久不见 — lâu rồi không gặp em', dong1: () => 'Hi Hán mong được học cùng em tiếp.', dong2: () => 'Mỗi ngày một chút, tiếng Trung sẽ tiến bộ dần.' },
+  { tieuDe: 'Mỗi lần quay lại đều đáng khen', dong1: () => 'Bắt đầu lại lúc nào cũng được — hôm nay cũng là một ngày đẹp để học.', dong2: (x) => (x.b ? 'Gợi ý: học tiếp ' + x.b.ten + ', một phần ngắn thôi.' : 'Gợi ý: một lượt ôn từ ngắn, 3 phút thôi.') },
+  { tieuDe: 'Một tách trà và vài từ tiếng Trung?', dong1: () => 'Pha một tách trà rồi ôn vài từ cùng Hi Hán nhé.', dong2: () => 'Nhẹ nhàng thôi, 5 phút là đủ.' },
+  { tieuDe: 'Hi Hán giữ chỗ cho em', dong1: () => 'Tiến độ, sổ từ và bài đang học của em vẫn được lưu đầy đủ.', dong2: () => 'Em vào là học tiếp được ngay.' },
+  { tieuDe: 'Học lại tiếng Trung — dễ hơn em nghĩ', dong1: () => 'Chỉ cần mở lại một bài quen thuộc.', dong2: () => 'Một bước nhỏ hôm nay, mai sẽ dễ hơn nữa. 加油！' },
+  { tieuDe: 'Từ vựng của em đang chờ được ôn', dong1: () => 'Vài từ em từng học đã đến lúc ôn lại — ôn bây giờ là nhớ lâu hơn.', dong2: () => 'Một lượt ôn ngắn thôi, 3 phút là xong.' },
+  { tieuDe: 'Chào em, học cùng Hi Hán một chút nhé', dong1: (x) => (x.b ? 'Hôm nay thử mở lại ' + x.b.ten + ' xem sao.' : 'Hôm nay thử mở lại bài em đang học xem sao.'), dong2: () => 'Học ít mà đều quan trọng hơn học nhiều một lần. 慢慢来！' },
 ];
 
 // "Ten may" ngan gon tu User-Agent (khong luu ca chuoi)
@@ -108,6 +163,20 @@ module.exports = function (app, o) {
     if (!o.USE_DB) { const all = o.readJsonFile(KV_FILE) || {}; all[k] = v; o.writeJsonFile(KV_FILE, all); return; }
     await o.db().query('INSERT INTO cai_dat_web (k, data, updated_ms) VALUES (?,?,?) ON DUPLICATE KEY UPDATE data=VALUES(data), updated_ms=VALUES(updated_ms)',
       [k, JSON.stringify(v), Date.now()]);
+  }
+  // Mau loi nhac xoay vong: chon ngau nhien 1 mau KHONG nam trong NHO_MAU mau gan nhat em da nhan (cung loai),
+  // ghi lai truoc khi gui. Luu cai_dat_web 'mau:<uid>' = { nhac: [chi so...], chuoi: [...], quay: [...], mail: [...] }
+  async function chonMau(uid, loai, soMau) {
+    const k = 'mau:' + uid;
+    const da = (await docKv(k)) || {};
+    const gan = Array.isArray(da[loai]) ? da[loai].filter((i) => Number.isInteger(i) && i >= 0 && i < soMau) : [];
+    const tranh = gan.slice(-Math.min(NHO_MAU, soMau - 1));
+    const con = [];
+    for (let i = 0; i < soMau; i++) if (tranh.indexOf(i) < 0) con.push(i);
+    const chon = con.length ? con[Math.floor(Math.random() * con.length)] : 0;
+    da[loai] = gan.concat([chon]).slice(-NHO_MAU);
+    await ghiKv(k, da);
+    return chon;
   }
   function chuanCfg(c) {
     c = c || {};
@@ -260,6 +329,12 @@ module.exports = function (app, o) {
     await o.db().query('INSERT INTO push_khoa (user_id, khoa, created_ms) VALUES (?,?,?) ON DUPLICATE KEY UPDATE created_ms = VALUES(created_ms)', [uid, khoa, bayGio()]);
   }
 
+  // Khoa da co chua (chi doc, khong ghi)
+  async function coKhoa(uid, khoa) {
+    if (!o.USE_DB) return !!docFile().khoa[uid + '|' + khoa];
+    const [r] = await o.db().query('SELECT 1 FROM push_khoa WHERE user_id = ? AND khoa = ? LIMIT 1', [uid, khoa]);
+    return r.length > 0;
+  }
   // Khoa chong gui lap: true neu khoa nay MOI (chua tung gui cho em nay)
   async function giuKhoa(uid, khoa) {
     if (!o.USE_DB) {
@@ -348,12 +423,27 @@ module.exports = function (app, o) {
     const now = bayGio(), day = homNay();
     const payload = { title: msg.title, body: msg.body, tag: msg.tag, url: msg.url, ttl: msg.ttl };
     if (gioYen(now)) {
-      if (msg.loai === 'nhac' || msg.loai === 'quay' || choId) return 'yen';
+      if (msg.loai === 'nhac' || msg.loai === 'quay' || msg.loai === 'chuoi' || choId) return 'yen';
       if (msg.gom) await boChoGom(uid, msg.gom);
       await themLog({ uid, loai: msg.loai, gom: msg.gom || null, day, tt: 'cho', tao: now, payload });
       return 'hoan';
     }
-    if (msg.loai !== 'tu' && (await demGuiNgay(uid, day)) >= MAX_NGAY) {
+    const daGui = msg.loai === 'tu' ? 0 : await demGuiNgay(uid, day);
+    const coTheHoan = msg.loai === 'bai' || msg.loai === 'cham';
+    // Tin bai moi / da cham bi hoan HOM NAY (de danh luot cho tin giu chuoi) ma het luot: doi sang sang mai, khong bo
+    if (daGui >= MAX_NGAY && choId && coTheHoan && msg.taoCho && o.vnDayKey(msg.taoCho) === day) return 'yen';
+    if (daGui >= MAX_NGAY) {
+      if (choId) await suaLog(choId, { tt: 'bo', day }); else await themLog({ uid, loai: msg.loai, gom: msg.gom || null, day, tt: 'bo', tao: now });
+      return 'gioi-han';
+    }
+    // Danh 1 trong 3 luot cho tin 🔥 giu chuoi buoi toi: tin thu 3 cua em dang can giu chuoi -> bai moi / da cham hoan sang sang mai
+    if (daGui === MAX_NGAY - 1 && msg.loai !== 'chuoi' && msg.loai !== 'tu' && (await canDanhCho(uid, day))) {
+      if (coTheHoan) {
+        if (choId) return 'yen';
+        if (msg.gom) await boChoGom(uid, msg.gom);
+        await themLog({ uid, loai: msg.loai, gom: msg.gom || null, day, tt: 'cho', tao: now, payload });
+        return 'hoan';
+      }
       if (choId) await suaLog(choId, { tt: 'bo', day }); else await themLog({ uid, loai: msg.loai, gom: msg.gom || null, day, tt: 'bo', tao: now });
       return 'gioi-han';
     }
@@ -370,7 +460,7 @@ module.exports = function (app, o) {
     let n = 0;
     for (const r of await dsCho()) {
       if (!r.payload || bayGio() - r.tao > HOAN_MAX_MS) { await suaLog(r.id, { tt: 'bo', day: homNay() }); continue; }
-      const kq = await guiChoEm(r.uid, Object.assign({ loai: r.loai, gom: r.gom }, r.payload), r.id);
+      const kq = await guiChoEm(r.uid, Object.assign({ loai: r.loai, gom: r.gom, taoCho: r.tao }, r.payload), r.id);
       if (kq === 'gui') n++;
     }
     return n;
@@ -448,9 +538,8 @@ module.exports = function (app, o) {
     const da = await docKv('push-nhac');
     if (!epChay && da && da.ngay === day) return null;
     await ghiKv('push-nhac', { ngay: day, luc: bayGio() }); // ghi truoc khi gui: khoi dong lai giua chung khong gui lai (khoa 'nhac:<ngay>' chan them 1 lop)
-    const t = NHAC[Math.floor(Date.parse(day + 'T00:00:00Z') / 864e5) % NHAC.length];
     const coMay = await nguoiCoMay();
-    const kq = { gui: 0, quay: 0, daHoc: 0, khac: 0 };
+    const kq = { gui: 0, quay: 0, daHoc: 0, chuoi: 0, khac: 0 };
     for (const uid of Object.keys(coMay)) {
       if (!(await duocGui(uid, 'nhac'))) { kq.khac++; continue; }
       if (daHoc(await o.loadStar(uid), day)) { kq.daHoc++; continue; }
@@ -464,15 +553,72 @@ module.exports = function (app, o) {
           const moc = MOC_NGHI.filter((m) => m <= nghi).pop();
           if (!(await giuKhoa(uid, 'quay:' + cuoi + ':' + moc))) { kq.khac++; continue; }
           const b = await baiGanNhat(uid);
-          const t = QUAY[moc];
-          const r = await guiChoEm(uid, { loai: 'quay', title: t.title, body: t.body(nghi, b), tag: 'quay-lai', url: b ? b.link : '/#hom-nay', ttl: 6 * 3600 });
+          const t = QUAY[await chonMau(uid, 'quay', QUAY.length)];
+          const r = await guiChoEm(uid, { loai: 'quay', title: t.title, body: t.body({ nghi, b }), tag: 'quay-lai', url: b ? b.link : '/#hom-nay', ttl: 6 * 3600 });
           if (r === 'gui') kq.quay++; else kq.khac++;
           continue;
         }
       }
+      // Em dang can giu chuoi tu 3 ngay: de danh cho tin 🔥 giu chuoi (GIO_CHUOI) — 1 tin buoi toi thay vi 2
+      if (cfg.chuoi && (await duocGui(uid, 'chuoi')) && (await chuoiCanGiu(uid, day))) { kq.chuoi++; continue; }
       if (!(await giuKhoa(uid, 'nhac:' + day))) { kq.khac++; continue; }
-      const r = await guiChoEm(uid, { loai: 'nhac', title: t.title, body: t.body, tag: 'nhac-hoc', url: '/#hom-nay', ttl: 2 * 3600 });
+      const b = await baiGanNhat(uid);
+      const t = NHAC[await chonMau(uid, 'nhac', NHAC.length)];
+      const r = await guiChoEm(uid, { loai: 'nhac', title: t.title, body: t.body({ b }), tag: 'nhac-hoc', url: b ? b.link : '/#hom-nay', ttl: 2 * 3600 });
       if (r === 'gui') kq.gui++; else kq.khac++;
+    }
+    return kq;
+  }
+
+  /* ═════════════════ 🔥 nhac giu chuoi buoi toi ═════════════════ */
+  // So ngay chuoi em dang giu (>= CHUOI_TU) neu hom qua chuoi con giu (ngay hoc / the giu chuoi / da sua) ma hom nay
+  // chua hoc. 0 = khong can nhac giu chuoi. streak = so client tinh (ca ngay nghi phep + the giu chuoi) luc dong bo gan nhat.
+  async function chuoiCanGiu(uid, day) {
+    let sc = null;
+    try { sc = await o.loadScoreOf(uid); } catch (e) { return 0; }
+    const n = Math.round(Number(sc && sc.streak) || 0);
+    if (n < CHUOI_TU) return 0;
+    const ngay = new Set(((sc && sc.studyDays) || []).filter((d) => typeof d === 'string'));
+    if (ngay.has(day)) return 0;
+    const homQua = congNgay(day, -1);
+    let giuHomQua = ngay.has(homQua);
+    if (!giuHomQua && o.chuoiGiu) {
+      try { const g = await o.chuoiGiu.cua(uid); giuHomQua = (g.dung || []).indexOf(homQua) >= 0 || (g.sua || []).indexOf(homQua) >= 0; } catch (e) { /* bo qua */ }
+    }
+    if (!giuHomQua) return 0;
+    try { if (daHoc(await o.loadStar(uid), day)) return 0; } catch (e) { /* bo qua */ }
+    return n;
+  }
+  // Gio gui nhac giu chuoi: 20:45, hoac gio nhac toi neu co dat muon hon (toi da 21:15)
+  const gioChuoi = () => { const g = GIO_RE.exec(cfg.gioNhac); return Math.max(GIO_CHUOI, g ? Number(g[1]) * 60 + Number(g[2]) : 0); };
+  // Con phai danh 1 luot cho tin giu chuoi hom nay khong (chua gui, chua toi gio yen lang, em dang can giu chuoi)
+  async function canDanhCho(uid, day) {
+    if (!cfg.chuoi || phutVN() >= YEN_TU) return false;
+    if (await coKhoa(uid, 'chuoi:' + day)) return false;
+    if (!(await duocGui(uid, 'chuoi'))) return false;
+    return (await chuoiCanGiu(uid, day)) > 0;
+  }
+  async function nhacGiuChuoi(epChay) {
+    if (!bat() || !cfg.chuoi) return null;
+    const day = homNay();
+    if (!epChay && (phutVN() < gioChuoi() || gioYen())) return null;
+    const da = await docKv('push-chuoi');
+    if (!epChay && da && da.ngay === day) return null;
+    await ghiKv('push-chuoi', { ngay: day, luc: bayGio() }); // ghi truoc: khoi dong lai giua chung khong chay lai
+    const kq = { gui: 0, khongCan: 0, khac: 0 };
+    for (const uid of Object.keys(await nguoiCoMay())) {
+      try {
+        if (!(await duocGui(uid, 'chuoi'))) { kq.khac++; continue; }
+        const n = await chuoiCanGiu(uid, day);
+        if (!n) { kq.khongCan++; continue; }
+        if (!(await giuKhoa(uid, 'chuoi:' + day))) { kq.khac++; continue; }
+        const x = { n, b: await baiGanNhat(uid) };
+        const t = CHUOI[await chonMau(uid, 'chuoi', CHUOI.length)];
+        // het han truoc gio yen lang: may bat lai mang luc 23:00 thi khong hien tin nua
+        const ttl = Math.max(300, (YEN_TU - phutVN()) * 60);
+        const r = await guiChoEm(uid, { loai: 'chuoi', title: t.title(x), body: t.body(x), tag: 'giu-chuoi', url: x.b ? x.b.link : '/#hom-nay', ttl });
+        if (r === 'gui') kq.gui++; else kq.khac++;
+      } catch (e) { kq.khac++; console.error('Thong bao: nhac giu chuoi loi —', e.message); }
     }
     return kq;
   }
@@ -723,12 +869,14 @@ module.exports = function (app, o) {
   }
   const kyTat = (bm, uid) => crypto.createHmac('sha256', bm).update('tat:' + uid).digest('hex').slice(0, 32);
   const coDichVuMail = () => !!(o.guiEmail && o.coEmail && o.coEmail() && o.dsTaiKhoanEmail);
-  function noiDungMail(ten, nghi, b, linkTat) {
+  // mau: 1 phan tu cua MAIL (xoay vong theo em — chonMau 'mail')
+  function noiDungMail(ten, nghi, b, linkTat, mau) {
     const goc = webGoc();
     const hoc = goc + (b ? b.link : '/');
     const chao = ten ? 'Chào ' + ten + ',' : 'Chào em,';
-    const dong1 = 'Đã ' + nghi + ' ngày em chưa ghé Hi Hán. ' + (b ? b.ten + ' vẫn đang chờ em.' : 'Bài học của em vẫn đang chờ.');
-    const dong2 = 'Chỉ cần 5 phút mỗi ngày là từ vựng không bị quên — em mở lại một phần nhỏ thôi nhé!';
+    const m = mau || MAIL[0];
+    const dong1 = m.dong1({ b, nghi });
+    const dong2 = m.dong2({ b, nghi });
     const nut = b ? 'Học tiếp ' + b.ten : 'Vào học 5 phút';
     const html = '<div style="background:#f7f1e8;padding:24px 12px;font-family:Arial,Helvetica,sans-serif;color:#3a2e2a">' +
       '<div style="max-width:480px;margin:0 auto;background:#fffdf9;border:1px solid #ead9c2;border-radius:16px;padding:28px 24px">' +
@@ -741,7 +889,7 @@ module.exports = function (app, o) {
       '<p style="max-width:480px;margin:14px auto 0;font-size:12px;line-height:1.5;color:#7a6a60;text-align:center">Em nhận email này vì đã có tài khoản ở Hi Hán. ' +
       '<a href="' + escH(linkTat) + '" style="color:#7a6a60">Không muốn nhận thư nhắc học nữa?</a></p></div>';
     const text = chao + '\n\n' + dong1 + '\n' + dong2 + '\n\n' + nut + ': ' + hoc + '\n\nKhông muốn nhận thư nhắc học nữa: ' + linkTat;
-    return { tieuDe: 'Hi Hán nhớ em — học tiếp 5 phút nhé', html, text };
+    return { tieuDe: m.tieuDe, html, text };
   }
   async function emailQuay(epChay) {
     if (!cfg.mail || !coDichVuMail()) return null;
@@ -763,7 +911,8 @@ module.exports = function (app, o) {
         if (nghi < MAIL_TU || nghi > MAIL_DEN) continue;
         kq.nghi++;
         if (!(await giuKhoa(u.id, 'mail:' + cuoi))) continue;
-        const nd = noiDungMail(cat(u.name, 40), nghi, await baiGanNhat(u.id), webGoc() + '/email/tat?u=' + encodeURIComponent(u.id) + '&k=' + kyTat(bm, u.id));
+        const mau = MAIL[await chonMau(u.id, 'mail', MAIL.length)];
+        const nd = noiDungMail(cat(u.name, 40), nghi, await baiGanNhat(u.id), webGoc() + '/email/tat?u=' + encodeURIComponent(u.id) + '&k=' + kyTat(bm, u.id), mau);
         await o.guiEmail(u.email, u.name, nd.tieuDe, nd.html, nd.text);
         kq.gui++;
       } catch (e) { kq.loi++; console.error('Email nhac quay lai loi —', cat(e.message, 160)); }
@@ -815,6 +964,7 @@ module.exports = function (app, o) {
       if (!bat()) return;
       await guiHangCho();
       await nhacToi();
+      await nhacGiuChuoi();
       await tuMoiNgay();
       await tongKetTuan();
       if (ngayDon !== homNay()) { ngayDon = homNay(); await donCu(); }
@@ -902,7 +1052,7 @@ module.exports = function (app, o) {
       const [r] = await o.db().query('SELECT day, loai, tt, COUNT(*) AS n FROM push_log WHERE day >= ? GROUP BY day, loai, tt', [tu7]);
       rows = r.map((x) => ({ day: String(x.day), loai: x.loai, tt: x.tt, n: Number(x.n) }));
     }
-    const gui = { homNay: 0, bayNgay: 0, loi7: 0, bo7: 0, cho: 0, theoLoai: { bai: 0, cham: 0, nhac: 0, tu: 0, quay: 0, tuan: 0 } };
+    const gui = { homNay: 0, bayNgay: 0, loi7: 0, bo7: 0, cho: 0, theoLoai: { bai: 0, cham: 0, nhac: 0, tu: 0, quay: 0, tuan: 0, chuoi: 0 } };
     rows.forEach((r) => {
       if (r.tt === 'gui') { gui.bayNgay += r.n; if (r.day === hn) gui.homNay += r.n; if (gui.theoLoai[r.loai] != null) gui.theoLoai[r.loai] += r.n; }
       else if (r.tt === 'loi') gui.loi7 += r.n;
@@ -915,13 +1065,14 @@ module.exports = function (app, o) {
     const nhac = await docKv('push-nhac');
     const tuKv = await docKv('push-tu');
     const tuanKv = await docKv('push-tuan');
+    const chuoiKv = await docKv('push-chuoi');
     const mailKv = await docKv('mail-quay');
     const mailTat = (await docKv('mail-tat')) || {};
     return {
       bat: bat(), coThuVien: !!webpush, cfg, lops, gui, mayLoi,
       hsBat: Object.keys(coMay).length, soMay: Object.values(coMay).reduce((a, b) => a + b, 0),
       tuHomNay: await soLieuTu(), nhacGanNhat: nhac && nhac.ngay ? nhac.ngay : '', tuGanNhat: tuKv && tuKv.ngay ? tuKv.ngay : '',
-      tuanGanNhat: tuanKv && tuanKv.tuan ? tuanKv.tuan : '',
+      tuanGanNhat: tuanKv && tuanKv.tuan ? tuanKv.tuan : '', chuoiGanNhat: chuoiKv && chuoiKv.ngay ? chuoiKv.ngay : '', gioChuoi: gioChuoi(),
       mail: { coDichVu: coDichVuMail(), ganNhat: mailKv || null, soTat: Object.keys(mailTat).length, maxNgay: MAIL_MAX_NGAY },
       maxNgay: MAX_NGAY, gioYen: '21:30–06:30',
     };
@@ -1011,7 +1162,7 @@ module.exports = function (app, o) {
     res.json({ ok: true, lop: lop.name, hs: ids.length, hsNhan, may, mayOk: ok });
   }));
 
-  const api = { initTable: chuanBi, baiMoi, daCham, coTraLoi, moiPhut, nhacToi, tuMoiNgay, tongKetTuan, emailQuay, ngayHocCuoi, chonTu, guiHangCho, gioYen, daHoc, _cfg: () => cfg };
+  const api = { initTable: chuanBi, baiMoi, daCham, coTraLoi, moiPhut, nhacToi, nhacGiuChuoi, chuoiCanGiu, chonMau, tuMoiNgay, tongKetTuan, emailQuay, ngayHocCuoi, chonTu, guiHangCho, gioYen, daHoc, _cfg: () => cfg };
   o.thongBao = api; // khoa-hoc.js / server.js goi qua HOC_THEM_DEPS.thongBao
   return api;
 };

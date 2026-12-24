@@ -191,6 +191,9 @@
   .tn-ct-bong { width: 72px; height: 72px; }
 }
 @media (max-width: 520px) {
+  /* dien thoai (2026-12-24): khay do ngay duoi cay, cay thap hon chut -> chon do + treo khong phai cuon len xuong */
+  .tn-ct { grid-template-areas: "canh" "khay" "loi" "nut"; gap: 8px; }
+  .tn-ct-canh { --ct-h: min(clamp(220px, 38vh, 440px), calc((100vw - 60px) * 1.09)); }
   .tn-ct-tu-ds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tn-ct-bang { padding: 10px; }
   .tn-ct-bang-tit small { display: block; margin-left: 0; }

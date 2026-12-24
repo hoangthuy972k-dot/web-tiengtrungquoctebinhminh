@@ -72,6 +72,9 @@
         var r = sk.san.getBoundingClientRect();
         W = Math.max(280, r.width || 360);
         H = Math.max(340, Math.min(W * 1.25, (window.innerHeight || 700) * 0.64));
+        // dien thoai: duong chay + 2 nut ◀ ▶ phai nam gon trong man hinh, khong phai cuon (2026-12-24)
+        var conLai = (window.innerHeight || 700) - r.top - sk.duoi.offsetHeight - 26;
+        if (window.innerWidth <= 640 && conLai > 0) H = Math.max(260, Math.min(H, conLai));
         dpr = Math.min(2, window.devicePixelRatio || 1);
         cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
         cv.style.width = W + 'px'; cv.style.height = H + 'px';
@@ -132,11 +135,22 @@
           hang.appendChild(b);
         });
         if (de) de.appendChild(hang);
+        giuDauBai();
         var nl = sk.goc.querySelector('[data-cd-nghe]');
         if (nl) nl.addEventListener('click', function () { T.doc(q.tu.zh); });
         // xu vang giua cac bien: 1 hang 4 dong xu o 1 lan ngau nhien
         var lx = Math.floor(Math.random() * 3);
         for (var i = 0; i < 4; i++) st.xu.push({ lan: lx, z: ZXA + 14 + i * 4, an: false });
+      }
+      // dien thoai: de bai cao len (nghia dai 3 dong) thi giu chieu cao do cho cac cau sau va thu nho duong chay -> khong nhay, khong phai cuon
+      var dauCao = 0;
+      function giuDauBai() {
+        if (window.innerWidth > 640) return;
+        var top = sk.goc.querySelector('.tn-top');
+        if (!top || top.offsetHeight <= dauCao) return;
+        dauCao = top.offsetHeight;
+        top.style.minHeight = dauCao + 'px';
+        doKich();
       }
       function doiLan(d) {
         if (!choi || st.xong) return;

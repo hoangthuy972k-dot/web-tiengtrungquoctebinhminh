@@ -24,6 +24,8 @@
 }
 .sg-nhan.is-hien { display: inline-flex; }
 .sg-nhan b { color: #ffcf3d; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+/* dien thoai: nhan khong de len dap an suot van (sao-game.js them is-lang sau 3 giay) */
+@media (max-width: 640px) { .sg-nhan { transition: opacity .4s ease; } .sg-nhan.is-lang { opacity: 0; } }
 .sg-nhan.is-khach { background: rgba(60, 40, 90, .9); }
 .sg-sao { font-size: 1.2rem; }
 .sg-nhan.is-nay .sg-sao { display: inline-block; animation: sg-nay .5s cubic-bezier(.2, 1.6, .4, 1); }

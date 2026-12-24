@@ -75,8 +75,8 @@
   .by.is-mot .by-bar, .dt.is-mot .dt-bar { padding: 6px 8px; gap: 6px; flex-wrap: nowrap; }
   .by.is-mot .by-title, .dt.is-mot .dt-title { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .by.is-mot .by-bar-gap, .dt.is-mot .dt-bar-gap { display: none; }
-  .by.is-mot .by-bar .by-btn, .dt.is-mot .dt-bar .dt-btn { min-height: 38px; padding: 4px 10px; font-size: .88rem; }
-  .by.is-mot .by-ic, .dt.is-mot .dt-ic { min-width: 38px; padding: 4px; }
+  .by.is-mot .by-bar .by-btn, .dt.is-mot .dt-bar .dt-btn { min-height: 44px; padding: 4px 10px; font-size: .88rem; } /* vung cham toi thieu 44px */
+  .by.is-mot .by-ic, .dt.is-mot .dt-ic { min-width: 44px; padding: 4px; }
   .by.is-mot .by-the, .dt.is-mot .dt-the { width: calc(100% - 20px); margin: 12px auto; padding: 16px 14px; border-radius: 20px; }
   .by.is-mot .by-the h2, .dt.is-mot .dt-the h2 { font-size: 1.5rem; }
   .by.is-mot .by-logo, .dt.is-mot .dt-logo { width: 72px; }
@@ -97,7 +97,7 @@
   .by.is-mot .by-khay { gap: 6px; padding: 8px 10px; border-radius: 18px; min-height: 64px; }
   .by.is-mot .by-khay-tu { flex-basis: 100%; font-size: 1.45rem; }
   .by.is-mot .by-khay-nut { width: 100%; justify-content: space-between; gap: 5px; }
-  .by.is-mot .by-khay-nut .by-btn-sang { min-height: 40px; padding: 4px 9px; font-size: .86rem; flex: 1 1 auto; }
+  .by.is-mot .by-khay-nut .by-btn-sang { min-height: 44px; padding: 4px 9px; font-size: .86rem; flex: 1 1 auto; }
   .by.is-mot .by-con { font-size: .85rem; flex: 1 0 100%; text-align: center; margin: 0; }
   .by.is-mot .by-con:empty { display: none; }
   .by.is-mot .by-kq-diem { font-size: 3.2rem; }
@@ -124,8 +124,8 @@
   .dt.is-mot .dt-toa { touch-action: pan-y; }
   .dt.is-mot .dt-bai { flex: 0 0 auto; min-height: 120px; }
   .dt.is-mot .dt-bai-dau { padding: 6px 8px; gap: 6px; }
-  .dt.is-mot .dt-bai-dau .dt-btn-sang { min-height: 40px; padding: 4px 10px; font-size: .88rem; }
-  .dt.is-mot .dt-go-sm { min-height: 42px; padding: 6px 14px; font-size: .95rem; }
+  .dt.is-mot .dt-bai-dau .dt-btn-sang { min-height: 44px; padding: 4px 10px; font-size: .88rem; }
+  .dt.is-mot .dt-go-sm { min-height: 44px; padding: 6px 14px; font-size: .95rem; }
   .dt.is-mot .dt-bai-toa { gap: 18px 10px; padding: 14px 8px 10px; overflow: visible; }
   /* .dt-choi cuon duoc nen bang loi gan vao man hinh, khong troi theo noi dung */
   .dt.is-mot .dt-sai { position: fixed; width: calc(100% - 16px); bottom: 8px; max-height: 60%; padding: 10px 12px; }
@@ -163,3 +163,7 @@
 .ch-keo-day b { position: absolute; bottom: -6px; font-size: .8rem; font-weight: 800; color: #5b4632; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ch-keo-day b.l { left: 0; }
 .ch-keo-day b.r { right: 0; }
+.tc-sao { justify-content: center; }
+.by.is-mot .by-ds-doc, .dt.is-mot .dt-giai-doc { min-width: 44px; min-height: 44px; }
+.tc-dong.tc-on a { color: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.by.is-mot .by-btn, .dt.is-mot .dt-btn { min-height: 44px; } /* dien thoai: moi nut du 44px */

@@ -19,8 +19,10 @@
   document.addEventListener('pointerdown', function (e) { S.x = e.clientX; S.y = e.clientY; }, true);
 
   /* ---------------- hieu ung ---------------- */
-  var nhan = null;
+  var nhan = null, henLang = 0;
   function veNhan() {
+    // dien thoai: nhan nam de len dap an phia duoi -> hien 3 giay roi mo di (css .is-lang), cau sau lai hien
+    clearTimeout(henLang);
     if (!nhan) {
       nhan = document.createElement('div');
       nhan.className = 'sg-nhan';
@@ -39,7 +41,8 @@
       nhan.classList.remove('is-khach');
     }
     nhan.classList.add('is-hien');
-    nhan.classList.remove('is-nay');
+    nhan.classList.remove('is-nay', 'is-lang');
+    henLang = setTimeout(function () { if (nhan) nhan.classList.add('is-lang'); }, 3000);
     void nhan.offsetWidth;
     nhan.classList.add('is-nay');
   }

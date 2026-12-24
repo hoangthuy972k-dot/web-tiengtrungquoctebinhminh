@@ -130,7 +130,9 @@
       function henMayKeo() {
         clearTimeout(henMay);
         if (!dang || st.xong) return;
-        chayThanh(st.nhip);
+        // em vua sai 2 cau lien (T.deHon): May keo cham lai 40% cho em kip go lai
+        var nhip = T.deHon() ? Math.round(st.nhip * 1.4) : st.nhip;
+        chayThanh(nhip);
         henMay = setTimeout(function () {
           if (!dang || st.xong) return;
           T.keu(200, 0.18, 'sawtooth');
@@ -140,7 +142,7 @@
           // Max nhanh dan, nhung khong nhanh hon 60% nhip ban dau
           st.nhip = Math.max(MUC[chon].giay * 600, st.nhip * 0.94);
           henMayKeo();
-        }, st.nhip);
+        }, nhip);
       }
       function keo(huong) {
         if (st.xong) return;

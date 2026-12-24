@@ -2,14 +2,19 @@
 // Diem = so ⭐ em kiem trong tuan (stars.week_stars — moi nguon sao: hoc bai, tro choi, nhiem vu…; tuan = vnWeekKey, thu Hai 00:00 gio VN).
 // 4 hang: Đồng 铜 → Bạc 银 → Vàng 金 → Ngọc 玉. Tai khoan moi o hang Đồng.
 //
-// CHIA NHOM (on dinh, khong doi trong tuan):
+// CHIA NHOM NHO (2026-12-24, y tuong giu chan so 7 — on dinh, khong doi trong tuan):
 //  - Chi em co >= 1 ⭐ trong tuan moi duoc xep nhom. Moi lan co yeu cau (trang /giai-dau, /api/giai-dau/toi, tin tong ket tuan)
-//    module quet bang sao (nho 30 giay); em nao co sao tuan nay ma chua co nhom thi xep vao nhom THEO THU TU co sao som hon
-//    (updatedMs tang dan, roi ma tai khoan) -> cung du lieu thi cung ket qua.
-//  - Nhom thuoc 1 hang, toi da NHOM_MAX = 20 em, gan nhan "trinh do" (so / trung / cao) theo cap em dang hoc (users.capHoc, khong co thi users.level).
-//    Xep vao: nhom cung hang + cung trinh do con cho (nhom tao som nhat) -> neu khong co: nhom cung hang con cho bat ky
-//    (nhom it nguoi nhat, roi tao som nhat) neu nhom do < 5 em (de nhom nho co ban dau, khong de 1 em ngoi 1 minh) -> khong thi tao nhom moi.
+//    module quet bang sao (nho 30 giay); em nao co sao tuan nay ma chua co nhom thi xep vao nhom. Cac em moi cua cung 1 lan quet
+//    xep theo thu tu co dinh (sao tuan truoc giam dan, roi ma tai khoan) -> cung du lieu thi cung ket qua.
+//  - "Muc hoat dong" cua em = so ⭐ TUAN TRUOC (da chot, khong doi trong tuan): MUC_SAO chia 5 muc (0 · 1–59 · 60–199 · 200–499 · 500+).
+//  - Nhom thuoc 1 hang, mang muc cua em tao nhom, 10–20 em (NHOM_MIN..NHOM_MAX). Xep vao nhom cung hang con cho:
+//    cung muc -> muc ke ben (lech 1) -> nhom chua du NHOM_MIN em (muc gan nhat) -> khong thi tao nhom moi.
+//    Cung muc / cung khoang cach: it nguoi hon truoc, roi nhom tao som hon.
+//    Nhom cu (truoc 2026-12-24) khong co muc (chi co td = trinh do) van giu nguyen, chi nhan them em khi chua du NHOM_MIN.
 //  - Da vao nhom thi o nhom do den het tuan (khong bi chuyen).
+//  - Them 2 bang tren trang (KHONG co bang xep hang toan thoi gian):
+//    "📈 Tiến bộ nhất tuần": em co sao ca tuan truoc, so sanh sao tuan nay voi CUNG KY tuan truoc (sao tuan truoc x so ngay da qua / 7).
+//    "Điểm đội lớp": em da noi ten trong danh sach lop (roster.userId) -> diem doi = trung binh ⭐ tuan nay cua cac ban da noi ten.
 //
 // CHOT TUAN (luoi + 1 lan): yeu cau dau tien sau thu Hai 00:00 chot moi tuan cu chua chot (theo thu tu), co khoa trong tien trinh.
 //  - Truoc khi chot: em co sao tuan do ma chua co nhom thi xep not (cung quy tac).
@@ -29,7 +34,10 @@ const path = require('path');
 const NGAY_MS = 864e5;
 const TUAN_MS = 7 * NGAY_MS;
 const NHOM_MAX = 20;
-const NHOM_NHO = 5;        // nhom it hon 5 em thi em moi (khac trinh do) van vao cho dong vui
+const NHOM_MIN = 10;       // nhom chua du 10 em thi nhan ca em khac muc hoat dong (muc gan nhat truoc)
+const MUC_SAO = [0, 1, 60, 200, 500]; // nguong ⭐ tuan truoc cua 5 muc hoat dong
+const MUC_TEN = ['Mới vào tuần', 'Nhẹ nhàng', 'Đều đặn', 'Chăm chỉ', 'Rất chăm'];
+const TIEN_BO_TOP = 10;
 const LEN_TOI_DA = 5, XUONG_TOI_DA = 5;
 const LEN_TOI_THIEU = 20;  // phai co it nhat 20 ⭐ trong tuan moi duoc len hang
 const GIU_TUAN = 10;
@@ -53,6 +61,12 @@ function trinhDo(cap) {
   if (!m) return 'so';
   const n = Number(m[1]);
   return n <= 2 ? 'so' : n <= 4 ? 'trung' : 'cao';
+}
+// Muc hoat dong theo so ⭐ tuan truoc (0..4)
+function mucCua(sao) {
+  let m = 0;
+  MUC_SAO.forEach((x, i) => { if (i > 0 && (sao || 0) >= x) m = i; });
+  return m;
 }
 const soLen = (n) => Math.min(LEN_TOI_DA, n >= NHOM_MAX ? LEN_TOI_DA : Math.ceil(n / 4));
 const soXuong = (n) => Math.min(XUONG_TOI_DA, n >= NHOM_MAX ? XUONG_TOI_DA : Math.floor(n / 4));
@@ -152,24 +166,23 @@ module.exports = function (app, o) {
     for (const g of rec.nhom) if (g.ds.indexOf(u) >= 0) return g;
     return null;
   }
-  async function trinhDoEm(u) {
-    try {
-      const x = o.findUserById ? await o.findUserById(u) : null;
-      return trinhDo(x && (x.capHoc || x.level));
-    } catch (e) { return 'so'; }
+  // So ⭐ tuan truoc lien ke cua em (bang sao, hoac ket qua giai dau da chot)
+  function saoTuanTruoc(u, s, w) {
+    const lw = o.vnWeekKey(dauTuanMs(w) - NGAY_MS);
+    const kq = S.hs[u] && S.hs[u].kq;
+    return Math.max(saoTuanCua(s, lw), kq && kq.w === lw ? kq.sao || 0 : 0);
   }
-  async function xepVao(rec, w, u) {
+  const khoangMuc = (g, muc) => (g.muc == null ? 9 : Math.abs(g.muc - muc));
+  function xepVao(rec, w, u, muc) {
     const t = tierCua(u);
-    const td = await trinhDoEm(u);
     const cungHang = rec.nhom.filter((g) => g.t === t && g.ds.length < NHOM_MAX);
-    let g = cungHang.find((x) => x.td === td) || null;
-    if (!g) {
-      const nho = cungHang.filter((x) => x.ds.length < NHOM_NHO).sort((a, b) => a.ds.length - b.ds.length || a.so - b.so);
-      g = nho[0] || null;
-    }
+    // 1) cung muc · 2) muc ke ben (lech 1) · 3) nhom chua du NHOM_MIN em, muc gan nhat · 4) nhom moi
+    const gan = (a, b) => khoangMuc(a, muc) - khoangMuc(b, muc) || a.ds.length - b.ds.length || a.so - b.so;
+    let g = cungHang.filter((x) => khoangMuc(x, muc) <= 1).sort(gan)[0] || null;
+    if (!g) g = cungHang.filter((x) => x.ds.length < NHOM_MIN).sort(gan)[0] || null;
     if (!g) {
       const so = rec.nhom.filter((x) => x.t === t).length + 1;
-      g = { id: w + '-' + HANG[t].k + '-' + so, t, td, so, ds: [], sao: {} };
+      g = { id: w + '-' + HANG[t].k + '-' + so, t, muc, so, ds: [], sao: {} };
       rec.nhom.push(g);
     }
     g.ds.push(u);
@@ -181,14 +194,19 @@ module.exports = function (app, o) {
     const rec = tuanRec(w);
     if (rec.chot) return false;
     let doi = false;
-    const coSao = all.map((s) => ({ s, n: saoTuanCua(s, w) })).filter((x) => x.n > 0)
-      .sort((a, b) => (a.s.updatedMs || 0) - (b.s.updatedMs || 0) || String(a.s.userId).localeCompare(String(b.s.userId)));
+    const coSao = all.map((s) => ({ s, n: saoTuanCua(s, w), truoc: saoTuanTruoc(s.userId, s, w) })).filter((x) => x.n > 0)
+      .sort((a, b) => b.truoc - a.truoc || String(a.s.userId).localeCompare(String(b.s.userId)));
     const daCo = {};
     rec.nhom.forEach((g) => g.ds.forEach((u) => { daCo[u] = g; }));
     for (const x of coSao) {
       const u = x.s.userId;
       let g = daCo[u];
-      if (!g) { g = await xepVao(rec, w, u); daCo[u] = g; doi = true; }
+      if (!g) {
+        g = xepVao(rec, w, u, mucCua(x.truoc));
+        g.truoc = g.truoc || {};
+        g.truoc[u] = x.truoc; // sao tuan truoc luc vao nhom (bang Tien bo nhat tuan)
+        daCo[u] = g; doi = true;
+      }
       if ((g.sao[u] || 0) < x.n) { g.sao[u] = x.n; doi = true; }
     }
     return doi;
@@ -284,24 +302,75 @@ module.exports = function (app, o) {
 
   /* ---------------- API ---------------- */
   const R = '/api/giai-dau';
-  const luat = { nhomMax: NHOM_MAX, lenToiDa: LEN_TOI_DA, xuongToiDa: XUONG_TOI_DA, lenToiThieu: LEN_TOI_THIEU, hang: HANG };
+  const luat = { nhomMin: NHOM_MIN, nhomMax: NHOM_MAX, mucSao: MUC_SAO, mucTen: MUC_TEN, lenToiDa: LEN_TOI_DA, xuongToiDa: XUONG_TOI_DA, lenToiThieu: LEN_TOI_THIEU, hang: HANG };
   // Cho trang tong Vui hoc
   app.get(R + '/toi', o.requireAuth, o.asyncRoute(async (req, res) => {
     const { w } = await hienTai();
     res.json(tomTatEm(req.user.id, w).out);
   }));
   // Trang /giai-dau
+  // 📈 Tien bo nhat tuan: moi em trong cac nhom tuan w co sao tuan truoc > 0.
+  // tang = sao tuan nay - sao CUNG KY tuan truoc (sao tuan truoc x so ngay da qua / 7, lam tron).
+  function bangTienBo(w, all, me, ten, tenMe) {
+    const rec = S.tuan[w];
+    if (!rec) return null;
+    const saoCua = {};
+    all.forEach((s) => { saoCua[s.userId] = s; });
+    const soNgay = Math.min(7, Math.max(1, Math.floor((bayGio() - dauTuanMs(w)) / NGAY_MS) + 1));
+    const ds = [];
+    rec.nhom.forEach((g) => g.ds.forEach((u) => {
+      const s = saoCua[u];
+      const truoc = g.truoc && g.truoc[u] != null ? g.truoc[u] : saoTuanTruoc(u, s, w);
+      if (!(truoc > 0)) return;
+      const nay = Math.max(g.sao[u] || 0, saoTuanCua(s, w));
+      const cungKy = Math.round((truoc * soNgay) / 7);
+      ds.push({ u, nay, cungKy, tang: nay - cungKy });
+    }));
+    ds.sort((a, b) => b.tang - a.tang || b.nay - a.nay || String(a.u).localeCompare(String(b.u)));
+    const dong = (x, i) => ({ hang: i + 1, ten: ten[x.u] || (x.u === me ? tenMe : '') || 'Bạn học', tang: x.tang, nay: x.nay, cungKy: x.cungKy, la: x.u === me });
+    const iMe = ds.findIndex((x) => x.u === me);
+    return {
+      soNgay,
+      rows: ds.filter((x) => x.tang > 0).slice(0, TIEN_BO_TOP).map(dong),
+      em: iMe >= 0 ? dong(ds[iMe], iMe) : null,
+    };
+  }
+  // Diem doi lop: chi em da noi ten trong danh sach lop (roster.userId). Diem doi = trung binh ⭐ tuan nay / ban da noi ten.
+  async function bangDoiLop(w, all, me) {
+    if (!o.loadClassState) return null;
+    const st = await o.loadClassState();
+    const roster = st.roster || [];
+    const cuaEm = roster.find((r) => r.userId === me);
+    if (!cuaEm) return null;
+    const saoCua = {};
+    all.forEach((s) => { saoCua[s.userId] = saoTuanCua(s, w); });
+    const lop = {};
+    roster.forEach((r) => {
+      if (!r.userId) return;
+      const l = lop[r.classId] || (lop[r.classId] = { so: 0, tong: 0, hoc: 0, em: 0 });
+      const n = saoCua[r.userId] || 0;
+      l.so++; l.tong += n; if (n > 0) l.hoc++;
+      if (r.userId === me) l.em = n;
+    });
+    const ds = (st.classes || []).filter((c) => lop[c.id] && (lop[c.id].so >= 2 || c.id === cuaEm.classId)).map((c) => {
+      const l = lop[c.id];
+      return { ten: c.name || 'Lớp', tb: Math.round(l.tong / l.so), tong: l.tong, so: l.so, hoc: l.hoc, la: c.id === cuaEm.classId, em: c.id === cuaEm.classId ? l.em : undefined };
+    }).sort((a, b) => b.tb - a.tb || b.hoc - a.hoc || a.ten.localeCompare(b.ten));
+    ds.forEach((x, i) => { x.hang = i + 1; });
+    return { ds };
+  }
+
   app.get(R, o.requireAuth, o.asyncRoute(async (req, res) => {
     const me = req.user.id;
-    const { w } = await hienTai();
+    const { w, all } = await hienTai();
     const { out, g, xep } = tomTatEm(me, w);
     const conGiay = Math.max(0, Math.round((dauTuanMs(w) + TUAN_MS - bayGio()) / 1000));
+    const ten = await o.loadUserNames();
     let nhom = null;
     if (g) {
-      const ten = await o.loadUserNames();
       const n = xep.length, nLen = soLen(n), nXuong = soXuong(n);
       nhom = {
-        so: g.so, trinhDo: g.td, soLen: g.t < TOP ? nLen : 0, soXuong: g.t > 0 ? nXuong : 0,
+        so: g.so, trinhDo: g.td, muc: g.muc == null ? null : g.muc, mucTen: g.muc == null ? '' : MUC_TEN[g.muc], soLen: g.t < TOP ? nLen : 0, soXuong: g.t > 0 ? nXuong : 0,
         rows: xep.map((u, i) => ({
           hang: i + 1,
           ten: ten[u] || (u === me ? req.user.name : '') || 'Bạn học',
@@ -311,7 +380,10 @@ module.exports = function (app, o) {
         })),
       };
     }
-    res.json(Object.assign({ tuan: w, nhanTuan: nhanTuan(w), conGiay, luat, nhom }, out));
+    const tienBo = bangTienBo(w, all, me, ten, req.user.name);
+    let doiLop = null;
+    try { doiLop = await bangDoiLop(w, all, me); } catch (e) { console.error('Giai dau: diem doi lop loi —', e.message); }
+    res.json(Object.assign({ tuan: w, nhanTuan: nhanTuan(w), conGiay, luat, nhom, tienBo, doiLop }, out));
   }));
 
   if (process.env.NT_THU === '1') {
@@ -330,3 +402,4 @@ module.exports = function (app, o) {
 };
 module.exports.HANG = HANG;
 module.exports.trinhDo = trinhDo;
+module.exports.mucCua = mucCua;

@@ -163,3 +163,9 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px soli
   .gd-so3 b { font-size: 1.15rem; }
   .gd-bac { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ─── tiến bộ nhất tuần · điểm đội lớp (2026-12-24) ─── */
+.gd-tb-phu { display: block; font-size: .76rem; font-weight: 600; color: var(--gd-phu); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gd-tang { color: var(--gd-xanh); }
+.gd-tb .gd-dong:nth-child(1) .gd-so { background: var(--gd-xanh-nhat); }
+.gd-doi .gd-dong:nth-child(1) .gd-so { background: var(--gd-vang); }

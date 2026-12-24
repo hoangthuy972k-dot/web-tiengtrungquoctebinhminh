@@ -26,6 +26,7 @@ const vm = require('vm');
 const crypto = require('crypto');
 const express = require('express');
 const deOn = require('./de-on');
+const mauNx = require('./mau-nhan-xet');
 
 const LOAI = ['bai-web', 'sbt-web', 'sbt-giay', 'chep-chu', 'anh', 'de-on'];
 const LOAI_ANH = { 'chep-chu': 1, anh: 1, 'sbt-giay': 1 };
@@ -39,6 +40,8 @@ const MAX_ANH_BYTES = 500 * 1024;  // 1 anh (may hoc sinh da thu nho ~250 KB)
 const MAX_ANH_NGAY = 80;           // anh / em / ngay (chong gui lien tuc)
 const GIU_ANH_NGAY = 60;           // xoa anh 60 ngay sau khi cham
 const MAX_BT = 10, MAX_BAI = 8, MAX_TU = 40;
+const MAX_NX = 1500;               // nhan xet cua co (2026-12-24: 500 -> 1500 de chen duoc nhan xet mau "vi sao – sua – vi du")
+const MAX_MAU_RIENG = 120;         // mau nhan xet co tu them / sua
 const NGAY_MS = 864e5;
 const NGAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 const URL_RE = /^\/lessons\/[a-z0-9-]+\.html$/;
@@ -298,6 +301,13 @@ module.exports = function (app, o) {
         'size INT NOT NULL, created_ms BIGINT NOT NULL, data LONGBLOB NOT NULL, INDEX idx_bai (item_id, user_id)' +
       ')'
     );
+    // Nhan xet dai hon (2026-12-24): cot comment VARCHAR(500) -> TEXT (chi doi 1 lan, xem kieu cot truoc)
+    try {
+      const [c] = await db.query("SELECT DATA_TYPE AS t FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'kh_nop' AND COLUMN_NAME = 'comment'");
+      if (c.length && String(c[0].t).toLowerCase() === 'varchar') await db.query('ALTER TABLE kh_nop MODIFY comment TEXT NULL');
+    } catch (e) { console.error('khoa-hoc: doi cot nhan xet loi —', e.message); }
+    // Mau nhan xet cua co (ngan hang nhan xet mau): 1 dong trong cai_dat_web
+    await db.query('CREATE TABLE IF NOT EXISTS cai_dat_web (k VARCHAR(80) PRIMARY KEY, data MEDIUMTEXT NOT NULL, updated_ms BIGINT NOT NULL)');
     // De on dang lam do (2026-12-18): tu luu theo tai khoan, nop xong thi xoa
     await db.query(
       'CREATE TABLE IF NOT EXISTS kh_nhap (' +
@@ -1001,7 +1011,7 @@ const ketQuaDe = (ds, tl, kq, them, cap) => Object.assign({ tl, ct: kq.ct, phan:
       if (req.body?.diem === '' || req.body?.diem == null || !Number.isFinite(diem) || diem < 0 || diem > 10) return res.status(400).json({ error: 'Điểm phải từ 0 đến 10.' });
       diem = Math.round(diem * 2) / 2;
     }
-    const nx = chuoi(req.body?.nx, 500);
+    const nx = chuoi(req.body?.nx, MAX_NX);
     if (lamLai && !nx) return res.status(400).json({ error: 'Ghi vài chữ để em biết cần làm lại phần nào nhé.' });
     const now = Date.now();
     const moi = n || { bt: btId, uid, buoi: f.buoi.id, lop: f.buoi.lop, nopLuc: 0, anhXoa: false, anh: [] };
@@ -1010,6 +1020,88 @@ const ketQuaDe = (ds, tl, kq, them, cap) => Object.assign({ tl, ct: kq.ct, phan:
     res.json({ ok: true, tt: moi.tt, diem, nx });
     // 🔔 bao em: bai da cham / co yeu cau lam lai (chi khi CO cham tay; may tu cham phieu thi khong bao)
     if (o.thongBao) o.thongBao.daCham(uid, { bt: btId, ten: tenBt(f.it), tt: moi.tt, diem, nx });
+  }));
+
+  /* ── 📚 Ngân hàng nhận xét mẫu (2026-12-24) ──
+     Mau goc: mau-nhan-xet.js. Co sua mau goc = ban rieng cung id (de len mau goc); co xoa mau goc = an (khoi phuc duoc);
+     co them mau = id 'r-<hex>'. Luu: { rieng: [{id, nhom, ten, nd, luc}], an: [id] } — MySQL cai_dat_web k='kh-mau-nx' / DATA_DIR/kh_mau_nx.json. */
+  const FILE_MAU = path.join(o.DATA_DIR, 'kh_mau_nx.json');
+  const NHOM_MAU = new Set(mauNx.NHOM.map((x) => x.k));
+  const ID_GOC = new Set(mauNx.MAU_GOC.map((x) => x.id));
+  const MAU_ID_RE = /^(r-[a-f0-9]{8,16}|[a-z]-[a-z0-9-]{2,24})$/;
+  let mauNho = null;
+  function chuanMau(x) {
+    x = x && typeof x === 'object' ? x : {};
+    const rieng = (Array.isArray(x.rieng) ? x.rieng : []).filter((m) => m && MAU_ID_RE.test(String(m.id || ''))).slice(0, MAX_MAU_RIENG + ID_GOC.size)
+      .map((m) => ({ id: String(m.id), nhom: NHOM_MAU.has(m.nhom) ? m.nhom : 'chung', ten: chuoi(m.ten, 80), nd: chuoi(m.nd, 600), luc: Number(m.luc) || 0 }))
+      .filter((m) => m.ten && m.nd);
+    const an = (Array.isArray(x.an) ? x.an : []).map(String).filter((id) => ID_GOC.has(id));
+    return { rieng, an: Array.from(new Set(an)) };
+  }
+  async function docMau() {
+    if (mauNho) return mauNho;
+    let x = null;
+    if (!o.USE_DB) x = o.readJsonFile(FILE_MAU);
+    else {
+      const [r] = await o.db().query('SELECT data FROM cai_dat_web WHERE k = ?', ['kh-mau-nx']);
+      try { x = r.length ? JSON.parse(r[0].data) : null; } catch (e) { x = null; }
+    }
+    mauNho = chuanMau(x);
+    return mauNho;
+  }
+  async function ghiMau(x) {
+    x = chuanMau(x);
+    if (!o.USE_DB) o.writeJsonFile(FILE_MAU, x);
+    else {
+      // chu Han / tieng Viet -> \uXXXX (giong lop-hoc.js: khong phu thuoc bang ma cua bang)
+      const s2 = JSON.stringify(x).replace(/[\u007f-\uffff]/g, (c) => '\\u' + ('000' + c.charCodeAt(0).toString(16)).slice(-4));
+      await o.db().query('INSERT INTO cai_dat_web (k, data, updated_ms) VALUES (?,?,?) ON DUPLICATE KEY UPDATE data = VALUES(data), updated_ms = VALUES(updated_ms)', ['kh-mau-nx', s2, Date.now()]);
+    }
+    mauNho = x;
+    return x;
+  }
+  function dsMau(x) {
+    const sua = {};
+    x.rieng.forEach((m) => { sua[m.id] = m; });
+    const an = new Set(x.an);
+    const goc = mauNx.MAU_GOC.filter((m) => !an.has(m.id)).map((m) => Object.assign({}, m, sua[m.id] ? { ten: sua[m.id].ten, nd: sua[m.id].nd, nhom: sua[m.id].nhom } : {}, { goc: true, daSua: !!sua[m.id] }));
+    const rieng = x.rieng.filter((m) => !ID_GOC.has(m.id)).sort((a, b) => b.luc - a.luc).map((m) => ({ id: m.id, nhom: m.nhom, ten: m.ten, nd: m.nd, goc: false, daSua: false }));
+    return { nhom: mauNx.NHOM, mau: rieng.concat(goc), soAn: x.an.length, toiDa: MAX_MAU_RIENG, maxNx: MAX_NX };
+  }
+  app.get('/api/admin/khoa-hoc/mau-nx', o.requireAdmin, o.asyncRoute(async (req, res) => {
+    res.json(dsMau(await docMau()));
+  }));
+  // Them / sua 1 mau: { id?, nhom, ten, nd }
+  app.post('/api/admin/khoa-hoc/mau-nx', o.requireAdmin, o.asyncRoute(async (req, res) => {
+    const b = req.body || {};
+    const ten = chuoi(b.ten, 80), nd = chuoi(b.nd, 600), nhom = NHOM_MAU.has(b.nhom) ? b.nhom : 'chung';
+    if (!ten || !nd) return res.status(400).json({ error: 'Cô ghi tên mẫu và nội dung nhận xét nhé.' });
+    const x = await docMau();
+    let id = String(b.id || '');
+    if (id && !MAU_ID_RE.test(id)) return res.status(400).json({ error: 'Mẫu không hợp lệ.' });
+    const rieng = x.rieng.filter((m) => m.id !== id);
+    if (!id) {
+      if (rieng.filter((m) => !ID_GOC.has(m.id)).length >= MAX_MAU_RIENG) return res.status(400).json({ error: 'Đã đủ ' + MAX_MAU_RIENG + ' mẫu riêng — cô xóa bớt mẫu ít dùng nhé.' });
+      id = 'r-' + maMoi(5);
+    } else if (!ID_GOC.has(id) && !x.rieng.some((m) => m.id === id)) return res.status(404).json({ error: 'Không tìm thấy mẫu này.' });
+    rieng.push({ id, nhom, ten, nd, luc: Date.now() });
+    res.json(Object.assign({ ok: true, id }, dsMau(await ghiMau({ rieng, an: x.an }))));
+  }));
+  // Xoa: mau rieng -> xoa han; mau goc da sua -> ve ban goc; mau goc -> an
+  app.delete('/api/admin/khoa-hoc/mau-nx/:id', o.requireAdmin, o.asyncRoute(async (req, res) => {
+    const id = String(req.params.id || '');
+    const x = await docMau();
+    const coSua = x.rieng.some((m) => m.id === id);
+    let rieng = x.rieng, an = x.an;
+    if (coSua) rieng = x.rieng.filter((m) => m.id !== id);
+    else if (ID_GOC.has(id)) an = x.an.concat([id]);
+    else return res.status(404).json({ error: 'Không tìm thấy mẫu này.' });
+    res.json(Object.assign({ ok: true, veGoc: coSua && ID_GOC.has(id) }, dsMau(await ghiMau({ rieng, an }))));
+  }));
+  // Hien lai moi mau goc da an
+  app.post('/api/admin/khoa-hoc/mau-nx/hien-lai', o.requireAdmin, o.asyncRoute(async (req, res) => {
+    const x = await docMau();
+    res.json(Object.assign({ ok: true }, dsMau(await ghiMau({ rieng: x.rieng, an: [] }))));
   }));
 
   /* ── Đề ôn theo bài khóa: trinh soan + xem bai lam + thong ke ── */
@@ -1050,7 +1142,7 @@ const ketQuaDe = (ds, tl, kq, them, cap) => Object.assign({ tl, ct: kq.ct, phan:
     deOn.oCua(ds).forEach((x) => { const v = Number(vao[x.ma]); if (vao[x.ma] != null && v >= 0 && v <= 1) sua[x.ma] = Math.round(v * 100) / 100; });
     const kq = deOn.cham(ds, n.tl || {}, sua);
     Object.assign(n.kq, { dung: kq.dung, tong: kq.tong, diem: kq.diem, sua, cao: Math.max(n.kq.cao || 0, kq.diem) });
-    Object.assign(n, { tt: 'cham', diem: kq.diem, nx: chuoi(req.body?.nx, 500), chamLuc: Date.now(), tuDong: false });
+    Object.assign(n, { tt: 'cham', diem: kq.diem, nx: chuoi(req.body?.nx, MAX_NX), chamLuc: Date.now(), tuDong: false });
     await ghiNop(n);
     res.json({ ok: true, diem: kq.diem, dung: kq.dung, tong: kq.tong });
     if (o.thongBao) o.thongBao.daCham(uid, { bt: btId, ten: tenBt(f.it), tt: 'cham', diem: kq.diem, nx: n.nx });

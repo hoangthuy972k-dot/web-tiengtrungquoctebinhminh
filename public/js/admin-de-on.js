@@ -220,7 +220,8 @@
         '<p class="kh-a-nho">Câu tự viết: em viết đúng mà khác mẫu thì cô bấm điểm bên phải, máy tính lại tổng.</p>' + CACH_CHAM +
         (viet.length ? '<h4>Đoạn văn (máy đã chấm, cô chỉnh nếu muốn)</h4>' + bang(viet) : '') + (sai.length ? '<h4>Câu chưa đúng (' + sai.length + ')</h4>' + bang(sai) : '') +
         (dung.length ? '<details><summary>Câu đúng (' + dung.length + ')</summary>' + bang(dung) + '</details>' : '') +
-        '<textarea class="kh-a-nx" rows="2" maxlength="500" placeholder="Nhận xét cho em (em sẽ đọc được)">' + esc(d.nx) + '</textarea>' +
+        '<div class="kh-a-nhanh"><button type="button" class="kh-a-chip kh-a-maunut" data-maunx title="Mẫu lỗi điển hình: vì sao sai, cách sửa, ví dụ đúng">📚 Nhận xét mẫu</button></div>' +
+        '<textarea class="kh-a-nx" rows="2" maxlength="1500" placeholder="Nhận xét cho em (em sẽ đọc được)">' + esc(d.nx) + '</textarea>' +
         '<div class="kh-a-luu"><button type="button" class="btn btn-primary" data-luu>Lưu điểm và nhận xét</button><button type="button" class="btn btn-outline" data-lai>↺ Cho em làm lại từ đầu</button>' + DONG + '<span class="kh-a-loi"></span></div>');
       $all('[data-v]', m).forEach(function (b) {
         b.addEventListener('click', function () {

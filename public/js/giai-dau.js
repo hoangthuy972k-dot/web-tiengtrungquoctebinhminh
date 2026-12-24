@@ -1,5 +1,7 @@
 /* Giải đấu tuần 每周联赛 (/giai-dau)
-   Điểm = ⭐ em kiếm trong tuần (học bài, trò chơi, nhiệm vụ…). Mỗi nhóm tối đa 20 bạn cùng hạng.
+   Điểm = ⭐ em kiếm trong tuần (học bài, trò chơi, nhiệm vụ…). Mỗi nhóm 10–20 bạn cùng hạng, cùng mức chăm (⭐ tuần trước).
+   Thêm bảng "📈 Tiến bộ nhất tuần" (so với chính em cùng kỳ tuần trước) và "Điểm đội lớp" (em đã nối tên trong lớp).
+   Không có bảng xếp hạng toàn thời gian.
    Hết tuần (thứ Hai 00:00): đứng đầu nhóm lên hạng, cuối nhóm xuống hạng. Đồng → Bạc → Vàng → Ngọc.
    Máy chủ: giai-dau.js. Trang không phát âm thanh. */
 (function () {
@@ -89,10 +91,12 @@
       }).join('') + '</ol></section>';
   }
   function htmlLuat(l) {
-    l = l || { nhomMax: 20, lenToiDa: 5, xuongToiDa: 5, lenToiThieu: 20 };
+    l = l || { nhomMin: 10, nhomMax: 20, lenToiDa: 5, xuongToiDa: 5, lenToiThieu: 20 };
     return '<details class="gd-the gd-luat"><summary>Luật chơi</summary><ul>' +
       '<li>Điểm là số ⭐ em kiếm trong tuần — học bài, ôn từ, trò chơi, nhiệm vụ hằng ngày đều được tính.</li>' +
-      '<li>Kiếm ⭐ đầu tiên trong tuần là em vào một nhóm khoảng ' + l.nhomMax + ' bạn cùng hạng (ưu tiên bạn cùng trình độ).</li>' +
+      '<li>Kiếm ⭐ đầu tiên trong tuần là em vào một nhóm nhỏ ' + (l.nhomMin || 10) + '–' + l.nhomMax + ' bạn cùng hạng, chăm gần bằng em (theo số ⭐ tuần trước). Em ở nhóm đó đến hết tuần.</li>' +
+      '<li>📈 Tiến bộ nhất tuần: so ⭐ tuần này với chính em cùng kỳ tuần trước — ai cũng có cơ hội đứng đầu.</li>' +
+      '<li>Học sinh lớp của cô (đã chọn tên mình trong lớp) góp ⭐ vào điểm đội lớp: trung bình ⭐ mỗi bạn trong tuần.</li>' +
       '<li>Hết tuần (thứ Hai 0 giờ): ' + l.lenToiDa + ' bạn đầu nhóm lên hạng (cần ít nhất ' + l.lenToiThieu + ' ⭐), ' + l.xuongToiDa + ' bạn cuối nhóm xuống hạng. Nhóm ít người thì số bạn lên/xuống ít hơn.</li>' +
       '<li>Tuần nào em nghỉ thì em giữ nguyên hạng, không bị trừ.</li>' +
       '</ul></details>';
@@ -150,16 +154,48 @@
         dong.push('<li class="gd-vach is-len" aria-hidden="true"><span>▲ Vùng lên hạng</span></li>');
       }
     });
-    return '<section class="gd-the"><h2>Nhóm ' + esc(d.tierTen) + ' ' + n.so + ' <span class="gd-nhan">' + esc(TD[n.trinhDo] || '') + ' · ' + n.rows.length + ' bạn</span></h2>' +
+    var nhan = n.mucTen ? 'Mức ' + n.mucTen.toLowerCase() : (TD[n.trinhDo] || '');
+    return '<section class="gd-the"><h2>Nhóm ' + esc(d.tierTen) + ' ' + n.so + ' <span class="gd-nhan">' + esc(nhan) + (nhan ? ' · ' : '') + n.rows.length + ' bạn</span></h2>' +
       '<ol class="gd-bang">' + dong.join('') + '</ol>' +
-      '<p class="gd-nho">Nhóm thêm bạn mới trong tuần khi các bạn cùng hạng kiếm ⭐ đầu tiên (tối đa ' + d.luat.nhomMax + ' bạn).</p></section>';
+      '<p class="gd-nho">Nhóm gồm các bạn cùng hạng, chăm gần bằng em. Nhóm thêm bạn mới trong tuần khi các bạn kiếm ⭐ đầu tiên (tối đa ' + d.luat.nhomMax + ' bạn).</p></section>';
+  }
+  // 📈 Tiến bộ nhất tuần — so với chính em cùng kỳ tuần trước
+  function htmlTienBo(d) {
+    var t = d.tienBo;
+    if (!t) return '';
+    var dongTb = function (r) {
+      return '<li class="gd-dong' + (r.la ? ' is-em' : '') + '"><span class="gd-so">' + r.hang + '</span>' +
+        '<span class="gd-ten">' + esc(r.ten) + (r.la ? ' <em>(em)</em>' : '') + '<small class="gd-tb-phu">' + so(r.cungKy) + ' → ' + so(r.nay) + ' ⭐</small></span>' +
+        '<span class="gd-sao gd-tang">+' + so(r.tang) + ' ⭐</span></li>';
+    };
+    var coEm = t.rows.some(function (r) { return r.la; });
+    var em;
+    if (!t.em) em = '<p class="gd-nho">Tuần trước em chưa có ⭐ nên tuần này chưa so được. Học đều tuần này, tuần sau em sẽ có mặt ở bảng này nhé!</p>';
+    else if (t.em.tang > 0) em = coEm ? '' : '<p class="gd-du">Em đang <b>+' + so(t.em.tang) + ' ⭐</b> so với cùng kỳ tuần trước (hạng tiến bộ ' + t.em.hang + '). Thêm chút nữa là vào bảng!</p>';
+    else em = '<p class="gd-du">Cùng kỳ tuần trước em có ' + so(t.em.cungKy) + ' ⭐, tuần này ' + so(t.em.nay) + ' ⭐. Thêm <b>' + so(1 - t.em.tang) + ' ⭐</b> là em tiến bộ hơn chính mình rồi!</p>';
+    return '<section class="gd-the gd-tb"><h2>📈 Tiến bộ nhất tuần <span class="gd-nhan"><span lang="zh-CN" class="zh">进步之星</span> · so với chính mình</span></h2>' +
+      (t.rows.length ? '<ol class="gd-bang">' + t.rows.map(dongTb).join('') + '</ol>' : '<p class="gd-nho">Chưa bạn nào vượt cùng kỳ tuần trước. Em là người đầu tiên nhé!</p>') +
+      em + '<p class="gd-nho">So ⭐ tuần này với ⭐ tuần trước tính đến cùng ngày (' + t.soNgay + '/7 ngày).</p></section>';
+  }
+  // Điểm đội lớp — trung bình ⭐ tuần này của các bạn đã chọn tên trong lớp
+  function htmlDoiLop(d) {
+    var l = d.doiLop;
+    if (!l || !l.ds || !l.ds.length) return '';
+    var cua = l.ds.filter(function (x) { return x.la; })[0];
+    return '<section class="gd-the gd-doi"><h2>🏮 Điểm đội lớp <span class="gd-nhan">trung bình ⭐ mỗi bạn tuần này</span></h2>' +
+      '<ol class="gd-bang">' + l.ds.map(function (x) {
+        return '<li class="gd-dong' + (x.la ? ' is-em' : '') + '"><span class="gd-so">' + x.hang + '</span>' +
+          '<span class="gd-ten">' + esc(x.ten) + (x.la ? ' <em>(lớp em)</em>' : '') + '<small class="gd-tb-phu">' + x.hoc + '/' + x.so + ' bạn đã học tuần này</small></span>' +
+          '<span class="gd-sao">' + so(x.tb) + ' ⭐</span></li>';
+      }).join('') + '</ol>' +
+      (cua ? '<p class="gd-nho">Em góp ' + so(cua.em) + ' ⭐ cho đội. Rủ bạn cùng lớp học thêm 5 phút là điểm đội tăng ngay!</p>' : '') + '</section>';
   }
   function ve(d) {
     S.het = Date.now() + d.conGiay * 1000;
     nhipGio();
     HUY.innerHTML = huyChuong(d.tier, 92);
     PHU.textContent = 'Tuần ' + d.nhanTuan + ' · em đang ở hạng ' + d.tierTen + '.';
-    NOI.innerHTML = htmlKetQua(d.ketQuaTuanTruoc) + htmlEm(d) + htmlNhom(d) + htmlBac(d.tierSo) + htmlLuat(d.luat);
+    NOI.innerHTML = htmlKetQua(d.ketQuaTuanTruoc) + htmlEm(d) + htmlNhom(d) + htmlTienBo(d) + htmlDoiLop(d) + htmlBac(d.tierSo) + htmlLuat(d.luat);
   }
   function tai() {
     if (!auth()) { veKhach(); return; }

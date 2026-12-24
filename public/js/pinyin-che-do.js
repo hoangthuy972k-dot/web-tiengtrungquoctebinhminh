@@ -22,7 +22,16 @@
      PinyinCheDo.laSoCap(level)        -> true voi HSK 1 / HSK 1 3.0 / YCT
      PinyinCheDo.html(py, level, context) -> HTML pinyin theo dung quy tac
          ('hien': <span class="pcd-py">, 'an': nut "👁 Pinyin" + dong an, 'khong': '')
-     Su kien: window 'pinyinchedo' (detail: {cheDo}) khi hoc sinh doi lua chon.  */
+     Su kien: window 'pinyinchedo' (detail: {cheDo}) khi hoc sinh doi lua chon.
+
+   DOC BAI / DOC TRUYEN (2026-12-24, doc-cap.js): 3 kieu rieng cho trinh doc
+     'hien' = Luon hien · 'kho' = Chi tu kho (tu moi / chua thuoc) · 'an' = An
+     Luu rieng o localStorage 'hyv_py_doc' (khong dung toi lua chon chung o tren).
+     Chua chon thi theo lua chon chung: 'hien' -> hien, 'an' -> an, 'cap' -> HSK 1/YCT hien, con lai an
+     (giu quy tac mac dinh theo cap). Trang co mac dinh rieng (truyen: bat pinyin) thi truyen macDinh.
+     PinyinCheDo.cheDoDoc(level, macDinh) -> 'hien' | 'kho' | 'an'
+     PinyinCheDo.datCheDoDoc(v)            -> ghi + phat su kien 'pinyinchedo' (detail: {doc: v})
+     PinyinCheDo.NHAN_DOC                  -> nhan tieng Viet cua 3 kieu  */
 (function () {
   'use strict';
   if (window.PinyinCheDo) return;
@@ -59,7 +68,27 @@
   function datCheDo(v) {
     if (v !== 'cap' && v !== 'hien' && v !== 'an') v = 'cap';
     try { localStorage.setItem(KEY, v); } catch (e) { /* bo qua */ }
+    // doi lua chon chung (nut Pinyin tren dau trang…) thi trinh doc cung theo — lua chon moi nhat thang
+    try { localStorage.removeItem(KEY_DOC); } catch (e) { /* bo qua */ }
     try { window.dispatchEvent(new CustomEvent('pinyinchedo', { detail: { cheDo: v } })); } catch (e) { /* bo qua */ }
+  }
+
+  var KEY_DOC = 'hyv_py_doc';
+  var NHAN_DOC = { hien: 'Luôn hiện', kho: 'Chỉ từ khó', an: 'Ẩn' };
+  function cheDoDoc(level, macDinh) {
+    try {
+      var v = localStorage.getItem(KEY_DOC);
+      if (v === 'hien' || v === 'kho' || v === 'an') return v;
+    } catch (e) { /* localStorage bi chan */ }
+    if (macDinh === 'hien' || macDinh === 'kho' || macDinh === 'an') return macDinh;
+    var c = cheDo();
+    if (c === 'hien' || c === 'an') return c;
+    return laSoCap(level) ? 'hien' : 'an';
+  }
+  function datCheDoDoc(v) {
+    if (v !== 'hien' && v !== 'kho' && v !== 'an') return;
+    try { localStorage.setItem(KEY_DOC, v); } catch (e) { /* bo qua */ }
+    try { window.dispatchEvent(new CustomEvent('pinyinchedo', { detail: { cheDo: cheDo(), doc: v } })); } catch (e) { /* bo qua */ }
   }
 
   function nen(level, context) {
@@ -93,13 +122,14 @@
   });
   // Doi lua chon o tab khac -> bao cho trang nay
   window.addEventListener('storage', function (e) {
-    if (e.key !== KEY && e.key !== CU) return;
+    if (e.key !== KEY && e.key !== CU && e.key !== KEY_DOC) return;
     try { window.dispatchEvent(new CustomEvent('pinyinchedo', { detail: { cheDo: cheDo() } })); } catch (er) { /* bo qua */ }
   });
 
   window.PinyinCheDo = {
     KEY: KEY, NHAN: NHAN,
     nen: nen, hien: hien, cheDo: cheDo, datCheDo: datCheDo,
-    cap: cap, laSoCap: laSoCap, html: html
+    cap: cap, laSoCap: laSoCap, html: html,
+    NHAN_DOC: NHAN_DOC, cheDoDoc: cheDoDoc, datCheDoDoc: datCheDoDoc
   };
 })();

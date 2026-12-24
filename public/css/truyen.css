@@ -550,3 +550,16 @@ a.tr-ky-so:focus-visible { outline: 3px solid var(--lop-chon); outline-offset: 2
   .tr-the, .tr-nut { transition: none; }
   .tr-ky-moi { animation: none; }
 }
+
+/* ─────────── Đọc theo cấp (2026-12-24, doc-cap.js) ─────────── */
+.tr-thanh-doc { margin: 0 0 10px; }
+.tr-thanh-doc:empty { display: none; }
+.tr-py-kho .tr-tu:not(.is-kho) rt { display: none; }
+.tr-py-kho .tr-tu.is-kho { border-bottom-color: var(--lop-chon); }
+.tr-py-kho .tr-bai-py { display: none; }
+.tr-tu.is-cung { background: #ffe7b0; color: #2b1d3a; }
+.tr-o-tu-hv, .tr-o-tu-lan { font-size: 0.85rem; color: var(--color-text-muted); margin-top: 2px; }
+.tr-o-tu-hv[hidden], .tr-o-tu-lan[hidden] { display: none; }
+.tr-o-tu .tr-nut.is-on { background: #ffe7b0; color: #2b1d3a; }
+#trCuoi:empty { display: none; }
+#trCuoi { margin: 4px 0 18px; }

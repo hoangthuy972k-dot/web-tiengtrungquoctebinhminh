@@ -5,6 +5,10 @@
      HoiThoai.hoi(hop, o)       cau hoi nghe hieu, moi lan 1 cau
      HoiThoai.batTu(hop, o)     bai khong co cau hoi nghe (HSK 1 cu, YCT): nghe thay tu nao trong 5–6 tu
      HoiThoai.moDan(than, o)    tin nhan hien tung cau, co luc dung lai cho em nho cau dap
+     HoiThoai.baLuot(hop, o)    (2026-12-24) nghe 3 luot giam ho tro sau phan nghe hieu: 1 chu + pinyin + nghia,
+                                2 chi chu Han, 3 chi nghe (cham de hien tung cau) — can DocCap (doc-cap.js)
+   hoi() / batTu() nhan them o.sau(hop): xong phan nghe thi ve tiep phan 3 luot ben duoi (khong co nut sang buoc 2 rieng).
+   Nut toc do o may nghe (0,5× … 1,5×) dung chung 'hyv_doc_toc' voi trinh doc (su kien 'hyv-doc-toc').
    Dung chung kieu nut / the cua hoc-tu.css (.ht-the .ht-nut .ht-chon). */
 (function () {
   'use strict';
@@ -14,6 +18,9 @@
   function moi(ds, fn) { Array.prototype.forEach.call(ds, fn); }
   var HAN = /[㐀-鿿]/;
   var MUI = ' <span aria-hidden="true">▶</span>';
+  var TOC = [0.5, 0.75, 1, 1.25, 1.5];
+  function tocDoc() { var v = 1; try { v = parseFloat(localStorage.getItem('hyv_doc_toc')); } catch (e) { /* bo qua */ } return TOC.indexOf(v) >= 0 ? v : 1; }
+  function tenToc(x) { return String(x).replace('.', ',') + '×'; }
   var IC = {
     phat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>',
     dung: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z" fill="currentColor"/></svg>'
@@ -46,7 +53,7 @@
     hop.innerHTML = '<div class="hth-may">' + nv + '<audio preload="none" src="' + o.src + '"></audio>' +
       '<div class="hth-dk"><button type="button" class="hth-phat" aria-label="Nghe đoạn hội thoại">' + IC.phat + '</button>' +
       '<input type="range" class="hth-keo" min="0" max="1000" value="0" aria-label="Tua đoạn nghe"><span class="hth-gio">0:00</span>' +
-      '<button type="button" class="hth-cham" aria-pressed="false">Chậm</button></div></div>';
+      '<button type="button" class="hth-cham" aria-label="Tốc độ nghe: ' + tenToc(tocDoc()) + '. Bấm để đổi">' + tenToc(tocDoc()) + '</button></div></div>';
     var m = hop.querySelector('.hth-may'), au = hop.querySelector('audio'), nut = hop.querySelector('.hth-phat'), keo = hop.querySelector('.hth-keo'), g = hop.querySelector('.hth-gio'), cham = hop.querySelector('.hth-cham'), dangKeo = false;
     function ve() {
       var chay = !au.paused && !au.ended;
@@ -65,10 +72,21 @@
     });
     keo.addEventListener('input', function () { dangKeo = true; keo.style.setProperty('--da', keo.value / 10 + '%'); });
     keo.addEventListener('change', function () { dangKeo = false; if (au.duration) au.currentTime = keo.value / 1000 * au.duration; });
+    // Toc do: bam de doi 0,5× → 0,75× → 1× → 1,25× → 1,5× (dung chung voi trinh doc 3 luot)
+    function apToc() {
+      var x = tocDoc();
+      try { au.playbackRate = au.defaultPlaybackRate = x; } catch (e) { /* bo qua */ }
+      cham.textContent = tenToc(x);
+      cham.setAttribute('aria-label', 'Tốc độ nghe: ' + tenToc(x) + '. Bấm để đổi');
+      cham.classList.toggle('is-doi', x !== 1);
+    }
+    function khiToc() { if (!document.body.contains(cham)) { window.removeEventListener('hyv-doc-toc', khiToc); return; } apToc(); }
+    window.addEventListener('hyv-doc-toc', khiToc);
+    apToc();
     cham.addEventListener('click', function () {
-      var c = au.playbackRate === 1;
-      au.playbackRate = au.defaultPlaybackRate = c ? 0.75 : 1;
-      cham.setAttribute('aria-pressed', c);
+      var x = TOC[(TOC.indexOf(tocDoc()) + 1) % TOC.length];
+      try { localStorage.setItem('hyv_doc_toc', String(x)); } catch (e) { /* bo qua */ }
+      try { window.dispatchEvent(new CustomEvent('hyv-doc-toc', { detail: { toc: x } })); } catch (e) { apToc(); }
     });
     au.addEventListener('error', function () {
       var dk = hop.querySelector('.hth-dk');
@@ -125,6 +143,12 @@
     }
     function tong() {
       var dung = o.quiz.filter(function (q, i) { return o.tra[i] === q.ans; }).length;
+      if (o.sau) {
+        hop.innerHTML = '<div class="ht-the ht-het hth-gon"><p class="ht-to">Nghe đúng ' + dung + '/' + o.quiz.length + ' câu</p>' +
+          '<p class="ht-phu">' + (dung === o.quiz.length ? 'Tai thính lắm!' : 'Không sao, nghe lại 3 lượt là rõ ngay.') + ' Giờ nghe lại 3 lượt bên dưới, mỗi lượt bớt chữ đi một chút.</p></div>';
+        o.sau(hop);
+        return;
+      }
       hop.innerHTML = '<div class="ht-the ht-het"><p class="ht-to">Nghe đúng ' + dung + '/' + o.quiz.length + ' câu</p>' +
         '<p class="ht-phu">' + (dung === o.quiz.length ? 'Giờ xem các bạn ấy nói gì nhé.' : 'Không sao, xem chữ là sáng ra ngay.') + '</p>' +
         '<button type="button" class="ht-nut">' + o.nutTiep + MUI + '</button></div>';
@@ -150,6 +174,7 @@
     co = xao(co).slice(0, 3); khong = xao(khong).slice(0, 3);
     var nut = '<button type="button" class="ht-nut" data-hth-tiep>' + o.nutTiep + MUI + '</button>';
     if (co.length < 2 || khong.length < 2) {
+      if (o.sau) { hop.innerHTML = '<div class="ht-the hth-gon"><p class="ht-phu">Nghe 3 lượt, mỗi lượt bớt chữ đi một chút — đoán xem các bạn ấy đang nói chuyện gì.</p></div>'; o.sau(hop); return; }
       hop.innerHTML = '<div class="ht-the"><p class="ht-phu">Nghe 1–2 lần, đoán xem các bạn ấy đang nói chuyện gì.</p>' + nut + '</div>';
       hop.querySelector('[data-hth-tiep]').addEventListener('click', o.tiep);
       return;
@@ -169,6 +194,7 @@
         if (dung && --con === 0) {
           moi(ns, function (x) { x.disabled = true; });
           var kq = hop.querySelector('.ht-kq');
+          if (o.sau) { kq.innerHTML = '<p class="ht-ok">Bắt đủ ' + co.length + ' từ rồi! Giờ nghe 3 lượt bên dưới nhé.</p>'; o.sau(hop); return; }
           kq.innerHTML = '<p class="ht-ok">Bắt đủ ' + co.length + ' từ rồi!</p>' + nut;
           kq.querySelector('button').addEventListener('click', o.tiep);
         }
@@ -263,5 +289,74 @@
     if (!o.tt.hien) { o.tt.hien = 0; an(); hienCau(0); } else { an(); nutTiep(); }
   }
 
-  window.HoiThoai = { dau: dau, may: may, dungMay: dungMay, hoi: hoi, batTu: batTu, moDan: moDan, diemDoan: diemDoan };
+  /* ---- nghe 3 luot giam ho tro (2026-12-24) ----
+     o: { tt (trang thai doan: tt.ba = { l, xong }), luu(), dong (scene.lines), cap, tu, tuBai, audio() (<audio> ca doan | null),
+          tenVai(sp), url, tiep() (sang buoc Doc theo), onLam() } */
+  var LUOT = [
+    { ten: 'Chữ + pinyin + nghĩa', che: 'du', meo: 'Nghe và nhìn đủ chữ Hán, pinyin, nghĩa. Chạm từ nào chưa biết để xem.' },
+    { ten: 'Chỉ chữ Hán', che: 'chu', meo: 'Bỏ pinyin và nghĩa: nghe và nhìn chữ Hán. Quên từ nào thì chạm vào từ đó.' },
+    { ten: 'Chỉ nghe', che: 'nghe', meo: 'Không nhìn chữ, chỉ nghe. Câu nào chưa nghe ra thì chạm vào câu đó để xem.' }
+  ];
+  function baLuot(hop, o) {
+    if (!window.DocCap) return;
+    var tt = o.tt.ba && o.tt.ba.l ? o.tt.ba : (o.tt.ba = { l: 1, xong: [] });
+    if (!tt.xong) tt.xong = [];
+    var ke = null;
+    function ve(tuPhat) {
+      var l = tt.l, L = LUOT[l - 1], du = tt.xong.length >= 3;
+      hop.innerHTML = '<section class="hth-3l" aria-label="Nghe 3 lượt">' +
+        '<div class="hth-3l-dau"><b>Nghe 3 lượt</b><span>Mỗi lượt bớt chữ đi một chút — tai quen dần với bài.</span></div>' +
+        '<ol class="hth-3l-buoc">' + LUOT.map(function (x, i) {
+          var n = i + 1, xong = tt.xong.indexOf(n) >= 0;
+          return '<li class="' + (n === l ? 'is-nay' : '') + (xong ? ' is-xong' : '') + '"><button type="button" data-3l="' + n + '"' + (n === l ? ' aria-current="step"' : '') + '>' +
+            '<i aria-hidden="true">' + (xong ? '✓' : n) + '</i><span>' + x.ten + '</span></button></li>';
+        }).join('') + '</ol>' +
+        '<p class="hth-3l-meo"><b>Lượt ' + l + ':</b> ' + L.meo + '</p>' +
+        '<div class="hth-3l-phat-hang"><button type="button" class="ht-nut hth-3l-phat">' + IC.phat + '<span>Nghe lượt ' + l + '</span></button></div>' +
+        '<div class="hth-3l-ke"></div>' +
+        '<div class="hth-3l-sau" aria-live="polite"></div>' +
+        '<p class="hth-3l-di"><button type="button" class="' + (du ? 'ht-nut' : 'ht-lui') + '" data-3l-tiep>' + (du ? 'Xem các bạn ấy nói gì' : 'Bỏ qua, sang phần Đọc theo') + MUI + '</button></p>' +
+      '</section>';
+      var nutPhat = hop.querySelector('.hth-3l-phat');
+      ke = window.DocCap.ke(hop.querySelector('.hth-3l-ke'), {
+        dong: o.dong, cap: o.cap, tu: o.tu, tuBai: o.tuBai, audio: o.audio ? o.audio() : null, che: L.che, pyMacDinh: 'hien',
+        tenVai: o.tenVai, url: o.url, cuoi: L.che !== 'nghe',
+        onPhat: function () { if (o.onLam) o.onLam(); },
+        onTrangThai: function (chay) {
+          if (!hop.contains(nutPhat)) return;
+          nutPhat.innerHTML = (chay ? IC.dung + '<span>Dừng</span>' : IC.phat + '<span>' + (tt.xong.indexOf(l) >= 0 ? 'Nghe lại lượt ' : 'Nghe lượt ') + l + '</span>');
+        },
+        onHet: function () {
+          if (tt.xong.indexOf(l) < 0) tt.xong.push(l);
+          if (o.luu) o.luu();
+          var sau = hop.querySelector('.hth-3l-sau');
+          if (!sau) return;
+          var b = hop.querySelector('[data-3l="' + l + '"]');
+          if (b) { b.parentNode.classList.add('is-xong'); b.querySelector('i').textContent = '✓'; }
+          if (l < 3) {
+            sau.innerHTML = '<div class="hth-3l-xong"><b>Xong lượt ' + l + '!</b><button type="button" class="ht-nut" data-3l-sang="' + (l + 1) + '">Sang lượt ' + (l + 1) + ': ' + LUOT[l].ten + MUI + '</button></div>';
+          } else {
+            sau.innerHTML = '<div class="hth-3l-xong"><b>Xong cả 3 lượt — tai em quen bài rồi!</b></div>';
+            var di = hop.querySelector('[data-3l-tiep]');
+            if (di) { di.className = 'ht-nut'; di.innerHTML = 'Xem các bạn ấy nói gì' + MUI; }
+          }
+          var sang = sau.querySelector('[data-3l-sang]');
+          if (sang) { sang.addEventListener('click', function () { tt.l = +sang.getAttribute('data-3l-sang'); if (o.luu) o.luu(); ve(true); }); sang.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+        }
+      });
+      nutPhat.addEventListener('click', function () { if (ke.dangChay()) ke.dung(); else ke.phat(); });
+      moi(hop.querySelectorAll('[data-3l]'), function (b) {
+        b.addEventListener('click', function () { var n = +b.getAttribute('data-3l'); if (n === tt.l) return; ke.dung(); tt.l = n; if (o.luu) o.luu(); ve(false); });
+      });
+      hop.querySelector('[data-3l-tiep]').addEventListener('click', function () { ke.dung(); o.tiep(); });
+      if (tuPhat) {
+        var dau = hop.querySelector('.hth-3l');
+        if (dau && dau.scrollIntoView) dau.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        ke.phat();
+      }
+    }
+    ve(false);
+  }
+
+  window.HoiThoai = { dau: dau, may: may, dungMay: dungMay, hoi: hoi, batTu: batTu, moDan: moDan, diemDoan: diemDoan, baLuot: baLuot };
 })();

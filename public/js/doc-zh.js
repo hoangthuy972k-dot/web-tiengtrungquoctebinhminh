@@ -4,7 +4,9 @@
    cua may chu (GET /api/tts, co cache) thay cho giong cua trinh duyet — ca dien thoai khong co
    giong Trung cung nghe duoc. Khi cai dat la Google (mac dinh) moi thu chay Y HET truoc day.
 
-   1) window.DocZh.doc(text, { m: 'tu'|'cau'|'doan', cap: 'hsk1'…, onstart, onend, onerror })
+   1) window.DocZh.doc(text, { m: 'tu'|'cau'|'doan', cap: 'hsk1'…, onstart, onend, onerror, toc })
+      toc (2026-12-24, trinh doc doc-cap.js): he so toc do rieng 0.5–1.5 — bo qua muc Cham/Vua/Nhanh chung.
+      Utterance cua trang dat u._hyvTocX = he so thi cung vay (giong may: rate = 0.9 × he so; file: playbackRate).
    2) "Mieng va" speechSynthesis (lap som tren moi trang co doc):
       - speechSynthesis.speak(u): u la tieng Trung (lang zh… hoac phan lon la chu Han) va dang bat
         Azure -> phat am thanh may chu, ban lai su kien start / end / error cho u nhu giong that.
@@ -140,6 +142,7 @@
   function chinhToc(u) {
     if (!u || u._hyvToc) return;
     u._hyvToc = 1;
+    if (u._hyvTocX > 0) { u.rate = Math.max(0.3, Math.min(1.6, Math.round(0.9 * u._hyvTocX * 100) / 100)); return; }
     var r = typeof u.rate === 'number' && u.rate > 0 ? u.rate : 1;
     u.rate = Math.max(0.4, Math.min(1.2, Math.round(r * heSo() * 100) / 100));
   }
@@ -216,6 +219,7 @@
     if (!u) {
       u = new SpeechSynthesisUtterance(it.text);
       u.lang = 'zh-CN'; u.rate = 0.85;
+      if (it.toc > 0) u._hyvTocX = it.toc;
       u.onstart = function () { if (it.cb.onstart) it.cb.onstart(); };
       u.onend = function () { if (it.cb.onend) it.cb.onend(); };
       u.onerror = function (e) { if (it.cb.onerror) it.cb.onerror(e); };
@@ -241,7 +245,8 @@
     henCho = setTimeout(function () { if (!cu() && !it.daBd) { if (it.file) fileHong(it); else thatBai(it); } }, 8000);
     try {
       a.src = it.file ? fileUrl(it.text) : blobCua(url(it)) || url(it);
-      try { a.playbackRate = Math.max(0.6, Math.min(1, heSo())); } catch (e) { /* bo qua */ }
+      var tx = it.toc || (it.u && it.u._hyvTocX) || 0;
+      try { a.playbackRate = tx > 0 ? Math.max(0.5, Math.min(1.6, tx)) : Math.max(0.6, Math.min(1, heSo())); } catch (e) { /* bo qua */ }
       var p = HTMLMediaElement.prototype.play.call(a); // luc goi, khong giu ban cu
       if (p && p.catch) p.catch(function (err) { if (cu() || (err && err.name === 'AbortError')) return; if (it.file) fileHong(it); else thatBai(it); });
     } catch (e) { if (it.file) fileHong(it); else thatBai(it); }
@@ -406,7 +411,7 @@
     // Doc 1 doan tieng Trung (ngat cau dang doc). Khong bat Azure -> giong trinh duyet nhu cu.
     doc: function (text, o) {
       o = o || {};
-      var it = { text: String(text || '').trim(), m: /^(tu|cau|doan)$/.test(o.m || '') ? o.m : '', cap: o.cap || CAP, u: null,
+      var it = { text: String(text || '').trim(), m: /^(tu|cau|doan)$/.test(o.m || '') ? o.m : '', cap: o.cap || CAP, u: null, toc: o.toc > 0 ? +o.toc : 0,
         cb: { onstart: o.onstart, onend: o.onend, onerror: o.onerror } };
       if (!it.text) return;
       if (SS) { try { SS.cancel(); } catch (e) { /* bo qua */ } } else dungMayChu();

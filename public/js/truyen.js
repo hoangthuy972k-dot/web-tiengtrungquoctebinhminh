@@ -2,7 +2,10 @@
    Truyện dài kỳ: kệ ở đầu trang (/api/truyen/ky), mỗi kỳ tải riêng khi mở (#ky/<id> -> /api/truyen/ky/<id>) — kỳ chưa
    tới thứ Hai mở thì máy chủ không gửi nội dung, chỉ gửi ngày mở + 1 dòng giới thiệu.
    Nội dung: window.TRUYEN_DATA (truyen-data.js). Mở khoá / đã đọc / chấm bài: /api/truyen (truyen-doc.js).
-   Sao: máy chủ trả về số sao em vừa đạt -> gửi POST /api/stars/game { n } (nguồn sao trò chơi có sẵn). */
+   Sao: máy chủ trả về số sao em vừa đạt -> gửi POST /api/stars/game { n } (nguồn sao trò chơi có sẵn).
+   Đọc theo cấp (2026-12-24, doc-cap.js): tốc độ 0,5–1,5×, pinyin Luôn hiện / Chỉ từ khó / Ẩn (từ khó = chưa thuộc
+   trong Ôn tập hoặc là từ mới của bài truyện đi kèm — tải /js/<cấp>-bai-<bài>-data.js), chạm từ thì tô mọi lần
+   xuất hiện + Hán Việt + "+ Sổ từ", thẻ cuối truyện "gặp N từ mới · M từ đã biết". */
 (function () {
   'use strict';
 
@@ -63,14 +66,14 @@
     text = String(text || '').trim();
     if (!text) return;
     if (window.DocZh) {
-      window.DocZh.doc(text, { m: m, cap: dangDoc ? capTts(dangDoc) : '', onend: xong, onerror: function (e) { if (xong && !(e && (e.error === 'interrupted' || e.error === 'canceled'))) xong(); } });
+      window.DocZh.doc(text, { m: m, cap: dangDoc ? capTts(dangDoc) : '', toc: window.DocCap ? window.DocCap.toc() : 0, onend: xong, onerror: function (e) { if (xong && !(e && (e.error === 'interrupted' || e.error === 'canceled'))) xong(); } });
       return;
     }
     if (!window.speechSynthesis) return;
     try {
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
-      u.lang = 'zh-CN'; u.rate = 0.85;
+      u.lang = 'zh-CN'; u.rate = window.DocCap ? 0.9 * window.DocCap.toc() : 0.85;
       if (xong) u.onend = xong;
       window.speechSynthesis.speak(u);
     } catch (e) { /* khong co giong */ }
@@ -259,7 +262,7 @@
   /* ---------------- đọc truyện ---------------- */
   function veTu(t, ci, wi) {
     if (t.length < 2) return '<span class="tr-dau-cau">' + esc(t[0]) + '</span>';
-    return '<button type="button" class="tr-tu" data-c="' + ci + '" data-w="' + wi + '" aria-label="' + esc(t[0] + ' — ' + t[1]) + '">' +
+    return '<button type="button" class="tr-tu' + (laKho(t[0]) ? ' is-kho' : '') + '" data-z="' + esc(t[0]) + '" data-c="' + ci + '" data-w="' + wi + '" aria-label="' + esc(t[0] + ' — ' + t[1]) + '">' +
       '<ruby>' + esc(t[0]) + '<rt>' + esc(t[1]) + '</rt></ruby></button>';
   }
   function moTruyen(id) {
@@ -271,6 +274,7 @@
     dungDoc();
     dongOTu();
     dangDoc = t;
+    tuBai = tuBaiNho[t.cap + '-' + t.bai] || {};
     capChon = t.cap;
     $('trDs').hidden = true;
     $('trDoc').hidden = false;
@@ -299,6 +303,9 @@
       '</li>';
     }).join('');
     veCauHoi();
+    apBatTat();
+    veCuoi();
+    taiTuBai(t);
     document.title = t.tieuDe.zh + ' · Truyện song ngữ · Hi Hán 喜汉';
     window.scrollTo(0, 0);
     try { $('trVeDs').focus({ preventScroll: true }); } catch (e) { $('trVeDs').focus(); }
@@ -334,17 +341,93 @@
     if (vaoTuDs) history.back(); else location.hash = '';
   });
 
-  // bat / tat pinyin, ban dich
-  function apBatTat() {
-    var py = lsGet(K_PY, '1') === '1', vn = lsGet(K_VN, '0') === '1';
-    document.body.classList.toggle('tr-an-py', !py);
-    document.body.classList.toggle('tr-an-vn', !vn);
-    $('trBatPy').setAttribute('aria-pressed', String(py));
-    $('trBatVn').setAttribute('aria-pressed', String(vn));
-    $('trBatPy').title = py ? 'Đang hiện pinyin — bấm để ẩn' : 'Đang ẩn pinyin — bấm để hiện';
-    $('trBatVn').title = vn ? 'Đang hiện bản dịch tiếng Việt — bấm để ẩn' : 'Đang ẩn bản dịch tiếng Việt — bấm để hiện';
+  /* ---------------- đọc theo cấp: tốc độ, pinyin 3 kiểu, từ khó, thẻ cuối truyện ---------------- */
+  var tuBai = {};        // tu moi cua bai di kem truyen: zh -> { py, vn, hv }
+  var tuBaiNho = {};     // '<cap>-<bai>' -> tuBai da tai
+  function ngCanh() {
+    return { tuBai: tuBai, ten: (dangDoc && dangDoc.ten) || {}, tra: function () { return true; } };
   }
-  $('trBatPy').addEventListener('click', function () { lsSet(K_PY, lsGet(K_PY, '1') === '1' ? '0' : '1'); apBatTat(); });
+  function laKho(z) { return !!(window.DocCap && dangDoc && window.DocCap.loai(z, ngCanh()) === 'moi'); }
+  function cheDoPy() {
+    var cu = lsGet(K_PY, '1') === '1' ? 'hien' : 'an'; // nut Pinyin bat / tat cu: van theo lua chon truoc day
+    if (!window.DocCap) return cu;
+    return window.PinyinCheDo && window.PinyinCheDo.cheDoDoc ? window.PinyinCheDo.cheDoDoc(dangDoc ? dangDoc.cap : '', cu) : cu;
+  }
+  function danhDauKho() {
+    Array.prototype.forEach.call(document.querySelectorAll('#trBai .tr-tu[data-z]'), function (b) { b.classList.toggle('is-kho', laKho(b.getAttribute('data-z'))); });
+  }
+  function hvCua(z) {
+    if (tuBai[z] && tuBai[z].hv) return tuBai[z].hv;
+    try { var s = JSON.parse(localStorage.getItem('hyv_srs') || '{}'); if (s[z] && s[z].hv) return s[z].hv; } catch (e) { /* bo qua */ }
+    if (window.SoTu) { var x = window.SoTu.ds().filter(function (v) { return v.zh === z; })[0]; if (x && x.hv) return x.hv; }
+    return '';
+  }
+  // Tai tu vung bai di kem truyen (file du lieu bai hoc) de biet tu nao la tu moi + Han Viet
+  function taiTuBai(t) {
+    var k = t.cap + '-' + t.bai;
+    tuBai = tuBaiNho[k] || {};
+    danhDauKho(); veCuoi();
+    if (tuBaiNho[k] || !/^(hsk[1-4]v3)$/.test(t.cap) || !(t.bai > 0)) return;
+    var s = document.createElement('script');
+    s.src = '/js/' + t.cap + '-bai-' + t.bai + '-data.js';
+    s.onload = function () {
+      var m = {};
+      (window.vocabData || []).forEach(function (v) { if (v && v.zh) m[String(v.zh).trim()] = { py: v.py, vn: v.vn, hv: v.hv || '' }; });
+      tuBaiNho[k] = m;
+      s.remove();
+      if (dangDoc === t) { tuBai = m; danhDauKho(); veCuoi(); }
+    };
+    s.onerror = function () { s.remove(); };
+    document.head.appendChild(s);
+  }
+  function tuTruyen(t) {
+    var ra = [], thay = {};
+    t.cau.forEach(function (c) {
+      c.w.forEach(function (w) {
+        if (w.length < 2 || thay[w[0]] || (t.ten && t.ten[w[0]])) return;
+        thay[w[0]] = 1;
+        ra.push({ zh: w[0], py: w[1], vn: w[2], hv: hvCua(w[0]) });
+      });
+    });
+    return ra;
+  }
+  function veCuoi() {
+    var hop = $('trCuoi');
+    if (!hop) return;
+    if (!window.DocCap || !dangDoc) { hop.innerHTML = ''; return; }
+    var dem = window.DocCap.demTu(tuTruyen(dangDoc), ngCanh());
+    hop.innerHTML = window.DocCap.theCuoi(dem);
+    window.DocCap.ganCuoi(hop, dem, { url: '/truyen#doc/' + dangDoc.id });
+  }
+  function veThanhDoc() {
+    var hop = $('trThanhDoc');
+    if (!hop) return;
+    if (!window.DocCap) { hop.hidden = true; return; }
+    window.DocCap.napCss();
+    hop.innerHTML = window.DocCap.thanhHtml({ py: cheDoPy() });
+  }
+  if ($('trThanhDoc')) $('trThanhDoc').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.hasAttribute('data-dc-toc') && window.DocCap) window.DocCap.datToc(+b.getAttribute('data-dc-toc'));
+    else if (b.hasAttribute('data-dc-py')) {
+      if (window.PinyinCheDo && window.PinyinCheDo.datCheDoDoc) window.PinyinCheDo.datCheDoDoc(b.getAttribute('data-dc-py'));
+      else { lsSet(K_PY, b.getAttribute('data-dc-py') === 'an' ? '0' : '1'); apBatTat(); }
+    }
+  });
+  window.addEventListener('hyv-doc-toc', veThanhDoc);
+  window.addEventListener('pinyinchedo', function () { apBatTat(); });
+
+  // pinyin 3 kieu + ban dich
+  function apBatTat() {
+    var py = cheDoPy(), vn = lsGet(K_VN, '0') === '1';
+    document.body.classList.toggle('tr-an-py', py === 'an');
+    document.body.classList.toggle('tr-py-kho', py === 'kho');
+    document.body.classList.toggle('tr-an-vn', !vn);
+    $('trBatVn').setAttribute('aria-pressed', String(vn));
+    $('trBatVn').title = vn ? 'Đang hiện bản dịch tiếng Việt — bấm để ẩn' : 'Đang ẩn bản dịch tiếng Việt — bấm để hiện';
+    veThanhDoc();
+  }
   $('trBatVn').addEventListener('click', function () { lsSet(K_VN, lsGet(K_VN, '0') === '1' ? '0' : '1'); apBatTat(); });
   apBatTat();
 
@@ -399,11 +482,21 @@
     var t = ci < 0 ? dangDoc.tieuDe.w[wi] : dangDoc.cau[ci].w[wi];
     if (!t) return;
     if (nutDangMo) nutDangMo.classList.remove('is-mo');
+    boToCung();
     tuDangMo = t; nutDangMo = nut;
     nut.classList.add('is-mo');
     $('trOTuZh').textContent = t[0];
     $('trOTuPy').textContent = t[1];
     $('trOTuVn').textContent = t[2];
+    // to moi lan tu nay xuat hien trong truyen + Han Viet + nut So tu
+    var cung = document.querySelectorAll('#trBai .tr-tu[data-z="' + String(t[0]).replace(/"/g, '') + '"]');
+    Array.prototype.forEach.call(cung, function (b) { b.classList.add('is-cung'); });
+    var hv = hvCua(t[0]);
+    $('trOTuHv').hidden = !hv;
+    $('trOTuHv').innerHTML = hv ? 'Hán Việt: <b>' + esc(hv) + '</b>' : '';
+    $('trOTuLan').hidden = cung.length < 2;
+    $('trOTuLan').textContent = cung.length > 1 ? 'Gặp ' + cung.length + ' lần trong truyện (đã tô vàng)' : '';
+    veNutSo();
     var o = $('trOTu');
     o.hidden = false;
     // may tinh: dat canh tu; dien thoai: tam o duoi man hinh (CSS)
@@ -417,9 +510,27 @@
     } else { o.style.left = ''; o.style.top = ''; }
     $('trOTuNghe').focus({ preventScroll: true });
   }
+  function boToCung() { Array.prototype.forEach.call(document.querySelectorAll('#trBai .tr-tu.is-cung'), function (b) { b.classList.remove('is-cung'); }); }
+  function veNutSo() {
+    var b = $('trOTuSo');
+    if (!b) return;
+    if (!window.SoTu || !tuDangMo) { b.hidden = true; return; }
+    var co = window.SoTu.co(tuDangMo[0]);
+    b.hidden = false;
+    b.textContent = co ? '★ Trong Sổ từ' : '+ Sổ từ';
+    b.setAttribute('aria-pressed', String(co));
+    b.classList.toggle('is-on', co);
+  }
+  if ($('trOTuSo')) $('trOTuSo').addEventListener('click', function () {
+    if (!tuDangMo || !window.SoTu) return;
+    var t = tuDangMo;
+    window.SoTu.bat({ zh: t[0], py: t[1], vn: t[2], hv: hvCua(t[0]) }, '/truyen#doc/' + (dangDoc ? dangDoc.id : ''));
+    veNutSo();
+  });
   function dongOTu(traFocus) {
     var o = $('trOTu');
     if (o.hidden) return;
+    boToCung();
     o.hidden = true;
     if (nutDangMo) {
       nutDangMo.classList.remove('is-mo');

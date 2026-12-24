@@ -693,7 +693,7 @@
       veBai(); luu();
     });
     $('#ghBack').addEventListener('click', luiLai);
-    $('#ghChoi').addEventListener('click', function () { cuonCu = window.pageYOffset || 0; batDau(state.goiY); });
+    $('#ghChoi').addEventListener('click', function () { cuonCu = window.pageYOffset || 0; if (!state.goiY || !window.Arcade.kho[state.goiY]) return; batDau(state.goiY); });
     $('#ghTroKhac').addEventListener('click', troKhac);
     $('#ghChonNut').addEventListener('click', function () { moChon($('#ghChonThan').hidden); });
     document.addEventListener('keydown', function (e) {

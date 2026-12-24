@@ -672,7 +672,7 @@
     tieu: { ic: '🎯', sp: 'm-tieu', ten: 'Phi tiêu', mo: '10 phi tiêu, em tự chọn vòng: ngoài dễ 1 điểm, giữa 2, hồng tâm khó 3.' },
     co: { ic: '🎲', sp: 'm-co', ten: 'Đường về đích', mo: '10 lượt gieo xúc xắc, trả lời câu ở ô định tới — đúng mới được đi.' },
     tau: { ic: '🚂', sp: 'm-tau', ten: 'Đoàn tàu 10 toa', mo: '10 câu trộn đủ dạng: 2 câu khởi động, rồi khó dần — nửa sau là câu khó. Mỗi câu đúng chất hàng lên một toa.' },
-    keo: { ic: '🪢', sp: 'm-keo', ten: 'Kéo co với Rồng con', mo: '10 câu: đúng thì em kéo dây về mình, sai thì Rồng con kéo lại. Hết câu bên nào dẫn thì thắng.' },
+    keo: { ic: '🤼', sp: 'm-keo', ten: 'Kéo co với Rồng con', mo: '10 câu: đúng thì em kéo dây về mình, sai thì Rồng con kéo lại. Hết câu bên nào dẫn thì thắng.' },
     toc: { ic: '⏳', sp: 'm-toc', ten: 'Nhanh tay 10 câu', mo: '10 câu, mỗi câu có đồng hồ cát đếm ngược — hết giờ tính sai. Giữ chuỗi đúng 🔥 thật dài!' }
   };
   // 2026-12-09 co giao: moi tro deu dung 10 cau moi luot goi hoc sinh

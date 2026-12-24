@@ -48,7 +48,7 @@ html.ltr-open, html.ltr-open body { overflow: hidden; }
 .ltr-qr svg { width: 100%; height: auto; display: block; }
 .ltr-qr-the p { margin: 6px 0 0; font-weight: 700; }
 .ltr-lb { color: var(--nau); }
-.ltr-ma { font-size: clamp(2.4rem, 5vw, 4.2rem); font-weight: 900; letter-spacing: .08em; color: #2a1a5e; }
+.ltr-ma { font-size: clamp(2.2rem, 3.6vw, 3.6rem); font-weight: 900; letter-spacing: .08em; color: #2a1a5e; white-space: nowrap; }
 .ltr-sanh-phai { display: flex; flex-direction: column; gap: 12px; padding: 18px; border: 4px solid var(--vien); border-radius: 26px; background: rgba(255, 250, 240, .96); box-shadow: 0 8px 0 var(--vien); }
 .ltr-sanh-phai h2 { margin: 0; font-size: clamp(1.4rem, 2.6vw, 2.1rem); color: var(--nhan); }
 .ltr-sanh-phai h2 [lang="zh"] { color: var(--nau); font-size: .75em; }

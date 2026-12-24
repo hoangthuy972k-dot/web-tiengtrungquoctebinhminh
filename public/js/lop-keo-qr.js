@@ -72,7 +72,7 @@
     root.setAttribute('role', 'dialog');
     root.setAttribute('aria-label', 'Kéo co tri thức — thi qua mã QR');
     root.innerHTML = '<div class="ltr-nen" aria-hidden="true"><span class="ltr-may m1"></span><span class="ltr-may m2"></span><span class="ltr-doi"></span></div>' +
-      '<header class="ltr-bar"><span class="ltr-tit">🪢 Kéo co tri thức <small>· thi qua mã QR</small></span><span class="ltr-nhan" id="lkqNhan"></span>' +
+      '<header class="ltr-bar"><span class="ltr-tit">🤼 Kéo co tri thức <small>· thi qua mã QR</small></span><span class="ltr-nhan" id="lkqNhan"></span>' +
       '<span class="ltr-gian"></span><button type="button" class="ltr-nut-nho" data-act="tieng" id="lkqTieng">🔊</button>' +
       '<button type="button" class="ltr-nut-nho" data-act="full">⛶ Toàn màn hình</button><button type="button" class="ltr-nut-nho" data-act="dong">✕ Đóng</button></header>' +
       '<div class="ltr-man" id="lkqMan"></div><div class="ltr-toast" id="lkqToast" aria-live="polite" hidden></div>';
@@ -168,14 +168,14 @@
       '<div class="ltr-qr-the"><div class="ltr-qr">' + qrSvg(link) + '</div>' +
         '<p>Quét mã hoặc vào <b>' + esc(location.host) + '/choi</b></p><p class="ltr-lb">Mã phòng</p><p class="ltr-ma">' + maDep(S.room.ma) + '</p></div>' +
       '<div class="ltr-sanh-phai">' +
-        '<h2>🪢 Kéo co tri thức <span lang="zh">拔河</span></h2>' +
+        '<h2>🤼 Kéo co tri thức <span lang="zh">拔河</span></h2>' +
         '<p class="ltr-luat">📱 Các em quét mã, nhập tên và <b>chọn tổ</b>. Mỗi câu hỏi hiện trên màn chiếu và trên điện thoại của hai tổ đang đấu. ' +
           'Tổ có <b>tỉ lệ bạn trả lời đúng cao hơn</b> kéo dây về phía mình 1 nấc (tổ đông người không lợi thế); bằng nhau thì tổ đúng nhanh hơn kéo. Các tổ khác cổ vũ, chờ lượt.</p>' +
         '<div class="lkq-cap">' + oChon('L') + '<b>⚔</b>' + oChon('R') + '</div>' +
         '<div id="lkqChon"></div>' +
         '<div class="ltr-dem" id="lkqDem"></div>' +
         '<div id="lkqDs"></div>' +
-        '<button type="button" class="ltr-go" data-act="batdau" id="lkqGo">🪢 Bắt đầu trận</button>' +
+        '<button type="button" class="ltr-go" data-act="batdau" id="lkqGo">🤼 Bắt đầu trận</button>' +
       '</div></div>';
     veChon();
     veDsSanh();
@@ -196,7 +196,7 @@
     var ds = S.info ? S.info.ds : [];
     $('#lkqDem').innerHTML = ds.length ? '<b>' + ds.length + '</b> bạn đã vào phòng' : 'Chưa có bạn nào vào — mở điện thoại quét mã QR nhé!';
     var chua = ds.filter(function (x) { return x.to < 0; });
-    el.innerHTML = '<div class="ltr-sanh-to" style="--n:' + Math.min(S.to.length, 3) + '">' + S.to.map(function (t, i) {
+    el.innerHTML = '<div class="ltr-sanh-to" style="--n:' + (S.to.length === 4 ? 4 : Math.min(S.to.length, 3)) + '">' + S.to.map(function (t, i) {
       var tv = ds.filter(function (x) { return x.to === i; });
       var dau = i === S.L || i === S.R;
       return '<div class="ltr-sanh-lan' + (dau ? ' lkq-dau' : '') + '" style="--c:' + t.mau + '"><div class="ltr-lan-ten">' + (dau ? '⚔ ' : '') + esc(t.ten) + ' <small>' + tv.length + ' bạn</small></div>' +
@@ -209,7 +209,7 @@
     var go = $('#lkqGo');
     if (go) {
       go.disabled = !nL || !nR;
-      go.textContent = !nL || !nR ? '🪢 Chờ cả hai tổ có bạn vào…' : '🪢 Bắt đầu trận: ' + ten(S.L) + ' ⚔ ' + ten(S.R);
+      go.textContent = !nL || !nR ? '🤼 Chờ cả hai tổ có bạn vào…' : '🤼 Bắt đầu trận: ' + ten(S.L) + ' ⚔ ' + ten(S.R);
     }
   }
 
@@ -388,7 +388,7 @@
     root.hidden = false;
     document.documentElement.classList.add('ltr-open');
     if (S.to.length < 2 || !S.goc.length) {
-      $('#lkqMan').innerHTML = '<div class="ltr-het"><h2>🪢 Chưa chơi được</h2><p class="ltr-luat">' +
+      $('#lkqMan').innerHTML = '<div class="ltr-het"><h2>🤼 Chưa chơi được</h2><p class="ltr-luat">' +
         (S.to.length < 2 ? 'Kéo co cần ít nhất 2 tổ — chọn số tổ ở màn chuẩn bị.' : 'Các bài đang chọn chưa có câu trắc nghiệm.') + '</p>' +
         '<button type="button" class="ltr-go" data-act="dong">← Quay lại</button></div>';
       return;

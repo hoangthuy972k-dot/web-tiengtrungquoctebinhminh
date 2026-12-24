@@ -9,7 +9,7 @@
   var PW_KEY = 'hyv_admin_pw', LIST_KEY = 'hyv_ufo_lists', PREF_KEY = 'hyv_mieng_nguon';
   var NOI_DUNG = ['Viết chữ Hán', 'Đọc bài', 'Từ vựng', 'Ngữ pháp', 'Hội thoại'];
   // Thuong nong trai (POST /api/admin/farm-thuong): qua cho san, em mo nong trai la nhan. Diem 9–10 tu gui qua.
-  var QUA_NT = [['xu50', '🪙 50 xu'], ['xu100', '🪙 100 xu'], ['hat', '🌱 Hạt giống quý'], ['con', '🐄 Vật nuôi quý'], ['sp', '📦 Hoàn sản vật']];
+  var QUA_NT = [['xu50', '💰 50 xu'], ['xu100', '💰 100 xu'], ['hat', '🌱 Hạt giống quý'], ['con', '🐄 Vật nuôi quý'], ['sp', '📦 Hoàn sản vật']];
   var quaChon = 'xu50';
   // "Hoàn sản vật": tra lai mon hang em bi mat (chi tung ban). Danh muc lay tu GET /api/admin/farm-sp
   var SP_DS = null, spK = '', spN = 1;

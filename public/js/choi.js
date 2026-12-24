@@ -517,7 +517,7 @@
   }
   function veBangChuong(d) {
     var c = d.cau || {}, b = $('rcBang'), t, cls;
-    if (c.cuu) { t = '🛟 CÂU CỨU TRỢ — đúng và nhanh để trở lại sàn!'; cls = 'is-cuu'; }
+    if (c.cuu) { t = '🆘 CÂU CỨU TRỢ — đúng và nhanh để trở lại sàn!'; cls = 'is-cuu'; }
     else if (c.cuoi) { t = '🔔 CÂU CHUÔNG VÀNG' + (d.con ? '' : ' · luyện tập, không tính điểm'); cls = 'is-vang'; }
     else if (d.con) { t = '🟡 Em đang trên sàn — trả lời đúng để ở lại!'; cls = 'is-con'; }
     else { t = 'Em đã rời sàn — luyện tập, không tính điểm'; cls = 'is-luyen'; }

@@ -487,3 +487,9 @@
 .dm-xd { background: var(--color-green-50); }
 .dm-xd.is-plus { background: var(--color-gold-500); }
 .dm-xd.is-plus .dm-in { font-weight: 800; }
+
+/* So diem lop: nut tai file Excel */
+.dm-xuat { margin: 4px 0 10px; display: flex; justify-content: flex-end; }
+.dm-xuat-nut { font: inherit; font-weight: 700; font-size: .92rem; color: #fff; background: #1f7a4a; border: 0; border-radius: var(--radius-pill); padding: 9px 18px; min-height: 40px; cursor: pointer; box-shadow: 0 3px 0 #145634; }
+.dm-xuat-nut:hover { background: #23894f; }
+.dm-xuat-nut:focus-visible { outline: 3px solid #f5b942; outline-offset: 2px; }

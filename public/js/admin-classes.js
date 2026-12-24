@@ -174,6 +174,7 @@
         'thiếu phần nào thì chia lại cho phần đang có — chưa có điểm cuối kì là điểm <i>tạm tính</i>. Cả lớp thấy điểm của nhau ở Bảng lớp (trang chủ học sinh); em nào cũng thấy cách tính điểm của mình.</p>' +
       htmlDan(r.every(function (x) { return x.final == null; })) +
       '<p class="tc-hint dm-dan-ok" id="dmSaved">' + esc(danBaoCuoi) + '</p>' +
+      (window.XlsxNho ? '<p class="dm-xuat"><button type="button" class="dm-xuat-nut" data-xuat-diem="1">⬇ Tải bảng điểm (file Excel)</button></p>' : '') +
       '<div class="admin-table-wrap"><table class="admin-table dm-table">' +
         '<thead><tr><th>#</th><th>Học sinh</th><th>Chuyên cần</th><th title="Sao tích luỹ · số nhỏ là sao tuần này">⭐ Sao</th><th>Xây dựng</th><th>Miệng</th><th>Cuối kì</th><th title="Cuối kì 60% + Miệng 25% + Chuyên cần 15%, cộng thưởng xây dựng">Tổng kết</th></tr></thead>' +
         '<tbody>' + rows + '</tbody>' +
@@ -725,6 +726,9 @@
         }
       });
     });
+    $all('[data-xuat-diem]', box).forEach(function (b) {
+      b.addEventListener('click', function () { xuatDiem(C); });
+    });
     $all('[data-csv]', box).forEach(function (b) {
       b.addEventListener('click', function () {
         var a = C.assignments.filter(function (x) { return x.id === b.getAttribute('data-csv'); })[0];
@@ -773,6 +777,30 @@
         run(api('POST', '/api/admin/members', { userId: sel.getAttribute('data-user'), classId: v === '__out' ? '' : v }));
       });
     });
+  }
+
+  // Tai so diem lop ra file Excel (.xlsx) — so la o so trong Excel (tinh trung binh, loc, sap xep duoc)
+  function xuatDiem(C) {
+    if (!diemData || diemData.classId !== selClass || !window.XlsxNho) return;
+    var lop = C.classes.filter(function (c) { return c.id === selClass; })[0];
+    var ten = lop ? lop.name : 'Lớp';
+    var hom = new Date(), ngay = ('0' + hom.getDate()).slice(-2) + '/' + ('0' + (hom.getMonth() + 1)).slice(-2) + '/' + hom.getFullYear();
+    var so = function (x) { return x == null || x === '' || isNaN(Number(x)) ? '' : Math.round(Number(x) * 100) / 100; };
+    var dong = [['Sổ điểm lớp ' + ten + ' — tải ngày ' + ngay],
+      ['STT', 'Học sinh', 'Chuyên cần (bài đã làm)', 'Tổng số bài', 'Sao tích luỹ', 'Xây dựng', 'Miệng', 'Cuối kì', 'Tổng kết', 'Ghi chú']];
+    diemData.roster.forEach(function (s, i) {
+      var ghi = [];
+      if (!s.joined) ghi.push('chưa vào lớp trên web');
+      if (s.tk != null && s.tkTam) ghi.push('tổng kết tạm tính (chưa có điểm cuối kì)');
+      if (s.mieng != null && !s.miengTay && s.miengTb != null) ghi.push('miệng = TB ' + s.miengSo + ' lần gọi lên bảng');
+      dong.push([s.no || (i + 1), s.name, so(s.chuyenCan), so(s.tongBai), s.joined ? so((s.sao && s.sao.total) || 0) : '',
+        s.build ? so(s.build) : '', so(s.mieng), so(s.final), so(s.tk), ghi.join('; ')]);
+    });
+    dong.push([]);
+    dong.push(['', 'Tổng kết = Cuối kì 60% + Miệng 25% + Chuyên cần 15%, cộng +0,1 mỗi điểm xây dựng (tối đa +1), không quá 10.']);
+    var tep = 'so-diem-' + String(ten).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D')
+      .replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase() + '-' + hom.getFullYear() + ('0' + (hom.getMonth() + 1)).slice(-2) + ('0' + hom.getDate()).slice(-2);
+    window.XlsxNho.tai(tep, { ten: 'Sổ điểm', dong: dong, rong: [6, 32, 12, 11, 11, 10, 9, 9, 10, 44], dauDam: 2, dongBang: 2, gop: ['A1:J1'] });
   }
 
   function csvAssign(a) {

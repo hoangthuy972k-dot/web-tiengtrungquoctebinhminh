@@ -92,7 +92,13 @@ module.exports = function (app, o) {
       ')'
     );
   }
-  async function nap() {
+  let dangNap = null; // MySQL: 2 yeu cau ngay sau khi khoi dong dung chung 1 lan nap (khong de lan nap sau ghi de S)
+  function nap() {
+    if (S) return Promise.resolve(S);
+    if (!dangNap) dangNap = napThat().finally(() => { dangNap = null; });
+    return dangNap;
+  }
+  async function napThat() {
     if (S) return S;
     const moi = { hs: {}, tuan: {} };
     if (!o.USE_DB) {

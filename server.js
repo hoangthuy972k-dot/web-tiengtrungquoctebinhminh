@@ -2160,7 +2160,8 @@ const nongTrai = require('./nong-trai')(app, {
   // Vi sao dung chung: sao da doi the giu chuoi (chuoi-giu.js) cung tru vao so du nong trai
   saoTieuNgoai: (uid) => (HOC_THEM_DEPS.chuoiGiu ? HOC_THEM_DEPS.chuoiGiu.saoDaTieu(uid) : 0),
 });
-HOC_THEM_DEPS.saoTieuNongTrai = nongTrai.saoTieuCua; // chuoi-giu.js: so du sao = tong - nong trai - the giu chuoi
+HOC_THEM_DEPS.saoTieuNongTrai = nongTrai.saoTieuCua;
+HOC_THEM_DEPS.khoaVi = (uid, fn) => nongTrai.lanLuot(uid, fn); // chuoi-giu.js: doi the giu chuoi cung hang doi voi nong trai -> 2 tab mua cung luc khong tieu lo sao // chuoi-giu.js: so du sao = tong - nong trai - the giu chuoi
 // Thi tren lop (/thi-lop giao vien, /thi hoc sinh): de lay tu kho thi thu HSK — xem thi-lop.js
 const thiLop = require('./thi-lop')(app, {
   DATA_DIR, USE_DB, db: () => dbPool, readJsonFile, writeJsonFile, requireAdmin, asyncRoute,

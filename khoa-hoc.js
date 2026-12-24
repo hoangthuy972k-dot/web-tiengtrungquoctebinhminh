@@ -304,7 +304,7 @@ module.exports = function (app, o) {
     // Nhan xet dai hon (2026-12-24): cot comment VARCHAR(500) -> TEXT (chi doi 1 lan, xem kieu cot truoc)
     try {
       const [c] = await db.query("SELECT DATA_TYPE AS t FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'kh_nop' AND COLUMN_NAME = 'comment'");
-      if (c.length && String(c[0].t).toLowerCase() === 'varchar') await db.query('ALTER TABLE kh_nop MODIFY comment TEXT NULL');
+      if (c.length && String(c[0].t).toLowerCase() === 'varchar') await db.query('ALTER TABLE kh_nop MODIFY `comment` TEXT NULL');
     } catch (e) { console.error('khoa-hoc: doi cot nhan xet loi —', e.message); }
     // Mau nhan xet cua co (ngan hang nhan xet mau): 1 dong trong cai_dat_web
     await db.query('CREATE TABLE IF NOT EXISTS cai_dat_web (k VARCHAR(80) PRIMARY KEY, data MEDIUMTEXT NOT NULL, updated_ms BIGINT NOT NULL)');

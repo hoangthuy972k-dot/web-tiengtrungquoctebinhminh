@@ -109,7 +109,8 @@ module.exports = function (app, o) {
   // Doi sao lay 1 the giu chuoi
   app.post('/api/chuoi-giu/mua', o.requireAuth, o.asyncRoute(async (req, res) => {
     const uid = req.user.id;
-    const kq = await tuanTu(uid, async () => {
+    const khoaVi = o.khoaVi || ((u, f) => f());
+    const kq = await khoaVi(uid, () => tuanTu(uid, async () => {
       const r = await doc(uid);
       if (conThe(r) >= TOI_DA) return { loi: 'Em đang giữ đủ ' + TOI_DA + ' thẻ rồi — dùng bớt rồi đổi thêm nhé.' };
       const co = await saoCo(uid, r);
@@ -118,7 +119,7 @@ module.exports = function (app, o) {
       r.saoTieu += GIA;
       await ghi(uid, r);
       return Object.assign(choClient(r), { ok: true, sao: co - GIA });
-    });
+    }));
     if (kq.loi) return res.status(400).json({ error: kq.loi });
     res.json(kq);
   }));

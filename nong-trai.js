@@ -3313,7 +3313,7 @@ module.exports = function ganNongTrai(app, d) {
 
   // _thuCau: chi de chay tools/thu-cau-nong-trai.js (kiem tra cau hoi chi thuoc bai em da hoc / duoc giao)
   // saoTieuCua: chuoi-giu.js tinh so du sao chung (tong - nong trai - the giu chuoi)
-  return { initTable: initTatCa, saoTieuCua: async (userId) => (await doc(userId)).saoTieu || 0, _thuCau: { deChuHanKt, deCaKt, ghiOn, DO_KHO, doKho, XP_LV, lvTuXp, traThuongCap, thuongCap, deVung: phieuLuu.deVung, VUNG: phieuLuu.VUNG, cauTruyen: phieuLuu.cauTruyen } };
+  return { initTable: initTatCa, lanLuot, saoTieuCua: async (userId) => (await doc(userId)).saoTieu || 0, _thuCau: { deChuHanKt, deCaKt, ghiOn, DO_KHO, doKho, XP_LV, lvTuXp, traThuongCap, thuongCap, deVung: phieuLuu.deVung, VUNG: phieuLuu.VUNG, cauTruyen: phieuLuu.cauTruyen } };
 };
 
 // Cho cong cu thu (tools/thu-kinh-te-nong-trai.js): ham thuan cua vong quay

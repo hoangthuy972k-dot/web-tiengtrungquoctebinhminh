@@ -728,3 +728,36 @@ body.co-lo-trinh .tab-nav,body.co-lo-trinh .h5-road{display:none;}
 /* Cac khoi dinh khac nam duoi thanh lo trinh (--lt-cao = chieu cao thanh, lesson-engine.js dat) */
 body.co-lo-trinh .audio-box.real-box{top:calc(var(--lt-cao,88px) + 10px);}
 body.co-lo-trinh .nd-kho{top:calc(var(--lt-cao,88px) + 8px);}
+
+/* ══ Doc theo cau (doc-cap.js, lesson-engine.js dlgDc*) — 2026-12-24 ══
+   Trang bai khong nap style.css -> khai bao lai token ma doc-cap.css dung (lay theo bien cua trang,
+   nen toi tu doi qua toi-bai.css). O nghia tu (.dc-o-tu) va bo the on (.dc-on) gan vao body nen cung khai bao. */
+.dlg-dc,.dc-o-tu,.dc-on{
+  --lop-vien:#2b1d3a;--lop-giay:#fffdf8;--lop-bong:rgba(43,29,58,0.38);--lop-mo:rgba(43,29,58,0.12);
+  --lop-nhan-chu:#ffd98a;--lop-o:#eadbc6;--lop-chon:#e9a23b;--lop-dung:#2f8a57;--lop-sai:#b8432f;
+  --color-gray-900:var(--ink);--color-gray-800:var(--ink2);--color-gray-700:var(--mid);
+  --color-text-muted:var(--soft);--color-pinyin:var(--py);--color-gold-50:var(--gold-l);
+  --font-latin:'Be Vietnam Pro','Noto Serif SC',sans-serif;
+}
+html.ho-tro-toi[data-theme="dark"] .dlg-dc,html.ho-tro-toi[data-theme="dark"] .dc-o-tu,html.ho-tro-toi[data-theme="dark"] .dc-on{
+  --lop-vien:#120d17;--lop-giay:var(--card,#292522);--lop-bong:rgba(0,0,0,0.55);--lop-mo:rgba(0,0,0,0.35);
+  --lop-nhan-chu:#2a1c12;--lop-o:#4a403a;--lop-dung:#4cb47c;--lop-sai:#e0654f;--color-gold-50:#352a18;
+}
+html.ho-tro-toi[data-theme="dark"] .dlg-dc .dc-chip[aria-pressed="true"]{background:var(--lop-chon);color:#2a1c12;}
+html.ho-tro-toi[data-theme="dark"] .dlg-dc .dc-loa,html.ho-tro-toi[data-theme="dark"] .dc-o-tu .dc-nut:not(.is-chinh),html.ho-tro-toi[data-theme="dark"] .dc-on .dc-nut:not(.is-chinh){color:var(--ink);border-color:var(--lop-o);}
+html.ho-tro-toi[data-theme="dark"] .dlg-dc .dc-dong.is-doc{background:#3a2e1a;}
+.dlg-dc .dc-zh,.dlg-dc .dc-cuoi-tu,.dc-o-zh,.dc-on-zh{font-family:'Noto Serif SC',serif;}
+.dlg-dc-hang{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 14px;}
+.dlg-dc-nut{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:2px solid var(--sky);border-radius:99px;background:var(--sky-l);color:var(--sky-d);font:inherit;font-size:0.88rem;font-weight:700;cursor:pointer;}
+.dlg-dc-nut:hover{background:var(--sky);color:#fff;}
+.dlg-dc-nut[aria-pressed="true"]{border-color:var(--border);background:transparent;color:var(--mid);}
+.dlg-dc-nut[aria-pressed="true"]:hover{border-color:var(--sky);color:var(--sky);background:transparent;}
+.dlg-dc-nut:disabled{opacity:0.6;cursor:progress;}
+.dlg-dc-nut:focus-visible{outline:3px solid var(--cold);outline-offset:2px;}
+.dlg-dc-meo{font-size:0.78rem;color:var(--soft);}
+.dlg-dc[hidden],.dlg-card.dc-bat .dlg-full{display:none;}
+.dlg-dc-phat-hang{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:0 0 12px;}
+.dlg-dc-goi-y{font-size:0.8rem;color:var(--soft);}
+/* YCT che do Tung cau dang bat: an trinh doc (Tung cau da to tung cau) */
+.dlg-card.tc-bat .dlg-dc-hang,.dlg-card.tc-bat .dlg-dc{display:none;}
+@media (max-width:640px){.dlg-dc .dc-zh{font-size:1.25rem;}.dlg-dc .dc-dong{padding:6px 4px 6px 8px;}}

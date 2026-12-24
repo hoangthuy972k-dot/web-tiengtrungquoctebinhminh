@@ -226,6 +226,7 @@ function showTab(id,btn){
   // Luyen noi: nap khi mo buoc; roi buoc thi tat micro
   if(id==='speak') buildSpeaking(0); else if(window.LuyenNoi) window.LuyenNoi.stop();
   if(id==='dialog'){ var a=document.querySelector('.dlg-tb.active'),ai=a?parseInt(a.dataset.idx,10)||0:0; markDlgViewed(ai); dlgTcDocCau(ai); }
+  else if(typeof dlgDcDungHet==='function') dlgDcDungHet(); // roi Bai khoa: trinh doc ngung doc
 }
 
 // ══════════════════════════════════════════
@@ -810,6 +811,8 @@ function buildDialogs(){
       '</div>'):'');
     // YCT: che do "Tung cau" (tung-cau.js) — nut doi sang lai khi dang xem ca bai
     if(DLG_TC) h+='<button type="button" class="dlg-che-do" hidden>👆 Từng câu</button><div class="dlg-tc"></div>';
+    // Doc theo cau (doc-cap.js): nut bat / tat + cho ve trinh doc
+    if(d.lines&&d.lines.length) h+=dlgDcNutHtml()+'<div class="dlg-dc" hidden></div>';
     h+='<div class="dlg-full">';
     d.lines.forEach(function(l){
       // Kieu chat (bai co trucQuanData): nguoi thu 2, 4 o ben phai; con lai giu nhu cu
@@ -829,6 +832,7 @@ function buildDialogs(){
     w.appendChild(div);
   });
   dlgGanLam(w);
+  dlgDcGan(w);
   if(DLG_TC) dlgTcNap();
   if(AUDIO_BASE && !document.getElementById('dlg-extra-wrap')){
     let extraWrap=null,idx=1;
@@ -865,6 +869,7 @@ function showDlg(i,btn){
   document.getElementById('dlg'+i).classList.add('active');
   if(!btn) btn=document.querySelector('.dlg-tb[data-idx="'+i+'"]');
   if(btn) btn.classList.add('active');
+  dlgDcDungHet();
   markDlgViewed(i);
   dlgTcDocCau(i);
 }
@@ -1011,6 +1016,112 @@ function dlgTcDocCau(i){
     var sec=document.getElementById('dialog');
     if(sec&&sec.classList.contains('active')&&dlgTcCoBam())speakZh((c.querySelector('.tc-zh')||{}).textContent||'');
   }else dlgDanhDauCuoi(i);
+}
+
+// ── Doc theo cau (public/js/doc-cap.js + css/doc-cap.css, cung ?v= voi file nay) — 2026-12-24 ──
+// Nut "Đọc theo câu" o moi doan Bai khoa / Hoi thoai: bat thi thay bong bong bang trinh doc dung chung
+// voi trang chu va /truyen: to cau dang doc, toc do 0,5–1,5× (hyv_doc_toc), pinyin Luon hien / Chi tu kho / An
+// (hyv_py_doc), cham tu xem nghia + "+ Sổ từ" (so-tu.js), the cuoi "Em vừa gặp N từ mới · M từ đã biết".
+// Lua chon nho o hyv_doc_bai ('1' = bat, ap cho moi doan, moi bai). Tat -> bong bong cu nhu truoc
+// (pinyin mo dan theo PinyinCheDo / hyv_py_bai giu nguyen). Doan co file mp3 goc: "Nghe cả bài" phat file
+// do (to cau uoc luong), khong co thi giong may doc tung cau.
+var DLG_DC_KHOA='hyv_doc_bai',dlgDc=[],dlgDcNapP=null;
+function dlgDcMuon(){try{return localStorage.getItem(DLG_DC_KHOA)==='1';}catch(e){return false;}}
+function dlgDcNutHtml(){
+  var bat=dlgDcMuon();
+  return '<div class="dlg-dc-hang"><button type="button" class="dlg-dc-nut" data-dc-bat aria-pressed="'+bat+'">'+
+    (bat?'<span aria-hidden="true">💬</span> Xem kiểu bong bóng':'<span aria-hidden="true">📖</span> Đọc theo câu')+'</button>'+
+    (bat?'':'<span class="dlg-dc-meo">tô câu đang đọc · chỉnh tốc độ · chạm từ xem nghĩa</span>')+'</div>';
+}
+function dlgDcNap(){
+  if(window.DocCap) return Promise.resolve();
+  if(!dlgDcNapP){
+    var q=LE_V?'?v='+LE_V:'';
+    // Sổ từ (nut "+ Sổ từ" trong o nghia): khong can doi, doc-cap.js tu an nut khi chua co SoTu
+    if(!window.SoTu&&!document.querySelector('script[src*="/js/so-tu.js"]')){
+      lnNapTep('/css/so-tu.css'+q,true).catch(function(){});
+      lnNapTep('/js/so-tu.js'+q).catch(function(){});
+    }
+    dlgDcNapP=Promise.all([
+      lnNapTep('/css/doc-cap.css'+q,true).catch(function(){}),
+      lnNapTep('/js/doc-cap.js'+q)
+    ]).catch(function(){dlgDcNapP=null;});
+  }
+  return dlgDcNapP;
+}
+function dlgDcSach(s){return String(s==null?'':s).replace(/<[^>]*>/g,'').trim();}
+// Tu dien cho trinh doc: tu moi cua bai (On tap + Sổ từ do doc-cap.js tu them)
+function dlgDcTu(){
+  return (typeof vocabData!=='undefined'&&vocabData?vocabData:[]).filter(function(v){return v&&v.zh;})
+    .map(function(v){return {zh:dlgDcSach(v.zh),py:dlgDcSach(v.py),vn:dlgDcSach(v.vn),hv:dlgDcSach(v.hv)};});
+}
+function dlgDcCap(){var m=location.pathname.match(/\/(?:([a-z0-9]+)-)?bai-\d+\.html/);return m?(m[1]||'hsk2'):'';}
+function dlgDcVe(i){
+  var d=dialogData[i],card=document.getElementById('dlg'+i),hop=card&&card.querySelector('.dlg-dc');
+  if(!d||!hop||!window.DocCap||dlgDc[i])return;
+  hop.innerHTML='<div class="dlg-dc-phat-hang"><button type="button" class="dc-nut is-chinh" data-dc-phat></button>'+
+    '<span class="dlg-dc-goi-y">Chạm 🔊 để nghe từng câu · chạm một từ để xem nghĩa</span></div><div class="dlg-dc-ke"></div>';
+  var nut=hop.querySelector('[data-dc-phat]');
+  function veNut(chay){nut.innerHTML=chay?'<span aria-hidden="true">⏸</span> Dừng':'<span aria-hidden="true">▶</span> Nghe cả bài';}
+  veNut(false);
+  var tuBai=dlgDcTu().map(function(v){return v.zh;});
+  dlgDc[i]=window.DocCap.ke(hop.querySelector('.dlg-dc-ke'),{
+    dong:d.lines.map(function(l){return {zh:dlgDcSach(l.zh),py:dlgDcSach(l.py),vn:dlgDcSach(l.vn),sp:l.sp||0};}),
+    cap:location.pathname,capDoc:dlgDcCap(),url:location.pathname,che:'doc',cuoi:true,
+    tu:dlgDcTu(),tuBai:tuBai,
+    // file mp3 goc cua doan (neu co) — hideDialogAudioIfMissing go hop audio khi file khong co
+    audio:card.querySelector('.audio-box .real-audio'),
+    tenVai:function(sp){var n=d.nguoi&&d.nguoi[sp];return n&&n.ten?n.ten:(spLetters[sp]||'A');},
+    onPhat:function(){markDlgLam(i);},
+    onHet:function(){markDlgLam(i);},
+    onTrangThai:veNut
+  });
+  nut.addEventListener('click',function(){
+    var k=dlgDc[i];if(!k)return;
+    if(k.dangChay())k.dung();else{dlgDcDungHet(i);k.phat();}
+  });
+}
+// Bat / tat trinh doc cho moi doan
+function dlgDcDoi(bat){
+  try{localStorage.setItem(DLG_DC_KHOA,bat?'1':'0');}catch(e){}
+  dlgDcDungHet();
+  var w=document.getElementById('dlg-wrap');
+  if(!w)return;
+  w.querySelectorAll('.dlg-dc-hang').forEach(function(h){h.outerHTML=dlgDcNutHtml();});
+  if(!bat){
+    w.querySelectorAll('.dlg-card').forEach(function(c){c.classList.remove('dc-bat');var h=c.querySelector('.dlg-dc');if(h)h.hidden=true;});
+    if(window.DocCap)window.DocCap.dongTu(false);
+    return;
+  }
+  w.querySelectorAll('.dlg-dc-nut').forEach(function(b){b.disabled=true;});
+  dlgDcNap().then(function(){
+    w.querySelectorAll('.dlg-dc-nut').forEach(function(b){b.disabled=false;});
+    if(!window.DocCap||!dlgDcMuon()){
+      if(!window.DocCap){try{localStorage.setItem(DLG_DC_KHOA,'0');}catch(e){}w.querySelectorAll('.dlg-dc-hang').forEach(function(h){h.outerHTML=dlgDcNutHtml();});}
+      return;
+    }
+    dialogData.forEach(function(_,i){
+      var c=document.getElementById('dlg'+i),h=c&&c.querySelector('.dlg-dc');
+      if(!h)return;
+      dlgDcVe(i);
+      h.hidden=false;
+      c.classList.add('dc-bat');
+    });
+  });
+}
+// Ngung doc o moi doan (tru doan tru)
+function dlgDcDungHet(tru){
+  dlgDc.forEach(function(k,i){if(k&&i!==tru&&k.dangChay())k.dung();});
+}
+function dlgDcGan(w){
+  if(w._dlgDc)return;
+  w._dlgDc=true;
+  w.addEventListener('click',function(e){
+    var b=e.target.closest('[data-dc-bat]');
+    if(b)dlgDcDoi(b.getAttribute('aria-pressed')!=='true');
+  });
+  // Lan truoc em da chon doc theo cau -> mo lai luon
+  if(dlgDcMuon())dlgDcDoi(true);
 }
 
 // ══════════════════════════════════════════

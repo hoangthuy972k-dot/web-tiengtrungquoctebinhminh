@@ -72,7 +72,7 @@
   /* 2026-12-26 "Giọng Hi Hán" — de giong doc giong nhau tren moi may (co giao: nong trai / lop hoc phai giong trang bai):
      che do Tu dong (chua chon giong) tren may co giong Trung nhung khong phai giong "rat tu nhien" (Google cua Chrome,
      giong san cua Android…) -> uu tien file Edge Xiaoxiao tao san; chon han "Giọng Hi Hán" trong hop Chọn giọng -> luon file.
-     Khong dung file cho doan dai (> 60 chu) va trinh doc co toc do rieng (truyen, doc-cap) — de ca doan 1 giong.
+     Doan dai > 120 chu (khong co file tao san) -> giong may. Trinh doc co toc do rieng (truyen, doc-cap): file + playbackRate.
      File thieu -> doc bang giong may (khong bao loi). */
   var HIHAN = '@hihan';
   function fileMacDinh() {
@@ -90,7 +90,7 @@
     if (!fileMacDinh()) return false;
     if (t === undefined) return true;
     if (giongChon() === HIHAN) return true;
-    return String(t).length <= 60 && !(it && (it.toc > 0 || (it.u && it.u._hyvTocX > 0)));
+    return String(t).length <= 120; // file tao san chi co cho cau <= 120 chu
   }
   function boDanhDau() { if (!kgTam && !daGhiKhong()) return; kgTam = false; try { localStorage.removeItem(KG_KEY); } catch (e) { /* bo qua */ } }
   function bat() { return !!(cfg && ((cfg.p === 'azure' && cfg.on) || (cfg.gg && khongGiong())) && Date.now() > hongDen); }

@@ -17,7 +17,7 @@
     try { if (/[?&]noel=1\b/.test(location.search)) return true; } catch (e) { /* bo qua */ }
     var d = new Date(Date.now() + 7 * 3600 * 1000); // gio Viet Nam
     var m = d.getUTCMonth() + 1, ngay = d.getUTCDate();
-    return m === 12 || (m === 1 && ngay <= 10);
+    return m === 12 && ngay <= 25; // 2026-12-26 co giao: "đừng để giáng sinh nữa" -> het Noel sau 25/12
   }
   if (!trongMua()) return;
 

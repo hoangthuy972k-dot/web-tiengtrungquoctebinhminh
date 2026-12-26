@@ -1462,7 +1462,7 @@
       });
     } else if (tab === 'tt') {
       // mon mua Noel (noel: 1): chi hien trong mua le, xep len dau
-      if (noelMua()) html += '<p class="nt-noel-loi">🎄 <b>Mùa Noel</b> <span lang="zh">圣诞节</span> Shèngdànjié — mua cây thông rồi bấm vào cây để treo ngôi sao, nơ, quả châu… (bán đến 6/1)</p>';
+      if (noelMua()) html += '<p class="nt-noel-loi">🎄 <b>Mùa Noel</b> <span lang="zh">圣诞节</span> Shèngdànjié — mua cây thông rồi bấm vào cây để treo ngôi sao, nơ, quả châu… (bán đến 25/12)</p>';
       Object.keys(c.TT).filter(function (k) { return (!c.TT[k].doc || c.TT[k].moc) && (!c.TT[k].noel || noelMua()); }).sort(function (a, b) { return (c.TT[b].noel ? 1 : 0) - (c.TT[a].noel ? 1 : 0) || c.TT[a].lv - c.TT[b].lv; }).forEach(function (k) {
         var m = c.TT[k];
         html += theMon(k, m, k, '<p class="nt-the-phu">' + (m.noel ? '<b class="nt-noel-nhan">🎄 Mùa Noel</b> · ' : '') + (m.moc ? '🏛 Công trình mốc cấp · ' : '') + 'Điểm đẹp +' + m.dep + (m.w ? ' · ô 2×2' : '') + '</p>',

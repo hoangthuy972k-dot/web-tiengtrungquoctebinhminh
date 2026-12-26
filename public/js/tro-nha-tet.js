@@ -22,14 +22,14 @@
     { nam: 2029, tet: '2029-02-13', yx: '2029-02-27', con: '鸡' },
     { nam: 2030, tet: '2030-02-03', yx: '2030-02-17', con: '狗' }
   ];
-  var BAT_DAU = '-01-11'; // mua Noel ket thuc 10/1
+  var BAT_DAU = '-12-26'; // 2026-12-26: mua Tet mo ngay sau Noel (25/12) cua NAM TRUOC — khop nong-trai-tet.js
 
   function ngayVN(ms) { return new Date((ms || Date.now()) + 7 * 3600 * 1000).toISOString().slice(0, 10); }
   function muaNay(ms) {
     var hom = ngayVN(ms);
     for (var i = 0; i < TET_BANG.length; i++) {
       var b = TET_BANG[i];
-      if (hom >= b.nam + BAT_DAU && hom <= b.yx) return b;
+      if (hom >= (b.nam - 1) + BAT_DAU && hom <= b.yx) return b;
     }
     return null;
   }

@@ -1684,7 +1684,7 @@ module.exports = function ganNongTrai(app, d) {
       const laO = k === 'o', con = CON[k], tt = TT[k], xgK = xgCua(k), xgM = xgK ? XuongCat.XUONG[xgK] : null;
       if (!laO && !con && !tt && !xgM) throw loi('Không có món này.');
       if (a === 'mua' && tt && tt.doc && !tt.moc) throw loi('Món này là quà độc quyền (Bộ sưu tập chữ Hán, công trình lớp, lễ hội) — không bán ở cửa hàng.');
-      if (a === 'mua' && tt && tt.noel && !Noel.trongMua(ngay)) throw loi(tt.vn + ' chỉ bán trong mùa Noel (17/11 – 6/1) — hẹn em mùa sau nhé!');
+      if (a === 'mua' && tt && tt.noel && !Noel.trongMua(ngay)) throw loi(tt.vn + ' chỉ bán trong mùa Noel (17/11 – 25/12) — hẹn em mùa sau nhé!');
       // cong trinh moc cap: moi em 1 cai (dang dat + trong tui)
       if (a === 'mua' && tt && tt.moc && f.o.filter((o) => o.k === k).length + (f.tui[k] || 0) >= 1) throw loi('Em đã có ' + tt.vn + ' rồi — mỗi công trình mốc cấp chỉ có một.');
       const w = (tt && tt.w) || xgM ? 2 : 1;

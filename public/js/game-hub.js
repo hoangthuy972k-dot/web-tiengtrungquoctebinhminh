@@ -314,8 +314,11 @@
     { id: 'vandong', ten: 'Vận động với camera', ic: '🤸', ds: ['nghieng', 'vd_chem', 'vd_theduc', 'vd_ngoisao', 'vd_dam'] }
   ];
   var NGHE = { doctranh: 1, tocdo: 1, keoco: 1, doantau: 1, domin: 1, manhghep: 1, zombie: 1, chemqua: 1, chaydua: 1, 'noel-cay': 1, 'tet-den': 1, onbaicu: 1 };
+  // Tro Noel chi hien trong mua Noel 17/11–25/12 (gio VN) — het mua thi nhom "Đang mùa lễ hội" chi con tro Tet
+  function noelMua() { var md = new Date(Date.now() + 7 * 3600000).toISOString().slice(5, 10); return md >= '11-17' && md <= '12-25'; }
+  function anTro(k) { return /^noel/.test(k) && !noelMua(); }
   function cacNhom() {
-    var con = {}, kho = window.Arcade.danhSach();
+    var con = {}, kho = window.Arcade.danhSach().filter(function (g) { return !anTro(g.key); });
     kho.forEach(function (g) { con[g.key] = g; });
     var ra = NHOM.map(function (n) {
       return { id: n.id, ten: n.ten, ic: n.ic, ds: n.ds.filter(function (k) { return con[k]; }).map(function (k) { var g = con[k]; delete con[k]; return g; }) };
@@ -327,7 +330,7 @@
 
   /* ---------------- the "Choi ngay" ---------------- */
   function hopGoiY(k) { // tro goi y: khong can camera, khong phai man chon rieng
-    return window.Arcade.kho[k] && !/^(vd_|nghieng$|onbaicu$|thelat$)/.test(k);
+    return window.Arcade.kho[k] && !anTro(k) && !/^(vd_|nghieng$|onbaicu$|thelat$)/.test(k);
   }
   function veNgay() {
     var k = state.goiY;

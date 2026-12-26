@@ -7,18 +7,19 @@
 //  - Cay thong thi tran (moi lop 1 cay, ca lop Tu Do): moi ban treo 1 mon mien phi moi ngay, them mon thi tra it xu;
 //    cang nhieu mon cay cang sang (MOC_SANG). Luu o farm_chung khoa 'noel:<pham vi>:<nam mua>'.
 // May local thu ngoai mua: NT_NOEL=tat (tat mua) / NT_NOEL=bat (bat mua).
-const MUA = { tu: '11-17', den: '01-06' }; // MM-DD, lap lai moi nam
+// 2026-12-26 co giao: "đừng để giáng sinh nữa" -> mua Noel het sau 25/12 (truoc la 6/1); tu 26/12 nong trai sang mua Tet
+const MUA = { tu: '11-17', den: '12-25' }; // MM-DD, lap lai moi nam
 
 function trongMua(ngay) {
   if (process.env.NT_NOEL === 'tat') return false;
   if (process.env.NT_NOEL === 'bat') return true;
   const md = String(ngay || '').slice(5, 10);
-  return md >= MUA.tu || md <= MUA.den;
+  return md >= MUA.tu && md <= MUA.den;
 }
 // Nam cua mua le (mua 2026 = 17/11/2026 .. 6/1/2027)
 function namMua(ngay) {
   const y = Number(String(ngay).slice(0, 4));
-  return String(ngay).slice(5, 10) <= MUA.den ? y - 1 : y;
+  return y; // mua nam trong 1 nam duong lich (17/11..25/12)
 }
 
 // Do trang tri cho cay thong cua tung nong trai (gia xu, toi da moi cay)
@@ -70,7 +71,7 @@ function gan(app, d, h, c) {
   const muaNay = () => trongMua(d.vnDayKey());
   const tomMua = () => {
     const ngay = d.vnDayKey(), nam = namMua(ngay);
-    return { mua: trongMua(ngay), nam, den: (nam + 1) + '-' + MUA.den };
+    return { mua: trongMua(ngay), nam, den: nam + '-' + MUA.den };
   };
   h.ttThem.push(() => ({ noel: tomMua() }));
   const khoaCay = (pk, nam) => 'noel:' + pk + ':' + nam;

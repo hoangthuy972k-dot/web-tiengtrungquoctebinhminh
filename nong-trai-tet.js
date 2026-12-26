@@ -29,8 +29,9 @@ const TET_BANG = [
   { nam: 2031, tet: '2031-01-23', yx: '2031-02-06', gc: '辛亥', con: { zh: '猪', py: 'zhū', vn: 'Lợn (Hợi)' } },
   { nam: 2032, tet: '2032-02-11', yx: '2032-02-25', gc: '壬子', con: { zh: '鼠', py: 'shǔ', vn: 'Chuột (Tý)' } },
 ];
-const TRUOC = 21;          // mo mua 3 tuan truoc Tet
-const SOM_NHAT = '01-07';  // khong som hon 7/1 (mua Noel het 6/1)
+// 2026-12-26 co giao: "nông trại cho về các hoạt động chuẩn bị cho tết" -> mua Tet mo ngay khi het Noel (26/12)
+const TRUOC = 60;          // mo mua toi da 60 ngay truoc Tet...
+const SOM_NHAT = '12-26';  // ...nhung khong som hon 26/12 cua nam truoc (mua Noel het 25/12)
 const PHAO_HOA = 3600000;  // phao hoa trong 1 gio dau nam moi
 const BAN_SOM = 60;        // cho Tet som: do trang tri ban truoc Tet 60 ngay (truoc ca mua le)
 
@@ -39,7 +40,7 @@ const cong = (ngay, n) => new Date(ms(ngay) + n * NGAY).toISOString().slice(0, 1
 const hieu = (a, b) => Math.round((ms(a) - ms(b)) / NGAY);
 TET_BANG.forEach((x) => {
   x.tru = cong(x.tet, -1);
-  const som = x.nam + '-' + SOM_NHAT, bd = cong(x.tet, -TRUOC);
+  const som = (SOM_NHAT > '06-30' ? x.nam - 1 : x.nam) + '-' + SOM_NHAT, bd = cong(x.tet, -TRUOC);
   x.bd = bd < som ? som : bd;
   x.moc = ms(x.tet) - VN; // 00:00 mung 1 gio Viet Nam
   x.me = cong(x.yx, -2);  // do den tu 13 thang Gieng

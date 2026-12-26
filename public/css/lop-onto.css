@@ -95,10 +95,31 @@ html.ot-open, html.ot-open body { overflow: hidden; }
 }
 
 /* ---------- the cai dat ---------- */
+/* --ot-sp: le trai / phai cua the; hang nut cuoi the (Ve / Bat dau) dinh day khung (sticky) nen khong phai cuon
+   moi thay nut Bat dau (the dai khi chon Thi dau qua ma QR); nut nam cuoi luong the nen cuon het xuong khong che hang nao */
 .ot-sanh {
+  --ot-sp: clamp(18px, 2.6vw, 30px);
   width: min(960px, calc(100% - 40px)); box-sizing: border-box;
-  margin: 22px auto; padding: clamp(18px, 2.6vw, 30px);
+  margin: 22px auto; padding: var(--ot-sp) var(--ot-sp) 0;
   animation: ot-pop .35s cubic-bezier(.2, 1.4, .4, 1);
+}
+.ot-sanh .ot-nut-hang {
+  position: sticky; bottom: 0; z-index: 3;
+  margin: 8px calc(-1 * var(--ot-sp)) 0; padding: 12px var(--ot-sp) 14px;
+  border-radius: 0 0 21px 21px; background: linear-gradient(rgba(255, 255, 255, 0), #fff 12px);
+}
+/* Man chieu thap (1366x768, 1280x720, ca khi tru thanh trinh duyet con ~610px): the cai dat gon lai */
+@media (max-height: 820px) and (min-width: 900px) {
+  .ot-sanh { --ot-sp: 24px; margin: 10px auto; padding-top: 14px; }
+  .ot-sanh-dau { margin-bottom: 4px; gap: 16px; }
+  .ot-sanh .ot-logo { width: 78px; border-radius: 20px; }
+  .ot-sanh h2 { font-size: 1.8rem; margin-bottom: 2px; }
+  .ot-sanh .ot-luat { font-size: .98rem; line-height: 1.45; }
+  .ot-sanh .ot-hang { padding: 6px 0; }
+  .ot-sanh .ot-opt, .ot-sanh .ot-socau [data-so] { min-height: 40px; padding-top: 4px; padding-bottom: 4px; }
+  .ot-sanh .ot-ten-to img { width: 30px; height: 30px; }
+  .ot-sanh .ot-ten-to input { padding: 4px 2px; }
+  .ot-sanh .ot-nut-hang { margin-top: 4px; padding: 10px var(--ot-sp) 12px; }
 }
 @keyframes ot-pop { from { transform: scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
 .ot-sanh-dau { display: flex; gap: clamp(14px, 2vw, 26px); align-items: center; margin-bottom: 10px; }
@@ -224,8 +245,10 @@ html.ot-open, html.ot-open body { overflow: hidden; }
 .ot-noi-phai li b { background: var(--do); }
 .ot-cham { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-top: clamp(12px, 2.2vh, 22px); }
 .ot-cham-goi { color: var(--nhat); font-weight: 700; font-size: 1.02rem; }
+/* the lat dap an (choi tren bang va qua ma QR - lop-onto-qr.js): dong ket qua va nut "Cac to ... >" xuong dong khi dong tu
+   cua tro dai (vd. Xe tuan loc "bay toi nha tiep theo, tha qua") - khong day nut ra ngoai the / man */
 .ot-giai {
-  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px 18px;
+  display: grid; grid-template-columns: auto minmax(10em, 1fr) auto; align-items: center; gap: 10px 18px;
   margin-top: clamp(12px, 2vh, 20px); padding: 12px 16px;
   border: 3px solid var(--vien); border-radius: 20px; background: #fff;
   animation: ot-pop .3s cubic-bezier(.2, 1.4, .4, 1);
@@ -233,7 +256,7 @@ html.ot-open, html.ot-open body { overflow: hidden; }
 .ot-giai.is-dung { background: #e5f5e8; }
 .ot-giai.is-sai { background: #fdeae5; }
 .ot-giai.is-xem { background: #fff6dd; }
-.ot-giai-kq { font-size: clamp(1.3rem, 2.3vw, 2rem); font-weight: 900; white-space: nowrap; }
+.ot-giai-kq { font-size: clamp(1.2rem, min(2.3vw, 4vh), 2rem); font-weight: 900; max-width: 11em; line-height: 1.2; }
 .ot-giai.is-dung .ot-giai-kq { color: var(--xanh); }
 .ot-giai.is-sai .ot-giai-kq { color: var(--sai); }
 .ot-dap { margin: 0; font-size: clamp(1.2rem, 2.1vw, 1.85rem); font-weight: 800; line-height: 1.35; }
@@ -241,6 +264,8 @@ html.ot-open, html.ot-open body { overflow: hidden; }
 .ot-dap i { font-style: normal; color: var(--nhat); margin: 0 .35em; }
 .ot-why { margin: 4px 0 0; color: #5b4632; font-weight: 600; font-size: clamp(1rem, 1.5vw, 1.3rem); line-height: 1.45; }
 .ot-giai-nut { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.ot-giai-nut .ot-nut { white-space: normal; max-width: 18em; text-align: center; }
+.ot-giai-nut .ot-nut kbd { white-space: nowrap; }
 
 /* ---------- hop thoai ---------- */
 .ot-hop-the {
@@ -326,6 +351,32 @@ html.ot-open, html.ot-open body { overflow: hidden; }
 .ot-con-h { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--tc); color: #fff; }
 .ot-con em { font-style: normal; color: var(--do); }
 .ot-ket .ot-nut-hang { position: relative; margin-top: 12px; }
+
+/* Man chieu thap (1366x768, 1280x720): bot khoang trong trong the cau hoi / the lat dap an cho vua khung */
+@media (max-height: 820px) and (min-width: 900px) {
+  .ot-lenh { margin-top: 6px; }
+  .ot-opts, .ot-noi { margin-top: 10px; }
+  .ot-giai { margin-top: 8px; padding: 8px 14px; }
+  .ot-hoi-the { padding-bottom: 12px; }
+}
+/* Man chieu rat thap (1366x657, 1280x610 khi con thanh trinh duyet): the cau hoi + the lat dap an gon lai de vua man,
+   khong phai cuon trong the moi thay dau the / nut Tiep */
+@media (max-height: 680px) and (min-width: 900px) {
+  .ot-hoi, .ot-hop { padding: 8px 14px; }
+  .ot-hoi-the { padding: 8px 22px 12px; border-top-width: 10px; }
+  .ot-hoi-to img { width: 34px; }
+  .ot-lenh { margin: 4px 0 2px; font-size: 1.25rem; }
+  .ot-de { line-height: 1.2; font-size: clamp(2rem, min(4.8vw, 7.4vh), 4.6rem); }
+  .ot-opts { margin-top: 8px; gap: 8px 12px; }
+  .ot-op { min-height: 50px; padding-top: 4px; padding-bottom: 4px; }
+  .ot-noi { margin-top: 8px; }
+  .ot-noi li { padding-top: 3px; padding-bottom: 3px; }
+  .ot-giai { margin-top: 8px; padding: 8px 14px; }
+  .ot-dap { font-size: clamp(1.1rem, min(2.1vw, 3.4vh), 1.85rem); line-height: 1.3; }
+  .ot-why { font-size: 1rem; line-height: 1.35; }
+  .ot-giai .ot-nut--to { min-height: 52px; padding: 6px 22px; }
+  .ot-cham { margin-top: 10px; }
+}
 
 @media (max-width: 760px) {
   .ot-hang { grid-template-columns: 1fr; gap: 6px; }

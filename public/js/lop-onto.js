@@ -263,7 +263,8 @@
     });
     $('#otVe').addEventListener('click', dong);
     $('#otBatDau').addEventListener('click', batDau);
-    $('#otBatDau').focus();
+    // nut Bat dau luon trong khung (hang nut dinh day the) — khong de trinh duyet cuon mat phan dau the khi focus
+    try { $('#otBatDau').focus({ preventScroll: true }); } catch (e) { $('#otBatDau').focus(); }
   }
   function veSoCau() {
     var el = $('#otSoCau');

@@ -2345,6 +2345,43 @@ app.get('/api/tu-cap', (req, res) => {
   res.type('application/json').send(d.body);
 });
 // Tu vung ca cap theo tung bai (tab "Từ vựng" o trang cap do, app.js veTabCap): zh + py + vn, chi cap co trong muc luc.
+// Net chu (HanziWriter) cho tab "Chữ Hán" o trang cap do: gom moi public/js/*-strokes.js thanh 1 bang chu -> net,
+// dung luc goi lan dau (khong lam cham luc khoi dong). Cap chua co file net van tra duoc chu da co o cap khac.
+let netChuBang = null;
+function bangNetChu() {
+  if (netChuBang) return netChuBang;
+  netChuBang = new Map();
+  const thu = path.join(__dirname, 'public', 'js');
+  for (const ten of fs.readdirSync(thu)) {
+    if (!/-strokes\.js$/.test(ten)) continue;
+    try {
+      const m = fs.readFileSync(path.join(thu, ten), 'utf8').match(/const STROKE_DATA\s*=\s*(\{[\s\S]*\});?\s*$/);
+      if (!m) continue;
+      const d = JSON.parse(m[1]);
+      for (const c of Object.keys(d)) if (!netChuBang.has(c) && d[c] && Array.isArray(d[c].strokes)) netChuBang.set(c, JSON.stringify({ strokes: d[c].strokes, medians: d[c].medians, radStrokes: d[c].radStrokes }));
+    } catch (e) { /* file hong thi bo qua */ }
+  }
+  // chu cap cao (HSK5/6, 顶石…) chua co file -strokes.js: tools/net-chu/them.json (tao bang tools/net-chu/tao.js)
+  try {
+    const d = JSON.parse(fs.readFileSync(path.join(__dirname, 'tools', 'net-chu', 'them.json'), 'utf8'));
+    for (const c of Object.keys(d)) if (!netChuBang.has(c) && d[c] && Array.isArray(d[c].strokes)) netChuBang.set(c, JSON.stringify(d[c]));
+  } catch (e) { /* chua co file thi thoi */ }
+  return netChuBang;
+}
+app.get('/api/net-chu/:chu', (req, res) => {
+  const c = String(req.params.chu || '');
+  if ([...c].length !== 1) return res.status(400).json({ error: 'Một chữ thôi' });
+  const d = bangNetChu().get(c);
+  res.set('Cache-Control', 'public, max-age=86400');
+  if (!d) return res.status(404).json({ error: 'Chưa có nét chữ này' });
+  res.type('application/json').send(d);
+});
+// Danh sach chu da co net (de trang biet chu nao bam xem net duoc)
+app.get('/api/net-chu', (req, res) => {
+  res.set('Cache-Control', 'public, max-age=3600');
+  res.json({ chu: [...bangNetChu().keys()].join('') });
+});
+
 const tuCapBaiCache = new Map();
 app.get('/api/tu-cap/:cap', (req, res) => {
   const lv = String(req.params.cap || '');

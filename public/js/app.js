@@ -2900,7 +2900,7 @@
     return n >= lo && n <= hi;
   }
   var CAP_TAB_DS = [
-    { k: 'lotrinh', ten: 'Lộ trình' }, { k: 'tuvung', ten: 'Từ vựng' }, { k: 'nguphap', ten: 'Ngữ pháp' },
+    { k: 'lotrinh', ten: 'Lộ trình' }, { k: 'tuvung', ten: 'Từ vựng' }, { k: 'nguphap', ten: 'Ngữ pháp' }, { k: 'chuhan', ten: 'Chữ Hán' },
     { k: 'video', ten: 'Video' }, { k: 'dethi', ten: 'Đề thi' }
   ];
   var capTabMo = {};
@@ -2987,6 +2987,7 @@
     var dem = {
       tuvung: dsBai.reduce(function (a, b) { return a + (Number(b.vocabCount) || 0); }, 0),
       nguphap: dsBai.reduce(function (a, b) { return a + (Number(b.grammarCount) || 0); }, 0),
+      chuhan: capChuCache[id] ? capChuCache[id].tong : '',
       dethi: ft.total ? ft.done + '/' + ft.total : ''
     };
     tabs.innerHTML = CAP_TAB_DS.map(function (t) {
@@ -3020,6 +3021,7 @@
     khac.onclick = null; khac.oninput = null;
     if (dang === 'tuvung') ctTuVung(id, khac);
     else if (dang === 'nguphap') ctNguPhap(id, khac);
+    else if (dang === 'chuhan') ctChuHan(id, khac);
     else if (dang === 'video') ctVideo(id, cfg, khac);
     else if (dang === 'dethi') ctDeThi(id, cfg, khac);
   }
@@ -3093,6 +3095,238 @@
       };
     }).catch(function () {
       if (capTabMo[id] === 'tuvung') box.innerHTML = '<p class="ct-cho">Chưa tải được từ vựng. Em kiểm tra mạng rồi mở lại tab nhé.</p>';
+    });
+  }
+
+  /* Tab "Chữ Hán" (2026-12-26): chữ MỚI của từng bài (chữ xuất hiện lần đầu trong cấp), chạm chữ → hộp xem viết
+     từng nét (HanziWriter, nét lấy từ /api/net-chu/:chu), Tập viết (vẽ theo nét), Nghe, và các từ trong cấp có chữ đó. */
+  var capChuCache = {}, ctNetCache = {}, ctChuHop = null, ctChuW = null, ctChuDs = [], ctChuI = 0, ctChuTok = 0, ctChuCap = '';
+  // cấp dưới cùng bộ giáo trình: chữ đã gặp ở đó không tính là chữ mới
+  var CT_CAP_DUOI = { hsk1v3: [], hsk2v3: ['hsk1v3'], hsk3v3: ['hsk1v3', 'hsk2v3'], hsk4v3: ['hsk1v3', 'hsk2v3', 'hsk3v3'],
+    hsk1: [], hsk2: ['hsk1'], hsk3: ['hsk1', 'hsk2'], hsk4: ['hsk1', 'hsk2', 'hsk3'], hsk5: ['hsk1', 'hsk2', 'hsk3', 'hsk4'],
+    hsk6: ['hsk1', 'hsk2', 'hsk3', 'hsk4', 'hsk5'], dingshi: ['hsk1', 'hsk2', 'hsk3', 'hsk4', 'hsk5', 'hsk6'], yct: [] };
+  var CT_TEN_CAP = { hsk1v3: 'HSK 1', hsk2v3: 'HSK 2', hsk3v3: 'HSK 3', hsk1: 'HSK 1', hsk2: 'HSK 2', hsk3: 'HSK 3', hsk4: 'HSK 4', hsk5: 'HSK 5', hsk6: 'HSK 6' };
+  function ctLayTuCap(id) {
+    return capTuCache[id] ? Promise.resolve(capTuCache[id]) :
+      fetch('/api/tu-cap/' + encodeURIComponent(id)).then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+        .then(function (d) { capTuCache[id] = d; return d; });
+  }
+  function ctLaHan(c) { return /[\u3400-\u9fff\uf900-\ufaff]/.test(c); }
+  function ctChuCuaCap(id, d, duoi) {
+    if (capChuCache[id]) return capChuCache[id];
+    var thay = {}, daGap = {};
+    (duoi || []).forEach(function (dd) { (dd.bai || []).forEach(function (x) { (x.tu || []).forEach(function (t) { Array.from(String(t.zh || '')).forEach(function (c) { daGap[c] = 1; }); }); }); });
+    var theoBai = [], tuCua = {}, amCua = {};
+    (d.bai || []).slice().sort(function (a, b) { return a.so - b.so; }).forEach(function (x) {
+      var moi = [];
+      (x.tu || []).forEach(function (t) {
+        var zh = String(t.zh || '');
+        Array.from(zh).forEach(function (c) {
+          if (!ctLaHan(c)) return;
+          var ds = tuCua[c] || (tuCua[c] = []);
+          if (ds.length < 12 && !ds.some(function (w) { return w.zh === zh; })) ds.push(t);
+          if (!thay[c] && !daGap[c]) { thay[c] = x.so; moi.push(c); }
+        });
+        if (Array.from(zh).length === 1 && ctLaHan(zh) && !amCua[zh]) amCua[zh] = t;
+      });
+      if (moi.length) theoBai.push({ so: x.so, chu: moi });
+    });
+    var tong = theoBai.reduce(function (n, b) { return n + b.chu.length; }, 0);
+    capChuCache[id] = { theoBai: theoBai, tuCua: tuCua, amCua: amCua, tong: tong };
+    return capChuCache[id];
+  }
+  function ctChuHan(id, box) {
+    box.innerHTML = '<p class="ct-cho">Đang tải chữ Hán…</p>';
+    var duoi = CT_CAP_DUOI[id] || [];
+    Promise.all([ctLayTuCap(id)].concat(duoi.map(function (c) { return ctLayTuCap(c).catch(function () { return {}; }); }))).then(function (ds) {
+      if (capTabMo[id] !== 'chuhan') return;
+      var d = ds[0], bai = ctBaiCua(id), theoSo = {}, k = ctChuCuaCap(id, d, ds.slice(1));
+      var tenDuoi = duoi.length ? (duoi.length === 1 ? CT_TEN_CAP[duoi[0]] : CT_TEN_CAP[duoi[0]] + '–' + CT_TEN_CAP[duoi[duoi.length - 1]].replace('HSK ', '')) : '';
+      bai.forEach(function (b) { theoSo[b.number] = b; });
+      var dem = $('#capTab-chuhan');
+      if (dem && !dem.querySelector('.cap-dem')) dem.insertAdjacentHTML('beforeend', '<span class="cap-dem">' + k.tong + '</span>');
+      box.innerHTML =
+        '<div class="ct-cong-cu">' +
+          '<label class="ct-tim"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+            '<span class="visually-hidden">Tìm chữ</span><input type="search" id="ctTimChu" placeholder="Tìm chữ, pinyin hoặc nghĩa" autocomplete="off"></label>' +
+          '<span class="ct-dem" id="ctDemChu">' + k.tong + ' chữ · ' + k.theoBai.length + ' bài</span>' +
+        '</div>' +
+        '<p class="ct-goi-y">Mỗi bài chỉ hiện <b>chữ mới</b> của bài đó' + (tenDuoi ? ' (chữ đã học ở ' + tenDuoi + ' không nhắc lại)' : '') + '. Chạm vào một chữ để xem viết từng nét và tập viết.</p>' +
+        '<nav class="ct-nhay" aria-label="Đi tới bài">' + k.theoBai.map(function (x) {
+          return '<a href="#ctChuBai-' + x.so + '" data-ct-nhay="' + x.so + '">Bài ' + x.so + '</a>';
+        }).join('') + '</nav>' +
+        k.theoBai.map(function (x) {
+          var b = theoSo[x.so] || {};
+          return '<section class="ct-bai" id="ctChuBai-' + x.so + '" data-ct-bai>' +
+            '<header class="ct-bai-dau">' +
+              '<span class="ct-bai-so">Bài ' + x.so + '</span>' +
+              '<div class="ct-bai-ten"><b>' + ctEsc(b.title || '') + '</b>' + (b.titleHanzi ? '<span lang="zh">' + ctEsc(b.titleHanzi) + '</span>' : '') + '</div>' +
+              '<span class="ct-bai-dem">' + x.chu.length + ' chữ mới</span>' +
+            '</header>' +
+            '<div class="ct-chu-luoi">' + x.chu.map(function (c) {
+              var am = k.amCua[c], tu = k.tuCua[c] || [];
+              var tim = (c + ' ' + tu.map(function (t) { return t.zh + ' ' + t.py + ' ' + t.vn; }).join(' ')).toLowerCase();
+              return '<button type="button" class="ct-chu" data-ct-chu="' + ctEsc(c) + '" data-tim="' + ctEsc(tim) + '"' +
+                ' aria-label="Chữ ' + ctEsc(c) + (am ? ', ' + ctEsc(am.py) + ', ' + ctEsc(am.vn) : '') + '">' +
+                '<span class="ct-chu-zh" lang="zh">' + ctEsc(c) + '</span>' +
+                (am ? '<span class="ct-chu-py">' + ctEsc(am.py) + '</span>' : '') +
+              '</button>';
+            }).join('') + '</div>' +
+          '</section>';
+        }).join('') +
+        '<p class="ct-rong" id="ctRongChu" hidden>Không tìm thấy chữ nào. Em thử gõ khác nhé.</p>';
+      box.onclick = function (e) {
+        var c = e.target.closest('[data-ct-chu]');
+        if (c) {
+          var hien = $all('.ct-chu', box).filter(function (x) { return !x.hidden && !x.closest('[data-ct-bai]').hidden; });
+          ctChuDs = hien.map(function (x) { return x.getAttribute('data-ct-chu'); });
+          ctMoChu(id, ctChuDs.indexOf(c.getAttribute('data-ct-chu')), c);
+          return;
+        }
+        var j = e.target.closest('[data-ct-nhay]');
+        if (j) {
+          e.preventDefault();
+          var s = document.getElementById('ctChuBai-' + j.getAttribute('data-ct-nhay'));
+          if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      };
+      box.oninput = function (e) {
+        if (e.target.id !== 'ctTimChu') return;
+        var q = e.target.value.trim().toLowerCase(), thay = 0;
+        $all('[data-ct-bai]', box).forEach(function (s) {
+          var co = 0;
+          $all('.ct-chu', s).forEach(function (t) {
+            var ok = !q || t.getAttribute('data-tim').indexOf(q) >= 0;
+            t.hidden = !ok; if (ok) co++;
+          });
+          s.hidden = !co; thay += co;
+        });
+        $('#ctDemChu').textContent = q ? thay + ' chữ khớp' : k.tong + ' chữ · ' + k.theoBai.length + ' bài';
+        $('#ctRongChu').hidden = thay > 0;
+      };
+    }).catch(function () {
+      if (capTabMo[id] === 'chuhan') box.innerHTML = '<p class="ct-cho">Chưa tải được chữ Hán. Em kiểm tra mạng rồi mở lại tab nhé.</p>';
+    });
+  }
+  function ctTaoHopChu() {
+    if (ctChuHop) return ctChuHop;
+    var h = document.createElement('dialog');
+    h.id = 'ctChuHop'; h.className = 'ct-chu-hop'; h.setAttribute('aria-labelledby', 'cchTen');
+    h.innerHTML =
+      '<div class="cch-khung">' +
+        '<div class="cch-dau">' +
+          '<button type="button" class="cch-mui" data-cch="truoc" aria-label="Chữ trước">‹</button>' +
+          '<h2 id="cchTen" class="cch-ten" lang="zh"></h2>' +
+          '<button type="button" class="cch-mui" data-cch="sau" aria-label="Chữ sau">›</button>' +
+          '<button type="button" class="cch-dong" data-cch="dong" aria-label="Đóng">×</button>' +
+        '</div>' +
+        '<p class="cch-am" id="cchAm"></p>' +
+        '<div class="cch-o" id="cchO" aria-hidden="true"></div>' +
+        '<p class="cch-bao" id="cchBao" aria-live="polite"></p>' +
+        '<div class="cch-nut">' +
+          '<button type="button" data-cch="xem">Xem lại nét</button>' +
+          '<button type="button" class="is-chinh" data-cch="viet">Tập viết</button>' +
+          '<button type="button" data-cch="nghe">' + ctLoa() + 'Nghe</button>' +
+        '</div>' +
+        '<h3 class="cch-tieu">Từ có chữ này</h3>' +
+        '<ul class="cch-tu" id="cchTu"></ul>' +
+      '</div>';
+    document.body.appendChild(h);
+    h.addEventListener('click', function (e) {
+      if (e.target === h) { h.close(); return; }
+      var b = e.target.closest('[data-cch]');
+      if (b) {
+        var v = b.getAttribute('data-cch');
+        if (v === 'dong') h.close();
+        else if (v === 'truoc' || v === 'sau') ctMoChu(ctChuCap, ctChuI + (v === 'sau' ? 1 : -1));
+        else if (v === 'xem') ctChuXem();
+        else if (v === 'viet') ctChuViet();
+        else if (v === 'nghe') vpSpeak(ctChuDs[ctChuI]);
+        return;
+      }
+      var n = e.target.closest('[data-cch-noi]');
+      if (n) vpSpeak(n.getAttribute('data-cch-noi'));
+    });
+    h.addEventListener('keydown', function (e) {
+      if (e.target.closest && e.target.closest('input')) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); ctMoChu(ctChuCap, ctChuI + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); ctMoChu(ctChuCap, ctChuI - 1); }
+    });
+    h.addEventListener('close', function () {
+      ctChuTok++;
+      if (ctChuW) { try { ctChuW.cancelQuiz(); ctChuW.pauseAnimation(); } catch (e) { /* bo qua */ } }
+      ctChuW = null;
+      $('#cchO').innerHTML = '';
+      if (h._ve && h._ve.focus && document.body.contains(h._ve)) h._ve.focus();
+    });
+    ctChuHop = h;
+    return h;
+  }
+  function ctMoChu(id, i, nguon) {
+    if (!ctChuDs.length) return;
+    i = (i + ctChuDs.length) % ctChuDs.length;
+    var h = ctTaoHopChu(), k = capChuCache[id], c = ctChuDs[i], am = k && k.amCua[c], tu = (k && k.tuCua[c]) || [];
+    ctChuCap = id; ctChuI = i;
+    if (nguon) h._ve = nguon;
+    var tok = ++ctChuTok;
+    $('#cchTen').textContent = c;
+    $('#cchAm').innerHTML = (am ? '<b>' + ctEsc(am.py) + '</b> · ' + ctEsc(am.vn) : '') + '<span id="cchNet"></span>';
+    $('#cchBao').textContent = '';
+    $('#cchTu').innerHTML = tu.map(function (t) {
+      return '<li><button type="button" data-cch-noi="' + ctEsc(t.zh) + '">' +
+        '<span class="cch-tu-zh" lang="zh">' + Array.from(t.zh).map(function (x) { return x === c ? '<mark>' + ctEsc(x) + '</mark>' : ctEsc(x); }).join('') + '</span>' +
+        '<span class="cch-tu-py">' + ctEsc(t.py) + '</span><span class="cch-tu-vn">' + ctEsc(t.vn) + '</span>' + ctLoa() + '</button></li>';
+    }).join('');
+    $all('.cch-mui', h).forEach(function (b) { b.hidden = ctChuDs.length < 2; });
+    if (ctChuW) { try { ctChuW.cancelQuiz(); ctChuW.pauseAnimation(); } catch (e) { /* bo qua */ } }
+    ctChuW = null;
+    var o = $('#cchO');
+    o.innerHTML = '<span class="cch-cho" lang="zh">' + ctEsc(c) + '</span>';
+    if (!h.open) { if (h.showModal) h.showModal(); else h.setAttribute('open', ''); }
+    var net = ctNetCache[c] ? Promise.resolve(ctNetCache[c]) :
+      fetch('/api/net-chu/' + encodeURIComponent(c)).then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { if (d) ctNetCache[c] = d; return d; }).catch(function () { return null; });
+    Promise.all([ensureHanziWriterLib(), net]).then(function (r) {
+      if (tok !== ctChuTok) return;
+      var d = r[1];
+      if (!d || typeof HanziWriter === 'undefined') {
+        $('#cchBao').textContent = d ? 'Chưa tải được bộ vẽ nét. Em kiểm tra mạng nhé.' : 'Chữ này chưa có dữ liệu nét viết.';
+        $all('[data-cch="xem"],[data-cch="viet"]', h).forEach(function (b) { b.disabled = true; });
+        return;
+      }
+      $all('[data-cch="xem"],[data-cch="viet"]', h).forEach(function (b) { b.disabled = false; });
+      $('#cchNet').textContent = (am ? ' · ' : '') + d.strokes.length + ' nét';
+      o.innerHTML = '';
+      var mau = getComputedStyle(o).color || '#1f1a17', kt = Math.round(o.clientWidth) || 220;
+      ctChuW = HanziWriter.create(o, c, {
+        width: kt, height: kt, padding: 12, showOutline: true,
+        strokeAnimationSpeed: 1, delayBetweenStrokes: 300, showHintAfterMisses: 3,
+        strokeColor: mau, radicalColor: '#c8372d', outlineColor: getComputedStyle(o).getPropertyValue('--cch-vien').trim() || '#e6e2da',
+        drawingColor: mau, highlightColor: '#e9a23b',
+        charDataLoader: function () { return d; }
+      });
+      ctChuXem();
+    });
+  }
+  function ctChuXem() {
+    if (!ctChuW) return;
+    try { ctChuW.cancelQuiz(); } catch (e) { /* bo qua */ }
+    $('#cchBao').textContent = 'Xem thứ tự nét — nét đỏ là bộ thủ.';
+    ctChuW.showCharacter();
+    ctChuW.hideCharacter();
+    ctChuW.animateCharacter();
+  }
+  function ctChuViet() {
+    if (!ctChuW) return;
+    var bao = $('#cchBao'), tok = ctChuTok;
+    bao.textContent = 'Em dùng ngón tay (hoặc chuột) vẽ từng nét vào ô nhé.';
+    ctChuW.quiz({
+      onMistake: function () { if (tok === ctChuTok) bao.textContent = 'Chưa đúng nét, em thử lại nhé. Sai 3 lần sẽ có gợi ý.'; },
+      onCorrectStroke: function (s) { if (tok === ctChuTok) bao.textContent = 'Đúng rồi! Còn ' + s.strokesRemaining + ' nét.'; },
+      onComplete: function (s) {
+        if (tok !== ctChuTok) return;
+        bao.textContent = s.totalMistakes ? 'Xong chữ ' + s.character + '! Em vẽ sai ' + s.totalMistakes + ' lần, tập lại cho nhớ nhé.' : 'Giỏi quá! Em viết đúng hết các nét chữ ' + s.character + '.';
+      }
     });
   }
 

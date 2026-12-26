@@ -83,12 +83,17 @@ app.use((req, res, next) => {
   next();
 });
 // Shadowing (/shadowing, /shadowing-soan): rieng hai trang nay duoc nhung trinh phat YouTube va lay anh bia i.ytimg.com.
+// /nong-trai: mua Tet hoc sinh bam nghe bai 春风十里报新年 (khung YouTube, public/js/nong-trai-tet-nhac.js) — chi frame-src, khong anh bia.
 // Khong tai script nao cua YouTube: dieu khien khung nhung bang postMessage (public/js/shadowing-may.js).
 app.use((req, res, next) => {
   if (/^\/shadowing(-soan)?(\.html)?$/.test(req.path)) {
     const c = String(res.getHeader('Content-Security-Policy') || '');
     res.setHeader('Content-Security-Policy', c.replace(/img-src ([^;]*)/, 'img-src $1 https://i.ytimg.com') + ';frame-src https://www.youtube.com');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin'); // YouTube doi biet ten mien nhung, khong co thi bao loi 153
+  } else if (/^\/nong-trai(\.html)?$/.test(req.path)) {
+    const c = String(res.getHeader('Content-Security-Policy') || '');
+    if (c) res.setHeader('Content-Security-Policy', c + ';frame-src https://www.youtube.com');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   }
   next();
 });

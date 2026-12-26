@@ -243,7 +243,7 @@
     b.className = 'tet-ban';
     b.setAttribute('role', 'status');
     b.innerHTML = '<span class="tet-ban-hinh" aria-hidden="true">' + img('tet-fu') + '</span>' +
-      '<div class="tet-ban-chu"><b>Lễ hội Tết đến rồi!</b> ' + nutZh('春节快乐！', 'Chūnjié kuàilè!', '', 'nho') +
+      '<div class="tet-ban-chu"><b data-tet-ban="le">Lễ hội Tết<span class="tet-ban-dai"> đến rồi!</span></b> ' + nutZh('春节快乐！', 'Chūnjié kuàilè!', '', 'nho') +
       '<small>Năm <b lang="zh">' + esc(x.gc) + '</b> — năm con ' + esc(x.con.vn) + '. Dọn nhà, sắm Tết, viết câu đối, nấu bánh Tết, lì xì bạn cùng lớp. Giao thừa đêm ' + ngayVn(x.tru) + '!</small>' +
       '<span class="tet-ban-nut"><button type="button" class="nt-nut nt-nut-nho" data-tet-ban="cb">🧹 Chuẩn bị Tết</button><button type="button" class="nt-nut nt-nut-nho" data-tet-ban="mua">🏮 Trang trí Tết</button><button type="button" class="nt-nut nt-nut-nho" data-tet-ban="lixi">🧧 Lì xì bạn</button></span></div>' +
       '<button type="button" class="tet-ban-dong" data-tet-ban="dong" aria-label="Đóng lời chào Tết">✕</button>';
@@ -252,11 +252,28 @@
     b.addEventListener('click', function (e) {
       var k = e.target.closest('[data-tet-ban]');
       if (!k) return;
+      // dang mo rong: bam chu tieu de khong lam gi (chi vien thu gon moi mo bang Tet)
+      if (k.tagName === 'B' && !b.classList.contains('thu')) return;
       ls('hyv_tet_an', String(x.nam));
       b.remove();
       var v = k.getAttribute('data-tet-ban');
       if (v !== 'dong') moBang(v);
     });
+    // khong che nong trai lau: sau 9 giay (hoac khi em cham vao nong trai) thu thanh 1 vien nho
+    // con 1 nut chinh "Chuẩn bị Tết"; trong ngay mo lai trang thi vao thang vien nho
+    var ngay = new Date().toDateString();
+    function thu() {
+      if (!b.isConnected || b.classList.contains('thu')) return;
+      b.classList.add('gon', 'thu');
+      b.setAttribute('aria-label', 'Lễ hội Tết — bấm để mở');
+      ls('hyv_tet_gon', ngay);
+      var k = $('#ntKhung'); if (k) k.removeEventListener('pointerdown', thu);
+    }
+    if (ls('hyv_tet_gon') === ngay) thu();
+    else {
+      setTimeout(thu, 9000);
+      var k = $('#ntKhung'); if (k) k.addEventListener('pointerdown', thu, { passive: true });
+    }
   }
   function nutThem() {
     var luoi = $('#ntThemLuoi'), x = tt();

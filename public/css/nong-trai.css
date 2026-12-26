@@ -2889,3 +2889,86 @@ body.nt-an-tt .nt-vat.nt-trangtri { opacity: 0.14; filter: grayscale(1); pointer
   .nt-chip { padding-right: 10px; }
   .nt-xp { width: 44px; }
 }
+
+/* =====================================================================
+   Bo cuc de choi, de nhin (2026-12-26, co giao: "cai thien bo cuc sao cho toi uu de choi de nhin nhat").
+   Chi sap xep lai — giu nguyen hinh ve, mau, phong chu.
+   Quy tac xep tang tren dien thoai (tu duoi len):
+     1. thanh duoi #ntDuoi: cach day max(12px, vung an toan) = --nt-day
+     2. hang nut noi: trai = cong cu (.nt-zoom), phai = nut tro ly / Zalo (.hw-fab-stack) — ngay tren thanh duoi
+     3. tren hang nut noi: bang chao Tet / khung nghe nhac / manh moi de con / thong bao (.nt-bao)
+   Thanh tren: so lieu chinh (cap · sao · xu · nhac) o hang 1; chip mua le (Tet, bon mua) xuong hang 2 khi chat;
+   cot phai lui xuong theo chieu cao that cua thanh tren (--nt-top-h, do nong-trai.js do).
+   ===================================================================== */
+:root { --nt-day: max(12px, env(safe-area-inset-bottom)); }
+@media (max-width: 640px) {
+  /* --- thanh tren: khong bao gio tran sang trai de len nut "←" Trang chu --- */
+  .nt-top { align-items: flex-start; }
+  .nt-hud { flex: 1 1 auto; min-width: 0; flex-wrap: wrap; justify-content: flex-end; row-gap: 6px; }
+  .nt-hud > * { flex: none; }
+  .nt-hud > #ntLv { order: 1; }
+  .nt-hud > #ntSao { order: 2; }
+  .nt-hud > #ntXu { order: 3; }
+  .nt-hud > .nt-chip-nhac { order: 4; }
+  .nt-hud > .tet-chip { order: 5; }
+  .nt-hud > .nt-bm-chip { order: 6; }
+  /* vung cham cao 44px, hinh van gon */
+  .nt-hud > .nt-chip::before { content: ''; position: absolute; inset: -4px -2px; }
+  .nt-xp-con { display: none; } /* so XP 8px khong doc duoc — bam chip cap de xem */
+  .nt-phai { top: calc(var(--nt-top-h, 49px) + 5px); }
+  .nt-phai .nt-muc-chu small { font-size: 0.7rem; }
+  .nt-nvc-gon { position: relative; }
+  .nt-nvc-gon::before { content: ''; position: absolute; inset: -7px; }
+  /* sang tham: chua cho nut ve thi tran o goc trai */
+  body.dang-tham .nt-top { padding-left: 56px; }
+  body.dang-tham:has(#ntThamLui:not([hidden])) .nt-top { padding-left: 100px; }
+  .nt-tham-chu { top: calc(var(--nt-top-h, 49px) + 2px); }
+  .nt-tham-lui { width: 40px; height: 38px; }
+
+  /* --- hang nut noi ngay tren thanh duoi, co tinh vung an toan (iPhone co thanh Home) --- */
+  .nt-zoom { bottom: calc(var(--nt-day) + 96px); }
+  body.nt .hw-fab-stack { bottom: calc(var(--nt-day) + 92px) !important; }
+  .nt-bao { bottom: calc(var(--nt-day) + 164px); }
+  body:not(.co-bang):not(.co-them):not(.co-hoi):not(.o-ho-cau):not(.dang-tham):has(.nt-noel-ban, .tet-ban:not(.thu)) .nt-bao { bottom: calc(var(--nt-day) + 228px); }
+  body:not(.co-bang):not(.co-them):not(.co-hoi):not(.o-ho-cau):not(.dang-tham):has(.tet-ban.thu) .nt-bao { bottom: calc(var(--nt-day) + 222px); }
+  /* sang tham: bang chao Tet da an -> thong bao ve cho thuong */
+  body.dang-tham:not(.co-bang):not(.co-them):not(.co-hoi):not(.o-ho-cau) .nt-bao { bottom: calc(var(--nt-day) + 164px); }
+
+  /* --- thanh duoi: nhan 1 dong, khong de len nhau --- */
+  #ntDuoi .nt-cu > span:not(.nt-cta-hinh):not(.nt-them-ic) { white-space: nowrap; }
+  #ntDuoi .nt-cu { font-size: 0.72rem; }
+  /* bang Them: dong mo ta duoi ten o (11px) */
+  .nt-them-luoi .nt-muc-chu small { font-size: 0.75rem; }
+}
+@media (max-width: 360px) {
+  .nt-duoi { left: 8px; right: 8px; transform: none; max-width: none; }
+  #ntDuoi .nt-cu:not(.nt-cu-cta) { flex: 1 1 0; width: auto; min-width: 0; }
+  #ntDuoi .nt-cu { font-size: 0.64rem; letter-spacing: -0.02em; }
+  #ntDuoi .nt-cu-cta { flex: none; width: 74px; }
+  .nt-hud { column-gap: 4px; }
+}
+
+/* manh moi de con khi sang tham (moi co man hinh): thong bao nam ngay tren chip, khong chong len nhau */
+body.dang-tham:not(.co-bang):not(.co-them):not(.co-hoi):has(#tdDeChip) .nt-bao { bottom: calc(var(--td-chip-tren, 200px) + 8px); }
+
+/* thong bao + the manh moi (left 50% + dich -50%): rong theo noi dung toi max-width — truoc day chi duoc nua man hinh nen chu bi ve 5–6 dong */
+.nt-bao, .ntl-chip { width: max-content; }
+
+/* --- tab tren cung cua bang: 1 hang truot ngang, mo dan o mep con tab an, tab dang chon luon thay --- */
+@media (max-width: 560px) {
+  .nt-tab { scroll-padding-inline: 12px; }
+  .nt-tab button { min-height: 40px; }
+  .nt-tab.cuon-phai { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent); }
+  .nt-tab.cuon-trai { -webkit-mask-image: linear-gradient(90deg, transparent, #000 34px); mask-image: linear-gradient(90deg, transparent, #000 34px); }
+  .nt-tab.cuon-trai.cuon-phai { -webkit-mask-image: linear-gradient(90deg, transparent, #000 34px, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(90deg, transparent, #000 34px, #000 calc(100% - 34px), transparent); }
+}
+
+/* --- Kho tren man rat hep: 3 nut ban khong tran chu; khong du cho thi nut thu 3 xuong dong --- */
+@media (max-width: 360px) {
+  .nt-the > .nt-ban-nut .nt-mua { flex: 1 1 62px; padding: 6px 2px; font-size: 0.8rem; }
+}
+
+/* --- sang tham tren may tinh: vien ten ban nam duoi thanh tren, khong de len chip cap / sao --- */
+@media (min-width: 1200px) {
+  .nt-tham-chu { top: calc(var(--nt-top-h, 62px) + 4px); max-width: min(560px, calc(100vw - 680px)); }
+}

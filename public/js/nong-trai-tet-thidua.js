@@ -416,12 +416,20 @@
     chip.innerHTML = '<span class="ntl-chip-ic" aria-hidden="true">' + deImg('ntl-svg') + '</span><span class="ntl-chip-chu"><b lang="zh">' + thayTen(m.zh, m.ten, true) + '</b>' +
       (m.vn ? '<small>💡 ' + thayTen(m.vn, m.ten, true) + '</small>' : '') + (m.py ? '<small class="py">' + thayTen(m.py, m.ten, true) + '</small>' : '') +
       (ds.length > 1 ? '<small>+' + (ds.length - 1) + ' chú nữa ở đây</small>' : '') + '</span>';
-    var dock = $('.nt-tham-dock'), duoi = 14;
-    if (dock) { var rr = dock.getBoundingClientRect(); if (rr.height && rr.top < innerHeight) duoi = Math.max(14, Math.round(innerHeight - rr.top + 8)); }
+    // nam tren thanh duoi va tren hang nut noi (cong cu ben trai, tro ly / Zalo ben phai) neu chip rong toi cho chung
+    var duoi = 14, cr = chip.getBoundingClientRect();
+    ['.nt-tham-dock', '.hw-fab-stack', '.nt-zoom'].forEach(function (sel) {
+      var d = $(sel); if (!d || getComputedStyle(d).display === 'none') return;
+      var rr = d.getBoundingClientRect();
+      if (!rr.height || rr.top >= innerHeight || rr.right <= cr.left || rr.left >= cr.right) return;
+      duoi = Math.max(duoi, Math.round(innerHeight - rr.top + 8));
+    });
     // chip tuan loc (mua Noel) co the cung cho: xep chong len tren
     var tl = $('#ntlChip');
     if (tl) duoi += tl.getBoundingClientRect().height + 8;
     chip.style.bottom = duoi + 'px';
+    // thong bao (.nt-bao, vd. loi nhac "Chạm cây có giọt nước…" luc vua sang) nam ngay tren chip, khong chong len nhau
+    document.body.style.setProperty('--td-chip-tren', Math.round(duoi + chip.getBoundingClientRect().height) + 'px');
   }
   window.addEventListener('resize', function () { if ($('#tdDeChip')) veChip(); });
   var thaLan = 0;

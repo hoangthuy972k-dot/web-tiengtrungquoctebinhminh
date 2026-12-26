@@ -1866,40 +1866,6 @@ function tqKhoiDongTrang(){
     tqNguonCuoi();
   });
 }
-function tqTuTrang(){
-  var sec=document.getElementById('vocab');
-  var head=sec&&sec.querySelector('.sec-head');
-  if(!head) return;
-  var cu=[sec.querySelector('.lesson-tabs'),sec.querySelector('.flip-tip'),document.getElementById('vocab-grid'),document.getElementById('vocab-audio-box')];
-  napTrucQuan().then(function(ok){
-    if(!ok) return; // giu nguyen danh sach chi tiet
-    var KEY='hyv_tq_xem',xem='cap';
-    try{ xem=localStorage.getItem(KEY)==='chi'?'chi':'cap'; }catch(e){}
-    var sw=document.createElement('div');
-    sw.className='tq tq-xem';sw.setAttribute('role','group');sw.setAttribute('aria-label','Cách xem từ mới');
-    sw.innerHTML='<button type="button" class="tq-nut" data-xem="cap">🖼️ Thẻ trực quan ('+TQ.capTu.length+' cặp)</button>'+
-      '<button type="button" class="tq-nut" data-xem="chi">📋 Danh sách chi tiết ('+vocabData.length+' từ)</button>';
-    var hop=document.createElement('div');
-    head.parentNode.insertBefore(sw,head.nextSibling);
-    sw.parentNode.insertBefore(hop,sw.nextSibling);
-    function dat(x){
-      xem=x;
-      cu.forEach(function(c){ if(c) c.style.display=x==='cap'?'none':''; });
-      hop.style.display=x==='cap'?'':'none';
-      sw.querySelectorAll('[data-xem]').forEach(function(b){ var on=b.getAttribute('data-xem')===x; b.classList.toggle('is-on',on); b.setAttribute('aria-pressed',on?'true':'false'); });
-      try{ localStorage.setItem(KEY,x); }catch(e){}
-    }
-    sw.addEventListener('click',function(e){ var b=e.target.closest('[data-xem]'); if(b) dat(b.getAttribute('data-xem')); });
-    window.TrucQuan.theTu(hop,TQ,{
-      doc:function(t){ speakZh(t); },
-      pinyin:!!(window.PinyinCheDo&&window.PinyinCheDo.hien(location.pathname,'hoc')),
-      hz:{lib:'/js/vendor/hanzi-writer.min.js',net:HZ_STROKES_URL},
-      daXem:function(){ savePageScore('vocab',{done:true}); }
-    });
-    dat(xem);
-    tqNguonCuoi();
-  });
-}
 function tqCoWu(){ return typeof wuData!=='undefined'&&!!wuData&&wuData.length>0; }
 // Bai co trucQuanData.khoiDong: 看图配对 thay khoi cu — ca khi bai khong co wuData (HSK4 2.0…), mien la trang co the #warmup
 var TQ_KD=!!(TQ&&TQ.khoiDong&&TQ.khoiDong.mon&&TQ.khoiDong.mon.length&&document.getElementById('warmup'));
@@ -1916,7 +1882,7 @@ function boKhoiDongRong(ep){
   sec.remove();
   if(dangMo){ var b=document.querySelector('.tab-btn[data-tab]'); if(b) showTab(b.dataset.tab,b); }
 }
-if(typeof vocabData!=='undefined'){ isHsk4Page()?buildVocabHsk4():buildVocab(); if(TQ&&TQ.capTu&&TQ.capTu.length) tqTuTrang(); }
+if(typeof vocabData!=='undefined'){ isHsk4Page()?buildVocabHsk4():buildVocab(); }
 buildHanViet();
 if(typeof vocabData!=='undefined')updateFlash();
 if(typeof dialogData!=='undefined'){buildDialogs();hideDialogAudioIfMissing();}

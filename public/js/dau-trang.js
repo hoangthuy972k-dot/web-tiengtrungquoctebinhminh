@@ -49,12 +49,12 @@
     return p + '<circle cx="' + x + '" cy="' + y + '" r="' + (r * .28).toFixed(1) + '" fill="#c8372d"/>';
   }
   function cay(x, y, mau, ds) { // cành khẳng khiu + chùm hoa
-    var c = '<path d="M' + x + ' ' + y + 'q-2-22 4-40 M' + (x + 2) + ' ' + (y - 24) + 'q-14-8-20-22 M' + (x + 3) + ' ' + (y - 34) + 'q14-10 24-14 M' + (x + 4) + ' ' + (y - 40) + 'q-2-12 6-22" fill="none" stroke="#5b3a2a" stroke-width="3.2" stroke-linecap="round"/>' +
-      '<path d="M' + (x - 10) + ' ' + y + 'h22l-3 10h-16z" fill="#c8553a" stroke="#2b1d3a" stroke-width="2.5" stroke-linejoin="round"/>';
-    return c + ds.map(function (d) { return hoa(x + d[0], y + d[1], d[2] || 6, mau); }).join('');
+    var c = '<g class="dt-cay-dua" style="transform-origin:' + x + 'px ' + y + 'px"><path d="M' + x + ' ' + y + 'q-2-22 4-40 M' + (x + 2) + ' ' + (y - 24) + 'q-14-8-20-22 M' + (x + 3) + ' ' + (y - 34) + 'q14-10 24-14 M' + (x + 4) + ' ' + (y - 40) + 'q-2-12 6-22" fill="none" stroke="#5b3a2a" stroke-width="3.2" stroke-linecap="round"/>';
+    var chau = '<path d="M' + (x - 10) + ' ' + y + 'h22l-3 10h-16z" fill="#c8553a" stroke="#2b1d3a" stroke-width="2.5" stroke-linejoin="round"/>';
+    return c + ds.map(function (d) { return hoa(x + d[0], y + d[1], d[2] || 6, mau); }).join('') + '</g>' + chau;
   }
   function trangNha(x, y, r) { // đèn lồng hai góc mái + câu đối đỏ hai bên cửa + chữ 福 trên cửa
-    function denNho(dx) { return '<path d="M' + dx + ' 36v6" stroke="#2b1d3a" stroke-width="1.6"/><ellipse cx="' + dx + '" cy="48" rx="5.5" ry="6.5" fill="#e2452f" stroke="#2b1d3a" stroke-width="1.8"/><path d="M' + dx + ' 54.5v5" stroke="#ffc83d" stroke-width="1.8"/>'; }
+    function denNho(dx) { return '<g class="dt-den-nho" style="transform-origin:' + dx + 'px 36px"><path d="M' + dx + ' 36v6" stroke="#2b1d3a" stroke-width="1.6"/><ellipse cx="' + dx + '" cy="48" rx="5.5" ry="6.5" fill="#e2452f" stroke="#2b1d3a" stroke-width="1.8"/><path d="M' + dx + ' 54.5v5" stroke="#ffc83d" stroke-width="1.8"/></g>'; }
     return '<g transform="translate(' + x + ' ' + y + ') scale(' + r + ')">' + denNho(4) + denNho(92) +
       '<rect x="45" y="58" width="5" height="30" fill="#d93a2b" stroke="#2b1d3a" stroke-width="1.4"/><rect x="74" y="58" width="5" height="30" fill="#d93a2b" stroke="#2b1d3a" stroke-width="1.4"/>' +
       '<rect x="57" y="63" width="10" height="10" transform="rotate(45 62 68)" fill="#d93a2b" stroke="#2b1d3a" stroke-width="1.4"/>' +
@@ -72,9 +72,17 @@
   var TET = '<svg class="dt-canh dt-tet-ve" viewBox="0 0 800 260" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">' +
     '<g class="dt-phao-khu">' + phaoHoa(560, 62, 26, '#ffd56b', 0) + phaoHoa(700, 44, 20, '#ff8a7a', 1.3) + phaoHoa(470, 34, 16, '#fff0b8', 2.4) + '</g>' +
     '<g class="dt-nha-trai">' + trangNha(392, 168, .58) + trangNha(308, 162, .66) + '</g>' + trangNha(622, 176, .58) +
-    '<g transform="translate(548 230) scale(1.45) translate(-548 -230)">' + cay(548, 222, '#ffc21c', MAI) + '</g>' + '<g transform="translate(748 228) scale(1.45) translate(-748 -228)">' + cay(748, 220, '#f7a1b8', MAI.map(function (d) { return [d[0], d[1], (d[2] || 6) * 1.05]; })) + '</g>' +
+    '<g class="dt-cay-to" transform="translate(548 230) scale(1.45) translate(-548 -230)">' + cay(548, 222, '#ffc21c', MAI) + '</g>' + '<g class="dt-cay-to" transform="translate(748 228) scale(1.45) translate(-748 -228)">' + cay(748, 220, '#f7a1b8', MAI.map(function (d) { return [d[0], d[1], (d[2] || 6) * 1.05]; })) + '</g>' +
     '<g class="dt-xac-phao" fill="#d93a2b"><rect x="430" y="236" width="6" height="3" rx="1" transform="rotate(20 433 237)"/><rect x="470" y="240" width="6" height="3" rx="1" transform="rotate(-30 473 241)"/><rect x="590" y="238" width="6" height="3" rx="1"/><rect x="660" y="242" width="6" height="3" rx="1" transform="rotate(40 663 243)"/><rect x="710" y="236" width="6" height="3" rx="1" transform="rotate(-15 713 237)"/></g>' +
     '</svg>';
+
+  function canhRoi() {
+    var h = '<div class="dt-roi" aria-hidden="true">';
+    for (var i = 0; i < 14; i++) {
+      h += '<i class="' + (i % 2 ? 'is-dao' : 'is-mai') + '" style="--x:' + ((i * 37 + 11) % 100) + '%;--tre:-' + ((i * 1.7) % 9).toFixed(1) + 's;--lau:' + (8 + (i * 3) % 6) + 's;--lech:' + ((i % 3) - 1) * 40 + 'px"></i>';
+    }
+    return h + '</div>';
+  }
 
   var TROI = '<svg class="dt-troi" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="23" stroke="#2b1d3a" stroke-width="3"/><g class="dt-ho"><circle cx="22" cy="24" r="4"/><circle cx="37" cy="36" r="5.5"/><circle cx="36" cy="18" r="2.5"/></g></svg>';
 
@@ -137,7 +145,7 @@
       if (d.hocHomNay) try { moiSang = localStorage.getItem(KHOA_SANG) !== d.homNay; localStorage.setItem(KHOA_SANG, d.homNay); } catch (e) { /* bỏ qua */ }
       var soSang = d.tuan.filter(function (x) { return x.tt === 'xong'; }).length;
       var gau = d.hocHomNay ? 'nhay' : d.gio >= 22 || d.gio < 5 ? 'ngu' : 'ngoi';
-      head.insertAdjacentHTML('afterbegin', '<div data-dt class="dt-nen">' + CANH + (tet ? TET : '') + TROI + '</div>');
+      head.insertAdjacentHTML('afterbegin', '<div data-dt class="dt-nen">' + CANH + (tet ? TET : '') + TROI + (tet ? canhRoi() : '') + '</div>');
       head.insertAdjacentHTML('beforeend',
         '<p data-dt class="dt-cau">' + c.t + '</p>' +
         htmlViec(d.viec) +

@@ -188,3 +188,42 @@
 .dt-tet.dt-toi .dt-viec { background: #c8372d; border-color: #2b1d3a; box-shadow: 0 5px 0 #2b1d3a, 0 0 0 3px #ffc83d inset; }
 .dt-tet .dt-bang { border-color: #2b1d3a; background: #fff6e0; }
 @media (prefers-reduced-motion: reduce) { .dt-phao { animation: none; opacity: .7; } }
+/* ---------- Tết: chuyển động (cô: "cho bằng hình động") ---------- */
+.dt-cay-dua { transform-box: view-box; animation: dt-cay 5s ease-in-out infinite; }
+.dt-cay-dua:nth-of-type(odd) { animation-duration: 6.2s; animation-delay: -1.4s; }
+@keyframes dt-cay { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+.dt-den-nho { transform-box: view-box; animation: dt-den-nho 2.8s ease-in-out infinite; }
+.dt-den-nho:nth-of-type(2) { animation-delay: -1.2s; }
+@keyframes dt-den-nho { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+/* đèn dây 7 ngày đều đung đưa nhẹ (đèn hôm nay vẫn lắc mạnh hơn như cũ) */
+.dt-tet .dt-den:not(.is-nay) svg { animation: dt-den-tet 4s ease-in-out infinite; }
+.dt-tet .dt-den:nth-of-type(even):not(.is-nay) svg { animation-delay: -2s; }
+@keyframes dt-den-tet { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+.dt-tet .dt-den.is-xong svg { animation-name: dt-den-tet, dt-chay; animation-duration: 4s, 2.4s; animation-iteration-count: infinite, infinite; }
+@keyframes dt-chay { 0%, 100% { filter: drop-shadow(0 0 6px rgba(255, 190, 60, .8)); } 50% { filter: drop-shadow(0 0 12px rgba(255, 200, 70, 1)); } }
+/* cánh mai, cánh đào rơi */
+.dt-roi { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.dt-roi i {
+  position: absolute; top: -14px; left: var(--x); width: 9px; height: 7px; border-radius: 60% 0 60% 0;
+  background: #ffc21c; opacity: 0; animation: dt-roi var(--lau, 10s) linear infinite; animation-delay: var(--tre, 0s);
+}
+.dt-roi i.is-dao { background: #f7a1b8; width: 8px; height: 8px; }
+@keyframes dt-roi {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+  8% { opacity: .95; }
+  50% { transform: translate(calc(var(--lech, 0px) + 18px), 150px) rotate(200deg); }
+  88% { opacity: .9; }
+  100% { opacity: 0; transform: translate(calc(var(--lech, 0px) * -.5), 320px) rotate(420deg); }
+}
+/* pháo hoa: ban ngày cũng có, mờ hơn */
+.dt-tet:not(.dt-toi) .dt-phao-khu { display: block; opacity: .55; }
+.dt-tet:not(.dt-toi) .dt-phao { stroke-width: 2; }
+/* trăng / mặt trời sáng nhẹ */
+.dt-tet .dt-troi { animation: dt-troi 4s ease-in-out infinite; }
+@keyframes dt-troi { 0%, 100% { filter: drop-shadow(0 0 4px rgba(255, 214, 107, .5)); } 50% { filter: drop-shadow(0 0 14px rgba(255, 214, 107, .95)); } }
+@media (prefers-reduced-motion: reduce) {
+  .dt-cay-dua, .dt-den-nho, .dt-tet .dt-den svg, .dt-tet .dt-troi { animation: none !important; }
+  .dt-roi { display: none; }
+}
+/* điện thoại: cây nhỏ lại (kích thước gốc) để không che chữ T2…CN dưới dây đèn */
+@media (max-width: 767px) { .dt-cay-to { transform: none; } }

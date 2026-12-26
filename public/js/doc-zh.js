@@ -74,7 +74,7 @@
      giong san cua Android…) -> uu tien file Edge Xiaoxiao tao san; chon han "Giọng Hi Hán" trong hop Chọn giọng -> luon file.
      Doan dai > 120 chu (khong co file tao san) -> giong may. Trinh doc co toc do rieng (truyen, doc-cap): file + playbackRate.
      File thieu -> doc bang giong may (khong bao loi). */
-  var HIHAN = '@hihan';
+  var HIHAN = '@hihan', fileThieu = {};
   function fileMacDinh() {
     var c = giongChon();
     if (c === HIHAN) return true;
@@ -89,6 +89,7 @@
     if (batBuocFile()) return true;
     if (!fileMacDinh()) return false;
     if (t === undefined) return true;
+    if (fileThieu[fileUrl(t)]) return false;
     if (giongChon() === HIHAN) return true;
     return String(t).length <= 120; // file tao san chi co cho cau <= 120 chu
   }
@@ -193,14 +194,16 @@
   var blobs = [];
   function blobCua(u) { for (var i = 0; i < blobs.length; i++) if (blobs[i].u === u) return blobs[i].b; return null; }
   function taiTruoc(ds, o) {
-    if (!bat() || !window.fetch || !window.URL || !URL.createObjectURL) return;
+    if (!window.fetch || !window.URL || !URL.createObjectURL) return;
+    var mc = bat();
+    if (!mc && !dungFile()) return;
     o = o || {};
     (ds || []).slice(0, 20).forEach(function (t) {
       t = String(t || '').trim();
-      if (!hopLe(t)) return;
-      var u = url({ text: t, m: o.m || '', cap: o.cap || CAP });
+      if (!hopLe(t) || (!mc && !dungFile(t))) return;
+      var u = mc ? url({ text: t, m: o.m || '', cap: o.cap || CAP }) : fileUrl(t);
       if (blobCua(u)) return;
-      fetch(u).then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) {
+      fetch(u).then(function (r) { if (!mc && r.status === 404) fileThieu[u] = 1; return r.ok ? r.blob() : null; }).then(function (b) {
         if (!b || blobCua(u)) return;
         blobs.push({ u: u, b: URL.createObjectURL(b) });
         while (blobs.length > 40) { try { URL.revokeObjectURL(blobs.shift().b); } catch (e) { /* bo qua */ } }
@@ -268,7 +271,7 @@
     clearTimeout(henCho);
     henCho = setTimeout(function () { if (!cu() && !it.daBd) { if (it.file) fileHong(it); else thatBai(it); } }, it.file && !batBuocFile() ? 3000 : 8000);
     try {
-      a.src = it.file ? fileUrl(it.text) : blobCua(url(it)) || url(it);
+      a.src = it.file ? blobCua(fileUrl(it.text)) || fileUrl(it.text) : blobCua(url(it)) || url(it);
       var tx = it.toc || (it.u && it.u._hyvTocX) || 0;
       try { a.playbackRate = tx > 0 ? Math.max(0.5, Math.min(1.6, tx)) : Math.max(0.6, Math.min(1, heSo())); } catch (e) { /* bo qua */ }
       var p = HTMLMediaElement.prototype.play.call(a); // luc goi, khong giu ban cu
@@ -278,6 +281,7 @@
   // file tao san khong co / khong phat duoc: bao cho hoc sinh, cau sau van thu file
   function fileHong(it) {
     luot++; clearTimeout(henCho);
+    fileThieu[fileUrl(it.text)] = 1;
     try { loa().pause(); } catch (e) { /* bo qua */ }
     // may co giong Trung (iPhone): khong co file -> doc bang giong may, khong bao loi
     if (!khongGiong() && SS && speak0) { dang = null; trinhDuyet(it); sau(); return; }

@@ -21,6 +21,22 @@
 .oq-sanh .ltr-go { background: linear-gradient(180deg, #ffd27a, var(--vang)); }
 .oq-sanh .ltr-go:disabled { background: #e6dfd3; }
 .oq-sanh .ltr-go kbd { font-size: .55em; }
+/* Nut ▶ Bắt đầu luon trong khung: dinh day vung cuon khi danh sach to dai; the QR + ma phong dinh tren (sticky) */
+.oq-sanh .ltr-go { position: sticky; bottom: 10px; z-index: 3; }
+.oq-sanh .ltr-qr-the { position: sticky; top: 0; }
+/* Man chieu thap (1366x768, 1280x720, ~610px khi con thanh trinh duyet): sanh gon lai, QR nho hon de thay ma phong */
+@media (max-height: 820px) and (min-width: 900px) {
+  .oq-sanh { padding: 10px 16px 12px; }
+  .oq-sanh .ltr-sanh { grid-template-columns: minmax(210px, 280px) 1fr; gap: 16px; }
+  .oq-sanh .ltr-qr-the { padding: 12px; }
+  .oq-sanh .ltr-qr-the p { margin-top: 2px; }
+  .oq-sanh .ltr-ma { font-size: 2.3rem; }
+  .oq-sanh .ltr-sanh-phai { gap: 8px; padding: 12px 16px; }
+  .oq-sanh .ltr-sanh-phai h2 { font-size: 1.6rem; }
+  .oq-sanh .ltr-luat { line-height: 1.45; }
+  .oq-sanh .ltr-sanh-lan { min-height: 76px; }
+  .oq-sanh .ltr-go { padding: 10px 26px; font-size: 1.2rem; }
+}
 
 /* ---------- thanh tren: ma phong + nut cau tiep ---------- */
 .oq-bar { display: inline-flex; align-items: center; gap: 8px; }
@@ -89,4 +105,9 @@
 .oq-pop-ma { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 900; letter-spacing: .08em; color: var(--do) !important; }
 .oq-pop-the .ot-nut { margin-top: 10px; }
 
+@media (max-height: 680px) and (min-width: 900px) {
+  .oq-tien { margin-top: 8px; gap: 6px; }
+  .oq-to { padding: 3px 10px 8px 5px; }
+  .oq-to img { width: 32px; height: 32px; }
+}
 @media (max-width: 760px) { .oq-ma { padding: 4px 10px; } .oq-tien { grid-template-columns: 1fr; } }

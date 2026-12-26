@@ -6,26 +6,7 @@
 /* ---------- the cai dat: vien do Tet ---------- */
 .ot--mualan .ot-sanh { border-top: 14px solid #c62828; background-image: repeating-linear-gradient(135deg, transparent 0 14px, rgba(233, 162, 59, .08) 14px 28px); }
 .ot--mualan .ot-title-ic, .ot--mualan .ot-logo { background: #c62828; }
-/* the lat dap an qua ma QR (lop-onto-qr.js): dong "✓ n tổ được múa sang nhà mới" xuong dong, khong day nut ra ngoai the */
-.ot--mualan .ot-giai { grid-template-columns: auto minmax(10em, 1fr) auto; }
-.ot--mualan .ot-giai-kq { white-space: normal; max-width: 9.5em; line-height: 1.2; }
-/* Man chieu thap (1366x768, 1280x720 — nhu lop.css): the cai dat gon lai, hang nut Bat dau dinh day man (sticky),
-   khong phai cuon moi thay nut */
-@media (max-height: 820px) and (min-width: 900px) {
-  .ot--mualan .ot-sanh { margin: 10px auto; padding: 14px 24px 0; }
-  .ot--mualan .ot-sanh-dau { margin-bottom: 4px; gap: 16px; }
-  .ot--mualan .ot-sanh .ot-logo { width: 78px; border-radius: 20px; }
-  .ot--mualan .ot-sanh h2 { font-size: 1.8rem; margin-bottom: 2px; }
-  .ot--mualan .ot-luat { font-size: .98rem; line-height: 1.45; }
-  .ot--mualan .ot-hang { padding: 6px 0; }
-  .ot--mualan .ot-opt, .ot--mualan .ot-socau [data-so] { min-height: 40px; padding-top: 4px; padding-bottom: 4px; }
-  .ot--mualan .ot-ten-to img { width: 30px; height: 30px; }
-  .ot--mualan .ot-ten-to input { padding: 4px 2px; }
-  .ot--mualan .ot-sanh .ot-nut-hang {
-    position: sticky; bottom: 0; z-index: 3; margin: 4px -24px 0; padding: 10px 0 12px;
-    border-radius: 0 0 21px 21px; background: linear-gradient(rgba(255, 255, 255, 0), #fff 12px);
-  }
-}
+/* Man chieu thap: the cai dat gon + hang nut Bat dau dinh day man — dung chung cho moi tro On to (lop-onto.css) */
 
 /* ---------- canh choi ---------- */
 .ml-choi {

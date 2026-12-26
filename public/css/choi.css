@@ -394,5 +394,16 @@ body.ch-rc .ch-cau { border-top-color: #2a3fae; }
 .ch-sai-why { margin: 4px 0 0; color: #6b5d6e; font-size: 0.88rem; }
 .ch-sai-het { text-align: center; font-weight: 800; background: #e4f5ec; border-color: #2f8f6a; }
 
+/* De bai dai (choi.js veCau: cau trong bai khoa, cau dien tu dai) / dap an dai: chu nho lai; de rat dai thi khung de cuon ben trong
+   — 4 nut dap an luon nam trong man 375x812 / 320x640, khong bi day xuong duoi thanh chan */
+.ch-cau.ch-cau-dai { font-size: clamp(1.15rem, 5.2vw, 1.5rem); line-height: 1.5; padding: 11px 14px 12px; }
+.ch-cau.ch-cau-rat-dai { font-size: clamp(1.05rem, 4.6vw, 1.3rem); max-height: 32vh; max-height: 32dvh; overflow-y: auto; overscroll-behavior: contain; }
+.ch-opts.ch-opts-gon { min-height: 0; grid-auto-rows: minmax(76px, 1fr); }
+.ch-opts.ch-opts-gon .ch-opt { min-height: 76px; }
+.ch-opts.ch-opt-dai .ch-opt { gap: 4px; padding: 8px 10px; }
+.ch-opts.ch-opt-dai .ch-hinh img { width: 32px; height: 32px; }
+.ch-opts.ch-opt-dai .ch-opt-t { font-size: clamp(1.05rem, 5vw, 1.4rem); line-height: 1.25; }
+@media (max-height: 640px) { .ch-cau.ch-cau-rat-dai { max-height: 28vh; max-height: 28dvh; } }
+
 /* dap an 1 chu Han (Vuon ghep chu: manh chu) — chu to de nhin */
 .ch-opts.ch-1chu .ch-opt-t { font-family: "Noto Serif SC", serif; font-size: clamp(2.4rem, 11vw, 3.4rem); line-height: 1.1; }

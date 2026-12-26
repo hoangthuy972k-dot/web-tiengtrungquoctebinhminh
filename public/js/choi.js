@@ -210,9 +210,13 @@
       rung(40);
       return;
     }
-    $('cauZh').className = 'ch-cau';
-    $('cauZh').textContent = (c.ctx ? '🗣️ ' + c.ctx + String.fromCharCode(10) : '') + (c.zh || '');
-    o.className = 'ch-opts n' + c.opts.length + (c.opts.every(function (t) { return Array.from(String(t)).length === 1; }) ? ' ch-1chu' : '');
+    // De bai dai (cau trong bai khoa, cau dien tu dai) / dap an dai: chu nho lai, khung de cuon trong — nut dap an khong bi day ra ngoai man
+    var de = (c.ctx ? '🗣️ ' + c.ctx + String.fromCharCode(10) : '') + (c.zh || ''), nDe = Array.from(de).length;
+    $('cauZh').className = 'ch-cau' + (nDe > 60 ? ' ch-cau-dai ch-cau-rat-dai' : nDe > 22 ? ' ch-cau-dai' : '');
+    $('cauZh').textContent = de;
+    $('cauZh').scrollTop = 0;
+    o.className = 'ch-opts n' + c.opts.length + (c.opts.every(function (t) { return Array.from(String(t)).length === 1; }) ? ' ch-1chu' : '') +
+      (c.opts.some(function (t) { return Array.from(String(t)).length > 12; }) ? ' ch-opt-dai' : '') + (nDe > 22 ? ' ch-opts-gon' : '');
     o.innerHTML = c.opts.map(function (t, i) {
       return '<button type="button" class="ch-opt o' + i + '" data-i="' + i + '">' +
         '<span class="ch-hinh" aria-hidden="true">' + kyHieu(i) + '</span>' +
@@ -842,7 +846,7 @@
     mualan: 'Tổ chưa đủ bạn đúng thì lân lỡ nhịp trống, trượt lùi một chút 🥁 — cả tổ cùng cố gắng nhé!' };
   // Loi rieng cua tro cho man doi truong chon ([tieu de, mo ta]) va cho man ket thuc khi to em vo dich
   var LUOT_OT = { nemtuyet: { cuop: ['Ném tuyết vào tổ nào? 打雪仗！',
-    'Em là đội trưởng: chọn một tổ — quả cầu tuyết 雪球 xuěqiú của tổ em sẽ hạ 1 người tuyết ⛄ của tổ đó. 加油！'] } };
+    'Em là đội trưởng: chọn một tổ — quả cầu tuyết 雪球 của tổ em sẽ hạ 1 người tuyết ⛄ của tổ đó. 加油！'] } }; // man hoi chon: khong hien pinyin
   var VO_DICH_OT = { nemtuyet: ' 雪仗冠军！', mualan: ' 恭喜发财！' };
   var NHAN_O = { '': '❓ Chưa lật', an: '✓ An toàn', daan: '✓ An toàn', ca: '🐟 Cá thưởng', nut: '💦 Lỗ nước' };
   function phanTram() { return Math.round((s.otNguong || 0.5) * 100); }

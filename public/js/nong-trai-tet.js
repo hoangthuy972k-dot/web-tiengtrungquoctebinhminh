@@ -348,6 +348,31 @@
   N.sau.push(apDung);
   N.nhip.push(nhip);
 
+  /* ---------------- lien ket tu trang chu (the "Mùa Tết trên Hi Hán", public/js/tet-trang-chu.js) ----------------
+     /nong-trai#tet (tab 🧧 Tết) · #tet-cb (🧹 Chuẩn bị Tết) · #tet-mua · #tet-bep · #tet-lixi · #tet-tu · #tet-thidua (🏆 Thi đua).
+     Mo xong thi bo dau # (tai lai trang khong mo lai); doi quà mỗi ngày / hướng dẫn / nhân vật lần đầu dong roi moi mo. */
+  var LK = { 'tet': 'le', 'tet-cb': 'cb', 'tet-mua': 'mua', 'tet-bep': 'bep', 'tet-lixi': 'lixi', 'tet-tu': 'tu', 'tet-thidua': 'thidua' };
+  (function () {
+    var h = (location.hash || '').slice(1);
+    if (!Object.prototype.hasOwnProperty.call(LK, h)) return;
+    T.lk = h; T.lkTu = Date.now() + 700; T.lkHet = Date.now() + 180000;
+    ls('hyv_tet_gon', new Date().toDateString()); // bang chao Tet hien luon dang vien nho, khong che bang vua mo
+  })();
+  N.nhip.push(function () {
+    if (!T.lk) return;
+    var t = Date.now();
+    if (t > T.lkHet) { T.lk = null; return; }
+    // dang co bang (quà mỗi ngày, nhân vật…) -> doi; vua dong thi doi them 1,5 giay (sau qua moi ngay con mo tiep bang nhan vat)
+    if (document.body.classList.contains('co-bang')) { T.lkTu = Math.max(T.lkTu, t + 1500); return; }
+    if (t < T.lkTu || !S.st || S.tham) return;
+    var k = T.lk;
+    T.lk = null;
+    try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* bo qua */ }
+    if (!tt()) { if (som()) moBang('mua'); return; }
+    if (k === 'tet-thidua' && N.tetThiDua) N.tetThiDua('lang');
+    else moBang(LK[k]);
+  });
+
   /* ---------------- ban nhan li xi: bao li xi moi ---------------- */
   function baoLixi(n) {
     T.baoLx = n;

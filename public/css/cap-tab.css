@@ -647,3 +647,12 @@ html[data-theme="dark"] .cch-hv { color: #f0907f; }
 .cch-chip:focus-visible { outline: 3px solid #e9a23b; outline-offset: 2px; }
 .ct-chu-hv { color: var(--ct-mo); font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; line-height: 1.2; }
 .ct-chu { min-height: 92px; }
+/* thẻ "Chữ cần viết lại" đầu tab Chữ Hán */
+.ct-vl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 14px; padding: 12px 14px; border: 2px solid #e9a23b; border-radius: 16px; background: color-mix(in srgb, #ffc83d 14%, var(--ct-the)); }
+.ct-vl-chu { flex: 1 1 240px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ct-vl-chu b { color: var(--ct-chu); font-size: 1rem; }
+.ct-vl-chu small { color: var(--ct-mo); font-size: .86rem; }
+.ct-vl-ds { font-family: 'Noto Serif SC', serif; font-size: 1.3rem; letter-spacing: .08em; color: var(--ct-chu); }
+.ct-vl-nut { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #c8372d; color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+.ct-vl-nut:focus-visible { outline: 3px solid #e9a23b; outline-offset: 2px; }
+.ct-vl-cho { margin: 0 0 12px; color: var(--ct-mo); font-size: .9rem; }

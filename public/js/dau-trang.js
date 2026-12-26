@@ -168,6 +168,7 @@
 
   /* ---------------- đang chờ em ---------------- */
   var VE = {
+    viet: '<svg viewBox="0 0 120 100" aria-hidden="true"><rect x="22" y="14" width="64" height="72" rx="6" fill="#fff8ec" stroke="#2b1d3a" stroke-width="5"/><path d="M54 18v64M26 50h56" stroke="#e9a8a0" stroke-width="2.5" stroke-dasharray="5 5"/><path d="M38 36q14-4 26 2M52 30q2 22-10 38M46 52q10 2 20 14" fill="none" stroke="#c8372d" stroke-width="6" stroke-linecap="round"/><path d="M96 20l10 10-34 40-14 5 4-14z" fill="#ffc83d" stroke="#2b1d3a" stroke-width="5" stroke-linejoin="round"/></svg>',
     ruong: '<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M14 44Q14 18 60 18Q106 18 106 44Z" fill="#e0863a" stroke="#2b1d3a" stroke-width="5" stroke-linejoin="round"/><path d="M40 20V44H80V20" fill="#ffc83d" stroke="#2b1d3a" stroke-width="4"/><rect x="14" y="44" width="92" height="44" rx="6" fill="#c8662a" stroke="#2b1d3a" stroke-width="5"/><rect x="40" y="44" width="40" height="44" fill="#ffc83d" stroke="#2b1d3a" stroke-width="4"/><rect x="52" y="50" width="16" height="16" rx="3" fill="#fff8ec" stroke="#2b1d3a" stroke-width="4"/></svg>',
     giai: '<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M30 20H12q0 28 24 30M90 20h18q0 28-24 30" fill="none" stroke="#2b1d3a" stroke-width="5"/><path d="M30 12h60v22q0 30-30 32-30-2-30-32z" fill="#ffc83d" stroke="#2b1d3a" stroke-width="5" stroke-linejoin="round"/><path d="M54 66h12v12H54z" fill="#e9a23b" stroke="#2b1d3a" stroke-width="4"/><rect x="36" y="78" width="48" height="14" rx="4" fill="#c8553a" stroke="#2b1d3a" stroke-width="5"/><path d="M60 22l4.5 9 10 1.5-7 7 1.6 10-9.1-4.7-9.1 4.7 1.6-10-7-7 10-1.5z" fill="#fff8ec" stroke="#2b1d3a" stroke-width="3" stroke-linejoin="round"/></svg>',
     truyen: '<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M60 26Q36 10 10 20v62q26-10 50 6 24-16 50-6V20Q84 10 60 26z" fill="#fff8ec" stroke="#2b1d3a" stroke-width="5" stroke-linejoin="round"/><path d="M60 26v62" stroke="#2b1d3a" stroke-width="4"/><path d="M22 36q14-4 26 2M22 50q14-4 26 2M72 38q12-6 26-2" fill="none" stroke="#b9a98f" stroke-width="4" stroke-linecap="round"/><path d="M82 12h16v34l-8-7-8 7z" fill="#c8372d" stroke="#2b1d3a" stroke-width="4" stroke-linejoin="round"/></svg>',
@@ -175,6 +176,14 @@
   };
   function o(url, ve, ten, chu, cho) {
     return '<a class="dt-o' + (cho ? ' is-cho' : '') + '" href="' + url + '"><span class="dt-o-ve">' + VE[ve] + '</span><b>' + ten + '</b><small>' + chu + '</small></a>';
+  }
+  // so chu den han viet lai (kho hyv_chu_sai cua tab Chu Han, app.js chuSaiGhi)
+  function chuVietLai() {
+    try {
+      var all = JSON.parse(localStorage.getItem('hyv_chu_sai') || '{}') || {}, d = new Date();
+      var nay = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      return Object.keys(all).filter(function (c) { return all[c] && all[c].due <= nay; }).length;
+    } catch (e) { return 0; }
   }
   function htmlCho(k, daHoc) {
     var h = [], v = k.vh, g = k.gd, t = (k.ky && k.ky.moi) || [], m = k.mn;
@@ -186,6 +195,8 @@
     }
     if (g) h.push(o('/giai-dau', 'giai', 'Giải ' + esc(g.tierTen), !g.hang ? 'Vào bảng tuần này'
       : 'Hạng ' + g.hang + '/' + g.soNguoi + (g.canLen > 0 ? ', thêm ' + g.canLen + ' sao để lên' : ', đang giữ chỗ lên')));
+    var vl = chuVietLai();
+    if (vl) h.unshift(o('/#viet-lai', 'viet', 'Viết lại chữ', vl + ' chữ em từng viết sai', true));
     if (t.length) h.push(o('/truyen', 'truyen', 'Truyện mới', 'Kỳ ' + (Number(t[0].ky) || 1) + ' đã ra', true));
     else if (m && m.chuoi) h.push(o('/moi-ngay', 'cau', 'Câu mới', m.buoc === 'xong' ? 'Xong, mai có câu mới' : m.chuoi.hienTai ? 'Giữ chuỗi ' + m.chuoi.hienTai + ' ngày' : 'Nghe, nói, viết'));
     return h.length > 1 ? '<h2 id="dtChoT">' + (daHoc ? 'Học rồi, giờ chơi thôi!' : 'Học xong thì chơi') + '</h2><div class="dt-o-hang so-' + h.length + '">' + h.join('') + '</div>' : '';

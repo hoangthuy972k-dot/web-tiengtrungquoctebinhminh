@@ -334,7 +334,7 @@
   // Cac khoa luu tien do RIENG cua nguoi dang hoc — xoa khi dang xuat
   var KHOA_TIEN_DO = ['hyv_visited_lessons', 'hyv_study_days', 'hyv_lesson_scores', 'hyv_review_wrong_words', 'hyv_srs',
     'hyv_daily_tasks', 'hyv_day_sec', 'hyv_last_lesson', 'hyv_resume', 'hyv_quick_review', 'hyv_wb_answers', 'hyv_khoi_dong', 'hyv_level_pick',
-    'hyv_srs_gram', 'hyv_badges', 'hyv_comeback', 'hyv_ohn', 'hyv_cau_sai', 'hyv_so_tu', 'hyv_muc_tieu', 'hyv_tn_man', 'hyv_chuoi_giu'];
+    'hyv_srs_gram', 'hyv_badges', 'hyv_comeback', 'hyv_ohn', 'hyv_cau_sai', 'hyv_so_tu', 'hyv_muc_tieu', 'hyv_tn_man', 'hyv_chuoi_giu', 'hyv_chu_sai'];
   function xoaTienDoTrenMay() {
     KHOA_TIEN_DO.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) { /* bo qua */ } });
     // Ky luc tung tro o San choi chu Han (/game): hyv_tn_kl_<tro>
@@ -3135,6 +3135,56 @@
     capChuCache[id] = { theoBai: theoBai, tuCua: tuCua, amCua: amCua, tong: tong };
     return capChuCache[id];
   }
+  /* Chữ cần viết lại (2026-12-26, việc 4 danh sách ý tưởng): Tập viết mà vẽ sai nét → chữ vào kho hyv_chu_sai
+     (trên máy, theo tài khoản như các khoá tiến độ khác), hẹn viết lại ngày mai. Viết lại không sai nét → lên hộp,
+     hẹn 3 rồi 7 ngày; đúng 3 lần (hộp 3) thì ra khỏi kho. Đến hạn: thẻ đầu tab Chữ Hán + ô "Viết lại chữ" ở trang chủ
+     (dau-trang.js, link /#viet-lai). */
+  var CHU_SAI_KEY = 'hyv_chu_sai', CHU_SAI_NGAY = [1, 3, 7], ctVietLaiPhien = false, ctVietLaiCho = '';
+  function chuSaiAll() { return readJSON(CHU_SAI_KEY, {}) || {}; }
+  function chuSaiGhi(c, cap, saiLan) {
+    var all = chuSaiAll(), e = all[c], kq = '';
+    if (saiLan > 0) { all[c] = { box: 0, due: srsDayAfter(1), sai: ((e && e.sai) || 0) + 1, cap: cap || (e && e.cap) || '' }; kq = 'vao'; }
+    else if (e) {
+      var b = (e.box || 0) + 1;
+      if (b >= CHU_SAI_NGAY.length) { delete all[c]; kq = 'xong'; }
+      else { e.box = b; e.due = srsDayAfter(CHU_SAI_NGAY[b]); kq = 'len'; }
+    } else return '';
+    writeJSON(CHU_SAI_KEY, all);
+    return kq;
+  }
+  function chuSaiDenHan() {
+    var all = chuSaiAll(), today = dateKey(new Date());
+    return Object.keys(all).filter(function (c) { return all[c] && all[c].due <= today; })
+      .sort(function (a, b) { return (all[b].sai || 0) - (all[a].sai || 0) || (all[a].due < all[b].due ? -1 : 1); });
+  }
+  function ctVietLaiMo(id) {
+    var ds = chuSaiDenHan().slice(0, 5);
+    if (!ds.length) return;
+    ctChuDs = ds; ctVietLaiPhien = true;
+    ctMoChu(id, 0);
+  }
+  function htmlVietLai() {
+    var den = chuSaiDenHan(), all = chuSaiAll(), cho = Object.keys(all).length - den.length;
+    if (!den.length) return cho > 0 ? '<p class="ct-vl-cho">✍️ ' + cho + ' chữ em từng viết sai đang chờ đến ngày viết lại.</p>' : '';
+    return '<div class="ct-vl" id="ctVietLai">' +
+      '<div class="ct-vl-chu"><b>✍️ ' + den.length + ' chữ cần viết lại hôm nay</b>' +
+        '<small>Chữ em từng vẽ sai nét. Viết đúng 3 lần, mỗi lần cách vài ngày, là nhớ hẳn.</small>' +
+        '<span class="ct-vl-ds" lang="zh">' + den.slice(0, 8).map(ctEsc).join(' ') + (den.length > 8 ? ' …' : '') + '</span></div>' +
+      '<button type="button" class="ct-vl-nut" data-ct-vietlai>Viết lại ' + Math.min(5, den.length) + ' chữ</button></div>';
+  }
+  function ctVietLaiTheoHash() {
+    if (location.hash !== '#viet-lai') return;
+    history.replaceState(null, '', location.pathname + location.search);
+    var den = chuSaiDenHan();
+    if (!den.length) return;
+    var cap = chuSaiAll()[den[0]].cap;
+    if (!cap || !CAP_TAB[cap]) return;
+    ctVietLaiCho = cap;
+    capTabMo[cap] = 'chuhan';
+    showLevelDetail(cap);
+  }
+  window.addEventListener('hashchange', ctVietLaiTheoHash);
+
   function ctChuHan(id, box) {
     box.innerHTML = '<p class="ct-cho">Đang tải chữ Hán…</p>';
     var duoi = CT_CAP_DUOI[id] || [];
@@ -3154,6 +3204,7 @@
             '<span class="visually-hidden">Tìm chữ</span><input type="search" id="ctTimChu" placeholder="Tìm chữ, pinyin, Hán Việt hoặc nghĩa" autocomplete="off"></label>' +
           '<span class="ct-dem" id="ctDemChu">' + k.tong + ' chữ · ' + k.theoBai.length + ' bài</span>' +
         '</div>' +
+        htmlVietLai() +
         '<p class="ct-goi-y">Mỗi bài chỉ hiện <b>chữ mới</b> của bài đó' + (tenDuoi ? ' (chữ đã học ở ' + tenDuoi + ' không nhắc lại)' : '') + '. Chạm vào một chữ để xem viết từng nét và tập viết.</p>' +
         '<nav class="ct-nhay" aria-label="Đi tới bài">' + k.theoBai.map(function (x) {
           return '<a href="#ctChuBai-' + x.so + '" data-ct-nhay="' + x.so + '">Bài ' + x.so + '</a>';
@@ -3180,7 +3231,9 @@
           '</section>';
         }).join('') +
         '<p class="ct-rong" id="ctRongChu" hidden>Không tìm thấy chữ nào. Em thử gõ khác nhé.</p>';
+      if (ctVietLaiCho === id) { ctVietLaiCho = ''; setTimeout(function () { ctVietLaiMo(id); }, 200); }
       box.onclick = function (e) {
+        if (e.target.closest('[data-ct-vietlai]')) { ctVietLaiMo(id); return; }
         var c = e.target.closest('[data-ct-chu]');
         if (c) {
           var hien = $all('.ct-chu', box).filter(function (x) { return !x.hidden && !x.closest('[data-ct-bai]').hidden; });
@@ -3262,6 +3315,11 @@
     });
     h.addEventListener('close', function () {
       ctChuTok++;
+      if (ctVietLaiPhien) {
+        ctVietLaiPhien = false;
+        var the = document.getElementById('ctVietLai') || document.querySelector('#capPanelKhac .ct-vl-cho');
+        if (the) { var moi = htmlVietLai(); if (moi) the.outerHTML = moi; else the.remove(); }
+      }
       if (ctChuW) { try { ctChuW.cancelQuiz(); ctChuW.pauseAnimation(); } catch (e) { /* bo qua */ } }
       ctChuW = null;
       $('#cchO').innerHTML = '';
@@ -3334,7 +3392,7 @@
         drawingColor: mau, highlightColor: '#e9a23b',
         charDataLoader: function () { return d; }
       });
-      ctChuXem();
+      if (ctVietLaiPhien) ctChuViet(); else ctChuXem();
     });
   }
   function ctMoChuLe(c) {
@@ -3359,7 +3417,10 @@
       onCorrectStroke: function (s) { if (tok === ctChuTok) bao.textContent = 'Đúng rồi! Còn ' + s.strokesRemaining + ' nét.'; },
       onComplete: function (s) {
         if (tok !== ctChuTok) return;
-        bao.textContent = s.totalMistakes ? 'Xong chữ ' + s.character + '! Em vẽ sai ' + s.totalMistakes + ' lần, tập lại cho nhớ nhé.' : 'Giỏi quá! Em viết đúng hết các nét chữ ' + s.character + '.';
+        var kq = chuSaiGhi(s.character, ctChuCap, s.totalMistakes), sau = ctVietLaiPhien && ctChuI + 1 < ctChuDs.length;
+        bao.textContent = (s.totalMistakes ? 'Xong chữ ' + s.character + '! Em vẽ sai ' + s.totalMistakes + ' lần — mai em viết lại chữ này nhé.' : 'Giỏi quá! Em viết đúng hết các nét chữ ' + s.character + '.') +
+          (kq === 'xong' ? ' Chữ này em đã nhớ hẳn rồi!' : kq === 'len' ? ' Lần viết lại sau: ' + CHU_SAI_NGAY[chuSaiAll()[s.character].box] + ' ngày nữa.' : '') +
+          (sau ? ' Bấm › để sang chữ tiếp.' : ctVietLaiPhien ? ' Em viết xong hết chữ hôm nay rồi!' : '');
       }
     });
   }
@@ -15325,6 +15386,7 @@
       if (sig !== statSig) { statSig = sig; renderStatTiles(); }
     });
     initHistoryNav();
+    setTimeout(ctVietLaiTheoHash, 400); // /#viet-lai (o "Viết lại chữ" trang chu) -> mo tab Chu Han + phien viet lai
     openLessonFromQuery();
     moOnTuQuery();
     moVaoLopTuHash();

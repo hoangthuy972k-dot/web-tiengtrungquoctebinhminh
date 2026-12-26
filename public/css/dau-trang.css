@@ -227,3 +227,6 @@
 }
 /* điện thoại: cây nhỏ lại (kích thước gốc) để không che chữ T2…CN dưới dây đèn */
 @media (max-width: 767px) { .dt-cay-to { transform: none; } }
+/* 4 ô (có thêm "Viết lại chữ"): điện thoại 2 x 2, máy tính 4 cột */
+.dt-o-hang.so-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 1024px) { .dt-o-hang.so-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

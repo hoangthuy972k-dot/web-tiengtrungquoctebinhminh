@@ -475,3 +475,89 @@ html[data-theme="dark"] .buoc-cuoi { --bc-nen: #26211e; --bc-vien: #3d3631; --bc
   .bc-tiep { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .bc-tiep { transition: none; } }
+
+/* ===== Toi uu de nhin (2026-12-26) ===== */
+/* So dem nho canh ten tab (Tu vung 213, De thi 3/15) */
+.cap-dem {
+  display: inline-block;
+  margin-left: 7px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ct-ten) 10%, transparent);
+  color: var(--ct-phu);
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  vertical-align: 1px;
+}
+.cap-tab.is-mo .cap-dem { background: color-mix(in srgb, var(--ct-ten) 12%, transparent); color: var(--ct-ten); }
+
+/* Mui ten ‹ › khi hang tab dai hon man hinh — dinh o hai mep (sticky trong hang cuon) */
+.cap-mui {
+  position: sticky;
+  z-index: 3;
+  flex: none;
+  align-self: stretch;
+  width: 38px;
+  min-height: 44px;
+  border: 0;
+  padding: 0;
+  color: var(--ct-ten);
+  font: inherit;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  visibility: hidden;
+}
+.cap-mui-trai { left: 0; margin-right: -38px; background: linear-gradient(90deg, var(--ct-dau) 55%, transparent); text-align: left; padding-left: 4px; }
+.cap-mui-phai { right: 0; margin-left: -38px; background: linear-gradient(270deg, var(--ct-dau) 55%, transparent); text-align: right; padding-right: 4px; }
+.cap-tabs.con-trai .cap-mui-trai, .cap-tabs.con-phai .cap-mui-phai { visibility: visible; }
+.cap-mui:hover { color: var(--ct-tab-mo); }
+
+/* The "Hoc tiep" dau tab Lo trinh */
+.ct-hoc-tiep {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin: 0 0 16px;
+  padding: 16px 18px;
+  border: 1.5px solid color-mix(in srgb, var(--ct-tab-mo) 35%, var(--ct-vien));
+  border-radius: 18px;
+  background: var(--ct-the);
+}
+.ct-hoc-tiep[hidden] { display: none; }
+.ct-ht-chu { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 280px; }
+.ct-ht-chu p { margin: 0; }
+.ct-ht-nhan { color: var(--ct-tab-mo); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+.ct-ht-ten { color: var(--ct-chu); font-size: 1.05rem; line-height: 1.35; }
+.ct-ht-buoc { color: var(--ct-mo); font-size: 0.88rem; }
+.ct-ht-buoc b { color: var(--ct-chu); }
+.ct-ht-vach { display: block; height: 6px; margin-top: 6px; max-width: 320px; border-radius: 999px; background: color-mix(in srgb, var(--ct-vien) 80%, transparent); overflow: hidden; }
+.ct-ht-vach i { display: block; height: 100%; border-radius: inherit; background: var(--ct-xanh); }
+.ct-ht-nut {
+  min-height: 48px;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--ct-tab-mo);
+  color: #fff;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--ct-tab-mo) 60%, #000);
+}
+.ct-ht-nut:active { transform: translateY(3px); box-shadow: 0 1px 0 color-mix(in srgb, var(--ct-tab-mo) 60%, #000); }
+.ct-ht-nut:focus-visible { outline: 3px solid var(--ct-tab-mo); outline-offset: 3px; }
+@media (max-width: 640px) {
+  .ct-hoc-tiep { padding: 14px; }
+  .ct-ht-nut { width: 100%; }
+}
+/* mui ten phai nam sat mep that cua dai: bu lai phan padding cua hang tab */
+.co-tab-cap > .cap-tabs { --tp-l: 14px; --tp-r: 28px; }
+.cap-mui-trai { left: calc(-1 * var(--tp-l, 0px)); }
+.cap-mui-phai { right: calc(-1 * var(--tp-r, 0px)); }
+@media (max-width: 640px) { .co-tab-cap > .cap-tabs { --tp-l: 8px; --tp-r: 8px; } }

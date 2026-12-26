@@ -2916,6 +2916,62 @@
   function ctLoa() {
     return '<svg class="ct-loa" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
   }
+  // Hang tab dai hon man hinh (bai co 8 buoc, dien thoai): mo dan hai mep + nut ‹ › de em biet con tab
+  function ganMuiTenTab(tabs) {
+    if (!tabs) return;
+    ['trai', 'phai'].forEach(function (h) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cap-mui cap-mui-' + h;
+      b.tabIndex = -1;
+      b.setAttribute('aria-hidden', 'true');
+      b.innerHTML = h === 'trai' ? '‹' : '›';
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        tabs.scrollBy({ left: (h === 'trai' ? -1 : 1) * Math.max(160, tabs.clientWidth * 0.6), behavior: 'smooth' });
+      });
+      if (h === 'trai') tabs.insertBefore(b, tabs.firstChild); else tabs.appendChild(b);
+    });
+    function xet() {
+      var max = tabs.scrollWidth - tabs.clientWidth;
+      tabs.classList.toggle('con-trai', tabs.scrollLeft > 4);
+      tabs.classList.toggle('con-phai', max - tabs.scrollLeft > 4);
+    }
+    if (!tabs._muiTen) {
+      tabs._muiTen = true;
+      tabs.addEventListener('scroll', xet, { passive: true });
+      window.addEventListener('resize', xet);
+    }
+    requestAnimationFrame(xet);
+    setTimeout(xet, 350);
+  }
+  // The "Hoc tiep" dau tab Lo trinh: bai dang hoc do (buoc chua xong dau tien), chua hoc thi bai dau tien chua xong
+  function veHocTiepCap(id) {
+    var lt = $('#capPanelLotrinh');
+    if (!lt) return;
+    var box = document.getElementById('ctHocTiep');
+    if (!box) { box = document.createElement('div'); box.id = 'ctHocTiep'; box.className = 'ct-hoc-tiep'; lt.insertBefore(box, lt.firstChild); }
+    var ds = ctBaiCua(id).slice().sort(function (a, b) { return a.number - b.number; });
+    var conLai = ds.filter(function (l) { return pathEnabled(l) && !baiDaLuyenDu(l); });
+    var dangDo = conLai.filter(function (l) {
+      return pathStepsOf(l).some(function (st) { return !pathStepSkipped(l, st) && pathStepDone(l, st); });
+    })[0];
+    var bai = dangDo || conLai[0];
+    if (!bai) { box.hidden = true; return; }
+    var ps = pathStepsOf(bai), i = Math.min(pathCurrentIndex(bai), ps.length - 1), buoc = ps[i];
+    var hien = ps.filter(function (st) { return !pathStepSkipped(bai, st); }), soBuoc = hien.indexOf(buoc) + 1;
+    var xong = hien.filter(function (st) { return pathStepDone(bai, st); }).length;
+    box.hidden = false;
+    box.innerHTML =
+      '<div class="ct-ht-chu">' +
+        '<p class="ct-ht-nhan">' + (dangDo ? 'Em đang học dở' : 'Bài tiếp theo') + '</p>' +
+        '<p class="ct-ht-ten"><b>Bài ' + bai.number + ':</b> ' + ctEsc(bai.title) + '</p>' +
+        '<p class="ct-ht-buoc">' + (dangDo ? 'Đã xong ' + xong + '/' + hien.length + ' bước · tiếp theo: <b>' + ctEsc(buoc.key === 'final' ? 'Kiểm tra cuối bài' : buoc.title) + '</b>' : hien.length + ' bước · khoảng ' + hien.reduce(function (a, st) { return a + (st.min || 0); }, 0) + ' phút') + '</p>' +
+        (dangDo ? '<span class="ct-ht-vach" aria-hidden="true"><i style="width:' + Math.round(xong / hien.length * 100) + '%"></i></span>' : '') +
+      '</div>' +
+      '<button type="button" class="ct-ht-nut">' + (dangDo ? 'Học tiếp bước ' + soBuoc : 'Bắt đầu bài ' + bai.number) + ' →</button>';
+    box.querySelector('.ct-ht-nut').onclick = function () { openPathStep(id, bai, i); };
+  }
   function veTabCap(id) {
     var sec = $('#levelDetail'), cfg = CAP_TAB[id];
     var tabs = $('#capTabs'), phu = $('#capPhu'), khac = $('#capPanelKhac'), lt = $('#capPanelLotrinh');
@@ -2923,16 +2979,24 @@
     sec.classList.toggle('co-tab-cap', !!cfg);
     if (!cfg) {
       tabs.hidden = true; phu.hidden = true; khac.hidden = true; lt.hidden = false;
+      var cu = document.getElementById('ctHocTiep'); if (cu) cu.remove();
       return;
     }
     phu.textContent = cfg.phu; phu.hidden = false;
-    var dang = capTabMo[id] || 'lotrinh';
+    var dang = capTabMo[id] || 'lotrinh', dsBai = ctBaiCua(id), ft = levelFinalStatus(id);
+    var dem = {
+      tuvung: dsBai.reduce(function (a, b) { return a + (Number(b.vocabCount) || 0); }, 0),
+      nguphap: dsBai.reduce(function (a, b) { return a + (Number(b.grammarCount) || 0); }, 0),
+      dethi: ft.total ? ft.done + '/' + ft.total : ''
+    };
     tabs.innerHTML = CAP_TAB_DS.map(function (t) {
       var mo = t.k === dang;
       return '<button type="button" role="tab" class="cap-tab' + (mo ? ' is-mo' : '') + '" id="capTab-' + t.k + '" data-cap-tab="' + t.k + '"' +
-        ' aria-selected="' + mo + '" aria-controls="' + (t.k === 'lotrinh' ? 'capPanelLotrinh' : 'capPanelKhac') + '" tabindex="' + (mo ? '0' : '-1') + '">' + t.ten + '</button>';
+        ' aria-selected="' + mo + '" aria-controls="' + (t.k === 'lotrinh' ? 'capPanelLotrinh' : 'capPanelKhac') + '" tabindex="' + (mo ? '0' : '-1') + '">' + t.ten + (dem[t.k] ? '<span class="cap-dem">' + dem[t.k] + '</span>' : '') + '</button>';
     }).join('');
     tabs.hidden = false;
+    ganMuiTenTab(tabs);
+    veHocTiepCap(id);
     tabs.onclick = function (e) {
       var b = e.target.closest('[data-cap-tab]');
       if (!b) return;
@@ -3145,8 +3209,10 @@
           ctEsc(s.key === 'final' ? 'Kiểm tra' : s.title) + (xong ? '<span class="visually-hidden"> (đã xong)</span>' : '') + '</button>';
       }).join('');
     var tabs = $('#baiDauTabs');
-    if (box.getAttribute('data-khoa') !== khoa || tabs.innerHTML !== html) {
+    if (box.getAttribute('data-khoa') !== khoa || tabs._html !== html) {
       tabs.innerHTML = html;
+      tabs._html = html;
+      ganMuiTenTab(tabs);
       box.setAttribute('data-khoa', khoa);
       var mo = tabs.querySelector('.is-mo');
       if (mo && tabs.scrollTo) tabs.scrollTo({ left: Math.max(0, mo.offsetLeft - (tabs.clientWidth - mo.offsetWidth) / 2), behavior: 'auto' });
@@ -3954,7 +4020,7 @@
     { key: 'warmup', title: 'Khởi động', stage: '引', desc: 'Nhìn tranh, đoán nghĩa từ mới', min: 2, icon: '🎯', section: 'warmupPractice',
       open: function (l, s) { showWarmupPractice(l, s); } },
     // Ten buoc dung y nhu thanh lo trinh tren trang bai hoc (lesson-engine.js · ltLoTrinh)
-    { key: 'vocab', title: 'Từ mới', stage: '懂', desc: 'Thẻ từ có tranh, âm thanh và âm Hán Việt', min: 5, icon: '📚', section: 'vocabPractice',
+    { key: 'vocab', title: 'Từ mới', stage: '懂', desc: 'Xem danh sách từ có âm thanh, rồi đố nhanh một kiểu', min: 5, icon: '📚', section: 'vocabPractice',
       open: function (l, s) { showVocabPractice(l, s); } },
     { key: 'dialog', title: 'Hội thoại', stage: '懂', desc: 'Nghe hiểu → đọc theo → đóng vai → áp dụng nói về em', min: 8, icon: '💬', section: 'dialoguePractice',
       open: function (l, s) { showDialoguePractice(l, s); } },

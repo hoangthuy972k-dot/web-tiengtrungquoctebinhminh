@@ -1962,7 +1962,7 @@ if(typeof errorFixData!=='undefined')buildErrorFix();
   // ---- Các bước (key = khoá bước trong app) ----
   var DN=[
     {key:'warmup',ten:'Khởi động',tabs:['warmup'],mo:'Nhìn tranh, đoán nghĩa từ mới'},
-    {key:'vocab',ten:'Từ mới',tabs:caoCap?['vocab','hanviet','synonym','flash']:['vocab','hanviet','flash'],mo:'Thẻ từ có tranh, âm thanh và âm Hán Việt'},
+    {key:'vocab',ten:'Từ mới',tabs:caoCap?['vocab','hanviet','synonym','flash']:['vocab','hanviet','flash'],mo:'Danh sách từ có âm thanh, âm Hán Việt và thẻ lật'},
     {key:'dialog',ten:caoCap?'Bài khoá':'Hội thoại',tabs:caoCap?['dialog','listenexam']:['dialog'],mo:caoCap?'Nghe cả bài → đọc theo → trả lời câu hỏi':'Nghe hiểu → đọc theo → đóng vai'},
     {key:'grammar',ten:'Ngữ pháp',tabs:caoCap?['grammar','register']:['grammar'],mo:'Xem ví dụ, rút ra công thức, luyện ngay'},
     {key:'game',ten:'Luyện tập',tabs:['match','listen','fill','sort','errfix','mc','situation'],mo:'Làm ít nhất 2 dạng, đúng từ 70% để được ✓'}

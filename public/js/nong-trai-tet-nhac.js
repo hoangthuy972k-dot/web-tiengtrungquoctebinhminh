@@ -53,7 +53,9 @@
     khung.className = 'tn-khung';
     khung.setAttribute('aria-label', 'Bài hát Tết ' + BAI.zh);
     khung.innerHTML =
-      '<div class="tn-dau"><div class="tn-ten"><b lang="zh">' + BAI.zh + '</b><small>' + BAI.py + ' · ' + BAI.vn + '</small></div>' +
+      '<div class="tn-dau"><span class="tn-dia" aria-hidden="true"><i></i></span>' +
+      '<div class="tn-ten"><b lang="zh">' + BAI.zh + '</b><small>' + BAI.py + ' · ' + BAI.vn + '</small></div>' +
+      '<span class="tn-song" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
       '<button type="button" class="tn-nut" data-tn-thu aria-label="Thu nhỏ">–</button>' +
       '<button type="button" class="tn-nut" data-tn-dong aria-label="Đóng bài hát">✕</button></div>' +
       '<div class="tn-video"><iframe src="https://www.youtube.com/embed/' + VID + '?autoplay=1&playsinline=1&rel=0" title="' + BAI.zh + '"' +
@@ -63,13 +65,27 @@
     document.body.appendChild(khung);
     khung.addEventListener('click', function (e) {
       if (e.target.closest('[data-tn-dong]')) dongKhung();
-      else if (e.target.closest('[data-tn-thu]')) khung.classList.toggle('tn-thu');
+      else if (e.target.closest('[data-tn-thu]')) {
+        var nho = khung.classList.toggle('tn-thu'), b = khung.querySelector('[data-tn-thu]');
+        b.textContent = nho ? '▴' : '–'; b.setAttribute('aria-label', nho ? 'Mở rộng khung phát' : 'Thu nhỏ');
+      }
     });
+    document.body.classList.add('tn-dang-nghe');
+    datCho();
     veChip();
   }
+  // dat khung ngay tren thanh menu duoi cung (#ntDuoi) de khong che nut Cua hang / Kho...
+  function datCho() {
+    if (!khung) return;
+    var d = document.getElementById('ntDuoi'), r = d && getComputedStyle(d).display !== 'none' ? d.getBoundingClientRect() : null;
+    if (r && r.height && r.top < window.innerHeight) khung.style.setProperty('--tn-day', Math.round(window.innerHeight - r.top + 10) + 'px');
+    else khung.style.removeProperty('--tn-day');
+  }
+  window.addEventListener('resize', datCho);
   function dongKhung() {
     if (!khung) return;
     khung.remove(); khung = null;
+    document.body.classList.remove('tn-dang-nghe');
     if (window.NhacNen && document.body.classList.contains('nt-tet')) NhacNen.bat({ kieu: 'tet', nut: false });
     veChip();
   }

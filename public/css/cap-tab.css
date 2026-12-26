@@ -632,3 +632,18 @@ html[data-theme="dark"] .cch-tu-py { color: #e2b563; }
 .cch-tu-vn { font-size: .86rem; color: var(--color-text-muted, #6b645c); }
 .cch-tu .ct-loa { position: absolute; right: 12px; top: 50%; margin-top: -9px; opacity: .6; }
 @media (prefers-reduced-motion: reduce) { .ct-chu { transition: none; } }
+/* hộp chữ: Hán Việt, chữ dễ nhầm, cùng thành phần (chu-han.js) */
+.cch-hv { font-weight: 700; text-transform: uppercase; letter-spacing: .02em; color: #c8372d; }
+html[data-theme="dark"] .cch-hv { color: #f0907f; }
+#cchThem { width: 100%; }
+.cch-chip-hang { display: flex; flex-wrap: wrap; gap: 6px; }
+.cch-chip {
+  display: inline-flex; flex-direction: column; align-items: center; min-width: 54px; min-height: 54px; padding: 4px 8px; border: 1px solid var(--cch-vien); border-radius: 12px;
+  background: transparent; color: inherit; font: inherit; cursor: pointer;
+}
+.cch-chip [lang="zh"] { font-family: 'Noto Serif SC', serif; font-size: 1.35rem; line-height: 1.2; }
+.cch-chip small { font-size: .72rem; color: var(--color-text-muted, #6b645c); text-transform: lowercase; }
+.cch-chip:hover { border-color: #c8372d; }
+.cch-chip:focus-visible { outline: 3px solid #e9a23b; outline-offset: 2px; }
+.ct-chu-hv { color: var(--ct-mo); font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; line-height: 1.2; }
+.ct-chu { min-height: 92px; }

@@ -2376,6 +2376,8 @@ app.get('/api/net-chu/:chu', (req, res) => {
   if (!d) return res.status(404).json({ error: 'Chưa có nét chữ này' });
   res.type('application/json').send(d);
 });
+// Thong tin them cua 1 chu (Han Viet, chu de nham, cung thanh phan) cho hop xem chu — chu-han.js
+require('./chu-han')(app, { PUBLIC_DIR });
 // Danh sach chu da co net (de trang biet chu nao bam xem net duoc)
 app.get('/api/net-chu', (req, res) => {
   res.set('Cache-Control', 'public, max-age=3600');

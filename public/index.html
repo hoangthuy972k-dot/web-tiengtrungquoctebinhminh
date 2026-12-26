@@ -50,6 +50,7 @@
 <link rel="stylesheet" href="/css/muc-tieu-bai.css" />
 <link rel="stylesheet" href="/css/on-thong-minh.css" />
 <link rel="stylesheet" href="/css/cap-tab.css" />
+<link rel="stylesheet" href="/css/ung-ho.css" />
 </head>
 <body>
 <div class="scene" aria-hidden="true">
@@ -165,6 +166,11 @@
         </a>
       </div>
     </nav>
+
+    <button type="button" class="ung-ho-nho" data-ung-ho aria-haspopup="dialog">
+      <span class="ung-ho-nho-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3c0 1.2 1 1.5 1 2.7M12 3c0 1.2 1 1.5 1 2.7"/></svg></span>
+      <span class="ung-ho-nho-chu"><b>Ủng hộ Hi Hán</b><small>Tuỳ tâm, không bắt buộc</small></span>
+    </button>
 
     <button type="button" class="app-sidebar-user" id="sidebarUserBtn">
       <span class="avatar" id="userAvatar">H</span>
@@ -721,7 +727,7 @@
     </section>
 
     <footer class="app-footer" id="footer">
-      <p><a class="footer-zalo" href="https://zalo.me/0377527486" target="_blank" rel="noopener">Học tiếng Trung cùng cô Hoàng Thùy – Thạc sĩ chuyên ngành Giáo dục Hán ngữ Quốc tế tại Trung Quốc · Liên hệ qua Zalo</a> · <a class="footer-zalo" href="/lop-hoc">Lịch lớp học</a></p>
+      <p><a class="footer-zalo" href="https://zalo.me/0377527486" target="_blank" rel="noopener">Học tiếng Trung cùng cô Hoàng Thùy – Thạc sĩ chuyên ngành Giáo dục Hán ngữ Quốc tế tại Trung Quốc · Liên hệ qua Zalo</a> · <a class="footer-zalo" href="/lop-hoc">Lịch lớp học</a> · <a class="footer-zalo" href="#ung-ho" data-ung-ho role="button">Ủng hộ Hi Hán ☕</a></p>
       <p>© <span id="footerYear"></span> Hi Hán 喜汉. Bảo lưu mọi quyền.</p>
     </footer>
   </main>
@@ -753,6 +759,35 @@
 </nav>
 
 <!-- AUTH MODAL -->
+<div class="modal-overlay" id="ungHoModal" role="dialog" aria-modal="true" aria-labelledby="ungHoTitle">
+  <div class="modal ung-ho-modal">
+    <button class="modal-close" id="ungHoClose" type="button" aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="modal-body">
+      <p class="uh-eyebrow" lang="zh">谢谢你 · xièxie nǐ</p>
+      <h2 id="ungHoTitle">Mời cô một ly trà sữa nhé</h2>
+      <p class="uh-loi">Hi Hán miễn phí cho mọi học sinh, không quảng cáo. Cô tự trả tiền máy chủ, âm thanh bài nghe và dành buổi tối soạn thêm bài mới. Nếu web giúp em học tốt hơn, <b>10.000đ hay 20.000đ cũng quý lắm</b> — giúp web chạy tiếp và có thêm bài cho cả lớp.</p>
+      <ul class="uh-dung" aria-label="Tiền ủng hộ dùng để">
+        <li>Giữ web chạy nhanh, âm thanh không bị ngắt</li>
+        <li>Thêm đề thi thử, bài nghe và video</li>
+        <li>Làm thêm trò chơi, bài học mới</li>
+      </ul>
+      <figure class="uh-qr">
+        <span class="uh-qr-cat"><img id="ungHoQr" data-src="/images/ung-ho/qr-bidv.webp" alt="Mã VietQR tài khoản BIDV HOANG THI THUY, số tài khoản 2152818684" width="1029" height="1260" decoding="async"></span>
+        <figcaption>Mở app ngân hàng bất kỳ → <b>Quét mã</b> → nhập số tiền tuỳ tâm</figcaption>
+      </figure>
+      <dl class="uh-tk">
+        <div><dt>Ngân hàng</dt><dd>BIDV</dd></div>
+        <div><dt>Chủ tài khoản</dt><dd>HOANG THI THUY</dd></div>
+        <div><dt>Số tài khoản</dt><dd><span class="uh-so">2152818684</span><button type="button" class="uh-chep" data-chep="2152818684">Chép</button></dd></div>
+        <div><dt>Nội dung</dt><dd><span>UNG HO HIHAN</span><button type="button" class="uh-chep" data-chep="UNG HO HIHAN">Chép</button></dd></div>
+      </dl>
+      <p class="uh-dt">Đang dùng điện thoại? Bấm <a href="/images/ung-ho/qr-bidv.webp" download="ung-ho-hihan-qr.webp">Lưu ảnh mã QR</a> rồi chọn ảnh đó trong app ngân hàng, hoặc chép số tài khoản ở trên.</p>
+      <p class="uh-cuoi">Tuỳ tâm, không bắt buộc — ủng hộ hay không, em vẫn học được đầy đủ mọi bài. Cảm ơn em rất nhiều! 💛</p>
+      <p class="uh-bao" id="ungHoBao" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
 <div class="modal-overlay" id="saoModal" role="dialog" aria-modal="true" aria-labelledby="saoModalTitle">
   <div class="modal sao-modal">
     <button class="modal-close" id="saoModalClose" type="button" aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -979,6 +1014,7 @@
 <script src="/js/muc-tieu-bai-ui.js"></script>
 <script src="/js/dau-trang.js"></script>
 <script src="/js/app.js"></script>
+<script src="/js/ung-ho.js"></script>
 <script src="/js/tet-trang-chu.js"></script>
 <script src="/js/ban-do-hsk.js"></script>
 <script src="/js/cau-dt.js"></script>

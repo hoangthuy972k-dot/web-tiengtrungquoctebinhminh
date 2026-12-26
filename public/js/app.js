@@ -334,7 +334,7 @@
   // Cac khoa luu tien do RIENG cua nguoi dang hoc — xoa khi dang xuat
   var KHOA_TIEN_DO = ['hyv_visited_lessons', 'hyv_study_days', 'hyv_lesson_scores', 'hyv_review_wrong_words', 'hyv_srs',
     'hyv_daily_tasks', 'hyv_day_sec', 'hyv_last_lesson', 'hyv_resume', 'hyv_quick_review', 'hyv_wb_answers', 'hyv_khoi_dong', 'hyv_level_pick',
-    'hyv_srs_gram', 'hyv_badges', 'hyv_comeback', 'hyv_ohn', 'hyv_cau_sai', 'hyv_so_tu', 'hyv_muc_tieu', 'hyv_tn_man', 'hyv_chuoi_giu', 'hyv_chu_sai'];
+    'hyv_srs_gram', 'hyv_badges', 'hyv_comeback', 'hyv_ohn', 'hyv_cau_sai', 'hyv_so_tu', 'hyv_muc_tieu', 'hyv_tn_man', 'hyv_chuoi_giu', 'hyv_chu_sai', 'hyv_ke_hoach_thi'];
   function xoaTienDoTrenMay() {
     KHOA_TIEN_DO.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) { /* bo qua */ } });
     // Ky luc tung tro o San choi chu Han (/game): hyv_tn_kl_<tro>
@@ -2972,6 +2972,134 @@
       '<button type="button" class="ct-ht-nut">' + (dangDo ? 'Học tiếp bước ' + soBuoc : 'Bắt đầu bài ' + bai.number) + ' →</button>';
     box.querySelector('.ct-ht-nut').onclick = function () { openPathStep(id, bai, i); };
   }
+  /* Kế hoạch theo ngày thi (2026-12-26, việc 5 danh sách ý tưởng). Thẻ #ctKeHoach dưới "Học tiếp" ở tab Lộ trình:
+     em nhập ngày thi → chia các bài CHƯA xong (lúc lập) đều cho các tuần, để dành cuối kỳ cho đề thi thử chưa làm
+     (khoảng 1/3 thời gian, ít nhất 1 tuần nếu đủ ngày) → mỗi lần mở: còn mấy ngày, tuần này phải làm gì, đúng tiến độ
+     hay chậm mấy bài/đề. Lưu localStorage hyv_ke_hoach_thi[cap] = { ngay, bd, l0:[số bài], e0:[mã đề], nh: số ngày học bài }.
+     Đề đã làm: hyv_exam_results (đề cũ /exam) và hyv_hsk30_ketqua (đề HSK 3.0 /hsk30) trên máy. */
+  var KH_KEY = 'hyv_ke_hoach_thi';
+  var KH_DE = {
+    hsk1: ['hsk1-test-', 5], hsk2: ['hsk2-test-', 9], hsk3: ['hsk3-test-', 12], hsk4: ['hsk4-test-', 6], hsk5: ['hsk5-test-', 6],
+    hsk6: ['hsk6-test-', 5], dingshi: ['hsk6-test-', 5],
+    hsk1v3: [['hsk30-1-1', 'hsk30-1-2']], hsk2v3: [['hsk30-2-1', 'hsk30-2-2']], hsk3v3: [['hsk30-3-2']], hsk4v3: [['hsk30-4-1', 'hsk30-4-2']]
+  };
+  var KH_TEN_THI = { hsk1v3: 'HSK 1', hsk2v3: 'HSK 2', hsk3v3: 'HSK 3', hsk4v3: 'HSK 4', hsk1: 'HSK 1', hsk2: 'HSK 2', hsk3: 'HSK 3', hsk4: 'HSK 4', hsk5: 'HSK 5', hsk6: 'HSK 6', dingshi: 'HSK 6', yct: 'YCT' };
+  function khDeCua(id) {
+    var d = KH_DE[id];
+    if (!d) return [];
+    if (Array.isArray(d[0])) return d[0].slice();
+    var ds = [];
+    for (var i = 1; i <= d[1]; i++) ds.push(d[0] + i);
+    return ds;
+  }
+  function khDeXong() {
+    var a = readJSON('hyv_exam_results', {}) || {}, b = readJSON('hyv_hsk30_ketqua', {}) || {}, o = {};
+    Object.keys(a).forEach(function (k) { o[k] = 1; }); Object.keys(b).forEach(function (k) { o[k] = 1; });
+    return o;
+  }
+  function khNgay(sv) { var p = String(sv).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function khCach(a, b) { return Math.round((khNgay(b) - khNgay(a)) / 86400000); }
+  function khCong(sv, n) { var d = khNgay(sv); d.setDate(d.getDate() + n); return dateKey(d); }
+  function khVn(sv) { var d = khNgay(sv); return d.getDate() + '/' + (d.getMonth() + 1); }
+  function khChia(ds, phan) { // chia đều ds thành phan nhóm liên tiếp
+    var o = [], n = ds.length, i0 = 0;
+    for (var k = 0; k < phan; k++) { var i1 = Math.round(n * (k + 1) / phan); o.push(ds.slice(i0, i1)); i0 = i1; }
+    return o;
+  }
+  function khLap(id, ngay) {
+    var today = dateKey(new Date()), con = khCach(today, ngay);
+    var l0 = ctBaiCua(id).slice().sort(function (a, b) { return a.number - b.number; })
+      .filter(function (l) { return pathEnabled(l) && !baiDaLuyenDu(l); }).map(function (l) { return l.number; });
+    var xong = khDeXong(), e0 = khDeCua(id).filter(function (k) { return !xong[k]; });
+    var ngayDe = e0.length ? (l0.length ? Math.min(Math.max(7, e0.length * 2), Math.floor(con / 3)) : con) : 0;
+    if (e0.length && l0.length && con < 6) ngayDe = Math.max(1, Math.floor(con / 3));
+    var all = readJSON(KH_KEY, {}) || {};
+    all[id] = { ngay: ngay, bd: today, l0: l0, e0: e0, nh: Math.max(0, con - ngayDe) };
+    writeJSON(KH_KEY, all);
+  }
+  function khTuan(p) { // [{ tu, den, bai:[], de:[] }]
+    var tong = khCach(p.bd, p.ngay), ds = [], soTuanHoc = p.l0.length ? Math.max(1, Math.ceil(p.nh / 7)) : 0;
+    var ngayDe = tong - p.nh, soTuanDe = p.e0.length ? Math.max(1, Math.ceil(ngayDe / 7)) : 0;
+    var nhomBai = soTuanHoc ? khChia(p.l0, soTuanHoc) : [], nhomDe = soTuanDe ? khChia(p.e0, soTuanDe) : [];
+    nhomBai.forEach(function (g, k) {
+      var tu = khCong(p.bd, k * 7), den = khCong(p.bd, Math.min(k * 7 + 6, p.nh - 1));
+      if (den < tu) den = tu;
+      ds.push({ tu: tu, den: den, bai: g, de: [] });
+    });
+    nhomDe.forEach(function (g, k) {
+      var tu = khCong(p.bd, p.nh + k * 7), den = khCong(p.bd, Math.min(p.nh + k * 7 + 6, tong - 1));
+      if (den < tu) den = tu;
+      ds.push({ tu: tu, den: den, bai: [], de: g });
+    });
+    return ds;
+  }
+  function khTenDe(k) { var m = /(\d+)$/.exec(k); return 'Đề ' + (m ? m[1] : k); }
+  function veKeHoachThi(id) {
+    var lt = $('#capPanelLotrinh');
+    if (!lt) return;
+    var box = document.getElementById('ctKeHoach');
+    if (!box) {
+      box = document.createElement('section'); box.id = 'ctKeHoach'; box.className = 'ct-kh'; box.setAttribute('aria-label', 'Kế hoạch thi');
+      var ht = document.getElementById('ctHocTiep');
+      lt.insertBefore(box, ht ? ht.nextSibling : lt.firstChild);
+    }
+    var all = readJSON(KH_KEY, {}) || {}, p = all[id], today = dateKey(new Date()), ten = KH_TEN_THI[id] || 'HSK';
+    var minN = khCong(today, 3), maxN = khCong(today, 730);
+    function oNhap(gt) {
+      return '<div class="ct-kh-nhap"><label for="ctKhNgay">Ngày thi ' + ten + '</label>' +
+        '<input type="date" id="ctKhNgay" min="' + minN + '" max="' + maxN + '" value="' + (gt || '') + '">' +
+        '<button type="button" class="ct-kh-nut" data-kh="lap">' + (gt ? 'Lập lại kế hoạch' : 'Lập kế hoạch') + '</button></div>' +
+        '<p class="ct-kh-loi" id="ctKhLoi" role="alert"></p>';
+    }
+    if (!p || p.ngay < today) {
+      box.innerHTML = '<div class="ct-kh-dau"><b>📅 Em sắp thi ' + ten + '?</b><small>' + (p ? 'Kỳ thi ' + khVn(p.ngay) + ' đã qua. Nhập ngày thi mới nhé.' : 'Nhập ngày thi, web chia bài và đề thi thử cho từng tuần, tuần nào chậm sẽ nhắc em.') + '</small></div>' + oNhap('');
+    } else {
+      var tuan = khTuan(p), xongDe = khDeXong(), theoSo = {};
+      ctBaiCua(id).forEach(function (l) { theoSo[l.number] = l; });
+      var laXongBai = function (n) { var l = theoSo[n]; return !l || baiDaLuyenDu(l); };
+      var cur = -1;
+      tuan.forEach(function (w, k) { if (today >= w.tu && today <= w.den) cur = k; });
+      if (cur < 0) cur = today < (tuan[0] && tuan[0].tu) ? 0 : tuan.length - 1;
+      var canBai = 0, canDe = 0, xBai = 0, xDe = 0;
+      tuan.forEach(function (w, k) {
+        if (k < cur) { canBai += w.bai.length; canDe += w.de.length; }
+      });
+      p.l0.forEach(function (n) { if (laXongBai(n)) xBai++; });
+      p.e0.forEach(function (k) { if (xongDe[k]) xDe++; });
+      var cham = Math.max(0, canBai - xBai) + Math.max(0, canDe - xDe), w = tuan[cur] || { bai: [], de: [], tu: today, den: today };
+      var tuanXong = w.bai.every(laXongBai) && w.de.every(function (k) { return xongDe[k]; });
+      var dayMax = tuan.reduce(function (m, wk) { return Math.max(m, wk.bai.length); }, 0);
+      var con = khCach(today, p.ngay), tong = p.l0.length + p.e0.length, pct = tong ? Math.round((xBai + xDe) / tong * 100) : 100;
+      var tt = cham ? '<span class="ct-kh-tt is-cham">Đang chậm ' + (Math.max(0, canBai - xBai) ? (canBai - xBai) + ' bài' : '') + (Math.max(0, canBai - xBai) && Math.max(0, canDe - xDe) ? ', ' : '') + (Math.max(0, canDe - xDe) ? (canDe - xDe) + ' đề' : '') + ' — tuần này cố gắng bù thêm nhé</span>'
+        : tuanXong ? '<span class="ct-kh-tt is-xong">Xong việc tuần này rồi, giỏi quá!</span>' : '<span class="ct-kh-tt">Đúng tiến độ</span>';
+      var viec = function (wk, nho) {
+        return wk.bai.map(function (n) { return '<li class="' + (laXongBai(n) ? 'is-xong' : '') + '">Bài ' + n + (nho || !theoSo[n] ? '' : ': ' + ctEsc(theoSo[n].title)) + '</li>'; }).join('') +
+          wk.de.map(function (k) { return '<li class="is-de' + (xongDe[k] ? ' is-xong' : '') + '">' + khTenDe(k) + ' thi thử</li>'; }).join('');
+      };
+      box.innerHTML =
+        '<div class="ct-kh-dau"><b>📅 Thi ' + ten + ' ngày ' + khVn(p.ngay) + ' · còn ' + con + ' ngày</b>' + tt + '</div>' +
+        (dayMax > 6 ? '<p class="ct-kh-luu">Kế hoạch khá dày (có tuần ' + dayMax + ' bài). Không kịp thì em ưu tiên ôn bài đã học và làm đề thi thử nhé.</p>' : '') +
+        '<span class="ct-kh-vach" role="img" aria-label="Đã xong ' + pct + '% kế hoạch"><i style="width:' + pct + '%"></i></span>' +
+        '<p class="ct-kh-tuan"><b>Tuần này</b> (' + khVn(w.tu) + ' – ' + khVn(w.den) + ')' + (w.de.length ? ' · luyện đề' : '') + '</p>' +
+        (w.bai.length || w.de.length ? '<ul class="ct-kh-viec">' + viec(w) + '</ul>' : '<p class="ct-kh-tuan">Tuần này không có việc mới — ôn lại bài cũ nhé.</p>') +
+        '<details class="ct-kh-ca"><summary>Xem cả kế hoạch (' + tuan.length + ' tuần)</summary><ol>' + tuan.map(function (wk, k) {
+          return '<li class="' + (k === cur ? 'is-nay' : '') + '"><span>Tuần ' + (k + 1) + ' · ' + khVn(wk.tu) + '–' + khVn(wk.den) + '</span><ul class="ct-kh-viec is-nho">' + viec(wk, true) + '</ul></li>';
+        }).join('') + '</ol>' +
+        '<div class="ct-kh-sua">' + oNhap(p.ngay) + '<button type="button" class="ct-kh-xoa" data-kh="xoa">Xoá kế hoạch</button></div></details>';
+    }
+    box.onclick = function (e) {
+      var b = e.target.closest('[data-kh]');
+      if (!b) return;
+      if (b.getAttribute('data-kh') === 'xoa') {
+        var a = readJSON(KH_KEY, {}) || {}; delete a[id]; writeJSON(KH_KEY, a); veKeHoachThi(id); return;
+      }
+      var v = ($('#ctKhNgay', box) || {}).value || '';
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || v < minN || v > maxN) { $('#ctKhLoi', box).textContent = 'Em chọn ngày thi cách hôm nay ít nhất 3 ngày nhé.'; return; }
+      khLap(id, v); veKeHoachThi(id);
+      var moi = document.getElementById('ctKeHoach'); if (moi) moi.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    };
+  }
+
   function veTabCap(id) {
     var sec = $('#levelDetail'), cfg = CAP_TAB[id];
     var tabs = $('#capTabs'), phu = $('#capPhu'), khac = $('#capPanelKhac'), lt = $('#capPanelLotrinh');
@@ -2980,6 +3108,7 @@
     if (!cfg) {
       tabs.hidden = true; phu.hidden = true; khac.hidden = true; lt.hidden = false;
       var cu = document.getElementById('ctHocTiep'); if (cu) cu.remove();
+      var kh = document.getElementById('ctKeHoach'); if (kh) kh.remove();
       return;
     }
     phu.textContent = cfg.phu; phu.hidden = false;
@@ -2998,6 +3127,7 @@
     tabs.hidden = false;
     ganMuiTenTab(tabs);
     veHocTiepCap(id);
+    veKeHoachThi(id);
     tabs.onclick = function (e) {
       var b = e.target.closest('[data-cap-tab]');
       if (!b) return;

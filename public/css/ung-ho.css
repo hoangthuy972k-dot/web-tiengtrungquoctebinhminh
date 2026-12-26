@@ -29,10 +29,12 @@
 .ung-ho-nho + .app-sidebar-user { margin-top: 10px; }
 
 /* Hop */
-.ung-ho-modal { max-width: 440px; margin: auto; }
+.ung-ho-modal { max-width: 380px; margin: auto; }
+.ung-ho-modal .modal-body { text-align: center; }
+.ung-ho-modal .uh-tk dt, .ung-ho-modal .uh-tk { text-align: left; }
 .uh-eyebrow { margin: 0 0 4px; font-family: var(--font-hanzi); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; color: var(--fg-gold-600, #a8790a); }
 .ung-ho-modal h2 { padding-right: 36px; }
-.uh-loi { margin: 6px 0 12px; color: var(--fg-gray-700, #4a3e3d); font-size: 0.93rem; line-height: 1.55; }
+.uh-loi { margin: 4px 0 14px; color: var(--fg-gray-700, #4a3e3d); font-size: 0.93rem; line-height: 1.55; }
 .uh-loi b { color: var(--fg-gray-900, #1f1a17); }
 .uh-dung { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 6px; }
 .uh-dung li {

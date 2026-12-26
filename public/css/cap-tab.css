@@ -423,3 +423,55 @@ body.co-bai-tab .app-main > .dash-section > .level-detail-back { display: none; 
 .bai-dau .cap-tab { padding: 12px 14px; font-size: 0.92rem; }
 @media (max-width: 640px) { .bai-dau .cap-tab { padding: 11px 12px; font-size: 0.88rem; } }
 .cap-tabs { position: relative; } /* offsetLeft cua tab tinh theo hang tab (cuon tab dang mo vao giua) */
+
+/* ===== Khung "Tiep tuc" cuoi moi buoc (app.js veBuocCuoi) — thay thanh den noi o bai co hang tab ===== */
+.buoc-cuoi {
+  --bc-nen: var(--color-surface, #fff);
+  --bc-vien: var(--color-gray-200, #e6e2da);
+  --bc-chu: var(--fg-gray-900, #1f1a17);
+  --bc-mo: var(--color-text-muted, #6b645c);
+  --bc-xanh: var(--color-green-600, #1a7d44);
+  --bc-xanh-l: var(--color-green-50, #e9f6ee);
+  --bc-do: #c2412d;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  margin: 32px 0 8px;
+  padding: 16px 18px;
+  border: 1.5px solid var(--bc-vien);
+  border-radius: 18px;
+  background: var(--bc-nen);
+}
+html[data-theme="dark"] .buoc-cuoi { --bc-nen: #26211e; --bc-vien: #3d3631; --bc-chu: #ece6dc; --bc-mo: #b3aaa0; --bc-xanh: #6fcf97; --bc-xanh-l: #1c3324; --bc-do: #d9503a; }
+.buoc-cuoi.is-xong { border-color: color-mix(in srgb, var(--bc-xanh) 45%, var(--bc-vien)); background: var(--bc-xanh-l); }
+.bc-chu { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 260px; }
+.bc-chu p { margin: 0; display: flex; flex-direction: column; gap: 2px; }
+.bc-chu b { color: var(--bc-chu); font-size: 0.95rem; }
+.bc-chu span { color: var(--bc-mo); font-size: 0.85rem; line-height: 1.4; }
+.bc-tt {
+  display: inline-grid; place-items: center; flex: none;
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 2px dashed var(--bc-vien); color: var(--bc-mo); font-weight: 800;
+}
+.buoc-cuoi.is-xong .bc-tt { border: 0; background: var(--bc-xanh); color: #fff; }
+.bc-nut { display: flex; gap: 10px; flex: 0 1 auto; margin-left: auto; }
+.bc-tiep {
+  min-height: 48px; padding: 10px 22px;
+  border: 0; border-radius: 14px;
+  background: var(--bc-do); color: #fff;
+  font: inherit; font-size: 0.95rem; font-weight: 700; cursor: pointer;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--bc-do) 60%, #000);
+  transition: transform .08s ease, box-shadow .08s ease;
+}
+.bc-tiep:active { transform: translateY(3px); box-shadow: 0 1px 0 color-mix(in srgb, var(--bc-do) 60%, #000); }
+.bc-tiep:focus-visible { outline: 3px solid var(--bc-do); outline-offset: 3px; }
+.bc-tiep .pb-long { display: inline !important; }
+.bc-tiep .pb-short { display: none !important; }
+@media (max-width: 640px) {
+  .buoc-cuoi { padding: 14px; margin-top: 24px; }
+  .bc-nut { width: 100%; }
+  .bc-tiep { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .bc-tiep { transition: none; } }

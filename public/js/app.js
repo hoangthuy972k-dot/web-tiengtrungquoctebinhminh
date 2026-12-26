@@ -4342,6 +4342,7 @@
   // Thanh duoi man hinh: "Buoc 3/7 · Hoi thoai" + nut "Tiep tuc →"
   function updatePathBar() {
     henVeBaiDau();
+    boBuocCuoi();
     var bar = $('#pathBar');
     if (!bar) return;
     if (!pathState) { bar.hidden = true; document.body.classList.remove('has-path-bar'); boNhiemVu(); return; }
@@ -4408,8 +4409,33 @@
       updatePathBar();
       if (st) showLessonHub(st.levelId, st.lesson);
     });
+    if (CAP_TAB[pathState.levelId]) veBuocCuoi(bar, sec, done);
   }
 
+  // Bai co hang tab buoc hoc (CAP_TAB): bo thanh den noi o day man hinh (che chu); thay bang khung sang
+  // nam yen o cuoi noi dung buoc. Nut Tiep tuc bam ho nut cua thanh (an) nen giu nguyen moi xu ly cu.
+  function boBuocCuoi() { var c = document.getElementById('buocCuoi'); if (c) c.remove(); }
+  function veBuocCuoi(bar, sec, done) {
+    bar.hidden = true;
+    document.body.classList.remove('has-path-bar');
+    var buoc = bar.querySelector('.pb-step'), goiY = bar.querySelector('.pb-hint'), tiep = bar.querySelector('#pbNext');
+    var c = document.createElement('div');
+    c.id = 'buocCuoi';
+    c.className = 'buoc-cuoi' + (done ? ' is-xong' : '');
+    c.innerHTML =
+      '<div class="bc-chu">' +
+        '<span class="bc-tt" aria-hidden="true">' + (done ? '✓' : ((/Bước (\d+)/.exec(buoc ? buoc.textContent : '') || [])[1] || '•')) + '</span>' +
+        '<p><b>' + (done ? 'Em đã xong bước này' : 'Làm xong bước này để được đánh dấu ✓') + '</b>' +
+        (goiY && goiY.textContent.trim() && !/^Làm xong/.test(goiY.textContent.trim()) && !done ? '<span>' + rsEsc(goiY.textContent.trim()) + '</span>' : '') + '</p>' +
+      '</div>' +
+      '<div class="bc-nut">' +
+        '<button type="button" class="bc-tiep" data-bc="tiep">' + (tiep ? tiep.innerHTML : 'Tiếp tục →') + '</button>' +
+      '</div>';
+    c.addEventListener('click', function (e) {
+      if (e.target.closest('[data-bc]') && tiep) tiep.click();
+    });
+    sec.appendChild(c);
+  }
   // An/hien thanh khi hoc sinh chuyen man hinh (nut quay lai, menu...)
   (function watchPathBar() {
     var main = document.getElementById('main');

@@ -4271,7 +4271,7 @@
   // thi xong, dang o buoc may — truoc day dieu kien xong chi nam o thanh duoi, tren dien thoai bi an.
   var NV_XONG_KHI = {
     warmup: 'làm hết các câu khởi động (sai không sao)',
-    vocab: 'học hết các chặng từ — mỗi chặng xem thẻ rồi đố nhanh',
+    vocab: 'xem Danh sách từ, rồi làm xong một kiểu đố (Trung → Việt, Nghe → chọn từ…)',
     dialog: 'nghe ít nhất một nửa số đoạn và làm câu hỏi của 1 đoạn',
     grammar: 'xem ví dụ và làm phần luyện của các điểm ngữ pháp',
     speak: 'nói xong 3 câu (chạm 🎙️ rồi nói to)',
@@ -6949,17 +6949,15 @@
   }
 
   var VP_TABS = [
-    { id: 'hoc', label: 'Học từng chặng' },
     { id: 'list', label: 'Danh sách từ' },
     { id: 'zh-vn', label: 'Trung → Việt' },
     { id: 'vn-zh', label: 'Việt → Trung' },
     { id: 'py-zh', label: 'Pinyin → Hán tự' },
     { id: 'listen-zh', label: 'Nghe → chọn từ' }
   ];
-  var vpMode = 'hoc';
-  // Tab 'Thẻ trực quan' da bo theo y co (2026-12-26): buoc Tu moi chi con Hoc tung chang / Danh sach tu / Kieu do khac
+  var vpMode = 'list';
+  // 'Thẻ trực quan' va 'Học từng chặng' da bo theo y co (2026-12-26): buoc Tu moi = Danh sach tu + 4 kieu do, hien du 5 nut
   function vpTabs() { return VP_TABS; }
-  var vpMoThem = false; // da bam mo cac kieu do khac chua
   var vpVocab = [];
   // Cau noi cho So tu (so-tu.js): tu cua the dang xem, bai dang hoc, va dua tu vua danh dau len dau lich on
   window.HyvBai = {
@@ -7154,8 +7152,7 @@
     loadLessonVocab(lesson).then(function (vocabData) {
       vpVocab = vocabData;
       var savedMode = rsGet('vocab:mode');
-      vpMode = vpTabs().some(function (t) { return t.id === savedMode; }) ? savedMode : 'hoc';
-      vpMoThem = false;
+      vpMode = vpTabs().some(function (t) { return t.id === savedMode; }) ? savedMode : 'list';
       vpQuiz = null;
       $('#vpSubtitle').textContent = vocabData.length + ' từ trong bài học này';
       renderVpTabs();
@@ -7171,11 +7168,7 @@
   function renderVpTabs() {
     var wrap = $('#vpTabs');
     wrap.innerHTML = '';
-    // Hai tab chinh; 4 kieu do cu gap lai cho do roi mat
-    var tabs = vpTabs(), soChinh = 2;
-    var mo = vpMoThem || tabs.slice(soChinh).some(function (t) { return t.id === vpMode; });
-    $('#vpTabsHint').hidden = !mo;
-    tabs.slice(0, mo ? tabs.length : soChinh).forEach(function (t) {
+    vpTabs().forEach(function (t) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'vp-tab' + (t.id === vpMode ? ' active' : '');
@@ -7184,48 +7177,16 @@
         vpMode = t.id;
         vpQuiz = null;
         rsHideNotice('#vpContent');
-        rsSet('vocab:mode', t.id === 'hoc' ? null : t.id);
+        rsSet('vocab:mode', t.id === 'list' ? null : t.id);
         renderVpTabs();
         renderVpContent();
       });
       wrap.appendChild(btn);
     });
-    if (mo) return;
-    var them = document.createElement('button');
-    them.type = 'button';
-    them.className = 'vp-tab la-them';
-    them.textContent = 'Kiểu đố khác ▾';
-    them.addEventListener('click', function () { vpMoThem = true; renderVpTabs(); });
-    wrap.appendChild(them);
-  }
-
-  // Hoc tung chang 5 tu (hoc-tu.js): doan nghia -> lat the -> do nhanh. Diem = so tu nho ngay lan dau.
-  function renderVpHoc() {
-    var wrap = $('#vpContent'), khoa = 'vocab:q:hoc', bai = currentHubLesson, n = vpVocab.length;
-    var cu = rsGet(khoa), duoc = !!(cu && cu.n === n);
-    pgbLoad('vph', duoc ? cu.results : null, n);
-    window.HocTu.ve(wrap, vpVocab, {
-      vt: duoc ? { g: cu.g, k: cu.k } : null,
-      kq: pgbState.vph.results,
-      coLoa: !!window.speechSynthesis,
-      loa: vpSpeak,
-      nutLoa: function (zh) { return '<button type="button" class="vp-speak-btn" data-speak="' + zh.replace(/"/g, '&quot;') + '" aria-label="Nghe đọc">' + uiIcon('loa') + '</button>'; },
-      nutLoaTo: uiIcon('loa'),
-      gan: wuGanLoiTranh,
-      tranh: function (v) { return v.img || v.em ? wuTranh(v.img || v.em) : ''; },
-      nhieu: function (v) { return nhieuKhac(vpVocab, v, 3, ['vn', 'zh', 'py']); },
-      tieng: function (dung) { sfxQueue(dung ? 'correct' : 'wrong'); },
-      ghi: function (i, dung) { srsSignal(vpVocab[i].zh, dung); pgbRecord('vph', i, dung); },
-      luu: function (vt) { if (vt) rsSet(khoa, { n: n, g: vt.g, k: vt.k, results: pgbSnap('vph') }, bai); else rsClear(khoa, bai); },
-      lamLai: function () { rsClear(khoa, bai); renderVpHoc(); },
-      xong: function (dung) { recordLessonScore(bai, 'vocab', { correct: dung, total: n }); }
-    });
   }
 
   function renderVpContent() {
-    if (vpMode === 'hoc') {
-      renderVpHoc();
-    } else if (vpMode === 'list') {
+    if (vpMode === 'list') {
       renderVpList();
     } else {
       renderVpQuiz(vpMode);

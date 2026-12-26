@@ -77,6 +77,28 @@
       '<path d="M24 46 q20 14 40 0" fill="none" stroke-width="3.5"/><circle cx="44" cy="62" r="8" fill="#ffd34d" stroke-width="3.5"/>' +
       '<g fill="#ffd34d"><circle cx="82" cy="40" r="8"/><circle cx="94" cy="50" r="8"/><circle cx="90" cy="64" r="8"/><circle cx="76" cy="64" r="8"/><circle cx="72" cy="50" r="8"/></g>' +
       '<circle cx="83" cy="53" r="4.5" fill="#e0654f" stroke-width="3"/><path d="M83 70 q-2 14 6 22" fill="none" stroke="#8a5a0f"/>'),
+    // 🧧 Truyen Tet (2026-12-26): den long do co tua vang
+    denlong: S('#fde3dc',
+      '<path d="M60 14 v12"/>' +
+      '<rect x="49" y="25" width="22" height="8" rx="2" fill="#ffd34d" stroke-width="3.5"/>' +
+      '<ellipse cx="60" cy="58" rx="31" ry="26" fill="#d8402f"/>' +
+      '<path d="M60 32 q-17 26 0 52 M60 32 q17 26 0 52" fill="none" stroke-width="3"/>' +
+      '<rect x="49" y="83" width="22" height="8" rx="2" fill="#ffd34d" stroke-width="3.5"/>' +
+      '<path d="M53 92 v13 M60 92 v16 M67 92 v13" stroke="#c07a12" stroke-width="3.5"/>'),
+    // bao li xi nghieng + bat sui cao (bua com tat nien)
+    baoli: S('#fff1d6',
+      '<g transform="rotate(-10 42 58)"><rect x="20" y="28" width="40" height="58" rx="5" fill="#d8402f"/>' +
+      '<path d="M20 40 q20 14 40 0" fill="none" stroke-width="3.5"/><circle cx="40" cy="61" r="8" fill="#ffd34d" stroke-width="3.5"/></g>' +
+      '<path d="M66 76 q8-15 16 0 z M80 76 q8-15 16 0 z" fill="#fff6e0" stroke-width="3.5"/>' +
+      '<path d="M60 76 h44 q-2 20 -22 20 q-20 0 -22 -20 z" fill="#fff"/>' +
+      '<path d="M70 84 h24" stroke="#e0654f" stroke-width="3"/>'),
+    // banh chung vuong buoc lat + cau doi do
+    banhchung: S('#e3f3dc',
+      '<rect x="22" y="40" width="54" height="54" rx="4" fill="#5fae5a"/>' +
+      '<path d="M22 58 h54 M22 76 h54 M40 40 v54 M58 40 v54" stroke="#efe0b0" stroke-width="3.5"/>' +
+      '<rect x="22" y="40" width="54" height="54" rx="4" fill="none"/>' +
+      '<rect x="84" y="22" width="15" height="68" rx="2" fill="#d8402f"/>' +
+      '<g fill="#ffd34d" stroke-width="2.5"><circle cx="91.5" cy="35" r="3.5"/><circle cx="91.5" cy="56" r="3.5"/><circle cx="91.5" cy="77" r="3.5"/></g>'),
     // vali co dan anh meo
     vali: S('#e6ecfa',
       '<path d="M48 36 v-8 h24 v8" fill="none"/>' +

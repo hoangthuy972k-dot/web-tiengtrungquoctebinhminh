@@ -46,7 +46,7 @@
       <div class="tr-hero-dau" aria-hidden="true">故事</div>
       <div class="tr-hero-chu">
         <h1 id="trTieuDe">Truyện song ngữ <span lang="zh" class="tr-zh-nho">双语故事</span></h1>
-        <p>Truyện ngắn chỉ dùng từ em đã học. Bấm vào từ để xem pinyin, nghĩa và nghe đọc — đọc xong trả lời 3 câu hỏi để nhận ⭐.</p>
+        <p>Truyện ngắn chỉ dùng từ em đã học. Bấm vào từ để xem pinyin, nghĩa và nghe đọc — đọc xong trả lời vài câu hỏi để nhận ⭐.</p>
       </div>
     </header>
 
@@ -54,6 +54,15 @@
       <span aria-hidden="true">🔑</span> Em đang đọc với tư cách khách: đọc được các truyện HSK 1.
       <a href="/?ve=%2Ftruyen#dang-nhap">Đăng nhập</a> để mở truyện theo bài em đã học, lưu truyện đã đọc và nhận sao.
     </p>
+
+    <!-- 🧧 Truyện theo mùa (Truyện Tết 26/12 → rằm tháng Giêng): truyện có "mua" trong truyen-data.js, truyen.js tự ẩn ngoài mùa -->
+    <section class="tr-mua" id="trMua" aria-labelledby="trMuaTen" hidden>
+      <div class="tr-ky-dau">
+        <h2 id="trMuaTen">🧧 Truyện Tết</h2>
+        <p id="trMuaMo"></p>
+      </div>
+      <div class="tr-luoi tr-mua-ds" id="trMuaDs"></div>
+    </section>
 
     <!-- Truyện dài kỳ: mỗi thứ Hai mở 1 kỳ (nội dung lấy từ /api/truyen/ky — kỳ chưa mở không tải trước được) -->
     <section class="tr-ky" id="trKy" aria-labelledby="trKyTen" hidden>
@@ -101,6 +110,8 @@
       <!-- Toc do doc + pinyin 3 kieu (Luôn hiện / Chỉ từ khó / Ẩn) — doc-cap.js -->
       <div class="tr-thanh-doc" id="trThanhDoc"></div>
       <ol class="tr-cau" id="trCau"></ol>
+      <!-- 🧧 Từ Tết: từ ngoài cấp của truyện Tết (tuTet) -->
+      <aside class="tr-tet" id="trTet" aria-labelledby="trTetTen" hidden></aside>
       <div id="trCuoi"></div>
     </article>
 
@@ -124,6 +135,7 @@
     <div class="tr-o-tu-vn" id="trOTuVn"></div>
     <div class="tr-o-tu-hv" id="trOTuHv" hidden></div>
     <div class="tr-o-tu-lan" id="trOTuLan" hidden></div>
+    <div class="tr-o-tu-tet" id="trOTuTet" hidden><span aria-hidden="true">🧧</span> Từ Tết — ngoài cấp, em chỉ cần nhận ra</div>
   </div>
   <div class="tr-o-tu-nut">
     <button type="button" class="tr-nut tr-nut-chinh" id="trOTuNghe"><span aria-hidden="true">🔊</span> Nghe</button>

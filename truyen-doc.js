@@ -1,4 +1,5 @@
-// 📚 Truyen song ngu (/truyen) — truyen ngan tu viet theo cap + bai, doc kem pinyin / nghia, 3 cau hoi doc hieu.
+// 📚 Truyen song ngu (/truyen) — truyen ngan tu viet theo cap + bai, doc kem pinyin / nghia, 3–6 cau hoi doc hieu
+//  (da so 3 cau; Truyen Tet 4–5 cau).
 // Nap tu dong boi server.js (HOC_THEM_DEPS). Khong sua server.js: chi dang ky route /api/truyen/*.
 //
 // Du lieu:
@@ -17,8 +18,8 @@
 //  + 1 dong gioi thieu ("nhu"). Moc mo khoa theo cap/bai cua BO (giong truyen thuong). Doc ky n khi chua doc ky n-1: chi nhac
 //  (khong chan). Da doc / sao ghi chung bang truyen_doc (id ky: kqua-1, kanh-3 …). Dap an nam trong file (truong "dap").
 //  API: GET /api/truyen/ky (ke sach) · GET /api/truyen/ky/:id (noi dung 1 ky) · GET /api/truyen/ky-moi (ky da mo ma em chua doc).
-// Doc xong: dung >= 2/3 -> ghi "da doc" (truyen_doc). Sao: lan dau dat 2/3 = 3 sao, 3/3 = 5 sao (lam lai tu 2/3 len 3/3
-//  duoc them 2). May chu chi TRA VE so sao "sao" — trinh duyet tu nhan qua POST /api/stars/game { n } (nguon sao tro choi
+// Doc xong: dung >= 2/3 so cau (lam tron len: 3 cau -> 2, 4 cau -> 3, 5 cau -> 4) -> ghi "da doc" (truyen_doc).
+//  Sao: lan dau dat = 3 sao, dung het = 5 sao (lam lai tu dat len dung het duoc them 2). May chu chi TRA VE so sao "sao" — trinh duyet tu nhan qua POST /api/stars/game { n } (nguon sao tro choi
 //  co san, chung tran 80 sao/ngay), khong tao nguon sao moi.
 'use strict';
 const fs = require('fs');
@@ -29,6 +30,25 @@ const vm = require('vm');
 // nho chay node tools/kiem-truyen.js (bao loi neu thieu / lech so cau hoi).
 // <dap-an>
 const DAP_AN = {
+  "h1-xuan-den": [
+    [0, "Câu 2: 上午，妈妈和我去商店买东西。— 商店 = cửa hàng."],
+    [1, "Câu 5: 三百块 — 300 đồng (三百 = ba trăm)."],
+    [1, "Câu 8: 不太好看，很好吃！— không đẹp lắm, nhưng rất ngon."],
+    [1, "Câu 10: 新年好！— Chúc mừng năm mới! (对不起 = xin lỗi, 再见 = tạm biệt)"],
+  ],
+  "h2-giao-thua": [
+    [0, "Câu 2: 王丽请我去她家吃年夜饭。— 年夜饭 = cơm tất niên."],
+    [1, "Câu 5: 她做的饺子比饭店的还好吃！— 比 … 还 = còn … hơn cả."],
+    [0, "Câu 7: 希望你新的一年身体好、学习好。"],
+    [1, "Câu 10: 越南不让放鞭炮。— 不让 = không cho phép. Đốt pháo là phong tục ở Trung Quốc; ở Việt Nam đã cấm."],
+  ],
+  "h3-hai-cai-tet": [
+    [0, "Câu 4: 中国人和越南人都会把房间打扫干净。— 把 + 房间 + 打扫干净."],
+    [1, "Câu 6: 一边包饺子，一边看电视里的新年晚会。— 晚会 = chương trình biểu diễn buổi tối."],
+    [0, "Câu 7: 越南的粽子比中国的大很多。— 比 … 大很多 = to hơn nhiều."],
+    [1, "Câu 11: 我小时候的压岁钱总是被妈妈拿走！— 被 = bị."],
+    [1, "Câu 13: 越来越多的年轻人用手机给朋友拜年。— 手机 = điện thoại di động."],
+  ],
   "h1-gia-dinh": [
     [1, "Câu 3: 我是越南人。— Mình là người Việt Nam."],
     [2, "Câu 5: 我爸爸是老师。— Bố mình là giáo viên (mẹ cũng là giáo viên)."],
@@ -234,10 +254,12 @@ module.exports = function (app, d) {
     }
   }
 
-  // Ghi 1 lan doc dat (>= 2/3). Tra ve so sao duoc them (0 neu da nhan du).
-  async function ghiDoc(uid, id, dung) {
+  // So cau phai dung de "dat": 2/3 so cau hoi, lam tron len
+  function canDung(tong) { return Math.max(1, Math.ceil(tong * 2 / 3)); }
+  // Ghi 1 lan doc dat (>= canDung). Tra ve so sao duoc them (0 neu da nhan du).
+  async function ghiDoc(uid, id, dung, tong) {
     const now = Date.now();
-    const saoMoi = dung >= 3 ? SAO_TRON : SAO_DAT;
+    const saoMoi = dung >= (tong || 3) ? SAO_TRON : SAO_DAT;
     if (!d.USE_DB) {
       const all = d.readJsonFile(FILE) || {};
       const x = all[uid] || (all[uid] = {});
@@ -330,7 +352,7 @@ module.exports = function (app, d) {
     const ds = dm.ds.map((tr) => {
       const r = luu.doc[tr.id];
       const tt = trangThai(tr, luu.moc, !!r);
-      const x = { id: tr.id, khoa: tt.khoa, daDoc: !!r, dung: r ? r.dung : 0, lan: r ? r.lan : 0 };
+      const x = { id: tr.id, khoa: tt.khoa, daDoc: !!r, dung: r ? r.dung : 0, lan: r ? r.lan : 0, soHoi: tr.soHoi.length };
       if (tt.khoa) x.lyDo = user ? tt.lyDo : 'Đăng nhập rồi ' + tt.lyDo.charAt(0).toLowerCase() + tt.lyDo.slice(1);
       return x;
     });
@@ -438,13 +460,14 @@ module.exports = function (app, d) {
     }
     const ket = key.map((k, i) => ({ dung: tl[i] === k[0], dapAn: k[0], giai: k[1] }));
     const soDung = ket.filter((x) => x.dung).length;
-    const dat = soDung >= 2;
+    const can = canDung(key.length);
+    const dat = soDung >= can;
     let sao = 0, daDoc = !!luu.doc[tr.id], lan = 0;
     if (user && dat) {
-      const g = await lanLuot(user.id, () => ghiDoc(user.id, tr.id, soDung));
+      const g = await lanLuot(user.id, () => ghiDoc(user.id, tr.id, soDung, key.length));
       sao = g.them; lan = g.lan; daDoc = true;
     }
-    res.json({ ket, soDung, tong: key.length, dat, daDoc, sao, lan, dangNhap: !!user });
+    res.json({ ket, soDung, tong: key.length, can, dat, daDoc, sao, lan, dangNhap: !!user });
   }));
 
   return { initTable };

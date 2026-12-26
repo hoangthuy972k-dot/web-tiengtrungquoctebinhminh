@@ -6,12 +6,15 @@
    Script nay bao loi (exit 1) neu:
      1. Co TU nao khong nam trong tu vung da hoc toi bai do (vocabData cua public/js/<cap>-bai-K-data.js,
         cong don: HSK2 (3.0) duoc dung het tu HSK1 (3.0), HSK3 dung het HSK1+2, …). Ngoai le: so dem
-        (一 二 … 十 百 两…), dau cau, ten rieng khai bao trong truyen.ten.
+        (一 二 … 十 百 两…), dau cau, ten rieng khai bao trong truyen.ten, "tu Tet" khai bao trong truyen.tuTet
+        (vd 春节, 红包 — tu ngoai cap BAT BUOC cua truyen theo mua; giu it nhat co the, moi tu phai xuat hien trong
+        truyen va CHUA co trong tu vung da hoc — da hoc roi thi bo khoi tuTet).
      2. Pinyin sai: khong tach duoc thanh dung so am tiet / dau thanh sai cho / khac pinyin trong tu dien bai
         hoc (bo qua thanh cua 一, 不) / sai bien dieu 一, 不 theo quy uoc cua web
         (不 truoc thanh 4 -> bú, 一 truoc thanh 4 -> yí, truoc thanh 1-3 -> yì, so thu tu 第一 -> yī,
          thanh nhe bu / yi trong A不A, V一V, 听不懂… luon duoc chap nhan).
-     3. Thieu nghia tieng Viet, so cau ngoai 6–15, cau hoi / dap an (DAP_AN trong truyen-doc.js) khong khop.
+     3. Thieu nghia tieng Viet, so cau ngoai 6–15, so cau hoi ngoai 3–6, cau hoi / dap an (DAP_AN trong truyen-doc.js) khong khop,
+        truong mua { nhan, tu, den } (truyen theo mua, vd Truyen Tet) sai dinh dang ngay YYYY-MM-DD.
 
    Goi y khi viet truyen moi (tach tu san, lay pinyin + nghia tu bai hoc):
      node tools/kiem-truyen.js --goi-y hsk2v3 5 "我/想/给/奶奶/准备/一/个/礼物/。"
@@ -269,6 +272,17 @@ function kiemTra() {
     if (!Array.isArray(tr.cau) || tr.cau.length < 6 || tr.cau.length > 15) L('số câu phải 6–15 (hiện ' + (tr.cau || []).length + ')');
     const tu = tuDuocDung(tr.cap, tr.bai);
     const ten = tr.ten || {};
+    const tuTet = tr.tuTet || {};
+    const daGapTet = new Set();
+    Object.keys(tuTet).forEach((zh) => {
+      const x = tuTet[zh];
+      if (!Array.isArray(x) || !x[0] || !x[1]) L('tuTet "' + zh + '": cần [pinyin, nghĩa]');
+      if (tu.get(zh)) L('tuTet "' + zh + '" đã có trong từ vựng tới bài ' + tr.bai + ' — bỏ khỏi tuTet');
+    });
+    if (tr.mua) {
+      const ngay = /^\d{4}-\d{2}-\d{2}$/;
+      if (!tr.mua.nhan || !ngay.test(tr.mua.tu || '') || !ngay.test(tr.mua.den || '') || tr.mua.tu > tr.mua.den) L('mua cần { nhan, tu: YYYY-MM-DD, den: YYYY-MM-DD } (tu <= den)');
+    }
     const kiemPyTu = (zh, py, noi) => {
       const coEr = /儿$/.test(zh) && /r$/i.test(py) && !/er$/i.test(boDau(py).goc);
       const r = tachPinyin(py, soChuHan(zh), coEr);
@@ -291,6 +305,12 @@ function kiemTra() {
         if (ten[zh]) {
           if (ten[zh][0] !== py) L(noi + ': tên riêng "' + zh + '" pinyin khác khai báo (' + ten[zh][0] + ')');
           if (soChuHan(zh)) kiemPyTu(zh, py, noi + ' "' + zh + '"');
+          return;
+        }
+        if (tuTet[zh]) {
+          daGapTet.add(zh);
+          if (tuTet[zh][0] !== py) L(noi + ': từ Tết "' + zh + '" pinyin khác khai báo (' + tuTet[zh][0] + ')');
+          kiemPyTu(zh, py, noi + ' "' + zh + '"');
           return;
         }
         if (/[A-Za-z]/.test(zh)) { L(noi + ': "' + zh + '" chữ Latin phải khai báo trong truyen.ten'); return; }
@@ -331,7 +351,8 @@ function kiemTra() {
     });
     // cau hoi + dap an
     const hoi = tr.hoi || [];
-    if (hoi.length !== 3) L('phải có đúng 3 câu hỏi (hiện ' + hoi.length + ')');
+    if (hoi.length < 3 || hoi.length > 6) L('phải có 3–6 câu hỏi (hiện ' + hoi.length + ')');
+    Object.keys(tuTet).forEach((zh) => { if (!daGapTet.has(zh) && !(tr.tieuDe && (tr.tieuDe.w || []).some((t) => t[0] === zh))) L('tuTet "' + zh + '" không xuất hiện trong truyện — bỏ đi'); });
     const key = tr.ky ? dapAnKy[tr.id] : dapAn[tr.id];
     if (!Array.isArray(key) || key.length !== hoi.length) L('DAP_AN trong truyen-doc.js thiếu hoặc không đủ ' + hoi.length + ' câu');
     hoi.forEach((h, hi) => {
@@ -343,7 +364,7 @@ function kiemTra() {
     // tieu de zh cung phai dung tu da hoc (cho phep bo qua dau cau/ten/so)
     if (tr.tieuDe && Array.isArray(tr.tieuDe.w)) {
       tr.tieuDe.w.forEach((t) => {
-        if (t.length < 2 || ten[t[0]] || SO.test(t[0])) return;
+        if (t.length < 2 || ten[t[0]] || tuTet[t[0]] || SO.test(t[0])) return;
         if (!tu.get(t[0])) L('tiêu đề: từ "' + t[0] + '" chưa học');
       });
     }
@@ -376,6 +397,10 @@ if (require.main === module) {
     const ds = theoCap[c] || [];
     console.log(c + ': ' + ds.length + ' truyện — ' + ds.map((t) => t.id + (t.ky ? ' [dài kỳ]' : '') + ' (sau bài ' + t.bai + ', ' + t.cau.length + ' câu)').join(', '));
   });
+  Object.values(theoCap).forEach((ds) => ds.forEach((t) => {
+    const k = Object.keys(t.tuTet || {});
+    if (k.length) console.log('  🧧 ' + t.id + ' — từ Tết ngoài cấp (' + k.length + '): ' + k.join('、'));
+  }));
   console.log('Tổng: ' + Object.values(theoCap).reduce((s, d) => s + d.length, 0) + ' truyện, ' + soCau + ' câu, ' + soTu + ' lượt từ.');
   if (loi.length) {
     console.log('\n✗ ' + loi.length + ' lỗi:');

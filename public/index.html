@@ -49,6 +49,7 @@
 <link rel="stylesheet" href="/css/qua-nhanh.css" />
 <link rel="stylesheet" href="/css/muc-tieu-bai.css" />
 <link rel="stylesheet" href="/css/on-thong-minh.css" />
+<link rel="stylesheet" href="/css/cap-tab.css" />
 </head>
 <body>
 <div class="scene" aria-hidden="true">
@@ -383,9 +384,15 @@
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
         Chọn cấp độ khác
       </button>
-      <h1 id="levelDetailTitle">HSK 1</h1>
-      <div class="level-cert" id="levelCert"></div>
-      <div class="lesson-list" id="levelDetailList"></div>
+      <div class="cap-ten"><h1 id="levelDetailTitle">HSK 1</h1><span class="cap-phu" id="capPhu" hidden></span></div>
+      <div class="cap-tabs" id="capTabs" role="tablist" aria-label="Các mục của cấp độ" hidden></div>
+      <div class="cap-nd" id="capNd">
+        <div class="cap-panel" id="capPanelLotrinh">
+          <div class="level-cert" id="levelCert"></div>
+          <div class="lesson-list" id="levelDetailList"></div>
+        </div>
+        <div class="cap-panel" id="capPanelKhac" hidden></div>
+      </div>
     </section>
 
     <section class="dash-section" id="lessonHub" hidden>

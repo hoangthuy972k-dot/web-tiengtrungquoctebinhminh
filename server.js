@@ -2344,6 +2344,26 @@ app.get('/api/tu-cap', (req, res) => {
   if (req.headers['if-none-match'] === d.etag) return res.status(304).end();
   res.type('application/json').send(d.body);
 });
+// Tu vung ca cap theo tung bai (tab "Từ vựng" o trang cap do, app.js veTabCap): zh + py + vn, chi cap co trong muc luc.
+const tuCapBaiCache = new Map();
+app.get('/api/tu-cap/:cap', (req, res) => {
+  const lv = String(req.params.cap || '');
+  const ds = MUC_LUC_BAI.theoCap[lv];
+  if (!ds) return res.status(404).json({ error: 'Không có cấp này' });
+  let body = tuCapBaiCache.get(lv);
+  if (!body) {
+    const bai = ds.map((x) => {
+      const thay = new Set();
+      const tu = tuVungBai(x.url).filter((v) => { const zh = v.zh.trim(); if (!zh || thay.has(zh)) return false; thay.add(zh); return true; })
+        .map((v) => ({ zh: v.zh.trim(), py: v.py.trim(), vn: v.vn.trim() }));
+      return { url: x.url, so: x.so, tu };
+    });
+    body = JSON.stringify({ cap: lv, bai });
+    tuCapBaiCache.set(lv, body);
+  }
+  res.set('Cache-Control', 'public, max-age=3600');
+  res.type('application/json').send(body);
+});
 // Tu muon lam dap an nhieu cho bai it tu (public/js/nhieu-muon.js): ?u=/lessons/a.html,/lessons/b.html (cac bai dang choi).
 // Chi lay bai CUNG CAP (khong bao gio cap khac): bai truoc gan nhat truoc; bai dau cap chua du tu moi lay bai sau gan nhat.
 // Bo tu trung voi tu cua cac bai dang choi. py chi de may tranh 2 tu dong am o dang nghe (tro choi khong hien pinyin).

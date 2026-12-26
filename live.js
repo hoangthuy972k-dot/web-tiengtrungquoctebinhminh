@@ -335,7 +335,8 @@ function tenToPhong(p) { return p.tro ? p.tro.to : p.keo ? p.keo.to : p.onto ? p
 
 /* ---- On bai theo to qua ma QR (kieu 'onto') ---- */
 // tuanloc: Xe tuan loc giao qua (public/js/lop-tuanloc.js); nemtuyet: Nem tuyet 打雪仗 (public/js/lop-nemtuyet.js — doi truong chon to bang luot 'cuop')
-const GAME_ONTO = { gapthu: 1, laudai: 1, duongbang: 1, tuanloc: 1, nemtuyet: 1 };
+// mualan: Mua lan hai loc 舞狮采青 (public/js/lop-mualan.js — mua Tet, khong co luot doi truong chon)
+const GAME_ONTO = { gapthu: 1, laudai: 1, duongbang: 1, tuanloc: 1, nemtuyet: 1, mualan: 1 };
 const LOAI_LUOT = { tha: 1, manh: 1, o: 1, cuop: 1 };
 const LOAI_O = { an: 1, nut: 1, ca: 1, daan: 1 };
 function sachMau(m) { return /^#[0-9a-f]{3,8}$/i.test(String(m || '')) ? String(m) : ''; }

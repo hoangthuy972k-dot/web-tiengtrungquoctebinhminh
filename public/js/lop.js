@@ -3829,11 +3829,26 @@
     { ten: '🧩 Câu & ngữ pháp', g: ['errfix', 'sort', 'bay', 'doantau', 'trans'] },
     { ten: '🎤 Nói – viết', g: ['taboo', 'role', 'write'] }
   ];
-  // Tro Noel / mua dong (Xe tuan loc giao qua — lop-tuanloc.js; Nem tuyet 打雪仗 — lop-nemtuyet.js): luon co trong nhom On bai theo to; mua Noel (17/11–6/1) them nhom rieng len dau
+  // Tro theo mua (gio Viet Nam, UTC+7):
+  //  · Xe tuan loc giao qua (lop-tuanloc.js) chi hien mua Noel 17/11–25/12, len nhom rieng tren dau cung Nem tuyet.
+  //  · Mua lan hai loc 舞狮采青 (lop-mualan.js) chi hien mua Tet: tu 26/12 nam truoc den het Ram thang Gieng 元宵节
+  //    (bang co dinh nhu tro-nha-tet.js; ngoai bang thi an), len nhom rieng tren dau.
+  //  · Nem tuyet 打雪仗 (lop-nemtuyet.js) la tro "mua dong" — luon hien (ngoai mua Noel nam trong nhom On bai theo to).
+  //  Thu ngoai mua: them ?noel=1 hoac ?tet=1 vao dia chi. Tro ngoai mua bi go khoi luoi (GAME_AN, decorateSetup).
+  var TET_RAM = { 2027: '2027-02-20', 2028: '2028-02-09', 2029: '2029-02-27', 2030: '2030-02-17' };
+  var GAME_AN = {};
   (function () {
-    var d = new Date(), m = d.getMonth() + 1, n = d.getDate();
-    if ((m === 11 && n >= 17) || m === 12 || (m === 1 && n <= 6)) GAME_GROUPS.unshift({ ten: '🎄 Mùa Noel — trò chơi Giáng sinh', g: ['tuanloc', 'nemtuyet'] });
-    else GAME_GROUPS.forEach(function (gr) { if (gr.g.indexOf('duongbang') >= 0) gr.g.push('tuanloc', 'nemtuyet'); });
+    var hom = new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 10), q = '';
+    try { q = location.search; } catch (e) { /* bo qua */ }
+    var md = hom.slice(5), nam = +hom.slice(0, 4);
+    var noel = /[?&]noel=1\b/.test(q) || (md >= '11-17' && md <= '12-25');
+    var ram = TET_RAM[md >= '12-26' ? nam + 1 : nam];
+    var tet = /[?&]tet=1\b/.test(q) || (!!ram && (md >= '12-26' || hom <= ram));
+    var onTo = GAME_GROUPS.filter(function (gr) { return gr.g.indexOf('duongbang') >= 0; })[0];
+    if (noel) GAME_GROUPS.unshift({ ten: '🎄 Mùa Noel — trò chơi Giáng sinh', g: ['tuanloc', 'nemtuyet'] });
+    else { GAME_AN.tuanloc = 1; if (onTo) onTo.g.push('nemtuyet'); }
+    if (tet) GAME_GROUPS.unshift({ ten: '🧧 Mùa Tết — trò chơi đón Tết', g: ['mualan'] });
+    else GAME_AN.mualan = 1;
   })();
   var GAME_TAGS = {
     abc: ['3–5′', 'cả lớp'], thegiay: ['5–15′', 'thẻ giấy in', 'không cần điện thoại'], nghieng: ['5′', 'webcam lớp', 'hoặc mã QR'], chem: ['5′', 'webcam lớp', 'hoặc mã QR'], theduc: ['5′', 'webcam lớp', 'hoặc mã QR', 'vận động'], ngoisao: ['5′', 'webcam', '2 bạn đấu'], dam: ['5′', 'webcam lớp', 'hoặc mã QR', 'vận động'],
@@ -3845,7 +3860,8 @@
     nhip: ['5–10′', 'quét mã QR', 'tự làm'], tug: ['5′', '2 tổ đấu', 'bảng hoặc mã QR'], train: ['5–7′', 'các tổ đua'], mine: ['5–7′', 'theo lượt'],
     gapthu: ['10–15′', '2–6 tổ', 'trên bảng'], laudai: ['10–15′', '2–6 tổ', 'câu khó mảnh lớn'], duongbang: ['10′', '2–6 tổ', 'ô băng bí mật'],
     tuanloc: ['🎄 Noel', '10–15′', '2–4 tổ', 'bảng hoặc mã QR'],
-    nemtuyet: ['❄️ mùa đông', '10–15′', '2–6 tổ', 'bảng hoặc mã QR']
+    nemtuyet: ['❄️ mùa đông', '10–15′', '2–6 tổ', 'bảng hoặc mã QR'],
+    mualan: ['🧧 Tết', '10–15′', '2–4 tổ', 'bảng hoặc mã QR']
   };
   function decorateSetup() {
     var grid = $('.lop-games');
@@ -3853,6 +3869,7 @@
     grid.setAttribute('data-ok', '1');
     var cards = {};
     $all('.lop-game-card', grid).forEach(function (c) { cards[c.getAttribute('data-game')] = c; });
+    Object.keys(GAME_AN).forEach(function (k) { delete cards[k]; }); // tro ngoai mua: khong dua lai vao luoi
     grid.innerHTML = '';
     GAME_GROUPS.forEach(function (grp) {
       var h = document.createElement('div');

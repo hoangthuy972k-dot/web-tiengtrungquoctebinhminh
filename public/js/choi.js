@@ -741,7 +741,7 @@
     } else if (s.troToKy !== ky || $('manTo').hidden) {
       s.troToKy = ky;
       $('tenTo').textContent = d.ten;
-      $('moTo').textContent = s.onto ? 'Cả lớp cùng trả lời từng câu — tổ có từ ' + Math.round((d.nguong || 0.5) * 100) + '% bạn đúng trở lên được chơi lượt đó. Bạn đúng nhanh nhất làm đội trưởng!'
+      $('moTo').textContent = s.onto ? 'Cả lớp cùng trả lời từng câu — tổ có từ ' + Math.round((d.nguong || 0.5) * 100) + '% bạn đúng trở lên được chơi lượt đó.' + (LOI_OT[d.game] ? '' : ' Bạn đúng nhanh nhất làm đội trưởng!')
         : 'Điểm tổ là điểm trung bình của cả tổ, cả tổ cùng xong còn được thưởng — cùng cố gắng nhé!';
       $('dsTo').innerHTML = d.dsTo.map(function (x, i) {
         return '<button type="button" class="ch-to-nut" data-to="' + i + '" style="--c:' + (x.mau || MAU_TO[i % 4]) + '"><b>' + esc(x.ten) + '</b><small>' + x.soTv + ' bạn</small></button>';
@@ -834,15 +834,16 @@
      Chon to -> moi vong tra loi cau chung (trac nghiem / xep / noi) -> lat: dung / sai + to em dung x/n ban;
      neu em la doi truong luot nay (dung nhanh nhat cua to duoc thuong) thi hien man chon (THA / manh / o bang / to). */
   var TEN_OT = { gapthu: '🧸 Gắp thú bông', laudai: '🏰 Xây lâu đài', duongbang: '🐧 Đường băng bí mật', tuanloc: '🛷 Xe tuần lộc giao quà 驯鹿送礼物 xùnlù sòng lǐwù',
-    nemtuyet: '❄️ Ném tuyết 打雪仗 dǎ xuězhàng' };
+    nemtuyet: '❄️ Ném tuyết 打雪仗 dǎ xuězhàng', mualan: '🦁 Múa lân hái lộc 舞狮采青 wǔshī cǎiqīng' };
   var DONG_OT = { gapthu: 'gắp thú', laudai: 'xây thêm mảnh', duongbang: 'bước lên ô băng', tuanloc: 'bay tới nhà tiếp theo thả quà 🎁',
-    nemtuyet: 'ném 1 quả cầu tuyết 雪球 ❄️' };
+    nemtuyet: 'ném 1 quả cầu tuyết 雪球 ❄️', mualan: 'múa sang nhà tiếp theo, nhận lì xì 🧧' };
   // Tro khong co luot doi truong chon (Xe tuan loc): thay cau "dung nhanh nhat lam doi truong" bang loi rieng
-  var LOI_OT = { tuanloc: 'Tổ chưa đủ bạn đúng thì xe trượt băng lùi một chút 🛷💨 — cả tổ cùng cố gắng nhé!' };
+  var LOI_OT = { tuanloc: 'Tổ chưa đủ bạn đúng thì xe trượt băng lùi một chút 🛷💨 — cả tổ cùng cố gắng nhé!',
+    mualan: 'Tổ chưa đủ bạn đúng thì lân lỡ nhịp trống, trượt lùi một chút 🥁 — cả tổ cùng cố gắng nhé!' };
   // Loi rieng cua tro cho man doi truong chon ([tieu de, mo ta]) va cho man ket thuc khi to em vo dich
   var LUOT_OT = { nemtuyet: { cuop: ['Ném tuyết vào tổ nào? 打雪仗！',
     'Em là đội trưởng: chọn một tổ — quả cầu tuyết 雪球 xuěqiú của tổ em sẽ hạ 1 người tuyết ⛄ của tổ đó. 加油！'] } };
-  var VO_DICH_OT = { nemtuyet: ' 雪仗冠军！' };
+  var VO_DICH_OT = { nemtuyet: ' 雪仗冠军！', mualan: ' 恭喜发财！' };
   var NHAN_O = { '': '❓ Chưa lật', an: '✓ An toàn', daan: '✓ An toàn', ca: '🐟 Cá thưởng', nut: '💦 Lỗ nước' };
   function phanTram() { return Math.round((s.otNguong || 0.5) * 100); }
   function veOnTo(d) {

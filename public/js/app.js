@@ -265,6 +265,7 @@
 
     rsMergeFromServer(progress.resumeState);
     srsMergeFromServer(progress.srs);
+    soTayDongBo();
     if (progress.chuoiGiu) napGiuTuMay(progress.chuoiGiu, true);
 
     // Du lieu cu vua gop ve: huy hieu dat duoc tu lich su nay ghi lai im lang (khong chuc mung lai)
@@ -3014,8 +3015,9 @@
     var ngayDe = e0.length ? (l0.length ? Math.min(Math.max(7, e0.length * 2), Math.floor(con / 3)) : con) : 0;
     if (e0.length && l0.length && con < 6) ngayDe = Math.max(1, Math.floor(con / 3));
     var all = readJSON(KH_KEY, {}) || {};
-    all[id] = { ngay: ngay, bd: today, l0: l0, e0: e0, nh: Math.max(0, con - ngayDe) };
+    all[id] = { ngay: ngay, bd: today, l0: l0, e0: e0, nh: Math.max(0, con - ngayDe), at: Date.now() };
     writeJSON(KH_KEY, all);
+    soTayGui();
   }
   function khTuan(p) { // [{ tu, den, bai:[], de:[] }]
     var tong = khCach(p.bd, p.ngay), ds = [], soTuanHoc = p.l0.length ? Math.max(1, Math.ceil(p.nh / 7)) : 0;
@@ -3043,7 +3045,7 @@
       var ht = document.getElementById('ctHocTiep');
       lt.insertBefore(box, ht ? ht.nextSibling : lt.firstChild);
     }
-    var all = readJSON(KH_KEY, {}) || {}, p = all[id], today = dateKey(new Date()), ten = KH_TEN_THI[id] || 'HSK';
+    var all = readJSON(KH_KEY, {}) || {}, p = all[id] && !all[id].xoa ? all[id] : null, today = dateKey(new Date()), ten = KH_TEN_THI[id] || 'HSK';
     var minN = khCong(today, 3), maxN = khCong(today, 730);
     function oNhap(gt) {
       return '<div class="ct-kh-nhap"><label for="ctKhNgay">Ngày thi ' + ten + '</label>' +
@@ -3073,8 +3075,8 @@
       var tt = cham ? '<span class="ct-kh-tt is-cham">Đang chậm ' + (Math.max(0, canBai - xBai) ? (canBai - xBai) + ' bài' : '') + (Math.max(0, canBai - xBai) && Math.max(0, canDe - xDe) ? ', ' : '') + (Math.max(0, canDe - xDe) ? (canDe - xDe) + ' đề' : '') + ' — tuần này cố gắng bù thêm nhé</span>'
         : tuanXong ? '<span class="ct-kh-tt is-xong">Xong việc tuần này rồi, giỏi quá!</span>' : '<span class="ct-kh-tt">Đúng tiến độ</span>';
       var viec = function (wk, nho) {
-        return wk.bai.map(function (n) { return '<li class="' + (laXongBai(n) ? 'is-xong' : '') + '">Bài ' + n + (nho || !theoSo[n] ? '' : ': ' + ctEsc(theoSo[n].title)) + '</li>'; }).join('') +
-          wk.de.map(function (k) { return '<li class="is-de' + (xongDe[k] ? ' is-xong' : '') + '">' + khTenDe(k) + ' thi thử</li>'; }).join('');
+        return wk.bai.map(function (n) { return '<li class="' + (laXongBai(n) ? 'is-xong' : '') + '">' + (theoSo[n] ? '<button type="button" data-kh-bai="' + n + '">' : '<span>') + 'Bài ' + n + (nho || !theoSo[n] ? '' : ': ' + ctEsc(theoSo[n].title)) + (theoSo[n] ? '</button>' : '</span>') + '</li>'; }).join('') +
+          wk.de.map(function (k) { return '<li class="is-de' + (xongDe[k] ? ' is-xong' : '') + '"><a href="' + (/^hsk30-/.test(k) ? '/hsk30?id=' : '/exam/test/?id=') + k + '">' + khTenDe(k) + ' thi thử</a></li>'; }).join('');
       };
       box.innerHTML =
         '<div class="ct-kh-dau"><b>📅 Thi ' + ten + ' ngày ' + khVn(p.ngay) + ' · còn ' + con + ' ngày</b>' + tt + '</div>' +
@@ -3088,10 +3090,16 @@
         '<div class="ct-kh-sua">' + oNhap(p.ngay) + '<button type="button" class="ct-kh-xoa" data-kh="xoa">Xoá kế hoạch</button></div></details>';
     }
     box.onclick = function (e) {
+      var kb = e.target.closest('[data-kh-bai]');
+      if (kb) {
+        var l = ctBaiCua(id).filter(function (x) { return String(x.number) === kb.getAttribute('data-kh-bai'); })[0];
+        if (l) openPathStep(id, l, Math.min(pathCurrentIndex(l), pathStepsOf(l).length - 1));
+        return;
+      }
       var b = e.target.closest('[data-kh]');
       if (!b) return;
       if (b.getAttribute('data-kh') === 'xoa') {
-        var a = readJSON(KH_KEY, {}) || {}; delete a[id]; writeJSON(KH_KEY, a); veKeHoachThi(id); return;
+        var a = readJSON(KH_KEY, {}) || {}; a[id] = { xoa: 1, at: Date.now() }; writeJSON(KH_KEY, a); soTayGui(); veKeHoachThi(id); return;
       }
       var v = ($('#ctKhNgay', box) || {}).value || '';
       if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || v < minN || v > maxN) { $('#ctKhLoi', box).textContent = 'Em chọn ngày thi cách hôm nay ít nhất 3 ngày nhé.'; return; }
@@ -3273,20 +3281,45 @@
   function chuSaiAll() { return readJSON(CHU_SAI_KEY, {}) || {}; }
   function chuSaiGhi(c, cap, saiLan) {
     var all = chuSaiAll(), e = all[c], kq = '';
-    if (saiLan > 0) { all[c] = { box: 0, due: srsDayAfter(1), sai: ((e && e.sai) || 0) + 1, cap: cap || (e && e.cap) || '' }; kq = 'vao'; }
+    if (e && e.xoa) e = null;
+    if (saiLan > 0) { all[c] = { box: 0, due: srsDayAfter(1), sai: ((e && e.sai) || 0) + 1, cap: cap || (e && e.cap) || '', at: Date.now() }; kq = 'vao'; }
     else if (e) {
       var b = (e.box || 0) + 1;
-      if (b >= CHU_SAI_NGAY.length) { delete all[c]; kq = 'xong'; }
-      else { e.box = b; e.due = srsDayAfter(CHU_SAI_NGAY[b]); kq = 'len'; }
+      if (b >= CHU_SAI_NGAY.length) { all[c] = { xoa: 1, at: Date.now() }; kq = 'xong'; }
+      else { e.box = b; e.due = srsDayAfter(CHU_SAI_NGAY[b]); e.at = Date.now(); kq = 'len'; }
     } else return '';
     writeJSON(CHU_SAI_KEY, all);
+    soTayGui();
     return kq;
   }
   function chuSaiDenHan() {
     var all = chuSaiAll(), today = dateKey(new Date());
-    return Object.keys(all).filter(function (c) { return all[c] && all[c].due <= today; })
+    return Object.keys(all).filter(function (c) { return all[c] && !all[c].xoa && all[c].due <= today; })
       .sort(function (a, b) { return (all[b].sai || 0) - (all[a].sai || 0) || (all[a].due < all[b].due ? -1 : 1); });
   }
+  /* Dong bo so tay (chu can viet lai + ke hoach thi) theo tai khoan: so-tay.js /api/so-tay.
+     Gui ca 2 kho len, may chu gop theo tung muc (muc nao sua sau thi thang, xoa = bia mo) roi tra ban da gop -> ghi lai tren may. */
+  var soTayHen = null;
+  function soTayGui() { clearTimeout(soTayHen); soTayHen = setTimeout(soTayDongBo, 800); }
+  function soTayDongBo() {
+    var auth = readJSON(STORAGE_KEYS.auth, null);
+    if (!auth || !auth.token) return;
+    fetch('/api/so-tay', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + auth.token },
+      body: JSON.stringify({ chuSai: chuSaiAll(), keHoach: readJSON(KH_KEY, {}) || {} })
+    }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d || !d.chuSai || !d.keHoach) return;
+      var cu = JSON.stringify([chuSaiAll(), readJSON(KH_KEY, {}) || {}]);
+      writeJSON(CHU_SAI_KEY, d.chuSai);
+      writeJSON(KH_KEY, d.keHoach);
+      if (cu === JSON.stringify([d.chuSai, d.keHoach])) return;
+      if (document.getElementById('ctKeHoach') && currentLevelId) veKeHoachThi(currentLevelId);
+      var the = document.getElementById('ctVietLai') || document.querySelector('#capPanelKhac .ct-vl-cho');
+      if (the) { var moi = htmlVietLai(); if (moi) the.outerHTML = moi; else the.remove(); }
+    }).catch(function () {});
+  }
+
   function ctVietLaiMo(id) {
     var ds = chuSaiDenHan().slice(0, 5);
     if (!ds.length) return;
@@ -3294,7 +3327,7 @@
     ctMoChu(id, 0);
   }
   function htmlVietLai() {
-    var den = chuSaiDenHan(), all = chuSaiAll(), cho = Object.keys(all).length - den.length;
+    var den = chuSaiDenHan(), all = chuSaiAll(), cho = Object.keys(all).filter(function (c) { return all[c] && !all[c].xoa; }).length - den.length;
     if (!den.length) return cho > 0 ? '<p class="ct-vl-cho">✍️ ' + cho + ' chữ em từng viết sai đang chờ đến ngày viết lại.</p>' : '';
     return '<div class="ct-vl" id="ctVietLai">' +
       '<div class="ct-vl-chu"><b>✍️ ' + den.length + ' chữ cần viết lại hôm nay</b>' +

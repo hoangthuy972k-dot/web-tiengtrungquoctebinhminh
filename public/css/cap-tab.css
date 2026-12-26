@@ -691,3 +691,12 @@ html[data-theme="dark"] .ct-kh-tt.is-xong { color: #e2b563; }
 .ct-kh-xoa { min-height: 44px; margin-top: 6px; padding: 0 4px; border: 0; background: none; color: var(--ct-mo); font: inherit; font-size: .88rem; text-decoration: underline; cursor: pointer; }
 .ct-kh-nut:focus-visible, .ct-kh-xoa:focus-visible, .ct-kh-ca summary:focus-visible { outline: 3px solid var(--ct-phu); outline-offset: 2px; }
 .ct-kh-luu { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, #ffc83d 16%, var(--ct-the)); color: var(--ct-chu); font-size: .86rem; }
+/* việc trong kế hoạch bấm được: mở bài / đề */
+.ct-kh-viec li { padding: 0; }
+.ct-kh-viec li > button, .ct-kh-viec li > a, .ct-kh-viec li > span { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 10px; border: 0; background: none; color: inherit; font: inherit; text-decoration: none; cursor: pointer; }
+.ct-kh-viec li > span { cursor: default; }
+.ct-kh-viec.is-nho li > button, .ct-kh-viec.is-nho li > a, .ct-kh-viec.is-nho li > span { min-height: 30px; padding: 1px 8px; }
+.ct-kh-viec li:hover { border-color: var(--ct-phu); }
+.ct-kh-viec li > button:focus-visible, .ct-kh-viec li > a:focus-visible { outline: 3px solid var(--ct-phu); outline-offset: 1px; border-radius: 999px; }
+.ct-kh-viec li.is-xong::before { content: none; }
+.ct-kh-viec li.is-xong > *::before { content: '✓ '; white-space: pre; }

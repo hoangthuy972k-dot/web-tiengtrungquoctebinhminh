@@ -1,7 +1,7 @@
 /* Trang cap do dang tab (app.js veTabCap) — thu cho HSK 1 3.0, 2026-12-26.
    Dau trang nen tim nhat: ten cap to + dong phu, hang tab; tab dang mo cung mau nen trang,
    co 2 goc lom o chan nen trong nhu noi lien voi noi dung ben duoi. */
-#levelDetail.co-tab-cap {
+.co-tab-cap {
   --ct-dau: #e7e8f3;
   --ct-ten: #263a6b;
   --ct-phu: #5b6fa3;
@@ -17,7 +17,7 @@
   --ct-xanh-l: var(--color-green-50, #e9f6ee);
   --ct-r: 20px;
 }
-html[data-theme="dark"] #levelDetail.co-tab-cap {
+html[data-theme="dark"] .co-tab-cap {
   --ct-dau: #262a3c;
   --ct-ten: #e2e7ff;
   --ct-phu: #a3b2e2;
@@ -33,16 +33,16 @@ html[data-theme="dark"] #levelDetail.co-tab-cap {
 }
 
 /* ---------- Dai dau trang ---------- */
-#levelDetail.co-tab-cap > .level-detail-back,
-#levelDetail.co-tab-cap > .cap-ten,
-#levelDetail.co-tab-cap > .cap-tabs {
+.co-tab-cap > .level-detail-back,
+.co-tab-cap > .cap-ten,
+.co-tab-cap > .cap-tabs {
   background: var(--ct-dau);
   margin-left: 0;
   margin-right: 0;
   padding-left: 28px;
   padding-right: 28px;
 }
-#levelDetail.co-tab-cap > .level-detail-back {
+.co-tab-cap > .level-detail-back {
   display: flex;
   width: 100%;
   margin: 0;
@@ -52,8 +52,8 @@ html[data-theme="dark"] #levelDetail.co-tab-cap {
   color: var(--ct-phu);
   font-size: 0.85rem;
 }
-#levelDetail.co-tab-cap > .level-detail-back:hover { color: var(--ct-ten); }
-#levelDetail.co-tab-cap > .cap-ten {
+.co-tab-cap > .level-detail-back:hover { color: var(--ct-ten); }
+.co-tab-cap > .cap-ten {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -62,7 +62,7 @@ html[data-theme="dark"] #levelDetail.co-tab-cap {
   padding-top: 10px;
   padding-bottom: 18px;
 }
-#levelDetail.co-tab-cap #levelDetailTitle {
+.co-tab-cap > .cap-ten h1 {
   margin: 0;
   color: var(--ct-ten);
   font-size: clamp(1.7rem, 3.4vw, 2.3rem);
@@ -77,7 +77,7 @@ html[data-theme="dark"] #levelDetail.co-tab-cap {
 }
 
 /* ---------- Hang tab ---------- */
-#levelDetail.co-tab-cap > .cap-tabs {
+.co-tab-cap > .cap-tabs {
   display: flex;
   gap: 2px;
   padding-top: 0;
@@ -124,7 +124,7 @@ html[data-theme="dark"] #levelDetail.co-tab-cap {
 .cap-tab.is-mo::after { right: -16px; background: radial-gradient(circle at 100% 0, transparent 15.5px, var(--ct-nen) 16px); }
 
 /* ---------- Noi dung ---------- */
-#levelDetail.co-tab-cap > .cap-nd { padding-top: 22px; }
+.co-tab-cap > .cap-nd { padding-top: 22px; }
 .cap-panel[hidden] { display: none !important; }
 .ct-cho { color: var(--ct-mo); padding: 18px 2px; }
 .ct-goi-y { margin: 0 0 14px; color: var(--ct-mo); font-size: 0.9rem; }
@@ -356,11 +356,11 @@ body.pinyin-hidden .ct-tu-py { display: none; }
 
 /* ---------- Dien thoai ---------- */
 @media (max-width: 640px) {
-  #levelDetail.co-tab-cap { --ct-r: 18px; }
-  #levelDetail.co-tab-cap > .level-detail-back,
-  #levelDetail.co-tab-cap > .cap-ten { padding-left: 18px; padding-right: 18px; }
-  #levelDetail.co-tab-cap > .cap-ten { padding-bottom: 12px; }
-  #levelDetail.co-tab-cap > .cap-tabs { padding-left: 8px; padding-right: 8px; }
+  .co-tab-cap { --ct-r: 18px; }
+  .co-tab-cap > .level-detail-back,
+  .co-tab-cap > .cap-ten { padding-left: 18px; padding-right: 18px; }
+  .co-tab-cap > .cap-ten { padding-bottom: 12px; }
+  .co-tab-cap > .cap-tabs { padding-left: 8px; padding-right: 8px; }
   .cap-phu { font-size: 0.92rem; }
   .cap-tab { min-height: 46px; padding: 11px 14px; font-size: 0.92rem; }
   .ct-luoi { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -377,4 +377,103 @@ body.pinyin-hidden .ct-tu-py { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cap-tab, .ct-tu, .ct-vid, .ct-thi-lon, .ct-mui { transition: none; }
+}
+
+/* ===== Trang tong quan bai dang tab (app.js veTabBai) ===== */
+#levelDetail.co-tab-cap #levelDetailTitle,
+#lessonHub.co-tab-cap #lessonHubTitle {
+  margin: 0;
+  color: var(--ct-ten);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+#lessonHub.co-tab-cap #lessonHubTitle { font-family: var(--font-latin), 'Noto Serif SC', serif; }
+/* mo tab khac Lo trinh: an het noi dung lo trinh, chi giu dai dau + khung tab */
+#lessonHub.ht-khac > :not(.level-detail-back):not(.cap-ten):not(.cap-tabs):not(#hubPanelKhac) { display: none !important; }
+#lessonHub.co-tab-cap > .cap-tabs + * { margin-top: 20px; }
+#lessonHub.co-tab-cap > #hubPanelKhac { margin-top: 22px; }
+
+.bt-cuoi { display: flex; justify-content: center; margin: 20px 0 8px; }
+.bt-di { background: var(--ct-tab-mo); border-color: var(--ct-tab-mo); color: #fff; }
+.bt-di:hover { filter: brightness(1.06); }
+
+/* tu vung cua bai: the co nghia dam + vi du */
+.bt-luoi-tu { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.bt-tu { min-height: 0; gap: 3px; }
+.bt-tu-vn { color: var(--ct-chu); font-size: 0.9rem; line-height: 1.35; padding-right: 20px; }
+.bt-tu-vn b { font-weight: 600; }
+.bt-tu-vn i { color: var(--ct-mo); font-size: 0.78rem; font-style: normal; white-space: nowrap; }
+.bt-tu-hv { color: var(--ct-mo); font-size: 0.78rem; }
+.bt-tu-vd {
+  display: flex; flex-direction: column; gap: 1px;
+  width: 100%; margin-top: 6px; padding-top: 6px;
+  border-top: 1px dashed var(--ct-vien);
+  font-size: 0.82rem; color: var(--ct-mo); line-height: 1.4;
+}
+.bt-tu-vd span[lang] { font-family: 'Noto Serif SC', serif; font-size: 0.92rem; color: var(--ct-chu); }
+
+/* hoi thoai: bong A trai, B phai */
+.bt-ht { padding: 14px 16px 16px; }
+.bt-ht-dau { margin-bottom: 14px; }
+.bt-ht-ds { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.bt-cau { display: flex; align-items: flex-start; gap: 10px; max-width: 46rem; }
+.bt-cau.is-phai { flex-direction: row-reverse; margin-left: auto; }
+.bt-cau.is-phai .bt-bong { text-align: right; align-items: flex-end; }
+.bt-nguoi {
+  display: inline-grid; place-items: center; flex: none;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--ct-dau); color: var(--ct-ten); font-weight: 800; font-size: 0.82rem;
+}
+.bt-cau.is-phai .bt-nguoi { background: color-mix(in srgb, var(--ct-tab-mo) 16%, var(--ct-the)); color: var(--ct-tab-mo); }
+.bt-bong {
+  display: flex; flex-direction: column; gap: 1px; min-width: 0;
+  padding: 9px 13px; border-radius: 14px;
+  background: var(--ct-nen); border: 1px solid var(--ct-vien);
+}
+
+/* ngu phap cua bai: tung diem la mot the */
+.bt-np { padding: 16px 18px; }
+.bt-np h4 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 4px; color: var(--ct-chu); font-size: 1.05rem; }
+.bt-loi { margin: 12px 0 0 34px; padding: 10px 14px; border-radius: 12px; border: 1px dashed var(--ct-vien); font-size: 0.86rem; }
+.bt-loi > b { display: block; margin-bottom: 4px; color: var(--ct-chu); }
+.bt-loi p { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 4px 0; }
+.bt-sai { color: #b8432f; font-family: 'Noto Serif SC', serif; text-decoration: line-through; text-decoration-thickness: 1px; }
+.bt-dung { color: var(--ct-xanh); font-family: 'Noto Serif SC', serif; }
+.bt-vi { flex-basis: 100%; color: var(--ct-mo); }
+html[data-theme="dark"] .bt-sai { color: #f0907f; }
+
+/* chu Han */
+.bt-chu-luoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.bt-chu {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 14px; border: 1.5px solid var(--ct-vien); border-radius: 16px; background: var(--ct-the);
+}
+.bt-chu-to {
+  display: inline-grid; place-items: center; flex: none;
+  width: 72px; height: 72px; border-radius: 14px;
+  border: 1.5px dashed color-mix(in srgb, var(--ct-phu) 45%, transparent);
+  background:
+    linear-gradient(var(--ct-vien), var(--ct-vien)) center / 100% 1px no-repeat,
+    linear-gradient(var(--ct-vien), var(--ct-vien)) center / 1px 100% no-repeat,
+    var(--ct-nen);
+  color: var(--ct-chu); font-family: 'Noto Serif SC', serif; font-size: 2.4rem; line-height: 1; cursor: pointer;
+}
+.bt-chu-to:hover { border-color: var(--ct-phu); }
+.bt-chu-to:focus-visible { outline: 3px solid var(--ct-phu); outline-offset: 2px; }
+.bt-chu-nd { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.bt-chu-nd p { margin: 0; }
+.bt-chu-dau { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.bt-chu-dau b { color: var(--ct-chu); font-size: 0.95rem; }
+.bt-chu-tt { color: var(--ct-mo); font-size: 0.8rem; }
+.bt-chu-meo { color: var(--ct-chu); font-size: 0.86rem; line-height: 1.5; }
+.bt-chu-tu { color: var(--ct-mo); font-size: 0.82rem; }
+.bt-chu-tu span { font-family: 'Noto Serif SC', serif; color: var(--ct-chu); }
+
+@media (max-width: 640px) {
+  .bt-luoi-tu { grid-template-columns: 1fr; }
+  .bt-chu-luoi { grid-template-columns: 1fr; }
+  .bt-chu-to { width: 60px; height: 60px; font-size: 2rem; }
+  .bt-loi { margin-left: 0; }
+  .bt-np, .bt-ht { padding: 12px 14px; }
 }

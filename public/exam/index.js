@@ -128,6 +128,8 @@
   });
   // Quay lại từ phòng thi (cùng phiên): mở lại thư mục vừa xem
   try { var daMo = sessionStorage.getItem(FOLDER_KEY); if (daMo && document.getElementById('lv-' + daMo)) moThuMuc(daMo, false); } catch (e) { /* ignore */ }
+  // Mo tu tab 'De thi' cua trang cap do: /exam/?mo=hsk3 (hoac h30-2) -> mo san thu muc cap do
+  try { var moCap = new URLSearchParams(location.search).get('mo'); if (moCap && /^[\w-]+$/.test(moCap) && document.getElementById('lv-' + moCap)) moThuMuc(moCap, true); } catch (e) { /* ignore */ }
 
   // Da dang nhap thi bo nhan "Cần đăng nhập" canh nhom de HSK 3.0 (truoc day hien ca khi da dang nhap)
   try {

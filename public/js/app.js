@@ -2877,9 +2877,28 @@
      Lo trinh = danh sach bai cu; Tu vung (/api/tu-cap/:cap), Ngu phap (doc .grammar-card cua
      trang bai khi mo tung bai), Video (/api/shadowing), De thi (kiem tra cuoi bai + /hsk30).
      Cap khong co trong CAP_TAB giu nguyen giao dien cu. */
+  // n = muc HSK de chon video vua suc; thi = trang thi thu (null = cap chua co de)
   var CAP_TAB = {
-    hsk1v3: { phu: 'Sơ cấp · HSK 3.0', video: /HSK 1\b/, thi: '/hsk30' }
+    hsk1v3: { phu: 'Sơ cấp · HSK 3.0', n: 1, thi: '/hsk30', thiTen: 'Thi thử HSK 1 chuẩn 3.0', thiMo: '2 đề mô phỏng Nghe – Đọc · chấm điểm ngay, xem lại câu sai · cần đăng nhập' },
+    hsk2v3: { phu: 'Sơ cấp · HSK 3.0', n: 2, thi: '/exam/?mo=h30-2', thiTen: 'Thi thử HSK 2 chuẩn 3.0', thiMo: '2 đề mô phỏng · chấm điểm ngay, xem lại câu sai · cần đăng nhập' },
+    hsk3v3: { phu: 'Sơ cấp · HSK 3.0', n: 3, thi: '/exam/?mo=h30-3', thiTen: 'Thi thử HSK 3 chuẩn 3.0', thiMo: '1 đề mô phỏng · chấm điểm ngay, xem lại câu sai · cần đăng nhập' },
+    hsk4v3: { phu: 'Trung cấp · HSK 3.0', n: 4, thi: '/exam/?mo=h30-4', thiTen: 'Thi thử HSK 4 chuẩn 3.0', thiMo: '2 đề mô phỏng · chấm điểm ngay, xem lại câu sai · cần đăng nhập' },
+    hsk1: { phu: 'Nhập môn · Giáo trình chuẩn HSK', n: 1, thi: '/exam/?mo=hsk1', thiTen: 'Thi thử HSK 1', thiMo: '5 đề thi thử · chấm điểm ngay, xem lại câu sai' },
+    hsk2: { phu: 'Sơ cấp · Giáo trình chuẩn HSK', n: 2, thi: '/exam/?mo=hsk2', thiTen: 'Thi thử HSK 2', thiMo: '9 đề thi thử · chấm điểm ngay, xem lại câu sai' },
+    hsk3: { phu: 'Trung cấp 1 · Giáo trình chuẩn HSK', n: 3, thi: '/exam/?mo=hsk3', thiTen: 'Thi thử HSK 3', thiMo: '12 đề thi thử · chấm điểm ngay, xem lại câu sai' },
+    hsk4: { phu: 'Trung cấp 2 · Giáo trình chuẩn HSK', n: 4, thi: '/exam/?mo=hsk4', thiTen: 'Thi thử HSK 4', thiMo: '6 đề thi thử · chấm điểm ngay, xem lại câu sai' },
+    hsk5: { phu: 'Cao cấp 1 · Giáo trình chuẩn HSK', n: 5, thi: '/exam/?mo=hsk5', thiTen: 'Thi thử HSK 5', thiMo: '6 đề thi thử · chấm điểm ngay, xem lại câu sai' },
+    hsk6: { phu: 'Cao cấp 2 · Giáo trình chuẩn HSK', n: 6, thi: '/exam/?mo=hsk6', thiTen: 'Thi thử HSK 6', thiMo: '5 đề thi thử · chấm điểm ngay, xem lại câu sai' },
+    dingshi: { phu: 'Cao cấp · sau HSK 6', n: 6, thi: '/exam/?mo=hsk6', thiTen: 'Thi thử HSK 6', thiMo: '5 đề thi thử để giữ phong độ · chấm điểm ngay, xem lại câu sai' },
+    yct: { phu: 'Thiếu nhi · YCT', n: 1, thi: null }
   };
+  // Video co cap dang 'HSK 2–3', 'HSK 4+', 'HSK 1' -> co hop voi muc n khong
+  function ctVuaSuc(cap, n) {
+    var m = /HSK\s*(\d)(?:\s*[–-]\s*(\d))?(\+)?/.exec(cap || '');
+    if (!m) return false;
+    var lo = +m[1], hi = m[2] ? +m[2] : (m[3] ? 9 : lo);
+    return n >= lo && n <= hi;
+  }
   var CAP_TAB_DS = [
     { k: 'lotrinh', ten: 'Lộ trình' }, { k: 'tuvung', ten: 'Từ vựng' }, { k: 'nguphap', ten: 'Ngữ pháp' },
     { k: 'video', ten: 'Video' }, { k: 'dethi', ten: 'Đề thi' }
@@ -3076,10 +3095,10 @@
           '<span class="ct-vid-chu"><b lang="zh">' + ctEsc(v.zh) + '</b><span>' + ctEsc(v.vi) + '</span></span>' +
           '<span class="ct-vid-tg">' + phut(v.dai) + '</span></a>';
       }
-      var nhom = [
-        { ten: 'Phát âm', mo: 'Thanh điệu, thanh mẫu, vận mẫu — nên xem trước khi học Bài 1', ds: ds.filter(function (v) { return v.loai === 'phat-am'; }) },
-        { ten: 'Truyện & bài hát vừa sức HSK 1', mo: 'Xem video, đọc theo từng câu có chấm điểm', ds: ds.filter(function (v) { return v.loai !== 'phat-am' && cfg.video.test(v.cap || ''); }) }
-      ].filter(function (g) { return g.ds.length; });
+      var phatAm = { ten: cfg.n <= 2 ? 'Phát âm' : 'Ôn phát âm', mo: cfg.n <= 2 ? 'Thanh điệu, thanh mẫu, vận mẫu — nên xem trước khi học Bài 1' : 'Sửa lại các âm dễ sai: thanh điệu, zh ch sh, n · l…', ds: ds.filter(function (v) { return v.loai === 'phat-am'; }) };
+      var vuaSuc = { ten: 'Truyện, phim & bài hát vừa sức HSK ' + cfg.n, mo: 'Xem video, đọc theo từng câu có chấm điểm', ds: ds.filter(function (v) { return v.loai !== 'phat-am' && v.loai !== 'tho' && ctVuaSuc(v.cap, cfg.n); }) };
+      var tho = { ten: 'Thơ Đường', mo: 'Ngâm thơ cổ, đọc theo từng câu', ds: cfg.n >= 4 ? ds.filter(function (v) { return v.loai === 'tho'; }) : [] };
+      var nhom = (cfg.n <= 2 ? [phatAm, vuaSuc, tho] : [vuaSuc, tho, phatAm]).filter(function (g) { return g.ds.length; });
       box.innerHTML = '<p class="ct-goi-y">Bấm một video để mở trang Shadowing: nghe, xem phụ đề và đọc theo.</p>' +
         nhom.map(function (g) {
           return '<section class="ct-nhom"><header class="ct-nhom-dau"><h3>' + g.ten + ' <small>' + g.ds.length + ' video</small></h3><p>' + g.mo + '</p></header>' +
@@ -3106,7 +3125,9 @@
     if (st) {
       var step = pathStepsOf(st.lesson)[st.idx], sec = step && document.getElementById(step.section);
       if (sec && !sec.hidden) { level = st.levelId; lesson = st.lesson; dang = st.idx; }
-    } else if (hub && !hub.hidden && currentHubLesson) { level = currentHubLevelId; lesson = currentHubLesson; dang = 'tq'; }
+    }
+    // pathState cu con sot (em chuyen cap bang menu khi dang lam do mot buoc) -> van xet trang tong quan
+    if (!lesson && hub && !hub.hidden && currentHubLesson) { level = currentHubLevelId; lesson = currentHubLesson; dang = 'tq'; }
     var bat = !!(lesson && CAP_TAB[level] && pathEnabled(lesson));
     box.hidden = !bat;
     document.body.classList.toggle('co-bai-tab', bat);
@@ -3155,11 +3176,11 @@
 
   function ctDeThi(id, cfg, box) {
     var bai = ctBaiCua(id), st = levelFinalStatus(id);
-    box.innerHTML =
+    box.innerHTML = (!cfg.thi ? '' :
       '<a class="ct-thi-lon" href="' + cfg.thi + '">' +
         '<span class="ct-thi-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 6H5v15h14V6h-2"/><path d="m9 14 2 2 4-4"/></svg></span>' +
-        '<span class="ct-thi-chu"><b>Thi thử HSK 1 chuẩn 3.0</b><span>2 đề mô phỏng Nghe – Đọc · chấm điểm ngay, xem lại câu sai · cần đăng nhập</span></span>' +
-        '<span class="ct-thi-di" aria-hidden="true">→</span></a>' +
+        '<span class="ct-thi-chu"><b>' + ctEsc(cfg.thiTen) + '</b><span>' + ctEsc(cfg.thiMo) + '</span></span>' +
+        '<span class="ct-thi-di" aria-hidden="true">→</span></a>') +
       '<section class="ct-nhom"><header class="ct-nhom-dau"><h3>Kiểm tra cuối từng bài <small>' + st.done + '/' + st.total + ' bài đã qua</small></h3>' +
         '<p>Đúng từ 70% là qua bài. Qua hết ' + st.total + ' bài để nhận chứng nhận.</p></header>' +
         '<div class="ct-kt-luoi">' + bai.map(function (b) {

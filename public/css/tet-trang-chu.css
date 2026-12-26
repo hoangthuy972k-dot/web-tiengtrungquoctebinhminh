@@ -83,7 +83,7 @@
 
 @media (min-width: 760px) {
   .tet-tc { padding: 16px 20px 18px; }
-  .tet-tc-luoi { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .tet-tc-luoi { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } /* 6 ô: 2 hàng x 3 */
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .tet-tc-o:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--tc-o-vien); }

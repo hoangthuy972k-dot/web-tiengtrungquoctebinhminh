@@ -80,6 +80,8 @@
         o('/nong-trai#tet-thidua', '🏆', 'Thi đua đón Tết', 'Làng Tết, mâm cỗ cả lớp', khoa) +
         o('/game', '🎮', 'Trò chơi Tết', 'Đốt pháo, gói bánh chưng…', '') +
         o('/truyen', '📖', 'Truyện Tết', 'Đọc truyện ngày Tết', '') +
+        o('/thiep-tet', '💌', 'Thiệp chúc Tết', 'Viết câu chúc chữ Hán, gửi bạn', '') +
+        o('/bai-tet', '🏮', 'Học câu Tết', '5 bài: lì xì, chúc Tết…', '') +
       '</div>';
   }
   function o(href, ic, ten, phu, khoa) {

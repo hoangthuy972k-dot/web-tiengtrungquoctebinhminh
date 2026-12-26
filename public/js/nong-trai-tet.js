@@ -370,6 +370,7 @@
   function tabs(d) {
     var ds = [['le', '🧧 Tết'], ['cb', '🧹 Chuẩn bị Tết'], ['mua', '🏮 Trang trí'], ['bep', '🥟 Bếp Tết'], ['lixi', '🧧 Lì xì'], ['tu', '📖 Từ vựng']];
     if (d && d.me && d.me.mo) ds.push(['me', '🏮 Đố đèn']);
+    if (N.tetThiDua) ds.push(['thidua', '🏆 Thi đua']); // thi dua don Tet: bang rieng (public/js/nong-trai-tet-thidua.js)
     return ds;
   }
   N.dangKy('tet', function (than, bang) {
@@ -385,6 +386,7 @@
     }
     if (!T.d || !S.st) { N.datTab(tabs(null), tab); than.innerHTML = '<p class="nt-trong">Đang mở lễ hội Tết…</p>'; tai(); return; }
     if (!T.d.tet || !T.d.tet.mua) { N.datTab([], ''); than.innerHTML = '<p class="nt-trong">🧧 Lễ hội Tết chưa đến (hoặc đã qua) — hẹn em Tết năm sau nhé!</p>'; return; }
+    if (tab === 'thidua' && N.tetThiDua) { N.tetThiDua('lang'); return; }
     N.datTab(tabs(T.d), tab);
     if (tab === 'mua') veMua(than);
     else if (tab === 'cb') veCb(than);

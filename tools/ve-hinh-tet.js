@@ -1,4 +1,4 @@
-/* Ve hinh do trang tri Tet dot 2 (2026-12) cho nong trai — SVG ve tay kieu cu: vien #2b1d3a day 3, mau phang, bong do duoi chan.
+/* Ve hinh do trang tri Tet dot 2 (2026-12) + Gio qua Tet 年货篮 (2026-12-26) cho nong trai — SVG ve tay kieu cu: vien #2b1d3a day 3, mau phang, bong do duoi chan.
    Chay: node tools/ve-hinh-tet.js   -> ghi public/images/farm/tet-<ten>.svg (chi cac mon trong danh sach duoi day). */
 const fs = require('fs'), path = require('path');
 const RA = path.join(__dirname, '..', 'public', 'images', 'farm');
@@ -273,6 +273,36 @@ H['tet-yingchunmen'] = (function () {
     '<circle cx="25" cy="10" r="3.6" fill="' + VANG + '" stroke="' + V + '" stroke-width="1.8"/><circle cx="75" cy="10" r="3.6" fill="' + VANG + '" stroke="' + V + '" stroke-width="1.8"/>' +
     chu(50, 45.5, 11.5, '迎春', '#ffd54f', 0) + chu(19, 63, 7.5, '福', '#ffd54f', 0) + chu(81, 63, 7.5, '春', '#ffd54f', 0) +
     '<ellipse cx="33.4" cy="58.5" rx="1.4" ry="3" fill="#ff8a80" opacity=".85"/><ellipse cx="61.4" cy="58.5" rx="1.4" ry="3" fill="#ff8a80" opacity=".85"/>');
+})();
+
+/* 年货篮 — gio qua Tet (qua lam xong 6 viec Chuan bi Tet, khong ban) */
+H['tet-nianhuolan'] = (function () {
+  // nan ngang / doc cua gio (mau nau dam tren than gio)
+  let nan = '';
+  [64, 72, 80].forEach((y) => { nan += '<path d="M' + r1(16 + (y - 58) * 0.25) + ' ' + y + 'Q50 ' + (y + 4) + ' ' + r1(84 - (y - 58) * 0.25) + ' ' + y + '" fill="none" stroke="#a8692f" stroke-width="1.6" stroke-linecap="round"/>'; });
+  [28, 39, 61, 72].forEach((x) => { nan += '<path d="M' + x + ' 62L' + r1(x + (50 - x) * 0.14) + ' 88" fill="none" stroke="#a8692f" stroke-width="1.6" stroke-linecap="round"/>'; });
+  const quat = (x, y, r) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#ffa726" stroke="' + V + '" stroke-width="2.4"/>' +
+    '<path d="M' + r1(x - r * 0.45) + ' ' + r1(y - r * 0.2) + 'Q' + r1(x - r * 0.3) + ' ' + r1(y - r * 0.6) + ' ' + x + ' ' + r1(y - r * 0.62) + '" fill="none" stroke="#ffe0b2" stroke-width="1.5" stroke-linecap="round"/>' +
+    '<path d="M' + x + ' ' + r1(y - r) + 'Q' + r1(x + 5) + ' ' + r1(y - r - 5) + ' ' + r1(x + 8) + ' ' + r1(y - r - 1) + 'Q' + r1(x + 4) + ' ' + r1(y - r + 2) + ' ' + x + ' ' + r1(y - r) + 'Z" fill="#43a047" stroke="' + V + '" stroke-width="1.6" stroke-linejoin="round"/>';
+  return svg(40,
+    doi('M22 60Q20 14 50 14Q80 14 78 60', '#c98b4e', 8, 4) +
+    G + '<g transform="rotate(-14 31 42)"><rect x="25" y="24" width="12" height="36" rx="1.5" fill="' + DO + '"/>' +
+    '<rect x="23" y="21" width="16" height="5" rx="2" fill="' + VANG + '" stroke-width="2"/></g>' +
+    '<g transform="rotate(12 66 44)"><rect x="57" y="30" width="18" height="26" rx="2.5" fill="' + DO_DAM + '"/>' +
+    '<path d="M57 37Q66 43 75 37" fill="none" stroke-width="2"/><circle cx="66" cy="43" r="4" fill="' + VANG + '" stroke-width="2"/></g></g>' +
+    chu(29, 41, 8, '春', '#ffd54f', 0) + chu(29.5, 50, 8, '福', '#ffd54f', 0) +
+    quat(44, 52, 7.5) + quat(54.5, 50, 7) +
+    G + '<path d="M70 52L74 49L74 57Z" fill="#ffd54f" stroke-width="1.8"/><path d="M84 52L80 49L80 57Z" fill="#ffd54f" stroke-width="1.8"/>' +
+    '<ellipse cx="77" cy="53" rx="4.6" ry="4" fill="#ec407a" stroke-width="2"/>' +
+    '<path d="M14 62H86L78 88Q50 93 22 88Z" fill="#d39a5b"/></g>' + nan +
+    G + '<rect x="10.5" y="56" width="79" height="9" rx="4.5" fill="#b9773f"/>' +
+    '<path d="M18.5 72H81.5L80 79H20Z" fill="' + DO + '"/>' +
+    '<path d="M50 75Q41 66 37 72Q36 79 50 75Z" fill="' + DO_DAM + '" stroke-width="2.2"/><path d="M50 75Q59 66 63 72Q64 79 50 75Z" fill="' + DO_DAM + '" stroke-width="2.2"/>' +
+    '<path d="M48 77L44 87M52 77L56 87" fill="none" stroke="' + DO + '" stroke-width="2.6"/>' +
+    '<path d="M50 70.5L55 75.5L50 80.5L45 75.5Z" fill="' + VANG + '" stroke-width="2"/></g>' +
+    '<path d="M16 59.5H84" fill="none" stroke="#e0b17e" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 3"/>' +
+    chu(50, 78.2, 5.6, '福', DO_DAM, 0) +
+    '<path d="M76 51.5Q77 50 78.5 51" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/>' + sao(11, 34, 5) + sao(89, 26, 4.5) + sao(86, 44, 3));
 })();
 
 let n = 0;

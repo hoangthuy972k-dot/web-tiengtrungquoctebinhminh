@@ -4,7 +4,9 @@
    - body.nt-tet: mau do – vang, day den long tren dau, canh dao / mai roi nhe, chip dem nguoc 除夕 tren thanh tren,
      bang chao (dong duoc), nhac "新年好". Che do nhe (body.nt-nhe) tat het trang tri dong.
    - 除夕: dem nguoc den giao thua, 10 giay cuoi so to, 00:00 phao hoa (dung chung NTX.phaoHoa cua nam moi) + pháo đỏ.
-   - Bang 'tet': 🧧 Tết (on bai nhan qua, tien mung tuoi, do den) · 🏮 Trang trí · 🥟 Bếp Tết · 🧧 Lì xì · 📖 Từ vựng · 🏮 Đố đèn.
+   - Bang 'tet': 🧧 Tết (on bai nhan qua, tien mung tuoi, do den) · 🧹 Chuẩn bị Tết · 🏮 Trang trí · 🥟 Bếp Tết · 🧧 Lì xì · 📖 Từ vựng · 🏮 Đố đèn.
+   - 🧹 Chuẩn bị Tết (2026-12-26): 6 viec co ngay mo (T.d.cb tu may chu), moi viec 4–5 cau (dap an cham o may chu, de khong pinyin);
+     sai -> NhoTu (lich on trang chu, chi them moi khi tu thuoc bai em da hoc: r.u). Xong ca 6 -> Gio qua Tet 年货篮.
    - Ban nhan li xi: lan sau mo nong trai thay bao li xi kem loi chuc (chu Han + pinyin + nghia, doc to).
    ══════════════════════════════════════════════════════════════════ */
 (function () {
@@ -12,7 +14,7 @@
   var N = window.NTX;
   if (!N) return;
   var S = N.S, $ = N.$, $all = N.$all, esc = N.esc, img = N.img;
-  var T = { d: null, tai: false, lech: 0, on: null, onKet: null, me: null, meKet: null, lx: null, lxKq: null, nau: null, bep: null,
+  var T = { d: null, tai: false, lech: 0, on: null, onKet: null, me: null, meKet: null, lx: null, lxKq: null, nau: null, bep: null, cb: null, cbKet: null,
     chip: null, dem: null, phao: null, dangPhao: false, baoLx: 0, nhac: false, daDung: false, soCu: -1 };
   var SO_ZH = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
   var SO_PY = ['líng', 'yī', 'èr', 'sān', 'sì', 'wǔ', 'liù', 'qī', 'bā', 'jiǔ', 'shí'];
@@ -242,8 +244,8 @@
     b.setAttribute('role', 'status');
     b.innerHTML = '<span class="tet-ban-hinh" aria-hidden="true">' + img('tet-fu') + '</span>' +
       '<div class="tet-ban-chu"><b>Lễ hội Tết đến rồi!</b> ' + nutZh('春节快乐！', 'Chūnjié kuàilè!', '', 'nho') +
-      '<small>Năm <b lang="zh">' + esc(x.gc) + '</b> — năm con ' + esc(x.con.vn) + '. Trang trí câu đối, đèn lồng, nấu bánh Tết, lì xì bạn cùng lớp. Giao thừa đêm ' + ngayVn(x.tru) + '!</small>' +
-      '<span class="tet-ban-nut"><button type="button" class="nt-nut nt-nut-nho" data-tet-ban="mua">🏮 Trang trí Tết</button><button type="button" class="nt-nut nt-nut-nho" data-tet-ban="lixi">🧧 Lì xì bạn</button></span></div>' +
+      '<small>Năm <b lang="zh">' + esc(x.gc) + '</b> — năm con ' + esc(x.con.vn) + '. Dọn nhà, sắm Tết, viết câu đối, nấu bánh Tết, lì xì bạn cùng lớp. Giao thừa đêm ' + ngayVn(x.tru) + '!</small>' +
+      '<span class="tet-ban-nut"><button type="button" class="nt-nut nt-nut-nho" data-tet-ban="cb">🧹 Chuẩn bị Tết</button><button type="button" class="nt-nut nt-nut-nho" data-tet-ban="mua">🏮 Trang trí Tết</button><button type="button" class="nt-nut nt-nut-nho" data-tet-ban="lixi">🧧 Lì xì bạn</button></span></div>' +
       '<button type="button" class="tet-ban-dong" data-tet-ban="dong" aria-label="Đóng lời chào Tết">✕</button>';
     document.body.appendChild(b);
     ganDoc(b);
@@ -263,7 +265,7 @@
     if (!b) {
       b = document.createElement('button');
       b.type = 'button'; b.className = 'nt-them-o'; b.id = 'ntThemTet'; b.setAttribute('data-mo', 'tet');
-      b.innerHTML = '<span class="nt-them-emo" aria-hidden="true">🧧</span><span class="nt-muc-chu"><b>Lễ hội Tết</b><small>春节 · trang trí, bếp Tết, lì xì, đố đèn</small></span>';
+      b.innerHTML = '<span class="nt-them-emo" aria-hidden="true">🧧</span><span class="nt-muc-chu"><b>Lễ hội Tết</b><small>春节 · chuẩn bị Tết, trang trí, bếp Tết, lì xì</small></span>';
       var sau = luoi.querySelector('[data-mo="bonmua"]');
       luoi.insertBefore(b, sau ? sau.nextSibling : null);
       b.addEventListener('click', function (e) { e.stopPropagation(); moBang('le'); });
@@ -272,7 +274,7 @@
     if (kieu && b.getAttribute('data-kieu') !== kieu) {
       b.setAttribute('data-kieu', kieu);
       b.innerHTML = kieu === 'som' ? '<span class="nt-them-emo" aria-hidden="true">🏮</span><span class="nt-muc-chu"><b>Chợ Tết</b><small>春节 · đồ trang trí Tết bán sớm</small></span>'
-        : '<span class="nt-them-emo" aria-hidden="true">🧧</span><span class="nt-muc-chu"><b>Lễ hội Tết</b><small>春节 · trang trí, bếp Tết, lì xì, đố đèn</small></span>';
+        : '<span class="nt-them-emo" aria-hidden="true">🧧</span><span class="nt-muc-chu"><b>Lễ hội Tết</b><small>春节 · chuẩn bị Tết, trang trí, bếp Tết, lì xì</small></span>';
     }
     b.hidden = !x && !s;
   }
@@ -366,7 +368,7 @@
 
   /* ---------------- bang Tet ---------------- */
   function tabs(d) {
-    var ds = [['le', '🧧 Tết'], ['mua', '🏮 Trang trí'], ['bep', '🥟 Bếp Tết'], ['lixi', '🧧 Lì xì'], ['tu', '📖 Từ vựng']];
+    var ds = [['le', '🧧 Tết'], ['cb', '🧹 Chuẩn bị Tết'], ['mua', '🏮 Trang trí'], ['bep', '🥟 Bếp Tết'], ['lixi', '🧧 Lì xì'], ['tu', '📖 Từ vựng']];
     if (d && d.me && d.me.mo) ds.push(['me', '🏮 Đố đèn']);
     return ds;
   }
@@ -385,6 +387,7 @@
     if (!T.d.tet || !T.d.tet.mua) { N.datTab([], ''); than.innerHTML = '<p class="nt-trong">🧧 Lễ hội Tết chưa đến (hoặc đã qua) — hẹn em Tết năm sau nhé!</p>'; return; }
     N.datTab(tabs(T.d), tab);
     if (tab === 'mua') veMua(than);
+    else if (tab === 'cb') veCb(than);
     else if (tab === 'bep') veBep(than);
     else if (tab === 'lixi') veLixi(than);
     else if (tab === 'tu') veTu(than);
@@ -407,6 +410,9 @@
       '<p class="tet-nam"><b lang="zh">' + esc(x.gc) + '年</b> · năm con ' + esc(x.con.vn) + ' ' + nutZh(x.con.zh, x.con.py, '', 'nho') + '</p>' +
       '<p class="tet-demp">' + dem + '</p>' +
       '<p class="tet-meo">Mùa lễ hội: ' + ngayVn(x.bd) + ' → ' + ngayVn(x.yx) + ' · Tết (mùng 1): ' + ngayVn(x.tet) + (x.thu ? ' · <i>chế độ thử</i>' : '') + '</p></div></div>';
+    // chuan bi Tet: 1 dong gioi thieu + nut sang tab
+    if (d.cb && !(d.cb.het && !d.cb.xong)) h += '<div class="tet-the tet-cb-te"><span class="tet-the-hinh" aria-hidden="true">' + img(c.CB_QUA) + '</span><div class="tet-the-chu"><b>🧹 Chuẩn bị Tết <span lang="zh">准备过年</span></b>' +
+      '<p>' + cbTeaser(d.cb) + '</p>' + (d.cb.het ? '' : '<button type="button" class="nt-nut nt-nut-xanh" data-tet-tab="cb">' + (d.cb.xong >= d.cb.so ? '🧹 Xem lại' : '🧹 Xem việc cần làm') + '</button>') + '</div></div>';
     // on bai don Tet
     h += '<div class="tet-the"><span class="tet-the-hinh" aria-hidden="true">' + img('tet-hongbao') + '</span><div class="tet-the-chu"><b>📚 Ôn bài đón Tết</b>' +
       '<p>' + c.ON.so + ' câu từ bài em đã học · đúng ' + c.ON.can + ' câu nhận ' + xuHtml(c.ON.xu) + ' + ' + c.ON.xp + ' KN (mỗi ngày 1 lần)</p>';
@@ -498,6 +504,178 @@
     N.moBangNho(h);
     var b = $('#ntBangThan [data-tet-ve]');
     if (b) b.addEventListener('click', function () { moBang('le'); });
+  }
+
+  /* ---- tab 🧹 Chuẩn bị Tết: danh sach viec theo ngay + luot cau hoi ---- */
+  function cbInfo(k) { var a = cat().CB || []; for (var i = 0; i < a.length; i++) if (a[i].k === k) return a[i]; return null; }
+  function cbTeaser(cb) {
+    var mo = [], sap = null;
+    cb.ds.forEach(function (x) { if (x.trang === 'mo') mo.push(x); else if (x.trang === 'khoa' && !sap) sap = x; });
+    if (cb.het) return 'Tết đến rồi — em đã chuẩn bị xong <b>' + cb.xong + '/' + cb.so + '</b> việc' + (cb.tt ? ' và nhận Giỏ quà Tết <span lang="zh">年货篮</span>!' : '.');
+    if (cb.xong >= cb.so) return '✔ Em đã chuẩn bị xong cả ' + cb.so + ' việc — Giỏ quà Tết <span lang="zh">年货篮</span> đã vào túi đồ!';
+    var s = 'Dọn nhà, sắm Tết, viết câu đối… Đã xong <b>' + cb.xong + '/' + cb.so + '</b> việc';
+    if (mo.length) s += ' · đang chờ em: ' + mo.map(function (x) { var v = cbInfo(x.k); return v.emo + ' ' + esc(v.vn); }).join(', ');
+    else if (sap) { var v = cbInfo(sap.k); s += ' · ' + ngayVn(sap.tu) + ' mở việc mới: ' + v.emo + ' ' + esc(v.vn); }
+    return s + '.';
+  }
+  function veCb(than) {
+    if (T.cbKet) return veCbKet(than);
+    if (T.cb) return veCbCau(than);
+    var d = T.d, cb = d.cb, c = cat(), qua = S.cat.TT[c.CB_QUA] || {};
+    if (!cb) { than.innerHTML = '<p class="nt-trong">Đang mở…</p>'; return; }
+    var h = '<div class="tet tet-cb"><p class="tet-gt">' + (cb.het ? '🎆 <b>Tết đến rồi!</b> Việc chuẩn bị Tết <span lang="zh">准备过年</span> đã khép lại từ đêm giao thừa ' + ngayVn(cb.tru) + ' — em đã xong ' + cb.xong + '/' + cb.so + ' việc. Chúc em năm mới vui vẻ!</p>' :
+      '🧹 <b>Chuẩn bị Tết</b> <span lang="zh">准备过年</span> zhǔnbèi guònián — mỗi việc mở theo ngày (giờ Việt Nam) và làm được đến hết đêm giao thừa <span lang="zh">除夕</span> ' + ngayVn(cb.tru) +
+      '. Mỗi việc vài câu nhỏ, sai tối đa 1 câu là xong; xong việc nào nhận xu + KN việc đó (1 lần). Xong cả ' + cb.so + ' việc nhận <b>' + esc(qua.vn || '') + '</b> <span lang="zh">' + esc(qua.zh || '') + '</span>!</p>') +
+      '<div class="tet-cb-tien"><span class="tet-cb-thanh" aria-hidden="true"><i style="width:' + Math.round(cb.xong / cb.so * 100) + '%"></i></span><b>Đã xong ' + cb.xong + '/' + cb.so + '</b></div>';
+    h += '<ol class="tet-cb-ds">';
+    cb.ds.forEach(function (x) {
+      var v = cbInfo(x.k), tr = x.trang, dang = cb.dang && cb.dang.k === x.k;
+      if (!v) return;
+      h += '<li class="tet-the tet-cb-o ' + tr + '"><span class="tet-cb-emo" aria-hidden="true">' + (tr === 'xong' ? '✔' : v.emo) + '</span><div class="tet-the-chu">' +
+        '<p class="tet-cb-ngay">' + (tr === 'khoa' ? '🔒 Mở ngày ' + ngayVn(x.tu) : tr === 'het' ? 'Đã khép lại' : 'Từ ' + ngayVn(x.tu) + ' đến giao thừa ' + ngayVn(cb.tru)) + '</p>' +
+        '<b>' + esc(v.vn) + '</b> ' + nutZh(v.zh, v.py, '', 'nho') +
+        (tr === 'het' ? '' : '<p class="tet-cb-mo">' + esc(v.mo) + '</p>') +
+        '<p class="tet-meo">' + v.so + ' câu · cần đúng ' + v.can + ' · thưởng ' + xuHtml(v.xu) + ' + ' + v.xp + ' KN</p>';
+      if (tr === 'xong') h += '<p class="tet-xong">✔ Xong rồi — đúng ' + x.dung + '/' + v.so + ' câu.</p>';
+      else if (tr === 'mo') {
+        if (x.lan >= c.CB_LAN && !dang) h += '<p class="tet-xong">Hôm nay em đã thử ' + c.CB_LAN + ' lần — mai thử tiếp nhé!</p>';
+        else h += '<button type="button" class="nt-nut nt-nut-xanh" data-tet-cb="' + x.k + '">' + v.emo + ' ' + (dang ? 'Làm tiếp (' + cb.dang.da + '/' + cb.dang.so + ')' : x.lan ? 'Làm lại' : 'Bắt đầu') + '</button>';
+      }
+      h += '</div></li>';
+    });
+    h += '</ol><div class="tet-the yen"><span class="tet-the-hinh" aria-hidden="true">' + img(c.CB_QUA) + '</span><div class="tet-the-chu"><b>🎁 ' + esc(qua.vn || '') + ' ' + nutZh(qua.zh || '', qua.py || '', '', 'nho') + '</b>' +
+      '<p>' + (cb.tt ? '✔ Em đã nhận giỏ quà — đặt lên nông trại cho rộn ràng nhé!' : 'Đồ trang trí độc quyền, không bán: làm xong cả ' + cb.so + ' việc là nhận.') + '</p></div></div>' +
+      (cb.uoc ? '<p class="tet-meo">Ngày âm lịch năm nay đang là ngày ước tính.</p>' : '') + '</div>';
+    than.innerHTML = h;
+    $all('[data-tet-cb]', than).forEach(function (b) {
+      b.addEventListener('click', function () {
+        b.disabled = true;
+        N.goi('/api/farm/tet/cb/bat', { k: b.getAttribute('data-tet-cb') }).then(function (r) {
+          if (!r.tiep && window.NhoTu) NhoTu.batDauVan();
+          T.cb = { k: r.k, ds: r.ds, i: r.da, can: r.can };
+          N.tieng('mua');
+          N.veBang();
+        }, function (e) { b.disabled = false; N.bao(e.message, 'loi'); });
+      });
+    });
+  }
+  // ca chep mang chu (viec 送灶)
+  function caHtml(zh) {
+    return '<div class="tet-ca"><svg viewBox="0 0 160 90" aria-hidden="true" focusable="false"><g stroke="#2b1d3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">' +
+      '<path d="M116 45L150 20Q141 45 150 70Z" fill="#ff8a65"/><path d="M62 24Q72 6 90 20Z" fill="#ff8a65"/><path d="M66 66Q76 82 90 68Z" fill="#ff8a65"/>' +
+      '<path d="M14 46Q44 10 98 26Q116 32 122 45Q116 58 98 64Q44 80 14 46Z" fill="#ff7043"/></g>' +
+      '<path d="M90 33Q96 39 90 45M90 45Q96 51 90 57M102 35Q107 40 102 45M102 45Q107 50 102 55" fill="none" stroke="#e64a19" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M30 30Q24 46 30 62" fill="none" stroke="#2b1d3a" stroke-width="2" stroke-linecap="round"/>' +
+      '<circle cx="23" cy="40" r="3.6" fill="#2b1d3a"/><circle cx="24.2" cy="38.8" r="1.2" fill="#fff"/>' +
+      '<path d="M15 50Q8 56 4 54" fill="none" stroke="#2b1d3a" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M128 34L144 26M128 56L144 64" fill="none" stroke="#e64a19" stroke-width="2" stroke-linecap="round"/></svg>' +
+      '<b lang="zh">' + esc(zh) + '</b></div>';
+  }
+  function veCbCau(than) {
+    var r = T.cb, q = r.ds[r.i], v = cbInfo(r.k), khoa = false;
+    if (!q || !v) { T.cb = null; return veCb(than); }
+    var h = '<div class="tet tet-nau tet-cbc"><p class="tet-cau-dau">' + v.emo + ' <span lang="zh">' + esc(v.zh) + '</span> · ' + esc(v.vn) + '<br><small>Câu ' + (r.i + 1) + '/' + r.ds.length + ' · cần đúng ' + r.can + '</small></p>';
+    if (q.tag) h += '<p class="tet-cb-tag"><span>' + esc(q.tag) + '</span></p>';
+    if (q.ca) h += caHtml(q.de);
+    else if (q.h) h += '<span class="tet-nau-hinh">' + img(q.h) + '</span>';
+    h += '<p class="tet-nau-hoi">' + esc(q.lenh) + '</p>';
+    if (!q.ca) h += '<p class="tet-cb-de' + (q.deZh ? ' zh" lang="zh' : '') + '">' + esc(q.de) + '</p>';
+    if (q.loai === 'xep') {
+      h += '<div class="tet-xep-o">' + q.lua.map(function (z, j) { return '<button type="button" class="tet-xep-ch" data-tet-xo="' + j + '" aria-label="Ô ' + (j + 1) + '" disabled></button>'; }).join('') + '</div>' +
+        '<div class="tet-lua tet-xep-lua">' + q.lua.map(function (z, j) { return '<button type="button" class="tet-lua-o" data-tet-xc="' + j + '" lang="zh">' + esc(z) + '</button>'; }).join('') + '</div>' +
+        '<div class="nt-hang-nut tet-xep-nut"><button type="button" class="nt-nut" data-tet-xl>↺ Xếp lại</button><button type="button" class="nt-nut nt-nut-xanh" data-tet-xk disabled>✔ Kiểm tra</button></div>';
+    } else {
+      h += '<div class="tet-lua' + (q.luaZh ? '' : ' vn') + '">' + q.lua.map(function (l, j) {
+        return '<button type="button" class="tet-lua-o" data-tet-cbd="' + j + '"' + (q.luaZh ? ' lang="zh"' : '') + '>' + esc(l) + '</button>';
+      }).join('') + '</div>';
+    }
+    h += '<div class="tet-nau-kq" aria-live="polite"></div><div class="nt-hang-nut"><button type="button" class="nt-nut" data-tet-cb-ve>← Danh sách việc</button></div></div>';
+    than.innerHTML = h;
+    $('[data-tet-cb-ve]', than).addEventListener('click', function () { T.cb = null; T.d = null; N.veBang(); });
+    function gui(body, xong) {
+      if (khoa) return;
+      khoa = true;
+      N.goi('/api/farm/tet/cb/tl', body).then(function (k) {
+        xong(k);
+        if (window.NhoTu && k.zh) { try { NhoTu.ghi(k.u ? { zh: k.zh, py: k.py, vn: k.vn, url: k.u, on: 1 } : { zh: k.zh, py: k.py, vn: k.vn }, !!k.dung); } catch (e) { /* bo qua */ } }
+        N.tieng(k.dung ? 'dung' : 'sai');
+        N.doc(k.zh);
+        r.i++;
+        var kq = $('.tet-nau-kq', than);
+        kq.innerHTML = '<p class="' + (k.dung ? 'tet-dung' : 'tet-sai') + '">' + (k.dung ? (q.ca ? '🐟 Đúng rồi — cá chép đã về sông!' : '✔ Đúng rồi!') : '✘ Chưa đúng — đáp án là:') + '</p>' +
+          nutZh(k.zh, k.py, k.vn, 'nho') + (k.y ? '<p class="tet-y">💡 ' + esc(k.y) + '</p>' : '') +
+          '<button type="button" class="nt-nut nt-nut-xanh" data-tet-tiep>' + (k.ket ? 'Xem kết quả →' : 'Câu tiếp →') + '</button>';
+        ganDoc(kq);
+        if (k.st) N.nhanTrangThai(k.st);
+        var tiep = $('[data-tet-tiep]', kq);
+        tiep.addEventListener('click', function () {
+          if (k.ket) { T.cb = null; T.cbKet = k.ket; T.d = null; }
+          N.veBang();
+        });
+        try { tiep.focus({ preventScroll: true }); kq.scrollIntoView({ block: 'nearest' }); } catch (e) { /* bo qua */ }
+      }, function (e) { khoa = false; N.bao(e.message, 'loi'); if (e.status === 400 && !/xếp đủ|Chọn một/.test(e.message)) { T.cb = null; T.d = null; tai(); } });
+    }
+    if (q.loai === 'xep') {
+      var chon = [], o = $all('[data-tet-xo]', than), nut = $all('[data-tet-xc]', than), kt = $('[data-tet-xk]', than);
+      var ve = function () {
+        o.forEach(function (b, j) { var c = chon[j]; b.textContent = c == null ? '' : q.lua[c]; b.disabled = c == null || khoa; b.classList.toggle('co', c != null); });
+        nut.forEach(function (b, j) { b.disabled = khoa || chon.indexOf(j) >= 0; });
+        kt.disabled = khoa || chon.length < q.lua.length;
+      };
+      nut.forEach(function (b, j) { b.addEventListener('click', function () { if (khoa || chon.indexOf(j) >= 0) return; chon.push(j); N.doc(q.lua[j]); ve(); }); });
+      o.forEach(function (b, j) { b.addEventListener('click', function () { if (khoa) return; chon.splice(j, 1); ve(); }); });
+      $('[data-tet-xl]', than).addEventListener('click', function () { if (khoa) return; chon = []; ve(); });
+      kt.addEventListener('click', function () {
+        gui({ xep: chon.slice() }, function (k) {
+          o.forEach(function (b) { b.classList.add(k.dung ? 'dung' : 'sai'); b.disabled = true; });
+          nut.forEach(function (b) { b.disabled = true; });
+          kt.disabled = true; $('[data-tet-xl]', than).disabled = true;
+        });
+      });
+    } else {
+      $all('[data-tet-cbd]', than).forEach(function (b) {
+        b.addEventListener('click', function () {
+          var i = +b.getAttribute('data-tet-cbd');
+          gui({ i: i }, function (k) {
+            $all('[data-tet-cbd]', than).forEach(function (x, j) { x.disabled = true; x.classList.add(j === k.dap ? 'dung' : j === i ? 'sai' : 'mo'); });
+            var ca = $('.tet-ca', than);
+            if (ca && k.dung) ca.classList.add('tha');
+          });
+        });
+      });
+    }
+  }
+  function veCbKet(than) {
+    var k = T.cbKet, v = cbInfo(k.k) || { emo: '🧹', vn: '' }, c = cat(), qua = S.cat.TT[c.CB_QUA] || {};
+    var h = '<div class="nt-chuc tet-ket">';
+    if (k.qua) {
+      h += '<span class="tet-ket-hinh" aria-hidden="true">' + img(k.qua.tt || c.CB_QUA) + '</span><h2>' + v.emo + ' Xong việc: ' + esc(v.vn) + '!</h2>' +
+        '<p>Đúng ' + k.dung + '/' + k.so + ' — em nhận ' + xuHtml(k.qua.xu) + ' + ' + k.qua.xp + ' KN.</p>';
+      if (k.qua.tt) h += '<p class="tet-xong">🎁 Em đã xong cả ' + k.xong + ' việc chuẩn bị Tết! <b>' + esc(qua.vn || '') + '</b> <span lang="zh">' + esc(qua.zh || '') + '</span> đã vào túi đồ.</p>' +
+        nutZh('准备好过年了！', 'Zhǔnbèi hǎo guònián le!', 'Chuẩn bị xong để đón Tết rồi!', 'to');
+      else h += '<p class="tet-meo">Đã xong ' + k.xong + '/' + c.CB.length + ' việc chuẩn bị Tết.</p>';
+      N.tieng('len');
+      if (N.fx && N.fx.mung) N.fx.mung({ x: innerWidth / 2, y: innerHeight * 0.4 }, !!k.qua.tt);
+    } else if (k.dat) h += '<h2>Đúng ' + k.dung + '/' + k.so + '</h2><p>Việc này em đã xong từ trước — ôn thêm vẫn rất tốt!</p>';
+    else h += '<span class="tet-ket-hinh" aria-hidden="true">' + img('tet-fu') + '</span><h2>Đúng ' + k.dung + '/' + k.so + '</h2><p>Cần đúng ' + k.can + ' câu — em xem lại đáp án rồi thử lại nhé' +
+      (k.lan < c.CB_LAN ? ' (hôm nay còn ' + (c.CB_LAN - k.lan) + ' lần).' : '. Hôm nay hết lượt, mai thử tiếp nhé!') + '</p>';
+    h += '<div class="nt-hang-nut">' + (!k.dat && k.lan < c.CB_LAN ? '<button type="button" class="nt-nut" data-tet-cb-lai>🔁 Thử lại</button>' : '') +
+      (k.qua && k.qua.tt && N.batDauDat ? '<button type="button" class="nt-nut" data-tet-cb-dat>📦 Đặt giỏ quà</button>' : '') +
+      '<button type="button" class="nt-nut nt-nut-xanh" data-tet-ve>← Chuẩn bị Tết</button></div></div>';
+    than.innerHTML = h;
+    if (k.qua && k.qua.tt) setTimeout(function () { N.doc('准备好过年了！'); }, 500);
+    $('[data-tet-ve]', than).addEventListener('click', function () { T.cbKet = null; N.veBang(); });
+    var dat = $('[data-tet-cb-dat]', than);
+    if (dat) dat.addEventListener('click', function () { T.cbKet = null; N.batDauDat(c.CB_QUA, 'dat'); });
+    var lai = $('[data-tet-cb-lai]', than);
+    if (lai) lai.addEventListener('click', function () {
+      lai.disabled = true;
+      N.goi('/api/farm/tet/cb/bat', { k: k.k }).then(function (r) {
+        if (window.NhoTu) NhoTu.batDauVan();
+        T.cbKet = null; T.cb = { k: r.k, ds: r.ds, i: r.da, can: r.can };
+        N.veBang();
+      }, function (e) { lai.disabled = false; N.bao(e.message, 'loi'); });
+    });
   }
 
   /* ---- tab Trang trí ---- */

@@ -15,14 +15,21 @@
 //  - 元宵 猜灯谜: 3 ngay cuoi mua (13–15 thang Gieng), 5 cau do (uu tien dap an la tu trong bai em da hoc), 1 luot / ngay.
 //  - On bai don Tet: moi ngay 3 cau tu bai em DA HOC (phieuLuu.layCau) -> dung >= 2 nhan qua Tet nho.
 //  - The tu vung Tet (15 tu) — noi dung co dinh, co pinyin + nghia + cau vi du.
-// Du lieu cua em: f.tet = { nam, mon, nau, yen, lx, lxn, hop, q, on, oq, me, mq, dm, ly, mam }
+//  - Chuan bi Tet 🧹 (2026-12-26, co giao: "nông trại cho về các hoạt động chuẩn bị cho tết"): 6 viec co ngay mo (gio VN),
+//    moi viec mo den het 除夕 (m.tru): 扫尘 don nha / 办年货 sam Tet / 腊八粥 / 写春联 / 送灶 tien ong Tao / 准备红包.
+//    Moi viec = 4–5 cau nho (cham o may chu, sai <= 1 cau la xong), qua xu + KN 1 lan / mua; xong ca 6 -> Gio qua Tet 年货篮 (doc quyen).
+//    Ngay am lich: bang co dinh TET_BANG[].cb (2027 da kiem); nam chua co -> uoc theo ngay Tet (CB_UOC) — PHAI KIEM LAI.
+// Du lieu cua em: f.tet = { nam, mon, nau, yen, lx, lxn, hop, q, on, oq, me, mq, dm, ly, mam, cb }
+//   f.tet.cb = { x: { <viec>: { d, dung } } (da xong), tt: 1 (da nhan 年货篮), lan: { d, n: { <viec>: so lan thu } }, q: luot dang lam }
 // May local: NT_TET=bat (bat mua + mo do den / qua mung 1 de thu) | NT_TET=tat;
 //   NT_TET_GIO=2027-02-05T23:59:30+07:00 (dong ho cua module chay tu luc do), hoac (NT_THU=1) POST /api/farm/tet/_gio {gio, xoa}.
 const VN = 7 * 3600000, NGAY = 86400000;
 
 // Ngay Tet Nguyen dan (mung 1 thang Gieng) va Nguyen tieu (ram thang Gieng) — lich Viet Nam trung lich Trung Quoc cac nam nay.
 const TET_BANG = [
-  { nam: 2027, tet: '2027-02-06', yx: '2027-02-20', gc: '丁未', con: { zh: '羊', py: 'yáng', vn: 'Dê (Mùi)' } },
+  // cb: ngay mo cac viec Chuan bi Tet. 2027 (da kiem lich am): 腊月初一 = 8/1/2027 -> 腊八 15/1, 23 thang Chap 30/1, 除夕 5/2 (thang Chap thieu 29 ngay)
+  { nam: 2027, tet: '2027-02-06', yx: '2027-02-20', gc: '丁未', con: { zh: '羊', py: 'yáng', vn: 'Dê (Mùi)' },
+    cb: { nianhuo: '2027-01-02', laba: '2027-01-15', chunlian: '2027-01-20', songzao: '2027-01-30', hongbao: '2027-02-01' } },
   { nam: 2028, tet: '2028-01-26', yx: '2028-02-09', gc: '戊申', con: { zh: '猴', py: 'hóu', vn: 'Khỉ (Thân)' } },
   { nam: 2029, tet: '2029-02-13', yx: '2029-02-27', gc: '己酉', con: { zh: '鸡', py: 'jī', vn: 'Gà (Dậu)' } },
   { nam: 2030, tet: '2030-02-03', yx: '2030-02-17', gc: '庚戌', con: { zh: '狗', py: 'gǒu', vn: 'Chó (Tuất)' } },
@@ -34,6 +41,9 @@ const TRUOC = 60;          // mo mua toi da 60 ngay truoc Tet...
 const SOM_NHAT = '12-26';  // ...nhung khong som hon 26/12 cua nam truoc (mua Noel het 25/12)
 const PHAO_HOA = 3600000;  // phao hoa trong 1 gio dau nam moi
 const BAN_SOM = 60;        // cho Tet som: do trang tri ban truoc Tet 60 ngay (truoc ca mua le)
+// Nam chua co TET_BANG[].cb: UOC LUONG so ngay truoc Tet (dung khi thang Chap thieu 29 ngay; thang Chap du 30 ngay thi
+// 腊八 = tet−23, 23 thang Chap = tet−8). PHAI KIEM LAI tren lich am roi ghi vao TET_BANG[].cb truoc mua Tet nam do.
+const CB_UOC = { nianhuo: -35, laba: -22, chunlian: -17, songzao: -7, hongbao: -5 };
 
 const ms = (ngay) => Date.parse(ngay + 'T00:00:00Z');
 const cong = (ngay, n) => new Date(ms(ngay) + n * NGAY).toISOString().slice(0, 10);
@@ -45,6 +55,15 @@ TET_BANG.forEach((x) => {
   x.moc = ms(x.tet) - VN; // 00:00 mung 1 gio Viet Nam
   x.me = cong(x.yx, -2);  // do den tu 13 thang Gieng
   x.banTu = cong(x.tet, -BAN_SOM);
+  // ngay mo cac viec Chuan bi Tet (khong som hon ngay mo mua, khong muon hon 除夕)
+  x.cbUoc = !x.cb;
+  x.cbTu = { saochen: x.bd };
+  Object.keys(CB_UOC).forEach((k) => {
+    let d = (x.cb && x.cb[k]) || cong(x.tet, CB_UOC[k]);
+    if (d < x.bd) d = x.bd;
+    if (d > x.tru) d = x.tru;
+    x.cbTu[k] = d;
+  });
 });
 
 let lech = 0;
@@ -138,6 +157,8 @@ const TT_TET = {
     mo: 'Quà đoán đúng câu đố đèn 猜灯谜 đêm rằm tháng Giêng.' },
   'tet-mam': { zh: '年夜饭', py: 'niányèfàn', vn: 'Mâm cơm tất niên', lv: 1, dep: 20, doc: 1, tet: 1, qua: 1,
     mo: 'Quà bày đủ 4 món Tết ở Bếp Tết — cả nhà quây quần đêm 除夕.' },
+  'tet-nianhuolan': { zh: '年货篮', py: 'niánhuò lán', vn: 'Giỏ quà Tết', lv: 1, dep: 20, doc: 1, tet: 1, qua: 1,
+    mo: 'Quà làm xong cả 6 việc Chuẩn bị Tết 🧹 — giỏ đầy 年货 niánhuò (hàng Tết): câu đối, bao lì xì, quất vàng, kẹo.' },
 };
 const BAN = Object.keys(TT_TET).filter((k) => !TT_TET[k].qua);
 const TT_MAX = 2;
@@ -238,9 +259,82 @@ const ON = { so: 3, can: 2, lan: 3, xu: 18, xp: 6 };
 const LY = { xu: 66, xp: 20 };   // 压岁钱 dau nam: 1 lan / mua, tu mung 1
 const HAN_CAU = 15 * 60000;
 
+// ---- Chuan bi Tet 🧹: 6 viec theo thu tu ngay mo (ngay mo: TET_BANG[].cbTu). Mo ta co pinyin; de cau hoi thi KHONG co pinyin.
+const CB = [
+  { k: 'saochen', emo: '🧹', zh: '扫尘', py: 'sǎochén', vn: 'Dọn nhà cuối năm', so: 5, xu: 18, xp: 6,
+    mo: 'Cuối năm cả nhà quét dọn, lau bụi đón năm mới — người Trung Quốc gọi là 扫尘 sǎochén (尘 chén là bụi, đọc giống 陈 chén là cũ: quét bụi là bỏ cái cũ). Người Việt cũng dọn nhà, lau bàn thờ trước Tết. Em lau bụi 5 tấm thẻ từ: ưu tiên từ em hay sai và từ trong bài em đã học.' },
+  { k: 'nianhuo', emo: '🛒', zh: '办年货', py: 'bàn niánhuò', vn: 'Sắm Tết ở chợ', so: 5, xu: 20, xp: 6,
+    mo: 'Trước Tết nhà nào cũng đi chợ sắm đồ Tết — 年货 niánhuò là hàng Tết. Mẹ đưa em danh sách bằng tiếng Việt, em tìm đúng tên tiếng Trung ở các sạp hàng.' },
+  { k: 'laba', emo: '🥣', zh: '腊八粥', py: 'làbāzhōu', vn: 'Cháo mùng 8 tháng Chạp', so: 5, xu: 20, xp: 6,
+    mo: '腊月 làyuè là tháng Chạp. Mùng 8 tháng Chạp (腊八节 Làbā jié) người Trung Quốc nấu cháo 腊八粥 từ nhiều loại gạo, đậu, hạt — trẻ con hát 过了腊八就是年 (qua mùng 8 tháng Chạp là sắp Tết). Đây là phong tục Trung Quốc, người Việt ít làm. Em nhặt đúng nguyên liệu bỏ vào nồi.' },
+  { k: 'chunlian', emo: '✍️', zh: '写春联', py: 'xiě chūnlián', vn: 'Viết câu đối', so: 4, xu: 22, xp: 8,
+    mo: 'Câu đối Tết 春联 chūnlián có hai vế dán hai bên cửa và một dải ngang 横批 héngpī dán phía trên, thường 4 chữ. Người Việt có ông đồ viết chữ ngày Tết. Em xếp 4 chữ cho đúng thứ tự để viết dải ngang.' },
+  { k: 'songzao', emo: '🐟', zh: '送灶', py: 'sòngzào', vn: 'Tiễn ông Công ông Táo', so: 5, xu: 22, xp: 8,
+    mo: '23 tháng Chạp người Việt cúng ông Công ông Táo rồi thả cá chép 鲤鱼 lǐyú ra sông, hồ — tương truyền cá chép hóa rồng đưa ông Táo về trời. Người Trung Quốc gọi dịp này là 小年 xiǎonián (23 hoặc 24 tháng Chạp), cúng Táo quân 灶王爷 Zàowángye bằng kẹo 糖瓜 tángguā. Mỗi chú cá mang một chữ — em trả lời đúng để thả cá.' },
+  { k: 'hongbao', emo: '🧧', zh: '准备红包', py: 'zhǔnbèi hóngbāo', vn: 'Chuẩn bị lì xì & lời chúc', so: 5, xu: 24, xp: 8,
+    mo: 'Sát Tết người lớn đổi tiền mới bỏ vào bao lì xì 红包 hóngbāo; còn em chuẩn bị lời chúc 新年祝福 xīnnián zhùfú cho từng người. Em chọn câu chúc hợp với từng hoàn cảnh.' },
+];
+const CB_MAP = {};
+CB.forEach((c) => { CB_MAP[c.k] = c; });
+const CB_QUA = 'tet-nianhuolan', CB_LAN = 5;
+const cbCan = (so) => Math.max(1, so - 1); // sai toi da 1 cau
+// 办年货: hang Tet (h = hinh neu co)
+const HANG = [
+  { zh: '年糕', py: 'niángāo', vn: 'Bánh tổ (bánh nếp Tết)', h: 'tet-niangao', y: '年糕 niángāo đọc giống 年高 nián gāo — năm sau cao hơn năm trước.' },
+  { zh: '糖果', py: 'tángguǒ', vn: 'Kẹo', y: '糖 táng là đường, 果 guǒ là quả — đĩa kẹo ngày Tết chúc năm mới ngọt ngào.' },
+  { zh: '瓜子', py: 'guāzǐ', vn: 'Hạt dưa', y: 'Ngày Tết người Việt và người Trung Quốc đều cắn hạt dưa 嗑瓜子 kè guāzǐ khi tiếp khách.' },
+  { zh: '春联', py: 'chūnlián', vn: 'Câu đối Tết', h: 'tet-chunlian', y: '贴春联 tiē chūnlián — dán câu đối hai bên cửa.' },
+  { zh: '红包', py: 'hóngbāo', vn: 'Bao lì xì', h: 'tet-hongbao', y: 'Bao đỏ để đựng tiền mừng tuổi 压岁钱 yāsuìqián.' },
+  { zh: '水果', py: 'shuǐguǒ', vn: 'Hoa quả', h: 'tet-wuguopan', y: 'Người Việt bày mâm ngũ quả 五果盘 wǔguǒpán lên bàn thờ ngày Tết.' },
+  { zh: '灯笼', py: 'dēnglong', vn: 'Đèn lồng', h: 'tet-denlong', y: '挂灯笼 guà dēnglong — treo đèn lồng đỏ trước cửa.' },
+  { zh: '桃花', py: 'táohuā', vn: 'Cành đào', h: 'tet-taohua', y: 'Tết miền Bắc Việt Nam và Trung Quốc đều chơi hoa đào.' },
+  { zh: '金桔', py: 'jīnjú', vn: 'Cây quất', h: 'tet-jinju', y: '桔 jú đọc gần 吉 jí (may mắn).' },
+  { zh: '新衣服', py: 'xīn yīfu', vn: 'Quần áo mới', y: 'Năm mới mặc quần áo mới 穿新衣 chuān xīn yī.' },
+];
+// 腊八粥: nguyen lieu
+const LABA = [
+  { zh: '大米', py: 'dàmǐ', vn: 'Gạo tẻ', y: '米 mǐ là gạo; 大米 là gạo tẻ thường ngày.' },
+  { zh: '糯米', py: 'nuòmǐ', vn: 'Gạo nếp', h: 'sp-nuomi', y: 'Gạo nếp dẻo — cũng dùng gói bánh chưng.' },
+  { zh: '小米', py: 'xiǎomǐ', vn: 'Hạt kê', y: '小米 nghĩa đen là "gạo nhỏ" — hạt kê vàng, nhỏ li ti.' },
+  { zh: '红豆', py: 'hóngdòu', vn: 'Đậu đỏ', y: '豆 dòu là đậu; 红 hóng là đỏ.' },
+  { zh: '绿豆', py: 'lǜdòu', vn: 'Đậu xanh', y: '绿 lǜ là xanh lá — đậu xanh cũng có trong nhân bánh chưng.' },
+  { zh: '红枣', py: 'hóngzǎo', vn: 'Táo đỏ (táo tàu)', h: 'sp-hongzao', y: 'Táo đỏ phơi khô, vị ngọt — món không thể thiếu của cháo 腊八.' },
+  { zh: '花生', py: 'huāshēng', vn: 'Lạc (đậu phộng)', y: '花生 huāshēng — lạc, cũng là món Tết quen thuộc.' },
+  { zh: '莲子', py: 'liánzǐ', vn: 'Hạt sen', y: '莲 lián là cây sen; 子 zǐ là hạt.' },
+  { zh: '桂圆', py: 'guìyuán', vn: 'Long nhãn (nhãn khô)', y: '桂圆 là nhãn phơi khô.' },
+  { zh: '核桃', py: 'hétao', vn: 'Quả óc chó', y: '核桃 hétao — hạt óc chó, vỏ cứng nhăn nheo.' },
+];
+// 写春联: dai ngang 横批 4 chu (chi cau quen thuoc)
+const HENGPI = [
+  { zh: '万事如意', py: 'wànshì rúyì', vn: 'Vạn sự như ý — mọi việc đều như ý' },
+  { zh: '一帆风顺', py: 'yì fān fēng shùn', vn: 'Thuận buồm xuôi gió' },
+  { zh: '年年有余', py: 'niánnián yǒu yú', vn: 'Năm nào cũng dư dả' },
+  { zh: '恭喜发财', py: 'gōngxǐ fācái', vn: 'Chúc phát tài' },
+  { zh: '四季平安', py: 'sìjì píng\'ān', vn: 'Bốn mùa bình an' },
+  { zh: '五福临门', py: 'wǔ fú lín mén', vn: 'Năm điều phúc đến nhà (ngũ phúc lâm môn)' },
+  { zh: '心想事成', py: 'xīn xiǎng shì chéng', vn: 'Muốn gì được nấy' },
+  { zh: '新春快乐', py: 'xīnchūn kuàilè', vn: 'Mừng xuân mới vui vẻ' },
+  { zh: '国泰民安', py: 'guó tài mín ān', vn: 'Quốc thái dân an — đất nước thái bình, dân yên vui' },
+];
+// 送灶: chu tren lung ca chep (chu Han -> chon nghia)
+const TAO = [
+  { zh: '鲤鱼', py: 'lǐyú', vn: 'Cá chép', y: 'Ngày ông Công ông Táo người Việt thả cá chép ra sông, hồ.' },
+  { zh: '龙', py: 'lóng', vn: 'Con rồng', y: 'Cá chép vượt vũ môn hóa rồng — 鲤鱼跳龙门 lǐyú tiào lóngmén.' },
+  { zh: '厨房', py: 'chúfáng', vn: 'Nhà bếp', y: 'Ông Táo là vị thần giữ bếp của mỗi nhà.' },
+  { zh: '灶', py: 'zào', vn: 'Bếp lò', y: '灶王爷 Zàowángye — ông Táo, thần bếp.' },
+  { zh: '天', py: 'tiān', vn: 'Trời', y: 'Ông Táo cưỡi cá chép về trời 上天 shàng tiān báo cáo việc nhà.' },
+  { zh: '河', py: 'hé', vn: 'Con sông', y: 'Cá chép được thả xuống sông 河 hé hoặc hồ 湖 hú.' },
+  { zh: '糖', py: 'táng', vn: 'Đường, kẹo', y: 'Người Trung Quốc cúng kẹo 糖瓜 tángguā để ông Táo "nói ngọt" khi lên trời.' },
+  { zh: '小年', py: 'xiǎonián', vn: 'Tết ông Táo (Tết nhỏ)', y: '小年 xiǎonián — 23 hoặc 24 tháng Chạp ở Trung Quốc.' },
+  { zh: '放', py: 'fàng', vn: 'Thả', y: '放鱼 fàng yú — thả cá.' },
+  { zh: '水', py: 'shuǐ', vn: 'Nước', y: 'Cá chép bơi về với nước 水 shuǐ.' },
+];
+
 const tron = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const CAT = {
   TT_MAX, BAN, MON, NAU_NGAY, YEN, LX_XU, LX_NGAY, LX_NHAN, CHUC, TU, DO_SO, DO_XU, DO_CAN, ON, LY,
+  CB: CB.map((c) => ({ k: c.k, emo: c.emo, zh: c.zh, py: c.py, vn: c.vn, mo: c.mo, so: c.so, can: cbCan(c.so), xu: c.xu, xp: c.xp })),
+  CB_QUA, CB_LAN,
   TEN: { zh: '春节', py: 'Chūnjié', vn: 'Tết Nguyên đán' },
 };
 
@@ -315,8 +409,180 @@ function gan(app, d, h) {
         dang: t.oq && Date.now() - t.oq.bd < HAN_CAU ? { da: t.oq.tl.length, so: t.oq.ds.length } : null },
       me: { mo: coMe(x), xong: !!(t.me && t.me.d === n), dung: t.me && t.me.d === n ? t.me.dung : 0, dm: !!t.dm,
         dang: t.mq && t.mq.d === n ? { da: t.mq.tl.length, so: t.mq.ds.length } : null },
+      cb: cbTom(x, t),
     };
   }
+
+  /* ---- Chuan bi Tet 🧹 ---- */
+  function cbCua(t) {
+    if (!t.cb || typeof t.cb !== 'object') t.cb = {};
+    if (!t.cb.x || typeof t.cb.x !== 'object') t.cb.x = {};
+    return t.cb;
+  }
+  // khoa (chua den ngay) | mo | xong | het (qua 除夕 ma chua lam). Che do thu (NT_TET=bat): viec nao cung mo.
+  function cbTrang(x, cb, k) {
+    if (cb.x[k]) return 'xong';
+    if (x.thu) return 'mo';
+    if (x.n > x.m.tru) return 'het';
+    return x.n < x.m.cbTu[k] ? 'khoa' : 'mo';
+  }
+  const cbLanCua = (cb, n) => (cb.lan && cb.lan.d === n && cb.lan.n ? cb.lan : { d: n, n: {} });
+  function cbTom(x, t) {
+    const cb = cbCua(t), lan = cbLanCua(cb, x.n), q = cb.q && Date.now() - cb.q.bd < HAN_CAU && cb.q.tl.length < cb.q.ds.length ? cb.q : null;
+    return {
+      ds: CB.map((c) => ({ k: c.k, tu: x.m.cbTu[c.k], trang: cbTrang(x, cb, c.k), dung: cb.x[c.k] ? cb.x[c.k].dung : 0, lan: lan.n[c.k] || 0 })),
+      xong: CB.filter((c) => cb.x[c.k]).length, so: CB.length, tt: !!cb.tt, het: !x.thu && x.n > x.m.tru, tru: x.m.tru, uoc: !!x.m.cbUoc,
+      dang: q ? { k: q.k, da: q.tl.length, so: q.ds.length } : null,
+    };
+  }
+  // n lua chon khac nhau (theo khoa), luon co dap an; tra ve { lua, dap }
+  function luaTu(dung, kho, n, khoa) {
+    const thay = {}; thay[khoa(dung)] = 1;
+    const khac = tron(kho).filter((v) => { const kk = khoa(v); if (!kk || thay[kk]) return false; thay[kk] = 1; return true; }).slice(0, n - 1);
+    const lua = tron([dung].concat(khac)).map(khoa);
+    return { lua, dap: lua.indexOf(khoa(dung)) };
+  }
+  // tu Tet co trong bai em da hoc -> gan bai (u) de ghi on cach quang + lich on trang chu
+  const bai = (bo, zh) => { const v = bo && bo.tu ? bo.tu.find((y) => y.zh === zh) : null; return v ? v.u : ''; };
+  const cauChon = (o) => Object.assign({ loai: 'chon', luaZh: true, deZh: false }, o);
+  // Tao cac cau cua 1 viec (dap an chi o may chu). bo = h.tuHocCua (co the null)
+  function taoViec(k, bo) {
+    const c = CB_MAP[k], so = c.so;
+    if (k === 'saochen') {
+      const tu = (bo && bo.tu) || [], den = (bo && bo.den) || [], sai = (bo && bo.sai) || [];
+      const ut = (v) => (den.indexOf(v.zh) >= 0 ? 3 : sai.indexOf(v.zh) >= 0 ? 2 : 0) + Math.random();
+      const ds = [];
+      if (tu.length >= 4) {
+        const xep = tu.map((v) => ({ v, d: ut(v) })).sort((a, b) => b.d - a.d).map((z) => z.v);
+        for (const v of xep) {
+          if (ds.length >= so) break;
+          const kieu = ds.length % 2 ? 'chu' : 'nghia';
+          const q = h.taoCau(bo, v, kieu, 4, true, false);
+          if (!h.cauDung(q) || q.k !== kieu) continue;
+          const kho = den.indexOf(v.zh) >= 0 || sai.indexOf(v.zh) >= 0;
+          ds.push(cauChon({ lenh: kieu === 'nghia' ? 'Lau bụi tấm thẻ: chữ Hán nào có nghĩa này?' : 'Lau bụi tấm thẻ: từ này nghĩa là gì?',
+            de: kieu === 'nghia' ? q.hoi.vn : q.hoi.zh, deZh: kieu === 'chu', lua: q.lua, luaZh: kieu === 'nghia', dap: q.dap,
+            zh: v.zh, py: v.py || '', vn: v.vn || '', u: v.u || '', tag: kho ? 'Từ em hay sai' : 'Từ trong bài em đã học' }));
+        }
+      }
+      // it tu bai hoc -> lau them the tu vung Tet
+      const tuDa = {}; ds.forEach((q) => { tuDa[q.zh] = 1; });
+      tron(TU.filter((v) => !tuDa[v.zh])).slice(0, so - ds.length).forEach((v, i) => {
+        const nghia = (ds.length + i) % 2 === 0;
+        const l = nghia ? luaTu(v, TU, 4, (y) => y.zh) : luaTu(v, TU, 4, (y) => y.vn);
+        ds.push(cauChon({ lenh: nghia ? 'Lau bụi tấm thẻ: chữ Hán nào có nghĩa này?' : 'Lau bụi tấm thẻ: từ này nghĩa là gì?',
+          de: nghia ? v.vn : v.zh, deZh: !nghia, lua: l.lua, luaZh: nghia, dap: l.dap, zh: v.zh, py: v.py, vn: v.vn, u: bai(bo, v.zh), tag: 'Từ vựng Tết',
+          y: v.vd ? v.vd.zh + ' ' + v.vd.py + ' — ' + v.vd.vn : '' }));
+      });
+      return ds.slice(0, so);
+    }
+    if (k === 'nianhuo' || k === 'laba') {
+      const kho = k === 'nianhuo' ? HANG : LABA;
+      return tron(kho).slice(0, so).map((v) => {
+        const l = luaTu(v, kho, 4, (y) => y.zh);
+        return cauChon({ lenh: k === 'nianhuo' ? '🛒 Mẹ dặn mua món này — sạp nào bán?' : '🥣 Bỏ vào nồi cháo: nguyên liệu nào đây?',
+          de: v.vn, h: v.h || '', lua: l.lua, dap: l.dap, zh: v.zh, py: v.py, vn: v.vn, y: v.y || '', u: bai(bo, v.zh) });
+      });
+    }
+    if (k === 'chunlian') {
+      return tron(HENGPI).slice(0, so).map((v) => {
+        let lua = tron([...v.zh]);
+        for (let i = 0; i < 5 && lua.join('') === v.zh; i++) lua = tron([...v.zh]);
+        return { loai: 'xep', lenh: '✍️ Xếp 4 chữ thành dải ngang 横批 có nghĩa:', de: v.vn, deZh: false, lua, luaZh: true, dap: v.zh,
+          zh: v.zh, py: v.py, vn: v.vn, y: '', u: bai(bo, v.zh) };
+      });
+    }
+    if (k === 'songzao') {
+      return tron(TAO).slice(0, so).map((v) => {
+        const l = luaTu(v, TAO, 4, (y) => y.vn);
+        return cauChon({ lenh: '🐟 Chữ trên lưng cá chép nghĩa là gì?', de: v.zh, deZh: true, lua: l.lua, luaZh: false, dap: l.dap,
+          zh: v.zh, py: v.py, vn: v.vn, y: v.y || '', u: bai(bo, v.zh), ca: 1 });
+      });
+    }
+    // hongbao: moi loi chuc 1 tinh huong (khong lap dap an)
+    const nhom = {};
+    TINH_HUONG.forEach((th, i) => { (nhom[th.dap] = nhom[th.dap] || []).push(i); });
+    return tron(Object.keys(nhom)).slice(0, so).map((dk) => {
+      const i = tron(nhom[dk])[0], keys = cauLx(i), ch = CHUC[dk];
+      return cauChon({ lenh: '🧧 Em chúc câu nào cho hợp?', de: TINH_HUONG[i].vn, lua: keys.map((kk) => CHUC[kk].zh),
+        dap: keys.indexOf(dk), zh: ch.zh.replace(/！$/, ''), py: ch.py, vn: ch.vn, y: '' });
+    });
+  }
+  // gui cho em: khong co dap an / pinyin
+  const cbGui = (q) => ({ loai: q.loai, lenh: q.lenh, de: q.de, deZh: !!q.deZh, h: q.h || '', lua: q.lua, luaZh: !!q.luaZh, tag: q.tag || '', ca: q.ca ? 1 : 0 });
+
+  app.post('/api/farm/tet/cb/bat', d.requireAuth, d.asyncRoute(async (req, res) => {
+    const me = req.user.id, k = String((req.body && req.body.k) || '');
+    await h.traLoi(res, (async () => {
+      const x = mua(), c = CB_MAP[k];
+      if (!c) throw loi('Không có việc chuẩn bị Tết này.');
+      let bo = null;
+      try { bo = await h.tuHocCua(req.user); } catch (e) { bo = null; }
+      return h.lanLuot(me, async () => {
+        const f = await h.doc(me), t = tetCua(f, x.m.nam), cb = cbCua(t), tr = cbTrang(x, cb, k);
+        if (tr === 'xong') throw loi('Em đã làm xong việc này rồi — giỏi quá!');
+        if (tr === 'khoa') throw loi('Việc này mở từ ngày ' + +x.m.cbTu[k].slice(8) + '/' + +x.m.cbTu[k].slice(5, 7) + ' — em quay lại nhé!');
+        if (tr === 'het') throw loi('Đã qua đêm giao thừa — việc chuẩn bị Tết đã khép lại. Hẹn em Tết năm sau!');
+        const r = cb.q;
+        if (r && r.k === k && Date.now() - r.bd < HAN_CAU && r.tl.length < r.ds.length) {
+          return { ok: true, k, da: r.tl.length, so: r.ds.length, can: cbCan(r.ds.length), ds: r.ds.map(cbGui), tiep: true };
+        }
+        const lan = cbLanCua(cb, x.n);
+        if ((lan.n[k] || 0) >= CB_LAN) throw loi('Hôm nay em đã thử việc này ' + CB_LAN + ' lần rồi — mai thử tiếp nhé!');
+        const ds = taoViec(k, bo);
+        if (ds.length < 3) throw loi('Chưa đủ câu cho việc này — em thử lại sau nhé.');
+        lan.n[k] = (lan.n[k] || 0) + 1;
+        cb.lan = lan;
+        cb.q = { k, ds, tl: [], bd: Date.now() };
+        await h.ghi(me, f);
+        return { ok: true, k, da: 0, so: ds.length, can: cbCan(ds.length), ds: ds.map(cbGui) };
+      });
+    })());
+  }));
+  app.post('/api/farm/tet/cb/tl', d.requireAuth, d.asyncRoute(async (req, res) => {
+    const me = req.user.id, b = req.body || {};
+    await h.traLoi(res, h.lanLuot(me, async () => {
+      const x = mua();
+      const f = await h.doc(me), t = tetCua(f, x.m.nam), cb = cbCua(t), r = cb.q;
+      if (!r || Date.now() - r.bd > HAN_CAU) { delete cb.q; await h.ghi(me, f); throw loi('Lượt này đã hết hạn — bấm bắt đầu lại nhé.'); }
+      const q = r.ds[r.tl.length];
+      if (!q) throw loi('Lượt này đã xong.');
+      let dung;
+      if (q.loai === 'xep') {
+        const a = Array.isArray(b.xep) ? b.xep.map((v) => Math.floor(Number(v))) : [];
+        const hopLe = a.length === q.lua.length && new Set(a).size === a.length && a.every((v) => v >= 0 && v < q.lua.length);
+        if (!hopLe) throw loi('Em xếp đủ ' + q.lua.length + ' chữ rồi bấm Kiểm tra nhé.');
+        dung = a.map((v) => q.lua[v]).join('') === q.dap;
+      } else {
+        const i = Math.floor(Number(b.i));
+        if (!(i >= 0 && i < q.lua.length)) throw loi('Chọn một đáp án nhé.');
+        dung = i === q.dap;
+      }
+      r.tl.push(dung);
+      if (q.u) h.ghiOn(f, q.zh, dung); // tu trong bai em da hoc -> on cach quang cua nong trai
+      const kq = { ok: true, dung, dap: q.dap, zh: q.zh, py: q.py, vn: q.vn, y: q.y || '', u: q.u || '' };
+      if (r.tl.length < r.ds.length) { await h.ghi(me, f); return kq; }
+      delete cb.q;
+      const c = CB_MAP[r.k], n = r.tl.filter(Boolean).length, can = cbCan(r.ds.length), dat = n >= can;
+      kq.ket = { k: r.k, dung: n, so: r.ds.length, can, dat };
+      if (dat && !cb.x[r.k]) {
+        cb.x[r.k] = { d: x.n, dung: n };
+        f.xu += c.xu; f.xp += c.xp;
+        kq.ket.qua = { xu: c.xu, xp: c.xp };
+        if (!cb.tt && CB.every((z) => cb.x[z.k])) {
+          cb.tt = 1;
+          f.tui = f.tui || {};
+          f.tui[CB_QUA] = (f.tui[CB_QUA] || 0) + 1;
+          kq.ket.qua.tt = CB_QUA;
+        }
+      }
+      kq.ket.xong = CB.filter((z) => cb.x[z.k]).length;
+      kq.ket.lan = cbLanCua(cb, x.n).n[r.k] || 0;
+      await h.ghi(me, f);
+      kq.st = await h.trangThai(me, f);
+      return kq;
+    }));
+  }));
 
   app.get('/api/farm/tet', d.requireAuth, d.asyncRoute(async (req, res) => {
     const f = await h.doc(req.user.id);
@@ -596,4 +862,4 @@ function gan(app, d, h) {
   }
 }
 
-module.exports = { gan, trongMua, muaCua, tetBan, giaiDoan, TET_BANG, TT_TET, MON, CHUC, TINH_HUONG, TU, DO, CAT, _thu: { datGio, gio, ngayVn, cong, hieu } };
+module.exports = { gan, trongMua, muaCua, tetBan, giaiDoan, TET_BANG, TT_TET, MON, CHUC, TINH_HUONG, TU, DO, CAT, CB, HANG, LABA, HENGPI, TAO, _thu: { datGio, gio, ngayVn, cong, hieu } };

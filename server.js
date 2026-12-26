@@ -2344,6 +2344,59 @@ app.get('/api/tu-cap', (req, res) => {
   if (req.headers['if-none-match'] === d.etag) return res.status(304).end();
   res.type('application/json').send(d.body);
 });
+// Tu muon lam dap an nhieu cho bai it tu (public/js/nhieu-muon.js): ?u=/lessons/a.html,/lessons/b.html (cac bai dang choi).
+// Chi lay bai CUNG CAP (khong bao gio cap khac): bai truoc gan nhat truoc; bai dau cap chua du tu moi lay bai sau gan nhat.
+// Bo tu trung voi tu cua cac bai dang choi. py chi de may tranh 2 tu dong am o dang nghe (tro choi khong hien pinyin).
+const TU_MUON_TOI_DA = 60, TU_MUON_DU_TRUOC = 24;
+const tuMuonCache = new Map();
+function tuMuonCua(urls) {
+  const dau = MUC_LUC_BAI.theoUrl[urls[0]];
+  const cung = Array.from(new Set(urls.filter((u) => MUC_LUC_BAI.theoUrl[u] && MUC_LUC_BAI.theoUrl[u].lv === dau.lv))).sort();
+  const key = cung.join(',');
+  if (tuMuonCache.has(key)) return tuMuonCache.get(key);
+  const dsBai = MUC_LUC_BAI.theoCap[dau.lv] || [];
+  const chon = new Set(cung.map((u) => MUC_LUC_BAI.theoUrl[u].i));
+  const cuoi = Math.max(...chon);
+  const co = new Set();
+  cung.forEach((u) => tuVungBai(u).forEach((v) => co.add(v.zh.trim())));
+  // bai truoc mot bai dang choi: xep theo khoang cach toi bai dang choi gan nhat phia sau no; bai sau bai cuoi: xep sau cung
+  const truoc = [], sau = [];
+  dsBai.forEach((x) => {
+    if (chon.has(x.i)) return;
+    if (x.i < cuoi) {
+      let k = Infinity;
+      chon.forEach((c) => { if (c > x.i) k = Math.min(k, c - x.i); });
+      truoc.push({ x, k });
+    } else sau.push({ x, k: x.i - cuoi });
+  });
+  truoc.sort((a, b) => a.k - b.k);
+  sau.sort((a, b) => a.k - b.k);
+  const ra = [];
+  function lay(ds, toiDa) {
+    for (const { x } of ds) {
+      if (ra.length >= toiDa) return;
+      for (const v of tuVungBai(x.url)) {
+        const zh = v.zh.trim(), vn = v.vn.trim();
+        if (ra.length >= toiDa) return;
+        if (!zh || !vn || zh.length > 8 || vn.length > 60 || co.has(zh)) continue;
+        co.add(zh);
+        ra.push({ zh, vn, pos: v.pos || '', py: v.py || '' });
+      }
+    }
+  }
+  lay(truoc, TU_MUON_TOI_DA);
+  if (ra.length < TU_MUON_DU_TRUOC) lay(sau, TU_MUON_DU_TRUOC);
+  const body = JSON.stringify({ cap: dau.lv, tu: ra });
+  if (tuMuonCache.size > 500) tuMuonCache.clear();
+  tuMuonCache.set(key, body);
+  return body;
+}
+app.get('/api/tu-muon', (req, res) => {
+  const urls = String(req.query.u || '').split(',').map((s) => s.trim()).filter((u) => MUC_LUC_BAI.theoUrl[u]).slice(0, 40);
+  res.set('Cache-Control', 'public, max-age=3600');
+  if (!urls.length) return res.type('application/json').send('{"cap":"","tu":[]}');
+  res.type('application/json').send(tuMuonCua(urls));
+});
 // Doc san tu vung cac bai sau khi khoi dong, tung bai mot (nhuong vong lap su kien) — lan goi /api/tu-cap dau tien khong bi dung may
 setTimeout(() => {
   const urls = [];

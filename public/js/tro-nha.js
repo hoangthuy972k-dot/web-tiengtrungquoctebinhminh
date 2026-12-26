@@ -99,7 +99,21 @@
     if (za.length === zb.length) d += 2;
     var wa = tuNghia(a.vn), wb = tuNghia(b.vn);
     if (wa.some(function (w) { return wb.indexOf(w) !== -1; })) d += 2;
+    if (NM() && NM().cungLoai(a, b)) d += 1.5; // cung tu loai: khong de so lan giua danh tu
+    if (b._muon) d -= 1;                        // tu muon (bai khac cung cap) chi bu khi tu cua bai khong du
     return d + Math.random() * 2.5;
+  }
+  /* Dap an nhieu muon cho bai it tu (nhieu-muon.js): game-hub truyen o.muon = tu cua bai cung cap gan nhat.
+     Tu muon chi la chuoi lua chon trong q.lua — q.tu luon la tu cua bai, nen lich on / Tu kho / tu sai khong nhan tu muon. */
+  function NM() { return window.NhieuMuon || null; }
+  var muonVan = null;
+  function datMuon(ds, vocab) {
+    var co = {};
+    (vocab || []).forEach(function (v) { co[v.zh] = 1; });
+    muonVan = (Array.isArray(ds) ? ds : []).filter(function (v) { return v && v.zh && v.vn && !co[v.zh]; }).map(function (v) {
+      return { zh: v.zh, vn: v.vn, pos: v.pos || '', pyGoc: v.pyGoc || v.py || '', py: '', em: '', hinh: '', ex_zh: '', ex_vn: '', _muon: 1, _gan: v._gan || 0 };
+    });
+    if (!muonVan.length) muonVan = null;
   }
   function nhieu(vocab, tu, n) {
     return vocab.filter(function (v) { return v.zh !== tu.zh && v.vn !== tu.vn; })
@@ -149,19 +163,32 @@
     return esc(p[0]) + '<b class="tn-trong" data-tn-dap="' + esc(tu.zh) + '">＿＿</b>' + esc(p[1]);
   }
   // Tu nhieu hop voi tung dang, de chi co 1 dap an dung
+  function hopDang(v, tu, kieu) {
+    if (v.zh === tu.zh || v.vn === tu.vn) return false;
+    if (NM() && NM().trungNghia(v, tu)) return false; // 他 «anh ấy, bạn ấy» / 她 «cô ấy, bạn ấy»: ca hai deu dung
+    if (kieu === 'nghe') return !cungAm(v, tu);
+    if (kieu === 'cau') return tu.ex_zh.indexOf(v.zh) < 0 && tu.zh.indexOf(v.zh) < 0 && v.zh.indexOf(tu.zh) < 0 && !chungNghia(v, tu);
+    if (kieu === 'tranh') return !chungNghia(v, tu) && (!v.em || v.em !== tu.em);
+    return true;
+  }
   function khoHop(vocab, tu, kieu) {
-    return vocab.filter(function (v) {
-      if (v.zh === tu.zh || v.vn === tu.vn) return false;
-      if (kieu === 'nghe') return !cungAm(v, tu);
-      if (kieu === 'cau') return tu.ex_zh.indexOf(v.zh) < 0 && tu.zh.indexOf(v.zh) < 0 && v.zh.indexOf(tu.zh) < 0 && !chungNghia(v, tu);
-      if (kieu === 'tranh') return !chungNghia(v, tu) && (!v.em || v.em !== tu.em);
-      return true;
-    });
+    return vocab.filter(function (v) { return hopDang(v, tu, kieu); });
+  }
+  // Cho tro tu chon dap an nhieu bang T.nhieu (tro-nha-tet.js): tu muon them vao ds (khong dong am voi dap an)
+  function buMuon(tu, ds, loc) {
+    if (!muonVan || !NM() || !tu || !tu.zh) return [];
+    return NM().bu(tu, ds || [], muonVan, { loc: function (v) { return !cungAm(v, tu) && (!loc || loc(v)); } });
+  }
+  // Ung vien sai: tu cua bai; bai it tu thi bu them tu muon (cung loai, do dai gan bang) cho du lua chon va khong lap mot bo
+  function khoDu(vocab, tu, kieu) {
+    var ds = khoHop(vocab, tu, kieu);
+    if (!muonVan || !NM()) return ds;
+    return ds.concat(NM().bu(tu, ds, muonVan, { loc: function (v) { return hopDang(v, tu, kieu); } }));
   }
   var kieuTruoc = '';
   function chonKieu(vocab, tu, soLua, dai) {
     var ung = ['zh', 'zh', 'vn', 'vn'];
-    function du(k) { return khoHop(vocab, tu, k).length >= soLua - 1; }
+    function du(k) { return khoDu(vocab, tu, k).length >= soLua - 1; }
     if (coNghe() && du('nghe')) ung.push('nghe', 'nghe');
     if (cauKhoet(tu, dai) && du('cau')) ung.push('cau', 'cau');
     if (tu.hinh && /^Danh từ/.test(tu.pos || '') && du('tranh')) ung.push('tranh', 'tranh');
@@ -169,11 +196,11 @@
     return khac[Math.floor(Math.random() * khac.length)];
   }
   function cauHoi(vocab, tu, kieu, soLua, dai) {
-    soLua = Math.min(soLua || 4, vocab.length);
+    soLua = Math.min(soLua || 4, vocab.length + (muonVan ? muonVan.length : 0));
     kieu = kieu || chonKieu(vocab, tu, soLua, dai || 22);
     kieuTruoc = kieu;
     var laZh = kieu === 'nghe' ? Math.random() < 0.5 : kieu !== 'zh';   // lua chon la chu Han?
-    var khac = tron(nhieu(khoHop(vocab, tu, kieu), tu, soLua - 1));
+    var khac = tron(nhieu(khoDu(vocab, tu, kieu), tu, soLua - 1));
     var lua = tron([tu].concat(khac));
     var hoiZh = '<span class="tn-hoi-zh">' + esc(tu.zh) + '</span>', hoiVn = '<span class="tn-hoi-vn">' + esc(tu.vn) + '</span>'; /* tro choi khong hien pinyin (co giao 2026-12-01) */
     return {
@@ -487,7 +514,7 @@
     keuSai: function (tu) { keuSai(); ghiSao(false); ghiTu(tu, false); demChuoi(false); }, xepTu: xepTu, ghiTu: ghiTu, keuThang: keuThang, rung: rung,
     deHon: deHon,
     itChuyenDong: itChuyenDong,
-    cauHoi: cauHoi, boCau: boCau, coNghe: coNghe, deNghe: deNghe, cungAm: cungAm, nhieu: nhieu, oDapAn: oDapAn, khung: khung, demNguoc: demNguoc, ketQua: ketQua, manMoi: manMoi,
+    cauHoi: cauHoi, boCau: boCau, buMuon: buMuon, coNghe: coNghe, deNghe: deNghe, cungAm: cungAm, nhieu: nhieu, oDapAn: oDapAn, khung: khung, demNguoc: demNguoc, ketQua: ketQua, manMoi: manMoi,
     docKyLuc: docKyLuc, kyLuc: kyLuc, ghiNgayHoc: ghiNgayHoc, SO_CAU_NGAY_HOC: SO_CAU_NGAY_HOC,
     // g.dau: dua len dau danh sach (vd tro theo mua — Giao qua Noel)
     dangKy: function (g) { if (!KHO[g.key]) { if (g.dau) THU_TU.unshift(g.key); else THU_TU.push(g.key); } KHO[g.key] = g; }
@@ -525,6 +552,7 @@
       boDang = null;
       chuoiSai = 0;
       tuVan = o.vocab; // man ket qua: nut "On ngay cac tu sai" lay dap an nhieu tu day
+      datMuon(o.muon, o.vocab); // bai it tu: dap an nhieu muon tu bai cung cap (chi lam lua chon sai)
       nhac();
       return g.mo(hop, o);
     }

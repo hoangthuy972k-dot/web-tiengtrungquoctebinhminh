@@ -157,3 +157,34 @@
 @media (min-width: 1024px) {
   #home.co-dt .home-today > #ohnCard { grid-column: 1 / -1; grid-row: auto; }
 }
+
+/* ---------- mùa Tết (dau-trang.js · laMuaTet): trời, đồi, đèn đổi tông Tết; lớp vẽ .dt-tet-ve chồng lên cảnh ---------- */
+.home-head.dt-tet { --dt-tren: #ffd9b8; --dt-duoi: #fff1cf; }
+.home-head.dt-tet.dt-chieu { --dt-tren: #ffc9a3; --dt-duoi: #ffeccb; }
+.home-head.dt-tet.dt-toi { --dt-chu: #fff8ec; --dt-tren: #4a1028; --dt-duoi: #8f2436; }
+.dt-tet .dt-nui-xa { fill: #f3c48f; }
+.dt-tet .dt-nui-gan { fill: #e9a86e; }
+.dt-tet .dt-duong { fill: #f6dcae; }
+.dt-tet.dt-toi .dt-nui-xa { fill: #6e1a33; }
+.dt-tet.dt-toi .dt-nui-gan { fill: #57132a; }
+.dt-tet.dt-toi .dt-duong { fill: #a5524a; }
+.dt-tet.dt-toi .dt-may { opacity: .08; }
+.dt-tet-ve { pointer-events: none; }
+.dt-phao-khu { display: none; }
+.dt-tet.dt-toi .dt-phao-khu { display: block; }
+.dt-phao { fill: none; opacity: 0; animation: dt-no 4.2s ease-out infinite; animation-delay: var(--tre, 0s); }
+@keyframes dt-no { 0% { opacity: 0; transform: scale(.2); } 12% { opacity: 1; } 45% { opacity: .85; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.12); } }
+/* đèn dây 7 ngày: ngày chưa học là đèn lồng đỏ nhạt (không còn màu kem) */
+.dt-tet .dt-than { fill: #f6c3b4; }
+.dt-tet .dt-gan { stroke: #e39a86; }
+.dt-tet .dt-den.is-nghi .dt-than { fill: #f1d6cf; }
+.dt-tet .dt-den.is-nghi .dt-gan { stroke: #d9aaa0; }
+.dt-tet .dt-den.is-xong .dt-than { fill: #e2452f; }
+.dt-tet .dt-den.is-xong .dt-gan { stroke: #ffc83d; }
+.dt-tet .dt-soi path { stroke: #b92f22; }
+.dt-tet.dt-toi .dt-soi path { stroke: #ffc83d; }
+.dt-tet .dt-den.is-nay i { background: #ffc83d; color: #4a1028; }
+/* nút học: viền vàng cho nổi trên nền đỏ ban đêm */
+.dt-tet.dt-toi .dt-viec { background: #c8372d; border-color: #2b1d3a; box-shadow: 0 5px 0 #2b1d3a, 0 0 0 3px #ffc83d inset; }
+.dt-tet .dt-bang { border-color: #2b1d3a; background: #fff6e0; }
+@media (prefers-reduced-motion: reduce) { .dt-phao { animation: none; opacity: .7; } }

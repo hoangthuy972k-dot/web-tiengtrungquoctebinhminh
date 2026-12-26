@@ -31,6 +31,51 @@
     '<g class="dt-nha-trai">' + nha(392, 168, .58, '#f4d9b8', '#8a5a9a') + nha(308, 162, .66, '#fff3dc', '#3f7f78') + '</g>' + nha(622, 176, .58, '#fbe6c8', '#c8553a') +
     '<path class="dt-duong" d="M0 226 Q200 216 400 224 T800 220 V260 H0Z" stroke="#2b1d3a" stroke-width="3"/></svg>';
 
+  /* ---------------- mùa Tết (2026-12-26, cô: "thay giao diện giống Tết") ----------------
+     Cùng mùa với thẻ "Mùa Tết trên Hi Hán" (tet-trang-chu.js): 26/12 năm trước → hết Rằm tháng Giêng.
+     Thêm một lớp vẽ tay chồng lên cảnh phố (cùng viewBox nên khớp vị trí nhà): cây mai, cây đào, đèn lồng + câu đối
+     trên nhà, pháo hồng trên đường, pháo hoa khi trời tối. Màu trời / đồi đổi sang tông Tết trong CSS (.dt-tet). */
+  var MUA_TET = [['2026-12-26', '2027-02-20'], ['2027-12-26', '2028-02-09'], ['2028-12-26', '2029-02-27'], ['2029-12-26', '2030-02-17']];
+  function laMuaTet() {
+    var h = new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10); // giờ Việt Nam
+    return MUA_TET.some(function (m) { return h >= m[0] && h <= m[1]; });
+  }
+  function hoa(x, y, r, mau) { // bông 5 cánh
+    var p = '';
+    for (var i = 0; i < 5; i++) {
+      var g = i * 72 * Math.PI / 180;
+      p += '<circle cx="' + (x + Math.sin(g) * r * .55).toFixed(1) + '" cy="' + (y - Math.cos(g) * r * .55).toFixed(1) + '" r="' + (r * .5).toFixed(1) + '" fill="' + mau + '"/>';
+    }
+    return p + '<circle cx="' + x + '" cy="' + y + '" r="' + (r * .28).toFixed(1) + '" fill="#c8372d"/>';
+  }
+  function cay(x, y, mau, ds) { // cành khẳng khiu + chùm hoa
+    var c = '<path d="M' + x + ' ' + y + 'q-2-22 4-40 M' + (x + 2) + ' ' + (y - 24) + 'q-14-8-20-22 M' + (x + 3) + ' ' + (y - 34) + 'q14-10 24-14 M' + (x + 4) + ' ' + (y - 40) + 'q-2-12 6-22" fill="none" stroke="#5b3a2a" stroke-width="3.2" stroke-linecap="round"/>' +
+      '<path d="M' + (x - 10) + ' ' + y + 'h22l-3 10h-16z" fill="#c8553a" stroke="#2b1d3a" stroke-width="2.5" stroke-linejoin="round"/>';
+    return c + ds.map(function (d) { return hoa(x + d[0], y + d[1], d[2] || 6, mau); }).join('');
+  }
+  function trangNha(x, y, r) { // đèn lồng hai góc mái + câu đối đỏ hai bên cửa + chữ 福 trên cửa
+    function denNho(dx) { return '<path d="M' + dx + ' 36v6" stroke="#2b1d3a" stroke-width="1.6"/><ellipse cx="' + dx + '" cy="48" rx="5.5" ry="6.5" fill="#e2452f" stroke="#2b1d3a" stroke-width="1.8"/><path d="M' + dx + ' 54.5v5" stroke="#ffc83d" stroke-width="1.8"/>'; }
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + r + ')">' + denNho(4) + denNho(92) +
+      '<rect x="45" y="58" width="5" height="30" fill="#d93a2b" stroke="#2b1d3a" stroke-width="1.4"/><rect x="74" y="58" width="5" height="30" fill="#d93a2b" stroke="#2b1d3a" stroke-width="1.4"/>' +
+      '<rect x="57" y="63" width="10" height="10" transform="rotate(45 62 68)" fill="#d93a2b" stroke="#2b1d3a" stroke-width="1.4"/>' +
+      '<text x="62" y="71.5" text-anchor="middle" font-size="8" font-weight="700" fill="#ffd56b" font-family="Noto Serif SC, serif">福</text></g>';
+  }
+  function phaoHoa(x, y, r, mau, tre) {
+    var t = '';
+    for (var i = 0; i < 10; i++) {
+      var g = i * 36 * Math.PI / 180;
+      t += '<path d="M' + (x + Math.cos(g) * r * .35).toFixed(1) + ' ' + (y + Math.sin(g) * r * .35).toFixed(1) + 'L' + (x + Math.cos(g) * r).toFixed(1) + ' ' + (y + Math.sin(g) * r).toFixed(1) + '"/>';
+    }
+    return '<g class="dt-phao" style="--tre:' + tre + 's;transform-origin:' + x + 'px ' + y + 'px" stroke="' + mau + '" stroke-width="2.6" stroke-linecap="round">' + t + '</g>';
+  }
+  var MAI = [[6, -46], [-14, -30, 5], [-18, -50, 5.5], [22, -38], [28, -50, 5], [10, -62, 5.5], [-4, -40, 4.5], [16, -26, 4.5]];
+  var TET = '<svg class="dt-canh dt-tet-ve" viewBox="0 0 800 260" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">' +
+    '<g class="dt-phao-khu">' + phaoHoa(560, 62, 26, '#ffd56b', 0) + phaoHoa(700, 44, 20, '#ff8a7a', 1.3) + phaoHoa(470, 34, 16, '#fff0b8', 2.4) + '</g>' +
+    '<g class="dt-nha-trai">' + trangNha(392, 168, .58) + trangNha(308, 162, .66) + '</g>' + trangNha(622, 176, .58) +
+    '<g transform="translate(548 230) scale(1.45) translate(-548 -230)">' + cay(548, 222, '#ffc21c', MAI) + '</g>' + '<g transform="translate(748 228) scale(1.45) translate(-748 -228)">' + cay(748, 220, '#f7a1b8', MAI.map(function (d) { return [d[0], d[1], (d[2] || 6) * 1.05]; })) + '</g>' +
+    '<g class="dt-xac-phao" fill="#d93a2b"><rect x="430" y="236" width="6" height="3" rx="1" transform="rotate(20 433 237)"/><rect x="470" y="240" width="6" height="3" rx="1" transform="rotate(-30 473 241)"/><rect x="590" y="238" width="6" height="3" rx="1"/><rect x="660" y="242" width="6" height="3" rx="1" transform="rotate(40 663 243)"/><rect x="710" y="236" width="6" height="3" rx="1" transform="rotate(-15 713 237)"/></g>' +
+    '</svg>';
+
   var TROI = '<svg class="dt-troi" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="23" stroke="#2b1d3a" stroke-width="3"/><g class="dt-ho"><circle cx="22" cy="24" r="4"/><circle cx="37" cy="36" r="5.5"/><circle cx="36" cy="18" r="2.5"/></g></svg>';
 
   function den() {
@@ -86,12 +131,13 @@
     if (khoa !== khoaCu || !head.querySelector('[data-dt]')) {
       khoaCu = khoa;
       Array.prototype.forEach.call(head.querySelectorAll('[data-dt]'), function (e) { e.remove(); });
-      head.className = 'home-head dt dt-' + buoi;
+      var tet = laMuaTet();
+      head.className = 'home-head dt dt-' + buoi + (tet ? ' dt-tet' : '');
       var c = cauDan(d), moiSang = false;
       if (d.hocHomNay) try { moiSang = localStorage.getItem(KHOA_SANG) !== d.homNay; localStorage.setItem(KHOA_SANG, d.homNay); } catch (e) { /* bỏ qua */ }
       var soSang = d.tuan.filter(function (x) { return x.tt === 'xong'; }).length;
       var gau = d.hocHomNay ? 'nhay' : d.gio >= 22 || d.gio < 5 ? 'ngu' : 'ngoi';
-      head.insertAdjacentHTML('afterbegin', '<div data-dt class="dt-nen">' + CANH + TROI + '</div>');
+      head.insertAdjacentHTML('afterbegin', '<div data-dt class="dt-nen">' + CANH + (tet ? TET : '') + TROI + '</div>');
       head.insertAdjacentHTML('beforeend',
         '<p data-dt class="dt-cau">' + c.t + '</p>' +
         htmlViec(d.viec) +

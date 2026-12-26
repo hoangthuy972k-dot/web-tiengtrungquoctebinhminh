@@ -2,9 +2,52 @@
    Mỗi truyện chỉ dùng từ đã học tới "bai" của "cap" (cộng dồn các cấp trước) + tên riêng (ten) + số đếm.
    Mỗi câu: w = các từ đã tách sẵn [chữ Hán, pinyin, nghĩa trong câu]; dấu câu = [dấu]; vn = bản dịch.
    Câu hỏi: hoi = [{ q, chon }] — ĐÁP ÁN + lời giải nằm ở máy chủ (DAP_AN trong truyen-doc.js), không ở đây.
+   Truyện theo mùa (🧧 Truyện Tết, 2026-12-26): tag ["tet"], mua = { nhan, tu, den } (YYYY-MM-DD giờ VN — chỉ trong khoảng này
+   mới hiện ở kệ đầu trang + đứng đầu cấp), tuTet = { chữ: [pinyin, nghĩa] } từ Tết ngoài cấp (giữ tối thiểu, kiem-truyen liệt kê).
    Sửa / thêm truyện xong chạy: node tools/kiem-truyen.js  (phải báo ✓ mới được đưa lên). */
 window.TRUYEN_DATA = {
   truyen: [
+    {
+      id: "h1-xuan-den", cap: "hsk1v3", bai: 13, chuDe: "Tết", hinh: "denlong",
+      tag: ["tet"], mua: { nhan: "🧧 Truyện Tết", tu: "2026-12-26", den: "2027-02-20" },
+      tieuDe: { zh: "春节来了", py: "Chūnjié lái le", vn: "Tết đến rồi",
+        w: [["春节","Chūnjié","Tết Nguyên đán (Tết âm lịch)"], ["来","lái","đến"], ["了","le","rồi"]] },
+      ten: {},
+      // Từ Tết ngoài cấp (bắt buộc cho chủ đề, giữ tối thiểu) — hiện ở ô "🧧 Từ Tết" cuối truyện
+      tuTet: {"春节":["Chūnjié","Tết Nguyên đán (Tết âm lịch)"],"新年":["xīnnián","năm mới (新年好！= Chúc mừng năm mới!)"]},
+      cau: [
+        { w: [["春节","Chūnjié","Tết Nguyên đán (Tết âm lịch)"], ["来","lái","đến"], ["了","le","rồi"], ["，"], ["我们","wǒmen","chúng tôi, chúng ta"], ["家","jiā","gia đình, nhà"], ["很","hěn","rất"], ["忙","máng","bận, bận rộn"], ["。"]],
+          vn: "Tết đến rồi, nhà mình bận lắm." },
+        { w: [["上午","shàngwǔ","buổi sáng"], ["，"], ["妈妈","māma","mẹ"], ["和","hé","và"], ["我","wǒ","tôi, mình"], ["去","qù","đi"], ["商店","shāngdiàn","cửa hàng"], ["买","mǎi","mua"], ["东西","dōngxi","đồ, đồ đạc"], ["。"]],
+          vn: "Buổi sáng, mẹ và mình đi cửa hàng mua đồ." },
+        { w: [["妈妈","māma","mẹ"], ["想","xiǎng","muốn"], ["买","mǎi","mua"], ["新","xīn","mới"], ["衣服","yīfu","quần áo"], ["，"], ["我","wǒ","tôi, mình"], ["想","xiǎng","muốn"], ["买","mǎi","mua"], ["水果","shuǐguǒ","hoa quả, trái cây"], ["。"]],
+          vn: "Mẹ muốn mua quần áo mới, mình muốn mua hoa quả." },
+        { w: [["妈妈","māma","mẹ"], ["问","wèn","hỏi"], ["："], ["“"], ["这","zhè","này, đây"], ["件","jiàn","chiếc, cái (dùng cho quần áo)"], ["衣服","yīfu","quần áo"], ["多少","duōshao","bao nhiêu"], ["钱","qián","tiền"], ["？"], ["”"]],
+          vn: "Mẹ hỏi: “Chiếc áo này bao nhiêu tiền?”" },
+        { w: [["服务员","fúwùyuán","nhân viên bán hàng"], ["说","shuō","nói"], ["："], ["“"], ["三百","sānbǎi","300"], ["块","kuài","đồng (đơn vị tiền tệ)"], ["。"], ["”"]],
+          vn: "Cô bán hàng nói: “Ba trăm đồng.”" },
+        { w: [["下午","xiàwǔ","buổi chiều"], ["，"], ["爸爸","bàba","bố, ba"], ["做","zuò","làm, nấu"], ["饺子","jiǎozi","sủi cảo"], ["，"], ["我","wǒ","tôi, mình"], ["也","yě","cũng"], ["做","zuò","làm"], ["了","le","(đã) — xong việc"], ["几","jǐ","mấy"], ["个","gè","(dùng chung cho nhiều danh từ)"], ["。"]],
+          vn: "Buổi chiều, bố làm sủi cảo, mình cũng làm mấy cái." },
+        { w: [["爸爸","bàba","bố, ba"], ["问","wèn","hỏi"], ["："], ["“"], ["你","nǐ","bạn, anh, chị, em"], ["做","zuò","làm"], ["的","de","của"], ["饺子","jiǎozi","sủi cảo"], ["好吃","hǎochī","ngon"], ["吗","ma","…phải không? (dùng ở cuối câu để hỏi)"], ["？"], ["”"]],
+          vn: "Bố hỏi: “Sủi cảo con làm có ngon không?”" },
+        { w: [["我","wǒ","tôi, mình"], ["说","shuō","nói"], ["："], ["“"], ["不","bú","không"], ["太","tài","quá, lắm"], ["好看","hǎokàn","đẹp"], ["，"], ["很","hěn","rất"], ["好吃","hǎochī","ngon"], ["！"], ["”"]],
+          vn: "Mình nói: “Không đẹp lắm, nhưng ngon lắm ạ!”" },
+        { w: [["晚上","wǎnshang","buổi tối"], ["，"], ["我们","wǒmen","chúng tôi, chúng ta"], ["一","yì","1"], ["家","jiā","gia đình, nhà"], ["人","rén","người"], ["在","zài","ở, tại"], ["家","jiā","nhà"], ["吃","chī","ăn"], ["饺子","jiǎozi","sủi cảo"], ["。"]],
+          vn: "Buổi tối, cả nhà mình ăn sủi cảo ở nhà." },
+        { w: [["我","wǒ","tôi, mình"], ["对","duì","với, đối với"], ["爸爸","bàba","bố, ba"], ["妈妈","māma","mẹ"], ["说","shuō","nói"], ["："], ["“"], ["新年","xīnnián","năm mới (新年好！= Chúc mừng năm mới!)"], ["好","hǎo","tốt (新年好 "], ["！"], ["”"]],
+          vn: "Mình nói với bố mẹ: “Chúc mừng năm mới!”" },
+        { w: [["爸爸","bàba","bố, ba"], ["妈妈","māma","mẹ"], ["也","yě","cũng"], ["说","shuō","nói"], ["："], ["“"], ["新年","xīnnián","năm mới (新年好！= Chúc mừng năm mới!)"], ["好","hǎo","tốt (新年好 "], ["！"], ["”"]],
+          vn: "Bố mẹ cũng nói: “Chúc mừng năm mới!”" },
+        { w: [["我","wǒ","tôi, mình"], ["喜欢","xǐhuan","thích"], ["春节","Chūnjié","Tết Nguyên đán (Tết âm lịch)"], ["，"], ["你","nǐ","bạn, anh, chị, em"], ["呢","ne","thì sao, còn … thì sao"], ["？"]],
+          vn: "Mình thích Tết, còn bạn thì sao?" },
+      ],
+      hoi: [
+        { q: "Buổi sáng, mình và mẹ đi đâu?", chon: ["Đi cửa hàng mua đồ","Đi bệnh viện","Đi học"] },
+        { q: "Chiếc áo mẹ hỏi giá bao nhiêu tiền?", chon: ["30 đồng","300 đồng","13 đồng"] },
+        { q: "Sủi cảo “mình” làm thế nào?", chon: ["Đẹp nhưng không ngon","Không đẹp lắm nhưng rất ngon","Không ngon cũng không đẹp"] },
+        { q: "Buổi tối, “mình” nói gì với bố mẹ?", chon: ["对不起！","新年好！","再见！"] },
+      ]
+    },
     {
       id: "h1-gia-dinh", cap: "hsk1v3", bai: 4, chuDe: "Gia đình", hinh: "nha",
       tieuDe: { zh: "我家有五口人", py: "Wǒ jiā yǒu wǔ kǒu rén", vn: "Nhà mình có năm người",
@@ -220,6 +263,47 @@ window.TRUYEN_DATA = {
       ]
     },
     {
+      id: "h2-giao-thua", cap: "hsk2v3", bai: 14, chuDe: "Tết", hinh: "baoli",
+      tag: ["tet"], mua: { nhan: "🧧 Truyện Tết", tu: "2026-12-26", den: "2027-02-20" },
+      tieuDe: { zh: "除夕的晚上", py: "Chúxī de wǎnshang", vn: "Buổi tối đêm giao thừa",
+        w: [["除夕","chúxī","đêm giao thừa (tối cuối cùng của năm âm lịch)"], ["的","de","của"], ["晚上","wǎnshang","buổi tối"]] },
+      ten: {"越南":["Yuènán","Việt Nam"],"王丽":["Wáng Lì","Vương Lệ (tên bạn nữ)"]},
+      // Từ Tết ngoài cấp (bắt buộc cho chủ đề, giữ tối thiểu) — hiện ở ô "🧧 Từ Tết" cuối truyện
+      tuTet: {"除夕":["chúxī","đêm giao thừa (tối cuối cùng của năm âm lịch)"],"年夜饭":["niányèfàn","bữa cơm tất niên (ăn tối đêm giao thừa)"],"红包":["hóngbāo","bao lì xì (phong bao đỏ có tiền)"],"春晚":["Chūnwǎn","Gala Xuân — chương trình văn nghệ đêm giao thừa trên ti vi Trung Quốc"],"放鞭炮":["fàng biānpào","đốt pháo (phong tục ở Trung Quốc; Việt Nam cấm đốt pháo)"]},
+      cau: [
+        { w: [["我","wǒ","tôi, mình"], ["是","shì","là"], ["越南","Yuènán","Việt Nam"], ["学生","xuésheng","học sinh, sinh viên"], ["，"], ["在","zài","ở, tại"], ["北京","Běijīng","Bắc Kinh"], ["学习","xuéxí","học, học tập"], ["汉语","Hànyǔ","tiếng Trung Quốc, tiếng Hán"], ["。"]],
+          vn: "Mình là sinh viên Việt Nam, đang học tiếng Trung ở Bắc Kinh." },
+        { w: [["今天","jīntiān","hôm nay"], ["是","shì","là"], ["除夕","chúxī","đêm giao thừa (tối cuối cùng của năm âm lịch)"], ["，"], ["我","wǒ","tôi, mình"], ["的","de","của"], ["朋友","péngyou","bạn, bạn bè"], ["王丽","Wáng Lì","Vương Lệ (tên bạn nữ)"], ["请","qǐng","mời, xin, hãy"], ["我","wǒ","tôi, mình"], ["去","qù","đi"], ["她","tā","cô ấy, chị ấy, bạn ấy"], ["家","jiā","nhà"], ["吃","chī","ăn"], ["年夜饭","niányèfàn","bữa cơm tất niên (ăn tối đêm giao thừa)"], ["。"]],
+          vn: "Hôm nay là đêm giao thừa, bạn mình là Vương Lệ mời mình đến nhà bạn ấy ăn cơm tất niên." },
+        { w: [["这","zhè","này, đây"], ["是","shì","là"], ["我","wǒ","tôi, mình"], ["第","dì","thứ (dùng biểu thị số thứ tự)"], ["一","yī","1"], ["次","cì","lần"], ["在","zài","ở, tại"], ["中国","Zhōngguó","Trung Quốc"], ["过年","guònián","đón Tết, ăn Tết"], ["，"], ["我","wǒ","tôi, mình"], ["还","hái","vẫn"], ["没","méi","không, chưa"], ["吃","chī","ăn"], ["过","guo","đã từng"], ["年夜饭","niányèfàn","bữa cơm tất niên (ăn tối đêm giao thừa)"], ["呢","ne","đâu (nhấn mạnh)"], ["！"]],
+          vn: "Đây là lần đầu mình đón Tết ở Trung Quốc, mình còn chưa từng ăn cơm tất niên bao giờ!" },
+        { w: [["年夜饭","niányèfàn","bữa cơm tất niên (ăn tối đêm giao thừa)"], ["的","de","của"], ["菜","cài","món ăn"], ["非常","fēicháng","rất, vô cùng, cực kỳ"], ["多","duō","nhiều"], ["，"], ["有","yǒu","có"], ["鱼","yú","cá"], ["，"], ["有","yǒu","có"], ["肉","ròu","thịt"], ["，"], ["还","hái","còn"], ["有","yǒu","có"], ["饺子","jiǎozi","sủi cảo"], ["。"]],
+          vn: "Bữa cơm tất niên rất nhiều món, có cá, có thịt, còn có cả sủi cảo." },
+        { w: [["王丽","Wáng Lì","Vương Lệ (tên bạn nữ)"], ["的","de","của"], ["妈妈","māma","mẹ"], ["做","zuò","nấu"], ["菜","cài","món ăn"], ["做","zuò","nấu"], ["得","de","trợ từ nối động từ/tính từ với bổ ngữ"], ["很","hěn","rất"], ["好","hǎo","giỏi, tốt"], ["，"], ["她","tā","cô ấy, chị ấy, bạn ấy"], ["做","zuò","làm"], ["的","de","của"], ["饺子","jiǎozi","sủi cảo"], ["比","bǐ","so với, hơn (dùng khi so sánh)"], ["饭店","fàndiàn","nhà hàng"], ["的","de","của"], ["还","hái","còn (… hơn)"], ["好吃","hǎochī","ngon"], ["！"]],
+          vn: "Mẹ Vương Lệ nấu ăn rất giỏi, sủi cảo bác làm còn ngon hơn cả ở nhà hàng!" },
+        { w: [["吃","chī","ăn"], ["完","wán","xong, hết"], ["饭","fàn","cơm"], ["，"], ["爷爷","yéye","ông nội"], ["奶奶","nǎinai","bà nội"], ["给","gěi","cho"], ["每","měi","mỗi, hàng (ngày, năm…)"], ["个","gè","(dùng chung cho nhiều danh từ)"], ["孩子","háizi","con, trẻ con"], ["一","yí","1"], ["个","gè","(dùng chung cho nhiều danh từ)"], ["红包","hóngbāo","bao lì xì (phong bao đỏ có tiền)"], ["，"], ["也","yě","cũng"], ["给","gěi","cho"], ["了","le","(đã)"], ["我","wǒ","tôi, mình"], ["一","yí","1"], ["个","gè","(dùng chung cho nhiều danh từ)"], ["。"]],
+          vn: "Ăn xong, ông bà cho mỗi đứa trẻ một bao lì xì, cũng cho mình một bao." },
+        { w: [["王丽","Wáng Lì","Vương Lệ (tên bạn nữ)"], ["说","shuō","nói"], ["："], ["“"], ["红包","hóngbāo","bao lì xì (phong bao đỏ có tiền)"], ["的","de","của"], ["意思","yìsi","ý, ý nghĩa"], ["是","shì","là"], ["希望","xīwàng","hy vọng, mong muốn"], ["你","nǐ","bạn, anh, chị, em"], ["新","xīn","mới"], ["的","de","của"], ["一","yì","1"], ["年","nián","năm"], ["身体","shēntǐ","cơ thể, sức khoẻ"], ["好","hǎo","tốt, khoẻ"], ["、"], ["学习","xuéxí","học, học tập"], ["好","hǎo","tốt, khoẻ"], ["。"], ["”"]],
+          vn: "Vương Lệ nói: “Lì xì có ý là mong bạn năm mới khoẻ mạnh, học giỏi.”" },
+        { w: [["八","bā","8"], ["点","diǎn","giờ"], ["，"], ["我们","wǒmen","chúng tôi, chúng ta"], ["一起","yìqǐ","cùng, cùng nhau"], ["看","kàn","xem, nhìn, đọc"], ["春晚","Chūnwǎn","Gala Xuân — chương trình văn nghệ đêm giao thừa trên ti vi Trung Quốc"], ["，"], ["真","zhēn","thật, thực sự"], ["有意思","yǒu yìsi","hay, thú vị"], ["！"]],
+          vn: "Tám giờ, cả nhà cùng xem Gala Xuân, hay thật!" },
+        { w: [["十二","shí’èr","12"], ["点","diǎn","giờ"], ["，"], ["王丽","Wáng Lì","Vương Lệ (tên bạn nữ)"], ["说","shuō","nói"], ["："], ["“"], ["在","zài","ở, tại"], ["中国","Zhōngguó","Trung Quốc"], ["，"], ["过年","guònián","đón Tết, ăn Tết"], ["有的","yǒude","có (người)"], ["人","rén","người"], ["会","huì","sẽ, hay"], ["放鞭炮","fàng biānpào","đốt pháo (phong tục ở Trung Quốc; Việt Nam cấm đốt pháo)"], ["。"], ["”"]],
+          vn: "Mười hai giờ, Vương Lệ nói: “Ở Trung Quốc, Tết đến có người đốt pháo.”" },
+        { w: [["我","wǒ","tôi, mình"], ["告诉","gàosu","nói cho biết, kể"], ["她","tā","cô ấy, chị ấy, bạn ấy"], ["："], ["“"], ["越南","Yuènán","Việt Nam"], ["不","bú","không"], ["让","ràng","cho phép"], ["放鞭炮","fàng biānpào","đốt pháo (phong tục ở Trung Quốc; Việt Nam cấm đốt pháo)"], ["。"], ["”"]],
+          vn: "Mình kể với bạn ấy: “Việt Nam không cho đốt pháo.”" },
+        { w: [["现在","xiànzài","bây giờ, hiện tại"], ["我","wǒ","tôi, mình"], ["要","yào","muốn, sẽ"], ["给","gěi","cho (ai)"], ["越南","Yuènán","Việt Nam"], ["的","de","của"], ["家人","jiārén","người nhà"], ["打电话","dǎ diànhuà","gọi điện thoại"], ["，"], ["说","shuō","nói"], ["“"], ["新年","xīnnián","năm mới"], ["快乐","kuàilè","vui vẻ"], ["”"], ["！"]],
+          vn: "Bây giờ mình sẽ gọi điện cho gia đình ở Việt Nam, chúc “Năm mới vui vẻ”!" },
+        { w: [["这","zhè","này, đây"], ["个","gè","(dùng chung cho nhiều danh từ)"], ["除夕","chúxī","đêm giao thừa (tối cuối cùng của năm âm lịch)"], ["，"], ["我","wǒ","tôi, mình"], ["过","guò","trải qua, đón (Tết)"], ["得","de","trợ từ nối động từ/tính từ với bổ ngữ"], ["很","hěn","rất"], ["快乐","kuàilè","vui vẻ"], ["！"]],
+          vn: "Đêm giao thừa năm nay mình đón thật vui!" },
+      ],
+      hoi: [
+        { q: "Đêm giao thừa, Vương Lệ mời “mình” làm gì?", chon: ["Đến nhà bạn ấy ăn cơm tất niên","Đi xem phim","Đi siêu thị mua đồ"] },
+        { q: "“Mình” thấy sủi cảo mẹ Vương Lệ làm thế nào?", chon: ["Không ngon bằng ở nhà hàng","Còn ngon hơn ở nhà hàng","Mặn quá"] },
+        { q: "Theo Vương Lệ, bao lì xì có ý nghĩa gì?", chon: ["Mong năm mới khoẻ mạnh, học giỏi","Tiền tiêu vặt cả năm","Phần thưởng thi đỗ"] },
+        { q: "Ở Việt Nam, Tết có được đốt pháo không?", chon: ["Được, đốt rất nhiều","Không, Việt Nam không cho đốt pháo","Chỉ trẻ con được đốt"] },
+      ]
+    },
+    {
       id: "h2-ban-moi", cap: "hsk2v3", bai: 3, chuDe: "Trường lớp", hinh: "truong",
       tieuDe: { zh: "新同学", py: "Xīn tóngxué", vn: "Bạn học mới",
         w: [["新","xīn","mới"], ["同学","tóngxué","bạn học"]] },
@@ -394,6 +478,52 @@ window.TRUYEN_DATA = {
         { q: "Ngày mùng một năm mới cả nhà đi đâu?", chon: ["Nhà bà nội","Siêu thị","Bắc Kinh"] },
         { q: "Ông bà cho mỗi đứa trẻ cái gì?", chon: ["Một quyển sách","Một cái bao đỏ có tiền mới (lì xì)","Bánh kem"] },
         { q: "Bà nội muốn sang năm làm gì?", chon: ["Đi du lịch","Được cháu dạy nói tiếng Trung","Học vẽ"] },
+      ]
+    },
+    {
+      id: "h3-hai-cai-tet", cap: "hsk3v3", bai: 14, chuDe: "Tết", hinh: "banhchung",
+      tag: ["tet"], mua: { nhan: "🧧 Truyện Tết", tu: "2026-12-26", den: "2027-02-20" },
+      tieuDe: { zh: "我的两个春节", py: "Wǒ de liǎng ge Chūnjié", vn: "Hai cái Tết của mình",
+        w: [["我","wǒ","tôi, mình"], ["的","de","của"], ["两","liǎng","2"], ["个","gè","(dùng chung cho nhiều danh từ)"], ["春节","Chūnjié","Tết Nguyên đán (Tết âm lịch)"]] },
+      ten: {"越南":["Yuènán","Việt Nam"],"阿兰":["Ā Lán","A Lan (tên bạn nữ)"],"上海":["Shànghǎi","Thượng Hải"],"小李":["Xiǎo Lǐ","Tiểu Lý (tên bạn nữ)"]},
+      // Từ Tết ngoài cấp (bắt buộc cho chủ đề, giữ tối thiểu) — hiện ở ô "🧧 Từ Tết" cuối truyện
+      tuTet: {"春节":["Chūnjié","Tết Nguyên đán (Tết âm lịch)"],"春联":["chūnlián","câu đối Tết (giấy đỏ dán hai bên cửa)"],"贴":["tiē","dán"],"粽子":["zòngzi","bánh ú / bánh tét của Trung Quốc — bánh chưng ở đây gọi là 越南的粽子"],"拜年":["bàinián","chúc Tết, đi chúc Tết"],"压岁钱":["yāsuìqián","tiền mừng tuổi, tiền lì xì"]},
+      cau: [
+        { w: [["我","wǒ","tôi, mình"], ["叫","jiào","gọi là, tên là"], ["阿兰","Ā Lán","A Lan (tên bạn nữ)"], ["，"], ["是","shì","là"], ["越南","Yuènán","Việt Nam"], ["人","rén","người"], ["，"], ["现在","xiànzài","bây giờ, hiện tại"], ["在","zài","ở, tại"], ["上海","Shànghǎi","Thượng Hải"], ["学习","xuéxí","học, học tập"], ["汉语","Hànyǔ","tiếng Trung Quốc, tiếng Hán"], ["。"]],
+          vn: "Mình tên là A Lan, người Việt Nam, hiện đang học tiếng Trung ở Thượng Hải." },
+        { w: [["今年","jīnnián","năm nay"], ["春节","Chūnjié","Tết Nguyên đán (Tết âm lịch)"], ["，"], ["中国","Zhōngguó","Trung Quốc"], ["同学","tóngxué","bạn học"], ["小李","Xiǎo Lǐ","Tiểu Lý (tên bạn nữ)"], ["请","qǐng","mời, xin, hãy"], ["我","wǒ","tôi, mình"], ["去","qù","đi"], ["她","tā","cô ấy, chị ấy, bạn ấy"], ["家","jiā","nhà"], ["过年","guònián","đón Tết, ăn Tết"], ["。"]],
+          vn: "Tết năm nay, bạn học người Trung Quốc là Tiểu Lý mời mình về nhà bạn ấy ăn Tết." },
+        { w: [["我","wǒ","tôi, mình"], ["发现","fāxiàn","phát hiện, nhận ra"], ["，"], ["中国","Zhōngguó","Trung Quốc"], ["的","de","của"], ["春节","Chūnjié","Tết Nguyên đán (Tết âm lịch)"], ["跟","gēn","với, cùng, và"], ["越南","Yuènán","Việt Nam"], ["的","de","của"], ["春节","Chūnjié","Tết Nguyên đán (Tết âm lịch)"], ["有","yǒu","có"], ["很","hěn","rất"], ["多","duō","nhiều"], ["一样","yíyàng","giống nhau, như nhau"], ["的","de","của"], ["地方","dìfang","chỗ, điểm"], ["，"], ["也","yě","cũng"], ["有","yǒu","có"], ["一些","yìxiē","một số, một vài"], ["不同","bù tóng","khác nhau, không giống nhau"], ["。"]],
+          vn: "Mình nhận ra Tết của Trung Quốc và Tết của Việt Nam có nhiều điểm giống nhau, cũng có vài điểm khác." },
+        { w: [["过年","guònián","đón Tết, ăn Tết"], ["以前","yǐqián","trước, trước đây"], ["，"], ["中国","Zhōngguó","Trung Quốc"], ["人","rén","người"], ["和","hé","và"], ["越南","Yuènán","Việt Nam"], ["人","rén","người"], ["都","dōu","đều"], ["会","huì","sẽ"], ["把","bǎ","đem, lấy (đưa tân ngữ của động từ lên trước động từ)"], ["房间","fángjiān","phòng, nhà cửa"], ["打扫","dǎsǎo","dọn dẹp, quét dọn"], ["干净","gānjìng","sạch, sạch sẽ"], ["。"]],
+          vn: "Trước Tết, người Trung Quốc và người Việt Nam đều dọn dẹp nhà cửa sạch sẽ." },
+        { w: [["小李","Xiǎo Lǐ","Tiểu Lý (tên bạn nữ)"], ["家","jiā","nhà"], ["把","bǎ","đem, lấy (đưa tân ngữ của động từ lên trước động từ)"], ["红色","hóngsè","màu đỏ"], ["的","de","của"], ["春联","chūnlián","câu đối Tết (giấy đỏ dán hai bên cửa)"], ["贴","tiē","dán"], ["在","zài","ở, tại"], ["门","mén","cửa"], ["上","shang","trên, phía trên (dùng sau danh từ để chỉ vị trí)"], ["，"], ["上面","shàngmiàn","phía trên, bên trên"], ["写","xiě","viết"], ["着","zhe","trợ từ chỉ sự duy trì của động tác/trạng thái"], ["新年","xīnnián","năm mới"], ["的","de","của"], ["希望","xīwàng","hy vọng, mong muốn"], ["。"]],
+          vn: "Nhà Tiểu Lý dán câu đối đỏ lên cửa, trên đó viết những mong ước cho năm mới." },
+        { w: [["春节","Chūnjié","Tết Nguyên đán (Tết âm lịch)"], ["前","qián","trước, phía trước"], ["一","yì","1"], ["天","tiān","ngày"], ["的","de","của"], ["晚上","wǎnshang","buổi tối"], ["，"], ["她","tā","cô ấy, chị ấy, bạn ấy"], ["一","yì","1"], ["家","jiā","gia đình, nhà"], ["人","rén","người"], ["一边","yìbiān","vừa (… vừa …)"], ["包","bāo","gói (sủi cảo)"], ["饺子","jiǎozi","sủi cảo"], ["，"], ["一边","yìbiān","vừa (… vừa …)"], ["看","kàn","xem, nhìn, đọc"], ["电视","diànshì","ti vi"], ["里","li","trong"], ["的","de","của"], ["新年","xīnnián","năm mới"], ["晚会","wǎnhuì","dạ hội, buổi liên hoan tối (biểu diễn, giao lưu)"], ["。"]],
+          vn: "Tối hôm trước Tết, cả nhà bạn ấy vừa gói sủi cảo, vừa xem chương trình đón năm mới trên ti vi." },
+        { w: [["越南","Yuènán","Việt Nam"], ["人","rén","người"], ["过年","guònián","đón Tết, ăn Tết"], ["一定","yídìng","nhất định, chắc chắn"], ["要","yào","phải"], ["吃","chī","ăn"], ["粽子","zòngzi","bánh ú / bánh tét của Trung Quốc — bánh chưng ở đây gọi là 越南的粽子"], ["，"], ["越南","Yuènán","Việt Nam"], ["的","de","của"], ["粽子","zòngzi","bánh ú / bánh tét của Trung Quốc — bánh chưng ở đây gọi là 越南的粽子"], ["比","bǐ","so với, hơn (dùng khi so sánh)"], ["中国","Zhōngguó","Trung Quốc"], ["的","de","của"], ["大","dà","to, lớn"], ["很","hěn","rất"], ["多","duō","nhiều"], ["。"]],
+          vn: "Người Việt ăn Tết nhất định phải ăn bánh chưng, bánh chưng của Việt Nam to hơn bánh ú Trung Quốc nhiều." },
+        { w: [["它","tā","nó"], ["外面","wàimiàn","bên ngoài"], ["是","shì","là"], ["绿色","lǜsè","màu xanh lá cây"], ["的","de","của"], ["叶子","yèzi","lá"], ["，"], ["里面","lǐmiàn","bên trong"], ["有","yǒu","có"], ["肉","ròu","thịt"], ["，"], ["非常","fēicháng","rất, vô cùng, cực kỳ"], ["好吃","hǎochī","ngon"], ["。"]],
+          vn: "Bên ngoài là lá màu xanh, bên trong có thịt, rất ngon." },
+        { w: [["春节","Chūnjié","Tết Nguyên đán (Tết âm lịch)"], ["的","de","của"], ["第","dì","thứ (dùng biểu thị số thứ tự)"], ["一","yī","1"], ["天","tiān","ngày"], ["，"], ["大家","dàjiā","mọi người"], ["穿","chuān","mặc"], ["新","xīn","mới"], ["衣服","yīfu","quần áo"], ["，"], ["去","qù","đi"], ["爷爷","yéye","ông nội"], ["奶奶","nǎinai","bà nội"], ["家","jiā","nhà"], ["和","hé","và"], ["朋友","péngyou","bạn, bạn bè"], ["家","jiā","nhà"], ["拜年","bàinián","chúc Tết, đi chúc Tết"], ["。"]],
+          vn: "Ngày mùng một Tết, mọi người mặc quần áo mới, đến nhà ông bà và nhà bạn bè chúc Tết." },
+        { w: [["小孩儿","xiǎoháir","đứa trẻ, trẻ con"], ["会","huì","sẽ"], ["收到","shōudào","nhận được"], ["压岁钱","yāsuìqián","tiền mừng tuổi, tiền lì xì"], ["，"], ["越南","Yuènán","Việt Nam"], ["也","yě","cũng"], ["有","yǒu","có"], ["这","zhè","này, đây"], ["个","gè","(dùng chung cho nhiều danh từ)"], ["习惯","xíguàn","thói quen; quen với"], ["，"], ["钱","qián","tiền"], ["放","fàng","đặt, để"], ["在","zài","ở, tại"], ["红色","hóngsè","màu đỏ"], ["的","de","của"], ["小","xiǎo","nhỏ, bé"], ["包","bāo","bao, túi"], ["里","li","trong"], ["。"]],
+          vn: "Trẻ con sẽ được nhận tiền mừng tuổi, Việt Nam cũng có thói quen này, tiền được bỏ trong bao nhỏ màu đỏ." },
+        { w: [["小李","Xiǎo Lǐ","Tiểu Lý (tên bạn nữ)"], ["笑","xiào","cười"], ["着","zhe","trợ từ chỉ sự duy trì của động tác/trạng thái"], ["说","shuō","nói"], ["："], ["“"], ["我","wǒ","tôi, mình"], ["小时候","xiǎoshíhou","lúc nhỏ, thời thơ ấu"], ["的","de","của"], ["压岁钱","yāsuìqián","tiền mừng tuổi, tiền lì xì"], ["总是","zǒngshì","luôn luôn, lúc nào cũng"], ["被","bèi","bị, được (dùng trong câu bị động)"], ["妈妈","māma","mẹ"], ["拿","ná","cầm, lấy"], ["走","zǒu","đi (mất)"], ["！"], ["”"]],
+          vn: "Tiểu Lý cười nói: “Hồi nhỏ tiền mừng tuổi của mình lúc nào cũng bị mẹ cầm đi mất!”" },
+        { w: [["我","wǒ","tôi, mình"], ["说","shuō","nói"], ["："], ["“"], ["我","wǒ","tôi, mình"], ["的","de","của"], ["也","yě","cũng"], ["被","bèi","bị, được (dùng trong câu bị động)"], ["妈妈","māma","mẹ"], ["‘"], ["借","jiè","mượn; cho mượn"], ["’"], ["走","zǒu","đi (mất)"], ["了","le","rồi"], ["！"], ["”"]],
+          vn: "Mình nói: “Tiền của mình cũng bị mẹ “mượn” mất rồi!”" },
+        { w: [["现在","xiànzài","bây giờ, hiện tại"], ["，"], ["越","yuè","càng (越来越 "], ["来","lái","(越来越 "], ["越","yuè","càng (越来越 "], ["多","duō","nhiều"], ["的","de","của"], ["年轻","niánqīng","trẻ"], ["人","rén","người"], ["用","yòng","dùng, sử dụng"], ["手机","shǒujī","điện thoại di động"], ["给","gěi","cho (ai)"], ["朋友","péngyou","bạn, bạn bè"], ["拜年","bàinián","chúc Tết, đi chúc Tết"], ["。"]],
+          vn: "Bây giờ, ngày càng nhiều người trẻ dùng điện thoại để chúc Tết bạn bè." },
+        { w: [["虽然","suīrán","mặc dù, tuy"], ["中国","Zhōngguó","Trung Quốc"], ["和","hé","và"], ["越南","Yuènán","Việt Nam"], ["过年","guònián","đón Tết, ăn Tết"], ["的","de","của"], ["方法","fāngfǎ","cách, phương pháp"], ["不","bú","không"], ["太","tài","quá, lắm"], ["一样","yíyàng","giống nhau, như nhau"], ["，"], ["但是","dànshì","nhưng"], ["大家","dàjiā","mọi người"], ["的","de","của"], ["希望","xīwàng","hy vọng, mong muốn"], ["都","dōu","đều"], ["一样","yíyàng","giống nhau, như nhau"], ["："], ["家人","jiārén","người nhà"], ["身体","shēntǐ","cơ thể, sức khoẻ"], ["健康","jiànkāng","khoẻ mạnh, lành mạnh"], ["，"], ["新年","xīnnián","năm mới"], ["快乐","kuàilè","vui vẻ"], ["！"]],
+          vn: "Tuy cách ăn Tết của Trung Quốc và Việt Nam không hoàn toàn giống nhau, nhưng mong ước của mọi người đều như nhau: người nhà khoẻ mạnh, năm mới vui vẻ!" },
+      ],
+      hoi: [
+        { q: "Trước Tết, người hai nước đều làm gì?", chon: ["Dọn dẹp nhà cửa sạch sẽ","Đi du lịch nước ngoài","Mua điện thoại mới"] },
+        { q: "Tối hôm trước Tết, nhà Tiểu Lý vừa gói sủi cảo vừa làm gì?", chon: ["Dán câu đối","Xem chương trình đón năm mới trên ti vi","Đi chúc Tết"] },
+        { q: "Bánh chưng của Việt Nam khác bánh ú (粽子) của Trung Quốc thế nào?", chon: ["To hơn nhiều","Nhỏ hơn","Không có lá bên ngoài"] },
+        { q: "Hồi nhỏ, tiền mừng tuổi của Tiểu Lý thường thế nào?", chon: ["Dùng để mua sách","Bị mẹ cầm đi mất","Bị mất ở trường"] },
+        { q: "Bây giờ ngày càng nhiều người trẻ chúc Tết bằng cách nào?", chon: ["Viết thư","Dùng điện thoại di động","Đến tận nhà"] },
       ]
     },
     {

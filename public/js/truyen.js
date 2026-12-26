@@ -5,7 +5,10 @@
    Sao: máy chủ trả về số sao em vừa đạt -> gửi POST /api/stars/game { n } (nguồn sao trò chơi có sẵn).
    Đọc theo cấp (2026-12-24, doc-cap.js): tốc độ 0,5–1,5×, pinyin Luôn hiện / Chỉ từ khó / Ẩn (từ khó = chưa thuộc
    trong Ôn tập hoặc là từ mới của bài truyện đi kèm — tải /js/<cấp>-bai-<bài>-data.js), chạm từ thì tô mọi lần
-   xuất hiện + Hán Việt + "+ Sổ từ", thẻ cuối truyện "gặp N từ mới · M từ đã biết". */
+   xuất hiện + Hán Việt + "+ Sổ từ", thẻ cuối truyện "gặp N từ mới · M từ đã biết".
+   Truyện theo mùa (2026-12-26, vd 🧧 Truyện Tết): truyện có mua = { nhan, tu, den } (YYYY-MM-DD, giờ VN) — trong khoảng đó
+   hiện ở kệ đầu trang (#trMua) + đứng đầu danh sách cấp của nó, có nhãn. tuTet = từ Tết ngoài cấp (ô "🧧 Từ Tết" cuối truyện,
+   tô đỏ nhạt trong câu, tính là "từ khó" để pinyin "Chỉ từ khó" vẫn hiện). Số câu hỏi 3–6: đạt = 2/3 số câu (làm tròn lên). */
 (function () {
   'use strict';
 
@@ -86,6 +89,26 @@
     danhDauCau(-1);
   }
   function chuCau(c) { return c.w.map(function (t) { return t[0]; }).join(''); }
+  function canDung(n) { return Math.max(1, Math.ceil(n * 2 / 3)); }
+  function soHoi(t) { return (t && t.hoi && t.hoi.length) || 3; }
+
+  /* ---------------- truyện theo mùa (🧧 Truyện Tết) ---------------- */
+  function homNayVn() { return new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10); }
+  function trongMua(t) { var m = t && t.mua; if (!m) return false; var h = homNayVn(); return m.tu <= h && h <= m.den; }
+  function veMua() {
+    var hop = $('trMua');
+    if (!hop) return;
+    var ds = DATA.filter(trongMua).sort(function (a, b) {
+      return CAP.map(function (c) { return c.id; }).indexOf(a.cap) - CAP.map(function (c) { return c.id; }).indexOf(b.cap);
+    });
+    if (!ds.length) { hop.hidden = true; return; }
+    hop.hidden = false;
+    var m = ds[0].mua, den = m.den.split('-');
+    $('trMuaTen').innerHTML = esc(m.nhan) + ' <span lang="zh" class="tr-zh-nho">春节故事</span>';
+    $('trMuaMo').textContent = ds.length + ' truyện đón Tết cho ' + ds.map(function (t) { return TEN_CAP[t.cap].replace(' (3.0)', ''); }).join(', ') +
+      ' — đọc tới rằm tháng Giêng (' + Number(den[2]) + '/' + Number(den[1]) + ').';
+    $('trMuaDs').innerHTML = ds.map(function (t) { return theHtml(t, true); }).join('');
+  }
 
   /* ---------------- truyện dài kỳ ---------------- */
   var kyBo = [];          // /api/truyen/ky -> bo
@@ -180,26 +203,34 @@
     $('trLuoi').setAttribute('aria-labelledby', 'tab-' + capChon);
   }
   function veLuoi() {
-    var ds = DATA.filter(function (t) { return t.cap === capChon; }).sort(function (a, b) { return a.bai - b.bai; });
+    // truyen dang trong mua (🧧 Truyen Tet) dung dau danh sach cap, sau do theo bai
+    var ds = DATA.filter(function (t) { return t.cap === capChon; }).sort(function (a, b) { return (trongMua(b) ? 1 : 0) - (trongMua(a) ? 1 : 0) || a.bai - b.bai; });
+    veMua();
     if (!ds.length) { $('trLuoi').innerHTML = '<p class="tr-cho">Cấp này chưa có truyện.</p>'; return; }
-    $('trLuoi').innerHTML = ds.map(function (t) {
-      var tt = trangThai[t.id] || { khoa: t.cap !== 'hsk1v3' };
-      var meta = '<span class="tr-nhan">Sau Bài ' + t.bai + '</span><span>' + t.cau.length + ' câu</span><span>' + esc(t.chuDe) + '</span>';
-      var trai = tt.khoa
-        ? '<span class="tr-tt is-khoa"><span aria-hidden="true">🔒</span> ' + esc(tt.lyDo || 'Chưa mở') + '</span>'
-        : tt.daDoc
-          ? '<span class="tr-tt is-xong"><span aria-hidden="true">✓</span> Đã đọc · đúng ' + tt.dung + '/3</span>'
-          : '<span class="tr-tt is-moi">Đọc ngay <span aria-hidden="true">→</span></span>';
-      var ruot = '<span class="tr-the-hinh">' + (HINH[t.hinh] || '') + '</span>' +
-        '<span class="tr-the-chu">' +
-          '<span class="tr-the-zh" lang="zh">' + esc(t.tieuDe.zh) + '</span>' +
-          '<span class="tr-the-py">' + esc(t.tieuDe.py) + '</span>' +
-          '<span class="tr-the-vn">' + esc(t.tieuDe.vn) + '</span>' +
-          '<span class="tr-the-meta">' + meta + '</span>' + trai +
-        '</span>';
-      if (tt.khoa) return '<div class="tr-the is-khoa" aria-label="' + esc(t.tieuDe.vn + ' — đang khoá. ' + (tt.lyDo || '')) + '">' + ruot + '</div>';
-      return '<a class="tr-the' + (tt.daDoc ? ' is-xong' : '') + '" href="#doc/' + encodeURIComponent(t.id) + '">' + ruot + '</a>';
-    }).join('');
+    $('trLuoi').innerHTML = ds.map(function (t) { return theHtml(t, false); }).join('');
+  }
+  // 1 the truyen (danh sach cap + ke mua). keMua: the gon, hien ten cap thay cho "Sau Bai" + chu de
+  function theHtml(t, keMua) {
+    var tt = trangThai[t.id] || { khoa: t.cap !== 'hsk1v3' };
+    var mua = trongMua(t);
+    var meta = (keMua ? '<span class="tr-nhan">' + esc(TEN_CAP[t.cap]) + '</span>' : '') +
+      (mua && !keMua ? '<span class="tr-nhan-mua">' + esc(t.mua.nhan) + '</span>' : '') +
+      (keMua ? '' : '<span class="tr-nhan">Sau Bài ' + t.bai + '</span>') + '<span>' + t.cau.length + ' câu</span>' + (keMua ? '' : '<span>' + esc(t.chuDe) + '</span>');
+    var trai = tt.khoa
+      ? '<span class="tr-tt is-khoa"><span aria-hidden="true">🔒</span> ' + esc(tt.lyDo || 'Chưa mở') + '</span>'
+      : tt.daDoc
+        ? '<span class="tr-tt is-xong"><span aria-hidden="true">✓</span> Đã đọc · đúng ' + tt.dung + '/' + soHoi(t) + '</span>'
+        : '<span class="tr-tt is-moi">Đọc ngay <span aria-hidden="true">→</span></span>';
+    var ruot = '<span class="tr-the-hinh">' + (HINH[t.hinh] || '') + '</span>' +
+      '<span class="tr-the-chu">' +
+        '<span class="tr-the-zh" lang="zh">' + esc(t.tieuDe.zh) + '</span>' +
+        '<span class="tr-the-py">' + esc(t.tieuDe.py) + '</span>' +
+        '<span class="tr-the-vn">' + esc(t.tieuDe.vn) + '</span>' +
+        '<span class="tr-the-meta">' + meta + '</span>' + trai +
+      '</span>';
+    var lop = 'tr-the' + (mua ? ' is-mua' : '');
+    if (tt.khoa) return '<div class="' + lop + ' is-khoa" aria-label="' + esc(t.tieuDe.vn + ' — đang khoá. ' + (tt.lyDo || '')) + '">' + ruot + '</div>';
+    return '<a class="' + lop + (tt.daDoc ? ' is-xong' : '') + '" href="#doc/' + encodeURIComponent(t.id) + '">' + ruot + '</a>';
   }
   function veTienDo(d) {
     var el = $('trTienDo');
@@ -260,9 +291,25 @@
   });
 
   /* ---------------- đọc truyện ---------------- */
+  // O "🧧 Tu Tet": tu ngoai cap bat buoc cua truyen Tet (truong tuTet) — pinyin + nghia + nghe
+  function veTuTet(t) {
+    var hop = $('trTet');
+    if (!hop) return;
+    var ds = Object.keys(t.tuTet || {});
+    if (!ds.length) { hop.hidden = true; hop.innerHTML = ''; return; }
+    hop.hidden = false;
+    hop.innerHTML = '<h3 id="trTetTen"><span aria-hidden="true">🧧</span> Từ Tết <span class="tr-tet-phu">' + ds.length + ' từ ngoài cấp · em chỉ cần nhận ra</span></h3>' +
+      '<ul class="tr-tet-ds">' + ds.map(function (z) {
+        var x = t.tuTet[z];
+        return '<li><button type="button" class="tr-tet-tu" data-tet="' + esc(z) + '" aria-label="Nghe ' + esc(z + ' — ' + x[0]) + '">' +
+          '<span class="tr-tet-zh" lang="zh">' + esc(z) + '</span><span class="tr-tet-py">' + esc(x[0]) + '</span>' +
+          '<span class="tr-tet-vn">' + esc(x[1]) + '</span><span class="tr-tet-nghe" aria-hidden="true">🔊</span></button></li>';
+      }).join('') + '</ul>';
+  }
+  function laTet(z) { return !!(dangDoc && dangDoc.tuTet && dangDoc.tuTet[z]); }
   function veTu(t, ci, wi) {
     if (t.length < 2) return '<span class="tr-dau-cau">' + esc(t[0]) + '</span>';
-    return '<button type="button" class="tr-tu' + (laKho(t[0]) ? ' is-kho' : '') + '" data-z="' + esc(t[0]) + '" data-c="' + ci + '" data-w="' + wi + '" aria-label="' + esc(t[0] + ' — ' + t[1]) + '">' +
+    return '<button type="button" class="tr-tu' + (laKho(t[0]) ? ' is-kho' : '') + (laTet(t[0]) ? ' is-tet' : '') + '" data-z="' + esc(t[0]) + '" data-c="' + ci + '" data-w="' + wi + '" aria-label="' + esc(t[0] + ' — ' + t[1]) + '">' +
       '<ruby>' + esc(t[0]) + '<rt>' + esc(t[1]) + '</rt></ruby></button>';
   }
   function moTruyen(id) {
@@ -281,7 +328,7 @@
     $('trDocHinh').innerHTML = HINH[t.hinh] || '';
     $('trDocCap').textContent = t.ky
       ? 'Truyện dài kỳ · ' + t.ky.tenBo.vn + ' · Kỳ ' + t.ky.so + '/' + t.ky.tong
-      : TEN_CAP[t.cap] + ' · đọc được sau Bài ' + t.bai + ' · ' + t.chuDe;
+      : TEN_CAP[t.cap] + ' · đọc được sau Bài ' + t.bai + ' · ' + (t.mua ? t.mua.nhan : t.chuDe);
     var nhac = $('trKyNhac'), truoc = t.ky && t.ky.kyTruoc;
     var truocDaDoc = truoc && (truoc.daDoc || (trangThai[truoc.id] && trangThai[truoc.id].daDoc));
     if (truoc && !truocDaDoc) {
@@ -302,6 +349,7 @@
           '<span aria-hidden="true">🔊</span><span class="tr-nghe-chu">Nghe</span></button>' +
       '</li>';
     }).join('');
+    veTuTet(t);
     veCauHoi();
     apBatTat();
     veCuoi();
@@ -345,7 +393,13 @@
   var tuBai = {};        // tu moi cua bai di kem truyen: zh -> { py, vn, hv }
   var tuBaiNho = {};     // '<cap>-<bai>' -> tuBai da tai
   function ngCanh() {
-    return { tuBai: tuBai, ten: (dangDoc && dangDoc.ten) || {}, tra: function () { return true; } };
+    var tb = tuBai;
+    if (dangDoc && dangDoc.tuTet) {
+      tb = {};
+      Object.keys(tuBai).forEach(function (z) { tb[z] = tuBai[z]; });
+      Object.keys(dangDoc.tuTet).forEach(function (z) { tb[z] = tb[z] || { py: dangDoc.tuTet[z][0], vn: dangDoc.tuTet[z][1] }; });
+    }
+    return { tuBai: tb, ten: (dangDoc && dangDoc.ten) || {}, tra: function () { return true; } };
   }
   function laKho(z) { return !!(window.DocCap && dangDoc && window.DocCap.loai(z, ngCanh()) === 'moi'); }
   function cheDoPy() {
@@ -465,6 +519,10 @@
     dangNgheCa = true; capNhatNutNgheCa();
     ngheTu(0);
   });
+  if ($('trTet')) $('trTet').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tet]');
+    if (b) doc(b.getAttribute('data-tet'), 'tu');
+  });
   $('trCau').addEventListener('click', function (e) {
     var n = e.target.closest('[data-nghe]');
     if (n) {
@@ -494,6 +552,7 @@
     var hv = hvCua(t[0]);
     $('trOTuHv').hidden = !hv;
     $('trOTuHv').innerHTML = hv ? 'Hán Việt: <b>' + esc(hv) + '</b>' : '';
+    if ($('trOTuTet')) $('trOTuTet').hidden = !laTet(t[0]);
     $('trOTuLan').hidden = cung.length < 2;
     $('trOTuLan').textContent = cung.length > 1 ? 'Gặp ' + cung.length + ' lần trong truyện (đã tô vàng)' : '';
     veNutSo();
@@ -577,9 +636,10 @@
     $('trKq').hidden = true;
     $('trKq').innerHTML = '';
     var tt = trangThai[t.id];
+    var n = t.hoi.length;
     $('trHoiMeo').textContent = tt && tt.daDoc
-      ? 'Em đã đọc truyện này (đúng ' + tt.dung + '/3). Làm lại để ôn nhé' + (tt.dung < 3 ? ' — đúng cả 3 câu được thêm ⭐.' : '.')
-      : 'Trả lời đúng ít nhất 2/3 câu để đánh dấu đã đọc' + (dangNhap ? ' và nhận ⭐.' : '.');
+      ? 'Em đã đọc truyện này (đúng ' + tt.dung + '/' + n + '). Làm lại để ôn nhé' + (tt.dung < n ? ' — đúng cả ' + n + ' câu được thêm ⭐.' : '.')
+      : 'Trả lời đúng ít nhất ' + canDung(n) + '/' + n + ' câu để đánh dấu đã đọc' + (dangNhap ? ' và nhận ⭐.' : '.');
   }
   $('trHoiDs').addEventListener('click', function (e) {
     var b = e.target.closest('.tr-chon');
@@ -628,7 +688,7 @@
     var loi;
     if (dat && d.dangNhap) loi = d.soDung === d.tong ? 'Tuyệt vời! Em hiểu hết truyện rồi. 太棒了！' : 'Giỏi lắm! Truyện đã được đánh dấu là đã đọc.';
     else if (dat) loi = 'Giỏi lắm! <a href="/">Đăng nhập</a> để lưu truyện đã đọc và nhận ⭐ nhé.';
-    else loi = 'Chưa đạt 2/3 — em đọc lại truyện (bật “Dịch” nếu cần) rồi làm lại nhé. 加油！';
+    else loi = 'Chưa đạt ' + (d.can || canDung(d.tong || soHoi(t))) + '/' + (d.tong || soHoi(t)) + ' — em đọc lại truyện (bật “Dịch” nếu cần) rồi làm lại nhé. 加油！';
     var sao = d.sao > 0 && d.dangNhap ? '<p class="tr-kq-sao" id="trKqSao"><span aria-hidden="true">⭐</span> Đang nhận +' + d.sao + ' sao…</p>' : '';
     var tiep = t.ky ? null : truyenTiep(t);
     var kyTiep = '';

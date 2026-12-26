@@ -62,12 +62,36 @@
      Dung khi may khong co giong Trung va may chu khong doc thay. File khong co (chu ngoai bai) -> bao "chua nghe duoc". */
   var BO_DAU = /[\s，。！？、；：,.!?;:"'“”‘’（）()…·—~]/g, FILE_OK = 'hyv_tts_file_ok';
   function cyrb53(str) { var h1 = 0xdeadbeef, h2 = 0x41c6ce57, i, ch; for (i = 0; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507); h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507); h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909); return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36); }
-  function fileUrl(t) { var ma = cyrb53(String(t).replace(BO_DAU, '')); return '/audio/tts/' + ma.slice(0, 2) + '/' + ma + '.mp3'; }
+  // Tren web that: lay thang tu may am thanh (bot 1 vong chuyen huong qua Node); may thu (localhost) van qua /audio
+  var GOC_FILE = /(^|\.)hihanchinese\.online$/.test(location.hostname) ? 'https://amthanh.hihanchinese.online/audio/audio/tts/' : '/audio/tts/';
+  function fileUrl(t) { var ma = cyrb53(String(t).replace(BO_DAU, '')); return GOC_FILE + ma.slice(0, 2) + '/' + ma + '.mp3'; }
   function fileDaChay() { try { return !!localStorage.getItem(FILE_OK); } catch (e) { return false; } }
   // iPhone / iPad: giong may (speechSynthesis) bi tat khi gat cong tac im lang va bi chan khi doc tu dong (sau khi tai cau hoi)
   // -> uu tien file Edge (the <audio> van phat), thieu file thi quay ve giong may (2026-12-16)
   var IOS = /iP(hone|ad|od)/.test(navigator.userAgent || '') || (/Macintosh/.test(navigator.userAgent || '') && (navigator.maxTouchPoints || 0) > 1);
-  function dungFile() { return !bat() && (khongGiong() || IOS); }
+  /* 2026-12-26 "Giọng Hi Hán" — de giong doc giong nhau tren moi may (co giao: nong trai / lop hoc phai giong trang bai):
+     che do Tu dong (chua chon giong) tren may co giong Trung nhung khong phai giong "rat tu nhien" (Google cua Chrome,
+     giong san cua Android…) -> uu tien file Edge Xiaoxiao tao san; chon han "Giọng Hi Hán" trong hop Chọn giọng -> luon file.
+     Khong dung file cho doan dai (> 60 chu) va trinh doc co toc do rieng (truyen, doc-cap) — de ca doan 1 giong.
+     File thieu -> doc bang giong may (khong bao loi). */
+  var HIHAN = '@hihan';
+  function fileMacDinh() {
+    var c = giongChon();
+    if (c === HIHAN) return true;
+    if (c) return false;
+    var ds = dsGiong();
+    return !ds.length || hangGiong(ds[0]) < 3;
+  }
+  function batBuocFile() { return khongGiong() || IOS; }
+  // t / it: cau sap doc (bo trong = hoi chung "may nay co doc bang file khong")
+  function dungFile(t, it) {
+    if (bat()) return false;
+    if (batBuocFile()) return true;
+    if (!fileMacDinh()) return false;
+    if (t === undefined) return true;
+    if (giongChon() === HIHAN) return true;
+    return String(t).length <= 60 && !(it && (it.toc > 0 || (it.u && it.u._hyvTocX > 0)));
+  }
   function boDanhDau() { if (!kgTam && !daGhiKhong()) return; kgTam = false; try { localStorage.removeItem(KG_KEY); } catch (e) { /* bo qua */ } }
   function bat() { return !!(cfg && ((cfg.p === 'azure' && cfg.on) || (cfg.gg && khongGiong())) && Date.now() > hongDen); }
   function coTheNghe() { return bat() || !khongGiong() || fileDaChay(); }
@@ -242,7 +266,7 @@
     a.onended = function () { if (cu()) return; clearTimeout(henCho); if (!it.daBd) batDau(it); ketThuc(it); sau(); };
     a.onerror = function () { if (cu()) return; if (it.file) fileHong(it); else thatBai(it); };
     clearTimeout(henCho);
-    henCho = setTimeout(function () { if (!cu() && !it.daBd) { if (it.file) fileHong(it); else thatBai(it); } }, 8000);
+    henCho = setTimeout(function () { if (!cu() && !it.daBd) { if (it.file) fileHong(it); else thatBai(it); } }, it.file && !batBuocFile() ? 3000 : 8000);
     try {
       a.src = it.file ? fileUrl(it.text) : blobCua(url(it)) || url(it);
       var tx = it.toc || (it.u && it.u._hyvTocX) || 0;
@@ -378,7 +402,7 @@
       var t = u && typeof u.text === 'string' ? u.text.trim() : '';
       if (u && t && laTiengTrung(u)) chinhToc(u);
       if (!u || !t || u.volume === 0 || !laTiengTrung(u)) return speak0.apply(SS, arguments);
-      if (dungFile() && hopLe(t) && !u._hyvGiong) return xepHang({ text: t, m: '', cap: CAP, u: u, cb: {}, file: true });
+      if (dungFile(t, { u: u }) && hopLe(t) && !u._hyvGiong) return xepHang({ text: t, m: '', cap: CAP, u: u, cb: {}, file: true });
       if (!bat() || !hopLe(t) || u._hyvGiong) return docMay(u);
       xepHang({ text: t, m: '', cap: CAP, u: u, cb: {} });
     };
@@ -416,7 +440,7 @@
       if (!it.text) return;
       if (SS) { try { SS.cancel(); } catch (e) { /* bo qua */ } } else dungMayChu();
       if (bat() && hopLe(it.text)) xepHang(it);
-      else if (dungFile() && hopLe(it.text)) { it.file = true; xepHang(it); }
+      else if (dungFile(it.text, it) && hopLe(it.text)) { it.file = true; xepHang(it); }
       else trinhDuyet(it);
     },
     dung: function () { if (SS) SS.cancel(); else dungMayChu(); },
@@ -514,7 +538,9 @@
     var h = '<div class="cg-dau"><h2 id="cgTen">Chọn giọng đọc</h2><button type="button" class="cg-dong" data-dong aria-label="Đóng">✕</button></div><div class="cg-than">';
     if (!ds.length) h += '<p class="cg-ghi">Máy này chưa có giọng đọc tiếng Trung. Em thử mở trang bằng Chrome hoặc Microsoft Edge nhé.</p>';
     else {
-      h += '<ul class="cg-ds">' + dong('', 'Tự động', 'Dùng giọng hay nhất trên máy này: ' + tenGiong(hay).ten, !co, 0) + ds.map(function (v, i) {
+      var tuDongFile = hangGiong(hay) < 3;
+      h += '<ul class="cg-ds">' + dong('', 'Tự động', tuDongFile ? 'Dùng Giọng Hi Hán (giống trang bài học trên điện thoại)' : 'Dùng giọng hay nhất trên máy này: ' + tenGiong(hay).ten, !co && c !== HIHAN, 0) +
+        dong(HIHAN, 'Giọng Hi Hán', 'Giọng nữ · rất tự nhiên · giống nhau trên mọi máy, cần có mạng', c === HIHAN, 'h') + ds.map(function (v, i) {
         var t = tenGiong(v);
         return dong(ma(v), t.ten, [t.gioi && 'Giọng ' + t.gioi, HANG[hangGiong(v)], xa(v) ? 'cần có mạng' : ''].filter(Boolean).join(' · '), ma(v) === c, i + 1);
       }).join('') + '</ul>';

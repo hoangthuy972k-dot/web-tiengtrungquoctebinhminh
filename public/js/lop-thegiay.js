@@ -94,7 +94,8 @@
     var vocab = opt.vocab || [], mcs = opt.mcs || [];
     if (window.LopKiemTra && window.LopKiemTra._boCauDt && (vocab.length || mcs.length)) {
       try {
-        window.LopKiemTra._boCauDt({ vocab: vocab, mcs: mcs, sorts: [] }, 80, ['nghia', 'viet', 'nguphap', 'dien']).forEach(function (c) { them(chuanCauDt(c)); });
+        // muon: bai it tu — tu bai cung cap chi lam phuong an sai (nhieu-muon.js)
+        window.LopKiemTra._boCauDt({ vocab: vocab, mcs: mcs, sorts: [], muon: opt.muon || [] }, 80, ['nghia', 'viet', 'nguphap', 'dien']).forEach(function (c) { them(chuanCauDt(c)); });
       } catch (e) { /* bo qua */ }
     }
     mcs.forEach(function (q) { them(chuanCauCu(q)); });

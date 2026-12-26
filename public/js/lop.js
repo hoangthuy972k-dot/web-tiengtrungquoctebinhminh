@@ -553,7 +553,11 @@
       });
       state.trans = trans;
       state.dialogs = dialogs;
-      return vocab;
+      // Bai it tu: tu cua bai cung cap gan nhat CHI lam dap an nhieu (nhieu-muon.js) — truyen qua muon: state.muon
+      // cho ngan hang Kiem tra bai cu; khong bao gio nam trong vocab (khong thanh cau hoi, khong vao lich on)
+      var NM = window.NhieuMuon;
+      if (!NM || vocab.length >= NM.IT) { state.muon = []; return vocab; }
+      return NM.tai(urls, vocab.length).then(function (m) { state.muon = m; return vocab; }, function () { state.muon = []; return vocab; });
     });
   }
 
@@ -1754,7 +1758,7 @@
     return loadPickedVocab().then(function (v) {
       // khong lap: trong bo khong trung tu / cau; choi lai uu tien cau chua chieu trong buoi (moiDt), ghi lai bo vua boc
       var ds = window.LopKiemTra && window.LopKiemTra._boCauDt
-        ? window.LopKiemTra._boCauDt({ vocab: v.map(boPy), mcs: pickedMcs(), sorts: pickedSorts(), moi: moiDt }, n) : [];
+        ? window.LopKiemTra._boCauDt({ vocab: v.map(boPy), mcs: pickedMcs(), sorts: pickedSorts(), moi: moiDt, muon: state.muon }, n) : [];
       if (ds.length) { window.LopKhongLap.ghi(ds); return ds; }
       return boc(pickedMcs(), n).map(function (q) {
         var thu = shuffle(q.options.map(function (_, i) { return i; }));
@@ -3455,7 +3459,7 @@
       if (!ds) return cauDienThoai(n);
       return loadPickedVocab().then(function (v) {
         var kt = window.LopKiemTra;
-        var r = kt && kt._boCauDt ? kt._boCauDt({ vocab: v.map(boPy), mcs: pickedMcs(), sorts: pickedSorts(), moi: moiDt }, n, ds) : [];
+        var r = kt && kt._boCauDt ? kt._boCauDt({ vocab: v.map(boPy), mcs: pickedMcs(), sorts: pickedSorts(), moi: moiDt, muon: state.muon }, n, ds) : [];
         window.LopKhongLap.ghi(r);
         return r;
       });
@@ -3486,7 +3490,7 @@
     if (game === 'chem' || game === 'theduc' || game === 'ngoisao' || game === 'dam') { moVanDong(game); return; }
     if (game === 'chuong' && window.LopChuong) { window.LopChuong.mo({ cau: pickedMcs(), nhan: pickedLabel() }); return; }
     // The giay A/B/C/D: cau trac nghiem tu ngan hang Kiem tra bai cu + cau A/B/C cua bai; chua chon bai thi la cau tu do
-    if (game === 'thegiay' && window.LopTheGiay) { loadPickedVocab().then(function (v) { window.LopTheGiay.mo({ vocab: v.map(boPy), mcs: pickedMcs(), nhan: pickedLabel() }); }); return; }
+    if (game === 'thegiay' && window.LopTheGiay) { loadPickedVocab().then(function (v) { window.LopTheGiay.mo({ vocab: v.map(boPy), mcs: pickedMcs(), muon: state.muon, nhan: pickedLabel() }); }); return; }
     if (game === 'luot' && window.LopLuot) { window.LopLuot.mo({ cau: pickedMcs(), nhan: pickedLabel() }); return; }
     // Tu ngu biet bay / Doan tau tri thuc: man cai dat cu (so doi, ten doi, so cau…) co hang 'Cach choi':
     // choi tren bang nhu cu, hoac mo phong QR — moi em choi tren dien thoai, man chieu hien bang xep hang theo to (lop-tro.js)
@@ -4018,7 +4022,7 @@
     $('#lopKiemTraOpen').addEventListener('click', function () {
       if (!window.LopKiemTra || !pickedLabel()) return;
       loadPickedVocab().then(function (v) {
-        window.LopKiemTra.mo({ nhan: pickedLabel(), vocab: v.map(boPy), mcs: pickedMcs(), sorts: pickedSorts(),
+        window.LopKiemTra.mo({ nhan: pickedLabel(), vocab: v.map(boPy), mcs: pickedMcs(), sorts: pickedSorts(), muon: state.muon,
           trans: (state.trans || []).map(boPy), dialogs: (state.dialogs || []).map(boPy), cauDich: cauDichOn(), phuTu: phuTu });
       });
     });

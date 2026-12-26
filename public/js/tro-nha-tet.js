@@ -53,6 +53,8 @@
   /* Dap an nhieu: tu khac han tu dung (khac chu, khac nghia), giong nhau nhat truoc (T.nhieu). */
   function luaChon(vocab, tu, n, loc) {
     var pool = loc ? vocab.filter(loc) : vocab;
+    // bai it tu: bu tu muon cua bai cung cap (chi lam lua chon sai; q.tu van la tu cua bai)
+    if (T.buMuon) pool = pool.concat(T.buMuon(tu, pool.filter(function (v) { return v.zh !== tu.zh && v.vn !== tu.vn; }), loc));
     var khac = T.nhieu(pool, tu, n - 1);
     if (khac.length < n - 1) { // loc qua chat -> bu bang tu bat ky
       khac = khac.concat(T.nhieu(vocab.filter(function (v) { return khac.indexOf(v) < 0; }), tu, n - 1 - khac.length));

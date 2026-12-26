@@ -55,6 +55,14 @@
       });
     });
   }
+  /* Bai it tu: opt.muon = tu cua bai cung cap gan nhat (nhieu-muon.js, /api/tu-muon) — CHI lam phuong an sai
+     (nghia / viet tren dien thoai, dien tu, nghe chon chu). Khong bao gio thanh cau hoi hay vao lich on. */
+  function NM() { return (typeof window !== 'undefined' && window.NhieuMuon) || (typeof globalThis !== 'undefined' && globalThis.NhieuMuon) || null; }
+  function buMuon(P, v, ds, loc) {
+    var nm = NM();
+    if (!nm || !P.muon || !P.muon.length) return [];
+    return nm.bu(v, ds, P.muon, { loc: loc });
+  }
   function tron(a) {
     a = a.slice();
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
@@ -119,7 +127,7 @@
   function chuanHoa(opt) {
     opt = boTen(opt || {});
     var P = { vocab: [], mcs: [], sorts: [], dtv: [[], [], []], dich: [[], [], []], dat: [[], []], hd: [[], []], nghia: {}, soTrans: 0, soHt: 0,
-      dien: [], sl: [], nghe: [[], []] };
+      dien: [], sl: [], nghe: [[], []], muon: [] };
     var map = P.nghia;
     function ghiMap(zh, py, vn) {
       var k = khoaZh(zh);
@@ -131,10 +139,17 @@
     mang(opt.vocab).forEach(function (v) {
       if (!v || !str(v.zh) || !str(v.vn) || thayV[str(v.zh)]) return;
       thayV[str(v.zh)] = 1;
-      var x = { id: 'v' + str(v.zh), zh: str(v.zh), py: str(v.py), vn: str(v.vn), hv: str(v.hv),
+      var x = { id: 'v' + str(v.zh), zh: str(v.zh), py: str(v.py), vn: str(v.vn), hv: str(v.hv), pos: str(v.pos),
         ex_zh: str(v.ex_zh), ex_py: str(v.ex_py), ex_vn: str(v.ex_vn) };
       P.vocab.push(x);
       if (x.ex_zh && x.ex_vn) ghiMap(x.ex_zh, x.ex_py, x.ex_vn);
+    });
+    // tu muon: bo tu trung voi tu cua bai, ten rieng; py chi de tranh 2 tu dong am o dang nghe (khong hien)
+    var thayM = {};
+    mang(opt.muon).forEach(function (v, i) {
+      if (!v || !str(v.zh) || !str(v.vn) || thayV[str(v.zh)] || thayM[str(v.zh)] || laTenVocab(v)) return;
+      thayM[str(v.zh)] = 1;
+      P.muon.push({ zh: str(v.zh), py: str(v.pyGoc || v.py), vn: str(v.vn), pos: str(v.pos), _muon: 1, _gan: v._gan != null ? v._gan : i });
     });
     var trans = [];
     mang(opt.trans).concat(mang(opt.transRev)).forEach(function (t) {
@@ -475,7 +490,9 @@
       case 'dien':
         x = chonMuc([P.dien], loai, nho);
         if (x) {
-          var v2 = x.v, khac = tron(P.vocab.filter(function (w) { return w.zh !== v2.zh && x.pre.indexOf(w.zh) < 0 && x.post.indexOf(w.zh) < 0 && !dongNghia(w, v2); }));
+          var hopDien = function (w) { return w.zh !== v2.zh && x.pre.indexOf(w.zh) < 0 && x.post.indexOf(w.zh) < 0 && !dongNghia(w, v2); };
+          var v2 = x.v, khac = tron(P.vocab.filter(hopDien));
+          khac = khac.concat(buMuon(P, v2, khac, hopDien)); // bai it tu: bu tu bai cung cap cho du 4 phuong an
           // uu tien tu cung so chu de kho doan theo do dai
           khac.sort(function (a, b) { return Math.abs(a.zh.length - v2.zh.length) - Math.abs(b.zh.length - v2.zh.length); });
           var opts2 = tron([v2.zh].concat(khac.slice(0, 3).map(function (w) { return w.zh; })));
@@ -496,7 +513,11 @@
         };
         var lay = [], thay3 = {};
         thay3[x.zh] = 1;
-        P.vocab.filter(function (w) { return w.zh !== x.zh; }).sort(function (a, b) { return giong(b) - giong(a); })
+        var cungAmX = function (w) { return !!w.py && !!x.py && w.py.toLowerCase().replace(/[\s'’·-]/g, '') === x.py.toLowerCase().replace(/[\s'’·-]/g, ''); };
+        var ungNc = P.vocab.filter(function (w) { return w.zh !== x.zh; });
+        // bai it tu: bu tu bai cung cap (khong dong am voi tu doc) — chi lam phuong an sai
+        ungNc = ungNc.concat(buMuon(P, x, ungNc, function (w) { return !cungAmX(w); }));
+        ungNc.sort(function (a, b) { return giong(b) - giong(a); })
           .forEach(function (w) { if (lay.length < 3 && !thay3[w.zh]) { thay3[w.zh] = 1; lay.push(w.zh); } });
         if (lay.length < 2) break;
         var opts3 = tron([x.zh].concat(lay));
@@ -572,7 +593,17 @@
   var LOAI_DT = ['nghia', 'viet', 'nguphap', 'dien', 'xepcau', 'noi'];
   function nhieuTu(P, v, khoa, n) {
     var thay = {}; thay[v[khoa]] = 1;
-    return tron(P.vocab.filter(function (w) { if (!w[khoa] || thay[w[khoa]]) return false; thay[w[khoa]] = 1; return true; })).slice(0, n);
+    var nm = NM();
+    var ds = tron(P.vocab.filter(function (w) {
+      if (!w[khoa] || thay[w[khoa]] || (nm && nm.trungNghia(w, v))) return false; // 2 nghia trung nhau thi ca hai deu dung
+      thay[w[khoa]] = 1; return true;
+    }));
+    var them = buMuon(P, v, ds, function (w) { return !!w[khoa] && !thay[w[khoa]]; });
+    if (!them.length) return ds.slice(0, n);
+    // bai it tu: tron tu cua bai voi tu muon, uu tien cung tu loai -> bo dap an moi cau mot khac, khong lo dap an vi khac loai
+    var diem = function (w) { return (nm.cungLoai(w, v) ? 2 : 0) + (w.zh.length === v.zh.length ? 1 : 0) + (w._muon ? -0.5 : 0) + Math.random() * 1.5; };
+    return ds.concat(them).map(function (w) { return { w: w, d: diem(w) }; }).sort(function (a, b) { return b.d - a.d; })
+      .map(function (x) { return x.w; }).slice(0, n);
   }
   function sangDt(P, q) {
     var de = q.de || {}, dap = q.dap || {}, l = q.loai, opts, x;

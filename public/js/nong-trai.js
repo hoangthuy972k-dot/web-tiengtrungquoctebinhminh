@@ -4575,9 +4575,19 @@
       phan.forEach(function (ds) { ds.forEach(function (v) { if (!thay[v.zh]) { thay[v.zh] = 1; ra.push(v); } }); });
       // KHONG bu ten cac mon trong nong trai: cau hoi chi lay tu bai em da hoc / duoc giao
       tuVung = ra;
-      return ra;
+      // Bai it tu: tu bai cung cap gan nhat CHI lam dap an nhieu (nhieu-muon.js) — khong thanh cau hoi, khong vao lich on
+      tuMuon = [];
+      var NM = window.NhieuMuon;
+      if (!NM || ra.length >= NM.IT) return ra;
+      return NM.tai(urlsOn, ra.length).then(function (m) {
+        // cung cach loc nhu tu cua bai: bo ten rieng, nghia chi lay doan dau (truoc dau ;)
+        tuMuon = (m || []).filter(function (v) { return !/riêng/i.test(v.pos || '') && !/\(tên|tên người|tên riêng/i.test(v.vn); })
+          .map(function (v) { var c = {}; for (var k in v) c[k] = v[k]; c.vn = String(v.vn).split(/[;；]/)[0].trim(); return c; });
+        return ra;
+      }, function () { return ra; });
     });
   }
+  var tuMuon = [];
   function tron(a) {
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
@@ -4639,6 +4649,14 @@
     var khac = tuVung.filter(function (v) { return v.zh !== dap.zh && v.vn !== dap.vn; });
     var cungLoai = dap.pos ? tron(khac.filter(function (v) { return v.pos === dap.pos; })) : [];
     var dk = (S.st && S.st.doKho) || {}, soSai = Math.max(3, (dk.lua || 4) - 1);
+    if (window.NhieuMuon && tuMuon.length) {
+      // bai it tu: bu tu muon (cung tu loai, khong dong am, khong trung nghia) — chi lam lua chon sai
+      var pyK = function (s) { return String(s || '').toLowerCase().replace(/[\s'’·-]/g, ''); };
+      khac = khac.filter(function (v) { return !NhieuMuon.trungNghia(v, dap); });
+      var them = NhieuMuon.bu(dap, khac, tuMuon, { du: Math.max(6, soSai + 2), loc: function (v) { return !v.py || !dap.py || pyK(v.py) !== pyK(dap.py); } });
+      khac = khac.concat(them);
+      cungLoai = dap.pos ? tron(khac.filter(function (v) { return v.pos === dap.pos; })) : [];
+    }
     var sai = cungLoai.slice(0, soSai);
     tron(khac).forEach(function (v) { if (sai.length < soSai && sai.indexOf(v) < 0) sai.push(v); });
     var chon = tron([dap].concat(sai));

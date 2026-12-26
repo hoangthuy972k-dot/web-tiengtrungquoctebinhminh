@@ -192,6 +192,15 @@
     });
   }
 
+  /* Bai it tu (duoi NhieuMuon.IT tu): lay them tu cua bai cung cap gan nhat CHI de lam dap an nhieu (nhieu-muon.js).
+     Tu muon khong vao vocab cua tro -> khong thanh cau hoi, khong vao lich on / Tu kho / danh sach tu sai. */
+  function napMuon(vocab) {
+    var NM = window.NhieuMuon;
+    if (!NM || !vocab || vocab.length >= NM.IT) return Promise.resolve([]);
+    var urls = [];
+    vocab.forEach(function (v) { if (v.url && urls.indexOf(v.url) < 0) urls.push(v.url); });
+    return NM.tai(urls, vocab.length).catch(function () { return []; });
+  }
   // Tu sai cua bai nay co duoc THEM vao lich on khong: bai em da hoc, hoac thuoc cap em dang hoc.
   // Choi thu bai cap khac (xem thu) thi khong day tu la vao lich on.
   function baiVaoLichOn() {
@@ -458,10 +467,12 @@
     if (g.tuLay) {
       $('#ghStage').innerHTML = '<p class="gh-dangtai">Đang lấy từ vựng và câu của bài…</p>';
       Promise.all([napDaChon(), napCauDaChon('mcs'), napCauDaChon('sorts')]).then(function (r) {
+        return napMuon(r[0]).then(function (m) { r.push(m); return r; });
+      }).then(function (r) {
         if (luot !== luotVao || $('#ghPlay').hidden) return; // da thoat trong luc tai
         if (state.phien) state.phien.dung();
         state.phien = g.mo($('#ghStage'), {
-          vocab: r[0], mcs: r[1], sorts: r[2], level: state.level,
+          vocab: r[0], mcs: r[1], sorts: r[2], muon: r[3], level: state.level,
           nhan: ds.map(function (l) { return 'Bài ' + l.so; }).join(' · '),
           thoat: thoat
         });
@@ -484,7 +495,10 @@
       return;
     }
 
+    var muon = [];
     (man ? napMan(man) : napDaChon()).then(function (vocab) {
+      return napMuon(vocab).then(function (m) { muon = m; return vocab; });
+    }).then(function (vocab) {
       if (luot !== luotVao || $('#ghPlay').hidden) return; // da thoat / doi man trong luc tai
       if (!vocab.length) {
         $('#ghStage').innerHTML = '<p class="ar-thieu">Những bài vừa chọn chưa có dữ liệu từ vựng. Chọn bài khác giúp mình nhé.</p>';
@@ -493,6 +507,7 @@
       if (state.phien) state.phien.dung();
       state.phien = window.Arcade.mo($('#ghStage'), key, {
         vocab: vocab,
+        muon: muon, // chi lam dap an nhieu (tro-nha.js cauHoi)
         cheDo: state.cheDo
       });
     });

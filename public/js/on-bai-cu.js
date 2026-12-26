@@ -169,6 +169,7 @@
     });
     S.opt = {
       vocab: vocab.map(function (v) { var c = saoChep(v); c.py = ''; c.ex_py = ''; return c; }),
+      muon: o.muon || [], // bai it tu: tu bai cung cap chi lam dap an nhieu (nhieu-muon.js)
       mcs: (o.mcs || []).filter(function (q) {
         return q && Array.isArray(q.options) && !PY_RIENG.test(q.options.join(' ') + ' ' + (q.pre || '') + ' ' + (q.post || ''));
       }).map(sachGhiChu),

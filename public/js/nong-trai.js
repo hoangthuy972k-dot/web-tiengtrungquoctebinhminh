@@ -1272,6 +1272,26 @@
       return '<button type="button" class="' + (t[0] === dang ? 'bat' : '') + '" data-tab="' + t[0] + '">' + t[1] + '</button>';
     }).join('');
     $('#ntBangTab').hidden = !ds.length;
+    // chi cuon toi tab dang chon khi vua doi bang / doi tab (lan ve lai do tai du lieu khong keo dai tab cua em)
+    var khoa = (bangDang ? bangDang.loai : '') + ':' + dang;
+    tabCuon($('#ntBangTab').getAttribute('data-dang') !== khoa);
+    $('#ntBangTab').setAttribute('data-dang', khoa);
+  }
+  // dai tab truot ngang (dien thoai): tab dang chon luon nam trong khung nhin; mo dan o mep nao con tab an
+  function tabCuon(denTab) {
+    var t = $('#ntBangTab');
+    if (!t || t.hidden) return;
+    if (denTab) {
+      var b = $('button.bat', t);
+      if (b && t.scrollWidth > t.clientWidth + 2) {
+        var trai = b.offsetLeft - t.offsetLeft, phai = trai + b.offsetWidth;
+        if (trai < t.scrollLeft + 12) t.scrollLeft = Math.max(0, trai - 24);
+        else if (phai > t.scrollLeft + t.clientWidth - 12) t.scrollLeft = phai - t.clientWidth + 36;
+      }
+    }
+    var con = t.scrollWidth - t.clientWidth;
+    t.classList.toggle('cuon-trai', con > 2 && t.scrollLeft > 4);
+    t.classList.toggle('cuon-phai', con > 2 && t.scrollLeft < con - 4);
   }
   /* ---------------- vong quay may man 幸运大转盘 ----------------
      Luot quay moi ngay theo viec hoc (may chu tinh): dang nhap +1, hoc tu 30 sao +1, tu 80 sao +2.
@@ -5961,6 +5981,15 @@
       bao('Cấp ' + s.lv + ' · còn ' + (s.xpSau - s.xp) + ' kinh nghiệm nữa lên cấp ' + (s.lv + 1));
     });
     $('#ntBangDong').addEventListener('click', dongBang);
+    $('#ntBangTab').addEventListener('scroll', function () { tabCuon(false); }, { passive: true });
+    window.addEventListener('resize', function () { tabCuon(false); });
+    // chieu cao that cua thanh tren (1 hoac 2 hang chip) -> cot phai, vien ten ban lui xuong vua du
+    var thanhTren = $('.nt-top');
+    if (thanhTren && window.ResizeObserver) {
+      new ResizeObserver(function () {
+        document.documentElement.style.setProperty('--nt-top-h', Math.round(thanhTren.getBoundingClientRect().height) + 'px');
+      }).observe(thanhTren);
+    }
     $('#ntLop').addEventListener('click', function (e) {
       if (e.target === $('#ntLop')) dongBang();
       var t = e.target.closest('[data-tab]');

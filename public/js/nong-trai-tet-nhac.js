@@ -75,10 +75,18 @@
     veChip();
   }
   // dat khung ngay tren thanh menu duoi cung (#ntDuoi) de khong che nut Cua hang / Kho...
+  // (2026-12-26) ca thanh duoi khi sang tham ban, va nut cong cu noi (.nt-zoom, dien thoai: goc trai ngay tren thanh duoi) -> khung nam tren het
   function datCho() {
     if (!khung) return;
-    var d = document.getElementById('ntDuoi'), r = d && getComputedStyle(d).display !== 'none' ? d.getBoundingClientRect() : null;
-    if (r && r.height && r.top < window.innerHeight) khung.style.setProperty('--tn-day', Math.round(window.innerHeight - r.top + 10) + 'px');
+    var kr = khung.getBoundingClientRect(), tren = window.innerHeight;
+    ['#ntDuoi', '.nt-tham-dock', '.nt-zoom'].forEach(function (sel) {
+      var d = document.querySelector(sel);
+      if (!d || getComputedStyle(d).display === 'none') return;
+      var r = d.getBoundingClientRect();
+      if (!r.height || r.top >= window.innerHeight || r.right <= kr.left || r.left >= kr.right) return; // khong cung cot voi khung
+      tren = Math.min(tren, r.top);
+    });
+    if (tren < window.innerHeight) khung.style.setProperty('--tn-day', Math.round(window.innerHeight - tren + 10) + 'px');
     else khung.style.removeProperty('--tn-day');
   }
   window.addEventListener('resize', datCho);
@@ -104,5 +112,6 @@
   // het mua Tet (dong ho thu / qua ngay) thi dong khung
   new MutationObserver(function () {
     if (!document.body.classList.contains('nt-tet')) { dongMenu(); dongKhung(); }
+    else if (khung) requestAnimationFrame(datCho); // sang tham / ve nha: thanh duoi doi -> dat lai cho khung
   }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 })();

@@ -391,3 +391,40 @@ body.tn-dang-nghe .nt-chip-nhac { box-shadow: 0 0 0 2px #e9b44c; animation: tn-s
 /* mo rong: cot song nhac; thu nho: dia quay — de ten bai du cho tren dien thoai 320–375px */
 .tn-khung:not(.tn-thu) .tn-dia { display: none; }
 .tn-khung.tn-thu .tn-song { display: none; }
+
+/* ---------- bo cuc de choi (2026-12-26) ----------
+   Bang chao Tet: dien thoai = 1 hang tieu de + 3 nut chia deu (cao 44px); sau 9 giay / khi cham nong trai thu thanh
+   1 vien nho (hinh + "Lễ hội Tết" + nut "Chuẩn bị Tết" + ✕). Sang tham ban: an. Nut ✕ to, de bam. */
+body.dang-tham .tet-ban { display: none !important; }
+/* may tinh: nam tren nut tron "Học kiếm sao" (nho len khoi thanh duoi 34px), khong de len no */
+@media (min-width: 641px) { .tet-ban { bottom: calc(var(--nt-day) + 136px); } }
+.tet-ban-dong { width: 36px; height: 36px; font-size: 0.95rem; right: 6px; top: 6px; }
+.tet-ban-dong::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; }
+.tet-ban-chu > b[data-tet-ban] { cursor: default; }
+.tet-ban.thu { cursor: pointer; }
+.tet-ban.thu .tet-ban-chu > b[data-tet-ban] { cursor: pointer; }
+.tet-ban.thu .tet-ban-dai, .tet-ban.thu .tet-ban-nut .nt-nut:not([data-tet-ban="cb"]) { display: none; }
+.tet-ban.thu .tet-ban-nut .nt-nut { min-height: 36px; }
+@media (max-width: 640px) {
+  .tet-ban:not(.gon) { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 10px; row-gap: 4px; align-items: center; padding: 8px 48px 10px 10px; }
+  .tet-ban:not(.gon) .tet-ban-hinh { grid-row: 1 / span 2; width: 40px; height: 40px; }
+  .tet-ban:not(.gon) .tet-ban-chu { display: contents; }
+  .tet-ban:not(.gon) .tet-ban-chu > b { grid-column: 2; font-size: 1rem; }
+  .tet-ban:not(.gon) .tet-ban-chu > .tet-zh { grid-column: 2; justify-self: start; min-height: 34px; }
+  .tet-ban:not(.gon) .tet-ban-nut { grid-column: 1 / -1; margin: 4px -38px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .tet-ban:not(.gon) .tet-ban-nut .nt-nut { min-height: 44px; padding: 4px; font-size: 0.82rem; line-height: 1.15; white-space: normal; text-align: center; justify-content: center; }
+  .tet-ban.gon .tet-ban-dong { right: 4px; }
+  .tet-ban.thu { padding: 4px 46px 4px 6px; }
+  /* dang nghe bai hat (khung o goc trai duoi): moi luc chi 1 the o day man hinh — bang Tet tam an, chip Tet tren thanh tren van mo duoc */
+  body.tn-dang-nghe .tet-ban { display: none; }
+}
+@media (max-width: 360px) {
+  .tet-ban:not(.gon) .tet-ban-chu > .tet-zh span { display: none; }
+  .tet-ban.thu .tet-ban-chu > b { display: none; }
+}
+
+/* Khung nghe bai hat: nut thu nho / dong 40px */
+.tn-nut { width: 40px; height: 40px; font-size: 1.05rem; }
+/* chu nho nhat trong Bep Tet (ten nguyen lieu ~10px) -> de doc hon */
+.tet-nl { width: 62px; }
+.tet-nl small { font-size: 0.72rem; }

@@ -204,3 +204,7 @@ body.co-bang .ntl-chip, body.o-thi-tran .ntl-chip { display: none; }
 .nt-tt-quang .td-quang b { margin-top: -10px; padding: 0 8px; border: 2px solid var(--vien); border-radius: 99px; background: #c62828; color: #ffe082; font-size: 0.76rem; line-height: 1.4; }
 @media (max-width: 700px) { .nt-tt-quang .td-quang img { width: 58px; height: 58px; } .nt-tt-quang .td-quang b { font-size: 0.66rem; padding: 0 5px; } }
 @media (prefers-reduced-motion: reduce) { .td-treo-o, .ntl-nap, .ntl-ve-sao { animation: none; } }
+
+/* bo cuc de choi (2026-12-26): dien thoai — cay dao thap hon de hang nut "Treo đồ Tết" hien ngay trong man hinh dau */
+@media (max-width: 560px) { .td-cay-khung .td-cay { max-width: min(100%, 250px); } }
+.td-xh-so small { font-size: 0.72rem; }

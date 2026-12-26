@@ -379,101 +379,47 @@ body.pinyin-hidden .ct-tu-py { display: none; }
   .cap-tab, .ct-tu, .ct-vid, .ct-thi-lon, .ct-mui { transition: none; }
 }
 
-/* ===== Trang tong quan bai dang tab (app.js veTabBai) ===== */
-#levelDetail.co-tab-cap #levelDetailTitle,
-#lessonHub.co-tab-cap #lessonHubTitle {
+/* ===== Dau trang bai dang tab = cac buoc hoc (app.js veBaiDau) ===== */
+#levelDetail.co-tab-cap #levelDetailTitle {
   margin: 0;
   color: var(--ct-ten);
-  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-size: clamp(1.7rem, 3.4vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+.app-main > .bai-dau { max-width: var(--content-max); margin: 0 auto; }
+.bai-dau-ten {
+  margin: 0;
+  color: var(--ct-ten);
+  font-size: clamp(1.45rem, 3vw, 2rem);
   font-weight: 800;
   line-height: 1.2;
 }
-#lessonHub.co-tab-cap #lessonHubTitle { font-family: var(--font-latin), 'Noto Serif SC', serif; }
-/* mo tab khac Lo trinh: an het noi dung lo trinh, chi giu dai dau + khung tab */
-#lessonHub.ht-khac > :not(.level-detail-back):not(.cap-ten):not(.cap-tabs):not(#hubPanelKhac) { display: none !important; }
-#lessonHub.co-tab-cap > .cap-tabs + * { margin-top: 20px; }
-#lessonHub.co-tab-cap > #hubPanelKhac { margin-top: 22px; }
-
-.bt-cuoi { display: flex; justify-content: center; margin: 20px 0 8px; }
-.bt-di { background: var(--ct-tab-mo); border-color: var(--ct-tab-mo); color: #fff; }
-.bt-di:hover { filter: brightness(1.06); }
-
-/* tu vung cua bai: the co nghia dam + vi du */
-.bt-luoi-tu { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
-.bt-tu { min-height: 0; gap: 3px; }
-.bt-tu-vn { color: var(--ct-chu); font-size: 0.9rem; line-height: 1.35; padding-right: 20px; }
-.bt-tu-vn b { font-weight: 600; }
-.bt-tu-vn i { color: var(--ct-mo); font-size: 0.78rem; font-style: normal; white-space: nowrap; }
-.bt-tu-hv { color: var(--ct-mo); font-size: 0.78rem; }
-.bt-tu-vd {
-  display: flex; flex-direction: column; gap: 1px;
-  width: 100%; margin-top: 6px; padding-top: 6px;
-  border-top: 1px dashed var(--ct-vien);
-  font-size: 0.82rem; color: var(--ct-mo); line-height: 1.4;
+/* noi dung (tong quan hoac buoc dang lam) sat ngay duoi hang tab */
+body.co-bai-tab .app-main > .dash-section:not([hidden]) { padding-top: 20px; }
+/* trang tong quan: dai dau da co ten bai + nut ve -> bo ban cu (giu h1 cho trinh doc man hinh) */
+body.co-bai-tab #lessonHub > .level-detail-back { display: none; }
+body.co-bai-tab #lessonHub > #lessonHubTitle {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0;
 }
-.bt-tu-vd span[lang] { font-family: 'Noto Serif SC', serif; font-size: 0.92rem; color: var(--ct-chu); }
-
-/* hoi thoai: bong A trai, B phai */
-.bt-ht { padding: 14px 16px 16px; }
-.bt-ht-dau { margin-bottom: 14px; }
-.bt-ht-ds { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.bt-cau { display: flex; align-items: flex-start; gap: 10px; max-width: 46rem; }
-.bt-cau.is-phai { flex-direction: row-reverse; margin-left: auto; }
-.bt-cau.is-phai .bt-bong { text-align: right; align-items: flex-end; }
-.bt-nguoi {
-  display: inline-grid; place-items: center; flex: none;
-  width: 32px; height: 32px; border-radius: 50%;
-  background: var(--ct-dau); color: var(--ct-ten); font-weight: 800; font-size: 0.82rem;
+.cap-tab .bd-so, .cap-tab .bd-xong {
+  display: inline-grid; place-items: center;
+  width: 20px; height: 20px; margin-right: 7px; border-radius: 50%;
+  font-size: 0.72rem; font-weight: 800; vertical-align: 1px;
 }
-.bt-cau.is-phai .bt-nguoi { background: color-mix(in srgb, var(--ct-tab-mo) 16%, var(--ct-the)); color: var(--ct-tab-mo); }
-.bt-bong {
-  display: flex; flex-direction: column; gap: 1px; min-width: 0;
-  padding: 9px 13px; border-radius: 14px;
-  background: var(--ct-nen); border: 1px solid var(--ct-vien);
-}
-
-/* ngu phap cua bai: tung diem la mot the */
-.bt-np { padding: 16px 18px; }
-.bt-np h4 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 4px; color: var(--ct-chu); font-size: 1.05rem; }
-.bt-loi { margin: 12px 0 0 34px; padding: 10px 14px; border-radius: 12px; border: 1px dashed var(--ct-vien); font-size: 0.86rem; }
-.bt-loi > b { display: block; margin-bottom: 4px; color: var(--ct-chu); }
-.bt-loi p { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 4px 0; }
-.bt-sai { color: #b8432f; font-family: 'Noto Serif SC', serif; text-decoration: line-through; text-decoration-thickness: 1px; }
-.bt-dung { color: var(--ct-xanh); font-family: 'Noto Serif SC', serif; }
-.bt-vi { flex-basis: 100%; color: var(--ct-mo); }
-html[data-theme="dark"] .bt-sai { color: #f0907f; }
-
-/* chu Han */
-.bt-chu-luoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
-.bt-chu {
-  display: flex; gap: 14px; align-items: flex-start;
-  padding: 14px; border: 1.5px solid var(--ct-vien); border-radius: 16px; background: var(--ct-the);
-}
-.bt-chu-to {
-  display: inline-grid; place-items: center; flex: none;
-  width: 72px; height: 72px; border-radius: 14px;
-  border: 1.5px dashed color-mix(in srgb, var(--ct-phu) 45%, transparent);
-  background:
-    linear-gradient(var(--ct-vien), var(--ct-vien)) center / 100% 1px no-repeat,
-    linear-gradient(var(--ct-vien), var(--ct-vien)) center / 1px 100% no-repeat,
-    var(--ct-nen);
-  color: var(--ct-chu); font-family: 'Noto Serif SC', serif; font-size: 2.4rem; line-height: 1; cursor: pointer;
-}
-.bt-chu-to:hover { border-color: var(--ct-phu); }
-.bt-chu-to:focus-visible { outline: 3px solid var(--ct-phu); outline-offset: 2px; }
-.bt-chu-nd { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.bt-chu-nd p { margin: 0; }
-.bt-chu-dau { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
-.bt-chu-dau b { color: var(--ct-chu); font-size: 0.95rem; }
-.bt-chu-tt { color: var(--ct-mo); font-size: 0.8rem; }
-.bt-chu-meo { color: var(--ct-chu); font-size: 0.86rem; line-height: 1.5; }
-.bt-chu-tu { color: var(--ct-mo); font-size: 0.82rem; }
-.bt-chu-tu span { font-family: 'Noto Serif SC', serif; color: var(--ct-chu); }
-
+.cap-tab .bd-so { border: 1.5px solid color-mix(in srgb, var(--ct-tab) 35%, transparent); color: var(--ct-tab); }
+.cap-tab .bd-xong { background: var(--ct-xanh); color: #fff; }
+.cap-tab.is-goi-y .bd-so { border-color: var(--ct-tab-mo); color: var(--ct-tab-mo); }
+.cap-tab.is-mo .bd-so { border-color: var(--ct-ten); background: var(--ct-ten); color: var(--ct-nen); }
+.cap-tab.is-bo { color: color-mix(in srgb, var(--ct-tab) 42%, transparent); cursor: default; }
+.cap-tab.is-bo:hover { background: transparent; }
+.cap-tab.is-bo .bd-so { border-style: dashed; color: inherit; border-color: currentColor; }
 @media (max-width: 640px) {
-  .bt-luoi-tu { grid-template-columns: 1fr; }
-  .bt-chu-luoi { grid-template-columns: 1fr; }
-  .bt-chu-to { width: 60px; height: 60px; font-size: 2rem; }
-  .bt-loi { margin-left: 0; }
-  .bt-np, .bt-ht { padding: 12px 14px; }
+  .cap-tab .bd-so, .cap-tab .bd-xong { width: 18px; height: 18px; margin-right: 5px; }
+  body.co-bai-tab .app-main > .dash-section:not([hidden]) { padding-top: 16px; }
 }
+/* dang lam mot buoc: tab "Tong quan" thay cho nut quay lai rieng cua tung man */
+body.co-bai-tab .app-main > .dash-section > .level-detail-back { display: none; }
+.bai-dau .cap-tab { padding: 12px 14px; font-size: 0.92rem; }
+@media (max-width: 640px) { .bai-dau .cap-tab { padding: 11px 12px; font-size: 0.88rem; } }
+.cap-tabs { position: relative; } /* offsetLeft cua tab tinh theo hang tab (cuon tab dang mo vao giua) */

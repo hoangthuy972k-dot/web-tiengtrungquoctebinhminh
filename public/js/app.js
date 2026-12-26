@@ -3090,162 +3090,68 @@
     });
   }
 
-  /* ---------------- Trang tong quan bai dang tab (cung kieu trang cap do, cap trong CAP_TAB) ----------------
-     Lo trinh = noi dung cu cua #lessonHub (an bang lop .ht-khac khi mo tab khac);
-     Tu vung / Hoi thoai / Chu Han doc tu file du lieu bai (loadLessonRawData), Ngu phap tu .grammar-card cua trang bai. */
-  var BAI_TAB_DS = [
-    { k: 'lotrinh', ten: 'Lộ trình' }, { k: 'tuvung', ten: 'Từ vựng' }, { k: 'hoithoai', ten: 'Hội thoại' },
-    { k: 'nguphap', ten: 'Ngữ pháp' }, { k: 'chuhan', ten: 'Chữ Hán' }
-  ];
-  var baiTabMo = { url: '', k: 'lotrinh' };
-  function btBuoc(levelId, lesson, key, nhan) {
-    var ps = pathStepsOf(lesson), i = -1;
-    ps.forEach(function (s, j) { if (i < 0 && s.key === key) i = j; });
-    if (i < 0) return '';
-    return '<div class="bt-cuoi"><button type="button" class="ct-bai-mo is-to bt-di" data-bt-buoc="' + i + '">' + nhan + ' · Bước ' + (i + 1) + ' →</button></div>';
+  /* ---------------- Dau trang bai dang tab = cac buoc hoc (cap trong CAP_TAB) ----------------
+     #baiDau nam tren cung #main (khong phai .dash-section nen openPathStep khong an no):
+     Tong quan (#lessonHub) + tung buoc cua lo trinh. Hien ca o trang tong quan lan khi dang
+     lam mot buoc; bam tab = mo buoc do (openPathStep), "Tong quan" = ve #lessonHub. */
+  var baiDauHen = 0;
+  function henVeBaiDau() {
+    if (baiDauHen) return;
+    baiDauHen = requestAnimationFrame(function () { baiDauHen = 0; veBaiDau(); });
   }
-  function veTabBai(levelId, lesson) {
-    var sec = $('#lessonHub'), cfg = CAP_TAB[levelId];
-    var tabs = $('#hubTabs'), phu = $('#hubPhu'), khac = $('#hubPanelKhac');
-    if (!sec || !tabs) return;
-    sec.classList.toggle('co-tab-cap', !!cfg);
-    if (!cfg) { tabs.hidden = true; phu.hidden = true; khac.hidden = true; sec.classList.remove('ht-khac'); return; }
-    $('#lessonHubTitle').textContent = 'Bài ' + lesson.number + (lesson.titleHanzi ? ': ' + lesson.titleHanzi : '');
-    phu.textContent = lesson.title || ''; phu.hidden = !lesson.title;
-    if (baiTabMo.url !== lesson.fullPageUrl) baiTabMo = { url: lesson.fullPageUrl, k: 'lotrinh' };
-    var dang = baiTabMo.k;
-    tabs.innerHTML = BAI_TAB_DS.map(function (t) {
-      var mo = t.k === dang;
-      return '<button type="button" role="tab" class="cap-tab' + (mo ? ' is-mo' : '') + '" id="hubTab-' + t.k + '" data-bt-tab="' + t.k + '"' +
-        ' aria-selected="' + mo + '" tabindex="' + (mo ? '0' : '-1') + '">' + t.ten + '</button>';
-    }).join('');
-    tabs.hidden = false;
-    tabs.onclick = function (e) {
-      var b = e.target.closest('[data-bt-tab]');
-      if (!b) return;
-      baiTabMo.k = b.getAttribute('data-bt-tab');
-      veTabBai(levelId, lesson);
-      var moi = $('#hubTab-' + baiTabMo.k);
-      if (moi) { moi.focus(); if (moi.scrollIntoView) moi.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
-    };
-    tabs.onkeydown = function (e) {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      var i = BAI_TAB_DS.map(function (t) { return t.k; }).indexOf(dang);
-      i = (i + (e.key === 'ArrowRight' ? 1 : -1) + BAI_TAB_DS.length) % BAI_TAB_DS.length;
-      e.preventDefault();
-      $('#hubTab-' + BAI_TAB_DS[i].k).click();
-    };
-    sec.classList.toggle('ht-khac', dang !== 'lotrinh');
-    khac.hidden = dang === 'lotrinh';
-    if (dang === 'lotrinh') return;
-    khac.setAttribute('role', 'tabpanel');
-    khac.setAttribute('aria-labelledby', 'hubTab-' + dang);
-    khac.onclick = function (e) {
-      var n = e.target.closest('[data-ct-noi]');
-      if (n) { vpSpeak(n.getAttribute('data-ct-noi')); return; }
-      var d = e.target.closest('[data-bt-buoc]');
-      if (d) { baiTabMo.k = 'lotrinh'; openPathStep(levelId, lesson, Number(d.getAttribute('data-bt-buoc'))); }
-    };
-    if (dang === 'nguphap') { btNguPhap(levelId, lesson, khac); return; }
-    khac.innerHTML = '<p class="ct-cho">Đang tải…</p>';
-    loadLessonRawData(lesson).then(function (data) {
-      if (baiTabMo.url !== lesson.fullPageUrl || baiTabMo.k !== dang) return;
-      if (dang === 'tuvung') btTuVung(levelId, lesson, data, khac);
-      else if (dang === 'hoithoai') btHoiThoai(levelId, lesson, data, khac);
-      else if (dang === 'chuhan') btChuHan(levelId, lesson, data, khac);
-    }).catch(function () {
-      if (baiTabMo.k === dang) khac.innerHTML = '<p class="ct-cho">Chưa tải được nội dung. Em kiểm tra mạng rồi mở lại tab nhé.</p>';
-    });
-  }
-  function btTuVung(levelId, lesson, data, box) {
-    var ds = (data.vocabData || []).filter(function (v) { return v && v.zh; });
-    box.innerHTML =
-      '<div class="ct-cong-cu"><span class="ct-dem">' + ds.length + ' từ mới</span></div>' +
-      '<p class="ct-goi-y">Chạm vào một từ để nghe đọc. Dòng nhỏ bên dưới là câu ví dụ trong bài.</p>' +
-      '<div class="ct-luoi bt-luoi-tu">' + ds.map(function (v) {
-        return '<button type="button" class="ct-tu bt-tu" data-ct-noi="' + ctEsc(v.zh) + '">' +
-          '<span class="ct-tu-zh" lang="zh">' + ctEsc(v.zh) + '</span>' +
-          '<span class="ct-tu-py">' + ctEsc(v.py) + '</span>' +
-          '<span class="bt-tu-vn"><b>' + ctEsc(v.vn) + '</b>' + (v.pos ? ' <i>' + ctEsc(v.pos) + '</i>' : '') + '</span>' +
-          (v.hv ? '<span class="bt-tu-hv">Hán Việt: ' + ctEsc(v.hv) + '</span>' : '') +
-          (v.ex_zh ? '<span class="bt-tu-vd"><span lang="zh">' + ctEsc(v.ex_zh) + '</span>' + (v.ex_vn ? '<span>' + ctEsc(v.ex_vn) + '</span>' : '') + '</span>' : '') +
-          ctLoa() + '</button>';
-      }).join('') + '</div>' +
-      btBuoc(levelId, lesson, 'vocab', 'Học và luyện từ mới');
-  }
-  function btHoiThoai(levelId, lesson, data, box) {
-    var ds = (data.dialogData || []).filter(function (sc) { return sc && sc.lines && sc.lines.length; });
-    if (!ds.length) { box.innerHTML = '<p class="ct-cho">Bài này chưa có hội thoại.</p>'; return; }
-    box.innerHTML =
-      '<div class="ct-cong-cu"><span class="ct-dem">' + ds.length + ' hội thoại</span></div>' +
-      '<p class="ct-goi-y">Chạm nút loa để nghe từng câu.</p>' +
-      ds.map(function (sc, i) {
-        var ten = String(sc.scene || '').split(' · ');
-        return '<section class="ct-np bt-ht">' +
-          '<header class="ct-bai-dau bt-ht-dau"><span class="ct-bai-so">Hội thoại ' + (i + 1) + '</span>' +
-            '<div class="ct-bai-ten">' + (ten[1] ? '<b>' + ctEsc(ten[1]) + '</b><span lang="zh">' + ctEsc(ten[0]) + '</span>' : '<b lang="zh">' + ctEsc(ten[0]) + '</b>') + '</div></header>' +
-          '<ol class="bt-ht-ds">' + sc.lines.map(function (l) {
-            var ben = Number(l.sp) % 2 === 1 ? ' is-phai' : '';
-            return '<li class="bt-cau' + ben + '"><span class="bt-nguoi" aria-hidden="true">' + (Number(l.sp) % 2 === 1 ? 'B' : 'A') + '</span>' +
-              '<div class="bt-bong"><span class="ct-vd-zh" lang="zh">' + ctEsc(l.zh) + '</span><span class="ct-tu-py">' + ctEsc(l.py) + '</span><span class="ct-vd-vn">' + ctEsc(l.vn) + '</span></div>' +
-              '<button type="button" class="ct-np-loa" data-ct-noi="' + ctEsc(l.zh) + '" aria-label="Nghe câu ' + ctEsc(l.zh) + '">' + ctLoa() + '</button></li>';
-          }).join('') + '</ol></section>';
-      }).join('') +
-      btBuoc(levelId, lesson, 'dialog', 'Luyện hội thoại');
-  }
-  function btNguPhap(levelId, lesson, box) {
-    if (!(lesson.grammarCount > 0)) {
-      box.innerHTML = '<p class="ct-cho">Bài ' + lesson.number + ' là bài mở đầu, chưa có điểm ngữ pháp. Em học từ mới và hội thoại trước nhé.</p>';
-      return;
+  function veBaiDau() {
+    var box = $('#baiDau');
+    if (!box) return;
+    var hub = $('#lessonHub'), st = pathState, level, lesson, dang;
+    if (st) {
+      var step = pathStepsOf(st.lesson)[st.idx], sec = step && document.getElementById(step.section);
+      if (sec && !sec.hidden) { level = st.levelId; lesson = st.lesson; dang = st.idx; }
+    } else if (hub && !hub.hidden && currentHubLesson) { level = currentHubLevelId; lesson = currentHubLesson; dang = 'tq'; }
+    var bat = !!(lesson && CAP_TAB[level] && pathEnabled(lesson));
+    box.hidden = !bat;
+    document.body.classList.toggle('co-bai-tab', bat);
+    if (!bat) return;
+    var khoa = lesson.fullPageUrl + '|' + dang;
+    $('#baiDauTen').textContent = 'Bài ' + lesson.number + (lesson.titleHanzi ? ': ' + lesson.titleHanzi : '');
+    $('#baiDauPhu').textContent = lesson.title || '';
+    var ps = pathStepsOf(lesson), goiY = pathCurrentIndex(lesson), stt = 0; // so thu tu chi dem buoc co noi dung (khop 'Bước 3/6' trong man buoc)
+    var html = '<button type="button" role="tab" class="cap-tab' + (dang === 'tq' ? ' is-mo' : '') + '" data-bd="tq" aria-selected="' + (dang === 'tq') + '">Tổng quan</button>' +
+      ps.map(function (s, i) {
+        var mo = dang === i, bo = pathStepSkipped(lesson, s), xong = !bo && pathStepDone(lesson, s);
+        return '<button type="button" role="tab" class="cap-tab' + (mo ? ' is-mo' : '') + (xong ? ' is-xong' : '') + (bo ? ' is-bo' : '') + (!xong && !bo && i === goiY ? ' is-goi-y' : '') + '"' +
+          ' data-bd="' + i + '" aria-selected="' + mo + '"' + (bo ? ' aria-disabled="true" title="Bài này không có phần ' + ctEsc(s.title) + '"' : '') + '>' +
+          (bo ? '' : (++stt, xong ? '<span class="bd-xong" aria-hidden="true">✓</span>' : '<span class="bd-so" aria-hidden="true">' + stt + '</span>')) +
+          ctEsc(s.key === 'final' ? 'Kiểm tra' : s.title) + (xong ? '<span class="visually-hidden"> (đã xong)</span>' : '') + '</button>';
+      }).join('');
+    var tabs = $('#baiDauTabs');
+    if (box.getAttribute('data-khoa') !== khoa || tabs.innerHTML !== html) {
+      tabs.innerHTML = html;
+      box.setAttribute('data-khoa', khoa);
+      var mo = tabs.querySelector('.is-mo');
+      if (mo && tabs.scrollTo) tabs.scrollTo({ left: Math.max(0, mo.offsetLeft - (tabs.clientWidth - mo.offsetWidth) / 2), behavior: 'auto' });
     }
-    box.innerHTML = '<p class="ct-cho">Đang tải…</p>';
-    loadLessonGrammar(lesson).then(function (cards) {
-      if (baiTabMo.url !== lesson.fullPageUrl || baiTabMo.k !== 'nguphap') return;
-      box.innerHTML =
-        '<div class="ct-cong-cu"><span class="ct-dem">' + cards.length + ' điểm ngữ pháp</span></div>' +
-        cards.map(function (c, i) {
-          return '<article class="ct-np bt-np">' +
-            '<h4><span class="ct-np-stt">' + (i + 1) + '</span>' + ctEsc(c.title) + '</h4>' +
-            (c.sub ? '<p class="ct-np-phu">' + ctEsc(c.sub) + '</p>' : '') +
-            (c.ruleHtml ? '<div class="ct-np-ct">' + c.ruleHtml + '</div>' : '') +
-            (c.rows.length ? '<ul class="ct-np-vd">' + c.rows.map(function (r) {
-              return '<li><button type="button" class="ct-np-loa" data-ct-noi="' + ctEsc(r.zh) + '" aria-label="Nghe câu ' + ctEsc(r.zh) + '">' + ctLoa() + '</button>' +
-                '<span><span class="ct-vd-zh" lang="zh">' + ctEsc(r.zh) + '</span><span class="ct-tu-py">' + ctEsc(r.py) + '</span><span class="ct-vd-vn">' + ctEsc(r.vn) + '</span></span></li>';
-            }).join('') + '</ul>' : '') +
-            (c.errors.length ? '<div class="bt-loi"><b>Lỗi hay gặp</b>' + c.errors.slice(0, 2).map(function (e) {
-              return '<p><span class="bt-sai">✗ ' + ctEsc(e.wrong) + '</span><span class="bt-dung">✓ ' + ctEsc(e.right) + '</span>' + (e.why ? '<span class="bt-vi">' + ctEsc(e.why) + '</span>' : '') + '</p>';
-            }).join('') + '</div>' : '') +
-          '</article>';
-        }).join('') +
-        btBuoc(levelId, lesson, 'grammar', 'Luyện ngữ pháp');
-    }).catch(function () {
-      if (baiTabMo.k === 'nguphap') box.innerHTML = '<p class="ct-cho">Chưa tải được ngữ pháp. Em mở lại tab nhé.</p>';
-    });
+    tabs.onclick = function (e) {
+      var b = e.target.closest('[data-bd]');
+      if (!b || b.getAttribute('aria-disabled') === 'true' || b.classList.contains('is-mo')) return;
+      var k = b.getAttribute('data-bd');
+      if (k === 'tq') {
+        if (!fqChoRoi()) return;
+        pathState = null; updatePathBar();
+        showLessonHub(level, lesson);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else openPathStep(level, lesson, Number(k));
+    };
+    $('#baiDauVe').onclick = function () {
+      if (!fqChoRoi()) return;
+      pathState = null; updatePathBar();
+      showLevelDetail(level);
+    };
   }
-  function btChuHan(levelId, lesson, data, box) {
-    var thay = {}, ds = [];
-    (data.vocabData || []).forEach(function (v) {
-      (v.hanzi || []).forEach(function (h) {
-        if (!h || !h.c || thay[h.c]) return;
-        thay[h.c] = 1; ds.push({ h: h, tu: v.zh });
-      });
-    });
-    if (!ds.length) { box.innerHTML = '<p class="ct-cho">Bài này chưa có phần phân tích chữ Hán.</p>'; return; }
-    box.innerHTML =
-      '<div class="ct-cong-cu"><span class="ct-dem">' + ds.length + ' chữ Hán</span></div>' +
-      '<p class="ct-goi-y">Mỗi chữ có bộ thủ, cấu tạo và mẹo nhớ. Chạm chữ to để nghe đọc.</p>' +
-      '<div class="bt-chu-luoi">' + ds.map(function (x) {
-        var h = x.h;
-        return '<article class="bt-chu">' +
-          '<button type="button" class="bt-chu-to" data-ct-noi="' + ctEsc(h.c) + '" aria-label="Nghe chữ ' + ctEsc(h.c) + '"><span lang="zh">' + ctEsc(h.c) + '</span></button>' +
-          '<div class="bt-chu-nd">' +
-            '<p class="bt-chu-dau"><span class="ct-tu-py">' + ctEsc(h.p) + '</span><b>' + ctEsc(h.mean || '') + '</b></p>' +
-            '<p class="bt-chu-tt">' + [h.rad ? 'Bộ: ' + ctEsc(h.rad) : '', h.st ? ctEsc(h.st) + ' nét' : '', h.type ? ctEsc(String(h.type).split(' · ').pop()) : ''].filter(Boolean).join(' · ') + '</p>' +
-            (h.tip ? '<p class="bt-chu-meo">' + ctEsc(h.tip) + '</p>' : '') +
-            (h.w ? '<p class="bt-chu-tu">Từ: <span lang="zh">' + ctEsc(h.w) + '</span></p>' : '') +
-          '</div></article>';
-      }).join('') + '</div>';
-  }
+  (function theoDoiBaiDau() {
+    var main = document.getElementById('main');
+    if (!main || !window.MutationObserver) return;
+    new MutationObserver(henVeBaiDau).observe(main, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+  })();
 
   function ctDeThi(id, cfg, box) {
     var bai = ctBaiCua(id), st = levelFinalStatus(id);
@@ -3895,7 +3801,7 @@
     $('#lessonHub').dataset.levelId = levelId;
     $('#lessonHubTitle').textContent = 'Bài ' + lesson.number + (lesson.titleHanzi ? ': ' + lesson.titleHanzi : '') + ' – ' + lesson.title;
     if ($('#hubTomTat')) $('#hubTomTat').hidden = !window.TomTatBai;
-    veTabBai(levelId, lesson);
+    henVeBaiDau();
     // Hoi co (hoi-co.js): nut hoi + cau hoi cua em + hoi dap co ghim duoi bai
     if (window.HoiCo) window.HoiCo.hub({ bai: lesson.fullPageUrl, tenBai: (PRACTICE_LEVEL_LABEL[levelId] || levelId) + ' · Bài ' + lesson.number });
 
@@ -4435,6 +4341,7 @@
   }
   // Thanh duoi man hinh: "Buoc 3/7 · Hoi thoai" + nut "Tiep tuc →"
   function updatePathBar() {
+    henVeBaiDau();
     var bar = $('#pathBar');
     if (!bar) return;
     if (!pathState) { bar.hidden = true; document.body.classList.remove('has-path-bar'); boNhiemVu(); return; }

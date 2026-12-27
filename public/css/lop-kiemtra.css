@@ -1217,6 +1217,72 @@ button.kt-min-o[disabled] { cursor: default; opacity: .7; }
 .kt-xep-lai { align-self: center; }
 @media (prefers-reduced-motion: reduce) { .kt-xep-ma { transform: none; } }
 
+/* ===== Chữ to cho mọi trò Kiểm tra bài cũ (cô dặn 2026-12-27: chữ luôn để cỡ to) =====
+   Cỡ theo cả bề ngang (vw) và bề cao (vh) để máy chiếu thấp 768px vẫn không tràn; đặt TRƯỚC khối Đặt cược để trò đó giữ cỡ riêng. */
+.kt .kt-cau-loai { font-size: 1.2rem; }
+.kt .kt-cau-kho { font-size: 1.3rem; }
+.kt .kt-cau-nhan { font-size: 1rem; }
+.kt .kt-cau-canh { font-size: clamp(1.05rem, min(1.8vw, 2.8vh), 1.35rem); }
+.kt .kt-cau-lenh { font-size: clamp(1.3rem, min(2.4vw, 3.6vh), 1.9rem); }
+.kt .kt-cau-phu { font-size: clamp(1.2rem, min(2.1vw, 3.2vh), 1.7rem); }
+.kt .kt-cau-lon { font-size: clamp(2.3rem, min(5.4vw, 8vh), 4rem); }
+.kt .kt-cau-lon.zh { font-size: clamp(3.6rem, min(10.5vw, 16vh), 8rem); }
+.kt .kt-cau-lon.zh.is-dai { font-size: clamp(2.1rem, min(4.6vw, 7vh), 3.6rem); }
+.kt .kt-cau-lon.zh.is-rat-dai { font-size: clamp(1.8rem, min(3.7vw, 5.6vh), 2.9rem); }
+.kt .kt-cau-lon.is-dai { font-size: clamp(1.8rem, min(3.4vw, 5.2vh), 2.7rem); }
+.kt .kt-cau-lon.is-rat-dai { font-size: clamp(1.4rem, min(2.6vw, 4vh), 2rem); }
+.kt .kt-tu-o { font-size: clamp(1.8rem, min(3.8vw, 5.8vh), 2.9rem); }
+.kt .kt-goiy { font-size: clamp(1.1rem, min(1.9vw, 2.9vh), 1.4rem); }
+.kt .kt-dap-nhan { font-size: .95rem; }
+.kt .kt-dap-zh { font-size: clamp(1.8rem, min(3.8vw, 5.8vh), 2.9rem); }
+.kt .kt-dap-py { font-size: clamp(1.25rem, min(2.3vw, 3.5vh), 1.7rem); }
+.kt .kt-cau[data-loai="doc"] .kt-dap-py { font-size: clamp(2.2rem, min(5vw, 7.5vh), 3.6rem); }
+.kt .kt-dap-vn { font-size: clamp(1.3rem, min(2.4vw, 3.6vh), 1.8rem); }
+.kt .kt-cau[data-loai="nghia"] .kt-dap-vn, .kt .kt-cau[data-loai="dichtv"] .kt-dap-vn { font-size: clamp(1.7rem, min(3.6vw, 5.4vh), 2.6rem); }
+.kt .kt-dap-them, .kt .kt-dap-giai { font-size: clamp(1.05rem, min(1.7vw, 2.6vh), 1.25rem); }
+.kt .kt-cham-nut { font-size: clamp(1.1rem, min(1.8vw, 2.8vh), 1.35rem); }
+.kt .kt-cham-nhan { font-size: 1.15rem; }
+.kt .kt-strip-tt { font-size: 1.1rem; }
+.kt .kt-chuoi-tt { font-size: 1.15rem; }
+.kt .kt-lat-con { font-size: 1.25rem; }
+.kt .kt-opt { min-height: calc(var(--lop-dap) * 1.85); }
+.kt .kt-thang { padding-top: 10px; padding-bottom: 10px; }
+/* bảng câu hỏi bật lên (Hộp quà, Bốc thăm, Vòng quay, Dò mìn, Phi tiêu, Đường về đích): bớt lề để vừa màn hình thấp */
+.kt .kt-hop-cau, .kt .kt-boc-cau { padding: 8px 12px; }
+.kt .kt-hop-cau .kt-cau, .kt .kt-boc-cau .kt-cau { padding: clamp(12px, 2vh, 24px) clamp(14px, 2.2vw, 26px); }
+/* Săn kho báu: khi đang hỏi thì rương + ô từ khoá thu gọn một hàng, nhường chỗ cho câu hỏi; lúc giải từ khoá thì to lại */
+.kt .kt-kb { gap: 10px; padding: 10px 18px; overflow-y: auto; }
+.kt .kt-kb:not(.is-doan) .kt-kb-dau { padding: 6px 20px 6px 12px; border-radius: 20px; }
+.kt .kt-kb:not(.is-doan) .kt-kb-ruong .kt-sp { width: clamp(60px, min(6vw, 9vh), 92px); }
+.kt .kt-kb:not(.is-doan) .kt-kb-o { width: clamp(40px, min(4.6vw, 6.4vh), 60px); height: clamp(40px, min(4.6vw, 6.4vh), 60px); font-size: clamp(1.4rem, min(2.8vw, 4vh), 2rem); border-radius: 12px; }
+.kt .kt-kb:not(.is-doan) .kt-kb-tit { margin-bottom: 4px; }
+.kt .kt-kb:not(.is-doan) .kt-kb-tt { margin-top: 4px; }
+
+/* nút loa nghe: thấp theo chiều cao màn hình để còn chỗ cho 4 lựa chọn */
+.kt .kt-nghe-to { padding-top: clamp(6px, 1.4vh, 14px); padding-bottom: clamp(6px, 1.4vh, 14px); }
+.kt .kt-nghe-to span { font-size: clamp(2.6rem, min(9vw, 9vh), 6rem); }
+
+/* ===== Đồng hồ phản xạ dùng chung (11 trò) — viên thuốc to giữa thanh trên ===== */
+.kt-px {
+  --p: 1; --mau: #3fbf7f;
+  position: fixed; left: 50%; top: 80px; z-index: 70; transform: translate(-100%, -50%);
+  display: flex; align-items: center; gap: 10px; padding: 4px 18px 4px 5px; border-radius: 999px;
+  background: #fff8ec; border: 3px solid #2b1d3a; box-shadow: 0 4px 0 rgba(43, 29, 58, .55); color: #2b1d3a; pointer-events: none;
+}
+.kt-px[hidden] { display: none; }
+.kt-px-vong { width: 42px; height: 42px; border-radius: 50%; background: conic-gradient(var(--mau) calc(var(--p) * 360deg), #e9dfcf 0); border: 3px solid #2b1d3a; position: relative; }
+.kt-px-vong::after { content: '⏱'; position: absolute; inset: 6px; display: grid; place-items: center; border-radius: 50%; background: #fff8ec; font-size: .95rem; }
+.kt-px b { font-size: 2rem; font-weight: 900; line-height: 1; min-width: 1.3em; text-align: center; font-variant-numeric: tabular-nums; }
+.kt-px small { font-weight: 800; font-size: 1rem; white-space: nowrap; }
+.kt-px.is-nhanh { --mau: #3f88c5; }
+.kt-px.is-gap { --mau: #e63946; animation: kt-px-dap .5s ease-in-out infinite alternate; }
+.kt-px.is-gap b { color: #c0392b; }
+.kt-px.is-dung { opacity: .8; }
+.kt-px.is-het { background: #ffe3df; }
+.kt-px.is-het small { color: #c0392b; }
+@keyframes kt-px-dap { to { transform: translate(-100%, -50%) scale(1.1); box-shadow: 0 4px 0 rgba(43, 29, 58, .55), 0 0 22px rgba(230, 57, 70, .7); } }
+@media (prefers-reduced-motion: reduce) { .kt-px.is-gap { animation: none; } }
+
 /* ===== 15. Đặt cược ngôi sao — sân khấu game show, chữ luôn to (cô dặn 2026-12-27) ===== */
 .kt-choi-cuoc {
   --cc-vang: #ffd23f; --cc-vang-dam: #e9a23b; --cc-do: #ff5a5f; --cc-xanh: #3fd08a; --cc-lam: #4cc3ff;
@@ -1242,9 +1308,9 @@ button.kt-min-o[disabled] { cursor: default; opacity: .7; }
   position: relative; display: flex; align-items: center; gap: 10px; padding: 8px 22px 8px 14px; border-radius: 22px;
   background: linear-gradient(180deg, #fff3c4, #ffd76a); border: 4px solid #2b1d3a; box-shadow: 0 6px 0 #120c2c, 0 0 30px rgba(255, 210, 63, .35); color: #2b1d3a;
 }
-.kt-cuoc-hu-ic { font-size: clamp(2.2rem, 4vw, 3rem); filter: drop-shadow(0 3px 0 rgba(43, 29, 58, .3)); }
+.kt-cuoc-hu-ic { font-size: clamp(2rem, min(4vw, 5.6vh), 3rem); filter: drop-shadow(0 3px 0 rgba(43, 29, 58, .3)); }
 .kt-cuoc-hu-so { display: flex; flex-direction: column; align-items: center; line-height: 1; }
-.kt-cuoc-so { font-size: clamp(3rem, 6vw, 4.4rem); font-weight: 900; color: #c0392b; font-variant-numeric: tabular-nums; }
+.kt-cuoc-so { font-size: clamp(2.6rem, min(6vw, 8vh), 4.4rem); font-weight: 900; color: #c0392b; font-variant-numeric: tabular-nums; }
 .kt-cuoc-so.is-len { animation: kt-cuoc-nhay .6s cubic-bezier(.2, .9, .3, 1.5); color: #148a4a; }
 .kt-cuoc-so.is-xuong { animation: kt-cuoc-rung .45s ease; }
 .kt-cuoc-hu-so small { font-weight: 800; font-size: 1rem; letter-spacing: .08em; text-transform: uppercase; }
@@ -1275,12 +1341,12 @@ button.kt-min-o[disabled] { cursor: default; opacity: .7; }
 /* dong ho tron dem nguoc */
 .kt-cuoc-dh {
   --p: 1; --mau: var(--cc-xanh);
-  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: clamp(104px, 11vw, 140px); aspect-ratio: 1; border-radius: 50%;
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: clamp(92px, min(11vw, 15vh), 140px); aspect-ratio: 1; border-radius: 50%;
   background: conic-gradient(var(--mau) calc(var(--p) * 360deg), rgba(255, 255, 255, .14) 0); border: 4px solid #2b1d3a; box-shadow: 0 6px 0 #120c2c; color: #2b1d3a;
 }
 .kt-cuoc-dh::before { content: ''; position: absolute; inset: 11px; border-radius: 50%; background: #fff8ec; border: 3px solid #2b1d3a; }
 .kt-cuoc-dh > * { position: relative; }
-.kt-cuoc-dh b { font-size: clamp(2.6rem, 4.6vw, 3.6rem); font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+.kt-cuoc-dh b { font-size: clamp(2.2rem, min(4.6vw, 6.4vh), 3.6rem); font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
 .kt-cuoc-dh small { font-weight: 800; font-size: .95rem; }
 .kt-cuoc-dh.is-nhanh { --mau: var(--cc-lam); }
 .kt-cuoc-dh.is-gap { --mau: var(--cc-do); animation: kt-cuoc-dap-tim .5s ease-in-out infinite alternate; }
@@ -1294,20 +1360,20 @@ button.kt-min-o[disabled] { cursor: default; opacity: .7; }
 .kt-choi-cuoc .kt-cau-loai { font-size: 1.25rem; }
 .kt-choi-cuoc .kt-cau-kho { font-size: 1.35rem; }
 .kt-choi-cuoc .kt-cau-nhan { font-size: 1.05rem; }
-.kt-choi-cuoc .kt-cau-lenh { font-size: clamp(1.45rem, 2.6vw, 2rem); }
-.kt-choi-cuoc .kt-cau-phu { font-size: clamp(1.3rem, 2.3vw, 1.8rem); }
-.kt-choi-cuoc .kt-cau-lon { font-size: clamp(2.6rem, 5.6vw, 4.2rem); }
-.kt-choi-cuoc .kt-cau-lon.zh { font-size: clamp(4rem, 11vw, 8.5rem); }
-.kt-choi-cuoc .kt-cau-lon.zh.is-dai { font-size: clamp(2.3rem, 4.8vw, 3.8rem); }
-.kt-choi-cuoc .kt-cau-lon.zh.is-rat-dai { font-size: clamp(1.9rem, 3.9vw, 3rem); }
-.kt-choi-cuoc .kt-cau-lon.is-dai { font-size: clamp(1.9rem, 3.6vw, 2.8rem); }
+.kt-choi-cuoc .kt-cau-lenh { font-size: clamp(1.35rem, min(2.6vw, 3.8vh), 2rem); }
+.kt-choi-cuoc .kt-cau-phu { font-size: clamp(1.2rem, min(2.3vw, 3.4vh), 1.8rem); }
+.kt-choi-cuoc .kt-cau-lon { font-size: clamp(2.4rem, min(5.6vw, 8.2vh), 4.2rem); }
+.kt-choi-cuoc .kt-cau-lon.zh { font-size: clamp(3.6rem, min(11vw, 16vh), 8.5rem); }
+.kt-choi-cuoc .kt-cau-lon.zh.is-dai { font-size: clamp(2.1rem, min(4.8vw, 7.2vh), 3.8rem); }
+.kt-choi-cuoc .kt-cau-lon.zh.is-rat-dai { font-size: clamp(1.8rem, min(3.9vw, 5.8vh), 3rem); }
+.kt-choi-cuoc .kt-cau-lon.is-dai { font-size: clamp(1.8rem, min(3.6vw, 5.4vh), 2.8rem); }
 .kt-choi-cuoc .kt-cau-lon.is-rat-dai { font-size: clamp(1.5rem, 2.8vw, 2.1rem); }
-.kt-choi-cuoc .kt-cau-mc { font-size: clamp(1.6rem, 3.2vw, 2.5rem); }
-.kt-choi-cuoc .kt-cau-mc.zh { font-size: clamp(2rem, 4.2vw, 3.2rem); }
+.kt-choi-cuoc .kt-cau-mc { font-size: clamp(1.5rem, min(3.2vw, 4.8vh), 2.5rem); }
+.kt-choi-cuoc .kt-cau-mc.zh { font-size: clamp(1.8rem, min(4.2vw, 6vh), 3.2rem); }
 .kt-choi-cuoc .kt-cau-mc.is-dai { font-size: clamp(1.35rem, 2.6vw, 1.95rem); }
-.kt-choi-cuoc .kt-opt { font-size: clamp(1.3rem, 2.4vw, 1.85rem); min-height: 72px; }
+.kt-choi-cuoc .kt-opt { font-size: clamp(1.3rem, min(2.4vw, 3.6vh), 1.85rem); min-height: clamp(56px, 8vh, 72px); }
 .kt-choi-cuoc .kt-opt b { width: 46px; height: 46px; font-size: 1.2rem; }
-.kt-choi-cuoc .kt-tu-o { font-size: clamp(1.9rem, 4vw, 3rem); }
+.kt-choi-cuoc .kt-tu-o { font-size: clamp(1.8rem, min(4vw, 6vh), 3rem); }
 .kt-choi-cuoc .kt-cham-nut { font-size: 1.3rem; }
 .kt-choi-cuoc .kt-cham-nhan { font-size: 1.2rem; }
 /* man dat cuoc */

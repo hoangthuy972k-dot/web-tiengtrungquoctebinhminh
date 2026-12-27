@@ -744,7 +744,7 @@
     built: false, sound: true,
     goc: null, P: null, loai: [], nhan: '', ky: '',
     src: '', roundSrc: '', classes: [], kids: [], round: {}, absent: {}, dangTai: false, loiDs: '',
-    mode: 'hop', gheGiay: 60, dangLoai: ['xepcau', 'dich'], tocGiay: 15, cuocGiay: 10,
+    mode: 'hop', gheGiay: 60, dangLoai: ['xepcau', 'dich'], tocGiay: 15, cuocGiay: 10, phanXa: 10,
     nho: { da: {}, luot: {}, loai: {} }, log: [], luotSo: 0,
     pha: 'sanh', cur: null, van: 0, dk: [], busy: false, soCu: '', soMs: 0
   };
@@ -899,7 +899,7 @@
 
   /* ---------------- luu lua chon ---------------- */
   function luuPref() {
-    ghiLS(PREF_KEY, { src: S.src, mode: S.mode, gheGiay: S.gheGiay, dangLoai: S.dangLoai, tocGiay: S.tocGiay, cuocGiay: S.cuocGiay, sound: S.sound });
+    ghiLS(PREF_KEY, { src: S.src, mode: S.mode, gheGiay: S.gheGiay, dangLoai: S.dangLoai, tocGiay: S.tocGiay, cuocGiay: S.cuocGiay, phanXa: S.phanXa, sound: S.sound });
   }
   function napPref() {
     var p = docLS(PREF_KEY, {});
@@ -910,6 +910,7 @@
     if (!S.dangLoai.length) S.dangLoai = ['xepcau', 'dich'];
     S.tocGiay = [10, 15, 20, 30].indexOf(p.tocGiay) >= 0 ? p.tocGiay : 15;
     S.cuocGiay = [8, 10, 15, 20].indexOf(p.cuocGiay) >= 0 ? p.cuocGiay : 10;
+    S.phanXa = PX_DS.indexOf(p.phanXa) >= 0 ? p.phanXa : 10;
     S.sound = p.sound !== false;
   }
 
@@ -942,6 +943,7 @@
       '<main class="kt-man" id="ktMan"></main>' +
       '<p class="kt-phim" id="ktPhim" aria-hidden="true"></p>' +
       '<div class="kt-toast" id="ktToast" role="status" aria-live="polite"></div>' +
+      '<div class="kt-px" id="ktPx" role="timer" aria-live="off" hidden></div>' +
       '<div class="kt-lop" id="ktLop" hidden><div class="kt-lop-the" id="ktLopThe"></div></div>' +
       '<div class="kt-panel" id="ktPanel" hidden><div class="kt-panel-card" id="ktPanelCard" role="dialog" aria-modal="true"></div></div>';
     document.body.appendChild(root);
@@ -951,6 +953,7 @@
     root.addEventListener('click', bam);
     $('#ktPanel').addEventListener('click', function (e) { if (e.target.id === 'ktPanel') dongPanel(); });
     window.addEventListener('keydown', phim, true);
+    setInterval(pxTick, 150); // dong ho phan xa: chi chay sau khi da dung khung
     S.built = true;
   }
 
@@ -2252,7 +2255,7 @@
       } else {
         than = htmlCau(g.q, { lo: g.lo, chon: g.chon, moi: moi, khoa: g.khoa, nhan: 'Câu ' + (g.i + 1) + '/' + g.n }) + thanhCham(g, 'thang');
       }
-      man.innerHTML = khung('kb', '<div class="kt-kb">' + dau + '<div class="kt-dang-the">' + than + '</div></div>',
+      man.innerHTML = khung('kb', '<div class="kt-kb' + (g.doan ? ' is-doan' : '') + '">' + dau + '<div class="kt-dang-the">' + than + '</div></div>',
         'Đúng: <b>' + g.dung + '</b>/' + g.i);
       phimTat();
     },
@@ -2611,9 +2614,10 @@
       var c = cauTheo(thu[t], null);
       if (!c) continue;
       q = c;
-      if (!g.daId[idCau(c)]) break;
+      // 3 lan dau: bo qua neu trung dang voi cau truoc (cho cau ke tiep khac kieu, vui hon)
+      if (!g.daId[idCau(c)] && (t >= 3 || c.loai !== g.loaiTruoc)) break;
     }
-    if (q) g.daId[idCau(q)] = 1;
+    if (q) { g.daId[idCau(q)] = 1; g.loaiTruoc = q.loai; }
     return q;
   }
   function taoChuoi(cfg) {
@@ -2952,7 +2956,68 @@
       return '<button type="button" data-k="cai" data-v="' + key + ':' + n + '" class="' + (n === cur ? 'is-on' : '') + '">' + n + dv + '</button>';
     }).join('') + '</span></div>';
   }
-  function htmlCai() {
+
+  /* ---- Dong ho phan xa dung chung (2026-12-27, co giao: 'toi uu cac tro' sau khi thich dong ho o Dat cuoc):
+     11 tro hoi tung cau (tru Ghe nong, Lat the, Nhanh tay, Dat cuoc da co dong ho rieng). Cau hien ra la chay;
+     cau vua ×1,5 thoi gian, cau kho ×2; xem dap an / chon dap an / cham thi dung; het gio -> cham 0 (sai).
+     Tam dung khi mo bang phu (lop/panel) hoac tab bi an. Dung g.q chung cua moi tro nen khong sua tung tro. */
+  var PX_MODE = { hop: 1, thang: 1, boc: 1, dang: 1, quay: 1, min: 1, kb: 1, tieu: 1, co: 1, tau: 1, keo: 1 };
+  var PX_DS = [0, 8, 10, 15];
+  var px = { q: null, han: 0, tong: 0, luc: 0, het: false, bip: 0 };
+  function pxAn() { var el = root && $('#ktPx'); if (el && !el.hidden) el.hidden = true; }
+  function pxVe(el, p, chu, nho, cls) {
+    el.className = 'kt-px' + (cls ? ' ' + cls : '');
+    el.style.setProperty('--p', p.toFixed(3));
+    el.innerHTML = '<i class="kt-px-vong" aria-hidden="true"></i><b>' + chu + '</b><small>' + nho + '</small>';
+    var st = man && man.querySelector('.kt-strip');
+    // dat ben trai nut 'Dung luot' (giua thanh tren la nhan 'La 1/10', 'Hop 1'... cua bang cau hoi bat len)
+    if (st) {
+      var r = st.getBoundingClientRect(), nut = st.querySelector('.kt-btn3'), rn = nut ? nut.getBoundingClientRect() : null;
+      el.style.top = (r.top + r.height / 2) + 'px';
+      el.style.left = ((rn ? rn.left : r.right) - 14) + 'px';
+    }
+    el.hidden = false;
+  }
+  function pxTick() {
+    var now = Date.now(), dt = now - (px.luc || now);
+    px.luc = now;
+    var el = root && $('#ktPx');
+    if (!el || root.hidden || S.pha !== 'choi' || !S.cur || !PX_MODE[S.cur.mode] || !S.phanXa) { pxAn(); px.q = null; return; }
+    var g = S.cur.g, q = g && g.q;
+    if (!q || g.het) { pxAn(); px.q = null; return; }
+    if (q !== px.q) {
+      px.q = q; px.het = false; px.bip = 3;
+      px.tong = S.phanXa * 1000 * (q.kho >= 3 ? 2 : q.kho === 2 ? 1.5 : 1) + (q.tuDoc === 'de' ? 1500 : 0);
+      px.han = now + px.tong + 700; // 0,7 giay cho hieu ung mo hop / quay xong
+    }
+    if (g.lo || g.cho || g.khoa) {
+      pxVe(el, 0, px.het ? '⏰' : '⏸', px.het ? 'Hết giờ!' : 'Đã dừng', px.het ? 'is-het' : 'is-dung');
+      return;
+    }
+    // tam dung: bang phu dang mo, tab an, hoac Leo thang dang dem 15 giay 'Hoi ban cung ban'
+    if (!lop.hidden || !$('#ktPanel').hidden || document.hidden || g.banHet > 0) { px.han += dt; return; }
+    var con = px.han - now;
+    if (con <= 0) {
+      px.het = true; g.hetGio = true;
+      sndHet();
+      bao('⏰ Hết giờ!');
+      HANH.cham(0);
+      return;
+    }
+    if (con < px.bip * 1000) { px.bip--; tone(880, 0.07, 'square', 0.05); }
+    var giay = Math.ceil(Math.min(con, px.tong) / 1000);
+    pxVe(el, Math.min(1, con / px.tong), giay, con > px.tong / 2 ? '⚡ nhanh' : 'giây', con < 4000 ? 'is-gap' : con > px.tong / 2 ? 'is-nhanh' : '');
+  }
+  function hangPhanXa() {
+    return '<div class="kt-cai-hang"><span class="kt-cai-nhan">⏱️ Đồng hồ phản xạ</span><span class="kt-seg">' + PX_DS.map(function (n) {
+        return '<button type="button" data-k="cai" data-v="phanXa:' + n + '" class="' + (n === S.phanXa ? 'is-on' : '') + '">' + (n ? n + ' giây' : 'Tắt') + '</button>';
+      }).join('') + '</span></div>' +
+      '<p class="kt-cai-mo">' + (S.phanXa
+        ? 'Câu hiện ra là đồng hồ chạy (câu ★★ được ×1,5 thời gian, câu ★★★ ×2). Hết giờ tự tính sai; bấm “Xem đáp án” hoặc chọn đáp án thì đồng hồ dừng.'
+        : 'Đồng hồ đang tắt — học sinh trả lời không giới hạn thời gian.') + '</p>';
+  }
+  function htmlCai() { return htmlCaiGoc() + (PX_MODE[S.mode] ? hangPhanXa() : ''); }
+  function htmlCaiGoc() {
     var m = S.mode, moi = '<b>Mỗi lượt 10 câu.</b> ';
     if (m === 'hop') return '<p class="kt-cai-mo">' + moi + '12 hộp: 4 🍬 dễ (1 điểm) · 4 🍀 vừa (2 điểm) · 3 🌶️ khó (3 điểm) · 1 ⭐ ngôi sao may mắn (câu bất kỳ, điểm ×2) — em mở 10 hộp. Mỗi bạn được đổi câu 1 lần.</p>';
     if (m === 'thang') return '<p class="kt-cai-mo">' + moi + '10 bậc khó dần (đọc/nghe từ → nghĩa, chữ Hán → ngữ pháp, điền từ → dịch, xếp câu, sửa câu → đặt câu, hỏi – đáp). Đúng leo 1 bậc, sai đứng yên và hỏi câu khác cùng độ khó. Điểm = số bậc leo được. Trợ giúp 50:50 và Hỏi bạn cùng bàn (15 giây), mỗi loại 1 lần.</p>';
@@ -3391,7 +3456,7 @@
     },
     cai: function (v) {
       var p = String(v).split(':'), n = +p[1];
-      if (['gheGiay', 'tocGiay', 'cuocGiay'].indexOf(p[0]) < 0 || !n) return;
+      if (['gheGiay', 'tocGiay', 'cuocGiay', 'phanXa'].indexOf(p[0]) < 0 || (!n && p[0] !== 'phanXa')) return;
       S[p[0]] = n;
       luuPref();
       veSanh();

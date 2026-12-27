@@ -3,7 +3,7 @@
 //  - Tin TU DONG tu so lieu hoc that (KHONG co chu tu hoc sinh viet -> an toan cho tre, co khong phai duyet):
 //      chuoi  🔥 chuoi ngay hoc dat moc 3/7/14/21/30/50/75/100/150/200/365 ngay (scores.studyDays; ngay dung the giu chuoi /
 //               sua chuoi cua chuoi-giu.js giu chuoi khong gay nhung khong cong ngay)
-//      bai    📘 qua Kiem tra cuoi cua 1 bai (part_done 'final', dung >= 60%) — moi bai 1 lan
+//      bai    📘 qua Kiem tra cuoi cua 1 bai (part_done 'final', dung >= 70% nhu muc qua bai cua web) — moi bai 1 lan
 //      sao3   🎮 dat 3 sao o man choi moi (/game, man-choi.js) — so voi lan xem truoc (lan dau chi ghi moc, khong dang)
 //      hang   🏅 len hang o Giai dau tuan (giai-dau.js kq.di = 'len'); xuong / giu hang KHONG dang
 //      thi    🎓 dat de thi thu HSK (exam_attempts, diem >= passScore); cong dong chi dang neu em da dong y Bang vang
@@ -19,6 +19,9 @@
 //    mo bang tin (toi da 1 lan / 15 phut / em). kiemLop / kiemNhom (bai co giao, chuoi nhom) toi da 1 lan / 2 phut.
 //    Id tin = bam sha1 cua khoa (khoa co ma tai khoan) -> khong lo id, khong trung tin.
 //  - KHONG gui thong bao day moi.
+//  - Tin HOC SINH TU DANG (l = 'hs', 2026-12-27): xem bang-tin-hs.js (chu + the bai / ket qua / 1 anh, loc an toan, bao tin,
+//    ai da xem, co duyet o /admin). Moi hoc sinh da dang nhap deu thay; khach khong thay.
+//    Ten tren MOI tin: ban cung lop -> ten goi ('Lan'); nguoi khac -> ten an ('Lan N.').
 // Luu tru: MySQL bang_tin (id, at_ms, data) + bang_tin_moc (user_id, data: moc man 3 sao, bai da dang, lan kiem);
 //   khong co MySQL thi DATA_DIR/bang_tin.json { tin: {id: tin}, moc: {uid: moc} }. Giu tin 14 ngay.
 // API:
@@ -39,7 +42,7 @@ const NHO_MS = 2 * 60 * 1000;
 const TRANG = 15;
 const MOC_CHUOI = [3, 7, 14, 21, 30, 50, 75, 100, 150, 200, 365];
 const MOC_NHOM = [3, 7, 14, 30, 50, 100];
-const DAT_BAI = 0.6;
+const DAT_BAI = 0.7;
 const CV = {
   vo: { ic: '👏', ten: 'Vỗ tay' }, lua: { ic: '🔥', ten: 'Cháy quá' }, tim: { ic: '❤️', ten: 'Thích' }, co: { ic: '💪', ten: 'Cố lên' },
   jy: { zh: '加油！', vn: 'cố lên' }, tb: { zh: '太棒了！', vn: 'tuyệt quá' }, zb: { zh: '你真棒！', vn: 'em giỏi quá' },
@@ -85,6 +88,7 @@ const MUC = (() => {
 const linkBai = (url) => (/^\/lessons\/.+\.html$/.test(url) ? '/?hoc=' + url.slice('/lessons/'.length, -'.html'.length) : '/');
 
 module.exports = function (app, o) {
+  let HS = null; // bang-tin-hs.js (gan o cuoi)
   const FILE = path.join(o.DATA_DIR, 'bang_tin.json');
   let S = null; // { tin: {id: {id, l, u, lop, tv, at, x, r}}, moc: {uid: {m3: [], b: [], lan}} }
 
@@ -92,8 +96,14 @@ module.exports = function (app, o) {
   async function initTable() {
     if (o.USE_DB) {
       await o.db().query('CREATE TABLE IF NOT EXISTS bang_tin (id VARCHAR(16) NOT NULL PRIMARY KEY, at_ms BIGINT NOT NULL, data TEXT NOT NULL, INDEX idx_at (at_ms))');
+      // tin hoc sinh co danh sach nguoi xem (toi da 300) -> TEXT (64 KB) co the khong du: doi 1 lan sang MEDIUMTEXT
+      try {
+        const [c] = await o.db().query("SELECT DATA_TYPE AS t FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'bang_tin' AND COLUMN_NAME = 'data'");
+        if (c.length && String(c[0].t).toLowerCase() === 'text') await o.db().query('ALTER TABLE bang_tin MODIFY data MEDIUMTEXT NOT NULL');
+      } catch (e) { console.error('bang-tin: doi cot data loi —', e.message); }
       await o.db().query('CREATE TABLE IF NOT EXISTS bang_tin_moc (user_id VARCHAR(36) NOT NULL PRIMARY KEY, data MEDIUMTEXT NOT NULL, updated_ms BIGINT NOT NULL DEFAULT 0)');
     }
+    if (HS) await HS.initTable();
     await nap();
   }
   let dangNap = null;
@@ -101,18 +111,20 @@ module.exports = function (app, o) {
     if (S) return Promise.resolve(S);
     if (dangNap) return dangNap;
     dangNap = (async () => {
-      const moi = { tin: {}, moc: {} };
+      const moi = { tin: {}, moc: {}, anh: {} };
       const han = Date.now() - GIU_NGAY * NGAY_MS;
       if (!o.USE_DB) {
         const f = o.readJsonFile(FILE) || {};
         Object.values(f.tin || {}).forEach((t) => { if (t && t.at >= han) moi.tin[t.id] = t; });
         moi.moc = f.moc || {};
+        moi.anh = f.anh || {};
       } else {
         const [a] = await o.db().query('SELECT id, data FROM bang_tin WHERE at_ms >= ?', [han]);
         a.forEach((r) => { try { moi.tin[r.id] = JSON.parse(r.data); } catch (e) { /* bo qua */ } });
         const [b] = await o.db().query('SELECT user_id, data FROM bang_tin_moc');
         b.forEach((r) => { try { moi.moc[r.user_id] = JSON.parse(r.data); } catch (e) { /* bo qua */ } });
       }
+      if (HS) await HS.napAnh(moi);
       S = moi;
       return S;
     })();
@@ -130,7 +142,7 @@ module.exports = function (app, o) {
   async function ghiNgay() {
     const tins = Array.from(choTin), mocs = Array.from(choMoc);
     choTin.clear(); choMoc.clear();
-    if (!o.USE_DB) { o.writeJsonFile(FILE, { tin: S.tin, moc: S.moc }); return; }
+    if (!o.USE_DB) { o.writeJsonFile(FILE, { tin: S.tin, moc: S.moc, anh: S.anh || {} }); return; }
     for (const id of tins) {
       const t = S.tin[id];
       if (t) await o.db().query('INSERT INTO bang_tin (id, at_ms, data) VALUES (?,?,?) ON DUPLICATE KEY UPDATE data = VALUES(data), at_ms = VALUES(at_ms)', [id, t.at, JSON.stringify(t)]);
@@ -386,7 +398,8 @@ module.exports = function (app, o) {
 
   /* ---------------- xem tin ---------------- */
   // Tin nao em thay: lop -> tin ban cung lop + tin cua lop; cong dong -> tin ca nhan + chuoi nhom ghep doi
-  function thayDuoc(t, lop, dy) {
+  function thayDuoc(t, lop, dy, uid) {
+    if (t.l === 'hs') return !!uid && (t.u === uid || (!t.an && t.gv !== 'an'));
     if (lop) {
       if (t.lop) return t.lop === lop.id;
       if (t.tv) return false;
@@ -400,7 +413,7 @@ module.exports = function (app, o) {
   function veTin(t, uid, lop, tenTk, dangNhap) {
     const tenCua = (u) => {
       if (u === uid) return 'Em';
-      if (lop) return tenGoi(lop.tenRo[u] || tenTk[u]);
+      if (lop && lop.ban.has(u)) return tenGoi(lop.tenRo[u] || tenTk[u]);
       return o.tenCongKhai ? o.tenCongKhai(tenTk[u] || 'Bạn học', false) : tenGoi(tenTk[u]);
     };
     const chuDau = (u) => { const n = tenGoi(tenTk[u] || (lop && lop.tenRo[u]) || 'B'); return n.charAt(0).toUpperCase(); };
@@ -425,6 +438,14 @@ module.exports = function (app, o) {
       v.ten = ds.length > 2 ? ds.slice(0, -1).join(', ') + ' và ' + ds[ds.length - 1] : ds.join(' và ');
       v.chu = '🤝'; v.mau = '#e9a23b';
       v.tieu = 'cùng giữ lửa **' + x.n + ' ngày** liền 🔥'; v.phu = 'Chuỗi nhóm — ngày nào cả nhóm cũng học.'; v.link = '/lop-hoc#chuoi-nhom';
+    }
+    else if (t.l === 'hs') {
+      v.chuTin = x.chu || '';
+      v.the = x.the || null;
+      v.anh = x.anh || '';
+      if (v.la) { v.soXem = Object.keys(t.v || {}).length; v.choDuyet = !!(t.an || t.gv === 'an'); v.coXoa = true; }
+      else { v.baoDuoc = !!dangNhap; v.daBao = !!(uid && t.bc && t.bc[uid]); v.xemTin = true; }
+      v.cungLop = !!(lop && lop.ban.has(t.u));
     }
     // cam xuc
     const dem = {};
@@ -472,7 +493,8 @@ module.exports = function (app, o) {
     const dy = lop ? new Set() : await dongYBangVang();
     const truoc = String(req.query.truoc || '');
     const m = /^(\d{1,15}):([a-f0-9]{16})$/.exec(truoc);
-    let ds = Object.values(S.tin).filter((t) => thayDuoc(t, lop, dy)).sort(sapTin);
+    if (HS) HS.donAnh();
+    let ds = Object.values(S.tin).filter((t) => thayDuoc(t, lop, dy, uid)).sort(sapTin);
     if (m) ds = ds.filter((t) => conTro(t) !== truoc && (t.at < Number(m[1]) || (t.at === Number(m[1]) && t.id < m[2])));
     const trang = ds.slice(0, TRANG);
     const tenTk = await o.loadUserNames();
@@ -487,6 +509,7 @@ module.exports = function (app, o) {
       tin: trang.map((t) => veTin(t, uid, lop, tenTk, !!uid)),
       tiep: ds.length > TRANG ? conTro(trang[trang.length - 1]) : '',
       cv: CV,
+      lyDo: HS ? HS.LY_DO : {},
     });
   }));
   // Dong nho tren trang chu: so tin moi tu lan xem truoc (khong dem tin cua chinh em)
@@ -497,7 +520,7 @@ module.exports = function (app, o) {
     const dy = lop ? new Set() : await dongYBangVang();
     let so = 0, cv = 0;
     Object.values(S.tin).forEach((t) => {
-      if (!thayDuoc(t, lop, dy)) return;
+      if (!thayDuoc(t, lop, dy, uid)) return;
       const cuaEm = uid && (t.u === uid || (t.tv && t.tv.indexOf(uid) >= 0));
       if (cuaEm) { Object.keys(t.r || {}).forEach((u) => { if (u !== uid) cv++; }); return; }
       if (t.at > tu) so++;
@@ -518,7 +541,7 @@ module.exports = function (app, o) {
     const dy = lop ? new Set() : await dongYBangVang();
     const out = await lanLuot(async () => {
       const t = S.tin[id];
-      if (!t || !thayDuoc(t, lop, dy)) return { loi: 404, error: 'Tin này không còn nữa.' };
+      if (!t || !thayDuoc(t, lop, dy, uid)) return { loi: 404, error: 'Tin này không còn nữa.' };
       if (t.u === uid) return { loi: 400, error: 'Đây là tin của em — để các bạn cổ vũ em nhé!' };
       t.r = t.r || {};
       if (t.r[uid] === k) delete t.r[uid]; else t.r[uid] = k;
@@ -530,6 +553,10 @@ module.exports = function (app, o) {
     const v = veTin(out.t, uid, lop, tenTk, true);
     res.json({ id, cv: v.cv, cua: v.cua, tong: v.tong });
   }));
+
+  HS = require('./bang-tin-hs')(app, o, {
+    nap, S: () => S, lanLuot, ghiTre, lopCua, veTin, thayDuoc, MUC, linkBai, docBang, capCuaDe, tenGoi,
+  });
 
   return {
     initTable,

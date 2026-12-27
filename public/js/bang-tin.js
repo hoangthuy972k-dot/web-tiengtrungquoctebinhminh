@@ -2,6 +2,8 @@
    - Tin tự động từ việc học của các bạn cùng lớp (hoặc Cộng đồng Hi Hán nếu em tự học / chưa đăng nhập).
    - Chỉ thả cảm xúc: 👏 🔥 ❤️ 💪 + 3 lời cổ vũ tiếng Trung. Mỗi tin 1 cảm xúc (bấm lại = bỏ).
    - Ghi lần xem (localStorage hyv_bt_xem) để trang chủ đếm "N tin mới".
+   - Tin học sinh tự đăng (l = 'hs', ô đăng tin: bang-tin-dang.js): chữ + thẻ bài / kết quả / 1 ảnh (ảnh tải kèm mã đăng nhập),
+     nút Báo tin, chủ tin xem "👁 N lượt xem" + ai đã xem. Lượt xem: tin hiện ≥ 50% trong 1 giây, gom gửi 4 giây / lần.
    Không phát âm thanh, không gửi thông báo. */
 (function () {
   'use strict';
@@ -12,9 +14,11 @@
   var MOI = document.getElementById('btMoi');
   var EMO = ['vo', 'lua', 'tim', 'co'];
   var LOI = ['jy', 'tb', 'zb'];
-  var IC = { chuoi: '🔥', bai: '📘', sao3: '🎮', hang: '🏅', thi: '🎓', bt: '📝', kh: '📚', nhom: '🤝' };
+  var IC = { chuoi: '🔥', bai: '📘', sao3: '🎮', hang: '🏅', thi: '🎓', bt: '📝', kh: '📚', nhom: '🤝', hs: '💬' };
   var S = { tin: {}, thuTu: [], tiep: '', dang: false, cv: null, khach: true, loai: '', nhomNgay: '' };
   var ITEM_VE = 'hyv_bt_xem';
+  var ANH = {}; // id anh -> object URL da tai
+  var LY = {};
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   // **dam** -> <b> (sau khi da esc), chu Han -> lang zh
@@ -89,21 +93,45 @@
     }).join(' ');
     return '<p class="bt-cua-em is-co"><span class="bt-cua-ic">' + ic + '</span> <b>' + ban + ' bạn</b> cổ vũ em</p>';
   }
+  function htmlThe(c) {
+    if (!c) return '';
+    var trong = '<span class="bt-the-ic" aria-hidden="true">' + esc(c.ic || '✨') + '</span><span class="bt-the-chu"><b>' + dep(c.tieu) + '</b>' + (c.phu ? '<small>' + dep(c.phu) + '</small>' : '') + '</span>';
+    return c.link ? '<a class="bt-gan loai-' + esc(c.loai) + '" href="' + esc(c.link) + '">' + trong + '<span class="bt-the-mui" aria-hidden="true">›</span></a>'
+      : '<div class="bt-gan loai-' + esc(c.loai) + '">' + trong + '</div>';
+  }
+  function htmlAnh(id) {
+    if (!id) return '';
+    return '<div class="bt-anh" data-anh="' + esc(id) + '">' + (ANH[id] ? '<img src="' + ANH[id] + '" alt="Ảnh bạn đăng">' : '<span class="bt-anh-cho">Đang tải ảnh…</span>') + '</div>';
+  }
+  function htmlChanHs(t) {
+    if (t.la) {
+      return (t.choDuyet ? '<p class="bt-cho-duyet">⏳ Tin đang tạm ẩn để cô xem lại. Các bạn chưa thấy tin này.</p>' : '') +
+        '<div class="bt-chan-hs"><button type="button" class="bt-nut-nho" data-xem-ai>👁 ' + (t.soXem || 0) + ' lượt xem</button>' +
+        '<button type="button" class="bt-nut-nho is-nhat" data-xoa>Xoá tin</button></div>';
+    }
+    if (!t.baoDuoc) return '';
+    if (t.daBao) return '<div class="bt-chan-hs"><span class="bt-da-bao">✓ Em đã báo tin này — cô sẽ xem</span></div>';
+    var ly = Object.keys(LY).map(function (k) { return '<button type="button" class="bt-ly" data-ly="' + esc(k) + '">' + esc(LY[k]) + '</button>'; }).join('');
+    return '<div class="bt-chan-hs"><button type="button" class="bt-nut-nho is-nhat" data-bao aria-expanded="false">⚑ Báo tin</button></div>' +
+      '<div class="bt-bao-hop" hidden><p>Tin này có gì chưa ổn hả em?</p><div class="bt-ly-ds">' + ly + '</div></div>';
+  }
   function htmlTin(t) {
+    var hs = t.l === 'hs';
     var link = t.link ? '<a class="bt-xem" href="' + esc(t.link) + '">' + (t.l === 'bt' || t.l === 'bai' ? 'Học bài này' : t.l === 'sao3' ? 'Chơi ngay' : 'Xem') + ' →</a>' : '';
     var chan = t.la && t.l !== 'nhom' ? htmlCuaEm(t) : t.thaDuoc ? htmlCv(t) : S.khach && t.tong ? '<p class="bt-khach-cv">' + t.tong + ' bạn đã cổ vũ · <a href="' + linkDangNhap() + '">đăng nhập</a> để cổ vũ cùng</p>' : '';
     if (t.l === 'nhom' && t.la) chan = htmlCuaEm(t);
     var chuAv = t.chu && t.chu.length === 1 && /[\u3400-\u9fff]/.test(t.chu) ? '<span lang="zh-CN" class="zh">' + esc(t.chu) + '</span>' : esc(t.chu || '•');
-    return '<article class="bt-the loai-' + esc(t.l) + (t.la ? ' is-em' : '') + '" data-id="' + esc(t.id) + '">' +
+    var than = hs
+      ? (t.chuTin ? '<p class="bt-chu-hs">' + dep(t.chuTin.replace(/\*\*/g, '')) + '</p>' : '') + htmlThe(t.the) + htmlAnh(t.anh)
+      : (t.phu || link ? '<div class="bt-phu">' + (t.phu ? '<p>' + dep(t.phu) + '</p>' : '') + link + '</div>' : '');
+    return '<article class="bt-the loai-' + esc(t.l) + (t.la ? ' is-em' : '') + '" data-id="' + esc(t.id) + '"' + (hs && t.xemTin ? ' data-xem-tin="1"' : '') + '>' +
       '<div class="bt-dau-tin">' +
         '<span class="bt-av" style="--mau:' + esc(t.mau) + '" aria-hidden="true">' + chuAv + '<span class="bt-loai-ic">' + (IC[t.l] || '✨') + '</span></span>' +
         '<div class="bt-noi">' +
-          '<p class="bt-cau"><b class="bt-ten">' + esc(t.ten) + '</b> ' + dep(t.tieu) + '</p>' +
+          '<p class="bt-cau"><b class="bt-ten">' + esc(t.ten) + '</b> ' + (hs ? (t.cungLop && !t.la ? '<span class="bt-nhan-lop">cùng lớp</span>' : '') : dep(t.tieu)) + '</p>' +
           '<p class="bt-luc"><time datetime="' + new Date(t.at).toISOString() + '">' + esc(luc(t.at)) + '</time>' + (t.la ? ' · <span class="bt-cua-em-nhan">tin của em</span>' : '') + '</p>' +
         '</div>' +
-      '</div>' +
-      (t.phu || link ? '<div class="bt-phu">' + (t.phu ? '<p>' + dep(t.phu) + '</p>' : '') + link + '</div>' : '') +
-      chan +
+      '</div>' + than + chan + (hs ? htmlChanHs(t) : '') +
     '</article>';
   }
   function veThem(ds) {
@@ -116,6 +144,7 @@
       html += htmlTin(t);
     });
     DS.insertAdjacentHTML('beforeend', html);
+    quanSat(DS);
   }
   function veLai(id) {
     var el = DS.querySelector('.bt-the[data-id="' + id + '"]');
@@ -126,6 +155,7 @@
     var moi = tmp.firstChild;
     el.parentNode.replaceChild(moi, el);
     if (mo) moLoi(moi, true);
+    quanSat(moi.parentNode);
     return moi;
   }
   function moLoi(the, mo) {
@@ -190,6 +220,7 @@
     goi('GET', '/api/bang-tin' + (dau ? '' : '?truoc=' + encodeURIComponent(S.tiep)))
       .then(function (d) {
         S.cv = d.cv || S.cv;
+        LY = d.lyDo || LY;
         S.khach = !!d.khach;
         S.loai = d.loai;
         if (dau) {
@@ -239,6 +270,102 @@
         baoLoi(e.message);
       });
   }
+  /* ───────── tin học sinh: ảnh, lượt xem, báo tin, xoá ───────── */
+  var hdrAuth = function () { var t = token(); return t ? { Authorization: 'Bearer ' + t } : {}; };
+  function taiAnh(hop) {
+    var id = hop.getAttribute('data-anh');
+    if (!id || hop.getAttribute('data-dang')) return;
+    if (ANH[id]) { hop.innerHTML = '<img src="' + ANH[id] + '" alt="Ảnh bạn đăng">'; return; }
+    hop.setAttribute('data-dang', '1');
+    fetch('/api/bang-tin/anh/' + encodeURIComponent(id), { headers: hdrAuth() })
+      .then(function (r) { if (!r.ok) throw new Error(); return r.blob(); })
+      .then(function (b) { ANH[id] = URL.createObjectURL(b); hop.innerHTML = '<img src="' + ANH[id] + '" alt="Ảnh bạn đăng">'; })
+      .catch(function () { hop.innerHTML = '<span class="bt-anh-cho">Không tải được ảnh</span>'; });
+  }
+  var hangXem = {}, daXem = {}, henXem = {};
+  var ioAnh = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { ioAnh.unobserve(e.target); taiAnh(e.target); } });
+  }, { rootMargin: '400px 0px' }) : null;
+  var ioXem = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var id = e.target.getAttribute('data-id');
+      if (!id || daXem[id]) return;
+      if (e.isIntersecting && e.intersectionRatio >= 0.5) {
+        if (!henXem[id]) henXem[id] = setTimeout(function () { daXem[id] = 1; hangXem[id] = 1; delete henXem[id]; }, 1000);
+      } else if (henXem[id]) { clearTimeout(henXem[id]); delete henXem[id]; }
+    });
+  }, { threshold: [0, 0.5, 1] }) : null;
+  function quanSat(goc) {
+    if (!goc || !goc.querySelectorAll) return;
+    var a = goc.querySelectorAll('.bt-anh[data-anh]:not([data-ql])');
+    for (var i = 0; i < a.length; i++) { a[i].setAttribute('data-ql', '1'); if (ioAnh) ioAnh.observe(a[i]); else taiAnh(a[i]); }
+    var x = goc.querySelectorAll('.bt-the[data-xem-tin]:not([data-ql])');
+    for (var j = 0; j < x.length; j++) { x[j].setAttribute('data-ql', '1'); if (ioXem && !daXem[x[j].getAttribute('data-id')]) ioXem.observe(x[j]); }
+  }
+  function guiXem() {
+    var ids = Object.keys(hangXem);
+    if (!ids.length || !token()) return;
+    hangXem = {};
+    fetch('/api/bang-tin/xem', { method: 'POST', keepalive: true, headers: Object.assign({ 'Content-Type': 'application/json' }, hdrAuth()), body: JSON.stringify({ ids: ids.slice(0, 30) }) }).catch(function () { /* bo qua */ });
+  }
+  setInterval(guiXem, 4000);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') guiXem(); });
+  window.addEventListener('pagehide', guiXem);
+
+  function baoTin(id, k, nut) {
+    nut.disabled = true;
+    goi('POST', '/api/bang-tin/bao', { id: id, ly: k }).then(function (d) {
+      var t = S.tin[id]; if (t) t.daBao = true;
+      veLai(id);
+      baoLoi(d.an ? 'Cảm ơn em! Tin đã được ẩn để cô xem lại.' : 'Cảm ơn em đã báo — cô sẽ xem tin này.');
+    }).catch(function (e) { nut.disabled = false; baoLoi(e.message); });
+  }
+  function xoaTin(id, nut) {
+    if (!window.confirm('Xoá tin này của em? Xoá rồi không lấy lại được.')) return;
+    nut.disabled = true;
+    goi('POST', '/api/bang-tin/xoa', { id: id }).then(function () {
+      var el = DS.querySelector('.bt-the[data-id="' + id + '"]');
+      if (el) el.parentNode.removeChild(el);
+      delete S.tin[id];
+      baoLoi('Đã xoá tin.');
+    }).catch(function (e) { nut.disabled = false; baoLoi(e.message); });
+  }
+  // Danh sach ai da xem (chi chu tin)
+  function aiDaXem(id) {
+    var nen = document.createElement('div');
+    nen.className = 'bt-tam';
+    nen.innerHTML = '<div class="bt-tam-hop" role="dialog" aria-modal="true" aria-labelledby="btTamTieu"><div class="bt-tam-dau"><h2 id="btTamTieu">👁 Ai đã xem tin của em</h2>' +
+      '<button type="button" class="bt-tam-dong" aria-label="Đóng">✕</button></div><div class="bt-tam-than"><p class="bt-tam-cho">Đang tải…</p></div></div>';
+    document.body.appendChild(nen);
+    var dong = function () { if (nen.parentNode) nen.parentNode.removeChild(nen); document.removeEventListener('keydown', phim); };
+    var phim = function (e) { if (e.key === 'Escape') dong(); };
+    document.addEventListener('keydown', phim);
+    nen.addEventListener('click', function (e) { if (e.target === nen || (e.target.closest && e.target.closest('.bt-tam-dong'))) dong(); });
+    nen.querySelector('.bt-tam-dong').focus();
+    goi('GET', '/api/bang-tin/xem/' + encodeURIComponent(id)).then(function (d) {
+      var than = nen.querySelector('.bt-tam-than');
+      if (!d.ds.length) { than.innerHTML = '<p class="bt-tam-cho">Chưa có bạn nào xem — chờ chút nhé!</p>'; return; }
+      than.innerHTML = '<p class="bt-tam-tong">' + d.tong + ' bạn đã xem</p><ul class="bt-tam-ds">' + d.ds.map(function (x) {
+        return '<li><span class="bt-tam-av" aria-hidden="true">' + esc(String(x.ten || '?').charAt(0).toUpperCase()) + '</span><b>' + esc(x.ten) + '</b>' +
+          (x.cungLop ? '<span class="bt-nhan-lop">cùng lớp</span>' : '') + '<time>' + esc(luc(x.at)) + '</time></li>';
+      }).join('') + '</ul>';
+    }).catch(function (e) { nen.querySelector('.bt-tam-than').innerHTML = '<p class="bt-tam-cho">' + esc(e.message) + '</p>'; });
+  }
+  // o dang tin (bang-tin-dang.js) goi khi dang xong: dua tin moi len dau
+  window.BangTin = {
+    goi: goi, esc: esc, token: token, baoLoi: function (m) { baoLoi(m); },
+    themDau: function (t) {
+      S.tin[t.id] = t;
+      var trong = DS.querySelector('.bt-trong');
+      if (trong) DS.innerHTML = '';
+      var dauNgay = DS.querySelector('.bt-ngay');
+      var html = (dauNgay && dauNgay.textContent === 'Hôm nay' ? '' : '<h2 class="bt-ngay">Hôm nay</h2>') + htmlTin(t);
+      if (dauNgay && dauNgay.textContent === 'Hôm nay') dauNgay.insertAdjacentHTML('afterend', html);
+      else DS.insertAdjacentHTML('afterbegin', html);
+      quanSat(DS);
+    },
+  };
+
   DS.addEventListener('click', function (ev) {
     var el = ev.target;
     while (el && el !== DS && !(el.tagName === 'BUTTON')) el = el.parentNode;
@@ -248,6 +375,10 @@
     if (!the) return;
     var id = the.getAttribute('data-id');
     if (el.classList.contains('bt-mo-loi')) { moLoi(the, the.querySelector('.bt-loi').hidden); return; }
+    if (el.hasAttribute('data-xem-ai')) { aiDaXem(id); return; }
+    if (el.hasAttribute('data-xoa')) { xoaTin(id, el); return; }
+    if (el.hasAttribute('data-bao')) { var h = the.querySelector('.bt-bao-hop'); h.hidden = !h.hidden; el.setAttribute('aria-expanded', h.hidden ? 'false' : 'true'); return; }
+    if (el.hasAttribute('data-ly')) { baoTin(id, el.getAttribute('data-ly'), el); return; }
     var k = el.getAttribute('data-k');
     if (k) tha(id, k, el);
   });

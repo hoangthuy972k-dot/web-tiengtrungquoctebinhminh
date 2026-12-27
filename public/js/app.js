@@ -5777,8 +5777,10 @@
       : kyLucMoi
         ? 'Kỷ lục cũ ' + prevPct + '% → mới <b>' + pct + '%</b> 🎉'
         : 'Kỷ lục cũ ' + prevPct + '% → lần này <b>' + pct + '%</b>';
-    var trangThai = pass ? '<p class="fq-pass is-ok">✓ Đạt từ 70% — đã qua bài này</p>'
-      : datTruoc ? '<p class="fq-pass is-ok">✓ Bài này em đã qua từ trước (kỷ lục ' + prevPct + '%)</p>'
+    // Bang tin (/bang-tin?chia=qua:<bai>): khoe qua bai — may chu tu kiem diem that (part_done 'final' >= 70%)
+    var chiaBt = auth && auth.token && st.lesson && st.lesson.fullPageUrl ? '<p class="fq-chia"><a class="btn btn-outline" href="/bang-tin?chia=' + encodeURIComponent('qua:' + String(st.lesson.fullPageUrl).replace(/^\/lessons\/|\.html$/g, '')) + '">📣 Chia sẻ lên Bảng tin</a></p>' : '';
+    var trangThai = pass ? '<p class="fq-pass is-ok">✓ Đạt từ 70% — đã qua bài này</p>' + chiaBt
+      : datTruoc ? '<p class="fq-pass is-ok">✓ Bài này em đã qua từ trước (kỷ lục ' + prevPct + '%)</p>' + chiaBt
       : '<p class="fq-pass is-bad">Chưa đạt 70% — làm lại để qua bài</p>';
 
     var sai = st.log.filter(function (x) { return !x.ok; });

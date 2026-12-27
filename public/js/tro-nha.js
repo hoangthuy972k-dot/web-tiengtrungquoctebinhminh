@@ -500,6 +500,13 @@
     sk.san.appendChild(b);
     // San choi /game: ghi sao man, nut man tiep theo, gui ky luc len tai khoan (game-hub.js)
     if (window.TroNha.sauVan) window.TroNha.sauVan({ key: key, diem: kq.diem, sao: sao, hop: b, nut: nut });
+    // Bang tin (/bang-tin?chia=tro:<key>): may chu tu lay ky luc + sao man that cua em — dong bo xong roi moi mo trang
+    try { if (window.ManChoi && sao > 0 && /"token"/.test(localStorage.getItem('hyv_auth') || '')) {
+      var chia = tao('button', 'tn-nut tn-kq-chia', '📣 Chia sẻ lên Bảng tin'), diChia = function () { if (!chia.di) { chia.di = 1; location.href = '/bang-tin?chia=' + encodeURIComponent('tro:' + key); } };
+      chia.type = 'button';
+      chia.addEventListener('click', function () { chia.disabled = true; setTimeout(diChia, 3000); setTimeout(function () { window.ManChoi.dongBo(diChia); }, 400); });
+      b.appendChild(chia);
+    } } catch (e) { /* */ }
     if (sao >= 2) keuThang();
     if (sao >= 3 && !itChuyenDong) phaoGiay(b);
     setTimeout(function () { try { (b.querySelector('.tn-nut-chinh') || nut).focus(); } catch (e) { /* */ } }, 50);

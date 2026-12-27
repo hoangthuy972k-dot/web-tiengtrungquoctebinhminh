@@ -121,3 +121,25 @@ nav#homeMoi .hm-chuc small { margin-top: 0; }
   #levelGrid .level-meter { grid-column: 1 / -1; width: 100%; margin: 0; }
   #levelGrid .level-tag { top: 10px; right: 10px; }
 }
+
+/* Dien thoai: phan duoi man hinh dau (o cap do, thong ke, ban do HSK, bang xep hang, chan trang) chi ve khi em cuon toi —
+   lan mo dau trinh duyet bot viec tinh bo cuc, trang chu hien nhanh hon tren may yeu */
+@media (max-width: 759px) {
+  #levelGrid, #statsFold, #hskMapFold, #boardsFold, #footer { content-visibility: auto; contain-intrinsic-size: auto 480px; }
+}
+
+/* O thu 6 "Bạn cùng lớp" (/ban-lop, 2026-12-27): dien thoai la hang ngang gon nhu o Cây chúc Tết, xep ngay duoi;
+   may tinh 720–1199px luoi 3 cot (2 hang), tu 1200px 6 o mot hang */
+nav#homeMoi .hm-ban { --hm-nen: #e4f0ee; --hm-dam: #227580; grid-column: 1 / -1; min-height: 0; flex-direction: row; align-items: center; gap: 12px; }
+nav#homeMoi .hm-ban .hm-ic { margin-bottom: 0; flex: none; }
+nav#homeMoi .hm-ban b { flex: none; }
+nav#homeMoi .hm-ban small { flex: 1 1 auto; min-width: 0; margin-top: 0; }
+@media (min-width: 720px) {
+  nav#homeMoi { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  nav#homeMoi .hm-ban { grid-column: auto; min-height: 118px; flex-direction: column; align-items: flex-start; gap: 0; }
+  nav#homeMoi .hm-ban .hm-ic { margin-bottom: 8px; }
+  nav#homeMoi .hm-ban small { margin-top: 2px; }
+}
+@media (min-width: 1200px) {
+  nav#homeMoi { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}

@@ -5,6 +5,12 @@
    Trang bai hoc (co .site-header) tu gan them nut mat trang / mat troi o goc tren;
    trang chu co nut rieng (#themeToggle, xu ly trong app.js). */
 (function () {
+  // Font Google tai khong chan ve trang (<link media="print" data-font-sau>): tai xong thi bat cho ca trang
+  var fonts = document.querySelectorAll('link[data-font-sau]');
+  for (var i = 0; i < fonts.length; i++) (function (l) {
+    function bat() { l.media = 'all'; }
+    if (l.sheet) bat(); else { l.addEventListener('load', bat); setTimeout(bat, 3000); }
+  })(fonts[i]);
   var KEY = 'hyv_theme';
   var root = document.documentElement;
   try {

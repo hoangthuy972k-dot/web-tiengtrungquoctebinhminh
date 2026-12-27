@@ -4481,6 +4481,7 @@
     $('#lessonHub').dataset.levelId = levelId;
     $('#lessonHubTitle').textContent = 'Bài ' + lesson.number + (lesson.titleHanzi ? ': ' + lesson.titleHanzi : '') + ' – ' + lesson.title;
     if ($('#hubTomTat')) $('#hubTomTat').hidden = !window.TomTatBai;
+    if (!window.TomTatBai) napBoBai().then(function () { if (currentHubLesson === lesson && $('#hubTomTat')) $('#hubTomTat').hidden = !window.TomTatBai; });
     henVeBaiDau();
     // Hoi co (hoi-co.js): nut hoi + cau hoi cua em + hoi dap co ghim duoi bai
     if (window.HoiCo) window.HoiCo.hub({ bai: lesson.fullPageUrl, tenBai: (PRACTICE_LEVEL_LABEL[levelId] || levelId) + ' · Bài ' + lesson.number });
@@ -4855,7 +4856,7 @@
         else if (HUB_TAB_DEFS[k]) window.location.href = lessonHref(lesson.fullPageUrl) + '#' + k;
       });
     });
-    if (window.QuaNhanh) window.QuaNhanh.hub(levelId, lesson, list); // 🧠 Nho lai bai cu (qua-nhanh.js)
+    khiCo('QuaNhanh', function () { if (currentHubLesson === lesson) window.QuaNhanh.hub(levelId, lesson, list); }); // 🧠 Nho lai bai cu (qua-nhanh.js)
   }
 
   var pathState = null; // { levelId, lesson, idx }
@@ -7870,7 +7871,7 @@
     });
 
     $('#vocabPractice').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    if (window.QuaNhanh) window.QuaNhanh.buoc('vocab', levelId, lesson); // ⚡ Qua nhanh (qua-nhanh.js)
+    khiCo('QuaNhanh', function () { if (currentHubLesson === lesson && !$('#vocabPractice').hidden) window.QuaNhanh.buoc('vocab', levelId, lesson); }); // ⚡ Qua nhanh (qua-nhanh.js)
   }
 
   function renderVpTabs() {
@@ -8944,7 +8945,7 @@
       return ensureGrammarFile(levelId).then(function () { showGrammarPracticeCu(lesson); });
     });
     $('#grammarPractice').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    if (window.QuaNhanh) window.QuaNhanh.buoc('grammar', levelId, lesson); // ⚡ Qua nhanh (qua-nhanh.js)
+    khiCo('QuaNhanh', function () { if (currentHubLesson === lesson && !$('#grammarPractice').hidden) window.QuaNhanh.buoc('grammar', levelId, lesson); }); // ⚡ Qua nhanh (qua-nhanh.js)
   }
 
   // Ngu phap chia theo diem — trinh ve dung chung + du lieu tung cap
@@ -8962,6 +8963,35 @@
       el.onerror = function () { resolve(); };
       document.head.appendChild(el);
     });
+  }
+  // Cac phan CHI dung khi dang hoc bai (luyen viet, ke lai, phan biet tu, nghe dien, bai tap sach, tom tat bai, qua nhanh):
+  // khong nap luc mo trang chu nua (trang chu mo nhanh hon tren dien thoai yeu) — nap khi may ranh sau khi trang tai xong,
+  // hoac ngay luc em mo bai / mo phan do (napBoBai, khiCo). Nap 1 lan, file loi thi bo qua (phan do tu an).
+  var BO_BAI_JS = ['/js/luyen-viet.js', '/js/ke-lai.js', '/js/phan-biet.js', '/js/nghe-dien.js', '/js/bai-tap-sgk.js', '/js/tom-tat-bai.js', '/js/qua-nhanh.js'];
+  var BO_BAI_CSS = ['/css/luyen-viet.css', '/css/qua-nhanh.css']; // tom-tat-bai.css van nap san: co ca the ket qua theo ky nang (.fq-kn) cua bai kiem tra cuoi
+  var boBaiHua = null;
+  function napBoBai() {
+    if (boBaiHua) return boBaiHua;
+    var css = BO_BAI_CSS.map(function (h) {
+      if (document.querySelector('link[href^="' + h + '"]')) return Promise.resolve();
+      return new Promise(function (xong) {
+        var l = document.createElement('link');
+        l.rel = 'stylesheet';
+        l.href = window.__assetUrl(h);
+        l.onload = l.onerror = function () { xong(); };
+        document.head.appendChild(l);
+      });
+    });
+    var js = BO_BAI_JS.map(function (src) {
+      return document.querySelector('script[src^="' + src + '"]') ? Promise.resolve() : napScript(src);
+    });
+    boBaiHua = Promise.all(css.concat(js));
+    return boBaiHua;
+  }
+  // co san thi chay ngay; chua co thi nap bo bai roi chay
+  function khiCo(ten, fn) {
+    if (window[ten]) { fn(); return; }
+    napBoBai().then(function () { if (window[ten]) fn(); });
   }
   function ensureNptFiles(levelId) {
     var src = NPT_FILES[levelId];
@@ -9572,7 +9602,8 @@
     if (state.revealed) rpMount(body, scene, dpIndex);
     if (laBaiKhoaDp && state.revealed) dpDocCapBaiKhoa(body, scene, host);
     var ndHop = $('#dpNgheDien', body);
-    if (ndHop && window.NgheDien) {
+    if (ndHop) khiCo('NgheDien', function () {
+      if (!document.body.contains(ndHop)) return; // em da chuyen canh truoc khi nap xong
       var ndData = lessonDataCache[currentHubLesson.fullPageUrl] || {};
       var ndBai = currentHubLesson;
       window.NgheDien.mount(ndHop, {
@@ -9582,7 +9613,7 @@
         say: vpSpeak,
         onDone: function (r) { recordLessonScore(ndBai, 'listenfill', { done: true, correct: r.correct, total: r.total }); }
       });
-    }
+    });
     dpGanNghia(wrap);
     var hopHoi = $('#dpHoi', body);
     if (hopHoi) dpHoi(hopHoi, scene, state, function () { state.revealed = true; renderDialogueScene(); dpSave(); }, 'Xem bài khoá', 'Bỏ qua, xem luôn bài khoá');
@@ -11193,7 +11224,7 @@
     var hop = $('#wrContent');
     hop.className = '';
     hop.innerHTML = '<p style="color:var(--color-gray-500);">Đang tải...</p>';
-    loadLessonRawData(lesson).then(function (data) {
+    napBoBai().then(function () { return loadLessonRawData(lesson); }).then(function (data) {
       if (!data.writingData || !window.LuyenViet) {
         hop.innerHTML = '<p style="color:var(--color-gray-500);">Bài học này chưa có phần luyện viết.</p>';
         return;
@@ -11227,7 +11258,7 @@
     var hop = $('#pbContent');
     hop.className = '';
     hop.innerHTML = '<p style="color:var(--color-gray-500);">Đang tải...</p>';
-    loadLessonRawData(lesson).then(function (data) {
+    napBoBai().then(function () { return loadLessonRawData(lesson); }).then(function (data) {
       if (!data.synonymData || !data.synonymData.length || !window.PhanBiet) {
         hop.innerHTML = '<p style="color:var(--color-gray-500);">Bài học này chưa có phần phân biệt từ gần nghĩa.</p>';
         return;
@@ -11251,7 +11282,7 @@
     var hop = $('#rtContent');
     hop.className = '';
     hop.innerHTML = '<p style="color:var(--color-gray-500);">Đang tải...</p>';
-    loadLessonRawData(lesson).then(function (data) {
+    napBoBai().then(function () { return loadLessonRawData(lesson); }).then(function (data) {
       if (!data.retellData || !window.KeLai) {
         hop.innerHTML = '<p style="color:var(--color-gray-500);">Bài học này chưa có phần kể lại bài đọc.</p>';
         return;
@@ -11845,14 +11876,14 @@
     else if (type === 'sort') renderGameSort(data);
     else if (type === 'errfix') renderGameMcList(data, { wrongPrefix: gpGameData.errorFixMode !== 'wordchoice', blankMode: gpGameData.errorFixMode === 'wordchoice', gameKey: 'errfix' });
     else if (type === 'mc') renderGameMcList(data, { wrongPrefix: false, gameKey: 'mc' });
-    else if (type === 'sgk' && window.BaiTapSgk) {
+    else if (type === 'sgk') khiCo('BaiTapSgk', function () {
       var skBai = currentHubLesson;
       window.BaiTapSgk.mount($('#gpGameArea'), data, {
         key: (skBai.fullPageUrl.match(/([\w-]+)\.html$/) || [])[1] || skBai.fullPageUrl,
         onDone: function (r) { recordGameScore(skBai, 'sgk', r.correct, r.total); },
         onLai: function (x) { return x.kho ? olHtml('sgkKho', x.kho, x.dap) : olHtml('sgkAb', x.ab); }
       });
-    }
+    });
   }
 
   var gmSel = null;
@@ -15364,6 +15395,7 @@
         (rows.length ? '' : '<span class="lop-xong">' + (doneRows.length ? 'Em đã làm hết bài tập 🎉' : 'Thầy cô chưa giao bài nào.') + '</span>') +
         (doneRows.length ? '<button type="button" class="assign-more" id="assignMore" aria-expanded="' + assignShowDone + '">' +
           (assignShowDone ? '▾' : '▸') + ' Đã làm (' + doneRows.length + ')</button>' : '') +
+        '<a class="lop-khh" href="/ban-lop">👥 Bạn cùng lớp →</a>' + // ban-lop.js: the nho cua tung ban cung lop
       '</div>' +
       (assignShowDone && doneRows.length ? '<ol class="assign-list is-done">' + doneRows.join('') + '</ol>' : '');
     box.innerHTML =
@@ -15470,6 +15502,10 @@
     initPinyinToggle();
     initAnswerSounds();
     initShellNav();
+    // nap truoc cac phan bai hoc khi may ranh (trang chu ve xong roi) — em bam vao bai la co ngay
+    window.addEventListener('load', function () {
+      setTimeout(function () { (window.requestIdleCallback || function (f) { f(); })(function () { napBoBai(); }); }, 1500);
+    });
     writeJSON(RESUME_KEY, rsPrune(rsStore()));
     // Dong tab / chuyen ung dung: gui ngay phan con dang cho dong bo
     document.addEventListener('visibilitychange', function () { if (document.hidden) rsFlush(true); });

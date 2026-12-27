@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<!-- Mo thang luot.html (CDN phuc vu, JS/CSS khong co ?v= -> ban cu ca tuan) -> chuyen sang /luot qua Node; Node xoa the nay. -->
+<meta http-equiv="refresh" content="0;url=/luot" data-chi-tep>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hi Hán">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Lướt Hán ngữ 刷一刷 · Hi Hán 喜汉</title>
+<link rel="canonical" href="https://hihanchinese.online/luot">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hi Hán 喜汉">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Lướt Hán ngữ 刷一刷 · Hi Hán 喜汉">
+<meta property="og:description" content="Vuốt lên là có thẻ mới: từ mới, đố nhanh, nhại câu, chuyện chữ Hán, video — lấy từ chính bài em đang học.">
+<meta property="og:url" content="https://hihanchinese.online/luot">
+<meta property="og:image" content="https://hihanchinese.online/images/og/hi-han.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="description" content="Vuốt lên là có thẻ mới: từ mới, đố nhanh, nhại câu, chuyện chữ Hán, video — lấy từ chính bài em đang học.">
+<meta name="theme-color" content="#fbf3e4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400..900&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/luot.css">
+</head>
+<body class="lt-body">
+
+<header class="lt-top">
+  <a class="lt-ve" href="/" aria-label="Về trang chủ"><span aria-hidden="true">←</span><span class="lt-ve-chu">Trang chủ</span></a>
+  <div class="lt-ten">
+    <b>Lướt Hán ngữ</b><span lang="zh-CN" class="zh">刷一刷</span>
+  </div>
+  <div class="lt-top-phai">
+    <span class="lt-dem" id="ltDem" aria-live="polite" title="Số thẻ em đã lướt hôm nay">Hôm nay: <b>0</b> thẻ</span>
+    <button type="button" class="lt-am" id="ltAm" aria-pressed="true" aria-label="Tắt giọng đọc">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="lt-am-loa" d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="lt-am-song" d="M15.5 8.5c1.2 1 1.8 2.2 1.8 3.5s-.6 2.5-1.8 3.5M18 6c2 1.7 3 3.7 3 6s-1 4.3-3 6"/><path class="lt-am-gach" d="M16 9l5 6M21 9l-5 6"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="lt-san">
+  <aside class="lt-ben lt-ben-trai" aria-hidden="true">
+    <p class="lt-ben-tieu">Trong dòng thẻ có</p>
+    <ul class="lt-chu-giai">
+      <li><i class="lt-cham lt-c-tu"></i>Từ mới · chạm để lật</li>
+      <li><i class="lt-cham lt-c-do"></i>Đố nhanh · chọn nghĩa</li>
+      <li><i class="lt-cham lt-c-nhai"></i>Nhại câu · nghe rồi đọc theo</li>
+      <li><i class="lt-cham lt-c-chu"></i>Chuyện chữ Hán</li>
+      <li><i class="lt-cham lt-c-on"></i>Em có nhớ không?</li>
+      <li><i class="lt-cham lt-c-video"></i>Video shadowing</li>
+      <li><i class="lt-cham lt-c-meo"></i>Mẹo ngữ pháp</li>
+    </ul>
+    <p class="lt-nguon" id="ltNguon"></p>
+  </aside>
+
+  <main class="lt-feed" id="ltFeed" tabindex="-1" aria-label="Dòng thẻ học — vuốt lên để xem thẻ tiếp">
+    <p class="lt-cho">Đang xếp thẻ cho em…</p>
+  </main>
+
+  <aside class="lt-ben lt-ben-phai" aria-hidden="true">
+    <div class="lt-phim">
+      <p><kbd>↓</kbd><kbd>↑</kbd> hoặc lăn chuột để lướt</p>
+      <p><kbd>Space</kbd> lật thẻ · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> chọn đáp án</p>
+      <p><kbd>L</kbd> lưu từ · <kbd>N</kbd> nghe lại</p>
+    </div>
+    <div class="lt-sao-ben">
+      <p class="lt-ben-tieu">Đúng 5 câu = 1 ⭐</p>
+      <div class="lt-sao-thanh"><i id="ltSaoThanh"></i></div>
+      <p class="lt-sao-chu" id="ltSaoChu">Còn 5 câu đúng nữa</p>
+    </div>
+  </aside>
+</div>
+
+<div class="lt-tb" id="ltTb" role="status" aria-live="polite"></div>
+
+<script src="/js/doc-zh.js"></script>
+<script src="/js/so-tu.js"></script>
+<script src="/js/nho-tu.js"></script>
+<script src="/js/luot.js"></script>
+</body>
+</html>

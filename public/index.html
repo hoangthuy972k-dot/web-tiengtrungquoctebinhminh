@@ -39,6 +39,9 @@
 <link rel="stylesheet" href="/css/chuoi-nhom.css" />
 <link rel="stylesheet" href="/css/cai-app.css" />
 <link rel="stylesheet" href="/css/home-today.css" />
+<link rel="stylesheet" href="/css/tin-ngay.css" />
+<link rel="stylesheet" href="/css/hop-qua.css" />
+<link rel="stylesheet" href="/css/home-moi.css" />
 <link rel="stylesheet" href="/css/dau-trang.css" />
 <link rel="stylesheet" href="/css/den-long.css" />
 <link rel="stylesheet" href="/css/hoc-tu.css" />
@@ -223,6 +226,15 @@
         <p class="home-date" id="homeDate"></p>
         <h1 id="homeGreeting">Chào em 👋</h1>
       </div>
+
+      <!-- Tin 24 giờ (tin-ngay.js) + hàng ô "mới mỗi ngày": Lướt · Bảng tin lớp · Hộp quà (hop-qua.js) · Lửa với bạn (2026-12-27) -->
+      <div class="tin-ngay" id="tinNgay" hidden></div>
+      <nav class="home-moi" id="homeMoi" aria-label="Mới mỗi ngày">
+        <a class="hm-o hm-luot" href="/luot"><span class="hm-ic" aria-hidden="true">🔥</span><b>Lướt Hán ngữ</b><small>Vuốt lên học tiếp</small></a>
+        <a class="hm-o hm-tin" href="/bang-tin"><span class="hm-ic" aria-hidden="true">📰</span><b>Bảng tin lớp</b><small id="hmTinNho">Bạn bè đang học gì?</small></a>
+        <div class="hm-o hm-qua" id="hopQua"><span class="hm-ic" aria-hidden="true">🎁</span><b>Hộp quà</b><small>Mỗi ngày 1 hộp</small></div>
+        <a class="hm-o hm-lua" href="/lop-hoc#chuoi-nhom" id="hmLua"><span class="hm-ic" aria-hidden="true">🤝</span><b>Lửa với bạn</b><small id="hmLuaNho">Giữ lửa cùng bạn</small></a>
+      </nav>
 
       <!-- Khu "hôm nay" (home-today.css): Tiếp tục học (#homeResume, app.js chuyển vào đây khi đã có bài) + Hôm nay em ôn gì + Lớp của em -->
       <div class="home-today" id="homeToday">
@@ -1006,6 +1018,9 @@
 <script src="/js/muc-tieu-bai-ui.js"></script>
 <script src="/js/dau-trang.js"></script>
 <script src="/js/app.js"></script>
+<script src="/js/tin-ngay.js" defer></script>
+<script src="/js/hop-qua.js" defer></script>
+<script src="/js/home-moi.js" defer></script>
 <script src="/js/ung-ho.js"></script>
 <script src="/js/tet-trang-chu.js"></script>
 <script src="/js/ban-do-hsk.js"></script>

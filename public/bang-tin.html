@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<!-- Mo thang bang-tin.html (CDN phuc vu, JS/CSS khong co ?v= -> ban cu ca tuan) -> chuyen sang /bang-tin qua Node; Node xoa the nay. -->
+<meta http-equiv="refresh" content="0;url=/bang-tin" data-chi-tep>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fbf3e4">
+<link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hi Hán">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Bảng tin lớp 班级动态 · Hi Hán 喜汉</title>
+<meta name="description" content="Bảng tin lớp: xem các bạn cùng lớp đang học gì hôm nay — chuỗi ngày học, bài vừa hoàn thành, màn chơi 3 sao — và cổ vũ nhau bằng 加油！">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400..900&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/bang-tin.css">
+</head>
+<body class="bt-body">
+
+<header class="bt-top">
+  <a class="bt-ve" href="/"><span aria-hidden="true">←</span> Trang chủ</a>
+  <span class="bt-logo" aria-hidden="true"><span lang="zh-CN">喜汉</span></span>
+</header>
+
+<main class="bt-khung">
+  <section class="bt-dau" id="btDau" aria-labelledby="btTieuDe">
+    <div class="bt-dau-chu">
+      <p class="bt-nhan" id="btNhan">Bảng tin</p>
+      <h1 id="btTieuDe">Bảng tin lớp <span lang="zh-CN" class="zh">班级动态</span></h1>
+      <p class="bt-hom-nay" id="btHomNay">Đang xem các bạn học gì hôm nay…</p>
+    </div>
+    <svg class="bt-den" viewBox="0 0 80 110" aria-hidden="true">
+      <path d="M40 4v12" stroke="#2b1d3a" stroke-width="4" stroke-linecap="round"/>
+      <rect x="26" y="14" width="28" height="9" rx="3" fill="#f6c24a" stroke="#2b1d3a" stroke-width="3.5"/>
+      <path d="M14 56c0-20 12-33 26-33s26 13 26 33-12 33-26 33-26-13-26-33z" fill="#e2553f" stroke="#2b1d3a" stroke-width="4"/>
+      <path d="M40 24c-7 8-9 20-9 32s2 24 9 32M40 24c7 8 9 20 9 32s-2 24-9 32" fill="none" stroke="#b8352a" stroke-width="3"/>
+      <text x="40" y="65" text-anchor="middle" class="bt-den-chu">学</text>
+      <rect x="26" y="87" width="28" height="9" rx="3" fill="#f6c24a" stroke="#2b1d3a" stroke-width="3.5"/>
+      <path d="M34 96l-2 12M40 96v13M46 96l2 12" stroke="#e9a23b" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+  </section>
+
+  <p class="bt-moi" id="btMoi" hidden></p>
+
+  <section class="bt-ds" id="btDs" aria-live="polite" aria-busy="true">
+    <div class="bt-the bt-cho" aria-hidden="true"><span class="bt-av"></span><span class="bt-dong"></span><span class="bt-dong ngan"></span></div>
+    <div class="bt-the bt-cho" aria-hidden="true"><span class="bt-av"></span><span class="bt-dong"></span><span class="bt-dong ngan"></span></div>
+  </section>
+
+  <div class="bt-cuoi">
+    <button type="button" class="bt-them" id="btThem" hidden>Xem thêm tin cũ hơn</button>
+    <p class="bt-het" id="btHet" hidden>Em đã xem hết tin 14 ngày gần đây rồi 🎉</p>
+  </div>
+  <p class="bt-ghi">Tin được tạo tự động từ việc học của các bạn — không ai viết bình luận, chỉ cổ vũ nhau thôi.</p>
+</main>
+
+<script src="/js/bang-tin.js"></script>
+</body>
+</html>

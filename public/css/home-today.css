@@ -199,3 +199,4 @@
 .mt-goi small { display: block; font-size: .88rem; color: var(--fg-gray-600); }
 .mt-goi > span[aria-hidden] { font-size: 1.6rem; color: var(--fg-gray-600); }
 @media (max-width: 767px) { .mt-in { padding: 14px; } }
+.lop-khh + .lop-khh-2 { margin-left: 0; }

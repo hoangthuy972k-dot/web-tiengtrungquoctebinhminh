@@ -27,12 +27,14 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect x=%225%22 y=%225%22 width=%2290%22 height=%2290%22 rx=%2222%22 fill=%22%23c8372d%22/><rect x=%2238%22 y=%2218%22 width=%2224%22 height=%226%22 rx=%223%22 fill=%22%23fff6e9%22/><rect x=%2226%22 y=%2230%22 width=%2248%22 height=%226%22 rx=%223%22 fill=%22%23fff6e9%22/><path d=%22M28,50 Q38,58 48,50%22 stroke=%22%23fff6e9%22 stroke-width=%227%22 stroke-linecap=%22round%22 fill=%22none%22/><path d=%22M52,50 Q62,58 72,50%22 stroke=%22%23fff6e9%22 stroke-width=%227%22 stroke-linecap=%22round%22 fill=%22none%22/><rect x=%2230%22 y=%2264%22 width=%2240%22 height=%226%22 rx=%223%22 fill=%22%23fff6e9%22/><path d=%22M22,76 Q50,90 78,76%22 stroke=%22%23fff6e9%22 stroke-width=%228%22 stroke-linecap=%22round%22 fill=%22none%22/></svg>" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400..900&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400..900&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" />
+<!-- font Google khong chan ve trang: tai xong theme.js doi media sang all (chu hien bang font may truoc) -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400..900&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" media="print" data-font-sau />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400..900&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" /></noscript>
 <script src="/js/theme.js"></script>
 <script src="/js/khong-goi-y.js"></script>
 <link rel="stylesheet" href="/css/style.css" />
 <link rel="stylesheet" href="/css/vocab-h4.css" />
-<link rel="stylesheet" href="/css/luyen-viet.css" />
 <link rel="stylesheet" href="/css/cau-dt.css" />
 <link rel="stylesheet" href="/css/on-hom-nay.css" />
 <link rel="stylesheet" href="/css/khoa-hoc-home.css" />
@@ -49,7 +51,6 @@
 <link rel="stylesheet" href="/css/so-tu.css" />
 <link rel="stylesheet" href="/css/tom-tat-bai.css" />
 <link rel="stylesheet" href="/css/hoi-co.css" />
-<link rel="stylesheet" href="/css/qua-nhanh.css" />
 <link rel="stylesheet" href="/css/muc-tieu-bai.css" />
 <link rel="stylesheet" href="/css/on-thong-minh.css" />
 <link rel="stylesheet" href="/css/cap-tab.css" />
@@ -235,6 +236,7 @@
         <div class="hm-o hm-qua" id="hopQua"><span class="hm-ic" aria-hidden="true">🎁</span><b>Hộp quà</b><small>Mỗi ngày 1 hộp</small></div>
         <a class="hm-o hm-lua" href="/lop-hoc#chuoi-nhom" id="hmLua"><span class="hm-ic" aria-hidden="true">🤝</span><b>Lửa với bạn</b><small id="hmLuaNho">Giữ lửa cùng bạn</small></a>
         <a class="hm-o hm-chuc" href="/cay-chuc" id="hmChuc"><span class="hm-ic" aria-hidden="true">🧧</span><b>Cây chúc Tết</b><small id="hmChucNho">Tặng bạn lời chúc tiếng Trung</small></a>
+        <a class="hm-o hm-ban" href="/ban-lop"><span class="hm-ic" aria-hidden="true">👥</span><b>Bạn cùng lớp</b><small>Hôm nay ai đã học?</small></a>
       </nav>
 
       <!-- Khu "hôm nay" (home-today.css): Tiếp tục học (#homeResume, app.js chuyển vào đây khi đã có bài) + Hôm nay em ôn gì + Lớp của em -->
@@ -1001,11 +1003,6 @@
 <script src="/js/pinyin-che-do.js"></script>
 <script src="/js/ve-nong-trai.js"></script>
 <script src="/js/data.js"></script>
-<script src="/js/luyen-viet.js"></script>
-<script src="/js/ke-lai.js"></script>
-<script src="/js/phan-biet.js"></script>
-<script src="/js/nghe-dien.js"></script>
-<script src="/js/bai-tap-sgk.js"></script>
 <script src="/js/phat-am-de.js"></script>
 <script src="/js/cau-sai.js"></script>
 <script src="/js/chia-se.js"></script>
@@ -1013,9 +1010,7 @@
 <script src="/js/den-long.js"></script>
 <script src="/js/hoi-thoai.js"></script>
 <script src="/js/so-tu.js"></script>
-<script src="/js/tom-tat-bai.js"></script>
 <script src="/js/hoi-co.js"></script>
-<script src="/js/qua-nhanh.js"></script>
 <script src="/js/muc-tieu-bai-ui.js"></script>
 <script src="/js/dau-trang.js"></script>
 <script src="/js/app.js"></script>

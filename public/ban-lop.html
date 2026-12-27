@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<!-- Mo thang ban-lop.html (CDN phuc vu, JS/CSS khong co ?v=) -> chuyen sang /ban-lop qua Node; Node xoa the nay. -->
+<meta http-equiv="refresh" content="0;url=/ban-lop" data-chi-tep>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hi Hán">
+<title>Bạn cùng lớp · Hi Hán 喜汉</title>
+<link rel="canonical" href="https://hihanchinese.online/ban-lop">
+<meta name="robots" content="noindex">
+<meta name="description" content="Xem các bạn cùng lớp đang học thế nào: chuỗi ngày học, sao tuần này, số bài đã học.">
+<meta name="theme-color" content="#b92f22">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Noto+Serif+SC:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/ban-lop.css">
+</head>
+<body class="bl">
+
+<header class="bl-top">
+  <a class="bl-ve" href="/"><span aria-hidden="true">←</span> Trang chủ</a>
+  <a class="bl-sang" href="/cay-chuc">🧧 Cây chúc Tết</a>
+</header>
+
+<main class="bl-main">
+  <section class="bl-dau" aria-labelledby="blTen">
+    <p class="bl-nhan" id="blLop">👥 Lớp của em</p>
+    <h1 id="blTen">Bạn cùng lớp <span lang="zh">同学们</span></h1>
+    <p class="bl-hom" id="blHom" aria-live="polite">Đang tải…</p>
+    <div class="bl-den" id="blDen" aria-hidden="true"></div>
+  </section>
+
+  <section class="bl-luoi-khoi" aria-label="Các bạn trong lớp">
+    <div class="bl-luoi" id="blLuoi"></div>
+  </section>
+
+  <p class="bl-chu-y">🔒 Chỉ các bạn cùng lớp thấy trang này. Trang chỉ hiện tên gọi và số liệu học, không có ảnh hay cách liên lạc.</p>
+</main>
+
+<div class="bl-mo" id="blMo" hidden role="dialog" aria-modal="true" aria-labelledby="blMoTen">
+  <div class="bl-mo-the">
+    <button type="button" class="bl-mo-dong" id="blMoDong" aria-label="Đóng">✕</button>
+    <div class="bl-mo-anh" id="blMoAnh" aria-hidden="true"></div>
+    <h2 id="blMoTen"></h2>
+    <p class="bl-mo-cap" id="blMoCap"></p>
+    <ul class="bl-mo-so" id="blMoSo"></ul>
+    <p class="bl-mo-loi" id="blMoLoi"></p>
+    <div class="bl-mo-nut" id="blMoNut"></div>
+  </div>
+</div>
+
+<script src="/js/ban-lop.js"></script>
+</body>
+</html>

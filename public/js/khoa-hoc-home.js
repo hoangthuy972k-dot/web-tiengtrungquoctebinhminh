@@ -110,7 +110,7 @@
     else if (it.open.length) html += '<ol class="assign-list">' + it.open.sort(function (x, y) { return (y.qua - x.qua) || (x.han - y.han); }).map(function (r) { return r.html; }).join('') + '</ol>';
     if (it.cuChua) html += '<p class="khh-cu">⚠ Còn ' + it.cuChua + ' bài của các buổi học trước chưa xong.</p>';
     html += '<div class="lop-foot">' + (d.buoi && !it.open.length ? '<span class="lop-xong">' + (it.done.length ? 'Em đã làm hết bài tập 🎉' : 'Buổi này không có bài tập về nhà.') + '</span>' : '') +
-      '<a class="lop-khh" href="/khoa-hoc">Mở Khóa học của tôi →</a></div>';
+      '<a class="lop-khh" href="/ban-lop">👥 Bạn cùng lớp</a><a class="lop-khh lop-khh-2" href="/khoa-hoc">Mở Khóa học của tôi →</a></div>';
     box.innerHTML = html;
     box.classList.toggle('co-viec', it.open.length > 0);
     box.hidden = false;

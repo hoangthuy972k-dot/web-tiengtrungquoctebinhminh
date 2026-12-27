@@ -845,3 +845,9 @@ body:has(#ghPlay:not([hidden])) .hw-fab-stack { display: none; }
 .gd-sau{flex:1;min-width:0;border:1.5px solid var(--color-red-500,#dc4b3e);background:transparent;color:var(--color-red-700,#a82d24);font-weight:700;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .gd-sau:hover{background:var(--color-red-50,#fdefec);}
 .gd-het{color:var(--color-green-600,#1a7d44);font-weight:700;font-size:.9rem;}
+
+/* 2026-12-27: dien thoai, dung cuon -> nut nep mep phai (lo nua den long), khong che chu */
+@media (max-width: 640px) {
+  .hw-fab-stack.is-nep { transform: translateX(26px); }
+  .hw-fab-stack.is-nep .hw-help-fab { opacity: .92; }
+}

@@ -94,3 +94,30 @@ nav#homeMoi .hm-chuc small { margin-top: 0; }
   nav#homeMoi .hm-chuc .hm-ic { margin-bottom: 8px; }
   nav#homeMoi .hm-chuc small { margin-top: 2px; }
 }
+
+/* ===== Gon trang chu tren dien thoai (2026-12-27, co duyet "ok lam tiep di") =====
+   - Thu tu: loi chao + Hoc tiep -> Tin 24 gio -> khu HOC HOM NAY (ke hoach on, lop, muc tieu) -> o "moi moi ngay" -> cap do.
+     Truoc day 4 o giai tri (Luot, Bang tin, Hop qua, Lua) dung truoc ke hoach hoc.
+   - The Mua Tet xuong cuoi khu hom nay (sau ke hoach hoc).
+   - O cap do: 1 cot, moi cap 1 hang ngang (huy hieu trai, ten + so bai phai) thay cho o vuong cao ~240px. */
+@media (max-width: 759px) {
+  #home > .home-head { order: -3; }
+  #home > #tinNgay { order: -2; }
+  #home > #homeToday, #home > #authBanner { order: -1; }
+  #homeToday > #tetCard { order: 6; }
+}
+@media (max-width: 640px) {
+  #levelGrid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  #levelGrid .level-card {
+    display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center;
+    column-gap: 12px; row-gap: 8px; padding: 12px 14px;
+  }
+  #levelGrid .level-mark { width: 48px; height: 48px; }
+  #levelGrid .level-mark-num { font-size: 1.25rem; }
+  #levelGrid .level-card-body { padding-right: 46px; }
+  #levelGrid .level-card-title { font-size: 1.02rem; }
+  #levelGrid .level-who { margin-top: 2px; font-size: .78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #levelGrid .level-zh { font-size: 3.4rem; right: 8px; transform: translateY(-50%); }
+  #levelGrid .level-meter { grid-column: 1 / -1; width: 100%; margin: 0; }
+  #levelGrid .level-tag { top: 10px; right: 10px; }
+}

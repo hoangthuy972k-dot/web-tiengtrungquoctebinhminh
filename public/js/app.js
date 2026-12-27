@@ -1577,6 +1577,8 @@
       var el = $('#' + id);
       if (!el) return;
       if (typeof saved[id] === 'boolean') el.open = saved[id];
+      // dien thoai: Bang vang dai ~800px -> mac dinh thu gon (2026-12-27); em mo ra 1 lan thi lan sau van mo
+      else if (id === 'boardsFold' && window.matchMedia && matchMedia('(max-width: 759px)').matches) el.open = false;
       el.addEventListener('toggle', function () {
         var cur = readJSON('hyv_home_folds', {});
         cur[id] = el.open;

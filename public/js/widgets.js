@@ -362,6 +362,7 @@
     capNhat();
   })();
 
+  var hienNut = null;
   /* Dien thoai: nut noi de len noi dung (ra soat bo cuc 2026-12-08) -> dang CUON XUONG thi nut truot ra mep man hinh,
      cuon len / dung cuon 1,2 giay / ve dau trang thi hien lai. Dang mo menu hay khung chat thi khong an. */
   (function () {
@@ -369,7 +370,13 @@
     if (!chong || !window.matchMedia) return;
     var mq = matchMedia('(max-width: 640px)');
     var truoc = window.scrollY || 0, hen = null;
-    function hien() { chong.classList.remove('is-lui'); }
+    // Dung cuon (khong o dau trang): nut nep mep phai, chi lo nua den long -> khong che chu (2026-12-27)
+    function hien(nep) {
+      chong.classList.remove('is-lui');
+      var dangMo = !helpMenu.hidden || !!root.querySelector('.hw-panel.is-open, .hw-panel:not([hidden])');
+      chong.classList.toggle('is-nep', !!nep && mq.matches && !dangMo && (window.scrollY || 0) >= 80);
+    }
+    hienNut = hien;
     window.addEventListener('scroll', function () {
       var y = window.scrollY || document.documentElement.scrollTop || 0, d = y - truoc;
       truoc = y;
@@ -378,15 +385,16 @@
       if (dangMo || y < 80 || d < -6) hien();
       else if (d > 6) chong.classList.add('is-lui');
       clearTimeout(hen);
-      hen = setTimeout(hien, 1200);
+      hen = setTimeout(function () { hien(true); }, 1200);
     }, { passive: true });
   })();
-  function dongMenu() { helpMenu.hidden = true; helpFab.setAttribute('aria-expanded', 'false'); }
+  function dongMenu() { helpMenu.hidden = true; helpFab.setAttribute('aria-expanded', 'false'); if (hienNut) hienNut(true); }
   helpFab.addEventListener('click', function () {
     var mo = helpMenu.hidden;
     if (mo) closePanels();
     helpMenu.hidden = !mo;
     helpFab.setAttribute('aria-expanded', String(mo));
+    if (mo) { var st = root.querySelector('.hw-fab-stack'); if (st) st.classList.remove('is-nep'); }
   });
   // Chon mot muc thi menu tu dong lai; bam ra ngoai cung dong
   [aiBtn, chatBtn].forEach(function (b) { b.addEventListener('click', dongMenu); });

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" role="img" aria-label="Thẻ chữ 吃, phía trên là ô bốn dòng ghi chī, bên dưới hai nút ci và chi, cạnh đó các dấu thanh">
+  <defs><linearGradient id="py-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c7"/><stop offset="1" stop-color="#f4a24f"/></linearGradient></defs>
+  <rect width="400" height="240" fill="url(#py-bg)"/>
+  <circle cx="40" cy="38" r="62" fill="#fffaf0" opacity=".35"/><circle cx="368" cy="210" r="80" fill="#e8792d" opacity=".25"/>
+  <ellipse cx="160" cy="226" rx="104" ry="8" fill="#b4541a" opacity=".25"/>
+  <rect x="62" y="22" width="196" height="196" rx="24" fill="#fffaf0" stroke="#4a2a14" stroke-width="5"/>
+  <rect x="62" y="214" width="196" height="6" rx="3" fill="#4a2a14"/>
+  <rect x="80" y="38" width="160" height="48" rx="5" fill="#e9f6ee"/>
+  <g stroke="#9fc9b0" stroke-width="2"><path d="M80 38H240M80 54H240M80 70H240M80 86H240"/></g>
+  <text x="160" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="#2f9e5b">chī</text>
+  <text x="160" y="168" text-anchor="middle" font-family="'Noto Serif SC','Songti SC',serif" font-size="78" font-weight="700" fill="#4a2a14">吃</text>
+  <g font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">
+    <rect x="86" y="180" width="64" height="30" rx="9" fill="#fde3e1" stroke="#d9443c" stroke-width="3"/><text x="118" y="203" fill="#d9443c">ci</text>
+    <rect x="170" y="180" width="64" height="30" rx="9" fill="#2f9e5b" stroke="#1f6e3f" stroke-width="3"/><text x="202" y="203" fill="#fff">chi</text>
+  </g>
+  <g fill="#fffaf0" stroke="#4a2a14" stroke-width="4">
+    <rect x="284" y="30" width="56" height="40" rx="11"/><rect x="284" y="80" width="56" height="40" rx="11"/>
+    <rect x="284" y="130" width="56" height="40" rx="11"/><rect x="284" y="180" width="56" height="40" rx="11"/>
+  </g>
+  <g fill="none" stroke="#4a2a14" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M298 50H326"/><path d="M299 110L325 90"/><path d="M298 140L312 160L326 140"/><path d="M299 190L325 210"/>
+  </g>
+  <circle cx="352" cy="50" r="13" fill="#2f9e5b"/><path d="M345 50l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

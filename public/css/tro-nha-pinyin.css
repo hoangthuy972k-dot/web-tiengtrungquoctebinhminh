@@ -1,0 +1,143 @@
+/* Ghép pinyin 拼一拼 (tro-nha-pinyin.js) — thẻ giấy ấm, ô 4 dòng như vở tập viết pinyin, nút âm to, nút thanh vẽ bằng nét */
+.tn-pinyin {
+  --py-vien: #4a2a14; --py-giay: #fffaf0; --py-cam: #e8792d; --py-cam-dam: #b4541a; --py-vang: #ffd56b;
+  --py-dung: #2f9e5b; --py-sai: #d9443c; --py-dong: #9fc9b0; --py-han: 'Noto Serif SC', 'Songti SC', serif;
+}
+.py-canh {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 2vw, 16px);
+  margin: calc(-1 * clamp(12px, 2.4vw, 22px)); padding: clamp(12px, 2.4vw, 22px);
+  background: radial-gradient(circle at 12% 8%, #fff4d6 0 18%, transparent 19%), radial-gradient(circle at 92% 90%, #ffe2b8 0 14%, transparent 15%), #fff3df;
+}
+
+/* dải tiến độ: ô chữ đã làm / đang làm / còn khoá */
+.py-dai { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.py-dai li {
+  position: relative; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+  border: 2px solid #e8c89a; background: #fff; color: var(--py-vien); font-weight: 800; font-size: 1rem;
+}
+.py-dai li [lang] { font-family: var(--py-han); }
+.py-dai li.is-dung { border-color: var(--py-dung); background: #e4f6ea; }
+.py-dai li.is-gan { border-color: #f0a24a; background: #fff0d9; }
+.py-dai li.is-dung::after, .py-dai li.is-gan::after {
+  content: '✓'; position: absolute; right: -5px; bottom: -5px; width: 15px; height: 15px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 10px; color: #fff; background: var(--py-dung);
+}
+.py-dai li.is-gan::after { content: '!'; background: #f0a24a; }
+.py-dai li.is-nay { border-color: var(--py-cam); background: var(--py-vang); box-shadow: 0 0 0 3px rgba(232, 121, 45, .25); }
+.py-dai li.is-khoa { background: repeating-linear-gradient(-45deg, #fbf1e1 0 5px, #f5e4c8 5px 8px); border-style: dashed; }
+
+/* thẻ chữ */
+.py-the {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; width: min(100%, 420px);
+  padding: clamp(14px, 3vw, 22px) clamp(14px, 4vw, 28px); border: 4px solid var(--py-vien); border-radius: 24px;
+  background: var(--py-giay); box-shadow: 0 6px 0 var(--py-vien), 0 14px 28px rgba(74, 42, 20, .16);
+}
+.py-the.is-xong { animation: pyNhun .45s ease; }
+@keyframes pyNhun { 40% { transform: scale(1.04); } }
+
+/* ô 4 dòng (四线格): 3 khoảng, chữ thường nằm ở khoảng giữa, dấu thanh ở khoảng trên */
+.py-4dong {
+  --k: clamp(17px, 4.6vw, 22px);
+  position: relative; width: 100%; height: calc(var(--k) * 3 + 4px); border-radius: 6px;
+  background:
+    linear-gradient(var(--py-dong), var(--py-dong)) 0 0 / 100% 2px no-repeat,
+    linear-gradient(var(--py-dong), var(--py-dong)) 0 var(--k) / 100% 2px no-repeat,
+    linear-gradient(var(--py-dong), var(--py-dong)) 0 calc(var(--k) * 2) / 100% 2px no-repeat,
+    linear-gradient(var(--py-dong), var(--py-dong)) 0 calc(var(--k) * 3) / 100% 2px no-repeat,
+    #e9f6ee;
+}
+.py-am {
+  position: absolute; left: 0; right: 0; top: calc(var(--k) * -0.62); text-align: center;
+  font-family: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif; font-size: calc(var(--k) * 2.6); line-height: 1.6;
+  font-weight: 600; color: #20313a; letter-spacing: .02em;
+}
+.py-cho { font-style: normal; color: #9bb5a6; font-weight: 700; }
+.py-g { display: inline-block; }
+.py-g.is-thu { color: var(--py-sai); }
+.py-g.is-xong { color: var(--py-dung); animation: pyHien .35s ease; }
+@keyframes pyHien { from { transform: translateY(-6px); opacity: .3; } }
+
+.py-chu-hang { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.py-chu { font-family: var(--py-han); font-size: clamp(4.2rem, 17vw, 6rem); line-height: 1.1; color: var(--py-vien); font-weight: 700; }
+.py-loa {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; width: 54px; height: 54px; border-radius: 50%;
+  border: 3px solid var(--py-cam-dam); background: var(--py-vang); font-size: 1.1rem; line-height: 1; cursor: pointer;
+  box-shadow: 0 3px 0 var(--py-cam-dam);
+}
+.py-loa small { font-size: .6rem; font-weight: 800; color: var(--py-vien); margin-top: 1px; }
+.py-loa:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--py-cam-dam); }
+.py-nghia { margin: 0; text-align: center; font-weight: 600; color: #5b4130; font-size: clamp(.95rem, 2.6vw, 1.05rem); }
+.py-tu { font-family: var(--py-han); font-size: 1.2em; }
+.py-tu mark { background: #ffe08a; color: inherit; border-radius: 4px; padding: 0 2px; }
+
+/* 2 bước chọn */
+.py-buoc { width: min(100%, 420px); opacity: .45; transition: opacity .2s; }
+.py-buoc.is-dang, .py-buoc.is-xong { opacity: 1; }
+.py-nhan { margin: 0 0 6px; font-weight: 800; color: var(--py-vien); display: flex; align-items: center; gap: 8px; }
+.py-nhan b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--py-cam); color: #fff; font-size: .85rem; }
+.py-buoc.is-xong .py-nhan b { background: var(--py-dung); }
+.py-am-ds { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.py-thanh-ds { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.py-o-am, .py-o-th {
+  border: 3px solid var(--py-vien); border-radius: 16px; background: #fff; color: #20313a; cursor: pointer;
+  box-shadow: 0 4px 0 var(--py-vien); transition: transform .08s, background .15s;
+  font-family: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif;
+}
+.py-o-am { min-height: 64px; font-size: clamp(1.6rem, 6vw, 2rem); font-weight: 700; }
+.py-o-th { min-height: 62px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 0; }
+.py-o-th svg { width: 32px; height: 32px; }
+.py-o-th small { font-size: .7rem; font-weight: 800; color: #8a6a52; }
+.py-o-am:not(:disabled):hover, .py-o-th:not(:disabled):hover { background: #fff6dc; }
+.py-o-am:not(:disabled):active, .py-o-th:not(:disabled):active { transform: translateY(3px); box-shadow: 0 1px 0 var(--py-vien); }
+.py-o-am:focus-visible, .py-o-th:focus-visible, .py-loa:focus-visible { outline: 3px solid #3b82f6; outline-offset: 3px; }
+.py-o-am:disabled, .py-o-th:disabled { cursor: default; }
+.py-buoc:not(.is-dang):not(.is-xong) .py-o-th { box-shadow: 0 2px 0 #c9b29a; border-color: #c9b29a; color: #b9a690; }
+.py-o-am.is-dung, .py-o-th.is-dung { background: var(--py-dung); border-color: #1f6e3f; color: #fff; box-shadow: 0 4px 0 #1f6e3f; }
+.py-o-th.is-dung small { color: #e4f6ea; }
+.py-o-am.is-sai, .py-o-th.is-sai { background: #fde3e1; border-color: var(--py-sai); color: var(--py-sai); box-shadow: 0 2px 0 var(--py-sai); animation: pyLac .4s ease; opacity: .7; }
+.py-o-am.is-mo, .py-o-th.is-mo { opacity: .35; }
+@keyframes pyLac { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+.py-tren { font-weight: 800; }
+.py-chuoi { color: #c2410c; }
+.py-dem { display: block; margin-top: 8px; }
+
+/* màn giới thiệu */
+.py-moi-vd { display: inline-flex; align-items: center; gap: 8px; font-size: 2rem; font-weight: 800; color: var(--py-vien); }
+.py-moi-vd [lang] { font-family: var(--py-han); }
+.py-moi-vd i { font-style: normal; color: var(--py-cam); font-size: 1.4rem; }
+.py-moi-chon { display: inline-flex; flex-direction: column; gap: 2px; font-size: 1rem; line-height: 1.2; }
+.py-moi-chon s { color: var(--py-sai); }
+.py-moi-chon u { text-decoration: none; color: var(--py-dung); }
+.py-moi-kq { color: var(--py-dung); }
+
+/* bảng ôn cuối màn */
+.py-bang { margin: 10px auto 4px; max-width: 460px; text-align: center; }
+.py-bang ol { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.py-bang li {
+  display: flex; flex-direction: column; align-items: center; min-width: 54px; padding: 6px 8px; border-radius: 12px; cursor: pointer;
+  border: 2px solid var(--py-dung); background: #e9f7ee;
+}
+.py-bang li.is-gan { border-color: #f0a24a; background: #fff2dd; }
+.py-bang li [lang] { font-family: var(--py-han); font-size: 1.6rem; line-height: 1.2; color: var(--py-vien); }
+.py-bang li i { font-style: normal; font-weight: 700; color: #20313a; }
+
+.py-thieu { text-align: center; padding: 24px 16px; }
+.py-thieu-ic { font-size: 3rem; }
+
+@media (max-width: 380px) {
+  .py-thanh-ds { gap: 5px; }
+  .py-o-th svg { width: 26px; height: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .py-the.is-xong, .py-g.is-xong, .py-o-am.is-sai, .py-o-th.is-sai { animation: none; }
+}
+
+/* màn rộng: thẻ chữ bên trái, 2 bước chọn bên phải — vừa một màn hình, không phải cuộn */
+@media (min-width: 760px) {
+  .py-canh { display: grid; grid-template-columns: minmax(300px, 420px) minmax(300px, 420px); justify-content: center; align-content: start; column-gap: 28px; }
+  .py-dai { grid-column: 1 / -1; }
+  .py-the { grid-column: 1; grid-row: 2 / span 2; align-self: start; }
+  .py-buoc { grid-column: 2; align-self: end; }
+  .py-buoc[data-b2] { align-self: start; margin-top: 8px; }
+}

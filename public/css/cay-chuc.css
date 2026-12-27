@@ -133,3 +133,19 @@ a { color: var(--cc-do); font-weight: 700; }
   .cc-bao, .cc-mo-the { animation: none; }
 }
 .cc-nhuy circle { fill: #e9a23b; }
+
+/* Hoa mai ca lop (theo Thu thach ca lop tuan nay) */
+.cc-hoa circle, .cc-nhuy circle { transform-box: fill-box; transform-origin: center; transition: transform .6s cubic-bezier(.3,1.6,.5,1), fill .4s; }
+.cc-hoa circle.is-nu { fill: #9cc46b; transform: scale(.45); }
+.cc-nhuy circle.is-nu { transform: scale(0); }
+.cc-cay.is-ro .cc-cay-ve { filter: drop-shadow(0 0 14px rgba(255, 196, 0, .55)); }
+.cc-muc { margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: #fff7e3; border: 2px solid rgba(43, 29, 58, .14); }
+.cc-muc-ten { margin: 0 0 8px; font-weight: 800; color: var(--cc-muc); }
+.cc-muc-thanh { height: 14px; border-radius: 99px; background: #eadfc6; overflow: hidden; border: 2px solid var(--cc-muc); }
+.cc-muc-thanh span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #f6b73c, #e8553e); border-radius: 99px; transition: width .8s ease; }
+.cc-muc-chu { margin: 8px 0 6px; font-size: .95rem; color: var(--cc-phu); line-height: 1.5; }
+.cc-muc-chu b { color: var(--cc-do); }
+.cc-muc-chu span { white-space: nowrap; }
+.cc-muc-di { font-weight: 700; color: var(--cc-do); text-decoration: none; }
+.cc-muc-di:hover, .cc-muc-di:focus-visible { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { .cc-hoa circle, .cc-nhuy circle, .cc-muc-thanh span { transition: none; } }

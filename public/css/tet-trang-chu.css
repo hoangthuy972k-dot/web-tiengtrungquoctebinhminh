@@ -127,3 +127,11 @@ html.ho-tro-toi[data-theme="dark"] .tet-tc {
     --tc-o: #36231d; --tc-o-vien: #5a3b2e; --tc-ic: #4a2a24; --tc-net: #e2b563;
   }
 }
+
+/* 7 o (them Cay chuc Tet 2026-12-27): o cuoi le hang thi trai het chieu ngang */
+.tet-tc-luoi > .tet-tc-o:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (min-width: 760px) {
+  .tet-tc-luoi > .tet-tc-o:last-child:nth-child(odd) { grid-column: auto; }
+  .tet-tc-luoi > .tet-tc-o:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
+}
+@media (max-width: 359px) { .tet-tc-luoi > .tet-tc-o:last-child { grid-column: auto; } }

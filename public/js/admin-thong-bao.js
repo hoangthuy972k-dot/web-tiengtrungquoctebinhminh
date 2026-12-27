@@ -80,7 +80,7 @@
     h += '<div class="tb-a-so">' +
       '<div><b>' + d.hsBat + '</b><span>em đã bật<br>(' + d.soMay + ' máy)</span></div>' +
       '<div><b>' + g.homNay + '</b><span>tin đã gửi<br>hôm nay</span></div>' +
-      '<div><b>' + g.bayNgay + '</b><span>tin 7 ngày<br>📚 ' + g.theoLoai.bai + ' · ✅ ' + g.theoLoai.cham + ' · 🌙 ' + g.theoLoai.nhac + ' · 📖 ' + (g.theoLoai.tu || 0) + '<br>👋 ' + (g.theoLoai.quay || 0) + ' · 📊 ' + (g.theoLoai.tuan || 0) + ' · 🔥 ' + (g.theoLoai.chuoi || 0) + '</span></div>' +
+      '<div><b>' + g.bayNgay + '</b><span>tin 7 ngày<br>📚 ' + g.theoLoai.bai + ' · ✅ ' + g.theoLoai.cham + ' · 🌙 ' + g.theoLoai.nhac + ' · 📖 ' + (g.theoLoai.tu || 0) + '<br>👋 ' + (g.theoLoai.quay || 0) + ' · 📊 ' + (g.theoLoai.tuan || 0) + ' · 🔥 ' + (g.theoLoai.chuoi || 0) + ' · 🧧 ' + (g.theoLoai.chuc || 0) + '</span></div>' +
       '<div><b>' + (g.loi7 + d.mayLoi) + '</b><span>lỗi 7 ngày<br>(' + g.loi7 + ' tin · ' + d.mayLoi + ' máy)</span></div>' +
       '</div>';
     if (d.mail) {

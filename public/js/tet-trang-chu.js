@@ -82,6 +82,7 @@
         o('/truyen', '📖', 'Truyện Tết', 'Đọc truyện ngày Tết', '') +
         o('/thiep-tet', '💌', 'Thiệp chúc Tết', 'Viết câu chúc chữ Hán, gửi bạn', '') +
         o('/bai-tet', '🏮', 'Học câu Tết', '5 bài: lì xì, chúc Tết…', '') +
+        o('/cay-chuc', '🧧', 'Cây chúc Tết', 'Tặng bạn cùng lớp lời chúc tiếng Trung', '') +
       '</div>';
   }
   function o(href, ic, ten, phu, khoa) {

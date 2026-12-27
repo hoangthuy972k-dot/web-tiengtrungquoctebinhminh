@@ -46,9 +46,10 @@ const GIU_LOG_NGAY = 60;
 const LOAI = ['bai', 'cham', 'nhac', 'tu'];
 // Giu chan (2026-12-15): 'quay' = nhac em nghi lau (thay nhac buoi toi), 'tuan' = tong ket tuan sang thu Hai,
 // 'mail' = email nhac quay lai (Brevo). Hoc sinh tat 'quay'/'tuan' bang chinh o "Nhắc học buổi tối" (PREF_CUA).
-const LOAI_CFG = LOAI.concat(['quay', 'tuan', 'mail', 'chuoi']);
-const PREF_CUA = { quay: 'nhac', tuan: 'nhac', chuoi: 'nhac' };
-const MAC_DINH_CFG = { bai: true, cham: true, nhac: true, tu: true, quay: true, tuan: true, mail: true, chuoi: true, gioNhac: '19:30', gioTu: '07:00' };
+// 'chuc' (2026-12-27) = ban cung lop tang loi chuc tren Cay chuc Tet — toi da 1 tin / ngay / em, tat chung voi 'Nhắc học buổi tối'.
+const LOAI_CFG = LOAI.concat(['quay', 'tuan', 'mail', 'chuoi', 'chuc']);
+const PREF_CUA = { quay: 'nhac', tuan: 'nhac', chuoi: 'nhac', chuc: 'nhac' };
+const MAC_DINH_CFG = { bai: true, cham: true, nhac: true, tu: true, quay: true, tuan: true, mail: true, chuoi: true, chuc: true, gioNhac: '19:30', gioTu: '07:00' };
 const GIO_CHUOI = 20 * 60 + 45;  // nhac giu chuoi: 20:45 (gio nhac toi muon hon thi theo gio do), truoc gio yen lang 21:30
 const CHUOI_TU = 3;              // chuoi tu 3 ngay moi nhac giu chuoi
 const NHO_MAU = 4;               // moi loai nho 4 mau gan nhat da gui cho em (khong lap lai)
@@ -526,6 +527,20 @@ module.exports = function (app, o) {
       return await guiChoEm(uid, { loai: 'cham', gom: 'hoi:' + x.id, title: '💬 Cô đã trả lời câu hỏi của em',
         body: cat((x.tenBai ? x.tenBai + ' — ' : '') + x.tl, 120), tag: 'hoi-' + x.id, url: x.url || '/', ttl: 86400 });
     } catch (e) { console.error('Thong bao: bao co tra loi loi —', e.message); return 'loi'; }
+  }
+
+  // Ban cung lop tang loi chuc (cay-chuc.js): 1 tin / ngay / em (ban thu 2, 3... trong ngay khong bao them). x: { ten }
+  async function coLoiChuc(uid, x) {
+    try {
+      await chuanBi();
+      if (!bat() || !cfg.chuc) return 'tat';
+      if (!(await duocGui(uid, 'chuc')) || !(await subCua(uid)).length) return 'tat';
+      const day = homNay();
+      if (!(await giuKhoa(uid, 'chuc:' + day))) return 'trung';
+      return await guiChoEm(uid, { loai: 'chuc', gom: 'chuc:' + day, title: '🧧 Em vừa nhận được lời chúc Tết',
+        body: cat((x && x.ten ? x.ten : 'Một bạn cùng lớp') + ' vừa treo bao lì xì lên cây mai của em — mở xem bạn chúc gì nhé!', 120),
+        tag: 'cay-chuc', url: '/cay-chuc', ttl: 12 * 3600 });
+    } catch (e) { console.error('Thong bao: bao loi chuc loi —', e.message); return 'loi'; }
   }
 
   // Hom nay em da hoc chua: sao hoc (gio hoc, cau dung, tro choi, nhiem vu) — chi mo web (sao "vao web") khong tinh
@@ -1057,7 +1072,7 @@ module.exports = function (app, o) {
       const [r] = await o.db().query('SELECT day, loai, tt, COUNT(*) AS n FROM push_log WHERE day >= ? GROUP BY day, loai, tt', [tu7]);
       rows = r.map((x) => ({ day: String(x.day), loai: x.loai, tt: x.tt, n: Number(x.n) }));
     }
-    const gui = { homNay: 0, bayNgay: 0, loi7: 0, bo7: 0, cho: 0, theoLoai: { bai: 0, cham: 0, nhac: 0, tu: 0, quay: 0, tuan: 0, chuoi: 0 } };
+    const gui = { homNay: 0, bayNgay: 0, loi7: 0, bo7: 0, cho: 0, theoLoai: { bai: 0, cham: 0, nhac: 0, tu: 0, quay: 0, tuan: 0, chuoi: 0, chuc: 0 } };
     rows.forEach((r) => {
       if (r.tt === 'gui') { gui.bayNgay += r.n; if (r.day === hn) gui.homNay += r.n; if (gui.theoLoai[r.loai] != null) gui.theoLoai[r.loai] += r.n; }
       else if (r.tt === 'loi') gui.loi7 += r.n;
@@ -1167,7 +1182,7 @@ module.exports = function (app, o) {
     res.json({ ok: true, lop: lop.name, hs: ids.length, hsNhan, may, mayOk: ok });
   }));
 
-  const api = { initTable: chuanBi, baiMoi, daCham, coTraLoi, moiPhut, nhacToi, nhacGiuChuoi, chuoiCanGiu, chonMau, tuMoiNgay, tongKetTuan, emailQuay, ngayHocCuoi, chonTu, guiHangCho, gioYen, daHoc, _cfg: () => cfg };
+  const api = { initTable: chuanBi, baiMoi, daCham, coTraLoi, coLoiChuc, moiPhut, nhacToi, nhacGiuChuoi, chuoiCanGiu, chonMau, tuMoiNgay, tongKetTuan, emailQuay, ngayHocCuoi, chonTu, guiHangCho, gioYen, daHoc, _cfg: () => cfg };
   o.thongBao = api; // khoa-hoc.js / server.js goi qua HOC_THEM_DEPS.thongBao
   return api;
 };

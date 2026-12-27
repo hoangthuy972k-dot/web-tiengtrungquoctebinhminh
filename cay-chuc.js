@@ -87,8 +87,9 @@ module.exports = function (app, d) {
     const tenTk = await d.loadUserNames();
     (st.roster || []).forEach((x) => { if (x.classId === id && x.userId) ban.set(x.userId, x.name || tenTk[x.userId] || 'Bạn'); });
     Object.keys(st.members || {}).forEach((u) => { if (st.members[u] && st.members[u].classId === id && !ban.has(u)) ban.set(u, tenTk[u] || 'Bạn'); });
+    const tenCua = ban.get(uid) || tenTk[uid] || 'Bạn';
     ban.delete(uid);
-    return { id, ten: c.name, ban };
+    return { id, ten: c.name, ban, tenCua };
   }
   const tenNgan = (s) => { const p = String(s || 'Bạn').trim().split(/\s+/); return p.length > 2 ? p.slice(-2).join(' ') : p.join(' '); };
   const theXem = (id) => { const c = THEO_ID[id]; return c ? { id: c.id, zh: c.zh, py: c.py, vn: c.vn, vang: !!c.vang } : null; };
@@ -136,6 +137,8 @@ module.exports = function (app, d) {
     });
     if (kq.loi) return res.status(400).json({ error: kq.loi });
     res.json(kq);
+    // bao cho ban nhan (Web Push, toi da 1 tin / ngay) — khong cho tra loi
+    if (d.thongBao && d.thongBao.coLoiChuc) d.thongBao.coLoiChuc(den, { ten: tenNgan(lop.tenCua) }).catch(() => {});
   }));
 
   app.post(R + '/da-xem', d.requireAuth, d.asyncRoute(async (req, res) => {

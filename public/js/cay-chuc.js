@@ -125,8 +125,34 @@
   function chuaDangNhap() {
     $('ccSo').innerHTML = '👋 <a href="/?ve=' + encodeURIComponent('/cay-chuc') + '#dang-nhap">Đăng nhập</a> để xem cây mai của em và gửi lời chúc cho bạn cùng lớp.';
   }
+  // Hoa mai tren cay no theo tien do 'Thử thách cả lớp' tuan nay (hoc bai that, thu-thach-lop.js):
+  // 0% -> 3 bong no, con lai la nu xanh; 100% -> no ca 16 bong; tu 150% cay sang vang. Khong vao lop: cay no du nhu cu.
+  function veHoa(pt) {
+    var hoa = document.querySelectorAll('.cc-hoa circle'), nhuy = document.querySelectorAll('.cc-nhuy circle');
+    var n = hoa.length, no = Math.max(3, Math.min(n, Math.round(3 + (n - 3) * Math.min(pt, 100) / 100)));
+    for (var i = 0; i < n; i++) {
+      hoa[i].classList.toggle('is-nu', i >= no);
+      if (nhuy[i]) nhuy[i].classList.toggle('is-nu', i >= no);
+    }
+    $('ccCay').classList.toggle('is-ro', pt >= 150);
+  }
+  function taiMuc() {
+    api('/api/thu-thach-lop').then(function (t) {
+      if (!t || !t.coLop || !t.muc) return;
+      var pt = Math.max(0, t.pt || 0), ngay = Math.ceil((t.conGiay || 0) / 86400);
+      veHoa(pt);
+      $('ccMucDay').style.width = Math.min(100, pt) + '%';
+      document.querySelector('.cc-muc-thanh').setAttribute('aria-valuenow', String(Math.min(100, pt)));
+      $('ccMucChu').innerHTML = (pt >= 100
+        ? '<b>Mai nở rộ!</b> Lớp đã đạt <b>' + pt + '%</b> chỉ tiêu học tuần này' + (pt >= 150 ? ' — vượt chỉ tiêu, cây sáng vàng 🌟' : '') + '.'
+        : 'Tuần này lớp đạt <b>' + pt + '%</b> chỉ tiêu học (' + t.tong + '/' + t.muc + ' điểm). Mỗi bạn học bài thêm là mai nở thêm hoa.')
+        + (ngay > 0 ? ' <span>Còn ' + ngay + ' ngày.</span>' : '');
+      $('ccMuc').hidden = false;
+    }).catch(function () { /* khong co thu thach lop: cay giu nguyen */ });
+  }
   function tai() {
     if (!token()) { chuaDangNhap(); return; }
+    taiMuc();
     api('/api/cay-chuc').then(function (d) {
       S.d = d; veCay(); veGui();
       // vao trang la da thay cay: lan sau o trang chu het bao 'moi' (lan nay bao li xi van gan nhan Moi)

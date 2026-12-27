@@ -266,9 +266,11 @@
   }
 
   document.addEventListener('visibilitychange', function () { if (!document.hidden && (!K || K.hidden)) tai(); });
-  // dang nhap / dang xuat ngay tren trang (app.js khong tai lai trang, khong phat su kien): so token moi 3 giay
+  // dang nhap / dang xuat: app.js phat 'hyv:auth' (cung trang), 'storage' (tab khac) — chi tai lai khi token doi
   var tokCu = (auth() || {}).token || '';
-  setInterval(function () { var t = (auth() || {}).token || ''; if (t !== tokCu) { tokCu = t; tai(); } }, 3000);
+  function doiTok() { var t = (auth() || {}).token || ''; if (t !== tokCu) { tokCu = t; tai(); } }
+  window.addEventListener('hyv:auth', doiTok);
+  window.addEventListener('storage', function (e) { if (!e.key || e.key === 'hyv_auth') doiTok(); });
   veO();
   tai();
 })();

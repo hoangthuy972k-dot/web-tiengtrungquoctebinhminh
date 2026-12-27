@@ -289,7 +289,7 @@
         if (r.status === 401) {
           // Server khong con phien nay (da dang xuat o thiet bi khac, hoac
           // tai khoan bi xoa) — bao ro cho hoc sinh thay vi lang le dang xuat.
-          localStorage.removeItem(STORAGE_KEYS.auth);
+          localStorage.removeItem(STORAGE_KEYS.auth); baoDoiDangNhap();
           renderUserChip();
           renderAuthBanner();
           showToast('Phiên đăng nhập trước đã hết hạn, vui lòng đăng nhập lại.');
@@ -450,12 +450,17 @@
     }
   }
 
+  // Bao cho cac o khac tren trang (tin-ngay.js, hop-qua.js, home-moi.js...) khi em dang nhap / dang xuat — thay cho hoi lai moi 3 giay
+  function baoDoiDangNhap() {
+    try { window.dispatchEvent(new CustomEvent('hyv:auth')); } catch (e) { /* trinh duyet cu */ }
+  }
   function writeJSON(key, value) {
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch (e) {
       /* localStorage unavailable (private mode, quota) - fail silently for demo mode */
     }
+    if (key === STORAGE_KEYS.auth) baoDoiDangNhap();
   }
 
   /* ---------------- Ghi nho bai dang lam do: quay lai la lam tiep ----------------
@@ -14864,7 +14869,7 @@
         rsFlush(true);
         var guiNot = Promise.resolve(doSyncProgressToServer()).catch(function () {});
         xoaTienDoTrenMay();
-        localStorage.removeItem(STORAGE_KEYS.auth);
+        localStorage.removeItem(STORAGE_KEYS.auth); baoDoiDangNhap();
         renderUserChip();
         renderAuthBanner();
         assignState = null;

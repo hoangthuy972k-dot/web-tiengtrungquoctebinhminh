@@ -391,3 +391,16 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--lt-vang); outli
 .lt-the.dang-nghe .lt-nut-mic { animation: lt-mic-tho 1.1s ease-in-out infinite; }
 @keyframes lt-mic-tho { 0%, 100% { box-shadow: 0 0 0 0 rgba(200, 55, 45, .45); } 50% { box-shadow: 0 0 0 10px rgba(200, 55, 45, 0); } }
 @media (prefers-reduced-motion: reduce) { .lt-the.dang-nghe .lt-nut-mic { animation: none; outline: 3px solid rgba(200, 55, 45, .5); } }
+
+/* toi uu: trinh duyet bo qua ve the khuat man hinh; the da go noi dung (lt-rong) chi con khung */
+.lt-the { content-visibility: auto; contain-intrinsic-size: auto 100vh; }
+.lt-the.lt-rong { background: var(--lt-nen); }
+/* cham dup = tim bay tai cho cham (giong TikTok) */
+.lt-tim-bay { position: absolute; z-index: 5; width: 96px; height: 96px; margin: -48px 0 0 -48px; pointer-events: none; animation: ltTimBay .85s cubic-bezier(.2, .9, .3, 1) forwards; }
+.lt-tim-bay svg { width: 100%; height: 100%; fill: #ef4b5f; filter: drop-shadow(0 6px 14px rgba(239, 75, 95, .45)); }
+@keyframes ltTimBay {
+  0% { transform: scale(.3) rotate(var(--xoay)); opacity: 0; }
+  18% { transform: scale(1.15) rotate(var(--xoay)); opacity: 1; }
+  32% { transform: scale(.95) rotate(var(--xoay)); }
+  100% { transform: translateY(-90px) scale(1.2) rotate(var(--xoay)); opacity: 0; }
+}

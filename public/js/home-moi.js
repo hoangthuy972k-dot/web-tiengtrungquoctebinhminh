@@ -66,5 +66,7 @@
   capNhat();
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') capNhat(); });
   // dang nhap / dang xuat o tab khac
+  var tokTruoc = token();
+  window.addEventListener('hyv:auth', function () { var t = token(); if (t !== tokTruoc) { tokTruoc = t; lanCuoi = 0; capNhat(); } });
   window.addEventListener('storage', function (e) { if (e.key === 'hyv_auth' || e.key === 'hyv_bt_xem') { lanCuoi = 0; capNhat(); } });
 })();

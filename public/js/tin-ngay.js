@@ -423,10 +423,18 @@
     var vn = new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
     if (vn !== D.ngay && (!X || X.hidden)) taiVe();
   });
-  // Dang nhap / dang xuat o tab khac
-  // (app.js dang nhap khong tai lai trang, khong phat su kien): so token moi 3 giay
+  // Dang nhap / dang xuat: app.js phat 'hyv:auth' (cung trang), 'storage' (tab khac) — chi tai lai khi token doi
   var tokCu = (auth() || {}).token || '';
-  setInterval(function () { var t = (auth() || {}).token || ''; if (t !== tokCu && (!X || X.hidden)) { tokCu = t; taiVe(); } }, 3000);
+  function doiTok() { var t = (auth() || {}).token || ''; if (t !== tokCu && (!X || X.hidden)) { tokCu = t; taiVe(); } }
+  window.addEventListener('hyv:auth', doiTok);
+  window.addEventListener('storage', function (e) { if (!e.key || e.key === 'hyv_auth') doiTok(); });
 
+  // Khung cho (4 bong xam) hien ngay de cac o ben duoi khong bi day xuong khi tin tai xong (giam nhay trang)
+  if (hop.hidden) {
+    var khung = '';
+    for (var kk = 0; kk < 5; kk++) khung += '<div role="listitem" class="tn-o"><span class="tn-bong tn-cho"><span class="tn-vong"><span class="tn-mat"></span></span><span class="tn-ten">&nbsp;</span></span></div>';
+    hop.innerHTML = '<div class="tn-dau-hang"><span class="tn-nhan"><b>Tin 24 giờ</b> · đổi mới mỗi ngày</span></div><div class="tn-hang" role="list" aria-busy="true">' + khung + '</div>';
+    hop.hidden = false;
+  }
   taiVe();
 })();

@@ -261,3 +261,11 @@ html.tn-mo, html.tn-mo body { overflow: hidden; }
   .tn-vong { transition: none; }
   .tn-noi.is-vao .tn-the { animation: none; }
 }
+
+/* khung cho luc dang tai (tin-ngay.js) */
+.tn-bong.tn-cho { pointer-events: none; }
+.tn-bong.tn-cho .tn-vong { background: rgba(120, 90, 70, .12); }
+.tn-bong.tn-cho .tn-mat { background: rgba(120, 90, 70, .10); animation: tnCho 1.2s ease-in-out infinite; }
+.tn-bong.tn-cho .tn-ten { display: block; width: 56px; height: 12px; margin: 6px auto 0; border-radius: 6px; background: rgba(120, 90, 70, .10); }
+@keyframes tnCho { 50% { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .tn-bong.tn-cho .tn-mat { animation: none; } }

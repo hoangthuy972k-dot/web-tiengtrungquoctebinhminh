@@ -387,8 +387,43 @@
       });
     }, { root: FEED, threshold: [0.6] });
   }
+  // Giu trang nhe khi luot lau: the cach the dang xem > GIU_SAU thi bo noi dung (giu khung cao 100% de vi tri cuon khong doi);
+  // em vuot nguoc lai gan toi thi ve lai (trang thai da tra loi cua the cu khong giu — chap nhan duoc).
+  var GIU_SAU = 8;
+  function donThe(i) {
+    var bo = FEED.querySelectorAll('.lt-the:not(.lt-rong)');
+    Array.prototype.forEach.call(bo, function (el) {
+      var j = +el.getAttribute('data-i');
+      if (j < i - GIU_SAU || j > i + GIU_SAU + 6) { el.innerHTML = ''; el.classList.add('lt-rong'); }
+    });
+    for (var k = Math.max(0, i - 2); k <= i + 2; k++) {
+      var cu = theEl(k);
+      if (!cu || !cu.classList.contains('lt-rong') || !S.the[k]) continue;
+      var moi = veThe(S.the[k], k);
+      khoiPhuc(moi, S.the[k]);
+      if (io) { io.unobserve(cu); io.observe(moi); }
+      cu.parentNode.replaceChild(moi, cu);
+    }
+  }
+  // the ve lai: hien lai ket qua em da lam (khong cho lam lai / khong cong sao lan 2)
+  function khoiPhuc(el, t) {
+    if (t.k === 'do' && t.daChon != null) {
+      el.classList.add(t.daChon === t.dap ? 'is-dung' : 'is-sai');
+      Array.prototype.forEach.call(el.querySelectorAll('.lt-lua-nut'), function (b, k) {
+        b.disabled = true;
+        if (k === t.dap) b.classList.add('is-dung'); else if (k === t.daChon) b.classList.add('is-sai');
+      });
+    } else if (t.k === 'on' && t.daChon != null) {
+      el.classList.add('is-mo', t.daChon ? 'is-dung' : 'is-sai');
+      Array.prototype.forEach.call(el.querySelectorAll('.lt-on-nut .lt-nut'), function (b) { b.disabled = true; });
+    } else if (t.k === 'nhai' && t.xong) {
+      el.classList.add('is-dung');
+      Array.prototype.forEach.call(el.querySelectorAll('[data-lam="xongnhai"], [data-lam="mic"]'), function (b) { b.disabled = true; });
+    }
+  }
   function vaoThe(i) {
     if (i === S.hienTai || !S.the[i]) return;
+    donThe(i);
     if (S.hienTai !== i) tatMic();
     S.hienTai = i;
     var t = S.the[i];
@@ -545,13 +580,34 @@
     }
   });
   // cham dup vao the = tha tim (giong TikTok)
-  FEED.addEventListener('dblclick', function (e) {
-    if (e.target.closest('button, a')) return;
+  var chamTruoc = { t: 0, x: 0, y: 0 }, vuaTimLuc = 0;
+  function timBay(el, x, y) {
+    if (GIAM) return;
+    var r = el.getBoundingClientRect(), h = document.createElement('span');
+    h.className = 'lt-tim-bay'; h.setAttribute('aria-hidden', 'true');
+    h.style.left = (x - r.left) + 'px'; h.style.top = (y - r.top) + 'px';
+    h.style.setProperty('--xoay', (Math.random() * 30 - 15).toFixed(0) + 'deg');
+    h.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+    el.appendChild(h);
+    setTimeout(function () { if (h.parentNode) h.parentNode.removeChild(h); }, 900);
+  }
+  function chamDup(e, x, y) {
+    if (e.target.closest('button, a, input')) return;
     var el = e.target.closest('.lt-the');
-    if (!el) return;
+    if (!el || Date.now() - vuaTimLuc < 400) return;
+    vuaTimLuc = Date.now();
     var i = +el.getAttribute('data-i');
-    if (coTu(S.the[i]) && !daLuu(S.the[i])) luuTu(i);
+    if (!coTu(S.the[i])) return;
+    timBay(el, x, y);
+    if (!daLuu(S.the[i])) luuTu(i);
+  }
+  FEED.addEventListener('pointerup', function (e) {
+    if (e.pointerType === 'mouse') return; // chuot: dung dblclick
+    var bay = Date.now(), gan = Math.abs(e.clientX - chamTruoc.x) < 40 && Math.abs(e.clientY - chamTruoc.y) < 40;
+    if (bay - chamTruoc.t < 320 && gan) { chamTruoc.t = 0; chamDup(e, e.clientX, e.clientY); return; }
+    chamTruoc = { t: bay, x: e.clientX, y: e.clientY };
   });
+  FEED.addEventListener('dblclick', function (e) { chamDup(e, e.clientX, e.clientY); });
 
   /* ───────────── phim / lan chuot ───────────── */
   document.addEventListener('keydown', function (e) {

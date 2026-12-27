@@ -53,8 +53,77 @@
         D = d;
         napXem(d.ngay);
         veHang();
+        if (A) taiBan(A);
       })
       .catch(function () { hop.hidden = true; });
+  }
+
+  /* ---------------- tin hoc sinh tu dang (bang-tin-hs.js) ---------------- */
+  var MAU_BAN = ['tim', 'xanh', 'hong', 'vang', 'do'];
+  function taiBan(A) {
+    fetch('/api/bang-tin/tin-ban', { headers: { Authorization: 'Bearer ' + A.token } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (b) {
+        if (!D || !b || (X && !X.hidden)) return; // dang xem tin thi thoi, lan tai sau se co
+        NHAC = b.nhac || {};
+        var them = [], nhom = {}, thuTuAi = [];
+        if (b.em && b.em.length) them.push({ id: 'hs-em', ten: 'Tin của em', ic: '⭐', mau: 'vang', emo: 1, hs: 1, the: b.em.map(hsThe) });
+        (b.ban || []).forEach(function (x) {
+          if (!nhom[x.ai]) { if (thuTuAi.length >= 10) return; nhom[x.ai] = []; thuTuAi.push(x.ai); }
+          nhom[x.ai].push(x);
+        });
+        thuTuAi.forEach(function (ai, i) {
+          var ds = nhom[ai].sort(function (p, q2) { return p.at - q2.at; });
+          var ten = ds[0].ten || 'Bạn học';
+          them.push({ id: 'hs-' + ai, ten: ten, ic: chuDau(ten), mau: MAU_BAN[i % MAU_BAN.length], emo: 1, hs: 1, the: ds.map(hsThe) });
+        });
+        if (!them.length) return;
+        them.forEach(function (t) { t.v = t.the.map(function (s) { return s.id; }).join('.'); });
+        // chen sau 'Co nhan' (neu co), truoc tin cua web
+        var dau = D.tin.length && D.tin[0].id === 'co' ? 1 : 0;
+        D.tin = D.tin.slice(0, dau).concat(them, D.tin.slice(dau).filter(function (t) { return !t.hs; }));
+        veHang();
+        if (them.some(function (t) { return t.the.some(function (s) { return s.nhac; }); })) napNhac();
+      })
+      .catch(function () { /* chua co tin ban: giu hang nhu cu */ });
+  }
+  function chuDau(ten) { var c = String(ten || '').trim().split(/\s+/).pop() || 'B'; return (Array.from ? Array.from(c)[0] : c.charAt(0)).toUpperCase(); }
+  function hsThe(x) { return { k: 'hs', id: x.id, la: !!x.la, ten: x.ten, cungLop: !!x.cungLop, at: x.at, chu: x.chu || '', the: x.the || null, anh: x.anh || '', nhac: x.nhac || '', soXem: x.soXem, choDuyet: !!x.choDuyet }; }
+  function luc(ms) {
+    var p = Math.max(1, Math.round((Date.now() - ms) / 60000));
+    return p < 60 ? p + ' phút trước' : Math.round(p / 60) + ' giờ trước';
+  }
+  // nhac (nhac-nen.js) — tai truoc khi co tin gan nhac de bam mo tin la phat duoc ngay
+  var NHAC = {}, NHAC_KEY = 'hyv_nhac_tin';
+  function napNhac() {
+    if (window.NhacNen || document.getElementById('tnNhacJs')) return;
+    var sc = document.createElement('script');
+    sc.id = 'tnNhacJs'; sc.src = '/js/nhac-nen.js'; sc.async = true;
+    document.head.appendChild(sc);
+  }
+  function nhacBat() { try { return localStorage.getItem(NHAC_KEY) !== '0'; } catch (e) { return true; } }
+  function nhacTheo(s) {
+    if (!window.NhacNen) return;
+    if (s && s.k === 'hs' && s.nhac && nhacBat() && (!NhacNen.coKieu || NhacNen.coKieu(s.nhac))) NhacNen.bat({ kieu: s.nhac, nut: false, luon: true });
+    else NhacNen.tat();
+  }
+  var ANH_HS = {}, DA_XEM_HS = {};
+  function sauVeHs(s) {
+    if (!s.la && !DA_XEM_HS[s.id]) { // bao 'em da xem' cho chu tin (muc 'Ai đã xem')
+      DA_XEM_HS[s.id] = 1;
+      var A = auth();
+      if (A) fetch('/api/bang-tin/xem', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + A.token }, body: JSON.stringify({ ids: [s.id] }) }).catch(function () { /* bo qua */ });
+    }
+    var hopAnh = s.anh && X.querySelector('[data-anh-hs]');
+    if (!hopAnh) return;
+    var dat = function (u) { if (hopAnh.isConnected !== false) hopAnh.innerHTML = '<img class="tn-anh" src="' + u + '" alt="Ảnh bạn đăng">'; };
+    if (ANH_HS[s.anh]) { dat(ANH_HS[s.anh]); return; }
+    var A2 = auth();
+    if (!A2) return;
+    fetch('/api/bang-tin/anh/' + encodeURIComponent(s.anh), { headers: { Authorization: 'Bearer ' + A2.token } })
+      .then(function (r) { if (!r.ok) throw new Error(); return r.blob(); })
+      .then(function (bl) { ANH_HS[s.anh] = URL.createObjectURL(bl); dat(ANH_HS[s.anh]); })
+      .catch(function () { hopAnh.innerHTML = '<span class="tn-hs-cho">Không tải được ảnh</span>'; });
   }
 
   /* ---------------- hang bong ---------------- */
@@ -67,7 +136,7 @@
     hop.innerHTML =
       '<div class="tn-dau-hang"><span class="tn-nhan"><b>Tin 24 giờ</b> · đổi mới mỗi ngày</span>' +
         (soMoi ? '<span class="tn-dem">' + soMoi + ' tin mới</span>' : '<span class="tn-dem is-het">Em đã xem hết ✓</span>') + '</div>' +
-      '<div class="tn-hang" role="list">' + thuTu.map(function (i) {
+      '<div class="tn-hang" role="list">' + (auth() ? '<div role="listitem" class="tn-o"><a class="tn-bong tn-them" href="/bang-tin#dang" aria-label="Đăng tin của em lên Bảng tin"><span class="tn-vong"><span class="tn-mat" aria-hidden="true">＋</span></span><span class="tn-ten">Đăng tin</span></a></div>' : '') + thuTu.map(function (i) {
         var t = D.tin[i], x = daXem(t);
         return '<div role="listitem" class="tn-o"><button type="button" class="tn-bong' + (x ? ' is-xem' : '') + '" data-tn="' + i + '" aria-label="' + esc(t.ten) + (x ? ' (đã xem)' : ' (mới)') + '">' +
           '<span class="tn-vong"><span class="tn-mat tn-m-' + esc(t.mau) + '"' + (t.emo ? '' : ' lang="zh"') + ' aria-hidden="true">' + esc(t.ic) + '</span></span>' +
@@ -159,6 +228,21 @@
         '<button type="button" class="tn-nut" data-viec="1">' + esc(s.nut) + '</button>' +
       '</div>';
     }
+    if (s.k === 'hs') {
+      var g = s.the, link = g && typeof g.link === 'string' && /^\/(?!\/)/.test(g.link) ? g.link : '';
+      var gan = g ? (link ? '<a class="tn-hs-gan" href="' + esc(link) + '">' : '<div class="tn-hs-gan">') +
+        '<span class="tn-hs-gan-ic" aria-hidden="true">' + esc(g.ic || '✨') + '</span><span class="tn-hs-gan-chu"><b>' + esc(g.tieu || '') + '</b>' + (g.phu ? '<small>' + esc(g.phu) + '</small>' : '') + '</span>' + (link ? '</a>' : '</div>') : '';
+      var bat = nhacBat();
+      return '<div class="tn-the tn-the-hs">' +
+        '<p class="tn-eyebrow">📣 ' + (s.la ? 'Tin em đã đăng' : 'Tin của <b>' + esc(s.ten) + '</b>' + (s.cungLop ? ' · cùng lớp' : '')) + ' · ' + luc(s.at) + '</p>' +
+        (s.anh ? '<div class="tn-hinh co-anh tn-hs-anh" data-anh-hs="1"><span class="tn-hs-cho">Đang tải ảnh…</span></div>' : '') +
+        (s.chu ? '<p class="tn-hs-chu' + (!s.anh && !g && Array.from(s.chu).length < 60 ? ' lon' : '') + '">' + esc(s.chu).replace(/\n/g, '<br>') + '</p>' : '') +
+        gan +
+        (s.nhac && NHAC[s.nhac] ? '<button type="button" class="tn-hs-nhac' + (bat ? ' is-nghe' : '') + '" data-x="nhac" aria-pressed="' + bat + '"><span class="tn-hs-song" aria-hidden="true"><i></i><i></i><i></i></span>' + esc(NHAC[s.nhac]) + '<span class="tn-hs-loa">' + (bat ? '🔊' : '🔇') + '</span></button>' : '') +
+        (s.la ? '<p class="tn-hs-xem">👁 ' + (s.soXem || 0) + ' bạn đã xem' + (s.choDuyet ? ' · tin đang chờ cô xem lại' : '') + '</p>' : '') +
+        '<a class="tn-nut phu" href="/bang-tin">' + (s.la ? 'Xem ai đã xem →' : 'Cổ vũ bạn trên Bảng tin →') + '</a>' +
+      '</div>';
+    }
     if (s.k === 'co') {
       return '<div class="tn-the tn-the-co">' +
         '<p class="tn-eyebrow">💌 Lời nhắn của cô</p>' +
@@ -171,7 +255,7 @@
   // trang can tuong tac: khong tu chuyen
   function canCho(s) { return s.k === 'do' || s.k === 'viec'; }
   function thoiGian(s) {
-    var chu = String((s.vn || '') + (s.mo || '') + (s.ghi || '') + (s.text || '') + (s.vd ? s.vd.vn : '')).length;
+    var chu = String((s.vn || '') + (s.mo || '') + (s.ghi || '') + (s.text || '') + (s.k === 'hs' ? s.chu + (s.the ? s.the.tieu : '') : '') + (s.vd ? s.vd.vn : '')).length;
     return Math.max(THOI_GIAN, Math.min(11000, 4000 + chu * 32));
   }
 
@@ -224,6 +308,7 @@
   function dong() {
     if (!X || X.hidden) return;
     clearInterval(S.raf);
+    nhacTheo(null);
     try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) { /* bo qua */ }
     X.classList.remove('is-hien');
     X.hidden = true;
@@ -261,6 +346,8 @@
     S.cho = canCho(s);
     S.tl = thoiGian(s);
     S.daChay = 0; S.bat = Date.now(); S.loa = false;
+    nhacTheo(s);
+    if (s.k === 'hs') sauVeHs(s);
     chay();
   }
   function chay() {
@@ -372,6 +459,14 @@
         else if (v === 'dung') { S.dung = !S.dung; capNhatNutDung(); }
         else if (v === 'toi') toi();
         else if (v === 'lui') lui();
+        else if (v === 'nhac') {
+          var bat = !nhacBat();
+          try { localStorage.setItem(NHAC_KEY, bat ? '1' : '0'); } catch (er) { /* bo qua */ }
+          var s0 = D.tin[S.ti].the[S.si];
+          nhacTheo(s0);
+          b.classList.toggle('is-nghe', bat); b.setAttribute('aria-pressed', bat ? 'true' : 'false');
+          b.querySelector('.tn-hs-loa').textContent = bat ? '🔊' : '🔇';
+        }
         return;
       }
       var l = e.target.closest('[data-doc]');

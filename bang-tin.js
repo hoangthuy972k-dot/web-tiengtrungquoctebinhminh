@@ -443,6 +443,7 @@ module.exports = function (app, o) {
       v.chuTin = x.chu || '';
       v.the = x.the || null;
       v.anh = x.anh || '';
+      v.nhac = x.nhac || '';
       if (v.la) { v.soXem = Object.keys(t.v || {}).length; v.choDuyet = !!(t.an || t.gv === 'an'); v.coXoa = true; }
       else { v.baoDuoc = !!dangNhap; v.daBao = !!(uid && t.bc && t.bc[uid]); v.xemTin = true; }
       v.cungLop = !!(lop && lop.ban.has(t.u));
@@ -510,6 +511,7 @@ module.exports = function (app, o) {
       tiep: ds.length > TRANG ? conTro(trang[trang.length - 1]) : '',
       cv: CV,
       lyDo: HS ? HS.LY_DO : {},
+      nhac: HS ? HS.NHAC : {},
     });
   }));
   // Dong nho tren trang chu: so tin moi tu lan xem truoc (khong dem tin cua chinh em)

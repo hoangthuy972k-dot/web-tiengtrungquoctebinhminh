@@ -115,6 +115,26 @@
     return '<div class="bt-chan-hs"><button type="button" class="bt-nut-nho is-nhat" data-bao aria-expanded="false">⚑ Báo tin</button></div>' +
       '<div class="bt-bao-hop" hidden><p>Tin này có gì chưa ổn hả em?</p><div class="bt-ly-ds">' + ly + '</div></div>';
   }
+  // nhac gan vao tin (nhac-nen.js): bam de nghe / dung; chi 1 tin phat cung luc
+  var NHAC = {}, dangNghe = '';
+  function htmlNhac(t) {
+    if (!t.nhac || !NHAC[t.nhac] || !window.NhacNen) return '';
+    var on = dangNghe === t.id;
+    return '<button type="button" class="bt-nhac-tin' + (on ? ' is-nghe' : '') + '" data-nhac-tin="' + esc(t.nhac) + '" aria-pressed="' + on + '">' +
+      '<span class="bt-nhac-song" aria-hidden="true"><i></i><i></i><i></i></span><span>' + (on ? '⏸ ' : '▶ ') + esc(NHAC[t.nhac]) + '</span></button>';
+  }
+  function nghe(the, el) {
+    var id = the.getAttribute('data-id'), k = el.getAttribute('data-nhac-tin');
+    var tat = dangNghe === id;
+    if (window.NhacNen) { if (tat) NhacNen.tat(); else NhacNen.bat({ kieu: k, nut: false, luon: true }); }
+    dangNghe = tat ? '' : id;
+    Array.prototype.forEach.call(DS.querySelectorAll('.bt-nhac-tin'), function (b) {
+      var on = b.closest('.bt-the').getAttribute('data-id') === dangNghe;
+      b.classList.toggle('is-nghe', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var nh = NHAC[b.getAttribute('data-nhac-tin')] || '';
+      b.lastChild.textContent = (on ? '⏸ ' : '▶ ') + nh;
+    });
+  }
   function htmlTin(t) {
     var hs = t.l === 'hs';
     var link = t.link ? '<a class="bt-xem" href="' + esc(t.link) + '">' + (t.l === 'bt' || t.l === 'bai' ? 'Học bài này' : t.l === 'sao3' ? 'Chơi ngay' : 'Xem') + ' →</a>' : '';
@@ -122,7 +142,7 @@
     if (t.l === 'nhom' && t.la) chan = htmlCuaEm(t);
     var chuAv = t.chu && t.chu.length === 1 && /[\u3400-\u9fff]/.test(t.chu) ? '<span lang="zh-CN" class="zh">' + esc(t.chu) + '</span>' : esc(t.chu || '•');
     var than = hs
-      ? (t.chuTin ? '<p class="bt-chu-hs">' + dep(t.chuTin.replace(/\*\*/g, '')) + '</p>' : '') + htmlThe(t.the) + htmlAnh(t.anh)
+      ? (t.chuTin ? '<p class="bt-chu-hs">' + dep(t.chuTin.replace(/\*\*/g, '')) + '</p>' : '') + htmlThe(t.the) + htmlAnh(t.anh) + htmlNhac(t)
       : (t.phu || link ? '<div class="bt-phu">' + (t.phu ? '<p>' + dep(t.phu) + '</p>' : '') + link + '</div>' : '');
     return '<article class="bt-the loai-' + esc(t.l) + (t.la ? ' is-em' : '') + '" data-id="' + esc(t.id) + '"' + (hs && t.xemTin ? ' data-xem-tin="1"' : '') + '>' +
       '<div class="bt-dau-tin">' +
@@ -221,6 +241,7 @@
       .then(function (d) {
         S.cv = d.cv || S.cv;
         LY = d.lyDo || LY;
+        NHAC = d.nhac || NHAC;
         S.khach = !!d.khach;
         S.loai = d.loai;
         if (dau) {
@@ -376,6 +397,7 @@
     var id = the.getAttribute('data-id');
     if (el.classList.contains('bt-mo-loi')) { moLoi(the, the.querySelector('.bt-loi').hidden); return; }
     if (el.hasAttribute('data-xem-ai')) { aiDaXem(id); return; }
+    if (el.hasAttribute('data-nhac-tin')) { nghe(the, el); return; }
     if (el.hasAttribute('data-xoa')) { xoaTin(id, el); return; }
     if (el.hasAttribute('data-bao')) { var h = the.querySelector('.bt-bao-hop'); h.hidden = !h.hidden; el.setAttribute('aria-expanded', h.hidden ? 'false' : 'true'); return; }
     if (el.hasAttribute('data-ly')) { baoTin(id, el.getAttribute('data-ly'), el); return; }

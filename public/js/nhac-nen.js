@@ -80,6 +80,21 @@
     bass: [0, null, 7, null, 12, null], kick: [0], snare: [], hat: [0, 2, 4]
   };
 
+  // 'sao': "小星星" (Twinkle Twinkle Little Star — giai dieu dan gian Phap the ky 18, tu do su dung), Do truong, 4/4, 12 o nhip.
+  // Dung lam nhac gan vao tin hoc sinh (bang-tin-dang.js, tin-ngay.js).
+  var C4 = 48, F3 = 41, G3 = 43;
+  KIEU.sao = {
+    bpm: 112, mel: 'triangle', melTo: 0.24, nhip: 8, giu: true,
+    o: [
+      [72, 0, 72, 0, 79, 0, 79, 0], [81, 0, 81, 0, 79, 0, 0, 0], [77, 0, 77, 0, 76, 0, 76, 0], [74, 0, 74, 0, 72, 0, 0, 0],
+      [79, 0, 79, 0, 77, 0, 77, 0], [76, 0, 76, 0, 74, 0, 0, 0], [79, 0, 79, 0, 77, 0, 77, 0], [76, 0, 76, 0, 74, 0, 0, 0],
+      [72, 0, 72, 0, 79, 0, 79, 0], [81, 0, 81, 0, 79, 0, 0, 0], [77, 0, 77, 0, 76, 0, 76, 0], [74, 0, 74, 0, 72, 0, 0, 0]
+    ],
+    gocO: [C4, F3, F3, G3, C4, G3, C4, G3, C4, F3, F3, C4],
+    hopO: [MAJ, MAJ, MAJ, MAJ, MAJ, MAJ, MAJ, MAJ, MAJ, MAJ, MAJ, MAJ],
+    bass: [0, null, 7, null, 12, null, 7, null], kick: [0, 4], snare: [], hat: [2, 6]
+  };
+
   var ac = null, chu = null, on = null, hen = null, buoc = 0, tiep = 0;
   var chay = false, phien = false, K = KIEU.vui, NUA = 60 / K.bpm / 2, nut = null, coNut = true;
 
@@ -226,7 +241,7 @@
     K = moi; NUA = 60 / K.bpm / 2;
     phien = true;
     coNut = opt.nut !== false;
-    if (docPref()) phat();
+    if (opt.luon || docPref()) phat(); // luon: em vua tu bam chon nhac (tin) — khong theo cong tac nhac tro choi
     veNut();
   }
   function tat() {
@@ -252,6 +267,7 @@
 
   root.NhacNen = {
     bat: bat, tat: tat, datBat: datBat, batDuoc: docPref,
-    dangChay: function () { return chay; }
+    dangChay: function () { return chay; },
+    coKieu: function (k) { return !!KIEU[k]; }
   };
 })(typeof window !== 'undefined' ? window : this);

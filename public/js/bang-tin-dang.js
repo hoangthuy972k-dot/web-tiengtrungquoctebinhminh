@@ -10,7 +10,7 @@
   var BT = window.BangTin;
   if (!HOP || !BT || !BT.token()) return;
   var esc = BT.esc;
-  var S = { bai: [], kq: [], gan: null, anh: null, anhUrl: '', dang: false, conLai: 5, toiDa: 200, mo: '' };
+  var S = { bai: [], kq: [], gan: null, anh: null, anhUrl: '', dang: false, conLai: 5, toiDa: 200, mo: '', nhac: '', dsNhac: {}, nghe: '', henNghe: 0 };
 
   function chia() {
     var m = /[?&]chia=([^&#]+)/.exec(location.search);
@@ -25,11 +25,23 @@
       HOP.hidden = false;
       return;
     }
-    S.bai = d.bai || []; S.kq = d.kq || []; S.conLai = d.conLai; S.toiDa = d.toiDa || 200;
+    S.bai = d.bai || []; S.kq = d.kq || []; S.dsNhac = d.nhac || {}; S.conLai = d.conLai; S.toiDa = d.toiDa || 200;
     ve();
     if (d.chon) { S.gan = d.chon; veGan(); HOP.querySelector('textarea').focus(); HOP.scrollIntoView({ block: 'nearest' }); }
+    else if (/^#dang\b/.test(location.hash)) moO();
     else if (ref) loi('Chưa thấy kết quả này trên máy chủ — có thể máy chưa kịp lưu. Em đợi một lát rồi bấm 🏆 Kết quả để chọn nhé.');
-  }).catch(function () { /* chua dang nhap / loi mang: an o dang tin */ });
+  }).catch(function () {
+    HOP.innerHTML = '<p class="bt-dang-chan">Chưa mở được ô đăng tin (mạng chậm hoặc máy chủ bận). Em tải lại trang thử nhé.</p>';
+    HOP.hidden = false;
+  });
+  // mo tu nut '＋ Đăng tin' o hang Tin 24 gio (trang chu): cuon toi o dang + focus
+  function moO() {
+    var o = HOP.querySelector('textarea');
+    HOP.classList.add('is-mo');
+    try { HOP.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) { HOP.scrollIntoView(); }
+    if (o) setTimeout(function () { try { o.focus({ preventScroll: true }); } catch (e) { o.focus(); } }, 350);
+  }
+  window.addEventListener('hashchange', function () { if (/^#dang\b/.test(location.hash) && HOP.querySelector('textarea')) moO(); });
 
   function ve() {
     HOP.innerHTML =
@@ -37,12 +49,14 @@
       '<label class="bt-an-chu" for="btDangChu">Nội dung tin</label>' +
       '<textarea id="btDangChu" class="bt-dang-o" rows="2" maxlength="' + S.toiDa + '" placeholder="Hôm nay em học được gì? 今天我学了… — kể cho các bạn nghe nhé"></textarea>' +
       '<div class="bt-dang-gan" id="btDangGan" hidden></div>' +
+      '<div class="bt-dang-nhac" id="btDangNhac" hidden></div>' +
       '<div class="bt-dang-chon" id="btDangChon" hidden></div>' +
       '<p class="bt-dang-loi" id="btDangLoi" role="alert" hidden></p>' +
       '<div class="bt-dang-cuoi">' +
         '<div class="bt-dang-nut3" role="group" aria-label="Gắn thêm">' +
           '<button type="button" data-mo="bai" aria-expanded="false">📘 <span>Bài học</span></button>' +
           '<button type="button" data-mo="kq" aria-expanded="false">🏆 <span>Kết quả</span></button>' +
+          (window.NhacNen && Object.keys(S.dsNhac).length ? '<button type="button" data-mo="nhac" aria-expanded="false">🎵 <span>Nhạc</span></button>' : '') +
           '<label class="bt-dang-anh-nut">📷 <span>Ảnh</span><input type="file" accept="image/jpeg,image/png,image/webp,image/*" id="btDangFile"></label>' +
         '</div>' +
         '<span class="bt-dang-dem" id="btDangDem" aria-live="polite">0/' + S.toiDa + '</span>' +
@@ -85,7 +99,8 @@
     var dong = !loai || S.mo === loai;
     S.mo = dong ? '' : loai;
     Array.prototype.forEach.call(HOP.querySelectorAll('[data-mo]'), function (b) { b.setAttribute('aria-expanded', b.getAttribute('data-mo') === S.mo ? 'true' : 'false'); b.classList.toggle('is-chon', b.getAttribute('data-mo') === S.mo); });
-    if (dong) { c.hidden = true; c.innerHTML = ''; return; }
+    if (dong) { c.hidden = true; c.innerHTML = ''; dungNghe(); return; }
+    if (loai === 'nhac') { veChonNhac(); return; }
     var ds = loai === 'bai' ? S.bai : S.kq;
     c.innerHTML = '<p class="bt-dang-chon-tieu">' + (loai === 'bai' ? 'Chọn bài em đã học' : 'Chọn kết quả của em (lấy từ tài khoản)') + '</p>' +
       (ds.length ? '<div class="bt-dang-ds">' + ds.map(function (x, i) {
@@ -93,11 +108,52 @@
       }).join('') + '</div>' : '<p class="bt-dang-trong">' + (loai === 'bai' ? 'Em chưa học bài nào — học 1 bài rồi quay lại khoe nhé!' : 'Chưa có kết quả nào để khoe. Qua bài kiểm tra, giữ chuỗi ngày học hay đạt 3 ⭐ một màn chơi là có ngay!') + '</p>');
     c.hidden = false;
   }
+  /* ───────── nhạc gắn vào tin (nhạc máy tự chơi — nhac-nen.js) ───────── */
+  function veChonNhac() {
+    var c = HOP.querySelector('#btDangChon');
+    c.innerHTML = '<p class="bt-dang-chon-tieu">Chọn nhạc cho tin — bấm để nghe thử</p><div class="bt-nhac-ds" role="radiogroup" aria-label="Nhạc cho tin">' +
+      '<button type="button" role="radio" class="bt-nhac-chip' + (!S.nhac ? ' is-chon' : '') + '" aria-checked="' + (!S.nhac) + '" data-nhac="">🔇 Không nhạc</button>' +
+      Object.keys(S.dsNhac).map(function (k) {
+        var chon = S.nhac === k;
+        return '<button type="button" role="radio" class="bt-nhac-chip' + (chon ? ' is-chon' : '') + (S.nghe === k ? ' is-nghe' : '') + '" aria-checked="' + chon + '" data-nhac="' + esc(k) + '">' +
+          '<span class="bt-nhac-song" aria-hidden="true"><i></i><i></i><i></i></span>' + esc(S.dsNhac[k]) + '</button>';
+      }).join('') + '</div>' +
+      '<button type="button" class="bt-nhac-xong" data-mo="nhac">Xong</button>';
+    c.hidden = false;
+  }
+  function dungNghe() {
+    clearTimeout(S.henNghe);
+    if (S.nghe && window.NhacNen) NhacNen.tat();
+    S.nghe = '';
+    Array.prototype.forEach.call(HOP.querySelectorAll('.bt-nhac-chip.is-nghe'), function (b) { b.classList.remove('is-nghe'); });
+  }
+  function chonNhac(k) {
+    S.nhac = k;
+    if (!k || !window.NhacNen) dungNghe();
+    else {
+      clearTimeout(S.henNghe);
+      NhacNen.bat({ kieu: k, nut: false, luon: true });
+      S.nghe = k;
+      S.henNghe = setTimeout(dungNghe, 12000); // nghe thu 12 giay
+    }
+    if (S.mo === 'nhac') veChonNhac();
+    veNhac();
+  }
+  function veNhac() {
+    var g = HOP.querySelector('#btDangNhac');
+    if (!g) return;
+    g.innerHTML = S.nhac ? '<span>🎵 Nhạc: <b>' + esc(S.dsNhac[S.nhac] || '') + '</b></span><button type="button" class="bt-dang-bo nho" data-bo-nhac aria-label="Bỏ nhạc">✕</button>' : '';
+    g.hidden = !S.nhac;
+    var nut = HOP.querySelector('[data-mo="nhac"] span');
+    if (nut) nut.textContent = S.nhac ? 'Đã gắn nhạc' : 'Nhạc';
+  }
   function boAnh() { if (S.anhUrl) { try { URL.revokeObjectURL(S.anhUrl); } catch (e) { /* */ } } S.anh = null; S.anhUrl = ''; S.anhId = ''; }
   function bam(e) {
     var b = e.target.closest ? e.target.closest('button') : null;
     if (!b || !HOP.contains(b)) return;
     if (b.hasAttribute('data-mo')) { moChon(b.getAttribute('data-mo')); return; }
+    if (b.hasAttribute('data-nhac')) { chonNhac(b.getAttribute('data-nhac')); return; }
+    if (b.hasAttribute('data-bo-nhac')) { chonNhac(''); return; }
     if (b.hasAttribute('data-bo')) { S.gan = null; boAnh(); veGan(); return; }
     var c = b.getAttribute('data-chon');
     if (c) {
@@ -154,9 +210,10 @@
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.error || 'Không gửi được ảnh.'); S.anhId = d.id; return d.id; }); })
       : Promise.resolve('');
     buoc.then(function (anhId) {
-      return BT.goi('POST', '/api/bang-tin/dang', anhId ? { chu: chu, anh: anhId } : { chu: chu, the: S.gan ? S.gan.k : '' });
+      return BT.goi('POST', '/api/bang-tin/dang', anhId ? { chu: chu, anh: anhId, nhac: S.nhac } : { chu: chu, the: S.gan ? S.gan.k : '', nhac: S.nhac });
     }).then(function (d) {
       o.value = ''; dem(); S.gan = null; boAnh(); veGan(); HOP.classList.remove('is-mo');
+      dungNghe(); moChon(''); S.nhac = ''; veNhac();
       S.conLai = Math.max(0, S.conLai - 1);
       HOP.querySelector('#btDangCon').textContent = conLaiChu();
       BT.themDau(d.tin);

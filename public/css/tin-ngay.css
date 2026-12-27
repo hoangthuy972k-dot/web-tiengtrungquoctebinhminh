@@ -269,3 +269,44 @@ html.tn-mo, html.tn-mo body { overflow: hidden; }
 .tn-bong.tn-cho .tn-ten { display: block; width: 56px; height: 12px; margin: 6px auto 0; border-radius: 6px; background: rgba(120, 90, 70, .10); }
 @keyframes tnCho { 50% { opacity: .5; } }
 @media (prefers-reduced-motion: reduce) { .tn-bong.tn-cho .tn-mat { animation: none; } }
+
+/* nút "＋ Đăng tin" đầu hàng */
+.tn-bong.tn-them { text-decoration: none; }
+.tn-bong.tn-them .tn-vong { background: none; border: 2.5px dashed #e0a24a; padding: 1px; }
+.tn-bong.tn-them .tn-vong::after { display: none; }
+.tn-bong.tn-them .tn-mat { background: #fff5e2; color: #c8372d; font-size: 2rem; font-weight: 800; border-color: transparent; }
+.tn-bong.tn-them:focus-visible .tn-vong { box-shadow: 0 0 0 3px var(--color-bg, #fafaf7), 0 0 0 5px var(--color-red-500, #dc4b3e); }
+.tn-bong.tn-them .tn-ten { color: #a82d24; }
+
+/* tin học sinh tự đăng */
+.tn-the-hs .tn-eyebrow { color: #6d4fc2; }
+.tn-the-hs .tn-eyebrow b { color: #2b1d14; }
+.tn-hs-anh { background: #f3eadb; }
+.tn-hs-anh .tn-anh { object-fit: contain; background: #f6eedf; }
+.tn-hs-cho { font-size: .85rem; color: #8a6d52; }
+.tn-hs-chu { align-self: stretch; font-size: 1.08rem; line-height: 1.55; color: #2b1d14; overflow-wrap: anywhere; }
+.tn-hs-chu.lon { font-size: clamp(1.3rem, 5.6vw, 1.6rem); font-weight: 700; line-height: 1.45; padding: 10px 0; }
+.tn-hs-gan {
+  align-self: stretch; display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 10px 12px; border-radius: 14px;
+  background: linear-gradient(135deg, #fff6df, #fdeccb); box-shadow: inset 0 0 0 1.5px #f0d49a; color: #2b1d14; text-align: left; text-decoration: none;
+}
+.tn-hs-gan-ic { flex: none; font-size: 1.6rem; }
+.tn-hs-gan-chu { display: flex; flex-direction: column; min-width: 0; }
+.tn-hs-gan-chu b { font-size: .95rem; }
+.tn-hs-gan-chu small { font-size: .8rem; color: #6b5340; }
+.tn-hs-nhac {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 12px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+  border: 0; background: #ede7ff; color: #4b3a8f; font: inherit; font-size: .9rem; font-weight: 700; box-shadow: inset 0 0 0 1.5px #cdbff5;
+}
+.tn-hs-nhac:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.tn-hs-loa { font-size: 1rem; }
+.tn-hs-song { display: inline-flex; align-items: flex-end; gap: 2px; width: 14px; height: 14px; }
+.tn-hs-song i { flex: 1; height: 40%; border-radius: 2px; background: #7c5cd6; }
+.tn-hs-song i:nth-child(2) { height: 75%; }
+.tn-hs-song i:nth-child(3) { height: 55%; }
+.tn-hs-nhac.is-nghe .tn-hs-song i { animation: tnSong .7s ease-in-out infinite alternate; }
+.tn-hs-nhac.is-nghe .tn-hs-song i:nth-child(2) { animation-delay: -.25s; }
+.tn-hs-nhac.is-nghe .tn-hs-song i:nth-child(3) { animation-delay: -.5s; }
+@keyframes tnSong { from { height: 25%; } to { height: 100%; } }
+.tn-hs-xem { margin-top: 10px !important; font-size: .88rem; font-weight: 600; color: #5f4a3b; }
+@media (prefers-reduced-motion: reduce) { .tn-hs-nhac.is-nghe .tn-hs-song i { animation: none; } }

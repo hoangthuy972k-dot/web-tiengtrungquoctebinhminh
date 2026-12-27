@@ -349,3 +349,31 @@ a.bt-gan:active { transform: translateY(1px); }
   .bt-tam-hop { animation: none !important; }
   .bt-dang-o { transition: none !important; }
 }
+
+/* nhạc gắn vào tin (nhac-nen.js) */
+.bt-dang-nhac { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 6px 6px 6px 12px; border-radius: 999px; background: #f1edff; border: 1.5px solid #cdbff5; font-size: .88rem; }
+.bt-dang-nhac > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bt-dang-bo.nho { position: static; flex: none; width: 30px; height: 30px; }
+.bt-nhac-ds { display: flex; flex-wrap: wrap; gap: 8px; }
+.bt-nhac-chip {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+  border: 1.5px solid var(--bt-ke); background: #fff; font: inherit; font-size: .9rem; font-weight: 700; color: var(--bt-chu);
+}
+.bt-nhac-chip.is-chon { background: #ede7ff; border-color: #7c5cd6; box-shadow: inset 0 0 0 1px #7c5cd6; }
+.bt-nhac-chip:focus-visible, .bt-nhac-tin:focus-visible, .bt-nhac-xong:focus-visible { outline: 3px solid #227580; outline-offset: 2px; }
+.bt-nhac-xong { margin-top: 10px; min-height: 40px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--bt-vien); background: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+.bt-nhac-song { display: inline-flex; align-items: flex-end; gap: 2px; width: 14px; height: 14px; }
+.bt-nhac-song i { flex: 1; height: 40%; border-radius: 2px; background: #7c5cd6; }
+.bt-nhac-song i:nth-child(2) { height: 75%; }
+.bt-nhac-song i:nth-child(3) { height: 55%; }
+.is-nghe .bt-nhac-song i { animation: btSong .7s ease-in-out infinite alternate; }
+.is-nghe .bt-nhac-song i:nth-child(2) { animation-delay: -.25s; }
+.is-nghe .bt-nhac-song i:nth-child(3) { animation-delay: -.5s; }
+@keyframes btSong { from { height: 25%; } to { height: 100%; } }
+.bt-nhac-tin {
+  display: inline-flex; align-items: center; gap: 8px; margin: 10px 0 0 58px; min-height: 40px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+  border: 1.5px solid #cdbff5; background: #f6f2ff; font: inherit; font-size: .86rem; font-weight: 700; color: #4b3a8f;
+}
+.bt-nhac-tin.is-nghe { background: #ede7ff; border-color: #7c5cd6; }
+@media (max-width: 400px) { .bt-nhac-tin { margin-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .is-nghe .bt-nhac-song i { animation: none; } }

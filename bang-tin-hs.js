@@ -30,6 +30,8 @@ const MAX_ANH_BYTES = 400 * 1024;
 const GIU_ANH_NGAY = 30;
 const TIN_NGAY = 5;
 const XEM_TOI_DA = 300;
+// nhac gan vao tin: chi cac ban nhac may tu choi (public/js/nhac-nen.js, Web Audio) — khong co file nhac / bai hat ban quyen
+const NHAC = { vui: 'Vui tươi', em: 'Nhẹ nhàng', gap: 'Sôi động', tet: '新年好 · Chúc mừng năm mới', sao: '小星星 · Ngôi sao nhỏ' };
 const LY_DO = {
   tuc: 'Lời lẽ không hay', lien: 'Xin liên lạc / kết bạn riêng', trieu: 'Trêu chọc, nói xấu bạn', anh: 'Ảnh không phù hợp', khac: 'Lý do khác',
 };
@@ -259,7 +261,32 @@ module.exports = function (app, o, c) {
     const moc = c.S().moc[uid] || {};
     const hn = o.vnDayKey();
     res.setHeader('Cache-Control', 'private, no-store');
-    res.json({ bai: ds.bai, kq: ds.kq.filter(Boolean), chon, chan: biChan(uid), conLai: Math.max(0, TIN_NGAY - (moc.dn && moc.dn.d === hn ? moc.dn.n : 0)), toiDa: MAX_CHU, lyDo: LY_DO });
+    res.json({ bai: ds.bai, kq: ds.kq.filter(Boolean), chon, chan: biChan(uid), nhac: NHAC, conLai: Math.max(0, TIN_NGAY - (moc.dn && moc.dn.d === hn ? moc.dn.n : 0)), toiDa: MAX_CHU, lyDo: LY_DO });
+  }));
+
+  // Hang 'Tin 24 gio' tren trang chu: tin hoc sinh 24 gio qua ma em xem duoc (cung lop truoc), va tin cua chinh em
+  app.get(R + '/tin-ban', o.requireAuth, o.asyncRoute(async (req, res) => {
+    await c.nap();
+    const uid = req.user.id;
+    const tu = Date.now() - NGAY_MS;
+    const ds = Object.values(c.S().tin).filter((t) => t.l === 'hs' && t.at >= tu && xemDuoc(t, uid));
+    res.setHeader('Cache-Control', 'private, no-store');
+    if (!ds.length) return res.json({ em: [], ban: [], nhac: NHAC });
+    const { lop } = await boiCanhEm(uid);
+    const ten = await o.loadUserNames();
+    const cung = (u) => !!(lop && lop.ban.has(u));
+    const ra = (t) => {
+      const x = t.x || {}, la = t.u === uid;
+      return {
+        id: t.id, la, at: t.at, cungLop: cung(t.u), ai: crypto.createHash('sha1').update('ai|' + t.u).digest('hex').slice(0, 10),
+        ten: la ? 'Em' : cung(t.u) ? c.tenGoi(lop.tenRo[t.u] || ten[t.u]) : o.tenCongKhai ? o.tenCongKhai(ten[t.u] || 'Bạn học', false) : c.tenGoi(ten[t.u]),
+        chu: x.chu || '', the: x.the || null, anh: x.anh || '', nhac: NHAC[x.nhac] ? x.nhac : '',
+        soXem: la ? Object.keys(t.v || {}).length : undefined, choDuyet: la ? !!(t.an || t.gv === 'an') : undefined,
+      };
+    };
+    const em = ds.filter((t) => t.u === uid).sort((a, b) => a.at - b.at).slice(-5).map(ra);
+    const ban = ds.filter((t) => t.u !== uid).sort((a, b) => (cung(b.u) - cung(a.u)) || (b.at - a.at)).slice(0, 15).map(ra);
+    res.json({ em, ban, nhac: NHAC });
   }));
 
   const docRaw = express.raw({ type: () => true, limit: MAX_ANH_BYTES });
@@ -305,6 +332,7 @@ module.exports = function (app, o, c) {
       if (!the) return res.status(400).json({ error: 'Không tìm thấy kết quả / bài học này trong tài khoản của em.' });
     }
     if (!chu && !the && !anh) return res.status(400).json({ error: 'Em viết vài chữ hoặc gắn bài học / kết quả / ảnh rồi đăng nhé.' });
+    const nhac = NHAC[String(b.nhac || '')] ? String(b.nhac) : '';
     const hn = o.vnDayKey();
     const S = c.S();
     const moc = S.moc[uid] || {};
@@ -313,7 +341,7 @@ module.exports = function (app, o, c) {
     const tin = await c.lanLuot(async () => {
       let id;
       do { id = crypto.randomBytes(8).toString('hex'); } while (S.tin[id]);
-      const t = { id, l: 'hs', u: uid, at: Date.now(), x: { chu, the: the || null, anh: anh || '' }, r: {}, v: {}, bc: {}, an: 0, gv: '', gvLuc: 0 };
+      const t = { id, l: 'hs', u: uid, at: Date.now(), x: { chu, the: the || null, anh: anh || '', nhac }, r: {}, v: {}, bc: {}, an: 0, gv: '', gvLuc: 0 };
       S.tin[id] = t;
       const m = S.moc[uid] = S.moc[uid] || { m3: [], b: [], lan: 0 };
       m.dn = m.dn && m.dn.d === hn ? { d: hn, n: m.dn.n + 1 } : { d: hn, n: 1 };
@@ -467,5 +495,5 @@ module.exports = function (app, o, c) {
     res.json(await choCo());
   }));
 
-  return { initTable, napAnh, donAnh, xemDuoc, LY_DO };
+  return { initTable, napAnh, donAnh, xemDuoc, LY_DO, NHAC };
 };

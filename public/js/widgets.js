@@ -996,6 +996,12 @@
     postJSON('/api/stars/tasks', {}).then(function (d) { applyStar(d, 'tasks'); }).catch(function () { /* ignore */ });
   };
 
+  // Trang khac vua cong sao ngoai widget (hop qua, Luot, ruong...) -> goi de so sao tren thanh tren cap nhat ngay
+  window.hwStarRefresh = function () {
+    if (!auth()) return;
+    getJSON('/api/stars/me').then(function (d) { applyStar(d, 'refresh'); }).catch(function () { /* ignore */ });
+  };
+
   // Muc tieu moi ngay: 15 phut hoc (tab mo + co thao tac). Dem tai may cho ca
   // khach chua dang nhap; nguoi da dang nhap con duoc may chu dem theo tai khoan.
   var DAY_GOAL_MIN = 15;

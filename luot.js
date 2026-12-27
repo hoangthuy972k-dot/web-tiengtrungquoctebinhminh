@@ -133,6 +133,12 @@ function nguPhapCap(lv) {
 const TEN_LOAI_VIDEO = { truyen: 'Truyện kể', hat: 'Bài hát', tho: 'Thơ Đường', phim: 'Phim hoạt hình', 'phat-am': 'Luyện phát âm' };
 let SAN_VIDEO = [];
 try { SAN_VIDEO = require('./shadowing-bai.json'); } catch (e) { SAN_VIDEO = []; }
+// Bai co giao them / sua o /shadowing-soan (shadowing.js: MySQL shadowing_bai hoac DATA_DIR/shadowing.json) — nap lai moi 5 phut
+let VIDEO_THEM = [];
+function dsVideo() {
+  const ma = new Set(VIDEO_THEM.map((b) => b.id));
+  return VIDEO_THEM.concat(SAN_VIDEO.filter((b) => !ma.has(b.id)));
+}
 // "HSK 2–3" -> [2, 3]; "HSK 4+" -> [4, 6]; khong phai cap HSK -> null
 function khoangCap(s) {
   const m = /HSK\s*(\d)(?:\s*[–\-]\s*(\d)|(\+))?/.exec(String(s || ''));
@@ -232,7 +238,7 @@ function taoKho(urls, cap, onZh, sai, batDau) {
   kho.onLich = kho.on.length;
   if (kho.on.length < 4 && !batDau) kho.tuTatCa.forEach((v) => { if (!daOn[v.zh]) { daOn[v.zh] = 1; kho.on.push(theOn(v, tuTheoZh[v.zh].u, false)); } });
   const n = soCap(cap);
-  kho.video = SAN_VIDEO.filter((b) => !b.an && b.vid && videoHop(b, n)).map(theVideo);
+  kho.video = dsVideo().filter((b) => !b.an && b.vid && videoHop(b, n)).map(theVideo);
   return kho;
 }
 // Tu trong lich on ma khong nam trong bo bai: tim trong cac bai cung cap
@@ -288,6 +294,16 @@ function chonDot(kho, n, da, truoc) {
 }
 
 module.exports = function (app, d) {
+  let videoLuc = 0;
+  function napVideoThem() { // khong cho: lan nay dung danh sach cu, lan sau co ban moi
+    if (Date.now() - videoLuc < 5 * 60 * 1000) return;
+    videoLuc = Date.now();
+    (async () => {
+      if (!d.USE_DB) { const o = d.readJsonFile(path.join(d.DATA_DIR, 'shadowing.json')) || {}; return Object.keys(o).map((k) => o[k]); }
+      const [rows] = await d.db().query('SELECT data FROM shadowing_bai');
+      return rows.map((r) => { try { return JSON.parse(r.data); } catch (e) { return null; } });
+    })().then((ds) => { VIDEO_THEM = (ds || []).filter((b) => b && b.id); }, () => { /* chua co bang: giu danh sach cu */ });
+  }
   const LOAI = Object.keys(TRONG_SO);
   const khoNho = new Map(); // khoa -> { luc, kho, nguon }
 
@@ -344,6 +360,7 @@ module.exports = function (app, d) {
   }
 
   app.get('/api/luot', d.asyncRoute(async (req, res) => {
+    napVideoThem();
     const q = req.query || {};
     const n = Math.max(1, Math.min(N_MAX, Math.floor(Number(q.n) || 8)));
     const da = String(q.da || '').split(',').map((s) => s.trim()).filter((s) => /^[a-z]{2}-[0-9a-f]{8}$/.test(s)).slice(-DA_MAX);

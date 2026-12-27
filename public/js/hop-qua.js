@@ -187,7 +187,7 @@
       var cho = giamDong ? 0 : Math.max(0, 750 - (Date.now() - batDau));
       setTimeout(function () {
         if (!giamDong && san) { san.classList.remove('dang-lac'); san.classList.add('bat-nap'); phao(); }
-        setTimeout(function () { dangMo = false; veQua(d, true); veO(); }, giamDong ? 0 : 650);
+        setTimeout(function () { dangMo = false; veQua(d, true); veO(); if (window.hwStarRefresh) window.hwStarRefresh(); }, giamDong ? 0 : 650);
       }, cho);
     }).catch(function (e) {
       dangMo = false;

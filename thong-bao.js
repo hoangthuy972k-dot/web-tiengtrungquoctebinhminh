@@ -100,6 +100,9 @@ const NHAC = [
   { title: '🏮 Tối nay học gì nhỉ?', body: (x) => (x.b ? 'Gợi ý: ' + x.b.ten + ', một phần ngắn thôi.' : 'Gợi ý: một lượt ôn từ ngắn, 3 phút thôi.') },
   { title: '✨ 积少成多 · Góp gió thành bão', body: () => 'Góp từng chút, lâu dần thành nhiều. Vào ôn 5 phút nhé!' },
   { title: '🐼 Gấu trúc nhắc nhẹ', body: () => 'Ôn 5 từ cùng Hi Hán trước khi đi ngủ nhé 🐼' },
+  // 2026-12-27: tinh nang "moi moi ngay" (hop-qua.js, luot.js) — mo thang trang chu / trang Luot
+  { title: '🎁 Hộp quà hôm nay đã mở chưa?', body: () => 'Mỗi ngày một hộp quà trên trang chủ — mở hộp rồi ôn 5 phút nhé!', url: '/#home' },
+  { title: '🔥 Lướt Hán ngữ 3 phút', body: () => 'Vuốt vài thẻ từ chính bài em học — nhanh như lướt video!', url: '/luot' },
 ];
 // 🔥 Nhac giu chuoi buoi toi (em co chuoi tu 3 ngay, hom nay chua hoc). x: { b, n: so ngay chuoi }
 const CHUOI = [
@@ -566,7 +569,7 @@ module.exports = function (app, o) {
       if (!(await giuKhoa(uid, 'nhac:' + day))) { kq.khac++; continue; }
       const b = await baiGanNhat(uid);
       const t = NHAC[await chonMau(uid, 'nhac', NHAC.length)];
-      const r = await guiChoEm(uid, { loai: 'nhac', title: t.title, body: t.body({ b }), tag: 'nhac-hoc', url: b ? b.link : '/#hom-nay', ttl: 2 * 3600 });
+      const r = await guiChoEm(uid, { loai: 'nhac', title: t.title, body: t.body({ b }), tag: 'nhac-hoc', url: t.url || (b ? b.link : '/#hom-nay'), ttl: 2 * 3600 });
       if (r === 'gui') kq.gui++; else kq.khac++;
     }
     return kq;

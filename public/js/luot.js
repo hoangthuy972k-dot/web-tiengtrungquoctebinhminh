@@ -13,6 +13,7 @@
   var FEED = $('#ltFeed'), DEM = $('#ltDem'), TB = $('#ltTb'), NUT_AM = $('#ltAm');
   var K_AM = 'hyv_am_doc_tu', K_NGAY = 'hyv_luot_ngay', K_SAO = 'hyv_luot_sao';
   var DOT = 8, DA_MAX = 300, CAU_MOT_SAO = 5;
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
   var GIAM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var S = {
@@ -120,6 +121,7 @@
       if (d.gameAwarded > 0) {
         var y = docSao(); y.sao += d.gameAwarded; ghiJ(K_SAO, y); veSao();
         bao('⭐ +' + d.gameAwarded + ' sao — đúng 5 câu liền tay!', true);
+        if (window.hwStarRefresh) window.hwStarRefresh();
       } else if (d.gameCap && d.gameToday >= d.gameCap) bao('Hôm nay em đã nhận đủ sao trò chơi — vẫn lướt tiếp để nhớ từ nhé!');
     }).catch(function () { /* mat mang: bo qua */ });
   }
@@ -236,7 +238,10 @@
         '<button type="button" class="lt-nut" data-lam="nghe">' + IC.loa + ' Nghe</button>' +
         '<button type="button" class="lt-nut" data-lam="cham"><span aria-hidden="true">' + IC.rua + '</span> Nghe chậm</button>' +
         '</div>' +
-        '<button type="button" class="lt-nut lt-nut-to" data-lam="xongnhai">Em đọc theo rồi · Xong ✓</button>' +
+        (SR ? '<button type="button" class="lt-nut lt-nut-to lt-nut-mic" data-lam="mic"><span aria-hidden="true">🎤</span> <span class="lt-mic-chu">Đọc cho máy nghe</span></button>' +
+          '<p class="lt-nghe-duoc" aria-live="polite" hidden></p>' +
+          '<button type="button" class="lt-link" data-lam="xongnhai">Không dùng micro · Em đọc rồi ✓</button>'
+          : '<button type="button" class="lt-nut lt-nut-to" data-lam="xongnhai">Em đọc theo rồi · Xong ✓</button>') +
         '<p class="lt-kq" aria-live="polite"></p>';
       return h;
     }
@@ -384,6 +389,7 @@
   }
   function vaoThe(i) {
     if (i === S.hienTai || !S.the[i]) return;
+    if (S.hienTai !== i) tatMic();
     S.hienTai = i;
     var t = S.the[i];
     Array.prototype.forEach.call(FEED.querySelectorAll('.lt-the.is-dang'), function (x) { x.classList.remove('is-dang'); });
@@ -449,13 +455,69 @@
     doc(t.zh);
     if (nho) cauDung();
   }
-  function xongNhai(el, i) {
+  /* ───────────── 🎤 doc theo: trinh duyet nhan giong (zh-CN), so tung chu voi cau goc (giong rpCompare cua app.js) ───────────── */
+  var SR_DAT = 70; // >= 70% so chu khop = dat
+  function sachZh(x) { return String(x || '').replace(/[^\u3400-\u9fff]/g, ''); }
+  function soSanh(goc, nghe) {
+    var a = sachZh(goc), b = sachZh(nghe), n = a.length, m = b.length, i, j, dp = [];
+    if (!n) return { diem: 0, trung: [] };
+    for (i = 0; i <= n; i++) { dp.push([]); for (j = 0; j <= m; j++) dp[i].push(0); }
+    for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--) dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    var trung = [], du = Math.max(0, m - dp[0][0]);
+    for (i = 0; i < n; i++) trung.push(false);
+    i = 0; j = 0;
+    while (i < n && j < m) { if (a[i] === b[j]) { trung[i] = true; i++; j++; } else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++; }
+    return { diem: Math.max(0, Math.min(100, Math.round(100 * dp[0][0] / (n + du * 0.5)))), trung: trung, chu: a };
+  }
+  function tatMic() { if (S.mic) { var r = S.mic; S.mic = null; try { r.abort(); } catch (e) { /* bo qua */ } } }
+  function batMicThe(el, i) {
+    var t = S.the[i], nut = el.querySelector('[data-lam="mic"]'), nd = el.querySelector('.lt-nghe-duoc'), kq = el.querySelector('.lt-kq');
+    if (S.mic) { try { S.mic.stop(); } catch (e) { /* bo qua */ } return; } // bam lan 2 = doc xong
+    var rec;
+    try { rec = new SR(); } catch (e) { if (kq) kq.textContent = 'Máy này chưa nghe được giọng — em bấm "Em đọc rồi" nhé.'; return; }
+    dungDoc();
+    rec.lang = 'zh-CN'; rec.continuous = false; rec.interimResults = true; rec.maxAlternatives = 1;
+    var fin = '', tam = '', loi = '';
+    rec.onresult = function (e) {
+      tam = '';
+      for (var k = e.resultIndex; k < e.results.length; k++) { if (e.results[k].isFinal) fin += e.results[k][0].transcript; else tam += e.results[k][0].transcript; }
+      if (nd) { nd.hidden = false; nd.innerHTML = '👂 <span class="zh" lang="zh-CN">' + esc(fin + tam) + '</span>'; }
+    };
+    rec.onerror = function (e) {
+      var l = e && e.error;
+      loi = l === 'not-allowed' || l === 'service-not-allowed' ? 'Chưa có quyền dùng micro — cho phép micro rồi thử lại, hoặc bấm "Em đọc rồi".'
+        : l === 'network' ? 'Không kết nối được dịch vụ nhận giọng — em thử lại nhé.' : l === 'aborted' ? '' : 'Máy chưa nghe thấy em — bấm 🎤 rồi đọc to, rõ hơn nhé.';
+    };
+    rec.onend = function () {
+      if (S.mic !== rec) return; // da huy (vuot sang the khac)
+      S.mic = null;
+      el.classList.remove('dang-nghe');
+      if (nut) nut.querySelector('.lt-mic-chu').textContent = 'Đọc lại cho máy nghe';
+      var noi = (fin || tam).trim();
+      if (!noi) { if (kq) kq.textContent = loi || 'Máy chưa nghe thấy em — bấm 🎤 thử lại nhé.'; return; }
+      var c = soSanh(t.zh, noi), h = '';
+      c.chu.split('').forEach(function (ch, k) { h += '<span class="' + (c.trung[k] ? 'lt-c-dung' : 'lt-c-sai') + '">' + esc(ch) + '</span>'; });
+      if (nd) { nd.hidden = false; nd.innerHTML = '<span class="zh lt-so-chu" lang="zh-CN">' + h + '</span> <b class="lt-diem-noi">' + c.diem + '%</b>'; }
+      if (c.diem >= SR_DAT) {
+        if (!t.xong) { cauDung(); xongNhai(el, i, c.diem >= 90 ? '🌟 Chuẩn quá!' : '👏 Đọc tốt lắm!'); }
+      } else if (kq) kq.textContent = 'Chữ đỏ máy chưa nghe rõ — nghe lại rồi đọc thêm lần nữa nhé (cần ' + SR_DAT + '%).';
+    };
+    try { rec.start(); } catch (e) { if (kq) kq.textContent = 'Không bật được micro — em thử lại nhé.'; return; }
+    S.mic = rec;
+    el.classList.add('dang-nghe');
+    if (nut) nut.querySelector('.lt-mic-chu').textContent = 'Đang nghe… đọc xong bấm lại';
+    if (nd) { nd.hidden = false; nd.textContent = '👂 Em đọc đi…'; }
+    if (kq) kq.textContent = '';
+  }
+  function xongNhai(el, i, loiKhen) {
     var t = S.the[i];
     if (t.xong) return;
     t.xong = true;
     el.classList.add('is-dung');
     var b = el.querySelector('[data-lam="xongnhai"]');
-    if (b) { b.disabled = true; b.textContent = '👏 Giỏi lắm!'; }
+    if (b) { b.disabled = true; b.textContent = loiKhen || '👏 Giỏi lắm!'; }
+    var m = el.querySelector('[data-lam="mic"]');
+    if (m && loiKhen) { m.disabled = true; m.querySelector('.lt-mic-chu').textContent = loiKhen; if (b) b.hidden = true; }
     var kq = el.querySelector('.lt-kq');
     if (kq) kq.textContent = 'Vuốt lên để sang thẻ tiếp nhé.';
   }
@@ -472,6 +534,7 @@
     if (lam === 'chon') { chon(el, i, +b.getAttribute('data-j')); return; }
     if (lam === 'nho' || lam === 'quen') { nhoQuen(el, i, lam === 'nho'); return; }
     if (lam === 'xongnhai') { xongNhai(el, i); return; }
+    if (lam === 'mic') { batMicThe(el, i); return; }
     if (lam === 'luu') { luuTu(i); return; }
     if (lam === 'chia') { chiaSe(i); return; }
     if (lam === 'cham') { doc(t.zh, true, true); return; }

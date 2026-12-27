@@ -118,6 +118,7 @@ module.exports = function (app, o) {
         Object.values(f.tin || {}).forEach((t) => { if (t && t.at >= han) moi.tin[t.id] = t; });
         moi.moc = f.moc || {};
         moi.anh = f.anh || {};
+        moi.vid = f.vid || {};
       } else {
         const [a] = await o.db().query('SELECT id, data FROM bang_tin WHERE at_ms >= ?', [han]);
         a.forEach((r) => { try { moi.tin[r.id] = JSON.parse(r.data); } catch (e) { /* bo qua */ } });
@@ -142,7 +143,7 @@ module.exports = function (app, o) {
   async function ghiNgay() {
     const tins = Array.from(choTin), mocs = Array.from(choMoc);
     choTin.clear(); choMoc.clear();
-    if (!o.USE_DB) { o.writeJsonFile(FILE, { tin: S.tin, moc: S.moc, anh: S.anh || {} }); return; }
+    if (!o.USE_DB) { o.writeJsonFile(FILE, { tin: S.tin, moc: S.moc, anh: S.anh || {}, vid: S.vid || {} }); return; }
     for (const id of tins) {
       const t = S.tin[id];
       if (t) await o.db().query('INSERT INTO bang_tin (id, at_ms, data) VALUES (?,?,?) ON DUPLICATE KEY UPDATE data = VALUES(data), at_ms = VALUES(at_ms)', [id, t.at, JSON.stringify(t)]);
@@ -444,6 +445,7 @@ module.exports = function (app, o) {
       v.the = x.the || null;
       v.anh = x.anh || '';
       v.nhac = x.nhac || '';
+      if (x.vid && HS) Object.assign(v, HS.vidCua(x));
       if (v.la) { v.soXem = Object.keys(t.v || {}).length; v.choDuyet = !!(t.an || t.gv === 'an'); v.coXoa = true; }
       else { v.baoDuoc = !!dangNhap; v.daBao = !!(uid && t.bc && t.bc[uid]); v.xemTin = true; }
       v.cungLop = !!(lop && lop.ban.has(t.u));

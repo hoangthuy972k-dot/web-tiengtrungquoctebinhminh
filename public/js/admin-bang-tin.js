@@ -55,19 +55,19 @@
   function ve() {
     var d = S.d || { ds: [], chan: [] };
     var soBao = d.ds.filter(function (t) { return t.an || t.bao.some(function (b) { return b.moi; }); }).length;
-    var ds = d.ds.filter(function (t) { return !S.loc || (S.loc === 'bao' ? (t.an || t.bao.length) : S.loc === 'anh' ? t.anh : true); });
+    var ds = d.ds.filter(function (t) { return !S.loc || (S.loc === 'bao' ? (t.an || t.bao.length) : S.loc === 'anh' ? (t.anh || t.vid) : true); });
     hop.innerHTML = '<section class="admin-section"><div class="admin-section-title">📰 Tin học sinh tự đăng trên Bảng tin</div>' +
       '<p class="tr-hint">Tin hiện ngay cho mọi học sinh đã đăng nhập (khách không thấy). Máy đã chặn link, số điện thoại, Zalo/Facebook và từ tục. ' +
       'Tin bị <b>2 bạn báo</b> (hoặc <b>1 bạn cùng lớp</b> với người đăng báo) sẽ <b>tự ẩn</b> chờ cô xem: bấm <b>Hiện</b> nếu tin ổn, <b>Xoá</b> nếu không. Tin tự hết hạn sau 14 ngày.</p>' +
       '<p class="tr-muted">' + d.ds.length + ' tin trong 14 ngày · <b>' + soBao + '</b> tin cần cô xem · ' + d.chan.length + ' em đang bị chặn đăng <span role="status">' + esc(S.tb) + '</span></p>' +
-      '<div class="abt-loc" role="group" aria-label="Lọc">' + [['', 'Tất cả'], ['bao', '⚑ Bị báo / đang ẩn'], ['anh', '📷 Có ảnh']].map(function (x) {
+      '<div class="abt-loc" role="group" aria-label="Lọc">' + [['', 'Tất cả'], ['bao', '⚑ Bị báo / đang ẩn'], ['anh', '📷 Có ảnh / video']].map(function (x) {
         return '<button type="button" class="btn btn-outline' + (S.loc === x[0] ? ' active' : '') + '" data-loc="' + x[0] + '">' + x[1] + '</button>';
       }).join('') + '</div>' +
       '<div class="abt-ds">' + (ds.length ? ds.map(function (t) {
         var trangThai = t.gv === 'an' ? '<span class="abt-nhan vang">Cô đã ẩn</span>' : t.an ? '<span class="abt-nhan do">Tự ẩn do bị báo — chờ cô xem</span>' : t.gv === 'hien' ? '<span class="abt-nhan xanh">Cô đã duyệt</span>' : '';
         var dangAn = t.gv === 'an' || t.an;
         return '<article class="abt-tin' + (dangAn ? ' is-an' : '') + (t.bao.some(function (b) { return b.moi; }) ? ' is-bao' : '') + '">' +
-          (t.anh ? '<div class="abt-anh" data-anh="' + esc(t.anh) + '" title="Bấm để xem to">Đang tải…</div>' : '<div class="abt-anh is-trong" aria-hidden="true">' + (t.the ? esc(t.the.ic) : '💬') + '</div>') +
+          (t.vid ? '<button type="button" class="abt-anh abt-vid" data-vid="' + esc(t.vid) + '" title="Bấm để xem video">🎬<br>Xem video<br>' + (t.giay || '') + ' giây</button>' : t.vidHet ? '<div class="abt-anh is-trong" title="Video đã quá 3 ngày, máy tự xoá">🎬</div>' : t.anh ? '<div class="abt-anh" data-anh="' + esc(t.anh) + '" title="Bấm để xem to">Đang tải…</div>' : '<div class="abt-anh is-trong" aria-hidden="true">' + (t.the ? esc(t.the.ic) : '💬') + '</div>') +
           '<div><div class="abt-dau"><b>' + esc(t.ten) + '</b><span class="abt-phu">' + esc(t.lop || 'Tự học') + ' · ' + luc(t.at) + ' · 👁 ' + t.xem + ' · ❤ ' + t.cv + '</span>' + trangThai + (t.chan ? '<span class="abt-nhan do">Đang bị chặn đăng</span>' : '') + '</div>' +
           (t.chu ? '<p class="abt-chu">' + esc(t.chu) + '</p>' : '') + veThe(t.the) +
           (t.bao.length ? '<ul class="abt-bao">' + t.bao.map(function (b) { return '<li>⚑ <b>' + esc(b.ly) + '</b> — ' + esc(b.ten) + ' · ' + luc(b.at) + (b.moi ? '' : ' <span class="abt-phu">(trước lần cô xem)</span>') + '</li>'; }).join('') + '</ul>' : '') +
@@ -107,6 +107,22 @@
     }
     var b = e.target.closest('button');
     if (!b || !hop.contains(b)) return;
+    if (b.hasAttribute('data-vid')) {
+      var vid = b.getAttribute('data-vid');
+      b.textContent = 'Đang tải…';
+      fetch('/api/bang-tin/video/' + encodeURIComponent(vid), { headers: { 'X-Admin-Password': pw() } })
+        .then(function (r) { if (!r.ok) throw new Error(); return r.blob(); })
+        .then(function (bl) {
+          var to = document.createElement('div');
+          to.className = 'abt-xem-to';
+          to.innerHTML = '<video src="' + URL.createObjectURL(bl) + '" controls autoplay playsinline style="max-width:92vw;max-height:86vh;border-radius:12px;background:#000"></video>';
+          to.addEventListener('click', function (ev) { if (ev.target === to) { var vv = to.querySelector('video'); try { vv.pause(); URL.revokeObjectURL(vv.src); } catch (er) { /* */ } to.parentNode.removeChild(to); } });
+          document.body.appendChild(to);
+          b.innerHTML = '🎬<br>Xem lại';
+        })
+        .catch(function () { b.textContent = 'Không tải được'; });
+      return;
+    }
     if (b.hasAttribute('data-loc')) { S.loc = b.getAttribute('data-loc'); ve(); return; }
     var viec = b.getAttribute('data-viec');
     if (viec) {

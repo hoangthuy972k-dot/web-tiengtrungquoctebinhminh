@@ -73,9 +73,13 @@ module.exports = function (app, o, c) {
   // c: { nap, S, lanLuot, ghiTre, lopCua, veTin, thayDuoc, MUC, linkBai, dongYBangVang, docBang, capCuaDe }
   const DIR_ANH = path.join(o.DATA_DIR, 'bang_tin_anh');
   const fileAnh = (id) => path.join(DIR_ANH, id);
+  const VID = require('./bang-tin-video')(app, o, c, { xemDuoc: (t, u) => xemDuoc(t, u), biChan: (u) => biChan(u) });
+  // tin co video: tra ve id video con giu (qua 3 ngay thi het) cho may hoc sinh
+  const vidCua = (x) => { const v = x && x.vid && VID.conVid(x.vid); return v ? { vid: x.vid, giay: v.giay } : x && x.vid ? { vidHet: true } : {}; };
 
   /* ---------------- luu tru anh ---------------- */
   async function initTable() {
+    await VID.initTable();
     if (!o.USE_DB) return;
     await o.db().query(
       'CREATE TABLE IF NOT EXISTS bang_tin_anh (id VARCHAR(16) NOT NULL PRIMARY KEY, user_id VARCHAR(36) NOT NULL, post_id VARCHAR(16) NULL, ' +
@@ -84,6 +88,7 @@ module.exports = function (app, o, c) {
   }
   // thong tin anh (khong co byte) trong bo nho: S.anh[id] = { u, p, mime, at }
   async function napAnh(S) {
+    await VID.napVid(S);
     if (!o.USE_DB) { S.anh = S.anh || {}; return; }
     S.anh = {};
     const [r] = await o.db().query('SELECT id, user_id, post_id, mime, created_ms FROM bang_tin_anh');
@@ -128,6 +133,7 @@ module.exports = function (app, o, c) {
   // Don anh: qua 30 ngay, hoac tai len ma khong dang (qua 1 ngay). Toi da 1 lan / gio.
   let donLuc = 0;
   function donAnh() {
+    VID.donVid();
     if (Date.now() - donLuc < 3600e3) return;
     donLuc = Date.now();
     const S = c.S(), now = Date.now();
@@ -281,6 +287,7 @@ module.exports = function (app, o, c) {
         id: t.id, la, at: t.at, cungLop: cung(t.u), ai: crypto.createHash('sha1').update('ai|' + t.u).digest('hex').slice(0, 10),
         ten: la ? 'Em' : cung(t.u) ? c.tenGoi(lop.tenRo[t.u] || ten[t.u]) : o.tenCongKhai ? o.tenCongKhai(ten[t.u] || 'Bạn học', false) : c.tenGoi(ten[t.u]),
         chu: x.chu || '', the: x.the || null, anh: x.anh || '', nhac: NHAC[x.nhac] ? x.nhac : '',
+        ...vidCua(x),
         soXem: la ? Object.keys(t.v || {}).length : undefined, choDuyet: la ? !!(t.an || t.gv === 'an') : undefined,
       };
     };
@@ -322,16 +329,21 @@ module.exports = function (app, o, c) {
     if (Array.from(chu).length > MAX_CHU) return res.status(400).json({ error: 'Tin dài quá — tối đa ' + MAX_CHU + ' chữ em nhé.' });
     const loi = kiemChu(chu);
     if (loi) return res.status(400).json({ error: loi, loc: 1 });
-    let the = null, anh = '';
+    let the = null, anh = '', vid = '', giay = 0;
     if (b.anh) {
       anh = String(b.anh);
       const a = ID_RE.test(anh) && c.S().anh[anh];
       if (!a || a.u !== uid || a.p) return res.status(400).json({ error: 'Không tìm thấy ảnh vừa chọn, em chọn lại nhé.' });
+    } else if (b.vid) {
+      vid = String(b.vid);
+      const v = ID_RE.test(vid) && VID.conVid(vid);
+      if (!v || v.u !== uid || v.p) return res.status(400).json({ error: 'Không tìm thấy video vừa gửi, em chọn lại nhé.' });
+      giay = v.giay;
     } else if (b.the) {
       the = theTheoRef(String(b.the).slice(0, 90), await duLieuEm(req.user));
       if (!the) return res.status(400).json({ error: 'Không tìm thấy kết quả / bài học này trong tài khoản của em.' });
     }
-    if (!chu && !the && !anh) return res.status(400).json({ error: 'Em viết vài chữ hoặc gắn bài học / kết quả / ảnh rồi đăng nhé.' });
+    if (!chu && !the && !anh && !vid) return res.status(400).json({ error: 'Em viết vài chữ hoặc gắn bài học / kết quả / ảnh rồi đăng nhé.' });
     const nhac = NHAC[String(b.nhac || '')] ? String(b.nhac) : '';
     const hn = o.vnDayKey();
     const S = c.S();
@@ -341,7 +353,7 @@ module.exports = function (app, o, c) {
     const tin = await c.lanLuot(async () => {
       let id;
       do { id = crypto.randomBytes(8).toString('hex'); } while (S.tin[id]);
-      const t = { id, l: 'hs', u: uid, at: Date.now(), x: { chu, the: the || null, anh: anh || '', nhac }, r: {}, v: {}, bc: {}, an: 0, gv: '', gvLuc: 0 };
+      const t = { id, l: 'hs', u: uid, at: Date.now(), x: Object.assign({ chu, the: the || null, anh: anh || '', nhac: vid ? '' : nhac }, vid ? { vid, giay } : {}), r: {}, v: {}, bc: {}, an: 0, gv: '', gvLuc: 0 };
       S.tin[id] = t;
       const m = S.moc[uid] = S.moc[uid] || { m3: [], b: [], lan: 0 };
       m.dn = m.dn && m.dn.d === hn ? { d: hn, n: m.dn.n + 1 } : { d: hn, n: 1 };
@@ -349,6 +361,7 @@ module.exports = function (app, o, c) {
       return t;
     });
     if (anh) await ganAnh(anh, tin.id);
+    if (vid) await VID.ganVid(vid, tin.id);
     const { lop } = await boiCanhEm(uid);
     res.json({ tin: c.veTin(tin, uid, lop, await o.loadUserNames(), true) });
   }));
@@ -366,6 +379,7 @@ module.exports = function (app, o, c) {
     if (!t) return;
     await c.lanLuot(async () => { delete S.tin[id]; c.ghiTre([id], []); });
     if (t.x && t.x.anh) await xoaAnh(t.x.anh);
+    if (t.x && t.x.vid) await VID.xoaVid(t.x.vid);
   }
 
   app.post(R + '/bao', o.requireAuth, o.asyncRoute(async (req, res) => {
@@ -460,7 +474,7 @@ module.exports = function (app, o, c) {
     const ds = Object.values(S.tin).filter((t) => t.l === 'hs').map((t) => {
       const bc = t.bc || {};
       return {
-        id: t.id, u: t.u, ten: ten[t.u] || 'Học sinh', lop: tenLop(t.u), at: t.at, chu: t.x.chu || '', the: t.x.the || null, anh: t.x.anh || '',
+        id: t.id, u: t.u, ten: ten[t.u] || 'Học sinh', lop: tenLop(t.u), at: t.at, chu: t.x.chu || '', the: t.x.the || null, anh: t.x.anh || '', ...vidCua(t.x),
         an: !!t.an, gv: t.gv || '', xem: Object.keys(t.v || {}).length, cv: Object.keys(t.r || {}).length, chan: !!chan[t.u],
         bao: Object.keys(bc).map((u) => ({ ten: ten[u] || 'Học sinh', ly: LY_DO[bc[u].ly] || bc[u].ly, at: bc[u].at, moi: bc[u].at > (t.gvLuc || 0) })).sort((a, b) => b.at - a.at),
       };
@@ -495,5 +509,5 @@ module.exports = function (app, o, c) {
     res.json(await choCo());
   }));
 
-  return { initTable, napAnh, donAnh, xemDuoc, LY_DO, NHAC };
+  return { initTable, napAnh, donAnh, xemDuoc, LY_DO, NHAC, vidCua };
 };

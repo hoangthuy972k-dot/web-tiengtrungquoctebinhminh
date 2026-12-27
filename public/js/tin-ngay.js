@@ -60,7 +60,9 @@
 
   /* ---------------- tin hoc sinh tu dang (bang-tin-hs.js) ---------------- */
   var MAU_BAN = ['tim', 'xanh', 'hong', 'vang', 'do'];
+  var banLuc = 0;
   function taiBan(A) {
+    banLuc = Date.now();
     fetch('/api/bang-tin/tin-ban', { headers: { Authorization: 'Bearer ' + A.token } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (b) {
@@ -88,7 +90,7 @@
       .catch(function () { /* chua co tin ban: giu hang nhu cu */ });
   }
   function chuDau(ten) { var c = String(ten || '').trim().split(/\s+/).pop() || 'B'; return (Array.from ? Array.from(c)[0] : c.charAt(0)).toUpperCase(); }
-  function hsThe(x) { return { k: 'hs', id: x.id, la: !!x.la, ten: x.ten, cungLop: !!x.cungLop, at: x.at, chu: x.chu || '', the: x.the || null, anh: x.anh || '', nhac: x.nhac || '', soXem: x.soXem, choDuyet: !!x.choDuyet }; }
+  function hsThe(x) { return { k: 'hs', id: x.id, la: !!x.la, ten: x.ten, cungLop: !!x.cungLop, at: x.at, chu: x.chu || '', the: x.the || null, anh: x.anh || '', nhac: x.nhac || '', vid: x.vid || '', giay: x.giay || 0, vidHet: !!x.vidHet, soXem: x.soXem, choDuyet: !!x.choDuyet }; }
   function luc(ms) {
     var p = Math.max(1, Math.round((Date.now() - ms) / 60000));
     return p < 60 ? p + ' phút trước' : Math.round(p / 60) + ' giờ trước';
@@ -106,6 +108,22 @@
     if (!window.NhacNen) return;
     if (s && s.k === 'hs' && s.nhac && nhacBat() && (!NhacNen.coKieu || NhacNen.coKieu(s.nhac))) NhacNen.bat({ kieu: s.nhac, nut: false, luon: true });
     else NhacNen.tat();
+  }
+  var VID_HS = {};
+  function moVidHs(nut) {
+    var s = D.tin[S.ti].the[S.si], hop = nut.closest('[data-vid-hs]'), A = auth();
+    if (!s || !s.vid || !A) return;
+    var dat = function (u) {
+      hop.innerHTML = '<video class="tn-hs-video" src="' + u + '" controls playsinline autoplay></video>';
+      var v = hop.querySelector('video');
+      try { var p = v.play(); if (p && p.catch) p.catch(function () { /* bam nut play */ }); } catch (e) { /* */ }
+    };
+    if (VID_HS[s.vid]) { dat(VID_HS[s.vid]); return; }
+    nut.disabled = true; nut.textContent = 'Đang tải video…';
+    fetch('/api/bang-tin/video/' + encodeURIComponent(s.vid), { headers: { Authorization: 'Bearer ' + A.token } })
+      .then(function (r) { if (!r.ok) throw new Error(); return r.blob(); })
+      .then(function (bl) { VID_HS[s.vid] = URL.createObjectURL(bl); if (hop.isConnected !== false) dat(VID_HS[s.vid]); })
+      .catch(function () { nut.disabled = false; nut.textContent = 'Không tải được — bấm thử lại'; });
   }
   var ANH_HS = {}, DA_XEM_HS = {};
   function sauVeHs(s) {
@@ -235,6 +253,7 @@
       var bat = nhacBat();
       return '<div class="tn-the tn-the-hs">' +
         '<p class="tn-eyebrow">📣 ' + (s.la ? 'Tin em đã đăng' : 'Tin của <b>' + esc(s.ten) + '</b>' + (s.cungLop ? ' · cùng lớp' : '')) + ' · ' + luc(s.at) + '</p>' +
+        (s.vid ? '<div class="tn-hs-vid" data-vid-hs="1"><button type="button" class="tn-hs-vid-mo" data-x="vid"><span aria-hidden="true">▶</span> Xem video' + (s.giay ? ' · ' + Math.floor(s.giay / 60) + ':' + ('0' + (s.giay % 60)).slice(-2) : '') + '</button></div>' : s.vidHet ? '<p class="tn-hs-xem">🎬 Video đã hết hạn (giữ 3 ngày)</p>' : '') +
         (s.anh ? '<div class="tn-hinh co-anh tn-hs-anh" data-anh-hs="1"><span class="tn-hs-cho">Đang tải ảnh…</span></div>' : '') +
         (s.chu ? '<p class="tn-hs-chu' + (!s.anh && !g && Array.from(s.chu).length < 60 ? ' lon' : '') + '">' + esc(s.chu).replace(/\n/g, '<br>') + '</p>' : '') +
         gan +
@@ -253,9 +272,10 @@
     return '';
   }
   // trang can tuong tac: khong tu chuyen
-  function canCho(s) { return s.k === 'do' || s.k === 'viec'; }
+  function canCho(s) { return s.k === 'do' || s.k === 'viec' || (s.k === 'hs' && !!s.vid); }
   function thoiGian(s) {
     var chu = String((s.vn || '') + (s.mo || '') + (s.ghi || '') + (s.text || '') + (s.k === 'hs' ? s.chu + (s.the ? s.the.tieu : '') : '') + (s.vd ? s.vd.vn : '')).length;
+    if (s.k === 'hs') return Math.max(12000, Math.min(25000, 9000 + chu * 60)); // tin cac ban: de lau hon cho doc ky
     return Math.max(THOI_GIAN, Math.min(11000, 4000 + chu * 32));
   }
 
@@ -459,6 +479,7 @@
         else if (v === 'dung') { S.dung = !S.dung; capNhatNutDung(); }
         else if (v === 'toi') toi();
         else if (v === 'lui') lui();
+        else if (v === 'vid') moVidHs(b);
         else if (v === 'nhac') {
           var bat = !nhacBat();
           try { localStorage.setItem(NHAC_KEY, bat ? '1' : '0'); } catch (er) { /* bo qua */ }
@@ -489,7 +510,7 @@
     var p0 = null, henGiu = 0;
     noi.addEventListener('pointerdown', function (e) {
       if (e.button != null && e.button !== 0) return;
-      if (e.target.closest('button, a, img.tn-anh-x')) { p0 = null; return; }
+      if (e.target.closest('button, a, video, img.tn-anh-x')) { p0 = null; return; }
       p0 = { x: e.clientX, y: e.clientY, t: Date.now(), giu: false };
       clearTimeout(henGiu);
       henGiu = setTimeout(function () { if (p0) { p0.giu = true; S.giu = true; X.classList.add('is-giu'); } }, 220);
@@ -513,8 +534,16 @@
   }
 
   // Doi ngay (de may mo qua dem) -> tai lai
+  // quay lai trang chu (vua dang tin o Bang tin, hoac nut Back): lay lai tin cac ban
+  function veLaiBan() {
+    var A = auth(), moi = false;
+    try { moi = sessionStorage.getItem('hyv_tin_moi') === '1'; if (moi) sessionStorage.removeItem('hyv_tin_moi'); } catch (e) { /* bo qua */ }
+    if (A && D && (!X || X.hidden) && (moi || Date.now() - banLuc > 30000)) taiBan(A);
+  }
+  window.addEventListener('pageshow', function (e) { if (e.persisted) veLaiBan(); });
   document.addEventListener('visibilitychange', function () {
     if (document.hidden || !D) return;
+    veLaiBan();
     var vn = new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
     if (vn !== D.ngay && (!X || X.hidden)) taiVe();
   });

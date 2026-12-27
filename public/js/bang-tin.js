@@ -99,6 +99,24 @@
     return c.link ? '<a class="bt-gan loai-' + esc(c.loai) + '" href="' + esc(c.link) + '">' + trong + '<span class="bt-the-mui" aria-hidden="true">›</span></a>'
       : '<div class="bt-gan loai-' + esc(c.loai) + '">' + trong + '</div>';
   }
+  function htmlVid(t) {
+    if (t.vidHet) return '<p class="bt-video-het">🎬 Video đã hết hạn — bảng tin giữ video 3 ngày.</p>';
+    if (!t.vid) return '';
+    var g = Math.round(t.giay || 0);
+    return '<div class="bt-video" data-vid="' + esc(t.vid) + '"><button type="button" class="bt-video-mo" data-mo-vid><span class="bt-video-nut" aria-hidden="true">▶</span><span>Xem video' + (g ? ' · ' + Math.floor(g / 60) + ':' + ('0' + (g % 60)).slice(-2) : '') + '</span></button></div>';
+  }
+  function moVid(the, el) {
+    var hop = el.closest('.bt-video'), id = hop.getAttribute('data-vid');
+    el.disabled = true; el.lastChild.textContent = 'Đang tải video…';
+    fetch('/api/bang-tin/video/' + encodeURIComponent(id), { headers: hdrAuth() })
+      .then(function (r) { if (!r.ok) throw new Error(); return r.blob(); })
+      .then(function (b) {
+        hop.innerHTML = '<video src="' + URL.createObjectURL(b) + '" controls playsinline autoplay preload="auto"></video>';
+        var v = hop.querySelector('video');
+        try { var p = v.play(); if (p && p.catch) p.catch(function () { /* bam nut play */ }); } catch (e) { /* */ }
+      })
+      .catch(function () { el.disabled = false; el.lastChild.textContent = 'Không tải được — bấm thử lại'; });
+  }
   function htmlAnh(id) {
     if (!id) return '';
     return '<div class="bt-anh" data-anh="' + esc(id) + '">' + (ANH[id] ? '<img src="' + ANH[id] + '" alt="Ảnh bạn đăng">' : '<span class="bt-anh-cho">Đang tải ảnh…</span>') + '</div>';
@@ -142,7 +160,7 @@
     if (t.l === 'nhom' && t.la) chan = htmlCuaEm(t);
     var chuAv = t.chu && t.chu.length === 1 && /[\u3400-\u9fff]/.test(t.chu) ? '<span lang="zh-CN" class="zh">' + esc(t.chu) + '</span>' : esc(t.chu || '•');
     var than = hs
-      ? (t.chuTin ? '<p class="bt-chu-hs">' + dep(t.chuTin.replace(/\*\*/g, '')) + '</p>' : '') + htmlThe(t.the) + htmlAnh(t.anh) + htmlNhac(t)
+      ? (t.chuTin ? '<p class="bt-chu-hs">' + dep(t.chuTin.replace(/\*\*/g, '')) + '</p>' : '') + htmlThe(t.the) + htmlAnh(t.anh) + htmlVid(t) + htmlNhac(t)
       : (t.phu || link ? '<div class="bt-phu">' + (t.phu ? '<p>' + dep(t.phu) + '</p>' : '') + link + '</div>' : '');
     return '<article class="bt-the loai-' + esc(t.l) + (t.la ? ' is-em' : '') + '" data-id="' + esc(t.id) + '"' + (hs && t.xemTin ? ' data-xem-tin="1"' : '') + '>' +
       '<div class="bt-dau-tin">' +
@@ -398,6 +416,7 @@
     if (el.classList.contains('bt-mo-loi')) { moLoi(the, the.querySelector('.bt-loi').hidden); return; }
     if (el.hasAttribute('data-xem-ai')) { aiDaXem(id); return; }
     if (el.hasAttribute('data-nhac-tin')) { nghe(the, el); return; }
+    if (el.hasAttribute('data-mo-vid')) { moVid(the, el); return; }
     if (el.hasAttribute('data-xoa')) { xoaTin(id, el); return; }
     if (el.hasAttribute('data-bao')) { var h = the.querySelector('.bt-bao-hop'); h.hidden = !h.hidden; el.setAttribute('aria-expanded', h.hidden ? 'false' : 'true'); return; }
     if (el.hasAttribute('data-ly')) { baoTin(id, el.getAttribute('data-ly'), el); return; }

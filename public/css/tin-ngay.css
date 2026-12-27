@@ -310,3 +310,8 @@ html.tn-mo, html.tn-mo body { overflow: hidden; }
 @keyframes tnSong { from { height: 25%; } to { height: 100%; } }
 .tn-hs-xem { margin-top: 10px !important; font-size: .88rem; font-weight: 600; color: #5f4a3b; }
 @media (prefers-reduced-motion: reduce) { .tn-hs-nhac.is-nghe .tn-hs-song i { animation: none; } }
+.tn-hs-vid { align-self: stretch; border-radius: 14px; overflow: hidden; background: #1b1320; margin-bottom: 10px; }
+.tn-hs-vid-mo { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 160px; border: 0; cursor: pointer; background: radial-gradient(circle at 30% 20%, #4b2e5c, #1b1320 70%); color: #fff; font: inherit; font-size: 1rem; font-weight: 800; }
+.tn-hs-vid-mo span { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: #c8372d; padding-left: 4px; }
+.tn-hs-vid-mo:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
+.tn-hs-video { display: block; width: 100%; max-height: 52vh; background: #000; }

@@ -377,3 +377,18 @@ a.bt-gan:active { transform: translateY(1px); }
 .bt-nhac-tin.is-nghe { background: #ede7ff; border-color: #7c5cd6; }
 @media (max-width: 400px) { .bt-nhac-tin { margin-left: 0; } }
 @media (prefers-reduced-motion: reduce) { .is-nghe .bt-nhac-song i { animation: none; } }
+
+/* video học sinh đăng (bang-tin-video.js) */
+.bt-dang-xem-vid video { display: block; width: 100%; max-height: 320px; border-radius: 14px; background: #1b1320; }
+.bt-dang-vid-ghi { margin: 6px 44px 0 2px; font-size: .84rem; font-weight: 600; color: #4a3c4d; }
+.bt-video { margin: 10px 0 0 58px; border-radius: 16px; overflow: hidden; background: #1b1320; }
+.bt-video video { display: block; width: 100%; max-height: 560px; background: #000; }
+.bt-video-mo {
+  display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 150px; border: 0; cursor: pointer;
+  background: radial-gradient(circle at 30% 20%, #4b2e5c, #1b1320 70%); color: #fff; font: inherit; font-size: 1rem; font-weight: 800;
+}
+.bt-video-mo:disabled { cursor: progress; opacity: .85; }
+.bt-video-mo:focus-visible { outline: 3px solid #f6c24a; outline-offset: -3px; }
+.bt-video-nut { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--bt-do); font-size: 1.4rem; padding-left: 4px; box-shadow: 0 0 0 4px rgba(255, 255, 255, .18); }
+.bt-video-het { margin: 10px 0 0 58px; font-size: .86rem; color: var(--bt-phu); }
+@media (max-width: 400px) { .bt-video, .bt-video-het { margin-left: 0; } }

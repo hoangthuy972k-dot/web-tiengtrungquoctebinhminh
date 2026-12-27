@@ -704,6 +704,7 @@
     co: { ic: '🎲', sp: 'm-co', ten: 'Đường về đích', mo: '10 lượt gieo xúc xắc, trả lời câu ở ô định tới — đúng mới được đi.' },
     tau: { ic: '🚂', sp: 'm-tau', ten: 'Đoàn tàu 10 toa', mo: '10 câu trộn đủ dạng: 2 câu khởi động, rồi khó dần — nửa sau là câu khó. Mỗi câu đúng chất hàng lên một toa.' },
     keo: { ic: '🤼', sp: 'm-keo', ten: 'Kéo co với Rồng con', mo: '10 câu: đúng thì em kéo dây về mình, sai thì Rồng con kéo lại. Hết câu bên nào dẫn thì thắng.' },
+    cuoc: { ic: '💰', sp: 'm-cuoc', ten: 'Đặt cược ngôi sao', mo: 'Mới! Mở màn 3-2-1 · trước mỗi câu em tự cược 1–3 sao · đồng hồ đếm ngược, trả lời nhanh được ⚡ thưởng. Hợp khởi động đầu giờ.' },
     toc: { ic: '⏳', sp: 'm-toc', ten: 'Nhanh tay 10 câu', mo: '10 câu, mỗi câu có đồng hồ cát đếm ngược — hết giờ tính sai. Giữ chuỗi đúng 🔥 thật dài!' }
   };
   // 2026-12-09 co giao: moi tro deu dung 10 cau moi luot goi hoc sinh
@@ -711,7 +712,7 @@
   // 2026-12-11 (co giao: 'cac dang 10 cau can day cau kho, noi dung nhieu de bao quat'): 2 cau khoi dong de,
   // 3 cau vua, 5 cau kho (truoc day ~30/40/30). Dung cho Do min, San kho bau, Doan tau, Keo co, Nhanh tay.
   function khoMuoi(i, n) { return i < n * 0.2 ? 1 : i < n * 0.5 ? 2 : 3; }
-  var MODE_DS = ['hop', 'thang', 'ghe', 'boc', 'dang', 'quay', 'min', 'kb', 'lat', 'tieu', 'co', 'tau', 'keo', 'toc'];
+  var MODE_DS = ['cuoc', 'hop', 'thang', 'ghe', 'boc', 'dang', 'quay', 'min', 'kb', 'lat', 'tieu', 'co', 'tau', 'keo', 'toc'];
   // Mau tung dang tren vong quay
   var MAU_LOAI = { nghechu: '#7a5cc2', hoinguoc: '#a8582b', doc: '#3f7fb5', nghia: '#2fa3a0', viet: '#6c7fd8', noi: '#4f9d69', nghe: '#9b6bc7', nguphap: '#d48a1f',
     dien: '#e0644f', xepcau: '#c77d3a', sualoi: '#b8432f', dichtv: '#2f8a57', dich: '#3d7f68', datcau: '#d4588f', hoidap: '#8e5a3c' };
@@ -743,7 +744,7 @@
     built: false, sound: true,
     goc: null, P: null, loai: [], nhan: '', ky: '',
     src: '', roundSrc: '', classes: [], kids: [], round: {}, absent: {}, dangTai: false, loiDs: '',
-    mode: 'hop', gheGiay: 60, dangLoai: ['xepcau', 'dich'], tocGiay: 15,
+    mode: 'hop', gheGiay: 60, dangLoai: ['xepcau', 'dich'], tocGiay: 15, cuocGiay: 10,
     nho: { da: {}, luot: {}, loai: {} }, log: [], luotSo: 0,
     pha: 'sanh', cur: null, van: 0, dk: [], busy: false, soCu: '', soMs: 0
   };
@@ -898,7 +899,7 @@
 
   /* ---------------- luu lua chon ---------------- */
   function luuPref() {
-    ghiLS(PREF_KEY, { src: S.src, mode: S.mode, gheGiay: S.gheGiay, dangLoai: S.dangLoai, tocGiay: S.tocGiay, sound: S.sound });
+    ghiLS(PREF_KEY, { src: S.src, mode: S.mode, gheGiay: S.gheGiay, dangLoai: S.dangLoai, tocGiay: S.tocGiay, cuocGiay: S.cuocGiay, sound: S.sound });
   }
   function napPref() {
     var p = docLS(PREF_KEY, {});
@@ -908,6 +909,7 @@
     S.dangLoai = Array.isArray(p.dangLoai) && p.dangLoai.length ? p.dangLoai.filter(function (l) { return TEN_LOAI[l]; }) : ['xepcau', 'dich'];
     if (!S.dangLoai.length) S.dangLoai = ['xepcau', 'dich'];
     S.tocGiay = [10, 15, 20, 30].indexOf(p.tocGiay) >= 0 ? p.tocGiay : 15;
+    S.cuocGiay = [8, 10, 15, 20].indexOf(p.cuocGiay) >= 0 ? p.cuocGiay : 10;
     S.sound = p.sound !== false;
   }
 
@@ -2765,7 +2767,156 @@
     }
   });
 
-  var GAME = { hop: HOP, thang: THANG, ghe: GHE, boc: BOC, dang: DANG, quay: QUAY, min: MIN, kb: KHOBAU, lat: LAT, tieu: TIEU, co: CO, tau: TAU, keo: KEO, toc: TOC };
+  // 15. Dat cuoc ngoi sao (2026-12-27, co giao: 'soi dong dau gio + dem thoi gian de phan xa nhanh'):
+  // mo man dem 3-2-1, truoc moi cau em chi thay DANG + DO KHO roi tu dat cuoc 1-3 sao (von 5 sao);
+  // dat xong cau hien ra cung dong ho dem nguoc — dung: +cuoc (tra loi trong nua dau thoi gian: them ⚡+1),
+  // sai / het gio: -cuoc. Diem mieng van theo so cau dung (cong bang); sao + 'doan dung suc minh' de vui va tu danh gia.
+  var CUOC_VON = 5;
+  var NHAN_CUOC = ['Chưa chắc lắm', 'Khá chắc', 'Chắc chắn!'];
+  function chipSao(n) { var s = ''; for (var i = 0; i < n; i++) s += '<i class="kt-cuoc-chip" style="--i:' + i + '">★</i>'; return '<span class="kt-cuoc-chips">' + s + '</span>'; }
+  function sndTrong(i) { noise(0.12, 0.22, 0, 160); tone(110 + i * 30, 0.14, 'sine', 0.22, 0, 60); }
+  function sndBatDau() { noise(0.18, 0.2, 0, 220); [523, 659, 784, 1047].forEach(function (f, i) { tone(f, 0.16, 'square', 0.07, 0.05 + i * 0.07); }); }
+  function sndNhanh() { [1047, 1319, 1568].forEach(function (f, i) { tone(f, 0.1, 'triangle', 0.14, i * 0.06); }); }
+  var CFG_CUOC = {
+    id: 'cuoc', coNua: true,
+    batDem: function (g, G) {
+      if (!g.cuoc) return; // chua dat cuoc: chua chay dong ho
+      var tong = S.cuocGiay * 1000 + (g.q.tuDoc === 'de' ? 1500 : 0), bip = 3;
+      g.batLuc = Date.now(); g.tongMs = tong; g.tlMs = 0;
+      var han = g.batLuc + tong;
+      g.dem = setInterval(function () {
+        if (S.cur.g !== g || g.het) { clearInterval(g.dem); g.dem = 0; return; }
+        if (g.lo || g.cho || g.khoa) { if (!g.tlMs) g.tlMs = Date.now() - g.batLuc; clearInterval(g.dem); g.dem = 0; return; }
+        var con = han - Date.now(), el = man.querySelector('.kt-cuoc-dh');
+        if (el) {
+          el.style.setProperty('--p', Math.max(0, con / tong).toFixed(3));
+          el.classList.toggle('is-gap', con < 4000);
+          el.classList.toggle('is-nhanh', con > tong / 2);
+          el.querySelector('b').textContent = Math.max(0, Math.ceil(con / 1000));
+          el.querySelector('small').textContent = con > tong / 2 ? '⚡ nhanh' : 'giây';
+        }
+        if (con < bip * 1000 && con > 0) { bip--; tone(880, 0.07, 'square', 0.05); }
+        if (con <= 0) { clearInterval(g.dem); g.dem = 0; g.hetGio = true; G.cham(0); }
+      }, 120);
+      S.dk.push(g.dem);
+    },
+    sauCham: function (g, v) {
+      var c = g.cuoc || 1, tl = g.tlMs || (Date.now() - (g.batLuc || Date.now()));
+      var nhanh = v >= 1 && !g.hetGio && g.tongMs && tl <= g.tongMs / 2;
+      var d = v >= 1 ? c + (nhanh ? 1 : 0) : v > 0 ? 0 : -c;
+      g.sao = Math.max(0, g.sao + d);
+      g.saoMax = Math.max(g.saoMax, g.sao);
+      g.lsCuoc.push({ c: c, d: d, nhanh: nhanh });
+      if (nhanh) { g.soNhanh++; sau(250, sndNhanh); }
+      if ((c >= 2 && v >= 1) || (c === 1 && v < 1)) g.khop++;
+      g.vuaDoi = d; g.vuaNhanh = nhanh;
+    },
+    canh: function (g) {
+      var o = '';
+      for (var i = 0; i < g.n; i++) {
+        var x = g.lsCuoc[i];
+        o += '<span class="kt-dang-o kt-cuoc-o' + (!x ? (i === g.i ? ' is-dang' : '') : x.d > 0 ? ' is-dung' : x.d < 0 ? ' is-sai' : ' is-nua') + '">' +
+          (!x ? i + 1 : (x.d > 0 ? '+' : '') + x.d) + '</span>';
+      }
+      var daCham = g.kq[g.i] != null;
+      var bien = g.vuaDoi != null && daCham
+        ? '<span class="kt-cuoc-bien ' + (g.vuaDoi > 0 ? 'is-len' : g.vuaDoi < 0 ? 'is-xuong' : '') + '">' + (g.vuaDoi > 0 ? '+' : '') + g.vuaDoi + ' ★' + (g.vuaNhanh ? ' ⚡' : '') + '</span>' : '';
+      var dh;
+      if (!g.cuoc) dh = '<div class="kt-cuoc-dh is-cho" style="--p:1"><b>' + S.cuocGiay + '</b><small>giây</small></div>';
+      else if (daCham || g.lo) dh = '<div class="kt-cuoc-dh is-dung-lai' + (g.hetGio ? ' is-het' : '') + '" style="--p:0"><b>' + (g.hetGio ? '⏰' : daCham ? '✓' : '⏸') + '</b><small>' + (g.hetGio ? 'Hết giờ!' : daCham ? 'Đã chấm' : 'Đã dừng') + '</small></div>';
+      else dh = '<div class="kt-cuoc-dh is-nhanh" style="--p:1"><b>' + S.cuocGiay + '</b><small>⚡ nhanh</small></div>';
+      return '<div class="kt-cuoc-bang">' +
+        '<div class="kt-cuoc-hu"><span class="kt-cuoc-hu-ic" aria-hidden="true">💰</span><span class="kt-cuoc-hu-so"><b class="kt-cuoc-so' + (daCham && g.vuaDoi ? (g.vuaDoi > 0 ? ' is-len' : ' is-xuong') : '') + '">' + g.sao + '</b><small>sao</small></span>' + bien + '</div>' +
+        '<div class="kt-cuoc-giua"><div class="kt-dang-dong">' + o + '</div>' +
+          '<p class="kt-cuoc-dat">' + (g.cuoc ? 'Đang cược ' + chipSao(g.cuoc) + ' <b>' + g.cuoc + ' sao</b>' : 'Câu <b>' + (g.i + 1) + '</b>/' + g.n + ' · chọn mức cược') +
+            (g.lien >= 2 ? ' <span class="kt-cuoc-lua">🔥 ' + g.lien + ' câu đúng liền</span>' : '') + '</p></div>' +
+        dh + '</div>';
+    },
+    tt: function (g) { return 'Câu <b>' + Math.min(g.i + 1, g.n) + '</b>/' + g.n + ' · 💰 <b>' + g.sao + '</b> sao'; },
+    ketDong: function (g, t) {
+      var phao = '';
+      if (g.sao >= CUOC_VON + 5) for (var i = 0; i < 26; i++) phao += '<i style="--x:' + ((i * 37) % 100) + ';--d:' + (i % 7) + ';--m:' + i % 5 + '"></i>';
+      return (phao ? '<span class="kt-cuoc-phao" aria-hidden="true">' + phao + '</span>' : '') +
+        '<span class="kt-cuoc-kq"><span class="kt-cuoc-kq-so">💰 ' + g.sao + ' sao</span><small>' + (g.sao > CUOC_VON ? 'Lãi ' + (g.sao - CUOC_VON) + ' sao so với lúc đầu!' : g.sao === CUOC_VON ? 'Giữ nguyên ' + CUOC_VON + ' sao' : 'Lúc đầu có ' + CUOC_VON + ' sao') + '</small></span>' +
+        'Cao nhất ' + g.saoMax + ' sao · đúng ' + soDiem(t) + '/' + g.n + ' câu' + (g.soNhanh ? ' · ⚡ nhanh tay ' + g.soNhanh + ' lần' : '') +
+        '<br><small>🎯 Đoán đúng sức mình ' + g.khop + '/' + g.n + ' câu (cược nhiều mà đúng, hoặc cược ít khi chưa chắc)</small>';
+    }
+  };
+  var CUOC = taoChuoi(CFG_CUOC);
+  (function () {
+    var batGoc = CUOC.bat, phimGoc = CUOC.phim;
+    CUOC.bat = function () {
+      batGoc.call(CUOC);
+    };
+    // thay G.cau: moi cau qua buoc dat cuoc truoc (taoChuoi goi G.cau = CUOC.cau)
+    CUOC.cau = function () {
+      var g = S.cur.g;
+      if (g.sao == null) { g.sao = CUOC_VON; g.saoMax = CUOC_VON; g.lsCuoc = []; g.khop = 0; g.soNhanh = 0; g.cuoc = 0; g.moMan = true; }
+      g.q = cauCuoc(g);
+      if (g.q) g.loaiTruoc = g.q.loai;
+      g.lo = false; g.chon = -1; g.hetGio = false; g.cuoc = 0; g.vuaDoi = null;
+      if (!g.q) { g.n = g.i; ketThuc(); return; }
+      if (g.moMan) { g.moMan = false; moMan(g); return; }
+      veCuoc(g);
+    };
+    // Doan dang cau moi hap dan: tranh lap lai dang cua cau truoc (do kho chenh toi da 1 bac so voi lo trinh)
+    function cauCuoc(g) {
+      var kho = khoMuoi(g.i, g.n);
+      var ds = loaiCo(S.P).filter(function (l) { return l !== g.loaiTruoc && Math.abs(KHO[l] - kho) <= 1; });
+      for (var t = 0; ds.length && t < 4; t++) {
+        var c = cauTheo(kho, ds);
+        if (c && !g.daId[idCau(c)]) { g.daId[idCau(c)] = 1; return c; }
+      }
+      return cauLuot(g);
+    }
+    function moMan(g) { // dem 3-2-1 dau luot cho khi the soi dong
+      var buoc = function (i) {
+        if (S.cur.g !== g) return;
+        var chu = i > 0 ? String(i) : 'Bắt đầu!';
+        man.innerHTML = khung('cuoc', '<div class="kt-cuoc-mo"><p class="kt-cuoc-mo-nhan">💰 Em có ' + CUOC_VON + ' sao để đặt cược</p>' +
+          '<b class="kt-cuoc-mo-so' + (i > 0 ? '' : ' is-go') + '" aria-live="assertive">' + chu + '</b>' +
+          '<p class="kt-cuoc-mo-ghi">Đúng: được cộng sao · Sai hoặc hết giờ: mất sao đã cược · Trả lời nhanh: ⚡ +1</p></div>', CFG_CUOC.tt(g));
+        if (i > 0) { sndTrong(3 - i); sau(800, function () { buoc(i - 1); }); }
+        else { sndBatDau(); sau(700, function () { if (S.cur.g === g) veCuoc(g); }); }
+      };
+      buoc(3);
+    }
+    function veCuoc(g) {
+      var q = g.q, toiDa = Math.max(1, Math.min(3, g.sao));
+      var nut = [1, 2, 3].map(function (n) {
+        var khoa = n > toiDa;
+        return '<button type="button" class="kt-cuoc-nut kt-cuoc-n' + n + (khoa ? ' is-khoa' : '') + '" data-k="cuoc" data-v="' + n + '"' + (khoa ? ' disabled' : '') + '>' +
+          chipSao(n) + '<b>Cược ' + n + ' sao</b><small>' + (khoa ? 'Chưa đủ sao' : NHAN_CUOC[n - 1]) + '</small><kbd>' + n + '</kbd></button>';
+      }).join('');
+      man.innerHTML = khung('cuoc', '<div class="kt-chuoi"><div class="kt-chuoi-canh">' + CFG_CUOC.canh(g) + '</div>' +
+        '<div class="kt-dang-the"><div class="kt-cuoc-hoi">' +
+          '<p class="kt-cuoc-nhan">Câu tiếp theo là</p>' +
+          '<p class="kt-cuoc-loai">' + esc(TEN_LOAI[q.loai] || 'Câu hỏi') + '</p>' +
+          '<p class="kt-cuoc-kho">Độ khó <span>' + saoKho(q.kho) + '</span></p>' +
+          '<p class="kt-cuoc-moi">Em chắc đến đâu? Cược xong là đồng hồ <b>' + S.cuocGiay + ' giây</b> chạy!</p>' +
+          '<div class="kt-cuoc-ds">' + nut + '</div></div></div></div>', CFG_CUOC.tt(g));
+      phimTat();
+    }
+    CUOC.datCuoc = function (n) {
+      var g = S.cur && S.cur.g;
+      if (!g || !g.q || g.cuoc || g.het) return;
+      n = Math.max(1, Math.min(3, Math.max(1, Math.min(3, g.sao)), n));
+      g.cuoc = n;
+      for (var i = 0; i < n; i++) tone(1200 + i * 180, 0.07, 'triangle', 0.12, i * 0.08); // tieng xu
+      CUOC.ve(true);
+      if (g.q.tuDoc === 'de') sau(400, function () { docTrung(g.q.doc); });
+      CFG_CUOC.batDem(g, CUOC);
+    };
+    CUOC.phim = function (e, k, g) {
+      if (!g.cuoc) {
+        if (e.key === '1' || e.key === '2' || e.key === '3') { CUOC.datCuoc(+e.key); return true; }
+        return true; // chua cuoc: khong cho cham / lo dap an
+      }
+      return phimGoc.call(CUOC, e, k, g);
+    };
+  })();
+
+  var GAME = { hop: HOP, thang: THANG, ghe: GHE, boc: BOC, dang: DANG, quay: QUAY, min: MIN, kb: KHOBAU, lat: LAT, tieu: TIEU, co: CO, tau: TAU, keo: KEO, toc: TOC, cuoc: CUOC };
 
   function coMode(m) {
     if (!S.P || !S.loai.length) return false;
@@ -2774,7 +2925,7 @@
     if (m === 'quay' || m === 'min') return loaiCo(S.P).length > 0;
     if (m === 'kb') return S.P.vocab.length > 0 || S.P.sorts.length > 0;
     if (m === 'lat') return S.P.vocab.length >= 4;
-    if (m === 'tieu' || m === 'co' || m === 'tau' || m === 'keo' || m === 'toc') return loaiCo(S.P).length > 0;
+    if (m === 'tieu' || m === 'co' || m === 'tau' || m === 'keo' || m === 'toc' || m === 'cuoc') return loaiCo(S.P).length > 0;
     return true;
   }
   function modeDau() { for (var i = 0; i < MODE_DS.length; i++) if (coMode(MODE_DS[i])) return MODE_DS[i]; return 'hop'; }
@@ -2822,6 +2973,8 @@
     var chuoiMo = '<p class="kt-cai-mo">' + moi + 'Câu trộn đủ các dạng của bài, dễ trước khó sau; trong một lượt không hỏi lại cùng một từ / câu. Mỗi câu đúng 1 điểm.';
     if (m === 'tau') return chuoiMo + ' Mỗi câu đúng chất hàng lên 1 toa (🍬 câu dễ · 🍀 vừa · 🌶️ khó), ½ gần đúng được nửa điểm.</p>';
     if (m === 'keo') return chuoiMo + ' Đúng: em kéo dây 1 nấc về phía mình · sai: Rồng con kéo lại 1 nấc · ½: đứng yên. Hết câu bên nào dẫn thì thắng.</p>';
+    if (m === 'cuoc') return nhomNut('Thời gian mỗi câu', 'cuocGiay', [8, 10, 15, 20], S.cuocGiay, ' giây') +
+      '<p class="kt-cai-mo">' + moi + 'Mở màn đếm 3-2-1 có trống. Em có sẵn ' + CUOC_VON + ' sao. Trước mỗi câu chỉ thấy <b>dạng câu + độ khó</b>, em tự cược 1–3 sao rồi câu mới hiện kèm đồng hồ. Đúng: được cộng số sao đã cược (trả lời trong nửa đầu thời gian: ⚡ thêm 1 sao) · sai hoặc hết giờ: mất số sao đã cược · ½: giữ nguyên. Điểm miệng tính theo số câu đúng; số sao để thi đua và để cô thấy em có biết sức mình không.</p>';
     if (m === 'toc') return nhomNut('Thời gian mỗi câu', 'tocGiay', [10, 15, 20, 30], S.tocGiay, ' giây') +
       chuoiMo + ' Đồng hồ cát chạy ngay khi hiện câu (câu nghe được cộng thêm 1,5 giây); thầy/cô bấm ✓ trước khi hết giờ, hết giờ tự tính sai. Bấm “Xem đáp án” thì đồng hồ dừng.</p>';
     if (m === 'quay') return '<p class="kt-cai-mo">' + moi + '10 lượt quay. Bánh xe chia theo các dạng câu của bài (đọc, nghe, nối từ, điền từ, xếp câu, sửa câu sai, dịch, đặt câu…). Dạng dễ 1 điểm, vừa 2, khó 3; ô ⭐ nhân đôi.</p>';
@@ -3238,7 +3391,7 @@
     },
     cai: function (v) {
       var p = String(v).split(':'), n = +p[1];
-      if (['gheGiay', 'tocGiay'].indexOf(p[0]) < 0 || !n) return;
+      if (['gheGiay', 'tocGiay', 'cuocGiay'].indexOf(p[0]) < 0 || !n) return;
       S[p[0]] = n;
       luuPref();
       veSanh();
@@ -3277,13 +3430,14 @@
     boLuot: function () { dongPanel(); if (S.cur && !S.cur.kid) S.luotSo = Math.max(0, S.luotSo - 1); veSanh(); },
     chamLuon: function () { dongPanel(); ketThuc(); },
     // trong tro choi
-    nghe: function () { var g = gHien(); var q = g && (g.q || g.the); if (q && q.doc) { var s = S.sound; S.sound = true; docTrung(q.doc); S.sound = s; } },
+    nghe: function () { var g = gHien(); if (g && S.cur.mode === 'cuoc' && !g.cuoc) return; var q = g && (g.q || g.the); if (q && q.doc) { var s = S.sound; S.sound = true; docTrung(q.doc); S.sound = s; } },
     lo: function () {
       var g = gHien();
       if (g && S.cur.mode === 'kb' && g.doan) { g.lo = true; KHOBAU.ve(); return; }
       if (g) loCau(g);
     },
     opt: function (v) { var g = gHien(); if (g) chonDa(g, +v); },
+    cuoc: function (v) { if (S.cur && S.cur.mode === 'cuoc') CUOC.datCuoc(+v); },
     xepTu: function (v) { if (Date.now() - chanClick > 300) xepThem(+v); },
     xepBo: function (v) { if (Date.now() - chanClick > 300) xepBo(+v); },
     xepLai: function () { xepDoi(function (tt) { tt.dat = []; }); },
@@ -3356,6 +3510,7 @@
       else if (m === 'tieu') t = g.dang < 0 ? '1 vòng ngoài · 2 vòng giữa · 3 hồng tâm' : 'Enter xem đáp án · → trúng · ← trượt · A–D chọn đáp án · S đọc to';
       else if (m === 'co') t = !g.dang ? 'Space gieo xúc xắc' : 'Enter xem đáp án · → đúng (đi) · ← sai (đứng yên) · A–D chọn đáp án · S đọc to';
       else if (m === 'tau' || m === 'keo') t = 'Enter xem đáp án · → đúng · ↓ gần đúng · ← sai · A–D chọn đáp án · S đọc to';
+      else if (m === 'cuoc') t = !g.cuoc ? '1 · 2 · 3 đặt cược số sao' : '→ đúng · ↓ gần đúng · ← sai · Enter xem đáp án (dừng đồng hồ) · A–D chọn đáp án · S đọc to';
       else if (m === 'toc') t = '→ đúng · ← sai · Enter xem đáp án (dừng đồng hồ) · A–D chọn đáp án · S đọc to';
       else if (m === 'kb') t = g.doan ? 'Enter xem từ khoá · → giải đúng · ← chưa đúng' : 'Enter xem đáp án · → đúng · ← sai · A–D chọn đáp án · S đọc to';
       t += ' · Esc dừng lượt';

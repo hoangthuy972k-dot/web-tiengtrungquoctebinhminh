@@ -68,6 +68,7 @@ const TEN_TRO = (() => {
   return m;
 })();
 const tenTro = (k) => TEN_TRO[k] || 'Sân chơi chữ Hán';
+const HD_IC = { chuoi: '🔥', bai: '📘', sao3: '⭐', hang: '🏆', thi: '🏅' };
 
 module.exports = function (app, o, c) {
   // c: { nap, S, lanLuot, ghiTre, lopCua, veTin, thayDuoc, MUC, linkBai, dongYBangVang, docBang, capCuaDe }
@@ -275,10 +276,15 @@ module.exports = function (app, o, c) {
     await c.nap();
     const uid = req.user.id;
     const tu = Date.now() - NGAY_MS;
-    const ds = Object.values(c.S().tin).filter((t) => t.l === 'hs' && t.at >= tu && xemDuoc(t, uid));
-    res.setHeader('Cache-Control', 'private, no-store');
-    if (!ds.length) return res.json({ em: [], ban: [], nhac: NHAC });
+    try { await c.kiemEm(uid, false); } catch (e) { /* bo qua: hoat dong cua em se len o lan sau */ }
     const { lop } = await boiCanhEm(uid);
+    const dy = lop ? new Set() : await c.dongYBangVang();
+    const tat = Object.values(c.S().tin).filter((t) => t.at >= tu);
+    const ds = tat.filter((t) => t.l === 'hs' && xemDuoc(t, uid));
+    // hoat dong hoc cua cac ban (tin tu dong cua bang-tin.js) — de hang Tin 24 gio luon thay cac ban khac
+    const hd = tat.filter((t) => HD_IC[t.l] && t.u && t.u !== uid && c.thayDuoc(t, lop, dy, uid));
+    res.setHeader('Cache-Control', 'private, no-store');
+    if (!ds.length && !hd.length) return res.json({ em: [], ban: [], nhac: NHAC });
     const ten = await o.loadUserNames();
     const cung = (u) => !!(lop && lop.ban.has(u));
     const ra = (t) => {
@@ -292,7 +298,12 @@ module.exports = function (app, o, c) {
       };
     };
     const em = ds.filter((t) => t.u === uid).sort((a, b) => a.at - b.at).slice(-5).map(ra);
-    const ban = ds.filter((t) => t.u !== uid).sort((a, b) => (cung(b.u) - cung(a.u)) || (b.at - a.at)).slice(0, 15).map(ra);
+    const raHd = (t) => {
+      const v = c.veTin(t, uid, lop, ten, true);
+      return { id: t.id, tu: 1, ic: HD_IC[t.l], at: t.at, cungLop: cung(t.u), ai: crypto.createHash('sha1').update('ai|' + t.u).digest('hex').slice(0, 10), ten: v.ten, tieu: v.tieu, phu: v.phu, link: v.link };
+    };
+    const ban = ds.filter((t) => t.u !== uid).sort((a, b) => (cung(b.u) - cung(a.u)) || (b.at - a.at)).slice(0, 15).map(ra)
+      .concat(hd.sort((a, b) => (cung(b.u) - cung(a.u)) || (b.at - a.at)).slice(0, 30).map(raHd));
     res.json({ em, ban, nhac: NHAC });
   }));
 

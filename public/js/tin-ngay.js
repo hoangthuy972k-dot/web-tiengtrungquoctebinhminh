@@ -71,7 +71,7 @@
         var them = [], nhom = {}, thuTuAi = [];
         if (b.em && b.em.length) them.push({ id: 'hs-em', ten: 'Tin của em', ic: '⭐', mau: 'vang', emo: 1, hs: 1, the: b.em.map(hsThe) });
         (b.ban || []).forEach(function (x) {
-          if (!nhom[x.ai]) { if (thuTuAi.length >= 10) return; nhom[x.ai] = []; thuTuAi.push(x.ai); }
+          if (!nhom[x.ai]) { if (thuTuAi.length >= 12) return; nhom[x.ai] = []; thuTuAi.push(x.ai); }
           nhom[x.ai].push(x);
         });
         thuTuAi.forEach(function (ai, i) {
@@ -90,7 +90,7 @@
       .catch(function () { /* chua co tin ban: giu hang nhu cu */ });
   }
   function chuDau(ten) { var c = String(ten || '').trim().split(/\s+/).pop() || 'B'; return (Array.from ? Array.from(c)[0] : c.charAt(0)).toUpperCase(); }
-  function hsThe(x) { return { k: 'hs', id: x.id, la: !!x.la, ten: x.ten, cungLop: !!x.cungLop, at: x.at, chu: x.chu || '', the: x.the || null, anh: x.anh || '', nhac: x.nhac || '', vid: x.vid || '', giay: x.giay || 0, vidHet: !!x.vidHet, soXem: x.soXem, choDuyet: !!x.choDuyet }; }
+  function hsThe(x) { return { k: 'hs', tu: !!x.tu, ic: x.ic || '', tieu: x.tieu || '', phu: x.phu || '', link: x.link || '', id: x.id, la: !!x.la, ten: x.ten, cungLop: !!x.cungLop, at: x.at, chu: x.chu || '', the: x.the || null, anh: x.anh || '', nhac: x.nhac || '', vid: x.vid || '', giay: x.giay || 0, vidHet: !!x.vidHet, soXem: x.soXem, choDuyet: !!x.choDuyet }; }
   function luc(ms) {
     var p = Math.max(1, Math.round((Date.now() - ms) / 60000));
     return p < 60 ? p + ' phút trước' : Math.round(p / 60) + ' giờ trước';
@@ -127,7 +127,7 @@
   }
   var ANH_HS = {}, DA_XEM_HS = {};
   function sauVeHs(s) {
-    if (!s.la && !DA_XEM_HS[s.id]) { // bao 'em da xem' cho chu tin (muc 'Ai đã xem')
+    if (!s.la && !s.tu && !DA_XEM_HS[s.id]) { // bao 'em da xem' cho chu tin (muc 'Ai đã xem')
       DA_XEM_HS[s.id] = 1;
       var A = auth();
       if (A) fetch('/api/bang-tin/xem', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + A.token }, body: JSON.stringify({ ids: [s.id] }) }).catch(function () { /* bo qua */ });
@@ -246,6 +246,17 @@
         '<button type="button" class="tn-nut" data-viec="1">' + esc(s.nut) + '</button>' +
       '</div>';
     }
+    if (s.k === 'hs' && s.tu) { // hoat dong hoc cua ban (tin tu dong)
+      var lk = /^\/(?!\/)/.test(s.link) ? s.link : '';
+      return '<div class="tn-the tn-the-hs tn-the-hd">' +
+        '<p class="tn-eyebrow">✨ Bạn ' + esc(s.ten) + (s.cungLop ? ' · cùng lớp' : '') + ' · ' + luc(s.at) + '</p>' +
+        '<span class="tn-em lon" aria-hidden="true">' + esc(s.ic || '✨') + '</span>' +
+        '<p class="tn-hd-chu"><b>' + esc(s.ten) + '</b> ' + esc(s.tieu).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>') + '</p>' +
+        (s.phu ? '<p class="tn-ghi">' + esc(s.phu).replace(/\*\*/g, '') + '</p>' : '') +
+        (lk ? '<a class="tn-nut" href="' + esc(lk) + '">Học cùng bạn →</a>' : '') +
+        '<a class="tn-nut phu" href="/bang-tin">Cổ vũ bạn 加油 →</a>' +
+      '</div>';
+    }
     if (s.k === 'hs') {
       var g = s.the, link = g && typeof g.link === 'string' && /^\/(?!\/)/.test(g.link) ? g.link : '';
       var gan = g ? (link ? '<a class="tn-hs-gan" href="' + esc(link) + '">' : '<div class="tn-hs-gan">') +
@@ -274,7 +285,7 @@
   // trang can tuong tac: khong tu chuyen
   function canCho(s) { return s.k === 'do' || s.k === 'viec' || (s.k === 'hs' && !!s.vid); }
   function thoiGian(s) {
-    var chu = String((s.vn || '') + (s.mo || '') + (s.ghi || '') + (s.text || '') + (s.k === 'hs' ? s.chu + (s.the ? s.the.tieu : '') : '') + (s.vd ? s.vd.vn : '')).length;
+    var chu = String((s.vn || '') + (s.mo || '') + (s.ghi || '') + (s.text || '') + (s.k === 'hs' ? s.chu + s.tieu + s.phu + (s.the ? s.the.tieu : '') : '') + (s.vd ? s.vd.vn : '')).length;
     if (s.k === 'hs') return Math.max(12000, Math.min(25000, 9000 + chu * 60)); // tin cac ban: de lau hon cho doc ky
     return Math.max(THOI_GIAN, Math.min(11000, 4000 + chu * 32));
   }

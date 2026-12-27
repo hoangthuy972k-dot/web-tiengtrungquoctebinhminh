@@ -315,3 +315,7 @@ html.tn-mo, html.tn-mo body { overflow: hidden; }
 .tn-hs-vid-mo span { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: #c8372d; padding-left: 4px; }
 .tn-hs-vid-mo:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
 .tn-hs-video { display: block; width: 100%; max-height: 52vh; background: #000; }
+.tn-the-hd .tn-eyebrow { color: #0d6b63; }
+.tn-hd-chu { font-size: clamp(1.2rem, 5.2vw, 1.45rem); font-weight: 600; line-height: 1.45; color: #2b1d14; }
+.tn-hd-chu b { font-weight: 800; color: #a82d24; }
+.tn-hd-chu b:first-child { color: #2b1d14; }

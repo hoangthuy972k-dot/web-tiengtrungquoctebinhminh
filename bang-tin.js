@@ -559,7 +559,7 @@ module.exports = function (app, o) {
   }));
 
   HS = require('./bang-tin-hs')(app, o, {
-    nap, S: () => S, lanLuot, ghiTre, lopCua, veTin, thayDuoc, MUC, linkBai, docBang, capCuaDe, tenGoi,
+    nap, S: () => S, lanLuot, ghiTre, lopCua, veTin, thayDuoc, MUC, linkBai, docBang, capCuaDe, tenGoi, dongYBangVang, kiemEm,
   });
 
   return {

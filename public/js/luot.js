@@ -309,6 +309,7 @@
       S.the.push(t);
       if (t.id) { S.ids.push(t.id); if (S.ids.length > DA_MAX) S.ids.shift(); }
       var el = veThe(t, i);
+      khoiPhuc(el, t);
       frag.appendChild(el);
       if (io) io.observe(el);
     });
@@ -657,8 +658,70 @@
     });
   });
 
+  /* ───────────── quay lai dung cho cu (vd xem video /shadowing roi bam Back) ───────────── */
+  // Luu dong the + the dang xem vao sessionStorage khi roi trang; quay lai (Back / nut "← Lướt Hán ngữ" o /shadowing)
+  // thi ve lai y nguyen, cuon toi dung the. Trang con nguyen trong bo nho dem (bfcache) thi khong can lam gi.
+  var K_LUU = 'hyv_luot_luu', LUU_MS = 45 * 60 * 1000;
+  function luuPhien(veLai) {
+    if (!S.the.length || S.the.length > 400) return;
+    try {
+      sessionStorage.setItem(K_LUU, JSON.stringify({
+        at: Date.now(), veLai: !!veLai, tok: (auth() || {}).token || '', the: S.the, ids: S.ids, i: Math.max(0, S.hienTai),
+        m: { dangNhap: S.dangNhap, cap: S.cap, tenCap: S.tenCap, soBai: S.soBai, batDau: S.batDau }
+      }));
+    } catch (e) { /* day bo nho / che do rieng tu: bo qua */ }
+  }
+  FEED.addEventListener('click', function (e) {
+    var a = e.target.closest('a.lt-video');
+    if (!a) return;
+    luuPhien(true);
+    try { sessionStorage.setItem('hyv_sh_tu_luot', a.hash); } catch (er) { /* bo qua */ } // shadowing.js doi nut ← thanh "Lướt Hán ngữ"
+  }, true);
+  var diVideo = false;
+  FEED.addEventListener('click', function (e) { if (e.target.closest('a.lt-video')) diVideo = true; }, true);
+  window.addEventListener('pagehide', function () { luuPhien(diVideo); });
+  window.addEventListener('pageshow', function () { diVideo = false; });
+  function layPhien() {
+    var x = null;
+    try { x = JSON.parse(sessionStorage.getItem(K_LUU) || 'null'); sessionStorage.removeItem(K_LUU); } catch (e) { x = null; }
+    if (!x || !x.the || !x.the.length || Date.now() - x.at > LUU_MS || x.tok !== ((auth() || {}).token || '')) return null;
+    var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+    var quay = nav.type === 'back_forward' || x.veLai; // trang web khong gui Referer nen dua vao co veLai (vua mo video tu Luot)
+    return quay ? x : null;
+  }
+  function khoiPhucPhien(x) {
+    S.dangNhap = !!x.m.dangNhap; S.cap = x.m.cap || ''; S.tenCap = x.m.tenCap || ''; S.soBai = x.m.soBai || 0; S.batDau = !!x.m.batDau;
+    var g = x.the[0] && x.the[0].k === 'gioi' ? x.the[0].mo : '';
+    if (g) { var ng = $('#ltNguon'); if (ng) ng.textContent = g; }
+    themThe(x.the);
+    S.ids = x.ids || S.ids;
+    if (x.i >= 2) FEED.classList.add('da-luot');
+    var dich = Math.min(x.i, S.the.length - 1), emCuon = false;
+    // Chieu cao khung the con doi trong vai tram ms dau (thanh tren, font, thanh dia chi dien thoai) -> canh lai vai lan,
+    // dung ngay khi em tu cham / cuon
+    // tat "hut the" (scroll-snap) trong luc canh: trinh duyet hay hut ve the cu khi chieu cao khung doi
+    FEED.style.scrollSnapType = 'none';
+    function batHut() { FEED.style.scrollSnapType = ''; }
+    function canh() {
+      var el = theEl(dich);
+      if (!el || emCuon) return;
+      FEED.style.scrollBehavior = 'auto';
+      FEED.scrollTop = el.offsetTop;
+      FEED.style.scrollBehavior = '';
+    }
+    ['touchstart', 'wheel', 'keydown', 'pointerdown'].forEach(function (ev) { window.addEventListener(ev, function () { if (!emCuon) { emCuon = true; batHut(); } }, { once: true, passive: true }); });
+    canh();
+    vaoThe(dich);
+    [60, 200, 500, 1000, 1800].forEach(function (ms) { setTimeout(canh, ms); });
+    setTimeout(function () { canh(); batHut(); }, 2200);
+    window.addEventListener('load', canh);
+    if (window.ResizeObserver) { var ro = new ResizeObserver(canh); ro.observe(FEED); setTimeout(function () { ro.disconnect(); }, 2500); }
+  }
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { try { sessionStorage.removeItem(K_LUU); } catch (er) { /* bo qua */ } } });
+
   veNutAm();
   veDem();
   veSao();
-  layThem();
+  var phien = layPhien();
+  if (phien) khoiPhucPhien(phien); else layThem();
 })();

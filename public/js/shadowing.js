@@ -231,7 +231,19 @@
   $('shSau').addEventListener('click', function () { if (bai && !bai.cau.length) tua(5); else if (bai && chon < bai.cau.length - 1) phatCau(chon + 1); });
   $('shDungCau').addEventListener('click', function () { var k = laAm() ? 'dungAm' : 'dungCau'; caiDat[k] = caiDat[k] ? 0 : 1; if (caiDat[k]) caiDat.lap = 0; veCaiDat(); });
   $('shLap').addEventListener('click', function () { caiDat.lap = caiDat.lap ? 0 : 1; if (caiDat.lap && !laAm()) caiDat.dungCau = 0; veCaiDat(); });
-  $('shVe').addEventListener('click', function () { location.hash = ''; });
+  // Mo tu the video trong Luot Han ngu (/luot): nut ← (trong bai + thanh tren) quay ve dung the cu trong Luot
+  var tuLuot = false;
+  try {
+    // luot.js ghi 'hyv_sh_tu_luot' = '#<id video>' khi em bam the video (trang khong gui Referer)
+    tuLuot = !!location.hash && sessionStorage.getItem('hyv_sh_tu_luot') === location.hash;
+  } catch (e) { tuLuot = false; }
+  function veLuot() { if (history.length > 1) history.back(); else location.href = '/luot'; }
+  if (tuLuot) {
+    var nutVe = $('shVe'), nutTren = document.querySelector('.sh-thanh a.sh-nut');
+    if (nutVe) nutVe.lastElementChild.textContent = 'Lướt Hán ngữ';
+    if (nutTren) { nutTren.href = '/luot'; nutTren.innerHTML = '<span aria-hidden="true">←</span> Lướt Hán ngữ'; nutTren.addEventListener('click', function (e) { e.preventDefault(); veLuot(); }); }
+  }
+  $('shVe').addEventListener('click', function () { if (tuLuot) { veLuot(); return; } location.hash = ''; });
   document.addEventListener('click', function (e) {
     var n = e.target.closest('[data-cau],[data-hien],[data-toc],[data-loc]'); if (!n) return;
     if (n.hasAttribute('data-cau')) phatCau(+n.getAttribute('data-cau'));

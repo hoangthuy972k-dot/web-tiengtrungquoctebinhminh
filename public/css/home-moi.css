@@ -79,3 +79,18 @@ nav#homeMoi #hopQua { cursor: default; }
   nav#homeMoi a.hm-o:hover { transform: none; }
   nav#homeMoi .hm-lua.is-chay .hm-ic { animation: none; }
 }
+
+/* O thu 5 "Cây chúc Tết" (2026-12-27): dien thoai chiem ca hang duoi luoi 2x2; may tinh 5 o mot hang */
+nav#homeMoi .hm-chuc { --hm-nen: #ffe9e2; --hm-dam: #c0392b; grid-column: 1 / -1; min-height: 0; flex-direction: row; align-items: center; gap: 12px; }
+nav#homeMoi .hm-chuc .hm-ic { margin-bottom: 0; flex: none; }
+nav#homeMoi .hm-chuc { padding-right: 44px; }
+nav#homeMoi .hm-chuc b { flex: none; }
+nav#homeMoi .hm-chuc small { flex: 1 1 auto; min-width: 0; }
+nav#homeMoi .hm-chuc.hm-co-moi small { color: #a3271c; font-weight: 700; }
+nav#homeMoi .hm-chuc small { margin-top: 0; }
+@media (min-width: 720px) {
+  nav#homeMoi { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  nav#homeMoi .hm-chuc { grid-column: auto; min-height: 118px; flex-direction: column; align-items: flex-start; gap: 0; padding-right: 14px; }
+  nav#homeMoi .hm-chuc .hm-ic { margin-bottom: 8px; }
+  nav#homeMoi .hm-chuc small { margin-top: 2px; }
+}

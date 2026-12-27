@@ -57,11 +57,27 @@
     }).catch(function () { /* giu chu mac dinh */ });
   }
 
+  // O Cay chuc Tet (cay-chuc.js): "2 lời chúc mới cho em"
+  var CHUC = document.getElementById('hmChuc'), CHUC_NHO = document.getElementById('hmChucNho');
+  function chuc() {
+    if (!CHUC || !CHUC_NHO || !token()) return;
+    lay('/api/cay-chuc/nho').then(function (d) {
+      chu(CHUC_NHO, d.moi > 0 ? '🧧 ' + d.moi + ' lời chúc mới cho em!' : d.tong > 0 ? d.tong + ' lời chúc trên cây em' : 'Tặng bạn lời chúc tiếng Trung');
+      CHUC.classList.toggle('hm-co-moi', d.moi > 0);
+      var b = CHUC.querySelector('.hm-so');
+      if (d.moi > 0) {
+        if (!b) { b = document.createElement('span'); b.className = 'hm-so'; b.setAttribute('aria-hidden', 'true'); CHUC.appendChild(b); }
+        b.textContent = d.moi > 9 ? '9+' : String(d.moi);
+      } else if (b) b.parentNode.removeChild(b);
+    }).catch(function () { /* giu chu mac dinh */ });
+  }
+
   function capNhat() {
     if (Date.now() - lanCuoi < 60000) return;
     lanCuoi = Date.now();
     tinMoi();
     lua();
+    chuc();
   }
   capNhat();
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') capNhat(); });

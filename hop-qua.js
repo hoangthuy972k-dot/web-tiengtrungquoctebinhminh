@@ -198,3 +198,6 @@ module.exports = function (app, d) {
   }
   return { initTable, kiem, _thu: { CHUC, SAO_THUONG, SAO_LON, chuan } };
 };
+
+// cay-chuc.js dung chung 40 cau chuc (the tang ban cung lop)
+module.exports.CHUC = CHUC;

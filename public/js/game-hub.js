@@ -653,8 +653,26 @@
   }
 
   /* ---------------- man ket qua (TroNha.ketQua goi) ---------------- */
+  /* Boc tham 1 tro on tu vung (2026-12-27): bo tro can cau, micro, camera, Noel het mua; khong lap tro vua choi */
+  var ngauNhien = false;
+  var KHONG_BOC = { doctranh: 1, onbaicu: 1, tubay: 1, noitoa: 1 };
+  function troNgauNhien(truoc) {
+    var ds = [];
+    NHOM.forEach(function (n) {
+      if (n.id === 'vandong') return;
+      n.ds.forEach(function (k) { var g = window.Arcade.kho[k]; if (g && !g.canCau && !KHONG_BOC[k] && !anTro(k) && k !== truoc) ds.push(k); });
+    });
+    return ds.length ? ds[Math.floor(Math.random() * ds.length)] : '';
+  }
   function sauVan(kq) {
     var man = state.man, key = state.tro;
+    if (ngauNhien && !man && kq.nut && kq.nut.parentNode) {
+      var bk = document.createElement('button');
+      bk.type = 'button'; bk.className = 'tn-nut tn-nut-chinh gh-boc-lai'; bk.textContent = '🎲 Bốc trò khác';
+      bk.addEventListener('click', function () { var k = troNgauNhien(key); if (k) batDau(k); });
+      kq.nut.classList.remove('tn-nut-chinh');
+      kq.nut.parentNode.insertBefore(bk, kq.nut);
+    }
     // doctranh tu danh dau (may khong cham duoc): luu ky luc rieng, khong tinh sao man
     if (man && kq.key === key) {
       var r = window.ManChoi.ghi(key, man.id, kq.sao, kq.diem), tiep = manTiep(key, man);
@@ -728,11 +746,14 @@
     });
 
     // /game?tro=<khoa>: mo thang mot tro (vd. lien ket 'On bai cu' tu trang chu). Chua chon bai thi cuon toi the tro do.
-    var tro = '';
-    try { tro = new URLSearchParams(location.search).get('tro') || ''; } catch (e) { /* bo qua */ }
+    var tro = '', on = false;
+    try { var qs = new URLSearchParams(location.search); tro = qs.get('tro') || ''; on = qs.get('on') === '1'; } catch (e) { /* bo qua */ }
+    // Tab "Ôn tập ngẫu nhiên" o trang cap (app.js ctOnTap): ?tro=<khoa|ngaunhien>&on=1 -> choi ngay voi bai da chon (khong qua ban do man)
+    if (tro === 'ngaunhien') { ngauNhien = true; tro = troNgauNhien(''); }
     if (!tro) hoiBai();
     if (tro && window.Arcade.kho[tro]) {
-      if (coMan(tro)) vaoTro(tro);
+      if (on && state.lessons.some(function (l) { return state.picked[l.url]; })) batDau(tro);
+      else if (coMan(tro)) vaoTro(tro);
       else if (state.lessons.some(function (l) { return state.picked[l.url]; })) batDau(tro);
       else {
         var the = $('.gh-game[data-game="' + tro + '"]');

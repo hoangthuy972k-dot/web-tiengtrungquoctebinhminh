@@ -2902,7 +2902,7 @@
   }
   var CAP_TAB_DS = [
     { k: 'lotrinh', ten: 'Lộ trình' }, { k: 'tuvung', ten: 'Từ vựng' }, { k: 'nguphap', ten: 'Ngữ pháp' }, { k: 'chuhan', ten: 'Chữ Hán' },
-    { k: 'video', ten: 'Video' }, { k: 'dethi', ten: 'Đề thi' }
+    { k: 'video', ten: 'Video' }, { k: 'dethi', ten: 'Đề thi' }, { k: 'ontap', ten: '🎲 Ôn tập ngẫu nhiên' }
   ];
   var capTabMo = {};
   var capTuCache = {}, capVideoCache = null;
@@ -3162,6 +3162,100 @@
     else if (dang === 'chuhan') ctChuHan(id, khac);
     else if (dang === 'video') ctVideo(id, cfg, khac);
     else if (dang === 'dethi') ctDeThi(id, cfg, khac);
+    else if (dang === 'ontap') ctOnTap(id, khac);
+  }
+
+  /* Tab "Ôn tập ngẫu nhiên" (2026-12-27, co: "them phan on tap ngau nhien, ben trong cho hoc sinh chon bai muon on
+     va game bat ki"): chon bai cua cap (cham xanh = bai da hoc) + chon tro (mac dinh 🎲 boc tham) ->
+     ghi lua chon vao hyv_game (San choi doc) roi mo /game?tro=<khoa|ngaunhien>&on=1 (vao choi ngay voi bai da chon).
+     Lua chon bai / tro nho theo tung cap: hyv_on_ngau. */
+  var CT_ON_TRO = [
+    { k: 'ngaunhien', ic: '🎲', ten: 'Bốc thăm ngẫu nhiên' },
+    { k: 'noiam', ic: '🔗', ten: 'Nối chữ – âm' }, { k: 'pinyin', ic: '🔤', ten: 'Ghép pinyin' },
+    { k: 'chemqua', ic: '🍉', ten: 'Chém hoa quả' }, { k: 'zombie', ic: '🧟', ten: 'Chặn Zombie' },
+    { k: 'chaydua', ic: '🏃', ten: 'Chạy đua chữ Hán' }, { k: 'thienthach', ic: '☄️', ten: 'Bảo vệ hành tinh' },
+    { k: 'keoco', ic: '💪', ten: 'Kéo co' }, { k: 'doantau', ic: '🚂', ten: 'Đoàn tàu tri thức' },
+    { k: 'tocdo', ic: '⏱️', ten: 'Thử thách tốc độ' }, { k: 'domin', ic: '💣', ten: 'Dò mìn' },
+    { k: 'manhghep', ic: '🧩', ten: 'Lật mảnh ghép' }, { k: 'vuonchu', ic: '🌸', ten: 'Vườn ghép chữ' },
+    { k: 'bothu', ic: '🧱', ten: 'Ghép bộ thủ' }, { k: 'keotha', ic: '🎯', ten: 'Kéo thả' }, { k: 'thelat', ic: '🃏', ten: 'Thẻ lật' }
+  ];
+  function ctDocJ(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function ctOnTap(id, box) {
+    var bai = ctBaiCua(id).filter(function (b) { return b && b.fullPageUrl; });
+    if (!bai.length) { box.innerHTML = '<p class="ct-cho">Cấp này chưa có bài để ôn.</p>'; return; }
+    var diem = ctDocJ('hyv_lesson_scores') || {}, mo = ctDocJ('hyv_visited_lessons') || {};
+    function daHoc(b) { var u = b.fullPageUrl; return !!(mo[u] || (diem[u] && Object.keys(diem[u]).length)); }
+    var dsDaHoc = bai.filter(daHoc);
+    var last = ctDocJ('hyv_last_lesson') || {}, pLast = String(last.url || '').replace(/\.html$/, '');
+    var moiNhat = (!last.levelId || last.levelId === id) && pLast ? bai.filter(function (b) { return String(b.fullPageUrl).replace(/\.html$/, '') === pLast; })[0] : null;
+    var nho = ctDocJ('hyv_on_ngau') || {}, cu = nho[id] || {};
+    var sel = {};
+    (Array.isArray(cu.bai) && cu.bai.length ? cu.bai : (dsDaHoc.length ? dsDaHoc : bai.slice(0, 1)).map(function (b) { return b.fullPageUrl; }))
+      .forEach(function (u) { if (bai.some(function (b) { return b.fullPageUrl === u; })) sel[u] = 1; });
+    var tro = CT_ON_TRO.some(function (t) { return t.k === cu.tro; }) ? cu.tro : 'ngaunhien';
+
+    box.innerHTML =
+      '<div class="ct-on">' +
+        '<div class="ct-on-dau"><span class="ct-on-xx" aria-hidden="true">🎲</span><div><h3>Ôn tập ngẫu nhiên</h3>' +
+        '<p>Chọn bài em muốn ôn, rồi để máy bốc thăm một trò chơi — mỗi lần một trò khác. Thích trò nào thì chọn trò đó cũng được.</p></div></div>' +
+        '<section class="ct-on-phan" aria-labelledby="ctOnB1"><h4 id="ctOnB1"><span>1</span> Chọn bài ôn</h4>' +
+          '<div class="ct-on-nhanh">' +
+            (moiNhat ? '<button type="button" data-on-nhanh="moi">⭐ Bài mới học <small>Bài ' + ctEsc(moiNhat.number) + '</small></button>' : '') +
+            (dsDaHoc.length > 1 ? '<button type="button" data-on-nhanh="dahoc">📚 Tất cả bài đã học <small>' + dsDaHoc.length + ' bài</small></button>' : '') +
+            '<button type="button" data-on-nhanh="het">Chọn hết</button><button type="button" data-on-nhanh="bo">Bỏ chọn</button>' +
+          '</div>' +
+          '<div class="ct-on-luoi" role="group" aria-label="Các bài">' + bai.map(function (b) {
+            return '<button type="button" class="ct-on-bai' + (daHoc(b) ? ' da-hoc' : '') + '" data-on-bai="' + ctEsc(b.fullPageUrl) + '" aria-pressed="' + !!sel[b.fullPageUrl] + '" title="' + ctEsc(b.title || '') + '">' +
+              '<b>Bài ' + ctEsc(b.number) + '</b><small>' + ctEsc(b.title || '') + '</small></button>';
+          }).join('') + '</div>' +
+          '<p class="ct-on-ghi"><i class="ct-on-cham" aria-hidden="true"></i> Chấm xanh = bài em đã học</p>' +
+        '</section>' +
+        '<section class="ct-on-phan" aria-labelledby="ctOnB2"><h4 id="ctOnB2"><span>2</span> Chọn trò chơi</h4>' +
+          '<div class="ct-on-tro" role="radiogroup" aria-label="Trò chơi">' + CT_ON_TRO.map(function (t) {
+            return '<button type="button" role="radio" class="ct-on-t' + (t.k === 'ngaunhien' ? ' la-boc' : '') + '" data-on-tro="' + t.k + '" aria-checked="' + (t.k === tro) + '">' +
+              '<span aria-hidden="true">' + t.ic + '</span>' + ctEsc(t.ten) + '</button>';
+          }).join('') + '</div>' +
+        '</section>' +
+        '<div class="ct-on-chan"><span id="ctOnDem"></span><button type="button" class="ct-on-vao" id="ctOnVao"></button></div>' +
+      '</div>';
+
+    function ve() {
+      var n = 0;
+      $all('[data-on-bai]', box).forEach(function (x) { var c = !!sel[x.getAttribute('data-on-bai')]; x.setAttribute('aria-pressed', c); if (c) n++; });
+      $all('[data-on-tro]', box).forEach(function (x) { x.setAttribute('aria-checked', x.getAttribute('data-on-tro') === tro); });
+      var t = CT_ON_TRO.filter(function (x) { return x.k === tro; })[0];
+      $('#ctOnDem').textContent = n ? 'Đã chọn ' + n + ' bài' : 'Em chưa chọn bài nào';
+      var v = $('#ctOnVao');
+      v.disabled = !n;
+      v.innerHTML = tro === 'ngaunhien' ? '🎲 Bốc thăm &amp; chơi' : '▶ Chơi ' + ctEsc(t.ten);
+    }
+    box.onclick = function (e) {
+      var b = e.target.closest('[data-on-bai]');
+      if (b) { var u = b.getAttribute('data-on-bai'); if (sel[u]) delete sel[u]; else sel[u] = 1; ve(); return; }
+      var t = e.target.closest('[data-on-tro]');
+      if (t) { tro = t.getAttribute('data-on-tro'); ve(); return; }
+      var q = e.target.closest('[data-on-nhanh]');
+      if (q) {
+        var k = q.getAttribute('data-on-nhanh');
+        sel = {};
+        if (k === 'moi' && moiNhat) sel[moiNhat.fullPageUrl] = 1;
+        else if (k === 'dahoc') dsDaHoc.forEach(function (x) { sel[x.fullPageUrl] = 1; });
+        else if (k === 'het') bai.forEach(function (x) { sel[x.fullPageUrl] = 1; });
+        ve(); return;
+      }
+      if (e.target.closest('#ctOnVao')) {
+        var ds = Object.keys(sel);
+        if (!ds.length) return;
+        nho[id] = { bai: ds, tro: tro };
+        try {
+          localStorage.setItem('hyv_on_ngau', JSON.stringify(nho));
+          var g = ctDocJ('hyv_game') || {};
+          localStorage.setItem('hyv_game', JSON.stringify({ cheDo: 'hoc', level: id, picked: ds, tro: g.tro || '' }));
+        } catch (er) { /* bo qua */ }
+        location.href = '/game?tro=' + encodeURIComponent(tro) + '&on=1';
+      }
+    };
+    ve();
   }
 
   function ctTuVung(id, box) {

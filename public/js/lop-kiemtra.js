@@ -704,7 +704,8 @@
     co: { ic: '🎲', sp: 'm-co', ten: 'Đường về đích', mo: '10 lượt gieo xúc xắc, trả lời câu ở ô định tới — đúng mới được đi.' },
     tau: { ic: '🚂', sp: 'm-tau', ten: 'Đoàn tàu 10 toa', mo: '10 câu trộn đủ dạng: 2 câu khởi động, rồi khó dần — nửa sau là câu khó. Mỗi câu đúng chất hàng lên một toa.' },
     keo: { ic: '🤼', sp: 'm-keo', ten: 'Kéo co với Rồng con', mo: '10 câu: đúng thì em kéo dây về mình, sai thì Rồng con kéo lại. Hết câu bên nào dẫn thì thắng.' },
-    cuoc: { ic: '💰', sp: 'm-cuoc', ten: 'Đặt cược ngôi sao', mo: 'Mới! Mở màn 3-2-1 · trước mỗi câu em tự cược 1–3 sao · đồng hồ đếm ngược, trả lời nhanh được ⚡ thưởng. Hợp khởi động đầu giờ.' },
+    phao: { ic: '🎆', sp: 'm-phao', ten: 'Pháo hoa giao thừa', mo: 'Mới! Trời đêm Tết, 10 quả pháo xếp dưới phố: đúng thì pháo bay lên nở hoa (câu khó nở hoa to có chữ 福), đúng liền 3 câu nổ đôi, sai thì pháo xịt. Đúng từ 7 câu: cả trời pháo hoa mừng năm mới.' },
+    cuoc: { ic: '💰', sp: 'm-cuoc', ten: 'Đặt cược ngôi sao', mo: 'Mở màn 3-2-1 · trước mỗi câu em tự cược 1–3 sao · đồng hồ đếm ngược, trả lời nhanh được ⚡ thưởng. Hợp khởi động đầu giờ.' },
     toc: { ic: '⏳', sp: 'm-toc', ten: 'Nhanh tay 10 câu', mo: '10 câu, mỗi câu có đồng hồ cát đếm ngược — hết giờ tính sai. Giữ chuỗi đúng 🔥 thật dài!' }
   };
   // 2026-12-09 co giao: moi tro deu dung 10 cau moi luot goi hoc sinh
@@ -712,7 +713,7 @@
   // 2026-12-11 (co giao: 'cac dang 10 cau can day cau kho, noi dung nhieu de bao quat'): 2 cau khoi dong de,
   // 3 cau vua, 5 cau kho (truoc day ~30/40/30). Dung cho Do min, San kho bau, Doan tau, Keo co, Nhanh tay.
   function khoMuoi(i, n) { return i < n * 0.2 ? 1 : i < n * 0.5 ? 2 : 3; }
-  var MODE_DS = ['cuoc', 'hop', 'thang', 'ghe', 'boc', 'dang', 'quay', 'min', 'kb', 'lat', 'tieu', 'co', 'tau', 'keo', 'toc'];
+  var MODE_DS = ['phao', 'cuoc', 'hop', 'thang', 'ghe', 'boc', 'dang', 'quay', 'min', 'kb', 'lat', 'tieu', 'co', 'tau', 'keo', 'toc'];
   // Mau tung dang tren vong quay
   var MAU_LOAI = { nghechu: '#7a5cc2', hoinguoc: '#a8582b', doc: '#3f7fb5', nghia: '#2fa3a0', viet: '#6c7fd8', noi: '#4f9d69', nghe: '#9b6bc7', nguphap: '#d48a1f',
     dien: '#e0644f', xepcau: '#c77d3a', sualoi: '#b8432f', dichtv: '#2f8a57', dich: '#3d7f68', datcau: '#d4588f', hoidap: '#8e5a3c' };
@@ -2920,7 +2921,193 @@
     };
   })();
 
-  var GAME = { hop: HOP, thang: THANG, ghe: GHE, boc: BOC, dang: DANG, quay: QUAY, min: MIN, kb: KHOBAU, lat: LAT, tieu: TIEU, co: CO, tau: TAU, keo: KEO, toc: TOC, cuoc: CUOC };
+  // 16. Phao hoa giao thua (2026-12-27, co giao: 'thiet ke theme tro moi'): bau troi dem tren mai pho co, 10 qua phao xep duoi dat.
+  // Dung: phao bay len no hoa (de: hoa vang nho · vua: hoa do-vang · kho: hoa lon 2 lop + chu 福), dung lien >= 3 cau: no them 1 qua.
+  // ½: phao toe tia nho · sai / het gio: phao xit khoi. Dung >= 7/10: man ket qua bat dau mua phao hoa 新年快乐.
+  // Toa do hat luu theo ti le 0..1 nen ve lai khung (doi cau) van giu nguyen hoa dang no; giam chuyen dong: hoa dung yen.
+  var PHAO_MAU = [['#ffd23f', '#fff3b0'], ['#ff5d73', '#ffd23f'], ['#7ad7ff', '#ffffff'], ['#c79bff', '#ffd1f0'], ['#5ee08a', '#e9ffb0'], ['#ff9f43', '#fff3b0']];
+  var phaoFx = { ten: [], hat: [], chu: [], hoa: [], raf: 0, sao: null, kq: 0, kqLan: 0 };
+  function phaoSao() {
+    if (phaoFx.sao) return phaoFx.sao;
+    var s = [];
+    for (var i = 0; i < 70; i++) s.push({ x: ((i * 7919) % 1000) / 1000, y: ((i * 104729) % 620) / 1000, r: 0.6 + (i % 3) * 0.45, p: i * 0.7 });
+    return (phaoFx.sao = s);
+  }
+  function phaoBan(x, kho, tre, doi) { // phong 1 qua tu vi tri x (0..1)
+    var m = PHAO_MAU[(Math.random() * PHAO_MAU.length) | 0];
+    if (kho === 1) m = PHAO_MAU[0]; else if (kho === 2 && Math.random() < 0.6) m = PHAO_MAU[1];
+    phaoFx.ten.push({ x: x, y: 0.97, vx: (0.5 - x) * 0.0016 + (Math.random() - 0.5) * 0.001, vy: -(0.0165 + kho * 0.0012 + Math.random() * 0.002),
+      dinh: 0.3 + Math.random() * 0.16 + (3 - kho) * 0.05, kho: kho, m: m, tre: tre || 0, doi: !!doi });
+    sau(tre || 0, function () { tone(420, 0.7, 'sine', 0.05, 0, 1700); });
+  }
+  function phaoNo(t) {
+    var n = t.kho === 3 ? 90 : t.kho === 2 ? 64 : 40, toc = t.kho === 3 ? 0.0105 : t.kho === 2 ? 0.0085 : 0.0065, i, a;
+    if (giamChuyenDong()) { phaoFx.hoa.push({ x: t.x, y: t.y, r: toc * 9, m: t.m, kho: t.kho }); if (phaoFx.hoa.length > 5) phaoFx.hoa.shift(); return; }
+    for (i = 0; i < n; i++) {
+      a = (i / n) * Math.PI * 2 + Math.random() * 0.08;
+      var v = toc * (0.45 + Math.random() * 0.6);
+      phaoFx.hat.push({ x: t.x, y: t.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, song: 1, giam: 0.0055 + Math.random() * 0.004, c: i % 3 ? t.m[0] : t.m[1], r: t.kho === 1 ? 1.6 : 2.1, nhay: t.kho === 3 && i % 4 === 0 });
+    }
+    if (t.kho === 3) { // lop trong
+      for (i = 0; i < 36; i++) {
+        a = (i / 36) * Math.PI * 2;
+        phaoFx.hat.push({ x: t.x, y: t.y, vx: Math.cos(a) * toc * 0.45, vy: Math.sin(a) * toc * 0.45, song: 1, giam: 0.008, c: '#ffffff', r: 1.8, nhay: true });
+      }
+      phaoFx.chu.push({ x: t.x, y: t.y, song: 1, c: t.m[0] });
+    }
+    noise(0.5, t.kho === 3 ? 0.4 : 0.28, 0, 260);
+    for (i = 0; i < (t.kho === 3 ? 6 : 3); i++) noise(0.05, 0.06, 0.35 + i * 0.09 + Math.random() * 0.05, 3500);
+  }
+  function phaoXit(x) { // phao xit: vai cum khoi xam
+    for (var i = 0; i < 12; i++) phaoFx.hat.push({ x: x + (Math.random() - 0.5) * 0.02, y: 0.9, vx: (Math.random() - 0.5) * 0.0012, vy: -0.0015 - Math.random() * 0.0015, song: 1, giam: 0.012, c: '#8b8aa3', r: 3 + Math.random() * 3, khoi: true });
+    noise(0.6, 0.12, 0, 500);
+  }
+  function phaoTia(x) { // ½: toe vai tia nho sat dat
+    for (var i = 0; i < 18; i++) { var a = -Math.PI / 2 + (Math.random() - 0.5) * 1.6, v = 0.004 + Math.random() * 0.004; phaoFx.hat.push({ x: x, y: 0.88, vx: Math.cos(a) * v, vy: Math.sin(a) * v, song: 1, giam: 0.02, c: '#ffd23f', r: 1.6 }); }
+    noise(0.25, 0.1, 0, 2400);
+  }
+  function phaoNen(c, w, h, t) { // troi, sao, mai pho, den long
+    var gr = c.createLinearGradient(0, 0, 0, h);
+    gr.addColorStop(0, '#0b0f2e'); gr.addColorStop(0.65, '#1c1846'); gr.addColorStop(1, '#3a1d3f');
+    c.fillStyle = gr; c.fillRect(0, 0, w, h);
+    phaoSao().forEach(function (s) {
+      c.globalAlpha = 0.35 + 0.35 * Math.sin(t / 700 + s.p);
+      c.fillStyle = '#fff6d6'; c.beginPath(); c.arc(s.x * w, s.y * h, s.r, 0, 7); c.fill();
+    });
+    c.globalAlpha = 1;
+    // mai pho: 5 day nha mai cong
+    c.fillStyle = '#120a24';
+    var day = [[0, 0.16, 0.8], [0.15, 0.36, 0.74], [0.34, 0.6, 0.7], [0.58, 0.8, 0.76], [0.78, 1, 0.79]];
+    day.forEach(function (d) {
+      var x0 = d[0] * w, x1 = d[1] * w, y = d[2] * h, cao = h * 0.05;
+      c.beginPath(); c.moveTo(x0 - 8, y + cao * 0.3);
+      c.quadraticCurveTo(x0 + (x1 - x0) * 0.12, y - cao * 0.1, x0 + (x1 - x0) * 0.18, y - cao);
+      c.lineTo(x1 - (x1 - x0) * 0.18, y - cao);
+      c.quadraticCurveTo(x1 - (x1 - x0) * 0.12, y - cao * 0.1, x1 + 8, y + cao * 0.3);
+      c.lineTo(x1, h); c.lineTo(x0, h); c.closePath(); c.fill();
+    });
+    // den long do lap lanh
+    for (var i = 0; i < 9; i++) {
+      var lx = (0.06 + i * 0.111) * w, ly = (0.84 + (i % 2) * 0.03) * h, rr = Math.max(4, h * 0.022);
+      c.globalAlpha = 0.25; c.fillStyle = '#ff6b4a'; c.beginPath(); c.arc(lx, ly, rr * 2.4, 0, 7); c.fill();
+      c.globalAlpha = 1; c.fillStyle = '#e63946'; c.beginPath(); c.ellipse(lx, ly, rr, rr * 0.8, 0, 0, 7); c.fill();
+      c.fillStyle = '#ffd23f'; c.fillRect(lx - rr * 0.35, ly - rr * 1.05, rr * 0.7, rr * 0.3); c.fillRect(lx - 1, ly + rr * 0.8, 2, rr * 0.6);
+    }
+  }
+  function phaoBe(c, w, h, g) { // 10 qua phao xep duoi dat
+    if (!g) return;
+    for (var i = 0; i < g.n; i++) {
+      var k = g.kq[i], x = ((i + 0.5) / g.n) * w, y = h * 0.965, cao = Math.max(14, h * 0.085), rong = Math.max(6, cao * 0.32);
+      if (k != null && k >= 1) { c.fillStyle = 'rgba(255,210,63,.35)'; c.fillRect(x - rong * 0.7, y - 3, rong * 1.4, 3); continue; }
+      var dang = k == null && i === g.i;
+      var nay = dang && !giamChuyenDong() ? Math.sin(Date.now() / 160) * 2.5 : 0;
+      c.save(); c.translate(x, y - cao + nay);
+      if (dang) { c.shadowColor = '#ffd23f'; c.shadowBlur = 18; }
+      c.fillStyle = k != null ? (k > 0 ? '#a08a3a' : '#55506b') : '#e63946';
+      c.fillRect(-rong / 2, 0, rong, cao);
+      c.fillStyle = k != null ? '#77708f' : '#ffd23f';
+      c.beginPath(); c.moveTo(-rong / 2 - 2, 0); c.lineTo(0, -rong * 1.1); c.lineTo(rong / 2 + 2, 0); c.closePath(); c.fill();
+      c.shadowBlur = 0;
+      if (k == null) { c.fillStyle = '#ffd23f'; c.fillRect(-rong / 2, cao * 0.45, rong, cao * 0.12); }
+      c.restore();
+    }
+  }
+  function phaoKhung() {
+    phaoFx.raf = 0;
+    if (!root || root.hidden) return;
+    var cv = root.querySelector('.kt-phao-kq') || (S.cur && S.cur.mode === 'phao' && S.pha === 'choi' ? man.querySelector('.kt-phao-cv') : null);
+    if (!cv) { phaoFx.hat = []; phaoFx.ten = []; phaoFx.chu = []; return; }
+    var dpr = Math.min(2, window.devicePixelRatio || 1), w = cv.clientWidth, h = cv.clientHeight;
+    if (!w || !h) { phaoFx.raf = requestAnimationFrame(phaoKhung); return; }
+    if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    var c = cv.getContext('2d'), t = Date.now(), kq = cv.classList.contains('kt-phao-kq');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    phaoNen(c, w, h, t);
+    if (!kq) phaoBe(c, w, h, S.cur && S.cur.g);
+    // man ket qua: mua phao hoa trong ~7 giay
+    if (kq && phaoFx.kq > t && t - phaoFx.kqLan > 380) { phaoFx.kqLan = t; phaoBan(0.15 + Math.random() * 0.7, 1 + ((Math.random() * 3) | 0)); }
+    c.globalCompositeOperation = 'lighter';
+    phaoFx.ten = phaoFx.ten.filter(function (r) {
+      if (r.tre > 0) { r.tre -= 16; return true; }
+      r.x += r.vx; r.y += r.vy; r.vy += 0.00028;
+      c.fillStyle = '#fff3b0'; c.beginPath(); c.arc(r.x * w, r.y * h, 2.4, 0, 7); c.fill();
+      for (var j = 1; j < 6; j++) { c.globalAlpha = 0.5 - j * 0.08; c.beginPath(); c.arc((r.x - r.vx * j * 1.5) * w, (r.y - r.vy * j * 1.5) * h, 1.8, 0, 7); c.fill(); }
+      c.globalAlpha = 1;
+      if (r.y <= r.dinh || r.vy >= 0) { phaoNo(r); return false; }
+      return true;
+    });
+    phaoFx.hat = phaoFx.hat.filter(function (p) {
+      p.x += p.vx; p.y += p.vy; p.vx *= 0.965; p.vy = p.vy * 0.965 + (p.khoi ? -0.00002 : 0.00006);
+      p.song -= p.giam;
+      if (p.song <= 0) return false;
+      c.globalAlpha = p.khoi ? p.song * 0.45 : p.nhay ? (Math.sin(t / 40 + p.x * 90) > 0 ? p.song : p.song * 0.3) : p.song;
+      if (p.khoi) { c.fillStyle = p.c; c.beginPath(); c.arc(p.x * w, p.y * h, p.r * (2 - p.song), 0, 7); c.fill(); }
+      else { // vet sang keo duoi cho tia phao mem nhu that
+        c.strokeStyle = p.c; c.lineWidth = p.r * 1.3; c.lineCap = 'round';
+        c.beginPath(); c.moveTo((p.x - p.vx * 4) * w, (p.y - p.vy * 4) * h); c.lineTo(p.x * w, p.y * h); c.stroke();
+      }
+      return true;
+    });
+    phaoFx.hoa.forEach(function (f) { // giam chuyen dong: hoa dung yen
+      for (var i = 0; i < 24; i++) { var a = i / 24 * Math.PI * 2; c.fillStyle = i % 2 ? f.m[1] : f.m[0]; c.beginPath(); c.arc(f.x * w + Math.cos(a) * f.r * w * 0.5, f.y * h + Math.sin(a) * f.r * w * 0.5, 2, 0, 7); c.fill(); }
+    });
+    c.globalCompositeOperation = 'source-over';
+    phaoFx.chu = phaoFx.chu.filter(function (ch) {
+      ch.song -= 0.006;
+      if (ch.song <= 0) return false;
+      c.globalAlpha = Math.min(1, ch.song * 1.6);
+      c.font = '900 ' + Math.round(h * 0.2) + 'px "Noto Serif SC", serif';
+      c.textAlign = 'center'; c.textBaseline = 'middle'; c.shadowColor = ch.c; c.shadowBlur = 20;
+      c.fillStyle = '#fff3b0'; c.fillText('福', ch.x * w, ch.y * h);
+      c.shadowBlur = 0;
+      return true;
+    });
+    c.globalAlpha = 1;
+    if (kq && t < phaoFx.kq + 2500) {
+      c.font = '900 ' + Math.round(Math.min(h * 0.2, w * 0.09)) + 'px "Noto Serif SC", serif';
+      c.textAlign = 'center'; c.textBaseline = 'middle'; c.shadowColor = '#ff5d73'; c.shadowBlur = 24;
+      c.fillStyle = '#ffd23f'; c.fillText('新年快乐', w / 2, h * 0.42); c.shadowBlur = 0;
+    }
+    phaoFx.raf = requestAnimationFrame(phaoKhung);
+  }
+  function phaoChay() { if (!phaoFx.raf) phaoFx.raf = requestAnimationFrame(phaoKhung); }
+  var PHAO = taoChuoi({
+    id: 'phao', coNua: true,
+    sauCham: function (g, v) {
+      var x = (g.i + 0.5) / g.n, kho = g.q.kho || 1;
+      g.hoa = g.hoa || 0;
+      if (v >= 1) {
+        g.hoa++; phaoBan(x, kho);
+        if (g.lien >= 3) { g.hoa++; phaoBan(Math.min(0.92, Math.max(0.08, x + (x < 0.5 ? 0.18 : -0.18))), Math.min(3, kho + 1), 350, true); }
+      } else if (v > 0) phaoTia(x);
+      else sau(120, function () { phaoXit(x); });
+      phaoChay();
+    },
+    canh: function (g) {
+      var hoa = g.hoa || 0;
+      return '<div class="kt-phao"><canvas class="kt-phao-cv" aria-hidden="true"></canvas>' +
+        '<p class="kt-phao-tt"><span>🎆 Đã bắn <b>' + hoa + '</b> quả pháo hoa</span>' +
+        (g.lien >= 3 ? '<span class="kt-phao-lua">🔥 ' + g.lien + ' câu đúng liền · nổ đôi!</span>' : g.lien === 2 ? '<span class="kt-phao-lua is-nho">Đúng thêm 1 câu là nổ đôi!</span>' : '') +
+        '</p></div>';
+    },
+    tt: function (g) { return 'Quả pháo <b>' + Math.min(g.i + 1, g.n) + '</b>/' + g.n + ' · 🎆 <b>' + (g.hoa || 0) + '</b>'; },
+    ketDong: function (g, t) {
+      var mua = soDiem(t) >= 7;
+      phaoFx.ten = []; phaoFx.hat = []; phaoFx.chu = []; phaoFx.hoa = [];
+      phaoFx.kq = mua ? Date.now() + 7000 : 0;
+      if (mua) setTimeout(phaoChay, 60);
+      return (mua ? '<canvas class="kt-phao-kq" aria-hidden="true"></canvas>' : '') +
+        '🎆 Bắn được ' + (g.hoa || 0) + ' quả pháo hoa · đúng ' + soDiem(t) + '/' + g.n + ' câu · đúng liền dài nhất ' + g.lienMax +
+        (mua ? '<br><b class="kt-phao-chuc">新年快乐！Cả lớp vỗ tay chúc mừng bạn nào!</b>' : '<br><small>Đúng từ 7 câu trở lên là cả bầu trời bắn pháo hoa mừng năm mới.</small>');
+    }
+  });
+  (function () {
+    var veGoc = PHAO.ve, batGoc = PHAO.bat;
+    PHAO.bat = function () { phaoFx.ten = []; phaoFx.hat = []; phaoFx.chu = []; phaoFx.hoa = []; phaoFx.kq = 0; batGoc.call(PHAO); };
+    PHAO.ve = function (moi) { veGoc.call(PHAO, moi); phaoChay(); };
+  })();
+
+  var GAME = { phao: PHAO, hop: HOP, thang: THANG, ghe: GHE, boc: BOC, dang: DANG, quay: QUAY, min: MIN, kb: KHOBAU, lat: LAT, tieu: TIEU, co: CO, tau: TAU, keo: KEO, toc: TOC, cuoc: CUOC };
 
   function coMode(m) {
     if (!S.P || !S.loai.length) return false;
@@ -2929,7 +3116,7 @@
     if (m === 'quay' || m === 'min') return loaiCo(S.P).length > 0;
     if (m === 'kb') return S.P.vocab.length > 0 || S.P.sorts.length > 0;
     if (m === 'lat') return S.P.vocab.length >= 4;
-    if (m === 'tieu' || m === 'co' || m === 'tau' || m === 'keo' || m === 'toc' || m === 'cuoc') return loaiCo(S.P).length > 0;
+    if (m === 'tieu' || m === 'co' || m === 'tau' || m === 'keo' || m === 'toc' || m === 'cuoc' || m === 'phao') return loaiCo(S.P).length > 0;
     return true;
   }
   function modeDau() { for (var i = 0; i < MODE_DS.length; i++) if (coMode(MODE_DS[i])) return MODE_DS[i]; return 'hop'; }
@@ -2961,7 +3148,7 @@
      11 tro hoi tung cau (tru Ghe nong, Lat the, Nhanh tay, Dat cuoc da co dong ho rieng). Cau hien ra la chay;
      cau vua ×1,5 thoi gian, cau kho ×2; xem dap an / chon dap an / cham thi dung; het gio -> cham 0 (sai).
      Tam dung khi mo bang phu (lop/panel) hoac tab bi an. Dung g.q chung cua moi tro nen khong sua tung tro. */
-  var PX_MODE = { hop: 1, thang: 1, boc: 1, dang: 1, quay: 1, min: 1, kb: 1, tieu: 1, co: 1, tau: 1, keo: 1 };
+  var PX_MODE = { phao: 1, hop: 1, thang: 1, boc: 1, dang: 1, quay: 1, min: 1, kb: 1, tieu: 1, co: 1, tau: 1, keo: 1 };
   var PX_DS = [0, 8, 10, 15];
   var px = { q: null, han: 0, tong: 0, luc: 0, het: false, bip: 0 };
   function pxAn() { var el = root && $('#ktPx'); if (el && !el.hidden) el.hidden = true; }
@@ -3037,6 +3224,7 @@
     if (m === 'co') return '<p class="kt-cai-mo">' + moi + 'Đường ziczac 21 ô, câu khó dần về đích. Mỗi lượt gieo xúc xắc 1–3, trả lời câu của ô định tới: đúng thì đi, sai đứng yên. 2 ô ⭐ — đúng được đi thêm 1 ô. Về đích sớm thì các lượt còn lại là ⭐ câu thưởng. Mỗi câu đúng 1 điểm.</p>';
     var chuoiMo = '<p class="kt-cai-mo">' + moi + 'Câu trộn đủ các dạng của bài, dễ trước khó sau; trong một lượt không hỏi lại cùng một từ / câu. Mỗi câu đúng 1 điểm.';
     if (m === 'tau') return chuoiMo + ' Mỗi câu đúng chất hàng lên 1 toa (🍬 câu dễ · 🍀 vừa · 🌶️ khó), ½ gần đúng được nửa điểm.</p>';
+    if (m === 'phao') return chuoiMo + ' Bầu trời đêm giao thừa, 10 quả pháo xếp dưới phố. Đúng: pháo bay lên nở hoa (🍬 câu dễ hoa vàng nhỏ · 🍀 vừa hoa đỏ vàng · 🌶️ khó hoa to có chữ 福) · đúng liền 3 câu trở lên: nổ thêm 1 quả · ½: pháo toé tia, được nửa điểm · sai / hết giờ: pháo xịt khói. Đúng từ 7 câu: màn kết quả bắn pháo hoa 新年快乐.</p>';
     if (m === 'keo') return chuoiMo + ' Đúng: em kéo dây 1 nấc về phía mình · sai: Rồng con kéo lại 1 nấc · ½: đứng yên. Hết câu bên nào dẫn thì thắng.</p>';
     if (m === 'cuoc') return nhomNut('Thời gian mỗi câu', 'cuocGiay', [8, 10, 15, 20], S.cuocGiay, ' giây') +
       '<p class="kt-cai-mo">' + moi + 'Mở màn đếm 3-2-1 có trống. Em có sẵn ' + CUOC_VON + ' sao. Trước mỗi câu chỉ thấy <b>dạng câu + độ khó</b>, em tự cược 1–3 sao rồi câu mới hiện kèm đồng hồ. Đúng: được cộng số sao đã cược (trả lời trong nửa đầu thời gian: ⚡ thêm 1 sao) · sai hoặc hết giờ: mất số sao đã cược · ½: giữ nguyên. Điểm miệng tính theo số câu đúng; số sao để thi đua và để cô thấy em có biết sức mình không.</p>';
@@ -3574,7 +3762,7 @@
       else if (m === 'lat') t = 'Bấm 2 thẻ theo số em nói · máy tự chấm';
       else if (m === 'tieu') t = g.dang < 0 ? '1 vòng ngoài · 2 vòng giữa · 3 hồng tâm' : 'Enter xem đáp án · → trúng · ← trượt · A–D chọn đáp án · S đọc to';
       else if (m === 'co') t = !g.dang ? 'Space gieo xúc xắc' : 'Enter xem đáp án · → đúng (đi) · ← sai (đứng yên) · A–D chọn đáp án · S đọc to';
-      else if (m === 'tau' || m === 'keo') t = 'Enter xem đáp án · → đúng · ↓ gần đúng · ← sai · A–D chọn đáp án · S đọc to';
+      else if (m === 'tau' || m === 'keo' || m === 'phao') t = 'Enter xem đáp án · → đúng · ↓ gần đúng · ← sai · A–D chọn đáp án · S đọc to';
       else if (m === 'cuoc') t = !g.cuoc ? '1 · 2 · 3 đặt cược số sao' : '→ đúng · ↓ gần đúng · ← sai · Enter xem đáp án (dừng đồng hồ) · A–D chọn đáp án · S đọc to';
       else if (m === 'toc') t = '→ đúng · ← sai · Enter xem đáp án (dừng đồng hồ) · A–D chọn đáp án · S đọc to';
       else if (m === 'kb') t = g.doan ? 'Enter xem từ khoá · → giải đúng · ← chưa đúng' : 'Enter xem đáp án · → đúng · ← sai · A–D chọn đáp án · S đọc to';

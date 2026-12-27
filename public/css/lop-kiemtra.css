@@ -1441,3 +1441,37 @@ button.kt-min-o[disabled] { cursor: default; opacity: .7; }
 .kt-cuoc-kq { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-bottom: 6px; }
 .kt-cuoc-kq-so { display: inline-block; padding: 4px 18px; border-radius: 999px; background: linear-gradient(180deg, #fff3c4, #ffd76a); border: 3px solid #2b1d3a; box-shadow: 0 4px 0 #2b1d3a; font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 900; color: #c0392b; }
 .kt-cuoc-kq small { font-size: 1.15rem; font-weight: 800; color: #148a4a; }
+
+/* ===== 16. Pháo hoa giao thừa — trời đêm Tết trên mái phố cổ (2026-12-27) ===== */
+.kt-choi-phao {
+  background:
+    radial-gradient(ellipse 50% 40% at 50% 0%, rgba(255, 93, 115, .18), transparent 70%),
+    linear-gradient(180deg, #0b0f2e 0%, #1c1846 60%, #3a1d3f 100%);
+  color: #fff7e6;
+}
+.kt-choi-phao .kt-strip { background: rgba(10, 6, 30, .5); border-color: rgba(255, 220, 170, .18); }
+.kt-choi-phao .kt-strip-ten { color: #ffd23f; }
+.kt-choi-phao .kt-strip-mode { background: rgba(255, 93, 115, .18); color: #ffe1e6; border-color: rgba(255, 93, 115, .4); }
+.kt-choi-phao .kt-strip-tt { color: #e5dcff; font-size: 1.15rem; }
+.kt-choi-phao .kt-strip-tt b { color: #fff; }
+.kt-choi-phao .kt-btn3 { background: rgba(255, 255, 255, .1); color: #fff7e6; border-color: rgba(255, 255, 255, .25); }
+.kt-choi-phao .kt-chuoi { gap: 10px; }
+.kt-phao { position: relative; width: min(1100px, 100%); }
+.kt-phao-cv {
+  display: block; width: 100%; height: clamp(120px, 24vh, 230px); border-radius: 20px;
+  border: 3px solid rgba(255, 220, 170, .28); box-shadow: 0 0 0 3px rgba(10, 6, 30, .5), 0 10px 30px rgba(0, 0, 0, .35); background: #0b0f2e;
+}
+.kt-phao-tt {
+  position: absolute; left: 14px; top: 10px; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-weight: 800; font-size: clamp(1.05rem, min(2vw, 2.8vh), 1.45rem); pointer-events: none;
+}
+.kt-phao-tt > span:first-child { padding: 4px 14px; border-radius: 999px; background: rgba(10, 6, 30, .55); border: 2px solid rgba(255, 210, 63, .45); color: #fff3b0; }
+.kt-phao-tt b { color: #ffd23f; font-size: 1.2em; }
+.kt-phao-lua { padding: 4px 12px; border-radius: 999px; background: #ff5d73; color: #fff; border: 2px solid #2b1d3a; animation: kt-cuoc-nhay .6s cubic-bezier(.2, .9, .3, 1.5); }
+.kt-phao-lua.is-nho { background: rgba(255, 210, 63, .9); color: #2b1d3a; animation: none; }
+.kt-phao-kq {
+  display: block; width: 100%; height: clamp(110px, 19vh, 200px); border-radius: 18px; margin: 0 0 8px;
+  border: 3px solid #2b1d3a; box-shadow: 0 5px 0 rgba(43, 29, 58, .3);
+}
+.kt-phao-chuc { display: inline-block; margin-top: 4px; font-size: clamp(1.1rem, 2vw, 1.45rem); color: #c0392b; font-family: "Noto Serif SC", "Be Vietnam Pro", serif; }
+@media (prefers-reduced-motion: reduce) { .kt-phao-lua { animation: none; } }

@@ -14,7 +14,12 @@
   var T = window.TroNha, CC = window.BoThuCongCu;
   if (!T || !CC) return;
 
-  var KEY = 'vuonchu', SO_CHU = 10, TOI_THIEU = 3, TIM = 3, GIAY = 25, SO_MANH = 5;
+  var KEY = 'vuonchu', SO_CHU = 10, TOI_THIEU = 3, TIM = 3, GIAY = 25;
+  /* Muc do chung (T.muc, 2026-12-27): so manh trong khay Dễ 4 · Vừa 5 · Khó 6; tim T.timMuc(3) = 4 / 3 / 2;
+     gio moi chu T.gio(25) ngan dan theo muc va theo bac (cang choi cang nhanh).
+     Chu vang 🌼: moi van 1 chu (khong phai chu dau) — ghep dung ngay lan dau duoc gap doi diem va them 1 tim. */
+  var SO_MANH = { de: 4, vua: 5, kho: 6 };
+  function soManh() { return SO_MANH[T.muc().id] || 5; }
 
   function chuOf(s) { return Array.from ? Array.from(String(s || '')) : String(s || '').split(''); }
   function anChu(s, c) { return String(s || '').split(c).join('＿'); }
@@ -50,7 +55,8 @@
           ic: '<span class="vc-moi-vd" aria-hidden="true"><b>艹</b><i>+</i><b class="vc-moi-trong">?</b><i>→</i><b class="vc-moi-kq">花</b></span>',
           ten: 'Vườn ghép chữ 拼字园',
           luat: 'Mỗi chữ Hán còn thiếu <b>một mảnh</b> (ô nét đứt). Đọc nghĩa, rồi <b>kéo</b> mảnh đúng vào ô trống — hoặc <b>bấm</b> mảnh đó. ' +
-            'Em có <b>3 tim</b>: chọn sai hoặc hết giờ mất 1 tim. Ghép nhanh được thêm điểm.' +
+            'Em có <b>tim</b> (Dễ 4 · Vừa 3 · Khó 2): chọn sai hoặc hết giờ mất 1 tim. Ghép nhanh được thêm điểm. ' +
+            'Khay có Dễ 4 · Vừa 5 · Khó 6 mảnh. Gặp <b>🌼 chữ vàng</b>: ghép đúng ngay lần đầu được <b>gấp đôi điểm</b> và thêm 1 tim!' +
             '<span class="vc-dem">Màn này có <b>' + Math.min(SO_CHU, dsChu.length) + '</b> chữ.</span>',
           nut: 'Vào vườn ▶'
         }, batDau);
@@ -65,8 +71,11 @@
 
       function batDau() {
         huy();
-        st = { bo: T.tron(dsChu.slice()).slice(0, SO_CHU), i: -1, diem: 0, dung: 0, chuoi: 0, dai: 0, tim: TIM, sai: [] };
-        sk.diem(0); sk.tim(TIM, TIM);
+        var toiDa = T.timMuc(TIM), bo = T.tron(dsChu.slice()).slice(0, SO_CHU);
+        // chu vang: 1 chu ngau nhien tu chu thu 2 tro di (van it hon 3 chu thi khong co)
+        var vang = bo.length >= 3 ? 1 + Math.floor(Math.random() * (bo.length - 1)) : -1;
+        st = { bo: bo, i: -1, diem: 0, dung: 0, chuoi: 0, dai: 0, tim: toiDa, toiDa: toiDa, vang: vang, sai: [] };
+        sk.diem(0); sk.tim(toiDa, toiDa);
         chuMoi();
       }
 
@@ -78,22 +87,23 @@
         if (st.i >= st.bo.length) { ketThuc(true); return; }
         var x = st.bo[st.i], n = x.d.manh.length;
         var an = Math.floor(Math.random() * n);                       // manh bi an
-        var nhieu = CC.manhNhieu(x, dsChu, SO_MANH - 1);
+        var nhieu = CC.manhNhieu(x, dsChu, soManh() - 1);
         var manh = T.tron([x.d.manh[an]].concat(nhieu));
         var tu = x.tu.filter(function (v) { return v.zh === x.c; })[0] || x.tu[0];
         var nghia = x.mean || (tu && tu.zh === x.c ? tu.vn : '');
         var tuDai = x.tu.filter(function (v) { return chuOf(v.zh).length >= 2; })[0];
-        st.v = { x: x, an: an, dung: x.d.manh[an], sai: 0, xong: false, tu: tuDai || tu };
+        var vang = st.i === st.vang;
+        st.v = { x: x, an: an, dung: x.d.manh[an], sai: 0, xong: false, tu: tuDai || tu, vang: vang };
 
         sk.deBai('<span class="vc-tren">🌸 Chữ <b>' + (st.i + 1) + '</b>/' + st.bo.length +
           (st.chuoi >= 2 ? ' · <span class="vc-chuoi">🔥 ' + st.chuoi + '</span>' : '') + '</span>');
         sk.duoi.innerHTML = '';
         sk.san.innerHTML = '';
 
-        var canh = T.tao('div', 'vc-canh');
-        var cuon = T.tao('div', 'vc-cuon', '<span>Kéo mảnh đúng vào chỗ trống!</span>');
+        var canh = T.tao('div', 'vc-canh' + (vang ? ' vc-co-vang' : ''));
+        var cuon = T.tao('div', 'vc-cuon', vang ? '<span>🌼 Chữ vàng! Ghép đúng ngay: gấp đôi điểm + 1 tim</span>' : '<span>Kéo mảnh đúng vào chỗ trống!</span>');
         var ban = T.tao('div', 'vc-ban');
-        var the = T.tao('div', 'vc-the');
+        var the = T.tao('div', 'vc-the' + (vang ? ' vc-the-vang' : ''));
         the.appendChild(T.tao('span', 'vc-so', (st.i + 1) + ' / ' + st.bo.length));
         var k = CC.veKhung(x.d.cay, false);
         var khung = T.tao('div', 'bt-khung vc-khung');
@@ -144,7 +154,7 @@
           chon(b);
         });
         khay.addEventListener('pointerdown', batKeo);
-        dh = T.demNguoc(GIAY, sk.gio, hetGio);
+        dh = T.demNguoc(T.gio(GIAY, 8), sk.gio, hetGio);
       }
 
       /* ---------------- keo tha (chuot + cam ung) ---------------- */
@@ -197,13 +207,13 @@
         b.classList.add('is-sai');
         v.o.classList.add('is-sai');
         hen(function () { v.o.classList.remove('is-sai'); }, 450);
-        T.keuSai(); T.rung(90);
+        T.keuSai(v.sai === 1 ? v.tu : null); T.rung(90); // lan sai dau: tu vao lich on (nho-tu.js)
         st.chuoi = 0;
         matTim('Chưa đúng!');
       }
       function matTim(loi) {
         st.tim--;
-        sk.tim(st.tim, TIM);
+        sk.tim(st.tim, st.toiDa);
         sk.bay(loi + ' −1 ❤', 'sai');
         if (st.v.sai === 1 && st.v.tu) st.sai.push(st.v.tu);
         if (st.tim <= 0) { st.v.xong = true; if (dh) { dh.dung(); dh = null; } lo(false); hen(function () { ketThuc(false); }, 1700); }
@@ -227,15 +237,19 @@
         if (dh) { dh.dung(); dh = null; }
         b.classList.add('is-dung');
         lo(true);
-        var them = 0;
+        var them = 0, timThem = false;
         if (!v.sai) {
           st.dung++; st.chuoi++; st.dai = Math.max(st.dai, st.chuoi);
           them = 10 + Math.ceil(con / 3) + (st.chuoi >= 3 ? 5 : 0);
-          T.keuDung();
+          if (v.vang) { // chu vang: gap doi diem + hoi 1 tim (khong qua toi da)
+            them *= 2;
+            if (st.tim < st.toiDa) { st.tim++; sk.tim(st.tim, st.toiDa); timThem = true; }
+          }
+          T.keuDung(false, v.tu);
         } else { them = 3; T.keuDung(true); }
         st.diem += them;
         sk.diem(st.diem);
-        sk.bay('+' + them + (st.chuoi >= 3 && !v.sai ? ' 🔥' : ''), 'vang');
+        sk.bay('+' + them + (v.vang && !v.sai ? ' 🌼' + (timThem ? ' +1 ❤' : '') : st.chuoi >= 3 && !v.sai ? ' 🔥' : ''), 'vang');
         hen(chuMoi, 1900);
       }
       function hetGio() {
@@ -244,7 +258,7 @@
         if (keo) thaKeo();
         st.chuoi = 0;
         st.v.sai++;
-        T.keuSai();
+        T.keuSai(st.v.sai === 1 ? st.v.tu : null);
         matTim('Hết giờ!');
         if (st.tim > 0) { lo(false); hen(chuMoi, 2300); }
       }

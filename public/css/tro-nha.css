@@ -208,3 +208,63 @@
 .tn-onn-lo i { font-style: normal; color: var(--fg-gray-700); }
 .tn-onn > .tn-nut { align-self: center; min-height: 44px; }
 .tn-de-hon { color: var(--fg-green-600, #2e7d32); font-weight: 800; }
+
+/* ===== Mức độ · combo · câu vàng · pháo giấy (tro-nha.js 2026-12-27) ===== */
+.tn-muc { display: inline-flex; gap: 6px; padding: 5px; border-radius: 999px; background: rgba(74, 42, 20, .08); }
+.tn-muc-o {
+  min-height: 44px; padding: 6px 16px; border: 2px solid transparent; border-radius: 999px; background: transparent;
+  font: inherit; font-weight: 800; font-size: .98rem; color: #6b4a33; cursor: pointer;
+}
+.tn-muc-o[aria-pressed="true"] { background: #fff; border-color: currentColor; box-shadow: 0 3px 0 rgba(74, 42, 20, .25); }
+.tn-muc-o.m-de[aria-pressed="true"] { color: #1f7a45; }
+.tn-muc-o.m-vua[aria-pressed="true"] { color: #b4541a; }
+.tn-muc-o.m-kho[aria-pressed="true"] { color: #c0262d; }
+.tn-muc-o:focus-visible { outline: 3px solid #3b82f6; outline-offset: 2px; }
+.tn-muc-ghi { margin: -4px 0 0; font-size: .88rem; color: #7a5b45; }
+
+.tn { position: relative; }
+.tn-combo {
+  position: absolute; left: 50%; top: 34%; z-index: 30; pointer-events: none; white-space: nowrap;
+  padding: 10px 22px; border-radius: 18px; background: linear-gradient(180deg, #ffb53d, #f0782a); color: #fff;
+  font-size: clamp(1.3rem, 5vw, 1.9rem); font-weight: 900; letter-spacing: .02em; text-shadow: 0 2px 0 rgba(120, 40, 0, .35);
+  box-shadow: 0 6px 0 #b4481a, 0 14px 30px rgba(120, 40, 0, .3);
+  transform: translate(-50%, -50%); animation: tnCombo 1.25s cubic-bezier(.2, 1.4, .4, 1) forwards;
+}
+.tn-combo.lon { background: linear-gradient(180deg, #ff5a5f, #c81d44); box-shadow: 0 6px 0 #8a1030, 0 14px 30px rgba(140, 16, 48, .35); font-size: clamp(1.5rem, 6vw, 2.2rem); }
+.tn-combo.tang { background: linear-gradient(180deg, #5aa9ff, #2f6fe0); box-shadow: 0 6px 0 #1f4fa8, 0 14px 30px rgba(31, 79, 168, .3); font-size: clamp(1.05rem, 4vw, 1.4rem); }
+.tn-combo.mat { background: #5b4a44; box-shadow: 0 5px 0 #2f2522; font-size: clamp(1rem, 4vw, 1.3rem); }
+.tn-combo.vang { background: linear-gradient(180deg, #ffe066, #f2b322); color: #5a3a00; text-shadow: none; box-shadow: 0 6px 0 #b67e00, 0 14px 30px rgba(180, 120, 0, .3); }
+@keyframes tnCombo {
+  0% { transform: translate(-50%, -50%) scale(.3); opacity: 0; }
+  18% { transform: translate(-50%, -50%) scale(1.12); opacity: 1; }
+  30% { transform: translate(-50%, -50%) scale(1); }
+  80% { transform: translate(-50%, -62%) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -80%) scale(.9); opacity: 0; }
+}
+/* combo từ 5: khung chơi phát sáng */
+.tn.tn-sot { border-radius: 22px; box-shadow: 0 0 0 3px #ffb53d, 0 0 26px 4px rgba(255, 140, 40, .55); animation: tnSot 1.2s ease-in-out infinite alternate; }
+@keyframes tnSot { to { box-shadow: 0 0 0 3px #ff6a3d, 0 0 34px 8px rgba(255, 90, 40, .6); } }
+
+/* câu vàng */
+.tn-vang-nhan {
+  align-self: center; margin: 0 auto 6px; padding: 4px 14px; border-radius: 999px; width: max-content; max-width: 100%;
+  background: linear-gradient(180deg, #fff3b0, #ffd84d); color: #6b4500; font-weight: 800; font-size: .9rem;
+  box-shadow: 0 2px 0 #c99a00; animation: tnVangNhay 1.4s ease-in-out infinite;
+}
+.tn-lua-vang .tn-o { box-shadow: 0 0 0 3px #ffd84d, 0 4px 0 rgba(0, 0, 0, .18); }
+@keyframes tnVangNhay { 50% { transform: scale(1.05); } }
+
+/* kết quả: mức độ + pháo giấy */
+.tn-kq-muc { font-weight: 800; font-size: .92rem; color: #7a5b45; }
+.tn-kq-muc.m-kho { color: #c0262d; }
+.tn-kq-muc.m-de { color: #1f7a45; }
+.tn-ketqua { position: relative; }
+.tn-phao { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 5; }
+.tn-phao i { position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px; animation: tnPhao 2s linear forwards; }
+@keyframes tnPhao { to { transform: translateY(560px) rotate(540deg); opacity: .2; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tn-combo { animation: none; opacity: 1; }
+  .tn.tn-sot, .tn-vang-nhan { animation: none; }
+  .tn-phao { display: none; }
+}

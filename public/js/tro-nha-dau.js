@@ -12,7 +12,6 @@
     void d.offsetWidth;
     d.classList.add(lop);
   }
-  function soVN(n) { return String(n).replace('.', ','); }
   // Anh sprite trong /images/game (khong keo tha duoc, doc man hinh bo qua)
   function hinh(ten, lop) {
     return '<img class="' + (lop || '') + '" src="/images/game/' + ten + '.svg" alt="" draggable="false">';
@@ -27,7 +26,10 @@
      Tra loi dung keo nut ve phia em, sai thi May keo. Ngoai ra May tu keo
      mot nac sau moi N giay (nhanh dan) nen phai tra loi nhanh.
      Moi van toi da 90 giay (2026-12-24: dung ~70% thi hai ben giang co mai khong xong):
-     het gio thi ben dang nhinh hon thang, nut day o giua thi hoa.        */
+     het gio thi ben dang nhinh hon thang, nut day o giua thi hoa.
+     2026-12-27: muc do lay tu khung chung (T.muc): May keo moi NHIP / T.heSo() ms
+     (Dễ ~5,6s · Vừa 4,5s · Khó ~3,5s, nhanh dan theo T.bac). Combo 5, 10, 15...:
+     "Cú kéo mạnh" keo 2 nac va May phai lay da lai (dem lai tu dau).      */
   T.dangKy({
     key: 'keoco',
     ten: 'Kéo co',
@@ -39,10 +41,10 @@
     mo: function (hop, o) {
       var NAC = 5, BUOC = 7; // moi nac = 7% chieu ngang san keo
       var GIAY_VAN = 90;     // het gio: ben nhinh hon thang, ngang nhau thi hoa
-      var MUC = [{ ten: 'Dễ', giay: 6 }, { ten: 'Vừa', giay: 4.5 }, { ten: 'Khó', giay: 3.2 }];
+      var NHIP = 4500;       // ms May tu keo o muc Vừa, bac 1 (chia cho T.heSo())
       var sk = T.khung(hop, this, { gio: true });
       var lay = T.boCau(o.vocab, 14);
-      var dang = true, chon = 1, henCau = null, henMay = null, henHet = null, henThanh = null, go = null, dongHo = null, st, el;
+      var dang = true, henCau = null, henMay = null, henHet = null, henThanh = null, go = null, dongHo = null, st, el;
 
       function dungHen() {
         clearTimeout(henCau); clearTimeout(henMay); clearTimeout(henHet); clearInterval(henThanh);
@@ -56,31 +58,17 @@
           ten: 'Kéo co',
           luat: 'Em 🧒 kéo co với Máy 🤖. Trả lời <b>đúng</b> thì nút dây dịch về phía em, <b>sai</b> thì về phía Máy. ' +
             'Máy cũng tự kéo sau mỗi vài giây — trả lời càng nhanh càng tốt! Kéo đủ <b>5 nấc</b> là thắng. ' +
-            'Hết <b>' + GIAY_VAN + ' giây</b> thì bên đang kéo nhỉnh hơn thắng.',
+            'Hết <b>' + GIAY_VAN + ' giây</b> thì bên đang kéo nhỉnh hơn thắng.<br>' +
+            '💪 Đúng liên tiếp <b>5 câu</b> được <b>Cú kéo mạnh</b> — kéo luôn 2 nấc! Mức Khó: Máy kéo nhanh hơn hẳn.',
           nut: 'Bắt đầu kéo ▶'
         }, moi);
-        var khung = sk.san.querySelector('.tn-moi');
-        if (!khung) return;
-        var hang = T.tao('div', 'tn-kc-muc');
-        hang.setAttribute('role', 'group');
-        hang.setAttribute('aria-label', 'Độ khó');
-        MUC.forEach(function (m, i) {
-          var b = T.tao('button', 'tn-nut tn-kc-muc-nut',
-            T.esc(m.ten) + '<small>Máy kéo mỗi ' + soVN(m.giay) + ' giây</small>');
-          b.type = 'button';
-          b.setAttribute('aria-pressed', i === chon ? 'true' : 'false');
-          b.addEventListener('click', function () {
-            chon = i;
-            Array.prototype.forEach.call(hang.children, function (x, k) { x.setAttribute('aria-pressed', k === chon ? 'true' : 'false'); });
-          });
-          hang.appendChild(b);
-        });
-        khung.insertBefore(hang, khung.lastChild);
       }
+      // Thoi gian May tu keo (ms): theo muc do + bac (T.heSo doc truc tiep), nhanh dan sau moi lan keo
+      function nhipMay() { return Math.round(NHIP * st.nhanh / T.heSo()); }
 
       function moi() {
         dungHen();
-        st = { vi: 0, diem: 0, dung: 0, tong: 0, chuoi: 0, dai: 0, sai: [], nhip: MUC[chon].giay * 1000, xong: false };
+        st = { vi: 0, diem: 0, dung: 0, tong: 0, chuoi: 0, dai: 0, sai: [], nhanh: 1, xong: false };
         sk.diem(0);
         veSan();
         dongHo = T.demNguoc(GIAY_VAN, sk.gio, hetGio);
@@ -97,7 +85,7 @@
             '" style="left:' + (50 + k * BUOC) + '%"></span>';
         }
         el.dau = T.tao('div', 'tn-kc-dau',
-          '<div class="tn-kc-nhan"><span class="tn-kc-nhan-em">' + hinh('tug-kid', 'tn-kc-nhan-ic') + ' Em</span><span class="tn-kc-muc-nho">' + T.esc(MUC[chon].ten) +
+          '<div class="tn-kc-nhan"><span class="tn-kc-nhan-em">' + hinh('tug-kid', 'tn-kc-nhan-ic') + ' Em</span><span class="tn-kc-muc-nho">' + T.esc(T.muc().ic + ' ' + T.muc().ten) +
             '</span><span class="tn-kc-nhan-may">Máy ' + hinh('tug-robot', 'tn-kc-nhan-ic') + '</span></div>' +
           '<div class="tn-kc-bai" role="img" aria-label="Sân kéo co">' + vach +
             '<div class="tn-kc-day"><span class="tn-kc-nut"></span></div>' +
@@ -137,7 +125,7 @@
         clearTimeout(henMay);
         if (!dang || st.xong) return;
         // em vua sai 2 cau lien (T.deHon): May keo cham lai 40% cho em kip go lai
-        var nhip = T.deHon() ? Math.round(st.nhip * 1.4) : st.nhip;
+        var nhip = T.deHon() ? Math.round(nhipMay() * 1.4) : nhipMay();
         chayThanh(nhip);
         henMay = setTimeout(function () {
           if (!dang || st.xong) return;
@@ -145,8 +133,8 @@
           T.rung(60);
           sk.bay('Máy kéo! 🤖', 'sai');
           keo(1);
-          // Max nhanh dan, nhung khong nhanh hon 60% nhip ban dau
-          st.nhip = Math.max(MUC[chon].giay * 600, st.nhip * 0.94);
+          // May nhanh dan, nhung khong nhanh hon 72% nhip cua muc (bac van lam nhanh them qua T.heSo)
+          st.nhanh = Math.max(0.72, st.nhanh * 0.94);
           henMayKeo();
         }, nhip);
       }
@@ -164,6 +152,7 @@
         var t0 = Date.now();
         sk.deBai(q.hoi);
         if (go) go();
+        el.hoi.innerHTML = ''; // bo nhan "Câu vàng" cua cau truoc
         go = T.oDapAn(el.hoi, q, function (dung) {
           if (!dang || st.xong) return;
           st.tong++;
@@ -171,10 +160,14 @@
             var giay = (Date.now() - t0) / 1000;
             st.dung++; st.chuoi++; st.dai = Math.max(st.dai, st.chuoi);
             var cong = 10 + Math.round(10 * Math.max(0, 1 - giay / 4)) + Math.min(5, st.chuoi - 1) * 2;
+            // Cu keo manh: combo 5, 10, 15... keo 2 nac, May bi hut hoi phai dem lai tu dau
+            var manh = T.combo() > 0 && T.combo() % 5 === 0;
+            if (manh) cong += 10;
             st.diem += cong;
             sk.diem(st.diem);
-            sk.bay('+' + cong + (st.chuoi >= 3 ? ' 🔥' + st.chuoi : ''));
-            keo(-1);
+            sk.bay(manh ? '💪 Cú kéo mạnh! +' + cong : '+' + cong + (st.chuoi >= 3 ? ' 🔥' + st.chuoi : ''), manh ? 'vang' : '');
+            keo(manh ? -2 : -1);
+            if (manh && !st.xong) { T.rung(40); henMayKeo(); }
           } else {
             st.chuoi = 0;
             themSai(st.sai, q.tu);
@@ -227,7 +220,10 @@
 
   /* ══════════════ DOAN TAU TRI THUC ══════════════
      45 giay. Moi cau dung gan them mot toa (ghi chu Han) sau dau tau,
-     cau sai rot toa cuoi. Diem = so toa x 10 + thuong nhanh/chuoi.    */
+     cau sai rot toa cuoi. Diem = so toa x 10 + thuong nhanh/chuoi.
+     2026-12-27: gio van = 45 x T.muc().gio (Dễ 59 · Vừa 45 · Khó 32 giay). Tau khong cho:
+     moi cau co gio rieng T.gio(8) (cau nghe 10, dien cau 12) — het gio tau chay qua ga = tinh sai.
+     Duong ray chay nhanh dan theo T.heSo(). 10 giay cuoi "Nước rút ×2": moi toa duoc gap doi diem. */
   T.dangKy({
     key: 'doantau',
     ten: 'Đoàn tàu tri thức',
@@ -237,21 +233,39 @@
     moTa: 'Trong 45 giây, mỗi câu đúng gắn thêm một toa vào đoàn tàu, câu sai làm rớt toa cuối — tàu càng dài càng nhiều điểm.',
     canToiThieu: 4,
     mo: function (hop, o) {
-      var GIAY = 45;
+      var GIAY = 45, RUT = 10; // RUT: may giay cuoi la nuoc rut x2
       var sk = T.khung(hop, this, { gio: true });
       var lay = T.boCau(o.vocab, 14);
-      var dang = true, hen = null, henRoi = null, dh = null, go = null, st, el;
+      var dang = true, hen = null, henRoi = null, henGa = null, dh = null, go = null, st, el;
 
       function dungHen() {
-        clearTimeout(hen); clearTimeout(henRoi);
+        clearTimeout(hen); clearTimeout(henRoi); clearInterval(henGa);
         if (dh) { dh.dung(); dh = null; }
         if (go) { go(); go = null; }
       }
       function tinhDiem() { return st.toa.length * 10 + st.thuong; }
+      // Thanh "tau sap chay" cua tung cau: cap nhat bang JS (giam chuyen dong tat transition)
+      function chayGa(ms, het) {
+        var t0 = Date.now();
+        clearInterval(henGa);
+        function ve() {
+          var pt = Math.min(1, (Date.now() - t0) / ms);
+          el.gaThanh.style.width = ((1 - pt) * 100).toFixed(1) + '%';
+          el.gaThanh.classList.toggle('gap', pt > 0.7);
+          if (pt >= 1) { clearInterval(henGa); het(); }
+        }
+        ve();
+        henGa = setInterval(ve, 100);
+      }
+      // Duong ray chay nhanh dan theo muc do + bac
+      function tocRay() {
+        if (el.duong) el.duong.style.animationDuration = (0.6 / T.heSo()).toFixed(2) + 's';
+      }
 
       function moi() {
         dungHen();
-        st = { toa: [], thuong: 0, dung: 0, tong: 0, chuoi: 0, dai: 0, sai: [], mau: 0, xong: false };
+        var giay = Math.round(GIAY * T.muc().gio);
+        st = { toa: [], thuong: 0, dung: 0, tong: 0, chuoi: 0, dai: 0, sai: [], mau: 0, xong: false, rut: false };
         sk.san.innerHTML = '';
         sk.duoi.innerHTML = '';
         el = {};
@@ -263,12 +277,26 @@
         el.dem = el.ray.querySelector('.tn-dt-dem b');
         el.toas = el.ray.querySelector('.tn-dt-toas');
         el.dauTau = el.ray.querySelector('.tn-dt-dau');
+        el.duong = el.ray.querySelector('.tn-dt-duong');
+        el.ga = T.tao('div', 'tn-dt-ga', '<span aria-hidden="true">🚉</span><i><b></b></i>');
+        el.gaThanh = el.ga.querySelector('b');
         el.hoi = T.tao('div', 'tn-dt-hoi');
         sk.san.appendChild(el.ray);
+        sk.san.appendChild(el.ga);
         sk.san.appendChild(el.hoi);
         sk.diem(0);
         ve(false);
-        dh = T.demNguoc(GIAY, sk.gio, het);
+        tocRay();
+        dh = T.demNguoc(giay, function (con) {
+          sk.gio(con);
+          // vao nuoc rut: 10 giay cuoi moi toa gap doi diem
+          if (!st.rut && con > 0 && con <= RUT && giay > RUT) {
+            st.rut = true;
+            el.ray.classList.add('rut');
+            T.keu(880, 0.12, 'triangle');
+            sk.bay('⚡ Nước rút ×2!', 'vang');
+          }
+        }, het);
         cau();
       }
       // Ve lai cac toa: chi hien nhung toa cuoi vua khung, phia truoc co nhan "+N"
@@ -299,24 +327,30 @@
         var t0 = Date.now();
         sk.deBai(q.hoi);
         if (go) go();
-        go = T.oDapAn(el.hoi, q, function (dung) {
-          if (!dang || st.xong) return;
+        el.hoi.innerHTML = ''; // bo nhan "Câu vàng" cua cau truoc
+        var daTra = false;
+        function traLoi(dung, quaGa) {
+          if (!dang || st.xong || daTra) return;
+          daTra = true;
+          clearInterval(henGa);
           st.tong++;
           if (dung) {
             var giay = (Date.now() - t0) / 1000;
             st.dung++; st.chuoi++; st.dai = Math.max(st.dai, st.chuoi);
             var thuong = (giay < 2 ? 5 : giay < 4 ? 2 : 0) + (st.chuoi >= 3 ? Math.min(10, (st.chuoi - 2) * 2) : 0);
+            if (st.rut) thuong += 10 + thuong; // nuoc rut: ca toa (10) lan thuong deu gap doi
             st.thuong += thuong;
             st.toa.push({ tu: q.tu, m: st.mau++ % 4 });
             ve(true);
             nhun(el.dauTau, 'hu');
-            sk.bay('+' + (10 + thuong) + (st.chuoi >= 3 ? ' 🔥' + st.chuoi : ''));
+            sk.bay('+' + (10 + thuong) + (st.rut ? ' ⚡×2' : st.chuoi >= 3 ? ' 🔥' + st.chuoi : ''), st.rut ? 'vang' : '');
           } else {
             st.chuoi = 0;
             themSai(st.sai, q.tu);
+            if (quaGa) sk.bay('Tàu chạy qua ga! 🚂', 'sai');
             if (st.toa.length) {
               st.toa.pop();
-              sk.bay('Rớt 1 toa!', 'sai');
+              if (!quaGa) sk.bay('Rớt 1 toa!', 'sai');
               var cuoi = el.toas.lastChild;
               if (cuoi && !T.itChuyenDong && cuoi.classList.contains('tn-dt-toa')) {
                 cuoi.classList.add('roi');
@@ -325,13 +359,23 @@
             }
           }
           sk.diem(tinhDiem());
+          tocRay();
           hen = setTimeout(cau, dung ? 450 : 1100);
+        }
+        go = T.oDapAn(el.hoi, q, function (dung) { traLoi(dung, false); });
+        // Tau khong cho: het gio cua cau = tinh sai (van vao lich on qua T.keuSai)
+        var gioCau = T.gio(q.kieu === 'cau' ? 12 : q.kieu === 'nghe' ? 10 : 8) + (T.deHon() ? 3 : 0); // vua sai 2 cau lien: them 3 giay
+        chayGa(gioCau * 1000, function () {
+          if (!dang || st.xong || daTra) return;
+          if (go) { go(); go = null; }
+          T.keuSai(q.tu);
+          traLoi(false, true);
         });
       }
       function het() {
         if (!dang || st.xong) return;
         st.xong = true;
-        clearTimeout(hen);
+        clearTimeout(hen); clearInterval(henGa);
         if (go) { go(); go = null; }
         dh = null;
         T.keu(392, 0.25, 'triangle');
@@ -350,8 +394,9 @@
       T.manMoi(sk, {
         ic: hinh('train-engine', 'tn-moi-hinh'),
         ten: 'Đoàn tàu tri thức',
-        luat: 'Em chỉ có <b>' + GIAY + ' giây</b>. Mỗi câu đúng gắn thêm <b>một toa</b> 🚃 vào đoàn tàu, câu sai làm <b>rớt toa cuối</b>. ' +
-          'Trả lời nhanh và đúng liên tiếp được thưởng thêm 🔥.',
+        luat: 'Em chỉ có <b>' + GIAY + ' giây</b> (Dễ thêm giờ, Khó bớt giờ). Mỗi câu đúng gắn thêm <b>một toa</b> 🚃 vào đoàn tàu, câu sai làm <b>rớt toa cuối</b>. ' +
+          'Tàu không chờ: hết thanh 🚉 mà chưa trả lời là tàu chạy qua ga (tính sai). Trả lời nhanh và đúng liên tiếp được thưởng thêm 🔥. ' +
+          '<b>10 giây cuối</b> là ⚡ <b>Nước rút ×2</b> — mỗi toa gấp đôi điểm!',
         nut: 'Cho tàu chạy ▶'
       }, moi);
       return { dung: function () { dang = false; dungHen(); } };
@@ -363,7 +408,10 @@
      Cham manh -> tra loi cau hoi (tu khac) -> dung thi mo manh do.
      Bat cu luc nao co the "Đoán từ bí ẩn": dung duoc thuong cang lon
      khi mo cang it manh, sai mat mot tim. 3 buc tranh / luot, 3 tim.
-     Neu chua du 4 tu co hinh thi giau chu Han, doan nghia tieng Viet. */
+     Neu chua du 4 tu co hinh thi giau chu Han, doan nghia tieng Viet.
+     2026-12-27: tim = T.timMuc(3) (Dễ 4 · Vừa 3 · Khó 2); doan tu: Dễ 3 lua chon, con lai 4;
+     Khó: tranh sau manh bi mo nhoe (CSS .nhoe), lat cang nhieu manh cang ro. Moi hinh giau 1 "mảnh vàng" ⭐:
+     lat trung duoc +30 thay vi +10.                                           */
   T.dangKy({
     key: 'manhghep',
     ten: 'Lật mảnh ghép',
@@ -394,6 +442,7 @@
 
       function moi() {
         dungHen();
+        TIM = T.timMuc(3); // muc do chon o man gioi thieu
         st = {
           hinh: 0, diem: 0, dung: 0, tong: 0, chuoi: 0, dai: 0, sai: [], tim: TIM, xong: false,
           kho: T.tron(laHinh ? coHinh : o.vocab), nen: T.tron(NEN)
@@ -414,17 +463,24 @@
       function chonDoan(bi) {
         var nhieu = o.vocab.filter(function (v) { return v.zh !== bi.zh && v.vn !== bi.vn; });
         var it = laHinh ? nhieu.filter(function (v) { return v.em !== bi.em; }) : nhieu;
-        var khac = T.nhieu(it.length >= 3 ? it : nhieu, bi, 3); // phuong an doan gan giong tu bi an
+        var soKhac = Math.max(2, Math.min(3, T.muc().lua - 1)); // Dễ: 3 lua chon, Vừa/Khó: 4
+        var khac = T.nhieu(it.length >= soKhac ? it : nhieu, bi, soKhac); // phuong an doan gan giong tu bi an
         return T.tron([bi].concat(khac));
       }
       function deBai(them) {
         sk.deBai('<span class="tn-mg-so">Hình ' + st.hinh + '/' + SO_HINH + '</span>' + (them || ''));
+      }
+      // Khó: tranh mo nhoe, lat cang nhieu manh cang ro (chu Han nhoe it hon emoji)
+      function nhoe() {
+        if (!el.tranh || !el.tranh.classList.contains('nhoe')) return;
+        el.tranh.style.setProperty('--nhoe', Math.max(0, (laHinh ? 7 : 4) - st.mo) + 'px');
       }
 
       function hinhMoi() {
         dungHen();
         st.hinh++;
         st.mo = 0; st.khoa = false; st.daSai = {}; st.oDang = null;
+        st.vang = Math.floor(Math.random() * SO_O); // manh vang cua hinh nay
         st.bi = st.kho[(st.hinh - 1) % st.kho.length];
         st.lua = chonDoan(st.bi);
         hang = [];
@@ -436,8 +492,9 @@
             '💡 Các bài đã chọn chưa đủ từ có hình minh hoạ, nên mỗi bức tranh sẽ giấu một <b>chữ Hán</b> — em đoán nghĩa tiếng Việt của nó nhé!'));
         }
         var khu = T.tao('div', 'tn-mg-khu');
-        el.tranh = T.tao('div', 'tn-mg-tranh');
+        el.tranh = T.tao('div', 'tn-mg-tranh' + (T.muc().id === 'kho' ? ' nhoe' : '')); // Khó: tranh mo nhoe
         el.tranh.style.background = st.nen[(st.hinh - 1) % st.nen.length];
+        nhoe();
         var noi = laHinh ? st.bi.em : st.bi.zh;
         el.tranh.innerHTML = '<div class="tn-mg-hinh' + (laHinh ? '' : ' la-chu c' + Math.min(4, st.bi.zh.length)) +
           '" aria-hidden="true">' + T.esc(noi) + '</div>';
@@ -474,7 +531,8 @@
         el.ben.innerHTML =
           '<p class="tn-mg-nhac">👆 Chạm một <b>ô số</b> rồi trả lời đúng để lật mảnh đó. Nhận ra ' +
           (laHinh ? 'bức tranh' : 'chữ Hán') + ' rồi thì bấm <b>Đoán từ bí ẩn</b>.</p>' +
-          '<p class="tn-mg-thuong">Đoán đúng bây giờ được <b>+' + thuong() + '</b></p>';
+          '<p class="tn-mg-thuong">Đoán đúng bây giờ được <b>+' + thuong() + '</b></p>' +
+          (el.o[st.vang] && !el.o[st.vang].classList.contains('mo') ? '<p class="tn-mg-nhac tn-mg-vangnhac">⭐ Có 1 <b>mảnh vàng</b> giấu trong các ô — lật trúng được <b>+30</b>!</p>' : '');
       }
       function boChon() {
         if (st.oDang != null && el.o[st.oDang]) el.o[st.oDang].classList.remove('dang-chon');
@@ -516,10 +574,15 @@
           st.tong++;
           if (dung) {
             st.dung++; st.chuoi++; st.dai = Math.max(st.dai, st.chuoi);
-            st.diem += 10;
+            var laVang = i === st.vang;
+            st.diem += laVang ? 30 : 10;
             sk.diem(st.diem);
-            sk.bay('+10');
+            if (laVang) {
+              sk.bay('⭐ Mảnh vàng! +30', 'vang');
+              T.keu(1175, 0.16, 'triangle', 0.12);
+            } else sk.bay('+10');
             st.mo++;
+            nhoe();
             b.classList.remove('dang-chon');
             b.classList.add('mo');
             b.disabled = true;
@@ -658,7 +721,8 @@
         ic: hinh('puzzle-piece', 'tn-moi-hinh'),
         ten: 'Lật mảnh ghép',
         luat: (laHinh ? 'Một bức tranh bí ẩn' : 'Một chữ Hán bí ẩn') + ' bị che bởi <b>9 mảnh ghép</b>. Chạm một mảnh, trả lời đúng để lật nó ra. ' +
-          'Bấm <b>Đoán từ bí ẩn</b> bất cứ lúc nào — đoán càng sớm càng nhiều điểm, nhưng đoán sai mất 1 ❤️. Có <b>' + SO_HINH + ' hình</b> và <b>' + TIM + ' tim</b>.' +
+          'Bấm <b>Đoán từ bí ẩn</b> bất cứ lúc nào — đoán càng sớm càng nhiều điểm, nhưng đoán sai mất 1 ❤️. Có <b>' + SO_HINH + ' hình</b> và <b>' + TIM + ' tim</b> (Dễ thêm 1 tim, Khó bớt 1 tim và tranh bị mờ).' +
+          '<br>⭐ Mỗi hình giấu 1 <b>mảnh vàng</b> — lật trúng được +30!' +
           (laHinh ? '' : '<br><small>💡 Các bài đã chọn chưa đủ từ có hình minh hoạ, nên lần này em sẽ đoán nghĩa của chữ Hán.</small>'),
         nut: 'Bắt đầu ▶'
       }, moi);

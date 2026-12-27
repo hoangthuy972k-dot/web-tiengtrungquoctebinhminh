@@ -167,3 +167,7 @@
 .by.is-mot .by-ds-doc, .dt.is-mot .dt-giai-doc { min-width: 44px; min-height: 44px; }
 .tc-dong.tc-on a { color: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 .by.is-mot .by-btn, .dt.is-mot .dt-btn { min-height: 44px; } /* dien thoai: moi nut du 44px */
+
+/* Mức độ chung ở màn giới thiệu (tro-nha-cau.js, 2026-12-27) */
+.tc-muc-ghi { display: block; margin-top: 8px; font-size: .92em; }
+@media (prefers-reduced-motion: reduce) { .tc-dong.is-moi { animation: none; } }

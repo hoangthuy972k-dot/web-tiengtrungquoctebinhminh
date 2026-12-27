@@ -9,6 +9,8 @@
      - Xu vang 铜钱 giua cac bien: +1 diem (cho vui, khong tinh vao cau hoi)
      - Toc do tang dan; giam chuyen dong -> cham hon 30% (van choi binh thuong)
    3 tim. Het tim hoac qua DICH cau -> man ket qua chung (TroNha.ketQua).
+   2026-12-27: muc do (tim T.timMuc, toc do x T.heSo toi da x1.6, bien nhanh nhat van con 2 giay);
+   dung lien 5 cau (T.combo) -> 🛡️ khien: lan sai tiep theo khong mat tim (tu sai van vao on tap).
    ══════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -28,6 +30,7 @@
     moTa: 'Chạy trên đường 3 làn — vuốt hoặc bấm trái/phải để lao vào tấm biển có đáp án đúng trước khi tới nơi!',
     canToiThieu: 3,
     mo: function (hop, o) {
+      TIM = T.timMuc(3);
       var sk = T.khung(hop, this, { tim: TIM });
       var cham = T.itChuyenDong ? 1.3 : 1;
       var layCau = T.boCau(o.vocab);
@@ -96,14 +99,16 @@
           lan: 1, x: 1,               // lan muc tieu (0..2) va vi tri ve (noi suy)
           cuon: 0, tg: 0, buoc: 0,
           diem: 0, dung: 0, tong: 0, chuoi: 0, chuoiMax: 0, tim: TIM, saiDs: [],
-          bien: null, xu: [], canh: [], hat: [], rung: 0, vap: 0, xong: false, dem: 0,
+          bien: null, xu: [], canh: [], hat: [], rung: 0, vap: 0, xong: false, dem: 0, khien: false,
           may: [0, 1, 2, 3].map(function (i) { return { x: Math.random(), y: 0.05 + Math.random() * 0.16, s: 0.6 + Math.random() * 0.7, v: 0.004 + Math.random() * 0.006 }; })
         };
       }
-      // toc do (don vi z / giay): bien di tu ZXA toi 0 trong ~4,6s luc dau, ~2,7s khi da dung nhieu
+      // toc do (don vi z / giay): bien di tu ZXA toi 0 trong ~4,6s luc dau, ~2,7s khi da dung nhieu;
+      // chia cho he so muc do + bac (T.heSo, chan x1.6), khong duoi 2 giay; cau nghe them 0,6 giay de kip nghe
       function tocDo() {
-        var t = Math.max(2.7, 4.6 - st.dung * 0.09) * cham;
-        return ZXA / t;
+        var t = Math.max(2, Math.max(2.7, 4.6 - st.dung * 0.09) / Math.min(1.6, T.heSo()));
+        if (st.bien && st.bien.q.nghe) t += 0.6;
+        return ZXA / (t * cham);
       }
       function kieuCau(n) {
         // xen ke: nghia -> chu, chu -> nghia, nghe -> chu
@@ -229,14 +234,21 @@
           T.keuDung(false, q.tu);
           hatBung(W / 2 + (lan - 1) * W * 0.26, H * 0.62, '#ffd54f', 16);
           hatBung(W / 2 + (lan - 1) * W * 0.26, H * 0.62, '#7ee08a', 8);
+          // dung lien 5 / 10 / 15 cau (dem chung T.combo) -> duoc khien (chi giu 1 cai)
+          var c = T.combo();
+          if (!st.khien && c >= 5 && c % 5 === 0) {
+            st.khien = true;
+            setTimeout(function () { if (choi && st.khien) { sk.bay('🛡️ Được khiên! Sai 1 lần không mất tim', 'dung'); T.keu(1047, 0.12, 'triangle'); T.keu(1568, 0.16, 'triangle', 0.1); } }, 650);
+          }
         } else {
           b.kq = false;
           st.chuoi = 0;
-          st.tim--;
-          sk.tim(st.tim, TIM);
+          var doKhien = st.khien;
+          if (doKhien) st.khien = false;          // khien do mat tim, tu sai van ghi de on lai
+          else { st.tim--; sk.tim(st.tim, TIM); }
           st.saiDs.push(q.tu);
           st.rung = 0.35; st.vap = 0.6;
-          sk.bay('Đáp án: ' + q.tu.zh + ' · ' + q.tu.vn, 'sai');
+          sk.bay((doKhien ? '🛡️ Khiên đỡ rồi! ' : '') + 'Đáp án: ' + q.tu.zh + ' · ' + q.tu.vn, 'sai');
           T.keuSai(q.tu);
           T.rung(120);
         }
@@ -325,7 +337,9 @@
           // nhan vat
           // dung giua lan dung do sau cua hang nguoi tren man hinh (khong thi lech ra mep)
           var yN = H * 0.95, pN = (yN - hz) / (H - hz);
-          nguoi(cx + (st.x - 1) * (2 / 3) * rongDay * pN, yN, Math.min(1.1, W / 360) * 0.68, t);
+          var xN = cx + (st.x - 1) * (2 / 3) * rongDay * pN, sN = Math.min(1.1, W / 360) * 0.68;
+          nguoi(xN, yN, sN, t);
+          if (st.khien) khienVe(xN, yN, sN, t);
           // hat
           st.hat.forEach(function (h) {
             ctx.globalAlpha = Math.max(0, 1 - h.t / h.song);
@@ -335,6 +349,18 @@
           ctx.globalAlpha = 1;
         }
         ctx.restore();
+      }
+      // 🛡️ bong khien xanh bao quanh be Han (giam chuyen dong: khong nhap nhay)
+      function khienVe(x, y, s, t) {
+        var nhip = T.itChuyenDong ? 1 : 0.92 + 0.08 * Math.sin(t * 5);
+        var r = 66 * s * nhip, yy = y - 58 * s;
+        ctx.fillStyle = 'rgba(120,200,255,.16)';
+        ctx.strokeStyle = 'rgba(90,180,255,.9)'; ctx.lineWidth = Math.max(2, 4 * s);
+        ctx.beginPath(); ctx.arc(x, yy, r, 0, 6.29); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = Math.max(1, 2 * s);
+        ctx.beginPath(); ctx.arc(x, yy, r * 0.82, Math.PI * 1.1, Math.PI * 1.45); ctx.stroke();
+        ctx.font = Math.round(24 * s + 8) + 'px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('🛡️', x + r * 0.78, yy - r * 0.78);
       }
       function may(x, y, r) {
         ctx.fillStyle = 'rgba(255,255,255,.92)';
@@ -499,6 +525,7 @@
 
       /* ---------------- vao / ket thuc ---------------- */
       function batDau() {
+        TIM = T.timMuc(3);                       // muc do em chon o man gioi thieu
         st = moi();
         st.dem = 0.6;
         sk.diem(0); sk.tim(TIM, TIM);
@@ -519,7 +546,7 @@
       }
       var gioiThieu = {
         ic: '🏃', ten: 'Chạy đua chữ Hán 汉字跑酷',
-        luat: 'Bé Hán tự chạy trên đường 3 làn. Đọc đề ở trên, rồi <b>vuốt</b> hoặc bấm <b>◀ ▶</b> (phím <b>← →</b>) để chạy vào <b>tấm biển có đáp án đúng</b> trước khi tới nơi. Nhặt đồng xu dọc đường để thêm điểm. Sai mất 1 tim — 3 tim. Về đích sau ' + DICH + ' câu!',
+        luat: 'Bé Hán tự chạy trên đường 3 làn. Đọc đề ở trên, rồi <b>vuốt</b> hoặc bấm <b>◀ ▶</b> (phím <b>← →</b>) để chạy vào <b>tấm biển có đáp án đúng</b> trước khi tới nơi. Nhặt đồng xu dọc đường để thêm điểm. Sai mất 1 tim — 3 tim (mức Dễ thêm 1, Khó bớt 1). Đúng liền <b>5 câu</b> được 🛡️ <b>khiên</b>: sai 1 lần không mất tim. Về đích sau ' + DICH + ' câu!',
         nut: 'Chạy thôi ▶'
       };
       document.addEventListener('keydown', phim);

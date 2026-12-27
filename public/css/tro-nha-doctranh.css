@@ -107,3 +107,7 @@
   .tn-doctranh .tn-san { min-height: 0; padding-top: 12px; padding-bottom: 12px; }
   .tn-doctranh .tn-duoi:not(:empty) { min-height: 124px; padding: 0; }
 }
+
+/* ── Mức độ + phát thanh viên nhí (2026-12-27) ── */
+.dtr-muc-ghi { display: block; margin-top: 8px; font-size: .92em; }
+.dtr-chuan { margin: 4px auto 0; padding: 4px 12px; width: fit-content; border-radius: 999px; background: #fff4d6; color: #7a4a00; font-weight: 700; }

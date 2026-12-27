@@ -110,6 +110,15 @@
   background: rgba(60, 20, 30, .6); border-radius: 18px; padding: 8px 24px;
   transform: translate(-50%, -50%); animation: tnZbBao 1.6s ease forwards;
 }
+/* ❄️ dong bang (combo 5): zombie xanh bang, dung lac, san phu suong gia */
+.tn-zb-san.tn-zb-bang::after {
+  content: ''; position: absolute; inset: 0; z-index: 14; pointer-events: none;
+  background: rgba(190, 230, 255, .18); box-shadow: inset 0 0 0 4px rgba(200, 235, 255, .75), inset 0 0 50px rgba(170, 220, 255, .75);
+}
+.tn-zb-san.tn-zb-bang .tn-zb-em { animation-play-state: paused; filter: drop-shadow(0 0 6px rgba(160, 220, 255, .95)) hue-rotate(150deg) saturate(.5) brightness(1.15); }
+.tn-zb-san.tn-zb-bang .tn-zb-bien { border-color: #2a6fb0; box-shadow: 0 3px 0 #2a6fb0; background: #eaf6ff; }
+.tn-zb-san.tn-zb-bang .tn-zb-z.tn-zb-giat .tn-zb-bien { background: #ffd6d6; border-color: #c62828; box-shadow: 0 3px 0 #c62828; }
+.tn-zb-bao.bang { background: rgba(30, 90, 150, .72); }
 
 @keyframes tnZbDi { from { transform: rotate(-6deg); } to { transform: rotate(6deg) translateY(-2px); } }
 @keyframes tnZbLac { from { transform: translateX(-2px) rotate(-4deg); } to { transform: translateX(2px) rotate(4deg); } }
@@ -184,6 +193,19 @@
   border-radius: 999px; padding: 4px 12px; transform: translate(-50%, -50%); animation: tnCqGoiY 1.7s ease forwards;
 }
 .tn-cq-san.tn-cq-do { animation: tnCqDo .45s ease; }
+/* ⚡ nuoc rut 10 giay cuoi: vien vang nhap nhay + bang thong bao */
+.tn-cq-san.tn-cq-rut::after {
+  content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  box-shadow: inset 0 0 0 4px rgba(255, 213, 79, .85), inset 0 0 46px rgba(255, 200, 60, .55);
+  animation: tnCqRut .9s ease-in-out infinite alternate;
+}
+.tn-cq-bao {
+  position: absolute; left: 50%; top: 42%; z-index: 8; pointer-events: none; white-space: nowrap;
+  font-family: var(--font-display); font-weight: 900; font-size: clamp(1.2rem, 5.5vw, 2.2rem); color: #fff3c4;
+  background: rgba(120, 40, 10, .7); border-radius: 18px; padding: 8px 20px;
+  transform: translate(-50%, -50%); animation: tnZbBao 1.7s ease forwards;
+}
+@keyframes tnCqRut { from { opacity: .45; } to { opacity: 1; } }
 
 @keyframes tnCqTrai { to { transform: translate(-38px, 70px) rotate(-40deg); opacity: 0; } }
 @keyframes tnCqPhai { to { transform: translate(38px, 70px) rotate(40deg); opacity: 0; } }
@@ -219,4 +241,6 @@
   .tn-cq-nua.trai, .tn-cq-nua.phai, .tn-cq-manh.no .tn-cq-nua { animation: tnCqMo .4s ease forwards !important; }
   .tn-cq-goiy { animation: tnCqMo 1.7s steps(1, end) forwards !important; }
   .tn-cq-san.tn-cq-do { animation: none !important; box-shadow: inset 0 0 0 6px rgba(255, 60, 60, .6); }
+  .tn-cq-san.tn-cq-rut::after { animation: none !important; opacity: 1; }
+  .tn-cq-bao { animation: tnZbMo 1.7s steps(1, end) forwards !important; }
 }

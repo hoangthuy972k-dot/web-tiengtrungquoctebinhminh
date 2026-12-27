@@ -11,6 +11,9 @@
    Dap an nhieu: tu khac trong cac bai da chon, khong nam san trong cau, uu tien khac tu loai
    (de chi co mot dap an hop cau). Sai: bong heo, mat 1 tim (3 tim). Moi van toi da 12 tu, KHONG lap tu / cau.
    Chi hien trong mua Tet (xem tro-nha-tet.js) hoac khi them ?tet=1. Khong hien pinyin.
+   Muc do (2026-12-27, T.muc): tim = T.timMuc(3) (Dễ 4 · Vừa 3 · Khó 2); Dễ 3 bong. Gio moi luot = T.gio(15, 5) voi cau
+     dien tu, T.gio(10, 5) voi cau nghia: cau Dễ 20→16 · Vừa 15→12 · Khó 11→8 giay; het gio = sai.
+   🧧 Bao li xi: cu 4 loc dung, mot bao li xi roi xuong canh dao — cham kip truoc cau sau duoc +10/+20/+30 diem.
    ══════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -19,6 +22,7 @@
 
   var KEY = 'tet-loc';
   var TIM = 3, SO_TU = 12, SO_BONG = 4, CAU_DAI = 32;
+  var GIO_CAU = 15, GIO_NGHIA = 10, MOC_LIXI = 4, LIXI = [10, 20, 20, 30];
 
   // Cau dung duoc: co chua tu dung 1 lan, ngan vua phai, khong chi gom moi tu do
   function cauCua(v) {
@@ -54,9 +58,11 @@
     moTa: '🧧 Mùa Tết! Câu ví dụ trong bài bị khuyết một chỗ — hái đúng bông đào mang từ điền vào chỗ trống để rước lộc đầu xuân.',
     canToiThieu: 4,
     mo: function (hop, o) {
-      var sk = T.khung(hop, this, { tim: TIM });
-      var st, canh, the, hangBong, gio, bongDs = [], henDs = [], choi = false;
+      var sk = T.khung(hop, this, { tim: TIM, gio: true });
+      var st, canh, the, hangBong, gio, bongDs = [], henDs = [], choi = false, dh = null, lixi = null;
       function hen(fn, ms) { henDs.push(setTimeout(fn, ms)); }
+      function tatGio() { if (dh) { dh.dung(); dh = null; } }
+      function boLixi() { if (lixi && lixi.parentNode) lixi.parentNode.removeChild(lixi); lixi = null; }
 
       function moi() {
         var thayCau = {};
@@ -66,7 +72,8 @@
           if (c) thayCau[c.du] = 1;
           return { tu: v, cau: c };
         });
-        return { diem: 0, dung: 0, tong: 0, chuoi: 0, chuoiMax: 0, tim: TIM, saiDs: [], xong: false, hang: hang, q: null, loc: 0 };
+        var timMax = T.timMuc(TIM);
+        return { diem: 0, dung: 0, tong: 0, chuoi: 0, chuoiMax: 0, tim: timMax, timMax: timMax, saiDs: [], xong: false, hang: hang, q: null, loc: 0 };
       }
 
       function dungSan() {
@@ -111,20 +118,21 @@
 
       function luotMoi() {
         if (st.xong) return;
+        tatGio(); boLixi();
         var muc = st.hang.shift();
         if (!muc) { ketThuc(st.tim > 0); return; }
         var tu = muc.tu, c = muc.cau;
-        var loc = null;
+        var loc = null, soBong = Math.min(SO_BONG, T.muc().lua); // Dễ: 3 bong
         if (c) {
           // bo tu da nam san trong cau; uu tien khac tu loai voi dap an
           var khongTrongCau = function (v) { return c.du.indexOf(v.zh) < 0; };
           loc = tu.pos ? function (v) { return khongTrongCau(v) && v.pos && v.pos !== tu.pos; } : khongTrongCau;
-          var lc0 = G.luaChon(o.vocab, tu, SO_BONG, loc);
+          var lc0 = G.luaChon(o.vocab, tu, soBong, loc);
           // bu dap an (neu loc tu loai qua chat) van phai khong nam trong cau
-          if (lc0.lua.some(function (v) { return v !== tu && !khongTrongCau(v); })) lc0 = G.luaChon(o.vocab, tu, SO_BONG, khongTrongCau);
+          if (lc0.lua.some(function (v) { return v !== tu && !khongTrongCau(v); })) lc0 = G.luaChon(o.vocab, tu, soBong, khongTrongCau);
           st.q = { tu: tu, cau: c, lua: lc0.lua, dung: lc0.dung };
         } else {
-          var lc = G.luaChon(o.vocab, tu, SO_BONG);
+          var lc = G.luaChon(o.vocab, tu, soBong);
           st.q = { tu: tu, cau: null, lua: lc.lua, dung: lc.dung };
         }
         st.q.xong = false; st.q.luc = Date.now();
@@ -140,16 +148,47 @@
           b.setAttribute('aria-label', v ? v.zh : '');
         });
         sk.deBai('<span class="tg-de">🌸 Hái bông đào mang <b>từ đúng</b> · còn ' + (st.hang.length + 1) + ' lộc</span>');
+        var q = st.q;
+        dh = G.dongHo(T.gio(q.cau ? GIO_CAU : GIO_NGHIA, 5), function (n) { sk.gio(Math.max(0, n)); }, function () {
+          dh = null;
+          if (!choi || st.q !== q || q.xong || st.xong) return;
+          q.xong = true;
+          st.tong++;
+          sai(q, -1);
+        });
+      }
+      // 🧧 Bao li xi roi xuong: cham kip (truoc cau sau) duoc them diem ngau nhien
+      function thaLixi() {
+        boLixi();
+        var b = T.tao('button', 'tgl-lixi', '<span aria-hidden="true">🧧</span>');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Bao lì xì — chạm để nhận');
+        b.style.left = (18 + Math.random() * 64).toFixed(0) + '%';
+        b.addEventListener('click', function () {
+          if (lixi !== b || !choi) return;
+          var them = LIXI[Math.floor(Math.random() * LIXI.length)];
+          st.diem += them;
+          sk.diem(st.diem);
+          var p = G.tam(canh, b);
+          G.bung(canh, p.x, p.y, 14);
+          T.keu(988, 0.1, 'triangle'); T.keu(1319, 0.14, 'triangle', 0.09);
+          sk.bay('🧧 Lì xì +' + them + '!', 'vang');
+          boLixi();
+        });
+        lixi = b;
+        canh.appendChild(b);
       }
 
       function chon(i) {
         var q = st.q;
         if (!choi || !q || q.xong || st.xong) return;
         q.xong = true;
+        tatGio();
         st.tong++;
         var b = bongDs[i];
         if (i === q.dung) {
           st.dung++; st.chuoi++; st.chuoiMax = Math.max(st.chuoiMax, st.chuoi); st.loc++;
+          if (st.loc % MOC_LIXI === 0) hen(thaLixi, 350);
           var nhan = Math.min(4, 1 + Math.floor(st.chuoi / 3)), them = 10 * nhan + (Date.now() - q.luc < 5000 ? 5 : 0);
           st.diem += them;
           sk.diem(st.diem);
@@ -161,24 +200,30 @@
           veThe(q, true);
           sk.bay('+' + them + (nhan > 1 ? ' ×' + nhan : ''), 'dung');
           veGio();
-          hen(luotMoi, q.cau ? 2000 : 1200);
+          hen(luotMoi, (q.cau ? 2000 : 1200) + (st.loc % MOC_LIXI === 0 ? 700 : 0)); // co li xi: cho them chut de kip cham
         } else {
-          st.chuoi = 0; st.tim--;
-          sk.tim(st.tim, TIM);
-          T.keuSai(); T.rung(120);
-          b.classList.add('heo');
-          if (bongDs[q.dung]) bongDs[q.dung].classList.add('mo');
-          if (st.saiDs.every(function (v) { return v.zh !== q.tu.zh; })) st.saiDs.push(q.tu);
-          veThe(q, true);
-          sk.bay(q.tu.zh + ' = ' + q.tu.vn, 'sai');
-          if (st.tim <= 0) { ketThuc(false); return; }
-          hen(luotMoi, 2300);
+          sai(q, i);
         }
+      }
+      // Hai sai (i) hoac het gio (i = -1): bong heo, mat 1 tim, hien cau day du
+      function sai(q, i) {
+        tatGio();
+        st.chuoi = 0; st.tim--;
+        sk.tim(st.tim, st.timMax);
+        T.keuSai(q.tu); T.rung(120);
+        if (bongDs[i]) bongDs[i].classList.add('heo');
+        if (bongDs[q.dung]) bongDs[q.dung].classList.add('mo');
+        if (st.saiDs.every(function (v) { return v.zh !== q.tu.zh; })) st.saiDs.push(q.tu);
+        veThe(q, true);
+        sk.bay((i < 0 ? '⏰ Hết giờ · ' : '') + q.tu.zh + ' = ' + q.tu.vn, 'sai');
+        if (st.tim <= 0) { ketThuc(false); return; }
+        hen(luotMoi, 2300);
       }
 
       function batDau() {
+        tatGio(); boLixi();
         st = moi();
-        sk.diem(0); sk.tim(TIM, TIM);
+        sk.diem(0); sk.tim(st.tim, st.timMax);
         dungSan();
         veGio();
         choi = true;
@@ -187,6 +232,7 @@
       function ketThuc(thang) {
         if (st.xong) return;
         st.xong = true;
+        tatGio();
         hen(function () {
           choi = false;
           T.ketQua(sk, KEY, { diem: st.diem, dung: st.dung, tong: st.tong, chuoi: st.chuoiMax, thang: thang, saiDs: st.saiDs,
@@ -197,11 +243,12 @@
         ic: '🌸', ten: 'Hái lộc đầu xuân 采春',
         luat: 'Tấm thiệp ghi một <b>câu ví dụ trong bài</b> bị khuyết một chỗ ＿＿. Cành đào nở <b>4 bông</b>, mỗi bông mang một từ — hái đúng bông có từ điền vào chỗ trống! ' +
           'Dưới câu có nghĩa tiếng Việt để em chọn cho chắc; từ nào không có câu ví dụ thì thiệp chỉ ghi <b>nghĩa</b>. Hái nhanh trong 5 giây được thêm điểm. ' +
-          'Hái sai mất 1 tim — có ' + TIM + ' tim. Hái hết lộc là thắng. 万事如意！',
+          'Mỗi câu có <b>giờ đếm ngược</b> (càng đúng càng ngắn) — hái sai hoặc hết giờ mất 1 tim. ' +
+          'Cứ hái đúng 4 lộc sẽ có <b>🧧 bao lì xì</b> rơi xuống — chạm kịp để nhận thêm điểm! Hái hết lộc là thắng. 万事如意！',
         nut: 'Đi hái lộc ▶'
       }, batDau);
       return {
-        dung: function () { choi = false; henDs.forEach(clearTimeout); }
+        dung: function () { choi = false; tatGio(); boLixi(); henDs.forEach(clearTimeout); }
       };
     }
   });

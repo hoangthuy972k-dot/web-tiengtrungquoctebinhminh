@@ -6,6 +6,9 @@
    ngoi chay het -> day phao no tung xac giay do, doc chu Han.
    Cham sai / ngoi chay het: mat 1 tim, day dung sang len. 3 tim.
    Moi van toi da 12 tu, KHONG lap tu; dot het cac tu la thang. Diem: 10 × chuoi (toi ×4) + nhanh +5.
+   Muc do (2026-12-27, T.muc): tim = T.timMuc(3) (Dễ 4 · Vừa 3 · Khó 2); Dễ 3 day phao. Ngoi moi luot = T.gio(9, 4):
+     Dễ 12→9 giay · Vừa 9→7 · Khó 6→5 (ngan dan theo T.bac, moi 4 cau dung).
+   🎆 Giao thua: 3 day cuoi van (van tu 6 tu) — ngoi ngan hon 20%, dot dung duoc ×2 diem, xac phao bung to.
    Chi hien trong mua Tet (xem tro-nha-tet.js) hoac khi them ?tet=1. Khong hien pinyin.
    ══════════════════════════════════════════════════════════════════ */
 (function () {
@@ -15,7 +18,8 @@
 
   var KEY = 'tet-phao';
   var TIM = 3, SO_TU = 12, SO_DAY = 4;
-  var GIO_DAU = 9, GIO_MIN = 5; // giay moi luot, ngan dan
+  var GIO_DAU = 9, GIO_MIN = 4; // giay moi luot (T.gio doi theo muc do + bac), ngan dan
+  var SO_GIAO_THUA = 3;         // so day cuoi van la "giao thua" (×2 diem)
 
   function svgDay(soPhao) {
     var s = '<svg class="tgp-day-h" viewBox="0 0 60 ' + (14 + soPhao * 22) + '" aria-hidden="true">' +
@@ -45,8 +49,9 @@
       function hen(fn, ms) { henDs.push(setTimeout(fn, ms)); }
 
       function moi() {
-        return { diem: 0, dung: 0, tong: 0, chuoi: 0, chuoiMax: 0, tim: TIM, saiDs: [], xong: false,
-          hang: G.hangTu(o.vocab, SO_TU), q: null, con: 0, gio: GIO_DAU, daChon: false };
+        var timMax = T.timMuc(TIM), hang = G.hangTu(o.vocab, SO_TU);
+        return { diem: 0, dung: 0, tong: 0, chuoi: 0, chuoiMax: 0, tim: timMax, timMax: timMax, saiDs: [], xong: false,
+          hang: hang, soTu: hang.length, q: null, con: 0, gio: GIO_DAU, daChon: false, baoGT: false };
       }
 
       function dungSan() {
@@ -78,11 +83,20 @@
         if (st.xong) return;
         var tu = st.hang.shift();
         if (!tu) { ketThuc(st.tim > 0); return; }
-        var lc = G.luaChon(o.vocab, tu, SO_DAY);
-        st.q = { tu: tu, lua: lc.lua, dung: lc.dung };
+        var lc = G.luaChon(o.vocab, tu, Math.min(SO_DAY, T.muc().lua)); // Dễ: 3 day
+        // giao thua: SO_GIAO_THUA day cuoi (van du dai) — ngoi ngan hon, ×2 diem
+        var gt = st.soTu >= 6 && st.hang.length < SO_GIAO_THUA;
+        st.q = { tu: tu, lua: lc.lua, dung: lc.dung, gt: gt };
+        st.gio = T.gio(GIO_DAU, GIO_MIN);
+        if (gt) st.gio = Math.max(GIO_MIN, Math.round(st.gio * 0.8));
         st.con = st.gio; st.daChon = false;
         bang.querySelector('.tgp-bang-chu').textContent = tu.vn;
         bang.classList.remove('het');
+        var dua = (3.2 / T.heSo()).toFixed(2) + 's'; // day phao dua nhanh dan (muc do + bac); chi doi khi len bac
+        if (canh.style.getPropertyValue('--dua') !== dua) canh.style.setProperty('--dua', dua);
+        bang.classList.toggle('giao', gt);
+        canh.classList.toggle('giao', gt);
+        if (gt && !st.baoGT) { st.baoGT = true; sk.bay('🎆 Giao thừa! ×2 điểm', 'vang'); }
         dayDs.forEach(function (d, i) {
           var v = lc.lua[i];
           d.classList.remove('no', 'sai', 'mo', 'roi');
@@ -91,7 +105,8 @@
           d.setAttribute('aria-label', v ? v.zh : '');
           d.style.visibility = v ? '' : 'hidden';
         });
-        sk.deBai('<span class="tg-de">🧨 Chạm dây pháo có chữ mang <b>nghĩa trên tấm băng</b> · còn ' + (st.hang.length + 1) + ' dây</span>');
+        sk.deBai(gt ? '<span class="tg-de">🎆 <b>Giao thừa!</b> Đốt đúng được <b>×2 điểm</b> · còn ' + (st.hang.length + 1) + ' dây</span>'
+          : '<span class="tg-de">🧨 Chạm dây pháo có chữ mang <b>nghĩa trên tấm băng</b> · còn ' + (st.hang.length + 1) + ' dây</span>');
       }
 
       function chon(i) {
@@ -103,14 +118,15 @@
           st.dung++; st.chuoi++; st.chuoiMax = Math.max(st.chuoiMax, st.chuoi);
           var nhan = Math.min(4, 1 + Math.floor(st.chuoi / 3));
           var nhanh = st.con > st.gio * 0.5 ? 5 : 0;
-          st.diem += 10 * nhan + nhanh;
+          var them = (10 * nhan + nhanh) * (q.gt ? 2 : 1);
+          st.diem += them;
           sk.diem(st.diem);
           T.keuDung(false, q.tu); T.doc(q.tu.zh);
           d.classList.add('no');
           var p = G.tam(canh, d);
-          G.bung(canh, p.x, p.y - 20, 18);
-          sk.bay('噼啪! +' + (10 * nhan + nhanh) + (nhan > 1 ? ' ×' + nhan : ''), 'dung');
-          if (st.dung % 4 === 0) st.gio = Math.max(GIO_MIN, st.gio - 1);
+          G.bung(canh, p.x, p.y - 20, q.gt ? 30 : 18);
+          if (q.gt) G.bung(canh, p.x, Math.max(30, p.y - 120), 16, 'tron'); // phao hoa tren troi
+          sk.bay('噼啪! +' + them + (q.gt ? ' 🎆×2' : nhan > 1 ? ' ×' + nhan : ''), q.gt ? 'vang' : 'dung');
           hen(luotMoi, 850);
         } else {
           d.classList.add('sai');
@@ -121,8 +137,8 @@
 
       function saiMot(q) {
         st.chuoi = 0; st.tim--;
-        sk.tim(st.tim, TIM);
-        T.keuSai(); T.rung(120);
+        sk.tim(st.tim, st.timMax);
+        T.keuSai(q.tu); T.rung(120);
         if (dayDs[q.dung]) dayDs[q.dung].classList.add('mo');
         if (st.saiDs.every(function (v) { return v.zh !== q.tu.zh; })) st.saiDs.push(q.tu);
         sk.bay(q.tu.zh + ' = ' + q.tu.vn, 'sai');
@@ -151,7 +167,7 @@
 
       function batDau() {
         st = moi();
-        sk.diem(0); sk.tim(TIM, TIM);
+        sk.diem(0); sk.tim(st.tim, st.timMax);
         dungSan();
         choi = true; truoc = 0;
         luotMoi();
@@ -172,7 +188,8 @@
         ic: '🧨', ten: 'Đốt pháo chữ 放鞭炮',
         luat: 'Trên sào tre có <b>4 dây pháo</b>, mỗi dây đeo một thẻ <b>chữ Hán</b>. Tấm băng phía trên ghi <b>nghĩa tiếng Việt</b> và có ngòi đang cháy dần. ' +
           'Chạm đúng dây pháo mang nghĩa đó trước khi ngòi cháy hết! Đúng liên tiếp được nhân điểm tới <b>×4</b>, chạm nhanh được thêm điểm. ' +
-          'Sai hoặc để ngòi cháy hết mất 1 tim — có ' + TIM + ' tim. Đốt hết các dây pháo là thắng. 新年快乐！',
+          'Sai hoặc để ngòi cháy hết mất 1 tim. Càng đốt đúng, ngòi càng ngắn! ' +
+          '<b>🎆 Giao thừa:</b> 3 dây cuối ngòi ngắn hơn nhưng đốt đúng được <b>×2 điểm</b>. Đốt hết các dây pháo là thắng. 新年快乐！',
         nut: 'Châm ngòi ▶'
       }, batDau);
       function anTab() { tamDung = document.hidden; }

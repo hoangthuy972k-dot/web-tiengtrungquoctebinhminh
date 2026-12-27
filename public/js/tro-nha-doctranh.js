@@ -9,6 +9,10 @@
   'use strict';
   var T = window.TroNha, TA = window.TachAm;
   if (!T || !TA) return;
+  /* Muc do chung (T.muc, 2026-12-27) — nhe tay vi may nghe chi gan dung: so tu Dễ 6 · Vừa 8 · Khó 10;
+     diem dat Dễ 70 · Vừa 80 · Khó 85; Khó: may doc mau ca tu mot lan (khong doc tach tung phan — em cham o de nghe rieng).
+     Khong tim, khong dong ho. Thuong vui: doc chuan (>= 95) ngay lan dau 3 tu lien = "Phát thanh viên nhí". */
+  var SO_TU_MUC = { de: 6, vua: 8, kho: 10 }, DAT_MUC = { de: 70, vua: 80, kho: 85 };
   var SO_TU = 8, DAT = 80;
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
   var IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -48,7 +52,7 @@
     mo: function (hop, o) {
       var sk = T.khung(hop, this, {});
       var song = true, luot = 0, hens = [], g = null, tuGhi = !SR, urlGhi = '';
-      var ds = [], i = 0, kq = [], cur = null, el = {};
+      var ds = [], i = 0, kq = [], cur = null, el = {}, chuan = 0, chuanLien = 0, khoMau = false;
       var kho = o.vocab.map(function (v) {
         var am = v.zh.length <= 8 ? TA.tachTu(v.pyGoc || v.py, v.zh) : null;
         if (!am || am.length > 4 || (am.length === 1 && !am[0].th)) return null;  // bo cau dai va tro tu doc nhe (吗, 的…)
@@ -92,7 +96,7 @@
         dungHet();
         noi('👂 Nghe kỹ nhé', 'nghe');
         var buoc = [];
-        if (cur.am.length <= 2) cur.am.forEach(function (a, k) {
+        if (cur.am.length <= 2 && !khoMau) cur.am.forEach(function (a, k) {
           if (!a.dau) return;
           buoc.push({ s: ['[data-o="d' + k + '"]'], c: TEN_DAU[a.dau] });
           var vm = docVan(a);
@@ -136,7 +140,7 @@
       }
       function veTu() {
         dungHet();
-        cur = ds[i]; cur.kq = null;
+        cur = ds[i]; cur.kq = null; cur.lan = 0; // lan: so lan may da cham tu nay (lan 1 = ngay lan dau)
         if (urlGhi) { URL.revokeObjectURL(urlGhi); urlGhi = ''; }
         sk.deBai('<span class="dtr-so">Từ ' + (i + 1) + '/' + ds.length + '</span>');
         sk.san.innerHTML = ''; sk.duoi.innerHTML = '';
@@ -174,7 +178,7 @@
         var h = T.tao('div', 'dtr-hang');
         h.appendChild(nut('dtr-phu', LOA + '<span>Nghe lại</span>', '', function () { veMic(); docMau(denLuot); }));
         h.appendChild(nut('dtr-mic' + (moi ? ' is-moi' : ''), MIC, 'Bấm để đọc', batNghe));
-        h.appendChild(nut('dtr-phu', '<b aria-hidden="true">⏭</b><span>Bỏ qua</span>', 'Bỏ qua từ này', function () { ghiKq(0, true); tiep(); }));
+        h.appendChild(nut('dtr-phu', '<b aria-hidden="true">⏭</b><span>Bỏ qua</span>', 'Bỏ qua từ này', function () { ghiKq(0, true); chuanLien = 0; tiep(); }));
         el.duoi.appendChild(h);
         el.duoi.appendChild(T.tao('p', 'dtr-chu', tuGhi ? 'Bấm micro để ghi âm giọng em' : 'Bấm micro rồi đọc to, rõ'));
       }
@@ -278,8 +282,14 @@
         var lk = het ? '' : loiKhuyen(r);
         if (lk) sk.san.firstChild.classList.add('co-loi');
         if (lk) el.noi.insertAdjacentHTML('afterend', '<p class="dtr-meo">' + lk + '</p>');
-        var moi = ghiKq(r.diem);
-        if (dat) T.keuDung(!moi); else T.keu(300, 0.16);
+        cur.lan = (cur.lan || 0) + 1;
+        var moi = ghiKq(r.diem), dauTien = cur.lan === 1;
+        // doc lan dau da dat: tinh combo + ghi tu da nho; doc lai moi dat van duoc sao (nhe tay); doc chua dat khong vao lich on (loi phat am)
+        if (dat) { if (moi) T.keuDung(false, dauTien ? cur.v : null); else T.keuDung(true); } else T.keu(300, 0.16);
+        if (dauTien && r.diem >= 95) {
+          chuan++; chuanLien++;
+          if (chuanLien % 3 === 0) { sk.bay('🎙️ Phát thanh viên nhí! ' + chuanLien + ' từ chuẩn liền', 'vang'); if (T.keuThang) T.keuThang(); }
+        } else if (dauTien) chuanLien = 0;
         el.duoi.innerHTML = '';
         var h = T.tao('div', 'dtr-hang');
         h.appendChild(nut('dtr-phu', MIC + '<span>Đọc lại</span>', '', batNghe));
@@ -345,13 +355,17 @@
         // tu danh dau (khong co may cham) luu ky luc rieng, khong lan voi diem may cham
         T.ketQua(sk, tay ? 'doctranh-tu' : 'doctranh', { diem: tb(lam), dung: dat, tong: ds.length, loi: lam.length ? undefined : 'Lần sau em đọc thử nhé!' }, vanMoi);
         var chi = sk.san.querySelector('.tn-kq-chi'), b = sk.san.querySelector('.tn-ketqua');
-        if (chi) chi.textContent = tay ? 'Em đã đọc ' + dat + '/' + ds.length + ' từ' : 'Điểm trung bình · đọc đạt ' + dat + '/' + ds.length + ' từ';
+        if (chi) chi.textContent = tay ? 'Em đã đọc ' + dat + '/' + ds.length + ' từ' : 'Điểm trung bình · đọc đạt (từ ' + DAT + ' điểm) ' + dat + '/' + ds.length + ' từ';
+        if (chi && chuan && !tay) chi.insertAdjacentHTML('afterend', '<div class="dtr-chuan">🎙️ Đọc chuẩn ngay lần đầu: <b>' + chuan + '</b> từ' + (chuan >= 3 ? ' — giọng phát thanh viên!' : '') + '</div>');
         if (b && lam.length && !tay) b.appendChild(T.tao('div', 'dtr-bang', kq.map(function (x) {
           return '<span><em lang="zh-CN">' + T.esc(x.v.zh) + '</em><i>' + T.esc(x.v.pyGoc || '') + '</i><b class="' + (x.bo ? '' : mauDiem(x.diem)) + '">' + (x.bo ? '–' : x.diem) + '</b></span>';
         }).join('')));
       }
       function vanMoi() {
         tatNhac();
+        var mId = T.muc().id;
+        SO_TU = SO_TU_MUC[mId] || 8; DAT = DAT_MUC[mId] || 80; khoMau = mId === 'kho';
+        chuan = 0; chuanLien = 0;
         var ca = T.xepTu(kho.map(function (x) { return x.v; })).map(function (v) { return kho.filter(function (x) { return x.zh === v.zh; })[0]; }).filter(Boolean);
         // Nhin tranh ma doc: uu tien tu co anh that (toi da 5 tu), con lai tranh 3D; giu thu tu tu yeu truoc
         var anh = ca.filter(function (x) { return x.v.hinh; }).slice(0, 5), con = ca.filter(function (x) { return anh.indexOf(x) < 0; }).slice(0, SO_TU - anh.length);
@@ -374,7 +388,9 @@
       T.manMoi(sk, {
         ic: '🎤', ten: 'Nhìn tranh đọc chữ',
         luat: 'Nghe máy đọc mẫu từng phần, rồi em đọc lại thật to. ' +
-          (tuGhi ? 'Máy này sẽ ghi âm để em nghe lại giọng mình.' : 'Máy chấm tới <b>100 điểm</b> và tô đỏ phần đọc chưa đúng.') + ' Chạm vào từng ô để nghe riêng ô đó.'
+          (tuGhi ? 'Máy này sẽ ghi âm để em nghe lại giọng mình.' : 'Máy chấm tới <b>100 điểm</b> và tô đỏ phần đọc chưa đúng.') + ' Chạm vào từng ô để nghe riêng ô đó.' +
+          (tuGhi ? '' : ' Đọc chuẩn ngay lần đầu <b>3 từ liền</b> là thành <b>🎙️ phát thanh viên nhí</b>!') +
+          '<span class="dtr-muc-ghi">🌱 Dễ: 6 từ, đạt từ 70 điểm · ⭐ Vừa: 8 từ, đạt từ 80 · 🔥 Khó: 10 từ, đạt từ 85, máy chỉ đọc mẫu cả từ.</span>'
       }, vanMoi);
       tatNhac();
       return { dung: function () { song = false; dungHet(); tatNhac(); if (urlGhi) URL.revokeObjectURL(urlGhi); } };

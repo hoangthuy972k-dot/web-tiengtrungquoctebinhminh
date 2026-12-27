@@ -54,6 +54,29 @@
     return n;
   }
 
+  /* ---------------- muc do chung (T.muc, 2026-12-27) ----------------
+     Hai tro nay mo bang may rieng (lop-bay.js / lop-doantau.js) co bo chon rieng; o nha dung bo chon chung cua khung
+     (man gioi thieu T.manMoi) roi truyen sang may: so cau / toa, toc do bay, tu nhieu, muc toa. */
+  var CAI_MUC = {
+    tubay: { de: { so: 6, toc: 'cham', nhieu: 0 }, vua: { so: 8, toc: 'vua', nhieu: 1 }, kho: { so: 10, toc: 'nhanh', nhieu: 2 } },
+    noitoa: { de: { soToa: 5, muc: 'de' }, vua: { soToa: 6, muc: 'vua' }, kho: { soToa: 8, muc: 'kho' } }
+  };
+  var LUAT = {
+    tubay: 'Các từ của câu bay lượn như những chú bướm — chạm từng từ <b>theo đúng thứ tự</b> để xếp thành câu.' +
+      '<span class="tc-muc-ghi">🌱 Dễ: 6 câu, bướm bay chậm · ⭐ Vừa: 8 câu, thêm 1 từ gây nhiễu · 🔥 Khó: 10 câu, bay nhanh, thêm 2 từ nhiễu.</span>',
+    noitoa: 'Nối các toa thành đoàn tàu: đáp án ở đầu mỗi toa phải khớp câu hỏi trên toa đứng trước.' +
+      '<span class="tc-muc-ghi">🌱 Dễ: 5 toa, hiện các lựa chọn trên toa · ⭐ Vừa: 6 toa, chỉ có câu hỏi · 🔥 Khó: 8 toa, thêm 1 toa mồi thừa.</span>'
+  };
+  // Chuoi van hoan hao: van dat tu 90% diem lien tiep (luu tren may) — thuong vui o man ket qua
+  var TEN_HH = { tubay: '🦋 Ván hoàn hảo', noitoa: '🚂 Tàu tốc hành' };
+  function chuoiHoanHao(key, hoanHao) {
+    var k = 'hyv_tc_hh_' + key, n = 0;
+    try { n = parseInt(localStorage.getItem(k) || '0', 10) || 0; } catch (e) { /* bo qua */ }
+    n = hoanHao ? n + 1 : 0;
+    try { localStorage.setItem(k, String(n)); } catch (e) { /* bo qua */ }
+    return n;
+  }
+
   /* ---------------- man ket qua: ky luc, sao, ngay hoc ---------------- */
   function phuKetQua(key, kq, o, ds) {
     if (!o) return;
@@ -62,40 +85,65 @@
     var soSai = ghiCauSai(key, kq, ds || []);
     // 3 sao theo ti le diem (giong man ket qua cac tro tu vung): tu 85% = 3 sao, 60% = 2, 30% = 1
     var pt = kq.toiDa ? kq.diem / kq.toiDa : 0, sao = pt >= 0.85 ? 3 : pt >= 0.6 ? 2 : pt >= 0.3 ? 1 : 0;
+    var m = T.muc();
+    if (m.id === 'de') sao = Math.min(sao, 2); // Dễ toi da 2 sao (giong khung chung)
+    var hh = chuoiHoanHao(key, pt >= 0.9), tenHH = TEN_HH[key] || '⭐ Ván hoàn hảo';
+    var dongHH = hh >= 3 ? '<div class="tc-dong is-moi">' + tenHH + ' — <b>' + hh + ' ván liền</b>! Em là cao thủ 🏅</div>'
+      : hh >= 1 ? '<div class="tc-dong is-moi">' + tenHH + '! Chuỗi <b>' + hh + '</b> ván — thêm ' + (3 - hh) + ' ván nữa để thành cao thủ 🏅</div>'
+      : '<div class="tc-dong is-nhe">Đạt từ 90% điểm để bắt đầu chuỗi ' + tenHH.toLowerCase() + '</div>';
+    var dongMuc = '<div class="tc-dong is-nhe">' + m.ic + ' Mức ' + m.ten + (m.id === 'de' && pt >= 0.85 ? ' · chơi mức Vừa để lấy 3 sao!' : '') + '</div>';
+    if (hh >= 1 && T.keuThang) T.keuThang();
     o.innerHTML =
       '<div class="tn-kq-sao tc-sao" aria-label="' + sao + ' sao">' + [0, 1, 2].map(function (i) {
         return '<span class="' + (i < sao ? 'on' : '') + '" style="animation-delay:' + (i * 0.18) + 's">' + T.anh(i < sao ? 'ui-star' : 'ui-star-empty', 'tn-kq-saoh') + '</span>';
       }).join('') + '</div>' +
       '<div class="tc-dong' + (kl.moi ? ' is-moi' : '') + '">' +
         (kl.moi ? '🏆 Kỷ lục mới: <b>' + kq.diem + '</b> điểm!' : '🏆 Kỷ lục của em: <b>' + Math.max(kl.cu, kq.diem) + '</b> điểm') + '</div>' +
+      dongHH + dongMuc +
       (window.SaoGame ? window.SaoGame.tongKetHtml() : '') +
       (ngay ? '<div class="tc-dong">🔥 Đã tính 1 ngày học — giữ chuỗi ngày học của em</div>'
         : '<div class="tc-dong is-nhe">Làm từ ' + T.SO_CAU_NGAY_HOC + ' câu trở lên để tính 1 ngày học</div>') +
       (soSai ? '<div class="tc-dong tc-on">📌 Đã lưu <b>' + soSai + ' câu</b> em làm chưa đúng vào mục ôn <a href="/#hom-nay">“Hôm nay em ôn gì”</a> trên trang chủ.</div>' : '');
   }
 
-  // Mo tro toan man hinh; trong san cua trang de nut mo lai (lo bam nham dong)
-  function moTro(hop, dinh, may, o, tuy) {
+  /* Man gioi thieu chung (chon muc Dễ / Vừa / Khó) -> bam Bat dau thi mo tro toan man hinh, vao choi ngay (batNgay);
+     trong san cua trang de nut mo lai (lo bam nham dong) + doi muc. */
+  function moTro(hop, dinh, may, o) {
+    var sk = T.khung(hop, dinh, {}), mo = false;
+    var meta = sk.goc.querySelector('.tn-meta');
+    if (meta) meta.style.display = 'none'; // diem hien trong tro toan man hinh
     function batTro() {
+      mo = true;
+      var cai = (CAI_MUC[dinh.key] || {})[T.muc().id] || {};
       var mot = {
-        choiLai: true, nutVe: '← Đổi bài · đổi trò',
+        choiLai: true, batNgay: true, nutVe: '← Đổi bài · đổi trò',
         onXong: function (kq, phu) { phuKetQua(dinh.key, kq, phu, o.cau); },
         onDong: function () { if (o.thoat) o.thoat(); }
       };
-      for (var k in tuy) mot[k] = tuy[k];
+      for (var k in cai) mot[k] = cai[k];
       may.mo({ cau: o.cau, nhan: o.nhan || '', mot: mot });
+      veDangMo();
     }
-    hop.innerHTML = '';
-    var b = T.tao('div', 'tn-moi',
-      '<div class="tn-moi-ic" aria-hidden="true">' + dinh.emoji + '</div><h2>' + T.esc(dinh.ten) + '</h2>' +
-      '<p>Trò chơi đang mở toàn màn hình.</p>');
-    var nut = T.tao('button', 'tn-nut tn-nut-chinh', '▶ Mở lại trò chơi');
-    nut.type = 'button';
-    nut.addEventListener('click', batTro);
-    b.appendChild(nut);
-    hop.appendChild(b);
-    batTro();
-    return { dung: function () { may.dong(); } };
+    function veDangMo() {
+      sk.san.innerHTML = ''; sk.duoi.innerHTML = '';
+      var m = T.muc();
+      var b = T.tao('div', 'tn-moi',
+        '<div class="tn-moi-ic" aria-hidden="true">' + dinh.emoji + '</div><h2>' + T.esc(dinh.ten) + '</h2>' +
+        '<p>Trò chơi đang mở toàn màn hình · ' + m.ic + ' Mức ' + m.ten + '.</p>');
+      var nut = T.tao('button', 'tn-nut tn-nut-chinh', '▶ Mở lại trò chơi');
+      nut.type = 'button';
+      nut.addEventListener('click', batTro);
+      var doi = T.tao('button', 'tn-nut', 'Đổi mức độ');
+      doi.type = 'button';
+      doi.addEventListener('click', gioiThieu);
+      b.appendChild(nut); b.appendChild(doi);
+      sk.san.appendChild(b);
+    }
+    function gioiThieu() {
+      T.manMoi(sk, { ic: dinh.emoji, ten: dinh.ten, luat: LUAT[dinh.key] || '', nut: 'Bắt đầu ▶' }, batTro);
+    }
+    gioiThieu();
+    return { dung: function () { if (mo) may.dong(); } };
   }
 
   T.dangKy({
@@ -114,7 +162,7 @@
     },
     mo: function (hop, o) {
       if (!window.LopBay) { hop.innerHTML = '<p class="tn-thieu">Chưa tải được trò chơi, em tải lại trang nhé.</p>'; return { dung: function () { } }; }
-      return moTro(hop, this, window.LopBay, o, { so: 8 });
+      return moTro(hop, this, window.LopBay, o);
     }
   });
 
@@ -135,7 +183,7 @@
     },
     mo: function (hop, o) {
       if (!window.LopDoanTau) { hop.innerHTML = '<p class="tn-thieu">Chưa tải được trò chơi, em tải lại trang nhé.</p>'; return { dung: function () { } }; }
-      return moTro(hop, this, window.LopDoanTau, o, { soToa: 6 });
+      return moTro(hop, this, window.LopDoanTau, o);
     }
   });
 })();

@@ -67,7 +67,54 @@
       o.stop(t0 + dai);
     } catch (e) { /* bo qua */ }
   }
-  function keuDung() { keu(660, 0.1); keu(990, 0.14, 'sine', 0.08); }
+  /* ---------------- MUC DO · CANG CHOI CANG KHO · COMBO (2026-12-27) ----------------
+     Co: "cac tro choi tat ca tang do kho va su thu vi len".
+     · Muc do (chon o man gioi thieu, nho tren may: hyv_tn_muc): Dễ / Vừa / Khó. Tro doc T.muc(), T.gio(giay),
+       T.timMuc(tim), T.heSo() (he so toc do) de doi gio, tim, toc do. Dễ toi da 2 sao man (de em muon len muc kho hon).
+     · Cang choi cang kho: T.bac() 1..5 tang moi 4 cau dung trong van -> gio ngan dan, toc do nhanh dan, de bai kho dan
+       (nhieu cau nghe / dien tu vao cau hon).
+     · Combo: dung lien tiep -> tieng "ting" cao dan, bang "Combo x5 🔥", tu 5 tro len khung choi phat sang (sot);
+       sai thi mat chuoi. Cau vang (boCau ~1/7 cau): dung duoc them sao. */
+  var MUC = {
+    de: { id: 'de', ten: 'Dễ', ic: '🌱', gio: 1.3, toc: 0.8, tim: 1, lua: 3, ghi: 'Nhiều thời gian, thêm 1 tim · tối đa 2 sao' },
+    vua: { id: 'vua', ten: 'Vừa', ic: '⭐', gio: 1, toc: 1, tim: 0, lua: 4, ghi: 'Càng chơi càng nhanh, câu càng khó' },
+    kho: { id: 'kho', ten: 'Khó', ic: '🔥', gio: 0.7, toc: 1.3, tim: -1, lua: 4, ghi: 'Ít giờ, bớt 1 tim, nhiều câu nghe và điền câu' }
+  };
+  function mucId() { try { var m = localStorage.getItem('hyv_tn_muc'); if (MUC[m]) return m; } catch (e) { /* */ } return 'vua'; }
+  function muc() { return MUC[mucId()]; }
+  var dungVan = 0, chuoiDung = 0, chuoiMax = 0;
+  function bac() { return Math.min(5, 1 + Math.floor(dungVan / 4)); }
+  function heSo() { return muc().toc * (1 + 0.08 * (bac() - 1)); }
+  function gioMuc(giay, toiThieu) { return Math.max(toiThieu || 3, Math.round(giay * muc().gio * (1 - 0.05 * (bac() - 1)))); }
+  function timMuc(n) { return Math.max(1, n + muc().tim); }
+  function vanMoi() { dungVan = 0; chuoiDung = 0; chuoiMax = 0; tatSot(); }
+  function gocTro() { return document.querySelector('.tn'); }
+  function tatSot() { var g = gocTro(); if (g) g.classList.remove('tn-sot'); }
+  var MOC = [3, 5, 8, 10, 15, 20, 25, 30, 40, 50];
+  function bangCombo(chu, loai) {
+    var g = gocTro();
+    if (!g) return;
+    var cu = g.querySelector('.tn-combo'); if (cu) cu.parentNode.removeChild(cu);
+    var b = tao('div', 'tn-combo ' + (loai || ''), chu);
+    b.setAttribute('aria-hidden', 'true');
+    g.appendChild(b);
+    setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 1300);
+  }
+  function demCombo(dung) {
+    if (dung) {
+      dungVan++; chuoiDung++; chuoiMax = Math.max(chuoiMax, chuoiDung);
+      if (MOC.indexOf(chuoiDung) !== -1) {
+        bangCombo('<b>Combo x' + chuoiDung + '</b>' + (chuoiDung >= 10 ? ' 🔥🔥' : ' 🔥'), chuoiDung >= 10 ? 'lon' : '');
+        if (chuoiDung >= 5) keu(1320, 0.12, 'triangle', 0.16);
+      } else if (dungVan % 4 === 0 && dungVan <= 16) bangCombo('⚡ Tăng tốc · mức ' + bac(), 'tang');
+      if (chuoiDung >= 5) { var g = gocTro(); if (g) g.classList.add('tn-sot'); }
+    } else {
+      if (chuoiDung >= 5) bangCombo('💔 Mất chuỗi ' + chuoiDung, 'mat');
+      chuoiDung = 0;
+      tatSot();
+    }
+  }
+  function keuDung() { var f = 1 + 0.035 * Math.min(chuoiDung, 12); keu(660 * f, 0.1); keu(990 * f, 0.14, 'sine', 0.08); }
   function keuSai() { keu(180, 0.22, 'square'); }
   // Moi cau dung +1 sao (sao-game.js); sai thi dat lai chuoi dung lien tiep
   function ghiSao(dung) { if (window.SaoGame) { if (dung) window.SaoGame.dung(); else window.SaoGame.sai(); } }
@@ -187,16 +234,17 @@
   }
   var kieuTruoc = '';
   function chonKieu(vocab, tu, soLua, dai) {
-    var ung = ['zh', 'zh', 'vn', 'vn'];
+    var kho = mucId() === 'kho' || bac() >= 4, de = mucId() === 'de';
+    var ung = kho ? ['zh', 'vn', 'vn'] : ['zh', 'zh', 'vn', 'vn'];
     function du(k) { return khoDu(vocab, tu, k).length >= soLua - 1; }
-    if (coNghe() && du('nghe')) ung.push('nghe', 'nghe');
-    if (cauKhoet(tu, dai) && du('cau')) ung.push('cau', 'cau');
+    if (coNghe() && du('nghe')) ung.push.apply(ung, de ? ['nghe'] : kho ? ['nghe', 'nghe', 'nghe'] : ['nghe', 'nghe']);
+    if (cauKhoet(tu, dai) && du('cau')) ung.push.apply(ung, de ? ['cau'] : kho ? ['cau', 'cau', 'cau'] : ['cau', 'cau']);
     if (tu.hinh && /^Danh từ/.test(tu.pos || '') && du('tranh')) ung.push('tranh', 'tranh');
     var khac = ung.filter(function (k) { return k !== kieuTruoc; }); // khong hoi 2 cau lien cung dang
     return khac[Math.floor(Math.random() * khac.length)];
   }
   function cauHoi(vocab, tu, kieu, soLua, dai) {
-    soLua = Math.min(soLua || 4, vocab.length + (muonVan ? muonVan.length : 0));
+    soLua = Math.min(soLua || 4, muc().lua < 4 ? Math.max(2, muc().lua) : 99, vocab.length + (muonVan ? muonVan.length : 0));
     kieu = kieu || chonKieu(vocab, tu, soLua, dai || 22);
     kieuTruoc = kieu;
     var laZh = kieu === 'nghe' ? Math.random() < 0.5 : kieu !== 'zh';   // lua chon la chu Han?
@@ -223,8 +271,8 @@
      hoi T.deHon() de cho them giay; tra loi dung 1 cau la ve muc cu. */
   var chuoiSai = 0;
   var tuVan = null; // tu vung cua van dang choi (Arcade.mo)
-  function demChuoi(dung) { chuoiSai = dung ? 0 : chuoiSai + 1; }
-  function deHon() { return chuoiSai >= 2; }
+  function demChuoi(dung) { chuoiSai = dung ? 0 : chuoiSai + 1; demCombo(dung); }
+  function deHon() { return chuoiSai >= 2 && mucId() !== 'kho'; } // muc Kho: khong giam do kho
   function xepTu(ds) { return window.NhoTu ? window.NhoTu.xep(ds) : tron(ds); }
   function ghiTu(tu, dung) {
     if (!tu || !tu.zh) return;
@@ -234,7 +282,7 @@
   // Bo cau xoay vong: het luot thi tron lai, khong lap mot tu hai lan lien. Tu lam sai quay lai sau 3 cau (toi da 2 lan / van).
   // dai: cau dien tu dai toi da may chu (tro tinh gio dung cau ngan)
   function boCau(vocab, dai) {
-    var hang = [], truoc = null, lai = {};
+    var hang = [], truoc = null, lai = {}, soCauBo = 0;
     function nap() { return xepTu(vocab).reverse(); } // lay tu cuoi hang
     boDang = function (tu) {
       if (vocab.length < 6 || vocab.indexOf(tu) < 0 || (lai[tu.zh] = (lai[tu.zh] || 0) + 1) > 2) return;
@@ -248,7 +296,9 @@
       var tu = hang.pop();
       if (truoc && tu.zh === truoc.zh && hang.length) { hang.unshift(tu); tu = hang.pop(); }
       truoc = tu;
-      return cauHoi(vocab, tu, kieu, soLua, dai);
+      var q = cauHoi(vocab, tu, kieu, soLua, dai);
+      if (++soCauBo > 2 && Math.random() < 1 / 7) q.vang = true; // cau vang: dung duoc them sao
+      return q;
     };
   }
 
@@ -258,7 +308,10 @@
   var HINH = ['▲', '◆', '●', '■'];
   function oDapAn(hop, q, cb, tuy) {
     tuy = tuy || {};
-    var luoi = tao('div', 'tn-lua tn-lua-' + q.lua.length + (tuy.nho ? ' tn-lua-nho' : ''));
+    var vang = q.vang && !tuy.khongGhi;
+    var luoi = tao('div', 'tn-lua tn-lua-' + q.lua.length + (tuy.nho ? ' tn-lua-nho' : '') + (vang ? ' tn-lua-vang' : ''));
+    var nhanVang = vang ? hop.appendChild(tao('div', 'tn-vang-nhan', '⭐ Câu vàng · đúng được thêm sao')) : null;
+    Array.prototype.forEach.call(hop.querySelectorAll('.tn-vang-nhan'), function (x) { if (x !== nhanVang) x.parentNode.removeChild(x); }); // nhan cau truoc con sot
     var xong = false;
     q.lua.forEach(function (t, i) {
       var b = tao('button', 'tn-o tn-o' + i + (q.laZh ? ' is-zh' : ''),
@@ -276,6 +329,7 @@
           });
         }
         if (dung) keuDung(); else { keuSai(); rung(120); }
+        if (dung && vang) { ghiSao(true); bangCombo('⭐ Câu vàng! +1 sao', 'vang'); }
         // cau dien tu: dien chu dung vao cho trong
         var goc = hop.closest && hop.closest('.tn');
         if (goc) Array.prototype.forEach.call(goc.querySelectorAll('.tn-trong'), function (x) { x.textContent = x.getAttribute('data-tn-dap'); x.classList.add('is-hien'); });
@@ -285,7 +339,7 @@
       luoi.appendChild(b);
     });
     hop.appendChild(luoi);
-    return function () { xong = true; if (luoi.parentNode) luoi.parentNode.removeChild(luoi); };
+    return function () { xong = true; if (luoi.parentNode) luoi.parentNode.removeChild(luoi); if (nhanVang && nhanVang.parentNode) nhanVang.parentNode.removeChild(nhanVang); };
   }
 
   /* ---------------- khung tro choi ---------------- */
@@ -401,6 +455,10 @@
     if (kq.thang === true && sao < 2) sao = 2;
     // tro tinh gio, lam duoc bao nhieu cau thi tinh bay nhieu: trung 1–2 cau roi het gio chua duoc 2–3 sao
     if (/^(chemqua|doantau)$/.test(key) && kq.dung < SO_CAU_NGAY_HOC) sao = Math.min(sao, 1);
+    var mKq = muc();
+    if (mKq.id === 'de') sao = Math.min(sao, 2); // Dễ: toi da 2 sao — muon 3 sao thi choi muc Vừa / Khó
+    var cMax = Math.max(chuoiMax, kq.chuoi || 0);
+    tatSot();
     var kl = kyLuc(key, kq.diem);
     var tinhNgay = ghiNgayHoc(kq);
     var b = tao('div', 'tn-ketqua');
@@ -410,13 +468,14 @@
       }).join('') + '</div>' +
       '<div class="tn-kq-tit">' + esc(kq.loi || (kq.thang === false ? 'Suýt nữa rồi!' : sao >= 3 ? 'Xuất sắc!' : sao >= 2 ? 'Giỏi lắm!' : 'Cố lên nhé!')) + '</div>' +
       '<div class="tn-kq-diem">' + kq.diem + ' <small>điểm</small></div>' +
-      '<div class="tn-kq-chi">Đúng ' + kq.dung + '/' + kq.tong + (kq.chuoi > 1 ? ' · chuỗi dài nhất ' + kq.chuoi : '') + '</div>' +
+      '<div class="tn-kq-chi">Đúng ' + kq.dung + '/' + kq.tong + (cMax > 1 ? ' · combo dài nhất ' + cMax : '') + '</div>' +
+      '<div class="tn-kq-muc m-' + mKq.id + '">' + mKq.ic + ' Mức ' + mKq.ten + (mKq.id === 'de' && kq.tong && kq.dung / kq.tong >= 0.9 ? ' · chơi mức Vừa để lấy 3 sao!' : mKq.id === 'kho' && sao >= 3 ? ' · cao thủ!' : '') + '</div>' +
       '<div class="tn-kq-kl">' + (kl.moi ? anh('ui-trophy') + ' Kỷ lục mới!' : 'Kỷ lục của em: ' + Math.max(kl.cu, kq.diem)) + '</div>' +
       (tinhNgay ? '<div class="tn-kq-ngay">🔥 Đã tính 1 ngày học — giữ chuỗi ngày học của em</div>'
         : '<div class="tn-kq-ngay is-chua">Làm từ ' + SO_CAU_NGAY_HOC + ' câu trở lên để tính 1 ngày học</div>');
     var nut = tao('button', 'tn-nut tn-nut-chinh', '↻ Chơi lại');
     nut.type = 'button';
-    nut.addEventListener('click', function () { nhac(); if (window.NhoTu) window.NhoTu.batDauVan(); chuoiSai = 0; choiLai(); });
+    nut.addEventListener('click', function () { nhac(); if (window.NhoTu) window.NhoTu.batDauVan(); chuoiSai = 0; vanMoi(); choiLai(); });
     b.appendChild(nut);
     var soXep = window.NhoTu ? window.NhoTu.hetVan(kq.saiDs) : 0;
     if (kq.saiDs && kq.saiDs.length) {
@@ -442,6 +501,7 @@
     // San choi /game: ghi sao man, nut man tiep theo, gui ky luc len tai khoan (game-hub.js)
     if (window.TroNha.sauVan) window.TroNha.sauVan({ key: key, diem: kq.diem, sao: sao, hop: b, nut: nut });
     if (sao >= 2) keuThang();
+    if (sao >= 3 && !itChuyenDong) phaoGiay(b);
     setTimeout(function () { try { (b.querySelector('.tn-nut-chinh') || nut).focus(); } catch (e) { /* */ } }, 50);
   }
 
@@ -492,6 +552,22 @@
 
   /* ---------------- man gioi thieu truoc khi choi ----------------
      t = { ic, ten, luat (html), nut }. Bam nut -> batDau(). */
+  // Phao giay khi duoc 3 sao (CSS tn-phao)
+  function phaoGiay(hop) {
+    var o = tao('div', 'tn-phao');
+    o.setAttribute('aria-hidden', 'true');
+    var mau = ['#e5484d', '#f6c24a', '#2f9e5b', '#3b82f6', '#e8792d', '#b05bd6'];
+    for (var i = 0; i < 36; i++) {
+      var p = tao('i');
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.background = mau[i % mau.length];
+      p.style.animationDelay = (Math.random() * 0.5) + 's';
+      p.style.animationDuration = (1.4 + Math.random() * 1.2) + 's';
+      o.appendChild(p);
+    }
+    hop.appendChild(o);
+    setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 3200);
+  }
   function manMoi(sk, t, batDau) {
     sk.san.innerHTML = '';
     sk.duoi.innerHTML = '';
@@ -499,9 +575,30 @@
     var b = tao('div', 'tn-moi',
       '<div class="tn-moi-ic" aria-hidden="true">' + (t.ic || '🎮') + '</div>' +
       '<h2>' + esc(t.ten) + '</h2><p>' + (t.luat || '') + '</p>');
+    if (!t.khongMuc) {
+      var chon = tao('div', 'tn-muc');
+      chon.setAttribute('role', 'group');
+      chon.setAttribute('aria-label', 'Mức độ');
+      var ghi = tao('p', 'tn-muc-ghi');
+      var veMuc = function () {
+        var id = mucId();
+        Array.prototype.forEach.call(chon.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-muc') === id ? 'true' : 'false'); });
+        ghi.textContent = MUC[id].ghi;
+      };
+      ['de', 'vua', 'kho'].forEach(function (id) {
+        var m = MUC[id], x = tao('button', 'tn-muc-o m-' + id, '<span aria-hidden="true">' + m.ic + '</span> ' + m.ten);
+        x.type = 'button';
+        x.setAttribute('data-muc', id);
+        x.addEventListener('click', function () { try { localStorage.setItem('hyv_tn_muc', id); } catch (e) { /* */ } veMuc(); });
+        chon.appendChild(x);
+      });
+      b.appendChild(chon);
+      b.appendChild(ghi);
+      veMuc();
+    }
     var nut = tao('button', 'tn-nut tn-nut-chinh', esc(t.nut || 'Bắt đầu ▶'));
     nut.type = 'button';
-    nut.addEventListener('click', function () { nhac(); batDau(); });
+    nut.addEventListener('click', function () { nhac(); vanMoi(); batDau(); });
     b.appendChild(nut);
     sk.san.appendChild(b);
     setTimeout(function () { try { nut.focus(); } catch (e) { /* */ } }, 50);
@@ -510,9 +607,9 @@
   /* ---------------- dang ky ---------------- */
   var KHO = {}, THU_TU = [];
   window.TroNha = {
-    tao: tao, tron: tron, esc: esc, doc: doc, anh: anh, keu: keu, keuDung: function (khongSao, tu) { keuDung(); if (!khongSao) ghiSao(true); ghiTu(tu, true); demChuoi(true); },
+    tao: tao, tron: tron, esc: esc, doc: doc, anh: anh, keu: keu, keuDung: function (khongSao, tu) { keuDung(); if (!khongSao) ghiSao(true); ghiTu(tu, true); if (!khongSao) demChuoi(true); else chuoiSai = 0; },
     keuSai: function (tu) { keuSai(); ghiSao(false); ghiTu(tu, false); demChuoi(false); }, xepTu: xepTu, ghiTu: ghiTu, keuThang: keuThang, rung: rung,
-    deHon: deHon,
+    deHon: deHon, muc: muc, bac: bac, heSo: heSo, gio: gioMuc, timMuc: timMuc, combo: function () { return chuoiDung; }, vanMoi: vanMoi,
     itChuyenDong: itChuyenDong,
     cauHoi: cauHoi, boCau: boCau, buMuon: buMuon, coNghe: coNghe, deNghe: deNghe, cungAm: cungAm, nhieu: nhieu, oDapAn: oDapAn, khung: khung, demNguoc: demNguoc, ketQua: ketQua, manMoi: manMoi,
     docKyLuc: docKyLuc, kyLuc: kyLuc, ghiNgayHoc: ghiNgayHoc, SO_CAU_NGAY_HOC: SO_CAU_NGAY_HOC,
@@ -551,6 +648,7 @@
       if (window.NhoTu) window.NhoTu.batDauVan();
       boDang = null;
       chuoiSai = 0;
+      vanMoi();
       tuVan = o.vocab; // man ket qua: nut "On ngay cac tu sai" lay dap an nhieu tu day
       datMuon(o.muon, o.vocab); // bai it tu: dap an nhieu muon tu bai cung cap (chi lam lua chon sai)
       nhac();

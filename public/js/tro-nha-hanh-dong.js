@@ -54,7 +54,9 @@
      Zombie khac dung lai truoc hang rao (khong pha nha), chi con dang
      duoc hoi moi treo rao vao nha -> mat 1 tim. Moi con duoc hoi luon
      dung dau lan cua no nen phim 1-4 chon dung con dau lan.
-     Ha 35 con la thang, het 3 tim la thua. Cu 5 con len mot dot.     */
+     Ha 35 con la thang, het 3 tim la thua. Cu 5 con len mot dot.
+     2026-12-27: muc do (T.muc) + cang choi cang nhanh (T.heSo, toi da x1.6);
+     combo 5 / 10 / 15... -> ❄️ dong bang ca bay 3 giay.               */
   T.dangKy({
     key: 'zombie',
     ten: 'Chặn Zombie',
@@ -64,7 +66,7 @@
     moTa: 'Zombie cầm biển chữ Hán tiến về nhà — chạm đúng con mang chữ có nghĩa ở đề bài để chặn nó lại.',
     canToiThieu: 4,
     mo: function (hop, o) {
-      var THANG = 35, TIM = 3;
+      var THANG = 35, TIM = T.timMuc(3), BANG = 3;
       var cham = T.itChuyenDong ? 1.35 : 1;     // giam chuyen dong -> zombie di cham hon
       var sk = T.khung(hop, this, { tim: TIM });
       var layTu = hangTu(o.vocab);
@@ -123,9 +125,12 @@
       function dot() { return 1 + Math.floor(st.giet / 5); }
       // em vua sai 2 lan lien (T.deHon): zombie moi di cham hon 30%, ra thua hon cho em kip doc
       function chamDe() { return cham * (T.deHon() ? 1.3 : 1); }
-      function tocDo() { return 85 / (Math.max(4.5, 12 - (dot() - 1) * 2) * chamDe()); }   // % / giay
-      function khoangSinh() { return Math.max(0.9, 2.6 - (dot() - 1) * 0.45) * chamDe() * (0.8 + Math.random() * 0.4); }
-      function toiDa() { return Math.min(o.vocab.length, L * 2, 3 + dot()); }
+      // he so muc do + bac trong van (doc moi khung hinh); chan x1.6 cho dien thoai van kip cham
+      function heSo() { return Math.min(1.6, T.heSo()); }
+      function tocDo() { return 85 / (Math.max(4.5, 12 - (dot() - 1) * 2) * chamDe()) * heSo(); }   // % / giay
+      function khoangSinh() { return Math.max(0.9, 2.6 - (dot() - 1) * 0.45) * chamDe() * (0.8 + Math.random() * 0.4) / heSo(); }
+      // Dễ it zombie gay roi hon, Khó them 1 con
+      function toiDa() { var id = T.muc().id; return Math.min(o.vocab.length, L * 2, (id === 'de' ? 2 : id === 'kho' ? 4 : 3) + dot()); }
 
       function trongLan(l) {
         return st.ds.filter(function (z) { return z.lan === l; }).sort(function (a, b) { return a.x - b.x; });
@@ -174,8 +179,8 @@
         m.muc = true;
         // 1/3 so con hoi bang tieng: nghe doc roi tim chu (khong con nao khac tren san doc giong)
         m.nghe = Math.random() < 0.34 && !st.ds.some(function (x) { return x !== m && T.cungAm(x.tu, m.tu); });
-        // con o gan nha duoc di cham lai de em kip doc
-        var minT = Math.max(2, 3.8 - (dot() - 1) * 0.4) * cham;
+        // con o gan nha duoc di cham lai de em kip doc (Dễ lau hon, Khó / bac cao nhanh hon, it nhat 2 giay)
+        var minT = Math.max(2, (3.8 - (dot() - 1) * 0.4) * T.muc().gio * (1 - 0.04 * (T.bac() - 1))) * cham;
         m.vMuc = Math.min(tocDo(), Math.max(1, (m.x - nha) / minT));
         if (m.cho) { m.cho = false; m.el.classList.remove('tn-zb-cho'); }
         st.muc = m;
@@ -216,8 +221,20 @@
         sau(function () { go(z.el); }, 500);
         st.muc = null;
         if (st.giet >= THANG) { ketThuc(true); return; }
-        if (dot() > dotCu) baoDot();
+        // combo 5, 10, 15... (dem chung T.combo) -> dong bang ca bay
+        var c = T.combo(), bang = c >= 5 && c % 5 === 0, dotMoi = dot() > dotCu;
+        if (bang) dongBang();
+        if (dotMoi || bang) baoDot(bang ? (dotMoi ? 'Đợt ' + dot() + ' · ' : '') + '❄️ Đóng băng ' + BANG + ' giây!' : '', bang);
         chonMuc();
+      }
+      function dongBang() {
+        st.bang = st.t + BANG;
+        san.classList.add('tn-zb-bang');
+        T.keu(1568, 0.12, 'sine'); T.keu(2093, 0.16, 'sine', 0.09);
+      }
+      function heBang() {
+        st.bang = 0;
+        if (san) san.classList.remove('tn-zb-bang');
       }
       function saiZ(z) {
         z.nhanh = st.t + 1.2;                     // chay nhanh mot luc
@@ -261,8 +278,8 @@
         if (st.tim <= 0) { ketThuc(false); return; }
         chonMuc();
       }
-      function baoDot() {
-        var b = T.tao('div', 'tn-zb-bao', 'Đợt ' + dot() + '!');
+      function baoDot(chu, bang) {
+        var b = T.tao('div', 'tn-zb-bao' + (bang ? ' bang' : ''), T.esc(chu || 'Đợt ' + dot() + '!'));
         san.appendChild(b);
         T.keu(440, 0.15, 'triangle');
         T.keu(330, 0.2, 'triangle', 0.14);
@@ -277,6 +294,8 @@
         var dt = Math.min(0.1, (t - truoc) / 1000);
         truoc = t;
         st.t += dt;
+        // dang dong bang: ca bay dung yen, khong sinh them
+        if (st.bang) { if (st.t < st.bang) return; heBang(); }
         // sinh them zombie
         st.cho -= dt;
         if (st.cho <= 0) {
@@ -328,7 +347,8 @@
 
       function moi() {
         xoaHen();
-        st = { ds: [], muc: null, giet: 0, diem: 0, tim: TIM, chuoi: 0, dai: 0, saiLan: 0, sai: [], t: 0, cho: 1.6 };
+        TIM = T.timMuc(3);                        // muc do em chon o man gioi thieu
+        st = { ds: [], muc: null, giet: 0, diem: 0, tim: TIM, chuoi: 0, dai: 0, saiLan: 0, sai: [], t: 0, cho: 1.6 / heSo(), bang: 0 };
         dungSan();
         sk.diem(0);
         sk.tim(TIM, TIM);
@@ -380,6 +400,7 @@
         ten: 'Chặn Zombie',
         luat: 'Zombie cầm biển <b>chữ Hán</b> đang tiến về nhà em! Đọc nghĩa tiếng Việt ở trên rồi <b>chạm đúng zombie</b> mang chữ đó. ' +
           'Chạm nhầm bị trừ điểm, để zombie vào nhà mất ❤️. Chặn đủ <b>' + THANG + ' con</b> là thắng. ' +
+          'Đúng liền <b>5 con</b>: ❄️ cả bầy bị <b>đóng băng ' + BANG + ' giây</b>! ' +
           '<br><small>Máy tính: bấm phím 1–4 để chọn con đầu mỗi làn.</small>'
       }, moi);
 
@@ -402,7 +423,9 @@
      mot luc. De bai la nghia tieng Viet -> vuot (hoac cham) chem qua dung.
      Chem nham qua sai hoac bom 💣 mat 1 tim. Qua dung roi khoi man hinh thi
      duoc tung lai, khong tru gi. 60 giay + 3 tim. Chem nhanh lien tiep
-     duoc combo. Toa do luu theo ti le (0-1) cua san, doi ra px khi ve.  */
+     duoc combo. Toa do luu theo ti le (0-1) cua san, doi ra px khi ve.
+     2026-12-27: muc do (gio ca van x T.muc().gio, tim T.timMuc, toc do T.heSo toi da x1.45,
+     bom nhieu hon o muc Khó); 10 giay cuoi "nuoc rut": diem x2, qua tung day hon.  */
   T.dangKy({
     key: 'chemqua',
     ten: 'Chém hoa quả',
@@ -412,7 +435,7 @@
     moTa: 'Hoa quả mang chữ Hán bay lên — vuốt chém đúng quả có nghĩa ở đề bài, tránh quả sai và bom 💣.',
     canToiThieu: 4,
     mo: function (hop, o) {
-      var GIAY = 60, TIM = 3, TOI_DA = 5;
+      var GIAY = Math.round(60 * T.muc().gio), TIM = T.timMuc(3), TOI_DA = 5, RUT = 10;
       // [ten hinh, mau nuoc khi chem]
       var QUA = [['watermelon', 'red'], ['orange', 'orange'], ['apple', 'yellow'], ['strawberry', 'red'],
         ['kiwi', 'green'], ['lemon', 'yellow'], ['peach', 'orange'], ['pear', 'green']];
@@ -470,7 +493,11 @@
       /* ----- qua ----- */
       // em vua sai 2 lan lien (T.deHon): qua bay cham hon, tung thua hon
       function chamDe() { return cham * (T.deHon() ? 0.8 : 1); }
-      function trongLuc() { return 1.4 * chamDe() * (1 + Math.min(0.3, st.t / GIAY * 0.3)); }   // don vi: H / giay^2
+      // he so toc do muc do + bac (doc luc tung); chan x1.45 vi qua bay nhanh hon = trong luc x he so^2
+      function heSo() { return Math.min(1.45, T.heSo()); }
+      function trongLuc() { var k = heSo(); return 1.4 * chamDe() * (1 + Math.min(0.3, st.t / GIAY * 0.3)) * k * k; }   // don vi: H / giay^2
+      // 10 giay cuoi: nuoc rut, diem x2
+      function nuocRut() { return GIAY - st.t <= RUT; }
       function tuTren() {
         var a = st.ds.filter(function (f) { return f.tu; }).map(function (f) { return f.tu; });
         if (st.muc) a.push(st.muc);
@@ -556,10 +583,10 @@
           st.dung++; st.chuoi++; st.dai = Math.max(st.dai, st.chuoi);
           st.combo = st.t - st.lanCuoi < 2.5 ? st.combo + 1 : 1;
           st.lanCuoi = st.t;
-          var cong = 10 + Math.min(4, st.combo - 1) * 5;
+          var cong = (10 + Math.min(4, st.combo - 1) * 5) * (st.rut ? 2 : 1);
           st.diem += cong;
           sk.diem(st.diem);
-          sk.bay('+' + cong + (st.combo >= 2 ? ' Combo x' + st.combo : ''), st.combo >= 2 ? 'vang' : '');
+          sk.bay('+' + cong + (st.rut ? ' ⚡×2' : '') + (st.combo >= 2 ? ' Combo x' + st.combo : ''), st.combo >= 2 || st.rut ? 'vang' : '');
           T.keuDung(false, f.tu);
           T.doc(f.tu.zh);
           chonMuc();
@@ -692,18 +719,20 @@
         var con = Math.max(0, Math.ceil(GIAY - st.t));
         if (con !== st.giay) { st.giay = con; sk.gio(con); }
         if (st.t >= GIAY) { ketThuc(false); return; }
+        if (!st.rut && nuocRut()) batRut();
         // tung qua dung (luon co tren san) va qua nhieu / bom
         st.choMuc -= dt;
         st.cho -= dt;
-        var co = coMuc();
+        var co = coMuc(), mId = T.muc().id;
         if (!co && st.muc && st.choMuc <= 0 && st.ds.length < TOI_DA) { taoQua(st.muc); co = true; }
         if (st.cho <= 0) {
-          st.cho = (Math.max(0.6, 1.3 - st.t / GIAY) + Math.random() * 0.4) / chamDe();
-          var toiDa = st.t < 10 ? 3 : st.t < 30 ? 4 : 5;
+          st.cho = (Math.max(0.6, 1.3 - st.t / GIAY) + Math.random() * 0.4) / chamDe() / heSo() * (st.rut ? 0.8 : 1);
+          var toiDa = st.t < GIAY / 6 ? 3 : st.t < GIAY / 2 ? 4 : 5;
+          if (mId === 'de') toiDa = Math.min(4, toiDa);   // Dễ: it qua mot luc
           if (!co) toiDa--;                       // chua cho cho qua dung
           if (st.ds.length < toiDa) {
             var coBom = st.ds.some(function (f) { return !f.tu; });
-            if (st.t > 6 && !coBom && Math.random() < 0.26) taoQua(null);
+            if (st.t > 6 && !coBom && Math.random() < (mId === 'de' ? 0.16 : mId === 'kho' ? 0.34 : 0.26)) taoQua(null);
             else {
               var tu = layTu(tuTren());
               if (tu) taoQua(tu);
@@ -727,6 +756,17 @@
         veVet(performance.now());
       }
 
+      // Bat dau nuoc rut: bang thong bao + san vien vang
+      function batRut() {
+        st.rut = true;
+        san.classList.add('tn-cq-rut');
+        var b = T.tao('div', 'tn-cq-bao', '⚡ ' + RUT + ' giây cuối · điểm ×2!');
+        b.setAttribute('aria-hidden', 'true');
+        san.appendChild(b);
+        T.keu(784, 0.12, 'triangle'); T.keu(1175, 0.18, 'triangle', 0.12);
+        sau(function () { go(b); }, 1700);
+      }
+
       function ketThuc(hetTim) {
         choi = false;
         if (raf) { cancelAnimationFrame(raf); raf = 0; }
@@ -748,8 +788,10 @@
 
       function moi() {
         xoaHen();
+        GIAY = Math.round(60 * T.muc().gio);       // muc do em chon o man gioi thieu: Dễ 78 giây, Vừa 60, Khó 42
+        TIM = T.timMuc(3);
         st = {
-          ds: [], muc: null, diem: 0, dung: 0, saiLan: 0, sai: [], tim: TIM, chuoi: 0, dai: 0,
+          ds: [], muc: null, diem: 0, dung: 0, saiLan: 0, sai: [], tim: TIM, chuoi: 0, dai: 0, rut: false,
           combo: 0, lanCuoi: -9, t: 0, giay: -1, cho: 0.8, choMuc: 0,
           vet: [], net: 0, vuot: null, cuoi: null, rect: null, coVe: false
         };
@@ -788,7 +830,8 @@
         ic: anh('tn-moi-anh', 'fruit-watermelon'),
         ten: 'Chém hoa quả',
         luat: 'Hoa quả mang <b>chữ Hán</b> bay lên. Đọc nghĩa tiếng Việt ở trên rồi <b>vuốt (hoặc chạm)</b> chém đúng quả đó. ' +
-          'Chém nhầm quả sai hay bom 💣 mất ❤️. Chém nhanh liên tiếp được <b>combo</b>. Có <b>60 giây</b>! ' +
+          'Chém nhầm quả sai hay bom 💣 mất ❤️. Chém nhanh liên tiếp được <b>combo</b>. Có khoảng <b>1 phút</b> (mức Dễ thêm giờ, Khó bớt giờ) — ' +
+          '<b>' + RUT + ' giây cuối</b> là nước rút ⚡ <b>điểm ×2</b>! ' +
           '<br><small>Máy tính: bấm phím 1–' + TOI_DA + ' theo số trên quả.</small>'
       }, moi);
 

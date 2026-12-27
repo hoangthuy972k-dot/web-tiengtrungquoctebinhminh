@@ -1,12 +1,7 @@
 /* Tro choi tu choi o nha — Keo co, Doan tau tri thuc, Lat manh ghep */
 
 /* ══════════════ KEO CO ══════════════ */
-.tn-kc-muc { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-.tn-kc-muc-nut { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 16px; min-width: 96px; }
-.tn-kc-muc-nut small { font-size: .72rem; font-weight: 700; color: var(--fg-text-muted); }
-.tn-kc-muc-nut[aria-pressed="true"] { background: var(--tn-vang); color: #4a2c08; box-shadow: 0 4px 0 var(--tn-vang-dam); }
-.tn-kc-muc-nut[aria-pressed="true"] small { color: #6b4405; }
-
+/* (2026-12-27: bo nut chon do kho rieng — dung bo chon Dễ/Vừa/Khó chung cua tro-nha.js) */
 .tn-kc-dau { display: flex; flex-direction: column; gap: 6px; }
 .tn-kc-nhan { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: .9rem; }
 .tn-kc-nhan-em, .tn-kc-nhan-may { display: inline-flex; align-items: center; gap: 4px; }
@@ -151,6 +146,16 @@
 .tn-dt-ray.chay .tn-dt-dau { animation: tnDtLac 1.2s ease-in-out infinite; }
 .tn-dt-ray.chay .tn-dt-dau.hu { animation: tnDtHu .4s ease; }
 .tn-dt-hoi { display: flex; flex-direction: column; }
+/* Thanh "tau sap chay" cua tung cau (JS cap nhat do rong) */
+.tn-dt-ga { display: flex; align-items: center; gap: 8px; margin: 8px 2px 0; font-size: 1rem; }
+.tn-dt-ga i { flex: 1; height: 8px; border-radius: 999px; background: var(--color-gray-100); overflow: hidden; }
+.tn-dt-ga b { display: block; height: 100%; width: 100%; border-radius: 999px; background: #4fc3f7; }
+.tn-dt-ga b.gap { background: var(--tn-a, #e5484d); }
+/* 10 giay cuoi: nuoc rut x2 — vien vang phat sang */
+.tn-dt-ray.rut { border-color: #e0960c; box-shadow: 0 0 0 3px #ffd23f, 0 0 18px rgba(255, 210, 63, .75); }
+.tn-dt-ray.rut .tn-dt-dem { background: #ffd23f; }
+.tn-dt-ray.rut.chay { animation: tnDtRut .9s ease-in-out infinite; }
+@keyframes tnDtRut { 50% { box-shadow: 0 0 0 3px #ffd23f, 0 0 28px rgba(255, 210, 63, .95); } }
 @keyframes tnDtRay { to { background-position: 22px 0, 0 0; } }
 @keyframes tnDtKhoi { 0% { opacity: 0; transform: translate(0, 0) scale(.5); } 15% { opacity: .95; } 100% { opacity: 0; transform: translate(26px, -30px) scale(1.5); } }
 @keyframes tnDtLac { 50% { transform: translateY(-2px); } }
@@ -184,6 +189,9 @@
 .tn-mg-hinh.la-chu.c3 { font-size: 3.2rem; font-size: 28cqi; }
 .tn-mg-hinh.la-chu.c4 { font-size: 2.4rem; font-size: 21cqi; }
 .tn-mg-tranh.lo .tn-mg-hinh { animation: tnMgLo .6s cubic-bezier(.3, 1.4, .5, 1); }
+/* Muc Khó: tranh sau cac manh bi mo nhoe, lat cang nhieu manh cang ro (JS dat --nhoe) */
+.tn-mg-tranh.nhoe:not(.lo) .tn-mg-hinh { filter: blur(var(--nhoe, 7px)) saturate(.7); }
+.tn-mg-vangnhac { font-size: .88rem; color: #8a5a00; }
 .tn-mg-luoi { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 0; }
 .tn-mg-o {
   font: inherit; border: none; margin: 0; padding: 0; cursor: pointer; color: #fff; border-radius: 0;
@@ -244,6 +252,6 @@
   .tn-kc-nguoi { transition: none; }
   .tn-kc-nguoi, .tn-kc-dau.thang .tn-kc-em, .tn-kc-dau.thua .tn-kc-may,
   .tn-dt-dau, .tn-dt-toa, .tn-dt-duong, .tn-mg-o.dang-chon, .tn-mg-tranh.lo .tn-mg-hinh,
-  .tn-mg-tranh.lo::before, .tn-mg-tranh.lo::after { animation: none !important; }
+  .tn-mg-tranh.lo::before, .tn-mg-tranh.lo::after, .tn-dt-ray.rut { animation: none !important; }
   .tn-dt-khoi { display: none; }
 }

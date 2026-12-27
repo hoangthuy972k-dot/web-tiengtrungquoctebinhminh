@@ -56,6 +56,9 @@
 .tn-dm-o.is-co { background: linear-gradient(180deg, #fff1bf 0%, #ffd77a 100%); box-shadow: inset 0 -6px 0 #e9a93a, 0 3px 0 #1f5e43; }
 .tn-dm-o.is-co::before { background: #fffaf0; }
 .tn-dm-o.is-co .tn-dm-hinh { animation: tnDmCo .32s cubic-bezier(.3, 1.6, .5, 1) both; transform-origin: 40% 90%; }
+/* May do (combo 5) vua cam co: vien xanh sang nhap nhay */
+.tn-dm-o.is-co.is-do { outline: 3px solid #3f7fe0; outline-offset: -3px; animation: tnDmDo .6s ease-in-out 3; }
+@keyframes tnDmDo { 50% { outline-color: #9cc4ff; filter: brightness(1.15); } }
 .tn-dm-o.is-mo, .tn-dm-o.is-no, .tn-dm-o.is-lo, .tn-dm-o.is-cosai { cursor: default; }
 .tn-dm-o.is-mo::before, .tn-dm-o.is-no::before, .tn-dm-o.is-lo::before, .tn-dm-o.is-cosai::before { display: none; }
 /* Da mo: nen kem phang, thap hon o chua mo mot chut */
@@ -199,6 +202,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .tn-dm-o, .tn-dm-o.is-mo, .tn-dm-o.is-no, .tn-dm-hop, .tn-kt-chu.nhac, .tn-kt-o.is-dung, .tn-kt-o.is-loi,
-  .tn-dm-o.is-co .tn-dm-hinh, .tn-dm-nutco.is-bat .tn-ic, .tn-kt-dich { animation: none !important; transition: none !important; }
+  .tn-dm-o.is-co .tn-dm-hinh, .tn-dm-nutco.is-bat .tn-ic, .tn-kt-dich, .tn-dm-o.is-co.is-do { animation: none !important; transition: none !important; }
   .tn-kt-the { transition: none; }
 }

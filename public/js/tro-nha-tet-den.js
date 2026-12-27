@@ -8,6 +8,9 @@
    May khong doc duoc tieng Trung (khong co giong zh / loi): hien NGHIA tieng Viet thay cho
    tieng doc, khong tru diem (cung cach tro-nha-noel-cay.js).
    Chi hien trong mua Tet (xem tro-nha-tet.js) hoac khi them ?tet=1. Khong hien pinyin.
+   Muc do (2026-12-27, T.muc): tim = T.timMuc(3) (Dễ 4 · Vừa 3 · Khó 2); Dễ 3 den. Moi tu co gio = T.gio(12, 5):
+     Dễ 16→12 · Vừa 12→10 · Khó 8→7 giay; het gio = sai. Den dung dua nhanh dan theo T.heSo() (3.6 giay / heSo).
+   🎆 Phao hoa: cu 5 den dung lien tiep — phao hoa no tren troi, duoc them 1 tim (tim day thi +20 diem).
    ══════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -15,7 +18,7 @@
   if (!T || !G || !G.trongMua()) return;
 
   var KEY = 'tet-den';
-  var TIM = 3, SO_TU = 12, SO_DEN = 4;
+  var TIM = 3, SO_TU = 12, SO_DEN = 4, GIO_NGHE = 12, MOC_PHAO = 5;
   var MAU = ['#c8372d', '#d9572b', '#b8304f', '#c8372d'];
 
   function svgDen(mau) {
@@ -40,13 +43,15 @@
     moTa: '🧧 Mùa Tết! Nghe máy đọc một từ rồi chạm đúng chiếc đèn lồng mang chữ Hán đó để thắp sáng dây đèn đón xuân.',
     canToiThieu: 4,
     mo: function (hop, o) {
-      var sk = T.khung(hop, this, { tim: TIM });
-      var st, canh, nghe, goiY, hangDen, chuoiDen, denDs = [], henDs = [], choi = false, song = true;
+      var sk = T.khung(hop, this, { tim: TIM, gio: true });
+      var st, canh, nghe, goiY, hangDen, chuoiDen, denDs = [], henDs = [], choi = false, song = true, dh = null;
       var mayKhongNoi = false;
       function hen(fn, ms) { henDs.push(setTimeout(fn, ms)); }
+      function tatGio() { if (dh) { dh.dung(); dh = null; } }
 
       function moi() {
-        return { diem: 0, dung: 0, tong: 0, chuoi: 0, chuoiMax: 0, tim: TIM, saiDs: [], xong: false,
+        var timMax = T.timMuc(TIM);
+        return { diem: 0, dung: 0, tong: 0, chuoi: 0, chuoiMax: 0, tim: timMax, timMax: timMax, saiDs: [], xong: false,
           hang: G.hangTu(o.vocab, SO_TU), q: null, thap: 0 };
       }
 
@@ -94,15 +99,17 @@
         chuoiDen.innerHTML = s + '</span><b>' + st.thap + '</b>';
       }
 
-      function phat() {
+      // batGio (lan doc dau cua luot): goi khi may bat dau phat tieng / biet khong phat duoc — gio chi dem tu luc do
+      function phat(batGio) {
         var q = st.q;
         if (!q || !song) return;
-        if (mayKhongNoi) { hienNghia(q); return; }
+        if (mayKhongNoi) { hienNghia(q); if (batGio) batGio(); return; }
         nghe.classList.add('dang');
         G.noi(q.tu.zh, function (ok) {
           if (!song || st.q !== q) return;
           mayKhongNoi = !ok;
           if (!ok) { nghe.classList.remove('dang'); hienNghia(q); }
+          if (batGio) batGio();
         }, function () { if (song) nghe.classList.remove('dang'); });
       }
       function hienNghia(q) {
@@ -114,9 +121,13 @@
 
       function luotMoi() {
         if (st.xong) return;
+        tatGio();
         var tu = st.hang.shift();
         if (!tu) { ketThuc(st.tim > 0); return; }
-        var lc = G.luaChon(o.vocab, tu, SO_DEN);
+        var lc = G.luaChon(o.vocab, tu, Math.min(SO_DEN, T.muc().lua)); // Dễ: 3 den
+        // den dua nhanh dan theo he so toc do (muc do + bac)
+        var dua = (3.6 / T.heSo()).toFixed(2) + 's';
+        if (canh.style.getPropertyValue('--dua') !== dua) canh.style.setProperty('--dua', dua); // chi doi khi len bac (khoi giat)
         st.q = { tu: tu, lua: lc.lua, dung: lc.dung, xong: false, lai: false, nghia: false };
         goiY.innerHTML = ''; goiY.classList.remove('hien');
         denDs.forEach(function (d, i) {
@@ -130,44 +141,85 @@
           d.setAttribute('aria-label', v ? v.zh : '');
         });
         sk.deBai('<span class="tg-de">🏮 Nghe rồi chạm chiếc đèn có <b>đúng từ vừa nghe</b> · còn ' + (st.hang.length + 1) + ' từ</span>');
-        hen(phat, 350);
+        var q = st.q;
+        sk.gio(T.gio(GIO_NGHE, 5));
+        hen(function () {
+          if (!choi || st.q !== q || q.xong) return;
+          phat(function () {
+            if (q.gioBat || !choi || st.q !== q || q.xong) return;
+            q.gioBat = true;
+            tatGio();
+            dh = G.dongHo(T.gio(GIO_NGHE, 5), function (n) { sk.gio(Math.max(0, n)); }, function () {
+              dh = null;
+              if (!choi || st.q !== q || q.xong || st.xong) return;
+              q.xong = true;
+              st.tong++;
+              sai(q, -1);
+            });
+          });
+        }, 350);
       }
 
       function chon(i) {
         var q = st.q;
         if (!choi || !q || q.xong || st.xong) return;
         q.xong = true;
+        tatGio();
         st.tong++;
         var d = denDs[i];
         if (i === q.dung) {
           st.dung++; st.chuoi++; st.chuoiMax = Math.max(st.chuoiMax, st.chuoi); st.thap++;
           var nhan = Math.min(4, 1 + Math.floor(st.chuoi / 3)), them = 10 * nhan + (q.lai || q.nghia ? 0 : 5);
           st.diem += them;
-          sk.diem(st.diem);
           T.keuDung(false, q.tu);
           d.classList.add('sang');
           var p = G.tam(canh, d);
           G.bung(canh, p.x, p.y, 10, 'tron');
           sk.bay(q.tu.vn + ' · +' + them + (nhan > 1 ? ' ×' + nhan : ''), 'dung');
+          if (st.chuoi % MOC_PHAO === 0) phaoHoa();
+          sk.diem(st.diem);
           veChuoi();
           hen(luotMoi, 1100);
         } else {
-          st.chuoi = 0; st.tim--;
-          sk.tim(st.tim, TIM);
-          T.keuSai(); T.rung(120);
-          d.classList.add('sai');
-          if (denDs[q.dung]) denDs[q.dung].classList.add('mo');
-          if (st.saiDs.every(function (v) { return v.zh !== q.tu.zh; })) st.saiDs.push(q.tu);
-          sk.bay(q.tu.zh + ' = ' + q.tu.vn, 'sai');
-          T.doc(q.tu.zh);
-          if (st.tim <= 0) { ketThuc(false); return; }
-          hen(luotMoi, 1700);
+          sai(q, i);
+        }
+      }
+      // Chon sai (i) hoac het gio (i = -1): mat 1 tim, den dung sang vien, doc lai tu
+      function sai(q, i) {
+        tatGio();
+        st.chuoi = 0; st.tim--;
+        sk.tim(st.tim, st.timMax);
+        T.keuSai(q.tu); T.rung(120);
+        if (denDs[i]) denDs[i].classList.add('sai');
+        if (denDs[q.dung]) denDs[q.dung].classList.add('mo');
+        if (st.saiDs.every(function (v) { return v.zh !== q.tu.zh; })) st.saiDs.push(q.tu);
+        sk.bay((i < 0 ? '⏰ Hết giờ · ' : '') + q.tu.zh + ' = ' + q.tu.vn, 'sai');
+        T.doc(q.tu.zh);
+        if (st.tim <= 0) { ketThuc(false); return; }
+        hen(luotMoi, 1700);
+      }
+      // 🎆 Phao hoa: cu MOC_PHAO den dung lien tiep — them 1 tim (tim day thi +20 diem)
+      function phaoHoa() {
+        var w = canh.clientWidth || 320;
+        [0.2, 0.5, 0.8].forEach(function (x, k) {
+          hen(function () { G.bung(canh, w * x, 50 + (k % 2) * 30, 16, 'tron'); }, k * 180);
+        });
+        T.keu(880, 0.12, 'triangle'); T.keu(1320, 0.16, 'triangle', 0.12);
+        canh.classList.remove('phao-hoa'); void canh.offsetWidth; canh.classList.add('phao-hoa');
+        if (st.tim < st.timMax) {
+          st.tim++;
+          sk.tim(st.tim, st.timMax);
+          hen(function () { sk.bay('🎆 Pháo hoa! +1 tim', 'vang'); }, 350);
+        } else {
+          st.diem += 20;
+          hen(function () { sk.bay('🎆 Pháo hoa! +20 điểm', 'vang'); }, 350);
         }
       }
 
       function batDau() {
+        tatGio();
         st = moi();
-        sk.diem(0); sk.tim(TIM, TIM);
+        sk.diem(0); sk.tim(st.tim, st.timMax);
         dungSan();
         veChuoi();
         choi = true;
@@ -176,6 +228,7 @@
       function ketThuc(thang) {
         if (st.xong) return;
         st.xong = true;
+        tatGio();
         hen(function () {
           choi = false;
           T.ketQua(sk, KEY, { diem: st.diem, dung: st.dung, tong: st.tong, chuoi: st.chuoiMax, thang: thang, saiDs: st.saiDs,
@@ -186,11 +239,12 @@
         ic: '🏮', ten: 'Đèn lồng nghe đoán 听灯笼',
         luat: 'Máy sẽ <b>đọc một từ</b> tiếng Trung — không hiện chữ, không hiện nghĩa. Dây đèn có <b>4 chiếc đèn lồng</b>, mỗi chiếc ghi một từ. ' +
           'Chạm đúng chiếc đèn có từ em vừa nghe để thắp sáng nó! Bấm <b>🔊 Nghe lại</b> bao nhiêu lần cũng được (không nghe lại lần nào được thêm điểm). ' +
-          'Sai mất 1 tim — có ' + TIM + ' tim. Thắp hết các đèn là thắng. Nhớ bật loa nhé!',
+          'Mỗi từ có <b>giờ đếm ngược</b> — sai hoặc hết giờ mất 1 tim; càng đúng đèn càng đung đưa nhanh! ' +
+          'Đúng liền <b>5 đèn</b> thì <b>🎆 pháo hoa</b> nổ, được thêm 1 tim. Thắp hết các đèn là thắng. Nhớ bật loa nhé!',
         nut: 'Thắp đèn ▶'
       }, batDau);
       return {
-        dung: function () { choi = false; song = false; henDs.forEach(clearTimeout); G.im(); }
+        dung: function () { choi = false; song = false; tatGio(); henDs.forEach(clearTimeout); G.im(); }
       };
     }
   });

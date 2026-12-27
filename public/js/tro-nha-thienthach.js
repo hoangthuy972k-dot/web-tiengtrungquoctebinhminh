@@ -8,6 +8,8 @@
      - 👆 Chon nghia (dien thoai): thien thach thap nhat duoc ngam, bam 1 trong 4 nghia dung -> ban.
    Cham dat: mat 1 tim (5 tim), hien dap an + doc. Chuoi ban trung -> nhan diem (x2 .. x7).
    Toc do tang dan; giam chuyen dong -> roi cham hon 30%. Thang: ha DICH thien thach.
+   2026-12-27: muc do (tim T.timMuc(5), toc roi + nhip sinh x T.heSo toi da x1.6, Khó nhieu thien thach cung luc hon);
+   ✨ sao bang vang (sau 5 lan trung, cu 7 thien thach co 1): ban trung duoc diem x3.
    ══════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -48,6 +50,7 @@
     moTa: 'Thiên thạch mang chữ Hán lao xuống hành tinh — gõ pinyin (hoặc chọn nghĩa) để khẩu pháo bắn nổ trước khi chạm đất!',
     canToiThieu: 4,
     mo: function (hop, o) {
+      TIM = T.timMuc(5);
       var sk = T.khung(hop, this, { tim: TIM });
       var cham = T.itChuyenDong ? 1.3 : 1;
       // tu vung nap xong sau khi mo tro (game-hub them vao cung mang o.vocab) -> loc luc can, khong loc truoc
@@ -112,19 +115,24 @@
 
       /* ---------------- trang thai ---------------- */
       function moi() {
-        return { tt: [], no: [], tia: [], hat: [], diem: 0, dung: 0, tong: 0, chuoi: 0, chuoiMax: 0, tim: TIM, saiDs: [], sinh: 0.8, tg: 0, xong: false, ngam: null, rung: 0 };
+        return { tt: [], no: [], tia: [], hat: [], diem: 0, dung: 0, tong: 0, chuoi: 0, chuoiMax: 0, tim: TIM, saiDs: [], sinh: 0.8, tg: 0, xong: false, ngam: null, rung: 0, demSinh: 0 };
       }
       function nhan() { return Math.min(7, 1 + Math.floor(st.chuoi / 3)); }
-      function tocRoi() { return (H * 0.055 + Math.min(H * 0.06, st.dung * H * 0.0018)) / cham; }   // px / giay
-      function khoangSinh() { return Math.max(1.5, 3.4 - st.dung * 0.05) * cham; }
-      function toiDaCung() { return Math.min(5, 2 + Math.floor(st.dung / 8)); }
+      // he so muc do + bac trong van (T.heSo), doc moi lan sinh; chan x1.6 cho kip go / bam tren dien thoai
+      function heSo() { return Math.min(1.6, T.heSo()); }
+      function tocRoi() { return (H * 0.055 + Math.min(H * 0.06, st.dung * H * 0.0018)) / cham * heSo(); }   // px / giay
+      function khoangSinh() { return Math.max(1.5, 3.4 - st.dung * 0.05) * cham / heSo(); }
+      // Dễ toi da 4 thien thach cung luc, Khó bat dau tu 3
+      function toiDaCung() { var id = T.muc().id; return Math.min(id === 'de' ? 4 : 5, (id === 'kho' ? 3 : 2) + Math.floor(st.dung / 8)); }
 
       function sinhTT() {
         var tu = layTu();
         if (!tu) return;
         var r = Math.max(26, Math.min(40, W * 0.045));
         var x = r + 10 + Math.random() * (W - 2 * r - 20);
-        st.tt.push({ tu: tu, x: x, y: -r, r: r, v: tocRoi() * (0.85 + Math.random() * 0.3), xoay: Math.random() * 6.3, vx: (Math.random() - 0.5) * 8, chet: false, id: Math.random() });
+        st.demSinh++;
+        var vang = st.dung >= 5 && st.demSinh % 7 === 0;   // ✨ sao bang vang: diem x3
+        st.tt.push({ tu: tu, x: x, y: -r, r: r, v: tocRoi() * (0.85 + Math.random() * 0.3), xoay: Math.random() * 6.3, vx: (Math.random() - 0.5) * 8, chet: false, id: Math.random(), vang: vang });
         if (kieu === 'chon') veChon();
       }
 
@@ -190,7 +198,12 @@
           b.addEventListener('click', function () {
             if (!choi || muc.chet) return;
             if (i === q.dung) ban(muc);
-            else { b.classList.add('sai'); b.disabled = true; T.keu(200, 0.12, 'square'); st.chuoi = 0; }
+            else {
+              b.classList.add('sai'); b.disabled = true; st.chuoi = 0;
+              // lan chon nham dau tien cua thien thach nay: ghi tu sai (on tap) + mat combo chung
+              if (!muc.saiRoi) { muc.saiRoi = true; st.saiDs.push(muc.tu); T.keuSai(muc.tu); }
+              else T.keu(200, 0.12, 'square');
+            }
           });
           luoi.appendChild(b);
         });
@@ -199,16 +212,19 @@
       function ban(x) {
         x.chet = true;
         st.dung++; st.tong++; st.chuoi++; st.chuoiMax = Math.max(st.chuoiMax, st.chuoi);
-        var cong = 10 * nhan();
+        var cong = 10 * nhan() * (x.vang ? 3 : 1);
         st.diem += cong; sk.diem(st.diem);
         T.keuDung(false, x.tu);
+        if (x.vang) { T.keu(1319, 0.1, 'triangle', 0.05); T.keu(1760, 0.16, 'triangle', 0.14); }
         st.tia.push({ x: x.x, y: x.y, t: 0 });
         st.no.push({ x: x.x, y: x.y, r: x.r, t: 0, chu: x.tu.zh, py: pyCua(x.tu) });
-        for (var i = 0; i < (T.itChuyenDong ? 10 : 22); i++) {
+        var mauHat = x.vang ? ['#fff6b0', '#ffd54f', '#ffffff', '#ffc93c'] : ['#ffd54f', '#ff8a3d', '#fff3c4', '#ff5252'];
+        for (var i = 0; i < (T.itChuyenDong ? 10 : x.vang ? 34 : 22); i++) {
           var g = Math.random() * 6.3, v = 60 + Math.random() * 220;
-          st.hat.push({ x: x.x, y: x.y, vx: Math.cos(g) * v, vy: Math.sin(g) * v, t: 0, song: 0.5 + Math.random() * 0.5, mau: ['#ffd54f', '#ff8a3d', '#fff3c4', '#ff5252'][i % 4], r: 1.5 + Math.random() * 3 });
+          st.hat.push({ x: x.x, y: x.y, vx: Math.cos(g) * v, vy: Math.sin(g) * v, t: 0, song: 0.5 + Math.random() * 0.5, mau: mauHat[i % 4], r: 1.5 + Math.random() * 3 });
         }
-        if (st.chuoi >= 3 && st.chuoi % 3 === 0) sk.bay('Chuỗi ' + st.chuoi + ' · ×' + nhan(), 'dung');
+        if (x.vang) sk.bay('✨ Sao băng vàng ×3 · +' + cong, 'dung');
+        else if (st.chuoi >= 3 && st.chuoi % 3 === 0) sk.bay('Chuỗi ' + st.chuoi + ' · ×' + nhan(), 'dung');
         T.doc(x.tu.zh);
         if (st.dung >= DICH) ketThuc(true);
         else if (kieu === 'chon') setTimeout(veChon, 30);
@@ -342,15 +358,22 @@
       }
       function veTT(x, t) {
         var r = x.r;
+        // ✨ sao bang vang: quang sang vang quanh hon da
+        if (x.vang) {
+          var qs = ctx.createRadialGradient(x.x, x.y, r * 0.6, x.x, x.y, r * 1.9);
+          qs.addColorStop(0, 'rgba(255,236,140,.55)'); qs.addColorStop(1, 'rgba(255,236,140,0)');
+          ctx.fillStyle = qs; ctx.beginPath(); ctx.arc(x.x, x.y, r * 1.9, 0, 6.29); ctx.fill();
+        }
         // duoi lua
         var dl = ctx.createLinearGradient(x.x, x.y - r * 3.2, x.x, x.y);
-        dl.addColorStop(0, 'rgba(255,120,40,0)'); dl.addColorStop(1, 'rgba(255,170,60,.85)');
+        dl.addColorStop(0, x.vang ? 'rgba(255,240,150,0)' : 'rgba(255,120,40,0)'); dl.addColorStop(1, x.vang ? 'rgba(255,230,120,.9)' : 'rgba(255,170,60,.85)');
         ctx.fillStyle = dl;
         ctx.beginPath(); ctx.moveTo(x.x - r * 0.75, x.y - r * 0.2); ctx.quadraticCurveTo(x.x, x.y - r * (3 + 0.3 * Math.sin(t * 20 + x.xoay)), x.x + r * 0.75, x.y - r * 0.2); ctx.closePath(); ctx.fill();
         // hon da
         ctx.save(); ctx.translate(x.x, x.y); ctx.rotate(x.xoay * 0.3);
         var gd = ctx.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.2, 0, 0, r);
-        gd.addColorStop(0, '#ffb26b'); gd.addColorStop(0.6, '#e2621f'); gd.addColorStop(1, '#8a2e0a');
+        if (x.vang) { gd.addColorStop(0, '#fff6b0'); gd.addColorStop(0.6, '#ffc93c'); gd.addColorStop(1, '#a66b00'); }
+        else { gd.addColorStop(0, '#ffb26b'); gd.addColorStop(0.6, '#e2621f'); gd.addColorStop(1, '#8a2e0a'); }
         ctx.fillStyle = gd; ctx.strokeStyle = '#2b1d3a'; ctx.lineWidth = 2.5;
         ctx.beginPath();
         for (var i = 0; i < 9; i++) { var a = i / 9 * 6.283, rr = r * (0.88 + 0.12 * Math.sin(i * 2.7 + x.id * 10)); ctx[i ? 'lineTo' : 'moveTo'](Math.cos(a) * rr, Math.sin(a) * rr); }
@@ -399,6 +422,7 @@
 
       /* ---------------- vao / ket thuc ---------------- */
       function batDau() {
+        TIM = T.timMuc(5);                       // muc do em chon o man gioi thieu
         st = moi();
         sk.diem(0); sk.tim(TIM, TIM);
         sk.deBai(kieu === 'go' ? '<span class="tn-tt-de">⌨ Gõ <b>pinyin</b> của chữ trên thiên thạch để bắn — không cần dấu thanh</span>'
@@ -420,7 +444,7 @@
       function gioiThieu() {
         T.manMoi(sk, {
           ic: '☄️', ten: 'Bảo vệ hành tinh 守护星球',
-          luat: 'Thiên thạch mang chữ Hán đang lao xuống! <b>Gõ pinyin</b> (vd <i>nihao</i> hoặc <i>ni3hao3</i>, không cần dấu) để khẩu pháo bắn nổ. Bắn liên tiếp được nhân điểm tới <b>×7</b>. Thiên thạch chạm đất mất 1 tim — có ' + TIM + ' tim. Hạ ' + DICH + ' thiên thạch là thắng!' +
+          luat: 'Thiên thạch mang chữ Hán đang lao xuống! <b>Gõ pinyin</b> (vd <i>nihao</i> hoặc <i>ni3hao3</i>, không cần dấu) để khẩu pháo bắn nổ. Bắn liên tiếp được nhân điểm tới <b>×7</b>. Thiên thạch chạm đất mất 1 tim — có 5 tim (mức Dễ thêm 1, Khó bớt 1). Bắn trúng ✨ <b>sao băng vàng</b> được <b>×3 điểm</b>! Hạ ' + DICH + ' thiên thạch là thắng!' +
             '<span class="tn-tt-kieu"><button type="button" data-kieu="go" class="on">⌨ Gõ pinyin</button><button type="button" data-kieu="chon">👆 Chọn nghĩa (điện thoại)</button></span>',
           nut: 'Bảo vệ hành tinh ▶'
         }, batDau);

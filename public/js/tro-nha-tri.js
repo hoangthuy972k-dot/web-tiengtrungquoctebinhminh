@@ -10,7 +10,9 @@
      Cham o dong -> tra loi cau hoi. Dung: mo o (so = so min xung quanh,
      0 thi tu mo loang nhu do min co dien); trung min -> mat 1 tim.
      Sai: mat 1 tim, o van dong. Cam co (giu lau / chuot phai / nut 🚩)
-     de danh dau o nghi co min — o da cam co khong mo duoc.            */
+     de danh dau o nghi co min — o da cam co khong mo duoc.
+     2026-12-27: so min theo muc do (Dễ 5 · Vừa 7 · Khó 9), tim = T.timMuc(3).
+     Combo 5, 10, 15...: "Máy dò 🔍" tu cam co dung 1 qua min chua danh dau.  */
   T.dangKy({
     key: 'domin',
     ten: 'Dò mìn',
@@ -21,6 +23,7 @@
     canToiThieu: 4,
     mo: function (hop, o) {
       var CO = 5, SO_MIN = 7, TIM = 3, TONG = CO * CO;
+      var MIN_MUC = { de: 5, vua: 7, kho: 9 }; // o dau + 8 o ke luon an toan nen toi da 16 cho dat min
       var sk = T.khung(hop, this, { tim: TIM });
       var lay = T.boCau(o.vocab);
       var dang = true, hens = [], giuId = null, giu = null, loaiTro = '', boQuaDen = 0;
@@ -32,6 +35,8 @@
       function moi() {
         hens.forEach(clearTimeout); hens = [];
         huyGiu();
+        SO_MIN = MIN_MUC[T.muc().id] || 7;
+        TIM = T.timMuc(3);
         st = {
           min: null, ke: [], mo: [], co: [], no: [],
           tim: TIM, diem: 0, dung: 0, tong: 0, sai: [], daSai: {},
@@ -237,10 +242,11 @@
         huy.type = 'button';
         T.oDapAn(hopHoi, q, function (dung) {
           huy.disabled = true;
+          var combo = T.combo(); // doc ngay (oDapAn vua dem chuoi dung)
           hen(function () {
             if (!dang) return;
             dongPhu(i);
-            traLoi(i, q, dung);
+            traLoi(i, q, dung, combo);
           }, dung ? 650 : 1400);
         }, { nho: true });
         huy.addEventListener('click', function () { st.tong--; dongPhu(i); });
@@ -263,7 +269,20 @@
           try { oO[i].focus(); } catch (e) { /* */ }
         }
       }
-      function traLoi(i, q, dung) {
+      // May do: cam co dung 1 qua min chua danh dau, chua no (thuong combo 5)
+      function mayDo() {
+        var con = [];
+        for (var k = 0; k < TONG; k++) if (st.min[k] && !st.mo[k] && !st.co[k]) con.push(k);
+        if (!con.length) return;
+        var j = con[Math.floor(Math.random() * con.length)];
+        st.co[j] = true;
+        veO(j);
+        oO[j].classList.add('is-do');
+        T.keu(1046, 0.12, 'triangle');
+        T.keu(1318, 0.14, 'triangle', 0.1);
+        hen(function () { if (dang) sk.bay('🔍 Máy dò: cắm cờ 1 quả mìn!', 'vang'); }, 350);
+      }
+      function traLoi(i, q, dung, combo) {
         if (dung) {
           st.dung++;
           if (st.min[i]) {
@@ -281,6 +300,8 @@
           if (!st.daSai[q.tu.zh]) { st.daSai[q.tu.zh] = 1; st.sai.push(q.tu); }
           sk.bay('Sai rồi! −1 ❤️', 'sai');
         }
+        var xongBai = st.tim <= 0 || soMoAnToan() >= TONG - SO_MIN;
+        if (dung && combo > 0 && combo % 5 === 0 && !xongBai) mayDo();
         capNhat();
         if (st.tim <= 0) thua();
         else if (soMoAnToan() >= TONG - SO_MIN) thang();
@@ -336,8 +357,9 @@
 
       T.manMoi(sk, {
         ic: T.anh('mine-bomb', 'tn-moi-hinh'), ten: 'Dò mìn',
-        luat: 'Bãi mìn 5×5 giấu <b>' + SO_MIN + ' quả mìn</b>. Chạm một ô rồi trả lời đúng để mở ô — số trên ô là số mìn ở 8 ô xung quanh. ' +
-          'Trả lời sai hoặc mở trúng mìn mất 1 ' + T.anh('ui-heart') + '. Giữ lâu / chuột phải / nút ' + T.anh('mine-flag') + ' để cắm cờ chỗ nghi có mìn. Mở hết ô an toàn là thắng!'
+        luat: 'Bãi mìn 5×5 giấu <b>' + MIN_MUC.de + '–' + MIN_MUC.kho + ' quả mìn</b> (Dễ ' + MIN_MUC.de + ' · Vừa ' + MIN_MUC.vua + ' · Khó ' + MIN_MUC.kho + '). Chạm một ô rồi trả lời đúng để mở ô — số trên ô là số mìn ở 8 ô xung quanh. ' +
+          'Trả lời sai hoặc mở trúng mìn mất 1 ' + T.anh('ui-heart') + '. Giữ lâu / chuột phải / nút ' + T.anh('mine-flag') + ' để cắm cờ chỗ nghi có mìn. Mở hết ô an toàn là thắng!' +
+          '<br>🔍 Đúng liên tiếp <b>5 câu</b>: <b>Máy dò</b> tự cắm cờ giúp em 1 quả mìn.'
       }, moi);
       return {
         dung: function () {
@@ -353,7 +375,10 @@
      Moi vong 5 the chu Han (+pinyin) va 5 o nghia tieng Viet, tron thu tu.
      Keo the vao dung nghia (Pointer Events: chuot + cam ung), hoac cham the
      roi cham o (ban phim cung duoc). Dung: the nam vao o, doc tu, cong diem.
-     Sai: the bat ve, tru 5 giay. 4 vong, tong 90 giay, con giay duoc thuong. */
+     Sai: the bat ve, tru 5 giay. 4 vong, tong 90 giay, con giay duoc thuong.
+     2026-12-27: gio = 70 x T.muc().gio (Dễ 91 · Vừa 70 · Khó 49 giay); ghep sai tru
+     Dễ 5 · Vừa 8 · Khó 10 giay; Dễ moi vong 5 cap, Vừa / Khó 6 cap.
+     Combo 5, 10, 15... (ghep dung lien): "Đồng hồ vàng" +5 giay.            */
   T.dangKy({
     key: 'keotha',
     ten: 'Kéo thả',
@@ -363,7 +388,8 @@
     moTa: 'Kéo từng chữ Hán thả vào đúng nghĩa tiếng Việt (hoặc chạm chữ rồi chạm nghĩa) — 4 vòng trong 70 giây, ghép sai bị trừ 8 giây.',
     canToiThieu: 5,
     mo: function (hop, o) {
-      var SO_TU = 6, SO_VONG = 4, GIAY = 70, PHAT = 8;
+      var SO_TU = 6, SO_VONG = 4, GIAY = 70, PHAT = 8, THEM = 5; // THEM: giay thuong moi combo 5
+      var PHAT_MUC = { de: 5, vua: 8, kho: 10 };
       var sk = T.khung(hop, this, { gio: true });
       var dang = true, hens = [], dh = null, keo = null, boQuaDen = 0;
       var st, ban, khuChu, khuNghia, tuVong = [];
@@ -396,13 +422,17 @@
       function moi() {
         hens.forEach(clearTimeout); hens = [];
         keo = null;
+        var m = T.muc().id;
+        SO_TU = m === 'de' ? 5 : 6;
+        PHAT = PHAT_MUC[m] || 8;
+        var giay = Math.round(GIAY * T.muc().gio);
         var vongs = chiaVong(), tong = 0;
         vongs.forEach(function (v) { tong += v.length; });
         st = { vongs: vongs, v: 0, diem: 0, dung: 0, tong: tong, chuoi: 0, dai: 0, sai: [], daSai: {}, chon: null, khoa: false };
         sk.diem(0);
         veVong();
         if (dh) dh.dung();
-        dh = T.demNguoc(GIAY, sk.gio, hetGio);
+        dh = T.demNguoc(giay, sk.gio, hetGio);
       }
 
       /* ---- ve mot vong ---- */
@@ -576,8 +606,14 @@
           var cong = 20 + Math.min(4, st.chuoi - 1) * 5;
           st.diem += cong;
           sk.diem(st.diem);
-          sk.bay('+' + cong + (st.chuoi >= 3 ? ' 🔥' + st.chuoi : ''));
           var conThe = khuChu.querySelector('.tn-kt-the');
+          // Dong ho vang: combo 5, 10, 15... duoc them giay (khong cong khi vua xong vong cuoi)
+          var vang = T.combo() > 0 && T.combo() % 5 === 0 && dh && (conThe || st.v + 1 < st.vongs.length);
+          if (vang) {
+            dh.them(THEM);
+            T.keu(1175, 0.14, 'triangle', 0.08);
+            sk.bay('⏱️ Đồng hồ vàng +' + THEM + ' giây!', 'vang');
+          } else sk.bay('+' + cong + (st.chuoi >= 3 ? ' 🔥' + st.chuoi : ''));
           if (!conThe) { hetVong(); return; }
           if (tuCham) { try { conThe.focus(); } catch (er) { /* */ } }
         } else {
@@ -644,7 +680,8 @@
       T.manMoi(sk, {
         ic: T.anh('match-link', 'tn-moi-hinh'), ten: 'Kéo thả',
         luat: 'Kéo mỗi chữ Hán thả vào đúng <b>nghĩa tiếng Việt</b> — hoặc chạm chữ rồi chạm nghĩa. ' +
-          'Có ' + Math.max(1, Math.min(SO_VONG, Math.floor(o.vocab.length / SO_TU))) + ' vòng, tổng <b>' + GIAY + ' giây</b>; ghép sai bị trừ ' + PHAT + ' giây, xong sớm được thưởng điểm.'
+          'Có ' + Math.max(1, Math.min(SO_VONG, Math.floor(o.vocab.length / SO_TU))) + ' vòng, tổng <b>' + GIAY + ' giây</b> (Dễ thêm giờ, Khó bớt giờ); ghép sai bị trừ giây, xong sớm được thưởng điểm.' +
+          '<br>⏱️ Ghép đúng liền <b>5 lần</b> được <b>Đồng hồ vàng</b> +' + THEM + ' giây!'
       }, moi);
       return {
         dung: function () {

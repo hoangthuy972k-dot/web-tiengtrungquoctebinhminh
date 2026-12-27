@@ -190,3 +190,9 @@
   .bt-khung.is-ghep .bt-g, .bt-o, .bt-m { transition: none !important; }
   .bt-bong { transform: none; }
 }
+
+/* ── 👑 Chữ trùm (2026-12-27): chữ cuối màn, điểm ×2 ── */
+.bt-trum-nhan { color: #a16207; font-weight: 800; }
+.bt-co-trum .bt-khung:not(.lac):not(.is-ghep) { box-shadow: 0 0 0 4px #ffd84a, 0 0 22px rgba(242, 183, 5, .55); animation: btTrum 1.8s ease-in-out infinite; }
+@keyframes btTrum { 50% { box-shadow: 0 0 0 7px #ffe58a, 0 0 30px rgba(242, 183, 5, .7); } }
+@media (prefers-reduced-motion: reduce) { .bt-co-trum .bt-khung:not(.lac):not(.is-ghep) { animation: none; } }

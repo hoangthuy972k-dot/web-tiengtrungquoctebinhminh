@@ -141,6 +141,20 @@
     }
   }
 
+  /* Dong ho dem nguoc tung luot (2026-12-27, muc do Dễ/Vừa/Khó): moi giay goi moiGiay(con), het gio goi het().
+     Tab dang an thi khong dem (em quay lai van con giay). Tra ve { dung, con }. */
+  function dongHo(giay, moiGiay, het) {
+    var con = giay, xong = false;
+    var id = setInterval(function () {
+      if (xong || document.hidden) return;
+      con--;
+      moiGiay(con);
+      if (con <= 0) { xong = true; clearInterval(id); het(); }
+    }, 1000);
+    moiGiay(con);
+    return { dung: function () { xong = true; clearInterval(id); }, con: function () { return con; } };
+  }
+
   // Vi tri tam cua phan tu `el` tinh trong khung `canh`
   function tam(canh, el) {
     var a = canh.getBoundingClientRect(), b = el.getBoundingClientRect();
@@ -149,6 +163,6 @@
 
   window.TetGame = {
     TET_BANG: TET_BANG, muaNay: muaNay, trongMua: trongMua,
-    hangTu: hangTu, luaChon: luaChon, coGiong: coGiong, noi: noi, im: im, bung: bung, tam: tam
+    hangTu: hangTu, luaChon: luaChon, coGiong: coGiong, noi: noi, im: im, bung: bung, tam: tam, dongHo: dongHo
   };
 })();

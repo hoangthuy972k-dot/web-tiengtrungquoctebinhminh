@@ -145,3 +145,9 @@
 .vc-khay-lop { margin-bottom: 18px; }
 .vc-m-lop small { bottom: -24px; color: #4a2a14; text-shadow: none; background: rgba(255, 250, 238, .95); border-radius: 999px; left: 8%; right: 8%; padding: 1px 0; }
 .vc-m-lop small:empty { display: none; }
+
+/* ── Chữ vàng 🌼 (2026-12-27): ghép đúng ngay = gấp đôi điểm + 1 tim ── */
+.vc-the.vc-the-vang { border-color: #f2b705; box-shadow: 0 0 0 4px #ffe07a, 0 6px 0 #b98300, 0 12px 26px rgba(242, 183, 5, .45); background-image: linear-gradient(160deg, #fffbe6, #fff1b8); animation: vcVang 1.8s ease-in-out infinite; }
+.vc-co-vang .vc-cuon { background: linear-gradient(#fffbe0, #ffe27a); color: #7a4a00; }
+@keyframes vcVang { 50% { box-shadow: 0 0 0 7px #ffe9a3, 0 6px 0 #b98300, 0 12px 30px rgba(242, 183, 5, .6); } }
+@media (prefers-reduced-motion: reduce) { .vc-the.vc-the-vang { animation: none; } }

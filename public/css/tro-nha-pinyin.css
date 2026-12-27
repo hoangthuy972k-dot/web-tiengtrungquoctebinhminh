@@ -141,3 +141,26 @@
   .py-buoc { grid-column: 2; align-self: end; }
   .py-buoc[data-b2] { align-self: start; margin-top: 8px; }
 }
+
+/* ── Mức độ + chữ chớp ⚡ (2026-12-27) ── */
+.py-muc-ghi { display: block; margin-top: 8px; font-size: .92em; color: #6b4a30; }
+.py-am-ds.is-3 { grid-template-columns: repeat(3, 1fr); }
+.py-3am { margin-left: auto; padding: 1px 8px; border-radius: 999px; background: #ffe1cc; color: #b4541a; font-size: .78rem; }
+.py-loa.is-mien { background: #d9f3e2; border-color: var(--py-dung); box-shadow: 0 3px 0 var(--py-dung); }
+.py-che { display: flex; justify-content: center; }
+.py-che-nut {
+  border: 2px dashed #d7a86c; border-radius: 999px; background: #fff6e2; color: var(--py-vien); padding: 6px 14px;
+  font: 800 .95rem 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif; cursor: pointer;
+}
+.py-che-nut small { font-weight: 700; color: #a0703f; }
+.py-che-nut:focus-visible { outline: 3px solid #3b82f6; outline-offset: 2px; }
+.py-chop {
+  align-self: center; padding: 6px 16px; border-radius: 999px; border: 3px solid #f2b705; background: linear-gradient(#fffbe0, #ffe27a);
+  color: #6b4200; font-weight: 800; text-align: center; box-shadow: 0 3px 0 #b98300; animation: pyChop 1s ease-in-out infinite;
+}
+.py-chop [data-chop-s] { font-variant-numeric: tabular-nums; }
+.py-chop.is-kip { border-color: var(--py-dung); background: #e4f6ea; color: #1d6b3d; box-shadow: 0 3px 0 #1d6b3d; animation: none; }
+.py-chop.is-het { border-color: #d8c7b0; background: #f6efe4; color: #7a6650; box-shadow: none; animation: none; }
+.py-co-chop .py-the { border-color: #f2b705; }
+@keyframes pyChop { 50% { transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .py-chop { animation: none; } }

@@ -9,6 +9,9 @@
    Dung ngay -> tieng "ting" + doc am tiet (giong Hi Han) + doc ca tu neu chu nam trong tu nhieu chu.
    Sai -> nut do rung va mo di, chon lai den khi dung (khong mat tim, khong dong ho — luyen ky la chinh).
    Sao man = so chu dung ngay lan dau ca 2 buoc. Am tach tu pinyin cua tu vung bai (TachAm), loc am co that (PhatAmDe).
+   Muc do chung (T.muc, 2026-12-27): Dễ — bam 🔊 nghe goi y khong mat diem; Vừa — tu bac 3 nghia bi che (bam de xem, −2);
+   Khó — co khi 3 am de chon (cang ve sau cang hay gap), tu bac 2 nghia bi che.
+   Chu chop ⚡: dung ngay 3 chu lien -> chu sau la chu chop: ghep xong ca 2 buoc trong T.gio(12) giay duoc +10.
    ══════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -54,10 +57,12 @@
     return mot.concat(nhieu);
   }
 
-  /* 1 am nhieu cho am g: doi thanh mau hoac van mau theo cap de nham, chi nhan am co that */
-  function amNhieu(g, dsBai) {
+  /* 1 am nhieu cho am g: doi thanh mau hoac van mau theo cap de nham, chi nhan am co that.
+     tru: cac am da dung lam lua chon (muc Khó co khi 3 am: lay am nhieu thu 2 khac am thu nhat) */
+  function amNhieu(g, dsBai, tru) {
     var p = PA.tach(g), ra = [];
-    function them(x) { if (x && x !== g && PA.laAmTiet(x) && ra.indexOf(x) === -1) ra.push(x); }
+    tru = tru || [];
+    function them(x) { if (x && x !== g && tru.indexOf(x) === -1 && PA.laAmTiet(x) && ra.indexOf(x) === -1) ra.push(x); }
     var dauCap = T.tron(CAP_DAU), vanCap = T.tron(CAP_VAN);
     dauCap.forEach(function (c) {
       var moi = c[0] === p.dau ? c[1] : c[1] === p.dau ? c[0] : null;
@@ -72,8 +77,10 @@
     if (uuDau.length && /^(zh|ch|sh|z|c|s|r|j|q|x|n|l)$/.test(p.dau)) return uuDau[0];
     if (ra.length) return ra[0];
     // khong co cap nao: lay am khac trong bai
-    var khac = T.tron(dsBai.map(function (x) { return x.g; }).filter(function (x) { return x !== g; }));
-    return khac[0] || (g === 'a' ? 'e' : 'a');
+    var khac = T.tron(dsBai.map(function (x) { return x.g; }).filter(function (x) { return x !== g && tru.indexOf(x) === -1; }));
+    if (khac[0]) return khac[0];
+    var du = ['a', 'e', 'o'].filter(function (x) { return x !== g && tru.indexOf(x) === -1; });
+    return du[0] || '';
   }
 
   function datDau(g, th) { return th ? PA.datThanh(g, th) : g; }
@@ -110,9 +117,9 @@
       }
 
       var sk = T.khung(hop, this, {});
-      var st = null, hens = [], dang = true;
+      var st = null, hens = [], dang = true, chopId = 0;
       function hen(fn, ms) { hens.push(setTimeout(fn, ms)); }
-      function huy() { hens.forEach(clearTimeout); hens = []; }
+      function huy() { hens.forEach(clearTimeout); hens = []; clearInterval(chopId); chopId = 0; }
 
       function gioiThieu() {
         huy();
@@ -121,7 +128,8 @@
           ten: 'Ghép pinyin 拼一拼',
           luat: '<b>Bước 1:</b> nhìn chữ Hán, chọn âm đúng trong 2 âm (vd <b>chi</b> hay <b>ci</b>). ' +
             '<b>Bước 2:</b> chọn thanh điệu để ghép dấu. Đúng thì được nghe đọc chữ. ' +
-            'Không mất tim, không đồng hồ: đúng ngay lần đầu thì được nhiều điểm.' +
+            'Không mất tim: đúng ngay lần đầu thì được nhiều điểm. Đúng liền <b>3 chữ</b> là gặp <b>⚡ chữ chớp</b> — ghép xong thật nhanh được <b>+10</b>! ' +
+            '<span class="py-muc-ghi">🌱 Dễ: nghe gợi ý 🔊 không mất điểm · ⭐ Vừa: càng về sau nghĩa bị che · 🔥 Khó: có khi phải chọn 1 trong <b>3 âm</b>.</span>' +
             '<span class="py-dem">Màn này có <b>' + Math.min(SO_CHU, dsChu.length) + '</b> chữ.</span>',
           nut: 'Bắt đầu ▶'
         }, batDau);
@@ -152,9 +160,19 @@
         st.i++;
         if (st.i >= st.bo.length) { ketThuc(); return; }
         var x = st.bo[st.i];
-        var nh = amNhieu(x.g, dsChu);
-        var am = T.tron([x.g, nh]);
-        st.v = { x: x, buoc: 1, sai: 0, nghe: false, xong: false };
+        var mId = T.muc().id, bac = T.bac();
+        var nh = amNhieu(x.g, dsChu), am = [x.g, nh];
+        // Khó: co khi 3 am (bac 1: 40% … bac 5: 80%)
+        if (mId === 'kho' && Math.random() < 0.3 + 0.1 * bac) {
+          var nh2 = amNhieu(x.g, dsChu, [nh]);
+          if (nh2 && nh2 !== nh && nh2 !== x.g) am.push(nh2);
+        }
+        am = T.tron(am);
+        // chu chop: vua dung ngay 3 / 6 / 9 chu lien
+        var chop = st.chuoi > 0 && st.chuoi % 3 === 0;
+        var mienPhi = mId === 'de'; // Dễ: nghe goi y khong mat diem
+        var cheNghia = (mId === 'kho' && bac >= 2) || (mId === 'vua' && bac >= 3);
+        st.v = { x: x, buoc: 1, sai: 0, nghe: false, xem: false, xong: false, chop: chop, chopHet: 0, soAm: am.length };
 
         sk.deBai('<span class="py-tren">🔤 Chữ <b>' + (st.i + 1) + '</b>/' + st.bo.length +
           (st.chuoi >= 2 ? ' · <span class="py-chuoi">🔥 ' + st.chuoi + '</span>' : '') + '</span>');
@@ -167,16 +185,19 @@
           var to = Array.from(tu.zh).map(function (c) { return c === x.c ? '<mark>' + T.esc(c) + '</mark>' : T.esc(c); }).join('');
           goiY = '<p class="py-nghia">Trong từ <span lang="zh" class="py-tu">' + to + '</span>: ' + T.esc(tu.vn) + '</p>';
         }
+        // cang ve sau: che nghia, bam moi hien (mat 2 diem thuong)
+        if (cheNghia) goiY = '<div class="py-che" data-che><button type="button" class="py-che-nut" data-xem>💡 Xem nghĩa <small>−2 điểm</small></button><div class="py-che-noi" hidden>' + goiY + '</div></div>';
 
-        var canh = T.tao('div', 'py-canh');
+        var canh = T.tao('div', 'py-canh' + (chop ? ' py-co-chop' : ''));
         canh.innerHTML = veDai() +
+          (chop ? '<div class="py-chop" data-chop role="status">⚡ <b>Chữ chớp!</b> Ghép xong trong <b data-chop-s>' + T.gio(12, 6) + '</b> giây được <b>+10</b></div>' : '') +
           '<div class="py-the">' +
           '  <div class="py-4dong" aria-live="polite"><span class="py-am" data-am><i class="py-cho">?</i></span></div>' +
           '  <div class="py-chu-hang"><span class="py-chu" lang="zh">' + T.esc(x.c) + '</span>' +
-          '    <button type="button" class="py-loa" data-nghe aria-label="Nghe gợi ý (được ít điểm hơn)">🔊<small>gợi ý</small></button></div>' +
+          '    <button type="button" class="py-loa' + (mienPhi ? ' is-mien' : '') + '" data-nghe aria-label="' + (mienPhi ? 'Nghe gợi ý (mức Dễ: không mất điểm)' : 'Nghe gợi ý (được ít điểm hơn)') + '">🔊<small>' + (mienPhi ? 'nghe' : 'gợi ý') + '</small></button></div>' +
           goiY +
           '</div>' +
-          '<div class="py-buoc is-dang" data-b1><p class="py-nhan"><b>1</b> Chọn âm đúng</p><div class="py-am-ds">' +
+          '<div class="py-buoc is-dang" data-b1><p class="py-nhan"><b>1</b> Chọn âm đúng' + (am.length === 3 ? ' <span class="py-3am">🔥 3 âm</span>' : '') + '</p><div class="py-am-ds' + (am.length === 3 ? ' is-3' : '') + '">' +
           am.map(function (g) { return '<button type="button" class="py-o-am" data-g="' + T.esc(g) + '">' + T.esc(g) + '</button>'; }).join('') +
           '</div></div>' +
           '<div class="py-buoc" data-b2><p class="py-nhan"><b>2</b> Chọn thanh điệu</p><div class="py-thanh-ds">' +
@@ -187,9 +208,30 @@
         st.v.el = canh;
 
         canh.querySelector('[data-nghe]').addEventListener('click', function () {
-          if (!st.v.xong) st.v.nghe = true;
+          if (!st.v.xong && !mienPhi) st.v.nghe = true;
           T.doc(chuDoc(x));
         });
+        var nutXem = canh.querySelector('[data-xem]');
+        if (nutXem) nutXem.addEventListener('click', function () {
+          if (!st.v.xong) st.v.xem = true;
+          var che = canh.querySelector('[data-che]');
+          che.querySelector('.py-che-noi').hidden = false;
+          nutXem.parentNode.removeChild(nutXem);
+        });
+        if (chop) {
+          var oS = canh.querySelector('[data-chop-s]'), oChop = canh.querySelector('[data-chop]'), giay = T.gio(12, 6), vChop = st.v;
+          vChop.chopHet = Date.now() + giay * 1000;
+          chopId = setInterval(function () {
+            if (vChop.xong) { clearInterval(chopId); chopId = 0; return; }
+            var con = Math.max(0, Math.ceil((vChop.chopHet - Date.now()) / 1000));
+            oS.textContent = con;
+            if (con <= 0) {
+              clearInterval(chopId); chopId = 0;
+              oChop.classList.add('is-het');
+              oChop.innerHTML = '⚡ Hết giờ chớp — em cứ ghép tiếp nhé!';
+            }
+          }, 250);
+        }
         canh.querySelector('[data-b1]').addEventListener('click', function (e) {
           var b = e.target.closest('.py-o-am');
           if (b && !b.disabled && st.v.buoc === 1) chonAm(b);
@@ -247,16 +289,25 @@
         oAm.innerHTML = '<span class="py-g is-xong">' + T.esc(v.x.py.toLowerCase()) + '</span>';
         v.el.querySelector('.py-the').classList.add('is-xong');
 
-        var dauTien = !v.sai, them = 0;
+        var dauTien = !v.sai, them = 0, kipChop = false;
         st.kq[st.i] = dauTien;
+        clearInterval(chopId); chopId = 0;
         if (dauTien) {
           st.dung++; st.chuoi++; st.dai = Math.max(st.dai, st.chuoi);
-          them = 5 + (v.nghe ? 0 : 5) + (st.chuoi >= 3 ? 3 : 0);
+          them = 5 + (v.nghe ? 0 : 5) + (st.chuoi >= 3 ? 3 : 0) + (v.soAm === 3 ? 2 : 0) - (v.xem ? 2 : 0);
+          kipChop = v.chop && Date.now() <= v.chopHet;
+          if (kipChop) them += 10;
           T.keuDung(false, v.x.v);
         } else { them = 2; T.keuDung(true); }
+        them = Math.max(1, them);
         st.diem += them;
         sk.diem(st.diem);
-        sk.bay('+' + them + (dauTien && st.chuoi >= 3 ? ' 🔥' : ''), 'vang');
+        sk.bay('+' + them + (kipChop ? ' ⚡' : dauTien && st.chuoi >= 3 ? ' 🔥' : ''), 'vang');
+        var oChop = v.el.querySelector('[data-chop]');
+        if (oChop && v.chop) {
+          oChop.classList.add(kipChop ? 'is-kip' : 'is-het');
+          oChop.innerHTML = kipChop ? '⚡ Nhanh như chớp! <b>+10</b>' : dauTien ? '⚡ Hơi chậm một chút — lần sau nhanh hơn nhé!' : '⚡ Chữ chớp lần sau nhé!';
+        }
 
         // doc am tiet, roi doc ca tu (neu chu nam trong tu nhieu chu)
         hen(function () { T.doc(chuDoc(v.x)); }, 250);

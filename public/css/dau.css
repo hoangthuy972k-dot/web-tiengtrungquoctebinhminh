@@ -137,7 +137,7 @@ body.dau-choi .hw-root { display: none !important; }
 .dau-bxh-dau { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .dau-bxh-dau h2 { margin: 0; }
 .dau-tab { display: flex; border: 2.5px solid var(--dam); border-radius: 12px; overflow: hidden; }
-.dau-tab button { border: 0; background: #fff; padding: 6px 12px; font-weight: 800; font-size: .85rem; color: var(--dam); cursor: pointer; max-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dau-tab button { border: 0; background: #fff; padding: 6px 12px; min-height: 40px; font-weight: 800; font-size: .85rem; color: var(--dam); cursor: pointer; max-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dau-tab button + button { border-left: 2.5px solid var(--dam); }
 .dau-tab button.is-on { background: var(--dam); color: #fff; }
 .dau-bxh-reset { margin: 6px 0 10px; font-size: .82rem; }

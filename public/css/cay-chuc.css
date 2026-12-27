@@ -45,7 +45,7 @@ a { color: var(--cc-do); font-weight: 700; }
   color: var(--cc-vang);
 }
 .cc-bao-than b { font-size: clamp(1rem, 2.6vw, 1.5rem); line-height: 1; font-weight: 900; }
-.cc-bao-than small { max-width: 100%; padding: 0 2px; font-size: clamp(.5rem, 1.3vw, .66rem); font-weight: 800; color: #fff3c4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cc-bao-than small { max-width: 100%; padding: 0 2px; font-size: clamp(.6rem, 1.6vw, .7rem); font-weight: 800; color: #fff3c4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cc-bao.is-vang .cc-bao-than { background: linear-gradient(180deg, #ffe680, var(--cc-vang-dam)); color: var(--cc-do); }
 .cc-bao.is-vang .cc-bao-than small { color: var(--cc-do-dam); }
 .cc-bao.is-moi .cc-bao-than { box-shadow: 0 3px 0 var(--cc-muc), 0 0 0 4px rgba(255, 210, 63, .9), 0 0 18px rgba(255, 210, 63, .9); }

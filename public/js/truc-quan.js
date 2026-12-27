@@ -105,6 +105,10 @@
     var goc = el.firstChild;
     var $ = function (s) { return goc.querySelector(s); };
     var goi = $('.tq-kd-goi');
+    // Dong phu de cua muc Khoi dong lap lai dung y cua dong "看图配对 ..." ngay duoi -> an bot, trang gon hon
+    var mucCha = el.closest ? el.closest('.section') : null;
+    var phuDe = mucCha && mucCha.querySelector('.sec-head .sec-sub');
+    if (phuDe && /看图配对|nhìn ảnh/i.test(phuDe.textContent)) phuDe.hidden = true;
 
     function veThe() {
       $('[data-ds="ten"]').innerHTML = tenXao.map(function (i) {

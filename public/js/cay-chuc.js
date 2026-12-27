@@ -29,7 +29,7 @@
     $('ccBao').innerHTML = nhan.slice(0, CHO.length).map(function (t, i) {
       var p = CHO[i];
       return '<button type="button" class="cc-bao' + (t.moi ? ' is-moi' : '') + (t.chuc.vang ? ' is-vang' : '') + '" style="left:' + p[0] + '%;top:' + p[1] + '%;--i:' + i + '" data-i="' + i + '" aria-label="Lời chúc của ' + esc(t.tu) + (t.moi ? ' (mới)' : '') + '">' +
-        '<span class="cc-bao-day" aria-hidden="true"></span><span class="cc-bao-than"><b lang="zh">福</b><small>' + esc(t.tu) + '</small></span></button>';
+        '<span class="cc-bao-day" aria-hidden="true"></span><span class="cc-bao-than"><b lang="zh">福</b><small>' + esc(String(t.tu || '').trim().split(/\s+/).pop()) + '</small></span></button>';
     }).join('');
     var moi = nhan.filter(function (t) { return t.moi; }).length;
     $('ccSo').innerHTML = nhan.length

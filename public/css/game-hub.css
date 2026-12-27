@@ -643,3 +643,60 @@ body.gh-dang-lop .gh-san { background: #fff; }
   .am-nut { padding: 6px; }
   .am-nut-chu { display: none; }
 }
+
+/* Hộp "Hôm nay em ôn bài nào?" khi vừa vào Sân chơi (game-hub.js hoiBai) */
+body.gh-hoi-mo { overflow: hidden; }
+.gh-hoi {
+  position: fixed; inset: 0; z-index: 10050; display: flex; align-items: center; justify-content: center;
+  padding: 16px; background: rgba(43, 22, 14, 0.55); animation: ghHoiMo 0.18s ease-out;
+}
+.gh-hoi-hop {
+  position: relative; width: min(560px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto;
+  padding: clamp(18px, 4vw, 28px); border-radius: 24px; border: 3px solid var(--color-gold-500, #e6a93a);
+  background: var(--color-surface, #fffdf9); color: var(--fg-gray-900, var(--color-gray-900));
+  box-shadow: 0 8px 0 var(--color-red-800, #7a1f18), 0 24px 60px rgba(30, 12, 6, 0.35);
+}
+.gh-hoi-x {
+  position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border: none; border-radius: 50%;
+  background: transparent; color: var(--color-text-muted); font-size: 1.7rem; line-height: 1; cursor: pointer;
+}
+.gh-hoi-x:hover { background: var(--color-gray-100, #f3eee8); }
+.gh-hoi-dau { display: flex; gap: 14px; align-items: flex-start; padding-right: 36px; margin-bottom: 14px; }
+.gh-hoi-ic { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: #ffe6b0; font-size: 1.7rem; }
+.gh-hoi-dau h2 { margin: 2px 0 4px; font-size: clamp(1.25rem, 4.6vw, 1.5rem); line-height: 1.25; color: var(--fg-red-700, #8f2a20); }
+.gh-hoi-dau p { margin: 0; font-size: 0.95rem; color: var(--color-text-muted); line-height: 1.45; }
+.gh-hoi-nhanh { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.gh-hoi-nhanh[hidden] { display: none; }
+.gh-hoi-nut {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 56px; padding: 10px 14px; cursor: pointer;
+  font: inherit; text-align: left; border-radius: 16px; border: 2px solid var(--color-gray-200); background: var(--color-surface, #fff);
+  color: inherit; box-shadow: 0 3px 0 var(--color-gray-200);
+}
+.gh-hoi-nut b { font-size: 0.98rem; }
+.gh-hoi-nut span { font-size: 0.88rem; color: var(--color-text-muted); }
+.gh-hoi-nut:hover { border-color: var(--color-red-500); }
+.gh-hoi-nut.on { border-color: var(--color-red-600); background: #fff1ea; box-shadow: 0 3px 0 var(--color-red-600); }
+.gh-hoi-nut:focus-visible, .gh-hoi-x:focus-visible, .gh-hoi-bai .gh-bai-o:focus-visible { outline: 3px solid var(--color-gold-500); outline-offset: 2px; }
+.gh-hoi-cap { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 14px; margin-bottom: 10px; }
+.gh-hoi-chu { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--color-text-muted); }
+.gh-hoi-cham { width: 8px; height: 8px; border-radius: 50%; background: #2f9e5b; }
+.gh-hoi-bai { max-height: 34vh; overflow-y: auto; padding: 6px 4px 4px; }
+.gh-hoi-bai .gh-bai-o { min-height: 44px; }
+.gh-hoi-bai .gh-bai-o.da-hoc::before {
+  content: ''; position: absolute; left: 6px; top: 6px; width: 7px; height: 7px; border-radius: 50%; background: #2f9e5b;
+}
+.gh-hoi-bai .gh-bai-o.on.da-hoc::before { background: #bff0cf; }
+.gh-hoi-dem { margin: 12px 0; min-height: 1.4em; font-size: 0.95rem; }
+.gh-hoi-vao { width: 100%; }
+@keyframes ghHoiMo { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .gh-hoi { animation: none; } }
+
+.gh-hoi-chan { position: sticky; bottom: calc(-1 * clamp(18px, 4vw, 28px)); margin: 0 calc(-1 * clamp(18px, 4vw, 28px)) calc(-1 * clamp(18px, 4vw, 28px)); padding: 4px clamp(18px, 4vw, 28px) clamp(18px, 4vw, 28px); background: var(--color-surface, #fffdf9); border-top: 1px solid var(--color-gray-200); }
+.gh-hoi-chan .gh-hoi-dem { margin: 8px 0 10px; }
+@media (max-width: 520px) {
+  .gh-hoi { padding: 10px; }
+  .gh-hoi-nhanh { grid-template-columns: 1fr; gap: 8px; }
+  .gh-hoi-nut { flex-direction: row; align-items: center; justify-content: space-between; min-height: 48px; padding: 8px 14px; }
+  .gh-hoi-ic { width: 44px; height: 44px; font-size: 1.4rem; }
+  .gh-hoi-bai { max-height: none; overflow: visible; }
+}

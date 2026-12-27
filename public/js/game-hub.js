@@ -730,6 +730,7 @@
     // /game?tro=<khoa>: mo thang mot tro (vd. lien ket 'On bai cu' tu trang chu). Chua chon bai thi cuon toi the tro do.
     var tro = '';
     try { tro = new URLSearchParams(location.search).get('tro') || ''; } catch (e) { /* bo qua */ }
+    if (!tro) hoiBai();
     if (tro && window.Arcade.kho[tro]) {
       if (coMan(tro)) vaoTro(tro);
       else if (state.lessons.some(function (l) { return state.picked[l.url]; })) batDau(tro);
@@ -738,6 +739,134 @@
         if (the) { the.classList.add('gh-game-goi'); try { the.scrollIntoView({ block: 'center' }); } catch (e) { /* bo qua */ } }
       }
     }
+  }
+
+  /* ---------------- hoi "Hom nay em on bai nao?" (2026-12-27) ----------------
+     Co: "khi hoc sinh vao san choi cho giao dien nhac hoc sinh chon bai on". Moi lan mo trang (1 lan / phien tab)
+     hien hop chon bai: nut nhanh (bai moi hoc · tat ca bai da hoc · nhu lan truoc) + luoi bai cua cap.
+     Mo bang /game?tro=... (lien ket thang vao tro) thi khong hoi. Dong hop = giu bai cu, phien nay khong hoi lai. */
+  var KHOA_HOI = 'hyv_game_hoi_bai';
+  function hoiBai() {
+    try { if (sessionStorage.getItem(KHOA_HOI)) return; } catch (e) { /* bo qua */ }
+    if (!capDo().length) return;
+    var lv = state.level, sel = {}, cu = {}, cuLv = state.level, truocDo = document.activeElement;
+    Object.keys(state.picked).forEach(function (u) { sel[u] = 1; cu[u] = 1; });
+    var coCu = !chuaTungChon && Object.keys(cu).length > 0;
+
+    var nen = document.createElement('div');
+    nen.className = 'gh-hoi';
+    nen.innerHTML =
+      '<div class="gh-hoi-hop" role="dialog" aria-modal="true" aria-labelledby="ghHoiTen">' +
+      '<button type="button" class="gh-hoi-x" aria-label="Đóng, giữ bài đang chọn">×</button>' +
+      '<div class="gh-hoi-dau"><span class="gh-hoi-ic" aria-hidden="true">📚</span><div>' +
+      '<h2 id="ghHoiTen">Hôm nay em ôn bài nào?</h2><p>Trò chơi lấy từ vựng của bài em chọn.</p></div></div>' +
+      '<div class="gh-hoi-nhanh" data-nhanh></div>' +
+      '<div class="gh-hoi-cap"><label class="gh-sel"><span>Cấp độ</span><select data-cap></select></label>' +
+      '<span class="gh-hoi-chu"><i class="gh-hoi-cham" aria-hidden="true"></i> bài em đã học</span></div>' +
+      '<div class="gh-bai gh-hoi-bai" data-bai></div>' +
+      '<div class="gh-hoi-chan"><p class="gh-hoi-dem" data-dem aria-live="polite"></p>' +
+      '<button type="button" class="gh-choi-to gh-hoi-vao" data-vao>▶ Vào sân chơi</button></div>' +
+      '</div>';
+    document.body.appendChild(nen);
+    document.body.classList.add('gh-hoi-mo');
+    var hop = nen.querySelector('.gh-hoi-hop');
+    var selCap = nen.querySelector('[data-cap]');
+    selCap.innerHTML = capDo().map(function (l) { return '<option value="' + l.id + '">' + l.name + '</option>'; }).join('');
+    selCap.value = lv;
+
+    function tenCap(id) { var c = capDo().filter(function (l) { return l.id === id; })[0]; return c ? c.name : ''; }
+    function baiMoiNhat() {
+      var last = docJSON('hyv_last_lesson') || {}, p = String(last.url || '').replace(/\.html$/, '');
+      if (!p || (last.levelId && last.levelId !== lv)) return null;
+      return baiCua(lv).filter(function (l) { return String(l.url).replace(/\.html$/, '') === p; })[0] || null;
+    }
+    function veNhanh() {
+      var moi = baiMoiNhat(), daHoc = baiDaHoc(lv), h = '';
+      if (moi) h += '<button type="button" class="gh-hoi-nut" data-k="moi"><b>⭐ Bài mới học</b><span>Bài ' + moi.so + '</span></button>';
+      if (daHoc.length > 1) h += '<button type="button" class="gh-hoi-nut" data-k="dahoc"><b>📚 Ôn tất cả bài đã học</b><span>' + daHoc.length + ' bài</span></button>';
+      if (coCu && lv === cuLv) {
+        var dsCu = baiCua(cuLv).filter(function (l) { return cu[l.url]; });
+        if (dsCu.length) h += '<button type="button" class="gh-hoi-nut" data-k="cu"><b>↺ Như lần trước</b><span>Bài ' + gonSo(dsCu) + '</span></button>';
+      }
+      var o = nen.querySelector('[data-nhanh]');
+      o.innerHTML = h;
+      o.hidden = !h;
+    }
+    function veLuoi() {
+      var daHoc = {};
+      baiDaHoc(lv).forEach(function (l) { daHoc[l.url] = 1; });
+      var ds = baiCua(lv);
+      nen.querySelector('[data-bai]').innerHTML = ds.length ? ds.map(function (l) {
+        return '<button type="button" class="gh-bai-o' + (sel[l.url] ? ' on' : '') + (daHoc[l.url] ? ' da-hoc' : '') + '" data-url="' + l.url +
+          '" aria-pressed="' + (sel[l.url] ? 'true' : 'false') + '" title="' + String(l.ten).replace(/"/g, '&quot;') + '">Bài ' + l.so + '</button>';
+      }).join('') : '<span class="gh-trong">Cấp này chưa có bài nào.</span>';
+      var chon = ds.filter(function (l) { return sel[l.url]; });
+      nen.querySelector('[data-dem]').innerHTML = chon.length
+        ? '✓ Em chọn: <b>' + tenCap(lv) + ' · Bài ' + gonSo(chon) + '</b>'
+        : 'Bấm vào số bài để chọn (chọn được nhiều bài).';
+      nen.querySelector('[data-vao]').disabled = !chon.length;
+      // nut nhanh dang khop voi lua chon thi to dam
+      var k = Object.keys(sel).sort().join('|');
+      Array.prototype.forEach.call(nen.querySelectorAll('.gh-hoi-nut'), function (b) {
+        b.classList.toggle('on', Object.keys(boNhanh(b.getAttribute('data-k'))).sort().join('|') === k && !!k);
+      });
+    }
+    function boNhanh(kieu) {
+      var o = {};
+      if (kieu === 'moi') { var m = baiMoiNhat(); if (m) o[m.url] = 1; }
+      else if (kieu === 'dahoc') baiDaHoc(lv).forEach(function (l) { o[l.url] = 1; });
+      else if (kieu === 'cu') Object.keys(cu).forEach(function (u) { o[u] = 1; });
+      return o;
+    }
+
+    nen.querySelector('[data-nhanh]').addEventListener('click', function (e) {
+      var b = e.target.closest('.gh-hoi-nut');
+      if (!b) return;
+      sel = boNhanh(b.getAttribute('data-k'));
+      veLuoi();
+    });
+    nen.querySelector('[data-bai]').addEventListener('click', function (e) {
+      var b = e.target.closest('.gh-bai-o');
+      if (!b) return;
+      var u = b.getAttribute('data-url');
+      if (sel[u]) delete sel[u]; else sel[u] = 1;
+      veLuoi();
+    });
+    selCap.addEventListener('change', function () {
+      lv = selCap.value;
+      sel = lv === cuLv ? JSON.parse(JSON.stringify(cu)) : {};
+      if (lv !== cuLv) { var m = baiMoiNhat(); if (m) sel[m.url] = 1; }
+      veNhanh(); veLuoi();
+    });
+    function dong() {
+      try { sessionStorage.setItem(KHOA_HOI, '1'); } catch (e) { /* bo qua */ }
+      document.removeEventListener('keydown', phim, true);
+      document.body.classList.remove('gh-hoi-mo');
+      if (nen.parentNode) nen.parentNode.removeChild(nen);
+      try { (truocDo && truocDo.focus ? truocDo : $('#ghChoi')).focus({ preventScroll: true }); } catch (e) { /* */ }
+    }
+    nen.querySelector('[data-vao]').addEventListener('click', function () {
+      state.level = lv;
+      state.picked = sel;
+      $('#ghLevel').value = lv;
+      veBai();
+      luu();
+      dong();
+      try { $('#ghChoi').focus({ preventScroll: true }); } catch (e) { /* */ }
+    });
+    nen.querySelector('.gh-hoi-x').addEventListener('click', dong);
+    nen.addEventListener('click', function (e) { if (e.target === nen) dong(); });
+    function phim(e) {
+      if (e.key === 'Escape') { e.stopPropagation(); dong(); return; }
+      if (e.key !== 'Tab') return;
+      var f = Array.prototype.filter.call(hop.querySelectorAll('button:not([disabled]),select'), function (x) { return x.offsetParent !== null; });
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+    document.addEventListener('keydown', phim, true);
+    veNhanh(); veLuoi();
+    setTimeout(function () { var f = hop.querySelector('.gh-hoi-nut') || hop.querySelector('[data-vao]:not([disabled])') || selCap; try { f.focus({ preventScroll: true }); } catch (e) { /* */ } }, 60);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', chay);

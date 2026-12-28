@@ -10714,3 +10714,27 @@ a.assign-part { text-decoration: none; }
   #workbookPractice .wb-dlgpic-img { height: 100%; aspect-ratio: auto; min-height: 120px; }
   #workbookPractice .wb-dlgpic-lines { padding: 10px 12px; font-size: 1.05rem; }
 }
+
+/* Hinh dai dien tu ghep (2026-12-28): nut tron tren thanh tren -> /tai-khoan · o ten menu ben · loi vao trong hop Tai khoan */
+.top-hdd { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; flex: none; text-decoration: none; }
+.top-hdd[hidden] { display: none; }
+.top-hdd .hdd { width: 36px; height: 36px; display: block; transition: transform .15s ease; }
+.top-hdd:hover .hdd { transform: scale(1.08) rotate(-4deg); }
+.top-hdd:focus-visible { outline: 3px solid var(--color-gold-400, #ffd23f); outline-offset: 1px; }
+.app-sidebar-user .avatar.co-hdd { background: none; padding: 0; overflow: visible; }
+.app-sidebar-user .avatar.co-hdd .hdd { width: 36px; height: 36px; display: block; }
+.tk-mo-hs { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; padding: 12px 14px; border-radius: 16px; text-decoration: none; color: #2b1d3a;
+  background: linear-gradient(135deg, #fff3c4, #ffe0d6); border: 2px solid #2b1d3a; box-shadow: 0 3px 0 #2b1d3a; }
+.tk-mo-hs > span:first-child { font-size: 1.5rem; }
+.tk-mo-hs > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; line-height: 1.3; }
+.tk-mo-hs small { color: #6a5560; font-size: .82rem; }
+.tk-mo-hs:active { transform: translateY(2px); box-shadow: 0 1px 0 #2b1d3a; }
+@media (prefers-reduced-motion: reduce) { .top-hdd .hdd { transition: none; } }
+/* dien thoai: thanh tren chat cho -> nut hinh hep lai, khoang cach nho; man rat hep (<=370px) an nut (van co o menu ben) */
+@media (max-width: 420px) {
+  .top-hdd { width: 34px; }
+  .top-hdd .hdd { width: 32px; height: 32px; }
+  .top-toggles { gap: 4px; }
+  .app-topbar { gap: 6px; }
+}
+@media (max-width: 370px) { .top-hdd { display: none !important; } }

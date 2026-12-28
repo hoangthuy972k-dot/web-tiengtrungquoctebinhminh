@@ -1320,6 +1320,8 @@
     if (dateEl) dateEl.textContent = WEEKDAY_FULL[now.getDay()] + ', ' + String(now.getDate()).padStart(2, '0') + '/' + String(now.getMonth() + 1).padStart(2, '0');
     var auth = readJSON(STORAGE_KEYS.auth, null);
     var name = auth && auth.user && auth.user.name ? auth.user.name.trim().split(/\s+/).pop() : '';
+    var hsChao = readJSON('hyv_ho_so', null); // biet danh tu dat (/tai-khoan)
+    if (hsChao && hsChao.bietDanh && auth && auth.user && hsChao.uid === auth.user.id) name = hsChao.bietDanh;
     var h = now.getHours();
     var part = h < 11 ? 'Chào buổi sáng' : h < 14 ? 'Chào buổi trưa' : h < 18 ? 'Chào buổi chiều' : 'Chào buổi tối';
     var greet = $('#homeGreeting');
@@ -14495,7 +14497,36 @@
     var name = auth && auth.user ? (auth.user.name || auth.user.email) : 'Khách';
     $('#userName').textContent = name;
     $('#userAvatar').textContent = name.trim().charAt(0).toUpperCase();
+    veHinhDaiDien(auth);
     renderHomeHead();
+  }
+
+  // Hinh dai dien tu ghep (/tai-khoan, hinh-dai-dien.js nap luoi): nut tron tren thanh tren + o ten o menu ben.
+  // Chua ghep -> hinh may tu chon theo ma tai khoan (bam vao de ghep). Moi phien dong bo 1 lan tu may chu (doi may van thay).
+  function veHinhDaiDien(auth) {
+    var uid = auth && auth.user && auth.user.id, nut = $('#topHdd');
+    if (!nut) return;
+    if (!uid || !auth.token) { nut.hidden = true; return; }
+    function ve() {
+      var hs = readJSON('hyv_ho_so', null);
+      if (hs && hs.uid !== uid) hs = null;
+      var H = window.HinhDaiDien, cfg = hs && hs.avatar ? hs.avatar : H.macDinh(uid.slice(0, 8));
+      nut.innerHTML = H.ve(cfg, { co: 34 });
+      nut.hidden = false;
+      var av = $('#userAvatar');
+      if (av) { av.innerHTML = H.ve(cfg, { co: 36 }); av.classList.add('co-hdd'); }
+      if (hs && hs.bietDanh) $('#userName').textContent = hs.bietDanh;
+    }
+    (window.HinhDaiDien ? Promise.resolve() : napScript('/js/hinh-dai-dien.js')).then(function () { if (window.HinhDaiDien) ve(); });
+    var daDong = '';
+    try { daDong = sessionStorage.getItem('hyv_ho_so_dong') || ''; } catch (e) { /* bo qua */ }
+    if (daDong === uid) return;
+    try { sessionStorage.setItem('hyv_ho_so_dong', uid); } catch (e) { /* bo qua */ }
+    fetch('/api/ho-so', { headers: { 'Authorization': 'Bearer ' + auth.token } }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d) return;
+      writeJSON('hyv_ho_so', { uid: uid, bietDanh: d.bietDanh || '', avatar: d.avatar || null, ms: Date.now() });
+      if (window.HinhDaiDien) ve();
+    }).catch(function () { /* bo qua */ });
   }
 
   // O chon "Cap do dang hoc" khi dang ky: du moi cap trong APP_DATA.levels (ca HSK 3.0

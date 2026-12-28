@@ -80,12 +80,19 @@ a { color: var(--bl-do); font-weight: 700; }
 .bl-mo-so b { font-size: 1.2rem; font-variant-numeric: tabular-nums; }
 .bl-mo-so span { font-size: .76rem; color: var(--bl-phu); line-height: 1.3; }
 .bl-mo-loi { margin: 14px 0 0; }
-.bl-mo-nut { margin-top: 14px; }
+.bl-mo-nut { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .bl-nut {
   display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 22px; border-radius: 999px; text-decoration: none;
   background: var(--bl-do); color: #fff; border: 3px solid var(--bl-muc); box-shadow: 0 4px 0 var(--bl-muc); font-size: 1.02rem;
 }
 .bl-nut:hover { transform: translateY(-1px); }
+.bl-nut-phu { background: #fff; color: var(--bl-muc); }
+/* hinh dai dien tu ghep thay vong tron chu cai */
+.bl-anh.co-hdd, .bl-mo-anh.co-hdd { background: none; border: 0; }
+.bl-anh.co-hdd .hdd { width: 100%; height: 100%; display: block; }
+.bl-mo-anh.co-hdd { width: 92px; height: 92px; }
+.bl-mo-anh.co-hdd .hdd { width: 92px; height: 92px; display: block; }
+.bl-ten small { display: block; font-size: .74rem; font-weight: 600; color: var(--bl-phu); overflow: hidden; text-overflow: ellipsis; }
 
 @media (max-width: 520px) {
   .bl-main { padding: 6px 12px 48px; gap: 16px; }

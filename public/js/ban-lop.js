@@ -31,12 +31,16 @@
       '<span title="Số bài đã học"><b>📘 ' + x.baiHoc + '</b> bài</span>';
   }
 
+  // hinh dai dien tu ghep (hinh-dai-dien.js) — chua ghep thi hinh mac dinh theo hat (giong thanh tren cua ban do)
+  function anh(x, co) { return window.HinhDaiDien ? HinhDaiDien.ve(x.hdd || HinhDaiDien.macDinh(x.hat || x.ma), { co: co }) : esc(chuDau(x.ten)); }
+  function tenHien(x) { return x.bietDanh || x.ten; }
+
   function veLuoi() {
     $('blLuoi').innerHTML = DS.map(function (x, i) {
       return '<button type="button" class="bl-the' + (x.laEm ? ' is-em' : '') + (x.homNay ? ' is-hoc' : '') + '" data-i="' + i + '" aria-label="' +
-        esc((x.laEm ? 'Em — ' : '') + x.ten + (x.homNay ? ', hôm nay đã học' : ', hôm nay chưa học')) + '">' +
-        '<span class="bl-anh" style="--mau:' + mau(x.ma) + '" aria-hidden="true">' + esc(chuDau(x.ten)) + (x.homNay ? '<i class="bl-cham"></i>' : '') + '</span>' +
-        (x.laEm ? '<span class="bl-em">Em</span>' : '') + '<span class="bl-ten">' + esc(x.ten) + '</span>' +
+        esc((x.laEm ? 'Em — ' : '') + tenHien(x) + (x.bietDanh ? ' (' + x.ten + ')' : '') + (x.homNay ? ', hôm nay đã học' : ', hôm nay chưa học')) + '">' +
+        '<span class="bl-anh' + (window.HinhDaiDien ? ' co-hdd' : '') + '" style="--mau:' + mau(x.ma) + '" aria-hidden="true">' + anh(x, 52) + (x.homNay ? '<i class="bl-cham"></i>' : '') + '</span>' +
+        (x.laEm ? '<span class="bl-em">Em</span>' : '') + '<span class="bl-ten">' + esc(tenHien(x)) + (x.bietDanh ? '<small>' + esc(x.ten) + '</small>' : '') + '</span>' +
         (x.cap ? '<span class="bl-cap">' + esc(x.cap) + '</span>' : '<span class="bl-cap is-trong">Chưa chọn cấp</span>') +
         '<span class="bl-so">' + soHtml(x) + '</span>' +
         '<span class="bl-trang">' + (x.homNay ? '✓ Hôm nay đã học' : 'Hôm nay chưa học') + '</span>' +
@@ -50,9 +54,10 @@
     if (!x) return;
     truoc = document.activeElement;
     var a = $('blMoAnh');
-    a.textContent = chuDau(x.ten);
+    a.innerHTML = anh(x, 92);
+    a.classList.toggle('co-hdd', !!window.HinhDaiDien);
     a.style.setProperty('--mau', mau(x.ma));
-    $('blMoTen').textContent = x.laEm ? x.ten + ' (em)' : x.ten;
+    $('blMoTen').textContent = (x.laEm ? tenHien(x) + ' (em)' : tenHien(x)) + (x.bietDanh ? ' · ' + x.ten : '');
     $('blMoCap').textContent = x.cap ? 'Đang học ' + x.cap : 'Chưa chọn cấp đang học';
     $('blMoSo').innerHTML =
       '<li><b>🔥 ' + x.chuoi + '</b><span>ngày học liên tiếp</span></li>' +
@@ -65,7 +70,7 @@
       : x.homNay ? g + ' đã học hôm nay. Em có muốn chúc bạn một câu tiếng Trung không?'
       : 'Hôm nay ' + g + ' chưa học. Một lời chúc nhỏ có thể làm bạn muốn vào học đấy!';
     $('blMoNut').innerHTML = x.laEm
-      ? '<a class="bl-nut" href="/">📚 Học tiếp</a>'
+      ? '<a class="bl-nut" href="/">📚 Học tiếp</a><a class="bl-nut bl-nut-phu" href="/tai-khoan">🎨 Đổi hình</a>'
       : '<a class="bl-nut" href="/cay-chuc">🧧 Tặng lời chúc</a>';
     $('blMo').hidden = false;
     $('blMoDong').focus();

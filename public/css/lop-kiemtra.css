@@ -1475,3 +1475,22 @@ button.kt-min-o[disabled] { cursor: default; opacity: .7; }
 }
 .kt-phao-chuc { display: inline-block; margin-top: 4px; font-size: clamp(1.1rem, 2vw, 1.45rem); color: #c0392b; font-family: "Noto Serif SC", "Be Vietnam Pro", serif; }
 @media (prefers-reduced-motion: reduce) { .kt-phao-lua { animation: none; } }
+
+/* ===== Đồng hồ phản xạ đặt ngay trong thẻ câu hỏi, cạnh nhãn "Câu 1/10" (2026-12-28) — luôn trong tầm mắt kể cả khi màn chiếu phóng to, thanh trên bị cuộn khuất ===== */
+.kt-px-mini {
+  --p: 1; --mau: #3fbf7f;
+  display: inline-flex; align-items: center; gap: 8px; padding: 3px 14px 3px 4px; border-radius: 999px;
+  background: #fff8ec; border: 3px solid #2b1d3a; box-shadow: 0 3px 0 rgba(43, 29, 58, .45); color: #2b1d3a; line-height: 1;
+}
+.kt-px-mini .kt-px-vong { width: 34px; height: 34px; border-width: 2.5px; flex: none; }
+.kt-px-mini .kt-px-vong::after { inset: 5px; font-size: .8rem; }
+.kt-px-mini b { font-size: clamp(1.5rem, 2.6vw, 2.2rem); font-weight: 900; min-width: 1.3em; text-align: center; font-variant-numeric: tabular-nums; }
+.kt-px-mini small { font-weight: 800; font-size: clamp(.85rem, 1.2vw, 1.05rem); white-space: nowrap; }
+.kt-px-mini.is-nhanh { --mau: #3f88c5; }
+.kt-px-mini.is-gap { --mau: #e63946; background: #fff0ee; animation: kt-pxm-dap .5s ease-in-out infinite alternate; }
+.kt-px-mini.is-gap b { color: #c0392b; }
+.kt-px-mini.is-dung { opacity: .75; }
+.kt-px-mini.is-het { background: #ffe3df; }
+.kt-px-mini.is-het small { color: #c0392b; }
+@keyframes kt-pxm-dap { to { transform: scale(1.08); box-shadow: 0 3px 0 rgba(43, 29, 58, .45), 0 0 18px rgba(230, 57, 70, .65); } }
+@media (prefers-reduced-motion: reduce) { .kt-px-mini.is-gap { animation: none; } }

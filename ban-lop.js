@@ -71,9 +71,13 @@ module.exports = function (app, d) {
     const lop = await lopCua(uid);
     res.setHeader('Cache-Control', 'no-store');
     if (!lop) return res.json({ lop: null, ds: [] });
-    const ds = (await dsLop(lop)).map((x) => ({
-      // ma rieng cho trang nay (khong lo ma tai khoan)
-      ma: x.id === uid ? 'em' : x.id.slice(0, 8), ten: x.ten, cap: x.cap, chuoi: x.chuoi, saoTuan: x.saoTuan, baiHoc: x.baiHoc,
+    const dsGoc = await dsLop(lop);
+    // ho so tu dat (ho-so.js): biet danh + hinh dai dien — doc moi lan (khong nho 60 giay) de em vua doi la ban thay ngay
+    const hs = d.hoSo ? await d.hoSo.nhieu(dsGoc.map((x) => x.id)).catch(() => ({})) : {};
+    const ds = dsGoc.map((x) => ({
+      // ma rieng cho trang nay (khong lo ma tai khoan); hat = 8 ky tu dau, de ve hinh mac dinh giong thanh tren cua ban do
+      ma: x.id === uid ? 'em' : x.id.slice(0, 8), hat: x.id.slice(0, 8), ten: x.ten, bietDanh: (hs[x.id] && hs[x.id].bietDanh) || '',
+      hdd: (hs[x.id] && hs[x.id].avatar) || null, cap: x.cap, chuoi: x.chuoi, saoTuan: x.saoTuan, baiHoc: x.baiHoc,
       homNay: x.homNay, laEm: x.id === uid,
     }));
     // da hoc hom nay len truoc, roi chuoi dai, roi sao tuan

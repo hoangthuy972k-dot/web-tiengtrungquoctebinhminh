@@ -3151,11 +3151,27 @@
   var PX_MODE = { phao: 1, hop: 1, thang: 1, boc: 1, dang: 1, quay: 1, min: 1, kb: 1, tieu: 1, co: 1, tau: 1, keo: 1 };
   var PX_DS = [0, 8, 10, 15];
   var px = { q: null, han: 0, tong: 0, luc: 0, het: false, bip: 0 };
-  function pxAn() { var el = root && $('#ktPx'); if (el && !el.hidden) el.hidden = true; }
+  function pxAn() {
+    var el = root && $('#ktPx'); if (el && !el.hidden) el.hidden = true;
+    if (man) Array.prototype.forEach.call(man.querySelectorAll('.kt-px-mini'), function (m) { m.remove(); });
+  }
   function pxVe(el, p, chu, nho, cls) {
     el.className = 'kt-px' + (cls ? ' ' + cls : '');
     el.style.setProperty('--p', p.toFixed(3));
-    el.innerHTML = '<i class="kt-px-vong" aria-hidden="true"></i><b>' + chu + '</b><small>' + nho + '</small>';
+    var trong = '<i class="kt-px-vong" aria-hidden="true"></i><b>' + chu + '</b><small>' + nho + '</small>';
+    // 2026-12-28 co giao (anh chup man chieu phong to): thanh tren bi cuon khuat -> khong thay dong ho. Co the cau hoi
+    // (nhan 'Cau 1/10') thi dat dong ho ngay canh nhan do, luon nam trong tam mat; khong co the cau moi dung vien thuoc o thanh tren.
+    var nh = man && (man.querySelector('.kt-cau-nhan') || man.querySelector('.kt-cau-hd .kt-cau-kho'));
+    if (nh && nh.parentNode) {
+      var mi = nh.nextElementSibling;
+      if (!mi || !mi.classList.contains('kt-px-mini')) { mi = document.createElement('span'); mi.setAttribute('role', 'timer'); nh.parentNode.insertBefore(mi, nh.nextSibling); }
+      mi.className = 'kt-px-mini' + (cls ? ' ' + cls : '');
+      mi.style.setProperty('--p', p.toFixed(3));
+      if (mi.innerHTML !== trong) mi.innerHTML = trong;
+      el.hidden = true;
+      return;
+    }
+    el.innerHTML = trong;
     var st = man && man.querySelector('.kt-strip');
     // dat ben trai nut 'Dung luot' (giua thanh tren la nhan 'La 1/10', 'Hop 1'... cua bang cau hoi bat len)
     if (st) {

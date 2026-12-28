@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<!-- Mo thang tai-khoan.html (CDN phuc vu, JS/CSS khong co ?v=) -> chuyen sang /tai-khoan qua Node; Node xoa the nay. -->
+<meta http-equiv="refresh" content="0;url=/tai-khoan" data-chi-tep>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hi Hán">
+<title>Hồ sơ của em · Hi Hán 喜汉</title>
+<link rel="canonical" href="https://hihanchinese.online/tai-khoan">
+<meta name="robots" content="noindex">
+<meta name="description" content="Đặt biệt danh và tự ghép hình đại diện của em trên Hi Hán.">
+<meta name="theme-color" content="#b92f22">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Noto+Serif+SC:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tai-khoan.css">
+</head>
+<body class="tk">
+
+<header class="tk-top">
+  <a class="tk-ve" href="/"><span aria-hidden="true">←</span> Trang chủ</a>
+  <a class="tk-sang" href="/ban-lop">👥 Bạn cùng lớp</a>
+</header>
+
+<main class="tk-main">
+  <section class="tk-dau">
+    <p class="tk-nhan">✨ Hồ sơ của em</p>
+    <h1>Tự ghép hình đại diện <span lang="zh">我的头像</span></h1>
+    <p class="tk-thong" id="tkThong" aria-live="polite">Đang tải…</p>
+  </section>
+
+  <div class="tk-khung" id="tkKhung" hidden>
+    <section class="tk-xem" aria-label="Xem trước">
+      <div class="tk-hinh" id="tkHinh"></div>
+      <p class="tk-ten-xem" id="tkTenXem"></p>
+      <p class="tk-ten-that" id="tkTenThat"></p>
+      <div class="tk-o-ten">
+        <label for="tkBietDanh">Biệt danh của em <small>(2–20 ký tự, không bắt buộc)</small></label>
+        <input type="text" id="tkBietDanh" maxlength="20" autocomplete="off" spellcheck="false" placeholder="Ví dụ: Gấu Trúc Nhỏ, 小明, Lan Học Giỏi">
+        <p class="tk-goi" id="tkGoi">Biệt danh hiện cho các bạn thấy. Cô vẫn thấy tên thật của em.</p>
+      </div>
+      <div class="tk-nut-hang">
+        <button type="button" class="tk-nut tk-nut-phu" id="tkNgauNhien">🎲 Ngẫu nhiên</button>
+        <button type="button" class="tk-nut" id="tkLuu">💾 Lưu hồ sơ</button>
+      </div>
+      <p class="tk-luu" id="tkLuuTb" role="status"></p>
+    </section>
+
+    <section class="tk-ghep" aria-label="Chọn từng phần">
+      <div class="tk-tab" role="tablist" id="tkTab">
+        <button type="button" role="tab" data-nhom="mat" aria-selected="true">😊 Khuôn mặt</button>
+        <button type="button" role="tab" data-nhom="toc" aria-selected="false">💇 Tóc</button>
+        <button type="button" role="tab" data-nhom="ao" aria-selected="false">👕 Trang phục</button>
+        <button type="button" role="tab" data-nhom="nen" aria-selected="false">🎨 Nền</button>
+      </div>
+      <div class="tk-chon" id="tkChon"></div>
+    </section>
+  </div>
+</main>
+
+<script src="/js/hinh-dai-dien.js"></script>
+<script src="/js/tai-khoan.js"></script>
+</body>
+</html>

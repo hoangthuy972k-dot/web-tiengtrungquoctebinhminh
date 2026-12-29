@@ -530,5 +530,15 @@ module.exports = function (app, o) {
     res.json({ lop: b.lop, pham, tu, den, soBuoi: N, hang, coMatHomNay, danhHieu: Object.values(DANH_HIEU).concat([SOM]) });
   }));
 
+  // khoa-hoc.js (Lo trinh khoa hoc cua em): trang thai diem danh tung ngay cua 1 hoc sinh (theo ten em da chon trong danh sach lop)
+  //   { coTen, ngay: { 'YYYY-MM-DD': 'co'|'muon'|'vcp'|'vkp'|'' }, gio: { day: ms quet } } — '' = buoi co ma QR ma em khong quet
+  o.diemDanhEm = async (classId, uid) => {
+    const L = await lopVa(classId);
+    const r = L && L.roster.find((x) => x.userId === uid);
+    if (!r) return { coTen: false, ngay: {}, gio: {} };
+    const b = await bangDiemDanh(classId, '', '');
+    return { coTen: true, ngay: (b && b.o[r.id]) || {}, gio: (b && b.gio[r.id]) || {} };
+  };
+
   return { initTable };
 };

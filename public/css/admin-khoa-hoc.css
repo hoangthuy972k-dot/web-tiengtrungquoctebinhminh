@@ -163,3 +163,19 @@ button.kh-a-chip:hover { border-color: var(--color-red-500); }
 .mnx-loi { color: var(--color-red-500); font-weight: 600; margin: 0 0 8px; }
 .mnx-an { margin: 10px 0 0; }
 .mnx-trong { margin: 12px 0; }
+
+/* 🗺️ Lộ trình khóa + tổng kết buổi (2026-12-29) */
+.kh-a-soBuoi { display: inline-block; padding: 1px 9px; margin-right: 4px; border-radius: 999px; background: var(--color-gray-800, #2b1d3a); color: #fff; font-size: .8rem; font-variant-numeric: tabular-nums; vertical-align: 2px; }
+.kh-a-tk { margin: 8px 0; padding: 8px 12px; border-radius: var(--radius-md); background: #fff8e6; border: 1px solid #f3dca0; }
+.kh-a-tk p { margin: 2px 0; white-space: pre-line; }
+.kh-a-thieu { margin: 6px 0; font-size: .85rem; color: #a2492f; }
+.kh-a-tkSua { margin: 12px 0; padding: 8px 14px 4px; border: 1.5px dashed var(--color-gold-500); border-radius: var(--radius-md); background: #fffdf6; }
+.kh-a-tkSua legend { font-weight: 700; padding: 0 6px; }
+.kh-a-gd { display: flex; align-items: center; gap: 8px; margin: 6px 0; flex-wrap: wrap; }
+.kh-a-gd input[type="text"] { flex: 1 1 220px; min-width: 0; }
+.kh-a-lt input[type="text"] { width: 100%; }
+.kh-a-lt .kh-a-gd input[type="text"] { width: auto; }
+.kh-a-lt .kh-a-hang { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.kh-a-lt .kh-a-hang > .kh-a-dong:first-child { flex: 1 1 260px; }
+.kh-a-lt textarea#ltKeHoach { font-variant-numeric: tabular-nums; line-height: 1.6; }
+.kh-a-loi.is-ok { color: #2f8f6a; }

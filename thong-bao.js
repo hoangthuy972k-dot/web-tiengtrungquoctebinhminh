@@ -475,10 +475,24 @@ module.exports = function (app, o) {
     return n;
   }
 
+  // 🔔 Hop thu trong web (hop-thu.js): luu tin cho MOI em — khong phu thuoc may / tuy chon thong bao day
+  function hop(uid, x) { if (o.hopThu) o.hopThu.them(uid, x).catch(() => {}); }
+
   /* ═════════════════ 3 loai tin tu dong ═════════════════ */
   // Bai tap moi cho 1 lop. items: [{ id, ten, han }] (chi bai MOI; han da qua thi bo). Tra ve so em duoc bao.
   async function baiMoi(lopId, items, url) {
     try {
+      if (o.hopThu) {
+        const hn0 = homNay();
+        const con0 = (items || []).filter((it) => it && it.id && (!it.han || it.han >= hn0));
+        if (con0.length) {
+          const st0 = await o.loadClassState();
+          const ids0 = Object.keys(st0.members).filter((u) => st0.members[u].classId === lopId);
+          for (const it of con0) {
+            await o.hopThu.themNhieu(ids0, { khoa: 'bt:' + it.id, loai: 'bai', t: '📚 Cô vừa giao bài tập mới', b: cat(it.ten, 110) + (it.han ? ' · hạn ' + ngayNgan(it.han) : ''), u: url || '/khoa-hoc' });
+          }
+        }
+      }
       await chuanBi();
       if (!bat() || !cfg.bai) return 0;
       const hn = homNay();
@@ -506,6 +520,11 @@ module.exports = function (app, o) {
   // Co cham tay / yeu cau lam lai 1 bai cua 1 em. x: { bt, ten, tt: 'cham' | 'lam-lai', diem, nx }
   async function daCham(uid, x) {
     try {
+      if (x && x.bt) {
+        const ll = x.tt === 'lam-lai';
+        hop(uid, ll ? { khoa: 'cham:' + x.bt + ':ll:' + bam(x.nx || '').slice(0, 8), loai: 'cham', t: '✏️ Cô yêu cầu làm lại', b: cat(x.ten, 70) + (x.nx ? ' — ' + cat(x.nx, 150) : ''), u: '/khoa-hoc' }
+          : { khoa: 'cham:' + x.bt + ':' + String(x.diem), loai: 'cham', t: '✅ Bài đã chấm: ' + diemDep(x.diem) + '/10', b: cat(x.ten, 110) + (x.nx ? ' — ' + cat(x.nx, 150) : ''), u: '/khoa-hoc' });
+      }
       await chuanBi();
       if (!bat() || !cfg.cham || !x || !x.bt) return 'tat';
       const lamLai = x.tt === 'lam-lai';
@@ -523,6 +542,7 @@ module.exports = function (app, o) {
   // x: { id, tenBai, tl, url }
   async function coTraLoi(uid, x) {
     try {
+      if (x && x.id) hop(uid, { khoa: 'hoi:' + x.id, loai: 'hoi', t: '💬 Cô đã trả lời câu hỏi của em', b: cat((x.tenBai ? x.tenBai + ' — ' : '') + x.tl, 280), u: x.url || '/' });
       await chuanBi();
       if (!bat() || !cfg.cham || !x || !x.id) return 'tat';
       if (!(await duocGui(uid, 'cham')) || !(await subCua(uid)).length) return 'tat';
@@ -535,6 +555,7 @@ module.exports = function (app, o) {
   // Ban cung lop tang loi chuc (cay-chuc.js): 1 tin / ngay / em (ban thu 2, 3... trong ngay khong bao them). x: { ten }
   async function coLoiChuc(uid, x) {
     try {
+      hop(uid, { khoa: 'chuc:' + homNay(), loai: 'chuc', t: '🧧 Em vừa nhận được lời chúc Tết', b: (x && x.ten ? x.ten : 'Một bạn cùng lớp') + ' vừa treo bao lì xì lên cây mai của em.', u: '/cay-chuc' });
       await chuanBi();
       if (!bat() || !cfg.chuc) return 'tat';
       if (!(await duocGui(uid, 'chuc')) || !(await subCua(uid)).length) return 'tat';

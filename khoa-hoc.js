@@ -1380,7 +1380,17 @@ const ketQuaDe = (ds, tl, kq, them, cap) => Object.assign({ tl, ct: kq.ct, phan:
     await ghiBuoi(b);
     res.json({ ok: true, id: b.id });
     baoBaiMoi(lop, b.bt);
+    if (b.tomTat) baoTongKet(b);
   }));
+  // 🔔 hop-thu.js: co vua tong ket buoi hoc (lan dau co tom tat) -> bao ca lop trong Hop thu tren web
+  function baoTongKet(b) {
+    if (!o.hopThu || !b.tomTat || b.ngay > o.vnDayKey()) return;
+    o.loadClassState().then((st) => {
+      const ids = Object.keys(st.members).filter((u) => st.members[u].classId === b.lop);
+      const p = b.ngay.split('-');
+      return o.hopThu.themNhieu(ids, { khoa: 'tk:' + b.id, loai: 'tk', t: '📝 Cô đã tổng kết buổi học ' + (+p[2]) + '/' + (+p[1]), b: b.tomTat, u: '/khoa-hoc' });
+    }).catch(() => {});
+  }
   // 🔔 thong-bao.js: bao "Bài tập mới" cho ca lop (chi bai moi, chay nen; moi bai tap chi bao 1 lan)
   function baoBaiMoi(lop, ds) {
     if (o.thongBao && ds.length) o.thongBao.baiMoi(lop, ds.map((it) => ({ id: it.id, ten: tenBt(it), han: it.han })), '/khoa-hoc');
@@ -1399,11 +1409,13 @@ const ketQuaDe = (ds, tl, kq, them, cap) => Object.assign({ tl, ct: kq.ct, phan:
     const conLai = new Set(c.bt.map((it) => it.id));
     const bo = cu.bt.filter((it) => !conLai.has(it.id)).map((it) => it.id);
     const idCu = new Set(cu.bt.map((it) => it.id));
+    const tkCu = cu.tomTat || '';
     Object.assign(cu, { ngay: c.ngay, bai: c.bai, ghiChu: c.ghiChu, tomTat: c.tomTat, trongTam: c.trongTam, nhanXet: c.nhanXet, kn: c.kn, kt: c.kt, bt: c.bt, sua: Date.now() });
     await ghiBuoi(cu);
     await xoaBtHet(bo); // bai tap bi bo: xoa bai nop + anh
     res.json({ ok: true, id: cu.id, boBt: bo.length });
     baoBaiMoi(cu.lop, c.bt.filter((it) => !idCu.has(it.id)));
+    if (!tkCu && cu.tomTat) baoTongKet(cu);
   }));
 
   app.delete('/api/admin/khoa-hoc/buoi/:id', o.requireAdmin, o.asyncRoute(async (req, res) => {

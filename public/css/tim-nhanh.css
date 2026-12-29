@@ -80,3 +80,18 @@ html.ho-tro-toi[data-theme="dark"] .tn2-py { color: #f2bf6b; }
 html.ho-tro-toi[data-theme="dark"] .tim-mo { background: #241f2b; border-color: #3d3546; color: #b1a59f; }
 .app-sidebar .tim-mo { margin: 4px 12px 8px; width: calc(100% - 24px); min-height: 40px; font-size: .9rem; }
 #home > .tim-mo { order: -3; }
+
+.tn2-luu { margin-top: 6px; }
+.tn2-luu .st-sao { min-height: 34px; }
+html.tn2-mo .st-tb { z-index: 9100; }
+/* nut "Tra" khi boi den chu Han (app.js) */
+.tra-chon {
+  position: fixed; left: 50%; transform: translateX(-50%); z-index: 1500;
+  bottom: calc(84px + env(safe-area-inset-bottom)); min-height: 44px; padding: 0 18px;
+  border: 0; border-radius: 999px; background: #2b1d3a; color: #fff; font: inherit; font-size: .95rem; cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .25); display: inline-flex; align-items: center; gap: 6px; max-width: calc(100vw - 32px);
+}
+.tra-chon[hidden] { display: none; }
+.tra-chon b { font-family: 'Noto Serif SC', serif; font-size: 1.1rem; }
+@media (min-width: 1024px) { .tra-chon { bottom: 28px; } }
+.tra-chon { white-space: nowrap; } .tra-chon b { overflow: hidden; text-overflow: ellipsis; max-width: 55vw; }

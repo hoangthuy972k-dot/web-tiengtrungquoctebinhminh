@@ -8970,6 +8970,38 @@
     if (sb && sb.contains(b) && sb.classList.contains('is-open')) { var t = document.getElementById('sidebarToggle'); if (t) t.click(); }
     moTimNhanh();
   });
+  // Boi den (hoac giu tay) chu Han o bat ky dau -> hien nut "🔍 Tra 学习" o day man hinh, bam la mo Tim nhanh voi chu do
+  (function () {
+    var nut = null, hen = null, chu = '';
+    function an() { if (nut) nut.hidden = true; chu = ''; }
+    function hien(t) {
+      if (!nut) {
+        nut = document.createElement('button');
+        nut.type = 'button'; nut.className = 'tra-chon'; nut.hidden = true;
+        // giu vung vung boi den khi bam (khong de mat lua chon truoc khi click)
+        nut.addEventListener('pointerdown', function (e) { e.preventDefault(); });
+        nut.addEventListener('mousedown', function (e) { e.preventDefault(); });
+        nut.addEventListener('click', function () { var t = chu; an(); if (t) moTimNhanh(t); });
+        document.body.appendChild(nut);
+      }
+      chu = t;
+      nut.innerHTML = '<span aria-hidden="true">🔍</span> Tra <b lang="zh-CN">' + t.replace(/[<>&]/g, '') + '</b>';
+      nut.setAttribute('aria-label', 'Tra từ ' + t);
+      nut.hidden = false;
+    }
+    document.addEventListener('selectionchange', function () {
+      clearTimeout(hen);
+      hen = setTimeout(function () {
+        var sel = window.getSelection ? window.getSelection() : null;
+        var t = sel && !sel.isCollapsed ? String(sel.toString()) : '';
+        var goc = sel && sel.anchorNode ? (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement) : null;
+        if (!t || (goc && goc.closest && goc.closest('input, textarea, [contenteditable], .tn2'))) { an(); return; }
+        var han = t.replace(/[^\u3400-\u9fff]/g, '');
+        if (!han || han.length > 12) { an(); return; }
+        hien(han);
+      }, 300);
+    });
+  })();
   document.addEventListener('keydown', function (e) {
     var el = e.target, go = el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
     if ((e.key === '/' && !go && !e.ctrlKey && !e.metaKey && !e.altKey) || ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K'))) {

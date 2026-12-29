@@ -108,13 +108,19 @@
     t.innerHTML = html; t.classList.add('is-hien');
     clearTimeout(tbHen); tbHen = setTimeout(function () { t.classList.remove('is-hien'); }, 3200);
   }
+  // nut ngoai phan Tu moi (vd Tim nhanh) mang san du lieu tu: data-st-py / -vn / -hv / -u
+  function tuData(el) {
+    var zh = el.getAttribute('data-st-zh');
+    if (!zh || !el.hasAttribute('data-st-vn')) return null;
+    return { zh: zh, py: el.getAttribute('data-st-py') || '', vn: el.getAttribute('data-st-vn') || '', hv: el.getAttribute('data-st-hv') || '' };
+  }
   function tuCua(el) {
     var B = window.HyvBai;
-    if (!B) return null;
+    if (!B) return tuData(el);
     var w = el.closest('.h4-word[data-i]');
     if (w) return B.tu(+w.getAttribute('data-i'));
     var zh = el.getAttribute('data-st-zh');
-    return zh ? B.tuZh(zh) || { zh: zh } : null;
+    return zh ? B.tuZh(zh) || tuData(el) || { zh: zh } : null;
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('.st-sao[data-st-zh]');
@@ -122,7 +128,7 @@
     e.preventDefault(); e.stopPropagation();
     var v = tuCua(b) || { zh: b.getAttribute('data-st-zh') };
     var bai = window.HyvBai && window.HyvBai.bai ? window.HyvBai.bai() : null;
-    var them = bat(v, bai && bai.fullPageUrl);
+    var them = bat(v, b.getAttribute('data-st-u') || (bai && bai.fullPageUrl));
     thongBao(them ? '★ Đã lưu <b lang="zh">' + esc(sach(v.zh)) + '</b> vào Sổ từ · <a href="/so-tu">Xem sổ</a>' +
       (auth() ? '' : '<br><small>Đăng nhập để sổ đi theo em trên mọi máy.</small>') : 'Đã bỏ <b lang="zh">' + esc(sach(v.zh)) + '</b> khỏi Sổ từ');
   }, true);

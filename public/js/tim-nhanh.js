@@ -95,6 +95,12 @@
     });
     document.addEventListener('keydown', function (e) { if (!H.hidden && e.key === 'Escape') dong(); });
   }
+  // ☆ Luu tu vao So tu (so-tu.js bat su kien bam .st-sao) — chi khi trang co So tu
+  function nutLuu(w) {
+    if (!window.SoTu || !window.SoTu.nutHtml) return '';
+    var u = w.bai[0] && w.bai[0].link ? '/lessons/' + w.bai[0].link.replace('/?hoc=', '') + '.html' : '';
+    return '<div class="tn2-luu">' + window.SoTu.nutHtml(w.zh).replace('<button ', '<button data-st-py="' + esc(w.py) + '" data-st-vn="' + esc(w.vn) + '" data-st-hv="' + esc(w.hv || '') + '" data-st-u="' + esc(u) + '" ') + '</div>';
+  }
   function docTo(zh) {
     if (window.DocZh && window.DocZh.doc) { window.DocZh.doc(zh, { m: 'tu' }); return; }
     if (!window.speechSynthesis) return;
@@ -154,6 +160,7 @@
       return '<li><div class="tn2-tu-dau"><button type="button" class="tn2-doc" data-doc="' + esc(w.zh) + '" aria-label="Nghe ' + esc(w.zh) + '">🔊</button>' +
         '<span class="tn2-zh" lang="zh-CN">' + esc(w.zh) + '</span><span class="tn2-py">' + esc(w.py) + '</span></div>' +
         '<p class="tn2-vn">' + esc(w.vn) + (w.hv ? ' <span class="tn2-hv">· Hán Việt: ' + esc(w.hv) + '</span>' : '') + '</p>' +
+        nutLuu(w) +
         (w.bai.length ? '<p class="tn2-o-bai">' + w.bai.slice(0, 3).map(function (b) { return '<a href="' + esc(b.link) + '">' + esc(b.cap.replace(/\s*\(.*\)/, '').replace('3.0 Mới', '3.0')) + (/3\.0/.test(b.cap) ? ' 3.0' : '') + ' · Bài ' + esc(b.so) + '</a>'; }).join('') + '</p>' : '') + '</li>';
     }).join('') + '</ul>';
     if (d.tu === null) h += '<p class="tn2-cho">Đang tìm từ vựng…</p>';
@@ -161,5 +168,10 @@
     o.innerHTML = h;
   }
 
+  // trang rieng (vd /so-tu) khong co app.js: nut [data-tim-mo-rieng] mo hop tim
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-tim-mo-rieng]');
+    if (b) { e.preventDefault(); mo(); }
+  });
   window.TimNhanh = { mo: mo, dong: dong };
 })();

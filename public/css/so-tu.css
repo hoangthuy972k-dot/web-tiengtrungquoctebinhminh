@@ -99,3 +99,7 @@ body.st .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; cli
 .st-kq { margin: 12px 0 0; line-height: 1.6; min-height: 1.6em; }
 .st-kq .st-nut { margin-top: 10px; }
 @media (prefers-reduced-motion: reduce) { .st-tb { transition: none; } }
+
+/* 🔍 tim tu trong ca web de them vao so (tim-nhanh.js) */
+.st-tim-web { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 46px; margin: 0 0 14px; padding: 0 16px; border: 1.5px dashed #e2c48b; border-radius: 999px; background: #fffaf0; color: #6b5d6e; font: inherit; font-size: .95rem; cursor: pointer; text-align: left; }
+.st-tim-web:hover { border-style: solid; }

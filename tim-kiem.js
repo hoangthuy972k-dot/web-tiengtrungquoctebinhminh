@@ -53,7 +53,9 @@ module.exports = function (app, o) {
         });
       });
     } catch (e) { console.error('tim-kiem: khong lap duoc chi muc —', e.message); }
-    CM = { bai, tu: [...tu.values()] };
+    const theoZh = new Map();
+    tu.forEach((w) => { if (!theoZh.has(w.zh)) theoZh.set(w.zh, w); });
+    CM = { bai, tu: [...tu.values()], theoZh };
     return CM;
   }
   setTimeout(() => { try { lapChiMuc(); } catch (e) { /* bo qua */ } }, 30 * 1000).unref();
@@ -94,6 +96,20 @@ module.exports = function (app, o) {
       }
       if (d > 0) kq.push([d, w]);
     });
+    // ca cau / cum chu Han (boi den 1 cau): tach tu theo kieu khop dai nhat, giu dung thu tu trong cau
+    if (han && q.length >= 3) {
+      const chi = q.replace(/[^\u3400-\u9fff]/g, '');
+      const daCo = new Map(kq.map((x) => [x[1], x]));
+      let i = 0, k = 0;
+      while (i < chi.length) {
+        let L = Math.min(8, chi.length - i), w = null;
+        for (; L >= 1; L--) { w = cm.theoZh.get(chi.substr(i, L)); if (w) break; }
+        if (!w) { i++; continue; }
+        const d = 80 - (k++) / 100;
+        if (w.zh !== q) { const cu = daCo.get(w); if (cu) cu[0] = Math.max(cu[0], d); else { const x = [d, w]; kq.push(x); daCo.set(w, x); } }
+        i += L;
+      }
+    }
     kq.sort((a, b) => b[0] - a[0] || a[1].zh.length - b[1].zh.length);
     const tu = kq.slice(0, 24).map(([, w]) => ({ zh: w.zh, py: w.py, vn: w.vn, hv: w.hv, bai: w.bai.map((x) => ({ cap: x.cap, so: x.so, ten: x.ten, link: x.link })) }));
     // bai: "hsk1 bai 3" / "hsk 1 3" / ten bai / chu Han ten bai

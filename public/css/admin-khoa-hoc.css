@@ -179,3 +179,14 @@ button.kh-a-chip:hover { border-color: var(--color-red-500); }
 .kh-a-lt .kh-a-hang > .kh-a-dong:first-child { flex: 1 1 260px; }
 .kh-a-lt textarea#ltKeHoach { font-variant-numeric: tabular-nums; line-height: 1.6; }
 .kh-a-loi.is-ok { color: #2f8f6a; }
+.kh-a-kt { display: inline-block; padding: 1px 9px; border-radius: 999px; background: #fde6e1; color: #a2492f; font-size: .78rem; vertical-align: 2px; }
+.kh-a-kn { color: #6b5d6e; font-size: .85rem; }
+.kh-a-kn-chon { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.kh-a-kn-chon .kh-a-chip { cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+.kh-a-ktChon { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.kh-a-ktChon > b { display: inline; margin: 0; }
+.kh-a-nxdong { display: grid; grid-template-columns: minmax(120px, 200px) 1fr auto; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid #f1e6cf; }
+.kh-a-nxdong textarea { width: 100%; }
+.kh-a-nxdong .kh-a-loi { grid-column: 2 / 4; }
+.kh-a-nxdong .kh-a-loi:empty { display: none; }
+@media (max-width: 640px) { .kh-a-nxdong { grid-template-columns: 1fr; } .kh-a-nxdong .kh-a-loi { grid-column: auto; } }

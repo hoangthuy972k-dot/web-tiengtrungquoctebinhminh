@@ -26,6 +26,8 @@
     ['listen', 'Nghe'], ['game', 'Luyện tập'], ['speak', 'Nói'], ['translate', 'Dịch'], ['workbook', 'Sách bài tập'], ['final', 'Kiểm tra cuối']];
   var NHAN_XET = ['Chữ đẹp, đủ bài', 'Đủ bài, cố gắng viết đẹp hơn nhé', 'Thiếu dòng', 'Viết sai nét', 'Sai thứ tự nét', 'Ảnh mờ, chụp lại giúp cô', 'Làm bài cẩn thận, giỏi lắm!'];
   var THU = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+  var KN = [['nghe', '🎧 Nghe'], ['noi', '🗣️ Nói'], ['doc', '📖 Đọc'], ['viet', '✍️ Viết'], ['chu', '字 Chữ Hán'], ['np', '🧩 Ngữ pháp']];
+  function tenKn(k) { for (var i = 0; i < KN.length; i++) if (KN[i][0] === k) return KN[i][1]; return k; }
 
   function $(s, r) { return (r || document).querySelector(s); }
   function $all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -176,12 +178,12 @@
       }).join('');
       var mo = !!S.mo[b.id];
       return '<section class="kh-a-buoi">' +
-        '<div class="kh-a-buoi-dau"><h3><span class="kh-a-soBuoi">Buổi ' + thuTu[b.id] + (N ? '/' + N : '') + '</span> ' + ngayDep(b.ngay) + '</h3><div class="kh-a-nut">' +
+        '<div class="kh-a-buoi-dau"><h3><span class="kh-a-soBuoi">Buổi ' + thuTu[b.id] + (N ? '/' + N : '') + '</span> ' + ngayDep(b.ngay) + (b.kt ? ' <span class="kh-a-kt">📝 Kiểm tra</span>' : '') + '</h3><div class="kh-a-nut">' +
           (b.bt.length ? '<button type="button" class="btn btn-outline" data-bang="' + esc(b.id) + '">' + (mo ? '▾ Ẩn bảng theo dõi' : '📊 Bảng theo dõi') + '</button>' : '') +
           '<button type="button" class="btn btn-outline" data-sua="' + esc(b.id) + '">✏️ Sửa</button>' +
           '<button type="button" class="btn btn-outline kh-a-xoa" data-xoabuoi="' + esc(b.id) + '">🗑 Xóa</button></div></div>' +
         (b.bai.length ? '<div class="kh-a-bai">' + b.bai.map(function (x) { return '<span class="kh-a-chip">' + esc(x.cap + ' · Bài ' + x.so + ': ' + x.ten) + (x.zh ? ' <span class="kh-zh">' + esc(x.zh) + '</span>' : '') + '</span>'; }).join('') + '</div>' : '') +
-        (b.tomTat || b.trongTam || b.nhanXet ? '<div class="kh-a-tk">' + (b.tomTat ? '<p><b>📖 Đã học:</b> ' + esc(b.tomTat) + '</p>' : '') + (b.trongTam ? '<p><b>⭐ Trọng tâm:</b> ' + esc(b.trongTam) + '</p>' : '') + (b.nhanXet ? '<p><b>💬 Nhận xét:</b> ' + esc(b.nhanXet) + '</p>' : '') + '</div>'
+        (b.tomTat || b.trongTam || b.nhanXet ? '<div class="kh-a-tk">' + (b.tomTat ? '<p><b>📖 Đã học:</b> ' + esc(b.tomTat) + '</p>' : '') + (b.trongTam ? '<p><b>⭐ Trọng tâm:</b> ' + esc(b.trongTam) + '</p>' : '') + (b.nhanXet ? '<p><b>💬 Nhận xét:</b> ' + esc(b.nhanXet) + '</p>' : '') + ((b.kn || []).length ? '<p class="kh-a-kn">' + b.kn.map(tenKn).join(' · ') + '</p>' : '') + '</div>'
           : '<p class="kh-a-thieu">Chưa có tổng kết buổi học cho học sinh — bấm ✏️ Sửa để ghi.</p>') +
         (b.ghiChu ? '<p class="kh-a-ghi">' + esc(b.ghiChu) + '</p>' : '') +
         (b.bt.length ? '<ul class="kh-a-bt">' + bt + '</ul>' : '<p class="tr-muted">Không có bài tập về nhà.</p>') +
@@ -229,10 +231,10 @@
   }
   function moSua(b) {
     if (b) {
-      S.sua = { id: b.id, ngay: b.ngay, bai: b.bai.map(function (x) { return x.url; }), ghiChu: b.ghiChu, tomTat: b.tomTat || '', trongTam: b.trongTam || '', nhanXet: b.nhanXet || '', timBai: '',
+      S.sua = { id: b.id, ngay: b.ngay, bai: b.bai.map(function (x) { return x.url; }), ghiChu: b.ghiChu, tomTat: b.tomTat || '', trongTam: b.trongTam || '', nhanXet: b.nhanXet || '', kn: (b.kn || []).slice(), kt: !!b.kt, timBai: '',
         bt: b.bt.map(function (x) { var r = JSON.parse(JSON.stringify(x.raw)); r.coNop = x.dem.cho + x.dem.cham + x.dem.lamLai > 0; return r; }), idCu: b.bt.map(function (x) { return x.id; }) };
     } else {
-      S.sua = { id: null, ngay: homNay(), bai: [], ghiChu: '', tomTat: '', trongTam: '', nhanXet: '', bt: [], timBai: '' };
+      S.sua = { id: null, ngay: homNay(), bai: [], ghiChu: '', tomTat: '', trongTam: '', nhanXet: '', kn: [], kt: false, bt: [], timBai: '' };
     }
     S.view = 'nk';
     ve();
@@ -287,6 +289,10 @@
       '<label class="kh-a-dong"><b>📖 Hôm nay lớp đã học gì</b><textarea id="khaTomTat" rows="3" maxlength="1500" placeholder="Vd: Học bài 3 — hỏi tên, giới thiệu bản thân; luyện thanh 3; chơi trò Nối chữ–âm.">' + esc(s.tomTat) + '</textarea></label>' +
       '<div class="kh-a-them"><button type="button" class="btn btn-outline" id="khaGoiY">✨ Điền nhanh từ bài đã chọn' + (kh ? ' + lộ trình' : '') + '</button></div>' +
       '<label class="kh-a-dong"><b>⭐ Trọng tâm cần nhớ</b><textarea id="khaTrongTam" rows="2" maxlength="800" placeholder="Vd: 你叫什么名字？ · 我叫… · thanh 3 + thanh 3 → thanh 2 + thanh 3">' + esc(s.trongTam) + '</textarea></label>' +
+      '<div class="kh-a-dong"><b>🎯 Kỹ năng đã luyện trong buổi</b><div class="kh-a-kn-chon">' + KN.map(function (k) {
+        return '<label class="kh-a-chip"><input type="checkbox" data-kn="' + k[0] + '"' + ((s.kn || []).indexOf(k[0]) >= 0 ? ' checked' : '') + '> ' + k[1] + '</label>';
+      }).join('') + '</div></div>' +
+      '<label class="kh-a-dong kh-a-ktChon"><input type="checkbox" id="khaKt"' + (s.kt ? ' checked' : '') + '> <b>📝 Đây là buổi kiểm tra</b> <span class="tr-muted">— điểm trung bình bài tập của buổi này hiện trên ô buổi trong lộ trình của từng em</span></label>' +
       '<label class="kh-a-dong"><b>💬 Nhận xét chung của cô</b><textarea id="khaNhanXet" rows="2" maxlength="1500" placeholder="Vd: Cả lớp phát âm tiến bộ; cần ôn thêm chữ 名 và 字.">' + esc(s.nhanXet) + '</textarea></label>' +
       '</fieldset>';
   }
@@ -307,7 +313,10 @@
           '<button type="button" class="btn btn-outline" data-ltso="30">30</button> <button type="button" class="btn btn-outline" data-ltso="40">40</button></label>' +
         '<label class="kh-a-dong"><b>Ngày khai giảng</b><input type="date" id="ltBatDau" value="' + esc(x.batDau) + '"></label>' +
       '</div>' +
-      '<label class="kh-a-dong"><b>Lịch học</b><input type="text" id="ltLich" maxlength="120" value="' + esc(x.lich) + '" placeholder="Vd: Thứ 2 · 4 · 6, 19:00–20:30"></label>' +
+      '<div class="kh-a-dong"><b>Học vào các thứ</b> <span class="tr-muted">để 20:00 tối hôm trước web nhắc cả lớp “📅 Mai học buổi k/N” (em đã bật thông báo)</span><div class="kh-a-kn-chon">' +
+        [1, 2, 3, 4, 5, 6, 0].map(function (t) { return '<label class="kh-a-chip"><input type="checkbox" data-thu="' + t + '"' + ((x.thu || []).indexOf(t) >= 0 ? ' checked' : '') + '> ' + (t ? 'Thứ ' + (t + 1) : 'Chủ nhật') + '</label>'; }).join('') +
+        ' <label class="kh-a-chip">Giờ vào lớp <input type="time" id="ltGio" value="' + esc(x.gio || '') + '"></label></div></div>' +
+      '<label class="kh-a-dong"><b>Lịch học (chữ hiện cho học sinh)</b><input type="text" id="ltLich" maxlength="120" value="' + esc(x.lich) + '" placeholder="Vd: Thứ 2 · 4 · 6, 19:00–20:30"></label>' +
       '<label class="kh-a-dong"><b>Mục tiêu khóa học</b><textarea id="ltMucTieu" rows="3" maxlength="800" placeholder="Vd: Học xong HSK 1 (3.0): 300 từ, tự giới thiệu, hỏi giờ, mua đồ; thi thử HSK 1 đạt 180+.">' + esc(x.mucTieu) + '</textarea></label>' +
       '<div class="kh-a-dong"><b>Giai đoạn</b> <span class="tr-muted">tên + học đến buổi số mấy (bỏ trống nếu không chia)</span>' +
         gd.map(function (g, i) { return '<div class="kh-a-gd"><input type="text" data-gdten="' + i + '" maxlength="60" value="' + esc(g.ten) + '" placeholder="Giai đoạn ' + (i + 1) + '"> <span>đến buổi</span> <input type="number" data-gdden="' + i + '" min="1" max="200" value="' + esc(g.den) + '"></div>'; }).join('') +
@@ -318,7 +327,21 @@
       '<div class="kh-a-luu"><button type="button" class="btn btn-primary" id="ltLuu">💾 Lưu lộ trình</button>' +
         (S.d.loTrinh ? '<button type="button" class="btn btn-outline kh-a-xoa" id="ltXoa">Bỏ lộ trình</button>' : '') +
         '<a class="btn btn-outline" href="/khoa-hoc" target="_blank" rel="noopener">👀 Xem trang học sinh</a><span class="kh-a-loi" id="ltLoi"></span></div>' +
-      '</section>';
+      '</section>' + veNxHs();
+  }
+  // Nhan xet cuoi khoa tung em: in tren "Phiếu tổng kết" cua em do (moi em chi thay cua minh)
+  function veNxHs() {
+    var lt = S.d.loTrinh;
+    var hs = (S.d.hs || []).filter(function (h) { return h.tk; });
+    var h = '<section class="kh-a-sua kh-a-nxhs" id="khaNxHs"><h3>💬 Nhận xét từng em — in trên Phiếu tổng kết</h3>';
+    if (!lt) return h + '<p class="tr-muted">Cô lưu lộ trình ở trên trước, rồi ghi nhận xét cho từng em.</p></section>';
+    if (!hs.length) return h + '<p class="tr-muted">Lớp chưa có em nào vào lớp trên web.</p></section>';
+    var nx = lt.nhanXetHs || {};
+    return h + '<p class="kh-a-nho">Học sinh bấm <b>“🧾 Phiếu tổng kết”</b> ở trang Khóa học: chuyên cần, bài tập, điểm, kỹ năng, nhận xét của cô — in hoặc lưu PDF gửi phụ huynh. Mỗi em chỉ thấy nhận xét của mình.</p>' +
+      hs.map(function (x) {
+        return '<div class="kh-a-nxdong"><b>' + esc(x.ten) + '</b><textarea rows="2" maxlength="1000" data-nxhs="' + esc(x.id) + '" placeholder="Vd: Em chăm, phát âm chuẩn; cần luyện viết chữ Hán đều tay hơn.">' + esc(nx[x.id] || '') + '</textarea>' +
+          '<button type="button" class="btn btn-outline" data-luunx="' + esc(x.id) + '">💾 Lưu</button><span class="kh-a-loi" data-nxloi="' + esc(x.id) + '"></span></div>';
+      }).join('') + '</section>';
   }
   function docLt(h) {
     var gd = [];
@@ -328,7 +351,7 @@
     });
     return {
       ten: $('#ltTen', h).value.trim(), tongBuoi: Number($('#ltTong', h).value) || 0, batDau: $('#ltBatDau', h).value,
-      lich: $('#ltLich', h).value.trim(), mucTieu: $('#ltMucTieu', h).value.trim(), giaiDoan: gd,
+      lich: $('#ltLich', h).value.trim(), gio: $('#ltGio', h).value, thu: $all('[data-thu]', h).filter(function (c) { return c.checked; }).map(function (c) { return Number(c.getAttribute('data-thu')); }), mucTieu: $('#ltMucTieu', h).value.trim(), giaiDoan: gd,
       keHoach: $('#ltKeHoach', h).value.split('\n').map(function (l) { return l.replace(/^\s*(buổi\s*)?\d+\s*[.:)–-]\s*/i, '').trim(); })
     };
   }
@@ -364,6 +387,16 @@
       x.lop = S.lop;
       api('POST', '/api/admin/khoa-hoc/lo-trinh', x).then(function (r) { S.d.loTrinh = r.loTrinh; S.ltSua = null; ve(); var l = $('#ltLoi'); if (l) { l.textContent = '✓ Đã lưu — học sinh thấy ngay.'; l.classList.add('is-ok'); } })
         .catch(function (e) { nut.disabled = false; loi.textContent = e.message; });
+    });
+    $all('[data-luunx]', h).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var uid = b.getAttribute('data-luunx'), ta = $('[data-nxhs="' + uid + '"]', h), loi = $('[data-nxloi="' + uid + '"]', h);
+        b.disabled = true;
+        api('POST', '/api/admin/khoa-hoc/nhan-xet-hs', { lop: S.lop, uid: uid, nx: ta.value }).then(function () {
+          var lt = S.d.loTrinh; lt.nhanXetHs = lt.nhanXetHs || {}; if (ta.value.trim()) lt.nhanXetHs[uid] = ta.value.trim(); else delete lt.nhanXetHs[uid];
+          loi.textContent = '✓ Đã lưu'; loi.classList.add('is-ok');
+        }).catch(function (e) { loi.textContent = e.message; loi.classList.remove('is-ok'); }).then(function () { b.disabled = false; });
+      });
     });
     var xoa = $('#ltXoa', f);
     if (xoa) xoa.addEventListener('click', function () {
@@ -441,6 +474,8 @@
     var t1 = $('#khaTomTat', f); if (t1) s.tomTat = t1.value;
     var t2 = $('#khaTrongTam', f); if (t2) s.trongTam = t2.value;
     var t3 = $('#khaNhanXet', f); if (t3) s.nhanXet = t3.value;
+    if ($('[data-kn]', f)) s.kn = $all('[data-kn]', f).filter(function (c) { return c.checked; }).map(function (c) { return c.getAttribute('data-kn'); });
+    var kt = $('#khaKt', f); if (kt) s.kt = kt.checked;
     var tm = $('#khaTim', f); if (tm) s.timBai = tm.value;
     $all('.kh-a-btsua', f).forEach(function (fs) {
       var it = s.bt[Number(fs.getAttribute('data-i'))];
@@ -468,7 +503,7 @@
     var mat = (s.bt || []).length < (s.idCu || []).length || (s.idCu || []).some(function (id) { return !con[id]; });
     if (s.id && mat && !window.confirm('Có bài tập bị xóa khỏi buổi này. Bài nộp và ảnh của học sinh ở bài tập đó cũng bị xóa. Tiếp tục?')) return;
     var body = {
-      lop: S.lop, ngay: s.ngay, bai: s.bai, ghiChu: s.ghiChu, tomTat: s.tomTat, trongTam: s.trongTam, nhanXet: s.nhanXet,
+      lop: S.lop, ngay: s.ngay, bai: s.bai, ghiChu: s.ghiChu, tomTat: s.tomTat, trongTam: s.trongTam, nhanXet: s.nhanXet, kn: s.kn, kt: s.kt,
       // 'tu': chep-chu = danh sach chu; sbt-giay = so "tu cau" (may chu doc theo loai)
       bt: s.bt.map(function (x) {
         return { id: x.id, loai: x.loai, bai: x.bai, phan: x.phan, tu: x.tu === '' ? null : x.tu, den: x.den === '' ? null : x.den, kemDien: x.kemDien,

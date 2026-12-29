@@ -10,6 +10,8 @@
    Ảnh được thu nhỏ trên máy trước khi gửi (cạnh dài ~1400px, JPEG, ~250 KB). Máy chủ: khoa-hoc.js.
    Lộ trình khóa (2026-12-29): thẻ tổng quan (buổi k/N theo giai đoạn, chuyên cần, bài tập, điểm TB), bản đồ N buổi
    (màu theo điểm danh, bấm xem nội dung), bảng lộ trình đầy đủ; mỗi buổi có số buổi, điểm danh, tổng kết của cô.
+   Thêm (2026-12-29): 🩹 Bài cần bù (buổi vắng → bài + bài tập của buổi đó), 🧾 Phiếu tổng kết (in / lưu PDF gửi phụ huynh),
+   📝 mốc kiểm tra trên bản đồ buổi (điểm TB bài tập của buổi kiểm tra), 🎯 kỹ năng đã luyện (đếm theo buổi).
    Trang không phát âm thanh. */
 (function () {
   'use strict';
@@ -127,7 +129,7 @@
     danhSo(d);
     var con = 0;
     d.buoi.forEach(function (b) { b.bt.forEach(function (bt) { if (!xongChua(bt)) con++; }); });
-    var html = veLoTrinh(d) + '<section class="kh-the kh-tom"><b>📌 Bài tập về nhà</b>' +
+    var html = veLoTrinh(d) + veBu(d) + '<section class="kh-the kh-tom"><b>📌 Bài tập về nhà</b>' +
       (con ? '<span class="kh-dem is-con">Còn ' + con + ' bài chưa xong</span>' : '<span class="kh-dem is-het">Em đã làm hết 🎉</span>') + '</section>';
     html += '<div id="khDiem">' + (diemEm || '') + '</div>';
     html += d.buoi.map(veBuoi).join('');
@@ -139,7 +141,7 @@
   }
 
   /* ───────── 📊 Điểm của em (sổ điểm lớp: xây dựng, miệng, cuối kì, tổng kết) — 2026-12-11 ───────── */
-  var diemEm = '', diemTai = false;
+  var diemEm = '', diemTai = false, soDiem = null;
   function soVn(x) { return String(Math.round(Number(x) * 100) / 100).replace('.', ','); }
   function napDiem() {
     if (diemTai) return;
@@ -149,6 +151,7 @@
     fetch('/api/class/me', { headers: { Authorization: 'Bearer ' + a.token } }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       var me = j && j.board && (j.board.rows || []).filter(function (r) { return r.me; })[0], d = me && me.diem;
       if (!d || d.rieng) return;
+      soDiem = d;
       var t = d.tkCt || null, xd = d.build || 0;
       if (!t && !xd && d.mieng == null && d.final == null) return;
       function o(ten, gt, cls) { return '<span class="de-o' + (cls ? ' ' + cls : '') + '">' + ten + ' <b>' + gt + '</b></span>'; }
@@ -218,6 +221,104 @@
     });
     return k;
   }
+  var KN = [['nghe', '🎧', 'Nghe'], ['noi', '🗣️', 'Nói'], ['doc', '📖', 'Đọc'], ['viet', '✍️', 'Viết'], ['chu', '字', 'Chữ Hán'], ['np', '🧩', 'Ngữ pháp']];
+  var KT_RE = /kiểm tra|thi thử|bài thi|\bthi\b/i;
+  // diem TB cac bai tap da co diem cua 1 buoi (buoi kiem tra)
+  function diemBuoi(b) {
+    var ds = b.bt.filter(function (x) { return x.diem != null && ['cham', 'xong', 'muon'].indexOf(x.tt) >= 0; }).map(function (x) { return Number(x.diem); });
+    return ds.length ? Math.round(ds.reduce(function (a, c) { return a + c; }, 0) / ds.length * 10) / 10 : null;
+  }
+  function laKt(so, b) { return b ? !!b.kt : KT_RE.test(keHoachBuoi(so)); }
+  function demKn(d) {
+    var dem = {};
+    d.buoi.forEach(function (b) { if (b.ngay <= d.homNay) (b.kn || []).forEach(function (k) { dem[k] = (dem[k] || 0) + 1; }); });
+    return dem;
+  }
+  function veKn(d) {
+    var dem = demKn(d), max = 0;
+    KN.forEach(function (k) { if ((dem[k[0]] || 0) > max) max = dem[k[0]]; });
+    if (!max) return '';
+    return '<div class="kh-kn"><p class="kh-muc">🎯 Kỹ năng đã luyện <small>— số buổi</small></p>' + KN.map(function (k) {
+      var n = dem[k[0]] || 0;
+      return '<div class="kh-kn-h"><span>' + k[1] + ' ' + k[2] + '</span><i><b style="width:' + (n / max * 100).toFixed(0) + '%"></b></i><em>' + n + '</em></div>';
+    }).join('') + '</div>';
+  }
+  // 🩹 Buoi em vang: bai cua buoi do + bai tap chua xong -> hoc bu tren web
+  function lopBai(x) {
+    var h = S.d.daHoc && S.d.daHoc[x.url];
+    return h && (h.cuoi || h.so >= 6) ? 'xong' : h ? 'dang' : '';
+  }
+  function veBu(d) {
+    var vang = (d.buoiTang || []).filter(function (b) { var st = ddNgay(b.ngay); return st === 'vkp' || st === 'vcp' || st === ''; });
+    if (!vang.length) return '';
+    var con = 0;
+    var ds = vang.map(function (b) {
+      var bai = b.bai.map(function (x) {
+        var t = lopBai(x), h = S.d.daHoc && S.d.daHoc[x.url];
+        if (t !== 'xong') con++;
+        var ten = esc(x.cap + ' · Bài ' + x.so + ': ' + x.ten);
+        var nhan = t === 'xong' ? '<span class="kh-bu-tt is-xong">✓ Đã bù</span>' : t === 'dang' ? '<span class="kh-bu-tt">Đã học ' + h.so + ' phần</span>' : '<span class="kh-bu-tt is-chua">Chưa học</span>';
+        return '<li>' + (x.link ? '<a href="' + esc(x.link) + '">' + ten + '</a>' : ten) + nhan + '</li>';
+      }).join('');
+      var btCon = b.bt.filter(function (x) { return !xongChua(x); }).length;
+      if (btCon) con++;
+      return '<div class="kh-bu-b"><p><b>Buổi ' + b.so + ' · ' + esc(ngayNgan(b.ngay)) + '</b> ' + chipDd(b.ngay) + '</p>' +
+        (b.tomTat ? '<p class="kh-nho">' + esc(b.tomTat.length > 160 ? b.tomTat.slice(0, 158) + '…' : b.tomTat) + '</p>' : '') +
+        (bai ? '<ul class="kh-bu-ds">' + bai + '</ul>' : '') +
+        (btCon ? '<a class="kh-bu-bt" href="#b-' + esc(b.id) + '">📌 Còn ' + btCon + ' bài tập của buổi này →</a>' : '') + '</div>';
+    }).join('');
+    return '<section class="kh-the kh-bu"><div class="kh-bu-dau"><b>🩹 Bài cần bù</b>' +
+      (con ? '<span class="kh-dem is-con">Còn ' + con + ' việc</span>' : '<span class="kh-dem is-het">Em đã bù đủ 🎉</span>') + '</div>' +
+      '<p class="kh-nho">Buổi em vắng: em học lại bài của buổi đó trên web và làm bài tập để không bị hổng kiến thức nhé.</p>' + ds + '</section>';
+  }
+
+  /* ───────── 🧾 Phiếu tổng kết (in / lưu PDF) ───────── */
+  function moPhieu() {
+    var d = S.d, k = thongKe(d), lt = d.loTrinh, N = tongBuoi(), da = (d.buoiTang || []).length;
+    var a = auth(), ten = a && a.user && a.user.name ? a.user.name : '';
+    var dem = demKn(d);
+    var coMat = k.coMat + k.muon;
+    var dtb = k.diem.length ? diemDep(Math.round(k.diem.reduce(function (x, y) { return x + y; }, 0) / k.diem.length * 10) / 10) : '—';
+    var sd = soDiem;
+    var hom = new Date(d.homNay + 'T00:00:00Z');
+    var h = '<div class="kh-phieu-giay">' +
+      '<div class="kh-phieu-dau"><div><p class="kh-phieu-nhan">Hi Hán 喜汉 · Phiếu tổng kết học tập</p><h2>' + esc((lt && lt.ten) || ('Lớp ' + d.lop.ten)) + '</h2>' +
+        '<p>Học viên: <b>' + esc(ten || '—') + '</b> · Lớp: <b>' + esc(d.lop.ten) + '</b></p>' +
+        '<p>Tiến độ: <b>' + da + (N ? '/' + N : '') + ' buổi</b>' + (lt && lt.batDau ? ' · khai giảng ' + esc(ngayNgan(lt.batDau)) : '') + ' · ngày in ' + hom.getUTCDate() + '/' + (hom.getUTCMonth() + 1) + '/' + hom.getUTCFullYear() + '</p></div>' +
+        '<span class="kh-phieu-zh" lang="zh-CN">学</span></div>' +
+      '<div class="kh-phieu-o">' +
+        '<div><span>Chuyên cần</span><b>' + (k.ngay ? phanTram(coMat, k.ngay) + '%' : '—') + '</b><small>' + (k.ngay ? coMat + '/' + k.ngay + ' buổi · muộn ' + k.muon + ' · vắng phép ' + k.vcp + ' · vắng ' + (k.vkp + k.khong) : 'chưa có dữ liệu') + '</small></div>' +
+        '<div><span>Bài tập</span><b>' + (k.btTong ? phanTram(k.btXong, k.btTong) + '%' : '—') + '</b><small>' + k.btXong + '/' + k.btTong + ' bài đến hạn</small></div>' +
+        '<div><span>Điểm bài tập TB</span><b>' + dtb + '</b><small>' + k.diem.length + ' bài có điểm · thang 10</small></div>' +
+      '</div>';
+    if (sd && !sd.rieng && (sd.mieng != null || sd.final != null || sd.tkCt)) {
+      h += '<p class="kh-phieu-muc">Sổ điểm lớp</p><p>Miệng: <b>' + (sd.mieng == null ? '—' : soVn(sd.mieng)) + '</b> · Cuối kì: <b>' + (sd.final == null ? '—' : soVn(sd.final)) + '</b> · Tổng kết: <b>' + (sd.tkCt ? soVn(sd.tkCt.v) + (sd.tkCt.tam ? ' (tạm tính)' : '') : '—') + '</b></p>';
+    }
+    var kt = (d.buoiTang || []).filter(function (b) { return b.kt; });
+    if (kt.length) h += '<p class="kh-phieu-muc">Bài kiểm tra</p><ul>' + kt.map(function (b) { var x = diemBuoi(b); return '<li>Buổi ' + b.so + ' (' + esc(ngayNgan(b.ngay)) + '): <b>' + (x == null ? 'chưa có điểm' : diemDep(x) + '/10') + '</b></li>'; }).join('') + '</ul>';
+    if (KN.some(function (x) { return dem[x[0]]; })) h += '<p class="kh-phieu-muc">Kỹ năng đã luyện (số buổi)</p><p>' + KN.filter(function (x) { return dem[x[0]]; }).map(function (x) { return x[2] + ' <b>' + dem[x[0]] + '</b>'; }).join(' · ') + '</p>';
+    h += '<p class="kh-phieu-muc">Nhận xét của cô</p><p class="kh-phieu-nx">' + (d.nhanXetKhoa ? esc(d.nhanXetKhoa) : '<i>Cô chưa ghi nhận xét.</i>') + '</p>';
+    h += '<p class="kh-phieu-muc">Các buổi đã học</p><table class="kh-phieu-tb"><thead><tr><th>Buổi</th><th>Ngày</th><th>Nội dung</th><th>Điểm danh</th><th>Bài tập</th></tr></thead><tbody>' +
+      (d.buoiTang || []).map(function (b) {
+        var st = ddNgay(b.ngay), x = st != null ? DD[st] : null, xong = b.bt.filter(xongChua).length;
+        var nd = b.tomTat || b.bai.map(function (y) { return y.cap + ' · Bài ' + y.so; }).join('; ') || keHoachBuoi(b.so);
+        return '<tr><td>' + b.so + '</td><td>' + esc(b.ngay.slice(8, 10) + '/' + b.ngay.slice(5, 7)) + '</td><td>' + esc(nd.length > 90 ? nd.slice(0, 88) + '…' : nd) + '</td><td>' + (x ? x[1] : '—') + '</td><td>' + (b.bt.length ? xong + '/' + b.bt.length : '—') + '</td></tr>';
+      }).join('') + '</tbody></table>' +
+      '<p class="kh-phieu-ky"><span>Học viên</span><span>Giáo viên</span></p></div>';
+    var hop = document.createElement('div');
+    hop.className = 'kh-phieu';
+    hop.setAttribute('role', 'dialog'); hop.setAttribute('aria-modal', 'true'); hop.setAttribute('aria-label', 'Phiếu tổng kết học tập');
+    hop.innerHTML = '<div class="kh-phieu-nut"><button type="button" class="kh-nut is-chinh" data-in>🖨️ In / lưu PDF</button><button type="button" class="kh-nut" data-dong>Đóng ✕</button></div>' + h;
+    document.body.appendChild(hop);
+    document.body.classList.add('kh-dang-phieu');
+    var dong = function () { hop.remove(); document.body.classList.remove('kh-dang-phieu'); document.removeEventListener('keydown', esc1); };
+    var esc1 = function (e) { if (e.key === 'Escape') dong(); };
+    document.addEventListener('keydown', esc1);
+    hop.querySelector('[data-dong]').addEventListener('click', dong);
+    hop.querySelector('[data-in]').addEventListener('click', function () { window.print(); });
+    hop.querySelector('[data-dong]').focus();
+  }
+
   function phanTram(a, b) { return b ? Math.round((100 * a) / b) : 0; }
   function veLoTrinh(d) {
     var lt = d.loTrinh, N = tongBuoi(), da = d.buoiTang ? d.buoiTang.length : d.buoi.length, k = thongKe(d);
@@ -254,6 +355,7 @@
       '</div>';
     if (k.muon + k.vcp + k.vkp + k.khong) h += '<p class="kh-lt-vang">' + [k.muon ? '<span class="kh-dd is-muon">⏰ Muộn ' + k.muon + '</span>' : '', k.vcp ? '<span class="kh-dd is-vcp">📝 Vắng có phép ' + k.vcp + '</span>' : '', k.vkp + k.khong ? '<span class="kh-dd is-vkp">❌ Vắng ' + (k.vkp + k.khong) + '</span>' : ''].join('') + '</p>';
     if (d.diemDanh && !d.diemDanh.coTen) h += '<p class="kh-nho">📋 Em chưa chọn tên mình trong danh sách lớp nên trang chưa hiện được điểm danh. Vào <a href="/">Trang chủ</a> → thẻ lớp → chọn tên em.</p>';
+    h += veKn(d);
     if (lt && lt.mucTieu) h += '<details class="kh-lt-mt"><summary>🎯 Mục tiêu khóa học</summary><p>' + esc(lt.mucTieu) + '</p></details>';
     // ban do cac buoi
     var M = Math.max(N, da);
@@ -264,10 +366,11 @@
         var b = tang[so - 1], st = b ? ddNgay(b.ngay) : null, x = st != null ? DD[st] : null;
         var g = giaiDoanCua(so);
         var cls = b ? (x ? x[2] : 'is-hoc') : 'is-sap';
-        var ten = 'Buổi ' + so + (b ? ' · ' + ngayNgan(b.ngay) + (x ? ' · ' + x[1] : '') : ' · sắp tới' + (keHoachBuoi(so) ? ': ' + keHoachBuoi(so) : ''));
+        if (laKt(so, b)) cls += ' is-kt';
+        var ten = (laKt(so, b) ? '📝 Kiểm tra · ' : '') + 'Buổi ' + so + (b ? ' · ' + ngayNgan(b.ngay) + (x ? ' · ' + x[1] : '') : ' · sắp tới' + (keHoachBuoi(so) ? ': ' + keHoachBuoi(so) : ''));
         h += '<button type="button" class="kh-lt-b ' + cls + (so === da + 1 && N ? ' is-toi' : '') + '" data-so="' + so + '"' + (g ? ' style="--mau:' + MAU_GD[g.i % MAU_GD.length] + '"' : '') + ' title="' + esc(ten) + '" aria-label="' + esc(ten) + '">' + so + '</button>';
       }
-      h += '</div><p class="kh-lt-chu-giai"><span class="is-co">Có mặt</span><span class="is-muon">Muộn</span><span class="is-vcp">Vắng có phép</span><span class="is-vkp">Vắng</span><span class="is-hoc">Đã học</span><span class="is-sap">Sắp tới</span></p>';
+      h += '</div><p class="kh-lt-chu-giai"><span class="is-kt">📝 Kiểm tra</span><span class="is-co">Có mặt</span><span class="is-muon">Muộn</span><span class="is-vcp">Vắng có phép</span><span class="is-vkp">Vắng</span><span class="is-hoc">Đã học</span><span class="is-sap">Sắp tới</span></p>';
       h += '<div class="kh-lt-xem" id="khLtXem" hidden></div>';
     }
     // buoi toi theo lo trinh
@@ -277,6 +380,7 @@
     } else if (N && da >= N) h += '<div class="kh-lt-toi is-het"><span>🎓 Hoàn thành lộ trình</span><b>Lớp đã học đủ ' + N + ' buổi. Chúc mừng em!</b></div>';
     // bang lo trinh day du
     if (M) h += '<details class="kh-lt-bang"><summary>📋 Bảng lộ trình đầy đủ (' + M + ' buổi)</summary>' + veBang(d, M) + '</details>';
+    if (da) h += '<div class="kh-lt-phieu"><button type="button" class="kh-nut" id="khMoPhieu">🧾 Phiếu tổng kết của em</button><span class="kh-nho">In hoặc lưu PDF gửi bố mẹ</span></div>';
     if (!lt) h += '<p class="kh-nho">Cô chưa đặt lộ trình (tổng số buổi) cho lớp — trang đang đếm theo các buổi đã học.</p>';
     return h + '</section>';
   }
@@ -298,6 +402,7 @@
     return h + '</tbody></table></div>';
   }
   function ganLoTrinh() {
+    var np = $('#khMoPhieu'); if (np) np.addEventListener('click', moPhieu);
     var bd = $('.kh-lt-bd'), xem = $('#khLtXem');
     if (!bd || !xem) return;
     bd.addEventListener('click', function (e) {
@@ -310,10 +415,11 @@
         var xong = b.bt.filter(xongChua).length;
         xem.innerHTML = '<p><b>Buổi ' + so + ' · ' + esc(ngayDep(b.ngay)) + '</b> ' + chipDd(b.ngay) + '</p>' +
           '<p>' + esc(b.tomTat || b.bai.map(function (x) { return x.cap + ' · Bài ' + x.so + ': ' + x.ten; }).join('; ') || keHoachBuoi(so) || 'Cô chưa ghi nội dung.') + '</p>' +
+          (b.kt ? '<p class="kh-lt-ktd">📝 Buổi kiểm tra · ' + (diemBuoi(b) == null ? 'chưa có điểm' : 'điểm <b>' + diemDep(diemBuoi(b)) + '/10</b>') + '</p>' : '') +
           (b.bt.length ? '<p class="kh-nho">Bài tập: đã làm ' + xong + '/' + b.bt.length + '</p>' : '') +
           '<a class="kh-nut" href="#b-' + esc(b.id) + '">Xem chi tiết buổi này ↓</a>';
       } else {
-        xem.innerHTML = '<p><b>Buổi ' + so + ' · sắp tới</b></p><p>' + esc(keHoachBuoi(so) || 'Cô sẽ cập nhật nội dung buổi này.') + '</p>';
+        xem.innerHTML = '<p><b>' + (laKt(so, null) ? '📝 ' : '') + 'Buổi ' + so + ' · sắp tới</b></p><p>' + esc(keHoachBuoi(so) || 'Cô sẽ cập nhật nội dung buổi này.') + '</p>';
       }
       xem.hidden = false;
     });
@@ -337,8 +443,8 @@
       : '<p class="kh-nho">Buổi này không có bài tập về nhà.</p>';
     return '<article class="kh-the kh-buoi" id="b-' + esc(b.id) + '">' +
       '<div class="kh-buoi-dau"><span class="kh-buoi-so">Buổi ' + b.so + (tongBuoi() ? '<small>/' + tongBuoi() + '</small>' : '') + '</span><h2>' + ngayDep(b.ngay) + '</h2>' +
-        (nay ? '<span class="kh-nhan is-nay">Hôm nay</span>' : '') + chipDd(b.ngay) + '</div>' +
-      '<div class="kh-buoi-than">' + tong + bai + ghi + bt + '</div></article>';
+        (nay ? '<span class="kh-nhan is-nay">Hôm nay</span>' : '') + (b.kt ? '<span class="kh-nhan is-kt">📝 Kiểm tra' + (diemBuoi(b) != null ? ' · ' + diemDep(diemBuoi(b)) + '/10' : '') + '</span>' : '') + chipDd(b.ngay) + '</div>' +
+      '<div class="kh-buoi-than">' + ((b.kn || []).length ? '<p class="kh-kn-chip">' + KN.filter(function (k) { return b.kn.indexOf(k[0]) >= 0; }).map(function (k) { return '<span>' + k[1] + ' ' + k[2] + '</span>'; }).join('') + '</p>' : '') + tong + bai + ghi + bt + '</div></article>';
   }
 
   function veBt(bt) {

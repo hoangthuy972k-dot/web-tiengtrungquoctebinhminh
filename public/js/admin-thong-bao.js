@@ -10,6 +10,7 @@
     ['cham', '✅ Bài đã chấm', 'Khi cô chấm tay, yêu cầu làm lại hoặc trả lời câu hỏi (tab Hỏi đáp). Máy tự chấm phiếu thì không báo.'],
     ['nhac', '🌙 Nhắc học buổi tối', 'Em đã bật thông báo mà hôm đó chưa học gì. Lời nhắc xoay vòng 12 mẫu câu thân thiện, mỗi em không nhận lại mẫu vừa nhận.'],
     ['chuoi', '🔥 Nhắc giữ chuỗi', 'Em có chuỗi từ 3 ngày, hôm qua có học mà hôm nay chưa: 1 tin lúc 20:45 (trước giờ yên lặng) thay cho nhắc buổi tối. Luôn dành 1 trong 3 lượt/ngày cho tin này (tin bài mới / bài chấm thứ 3 trong ngày chờ sáng hôm sau).'],
+    ['lich', '📅 Mai có buổi học', 'Lớp có lộ trình và đã chọn các thứ học trong tuần (tab 🗺️ Lộ trình): 20:00 tối hôm trước báo cả lớp “Mai học buổi k/N” kèm nội dung buổi. Em tắt bằng ô Bài tập mới.'],
     ['tu', '📖 3 từ vựng mỗi ngày', 'Mỗi em 3 từ trong chính các bài em đang học (theo cấp độ, bài đã học + bài được giao), ưu tiên từ em hay sai, không lặp lại. Không tính vào giới hạn 3 tin/ngày.'],
     ['quay', '👋 Nhắc em nghỉ lâu', 'Em nghỉ từ 3 ngày: thay cho nhắc mỗi tối, chỉ 1 tin riêng (kèm bài em đang học) ở mốc 3 · 7 · 14 · 30 ngày; nghỉ quá 45 ngày thì thôi nhắc. 12 mẫu câu xoay vòng, không trách móc.'],
     ['tuan', '📊 Tổng kết tuần', 'Sáng thứ Hai 8:00: số ngày học, số bài, số sao tuần trước (chỉ gửi em tuần trước có học).'],
@@ -80,7 +81,7 @@
     h += '<div class="tb-a-so">' +
       '<div><b>' + d.hsBat + '</b><span>em đã bật<br>(' + d.soMay + ' máy)</span></div>' +
       '<div><b>' + g.homNay + '</b><span>tin đã gửi<br>hôm nay</span></div>' +
-      '<div><b>' + g.bayNgay + '</b><span>tin 7 ngày<br>📚 ' + g.theoLoai.bai + ' · ✅ ' + g.theoLoai.cham + ' · 🌙 ' + g.theoLoai.nhac + ' · 📖 ' + (g.theoLoai.tu || 0) + '<br>👋 ' + (g.theoLoai.quay || 0) + ' · 📊 ' + (g.theoLoai.tuan || 0) + ' · 🔥 ' + (g.theoLoai.chuoi || 0) + ' · 🧧 ' + (g.theoLoai.chuc || 0) + '</span></div>' +
+      '<div><b>' + g.bayNgay + '</b><span>tin 7 ngày<br>📚 ' + g.theoLoai.bai + ' · ✅ ' + g.theoLoai.cham + ' · 🌙 ' + g.theoLoai.nhac + ' · 📖 ' + (g.theoLoai.tu || 0) + '<br>👋 ' + (g.theoLoai.quay || 0) + ' · 📊 ' + (g.theoLoai.tuan || 0) + ' · 🔥 ' + (g.theoLoai.chuoi || 0) + ' · 🧧 ' + (g.theoLoai.chuc || 0) + ' · 📅 ' + (g.theoLoai.lich || 0) + '</span></div>' +
       '<div><b>' + (g.loi7 + d.mayLoi) + '</b><span>lỗi 7 ngày<br>(' + g.loi7 + ' tin · ' + d.mayLoi + ' máy)</span></div>' +
       '</div>';
     if (d.mail) {

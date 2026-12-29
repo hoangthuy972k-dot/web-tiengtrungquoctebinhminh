@@ -18,6 +18,8 @@
 // 'chuoi' — 🔥 nhac giu chuoi buoi toi (GIO_CHUOI 20:45, truoc gio yen lang): em co chuoi tu 3 ngay, hom qua co hoc
 //   (hoac the giu chuoi / sua chuoi giu hom qua) ma hom nay chua hoc. Em nhu vay KHONG nhan nhac 19:30 (1 tin thay vi 2),
 //   va luon duoc DANH 1 trong 3 luot/ngay cho tin nay: tin bai moi / da cham thu 3 trong ngay se hoan sang sang mai.
+// 'lich' — 📅 Mai có buổi học (2026-12-29): lop co lo trinh + lich hoc (thu trong tuan) -> 20:00 toi hom truoc bao ca lop
+//   'Mai học buổi k/N: <noi dung>' (khoa-hoc.js o.lichNhacMai). Hoc sinh tat bang o "Bài tập mới" (PREF_CUA). Tinh vao gioi han 3 tin.
 // Hoc sinh: bat o /khoa-hoc hoac muc "🔔 Bật thông báo" o thanh ben trang chu (public/js/thong-bao.js),
 //   tat tung loai hoac "Tắt hết". Moi em co the bat tren nhieu may (toi da 8).
 //
@@ -47,9 +49,10 @@ const LOAI = ['bai', 'cham', 'nhac', 'tu'];
 // Giu chan (2026-12-15): 'quay' = nhac em nghi lau (thay nhac buoi toi), 'tuan' = tong ket tuan sang thu Hai,
 // 'mail' = email nhac quay lai (Brevo). Hoc sinh tat 'quay'/'tuan' bang chinh o "Nhắc học buổi tối" (PREF_CUA).
 // 'chuc' (2026-12-27) = ban cung lop tang loi chuc tren Cay chuc Tet — toi da 1 tin / ngay / em, tat chung voi 'Nhắc học buổi tối'.
-const LOAI_CFG = LOAI.concat(['quay', 'tuan', 'mail', 'chuoi', 'chuc']);
-const PREF_CUA = { quay: 'nhac', tuan: 'nhac', chuoi: 'nhac', chuc: 'nhac' };
-const MAC_DINH_CFG = { bai: true, cham: true, nhac: true, tu: true, quay: true, tuan: true, mail: true, chuoi: true, chuc: true, gioNhac: '19:30', gioTu: '07:00' };
+const LOAI_CFG = LOAI.concat(['quay', 'tuan', 'mail', 'chuoi', 'chuc', 'lich']);
+const PREF_CUA = { quay: 'nhac', tuan: 'nhac', chuoi: 'nhac', chuc: 'nhac', lich: 'bai' };
+const GIO_LICH = 20 * 60;          // nhac 'mai co buoi hoc': 20:00
+const MAC_DINH_CFG = { bai: true, cham: true, nhac: true, tu: true, quay: true, tuan: true, mail: true, chuoi: true, chuc: true, lich: true, gioNhac: '19:30', gioTu: '07:00' };
 const GIO_CHUOI = 20 * 60 + 45;  // nhac giu chuoi: 20:45 (gio nhac toi muon hon thi theo gio do), truoc gio yen lang 21:30
 const CHUOI_TU = 3;              // chuoi tu 3 ngay moi nhac giu chuoi
 const NHO_MAU = 4;               // moi loai nho 4 mau gan nhat da gui cho em (khong lap lai)
@@ -973,6 +976,31 @@ module.exports = function (app, o) {
     res.send(trangTat('<p style="font-size:16px;line-height:1.55">✅ Đã tắt. Hi Hán sẽ không gửi thư nhắc học cho em nữa (thư đặt lại mật khẩu vẫn gửi khi em cần).</p><p style="margin:16px 0 0"><a href="/" style="color:#b3392b">Về trang Hi Hán</a></p>'));
   }));
 
+  /* ═════════════════ 📅 mai co buoi hoc (lo trinh khoa hoc) ═════════════════ */
+  async function nhacBuoiMai(epChay) {
+    if (!bat() || !cfg.lich || !o.lichNhacMai) return null;
+    const day = homNay();
+    if (!epChay && (phutVN() < GIO_LICH || gioYen())) return null;
+    const da = await docKv('push-lich');
+    if (!epChay && da && da.ngay === day) return null;
+    await ghiKv('push-lich', { ngay: day, luc: bayGio() });
+    const ds = await o.lichNhacMai();
+    if (!ds.length) return { gui: 0 };
+    const st = await o.loadClassState();
+    const coMay = await nguoiCoMay();
+    let gui = 0;
+    for (const x of ds) {
+      const ids = Object.keys(st.members).filter((u) => st.members[u].classId === x.lop);
+      for (const uid of ids) {
+        if (!coMay[uid] || !(await duocGui(uid, 'lich')) || !(await giuKhoa(uid, 'lich:' + x.lop + ':' + x.ngay))) continue;
+        const body = (x.noiDung ? cat(x.noiDung, 90) : 'Em xem lại bài buổi trước và làm bài tập nhé.') + (x.gio ? ' · ' + x.gio : '');
+        const r = await guiChoEm(uid, { loai: 'lich', title: '📅 Mai học buổi ' + x.so + '/' + x.tong, body, tag: 'lich-hoc', url: '/khoa-hoc', ttl: 4 * 3600 });
+        if (r === 'gui') gui++;
+      }
+    }
+    return { gui };
+  }
+
   /* ═════════════════ lich chay moi phut ═════════════════ */
   let dangChay = false, ngayDon = '';
   async function moiPhut() {
@@ -985,6 +1013,7 @@ module.exports = function (app, o) {
       await guiHangCho();
       await nhacToi();
       await nhacGiuChuoi();
+      await nhacBuoiMai();
       await tuMoiNgay();
       await tongKetTuan();
       if (ngayDon !== homNay()) { ngayDon = homNay(); await donCu(); }
@@ -1072,7 +1101,7 @@ module.exports = function (app, o) {
       const [r] = await o.db().query('SELECT day, loai, tt, COUNT(*) AS n FROM push_log WHERE day >= ? GROUP BY day, loai, tt', [tu7]);
       rows = r.map((x) => ({ day: String(x.day), loai: x.loai, tt: x.tt, n: Number(x.n) }));
     }
-    const gui = { homNay: 0, bayNgay: 0, loi7: 0, bo7: 0, cho: 0, theoLoai: { bai: 0, cham: 0, nhac: 0, tu: 0, quay: 0, tuan: 0, chuoi: 0, chuc: 0 } };
+    const gui = { homNay: 0, bayNgay: 0, loi7: 0, bo7: 0, cho: 0, theoLoai: { bai: 0, cham: 0, nhac: 0, tu: 0, quay: 0, tuan: 0, chuoi: 0, chuc: 0, lich: 0 } };
     rows.forEach((r) => {
       if (r.tt === 'gui') { gui.bayNgay += r.n; if (r.day === hn) gui.homNay += r.n; if (gui.theoLoai[r.loai] != null) gui.theoLoai[r.loai] += r.n; }
       else if (r.tt === 'loi') gui.loi7 += r.n;
@@ -1182,7 +1211,7 @@ module.exports = function (app, o) {
     res.json({ ok: true, lop: lop.name, hs: ids.length, hsNhan, may, mayOk: ok });
   }));
 
-  const api = { initTable: chuanBi, baiMoi, daCham, coTraLoi, coLoiChuc, moiPhut, nhacToi, nhacGiuChuoi, chuoiCanGiu, chonMau, tuMoiNgay, tongKetTuan, emailQuay, ngayHocCuoi, chonTu, guiHangCho, gioYen, daHoc, _cfg: () => cfg };
+  const api = { initTable: chuanBi, baiMoi, daCham, coTraLoi, coLoiChuc, moiPhut, nhacToi, nhacGiuChuoi, nhacBuoiMai, chuoiCanGiu, chonMau, tuMoiNgay, tongKetTuan, emailQuay, ngayHocCuoi, chonTu, guiHangCho, gioYen, daHoc, _cfg: () => cfg };
   o.thongBao = api; // khoa-hoc.js / server.js goi qua HOC_THEM_DEPS.thongBao
   return api;
 };

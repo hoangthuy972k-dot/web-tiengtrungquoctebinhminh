@@ -329,3 +329,67 @@ button:focus-visible, a:focus-visible, label:focus-within { outline: 3px solid v
 .kh-tk-nx { padding: 10px 12px; border-radius: 12px; background: var(--kh-tim-nhat); }
 .kh-lt-vang { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 12px; }
 .kh-lt-tb td:nth-child(3) { min-width: 210px; }
+
+/* 📝 mốc kiểm tra · 🎯 kỹ năng · 🩹 bài cần bù · 🧾 phiếu tổng kết (2026-12-29) */
+.kh-lt-b { position: relative; }
+.kh-lt-b.is-kt::after { content: '📝'; position: absolute; top: -8px; right: -6px; font-size: .78rem; line-height: 1; filter: drop-shadow(0 1px 0 #fff); }
+.kh-lt-chu-giai .is-kt::before { display: none; }
+.kh-lt-ktd { padding: 6px 10px; border-radius: 10px; background: var(--kh-do-nhat); }
+.kh-nhan.is-kt { background: var(--kh-do-nhat); }
+
+.kh-kn { margin: 0 0 12px; }
+.kh-kn-h { display: grid; grid-template-columns: 7.2em 1fr 2em; align-items: center; gap: 8px; font-size: .85rem; margin: 3px 0; }
+.kh-kn-h i { display: block; height: 10px; border-radius: 999px; background: var(--kh-ray); overflow: hidden; }
+.kh-kn-h b { display: block; height: 100%; border-radius: 999px; background: var(--kh-tim); }
+.kh-kn-h em { font-style: normal; font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+.kh-kn-chip { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.kh-kn-chip span { padding: 2px 10px; border-radius: 999px; background: var(--kh-tim-nhat); font-size: .8rem; font-weight: 700; }
+
+.kh-lt-phieu { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-top: 12px; }
+.kh-lt-phieu .kh-nho { margin: 0; }
+
+.kh-bu { border-color: var(--kh-do); box-shadow: 0 4px 0 var(--kh-do); }
+.kh-bu-dau { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.kh-bu-dau b { font-size: 1.05rem; }
+.kh-bu-b { margin-top: 10px; padding: 10px 12px; border-radius: 14px; background: #fff; border: 2px solid var(--kh-ray); }
+.kh-bu-b p { margin: 0 0 6px; }
+.kh-bu-ds { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.kh-bu-ds li { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.kh-bu-ds a { color: var(--kh-tim); font-weight: 700; min-height: 32px; display: inline-flex; align-items: center; }
+.kh-bu-tt { font-size: .78rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--kh-vang-nhat); white-space: nowrap; }
+.kh-bu-tt.is-xong { background: var(--kh-xanh-nhat); color: var(--kh-xanh); }
+.kh-bu-tt.is-chua { background: var(--kh-do-nhat); }
+.kh-bu-bt { display: inline-block; margin-top: 6px; font-size: .88rem; font-weight: 700; color: var(--kh-do); }
+
+.kh-phieu { position: fixed; inset: 0; z-index: 60; overflow: auto; background: rgba(43, 29, 58, .55); padding: 16px 12px 40px; }
+.kh-phieu-nut { display: flex; gap: 8px; justify-content: center; max-width: 760px; margin: 0 auto 10px; }
+.kh-phieu-giay { max-width: 760px; margin: 0 auto; background: #fff; color: #2b1d3a; border-radius: 8px; padding: 28px 26px; font-size: .92rem; box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+.kh-phieu-dau { display: flex; justify-content: space-between; gap: 12px; border-bottom: 2px solid #2b1d3a; padding-bottom: 12px; margin-bottom: 14px; }
+.kh-phieu-dau h2 { margin: 2px 0 6px; font-size: 1.35rem; }
+.kh-phieu-dau p { margin: 2px 0; }
+.kh-phieu-nhan { font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #a2492f; }
+.kh-phieu-zh { font-family: var(--kh-zh); font-size: 3.2rem; line-height: 1; color: #c8452f; opacity: .85; }
+.kh-phieu-o { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+.kh-phieu-o > div { border: 1.5px solid #e2d5bf; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; }
+.kh-phieu-o span { font-size: .75rem; font-weight: 700; color: #6b5d6e; }
+.kh-phieu-o b { font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+.kh-phieu-o small { font-size: .72rem; color: #6b5d6e; }
+.kh-phieu-muc { margin: 14px 0 4px; font-size: .78rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #6b5d6e; }
+.kh-phieu-giay ul { margin: 0; padding-left: 1.2em; }
+.kh-phieu-nx { margin: 0; padding: 8px 12px; border-left: 3px solid #c8452f; background: #fdf6ee; white-space: pre-line; }
+.kh-phieu-tb { width: 100%; border-collapse: collapse; font-size: .8rem; }
+.kh-phieu-tb th, .kh-phieu-tb td { border: 1px solid #e2d5bf; padding: 4px 6px; text-align: left; vertical-align: top; }
+.kh-phieu-tb th { background: #faf3e6; }
+.kh-phieu-tb td:first-child, .kh-phieu-tb td:nth-child(2), .kh-phieu-tb td:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.kh-phieu-ky { display: flex; justify-content: space-around; margin: 28px 0 40px; font-weight: 700; }
+@media (max-width: 480px) { .kh-phieu-giay { padding: 18px 14px; } .kh-phieu-o { gap: 6px; } .kh-phieu-o > div { padding: 6px 7px; } .kh-phieu-o b { font-size: 1.15rem; } .kh-phieu-zh { display: none; } }
+body.kh-dang-phieu { overflow: hidden; }
+@media print {
+  body.kh-dang-phieu > *:not(.kh-phieu) { display: none !important; }
+  body.kh-dang-phieu { background: #fff !important; overflow: visible; }
+  .kh-phieu { position: static; background: none; padding: 0; overflow: visible; }
+  .kh-phieu-nut { display: none; }
+  .kh-phieu-giay { box-shadow: none; max-width: none; padding: 0; }
+  .kh-phieu-o { grid-template-columns: repeat(3, 1fr); }
+  .kh-phieu-tb tr { break-inside: avoid; }
+}

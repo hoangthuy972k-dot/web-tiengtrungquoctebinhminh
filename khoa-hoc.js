@@ -15,6 +15,9 @@
 //   lich, mucTieu, giaiDoan [{ten, den}], keHoach [noi dung du kien buoi 1..N] } — bang kh_lo_trinh / khoa_hoc_lo_trinh.json.
 //   Buoi hoc them 3 o tong ket: tomTat (hom nay lop hoc gi), trongTam (tu / mau cau can nho), nhanXet (nhan xet chung cua co).
 //   Buoi thu k = thu tu theo ngay. Diem danh tung buoi lay tu diem-danh.js (o.diemDanhEm).
+//   Them (2026-12-29): buoi.kn (ky nang luyen) + buoi.kt (buoi kiem tra -> diem TB bai tap buoi do hien tren o lo trinh);
+//   lo trinh.thu [0..6] + gio -> thong-bao.js nhac 'mai co buoi hoc' 20:00 toi hom truoc (o.lichNhacMai);
+//   lo trinh.nhanXetHs { uid: nhan xet cuoi khoa } in tren phieu tong ket — hoc sinh chi nhan nhan xet cua minh.
 // Bai nop anh: { tt: 'cho' (cho cham) | 'cham' (da cham) | 'lam-lai' (co yeu cau lam lai), diem 0–10, nhan xet }.
 //
 // Luu tru:
@@ -47,6 +50,7 @@ const GIU_ANH_NGAY = 60;           // xoa anh 60 ngay sau khi cham
 const MAX_BT = 10, MAX_BAI = 8, MAX_TU = 40;
 const MAX_TOM = 1500;              // tong ket buoi hoc (2026-12-29): hom nay lop hoc gi / trong tam / nhan xet chung
 const MAX_BUOI_KHOA = 200;         // lo trinh: toi da 200 buoi
+const KN = ['nghe', 'noi', 'doc', 'viet', 'chu', 'np']; // ky nang luyen trong buoi (2026-12-29): nghe · noi · doc · viet · chu Han · ngu phap
 const MAX_NX = 1500;               // nhan xet cua co (2026-12-24: 500 -> 1500 de chen duoc nhan xet mau "vi sao – sua – vi du")
 const MAX_MAU_RIENG = 120;         // mau nhan xet co tu them / sua
 const NGAY_MS = 864e5;
@@ -359,7 +363,9 @@ module.exports = function (app, o) {
     giaiDoan.sort((x, y) => x.den - y.den);
     const keHoach = (Array.isArray(b.keHoach) ? b.keHoach : []).slice(0, tong).map((x) => chuoi(x, 160).replace(/\n+/g, ' '));
     while (keHoach.length && !keHoach[keHoach.length - 1]) keHoach.pop();
-    return { ten: chuoi(b.ten, 80), tongBuoi: tong, batDau, lich: chuoi(b.lich, 120), mucTieu: chuoi(b.mucTieu, 800), giaiDoan, keHoach, sua: Date.now() };
+    const thu = (Array.isArray(b.thu) ? b.thu : []).map(Number).filter((x, i, a) => x >= 0 && x <= 6 && Number.isInteger(x) && a.indexOf(x) === i).sort();
+    const gio = /^([01]\d|2[0-3]):[0-5]\d$/.test(String(b.gio || '')) ? String(b.gio) : '';
+    return { ten: chuoi(b.ten, 80), tongBuoi: tong, batDau, lich: chuoi(b.lich, 120), thu, gio, mucTieu: chuoi(b.mucTieu, 800), giaiDoan, keHoach, sua: Date.now() };
   }
   app.get('/api/admin/khoa-hoc/lo-trinh', o.requireAdmin, o.asyncRoute(async (req, res) => {
     res.json({ loTrinh: await layLoTrinh(String(req.query.lop || '')) });
@@ -371,14 +377,45 @@ module.exports = function (app, o) {
     if (req.body && req.body.xoa) { await ghiLoTrinh(lop, null); return res.json({ ok: true, loTrinh: null }); }
     const lt = chuanLoTrinh(req.body || {});
     if (lt.loi) return res.status(400).json({ error: lt.loi });
+    const cu = await layLoTrinh(lop);
+    if (cu && cu.nhanXetHs) lt.nhanXetHs = cu.nhanXetHs;
     await ghiLoTrinh(lop, lt);
     res.json({ ok: true, loTrinh: lt });
   }));
+  // Nhan xet cuoi khoa cho 1 em (in tren phieu tong ket cua em do)
+  app.post('/api/admin/khoa-hoc/nhan-xet-hs', o.requireAdmin, o.asyncRoute(async (req, res) => {
+    const lop = String(req.body?.lop || ''), uid = String(req.body?.uid || '');
+    const st = await o.loadClassState();
+    if (!st.members[uid] || st.members[uid].classId !== lop) return res.status(404).json({ error: 'Em này không ở lớp này.' });
+    const lt = await layLoTrinh(lop);
+    if (!lt) return res.status(400).json({ error: 'Cô lưu lộ trình cho lớp trước nhé.' });
+    const nx = chuoi(req.body?.nx, 1000);
+    lt.nhanXetHs = lt.nhanXetHs || {};
+    if (nx) lt.nhanXetHs[uid] = nx; else delete lt.nhanXetHs[uid];
+    await ghiLoTrinh(lop, lt);
+    res.json({ ok: true });
+  }));
+  // thong-bao.js: lop co buoi hoc NGAY MAI theo lich (thu trong tuan) va chua hoc het lo trinh
+  //   -> [{ lop, ngay, so, tong, noiDung, gio }] (so = buoi thu may)
+  o.lichNhacMai = async () => {
+    const st = await o.loadClassState(), out = [];
+    const homNay = o.vnDayKey(), mai = ngayCong(homNay, 1), thuMai = new Date(mai + 'T00:00:00Z').getUTCDay();
+    for (const c of st.classes) {
+      const lt = await layLoTrinh(c.id).catch(() => null);
+      if (!lt || !lt.thu || lt.thu.indexOf(thuMai) < 0 || (lt.batDau && lt.batDau > mai)) continue;
+      const ds = await dsBuoi(c.id);
+      const so = ds.filter((b) => b.ngay <= homNay).length + 1;
+      if (so > lt.tongBuoi) continue;
+      const b = ds.find((x) => x.ngay === mai);
+      out.push({ lop: c.id, ngay: mai, so, tong: lt.tongBuoi, gio: lt.gio || '', noiDung: (b && b.tomTat) || (lt.keHoach && lt.keHoach[so - 1]) || '' });
+    }
+    return out;
+  };
 
   function buoiTuDong(r) {
     let x = {};
     try { x = JSON.parse(r.data) || {}; } catch (e) { x = {}; }
-    return { id: r.id, lop: r.class_id, ngay: String(r.ngay), bai: x.bai || [], ghiChu: x.ghiChu || '', tomTat: x.tomTat || '', trongTam: x.trongTam || '', nhanXet: x.nhanXet || '', bt: x.bt || [], tao: Number(r.created_ms), sua: Number(r.updated_ms) };
+    return { id: r.id, lop: r.class_id, ngay: String(r.ngay), bai: x.bai || [], ghiChu: x.ghiChu || '', tomTat: x.tomTat || '', trongTam: x.trongTam || '', nhanXet: x.nhanXet || '', kn: x.kn || [], kt: !!x.kt, bt: x.bt || [], tao: Number(r.created_ms), sua: Number(r.updated_ms) };
   }
   const sapBuoi = (a, b) => (a.ngay < b.ngay ? 1 : a.ngay > b.ngay ? -1 : b.tao - a.tao);
 
@@ -412,7 +449,7 @@ module.exports = function (app, o) {
     await o.db().query(
       'INSERT INTO kh_buoi (id, class_id, ngay, data, created_ms, updated_ms) VALUES (?,?,?,?,?,?) ' +
         'ON DUPLICATE KEY UPDATE ngay = VALUES(ngay), data = VALUES(data), updated_ms = VALUES(updated_ms)',
-      [b.id, b.lop, b.ngay, JSON.stringify({ bai: b.bai, ghiChu: b.ghiChu, tomTat: b.tomTat || '', trongTam: b.trongTam || '', nhanXet: b.nhanXet || '', bt: b.bt }), b.tao, b.sua]
+      [b.id, b.lop, b.ngay, JSON.stringify({ bai: b.bai, ghiChu: b.ghiChu, tomTat: b.tomTat || '', trongTam: b.trongTam || '', nhanXet: b.nhanXet || '', kn: b.kn || [], kt: !!b.kt, bt: b.bt }), b.tao, b.sua]
     );
   }
   // Tim bai tap theo id (kem buoi chua no)
@@ -727,7 +764,7 @@ module.exports = function (app, o) {
     return {
       lop,
       buoi: ds.map((b) => ({
-        id: b.id, ngay: b.ngay, ghiChu: b.ghiChu, tomTat: b.tomTat || '', trongTam: b.trongTam || '', nhanXet: b.nhanXet || '', bai: b.bai.map(baiView),
+        id: b.id, ngay: b.ngay, ghiChu: b.ghiChu, tomTat: b.tomTat || '', trongTam: b.trongTam || '', nhanXet: b.nhanXet || '', kn: b.kn || [], kt: !!b.kt, bai: b.bai.map(baiView),
         bt: b.bt.map((it) => tiepPhan(Object.assign(btView(it), kemNhap(ttBt(it, uid, done, nop, now), it, uid, nhap)))),
       })),
     };
@@ -738,6 +775,11 @@ module.exports = function (app, o) {
     const d = await duLieuEm(req.user.id, MAX_BUOI_KHOA + 40);
     if (d.lop) {
       d.loTrinh = await layLoTrinh(d.lop.id).catch(() => null);
+      if (d.loTrinh) { d.nhanXetKhoa = (d.loTrinh.nhanXetHs || {})[req.user.id] || ''; delete d.loTrinh.nhanXetHs; }
+      // Bai can bu (buoi vang): so phan bai em da hoc tren web
+      const done = ((await o.loadPartDone([req.user.id]).catch(() => ({})))[req.user.id]) || {};
+      d.daHoc = {};
+      d.buoi.forEach((b) => b.bai.forEach((x) => { const p = done[x.url]; if (p) d.daHoc[x.url] = { so: Object.keys(p).length, cuoi: !!p.final }; }));
       d.diemDanh = o.diemDanhEm ? await o.diemDanhEm(d.lop.id, req.user.id).catch(() => null) : null;
     }
     res.json(Object.assign(d, { homNay: o.vnDayKey(), maxAnh: MAX_ANH, giuAnh: GIU_ANH_NGAY }));
@@ -986,7 +1028,7 @@ const ketQuaDe = (ds, tl, kq, them, cap) => Object.assign({ tl, ct: kq.ct, phan:
     out.hs = hs;
     out.choCham = choCham;
     out.buoi = ds.map((b) => ({
-      id: b.id, ngay: b.ngay, ghiChu: b.ghiChu, tomTat: b.tomTat || '', trongTam: b.trongTam || '', nhanXet: b.nhanXet || '', bai: b.bai.map(baiView), sua: b.sua,
+      id: b.id, ngay: b.ngay, ghiChu: b.ghiChu, tomTat: b.tomTat || '', trongTam: b.trongTam || '', nhanXet: b.nhanXet || '', kn: b.kn || [], kt: !!b.kt, bai: b.bai.map(baiView), sua: b.sua,
       bt: b.bt.map((it) => {
         const v = btView(it);
         v.raw = it; // de mo lai trinh soan
@@ -1299,7 +1341,8 @@ const ketQuaDe = (ds, tl, kq, them, cap) => Object.assign({ tl, ct: kq.ct, phan:
       }
       bt.push(it);
     }
-    return { ngay, bai, ghiChu, tomTat, trongTam, nhanXet, bt };
+    const kn = (Array.isArray(body?.kn) ? body.kn : []).map(String).filter((k, i, a) => KN.indexOf(k) >= 0 && a.indexOf(k) === i);
+    return { ngay, bai, ghiChu, tomTat, trongTam, nhanXet, kn, kt: !!body?.kt, bt };
   }
 
   app.post('/api/admin/khoa-hoc/buoi', o.requireAdmin, o.asyncRoute(async (req, res) => {
@@ -1309,7 +1352,7 @@ const ketQuaDe = (ds, tl, kq, them, cap) => Object.assign({ tl, ct: kq.ct, phan:
     const c = chuanBuoi(req.body, null);
     if (c.loi) return res.status(400).json({ error: c.loi });
     const now = Date.now();
-    const b = { id: maMoi(6), lop, ngay: c.ngay, bai: c.bai, ghiChu: c.ghiChu, tomTat: c.tomTat, trongTam: c.trongTam, nhanXet: c.nhanXet, bt: c.bt, tao: now, sua: now };
+    const b = { id: maMoi(6), lop, ngay: c.ngay, bai: c.bai, ghiChu: c.ghiChu, tomTat: c.tomTat, trongTam: c.trongTam, nhanXet: c.nhanXet, kn: c.kn, kt: c.kt, bt: c.bt, tao: now, sua: now };
     await ghiBuoi(b);
     res.json({ ok: true, id: b.id });
     baoBaiMoi(lop, b.bt);
@@ -1332,7 +1375,7 @@ const ketQuaDe = (ds, tl, kq, them, cap) => Object.assign({ tl, ct: kq.ct, phan:
     const conLai = new Set(c.bt.map((it) => it.id));
     const bo = cu.bt.filter((it) => !conLai.has(it.id)).map((it) => it.id);
     const idCu = new Set(cu.bt.map((it) => it.id));
-    Object.assign(cu, { ngay: c.ngay, bai: c.bai, ghiChu: c.ghiChu, tomTat: c.tomTat, trongTam: c.trongTam, nhanXet: c.nhanXet, bt: c.bt, sua: Date.now() });
+    Object.assign(cu, { ngay: c.ngay, bai: c.bai, ghiChu: c.ghiChu, tomTat: c.tomTat, trongTam: c.trongTam, nhanXet: c.nhanXet, kn: c.kn, kt: c.kt, bt: c.bt, sua: Date.now() });
     await ghiBuoi(cu);
     await xoaBtHet(bo); // bai tap bi bo: xoa bai nop + anh
     res.json({ ok: true, id: cu.id, boBt: bo.length });

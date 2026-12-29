@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<!-- Mo thang mat-that.html (CDN phuc vu, JS/CSS khong co ?v=) -> chuyen sang /mat-that qua Node; Node xoa the nay. -->
+<meta http-equiv="refresh" content="0;url=/mat-that" data-chi-tep>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#c8372d">
+<link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hi Hán">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Mật thất chữ Hán 汉字密室 · Hi Hán 喜汉</title>
+<meta name="description" content="Mỗi ngày một căn phòng khóa kín: đếm nét, chọn thanh điệu, xếp câu, tìm bộ thủ để lấy 4 mảnh giấy và mở cửa. Có bảng thoát hiểm của cả lớp.">
+<meta property="og:title" content="🔐 Mật thất chữ Hán — giải 4 ổ khóa để thoát ra">
+<meta property="og:description" content="Đếm nét, chọn thanh, xếp câu, tìm bộ thủ — em thoát ra trong bao lâu?">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/so-tu.css">
+<link rel="stylesheet" href="/css/mat-that.css">
+</head>
+<body class="mt">
+
+<header class="mt-top">
+  <a class="mt-ve" href="/"><span aria-hidden="true">←</span> Trang chủ</a>
+  <a class="mt-ve" href="/tham-tu">🕵️ Thám tử chữ Hán</a>
+</header>
+
+<main class="mt-main">
+  <section class="mt-dau">
+    <p class="mt-so" id="mtSo">Mật thất hôm nay</p>
+    <h1>Mật thất chữ Hán <span lang="zh-CN">汉字密室</span></h1>
+    <p class="mt-luat">Mỗi ngày một căn phòng khóa kín. Giải <b>4 ổ khóa</b> bằng chữ Hán: đếm nét, chọn thanh, xếp câu, tìm bộ thủ. Thoát càng nhanh, càng nhiều ⭐.</p>
+    <div class="mt-muc" role="tablist" aria-label="Mức độ">
+      <button type="button" role="tab" data-muc="de" aria-selected="true">Dễ · HSK 1–2</button>
+      <button type="button" role="tab" data-muc="kho" aria-selected="false">Khó · HSK 3–4</button>
+    </div>
+  </section>
+
+  <section class="mt-phong" id="mtPhong" aria-live="polite">
+    <p class="mt-cho">Đang mở cửa phòng…</p>
+  </section>
+
+  <section class="mt-lop" id="mtLop" hidden></section>
+</main>
+
+<div class="mt-bang" id="mtBang" hidden>
+  <div class="mt-bang-hop" role="dialog" aria-modal="true" aria-labelledby="mtBangTen">
+    <div class="mt-bang-dau"><h2 id="mtBangTen">Ổ khóa</h2><button type="button" class="mt-dong" id="mtDong" aria-label="Đóng">✕</button></div>
+    <div class="mt-bang-nd" id="mtBangNd"></div>
+  </div>
+</div>
+<p class="mt-bao" id="mtBao" role="status" hidden></p>
+
+<script src="/js/doc-zh.js"></script>
+<script src="/js/so-tu.js"></script>
+<script src="/js/mat-that.js"></script>
+</body>
+</html>

@@ -8957,6 +8957,27 @@
     hsk3: '/js/ngu-phap-tab-hsk3.js', hsk4: '/js/ngu-phap-tab-hsk4.js', hsk5: '/js/ngu-phap-tab-hsk5.js', hsk6: '/js/ngu-phap-tab-hsk6.js', dingshi: '/js/ngu-phap-tab-dingshi.js'
   };
   var nptState = {};
+  // 🔍 Tim nhanh (tim-nhanh.js, nap luc can): o tim tren trang chu + thanh ben, phim "/" hoac Ctrl+K
+  function moTimNhanh(q) {
+    if (window.TimNhanh) { window.TimNhanh.mo(q); return; }
+    napScript('/js/tim-nhanh.js').then(function () { if (window.TimNhanh) window.TimNhanh.mo(q); });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-tim-mo]');
+    if (!b) return;
+    e.preventDefault();
+    var sb = document.getElementById('appSidebar');
+    if (sb && sb.contains(b) && sb.classList.contains('is-open')) { var t = document.getElementById('sidebarToggle'); if (t) t.click(); }
+    moTimNhanh();
+  });
+  document.addEventListener('keydown', function (e) {
+    var el = e.target, go = el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+    if ((e.key === '/' && !go && !e.ctrlKey && !e.metaKey && !e.altKey) || ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K'))) {
+      if ([].some.call(document.querySelectorAll('[role="dialog"]:not(.tn2)'), function (d) { return !d.hidden && d.getClientRects().length; })) return; // dang mo hop thoai khac
+      e.preventDefault();
+      moTimNhanh();
+    }
+  });
   function napScript(src) {
     return new Promise(function (resolve) {
       var el = document.createElement('script');
@@ -15434,6 +15455,7 @@
         '<button type="button" class="lop-doi-nut" id="assignSwitch" aria-expanded="' + assignJoinOpen + '">Đổi lớp</button></div></div>' +
         (khh ? '<a class="btn btn-primary lop-khh-nut" href="/khoa-hoc">📚 Khóa học của tôi →</a>' : '') + '</div>' +
       (assignJoinOpen ? joinFormHtml(true) : '') +
+      (assignView !== 'board' && window.HyvKhh && window.HyvKhh.ltHtml ? window.HyvKhh.ltHtml() : '') + // lo trinh: buoi k/N, buoi toi, bai can bu
       (assignView === 'board' ? '' : diemEmHtml()) +
       '<div class="assign-tabs" role="tablist">' +
         '<button type="button" role="tab" class="assign-tab' + (assignView === 'mine' ? ' active' : '') + '" data-view="mine" aria-selected="' + (assignView === 'mine') + '">Bài tập' +

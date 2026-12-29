@@ -2143,7 +2143,7 @@ const HOC_THEM_DEPS = {
   dsTaiKhoanEmail: async () => (await loadUsers()).filter((u) => u && u.email).map((u) => ({ id: u.id, name: u.name, email: u.email })),
 };
 // thong-bao.js (Web Push tu dong: bai tap moi / bai da cham / nhac hoc buoi toi) tu gan HOC_THEM_DEPS.thongBao de khoa-hoc.js goi.
-const hocThem = ['truyen-doc', 'the-chu', 'moi-ngay', 'dau-mot', 'bao-cao-tuan', 'giu-chan', 'thu-thach-lop', 'thong-bao', 'khoa-hoc', 'tu-tien', 'tiem-ben-song', 'ho-chieu', 'shadowing', 'giai-dau', 'vui-hoc', 'so-tu', 'hoi-co', 'diem-danh', 'doc-am', 'bai-thi', 'man-choi', 'loi-may', 'sao-luu', 'lop-hoc', 'tu-kiem', 'bai-thi-co', 'chuoi-giu', 'chuoi-nhom', 'bang-vang', 'lien-he', 'so-tay', 'luot', 'bang-tin', 'tin-ngay', 'hop-qua', 'cay-chuc', 'ho-so', 'ban-lop'].map((ten) => {
+const hocThem = ['truyen-doc', 'the-chu', 'moi-ngay', 'dau-mot', 'bao-cao-tuan', 'giu-chan', 'thu-thach-lop', 'thong-bao', 'khoa-hoc', 'tu-tien', 'tiem-ben-song', 'ho-chieu', 'shadowing', 'giai-dau', 'vui-hoc', 'so-tu', 'hoi-co', 'diem-danh', 'doc-am', 'bai-thi', 'man-choi', 'loi-may', 'sao-luu', 'lop-hoc', 'tu-kiem', 'bai-thi-co', 'chuoi-giu', 'chuoi-nhom', 'bang-vang', 'lien-he', 'so-tay', 'luot', 'bang-tin', 'tin-ngay', 'hop-qua', 'cay-chuc', 'ho-so', 'ban-lop', 'tim-kiem'].map((ten) => {
   try {
     const m = require('./' + ten)(app, HOC_THEM_DEPS);
     if (m && m.kiem) HOC_THEM_DEPS.kiem[ten] = m.kiem;
@@ -2311,7 +2311,7 @@ function tuVungBai(url) {
     try {
       const sb = { window: {}, document: { addEventListener() {}, querySelector() { return null; } } };
       vm.runInNewContext(fs.readFileSync(file, 'utf8') + '\n;this.__tu = typeof vocabData !== "undefined" ? vocabData : null;', sb, { timeout: 2000 });
-      ds = (sb.__tu || []).filter((v) => v && v.zh && v.vn).map((v) => ({ zh: String(v.zh), py: String(v.py || ''), vn: String(v.vn), pos: String(v.pos || '') }));
+      ds = (sb.__tu || []).filter((v) => v && v.zh && v.vn).map((v) => ({ zh: String(v.zh), py: String(v.py || ''), vn: String(v.vn), pos: String(v.pos || ''), hv: String(v.hv || '') }));
     } catch (err) { ds = []; }
   }
   tuVungCache.set(url, ds);

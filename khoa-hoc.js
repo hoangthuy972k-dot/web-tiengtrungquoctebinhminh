@@ -794,8 +794,32 @@ module.exports = function (app, o) {
     const b = da.find((x) => x.bt.length) || da[0] || null;
     let cuChua = 0;
     da.forEach((x) => { if (x !== b) x.bt.forEach((it) => { if (['chua', 'qua-han', 'lam-lai', 'nhap'].indexOf(it.tt) >= 0) cuChua++; }); });
+    // Lo trinh tom tat cho the "Lop cua em" o trang chu: buoi k/N, buoi toi (theo thu hoc), so buoi vang chua bu
+    let lt = null;
+    const loTrinh = await layLoTrinh(d.lop.id).catch(() => null);
+    if (loTrinh) {
+      const tat = await dsBuoi(d.lop.id);
+      const daHoc = tat.filter((x) => x.ngay <= homNay);
+      const so = daHoc.length;
+      let toiNgay = '';
+      if (loTrinh.thu && loTrinh.thu.length && so < loTrinh.tongBuoi) {
+        for (let i = 1; i <= 7 && !toiNgay; i++) { const n = ngayCong(homNay, i); if (loTrinh.thu.indexOf(new Date(n + 'T00:00:00Z').getUTCDay()) >= 0) toiNgay = n; }
+      }
+      const homNayHoc = tat.some((x) => x.ngay === homNay);
+      let vang = 0;
+      const dd = o.diemDanhEm ? await o.diemDanhEm(d.lop.id, req.user.id).catch(() => null) : null;
+      if (dd && dd.coTen) {
+        const done = ((await o.loadPartDone([req.user.id]).catch(() => ({})))[req.user.id]) || {};
+        daHoc.forEach((x) => {
+          const st = dd.ngay[x.ngay];
+          if (st !== 'vkp' && st !== 'vcp' && st !== '') return;
+          if (x.bai.some((u) => { const p = done[u]; return !(p && (p.final || Object.keys(p).length >= 6)); })) vang++;
+        });
+      }
+      lt = { so, tong: loTrinh.tongBuoi, toiNgay, gio: loTrinh.gio || '', toi: so < loTrinh.tongBuoi ? (loTrinh.keHoach && loTrinh.keHoach[so]) || '' : '', homNayHoc, vang };
+    }
     res.json({
-      lop: d.lop, homNay, cuChua,
+      lop: d.lop, homNay, cuChua, lt,
       buoi: b && { id: b.id, ngay: b.ngay, bai: b.bai.map((x) => ({ cap: x.cap, so: x.so, ten: x.ten })),
         bt: b.bt.map((it) => ({ id: it.id, loai: it.loai, ten: it.ten, han: it.han, tt: it.tt, diem: it.diem == null ? null : it.diem, link: it.link || '', phanDs: it.phanDs || null, nhap: it.nhap || null })) },
     });

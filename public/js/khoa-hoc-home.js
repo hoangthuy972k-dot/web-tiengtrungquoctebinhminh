@@ -90,9 +90,22 @@
     }).sort(function (a, b) { return (b.qua - a.qua) || (a.hanMs - b.hanMs); });
     return { ds: ds, cuChua: d.cuChua || 0 };
   }
+  // Dai lo trinh nho (buoi k/N, buoi toi, bai can bu) cho the "Lop cua em" — '' khi lop chua co lo trinh
+  function ltHtml() {
+    var d = duLieu, x = d && d.lt;
+    if (!x) return '';
+    var pt = Math.min(100, Math.round(x.so / x.tong * 100));
+    var toi = x.homNayHoc ? 'Hôm nay lớp có buổi học' + (x.gio ? ' · ' + esc(x.gio) : '') :
+      x.toiNgay ? 'Buổi tới: ' + esc(ngay(x.toiNgay)) + (x.gio ? ' · ' + esc(x.gio) : '') : x.so >= x.tong ? '🎓 Lớp đã học đủ lộ trình' : '';
+    return '<a class="khh-lt" href="/khoa-hoc"><span class="khh-lt-so"><b>' + x.so + '</b>/' + x.tong + '<small>buổi</small></span>' +
+      '<span class="khh-lt-giua"><span class="khh-lt-thanh"><i style="width:' + pt + '%"></i></span>' +
+      '<span class="khh-lt-chu">' + (toi ? '<b>' + toi + '</b>' : '') + (x.toi && !x.homNayHoc ? ' — ' + esc(x.toi.length > 60 ? x.toi.slice(0, 58) + '…' : x.toi) : '') + '</span>' +
+      (x.vang ? '<span class="khh-lt-bu">🩹 ' + x.vang + ' buổi vắng cần học bù</span>' : '') + '</span>' +
+      '<span class="khh-lt-mui" aria-hidden="true">›</span></a>';
+  }
   // app.js goi khi em vua doi / roi lop
   function taiLai() { luot++; dang = false; nhan(null); tai(); }
-  window.HyvKhh = { items: items, baiCo: baiCo, taiLai: taiLai };
+  window.HyvKhh = { items: items, baiCo: baiCo, taiLai: taiLai, ltHtml: ltHtml };
 
   function theLop() {
     var t = document.getElementById('assignCard');
@@ -105,7 +118,7 @@
     var d = duLieu;
     if (!d || !d.lop || theLop()) { box.hidden = true; box.innerHTML = ''; box.classList.remove('co-viec'); return; }
     var it = items();
-    var html = '<div class="assign-head"><div><p class="lop-eyebrow">Lớp của em</p><h2>Lớp ' + esc(d.lop.ten || '') + '</h2></div></div>';
+    var html = '<div class="assign-head"><div><p class="lop-eyebrow">Lớp của em</p><h2>Lớp ' + esc(d.lop.ten || '') + '</h2></div></div>' + ltHtml();
     if (!d.buoi) html += '<p class="assign-empty">Lớp chưa có buổi học nào. Khi cô ghi buổi học và giao bài tập, em sẽ thấy ở đây.</p>';
     else if (it.open.length) html += '<ol class="assign-list">' + it.open.sort(function (x, y) { return (y.qua - x.qua) || (x.han - y.han); }).map(function (r) { return r.html; }).join('') + '</ol>';
     if (it.cuChua) html += '<p class="khh-cu">⚠ Còn ' + it.cuChua + ' bài của các buổi học trước chưa xong.</p>';

@@ -34,6 +34,7 @@
 <script src="/js/theme.js"></script>
 <script src="/js/khong-goi-y.js"></script>
 <link rel="stylesheet" href="/css/style.css" />
+<link rel="stylesheet" href="/css/tim-nhanh.css" />
 <link rel="stylesheet" href="/css/vocab-h4.css" />
 <link rel="stylesheet" href="/css/cau-dt.css" />
 <link rel="stylesheet" href="/css/on-hom-nay.css" />
@@ -84,6 +85,8 @@
         <span class="app-slogan">Mỗi ngày một chút, vững bước HSK</span>
       </span>
     </a>
+
+    <button type="button" class="tim-mo" data-tim-mo aria-label="Tìm từ, bài học, trang"><span aria-hidden="true">🔍</span> Tìm nhanh… <kbd>/</kbd></button>
 
     <nav class="app-nav" aria-label="Điều hướng chính">
       <a href="#home" class="app-nav-item is-active" data-nav="home">
@@ -228,6 +231,8 @@
         <p class="home-date" id="homeDate"></p>
         <h1 id="homeGreeting">Chào em 👋</h1>
       </div>
+      <!-- 🔍 Tìm nhanh (tim-nhanh.js): từ vựng mọi bài, bài học, các trang -->
+      <button type="button" class="tim-mo" data-tim-mo><span aria-hidden="true">🔍</span> Tìm từ, bài học, trò chơi… <kbd>/</kbd></button>
 
       <!-- Tin 24 giờ (tin-ngay.js) + hàng ô "mới mỗi ngày": Lướt · Bảng tin lớp · Hộp quà (hop-qua.js) · Lửa với bạn (2026-12-27) -->
       <div class="tin-ngay" id="tinNgay"><div class="tn-dau-hang"><span class="tn-nhan"><b>Tin 24 giờ</b> · đổi mới mỗi ngày</span></div><div class="tn-hang" role="list" aria-busy="true"><div role="listitem" class="tn-o"><span class="tn-bong tn-cho"><span class="tn-vong"><span class="tn-mat"></span></span><span class="tn-ten">&nbsp;</span></span></div><div role="listitem" class="tn-o"><span class="tn-bong tn-cho"><span class="tn-vong"><span class="tn-mat"></span></span><span class="tn-ten">&nbsp;</span></span></div><div role="listitem" class="tn-o"><span class="tn-bong tn-cho"><span class="tn-vong"><span class="tn-mat"></span></span><span class="tn-ten">&nbsp;</span></span></div><div role="listitem" class="tn-o"><span class="tn-bong tn-cho"><span class="tn-vong"><span class="tn-mat"></span></span><span class="tn-ten">&nbsp;</span></span></div><div role="listitem" class="tn-o"><span class="tn-bong tn-cho"><span class="tn-vong"><span class="tn-mat"></span></span><span class="tn-ten">&nbsp;</span></span></div></div></div>

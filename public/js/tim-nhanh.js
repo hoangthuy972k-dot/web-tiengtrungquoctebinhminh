@@ -20,6 +20,7 @@
     ['🖼️ Nhìn tranh đọc chữ', 'Đọc to vào mic, máy chấm phát âm', '/game?tro=doctranh', 'doc tranh mic phat am noi'],
     ['🌱 Vườn ghép chữ', 'Ghép bộ phận còn thiếu của chữ Hán', '/game?tro=vuonchu', 'vuon ghep chu bo thu chu han'],
     ['🔗 Nối chữ – âm', 'Nối chữ Hán với pinyin', '/game?tro=noiam', 'noi chu am'],
+    ['🕵️ Thám tử chữ Hán', 'Mỗi ngày một từ bí ẩn: lật 5 manh mối, đoán trong 6 lần', '/tham-tu', 'tham tu doan tu bi an do chu moi ngay'],
     ['🌾 Nông trại', 'Dùng sao nuôi con vật, trang trí trang trại', '/nong-trai', 'nong trai farm con vat'],
     ['🧘 Tu tiên Hán ngữ', 'Luyện bài thành công pháp, vượt 9 tầng', '/tu-tien', 'tu tien cong phap'],
     ['🏮 Tiệm nhỏ bến sông', 'Trò bán hàng bằng tiếng Trung', '/tiem', 'tiem ban hang ben song'],

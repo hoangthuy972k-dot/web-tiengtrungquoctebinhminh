@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<!-- Mo thang tham-tu.html (CDN phuc vu, JS/CSS khong co ?v=) -> chuyen sang /tham-tu qua Node; Node xoa the nay. -->
+<meta http-equiv="refresh" content="0;url=/tham-tu" data-chi-tep>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#c8372d">
+<link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hi Hán">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Thám tử chữ Hán 汉字侦探 · Hi Hán 喜汉</title>
+<meta name="description" content="Mỗi ngày một từ bí ẩn: lật dần 5 manh mối, đoán ra từ tiếng Trung trong 6 lần. Có bảng phá án của cả lớp.">
+<meta property="og:title" content="🕵️ Thám tử chữ Hán — mỗi ngày một từ bí ẩn">
+<meta property="og:description" content="Lật dần 5 manh mối, đoán ra từ tiếng Trung trong 6 lần. Em phá được án hôm nay không?">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/so-tu.css">
+<link rel="stylesheet" href="/css/tham-tu.css">
+</head>
+<body class="tt">
+
+<header class="tt-top">
+  <a class="tt-ve" href="/"><span aria-hidden="true">←</span> Trang chủ</a>
+  <span class="tt-chuoi" id="ttChuoi" hidden></span>
+</header>
+
+<main class="tt-main">
+  <section class="tt-dau">
+    <p class="tt-so" id="ttSo">Hồ sơ vụ án</p>
+    <h1>Thám tử chữ Hán <span lang="zh-CN">汉字侦探</span></h1>
+    <p class="tt-luat">Mỗi ngày một <b>từ bí ẩn</b>. Em có <b>6 lần đoán</b>; mỗi lần đoán sai, một manh mối mới được mở. Đoán ra càng sớm, càng nhiều ⭐.</p>
+    <div class="tt-muc" role="tablist" aria-label="Mức độ">
+      <button type="button" role="tab" data-muc="de" aria-selected="true">Dễ · HSK 1–2</button>
+      <button type="button" role="tab" data-muc="kho" aria-selected="false">Khó · HSK 3–4</button>
+    </div>
+  </section>
+
+  <section class="tt-ho-so" id="ttHoSo" aria-live="polite">
+    <p class="tt-cho">Đang mở hồ sơ…</p>
+  </section>
+
+  <section class="tt-lop" id="ttLop" hidden></section>
+</main>
+
+<script src="/js/doc-zh.js"></script>
+<script src="/js/so-tu.js"></script>
+<script src="/js/tham-tu.js"></script>
+</body>
+</html>

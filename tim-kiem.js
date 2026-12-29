@@ -137,5 +137,28 @@ module.exports = function (app, o) {
     }
   });
 
+  // GET /api/tim/bo-go -> { tu: [[zh, py], …] } — "bo go" cho tro ⌨️ Gõ tiếng Trung (tro-nha-gochu.js):
+  // moi tu chu Han 1–4 chu cua cac bai, theo thu tu cap (HSK 1 truoc) de xep chu hay gap len dau nhu bo go that.
+  let BO_GO = null;
+  app.get('/api/tim/bo-go', (req, res) => {
+    try {
+      if (!BO_GO) {
+        const co = new Set(), ds = [];
+        lapChiMuc().tu.forEach((w) => {
+          if (!/^[\u3400-\u9fff]{1,4}$/.test(w.zh) || !w.py || co.has(w.zh)) return;
+          co.add(w.zh);
+          ds.push([w.zh, String(w.py).replace(/\s+/g, ' ').trim()]);
+        });
+        if (ds.length) BO_GO = JSON.stringify({ tu: ds });
+        else return res.status(503).json({ error: 'Bộ gõ chưa sẵn sàng, em thử lại sau nhé.' });
+      }
+      res.set('Cache-Control', 'public, max-age=3600');
+      res.type('application/json').send(BO_GO);
+    } catch (e) {
+      console.error('tim-kiem bo-go:', e.message);
+      res.status(500).json({ error: 'Bộ gõ chưa sẵn sàng.' });
+    }
+  });
+
   return { tim };
 };

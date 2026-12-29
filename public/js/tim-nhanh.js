@@ -17,6 +17,7 @@
     ['🧭 Xếp trình độ', 'Làm bài kiểm tra ngắn để biết nên học cấp nào', '/xep-trinh-do', 'xep trinh do kiem tra dau vao cap do'],
     ['🎮 Sân chơi', 'Trò chơi ôn từ theo bài: màn chơi 3 sao', '/game', 'game tro choi san choi man choi'],
     ['🎤 Ghép pinyin', 'Trò chọn âm tiết và thanh điệu', '/game?tro=pinyin', 'pinyin thanh dieu phat am'],
+    ['⌨️ Gõ tiếng Trung', 'Tập gõ chữ Hán bằng bàn phím pinyin', '/game?tro=gochu', 'go chu ban phim pinyin danh may nhan tin typing'],
     ['🖼️ Nhìn tranh đọc chữ', 'Đọc to vào mic, máy chấm phát âm', '/game?tro=doctranh', 'doc tranh mic phat am noi'],
     ['🌱 Vườn ghép chữ', 'Ghép bộ phận còn thiếu của chữ Hán', '/game?tro=vuonchu', 'vuon ghep chu bo thu chu han'],
     ['🔗 Nối chữ – âm', 'Nối chữ Hán với pinyin', '/game?tro=noiam', 'noi chu am'],

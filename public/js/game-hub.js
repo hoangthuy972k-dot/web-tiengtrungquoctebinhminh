@@ -315,7 +315,7 @@
   // Nhom tro: moi tro nam trong 1 nhom; tro co nghe thi hien them khi loc "Nghe" (NGHE)
   var NHOM = [
     { id: 'mua', ten: 'Đang mùa lễ hội', ic: '🎉', ds: ['noel', 'noel-goi', 'noel-cay', 'noel-truot', 'tet-phao', 'tet-banh', 'tet-den', 'tet-loc'] },
-    { id: 'noi', ten: 'Luyện phát âm', ic: '🎤', ds: ['pinyin', 'noiam', 'doctranh'] },
+    { id: 'noi', ten: 'Luyện phát âm', ic: '🎤', ds: ['pinyin', 'gochu', 'noiam', 'doctranh'] },
     { id: 'phanxa', ten: 'Nhanh tay nhanh mắt', ic: '⚡', ds: ['chemqua', 'zombie', 'chaydua', 'thienthach', 'keoco', 'doantau', 'tocdo'] },
     { id: 'suyluan', ten: 'Suy luận', ic: '🧠', ds: ['domin', 'manhghep'] },
     { id: 'ghep', ten: 'Ghép chữ, ghép câu', ic: '🧩', ds: ['vuonchu', 'bothu', 'keotha', 'tubay', 'noitoa'] },
@@ -373,7 +373,7 @@
     vd_chem: 1, vd_theduc: 1, vd_ngoisao: 1, vd_dam: 1, noel: 1 };
   TRANH['noel-goi'] = 1; // 🎁 Xưởng gói quà (tro-nha-noel-goi.js)
   var TRANH_V = '2';
-  TRANH.doctranh = 1; TRANH.vuonchu = 1; TRANH.pinyin = 1; TRANH.noiam = 1; // Vườn ghép chữ (tro-nha-vuonchu.js)
+  TRANH.doctranh = 1; TRANH.vuonchu = 1; TRANH.pinyin = 1; TRANH.noiam = 1; TRANH.gochu = 1; // Vườn ghép chữ (tro-nha-vuonchu.js)
   // Nhin tranh doc chu (tro-nha-doctranh.js)
   TRANH['noel-cay'] = 1; // 🎄 Trang tri cay thong theo loi (tro-nha-noel-cay.js)
   TRANH['noel-truot'] = 1; // Trượt tuyết qua cổng chữ (tro-nha-noel-truot.js)
@@ -547,7 +547,7 @@
      Moi bai = 1 man; het moi chang 5 bai co 1 man on. Man it tu (duoi TU_IT) lay them tu bai truoc.
      Khong khoa man nao: em hoc bai nao thi choi bai do, bai chua hoc chi ve nhat hon.
      Chi nhung tro lay cau hoi thang tu tu vung cua bai va co man ket qua chung (TroNha.ketQua). */
-  var CO_MAN = { pinyin: 1, noiam: 1, vuonchu: 1, doctranh: 1, chemqua: 1, zombie: 1, chaydua: 1, thienthach: 1, keoco: 1, doantau: 1, tocdo: 1, domin: 1, manhghep: 1, keotha: 1 };
+  var CO_MAN = { pinyin: 1, gochu: 1, noiam: 1, vuonchu: 1, doctranh: 1, chemqua: 1, zombie: 1, chaydua: 1, thienthach: 1, keoco: 1, doantau: 1, tocdo: 1, domin: 1, manhghep: 1, keotha: 1 };
   var CHANG = 5, TU_IT = 8;
   function coMan(key) { return !!CO_MAN[key] && !!window.ManChoi && state.cheDo !== 'lop'; }
   function cacMan() {

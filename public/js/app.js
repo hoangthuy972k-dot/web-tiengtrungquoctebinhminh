@@ -3180,7 +3180,7 @@
      Lua chon bai / tro nho theo tung cap: hyv_on_ngau. */
   var CT_ON_TRO = [
     { k: 'ngaunhien', ic: '🎲', ten: 'Bốc thăm ngẫu nhiên' },
-    { k: 'noiam', ic: '🔗', ten: 'Nối chữ – âm' }, { k: 'pinyin', ic: '🔤', ten: 'Ghép pinyin' },
+    { k: 'noiam', ic: '🔗', ten: 'Nối chữ – âm' }, { k: 'pinyin', ic: '🔤', ten: 'Ghép pinyin' }, { k: 'gochu', ic: '⌨️', ten: 'Gõ tiếng Trung' },
     { k: 'chemqua', ic: '🍉', ten: 'Chém hoa quả' }, { k: 'zombie', ic: '🧟', ten: 'Chặn Zombie' },
     { k: 'chaydua', ic: '🏃', ten: 'Chạy đua chữ Hán' }, { k: 'thienthach', ic: '☄️', ten: 'Bảo vệ hành tinh' },
     { k: 'keoco', ic: '💪', ten: 'Kéo co' }, { k: 'doantau', ic: '🚂', ten: 'Đoàn tàu tri thức' },

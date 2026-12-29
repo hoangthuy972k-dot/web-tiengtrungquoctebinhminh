@@ -275,3 +275,30 @@ html[data-theme="dark"] .dd-loc button[aria-pressed="true"] { color: #141a33; }
   .dd-dem .vong { transition: none; }
   .dd-hs-xoay { animation-duration: 3s; }
 }
+
+/* ===== Chạm tên là xong (2026-12-29) — học sinh không cần đăng nhập ===== */
+.dd-chon-h { margin: 6px 0 2px; font-size: 1.45rem; }
+.dd-ten-uu { margin: 14px 0 6px; padding: 10px; border-radius: 18px; background: var(--dd-xanh-nhat); border: 2px dashed var(--dd-xanh); }
+.dd-ten-uu p { margin: 0 0 8px; font-weight: 700; color: var(--dd-xanh); font-size: .9rem; }
+.dd-tim { width: 100%; min-height: 48px; margin: 12px 0 4px; padding: 10px 14px; border-radius: 14px; border: 2px solid var(--dd-o); background: #fff; font: inherit; font-size: 1rem; color: var(--dd-chu); }
+.dd-tim:focus-visible { outline: 3px solid var(--dd-xanh); outline-offset: 1px; }
+.dd-ds-ten { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; text-align: left; }
+@media (min-width: 520px) { .dd-ds-ten { grid-template-columns: 1fr 1fr; } }
+.dd-ten {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 54px; padding: 8px 14px; border-radius: 14px; cursor: pointer;
+  border: 2px solid var(--dd-vien); background: #fff; color: var(--dd-chu); font: inherit; font-size: 1.08rem; font-weight: 700; text-align: left;
+  box-shadow: 0 3px 0 var(--dd-vien); touch-action: manipulation;
+}
+.dd-ten[hidden] { display: none; }
+.dd-ten:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--dd-vien); }
+.dd-ten:focus-visible { outline: 3px solid var(--dd-xanh); outline-offset: 2px; }
+.dd-ten-so { flex: none; display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 999px; background: var(--dd-o-nhat); font-size: .85rem; color: var(--dd-phu); font-variant-numeric: tabular-nums; }
+.dd-ten-chu { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.dd-ten-da { flex: none; font-size: .8rem; font-weight: 700; color: var(--dd-xanh); }
+.dd-ten.is-da { opacity: .55; box-shadow: none; border-color: var(--dd-o); cursor: default; }
+.dd-ten.is-to { min-height: 64px; font-size: 1.25rem; background: var(--dd-xanh); color: #fff; border-color: var(--dd-vien); }
+.dd-ten.is-to .dd-ten-so { background: rgba(255, 255, 255, .25); color: #fff; }
+.dd-ten:disabled:not(.is-da) { opacity: .6; }
+.dd-ten.is-gui { opacity: 1 !important; background: var(--dd-xanh); color: #fff; }
+.dd-doi { margin-top: 14px; }
+.dd-doi-nut { border: 0; background: none; padding: 6px 4px; font: inherit; font-weight: 700; color: var(--dd-do); text-decoration: underline; cursor: pointer; min-height: 44px; }

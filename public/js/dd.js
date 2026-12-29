@@ -1,8 +1,9 @@
 /* ============================================================
    Điểm danh — màn học sinh (/dd?t=<mã QR>). Máy chủ: diem-danh.js
-   1) Mở trang khi mã QR còn hạn → máy chủ cấp "vé" (giữ trong sessionStorage của máy em, không nằm trên đường dẫn)
-      → em có 10 phút để đăng nhập (nếu chưa) và bấm "Xác nhận có mặt".
-   2) Chưa đăng nhập → /?ve=/dd?t=...#dang-nhap; đăng nhập xong trang chủ đưa em về lại đây, vé vẫn còn.
+   1) Mở trang khi mã QR còn hạn → máy chủ cấp "vé" (giữ trong sessionStorage của máy em, không nằm trên đường dẫn) kèm danh sách tên lớp.
+   2) (2026-12-29, cô giáo: "quét và chọn tên là được, không cần đăng nhập") em chạm vào tên mình là xong — không đăng nhập.
+      Mỗi điện thoại chỉ điểm danh 1 bạn / buổi (mã máy ngẫu nhiên 'hyv_dd_may'); chạm nhầm được đổi 1 lần trong 2 phút.
+      Máy nhớ tên em chọn lần trước ('hyv_dd_ten') để lần sau tên em nằm trên cùng.
    3) Xong → màn chúc mừng: lời chúc tiếng Trung ngẫu nhiên (chữ Hán + pinyin + nghĩa) + pháo giấy.
    Em chỉ thấy kết quả của chính mình.
    ============================================================ */
@@ -66,6 +67,18 @@
       });
     }, function () { var e = new Error('Mất kết nối mạng — em kiểm tra wifi/4G rồi thử lại nhé.'); e.mang = true; throw e; });
   }
+  function maMay() {
+    try {
+      var m = localStorage.getItem('hyv_dd_may');
+      if (!m || !/^[A-Za-z0-9_-]{8,40}$/.test(m)) {
+        var a = new Uint8Array(12); (window.crypto || window.msCrypto).getRandomValues(a);
+        m = Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+        localStorage.setItem('hyv_dd_may', m);
+      }
+      return m;
+    } catch (e) { return ''; }
+  }
+  function tenTruoc() { try { return JSON.parse(localStorage.getItem('hyv_dd_ten') || 'null'); } catch (e) { return null; } }
   function lopChip(ten) { return ten ? '<span class="dd-hs-lop">🏫 ' + esc(ten) + '</span>' : ''; }
 
   function manLoi(ic, tieuDe, chu, nut) {
@@ -75,6 +88,8 @@
   function loiTuMayChu(e) {
     if (e.ma === 'het') { ghiVe(null); manLoi('⏱️', 'Mã QR đã đổi', 'Mã trên bảng đổi sau mỗi 15 giây. Em quét lại mã đang chiếu trên bảng nhé.'); return; }
     if (e.ma === 'dong') { ghiVe(null); manLoi('🔒', 'Điểm danh đã đóng', 'Cô đã đóng điểm danh. Nếu em có mặt mà chưa kịp quét, báo cô để cô điểm danh giúp nhé.'); return; }
+    if (e.ma === 'may') { manLoi('📱', 'Điện thoại này đã điểm danh rồi', e.message); return; }
+    if (e.ma === 'trung') { manLoi('🙋', 'Bạn này đã có mặt', e.message, '<button type="button" class="dd-nut dd-nut-chinh" id="hsThu">Chọn lại tên</button>'); var b0 = document.getElementById('hsThu'); if (b0) b0.addEventListener('click', batDau); return; }
     if (e.ma === 'chua-ten') { manLoi('📝', 'Em chưa chọn tên trong lớp', e.message, '<a class="dd-nut dd-nut-chinh" href="/">Chọn tên ở Trang chủ</a>'); return; }
     if (e.ma === 'khac-lop') { manLoi('🙈', 'Không đúng lớp', e.message, '<a class="dd-nut dd-nut-chinh" href="' + esc(linkDangNhap()) + '">Đăng nhập tài khoản khác</a>'); return; }
     manLoi('😕', 'Chưa điểm danh được', e.message, '<button type="button" class="dd-nut dd-nut-chinh" id="hsThu">Thử lại</button>');
@@ -87,15 +102,52 @@
     var v = docVe();
     var conHan = v && v.t === t && v.ve && Date.now() - v.ms < (v.hetMs || 600000) - 5000;
     (conHan ? Promise.resolve(v) : goi('/api/diem-danh/ve', { t: t }).then(function (d) {
-      var x = { t: t, ve: d.ve, lop: d.lop, ms: Date.now(), hetMs: d.hetMs };
+      var x = { t: t, ve: d.ve, lop: d.lop, ms: Date.now(), hetMs: d.hetMs, ds: d.ds || [] };
       ghiVe(x);
       return x;
     })).then(function (x) {
+      if (x.ds && x.ds.length) { manChonTen(x); return; }
+      // lop chua co danh sach ten -> loi cu: dang nhap + xac nhan
       var a = auth();
       if (!a) { manDangNhap(x); return; }
       manXacNhan(x, a);
     }).catch(loiTuMayChu);
   }
+
+  // Cham ten minh la xong. Ten cua em (tai khoan da noi ten / lan truoc chon tren may nay) len dau cho de thay.
+  function manChonTen(x) {
+    var truoc = tenTruoc(), ds = x.ds.slice();
+    var uuTien = ds.filter(function (r) { return r.em; })[0] || (truoc && truoc.lop === x.lop ? ds.filter(function (r) { return r.id === truoc.rid; })[0] : null);
+    function nut(r, to) {
+      return '<button type="button" class="dd-ten' + (to ? ' is-to' : '') + (r.da ? ' is-da' : '') + '" data-rid="' + esc(r.id) + '"' + (r.da ? ' disabled' : '') + '>' +
+        (r.stt ? '<span class="dd-ten-so">' + r.stt + '</span>' : '') + '<span class="dd-ten-chu">' + esc(r.ten) + '</span>' +
+        (r.da ? '<span class="dd-ten-da">✓ có mặt</span>' : '') + '</button>';
+    }
+    the.innerHTML = lopChip(x.lop) + '<h1 class="dd-chon-h">Chạm vào tên của em</h1>' +
+      '<p class="dd-hs-nho">Chạm 1 lần là xong. Mỗi điện thoại chỉ điểm danh 1 bạn.</p>' +
+      (uuTien && !uuTien.da ? '<div class="dd-ten-uu"><p>' + (uuTien.em ? 'Tên của em' : 'Lần trước em chọn') + '</p>' + nut(uuTien, true) + '</div>' : '') +
+      (ds.length > 12 ? '<input type="search" class="dd-tim" id="hsTim" placeholder="🔍 Gõ vài chữ trong tên để tìm nhanh" autocomplete="off" aria-label="Tìm tên">' : '') +
+      '<div class="dd-ds-ten" id="hsDs">' + ds.map(function (r) { return nut(r, false); }).join('') + '</div>';
+    var tim = document.getElementById('hsTim');
+    if (tim) tim.addEventListener('input', function () {
+      var q = boDau(tim.value);
+      Array.prototype.forEach.call(document.querySelectorAll('#hsDs .dd-ten'), function (b) { b.hidden = q && boDau(b.textContent).indexOf(q) < 0; });
+    });
+    the.addEventListener('click', function chon(ev) {
+      var b = ev.target.closest && ev.target.closest('.dd-ten');
+      if (!b || b.disabled) return;
+      the.removeEventListener('click', chon);
+      Array.prototype.forEach.call(the.querySelectorAll('.dd-ten'), function (o) { o.disabled = true; });
+      b.classList.add('is-gui');
+      var rid = b.getAttribute('data-rid');
+      goi('/api/diem-danh/chon', { ve: x.ve, t: t, rid: rid, may: maMay() }, true).then(function (d) {
+        ghiVe(null);
+        try { localStorage.setItem('hyv_dd_ten', JSON.stringify({ lop: d.lop, rid: d.rid, ten: d.ten })); } catch (e) { /* bo qua */ }
+        manXong(d);
+      }).catch(loiTuMayChu);
+    });
+  }
+  function boDau(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().trim(); }
   function manDangNhap(x) {
     the.innerHTML = lopChip(x.lop) + '<div class="dd-hs-ic" aria-hidden="true">👋</div><h1>Đăng nhập để điểm danh</h1>' +
       '<p>Em đăng nhập <b>tài khoản của chính em</b> (tài khoản đã chọn tên trong lớp). Đăng nhập xong web tự đưa em về đây.</p>' +
@@ -130,7 +182,17 @@
       '<h1>' + esc(tieuDe) + '</h1>' +
       '<p class="dd-hs-gio">' + esc(d.ten || '') + ' · ' + gio(d.ms) + '</p><p>' + esc(phu) + '</p>' +
       '<div class="dd-loi-chuc"><span class="zh" lang="zh">' + esc(c[0]) + '</span><span class="py">' + esc(c[1]) + '</span><span class="vi">' + esc(c[2]) + '</span></div>' +
-      '<div class="dd-hs-nut"><a class="dd-nut" href="/">Về trang chủ</a></div>';
+      '<div class="dd-hs-nut"><a class="dd-nut" href="/">Về trang chủ</a></div>' +
+      (d.rid && d.doiDuoc ? '<p class="dd-hs-nho dd-doi">Chạm nhầm tên? <button type="button" class="dd-doi-nut" id="hsDoi">Đổi lại</button> <small>(trong 2 phút)</small></p>' : '');
+    var nd = document.getElementById('hsDoi');
+    if (nd) nd.addEventListener('click', function () {
+      if (!window.confirm('Bỏ điểm danh cho ' + (d.ten || 'tên này') + '? Sau đó em quét lại mã trên bảng và chọn đúng tên mình.')) return;
+      nd.disabled = true;
+      goi('/api/diem-danh/chon-lai', { rid: d.rid, may: maMay() }, false).then(function () {
+        try { localStorage.removeItem('hyv_dd_ten'); } catch (e) { /* bo qua */ }
+        manLoi('↩️', 'Đã bỏ tên ' + (d.ten || ''), 'Em quét lại mã QR đang chiếu trên bảng rồi chạm đúng tên của mình nhé.');
+      }).catch(function (e) { manLoi('😕', 'Chưa đổi được', e.message); });
+    });
     if (window.PhaoGiay && !d.lai) setTimeout(function () { window.PhaoGiay.giay({ so: 170 }); }, 150);
     try { history.replaceState(null, '', '/dd'); } catch (e) { /* bo qua */ }
   }

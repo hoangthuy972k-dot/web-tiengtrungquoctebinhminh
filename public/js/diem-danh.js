@@ -175,7 +175,7 @@
       T.nhanLuc = Date.now(); T.conMs = d.ma.conMs; T.doiMs = d.ma.doiMs;
       $('#ddDem').hidden = false;
       $('#ddUrl').hidden = false;
-      $('#ddUrl').innerHTML = '📷 Mở camera điện thoại quét mã → <b>đăng nhập tài khoản của em</b> → bấm <b>Xác nhận có mặt</b>';
+      $('#ddUrl').innerHTML = '📷 Mở camera điện thoại quét mã → <b>chạm vào tên của em</b> là xong';
       if (!T.demHen) T.demHen = setInterval(demNguoc, 250);
       demNguoc();
     } else {

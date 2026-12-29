@@ -17,6 +17,10 @@
 // Lich su / Excel / Bang xep hang chuyen can: ngay hoc = ngay co phien QR + ngay co danh dau o /lop. Trang thai 1 em 1 ngay:
 //   dong trong kho diem danh (muon / vcp / vkp) > da quet (co) > ngay co phien ma chua quet ('' = chua quet) > ngay chi
 //   diem danh o /lop (mac dinh co mat, giong /lop).
+// 2026-12-29 co giao: 'hoc sinh quet va chon ten la dc, ko can dang nhap'. Them loi CHON TEN: quet ma -> ve kem danh sach ten lop
+//   -> cham ten minh la xong (POST /api/diem-danh/chon, khong can dang nhap). Chong diem danh ho: 1 ve = 1 ten (ve dung 1 lan),
+//   1 may (ma may ngau nhien trong localStorage) chi diem danh 1 ban / phien, ten da co mat thi khong cham duoc nua; cham nham
+//   duoc doi 1 lan trong 2 phut (POST /api/diem-danh/chon-lai). Loi dang nhap + 'Xac nhan co mat' cu van giu (/api/diem-danh/quet).
 const crypto = require('crypto');
 const path = require('path');
 
@@ -133,6 +137,7 @@ module.exports = function (app, o) {
   const maHienTai = new Map(); // phienId -> { t, ms }
   const maCon = new Map();     // t -> { phienId, ms }
   const ve = new Map();        // ve -> { phienId, ms }
+  const mayDa = new Map();     // phienId|maMay -> { rid, ms, truoc, doi } (loi chon ten: 1 may = 1 ban / phien)
   const ngauNhien = (n) => crypto.randomBytes(n).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   function maCua(phienId) {
     const now = Date.now();
@@ -148,6 +153,7 @@ module.exports = function (app, o) {
     maHienTai.delete(phienId);
     for (const [t, x] of maCon) if (x.phienId === phienId) maCon.delete(t);
     for (const [k, x] of ve) if (x.phienId === phienId) ve.delete(k);
+    for (const k of mayDa.keys()) if (k.startsWith(phienId + '|')) mayDa.delete(k);
   }
   function maHopLe(t) {
     const x = typeof t === 'string' && t.length <= 20 ? maCon.get(t) : null;
@@ -157,6 +163,7 @@ module.exports = function (app, o) {
     const now = Date.now();
     for (const [t, x] of maCon) if (now - x.ms >= SONG_MS) maCon.delete(t);
     for (const [k, x] of ve) if (now - x.ms >= VE_MS) ve.delete(k);
+    for (const [k, x] of mayDa) if (now - x.ms >= 16 * 3600 * 1000) mayDa.delete(k);
   }, 60 * 1000).unref();
 
   /* ═════════════════ tien ich ═════════════════ */
@@ -249,7 +256,68 @@ module.exports = function (app, o) {
     if (!L) return res.status(404).json({ error: 'Không tìm thấy lớp.' });
     const k = ngauNhien(18);
     ve.set(k, { phienId: p.id, ms: Date.now() });
-    res.json({ ve: k, lop: L.cls.name, hetMs: VE_MS });
+    // danh sach ten de em cham ten minh (chi ai dang dung trong lop, quet ma con han ~35 giay moi thay) + ai da co mat
+    const da = new Map((await dsQuet(p.classId, p.day)).map((q) => [q.rosterId, q.ms]));
+    const uid = o.optionalUserId ? await o.optionalUserId(req) : null;
+    const ds = L.roster.map((r) => ({ id: r.id, ten: r.name, stt: stt(r), da: da.has(r.id), em: !!uid && r.userId === uid }));
+    res.json({ ve: k, lop: L.cls.name, hetMs: VE_MS, ds });
+  }));
+
+  // B2' (KHONG can dang nhap): cham ten minh trong danh sach -> co mat
+  const maMay = (v) => (typeof v === 'string' && /^[A-Za-z0-9_-]{8,40}$/.test(v) ? v : '');
+  app.post('/api/diem-danh/chon', o.asyncRoute(async (req, res) => {
+    const ip = o.clientIp(req), b = req.body || {};
+    if (o.quaNhieu('dd-chon', ip, 200, 60 * 1000)) return res.status(429).json({ error: 'Nhiều bạn bấm cùng lúc quá, em đợi vài giây rồi bấm lại nhé.' });
+    const may = maMay(b.may);
+    if (!may) return res.status(400).json({ error: 'Trình duyệt này chưa sẵn sàng, em tải lại trang rồi quét lại nhé.' });
+    const k = typeof b.ve === 'string' ? b.ve.slice(0, 40) : '';
+    const v = k ? ve.get(k) : null;
+    if (!v || Date.now() - v.ms >= VE_MS) return res.status(410).json({ error: 'Đã quá 10 phút từ lúc quét mã. Em quét lại mã đang chiếu trên bảng nhé.', ma: 'het' });
+    const p = await phienTheoId(v.phienId);
+    if (!dangMo(p)) return res.status(409).json({ error: 'Cô đã đóng điểm danh rồi. Em báo cô nhé.', ma: 'dong' });
+    const L = await lopVa(p.classId);
+    if (!L) return res.status(404).json({ error: 'Không tìm thấy lớp.' });
+    const r = L.roster.find((x) => x.id === String(b.rid || ''));
+    if (!r) return res.status(404).json({ error: 'Không thấy tên này trong lớp ' + L.cls.name + '. Em quét lại mã nhé.' });
+    const khoa = p.id + '|' + may, daMay = mayDa.get(khoa);
+    if (daMay && daMay.rid && daMay.rid !== r.id) {
+      const r0 = L.roster.find((x) => x.id === daMay.rid);
+      return res.status(409).json({ error: 'Điện thoại này đã điểm danh cho ' + (r0 ? r0.name : 'một bạn') + ' rồi. Mỗi điện thoại chỉ điểm danh 1 bạn — bạn nào quên điện thoại thì báo cô điểm danh giúp nhé.', ma: 'may' });
+    }
+    const cu = (await dsQuet(p.classId, p.day)).find((q) => q.rosterId === r.id);
+    if (cu) {
+      // ten da co mat: giu ve de em cham lai dung ten minh
+      if (daMay && daMay.rid === r.id) { ve.delete(k); return res.json({ ok: true, lai: true, st: cu.st, ms: cu.ms, lop: L.cls.name, ten: r.name, rid: r.id }); }
+      return res.status(409).json({ error: r.name + ' đã điểm danh lúc ' + new Date(cu.ms + 7 * 3600 * 1000).toISOString().slice(11, 16) + ' rồi. Nếu đó là tên em mà em chưa quét, báo cô ngay nhé.', ma: 'trung' });
+    }
+    const quetMs = v.ms, tre = Math.floor((quetMs - p.moMs) / 60000);
+    const st = quetMs - p.moMs > p.muonPhut * 60000 ? 'muon' : 'co';
+    const uid = o.optionalUserId ? await o.optionalUserId(req) : null;
+    const moi = await themQuet({ classId: p.classId, day: p.day, rosterId: r.id, phienId: p.id, userId: uid || null, ms: quetMs, st, nguon: 'ten' });
+    if (!moi) return res.status(409).json({ error: r.name + ' vừa được điểm danh rồi. Nếu đó là tên em, báo cô nhé.', ma: 'trung' });
+    ve.delete(k);
+    const dang = ((await vangTheoNgay(p.classId))[p.day] || {})[r.id];
+    let ghi = false;
+    if (dang !== 'muon' && (dang || st === 'muon')) { await o.ghiDiemDanhNgay(p.classId, p.day, [[r.id, st]]); ghi = true; }
+    mayDa.set(khoa, { rid: r.id, ms: Date.now(), truoc: ghi ? (dang || 'co') : '', doi: daMay ? daMay.doi : 0 });
+    res.json({ ok: true, st, ms: quetMs, phutMuon: st === 'muon' ? tre : 0, lop: L.cls.name, ten: r.name, rid: r.id, doiDuoc: !(daMay && daMay.doi) });
+  }));
+  // Cham nham ten: trong 2 phut, may vua cham duoc bo ten do (1 lan / phien) roi quet lai chon dung ten
+  app.post('/api/diem-danh/chon-lai', o.asyncRoute(async (req, res) => {
+    const b = req.body || {}, may = maMay(b.may);
+    if (o.quaNhieu('dd-chon', o.clientIp(req), 200, 60 * 1000)) return res.status(429).json({ error: 'Em đợi vài giây rồi bấm lại nhé.' });
+    let khoa = '', x = null;
+    for (const [kk, xx] of mayDa) if (may && kk.endsWith('|' + may) && xx.rid === String(b.rid || '')) { khoa = kk; x = xx; }
+    if (!x || x.doi || Date.now() - x.ms > 2 * 60 * 1000) return res.status(409).json({ error: 'Đã quá 2 phút (hoặc em đã đổi 1 lần rồi). Em báo cô sửa giúp nhé.' });
+    const p = await phienTheoId(khoa.split('|')[0]);
+    if (!dangMo(p)) return res.status(409).json({ error: 'Cô đã đóng điểm danh rồi. Em báo cô nhé.' });
+    const q = (await dsQuet(p.classId, p.day)).find((y) => y.rosterId === x.rid);
+    if (q && q.nguon === 'ten') {
+      await xoaQuet(p.classId, p.day, x.rid);
+      if (x.truoc) await o.ghiDiemDanhNgay(p.classId, p.day, [[x.rid, x.truoc]]);
+    }
+    mayDa.set(khoa, { rid: '', ms: Date.now(), truoc: '', doi: 1 });
+    res.json({ ok: true });
   }));
 
   // B2 (dang nhap): xac nhan co mat bang ve (hoac ma con han)
@@ -430,7 +498,7 @@ module.exports = function (app, o) {
     // so lan lot top 3 quet som nhat moi buoi (chi tinh quet bang QR)
     const som = {};
     Object.keys(b.quetNgay).forEach((d) => {
-      Object.values(b.quetNgay[d]).filter((q) => q.nguon === 'qr').sort((x, y) => x.ms - y.ms).slice(0, 3)
+      Object.values(b.quetNgay[d]).filter((q) => q.nguon === 'qr' || q.nguon === 'ten').sort((x, y) => x.ms - y.ms).slice(0, 3)
         .forEach((q) => { som[q.rosterId] = (som[q.rosterId] || 0) + 1; });
     });
     const hang = b.roster.map((r) => {

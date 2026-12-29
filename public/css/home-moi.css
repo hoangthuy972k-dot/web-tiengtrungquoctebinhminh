@@ -145,3 +145,4 @@ nav#homeMoi .hm-ban small { flex: 1 1 auto; min-width: 0; margin-top: 0; }
 }
 nav#homeMoi .hm-tt { --hm-nen: #ece6f6; --hm-dam: #5b3f8c; } /* 🕵️ Thám tử chữ Hán (/tham-tu) */
 nav#homeMoi .hm-mt { --hm-nen: #f3e3d0; --hm-dam: #7a3f22; } /* 🔐 Mật thất chữ Hán (/mat-that) */
+nav#homeMoi .hm-th { --hm-nen: #fbe5e0; --hm-dam: #a12a22; } /* 🏮 Tên em bằng chữ Hán (/ten-han) */

@@ -125,6 +125,12 @@
         location.href = '/dua?ma=' + ma;
         return;
       }
+      // Tro ca lop (Duoi Nien thu / Tranh bi an / Chiem dat / Bingo): sang /ca-lop
+      if (e.d && e.d.calop) {
+        try { localStorage.setItem('hyv_choi_ten', ten); } catch (er) { /* bo qua */ }
+        location.href = '/ca-lop?ma=' + ma;
+        return;
+      }
       // Ma cua phong Thi tren lop (/thi) chu khong phai phong choi -> chuyen sang phong thi
       if (e.status === 404) {
         return fetch('/api/thi-lop/' + ma + '/thong-tin').then(function (r) {

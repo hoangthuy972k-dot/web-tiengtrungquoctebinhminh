@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<!-- Mo thang ca-lop.html (CDN phuc vu, JS/CSS khong co ?v=) -> chuyen sang /ca-lop qua Node; Node xoa the nay. -->
+<meta http-equiv="refresh" content="0;url=/ca-lop" data-chi-tep>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#c8372d">
+<link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hi Hán">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Chơi cả lớp · Hi Hán 喜汉</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&family=Noto+Serif+SC:wght@500..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/cau-dt.css">
+<link rel="stylesheet" href="/css/ca-lop.css">
+<link rel="stylesheet" href="/css/sao-game.css">
+</head>
+<body class="g-nien">
+<main class="cl" id="cl">
+
+  <!-- Vao phong -->
+  <section class="cl-man" id="manVao">
+    <a class="cl-ve" href="/"><span aria-hidden="true">←</span> Về trang học</a>
+    <div class="cl-logo" aria-hidden="true">🧨🖼️🗺️🎯</div>
+    <h1 class="cl-tit">Chơi cả lớp <span lang="zh">全班一起玩</span></h1>
+    <p class="cl-mo">Nhập mã phòng trên bảng và tên của em.</p>
+    <form class="cl-the cl-form" id="formVao" autocomplete="off">
+      <label for="oMa">Mã phòng</label>
+      <input id="oMa" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="123456" required>
+      <label for="oTen">Tên của em</label>
+      <input id="oTen" maxlength="16" placeholder="Ví dụ: Minh Anh" required>
+      <button type="submit" class="cl-nut" id="nutVao">Vào phòng ▶</button>
+      <p class="cl-loi" id="loiVao" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- Chon to (Chiem dat) -->
+  <section class="cl-man" id="manTo" hidden>
+    <h2 class="cl-tit">Em ở tổ nào? <span lang="zh">你在哪个组？</span></h2>
+    <p class="cl-mo">Chọn đúng tổ cô đã chia nhé — đang chơi thì không đổi được.</p>
+    <div class="cl-to-ds" id="dsTo"></div>
+    <p class="cl-loi" id="loiTo" role="alert"></p>
+  </section>
+
+  <!-- Cho bat dau -->
+  <section class="cl-man" id="manCho" hidden>
+    <div class="cl-cho-hinh" id="choHinh" aria-hidden="true"></div>
+    <h2 class="cl-tit" id="choTit">Đã vào phòng!</h2>
+    <p class="cl-mo" id="choMo">Nhìn lên bảng — cô sắp bắt đầu.</p>
+    <p class="cl-ten-em" id="choTen"></p>
+  </section>
+
+  <!-- Cau hoi -->
+  <section class="cl-man cl-man-hoi" id="manHoi" hidden>
+    <div class="cl-hoi-dau"><span id="soCau"></span><span id="conGio" class="cl-gio"></span></div>
+    <div class="cl-the cl-hoi">
+      <p class="cl-lenh" id="cauLenh" hidden></p>
+      <div class="cl-cau" id="cauZh"></div>
+      <div class="cl-ctx" id="cauCtx"></div>
+    </div>
+    <div class="cl-opts" id="opts"></div>
+  </section>
+
+  <!-- Ket qua cau -->
+  <section class="cl-man cl-kq" id="manKq" hidden>
+    <div class="cl-kq-hieu" id="kqHieu" aria-hidden="true"></div>
+    <h2 class="cl-tit" id="kqTit"></h2>
+    <p class="cl-kq-cong" id="kqCong"></p>
+    <p class="cl-kq-dap" id="kqDap"></p>
+    <p class="cl-kq-why" id="kqWhy"></p>
+    <button type="button" class="cl-nut cl-nut-to" id="nutTiep">Câu tiếp →</button>
+  </section>
+
+  <!-- Ban do chiem dat -->
+  <section class="cl-man" id="manDat" hidden>
+    <h2 class="cl-tit cl-tit-nho" id="datTit">Chọn ô để chiếm!</h2>
+    <p class="cl-mo" id="datMo"></p>
+    <div class="cl-dat" id="datBan"></div>
+    <p class="cl-loi" id="loiDat" role="alert"></p>
+    <button type="button" class="cl-nut cl-nut-to" id="nutDatXong">Trả lời câu tiếp →</button>
+  </section>
+
+  <!-- Bingo -->
+  <section class="cl-man" id="manBingo" hidden>
+    <div class="cl-hoi-dau"><span id="bgGoi">Chờ cô gọi từ…</span><span id="bgHang" class="cl-gio"></span></div>
+    <p class="cl-mo cl-bg-mo">Nghe cô gọi — chạm vào chữ đó trên bảng của em. Đủ một hàng ngang, dọc hoặc chéo là <b>BINGO!</b></p>
+    <div class="cl-bg" id="bgBang"></div>
+    <p class="cl-loi" id="loiBg" role="alert"></p>
+    <div class="cl-bg-khoa" id="bgKhoa" hidden><b>🔒</b><span>Cô chưa gọi từ này!</span><i id="bgKhoaSo">3</i></div>
+  </section>
+
+  <!-- Ket thuc -->
+  <section class="cl-man" id="manHet" hidden>
+    <div class="cl-cho-hinh" id="hetHinh" aria-hidden="true"></div>
+    <h2 class="cl-tit" id="hetTit"></h2>
+    <p class="cl-mo" id="hetMo"></p>
+    <ol class="cl-bxh" id="hetBxh"></ol>
+    <button type="button" class="cl-nut cl-nut-phu" id="nutLai">Vào phòng khác</button>
+  </section>
+
+  <!-- Bang tro choi chung (hien khi dang choi) -->
+  <footer class="cl-chan" id="chan" hidden>
+    <div class="cl-chan-tren" id="chanTro"></div>
+    <div class="cl-chan-duoi"><span id="chanTen"></span><span class="cl-chan-bao" id="chanBao" role="status" aria-live="polite" hidden></span><b id="chanDiem"></b></div>
+  </footer>
+</main>
+<script src="/js/sao-game.js"></script>
+<script src="/js/cau-dt.js"></script>
+<script src="/js/ca-lop.js"></script>
+</body>
+</html>

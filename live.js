@@ -122,7 +122,7 @@ function tron(n) {
 // nhung moi em chon mot linh vat; moi cau dung linh vat chay len 1 buoc, sau moi p.moc cau (3 hoac 5) dien thoai
 // hien toan canh duong dua. Man chieu ve duong dua trong rung.
 const LINH_VAT = ['tho', 'rua', 'khi', 'cao', 'voi', 'ngua', 'meo', 'cho', 'huou', 'ga', 'vit', 'bo', 'cuu', 'heo', 'sutu', 'ho', 'gautruc', 'khunglong'];
-const tuLam = (p) => p.kieu === 'nhip' || p.kieu === 'dua';
+const tuLam = (p) => p.kieu === 'nhip' || p.kieu === 'dua' || p.kieu === 'vui';
 // Toan canh duong dua cho dien thoai: moi ban mot dong (ten, linh vat, so buoc), em duoc danh dau
 function toanCanh(p, h) {
   const bxh = bangXepHang(p);
@@ -457,6 +457,175 @@ function xetHetVan(p) {
   if (choi.length && choi.every((h) => h.xong)) { p.pha = 'het'; tinPhong(p, '🏁 Tất cả các bạn đã chơi xong!'); }
 }
 
+/* ---- Tro ca lop qua ma QR (kieu 'vui' va 'bingo' — man chieu public/js/lop-calop.js, trang hoc sinh /ca-lop) ----
+   Kieu 'vui' nhu 'nhip' (moi em tu lam bo cau theo nhip rieng, may chu cham), moi cau dung co hieu ung chung cua ca lop:
+   'nien'  Duoi Nien thu: dung = 1 qua phao vao Nien thu (dung lien tu cau thu 3: phao to = 2), sai = Nien thu hoi 1 mau.
+           Mau = so ban × so cau moi em lam kip trong thoi gian × he so muc (de / vua / kho). Het mau truoc khi het gio = ca lop thang.
+   'tranh' Tranh bi an: moi cau dung cua bat ky ban nao mo 1 manh tranh (anh chup that trong /images/tranh-bi-an, ten tep la so
+           nen dien thoai khong doan duoc dap an qua duong dan). Ban nao doan duoc bam "Em doan duoc!", co goi ban do noi to
+           bang tieng Trung roi cham dung / sai tren man chieu. Dap an chi gui xuong dien thoai sau khi tranh da mo.
+   'dat'   Chiem dat theo to: dung = +1 sao (toi da 5); 1 sao chiem o trong, 2 sao gianh o cua to khac; o vua bi chiem co khien
+           8 giay. Het gio, to nhieu o nhat thang.
+   Kieu 'bingo': bo tu gui kem khi tao phong (>= 9 tu; >= 16 tu thi bang 4×4); moi dien thoai mot bang chu Han khac nhau
+   (khong pinyin). Man chieu goi tu (doc / nghia tieng Viet / chu); em cham o — o chua goi thi bi khoa 3 giay;
+   du mot hang ngang / doc / cheo = BINGO, xep hang theo thu tu. */
+const GAME_VUI = { nien: 1, tranh: 1, dat: 1 };
+const MUC_NIEN = { de: 0.35, vua: 0.5, kho: 0.65 };
+const PHUT_VUI = [3, 5, 7, 10];
+const DAT_W = 8, DAT_H = 5, DAT_KHIEN = 8000, DAT_MAX_SAO = 5;
+const TRANH_O = 20; // 5 × 4 manh
+// Kho tranh: tranh-bi-an.json (o goc, KHONG nam trong public — dien thoai khong tai duoc dap an) — anh chup that tu Pixabay,
+// tep public/images/tranh-bi-an/<id>.jpg dat ten bang so. Them tranh: them dong vao json + tep anh cung id.
+let KHO_TRANH = [];
+try { KHO_TRANH = require('./tranh-bi-an.json').filter((x) => x && /^[a-z0-9-]{1,20}$/.test(x.id) && x.zh); } catch (e) { KHO_TRANH = []; }
+function suVui(v, x) {
+  x.id = (v.suId = (v.suId || 0) + 1); x.t = Date.now();
+  v.su.unshift(x);
+  if (v.su.length > 30) v.su.length = 30;
+}
+function tongDungVui(p) { let n = 0; for (const h of p.hs.values()) n += h.dungSo || 0; return n; }
+function tranhMo(p) {
+  const t = p.vui.tranh;
+  if (!t) return 0;
+  return t.xong ? t.o : Math.max(0, Math.min(t.o, tongDungVui(p) - t.moc));
+}
+// Chon tranh moi: uu tien tranh co tu nam trong cac bai co dang on (v.tuTranh), chua dung trong phong nay
+function tranhMoi(p) {
+  const v = p.vui;
+  if (!KHO_TRANH.length) return false;
+  v.daDung = v.daDung || [];
+  const tu = new Set(v.tuTranh || []);
+  let con = KHO_TRANH.filter((x) => v.daDung.indexOf(x.id) < 0);
+  if (!con.length) { v.daDung = []; con = KHO_TRANH.slice(); }
+  const hop = con.filter((x) => tu.has(x.zh));
+  const ds = hop.length ? hop : con;
+  const x = ds[crypto.randomInt(0, ds.length)];
+  v.daDung.push(x.id);
+  v.tranhSeq = (v.tranhSeq || 0) + 1;
+  v.tranh = { id: v.tranhSeq, src: '/images/tranh-bi-an/' + x.id + '.jpg', zh: x.zh, py: x.py || '', vn: x.vn || '', trongBai: hop.length > 0,
+    o: TRANH_O, thuTu: tron(TRANH_O), moc: tongDungVui(p), gio: [], xong: false, ai: '' };
+  return true;
+}
+function demDat(v) {
+  const dem = v.to.map(() => 0);
+  v.o.forEach((x) => { if (x.to >= 0 && x.to < dem.length) dem[x.to]++; });
+  return dem;
+}
+function ketVui(p, ly) {
+  const v = p.vui;
+  if (v.ket) return;
+  if (v.game === 'nien') v.ket = { thang: v.hp <= 0, ly, hp: v.hp, mau: v.mau };
+  else if (v.game === 'dat') {
+    const dem = demDat(v), max = Math.max(...dem);
+    v.ket = { ly, dem, thang: max > 0 ? dem.map((n, i) => (n === max ? i : -1)).filter((i) => i >= 0) : [] };
+  } else v.ket = { ly, soDoan: v.soDoan || 0 };
+  p.pha = 'het';
+  tinPhong(p, v.game === 'nien' ? (v.hp <= 0 ? '🧨 Cả lớp đã đuổi được Niên thú!' : '⏰ Niên thú chạy thoát mất rồi!') : '🏁 Hết giờ!');
+}
+// Het gio / ca lop lam xong het cau -> ket thuc van
+function xetVui(p) {
+  if (p.kieu !== 'vui' || p.pha !== 'choi') return;
+  const v = p.vui;
+  if (v.hetLuc && Date.now() >= v.hetLuc) { ketVui(p, 'gio'); return; }
+  const ds = [...p.hs.values()].filter((h) => v.game !== 'dat' || (h.to != null && h.to >= 0));
+  if (v.game === 'nien' && ds.length && ds.every((h) => h.xong)) ketVui(p, 'xong');
+}
+function batDauVui(p, b) {
+  const v = p.vui, now = Date.now();
+  v.phut = PHUT_VUI.indexOf(Number(b.phut)) >= 0 ? Number(b.phut) : 5;
+  v.batDau = now; v.hetLuc = now + v.phut * 60000; v.su = []; v.ket = null; v.soDoan = 0;
+  if (v.game === 'nien') {
+    v.muc = MUC_NIEN[b.muc] ? b.muc : 'vua';
+    const soHs = Math.max(1, p.hs.size), moiEm = Math.min(p.ds.length, v.phut * 60 / 12);
+    v.mau = Math.max(12, Math.round(soHs * moiEm * MUC_NIEN[v.muc]));
+    v.hp = v.mau;
+  }
+  if (v.game === 'tranh') {
+    // tu: chu Han cac tu vung bai dang on (man chieu gui) — de chon tranh dung tu da hoc
+    v.tuTranh = (Array.isArray(b.tu) ? b.tu : []).slice(0, 400).map((z) => chuoi(z, 8));
+    v.tranh = null; v.daDung = []; tranhMoi(p);
+  }
+  if (v.game === 'dat') {
+    v.o = []; for (let i = 0; i < DAT_W * DAT_H; i++) v.o.push({ to: -1, t: 0 });
+    for (const h of p.hs.values()) { h.sao = 0; h.chiem = 0; }
+  }
+}
+// Cau dung / sai cua mot em -> hieu ung chung cua ca lop; tra ve phan gui kem cho dien thoai
+function vuiTl(p, h, dung) {
+  const v = p.vui;
+  if (v.game === 'nien') {
+    let d = 0;
+    if (dung) { d = h.chuoi >= 3 ? 2 : 1; v.hp = Math.max(0, v.hp - d); suVui(v, { loai: d > 1 ? 'to' : 'no', ten: h.ten, d }); }
+    else { v.hp = Math.min(v.mau, v.hp + 1); suVui(v, { loai: 'hoi', ten: h.ten }); }
+    const kq = { d, hp: v.hp, mau: v.mau };
+    if (v.hp <= 0) ketVui(p, 'het-mau');
+    return kq;
+  }
+  if (v.game === 'tranh') {
+    if (dung && v.tranh && !v.tranh.xong && tranhMo(p) <= v.tranh.o) suVui(v, { loai: 'mo', ten: h.ten });
+    return { mo: tranhMo(p), o: v.tranh ? v.tranh.o : 0 };
+  }
+  if (v.game === 'dat') {
+    if (dung) h.sao = Math.min(DAT_MAX_SAO, (h.sao || 0) + 1);
+    return { sao: h.sao || 0 };
+  }
+  return null;
+}
+function vuiChung(p) {
+  const v = p.vui, now = Date.now();
+  const o = { game: v.game, phut: v.phut || 0, conLai: p.pha === 'choi' && v.hetLuc ? Math.max(0, v.hetLuc - now) : 0, ket: v.ket || null };
+  if (v.game === 'nien') Object.assign(o, { hp: v.hp || 0, mau: v.mau || 0, muc: v.muc || 'vua' });
+  if (v.game === 'dat') Object.assign(o, { w: DAT_W, h: DAT_H, to: v.to, mau: v.mauTo, o: (v.o || []).map((x) => x.to), dem: v.o ? demDat(v) : v.to.map(() => 0),
+    khien: (v.o || []).map((x, i) => (x.to >= 0 && now - x.t < DAT_KHIEN ? i : -1)).filter((i) => i >= 0),
+    tv: v.to.map((_, i) => [...p.hs.values()].filter((h) => h.to === i).length) });
+  return o;
+}
+function vuiGv(p) {
+  const v = p.vui, o = vuiChung(p);
+  o.su = v.su || [];
+  if (v.game === 'tranh') {
+    const t = v.tranh;
+    o.soDoan = v.soDoan || 0;
+    o.tranh = t ? { id: t.id, src: t.src, zh: t.zh, py: t.py, vn: t.vn, trongBai: t.trongBai, o: t.o, mo: tranhMo(p), thuTu: t.thuTu, xong: t.xong, ai: t.ai,
+      gio: t.gio.map((g) => ({ pid: g.pid, ten: g.ten, kq: g.kq })) } : null;
+  }
+  return o;
+}
+function vuiHs(p, h) {
+  const v = p.vui, o = vuiChung(p);
+  if (v.game === 'tranh') {
+    const t = v.tranh;
+    const g = t ? t.gio.find((x) => x.pid === h.pid) : null;
+    o.tranh = t ? { id: t.id, src: t.src, o: t.o, mo: tranhMo(p), thuTu: t.thuTu, xong: t.xong, ai: t.ai,
+      zh: t.xong ? t.zh : '', py: t.xong ? t.py : '', vn: t.xong ? t.vn : '', gio: g ? (g.kq || 'cho') : '', soGio: t.gio.filter((x) => !x.kq).length } : null;
+    o.doan = h.doan || 0;
+  }
+  if (v.game === 'dat') { o.toEm = h.to == null ? -1 : h.to; o.sao = h.sao || 0; o.chiem = h.chiem || 0; }
+  if (v.game === 'nien') o.hit = h.hit || 0;
+  return o;
+}
+// Bingo: mot em con bao nhieu o nua thi BINGO (hang gan du nhat)
+function hangBingo(n) {
+  const L = [];
+  for (let r = 0; r < n; r++) { L.push([...Array(n).keys()].map((c) => r * n + c)); L.push([...Array(n).keys()].map((c) => c * n + r)); }
+  L.push([...Array(n).keys()].map((k) => k * n + k)); L.push([...Array(n).keys()].map((k) => k * n + (n - 1 - k)));
+  return L;
+}
+function ganBingo(p, h) {
+  const n = p.bingo.n, co = new Set(h.cham || []);
+  return Math.max(0, ...hangBingo(n).map((l) => l.filter((o) => co.has(o)).length));
+}
+function sachTuBingo(ds) {
+  const out = [], da = {};
+  (Array.isArray(ds) ? ds : []).slice(0, 60).forEach((x) => {
+    const zh = chuoi(x && x.zh, 8).replace(/[\s<>]/g, '');
+    if (!/[\u3400-\u9fff]/.test(zh) || da[zh] || out.length >= 40) return;
+    da[zh] = 1;
+    out.push({ zh, py: chuoi(x.py, 30).replace(/[<>]/g, ''), vn: chuoi(x.vn, 50).replace(/[<>]/g, '') });
+  });
+  return out;
+}
+
 module.exports = function gan(app, tuy) {
   // tuy.auth: middleware dang nhap cua server.js (gan req.user) — chi dung cho phong hoc sinh tu mo
   const canDangNhap = (tuy && tuy.auth) || ((req, res) => res.status(401).json({ error: 'Chưa đăng nhập.' }));
@@ -464,6 +633,7 @@ module.exports = function gan(app, tuy) {
     const p = phong.get(String(req.params.ma || ''));
     if (!p || !xetHs(p, Date.now())) { res.status(404).json({ error: 'Không tìm thấy phòng. Em kiểm tra lại mã trên bảng nhé.' }); return null; }
     p.cham = Date.now();
+    if (p.kieu === 'vui') xetVui(p);
     return p;
   }
   function laGv(p, req, res) {
@@ -489,7 +659,7 @@ module.exports = function gan(app, tuy) {
     if (!ma) return res.status(503).json({ error: 'Chưa tạo được mã phòng, thử lại nhé.' });
     ds.push(Date.now()); taoTheoIp.set(ip, ds);
     const k0 = (req.body || {}).kieu;
-    const kieu = k0 === 'nhip' || k0 === 'dua' || k0 === 'the' || k0 === 'chuong' || k0 === 'tro' || k0 === 'keo' || k0 === 'onto' ? k0 : 'gv';
+    const kieu = k0 === 'nhip' || k0 === 'dua' || k0 === 'the' || k0 === 'chuong' || k0 === 'tro' || k0 === 'keo' || k0 === 'onto' || k0 === 'vui' || k0 === 'bingo' ? k0 : 'gv';
     const p = { ma, kieu, khoa: token(), tao: Date.now(), cham: Date.now(), pha: 'cho', qid: 0, cau: null, dung: -1, batDau: 0, hs: new Map(), soVao: 0, ds: null };
     if (kieu === 'onto') {
       // game: tro dang choi; to / mau: cac to cua lop (2–6); secs: giay moi cau; nguong: ti le dung de duoc hanh dong
@@ -518,6 +688,22 @@ module.exports = function gan(app, tuy) {
     }
     // Kieu 'the': khoa quet rieng cho dien thoai (nam trong ma QR) — chi quet va bam lat/tiep
     if (kieu === 'the') { p.quet = token(); p.theTl = {}; p.theDs = []; p.lenh = { seq: 0, loai: '' }; p.quetLuc = 0; }
+    if (kieu === 'vui') {
+      // game: nien | tranh | dat; dat: to = 2–4 ten to + mau
+      const b = req.body || {}, game = GAME_VUI[b.game] ? b.game : 'nien';
+      p.vui = { game, su: [], ket: null };
+      if (game === 'dat') {
+        const to = Array.isArray(b.to) ? b.to.map((x) => sachTen(x)).filter(Boolean).slice(0, 4) : [];
+        if (to.length < 2) return res.status(400).json({ error: 'Chiếm đất cần ít nhất 2 tổ.' });
+        p.vui.to = to;
+        p.vui.mauTo = (Array.isArray(b.mau) ? b.mau : []).slice(0, 4).map(sachMau);
+      }
+    }
+    if (kieu === 'bingo') {
+      const tu = sachTuBingo((req.body || {}).tu);
+      if (tu.length < 9) return res.status(400).json({ error: 'Bingo cần ít nhất 9 từ — cô chọn thêm bài nhé.' });
+      p.bingo = { tu, n: tu.length >= 16 && Number((req.body || {}).n) !== 3 ? 4 : 3, goi: [], thang: [] };
+    }
     if (kieu === 'chuong') { p.daBatDau = false; p.ketQua = null; p.tatCaSai = null; p.khoaTl = false; p.dungLuc = 0; p.dong = false; }
     phong.set(ma, p);
     res.json(kieu === 'the' ? { ma, khoa: p.khoa, quet: p.quet } : { ma, khoa: p.khoa });
@@ -682,6 +868,13 @@ module.exports = function gan(app, tuy) {
       for (const h of p.hs.values()) Object.assign(h, { diem: 0, lam: 0, dungSo: 0, loi: 0, giay: 0, xong: false, xongLuc: 0, kq: null, vet: '', bd: 0 });
       return res.json({ ok: true, tong: t.tong, van: t.van });
     }
+    if (p.kieu === 'bingo') {
+      const g = p.bingo;
+      g.goi = []; g.thang = [];
+      for (const h of p.hs.values()) { h.cham = []; h.bingo = 0; h.khoa = 0; h.saiCham = 0; }
+      p.pha = 'choi'; p.batDau = Date.now();
+      return res.json({ ok: true });
+    }
     if (!tuLam(p)) return res.status(400).json({ error: 'Phòng này không phải kiểu tự làm.' });
     if (p.hsChu && p.dong) return res.status(410).json({ error: 'Phòng này đã đóng.' });
     // Cuoc dua: hien toan canh sau moi 3 hoac 5 cau
@@ -706,8 +899,9 @@ module.exports = function gan(app, tuy) {
     NK.moi(p);
     p.pha = 'choi';
     p.batDau = Date.now();
-    for (const h of p.hs.values()) { h.diem = 0; h.chuoi = 0; giaoBo(p, h); }
-    res.json({ ok: true, tong: ds.length });
+    for (const h of p.hs.values()) { h.diem = 0; h.chuoi = 0; h.doan = 0; giaoBo(p, h); }
+    if (p.kieu === 'vui') batDauVui(p, req.body || {});
+    res.json({ ok: true, tong: ds.length, vui: p.kieu === 'vui' ? vuiGv(p) : undefined });
   });
 
   // ---- Rung Chuong Vang: cuu tro / dat tay / dong ho ----
@@ -760,6 +954,7 @@ module.exports = function gan(app, tuy) {
       p.pha = 'het';
       return res.json({ ok: true });
     }
+    if (p.kieu === 'vui' && p.pha === 'choi') ketVui(p, 'gv');
     p.pha = 'het';
     if (p.hsChu) p.hdLuc = Date.now();
     if (p.kieu === 'tro') return res.json({ ok: true, bxh: bxhTro(p), to: dsTo(p) });
@@ -781,6 +976,11 @@ module.exports = function gan(app, tuy) {
 
   app.get('/api/live/:ma/gv', (req, res) => {
     const p = layPhong(req, res); if (!p || !laGv(p, req, res)) return;
+    if (p.kieu === 'bingo') {
+      const g = p.bingo;
+      return res.json({ kieu: 'bingo', pha: p.pha, soHs: p.hs.size, n: g.n, tu: g.tu, goi: g.goi, thang: g.thang,
+        ds: [...p.hs.values()].sort((a, b) => a.vao - b.vao).map((h) => ({ pid: h.pid, ten: h.ten, cham: h.cham.length, gan: ganBingo(p, h), bingo: h.bingo, sai: h.saiCham })) });
+    }
     if (p.kieu === 'the') return res.json({ kieu: 'the', pha: p.pha, qid: p.qid, tl: p.theTl, lenh: p.lenh, quetLuc: p.quetLuc, may: !!p.may, mayLuc: p.mayLuc || 0 });
     if (p.kieu === 'onto') {
       const o = p.onto;
@@ -829,8 +1029,9 @@ module.exports = function gan(app, tuy) {
       const hsPhu = p.hsChu ? { hsChu: true, dong: !!p.dong, dongLy: p.dongLy || '', toiDa: HS_MAX_BAN, han: p.han || 0,
         conLai: p.han && p.pha === 'choi' ? Math.max(0, p.hetLuc - Date.now()) : 0 } : null;
       return res.json(Object.assign({ kieu: p.kieu, pha: p.pha, soHs: p.hs.size, tong: p.ds ? p.ds.length : 0, batDau: p.batDau, moc: p.moc || 0,
-        ds: [...p.hs.values()].sort((a, b) => a.vao - b.vao).map((h) => ({ pid: h.pid, ten: h.ten, lv: h.lv || '' })),
-        soXong: bxh.filter((r) => r.xong).length, bxh, su: p.su || [], tk: p.tk || null, sai: p.sai || null }, hsPhu));
+        ds: [...p.hs.values()].sort((a, b) => a.vao - b.vao).map((h) => ({ pid: h.pid, ten: h.ten, lv: h.lv || '', to: h.to == null ? -1 : h.to })),
+        soXong: bxh.filter((r) => r.xong).length, bxh, su: p.su || [], tk: p.tk || null, sai: p.sai || null,
+        vui: p.kieu === 'vui' ? vuiGv(p) : undefined }, hsPhu));
     }
     res.json({
       pha: p.pha, qid: p.qid, soHs: p.hs.size, daTL,
@@ -895,6 +1096,8 @@ module.exports = function gan(app, tuy) {
   app.post('/api/live/:ma/vao', (req, res) => {
     const p = layPhong(req, res); if (!p) return;
     if (p.kieu === 'the') return res.status(400).json({ error: 'Phòng này dùng thẻ giấy, không vào bằng điện thoại.' });
+    // tro ca lop (Nien thu / Tranh bi an / Chiem dat / Bingo): vao tu /choi thi bao chuyen sang /ca-lop
+    if ((p.kieu === 'vui' || p.kieu === 'bingo') && (req.body || {}).trang !== 'calop') return res.status(400).json({ error: 'Phòng này chơi ở trang /ca-lop.', calop: true });
     // phong tro choi: het van van vao duoc (cho van choi lai), chi khi co dong phong moi thoi
     if (p.pha === 'het' && !((p.kieu === 'tro' || p.kieu === 'onto' || p.hsChu) && !p.dong)) return res.status(410).json({ error: 'Phòng này đã kết thúc.' });
     let ten = sachTen((req.body || {}).ten);
@@ -920,6 +1123,8 @@ module.exports = function gan(app, tuy) {
     if (p.kieu === 'chuong') Object.assign(h, { con: !p.daBatDau, muon: !!p.daBatDau, roiCau: 0, roiLuc: 0, vang: false, cuuSeq: 0, cuuSo: 0, kq: null });
     if (p.kieu === 'tro') Object.assign(h, { lam: 0, dungSo: 0, loi: 0, giay: 0, xong: false, xongLuc: 0, to: p.tro.to.length ? null : -1 });
     if (p.kieu === 'keo') h.to = null;
+    if (p.kieu === 'vui' && p.vui.game === 'dat') { h.to = null; h.sao = 0; h.chiem = 0; }
+    if (p.kieu === 'bingo') { const b = p.bingo; h.bang = tron(b.tu.length).slice(0, b.n * b.n); h.cham = []; h.bingo = 0; h.khoa = 0; h.saiCham = 0; }
     if (p.kieu === 'onto') { h.to = null; h.dungSo = 0; }
     p.hs.set(h.pid, h);
     res.json({ pid: h.pid, tok: h.tok, ten: h.ten });
@@ -933,6 +1138,7 @@ module.exports = function gan(app, tuy) {
       if (p.pha !== 'choi') return res.status(409).json({ error: 'Cô chưa bắt đầu hoặc đã kết thúc.' });
       if (h.xong) return res.json({ xong: true, diem: h.diem });
       if (Number(b.i) !== h.i) return res.status(409).json({ error: 'Câu này em làm rồi.', lech: true });
+      if (p.kieu === 'vui' && p.vui.game === 'dat' && (h.to == null || h.to < 0)) return res.status(409).json({ error: 'Em chọn tổ trước nhé.', chonTo: true });
       const c = p.ds[h.thuTu[h.i]];
       const kq = CauHoi.cham(c, b);
       if (!kq.hopLe) return res.status(400).json({ error: 'Đáp án không hợp lệ.' });
@@ -956,13 +1162,16 @@ module.exports = function gan(app, tuy) {
       if (vn.dauBang) tinPhong(p, '👑 ' + h.ten + ' lên dẫn đầu!');
       else if (vn.vuot.length && vn.hang <= 5) tinPhong(p, '🔥 ' + h.ten + ' vượt ' + vn.vuot.slice(0, 2).join(', ') + (vn.vuot.length > 2 ? ' và ' + (vn.vuot.length - 2) + ' bạn' : ''));
       else if (dung && h.chuoi >= 5 && h.chuoi % 5 === 0) tinPhong(p, '⚡ ' + h.ten + ' đúng liền ' + h.chuoi + ' câu');
-      if (h.xong) tinPhong(p, '🏁 ' + h.ten + ' về đích — hạng ' + vn.hang);
+      if (h.xong && p.kieu !== 'vui') tinPhong(p, '🏁 ' + h.ten + ' về đích — hạng ' + vn.hang);
+      const vuiKq = p.kieu === 'vui' ? vuiTl(p, h, dung) : undefined;
+      if (p.kieu === 'vui') xetVui(p);
       return res.json({
         dung, dap: CauHoi.dapAn(c), cong, why: c.why, diem: h.diem, chuoi: h.chuoi, xong: h.xong,
         hangCu: vn.hangCu, vuot: vn.vuot.slice(0, 3), dauBang: vn.dauBang,
         moc: dung && h.dungSo % 3 === 0, vt: viTri(p, h),
         // cuoc dua: sau moi p.moc cau (va khi ve dich) hien toan canh duong dua
         dua: p.kieu === 'dua' && (h.xong || h.i % (p.moc || 3) === 0) ? toanCanh(p, h) : undefined,
+        vui: vuiKq, het: p.pha === 'het' || undefined,
       });
     }
     if (p.pha !== 'hoi' || Number(b.qid) !== p.qid) return res.status(409).json({ error: 'Câu này đã đóng rồi.' });
@@ -1174,9 +1383,114 @@ module.exports = function gan(app, tuy) {
     res.json({ ok: true, hang: hangTro(p, h), soHs: p.hs.size, diem: h.diem, xong: h.xong });
   });
 
+  // ---- tro ca lop: lenh cua man chieu ----
+  app.post('/api/live/:ma/vui', (req, res) => {
+    const p = layPhong(req, res); if (!p || !laGv(p, req, res)) return;
+    const b = req.body || {};
+    if (p.kieu === 'bingo') {
+      if (b.lenh !== 'goi') return res.status(400).json({ error: 'Lệnh không hợp lệ.' });
+      if (p.pha !== 'choi') return res.status(409).json({ error: 'Cô bấm Bắt đầu trước nhé.' });
+      const g = p.bingo, con = [...g.tu.keys()].filter((i) => g.goi.indexOf(i) < 0);
+      if (!con.length) return res.status(409).json({ error: 'Đã gọi hết các từ rồi.' });
+      // uu tien tu co tren nhieu bang chua cham (van khong qua de doan)
+      const i = con[crypto.randomInt(0, con.length)];
+      g.goi.push(i);
+      return res.json({ ok: true, i, so: g.goi.length, tu: g.tu[i] });
+    }
+    if (p.kieu !== 'vui' || p.vui.game !== 'tranh') return res.status(400).json({ error: 'Phòng này không có lệnh đó.' });
+    const v = p.vui, t = v.tranh;
+    if (b.lenh === 'tranh-moi') {
+      if (p.pha !== 'choi') return res.status(409).json({ error: 'Cô bấm Bắt đầu trước nhé.' });
+      if (!tranhMoi(p)) return res.status(503).json({ error: 'Chưa có kho tranh.' });
+      return res.json({ ok: true, vui: vuiGv(p) });
+    }
+    if (!t) return res.status(409).json({ error: 'Chưa có tranh.' });
+    if (b.lenh === 'tranh-lo') { t.xong = true; return res.json({ ok: true, vui: vuiGv(p) }); }
+    if (b.lenh === 'tranh-cham') {
+      const g = t.gio.find((x) => x.pid === String(b.pid || ''));
+      if (!g || g.kq || t.xong) return res.status(409).json({ error: 'Lượt đoán này đã chấm rồi.' });
+      g.kq = b.dung ? 'dung' : 'sai';
+      if (b.dung) {
+        t.xong = true; t.ai = g.ten; v.soDoan = (v.soDoan || 0) + 1;
+        const h = p.hs.get(g.pid);
+        if (h) { h.diem += 1000; h.doan = (h.doan || 0) + 1; }
+        suVui(v, { loai: 'doan', ten: g.ten });
+        tinPhong(p, '🎉 ' + g.ten + ' đoán đúng tranh: ' + t.zh);
+      }
+      return res.json({ ok: true, vui: vuiGv(p) });
+    }
+    res.status(400).json({ error: 'Lệnh không hợp lệ.' });
+  });
+  // ---- tro ca lop: lenh cua dien thoai { pid, tok, lenh: 'to' | 'chiem' | 'gio' | 'cham' } ----
+  app.post('/api/live/:ma/vui-hs', (req, res) => {
+    const p = layPhong(req, res); if (!p) return;
+    const b = req.body || {};
+    const h = layHs(p, b, res); if (!h) return;
+    const now = Date.now();
+    if (p.kieu === 'bingo') {
+      if (b.lenh !== 'cham') return res.status(400).json({ error: 'Lệnh không hợp lệ.' });
+      if (p.pha !== 'choi') return res.status(409).json({ error: 'Cô chưa bắt đầu hoặc đã kết thúc.' });
+      const g = p.bingo, o = Number(b.o);
+      if (!Number.isInteger(o) || o < 0 || o >= h.bang.length) return res.status(400).json({ error: 'Ô không hợp lệ.' });
+      if (h.cham.indexOf(o) >= 0) return res.json({ ok: true, cham: h.cham, bingo: h.bingo });
+      if (now < h.khoa) return res.status(429).json({ error: 'Đang bị khoá — đợi chút nhé!', khoa: h.khoa - now });
+      if (g.goi.indexOf(h.bang[o]) < 0) {
+        h.khoa = now + 3000; h.saiCham++;
+        return res.status(409).json({ error: 'Cô chưa gọi từ này! Khoá 3 giây.', khoa: 3000 });
+      }
+      h.cham.push(o);
+      if (!h.bingo && ganBingo(p, h) >= g.n) {
+        g.thang.push({ pid: h.pid, ten: h.ten, so: g.goi.length });
+        h.bingo = g.thang.length;
+        tinPhong(p, '🎉 ' + h.ten + ' BINGO! (hạng ' + h.bingo + ')');
+      }
+      return res.json({ ok: true, cham: h.cham, bingo: h.bingo });
+    }
+    if (p.kieu !== 'vui') return res.status(400).json({ error: 'Phòng này không có lệnh đó.' });
+    const v = p.vui;
+    if (v.game === 'dat' && b.lenh === 'to') {
+      const to = Number(b.to);
+      if (!Number.isInteger(to) || to < 0 || to >= v.to.length) return res.status(400).json({ error: 'Tổ không hợp lệ.' });
+      if (p.pha === 'choi' && h.to != null && h.to >= 0 && h.to !== to) return res.status(409).json({ error: 'Đang chơi thì không đổi tổ được.' });
+      h.to = to;
+      return res.json({ ok: true, to });
+    }
+    if (p.pha !== 'choi') return res.status(409).json({ error: 'Cô chưa bắt đầu hoặc đã kết thúc.' });
+    if (v.game === 'dat' && b.lenh === 'chiem') {
+      const i = Number(b.o);
+      if (h.to == null || h.to < 0) return res.status(409).json({ error: 'Em chọn tổ trước nhé.', chonTo: true });
+      if (!Number.isInteger(i) || i < 0 || i >= v.o.length) return res.status(400).json({ error: 'Ô không hợp lệ.' });
+      const x = v.o[i];
+      if (x.to === h.to) return res.status(409).json({ error: 'Ô này của tổ em rồi!' });
+      if (x.to >= 0 && now - x.t < DAT_KHIEN) return res.status(409).json({ error: 'Ô này đang có khiên 🛡️ — chờ vài giây hoặc chọn ô khác.' });
+      const gia = x.to >= 0 ? 2 : 1;
+      if ((h.sao || 0) < gia) return res.status(409).json({ error: gia === 2 ? 'Giành ô của tổ khác cần 2 ⭐.' : 'Em cần 1 ⭐ — trả lời đúng một câu nhé.' });
+      const cu = x.to;
+      h.sao -= gia; h.chiem = (h.chiem || 0) + 1;
+      x.to = h.to; x.t = now;
+      suVui(v, { loai: cu >= 0 ? 'gianh' : 'chiem', ten: h.ten, to: h.to, cu, o: i });
+      if (cu >= 0) tinPhong(p, '⚔️ ' + h.ten + ' (' + v.to[h.to] + ') giành 1 ô của ' + v.to[cu]);
+      return res.json({ ok: true, sao: h.sao, vui: vuiHs(p, h) });
+    }
+    if (v.game === 'tranh' && b.lenh === 'gio') {
+      const t = v.tranh;
+      if (!t || t.xong) return res.status(409).json({ error: 'Tranh này đã có lời giải rồi.' });
+      if (t.gio.find((x) => x.pid === h.pid)) return res.json({ ok: true, da: true });
+      if (t.gio.length >= 40) return res.status(409).json({ error: 'Nhiều bạn giơ tay quá — chờ cô gọi nhé.' });
+      t.gio.push({ pid: h.pid, ten: h.ten, t: now, kq: '' });
+      return res.json({ ok: true });
+    }
+    res.status(400).json({ error: 'Lệnh không hợp lệ.' });
+  });
+
   app.get('/api/live/:ma/hs', (req, res) => {
     const p = layPhong(req, res); if (!p) return;
     const h = layHs(p, req.query, res); if (!h) return;
+    if (p.kieu === 'bingo') {
+      const g = p.bingo;
+      return res.json({ kieu: 'bingo', pha: p.pha, ten: h.ten, n: g.n, bang: h.bang.map((i) => g.tu[i].zh), cham: h.cham, goiSo: g.goi.length,
+        bingo: h.bingo, khoa: Math.max(0, h.khoa - Date.now()), soHs: p.hs.size, thang: g.thang.slice(0, 5).map((x) => x.ten) });
+    }
     if (p.kieu === 'tro') {
       const out = { kieu: 'tro', tro: p.tro.game, pha: p.pha, ten: h.ten, diem: h.diem || 0, soHs: p.hs.size, tong: p.tro.tong,
         lam: h.lam || 0, dungSo: h.dungSo || 0, xong: !!h.xong, batDau: p.batDau, van: p.tro.van, dong: !!p.dong };
@@ -1192,6 +1506,7 @@ module.exports = function gan(app, tuy) {
     if (tuLam(p)) {
       const out = { kieu: p.kieu, pha: p.pha, ten: h.ten, diem: h.diem, soHs: p.hs.size, tong: p.ds ? p.ds.length : 0, i: h.i || 0, dungSo: h.dungSo || 0, xong: !!h.xong, lv: h.lv || '', moc: p.moc || 0 };
       if (p.kieu === 'dua' && (h.xong || p.pha === 'het' || req.query.canh)) out.dua = toanCanh(p, h);
+      if (p.kieu === 'vui') out.vui = vuiHs(p, h);
       if (p.pha === 'choi' && !h.xong && p.ds) {
         if (h.tgI !== h.i) { h.tgI = h.i; h.tg = Date.now(); } // bat dau tinh gio tu luc em nhin thay cau
         out.cau = CauHoi.choHs(p.ds[h.thuTu[h.i]]);

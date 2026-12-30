@@ -1,0 +1,667 @@
+[
+ {
+  "id": "t01",
+  "zh": "咖啡",
+  "py": "kāfēi",
+  "vn": "cà phê",
+  "cap": [
+   "hsk2",
+   "hsk2v3"
+  ],
+  "nguon": "https://pixabay.com/photos/coffee-coffee-cup-cup-drink-beans-2714970/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t02",
+  "zh": "水果",
+  "py": "shuǐguǒ",
+  "vn": "trái cây, hoa quả",
+  "cap": [
+   "hsk1",
+   "hsk1v3"
+  ],
+  "nguon": "https://pixabay.com/photos/breakfast-fruit-food-healthy-4234047/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t03",
+  "zh": "面条",
+  "py": "miàntiáo",
+  "vn": "mì, mì sợi",
+  "cap": [
+   "hsk2"
+  ],
+  "nguon": "https://pixabay.com/photos/rice-noodles-vietnam-food-delicious-855077/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t04",
+  "zh": "笔",
+  "py": "bǐ",
+  "vn": "bút, cây viết",
+  "cap": [
+   "hsk2v3"
+  ],
+  "nguon": "https://pixabay.com/photos/fountain-pen-filler-ink-write-1393979/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t05",
+  "zh": "饭馆",
+  "py": "fànguǎn",
+  "vn": "nhà hàng, quán ăn",
+  "cap": [
+   "hsk2v3"
+  ],
+  "nguon": "https://pixabay.com/photos/brick-wall-chairs-furniture-1834784/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t06",
+  "zh": "狗",
+  "py": "gǒu",
+  "vn": "con chó",
+  "cap": [
+   "hsk1",
+   "hsk1v3"
+  ],
+  "nguon": "https://pixabay.com/photos/dog-puppy-pet-black-dog-animal-423398/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t07",
+  "zh": "飞机",
+  "py": "fēijī",
+  "vn": "máy bay",
+  "cap": [
+   "hsk1",
+   "hsk1v3",
+   "hsk2v3"
+  ],
+  "nguon": "https://pixabay.com/photos/flyer-flying-aircraft-sky-5430378/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t08",
+  "zh": "衣服",
+  "py": "yīfu",
+  "vn": "quần áo",
+  "cap": [
+   "hsk1",
+   "hsk1v3"
+  ],
+  "nguon": "https://pixabay.com/photos/hanger-cloths-jacket-coat-outer-4570806/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t09",
+  "zh": "雪",
+  "py": "xuě",
+  "vn": "tuyết",
+  "cap": [
+   "hsk2",
+   "hsk1v3"
+  ],
+  "nguon": "https://pixabay.com/photos/trees-winter-snow-white-cold-4830285/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t10",
+  "zh": "书",
+  "py": "shū",
+  "vn": "sách",
+  "cap": [
+   "hsk1",
+   "hsk1v3"
+  ],
+  "nguon": "https://pixabay.com/photos/books-read-knowledge-literature-4305459/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t11",
+  "zh": "米饭",
+  "py": "mǐfàn",
+  "vn": "cơm",
+  "cap": [
+   "hsk1",
+   "hsk1v3"
+  ],
+  "nguon": "https://pixabay.com/photos/rice-bowl-white-rice-side-dish-10370578/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t12",
+  "zh": "火车",
+  "py": "huǒchē",
+  "vn": "tàu, tàu hoả, xe lửa",
+  "cap": [
+   "hsk1v3"
+  ],
+  "nguon": "https://pixabay.com/photos/train-railway-snow-winter-railroad-62849/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t13",
+  "zh": "面包",
+  "py": "miànbāo",
+  "vn": "bánh mì",
+  "cap": [
+   "hsk1v3"
+  ],
+  "nguon": "https://pixabay.com/photos/bread-loaf-white-bread-baked-food-4642686/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t14",
+  "zh": "牛奶",
+  "py": "niúnǎi",
+  "vn": "sữa (bò)",
+  "cap": [
+   "hsk2",
+   "hsk1v3"
+  ],
+  "nguon": "https://pixabay.com/photos/milk-glass-fresh-healthy-drink-518067/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t15",
+  "zh": "钱",
+  "py": "qián",
+  "vn": "tiền",
+  "cap": [
+   "hsk2",
+   "hsk1",
+   "hsk1v3"
+  ],
+  "nguon": "https://pixabay.com/photos/money-china-rmb-yuan-asian-938269/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t16",
+  "zh": "水",
+  "py": "shuǐ",
+  "vn": "nước",
+  "cap": [
+   "hsk1",
+   "hsk1v3"
+  ],
+  "nguon": "https://pixabay.com/photos/bottle-mineral-water-glass-pour-2032980/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t17",
+  "zh": "电视",
+  "py": "diànshì",
+  "vn": "tivi",
+  "cap": [
+   "hsk1",
+   "hsk1v3"
+  ],
+  "nguon": "https://pixabay.com/photos/tv-television-vintage-oldschool-2619649/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t18",
+  "zh": "床",
+  "py": "chuáng",
+  "vn": "giường",
+  "cap": [
+   "hsk2v3"
+  ],
+  "nguon": "https://pixabay.com/photos/bed-bedroom-blanket-books-cover-1846251/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t19",
+  "zh": "商店",
+  "py": "shāngdiàn",
+  "vn": "cửa hàng, tiệm",
+  "cap": [
+   "hsk1",
+   "hsk1v3"
+  ],
+  "nguon": "https://pixabay.com/photos/shop-city-night-neon-advertising-4806610/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t20",
+  "zh": "饺子",
+  "py": "jiǎozi",
+  "vn": "sủi cảo, bánh chẻo",
+  "cap": [
+   "hsk1v3"
+  ],
+  "nguon": "https://pixabay.com/photos/dumpling-chinese-dumplings-chinas-7645692/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t21",
+  "zh": "鸡蛋",
+  "py": "jīdàn",
+  "vn": "trứng gà",
+  "cap": [
+   "hsk2",
+   "hsk1v3"
+  ],
+  "nguon": "https://pixabay.com/photos/eggs-chicken-eggs-raw-eggs-1510449/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t22",
+  "zh": "本子",
+  "py": "běnzi",
+  "vn": "vở, tập ghi chép",
+  "cap": [
+   "hsk2v3"
+  ],
+  "nguon": "https://pixabay.com/photos/notepad-table-decoration-notes-3297994/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t23",
+  "zh": "超市",
+  "py": "chāoshì",
+  "vn": "siêu thị",
+  "cap": [
+   "hsk1v3"
+  ],
+  "nguon": "https://pixabay.com/photos/supermarket-stalls-coolers-market-949913/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t24",
+  "zh": "电脑",
+  "py": "diànnǎo",
+  "vn": "máy vi tính",
+  "cap": [
+   "hsk1",
+   "hsk1v3"
+  ],
+  "nguon": "https://pixabay.com/photos/office-notes-notepad-entrepreneur-620817/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t25",
+  "zh": "羊肉",
+  "py": "yángròu",
+  "vn": "thịt dê, thịt cừu",
+  "cap": [
+   "hsk2"
+  ],
+  "nguon": "https://pixabay.com/photos/lamb-pike-grilling-meal-hearty-1426798/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t26",
+  "zh": "椅子",
+  "py": "yǐzi",
+  "vn": "cái ghế",
+  "cap": [
+   "hsk2",
+   "hsk1",
+   "hsk1v3"
+  ],
+  "nguon": "https://pixabay.com/photos/chair-cottage-country-style-1840526/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t27",
+  "zh": "下雨",
+  "py": "xià yǔ",
+  "vn": "đổ mưa, có mưa",
+  "cap": [
+   "hsk1",
+   "hsk1v3"
+  ],
+  "nguon": "https://pixabay.com/photos/rain-raindrop-glass-pane-sunset-6878830/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t28",
+  "zh": "篮球",
+  "py": "lánqiú",
+  "vn": "bóng rổ",
+  "cap": [
+   "hsk2v3"
+  ],
+  "nguon": "https://pixabay.com/photos/basketball-basket-heaven-1263000/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t29",
+  "zh": "桌子",
+  "py": "zhuōzi",
+  "vn": "cái bàn",
+  "cap": [
+   "hsk1",
+   "hsk1v3"
+  ],
+  "nguon": "https://pixabay.com/photos/furniture-table-chairs-1840463/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t30",
+  "zh": "出租车",
+  "py": "chūzūchē",
+  "vn": "xe taxi",
+  "cap": [
+   "hsk1",
+   "hsk1v3"
+  ],
+  "nguon": "https://pixabay.com/photos/taxi-city-transport-urban-road-7856666/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t31",
+  "zh": "医院",
+  "py": "yīyuàn",
+  "vn": "bệnh viện",
+  "cap": [
+   "hsk1",
+   "hsk1v3"
+  ],
+  "nguon": "https://pixabay.com/photos/building-hospital-white-modern-2654823/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t32",
+  "zh": "杯子",
+  "py": "bēizi",
+  "vn": "cốc, ly, tách",
+  "cap": [
+   "hsk1",
+   "hsk1v3"
+  ],
+  "nguon": "https://pixabay.com/photos/mugs-cups-empty-coffee-mugs-459324/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t33",
+  "zh": "鸟",
+  "py": "niǎo",
+  "vn": "con chim",
+  "cap": [
+   "hsk2v3"
+  ],
+  "nguon": "https://pixabay.com/photos/bird-marsh-tit-frost-branch-7756768/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t34",
+  "zh": "猫",
+  "py": "māo",
+  "vn": "con mèo",
+  "cap": [
+   "hsk1",
+   "hsk1v3"
+  ],
+  "nguon": "https://pixabay.com/photos/cat-pet-feline-animal-fur-3591348/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t35",
+  "zh": "西瓜",
+  "py": "xīguā",
+  "vn": "dưa hấu",
+  "cap": [
+   "hsk2"
+  ],
+  "nguon": "https://pixabay.com/photos/watermelon-sweet-juicy-fruit-melon-1969949/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t36",
+  "zh": "书包",
+  "py": "shūbāo",
+  "vn": "cặp sách",
+  "cap": [
+   "hsk2v3"
+  ],
+  "nguon": "https://pixabay.com/photos/school-supplies-stationery-backpack-5541102/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t37",
+  "zh": "蛋糕",
+  "py": "dàngāo",
+  "vn": "bánh kem, bánh ga tô",
+  "cap": [
+   "hsk2v3"
+  ],
+  "nguon": "https://pixabay.com/photos/birthday-cake-candles-birthday-cake-1835443/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t38",
+  "zh": "足球",
+  "py": "zúqiú",
+  "vn": "quả bóng đá, môn bóng đá",
+  "cap": [
+   "hsk2",
+   "hsk2v3"
+  ],
+  "nguon": "https://pixabay.com/photos/football-grass-ball-green-grass-2778583/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t39",
+  "zh": "手表",
+  "py": "shǒubiǎo",
+  "vn": "đồng hồ đeo tay",
+  "cap": [
+   "hsk2",
+   "hsk2v3"
+  ],
+  "nguon": "https://pixabay.com/photos/clock-time-watch-hours-minutes-1461689/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t40",
+  "zh": "花",
+  "py": "huā",
+  "vn": "hoa",
+  "cap": [
+   "hsk2v3"
+  ],
+  "nguon": "https://pixabay.com/photos/roses-pink-roses-flowers-1463562/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t41",
+  "zh": "铅笔",
+  "py": "qiānbǐ",
+  "vn": "bút chì",
+  "cap": [
+   "hsk2"
+  ],
+  "nguon": "https://pixabay.com/photos/pencils-writing-stationery-1486278/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t42",
+  "zh": "药",
+  "py": "yào",
+  "vn": "thuốc",
+  "cap": [
+   "hsk2",
+   "hsk1v3",
+   "hsk2v3"
+  ],
+  "nguon": "https://pixabay.com/photos/medications-tablets-medicine-cure-257336/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t43",
+  "zh": "自行车",
+  "py": "zìxíngchē",
+  "vn": "xe đạp",
+  "cap": [
+   "hsk2"
+  ],
+  "nguon": "https://pixabay.com/photos/bikes-bicycles-parked-bikes-red-7859039/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t44",
+  "zh": "报纸",
+  "py": "bàozhǐ",
+  "vn": "báo, tờ báo",
+  "cap": [
+   "hsk2"
+  ],
+  "nguon": "https://pixabay.com/photos/newspapers-pile-of-newspapers-press-3488861/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t45",
+  "zh": "电话",
+  "py": "diànhuà",
+  "vn": "điện thoại (máy cố định)",
+  "cap": [
+   "hsk1v3"
+  ],
+  "nguon": "https://pixabay.com/photos/telephone-vintage-monochrome-phone-3594206/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t46",
+  "zh": "鱼",
+  "py": "yú",
+  "vn": "cá",
+  "cap": [
+   "hsk2",
+   "hsk2v3"
+  ],
+  "nguon": "https://pixabay.com/photos/veil-tail-fish-goldfish-swim-11455/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t47",
+  "zh": "苹果",
+  "py": "píngguǒ",
+  "vn": "quả táo",
+  "cap": [
+   "hsk1",
+   "hsk1v3"
+  ],
+  "nguon": "https://pixabay.com/photos/apple-water-droplets-fruit-moist-1122537/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t48",
+  "zh": "机场",
+  "py": "jīchǎng",
+  "vn": "sân bay",
+  "cap": [
+   "hsk2",
+   "hsk1v3",
+   "hsk2v3"
+  ],
+  "nguon": "https://pixabay.com/photos/airport-terminal-man-travel-1822133/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t49",
+  "zh": "茶",
+  "py": "chá",
+  "vn": "trà",
+  "cap": [
+   "hsk1",
+   "hsk1v3"
+  ],
+  "nguon": "https://pixabay.com/photos/kettle-glass-teacup-teapot-tea-set-1364454/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t50",
+  "zh": "公共汽车",
+  "py": "gōnggòngqìchē",
+  "vn": "xe buýt",
+  "cap": [
+   "hsk2"
+  ],
+  "nguon": "https://pixabay.com/photos/bus-coach-bridge-tourists-tourism-8016675/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t51",
+  "zh": "手机",
+  "py": "shǒujī",
+  "vn": "điện thoại di động",
+  "cap": [
+   "hsk2",
+   "hsk1v3"
+  ],
+  "nguon": "https://pixabay.com/photos/phone-iphone-mobile-green-8594571/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t52",
+  "zh": "车站",
+  "py": "chēzhàn",
+  "vn": "bến xe",
+  "cap": [
+   "hsk2v3"
+  ],
+  "nguon": "https://pixabay.com/photos/station-train-railroad-rail-city-7767132/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t53",
+  "zh": "裤子",
+  "py": "kùzi",
+  "vn": "quần",
+  "cap": [
+   "hsk2v3"
+  ],
+  "nguon": "https://pixabay.com/photos/jeans-pants-clothes-3666971/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t54",
+  "zh": "礼物",
+  "py": "lǐwù",
+  "vn": "quà, quà tặng",
+  "cap": [
+   "hsk2v3"
+  ],
+  "nguon": "https://pixabay.com/photos/gift-present-wood-package-gift-box-1420830/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t55",
+  "zh": "门",
+  "py": "mén",
+  "vn": "cửa",
+  "cap": [
+   "hsk2",
+   "hsk2v3"
+  ],
+  "nguon": "https://pixabay.com/photos/door-entry-bench-drink-wall-7990937/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t56",
+  "zh": "学校",
+  "py": "xuéxiào",
+  "vn": "trường học",
+  "cap": [
+   "hsk1",
+   "hsk1v3"
+  ],
+  "nguon": "https://pixabay.com/photos/old-school-historic-school-4784357/",
+  "giayPhep": "Pixabay Content License"
+ },
+ {
+  "id": "t57",
+  "zh": "菜",
+  "py": "cài",
+  "vn": "món ăn, rau, thức ăn",
+  "cap": [
+   "hsk1",
+   "hsk1v3"
+  ],
+  "nguon": "https://pixabay.com/photos/paprika-green-red-vegetables-65270/",
+  "giayPhep": "Pixabay Content License"
+ }
+]

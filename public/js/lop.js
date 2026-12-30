@@ -3498,6 +3498,12 @@
     // choi tren bang nhu cu, hoac mo phong QR — moi em choi tren dien thoai, man chieu hien bang xep hang theo to (lop-tro.js)
     if ((game === 'bay' || game === 'doantau') && window.LopTro) { moTroQr(game); return; }
     // Cuoc dua ki thu: bo cau lay tu ngan hang Kiem tra bai cu (khong co cau dich)
+    if ((game === 'nien' || game === 'tranh' || game === 'dat' || game === 'bingodt') && window.LopCaLop) {
+      // Choi ca lop qua QR (lop-calop.js): cau lay tu ngan hang Kiem tra bai cu nhu Cuoc dua; Bingo lay tu vung cac bai dang chon
+      window.LopCaLop.mo({ game: game === 'bingodt' ? 'bingo' : game, layCau: cauDienThoai, toiDa: soCauDtToiDa, nhan: pickedLabel(),
+        layTu: function () { return loadPickedVocab().then(function (v) { return (v || []).map(function (x) { return { zh: x.zh, py: x.py || '', vn: x.vn || '' }; }); }); } });
+      return;
+    }
     if (game === 'dua' && window.LopDua) { window.LopDua.mo({ layCau: cauDienThoai, toiDa: soCauDtToiDa, nhan: pickedLabel() }); return; }
     if (game === 'doikhang' && window.LopDoiKhang) {
       // cau lay tu ngan hang Kiem tra bai cu (khong co cau dich): trac nghiem, xep cau keo tha, noi tu
@@ -3830,7 +3836,7 @@
     { ten: '🤸 Vận động trước webcam', g: ['nghieng', 'chem', 'theduc', 'ngoisao', 'dam'] },
     { ten: '🏆 Đấu tổ kịch tính', g: ['tug', 'train', 'mine', 'ghep', 'luot'] },
     { ten: '🧸 Ôn bài theo tổ — gắp thú, xây lâu đài, vượt hồ băng', g: ['gapthu', 'laudai', 'duongbang'] },
-    { ten: '📱 Học sinh dùng điện thoại', g: ['dua', 'nhip', 'doikhang'] },
+    { ten: '📱 Học sinh dùng điện thoại', g: ['dua', 'nien', 'tranh', 'dat', 'bingodt', 'nhip', 'doikhang'] },
     { ten: '📚 Ôn từ vựng', g: ['docnhip', 'bingo', 'ochu', 'guess', 'tiles', 'hanzi', 'chain'] },
     { ten: '🧩 Câu & ngữ pháp', g: ['errfix', 'sort', 'bay', 'doantau', 'trans'] },
     { ten: '🎤 Nói – viết', g: ['taboo', 'role', 'write'] }
@@ -3863,7 +3869,7 @@
     docnhip: ['3–5′', 'cả lớp đọc to', 'theo nhạc'], bingo: ['5–7′', 'cá nhân'], guess: ['3–5′', 'theo tổ'], tiles: ['5′', 'theo tổ'], hanzi: ['5′', 'theo tổ'], chain: ['3–5′', 'theo tổ'],
     errfix: ['5′', 'đại diện'], sort: ['5–7′', 'vận động'], trans: ['5′', 'đại diện'],
     taboo: ['5′', 'nói'], role: ['5–7′', 'đóng vai'], write: ['5′', 'lên bảng'],
-    nhip: ['5–10′', 'quét mã QR', 'tự làm'], tug: ['5′', '2 tổ đấu', 'bảng hoặc mã QR'], train: ['5–7′', 'các tổ đua'], mine: ['5–7′', 'theo lượt'],
+    nhip: ['5–10′', 'quét mã QR', 'tự làm'], nien: ['3–10′', 'quét mã QR', 'cả lớp chung sức'], tranh: ['5–10′', 'quét mã QR', 'ảnh thật', 'nói to đáp án'], dat: ['5–10′', 'quét mã QR', '2–4 tổ'], bingodt: ['5–10′', 'quét mã QR', 'nghe – chạm chữ'], tug: ['5′', '2 tổ đấu', 'bảng hoặc mã QR'], train: ['5–7′', 'các tổ đua'], mine: ['5–7′', 'theo lượt'],
     gapthu: ['10–15′', '2–6 tổ', 'trên bảng'], laudai: ['10–15′', '2–6 tổ', 'câu khó mảnh lớn'], duongbang: ['10′', '2–6 tổ', 'ô băng bí mật'],
     tuanloc: ['🎄 Noel', '10–15′', '2–4 tổ', 'bảng hoặc mã QR'],
     nemtuyet: ['❄️ mùa đông', '10–15′', '2–6 tổ', 'bảng hoặc mã QR'],

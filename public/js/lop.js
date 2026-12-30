@@ -565,6 +565,30 @@
      Moi trang bai hoc co file /js/<bai>-data.js khai bao bien toan cuc vocabData.
      Nap trong iframe an de cac bai khong ghi de len nhau.                        */
   var vocabCache = {};
+  // Tu nao thuoc bai khoa may: so bai khoa = so doan hoi thoai / bai doc (dialogData) cua bai.
+  // Bai co nhan lesson khop dung so bai khoa (HSK 3.0, HSK3, phan lon HSK1/2/4 cu) -> tin nhan (theo bang tu moi cua sach).
+  // Bai nhan sai / thieu (YCT, vai bai HSK1, HSK2, HSK4 cu, HSK5 bai 2 doan) -> bai khoa dau tien co tu do
+  // (che tu dai hon chua no, vd 高 trong 高兴); khong tim thay -> coi nhu bai khoa cuoi (chi hoi khi chon ca bai).
+  function baiKhoaTu(raw, dlg) {
+    var so = (dlg || []).length;
+    if (so < 2) return { so: 0, tu: [] };
+    var nhan = raw.map(function (v) { return (v && +v.lesson) || 0; });
+    if (Math.max.apply(null, nhan.concat([0])) === so && nhan.every(function (x) { return x >= 1; })) return { so: so, tu: nhan };
+    // ten nhan vat thuong chi nam o tieu de doan (scene: 孙月和王静聊…) — lay ca chu Han trong tieu de
+    var txt = dlg.map(function (d) { return String((d && d.scene) || '').replace(/[^\u3400-\u9fff]/g, '') + '|' + ((d && d.lines) || []).map(function (l) { return (l && l.zh) || ''; }).join(''); });
+    var dai = raw.map(function (v) { return (v && v.zh) || ''; }).filter(function (z) { return z.length > 1; });
+    return { so: so, tu: raw.map(function (v) {
+      var z = (v && v.zh) || '';
+      if (!z) return so;
+      var bao = dai.filter(function (x) { return x !== z && x.indexOf(z) >= 0; });
+      for (var k = 0; k < so; k++) {
+        var t = txt[k];
+        bao.forEach(function (x) { t = t.split(x).join('□'); });
+        if (t.indexOf(z) >= 0) return k + 1;
+      }
+      return so;
+    }) };
+  }
   function loadVocabOf(url) {
     if (vocabCache[url]) return Promise.resolve(vocabCache[url]);
     var src = url.replace('/lessons/', '/js/').replace('.html', '-data.js');
@@ -584,10 +608,11 @@
       sc.onload = function () {
         var w = ifr.contentWindow;
         var raw = w.vocabData || [];
+        var bkTu = baiKhoaTu(raw, w.dialogData || []);
         done({
           vocab: raw.filter(function (v) { return v && v.zh && v.vn; }).map(function (v) {
             return {
-              zh: v.zh, py: v.py || '', vn: v.vn, hv: v.hv || '', bk: +v.lesson || 0,
+              zh: v.zh, py: v.py || '', vn: v.vn, hv: v.hv || '', bk: bkTu.tu[raw.indexOf(v)] || 0,
               em: v.em || v.img || '', pos: v.pos || '',
               hanzi: Array.isArray(v.hanzi) ? v.hanzi : [],
               ex_zh: v.ex_zh || '', ex_py: v.ex_py || '', ex_vn: v.ex_vn || ''
@@ -595,7 +620,7 @@
           }),
           translate: (w.translateData || []).filter(function (t) { return t && t.vi && t.zh; })
             .map(function (t) { return { vi: t.vi, zh: t.zh, py: t.py || '' }; }),
-          soBk: raw.reduce(function (m, v) { return Math.max(m, (v && +v.lesson) || 0); }, 0),
+          soBk: bkTu.so,
           dialogs: (w.dialogData || []).map(function (d, i) { return d && Array.isArray(d.lines) ? { d: d, bk: i + 1 } : null; })
             .filter(function (x) { return x && x.d.lines.length >= 4; })
             .map(function (x) {

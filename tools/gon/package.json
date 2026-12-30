@@ -1,0 +1,6 @@
+{
+  "name": "gon",
+  "private": true,
+  "description": "Ban rut gon (bo chu thich + khoang trang) cho JS/CSS lon - chi dung tren may soan, khong can tren Hostinger",
+  "dependencies": { "terser": "^5.36.0" }
+}

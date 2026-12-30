@@ -65,6 +65,114 @@
     } catch (e) { /* bo qua */ }
   }
 
+
+  /* ---------------- nap tro choi khi bam ---------------- */
+  // Trang /lop chi tai san khung trang + Kiem tra bai cu (bo cau cho tro dien thoai). JS + CSS cua tung tro
+  // nap lan dau co bam tro do (roi trinh duyet nho), de mo trang nhanh — truoc day tai san ca ~40 tro (~1,9 MB).
+  // CSS chen dung vi tri cu trong lop.html (CSS_THU_TU) de thu tu de len nhau giu nguyen.
+  var CSS_THU_TU = ["style","lop","lop-ufo","lop-kiemtra","lop-the","lop-zombie","lop-ghep","lop-ochu","lop-dongho","lop-goiten","lop-luot","lop-rong","lop-bay","lop-doantau","lop-doikhang","dua-canh","lop-dua","lop-calop","lop-tro","lop-keo-qr","lop-mieng","lop-chuong","lop-noi","lop-chu-to","lop-thegiay","lop-onto","lop-gapthu","lop-laudai","lop-duongbang","lop-tuanloc","lop-nemtuyet","lop-mualan","lop-onto-qr","lop-quanly","lop-cam","lop-docnhip","lop-xem-sai"];
+  var GOI = {
+    ufo: { js: ['lop-ufo'], css: ['lop-ufo'] },
+    noi: { js: ['lop-noi'], css: ['lop-noi'] },
+    the: { js: ['the-ma', 'lop-the'], css: ['lop-the'] },
+    zombie: { js: ['lop-zombie'], css: ['lop-zombie'] },
+    ghep: { js: ['lop-ghep-tranh', 'lop-ghep'], css: ['lop-ghep'] },
+    ochu: { js: ['lop-ochu'], css: ['lop-ochu'] },
+    dongho: { js: ['lop-dongho'], css: ['lop-dongho'] },
+    goiten: { js: ['lop-goiten'], css: [] },
+    kiemtra: { js: [], css: ['lop-kiemtra'], can: ['goiten'] },
+    luot: { js: ['lop-luot'], css: ['lop-luot'] },
+    rong: { js: ['lop-rong'], css: ['lop-rong'] },
+    tro: { js: ['lop-bay', 'lop-doantau', 'lop-tro'], css: ['lop-bay', 'lop-doantau', 'lop-tro'] },
+    doikhang: { js: ['lop-doikhang'], css: ['lop-doikhang'] },
+    dua: { js: ['dua-canh', 'lop-dua'], css: ['dua-canh', 'lop-dua'] },
+    calop: { js: ['lop-calop'], css: ['lop-calop'] },
+    cam: { js: ['lop-cam'], css: ['lop-tro', 'lop-cam'] },
+    keoqr: { js: ['lop-keo-qr'], css: ['lop-tro', 'lop-keo-qr'] },
+    chuong: { js: ['lop-chuong'], css: ['lop-chuong'] },
+    onto: { js: ['lop-onto', 'lop-gapthu', 'lop-laudai', 'lop-duongbang', 'lop-tuanloc', 'lop-nemtuyet', 'lop-mualan', 'lop-onto-qr'],
+      css: ['lop-tro', 'lop-onto', 'lop-gapthu', 'lop-laudai', 'lop-duongbang', 'lop-tuanloc', 'lop-nemtuyet', 'lop-mualan', 'lop-onto-qr'] },
+    docnhip: { js: ['lop-docnhip'], css: ['lop-docnhip'] },
+    thegiay: { js: ['thegiay-ma', 'lop-thegiay'], css: ['lop-thegiay'] }
+  };
+  // tro trong startGame -> goi can nap truoc (tro On theo to va tro camera phai nap moi biet LopOnTo.co / LopCam.co)
+  var GAME_GOI = {
+    gapthu: 'onto', laudai: 'onto', duongbang: 'onto', tuanloc: 'onto', nemtuyet: 'onto', mualan: 'onto',
+    chem: 'cam', theduc: 'cam', dam: 'cam', nghieng: 'cam',
+    chuong: 'chuong', thegiay: 'thegiay', luot: 'luot', bay: 'tro', doantau: 'tro',
+    nien: 'calop', tranh: 'calop', dat: 'calop', bingodt: 'calop', dua: 'dua', doikhang: 'doikhang',
+    zombie: 'zombie', ghep: 'ghep', docnhip: 'docnhip', ochu: 'ochu', tug: 'keoqr'
+  };
+  var goiDangNap = {}, goiXong = {};
+  function urlTep(p) { return p + '?v=' + ((window.__assetMap && window.__assetMap[p]) || VER); }
+  function napCss(ten) {
+    var p = '/css/' + ten + '.css';
+    if (document.querySelector('link[href^="' + p + '"]')) return Promise.resolve();
+    return new Promise(function (ok) {
+      var l = document.createElement('link');
+      l.rel = 'stylesheet'; l.href = urlTep(p);
+      l.onload = l.onerror = function () { ok(); };
+      var i = CSS_THU_TU.indexOf(ten), sau = null, ds = document.querySelectorAll('link[rel="stylesheet"]');
+      for (var k = 0; k < ds.length && !sau; k++) {
+        var m = (ds[k].getAttribute('href') || '').match(/\/css\/([^\/?]+)\.css/);
+        if (m && CSS_THU_TU.indexOf(m[1]) > i) sau = ds[k];
+      }
+      if (sau) sau.parentNode.insertBefore(l, sau); else document.head.appendChild(l);
+    });
+  }
+  function napJs(ten) {
+    var p = '/js/' + ten + '.js';
+    if (document.querySelector('script[src^="' + p + '"]')) return Promise.resolve();
+    return new Promise(function (ok, loi) {
+      var sc = document.createElement('script');
+      sc.src = urlTep(p);
+      sc.onload = function () { ok(); };
+      sc.onerror = function () { sc.remove(); loi(new Error(p)); };
+      document.body.appendChild(sc);
+    });
+  }
+  function napGoi(ten) {
+    var g = GOI[ten];
+    if (!g || goiXong[ten]) return Promise.resolve();
+    if (!goiDangNap[ten]) {
+      goiDangNap[ten] = Promise.all((g.can || []).map(napGoi).concat((g.css || []).map(napCss), [
+        (g.js || []).reduce(function (p, t) { return p.then(function () { return napJs(t); }); }, Promise.resolve())
+      ])).then(function () { goiXong[ten] = true; ghiGoiHay(ten); }, function (e) { delete goiDangNap[ten]; throw e; });
+    }
+    return goiDangNap[ten];
+  }
+  // Bam tro: nap xong moi chay; chua co mang thi bao, khong im lang
+  function chayGoi(ten, f) {
+    if (goiXong[ten]) { f(); return; }
+    document.documentElement.classList.add('lop-dang-nap');
+    napGoi(ten).then(function () {
+      document.documentElement.classList.remove('lop-dang-nap');
+      f();
+    }, function () {
+      document.documentElement.classList.remove('lop-dang-nap');
+      alert('Chưa tải được trò chơi — cô kiểm tra mạng rồi bấm lại nhé.');
+    });
+  }
+  // Nho cac tro hay dung — mo trang xong, luc may ranh thi nap truoc vai tro nay de bam la chay ngay
+  function ghiGoiHay(ten) {
+    try {
+      var ds = JSON.parse(localStorage.getItem('hyv_lop_goi') || '[]').filter(function (x) { return x !== ten && GOI[x]; });
+      ds.unshift(ten);
+      localStorage.setItem('hyv_lop_goi', JSON.stringify(ds.slice(0, 4)));
+    } catch (e) { /* bo qua */ }
+  }
+  function napTruocGoiHay() {
+    var ds = [];
+    try { ds = JSON.parse(localStorage.getItem('hyv_lop_goi') || '[]'); } catch (e) { /* bo qua */ }
+    ds.filter(function (x) { return GOI[x]; }).slice(0, 4).reduce(function (p, t) {
+      return p.then(function () { return napGoi(t).catch(function () { }); });
+    }, Promise.resolve());
+  }
+  window.LopNap = napGoi;
+  window.addEventListener('load', function () {
+    setTimeout(function () { (window.requestIdleCallback || function (f) { f(); })(napTruocGoiHay); }, 2500);
+  });
+
   /* ---------------- nap du lieu mot cap ---------------- */
   var loaded = {};
   function loadLevel(level) {
@@ -3593,6 +3701,7 @@
   }
 
   function startGame(game) {
+    if (GAME_GOI[game] && !goiXong[GAME_GOI[game]]) { chayGoi(GAME_GOI[game], function () { startGame(game); }); return; }
     if (window.LopOnTo && window.LopOnTo.co(game)) { moOnTo(game); return; }
     // Tro camera: hoi truoc "choi tren bang (webcam lop)" hay "moi em choi tren dien thoai (ma QR)" — lop-cam.js.
     // Cuoc dua ngoi sao (hai ban chung mot webcam) chi choi tren bang.
@@ -4114,19 +4223,20 @@
     $('#lopTimerSet').addEventListener('click', cycleTimerSecs);
     $('#lopSound').addEventListener('click', toggleSound);
     $('#lopBuild').addEventListener('click', openBuild);
-    $('#lopCall').addEventListener('click', function () { if (window.LopUfo) window.LopUfo.mo(); });
-    function moGoiTen() { if (window.LopGoiTen) window.LopGoiTen.mo(); }
-    function moRong(nho) { if (window.LopRong) window.LopRong.mo({ nho: nho }); }
+    $('#lopCall').addEventListener('click', function () { chayGoi('ufo', function () { window.LopUfo.mo(); }); });
+    function moGoiTen() { chayGoi('goiten', function () { window.LopGoiTen.mo(); }); }
+    function moRong(nho) { chayGoi('rong', function () { window.LopRong.mo({ nho: nho }); }); }
     $('#lopGoiTenOpen').addEventListener('click', moGoiTen);
     $('#lopGoiTenBar').addEventListener('click', moGoiTen);
     $('#lopRongOpen').addEventListener('click', function () { moRong(false); });
     $('#lopRongBar').addEventListener('click', function () { moRong(true); });
-    $('#lopDongHo').addEventListener('click', function () { if (window.LopDongHo) window.LopDongHo.mo({ giay: 60, nho: true }); });
-    $('#lopUfoOpen').addEventListener('click', function () { if (window.LopUfo) window.LopUfo.mo(); });
+    $('#lopDongHo').addEventListener('click', function () { chayGoi('dongho', function () { window.LopDongHo.mo({ giay: 60, nho: true }); }); });
+    $('#lopUfoOpen').addEventListener('click', function () { chayGoi('ufo', function () { window.LopUfo.mo(); }); });
     // Kiem tra bai cu: can ca tu vung + cau dich + hoi thoai cua cac bai da chon (nap bat dong bo)
     // Kiem tra noi: cau cua cac bai dang chon + cac bai truoc do (on xoan oc)
     $('#lopNoiOpen').addEventListener('click', function () {
-      if (!window.LopNoi || !pickedLabel()) return;
+      if (!pickedLabel()) return;
+      if (!goiXong.noi) { var nut = this; chayGoi('noi', function () { nut.click(); }); return; }
       var chon = state.lessons.filter(function (l) { return state.picked[l.url]; });
       var maxN = Math.max.apply(null, chon.map(function (l) { return l.n; }));
       window.LopNoi.mo({
@@ -4147,6 +4257,7 @@
     });
     $('#lopKiemTraOpen').addEventListener('click', function () {
       if (!window.LopKiemTra || !pickedLabel()) return;
+      if (!goiXong.kiemtra) { var nut = this; chayGoi('kiemtra', function () { nut.click(); }); return; }
       loadPickedVocab().then(function (v) {
         window.LopKiemTra.mo({ nhan: pickedLabel(), vocab: v.map(boPy), mcs: pickedMcs(), sorts: pickedSorts(), muon: state.muon,
           trans: (state.trans || []).map(boPy), dialogs: (state.dialogs || []).map(boPy), cauDich: cauDichOn(), phuTu: phuTu });
@@ -4154,7 +4265,7 @@
     });
     // The tra loi: dung cau A/B/C cua cac bai dang chon; chua chon bai thi la cau hoi tu do
     $('#lopTheOpen').addEventListener('click', function () {
-      if (window.LopThe) window.LopThe.mo({ cau: pickedMcs(), nhan: pickedLabel() });
+      chayGoi('the', function () { window.LopThe.mo({ cau: pickedMcs(), nhan: pickedLabel() }); });
     });
     $('#lopBuildClose').addEventListener('click', function () { $('#lopBuildBox').hidden = true; });
     $('#lopBuildClass').addEventListener('change', function () { build.classId = this.value; loadBuild(); });

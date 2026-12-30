@@ -2590,3 +2590,7 @@ a.lop-test-card { text-decoration: none; }
 body.lop-playing .dh-mini { bottom: 96px; }
 body.lop-playing .rg.is-nho.is-goc-br, body.lop-playing .rg.is-nho.is-goc-bl { bottom: 96px; }
 body.lop-playing:has(> .dh-mini:not([hidden])) .rg.is-nho.is-goc-br { right: auto; left: 12px; }
+
+/* Bam tro lan dau: dang tai JS/CSS cua tro (lop.js chayGoi) */
+html.lop-dang-nap, html.lop-dang-nap * { cursor: progress !important; }
+html.lop-dang-nap body::after { content: "Đang tải trò chơi…"; position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 2147483000; background: #3b2a1e; color: #fff; padding: 8px 18px; border-radius: 999px; font-size: 15px; font-weight: 600; box-shadow: 0 6px 18px rgba(0,0,0,.22); pointer-events: none; }

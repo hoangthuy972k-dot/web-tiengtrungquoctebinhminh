@@ -598,11 +598,11 @@ body {
   transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 /* Anh nen de dang .webp: CDN cua Hostinger thu nho .jpg xuong 1600px lam tranh mo, .webp thi giu nguyen. */
-.scene-far  { background-image: url('/images/bg/son-thuy.webp'); }
-.scene-tree { background-image: url('/images/bg/lop-cay.webp'); }
-.scene-bamboo { background-image: url('/images/bg/lop-truc.webp'); }
+.scene-far  { background-image: url('/images/bg/son-thuy-n.webp'); }
+.scene-tree { background-image: url('/images/bg/lop-cay-n.webp'); }
+.scene-bamboo { background-image: url('/images/bg/lop-truc-n.webp'); }
 @media (max-width: 900px) {
-  .scene-far { background-image: url('/images/bg/son-thuy-sm.webp'); }
+  .scene-far { background-image: url('/images/bg/son-thuy-sm-n.webp'); }
   /* Man doc: canh lop theo ben trai de cay hoa va dinh van nam trong khung. */
   .scene-layer { background-position: 18% bottom; }
 }

@@ -11,6 +11,8 @@
   if (!d || !Array.isArray(d.cau) || !d.cau.length || !(Date.now() - (d.t || 0) < 60 * 60 * 1000)) return;
   var lan = 0;
   function mo() {
+    // the tra loi nap khi can (lop.js: window.LopNap)
+    if (!window.LopThe && window.LopNap && lan === 0) { lan = 1; window.LopNap('the').then(mo, function () { }); return; }
     if (!window.LopThe) { if (++lan < 50) setTimeout(mo, 200); return; }
     window.LopThe.mo({ cau: d.cau, nhan: String(d.nhan || 'Câu lớp hay sai') });
   }

@@ -268,6 +268,29 @@ const ASSET_REF_RE = /(<(?:script|link)\b[^>]*?\b(?:src|href)=")(\/(?:js|css|exa
 // HTML da xu ly, nho theo file: chi lam lai khi file HTML doi (mtime/size) hoac bat ky
 // js/css/exam/lessons nao doi (ma chung ver) — truoc day moi yeu cau doc + regex lai.
 const htmlNho = new Map();
+// Ban rut gon (tools/gon/gon.js): /js/app.js -> /js/app.gon.js khi dong dau ban gon ghi dung dau
+// noi dung file goc hien tai (sha1 12 ky tu); lech / chua co thi tra null -> trang dung file goc.
+const gonNho = new Map();
+function banGon(url) {
+  const g = url.replace(/\.(js|css)$/, '.gon.$1');
+  if (g === url || url.indexOf('.gon.') >= 0) return null;
+  try {
+    const fp = path.join(PUBLIC_DIR, url), gp = path.join(PUBLIC_DIR, g);
+    if (!fs.existsSync(gp)) return null;
+    const st = fs.statSync(fp), sg = fs.statSync(gp);
+    const k = st.mtimeMs + ':' + st.size + ':' + sg.mtimeMs + ':' + sg.size;
+    let c = gonNho.get(url);
+    if (!c || c.k !== k) {
+      const d = crypto.createHash('sha1').update(fs.readFileSync(fp)).digest('hex').slice(0, 12);
+      const dong = Buffer.alloc(30);
+      const fd = fs.openSync(gp, 'r');
+      try { fs.readSync(fd, dong, 0, 30, 0); } finally { fs.closeSync(fd); }
+      c = { k, ok: dong.toString('utf8').startsWith('/*gon:' + d + '*/') };
+      gonNho.set(url, c);
+    }
+    return c.ok ? g : null;
+  } catch (e) { return null; }
+}
 function sendVersionedHtml(res, filePath) {
   const tn = taiNguyen();
   const st = fs.statSync(filePath);
@@ -281,7 +304,7 @@ function sendVersionedHtml(res, filePath) {
     }
     if (!/[\\/](admin|offline)\.html$/.test(filePath) && html.indexOf('/js/bao-loi.js') === -1) html = html.replace(/<meta charset="[^"]*"\s*\/?>\r?\n?/i, (m) => m + BAO_LOI_TAG);
     html = html.replace(/<meta[^>]*\bdata-chi-tep\b[^>]*>\n?/g, ''); // the chi danh cho khi CDN phuc vu thang file .html (vd admin.html -> /bao-cao)
-    html = html.replace(ASSET_REF_RE, (m, before, url, after) => before + url + '?v=' + dauChoUrl(url) + after);
+    html = html.replace(ASSET_REF_RE, (m, before, url, after) => { const u = banGon(url) || url; return before + u + '?v=' + dauChoUrl(u) + after; });
     html = html.replace(/<html\b/i, '<html data-av="' + tn.ver + '"'); // ma chung cho file tu nap khi khong co /asset-map
     c = { k, html, etag: 'W/"' + crypto.createHash('sha1').update(html).digest('base64').slice(0, 27) + '"' };
     htmlNho.set(filePath, c);

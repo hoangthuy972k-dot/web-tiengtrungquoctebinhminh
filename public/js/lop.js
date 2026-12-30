@@ -1677,6 +1677,8 @@
           return '<button type="button" class="lop-chua-o ' + cls + '" data-chua-i="' + x.i + '">' +
             '<span class="lop-chua-so">Câu ' + (x.i + 1) + '</span>' +
             '<span class="lop-chua-cau">' + esc(x.c.zh) + '</span>' +
+            // cau chu Han: hien them nghia / tinh huong tieng Viet ngay tren o (hoc sinh moi hoc doc duoc)
+            (x.c.ctx && /[\u3400-\u9fff]/.test(x.c.zh || '') ? '<span class="lop-chua-ctxo">' + esc(x.c.ctx) + '</span>' : '') +
             '<b>' + (x.s.tong ? x.s.pt + '% đúng' : 'chưa ai làm') + '</b><small>' + (x.s.tong ? x.s.dung + '/' + x.s.tong + ' bạn' : '') + '</small></button>';
         }).join('') + '</div>';
     } else {

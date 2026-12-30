@@ -552,11 +552,78 @@ function khuTrung(out) {
   return dem;
 }
 
+/* ---- Nghia tieng Viet cho cau chu Han (2026-12-30, co: "cau hoi cho cac ban moi hoc bai 1 HSK1 kho, hoc sinh
+   khong doc hieu duoc cau hoi — them nghia tieng Viet cho phu hop nang luc").
+   Chay SAU khi bo trung (khuTrung dung nhan 'Câu trong bài khoá' de nhan cau may sinh).
+   - HSK1–2 (2.0 + 3.0) + YCT: cau A/B/C ma de bai chi co chu Han va chua co tinh huong tieng Viet thi them vao context:
+       cau hoi doc hieu bai khoa (preQuiz) -> "Câu hỏi: <vn>";
+       cau dien tu -> "Nghĩa: <nghia ca cau>" (tim trong bai khoa, cau dich, cau vi du cua tu, tools/xep-cau-vn);
+         khong co thi goi y la ca cau tieng Viet (“…”) duoc hien ra; goi y 1 tu (= nghia dap an) van an sau nut Goi y;
+       noi tu -> "Ghép thành từ «nghia»" / "«chu» nghĩa là …" / "Chọn câu đáp lại: «nghia cau hoi»".
+   - HSK3 (2.0 + 3.0): chi dich cau hoi doc hieu bai khoa (de bai hoan toan tieng Trung). */
+const BAT_DAU = new Set(['hsk1', 'hsk1v3', 'hsk2', 'hsk2v3', 'yct']);
+const TRUNG_CAP = new Set(['hsk3', 'hsk3v3']);
+const NHAN_CHUNG = new Set(['', 'Đọc hiểu bài khoá', 'Câu trong bài khoá', 'Nối từ – cụm từ']);
+const coViet = (s) => /[A-Za-zÀ-ỹ]{2,}/.test(String(s || '').replace(/[\u3400-\u9fff]/g, ''));
+const khoaCau = (zh) => String(zh || '').replace(/[\s，。？！、；：,.?!;:"'“”‘’「」『』《》（）()…—\-·~～]/g, '');
+const laCau = (s) => /[，。？！?!,]/.test(s) || han(s).length >= 5;
+function themNghia(level, out) {
+  if (!BAT_DAU.has(level) && !TRUNG_CAP.has(level)) return 0;
+  const cau = new Map(), tu = new Map(), hoi = new Map();
+  const them = (zh, vn) => { const k = khoaCau(zh); if (k && vn && !cau.has(k)) cau.set(k, String(vn).trim()); };
+  [level].concat(DUOI[level] || []).forEach((lv) => (APP.lessons[lv] || []).forEach((L) => {
+    const D = bai(L.fullPageUrl).D;
+    (D.dialog || []).forEach((d) => {
+      ((d && d.lines) || []).forEach((l) => l && them(l.zh, l.vn));
+      ((d && d.preQuiz) || []).forEach((q) => { if (q && q.q && q.vn && !hoi.has(String(q.q).trim())) hoi.set(String(q.q).trim(), String(q.vn).trim()); });
+    });
+    (D.trans || []).concat(D.transRev || []).forEach((t) => t && String(t.zh || '').split('／').forEach((z) => them(z, t.vi)));
+    (D.vocab || []).forEach((v) => {
+      if (!v) return;
+      them(v.ex_zh, v.ex_vn);
+      (v.exList || []).forEach((e) => e && them(e.zh, e.vn));
+      const zh = String(v.zh || '').trim();
+      if (zh && v.vn && !tu.has(zh)) tu.set(zh, nghiaNgan(v.vn));
+    });
+  }));
+  const nghia = (zh) => cau.get(khoaCau(zh)) || nghiaXep(zh);
+  let n = 0;
+  out.forEach((L) => (L.mcs || []).forEach((m) => {
+    const txt = String(m.pre || '') + String(m.post || '');
+    if (!han(txt).length || coViet(txt)) return;
+    if (m.context && !NHAN_CHUNG.has(m.context)) return;
+    let c = '', boGoiY = false;
+    const dung = String(m.options[m.answer] || '').trim();
+    if (m.src === 'hk' && m.noBlank) { const v = hoi.get(String(m.pre).trim()); if (v) c = 'Câu hỏi: ' + v; }
+    else if (!BAT_DAU.has(level)) return;
+    else if (m.noBlank && /“([^”]+)”\s*—\s*B[:：]\s*$/.test(m.pre)) {
+      const v = nghia(/“([^”]+)”\s*—\s*B[:：]\s*$/.exec(m.pre)[1]);
+      if (v) c = 'A hỏi: «' + v + '» — chọn câu B đáp đúng';
+    } else if (m.src === 'noi') {
+      const trai = String(m.pre).trim();
+      if (laCau(trai)) { const v = nghia(trai); c = v ? 'Chọn câu đáp lại: «' + v + '»' : 'Chọn câu đáp lại cho phù hợp'; }
+      else if (tu.get(trai + dung)) c = 'Ghép thành từ «' + tu.get(trai + dung) + '»';
+      else if (tu.get(trai)) c = '«' + trai + '» nghĩa là ' + tu.get(trai) + ' — ghép với chữ nào cho đúng?';
+      else c = 'Ghép thành từ / cụm từ đúng';
+    } else if (!m.noBlank) {
+      const v = nghia(String(m.pre || '') + dung + String(m.post || ''));
+      if (v) { c = 'Nghĩa: ' + v; boGoiY = !!m.hint && khoaCau(m.hint) === khoaCau(v); }
+      else if (m.hint && coViet(m.hint) && (/[“"«]/.test(m.hint) || m.hint.split(/\s+/).length >= 5)) { c = m.hint; boGoiY = true; }
+    }
+    if (!c) return;
+    m.context = c;
+    if (boGoiY) delete m.hint;
+    n++;
+  }));
+  return n;
+}
+
 const chi = process.argv[2];
 Object.keys(APP.lessons).forEach((level) => {
   if (chi && level !== chi) return;
   const r = dungCap(level);
   if (!r) return;
+  const soNghia = themNghia(level, r.out);
   const f = path.join(W, 'js', 'lop-' + level + '.js');
   fs.writeFileSync(f, '// Du lieu Che do lop hoc — sinh boi tools/build-lop.js, dung sua tay.\n' +
     'window.LOP_DATA = window.LOP_DATA || {};\nwindow.LOP_DATA[' + JSON.stringify(level) + '] = ' + JSON.stringify(r.out) + ';\n');
@@ -566,6 +633,6 @@ Object.keys(APP.lessons).forEach((level) => {
     ' · tu vung ' + r.thongKe.tu + ' · bai khoa ' + r.thongKe.hk + ' · ngu phap theo diem ' + r.thongKe.np +
     ' · ngu phap cua bai ' + r.thongKe.chung + ' · noi ' + r.thongKe.noi + ' · dich ' + r.thongKe.dich + (it.length ? ' · bai it cau: ' + it.join(',') : '') +
     ' · bo trung: A/B/C ' + r.bo.mcTrung + ' + cau may sinh ' + r.bo.mcMay + ', xep ' + r.bo.xep + ', dung/sai ' + r.bo.ds + ', dich ' + r.bo.dich + ', noi ' + r.bo.noi +
-    ' · ' + (fs.statSync(f).size / 1024).toFixed(0) + ' KB');
+    (soNghia ? ' · them nghia tieng Viet ' + soNghia + ' cau' : '') + ' · ' + (fs.statSync(f).size / 1024).toFixed(0) + ' KB');
   r.bo.dsNguoc.forEach((l) => console.log('   ! cau dung/sai vua dung vua sai (can co giao sua): ' + l));
 });

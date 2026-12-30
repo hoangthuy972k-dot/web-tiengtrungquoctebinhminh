@@ -2238,6 +2238,10 @@ body.lop-playing .lop-hint-text { color: #3a2a24; font-weight: 600; }
   font-family: 'Be Vietnam Pro', 'Noto Serif SC', sans-serif; font-size: 1.15rem; line-height: 1.35;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
+.lop-chua-ctxo {
+  color: #6b4a2e; font-size: .92rem; line-height: 1.3;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
 .lop-chua-o b { font-size: 1.35rem; }
 .lop-chua-o small { color: #7a6558; }
 .lop-chua-o.is-tot { border-color: #2f8a57; } .lop-chua-o.is-tot b { color: #2f8a57; }

@@ -49,7 +49,7 @@
     try {
       // picked: bai dang chon cua cap nay — choi tro o trang rieng (nghieng dau, van dong…) roi quay lai khong phai chon lai
       localStorage.setItem('hyv_lop', JSON.stringify({ level: state.level, teams: state.teams, secs: state.timer.secs, sound: audio.on, teamNames: state.teamNames || [],
-        picked: Object.keys(state.picked || {}) }));
+        picked: Object.keys(state.picked || {}), denBk: state.denBk || null }));
     } catch (e) { /* bo qua */ }
   }
   function restore() {
@@ -61,6 +61,7 @@
       if (d.sound === false) audio.on = false;
       if (Array.isArray(d.teamNames)) state.teamNames = d.teamNames;
       if (Array.isArray(d.picked)) state.pickedLuu = { level: state.level, urls: d.picked };
+      if (d.denBk && d.denBk.url && d.denBk.k > 0) state.denBk = { url: String(d.denBk.url), k: +d.denBk.k };
     } catch (e) { /* bo qua */ }
   }
 
@@ -153,10 +154,81 @@
     save();
   }
 
+  /* ---------------- hoc den bai khoa may ----------------
+     Co chon "lop moi hoc den het bai khoa k" cho bai CUOI dang chon (vd bai 2 den het bai khoa 2):
+     bo tu cua bai khoa sau va moi cau hoi / cau dich / hoi thoai co tu do. vocabData moi tu co lesson = so bai khoa
+     (HSK5, HSK6, YCT, 顶石 khong ghi -> khong hien muc nay). state.denBk = { url, k }. */
+  function baiCuoiChon() {
+    var cuoi = null;
+    state.lessons.forEach(function (l) { if (state.picked[l.url] && (!cuoi || l.n > cuoi.n)) cuoi = l; });
+    return cuoi;
+  }
+  var bkNho = {};
+  function catBk() {
+    var d = state.denBk, cuoi = baiCuoiChon();
+    if (!d || !cuoi || cuoi.url !== d.url) return null;
+    var c = vocabCache[d.url];
+    if (!c || !c.soBk || d.k >= c.soBk) return null;
+    var truoc = state.lessons.filter(function (l) { return l.n < cuoi.n && vocabCache[l.url]; });
+    var khoa = d.url + '|' + d.k + '|' + truoc.length;
+    if (bkNho.khoa !== khoa) {
+      var cam = [], cho = [];
+      c.vocab.forEach(function (v) { (v.bk > d.k ? cam : cho).push(v.zh); });
+      truoc.forEach(function (l) { vocabCache[l.url].vocab.forEach(function (v) { cho.push(v.zh); }); });
+      // tu da hoc dai hon chua chu cua tu bi bo (vd 电脑 khi bo 电): che di truoc khi do, khoi bo nham cau
+      var che = cho.filter(function (w) {
+        return w.length > 1 && cam.indexOf(w) < 0 && cam.some(function (x) { return x.split('').some(function (ch) { return w.indexOf(ch) >= 0; }); });
+      }).sort(function (a, b) { return b.length - a.length; });
+      bkNho = { khoa: khoa, cam: cam, che: che };
+    }
+    return { url: d.url, k: d.k, so: c.soBk, cam: bkNho.cam, che: bkNho.che };
+  }
+  function coTuSau(cat, chu) {
+    var t = String(chu || '');
+    cat.che.forEach(function (w) { if (t.indexOf(w) >= 0) t = t.split(w).join('□'); });
+    return cat.cam.some(function (w) { return t.indexOf(w) >= 0; });
+  }
+  var CHU_CAU = {
+    mcs: function (q) { return [q.pre, q.post].concat(q.options || []).join('|'); },
+    sorts: function (q) { return q.answer; },
+    judges: function (q) { return q.sentence + '|' + (q.fix || ''); },
+    dich: function (q) { return q.zh; },
+    noi: function (q) { return q.q + '|' + q.a; }
+  };
+  function locBk(l, loai, ds) {
+    var cat = catBk();
+    if (!cat || cat.url !== l.url) return ds || [];
+    return (ds || []).filter(function (q) { return !coTuSau(cat, CHU_CAU[loai](q)); });
+  }
+  // Hang chon bai khoa duoi danh sach bai (chi khi bai cuoi dang chon co tu 2 bai khoa tro len)
+  function veBk() {
+    var el = $('#lopBk');
+    if (!el) return;
+    var cuoi = baiCuoiChon();
+    if (!cuoi) { el.hidden = true; return; }
+    var c = vocabCache[cuoi.url];
+    if (!c) { el.hidden = true; loadVocabOf(cuoi.url).then(function () { if (vocabCache[cuoi.url].soBk > 1) updateCount(); }); return; }
+    if (!c.soBk || c.soBk < 2) { el.hidden = true; return; }
+    var k = state.denBk && state.denBk.url === cuoi.url && state.denBk.k < c.soBk ? state.denBk.k : 0;
+    var nut = function (i, ten) {
+      var tu = c.vocab.filter(function (v) { return i ? v.bk === i : true; }).map(function (v) { return v.zh; });
+      return '<button type="button" class="lop-lesson-chip lop-bk-nut' + (i === k ? ' on' : '') + '" data-bk="' + i + '" title="' + esc(i ? 'Bài khóa ' + i + ': ' + tu.join('、') : 'Dùng tất cả từ của bài ' + cuoi.n) + '">' + ten + '</button>';
+    };
+    var h = '<span class="lop-bk-nhan">📖 Bài ' + cuoi.n + ' — lớp đã học đến:</span>';
+    for (var i = 1; i < c.soBk; i++) h += nut(i, 'Hết bài khóa ' + i);
+    h += nut(0, 'Hết cả bài');
+    if (k) {
+      var bo = c.vocab.filter(function (v) { return v.bk > k; }).map(function (v) { return v.zh; });
+      h += '<p class="lop-bk-ghi">Chỉ hỏi từ của bài khóa 1' + (k > 1 ? '–' + k : '') + ' (và các bài trước). Bỏ ' + bo.length + ' từ chưa học: <span lang="zh">' + esc(bo.join('、')) + '</span> — cùng mọi câu có các từ này.</p>';
+    }
+    el.innerHTML = h;
+    el.hidden = false;
+  }
+
   function pickedJudges() {
     var out = [];
     state.lessons.forEach(function (l) {
-      if (state.picked[l.url]) out = out.concat(l.judges);
+      if (state.picked[l.url]) out = out.concat(locBk(l, 'judges', l.judges));
     });
     return locTrung(out); // khong lap cau: cau trung noi dung (o hai bai / hai nguon) chi giu mot
   }
@@ -356,9 +428,10 @@
     if (!urls.length) { el.hidden = true; return; }
     if (urls.some(function (u) { return !vocabCache[u]; })) { el.hidden = true; loadPickedVocab().then(vePhu); return; }
     var d = daDs(), tu = {}, soTu = 0, daTu = 0;
+    var catP = catBk();
     urls.forEach(function (u) {
       (vocabCache[u].vocab || []).forEach(function (v) {
-        if (tu[v.zh]) return;
+        if (tu[v.zh] || (catP && u === catP.url && v.bk > catP.k)) return;
         tu[v.zh] = 1; soTu++;
         if (d[maTu(v.zh)]) daTu++;
       });
@@ -381,7 +454,7 @@
   function pickedMcs() {
     var out = [];
     state.lessons.forEach(function (l) {
-      if (state.picked[l.url]) out = out.concat(l.mcs || []);
+      if (state.picked[l.url]) out = out.concat(locBk(l, 'mcs', l.mcs));
     });
     // cau hoi ve phat am (dap an / de bai la pinyin) khong dung cho tro choi
     return locTrung(out.filter(function (q) {
@@ -402,7 +475,7 @@
     var out = [];
     state.lessons.forEach(function (l) {
       if (l.n > maxN) return;
-      (l.dich || []).forEach(function (d) {
+      locBk(l, 'dich', l.dich).forEach(function (d) {
         out.push({ zh: d.zh, vn: d.vn, cu: d.cu || [], moi: !!d.moi, n: l.n, chon: !!state.picked[l.url] });
       });
     });
@@ -411,7 +484,7 @@
   function pickedSorts() {
     var out = [];
     state.lessons.forEach(function (l) {
-      if (state.picked[l.url]) out = out.concat(l.sorts || []);
+      if (state.picked[l.url]) out = out.concat(locBk(l, 'sorts', l.sorts));
     });
     return locTrung(out);
   }
@@ -420,9 +493,10 @@
   function pickedLabel() {
     var ns = state.lessons.filter(function (l) { return state.picked[l.url]; }).map(function (l) { return l.n; });
     if (!ns.length) return '';
-    if (ns.length === state.lessons.length) return 'Tất cả ' + ns.length + ' bài';
-    if (ns.length > 6) return ns.length + ' bài';
-    return 'Bài ' + ns.join(', ');
+    if (ns.length === state.lessons.length && !catBk()) return 'Tất cả ' + ns.length + ' bài';
+    var cat = catBk(), duoi = cat ? ' · bài ' + baiCuoiChon().n + ' đến hết bài khóa ' + cat.k : '';
+    if (ns.length > 6) return ns.length + ' bài' + duoi;
+    return 'Bài ' + ns.join(', ') + duoi;
   }
 
   function updateCount() {
@@ -466,10 +540,12 @@
         : 'Chưa chọn bài nào — bấm vào số bài bên dưới để chọn.';
       st.classList.toggle('none', !label);
     }
+    veBk();
     vePhu();
   }
 
   function switchLevel(level) {
+    if (state.level !== level) state.denBk = null;
     state.level = level;
     state.picked = {};
     $('#lopLessons').textContent = 'Đang tải…';
@@ -511,7 +587,7 @@
         done({
           vocab: raw.filter(function (v) { return v && v.zh && v.vn; }).map(function (v) {
             return {
-              zh: v.zh, py: v.py || '', vn: v.vn, hv: v.hv || '',
+              zh: v.zh, py: v.py || '', vn: v.vn, hv: v.hv || '', bk: +v.lesson || 0,
               em: v.em || v.img || '', pos: v.pos || '',
               hanzi: Array.isArray(v.hanzi) ? v.hanzi : [],
               ex_zh: v.ex_zh || '', ex_py: v.ex_py || '', ex_vn: v.ex_vn || ''
@@ -519,10 +595,13 @@
           }),
           translate: (w.translateData || []).filter(function (t) { return t && t.vi && t.zh; })
             .map(function (t) { return { vi: t.vi, zh: t.zh, py: t.py || '' }; }),
-          dialogs: (w.dialogData || []).filter(function (d) { return d && Array.isArray(d.lines) && d.lines.length >= 4; })
-            .map(function (d) {
+          soBk: raw.reduce(function (m, v) { return Math.max(m, (v && +v.lesson) || 0); }, 0),
+          dialogs: (w.dialogData || []).map(function (d, i) { return d && Array.isArray(d.lines) ? { d: d, bk: i + 1 } : null; })
+            .filter(function (x) { return x && x.d.lines.length >= 4; })
+            .map(function (x) {
+              var d = x.d;
               return {
-                scene: d.scene || '',
+                bk: x.bk, scene: d.scene || '',
                 lines: d.lines.filter(function (l) { return l && l.zh; })
                   .map(function (l) { return { sp: l.sp || 0, zh: l.zh, py: l.py || '', vn: l.vn || '' }; })
               };
@@ -537,19 +616,24 @@
     var urls = state.lessons.filter(function (l) { return state.picked[l.url]; })
       .map(function (l) { return l.url; });
     return Promise.all(urls.map(loadVocabOf)).then(function (parts) {
-      var vocab = [], trans = [], dialogs = [], seen = {}, seenT = {};
-      parts.forEach(function (p) {
+      var vocab = [], trans = [], dialogs = [], seen = {}, seenT = {}, cat = catBk();
+      parts.forEach(function (p, pi) {
+        var cat1 = cat && urls[pi] === cat.url ? cat : null;
         (p.vocab || []).forEach(function (v) {
           if (seen[v.zh]) return;
+          if (cat1 && v.bk > cat1.k) return;
           seen[v.zh] = 1;
+          // cau vi du co tu chua hoc thi bo (tro choi khong dung cau do)
+          if (cat1 && v.ex_zh && coTuSau(cat1, v.ex_zh)) v = Object.assign({}, v, { ex_zh: '', ex_py: '', ex_vn: '' });
           vocab.push(v);
         });
         (p.translate || []).forEach(function (t) {
           if (seenT[t.zh]) return;
+          if (cat1 && coTuSau(cat1, t.zh)) return;
           seenT[t.zh] = 1;
           trans.push(t);
         });
-        dialogs = dialogs.concat(p.dialogs || []);
+        dialogs = dialogs.concat((p.dialogs || []).filter(function (d) { return !cat1 || d.bk <= cat1.k; }));
       });
       state.trans = trans;
       state.dialogs = dialogs;
@@ -4023,9 +4107,18 @@
       window.LopNoi.mo({
         nhan: (LEVEL_NAME[state.level] || '') + ' · ' + pickedLabel(),
         bai: state.lessons.filter(function (l) { return l.n <= maxN; }).map(function (l) {
-          return { n: l.n, chon: !!state.picked[l.url], noi: l.noi || [], dich: l.dich || [] };
+          return { n: l.n, chon: !!state.picked[l.url], noi: locBk(l, 'noi', l.noi), dich: locBk(l, 'dich', l.dich) };
         })
       });
+    });
+    // Hoc den bai khoa may: bam nut trong hang duoi danh sach bai
+    if ($('#lopBk')) $('#lopBk').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-bk]'), cuoi = baiCuoiChon();
+      if (!b || !cuoi) return;
+      var k = +b.getAttribute('data-bk');
+      state.denBk = k ? { url: cuoi.url, k: k } : null;
+      save();
+      updateCount();
     });
     $('#lopKiemTraOpen').addEventListener('click', function () {
       if (!window.LopKiemTra || !pickedLabel()) return;

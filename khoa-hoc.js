@@ -1267,6 +1267,39 @@ const ketQuaDe = (ds, tl, kq, them, cap) => Object.assign({ tl, ct: kq.ct, phan:
     res.json({ ok: true, diem: kq.diem, dung: kq.dung, tong: kq.tong });
     if (o.thongBao) o.thongBao.daCham(uid, { bt: btId, ten: tenBt(f.it), tt: 'cham', diem: kq.diem, nx: n.nx });
   }));
+  // Bai lam ca lop cua 1 de on (co 2026-12-31: "muon xem thay tat ca bai lam cua hoc sinh"):
+  // moi cau + cau tra loi cua tung em — em da nop (diem may/co cham) va em dang lam do (cham tam, chua tinh diem).
+  app.get('/api/admin/khoa-hoc/de-on/ca-lop', o.requireAdmin, o.asyncRoute(async (req, res) => {
+    const btId = String(req.query.bt || '');
+    const f = ID_RE.test(btId) ? await timBt(btId) : null;
+    if (!f || f.it.loai !== 'de-on') return res.status(404).json({ error: 'Không tìm thấy đề ôn.' });
+    const ds = cauDe(f.it), td = tuDien(f.it.cap || 'hsk3');
+    const nop = Object.values(await dsNop({ bt: btId })).filter((n) => n.kq);
+    const daNop = new Set(nop.map((n) => n.uid));
+    let nhap = [];
+    if (!o.USE_DB) nhap = Object.values(docFile().nhap).filter((n) => n.bt === btId);
+    else {
+      const [rows] = await o.db().query('SELECT * FROM kh_nhap WHERE item_id = ?', [btId]);
+      nhap = rows.map((r) => { let x = {}; try { x = JSON.parse(r.data) || {}; } catch (e) { x = {}; } return Object.assign(nhapTuDong(r), { tl: x.tl || {} }); });
+    }
+    nhap = nhap.filter((n) => !n.luyen && !daNop.has(n.uid) && n.so > 0);
+    const cau = deOn.oCua(ds).map((x) => ({ ma: x.ma, loai: x.c.loai, hoi: null, mau: null, diem: x.diem }));
+    const viTri = {};
+    cau.forEach((c, i) => { viTri[c.ma] = i; });
+    const em = [];
+    const them = (uid, tl, kq, kieu, n) => {
+      const bang = deOn.bangO(ds, tl, kq, td), o2 = {};
+      bang.forEach((x) => {
+        const c = cau[viTri[x.ma]];
+        if (c && c.hoi == null) { c.hoi = x.hoi; c.mau = x.mau; }
+        if (x.tl) o2[x.ma] = [x.tl, Math.round(x.r * 100) / 100];
+      });
+      em.push(Object.assign({ hs: uid, kieu, o: o2 }, n));
+    };
+    nop.forEach((n) => { const kq = deOn.cham(ds, n.tl || {}, n.kq.sua); them(n.uid, n.tl || {}, kq, 'nop', { diem: n.diem, dung: kq.dung, tong: kq.tong, tt: n.tt, muon: !!n.nopLuc && n.nopLuc > hanMs(f.it.han) }); });
+    nhap.forEach((n) => { const kq = deOn.cham(ds, n.tl || {}); them(n.uid, n.tl || {}, kq, 'nhap', { so: n.so, tong: n.tong, luc: n.luc }); });
+    res.json({ cau, em });
+  }));
   // Cau ca lop hay sai (tinh tu bai nop tinh diem)
   app.get('/api/admin/khoa-hoc/de-on/thong-ke', o.requireAdmin, o.asyncRoute(async (req, res) => {
     const btId = String(req.query.bt || '');

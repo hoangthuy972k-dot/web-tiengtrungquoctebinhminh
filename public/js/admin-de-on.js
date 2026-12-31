@@ -246,5 +246,74 @@
         }).join('') + '</tbody></table></div>') + '<div class="kh-a-luu">' + DONG + '</div>');
     }).catch(function (e) { alert(e.message); });
   }
-  window.HyvAdminDeOn = { moi: moi, ve: ve, gan: gan, moBai: moBai, moThongKe: moThongKe, cuaSo: cuaSo };
+  // Bai lam ca lop (2026-12-31): xem tat ca cau tra loi cua moi em trong 1 cua so — "Theo câu" (gom em viet giong nhau) / "Theo học sinh".
+  // Em dang lam do cung hien (✏️, may cham tam — chua tinh diem). hsDs = [{ id, ten }] theo thu tu lop; moEm(id) mo bai 1 em de cham.
+  function moCaLop(api, bt, tenDe, hsDs, moEm) {
+    api('GET', '/api/admin/khoa-hoc/de-on/ca-lop?bt=' + bt).then(function (d) {
+      var ten = {}, thu = {};
+      hsDs.forEach(function (h, i) { ten[h.id] = h.ten; thu[h.id] = i; });
+      var em = d.em.filter(function (e) { return ten[e.hs] != null; }).sort(function (a, b) { return (a.kieu === b.kieu ? 0 : a.kieu === 'nop' ? -1 : 1) || thu[a.hs] - thu[b.hs]; });
+      var soNop = em.filter(function (e) { return e.kieu === 'nop'; }).length, soNhap = em.length - soNop;
+      var lop = function (r) { return r >= 1 ? 'is-dung' : r > 0 ? 'is-nua' : 'is-sai'; };
+      var dau = function (r) { return r >= 1 ? '✓' : r > 0 ? '½' : '✗'; };
+      var tenEm = function (e) { return esc(ten[e.hs]) + (e.kieu === 'nhap' ? ' <i title="đang làm dở">✏️</i>' : ''); };
+      var cauHtml = function (chiSai) {
+        return d.cau.map(function (c, i) {
+          var nhom = {}, thuTu = [], trong = [];
+          em.forEach(function (e) {
+            var o = e.o[c.ma];
+            if (!o) { if (e.kieu === 'nop') trong.push(e); return; }
+            var k = o[0];
+            if (!nhom[k]) { nhom[k] = { t: k, r: o[1], ds: [] }; thuTu.push(nhom[k]); }
+            nhom[k].ds.push(e);
+          });
+          thuTu.sort(function (a, b) { return b.r - a.r || b.ds.length - a.ds.length; });
+          var soSai = trong.length + thuTu.reduce(function (t, g) { return t + (g.r < 1 ? g.ds.length : 0); }, 0);
+          if (chiSai && !soSai) return '';
+          var dong = thuTu.map(function (g) {
+            return '<li class="' + lop(g.r) + '"><span class="dcl-dau">' + dau(g.r) + '</span><span class="dcl-tl">' + chuHan(g.t) + '</span><span class="dcl-ai">' + g.ds.map(tenEm).join(', ') + '</span></li>';
+          }).join('') + (trong.length ? '<li class="is-sai"><span class="dcl-dau">✗</span><span class="dcl-tl"><i class="tr-muted">bỏ trống</i></span><span class="dcl-ai">' + trong.map(tenEm).join(', ') + '</span></li>' : '');
+          return '<section class="dcl-cau"><div class="dcl-hoi"><b>Câu ' + (i + 1) + '</b> ' + (c.hoi ? chuHan(c.hoi) : '') +
+            (c.mau && c.loai !== 'W' ? '<div class="dcl-mau">Đáp án: ' + chuHan(c.mau) + '</div>' : '') +
+            '<span class="dcl-dem">' + (soSai ? soSai + ' em chưa đúng' : 'cả lớp đúng') + '</span></div>' +
+            (dong ? '<ul class="dcl-ds">' + dong + '</ul>' : '<p class="tr-muted">Chưa em nào làm câu này.</p>') + '</section>';
+        }).join('') || '<p>Câu nào các em cũng làm đúng.</p>';
+      };
+      var emHtml = function (chiSai) {
+        return em.map(function (e) {
+          var hang = d.cau.map(function (c, i) {
+            var o = e.o[c.ma];
+            if (!o && e.kieu === 'nhap') return '';
+            if (chiSai && o && o[1] >= 1) return '';
+            return '<li class="' + (o ? lop(o[1]) : 'is-sai') + '"><span class="dcl-so">' + (i + 1) + '</span><span class="dcl-tl">' + (c.hoi && c.loai !== 'W' ? '<small class="dcl-hoinho">' + chuHan(c.hoi) + '</small>' : '') + (o ? chuHan(o[0]) : '<i class="tr-muted">bỏ trống</i>') + '</span>' +
+              (o && o[1] < 1 && c.mau && c.loai !== 'W' ? '<small class="dcl-mau">→ ' + chuHan(c.mau) + '</small>' : '') + '</li>';
+          }).join('');
+          var dauEm = e.kieu === 'nop' ? '<b class="deoa-d">' + so(e.diem) + '</b><small>/10 · đúng ' + e.dung + '/' + e.tong + ' câu' + (e.muon ? ' · nộp muộn' : '') + (e.tt === 'lam-lai' ? ' · đang làm lại' : '') + '</small>'
+            : '<span class="tr-muted">✏️ đang làm dở ' + e.so + '/' + e.tong + ' câu' + (e.luc ? ' · lần cuối ' + new Date(e.luc).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'numeric' }) : '') + ' — chưa tính điểm</span>';
+          return '<section class="dcl-em"><div class="dcl-emdau"><b>' + esc(ten[e.hs]) + '</b> ' + dauEm +
+            (e.kieu === 'nop' && moEm ? '<button type="button" class="btn btn-outline" data-chamem="' + esc(e.hs) + '">Chấm / sửa điểm</button>' : '') + '</div>' +
+            (hang ? '<ol class="dcl-ds dcl-dsem">' + hang + '</ol>' : '<p class="tr-muted">' + (chiSai ? 'Em làm đúng hết.' : 'Chưa có câu trả lời.') + '</p>') + '</section>';
+        }).join('');
+      };
+      var m = cuaSo('<h3>Bài làm cả lớp</h3><p class="tr-muted">' + esc(tenDe) + ' · ' + soNop + ' em đã nộp' + (soNhap ? ' · ' + soNhap + ' em đang làm dở (✏️, máy chấm tạm, chưa tính điểm)' : '') + '</p>' +
+        (!em.length ? '<p>Chưa em nào làm đề này.</p>' :
+        '<div class="dcl-thanh"><div class="dcl-tab" role="tablist"><button type="button" role="tab" data-xem="cau" aria-selected="true">Theo từng câu</button><button type="button" role="tab" data-xem="em" aria-selected="false">Theo từng em</button></div>' +
+        '<label class="dcl-loc"><input type="checkbox" data-chisai> Chỉ hiện câu sai</label><button type="button" class="btn btn-outline" data-in>🖨 In</button></div>' +
+        '<p class="kh-a-nho">✓ đúng · ½ đúng một phần · ✗ sai · ✏️ em đang làm dở. Câu giống nhau được gom lại, bên phải là tên các em viết câu đó.</p><div class="dcl-than"></div>') +
+        '<div class="kh-a-luu">' + DONG + '</div>');
+      if (!em.length) return;
+      var xem = 'cau', than = $('.dcl-than', m), chk = $('[data-chisai]', m);
+      var ve2 = function () {
+        than.innerHTML = xem === 'cau' ? cauHtml(chk.checked) : emHtml(chk.checked);
+        $all('[data-chamem]', than).forEach(function (b) { b.addEventListener('click', function () { moEm(b.getAttribute('data-chamem')); }); });
+      };
+      $all('[data-xem]', m).forEach(function (b) {
+        b.addEventListener('click', function () { xem = b.getAttribute('data-xem'); $all('[data-xem]', m).forEach(function (y) { y.setAttribute('aria-selected', y === b); }); ve2(); });
+      });
+      chk.addEventListener('change', ve2);
+      $('[data-in]', m).addEventListener('click', function () { document.documentElement.classList.add('dcl-dang-in'); window.print(); setTimeout(function () { document.documentElement.classList.remove('dcl-dang-in'); }, 500); });
+      ve2();
+    }).catch(function (e) { alert(e.message); });
+  }
+  window.HyvAdminDeOn = { moi: moi, ve: ve, gan: gan, moBai: moBai, moThongKe: moThongKe, moCaLop: moCaLop, cuaSo: cuaSo };
 })();

@@ -174,7 +174,7 @@
         if (dm.chua) tom.push('<span class="kh-a-so">○ ' + dm.chua + ' chưa làm</span>');
         return '<li><span class="kh-a-ic">' + (L.ic || '') + '</span><div><b>' + esc(x.loai === 'anh' ? x.tieuDe : x.ten) + '</b>' +
           '<span class="tr-muted"> · ' + (x.soCau ? x.soCau + ' câu · ' : '') + 'hạn ' + ngayNgan(x.han) + '</span>' + (x.ghiChu ? '<div class="tr-muted">📝 ' + esc(x.ghiChu) + '</div>' : '') +
-          '<div class="kh-a-tom">' + tom.join('') + (x.loai === 'de-on' && dm.cham ? '<button type="button" class="kh-a-chip" data-thongke="' + esc(x.id) + '">Câu cả lớp hay sai</button>' : '') + '</div></div></li>';
+          '<div class="kh-a-tom">' + tom.join('') + (x.loai === 'de-on' && (dm.cham || dm.dang || dm.lamLai) ? '<button type="button" class="kh-a-chip kh-a-chip-chinh" data-calop="' + esc(x.id) + '">📋 Xem bài cả lớp</button>' : '') + (x.loai === 'de-on' && dm.cham ? '<button type="button" class="kh-a-chip" data-thongke="' + esc(x.id) + '">Câu cả lớp hay sai</button>' : '') + '</div></div></li>';
       }).join('');
       var mo = !!S.mo[b.id];
       return '<section class="kh-a-buoi">' +
@@ -558,10 +558,18 @@
         '<td>' + (co || m.tt === 'lam-lai' ? '<button type="button" class="btn btn-outline" data-xembai="' + esc(h.id) + '">Xem bài</button>' : '') + '</td></tr>';
     }).join('');
     var m = window.HyvAdminDeOn.cuaSo('<h3>Điểm cả lớp</h3><p class="tr-muted">' + esc(it.ten) + ' · ' + nop.length + '/' + hs.length + ' em đã nộp' + (tb != null ? ' · trung bình ' + diemDep(tb) : '') + '</p>' +
+      '<p><button type="button" class="btn btn-primary" data-calopm>📋 Xem bài cả lớp (tất cả câu trả lời)</button></p>' +
       '<p class="kh-a-nho">Điểm là lần nộp đầu tiên; các lần sau em làm để luyện. Bấm <b>Xem bài</b> để xem từng câu em viết, đáp án mẫu và máy chấm thế nào — câu em viết đúng mà máy chưa nhận thì cô bấm lại điểm câu đó.</p>' +
       '<div class="deoa-bang"><table><thead><tr><th>#</th><th>Học sinh</th><th>Điểm</th><th>Kết quả</th><th></th></tr></thead><tbody>' + dong + '</tbody></table></div>' +
       '<div class="kh-a-luu"><button type="button" class="btn btn-outline" data-dong>Đóng</button></div>');
     $all('[data-xembai]', m).forEach(function (b) { b.addEventListener('click', function () { moDe(bt, b.getAttribute('data-xembai')); }); });
+    $('[data-calopm]', m).addEventListener('click', function () { moCaLop(bt); });
+  }
+  function moCaLop(bt) {
+    var ten = '';
+    (S.d.buoi || []).forEach(function (b) { b.bt.forEach(function (x) { if (x.id === bt) ten = x.ten; }); });
+    var hs = (S.d.hs || []).filter(function (h) { return h.tk; }).map(function (h) { return { id: h.id, ten: h.ten }; });
+    window.HyvAdminDeOn.moCaLop(api, bt, ten, hs, function (id) { moDe(bt, id); });
   }
   // cau lop da duoc giao trong cac de truoc (trinh soan uu tien cau chua dung)
   function cauDaGiao(it) {
@@ -765,6 +773,7 @@
     });
     $all('[data-mode]', h).forEach(function (b) { b.addEventListener('click', function () { var p = b.getAttribute('data-mode').split('|'); moDe(p[0], p[1]); }); });
     $all('[data-diemlop]', h).forEach(function (b) { b.addEventListener('click', function () { moDiemLop(b.getAttribute('data-diemlop')); }); });
+    $all('[data-calop]', h).forEach(function (b) { b.addEventListener('click', function () { moCaLop(b.getAttribute('data-calop')); }); });
     $all('[data-thongke]', h).forEach(function (b) {
       b.addEventListener('click', function () { var id = b.getAttribute('data-thongke'), ten = ''; S.d.buoi.forEach(function (x) { x.bt.forEach(function (y) { if (y.id === id) ten = y.ten; }); }); window.HyvAdminDeOn.moThongKe(api, id, ten); });
     });

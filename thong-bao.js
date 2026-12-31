@@ -49,10 +49,12 @@ const LOAI = ['bai', 'cham', 'nhac', 'tu'];
 // Giu chan (2026-12-15): 'quay' = nhac em nghi lau (thay nhac buoi toi), 'tuan' = tong ket tuan sang thu Hai,
 // 'mail' = email nhac quay lai (Brevo). Hoc sinh tat 'quay'/'tuan' bang chinh o "Nhắc học buổi tối" (PREF_CUA).
 // 'chuc' (2026-12-27) = ban cung lop tang loi chuc tren Cay chuc Tet — toi da 1 tin / ngay / em, tat chung voi 'Nhắc học buổi tối'.
-const LOAI_CFG = LOAI.concat(['quay', 'tuan', 'mail', 'chuoi', 'chuc', 'lich']);
-const PREF_CUA = { quay: 'nhac', tuan: 'nhac', chuoi: 'nhac', chuc: 'nhac', lich: 'bai' };
+// 'nammoi' (2026-12-31, co yeu cau) = loi chuc mung nam moi dung 0 gio ngay 1/1 — ngoai le duy nhat cua gio yen lang
+//   va gioi han 3 tin/ngay; 1 tin / em / nam; tat chung voi 'Nhắc học buổi tối'.
+const LOAI_CFG = LOAI.concat(['quay', 'tuan', 'mail', 'chuoi', 'chuc', 'lich', 'nammoi']);
+const PREF_CUA = { quay: 'nhac', tuan: 'nhac', chuoi: 'nhac', chuc: 'nhac', lich: 'bai', nammoi: 'nhac' };
 const GIO_LICH = 20 * 60;          // nhac 'mai co buoi hoc': 20:00
-const MAC_DINH_CFG = { bai: true, cham: true, nhac: true, tu: true, quay: true, tuan: true, mail: true, chuoi: true, chuc: true, lich: true, gioNhac: '19:30', gioTu: '07:00' };
+const MAC_DINH_CFG = { bai: true, cham: true, nhac: true, tu: true, quay: true, tuan: true, mail: true, chuoi: true, chuc: true, lich: true, nammoi: true, gioNhac: '19:30', gioTu: '07:00' };
 const GIO_CHUOI = 20 * 60 + 45;  // nhac giu chuoi: 20:45 (gio nhac toi muon hon thi theo gio do), truoc gio yen lang 21:30
 const CHUOI_TU = 3;              // chuoi tu 3 ngay moi nhac giu chuoi
 const NHO_MAU = 4;               // moi loai nho 4 mau gan nhat da gui cho em (khong lap lai)
@@ -1022,6 +1024,41 @@ module.exports = function (app, o) {
     return { gui };
   }
 
+  /* ═════════════════ 🎆 chuc mung nam moi luc 0 gio 1/1 (gio VN) ═════════════════ */
+  // Chi chay 00:00–00:29 ngay 1/1. Ca lop deu nhan loi chuc trong Hop thu tren web; em da bat thong bao nhan
+  // them 1 tin tren dien thoai (khoa 'nammoi:<nam>' chan gui lap, ke ca khi may chu khoi dong lai).
+  async function chucNamMoi(epChay) {
+    if (!bat() || !cfg.nammoi) return null;
+    const day = homNay();
+    if (!epChay && (day.slice(5) !== '01-01' || phutVN() >= 30)) return null;
+    const nam = day.slice(0, 4);
+    const da = await docKv('push-nammoi');
+    if (!epChay && da && da.nam === nam) return null;
+    await ghiKv('push-nammoi', { nam, luc: bayGio() });
+    const tin = { title: '🎆 Chúc mừng năm mới ' + nam + '!', body: '新年快乐 Xīnnián kuàilè! Cô chúc em năm mới thật vui, khỏe mạnh và học tiếng Trung tiến bộ mỗi ngày.', tag: 'nam-moi', url: '/?nam-moi=1' };
+    const hopTin = { khoa: 'nammoi:' + nam, loai: 'chuc', t: tin.title, b: tin.body, u: '/?nam-moi=1' };
+    try {
+      if (o.hopThu && o.hopThu.themNhieu && o.loadClassState) {
+        const st = await o.loadClassState();
+        const ids = Object.keys(st.members || {});
+        if (ids.length) await o.hopThu.themNhieu(ids, hopTin);
+      }
+    } catch (e) { console.warn('Chuc nam moi: hop thu loi —', e.message); }
+    const coMay = await nguoiCoMay();
+    let gui = 0;
+    for (const uid of Object.keys(coMay)) {
+      if (!(await duocGui(uid, 'nammoi')) || !(await giuKhoa(uid, 'nammoi:' + nam))) continue;
+      hop(uid, hopTin);
+      const may = await subCua(uid);
+      const kq = await Promise.all(may.map((x) => guiMay(x, tin, 3 * 3600)));
+      const ok = kq.filter(Boolean).length;
+      await themLog({ uid, loai: 'nammoi', day, tt: ok ? 'gui' : 'loi', tao: bayGio(), gui: bayGio(), ok, loi: kq.length - ok });
+      if (ok) gui++;
+    }
+    console.log('Chuc nam moi ' + nam + ': gui ' + gui + ' em');
+    return { gui };
+  }
+
   /* ═════════════════ lich chay moi phut ═════════════════ */
   let dangChay = false, ngayDon = '';
   async function moiPhut() {
@@ -1031,6 +1068,7 @@ module.exports = function (app, o) {
       await chuanBi();
       try { await emailQuay(); } catch (e) { console.error('Email nhac quay lai: lich chay loi —', e.message); }
       if (!bat()) return;
+      try { await chucNamMoi(); } catch (e) { console.error('Chuc nam moi loi —', e.message); }
       await guiHangCho();
       await nhacToi();
       await nhacGiuChuoi();

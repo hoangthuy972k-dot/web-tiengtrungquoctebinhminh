@@ -258,7 +258,7 @@ setImmediate(() => {
 // nen khong phai sua tung file bai hoc. Bo qua phong thi HSK (/exam/test/) de hoc
 // sinh khong hoi AI trong luc thi, va bo qua trang quan tri.
 // zalo-noi.js: nut "Hỏi cô qua Zalo" vao cot nut noi (chi hien khi co da dien link o /admin).
-const WIDGET_TAGS = '<link rel="stylesheet" href="/css/widgets.css" />\n<script src="/js/widgets.js" defer></script>\n<script src="/js/zalo-noi.js" defer></script>\n';
+const WIDGET_TAGS = '<link rel="stylesheet" href="/css/widgets.css" />\n<script src="/js/widgets.js" defer></script>\n<script src="/js/zalo-noi.js" defer></script>\n' + '<script src="/js/nam-moi.js" defer></script>\n'; // nam-moi.js: dem nguoc + loi chuc Tet Duong lich, tu tat ngoai 31/12–1/1
 // Trang lop.html la man hinh chieu len lop — khong gan nut noi cho do roi mat.
 const WIDGET_EXCLUDE_RE = /[\\/](exam[\\/]test[\\/]index\.html|admin\.html|lop\.html|choi\.html|quet\.html|nghieng\.html|van-dong\.html|dk\.html|dua\.html|hsk30\.html|thi-lop\.html|tiem\.html|ho-chieu\.html|diem-danh\.html|dd\.html)$/;
 // Bao loi tren may hoc sinh (public/js/bao-loi.js -> loi-may.js): chen som trong <head> moi trang, tru trang quan tri

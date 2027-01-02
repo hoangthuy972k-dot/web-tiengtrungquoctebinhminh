@@ -52,6 +52,57 @@ async function gonJs(s) {
   return r.code + '\n';
 }
 
+// Goi CSS (2027-01-02): khoi <!--goi:TEN--> ... <!--/goi--> trong trang HTML -> public/css/goi-TEN.css
+// (noi cac file theo dung thu tu, moi file da bo chu thich). Dong dau "/" "*goi:<dau>*" "/" = sha1 cua danh sach
+// dau tung file nguon; server.js (goiCss) chi thay khoi the bang 1 the khi dau khop -> quen chay tool thi trang dung cac file le.
+const GOI = [{ trang: 'index.html', ten: 'trang-chu' }];
+const GOI_RE = /<!--goi:([a-z0-9-]+)-->([\s\S]*?)<!--\/goi-->/;
+function dsGoi(html) {
+  const m = html.match(GOI_RE);
+  if (!m) return null;
+  return { ten: m[1], tep: [...m[2].matchAll(/<link rel="stylesheet" href="\/(css\/[^"?#]+\.css)"/g)].map((x) => x[1]) };
+}
+function dauGoi(tep) { return dau(Buffer.from(tep.map((r) => r + ':' + dau(fs.readFileSync(path.join(GOC, r)))).join('\n'))); }
+// ngoac {} phai can bang trong tung file (bo chuoi + chu thich) — mot file loi khong duoc lam hong cac file sau trong goi
+function canNgoac(s) {
+  let d = 0;
+  for (let i = 0, n = s.length; i < n; i++) {
+    const c = s[i];
+    if (c === '"' || c === "'") { let j = i + 1; while (j < n && s[j] !== c && s[j] !== '\n') { if (s[j] === '\\') j++; j++; } i = j; continue; }
+    if (c === '/' && s[i + 1] === '*') { const j = s.indexOf('*/', i + 2); i = j < 0 ? n : j + 1; continue; }
+    if (c === '{') d++; else if (c === '}') { d--; if (d < 0) return false; }
+  }
+  return d === 0;
+}
+function lamGoi(kiem) {
+  let loi = 0;
+  for (const g of GOI) {
+    const ds = dsGoi(fs.readFileSync(path.join(GOC, g.trang), 'utf8'));
+    if (!ds || ds.ten !== g.ten || !ds.tep.length) { console.log('LOI   goi ' + g.ten + ': khong thay khoi <!--goi:' + g.ten + '--> trong ' + g.trang); loi++; continue; }
+    const ra = path.join(GOC, 'css', 'goi-' + g.ten + '.css'), d = dauGoi(ds.tep);
+    if (kiem) {
+      let ok = false;
+      try { ok = fs.readFileSync(ra, 'utf8').slice(0, 40).startsWith('/*goi:' + d + '*/'); } catch (e) { /* chua co */ }
+      console.log((ok ? 'khop  ' : 'LECH  ') + 'css/goi-' + g.ten + '.css (' + ds.tep.length + ' file)');
+      if (!ok) loi++;
+      continue;
+    }
+    const phan = [];
+    let hong = '';
+    for (const r of ds.tep) {
+      const s = fs.readFileSync(path.join(GOC, r), 'utf8').replace(/^\uFEFF/, '');
+      if (/@import|@charset/i.test(s.replace(/\/\*[\s\S]*?\*\//g, ''))) { hong = r + ' co @import/@charset'; break; }
+      if (!canNgoac(s)) { hong = r + ' lech ngoac {}'; break; }
+      phan.push(gonCss(s));
+    }
+    if (hong) { loi++; try { fs.unlinkSync(ra); } catch (e) { /* khong co */ } console.log('LOI   goi ' + g.ten + ': ' + hong + ' (bo goi, trang dung cac file le)'); continue; }
+    const out = '/*goi:' + d + '*/\n' + phan.join('');
+    fs.writeFileSync(ra, out);
+    console.log(('css/goi-' + g.ten + '.css').padEnd(22), String(ds.tep.length).padStart(8), 'file ->', String(Buffer.byteLength(out)).padStart(8));
+  }
+  return loi;
+}
+
 (async () => {
   const kiem = process.argv.includes('--kiem');
   let loi = 0, tong0 = 0, tong1 = 0;
@@ -80,5 +131,6 @@ async function gonJs(s) {
     }
   }
   if (!kiem) console.log('Tong', tong0, '->', tong1);
+  loi += lamGoi(kiem);
   process.exit(loi ? 1 : 0);
 })();

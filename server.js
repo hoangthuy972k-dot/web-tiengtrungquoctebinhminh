@@ -293,6 +293,29 @@ function banGon(url) {
     return c.ok ? g : null;
   } catch (e) { return null; }
 }
+// Goi CSS (tools/gon/gon.js): khoi <!--goi:TEN--> ... <!--/goi--> -> 1 the /css/goi-TEN.css khi dong dau goi
+// khop dau cac file le hien tai; lech / chua co goi thi giu nguyen cac the le (chi bo 2 dong danh dau).
+const GOI_RE = /<!--goi:([a-z0-9-]+)-->\r?\n?([\s\S]*?)<!--\/goi-->\r?\n?/g;
+function dauTep(rel) {
+  const fp = path.join(PUBLIC_DIR, rel), st = fs.statSync(fp), k = st.mtimeMs + ':' + st.size;
+  let c = gonNho.get('dau:' + rel);
+  if (!c || c.k !== k) { c = { k, d: crypto.createHash('sha1').update(fs.readFileSync(fp)).digest('hex').slice(0, 12) }; gonNho.set('dau:' + rel, c); }
+  return c.d;
+}
+function goiCss(html) {
+  return html.replace(GOI_RE, (m, ten, khoi) => {
+    try {
+      const tep = [...khoi.matchAll(/<link rel="stylesheet" href="\/(css\/[^"?#]+\.css)"/g)].map((x) => x[1]);
+      const d = crypto.createHash('sha1').update(tep.map((r) => r + ':' + dauTep(r)).join('\n')).digest('hex').slice(0, 12);
+      const gp = path.join(PUBLIC_DIR, 'css', 'goi-' + ten + '.css');
+      const dong = Buffer.alloc(40);
+      const fd = fs.openSync(gp, 'r');
+      try { fs.readSync(fd, dong, 0, 40, 0); } finally { fs.closeSync(fd); }
+      if (tep.length && dong.toString('utf8').startsWith('/*goi:' + d + '*/')) return '<link rel="stylesheet" href="/css/goi-' + ten + '.css" />\n';
+    } catch (e) { /* chua co goi */ }
+    return khoi;
+  });
+}
 function sendVersionedHtml(res, filePath) {
   const tn = taiNguyen();
   const st = fs.statSync(filePath);
@@ -306,6 +329,7 @@ function sendVersionedHtml(res, filePath) {
     }
     if (!/[\\/](admin|offline)\.html$/.test(filePath) && html.indexOf('/js/bao-loi.js') === -1) html = html.replace(/<meta charset="[^"]*"\s*\/?>\r?\n?/i, (m) => m + BAO_LOI_TAG);
     html = html.replace(/<meta[^>]*\bdata-chi-tep\b[^>]*>\n?/g, ''); // the chi danh cho khi CDN phuc vu thang file .html (vd admin.html -> /bao-cao)
+    if (html.indexOf('<!--goi:') >= 0) html = goiCss(html);
     html = html.replace(ASSET_REF_RE, (m, before, url, after) => { const u = banGon(url) || url; return before + u + '?v=' + dauChoUrl(u) + after; });
     html = html.replace(/<html\b/i, '<html data-av="' + tn.ver + '"'); // ma chung cho file tu nap khi khong co /asset-map
     c = { k, html, etag: 'W/"' + crypto.createHash('sha1').update(html).digest('base64').slice(0, 27) + '"' };

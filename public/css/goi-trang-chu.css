@@ -1,4 +1,4 @@
-/*goi:3020dd6de67e*/
+/*goi:6e982690ef2c*/
 :root {
 --color-red-800: #8a241d;
 --color-red-700: #a82d24;
@@ -10769,6 +10769,8 @@ nav#homeMoi .hm-luot { --hm-nen: #ffe9e2; --hm-dam: #e2553f; }
 nav#homeMoi .hm-tin { --hm-nen: #e6f2f6; --hm-dam: #2f8fb0; }
 nav#homeMoi .hm-qua { --hm-nen: #fff1c9; --hm-dam: #e9a23b; }
 nav#homeMoi .hm-lua { --hm-nen: #ffe8cf; --hm-dam: #f07f2b; }
+nav#homeMoi .hm-nk { --hm-nen: #e3f0eb; --hm-dam: #2f6f62; }
+nav#homeMoi .hm-nk.is-cho-em::after { content: ''; position: absolute; top: 12px; right: 12px; width: 10px; height: 10px; border-radius: 50%; background: #2f6f62; box-shadow: 0 0 0 3px rgba(47, 111, 98, .25); }
 nav#homeMoi .hm-so {
 position: absolute; top: 10px; right: 10px; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 999px;
 display: grid; place-items: center; background: #e2553f; color: #fff; font-size: .78rem; font-weight: 800;

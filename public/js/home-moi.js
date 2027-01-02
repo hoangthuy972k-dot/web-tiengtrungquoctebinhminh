@@ -72,12 +72,24 @@
     }).catch(function () { /* giu chu mac dinh */ });
   }
 
+  // O Nhat ky 1 cau (nhat-ky.js): "Hôm nay viết chưa?" / "🔥 4 ngày liền" / "Cô đã đọc câu của em"
+  var NK = document.getElementById('hmNk'), NK_NHO = document.getElementById('hmNkNho');
+  function nhatKy() {
+    if (!NK || !NK_NHO) return;
+    if (!token()) { chu(NK_NHO, 'Viết 1 câu tiếng Trung'); return; }
+    lay('/api/nhat-ky/nho').then(function (d) {
+      chu(NK_NHO, !d.viet ? (d.chuoi > 0 ? '🔥 ' + d.chuoi + ' ngày · viết hôm nay nhé' : 'Hôm nay viết chưa?') : d.coNhan ? 'Cô đã đọc câu của em ✓' : '✓ Đã viết · ' + d.chuoi + ' ngày liền');
+      NK.classList.toggle('is-cho-em', !d.viet);
+    }).catch(function () { /* giu chu mac dinh */ });
+  }
+
   function capNhat() {
     if (Date.now() - lanCuoi < 60000) return;
     lanCuoi = Date.now();
     tinMoi();
     lua();
     chuc();
+    nhatKy();
   }
   capNhat();
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') capNhat(); });

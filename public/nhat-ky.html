@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<!-- Mo thang nhat-ky.html (CDN phuc vu, JS/CSS khong co ?v=) -> chuyen sang /nhat-ky qua Node; Node xoa the nay. -->
+<meta http-equiv="refresh" content="0;url=/nhat-ky" data-chi-tep>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#2f6f62">
+<link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hi Hán">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Nhật ký một câu 一句话日记 · Hi Hán 喜汉</title>
+<meta name="description" content="Mỗi ngày viết một câu tiếng Trung với từ em đã học. Máy kiểm tra ngay, cô đọc và khen, giữ chuỗi ngày viết.">
+<meta property="og:title" content="📔 Nhật ký một câu — mỗi ngày một câu tiếng Trung">
+<meta property="og:description" content="Viết một câu có từ hôm nay, nhận sao và lời khen của cô.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/nhat-ky.css">
+</head>
+<body class="nk">
+
+<header class="nk-top">
+  <a class="nk-ve" href="/"><span aria-hidden="true">←</span> Trang chủ</a>
+  <span class="nk-chuoi" id="nkChuoi" hidden></span>
+</header>
+
+<main class="nk-main">
+  <section class="nk-dau">
+    <p class="nk-nho">Mỗi ngày một câu</p>
+    <h1>Nhật ký một câu <span lang="zh-CN">一句话日记</span></h1>
+    <p class="nk-luat">Mỗi ngày web chọn một <b>từ em đã học</b>. Em viết <b>một câu tiếng Trung</b> có từ đó, về chuyện của em hôm nay. Cô sẽ đọc và nhận xét.</p>
+  </section>
+
+  <section class="nk-trang" id="nkHom" aria-live="polite">
+    <p class="nk-cho">Đang mở sổ…</p>
+  </section>
+
+  <section class="nk-khoi" id="nkLichKhoi" hidden>
+    <h2>28 ngày gần đây</h2>
+    <div class="nk-lich" id="nkLich" role="list"></div>
+  </section>
+
+  <section class="nk-khoi" id="nkDsKhoi" hidden>
+    <h2>Các trang nhật ký của em</h2>
+    <ol class="nk-ds" id="nkDs"></ol>
+  </section>
+
+  <section class="nk-khoi nk-co" id="nkCo" hidden></section>
+  <p class="nk-co-mo" id="nkCoMo"></p>
+</main>
+
+<script src="/js/doc-zh.js"></script>
+<script src="/js/nhat-ky.js"></script>
+</body>
+</html>

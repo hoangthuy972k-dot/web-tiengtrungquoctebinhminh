@@ -45,6 +45,8 @@ nav#homeMoi .hm-luot { --hm-nen: #ffe9e2; --hm-dam: #e2553f; }
 nav#homeMoi .hm-tin { --hm-nen: #e6f2f6; --hm-dam: #2f8fb0; }
 nav#homeMoi .hm-qua { --hm-nen: #fff1c9; --hm-dam: #e9a23b; }
 nav#homeMoi .hm-lua { --hm-nen: #ffe8cf; --hm-dam: #f07f2b; }
+nav#homeMoi .hm-nk { --hm-nen: #e3f0eb; --hm-dam: #2f6f62; }
+nav#homeMoi .hm-nk.is-cho-em::after { content: ''; position: absolute; top: 12px; right: 12px; width: 10px; height: 10px; border-radius: 50%; background: #2f6f62; box-shadow: 0 0 0 3px rgba(47, 111, 98, .25); }
 
 /* Bảng tin có tin mới: chấm đỏ đếm số */
 nav#homeMoi .hm-so {

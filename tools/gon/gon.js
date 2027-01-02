@@ -21,7 +21,8 @@ const DS = [
   'css/style.css', 'css/lop.css', 'css/cap-tab.css'
 ];
 
-function dau(buf) { return crypto.createHash('sha1').update(buf).digest('hex').slice(0, 12); }
+// dau noi dung: doi CRLF -> LF truoc (git luu LF, may soan Windows co the checkout CRLF) de may chu Linux tinh ra cung dau
+function dau(buf) { return crypto.createHash('sha1').update(Buffer.from(buf.toString('utf8').replace(/\r\n/g, '\n'), 'utf8')).digest('hex').slice(0, 12); }
 function tenGon(rel) { return rel.replace(/\.(js|css)$/, '.gon.$1'); }
 
 // CSS: bo chu thich ngoai chuoi, cat khoang trang dau/cuoi dong, bo dong trong. Khong dong vao gia tri.

@@ -273,6 +273,8 @@ const htmlNho = new Map();
 // Ban rut gon (tools/gon/gon.js): /js/app.js -> /js/app.gon.js khi dong dau ban gon ghi dung dau
 // noi dung file goc hien tai (sha1 12 ky tu); lech / chua co thi tra null -> trang dung file goc.
 const gonNho = new Map();
+// dau 12 ky tu cua noi dung, CRLF -> LF truoc (giong tools/gon/gon.js)
+function dauLF(buf) { return crypto.createHash('sha1').update(Buffer.from(buf.toString('utf8').replace(/\r\n/g, '\n'), 'utf8')).digest('hex').slice(0, 12); }
 function banGon(url) {
   const g = url.replace(/\.(js|css)$/, '.gon.$1');
   if (g === url || url.indexOf('.gon.') >= 0) return null;
@@ -283,7 +285,7 @@ function banGon(url) {
     const k = st.mtimeMs + ':' + st.size + ':' + sg.mtimeMs + ':' + sg.size;
     let c = gonNho.get(url);
     if (!c || c.k !== k) {
-      const d = crypto.createHash('sha1').update(fs.readFileSync(fp)).digest('hex').slice(0, 12);
+      const d = dauLF(fs.readFileSync(fp));
       const dong = Buffer.alloc(30);
       const fd = fs.openSync(gp, 'r');
       try { fs.readSync(fd, dong, 0, 30, 0); } finally { fs.closeSync(fd); }
@@ -299,7 +301,7 @@ const GOI_RE = /<!--goi:([a-z0-9-]+)-->\r?\n?([\s\S]*?)<!--\/goi-->\r?\n?/g;
 function dauTep(rel) {
   const fp = path.join(PUBLIC_DIR, rel), st = fs.statSync(fp), k = st.mtimeMs + ':' + st.size;
   let c = gonNho.get('dau:' + rel);
-  if (!c || c.k !== k) { c = { k, d: crypto.createHash('sha1').update(fs.readFileSync(fp)).digest('hex').slice(0, 12) }; gonNho.set('dau:' + rel, c); }
+  if (!c || c.k !== k) { c = { k, d: dauLF(fs.readFileSync(fp)) }; gonNho.set('dau:' + rel, c); }
   return c.d;
 }
 function goiCss(html) {

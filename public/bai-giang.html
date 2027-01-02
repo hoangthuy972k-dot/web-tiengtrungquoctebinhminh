@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<!-- Mo thang bai-giang.html (CDN phuc vu, JS/CSS khong co ?v=) -> chuyen sang /bai-giang qua Node; Node xoa the nay. -->
+<meta http-equiv="refresh" content="0;url=/bai-giang" data-chi-tep>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1d1620">
+<link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png">
+<title>Bài giảng · Hi Hán 喜汉</title>
+<meta name="description" content="Slide bài giảng của cô cho từng bài học — dành cho học sinh đã đăng nhập.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/bai-giang.css">
+</head>
+<body class="bg">
+
+<!-- danh sach bo slide -->
+<main class="bg-ds" id="bgDs" hidden>
+  <header class="bg-ds-dau">
+    <a class="bg-ve" href="/"><span aria-hidden="true">←</span> Trang chủ</a>
+    <div class="bg-ds-tieu">
+      <p class="bg-ds-nho">Slide cô dùng trên lớp</p>
+      <h1>Bài giảng</h1>
+      <p class="bg-ds-mo">Xem lại từng trang cô đã giảng: bấm mũi tên hoặc vuốt để chuyển trang, bấm ▦ để xem tất cả các trang của bài.</p>
+    </div>
+    <span class="bg-ds-an" aria-hidden="true" lang="zh-CN">课件</span>
+  </header>
+  <p class="bg-bao" id="bgBao" hidden></p>
+  <div id="bgTiep"></div>
+  <div id="bgNhom"></div>
+</main>
+
+<!-- man chieu -->
+<div class="bg-chieu" id="bgChieu" hidden>
+  <header class="bg-thanh" id="bgThanh">
+    <button type="button" class="bg-nut" id="bgVe" aria-label="Về danh sách bài giảng">←</button>
+    <h1 class="bg-ten" id="bgTen"></h1>
+    <span class="bg-dem" id="bgDem" aria-live="polite"></span>
+    <button type="button" class="bg-nut" id="bgLuoi" aria-label="Xem tất cả các trang (G)" title="Tất cả các trang (G)">▦</button>
+    <button type="button" class="bg-nut" id="bgToan" aria-label="Toàn màn hình (F)" title="Toàn màn hình (F)">⛶</button>
+  </header>
+  <div class="bg-san" id="bgSan">
+    <img id="bgAnh" alt="" referrerpolicy="origin" decoding="async">
+    <button type="button" class="bg-lui" id="bgLui" aria-label="Trang trước">‹</button>
+    <button type="button" class="bg-toi" id="bgToi" aria-label="Trang sau">›</button>
+    <p class="bg-cho" id="bgCho" hidden>Đang tải trang…</p>
+    <div class="bg-den" id="bgDen" hidden></div>
+  </div>
+  <div class="bg-tien" aria-hidden="true"><i id="bgTien"></i></div>
+  <div class="bg-am" id="bgAm" hidden></div>
+  <div class="bg-luoi" id="bgLuoiHop" hidden role="dialog" aria-modal="true" aria-label="Tất cả các trang">
+    <div class="bg-luoi-dau">
+      <b id="bgLuoiTen">Tất cả các trang</b>
+      <input type="search" id="bgTim" placeholder="Tìm theo chữ trên trang…" aria-label="Tìm trang">
+      <button type="button" class="bg-nut" id="bgLuoiDong" aria-label="Đóng">✕</button>
+    </div>
+    <ol class="bg-luoi-ds" id="bgLuoiDs"></ol>
+  </div>
+  <p class="bg-phim" id="bgPhim">← → chuyển trang · A nghe âm thanh · F toàn màn hình · G xem tất cả · B màn đen · gõ số + Enter để nhảy trang</p>
+</div>
+
+<script src="/js/bai-giang.js" defer></script>
+</body>
+</html>

@@ -10,7 +10,7 @@
   var TAB = [['tat', 'Tất cả'], ['on', 'Ôn bài'], ['goi', 'Gọi học sinh'], ['doi', 'Chia đội'], ['vd', 'Vận động'], ['dt', 'Thi đấu điện thoại']];
   // Muc dich cua tung the (khoa = data-game, t:data-test, hoac id the)
   var LOAI = {
-    thilop: ['dt', 'on'], kiemtra: ['goi', 'on'], noi: ['goi', 'on'], ufo: ['goi'], goiten: ['goi', 'doi'], rong: [], the: ['on'],
+    slide: ['on'], thilop: ['dt', 'on'], kiemtra: ['goi', 'on'], noi: ['goi', 'on'], ufo: ['goi'], goiten: ['goi', 'doi'], rong: [], the: ['on'],
     't:dictation': ['on'], 't:quiz': ['on'], 't:phatam': ['on', 'goi'], 't:paper': ['on'],
     nghieng: ['vd', 'goi'], chem: ['vd'], theduc: ['vd'], ngoisao: ['vd', 'goi'], dam: ['vd', 'goi'],
     zombie: ['on'], ghep: ['doi', 'on'], ochu: ['on'], luot: ['doi'], bay: ['on', 'dt', 'doi'], doantau: ['on', 'dt', 'doi'],
@@ -22,6 +22,7 @@
   };
   // Xem nhanh: b = 3 buoc cua thay co, hs = hoc sinh lam gi
   var XN = {
+    slide: { b: ['Chọn bài ở mục 2 (bài cuối đang chọn) rồi mở thẻ — slide mở ở thẻ mới.', 'Bấm mũi tên / bút trình chiếu để chuyển trang, F toàn màn hình, G xem tất cả, A nghe âm thanh của trang.', 'Chiếu xong quay lại thẻ Chế độ lớp học để chơi trò.'], hs: 'Theo dõi slide bài giảng; về nhà đăng nhập là xem lại được.' },
     thilop: { b: ['Chọn cấp HSK và đề trong kho thi thử.', 'Chiếu mã QR, đợi học sinh vào phòng rồi bấm bắt đầu — phần Nghe phát qua loa máy cô.', 'Hết giờ xem bảng điểm, thống kê từng câu; cần thì in đề giấy.'], hs: 'Quét QR, làm bài trên điện thoại như phòng thi thật, nộp là biết điểm.' },
     kiemtra: { b: ['Chọn bài ở mục 2 rồi mở thẻ.', 'Chọn trò (Hộp quà, Leo thang, Ghế nóng, Bốc thăm) và gọi một bạn lên.', 'Bấm đúng / sai từng câu — web gợi ý điểm và lưu vào cột Miệng.'], hs: 'Một bạn lên trả lời câu hỏi lấy từ bài đã học, cả lớp theo dõi.' },
     noi: { b: ['Chọn bài ở mục 2 rồi mở thẻ.', 'Máy đọc câu hỏi, đồng hồ đếm ngược.', 'Nghe câu trả lời, chấm rồi chuyển câu tiếp.'], hs: 'Nghe câu hỏi tiếng Trung và trả lời bằng lời trước khi hết giờ.' },
@@ -78,7 +79,7 @@
     nemtuyet: { b: ['Chọn bài, 2–6 tổ, số câu và số người tuyết mỗi tổ (3 / 5 / 7), mở trò — chơi trên bảng hoặc qua mã QR.', 'Tổ trả lời đúng được ném một quả cầu tuyết 雪球 vào tổ khác, hạ 1 người tuyết; tổ hết người tuyết thì đúng tiếp để đắp lại 1.', 'Chỉ còn một tổ trụ lại là 雪仗冠军; hết số câu (hoặc cô bấm Kết thúc) thì xếp theo số người tuyết còn lại, rồi tỉ lệ đúng.'], hs: 'Cả tổ cùng trả lời; qua mã QR thì bạn đúng nhanh nhất làm đội trưởng, chọn tổ để ném tuyết trên điện thoại.' },
     mualan: { b: ['Chọn bài, 2–4 tổ và số câu (10–50, tất cả hoặc số khác), mở trò — chơi trên bảng hoặc qua mã QR.', 'Tổ trả lời đúng: lân múa sang nhà tiếp theo trên phố Tết, được gia chủ lì xì 🧧; sai thì lỡ nhịp trống, trượt lùi nửa chặng.', 'Tổ múa tới cây lộc đầu tiên thắng — lân nhảy lên hái lộc 采青, pháo nổ chúc mừng.'], hs: 'Cả tổ cùng trả lời để lân của tổ múa nhanh nhất qua từng nhà, tới cây lộc hái lộc đầu xuân.' }
   };
-  var ID_KHOA = { lopKiemTraOpen: 'kiemtra', lopNoiOpen: 'noi', lopUfoOpen: 'ufo', lopGoiTenOpen: 'goiten', lopRongOpen: 'rong', lopTheOpen: 'the' };
+  var ID_KHOA = { lopKiemTraOpen: 'kiemtra', lopNoiOpen: 'noi', lopUfoOpen: 'ufo', lopGoiTenOpen: 'goiten', lopRongOpen: 'rong', lopTheOpen: 'the', lopSlideOpen: 'slide' };
 
   function $all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s) {

@@ -44,6 +44,8 @@ const AZURE_SPEECH_REGION = process.env.AZURE_SPEECH_REGION || '';
 // (trinh quan ly tep cua Hostinger bat giai nen vao thu muc rieng -> file nam o public_html/audio/audio/...)
 const AUDIO_BASE = (process.env.AUDIO_BASE || 'https://amthanh.hihanchinese.online/audio').replace(/\/+$/, '');
 const AUDIO_ORIGIN = new URL(AUDIO_BASE).origin; // CSP chi can ten mien
+// Anh slide bai giang (bai-giang.js) cung nam o ten mien phu; may thu dat SLIDE_BASE=http://localhost:PORT/slide-thu
+const SLIDE_ORIGIN = new URL(process.env.SLIDE_BASE || 'https://amthanh.hihanchinese.online/slide').origin;
 
 app.disable('x-powered-by');
 app.use(
@@ -54,7 +56,7 @@ app.use(
         styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
         fontSrc: ["'self'", 'https://fonts.gstatic.com'],
         scriptSrc: ["'self'"],
-        imgSrc: ["'self'", 'data:', 'blob:'],
+        imgSrc: ["'self'", 'data:', 'blob:', SLIDE_ORIGIN],
         mediaSrc: ["'self'", 'data:', 'blob:', AUDIO_ORIGIN],
         connectSrc: ["'self'", AUDIO_ORIGIN],
       },
@@ -260,7 +262,7 @@ setImmediate(() => {
 // zalo-noi.js: nut "Hỏi cô qua Zalo" vao cot nut noi (chi hien khi co da dien link o /admin).
 const WIDGET_TAGS = '<link rel="stylesheet" href="/css/widgets.css" />\n<script src="/js/widgets.js" defer></script>\n<script src="/js/zalo-noi.js" defer></script>\n' + '<script src="/js/nam-moi.js" defer></script>\n'; // nam-moi.js: dem nguoc + loi chuc Tet Duong lich, tu tat ngoai 31/12–1/1
 // Trang lop.html la man hinh chieu len lop — khong gan nut noi cho do roi mat.
-const WIDGET_EXCLUDE_RE = /[\\/](exam[\\/]test[\\/]index\.html|admin\.html|lop\.html|choi\.html|quet\.html|nghieng\.html|van-dong\.html|dk\.html|dua\.html|hsk30\.html|thi-lop\.html|tiem\.html|ho-chieu\.html|diem-danh\.html|dd\.html)$/;
+const WIDGET_EXCLUDE_RE = /[\\/](exam[\\/]test[\\/]index\.html|admin\.html|lop\.html|choi\.html|quet\.html|nghieng\.html|van-dong\.html|dk\.html|dua\.html|hsk30\.html|thi-lop\.html|tiem\.html|ho-chieu\.html|diem-danh\.html|dd\.html|bai-giang\.html)$/;
 // Bao loi tren may hoc sinh (public/js/bao-loi.js -> loi-may.js): chen som trong <head> moi trang, tru trang quan tri
 const BAO_LOI_TAG = '<script src="/js/bao-loi.js"></script>\n';
 const ASSET_REF_RE = /(<(?:script|link)\b[^>]*?\b(?:src|href)=")(\/(?:js|css|exam)\/[^"?#]+\.(?:js|css))(")/g;
@@ -328,7 +330,7 @@ app.get('/asset-map', (req, res) => {
 // CDN cua Hostinger phuc vu thang cac duong dan co duoi .html nen chung khong di
 // qua day, khong duoc dong dau ?v= va trinh duyet giu mai ban CSS/JS cu. Cac trang
 // dung thuong xuyen co them duong dan khong duoi file de luon qua Node.
-const CLEAN_PAGES = { '/lop': 'lop.html', '/choi': 'choi.html', '/quet': 'quet.html', '/nghieng': 'nghieng.html', '/van-dong': 'van-dong.html', '/dk': 'dk.html', '/dua': 'dua.html','/game': 'game.html', '/bao-cao': 'admin.html', '/admin': 'admin.html', '/hsk30': 'hsk30.html', '/nong-trai': 'nong-trai.html', '/truyen': 'truyen.html', '/shadowing': 'shadowing.html', '/shadowing-soan': 'shadowing-soan.html', '/the-chu': 'the-chu.html', '/moi-ngay': 'moi-ngay.html', '/dau': 'dau.html', '/thu-thach-lop': 'thu-thach-lop.html', '/khoa-hoc': 'khoa-hoc.html', '/tu-hom-nay': 'tu-hom-nay.html', '/tu-tien': 'tu-tien.html', '/tiem': 'tiem.html', '/ho-chieu': 'ho-chieu.html', '/thi-lop': 'thi-lop.html', '/xep-trinh-do': 'xep-trinh-do.html', '/vui-hoc': 'vui-hoc.html', '/giai-dau': 'giai-dau.html', '/so-tu': 'so-tu.html', '/diem-danh': 'diem-danh.html', '/dd': 'dd.html', '/lop-hoc': 'lop-hoc.html', '/thiep-tet': 'thiep-tet.html', '/bai-tet': 'bai-tet.html', '/thi': 'exam/test/index.html', '/luot': 'luot.html', '/bang-tin': 'bang-tin.html', '/cay-chuc': 'cay-chuc.html', '/ban-lop': 'ban-lop.html', '/tai-khoan': 'tai-khoan.html', '/tham-tu': 'tham-tu.html', '/mat-that': 'mat-that.html', '/ten-han': 'ten-han.html', '/ca-lop': 'ca-lop.html' };
+const CLEAN_PAGES = { '/lop': 'lop.html', '/choi': 'choi.html', '/quet': 'quet.html', '/nghieng': 'nghieng.html', '/van-dong': 'van-dong.html', '/dk': 'dk.html', '/dua': 'dua.html','/game': 'game.html', '/bao-cao': 'admin.html', '/admin': 'admin.html', '/hsk30': 'hsk30.html', '/nong-trai': 'nong-trai.html', '/truyen': 'truyen.html', '/shadowing': 'shadowing.html', '/shadowing-soan': 'shadowing-soan.html', '/the-chu': 'the-chu.html', '/moi-ngay': 'moi-ngay.html', '/dau': 'dau.html', '/thu-thach-lop': 'thu-thach-lop.html', '/khoa-hoc': 'khoa-hoc.html', '/tu-hom-nay': 'tu-hom-nay.html', '/tu-tien': 'tu-tien.html', '/tiem': 'tiem.html', '/ho-chieu': 'ho-chieu.html', '/thi-lop': 'thi-lop.html', '/xep-trinh-do': 'xep-trinh-do.html', '/vui-hoc': 'vui-hoc.html', '/giai-dau': 'giai-dau.html', '/so-tu': 'so-tu.html', '/diem-danh': 'diem-danh.html', '/dd': 'dd.html', '/lop-hoc': 'lop-hoc.html', '/thiep-tet': 'thiep-tet.html', '/bai-tet': 'bai-tet.html', '/thi': 'exam/test/index.html', '/luot': 'luot.html', '/bang-tin': 'bang-tin.html', '/cay-chuc': 'cay-chuc.html', '/ban-lop': 'ban-lop.html', '/tai-khoan': 'tai-khoan.html', '/tham-tu': 'tham-tu.html', '/mat-that': 'mat-that.html', '/ten-han': 'ten-han.html', '/ca-lop': 'ca-lop.html', '/bai-giang': 'bai-giang.html' };
 
 // Trang Phat am da bo: ai con giu duong dan cu thi dua ve trang chu
 app.get(['/phat-am', '/phat-am.html'], (req, res) => res.redirect(301, '/'));
@@ -2166,7 +2168,7 @@ const HOC_THEM_DEPS = {
   dsTaiKhoanEmail: async () => (await loadUsers()).filter((u) => u && u.email).map((u) => ({ id: u.id, name: u.name, email: u.email })),
 };
 // thong-bao.js (Web Push tu dong: bai tap moi / bai da cham / nhac hoc buoi toi) tu gan HOC_THEM_DEPS.thongBao de khoa-hoc.js goi.
-const hocThem = ['truyen-doc', 'the-chu', 'moi-ngay', 'dau-mot', 'bao-cao-tuan', 'giu-chan', 'thu-thach-lop', 'thong-bao', 'khoa-hoc', 'tu-tien', 'tiem-ben-song', 'ho-chieu', 'shadowing', 'giai-dau', 'vui-hoc', 'so-tu', 'hoi-co', 'diem-danh', 'doc-am', 'bai-thi', 'man-choi', 'loi-may', 'sao-luu', 'lop-hoc', 'tu-kiem', 'bai-thi-co', 'chuoi-giu', 'chuoi-nhom', 'bang-vang', 'lien-he', 'so-tay', 'luot', 'bang-tin', 'tin-ngay', 'hop-qua', 'cay-chuc', 'ho-so', 'ban-lop', 'tim-kiem', 'hop-thu', 'tham-tu', 'mat-that'].map((ten) => {
+const hocThem = ['truyen-doc', 'the-chu', 'moi-ngay', 'dau-mot', 'bao-cao-tuan', 'giu-chan', 'thu-thach-lop', 'thong-bao', 'khoa-hoc', 'tu-tien', 'tiem-ben-song', 'ho-chieu', 'shadowing', 'giai-dau', 'vui-hoc', 'so-tu', 'hoi-co', 'diem-danh', 'doc-am', 'bai-thi', 'man-choi', 'loi-may', 'sao-luu', 'lop-hoc', 'tu-kiem', 'bai-thi-co', 'chuoi-giu', 'chuoi-nhom', 'bang-vang', 'lien-he', 'so-tay', 'luot', 'bang-tin', 'tin-ngay', 'hop-qua', 'cay-chuc', 'ho-so', 'ban-lop', 'tim-kiem', 'hop-thu', 'tham-tu', 'mat-that', 'bai-giang'].map((ten) => {
   try {
     const m = require('./' + ten)(app, HOC_THEM_DEPS);
     if (m && m.kiem) HOC_THEM_DEPS.kiem[ten] = m.kiem;

@@ -272,6 +272,7 @@
     return cuoi;
   }
   var bkNho = {};
+  var slideBo = null; // { id bo slide: so trang } tu /api/bai-giang
   function catBk() {
     var d = state.denBk, cuoi = baiCuoiChon();
     if (!d || !cuoi || cuoi.url !== d.url) return null;
@@ -4263,6 +4264,17 @@
           trans: (state.trans || []).map(boPy), dialogs: (state.dialogs || []).map(boPy), cauDich: cauDichOn(), phuTu: phuTu });
       });
     });
+    // 📽 Chieu bai giang (2027-01-02): mo slide cua bai cuoi dang chon o the moi (window.open giu sessionStorage mat khau co)
+    $('#lopSlideOpen').addEventListener('click', function () {
+      var l = baiCuoiChon(), id = l ? String(l.url).replace(/^.*\//, '').replace(/\.html$/, '') : '';
+      var coBo = slideBo && id && slideBo[id];
+      window.open('/bai-giang' + (coBo ? '?id=' + encodeURIComponent(id) : ''), '_blank');
+    });
+    fetch('/api/bai-giang').then(function (r) { return r.json(); }).then(function (d) {
+      slideBo = {}; (d.bo || []).forEach(function (b) { slideBo[b.id] = b.so; });
+      var n = Object.keys(slideBo).length;
+      $('#lopSlideDem').textContent = n ? n + ' bộ slide' : 'chưa có slide';
+    }).catch(function () { /* bo qua */ });
     // The tra loi: dung cau A/B/C cua cac bai dang chon; chua chon bai thi la cau hoi tu do
     $('#lopTheOpen').addEventListener('click', function () {
       chayGoi('the', function () { window.LopThe.mo({ cau: pickedMcs(), nhan: pickedLabel() }); });
